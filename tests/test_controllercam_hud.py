@@ -22041,6 +22041,78 @@ class TransmogSets(unittest.TestCase):
         self.assertEqual(len([r for r in TS.rows.values() if r.shown]), 2)
         self.assertEqual(e.errors(), [])
 
+    def hold(self, e, key, down):
+        e.mock.keysDown[key] = down
+        e.update(0.1)
+
+    def test_y_works_when_the_games_window_keeps_the_button_from_the_binding(self):
+        e = self.env()
+        self.bear(e)
+        TS = self.open_sets(e)
+        self.hold(e, "PAD4", True)                                   # no binding's click ever comes
+        self.assertTrue(e.db.transmogCompleteOnly)
+        e.update(1)                                                  # held on: still one press
+        self.assertTrue(e.db.transmogCompleteOnly)
+        self.hold(e, "PAD4", False)
+        self.hold(e, "PAD4", True)
+        self.assertFalse(e.db.transmogCompleteOnly)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_press_heard_both_ways_acts_once(self):
+        e = self.env()
+        self.bear(e)
+        TS = self.open_sets(e)
+        y = e.g.ControllerCamHUD_Key_TransmogSets_PAD4
+        for want in (True, False):
+            self.hold(e, "PAD4", True)
+            e.mock.keysDown["PAD4"] = False
+            y.scripts.OnClick()                                      # the binding's click, as it is let go
+            e.update(0.1)
+            self.assertEqual(bool(e.db.transmogCompleteOnly), want)
+        y.scripts.OnClick()                                          # a tap too quick to be seen held
+        self.assertTrue(e.db.transmogCompleteOnly)
+        self.assertIn("2 seen held, 3 by the key binding", "\n".join(TS.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_x_is_heard_held_too_and_a_button_down_as_the_page_opens_is_not_a_press(self):
+        e = self.env()
+        e.mock.keysDown["PAD4"] = True
+        TS = self.open_sets(e)
+        self.assertFalse(e.db.transmogCompleteOnly)
+        TS.rows[1].scripts.OnClick(TS.rows[1])
+        self.assertEqual(self.slot(e, 0).pending, 200)
+        self.hold(e, "PAD3", True)
+        self.assertIsNone(self.slot(e, 0).pending)                   # undone
+        e.mock.closeTransmog()
+        e.mock.keysDown["PAD4"] = False
+        e.update(0.2)
+        e.mock.keysDown["PAD4"] = True                               # window shut: nothing of ours
+        e.update(0.2)
+        self.assertFalse(e.db.transmogCompleteOnly)
+        self.assertEqual(e.errors(), [])
+
+    def test_y_seen_held_on_custom_sets_asks_about_the_set_under_the_cursor(self):
+        e = self.env()
+        e.lua.execute("""
+            C_TransmogCollection.GetCustomSets = function() return { 11 } end
+            C_TransmogCollection.GetCustomSetInfo = function() return "Town look", 1 end
+            C_TransmogCollection.DeleteCustomSet = function() end
+            GetMouseFoci = function() return {} end""")
+        win = e.mock.openTransmog()
+        e.update(0.5)
+        win.WardrobeCollection.SetTab(win.WardrobeCollection, 3)
+        e.update(0.5)
+        self.hold(e, "PAD4", True)                                   # on nothing: quiet
+        self.assertIsNone(e.ns.Dialog.visible)
+        self.hold(e, "PAD4", False)
+        e.lua.execute("""
+            local row = CreateFrame("Button", nil, UIParent)
+            row:CreateFontString():SetText("Town look")
+            GetMouseFoci = function() return { row } end""")
+        self.hold(e, "PAD4", True)
+        self.assertIn("Town look", plain(e.ns.Dialog.visible.text))
+        self.assertEqual(e.errors(), [])
+
     def test_with_no_whole_set_the_page_says_how_to_see_the_rest(self):
         e = self.env()
         TS = self.open_sets(e)

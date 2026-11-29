@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.6
+
+ControllerCam: HUD
+- **Fixed (not yet seen in the game): Y on the Sets tab did nothing.** The **Complete sets only** button on the page worked, but pressing Y on the controller didn't. The game's windows can take a button before an addon's key binding hears it, so the HUD now also looks whether the button is held while its page is up. It takes nothing from the game, and one press acts once. X (Undo) there and Y (delete) on Custom Sets are heard the same way.
+
 ## 1.6.5
 
 ControllerCam: HUD

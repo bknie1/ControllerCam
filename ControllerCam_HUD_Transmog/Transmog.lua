@@ -712,6 +712,45 @@ function TS:Undo()
 end
 
 ---------------------------------------------------------------------------
+-- The pad's X and Y in this window. The game's own handling of its windows can take a button before a key binding
+-- of ours hears it (Y did nothing in the game, while its button on the page worked). So while ours is up we also
+-- look whether the button is held, which takes nothing from the game. The binding stays; one press heard both
+-- ways acts once (the binding's comes as the button is let go, after we have seen it held).
+---------------------------------------------------------------------------
+TS.wasHeld, TS.sawHeld = {}, {}
+TS.heard = { held = 0, bound = 0 }                          -- how presses reached us (for the debug reports)
+
+-- Starting to watch: a button already down is not a new press
+function TS:Watch(keys)
+    for _, key in ipairs(keys) do self.wasHeld[key], self.sawHeld[key] = ns.KeyHeld(key), false end
+end
+
+-- Called every frame while ours is up: act(key) once as each button goes down
+function TS:Poll(keys, act)
+    for _, key in ipairs(keys) do
+        local down = ns.KeyHeld(key)
+        if down and not self.wasHeld[key] then
+            self.sawHeld[key] = true
+            self.heard.held = self.heard.held + 1
+            act(key)
+        end
+        self.wasHeld[key] = down
+    end
+end
+
+-- The binding's click: nothing more to do if we saw that press go down
+function TS:Bound(key, act)
+    self.heard.bound = self.heard.bound + 1
+    if self.sawHeld[key] then self.sawHeld[key] = false; return end
+    act(key)
+end
+
+local PAGE_KEYS = { "PAD3", "PAD4" }
+local function PagePress(key)
+    if key == "PAD3" then TS:Undo() else TS:ToggleComplete() end
+end
+
+---------------------------------------------------------------------------
 -- The page
 ---------------------------------------------------------------------------
 
@@ -880,10 +919,9 @@ local function Build(page)
     panel:SetScript("OnUpdate", ns.Protect(function(_, elapsed)
         if TS.scan then TS:Step(TS.BATCH) end
         TS:Loading(tonumber(elapsed) or 0)
+        if TS.pageOpen then TS:Poll(PAGE_KEYS, PagePress) end
     end))
-    TS.keys = ns.PadKeys("TransmogSets", { "PAD3", "PAD4" }, function(key)
-        if key == "PAD3" then TS:Undo() else TS:ToggleComplete() end
-    end)
+    TS.keys = ns.PadKeys("TransmogSets", PAGE_KEYS, function(key) TS:Bound(key, PagePress) end)
     TS.panel = panel
 end
 
@@ -1019,11 +1057,14 @@ function TS:Opened()
     if self.custom then self.custom:Set(false) end           -- (Y is the filter's on this page)
     if self.hint then self.hint:Hide() end
     if self.keys then self.keys:Set(true) end
+    self:Watch(PAGE_KEYS)
+    self.pageOpen = true
     self:Refresh()
     C_Timer.After(0, ns.Protect(function() TS:Aim() end))
 end
 
 function TS:Closed()
+    self.pageOpen = false
     if self.keys then self.keys:Set(false) end
     C_Timer.After(0, ns.Protect(function() TS:CustomHint() end))      -- (on to Custom Sets: Y deletes there)
 end
@@ -1099,7 +1140,9 @@ function TS:Hook()
         if TS.custom then TS.custom:Set(false) end
     end))
     watch:SetScript("OnShow", ns.Protect(function() C_Timer.After(0.2, ns.Protect(function() TS:CustomHint() end)) end))
-    self.custom = ns.PadKeys("TransmogCustom", { "PAD4" }, function() TS:AskDelete() end)
+    self.custom = ns.PadKeys("TransmogCustom", { "PAD4" }, function(key)
+        TS:Bound(key, function() TS:AskDelete() end)
+    end)
     self.watch = watch
 end
 
@@ -1192,6 +1235,8 @@ ns.Dialog.Define("CCHUD_DELETE_CUSTOM_SET", {
     OnCancel = function() TS.deleting = nil end,
 })
 
+local CUSTOM_KEYS = { "PAD4" }
+
 function TS:AskDelete()
     if SetsPageUp() then return end                                -- (our own Sets page: nothing of Y's)
     local id, name = self:CustomPoint()
@@ -1212,7 +1257,13 @@ function TS:CustomHint()
         f.text = ns.FontString(f, 11, "LEFT")
         f.text:SetPoint("LEFT", f, "LEFT", 0, 0)
         self.hint = f
+        -- (seen held: asked only with the cursor on a set; the game may have a use of its own for Y elsewhere)
+        f:SetScript("OnUpdate", ns.Protect(function()
+            TS:Poll(CUSTOM_KEYS, function() if TS:CustomPoint() then TS:AskDelete() end end)
+        end))
     end
+    if show and not self.hint:IsShown() or not self.customUp then self:Watch(CUSTOM_KEYS) end
+    self.customUp = show
     self.hint:ClearAllPoints()
     self.hint:SetPoint("TOPLEFT", win, "BOTTOMLEFT", 4, -4)
     self.hint.text:SetText(L["%s  Delete custom set"]:format(ns.KeyText("PAD4", 14)))
@@ -1299,6 +1350,7 @@ function TS.Describe()
         rows[#rows + 1] = ("  %s: %d of %d%s"):format(s.name, s.have, s.total, s.game and " (the game's)" or "")
     end
     rows[#rows + 1] = filtered .. "; first reading done " .. tostring(TS.ready or false)
+    rows[#rows + 1] = ("X and Y presses heard: %d seen held, %d by the key binding"):format(TS.heard.held, TS.heard.bound)
     return rows
 end
 
