@@ -146,7 +146,8 @@ local LAYOUT = {
     } },
     { page = "Your frames", groups = {
         { head = "Your bars", "Player frame", "Vertical bars", "verticalIdle", "followZoom", "idle", "Pet bar", "petMood", "petAlert",
-          "Personal Resource Display", "breathBar", "sleepy" },
+          "ammoAlert", "ammoLow",
+          "Personal Resource Display", "breathBar", "swingTimer", "sleepy" },
         { head = "In a fight", "combatAlpha", "alertHealth", "alertPower", "playerShake" },
         { head = "Health bars", "classColors", "combatColors", "shieldBars", "wards", "healColors", "healerNames",
           "hotVines" },
@@ -172,7 +173,7 @@ local LAYOUT = {
     } },
     { page = "Effects", groups = {
         { head = "Hits", "effects", "impacts", "impactFx", "woundFx" },
-        { head = "Numbers and callouts", "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "Tooltip when a buff starts" },
+        { head = "Numbers and callouts", "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "Tooltip when a buff starts" },
         { head = "Big moments", "bigMoments", "momentPlace" },
         { head = "Out of a fight", "readouts", "campScene" },
     } },
@@ -187,7 +188,7 @@ local LAYOUT = {
     } },
     { page = "Gamepad bars", groups = {
         { head = "Gamepad bars", "bars", "barScale", "padRaise", "padWheels" },
-        { head = "Forms and stances", "stanceCluster", "formFill" },
+        { head = "Forms, stances and specs", "stanceCluster", "formFill", "specBars" },
         { head = "Cooldowns", "rowsAside", "Cooldown Manager" },
     } },
     { page = "Screen fade", groups = {
@@ -214,11 +215,12 @@ local LAYOUT = {
         { head = "Map", "mapCoords" },
     } },
     { page = "Flights", groups = {
-        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame" },
+        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy" },
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },
     { page = "Bags, bank and vendor", groups = {
-        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions" },
+        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions",
+          "shardSpare", "shardLimit" },
         { head = "Vendor", "vendor", "Sell junk when a vendor opens", "White weapons and armor are junk", "autoRepair",
           "repairGuild" },
         { head = "Bank", "Deposit when the bank opens", "depositMatching", "Bank takes reagents by itself" },
@@ -227,13 +229,13 @@ local LAYOUT = {
     { page = "Items and auction house", groups = {
         { head = "Item advice", "auctionVerdict", "adviceUnsure", "upgradeSpecs", "statValues", "questItems", "skillKeep" },
         { head = "Tooltips", "invTotals", "vendorPrice", "auctionPrice", "craftCost" },
-        { head = "Auction house", "ahPanel", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles" },
+        { head = "Auction house", "ahPanel", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker" },
         { head = "Appearances", "transmogSets", "tipAppearance" },
     } },
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame" },
-        { head = "Professions", "skillPlan", "skillBank" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },
@@ -333,7 +335,7 @@ ns.STYLE = { "compactAll", "targetCompact", "plateCompact" }
 ns.MODULES = { "nameplates", "group", "castbar", "impacts", "numbers", "bigMoments", "rumble", "skin", "hudFade",
                "bars", "compass", "questzone",
                "bagWindow", "vendor", "invTotals", "ahPanel", "skillPlan", "fishMode", "transmogSets", "narrative",
-               "flights", "campScene", "chatSpam", "chatInfo" }
+               "flights", "campScene", "chatSpam" }
 
 local function NewPage(name, parentName)
     local frame = CreateFrame("Frame", nil)
@@ -406,7 +408,7 @@ local function Row(content, def)
         local sl = CreateFrame("Slider", nil, content, "OptionsSliderTemplate")
         sl:SetWidth(200)
         sl:SetMinMaxValues(def.min * mult, def.max * mult)
-        sl:SetValueStep(def.percent and 5 or 1)
+        sl:SetValueStep(def.percent and 5 or def.step or 1)
         if sl.SetObeyStepOnDrag then sl:SetObeyStepOnDrag(true) end
         local function show(v)
             label:SetText(("%s: %s"):format(L[def.label], def.percent and ("%d%%"):format(v * 100 + 0.5) or tostring(v)))

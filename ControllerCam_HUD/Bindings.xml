@@ -26,6 +26,9 @@
 	<Binding name="CCHUD_ITEMACTIONS" category="ADDONS">
 		ControllerCamHUD_ItemActions()
 	</Binding>
+	<Binding name="CCHUD_SHARDS" category="ADDONS">
+		ControllerCamHUD_Shards()
+	</Binding>
 	<Binding name="CCHUD_FISHING" category="ADDONS">
 		ControllerCamHUD_Fishing()
 	</Binding>
@@ -46,5 +49,8 @@
 	</Binding>
 	<Binding name="CCHUD_FLIGHTGAME" category="ADDONS">
 		ControllerCamHUD_FlightGame()
+	</Binding>
+	<Binding name="CCHUD_FIELDGUIDE" category="ADDONS">
+		ControllerCamHUD_FieldGuide()
 	</Binding>
 </Bindings>

@@ -3,8 +3,8 @@
 -- window of its own. With a controller that window was easily lost: its first button is Cancel (A cancels your
 -- resurrection) and B closes it, and nothing brings it back. The game's window is left as it is (opened by us it
 -- would carry our code into the game's own dialogs); this is the HUD's own line under the top of the screen,
--- which no button closes: "Resurrection in 12 s", and, if the countdown has stopped while you are still by the
--- spirit healer, that talking to it starts it again. Gone the moment you are alive or walk away.
+-- which no button closes: "Resurrection in 12 s" with, under it, the reminder to talk to the spirit healer (on its
+-- own once the countdown has stopped). Gone the moment you are alive or in range of its window.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -12,13 +12,14 @@ local L = ns.L
 local RS = {}
 ns.Resurrect = RS
 RS.TICK = 0.2
+RS.LOW, RS.TALL = 34, 58     -- one line, or the countdown with the reminder under it
 
 local frame
 local function Build()
     if frame then return frame end
     frame = CreateFrame("Frame", "ControllerCamHUD_Resurrect", UIParent)
     frame:SetFrameStrata("DIALOG")
-    frame:SetSize(420, 34)
+    frame:SetSize(560, RS.LOW)
     frame:SetPoint("TOP", UIParent, "TOP", 0, -190)
     frame:SetIgnoreParentAlpha(true)                          -- (never faded with the rest of the screen)
     frame.back = frame:CreateTexture(nil, "BACKGROUND")
@@ -44,8 +45,9 @@ function RS.Words()
     -- healer), so ours is for the rest of the time
     if RS.talking or Yes(rawget(_G, "StaticPopup_Visible"), "AREA_SPIRIT_HEAL") then return nil end
     local left = Plain(select(2, pcall(rawget(_G, "GetAreaSpiritHealerTime") or function() return nil end)))
-    if left and left > 0 then return L["Resurrection in %d s"]:format(math.ceil(left)) end
-    return L["Talk to the spirit healer to be resurrected with the next wave"]
+    local count = left and left > 0 and L["Resurrection in %d s"]:format(math.ceil(left))
+    local reminder = L["Talk to the spirit healer to be resurrected with the next wave"]
+    return count and (count .. "\n" .. reminder) or reminder
 end
 
 function RS.Update()
@@ -56,6 +58,7 @@ function RS.Update()
     end
     Build()
     frame.text:SetText(words)
+    frame:SetHeight(words:find("\n", 1, true) and RS.TALL or RS.LOW)
     frame:Show()
 end
 

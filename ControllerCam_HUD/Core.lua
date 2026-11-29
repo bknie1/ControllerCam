@@ -376,9 +376,12 @@ local function InitDB()
     -- before version 15 the chat options were off to begin with, or may have been switched off for it: they are
     -- on now (1.4.15's reason, the warning in battlegrounds, is said in their help text; yours to switch off)
     if (tonumber(old.v) or 0) < 15 then old.chatInfo, old.chatShort, old.chatSpam, old.chatRecruit = nil, nil, nil, nil end
+    -- before version 16 the three chat rewrites were on again: the same battleground errors came back, every
+    -- frame until a reload. Off once for everyone (yours to turn on again, warned); the spam filters stay as they are
+    if (tonumber(old.v) or 0) < 16 then old.chatInfo, old.chatShort, old.chatNames = nil, nil, nil end
     -- the chat text's size was a share of the game's own: the game's own (100%) stays that; the rest start at 20
     if old.chatSize == nil and tonumber(old.chatScale) == 1 then old.chatSize = 0 end
-    local db = { v = 15, units = {}, pos = {}, saved = {} }
+    local db = { v = 16, units = {}, pos = {}, saved = {} }
     -- game settings we changed, with the value they had (put back when the HUD stops)
     if type(old.saved) == "table" then
         for name, value in pairs(old.saved) do

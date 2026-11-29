@@ -97,22 +97,80 @@ ns.RegisterSaved("inventory", function(old)
     return out
 end)
 
+-- Your realm, as the game writes it in a name ("Area52"): the game's own short form, or its full name with the
+-- spaces and hyphens taken out (the same thing). Kept once known. "" while the game has not said yet (as it
+-- loads), and on a game that never names one.
+local function Bare(realm) return (realm:gsub("[%s%p]", "")) end
+local realmKnown
+local function Realm()
+    if realmKnown then return realmKnown end
+    local realm = GetNormalizedRealmName and ns.Plain(GetNormalizedRealmName())
+    if type(realm) ~= "string" or realm == "" then
+        realm = GetRealmName and ns.Plain(GetRealmName())
+        realm = type(realm) == "string" and (realm:gsub("[%s%-]", "")) or ""
+    end
+    if realm ~= "" then realmKnown = realm end
+    return realm
+end
+
 local function Me()
     local name = UnitName("player")
-    local realm = (GetNormalizedRealmName and GetNormalizedRealmName()) or (GetRealmName and GetRealmName()) or ""
     if ns.IsSecret(name) or not name then return nil end
-    return name .. "-" .. (realm or "")
+    return name .. "-" .. Realm()
 end
 I.Me = Me
 
+-- One record a character. The same character was noted twice where the realm's name came and went (missing as
+-- the game loads; one game named its realm one week and not the next): once as "Name-Realm", once as "Name-",
+-- and the one no longer written to showed in tooltips as another character with old counts. They are put
+-- together: what is known now stays, the older one only fills what is missing.
+local function Fold(all, me, rec)
+    local name, realm = me:match("^([^-]+)-(.*)$")
+    if not name then return end
+    local same = {}
+    for who, other in pairs(all) do
+        local n, r = tostring(who):match("^([^-]+)-(.*)$")
+        if who ~= me and type(other) == "table" and n == name
+            and (r == "" or realm == "" or Bare(r) == Bare(realm)) then
+            same[#same + 1] = who
+        end
+    end
+    table.sort(same, function(a, b) return (tonumber(all[a].seen) or 0) > (tonumber(all[b].seen) or 0) end)
+    for _, who in ipairs(same) do
+        local old = all[who]
+        for _, place in ipairs({ "bags", "bank" }) do
+            if type(old[place]) == "table" and next(rec[place] or {}) == nil then rec[place] = old[place] end
+        end
+        if (rec.money or 0) == 0 then rec.money = tonumber(old.money) or 0 end
+        for _, key in ipairs({ "class", "level", "faction", "worn", "seen" }) do
+            if rec[key] == nil then rec[key] = old[key] end
+        end
+        if type(old.prof) == "table" then
+            rec.prof = rec.prof or {}
+            for kind, p in pairs(old.prof) do
+                if rec.prof[kind] == nil then rec.prof[kind] = p end
+            end
+        end
+        all[who] = nil
+        ns.Note("inventory: %s was noted twice: %s put together with %s", name, who, me)
+    end
+end
+
+local folded = {}
 local function Record()
     local me = Me()
     if not me or not ns.db then return nil end
+    -- (no realm yet, and the game still loading: it will say in a moment; nothing is noted under half a name)
+    if me:sub(-1) == "-" and type(IsLoggedIn) == "function" and not IsLoggedIn() then return nil end
     ns.db.inventory = ns.db.inventory or {}
     local rec = ns.db.inventory[me]
     if not rec then
         rec = { bags = {}, bank = {}, money = 0 }
         ns.db.inventory[me] = rec
+    end
+    if not folded[me] then
+        folded[me] = true
+        Fold(ns.db.inventory, me, rec)
     end
     local _, class = UnitClass("player")
     rec.class = ns.Plain(class) or rec.class
@@ -157,6 +215,16 @@ local function BankBags()
         if not seen[bag] then seen[bag] = true; list[#list + 1] = bag end
     end
     if REAGENTBANK_CONTAINER and not seen[REAGENTBANK_CONTAINER] then list[#list + 1] = REAGENTBANK_CONTAINER end
+    -- the newer bank: your character's tabs, as the game lists them (any the range above missed)
+    local fetch = C_Bank and C_Bank.FetchPurchasedBankTabIDs
+    local kind = Enum and Enum.BankType and Enum.BankType.Character
+    if type(fetch) == "function" and kind ~= nil then
+        local ok, ids = pcall(fetch, kind)
+        for _, bag in ipairs(ok and type(ids) == "table" and ids or {}) do
+            bag = ns.Plain(bag)
+            if type(bag) == "number" and not seen[bag] then seen[bag] = true; list[#list + 1] = bag end
+        end
+    end
     return list
 end
 I.BankBags = BankBags
@@ -347,17 +415,57 @@ BINDING_NAME_CCHUD_SORT = L["Sort your bags (and the bank while it is open)"]
 
 ns.RegisterCommand("sort", function() I:Sort() end, "/cchud sort", "sort your bags, and the bank while it is open")
 
+-- Your gold, by where it can be spent together: the characters of one realm and one side (gold can't be sent
+-- across either). { groups = { { realm, faction, label, total, who = { names, richest first } } } (the richest
+-- group first), total }. A group's label is its realm and its side, as far as they are known ("" when neither).
+function I.Gold()
+    local all = ns.db and ns.db.inventory or {}
+    local by, groups, total = {}, {}, 0
+    for who, rec in pairs(all) do
+        local realm = tostring(who):match("^[^-]+-(.*)$") or ""
+        local faction = type(rec.faction) == "string" and rec.faction or ""
+        local key = realm .. "|" .. faction
+        local g = by[key]
+        if not g then
+            local side = rawget(_G, "FACTION_" .. faction:upper())
+            side = type(side) == "string" and side or faction
+            local parts = {}
+            if realm ~= "" then parts[#parts + 1] = realm end
+            if side ~= "" then parts[#parts + 1] = side end
+            g = { realm = realm, faction = faction, label = table.concat(parts, ", "), total = 0, who = {} }
+            by[key] = g
+            groups[#groups + 1] = g
+        end
+        local money = tonumber(rec.money) or 0
+        g.total, total = g.total + money, total + money
+        g.who[#g.who + 1] = who
+    end
+    for _, g in ipairs(groups) do
+        table.sort(g.who, function(a, b)
+            local ma, mb = all[a].money or 0, all[b].money or 0
+            if ma ~= mb then return ma > mb end
+            return a < b
+        end)
+    end
+    table.sort(groups, function(a, b)
+        if a.total ~= b.total then return a.total > b.total end
+        return a.label < b.label
+    end)
+    return { groups = groups, total = total }
+end
+
 ns.RegisterCommand("gold", function()
     local all = ns.db.inventory or {}
-    local names, total = {}, 0
-    for who in pairs(all) do names[#names + 1] = who end
-    table.sort(names, function(a, b) return (all[a].money or 0) > (all[b].money or 0) end)
-    for _, who in ipairs(names) do
-        local money = all[who].money or 0
-        total = total + money
-        print(("  %s: %s"):format(ClassName(who, all[who].class), ns.Money(money)))
+    local gold = I.Gold()
+    local several = #gold.groups > 1
+    for _, g in ipairs(gold.groups) do
+        -- (more than one realm or side: each under its own heading, with its own total)
+        if several then print(("  |cffffd24a%s: %s|r"):format(g.label ~= "" and g.label or "-", ns.Money(g.total))) end
+        for _, who in ipairs(g.who) do
+            print(((several and "    " or "  ") .. "%s: %s"):format(ClassName(who, all[who].class), ns.Money(all[who].money or 0)))
+        end
     end
-    ns.Say(L["Gold on this account: %s"]:format(ns.Money(total)))
+    ns.Say(L["Gold on this account: %s"]:format(ns.Money(gold.total)))
 end, "/cchud gold", "list the gold on each of your characters, and the total")
 
 ---------------------------------------------------------------------------
@@ -442,12 +550,72 @@ local stick = CreateFrame("Button", "ControllerCamHUD_StickKey", UIParent)
 stick:RegisterForClicks("AnyDown", "AnyUp")
 stick:SetScript("OnClick", ns.Protect(function(_, _, down) I:StickClick(down) end))
 
+---------------------------------------------------------------------------
+-- Your gold across your characters, on screen: one line over the game's bag window while it is open, by its top
+-- right corner ("All your characters: 51g 20s"; with characters on more than one realm or side, first what the
+-- ones you can send gold to have together). A line of our own, on a frame of our own: nothing of the game's bag
+-- window is touched, ours is only placed by it. Nothing with one character alone: the bags say that already.
+---------------------------------------------------------------------------
+function I.GoldLine()
+    local gold = I.Gold()
+    local count = 0
+    for _, g in ipairs(gold.groups) do count = count + #g.who end
+    if count < 2 then return nil end
+    local all = L["All your characters: %s"]:format(ns.MoneyColored(gold.total))
+    if #gold.groups < 2 then return all end
+    local me = Me()
+    for _, g in ipairs(gold.groups) do
+        for _, who in ipairs(g.who) do
+            if who == me and #g.who > 1 and g.label ~= "" then
+                return ("%s: %s   %s"):format(g.label, ns.MoneyColored(g.total), all)
+            end
+        end
+    end
+    return all
+end
+
+-- The game's bag window in sight (not while the HUD's own bag window stands in for it)
+local function BagWindow()
+    local B = ns.Bags
+    if B and B.active and B.open then return nil end
+    for _, name in ipairs({ "ContainerFrameCombinedBags", "ContainerFrame1" }) do
+        local f = rawget(_G, name)
+        if ns.ShownPlain(f) then return f end
+    end
+end
+
+function I:ShowGold()
+    local window = self.active and BagWindow() or nil
+    local text = window and I.GoldLine() or nil
+    local line = self.goldLine
+    if not text then
+        if line then line:Hide() end
+        self.goldOn = nil
+        return
+    end
+    if not line then
+        line = CreateFrame("Frame", nil, UIParent)
+        line:SetSize(10, 14)
+        line.label = ns.FontString(line, 11, "RIGHT")
+        line.label:SetPoint("RIGHT", line, "RIGHT", 0, 0)
+        self.goldLine = line
+    end
+    if self.goldOn ~= window then
+        line:ClearAllPoints()
+        line:SetPoint("BOTTOMRIGHT", window, "TOPRIGHT", -8, 3)
+        self.goldOn = window
+    end
+    line.label:SetText(text)
+    line:Show()
+end
+
 local since = 0
 owner:SetScript("OnUpdate", ns.Protect(function(_, dt)
     since = since + dt
     if since < 0.25 then return end
     since = 0
     I:Keys()
+    I:ShowGold()
 end))
 
 ---------------------------------------------------------------------------

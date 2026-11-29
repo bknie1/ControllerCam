@@ -625,7 +625,7 @@ local function UpdatePower(f, instant)
     end
 end
 
--- A player's class as an icon, in the line itself, right against the level: icon, level, name, as in chat
+-- A player's class as an icon, in the line itself, a space after the level: level, icon, name
 -- (target and target of target). "" when there is none to show.
 local CLASS_ICONS = "Interface\\GLUES\\CHARACTERCREATE\\UI-CHARACTERCREATE-CLASSES"
 local function ClassMark(f)
@@ -648,14 +648,12 @@ local function UpdateInfo(f)
     if not f.name then return end
     local name, level, kind = U.Info(f.unit)
     local mark = (f.key == "tot" or f.key == "target") and ClassMark(f) or ""
-    local fcolor                                                         -- the other faction, plainly: its badge
+    local fcolor, badge = nil, ""                                        -- the other faction, plainly: its badge
     if f.health then fcolor = ns.FactionBadge(f.health, f.unit, f.name)  -- big beside the bar
     else
-        local badge
         badge, fcolor = ns.FactionMark(f.unit)
-        mark = badge .. mark
     end
-    local ok = pcall(function() f.name:SetFormattedText("%s%s  %s", mark, ns.LevelText(level), name or "") end)
+    local ok = pcall(function() f.name:SetFormattedText("%s%s%s  %s", badge, ns.LevelText(level), mark ~= "" and (" " .. mark) or "", name or "") end)
     if not ok then pcall(f.name.SetText, f.name, name) end
     if f.health and ns.FactionEdge then ns.FactionEdge(f.health, fcolor) end   -- (the name keeps its colours)
     f.otherFaction = fcolor and true or false
@@ -664,7 +662,7 @@ local function UpdateInfo(f)
     if not (ns.db.classNames and isPlayer and ns.ClassNameColor(f.name, f.unit)) then f.name:SetTextColor(unpack(C.text)) end
     local secretIcon = ns.SecretClassIcon(f.visual or f, f.name, f.unit,
         ns.db.classIcons and isPlayer and (f.key == "tot" or f.key == "target"), f.health)
-    f.classMark = mark ~= "" or secretIcon
+    f.classMark = (badge .. mark) ~= "" or secretIcon
     UF.Mark(f)
     if f.key == "tot" then return end
     if not f.rankGlow then

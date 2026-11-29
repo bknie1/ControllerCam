@@ -536,7 +536,18 @@ end
 --     effort (P.BETTER times as much, and P.MIN more over a stack of it), stale = days since the oldest price
 --     when that is more than P.STALE,
 --     missing = an item with no price to go by (then nothing is worked out) }
--- or nil when nothing of yours makes anything of it. Every material counts, at what it costs to get (P.Cost).
+-- or nil when nothing of yours makes anything of it. Every material counts, at what it costs to get (P.Cost),
+-- but for the ones you already hold (a Citrine from a quest): those are not to buy, and held = { their ids }
+-- says so, for the words to name them.
+function P.Held(id)
+    local LV = ns.Levelling
+    if LV and LV.Have then return (LV.Have(id)) or 0 end
+    if not GetItemCount then return 0 end
+    local ok, n = pcall(GetItemCount, id, true)
+    n = ok and Plain(n)
+    return type(n) == "number" and n or 0
+end
+
 function P.CraftValue(id, own)
     local M = ns.Market
     if type(id) ~= "number" or not (M and M.Auction) then return nil end
@@ -561,10 +572,17 @@ function P.CraftValue(id, own)
             local others, oldest = 0, t
             for _, rid in ipairs(P.SortedKeys(r)) do
                 if rid ~= id then
-                    local each, seen, deeper = P.Cost(rid)
-                    if not each then c.missing = deeper or rid; break end
-                    others = others + each * r[rid]
-                    if seen and seen < oldest then oldest = seen end
+                    local have = math.min(P.Held(rid), r[rid])
+                    if have > 0 then
+                        c.held = c.held or {}
+                        c.held[#c.held + 1] = rid
+                    end
+                    if r[rid] > have then                              -- (only what is still to get has a cost)
+                        local each, seen, deeper = P.Cost(rid)
+                        if not each then c.missing = deeper or rid; break end
+                        others = others + each * (r[rid] - have)
+                        if seen and seen < oldest then oldest = seen end
+                    end
                 end
             end
             if not c.missing then

@@ -118,7 +118,54 @@ local function BuildAnnex(a, tooltip)
     end))
 end
 
--- lines: { { left, right }, ... }, or { text } for a line of its own; none: the panel is put away
+-- A small line of values after a line's text (a price over your last visits): each piece green where it rose,
+-- red where it fell. Drawn with the game's lines; a game that draws none leaves the text alone.
+T.GRAPH_W, T.GRAPH_H, T.GRAPH_ROW = 64, 14, 20
+local WAYS = { up = { 0.36, 0.84, 0.42 }, down = { 0.92, 0.32, 0.28 }, flat = { 0.66, 0.7, 0.78 } }
+local function Piece(a, i)
+    a.pieces = a.pieces or {}
+    local l = a.pieces[i]
+    if l == nil then
+        local ok, x = pcall(a.frame.CreateLine, a.frame, nil, "ARTWORK")
+        l = (ok and type(x) == "table" and x ~= a.frame and x.SetStartPoint) and x or false
+        if l then l:SetThickness(1.5) end
+        a.pieces[i] = l
+    end
+    return l or nil
+end
+-- Draws `values` from `left`, in the row whose top is `top` under the panel's; `from` the pieces used so far
+local function Graph(a, values, left, top, from)
+    local lo, hi = math.huge, -math.huge
+    for _, v in ipairs(values) do lo, hi = math.min(lo, v), math.max(hi, v) end
+    local step = T.GRAPH_W / (#values - 1)
+    local pad = (T.GRAPH_ROW - T.GRAPH_H) / 2
+    local function Y(v)                                         -- (a price that never moved: a level line)
+        local share = hi > lo and (v - lo) / (hi - lo) or 0.5
+        return -(top + pad + T.GRAPH_H * (1 - share))
+    end
+    for i = 2, #values do
+        local l = Piece(a, from + i - 1)
+        if not l then break end
+        local was, now = values[i - 1], values[i]
+        l.way = (now > was and "up") or (now < was and "down") or "flat"
+        local c = WAYS[l.way]
+        l:SetColorTexture(c[1], c[2], c[3], 0.95)
+        l:SetStartPoint("TOPLEFT", a.frame, left + step * (i - 2), Y(was))
+        l:SetEndPoint("TOPLEFT", a.frame, left + step * (i - 1), Y(now))
+        l:Show()
+    end
+    return from + #values - 1
+end
+
+local function Width(fs)
+    local ok, w = pcall(fs.GetStringWidth, fs)
+    if ok and type(w) == "number" and not ns.IsSecret(w) then return w end
+    local okT, text = pcall(fs.GetText, fs)
+    return (okT and type(text) == "string") and #text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") * 6 or 60
+end
+
+-- lines: { { left, right }, ... }, or { text } for a line of its own (with graph = { values }, a small line of
+-- them after its text); none: the panel is put away
 function T.Annex(tooltip, lines)
     if type(tooltip) ~= "table" then return end
     local a = T.annex[tooltip]
@@ -136,7 +183,9 @@ function T.Annex(tooltip, lines)
     -- the game shows a tooltip again and again while it compares (and as the item's details come in): the same
     -- lines for the same item leave the panel as it is, where it is (laid out and placed again, it flickered)
     local parts = {}
-    for i, l in ipairs(lines) do parts[i] = tostring(l[1]) .. "|" .. tostring(l[2]) end
+    for i, l in ipairs(lines) do
+        parts[i] = tostring(l[1]) .. "|" .. tostring(l[2]) .. (l.graph and ("|" .. table.concat(l.graph, ",")) or "")
+    end
     local key, title = table.concat(parts, "||"), Title(tooltip)
     local okO, owner = pcall(function() return tooltip.GetOwner and tooltip:GetOwner() end)
     owner = okO and owner or nil
@@ -153,15 +202,26 @@ function T.Annex(tooltip, lines)
     local glass, edge = (S and S.GLASS) or { 0.03, 0.04, 0.07, 0.82 }, (S and S.EDGE) or { 0.55, 0.62, 0.75, 0.55 }
     f.back:SetColorTexture(glass[1], glass[2], glass[3], math.max(glass[4], 0.92))     -- solid: it is read
     f.edge:SetColorTexture(edge[1], edge[2], edge[3], edge[4])
+    -- a line with a graph is a little taller (where this game draws lines at all)
+    local tops, y = {}, 5
+    for _, p in ipairs(a.pieces or {}) do if p then p:Hide() end end
+    for i, l in ipairs(lines) do
+        local graph = type(l.graph) == "table" and #l.graph >= 2 and Piece(a, 1) ~= nil
+        tops[i] = { y = y, graph = graph, h = graph and T.GRAPH_ROW or T.ROW }
+        y = y + tops[i].h
+    end
     for i, l in ipairs(lines) do
         local r = a.rows[i]
         if not r then
             r = { left = ns.FontString(f, 10, "LEFT"), right = ns.FontString(f, 10, "RIGHT") }
-            r.left:SetPoint("TOPLEFT", f, "TOPLEFT", 10, -(5 + (i - 1) * T.ROW))
-            r.right:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, -(5 + (i - 1) * T.ROW))
             r.left:SetTextColor(unpack(C.muted))
             a.rows[i] = r
         end
+        local at = -(tops[i].y + (tops[i].h - T.ROW) / 2)                   -- (its text in the middle of its row)
+        r.left:ClearAllPoints()
+        r.left:SetPoint("TOPLEFT", f, "TOPLEFT", 10, at)
+        r.right:ClearAllPoints()
+        r.right:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, at)
         r.left:SetText(l[1] or "")
         r.right:SetText(l[2] or "")
         r.left:SetTextColor(unpack(l[2] == nil and C.text or C.muted))      -- a line of its own colours itself
@@ -174,20 +234,21 @@ function T.Annex(tooltip, lines)
     end
     -- as wide as its longest line needs (each side apart from the other), and no wider: it hangs beside what the
     -- tooltip is about (a merchant's price, the item itself) and should cover as little of it as it can
-    local function Width(fs)
-        local ok, w = pcall(fs.GetStringWidth, fs)
-        if ok and type(w) == "number" and not ns.IsSecret(w) then return w end
-        local okT, text = pcall(fs.GetText, fs)
-        return (okT and type(text) == "string") and #text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") * 6 or 60
-    end
-    local wide = 0
+    local wide, used = 0, 0
     for i, l in ipairs(lines) do
-        if l[2] == nil then wide = math.max(wide, Width(a.rows[i].left) + 20)
-        else wide = math.max(wide, Width(a.rows[i].left) + Width(a.rows[i].right) + 34) end
+        local room = 0
+        if tops[i].graph then                                     -- its graph, after its text
+            local left = 10 + Width(a.rows[i].left) + 8
+            used = Graph(a, l.graph, left, tops[i].y, used)
+            room = 8 + T.GRAPH_W
+        end
+        if l[2] == nil then wide = math.max(wide, Width(a.rows[i].left) + 20 + room)
+        else wide = math.max(wide, Width(a.rows[i].left) + Width(a.rows[i].right) + 34 + room) end
     end
+    a.drawn = used
     f:SetWidth(wide)
     a.wide = wide
-    f:SetHeight(#lines * T.ROW + 10)
+    f:SetHeight(y + 5)
     if not same then
         a.title, a.spot, a.side, a.settled, a.since = title, nil, nil, false, GetTime()
         PlaceAnnex(a, tooltip)

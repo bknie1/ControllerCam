@@ -26,6 +26,9 @@ ns.Narrative = N
 N.PORTRAIT = 44              -- the portrait's side
 N.MIN_W, N.MAX_W = 260, 420  -- how wide a card may be (as wide as its window, between these)
 N.GAP = 4                    -- between a card and its window
+N.MINE = { fish = true, remark = true }  -- your monologue, about no window: it hangs under your unit frame
+N.MINE_W = 300               -- how wide that card is
+N.MINE_GAP = 24              -- below your frame: clears the pet and breath bars that hang under the player bar
 N.TALK = 2.4                 -- how long a speaker's lips move for a new line
 N.SOON = 0.3                 -- a window's line is worked out again at most this often
 N.LOW = 4                    -- bags with this many free slots or fewer are nearly full
@@ -118,7 +121,8 @@ end
 
 ---------------------------------------------------------------------------
 -- The card: the portrait, the speaker's name and their line, over the top of their window (under it where the
--- screen has no room above; beside it where there is room for neither, as with a tall window)
+-- screen has no room above; beside it where there is room for neither, as with a tall window). Your monologue
+-- (N.MINE) goes under your unit frame instead
 ---------------------------------------------------------------------------
 local function Height(fs, size, width)
     local h = Num(Try(fs.GetStringHeight, fs))
@@ -164,9 +168,23 @@ function N.Card(id)
     return card
 end
 
--- Over its window, as wide as it; under it when the top of the screen is too close
+-- The frame that stands for you: the HUD's upright bars or player bar, whichever is on, else the game's own.
+-- (The mover, not what is drawn in it: it stays put while the drawing shakes, and in a fight)
+function N.YourFrame()
+    local frames = ns.UnitFrames and ns.UnitFrames.frames
+    for _, key in ipairs({ "vertical", "player" }) do
+        local f = frames and frames[key]
+        if f and f.on and f.mover then return f.mover end
+    end
+    local game = rawget(_G, "PlayerFrame")
+    return ns.ShownPlain(game) and game or nil
+end
+
+-- Over its window, as wide as it; under it when the top of the screen is too close. Your monologue instead hangs
+-- from your unit frame, right edges level, so it never covers the fishing interface
 function N.Place(card, host)
-    local w = Num(Try(host.GetWidth, host)) or N.MIN_W
+    local mine = N.MINE[card.id] and N.YourFrame() or nil
+    local w = mine and N.MINE_W or Num(Try(host.GetWidth, host)) or N.MIN_W
     w = ns.Clamp(w, N.MIN_W, N.MAX_W)
     card:SetWidth(w)
     local text = w - 8 - N.PORTRAIT - 10 - 10
@@ -175,6 +193,12 @@ function N.Place(card, host)
         math.floor(8 + Height(card.name, 11, text) + 3 + Height(card.words, 10, text) + 9 + 0.5))
     card:SetHeight(h)
     card:ClearAllPoints()
+    if mine then
+        card:SetPoint("TOPRIGHT", mine, "BOTTOMRIGHT", 0, -N.MINE_GAP)
+        card.at = "yours"
+        ns.Note("narrative: %s speaks under your frame", tostring(card.id))
+        return card.at
+    end
     local top, hostK = Num(Try(host.GetTop, host)), Num(Try(host.GetEffectiveScale, host)) or 1
     local roof, uiK = Num(Try(UIParent.GetTop, UIParent)), Num(Try(UIParent.GetEffectiveScale, UIParent)) or 1
     local over = not (top and roof) or (top + h + N.GAP) * hostK <= roof * uiK

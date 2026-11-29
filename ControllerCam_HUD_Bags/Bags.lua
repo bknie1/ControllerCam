@@ -554,11 +554,14 @@ function B.GameBankPick()
     end
     if not inside then return nil end
     local bag = Num(Try(owner.GetBagID, owner))
+    local slot = Num(Try(owner.GetID, owner))
+    if not bag and type(owner.GetBankTabID) == "function" then   -- (the newer bank: its tab, its slot there)
+        bag, slot = Num(Try(owner.GetBankTabID, owner)), Num(Try(owner.GetContainerSlotID, owner))
+    end
     if not bag then
         local parent = Try(owner.GetParent, owner)
         bag = parent and Num(Try(parent.GetID, parent))
     end
-    local slot = Num(Try(owner.GetID, owner))
     if not (bag and slot and slot > 0) then return nil end
     if not Try(C_Container.GetContainerItemID, bag, slot) then return nil end
     return { bag = bag, slot = slot }

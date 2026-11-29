@@ -10,10 +10,16 @@
 --   * by default only what you would sell is listed: what you keep for your professions (a recipe of yours
 --     still learns from it, or it is worth more made into something) and what you marked to keep are left
 --     out until you ask for them (RB, or the switch in the options).
+--   * your sales (the Back button on the pad switches to them and back to your bags): what you posted from
+--     here before, the best sellers first, each with how it did (how many of its auctions sold, about how much
+--     that earned) and what to do about it: keep selling it (post what you carry, or make or farm more), ask
+--     less, or stop posting it.
+--   * a tape along the bottom, as on a stock exchange: where prices went since your visit before last, green
+--     for up and red for down; what you carry and what you sold first, then the busy markets that moved most.
 --   * the Broker: a goblin auctioneer's counter (the auctioneer you talk to as its portrait), who greets you
 --     with one of the game's own goblin lines when the Market opens (a switch turns it off).
 -- From the controller: up and down choose (the pane follows), A posts, X switches patient and quick, Y how
--- long, RB shows or hides what you keep, B goes back to the house. With a mouse: point at a row to choose
+-- long, RB shows or hides what you keep, Back switches your bags and your sales, B goes back to the house. With a mouse: point at a row to choose
 -- it, click it to post.
 -- Posting needs your press (the game requires it); nothing is ever posted by itself.
 
@@ -37,12 +43,19 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "ahCandles", kind = "boolean", default = false, command = "ahcandles", section = "Bags, bank and vendor",
     label = "Market: price chart as candles",
-    tip = "the Market's price chart is a candle a day for the last 7 days (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days",
+    tip = "the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days",
+})
+ns.RegisterSetting({
+    key = "ahTicker", kind = "boolean", default = true, command = "ahticker", section = "Bags, bank and vendor",
+    label = "Market: price tape",
+    tip = "a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape",
 })
 ns.RegisterSaved("ahDuration", function(old) local d = tonumber(old); return (d == 1 or d == 2 or d == 3) and d or 2 end)
 ns.RegisterSaved("auctionReadAt", function(old) return tonumber(old) or 0 end)
 -- What you posted here and what of it sold: [itemID] = { posted = items, lots = auctions, sold = auctions,
--- name = its name }
+-- name = its name, t = when you last posted it, asked = what you asked for all of `al` auctions (those posted
+-- since asking prices are kept: what a sale earned is reckoned from them), back = auctions that came back
+-- unsold, soldAt = when one last sold }
 local MAX_LEDGER = 2000
 ns.RegisterSaved("ahLedger", function(old)
     local out, n = {}, 0
@@ -51,7 +64,9 @@ ns.RegisterSaved("ahLedger", function(old)
         if n >= MAX_LEDGER then break end
         if type(id) == "number" and type(rec) == "table" then
             out[id] = { posted = tonumber(rec.posted) or 0, sold = tonumber(rec.sold) or 0, lots = tonumber(rec.lots),
-                        name = type(rec.name) == "string" and rec.name or nil, t = tonumber(rec.t) or 0 }
+                        name = type(rec.name) == "string" and rec.name or nil, t = tonumber(rec.t) or 0,
+                        asked = tonumber(rec.asked), al = tonumber(rec.al), back = tonumber(rec.back),
+                        soldAt = tonumber(rec.soldAt) }
             n = n + 1
         end
     end
@@ -61,12 +76,14 @@ end)
 local PANE_W, PANE_H = 320, 360
 local ROW, FOOT, MAX_ROWS = 38, 46, 10
 local TOP = 70                                          -- where the rows begin (Layout makes it fit the header)
-local GREY, GREEN, GOLD = "|cff9aa3b5", "|cff6fe06a", "|cffffd25a"
+local TAPE_H = 16                                       -- the tape, between the rows and the actions
+AP.TAPE_SPEED, AP.TAPE_MAX = 28, 20                     -- how fast it runs (a second), how many prices it carries
+local GREY, GREEN, GOLD, RED = "|cff9aa3b5", "|cff6fe06a", "|cffffd25a", "|cffff6060"
 local DURATIONS = { "12h", "24h", "48h" }
 -- the Broker's colours: a goblin's counter, dark green felt under brass
 local FELT, BRASS = { 0.035, 0.06, 0.04 }, { 0.86, 0.69, 0.28 }
 AP.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD1", "PAD2", "PAD3", "PAD4", "PADLSHOULDER",
-            "PADRSHOULDER", "PADRSTICK" }                                                  -- while up
+            "PADRSHOULDER", "PADRSTICK", "PADBACK" }                                       -- while up
 -- The colours of a price going up, down or nowhere
 local UP, DOWN, FLAT = { 0.36, 0.84, 0.42 }, { 0.92, 0.32, 0.28 }, { 0.66, 0.7, 0.78 }
 -- The greeting: the game's own goblin NPC greetings (sound kits, each a few short lines the game picks from):
@@ -247,6 +264,168 @@ function AP.Reason(e)
         return GREY .. L["Disenchant"] .. "  " .. ns.Professions.Words(e.want) .. "|r"
     end
     return GREY .. L["a vendor pays as much"] .. "|r"
+end
+
+---------------------------------------------------------------------------
+-- Your sales: what you posted from here before, and what to do about each
+---------------------------------------------------------------------------
+-- How an item you posted here has done: { kind, lots, sold, back, rate, earned, fresh }.
+--   kind "keep": most of its auctions sold (6 in 10 or more): keep selling it.
+--        "slow": some did: ask less, or post fewer at a time.
+--        "stop": hardly any did (1 in 4 or fewer): the deposits cost more than it brings.
+--        "soon": too few auctions to tell (under two), or posted in the last two days with some still up.
+--   earned: about what its sales brought after the house's cut, from what you asked (nil for auctions posted
+--   before asking prices were kept).
+AP.GOOD, AP.POOR, AP.SETTLE = 0.6, 0.25, 2 * 86400
+function AP.Standing(rec, now)
+    now = now or (time and time() or 0)
+    local lots, sold = rec.lots or 0, rec.sold or 0
+    local rate = lots > 0 and math.min(1, sold / lots) or 0
+    local fresh = sold < lots and now - (rec.t or 0) < AP.SETTLE
+    local kind
+    if lots < 2 then kind = "soon"
+    elseif rate >= AP.GOOD then kind = "keep"
+    elseif fresh then kind = "soon"
+    elseif rate <= AP.POOR then kind = "stop"
+    else kind = "slow" end
+    local earned
+    if (rec.al or 0) > 0 and (rec.asked or 0) > 0 and sold > 0 then
+        earned = math.floor(sold * rec.asked / rec.al * 0.95 + 0.5)
+    end
+    return { kind = kind, lots = lots, sold = sold, back = rec.back or 0, rate = rate, earned = earned, fresh = fresh }
+end
+
+-- How to have more of a good seller to sell: post what you carry; with none on you, make more where a recipe
+-- of yours makes it at a profit (and what that is for each, after its materials and the house's cut), else
+-- farm more
+function AP.More(e)
+    if (e.count or 0) > 0 then return L["post the %d you carry"]:format(e.count), "post" end
+    local P = ns.Professions
+    local c = P and P.MakeCost and P.MakeCost(e.id)
+    if c and c.profit and c.profit >= 1 then
+        return L["none on you: make more, %s each after materials"]:format("+" .. ns.Money(c.profit)), "craft"
+    end
+    return L["none on you: farm more"], "farm"
+end
+
+-- The advice for an item you sold before: its word (in its colour), why, and for a good seller what to do next
+function AP.SaleWords(e)
+    local s = e.sale
+    if not s then return nil end
+    local why = L["%d of %d auctions sold"]:format(s.sold, s.lots)
+    if s.kind == "keep" then
+        if s.earned then why = why .. ", " .. L["about %s earned"]:format(ns.Money(s.earned)) end
+        return GREEN .. L["Keep selling"] .. "|r", why, (AP.More(e))
+    elseif s.kind == "slow" then
+        return GOLD .. L["Sells slowly"] .. "|r", why .. ": " .. L["ask less, or post fewer at a time"]
+    elseif s.kind == "stop" then
+        return RED .. L["Stop posting it"] .. "|r", why .. ": " .. L["the deposits cost more than it brings"]
+    end
+    if s.fresh then why = why .. ": " .. L["the rest may still be up"] end
+    return GREY .. L["Too soon to tell"] .. "|r", why
+end
+
+-- Everything you posted from here, the best sellers first (most earned, then most sold), then the slow, the
+-- too soon to tell and what to stop. What you carry of one is its bag entry (so it posts as ever); the rest
+-- have nothing to post (count 0).
+local SALE_ORDER = { keep = 1, slow = 2, soon = 3, stop = 4 }
+function AP.Book()
+    local M, now = ns.Market, time and time() or 0
+    local carried = {}
+    for _, e in ipairs((AP.Sellable(true))) do carried[e.id] = e end
+    local list = {}
+    for id, rec in pairs(ns.db.ahLedger or {}) do
+        if (rec.posted or 0) > 0 then
+            local e = carried[id]
+            if not e then
+                e = { id = id, count = 0, stacks = {}, known = rec.name, worth = false, each = 0, gain = 0 }
+                e.price, e.why = M.Suggest(id)
+                if e.price then e.chance, e.odds = M.SellChance(id, e.price) end
+                e.trend = M.Trend(id)
+            end
+            e.sale, e.rec = AP.Standing(rec, now), rec
+            list[#list + 1] = e
+        end
+    end
+    table.sort(list, function(a, b)
+        local x, y = SALE_ORDER[a.sale.kind], SALE_ORDER[b.sale.kind]
+        if x ~= y then return x < y end
+        if (a.sale.earned or 0) ~= (b.sale.earned or 0) then return (a.sale.earned or 0) > (b.sale.earned or 0) end
+        if a.sale.sold ~= b.sale.sold then return a.sale.sold > b.sale.sold end
+        return a.id < b.id
+    end)
+    return list
+end
+
+---------------------------------------------------------------------------
+-- The tape: where prices went from your visit before last to your last one
+---------------------------------------------------------------------------
+-- An item's name when the game has it at hand (or the name it was posted under), else nil
+local function KnownName(id)
+    local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local ok, name = pcall(get, id)
+    if ok and type(name) == "string" and not ns.IsSecret(name) and name ~= "" then return name end
+    local rec = ns.db.ahLedger and ns.db.ahLedger[id]
+    return rec and rec.name or nil
+end
+
+-- What the tape carries, in order: { { id, name, by = copper each, share, now, mine } }. Yours first (what
+-- `ids` lists, and all you posted here), the biggest moves first; then the busy markets (ten auctions up or
+-- more, a silver or more each) that moved most. Only prices read in the last three days, and only moves of
+-- under five times the price (a lone auction at a silly price is no market).
+AP.TAPE_DAYS, AP.TAPE_BUSY, AP.TAPE_MIN = 3, 10, 100
+function AP.Tape(ids, limit)
+    local M, today = ns.Market, ns.Market.Today()
+    limit = limit or AP.TAPE_MAX
+    local seen, mine, rest = {}, {}, {}
+    local function Entry(id, own)
+        if seen[id] then return nil end
+        local by, share, now, day = M.Change(id)
+        if not by or day < today - AP.TAPE_DAYS or math.abs(share) > 5 then return nil end
+        local name = KnownName(id)
+        if not name then return nil end
+        return { id = id, name = name, by = by, share = share, now = now, mine = own }
+    end
+    local function Bigger(a, b)
+        local x, y = math.abs(a.share), math.abs(b.share)
+        if x ~= y then return x > y end
+        return a.id < b.id
+    end
+    local function Mine(id)
+        local e = Entry(id, true)
+        seen[id] = true
+        if e then mine[#mine + 1] = e end
+    end
+    for _, id in ipairs(ids or {}) do Mine(id) end
+    for id in pairs(ns.db.ahLedger or {}) do Mine(id) end
+    table.sort(mine, Bigger)
+    for id in pairs(ns.db.auctionHistory or {}) do
+        local rec = ns.db.auction and ns.db.auction[id]
+        if rec and (rec.n or 0) >= AP.TAPE_BUSY then
+            local e = Entry(id, false)
+            if e and e.now >= AP.TAPE_MIN and math.abs(e.share) >= 0.03 then rest[#rest + 1] = e end
+        end
+    end
+    table.sort(rest, Bigger)
+    local out = {}
+    for _, e in ipairs(mine) do if #out < limit then out[#out + 1] = e end end
+    for _, e in ipairs(rest) do if #out < limit then out[#out + 1] = e end end
+    return out
+end
+
+-- A change in words: "+30c (+25%)" in green, "-1s 20c (-8%)" in red, "0%" in grey where it stood still
+function AP.ChangeText(by, share)
+    return ns.Market.ChangeText(by, share)                     -- (said the same under an item's tooltip)
+end
+
+-- The tape's text: each price as "Linen Cloth 1s 50c +30c (+25%)", one after the other
+function AP.TapeText(entries)
+    local parts = {}
+    for i, e in ipairs(entries or {}) do
+        parts[i] = (e.mine and "|cffffffff" or "|cffc9cdd6") .. e.name .. "|r " .. GREY .. ns.Money(e.now) .. "|r "
+            .. AP.ChangeText(e.by, e.share)
+    end
+    return table.concat(parts, "      ")
 end
 
 local function KeyName(key)
@@ -526,10 +705,29 @@ local function BuildView()
     view.scan = Chip(view.bar, "PADLSHOULDER", function() ns.Market:Scan() end)
     view.kept = Chip(view.bar, "PADRSHOULDER", function() AP:ShowKept() end)
     view.chartKind = Chip(view.bar, "PADRSTICK", function() AP:ChartKind() end)
+    view.mode = Chip(view.bar, "PADBACK", function() AP:Mode() end)
     view.leave = Chip(view.bar, "PAD2", function() AP:HideView() end)
     view.amount = Chip(view.bar, "PADDRIGHT", function() AP:Amounts(1) end)   -- (d-pad left: one fewer)
     view.amount.glyph = "<>"                                  -- the d-pad, left and right, on every controller
-    view.chips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.chartKind, view.leave }
+    view.chips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.chartKind,
+                   view.mode, view.leave }
+    -- the tape, over the actions: what it shows at its left, the prices running by beside it
+    view.tapeLabel = ns.FontString(view, 8, "LEFT")
+    view.tapeLabel:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+    view.tapeLabel:SetText(L["Since your last visit"])
+    OneLine(view.tapeLabel)
+    view.tape = CreateFrame("Frame", nil, view)
+    view.tape:SetHeight(TAPE_H)
+    if view.tape.SetClipsChildren and pcall(view.tape.SetClipsChildren, view.tape, true) then view.tape.clips = true end
+    view.tape.text = ns.FontString(view.tape, 9, "LEFT")
+    view.tape.text:SetPoint("LEFT", view.tape, "LEFT", 0, 0)
+    view.tape.text:SetTextColor(unpack(C.text))
+    OneLine(view.tape.text)
+    view.tape.one = ns.FontString(view.tape, 9, "LEFT")       -- never seen: measures one round of the tape
+    view.tape.one:SetPoint("LEFT", view.tape, "LEFT", 0, 0)
+    view.tape.one:SetAlpha(0)
+    OneLine(view.tape.one)
+    view.tapeLabel:Hide(); view.tape:Hide()
     view.empty = ns.FontString(view, 10, "CENTER")
     view.empty:SetPoint("CENTER", view, "CENTER", 0, 10)
     view.empty:SetTextColor(unpack(C.muted))
@@ -588,7 +786,25 @@ local function BuildPane()
     pane.chart.empty:SetPoint("TOP", pane.chart, "TOP", 0, -4)
     pane.chart.empty:SetWidth(cw - 20)
     pane.chart.empty:SetTextColor(unpack(C.muted))
-    pane.caption = ns.FontString(pane, 8, "LEFT")            -- what the chart shows
+    -- the prices down its right side: the highest and lowest it shows, each on a faint line of its own, and
+    -- the last price at its own height, in the colour of its last move
+    pane.chart.grid = {}
+    for i, name in ipairs({ "hi", "lo" }) do
+        local g = pane.chart:CreateTexture(nil, "BORDER")
+        g:SetHeight(1)
+        g:SetColorTexture(1, 1, 1, 0.09)
+        g:Hide()
+        pane.chart.grid[i] = g
+        local fs = ns.FontString(pane.chart, 7, "RIGHT")
+        fs:SetTextColor(unpack(C.muted))
+        OneLine(fs)
+        fs:Hide()
+        pane.chart[name] = fs
+    end
+    pane.chart.tag = ns.FontString(pane.chart, 8, "RIGHT")
+    OneLine(pane.chart.tag)
+    pane.chart.tag:Hide()
+    pane.caption =ns.FontString(pane, 8, "LEFT")            -- what the chart shows
     pane.caption:SetPoint("TOPLEFT", pane.chart, "BOTTOMLEFT", 0, -3)
     pane.caption:SetWidth(cw)
     pane.caption:SetTextColor(unpack(C.muted))
@@ -669,9 +885,11 @@ end
 -- The price chart, one of two (switched with ahCandles, R3 on the Market):
 --   a line: the day's lowest price over the last 30 days, each day joined to the next, green where it went up,
 --   red where it went down; today's point in gold, the usual price as a pale level line across.
---   candles: a candle a day for the last 7 days, a thin wick from the day's lowest to its highest read, a body
---   from where it opened to where it closed: green when it closed higher than it opened, red lower.
--- With one day of prices so far it says so.
+--   candles: a candle for each of the last 14 days you read prices on, side by side, the last at the right: a
+--   thin wick from the day's lowest to its highest read, a body from where it opened to where it closed, green
+--   when it closed higher, red lower. A day read once opens where the day before closed (Market.Candles).
+-- Both fill the chart with the prices they show (not from nothing up), with the highest, the lowest and the
+-- last price down the right side. With one day of prices so far it says so.
 local function Way(from, to)
     if to > from then return "up", UP elseif to < from then return "down", DOWN end
     return "flat", FLAT
@@ -712,54 +930,98 @@ local function Candle(chart, i)
     return k
 end
 
-local function Level(chart, y)                                   -- the usual price, across
+-- The prices run down the chart's right side (AXIS wide); the days are drawn in what is left of it
+local AXIS = 46
+local function PlotWidth(chart) return math.max(60, (chart:GetWidth() or 296) - AXIS) end
+
+local function Level(chart, y)                                   -- the usual price, across the days
     chart.usual:ClearAllPoints()
     chart.usual:SetPoint("BOTTOMLEFT", chart, "BOTTOMLEFT", 0, y)
-    chart.usual:SetPoint("BOTTOMRIGHT", chart, "BOTTOMRIGHT", 0, y)
+    chart.usual:SetPoint("BOTTOMRIGHT", chart, "BOTTOMRIGHT", -AXIS, y)
     chart.usual:Show()
 end
 
-local function Candles(chart, id, usual)
-    local list = ns.Market.Candles(id, 7)
-    if #list == 0 then
-        chart.empty:SetText(L["No prices in the last 7 days."])
-        chart.empty:Show()
-        return
+-- What the chart spans, bottom to top: the prices it shows (and the usual price) with a little room over and
+-- under, so a move fills the chart instead of lying flat along its top
+local function Span(lo, hi, usual)
+    if usual then lo, hi = math.min(lo, usual), math.max(hi, usual) end
+    local room = math.max((hi - lo) * 0.12, hi * 0.04, 1)
+    return math.max(0, lo - room), hi + room
+end
+
+-- A price short enough for the chart's side: its two biggest coins ("1g 20s", "45s 10c")
+local function Short(v)
+    v = math.floor(v + 0.5)
+    if v >= 10000 then
+        local g, s = math.floor(v / 10000), math.floor(v / 100) % 100
+        return s > 0 and (g .. "g " .. s .. "s") or (g .. "g")
     end
-    local lo, hi = math.huge, 0                                  -- the week's own range, so a move shows
+    return ns.Money(v)
+end
+AP.Short = Short
+
+-- Down the right side: the highest and the lowest price shown, each level with a faint line across, and the
+-- last price at its own height in the colour of its last move. A label the last price would sit on gives way.
+local function Axis(chart, Y, lo, hi, last, colour)
+    local yl = Y(last)
+    for i, at in ipairs({ { "hi", hi }, { "lo", lo } }) do
+        local fs, g, y = chart[at[1]], chart.grid[i], Y(at[2])
+        g:ClearAllPoints()
+        g:SetPoint("BOTTOMLEFT", chart, "BOTTOMLEFT", 0, y)
+        g:SetPoint("BOTTOMRIGHT", chart, "BOTTOMRIGHT", -AXIS, y)
+        g:Show()
+        fs:ClearAllPoints()
+        fs:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, y)
+        fs:SetText(Short(at[2]))
+        if math.abs(y - yl) < 10 then fs:Hide() else fs:Show() end
+    end
+    chart.tag:ClearAllPoints()
+    chart.tag:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, yl)
+    chart.tag:SetText(Short(last))
+    chart.tag:SetTextColor(colour[1], colour[2], colour[3])
+    chart.tag:Show()
+end
+
+local function Candles(chart, id, usual)
+    local list = ns.Market.Candles(id, 14)
+    if #list == 0 then return end
+    local lo, hi = math.huge, 0                                  -- the candles' own range, so a move shows
     for _, c in ipairs(list) do
         if c.l < lo then lo = c.l end
         if c.h > hi then hi = c.h end
     end
-    if usual then lo, hi = math.min(lo, usual), math.max(hi, usual) end
-    local room = math.max((hi - lo) * 0.1, hi * 0.05, 1)
-    lo, hi = math.max(0, lo - room), hi + room
-    local w, tall, today = chart:GetWidth() or 296, chart.height, ns.Market.Today()
-    local slot = w / 7
-    local function Y(v) return tall * (v - lo) / (hi - lo) end
+    local low, high = Span(lo, hi, usual)
+    local w, tall, today = PlotWidth(chart), chart.height, ns.Market.Today()
+    -- side by side, the last at the right; a week's width at least, so a few candles are not drawn fat
+    local slot = w / math.max(#list, 7)
+    local wide = math.max(3, math.floor(slot * 0.62))
+    local function Y(v) return tall * (v - low) / (high - low) end
+    local last, lastColour
     for i, c in ipairs(list) do
-        local x = slot * (7 - (today - c.d) - 0.5)
+        local x = w - slot * (#list - i + 0.5)
         local way, colour = Way(c.o, c.c)
         local k = Candle(chart, i)
         k.way, k.d = way, c.d
-        local a = c.d == today and 1 or 0.85
+        local a = (c.d == today or i == #list) and 1 or 0.82
         k.wick:ClearAllPoints()
         k.wick:SetPoint("BOTTOM", chart, "BOTTOMLEFT", x, Y(c.l))
-        k.wick:SetHeight(math.max(1, Y(c.h) - Y(c.l)))
-        k.wick:SetColorTexture(colour[1], colour[2], colour[3], a * 0.8)
+        k.wick:SetSize(1, math.max(1, Y(c.h) - Y(c.l)))
+        k.wick:SetColorTexture(colour[1], colour[2], colour[3], a)
         local bottom, top = math.min(c.o, c.c), math.max(c.o, c.c)
         k.body:ClearAllPoints()
         k.body:SetPoint("BOTTOM", chart, "BOTTOMLEFT", x, Y(bottom))
-        k.body:SetSize(math.max(4, math.floor(slot * 0.5)), math.max(2, Y(top) - Y(bottom)))
+        k.body:SetSize(wide, math.max(2, Y(top) - Y(bottom)))
         k.body:SetColorTexture(colour[1], colour[2], colour[3], a)
         k.wick:Show()
         k.body:Show()
+        last, lastColour = c.c, colour
     end
     if #list == 1 then
         chart.empty:SetText(L["One day of prices so far: a candle comes each day you visit the auction house."])
         chart.empty:Show()
     end
     if usual then Level(chart, Y(usual)) end
+    Axis(chart, Y, lo, hi, last, lastColour)
 end
 
 local function Chart(id)
@@ -772,35 +1034,47 @@ local function Chart(id)
     for _, l in pairs(chart.lines or {}) do if l then l:Hide() end end
     for _, d in pairs(chart.dots or {}) do d:Hide() end
     for _, k in pairs(chart.candles or {}) do k.wick:Hide(); k.body:Hide() end
+    for _, g in ipairs(chart.grid) do g:Hide() end
+    chart.hi:Hide(); chart.lo:Hide(); chart.tag:Hide()
     chart.usual:Hide()
-    pane.caption:SetText(ns.db.ahCandles and L["7 days, a candle a day: green closed higher, red lower"]
+    pane.caption:SetText(ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"]
         or L["30 days, the day's lowest: green up, red down"])
     if top == 0 then chart.empty:SetText(L["No price history yet: read the auction house on a few days."]); chart.empty:Show(); return end
     chart.empty:Hide()
     local usual = ns.Market.Usual(id, 7)
     if ns.db.ahCandles then Candles(chart, id, usual); return end
     if LinePiece(chart, 1) then                               -- a line, where this game draws lines
-        local w = chart:GetWidth() or 300
-        local span = math.max(top, usual or 0) * 1.15
-        local points = {}
+        local w = PlotWidth(chart)
+        local points, lo, hi = {}, math.huge, 0
         for _, e in ipairs(h) do
             local back = today - e.d
             if back >= 0 and back < 30 then
-                points[#points + 1] = { x = w * (29 - back) / 29, y = chart.height * e.p / span, p = e.p, today = back == 0 }
+                points[#points + 1] = { x = w * (29 - back) / 29, p = e.p, today = back == 0 }
+                lo, hi = math.min(lo, e.p), math.max(hi, e.p)
             end
         end
+        if #points == 0 then
+            chart.empty:SetText(L["No price history yet: read the auction house on a few days."])
+            chart.empty:Show()
+            return
+        end
+        local low, high = Span(lo, hi, usual)
+        local function Y(v) return chart.height * (v - low) / (high - low) end
         table.sort(points, function(a, b) return a.x < b.x end)
+        local lastColour = FLAT
         for i, pt in ipairs(points) do
+            pt.y = Y(pt.p)
             local d = Dot(chart, i)
             d:ClearAllPoints()
             d:SetPoint("CENTER", chart, "BOTTOMLEFT", pt.x, pt.y)
             if pt.today then d:SetVertexColor(1, 0.85, 0.3, 1) else d:SetVertexColor(0.85, 0.87, 0.9, 1) end
             d:Show()
             if i > 1 then
+                local q = points[i - 1]
+                local way, colour = Way(q.p, pt.p)              -- each day's piece by where it went
+                lastColour = colour
                 local l = LinePiece(chart, i - 1)
                 if l then
-                    local q = points[i - 1]
-                    local way, colour = Way(q.p, pt.p)              -- each day's piece by where it went
                     l.way = way
                     l:SetColorTexture(colour[1], colour[2], colour[3], 0.95)
                     l:SetStartPoint("BOTTOMLEFT", chart, q.x, q.y)
@@ -813,7 +1087,8 @@ local function Chart(id)
             chart.empty:SetText(L["One day of prices so far: the line grows each day you visit the auction house."])
             chart.empty:Show()
         end
-        if usual then Level(chart, chart.height * usual / span) end
+        if usual then Level(chart, Y(usual)) end
+        Axis(chart, Y, lo, hi, points[#points].p, lastColour)
         return
     end
     local last                                                -- bars, where it does not
@@ -830,13 +1105,18 @@ local function Chart(id)
         end
         last = e.p
     end
-    if usual then Level(chart, chart.height * usual / top) end
+    if usual then
+        chart.usual:ClearAllPoints()
+        chart.usual:SetPoint("BOTTOMLEFT", chart, "BOTTOMLEFT", 0, chart.height * usual / top)
+        chart.usual:SetPoint("BOTTOMRIGHT", chart, "BOTTOMRIGHT", 0, chart.height * usual / top)
+        chart.usual:Show()
+    end
 end
 
 local function ItemName(e)
     local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
     local ok, name, _, quality = pcall(get, e.id)
-    return (ok and name) or ("item " .. e.id), ok and quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality] or nil
+    return (ok and name) or e.known or ("item " .. e.id), ok and quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality] or nil
 end
 
 local function Icon(e)
@@ -861,7 +1141,9 @@ end
 function AP.Facts(e)
     local M, money, dash = ns.Market, ns.MoneyColored, GREY .. "-|r"
     local lines = {}
-    if e.price then
+    if e.price and e.count == 0 then                              -- (one you sold before and carry none of)
+        lines[#lines + 1] = L["Would ask %s each"]:format(money(e.price))
+    elseif e.price then
         local n = AP.Amount(e)
         if n < e.count then
             lines[#lines + 1] = L["Asking %s each, %s for the %d you let go; %d stay with you"]:format(money(e.price),
@@ -877,11 +1159,17 @@ function AP.Facts(e)
     local lo, hi = AP.Range(e.id, 7)
     lines[#lines + 1] = L["Usual"] .. " " .. (usual and money(usual) or dash)
         .. (lo and (GREY .. "   " .. L["7 days: %s to %s"]:format(money(lo) .. GREY, money(hi) .. GREY) .. "|r") or "")
+    local by, share = M.Change(e.id)                              -- (as the tape says it)
+    if by then lines[#lines + 1] = L["Since your last visit"] .. " " .. AP.ChangeText(by, share) end
     local listings, quantity = M.Supply(e.id)
     if listings then lines[#lines + 1] = L["Up: %d auctions, %d items"]:format(listings, quantity or listings) end
     local vendor = M.Vendor(e.id)
-    lines[#lines + 1] = L["Vendor"] .. " " .. (vendor and L["%s each, %s for all %d"]:format(money(vendor),
-        money(vendor * e.count), e.count) or dash)
+    if e.count == 0 then
+        lines[#lines + 1] = L["Vendor"] .. " " .. (vendor and (money(vendor) .. " " .. L["each"]) or dash)
+    else
+        lines[#lines + 1] = L["Vendor"] .. " " .. (vendor and L["%s each, %s for all %d"]:format(money(vendor),
+            money(vendor * e.count), e.count) or dash)
+    end
     if e.chance then
         local said = {}
         for i, w in ipairs(e.odds or {}) do
@@ -936,6 +1224,14 @@ local function ShowPane(e)
         local list = {}
         for i, m in ipairs(e.want.mats or {}) do list[i] = ns.Professions.MatText(m) end
         why = L["Disenchant"] .. ":\n" .. table.concat(list, "\n")
+    end
+    if e.sale then                                                   -- your sales: how it did, and what to do
+        local word, reason, more = AP.SaleWords(e)
+        local list = { word, GREY .. reason .. "|r" }
+        if e.sale.back > 0 then list[#list + 1] = GREY .. L["%d came back unsold"]:format(e.sale.back) .. "|r" end
+        if more then list[#list + 1] = more end
+        if e.price and e.why then list[#list + 1] = GREY .. e.why .. "|r" end
+        why = table.concat(list, "\n")
     end
     pane.why:SetText(why)
     pane:SetHeight(math.floor(head + 8 + pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6 + TextH(pane.facts, #facts) + 8
@@ -1056,10 +1352,72 @@ function AP.Tip(e)
     pcall(tip.SetPoint, tip, point, to, theirs, x, y)
 end
 
+-- The header over your sales: how many of what you posted sell well, and about what they earned in all
+function AP.BookSays(list)
+    if #list == 0 then
+        return Voiced() and L["Nothing in my book under your name yet, friend. Post from here and I keep count."]
+            or L["Nothing posted from here yet: what you post from the Market is counted, and what of it sells."]
+    end
+    local good, earned = 0, 0
+    for _, e in ipairs(list) do
+        if e.sale.kind == "keep" then good = good + 1 end
+        earned = earned + (e.sale.earned or 0)
+    end
+    local text = (Voiced() and L["Your book, friend, best first: %d of %d sell well."]
+        or L["Your sales, best first: %d of %d sell well."]):format(good, #list)
+    if earned > 0 then text = text .. " " .. L["About %s earned in all."]:format(ns.MoneyColored(earned)) end
+    return text
+end
+
+-- The tape: over the actions (`foot` up from the Market's bottom), its label at the left and the prices
+-- beside it. They run by, right to left, round and round, where they are too many to fit and the game can
+-- cut them off at the tape's ends; otherwise (and with Reduce animations) they stand still, cut short.
+local function RunTape(text, foot)
+    local t, label = view.tape, view.tapeLabel
+    if text == "" or not ns.db.ahTicker then
+        t:Hide(); label:Hide()
+        t:SetScript("OnUpdate", nil)
+        t.said = nil
+        return
+    end
+    label:ClearAllPoints()
+    label:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", 12, foot + 3)
+    t:ClearAllPoints()
+    t:SetPoint("BOTTOMLEFT", label, "BOTTOMRIGHT", 10, -3)
+    t:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -12, foot)
+    label:Show(); t:Show()
+    local calm = ns.Calm and ns.Calm()
+    if t.said == text and t.calm == calm then return end      -- the same prices: it runs on from where it was
+    t.said, t.calm = text, calm
+    local gap = "      "
+    t.one:SetText(text .. gap)
+    local round = t.one.GetStringWidth and t.one:GetStringWidth()
+    local room = Measure(t, "GetWidth", 0)
+    t.text:ClearAllPoints()
+    t.text:SetPoint("LEFT", t, "LEFT", 0, 0)
+    if t.clips and not calm and type(round) == "number" and round > 0 and room > 0 and round > room then
+        t.text:SetWidth(round * 2 + 4)
+        t.text:SetText(text .. gap .. text .. gap)
+        t.round, t.x, t.running = round, 0, true
+        t:SetScript("OnUpdate", ns.Protect(function(self, dt)
+            self.x = self.x - (tonumber(dt) or 0) * AP.TAPE_SPEED
+            if -self.x >= self.round then self.x = self.x + self.round end
+            self.text:ClearAllPoints()
+            self.text:SetPoint("LEFT", self, "LEFT", self.x, 0)
+        end))
+    else
+        t.running = false
+        t:SetScript("OnUpdate", nil)
+        t.text:SetWidth(room > 0 and room or 560)
+        t.text:SetText(text)
+    end
+end
+
 function AP:Refresh()
     if not view or not view:IsShown() then return end
     local M = ns.Market
-    local list, hidden = AP.Sellable()
+    local list, hidden
+    if AP.book then list, hidden = AP.Book(), 0 else list, hidden = AP.Sellable() end
     AP.list, AP.hidden = list, hidden
     -- keep the item you had chosen under the cursor when the list changes around it
     if AP.selected then
@@ -1075,9 +1433,20 @@ function AP:Refresh()
     for _, e in ipairs(list) do if e.worth then worth = worth + 1 end end
     for _ in pairs(ns.db.auction or {}) do seen = seen + 1 end
     local read = ns.db.auctionReadAt or 0
-    view.status:SetText(AP.Sales(worth, #list - worth, #list))
+    view.status:SetText(AP.book and AP.BookSays(list) or AP.Sales(worth, #list - worth, #list))
     view.order:SetText(AP.Board(seen, read))
-    view.keptNote:SetText(AP.Kept(hidden))
+    view.keptNote:SetText(AP.book and "" or AP.Kept(hidden))
+    view.empty:SetText(AP.book and L["Nothing posted from here yet."] or L["Nothing in your bags can be sold here."])
+    -- the tape: what you carry and sold, then the movers; made again when prices were read or your bags changed
+    if not AP.book or not AP.bagIds then
+        AP.bagIds = {}
+        if not AP.book then for i, e in ipairs(list) do AP.bagIds[i] = e.id end end
+    end
+    local tapeKey = table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
+    if tapeKey ~= AP.tapeKey then
+        AP.tapeKey = tapeKey
+        AP.tapeText = ns.db.ahTicker and AP.TapeText(AP.Tape(AP.bagIds)) or ""
+    end
     view.pageText:SetText(pages > 1 and ("%d / %d"):format(AP.page, pages) or "")
     for i, r in ipairs(AP.rows) do
         local at = (AP.page - 1) * per + i
@@ -1086,14 +1455,21 @@ function AP:Refresh()
         if e then
             local name, q = ItemName(e)
             r.icon:SetTexture(Icon(e))
-            r.name:SetText(name .. GREY .. " x" .. e.count .. "|r")
+            r.name:SetText(name .. (e.count > 0 and (GREY .. " x" .. e.count .. "|r") or ""))
             if q then r.name:SetTextColor(q.r, q.g, q.b) else r.name:SetTextColor(unpack(C.text)) end
-            r.why:SetText(AP.Reason(e))
+            local good = e.worth
+            if e.sale then                                   -- your sales: how it did, and for a good one what next
+                local word, why, more = AP.SaleWords(e)
+                r.why:SetText(word .. GREY .. "  " .. why .. (more and ("  ·  " .. more) or "") .. "|r")
+                good = e.sale.kind == "keep"
+            else
+                r.why:SetText(AP.Reason(e))
+            end
             r.price:SetText(e.price and (ns.MoneyColored(e.price) .. GREY .. " " .. L["each"] .. "|r")
                 or (GREY .. L["no data"] .. "|r"))
             r.trend:SetText(TrendText(e.trend))
-            if e.worth then r.mark:Show() else r.mark:Hide() end
-            r.icon:SetAlpha(e.worth and 1 or 0.6)
+            if good then r.mark:Show() else r.mark:Hide() end
+            r.icon:SetAlpha(good and 1 or 0.6)
             if at == AP.index then r.hl:Show() else r.hl:Hide() end
             r:Show()
         else
@@ -1104,13 +1480,15 @@ function AP:Refresh()
     ChipSays(view.strategy, quick and L["Quick sale"] or L["Patient"])
     ChipSays(view.duration, DURATIONS[ns.db.ahDuration or 2])
     ChipSays(view.scan, L["Read all prices"])
-    ChipSays(view.kept, ns.db.ahShowKept and L["Hide kept"] or L["Show kept"])
+    ChipSays(view.kept, ns.db.ahShowKept and L["Hide kept"] or L["Show kept"], not AP.book)
+    ChipSays(view.mode, AP.book and L["Your bags"] or L["Your sales"])
     ChipSays(view.chartKind, ns.db.ahCandles and L["Line"] or L["Candles"])
     ChipSays(view.leave, L["Back"])
     if not chosen then
         view.empty:Show()
         ChipSays(view.post, L["Post"], false)
-        LayoutBar(view.bar, view.chips)
+        ChipSays(view.amount, L["%d of %d"]:format(0, 0), false)
+        RunTape(AP.tapeText or "", 8 + LayoutBar(view.bar, view.chips) + 5)
         ShowPane(nil)
         AP.Tip(nil)
         return
@@ -1118,7 +1496,7 @@ function AP:Refresh()
     view.empty:Hide()
     local amount = AP.Amount(chosen)
     ChipSays(view.amount, L["%d of %d"]:format(amount, chosen.count), chosen.count > 1)
-    if chosen.price then
+    if chosen.price and chosen.count > 0 then
         local n, rest = AP.WillPost(chosen)
         if amount < chosen.count and rest == 0 then          -- fewer than you carry: how many of how many, each
             ChipSays(view.post, L["Post %d of %d for %s each"]:format(n, chosen.count, ns.MoneyColored(chosen.price)))
@@ -1130,7 +1508,7 @@ function AP:Refresh()
     else
         ChipSays(view.post, L["Post"], false)
     end
-    LayoutBar(view.bar, view.chips)
+    RunTape(AP.tapeText or "", 8 + LayoutBar(view.bar, view.chips) + 5)
     ShowPane(chosen)
     AP.Tip(chosen)                                           -- after the pane: placed clear of its chart
 end
@@ -1170,7 +1548,15 @@ function AP:Amounts(way)
     self:Refresh()
 end
 
--- The price chart: a candle a day for a week, or the line of a month's lowest prices
+-- Your bags (what to sell of what you carry) or your sales (what you posted from here before, and how it did).
+-- The cursor starts at the top of the other list.
+function AP:Mode()
+    AP.book = not AP.book
+    self.index, self.selected = 1, nil
+    self:Refresh()
+end
+
+-- The price chart: a candle for each day you visited, or the line of a month's lowest prices
 function AP:ChartKind()
     ns.db.ahCandles = not ns.db.ahCandles
     self:Refresh()
@@ -1187,7 +1573,8 @@ function AP:Pad(button)
     elseif button == "PAD1" then self:Post()
     elseif button == "PAD3" then self:Strategy()
     elseif button == "PAD4" then self:Duration()
-    elseif button == "PADRSHOULDER" then self:ShowKept()
+    elseif button == "PADRSHOULDER" then if not AP.book then self:ShowKept() end
+    elseif button == "PADBACK" then self:Mode()
     elseif button == "PADLSHOULDER" then ns.Market:Scan()
     elseif button == "PADRSTICK" then self:ChartKind()
     elseif button == "PAD2" then self:HideView()
@@ -1216,13 +1603,15 @@ local function Ledger(e, n, lots)
     end
     rec.posted = (rec.posted or 0) + n
     rec.lots = (rec.lots or 0) + (lots or 1)
+    rec.asked = (rec.asked or 0) + (e.price or 0) * n       -- (what a sale of it earns is reckoned from these)
+    rec.al = (rec.al or 0) + (lots or 1)
     rec.name = ItemName(e)
     rec.t = time and time() or 0
 end
 
 function AP:Post()
     local e = self.chosen
-    if not (e and e.price) then return false end
+    if not (e and e.price and e.count > 0 and e.bag) then return false end   -- (your sales: none on you to post)
     local dur = ns.db.ahDuration or 2
     local AH = C_AuctionHouse
     local ok, err, n, lots
@@ -1262,23 +1651,36 @@ function AP:Post()
     return ok
 end
 
--- A sale of yours (the game says so in the chat: "A buyer has been found for your auction of %s."): counted
--- for the item of that name you posted here
-local soldPattern
-function AP.Sold(msg)
-    if type(msg) ~= "string" or ns.IsSecret(msg) or type(ERR_AUCTION_SOLD_S) ~= "string" then return nil end
-    if not soldPattern then
-        soldPattern = "^" .. ERR_AUCTION_SOLD_S:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.+)") .. "$"
+-- A sale of yours (the game says so in the chat: "A buyer has been found for your auction of %s."), or an
+-- auction of yours that came back ("Your auction of %s has expired."): counted for the item of that name you
+-- posted here
+local patterns = {}
+local function Named(msg, format)
+    if type(msg) ~= "string" or ns.IsSecret(msg) or type(format) ~= "string" then return nil end
+    if not patterns[format] then
+        patterns[format] = "^" .. format:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.+)") .. "$"
     end
-    local name = msg:match(soldPattern)
+    local name = msg:match(patterns[format])
     if not name then return nil end
     for id, rec in pairs(ns.db.ahLedger or {}) do
-        if rec.name == name then
-            rec.sold = (rec.sold or 0) + 1
-            return id
-        end
+        if rec.name == name then return id, rec end
     end
     return nil
+end
+
+function AP.Sold(msg)
+    local id, rec = Named(msg, ERR_AUCTION_SOLD_S)
+    if not id then return nil end
+    rec.sold = (rec.sold or 0) + 1
+    rec.soldAt = time and time() or 0
+    return id
+end
+
+function AP.Expired(msg)
+    local id, rec = Named(msg, ERR_AUCTION_EXPIRED_S)
+    if not id then return nil end
+    rec.back = (rec.back or 0) + 1
+    return id
 end
 
 ---------------------------------------------------------------------------
@@ -1323,7 +1725,8 @@ function AP:ShowView()
         height, width = 480, 720
     end
     Layout(width)
-    self.perPage = math.max(3, math.min(MAX_ROWS, math.floor((height - TOP - FOOT) / ROW)))
+    local foot = FOOT + (ns.db.ahTicker and (TAPE_H + 2) or 0)   -- (the tape, over the actions)
+    self.perPage = math.max(3, math.min(MAX_ROWS, math.floor((height - TOP - foot) / ROW)))
     local opening = not view:IsShown()
     if opening then self.voice = math.random(0, 59) end      -- the Broker's way of saying things, this visit
     view:Show()
@@ -1339,6 +1742,7 @@ function AP:HideView()
     if view then view:Hide() end
     if self.keys then self.keys:Set(false) end
     if pane then pane:Hide() end
+    AP.book = nil                                            -- (it opens on your bags)
     TabLook()
 end
 
@@ -1366,7 +1770,9 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, arg)
     elseif event == "BAG_UPDATE_DELAYED" then
         AP.want = {}                                         -- what you carry changed: all of each again
         AP:Refresh()
-    elseif event == "CHAT_MSG_SYSTEM" then AP.Sold(arg) end
+    elseif event == "CHAT_MSG_SYSTEM" then
+        if AP.Sold(arg) or AP.Expired(arg) then AP:Refresh() end
+    end
 end))
 
 function AP:Apply(run)

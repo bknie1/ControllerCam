@@ -16,11 +16,13 @@ draw our look over the game's party and raid frames (their targeting and options
 Stylized numbers on you
 the damage and healing you take pop like your own hits, instead of the game's scrolling text (follows the game's option for combat text on you)
 Abilities ready
-when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar: its name in bold red in the middle of the screen for a moment
+when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar, it calls out in red at the top of your cooldown callouts and stays there while it can be used
 Cooldowns coming back
 your key abilities rise and grow beside your character in the last two seconds of their cooldown, then pop gold the moment they are ready (in place of a cooldown bar)
 Buffs wearing off
 a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) calls out with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early
+Stacks at full
+when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it
 Big moments
 a burst is pinned big and golden in the middle of the screen: crits landing back to back, each within a second of the last (a double swing, Judgement and Holy Strike together), with what they did together (at most twice a fight)
 Rumble: your key abilities
@@ -45,6 +47,8 @@ One-button fishing
 with a fishing pole in your hands: your interact button to cast your line whenever there is nothing to interact with, and again to hook the fish when the float bobs; the catch is taken for you. B to put the pole away and take your weapons back
 Fish journal
 every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)
+Field guide
+a book of every fish, herb, ore and hide: where each is found (by repute, and by what you take yourself, counted place by place), the skill it takes and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
 Fishing interface
 with a fishing pole in your hands: the fish of the water you stand at (the ones you have not landed here stay hidden), your Fishing skill and what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches
 Narrative: characters in the windows
@@ -57,6 +61,10 @@ Cinematic flights
 on a flight master's flight the screen turns to film: black bars, the HUD faded back, the camera drawn out wide and swinging slowly round you and your mount, with the flight bar in the top bar. The flight game, a window or a button steps out of it, and it bows out as you come in to land
 Flights: a game on the way
 on a flight a small game is offered under the flight bar, and one button starts it (only that button is taken until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way, grounding them for flight gold. The same button again is high altitude: the game is put away and the buttons are the game's again. Never in a fight, gone on landing
+Flight game: easy
+the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept
+Flight game size
+how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
 The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
@@ -100,6 +108,8 @@ Focus
 Vertical bars
 Breath with bubbles
 underwater, your breath as a bar of ours with bubbles rising off it: beside the vertical bars, under the player frame, or at the top of the screen
+Swing timer
+slim bars on your own frame that fill from one swing to the next, to time abilities and shots between them: main hand, ranged in its place while you shoot, and off hand with a second weapon. Each flashes as its blow goes out
 Current spec only
 Primary and secondary
 Any spec
@@ -107,6 +117,7 @@ not your armour type
 below what you wear
 deposited %d items
 took %d items out of the bank
+%d items stayed where they were: the game would not move them.
 sold %d items for %s (/cchud sold lists them)
 Nothing to sell.
 Open the bank first.
@@ -216,6 +227,7 @@ Bags sorted.
 Sort your bags (and the bank while it is open)
 Gold on this account: %s
 Hold R3 on an item to try it on, mark it, see its details or destroy it: the game's own bags have no button for these.
+All your characters: %s
 Item counts in tooltips
 an item's tooltip says how many you have in your bags and bank, and how many your other characters hold
 R3 sorts while your bags are open
@@ -232,6 +244,7 @@ Vendor
 Best
 Recipes
 Auction
+Since your last visit
 Crafting
 no price for %s yet
 Profit
@@ -241,6 +254,7 @@ Smelt into %s: %s each vs %s as it is
 Craft into %s: %s each vs %s as it is
 Smelting into %s isn't worth the effort: %s each vs %s as it is
 Crafting into %s isn't worth the effort: %s each vs %s as it is
+%s sells for %s at auction; you already hold the %s, so the other materials cost you %s
 %s sells for %s at auction; the other materials cost %s
 %s sells for %s at auction
 these prices are %d days old
@@ -395,6 +409,16 @@ Item actions: try on, mark, details or destroy the item you point at
 Hold R3 on an item for its actions
 while your bags or the bank are open, holding the right stick button on an item asks what to do with it: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's own bags and item menu stay as they are
 ask what to do with the item you point at: try on, mark, details, destroy
+The game kept your Soul Shards: destroy them from its own bags.
+The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings.
+Spare Soul Shards destroyed: %d
+Spare Soul Shards are kept: /cchud shards on destroys them.
+No Soul Shard is spare.
+Destroy spare Soul Shards
+Destroy spare Soul Shards (Warlock)
+Soul Shards over the number below are destroyed, and one whenever your soul bag is full so the next has room. Those in your other bags go first. Never in a fight. Nothing brings a destroyed shard back
+Soul Shards to keep
+with more Soul Shards than this in your bags, those over it are destroyed
 Full
 Subtle
 Classic
@@ -517,6 +541,15 @@ Your pet is getting hungry.
 Your pet is hungry: feed it.
 Pet hunger alert
 when your pet is content or unhappy (hungry): a piece of food near the top of the screen, small and pulsing while you play, softer with a line of words while the screen rests; once in chat and a sound when it is unhappy. Nothing for a happy pet
+%s sells bullets
+%s sells arrows
+You have %d left
+You have none left
+about %d yards away
+Low on ammunition near a seller (Hunter)
+with few arrows or bullets left, coming near a merchant who sells them says so near the top of the screen: who, how far and how many you have. You teach it as you play: a merchant is known once you have opened them, or by the line under their name (Bowyer, Gunsmith). Never in a fight
+Low on ammunition below
+how many arrows or bullets count as few: with fewer than this in your bags, a merchant near you who sells them is pointed out
 done
 %s completed
 Finishing up %s.
@@ -593,6 +626,10 @@ A form's own actions take the place of
 which cluster of your gamepad bar a form's or stance's own actions stand in for while you are in it (bear, cat, defensive stance...); this is the game's own Stance Bar setting, so the game does the switching, in a fight too
 Fill a form's own bar with its abilities
 the first time you shift into a form or stance, out of combat, the empty buttons of its own bar are filled with that form's abilities from your spellbook, so the form is ready to fight with; what is on it already stays, and what you take off afterwards stays off
+This spec starts with the gamepad bar you have now. From here on each spec keeps its own: rearrange this one and the other stays as it was.
+Your gamepad bar is back as you left it in this spec.
+Each spec its own gamepad bar
+the game keeps one gamepad bar for both of your specs; with this, the whole bar (all three sets and each form's own actions) is remembered for each spec and put back when you switch, so you never rearrange it by hand
 Auto
 Generic
 the game's own
@@ -862,7 +899,7 @@ Out of a fight
 Controller
 What rumbles
 Camera
-Forms and stances
+Forms, stances and specs
 Cooldowns
 What fades
 Which frames
@@ -1065,7 +1102,7 @@ Fishing mode: off.
 Fishing: %s to cast
 No bait: %s twice to use %s
 %s to put the pole away
-%s to fish again
+%s Fishing mode
 Fishing mode: %s to cast your line, and again to hook the fish when the float bobs.
 %s to hook, %s to cast again
 Fishing mode needs a fishing pole in your hands.
@@ -1160,12 +1197,12 @@ Bait %s
 No bait
 Caught %d
 A curious one: +%d%%
-Keep your lure beside the fish
 %s: back to the game
 %s: a game while the float is out
 Next catch +%d%%
-Hold %s: the lure runs along the line
 %d in a row
+Keep your lure beside the fish
+Hold %s: the lure runs along the line
 %s: put it away
 The fishing game is off: /cchud fishgame on
 The fishing game is played with a fishing pole in your hands.
@@ -1251,6 +1288,7 @@ Clear a round to bank its gold: shot down, it is lost  ·  %s %s upgrades
 %s %s %d: %s, %d gold
 %s next
 %d gold to spend
+Easy
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly again from round 1
@@ -1283,6 +1321,62 @@ Always
 Too far
 Healer's party and raid
 in a party: your party beside your character, each with the button that targets them; in a raid: slimmer frames. Each shows only how much healing they need, a debuff you can cure, and whether they are in range
+the open sea, along the shore
+lakes and rivers
+a school of them in the water gives nothing else
+only from the schools that gather in lakes and rivers
+bites after dark
+bites by day
+in the cold months only
+in the warm months only
+a rare vein among the common ones
+found now and then inside other herbs
+comes out of the vein with the ore
+grows in caves
+grows among graves
+grows under water, along the shore
+found nowhere else
+Mining
+%d%% of your %d here
+none in your %d here
+%d taken here so far
+by repute
+needs %s %d
+some get away below %d
+Beasts are everywhere: no one place is best.
+Nobody has told the guide where. Take one, and it will remember the place.
+%d in the bank
+%d on your other characters
+You hold %d
+%s: not learned on this character
+Needs %s %d (yours: %d)
+usually %s
+no price yet
+Sell: %d to hand, about %s
+Gather: %s each
+Make: %s over its materials
+They sell for %s each: about %s for the lot, after the house's cut.
+Sells for %s each at the auction house.
+A price for each one, not gold by the hour: how fast they come is yours to find out.
+after the house's cut
+Made with your %s.
+Few prices to go by yet. Visit an auction house, and this page fills in.
+What pays, by the prices you last saw at the auction house.
+%d things you could gather have no price yet.
+Money
+Herbs
+Ore
+Hides
+By repute: what gatherers say of the old world. What you take yourself sets it right.
+Where
+Page
+Further
+Letter
+By name
+By price
+Switch the farm list on first, in the HUD's options.
+The field guide has nothing by that name.
+open or close the field guide: fish, herbs, ore and hides, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)
@@ -1297,16 +1391,28 @@ Long odds, friend (%d%%)
 +%s over a vendor
 no price known yet
 a vendor pays as much
+post the %d you carry
+none on you: make more, %s each after materials
+none on you: farm more
+%d of %d auctions sold
+about %s earned
+Keep selling
+Sells slowly
+ask less, or post fewer at a time
+Stop posting it
+the deposits cost more than it brings
+the rest may still be up
+Too soon to tell
 The Broker
 Market
 every coin counted, friend
 Nothing in your bags can be sold here.
-No prices in the last 7 days.
 One day of prices so far: a candle comes each day you visit the auction house.
-7 days, a candle a day: green closed higher, red lower
+Each visit a candle: green closed higher, red lower
 30 days, the day's lowest: green up, red down
 No price history yet: read the auction house on a few days.
 One day of prices so far: the line grows each day you visit the auction house.
+Would ask %s each
 Asking %s each, %s for the %d you let go; %d stay with you
 Asking %s each, %s for all %d
 Lowest
@@ -1314,9 +1420,11 @@ read %s
 Usual
 7 days: %s to %s
 Up: %d auctions, %d items
+each
 %s each, %s for all %d
 You posted %d here, %d auctions sold
 No price known: read the auction house first.
+%d came back unsold
 Nothing in your bags to sell here.
 Nothing sells better here than at a vendor today; %d might, with patience.
 Best first: %d sell better here than at a vendor, %d more with patience.
@@ -1344,13 +1452,20 @@ Your keepers are on the list too. %s tucks them away.
 Showing what you keep as well. %s hides it again.
 %d kept back: trade goods, gear to wear, things you marked. %s shows them.
 Set %d aside for your crafts, your back and your marks. %s if you want them.
-each
+Nothing in my book under your name yet, friend. Post from here and I keep count.
+Nothing posted from here yet: what you post from the Market is counted, and what of it sells.
+Your book, friend, best first: %d of %d sell well.
+Your sales, best first: %d of %d sell well.
+About %s earned in all.
+Nothing posted from here yet.
 no data
 Quick sale
 Patient
 Read all prices
 Hide kept
 Show kept
+Your bags
+Your sales
 Line
 Candles
 Post
@@ -1366,12 +1481,15 @@ a goblin auctioneer says one short line, from the game's own sounds, when the Ma
 Market: show what you keep
 the Market lists what you keep too: what your professions still learn from or make into something worth more, and what you marked to keep; off: only what you would sell
 Market: price chart as candles
-the Market's price chart is a candle a day for the last 7 days (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days
+the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days
+Market: price tape
+a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape
 open or close the Market (a tab of the auction house)
 which auction house this client has (for troubleshooting)
 farm
 vendor
 auction
+Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay.
 Sells well: about %s profit each (%s at auction after the cut, materials %s).
 [by auction]
 [slow farm]
@@ -1875,15 +1993,20 @@ Looking through your collection...
 Your outfit is back as it was.
 %s: %d of %d pieces put on.
 %d would not go on this outfit.
+One complete set
 One set you have pieces of
+%d complete sets
 %d sets you have pieces of
 you can't wear this
 missing
 All %d pieces
 %d of %d pieces
 Missing: %s
+No complete sets yet. %s shows all your sets.
 No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.
 Undo
+Show all sets
+Complete sets only
 Delete the custom set %s? It can't be brought back.
 Delete
 Point at a custom set first.

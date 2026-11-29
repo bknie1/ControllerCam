@@ -277,10 +277,12 @@ ns.RegisterModule("numbers", N)
 ---------------------------------------------------------------------------
 -- Abilities ready: when an ability that only a moment allows becomes usable (Mongoose Bite after a dodge or
 -- from Expose Prey, Overpower after a dodge, Revenge after a block, Riposte after a parry, Counterattack...) or
--- when the game lights one up on the action bar, its name in bold red right where you look: just above the
--- aiming dot in the middle of the screen (the controller's cursor while the camera is yours), for about
--- a second and a half. Seen two ways, whichever the game gives first: the spell turning usable, or its glow on the bar. Only
--- what you know; nothing is pressed or bound.
+-- when the game lights one up on the action bar, it calls out with your cooldowns (further down), at the top
+-- of their stack: its icon and its name in red, popping, and pinned there for as long as its moment lasts (it
+-- can still be used), RA.PIN at most; then it holds its beat and fades. The aiming dot pops with it. Seen two
+-- ways, whichever the game gives first: the spell turning usable, or its glow on the bar. Only what you know;
+-- nothing is pressed or bound. (It used to be written big over the aiming dot, in the middle of the screen:
+-- that place is left to the big moments now.)
 ---------------------------------------------------------------------------
 local RA = { active = false, state = {} }
 N.Ready = RA
@@ -292,10 +294,7 @@ RA.REACTIVE = {
     { 14251 },                                               -- Riposte (you parried)
     { 19306, 20909, 20910 },                                 -- Counterattack (you parried)
 }
-RA.LIFE, RA.POP, RA.FADE = 1.6, 0.12, 0.5      -- held a second and a half: a quick pop, a gentle fade
-RA.RAISE = 0.1                     -- the aiming dot: this share of the screen's height above its middle
-RA.ABOVE = 34                      -- and the name this far above the dot
-RA.OVER = 26                       -- the name's middle this far above the top of the game's reticle, when it shows
+RA.PIN = 15                        -- pinned this long at most (a moment the game never said was over)
 RA.COLOR = { 1, 0.18, 0.14 }
 
 local function SpellName(id)
@@ -339,50 +338,21 @@ function RA.Usable(name)
     return ok and ns.Yes(usable) or false
 end
 
-local alert, since
-local function Alert()
-    if alert then return alert end
-    alert = CreateFrame("Frame", nil, UIParent)
-    alert:SetSize(10, 10)
-    alert:SetFrameStrata("HIGH")
-    alert.text = alert:CreateFontString(nil, "OVERLAY")
-    alert.text:SetPoint("CENTER", alert, "CENTER", 0, 0)
-    alert.text:SetShadowColor(0, 0, 0, 0.9)
-    alert.text:SetShadowOffset(1, -1)
-    alert:Hide()
-    alert:SetScript("OnUpdate", ns.Protect(function(self, dt)
-        since = since + dt
-        if since >= RA.LIFE then self:Hide(); return end
-        local calm = ns.Calm and ns.Calm()
-        local k = (not calm and since < RA.POP) and (1.5 - 0.5 * since / RA.POP) or 1      -- a quick pop, then still
-        self:SetScale(k)
-        local out = since - (RA.LIFE - RA.FADE)
-        self:SetAlpha(out > 0 and math.max(0, 1 - out / RA.FADE) or 1)
-    end))
-    RA.alert = alert
-    return alert
-end
-
+-- It calls out at the top of the cooldown callouts, and stays while its moment lasts (st.on, RC's Look)
 function RA:Show(name)
-    local a = Alert()
-    local okH, h = pcall(UIParent.GetHeight, UIParent)
-    h = (okH and type(h) == "number" and not ns.IsSecret(h)) and h or 768
-    a:ClearAllPoints()
-    local dot = ns.Reticle and ns.Reticle.Game()
-    local okV, seen = pcall(function() return dot and dot:IsVisible() end)
-    if okV and ns.Yes(seen) then
-        a:SetPoint("CENTER", dot, "TOP", 0, RA.OVER)                          -- just above the game's aiming dot
-    else
-        a:SetPoint("CENTER", UIParent, "CENTER", 0, h * RA.RAISE + RA.ABOVE)  -- (where it usually sits)
-    end
+    local RC = N.Soon
+    local st = self.state[name]
+    if not (st and RC and RC.active and RC.Start) then return end
     if ns.Reticle then ns.Reticle:Pop() end
-    a.text:SetFont(Font(), 24, "THICKOUTLINE")
-    a.text:SetTextColor(RA.COLOR[1], RA.COLOR[2], RA.COLOR[3], 1)
-    a.text:SetText(name)
-    since = 0
-    a:SetScale(1)
-    a:SetAlpha(1)
-    a:Show()
+    local now = GetTime()
+    if not st.icon then
+        local get = (C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture
+        local ok, tex = pcall(get or error, name)
+        st.icon = ok and ns.Plain(tex) or nil
+    end
+    st.name, st.kind, st.color = name, "now", RA.COLOR
+    st.gen, st.readyAt, st.till = (st.gen or 0) + 1, now, now + RA.PIN
+    RC.Start(st)
     self.shown = (self.shown or 0) + 1
     self.lastName = name
 end
@@ -391,8 +361,9 @@ end
 local function Moment(name, now)
     local st = RA.state[name]
     if not st then st = {}; RA.state[name] = st end
-    if not st.on then RA:Show(name) end
+    local fresh = not st.on
     st.on = true
+    if fresh then RA:Show(name) end
 end
 
 local watch = CreateFrame("Frame")
@@ -427,9 +398,9 @@ function RA:Apply(run)
     elseif not want and self.active then
         self.active = false
         watch:UnregisterAllEvents()
-        if alert then alert:Hide() end
     end
     self.known = want and RA.Known() or {}
+    for _, st in pairs(self.state) do st.on = false end             -- (what is called out is let go)
     self.state = {}
     for _, name in ipairs(self.known) do                         -- usable already: not news
         if RA.Usable(name) then self.state[name] = { on = true } end
@@ -481,6 +452,7 @@ RC.QUEUE = 0.4                     -- at most this early (the game's spell queue
 RC.FADED = { 1, 0.38, 0.28 }       -- a buff of yours that wore off: its name in red, its icon grey
 RC.BUFF_MAX = 600                  -- buffs lasting longer than this are not watched (Righteous Fury, a mount...)
 RC.SIDE = { 150, -40 }             -- with the vertical bars off: right of your character
+RC.PINNED = { full = true, now = true }   -- kinds that go to the top of the stack and stay while held (Look)
 RC.MIRROR = 0.6                    -- how far right, as a share of how far left the bars sit (nearer your character)
 local READ = 0.1                   -- how often the cooldowns are read
 
@@ -633,9 +605,15 @@ function RC.Cast(spellID)
             end
         end
     end
+    -- a Seal put on: in a fight its cast is all the game tells of it (Paladin Seals, below)
+    if ns.db.soonBuffs and RC.IsSeal(spellID, name) then
+        RC.SealOn(spellID, name, now)
+        return
+    end
     -- a buff of yours cast again while the game keeps its time to itself: it lasts from now as long as before
+    -- (not a Seal: what is cast under its name and isn't one put on is its strike)
     local b = name and RC.buffs[name]
-    if b and b.present and b.hidden and b.dur then
+    if b and not b.seal and b.present and b.hidden and b.dur then
         b.castAt, b.readyAt, b.gen = now, now + b.dur, b.gen + 1
     end
 end
@@ -774,8 +752,8 @@ local function Start(t)
     local w = Widget()
     w.icon:SetTexture(t.icon or 134400)
     w.text:SetFont(Font(), RC.SIZE, "OUTLINE")
-    w.text:SetText(t.name)
-    local early = t.kind == "fade" and 0 or RC.Early()
+    w.text:SetText(t.label or t.name)
+    local early = (t.kind == "fade" or RC.PINNED[t.kind]) and 0 or RC.Early()
     if w.icon.SetDesaturated then w.icon:SetDesaturated(false) end
     local c = { t = t, readyAt = t.readyAt - early, w = w, gen = t.gen, kind = t.kind }
     RC.live[#RC.live + 1] = c
@@ -786,13 +764,32 @@ local function Start(t)
     w:Show()
     return c
 end
+RC.Start = Start                   -- (Stacks.lua: a buff at full stacks calls out here too)
 
 -- How one looks, now: rising and growing to its moment, then a pop of gold, a beat, a fade. false when done.
 -- (want: how high it would be on its own; the stack decides where it is)
 local function Look(c, now, calm)
     local left = c.readyAt - now
     local want, scale, alpha, color
-    if left > 0 then
+    if RC.PINNED[c.kind] then
+        -- pinned: it pops at once and stays for as long as it is held; let go, it holds its beat and fades.
+        -- A buff at full stacks (Stacks.lua), gold: held while it is full and you fight. An ability whose moment
+        -- has come (Abilities ready, above), red: held while it can be used.
+        local since = -left
+        local held
+        if c.kind == "full" then held = c.t.full and c.t.pin
+        else held = c.t.on and c.gen == c.t.gen and now < c.t.till end
+        if held then c.letGo = nil
+        elseif not c.letGo then c.letGo = math.max(now, c.readyAt + RC.POP + RC.HOLD) end
+        want, color, alpha = RC.RISE, c.t.color or RC.GOLD, 1
+        scale = since < RC.POP and (1.15 + 0.2 * math.sin(math.pi * since / RC.POP)) or 1.15
+        if c.letGo then
+            local out = now - c.letGo
+            if out >= RC.FADE then return false end
+            if out > 0 then alpha = 1 - out / RC.FADE end
+        end
+        c.ready = true
+    elseif left > 0 then
         local k = math.max(0, math.min(1, 1 - left / RC.LEAD))
         want, scale, alpha, color = RC.RISE * k, 0.6 + 0.4 * k, 0.35 + 0.65 * k, C.text
         c.ready = false
@@ -812,6 +809,8 @@ local function Look(c, now, calm)
 end
 
 local function Sooner(a, b)
+    local fa, fb = RC.PINNED[a.kind] or false, RC.PINNED[b.kind] or false
+    if fa ~= fb then return fa end                                    -- what is pinned: on top
     if a.readyAt ~= b.readyAt then return a.readyAt < b.readyAt end
     return a.t.name < b.t.name
 end
@@ -851,10 +850,12 @@ end
 ---------------------------------------------------------------------------
 -- Buffs wearing off: a buff you cast on yourself (one of your spells, not a passive or a proc, lasting at most
 -- ten minutes) calls out in the same stack as it runs out, and pops red the moment it is gone; used up early
--- (a Seal by Judgement) or taken away, it pops once it has surely gone (RC.GONE_AFTER). With more than
--- RC.EARLY_IN_FIGHT left, that is not said while you fight, only after, if it is still gone.
+-- or taken away, it pops once it has surely gone (RC.GONE_AFTER). With more than RC.EARLY_IN_FIGHT left,
+-- that is not said while you fight, only after, if it is still gone.
 -- Refreshed while it counts down: the callout goes.
--- Where the game keeps the time left secret, only the moment it is gone.
+-- Where the game keeps the time left secret, it goes by when it went on and how long it lasted when read.
+-- In a fight this game refuses every list of your buffs (and answers nothing asked by spell): nothing read is
+-- not nothing on you, so nothing is called gone for it. Paladin Seals have their casts to go by (below).
 ---------------------------------------------------------------------------
 RC.buffs = {}                      -- [name] = { name, icon, gen, readyAt (when it runs out), present }
 RC.GONE_AFTER = 0.6                -- missing this long before it is gone: as a fight starts the lists can blink
@@ -877,20 +878,22 @@ local function Castable(id, name)
     return castable[id]
 end
 
+-- Your buffs that are yours: the list, whether it may be short, and whether the game refused it altogether
 local function OwnBuffs()
     local U = ns.Unit
     if not U then return {} end
     local list, missed
     if U.Filtered then list, missed = U.Filtered("player", "HELPFUL", "HELPFUL|PLAYER", 40) end
-    if not list then
-        list = {}
-        for i = 1, 40 do
-            local a = U.Aura and U.Aura("player", i, "HELPFUL|PLAYER")
-            if not a then break end
-            list[#list + 1] = a
-        end
+    if list then return list, missed end
+    list = {}
+    for i = 1, 40 do
+        local a = U.Aura and U.Aura("player", i, "HELPFUL|PLAYER")
+        if not a then break end
+        list[#list + 1] = a
     end
-    return list, missed
+    -- a game with lists of its own that hands over none has refused: in a fight, here
+    local refused = #list == 0 and U.ModernAuras and U.ModernAuras() or false
+    return list, refused, refused
 end
 
 RC.long = {}                       -- seen to last for ever or longer than is watched: never watched, even once the
@@ -904,9 +907,63 @@ local function StillOn(instance)
     return ok and a ~= nil
 end
 
+---------------------------------------------------------------------------
+-- Paladin Seals. In a fight the game tells nothing of your buffs, but it does tell your casts. So a Seal is on
+-- from the cast that puts it on, for as long as it lasted when its time could be read (RC.SEAL_LAST until
+-- then), and calls out like any buff wearing off. Another Seal takes its place: you did that, so the old one
+-- is not news. Judgement leaves your Seal on in this game (unlike the old one), so it changes nothing here.
+-- Out of a fight the game's own reading puts all of it right.
+-- What can't be known in a fight: a Seal taken off you some other way (said once the fight is over).
+---------------------------------------------------------------------------
+-- by one rank each (every rank shares the name, in your language too); in English any "Seal of ..." counts
+RC.SEALS = { 20154, 21084, 21082, 20164, 20165, 20166, 20375, 20419, 31801, 31892, 53736 }
+RC.SEAL_PROCS = { [20424] = true }  -- Seal of Command's own strike: cast under the Seal's name, no Seal put on
+RC.SEAL_LAST = 30                  -- seconds one lasts, until one's time has been read
+
+function RC.IsSeal(id, name)
+    if not name or RC.SEAL_PROCS[id] then return false end
+    local _, class = UnitClass("player")
+    if class ~= "PALADIN" then return false end
+    if name:find("^Seal of ") then return true end
+    for _, one in ipairs(RC.SEALS) do
+        if SpellName(one) == name then return true end
+    end
+    return false
+end
+
+-- Gone and not news: a callout still counting down for it goes, one already said stays its beat
+local function SealOff(b)
+    b.present, b.readyAt, b.missingSince = false, nil, nil
+    b.gen = b.gen + 1
+    b.calledGen = b.gen
+end
+
+function RC.SealOn(id, name, now)
+    if RC.long[name] then return end
+    for other, o in pairs(RC.buffs) do
+        if o.seal and o.present and other ~= name then SealOff(o) end
+    end
+    local b = RC.buffs[name]
+    if not b then
+        b = { name = name, kind = "fade", gen = 0 }
+        RC.buffs[name] = b
+    end
+    b.seal, b.icon = true, b.icon or Icon(id)
+    b.dur = b.dur or RC.SEAL_LAST
+    b.present, b.hidden, b.gen = true, true, b.gen + 1
+    b.castAt, b.readyAt = now, now + b.dur
+    b.instance, b.missingSince = nil, nil                           -- (a new effect: the old number says nothing)
+    ns.Note("cooldown callouts: %s on by your cast (%d), %.0f s", name, id, b.dur)
+end
+
 local function ReadBuffs(now)
-    local list, missed = OwnBuffs()
+    local list, missed, refused = OwnBuffs()
     local here, on, unsure = {}, {}, missed and true or false
+    if refused then
+        for _, b in pairs(RC.buffs) do
+            if b.present then b.hidden = true end                     -- (so a recast starts its clock over)
+        end
+    end
     for _, a in ipairs(list) do
         local name, id = ns.Plain(a.name), Num(a.spellId)
         local dur, ends = Num(a.duration), Num(a.expirationTime)
@@ -922,7 +979,7 @@ local function ReadBuffs(now)
             here[name] = true
             local b = RC.buffs[name]
             if not b then
-                b = { name = name, kind = "fade", gen = 0 }
+                b = { name = name, kind = "fade", gen = 0, seal = RC.IsSeal(id, name) }
                 RC.buffs[name] = b
             end
             b.icon = Num(a.icon) or ns.Plain(a.icon) or b.icon
@@ -943,6 +1000,11 @@ local function ReadBuffs(now)
     end
     local dead = ns.Yes(UnitIsDeadOrGhost and UnitIsDeadOrGhost("player"))
     local fighting = ns.Yes(UnitAffectingCombat and UnitAffectingCombat("player"))
+    if dead then                                                     -- no Seal outlives you, and that's not news
+        for _, b in pairs(RC.buffs) do
+            if b.seal and b.present then SealOff(b) end
+        end
+    end
     -- Every buff on you, whoever the game says cast it (read once, and only if one of yours is missing): the
     -- game can leave a buff out of "yours" while it is still on you. true: it is there, or one there can't be
     -- told from it
@@ -1017,7 +1079,7 @@ place:SetScript("OnUpdate", ns.Protect(function(_, dt)
         if c.gen == c.t.gen and not c.ready and c.t.readyAt then        -- its time put right: it moves with it
             c.readyAt = c.t.readyAt - (c.kind == "fade" and 0 or RC.Early())
         end
-        local stale = c.gen ~= c.t.gen and not c.ready                 -- refreshed or cast again: not news
+        local stale = c.gen ~= c.t.gen and (not c.ready or c.kind == "now")   -- refreshed or cast again: not news
         if stale or not Look(c, now, calm) then
             c.w:Hide()
             spare[#spare + 1] = c.w
@@ -1051,7 +1113,8 @@ function RC.Learn()
 end
 
 function RC:Apply(run)
-    local want = run and (ns.db.soonCallouts or ns.db.soonBuffs) and true or false
+    local want = run and (ns.db.soonCallouts or ns.db.soonBuffs or ns.db.stackFull or ns.db.readyAlerts)
+                 and true or false
     if want and not self.active then
         self.active = true
         for _, e in ipairs({ "UNIT_SPELLCAST_SUCCEEDED", "SPELLS_CHANGED", "PLAYER_TALENT_UPDATE" }) do
@@ -1073,7 +1136,10 @@ function RC:Apply(run)
         RC.Learn()
         for i = #self.live, 1, -1 do                                   -- what was switched off goes at once
             local c = self.live[i]
-            if not (c.kind == "fade" and ns.db.soonBuffs or c.kind ~= "fade" and ns.db.soonCallouts) then
+            local on = ns.db.soonCallouts
+            if c.kind == "fade" then on = ns.db.soonBuffs elseif c.kind == "full" then on = ns.db.stackFull
+            elseif c.kind == "now" then on = ns.db.readyAlerts end
+            if not on then
                 c.w:Hide()
                 spare[#spare + 1] = c.w
                 table.remove(self.live, i)
@@ -1094,9 +1160,8 @@ function RC.Describe()
     end
     if #RC.track == 0 then out[#out + 1] = "none of your key abilities known" end
     for name, b in pairs(RC.buffs) do
-        out[#out + 1] = ("buff %s: %s, runs out %s"):format(name, b.present and "on" or "gone",
-            b.readyAt and ("%+.1f s"):format(b.readyAt - now) or "?")
-    end
-    return out
+        out[#out + 1] = ("buff %s%s: %s, runs out %s"):format(name, b.seal and " (a Seal)" or "",
+            b.present and "on" or "gone", b.readyAt and ("%+.1f s"):format(b.readyAt - now) or "?")
+    end    return out
 end
 ns.RegisterModule("cooldowns callouts", RC)

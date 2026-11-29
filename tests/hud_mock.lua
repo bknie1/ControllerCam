@@ -555,6 +555,13 @@ C_UnitAuras.GetUnitAuras = function(unit, filter)
     mock.auraFilter = filter
     return auraList(unit)
 end
+C_UnitAuras.GetPlayerAuraBySpellID = function(id)
+    for _, a in ipairs(auraList("player")) do
+        local is = a.spell
+        if is == nil and type(a.spellId) == "number" then is = a.spellId end
+        if is == id then return a end
+    end
+end
 mock.auraFilters = {}
 C_UnitAuras.GetUnitAuraInstanceIDs = function(unit, filter)
     mock.auraFilter = filter

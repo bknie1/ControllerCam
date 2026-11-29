@@ -334,14 +334,127 @@ local function Layouts()
     return out
 end
 
+---------------------------------------------------------------------------
+-- Where things are on the screen: the game's own frames and ours, each as the rectangle it takes up, in
+-- UIParent's units from the screen's lower left. Only read (GetRect and the scales), never set. The layout
+-- pictures of the tests (tests/layout.py --report) take the game's frames from here, so what they say about
+-- our things beside the game's is measured on your screen, not guessed.
+--   name: left bottom right top, scale s, shown or hidden, alpha a
+-- The party's frames are only there in a party, so they are read again a moment after the group changes (out
+-- of a fight) and the last reading with somebody in it is kept, with when it was taken.
+---------------------------------------------------------------------------
+D.GEOMETRY = { "PlayerFrame", "TargetFrame", "FocusFrame", "PetFrame", "PartyFrame", "CompactRaidFrameContainer",
+               "CompactRaidFrameManager", "ChatFrame1", "MinimapCluster", "Minimap", "BuffFrame", "DebuffFrame",
+               "ObjectiveTrackerFrame", "PlayerCastingBarFrame", "GamepadMainActionBarFrame",
+               "GamepadMainActionBarFramePageUnit", "StatusTrackingBarManager", "EssentialCooldownViewer",
+               "UtilityCooldownViewer", "BuffIconCooldownViewer", "BuffBarCooldownViewer", "ZoneTextFrame",
+               "SubZoneTextFrame", "UIErrorsFrame" }
+D.OURS = "^ControllerCamHUD_"
+D.OURS_MOST = 80                    -- of our own frames, at most this many (the shown ones)
+
+local function Number(v) return type(v) == "number" and not ns.IsSecret(v) end
+
+-- A frame's rectangle in UIParent's units, and its scale against UIParent's; nil when the game does not say
+function D.RectOf(f)
+    if type(f) ~= "table" or type(f.GetRect) ~= "function" then return nil end
+    local ok, left, bottom, w, h = pcall(f.GetRect, f)
+    if not (ok and Number(left) and Number(bottom) and Number(w) and Number(h)) then return nil end
+    local s, us = 1, 1
+    if f.GetEffectiveScale then local okS, v = pcall(f.GetEffectiveScale, f); if okS and Number(v) and v > 0 then s = v end end
+    if UIParent.GetEffectiveScale then
+        local okS, v = pcall(UIParent.GetEffectiveScale, UIParent)
+        if okS and Number(v) and v > 0 then us = v end
+    end
+    local k = s / us
+    return left * k, bottom * k, (left + w) * k, (bottom + h) * k, k
+end
+
+local function GeometryLine(name, f)
+    local l, b, r, t, k = D.RectOf(f)
+    if not l then return nil end
+    local alpha = ns.AlphaOf and ns.AlphaOf(f) or nil
+    return ("%s: %.1f %.1f %.1f %.1f, scale %.3f, %s, alpha %s"):format(name, l, b, r, t, k,
+        ns.ShownPlain(f) and "shown" or "hidden", Number(alpha) and ("%.2f"):format(alpha) or "?")
+end
+
+-- The party's own frames, by the names the layout pictures know them by
+function D.PartyGeometry()
+    local out = {}
+    local party = _G.PartyFrame
+    for i = 1, 4 do
+        local f = type(party) == "table" and party["MemberFrame" .. i]
+        local name = "PartyFrame.MemberFrame" .. i
+        if not f then f, name = _G["PartyMemberFrame" .. i], "PartyMemberFrame" .. i end
+        local line = f and GeometryLine(name, f)
+        if line then out[#out + 1] = line end
+    end
+    for i = 1, 5 do
+        local name = "CompactPartyFrameMember" .. i
+        local line = _G[name] and GeometryLine(name, _G[name])
+        if line then out[#out + 1] = line end
+    end
+    return out
+end
+
+-- Read the party's frames now and keep the reading (only with somebody in the party, and out of a fight)
+function D.KeepParty()
+    if not (ns.db and ns.db.debug) or InCombatLockdown() then return false end
+    if not (IsInGroup and ns.Yes(IsInGroup())) then return false end
+    local rows = D.PartyGeometry()
+    local any = false
+    for _, row in ipairs(rows) do if row:find(", shown,", 1, true) then any = true end end
+    if not any then return false end
+    local all = type(ns.db.debugReport) == "table" and ns.db.debugReport or {}
+    all.party = { when = Stamp(), rows = rows }
+    ns.db.debugReport = all
+    return true
+end
+
+function D.Geometry()
+    local out = {}
+    local uw, uh = UIParent:GetSize()
+    out[1] = ("in UIParent's units, %sx%s, from the lower left: left bottom right top"):format(
+        Number(uw) and ("%.0f"):format(uw) or "?", Number(uh) and ("%.0f"):format(uh) or "?")
+    for _, name in ipairs(D.GEOMETRY) do
+        local line = GeometryLine(name, _G[name])
+        if line then out[#out + 1] = line end
+    end
+    local now = D.PartyGeometry()
+    local kept = type(ns.db.debugReport) == "table" and ns.db.debugReport.party or nil
+    local live = false
+    for _, row in ipairs(now) do if row:find(", shown,", 1, true) then live = true end end
+    if live or type(kept) ~= "table" or type(kept.rows) ~= "table" then
+        for _, row in ipairs(now) do out[#out + 1] = row end
+    else
+        out[#out + 1] = ("the party's frames as last seen in a party (%s):"):format(tostring(kept.when))
+        for _, row in ipairs(kept.rows) do out[#out + 1] = row end
+    end
+    -- ours: the shown ones, by name (so the pictures' own reckoning can be checked against the game)
+    local ours = {}
+    for name, f in pairs(_G) do
+        if type(name) == "string" and name:find(D.OURS) and type(f) == "table" and ns.ShownPlain(f) then
+            ours[#ours + 1] = name
+        end
+    end
+    table.sort(ours)
+    for i = 1, math.min(#ours, D.OURS_MOST) do
+        local line = GeometryLine(ours[i], _G[ours[i]])
+        if line then out[#out + 1] = "ours " .. line end
+    end
+    return out
+end
+
 D.SECTIONS = {
     { "layout", Layouts },
+    { "geometry", D.Geometry },
     { "chat", function() return ns.Chat and ns.Chat.Describe and { ns.Chat.Describe() } or {} end },
     { "refused", function() return D.refused end },
     { "enemy casts", function() return ns.CastRoutes and ns.CastRoutes() or {} end },
+    { "cast targets", function() return ns.Nameplates and ns.Nameplates.DescribeAims and ns.Nameplates.DescribeAims() or {} end },
     { "readouts", function() return ns.Readout and ns.Readout.Describe() or {} end },
     { "big moments", function() return ns.Moments and ns.Moments.Describe and ns.Moments.Describe() or {} end },
     { "cooldown callouts", function() return ns.Numbers and ns.Numbers.Soon and ns.Numbers.Soon.Describe() or {} end },
+    { "stacks at full", function() return ns.Stacks and ns.Stacks.Describe() or {} end },
     { "campfire", function() return ns.Campfire and ns.Campfire.Describe() or {} end },
     { "stepped aside", function()                -- handlers that kept failing and were set aside for a while (Core.lua)
         local out = {}
@@ -351,6 +464,7 @@ D.SECTIONS = {
     end },
     { "reticle", function() return ns.Reticle and ns.Reticle.Describe() or {} end },
     { "professions", function() return ns.Professions and ns.Professions.Describe() or {} end },
+    { "field guide", function() return ns.Guide and { ns.Guide.Describe() } or {} end },
     { "specs", function() return ns.Vendor and ns.Vendor.DescribeSpecs and ns.Vendor.DescribeSpecs() or {} end },
     { "damage meter", function() return ns.Skin and ns.Skin.MeterDescribe and ns.Skin.MeterDescribe() or {} end },
     { "aura rows", function() return ns.AuraWidgets and ns.AuraWidgets.Describe and { ns.AuraWidgets.Describe() } or {} end },
@@ -361,6 +475,7 @@ D.SECTIONS = {
     { "bindings", Bindings },
     { "pad", function() return ns.PadButtons and ns.PadButtons.Report() or {} end },
     { "form sets", function() return ns.FormSets and ns.FormSets.Describe() or {} end },
+    { "spec bars", function() return ns.SpecBars and ns.SpecBars.Describe() or {} end },
     { "rest", Resting },
     { "fishing", function()
         local out = {}
@@ -378,6 +493,7 @@ D.SECTIONS = {
         return out
     end },
     { "breath", function() return ns.Breath and { ns.Breath.Describe() } or {} end },
+    { "swing", function() return ns.Swing and { ns.Swing.Describe() } or {} end },
     { "padicons", function() return ns.PadIcons and { ns.PadIcons.Describe() } or {} end },
     { "auction", function() return ns.AuctionPanel and ns.AuctionPanel.Describe() or {} end },
     { "narrative", function() return ns.Narrative and { ns.Narrative.Describe() } or {} end },
@@ -648,6 +764,9 @@ events:SetScript("OnEvent", function(_, event)
         C_Timer.After(6, function() local ok, err = pcall(AtLogin); if not ok then ns.Error(err) end end)
     elseif event == "PLAYER_LOGOUT" then
         pcall(D.Collect, "logout")                           -- the game writes the saved settings right after
+    elseif event == "GROUP_ROSTER_UPDATE" or event == "PLAYER_REGEN_ENABLED" then
+        -- the party's frames: where they are, a moment after the game has laid them out
+        C_Timer.After(1, function() local ok, err = pcall(D.KeepParty); if not ok then ns.Error(err) end end)
     elseif event == "AUCTION_HOUSE_SHOW" then
         C_Timer.After(1.5, function()
             local AP = ns.AuctionPanel
@@ -657,4 +776,7 @@ events:SetScript("OnEvent", function(_, event)
         end)
     end
 end)
-for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "AUCTION_HOUSE_SHOW" }) do pcall(events.RegisterEvent, events, e) end
+for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "AUCTION_HOUSE_SHOW", "GROUP_ROSTER_UPDATE",
+                     "PLAYER_REGEN_ENABLED" }) do
+    pcall(events.RegisterEvent, events, e)
+end

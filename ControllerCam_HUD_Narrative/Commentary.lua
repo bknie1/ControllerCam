@@ -4,8 +4,10 @@
 --   * out loud: in quotes, in your race's voice, your portrait's lips moving;
 --   * a thought: pale, in plain words, lips still.
 -- On screen only: nothing is ever sent to chat, nobody else sees or hears it.
--- While the fishing interface is up a remark takes over your card there; otherwise a card of its own stands low
--- in the middle of the screen, fades, and takes no clicks. Never in a fight: what happens in one is said after.
+-- While the fishing interface is up a remark takes over your fishing card; otherwise it has a card of its own,
+-- which fades and takes no clicks. Both hang under your unit frame (Narrative.lua); with no frame of yours on
+-- screen they fall back to over the fishing interface, or low in the middle. Never in a fight: what happens in
+-- one is said after.
 -- Not to chatter: most catches pass without a word, thoughts on the road are minutes apart, a line does not
 -- come round again until the others like it have had their turn, and lore is told once.
 -- Under the narrative's switch, with a switch of its own besides (/cchud commentary).

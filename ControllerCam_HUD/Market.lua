@@ -148,19 +148,35 @@ local function Remember(id, each)
     end
 end
 
--- A candle for each day of the last `days` (7) with a price, oldest first: { d, o = opened, h = highest,
--- l = lowest, c = closed }. A day kept before candles were (its lowest price alone) opens where the day before
--- closed and closes at its lowest.
-function M.Candles(id, days)
-    local today, out, prev = Today(), {}, nil
+-- A candle for each of the last `count` (14) days you read a price on, oldest first: { d, o = opened,
+-- h = highest, l = lowest, c = closed }. Days you did not visit have none, so the candles stand side by side.
+-- A day read once has no move of its own (it opened and closed on the same price): its candle opens where the
+-- day before closed, so it shows the change from visit to visit, as a trading chart does. A day read more
+-- than once keeps its own opening price.
+function M.Candles(id, count)
+    local out, prev = {}, nil
     for _, e in ipairs(M.History(id)) do
-        local o = e.o or (prev and prev.c) or e.p
         local c = e.c or e.p
+        local moved = e.o and (e.o ~= c or (e.x and e.x ~= e.p))
+        local o = (moved and e.o) or (prev and prev.c) or e.o or e.p
         local candle = { d = e.d, o = o, c = c, l = math.min(e.p, o, c), h = math.max(e.x or e.p, o, c) }
-        if e.d > today - (days or 7) and e.d <= today then out[#out + 1] = candle end
+        out[#out + 1] = candle
         prev = candle
     end
+    count = count or 14
+    while #out > count do table.remove(out, 1) end
     return out
+end
+
+-- Where the price went from your visit before last to your last: the change each (copper), as a share
+-- (+0.12 = 12% up), the price now, the day of the last visit; or nil with fewer than two days of prices
+function M.Change(id)
+    local h = M.History(id)
+    local last, prev = h[#h], h[#h - 1]
+    if not (last and prev) then return nil end
+    local now, was = last.c or last.p, prev.c or prev.p
+    if not (was and was > 0 and now) then return nil end
+    return now - was, (now - was) / was, now, last.d
 end
 
 -- The usual price: the middle of the last days before today (nil without them)
@@ -235,6 +251,23 @@ local function Price(each, stack)
     return M_(each)
 end
 
+-- A change in price as it is said everywhere: "+30c (+25%)" green, "-1s 20c (-8%)" red, "0%" grey
+local GREEN, RED = "|cff6fe06a", "|cffff6060"
+function M.ChangeText(by, share)
+    if by == 0 then return GREY .. "0%|r" end
+    local pct = math.floor(math.abs(share) * 100 + 0.5)
+    local sign = by > 0 and "+" or "-"
+    return (by > 0 and GREEN or RED) .. sign .. ns.Money(math.abs(by)) .. " (" .. sign .. pct .. "%)|r"
+end
+
+-- Where the price closed on each of the last `count` (14) days you read it, oldest first: the small line
+-- beside the change, under an item's tooltip
+function M.Closes(id, count)
+    local h, out = M.History(id), {}
+    for i = math.max(1, #h - (count or 14) + 1), #h do out[#out + 1] = h[i].c or h[i].p end
+    return out
+end
+
 function M.Lines(id)
     local lines = {}
     if ns.db.vendorPrice then
@@ -265,6 +298,8 @@ function M.Lines(id)
         if each then
             local _, stack = M.Vendor(id)
             lines[#lines + 1] = { L["Auction"], Price(each, stack) .. "  " .. GREY .. Ago(t) .. "|r" }
+            local by, share = M.Change(id)
+            if by then lines[#lines + 1] = { L["Since your last visit"], M.ChangeText(by, share) } end
         end
     end
     if ns.db.auctionVerdict then
@@ -372,7 +407,12 @@ function M.CraftWords(c, colored)
         end
     end
     local detail
-    if (c.others or 0) > 0 then
+    if c.held then                                     -- what you hold is not to buy, and the words say which
+        local held = {}
+        for _, rid in ipairs(c.held) do held[#held + 1] = P.ItemName(rid) end
+        detail = L["%s sells for %s at auction; you already hold the %s, so the other materials cost you %s"]:format(
+            name, money(Round(c.price)), table.concat(held, ", "), money(Round(c.others or 0)))
+    elseif (c.others or 0) > 0 then
         detail = L["%s sells for %s at auction; the other materials cost %s"]:format(name, money(Round(c.price)),
             money(Round(c.others)))
     else
@@ -471,6 +511,13 @@ function M.TipLines(id, tooltip)
     if ns.db.auctionPrice then
         local each, t = M.Auction(id)
         if each then prices[#prices + 1] = Labelled(L["Auction"], ns.MoneyColored(each) .. GREY .. " (" .. Ago(t) .. ")|r") end
+        -- where it went from your visit before last to your last, and the line of its last visits beside it
+        local by, share = M.Change(id)
+        if each and by then
+            local line = Labelled(L["Since your last visit"], M.ChangeText(by, share))
+            line.graph = M.Closes(id, 14)
+            prices[#prices + 1] = line
+        end
     end
     for _, l in ipairs(M.CostLines(id)) do prices[#prices + 1] = Labelled(l[1], l[2]) end
     if ns.db.auctionVerdict then
