@@ -60,7 +60,8 @@ function B.Place()
         local h = (v.health and v.health:GetHeight()) or 120
         if type(h) ~= "number" or h <= 0 then h = 120 end
         frame:SetSize(B.UP_W, h)
-        frame:SetPoint("BOTTOMLEFT", beside, "BOTTOMRIGHT", B.UP_GAP, 0)
+        local room = ns.Swing and ns.Swing.Room() or 0             -- (past the swing timer's bars, where they are on)
+        frame:SetPoint("BOTTOMLEFT", beside, "BOTTOMRIGHT", B.UP_GAP + room, 0)
         bar = B.upBar or ns.CreateBar(frame, B.UP_W, h, { vertical = true })
         B.upBar = bar
         B.where = "vertical"

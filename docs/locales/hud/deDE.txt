@@ -16,11 +16,13 @@ zeichne unser Aussehen über die Gruppen- und Schlachtzugsrahmen des Spiels (der
 Stilisierte Zahlen auf dir
 erlittener Schaden und erhaltene Heilung springen auf wie deine eigenen Treffer, statt des scrollenden Texts des Spiels (folgt der Spieloption für Kampftext auf dir)
 Fähigkeiten bereit
-wenn eine Fähigkeit, die nur ein Moment erlaubt, einsetzbar wird (Mungobiss, Überwältigen, Rache, Riposte, Gegenangriff) oder das Spiel eine auf deiner Leiste aufleuchten lässt: ihr Name in fettem Rot kurz in der Bildschirmmitte
+wenn eine Fähigkeit, die nur ein Moment erlaubt, einsetzbar wird (Mungobiss, Überwältigen, Rache, Riposte, Gegenangriff) oder das Spiel eine auf deiner Leiste aufleuchten lässt, meldet sie sich rot ganz oben bei deinen Abklingzeit-Hinweisen und bleibt dort, solange sie einsetzbar ist
 Abklingzeiten kommen zurück
 deine Schlüsselfähigkeiten steigen in den letzten zwei Sekunden ihrer Abklingzeit neben deinem Charakter auf und wachsen, dann leuchten sie golden auf, sobald sie bereit sind (statt einer Abklingzeitleiste)
 Stärkungszauber laufen aus
 ein Stärkungszauber, den du auf dich selbst wirkst (ein Siegel, Heiliger Schild, ein Ruf oder Schild), meldet sich mit deinen Abklingzeiten, wenn er ausläuft, und in Rot, sobald er weg ist, auch wenn er vorher verbraucht wird
+Volle Stapel
+wenn ein Stärkungszauber von dir, der sich stapelt, voll ist (Echo of Command beim Paladin bei drei, Waffe des Mahlstroms beim Schamanen bei fünf), meldet er sich golden ganz oben bei deinen Abklingzeit-Hinweisen und bleibt im Kampf dort, bis du ihn einsetzt
 Große Momente
 ein Ausbruch wird groß und golden in der Bildschirmmitte angeheftet: kritische Treffer direkt nacheinander, jeder innerhalb einer Sekunde nach dem letzten (ein Doppelschlag, Richturteil und Heiliger Stoß zusammen), mit dem, was sie zusammen bewirkt haben (höchstens zweimal pro Kampf)
 Vibration: deine Schlüsselfähigkeiten
@@ -45,6 +47,8 @@ Angeln mit einer Taste
 mit einer Angel in der Hand: deine Interaktionstaste zum Auswerfen, wann immer es nichts zum Interagieren gibt, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt; der Fang wird für dich genommen. B steckt die Angel weg und gibt dir deine Waffen zurück
 Angeltagebuch
 jeder Fang wird in dein Angeltagebuch geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet es)
+Feldführer
+ein Buch über jeden Fisch, jedes Kraut, Erz und Leder: wo es zu finden ist (dem Hörensagen nach und nach dem, was Ihr selbst holt, Ort für Ort gezählt), welche Fertigkeit es braucht und was es einbringt. Die Seite Geld wählt aus, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, mit Euren Fertigkeiten sammeln und mit Euren Rezepten herstellen könnt, jeweils mit Begründung (/cchud guide öffnet ihn)
 Angelanzeige
 mit einer Angelrute in den Händen: die Fische des Gewässers, an dem du stehst (die hier noch nicht gefangenen bleiben verborgen), deine Angelfertigkeit und was dein Köder dazugibt, wie viele du gefangen hast und wie viele entkommen sind, wie lange dein Köder hält, und deine letzten Fänge
 Erzählung: Figuren in den Fenstern
@@ -57,6 +61,10 @@ Filmische Flüge
 auf einem Flug mit dem Flugmeister wird der Bildschirm zum Film: schwarze Balken, das HUD tritt zurück, die Kamera zieht weit auf und schwenkt langsam um dich und dein Reittier, die Flugleiste im oberen Balken. Das Flugspiel, ein Fenster oder eine Taste unterbrechen ihn, und er endet sanft, wenn du zur Landung ansetzt
 Flüge: ein Spiel für unterwegs
 auf einem Flug wird unter der Flugleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, bis du sie drückst): Lass dein Reittier über die Baumkronen und an den Zeppelinen vorbei flattern und fang die entgegenkommenden Reiter mit dem Netz, damit sie für Fluggold zu Boden gehen. Dieselbe Taste noch einmal ist große Höhe: Das Spiel wird weggelegt und die Tasten gehören wieder dem Spiel. Nie im Kampf, weg bei der Landung
+Flugspiel: leicht
+die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber es werden keine Bestwerte festgehalten. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und dein Bestwert auf jeder Route wird festgehalten
+Größe des Flugspiels
+wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
@@ -100,6 +108,8 @@ Fokus
 Vertikale Balken
 Atem mit Blasen
 unter Wasser dein Atem als eigene Leiste mit aufsteigenden Blasen: neben den senkrechten Leisten, unter dem Spielerrahmen oder oben am Bildschirm
+Schlagtimer
+schmale Balken an deinem eigenen Rahmen, die sich von einem Schlag zum nächsten füllen, um Fähigkeiten und Schüsse dazwischen zu setzen: Waffenhand, an ihrer Stelle die Distanzwaffe, solange du schießt, und die Schildhand mit einer zweiten Waffe. Jeder blitzt auf, wenn sein Schlag hinausgeht
 Nur aktuelle Spezialisierung
 Primär und sekundär
 Jede Spezialisierung
@@ -107,6 +117,7 @@ nicht deine Rüstungsart
 schlechter als das, was du trägst
 %d Gegenstände eingezahlt
 %d Gegenstände aus der Bank genommen
+%d Gegenstände blieben, wo sie waren: Das Spiel wollte sie nicht bewegen.
 %d Gegenstände für %s verkauft (/cchud sold listet sie auf)
 Nichts zu verkaufen.
 Öffne zuerst die Bank.
@@ -216,6 +227,7 @@ Taschen sortiert.
 Taschen sortieren (und die Bank, solange sie offen ist)
 Gold auf diesem Account: %s
 Halte R3 auf einem Gegenstand gedrückt, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören: Die Taschen des Spiels haben dafür keine Taste.
+Alle Eure Charaktere: %s
 Gegenstandsanzahl in Tooltips
 der Tooltip eines Gegenstands zeigt, wie viele du in Taschen und Bank hast und wie viele deine anderen Charaktere besitzen
 R3 sortiert, solange deine Taschen offen sind
@@ -232,6 +244,7 @@ Händler
 Am besten
 Rezepte
 Auktion
+Seit deinem letzten Besuch
 Herstellen
 noch kein Preis für %s
 Gewinn
@@ -241,6 +254,7 @@ Zu %s schmelzen: %s pro Stück, so wie es ist %s
 Zu %s verarbeiten: %s pro Stück, so wie es ist %s
 Zu %s schmelzen lohnt sich nicht: %s pro Stück, so wie es ist %s
 Zu %s verarbeiten lohnt sich nicht: %s pro Stück, so wie es ist %s
+%s bringt im Auktionshaus %s; %s hast du schon, die übrigen Materialien kosten dich also %s
 %s bringt im Auktionshaus %s; die übrigen Materialien kosten %s
 %s bringt im Auktionshaus %s
 diese Preise sind %d Tage alt
@@ -395,6 +409,16 @@ Gegenstandsaktionen: den Gegenstand unter dem Zeiger anprobieren, markieren, Det
 R3 auf einem Gegenstand halten für seine Aktionen
 Während deine Taschen oder die Bank offen sind, fragt das Halten der rechten Sticktaste auf einem Gegenstand, was damit geschehen soll: anprobieren, markieren, Details ansehen oder zerstören. Ein kurzer Druck sortiert oder verschiebt weiterhin, und die Taschen und das Gegenstandsmenü des Spiels bleiben, wie sie sind
 fragt, was mit dem Gegenstand unter dem Zeiger geschehen soll: anprobieren, markieren, Details, zerstören
+Das Spiel hat deine Seelensplitter behalten: zerstöre sie in seinen eigenen Taschen.
+Das Spiel zerstört einen Seelensplitter nur auf deinen eigenen Tastendruck: lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
+Überzählige Seelensplitter zerstört: %d
+Überzählige Seelensplitter werden behalten: /cchud shards on zerstört sie.
+Kein Seelensplitter ist überzählig.
+Überzählige Seelensplitter zerstören
+Überzählige Seelensplitter zerstören (Hexenmeister)
+Seelensplitter über der Zahl unten werden zerstört, und einer, sobald deine Seelentasche voll ist, damit der nächste Platz hat. Die in deinen anderen Taschen zuerst. Nie im Kampf. Ein zerstörter Splitter kommt nicht zurück
+Seelensplitter, die du behältst
+mit mehr Seelensplittern als diesen in deinen Taschen werden die überzähligen zerstört
 Voll
 Dezent
 Klassisch
@@ -517,6 +541,15 @@ Euer Tier bekommt Hunger.
 Euer Tier hat Hunger: füttert es.
 Tier-Hungeralarm
 wenn Euer Tier zufrieden oder unglücklich (hungrig) ist: ein Stück Futter oben am Bildschirm, klein und pulsierend beim Spielen, ruhiger mit einer Zeile Text, während der Bildschirm ruht; einmal im Chat und ein Ton, wenn es unglücklich ist. Nichts bei einem glücklichen Tier
+%s verkauft Kugeln
+%s verkauft Pfeile
+Du hast noch %d
+Du hast keine mehr
+etwa %d Meter entfernt
+Wenig Munition in der Nähe eines Händlers (Jäger)
+wenn dir Pfeile oder Kugeln ausgehen und du einem Händler nahe kommst, der sie verkauft, steht es oben auf dem Bildschirm: wer, wie weit und wie viele du noch hast. Du bringst es ihm beim Spielen bei: Ein Händler ist bekannt, sobald du ihn einmal geöffnet hast, oder an der Zeile unter seinem Namen (Bogner, Büchsenmacher). Nie im Kampf
+Wenig Munition unter
+ab wann Pfeile oder Kugeln knapp sind: hast du weniger als das in den Taschen, wird auf einen Händler in deiner Nähe hingewiesen, der sie verkauft
 erledigt
 %s abgeschlossen
 Schließe %s ab.
@@ -593,6 +626,10 @@ Die eigenen Aktionen einer Gestalt ersetzen
 welche Gruppe deiner Gamepad-Leiste die eigenen Aktionen einer Gestalt oder Haltung ersetzen, solange du in ihr bist (Bär, Katze, Verteidigungshaltung...); das ist die spieleigene Einstellung der Haltungsleiste, also wechselt das Spiel selbst, auch im Kampf
 Die eigene Leiste einer Gestalt mit ihren Fähigkeiten füllen
 wenn du zum ersten Mal eine Gestalt oder Haltung annimmst, außerhalb des Kampfes, werden die leeren Tasten ihrer eigenen Leiste mit den Fähigkeiten dieser Gestalt aus deinem Zauberbuch gefüllt, damit die Gestalt kampfbereit ist; was schon darauf liegt, bleibt, und was du später entfernst, bleibt entfernt
+Diese Spezialisierung beginnt mit der Gamepad-Leiste, die du jetzt hast. Von nun an behält jede ihre eigene: Räume diese um, und die andere bleibt, wie sie war.
+Deine Gamepad-Leiste ist wieder so, wie du sie in dieser Spezialisierung verlassen hast.
+Jede Spezialisierung mit eigener Gamepad-Leiste
+das Spiel führt eine einzige Gamepad-Leiste für deine beiden Spezialisierungen; hiermit wird die ganze Leiste (alle drei Sets und die eigenen Aktionen jeder Gestalt) für jede Spezialisierung gemerkt und beim Wechsel zurückgelegt, sodass du sie nie von Hand umräumen musst
 Auto
 Allgemein
 die des Spiels
@@ -862,7 +899,7 @@ Außerhalb des Kampfes
 Controller
 Was vibriert
 Kamera
-Gestalten und Haltungen
+Gestalten, Haltungen und Talentspezialisierungen
 Abklingzeiten
 Was ausgeblendet wird
 Welche Rahmen
@@ -1065,7 +1102,7 @@ Angelmodus: aus.
 Angeln: %s zum Auswerfen
 Kein Köder: %s zweimal für %s
 %s, um die Angel wegzustecken
-%s: wieder angeln
+%s Angelmodus
 Angelmodus: %s zum Auswerfen, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt.
 %s zum Anhauen, %s zum erneuten Auswerfen
 Der Angelmodus braucht eine Angelrute in deinen Händen.
@@ -1160,12 +1197,12 @@ Köder %s
 Kein Köder
 Gefangen %d
 Ein Neugieriger: +%d%%
-Halte deinen Köder neben dem Fisch
 %s: zurück zum Spiel
 %s: ein Spiel, während der Schwimmer draußen ist
 Nächster Fang +%d%%
-%s halten: der Köder läuft die Schnur entlang
 %d in Folge
+Halte deinen Köder neben dem Fisch
+%s halten: der Köder läuft die Schnur entlang
 %s: weglegen
 Das Angelspiel ist aus: /cchud fishgame on
 Das Angelspiel spielst du mit einer Angelrute in der Hand.
@@ -1251,6 +1288,7 @@ Schaffe eine Runde, um ihr Gold zu sichern: abgeschossen ist es verloren  ·  %s
 %s %s %d: %s, %d Gold
 %s nächste
 %d Gold zum Ausgeben
+Leicht
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s noch einmal ab Runde 1
@@ -1283,6 +1321,62 @@ Immer
 Zu weit
 Heiler-Gruppe und -Schlachtzug
 in einer Gruppe: deine Gruppe neben deinem Charakter, jedes Mitglied mit der Taste, die es anvisiert; im Schlachtzug: schlankere Rahmen. Jeder zeigt nur, wie viel Heilung nötig ist, einen Schwächungszauber, den du entfernen kannst, und ob er in Reichweite ist
+das offene Meer, entlang der Küste
+Seen und Flüsse
+ein Schwarm davon im Wasser gibt nichts anderes her
+nur aus den Schwärmen, die sich in Seen und Flüssen sammeln
+beißt nach Einbruch der Dunkelheit
+beißt bei Tag
+nur in den kalten Monaten
+nur in den warmen Monaten
+eine seltene Ader zwischen den gewöhnlichen
+steckt hin und wieder in anderen Kräutern
+kommt mit dem Erz aus der Ader
+wächst in Höhlen
+wächst zwischen Gräbern
+wächst unter Wasser, entlang der Küste
+sonst nirgends zu finden
+Bergbau
+%d%% Eurer %d hier
+keins unter Euren %d hier
+bisher %d hier geholt
+dem Hörensagen nach
+braucht %s %d
+manche entkommen unter %d
+Wildtiere gibt es überall: kein Ort ist der beste.
+Niemand hat dem Feldführer gesagt, wo. Holt eins, und er merkt sich den Ort.
+%d in der Bank
+%d bei Euren anderen Charakteren
+Ihr besitzt %d
+%s: auf diesem Charakter nicht erlernt
+Braucht %s %d (Eure: %d)
+sonst %s
+noch kein Preis
+Verkaufen: %d zur Hand, etwa %s
+Sammeln: %s pro Stück
+Herstellen: %s über den Materialkosten
+Sie bringen %s pro Stück: etwa %s für alle zusammen, nach dem Anteil des Auktionshauses.
+Bringt im Auktionshaus %s pro Stück.
+Ein Preis pro Stück, kein Gold pro Stunde: wie schnell sie kommen, findet Ihr selbst heraus.
+nach dem Anteil des Auktionshauses
+Hergestellt mit Eurem Beruf %s.
+Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
+Was sich lohnt, nach den Preisen, die Ihr zuletzt im Auktionshaus gesehen habt.
+%d Dinge, die Ihr sammeln könntet, haben noch keinen Preis.
+Geld
+Kräuter
+Erz
+Leder
+Dem Hörensagen nach: was Sammler über die alte Welt erzählen. Was Ihr selbst holt, rückt es zurecht.
+Wo
+Seite
+Weiter
+Buchstabe
+Nach Name
+Nach Preis
+Schaltet zuerst die Farmliste in den Optionen des HUD ein.
+Der Feldführer kennt nichts mit diesem Namen.
+öffnet oder schließt den Feldführer: Fische, Kräuter, Erz und Leder, wo sie zu finden sind und was sie einbringen, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -1297,16 +1391,28 @@ Schlechte Karten, Freund (%d%%)
 +%s gegenüber einem Händler
 noch kein Preis bekannt
 ein Händler zahlt genauso viel
+stell die %d ein, die du dabeihast
+keins dabei: stell mehr her, %s pro Stück nach Materialien
+keins dabei: farme mehr
+%d von %d Auktionen verkauft
+etwa %s verdient
+Weiter verkaufen
+Verkauft sich langsam
+verlange weniger oder stell weniger auf einmal ein
+Nicht mehr einstellen
+die Einlagen kosten mehr, als es einbringt
+der Rest läuft vielleicht noch
+Noch zu früh für ein Urteil
 Der Makler
 Markt
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
-Keine Preise in den letzten 7 Tagen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
-7 Tage, eine Kerze pro Tag: grün höher geschlossen, rot tiefer
+Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 30 Tage, der niedrigste des Tages: grün hoch, rot runter
 Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.
 Erst ein Tag Preise: Die Linie wächst mit jedem Tag, an dem du das Auktionshaus besuchst.
+Würde %s pro Stück verlangen
 Verlange %s pro Stück, %s für die %d, die du abgibst; %d bleiben bei dir
 Verlangt %s pro Stück, %s für alle %d
 Niedrigster
@@ -1314,9 +1420,11 @@ gelesen %s
 Üblich
 7 Tage: %s bis %s
 Eingestellt: %d Auktionen, %d Gegenstände
+pro Stück
 %s pro Stück, %s für alle %d
 Du hast hier %d eingestellt, %d Auktionen verkauft
 Kein Preis bekannt: lies zuerst das Auktionshaus.
+%d kamen unverkauft zurück
 Nichts in deinen Taschen, das sich hier verkaufen lässt.
 Heute bringt hier nichts mehr als beim Händler; %d vielleicht, mit Geduld.
 Das Beste zuerst: %d bringen hier mehr als beim Händler, %d weitere mit Geduld.
@@ -1344,13 +1452,20 @@ Was du behältst, steht auch auf der Liste. %s räumt es weg.
 Ich zeig auch, was du behältst. %s blendet es wieder aus.
 %d zurückgelegt: Material für Berufe, Ausrüstung, Markiertes. %s zeigt sie.
 %d beiseitegelegt: fürs Handwerk, zum Anziehen, von dir markiert. %s, wenn du sie willst.
-pro Stück
+Noch nichts in meinem Buch unter deinem Namen, Freund. Stell von hier ein, und ich zähle mit.
+Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezählt, und was davon sich verkauft.
+Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
+Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
+Insgesamt etwa %s verdient.
+Von hier wurde noch nichts eingestellt.
 keine Daten
 Schnellverkauf
 Geduldig
 Alle Preise lesen
 Behaltenes verbergen
 Behaltenes zeigen
+Deine Taschen
+Deine Verkäufe
 Linie
 Kerzen
 Einstellen
@@ -1366,12 +1481,15 @@ ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn 
 Markt: zeigen, was du behältst
 der Markt listet auch, was du behältst: woraus deine Berufe noch lernen oder etwas Wertvolleres herstellen, und was du zum Behalten markiert hast; aus: nur, was du verkaufen würdest
 Markt: Preisverlauf als Kerzen
-der Preisverlauf im Markt ist eine Kerze pro Tag für die letzten 7 Tage (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage
+der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage
+Markt: Kursband
+ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band
 den Markt öffnen oder schließen (ein Reiter des Auktionshauses)
 welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln
 Händler
 Auktionshaus
+Verkauft sich gut mit dem, was du schon hast (%s): etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, noch %s an Materialien zu kaufen). Alle Materialien zu kaufen würde sich nicht lohnen.
 Verkauft sich gut: etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, Materialien %s).
 [per Auktion]
 [mühsam zu farmen]
@@ -1875,15 +1993,20 @@ Deine Sammlung wird durchgesehen...
 Dein Outfit ist wieder wie vorher.
 %s: %d von %d Teilen angelegt.
 %d passten nicht auf dieses Outfit.
+Ein vollständiges Set
 Ein Set, von dem du Teile hast
+%d vollständige Sets
 %d Sets, von denen du Teile hast
 kannst du nicht tragen
 fehlt
 Alle %d Teile
 %d von %d Teilen
 Fehlt: %s
+Noch keine vollständigen Sets. %s zeigt alle deine Sets.
 Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.
 Rückgängig
+Alle Sets zeigen
+Nur vollständige Sets
 Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.
 Löschen
 Zeigt zuerst auf ein eigenes Set.

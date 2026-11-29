@@ -229,11 +229,14 @@ ns.RegisterCommand("names", function()
     print("  we show: " .. show((U.Info("target"))))
 end, "/cchud names", "show what the game gives for your target's name (for troubleshooting)")
 
--- A name on a font string: a player's class icon, the level, the name, in that order (icon and level only
--- where they are wanted). A name the game keeps secret cannot be joined to other text by us, so the game
--- puts the line together itself.
-local function SetName(fs, name, level, mark)
-    local front = (mark or "") .. (level and (level .. " ") or "")
+-- A name on a font string: the level, a player's class icon, the name, in that order, as on the target frame
+-- (level and icon only where they are wanted; badge: the other faction's, before them all on a plate with no
+-- bar). A name the game keeps secret cannot be joined to other text by us, so the game puts the line together
+-- itself.
+local function SetName(fs, name, level, mark, badge)
+    mark = mark or ""
+    local gap = (level and mark ~= "") and " " or ""               -- (a space between the level and the icon)
+    local front = (badge or "") .. (level or "") .. gap .. mark .. (level and " " or "")
     if ns.IsSecret(name) then
         if front == "" or not pcall(fs.SetFormattedText, fs, "%s%s", front, name) then
             pcall(fs.SetText, fs, name)                -- handed to the game as it is: it can show it
@@ -495,25 +498,23 @@ local function UpdateInfo(o)
     name = NP.ShownName(o, name)                                        -- (in full, short, or none: your setting)
     local r, g, b = ns.UnitFrames.TargetColor(unit)
     local mark = NP.ClassMark(unit, isPlayer)                          -- a player's class, in the line itself
-    local fcolor                                                        -- the other faction, plainly: its badge big
+    local fcolor, badge                                                 -- the other faction, plainly: its badge big
     if o.bars then                                                      -- beside the bar, or in the name's line
         fcolor = ns.FactionBadge(o.health, unit, o.name)
     else
         ns.FactionBadge(o.health, nil)
-        local badge
         badge, fcolor = ns.FactionMark(unit)
-        mark = badge .. mark
     end
     o.otherFaction = fcolor and true or false
     local levelText = ns.db.plateLevels and not o.mini and ns.LevelText(level) or nil   -- a small plate: the name only
     if o.hostile then
         local rank = ns.RankOf(kind, level)
         if rank and rank.mark == "skull" then levelText = nil end      -- the skull says it
-        SetName(o.name, name, levelText, mark)
+        SetName(o.name, name, levelText, mark, badge)
         o.name:SetTextColor(unpack(C.text))
     else
-        -- a friend: a player reads icon, level, name like everyone else; an NPC is its name alone
-        SetName(o.name, name, ns.Yes(isPlayer) and levelText or nil, mark)
+        -- a friend: a player reads level, icon, name like everyone else; an NPC is its name alone
+        SetName(o.name, name, ns.Yes(isPlayer) and levelText or nil, mark, badge)
         o.name:SetTextColor(r, g, b)
     end
     -- a player: the name in their class's colour, and where the game keeps the class secret (a battleground's
@@ -853,12 +854,23 @@ function NP.CastEnd(o, how)
     return true
 end
 
--- Who a cast is aimed at, for the line beside the spell's name. The game does not say whom a spell is cast
--- at, only whom the caster has targeted, and those differ when it matters: a priest with you targeted who
--- heals is not healing you. A heal cast with an enemy targeted is for that enemy's target, the one it is
--- fighting (the priest itself when you are on the priest, the rifleman when you are on the rifleman), so
--- that is who is named. When that one is no friend of the caster's either, nothing is said.
-function NP.CastAim(unit, look)
+-- Who a cast is aimed at, for the line beside the spell's name. The game says it itself where it has
+-- UnitSpellTargetName (what Platynator asks too), and then that is the only answer taken: when it names
+-- nobody, nobody is named. The name may be secret: it is handed to the game's own text, never tested.
+-- A client without it only says whom the caster has selected, and the two differ when it matters: a priest
+-- with you targeted who heals is not healing you. There, a heal cast with an enemy targeted is taken to be
+-- for that enemy's target, the one it is fighting. That is a guess; when that one is no friend of the
+-- caster's either, nothing is said.
+function NP.CastAim(unit, look, channel)
+    if UnitSpellTargetName then
+        if channel and UnitShouldDisplaySpellTargetName then   -- the game says which channels have somebody
+            local okS, show = pcall(UnitShouldDisplaySpellTargetName, unit)
+            if okS and not ns.IsSecret(show) and not show then return nil end
+        end
+        local ok, name = pcall(UnitSpellTargetName, unit)
+        if ok then return name end
+        return nil
+    end
     local t = unit .. "target"
     local okN, name = pcall(UnitName, t)
     if not okN or name == nil then return nil end
@@ -875,6 +887,37 @@ function NP.CastAim(unit, look)
         end
     end
     return name
+end
+
+-- For the debug report: which of the two answers this client gives, and for the last casts, the name shown
+-- beside the one the caster had selected
+NP.aims = { named = 0, nobody = 0, secret = 0, last = {} }
+local AIMS_KEPT = 12
+
+local function Said(v)
+    if ns.IsSecret(v) then return "(secret)" end
+    return v == nil and "(nobody)" or tostring(v)
+end
+
+function NP.NoteAim(unit, spell, aim)
+    local a = NP.aims
+    local kind = ns.IsSecret(aim) and "secret" or (aim == nil and "nobody") or "named"
+    a[kind] = a[kind] + 1
+    local ok, selected = pcall(UnitName, unit .. "target")
+    if not ok then selected = nil end
+    table.insert(a.last, ("%s: shown %s, selected %s"):format(Said(spell), Said(aim), Said(selected)))
+    if #a.last > AIMS_KEPT then table.remove(a.last, 1) end
+end
+
+function NP.DescribeAims()
+    local a = NP.aims
+    local out = {
+        ("UnitSpellTargetName: %s, UnitShouldDisplaySpellTargetName: %s"):format(
+            type(UnitSpellTargetName), type(UnitShouldDisplaySpellTargetName)),
+        ("casts: %d named, %d secret, %d with nobody"):format(a.named, a.secret, a.nobody),
+    }
+    for _, line in ipairs(a.last) do out[#out + 1] = line end
+    return out
 end
 
 local function UpdateCast(o)
@@ -930,9 +973,13 @@ local function UpdateCast(o)
             bar:Flash(0.5, { 1, 0.85, 0.3 }, 2.5)        -- the cast starts with a bang
         end
     end
-    local aim = ns.db.plateCastTarget and NP.CastAim(o.unit, bar.look) or nil
+    local aim                                               -- (may be secret: not through "and ... or")
+    if ns.db.plateCastTarget then
+        aim = NP.CastAim(o.unit, bar.look, channel)
+        if fresh then NP.NoteAim(o.unit, name, aim) end
+    end
     local ok = pcall(function()
-        if aim then o.castText:SetFormattedText("%s  |cffb8c2db>|r %s", name, aim)
+        if ns.IsSecret(aim) or aim then o.castText:SetFormattedText("%s  |cffb8c2db>|r %s", name, aim)
         else o.castText:SetFormattedText("%s", name) end
     end)
     if not ok then o.castText:SetText(Text(name) or "") end

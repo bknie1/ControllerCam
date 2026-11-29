@@ -302,11 +302,11 @@ local hint
 function F.PlaceHint()
     if not hint then return end
     local game = ns.FishGame and ns.FishGame.frame
-    local under = (game and game:IsShown() and game.text) or false
+    local under = (game and game:IsShown() and game.foot) or false     -- (the foot of its words)
     if under == hint.under then return end
     hint.under = under
     hint:ClearAllPoints()
-    if under then hint:SetPoint("TOP", under, "BOTTOM", 0, -2)
+    if under then hint:SetPoint("TOP", under, "BOTTOM", 0, -4)
     elseif _G.PlayerCastingBarFrame then hint:SetPoint("BOTTOM", _G.PlayerCastingBarFrame, "BOTTOM", 0, 0)
     else hint:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 294) end
 end
@@ -404,9 +404,10 @@ function F:Bars()
 end
 
 -- Fishing mode off with the pole still in your hands (B with no weapons to take back, /cchud fish): one button
--- brings it back, Y or, where your fishing uses that, a shoulder button, and a line by the cast bar says which
+-- brings it back, Y or, where your fishing uses that, a shoulder button, and a quiet line under your bars says which
 F.RESUMES = { "PAD4", "PADRSHOULDER", "PADLSHOULDER" }
 local resumers = {}
+local Again
 function F.ResumeKey()
     local taken = {}
     for _, key in ipairs(F.Keys()) do taken[key] = true end
@@ -414,6 +415,45 @@ function F.ResumeKey()
         if not taken[key] then return key end
     end
     return F.RESUMES[1]
+end
+
+-- The line that says so: small and quiet, under your own bars, out of the way of the cast bar and all that
+-- happens in the middle of the screen. Under the player bar (clear of the pet's, which hangs there), under the
+-- vertical bars, or, with neither, under the game's own player frame.
+F.AGAIN_GAP, F.AGAIN_ALPHA = 16, 0.75
+local again
+function F.PlaceAgain()
+    if not again then return end
+    local UF = ns.UnitFrames
+    local v = UF and UF.frames and UF.frames.vertical
+    local p = UF and UF.frames and UF.frames.player
+    local where = (v and v.on and "vertical") or (p and p.on and "player") or (_G.PlayerFrame and "game") or "none"
+    if where == again.where then return end
+    again.where = where
+    again:ClearAllPoints()
+    again.text:ClearAllPoints()
+    if where == "player" then
+        again:SetPoint("TOPLEFT", p.mover, "BOTTOMLEFT", 0, -F.AGAIN_GAP)
+        again.text:SetPoint("LEFT", again, "LEFT", 0, 0)
+    else
+        if where == "vertical" then again:SetPoint("TOP", v.mover, "BOTTOM", 0, -6)
+        elseif where == "game" then again:SetPoint("TOP", _G.PlayerFrame, "BOTTOM", 0, 0)
+        else again:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 44, -80) end
+        again.text:SetPoint(where == "none" and "LEFT" or "CENTER", again, where == "none" and "LEFT" or "CENTER", 0, 0)
+    end
+end
+
+function Again()
+    if again then return again end
+    again = CreateFrame("Frame", "ControllerCamHUD_FishingAgain", UIParent)
+    again:SetSize(120, 14)
+    again:SetFrameStrata("LOW")
+    again:SetAlpha(F.AGAIN_ALPHA)
+    again.text = ns.FontString(again, 10, "LEFT")
+    again.text:SetTextColor(unpack(ns.colors.muted))
+    again:Hide()
+    F.again = again
+    return again
 end
 
 function F:Resume()
@@ -437,17 +477,17 @@ function F:OfferResume()
                     function() F.resumeKey = nil end)                             -- (a fight took it: asked for anew)
             end
             resumers[want]:Set(true)
-        elseif self.state == nil and hint then
-            hint:Hide()
         end
+        if self.state == nil and hint then hint:Hide() end        -- (nothing to cast: the cast bar's place is free)
         self.resumeKey = want
     end
     if want then
-        local h = Hint()
-        h.text:SetText(L["%s to fish again"]:format(KeyName(want)))
-        h.sub:Hide()
-        h.back:Hide()
-        h:Show()
+        local a = Again()
+        a.text:SetText(L["%s Fishing mode"]:format(KeyName(want)))
+        F.PlaceAgain()                                             -- (your bars change with the camera)
+        a:Show()
+    elseif again then
+        again:Hide()
     end
 end
 
@@ -474,7 +514,7 @@ function F:BindState()
             else
                 self:Prompt():Show()
             end
-        elseif state == nil and not self.resumeKey and hint and hint:IsShown() then    -- (nothing to prompt)
+        elseif state == nil and hint and hint:IsShown() then    -- (nothing to prompt)
             hint:Hide()
         end
         return

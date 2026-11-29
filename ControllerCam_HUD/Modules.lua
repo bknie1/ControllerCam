@@ -33,13 +33,14 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Group", switches = { "group" }, keys = { healerFrames = 2 },
       commands = { "healerframes" } },
     { addon = "ControllerCam_HUD_Numbers",
-      switches = { "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "bigMoments", "abilityRumble" },
+      switches = { "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "bigMoments",
+                   "abilityRumble" },
       keys = { momentPlace = 1 },
       commands = { "momentplace", "momenttest" } },
     { addon = "ControllerCam_HUD_Bags", switches = { "bagWindow" }, keys = { bagOrder = 1 }, commands = { "bagorder" } },
     { addon = "ControllerCam_HUD_Market", switches = { "ahPanel" },
-      keys = { ahVoice = true, ahShowKept = false, ahCandles = false },
-      commands = { "ahcandles", "ahinfo", "ahkept", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
+      keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true },
+      commands = { "ahcandles", "ahinfo", "ahkept", "ahticker", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
     { addon = "ControllerCam_HUD_Mentor", switches = { "skillPlan", "skillBank", "farmList" },
       keys = { farmSide = 1 },
       commands = { "farm", "levelplan" },
@@ -59,6 +60,8 @@ local MODULES = {
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
+    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, commands = { "guide" },
+      bindings = { "ControllerCamHUD_FieldGuide" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -94,7 +97,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "readyAlerts", kind = "boolean", default = true, command = "ready", section = "Frames",
     label = "Abilities ready",
-    tip = "when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar: its name in bold red in the middle of the screen for a moment",
+    tip = "when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar, it calls out in red at the top of your cooldown callouts and stays there while it can be used",
 })
 
 ns.RegisterSetting({
@@ -107,6 +110,12 @@ ns.RegisterSetting({
     key = "soonBuffs", kind = "boolean", default = true, command = "buffcallout", section = "Frames",
     label = "Buffs wearing off",
     tip = "a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) calls out with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early",
+})
+
+ns.RegisterSetting({
+    key = "stackFull", kind = "boolean", default = true, command = "stacks", section = "Frames",
+    label = "Stacks at full",
+    tip = "when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it",
 })
 
 ns.RegisterSetting({
@@ -187,6 +196,12 @@ ns.RegisterSetting({
 })
 
 ns.RegisterSetting({
+    key = "fieldGuide", kind = "boolean", default = true, command = "fieldguide", section = "Fishing",
+    label = "Field guide",
+    tip = "a book of every fish, herb, ore and hide: where each is found (by repute, and by what you take yourself, counted place by place), the skill it takes and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
+})
+
+ns.RegisterSetting({
     key = "fishPanel", kind = "boolean", default = true, command = "fishpanel", section = "Fishing",
     label = "Fishing interface",
     tip = "with a fishing pole in your hands: the fish of the water you stand at (the ones you have not landed here stay hidden), your Fishing skill and what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches",
@@ -220,6 +235,18 @@ ns.RegisterSetting({
     key = "flightGame", kind = "boolean", default = true, command = "flightgame", section = "Quests, chat and map",
     label = "Flights: a game on the way",
     tip = "on a flight a small game is offered under the flight bar, and one button starts it (only that button is taken until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way, grounding them for flight gold. The same button again is high altitude: the game is put away and the buttons are the game's again. Never in a fight, gone on landing",
+})
+
+ns.RegisterSetting({
+    key = "flightGameEasy", kind = "boolean", default = false, command = "flightgameeasy",
+    section = "Quests, chat and map", label = "Flight game: easy",
+    tip = "the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept",
+})
+
+ns.RegisterSetting({
+    key = "flightGameScale", kind = "number", default = 1, min = 0.5, max = 1.25, percent = true,
+    command = "flightgamesize", section = "Quests, chat and map", label = "Flight game size",
+    tip = "how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is

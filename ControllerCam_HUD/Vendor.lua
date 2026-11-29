@@ -1131,16 +1131,63 @@ end
 -- Selling, one item at a time
 ---------------------------------------------------------------------------
 V.log = {}                       -- what we sold this session, newest first (the vendor can buy it back)
+
+-- Which of the game's banks is in front of you (the newer bank: your character's, or your account's): the
+-- game's own bank window says; nil on a game with the one bank
+function V.BankType()
+    local kinds = Enum and Enum.BankType
+    if type(kinds) ~= "table" then return nil end
+    local bank = _G.BankFrame
+    if type(bank) == "table" and type(bank.GetActiveBankType) == "function" then
+        local ok, kind = pcall(bank.GetActiveBankType, bank)
+        kind = ok and ns.Plain(kind)
+        if type(kind) == "number" then return kind end
+    end
+    return kinds.Character
+end
+
+-- The game's own move of a slot's item, as its right click makes it: sold at a vendor, into or out of the bank,
+-- into a trade, onto a letter. Into the newer bank the game has to be told which bank (its own bag buttons tell
+-- it the one in front of you): without that, the item was used where it lay and nothing went in.
+function V.Use(bag, slot)
+    local carried = bag >= 0 and bag <= (NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4)
+    if carried and (V.bankOpen or (ns.Inventory and ns.Inventory.bankOpen)) then
+        local kind = V.BankType()
+        if kind ~= nil then return C_Container.UseContainerItem(bag, slot, nil, kind, false) end
+    end
+    return C_Container.UseContainerItem(bag, slot)
+end
+
+-- Of the slots a deposit or withdrawal asked the game to move: how many still hold the same stack, untouched
+-- (one on its way is locked, or gone)
+local function Stayed(tried)
+    local n = 0
+    for _, t in ipairs(tried or {}) do
+        local ok, info = pcall(C_Container.GetContainerItemInfo, t.bag, t.slot)
+        if ok and type(info) == "table" and ns.Plain(info.itemID) == t.id and not ns.Yes(info.isLocked)
+            and (ns.Plain(info.stackCount) or 1) == t.count then
+            n = n + 1
+        end
+    end
+    return n
+end
+
 local function Finish()
-    local sold, gold, kind = V.sold or 0, V.gold or 0, V.kind
-    V.queue, V.sold, V.gold, V.kind = nil, nil, nil, nil
+    local sold, gold, kind, tried = V.sold or 0, V.gold or 0, V.kind, V.tried
+    V.queue, V.sold, V.gold, V.kind, V.tried = nil, nil, nil, nil, nil
     local after = V.after
     V.after = nil
     if sold > 0 then
-        if kind == "bank" then
-            say(L["deposited %d items"]:format(sold))
-        elseif kind == "withdraw" then
-            say(L["took %d items out of the bank"]:format(sold))
+        if kind == "bank" or kind == "withdraw" then
+            -- (said as it went: what the game left where it was is not counted as moved)
+            local stayed = Stayed(tried)
+            local moved = sold - stayed
+            ns.Note("bank: %s: asked for %d, %d stayed where they were (bank type %s)", kind, sold, stayed,
+                tostring(V.BankType()))
+            if moved > 0 then
+                say((kind == "bank" and L["deposited %d items"] or L["took %d items out of the bank"]):format(moved))
+            end
+            if stayed > 0 then say(L["%d items stayed where they were: the game would not move them."]:format(stayed)) end
         else
             say(L["sold %d items for %s (/cchud sold lists them)"]:format(sold, ns.Money(gold)))
         end
@@ -1158,7 +1205,11 @@ Step = ns.Protect(function()
     local item = table.remove(queue, 1)
     local info = C_Container.GetContainerItemInfo(item.bag, item.slot)
     if info and info.itemID == item.id and not info.isLocked then      -- still the item we decided on
-        C_Container.UseContainerItem(item.bag, item.slot)
+        if banking then
+            V.tried = V.tried or {}
+            V.tried[#V.tried + 1] = { bag = item.bag, slot = item.slot, id = item.id, count = ns.Plain(info.stackCount) or 1 }
+        end
+        V.Use(item.bag, item.slot)
         V.sold, V.gold = V.sold + 1, V.gold + item.worth
         if V.kind == "sell" then
             table.insert(V.log, 1, { name = item.name, worth = item.worth })
@@ -1405,7 +1456,14 @@ function V:OpenMaterials()
     return true
 end
 
+function V.HideBankTip()                            -- the tip of a bank button of ours, if one is up
+    local t = V.bankTip
+    V.bankTip = nil
+    if t then t:Hide() end
+end
+
 local function MaterialsList(anchor)
+    V.HideBankTip()                                 -- (opened with R3 too, the cursor still on a button)
     local list = V.materialsList
     if not list then
         list = CreateFrame("Frame", nil, UIParent)
@@ -1486,18 +1544,20 @@ local function BankButton(parent, text, tip, fn)
     local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     b:SetSize(76, 22)
     b:SetText(text)
-    b:SetScript("OnClick", ns.Protect(fn))
+    -- The tip says what the button does until it is pressed: then it goes, and stays away while the Materials list
+    -- is up (a tall tip near the top of the screen is pushed down over the list, and with a controller the
+    -- cursor never leaves the button to send it away)
+    b:SetScript("OnClick", ns.Protect(function() V.HideBankTip(); fn() end))
     b:SetScript("OnEnter", function(self)
         local t = ns.Tooltip and ns.Tooltip.Own()
         if not t then return end
+        if V.materialsList and V.materialsList:IsShown() then return end
         t:SetOwner(self, "ANCHOR_TOP")
         t:SetText(tip, 1, 1, 1, 1, true)
         t:Show()
+        V.bankTip = t
     end)
-    b:SetScript("OnLeave", function()
-        local t = ns.Tooltip and ns.Tooltip.Own()
-        if t then t:Hide() end
-    end)
+    b:SetScript("OnLeave", V.HideBankTip)
     return b
 end
 
@@ -1821,6 +1881,40 @@ V.DefinePopups = DefinePopups
 ---------------------------------------------------------------------------
 -- The item you are pointing at
 ---------------------------------------------------------------------------
+-- The bag and slot a button of the game's stands for, asked of the button and a few frames up: a bag's item
+-- button says by its bag and its id; the newer bank's by its tab and its slot there (it has no bag, and its id
+-- is 0: asked the old way alone, nothing in the bank was ever "pointed at", so nothing moved out of it)
+local function Asked(frame, method)
+    if type(frame[method]) ~= "function" then return nil end
+    local ok, v = pcall(frame[method], frame)
+    v = ok and ns.Plain(v)
+    return type(v) == "number" and v or nil
+end
+local function SlotOf(frame)
+    for _ = 1, 4 do
+        if type(frame) ~= "table" then return nil end
+        local bag, slot = Asked(frame, "GetBagID"), Asked(frame, "GetID")
+        if not (bag and slot and slot > 0) then
+            bag, slot = Asked(frame, "GetBankTabID"), Asked(frame, "GetContainerSlotID")
+        end
+        if bag and slot and slot > 0 then return bag, slot end
+        frame = type(frame.GetParent) == "function" and frame:GetParent() or nil
+    end
+end
+
+-- The button the game's controller cursor is on (read only), while that cursor is in use
+local function CursorButton()
+    local nav = rawget(_G, "SmartNavigation")
+    if type(nav) ~= "table" or type(nav.GetCurrentButton) ~= "function" then return nil end
+    if type(nav.IsCursorHidden) == "function" then
+        local ok, hidden = pcall(nav.IsCursorHidden, nav)
+        if not ok or ns.IsSecret(hidden) or hidden then return nil end
+    end
+    local ok, button = pcall(nav.GetCurrentButton, nav)
+    if ok and type(button) == "table" then return button end
+end
+
+-- What you point at: the frame under the pointer, or, where that names no item, the game's controller cursor
 local function PointedSlot()
     local frame
     if GetMouseFoci then
@@ -1829,15 +1923,9 @@ local function PointedSlot()
     elseif GetMouseFocus then
         frame = GetMouseFocus()
     end
-    for _ = 1, 4 do
-        if type(frame) ~= "table" then return nil end
-        if frame.GetBagID and frame.GetID then
-            local ok, bag = pcall(frame.GetBagID, frame)
-            local ok2, slot = pcall(frame.GetID, frame)
-            if ok and ok2 and type(bag) == "number" and type(slot) == "number" and slot > 0 then return bag, slot end
-        end
-        frame = frame.GetParent and frame:GetParent()
-    end
+    local bag, slot = SlotOf(frame)
+    if not bag then bag, slot = SlotOf(CursorButton()) end
+    return bag, slot
 end
 V.PointedSlot = PointedSlot
 
@@ -1854,7 +1942,8 @@ function V:QuickMove()
     end
     local bag, slot = PointedSlot()
     if not bag then say(L["Point at an item first."]); return end
-    C_Container.UseContainerItem(bag, slot)
+    ns.Note("quick move: bag %d slot %d (bank type %s)", bag, slot, tostring(self.bankOpen and V.BankType() or nil))
+    V.Use(bag, slot)
 end
 
 -- Is a window open where quick move moves things?

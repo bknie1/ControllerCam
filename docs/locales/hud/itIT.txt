@@ -16,11 +16,13 @@ disegna il nostro aspetto sopra i riquadri di gruppo e incursione del gioco (sel
 Numeri stilizzati su di te
 i danni e le cure che ricevi compaiono come i tuoi colpi, invece del testo scorrevole del gioco (segue l'opzione del gioco per il testo di combattimento su di te)
 Abilità pronte
-quando un'abilità che solo un momento consente diventa utilizzabile (Morso della Mangusta, Sopraffazione, Vendetta, Risposta, Contrattacco) o il gioco ne illumina una sulla tua barra: il suo nome in rosso grassetto per un momento al centro dello schermo
+quando un'abilità che solo un momento consente diventa utilizzabile (Morso della Mangusta, Sopraffazione, Vendetta, Risposta, Contrattacco) o il gioco ne illumina una sulla tua barra, viene annunciata in rosso in cima ai tuoi avvisi di recupero e resta lì finché è utilizzabile
 Tempi di recupero in arrivo
 le tue abilità chiave salgono e crescono accanto al personaggio negli ultimi due secondi del loro tempo di recupero, poi si illuminano d’oro appena sono pronte (al posto di una barra dei tempi di recupero)
 Benefici in esaurimento
 un beneficio che lanci su te stesso (un Sigillo, Scudo Sacro, un urlo o uno scudo) viene annunciato con i tuoi tempi di recupero quando sta per finire, e in rosso appena svanisce, anche se consumato prima
+Accumuli al massimo
+quando un tuo beneficio che si accumula è al massimo (Echo of Command del paladino a tre, Arma del Maelstrom dello sciamano a cinque), viene annunciato in oro in cima ai tuoi avvisi di recupero e in combattimento resta lì finché non lo spendi
 Grandi momenti
 una raffica viene fissata grande e dorata al centro dello schermo: critici uno dopo l’altro, ciascuno entro un secondo dal precedente (un doppio colpo, Giudizio e Colpo Sacro insieme), con ciò che hanno fatto insieme (al massimo due volte per combattimento)
 Vibrazione: le tue abilità chiave
@@ -45,6 +47,8 @@ Pesca con un pulsante
 con una canna da pesca in mano: il tuo tasto di interazione per lanciare la lenza quando non c'è nulla con cui interagire, e di nuovo per ferrare il pesce quando il galleggiante si muove; il pescato viene raccolto per te. B per riporre la canna e riprendere le tue armi
 Diario di pesca
 ogni cattura viene scritta nel tuo diario di pesca: quante di ogni tipo, dove l'hai presa la prima volta, e un peso inventato per divertimento con il tuo record per ciascuna (/cchud journal lo apre)
+Guida da campo
+un libro di ogni pesce, erba, minerale e pelle: dove si trova (per sentito dire, e secondo ciò che raccogli tu, contato luogo per luogo), l'abilità che richiede e quanto rende. La pagina Denaro sceglie ciò che vale il tuo tempo: cosa vendere di ciò che possiedi, cosa raccogliere con le tue abilità, cosa creare con le tue ricette, ognuna con le sue ragioni (/cchud guide la apre)
 Interfaccia di pesca
 con una canna da pesca tra le mani: i pesci dell'acqua in cui ti trovi (quelli che non hai ancora preso qui restano nascosti), la tua abilità di pesca e ciò che aggiunge la tua esca, quanti ne hai presi e quanti sono scappati, quanto dura la tua esca, e le tue ultime catture
 Narrazione: personaggi nelle finestre
@@ -57,6 +61,10 @@ Voli cinematografici
 durante un volo del maestro di volo lo schermo diventa un film: bande nere, l'HUD si dissolve, la telecamera si allarga e ruota lentamente intorno a te e alla tua cavalcatura, con la barra del volo nella banda in alto. Il gioco di volo, una finestra o un tasto lo interrompono, e si chiude dolcemente quando ti avvicini all'atterraggio
 Voli: un gioco durante il viaggio
 in volo viene proposto un piccolo gioco sotto la barra di volo, e un pulsante lo avvia (solo quel pulsante è occupato finché non lo premi): fai battere le ali alla tua cavalcatura sopra le cime degli alberi e tra gli zeppelin, e cattura con la rete i cavalieri che arrivano di fronte, facendoli atterrare in cambio di oro di volo. Lo stesso pulsante di nuovo è alta quota: il gioco viene messo via e i pulsanti tornano al gioco. Mai in combattimento, sparisce all'atterraggio
+Gioco di volo: facile
+i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
+Dimensione del gioco di volo
+quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
@@ -100,6 +108,8 @@ Focus
 Barre verticali
 Respiro con bolle
 sott'acqua, il tuo respiro su una barra nostra da cui salgono bolle: accanto alle barre verticali, sotto il riquadro del giocatore o in alto sullo schermo
+Timer dei colpi
+barre sottili sul tuo riquadro che si riempiono da un colpo al successivo, per inserire abilità e tiri tra l'uno e l'altro: mano primaria, l'arma a distanza al suo posto mentre spari, e mano secondaria con una seconda arma. Ognuna lampeggia quando parte il suo colpo
 Solo la specializzazione attuale
 Primaria e secondaria
 Qualsiasi specializzazione
@@ -107,6 +117,7 @@ non è il tuo tipo di armatura
 inferiore a ciò che indossi
 %d oggetti depositati
 presi %d oggetti dalla banca
+%d oggetti sono rimasti dov'erano: il gioco non ha voluto spostarli.
 %d oggetti venduti per %s (/cchud sold li elenca)
 Niente da vendere.
 Apri prima la banca.
@@ -216,6 +227,7 @@ Borse riordinate.
 Ordina le tue borse (e la banca finché è aperta)
 Oro su questo account: %s
 Tieni premuto R3 su un oggetto per provarlo, contrassegnarlo, vederne i dettagli o distruggerlo: le borse del gioco non hanno un pulsante per questo.
+Tutti i tuoi personaggi: %s
 Numero di oggetti nei tooltip
 il tooltip di un oggetto indica quanti ne hai nelle borse e in banca, e quanti ne hanno i tuoi altri personaggi
 R3 ordina mentre le tue borse sono aperte
@@ -232,6 +244,7 @@ Venditore
 Meglio
 Ricette
 Asta
+Dalla tua ultima visita
 Creazione
 ancora nessun prezzo per %s
 Profitto
@@ -241,6 +254,7 @@ Fondere in %s: %s l'uno contro %s così com'è
 Trasformare in %s: %s l'uno contro %s così com'è
 Fondere in %s non vale la pena: %s l'uno contro %s così com'è
 Trasformarlo in %s non vale la pena: %s l'uno contro %s così com'è
+%s si vende a %s alla casa d'aste; hai già %s, quindi gli altri materiali ti costano %s
 %s si vende a %s alla casa d'aste; gli altri materiali costano %s
 %s si vende a %s alla casa d'aste
 questi prezzi hanno %d giorni
@@ -395,6 +409,16 @@ Azioni oggetto: prova, contrassegna, vedi i dettagli o distruggi l'oggetto che p
 Tieni premuto R3 su un oggetto per le sue azioni
 con le borse o la banca aperte, tenere premuto lo stick destro su un oggetto chiede cosa farne: provarlo, contrassegnarlo, vederne i dettagli o distruggerlo. Un tocco continua a ordinare o spostare, e le borse e il menu oggetto del gioco restano come sono
 chiede cosa fare dell'oggetto che punti: provare, contrassegnare, dettagli, distruggere
+Il gioco ha tenuto i tuoi frammenti d'anima: distruggili dalle sue borse.
+Il gioco distrugge un frammento d'anima solo se premi tu: assegna un tasto a Distruggi i frammenti d'anima in più nelle assegnazioni dei tasti del gioco.
+Frammenti d'anima in più distrutti: %d
+I frammenti d'anima in più vengono tenuti: /cchud shards on li distrugge.
+Nessun frammento d'anima in più.
+Distruggi i frammenti d'anima in più
+Distruggi i frammenti d'anima in più (Stregone)
+I frammenti d'anima oltre il numero qui sotto vengono distrutti, e uno quando la tua borsa delle anime è piena, così il prossimo ha posto. Prima quelli nelle altre borse. Mai in combattimento. Un frammento distrutto non torna
+Frammenti d'anima da tenere
+con più frammenti d'anima di questi nelle borse, quelli in più vengono distrutti
 Completo
 Discreto
 Classico
@@ -517,6 +541,15 @@ Il tuo animale sta per avere fame.
 Il tuo animale ha fame: nutrilo.
 Avviso di fame dell'animale
 quando il tuo animale è soddisfatto o infelice (affamato): un pezzo di cibo in alto sullo schermo, piccolo e pulsante mentre giochi, più morbido con una riga di testo mentre lo schermo riposa; una volta in chat e un suono quando è infelice. Niente per un animale felice
+%s vende proiettili
+%s vende frecce
+Te ne restano %d
+Non te ne restano
+a circa %d metri
+Poche munizioni vicino a un venditore (cacciatore)
+quando ti restano poche frecce o pochi proiettili, avvicinarti a un mercante che li vende lo dice nella parte alta dello schermo: chi, a che distanza e quanti te ne restano. Impara mentre giochi: un mercante è noto una volta aperto, o dalla riga sotto il nome (arcaio, armaiolo). Mai in combattimento
+Poche munizioni sotto
+quante frecce o quanti proiettili contano come pochi: con meno di questi nelle borse, ti viene indicato un mercante vicino che li vende
 fatto
 %s completata
 Sto finendo %s.
@@ -593,6 +626,10 @@ Le azioni proprie di una forma prendono il posto di
 quale gruppo della barra del controller viene sostituito dalle azioni proprie di una forma o posizione mentre ci sei (orso, felino, posizione difensiva...); è l'impostazione della barra delle posizioni del gioco, quindi è il gioco a fare il cambio, anche in combattimento
 Riempire la barra propria di una forma con le sue abilità
 la prima volta che assumi una forma o posizione, fuori dal combattimento, i pulsanti vuoti della sua barra vengono riempiti con le abilità di quella forma dal libro degli incantesimi, così la forma è pronta a combattere; ciò che c'è già resta, e ciò che togli dopo resta tolto
+Questa specializzazione parte dalla barra del controller che hai ora. Da qui in poi ognuna tiene la sua: riordina questa e l'altra resta com'era.
+La tua barra del controller è tornata come l'avevi lasciata in questa specializzazione.
+A ogni specializzazione la sua barra del controller
+il gioco tiene una sola barra del controller per entrambe le tue specializzazioni; con questa opzione l'intera barra (tutti e tre i set e le azioni proprie di ogni forma) viene ricordata per ogni specializzazione e rimessa a posto quando cambi, così non devi mai riordinarla a mano
 Auto
 Generico
 quelle del gioco
@@ -862,7 +899,7 @@ Fuori dal combattimento
 Controller
 Cosa vibra
 Visuale
-Forme e posizioni
+Forme, posture e specializzazioni
 Tempi di recupero
 Cosa sfuma
 Quali riquadri
@@ -1065,7 +1102,7 @@ Modalità pesca: disattivata.
 Pesca: %s per lanciare
 Niente esca: %s due volte per usare %s
 %s per riporre la canna
-%s per tornare a pescare
+%s Modalità pesca
 Modalità pesca: %s per lanciare la lenza, e di nuovo per ferrare il pesce quando il galleggiante si muove.
 %s per ferrare, %s per rilanciare
 La modalità pesca richiede una canna da pesca tra le mani.
@@ -1160,12 +1197,12 @@ Esca %s
 Nessuna esca
 Presi %d
 Un curioso: +%d%%
-Tieni l'esca accanto al pesce
 %s: torna al gioco
 %s: un gioco mentre il galleggiante è in acqua
 Prossima cattura +%d%%
-Tieni premuto %s: l’esca corre lungo la lenza
 %d di fila
+Tieni l'esca accanto al pesce
+Tieni premuto %s: l’esca corre lungo la lenza
 %s: mettilo via
 Il gioco di pesca è disattivato: /cchud fishgame on
 Il gioco di pesca si gioca con una canna da pesca in mano.
@@ -1251,6 +1288,7 @@ Supera un round per mettere al sicuro il suo oro: se ti abbattono, è perso  · 
 %s %s %d: %s, %d oro
 %s successivo
 %d oro da spendere
+Facile
 %d oro di volo
 Abbattuto al round %d con %d oro di volo
 %s vola di nuovo dal round 1
@@ -1283,6 +1321,62 @@ Sempre
 Troppo lontano
 Gruppo e incursione del guaritore
 in gruppo: il tuo gruppo accanto al tuo personaggio, ognuno con il tasto che lo seleziona; in incursione: riquadri più sottili. Ognuno mostra solo quante cure gli servono, una penalità che puoi curare e se è a portata
+il mare aperto, lungo la costa
+laghi e fiumi
+un banco in acqua non dà nient'altro
+solo dai banchi che si radunano in laghi e fiumi
+abbocca dopo il tramonto
+abbocca di giorno
+solo nei mesi freddi
+solo nei mesi caldi
+una vena rara tra quelle comuni
+si trova ogni tanto dentro altre erbe
+esce dalla vena insieme al minerale
+cresce nelle grotte
+cresce tra le tombe
+cresce sott'acqua, lungo la costa
+non si trova altrove
+Estrazione
+%d%% dei tuoi %d qui
+nessuno tra i tuoi %d qui
+%d presi qui finora
+per sentito dire
+richiede %s %d
+alcuni scappano sotto %d
+Le bestie sono ovunque: nessun luogo è il migliore.
+Nessuno ha detto alla guida dove. Prendine uno, e ricorderà il posto.
+%d in banca
+%d sugli altri tuoi personaggi
+Ne possiedi %d
+%s: non appresa su questo personaggio
+Richiede %s %d (la tua: %d)
+di solito %s
+ancora nessun prezzo
+Vendi: %d a portata di mano, circa %s
+Raccogli: %s l'uno
+Crea: %s oltre il costo dei materiali
+Si vendono a %s l'uno: circa %s in tutto, dopo la commissione della casa.
+Si vende a %s l'uno alla casa d'aste.
+Un prezzo per ciascuno, non oro all'ora: quanto in fretta arrivano lo scoprirai tu.
+dopo la commissione della casa
+Creato con la tua abilità %s.
+Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
+Cosa rende, secondo i prezzi visti l'ultima volta alla casa d'aste.
+%d cose che potresti raccogliere non hanno ancora un prezzo.
+Denaro
+Erbe
+Minerale
+Pelli
+Per sentito dire: ciò che i raccoglitori raccontano del vecchio mondo. Ciò che raccogli tu lo corregge.
+Dove
+Pagina
+Più avanti
+Lettera
+Per nome
+Per prezzo
+Attiva prima la lista di raccolta nelle opzioni dell'HUD.
+La guida da campo non ha niente con quel nome.
+apre o chiude la guida da campo: pesci, erbe, minerale e pelli, dove si trova ciascuno e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
@@ -1297,16 +1391,28 @@ Brutte probabilità, amico (%d%%)
 +%s rispetto a un mercante
 nessun prezzo ancora noto
 un mercante paga altrettanto
+metti in vendita i %d che porti
+nessuno con te: creane altri, %s l'uno dopo i materiali
+nessuno con te: raccogline altri
+%d aste vendute su %d
+circa %s guadagnati
+Continua a venderlo
+Si vende lentamente
+chiedi meno, o mettine meno alla volta
+Smetti di metterlo in vendita
+i depositi costano più di quanto rende
+il resto potrebbe essere ancora in vendita
+Troppo presto per dirlo
 Il Mediatore
 Mercato
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
-Nessun prezzo negli ultimi 7 giorni.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
-7 giorni, una candela al giorno: verde chiusa più in alto, rossa più in basso
+Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 30 giorni, il più basso del giorno: verde su, rosso giù
 Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.
 Un solo giorno di prezzi finora: la linea cresce ogni giorno in cui visiti la casa d'aste.
+Chiederebbe %s l'uno
 Chiedo %s l'uno, %s per i %d che lasci andare; %d restano a te
 Chiede %s l'uno, %s per tutti i %d
 Più basso
@@ -1314,9 +1420,11 @@ letto %s
 Solito
 7 giorni: da %s a %s
 In vendita: %d aste, %d oggetti
+l'uno
 %s l'uno, %s per tutti i %d
 Hai messo in vendita %d qui, %d aste vendute
 Nessun prezzo noto: leggi prima la casa d'aste.
+%d tornati invenduti
 Niente nelle tue borse da vendere qui.
 Oggi niente rende più qui che da un mercante; %d forse, con pazienza.
 Prima i migliori: %d rendono più qui che da un mercante, altri %d con pazienza.
@@ -1344,13 +1452,20 @@ Anche ciò che tieni è in lista. %s lo mette via.
 Mostro anche ciò che tieni. %s lo nasconde di nuovo.
 %d messi da parte: roba per le professioni, da indossare, segnata da te. %s li mostra.
 Ne ho tenuti %d per i tuoi mestieri, da indossare o segnati. %s se li vuoi.
-l'uno
+Ancora niente a tuo nome nel mio libro, amico. Metti in vendita da qui e io tengo il conto.
+Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato viene contato, e ciò che se ne vende.
+Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
+Le tue vendite, il meglio per primo: %d su %d si vendono bene.
+Circa %s guadagnati in tutto.
+Ancora niente messo in vendita da qui.
 nessun dato
 Vendita rapida
 Paziente
 Leggi tutti i prezzi
 Nascondi i tenuti
 Mostra i tenuti
+Le tue borse
+Le tue vendite
 Linea
 Candele
 Metti
@@ -1366,12 +1481,15 @@ un banditore goblin dice una breve battuta, dai suoni del gioco, quando si apre 
 Mercato: mostra ciò che tieni
 il Mercato elenca anche ciò che tieni: ciò da cui le tue professioni imparano ancora o che trasformano in qualcosa di più prezioso, e ciò che hai segnato da tenere; disattivato: solo ciò che venderesti
 Mercato: grafico dei prezzi a candele
-il grafico dei prezzi del Mercato è una candela al giorno per gli ultimi 7 giorni (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni
+il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni
+Mercato: nastro dei prezzi
+un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro
 apri o chiudi il Mercato (una scheda della casa d'aste)
 quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli
 mercante
 asta
+Si vende bene con ciò che hai già (%s): circa %s di guadagno l'uno (%s all'asta al netto della commissione, %s di materiali ancora da comprare). Comprare tutti i materiali non converrebbe.
 Si vende bene: circa %s di guadagno l'uno (%s all'asta al netto della commissione, materiali %s).
 [dall'asta]
 [farm lento]
@@ -1875,15 +1993,20 @@ Sto guardando la tua collezione...
 Il tuo completo è tornato com'era.
 %s: %d pezzi su %d indossati.
 %d non si potevano mettere su questo completo.
+Un set completo
 Un set di cui hai dei pezzi
+%d set completi
 %d set di cui hai dei pezzi
 non puoi indossarlo
 mancante
 Tutti i %d pezzi
 %d pezzi su %d
 Manca: %s
+Ancora nessun set completo. %s mostra tutti i tuoi set.
 Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.
 Annulla
+Mostra tutti i set
+Solo set completi
 Eliminare il set personalizzato %s? Non può essere recuperato.
 Elimina
 Punta prima un set personalizzato.

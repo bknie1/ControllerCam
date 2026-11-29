@@ -14,6 +14,7 @@ ns.FishLog = J
 
 J.FEED = 4                    -- recent catches kept for the fishing interface
 J.JUST = 3                    -- seconds after the line came in: what the game says then is about that line
+J.QUICK = 1                   -- a line out no longer than this was cast again to find a better spot: nothing got away
 J.SLOTS = 18                  -- places for a water's fish: three rows of them
 
 
@@ -404,6 +405,9 @@ function J:Said(event, a, b)
     end
     if not Lost(first, second) then return end
     local cast = J.cast or (just and J.last) or nil
+    -- A quick recast: no fish was lost. The words can come before the new line is out or just after, so either
+    -- way the line at hand is a moment old; it is not marked, and can still lose a fish of its own later.
+    if cast and (cast.ended or now) - cast.began <= J.QUICK then return end
     if cast then
         if cast.away then return end                     -- this line's fish is counted already
         cast.away = true
@@ -434,13 +438,15 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, spell)
                 return
             end
             local ok, _, _, _, _, stop = pcall(UnitChannelInfo, "player")
-            J.cast = { ends = (ok and type(stop) == "number" and not ns.IsSecret(stop)) and stop / 1000 or nil }
+            J.cast = { ends = (ok and type(stop) == "number" and not ns.IsSecret(stop)) and stop / 1000 or nil,
+                       began = GetTime() }
             J.lineAt, seen = GetTime(), false
         elseif J.cast then                              -- the line came in
             local cast = J.cast
             J.cast, J.last, J.lineAt = nil, cast, GetTime()
-            ns.Note("fishing: the line came in %s", (not cast.ends and "(its length not said)")
-                or (GetTime() >= cast.ends - 0.5 and "at its full time") or "early")
+            cast.ended = J.lineAt
+            ns.Note("fishing: the line came in %s, after %.1f s", (not cast.ends and "(its length not said)")
+                or (GetTime() >= cast.ends - 0.5 and "at its full time") or "early", cast.ended - cast.began)
             if cast.ends and GetTime() >= cast.ends - 0.5 then
                 -- it ran its whole time: if nothing is landed in the next moment, the fish is gone
                 C_Timer.After(1, ns.Protect(function()

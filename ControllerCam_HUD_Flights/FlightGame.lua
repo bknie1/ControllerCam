@@ -19,9 +19,15 @@
 --     Getting through clears the round: its gold is banked and a life comes back. Out of lives you are shot down:
 --     the round's gold is lost (what was banked stays yours), and A starts again from round one. Each round is a
 --     little harder than the last.
---   * Upgrades for flight gold, kept from flight to flight: LB chooses one, RB buys it, and the line under the
---     lane says what it does in numbers (the net's reach, nets at once, lives); the nets drawn grow with their
---     reach. What you earned, what you spent and what was lost when shot down are kept apart.
+--   * Upgrades for flight gold: LB chooses one, RB buys it, and the line under the lane says what it does in
+--     numbers (the net's reach, nets at once, lives); the nets drawn grow with their reach. They are the run's:
+--     bought with the gold of that run (banked or not), and gone when the next run starts from round one. So
+--     they are cheap. What you earned, what was lost when shot down and what you spent in the easy game are
+--     kept apart.
+--   * The easy game (an option): the upgrades you buy stay yours from flight to flight, paid for out of all the
+--     flight gold you ever earned and still have; in return no best is kept, of a run or of a route. A run is
+--     easy or not from its start to its end.
+--   * You ride it: your own portrait (the game's) sits on your mount, cut round.
 --   * Your best on each route (from > to, as the flight bar knows it) is kept: /cchud flightscores lists them.
 --   * How it is played shows under the lane as a run starts (and briefly when it comes back), then the buttons
 --     and the upgrade on offer stay there.
@@ -32,6 +38,14 @@
 -- the riders and zeppelins fly straight, the clouds behind stand still, the grounded drop straight down and
 -- nothing tilts or spins. The treetop, zeppelins, drake and cloud are drawings of our own
 -- (docs/make_flight_art.py); the fire is the HUD's own painted flame.
+--   * The lane is drawn large (G.SCALE: twice what it first was) and at a size of your own on top of that
+--     (Flight game size); its words keep a size that reads, whatever the lane's. Its top stays under the zone
+--     names until it is too large for that.
+--   * It looks alive: the sky is the hour's (night with stars, dawn, day, dusk), a far treeline and wind streaks
+--     go by behind, your mount swells with each flap and tumbles when shot down, a catch closes the net round
+--     the rider with a burst and its gold rising from it, a hit shakes the lane and flushes it red, their
+--     zeppelin and the drake flinch when netted and the zeppelin smokes on its way down. All of that is drawing
+--     only (nothing of it is ever in the way), and none of it moves with fewer animations.
 --
 -- For later, not built yet: hazards (a goblin's parachuted dynamite you can set off and must fly clear of);
 -- catching parachuting loot and goodies with your fishing line; a drake that dives across the lane.
@@ -51,9 +65,18 @@ G.ART = { tree = MEDIA .. "treetop", zeppelin = MEDIA .. "zeppelin", cloud = MED
 G.BADGE = { Alliance = "Interface\\TargetingFrame\\UI-PVP-Alliance", Horde = "Interface\\TargetingFrame\\UI-PVP-Horde" }
 
 G.W, G.H = 300, 140                -- the lane, in its own units: as wide as the flight bar, and how tall
-G.SCALE = 1.35                     -- drawn this much larger on the screen
-G.Y = -24                          -- the lane's middle: this far under the middle of the screen (screen pixels), over
-                                   -- you on your mount (the zone names the game shows high in the middle stay clear)
+G.SCALE = 2.7                      -- drawn this much larger on the screen (twice what it first was), times your own
+                                   -- size for it (Flight game size)
+G.TOP = 96                         -- the lane's top: this far over the middle of the screen (screen pixels), so the
+                                   -- zone names the game shows high in the middle stay clear, over you on your mount
+G.FLOOR = 56                       -- its foot keeps this far from the screen's (room for the lines under it): a lane
+                                   -- too large for both is let up over the zone names
+G.WORDS = 1.5                      -- its words are drawn this much larger than the HUD's (not as large as the lane)
+G.FAR, G.FAR_SPEED = 7, 0.35       -- a far treeline behind: how many trees, how fast they go by (of the lane's speed)
+G.STREAKS = 5                      -- streaks of wind in the lane at once, at most
+G.STARS = 9                        -- stars in a night sky
+G.POPS, G.SPARKS = 5, 18           -- gold rising from a catch, and sparks, at once at most
+G.SHAKE, G.FLASH = 0.3, 0.35       -- a hit shakes the lane this long, and flushes it red this long
 G.X = 48                           -- where your mount flies, from the lane's left
 G.EDGE = 10                        -- your mount keeps this far from the lane's top and bottom
 G.GRAVITY, G.FLAP, G.FALL = 240, 120, 160    -- how fast it sinks, how hard a flap lifts it, its fastest fall
@@ -85,6 +108,8 @@ G.REACH = 7                        -- how close your mount (its middle) can come
 G.DAZED = 1.2                      -- a hit fogs the net gun this long
 G.DROP = 34                        -- a grounded rider floats down this fast
 G.YOU, G.RIDER = 24, 18            -- sizes of your mount and a rider's
+G.ME = 13                          -- your own portrait on your mount: how large, and where from its middle
+G.ME_AT = { 3, 8 }
 G.WORTH = 5                        -- a catch is worth 1 flight gold, one more for each in a run, up to this
 -- Lives: a run starts with these (Thick harness: more); after a hit nothing hits you for a moment
 G.LIVES, G.GRACE = 3, 1.6
@@ -108,11 +133,11 @@ G.DRAKE_BREATH, G.DRAKE_SWEEP = 1.1, 36    -- a breath: this long, sweeping from
 G.DRAKE_TIME, G.DRAKE_BONUS = 32, 30       -- it flies off after this long; driving it off is worth this
 G.FIRE_SPEED, G.FIRE_HIT = 120, 8          -- its fire: how fast, how close counts
 G.FIRES = 28                               -- fire in the lane at once, at most
--- Upgrades, kept from flight to flight: three levels each, at these prices
+-- Upgrades: three levels each, at these prices (a run's own gold has to do: the first within a few catches)
 G.UPGRADES = {
-    { key = "net", label = "Wider net", tip = "catches riders from further away", cost = { 40, 80, 160 } },
-    { key = "reload", label = "Quick reload", tip = "fire again sooner, and one more net in the air", cost = { 40, 80, 160 } },
-    { key = "harness", label = "Thick harness", tip = "one more life each run", cost = { 60, 120, 240 } },
+    { key = "net", label = "Wider net", tip = "catches riders from further away", cost = { 10, 20, 35 } },
+    { key = "reload", label = "Quick reload", tip = "fire again sooner, and one more net in the air", cost = { 10, 20, 35 } },
+    { key = "harness", label = "Thick harness", tip = "one more life each run", cost = { 15, 30, 50 } },
 }
 G.KEYS = { "PAD1", "PAD3", "PAD4", "PADLSHOULDER", "PADRSHOULDER" }   -- A flap, X net, Y high altitude, LB, RB
 G.START = "PAD4"                   -- the one button bound while the game is offered or away at high altitude
@@ -145,6 +170,7 @@ ns.RegisterSaved("flightGameUpgrades", function(old)
 end)
 
 local function Random() return (G.random or math.random)() end
+local function Fancy() return math.random() end           -- (for scenery: the game's own dice are left alone)
 local function Between(range) return range[1] + (range[2] - range[1]) * Random() end
 local function Sign() return Random() < 0.5 and 1 or -1 end
 
@@ -164,13 +190,29 @@ end
 ---------------------------------------------------------------------------
 -- Flight gold and upgrades
 ---------------------------------------------------------------------------
--- Yours to spend: what you earned, less what you spent and lost, less this round's gold (not banked yet)
-function G.Wallet()
+-- Is this the easy game? (A run is what it was when it started; between runs, what the option says)
+function G.Easy()
+    if G.started then return G.easy and true or false end
+    return ns.db and ns.db.flightGameEasy and true or false
+end
+
+-- All you ever earned and still have: less what you spent in the easy game and lost, less this round's gold
+-- (not banked yet)
+function G.Savings()
     local db = ns.db or {}
     return math.max(0, (db.flightGold or 0) - (db.flightGoldSpent or 0) - (db.flightGoldLost or 0) - (G.purse or 0))
 end
 
+-- Yours to spend on upgrades: this run's gold, less what the run spent; in the easy game, your savings
+function G.Wallet()
+    if G.Easy() then return G.Savings() end
+    if not G.started then return 0 end
+    return math.max(0, (G.gold or 0) - (G.runSpent or 0))
+end
+
+-- An upgrade's level: this run's; in the easy game, the one you keep
 function G.Level(key)
+    if not G.Easy() then return G.started and G.ups and tonumber(G.ups[key]) or 0 end
     local up = ns.db and ns.db.flightGameUpgrades
     return up and tonumber(up[key]) or 0
 end
@@ -264,10 +306,16 @@ function G:NewRun()
     for i = 1, G.CLOUDS do self.clouds[i] = Cloud((i - 0.5) * (G.W / G.CLOUDS) + 30 * Random()) end
     self.nextThing, self.nextRider = G.FIRST, G.FIRST + 0.6
     self.phase, self.nextEvent, self.ship, self.boss, self.drake = "open", G.EVENT_FIRST, nil, nil, nil
+    self.started = true
+    self.easy = ns.db.flightGameEasy and true or false             -- (as the option stands now, for the whole run)
+    self.ups, self.runSpent = {}, 0                                 -- this run's upgrades: none yet
     self.roundNo, self.lives, self.purse = 1, G.Lives(), 0
     self.cool, self.dazed, self.grace, self.clock, self.downAt = 0, 0, 0, 0, nil
     self.gold, self.streak, self.grounded, self.fired, self.bumps, self.netted, self.burned = 0, 0, 0, 0, 0, 0, 0
     self.word, self.wordUntil, self.banner, self.bannerUntil = nil, nil, nil, nil
+    self.fx, self.streaks, self.far = {}, {}, {}
+    for i = 1, G.FAR do self.far[i] = { x = (i - 0.5) * (G.W + 60) / G.FAR - 30, h = 16 + 18 * Fancy() } end
+    self.shake, self.flash, self.flapAt, self.firedAt, self.nextStreak, self.smoke = 0, 0, nil, nil, 0, 0
     self.route = G.Route()
     self.routeBest = self.route and ns.db.flightGameRoutes[self.route] or 0
     self.toldBest = false
@@ -278,9 +326,30 @@ function G:Say(text, seconds)
     self.word, self.wordUntil = text, (GetTime() or 0) + (seconds or 1.5)
 end
 
+-- What just happened, drawn for a moment (never in the way): gold rising from a catch, and sparks
+function G:Pop(x, y, text)
+    local fx = self.fx
+    if not fx then return end
+    local n = 0
+    for _, f in ipairs(fx) do if f.text then n = n + 1 end end
+    if n >= G.POPS then return end
+    fx[#fx + 1] = { text = text, x = x, y = y, vy = ns.Calm() and 0 or 16, age = 0, life = 1.1 }
+end
+
+function G:Burst(x, y, n, r, g, b)
+    local fx = self.fx
+    if not fx or ns.Calm() then return end
+    for i = 1, n do
+        if #fx >= G.SPARKS + G.POPS then return end
+        local a, v = Fancy() * 6.283, 30 + 50 * Fancy()
+        fx[#fx + 1] = { x = x, y = y, vx = math.cos(a) * v - 20, vy = math.sin(a) * v, age = 0, life = 0.3 + 0.3 * Fancy(),
+                        r = r, g = g, b = b, size = 4 + 4 * Fancy() }
+    end
+end
+
 -- Large, in the middle of the lane: a round cleared, shot down, a new run
 function G:Banner(text, seconds)
-    self.banner, self.bannerUntil = text, (GetTime() or 0) + (seconds or 2.5)
+    self.banner, self.bannerUntil, self.bannerAt = text, (GetTime() or 0) + (seconds or 2.5), GetTime() or 0
 end
 
 -- Each round a little harder than the last
@@ -296,6 +365,7 @@ function G:Earn(n)
     self.gold = self.gold + n
     self.purse = (self.purse or 0) + n
     db.flightGold = (db.flightGold or 0) + n
+    if self.easy then return end                                    -- (the easy game keeps no best)
     if self.gold > (db.flightGameBest or 0) then db.flightGameBest = self.gold end
     if self.route then
         local best = db.flightGameRoutes[self.route] or 0
@@ -313,6 +383,11 @@ end
 function G:Flap()
     if self.state ~= "playing" or self.phase == "down" then return false end
     self.vy = G.FLAP
+    self.flapAt = self.clock
+    if self.fx and not ns.Calm() and #self.fx < G.SPARKS then             -- a puff of air under the wings
+        self.fx[#self.fx + 1] = { x = G.X - 4, y = self.y - 9, vx = -G.SPEED, vy = -26, age = 0, life = 0.35,
+                                  r = 0.85, g = 0.92, b = 1, size = 7, puff = true }
+    end
     return true
 end
 
@@ -321,17 +396,20 @@ function G:Fire()
             or #self.nets >= G.Nets() then
         return false
     end
-    self.nets[#self.nets + 1] = { x = G.X + G.YOU / 2, y = self.y, spin = 0 }
+    self.nets[#self.nets + 1] = { x = G.X + G.YOU / 2, y = self.y, spin = 0, from = G.X + G.YOU / 2 }
     self.cool = G.Reload()
+    self.firedAt = self.clock
     self.fired = self.fired + 1
     return true
 end
 
 function G:Ground(r)
-    r.down, r.fall = true, G.DROP
+    r.down, r.fall, r.downAt = true, G.DROP, self.clock
     self.streak = self.streak + 1
     self.grounded = self.grounded + 1
     local worth = math.min(G.WORTH, self.streak)
+    self:Pop(r.x, r.y + 12, ("+%d"):format(worth))
+    self:Burst(r.x, r.y, 6, 1, 0.84, 0.45)
     if not self:Earn(worth) then self:Say(L["Grounded! +%d"]:format(worth)) end
 end
 
@@ -354,6 +432,8 @@ function G:Hurt(why)
     if self.grace > 0 or self.phase == "down" then return false end
     self.lives = self.lives - 1
     self.grace, self.dazed = G.GRACE, G.DAZED
+    self.shake, self.flash = G.SHAKE, G.FLASH
+    if why == "fire" then self:Burst(G.X, self.y, 7, 1, 0.55, 0.2) else self:Burst(G.X, self.y, 7, 1, 0.5, 0.45) end
     self.streak = 0
     if why == "bump" then self.bumps = self.bumps + 1
     elseif why == "net" then self.netted = self.netted + 1
@@ -402,8 +482,14 @@ function G:Buy()
         return false
     end
     local effect = G.Effect(u.key, lvl)
-    ns.db.flightGoldSpent = (ns.db.flightGoldSpent or 0) + cost
-    ns.db.flightGameUpgrades[u.key] = lvl + 1
+    if G.Easy() then                                                -- kept, and paid for out of your savings
+        ns.db.flightGoldSpent = (ns.db.flightGoldSpent or 0) + cost
+        ns.db.flightGameUpgrades[u.key] = lvl + 1
+    else                                                            -- the run's, paid for with the run's gold
+        self.runSpent = (self.runSpent or 0) + cost
+        self.ups = self.ups or {}
+        self.ups[u.key] = lvl + 1
+    end
     if u.key == "harness" and self.started and self.phase ~= "down" then self.lives = self.lives + 1 end   -- (now)
     self:Say(L["%s %d: %s"]:format(L[u.label], lvl + 1, effect), 3)
     ns.Note("flight game: bought %s %d for %d", u.key, lvl + 1, cost)
@@ -622,6 +708,42 @@ function G:Step(dt)
     self.cool = math.max(0, self.cool - dt)
     self.dazed = math.max(0, self.dazed - dt)
     self.grace = math.max(0, self.grace - dt)
+    -- scenery, and what just happened (drawing only: nothing here is ever in the way)
+    self.shake, self.flash = math.max(0, (self.shake or 0) - dt), math.max(0, (self.flash or 0) - dt)
+    local fx = self.fx or {}
+    for i = #fx, 1, -1 do
+        local f = fx[i]
+        f.age = f.age + dt
+        f.x, f.y = f.x + (f.vx or 0) * dt, f.y + (f.vy or 0) * dt
+        if f.age >= f.life then table.remove(fx, i) end
+    end
+    if not calm then
+        for _, h in ipairs(self.far or {}) do                              -- the far treeline goes by slowly
+            h.x = h.x - G.SPEED * G.FAR_SPEED * dt
+            if h.x < -30 then h.x, h.h = h.x + G.W + 60, 16 + 18 * Fancy() end
+        end
+        local streaks = self.streaks or {}
+        self.nextStreak = (self.nextStreak or 0) - dt
+        if self.nextStreak <= 0 and #streaks < G.STREAKS then               -- wind, faster round by round
+            self.nextStreak = (0.3 + 0.7 * Fancy()) / hard
+            streaks[#streaks + 1] = { x = G.W + 30, y = 8 + (G.H - 16) * Fancy(), v = (200 + 140 * Fancy()) * hard,
+                                      w = 16 + 26 * Fancy() }
+        end
+        for i = #streaks, 1, -1 do
+            local s = streaks[i]
+            s.x = s.x - s.v * dt
+            if s.x < -s.w then table.remove(streaks, i) end
+        end
+        local b = self.boss
+        if b and b.down then                                               -- their zeppelin smokes on its way down
+            self.smoke = (self.smoke or 0) - dt
+            if self.smoke <= 0 and #fx < G.SPARKS then
+                self.smoke = 0.12
+                fx[#fx + 1] = { x = b.x + (Fancy() - 0.5) * b.w * 0.5, y = b.y, vx = 14, vy = 30, age = 0, life = 0.8,
+                                r = 0.5, g = 0.5, b = 0.55, size = 10, puff = true }
+            end
+        end
+    end
     -- the clouds behind drift slowly (and stand still with fewer animations)
     if not calm then
         for i, c in ipairs(self.clouds) do
@@ -774,6 +896,7 @@ function G:Step(dt)
         if not done then
             for j, f in ipairs(self.foes) do
                 if math.abs(f.x - n.x) < G.FOE_HIT + 2 and math.abs(f.y - n.y) < G.FOE_HIT + 2 then
+                    self:Burst(f.x, f.y, 3, 0.85, 0.92, 1)
                     table.remove(self.foes, j)
                     done = true
                     break
@@ -782,7 +905,8 @@ function G:Step(dt)
         end
         if not done and boss and not boss.down and boss.time <= G.BOSS_TIME and OnEnvelope(boss, n.x, n.y) then
             done = true
-            boss.hp = boss.hp - 1
+            boss.hp, boss.hitAt = boss.hp - 1, self.clock
+            self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
             if boss.hp <= 0 then
                 boss.down = true
                 self.foes = {}
@@ -791,7 +915,8 @@ function G:Step(dt)
         end
         if not done and drake and not drake.fled and not drake.leaving and OnEnvelope(drake, n.x, n.y) then
             done = true
-            drake.hp = drake.hp - 1
+            drake.hp, drake.hitAt = drake.hp - 1, self.clock
+            self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
             if drake.hp <= 0 then
                 drake.fled, drake.inhale, drake.breath = true, nil, nil
                 if not self:Earn(G.DRAKE_BONUS) then self:Say(L["The drake flees! +%d"]:format(G.DRAKE_BONUS), 3) end
@@ -859,11 +984,35 @@ local function Tex(parent, layer, sub, path)
     return t
 end
 
--- The lane: in the middle of the screen, over you on your mount, drawn G.SCALE larger
+-- How large the lane is drawn (G.SCALE times your own size for it), how large its words, and where its middle is
+-- (screen pixels from the middle of the screen): its top under the zone names, unless its foot would leave the
+-- screen
+function G.Size()
+    local own = ns.Clamp(tonumber(ns.db and ns.db.flightGameScale) or 1, 0.5, 1.25)
+    local s = G.SCALE * own
+    local _, half = UIParent:GetCenter()
+    half = (type(half) == "number" and half > 0) and half or 384
+    local top = math.max(G.TOP, G.H * s + G.FLOOR - half)
+    return s, G.WORDS * math.sqrt(own), top - G.H * s / 2
+end
+
+-- The lane: in the middle of the screen, over you on your mount. Its words are in a frame of their own over
+-- it, at their own size (k: one of the lane's units in theirs).
 local function Place(f)
-    f:SetScale(G.SCALE)
+    local s, words, y = G.Size()
+    f:SetScale(s)
     f:ClearAllPoints()
-    f:SetPoint("CENTER", UIParent, "CENTER", 0, G.Y / G.SCALE)
+    f:SetPoint("CENTER", UIParent, "CENTER", 0, y / s)
+    f.size = s
+    if not f.words then return end
+    local k = s / words
+    f.words:SetScale(words / s)
+    f.k = k
+    f.word:SetWidth((G.W - 40) * k)
+    f.banner:SetWidth((G.W - 20) * k)
+    for _, fs in ipairs(f.lines) do fs:SetWidth(math.min(G.W * k + 80, 940 / words)) end
+    f.word:ClearAllPoints()
+    f.word:SetPoint("TOP", f, "TOP", 0, -16 * k)
 end
 
 -- The one line while it is offered or away: under the flight bar's own lines
@@ -891,16 +1040,66 @@ local function Build()
     frame = CreateFrame("Frame", "ControllerCamHUD_FlightGameLane", UIParent)
     frame:SetSize(G.W, G.H)
     frame:SetFrameStrata("MEDIUM")
-    Place(frame)
     sky = CreateFrame("Frame", nil, frame)
     sky:SetAllPoints(frame)
     if sky.SetClipsChildren then pcall(sky.SetClipsChildren, sky, true) end
     frame.sky = sky
+    local words = CreateFrame("Frame", nil, frame)                   -- its words, at a size of their own
+    words:SetAllPoints(frame)
+    words:SetFrameLevel((frame:GetFrameLevel() or 1) + 5)
+    frame.words = words
     local back = Tex(frame, "BACKGROUND", -2, ns.media.soft)         -- a soft evening sky, no box
     back:SetVertexColor(0.1, 0.2, 0.38, 0.7)
     back:SetPoint("TOPLEFT", frame, "TOPLEFT", -60, 10)
     back:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 60, -60)          -- (and under the lines below it)
     frame.back = back
+    G.starTex = {}
+    for i = 1, G.STARS do                                              -- stars, in a night sky
+        local t = Tex(sky, "BACKGROUND", -1, ns.media.spark)
+        t:SetSize(4, 4)
+        t:SetPoint("CENTER", frame, "BOTTOMLEFT", (i * 0.618 % 1) * G.W, G.H * (0.5 + 0.45 * (i * 0.381 % 1)))
+        t:Hide()
+        G.starTex[i] = t
+    end
+    G.sun = Tex(sky, "BACKGROUND", -1, ns.media.halo)                  -- the sun or the moon, low and far
+    G.sun:SetSize(46, 46)
+    G.sun:SetPoint("CENTER", frame, "BOTTOMLEFT", G.W * 0.8, G.H * 0.78)
+    G.farTex = {}
+    for i = 1, G.FAR do                                                -- a far treeline, dim
+        local t = Tex(sky, "BACKGROUND", 1, G.ART.tree)
+        t:Hide()
+        G.farTex[i] = t
+    end
+    local haze = Tex(sky, "BACKGROUND", 2, ns.media.soft)              -- haze over the ground, under the treetops
+    haze:SetVertexColor(0.02, 0.05, 0.08, 0.55)
+    haze:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", -40, 22)
+    haze:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 40, -22)
+    G.streakTex = {}
+    for i = 1, G.STREAKS do                                            -- streaks of wind
+        local t = Tex(sky, "BACKGROUND", 3, ns.media.soft)
+        t:SetVertexColor(1, 1, 1, 0.16)
+        t:Hide()
+        G.streakTex[i] = t
+    end
+    G.flashTex = Tex(sky, "OVERLAY", 6, ns.media.soft)                 -- a hit flushes the lane red
+    G.flashTex:SetVertexColor(0.9, 0.15, 0.12, 1)
+    G.flashTex:SetPoint("TOPLEFT", frame, "TOPLEFT", -50, 30)
+    G.flashTex:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 50, -30)
+    G.flashTex:SetBlendMode("ADD")
+    G.flashTex:Hide()
+    G.sparkTex = {}
+    for i = 1, G.SPARKS do                                             -- sparks, puffs and smoke
+        local t = Tex(sky, "OVERLAY", 3, ns.media.spark)
+        t:Hide()
+        G.sparkTex[i] = t
+    end
+    G.popText = {}
+    for i = 1, G.POPS do                                               -- gold rising from a catch
+        local fs = ns.FontString(sky, 7, "CENTER")
+        fs:SetTextColor(1, 0.84, 0.45)
+        fs:Hide()
+        G.popText[i] = fs
+    end
     G.cloudTex = {}
     for i = 1, G.CLOUDS do                                             -- the clouds behind, faint
         local t = Tex(sky, "BACKGROUND", -1, G.ART.cloud)
@@ -927,6 +1126,10 @@ local function Build()
         t:Hide()
         G.bossChute[i] = t
     end
+    G.bossTrack = Tex(sky, "OVERLAY", 1)                               -- (what it has taken already: dark)
+    G.bossTrack:SetColorTexture(0.03, 0.05, 0.09, 0.8)
+    G.bossTrack:SetHeight(3)
+    G.bossTrack:Hide()
     G.bossBar = Tex(sky, "OVERLAY", 2)                                  -- how many nets it can still take
     G.bossBar:SetColorTexture(0.92, 0.33, 0.38, 0.9)
     G.bossBar:SetHeight(3)
@@ -948,13 +1151,17 @@ local function Build()
         for _, t in pairs(r) do t:Hide() end
         G.riderTex[i] = r
     end
-    G.netTex = {}
+    G.netTex, G.netTrail = {}, {}
     for i = 1, G.NETS + 3 do                                           -- your nets (more with Quick reload)
         local t = Tex(sky, "OVERLAY", 1, ns.media.ring)
         t:SetSize(10, 10)
         t:SetVertexColor(0.85, 0.92, 1, 0.95)
         t:Hide()
         G.netTex[i] = t
+        local trail = Tex(sky, "OVERLAY", 0, ns.media.soft)             -- and the air behind each
+        trail:SetVertexColor(0.85, 0.92, 1, 0.3)
+        trail:Hide()
+        G.netTrail[i] = trail
     end
     G.foeTex = {}
     for i = 1, 10 do                                                   -- theirs, reddish
@@ -983,6 +1190,18 @@ local function Build()
         end)
     end
     frame.you = you
+    local me = Tex(sky, "ARTWORK", 6)                                  -- you, riding it: your own portrait, cut round
+    me:SetSize(G.ME, G.ME)
+    if sky.CreateMaskTexture then
+        pcall(function()
+            local mask = sky:CreateMaskTexture()
+            mask:SetTexture(ns.media.disc, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+            mask:SetAllPoints(me)
+            me:AddMaskTexture(mask)
+        end)
+    end
+    me:Hide()
+    frame.me = me
     local ring = Tex(sky, "ARTWORK", 5, ns.media.ring)
     ring:SetVertexColor(1, 0.84, 0.45, 0.95)
     ring:SetPoint("TOPLEFT", you, "TOPLEFT", -2, 2)
@@ -998,28 +1217,29 @@ local function Build()
         t:Hide()
         G.lifeTex[i] = t
     end
-    frame.roundText = ns.FontString(frame, 9, "LEFT")
+    frame.roundText = ns.FontString(words, 9, "LEFT")
     frame.roundText:SetTextColor(unpack(C.muted))
-    frame.score = ns.FontString(sky, 10, "RIGHT")                      -- this run's gold, small, in a corner
-    frame.score:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -4, -3)
+    frame.score = ns.FontString(words, 10, "RIGHT")                    -- this run's gold, small, in a corner
+    frame.score:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -6, -5)
     frame.score:SetTextColor(unpack(C.caution))
-    frame.word = ns.FontString(sky, 10, "CENTER")                      -- what just happened
+    frame.word = ns.FontString(words, 10, "CENTER")                    -- what just happened
     frame.word:SetPoint("TOP", frame, "TOP", 0, -16)
     frame.word:SetWidth(G.W - 40)
     frame.word:SetTextColor(unpack(C.text))
-    frame.banner = ns.FontString(sky, 14, "CENTER")                    -- a round cleared, shot down
+    frame.banner = ns.FontString(words, 14, "CENTER")                  -- a round cleared, shot down
     frame.banner:SetPoint("CENTER", frame, "CENTER", 0, 14)
     frame.banner:SetWidth(G.W - 20)
     frame.banner:SetTextColor(unpack(C.caution))
     -- under the lane: how it is played as a run starts, then the buttons and the upgrade on offer
     frame.lines = {}
     for i = 1, 3 do
-        local fs = ns.FontString(frame, 9, "CENTER")
+        local fs = ns.FontString(words, 9, "CENTER")
         fs:SetPoint("TOP", i == 1 and frame or frame.lines[i - 1], "BOTTOM", 0, i == 1 and -6 or -3)
-        fs:SetWidth(G.W + 120)                                         -- (one line each, at the usual text size)
+        fs:SetWidth(G.W + 120)                                         -- (one line each: Place gives them room)
         fs:SetTextColor(unpack(C.muted))
         frame.lines[i] = fs
     end
+    Place(frame)
     frame:Hide()
     G.frame = frame
     -- the one line while it is offered, or away at high altitude
@@ -1040,9 +1260,37 @@ local function Edge(x, w)
     return ns.Clamp(math.min((G.W + w / 2 - x) / w, (x + w / 2) / w), 0, 1)
 end
 
+local ox, oy = 0, 0                                      -- (a hit shakes everything in the lane by this much)
 local function At(t, x, y)
     t:ClearAllPoints()
-    t:SetPoint("CENTER", frame, "BOTTOMLEFT", x, y)
+    t:SetPoint("CENTER", frame, "BOTTOMLEFT", x + ox, y + oy)
+end
+
+local function Turn(t, angle)
+    if t.SetRotation then pcall(t.SetRotation, t, angle) end
+end
+
+-- The sky by the hour (the game's own clock): { r, g, b }, the sun or moon's { r, g, b, alpha }, and whether the
+-- stars are out. Where the game does not say, a soft evening (as it always was).
+G.SKIES = {
+    night = { { 0.03, 0.06, 0.2 }, { 0.8, 0.86, 1, 0.5 }, true },
+    dawn = { { 0.34, 0.24, 0.3 }, { 1, 0.7, 0.45, 0.6 }, false },
+    day = { { 0.16, 0.36, 0.58 }, { 1, 0.95, 0.75, 0.55 }, false },
+    dusk = { { 0.26, 0.17, 0.34 }, { 1, 0.55, 0.35, 0.6 }, false },
+    evening = { { 0.1, 0.2, 0.38 }, { 1, 0.9, 0.75, 0.3 }, false },
+}
+function G.Sky()
+    local h
+    if type(GetGameTime) == "function" then
+        local ok, hour = pcall(GetGameTime)
+        if ok and type(hour) == "number" and not ns.IsSecret(hour) then h = hour end
+    end
+    if not h then return "evening" end
+    if h < 5 or h >= 21 then return "night" end
+    if h < 8 then return "dawn" end
+    if h < 17 then return "day" end
+    if h < 19 then return "dusk" end
+    return "evening"
 end
 
 -- A zeppelin on its picture: its side's colours, and the game's own badge of the side on the cloth
@@ -1059,10 +1307,17 @@ local function DrawZep(t, b, z, alpha)
     end
     t:ClearAllPoints()
     t:SetSize(z.w, z.h)
-    t:SetPoint("CENTER", frame, "BOTTOMLEFT", z.x, z.y - z.h * 0.14)   -- (the envelope sits high in the picture)
+    t:SetPoint("CENTER", frame, "BOTTOMLEFT", z.x + ox, z.y - z.h * 0.14 + oy)   -- (the envelope sits high in the picture)
     t:SetAlpha(alpha)
     t:SetVertexColor(1, 1, 1, 1)
-    if z.down then t:SetVertexColor(0.65, 0.65, 0.7, 1) end
+    local clock, calm = G.clock or 0, ns.Calm()
+    if z.down then
+        t:SetVertexColor(0.65, 0.65, 0.7, 1)
+    elseif z.hitAt and clock - z.hitAt < 0.12 and not calm then        -- netted just now: it flinches
+        t:SetVertexColor(1, 0.6, 0.55, 1)
+    end
+    -- it rides the air: a slow sway (nose down once it is going down)
+    Turn(t, calm and 0 or (z.down and -0.22 or math.sin(clock * 0.8 + (z.phase or 0)) * 0.035))
     t:Show()
     local badge = G.BADGE[z.side]
     if badge then
@@ -1108,6 +1363,8 @@ end
 function G:Draw(now)
     if not frame then return end
     local calm = ns.Calm()
+    if frame.size ~= (G.Size()) then Place(frame) end                   -- (your size for it changed)
+    local clock = self.clock or 0
     local fl = ns.Flights and ns.Flights.flight
     local kind = fl and fl.mount or "gryphon"
     local mountArt = ns.Flights.MOUNTS[kind] or ns.Flights.MOUNTS.gryphon
@@ -1116,17 +1373,85 @@ function G:Draw(now)
         for _, t in ipairs(G.lifeTex) do t:SetTexture(mountArt) end
         frame.youKind = kind
     end
-    At(frame.you, G.X, self.y)
+    -- a hit shakes the lane (less and less) and flushes it red
+    local shake = (not calm and (self.shake or 0) > 0) and self.shake / G.SHAKE or 0
+    ox, oy = math.sin(now * 71) * 3 * shake, math.cos(now * 53) * 2.2 * shake
+    if (self.flash or 0) > 0 and not calm then
+        G.flashTex:SetAlpha(0.3 * self.flash / G.FLASH)
+        G.flashTex:Show()
+    else
+        G.flashTex:Hide()
+    end
+    -- the sky: the hour's, with the sun or the moon low and far, and stars at night
+    local skyKind = G.Sky()
+    if frame.skyKind ~= skyKind then
+        local sky = G.SKIES[skyKind]
+        frame.skyKind = skyKind
+        frame.back:SetVertexColor(sky[1][1], sky[1][2], sky[1][3], 0.7)
+        G.sun:SetVertexColor(unpack(sky[2]))
+        for _, t in ipairs(G.starTex) do if sky[3] then t:Show() else t:Hide() end end
+        local dim = sky[3] and 0.5 or 1
+        for _, t in ipairs(G.farTex) do t:SetVertexColor(0.1 * dim, 0.16 * dim, 0.2 * dim, 1) end
+    end
+    if G.SKIES[skyKind][3] then
+        for i, t in ipairs(G.starTex) do t:SetAlpha(calm and 0.6 or (0.45 + 0.35 * math.sin(now * 1.7 + i * 2.1))) end
+    end
+    -- the far treeline, and streaks of wind
+    for i, t in ipairs(G.farTex) do
+        local h = self.far and self.far[i]
+        if h then
+            t:ClearAllPoints()
+            t:SetSize(h.h / 2, h.h)
+            t:SetPoint("BOTTOM", frame, "BOTTOMLEFT", h.x + ox * 0.4, -3 + oy * 0.4)
+            t:SetAlpha(0.55 * Edge(h.x, h.h / 2))
+            t:Show()
+        else
+            t:Hide()
+        end
+    end
+    for i, t in ipairs(G.streakTex) do
+        local s = not calm and self.streaks and self.streaks[i]
+        if s then
+            t:SetSize(s.w, 1.5)
+            At(t, s.x, s.y)
+            t:SetAlpha(Edge(s.x, s.w))
+            t:Show()
+        else
+            t:Hide()
+        end
+    end
+    -- you: swelling with each flap, kicked back a little as a net leaves, tumbling when shot down
     local down = self.phase == "down"
-    if frame.you.SetRotation then
-        local tilt = down and -0.6 or ns.Clamp(self.vy / 400, -0.35, 0.3)
-        pcall(frame.you.SetRotation, frame.you, calm and 0 or tilt)
+    local flap = (not calm and self.flapAt) and math.max(0, 1 - (clock - self.flapAt) / 0.22) or 0
+    local kick = (not calm and self.firedAt) and math.max(0, 1 - (clock - self.firedAt) / 0.15) or 0
+    frame.you:SetSize(G.YOU * (1 + 0.16 * flap), G.YOU * (1 - 0.08 * flap))
+    At(frame.you, G.X - 2.5 * kick, self.y)
+    local tilt = down and -0.6 - (calm and 0 or (clock - (self.downAt or clock)) * 4) or ns.Clamp(self.vy / 400, -0.35, 0.3)
+    Turn(frame.you, (calm and not down) and 0 or tilt)
+    -- you on its back (the game's own portrait of you), leaning with it
+    local lean = (calm and not down) and 0 or tilt
+    if frame.meFor ~= self.runNo then                                   -- (asked for afresh each time it is shown)
+        frame.meFor = self.runNo
+        frame.hasMe = false
+        if type(SetPortraitTexture) == "function" then
+            frame.hasMe = pcall(SetPortraitTexture, frame.me, "player") and true or false
+        end
+    end
+    if frame.hasMe then
+        local ax, ay = G.ME_AT[1], G.ME_AT[2]
+        At(frame.me, G.X - 2.5 * kick + ax * math.cos(lean) - ay * math.sin(lean),
+            self.y + ax * math.sin(lean) + ay * math.cos(lean))
+        Turn(frame.me, lean)
+        frame.me:Show()
+    else
+        frame.me:Hide()
     end
     local fog = self.dazed > 0 and (calm and 0.55 or (0.45 + 0.35 * math.abs(math.sin(now * 10)))) or 1
     if self.grace > 0 and not calm and math.floor(now * 8) % 2 == 0 then fog = 0.25 end   -- (blinking: safe)
     if down then fog = 0.4 end
     frame.you:SetAlpha(fog)
     frame.ring:SetAlpha(fog)
+    frame.me:SetAlpha(fog)
     -- your lives, and the round
     local most = math.min(G.LIFE_SLOTS, math.max(G.Lives(), self.lives))
     for i, t in ipairs(G.lifeTex) do
@@ -1138,8 +1463,8 @@ function G:Draw(now)
         end
     end
     frame.roundText:ClearAllPoints()
-    frame.roundText:SetPoint("TOPLEFT", frame, "TOPLEFT", 6 + most * 12, -3)
-    frame.roundText:SetText(L["Round %d"]:format(self.roundNo))
+    frame.roundText:SetPoint("LEFT", G.lifeTex[math.max(1, most)], "RIGHT", 5, 0)
+    frame.roundText:SetText(L["Round %d"]:format(self.roundNo) .. (self.easy and ("  ·  " .. L["Easy"]) or ""))
     -- the clouds behind
     for i, t in ipairs(G.cloudTex) do
         local c = self.clouds[i]
@@ -1152,7 +1477,7 @@ function G:Draw(now)
             t:Hide()
         end
     end
-    -- treetops rise from the lane's foot; zeppelins drift
+    -- treetops rise from the lane's foot (swaying a little in the wind); zeppelins drift
     for i, t in ipairs(G.thingTex) do
         local th = self.things[i]
         local a = th and Edge(th.x, th.w) or 0
@@ -1162,11 +1487,13 @@ function G:Draw(now)
                 t:SetTexture(G.ART.tree)
                 t.art = G.ART.tree
             end
+            local sway = calm and 0 or math.sin(clock * 1.3 + th.top) * 1.2
             t:ClearAllPoints()
-            t:SetSize(th.w, th.top + 4)
-            t:SetPoint("BOTTOM", frame, "BOTTOMLEFT", th.x, -4)
+            t:SetSize(th.w + sway, th.top + 4)
+            t:SetPoint("BOTTOM", frame, "BOTTOMLEFT", th.x + ox, -4 + oy)
             t:SetAlpha(a)
             t:SetVertexColor(1, 1, 1, 1)
+            Turn(t, 0)
             t:Show()
         else
             DrawZep(t, G.thingBadge[i], th, a)
@@ -1178,18 +1505,25 @@ function G:Draw(now)
     DrawZep(G.bossTex, G.bossBadge, boss, boss and Edge(boss.x, boss.w) or 0)
     for i, t in ipairs(G.bossChute) do
         if boss and boss.down then
-            At(t, boss.x + (i == 1 and -0.25 or 0.25) * boss.w, boss.y + boss.h * 0.55)
+            local sway = calm and 0 or math.sin(now * 2.4 + i) * 2
+            At(t, boss.x + (i == 1 and -0.25 or 0.25) * boss.w + sway, boss.y + boss.h * 0.55)
             t:Show()
         else
             t:Hide()
         end
     end
-    -- the drake, its mouth glowing as it draws breath
+    -- the drake, its wings beating, its mouth glowing as it draws breath
     local d = self.drake
     if d then
-        At(G.drakeTex, d.x, d.y)
-        G.drakeTex:SetSize(d.w, d.h)
+        local beat = calm and 0 or math.sin(now * 7)
+        At(G.drakeTex, d.x, d.y + beat * 1.5)
+        G.drakeTex:SetSize(d.w, d.h * (1 + 0.07 * beat))
         G.drakeTex:SetAlpha(Edge(d.x, d.w))
+        if d.hitAt and clock - d.hitAt < 0.12 and not calm then
+            G.drakeTex:SetVertexColor(1, 0.6, 0.55, 1)                      -- netted just now: it flinches
+        else
+            G.drakeTex:SetVertexColor(1, 1, 1, 1)
+        end
         G.drakeTex:Show()
         if d.inhale or d.breath then
             local mx, my = Mouth(d)
@@ -1206,12 +1540,21 @@ function G:Draw(now)
     end
     local foe = (boss and not boss.down and boss) or (d and not d.fled and not d.leaving and d) or nil
     if foe then
+        -- (what it can still take runs down smoothly, over what it has taken already)
+        local share = foe.hp / (foe.full or G.BOSS_HP)
+        if frame.foe ~= foe then frame.foe, frame.foeShare = foe, share end
+        frame.foeShare = calm and share or (frame.foeShare + (share - frame.foeShare) * 0.2)
+        G.bossTrack:ClearAllPoints()
+        G.bossTrack:SetPoint("LEFT", frame, "BOTTOMLEFT", foe.x - foe.w * 0.35 + ox, foe.y + foe.h * 0.46 + oy)
+        G.bossTrack:SetWidth(foe.w * 0.7)
+        G.bossTrack:Show()
         G.bossBar:ClearAllPoints()
-        G.bossBar:SetPoint("LEFT", frame, "BOTTOMLEFT", foe.x - foe.w * 0.35, foe.y + foe.h * 0.46)
-        G.bossBar:SetWidth(math.max(1, foe.w * 0.7 * foe.hp / (foe.full or G.BOSS_HP)))
+        G.bossBar:SetPoint("LEFT", frame, "BOTTOMLEFT", foe.x - foe.w * 0.35 + ox, foe.y + foe.h * 0.46 + oy)
+        G.bossBar:SetWidth(math.max(1, foe.w * 0.7 * frame.foeShare))
         G.bossBar:Show()
     else
-        G.bossBar:Hide()
+        frame.foe = nil
+        Hide(G.bossBar, G.bossTrack)
     end
     -- riders
     for i, rt in ipairs(G.riderTex) do
@@ -1226,6 +1569,9 @@ function G:Draw(now)
                 rt.hasFace = G.Face(rt.face, r.race, r.female)
                 rt.race, rt.female = r.race, r.female
             end
+            -- (its wings beat: a little wider, a little flatter, in time)
+            local beat = (calm or r.down) and 0 or math.sin(clock * 9 + r.phase)
+            rt.mount:SetSize(G.RIDER * (1 + 0.08 * beat), G.RIDER * (1 - 0.06 * beat))
             At(rt.mount, r.x, r.y)
             At(rt.face, r.x - 5, r.y + 8)
             rt.mount:SetAlpha(a * (r.down and 0.8 or 1))
@@ -1234,13 +1580,19 @@ function G:Draw(now)
             if rt.hasFace then rt.face:Show() else rt.face:Hide() end
             if r.down then
                 local sway = calm and 0 or math.sin(now * 3 + r.phase) * 2
+                -- the net closes round it as it is caught, and it swings under its parachute
+                local close = (calm or not r.downAt) and 0 or math.max(0, 1 - (clock - r.downAt) / 0.25)
+                local size = (G.RIDER + 6) * (1 + 1.2 * close)
+                Turn(rt.mount, calm and 0 or math.sin(now * 3 + r.phase) * 0.25)
                 At(rt.chute, r.x + sway, r.y + 17)
                 At(rt.net, r.x, r.y)
-                rt.chute:SetAlpha(a)
+                rt.net:SetSize(size, size)
+                rt.chute:SetAlpha(a * (1 - close))
                 rt.net:SetAlpha(a)
                 rt.chute:Show()
                 rt.net:Show()
             else
+                Turn(rt.mount, 0)
                 rt.chute:Hide()
                 rt.net:Hide()
             end
@@ -1248,7 +1600,8 @@ function G:Draw(now)
             Hide(rt.mount, rt.face, rt.chute, rt.net)
         end
     end
-    -- nets: yours (as wide as they reach) and theirs; the drake's fire
+    -- nets: yours (as wide as they reach, opening as they leave, the air streaked behind them) and theirs; the
+    -- drake's fire
     local netSize = G.Hit() * 0.8
     for _, pair in ipairs({ { G.netTex, self.nets }, { G.foeTex, self.foes }, { G.fireTex, self.fires } }) do
         local mine = pair[1] == G.netTex
@@ -1257,19 +1610,67 @@ function G:Draw(now)
             local n = pair[2][i]
             if n then
                 At(t, n.x, n.y)
-                if mine then t:SetSize(netSize, netSize) end
+                if mine then
+                    local open = calm and 1 or math.min(1, 0.5 + (n.x - (n.from or n.x)) / 40)
+                    t:SetSize(netSize * open, netSize * open)
+                    local trail = G.netTrail[i]
+                    if trail and not calm then
+                        trail:SetSize(18, netSize * 0.5)
+                        At(trail, n.x - 11, n.y)
+                        trail:Show()
+                    elseif trail then
+                        trail:Hide()
+                    end
+                end
                 if fire then
                     local s = (n.big and 15 or 10) + (calm and 0 or math.min(4, (n.t or 0) * 6))
+                    if not calm then s = s * (1 + 0.12 * math.sin(now * 23 + i)) end        -- (it flickers)
                     t:SetSize(s, s)
-                elseif t.SetRotation and not calm then
-                    pcall(t.SetRotation, t, n.spin)
+                elseif not calm then
+                    Turn(t, n.spin)
                 end
                 t:Show()
             else
                 t:Hide()
+                if mine and G.netTrail[i] then G.netTrail[i]:Hide() end
             end
         end
     end
+    -- what just happened: sparks, puffs and smoke, and gold rising from a catch
+    local sparks, pops = 0, 0
+    for _, f in ipairs(self.fx or {}) do
+        local p = f.age / f.life
+        if f.text then
+            pops = pops + 1
+            local fs = G.popText[pops]
+            if fs then
+                fs:SetText(f.text)
+                At(fs, f.x, f.y)
+                fs:SetAlpha(p < 0.6 and 1 or (1 - p) / 0.4)
+                fs:Show()
+            end
+        else
+            sparks = sparks + 1
+            local t = G.sparkTex[sparks]
+            if t then
+                local size = f.size * (f.puff and (1 + 1.5 * p) or (1 - 0.5 * p))
+                t:SetSize(size, size)
+                t:SetVertexColor(f.r or 1, f.g or 1, f.b or 1, (f.puff and 0.45 or 1) * (1 - p))
+                At(t, f.x, f.y)
+                t:Show()
+            end
+        end
+    end
+    for i = sparks + 1, #G.sparkTex do G.sparkTex[i]:Hide() end
+    for i = pops + 1, #G.popText do G.popText[i]:Hide() end
+    -- this run's gold: it lights up as it grows
+    if frame.goldShown ~= self.gold then
+        if frame.goldShown and self.gold > frame.goldShown then frame.goldAt = now end
+        frame.goldShown = self.gold
+    end
+    local lit = (not calm and frame.goldAt) and math.max(0, 1 - (now - frame.goldAt) / 0.4) or 0
+    frame.score:SetTextColor(C.caution[1] + (1 - C.caution[1]) * lit, C.caution[2] + (1 - C.caution[2]) * lit,
+        C.caution[3] + (1 - C.caution[3]) * lit)
     frame.score:SetText(L["%d flight gold"]:format(self.gold))
     if self.wordUntil and now < self.wordUntil then
         frame.word:SetText(self.word)
@@ -1278,8 +1679,13 @@ function G:Draw(now)
         frame.word:Hide()
     end
     if self.bannerUntil and now < self.bannerUntil then
+        -- (it drops into place, and fades at the end)
+        local k = frame.k or 1
+        local drop = calm and 0 or math.max(0, 1 - (now - (self.bannerAt or 0)) / 0.25)
+        frame.banner:ClearAllPoints()
+        frame.banner:SetPoint("CENTER", frame, "CENTER", 0, (14 + 12 * drop * drop) * k)
         frame.banner:SetText(self.banner)
-        frame.banner:SetAlpha(calm and 1 or math.min(1, self.bannerUntil - now))
+        frame.banner:SetAlpha(calm and 1 or math.min(1, self.bannerUntil - now) * (1 - drop))
         frame.banner:Show()
     else
         frame.banner:Hide()
@@ -1324,7 +1730,8 @@ function G.Offer()
     local parts = { L["%s: a game on the way"]:format(KeyText(G.START)) }
     local route = G.Route()
     local best = route and ns.db.flightGameRoutes[route]
-    if best and best > 0 then parts[#parts + 1] = L["best on this route: %d"]:format(best) end
+    if G.Easy() then parts[#parts + 1] = L["Easy"]
+    elseif best and best > 0 then parts[#parts + 1] = L["best on this route: %d"]:format(best) end
     local wallet = G.Wallet()
     if wallet > 0 then parts[#parts + 1] = L["%d flight gold to spend on upgrades"]:format(wallet) end
     return table.concat(parts, "  ·  ")
@@ -1364,6 +1771,7 @@ end
 ---------------------------------------------------------------------------
 function G:Play()
     if not (self.active and G.Flying()) or InCombatLockdown() then return false end
+    self.runNo = (self.runNo or 0) + 1                          -- (each time it is shown: your portrait afresh)
     if self.started then
         self.introUntil = (GetTime() or 0) + G.AGAIN                -- (back from high altitude: a reminder)
     else
@@ -1484,7 +1892,7 @@ ns.RegisterCommand("flightscores", function()
     for route, n in pairs(db.flightGameRoutes or {}) do list[#list + 1] = { route, n } end
     table.sort(list, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
     ns.Say(L["Flight game: earned %d, spent %d, lost %d, %d to spend."]:format(db.flightGold or 0,
-        db.flightGoldSpent or 0, db.flightGoldLost or 0, G.Wallet()))
+        db.flightGoldSpent or 0, db.flightGoldLost or 0, G.Savings()))
     for _, r in ipairs(list) do print(("  %s  %d"):format(r[1], r[2])) end
     if #list == 0 then print("  " .. L["No routes played yet."]) end
     local ups = {}
@@ -1499,10 +1907,18 @@ function G.Describe()
     local ups = {}
     for _, u in ipairs(G.UPGRADES) do ups[#ups + 1] = u.key .. " " .. G.Level(u.key) end
     return ("on %s, %s, buttons %s, %s, round %d, lives %d, flight gold now %d (unbanked %d; earned %d, spent %d, "
-        .. "lost %d, best %d, routes %d), grounded %d, nets %d, bumps %d, netted %d, burned %d, upgrades %s"):format(
+        .. "lost %d, best %d, routes %d), grounded %d, nets %d, bumps %d, netted %d, burned %d, upgrades %s, easy %s, "
+        .. "this run spent %d, kept upgrades " .. table.concat((function()
+            local kept = {}
+            for _, u in ipairs(G.UPGRADES) do
+                kept[#kept + 1] = u.key .. " " .. tostring(db.flightGameUpgrades and db.flightGameUpgrades[u.key] or 0)
+            end
+            return kept
+        end)(), ", ")):format(
         tostring(G.active), G.state, G.bound, tostring(G.phase), G.roundNo or 1, G.lives or 0, G.gold or 0,
         G.purse or 0, db.flightGold or 0, db.flightGoldSpent or 0, db.flightGoldLost or 0, db.flightGameBest or 0,
-        routes, G.grounded or 0, G.fired or 0, G.bumps or 0, G.netted or 0, G.burned or 0, table.concat(ups, ", "))
+        routes, G.grounded or 0, G.fired or 0, G.bumps or 0, G.netted or 0, G.burned or 0, table.concat(ups, ", "),
+        tostring(G.Easy()), G.runSpent or 0)
 end
 
 ns.RegisterModule("flightgame", G)

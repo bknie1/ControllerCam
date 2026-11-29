@@ -89,6 +89,20 @@ local function Turn(t, radians)
     if t.SetRotation then t:SetRotation(radians) end
 end
 
+-- Growing with a spring in it: 0 to 1, a little past 1 on the way and back (what sprouts or opens does not just
+-- swell evenly)
+local function Spring(g)
+    if g <= 0 then return 0 elseif g >= 1 then return 1 end
+    local k = g - 1
+    return 1 + 2.4 * k * k * k + 1.4 * k * k
+end
+
+-- A gust of wind going along the bar now and then: how hard it blows at x just now (0-1)
+local function Gust(art, x, now)
+    local g = sin(now * 0.9 - x / max(1, art.w) * 3)
+    return g > 0 and g * g * g or 0
+end
+
 -- The same "chance" every time for piece j (0-1), so pieces scatter unevenly without a dice roll per frame
 local function Scatter(j, salt)
     local v = sin(j * 12.9898 + salt * 78.233) * 43758.5453
@@ -106,6 +120,7 @@ A.STYLES = STYLES
 A.SHOWS = {}
 A.BARE = { start = function() end, update = function() end }     -- nothing under a show that stands alone
 A.Put, A.Turn, A.Scatter, A.Clamp01 = Put, Turn, Scatter, Clamp01  -- (for CastSig.lua)
+A.Spring, A.Gust = Spring, Gust
 
 -- A tool pecking at the end of the bar (and two more working behind it on your own bar)
 STYLES.tool = {
@@ -162,7 +177,9 @@ STYLES.tool = {
 
 -- A pick at the vein. You swing at a vein once a second, so the pick on the bar does too: it bounces off the
 -- stone, is hauled back slowly, and comes down hard on the second. Every blow throws chips and leaves a crack.
--- The blow that ends the cast breaks the bar: it falls in pieces.
+-- The blow that ends the cast breaks the bar: it falls in pieces. On your own bar every blow also strikes sparks
+-- that fly and fall and raises a little dust, and the metal in the stone glints here and there along what is
+-- already won.
 STYLES.mine = {
     bursts = true, fade = 0.8, ownFade = true,
     start = function(art)
@@ -174,6 +191,13 @@ STYLES.mine = {
         st.chunks = {}
         if not art.light then
             for j = 1, max(6, floor(art.w / (16 * art.scale))) do st.chunks[j] = art:Piece("bar", nil, c[1], c[2], c[3]) end
+        end
+        st.sparks, st.glints = {}, {}
+        if not art.light then
+            st.dust = art:Piece("soft", nil, 0.6, 0.56, 0.5)
+            for i = 1, 5 do st.sparks[i] = art:Piece("spark", "ADD", 1, 0.85, 0.5) end
+            local r, g, b = c[1] + (1 - c[1]) * 0.6, c[2] + (1 - c[2]) * 0.6, c[3] + (1 - c[3]) * 0.6
+            for i = 1, 3 do st.glints[i] = art:Piece("spark", "ADD", r, g, b) end
         end
         st.pick = art:Piece("pick")
     end,
@@ -219,10 +243,52 @@ STYLES.mine = {
             end
         end
         for _, chunk in ipairs(st.chunks) do chunk:SetAlpha(0) end
+        -- sparks off the blow: out and up, then down; and the dust it raises
+        for i, spark in ipairs(st.sparks) do
+            if since < 0.42 then
+                local a = 0.5 + 2.1 * Scatter(i, st.strikes)                -- (a fan, mostly up and back)
+                local v = (60 + 50 * Scatter(i, st.strikes + 7)) * s
+                Put(art, spark, st.hitX + cos(a) * v * since, art.h / 2 + sin(a) * v * since - 260 * s * since * since,
+                    (7 - 9 * since) * s)
+                spark:SetAlpha(1 - since / 0.42)
+            else
+                spark:SetAlpha(0)
+            end
+        end
+        if st.dust then
+            if since < 0.7 then
+                Put(art, st.dust, st.hitX - 4 * s * since, art.h / 2 + 16 * s * since, (12 + 26 * since) * s)
+                st.dust:SetAlpha(0.4 * (1 - since / 0.7))
+            else
+                st.dust:SetAlpha(0)
+            end
+        end
+        -- the metal in the stone glints, here and there along what is won
+        for i, glint in ipairs(st.glints) do
+            local beat = sin(now * (1.9 + 0.4 * i) + i * 2.1)
+            local x = (0.1 + 0.8 * Scatter(i + floor(now * (1.9 + 0.4 * i) / (2 * pi) + i * 0.33), 5)) * edge
+            if beat > 0 and edge > 12 * s then
+                Put(art, glint, x, (Scatter(i, 9) - 0.5) * art.h * 0.5, (5 + 5 * beat) * s)
+                glint:SetAlpha(beat ^ 6)
+            else
+                glint:SetAlpha(0)
+            end
+        end
     end,
     finish = function(art, k, now, landed)
         local s, st = art.scale, art.state
         if not landed or art.light then art.layer:SetAlpha(1 - k); return end
+        for _, glint in ipairs(st.glints) do glint:SetAlpha(0) end
+        if st.dust then                                              -- the last blow's dust hangs a moment
+            Put(art, st.dust, art.w - 6 * s * k, art.h / 2 + 18 * s * k, (16 + 40 * k) * s)
+            st.dust:SetAlpha(0.45 * (1 - Clamp01(k * 1.6)))
+        end
+        for i, spark in ipairs(st.sparks) do                         -- and its sparks fly wide
+            local a, u = 0.4 + 2.4 * Scatter(i, 31), k * STYLES.mine.fade
+            local v = (80 + 60 * Scatter(i, 37)) * s
+            Put(art, spark, art.w + cos(a) * v * u, art.h / 2 + sin(a) * v * u - 260 * s * u * u, max(0.01, (8 - 12 * u) * s))
+            spark:SetAlpha(1 - Clamp01(u / 0.5))
+        end
         if not st.crumbled then                                      -- the last blow
             st.crumbled = true
             st.strikes = st.strikes + 1
@@ -260,6 +326,9 @@ STYLES.mine = {
 -- Under water (look.wet) bubbles rise off the bar, whatever grows there. When the herb is yours it is plucked,
 -- one plant after another from the left: each is tugged (it stretches, held by its root), comes free with a jump
 -- and a spin, and drops a crumb of earth (none under water).
+-- On your own bar they are alive while they stand there: each sprouts with a spring in it, a gust of wind goes
+-- along the bar now and then and they lean with it as it passes, a flower glints as it opens, and specks of
+-- pollen drift up off what has grown (in the flower's colour; not under water, where the bubbles rise).
 local STEM, LEAF_AT, LEAF_OUT = 19, 0.15, 0.85      -- the stem's height; how far up it the leaf sits; its lean
 local ROOT = { 0.6, 0.42, 0.26 }                    -- a root whose herb's colour is not known
 
@@ -370,6 +439,17 @@ STYLES.leaves = {
             for j = 1, n do st.flowers[j] = art:Piece("flower", nil, b[1], b[2], b[3]) end
         end
         if art.light then return end
+        if b then                                       -- (a glint on each flower as it opens)
+            st.glints = {}
+            for j = 1, n do st.glints[j] = art:Piece("spark", "ADD", 1, 1, 0.9) end
+        end
+        if not look.wet and form ~= "kelp" then         -- (pollen, in the flower's colour or a pale green)
+            local c = b or { 0.8, 1, 0.6 }
+            st.motes = {}
+            for i = 1, n do
+                st.motes[i] = art:Piece("soft", "ADD", 0.5 + 0.5 * c[1], 0.5 + 0.5 * c[2], 0.5 + 0.5 * c[3])
+            end
+        end
         if look.wet then
             st.bubbles = {}
             for i = 1, n * 2 do st.bubbles[i] = art:Piece("soft", "ADD", 0.75, 0.92, 1) end
@@ -384,23 +464,47 @@ STYLES.leaves = {
         for j, t in ipairs(st.leaves) do
             local x = (j - 0.5) * art.w / n
             local grow = Clamp01((edge - x) / (12 * s))
+            local mote, glint = st.motes and st.motes[j], st.glints and st.glints[j]
             if grow <= 0 then
                 NoPlant(st, j)
+                if mote then mote:SetAlpha(0) end
+                if glint then glint:SetAlpha(0) end
             else
-                local size = (14 + (j * 5) % 4) * s * grow
-                local sway = sin(now * 2.2 + j) * 0.22
+                -- (it sprouts with a spring in it; a gust leans it as it passes, on your own bar)
+                local lively = not art.light
+                local gust = lively and Gust(art, x, now) or 0
+                local size = (14 + (j * 5) % 4) * s * (lively and Spring(grow) or grow)
+                local sway = sin(now * 2.2 + j) * (0.22 + 0.12 * gust) + 0.2 * gust
+                local top = art.h / 2 + size * 0.8          -- (where its pollen leaves it)
                 if st.kelp then
                     Kelp(art, st, j, x, art.h / 2, grow, now, 0, 1)
                 elseif st.flowers then                      -- the flower opens once the plant has grown
                     local tall = STEM * s * grow
                     local open = Clamp01((edge - x - 12 * s) / (14 * s))
-                    Plant(art, st, j, x, art.h / 2 + tall / 2, tall, size, size,
-                        sway + ((j % 2 == 0) and LEAF_OUT or -LEAF_OUT), 0, 1, open)
+                    local lean = lively and (0.05 * sin(now * 1.7 + j * 2) + 0.16 * gust) * grow or 0
+                    Plant(art, st, j, x + sin(lean) * tall / 2, art.h / 2 + cos(lean) * tall / 2, tall, size, size,
+                        sway + ((j % 2 == 0) and LEAF_OUT or -LEAF_OUT), -lean, 1, lively and Spring(open) or open)
+                    top = art.h / 2 + tall + 4 * s
+                    if glint then                           -- (a glint as it opens, gone once it is open)
+                        Put(art, glint, x + sin(lean) * tall, art.h / 2 + cos(lean) * tall, 16 * s * sin(open * pi))
+                        Turn(glint, now * 2)
+                        glint:SetAlpha((open > 0 and open < 1) and sin(open * pi) or 0)
+                    end
                 else
                     Put(art, t, x, art.h / 2 + size * 0.42, size)
                     Turn(t, sway + ((j % 2 == 0) and 0.45 or -0.45))
                     t:SetAlpha(1)
                     if st.roots then Roots(art, st, j, x, -art.h / 2, grow, 0, 1) end
+                end
+                if mote then                                -- pollen off what has grown, carried by the gust
+                    if grow >= 1 then
+                        local k = (now * (0.22 + 0.16 * Scatter(j, 2)) + Scatter(j, 3)) % 1
+                        Put(art, mote, x + (sin(now * 1.3 + j * 1.7) * 3 + 14 * gust * k) * s + 10 * s * k * (Scatter(j, 6) - 0.5),
+                            top + k * 16 * s, (2 + 2 * Scatter(j, 4)) * s)
+                        mote:SetAlpha(0.7 * sin(k * pi))
+                    else
+                        mote:SetAlpha(0)
+                    end
                 end
             end
         end
@@ -410,6 +514,8 @@ STYLES.leaves = {
         if not landed or art.light then art.layer:SetAlpha(1 - k); return end
         local n = #st.leaves
         local picked = 0
+        for _, t in ipairs(st.motes or {}) do t:SetAlpha(0) end
+        for _, t in ipairs(st.glints or {}) do t:SetAlpha(0) end
         Bubbles(art, st, art.w, now, 1 - k)
         for j, t in ipairs(st.leaves) do
             local u = Clamp01((k - (j - 1) / n * 0.5) / 0.5)        -- one after another, from the left
@@ -469,7 +575,9 @@ STYLES.leaves = {
 
 -- Skinning: the hide lifts off the top of what is filled, rolled up where the knife is: a skinning knife works
 -- at the cut, its point under the roll, sawing as it goes. When the cast lands the knife is put away and the bar
--- itself peels away, strip after strip from the left, each curling up as it goes.
+-- itself peels away, strip after strip from the left, each curling up as it goes. On your own bar the blade
+-- catches the light at every stroke, the lifted hide ripples a little behind the roll, and scraps fall from the
+-- cut.
 local KNIFE = 0.95                 -- how the knife is held: its grip up and to the right of its point (radians)
 STYLES.peel = {
     fade = 0.75, ownFade = true,
@@ -483,6 +591,9 @@ STYLES.peel = {
             st.blade = art:Piece("bar", nil, 0.84, 0.87, 0.92)
             st.grip = art:Piece("bar", nil, 0.42, 0.27, 0.15)
             for j = 1, max(5, floor(art.w / (22 * art.scale))) do st.strips[j] = art:Piece("bar", nil, c[1], c[2], c[3]) end
+            st.glint = art:Piece("spark", "ADD", 1, 1, 1)
+            st.scraps = {}
+            for i = 1, 3 do st.scraps[i] = art:Piece("soft", nil, pale[1], pale[2], pale[3]) end
         end
     end,
     update = function(art, edge, p, now)
@@ -491,7 +602,8 @@ STYLES.peel = {
         if edge < 4 then
             st.hide:SetAlpha(0)
             st.curl:SetAlpha(0)
-            if st.blade then st.blade:SetAlpha(0); st.grip:SetAlpha(0) end
+            if st.blade then st.blade:SetAlpha(0); st.grip:SetAlpha(0); st.glint:SetAlpha(0) end
+            for _, scrap in ipairs(st.scraps or {}) do scrap:SetAlpha(0) end
             return
         end
         if st.blade then                                              -- the knife, its point at the cut
@@ -505,8 +617,18 @@ STYLES.peel = {
             Turn(st.grip, KNIFE)
             st.blade:SetAlpha(1)
             st.grip:SetAlpha(1)
+            local stroke = sin(now * 11)                                -- the blade catches the light as it comes out
+            Put(art, st.glint, tx + dx * (long * 0.55 + saw), ty + dy * (long * 0.55 + saw), 9 * s)
+            st.glint:SetAlpha(stroke > 0 and stroke ^ 4 or 0)
+            for i, scrap in ipairs(st.scraps) do                        -- scraps fall from the cut
+                local k = (now * 1.3 + i / 3) % 1
+                Put(art, scrap, edge - (3 + 5 * Scatter(i, 3)) * s * k, art.h / 2 - 16 * s * k * k, (2.5 - k) * s)
+                scrap:SetAlpha(0.8 * (1 - k))
+            end
         end
-        Put(art, st.hide, edge / 2, art.h / 2 + 2 * s, edge, 2.5 * s)
+        -- (the lifted hide ripples a little behind the roll)
+        Put(art, st.hide, edge / 2, art.h / 2 + 2 * s + (art.light and 0 or sin(now * 6) * 0.35 * s), edge,
+            (2.5 + (art.light and 0 or 0.4 * sin(now * 4.3))) * s)
         st.hide:SetAlpha(0.85)
         local roll = art.h + 5 * s
         Put(art, st.curl, edge, art.h / 2 + 1.5 * s + sin(now * 9) * 0.6 * s, roll)
@@ -523,6 +645,8 @@ STYLES.peel = {
         st.curl:SetAlpha(0)
         st.blade:SetAlpha(0)
         st.grip:SetAlpha(0)
+        st.glint:SetAlpha(0)
+        for _, scrap in ipairs(st.scraps) do scrap:SetAlpha(0) end
         local n = #st.strips
         local wide = art.w / n
         for j, strip in ipairs(st.strips) do

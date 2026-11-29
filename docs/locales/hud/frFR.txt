@@ -16,11 +16,13 @@ dessiner notre style sur les cadres de groupe et de raid du jeu (leur ciblage et
 Chiffres stylisés sur vous
 les dégâts et les soins que vous recevez surgissent comme vos propres coups, au lieu du texte défilant du jeu (suit l'option du jeu de texte de combat sur vous)
 Techniques prêtes
-quand une technique qu'un seul moment permet devient utilisable (Morsure de la mangouste, Fulgurance, Vengeance, Riposte, Contre-attaque) ou que le jeu en illumine une sur votre barre: son nom en rouge gras un instant au milieu de l'écran
+quand une technique qu'un seul moment permet devient utilisable (Morsure de la mangouste, Fulgurance, Vengeance, Riposte, Contre-attaque) ou que le jeu en illumine une sur votre barre, elle s'annonce en rouge tout en haut de vos annonces de recharge et y reste tant qu'elle est utilisable
 Temps de recharge qui reviennent
 vos techniques clés montent et grandissent à côté de votre personnage pendant les deux dernières secondes de leur temps de recharge, puis éclatent en or dès qu’elles sont prêtes (au lieu d’une barre de temps de recharge)
 Améliorations qui s’estompent
 une amélioration que vous lancez sur vous-même (un Sceau, Bouclier sacré, un cri ou bouclier) s’annonce avec vos temps de recharge quand elle s’achève, et en rouge dès qu’elle a disparu, même consommée plus tôt
+Charges au maximum
+quand une amélioration à vous qui se cumule est pleine (Echo of Command du paladin à trois, Arme du Maelström du chaman à cinq), elle s'annonce en doré tout en haut de vos annonces de recharge et, en combat, y reste jusqu'à ce que vous la dépensiez
 Grands moments
 une rafale s’affiche en grand et en or au centre de l’écran : des critiques coup sur coup, chacun moins d’une seconde après le précédent (un double coup, Jugement et Frappe sacrée ensemble), avec ce qu’ils ont fait ensemble (au plus deux fois par combat)
 Vibration : vos techniques clés
@@ -45,6 +47,8 @@ Pêche à un bouton
 avec une canne à pêche en main: votre bouton d'interaction pour lancer la ligne quand il n'y a rien avec quoi interagir, et encore pour ferrer le poisson quand le bouchon bouge; la prise est ramassée pour vous. B pour ranger la canne et reprendre vos armes
 Journal de pêche
 chaque prise est notée dans votre journal de pêche: combien de chaque espèce, où vous l'avez sortie la première fois, et un poids inventé pour le plaisir avec votre record pour chacune (/cchud journal l'ouvre)
+Guide de terrain
+un livre de chaque poisson, herbe, minerai et peau : où on le trouve (d'après ce qu'on en dit, et d'après ce que vous prenez vous-même, compté lieu par lieu), la compétence qu'il demande et ce qu'il rapporte. Sa page Argent choisit ce qui vaut votre temps : quoi vendre de ce que vous possédez, quoi récolter avec vos compétences, quoi fabriquer avec vos recettes, avec les raisons à chaque fois (/cchud guide l'ouvre)
 Interface de pêche
 avec une canne à pêche en main: les poissons de l'eau où vous vous tenez (ceux que vous n'avez pas encore sortis ici restent cachés), votre compétence de pêche et ce qu'ajoute votre appât, combien vous en avez pris et combien se sont échappés, combien de temps dure votre appât, et vos dernières prises
 Récit : des personnages dans les fenêtres
@@ -57,6 +61,10 @@ Vols cinématiques
 pendant un vol de maître de vol, l'écran devient un film : bandes noires, l'ATH s'efface, la caméra s'éloigne et tourne lentement autour de vous et de votre monture, la barre de vol dans la bande du haut. Le jeu de vol, une fenêtre ou un bouton l'interrompent, et il s'achève en douceur à l'approche de l'atterrissage
 Vols : un jeu en chemin
 pendant un vol, un petit jeu est proposé sous la barre de vol, et un bouton le lance (seul ce bouton est pris tant que vous ne l'avez pas pressé) : faites battre des ailes votre monture au-dessus des cimes et entre les zeppelins, et prenez au filet les cavaliers qui arrivent en face, pour les faire atterrir contre de l'or de vol. Le même bouton à nouveau, c'est la haute altitude : le jeu est rangé et les boutons sont de nouveau ceux du jeu. Jamais en combat, disparaît à l'atterrissage
+Jeu de vol : facile
+les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucun meilleur score n'est conservé. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et votre meilleur score sur chaque trajet est conservé
+Taille du jeu de vol
+la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -100,6 +108,8 @@ Focalisation
 Barres verticales
 Souffle avec bulles
 sous l'eau, votre souffle sur une barre à nous d'où montent des bulles : à côté des barres verticales, sous le cadre du joueur ou en haut de l'écran
+Minuteur de coups
+de fines barres sur votre propre cadre qui se remplissent d'un coup au suivant, pour placer techniques et tirs entre deux : main droite, l'arme à distance à sa place tant que vous tirez, et main gauche avec une seconde arme. Chacune brille quand son coup part
 Spécialisation actuelle seule
 Principale et secondaire
 Toute spécialisation
@@ -107,6 +117,7 @@ pas votre type d'armure
 inférieur à ce que vous portez
 %d objets déposés
 %d objets retirés de la banque
+%d objets sont restés où ils étaient : le jeu n'a pas voulu les déplacer.
 %d objets vendus pour %s (/cchud sold les liste)
 Rien à vendre.
 Ouvrez d'abord la banque.
@@ -216,6 +227,7 @@ Sacs triés.
 Trier vos sacs (et la banque tant qu'elle est ouverte)
 Or sur ce compte : %s
 Maintenez R3 sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire : les sacs du jeu n'ont pas de bouton pour cela.
+Tous vos personnages : %s
 Nombre d'objets dans les infobulles
 l'infobulle d'un objet indique combien vous en avez dans vos sacs et en banque, et combien en ont vos autres personnages
 R3 trie tant que vos sacs sont ouverts
@@ -232,6 +244,7 @@ Marchand
 Idéal
 Recettes
 Vente
+Depuis votre dernière visite
 Fabrication
 pas encore de prix pour %s
 Bénéfice
@@ -241,6 +254,7 @@ Fondre en %s : %s l'unité contre %s tel quel
 Fabriquer %s : %s l'unité contre %s tel quel
 Fondre en %s n'en vaut pas la peine : %s l'unité contre %s tel quel
 Fabriquer %s n'en vaut pas la peine : %s l'unité contre %s tel quel
+%s se vend %s à l'hôtel des ventes ; vous avez déjà %s, les autres matériaux vous coûtent donc %s
 %s se vend %s à l'hôtel des ventes ; les autres matériaux coûtent %s
 %s se vend %s à l'hôtel des ventes
 ces prix datent de %d jours
@@ -395,6 +409,16 @@ Actions d'objet : essayer, marquer, voir les détails ou détruire l'objet point
 Maintenir R3 sur un objet pour ses actions
 quand vos sacs ou la banque sont ouverts, maintenir le stick droit sur un objet demande quoi en faire : l'essayer, le marquer, voir ses détails ou le détruire. Une brève pression trie ou déplace toujours, et les sacs et le menu d'objet du jeu restent tels quels
 demande quoi faire de l'objet pointé : essayer, marquer, détails, détruire
+Le jeu a gardé vos fragments d'âme : détruisez-les depuis ses propres sacs.
+Le jeu ne détruit un fragment d'âme que si vous appuyez vous-même : attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
+Fragments d'âme en trop détruits : %d
+Les fragments d'âme en trop sont gardés : /cchud shards on les détruit.
+Aucun fragment d'âme en trop.
+Détruire les fragments d'âme en trop
+Détruire les fragments d'âme en trop (Démoniste)
+Les fragments d'âme au-delà du nombre ci-dessous sont détruits, et un quand votre sac d'âmes est plein pour que le suivant ait sa place. Ceux de vos autres sacs d'abord. Jamais en combat. Un fragment détruit ne revient pas
+Fragments d'âme à garder
+avec plus de fragments d'âme que cela dans vos sacs, ceux en trop sont détruits
 Complet
 Discret
 Classique
@@ -517,6 +541,15 @@ Votre familier commence à avoir faim.
 Votre familier a faim : nourrissez-le.
 Alerte de faim du familier
 quand votre familier est content ou malheureux (affamé) : un morceau de nourriture en haut de l'écran, petit et pulsant pendant que vous jouez, plus doux avec une ligne de texte quand l'écran se repose ; une fois dans la discussion et un son quand il est malheureux. Rien pour un familier heureux
+%s vend des balles
+%s vend des flèches
+Il vous en reste %d
+Il ne vous en reste plus
+à environ %d mètres
+Peu de munitions près d'un vendeur (chasseur)
+quand il vous reste peu de flèches ou de balles, approcher d'un marchand qui en vend l'annonce en haut de l'écran : qui, à quelle distance et combien il vous en reste. Il apprend en jouant : un marchand est connu une fois ouvert, ou par la ligne sous son nom (fabricant d'arcs, arquebusier). Jamais en combat
+Peu de munitions en dessous de
+combien de flèches ou de balles comptent comme peu : avec moins que cela dans vos sacs, un marchand proche qui en vend vous est signalé
 fait
 %s terminée
 Je termine %s.
@@ -593,6 +626,10 @@ Les actions propres à une forme remplacent
 quel groupe de votre barre de manette les actions propres à une forme ou posture remplacent tant que vous y êtes (ours, félin, posture défensive...) ; c'est le réglage de la barre de postures du jeu, donc le jeu fait le changement lui-même, en combat aussi
 Remplir la barre propre à une forme avec ses techniques
 la première fois que vous prenez une forme ou une posture, hors combat, les boutons vides de sa propre barre sont remplis avec les techniques de cette forme de votre grimoire, pour que la forme soit prête au combat ; ce qui s'y trouve déjà reste, et ce que vous retirez ensuite reste retiré
+Cette spécialisation commence avec la barre de manette que vous avez maintenant. Désormais chacune garde la sienne : réorganisez celle-ci et l'autre reste comme elle était.
+Votre barre de manette est de nouveau telle que vous l'aviez laissée dans cette spécialisation.
+Une barre de manette par spécialisation
+le jeu garde une seule barre de manette pour vos deux spécialisations ; avec ceci, toute la barre (les trois ensembles et les actions propres à chaque forme) est mémorisée pour chaque spécialisation et remise en place quand vous changez, vous n'avez donc jamais à la réorganiser à la main
 Auto
 Générique
 ceux du jeu
@@ -862,7 +899,7 @@ Hors combat
 Manette
 Ce qui vibre
 Caméra
-Formes et postures
+Formes, postures et spécialisations
 Temps de recharge
 Ce qui s'estompe
 Quels cadres
@@ -1065,7 +1102,7 @@ Mode pêche : désactivé.
 Pêche: %s pour lancer
 Pas d'appât: %s deux fois pour utiliser %s
 %s pour ranger la canne
-%s pour pêcher à nouveau
+%s Mode pêche
 Mode pêche: %s pour lancer la ligne, et encore pour ferrer le poisson quand le bouchon bouge.
 %s pour ferrer, %s pour relancer
 Le mode pêche demande une canne à pêche dans vos mains.
@@ -1160,12 +1197,12 @@ Appât %s
 Pas d'appât
 Pris %d
 Un curieux : +%d%%
-Gardez votre leurre près du poisson
 %s : retour au jeu
 %s : un jeu pendant que le bouchon est à l'eau
 Prochaine prise +%d%%
-Maintenez %s : le leurre court le long de la ligne
 %d d'affilée
+Gardez votre leurre près du poisson
+Maintenez %s : le leurre court le long de la ligne
 %s : le ranger
 Le jeu de pêche est désactivé : /cchud fishgame on
 Le jeu de pêche se joue avec une canne à pêche en main.
@@ -1251,6 +1288,7 @@ Réussissez une manche pour mettre son or à l'abri : abattu, il est perdu  ·  
 %s %s %d : %s, %d d'or
 %s suivante
 %d d'or à dépenser
+Facile
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
 %s revoler depuis la manche 1
@@ -1283,6 +1321,62 @@ Toujours
 Trop loin
 Groupe et raid du soigneur
 en groupe: votre groupe à côté de votre personnage, chacun avec le bouton qui le cible; en raid: des cadres plus fins. Chacun ne montre que les soins dont il a besoin, un effet néfaste que vous pouvez dissiper et s'il est à portée
+la haute mer, le long du rivage
+lacs et rivières
+un banc dans l'eau ne donne rien d'autre
+seulement dans les bancs qui se rassemblent dans les lacs et les rivières
+mord à la nuit tombée
+mord de jour
+pendant les mois froids seulement
+pendant les mois chauds seulement
+un filon rare parmi les communs
+se trouve parfois à l'intérieur d'autres herbes
+sort du filon avec le minerai
+pousse dans les grottes
+pousse parmi les tombes
+pousse sous l'eau, le long du rivage
+introuvable ailleurs
+Minage
+%d%% de vos %d ici
+aucun parmi vos %d ici
+%d pris ici jusqu'à présent
+d'après ce qu'on dit
+demande %s %d
+certains s'échappent en dessous de %d
+Il y a des bêtes partout : aucun lieu n'est meilleur qu'un autre.
+Personne n'a dit au guide où. Prenez-en un, et il retiendra l'endroit.
+%d à la banque
+%d sur vos autres personnages
+Vous en avez %d
+%s : non appris sur ce personnage
+Demande %s %d (le vôtre : %d)
+d'habitude %s
+pas encore de prix
+Vendre : %d sous la main, environ %s
+Récolter : %s pièce
+Fabriquer : %s de plus que ses matériaux
+Ils se vendent %s pièce : environ %s pour le tout, après la commission de l'hôtel.
+Se vend %s pièce à l'hôtel des ventes.
+Un prix à la pièce, pas de l'or à l'heure : à vous de voir à quelle vitesse ils viennent.
+après la commission de l'hôtel
+Fabriqué avec votre %s.
+Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
+Ce qui rapporte, d'après les prix vus la dernière fois à l'hôtel des ventes.
+%d choses que vous pourriez récolter n'ont pas encore de prix.
+Argent
+Herbes
+Minerai
+Peaux
+D'après ce qu'on dit : ce que les récolteurs racontent du vieux monde. Ce que vous prenez vous-même le corrige.
+Où
+Page
+Plus loin
+Lettre
+Par nom
+Par prix
+Activez d'abord la liste de récolte dans les options du HUD.
+Le guide de terrain n'a rien à ce nom.
+ouvre ou ferme le guide de terrain : poissons, herbes, minerai et peaux, où on trouve chacun et ce qu'il rapporte, et ce qui vaut votre temps ; avec un bout de nom, il s'ouvre sur cet objet
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)
@@ -1297,16 +1391,28 @@ Mal parti, l'ami (%d%%)
 +%s de plus qu'un marchand
 pas encore de prix connu
 un marchand paie autant
+mettez en vente les %d que vous portez
+aucun sur vous : fabriquez-en, %s pièce après les matériaux
+aucun sur vous : récoltez-en d'autres
+%d enchères vendues sur %d
+environ %s gagnés
+À vendre encore
+Se vend lentement
+demandez moins, ou mettez-en moins à la fois
+À ne plus mettre en vente
+les dépôts coûtent plus que ce que ça rapporte
+le reste est peut-être encore en vente
+Trop tôt pour le dire
 Le Courtier
 Marché
 chaque pièce comptée, l'ami
 Rien dans vos sacs ne peut être vendu ici.
-Aucun prix ces 7 derniers jours.
 Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.
-7 jours, une bougie par jour : vert clôturé plus haut, rouge plus bas
+Une bougie par visite : vert clôturé plus haut, rouge plus bas
 30 jours, le plus bas du jour : vert en hausse, rouge en baisse
 Pas encore d'historique des prix : lisez l'hôtel des ventes quelques jours.
 Un seul jour de prix pour l'instant: la ligne s'allonge chaque jour où vous passez à l'hôtel des ventes.
+Demanderait %s pièce
 Je demande %s l'unité, %s pour les %d que tu lâches ; %d restent avec toi
 Demande %s pièce, %s pour les %d
 Plus bas
@@ -1314,9 +1420,11 @@ lu %s
 Habituel
 7 jours : de %s à %s
 En vente : %d enchères, %d objets
+pièce
 %s pièce, %s pour les %d
 Vous avez mis %d en vente ici, %d enchères vendues
 Aucun prix connu : lisez d'abord l'hôtel des ventes.
+%d revenus invendus
 Rien dans vos sacs à vendre ici.
 Rien ne se vend mieux ici que chez un marchand aujourd'hui ; %d peut-être, avec de la patience.
 Le meilleur d'abord : %d se vendent mieux ici que chez un marchand, %d de plus avec de la patience.
@@ -1344,13 +1452,20 @@ Ce que tu gardes est aussi sur la liste. %s le range.
 J'affiche aussi ce que tu gardes. %s le cache à nouveau.
 %d mis de côté : matériaux de métier, équipement à porter, ce que tu as marqué. %s les montre.
 %d gardés pour tes métiers, à porter ou marqués par toi. %s si tu les veux.
-pièce
+Rien encore à ton nom dans mon livre, l'ami. Mets en vente d'ici et je tiens le compte.
+Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le Marché est compté, et ce qui s'en vend.
+Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.
+Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.
+Environ %s gagnés en tout.
+Rien mis en vente d'ici pour l'instant.
 aucune donnée
 Vente rapide
 Patient
 Lire tous les prix
 Masquer le gardé
 Montrer le gardé
+Vos sacs
+Vos ventes
 Ligne
 Bougies
 Poster
@@ -1366,12 +1481,15 @@ un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, à
 Marché : montrer ce que vous gardez
 le Marché liste aussi ce que vous gardez : ce dont vos métiers apprennent encore ou qu'ils transforment en quelque chose de plus cher, et ce que vous avez marqué à garder ; désactivé : seulement ce que vous vendriez
 Marché : graphique des prix en bougies
-le graphique des prix du Marché est une bougie par jour sur les 7 derniers jours (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours
+le graphique des prix du Marché est une bougie pour chaque jour où vous êtes passé à l'hôtel des ventes, les 14 derniers (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours
+Marché : bandeau des cours
+un bandeau en bas du Marché : où sont allés les prix depuis votre avant-dernière visite, vert en hausse et rouge en baisse, pour ce que vous portez et avez vendu et pour les marchés animés qui ont le plus bougé ; désactivé : pas de bandeau
 ouvrir ou fermer le Marché (un onglet de l'hôtel des ventes)
 quel hôtel des ventes a ce client (pour le dépannage)
 récolter
 marchand
 enchères
+Se vend bien avec ce que vous avez déjà (%s) : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, %s de composants encore à acheter). Acheter tous les composants ne serait pas rentable.
 Se vend bien : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, composants %s).
 [aux enchères]
 [long à farmer]
@@ -1875,15 +1993,20 @@ Examen de votre collection...
 Votre tenue est revenue telle qu'elle était.
 %s : %d pièces sur %d mises en place.
 %d n'ont pas pu aller sur cette tenue.
+Un ensemble complet
 Un ensemble dont vous avez des pièces
+%d ensembles complets
 %d ensembles dont vous avez des pièces
 vous ne pouvez pas le porter
 manquant
 Les %d pièces
 %d pièces sur %d
 Manque : %s
+Pas encore d'ensemble complet. %s affiche tous vos ensembles.
 Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.
 Annuler
+Tous les ensembles
+Ensembles complets
 Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.
 Supprimer
 Visez d'abord un ensemble personnalisé.

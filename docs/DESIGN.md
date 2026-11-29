@@ -77,6 +77,7 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
 | The game's own frames in the HUD's look (gamepad bars, tooltips, buffs, tracker, minimap, XP bar, chat) | built, mock-tested only |
 | Bags: sorting, item counts across characters, gold; repairs at vendors | built, mock-tested only |
 | Item actions on the game's own bags and bank (`ItemActions.lua`): hold R3 on an item for try on, mark, details, destroy, asked by `ns.Dialog` | built, mock-tested only: whether `ns.Dialog`'s A, X and Y reach it while the game's bags hold the controller has not been seen. Nothing goes into the game's item menu (which menu it is, and whether adding to it taints, is for `/cchud bagprobe` to show) |
+| Spare Soul Shards destroyed (`Shards.lua`), off by default: by itself, or by its key binding if the game wants a press | built, mock-tested only: whether the game deletes without a press is unknown |
 | Gamepad wheels in front and on screen (`PadButtons.lua`): layer fixed on DIALOG and clamped to the screen, set out of combat | built, mock-tested only |
 | Chat: class icon and level, spam filter | built, mock-tested only |
 | Items your quests need: a Quest verdict beside auction, vendor and keep (Quests.lua decides, Market.lua says it, Vendor.lua and the Market keep it) | built, mock-tested only |
@@ -145,6 +146,7 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 | `ControllerCam_HUD_Transmog` | Transmog | 85 KB | `transmogSets`, `tipAppearance` | ControllerCam_HUD |
 | `ControllerCam_HUD_Compass` | Compass | 84 KB | `compass` | ControllerCam_HUD |
 | `ControllerCam_HUD_Fishing` | Fishing, FishLore, FishLog, FishPanel, FishGame, FishJournal | 193 KB | `fishMode`, `fishJournal`, `fishPanel` | ControllerCam_HUD |
+| `ControllerCam_HUD_Guide` (field guide: where things are found, what they pay, what is worth your time) | GuideData, Guide, GuideWindow | not measured yet | `fieldGuide` | ControllerCam_HUD |
 | `ControllerCam_HUD_Narrative` | Narrative, Remarks, Commentary | 158 KB | `narrative` | ControllerCam_HUD |
 | `ControllerCam_HUD_Campfire` | Campfire | 105 KB | `campScene` | ControllerCam_HUD |
 | `ControllerCam_HUD_Flights` (flight bar, flight game, flight film) | Flights, FlightGame, Ride | 224 KB | `flights`, `flightScene`, `flightGame` | ControllerCam_HUD, ControllerCam_HUD_Campfire (the flight film uses the camp fire's) |

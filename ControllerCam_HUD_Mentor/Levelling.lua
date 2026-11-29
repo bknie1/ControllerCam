@@ -626,22 +626,34 @@ end
 
 -- Does what a recipe makes sell well at the auction house? { profit, income, cost } a craft, in copper, or nil:
 -- what it sells for after the cut, well above what its materials are worth as they are (farmed ones too: you
--- could sell those) and above a merchant's price. Only where every price is known
+-- could sell those) and above a merchant's price. Only where every price is known.
+-- When buying everything would not pay, but you already hold some of it (a Citrine from a quest), it is judged
+-- again on what is still to buy: then held = { the ids you hold } and cost is only the rest
 function LV.Sells(rec)
     local M = ns.Market
     local price = rec and rec.p and M and M.Auction and M.Auction(rec.p)
     if not price or #(rec.r or {}) == 0 then return nil end
     local made = math.max(1, rec.m or 1)
-    local income, cost = price * made * LV.CUT, 0
-    for _, x in ipairs(rec.r) do
-        local each = MarketValue(x.id)
-        if not each then return nil end
-        cost = cost + each * x.n
-    end
-    local profit = income - cost
+    local income = price * made * LV.CUT
     local vendor = (M.Vendor and M.Vendor(rec.p) or 0) * made
-    if profit < LV.GOOD or income < cost * LV.MARGIN or income < vendor + LV.GOOD then return nil end
-    return { profit = math.floor(profit + 0.5), income = math.floor(income + 0.5), cost = math.floor(cost + 0.5) }
+    local function Judge(mine)
+        local cost, held = 0, {}
+        for _, x in ipairs(rec.r) do
+            local have = mine and math.min(LV.Have(x.id), x.n) or 0
+            if have > 0 then held[#held + 1] = x.id end
+            if x.n > have then
+                local each = MarketValue(x.id)
+                if not each then return nil end
+                cost = cost + each * (x.n - have)
+            end
+        end
+        if mine and #held == 0 then return nil end
+        local profit = income - cost
+        if profit < LV.GOOD or income < cost * LV.MARGIN or income < vendor + LV.GOOD then return nil end
+        return { profit = math.floor(profit + 0.5), income = math.floor(income + 0.5), cost = math.floor(cost + 0.5),
+                 held = mine and held or nil }
+    end
+    return Judge(false) or Judge(true)
 end
 
 local function Coin(rec) return LV.Sells(rec) and (" " .. LV.COIN) or "" end
@@ -666,6 +678,12 @@ function LV.Sellers(read, plan)
 end
 
 function LV.SellSentence(worth)
+    if worth.held then                                 -- only with what you hold: say so, and that buying would not pay
+        local names = {}
+        for _, id in ipairs(worth.held) do names[#names + 1] = ItemNameFor(id) end
+        return L["Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay."]:format(
+            table.concat(names, ", "), ns.Money(worth.profit), ns.Money(worth.income), ns.Money(worth.cost))
+    end
     return L["Sells well: about %s profit each (%s at auction after the cut, materials %s)."]:format(
         ns.Money(worth.profit), ns.Money(worth.income), ns.Money(worth.cost))
 end

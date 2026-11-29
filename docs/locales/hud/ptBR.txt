@@ -16,11 +16,13 @@ desenha nosso visual sobre os quadros de grupo e raide do jogo (a seleção de a
 Números estilizados em você
 o dano e a cura que você recebe saltam como seus próprios golpes, em vez do texto rolante do jogo (segue a opção do jogo de texto de combate em você)
 Habilidades prontas
-quando uma habilidade que só um momento permite fica utilizável (Mordida do Mangusto, Sobrepujar, Revanche, Riposta, Contra-ataque) ou o jogo acende uma na sua barra: o nome dela em vermelho negrito por um momento no meio da tela
+quando uma habilidade que só um momento permite fica utilizável (Mordida do Mangusto, Sobrepujar, Revanche, Riposta, Contra-ataque) ou o jogo acende uma na sua barra, ela é anunciada em vermelho no topo dos seus avisos de recarga e fica lá enquanto puder ser usada
 Recargas voltando
 suas habilidades principais sobem e crescem ao lado do personagem nos dois últimos segundos da recarga e explodem em dourado assim que ficam prontas (no lugar de uma barra de recargas)
 Bônus acabando
 um bônus que você lança em si mesmo (um Selo, Escudo Sagrado, um grito ou escudo) avisa junto com suas recargas quando está acabando, e em vermelho assim que some, também se for gasto antes
+Acúmulos no máximo
+quando um bônus seu que acumula está cheio (Echo of Command do paladino com três, Arma da Voragem do xamã com cinco), ele é anunciado em dourado no topo dos seus avisos de recarga e, em combate, fica lá até você gastá-lo
 Grandes momentos
 uma rajada é fixada grande e dourada no meio da tela: críticos em sequência, cada um a menos de um segundo do anterior (um golpe duplo, Julgamento e Golpe Sagrado juntos), com o que fizeram juntos (no máximo duas vezes por luta)
 Vibração: suas habilidades-chave
@@ -45,6 +47,8 @@ Pesca com um botão
 com uma vara de pesca nas mãos: seu botão de interagir para lançar a linha sempre que não houver nada com que interagir, e de novo para fisgar o peixe quando a boia mexer; a pesca é recolhida para você. B para guardar a vara e pegar suas armas de volta
 Diário de pesca
 cada captura é anotada no seu diário de pesca: quantas de cada tipo, onde você a pegou pela primeira vez, e um peso inventado por diversão com o seu melhor de cada uma (/cchud journal abre o diário)
+Guia de campo
+um livro de cada peixe, erva, minério e couro: onde é encontrado (pelo que se diz, e pelo que você mesmo coleta, contado lugar por lugar), a perícia que exige e quanto rende. A página Dinheiro escolhe o que vale o seu tempo: o que vender do que você tem, o que coletar com suas perícias, o que criar com suas receitas, cada coisa com seus motivos (/cchud guide abre o guia)
 Interface de pesca
 com uma vara de pescar nas mãos: os peixes da água onde você está (os que você ainda não pegou aqui ficam ocultos), sua perícia em pesca e o que sua isca acrescenta, quantos você pegou e quantos escaparam, quanto tempo sua isca dura, e suas últimas capturas
 Narrativa: personagens nas janelas
@@ -57,6 +61,10 @@ Voos cinematográficos
 num voo do mestre de voo a tela vira um filme: faixas pretas, o HUD some ao fundo, a câmera se afasta e gira devagar ao redor de você e da sua montaria, com a barra de voo na faixa de cima. O jogo de voo, uma janela ou um botão o interrompem, e ele termina suavemente quando você se aproxima do pouso
 Voos: um jogo no caminho
 num voo, um pequeno jogo é oferecido sob a barra de voo, e um botão o inicia (só esse botão é ocupado até você apertá-lo): faça sua montaria bater as asas sobre as copas das árvores e entre os zepelins, e pegue com a rede os cavaleiros que vêm no sentido contrário, levando-os ao chão em troca de ouro de voo. O mesmo botão de novo é grande altitude: o jogo é guardado e os botões voltam a ser do jogo. Nunca em combate, some ao pousar
+Jogo de voo: fácil
+as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhum recorde é guardado. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e o seu recorde em cada rota é guardado
+Tamanho do jogo de voo
+o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -100,6 +108,8 @@ Foco
 Barras verticais
 Fôlego com bolhas
 debaixo d'água, seu fôlego numa barra nossa com bolhas subindo: ao lado das barras verticais, sob o quadro do jogador ou no alto da tela
+Temporizador de golpes
+barras finas no seu próprio quadro que se enchem de um golpe ao seguinte, para encaixar habilidades e tiros entre eles: mão principal, a arma de longo alcance no lugar dela enquanto você atira, e mão secundária com uma segunda arma. Cada uma pisca quando o golpe sai
 Só a especialização atual
 Primária e secundária
 Qualquer especialização
@@ -107,6 +117,7 @@ não é seu tipo de armadura
 abaixo do que você usa
 %d itens depositados
 %d itens tirados do banco
+%d itens ficaram onde estavam: o jogo não quis movê-los.
 %d itens vendidos por %s (/cchud sold lista-os)
 Nada para vender.
 Abra o banco primeiro.
@@ -216,6 +227,7 @@ Bolsas organizadas.
 Organize suas bolsas (e o banco enquanto estiver aberto)
 Ouro nesta conta: %s
 Segure R3 sobre um item para experimentá-lo, marcá-lo, ver os detalhes ou destruí-lo: as bolsas do jogo não têm botão para isso.
+Todos os seus personagens: %s
 Quantidade de itens nas dicas
 a dica de um item mostra quantos você tem nas bolsas e no banco, e quantos seus outros personagens têm
 R3 organiza enquanto suas bolsas estão abertas
@@ -232,6 +244,7 @@ Vendedor
 Melhor
 Receitas
 Leilão
+Desde sua última visita
 Fabricar
 ainda sem preço para %s
 Lucro
@@ -241,6 +254,7 @@ Fundir em %s: %s cada contra %s como está
 Fabricar %s: %s cada contra %s como está
 Fundir em %s não compensa: %s cada contra %s como está
 Fabricar %s não compensa: %s cada contra %s como está
+%s vende por %s na casa de leilões; você já tem %s, então os outros materiais custam %s para você
 %s vende por %s na casa de leilões; os outros materiais custam %s
 %s vende por %s na casa de leilões
 estes preços têm %d dias
@@ -395,6 +409,16 @@ Ações do item: experimentar, marcar, ver detalhes ou destruir o item apontado
 Segure R3 sobre um item para ver as ações
 com as bolsas ou o banco abertos, segurar o botão do analógico direito sobre um item pergunta o que fazer com ele: experimentar, marcar, ver detalhes ou destruir. Um toque continua organizando ou movendo, e as bolsas e o menu de item do jogo ficam como estão
 pergunta o que fazer com o item apontado: experimentar, marcar, detalhes, destruir
+O jogo manteve seus Fragmentos de Alma: destrua-os pelas bolsas dele.
+O jogo só destrói um Fragmento de Alma quando você mesmo pressiona: defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
+Fragmentos de Alma sobrando destruídos: %d
+Os Fragmentos de Alma sobrando são mantidos: /cchud shards on os destrói.
+Nenhum Fragmento de Alma sobrando.
+Destruir Fragmentos de Alma sobrando
+Destruir Fragmentos de Alma sobrando (Bruxo)
+Os Fragmentos de Alma acima do número abaixo são destruídos, e um quando sua bolsa de almas está cheia, para o próximo ter lugar. Primeiro os das outras bolsas. Nunca em combate. Um fragmento destruído não volta
+Fragmentos de Alma a manter
+com mais Fragmentos de Alma do que isso nas bolsas, os que passam são destruídos
 Completo
 Sutil
 Clássico
@@ -517,6 +541,15 @@ Seu mascote está ficando com fome.
 Seu mascote está com fome: alimente-o.
 Alerta de fome do mascote
 quando seu mascote está contente ou infeliz (com fome): um pedaço de comida perto do topo da tela, pequeno e pulsando enquanto você joga, mais suave com uma linha de texto enquanto a tela descansa; uma vez no chat e um som quando está infeliz. Nada para um mascote feliz
+%s vende balas
+%s vende flechas
+Restam %d
+Não resta nenhuma
+a cerca de %d metros
+Pouca munição perto de um vendedor (caçador)
+com poucas flechas ou balas, chegar perto de um mercador que as vende avisa no alto da tela: quem, a que distância e quantas restam. Ele aprende enquanto você joga: um mercador é conhecido depois de aberto, ou pela linha sob o nome (arqueiro, armeiro). Nunca em combate
+Pouca munição abaixo de
+quantas flechas ou balas contam como poucas: com menos do que isso nas bolsas, um mercador próximo que as vende é apontado
 feito
 %s concluída
 Terminando %s.
@@ -593,6 +626,10 @@ As ações próprias de uma forma tomam o lugar de
 qual grupo da sua barra do controle as ações próprias de uma forma ou postura substituem enquanto você está nela (urso, felino, postura defensiva...); é a configuração da barra de posturas do próprio jogo, então o jogo faz a troca, em combate também
 Preencher a barra própria de uma forma com as habilidades dela
 na primeira vez que você entra numa forma ou postura, fora de combate, os botões vazios da barra própria dela são preenchidos com as habilidades dessa forma do seu grimório, para que a forma esteja pronta para lutar; o que já está nela fica, e o que você tirar depois continua fora
+Esta especialização começa com a barra de controle que você tem agora. Daqui em diante cada uma mantém a sua: reorganize esta e a outra fica como estava.
+Sua barra de controle voltou a ficar como você a deixou nesta especialização.
+Cada especialização com sua própria barra de controle
+o jogo mantém uma única barra de controle para suas duas especializações; com isto, a barra inteira (os três conjuntos e as ações próprias de cada forma) é lembrada para cada especialização e recolocada quando você troca, então você nunca precisa reorganizá-la à mão
 Auto
 Genérico
 os do jogo
@@ -862,7 +899,7 @@ Fora de combate
 Controle
 O que vibra
 Câmera
-Formas e posturas
+Formas, posturas e especializações
 Tempos de recarga
 O que esmaece
 Quais quadros
@@ -1065,7 +1102,7 @@ Modo de pesca: desligado.
 Pesca: %s para lançar
 Sem isca: %s duas vezes para usar %s
 %s para guardar a vara
-%s para voltar a pescar
+%s Modo de pesca
 Modo pesca: %s para lançar a linha, e de novo para fisgar o peixe quando a boia mexer.
 %s para fisgar, %s para lançar de novo
 O modo de pesca precisa de uma vara de pescar nas suas mãos.
@@ -1160,12 +1197,12 @@ Isca %s
 Sem isca
 Pegos %d
 Um curioso: +%d%%
-Mantenha sua isca ao lado do peixe
 %s: voltar ao jogo
 %s: um jogo enquanto a boia está na água
 Próxima captura +%d%%
-Segure %s: a isca corre pela linha
 %d seguidos
+Mantenha sua isca ao lado do peixe
+Segure %s: a isca corre pela linha
 %s: guardar
 O jogo de pesca está desligado: /cchud fishgame on
 O jogo de pesca é jogado com uma vara de pesca nas mãos.
@@ -1251,6 +1288,7 @@ Conclua uma rodada para guardar o ouro dela: abatido, ele se perde  ·  %s %s me
 %s %s %d: %s, %d de ouro
 %s próxima
 %d de ouro para gastar
+Fácil
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar de novo desde a rodada 1
@@ -1283,6 +1321,62 @@ Sempre
 Longe demais
 Grupo e raide do curador
 em grupo: seu grupo ao lado do seu personagem, cada um com o botão que o seleciona; em raide: quadros mais finos. Cada um mostra só quanta cura precisa, uma penalidade que você pode curar e se está ao alcance
+o mar aberto, ao longo da costa
+lagos e rios
+um cardume deles na água não dá outra coisa
+só dos cardumes que se juntam em lagos e rios
+morde depois de escurecer
+morde de dia
+só nos meses frios
+só nos meses quentes
+um veio raro entre os comuns
+aparece de vez em quando dentro de outras ervas
+sai do veio junto com o minério
+cresce em cavernas
+cresce entre túmulos
+cresce debaixo d'água, ao longo da costa
+não é encontrado em nenhum outro lugar
+Mineração
+%d%% dos seus %d aqui
+nenhum entre os seus %d aqui
+%d coletados aqui até agora
+pelo que se diz
+exige %s %d
+alguns escapam abaixo de %d
+Há feras por toda parte: nenhum lugar é o melhor.
+Ninguém contou ao guia onde. Colete um, e ele vai lembrar do lugar.
+%d no banco
+%d nos seus outros personagens
+Você tem %d
+%s: não aprendida neste personagem
+Exige %s %d (a sua: %d)
+normalmente %s
+ainda sem preço
+Vender: %d à mão, cerca de %s
+Coletar: %s cada
+Criar: %s acima dos materiais
+Vendem por %s cada: cerca de %s pelo lote, depois da taxa da casa.
+Vende por %s cada na casa de leilões.
+Um preço por unidade, não ouro por hora: a rapidez com que eles vêm é você quem descobre.
+depois da taxa da casa
+Criado com a sua perícia %s.
+Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
+O que dá dinheiro, pelos preços que você viu por último na casa de leilões.
+%d coisas que você poderia coletar ainda não têm preço.
+Dinheiro
+Ervas
+Minério
+Couros
+Pelo que se diz: o que os coletores contam do velho mundo. O que você mesmo coleta corrige isso.
+Onde
+Página
+Mais adiante
+Letra
+Por nome
+Por preço
+Ative primeiro a lista de coleta nas opções do HUD.
+O guia de campo não tem nada com esse nome.
+abre ou fecha o guia de campo: peixes, ervas, minério e couros, onde cada um é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, abre nesse item
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -1297,16 +1391,28 @@ Chance pequena, amigo (%d%%)
 +%s a mais que um vendedor
 nenhum preço conhecido ainda
 um vendedor paga o mesmo
+anuncie os %d que você carrega
+nenhum com você: faça mais, %s cada depois dos materiais
+nenhum com você: colete mais
+%d de %d leilões vendidos
+cerca de %s ganhos
+Continue vendendo
+Vende devagar
+peça menos, ou anuncie menos de cada vez
+Pare de anunciar
+os depósitos custam mais do que rende
+o resto ainda pode estar à venda
+Cedo demais para dizer
 O Corretor
 Mercado
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
-Sem preços nos últimos 7 dias.
 Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
-7 dias, uma vela por dia: verde fechou mais alto, vermelho mais baixo
+Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 30 dias, o menor do dia: verde sobe, vermelho desce
 Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.
 Só um dia de preços até agora: a linha cresce a cada dia que você visita a casa de leilões.
+Pediria %s cada
 Peço %s cada, %s pelos %d que você solta; %d ficam com você
 Pede %s cada, %s por todos os %d
 Menor
@@ -1314,9 +1420,11 @@ lido %s
 Usual
 7 dias: de %s a %s
 À venda: %d leilões, %d itens
+cada
 %s cada, %s por todos os %d
 Você anunciou %d aqui, %d leilões vendidos
 Nenhum preço conhecido: leia a Casa de Leilões primeiro.
+%d voltaram sem vender
 Nada nas suas bolsas para vender aqui.
 Hoje nada vende melhor aqui que num vendedor; %d talvez, com paciência.
 O melhor primeiro: %d vendem melhor aqui que num vendedor, mais %d com paciência.
@@ -1344,13 +1452,20 @@ O que você guarda também está na lista. %s tira de vista.
 Mostrando o que você guarda também. %s esconde de novo.
 %d guardados: material de profissão, equipamento pra usar, o que você marcou. %s mostra.
 Separei %d pras suas profissões, pra vestir e os marcados. %s se quiser.
-cada
+Nada no meu livro em seu nome ainda, amigo. Anuncie daqui e eu faço a conta.
+Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que disso vende.
+Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
+Suas vendas, o melhor primeiro: %d de %d vendem bem.
+Cerca de %s ganhos ao todo.
+Nada anunciado daqui ainda.
 sem dados
 Venda rápida
 Paciente
 Ler todos os preços
 Ocultar guardados
 Mostrar guardados
+Suas bolsas
+Suas vendas
 Linha
 Velas
 Postar
@@ -1366,12 +1481,15 @@ um leiloeiro goblin diz uma frase curta, dos sons do próprio jogo, quando o Mer
 Mercado: mostrar o que você guarda
 o Mercado também lista o que você guarda: o que suas profissões ainda aprendem ou transformam em algo que vale mais, e o que você marcou para guardar; desligado: só o que você venderia
 Mercado: gráfico de preços em velas
-o gráfico de preços do Mercado é uma vela por dia nos últimos 7 dias (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias
+o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias
+Mercado: fita de preços
+uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita
 abrir ou fechar o Mercado (uma aba da casa de leilões)
 qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar
 vendedor
 leilão
+Vende bem com o que você já tem (%s): cerca de %s de lucro cada (%s no leilão já sem a taxa, %s de materiais ainda a comprar). Comprar todos os materiais não compensaria.
 Vende bem: cerca de %s de lucro cada (%s no leilão já sem a taxa, materiais %s).
 [pelo leilão]
 [coleta lenta]
@@ -1875,15 +1993,20 @@ Examinando sua coleção...
 Seu traje voltou a ser como era.
 %s: %d de %d peças colocadas.
 %d não puderam ir para este traje.
+Um conjunto completo
 Um conjunto do qual você tem peças
+%d conjuntos completos
 %d conjuntos dos quais você tem peças
 você não pode usar isto
 faltando
 Todas as %d peças
 %d de %d peças
 Faltando: %s
+Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.
 Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.
 Desfazer
+Ver todos os conjuntos
+Só conjuntos completos
 Excluir o conjunto personalizado %s? Não dá para recuperá-lo.
 Excluir
 Aponte primeiro para um conjunto personalizado.

@@ -8,6 +8,9 @@
 -- Each set says how many of its pieces you have, and which are missing. Picking one (A, or a click) puts every
 -- piece you have collected on your outfit's slots in one go, as changes the window shows but has not kept; the
 -- slots of missing pieces stay as they were. X (or the Undo button) puts back what those slots had before.
+-- Y (or its button) lists only your whole sets, and back; the choice is remembered.
+-- The first time after you log in, the page shows a bar until your sets are all read, names and all, so the list
+-- does not change under your cursor while it is made.
 -- Nothing is kept or paid for until you press the game's own Apply.
 --
 -- How it stays out of the game's way:
@@ -167,10 +170,12 @@ end
 ---------------------------------------------------------------------------
 TS.ASK_MOST = 600             -- items asked for in one read, at most
 TS.AGAIN = 1.5                -- seconds names are gathered before the collection is read again
-TS.waiting, TS.noName = {}, {}
+TS.STALL = 8                  -- first reading: seconds with no name coming before the list shows without the rest
+TS.LOAD_MOST = 30             -- and the longest the bar stays once there is a list to show
+TS.waiting, TS.noName, TS.asked = {}, {}, {}
+TS.names = {}                 -- itemID -> its name, kept: the game may let an item's data go again
 
-function TS.NameOf(itemID)
-    if not itemID then return nil end
+local function AskedName(itemID)
     local get = C_Item and C_Item.GetItemNameByID
     if get then
         local ok, name = pcall(get, itemID)
@@ -180,6 +185,13 @@ function TS.NameOf(itemID)
         local ok, name = pcall(GetItemInfo, itemID)
         if ok and Text(name) then return name end
     end
+end
+
+function TS.NameOf(itemID)
+    if not itemID then return nil end
+    local name = TS.names[itemID] or AskedName(itemID)
+    TS.names[itemID] = name
+    return name
 end
 
 ---------------------------------------------------------------------------
@@ -309,7 +321,7 @@ function TS.Collect(items)
             end
         end
     end
-    for _, set in ipairs(TS.GameSets()) do add(set) end
+    for _, set in ipairs(TS:RememberGameSets(TS.GameSets())) do add(set) end
     for _, set in ipairs(TS.GroupByName(items)) do add(set) end
     table.sort(out, function(a, b)
         local wa, wb = a.have == a.total, b.have == b.total
@@ -321,8 +333,54 @@ function TS.Collect(items)
     return out
 end
 
+---------------------------------------------------------------------------
+-- What the reads have found, kept while you play. The game's list follows the window's own filters, and what it
+-- calls usable can change: a later read may give back less than an earlier one, or nothing. So a read only adds
+-- to what is known or updates it. A piece once yours to wear stays so until the next login or /reload.
+---------------------------------------------------------------------------
+local function Better(had, now) return now.have or not had.have end
+
+-- This read's pieces into the known ones; returns how many known pieces this read did not give
+function TS:Remember(items)
+    self.known = self.known or { byKey = {}, items = {} }
+    local known, seen, given = self.known, {}, 0
+    for _, item in ipairs(items) do
+        local key = item.slot .. ":" .. item.name
+        local had = known.byKey[key]
+        if not had then
+            known.byKey[key] = item
+            known.items[#known.items + 1] = item
+        elseif Better(had, item) then
+            for k in pairs(had) do had[k] = nil end
+            for k, v in pairs(item) do had[k] = v end
+        end
+        if not seen[key] then seen[key] = true; given = given + 1 end
+    end
+    return #known.items - given
+end
+
+-- The game's own sets, kept the same way
+function TS:RememberGameSets(sets)
+    self.knownSets = self.knownSets or { byKey = {}, list = {} }
+    local known = self.knownSets
+    for _, set in ipairs(sets) do
+        local had = known.byKey[set.key]
+        if not had then
+            known.byKey[set.key] = set
+            known.list[#known.list + 1] = set
+        else
+            had.name = set.name
+            for slot, piece in pairs(set.pieces) do
+                if not had.pieces[slot] or Better(had.pieces[slot], piece) then had.pieces[slot] = piece end
+            end
+        end
+    end
+    return known.list
+end
+
 function TS:StartScan()
     self.slotMap = nil
+    self.namesDue = false                                    -- (this read has the names that came before it)
     self.scan = { cat = 0, at = 0, list = nil, items = {}, byKey = {}, unnamed = {}, reads = 0,
                   t0 = debugprofilestop and debugprofilestop() or 0 }
 end
@@ -355,15 +413,79 @@ end
 function TS:Finish()
     local s = self.scan
     self.scan = nil
-    self.items = s.items
-    self.sets = TS.Collect(s.items)
+    local kept = self:Remember(s.items)
+    self.items = self.known.items
+    self.sets = TS.Collect(self.items)
     self:AskNames(s.unnamed)
-    self.read = { appearances = s.reads, items = #s.items,
+    self.read = { appearances = s.reads, items = #s.items, kept = kept,
                   ms = debugprofilestop and (debugprofilestop() - s.t0) or 0 }
-    ns.Note("transmog: %d appearances read, %d named pieces, %d sets", s.reads, #s.items, #self.sets)
+    ns.Note("transmog: %d appearances read, %d named pieces (%d more kept from before), %d sets",
+            s.reads, #s.items, kept, #self.sets)
+    if self.stale then self:ReadSoon() end
+    if not self.ready and not next(self.waiting) and not self.namesDue then
+        self:Ready()
+    else
+        self:Refresh()
+        if self.ready then self:AimOnce() end
+    end
+end
+
+-- Your sets are read: the list in place of the bar
+function TS:Ready()
+    self.ready = true
     self:Refresh()
-    if self.aimWhenRead then self.aimWhenRead = false; self:Aim() end      -- (not on a later read: your cursor stays)
-    if self.stale and panel and ns.ShownPlain(panel) then self.stale = false; self:StartScan() end
+    self:AimOnce()
+end
+
+-- The cursor onto the first set, once each time the page opens (not on a later read: your cursor stays)
+function TS:AimOnce()
+    if self.aimWhenRead then self.aimWhenRead = false; self:Aim() end
+end
+
+-- How far the first reading is, 0 to 1: the collection first, then the names still to come. It never goes back.
+function TS:Progress()
+    local done, s = 0, self.scan
+    if not self.sets then
+        if s then done = 0.7 * math.max(0, s.cat - 1 + ((s.list and #s.list > 0) and s.at / #s.list or 0)) / #TS.SLOTS end
+    else
+        local asked, waiting = 0, 0
+        for _ in pairs(self.asked) do asked = asked + 1 end
+        for _ in pairs(self.waiting) do waiting = waiting + 1 end
+        done = 0.7 + 0.3 * (asked > 0 and (asked - waiting) / asked or 1)
+    end
+    self.progress = math.min(1, math.max(self.progress or 0, done))
+    return self.progress
+end
+
+function TS:ShowProgress()
+    if not panel then return end
+    local done = self:Progress()
+    panel.loader.bar:SetValue(done)
+    panel.loader.percent:SetText(("%d%%"):format(math.floor(done * 100)))
+end
+
+-- While the bar shows (the page open): it moves, and gives way if the last names never come
+function TS:Loading(elapsed)
+    if self.ready then return end
+    self.loadingFor = (self.loadingFor or 0) + elapsed
+    if self.sets and not self.scan then self.stall = (self.stall or 0) + elapsed end
+    if self.sets and ((self.stall or 0) >= TS.STALL or self.loadingFor >= TS.LOAD_MOST) then
+        self:Ready()
+    else
+        self:ShowProgress()
+    end
+end
+
+-- The collection read again a moment from now, once for all that ask meanwhile (now if the page is open, else
+-- when it next opens). Never back to back: the game can say "changed" many times over.
+function TS:ReadSoon()
+    self.stale = true
+    if self.againSoon then return end
+    self.againSoon = true
+    C_Timer.After(TS.AGAIN, ns.Protect(function()
+        TS.againSoon = false
+        if TS.stale and panel and ns.ShownPlain(panel) and not TS.scan then TS.stale = false; TS:StartScan() end
+    end))
 end
 
 -- Ask the game for the items whose names it has not got; it says as each one comes (ITEM_DATA_LOAD_RESULT)
@@ -371,12 +493,14 @@ function TS:AskNames(unnamed)
     local request = C_Item and C_Item.RequestLoadItemDataByID
     local n, asked = 0, 0
     for itemID in pairs(unnamed or {}) do
-        n = n + 1
-        if not self.waiting[itemID] and request and asked < TS.ASK_MOST then
+        if not self.asked[itemID] and request and asked < TS.ASK_MOST then
             asked = asked + 1
-            self.waiting[itemID] = true
+            self.asked[itemID], self.waiting[itemID] = true, true
             pcall(request, itemID)
         end
+        -- still to come: not answered yet, or not asked yet. (One answered with still no name is not asked for
+        -- again: that would read the collection over and over.)
+        if self.waiting[itemID] or not self.asked[itemID] then n = n + 1 end
     end
     self.unnamedCount = n
     if asked > 0 then
@@ -388,13 +512,16 @@ end
 function TS:NameCame(itemID, success)
     if not (itemID and self.waiting[itemID]) then return end
     self.waiting[itemID] = nil
-    if success == false then self.noName[itemID] = true else self.fresh = true end
-    if self.fresh and not self.againSoon then
-        self.againSoon = true
-        C_Timer.After(TS.AGAIN, ns.Protect(function()
-            TS.againSoon, TS.fresh, TS.stale = false, false, true
-            if panel and ns.ShownPlain(panel) and not TS.scan then TS.stale = false; TS:StartScan() end
-        end))
+    self.stall = 0
+    if success == false then
+        self.noName[itemID] = true
+    else
+        TS.NameOf(itemID)                                     -- (taken at once, while the game has it)
+    end
+    -- read again with what came; and once more when everything asked for has been answered
+    if success ~= false or not next(self.waiting) then
+        self.namesDue = true
+        self:ReadSoon()
     end
     if not next(self.waiting) and self.listen then self.listen(false) end
 end
@@ -640,9 +767,10 @@ local function BuildRow(i)
     end))
     r:SetScript("OnLeave", ns.Protect(function(self) self.lit:Hide() end))
     r:SetScript("OnClick", ns.Protect(function(self)
-        if self.at and TS.sets and TS.sets[self.at] then
+        local set = self.at and TS:View()[self.at]
+        if set then
             TS.focus = self.at
-            TS:Put(TS.sets[self.at])
+            TS:Put(set)
         end
     end))
     TS.rows[i] = r
@@ -664,15 +792,19 @@ local function Build(page)
     panel.status:SetMaxLines(2)                              -- two lines each at most: the list starts below both
     panel.hint:SetMaxLines(2)
 
-    local ok, undo = pcall(CreateFrame, "Button", "ControllerCamHUD_TransmogUndo", panel, "SharedButtonTemplate")
-    if not ok then ok, undo = pcall(CreateFrame, "Button", "ControllerCamHUD_TransmogUndo", panel, "UIPanelButtonTemplate") end
-    if not ok then undo = CreateFrame("Button", "ControllerCamHUD_TransmogUndo", panel) end
-    undo:SetSize(128, 28)
-    undo:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -28, -20)
-    undo:SetScript("OnClick", ns.Protect(function() TS:Undo() end))
-    panel.undo = undo
-    panel.status:SetPoint("RIGHT", undo, "LEFT", -12, 0)
-    panel.hint:SetPoint("RIGHT", undo, "LEFT", -12, 0)
+    local function PageButton(name, y, onClick)
+        local ok, b = pcall(CreateFrame, "Button", name, panel, "SharedButtonTemplate")
+        if not ok then ok, b = pcall(CreateFrame, "Button", name, panel, "UIPanelButtonTemplate") end
+        if not ok then b = CreateFrame("Button", name, panel) end
+        b:SetSize(200, 28)
+        b:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -28, y)
+        b:SetScript("OnClick", ns.Protect(onClick))
+        return b
+    end
+    panel.undo = PageButton("ControllerCamHUD_TransmogUndo", -20, function() TS:Undo() end)
+    panel.complete = PageButton("ControllerCamHUD_TransmogComplete", -52, function() TS:ToggleComplete() end)
+    panel.status:SetPoint("RIGHT", panel.undo, "LEFT", -12, 0)
+    panel.hint:SetPoint("RIGHT", panel.undo, "LEFT", -12, 0)
 
     -- the list: a scroll frame the game's cursor scrolls by itself (it keeps the chosen row in view)
     local scroll = CreateFrame("ScrollFrame", nil, panel)
@@ -692,6 +824,24 @@ local function Build(page)
     panel.empty:SetPoint("TOPLEFT", scroll, "TOPLEFT", 40, -60)
     panel.empty:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", -40, -60)
     panel.empty:Hide()
+
+    local loader = CreateFrame("Frame", nil, panel)
+    loader:SetSize(320, 40)
+    loader:SetPoint("TOP", scroll, "TOP", 0, -60)
+    loader.bar = CreateFrame("StatusBar", nil, loader)
+    loader.bar:SetPoint("TOPLEFT", loader, "TOPLEFT", 0, 0)
+    loader.bar:SetPoint("TOPRIGHT", loader, "TOPRIGHT", 0, 0)
+    loader.bar:SetHeight(14)
+    loader.bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+    loader.bar:SetStatusBarColor(1, 0.82, 0.3)
+    loader.bar:SetMinMaxValues(0, 1)
+    loader.back = loader.bar:CreateTexture(nil, "BACKGROUND")
+    loader.back:SetAllPoints(loader.bar)
+    loader.back:SetColorTexture(0, 0, 0, 0.6)
+    loader.percent = FontString(loader, "GameFontHighlightSmall", "CENTER")
+    loader.percent:SetPoint("TOP", loader.bar, "BOTTOM", 0, -8)
+    loader:Hide()
+    panel.loader = loader
 
     -- the chosen set's pieces, under the list: each slot, what goes there, and what is missing
     local pane = CreateFrame("Frame", nil, panel)
@@ -727,18 +877,32 @@ local function Build(page)
 
     panel:SetScript("OnShow", ns.Protect(function() TS:Opened() end))
     panel:SetScript("OnHide", ns.Protect(function() TS:Closed() end))
-    panel:SetScript("OnUpdate", ns.Protect(function()
+    panel:SetScript("OnUpdate", ns.Protect(function(_, elapsed)
         if TS.scan then TS:Step(TS.BATCH) end
+        TS:Loading(tonumber(elapsed) or 0)
     end))
-    TS.keys = ns.PadKeys("TransmogSets", { "PAD3" }, function(key) if key == "PAD3" then TS:Undo() end end)
+    TS.keys = ns.PadKeys("TransmogSets", { "PAD3", "PAD4" }, function(key)
+        if key == "PAD3" then TS:Undo() else TS:ToggleComplete() end
+    end)
     TS.panel = panel
+end
+
+-- The sets the list shows: all of them, or only the whole ones
+function TS:View()
+    local sets = self.ready and self.sets or {}              -- (nothing listed until the first reading is whole)
+    if not ns.db.transmogCompleteOnly then return sets end
+    local out = {}
+    for _, set in ipairs(sets) do
+        if set.have == set.total then out[#out + 1] = set end
+    end
+    return out
 end
 
 -- What the top of the page says: the last thing done, or how many sets there are
 function TS:Say()
     if not panel then return end
     local last, hint = self.last, L["Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that."]
-    if self.scan and not self.sets then
+    if not self.ready then
         panel.status:SetText(L["Looking through your collection..."])
     elseif last and last.undone then
         panel.status:SetText(L["Your outfit is back as it was."])
@@ -746,17 +910,20 @@ function TS:Say()
         local text = L["%s: %d of %d pieces put on."]:format(last.name, last.put, last.total)
         if last.refused > 0 then text = text .. " " .. L["%d would not go on this outfit."]:format(last.refused) end
         panel.status:SetText(text)
-    elseif self.sets and #self.sets == 1 then
-        panel.status:SetText(L["One set you have pieces of"])
     else
-        panel.status:SetText(L["%d sets you have pieces of"]:format(self.sets and #self.sets or 0))
+        local n, whole = #self:View(), ns.db.transmogCompleteOnly
+        if n == 1 then
+            panel.status:SetText(whole and L["One complete set"] or L["One set you have pieces of"])
+        else
+            panel.status:SetText((whole and L["%d complete sets"] or L["%d sets you have pieces of"]):format(n))
+        end
     end
     panel.hint:SetText(hint:format(ApplyLabel()))
 end
 
 function TS:ShowPieces()
     if not panel then return end
-    local pane, set = panel.pane, self.sets and self.sets[self.focus]
+    local pane, set = panel.pane, self:View()[self.focus]
     if not set then pane:Hide(); return end
     pane:Show()
     pane.title:SetText(set.name)
@@ -782,7 +949,7 @@ end
 function TS:Refresh()
     if not panel then return end
     self:Say()
-    local sets = self.sets or {}                             -- (while it reads again, the sets from before)
+    local sets = self:View()                                 -- (while it reads again, the sets from before)
     local can = self:CanUndo()
     panel.content:SetHeight(math.max(ROW, #sets * ROW))
     local width = tonumber(panel.scroll:GetWidth())
@@ -805,13 +972,30 @@ function TS:Refresh()
         r:Show()
     end
     for i = #sets + 1, #self.rows do self.rows[i].at = nil; self.rows[i]:Hide() end
-    panel.empty:SetText(L["No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them."])
-    Shown(panel.empty, not self.scan and #sets == 0)
+    if ns.db.transmogCompleteOnly and self.sets and #self.sets > 0 then
+        panel.empty:SetText(L["No complete sets yet. %s shows all your sets."]:format(ns.KeyText("PAD4", 16)))
+    else
+        panel.empty:SetText(L["No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them."])
+    end
+    Shown(panel.empty, self.ready and #sets == 0)
+    Shown(panel.loader, not self.ready)
+    if not self.ready then self:ShowProgress() end
     if self.focus > #sets then self.focus = 1 end
     self:ShowPieces()
     panel.undo:SetText(ns.KeyText("PAD3", 16) .. " " .. L["Undo"])
     panel.undo:SetEnabled(can)
     panel.undo:SetAlpha(can and 1 or 0.5)
+    panel.complete:SetText(ns.KeyText("PAD4", 16) .. " "
+        .. (ns.db.transmogCompleteOnly and L["Show all sets"] or L["Complete sets only"]))
+end
+
+function TS:ToggleComplete()
+    ns.db.transmogCompleteOnly = not ns.db.transmogCompleteOnly
+    self.focus = 1
+    if not panel then return end
+    panel.scroll:SetVerticalScroll(0)
+    self:Refresh()
+    self:Aim()
 end
 
 -- The game's cursor onto the first set (the game's own tabs do the same with their first entry)
@@ -832,6 +1016,8 @@ function TS:Opened()
     elseif not self.scan then
         self.aimWhenRead = false
     end
+    if self.custom then self.custom:Set(false) end           -- (Y is the filter's on this page)
+    if self.hint then self.hint:Hide() end
     if self.keys then self.keys:Set(true) end
     self:Refresh()
     C_Timer.After(0, ns.Protect(function() TS:Aim() end))
@@ -839,6 +1025,7 @@ end
 
 function TS:Closed()
     if self.keys then self.keys:Set(false) end
+    C_Timer.After(0, ns.Protect(function() TS:CustomHint() end))      -- (on to Custom Sets: Y deletes there)
 end
 
 ---------------------------------------------------------------------------
@@ -1016,7 +1203,7 @@ end
 -- Y while the window is up, with the hint under it (only when there are custom sets)
 function TS:CustomHint()
     local win = Window()
-    if not (self.custom and win) then return end
+    if not (self.on and self.custom and win and ns.ShownPlain(win)) then return end
     local _, count = CustomSetNames()
     local show = (count or 0) > 0 and not SetsPageUp()
     if not self.hint then
@@ -1057,9 +1244,7 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, name, success)
     elseif event == "ITEM_DATA_LOAD_RESULT" then
         TS:NameCame(Num(name), success)
     elseif event == "TRANSMOG_COLLECTION_UPDATED" then
-        -- read again (now if the page is open, else when it next opens); the sets from before stay until then
-        TS.stale = true
-        if panel and ns.ShownPlain(panel) and not TS.scan then TS.stale = false; TS:StartScan() end
+        TS:ReadSoon()                                           -- (the sets from before stay meanwhile)
     end
 end))
 
@@ -1101,16 +1286,19 @@ function TS.Describe()
     end
     local waiting = 0
     for _ in pairs(TS.waiting) do waiting = waiting + 1 end
+    local filtered = ("kept from earlier reads %s; complete sets only %s"):format(
+        tostring(r and r.kept), tostring(ns.db.transmogCompleteOnly or false))
     rows[#rows + 1] = ("pieces with no name yet at the last read %d (still asked for %d); sets with only pieces this character can't wear: %s"):format(
         TS.unnamedCount or 0, waiting, (TS.cantWear and #TS.cantWear > 0) and table.concat(TS.cantWear, ", ", 1, math.min(12, #TS.cantWear)) or "none")
     local last = TS.last
-    rows[#rows + 1] = ("last: %s; undo held for %d slots, can undo %s; X bound %s"):format(
+    rows[#rows + 1] = ("last: %s; undo held for %d slots, can undo %s; X and Y bound %s"):format(
         last and (last.undone and "undone" or ("%s %d put, %d refused"):format(last.name, last.put, last.refused)) or "none",
         TS.before and #TS.before.order or 0, tostring(TS:CanUndo()), tostring(TS.keys and TS.keys.on or false))
     for i = 1, math.min(5, TS.sets and #TS.sets or 0) do
         local s = TS.sets[i]
         rows[#rows + 1] = ("  %s: %d of %d%s"):format(s.name, s.have, s.total, s.game and " (the game's)" or "")
     end
+    rows[#rows + 1] = filtered .. "; first reading done " .. tostring(TS.ready or false)
     return rows
 end
 

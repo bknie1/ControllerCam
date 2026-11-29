@@ -1,6 +1,6 @@
 -- ControllerCam HUD: chat that is easier to read and quieter.
 --   * Who is talking: a player's class icon and level in brackets in front of their name,
---         [icon 42] Name: what they say
+--         [42 icon] Name: what they say
 --     when the game lets us know them (people in your group, guild and friends, players you have seen around
 --     or looked up with /who). Names in their class colour are the game's own chat setting (Options: "Class
 --     colours for names in chat").
@@ -40,7 +40,7 @@ ns.RegisterSetting({
     tip = "a player's class icon and level in brackets in front of their name, when the game lets us know them. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off",
 })
 ns.RegisterSetting({
-    key = "chatShort", kind = "boolean", default = true, command = "chatshort", section = "Quests, chat and map",
+    key = "chatShort", kind = "boolean", default = false, command = "chatshort", section = "Quests, chat and map",
     label = "Short channel names in chat",
     tip = "the channel in front of a line, shortened: [P] party, [PL] party leader, [G] guild, [O] officer, [R] raid, [RL] raid leader, [I] instance, and a numbered channel by its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off",
 })
@@ -319,20 +319,20 @@ function CH.Badge(guid, author)
         if ok then class = c end
     end
     local parts = {}
-    local c = class and not ns.IsSecret(class) and CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[class]
-    if c then
-        parts[#parts + 1] = ("|T%s:0:0:0:0:256:256:%d:%d:%d:%d|t"):format(ICONS, c[1] * 256, c[2] * 256, c[3] * 256, c[4] * 256)
-    end
     local level = (guid and CH.levels[guid]) or CH.byName[Short(author) or ""]
     if level then
         local r, g, b = ns.LevelColor(level)
         parts[#parts + 1] = ("|cff%02x%02x%02x%d|r"):format(r * 255, g * 255, b * 255, level)
     end
+    local c = class and not ns.IsSecret(class) and CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[class]
+    if c then
+        parts[#parts + 1] = ("|T%s:0:0:0:0:256:256:%d:%d:%d:%d|t"):format(ICONS, c[1] * 256, c[2] * 256, c[3] * 256, c[4] * 256)
+    end
     if #parts == 0 then return nil end
-    return table.concat(parts)                           -- the icon right against the level: "[icon42]"
+    return table.concat(parts)                           -- the level right against the icon: "[42icon]"
 end
 
--- A finished chat line, on its way into a chat window: "[Name]: text" becomes "[icon 42] Name: text". Only
+-- A finished chat line, on its way into a chat window: "[Name]: text" becomes "[42 icon] Name: text". Only
 -- the lines of people talking (the kinds we filter), told by the line number the game puts in the name's
 -- link; anything else, and anything we cannot read, goes through as it is.
 function CH.Dress(text)
@@ -427,7 +427,11 @@ function CH.Names(text)
     end))
 end
 
--- Every chat window's way in is wrapped once (and given back when this is switched off)
+-- Every chat window's way in is wrapped once (and given back when this is switched off). Only for the three
+-- rewrites above that are off to begin with: a function of ours in the window's AddMessage makes the game's own
+-- chat code run in our name, and in a battleground it may not go through what the game keeps secret there, so
+-- the errors count against us. Giving it back does not undo that until the interface is reloaded. (SetFading,
+-- SetTimeVisible and SetFont are the game's to run even when we call them: the fade and the text size are not this.)
 local hooked = {}
 local function Hook(on)
     for i = 1, (NUM_CHAT_WINDOWS or 10) do
