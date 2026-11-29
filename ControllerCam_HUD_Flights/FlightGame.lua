@@ -1352,7 +1352,8 @@ function G.Shop()
         offer = L["%s %s %d: %s, %d gold"]:format(KeyText("PADRSHOULDER"), L[u.label], lvl + 1, G.Effect(u.key, lvl),
             u.cost[lvl + 1])
     end
-    return ("%s  ·  %s  ·  %s"):format(offer, L["%s next"]:format(KeyText("PADLSHOULDER")),
+    -- (the left bumper's on the left, the right one's to its right: as they sit on the controller)
+    return ("%s  ·  %s  ·  %s"):format(L["%s next"]:format(KeyText("PADLSHOULDER")), offer,
         L["%d gold to spend"]:format(G.Wallet()))
 end
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.7
+
+ControllerCam: HUD
+- **Fixed: the vertical bars over the party frames in first person.** Following the camera in, the bars came out as far as the party frames at the left of the screen and lay over them. They now stop a little short of any party or raid frame, the HUD's or the game's. The layout tests saw this only as a warning, because a game frame's place is not known for certain; they now fail on it. Not yet seen in the game.
+- **Every on/off switch shows in the options.** Switching something on or off no longer waits for **Show advanced options**: the Swing timer, the breath bar and every other tick box are on their pages from the start. The advanced options are now the sizes, amounts and choices of look only.
+- **Flights: the game's upgrade line reads left to right as the bumpers sit.** The left bumper (next upgrade) is now on the left of the line and the right bumper (buy) to its right. They were the other way round.
+
 ## 1.6.6
 
 ControllerCam: HUD

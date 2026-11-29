@@ -143,6 +143,30 @@ end
 
 local PARTY_W, PARTY_H, PARTY_GAP = 180, 30, 12
 
+-- Where every party or raid frame that is seen lies, ours or the game's: { left, bottom, right, top } each, in
+-- the screen's units. The vertical bars keep clear of them as they follow the camera (UnitFrames.lua, Follow).
+-- A frame the game will not give a place for is left out.
+function G.Rects()
+    local out = {}
+    local okU, us = pcall(UIParent.GetEffectiveScale, UIParent)
+    us = (okU and type(us) == "number" and us > 0) and us or 1
+    local function add(f)
+        if type(f) ~= "table" or not f.GetLeft or not IsVisible(f) then return end
+        local ok, l, b, r, t, s = pcall(function()
+            return f:GetLeft(), f:GetBottom(), f:GetRight(), f:GetTop(), f.GetEffectiveScale and f:GetEffectiveScale() or us
+        end)
+        if not ok then return end
+        for _, v in ipairs({ l or false, b or false, r or false, t or false, s or false }) do
+            if type(v) ~= "number" or ns.IsSecret(v) then return end
+        end
+        local k = s / us
+        out[#out + 1] = { l * k, b * k, r * k, t * k }
+    end
+    for _, native in ipairs(Natives()) do add(native) end
+    for _, p in ipairs(G.party or {}) do add(p.button) end
+    return out
+end
+
 function G:BuildParty()
     if self.party then return end
     self.party = {}

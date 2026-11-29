@@ -98,10 +98,11 @@ Native("chatclass", "Class colours for names in chat", "the game's chat setting 
 -- and one page per area under it. Out of the box each page shows the main switches; "Show advanced options"
 -- adds the fine tuning.
 ---------------------------------------------------------------------------
--- The switches shown without Advanced (by label); everything else is fine tuning
+-- Shown without Advanced: every on/off switch (switching something on or off is never fine tuning), and the
+-- sliders and choices named here by label; everything else is fine tuning
 local BASIC = {}
 for _, label in ipairs({
-    "Enabled", "Player frame", "Target frame", "Pet bar", "Focus frame", "Vertical bars", "Class icons",
+    "Enabled", "Player frame", "Target frame", "Pet bar", "Focus frame", "Vertical bars", "Class icons", "Swing timer",
     "Text size", "Party and raid frames", "Cast bar",
     "Hit effects by damage school", "Hit particles", "Cast wind-up", "Fishing float", "Health colours in a fight",
     "Nameplates", "Your debuffs", "Quest marker", "Aggro glow", "Mini plates", "Compact nameplates",
@@ -349,7 +350,7 @@ end
 
 -- One row per setting, inside a scrolling area of the page
 local function Row(content, def)
-    local row = { def = def, page = PageOf(def), basic = BASIC[def.label] or def.basic or false }
+    local row = { def = def, page = PageOf(def), basic = BASIC[def.label] or def.basic or def.kind == "boolean" or false }
     if def.kind == "boolean" then
         local cb = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
         if cb.Text then cb.Text:SetText(L[def.label]) end

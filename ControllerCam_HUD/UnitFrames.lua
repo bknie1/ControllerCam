@@ -873,6 +873,8 @@ end
 --   * pulling the camera away brings them in only so far (FOLLOW.inward), never onto your character;
 --   * coming closer than FOLLOW.near, or into first person, holds them where they were at that distance;
 --   * they never leave the screen: their drawing keeps FOLLOW.margin to every edge;
+--   * they stop short of a party or raid frame (FOLLOW.clear from it): in first person they came out as far as
+--     the party frames at the screen's left and lay over them;
 --   * and they glide there (FOLLOW.rate), they do not jump.
 ---------------------------------------------------------------------------
 ns.RegisterSetting({
@@ -892,7 +894,10 @@ ns.RegisterSetting({
     key = "targetHealthText", kind = "boolean", default = true, command = "targethealthtext", section = "Frames",
     label = "Health on the target bar", tip = "the health left (12.3k) and the percent on the target and focus bars; a compact target shows the percent alone",
 })
-local FOLLOW = { gain = 0.35, inward = -0.25, near = 3, margin = 24, rate = 2.5, nudge = 60 }
+local FOLLOW = { gain = 0.35, inward = -0.25, near = 3, margin = 24, rate = 2.5, nudge = 60,
+                 clear = 12, reach = 40, look = 0.5 }
+-- clear: this far from a party frame at the least; reach: the bars' figures and the pet's bar are drawn this far
+-- to the left of the bars' own frame; look: the party frames' places are asked for this often (seconds)
 -- nudge: a little further out still as the camera comes in, up to this much (about four of the bars' widths) by
 -- the time you look half again as big; your character, over the camera's shoulder, sits further out at those
 -- distances than its size alone says
@@ -917,6 +922,32 @@ local function Within(v, lo, hi)
     return v < lo and lo or (v > hi and hi or v)
 end
 
+-- How far the bars may go (tx) with the party's frames where they are: back towards their own place until they
+-- are FOLLOW.clear from each one they would lie over, never past their own place.
+function UF.ClearOfParty(tx, ty, cx, cy, w, h, rects)
+    local left, right = cx - w / 2 - FOLLOW.reach, cx + w / 2 + 2
+    local bottom, top = cy - h / 2 - 4 + ty, cy + h / 2 + 4 + ty
+    local c = FOLLOW.clear
+    for _, r in ipairs(rects) do
+        if r[2] - c < top and r[4] + c > bottom and r[1] - c < right + tx and r[3] + c > left + tx then
+            if tx < 0 then tx = math.max(tx, math.min(0, r[3] + c - left))
+            elseif tx > 0 then tx = math.min(tx, math.max(0, r[1] - c - right)) end
+        end
+    end
+    return tx
+end
+
+local partyRects, partyLooked = {}, nil
+local function PartyRects()
+    local now = GetTime()
+    if not partyLooked or now - partyLooked >= FOLLOW.look then
+        partyLooked = now
+        local ok, list = pcall(function() return ns.Group and ns.Group.Rects and ns.Group.Rects() end)
+        partyRects = (ok and type(list) == "table") and list or {}
+    end
+    return partyRects
+end
+
 function UF:Follow(dt)
     local f = self.frames.vertical
     if not (f and f.on) then return end
@@ -938,6 +969,7 @@ function UF:Follow(dt)
             local m = FOLLOW.margin
             tx = Within(tx, m + w / 2 - cx, ux * 2 - m - w / 2 - cx)
             ty = Within(ty, m + h / 2 - cy, uy * 2 - m - h / 2 - cy)
+            if tx ~= 0 then tx = UF.ClearOfParty(tx, ty, cx, cy, w, h, PartyRects()) end
         end
     end
     local v = f.visual

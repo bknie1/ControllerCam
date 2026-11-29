@@ -473,6 +473,23 @@ class Scenarios(unittest.TestCase):
         self.assertGreater(far.drawn[0], rest.drawn[0])               # far out: in towards the middle
         self.assertGreaterEqual(near.drawn[0], 0)                     # and still on the screen
 
+    def test_the_bars_stop_short_of_the_party_frames(self):
+        # First person brought the vertical bars (and the pet's beside them) out over the party frames at the
+        # screen's left. Over the game's own frames that was only ever a warning here (a game frame's place is
+        # declared, not known), so it is asked outright: nothing of the bars lies over a party frame, ours or
+        # the game's, and they keep a little way off it.
+        for s in S.SCENARIOS:
+            lay = self.results[s.name]["layout"]
+            bars = [el for el in lay.seen() if el.name in ("vertical", "vpet")]
+            party = [el for el in lay.seen() if el.name.startswith("party")]
+            for a in bars:
+                for b in party:
+                    with self.subTest(scenario=s.name, bars=a.name, party=b.name):
+                        self.assertEqual(layout.union_overlap(a.rects(), b.rects())[0], 0)
+        near = self.results["first_person_party_game_frames"]["layout"]
+        self.assertGreaterEqual(layout.gap(near.element("vertical").drawn, near.element("party4 (Group.lua:92)").drawn), 8)
+        self.assertLess(near.element("vertical").drawn[0], 300)      # and they still came out towards the edge
+
     def test_none_of_ours_is_drawn_over_another_of_ours(self):
         for s in S.SCENARIOS:
             with self.subTest(scenario=s.name):

@@ -6352,8 +6352,9 @@ class PresetsAndLayouts(unittest.TestCase):
         self.assertEqual(rows["Hit particles"].page, "Effects")
         self.assertEqual(rows["Chat fades when quiet"].page, "Chat and messages")
         self.assertTrue(rows["Nameplates"].widget.shown)
-        self.assertFalse(rows["Player titles"].widget.shown)         # fine tuning: hidden
-        self.assertFalse(rows["Frame size"].widget.shown)
+        self.assertTrue(rows["Player titles"].widget.shown)          # an on/off switch is never fine tuning
+        self.assertTrue(rows["Swing timer"].widget.shown)
+        self.assertFalse(rows["Frame size"].widget.shown)            # fine tuning (a size): hidden
         cb = rows["Show advanced options"].widget
         cb.checked = True
         cb.scripts.OnClick(cb)
@@ -21538,17 +21539,20 @@ class OptionsLayout(unittest.TestCase):
         e = Env()
         e.ns.BuildOptions()
         rows = {r["def"].label: r for r in e.ns.optionRows.values()}
-        # the camera page: "Aiming dot" heading shown (its first row is basic), "Camera" hidden until advanced
+        # the camera page: both headings are shown, each has an on/off switch under it (those never wait for
+        # the advanced options); the aiming dot's size, a slider, does
         content = rows["Aiming dot"].widget.parent
         texts = {fs.text: fs for fs in e.lua.eval("function(f) return {f:GetRegions()} end")(content).values()
                  if fs.kind == "FontString"}
         self.assertTrue(texts["Aiming dot"].shown)
-        self.assertFalse(texts["Camera"].shown)
+        self.assertTrue(texts["Camera"].shown)
+        self.assertTrue(rows["Presets set the camera distance"].widget.shown)
+        self.assertFalse(rows["Aiming dot: size"].widget.shown)
         cb = rows["Show advanced options"].widget
         cb.checked = True
         cb.scripts.OnClick(cb)
         self.assertTrue(texts["Camera"].shown)
-        self.assertTrue(rows["Presets set the camera distance"].widget.shown)
+        self.assertTrue(rows["Aiming dot: size"].widget.shown)
         self.assertEqual(e.errors(), [])
 
 
