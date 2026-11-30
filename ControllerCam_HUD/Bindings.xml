@@ -53,4 +53,10 @@
 	<Binding name="CCHUD_FIELDGUIDE" category="ADDONS">
 		ControllerCamHUD_FieldGuide()
 	</Binding>
+	<Binding name="CCHUD_STORY" category="ADDONS">
+		ControllerCamHUD_Story()
+	</Binding>
+	<Binding name="CCHUD_STORYLATER" category="ADDONS">
+		ControllerCamHUD_StoryLater()
+	</Binding>
 </Bindings>

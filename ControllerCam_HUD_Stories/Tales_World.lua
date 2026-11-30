@@ -1,0 +1,240 @@
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.Wants("World") then return end
+
+-- Tales any traveller of either side might have been told: in a tavern, on a ship, by a caravan guard.
+-- Plain narration, no accent, no "we" for either side (docs/narrative/WRITING.md).
+S.Shelf("World", {
+    { id = "portal", title = "The Door in the Swamp", at = 1419,
+      "The oldest piece of news most people can recite runs like this: far in the south lay a swamp called the Black Morass, and one day a great doorway of stone stood open in the middle of it.",
+      "The orcs came through that door from a world of their own. First scouts, then clans, then the whole Horde, and the kingdom of Stormwind was the nearest thing in its way.",
+      "The swamp around the Portal sickened and dried to red dust, and people call it the Blasted Lands now. What is left of the marsh lies north of it. The door itself still stands, they say, and is still watched.",
+      ask = "Who would you post to watch a door that has stayed quiet this long?" },
+
+    { id = "last_wagon", title = "The Last Wagon",
+      "Count the wagons at dusk, count the fires at night, count the wagons again at dawn: that was an old caravan guard's whole trade, as she gave it to me. If the numbers differ, do not go looking alone.",
+      "She added that nobody wants the last wagon in the line, so that is where a caravan puts its newest hand, and that every guard she ever trusted began there. Whether the last wagon makes good guards or only keeps them, she would not say.",
+      ask = "What is the first thing you count when you wake somewhere unfamiliar?" },
+
+    { id = "karazhan", title = "The Tower in the Dead Pass", at = 1430,
+      "Ask in any inn in Duskwood about the tower of Karazhan and the room goes a little quieter. It stands alone in Deadwind Pass, where nothing grows and the trees are grey sticks.",
+      "A wizard named Medivh kept it once. The stories make him the greatest of his age, a friend of Stormwind's king since boyhood, who answered to nobody. They also say it was he who opened the way for the orcs.",
+      "He died in that tower before the First War was over, killed by people who had been close to him. Why such a man would let the Horde in, the tellers do not agree. Each has a different reason and none of them sounds sure.",
+      "Since then the pass has been dead ground. Travellers who cut through it talk of lights in the high windows and music with nobody to play it. Then again, people who cross Deadwind Pass like to have something to show for it.",
+      ask = "Would you want to know who lit a lamp in that tower's window?" },
+
+    { id = "cartel", title = "Steamwheedle Rules",
+      "They say a goblin of the Steamwheedle Cartel will sell to anyone, and the Cartel's towns run on that one idea. Booty Bay, Ratchet, Gadgetzan, Everlook up in the snow: Horde and Alliance walk the same planks in all of them.",
+      "What keeps the peace is not goodwill. It is the bruisers, hired fists in every doorway, who do not care who started it. A trader there put it to me plainly: “War is bad for business. Unless it is somebody else's, and far away.”",
+      ask = "Could a town stay neutral on nothing but hired muscle and a price list?" },
+
+    { id = "three_wars", title = "Three Wars between Milestones",
+      "A wagon driver once laid out the three wars for me between one milestone and the next. In the first, he said, the orcs came through the Dark Portal and the kingdom of Stormwind burned.",
+      "In the second the Horde went north after those who had fled. The human kingdoms, the dwarves and the elves joined against it, broke it at Blackrock Mountain, and penned the orcs who were left in camps.",
+      "The third was nobody's old quarrel. A plague of undeath emptied the kingdom of Lordaeron, and behind the dead came demons, the Burning Legion, who had been behind the first Horde too, or so it turned out.",
+      "That one ended on Mount Hyjal in the north of Kalimdor, where orcs, humans and night elves stood on one side for once. The driver said he could tell it shorter still, but then he would have to leave out who started it.",
+      ask = "Which of the three wars do the people around you still talk about as if it were yesterday?" },
+
+    { id = "signpost", title = "A Coin for the Signpost",
+      "Where two roads cross and somebody has set up a signpost, look at the foot of it. Often as not there is a copper pushed into the dirt. Travellers leave one going out, the saying goes, so that the road owes them a way back.",
+      "Nobody takes the coins. I have been told of thieves who would lift a purse and still step round a signpost. One pedlar called it the cheapest toll on any road, and the only one where you never meet the collector.",
+      ask = "If a road could owe you something, what would you ask it for?" },
+
+    { id = "well", title = "When There Was One Land",
+      "This one is older than any kingdom you could name, and most peoples keep some version of it. Once there was a single land, Kalimdor, and at its heart a lake of raw magic: the Well of Eternity.",
+      "The night elves grew up beside it. Their queen and her nobles drew on the Well more deeply each season, until something far away noticed, and a host of demons answered. That was the first coming of the Burning Legion.",
+      "There was a war to shut the way the demons had come by, and it was won, but the Well gave out in the winning. It fell in on itself and took the middle of the world with it. The sea poured into the hole.",
+      "What was left is what there is now: Kalimdor in the west, the eastern lands across the water, and scraps of islands between. People call that day the Sundering. Some night elves alive today were there, or so it is said of them.",
+      ask = "If the two shores were one coast once, what might still match on either side of the sea?" },
+
+    { id = "maelstrom", title = "The Hole in the Sea",
+      "No captain sails straight across the Great Sea, and a ship's cook once gave me the reason. In the middle of it turns a whirlpool as wide as a kingdom, the Maelstrom, over the place where the old Well went down.",
+      "It has never stopped, he said, and it wears a storm round itself like a cloak. Ships give it a wide berth and add days to the crossing. Crews go quiet when the swell starts running the wrong way, as if something down there were listening.",
+      ask = "What would still be turning at the bottom of a whirlpool that has never slowed?" },
+
+    { id = "flights", title = "Five Colours of Dragon",
+      "The colours of dragons are common knowledge of the sort nobody remembers being taught. There are five great families, called flights, and the story is that each was given a piece of the world to look after.",
+      "The red guard life. The green sleep, and tend a dream of the world as it was before anyone walked on it. The bronze keep time from tangling. The blue watch over magic and keep count of it.",
+      "The black were given the earth and its deep places, and that is the sour note in the telling: their flight fell to madness and turned on the others. Ask who handed out these tasks and you get a shrug, or the word titans.",
+      ask = "If you were handed one piece of the world to guard for ever, which would you take?" },
+
+    { id = "deep_pool", title = "The One in the Deep Pool",
+      "Every stretch of water, anglers will assure you, has one fish that nobody lands. The locals give it a name, a weight that grows by the season, and a list of the hooks it is supposed to carry in its lip.",
+      "An angler on a jetty explained the rule to me. You may hook it, you may fight it, you may even see it. But bring it in, and the water needs a new story, and you are the one who took the old one away. He seemed in no hurry.",
+      ask = "Is the fish that got away worth more in the water or on the bank?" },
+
+    { id = "titans", title = "What the Dwarves Dug Up", at = 1418,
+      "Buy a dwarf of the Explorers' League a drink and sooner or later you hear about the titans. Makers, they say, who came from somewhere else, put the young world in order, and left before anyone was around to thank them.",
+      "The proof is supposed to be underground. In the Badlands lies a buried place called Uldaman, older than any kingdom, with halls far too big for the people who dig there and stone guardians that still walk them.",
+      "The dwarves believe their own people began in such vaults, shaped out of stone by those makers. Other folk nod politely. Still, somebody built the place, and it was not the troggs that live in it now.",
+      ask = "What would the makers of a world expect to find on coming back to it?" },
+
+    { id = "contest", title = "Tastyfish", at = 1434,
+      "Along the Stranglethorn coast, I am told, they hold a fishing contest, and anglers who would not share a road on any other day stand elbow to elbow on the same beaches. The fish that counts is the tastyfish, which shoals close inshore.",
+      "First back to Booty Bay with a full catch wins, and a goblin on the docks does the judging. Everyone agrees on that much. What they argue over is whether the winners are the best anglers or only the ones nobody pushed into the sea.",
+      ask = "What would you say to someone you would otherwise fight, with a line in the water between you?" },
+
+    { id = "empty_chair", title = "The Chair by the Hearth",
+      "There is an inn, and the teller never says which, where one chair by the hearth is kept empty every night. The innkeeper will move you out of it politely, and a second time less politely.",
+      "The story is that a guest once left a pack upstairs, paid a week ahead, and walked out to see to something on the road. The week passed. The innkeeper kept the room a month, then the pack through a winter, and after that just the chair.",
+      "I have heard it told of inns in three different countries, so either it is not true or it happens more than anyone would like. In every telling somebody asks what the guest looked like, and the innkeeper changes the subject.",
+      ask = "How long would you keep a chair for someone before you let another sit in it?" },
+
+    { id = "bloodsail", title = "Red Sails off the Cape", at = 1434,
+      "Booty Bay has pirates of its own, the kind who pay harbour fees. The other kind, by dockside account, are the Bloodsail Buccaneers, who work the same coast under red sails and would like the town for themselves.",
+      "A dockhand swore to me that you cannot be friends with both. Drink with the Bloodsail down the coast and the bruisers in Booty Bay know your face by the next tide. The Bloodsail, he added, are no more forgiving the other way about.",
+      ask = "How would a harbour town find out who you had been drinking with down the coast?" },
+
+    { id = "deadmines", title = "The Mine under Moonbrook", at = 1436,
+      "Westfall people will tell you the mine under Moonbrook used to pay. It sent gold to Stormwind once, before the First War. Then the orcs came, the miners left, and somewhere along the way it became the Deadmines.",
+      "It is not empty now. The Defias Brotherhood, the ones in red masks who own Westfall's roads after dark, are said to hold the whole of it, and to be busy down there with more than digging.",
+      "The rumour repeated most is a ship. A whole warship, built in a cavern with the sea at its door. Farmers tell it with a straight face. None could explain to me how you get that much timber down a mine without the neighbours noticing.",
+      ask = "What would a gang of outlaws on dry farmland want with a warship?" },
+
+    { id = "prince", title = "The Prince Who Came Home",
+      "Lordaeron had a prince called Arthas, and by every account the kingdom loved him. He was a paladin, taught by the best of them, and when the plague came it was the prince who rode out to stop it.",
+      "At Stratholme he found the grain already eaten. He had the city put to the sword before its people could turn, and those who had taught him would not follow him in it. This is the place in the story where taverns start to argue.",
+      "Then he took ships to the frozen land of Northrend, hunting whatever was behind the plague. Up there, the story says, he found a sword, and the sword was cursed, and he took it up anyway.",
+      "He came home to bells and flowers, walked into the throne room and killed the king, his father. After that he led the Scourge himself. Lordaeron fell, and then the elves' kingdom north of it.",
+      "Where he is now is hearsay upon hearsay: back in the frozen north, and not the man who rode out. What people who knew the old kingdom return to is the beginning, when he was the one they were glad to see ride out.",
+      ask = "At which point in a story like that could someone still have turned him round?" },
+
+    { id = "candles", title = "Kobolds and Their Candles",
+      "Miners everywhere will tell you about kobolds: rat-faced little diggers who move into any tunnel you turn your back on. Each wears a lit candle stuck on its head, and guards that candle harder than its life.",
+      "Why, depends on the miner. Some say kobolds simply cannot see in the dark they live in. Others swear the creatures believe something waits down there that only comes when the light goes out. Either way, miners check their own lamps twice.",
+      ask = "What do you suppose a kobold thinks is waiting in the dark?" },
+
+    { id = "blackrock", title = "Everybody's Mountain", at = 1428,
+      "“A house where every floor hates the others” is how a mercenary summed up Blackrock Mountain for me, and he had worked both slopes. It stands between the Searing Gorge and the Burning Steppes, and it smokes.",
+      "The depths belong to the Dark Iron dwarves, who have a city down there and, below that, the fire lord they answer to. The upper halls are held by orcs who never accepted the new Horde, and by black dragons.",
+      "None of them can push the others out, so the fighting goes up and down the stairs, season after season. The mercenary said the pay was good on every floor. He also said he had stopped taking it.",
+      ask = "What keeps a war going inside one mountain when no side can win it?" },
+
+    { id = "grain", title = "The Grain from Andorhal", at = 1422,
+      "The plague did not come to Lordaeron as a sickness on the wind, the survivors say. It came in grain: good-looking grain, said to have gone out by way of the town of Andorhal to the villages of the north.",
+      "Whoever ate the bread fell ill, and whoever died of it did not stay down. They rose as part of the Scourge, and a village could be lost between one market day and the next. A cult had seen to the grain, for a master far away in the north.",
+      "The fields round Andorhal are the Plaguelands now, and nothing sown there comes up right. I have met farmers far from the north who will not buy flour from a mill they do not know, and this is the story they give as the reason.",
+      ask = "How much of what you ate this week came from hands you know?" },
+
+    { id = "moonwell", title = "Where Not to Sleep",
+      "Road wisdom, for what it costs: do not make your bed beside a moonwell, and do not make it inside an old ruin. Caravan guards on both continents say the same, and no two of them give the same reason.",
+      "Of the moonwells, some say the water is holy to the night elves and their priestesses know when a stranger has lain by it. Others say only that the dreams there are not your own, and you wake more tired than you lay down.",
+      "Of the ruins, the reasons are plainer. Old walls fall. Old cellars have tenants. And whoever built the place had a reason to leave it, which nobody thought to carve over the door.",
+      ask = "Where is the strangest place you would still be willing to sleep?" },
+
+    { id = "scarlet", title = "The Crusade in Red", at = 1420,
+      "When Lordaeron fell, as the north tells it, some of its knights and priests refused to fall with it. They kept their arms, put on red, and swore to burn the Scourge out of the land. That was the Scarlet Crusade, and nobody blamed them then.",
+      "They hold a monastery in the hills of Tirisfal and strongholds further east. The trouble, by all accounts, is whom they take for the enemy now. Anyone not of the Crusade might carry the plague, so anyone not of the Crusade is treated as if they did.",
+      "A pedlar who went up to the monastery gate with honest goods told me he was questioned through a slot for half the morning and then advised to leave while he could. He counted it a fair day's trading, all things weighed.",
+      ask = "How would you prove you were only a traveller to people who had stopped believing in travellers?" },
+
+    { id = "argent", title = "The Chapel That Asks No Questions", at = 1423,
+      "East of the worst of the Plaguelands stands a chapel called Light's Hope, held by an order named the Argent Dawn. They fight the Scourge and, so far as anyone has told me, nothing else.",
+      "Orc, human, elf, troll, even the free undead: turn up willing and they hand you work and a place by the fire. I had this from two veterans, on opposite sides of one war and the same side of that wall. Neither could explain how it was managed.",
+      ask = "What would it take for you to stand a watch beside someone your own side calls an enemy?" },
+
+    { id = "beasts", title = "What Carries You",
+      "Flight masters keep four kinds of beast that I know of, and a stable hand who claimed to have tended all four ranked them for me by how much they mind you.",
+      "Gryphons, which the dwarves and humans fly, are proud: eagle in front, lion behind, and both ends have opinions. The orcs' wind riders look fiercer, bat-winged with a scorpion's sting in the tail, yet she called them the steadier animal.",
+      "The night elves send you up on hippogryphs, antlered and feathered, which fly as if the forest were watching. The Forsaken use great bats. On those, she said, you stop minding the height because you are busy minding the bat.",
+      "What they share is the thing nobody has explained to me: each one knows its road. It will carry a stranger from one master to the next and land without a word of command. Ask the masters how, and they talk about feed.",
+      ask = "When something carries you without being told the way, which of you is doing the travelling?" },
+
+    { id = "cenarion", title = "The Druids of the Moonglade", at = 1450,
+      "Night elf and tauren druids keep one council between them, in a northern valley of Kalimdor called the Moonglade. They name it the Cenarion Circle, after Cenarius, the forest lord who is said to have taught the first druid.",
+      "The Circle takes no side but the land's, or says so. Its druids turn up wherever soil or beasts are going wrong, ask odd questions, and leave. In the glade itself no blade is drawn, and a tauren and a night elf may be seen sharing one fire.",
+      ask = "If the land could choose a side in the quarrels of its peoples, whose would it be?" },
+
+    { id = "silithid", title = "The Wall in the Sand", at = 1451,
+      "Rumour from the far south-west of Kalimdor, so weigh it as rumour. Past the last water lies a desert called Silithus, and across the end of it a wall higher than any city's, with a gate that has stood shut longer than any tale I know can account for.",
+      "Nobody tells you who built it without lowering their voice, but all agree on what it was built against: insects. The silithid, some no bigger than a dog and some the size of a wagon, living in hives like wasps.",
+      "The reason anyone speaks of it now is that hives are turning up elsewhere. Travellers report them in Tanaris and in the crater beyond it. The druids have gone south to look, which nobody takes as a good sign.",
+      ask = "What is a wall still holding in, when the things it was built against are already outside?" },
+
+    { id = "first_cup", title = "The First Cup",
+      "Sailors pour the first cup from a new cask over the rail before anyone drinks. One told me every crew he had sailed with does it, orc ships and human ships alike, because the sea keeps accounts.",
+      "Asked what becomes of a ship that skips it, he thought for a while and said he had never met anyone off one. Then he laughed, so it may have been a joke. He poured the next cask's first cup over the side all the same.",
+      ask = "Which small habit would you keep up even if you were sure it did nothing?" },
+
+    { id = "firelord", title = "What the Dark Irons Called Up", at = 1427,
+      "Dwarves do not enjoy telling this, so I had it from a human smith who had it from one. Long ago the Dark Iron clan lost a war against the other dwarves and were driven south into the mountains.",
+      "Their ruler was a sorcerer, and he was not finished. He reached down under the earth for something strong enough to win him the next war. Something answered. It was a lord of fire, as old as the world, and it did not come as a servant.",
+      "Its arrival broke the range apart. Where it rose there is a volcano now, Blackrock, and the country on either side burned down to what you see: the Searing Gorge and the Burning Steppes. The sorcerer got his wish, though not as he meant it.",
+      "The Dark Irons have served the fire lord ever since, deep under that mountain, and dwarves of the other clans go quiet when the subject comes up, as they do over any family debt.",
+      ask = "When the help that answers is far larger than the trouble, who is in whose service?" },
+
+    { id = "gadgetzan", title = "The Town at the End of the Sand", at = 1446,
+      "Cross enough of Tanaris, travellers say, and you come to a walled town with a goblin at every counter. Gadgetzan sells water to people who have just learned what water is worth, and it does not haggle much.",
+      "Its bruisers are known on two continents. Draw steel inside the walls and they are on you before the blade is clear, whoever you are and whoever you drew on. People who would kill each other on the road outside queue at the same well.",
+      ask = "Would you rather be kept safe by people who like you, or by people paid not to care?" },
+
+    { id = "pale_lady", title = "The Pale Lady among the Graves",
+      "People who have come very close to dying, on any road in any country, sometimes come back with the same odd account. They were standing in a graveyard, they say, with no memory of walking there, and everything was grey.",
+      "And there was a woman. Tall, pale, winged, her face covered, not standing on the ground so much as above it. She said little or nothing. Most recall being offered a choice, and no two have described the same one to me.",
+      "Healers say it is what a mind does when the body is failing. Gravediggers say nothing at all, but they do keep the gates oiled and the paths swept, the way you would for a neighbour.",
+      ask = "If the same stranger met everyone at the edge, what do you imagine she is there to do?" },
+
+    { id = "darkmoon", title = "The Faire That Moves",
+      "You hear it before you see it, they say: music where a field ought to be quiet. The Darkmoon Faire comes for a week, pitches its tents outside Goldshire one time and below Thunder Bluff another, and is gone with the grass barely flattened.",
+      "A gnome named Silas Darkmoon runs it. There are games you cannot quite win, caged beasts nobody can put a name to, strong drink, and a fortune teller who asks you questions first and seems to weigh the answers.",
+      "Everyone has a cousin who knows where the Faire goes between times, and no two cousins agree. It takes tickets rather than sides: Horde or Alliance, your coin spends the same at the stalls.",
+      ask = "What would you ask a fortune teller, if you thought the answer might be true?" },
+
+    { id = "murlocs", title = "The Gurgle on the Shore",
+      "Fishing folk the world over have the same neighbours and the same complaint. Murlocs: fish-headed, bow-legged, chest-high to most people, living in huts of driftwood and weed wherever water meets land.",
+      "They are moving inland up the rivers, shore folk say, further each season, and nobody has learned why. Nobody speaks their tongue either. The cry one gives on seeing you carries far over water, a netmaker warned me, and it is always answered.",
+      ask = "Why would a people who live half in the water start walking inland?" },
+
+    { id = "naga", title = "Those Who Went Down with the Well",
+      "On the wilder coasts of Kalimdor you sometimes hear of the naga: snake-bodied folk who come up out of the surf, the women with more arms than they ought to have and a gift for sorcery.",
+      "The night elves tell it with a hard face. These were elves once, they say, the proud nobles who served the old queen at the Well of Eternity. When the Well fell in and the sea took their city, they did not drown. Something changed them instead.",
+      "For an age nobody saw them. Now they are on the beaches again, among old elven ruins especially, as though looking for something left behind. What they did down there all that time, the story does not say.",
+      ask = "After that long under the sea, what would bring a people back to the shore?" },
+
+    { id = "letters", title = "How the Post Gets There",
+      "Drop a letter in a box in one city and it turns up in a box in another, across a sea and a war, often before you have walked to the inn. I have yet to hear how. The best answer anyone has given me was “promptly”.",
+      "Nobody has seen a postman. Nobody has seen the boxes emptied. A goblin told me the service runs at a loss and then would not meet my eye, so somebody, somewhere, is being paid in a coin I have not thought of.",
+      ask = "What would you carry across a war for a stranger, and what would you want for it?" },
+
+    { id = "ogres", title = "Mounds",
+      "Ogres came through the Dark Portal with the old Horde, as its heavy hands, or so every old soldier tells it. When the Horde broke they stayed wherever they stood. Now there are mounds of them from the Alterac snow to the Dustwallow mud.",
+      "A mound is a cave, a fire and the biggest ogre, in that order. Some have two heads, and those are the ones to worry about, since between them they can count and sometimes cast. One guard's advice: run while the two heads are still arguing about you.",
+      ask = "If you had two heads, which one would get to decide where you slept?" },
+
+    { id = "hakkar", title = "The Blood God of the Gurubashi", at = 1434,
+      "Traders who work the Stranglethorn rivers pick the story up in pieces, between one fallen troll city and the next. The Gurubashi, they are told, once ruled an empire from those stones.",
+      "The pieces go like this. The empire was failing, and its priests called on a god who promised to save it. He did help. His price was blood, and it rose every season, until the trolls themselves rose and cast out the god and his priests together.",
+      "That should be the end. But boatmen lately talk of drums again from the old capital in the jungle, and of trolls of many tribes going in. They do not put in on that bank to ask why.",
+      ask = "What bargain would a failing people refuse, if it promised them one more season?" },
+
+    { id = "veterans", title = "Two Old Soldiers",
+      "This was told to me as true, in a goblin port, by the barkeep who served them. Two old soldiers, an orc and a human, sat down at the same table one night because it was the only table left.",
+      "They had no words in common beyond the names of places. So one would say a name, a hill or a river or a fort, and the other would nod, or hold up fingers for how long he had been there, or show a scar.",
+      "By closing time they had been through a whole war that way, place by place, each learning where the other had stood. The barkeep says there was one name at which both went quiet and neither showed anything.",
+      "They paid separately and left by different doors. He never saw either again. He left the table as it was until morning, he told me, and did not seem to know why himself.",
+      ask = "What can two people settle with nothing in common but the names of places?" },
+
+    { id = "dalaran", title = "The City under the Dome", at = 1416,
+      "Dalaran was the city of the mages, on a lake shore below the Alterac Mountains: violet towers, libraries, more wizards to the street than anywhere in the world. People who never saw it will describe it for you in detail.",
+      "In the Third War the Scourge came for a book that was kept there. Afterwards a lord of the demons came, and the towers came down. Those who saw it from the hills say the whole city was gone before the dust settled.",
+      "The mages who lived went back. What stands there now is a dome of violet light over the whole of the ruins, and nobody outside the order knows what is being done underneath. The guards at its edge do not chat.",
+      ask = "What would wizards want to rebuild where nobody could watch them do it?" },
+
+    { id = "raceway", title = "Salt and Rockets", at = 1441,
+      "At the bottom of the Thousand Needles, travellers report, the canyon opens onto a salt flat as white and bare as a tablecloth. Gnomes and goblins have laid out a racetrack on it, for wagons driven by rockets.",
+      "Each side is sure its own machine is the fastest thing on wheels, and each has a heap of wreckage to show how the proof is coming along. You can hear the practice runs from the canyon walls, I am told, and the arguments from further off.",
+      ask = "Which would you trust at speed: a machine built to be clever, or one built to be loud?" },
+
+    { id = "arena", title = "The Chest on the Sand", at = 1434,
+      "The trolls built an arena in Stranglethorn, a great stone ring open to the sky, and left it to the vines long ago. By the tale that sailors bring out of Booty Bay, it has found a new use.",
+      "Every so often a pirate walks out to the middle, sets down a locked chest, and leaves without looking back. Whoever is standing over it when the others have stopped moving keeps what is inside.",
+      "There are no sides down there and no bruisers. Friends have gone in together and come out not speaking. What the pirate gets from it nobody knows, beyond a seat high up and something to watch.",
+      ask = "What would have to be in the chest before you stepped onto that sand?" },
+
+    { id = "crater", title = "The Prospector's Tooth", at = 1449,
+      "In Gadgetzan they tell of a prospector who came in off the desert with a tooth as long as his forearm and tried to sell it. Nobody would buy, because nobody believed there was a mouth to fit it.",
+      "He said it came from a crater south and west of the dunes, a bowl so deep that it keeps its own weather: hot, wet and green, with tar pits steaming at the edges and plants taller than a house.",
+      "The lizards there, by his account, never stopped growing. He described one that walked on two legs and shook the ferns at every step. He also spoke of standing crystals, in colours, that hummed, and had no notion who had stood them up.",
+      "The town decided he had been too long in the sun. Then other travellers began coming back with the same story and teeth of their own. The first prospector, I am told, has raised his price.",
+      ask = "What would you need to bring back from a place like that before anyone believed you?" },
+})

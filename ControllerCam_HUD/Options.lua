@@ -89,6 +89,7 @@ Sell("deposit", "Deposit when the bank opens", "items marked for the bank, and w
 Native("tot", "Target of target", "the game's option; our small frame follows it")
 Native("cooldowns", "Cooldown Manager", "the game's Cooldown Manager")
 Native("resource", "Personal Resource Display", "your health and power under your character")
+Native("swingbars", "The game's swing timer bars", "the game's own swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer reads them, so it needs them on, and fades them out of sight while its own bars show")
 Native("reagents", "Bank takes reagents by itself", "the game's option for the bank")
 Native("auratooltip", "Tooltip when a buff starts", "the game's option: a buff's tooltip pops up for a moment when it is applied (Gamepad UI)")
 Native("chatclass", "Class colours for names in chat", "the game's chat setting for every kind of chat at once: a player's name in their class colour")
@@ -128,7 +129,7 @@ for _, label in ipairs({
     "Quest progress in chat", "Flights: time and countdown", "Flights: a game on the way", "Reminder to drink water", "Water reminder every (minutes)",
     "Show each chat ad only once", "Hide chat ads from the first time", "Short channel names in chat",
     "Keep what your quests need", "Quest compass", "Quest compass: place",
-    "Quest progress to your party",
+    "Quest progress to your party", "Show which quests your party shares",
     "Fades: gamepad bars", "Fades: minimap", "Fades: quest list", "Fades: damage meter", "Fades: experience bar",
     "Fades: buffs", "Fades: cooldown rows", "Aiming dot", "Narrative: characters in the windows",
     "Character commentary", "Reload button by the game menu", "How names show in chat", "Names of incoming healers",
@@ -142,13 +143,13 @@ ns.BASIC_OPTIONS = BASIC
 local LAYOUT = {
     { page = "General", groups = {
         { "enabled", "always", "hideBlizzard", "menuReload", "debug" },
-        { head = "Narrative", "narrative", "commentary" },
+        { head = "Narrative", "narrative", "commentary", "stories" },
         { head = "Water reminder", "hydrate", "hydrateEvery", "hydrateFlight" },
     } },
     { page = "Your frames", groups = {
         { head = "Your bars", "Player frame", "Vertical bars", "verticalIdle", "followZoom", "idle", "Pet bar", "petMood", "petAlert",
           "ammoAlert", "ammoLow",
-          "Personal Resource Display", "breathBar", "swingTimer", "sleepy" },
+          "Personal Resource Display", "breathBar", "swingTimer", "The game's swing timer bars", "sleepy" },
         { head = "In a fight", "combatAlpha", "alertHealth", "alertPower", "playerShake" },
         { head = "Health bars", "classColors", "combatColors", "shieldBars", "wards", "healColors", "healerNames",
           "hotVines" },
@@ -209,7 +210,7 @@ local LAYOUT = {
     } },
     { page = "Quests and map", groups = {
         { head = "Quest list", "questzone", "questSolo", "questNear", "questNearest", "questPlan", "questFocusNear",
-          "questShort" },
+          "questShort", "questShared" },
         { head = "Quest compass", "compass", "compassPlace" },
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
@@ -236,7 +237,7 @@ local LAYOUT = {
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame" },
-        { head = "Professions", "skillPlan", "skillBank", "fieldGuide" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },

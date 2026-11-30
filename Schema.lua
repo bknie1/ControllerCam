@@ -20,7 +20,6 @@ local ADDON, ns = ...
 local SETTINGS = {
     -- key, label (English text = localization key), kind, cvars, min, max, step, group
     { key = "zoom",            label = "Camera distance (yards)",          kind = "range", api = "zoom", min = 1, max = 39, step = 0.5, group = "Zoom" },
-    { key = "zoomMax",         label = "Maximum zoom-out factor",           kind = "range", cvars = { "cameraDistanceMaxZoomFactor" }, min = 1, max = 2.6, step = 0.1, group = "Zoom" },
     -- No field of view CVar is among the names confirmed in the client, so this one lists none: Core.lua asks the
     -- game for it at runtime (ns.FovCVar) and does nothing without an answer. Its values are shares of your own.
     { key = "fovCurve",        label = "Field of view by zoom",             kind = "curve", probe = "fov", min = 0.5, max = 1.5, zoomMax = 39, group = "Zoom" },
@@ -43,6 +42,8 @@ local SETTINGS = {
     { key = "shoulder",        label = "Over-the-shoulder offset",          kind = "range", cvars = { "test_cameraOverShoulder" }, min = -5, max = 5, step = 0.1, group = "Shoulder", actionCam = true },
     { key = "shoulderCurve",   label = "Over-the-shoulder offset by zoom",  kind = "curve", cvars = { "test_cameraOverShoulder" }, min = -5, max = 5, zoomMax = 39, group = "Shoulder", actionCam = true },
     { key = "dynamicPitch",    label = "Dynamic pitch (cinematic tilt)",    kind = "bool",  cvars = { "test_cameraDynamicPitch" }, group = "Shoulder", actionCam = true },
+    -- How far that tilt goes: the share of the screen the game keeps under your feet, so a LOWER value tilts more.
+    { key = "dynamicPitchPad", label = "Dynamic pitch: room below your character", kind = "range", cvars = { "test_cameraDynamicPitchBaseFovPad" }, min = 0.01, max = 1, step = 0.01, group = "Shoulder", keepUser = true },
 
     { key = "headStrength",    label = "Head tracking strength",            kind = "range", cvars = { "test_cameraHeadMovementStrength" },         min = 0, max = 1, step = 0.05, group = "Head tracking", actionCam = true },
     { key = "headStanding",    label = "Head tracking while standing",      kind = "range", cvars = { "test_cameraHeadMovementStandingStrength" }, min = 0, max = 2, step = 0.05, group = "Head tracking" },
@@ -68,7 +69,6 @@ local SETTINGS = {
 -- One plain line about each setting, shown under it in the editor (English text = localization key)
 local HELP = {
     zoom = { help = "How far away the camera sits when this profile takes over." },
-    zoomMax = { help = "How far out you can pull the camera. Higher is farther." },
     fovCurve = { help = "Exact points behind the table above, as distance:share. 1 is your own." },
     yawSpeed = { help = "How fast the right stick turns the camera." },
     pitchSpeed = { help = "How fast the right stick looks up and down." },
@@ -85,6 +85,7 @@ local HELP = {
     shoulder = { help = "One offset at every distance. 0 keeps your character in the middle." },
     shoulderCurve = { help = "Exact points behind the table above, as distance:offset." },
     dynamicPitch = { help = "Tilts the view as you zoom, for a lower, cinematic angle." },
+    dynamicPitchPad = { help = "Lower: the view tilts further and you sit lower on screen. Needs dynamic pitch." },
     headStrength = { help = "How much the camera moves with your character's head. 0 is off." },
     headStanding = { help = "How much of that movement while you stand still." },
     headMoving = { help = "How much of that movement while you run." },
@@ -102,7 +103,7 @@ local HELP = {
 
 -- The editor's areas, in the order of its menu: the group's id (its English name) and what it is for
 ns.GROUPS = {
-    { id = "Zoom",          help = "How far away the camera sits, and how far out you can pull it." },
+    { id = "Zoom",          help = "How far away the camera starts in a situation. From there, zoom in or out as you like." },
     { id = "Shoulder",      help = "How far to the side the camera sits, so your character is not in the middle of the screen." },
     { id = "Targets",       help = "How much the camera turns to look at your target, or at the person you talk to." },
     { id = "Head tracking", help = "How much the camera moves along with your character's head." },
@@ -119,6 +120,11 @@ for i, s in ipairs(SETTINGS) do
 end
 
 ns.SETTINGS = SETTINGS
+-- How far out you can zoom is never a profile's to limit: a profile's distance is only where the camera starts
+-- when its situation begins. The game's own maximum zoom-out is opened all the way (Core.lua), never lowered.
+ns.ZOOM_ROOM = { cvar = "cameraDistanceMaxZoomFactor", value = 2.6 }
+-- Settings profiles used to hold: dropped quietly from saved profiles and pasted strings
+ns.RETIRED = { zoomMax = true }
 ns.SETTING_BY_KEY = BY_KEY
 ns.MAX_CURVE_POINTS = 12      -- two for each zoom view
 ns.MAX_NAME_LENGTH = 32
@@ -279,12 +285,14 @@ function ns.ValidateProfile(p)
     if not name then return nil, "name" end
     local values, count = {}, 0
     for key, v in pairs(p.values) do
-        local s = BY_KEY[key]
-        if not s then return nil, "unknown", tostring(key) end
-        local clean, why = ns.ValidateValue(s, v)
-        if clean == nil then return nil, why or "type", key end
-        values[key] = clean
-        count = count + 1
+        if not ns.RETIRED[key] then
+            local s = BY_KEY[key]
+            if not s then return nil, "unknown", tostring(key) end
+            local clean, why = ns.ValidateValue(s, v)
+            if clean == nil then return nil, why or "type", key end
+            values[key] = clean
+            count = count + 1
+        end
     end
     return { name = name, values = values }
 end

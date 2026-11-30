@@ -489,6 +489,11 @@ class Scenarios(unittest.TestCase):
         near = self.results["first_person_party_game_frames"]["layout"]
         self.assertGreaterEqual(layout.gap(near.element("vertical").drawn, near.element("party4 (Group.lua:92)").drawn), 8)
         self.assertLess(near.element("vertical").drawn[0], 300)      # and they still came out towards the edge
+        # stopping just short still all but touched them: in first person there is clear room between, and the
+        # bars are in the same place whether you have a party or not
+        self.assertGreater(layout.gap(near.element("vertical").drawn, near.element("party4 (Group.lua:92)").drawn), 80)
+        solo = self.results["first_person_solo"]["layout"].element("vertical")
+        self.assertAlmostEqual(near.element("vertical").drawn[0], solo.drawn[0], delta=2)
 
     def test_none_of_ours_is_drawn_over_another_of_ours(self):
         for s in S.SCENARIOS:

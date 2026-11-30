@@ -1,0 +1,37 @@
+## Interface: 16001
+## Title: ControllerCam HUD: Stories
+## Notes: Stories: your character's wider voice, their thoughts on each place, and the tales they recall on a flight, by a fire, on a ride or at the water. Loaded only while it is switched on in the HUD's options.
+## Author: bknie1
+## Version: 1.6.8
+## X-License: MIT
+## IconTexture: Interface\AddOns\ControllerCam\Media\icon
+## Dependencies: ControllerCam_HUD, ControllerCam_HUD_Narrative
+## LoadOnDemand: 1
+## Group: ControllerCam
+
+Stories.lua
+Tales_World.lua
+Tales_Horde.lua
+Tales_Alliance.lua
+Tales_Kalimdor.lua
+Tales_Eastern.lua
+Voice_Scourge.lua
+Tales_Scourge.lua
+Voice_Troll.lua
+Tales_Troll.lua
+Voice_Tauren.lua
+Tales_Tauren.lua
+Voice_HighOrder.lua
+Tales_HighOrder.lua
+Voice_Windshaper.lua
+Tales_Windshaper.lua
+Voice_Orc.lua
+Tales_Orc.lua
+Voice_Human.lua
+Tales_Human.lua
+Voice_Dwarf.lua
+Tales_Dwarf.lua
+Voice_Gnome.lua
+Tales_Gnome.lua
+Voice_NightElf.lua
+Tales_NightElf.lua

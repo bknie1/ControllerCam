@@ -20,6 +20,9 @@ cameraDistanceMaxZoomFactor
 cameraSmoothStyle
 cameraTerrainTilt
 test_cameraDynamicPitch
+# Added 2026-11-30 and not yet searched for in the client's strings: another add-on sets it in this client. The
+# client check below will tell; if the game does not answer to it, ControllerCam leaves it alone.
+test_cameraDynamicPitchBaseFovPad
 test_cameraHeadMovementMovingStrength
 test_cameraHeadMovementRangeScale
 test_cameraHeadMovementStandingStrength

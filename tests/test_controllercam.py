@@ -591,7 +591,7 @@ class Applying(unittest.TestCase):
         self.assertEqual(cv("CameraFollowOnStick"), "1")                      # both twins
         self.assertEqual(cv("GamePadFaceMovementMaxAngle"), "0")
         self.assertEqual(cv("GamePadFaceMovementMaxAngleCombat"), "180")
-        self.assertEqual(cv("cameraDistanceMaxZoomFactor"), "2.2")
+        self.assertEqual(cv("cameraDistanceMaxZoomFactor"), "2.6")
         self.assertEqual(cv("test_cameraHeadMovementStrength"), "1")
         self.assertEqual(cv("test_cameraDynamicPitch"), "1")
         self.assertEqual(cv("test_cameraTargetFocusInteractEnable"), "1")
@@ -716,6 +716,8 @@ class Applying(unittest.TestCase):
         for name, default in list(env.mock.defaults.items()):
             if name in ("CameraKeepCharacterCentered", "CameraReduceUnexpectedMovement"):
                 continue
+            if name == "cameraDistanceMaxZoomFactor":                         # open in every profile (no limit)
+                continue
             self.assertEqual(env.cv(name), default, name)
         self.assertEqual(env.mock.state.zoom, 7)                              # classic leaves the camera distance alone
 
@@ -733,6 +735,20 @@ class Applying(unittest.TestCase):
         env.ns.SetValue("u_plain", "followTerrain", 1)
         self.assertEqual(env.cv("cameraTerrainTilt"), "1")
         self.assertEqual(env.ns.ProfileName("u_plain"), "Plain")
+
+    def test_dynamic_pitch_room_is_per_profile_and_otherwise_yours(self):
+        pad = "test_cameraDynamicPitchBaseFovPad"
+        env = Env(cvars={pad: "0.3"})
+        self.assertEqual(env.cv(pad), "0.3")                                  # no built-in profile touches it
+        self.assertNotIn(pad, env.setlog_names())
+        env.run("""NS.GetDB().profiles.u_low = { name = "Low", values = { dynamicPitch = 1 } }""")
+        env.ns.UseEverywhere("u_low")
+        self.assertTrue(env.ns.SetValue("u_low", "dynamicPitchPad", 0.15))
+        self.assertEqual(env.cv(pad), "0.15")
+        self.assertIn("dynamicPitchPad=0.15", env.ns.ExportById("u_low"))     # and it travels with the profile
+        env.ns.UseEverywhere("action")
+        self.assertEqual(env.cv(pad), "0.3")                                  # a profile without it gives yours back
+        self.assertFalse(env.ns.SetValue("u_low", "dynamicPitchPad", 0)[0])   # outside the range
 
     def test_a_user_who_already_has_it_off_is_left_alone(self):
         env = Env(cvars={"cameraTerrainTilt": "0"})
@@ -777,11 +793,41 @@ class Applying(unittest.TestCase):
             self.assertLessEqual(env.mock.state.zoom, 39)
             self.assertGreaterEqual(env.mock.state.zoom, 1)
 
-    def test_zoom_never_goes_past_the_allowed_maximum(self):
+    def test_no_profile_limits_how_far_you_zoom(self):
+        env = Env()                                              # the game's own maximum here: 1.9
+        for profile in ("action", "shooter", "tactical", "cruise", "skies", "classic"):
+            env.ns.UseEverywhere(profile)
+            self.assertEqual(env.cv("cameraDistanceMaxZoomFactor"), "2.6", profile)
+        env.cmd("off")
+        self.assertEqual(env.cv("cameraDistanceMaxZoomFactor"), "1.9")        # yours again
+
+    def test_a_larger_maximum_of_your_own_is_not_lowered(self):
+        env = Env(cvars={"cameraDistanceMaxZoomFactor": "4"})
+        env.ns.UseEverywhere("cruise")
+        self.assertEqual(env.cv("cameraDistanceMaxZoomFactor"), "4")
+
+    def test_riding_starts_at_its_distance_and_then_zooms_freely(self):
         env = Env()
-        env.run("""NS.GetDB().profiles.u_far = { name = "Far", values = { zoom = 39, zoomMax = 1 } }""")
-        env.ns.UseEverywhere("u_far")
-        self.assertEqual(env.mock.state.zoom, 15)
+        env.state(mounted=True)
+        env.tick()
+        self.assertEqual(env.mock.state.zoom, 16)
+        env.mock.state.zoom = 39                                 # you zoom out
+        env.tick(5)
+        env.ns.Evaluate(True)
+        self.assertEqual(env.mock.state.zoom, 39)
+
+    def test_the_old_maximum_zoom_setting_is_passed_over(self):
+        env = Env(db="""{ v = 3, profiles = { u_far = { name = "Far", values = { zoom = 20, zoomMax = 1 } } },
+                          overrides = { shooter = { zoom = 5, zoomMax = 1.6 } }, assign = { default = "u_far" } }""")
+        d = env.ns.GetDB()
+        self.assertEqual(d.profiles.u_far["values"].zoom, 20)
+        self.assertIsNone(d.profiles.u_far["values"].zoomMax)
+        self.assertEqual(d.overrides.shooter.zoom, 5)
+        self.assertIsNone(d.overrides.shooter.zoomMax)
+        body = "n=Old;zoom=7;zoomMax=2.2"
+        parsed = env.ns.ParseProfile("CC1:%s:%s" % (env.ns.ShareChecksum(body), body))
+        self.assertEqual(parsed["values"].zoom, 7)
+        self.assertIsNone(parsed["values"].zoomMax)
 
 
 class Situations(unittest.TestCase):
@@ -1340,7 +1386,7 @@ class ZoomViews(unittest.TestCase):
             yaw, pitch = self.focus()
             self.assertAlmostEqual(yaw, share, places=3, msg=zoom)
             self.assertAlmostEqual(pitch, 0.75 * share, places=3, msg=zoom)
-        self.assertEqual(self.env.cv("cameraDistanceMaxZoomFactor"), "2.2")     # as far out as before
+        self.assertEqual(self.env.cv("cameraDistanceMaxZoomFactor"), "2.6")     # as far out as the game goes
 
     def test_nothing_snaps_between_the_views(self):
         last = None

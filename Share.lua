@@ -105,7 +105,7 @@ function ns.ParseProfile(str)
         if key == "n" then
             name = ns.CleanName(unescape(raw))
             if not name then return nil, L["The profile has no valid name."] end
-        else
+        elseif not ns.RETIRED[key] then          -- (an older string's retired setting: passed over)
             local s = ns.SETTING_BY_KEY[key]
             if not s then return nil, (L["Cannot import: %s (%s)."]):format(REASONS.unknown, key) end
             local decoded = decodeValue(s, raw)

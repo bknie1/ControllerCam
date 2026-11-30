@@ -48,11 +48,13 @@ con una caña en las manos: tu botón de interactuar para lanzar el sedal siempr
 Diario de pesca
 cada captura se anota en tu diario de pesca: cuántas de cada tipo, dónde la sacaste por primera vez, y un peso inventado por diversión con tu mejor marca de cada una (/cchud journal lo abre)
 Guía de campo
-un libro con cada pez, hierba, mena y piel: dónde se encuentra (según se dice, y según lo que recoges tú, contado lugar a lugar), la habilidad que exige y lo que se paga por él. Su página Dinero elige lo que merece tu tiempo: qué vender de lo que tienes, qué recolectar con tus habilidades y qué fabricar con tus recetas, cada cosa con sus razones (/cchud guide la abre)
+un libro de todo lo que encuentras: cada pez, hierba, mineral, piel y tela, y cualquier otro objeto que saquees o lleves, con dónde lo conseguiste, para qué sirve, quién lo vende y cuánto da. Su página de dinero elige lo que merece tu tiempo: qué vender de lo que tienes, qué recolectar con tus habilidades y qué fabricar con tus recetas, cada cosa con sus razones (/cchud guide la abre)
 Interfaz de pesca
 con una caña de pescar en las manos: los peces del agua en la que estás (los que aún no has sacado aquí permanecen ocultos), tu habilidad de pesca y lo que añade tu cebo, cuántos has capturado y cuántos se escaparon, cuánto dura tu cebo, y tus últimas capturas
 Narrativa: personajes en las ventanas
 cada ventana que mejora el HUD tiene a alguien que te ayuda, con su retrato y una frase corta sobre lo que tienes delante y por qué: tú con tus bolsas y junto al agua, el vendedor, el banquero, el jefe de correos, el maestro de vuelo, el Corredor en la casa de subastas y el Mentor en tu profesión; desactivado: las ventanas quedan sencillas y en silencio
+Historias que recuerda tu personaje
+tu personaje es un aventurero corriente de su pueblo y ha oído cosas: en un vuelo, junto a una hoguera, en una cabalgada larga o mientras el sedal está echado, le vuelve una historia que le contaron, cruza la pantalla y deja una pregunta. También tiene mucho más que decir en voz alta, y pensamientos sobre cada lugar tal como lo vería alguien de su pueblo. Nada se repite hasta que se ha contado lo demás. Un combate aparta la historia y después sigue; /cchud story la pausa o cuenta una ahora, /cchud storylater aplaza las historias media hora. Por ahora solo están escritas en inglés. Necesita la narración activada
 Escena de la hoguera
 quédate quieto unos segundos en un campamento y la pantalla se vuelve película durante un minuto: la cámara gira a tu alrededor, se cuentan tus grandes momentos desde el último campamento (jefes, niveles, profesiones, monturas nuevas) y cierran los beneficios del campamento, por clase. Cualquier movimiento o botón la termina
 Vuelos: tiempo y cuenta atrás
@@ -586,6 +588,10 @@ cada paso de tus misiones va al chat de grupo (Collares de hueso sangriento: 4/2
 Conservar lo que necesitan tus misiones
 un objeto que una misión de tu registro aún pide, o uno que inicia una misión que todavía puedes hacer, se marca como Misión: nunca se vende ni se subasta por ti
 decir un orden recomendado para tus misiones: entrega lo que está listo, luego lo más cercano que puedes hacer solo, luego el resto
+Miembro del grupo
+Todo el grupo
+Mostrar qué misiones comparte tu grupo
+en grupo, se marca una misión que otra persona también tiene: sus nombres junto a ella en la lista de misiones, en colores de clase, y un cuadrado del color de cada uno delante de su nombre en el registro de misiones
 No estás en combate.
 Este cliente no tiene barras de mando.
 Este cliente no permite que los addons lo cambien; usa el Modo de edición.
@@ -858,6 +864,8 @@ Gestor de reutilización
 el Gestor de reutilización del juego
 Visualización de recursos personales
 tu salud y recurso bajo tu personaje
+Barras de golpes del juego
+las barras de golpes propias del juego para la mano principal, la mano secundaria y el arma a distancia (opción del juego). El temporizador de golpes del HUD las lee, así que las necesita activadas, y las oculta mientras se muestran sus propias barras
 El banco toma componentes automáticamente
 la opción del juego para el banco
 Descripción emergente al empezar un beneficio
@@ -1343,11 +1351,18 @@ ninguno entre tus %d aquí
 según se dice
 requiere %s %d
 algunos se escapan por debajo de %d
+Lugares que conoces en este mapa: %d. El más cercano está a %d metros.
+Lugares que conoces: %d, la mayoría en %s.
+Según se dice, de humanoides de nivel %d a %d aproximadamente.
+Aún no hay lugar anotado. Saquea uno y la guía recordará dónde.
 Hay bestias en todas partes: ningún lugar es el mejor.
 Nadie le ha dicho a la guía dónde. Recoge uno y recordará el lugar.
 %d en el banco
 %d en tus otros personajes
 Tienes %d
+Obtenido de: %s
+Sirve para: %s
+Lo vende: %s
 %s: no aprendida en este personaje
 Requiere %s %d (la tuya: %d)
 normalmente %s
@@ -1367,16 +1382,45 @@ Dinero
 Hierbas
 Mena
 Pieles
+Tela
+Objetos
+todo
+al alcance de tu habilidad
+recogido por ti
 Según se dice: lo que cuentan los recolectores del viejo mundo. Lo que recoges tú lo corrige.
+Lo que has encontrado: %d
+Mostrando: %s
 Dónde
+Aún no hay nada que mostrar aquí.
 Página
 Más allá
 Letra
 Por nombre
 Por precio
+Mostrar: %s
 Activa primero la lista de farmeo en las opciones del HUD.
 La guía de campo no tiene nada con ese nombre.
+La Guía de campo está bajo el menú del juego: peces, hierbas, minerales y pieles, dónde se encuentra cada uno y qué da dinero. O dale un botón propio en las asignaciones de teclas del juego.
+La guía de campo ocupa la pantalla
+la guía de campo se abre a pantalla completa y se dibuja más grande; desactivado, es una ventana que ocupa unos dos tercios de la pantalla
+Texto de la guía de campo a pantalla completa
+cuánto más grandes se dibujan el texto, las filas y los iconos de la guía de campo cuando ocupa la pantalla, en porcentaje de su tamaño como ventana
+Aspecto de la guía de campo
+la página oscura del HUD, o pergamino con tinta oscura, como los libros y las páginas de misión del juego
+Tamaño de la guía de campo
+el tamaño con que se dibuja la guía de campo, en porcentaje de la escala de interfaz del juego (100 es el tamaño de las ventanas del juego)
 abre o cierra la guía de campo: peces, hierbas, mena y pieles, dónde se encuentra cada uno y lo que se paga por él, y lo que merece tu tiempo; con parte de un nombre, se abre en ese objeto
+No queda hueco libre en tus barras del mando. La macro de la Guía de campo está en tus macros: ponla donde quieras.
+Este juego no tiene barras de mando donde poner la Guía de campo. La abren su macro o su asignación de tecla.
+No cabe otra macro, así que la Guía de campo aún no tiene botón.
+Tus barras no se pueden cambiar en combate. Prueba después.
+Suelta primero lo que tienes en la mano.
+El juego no quiso poner la Guía de campo en tu barra.
+La Guía de campo está en tu barra, página %d: %s.
+La Guía de campo ya está en tu barra, página %d: %s.
+Botón de la guía de campo en tu barra
+una vez en cada personaje, una macro de la guía de campo va al primer hueco libre de tus barras del mando; no se mueve ni se sobrescribe nada, y si la quitas se queda quitada (/cchud guidebar la vuelve a poner)
+pone el botón de la Guía de campo en el primer hueco libre de tus barras del mando (no se mueve ni se sobrescribe nada)
 %d%% de venderse
 Se va seguro (%d%%)
 Eso se vende solo (%d%%)
@@ -1740,6 +1784,7 @@ Especies pescadas: %d. Cada agua esconde algunas más: el panel de pesca muestra
 Especies pescadas: %d. Cada agua tiene sus propios peces.
 Descansado junto al fuego: los próximos %d de experiencia por muertes valen el doble.
 Sin descanso acumulado. Una noche en una posada o en una ciudad, y las muertes dan el doble de experiencia un rato.
+«%s»
 Vaya, vaya, ¿qué tenemos aquí?
 ¡Por la Luz, uno nuevo!
 Och, ¿y tú qué eres?
@@ -1956,7 +2001,6 @@ Ahí termina su historia. ¿Cómo empezaría?
 «%s» ya está. ¿Habrá merecido lo que ha costado?
 «%s», terminado. Alguien tiene hoy un día mejor.
 «%s», hecho. ¿Qué será de esa gente ahora?
-«%s»
 Con este van %d como él en mi diario.
 El primero así de mi diario salió de: %s.
 El más pesado así que tengo sigue siendo de %s, pescado en: %s.
@@ -1984,6 +2028,15 @@ Sentencia
 Grandes momentos: dónde
 un bloque justo encima de los avisos de reutilización a la derecha de tu personaje, el más reciente junto a ellos y los anteriores subiendo por encima mientras se desvanecen, o uno a la vez en el centro
 muestra cómo se ve y se siente un gran momento
+Por ahora las historias solo están escritas en inglés.
+Las historias están desactivadas: /cchud stories on (también necesitan la narración activada).
+Las historias esperan a que salgas de combate.
+Ahora mismo no le viene ninguna historia a la cabeza.
+Las historias quedan aplazadas media hora. /cchud story cuenta una antes.
+Historia: pausar, seguir o contar una ahora
+Historia: ahora no
+pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora
+detiene la historia que se está contando y aplaza las historias media hora
 conseguida
 conseguida con otro objeto
 aún no conseguida

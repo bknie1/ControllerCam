@@ -328,7 +328,7 @@ end
 -- Saved settings
 ---------------------------------------------------------------------------
 -- Saved values no version reads any more (they are not kept for a module that may come back)
-local DROPPED = { barsFade = true, barsIdle = true, nativeScale = true }
+local DROPPED = { barsFade = true, barsIdle = true, nativeScale = true, guideFull = true, guideWheel = true, guideRadial = true }
 
 local function InitDB()
     local had = type(ControllerCamHUDDB) == "table"

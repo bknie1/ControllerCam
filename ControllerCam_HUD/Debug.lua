@@ -465,6 +465,7 @@ D.SECTIONS = {
     { "reticle", function() return ns.Reticle and ns.Reticle.Describe() or {} end },
     { "professions", function() return ns.Professions and ns.Professions.Describe() or {} end },
     { "field guide", function() return ns.Guide and { ns.Guide.Describe() } or {} end },
+    { "menu wheel", function() return D.radial or { "not opened since the last reload" } end },
     { "specs", function() return ns.Vendor and ns.Vendor.DescribeSpecs and ns.Vendor.DescribeSpecs() or {} end },
     { "damage meter", function() return ns.Skin and ns.Skin.MeterDescribe and ns.Skin.MeterDescribe() or {} end },
     { "aura rows", function() return ns.AuraWidgets and ns.AuraWidgets.Describe and { ns.AuraWidgets.Describe() } or {} end },
@@ -485,6 +486,7 @@ D.SECTIONS = {
         return out
     end },
     { "quests", function() return ns.Quests and ns.Quests.Describe and { ns.Quests.Describe() } or {} end },
+    { "shared quests", function() return ns.QuestShared and { ns.QuestShared.Describe() } or {} end },
     { "travel", function()
         local out = {}
         for _, part in ipairs({ ns.Flights, ns.FlightGame, ns.Ride, ns.Hydrate }) do
@@ -562,7 +564,66 @@ local function WheelNames()
     return names
 end
 
+-- The game's menu wheel (the controller's Menu button), as it is made: what it keeps of its pages and segments,
+-- read once as it first opens (only looked at, nothing written). For knowing whether its empty segments can
+-- hold anything of an addon's.
+D.RADIAL_LINES = 420
+local function Brief(v)
+    if ns.IsSecret(v) then return "(secret)" end
+    local t = type(v)
+    if t == "string" then return ("%q"):format(#v > 60 and v:sub(1, 60) .. "..." or v) end
+    if t == "number" or t == "boolean" or t == "nil" then return tostring(v) end
+    if t == "table" then
+        if type(rawget(v, 0)) == "userdata" then
+            local ok, name = pcall(function() return v.GetName and v:GetName() end)
+            local okT, kind = pcall(function() return v.GetObjectType and v:GetObjectType() end)
+            return ("<%s %s>"):format(okT and tostring(kind) or "frame", ok and tostring(name) or "?")
+        end
+        return "table"
+    end
+    return t
+end
+local function Walk(out, t, path, depth, seen)
+    if seen[t] or #out >= D.RADIAL_LINES then return end
+    seen[t] = true
+    local keys = {}
+    for k in pairs(t) do
+        if not ns.IsSecret(k) and (type(k) == "string" or type(k) == "number") and k ~= 0 then keys[#keys + 1] = k end
+    end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    for _, k in ipairs(keys) do
+        if #out >= D.RADIAL_LINES then return end
+        local v = rawget(t, k)
+        local brief = Brief(v)
+        if type(v) ~= "function" or depth > 0 then                 -- (its own methods are known: its entries' are not)
+            out[#out + 1] = ("%s%s = %s"):format(path, tostring(k), brief)
+        end
+        if brief == "table" and depth < 4 and k ~= "inputBindings" then
+            Walk(out, v, path .. tostring(k) .. ".", depth + 1, seen)
+        end
+    end
+end
+function D.ReadRadial(f)
+    local out = {}
+    local ok, err = pcall(Walk, out, f, "", 0, {})
+    if not ok then out[#out + 1] = "stopped: " .. tostring(err) end
+    for i = 1, 8 do                                                -- each segment as it shows now
+        local seg = rawget(f, "Segment" .. i)
+        if type(seg) == "table" and #out < D.RADIAL_LINES + 40 then
+            local okS = pcall(Walk, out, seg, "Segment" .. i .. ".", 1, {})
+            if not okS then out[#out + 1] = "Segment" .. i .. ": not read" end
+        end
+    end
+    for _, name in ipairs({ "GamepadRadialMixin", "GamepadRadialData", "GAMEPAD_RADIAL_DATA", "GamepadRadialUtil",
+                            "C_GamepadRadial" }) do
+        out[#out + 1] = ("global %s: %s"):format(name, type(rawget(_G, name)))
+    end
+    D.radial = out
+end
+
 local function Wheels()
+    local radial = rawget(_G, "GamepadRadial")
+    if not D.radial and type(radial) == "table" and ns.ShownPlain(radial) then D.ReadRadial(radial) end
     for _, name in ipairs(WheelNames()) do
         local f = _G[name]
         -- (frames only: a wheel's flashing art has "Flyout" in its name too, and its blinking filled the notes)

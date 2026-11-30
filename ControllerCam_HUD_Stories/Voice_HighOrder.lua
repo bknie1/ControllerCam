@@ -1,0 +1,478 @@
+-- Voice_HighOrder.lua
+-- The Skyborne of the High Order: what an ordinary one of them says, thinks and notices on the road.
+-- (docs/narrative/WRITING.md is the guide; python docs/narrative/check_voice.py checks this file.)
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.Wants("HighOrder") then return end
+
+S.Voice("HighOrder", {
+    newcomer = true,    -- (quiet until the character has first stood in the old world)
+    said = {        -- OUT LOUD: precise, cool, a little superior; dry rather than cruel
+        arrive = {
+            "A new region. I shall reserve judgement for at least an hour.",
+            "Let us see what the locals have built without us.",
+            "Noted: the map flatters this place.",
+            "Entry begins. Do try to be interesting.",
+            "Primitive roads. Promising views.",
+            "Here at last. The directions were a work of fiction.",
+            "An open mind and a clean page. Impress me.",
+            "The wind here has no opinions. How restful.",
+            "Someone settled here on purpose. I should like to know why.",
+            "Observe first. Conclude later. Disapprove as needed.",
+        },
+        new = {
+            "And what do you call yourself? No matter. I shall decide.",
+            "A species I cannot name. I dislike that, though not for long.",
+            "Hold still. You are being catalogued.",
+            "New to me. The locals have doubtless eaten thousands.",
+            "Fascinating. Ugly, but fascinating.",
+            "This water kept a secret. It now keeps one fewer.",
+            "I had a hypothesis about this water. It did not include you.",
+            "Curious markings. Somebody ought to have written this down.",
+            "A first. I do enjoy those.",
+            "Nothing like it at home. A point to Azeroth.",
+        },
+        record = {
+            "Larger than the last by a clear margin. Yes, I keep count.",
+            "Measure it twice. Nobody will believe it once.",
+            "The previous record stands corrected.",
+            "A superior example. I approve of ambition in a fish.",
+            "No luck in it. Method, and a very good knot.",
+            "It did not grow so large by being caught. Until today.",
+            "Unusual growth. One wonders what it has been eating.",
+            "This one needs a longer line in the ledger.",
+            "It exceeds my expectations, which were not modest.",
+            "The largest so far. So far is the important part.",
+        },
+        boss = {
+            "Thoroughly dead. I checked. One should always check.",
+            "It was stronger. We were better prepared. Note which mattered.",
+            "A formidable creature. Past tense.",
+            "So much power, so little thought. A common failing.",
+            "It relied on being feared. An unreliable method.",
+            "Finished. My hands may stop shaking whenever they like.",
+            "It mistook size for an argument. Many do.",
+            "Let the record show that it fell. And how.",
+            "The great fall to the prepared. I find that encouraging.",
+            "I had predicted worse. How pleasant to be wrong, for once.",
+        },
+        treasure = {
+            "Unattended valuables. Azeroth is careless with its past.",
+            "Locked, hidden, forgotten. In that order, I suspect.",
+            "Now, what did somebody think was worth a lock?",
+            "A find. I shall call it research material.",
+            "Somebody's hoard becomes somebody's evidence.",
+            "Dust is only history being modest. Open it.",
+            "Better kept than most of the local records.",
+            "One does not travel for coin. One does not refuse it either.",
+            "A promising weight. Why guess, when one can look?",
+            "Whoever hid this understood value, if not hiding places.",
+        },
+        quest = {
+            "Done, and done properly. The payment is almost beside the point.",
+            "A simple errand, competently run. They seemed surprised.",
+            "My opinion of the locals improves. Slightly. Do not tell them.",
+            "They needed help and had the sense to ask. That is something.",
+            "Another matter closed. I shall file it under favours.",
+            "Fair coin for fair work. The arithmetic holds, even here.",
+            "That was beneath me. I did it rather well, regardless.",
+            "Complete. Do tell me when you have a difficult one.",
+            "The work is finished. The gratitude was optional, but noted.",
+            "Paid in full. A civilised custom, wherever one finds it.",
+        },
+        level = {
+            "Measurable improvement. I suspected as much.",
+            "Yesterday that would have been difficult. Interesting.",
+            "So practice does work. The dull explanations are often correct.",
+            "I am better at this than I was. I shall try to be gracious.",
+            "Progress. Slower than I would like, faster than I feared.",
+            "Something has sharpened. I should write down what I did.",
+            "The road teaches. I had assumed only books did.",
+            "Nobody granted me that. I rather like the feeling.",
+            "A small ascent. They do add up.",
+            "I begin to see why people practise things.",
+        },
+        rest = {
+            "A fire, a flat stone, my notes. Civilisation enough.",
+            "Sit. Even the best mind is carried about on feet.",
+            "Fire: the oldest art, and still the most useful.",
+            "Let the day's findings settle. The boots also.",
+            "Smoke follows me round the fire. I decline to take it personally.",
+            "I shall write this up by firelight. Illegibly, I expect.",
+            "Warmth, at last. One forgives a great deal for warmth.",
+            "No lectures tonight. Only supper.",
+            "A modest fire, and nobody to thank for it but the kindling.",
+            "Hard ground and a fire for company. It will do.",
+        },
+        ride = {
+            "Onward. The road will not survey itself.",
+            "A sound animal. It asks for oats, not offerings.",
+            "I think better at a trot. The animal may disagree.",
+            "Steady, please. I am trying to take notes up here.",
+            "The locals call this a road. Generous of them.",
+            "A little faster. There is a great deal of world left.",
+            "One sees more from this height, and is splashed less.",
+            "Good. Now we cover ground properly.",
+            "Every road is somebody's argument for going somewhere.",
+            "Mind the ruts. The road-menders clearly did not.",
+        },
+        flight = {
+            "Up. Finally, a sensible way to travel.",
+            "Ah. Wind. I had almost missed it.",
+            "From above, every kingdom looks like a rough draft.",
+            "Keep it steady. I intend to sketch the view.",
+            "The air, at least, I understand.",
+            "A fare paid, a beast hired. Flight with no debts attached.",
+            "Higher, if you please. Perspective is everything.",
+            "The maps are wrong about half of this. Someone should be told.",
+            "Hold on, look down, learn something.",
+            "Up here it nearly sounds like home.",
+        },
+    },
+
+    thought = {     -- THOUGHTS: plain words
+        level = {
+            "Easier than a week ago, and I kept no record of the change. At what point did it happen?",
+            "I did that over and over until it stayed. Is that all skill is?",
+            "My hands had finished before my head had set the method down. Which of them is doing the learning?",
+            "At home they would call this promising. Out here nobody is marking the work.",
+            "I used to count the steps in my head. Now I only notice when one goes wrong.",
+            "If I can learn this much from a road, what have the people who live beside it learned?",
+            "A little surer today. How would I even measure it?",
+            "Practice is a kind of knowledge no book holds. An awkward thing to learn, for a people of books.",
+            "Better than last month. Good enough for what comes next? There is no way to know yet.",
+            "The mistakes I make now are new ones. I suppose that counts as progress.",
+        },
+        rest = {
+            "The stones here are black: somebody had a fire on this spot before me. Did they sit wondering the same things?",
+            "Today was a long list of small things. Which of them will I still remember in a year?",
+            "I am used to air that moves at night. Here it goes silent, and I can hear my own breathing.",
+            "My feet hurt in two new places. I should work out which boot is to blame.",
+            "Everyone I met today assumed I knew where I was. How long before that is true?",
+            "Smoke, damp wool, something frying two fires over. None of this is in any account I ever read.",
+            "What do the people here think about when they sit like this? The same small things?",
+            "I meant to write the day down. I have been watching the embers instead.",
+            "A day's walk from here in any direction and I would know nothing at all. Does that bother me, or please me?",
+            "A fire draws strangers together without anyone deciding it. Who first noticed that?",
+        },
+        ride = {
+            "Roads are a record of where people wanted to go. Who wanted to go here, and what for?",
+            "The milestones are worn smooth. How many hands have touched them in passing?",
+            "The animal knows the way better than I do. It has no map and no doubts.",
+            "Hours of the same hedge. Is the land dull, or am I not looking properly?",
+            "This bridge is older than the nearest village, by the look of the stone. It still holds. Did anyone record how?",
+            "I keep composing a report in my head. Who would I even send it to?",
+            "Dust on everything I own. At least it proves the distance.",
+            "The farms here stand a long way apart. Do the people in them get lonely, or is this how they like it?",
+            "On a long road a thought has room to finish. Not all of mine end where I expected.",
+            "The hills ahead look close. They have looked close since morning.",
+        },
+        flight = {
+            "From up here the borders do not show. Who decided where one land stops and the next begins?",
+            "The beast flies on its own wings for a rider's coin, and nothing else is owed. Is it really that simple?",
+            "Rivers make more sense from above. So do roads. Do people?",
+            "This wind is only wind. Nobody is in it. I keep listening anyway.",
+            "The handler never looked up from his ledger. To him this is as ordinary as a cart.",
+            "Smoke from a dozen chimneys down there. Every one of them is somebody's supper.",
+            "I can see three days of walking at once. It looked much larger from the ground.",
+            "How does the beast know where to land? Habit, training, or something I have not thought of?",
+            "Cold up here, and loud. I had forgotten how much I like both.",
+            "A whole forest, and from here it is one colour. What else does a map leave out?",
+        },
+        water = {
+            "The float sits still. So do I. Which of us is the more patient?",
+            "Fishing is an experiment with one result at a time, and I never know what question I asked.",
+            "No book I know explains when to strike. People here just seem to know. How?",
+            "Still water shows the sky back. Is that why people stare at it for so long?",
+            "The locals read this water the way I read a page. What am I missing?",
+            "A line, a hook, patience. Nothing in it that anyone could call magic. Is that why it is restful?",
+            "Something is nibbling and not committing. I know scholars like that.",
+            "How deep is it here? I could measure it. I would rather wonder.",
+            "The ripples go out and come back from the far bank. Does the fish feel them too?",
+            "If I catch nothing, was the hour wasted? It does not feel wasted.",
+        },
+    },
+
+    places = {
+        -----------------------------------------------------------------------
+        -- Home: Zephras Isle
+        -----------------------------------------------------------------------
+        ["Thendal Grove"] = {
+            "Thendal Grove. We all started out under these trees, quite sure we already knew everything.",
+            "I caught myself looking for flutterflies before I had looked at anything else. Home is mostly habits.",
+            "The young here still argue as we did: loudly, before breakfast, about what the wind spirits are owed.",
+            "It seemed a whole world once. Was the Grove always this small, or have I changed what I measure with?",
+            "Even here, where the young start out, voices drop when the Al'Aketh are mentioned.",
+            "Leaf-smell and moving air. Azeroth has forests ten times the size, and not one of them smells like this.",
+        },
+        ["Shen'dar Highlands"] = {
+            "The Highlands. The wind comes over the ridge with nothing in its way, and my ears know it before I do.",
+            "Shen'dar Village below: roofs, smoke, washing fighting the wind. I have seen grander towns since. I did not miss them like this.",
+            "Up here a Windshaper will say the wind is speaking. I hear weather. We have never settled which of us is deaf.",
+            "I used to think every country had wind hollows. It took Azeroth to teach me how much of what I know is only local.",
+            "Somebody asked me about the Al'Aketh within a minute of my arriving. The cult has become like the weather: everyone checks it.",
+            "The wind spirits built all this, and built it well. Does admiring the work mean living on the builder's terms for ever?",
+        },
+        ["Gustberry Lowlands"] = {
+            "The Lowland fields in their rows. I walked them looking up for cirrusflies, out of habit. Azeroth never cured me of it.",
+            "The field work goes on whatever the two orders are arguing about this season. Crops do not take sides.",
+            "Somewhere the stormapples are ripening at Windfield Orchard. My nose insists it can tell from here.",
+            "A Windshaper would thank the wind for this harvest. I would thank the people bent over in the rows. Why does neither answer satisfy the other?",
+            "Soft ground and the smell of turned earth. After Azeroth's roads my feet know the difference at once.",
+            "They say the Al'Aketh have been seen near the fields. The farmers repeat it without looking up from the work.",
+        },
+        ["Shadowgale Forest"] = {
+            "Shadowgale. The wind goes through these trees with a sound I have never once managed to write down.",
+            "Darker than I remembered, or I am more careful than I was. Was that a shriekling, or only the wind? They were well named, at least.",
+            "If a prideclaw is watching me, I will not be the first of us to know it. Some things about home do not change.",
+            "Rumours about the Al'Aketh gather thickest here. A forest is a convenient place to keep whatever a people is afraid of.",
+            "Nobody has to be told to keep to the path in Shadowgale. The forest makes the case itself.",
+            "Azeroth has a wood called Duskwood that frightens the people who live in it. Back here, I understand them better than I did.",
+        },
+        ["Valanaar"] = {
+            "Valanaar. After Stormwind and Ironforge I expected it to look smaller. It does not.",
+            "The city sounds as it always did: wind round the corners, and under it people disagreeing politely.",
+            "In Valanaar the argument with the Windshapers is carried on in full sentences. I had missed that more than the food.",
+            "I have walked the cities of humans, dwarves and night elves now. What would any of them make of this one?",
+            "People here ask what I found out there. I have a great many notes and no short answer.",
+            "Even in Valanaar the Al'Aketh come up before the second cup. Both orders stood against them: on that, at least, nobody argues.",
+        },
+
+        -----------------------------------------------------------------------
+        -- Known: first impressions, and the places a student of magic asks about
+        -----------------------------------------------------------------------
+        [1453] = {  -- Stormwind City
+            "White stone, blue banners, and a boy on the throne with a regent to do the ruling. The humans seem untroubled. Should they be?",
+            "They rebuilt this whole city after the orcs burned it, I am told. Humans do not live long, so they build fast.",
+            "A cathedral for the Light, a quarter for mages, another for dwarves. Nothing here is of one mind, and the place still works.",
+            "The canals smell of fish and wet stone, and nobody apologises for it. A capital that does not pretend to be finer than it is.",
+        },
+        [1429] = {  -- Elwynn Forest
+            "Farms, orchards, a wood nobody fears. Humans made this with ploughs and fences and no help that I can identify.",
+            "The inn at Goldshire is loud, warm and badly lit. I suspect more news passes through it than through the palace.",
+            "The brothers at the abbey tend vines and teach recruits the Light. They lean on it as we lean on the wind, and nobody here calls it a debt.",
+            "The guards complain of bandits on the road and kobolds in the mines. Do they know how fortunate a land is, to have troubles that size?",
+        },
+        [1455] = {  -- Ironforge
+            "A city cut into a mountain, with molten metal running at its heart. Nobody gave the dwarves this. They dug it.",
+            "The explorers keep a hall of bones and stone tablets, and a library for arguing over them. Dwarves dig for their past as we read for ours.",
+            "The forge heat reaches every street. The dwarves do not notice it. I have stopped pretending not to.",
+            "Gnomes without a city have a corner here, all noise and sparks. The dwarves made room and nobody keeps a tally. Is that friendship, or habit?",
+        },
+        [1457] = {  -- Darnassus
+            "A city in the boughs of a tree larger than some mountains. The night elves grew it, and seem to consider that modest.",
+            "Their temple is full of moonlight and still water. They lean on their goddess entirely and wear it as pride. I had thought those were opposites.",
+            "They are older than anyone I have met and happy to mention it. I recognise the manner. It is less charming from outside.",
+            "No arcane study here: they gave it up long ago, I am told, on purpose. A whole people deciding that some knowledge costs too much.",
+        },
+        [1416] = {  -- Alterac Mountains (Dalaran, by repute)
+            "Somewhere below these slopes is Dalaran, the city of mages, shut inside a dome of its own making. I would give a great deal for an hour inside.",
+            "The dome lets nobody through, they say, while the mages rebuild what was destroyed. Ruin answered by a closed door and work. I understand that.",
+            "There was a human kingdom in these mountains once. It bargained with the enemy in a great war, I was told, and now ogres sit in its ruins.",
+            "Snow, broken walls, and men in orange masks watching the road. Not one of the things I came this far to see.",
+        },
+        [1424] = {  -- Hillsbrad Foothills
+            "Green hills, tidy farms, a fishing town on the coast. Then a traveller mentions that the dead hold a village up the road, and everyone nods.",
+            "From the western hills you can make out a glow where Dalaran sits under its dome, or so a farmer swore. I looked for a long while.",
+            "I asked in the town what the mages of Dalaran were to them. A neighbour, they said, like any other. A city of wizards, and they shrug.",
+            "People here farm within sight of a war and call it ordinary life. Is that courage, or having nowhere else to put the fields?",
+        },
+        [1430] = {  -- Deadwind Pass (Karazhan, by repute)
+            "They named this pass for a dead wind, and named it well. The air only hangs here. I had not known how much I lean on hearing it move.",
+            "The tower of Karazhan stands at the end of this road. The greatest mage the humans had lived there, they say, and it went badly wrong with him.",
+            "Grey rock, dead trees, birds waiting. Whatever happened at that tower, the land has not got over it. Can magic do this, or only people?",
+            "Everything I was told about Karazhan was told in a low voice. Standing here, I notice I have lowered mine.",
+        },
+        [1444] = {  -- Feralas
+            "Forest so thick the light comes down green. Somewhere in it are elven ruins, and in the ruins a great library, if the stories are true.",
+            "A library that outlasted the city around it, they say. Who has been reading in it all this time, and would they let a visitor in?",
+            "Ogres camp in the old halls now, by all accounts. Books on one side of a wall and ogres on the other. I find that hard to sleep on.",
+            "I asked a sentinel from the island stronghold about the ruins inland. I got a long look instead of an answer.",
+        },
+        [1447] = {  -- Azshara
+            "Red and gold leaves all the way down to the sea, and pale ruins standing in the surf. The loveliest place I have seen here, and nobody lives in it.",
+            "It carries a queen's name, a night elf told me, and would say no more. They speak of her as one speaks of a fire that got out of hand.",
+            "Broken elven towers at the water's edge, and serpent folk moving among them. Who do the ruins belong to now?",
+            "Whoever built here built for beauty and for magic both, and the sea has most of it. How much did they understand, the day it went under?",
+        },
+        [1452] = {  -- Winterspring
+            "Snow to the knee and air that hurts to breathe. The goblins have built a town in it anyway, and charge accordingly.",
+            "Blue dragons keep caves somewhere in these hills, I was told, and blue dragons are said to be the keepers of magic. I walk more carefully for knowing it.",
+            "Owl-faced creatures in the woods, part bird and part bear, that the night elves hold sacred, I gather. I have no category for them yet.",
+            "Elven ruins beside a frozen lake, and pale figures still walking among them. Who were they, and what keeps them here?",
+        },
+        [1450] = {  -- Moonglade
+            "The druids keep this valley, and keep it quiet. Night elf and tauren share a fire here as if no war had ever been mentioned.",
+            "They put their trust in the wild itself: sleep, seasons, growing things. It has made them calm. Would it make us calm, or only quiet?",
+            "A lake so still it holds the whole moon. I see why they chose it. I do not see how anyone studies in a place this peaceful.",
+            "The way in runs through a tunnel the furbolgs hold, and they let you pass or they do not. Even a sanctuary has a doorkeeper it does not command.",
+        },
+
+        -----------------------------------------------------------------------
+        -- Foreign: an outsider's eye
+        -----------------------------------------------------------------------
+        [1411] = {  -- Durotar
+            "Red rock and hard sun. The orcs chose this land, or accepted it. A people who settle where nothing is easy must want something other than comfort.",
+            "Their shamans speak to the elements and call it honour, not debt. From across a border, that looks very like the quarrel I left at home.",
+        },
+        [1412] = {  -- Mulgore
+            "Wide green plains with a steady wind over them. The tauren thank an Earth Mother for all of it. They seem content. Is content the same as free?",
+            "The great beasts graze and the hunters take only some of them. I would call that husbandry. I am told they call it a blessing.",
+        },
+        [1413] = {  -- The Barrens
+            "Dry grass to every horizon, then an oasis so green it looks painted on. What feeds it, in a land like this?",
+            "Orc, tauren and troll share one crossroads town and one long road. From outside, this Horde looks less like a horde than a set of neighbours.",
+        },
+        [1417] = {  -- Arathi Highlands
+            "A ruined fortress city on the hill. The humans say their first kingdom began here. A young people, and they already have ruins.",
+            "Rings of standing stones among the hills, older than the farms. A shepherd told me elementals are bound in them. I did not go and check.",
+        },
+        [1418] = {  -- Badlands
+            "Cracked earth, no shade, and dwarves digging in the middle of it with great cheer. They think their makers left something under here.",
+            "Nothing grows, so nothing hides the rock. To anyone who reads stone this must be an open book. I can only make out the pictures.",
+        },
+        [1419] = {  -- Blasted Lands
+            "Red dust and a sky the wrong colour. The Dark Portal stands out there: one doorway, and a whole land has not recovered from its opening.",
+            "The humans keep a fortress here whose only work is to watch a gate. Mages on the wall, day and night. What does it cost to stare at one thing for so long?",
+        },
+        [1420] = {  -- Tirisfal Glades
+            "Grey light, bare trees, and the dead keeping house in the villages. I am a long way past any border I was advised to cross.",
+            "Tirisfal: the same name the rumours give to an old council of mages. Did they meet under these trees? Nobody here is likely to tell me.",
+        },
+        [1421] = {  -- Silverpine Forest
+            "Tall pines, a cold lake, a keep on a crag. A mage of Dalaran shut himself up in it, they say, and nobody who said so would walk the road below.",
+            "Fog in the trees all day. The Forsaken hold the road and the living have mostly gone. What does a land become when the dead are the ones who stay?",
+        },
+        [1422] = {  -- Western Plaguelands
+            "This was farmland that fed a kingdom, I was told. Now the fields are grey and the barns lean. The plague went in through the grain itself.",
+            "A paladin's tomb stands a little way off the road, and soldiers still turn aside to visit it. What do they ask of him now?",
+        },
+        [1423] = {  -- Eastern Plaguelands
+            "A brown haze for a sky, and fungus taller than a house where I am told a forest stood. At the far eastern edge a small chapel keeps its lamps lit.",
+            "Men and women of many peoples stand guard at that chapel side by side. They trust the Light and each other. Out here it seems to be enough.",
+        },
+        [1425] = {  -- The Hinterlands
+            "Dwarves who ride gryphons and live in the open air. After Ironforge I thought I had dwarves catalogued. The entry needs amending.",
+            "Pine, cliff and waterfall, and troll ruins climbing a hillside in terraces. Two old peoples share this forest, and neither trusts the other.",
+        },
+        [1426] = {  -- Dun Morogh
+            "Snow, pine and the smell of a brewery. The dwarves are cheerful in weather I would not send a letter out in.",
+            "The gnomes' lost city is somewhere under these hills, sealed and poisoned. They talk of taking it back as one talks of mending a clock.",
+        },
+        [1427] = {  -- Searing Gorge
+            "Ash, slag and rivers of fire. The dwarves who mine here serve a lord of flame their own forebears called up, or so the story goes.",
+            "A few of those dwarves have set up on their own at the gorge's edge and trade with anyone. Leaving a master made of fire cannot have been simple.",
+        },
+        [1428] = {  -- Burning Steppes
+            "The ground smokes. Orcs who do not answer to Orgrimmar hold one end, I am told, and black dragons the rest, with a mountain of fire over all of it.",
+            "They say this was living country before the mountain rose. One summoning, and a land burns for good. How do the dwarves live beside that memory?",
+        },
+        [1431] = {  -- Duskwood
+            "No full daylight under these trees, even at noon. The townsfolk keep a night watch of their own, because the kingdom sent nobody.",
+            "Wolves, spiders, graves that will not stay shut. People still live here. I asked one why. She said it was home, and that was the whole answer.",
+        },
+        [1432] = {  -- Loch Modan
+            "A lake held back by a dam the dwarves built, carved with their own faces and taller than any tower. Nobody helped. One can tell they enjoy that.",
+            "Quiet water, pine hills, a lodge full of hunters. The diggers here speak of the titans as other people speak of grandparents.",
+        },
+        [1433] = {  -- Redridge Mountains
+            "A lake town with orcs in the hills above it. The townsfolk sent to their king for soldiers, I heard, and are still waiting.",
+            "Red rock, blue water, a bridge half mended. These humans get on with the mending while they wait for help. Which will arrive first?",
+        },
+        [1434] = {  -- Stranglethorn Vale
+            "Heat, rain, green upon green. Troll ruins under every vine: a great people built here long before anyone I have met was counting.",
+            "The goblins keep a port at the southern tip where every flag is welcome and nothing is free. Their faith is in coin. It appears to bear the weight.",
+        },
+        [1435] = {  -- Swamp of Sorrows
+            "Warm black water and biting flies. A temple lies drowned in the lake at the middle, and I was advised, firmly, not to ask about it.",
+            "They say this marsh and the red waste to the south were one land before the Portal opened. It is hard to picture, standing in the mud.",
+        },
+        [1436] = {  -- Westfall
+            "Yellow fields, broken fences, scarecrows that walk. The farmers were left to it by their kingdom, and some of them have stayed anyway.",
+            "A handful of volunteers in a tower call themselves a militia and hold the road. No king sent them. Is this what standing alone looks like, close up?",
+        },
+        [1437] = {  -- Wetlands
+            "Rain, reeds, crocodiles, and a walled harbour at the end of the road. Much of what reaches the dwarves from the sea comes in through here.",
+            "The harbour still carries the name of Lordaeron's kings, though that kingdom is gone. Nobody has thought to rename it. Is that loyalty, or thrift?",
+        },
+        [1438] = {  -- Teldrassil
+            "A forest growing on the crown of a single tree. I keep looking for the edge, and then wishing I had not found it.",
+            "The night elves raised this tree themselves, and not long ago. The oldest people I have met, living in the newest thing they own.",
+        },
+        [1439] = {  -- Darkshore
+            "Grey beach, grey sea, a mist that never quite lifts. The night elves' harbour town stands in it as though weather were beneath notice.",
+            "Old ruins lie half in the surf along this coast, and dwarves dig at some of them. Do the night elves mind strangers reading their past?",
+        },
+        [1440] = {  -- Ashenvale
+            "Trees older than any record I could cite, and sentinels who seem to know each one. Orcs cut timber at the eastern edge. Both sides call it survival.",
+            "The light comes down violet through the leaves. The night elves see a holy place. I see only a forest, and it is still a great deal.",
+        },
+        [1441] = {  -- Thousand Needles
+            "Stone pillars standing out of a dry canyon, and tauren living on top of them with rope bridges between. It is a long way down to fetch water.",
+            "Beyond the last pillar lies a plain of white salt where gnomes and goblins race machines. I asked what it proves. Nobody slowed down to say.",
+        },
+        [1442] = {  -- Stonetalon Mountains
+            "A whole valley here has gone under goblin saws. Is this what leaning on machines comes to, or only what leaning on profit does?",
+            "High peaks and a hard wind. For a moment it sounded almost like home. Then the smell of burnt timber came up the slope.",
+        },
+        [1443] = {  -- Desolace
+            "Grey earth, grey sky, and bones the size of houses. The centaur clans here fight one another over it. What is there to win?",
+            "Not a tree for shelter, and the wind carries nothing but dust. I did not know I could feel sorry for a wind.",
+        },
+        [1445] = {  -- Dustwallow Marsh
+            "A human city on a rock in a swamp, founded by people who crossed the sea behind a sorceress. It all rests on her, plainly. Does she ever get to put it down?",
+            "Black water, old wrecks, and dragons in the south, if my guide was honest. Everything here sinks slowly. Even the roads.",
+        },
+        [1446] = {  -- Tanaris
+            "Sand, glare and a goblin town with a wall round it. Water costs more than wine. The goblins consider that a sound arrangement.",
+            "Troll ruins lie half buried in the dunes. The desert files everything away in the end, and keeps no index.",
+        },
+        [1448] = {  -- Felwood
+            "The trees weep something green and the animals have gone wrong. Demons did this, they say, and it has outlasted them.",
+            "A few druids work here with seeds and salves, one sick tree at a time. I would have written the forest off. Which of us is the realist?",
+        },
+        [1449] = {  -- Un'Goro Crater
+            "A jungle in a bowl of rock, hot as breath, with lizards the size of barns. Nothing here has heard that the rest of the world moved on.",
+            "Coloured crystals stand about in the undergrowth, and nobody could tell me who set them there. The dwarves suspect the titans. They usually do.",
+        },
+        [1451] = {  -- Silithus
+            "Sand, wind, and hives the size of hills. The druids keep a fort here and watch the insects. Nobody would say what they are waiting for.",
+            "A great wall seals the south, with a gong standing before it. Somebody once decided a thing was better shut in than understood. Were they right?",
+        },
+        [1454] = {  -- Orgrimmar
+            "Red stone, iron spikes, drums. A city made to say one thing: we are staying. I had not expected to find that persuasive.",
+            "The orcs raised this quickly, I was told, out of a canyon and their own stubbornness. Young, by any measure. So is everything that lasts, at first.",
+        },
+        [1456] = {  -- Thunder Bluff
+            "A city on top of the mesas, all lifts, bridges and totems. The tauren have set the wind to turning mills, and thank the earth for it.",
+            "The tauren wandered until they came here, as I heard it. A people who chose where to stop. How did they know this was the place?",
+        },
+        [1458] = {  -- Undercity
+            "A city in the crypts and sewers under a dead kingdom's palace. The Forsaken broke from the thing that raised them, the story goes. Whatever else, they did that.",
+            "Green canals, and apothecaries at work on things I was not shown. Knowledge with nobody to answer to. I notice it does not reassure me.",
+        },
+    },
+
+    abroad = {      -- they must fit anywhere
+        "I have a name for this place and almost nothing else. How many of my certainties started out as only a name?",
+        "Every place has its own names for the winds, I expect. I should ask before I leave.",
+        "What does this place lean on to stay standing? Everyone leans on something. Few like to say what.",
+        "I write down what I see, and then what I am told. They rarely match. Which column is the record?",
+        "Every people I meet is sure its own way is the natural one. So are we. Somebody must be wrong, or everybody.",
+        "A first hour in any place is all mistakes. I would like to know which of mine are being discussed.",
+        "The ground, the light, the smell of the air. How much of what I think I know about a place is only what I assumed on the way in?",
+        "What does this place make for itself, and what must it send away for? That tells me more than any banner.",
+        "What would a Windshaper notice here that I am walking straight past?",
+        "Old walls, or old trees, or old paths. Somebody was here first. Somebody always was.",
+        "Is this place poor, or do they simply want different things from the ones I was taught to want?",
+        "I keep sorting what I see into primitive and promising. The two piles keep swapping contents.",
+        "In an archive this would be one line: a name and a direction. Standing in it takes rather more room.",
+        "The wind comes from wherever it likes. Does it mean anything by it? I was taught to note the direction and leave the question.",
+        "They stare at the newcomer, and I stare at their boots. Curiosity seems to be the one custom every people shares.",
+        "How long would I need to live here before it stopped being a subject and became a place?",
+        "People mend what they depend on. I have started looking at what each people keeps mended.",
+        "No account of a place ever mentions the smell. It is the first thing I notice and the last thing anyone writes down.",
+        "I ask the way and get a story instead. Slower than a map. I am no longer sure it is worse.",
+        "To whoever was born here, all of this is simply how things are. How much of what I call obvious is only where I started?",
+    },
+})

@@ -1,0 +1,516 @@
+-- ControllerCam HUD: stories, and a wider voice for your character.
+-- Your character is an everyday adventurer of their people, and has heard things: at home, in taverns, from
+-- whoever shared a fire. This module holds what they have to say about it (docs/narrative/WRITING.md):
+--   * a voice for each people (Voice_*.lua): many more lines out loud for the moments the commentary already
+--     marks, thoughts for a ride, a flight, a camp and a line in the water, and thoughts about each place, as
+--     someone of that people would see it. They know their own lands well and the rest only by what they see;
+--   * tales (Tales_*.lua): things they were told, recalled across the screen (Stage.lua) on a flight, by a camp
+--     fire, on a long ride or while the line is out, each leaving a question. The tales stand on shelves: one
+--     for your people, one for your side, one for the whole world. A shelf is chosen, then a tale from it that
+--     has not been told; a tale about the place you are in comes sooner. Two more shelves hold the tales of each
+--     zone (Tales_Kalimdor.lua, Tales_Eastern.lua), what a traveller is told there: those are told only in or
+--     over the zone they are about.
+-- Nothing is said twice until everything like it has been said: what was told is remembered for each character.
+-- Only the shelves and the voice that are yours are kept in memory: the other files stop at their first line.
+-- A fight puts a tale away and it picks up after; one key or /cchud story pauses it, /cchud storylater puts
+-- stories off for half an hour. On screen only. A people new to the old world (the Skyborne) are quiet until
+-- the character has first stood in it: their lines are a traveller's. Written in English only, for now: in another language of the
+-- game this module stays quiet, and the commentary keeps to its translated lines.
+
+local ADDON = ...
+local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
+local L = ns.L
+
+local N = ns.Narrative
+local S = { voices = {}, shelves = {} }
+ns.Stories = S
+
+S.WAIT = { flight = 20, camp = 4, ride = 90, water = 150 }   -- into a moment this long before a tale may begin
+S.OPENING = 6                -- into a flight this long, a word about taking off (S.OPEN: how often)
+S.OPEN = 0.5
+S.TALE_EVERY = 600           -- tales this far apart on the road and at the water,
+S.FLIGHT_EVERY = 150         -- and this far apart on flights and by the fire
+S.THOUGHT_EVERY = { ride = 240, water = 300 }               -- thoughts of the road, of the water: this far apart
+S.SETTLE = 45                -- in the saddle this long before a thought of the road
+S.PLACE = 0.6                -- how often a thought of the road is about the place you ride through
+S.ALOUD = 0.3                -- how often a thought comes with a word out loud
+S.CAMP_TALE = 0.5            -- by the fire: a tale this often, else a word on the day
+S.SHORT = 3                  -- a tale for the road or the water has at most this many passages
+S.FLIGHT_MOST = 80           -- a flight of unknown length: a tale no longer than this (seconds)
+S.LANDING = 8                -- a tale is over this long before a flight lands
+S.SNOOZE = 1800              -- /cchud storylater: this long
+S.AGAIN = 30 * 86400         -- a place's thoughts, all had, rest this long before they come round again
+S.HERE = 0.7                 -- how often a tale about the place you are in goes first
+S.WEIGHT = { race = 3, side = 2, world = 2 }                -- which shelf: your people's, your side's, the world's
+
+local Num, Try = N.Num, N.Try
+local function Str(v) v = ns.Plain(v); return (type(v) == "string" and v ~= "") and v or nil end
+local function Roll() return (S.random or math.random)() end
+local function Fighting()
+    return ns.Yes(Try(InCombatLockdown)) or ns.Yes(Try(UnitAffectingCombat, "player"))
+end
+
+-- The tales and voices are written in English
+function S.English()
+    local locale = Str(Try(GetLocale))
+    return locale ~= nil and locale:sub(1, 2) == "en"
+end
+
+function S.On()
+    return S.running == true and N.On() and ns.db.stories ~= false and S.Arrived()
+end
+
+---------------------------------------------------------------------------
+-- Whose shelves: your people, your side, the world
+---------------------------------------------------------------------------
+-- { [tag] = "race" | "side" | "world" | "place" }
+function S.Tags()
+    if S.tags then return S.tags end
+    local tags = { World = "world", Kalimdor = "place", Eastern = "place" }
+    local race = N.Race()
+    if race then tags[race] = "race" end
+    local side = Str(Try(UnitFactionGroup, "player"))
+    if side == "Horde" or side == "Alliance" then tags[side] = "side" end
+    if race then S.tags = tags end                      -- (not kept until the game says who you are)
+    return tags
+end
+
+-- A file of lines asks whether it is wanted before it builds anything: only yours stay in memory
+function S.Wants(tag)
+    return S.English() and S.Tags()[tag] ~= nil
+end
+
+-- A people's voice: { said = { occasion = { lines } }, thought = { occasion = { lines } },
+-- places = { [map number or place name] = { lines } }, abroad = { lines } }
+function S.Voice(race, data)
+    if type(race) == "string" and type(data) == "table" then S.voices[race] = data end
+end
+
+-- A shelf of tales: { { id, title, at = map number or place name, "passage", ..., ask = "question" }, ... }
+function S.Shelf(tag, tales)
+    if not (type(tag) == "string" and type(tales) == "table") then return end
+    for _, t in ipairs(tales) do
+        t.tag, t.key = tag, tag .. ":" .. tostring(t.id)
+    end
+    S.shelves[tag] = tales
+end
+
+-- Your people's voice, or nil
+function S.Own() return S.voices[N.Race() or ""] end
+
+-- A people new to the old world (their voice says newcomer = true) speak as travellers who have seen it: their
+-- lines and tales wait until the character has stood in it once (any of the old world's maps), and are quiet
+-- at home before that. Everyone else has always been here.
+S.OLD_WORLD = { 1411, 1458 }
+function S.Arrived()
+    local v = S.Own()
+    if not (v and v.newcomer) then return true end
+    local mine = S.Mine()
+    if mine.arrived then return true end
+    local map = Num(Try(C_Map and C_Map.GetBestMapForUnit, "player"))
+    if map and map >= S.OLD_WORLD[1] and map <= S.OLD_WORLD[2] then
+        mine.arrived = true
+        return true
+    end
+    return false
+end
+
+---------------------------------------------------------------------------
+-- What has been told, for each character
+---------------------------------------------------------------------------
+local function Clean(old)
+    old = type(old) == "table" and old or {}
+    local out = { chars = {} }
+    for who, c in pairs(type(old.chars) == "table" and old.chars or {}) do
+        if type(who) == "string" and type(c) == "table" then
+            local mine = { told = {}, seen = {}, done = {}, heard = tonumber(c.heard) or 0,
+                           arrived = c.arrived and true or nil }
+            for k, v in pairs(type(c.told) == "table" and c.told or {}) do
+                if type(k) == "string" and v then mine.told[k] = true end
+            end
+            for k, set in pairs(type(c.seen) == "table" and c.seen or {}) do
+                if type(k) == "string" and type(set) == "table" then
+                    mine.seen[k] = {}
+                    for i, v in pairs(set) do
+                        if type(i) == "number" and v then mine.seen[k][i] = true end
+                    end
+                end
+            end
+            for k, v in pairs(type(c.done) == "table" and c.done or {}) do
+                if type(k) == "string" and tonumber(v) then mine.done[k] = tonumber(v) end
+            end
+            out.chars[who] = mine
+        end
+    end
+    return out
+end
+ns.RegisterSaved("storyMemory", Clean)
+
+function S.Mine()
+    if type(ns.db.storyMemory) ~= "table" then ns.db.storyMemory = Clean(nil) end
+    local name = Str(Try(UnitName, "player")) or "?"
+    local realm = Str(Try(GetNormalizedRealmName)) or Str(Try(GetRealmName)) or ""
+    local chars = ns.db.storyMemory.chars
+    local key = name .. "-" .. realm
+    if not chars[key] then chars[key] = { told = {}, seen = {}, done = {}, heard = 0 } end
+    return chars[key]
+end
+
+---------------------------------------------------------------------------
+-- Lines: out loud, thoughts, and thoughts about a place
+---------------------------------------------------------------------------
+-- Your people's lines for an occasion, or nil: part = "said" or "thought"
+function S.Pool(part, occasion)
+    local v = S.On() and S.Own() or nil
+    local pool = v and type(v[part]) == "table" and v[part][occasion]
+    return (type(pool) == "table" and #pool > 0) and pool or nil
+end
+function S.Said(occasion) return S.Pool("said", occasion) end
+
+-- One of them: none again until the others have had their turn (the commentary's own way of choosing)
+function S.Line(part, occasion)
+    local pool = S.Pool(part, occasion)
+    local C = ns.Commentary
+    if not (pool and C) then return nil end
+    return C.Pick("stories:" .. part .. ":" .. occasion, pool)
+end
+
+-- Where you are: the map's number, the zone's name and the smaller place's
+function S.Where()
+    local map = Num(Try(C_Map and C_Map.GetBestMapForUnit, "player"))
+    return map, Str(Try(GetRealZoneText)) or Str(Try(GetZoneText)), Str(Try(GetSubZoneText))
+end
+
+-- One of a set of lines that this character has not had: the line and its number, or nil when all are had.
+-- A set all had rests (S.AGAIN), then comes round again.
+local function Unseen(key, pool)
+    local mine = S.Mine()
+    local seen = mine.seen[key]
+    if not seen then seen = {}; mine.seen[key] = seen end
+    local left = {}
+    for i = 1, #pool do if not seen[i] then left[#left + 1] = i end end
+    if #left == 0 then
+        local now = time and time() or 0
+        mine.done[key] = mine.done[key] or now
+        if now - mine.done[key] < S.AGAIN then return nil end
+        mine.seen[key], mine.done[key] = {}, nil
+        for i = 1, #pool do left[i] = i end
+    end
+    local i = left[math.min(#left, math.floor(Roll() * #left) + 1)]
+    return pool[i], i
+end
+
+-- A thought about the place you are in, as one of your people would have it: the line, and what to call once it
+-- has been shown (it is remembered then, not before). A place with lines of its own first; when they are all
+-- had, or it has none, a thought that fits anywhere.
+function S.PlaceLine()
+    local v = S.On() and S.Own() or nil
+    if not (v and type(v.places) == "table") then return nil end
+    local map, zone, sub = S.Where()
+    local tried = {}
+    for _, key in ipairs({ map or false, sub or false, zone or false }) do
+        local pool = key and v.places[key]
+        if type(pool) == "table" then tried[#tried + 1] = { tostring(key), pool } end
+    end
+    if type(v.abroad) == "table" then tried[#tried + 1] = { "abroad", v.abroad } end
+    for _, set in ipairs(tried) do
+        local line, i = Unseen(set[1], set[2])
+        if line then
+            return line, function() S.Mine().seen[set[1]][i] = true end, set[1]
+        end
+    end
+    return nil
+end
+
+---------------------------------------------------------------------------
+-- Tales
+---------------------------------------------------------------------------
+-- A tale as the stage tells it: its passages, then the question it leaves
+function S.Script(t)
+    local lines = {}
+    for i = 1, #t do lines[i] = { kind = "tale", text = t[i], title = i == 1 and t.title or nil } end
+    if t.ask then lines[#lines + 1] = { kind = "thought", text = t.ask } end
+    return { lines = lines }
+end
+
+-- How long a tale takes to tell (seconds)
+function S.Length(t)
+    if not t.secs then t.secs = ns.Stage.Duration(S.Script(t)) end
+    return t.secs
+end
+
+-- How many tales are yours to hear, and how many you have
+function S.Count()
+    local told, all, heard = S.Mine().told, 0, 0
+    for tag in pairs(S.Tags()) do
+        for _, t in ipairs(S.shelves[tag] or {}) do
+            all = all + 1
+            if told[t.key] then heard = heard + 1 end
+        end
+    end
+    return heard, all
+end
+
+-- A tale not told yet. most: it takes no longer than this (seconds); passages: it has no more than these;
+-- long: the longer ones first (a flight has the time). With nothing of yours left untold, all start over.
+-- A tale of a zone's own shelf is chosen only in or over that zone.
+function S.PickTale(most, passages, long)
+    local told = S.Mine().told
+    local map, zone, sub = S.Where()
+    local shelves, here, total = {}, {}, 0
+    local untold = 0
+    for tag, kind in pairs(S.Tags()) do                          -- (a zone's tales wait for you to be there: not counted)
+        if kind ~= "place" then
+            for _, t in ipairs(S.shelves[tag] or {}) do if not told[t.key] then untold = untold + 1 end end
+        end
+    end
+    if untold == 0 then                                          -- every one of yours heard: they come round again
+        for tag in pairs(S.Tags()) do
+            for _, t in ipairs(S.shelves[tag] or {}) do told[t.key] = nil end
+        end
+    end
+    for tag, kind in pairs(S.Tags()) do
+        local tales = S.shelves[tag]
+        if tales and #tales > 0 then
+            local fit = {}
+            for _, t in ipairs(tales) do
+                if not told[t.key] and (not most or S.Length(t) <= most) and (not passages or #t <= passages) then
+                    fit[#fit + 1] = t
+                    if t.at and (t.at == map or t.at == zone or t.at == sub) then here[#here + 1] = t end
+                end
+            end
+            if long then                                         -- the longest that fit, where there are any
+                local longer = {}
+                for _, t in ipairs(fit) do if #t > S.SHORT then longer[#longer + 1] = t end end
+                if #longer > 0 then fit = longer end
+            end
+            if #fit > 0 and kind ~= "place" then                 -- (a zone's tales are told only there: `here`)
+                local weight = S.WEIGHT[kind] or 1
+                shelves[#shelves + 1] = { fit = fit, upTo = total + weight }
+                total = total + weight
+            end
+        end
+    end
+    if #here > 0 and Roll() < S.HERE then
+        return here[math.min(#here, math.floor(Roll() * #here) + 1)]
+    end
+    if #shelves == 0 then return nil end
+    local at = Roll() * total
+    local shelf = shelves[#shelves]
+    for _, s in ipairs(shelves) do
+        if at < s.upTo then shelf = s; break end
+    end
+    return shelf.fit[math.min(#shelf.fit, math.floor(Roll() * #shelf.fit) + 1)]
+end
+
+-- Tell it on the stage. alive: a function that says the moment it is told in still lasts. A tale counts as
+-- told once every passage has come up; cut short before that, it will be told again another time.
+function S.Tell(t, why, alive)
+    local G = ns.Stage
+    if not (G and t) then return false end
+    local script = S.Script(t)
+    script.alive = alive
+    script.onDone = function(_, reached)
+        S.telling = nil
+        S.lastTale = GetTime()
+        if reached >= #t then
+            local mine = S.Mine()
+            if not mine.told[t.key] then mine.heard = (mine.heard or 0) + 1 end
+            mine.told[t.key] = true
+        end
+    end
+    if not G.Play(script) then return false end
+    S.telling = { tale = t, why = why }
+    ns.Note("stories: telling %s (%s), %d passages, %.0f s", t.key, tostring(why), #t, S.Length(t))
+    return true
+end
+
+-- A word and a thought, as a dialogue across the stage (in a scene that fades the screen away, where the
+-- commentary's card cannot be seen)
+function S.Exchange(occasion, alive)
+    local G = ns.Stage
+    local said, thought = S.Line("said", occasion), S.Line("thought", occasion)
+    local lines = {}
+    if said then lines[#lines + 1] = { kind = "said", text = said } end
+    if thought then lines[#lines + 1] = { kind = "thought", text = thought } end
+    if #lines == 0 or not G then return false end
+    return G.Play({ lines = lines, alive = alive })
+end
+
+-- A passing thought on the commentary's card: of the place you ride through, or of the moment
+function S.Think(occasion)
+    local C = ns.Commentary
+    if not (C and C.On()) then return false end
+    local thought, heard
+    if occasion == "ride" and Roll() < S.PLACE then thought, heard = S.PlaceLine() end
+    thought = thought or S.Line("thought", occasion)
+    if not thought then return false end
+    local said = Roll() < S.ALOUD and S.Line("said", occasion) or nil
+    if not C.Say({ said = said, thought = thought, rank = C.RANK.LESSER }) then return false end
+    if heard and not Fighting() then heard() end
+    C.roadAt = GetTime()                                 -- (the commentary's own thoughts of the road wait their turn)
+    return true
+end
+
+---------------------------------------------------------------------------
+-- When
+---------------------------------------------------------------------------
+local function OnTaxi() return ns.Yes(Try(UnitOnTaxi, "player")) end
+local function Mounted() return ns.Yes(Try(IsMounted)) end
+local function AtWater()
+    local f = rawget(_G, "ControllerCamHUD_FishPanel")
+    return f ~= nil and ns.ShownPlain(f)
+end
+local function ByTheFire()
+    local CF = ns.Campfire
+    return CF ~= nil and CF.scene ~= nil
+end
+local function Moving()
+    local v = Num(Try(GetUnitSpeed, "player"))
+    return v ~= nil and v > 0
+end
+local function InInstance()
+    if not IsInInstance then return false end
+    local ok, inside, kind = pcall(IsInInstance)
+    return ok and ns.Yes(inside) and kind ~= "none" and kind ~= "neighborhood"
+end
+
+-- The moment you are in: "flight", "camp", "water", "ride", or nil
+function S.Moment()
+    if OnTaxi() then return "flight" end
+    if ByTheFire() then return "camp" end
+    if AtWater() then return "water" end
+    if Mounted() then return "ride" end
+    return nil
+end
+
+-- How long the flight still takes, where the flight bar knows (seconds), or nil
+function S.FlightLeft()
+    local F = ns.Flights
+    local fl = F and F.flight
+    if fl and tonumber(fl.eta) and tonumber(fl.at) then return fl.eta - (GetTime() - fl.at) end
+    return nil
+end
+
+local function Since(at) return at and (GetTime() - at) or math.huge end
+
+function S.Step()
+    if not S.On() then return end
+    local now = GetTime()
+    local moment = S.Moment()
+    if moment ~= S.moment then S.moment, S.since, S.did = moment, now, {} end
+    if not moment then return end
+    if S.quietUntil and now < S.quietUntil then return end
+    local G, C = ns.Stage, ns.Commentary
+    if not G or G.Playing() or (C and C.Current()) then return end
+    if Fighting() or InInstance() or ns.Yes(Try(UnitIsDeadOrGhost, "player")) then return end
+    local t, did = now - S.since, S.did
+    if moment == "flight" then
+        local game = ns.FlightGame
+        if game and game.started then return end                   -- (the flight game has your eyes)
+        if not did.opening and t >= S.OPENING then
+            did.opening = true
+            if Roll() < S.OPEN and S.Exchange("flight", OnTaxi) then return end
+        end
+        if not did.tale and t >= S.WAIT.flight and Since(S.lastTale) >= S.FLIGHT_EVERY then
+            did.tale = true
+            local left = S.FlightLeft()
+            local tale = S.PickTale(left and (left - S.LANDING) or S.FLIGHT_MOST, nil, true)
+            if tale then S.Tell(tale, "flight", OnTaxi) end
+        end
+    elseif moment == "camp" then
+        local CF = ns.Campfire
+        local scene = CF.scene
+        local into = now - (tonumber(scene.at) or now)
+        if not did.camp and into >= S.WAIT.camp then
+            did.camp = true
+            local room = (tonumber(CF.BUFFS_AT) or 48) - 2 - into    -- (done before the camp's gifts come up)
+            local tale = Roll() < S.CAMP_TALE and Since(S.lastTale) >= S.FLIGHT_EVERY and S.PickTale(room) or nil
+            if not (tale and S.Tell(tale, "camp", ByTheFire)) then S.Exchange("rest", ByTheFire) end
+        end
+    elseif moment == "water" or moment == "ride" then
+        local alive = moment == "water" and AtWater or Mounted
+        if moment == "ride" and not Moving() then return end
+        if t >= S.WAIT[moment] and Since(S.lastTale) >= S.TALE_EVERY and Since(did.tried) >= 60 then
+            did.tried = now
+            local tale = S.PickTale(nil, S.SHORT)
+            if tale and S.Tell(tale, moment, alive) then return end
+        end
+        if t >= S.SETTLE and Since(S.lastThought) >= S.THOUGHT_EVERY[moment] then
+            S.lastThought = now
+            S.Think(moment)
+        end
+    end
+end
+
+local driver, acc = CreateFrame("Frame"), 0
+local Tick = ns.Protect(function(_, dt)
+    acc = acc + (dt or 0)
+    if acc < 1 then return end
+    acc = 0
+    S.Step()
+end)
+
+---------------------------------------------------------------------------
+-- Yours to press
+---------------------------------------------------------------------------
+-- Pause a tale or go on with it; with none on the stage, tell one now
+function S.Toggle()
+    if not S.English() then ns.Say(L["Stories are written in English only for now."]); return end
+    if not S.On() then ns.Say(L["Stories are off: /cchud stories on (they need the narrative on too)."]); return end
+    local G = ns.Stage
+    if G.Playing() then
+        if G.Paused() and Fighting() then ns.Say(L["Stories wait until you are out of combat."]) return end
+        G.Toggle()
+        return
+    end
+    if Fighting() then ns.Say(L["Stories wait until you are out of combat."]); return end
+    S.quietUntil = nil
+    local tale = S.PickTale()
+    if not (tale and S.Tell(tale, "asked for")) then ns.Say(L["No story comes to mind just now."]) end
+end
+
+-- Not now: whatever is being told stops (to be told another time), and none begins for a while
+function S.Later()
+    if ns.Stage then ns.Stage.Stop("not now") end
+    S.quietUntil = GetTime() + S.SNOOZE
+    ns.Say(L["Stories are put off for half an hour. /cchud story tells one sooner."])
+end
+
+ControllerCamHUD_Story = ns.Protect(function() S.Toggle() end)
+ControllerCamHUD_StoryLater = ns.Protect(function() S.Later() end)
+BINDING_NAME_CCHUD_STORY = L["Story: pause, go on, or tell one now"]
+BINDING_NAME_CCHUD_STORYLATER = L["Story: not now"]
+
+ns.RegisterCommand("story", function() S.Toggle() end, "/cchud story",
+    "pause the story being told or go on with it; with none, tell one now")
+ns.RegisterCommand("storylater", function() S.Later() end, "/cchud storylater",
+    "stop the story being told and put stories off for half an hour")
+
+function S:Apply(run)
+    local want = run and ns.db.stories ~= false and ns.db.narrative ~= false and S.English() and true or false
+    if want == (self.running == true) then return end
+    self.running = want
+    if want then
+        S.moment, S.since, S.did = nil, GetTime(), {}
+        driver:SetScript("OnUpdate", Tick)
+    else
+        driver:SetScript("OnUpdate", nil)
+        if S.telling and ns.Stage then ns.Stage.Stop("off") end
+    end
+end
+
+function S.Describe()
+    if not S.English() then return "stories: quiet (written in English only; this game is in another language)" end
+    local shelves = {}
+    for tag in pairs(S.Tags()) do shelves[#shelves + 1] = ("%s %d"):format(tag, #(S.shelves[tag] or {})) end
+    table.sort(shelves)
+    local heard, all = 0, 0
+    if ns.db then heard, all = S.Count() end
+    return ("stories %s; voice %s; shelves: %s; heard %d of %d; moment %s; %s%s"):format(tostring(S.On()),
+        S.Own() and tostring(N.Race()) or "none of its own", table.concat(shelves, ", "), heard, all,
+        tostring(S.moment), S.telling and ("telling " .. S.telling.tale.key) or "none being told",
+        (S.quietUntil and GetTime() < S.quietUntil) and "; put off" or "")
+end
+
+ns.RegisterModule("stories", S)

@@ -54,13 +54,18 @@ local MODULES = {
       bindings = { "ControllerCamHUD_Fishing", "ControllerCamHUD_FishJournal" } },
     { addon = "ControllerCam_HUD_Narrative", switches = { "narrative" }, keys = { commentary = true },
       commands = { "commentary" } },
+    { addon = "ControllerCam_HUD_Stories", switches = { "stories" },
+      needs = { "ControllerCam_HUD_Narrative" },       -- told on the narrative's stage, in the commentary's voice
+      commands = { "story", "storylater" },
+      bindings = { "ControllerCamHUD_Story", "ControllerCamHUD_StoryLater" } },
     { addon = "ControllerCam_HUD_Campfire", switches = { "campScene" }, commands = { "campfire" } },
     { addon = "ControllerCam_HUD_Flights", switches = { "flights", "flightScene", "flightGame" },
       keys = { flightRider = true, flightWeather = true, flightOrbit = true },
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
-    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, commands = { "guide" },
+    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true },
+      commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
 }
 
@@ -198,7 +203,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "fieldGuide", kind = "boolean", default = true, command = "fieldguide", section = "Fishing",
     label = "Field guide",
-    tip = "a book of every fish, herb, ore and hide: where each is found (by repute, and by what you take yourself, counted place by place), the skill it takes and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
+    tip = "a book of everything you come across: every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
 })
 
 ns.RegisterSetting({
@@ -211,6 +216,12 @@ ns.RegisterSetting({
     key = "narrative", kind = "boolean", default = true, command = "narrative", section = "General",
     label = "Narrative: characters in the windows",
     tip = "every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet",
+})
+
+ns.RegisterSetting({
+    key = "stories", kind = "boolean", default = true, command = "stories", section = "General",
+    label = "Stories your character recalls",
+    tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on",
 })
 
 ns.RegisterSetting({

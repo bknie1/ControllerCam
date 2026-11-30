@@ -11,6 +11,7 @@ ns.NATIVE = {
     resource  = "nameplateShowSelf",         -- Personal Resource Display (your health and power under your character)
     reagents  = "bankAutoDepositReagents",   -- Bank: reagents are deposited automatically
     auratooltip = "GamepadShowAutoAuraTooltip", -- Gamepad: a buff's tooltip pops up when it is applied
+    swingbars = "showSwingTimer",            -- Swing timer: the game's bars for main hand, off hand and ranged
 }
 
 -- Chat: names in their class colour. The game keeps this per kind of chat (its chat settings); ours is one

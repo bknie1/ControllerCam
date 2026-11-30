@@ -561,6 +561,7 @@ local function SettingRow(parent, s, y)
             local shown = v
             if v == "d" or v == nil then shown = (s.kind == "mul") and 1 or (s.key == "shoulder" and 0 or lo)
             elseif s.kind == "mul" then shown = tonumber(v:sub(2)) end
+            if v == nil and s.keepUser then shown = tonumber(GetCVar(s.cvars[1])) or lo end   -- (rests at yours)
             sl:SetValue(shown)
             SetEditable(sl, editable and not byZoom)
             value:SetText(byZoom and L["by zoom"] or DisplayValue(s, v))

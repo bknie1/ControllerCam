@@ -39,10 +39,15 @@ M.TREASURE_ALOUD = 0.5 -- how often a find gets a word out loud too (always, wit
 M.PRIZE = 3            -- the quality that is rare
 M.OPENING = 10         -- a cast this long ago still says what the loot came from
 M.Y = 260              -- how high above the bottom of the screen the card stands
+M.ARRIVE_ALOUD = 0.3   -- how often a thought about a place comes with a word out loud (Stories.lua's lines)
+M.RETURN = 0.5         -- how often a place you know gets another thought, while there are thoughts left for it
+M.JOB_ALOUD = 0.15     -- how often a job done gets just a word out loud
+M.AFTER = 4            -- after you grow stronger, before a word on it (the game's own fanfare first)
 M.THOUGHT = "ffaebfd6" -- a thought's pale colour
 
 -- how much a remark matters: a lesser one does not push a greater one off the card
 local LESSER, ROAD, GREAT, BOSS = 1, 2, 3, 4
+M.RANK = { LESSER = LESSER, ROAD = ROAD, GREAT = GREAT, BOSS = BOSS }
 
 local Num, Try = N.Num, N.Try
 local function Str(v) v = ns.Plain(v); return (type(v) == "string" and v ~= "") and v or nil end
@@ -121,11 +126,27 @@ local function Untold(key, line)
     return line, key
 end
 
--- A line out loud, in your race's voice (nil for a race without one: then only the thought)
+-- A line out loud, in your race's voice (nil for a race without one: then only the thought). The lines here
+-- (Remarks.lua, translated) and, where the stories module is loaded and has your people's voice, its many more
+M.pools = {}
 function M.Aloud(occasion)
     local race = N.Race()
-    local pool = race and R.said[occasion] and R.said[occasion][race]
-    return pool and M.Pick(occasion .. ":" .. race, pool) or nil
+    if not race then return nil end
+    local own = R.said[occasion] and R.said[occasion][race]
+    local B = ns.Stories
+    local more = B and B.Said and B.Said(occasion) or nil
+    local pool = own
+    if more then
+        local key = occasion .. ":" .. race
+        pool = M.pools[key]
+        if not pool or pool.from ~= more then
+            pool = { from = more }
+            for _, line in ipairs(own or {}) do pool[#pool + 1] = line end
+            for _, line in ipairs(more) do pool[#pool + 1] = line end
+            M.pools[key] = pool
+        end
+    end
+    return pool and M.Pick(occasion .. ":" .. race .. (more and ":more" or ""), pool) or nil
 end
 
 ---------------------------------------------------------------------------
@@ -517,8 +538,8 @@ local function Ambient()
     return not M.roadAt or GetTime() - M.roadAt >= M.AMBIENT
 end
 
-local function Road(thought)
-    if not M.Say({ thought = thought, rank = ROAD }) then return false end
+local function Road(thought, said)
+    if not M.Say({ said = said, thought = thought, rank = ROAD }) then return false end
     M.roadAt = GetTime()
     return true
 end
@@ -531,19 +552,29 @@ function M.Zone(quiet)
     local zone = Zone()
     if not zone or Instance() or ns.Yes(Try(UnitOnTaxi, "player")) then return false end
     local zones = M.Mine().zones
-    if zones[zone] then return false end
+    -- what one of your people thinks of this place (Stories.lua), while there is something not thought yet:
+    -- a place you know may get another thought on a later visit
+    local B = ns.Stories
+    local line, heard
+    if B and B.PlaceLine and not quiet then line, heard = B.PlaceLine() end
+    if zones[zone] and not line then return false end
     if quiet then zones[zone] = true; return false end
     if not Ambient() then return false end                       -- (left unnoted: another visit may get a word)
-    local thought
+    if zones[zone] and Roll() >= M.RETURN then return false end
+    local thought, said
     local log = ns.db.fishLog
     local fished = log and log.zones and log.zones[zone]
-    if fished and (fished.n or 0) > 0 then
+    if line then
+        thought = line
+        said = Roll() < M.ARRIVE_ALOUD and M.Aloud("arrive") or nil
+    elseif fished and (fished.n or 0) > 0 then
         thought = L["%s. My journal has %d catches from here."]:format(zone, fished.n)
     else
         thought = M.Pick("arrive", R.arrive):format(zone)
     end
-    if not Road(thought) then return false end
+    if not Road(thought, said) then return false end
     zones[zone] = true
+    if heard and M.Current() then heard() end                    -- (shown now: had. Held for a fight: not yet)
     return true
 end
 
@@ -581,12 +612,26 @@ function M.Quest(id)
     local hard = (was and was.hard) or (id and IsHard(id))
     M.turning = nil
     if not Ambient() then return false end
-    if hard and title then return Road(M.Pick("hard", R.hard):format(title)) end
+    if hard and title then return Road(M.Pick("hard", R.hard):format(title), M.Aloud("quest")) end
     if done % M.EVERY == 0 then
         return Road(L["%s: %d jobs done here since I started keeping count."]:format(zone, done))
     end
     if done == 1 and title then return Road(M.Pick("quest", R.quest):format(title)) end
+    if Roll() < M.JOB_ALOUD then                                  -- (now and then just a word, where there is one)
+        local said = M.Aloud("quest")
+        if said then return Road(nil, said) end
+    end
     return false
+end
+
+-- Stronger than you were: a word and a thought, where your people's voice has them (Stories.lua)
+function M.Level()
+    if not M.On() then return false end
+    local B = ns.Stories
+    local thought = B and B.Line and B.Line("thought", "level") or nil
+    local said = M.Aloud("level")
+    if not (thought or said) then return false end
+    return M.Say({ said = said, thought = thought, rank = GREAT })
 end
 
 ---------------------------------------------------------------------------
@@ -652,12 +697,14 @@ watch:SetScript("OnEvent", ns.Protect(function(_, event, a, b, _, d, e)
         M.HandingIn()
     elseif event == "QUEST_TURNED_IN" then
         M.Quest(a)
+    elseif event == "PLAYER_LEVEL_UP" then
+        Later(M.AFTER, function() M.Level() end)
     end
 end))
 
 local EVENTS = { "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "BOSS_KILL", "ENCOUNTER_END",
                  "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "QUEST_COMPLETE", "QUEST_TURNED_IN",
-                 "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED", "UNIT_SPELLCAST_SENT" }
+                 "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED", "UNIT_SPELLCAST_SENT", "PLAYER_LEVEL_UP" }
 
 function M:Apply(run)
     local want = run and ns.db.narrative ~= false and ns.db.commentary ~= false and true or false

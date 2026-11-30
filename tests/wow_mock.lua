@@ -31,7 +31,7 @@ local DEFAULTS = {
     CameraFollowYawSpeed = "90", CameraFollowPitchSpeed = "90", CameraFollowGamepadAdjustDelay = "2",
     GamePadFaceMovementMaxAngle = "105", GamePadFaceMovementMaxAngleCombat = "180", GamePadTurnWithCamera = "0",
     GamePadFaceMovementMount = "0", GamePadFaceMovementSwimming = "0", GamePadFaceMovementFreeFlying = "0",
-    test_cameraOverShoulder = "0", test_cameraDynamicPitch = "0",
+    test_cameraOverShoulder = "0", test_cameraDynamicPitch = "0", test_cameraDynamicPitchBaseFovPad = "0.4",
     test_cameraHeadMovementStrength = "0", test_cameraHeadMovementStandingStrength = "0.3",
     test_cameraHeadMovementMovingStrength = "0.5", test_cameraHeadMovementRangeScale = "5",
     test_cameraTargetFocusEnemyEnable = "0", test_cameraTargetFocusEnemyStrengthYaw = "0.5",

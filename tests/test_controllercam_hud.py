@@ -258,7 +258,7 @@ class Packaging(unittest.TestCase):
         xml = open(os.path.join(HUD, "Bindings.xml"), encoding="utf-8").read()
         e = Env()
         names = re.findall(r'name="(\w+)"', xml)
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 20)
         for name in names:
             self.assertIsNotNone(e.g["BINDING_NAME_" + name], name)
         for fn in re.findall(r"(\w+)\(\)", xml):
@@ -287,7 +287,7 @@ class LoadOnDemand(unittest.TestCase):
                 seen[f] = folder
 
     def test_each_module_is_load_on_demand_and_one_of_the_family(self):
-        self.assertEqual(len(MODULES), 13)
+        self.assertEqual(len(MODULES), 14)
         core = read_toc(TOC)[1]
         for name in MODULES:
             meta = module_toc(name)[1]
@@ -1321,6 +1321,25 @@ class GameOptions(unittest.TestCase):
         e2 = Env(db=saved)
         self.assertEqual(e2.mock.cvars.GamepadShowAutoAuraTooltip, "1")    # never switched off again
 
+    def test_the_games_swing_bars_are_switched_from_our_options_too(self):
+        # the HUD's swing timer reads the game's own swing bars, which have to be on: their switch (the game's
+        # showSwingTimer) is in our options and commands as well, and is the game's own, never a copy of it
+        e = Env()
+        e.mock.knownCVars.showSwingTimer = True
+        e.mock.cvars.showSwingTimer = "0"
+        self.assertIn("the game's own option", e.cmd("swingbars on"))
+        self.assertEqual(e.mock.cvars.showSwingTimer, "1")
+        e.ns.BuildOptions()
+        rows = {r["def"].label: r for r in e.ns.optionRows.values()}
+        row = rows["The game's swing timer bars"]
+        self.assertEqual(row.page, "Your frames")
+        self.assertTrue(row.widget.shown)                            # a switch: never an advanced option
+        self.assertTrue(row.widget.checked)
+        e.cmd("swingbars off")
+        self.assertEqual(e.mock.cvars.showSwingTimer, "0")
+        self.assertNotIn("swingbars", e.mock.serialize(e.g.ControllerCamHUDDB).lower())
+        self.assertEqual(e.errors(), [])
+
     def test_a_client_without_the_option_says_so(self):
         e = Env()
         e.mock.cvars.nameplateShowSelf = None
@@ -1968,9 +1987,15 @@ class PresetsAndCamera(unittest.TestCase):
         held = f.visual.baseX
         self.assertGreaterEqual(held, -(212 - e.ns.UnitFrames.FOLLOW.margin) - 1)   # and never off the screen
         self.assertLess(held, -150)
-        e.mock.state.zoom = 0                                       # first person: they stay where they were
-        e.update(3)
-        self.assertAlmostEqual(f.visual.baseX, held, delta=1)
+        e.mock.state.zoom = 0                                       # first person: nobody to make room for, so
+        e.update(6)                                                 # they come back in, as at six yards
+        self.assertAlmostEqual(f.visual.baseX, -110, delta=3)
+        self.assertGreater(f.visual.baseX, held + 50)
+        e.db.followRef = 4                                          # placed closer than that: first person never
+        e.update(6)                                                 # brings them in from your own place
+        self.assertAlmostEqual(f.visual.baseX, 0, delta=1)
+        e.db.followRef = 10
+        e.update(6)
         e.cmd("followzoom off")
         e.update(3)
         self.assertAlmostEqual(f.visual.baseX, 0, delta=1)
@@ -2975,6 +3000,19 @@ class Vendor(SellWhenUnsure, unittest.TestCase):
         b = e.ns.Vendor.smartButton
         self.assertTrue(b.shown)
         self.assertTrue(e.same(b.points[1][2], e.g.MerchantFrameTab2))              # in the tab row, after Buyback,
+        self.assertEqual(b.points[1][4], 6)
+        e.lua.execute("""                                                          -- a controller: the game's RB prompt
+            MerchantFrameTabIndicatorsRightTabButton = CreateFrame("Button", "MerchantFrameTabIndicatorsRightTabButton",
+                MerchantFrame)
+            MerchantFrameTabIndicatorsRightTabButton:SetSize(26, 26)""")
+        e.mock.openMerchant(False)
+        e.mock.openMerchant(True)
+        self.assertEqual(len(list(b.points.values())), 1)
+        self.assertTrue(e.same(b.points[1][2], e.g.MerchantFrameTab2))
+        self.assertEqual(b.points[1][4], 6 + 26 + 8)                                # clear of it, to its right
+        e.g.MerchantFrameTabIndicatorsRightTabButton.Hide(e.g.MerchantFrameTabIndicatorsRightTabButton)
+        e.ns.Vendor.PlaceSmart(e.ns.Vendor)
+        self.assertEqual(b.points[1][4], 6)                                         # no prompt: beside the tab again
         self.assertTrue(e.same(e.g.MerchantSellAllJunkButton.scripts.OnClick, e.mock.nativeJunkClick))   # untouched
         b.scripts.OnClick(b)
         confirm = e.ns.Dialog.visible
@@ -7861,6 +7899,30 @@ class ScreenRests(unittest.TestCase):
 
 class DebugReports(unittest.TestCase):
     """While it is being finished, the HUD gathers its troubleshooting reports by itself."""
+
+    def test_the_games_menu_wheel_is_read_as_it_opens(self):
+        e = Env(db="{ v = 10, debug = true }", setup=lambda env: env.lua.execute("""
+            GamepadRadial = CreateFrame("Frame", "GamepadRadial", UIParent)
+            GamepadRadial[0] = newproxy()
+            GamepadRadial:Hide()
+            GamepadRadial.currentPage = 3
+            GamepadRadial.pages = { { title = "Main Menu", entries = { { text = "Calendar", onSelect = function() end } } } }
+            GamepadRadial.Segment1 = { label = "Calendar", index = 1 }"""))
+        D = e.ns.Debug
+        e.update(0.5)
+        self.assertIsNone(D.radial)                                  # nothing until it is on screen
+        self.assertEqual(list(D.Collect("test")["menu wheel"].values()), ["not opened since the last reload"])
+        before = e.lua.eval("function() local n = 0 for _ in pairs(GamepadRadial) do n = n + 1 end return n end")()
+        e.g.GamepadRadial.Show(e.g.GamepadRadial)
+        e.update(0.5)
+        text = "\n".join(D.Collect("test")["menu wheel"].values())
+        self.assertIn("currentPage = 3", text)
+        self.assertIn('pages.1.entries.1.text = "Calendar"', text)
+        self.assertIn('Segment1.label = "Calendar"', text)
+        self.assertIn("global GamepadRadialMixin: nil", text)
+        after = e.lua.eval("function() local n = 0 for _ in pairs(GamepadRadial) do n = n + 1 end return n end")()
+        self.assertEqual(before, after)                              # only looked at: nothing written to it
+        self.assertEqual(e.errors(), [])
 
     def test_gathered_at_login_and_again_when_you_reload(self):
         e = Env(db="{ v = 10, debug = true }")
@@ -15710,6 +15772,150 @@ class MailTakeAll(unittest.TestCase):
         self.assertEqual(e.errors() + e2.errors(), [])
 
 
+class SharedQuests(unittest.TestCase):
+    """Which quests the party shares, marked beside the game's quest list and in its quest log."""
+
+    def make(self, party=(("Anna", "HUNTER"),), on=("party1:1",), **kw):
+        def setup(e):
+            T = e.lua.table
+            for i, row in enumerate([T(title="Duskwood", isHeader=True),
+                                     T(title="Bloody Bones", questID=1, level=25),
+                                     T(title="The Lost Camp", questID=2, level=24)], 1):
+                e.mock.log[i] = row
+            for i, (name, token) in enumerate(party, 1):
+                e.mock.units["party%d" % i] = e.lua.table_from(
+                    {"name": name, "class": token, "health": 500, "healthMax": 500, "level": 25})
+            e.lua.eval("""function(mock)
+                mock.on = {}
+                C_QuestLog.IsUnitOnQuest = function(unit, id) return mock.on[unit .. ":" .. id] or false end
+                local function row(parent, key, id)
+                    local f = CreateFrame("Frame", nil, parent)
+                    local fs = f:CreateFontString()
+                    fs:SetText(id == 1 and "Bloody Bones" or "The Lost Camp")
+                    fs.GetStringHeight = function(self)       -- one line, or two when the words are too long
+                        return (mock.narrow and self.text:find("WHITE8X8", 1, true)) and 28 or 14
+                    end
+                    f[key] = fs
+                    return f
+                end
+                QuestObjectiveTracker = CreateFrame("Frame", "QuestObjectiveTracker", ObjectiveTrackerFrame)
+                QuestObjectiveTracker.ContentsFrame = CreateFrame("Frame", nil, QuestObjectiveTracker)
+                mock.listRows, mock.logRows = {}, {}
+                QuestMapFrame = CreateFrame("Frame", "QuestMapFrame", UIParent)
+                local scroll = CreateFrame("Frame", nil, CreateFrame("Frame", nil, QuestMapFrame))
+                for id = 1, 2 do
+                    mock.listRows[id] = row(QuestObjectiveTracker.ContentsFrame, "HeaderText", id)
+                    mock.listRows[id].id = id
+                    mock.logRows[id] = row(scroll, "Text", id)
+                    mock.logRows[id].questID = id
+                end
+                -- (an objective's line in the log carries the quest's id too)
+                local line = CreateFrame("Frame", nil, scroll)
+                line.questID, line.Text = 1, line:CreateFontString()
+                line.Text:SetText("3/25 Bloody Bone Necklace")
+                mock.objectiveLine = line
+                QuestMapFrame:Hide()
+                -- the words of ours shown on a row (in a frame of ours hung on it), or nil
+                function mock.ourWords(row)
+                    for _, kid in ipairs({ row:GetChildren() }) do
+                        if kid.shown and kid.text and type(kid.text) == "table" then return kid.text.text end
+                    end
+                end
+            end""")(e.mock)
+            for key in on:
+                e.mock.on[key] = True
+        return Env(setup=setup, **kw)
+
+    def beside(self, e, quest):
+        return e.mock.ourWords(e.mock.listRows[quest])
+
+    def title(self, e, quest):
+        return e.mock.logRows[quest].Text.text
+
+    def open_log(self, e):
+        e.g.QuestMapFrame.Show(e.g.QuestMapFrame)
+        e.update(1, 0.1)
+
+    def test_the_list_names_who_shares_a_quest(self):
+        e = self.make()
+        e.update(1, 0.1)
+        self.assertEqual(self.beside(e, 1), "|cffabd473Anna|r")
+        self.assertIsNone(self.beside(e, 2))                                  # yours alone: nothing
+        self.assertEqual(e.mock.listRows[1].HeaderText.text, "Bloody Bones")  # the game's words are left alone
+        e.mock.on["party1:2"] = True                                          # she takes the other one too
+        e.mock.fire("UNIT_QUEST_LOG_CHANGED", "party1")
+        e.update(1, 0.1)
+        self.assertEqual(self.beside(e, 2), "|cffabd473Anna|r")
+        e.mock.on["party1:1"] = False                                         # and drops the first
+        e.update(3, 0.1)                                                      # (no word of it: asked again anyway)
+        self.assertIsNone(self.beside(e, 1))
+        self.assertIn("quest list rows 2 marked 1", e.ns.QuestShared.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_two_names_then_a_count_and_the_whole_party(self):
+        four = (("Anna", "HUNTER"), ("Bek", "MAGE"), ("Cade", "MAGE"), ("Dru", "HUNTER"))
+        e = self.make(party=four, on=("party1:1", "party2:1", "party3:1",
+                                      "party1:2", "party2:2", "party3:2", "party4:2"))
+        e.update(1, 0.1)
+        self.assertEqual(self.beside(e, 1), "|cffabd473Anna|r, |cff40c7ebBek|r +1")
+        self.assertEqual(self.beside(e, 2), "|cffffd100Whole party|r")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_log_has_a_square_each_and_the_objective_lines_are_left(self):
+        e = self.make(party=(("Anna", "HUNTER"), ("Bek", "MAGE")), on=("party1:1", "party2:1"))
+        e.update(1, 0.1)
+        self.assertEqual(self.title(e, 1), "Bloody Bones")                    # the log is shut: not touched
+        self.open_log(e)
+        marked = self.title(e, 1)
+        self.assertEqual(marked.count("WHITE8X8"), 2)
+        self.assertTrue(marked.endswith("|t Bloody Bones"))
+        self.assertIn(":171:212:115|t", marked)                               # a hunter's green
+        self.assertEqual(self.title(e, 2), "The Lost Camp")
+        self.assertEqual(e.mock.objectiveLine.Text.text, "3/25 Bloody Bone Necklace")
+        e.update(2, 0.1)
+        self.assertEqual(self.title(e, 1), marked)                            # not marked twice
+        e.mock.logRows[1].Text.SetText(e.mock.logRows[1].Text, "Bloody Bones")    # the game writes it anew
+        e.update(1, 0.1)
+        self.assertEqual(self.title(e, 1), marked)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_name_too_long_keeps_the_games_words(self):
+        e = self.make()
+        e.mock.narrow = True
+        self.open_log(e)
+        e.update(2, 0.1)
+        self.assertEqual(self.title(e, 1), "Bloody Bones")
+        self.assertIn("WHITE8X8", e.mock.ourWords(e.mock.logRows[1]))         # the squares stand at the edge
+        self.assertIn("names too long for squares: 1", e.ns.QuestShared.Describe())   # tried once, not each look
+        self.assertEqual(e.errors(), [])
+
+    def test_leaving_the_party_or_switching_off_takes_every_mark_away(self):
+        for leave in (True, False):
+            e = self.make()
+            self.open_log(e)
+            self.assertIn("WHITE8X8", self.title(e, 1))
+            if leave:
+                e.mock.units["party1"] = None
+                e.mock.fire("GROUP_ROSTER_UPDATE")
+                e.update(1, 0.1)
+            else:
+                self.assertIn("off", e.cmd("questshared off"))
+            self.assertEqual(self.title(e, 1), "Bloody Bones")
+            self.assertIsNone(self.beside(e, 1))
+            self.assertEqual(e.errors(), [])
+
+    def test_a_secret_and_a_game_without_the_word(self):
+        e = self.make(on=())
+        e.mock.on["party1:1"] = e.mock.secret()
+        e.update(1, 0.1)
+        self.assertIsNone(self.beside(e, 1))
+        self.assertEqual(e.errors(), [])
+        plain_game = Env()
+        plain_game.update(1, 0.1)
+        self.assertFalse(plain_game.ns.QuestShared.on)
+        self.assertEqual(plain_game.errors(), [])
+
+
 class QuestProgress(unittest.TestCase):
     """A short line in chat as a quest moves on."""
 
@@ -16212,6 +16418,166 @@ class SwingTimer(unittest.TestCase):
         e.update(0.2)
         self.assertFalse(flat.main.shown)
         self.assertIn("swings taken", SW.Describe())
+        self.assertEqual(e.errors(), [])
+
+
+    def test_the_game_timer_is_watched_and_the_report_says_so(self):
+        e = self.env()
+        e.lua.execute("""
+            GamepadReticle = CreateFrame("Frame", "GamepadReticle", UIParent)
+            GamepadReticle.SwingTimer = CreateFrame("Frame", nil, GamepadReticle)
+            GamepadReticle.SwingTimer:Hide()
+            GamepadReticle.SwingTimer.GetCooldownTimes = function() return 1500, 2000 end
+            GamepadReticle.OnSwingTimerShow = function() GamepadReticle.SwingTimer:Show() end
+            GamepadReticle.OnSwingTimerHide = function() GamepadReticle.SwingTimer:Hide() end
+        """)
+        SW = e.ns.Swing
+        SW.WatchNative()
+        SW.WatchNative()                                             # once only
+        e.mock.fire("PLAYER_ENTER_COMBAT")
+        self.hit(e)
+        e.update(0.25)
+        e.lua.execute("GamepadReticle.OnSwingTimerShow()")           # the game's own comes up a little after
+        e.lua.execute("GamepadReticle.SwingTimer.scripts.OnShow()")  # (this mock's Show runs no scripts: the game's does)
+        e.lua.execute("GamepadReticle.OnSwingTimerHide()")
+        e.lua.execute("GamepadReticle.SwingTimer.scripts.OnHide()")
+        self.assertEqual(SW.native.shows, 2)
+        self.assertEqual(SW.native.hides, 2)
+        said = SW.Describe()
+        self.assertIn("its timer:", said)
+        self.assertIn("frame OnShow 1", said)
+        self.assertIn("OnSwingTimerShow 1", said)
+        self.assertIn("GetCooldownTimes 1500.000/2000.000", said)
+        self.assertIn("+0.2", said)                                  # how long after the HUD's own start
+        self.assertIn("the HUD follows: its own inference (the game's bars left as they are)", said)
+        self.assertEqual(e.errors(), [])
+
+    def game_bar(self, e, name="SwingTimerMainHandFrame", inside=True):
+        # one of the game's own swing bars: a frame with a status bar in it (or being one), holding 0..2 seconds
+        e.lua.execute("""
+            local f = CreateFrame("Frame", "%s", UIParent)
+            local m = %s
+            m.lo, m.hi, m.v = 0, 2, 0
+            m.GetMinMaxValues = function(self) return self.lo, self.hi end
+            m.GetValue = function(self) return self.v end
+            f:Hide()                                    -- (switched off in Edit Mode: too big)
+            _G["%s_meter"] = m
+        """ % (name, 'CreateFrame("StatusBar", nil, f); f.Bar = m' if inside else "f", name))
+        return e.g[name + "_meter"]
+
+    def test_the_games_own_swing_bar_is_followed_where_it_can_be_read(self):
+        # the game knows exactly when a swing goes out and shows it on a bar of its own for each hand. Those
+        # are read, hidden or not: the HUD's slim bar shows the same share, flashes when theirs starts over,
+        # and no blow on the target is needed to tell
+        e = self.env()
+        SW = e.ns.Swing
+        up = SW.bars.vertical
+        m = self.game_bar(e)
+        e.mock.fire("PLAYER_ENTER_COMBAT")
+        e.update(2.1, 0.1)                                           # (found: looked for every two seconds)
+        self.assertIn("main SwingTimerMainHandFrame never moved", SW.Describe())
+        self.assertIn("the HUD follows: its own inference", SW.Describe())   # it has not moved yet: not gone by
+        self.assertFalse(e.ns.IsBlizzardFaded("SwingTimerMainHandFrame"))    # and so it is left on the screen
+        for v in (0.2, 0.5, 1.0):
+            m.v = v
+            e.update(0.05)
+        self.assertAlmostEqual(up.main.fill.value, 0.5)              # half of its two seconds
+        self.assertTrue(e.ns.IsBlizzardFaded("SwingTimerMainHandFrame"))     # ours shows it now: theirs is put out of sight
+        m.v = 1.9
+        e.update(0.05)
+        m.v = 0.05                                                   # it starts over: the blow went out
+        e.update(0.05)
+        self.assertEqual(SW.gameBars.main.swings, 1)
+        self.assertAlmostEqual(up.main.fill.value, 0.025)
+        self.assertAlmostEqual(SW.hands.main.landed, e.mock.time)    # the flash and the light at its end
+        self.assertEqual(SW.taken, 0)                                # (no blow was heard: none was needed)
+        for v in (0.9, 1.6, 2):                                      # full, and standing still: ready and waiting
+            m.v = v
+            e.update(0.05)
+        e.update(0.5, 0.1)
+        self.assertEqual(up.main.fill.value, 1)
+        self.assertAlmostEqual(up.main.fill.alpha, 0.45)
+        said = SW.Describe()
+        self.assertIn("main SwingTimerMainHandFrame read, 1 swings seen, runs up", said)
+        self.assertIn("the HUD follows: the game's bars for main", said)
+        self.assertIn("SwingTimerMainHandFrame=Frame", said)         # and what the game has by that name
+        self.assertIn("the game's bars are faded out of sight", said)
+        e.cmd("swing off")                                           # without ours, theirs is back
+        self.assertFalse(e.ns.IsBlizzardFaded("SwingTimerMainHandFrame"))
+        self.assertEqual(e.errors(), [])
+
+    def test_what_feeds_the_games_bars_is_looked_into_for_the_report(self):
+        # the game's bars stand still while switched off; what fills them (C_SwingTimer, a manager frame, the
+        # bars' mixin) is asked and listened to, and the report says what each answered and did
+        e = self.env()
+        e.lua.execute("""
+            SWINGS = 0
+            C_SwingTimer = {
+                GetSwingInfo = function(slot) if slot == 1 then return 100 + SWINGS, 3.6 end end,
+                IsEnabled = function() return true end,
+                SetEnabled = function() error("never to be called") end,
+            }
+            SwingTimerMixin = { StartSwing = function() end, OnUpdate = function() end }
+            SwingTimerManagerMixin = { OnEvent = function() end }
+            SwingTimerManagerFrame = CreateFrame("Frame", "SwingTimerManagerFrame", UIParent)
+            SwingTimerMainHandFrame = CreateFrame("StatusBar", "SwingTimerMainHandFrame", UIParent)
+            SwingTimerMainHandFrame.StartSwing = SwingTimerMixin.StartSwing
+            SwingTimerMainHandFrame.OnUpdate = SwingTimerMixin.OnUpdate
+        """)
+        SW = e.ns.Swing
+        e.cmd("swing off")
+        e.cmd("swing on")                                            # (found as the timer is switched on)
+        e.mock.fire("PLAYER_ENTER_COMBAT")
+        self.hit(e)
+        e.update(0.5, 0.1)
+        e.lua.execute("SwingTimerMainHandFrame:StartSwing(3.6, 100)")
+        e.lua.execute("SwingTimerManagerFrame.scripts.OnEvent(SwingTimerManagerFrame, 'SWING_TIMER_START', 1, 3.6)")
+        e.lua.execute("SWINGS = 4")
+        e.update(1.2, 0.1)
+        said = SW.Describe()
+        self.assertIn("C_SwingTimer holds: GetSwingInfo(), IsEnabled(), SetEnabled()", said)
+        self.assertIn("GetSwingInfo(1) at rest: 100.000/3.600", said)
+        self.assertIn("GetSwingInfo(1) in a fight: 100.000/3.600 then 104.000/3.600 (1 changes)", said)
+        self.assertIn("IsEnabled() at rest: true", said)
+        self.assertNotIn("SetEnabled() at rest", said)               # only asked: nothing is ever set
+        self.assertIn("the bars' mixin: OnUpdate(), StartSwing()", said)
+        self.assertIn("MainHand:StartSwing x1 first(3.600/100.000)", said)
+        self.assertIn("0.50 s after the HUD's swing", said)
+        self.assertIn('Manager SWING_TIMER_START x1 first(1.000/3.600)', said)
+        self.assertNotIn("MainHand:OnUpdate", said)                  # (every frame: not worth a hook)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_game_bar_that_runs_down_is_turned_round_and_one_kept_secret_is_left(self):
+        e = self.env()
+        SW = e.ns.Swing
+        up = SW.bars.vertical
+        m = self.game_bar(e, inside=False)                           # (the frame is itself the bar)
+        e.mock.fire("PLAYER_ENTER_COMBAT")
+        e.update(2.1, 0.1)
+        for v in (2.0, 1.8, 1.5):                                    # the time left, running down
+            m.v = v
+            e.update(0.05)
+        self.assertAlmostEqual(up.main.fill.value, 0.25)             # a quarter of the way to the blow
+        m.v = e.mock.secret()                                        # kept from us: back to working it out
+        e.update(0.05)
+        e.update(SW.BAR_TRUST + 0.5, 0.5)
+        self.assertIn("main SwingTimerMainHandFrame kept secret", SW.Describe())
+        self.hit(e)
+        e.update(1.0, 0.1)
+        self.assertAlmostEqual(up.main.fill.value, 0.5, places=1)    # the blow started it; two seconds a swing
+        self.assertEqual(e.errors(), [])
+
+    def test_no_game_timer_to_watch_changes_nothing(self):
+        e = self.env()
+        e.lua.execute("GamepadReticle = nil")
+        SW = e.ns.Swing
+        SW.WatchNative()
+        self.assertFalse(SW.native.hooked)                           # tried again when the world is entered
+        self.assertIn("the game's reticle is not there", SW.Describe())
+        e.mock.fire("PLAYER_ENTER_COMBAT")
+        self.hit(e)
+        e.update(1.0)
+        self.assertAlmostEqual(SW.bars.vertical.main.fill.value, 0.5, places=1)
         self.assertEqual(e.errors(), [])
 
 
@@ -24767,11 +25133,14 @@ class FieldGuide(unittest.TestCase):
         self.assertTrue(W.Pad(W, "PAD1"))                            # onto the farm list
         self.assertEqual([x.id for x in e.db.farm.values()], [6358])
         self.assertTrue(W.Pad(W, "PADLSHOULDER"))
-        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page,
+        self.assertEqual(W.page, "item")
+        W.Pad(W, "PADLSHOULDER")
+        W.Pad(W, "PADLSHOULDER")                                     # and two before it
         self.assertEqual(W.page, "skinning")
         self.assertEqual(f.summary.text, "Skinning: not learned on this character")
-        self.assertFalse(W.Pad(W, "PAD3"))                           # a button it has no use for
-        self.assertIsNone(e.mock.overrides.PAD3)                     # is never taken from the game
+        self.assertFalse(W.Pad(W, "PADRTRIGGER"))                    # a button it has no use for
+        self.assertIsNone(e.mock.overrides.PADRTRIGGER)              # is never taken from the game
         self.assertIsNone(f.scripts.OnGamePadButtonDown)             # and no press is caught and passed on
         self.assertEqual(e.mock.overrides.PADDUP, "CLICK ControllerCamHUD_Key_Guide_PADDUP:LeftButton")
         self.assertEqual(len(list(e.g.UISpecialFrames.values())), 0)
@@ -24808,6 +25177,844 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(len(junk.db.guideSeen["items"]), 0)
         self.assertIn("kinds gathered", junk.ns.Guide.Describe())
         self.assertEqual(e.errors() + junk.errors(), [])
+
+    def test_the_letters_and_what_is_shown(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide peaceb")
+        f = W.frame
+        self.assertEqual((W.page, f.name.text), ("herbalism", "Peacebloom"))
+        self.assertEqual(plain(f.letters.text)[:9], "A B C D E")     # the letters of the names, along the top
+        self.assertIn("|cfffad14dP|r", f.letters.text)               # the chosen one's in gold
+        self.assertIn("|cffffffffB|r", f.letters.text)               # Black Lotus: a letter with names
+        self.assertIn("|cff5a6070Z|r", f.letters.text)               # none begins with Z
+        self.assertIn("Show: within your skill", f.hint.text)
+        shown = lambda: [r.name.text for r in W.rows.values() if r.shown]
+        self.assertEqual(shown()[:3], ["Black Lotus", "Kingsblood", "Peacebloom"])
+        self.assertTrue(W.Pad(W, "PAD3"))                            # only what your Herbalism (130) can pick
+        self.assertEqual(shown()[:2], ["Kingsblood", "Peacebloom"])
+        self.assertNotIn("Black Lotus", shown())
+        self.assertEqual(f.summary.text, "Herbalism 130     Showing: within your skill")
+        self.assertIn("|cff5a6070B|r", f.letters.text)
+        W.Pad(W, "PAD3")                                             # only what you have taken yourself: none yet
+        self.assertEqual(shown(), [])
+        self.assertTrue(f.empty.shown)
+        self.assertEqual(f.empty.text, "Nothing to show here yet.")
+        self.assertEqual(f.letters.text, "")
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1437 end")
+        e.mock.loot = e.lua.table_from([e.lua.table(id=3356, name="Kingsblood", count=1)])
+        e.mock.fishingLoot = False
+        e.mock.fire("LOOT_OPENED")
+        self.assertEqual(shown(), ["Kingsblood"])                    # taken while the book is open: it is there
+        W.Pad(W, "PAD3")                                             # and round to everything
+        self.assertIn("Black Lotus", shown())
+        W.Pad(W, "PAD4")                                             # by price: the letters mean nothing
+        self.assertEqual(f.letters.text, "")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_window_over_most_of_the_screen_or_all_of_it_larger(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        self.assertFalse(e.db.guideFills)                            # a window, unless you say otherwise
+        self.assertFalse(W.full)
+        self.assertEqual((f.width, f.height, f.scale, f.page.scale), (720, 537, 1, 1))   # 70% of the screen's height
+        self.assertEqual(f.strata, "FULLSCREEN_DIALOG")
+        self.assertEqual(W.shown, 9)                                 # as many rows as the page is tall for
+        e.lua.execute("UIParent.GetWidth = function() return 1600 end UIParent.GetHeight = function() return 900 end")
+        e.cmd("guidesize 100")
+        self.assertEqual((f.width, f.height), (1040, 630))           # about two thirds of a wide screen
+        self.assertEqual(W.rows[1].width, 400)
+        e.lua.execute("UIParent.GetWidth = nil UIParent.GetHeight = function() return 768 end")
+        self.assertIn("on", e.cmd("guidefull on"))
+        self.assertTrue(W.full)
+        self.assertEqual((f.width, f.height), (1024, 768))
+        self.assertEqual(f.page.scale, 1.6)                          # everything on the page drawn larger
+        self.assertAlmostEqual(f.page.width, 976 / 1.6, 3)
+        self.assertAlmostEqual(f.page.height, 728 / 1.6, 3)
+        self.assertEqual(W.shown, 7)
+        self.assertTrue(f.shown)                                     # changed while open: it stays open
+        e.cmd("guidetext 100")                                       # yours to set: as small as the window's
+        self.assertEqual((f.page.scale, W.shown), (1, 15))
+        self.assertLessEqual(f.page.width, W.MOST_WIDE)              # a wide screen: the page stays a page
+        e.cmd("guidetext 900")
+        self.assertEqual(e.db.guideFullText, 2.4)
+        e.cmd("guidefull off")
+        self.assertEqual(f.page.scale, 1)                            # the window keeps its own size of text
+        e.cmd("guidesize 150")
+        self.assertEqual(f.scale, 1.5)                               # times the game's own interface scale
+        self.assertAlmostEqual(f.width, 1024 / 1.5, 3)               # and never wider than the screen
+        e.cmd("guidesize 500")
+        self.assertEqual(e.db.guideScale, 2)
+        self.assertIn("window: windowed at 2, ", e.ns.Guide.Describe())
+        old = self.env(db=", guideFull = true")                      # the switch of the build before: gone
+        self.assertIsNone(old.db.guideFull)
+        self.assertFalse(old.db.guideFills)
+        self.assertEqual(e.ns.RunCheck(False)[0], 0)
+        self.assertEqual(e.errors() + old.errors(), [])
+
+    BARS = """
+        SLOTS, MACROS, CURSOR = {}, {}, nil
+        for i = 181, 200 do SLOTS[i] = { "spell", i } end            -- the first places are taken
+        GamepadActionBarBindingUtil = {
+            IsBindablePageUnitSlotID = function(id) return not (id >= 5 and id <= 8) end,
+            GetGamepadStorageSlotIndexFromPageAndPageUnitSlotID = function(page, id) return 181 + (page - 1) * 32 + id - 1 end }
+        function HasAction(s) return SLOTS[s] ~= nil end
+        function GetActionInfo(s) if SLOTS[s] then return SLOTS[s][1], SLOTS[s][2] end end
+        function GetActionText(s) if SLOTS[s] and SLOTS[s][1] == "macro" then return MACROS[SLOTS[s][2]].name end end
+        function GetMacroIndexByName(n) for i, m in ipairs(MACROS) do if m.name == n then return i end end return 0 end
+        function GetMacroInfo(i) return MACROS[i] and MACROS[i].name end
+        function GetNumMacros() return #MACROS, 0 end
+        function CreateMacro(name, icon, body) MACROS[#MACROS + 1] = { name = name, icon = icon, body = body } return #MACROS end
+        function PickupMacro(i) CURSOR = { "macro", i } end
+        function GetCursorInfo() if CURSOR then return CURSOR[1], CURSOR[2] end end
+        function PlaceAction(s) local was = SLOTS[s] SLOTS[s] = CURSOR CURSOR = was end
+        function ClearCursor() CURSOR = nil end"""
+
+    def taken(self, e):
+        return e.lua.eval("function() local t = {} for s, v in pairs(SLOTS) do t[#t + 1] = s .. ':' .. v[1] .. v[2] end "
+                          "table.sort(t) return table.concat(t, ' ') end")()
+
+    def test_its_button_goes_on_the_first_empty_place_of_your_bars(self):
+        e = self.env()
+        e.lua.execute(self.BARS)
+        before = self.taken(e)
+        mark = len(e.mock.printed)
+        e.update(16)
+        said = "\n".join(list(e.mock.printed.values())[mark:])
+        self.assertIn("The Field guide is on your bar, page 1: ", said)
+        self.assertEqual(e.lua.eval("MACROS[1].body"), "/cchud guide")
+        self.assertEqual(e.lua.eval("#MACROS"), 1)
+        self.assertEqual(self.taken(e), before + " 201:macro1")      # the first empty one; nothing else changed
+        self.assertIsNone(e.lua.eval("CURSOR"))
+        self.assertIn("bar macro: placed page 1 place 21", e.ns.Guide.Describe())
+        self.assertIn("already on your bar", e.cmd("guidebar"))      # never a second one
+        self.assertEqual(self.taken(e), before + " 201:macro1")
+        e.lua.execute("SLOTS[201] = nil")                            # taken off: it stays off
+        e.update(30)
+        self.assertEqual(self.taken(e), before)
+        self.assertIn("on your bar", e.cmd("guidebar"))              # unless you ask
+        self.assertEqual(self.taken(e), before + " 201:macro1")
+        self.assertEqual(e.lua.eval("#MACROS"), 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_nothing_on_your_bars_is_ever_written_over(self):
+        e = self.env()
+        e.lua.execute(self.BARS)
+        e.cmd("guidemacro off")
+        e.update(30)
+        self.assertEqual(e.lua.eval("#MACROS"), 0)                   # switched off: nothing made, nothing placed
+        e.lua.execute("CURSOR = { 'item', 5 }")
+        self.assertIn("holding", e.cmd("guidebar"))
+        self.assertEqual(e.lua.eval("CURSOR[2]"), 5)                 # what you hold stays in your hand
+        e.lua.execute("CURSOR = nil")
+        e.mock.state.combat = True
+        self.assertIn("in a fight", e.cmd("guidebar"))
+        e.mock.state.combat = False
+        e.lua.execute("for i = 181, 276 do SLOTS[i] = SLOTS[i] or { 'spell', i } end")
+        full = self.taken(e)
+        self.assertIn("No empty place", e.cmd("guidebar"))
+        self.assertEqual(self.taken(e), full)
+        # the game says a place is empty and it is not: what was there is put back
+        e.lua.execute("SLOTS[253] = { 'spell', 7 } HasAction = function(s) return s ~= 253 and SLOTS[s] ~= nil end "
+                      "local info = GetActionInfo GetActionInfo = function(s) if s == 253 and SLOTS[s][1] == 'spell' then return nil end return info(s) end")
+        held = self.taken(e)
+        self.assertIn("would not", e.cmd("guidebar"))
+        self.assertEqual(self.taken(e), held)
+        self.assertIsNone(e.lua.eval("CURSOR"))
+        e.lua.execute("GamepadActionBarBindingUtil = nil")
+        self.assertIn("no gamepad bars", e.cmd("guidebar"))
+        self.assertEqual(e.errors(), [])
+
+    def test_everything_you_come_across_has_an_entry(self):
+        e = self.env()
+        G, W, T = e.ns.Guide, e.ns.GuideWindow, e.lua.table
+        def item(iid, name, cls, sub, kind, subkind):
+            e.mock["items"][iid] = T(id=iid, name=name, quality=1, price=4, kind=kind, subkind=subkind, sub=sub,
+                                     **{"class": cls})
+        item(2589, "Linen Cloth", 7, 5, "Trade Goods", "Cloth")
+        item(2592, "Wool Cloth", 7, 5, "Trade Goods", "Cloth")
+        item(769, "Chunk of Boar Meat", 7, 8, "Trade Goods", "Meat")
+        item(2589000, "Odd Bandana", 7, 5, "Trade Goods", "Cloth")        # a cloth the guide never heard of
+        e.lua.execute("""C_Map.GetBestMapForUnit = function() return 1437 end
+            function GetLootSourceInfo() return "Creature-0-1-2-3-4-5", 1 end
+            function UnitGUID(u) if u == "target" then return "Creature-0-1-2-3-4-5" end end
+            local was = UnitName
+            function UnitName(u) if u == "target" then return "Defias Trapper" end return was(u) end""")
+        e.mock.zone = "Wetlands"
+        self.assertEqual([G.Kind(i) for i in (2589, 2589000, 769, 3356)], ["cloth", "cloth", "item", "herbalism"])
+        names = lambda kind: [r.name for r in G.List(kind).values()]
+        self.assertIn("Linen Cloth", names("cloth"))                  # the cloths are there before you find any,
+        self.assertFalse(any(r.out for r in G.List("cloth").values()))   # whatever your professions
+        text = plain("\n".join(G.WhereLines(2589)[0].values()))
+        self.assertIn("By repute, off humanoids of about level 5 to 20.", text)
+        self.assertIn("No place noted yet.", text)
+        self.assertEqual(names("item"), [])
+        for _ in range(2):
+            e.mock.loot = e.lua.table_from([T(id=2589, name="Linen Cloth", count=3),
+                                            T(id=769, name="Chunk of Boar Meat", count=1)])
+            e.mock.fishingLoot = False
+            e.mock.fire("LOOT_OPENED")
+            e.mock.fire("LOOT_CLOSED")
+        self.assertEqual(names("item"), ["Chunk of Boar Meat"])
+        places = list(G.Places(2589).values())
+        self.assertEqual((places[0].name, places[0].n, places[0].share), ("Wetlands", 6, None))
+        self.assertIn("Wetlands  6 taken here so far", plain("\n".join(G.WhereLines(2589)[0].values())))
+        facts = plain("\n".join(G.Facts(2589).values()))
+        self.assertIn("Trade Goods, Cloth", facts)
+        self.assertIn("Taken from: Defias Trapper (2)", facts)
+        self.assertEqual(len(G.Spots("cloth", 1437)), 0)              # (spots are for what is gathered)
+        self.assertIsNone(e.db.guideSeen.zones.cloth)
+        e.db.inventory[e.ns.Inventory.Me()].bags[2589000] = 2         # in your bags is found, too
+        self.assertIn("Odd Bandana", names("cloth"))
+        e.lua.execute("ControllerCamHUD.ns.db.skillMakes = { [769] = { k = 'cooking', r = { [2589] = 1 } } }")
+        self.assertIn("Goes into: ", plain("\n".join(G.Facts(2589).values())))
+        e.cmd("guide linen cl")                                       # found by name, on its page
+        self.assertEqual((W.page, W.frame.name.text), ("cloth", "Linen Cloth"))
+        self.assertIn("What you have come across: ", W.frame.summary.text)
+        self.assertIn("Show: taken by you", W.frame.hint.text)        # no skill to be within
+        W.Pad(W, "PAD3")
+        self.assertEqual([r.name.text for r in W.rows.values() if r.shown], ["Linen Cloth"])
+        W.Pad(W, "PADRSHOULDER")
+        self.assertEqual((W.page, W.frame.name.text), ("item", "Chunk of Boar Meat"))
+        self.assertEqual(e.errors(), [])
+
+    def test_dark_or_parchment(self):
+        e = self.env()
+        W, G = e.ns.GuideWindow, e.ns.Guide
+        e.cmd("guide blackmouth")
+        f = W.frame
+        self.assertEqual(W.ink.back[1], 0.05)                        # the HUD's dark page
+        self.assertIn("|cff", W.rows[2].sub.text)                    # coins in the game's colours
+        self.assertEqual(f.name.fontFlags, "OUTLINE")
+        self.assertIn("|cfffad14dO|r", f.letters.text)
+        self.assertFalse(f.art.shown)
+        e.cmd("guidelook 2")
+        self.assertEqual(e.db.guideLook, 2)
+        self.assertEqual(W.ink.back[1], 0.87)                        # parchment,
+        self.assertEqual(W.art, "plain")                             # (this client has no parchment art: its colour)
+        self.assertEqual(tuple(f.name.tcolor.values())[:3], (0.17, 0.11, 0.05))   # with dark ink,
+        self.assertEqual(f.name.fontFlags, "")                       # no outline on it,
+        self.assertEqual(W.rows[1].name.fontFlags, "")
+        self.assertEqual(W.rows[2].sub.text, "5s")                   # coins in plain ink,
+        self.assertIn("|cff8c1a10O|r", f.letters.text)               # and the chosen letter in red ink
+        self.assertNotIn("|cff9aa3b5", f.where.text)                 # no pale grey anywhere on it
+        self.assertIn("|cff5c4a32", f.where.text)
+        self.assertIn("look: parchment (plain)", G.Describe())
+        e.lua.execute("""C_Texture = { GetAtlasInfo = function(name) return name == "QuestBG-Parchment" and {} or nil end }""")
+        e.cmd("guidelook 2")
+        self.assertEqual((W.art, f.art.atlas, f.art.shown), ("QuestBG-Parchment", "QuestBG-Parchment", True))
+        e.cmd("guidelook 1")
+        self.assertFalse(f.art.shown)
+        self.assertEqual(f.name.fontFlags, "OUTLINE")
+        self.assertIn("|cff9aa3b5", f.where.text)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_way_in_is_under_the_games_menu(self):
+        e = Env(db="{ v = 14, asked = true, enabled = true, screenAsked = true }", setup=lambda env: env.lua.execute("""
+            GameMenuFrame = CreateFrame("Frame", "GameMenuFrame", UIParent)
+            GameMenuFrame:Hide()"""))
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        W = e.ns.GuideWindow
+        e.update(0.3)
+        self.assertIsNone(W.menuButton)                              # nothing until the menu is up
+        before = len(e.mock.printed)
+        e.update(13)
+        told = list(e.mock.printed.values())[before:]
+        self.assertEqual(len([t for t in told if "Field guide is under the game's menu" in t]), 1)   # said once
+        self.assertTrue(e.db.guideTold)
+        menu = e.g.GameMenuFrame
+        menu.Show(menu)
+        e.update(0.3)
+        b = W.menuButton
+        self.assertTrue(b.shown)
+        self.assertEqual(b.text, "Field guide")
+        self.assertTrue(e.same(b.parent, e.g.UIParent))              # ours, not a piece of the menu
+        self.assertTrue(e.same(b.points[1][2], e.ns.World.reload))   # under the Reload button
+        b.scripts.OnClick(b)
+        self.assertTrue(W.frame.shown)
+        self.assertTrue(menu.shown)                                  # the menu is left as it is
+        e.update(0.3)
+        self.assertFalse(b.shown)                                    # (not over the open book)
+        W.Pad(W, "PAD2")
+        e.update(0.3)
+        self.assertTrue(b.shown)
+        e.cmd("menureload off")
+        e.update(0.3)
+        self.assertTrue(e.same(b.points[1][2], menu))                # no Reload button: under the menu itself
+        self.assertEqual(b.points[1][5], -W.MENU_GAP)
+        e.cmd("fieldguide off")
+        e.update(0.3)
+        self.assertFalse(b.shown)
+        menu.Hide(menu)
+        again = Env(db="{ v = 14, asked = true, enabled = true, screenAsked = true, guideTold = true }")
+        again.mock.fire("PLAYER_ENTERING_WORLD")
+        before = len(again.mock.printed)
+        again.update(13)
+        self.assertEqual([t for t in list(again.mock.printed.values())[before:] if "Field guide" in t], [])
+        self.assertEqual(e.errors() + again.errors(), [])
+
+    def test_the_spots_on_the_map_are_remembered(self):
+        e = self.env()
+        G, T = e.ns.Guide, e.lua.table
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1437 end")
+        e.mock.zone = "Wetlands"
+
+        def loot(x, y, fishing=False, **items):
+            e.mock.playerPos = e.lua.table_from([x, y])
+            e.mock.loot = e.lua.table_from([T(id=int(k[1:]), name="x", count=n) for k, n in items.items()])
+            e.mock.fishingLoot = fishing
+            e.mock.fire("LOOT_OPENED")
+            e.mock.fire("LOOT_CLOSED")
+
+        loot(0.50, 0.50, i3356=2, i2447=1)                           # two herbs out of one plant: one spot
+        loot(0.501, 0.50, i3356=1)                                   # a few yards off: the same spot
+        loot(0.70, 0.30, i3356=3)
+        spots = list(G.Spots("herbalism", 1437).values())
+        self.assertEqual(len(spots), 2)
+        self.assertEqual((spots[0].n, spots[0]["items"][3356], spots[0]["items"][2447]), (2, 3, 1))
+        e.mock.playerPos = e.lua.table_from([0.69, 0.30])
+        total, here, nearest, most = G.Known(3356)
+        self.assertEqual((total, here, most), (2, 2, 1437))
+        self.assertTrue(0 < nearest < 200)
+        self.assertEqual(G.Known(2447)[0], 1)
+        spot, yards = G.Near("herbalism", 200)
+        self.assertEqual(spot.x, 0.70)
+        self.assertIsNone(G.Near("herbalism", 5)[0])                 # none that near
+        text = plain("\n".join(G.WhereLines(3356)[0].values()))
+        self.assertIn("Spots you know on this map: 2. The nearest is %d yards off." % round(nearest), text)
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1411 end")    # elsewhere: where the most are
+        self.assertIn("Spots you know: 2, the most of them in Wetlands.",
+                      plain("\n".join(G.WhereLines(3356)[0].values())))
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1437 end")
+        loot(0.20, 0.20, fishing=True, i6358=1)                      # where a line was cast: a spot of its own kind
+        self.assertEqual(len(list(G.Spots("fishing", 1437).values())), 1)
+        self.assertIsNone(e.db.guideSeen.zones.fishing)              # (the count by place is the fish journal's)
+        self.assertIsNotNone(G.Mark("chest", None, 1437, 0.4, 0.4))  # any kind of spot, from any part of the HUD
+        self.assertEqual(len(list(G.Spots("chest", 1437).values())), 1)
+        e.mock.playerPos = None                                      # where the game does not say: nothing kept
+        self.assertIsNone(G.Mark("chest"))
+        G.SPOTS_MOST = 2                                             # full: the least visited makes room
+        G.Mark("herbalism", None, 1437, 0.9, 0.9)
+        kept = [(s.x, s.n) for s in G.Spots("herbalism", 1437).values()]
+        self.assertEqual(kept, [(0.50, 2), (0.9, 1)])
+        self.assertIn("spots: chest 1, fishing 1, herbalism 2", G.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_saved_spots_are_read_carefully(self):
+        e = self.env(db=""", guideSeen = { items = {}, spots = {
+            mining = { [1441] = { { x = "0.5", y = 0.25, n = 3, items = { [2772] = 4, bad = 1 } }, { x = 1 }, "no" },
+                       there = { { x = 0.1, y = 0.1 } } },
+            [7] = {}, herbalism = "many" } }""")
+        spots = e.db.guideSeen.spots
+        self.assertEqual(list(spots.keys()), ["mining"])
+        self.assertEqual(list(spots.mining.keys()), [1441])
+        only = list(spots.mining[1441].values())
+        self.assertEqual(len(only), 1)
+        self.assertEqual((only[0].x, only[0].y, only[0].n, dict(only[0]["items"].items())), (0.5, 0.25, 3, {2772: 4}))
+        old = self.env(db=", guideSeen = { items = { [2772] = { [1441] = 14 } }, zones = {}, names = {} }")
+        self.assertEqual(len(old.db.guideSeen.spots), 0)             # saved before there were spots
+        self.assertEqual(old.db.guideSeen["items"][2772][1441], 14)
+        self.assertEqual(e.errors() + old.errors(), [])
+
+
+class Stories(unittest.TestCase):
+    """Stories your character recalls and their people's wider voice (the Stories module), told across the
+    narrative's stage: four spots, zig-zagging like a dialogue."""
+
+    def env(self, race="Scourge", side="Horde", number=0, **kw):
+        def setup(env):
+            env.lua.execute("""
+                SPEED, MAP, ORBIT, HOLDS = 0, 1420, {}, {}
+                function GetUnitSpeed() return SPEED end
+                function UnitRace() return '%s', '%s', %d end
+                function UnitFactionGroup() return '%s' end
+                C_Map.GetBestMapForUnit = function() return MAP end
+                function MoveViewRightStart(k) ORBIT[#ORBIT + 1] = k end
+                function MoveViewRightStop() ORBIT[#ORBIT + 1] = "stop" end
+                function GetGameTime() return 19, 30 end
+                ControllerCam = { Hold = function(on) HOLDS[#HOLDS + 1] = on end }""" % (race, race, number, side))
+            env.mock.spellNames = env.lua.table_from({7353: "Cozy Fire"})
+            env.mock.state.zoom = 6
+            env.mock.zone = "Tirisfal Glades"
+        e = Env(setup=setup, **kw)
+        e.g.WorldMapFrame.Hide(e.g.WorldMapFrame)                    # (the map closed)
+        e.g.UIParent.height, e.g.UIParent.width = 768, 1365
+        e.update(2)
+        return e
+
+    def keys(self, t):
+        return sorted(str(k) for k in t.keys())
+
+    def lines(self, t):
+        return list(t.values()) if t else []
+
+    def passages(self, tale):
+        return [v for k, v in tale.items() if isinstance(k, int)]
+
+    def showing(self, e):
+        return [dict(s.items()) for s in e.ns.Stage.Showing().values()]
+
+    def words(self, e):
+        r = e.ns.Commentary.Current()
+        return plain(e.ns.Commentary.Words(r)) if r else None
+
+    def test_only_your_own_shelves_and_voice_are_kept(self):
+        e = self.env()
+        S = e.ns.Stories
+        self.assertTrue(e.db.stories)
+        self.assertTrue(S.On())
+        self.assertEqual(self.keys(S.voices), ["Scourge"])
+        self.assertEqual(self.keys(S.shelves), ["Eastern", "Horde", "Kalimdor", "Scourge", "World"])
+        heard, of = S.Count()
+        self.assertEqual(heard, 0)
+        self.assertGreaterEqual(of, 100)
+        place = e.ns.OptionsLook.PlaceOf(next(d for d in e.ns.settings.values() if d.key == "stories"))
+        self.assertEqual((place.page, place.group.head), ("General", "Narrative"))
+        d = self.env(race="Draenei", side="Alliance")                # (not playable in this game: no voice)
+        self.assertEqual(self.keys(d.ns.Stories.voices), [])
+        self.assertEqual(self.keys(d.ns.Stories.shelves), ["Alliance", "Eastern", "Kalimdor", "World"])
+        self.assertIsNone(d.ns.Stories.Said("boss"))
+        for race, number, side, voice in (("Skyborne", 95, "Alliance", "HighOrder"),
+                                          ("Skyborne", 96, "Horde", "Windshaper")):
+            sky = self.env(race=race, side=side, number=number)
+            self.assertEqual(self.keys(sky.ns.Stories.voices), [voice])
+            self.assertEqual(self.keys(sky.ns.Stories.shelves), sorted([side, voice, "World", "Eastern", "Kalimdor"]))
+            self.assertEqual(sky.errors(), [])
+        self.assertEqual(e.errors() + d.errors(), [])
+
+    def test_another_language_of_the_game_stays_quiet(self):
+        e = self.env(locale="deDE")
+        S = e.ns.Stories
+        self.assertFalse(S.On())
+        self.assertEqual(self.keys(S.shelves), [])
+        self.assertEqual(self.keys(S.voices), [])
+        said = e.cmd("story")
+        self.assertIn("Englisch", said)
+        self.assertFalse(e.ns.Stage.Playing())
+        e.mock.taxi.onTaxi = True
+        e.update(S.WAIT.flight + 5)
+        self.assertFalse(e.ns.Stage.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tale_zig_zags_across_four_spots_and_is_remembered(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
+        passages = self.passages(tale)
+        self.assertTrue(S.Tell(tale, "test"))
+        self.assertTrue(G.Playing())
+        e.update(1)
+        first = self.showing(e)
+        self.assertEqual(len(first), 1)
+        self.assertEqual((first[0]["spot"], first[0]["kind"], first[0]["text"]), (1, "tale", passages[0]))
+        self.assertEqual(first[0]["title"], tale.title)              # the tale's name over its first passage
+        self.assertEqual(first[0]["alpha"], 1)
+        self.assertLess(first[0]["x"], 0)                             # top left,
+        self.assertGreater(first[0]["y"], 0)
+        e.update(G.Hold(passages[0]))
+        two = self.showing(e)
+        self.assertEqual([s["spot"] for s in two], [1, 2])
+        self.assertGreater(two[1]["x"], 0)                            # then bottom right: across, like a reply
+        self.assertLess(two[1]["y"], 0)
+        self.assertEqual(two[0]["alpha"], G.OLDER)                    # the one before is dimmed
+        e.update(G.Hold(passages[1]))
+        e.update(G.Hold(passages[2]))
+        four = self.showing(e)
+        self.assertEqual([s["spot"] for s in four], [3, 4])           # never more than two to read
+        self.assertEqual((four[0]["x"] > 0, four[0]["y"] > 0), (True, True))       # top right, bottom left
+        self.assertEqual((four[1]["x"] < 0, four[1]["y"] < 0), (True, True))
+        margin = 768 * G.MARGIN                                       # inside a margin as tall as a film's bars
+        for s in four:
+            self.assertLess(abs(s["y"]) + 60, 768 / 2 - margin)
+            self.assertGreater(abs(s["x"]) - G.wide / 2, 60)          # and clear of your character in the middle
+        self.assertIsNone(S.Mine().told[tale.key])                    # (not heard until every passage has come up)
+        e.update(S.Length(tale))
+        self.assertFalse(G.Playing())
+        mine = S.Mine()
+        self.assertTrue(mine.told[tale.key])                          # heard: not again until the rest is
+        self.assertEqual(mine.heard, 1)
+        self.assertEqual(S.Count()[0], 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tale_ends_on_a_question_in_the_pale_of_a_thought(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(t for t in S.shelves.World.values() if len(self.passages(t)) == 2)
+        script = S.Script(tale)
+        kinds = [l.kind for l in script.lines.values()]
+        self.assertEqual(kinds, ["tale", "tale", "thought"])
+        self.assertTrue(script.lines[3].text.endswith("?"))
+        self.assertTrue(S.Tell(tale, "test"))
+        e.update(G.Hold(tale[1]) + G.Hold(tale[2]) + 1)
+        last = self.showing(e)[-1]
+        self.assertEqual((last["kind"], last["text"]), ("thought", tale.ask))
+        self.assertAlmostEqual(S.Length(tale), G.Duration(script))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fight_puts_it_away_and_it_picks_up_at_the_same_line(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 3)
+        S.Tell(tale, "test")
+        e.update(G.Hold(tale[1]) + 1)                                 # on its second passage
+        self.assertEqual(self.showing(e)[-1]["text"], tale[2])
+        e.mock.state.combat = True
+        e.update(0.5)
+        self.assertEqual(G.Paused(), "combat")
+        self.assertEqual(self.showing(e), [])
+        self.assertFalse(e.g.ControllerCamHUD_Stage.shown)
+        e.update(30)                                                  # a long fight: it waits
+        self.assertEqual(G.Paused(), "combat")
+        e.mock.state.combat = False
+        e.update(G.CALM + 1)
+        self.assertIsNone(G.Paused())
+        self.assertEqual(self.showing(e)[-1]["text"], tale[2])        # the same line, from its start
+        self.assertFalse(S.Tell(tale, "again"))                       # one at a time
+        e.mock.state.combat = True
+        e.update(G.STALE + 5)                                         # put away too long: dropped, not heard
+        self.assertFalse(G.Playing())
+        self.assertIsNone(S.Mine().told[tale.key])
+        self.assertFalse(S.Tell(tale, "in a fight"))                  # and none begins in one
+        self.assertEqual(e.errors(), [])
+
+    def test_yours_to_pause_or_put_off(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        e.cmd("story")                                                # none on the stage: one is told now
+        self.assertTrue(G.Playing())
+        told = S.telling.tale
+        e.update(2)
+        e.g.ControllerCamHUD_Story()                                  # the key: pause
+        self.assertEqual(G.Paused(), "you")
+        e.update(G.STALE + 5)                                         # yours to pause for as long as you like
+        self.assertTrue(G.Playing())
+        e.cmd("story")                                                # and go on
+        self.assertIsNone(G.Paused())
+        self.assertEqual(self.showing(e)[-1]["text"], told[1])
+        said = e.cmd("storylater")                                    # not now
+        self.assertIn("half an hour", said)
+        self.assertFalse(G.Playing())
+        self.assertIsNone(S.Mine().told[told.key])                    # not heard: told another time
+        e.mock.taxi.onTaxi = True
+        e.update(S.WAIT.flight + 10)
+        self.assertFalse(G.Playing())                                 # nothing begins while they are put off
+        e.mock.taxi.onTaxi = False
+        e.update(S.SNOOZE, 0.5)
+        e.mock.taxi.onTaxi = True
+        S.random = lambda: 0.9
+        e.update(S.WAIT.flight + 2)
+        self.assertTrue(G.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_nothing_is_told_twice_until_every_tale_has_been(self):
+        e = self.env()
+        S = e.ns.Stories
+        e.g.MAP = 1                                                   # (nowhere a tale is about)
+        e.mock.zone = "Nowhere"
+        of = sum(len(self.lines(S.shelves[tag])) for tag in ("Scourge", "Horde", "World"))
+        self.assertEqual(S.Count()[1], of + len(self.lines(S.shelves.Kalimdor)) + len(self.lines(S.shelves.Eastern)))
+        seen = set()
+        for _ in range(of):
+            tale = S.PickTale()
+            self.assertIsNotNone(tale)
+            self.assertNotIn(tale.key, seen)
+            self.assertIn(tale.tag, ("Scourge", "Horde", "World"))    # a zone's tales wait for you to be there
+            seen.add(tale.key)
+            S.Mine().told[tale.key] = True
+        self.assertEqual(len(seen), of)
+        again = S.PickTale()                                          # every one heard: they come round again
+        self.assertIsNotNone(again)
+        self.assertIn(again.key, seen)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tale_about_the_place_you_are_in_comes_sooner(self):
+        e = self.env()
+        S = e.ns.Stories
+        here = [t.key for shelf in S.shelves.values() for t in shelf.values() if t.at == 1420]
+        self.assertTrue(here)                                         # (the Forsaken have tales of Tirisfal)
+        S.random = lambda: 0.0
+        self.assertIn(S.PickTale().key, here)
+        e.g.MAP = 1
+        e.mock.zone = "Nowhere"
+        S.random = lambda: 0.5
+        self.assertIsNotNone(S.PickTale())
+        self.assertEqual(e.errors(), [])
+
+    def test_every_zone_has_tales_of_its_own_told_only_there(self):
+        e = self.env()
+        S = e.ns.Stories
+        per = {}
+        for tag in ("Kalimdor", "Eastern"):
+            for t in S.shelves[tag].values():
+                per[t.at] = per.get(t.at, 0) + 1
+        self.assertEqual(len(per), 46)                                # every zone and capital of the old world
+        self.assertGreaterEqual(min(per.values()), 3)
+        e.g.MAP = 1444                                                # Feralas: a Forsaken has no tale of their own
+        e.mock.zone = "Feralas"                                       # about it, but is told the zone's
+        S.random = lambda: 0.0
+        here = [t for shelf in S.shelves.values() for t in shelf.values() if t.at == 1444]
+        got, tags = set(), set()
+        for _ in range(len(here)):
+            tale = S.PickTale()
+            self.assertEqual(tale.at, 1444)
+            self.assertNotIn(tale.key, got)
+            got.add(tale.key)
+            tags.add(tale.tag)
+            S.Mine().told[tale.key] = True
+        self.assertIn("Kalimdor", tags)
+        self.assertNotIn(S.PickTale().tag, ("Kalimdor", "Eastern"))   # all told: back to their own shelves
+        self.assertEqual(e.errors(), [])
+
+    def test_a_flight_is_time_for_a_long_tale_and_landing_ends_it(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        S.random = lambda: 0.9                                        # (no word about taking off this time)
+        e.mock.taxi.onTaxi = True
+        e.update(S.WAIT.flight - 3)
+        self.assertFalse(G.Playing())
+        e.update(5)
+        self.assertTrue(G.Playing())
+        self.assertEqual(S.telling.why, "flight")
+        tale = S.telling.tale
+        self.assertLessEqual(S.Length(tale), S.FLIGHT_MOST)           # (a flight of unknown length)
+        self.assertGreater(len(self.passages(tale)), S.SHORT)         # the longer ones go on flights
+        e.mock.taxi.onTaxi = False                                    # landed mid-tale
+        e.update(1.5)
+        self.assertFalse(G.Playing())
+        self.assertIsNone(S.Mine().told[tale.key])
+        e.mock.taxi.onTaxi = True                                     # the next flight is too soon after for another
+        e.update(S.WAIT.flight + 5)
+        self.assertFalse(G.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_word_and_a_thought_on_taking_off_are_a_dialogue(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        voice = S.voices.Scourge
+        S.random = lambda: 0.0
+        e.mock.taxi.onTaxi = True
+        e.update(S.OPENING + 2)
+        first = self.showing(e)
+        self.assertEqual((first[0]["spot"], first[0]["kind"]), (1, "said"))
+        self.assertIn(first[0]["text"], self.lines(voice.said.flight))
+        slot = G.slots[1]
+        self.assertTrue(slot.face.shown)                              # your portrait, with what is said out loud
+        self.assertIn("“", slot.text.text)                       # in quotes
+        e.update(G.Hold(first[0]["text"]) + 0.2)                      # (a margin: the clock's 0.05 steps add up short)
+        two = self.showing(e)
+        self.assertEqual((two[1]["spot"], two[1]["kind"]), (2, "thought"))
+        self.assertIn(two[1]["text"], self.lines(voice.thought.flight))
+        self.assertFalse(slot.face.shown)                             # (a 3D portrait cannot dim: it goes)
+        self.assertEqual(e.errors(), [])
+
+    def test_thoughts_about_a_place_are_your_peoples_and_none_comes_twice(self):
+        e = self.env()
+        S, C = e.ns.Stories, e.ns.Commentary
+        home = self.lines(S.voices.Scourge.places[1420])
+        self.assertGreaterEqual(len(home), 6)                         # home: they have a lot to say
+        got = []
+        for i in range(len(home)):
+            C.random = lambda: 0.4                                    # (a thought, no word out loud)
+            e.update(C.AMBIENT + C.HOLD + 2)
+            self.assertTrue(C.Zone(), i)
+            got.append(self.words(e))
+        self.assertEqual(sorted(got), sorted(home))                   # every one, each once
+        e.update(C.AMBIENT + C.HOLD + 2)
+        C.Zone()
+        self.assertIn(self.words(e), self.lines(S.voices.Scourge.abroad))   # then thoughts that fit anywhere
+        e.g.MAP = 1444                                                # Feralas: a Forsaken knows little of it
+        e.mock.zone = "Feralas"
+        self.assertLess(len(self.lines(S.voices.Scourge.places[1444])), len(home))
+        e.update(C.AMBIENT + C.HOLD + 2)
+        C.random = lambda: 0.0                                        # this time with a word out loud
+        self.assertTrue(C.Zone())
+        said, thought = self.words(e).split("\n")
+        self.assertIn(said.strip("“”"), self.lines(S.voices.Scourge.said.arrive))
+        self.assertIn(thought, self.lines(S.voices.Scourge.places[1444]))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tauren_has_more_to_say_of_feralas_than_a_forsaken(self):
+        t, f = self.env(race="Tauren"), self.env()
+        tauren = self.lines(t.ns.Stories.voices.Tauren.places[1444])
+        forsaken = self.lines(f.ns.Stories.voices.Scourge.places[1444])
+        self.assertGreater(len(tauren), len(forsaken))
+        self.assertEqual(t.errors() + f.errors(), [])
+
+    def test_a_place_this_game_adds_goes_by_its_name(self):
+        e = self.env(race="Skyborne", side="Horde", number=96)
+        S = e.ns.Stories
+        e.g.MAP = 99999
+        e.mock.zone = "Thendal Grove"
+        line, heard, key = S.PlaceLine()
+        self.assertEqual(key, "Thendal Grove")
+        self.assertIn(line, self.lines(S.voices.Windshaper.places["Thendal Grove"]))
+        e.mock.zone = "Somewhere Nobody Wrote About"
+        line, heard, key = S.PlaceLine()
+        self.assertEqual(key, "abroad")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_people_new_to_the_old_world_wait_until_they_have_stood_in_it(self):
+        e = self.env(race="Skyborne", side="Alliance", number=95)
+        S, C = e.ns.Stories, e.ns.Commentary
+        self.assertTrue(S.voices.HighOrder.newcomer)
+        self.assertTrue(S.Mine().arrived)                             # (this one stands in the old world already)
+        S.Mine().arrived = None                                       # one who has not left home yet
+        e.g.MAP = 99999
+        e.mock.zone = "Thendal Grove"
+        self.assertFalse(S.On())                                      # their lines are a traveller's: not yet
+        self.assertIsNone(S.PlaceLine())
+        self.assertIsNone(S.Said("boss"))
+        e.cmd("story")
+        self.assertFalse(e.ns.Stage.Playing())
+        self.assertIn(C.Aloud("boss"), ["Skill and study. We needed nothing else.",
+                                        "More proof of what we can do on our own."])   # (the commentary's own)
+        e.g.MAP = 1453                                                # Stormwind: arrived, and it is remembered
+        self.assertTrue(S.On())
+        e.g.MAP = 99999
+        self.assertTrue(S.On())
+        self.assertIsNotNone(S.PlaceLine())
+        self.assertFalse(self.env().ns.Stories.voices.Scourge.newcomer)   # everyone else has always been here
+        self.assertEqual(e.errors(), [])
+
+    def test_more_to_say_out_loud_for_what_the_commentary_marks(self):
+        e = self.env()
+        S, C = e.ns.Stories, e.ns.Commentary
+        more = self.lines(S.voices.Scourge.said.boss)
+        old = ["Stay dead. Some of us didn't.", "Welcome to the other side. You get used to the smell."]
+        heard = set()
+        for _ in range(len(more) + len(old)):
+            heard.add(C.Aloud("boss"))
+        self.assertEqual(heard, set(more) | set(old))                 # every one before any comes round again
+        e.mock.fire("PLAYER_LEVEL_UP", 11)                            # stronger: a word and a thought
+        e.update(C.AFTER + 1)
+        said, thought = self.words(e).split("\n")
+        self.assertIn(said.strip("“”"), self.lines(S.voices.Scourge.said.level))
+        self.assertIn(thought, self.lines(S.voices.Scourge.thought.level))
+        e.cmd("stories off")                                          # off: the commentary keeps to its own lines
+        self.assertFalse(S.On())
+        self.assertIn(C.Aloud("boss"), old)
+        self.assertIsNone(C.Aloud("level"))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_long_ride_brings_thoughts_and_now_and_then_a_short_tale(self):
+        e = self.env()
+        S, G, C = e.ns.Stories, e.ns.Stage, e.ns.Commentary
+        voice = S.voices.Scourge
+        e.mock.state.mounted = True
+        e.g.SPEED = 7
+        S.random = lambda: 0.9                                        # (a thought of the road itself, no word out loud)
+        S.lastTale = e.g.GetTime()                                    # (a tale was told just now)
+        e.update(S.SETTLE + 3)
+        self.assertIn(self.words(e), self.lines(voice.thought.ride))
+        self.assertFalse(G.Playing())
+        e.update(S.TALE_EVERY - S.SETTLE + 3, 0.25)                  # (the last tale long enough ago)
+        self.assertTrue(G.Playing())
+        self.assertEqual(S.telling.why, "ride")
+        self.assertLessEqual(len(self.passages(S.telling.tale)), S.SHORT)
+        e.mock.state.mounted = False                                  # out of the saddle: it ends
+        e.update(1.5)
+        self.assertFalse(G.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_by_the_camp_fire_a_word_on_the_day_or_a_short_tale(self):
+        e = self.env()
+        S, G, CF = e.ns.Stories, e.ns.Stage, e.ns.Campfire
+        Campfire().fire(e)
+        S.random = lambda: 0.9                                        # a word on the day this time
+        self.assertTrue(CF.Start(True))
+        e.update(S.WAIT.camp + 2)
+        first = self.showing(e)
+        self.assertEqual(first[0]["kind"], "said")
+        self.assertIn(first[0]["text"], self.lines(S.voices.Scourge.said.rest))
+        self.assertTrue(e.g.ControllerCamHUD_Stage.shown)
+        self.assertIsNone(e.g.ControllerCamHUD_Stage.parent)          # not under the screen the scene fades away
+        CF.Finish("test")
+        e.update(1.5)
+        self.assertFalse(G.Playing())                                 # the scene over: so is this
+        e2 = self.env()
+        S2, CF2 = e2.ns.Stories, e2.ns.Campfire
+        Campfire().fire(e2)
+        S2.random = lambda: 0.0                                       # a tale this time: one short enough to be
+        self.assertTrue(CF2.Start(True))                              # done before the camp's gifts come up
+        e2.update(S2.WAIT.camp + 2)
+        self.assertEqual(S2.telling.why, "camp")
+        self.assertLessEqual(S2.Length(S2.telling.tale), CF2.BUFFS_AT - 2 - S2.WAIT.camp)
+        self.assertEqual(e.errors() + e2.errors(), [])
+
+    def test_a_window_open_makes_it_wait(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        S.Tell(next(iter(S.shelves.World.values())), "test")
+        e.update(1)
+        e.g.WorldMapFrame.Show(e.g.WorldMapFrame)
+        e.update(1)
+        self.assertEqual(G.Paused(), "window")
+        e.g.WorldMapFrame.Hide(e.g.WorldMapFrame)
+        e.update(1)
+        self.assertIsNone(G.Paused())
+        self.assertEqual(e.errors(), [])
+
+    def test_reduce_animations_fades_a_line_in_where_it_stands(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(iter(S.shelves.World.values()))
+        S.Tell(tale, "test")
+        e.update(0.2)
+        slot = G.slots[1]
+        self.assertLess(slot.points[1][5], slot.y)                    # coming up into place
+        G.Stop("test")
+        e.cmd("reducemotion on")
+        S.Tell(tale, "test")
+        e.update(0.2)
+        self.assertEqual(slot.points[1][5], slot.y)                   # still: only its fading in
+        self.assertLess(slot.alpha, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_says_what_the_stories_are_doing(self):
+        e = self.env()
+        text = e.ns.Narrative.Describe()
+        self.assertIn("stage: quiet", text)
+        self.assertIn("voice Scourge", text)
+        self.assertIn("heard 0 of ", text)
+        self.assertEqual(e.errors(), [])
+
+
+class StoryBook(unittest.TestCase):
+    """The lines written for the player's character keep to their guide (docs/narrative)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "docs", "narrative"))
+        import check_voice
+        cls.check = check_voice
+
+    def files(self):
+        folder = os.path.join(ROOT, "ControllerCam_HUD_Stories")
+        return sorted(f for f in os.listdir(folder) if f.startswith(("Voice_", "Tales_")))
+
+    def test_every_file_of_lines_passes_the_guides_checks(self):
+        self.assertGreaterEqual(len(self.files()), 25)
+        for name in self.files():
+            problems, _, counts = self.check.check_file(os.path.join(ROOT, "ControllerCam_HUD_Stories", name))
+            self.assertEqual(problems, [], name)
+            self.assertTrue(counts, name)
+
+    def test_each_voice_has_its_tales_and_asks_first_whether_it_is_wanted(self):
+        files = self.files()
+        for name in files:
+            text = open(os.path.join(ROOT, "ControllerCam_HUD_Stories", name), encoding="utf-8").read()
+            tag = name.split("_", 1)[1][:-4]
+            self.assertIn('if not S.Wants("%s") then return end' % tag, text, name)     # only yours stay in memory
+            self.assertNotIn("L[", text, name)                        # (not the HUD's translated texts)
+            if name.startswith("Voice_"):
+                self.assertIn("Tales_" + tag + ".lua", files)
+
+    def test_the_writers_guide_and_the_checker_are_there(self):
+        for name in ("WRITING.md", "check_voice.py", "README.md"):
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, "docs", "narrative", name)), name)
 
 
 if __name__ == "__main__":

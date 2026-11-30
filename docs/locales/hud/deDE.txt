@@ -48,11 +48,13 @@ mit einer Angel in der Hand: deine Interaktionstaste zum Auswerfen, wann immer e
 Angeltagebuch
 jeder Fang wird in dein Angeltagebuch geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet es)
 Feldführer
-ein Buch über jeden Fisch, jedes Kraut, Erz und Leder: wo es zu finden ist (dem Hörensagen nach und nach dem, was Ihr selbst holt, Ort für Ort gezählt), welche Fertigkeit es braucht und was es einbringt. Die Seite Geld wählt aus, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, mit Euren Fertigkeiten sammeln und mit Euren Rezepten herstellen könnt, jeweils mit Begründung (/cchud guide öffnet ihn)
+ein Buch über alles, was Euch begegnet: jeder Fisch, jedes Kraut, Erz, jede Haut, jeder Stoff und jeder andere Gegenstand, den Ihr plündert oder tragt, mit Fundort, Verwendung, Verkäufern und Ertrag. Die Geldseite wählt, was Eure Zeit lohnt: was Ihr von Eurem Besitz verkaufen, mit Euren Fertigkeiten sammeln und mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet es)
 Angelanzeige
 mit einer Angelrute in den Händen: die Fische des Gewässers, an dem du stehst (die hier noch nicht gefangenen bleiben verborgen), deine Angelfertigkeit und was dein Köder dazugibt, wie viele du gefangen hast und wie viele entkommen sind, wie lange dein Köder hält, und deine letzten Fänge
 Erzählung: Figuren in den Fenstern
 jedes Fenster, das das HUD verbessert, hat jemanden, der dir hilft, mit Porträt und einem kurzen Satz dazu, was vor dir liegt und warum: du selbst über deinen Taschen und am Wasser, der Händler, der Bankier, der Postmeister, der Flugmeister, der Makler im Auktionshaus und der Mentor bei deinem Beruf; aus: die Fenster sind schlicht und still
+Geschichten, an die sich dein Charakter erinnert
+dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein
 Lagerfeuerszene
 sitz ein paar Sekunden still in einem Lager, und der Bildschirm wird für eine Minute zum Film: Die Kamera umkreist dich, deine großen Momente seit dem letzten Lager werden erzählt (Bosse, Stufen, Berufe, neue Reittiere), und zum Schluss die Stärkungen des Lagers, nach Klasse. Jede Bewegung oder Taste beendet ihn
 Flüge: Zeit und Countdown
@@ -586,6 +588,10 @@ jeder Schritt deiner Quests geht in den Gruppenchat (Blutige Knochenketten: 4/25
 Behalten, was deine Quests brauchen
 ein Gegenstand, den eine Quest in deinem Log noch verlangt, oder einer, der eine Quest startet, die du noch machen kannst, wird als Quest markiert: nie für dich verkauft oder versteigert
 eine empfohlene Reihenfolge für deine Quests nennen: abgeben, was fertig ist, dann das Nächste, das du allein schaffst, dann der Rest
+Gruppenmitglied
+Ganze Gruppe
+Zeigen, welche Quests deine Gruppe teilt
+in einer Gruppe wird eine Quest markiert, an der auch jemand anderes arbeitet: die Namen in Klassenfarben neben ihr in der Questliste, und im Questlog vor ihrem Namen je ein Quadrat in der jeweiligen Farbe
 Nicht im Kampf.
 Dieser Client hat keine Gamepad-Leisten.
 Dieser Client erlaubt Addons keine Änderung; benutze den Bearbeitungsmodus.
@@ -858,6 +864,8 @@ Abklingzeitmanager
 der Abklingzeitmanager des Spiels
 Persönliche Ressourcenanzeige
 deine Gesundheit und Ressource unter deinem Charakter
+Die Schlagtimer-Leisten des Spiels
+die spieleigenen Schlagleisten für Waffenhand, Schildhand und Distanzwaffe (Option des Spiels). Der Schlagtimer des HUD liest sie aus, braucht sie also eingeschaltet, und blendet sie aus, solange seine eigenen Leisten zu sehen sind
 Bank nimmt Reagenzien automatisch auf
 die Option des Spiels für die Bank
 Tooltip bei Beginn eines Buffs
@@ -1343,11 +1351,18 @@ bisher %d hier geholt
 dem Hörensagen nach
 braucht %s %d
 manche entkommen unter %d
+Stellen, die Ihr auf dieser Karte kennt: %d. Die nächste ist %d Meter entfernt.
+Stellen, die Ihr kennt: %d, die meisten davon in %s.
+Dem Hörensagen nach von Humanoiden um Stufe %d bis %d.
+Noch kein Ort vermerkt. Plündert eines, und der Führer merkt sich, wo.
 Wildtiere gibt es überall: kein Ort ist der beste.
 Niemand hat dem Feldführer gesagt, wo. Holt eins, und er merkt sich den Ort.
 %d in der Bank
 %d bei Euren anderen Charakteren
 Ihr besitzt %d
+Erbeutet von: %s
+Wird zu: %s
+Verkauft von: %s
 %s: auf diesem Charakter nicht erlernt
 Braucht %s %d (Eure: %d)
 sonst %s
@@ -1367,16 +1382,45 @@ Geld
 Kräuter
 Erz
 Leder
+Stoff
+Gegenstände
+alles
+in Reichweite Eurer Fertigkeit
+von Euch geholt
 Dem Hörensagen nach: was Sammler über die alte Welt erzählen. Was Ihr selbst holt, rückt es zurecht.
+Was Euch begegnet ist: %d
+Angezeigt: %s
 Wo
+Hier gibt es noch nichts zu zeigen.
 Seite
 Weiter
 Buchstabe
 Nach Name
 Nach Preis
+Zeigen: %s
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
+Der Feldführer hängt unter dem Spielmenü: Fische, Kräuter, Erze und Häute, wo jedes zu finden ist und was sich lohnt. Oder gebt ihm in den Tastaturbelegungen des Spiels einen eigenen Knopf.
+Feldführer füllt den Bildschirm
+der Feldführer öffnet sich über den ganzen Bildschirm und wird größer gezeichnet; aus ist er ein Fenster über etwa zwei Drittel des Bildschirms
+Feldführer-Text im Vollbild
+wie viel größer Text, Zeilen und Symbole des Feldführers gezeichnet werden, wenn er den Bildschirm füllt, in Prozent ihrer Größe als Fenster
+Aussehen des Feldführers
+die dunkle Seite des HUD oder Pergament mit dunkler Tinte, wie die Bücher und Questseiten des Spiels
+Größe des Feldführers
+wie groß der Feldführer gezeichnet wird, in Prozent der Interface-Skalierung des Spiels (100 ist die Größe der Spielfenster)
 öffnet oder schließt den Feldführer: Fische, Kräuter, Erz und Leder, wo sie zu finden sind und was sie einbringen, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand
+Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
+Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Sein Makro oder seine Tastenbelegung öffnet ihn.
+Kein Platz für ein weiteres Makro, daher hat der Feldführer noch keine Taste.
+Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
+Legt erst ab, was Ihr in der Hand haltet.
+Das Spiel wollte den Feldführer nicht auf Eure Leiste legen.
+Der Feldführer liegt auf Eurer Leiste, Seite %d: %s.
+Der Feldführer liegt schon auf Eurer Leiste, Seite %d: %s.
+Feldführer-Taste auf Eurer Leiste
+einmal pro Charakter kommt ein Feldführer-Makro auf den ersten freien Platz Eurer Gamepad-Leisten; nichts darauf wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es unten (/cchud guidebar legt es wieder hin)
+legt die Feldführer-Taste auf den ersten freien Platz Eurer Gamepad-Leisten (nichts darauf wird verschoben oder überschrieben)
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -1740,6 +1784,7 @@ Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: die Angelanzeige z
 Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.
 Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.
 Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.
+„%s“
 Na, was haben wir denn da?
 Beim Licht, da ist ja was Neues!
 Och, was bist du denn für einer?
@@ -1956,7 +2001,6 @@ Seine Geschichte ist zu Ende. Wie hat sie wohl begonnen?
 „%s“ ist geschafft. War es den Preis wert?
 „%s“ ist erledigt. Jemand hat jetzt einen besseren Tag.
 „%s“ ist erledigt. Was jetzt wohl aus ihnen wird?
-„%s“
 Damit stehen %d davon in meinem Journal.
 Den ersten davon in meinem Journal gab es hier: %s.
 Mein schwerster davon ist noch immer %s, geangelt hier: %s.
@@ -1984,6 +2028,15 @@ Richturteil
 Große Momente: wo
 ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neueste am nächsten daran und die älteren darüber aufsteigend, während sie verblassen, oder einzeln in der Mitte
 zeigt, wie ein großer Moment aussieht und sich anfühlt
+Die Geschichten gibt es vorerst nur auf Englisch.
+Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).
+Geschichten warten, bis du nicht mehr im Kampf bist.
+Gerade fällt deinem Charakter keine Geschichte ein.
+Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.
+Geschichte: anhalten, weiter oder jetzt eine erzählen
+Geschichte: nicht jetzt
+die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen
+die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben
 gesammelt
 über einen anderen Gegenstand gesammelt
 noch nicht gesammelt

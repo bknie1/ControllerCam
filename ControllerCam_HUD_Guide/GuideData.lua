@@ -22,6 +22,10 @@ local STRANGLETHORN, SWAMP, WESTFALL, WETLANDS = 1434, 1435, 1436, 1437
 local D = {}
 ns.GuideData = D
 
+-- Cloth: no skill gathers it, anyone can loot it. { the cloth, the levels of the humanoids said to carry it }
+D.CLOTH = { { 2589, 5, 20 }, { 2592, 15, 30 }, { 4306, 25, 45 }, { 4338, 40, 52 }, { 14047, 50, 60 }, { 14256 },
+            { 14342 } }
+
 -- The zones' names in English, for when the game gives no name for a map number
 D.ZONES = {
     [DUROTAR] = "Durotar", [MULGORE] = "Mulgore", [BARRENS] = "The Barrens", [TELDRASSIL] = "Teldrassil",

@@ -147,7 +147,8 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 | `ControllerCam_HUD_Compass` | Compass | 84 KB | `compass` | ControllerCam_HUD |
 | `ControllerCam_HUD_Fishing` | Fishing, FishLore, FishLog, FishPanel, FishGame, FishJournal | 193 KB | `fishMode`, `fishJournal`, `fishPanel` | ControllerCam_HUD |
 | `ControllerCam_HUD_Guide` (field guide: where things are found, what they pay, what is worth your time) | GuideData, Guide, GuideWindow | not measured yet | `fieldGuide` | ControllerCam_HUD |
-| `ControllerCam_HUD_Narrative` | Narrative, Remarks, Commentary | 158 KB | `narrative` | ControllerCam_HUD |
+| `ControllerCam_HUD_Narrative` | Narrative, Stage, Remarks, Commentary | 158 KB (before the stage) | `narrative` | ControllerCam_HUD |
+| `ControllerCam_HUD_Stories` (your character's wider voice, thoughts on each place, and the tales they recall; see docs/narrative) | Stories, and a Voice_ and a Tales_ file for each people, Tales_World, Tales_Horde, Tales_Alliance, and the tales of each zone in Tales_Kalimdor and Tales_Eastern: only the files that match your character keep their lines in memory | not measured yet | `stories` | ControllerCam_HUD, ControllerCam_HUD_Narrative (told on its stage, in the commentary's voice) |
 | `ControllerCam_HUD_Campfire` | Campfire | 105 KB | `campScene` | ControllerCam_HUD |
 | `ControllerCam_HUD_Flights` (flight bar, flight game, flight film) | Flights, FlightGame, Ride | 224 KB | `flights`, `flightScene`, `flightGame` | ControllerCam_HUD, ControllerCam_HUD_Campfire (the flight film uses the camp fire's) |
 

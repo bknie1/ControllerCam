@@ -48,11 +48,13 @@ with a fishing pole in your hands: your interact button to cast your line whenev
 Fish journal
 every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)
 Field guide
-a book of every fish, herb, ore and hide: where each is found (by repute, and by what you take yourself, counted place by place), the skill it takes and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
+a book of everything you come across: every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
 Fishing interface
 with a fishing pole in your hands: the fish of the water you stand at (the ones you have not landed here stay hidden), your Fishing skill and what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches
 Narrative: characters in the windows
 every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet
+Stories your character recalls
+your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on
 Campfire scene
 sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it
 Flights: time and countdown
@@ -586,6 +588,10 @@ every step of your quests goes to party chat (Bloody Bone Necklaces: 4/25), not 
 Keep what your quests need
 an item a quest in your log still asks for, or one that starts a quest you can still do, is marked Quest: never sold or put up for auction for you
 say a recommended order for your quests: hand in what is ready, then the nearest you can do alone, then the rest
+Party member
+Whole party
+Show which quests your party shares
+in a party, a quest someone else is on too is marked: their names beside it in the quest list, in class colours, and a square in each one's colour before its name in the quest log
 Not in combat.
 This client has no gamepad bars.
 This client does not let addons change it; use Edit Mode.
@@ -858,6 +864,8 @@ Cooldown Manager
 the game's Cooldown Manager
 Personal Resource Display
 your health and power under your character
+The game's swing timer bars
+the game's own swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer reads them, so it needs them on, and fades them out of sight while its own bars show
 Bank takes reagents by itself
 the game's option for the bank
 Tooltip when a buff starts
@@ -1343,11 +1351,18 @@ none in your %d here
 by repute
 needs %s %d
 some get away below %d
+Spots you know on this map: %d. The nearest is %d yards off.
+Spots you know: %d, the most of them in %s.
+By repute, off humanoids of about level %d to %d.
+No place noted yet. Loot one, and the guide remembers where.
 Beasts are everywhere: no one place is best.
 Nobody has told the guide where. Take one, and it will remember the place.
 %d in the bank
 %d on your other characters
 You hold %d
+Taken from: %s
+Goes into: %s
+Sold by: %s
 %s: not learned on this character
 Needs %s %d (yours: %d)
 usually %s
@@ -1367,16 +1382,45 @@ Money
 Herbs
 Ore
 Hides
+Cloth
+Items
+everything
+within your skill
+taken by you
 By repute: what gatherers say of the old world. What you take yourself sets it right.
+What you have come across: %d
+Showing: %s
 Where
+Nothing to show here yet.
 Page
 Further
 Letter
 By name
 By price
+Show: %s
 Switch the farm list on first, in the HUD's options.
 The field guide has nothing by that name.
+The Field guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings.
+Field guide fills the screen
+the field guide opens over the whole screen, drawn larger; off, it is a window over about two thirds of the screen
+Field guide text, filling the screen
+how much larger the field guide's text, rows and icons are drawn when it fills the screen, in percent of their size as a window
+Field guide look
+the HUD's dark page, or parchment with dark ink, like the game's books and quest pages
+Field guide size
+how large the field guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)
 open or close the field guide: fish, herbs, ore and hides, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item
+No empty place on your gamepad bars. The Field guide macro is in your macros: put it where you like.
+This game has no gamepad bars to put the Field guide on. Its macro or key binding opens it.
+No room for another macro, so the Field guide has no button yet.
+Your bars can't be changed in a fight. Try again after it.
+Put down what you're holding first.
+The game would not put the Field guide on your bar.
+The Field guide is on your bar, page %d: %s.
+The Field guide is already on your bar, page %d: %s.
+Field guide button on your bar
+once on each character, a Field guide macro goes into the first empty place on your gamepad bars; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)
+put the Field guide's button on the first empty place of your gamepad bars (nothing on them is moved or written over)
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)
@@ -1740,6 +1784,7 @@ Kinds landed: %d. Every water hides a few more: the fishing panel shows a ? for 
 Kinds landed: %d. Every water has fish of its own.
 Rested by the fire: the next %d experience from kills comes double.
 No rest saved up. A night at an inn or in a city, and kills give double experience for a while.
+“%s”
 Well now, what have we here?
 Light's grace, there's a new one!
 Och, now what're you, then?
@@ -1956,7 +2001,6 @@ That's the end of its story. How did it begin?
 “%s” is finished. Was it worth what it took?
 “%s”, finished. Someone's day just got better.
 “%s”, done. I wonder what happens to them now.
-“%s”
 That makes %d of these in my journal.
 My journal's first of these came from %s.
 My heaviest of these is still %s, landed at %s.
@@ -1984,6 +2028,15 @@ Judgement
 Big moments: where
 a block just above the cooldown callouts on the right of your character, the newest nearest them and the older ones moving up over it as they fade, or one at a time in the middle
 show what a big moment looks and feels like
+Stories are written in English only for now.
+Stories are off: /cchud stories on (they need the narrative on too).
+Stories wait until you are out of combat.
+No story comes to mind just now.
+Stories are put off for half an hour. /cchud story tells one sooner.
+Story: pause, go on, or tell one now
+Story: not now
+pause the story being told or go on with it; with none, tell one now
+stop the story being told and put stories off for half an hour
 collected
 collected from another item
 not collected yet

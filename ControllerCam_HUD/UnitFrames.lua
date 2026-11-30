@@ -871,7 +871,9 @@ end
 -- Gently, and within bounds whatever range your camera has:
 --   * they move by how much you grow on screen, not by their whole distance from the middle (FOLLOW.gain);
 --   * pulling the camera away brings them in only so far (FOLLOW.inward), never onto your character;
---   * coming closer than FOLLOW.near, or into first person, holds them where they were at that distance;
+--   * coming closer than FOLLOW.near holds them where they were at that distance;
+--   * in first person there is no character on screen to make room for: they go only as far out as at
+--     FOLLOW.firstAs, and never in from your own place;
 --   * they never leave the screen: their drawing keeps FOLLOW.margin to every edge;
 --   * they stop short of a party or raid frame (FOLLOW.clear from it): in first person they came out as far as
 --     the party frames at the screen's left and lay over them;
@@ -895,7 +897,8 @@ ns.RegisterSetting({
     label = "Health on the target bar", tip = "the health left (12.3k) and the percent on the target and focus bars; a compact target shows the percent alone",
 })
 local FOLLOW = { gain = 0.35, inward = -0.25, near = 3, margin = 24, rate = 2.5, nudge = 60,
-                 clear = 12, reach = 40, look = 0.5 }
+                 clear = 12, reach = 40, look = 0.5, first = 1, firstAs = 6 }
+-- first: closer than this (yards) is first person; firstAs: the distance the bars go by there
 -- clear: this far from a party frame at the least; reach: the bars' figures and the pet's bar are drawn this far
 -- to the left of the bars' own frame; look: the party frames' places are asked for this often (seconds)
 -- nudge: a little further out still as the camera comes in, up to this much (about four of the bars' widths) by
@@ -909,12 +912,14 @@ local function CameraDistance()
 end
 UF.CameraDistance = CameraDistance
 
--- The distance the bars go by: the camera's, with first person and anything closer than FOLLOW.near held at near
+-- The distance the bars go by: the camera's, with anything closer than FOLLOW.near held at near, and first
+-- person taken as FOLLOW.firstAs (the second answer: whether this is first person)
 local function FollowDistance()
     if not GetCameraZoom then return nil end
     local ok, z = pcall(GetCameraZoom)
     if not ok or type(z) ~= "number" or ns.IsSecret(z) then return nil end
-    return math.max(z, FOLLOW.near)
+    if z < FOLLOW.first then return FOLLOW.firstAs, true end
+    return math.max(z, FOLLOW.near), false
 end
 
 local function Within(v, lo, hi)
@@ -952,10 +957,12 @@ function UF:Follow(dt)
     local f = self.frames.vertical
     if not (f and f.on) then return end
     local tx, ty = 0, 0
-    local z = ns.db.followZoom and not ns.arranging and FollowDistance()
+    local z, first
+    if ns.db.followZoom and not ns.arranging then z, first = FollowDistance() end
     if z then
         if not ns.db.followRef then ns.db.followRef = z end
-        local grow = math.max(FOLLOW.inward, (math.max(ns.db.followRef, FOLLOW.near) / z - 1) * FOLLOW.gain)
+        local grow = math.max(first and 0 or FOLLOW.inward,
+                              (math.max(ns.db.followRef, FOLLOW.near) / z - 1) * FOLLOW.gain)
         local cx, cy = f.mover:GetCenter()
         local ux, uy = UIParent:GetCenter()
         if type(cx) == "number" and type(ux) == "number" then

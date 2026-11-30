@@ -11,7 +11,8 @@
 --   * the camp fire's scene: you, by the fire (the rest you have saved up);
 --   * the auction house's Market: the Broker, and a profession's window: The Mentor (their own panels,
 --     AuctionPanel.lua and Levelling.lua, ask N.On() whether to be characters or plain).
--- And you, now and then, on what just happened: Commentary.lua, with its lines in Remarks.lua.
+-- And you, now and then, on what just happened: Commentary.lua, with its lines in Remarks.lua. What is told
+-- across the screen like a dialogue (a story you recall) stands on the stage: Stage.lua.
 -- One switch: with it off every window is plain and quiet (no portraits, no names, no voices, plain words).
 -- Only shows: nothing of the game's windows is changed; each card is a child of its window, so it goes with it.
 
@@ -825,6 +826,8 @@ function N.Describe()
     end
     table.sort(out)
     local more = ns.Commentary and ("; " .. ns.Commentary.Describe()) or ""
+    if ns.Stage then more = more .. "; " .. ns.Stage.Describe() end
+    if ns.Stories then more = more .. "; " .. ns.Stories.Describe() end
     return ("on %s, race %s; %s"):format(tostring(N.On()), tostring(N.Race()),
         #out > 0 and table.concat(out, "; ") or "nobody speaking") .. more
 end

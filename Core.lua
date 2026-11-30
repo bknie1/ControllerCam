@@ -29,7 +29,6 @@ ns.SITUATION_LABEL = {
 
 local DEFAULT_EXIT_DELAY = 1.5
 local TICK = 0.5
-local BASE_ZOOM = 15          -- yards at cameraDistanceMaxZoomFactor 1
 local CONFLICTS = { "DynamicCam" }
 
 local db
@@ -521,14 +520,14 @@ local function SetOne(cvar, value)
     return true
 end
 
-local function MaxZoom(desired)
-    local f = tonumber(desired.cameraDistanceMaxZoomFactor) or tonumber(GetCVar("cameraDistanceMaxZoomFactor"))
-    if f then return f * BASE_ZOOM end
+-- As far out as the game goes, in every profile; only ever raised
+local function OpenZoom()
+    local room = ns.ZOOM_ROOM
+    local cur = tonumber(GetCVar(room.cvar))
+    if cur and cur < room.value then SetOne(room.cvar, ns.FormatNumber(room.value)) end
 end
 
-local function SetZoom(target, desired)
-    local max = MaxZoom(desired)
-    if max and target > max then target = max end
+local function SetZoom(target)
     local cur = tonumber(G("GetCameraZoom"))
     if not cur then return end
     local diff = target - cur
@@ -793,9 +792,10 @@ local function Apply(id, withZoom)
     end
     EnforceMotion(needsMotion)            -- first: the offset and friends are ignored while these are on
     for cvar, value in pairs(desired) do SetFollowed(cvar, value) end
+    OpenZoom()
     local fov = FovName()
     if fov and not Following(follows, fov) then GiveBackFov() end
-    if withZoom and zoom and not held then SetZoom(zoom, desired) end
+    if withZoom and zoom and not held then SetZoom(zoom) end
 
     follow = follows
     for _, one in ipairs(follow) do one.last = tonumber(desired[one.cvar]) end
@@ -977,7 +977,7 @@ function ns.TargetZoom()
         lostAt = nil
         if not closer and cur and cur > want + 0.5 then
             closer = { from = cur, to = want }
-            SetZoom(want, {})
+            SetZoom(want)
             ns.closerCount = (ns.closerCount or 0) + 1
         end
         return
@@ -985,7 +985,7 @@ function ns.TargetZoom()
     if not closer then return end
     lostAt = lostAt or GetTime()
     if blocked or GetTime() - lostAt >= TARGET_LET_GO then
-        if cur and math.abs(cur - closer.to) < 1.0 then SetZoom(closer.from, {}) end   -- (zoomed yourself: stays)
+        if cur and math.abs(cur - closer.to) < 1.0 then SetZoom(closer.from) end   -- (zoomed yourself: stays)
         closer, lostAt = nil, nil
     end
 end
@@ -1092,7 +1092,7 @@ function ns.GetDB() return db end
 -- Saved data
 ---------------------------------------------------------------------------
 local function KnownCVars()
-    local set = {}
+    local set = { [ns.ZOOM_ROOM.cvar] = true }
     for _, s in ipairs(ns.SETTINGS) do
         for _, c in ipairs(s.cvars or {}) do set[c] = true end
     end

@@ -1658,21 +1658,45 @@ function V:MerchantButton(show)
             L["sell what a vendor pays best for: junk, and what the auction house would not do better with (listed and confirmed first); what is worth more at the auction house or still needed by your professions stays"],
             function() V:SmartSell() end)
         b:SetWidth(96)
-        -- in the row of the merchant's tabs, after its last one (Merchant, Buyback): the bottom of the window is
-        -- full (repairs, Sell Junk, the item to buy back), and the game's own buttons stay as they are
-        local last
-        for i = 1, 4 do
-            local tab = _G["MerchantFrameTab" .. i]
-            if type(tab) == "table" and tab.GetObjectType then last = tab end
-        end
-        if last then
-            b:SetPoint("LEFT", last, "RIGHT", 6, 0)
-        else
-            b:SetPoint("TOPRIGHT", merchant, "BOTTOMRIGHT", -8, -4)
-        end
         self.smartButton = b
     end
     self.smartButton:Show()
+    self:PlaceSmart()
+    if C_Timer and C_Timer.After then           -- (once more, when the window and its tab prompts are laid out)
+        C_Timer.After(0.3, ns.Protect(function() if V.merchantOpen then V:PlaceSmart() end end))
+    end
+end
+
+-- Smart sell stands in the row of the merchant's tabs, after its last one (Merchant, Buyback): the bottom of the
+-- window is full (repairs, Sell Junk, the item to buy back), and the game's own buttons stay as they are.
+-- With a controller the game shows the button that turns to the next tab (RB) just after the last tab: Smart
+-- sell then stands to the right of that prompt, not under it.
+V.TAB_PROMPT = 26             -- that prompt's width, where the game does not say
+function V:PlaceSmart()
+    local b, merchant = self.smartButton, _G.MerchantFrame
+    if not (b and type(merchant) == "table") then return end
+    local last
+    for i = 1, 4 do
+        local tab = _G["MerchantFrameTab" .. i]
+        if type(tab) == "table" and tab.GetObjectType then last = tab end
+    end
+    b:ClearAllPoints()
+    if not last then
+        b:SetPoint("TOPRIGHT", merchant, "BOTTOMRIGHT", -8, -4)
+        return
+    end
+    local gap = 6
+    local prompt = _G.MerchantFrameTabIndicatorsRightTabButton
+    if type(prompt) == "table" and ns.ShownPlain(prompt) then
+        local to, from = Edge(prompt, "GetRight"), Edge(last, "GetRight")
+        local past = to and from and (to - from) or nil
+        if not (past and past > 0 and past < 200) then           -- (not measured: the prompt after a small gap)
+            past = 6 + (Edge(prompt, "GetWidth") or V.TAB_PROMPT)
+        end
+        gap = past + 8
+    end
+    b:SetPoint("LEFT", last, "RIGHT", gap, 0)
+    self.smartGap = gap
 end
 
 function V:Deposit(quiet)

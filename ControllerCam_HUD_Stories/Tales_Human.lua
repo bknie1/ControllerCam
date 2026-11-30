@@ -1,0 +1,301 @@
+-- Tales_Human.lua
+-- What an ordinary person of Stormwind grew up hearing, or has been told since.
+-- (How these are written: docs/narrative/WRITING.md. Checked by docs/narrative/check_voice.py.)
+-- An id never changes once written: it is how the game remembers that a tale was told.
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.Wants("Human") then return end
+
+S.Shelf("Human", {
+    { id = "green_men", title = "Green Giants in the Morass", at = 1419,
+      "The old folk of Elwynn begin the First War with hunters, not soldiers. Men who went after game in the Black Morass came home with tales of green giants with tusks and axes, and the taverns laughed them out of the door.",
+      "Then the hunters stopped coming home at all. Farms on the eastern edge of the forest burned, one night after another, and families came down the road with handcarts, saying what the hunters had said, only without the jokes.",
+      "Soldiers went east to put a stop to it and found the raiders had already gone round them. By the time the city believed the tale, every village between the swamp and the walls had seen the fires.",
+      "Nobody laughs at a hunter's story in Elwynn now. When somebody comes in from the woods with a tale that cannot be true, the old folk pour him a drink and make him tell it twice, slowly.",
+      ask = "How strange would a report have to be before you stopped laughing and started packing?" },
+
+    { id = "first_loaf", title = "The First Loaf",
+      "Harvest folk keep a custom about the first loaf from the new flour, the story goes: it is never eaten at home. It is broken at the door and handed to whoever comes up the lane next, stranger or neighbour, and the family eat after.",
+      "Ask why and each village has its own answer. Thanks to the Light, says one. Proof that the new harvest is wholesome, says the next. An old woman near Goldshire said it was so nobody could call the household mean, at least for that year.",
+      "A tinker who walks the villages at harvest claims he has eaten more first loaves than anyone in the kingdom, and that he times his rounds by the mills. The villages know this perfectly well. They save him the heel.",
+      ask = "Who would you hope to see coming up the lane, if your first loaf had to go to them?" },
+
+    { id = "llane", title = "The King in His Own Keep", at = 1453,
+      "Ask in Old Town how King Llane died and voices drop, as if the Keep might hear. Not on the walls, they say, and not with a sword in his hand. He was killed in his own rooms by a half-orc woman he had trusted.",
+      "She had been about the court a long while, people say, carrying word between the kingdom and those who knew the orcs. Some tell it that her masters made her do it. Some say she chose. Nobody in Old Town has met anyone who knows which.",
+      "With the king gone the city did not last. His son was a small boy then, taken out with the rest. He grew up to be the king who has now gone missing in his turn, and the old women do not like to set the two stories side by side.",
+      ask = "What does it do to a city to lose two kings, one to a knife and one to silence?" },
+
+    { id = "miller", title = "The Miller's Thumb",
+      "Every village says its miller has a golden thumb, meaning he rests it on the scale while he weighs your flour. A miller near Goldshire grew so tired of hearing it that he took to weighing with both hands in his apron pockets.",
+      "His customers trusted him no more for it. Now, they said, nobody could see what he was doing with his thumbs. He has gone back to weighing the ordinary way, and charges a little extra, he says, for the entertainment.",
+      ask = "What can an honest person do when everyone already expects the worst of their trade?" },
+
+    { id = "quay", title = "The Last Boats", at = 1453,
+      "Sailors tell the fall of Stormwind from the water's edge, since that is where they stood. With the king dead and the walls going, Lothar, his commander and oldest friend, sent word through the city: everyone who could walk, to the shore.",
+      "Anything that floated was taken. Fishing smacks, river barges, a merchantman with half its sails, rowing boats tied in strings behind the bigger ships. Furniture was left on the stones, and the dogs, which the old folk still mention first.",
+      "The king's son went aboard among the crowd, a boy holding somebody's hand. Lothar went last, people say, though people say that of every commander. What is sure is that the boats sailed north with the smoke behind them.",
+      "Lordaeron took them in, in the end. But on the night they sailed, nobody aboard knew it would. They knew only that home was burning and that the sea, for once, was the safe direction.",
+      ask = "With room on the boat for people but not their things, what would you have argued to bring?" },
+
+    { id = "kobolds", title = "What the Candles Are For", at = 1429,
+      "Everyone in Elwynn knows that kobolds wear candles on their heads and will fight you for one. Miners who have worked the Jasperlode and the Fargodeep have a notion about it that the rest of the forest prefers not to hear.",
+      "A kobold, they say, is not afraid of you. It is afraid of the dark, more than of anything, and it guards that little flame the way a sailor guards the last cask of water. It digs deep, and keeps its candle lit the whole way down.",
+      "So the miners wonder what a creature born underground met down there that frightened it into carrying light. They have never found out. They have never wanted to dig deep enough to find out, either.",
+      ask = "What would you have to have seen to stay afraid of the dark for the rest of your life?" },
+
+    { id = "raised_north", title = "Children of the North Country",
+      "A good many people in Stormwind learned to walk on Lordaeron's floors. The children of the exile grew up in the north while their parents fought, picking up northern songs, northern games and a way with vowels their grandparents tried to cure.",
+      "When the city was rebuilt, most came home. Some had married northerners by then, or found work, or simply liked it there, and stayed. Their old playmates in Stormwind would rather not wonder where those ones are now.",
+      ask = "Which country is home to a child who was carried out of one and raised in another?" },
+
+    { id = "lothar_game", title = "Lothar and the Warchief", at = 1428,
+      "Most children in Elwynn have played it in the lanes: one is Lothar, one is Doomhammer, and everyone else is the two armies at the foot of the black mountain. The game has one rule that grown-ups find odd. Lothar must fall.",
+      "That is how it went, after all. Lothar had chased the Horde home to its own mountain, the old soldiers say, when the orc Warchief came out to meet him, and the hammer won. A game does not get to change that.",
+      "So the child playing Lothar goes down, and somebody else picks up the stick he dropped and leads the charge. That part is always fought over. Nobody wants to be Lothar, and everybody wants to be the one who picks up the sword.",
+      ask = "Why would children rather play the one who carried on than the one who fell?" },
+
+    { id = "ferryman", title = "The Ferryman's Fare",
+      "A ferryman's rule, they say along the rivers: the fare across is paid on the near bank, and so is the fare back. Passengers always ask why they should pay for a trip home they may never take.",
+      "His answer, as it is told, never changes. People who have paid for the way back tend to come back. He has carried soldiers, pedlars and at least one runaway bride, and swears the ones who paid both ways mostly did.",
+      ask = "Would paying for the road home make you more likely to take it?" },
+
+    { id = "portal_shut", title = "The Gate That Would Not Stay Shut", at = 1419,
+      "Stormwind's ordinary folk took the end of the Second War to be the end of the orcs. The Horde was beaten and herded into camps, and the wizards broke the great gate in the Black Morass so that no more could come through. That, people said, was that.",
+      "It was not. The story goes that the gate was found open again not long after, and that orcs came through it in a new wave, not to conquer this time but hunting for certain old and dangerous things to take back to their own world.",
+      "The kings decided to finish it. An army went through after them into the orcs' world, they say, under a paladin of Lordaeron with a young wizard beside him, meaning to shut the door from the far side for good.",
+      "The door did shut. The army was on the other side of it. People in Stormwind say this as if it were a riddle with an answer, and when you ask for the answer they go and see about the kettle.",
+      ask = "Can a door be called closed for good when nobody knows what is still on the other side?" },
+
+    { id = "pumpkins", title = "The Pumpkin Judge", at = 1429,
+      "Round Brackwell they still laugh about the year the pumpkins were judged by a pedlar. The farms there compare pumpkins every autumn, and the judging goes to whoever was not quick enough to refuse. That year it was a stranger.",
+      "He gave every pumpkin first prize. The growers were so offended that they made common cause and chased him to the Goldshire road, and for once there was peace among the pumpkin farms. The pedlar now claims he planned it.",
+      ask = "Is there a judge alive who could please every grower at a harvest fair?" },
+
+    { id = "masons_marks", title = "The Marks on the Stones", at = 1453,
+      "A stonemason will tell you, if you buy the drink, that every mason cuts a mark of his own on the stones he dresses, on a face that goes inward where no one will see it. That way, the saying goes, the wall knows whose work it is.",
+      "So Stormwind's walls are full of marks, by that reckoning, and a fair share of them belong to men who now wear red masks on the Westfall roads. The city sleeps inside the signatures of people it will not let through its gate.",
+      ask = "If you could read every hidden mark in a city's walls, whose names would you expect to find?" },
+
+    { id = "riot", title = "Stones in the Trade District", at = 1453,
+      "Stallholders in the Trade District have their own way of telling the masons' riot, since it happened under their awnings. The guild came up from the building yards with tools still in their belts, wanting the nobles to come out and settle.",
+      "Nobody came out. Somebody threw the first stone, and nobody agrees who: the masons say a guard, the guards say a mason. After that it was hammers and pikes in a street full of apples and cloth, and people died who had only come to market.",
+      "Afterwards the guild was driven out through the gates of the city it had just finished building. The stallholders swept up. A few of them keep a chipped cobble from that day on a shelf, and cannot quite say what for.",
+      ask = "When two sides come to blows in a market, who answers for the people who only came to buy bread?" },
+
+    { id = "vancleef", title = "The Master Mason", at = 1436,
+      "Westfall farmers say the name the way you would touch a bruise: Edwin VanCleef. He was master of the Stonemasons' Guild when it rebuilt Stormwind, and the men who worked under him swore nobody in the kingdom was better with a plumb line.",
+      "When the nobles would not pay and the riot was over, it was VanCleef who led the guild away. He swore the city would pay in the end, by the Westfall telling, one way or another, and he has had a long while since to think about which way.",
+      "The guild became the Defias Brotherhood, and the Brotherhood grew. Hungry farmhands joined it, and men who had lost their land, and some who simply liked the mask. It holds Moonbrook now, and the roads, and slips into Elwynn after dark.",
+      "VanCleef's face has not been seen, by anyone who will admit it, since he left the city. People say he keeps to some hole in the ground in Westfall, an old mine perhaps, and that every errand the Brotherhood runs leads back there in the end.",
+      "Westfall has no love for him. Yet even here, when a wall comes down and must be put up again, somebody will say, quietly, that this was never a problem when the masons were about.",
+      ask = "Was there a moment when VanCleef could still have been paid off, and who should have seen it?" },
+
+    { id = "horseshoe", title = "Iron over the Door",
+      "In Elwynn a horseshoe goes over the door with its ends turned up, so the luck stays in. Turned down, it pours the luck over whoever walks through. Smiths hang theirs ends down, and nobody had ever had a straight answer why.",
+      "A smith in Goldshire was asked at last by a child, and thought about it. Luck kept in a shoe is only stored, he said. Luck poured out lands on somebody. The child said that sounded like an excuse. The smith agreed that it did.",
+      ask = "Is luck better kept for yourself or poured over whoever comes through the door?" },
+
+    { id = "journey", title = "A Journey of State", at = 1453,
+      "Heralds read it out from the Keep steps like any royal outing, they say: King Varian was setting out on a journey of state, and the kingdom would be in good hands till he came back. People waved. Then there was no word, and no word became the news.",
+      "Every street has its guess. A storm at sea. A fever on the road, and a king lying ill somewhere under a name not his own. A man tired of the crown who simply kept riding. People offer their guess and defend it as if they had been there.",
+      "The Keep says only that the search goes on. A boy wears the crown meanwhile, and in the taverns people still drink to the king without saying which one, as if the kingdom had left its door on the latch.",
+      ask = "How long should a kingdom keep a place laid for someone who has not sent word?" },
+
+    { id = "regent", title = "The Man Beside the Throne", at = 1453,
+      "Those who have been inside the Keep with a petition all say the same of Highlord Bolvar Fordragon. He governs the kingdom as regent, a paladin and a soldier's soldier, and he hears every case, they say, standing beside the throne, never in it.",
+      "The boy king is there too, small under all that stone and banner, listening. Petitioners are divided on whether the Highlord's habit is humility or caution. Either way, none of them claims to have seen him sit down.",
+      ask = "What does a man show by refusing a seat he could take without anyone objecting?" },
+
+    { id = "two_brothers", title = "Two Brothers of Westfall", at = 1436,
+      "In Westfall they tell of two brothers left a farm with no harvest on it and no buyer for the land. The elder said they should hold on and wait for better years. The younger said no better years were coming, and he was the one who could count.",
+      "So the younger went to the Brotherhood, which fed its own and asked no questions, and the elder walked to Sentinel Hill and took up a pitchfork with the militia. Their mother stayed on the farm and set out two bowls at supper anyway.",
+      "They met on the road once, the story goes, one in a red mask and one with the militia's armband, both with a knife. Neither moved for a long while. Then each went on as if he had seen nobody, and neither ever told his own side.",
+      "That is where most tellers stop. Some add that the mother still walks out to the road in the evenings. Which son she is watching for, she has never said, and those who tell it have learned not to ask.",
+      ask = "When a family splits down a line like that, what still holds it together, if anything?" },
+
+    { id = "boys_name", title = "A Name to Grow Into", at = 1453,
+      "Anyone in the city can tell you whom the boy king is named for. Anduin was Lothar's own first name, and the king who is missing gave it to his son in memory of the man who led him out of the burning city and later fell for the Alliance.",
+      "Mothers in Old Town think it a heavy thing to hang on a child, and say so over the washing. The old soldiers think it exactly right, and that the boy will hear the story so often he will have no choice but to live up to it.",
+      ask = "Does a famous name help a child become someone, or only tell him who he is expected to be?" },
+
+    { id = "tower", title = "Three Boys and a Tower", at = 1430,
+      "Children in Duskwood are hushed with the tower in the pass, and children in Elwynn with the man who lived in it. Medivh was his name. A great wizard, people say, and when he was a boy his closest friends were Prince Llane and young Anduin Lothar.",
+      "Then something went wrong in him. The old folk do not pretend to know what. They say only that it was Medivh who opened the way for the orcs, and that his old friends found it out far too late to stop the war he had let in.",
+      "In the end Lothar climbed that tower with a young wizard at his side, and came down again without his friend. Nobody who tells the story claims to know what was said at the top. Everyone who tells it has decided anyway.",
+      "Children in Elwynn dare each other to say the wizard's name three times at the edge of the Duskwood road after dark. Nobody ever finishes. Somebody's mother always seems to call them in just before the third.",
+      ask = "How does a friend fail to see what is happening to a friend, when it happens in front of him?" },
+
+    { id = "herb_wife", title = "Fevers and Sorrows",
+      "Ask in the villages whom to see about a fever and you hear the herb wife named before the priest, and the priest knows it. In one village, they say, the two settled it between them: she takes fevers, he takes sorrows, and broken bones are shared.",
+      "She grows peacebloom by her door and silverleaf by the well and sells neither. Take what you need, she says, but tell her what it is for. She will say if you have the wrong herb, and now and then if you have the wrong trouble.",
+      ask = "Who would you go to first, the healer who knows herbs or the one who knows people?" },
+
+    { id = "dusk_family", title = "The Family from Darkshire", at = 1431,
+      "A carter in Goldshire told me about the family that moved up from Darkshire to a farm on the Elwynn side. Good neighbours, he said, hard workers, and all their first summer they barred every shutter at sunset, though Elwynn's nights are quiet.",
+      "Over cider the father would talk about home a little. The dead out of the graveyard he took in his stride. What he would not describe was the howling in the deep wood, which he said was not quite a wolf's, and came from something that ran upright.",
+      "The carter laughed it off, until he noticed that the family's dogs, raised in Duskwood, never once barked at night. They only stood at the door with their ears flat, listening south.",
+      ask = "What would make a dog born in a dark wood too wary to bark?" },
+
+    { id = "sergeant", title = "The Silver on the Table", at = 1429,
+      "When a recruiting sergeant comes to Goldshire with his drum, mothers lock the cellar doors and sons find reasons to be in the square. He buys a round, tells a story about the Second War, and lays a silver piece on the table, face up.",
+      "Whoever picks up the silver belongs to the king, the old saying goes, and the sergeant is careful never to say so. He only leaves it lying there. Young people have been known to sit on their hands all evening.",
+      "One autumn a sergeant left the village with no recruits and no silver either. Next morning it turned up on the chapel step with a note: “For the Westfall farmers.” He was heard laughing about it on the road, and nobody believed he minded much.",
+      ask = "What would make a stranger's coin on the table look like a choice rather than a trap?" },
+
+    { id = "redridge", title = "The Ones Who Stayed Out", at = 1433,
+      "Lakeshire tells the end of the Second War differently from the capital. In the city, every orc was beaten and shut in a camp. In Lakeshire they could see the smoke. Not all of the Blackrock clan went to the camps. Some of it went into the mountains.",
+      "Shepherds in the Redridge hills used to graze their flocks right up to the ridgelines, the townsfolk say. Now the flocks keep to the valley, and a good year is measured by how few sheep went up the hill and did not come down.",
+      "An old soldier in the Lakeshire inn put it this way: a beaten army is no danger. An army that has been beaten and will not believe it is the most dangerous thing there is, because it has nothing left to lose but the argument.",
+      ask = "How do you make peace with an enemy who has never agreed that the war ended?" },
+
+    { id = "knee", title = "The Knee That Knew the Weather", at = 1429,
+      "There was an old man near Eastvale, the farmers say, whose knee knew the weather. It was so reliable that farms for miles waited on his word before cutting their hay, and a boy ran from gate to gate to carry it.",
+      "One summer he said rain, the sky stayed blue all week, and the hay stood uncut. He had only knocked the knee on a stile, it came out. He was forgiven, but afterwards the farmers asked which way he had walked that morning before they believed a word.",
+      ask = "How much of what we trust as wisdom is somebody's sore knee?" },
+
+    { id = "kurzen", title = "The Colonel in the Jungle", at = 1434,
+      "Stormwind's recruits hear of Colonel Kurzen sooner or later, usually as a warning. He was sent into Stranglethorn with the kingdom's soldiers to deal with the trolls, the story goes, and somewhere under those trees he stopped answering to Stormwind.",
+      "Why depends on the barracks. Fever. Troll magic. Gold in the hills. A man who simply liked being king of something. Every company has its favourite, and the sergeants let them argue, so long as they argue on the march.",
+      "Some of his soldiers stayed with him and built a compound in the jungle. The rest would not, and walked out. They made a camp of their own at the edge of the vale, and have been fighting their old colonel since, with no orders from home to do it.",
+      "Stormwind has not sent anyone to settle it, by every account. The deserters are the loyal ones, in their own eyes, and the loyal ones are deserters in the colonel's. The Keep has not yet found the time to say which is which.",
+      ask = "If your commander turned, and home never answered your letters, whom would you be loyal to?" },
+
+    { id = "bees", title = "Telling the Bees",
+      "Beekeepers keep an old custom: when there is news in the house, a birth, a wedding or a death, someone goes out and tells the bees, quietly, at the hive. Leave them out, the saying goes, and they take offence and swarm off.",
+      "A woman at the forest's edge, they say, told her bees everything, down to the price of eggs. Her honey was the best for miles. Neighbours who told theirs only the important things said it was the clover. She said it was the conversation.",
+      "When she died, her daughter went out and told the bees. They stayed. People say the daughter found it hard to tell them anything at first, and then found she could not stop.",
+      ask = "What news would you go and tell, if there were someone who only listened?" },
+
+    { id = "refugees", title = "Lordaeron Comes South",
+      "Older people in Stormwind speak of the north as a kindness owed. When the plague took Lordaeron, its people came south as Stormwind's had once gone north: by ship and by the long roads, with whatever they could carry.",
+      "They told stories nobody wanted to believe. Bread that killed. Neighbours who got up after the funeral. A prince who came home and murdered his own father on the throne. The taverns listened with their mouths shut tight.",
+      "Some were taken in and found work. Others were kept at arm's length a while, people admit, in case the sickness came with them. Those who were children then say that being looked at was the worst of it.",
+      "It was the old folk who had been carried north as children who took it hardest. Lordaeron had opened its doors to them once. They had always meant to repay it some day, and had pictured the day differently.",
+      ask = "When a debt of kindness comes due at a bad time, what does paying it look like?" },
+
+    { id = "stool", title = "The Stool by the Fire", at = 1429,
+      "At the Lion's Pride in Goldshire there is a three-legged stool by the hearth that the regulars will not sit on, and they will tell you so before you can try. What they will not do is agree on why.",
+      "One says a soldier sat there the night before he marched for the Dark Portal, and he is still owed his seat. One says it wobbles. One says a gnome made it. The innkeeper says it is simply the best seat in the house.",
+      "Strangers who sit on it get a long, interested silence from the whole room. Nothing ever happens. Somebody always buys them a drink afterwards, and the room has never said whether it is for courage or for luck.",
+      ask = "Which would you trust more: a custom with a reason, or one that has outlived it?" },
+
+    { id = "jaina", title = "The Lady Who Talks to Orcs", at = 1445,
+      "Theramore comes up in every Stormwind tavern sooner or later, and the Lady Jaina Proudmoore with it. An admiral's daughter of Kul Tiras, a sorceress trained in Dalaran, who took ship west with Lordaeron's people when the plague came.",
+      "Across the sea, as the sailors have it, she fought demons beside night elves and orcs at once. Afterwards she built a city of her own in a marsh and made a peace with the orcs to the north. She keeps it still. That is where the arguing starts.",
+      "One table says she has seen orcs fight demons with her own eyes and knows more than anybody here. The next says her father sailed to make war on those orcs, and died of it, and she did not stand with him. Both tables buy another round.",
+      "She has not come to Stormwind to explain herself, that anyone knows. Whether that is pride or business, the taverns cannot decide, and it has never once stopped them trying.",
+      ask = "Can a peace be worth keeping if half your own people think it a betrayal?" },
+
+    { id = "gnolls", title = "Where the Soldiers Were", at = 1429,
+      "Gnolls came into Elwynn along the river, the farmers say, as soon as there were fewer soldiers on the roads, the way weeds come into a field the season you stop hoeing. Nobody saw them arrive. One spring they were simply there.",
+      "They yap to each other in the brush like dogs arguing over a bone. A farmer by the river swears he can tell from the yapping how many there are. He has never been wrong, he says. His wife points out that he has never once been close enough to know.",
+      ask = "What else moves in quietly when the people who kept it out are called somewhere else?" },
+
+    { id = "northshire", title = "The Brothers' Vineyard", at = 1429,
+      "By the reckoning of Elwynn's grandmothers, the brothers of Northshire Abbey were at the forest's edge before anyone. In the First War they went out to the wounded with the Light and a bag of bandages, and the abbey burned like everything else.",
+      "They rebuilt it, planted vines on the slopes and made a wine the Goldshire inn was proud to pour. Then the red masks came into the forest and took the vineyards. Now the brothers pray for the thieves at evening service, by name where they know it.",
+      "The farmers find this maddening. The brothers answer that the Light never asked them to like anyone, only to wish them good. They add, more quietly, that they would also very much like their grapes back.",
+      ask = "Is it easier to pray for a thief you know by name, or one you have never met?" },
+
+    { id = "harvest_dance", title = "The Changing Dance",
+      "At the harvest supper, once the tables are pushed back, there is one dance in which you change partners at every turn of the tune. The grandmothers say it was meant to stop sweethearts deciding anything in a single evening.",
+      "It does not work. Every village has a couple who say they met in that dance, though they had only the one turn together. The grandmothers admit this, blame the tune, and go on playing it every year.",
+      ask = "Can a single turn of a dance be enough to decide anything that matters?" },
+
+    { id = "faol", title = "The Archbishop's Knights",
+      "Priests at the Cathedral like to tell newcomers where paladins came from. In the Second War, they say, Archbishop Alonsus Faol saw soldiers bleed to death where no healer could reach, and decided the Light needed people who could carry it in armour.",
+      "He chose a handful of knights, the best of Lordaeron's, and set the clergy to teaching them. Uther was the first, the priests say. The order was named the Knights of the Silver Hand, and it fought the rest of the war at the front, healing as it went.",
+      "Before that, a priest was somebody you sent for. After it, you might look up and find one riding in with a hammer. The farmers took to the idea at once. The priests, by their own account, took a while longer.",
+      "The Archbishop has been dead a good while, they say, and lies somewhere in the north, in country no pilgrim visits now. The order he began is scattered. Paladins still come out of the Cathedral all the same, one or two at a time.",
+      ask = "What changes in a faith when the people who carry it also carry a weapon?" },
+
+    { id = "arathor_south", title = "Over the Mountains to Elwynn", at = 1429,
+      "Schoolmasters in Stormwind start the kingdom's story far to the north, in Arathor, the first kingdom of men. When Arathor grew, as they tell it, some of its people packed up and went south over the mountains, looking for land of their own.",
+      "They found a forest with good soil and kind weather and decided to stop. That forest was Elwynn, the story goes. They raised a city by the sea and called the kingdom Azeroth, though in most mouths the city's name, Stormwind, has taken over.",
+      "The schoolmasters like to add that the founders were mostly farmers, not knights, and that the kingdom never lost the habit of sowing first and arguing afterwards. The would-be knights in the schoolroom do not care for that part.",
+      ask = "What would make a family leave a kingdom that was doing well, to walk south into a forest?" },
+
+    { id = "woodcutter", title = "The Woodcutter's Notches", at = 1429,
+      "Woodcutters at Eastvale, it is said, cut a notch in the axe handle for every tree they plant. A good cutter's handle looks like a saw blade before long. A careless one's stays smooth, and the others will not work beside him.",
+      "A young cutter once asked what happens when the handle is full. The old ones laughed and showed him: you fit a new handle and hang the old one by the door. Some houses in Eastvale have rows of them, like a family's names.",
+      ask = "What would you want to keep count of, if you had to carve it where everyone could see?" },
+
+    { id = "stromgarde", title = "The Kingdom That Went Its Own Way", at = 1417,
+      "Veterans of the Second War remember the men of Stromgarde as stubborn and hard to kill, and they were in the Alliance's line from first to last. After the war, people say, Stromgarde fell out with the other kingdoms and went its own way.",
+      "Two veterans in the Pig and Whistle have argued it at the same table for as long as the barmaid can remember. One says a kingdom alone is a kingdom besieged, and points north. The other says Stromgarde only did early what everyone did later.",
+      ask = "What does a kingdom gain by walking out of an alliance, and when does it learn the price?" },
+
+    { id = "dalaran", title = "Letters from the City of Spires", at = 1416,
+      "In the farm country, the old folk say, it was a worry, not a hope, when a child showed a gift for magic: a cup sliding untouched, a candle lighting on its own. Such children were sent north to Dalaran, the city of mages, to learn to keep it in hand.",
+      "A few came home in robes and became the village's pride. Most stayed among the spires, under the council they call the Kirin Tor, and sent letters full of words their families could not read aloud.",
+      "Then came the Third War, and the letters stopped. A demon lord struck the city down, people say, with the dead marching for him. Stormwind's own mages insist the Kirin Tor lives on, rebuilding under a dome of light that nobody can pass.",
+      "So there are families in Elwynn who do not know whether their clever child is alive. They write anyway, and hand the letters to any mage passing through, who takes them politely and promises nothing.",
+      ask = "If a gift took your child away to a place you could not follow, would you still call it a gift?" },
+
+    { id = "shepherd", title = "The Shepherd's Count",
+      "Shepherds in the kingdom's hills count their flocks with a string of old words nobody else uses, numbers older than the kingdom, some say. Ask what the words mean and a shepherd only shrugs. They mean sheep, he says, and they count very well.",
+      "A schoolmaster tried once to write them all down. The shepherds gave him three different lists, and each swore his was the only right one. The schoolmaster gave up. The sheep, by every account, came out the same on all three.",
+      ask = "How much of what people know is carried in words nobody has written down?" },
+
+    { id = "stockade", title = "Inside the Stockade", at = 1453,
+      "Stormwind mothers have threatened their children with the Stockade for as long as there has been a Stockade. It is the city's gaol, down by the canals, where thieves, brawlers and red masks are sent, and it was once the one place nobody fretted over.",
+      "Not any longer. The prisoners rose up, people say, and took the inside of it for themselves. The guards hold the door and the prisoners hold everything behind it, and nobody has yet found the stomach to go in and take it back.",
+      "Mothers have had to change the threat. You do not get sent to the Stockade now, a washerwoman told me. You get sent to the guard on the door, who will tell you exactly what goes on inside, and you will not sleep for a week.",
+      ask = "Who is really locked in, when the prisoners hold the cells and the guards hold the door?" },
+
+    { id = "kultiras", title = "Island Manners",
+      "Children in Stormwind who have never seen the sea learn about Kul Tiras from the old soldiers. In the Second War, they say, nearly every ship the Alliance had was Kul Tiran, and an island crew could put an army ashore anywhere in the dark.",
+      "Kul Tiran sailors, the soldiers add, would not whistle on deck, would not sail on certain days, and would not let a landsman touch a rope. They were right about the rope. The soldiers were never sure about the rest.",
+      ask = "Which of a sailor's habits would you keep if you went to sea, and which would you laugh at?" },
+
+    { id = "hammer", title = "The Warchief's Hammer",
+      "Here is a thing the veterans find hard to swallow. The orc who killed Lothar did not die in that battle. Doomhammer was taken alive at the war's end, they say, and kept prisoner somewhere in the north, and then he escaped.",
+      "Nobody saw him for a long while. The next anyone heard, he had turned up beside a young orc who was breaking open the camps, and had died fighting there. That young orc is the Warchief now.",
+      "And the Warchief, they say, carries Doomhammer's hammer. So the weapon that killed Lothar is in the hand of the orc who keeps a treaty with the Lady Proudmoore. The veterans have not worked out what to make of that, and drink to Lothar instead.",
+      ask = "Does a weapon carry what it did into the next hand that holds it?" },
+
+    { id = "murlocs", title = "The Singing on the Shore", at = 1436,
+      "Fishermen on the Westfall coast say you hear murlocs long before you see them: a wet, gargling chorus along the tide line at dusk, which the young take for frogs and the old take as their cue to haul in the nets and go home.",
+      "A net mender there insists the noise is singing, and that each village of them has its own song. She has been trying to learn one. Her neighbours say she is getting close, and wish she would stop.",
+      ask = "If a creature that frightens you turned out to be singing, would it frighten you less?" },
+
+    { id = "carter", title = "The Carter's Rule", at = 1429,
+      "Carters on the Elwynn roads keep one rule above the rest: if another cart is stuck in the mud, you stop and put your shoulder to it, late or not, whether or not you like the man. It is written down nowhere, and has never needed to be.",
+      "An old carter had the simplest reason for it. You push today, he said, and you have a story for the inn tonight. Nobody ever told a good story about the day he drove past.",
+      ask = "Would you stop for a stranger in the mud if nobody would ever know you had driven past?" },
+
+    { id = "bread", title = "The Price of a Loaf", at = 1436,
+      "Bakers in Stormwind can tell you the trouble in Westfall without ever going there. When the farms out west were full, a loaf in the Trade District cost what a loaf ought to. Now the flour comes from further off and the price climbs every season.",
+      "Westfall was the kingdom's bread basket, and the city never gave it a thought until it went empty. A baker put it plainly: everyone in Stormwind is paying the masons' bill now, a copper at a time, every breakfast, and only the nobles fail to notice.",
+      ask = "Who in a city notices first when the fields that feed it go quiet?" },
+
+    { id = "well", title = "The Wishing Well",
+      "A village in Elwynn had a wishing well once, the old folk say, and courting couples threw coppers into it all summer. A boy of the village worked out how deep it went and fished the coins out with a hook on a string, a few at a time.",
+      "He bought sweets with them for a season. Then it began to sit badly with him, and he took to throwing back twice what he took, earning the extra by mucking out stables. By autumn he had put in more than he had ever taken out.",
+      "He is grown now, and still throws a copper in whenever he passes. Asked what he wishes for, he says nothing at all. He is paying the well back for the wishes he spent on sweets, and reckons he has a fair way still to go.",
+      ask = "Do you owe a wish to the people whose coin you took, or only the coin?" },
+
+    { id = "goblins", title = "One Counter, Two Sides", at = 1434,
+      "Stormwind traders who go down to Booty Bay come home with the same complaint and the same grudging respect. The goblins sell to everybody, Alliance and Horde across one counter, and if you object they will sell you a seat further along it.",
+      "The trick, an old cloth merchant told me, is not to haggle. A goblin enjoys haggling the way a cat enjoys a mouse. You name your price once, look bored, and turn to leave. Sometimes it works. Usually you get as far as the door.",
+      "What the traders admire, though few admit it, is the peace. Two sides who would kill each other on the road buy rope side by side in Booty Bay, because the goblins have made it plain that fighting is bad for business, and they mean it.",
+      ask = "Is a peace kept for profit any less a peace?" },
+
+    { id = "last_muster", title = "The Last Volunteers",
+      "When the call went out for an army to follow the orcs through the gate, Elwynn's criers put it plainly, the old folk recall: one more campaign, and no child of the kingdom would have to march again. A good many of the young believed it, and went.",
+      "It is the one promise of that war that was kept to the letter. Those who went never had to march again, not here. The criers who made the promise are mostly gone too, and the villages have never quite decided whether to be angry with them.",
+      ask = "Is a promise kept if it comes true in a way nobody who heard it meant?" },
+
+    { id = "sow", title = "The Sow and the Tax Man",
+      "A farm story that goes round every tavern in the kingdom, and every tavern swears it happened up its own lane: the king's tax collector came to count a family's pigs, and the best sow, knowing trouble when she saw it, went over the wall.",
+      "The family made no move to stop her. The tax man spent the afternoon chasing her through the hedges in his good coat, and when he caught her at last she was past the boundary stone, and so, he was told, the neighbours' to pay on.",
+      "He wrote down one pig fewer than the family owned and went away muddy. The sow came home for supper. The family say the Light looked after her. The neighbours say no sow learns to run like that without practice.",
+      ask = "Is it cheating the tax man if the pig does it on her own?" },
+
+    { id = "paladin", title = "A Paladin in the Lane",
+      "Village children tell each other that a paladin's horse never stumbles. One summer a paladin rode into a hamlet north of Goldshire and his horse stumbled in the first rut, and the children were so let down they followed him the length of the street.",
+      "At the end of it he got down and looked at the horse's leg himself, slowly and carefully, with half the hamlet watching. Then he laid a hand on it. Whether anything glowed, the children have argued ever since. The horse walked on sound.",
+      "What they remember best is not the hand. It is that he said sorry to the horse: a grown man in armour, apologising to an animal for riding it into a rut, as if that were the most ordinary thing in the world for a knight to do.",
+      ask = "What does it tell you about a person that they apologise to someone who cannot understand them?" },
+})

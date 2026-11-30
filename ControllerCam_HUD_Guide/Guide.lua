@@ -17,20 +17,64 @@ local L = ns.L
 local G = { active = false }
 ns.Guide = G
 
-G.KINDS = { "fishing", "herbalism", "mining", "skinning" }
+G.KINDS = { "fishing", "herbalism", "mining", "skinning" }        -- what a gathering skill brings
+G.PAGES = { "fishing", "herbalism", "mining", "skinning", "cloth", "item" }   -- and everything else you find
+G.FOUND_MOST = 4000          -- other things remembered
+G.FROM_MOST = 8              -- creatures remembered for one item
+local TRADE_GOODS, CLOTH_SUB = 7, 5
 G.ENOUGH = 10                -- taken at a place before your own share of it is gone by
 G.TOP = 3                    -- places shown for an item
 G.PICKS = 4                  -- picks of each sort on the Money page
 G.WORTH = 100                -- a pick brings at least a silver
+G.SPOT_YARDS = 30            -- two takings this near each other are one spot
+G.SPOTS_MOST = 300           -- spots remembered of a kind on one map
+G.MAP_YARDS = 4000           -- a map's width, where the game does not give it
 local CUT = 0.95             -- what the auction house leaves you of a sale
 
 local GREY, RED = "|cff9aa3b5", "|cffff6060"
+
+-- The inks of the guide's words: pale on the dark look, dark on parchment (GuideWindow.lua says which). Coins
+-- are in the game's colours on the dark look and in plain ink on parchment, where silver would not show.
+function G.Ink(parchment)
+    G.parchment = parchment and true or false
+    if G.parchment then GREY, RED = "|cff5c4a32", "|cff8c1a10" else GREY, RED = "|cff9aa3b5", "|cffff6060" end
+end
+function G.Coin(v)
+    if G.parchment then return ns.Money(v) end
+    return ns.MoneyColored(v)
+end
 
 local function Plain(v) if ns.IsSecret(v) then return nil end return v end
 local function Data() return ns.GuideData or { items = {}, ZONES = {}, FISHING = {}, HOW = {} } end
 local function Gather() return (ns.RecipeData and ns.RecipeData.gather) or {} end
 
-function G.Kind(id) return Gather()[id] end
+local cloths
+local function ClothRow(id)
+    if not cloths then
+        cloths = {}
+        for _, row in ipairs(Data().CLOTH or {}) do cloths[row[1]] = row end
+    end
+    return cloths[id]
+end
+
+local function IsCloth(id)
+    if ClothRow(id) then return true end
+    local get = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not get then return false end
+    local ok, _, _, _, _, _, class, sub = pcall(get, id)
+    return ok and Plain(class) == TRADE_GOODS and Plain(sub) == CLOTH_SUB
+end
+
+-- Every item has a page: the gathering skill that brings it, "cloth", or "item" (everything else)
+function G.Kind(id)
+    if type(id) ~= "number" then return nil end
+    return Gather()[id] or (IsCloth(id) and "cloth") or "item"
+end
+
+-- Is this one of the gathering skills' pages?
+function G.Gathered(kind)
+    return kind == "fishing" or kind == "herbalism" or kind == "mining" or kind == "skinning"
+end
 
 ---------------------------------------------------------------------------
 -- What you took, and where (herbs, ore and hides; your catches are the fish journal's)
@@ -45,7 +89,7 @@ local function Counts(old)
     return out
 end
 ns.RegisterSaved("guideSeen", function(old)
-    local seen = { items = {}, zones = {}, names = {} }
+    local seen = { items = {}, zones = {}, names = {}, spots = {}, found = {}, from = {} }
     if type(old) ~= "table" then return seen end
     for id, places in pairs(type(old.items) == "table" and old.items or {}) do
         if type(id) == "number" and type(places) == "table" then seen.items[id] = Counts(places) end
@@ -56,13 +100,148 @@ ns.RegisterSaved("guideSeen", function(old)
     for key, name in pairs(type(old.names) == "table" and old.names or {}) do
         if type(key) == "number" and type(name) == "string" then seen.names[key] = name end
     end
+    for kind, maps in pairs(type(old.spots) == "table" and old.spots or {}) do
+        if type(kind) == "string" and type(maps) == "table" then
+            for map, list in pairs(maps) do
+                local out = {}
+                for _, s in ipairs(type(map) == "number" and type(list) == "table" and list or {}) do
+                    local x, y = type(s) == "table" and tonumber(s.x), type(s) == "table" and tonumber(s.y)
+                    if x and y and #out < G.SPOTS_MOST then
+                        local items = {}
+                        for id, n in pairs(Counts(s.items)) do
+                            if type(id) == "number" then items[id] = n end
+                        end
+                        out[#out + 1] = { x = x, y = y, n = math.max(1, tonumber(s.n) or 1), items = items }
+                    end
+                end
+                if #out > 0 then
+                    seen.spots[kind] = seen.spots[kind] or {}
+                    seen.spots[kind][map] = out
+                end
+            end
+        end
+    end
+    for id, yes in pairs(type(old.found) == "table" and old.found or {}) do
+        if type(id) == "number" and yes then seen.found[id] = true end
+    end
+    for id, who in pairs(type(old.from) == "table" and old.from or {}) do
+        if type(id) == "number" and type(who) == "table" then
+            local out = {}
+            for name, n in pairs(who) do
+                if type(name) == "string" and tonumber(n) then out[name] = math.max(1, tonumber(n)) end
+            end
+            if next(out) then seen.from[id] = out end
+        end
+    end
     return seen
 end)
 
 local function Seen()
     local db = ns.db
-    if type(db.guideSeen) ~= "table" then db.guideSeen = { items = {}, zones = {}, names = {} } end
+    if type(db.guideSeen) ~= "table" then db.guideSeen = { items = {}, zones = {}, names = {}, spots = {} } end
+    for _, part in ipairs({ "spots", "found", "from" }) do
+        if type(db.guideSeen[part]) ~= "table" then db.guideSeen[part] = {} end
+    end
     return db.guideSeen
+end
+
+---------------------------------------------------------------------------
+-- Spots: the very places on the map where something was taken
+---------------------------------------------------------------------------
+-- spots = { [kind] = { [map] = { { x, y (on the map, 0 to 1), n = visits, items = { [item] = how many } } } } }
+-- The kinds are open: the guide's own are its gathering skills, and any other part of the HUD may keep its own
+-- kind of spot here (G.Mark) and ask for the ones near you (G.Near). Merchants, with what they sell, are
+-- Sellers.lua's.
+local function Yards(map, x1, y1, x2, y2)
+    local S = ns.Sellers
+    if S and S.World then
+        local c1, n1, w1 = S.World(map, x1, y1)
+        local c2, n2, w2 = S.World(map, x2, y2)
+        if c1 and c1 == c2 then return math.sqrt((n1 - n2) ^ 2 + (w1 - w2) ^ 2) end
+    end
+    return math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2) * G.MAP_YARDS
+end
+
+local function StandingAt()
+    local S = ns.Sellers
+    if not (S and S.Here) then return nil end
+    return S.Here()
+end
+
+-- A visit to a spot is remembered: a kind ("mining", or a kind of your own), what was taken there ({ [item] =
+-- how many }, or nothing), and the place (where you stand, when none is given). A spot within G.SPOT_YARDS of
+-- one already known is that one. Returns the spot, or nil where the game does not say where you are.
+function G.Mark(kind, items, map, x, y)
+    if type(kind) ~= "string" or kind == "" then return nil end
+    if not map then map, x, y = StandingAt() end
+    x, y = tonumber(x), tonumber(y)
+    if not (type(map) == "number" and x and y) then return nil end
+    local spots = Seen().spots
+    spots[kind] = spots[kind] or {}
+    local list = spots[kind][map] or {}
+    spots[kind][map] = list
+    local best, dist
+    for _, s in ipairs(list) do
+        local d = Yards(map, x, y, s.x, s.y)
+        if d <= G.SPOT_YARDS and (not dist or d < dist) then best, dist = s, d end
+    end
+    if not best then
+        if #list >= G.SPOTS_MOST then                              -- full: the least visited makes room
+            local least = 1
+            for i, s in ipairs(list) do
+                if s.n < list[least].n then least = i end
+            end
+            table.remove(list, least)
+        end
+        best = { x = x, y = y, n = 0, items = {} }
+        list[#list + 1] = best
+    end
+    best.n = best.n + 1
+    for id, n in pairs(type(items) == "table" and items or {}) do
+        if type(id) == "number" then best.items[id] = (best.items[id] or 0) + math.max(1, tonumber(n) or 1) end
+    end
+    return best
+end
+
+-- The spots of a kind on a map (yours to read, not to change)
+function G.Spots(kind, map)
+    local maps = Seen().spots[kind or ""]
+    return maps and maps[map] or {}
+end
+
+-- The nearest spot of a kind on the map you stand on, within so many yards (any distance when not said), and
+-- how far. With an item: only spots that gave it.
+function G.Near(kind, yards, id)
+    local map, x, y = StandingAt()
+    if not map then return nil end
+    local best, dist
+    for _, s in ipairs(G.Spots(kind, map)) do
+        if not id or s.items[id] then
+            local d = Yards(map, x, y, s.x, s.y)
+            if (not yards or d <= yards) and (not dist or d < dist) then best, dist = s, d end
+        end
+    end
+    return best, dist
+end
+
+-- The spots you know for an item: how many in all, how many on the map you stand on, how far the nearest of
+-- those is, and the map with the most
+function G.Known(id)
+    local kind = G.Kind(id)
+    local hereMap = StandingAt()
+    local total, here, most, mostN = 0, 0, nil, 0
+    for map, list in pairs(Seen().spots[kind or ""] or {}) do
+        local n = 0
+        for _, s in ipairs(list) do
+            if s.items[id] then n = n + 1 end
+        end
+        total = total + n
+        if map == hereMap then here = n end
+        if n > mostN or (n == mostN and n > 0 and most and map < most) then most, mostN = map, n end
+    end
+    local _, nearest = nil, nil
+    if here > 0 then _, nearest = G.Near(kind, nil, id) end
+    return total, here, nearest, most
 end
 
 -- Where you stand: the place's key and its name
@@ -86,10 +265,64 @@ function G.Note(id, count)
     local seen = Seen()
     seen.items[id] = seen.items[id] or {}
     seen.items[id][key] = (seen.items[id][key] or 0) + count
-    seen.zones[kind] = seen.zones[kind] or {}
-    seen.zones[kind][key] = (seen.zones[kind][key] or 0) + count
+    if G.Gathered(kind) then                                       -- (a share of the day's gathering means something)
+        seen.zones[kind] = seen.zones[kind] or {}
+        seen.zones[kind][key] = (seen.zones[kind][key] or 0) + count
+    end
     if type(key) == "number" and name then seen.names[key] = name end
     return true
+end
+
+-- Something you came across: it has an entry from now on
+local foundCount
+function G.Find1(id)
+    local found = Seen().found
+    if found[id] then return end
+    if not foundCount then
+        foundCount = 0
+        for _ in pairs(found) do foundCount = foundCount + 1 end
+    end
+    if foundCount < G.FOUND_MOST then
+        found[id] = true
+        foundCount = foundCount + 1
+    end
+end
+
+-- What is already in your bags and banks counts as found
+function G.FindHeld()
+    for _, rec in pairs((ns.db and ns.db.inventory) or {}) do
+        for _, part in ipairs({ type(rec) == "table" and rec.bags or false, type(rec) == "table" and rec.bank or false }) do
+            for id in pairs(type(part) == "table" and part or {}) do
+                if type(id) == "number" then G.Find1(id) end
+            end
+        end
+    end
+end
+
+-- What it dropped from, when the game shows that: the creature you have targeted (or point at) is the one looted
+function G.NoteFrom(slot, id)
+    if not (GetLootSourceInfo and UnitGUID and UnitName) then return end
+    local ok, guid = pcall(GetLootSourceInfo, slot)
+    guid = ok and Plain(guid)
+    if type(guid) ~= "string" or not guid:find("^Creature%-") then return end
+    for _, unit in ipairs({ "target", "mouseover", "npc" }) do
+        local okG, theirs = pcall(UnitGUID, unit)
+        if okG and not ns.IsSecret(theirs) and theirs == guid then
+            local okN, name = pcall(UnitName, unit)
+            name = okN and Plain(name)
+            if type(name) == "string" and name ~= "" then
+                local from = Seen().from
+                local who = from[id] or {}
+                local n = 0
+                for _ in pairs(who) do n = n + 1 end
+                if who[name] or n < G.FROM_MOST then
+                    who[name] = (who[name] or 0) + 1
+                    from[id] = who
+                end
+            end
+            return
+        end
+    end
 end
 
 -- What came up in the loot: a herb, an ore, a stone or a hide is counted where you stand. (Nothing off a
@@ -98,26 +331,39 @@ local read = false
 function G:Read()
     if read or not self.active then return end
     if not (GetNumLootItems and GetLootSlotLink) then return end
+    local fishing = false
     if IsFishingLoot then
         local ok, yes = pcall(IsFishingLoot)
-        if ok and ns.Yes(yes) then return end
+        fishing = ok and ns.Yes(yes) or false
     end
     read = true
     local any = false
+    local taken = {}                                               -- [kind] = { [item] = how many }: one spot each
     local okN, n = pcall(GetNumLootItems)
     for i = 1, (okN and tonumber(Plain(n))) or 0 do
         local okL, link = pcall(GetLootSlotLink, i)
         link = okL and Plain(link)
         local id = type(link) == "string" and tonumber(link:match("item:(%d+)"))
         local kind = id and G.Kind(id)
-        if kind and kind ~= "fishing" then
+        if id then G.Find1(id) end
+        if kind and (not fishing or kind == "fishing" or not G.Gathered(kind)) and (fishing or kind ~= "fishing") then
             local count
             if GetLootSlotInfo then
                 local ok, _, _, c = pcall(GetLootSlotInfo, i)
                 count = ok and tonumber(Plain(c))
             end
-            any = G.Note(id, count) or any
+            -- the count by place is the fish journal's for fish; the spot on the map is kept here for all
+            if kind ~= "fishing" then any = G.Note(id, count) or any end
+            if not fishing then G.NoteFrom(i, id) end
+            if G.Gathered(kind) then
+                taken[kind] = taken[kind] or {}
+                taken[kind][id] = (taken[kind][id] or 0) + math.max(1, count or 1)
+            end
+            any = true
         end
+    end
+    for kind, items in pairs(taken) do
+        any = (G.Mark(kind, items) and true) or any
     end
     if any and ns.GuideWindow then ns.GuideWindow:Refresh() end
 end
@@ -127,7 +373,11 @@ end
 ---------------------------------------------------------------------------
 function G.Name(id)
     local P = ns.Professions
-    return P and P.ItemName(id) or ("item " .. tostring(id))
+    local name = P and P.ItemName(id) or ("item " .. tostring(id))
+    if name == "item " .. tostring(id) and C_Item and C_Item.RequestLoadItemDataByID then
+        pcall(C_Item.RequestLoadItemDataByID, id)                  -- (not seen yet: asked for, there next time)
+    end
+    return name
 end
 
 function G.ZoneName(map, known)
@@ -224,6 +474,12 @@ function G.Taken(id)
         return out
     end
     local seen = Seen()
+    if not G.Gathered(kind) then
+        for key, n in pairs(seen.items[id] or {}) do
+            out[key] = { key = key, map = type(key) == "number" and key or nil, name = seen.names[key], n = n, total = 0 }
+        end
+        return out
+    end
     local totals = seen.zones[kind or ""] or {}
     for key, total in pairs(totals) do
         out[key] = { key = key, map = type(key) == "number" and key or nil, name = seen.names[key],
@@ -293,7 +549,8 @@ end
 -- water it swims in is beyond your skill)
 function G.Reach(id)
     local kind = G.Kind(id)
-    local my = kind and G.MySkill(kind)
+    if not G.Gathered(kind) then return true end                    -- (anyone can pick it up)
+    local my = G.MySkill(kind)
     if not my then return false, "skill" end
     local need = G.Need(id)
     if need and my < need then return false, "need" end
@@ -350,7 +607,20 @@ function G.WhereLines(id)
         if D.HOW[how] then words[#words + 1] = D.HOW[how] end
     end
     if #words > 0 then lines[#lines + 1] = GREY .. table.concat(words, "; ") .. "|r" end
-    if #places == 0 then
+    local total, here, nearest, most = G.Known(id)
+    if here > 0 and nearest then
+        lines[#lines + 1] = L["Spots you know on this map: %d. The nearest is %d yards off."]:format(here,
+            math.floor(nearest + 0.5))
+    elseif total > 0 and most then
+        lines[#lines + 1] = L["Spots you know: %d, the most of them in %s."]:format(total, G.ZoneName(most))
+    end
+    local cloth = ClothRow(id)
+    if cloth and cloth[2] then
+        lines[#lines + 1] = GREY .. L["By repute, off humanoids of about level %d to %d."]:format(cloth[2], cloth[3]) .. "|r"
+    end
+    if #places == 0 and not G.Gathered(kind) then
+        lines[#lines + 1] = GREY .. L["No place noted yet. Loot one, and the guide remembers where."] .. "|r"
+    elseif #places == 0 then
         lines[#lines + 1] = GREY .. (kind == "skinning" and L["Beasts are everywhere: no one place is best."]
             or L["Nobody has told the guide where. Take one, and it will remember the place."]) .. "|r"
     end
@@ -387,12 +657,89 @@ local function HoldLine(id)
     return line
 end
 
+-- What an item is, in the game's own words: "Trade Goods, Cloth"
+local function TypeLine(id)
+    local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    if not get then return nil end
+    local ok, _, _, _, _, _, class, sub = pcall(get, id)
+    class, sub = ok and Plain(class), ok and Plain(sub)
+    if type(class) ~= "string" or class == "" then return nil end
+    if type(sub) == "string" and sub ~= "" and sub ~= class then return class .. ", " .. sub end
+    return class
+end
+
+-- What creatures you got it from, the most often first
+local function FromLine(id)
+    local who = {}
+    for name, n in pairs(Seen().from[id] or {}) do who[#who + 1] = { name, n } end
+    table.sort(who, function(a, b)
+        if a[2] ~= b[2] then return a[2] > b[2] end
+        return a[1] < b[1]
+    end)
+    local parts = {}
+    for i = 1, math.min(3, #who) do parts[#parts + 1] = ("%s (%d)"):format(who[i][1], who[i][2]) end
+    return #parts > 0 and L["Taken from: %s"]:format(table.concat(parts, ", ")) or nil
+end
+
+-- What it goes into: what the HUD's recipes, your professions' and the levelling guides make with it
+function G.Into(id)
+    local out, have = {}, {}
+    local function Add(product)
+        if type(product) == "number" and product ~= id and not have[product] then
+            have[product] = true
+            out[#out + 1] = product
+        end
+    end
+    local P = ns.Professions
+    if P and P.GuideIndex then
+        for _, u in ipairs(P.GuideIndex().uses[id] or {}) do Add(u.p) end
+    end
+    for _, book in ipairs({ ns.RecipeData and ns.RecipeData.cooking, ns.RecipeData and ns.RecipeData.firstaid }) do
+        for _, r in pairs(book or {}) do
+            for i = 1, #(type(r) == "table" and type(r.r) == "table" and r.r or {}) - 1, 2 do
+                if r.r[i] == id then Add(r.p) end
+            end
+        end
+    end
+    for product, made in pairs((ns.db and ns.db.skillMakes) or {}) do
+        if type(made) == "table" and type(made.r) == "table" and made.r[id] then Add(product) end
+    end
+    table.sort(out)
+    return out
+end
+
+local function IntoLine(id)
+    local products = G.Into(id)
+    local names = {}
+    for _, product in ipairs(products) do
+        local name = G.Name(product)
+        if not name:find("^item %d") then names[#names + 1] = name end
+        if #names == 4 then break end
+    end
+    if #names == 0 then return nil end
+    return L["Goes into: %s"]:format(table.concat(names, ", ") .. (#products > #names and ", ..." or ""))
+end
+
+-- A merchant you have met who sells it
+local function SoldLine(id)
+    local S = ns.Sellers
+    if not (S and S.All) then return nil end
+    local who = {}
+    for _, seller in pairs(S.All()) do
+        if seller.items[id] then who[#who + 1] = seller.zone and (seller.name .. ", " .. seller.zone) or seller.name end
+    end
+    table.sort(who)
+    if #who == 0 then return nil end
+    return L["Sold by: %s"]:format(who[1] .. (#who > 1 and (" +" .. (#who - 1)) or ""))
+end
+
 -- An item's facts, a line each: the skill it takes against yours, its prices, what you hold
 function G.Facts(id)
     local M = ns.Market
     local lines = {}
     local kind = G.Kind(id)
-    if kind then
+    lines[#lines + 1] = TypeLine(id)
+    if G.Gathered(kind) then
         local my, need = G.MySkill(kind), G.Need(id)
         if not my then
             lines[#lines + 1] = RED .. L["%s: not learned on this character"]:format(G.KindName(kind)) .. "|r"
@@ -403,7 +750,7 @@ function G.Facts(id)
     end
     local price, t = M.Auction(id)
     if price then
-        local line = L["Auction"] .. ": " .. ns.MoneyColored(price) .. GREY .. "  (" .. M.Ago(t) .. ")|r"
+        local line = L["Auction"] .. ": " .. G.Coin(price) .. GREY .. "  (" .. M.Ago(t) .. ")|r"
         local usual = M.Usual(id, 7)
         if usual and math.abs(usual - price) > price * 0.1 then
             line = line .. GREY .. "  " .. L["usually %s"]:format(ns.Money(usual)) .. "|r"
@@ -414,22 +761,50 @@ function G.Facts(id)
         lines[#lines + 1] = L["Auction"] .. ": " .. GREY .. L["no price yet"] .. "|r"
     end
     local vendor = M.Vendor(id)
-    if vendor then lines[#lines + 1] = L["Vendor"] .. ": " .. ns.MoneyColored(vendor) end
+    if vendor then lines[#lines + 1] = L["Vendor"] .. ": " .. G.Coin(vendor) end
     lines[#lines + 1] = HoldLine(id)
+    local n = table.maxn(lines)
+    for _, line in ipairs({ FromLine(id) or false, SoldLine(id) or false, IntoLine(id) or false }) do
+        if line then n = n + 1; lines[n] = line end
+    end
     local out = {}
     for i = 1, table.maxn(lines) do if lines[i] then out[#out + 1] = lines[i] end end
     return out
 end
 
--- A page's items: { id, name, price, need, out (not yours to gather yet) }, by name, or the dearest first
-function G.List(kind, byPrice)
+-- Did you ever take one yourself, anywhere?
+function G.Took(id)
+    for _, t in pairs(G.Taken(id)) do
+        if t.n > 0 then return true end
+    end
+    return false
+end
+
+-- A page's items: { id, name, price, need, out (not yours to gather yet) }, by name, or the dearest first.
+-- All of them, only those within your skill (2), or only those you have taken yourself (3).
+function G.List(kind, byPrice, filter)
     local M = ns.Market
     local out = {}
-    for id, k in pairs(Gather()) do
-        if k == kind then
-            out[#out + 1] = { id = id, name = G.Name(id), price = M.Auction(id), need = G.Need(id),
-                              out = not G.Reach(id) }
+    local ids = {}
+    if G.Gathered(kind) then
+        for id, k in pairs(Gather()) do
+            if k == kind then ids[#ids + 1] = id end
         end
+    else
+        G.FindHeld()
+        local have = {}
+        if kind == "cloth" then                                    -- (the cloths are there before you find them)
+            for _, row in ipairs(Data().CLOTH or {}) do have[row[1]] = true; ids[#ids + 1] = row[1] end
+        end
+        for id in pairs(Seen().found) do
+            if not have[id] and G.Kind(id) == kind then ids[#ids + 1] = id end
+        end
+    end
+    for _, id in ipairs(ids) do
+            local far = not G.Reach(id)
+            if not ((filter == 2 and far) or (filter == 3 and not G.Took(id))) then
+                out[#out + 1] = { id = id, name = G.Name(id), price = M.Auction(id), need = G.Need(id), out = far }
+            end
     end
     table.sort(out, function(a, b)
         if byPrice and (a.price or -1) ~= (b.price or -1) then return (a.price or -1) > (b.price or -1) end
@@ -444,7 +819,7 @@ function G.Find(what)
     if type(what) ~= "string" or what == "" then return nil end
     local id = tonumber(what) or tonumber(what:match("item:(%d+)"))
     local piece = what:lower()
-    for _, kind in ipairs(G.KINDS) do
+    for _, kind in ipairs(G.PAGES) do
         for i, e in ipairs(G.List(kind)) do
             if e.id == id or (not id and e.name:lower():find(piece, 1, true)) then return kind, i, e.id end
         end
@@ -576,17 +951,17 @@ function G.PickLines(row)
     if row.group == "sell" then
         add(HoldLine(row.id))
         add(L["They sell for %s each: about %s for the lot, after the house's cut."]:format(
-            ns.MoneyColored(row.price), ns.MoneyColored(math.floor(row.total + 0.5))))
+            G.Coin(row.price), G.Coin(math.floor(row.total + 0.5))))
         add(ChanceLine(row.id))
     elseif row.group == "gather" then
-        add(L["Sells for %s each at the auction house."]:format(ns.MoneyColored(row.price)))
+        add(L["Sells for %s each at the auction house."]:format(G.Coin(row.price)))
         add(ChanceLine(row.id))
         add(HoldLine(row.id))
         add(GREY .. L["A price for each one, not gold by the hour: how fast they come is yours to find out."] .. "|r")
     else
-        add(L["Materials"] .. ": " .. ns.MoneyColored(math.floor(row.cost + 0.5)))
-        add(L["Auction"] .. ": " .. ns.MoneyColored(row.price))
-        add(L["Profit"] .. ": |cff6fe06a+|r" .. ns.MoneyColored(math.floor(row.profit + 0.5))
+        add(L["Materials"] .. ": " .. G.Coin(math.floor(row.cost + 0.5)))
+        add(L["Auction"] .. ": " .. G.Coin(row.price))
+        add(L["Profit"] .. ": " .. (G.parchment and "+" or "|cff6fe06a+|r") .. G.Coin(math.floor(row.profit + 0.5))
             .. GREY .. "  " .. L["after the house's cut"] .. "|r")
         add(ChanceLine(row.id))
         if row.with then add(GREY .. L["Made with your %s."]:format(row.with) .. "|r") end
@@ -618,10 +993,16 @@ end))
 
 function G:Apply(run)
     local on = run and ns.db.fieldGuide and true or false
+    if ns.GuideWindow then ns.GuideWindow:Layout() end             -- (its size, and whether it fills the screen)
     if on == self.active then return end
     self.active = on
     if on then
         for _, e in ipairs({ "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED" }) do pcall(events.RegisterEvent, events, e) end
+        if C_Timer and C_Timer.After and not ns.db.guideTold then  -- said once, a while after you arrive: the way in
+            C_Timer.After(12, ns.Protect(function()
+                if G.active and ns.GuideWindow then ns.GuideWindow:Tell() end
+            end))
+        end
     else
         events:UnregisterAllEvents()
         read = false
@@ -638,8 +1019,20 @@ function G.Describe()
     end
     local skills = {}
     for _, kind in ipairs(G.KINDS) do skills[#skills + 1] = kind .. " " .. tostring(G.MySkill(kind)) end
-    return ("on %s, %d kinds gathered at %d places, skills: %s"):format(tostring(G.active), items, places,
-        table.concat(skills, ", "))
+    local spots = {}
+    for kind, maps in pairs(type(seen.spots) == "table" and seen.spots or {}) do
+        local n = 0
+        for _, list in pairs(maps) do n = n + #list end
+        spots[#spots + 1] = kind .. " " .. n
+    end
+    table.sort(spots)
+    local W = ns.GuideWindow
+    return ("on %s, %d kinds gathered at %d places, spots: %s, skills: %s, window: %s at %s, %s rows"):format(
+        tostring(G.active), items, places, #spots > 0 and table.concat(spots, ", ") or "none",
+        table.concat(skills, ", "), W and W.full and "full screen" or "windowed",
+        tostring(ns.db and ns.db.guideScale), tostring(W and W.shown))
+        .. (", bar macro: %s"):format(tostring(ns.GuideMacro and ns.GuideMacro.last or "not tried since reload"))
+        .. (", look: %s (%s)"):format(G.parchment and "parchment" or "dark", tostring(W and W.art or "-"))
 end
 
 ns.RegisterModule("guide", G)

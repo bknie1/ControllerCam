@@ -1,0 +1,301 @@
+-- Tales_Orc.lua
+-- What an ordinary orc grew up hearing by the fire, or has been told since.
+-- (How these are written: docs/narrative/WRITING.md. Checked by docs/narrative/check_voice.py.)
+-- An id never changes once written: it is how the game remembers that a tale was told.
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.Wants("Orc") then return end
+
+S.Shelf("Orc", {
+    { id = "old_world", title = "The Old World",
+      "Ask the oldest orcs about the world the clans came from and most give the same short answer: the old world. No name for it at the fire, no maps, no songs anyone will sing all the way through.",
+      "What gets told comes in scraps. Clans that each kept to their own country. Hunts that went on for a whole season. Shamans who were listened to before chieftains were. Whether any of it is exact, nobody living can promise.",
+      "The young always want more. What did it look like, what did you eat, were there wolves? The old ones answer one question in three and change the subject, as though the place might wear out from being talked about.",
+      "It is gone now, or broken, or so far beyond the Portal that it may as well be. Durotar is the only home most orcs alive have ever stood on. The old ones say the loss is theirs to carry, and they mean to carry it themselves.",
+      ask = "What would you want to know about a home that nobody can show you any more?" },
+
+    { id = "quiet_spirits", title = "When the Spirits Went Quiet",
+      "Shamans tell this one slowly, and not to children. In the old world the shamans spoke for the spirits of earth, air, fire and water, and the eldest of them was Ner'zhul, whom every clan heeded.",
+      "A voice came to him, the story goes, wise and kind and full of warnings. He took it for a great spirit, or an ancestor. It was a demon, patient as a spider, and it wanted the orcs for a war of its own.",
+      "The more the clans followed that voice, the less the true spirits answered. Shamans called and heard nothing. Some say the spirits turned away first; some say the orcs did. Either way the silence came.",
+      "Into that silence stepped those who had learned the demons' own magic, and that magic always answered. Ner'zhul's apprentice Gul'dan was the best of them. The teacher had opened a door, and the pupil walked through it.",
+      "What became of Ner'zhul is argued over. He is said to have torn the old world open at the end, trying to flee it. Past that the tellers fall silent, and no shaman will guess aloud at what became of him.",
+      ask = "How would anyone tell a kind voice from a cunning one, if both said what they hoped to hear?" },
+
+    { id = "warlocks", title = "The First Warlocks",
+      "The difference between a shaman and a warlock is put to the young in plain terms. A shaman asks a spirit, and the spirit may say no. A warlock does not ask. He takes power from something that is always willing, and pays later.",
+      "Gul'dan gathered the best of them into a secret circle, the Shadow Council, and set it behind the chieftains like a hand inside a glove. Most clans never knew who was really giving their orders.",
+      "In the old world, they say, the land itself paid. Wherever the warlocks worked, grass went grey and streams went sour, and nothing grew back. Fel magic does not make power. It drains it out of something alive.",
+      ask = "If a power never once said no, what would you suspect it of wanting?" },
+
+    { id = "fel_thirst", title = "The Green Fire",
+      "In Orgrimmar a shaman puts it to newcomers like this: fel fire is the kind that warms you first and asks for wood after. Then more wood. Then the house. Then whoever is asleep inside it.",
+      "Every warlock believes he will know when to stop, she says, and she has buried two who were sure of it. The old Horde was a whole people of such believers. It took two lost wars and the camps to stop them.",
+      ask = "Why is the one who thinks he can stop always so sure of it?" },
+
+    { id = "grunts_cup", title = "Nobody Asked the Grunts",
+      "The tale of the cup is usually told about chieftains. Old soldiers tell it another way. The ordinary grunt, they say, never saw that cup, never heard the bargain, never had a sip offered or refused.",
+      "The chieftains drank, and the fever came down through the clans all the same, like smoke through a camp. A hunter who had never laid eyes on Gul'dan woke one morning angrier than he had ever been, and could not say why.",
+      "Some of the old ones find that a comfort. Others say it changes nothing: whoever drank, the axes were in their own hands, and the people under those axes never asked whose cup it had been.",
+      ask = "How much of a deed belongs to the one who swung, when someone else poured the drink?" },
+
+    { id = "two_doors", title = "A Door Opened from Both Sides", at = 1419,
+      "Something the young are often surprised to hear: the Dark Portal was not the orcs' work alone. Gul'dan's warlocks pushed from one side, or so it is told, and from this side somebody was pulling.",
+      "A human wizard, Medivh, who kept a tower in the human lands, reached across and held the way open. Demons had hold of him, they say, as they had hold of the warlocks. So two puppets shook hands through a wall.",
+      "His own people killed him for it before long. Most of the orcs who came through never met him. They only knew that someone had opened the door for them, and that whoever opens a door for an army seldom means it kindly.",
+      ask = "Who gains when two peoples are thrown at each other by someone neither of them has met?" },
+
+    { id = "blackhand", title = "The First Warchief",
+      "Blackhand of the Blackrock was the first orc to be called Warchief, and the old grunts are not proud of how he got it. Gul'dan's council chose him because he was strong, loud and easy to steer.",
+      "Orgrim Doomhammer had been his second, and saw the strings. By the tellings he challenged Blackhand to single combat before the clans, as old custom allowed, and killed him fairly.",
+      "Then he went after the council, broke it and put its warlocks to the axe. Gul'dan he spared, because Gul'dan promised him new weapons. Whether that one mercy lost the next war is argued at fires to this day.",
+      ask = "When a fair fight puts a better leader in charge, what has the fight actually proved?" },
+
+    { id = "first_war", title = "When Stormwind Burned", at = 1453,
+      "There was a war the old Horde won. It gets mentioned less often than you would think. The clans came up out of the swamp, through the woods and over the hills, and the great human city of the south fell.",
+      "Its king was dead by then, killed by a hidden blade in his own hall, by every account. The Horde burned the city and broke its walls. Most of its people got away by sea, north, to kingdoms the orcs had never heard of.",
+      "That was the trouble with winning. Those who fled came back with every human kingdom of the north behind them, and dwarves and elves besides. An old soldier called that war the most expensive thing the orcs ever won.",
+      ask = "Is a victory finished when the city falls, or only when the people who fled stop coming back?" },
+
+    { id = "tomb", title = "The Tomb in the Sea",
+      "Spit first, then tell it: that is how veterans of the Second War handle this one. With the Horde at the walls of the greatest human city of the north, Gul'dan and his followers simply left. Whole clans went with him.",
+      "He had heard of a tomb under the sea that held the body of a fallen god, and he meant to have its power for himself. His warlocks raised the tomb's island up out of the water, they say, and he sailed for it.",
+      "Doomhammer could not leave traitors behind him with half the Horde's strength. He broke off the siege and sent warriors after them. The city was spared, and the war, many of the old ones say, was lost that day.",
+      "Gul'dan reached the tomb. What waited inside was demons, a great many of them, and they tore him apart. No orc mourns him. If anything is said over him, it is that he got what he always wanted, which was to stand close to the power.",
+      ask = "What did the grunts who followed Gul'dan to that tomb believe they were marching for?" },
+
+    { id = "march_north", title = "The March North",
+      "This is the Second War as the losing side remembers it, which is to say in pieces. It began with good news: the dwarves' mountains overrun, the passes open, and more ogres, trolls and dragons on the march than anyone had seen.",
+      "The Horde went north through the hill country, and a human king in the mountains let it pass for his own reasons. It came to the edge of the elves' forests and set them burning, with the forest trolls cheering it on.",
+      "Then came the walls of Lordaeron's capital, and the day Gul'dan walked away, and the long retreat south. Every old soldier tells that part differently, depending on where they were standing when the news came.",
+      "The last stand was at Blackrock Mountain, where the Horde had its seat. The humans' great commander fell there to Doomhammer, they say, and his soldiers took up his banner instead of running. That was the end of it.",
+      "There was no surrender anyone remembers making. The clans scattered, or were caught, or simply stopped. A war is not lost all at once, the old ones say. It is lost in a great many places, one after another.",
+      ask = "Which part of a lost war do the old soldiers leave out, and is it the part they remember best?" },
+
+    { id = "ogres", title = "The Ogres Who Marched",
+      "The ogres came with the Horde from the old world, big, hungry and willing to fight for whoever fed them. Old grunts remember them the way one remembers a battering ram: useful, provided you stood behind it.",
+      "Gul'dan's warlocks worked on some of them, the tale goes, made them cunning and taught them spells. The grunts were glad of the help and not at all glad of the company. An ogre that can think can think about you.",
+      "One of those, Cho'gall, led a whole clan, the Twilight's Hammer, and followed Gul'dan to the sea. Ogres mostly go their own way now. Orcs who fought beside them still sit down to eat with one eye on the pot.",
+      ask = "What do you owe an ally who only ever fought for the food?" },
+
+    { id = "death_knights", title = "Riders in Black",
+      "Of all Gul'dan's works, the death knights are the one old soldiers least like to describe. As it is told, he took the spirits of his own dead warlocks and put them into the bodies of fallen human knights, armour and all.",
+      "They rode horses no living hand had fed, cast a cold and rotten magic, and fought for the Horde. Even the grunts beside them kept their distance. A thing like that is on your side until it is not, and every grunt knew it.",
+      ask = "What does it say of an army when its own soldiers fear its weapons?" },
+
+    { id = "fenced", title = "Born Behind the Fence", at = 1424,
+      "Children were born in the camps. People forget that. Young orcs grew up there knowing nothing but mud, wooden walls, human guards and grown-ups who sat staring at the ground all day.",
+      "They say those children had no stories of the old world, because nobody told them any. Fathers who had once been fierce could not be bothered to say so. The children learned most of what they knew from each other.",
+      "When the walls came down, some of them had never seen a wolf, or a shaman, or an orc raise his voice for anything but a quarrel. A good many of the Horde's grunts today are those children, grown.",
+      ask = "What would a child raised behind walls have to unlearn first, once the walls were gone?" },
+
+    { id = "pit_fighter", title = "The Orc Who Fought for Wagers", at = 1424,
+      "Even before the breakout, the camps had a rumour. Somewhere up at Durnholde, the guards said, there was an orc who fought in a pit for the lord's wagers, and nobody had ever beaten him.",
+      "Most orcs in the camps did not believe it, or did not care. A few, by the old tellings, found that it made them angry, which was more than they had felt about anything in a long while.",
+      "Thrall was that orc. When he came to the camps at last, some of the prisoners already knew of him from the guards' own gossip. The tellers like to add that the angry ones were the first on their feet.",
+      ask = "Why would news of one orc's strength stir some prisoners and leave others cold?" },
+
+    { id = "blanket", title = "The Cloth with the Wolf's Head", at = 1416,
+      "Frostwolves tell this with their chins up. When Thrall left Durnholde he went north into the mountains, half dead with cold, and the clan's wolves, they say, found him in the snow before the clan did.",
+      "The story goes that among his things was the cloth he had been wrapped in as a baby: a white wolf's head on blue. Old Drek'Thar could not see it. He had it described to him, and knew whose son had come home.",
+      "He had been raised by humans and spoke the old tongue badly, and the clan took him in anyway. Drek'Thar taught him to hear the spirits. Of everything the Frostwolves have given the Horde, they count that the greatest.",
+      ask = "What could a scrap of cloth prove that the stranger carrying it could not?" },
+
+    { id = "durotan", title = "Durotan's Warning",
+      "The Frostwolf chieftain Durotan refused Gul'dan in the days of the cup, and his clan was sent into exile for it. That much every orc knows. Fewer know why he came down out of the mountains again.",
+      "He had learned, it is said, what Gul'dan really was: a servant of demons, with a council of warlocks pulling the clans' strings. He took his mate Draka and their infant son and went to warn an old friend, Orgrim Doomhammer.",
+      "Doomhammer listened. But Gul'dan's killers were already on the road. They caught the family in the forest on the way home and murdered Durotan and Draka both, and left the child lying among the bodies.",
+      "A human lord riding by found the baby and took him home as a curiosity. That is how Thrall came to Durnholde. The orcs say Durotan's warning was heard in the end. It only took his son's whole life to deliver it.",
+      ask = "What is owed to a warning that cost the one who carried it everything?" },
+
+    { id = "warchief_cage", title = "Doomhammer in Chains",
+      "After Blackrock fell, the humans caught Orgrim Doomhammer and did not kill him. They took him north, the story goes, and kept him in a cell where he could be looked at: a Warchief behind bars.",
+      "Old orcs grind their teeth over that part. They would rather he had been executed. An enemy who hangs you has at least taken you seriously, they say. An enemy who puts you on show has not.",
+      "He got out. Nobody tells it the same way, and the humans do not tell it at all. Doomhammer was gone from his cell one morning, some say, and the old Horde had a Warchief again, with no Horde left for him to lead.",
+      "He lived hidden for a long while after, alone. When a young orc came looking for him, he tested the stranger with weapons before he would speak a word. The young orc was Thrall. The rest belongs to other tellings.",
+      ask = "What kept the old Warchief going all that time in hiding, with nobody left to command?" },
+
+    { id = "stayed_sitting", title = "Some Stayed Sitting", at = 1417,
+      "The freeing of the camps is told as a charge: walls down, guards running, orcs pouring out. Those who were there say it was not always like that. In some camps the gates stood open and nobody moved.",
+      "Orcs sat where they were. They had to be talked out one at a time, by grunts who had only lately been talked out themselves. A shaman would walk among them saying the old clan names until somebody looked up.",
+      "A few would not come at all, and were still there when the humans took the camp back. Nobody in the Horde says much about those. Whether they were cowards, or only too tired, depends on who is telling it.",
+      ask = "What would you have said to an orc who would not walk out of an open gate?" },
+
+    { id = "grom_cleansed", title = "After the Shaman's Work", at = 1440,
+      "Grom Hellscream's last day is well known. Less often told is the hour before it. Thrall, they say, caught him in Ashenvale with the demon's blood in him again, and drove its hold out of him.",
+      "When it was done, the story goes, Grom stood up clear-eyed for the first time since the old world, and knew exactly what he had done in all the time between. Some say it was the knowing that sent him into the canyon.",
+      ask = "Would you rather remember everything you did under a curse, or nothing at all?" },
+
+    { id = "seasick", title = "Orcs Are Not Sailors",
+      "There is one part of the crossing that old orcs will laugh about. The Horde took the humans' own ships out of their harbours, and almost nobody aboard had ever sailed anything bigger than a raft.",
+      "Grunts who had charged armoured knights clung to the rails and were sick over the side. Wolves howled below decks the whole way. A peon who had once worked a river ferry was suddenly the most important orc on board.",
+      "Then the storm came, and nobody laughs about that part. The fleet was scattered over a sea none of them knew. Some ships went down with everyone aboard. Others ran aground on islands that turned out to have trolls on them.",
+      "Those who reached Kalimdor came ashore wet, thin and grateful for any ground that held still. Grunts have a saying from those days: an orc on dry land is worth two on a deck, and three in a storm.",
+      ask = "What does a people who have never sailed take with them, when they must cross a sea?" },
+
+    { id = "forest_trolls", title = "Two Kinds of Troll", at = 1411,
+      "Veterans of the old Horde were puzzled by the Darkspear at first. The trolls they knew were the forest trolls of the north, who had fought beside the Horde in the Second War, tall, sharp-tusked and fond of throwing axes.",
+      "The Darkspear were jungle trolls from the southern seas, with ways of their own and no love for their northern cousins. An old grunt said learning the difference cost him one careless remark and a very cold dinner.",
+      ask = "How many mistakes about a neighbour can be made before the neighbour stops forgiving them?" },
+
+    { id = "shamans_met", title = "Shaman to Shaman",
+      "When the orcs first met the tauren, the warriors on each side saw a strange new beast. The shamans saw something else: a people speaking to the same earth and the same wind, in different words.",
+      "Orc shamans say it was the first time since the old world that they had met a people who never forgot the spirits at all. Cairne Bloodhoof's tauren had kept what the orcs had thrown away and only lately found again.",
+      "Cairne himself, as orcs tell it, told Thrall of a seer in the mountains who might show the Horde its road. The orcs of those days took advice from no stranger. They took his.",
+      ask = "What does it feel like to meet someone who kept what your own people threw away?" },
+
+    { id = "wells", title = "The First Wells", at = 1411,
+      "Water was worth more than any weapon in the first season in Durotar, they say. The peons dug and found dust, dug again and found rock. Then the shamans walked the land, listening, and pointed.",
+      "Where they pointed the peons dug, and water came up. Old peons still claim the shamans were guessing and had some luck. Old shamans still claim the peons dig too fast to hear anything.",
+      ask = "Which would you trust to find water: the one who listens, or the one who digs?" },
+
+    { id = "before_walls", title = "Before the Walls", at = 1454,
+      "Orgrimmar began as tents in a canyon. The clans had a Warchief and a name for the city and very little else. A canyon comes with two walls already, the old grunts say, and the Horde needed every wall it could get.",
+      "Peons quarried, hauled and set stone, and slept where they dropped. Anyone who could lift was put to work, warriors included. The warriors complained the loudest, and the peons have never let them forget it.",
+      "Peons swear the Warchief carried stone himself. Warriors swear he did not, that a Warchief has better things to do. The peons always answer the same way: he carried stone, and he had better things to do.",
+      "The great gate went up last. When it was hung, they say, half the city came to watch it swing shut for the first time, and a good many hard old soldiers found they had to look somewhere else for a while.",
+      ask = "What does a gate mean to people who spent so long behind somebody else's?" },
+
+    { id = "hyjal", title = "The Old Master on the Mountain",
+      "Every telling of Mount Hyjal dwells on the strange allies. The orcs who were there talk more about the enemy. For the first time, the Horde stood against the Burning Legion with its eyes open.",
+      "Many in that camp had once fought for those same demons without knowing it, and some had drunk the blood. Now the demons came up the slope at them in waves, with the walking dead of the Scourge alongside.",
+      "The Horde held its ground as long as it could and fell back uphill when it could not. Orcs say the demons fought as though they knew them. Perhaps they did. The Legion keeps a long memory of those who once served it.",
+      "At the summit the spirits of the forest pulled down the demon lord who led them. The orcs walked off that mountain with an honour no cup had given them. Old grunts argue whether that was the day the debt was paid, or begun.",
+      ask = "Is fighting the old master enough to settle what was done in his service?" },
+
+    { id = "admiral", title = "The Warchief's Word", at = 1445,
+      "When the admiral's fleet struck Durotar, the Horde was still building, and grunts fought with half-finished walls at their backs. The admiral wanted every orc dead and did not hide it. The war that followed is a tale of its own.",
+      "He fell in the end at the town his daughter founded, and the Horde could have taken it too. Thrall did not. She had stood aside, they say, and he gave her his word that her people would be left in peace.",
+      "Grunts in Durotar still grumble about it, and still keep it. A human town in reach, and the Warchief's word on it. The old Horde broke nearly every promise it made. This one is the new Horde's to keep.",
+      ask = "How long does a promise made to one person bind the people who come after both of them?" },
+
+    { id = "rend", title = "Blackhand's Sons", at = 1428,
+      "Rend and Maim, the two sons of Blackhand, grew up hearing that Doomhammer killed their father. Some orcs say that is the whole of it, and why they would never bow to the Warchief whom Doomhammer chose.",
+      "Thrall offered them a place in the new Horde, the story goes. They answered from the top of Blackrock Mountain that they were the Horde, and he the pretender. They have given the same answer ever since.",
+      "Now the scouts say the Blackrock answer to a black dragon. Orcs who would not bend the knee to an orc have bent it to a dragon. Grunts sent to watch the mountain find that hard to swallow.",
+      ask = "What does a grudge become, once it has outlived the one it was held against?" },
+
+    { id = "dragon_riders", title = "The Dragon Riders", at = 1437,
+      "Young grunts love the part with the dragons. In the Second War the Horde had red dragons under it, carrying riders, burning ships, darkening whole valleys. It sounds like the best part of any war.",
+      "The old ones tell the rest. The Dragonmaw clan had found a thing of ancient power that could bend a dragon's will, and they used it on the red queen herself. They kept her chained in a mountain fortress east of the marshes.",
+      "Her young were hatched in chains and flown to war. Some riders loved their mounts, they say. The mounts were never asked. Dragons remember things the way stone does, and the reds have not forgotten.",
+      "After the war she was freed, and the Dragonmaw who held her paid for it. Some of the clan still hide in the Wetlands and never came to Thrall. Ask the young grunt again, after all that, whether it still sounds like the best part.",
+      ask = "Should a people boast of a strength that was only ever held by a chain?" },
+
+    { id = "searing_blade", title = "Under the City", at = 1454,
+      "Beneath Orgrimmar, the guards will admit if pressed, runs a chasm of fire, and down in it the Searing Blade keep their gatherings: orcs who would sooner serve demons than build walls.",
+      "They creep up through the cracks and whisper to the young that Thrall has made the orcs soft. Every so often the guards go down and drag some of them out. There always seem to be more left.",
+      "A grunt who had been down there said the worst of it was not the demon they keep at the bottom. It was how ordinary the cultists looked. Any one of them could have sold you bread in the Drag the day before.",
+      ask = "What could a cult offer someone in Orgrimmar that the city itself does not?" },
+
+    { id = "blade_offer", title = "The Blade's Offer",
+      "Orcs who have been approached by the Burning Blade and said no tell it this way: they do not begin with demons. They begin with a grievance. Passed over, slighted, too weak for the axe. They find the grudge and listen to it.",
+      "Only later comes the offer of strength, and later still the price. It is the same cup Gul'dan carried, they say, poured out a sip at a time, so that nobody notices it is a cup.",
+      ask = "What grievance would a recruiter look for first, in a camp like this one?" },
+
+    { id = "goblins_hire", title = "Goblins for Hire",
+      "Goblins were the one people in the Second War who never pretended to be anyone's friend. They sold the Horde airships, blasting powder and sappers to run at walls with it. All of it for gold, and none of it cheap.",
+      "The old soldiers grant them that much honesty. After the war the goblins sold the humans the very same things, and still trade with both from their ports. An orc may admire an honest thief. Trusting one is another matter.",
+      ask = "Is a trader who sells to both sides more honest than one who pretends to choose?" },
+
+    { id = "tirion", title = "The Paladin Who Spoke for an Orc", at = 1423,
+      "Human travellers in the plaguelands tell this one too, though not happily. After the Second War, they say, an old orc soldier who had walked away from the Horde was living alone in the hills when a human lord came upon him.",
+      "The lord was a paladin named Tirion Fordring, and the orc saved his life, the story goes. When others came to kill the orc, Tirion stood up for him. For that his own people stripped him of his rank and sent him away.",
+      "He lives alone in the plaguelands now, they say. Orcs who hear of it go quiet. A human who would lose everything for one of them is not a thing the old wars taught anyone to expect.",
+      ask = "What is owed to a stranger from an enemy people who once stood up for one of yours?" },
+
+    { id = "hammer", title = "The Doomhammer",
+      "The hammer Thrall carries came down through Doomhammer's family, some say, parent to child, longer than anyone remembers. With it, so the tale goes, came a saying: that one who bore it would bring the orcs both ruin and rescue.",
+      "Orgrim was the last of that line, and gave it to Thrall as he died. Tellers argue over which half of the saying was Orgrim's and which is Thrall's. A few think the hammer is not finished with either half yet.",
+      ask = "Can a weapon carry a family's hope, or only the arm that swings it?" },
+
+    { id = "lost_wolves", title = "The Wolves After the War",
+      "The humans had no use for the old Horde's wolves once the riders were rounded up. Some were killed. Some were left to run, and orcs from the camps say they heard them at night in the hills, howling for riders who could not come.",
+      "Whether any of those wolves were still out there when the camps opened, nobody can say. The Frostwolves kept their own in the mountains, and plenty of riders claim their wolves come from that line. They still wonder about the others.",
+      ask = "What becomes of a creature raised for one purpose when that purpose is locked away?" },
+
+    { id = "own_axe", title = "An Axe of Your Own",
+      "Orc grandmothers have a saying for children who want the shiny thing someone else has: an axe you did not sharpen yourself is only on loan. It will turn in your hand the first time you need it.",
+      "The young take it to be about axes and sharpen theirs down to nothing. The old women let them. Most work out the other meaning on their own, round about the time they stop asking for other people's things.",
+      ask = "What do you hold that someone else did the work for?" },
+
+    { id = "wolf_first", title = "The Wolf Eats First",
+      "Wolf riders teach it before anything else: the wolf eats first. Before the rider, before the chieftain, before a guest. A rider who sits down to his own meal while his wolf is still hungry will not be a rider for long.",
+      "A youngster once asked why, and was told the wolf had carried him all day and would carry him tomorrow, and nobody else at the fire could say as much. He went and fed his wolf. Then he went and fed the peons.",
+      ask = "Who carries you that you have never once thought to feed first?" },
+
+    { id = "bone_wolves", title = "Wolves of Bone",
+      "A camp story, and every camp seems to have had its own version. An old orc who never spoke whittled wolves out of meat bones and left them where the children would find them.",
+      "The children had never seen a wolf. The bone ones were all they knew: thin, sharp-eared, running. When the camps opened and they met a real one at last, the story says, they were astonished at how much it smelled.",
+      "Nobody ever learned the old carver's name. He did not leave the camp with the rest. Some of those children kept a bone wolf long after they rode living ones.",
+      ask = "What would you carve for children who had never seen the thing you loved?" },
+
+    { id = "first_drum", title = "The First Drum",
+      "The drums came back first, say orcs who were in the camps. Not the axes, not the war cries. Somebody found a hide and a hollow log and started beating out a rhythm half the camp had forgotten, and beating it badly.",
+      "Within a few nights the whole camp knew it again. Shamans say a drum is a heart that everyone can hear. The guards on the walls heard it too, and some of the older ones, who remembered the war, began asking to be posted elsewhere.",
+      ask = "What sound would tell you that your own people had woken up?" },
+
+    { id = "tusk", title = "A Broken Tusk",
+      "Sooner or later every orc child chips a tusk, fighting, falling or biting something they should not. The grandmothers do not fuss. A broken tusk is a story, they say, and the only shame is not being able to tell it.",
+      "So the children learn to tell it. By the time they are grown, a tusk broken falling off a woodpile has become a boar, then a raptor, then a centaur chief. The grandmothers say that is allowed, up to a point.",
+      ask = "At what point does a good story about a scar stop belonging to the one who wears it?" },
+
+    { id = "loser_supper", title = "The Loser's Supper",
+      "Two grunts once fell out over a well, so the camp story goes. Words would not settle it, so it was settled the old way: a challenge, a circle of witnesses, a fair fight, and no going back on the result.",
+      "The loser lived, which is not always so. That night, by the custom of that camp, the winner had to bring him his supper and sit while he ate it. Neither enjoyed it. They did it the next night all the same, and the one after.",
+      "By the end of the season they shared the well and a cookfire, and neither ever mentioned the fight again. Old grunts say the circle settles a quarrel. It takes the supper to finish it.",
+      ask = "What should the one who wins a fair fight owe the one who lost it?" },
+
+    { id = "peon_basket", title = "The Peon's Basket",
+      "They tell of a peon who took up the axe and turned out to be good with it. He fought in the front rank with his old hauling basket still on his back, and nobody could talk him out of it.",
+      "Asked why, he said that basket had carried more for the Horde than any axe, and he would not throw it away for being moved up. The grunts laughed. Then they started putting things in it for him to carry home.",
+      ask = "What old burden would you keep carrying, even after you were free to set it down?" },
+
+    { id = "old_axe", title = "The Axe on the Wall",
+      "Many a house in Durotar has a weapon from the old Horde on the wall: an axe, a cleaver, a spearhead gone black. It is hardly ever taken down. Ask about it and you get a look, not a story.",
+      "A child at Razor Hill once asked an old grunt why he never used his, when it was plainly the finest blade he owned. He said it remembered too much, and an axe with that many memories does not cut straight.",
+      "The child took it for a joke about magic axes. Old soldiers who heard the story took it another way. Whether such an axe should be melted, kept or handed on is a thing they have never agreed about.",
+      ask = "What should become of a weapon that served a cause its owner can no longer stand behind?" },
+
+    { id = "camp_bread", title = "The Taste for Bread",
+      "One thing old camp orcs admit only to each other: they got used to human bread. The guards fed them on it for so long that some came to like it, and they have never quite forgiven themselves.",
+      "There is a baker in Orgrimmar, rumour has it, who sells a loaf very like it under a name with a great deal of growling in it. Few questions are asked. The grunts who buy it look over their shoulders first.",
+      ask = "Is it shameful to have liked something your captors gave you?" },
+
+    { id = "two_spears", title = "Two Spears, One Raptor",
+      "A chieftain's judgement that hunters still pass on: two young hunters came home with one raptor between them, and each swore his spear had killed it. The chieftain did not ask the hunters. He turned the raptor over.",
+      "One spear had found the heart. The other had gone in after the beast was dead, and its owner knew it. He was not punished. The chieftain only told him to hunt alone until he could say the difference out loud.",
+      ask = "What does it cost to claim a kill that was not yours, if nobody would ever check?" },
+
+    { id = "sitting_wolf", title = "The Wolf That Sat Down",
+      "It is a small thing that starts this story: a young orc lied to his clan about a lost tool, or a missed watch, depending on the teller. Nobody found out. The next morning his wolf would not let him mount.",
+      "It would not bite or run off. It simply sat down every time he swung a leg over. Other riders gathered to watch, and every one of them, the story says, went very quiet and thoughtful about their own last few days.",
+      "In the end he went and told the truth, and the wolf stood up. Riders swear it happened. Doubters point out that wolves sit down for all sorts of reasons. The riders agree, and say this was one of them.",
+      ask = "What would you own up to, if your mount refused to carry you until you did?" },
+
+    { id = "water_cup", title = "A Cup of Water",
+      "In Durotar a cup of water given to a stranger is not a small thing, and the young are made to know it. Take it in both hands, they are taught, drink it all, and remember the face that gave it to you.",
+      "The debt is not paid back in coin. It is paid in water, to the next stranger, wherever you happen to be. A grunt at the Crossroads said that is how a dry land makes sure a traveller always finds someone holding a cup.",
+      ask = "If every kindness were owed onward instead of back, how far would one cup travel?" },
+
+    { id = "war_game", title = "Orcs and Humans",
+      "Sticks for axes, a line scratched in the dust: every child in Orgrimmar knows the war game. For a long while nobody would play the humans. The smallest were made to, and lost every time, because the humans always lost.",
+      "Lately, the old ones notice, the game has changed. Nobody will play the demons now, and the humans sometimes win. Some old soldiers watching say nothing. Others try to correct the children, and cannot agree on what to correct.",
+      ask = "Who should the children of the Horde be taught was the real enemy?" },
+
+    { id = "sandstorm", title = "Tie Yourself to the Wolf", at = 1411,
+      "Durotar's red dust can rise up in a wall and swallow the road whole. Old drivers say a traveller caught in it must not try to walk out. Sit down, cover your face, and tie yourself to your wolf.",
+      "The wolf will not wander, they say, but you will. Every season somebody thinks he knows the way, and is found afterwards a short walk from the road, facing the wrong way, with his wolf waiting where he left it.",
+      ask = "When does trusting your own sense of direction become the dangerous choice?" },
+
+    { id = "lok_tar", title = "Victory or Death",
+      "Lok'tar ogar: victory or death. Young orcs shout the first word. Old ones, if you listen, lean on the second. An old woman in Orgrimmar said only the young think the cry is about winning.",
+      "The old Horde meant both halves, she said, and handed out the second far too easily to other people. She claimed the cry was older than that Horde, and was about being ready to pay, not about making others pay.",
+      ask = "Which half of that cry carries more weight for you, and has it always?" },
+
+    { id = "promise_stones", title = "The Heap by the Gate",
+      "In some of the Horde's early camps, a promise was made with a stone. You picked one up, said what you would do, and set it on a heap by the gate. Everyone passing could see how many promises the camp was carrying.",
+      "When a promise was kept, its stone came off and went into the river. A heap that grew meant a camp in trouble. A heap that shrank meant a camp you could trust, and travellers chose where to stop by it.",
+      "They say one stone was still on the heap when the camp moved on, because the one who set it had died first. Somebody carried it all the way across the sea to Durotar, and nobody would ever say who.",
+      ask = "Whose unkept promise would you carry for them, and how far?" },
+})

@@ -1,0 +1,301 @@
+-- Tales_Scourge.lua
+-- What an ordinary person of Lordaeron grew up hearing, and what the Forsaken have told each other since.
+-- (How these are written: docs/narrative/WRITING.md. Checked by docs/narrative/check_voice.py.)
+-- An id never changes once written: it is how the game remembers that a tale was told.
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.Wants("Scourge") then return end
+
+S.Shelf("Scourge", {
+    { id = "grain", title = "The Grain from Andorhal", at = 1422,
+      "Everyone from Lordaeron knows how it began: with bread. The grain went out from Andorhal that autumn as it did every year, to every village in the north, and nobody thought to look at it twice.",
+      "The plague was in the sacks. People baked it, ate it and fed it to their children. They sickened, died, and then got up again, which was the part no healer had a word for.",
+      "It was no accident. The Cult of the Damned had seen to the granaries. They picked the one thing a farming kingdom trusts without question: its own harvest.",
+      "By the time the prince's soldiers traced it back to Andorhal, the carts had already gone out. A shipment of grain can be stopped. Nobody can unbake a kingdom's bread.",
+      ask = "What does a people trust so completely that nobody would think to check it?" },
+
+    { id = "coins", title = "Coins for the Dead",
+      "An old custom in the villages of Lordaeron, the story goes: two coppers laid on the eyes of the dead, so that they would not see the way back. People laughed at it and did it anyway.",
+      "They tell of a gravedigger who made a tidy living lifting those coppers before he filled the hole. When the dead rose in his village, the tale has it, a fair number of them seemed to know exactly where he lived.",
+      ask = "Which old customs were only superstition, and which were somebody trying to tell us something?" },
+
+    { id = "kelthuzad", title = "The Mage Who Went North",
+      "I was told that the man behind the plague began as a mage of Dalaran, one of the Kirin Tor, and a respected one. Kel'Thuzad was his name. Lordaeron learned it too late.",
+      "The story goes that he heard a voice calling from the frozen north and went to find it. He came back with a master, a purpose and a great deal of patience, and spent his fortune gathering followers.",
+      "The prince killed him at Andorhal. It did not take. The Scourge brought him back as something worse, a lich, and people say death only improved his position.",
+      ask = "What could a voice promise that would make a learned man walk away from everything he had?" },
+
+    { id = "homecoming", title = "The Day the Prince Came Home", at = 1458,
+      "Back home the old ones tell it this way: the prince had been gone a long while in the north, and when word came that he was riding back, the whole capital turned out to see him.",
+      "The bells rang. People threw flower petals from the walls and windows, and he walked through them to the throne room hooded and armoured, carrying a sword nobody had seen him wear before.",
+      "He knelt before King Terenas, his father. Then he rose, climbed to the throne and ran him through. The crown rolled across the floor, they say, though everyone who says it heard it from someone else.",
+      "The bells stopped after that. The great one lies where it fell in the ruins, and the Forsaken walk past it every day on the way down to the city underneath.",
+      ask = "What were the people in the crowd cheering for, and when did each of them understand?" },
+
+    { id = "innkeeper", title = "Last Orders",
+      "There is a tale told in every Forsaken tavern, always about some other tavern. The keeper died behind his own bar in the plague, rose behind it, and the first thing he did was look to see who had left without paying.",
+      "He has not closed since, they say. The dead do not get drunk as they did, and half the cellar tastes of nothing. People come regardless. It turns out the drink was never the main thing about a tavern.",
+      ask = "What is it that people really go to a tavern for?" },
+
+    { id = "cult", title = "The Cult of the Damned",
+      "They say the Cult of the Damned never had to kidnap anyone. It recruited. It went to the poor, the sick and the passed-over, and promised them a world where everyone was equal and none of them need ever die.",
+      "Its members were not monsters to look at. They were neighbours. Somebody's cousin, the man who sold candles, a clerk who had never once been thanked. They kept their robes in a chest until they were wanted.",
+      "When the plague came they were ready for it, and helped it along. Most of them got exactly what they had been promised, in the way that such promises are kept.",
+      ask = "Who in any town is unhappy enough to listen, and who would notice if they did?" },
+
+    { id = "stratholme", title = "The Culling", at = 1423,
+      "Ask ten people of Lordaeron about Stratholme and you will have an argument on your hands. This much nobody disputes: the plagued grain reached the city before Prince Arthas did.",
+      "He judged that the people had already eaten it, that they would die and rise as soldiers of the Scourge, and that the only mercy left was to kill them first, while they were still themselves.",
+      "Uther the Lightbringer, who had taught him, refused. The prince called that treason and sent the paladins away. Then he went into Stratholme with those soldiers who would still follow.",
+      "They went street by street. A dreadlord was in the city too, the story goes, claiming the same people for the Scourge, so that the prince and the demon raced each other from door to door.",
+      "Stratholme has burned ever since. Some say he bought the rest of the kingdom a little time. Some say that was the day the kingdom lost him, and the rest was only the news catching up.",
+      ask = "With the grain already eaten and the gates in front of you, what order would you have given?" },
+
+    { id = "dogs", title = "The Dogs Knew",
+      "Farmers' talk, this, from the last autumn: the dogs knew before anyone. They would not touch crusts from the new bread, and they howled at the granary doors, and got a boot for it.",
+      "Animals still know. Dogs in a living town start up before the first of us is through the gate. Yet the bats of the glades never minded, and nor do rats. Somebody should ask what the difference is.",
+      ask = "What do animals notice about the dead that the living have to be told?" },
+
+    { id = "uther", title = "The Lightbringer", at = 1422,
+      "Every child in Lordaeron could tell you who Uther was: the first of the Knights of the Silver Hand, the paladin they called the Lightbringer, and the man trusted to teach the king's son.",
+      "He refused the prince at Stratholme, and it cost him his command. When the prince came back from the north a death knight, Uther was guarding the old king's ashes. He would not give them up, and he died for it.",
+      "His tomb stands in the hills south of Andorhal. The living still make the journey to it. I have heard that some of the Forsaken stop there too, and that nobody on either side remarks on it.",
+      ask = "What would Uther make of the Forsaken, if he could see both who we were and what we are?" },
+
+    { id = "capital", title = "After the Throne Room", at = 1458,
+      "I had this from one who claimed to have stood guard that day: the capital did not fall in a battle. The king was dead, his own son had done it, and nobody knew whose orders to follow. The dead simply walked in.",
+      "Those who could run ran, south into the hills or to the coast and any ship that would have them. Those who could not are, for the most part, still here. Some of us got our city back in the end.",
+      ask = "When the order of things breaks in an afternoon, who does a guard on the wall answer to?" },
+
+    { id = "loaf", title = "The Miser's Flour",
+      "I heard this from a woman in Tarren Mill, who had it from someone else. In a village in the north there was a miser too mean to buy that autumn's grain. He made his household eat last year's flour, weevils and all.",
+      "So when the village sickened, his house did not. He watched from behind his shutters while every neighbour who had ever called him tight-fisted died, and stood up again, and came down the lane.",
+      "The story stops there, which is the trouble with it. Some tellers have him escape. Some say his own family opened the door, because the people outside were still, after all, the neighbours.",
+      ask = "How would you end that story, if you were the one telling it?" },
+
+    { id = "terenas", title = "Good King Terenas",
+      "The old folk called him Good King Terenas, and mostly meant it. He was the one who gathered the human kingdoms into an Alliance when the orcs came north, and he held it together for as long as anyone could.",
+      "He was also the one who taxed everybody to pay for the orc camps afterwards, and the farmers called him other things for that. A king is remembered for the war and blamed for the bill.",
+      "A stranger came to his court before the plague, the story goes, and warned him to take his people west across the sea. The king had him shown out. It is easy to be wise about that now.",
+      ask = "How would a king tell a true warning from a madman's, with nothing to go on but the telling?" },
+
+    { id = "sword", title = "The Sword from the North",
+      "Soldiers' talk, and the soldiers who knew for certain did not come back: the prince chased the dreadlord from Stratholme all the way to Northrend, and took good men of the kingdom with him.",
+      "They say that when the order came to bring the army home, he had the ships burned so that nobody could leave. And that somewhere in the ice he found a sword with runes on it, and paid for it with more than gold.",
+      "What came home wore his face and carried that sword. Frostmourne, it was called. Nobody in Lordaeron had heard the name before, and afterwards nobody needed telling twice.",
+      ask = "How much of a man can be traded away before the people who know him notice?" },
+
+    { id = "ploughman", title = "The Ploughman",
+      "Travellers through the plaguelands bring back the same story: a dead man who still ploughs. Not Scourge, not Forsaken, nobody's soldier. He walks one field behind a plough with no horse, spring and autumn alike.",
+      "Nothing comes up, of course. People leave him be, and the tale says even the ghouls walk round him, as if nobody can decide whose he is. The furrows are perfectly straight.",
+      ask = "Is he still a farmer, if nothing will ever grow there again?" },
+
+    { id = "sylvanas", title = "The Ranger-General",
+      "The Deathguards tell it standing up. Before she was the Dark Lady, Sylvanas Windrunner was Ranger-General of Silvermoon, and she led the defence of the high elves' kingdom when the Scourge marched north.",
+      "She fought the prince's army all the way through the elven woods: at the gates, at the rivers, among the trees. She lost ground and made him pay for each piece of it. It was not enough. Nothing was, then.",
+      "When he struck her down at last, she asked for a clean death. He refused it. He tore her spirit loose and bound it as a banshee, to serve the army that had just destroyed her people.",
+      "So she served, as all the dead did, with no will of her own. And when the Lich King's hold began to slip, she was among the first to feel it, and she was not in a forgiving mood.",
+      "She took back her own body, gathered the dead who had woken, and went looking for the prince. He escaped her, barely, they say. The rest of Lordaeron's masters did not.",
+      ask = "Does it matter to those she freed whether she did it for them or for herself?" },
+
+    { id = "noise", title = "The Noise the Living Make",
+      "Something the dead say among themselves, and the living never believe: the living are loud. Not their talk. Their breathing, their swallowing, their hearts going like a fist on a door. A room of them is never quiet.",
+      "A newly risen man, the story goes, could not think what was wrong with the crypt until he worked out that the missing sound was his own. After that, they say, one hears it in everybody else.",
+      ask = "What else is so constant that the living have never once noticed it?" },
+
+    { id = "voice", title = "The Day the Voice Stopped",
+      "Nobody tells this one the same way twice. There was a time when every one of the dead in Lordaeron heard the Lich King's will in place of their own, and did as it said, and could not have told you their own name.",
+      "Then, far to the north, something went wrong for him. Nobody here knows what. His grip weakened, and across the kingdom some of the dead stopped where they stood and found that they could think.",
+      "Not all of them. Most of the Scourge marches to that voice still. Why one woke and the one beside him did not, the priests cannot say, and the apothecaries have stopped pretending they can.",
+      ask = "If the voice came back tomorrow, would there be any warning?" },
+
+    { id = "dreadlords", title = "Three Dreadlords",
+      "In the Undercity they tell this to newcomers, so that they know whom to thank. When the prince went north for the last time, three dreadlords were left squabbling over Lordaeron, demons who would not believe their own side had lost.",
+      "Sylvanas took them one at a time. The first, Varimathras, she beat in the field, and he bought his life by offering to serve her. He stands at her side to this day. Opinions differ on whether that is wise.",
+      "The second had an army of living men in his pocket, bewitched to the last soldier. She broke the spell by breaking him. The third held the capital itself, and for him she needed more swords than she had.",
+      "She found them, and took the city, and how is a tale of its own. What matters is that the ruins have had one ruler since, and that she is not a demon. People here set store by that.",
+      ask = "What is a dreadlord's oath worth, and what does he do while he waits to find out?" },
+
+    { id = "crows", title = "A Crow on the Roof",
+      "The old women of Lordaeron held that it was unlucky to see a crow settle on your roof ridge. One meant sickness in the house, and two meant the priest. People threw stones to move them on.",
+      "There are more crows than roofs in Lordaeron now, and nobody throws anything. The joke in Brill is that the crows have stopped bringing the news and started coming round to check that it is still true.",
+      ask = "When every omen has already come true, what is left to be superstitious about?" },
+
+    { id = "marshal", title = "The Marshal's Bargain", at = 1458,
+      "There is a story they like in the War Quarter, about a human marshal named Garithos. He commanded what was left of Lordaeron's living soldiers, and he despised anyone who was not human, elves above all.",
+      "Sylvanas freed him from a dreadlord's spell and offered a bargain: help her take the capital, and the city would be his. He believed it. He fought at the gates beside the dead he loathed, and they won.",
+      "Then he ordered her out of his city. It was the last order he gave. The Forsaken say nobody ever promised he would live to enjoy it, and that he ought to have read the terms.",
+      ask = "Was the marshal betrayed, or did he only meet someone who bargained the way he would have?" },
+
+    { id = "named", title = "What She Called Us",
+      "The story of our name is a short one. When the city was won, the free dead had nothing to call themselves. They were Scourge no longer, and the living had no word for them that was fit to repeat.",
+      "The Dark Lady gave them one. Forsaken: left behind by the kingdom, by the Light, by the living, by death itself. It is a strange thing to rally round. It has held all the same.",
+      ask = "Is a name like that a wound kept open, or a flag?" },
+
+    { id = "letters", title = "The Letter Carrier",
+      "The couriers in the Undercity tell of one of their trade from the old kingdom, who died on his round with the satchel still on his shoulder. When he rose, he picked up where he had left off.",
+      "He goes from door to door in the empty villages, they say, and pushes each letter under. Where there is no door he leaves it on the step with a stone on top. Nobody has the heart to tell him.",
+      "A few of those letters have been found and read. The price of pigs, a cousin's wedding, a son asking for money, a mother asking when he will visit. All of it urgent, once.",
+      ask = "If one of those letters had your name on it, would you open it?" },
+
+    { id = "apothecaries", title = "The Royal Apothecary Society", at = 1458,
+      "It is no secret in the Undercity, only a thing people say quietly: the Royal Apothecary Society is making a plague of its own. A new one, to do to the Scourge what the Scourge did to Lordaeron.",
+      "They need a great many things for it. Blood, glands, spores, beasts in cages, now and then a prisoner. They pay fairly and they do not explain. Half the city has fetched for them at one time or another.",
+      "The rumour is that it will not only work on the Scourge. Nobody asks the apothecaries whether that is a flaw or the point. They are very polite, and they are always looking for volunteers.",
+      ask = "Would our allies still call us allies if they knew what was in the vats?" },
+
+    { id = "gravedigger", title = "The Gravedigger's Complaint",
+      "There is a joke the Forsaken tell, and it is always a gravedigger telling it. A lifetime of honest work, he says. Every hole measured, every mound squared off. And in one season the customers got up and undid the lot.",
+      "The tavern always asks what he does now. Same trade, he says, only these days he digs them out. The work is the same in either direction. It is the conversation afterwards that is new.",
+      ask = "What becomes of a trade when the thing it was for stops being certain?" },
+
+    { id = "crusade", title = "The Scarlet Crusade",
+      "Any Forsaken will tell you the first thing about the Scarlet Crusade: they are ours. Lordaeron's knights, priests and farm boys, the ones who lived, sworn to burn the plague out of the kingdom to the last trace.",
+      "It began well enough, people say. Somebody had to fight the Scourge, and they did. But a man who looks for the plague everywhere starts to find it everywhere: in strangers, in travellers, in his own ranks.",
+      "To them there is no difference between the Scourge and the Forsaken. A dead man who speaks, remembers his village and asks after his sister is only a cleverer trick. They burn us with the same torch.",
+      "They hold the Monastery in Tirisfal, Hearthglen in the west and Tyr's Hand in the east, and they trust nobody outside the red tabard. By all accounts they are running short of people inside it.",
+      ask = "How would a Crusader ever find out he was wrong, if every proof walks up to him looking like the enemy?" },
+
+    { id = "monastery", title = "The Monastery", at = 1420,
+      "My people remember the Monastery in the hills of Tirisfal as a place where priests of the Light were trained. It had a library, a cathedral finer than anywhere that remote had a right to, and a great deal of quiet.",
+      "The Scarlet Crusade has it now. The library is still there, and the cathedral. They have added an armoury and found a good deal of use for the graveyard.",
+      "They say the questioning goes on day and night, and that whoever comes to the gate must prove he is free of plague. Nobody has ever told me how that is proved, only that few manage it.",
+      ask = "What do the old books in that library make of their new readers?" },
+
+    { id = "mirror", title = "The Covered Mirror",
+      "In Lordaeron, when someone died in a house, the family covered the mirrors until after the burial. Nobody could say why. It was simply done, like shutting a door behind you.",
+      "A good many of the Forsaken keep their mirrors covered still, if they keep any. Others hang one by the door on purpose and look into it every morning. Each sort thinks the other is being morbid.",
+      ask = "Which would you be: the one who covers the glass, or the one who looks?" },
+
+    { id = "ships", title = "The Ships from Stormwind", at = 1453,
+      "The grandparents told this one at harvest suppers. Long before the plague, the kingdom of Stormwind in the far south fell to the orcs, and its people came north across the sea in whatever would float.",
+      "A knight called Lothar led them, and with him, as the old folk had it, came their boy prince. Lordaeron took them in. King Terenas gave the boy a place at his own court and the refugees food and a hearing.",
+      "That boy grew up to be Stormwind's king, and his son sits the throne there now. The old folk used to say the south would never forget what Lordaeron did for it. They were right about a good many other things.",
+      ask = "What would those refugees say to the Stormwind guards who hunt Lordaeron's dead today?" },
+
+    { id = "kingdoms", title = "Seven Kingdoms",
+      "What they taught in the village schools: when the orcs marched north, seven human kingdoms stood together for the first and only time. They called it the Alliance of Lordaeron, because Lordaeron's king talked them into it.",
+      "Stromgarde sent soldiers and Kul Tiras sent ships. Dalaran sent mages, Gilneas sent as little as it decently could, and Stormwind's survivors sent themselves. Dwarves, gnomes and high elves came in besides.",
+      "And Alterac sold the lot of them to the enemy, which is a tale of its own. The Alliance won regardless. Schoolmasters liked to stop there, with the banners and the victory.",
+      "They said less about afterwards: the bills, the arguing, the kingdoms that walked out one after another. By the time the plague came, the great Alliance was Lordaeron and whoever still answered its letters.",
+      ask = "What holds allies together once the enemy that frightened them is beaten?" },
+
+    { id = "candle", title = "A Candle in the Window",
+      "Country people used to set a candle in the window for anyone of the house who was late on the road. It burned until they came in. On a bad night a village's worries could be counted from the hill above it.",
+      "They say there is a cottage in the glades where a candle still shows after dark, though nobody living or dead admits to lighting it. People passing do not go and look. Everyone has someone it might be for.",
+      ask = "Would you knock at that door, or walk on?" },
+
+    { id = "camps", title = "What the Camps Cost", at = 1424,
+      "Old farmers could not mention the orcs without mentioning the tax. After the Second War the beaten Horde was herded into camps across the southern lands, and somebody had to pay to wall, guard and feed them.",
+      "King Terenas thought it more decent than killing them all. Other kings thought killing cheaper. The argument over that bill did the Alliance more harm than the orcs had managed with armies.",
+      "The orcs themselves did nothing. Guards said they sat in the mud, staring, with no fight left in them, as if something had gone out of them along with the war. It made the expense look foolish.",
+      "Then a young orc who had been raised by humans broke the camps open one after another, and in time took his people over the sea. Lordaeron soon had worse to worry about. The tax, at least, stopped.",
+      ask = "Which costs a kingdom more in the end: its mercy, or what it charges for it?" },
+
+    { id = "alterac", title = "The Traitor King", at = 1416,
+      "Lordaeron's children were given one name to frighten them into loyalty: Perenolde, king of Alterac. In the Second War he looked at the Horde, decided it would win, and made his arrangements.",
+      "He showed the orcs the mountain passes, people say, and let them through to strike at Lordaeron's back. It nearly worked. When the Alliance found out, it turned round and occupied his whole kingdom.",
+      "Alterac was never given back. Its capital is an ogre's den and its nobles turned bandit, calling themselves the Syndicate. He meant to be on the winning side. He only guessed wrong about which it was.",
+      ask = "Was it treason, or a king trying to spare his own people the only way he could see?" },
+
+    { id = "taxman", title = "The Tax Collector",
+      "A tavern story from the Undercity, and no two people set it in the same village. A royal tax collector died in the plague with his ledger under his arm, and rose with it, and saw no reason to stop work.",
+      "He went round every farm on his list. The living were gone and the dead had other things on their minds, so he wrote “in arrears” beside each name, in a very neat hand, and moved on to the next.",
+      "They say he reached the capital at last to hand in the book, and found no treasury, no clerks and no king. He is supposed to be waiting in the ruins for someone with the authority to sign for it.",
+      ask = "Who is owed what, when the kingdom that kept the accounts is gone?" },
+
+    { id = "wall", title = "The Wall", at = 1421,
+      "A carter told me this at the Sepulcher. After the Second War the king of Gilneas decided that other people's troubles had cost him enough, and built a wall across the neck of his land, with one great gate in it.",
+      "When the plague came, the gate was shut. They say people of Silverpine stood under it and begged, and that nobody on top so much as looked down. Nothing has come out of Gilneas since.",
+      ask = "What goes on behind a gate that has stayed shut through all of this?" },
+
+    { id = "dalaran", title = "The City of Mages", at = 1416,
+      "People in Lordaeron used to say you did not have to like wizards to be proud of Dalaran. It stood on the lake shore to the south, all spires and towers, ruled by its own council of mages, the Kirin Tor.",
+      "Farmers said the Kirin Tor could do anything except give a straight answer. They kept libraries of things best left unread. One of those books is what the Scourge came for, in the end.",
+      "The dead took the city and the book, and used it to call something through from outside the world. A demon lord, the story goes. He brought down the towers of Dalaran in less time than it takes to tell.",
+      "The mages who lived came back. They have raised a dome of violet light over the ruins that nothing can pass, and they say they are rebuilding. Nobody outside can check.",
+      ask = "What is being built under that dome, and for whom?" },
+
+    { id = "headstone", title = "The Name on the Stone", at = 1420,
+      "Brill has a story it is rather proud of. A woman there tends a grave in the town graveyard. She pulls the weeds, scrubs the moss from the lettering, and puts down flowers when she can find any that have not gone grey.",
+      "The grave is her own. She says the stone was paid for, the words on it were kindly meant, and it would be ungrateful to let it go. Nobody in Brill thinks this odd. Several have asked her to do theirs.",
+      ask = "What would you want done with a headstone that has your own name on it?" },
+
+    { id = "north", title = "The King in the North",
+      "Word from the north is all rumour, so take this as it comes. They say the Lich King sits on a throne of ice at the top of the world, and that every one of the Scourge hears him as plainly as a man at their elbow.",
+      "Some say the prince went back to him and never came out. Some say they are one creature now, king and prince in a single suit of armour. Nobody who tells it has been within a sea's width of the place.",
+      ask = "If he is still up there, what is he waiting for?" },
+
+    { id = "horde", title = "How We Joined the Horde", at = 1456,
+      "The orcs tell it one way and we tell it another, but it comes to this. The Forsaken held a ruined city with the Scourge on one side and the Scarlet Crusade on the other, and no friends at all.",
+      "Messengers went out. The talk in the Undercity is that some went to the human kingdoms first, and that none of those came back. I cannot swear to it. It is the sort of thing that would be true.",
+      "The tauren listened. Their elders argued, I am told, that a people cursed against their will might yet be helped, and they carried that argument to the Warchief, who liked it less than they did.",
+      "So we are of the Horde: orcs who were once Lordaeron's prisoners, tauren who pity us, trolls who will not stand downwind. Nobody calls it friendship. It is holding better than some things that were called that.",
+      ask = "What do the tauren see in the Forsaken that the Forsaken's own countrymen cannot?" },
+
+    { id = "cat", title = "The Mill Cat", at = 1424,
+      "They tell of a cat in Tarren Mill that belongs to nobody and sits on everybody. It arrived on its own, looked the town over, and chose the lap of the first corpse that held still long enough.",
+      "Living horses shy at the Forsaken, and most never learn better. The cat has never cared. Hardened Deathguards will stand a whole watch without moving so as not to disturb it.",
+      ask = "Why would a cat make no difference between the living and the dead?" },
+
+    { id = "school", title = "The School on the Island", at = 1422,
+      "In the west they used to say nobody was richer than the Barovs. They held the island keep at Caer Darrow, and the deeds to Brill, Tarren Mill and Southshore besides, and wanted only the one thing they could not buy.",
+      "Kel'Thuzad offered it: life without end, for the use of their house. They agreed. The cult moved into the vaults beneath the keep and opened a school there, for people who wished to learn how to raise the dead.",
+      "Scholomance, it is called. The Barovs are said to be in it still, in whatever state the bargain left them. Whoever drew up that contract kept to the letter of it.",
+      ask = "What would a family have to fear, to sign their home over to a necromancer?" },
+
+    { id = "agamand", title = "The Agamand Mills", at = 1420,
+      "Everyone in Brill knows about the Agamands. They were millers, well off, with land in the north of the glades and a family crypt grander than some people's houses. When the plague came, they decided to stay put.",
+      "It did them no good. They died, the whole household, and rose, and not one of them woke free as the Forsaken did. The Scourge has the mills now, and the family still lives at home, after a fashion.",
+      ask = "Why did the same plague leave some of the dead their own minds and take everything from others?" },
+
+    { id = "darrowshire", title = "Darrowshire", at = 1423,
+      "An old soldier at the Bulwark told me about Darrowshire, a village in the east, small enough to shout across. When the Scourge came down on it, the villagers did not run. They formed a militia.",
+      "Knights of the Silver Hand stood with them, he said, and for a while the line held. Then it did not. He would not tell me how it broke, only that it broke from the inside, and that the village was lost.",
+      "There is nothing there now but foundations. Travellers say the dead of Darrowshire have never left it, and that some of them are still waiting for somebody to come home.",
+      ask = "Is it better to be the village that ran, or the village that stood?" },
+
+    { id = "boots", title = "A Dead Man's Boots",
+      "Never wear a dead man's boots: every soldier of Lordaeron knew that one. They would march barefoot sooner. The boots remembered the road to the grave, it was said, and would walk you down it.",
+      "The Forsaken quartermasters have had to take a broader view. Every boot in the stores is a dead man's, and so is every foot. The only complaint so far is that the pairs never quite match.",
+      ask = "Which of the old soldiers' superstitions would still be worth keeping?" },
+
+    { id = "durnholde", title = "The Warchief's Cradle", at = 1424,
+      "The orcs tell this one, and they tell it proudly. Above Hillsbrad stand the ruins of Durnholde Keep, where the man who ran the orc camps kept one orc of his own, raised from a baby to fight for sport.",
+      "They taught him to read, to plan battles and to obey. Two of the three took. He escaped, found what was left of his people, and came back for the camps one after another, and at the end for Durnholde itself.",
+      "That orc is Thrall, who is Warchief now. It is worth remembering when dealing with orcs: their leader learned what he knows about humans from the inside of a human fortress.",
+      ask = "What did the humans of Durnholde think they were raising?" },
+
+    { id = "lothar", title = "The Lion of Azeroth",
+      "The veterans of the Second War, while there still were any, would drink to one name before all others: Lord Lothar, the knight out of fallen Stormwind who commanded every army the Alliance had.",
+      "He fell at the foot of Blackrock Mountain near the war's end, to the orc Warchief, Doomhammer; hand to hand, the soldiers said. His men won the battle for him afterwards. The orcs named their capital for the one who killed him.",
+      ask = "Can two peoples share a banner when each one's great name is the other's grief?" },
+
+    { id = "ring", title = "The Ring on a String",
+      "You notice it once somebody points it out: how many of the Forsaken wear a ring on a cord round the neck. Wedding bands, mostly. A finger that has gone to bone will not hold one.",
+      "Nobody asks whose it was or where its fellow is. The custom, as far as there is one, is that you may look and you may not ask. I am told the cords get replaced more carefully than the armour.",
+      ask = "Is a vow still owed when death was supposed to be the end of it?" },
+
+    { id = "arugal", title = "The Wizard of Shadowfang", at = 1421,
+      "In Silverpine they tell of the archmage Arugal, who was of Dalaran, and who watched the Scourge roll over the countryside and decided the Kirin Tor needed soldiers that could not be raised against them.",
+      "So he called up the worgen, wolf-things from somewhere else. They tore into the Scourge as he had hoped. Then they tore into the wizards who had summoned them, and then into the keep of the local baron.",
+      "Arugal went mad, the story goes, and took the keep and the beasts for his own household. He is up there still, in Shadowfang, and the village below it is said to look perfectly ordinary until the sun goes down.",
+      ask = "At what point should the wizard have known his cure was going the way of the disease?" },
+
+    { id = "west", title = "Those Who Sailed West", at = 1445,
+      "A sailor swore to me that not everyone in Lordaeron waited for the end. Jaina Proudmoore, the sorceress, daughter of the Lord Admiral of Kul Tiras, gathered whoever would listen and put them on ships going west.",
+      "Nobody knew what was west. That was rather the point. She had it from some prophet that the kingdom could not be saved, and unlike the king, she believed him.",
+      "They have a city now, he said, on a marshy coast across the sea, with tall towers and Lordaeron accents. The people in it are our neighbours who left in time. I do not suppose they think of us as theirs.",
+      ask = "Who had the harder road, those who left Lordaeron or those who stayed in it?" },
+
+    { id = "bellringer", title = "The Bell with No Rope",
+      "A story from the farm country: a village chapel whose bell-ringer stayed at his rope when the dead came up the lane, ringing the alarm so that others could get away. They say plenty did, because of him.",
+      "The chapel is a shell now and the rope rotted through long ago. Carters who pass that way claim the bell still sounds some evenings, with no wind to move it. None of them has ever stopped to make sure.",
+      ask = "If the bell does ring, who is it warning now, and about what?" },
+
+    { id = "arathor", title = "What the Schoolmaster Said", at = 1417,
+      "Every schoolmaster in Lordaeron began history at the same place: Arathor, the first kingdom of men, in the highlands to the south-east, with its capital at Strom and trolls on every border.",
+      "The trolls were winning their war on the high elves, the lesson went, until the elves asked Arathor for help and paid for it by teaching a handful of men magic. Elf and human broke the trolls together. Dalaran grew out of those pupils.",
+      "Then Arathor did what kingdoms do, and split. Lordaeron, Gilneas, Alterac and the rest were all its children. Strom became Stromgarde, proud and poor, and it is ogres and thieves who walk its streets today.",
+      ask = "If every human kingdom came from one, what was it that pulled them apart?" },
+})

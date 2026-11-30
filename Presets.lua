@@ -4,6 +4,7 @@
 -- game's default, so "classic" is simply an empty profile and switching profiles never leaves settings behind.
 -- "x1.2" means 1.2 times the game's default (used for speeds, so no default has to be guessed).
 -- Built-in profiles are read-only: duplicate one to change it.
+-- "zoom" is only where the camera starts when a situation begins: no profile limits how far you zoom from there.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -47,7 +48,7 @@ local BUILTIN = {
         desc = "The out-of-the-box feel: over your shoulder up close, easing to the middle as you zoom out, turning toward your target most when you are near. Head tracking, and the camera follows where you run.",
         values = {
             followTerrain = 0,
-            zoom = 7, zoomMax = 2.2,
+            zoom = 7,
             yawSpeed = "x1.25", pitchSpeed = "x1.15",
             followOnStick = 1, followYawSpeed = "x1.2", followDelay = "x0.8",
             faceAngle = 0, faceAngleCombat = 180, turnWithCamera = 1,
@@ -82,7 +83,7 @@ local BUILTIN = {
         desc = "A third-person shooter feel: tight camera, a strong shoulder offset, fast stick aim. You run facing your movement outside combat and strafe facing the camera in combat.",
         values = {
             followTerrain = 0,
-            zoom = 5, zoomMax = 1.6,
+            zoom = 5,
             yawSpeed = "x1.4", pitchSpeed = "x1.3",
             followOnStick = 0,
             faceAngle = 0, faceAngleCombat = 180, turnWithCamera = 1,
@@ -98,7 +99,7 @@ local BUILTIN = {
         desc = "Even closer and steadier, for cover-shooter play: your character always turns with the camera, the shoulder offset is large and the camera does not drift on its own.",
         values = {
             followTerrain = 0,
-            zoom = 3.5, zoomMax = 1.4,
+            zoom = 3.5,
             yawSpeed = "x1.6", pitchSpeed = "x1.4",
             followOnStick = 0,
             faceAngle = 90, faceAngleCombat = 180, turnWithCamera = 2,
