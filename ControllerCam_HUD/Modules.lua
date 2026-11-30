@@ -56,7 +56,7 @@ local MODULES = {
       commands = { "commentary" } },
     { addon = "ControllerCam_HUD_Stories", switches = { "stories" },
       needs = { "ControllerCam_HUD_Narrative" },       -- told on the narrative's stage, in the commentary's voice
-      commands = { "story", "storylater" },
+      commands = { "story", "storylater", "storytest" },
       bindings = { "ControllerCamHUD_Story", "ControllerCamHUD_StoryLater" } },
     { addon = "ControllerCam_HUD_Campfire", switches = { "campScene" }, commands = { "campfire" } },
     { addon = "ControllerCam_HUD_Flights", switches = { "flights", "flightScene", "flightGame" },
@@ -64,9 +64,10 @@ local MODULES = {
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
-    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true },
-      commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidesize", "guidetext" },
+    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 2, guideMacro = true, guideNews = true },
+      commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidenews", "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
+    { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -203,7 +204,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "fieldGuide", kind = "boolean", default = true, command = "fieldguide", section = "Fishing",
     label = "Field guide",
-    tip = "a book of everything you come across: every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
+    tip = "a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
 })
 
 ns.RegisterSetting({
@@ -258,6 +259,12 @@ ns.RegisterSetting({
     key = "flightGameScale", kind = "number", default = 1, min = 0.5, max = 1.25, percent = true,
     command = "flightgamesize", section = "Quests, chat and map", label = "Flight game size",
     tip = "how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)",
+})
+
+ns.RegisterSetting({
+    key = "dungeonMaps", kind = "boolean", default = true, command = "dungeonmaps", section = "Quests, chat and map",
+    label = "Dungeon maps",
+    tip = "inside a dungeon the game has no map for, the world map shows the dungeon's map, at the floor you were on there last. A button in the map's corner shows any dungeon's map anywhere, and goes back. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is

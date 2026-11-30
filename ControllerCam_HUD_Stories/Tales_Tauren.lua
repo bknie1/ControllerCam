@@ -301,4 +301,68 @@ S.Shelf("Tauren", {
       "An old joke, told as a tale: two elders in one camp argued for most of their lives over a single question. Which came first, the water hole or the trail that led to it?",
       "One said nobody walks to water that is not there. The other said nobody finds water without walking. Each outlived several listeners. The camp laid them to rest side by side, the story goes, facing the water, along the trail.",
       ask = "Which did come first, and is there any way left to find out?" },
+
+    -- More from the elders and the road ---------------------------------------------------------------------
+    { id = "oracle_peak", title = "The Seer in the Peaks", at = 1442,
+      "The elders who walked with the caravan tell it this way: once the orcs had seen the Bloodhoof safely to Mulgore, Cairne told their young warchief of a seer high in the Stonetalon peaks who might show him where his people were meant to go.",
+      "So the orcs climbed, through passes full of harpies, with their own warbands scattered behind them. The tribes did not go up with them, as the elders tell it. There was a home to be made, and it was not our road.",
+      "The word that came back down was strange. The seer was no spirit and no shaman. He was a human, or had been once, and he could take the shape of a black bird when it suited him.",
+      "Stranger still, he had called the human sorceress to the same cave by another road, and told orcs and humans together that only side by side could they stand against what was coming. That road ran on to Hyjal.",
+      ask = "If a seer sends two old enemies to the same cave, whose side is he on?" },
+
+    { id = "naralex", title = "The Dreamer Under the Barrens", at = 1413,
+      "At Camp Taurajo they tell of a night elf druid named Naralex, who came to the Barrens not long ago with a few followers and looked at the yellow grass the way a healer looks at a fever.",
+      "He meant to make it green, the story goes. In the north of the Barrens there are caves where hot breath comes up out of the ground, and he went down into them to dream the land well again.",
+      "Druids walk in dreams, the Elder Rise teaches, and the dream he walked went bad. Something in it turned on him. He sleeps down there still, they say, and cannot wake, and the caves have gone strange around him.",
+      "His followers changed as well. They call themselves the Druids of the Fang now, serpents come when they call, and the beasts in the caves are swollen and wrong. A few of his own people still try to wake him.",
+      "The old ones at Taurajo are not unkind about him, but they shake their heads. The Barrens is not a sick forest, they say. It is grassland, and it was well. Nobody thought to ask the grass what it wanted to be.",
+      ask = "How does a healer tell a land that is sick from a land that is only not the one they would have chosen?" },
+
+    { id = "nighthaven", title = "Low Doors in Nighthaven", at = 1450,
+      "A druid on the Elder Rise once told me about her first journey to Moonglade: a high green valley in the north, ringed by mountains, where nobody of any banner is supposed to raise a hand to anyone.",
+      "The village there, Nighthaven, is shared. Night elf druids and tauren druids keep house side by side and answer to the Cenarion Circle before any chieftain or priestess. The elves built most of it, which was her first difficulty.",
+      "Every door had been made for somebody slender. She spent her first season stooping and her second learning which beams she had already met. The elves, she said, were far too polite to laugh until she did.",
+      "What stayed with her was the evenings: elves and tauren along the lake shore, neither people saying much, both listening to the same water. She said she had never heard two peoples be so quiet together.",
+      ask = "What do two peoples share when they sit by the same water and say nothing?" },
+
+    { id = "lent_calf", title = "The Lent Calf",
+      "The old ones say that in the wandering years, when two tribes had quarrelled hard enough to remember it, they would sometimes settle it at the water by lending each other a calf for a season.",
+      "Each calf lived in the other tribe's camp: ate at its fires, learned its songs and its totems, carried its water. Nobody raids a camp that is raising one of their own young. That was the reasoning.",
+      "They tell of one lent calf who was never given back. Both tribes moved on from the water before the season was out, as tribes did, and in different directions. He grew up among strangers' totems and was never sure, later, which were his.",
+      "He became, the tale says, the one both tribes sent for whenever they had to talk. Neither trusted him. He was simply the one person each was certain the other would not harm.",
+      ask = "Is someone raised between two peoples a bridge, or only somebody left standing in the middle of one?" },
+
+    { id = "ghostwalker", title = "How Ghost Walker Post Got Its Name", at = 1443,
+      "Nobody agrees on why the tauren camp in Desolace is called Ghost Walker Post. The scouts there are weary of the question, and they give it to the newest of them to answer.",
+      "One answer: the first to camp there woke every night to tauren walking past the fires in a long line, with hides and totems and kodo, making no sound at all. In the morning the dust had no tracks in it.",
+      "Those who tell it that way say it was the wandering tribes, still on the move in that grey country, because nobody ever went back to tell them they could stop. The elders on the Bluff call it a camp story and talk of something else.",
+      "The other answer is that the name is for the scouts themselves, who go about the waste so quietly among so many centaur that they might as well be ghosts. The scouts prefer that one. Few of them believe it.",
+      ask = "If the wandering tribes did still walk out there, how would anyone tell them they were home?" },
+
+    { id = "harpysong", title = "The Song on Windfury Ridge", at = 1412,
+      "Calves in Mulgore are warned away from Windfury Ridge, where the harpies roost in the north-west of the plain. Not for the claws, the elders say. For the singing.",
+      "Harpies sing at dusk, and it is said to sound like someone calling a name from far off. A young hunter followed it once, the tale goes, certain it was a sister's voice. The sister was at home, making supper.",
+      ask = "What would a song have to sound like to make someone forget where their own family was?" },
+
+    { id = "envoyroof", title = "Sleeping Above the City", at = 1458,
+      "Thunder Bluff has a story about one of its envoys to the Undercity. The Forsaken gave her a room below, dry, quiet and well kept, and she lay awake in it until she could hear her own heart counting.",
+      "On the second night she carried her bedroll up into the ruins and slept among the broken stones, under the grey sky. The Deathguards thought it very odd. One of them, they say, brought her a blanket all the same.",
+      ask = "Why would one of the dead keep a blanket, and why give it to the living?" },
+
+    { id = "venture_kodo", title = "The Kodo and the Machine", at = 1412,
+      "Goblins of the Venture Company dug a mine into the hills of Mulgore without asking anyone, and brought their machines with them: walking things of iron that cut and haul and never tire.",
+      "A herder tells of a kodo bull that met one of those machines on a narrow track. Neither would give way. The goblin inside shouted and pulled at his levers. The kodo looked at it a while, leaned, and walked on.",
+      "The machine was found at the foot of the slope, the goblin unhurt and very angry. The bull grazed near the mine for the rest of that season, they say, and nobody from the company would go out that way.",
+      ask = "Does a land ever choose a beast to speak for it?" },
+
+    { id = "seasonhide", title = "The Hide of Seasons",
+      "Some camps in the wandering years kept a painted hide: one small picture for every season, added at the turning. A hard winter, a good hunt, a wedding, a raid, the year the river moved.",
+      "It was rolled with the lodge and painted by whoever had the steadiest hand. An elder could read a whole lifetime back from it, and settle any argument about which year a thing had happened.",
+      "They say one camp's hide ran out of room in the very season the tribes came to Mulgore. It was laid with the honoured dead at the Red Rocks, and a new one begun. The first picture on it is a bluff.",
+      ask = "What would the one small picture for this season be?" },
+
+    { id = "eartoground", title = "An Ear to the Ground",
+      "Every calf is shown how to lay an ear to the earth and listen. A herd on the move can be heard through the ground long before it is seen, and the old ones could tell kodo from zhevra by the beat alone.",
+      "There was an elder, they say, who listened one morning and heard something else: a slow, steady knocking, far off and far down. Picks. That was how her camp first learned the dwarves had come to dig.",
+      ask = "What else might be heard through the ground, by someone who knew how to listen?" },
 })

@@ -287,7 +287,7 @@ class LoadOnDemand(unittest.TestCase):
                 seen[f] = folder
 
     def test_each_module_is_load_on_demand_and_one_of_the_family(self):
-        self.assertEqual(len(MODULES), 14)
+        self.assertEqual(len(MODULES), 15)
         core = read_toc(TOC)[1]
         for name in MODULES:
             meta = module_toc(name)[1]
@@ -312,7 +312,10 @@ class LoadOnDemand(unittest.TestCase):
             self.assertIn("  ControllerCam/%s: %s\n" % (name, name), pkg)
         for name in MODULES:                       # nothing a module needs lives outside what is copied
             extra = [f for f in os.listdir(os.path.join(ROOT, name)) if not (f.endswith(".lua") or f.endswith(".toc"))]
-            self.assertEqual(extra, [], name)
+            self.assertEqual([f for f in extra if f not in ("Media", "CREDITS.md")], [], name)
+        # a module's pictures, and the credits of those not under the HUD's licence, are copied too
+        self.assertIn('if [ -d "$d/Media" ]; then cp -r "$d/Media" "dist/$d/Media"; fi', wf)
+        self.assertIn('if [ -f "$d/CREDITS.md" ]; then cp "$d/CREDITS.md" "dist/$d/"; fi', wf)
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "docs", "link_modules.ps1")))
 
     def test_the_list_in_modules_lua_matches_the_folders(self):
@@ -2028,6 +2031,29 @@ class PresetsAndCamera(unittest.TestCase):
                             healthMax=5, isPlayer=True, attackable=False, reaction=5)
         o2 = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate2", champ)]
         self.assertEqual(bare(o2.name.text), "Champion Voriel Dawnsword")
+
+    def test_a_title_after_the_name_never_repeats_it(self):
+        e = Env()
+        # however the game puts the line together, the last name sits by the first, once
+        cases = (("Faith Ashborne of the Dawn", "Faith Ashborne of the Dawn"),
+                 ("Faith of the Dawn", "Faith Ashborne of the Dawn"),
+                 ("Faith of the Dawn-Ashborne", "Faith Ashborne of the Dawn"),
+                 ("Faith-Ashborne of the Dawn", "Faith Ashborne of the Dawn"),
+                 ("Faith, Hand of the Dawn", "Faith Ashborne, Hand of the Dawn"),
+                 ("Faith Ashborne, Hand of the Dawn", "Faith Ashborne, Hand of the Dawn"),
+                 ("Faith of the Dawn Ashborne", "Faith of the Dawn Ashborne"),
+                 ("Private Faith", "Private Faith Ashborne"))
+        for i, (title, shown) in enumerate(cases, 1):
+            unit = e.lua.table(name="Faith", realm="Ashborne", title=title, level=33, health=5, healthMax=5,
+                               isPlayer=True, attackable=False, reaction=5)
+            o = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate%d" % i, unit)]
+            self.assertEqual(bare(o.name.text), shown, title)
+        e.cmd("lastnames off")
+        unit = e.lua.table(name="Faith", realm="Ashborne", title="Faith of the Dawn-Ashborne", level=33, health=5,
+                           healthMax=5, isPlayer=True, attackable=False, reaction=5)
+        o = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate20", unit)]
+        self.assertEqual(bare(o.name.text), "Faith of the Dawn")
+        self.assertEqual(e.errors(), [])
 
     def test_a_name_handed_over_joined_loses_its_hyphen(self):
         e = Env()
@@ -9941,26 +9967,33 @@ class Chat(unittest.TestCase):
 
     def test_the_chat_filters_are_on_and_the_rewrites_off_to_begin_with(self):
         e = self.env()
-        for key in ("chatSpam", "chatRecruit", "chatInfo"):
+        for key in ("chatSpam", "chatInfo"):
             self.assertTrue(e.db[key], key)                           # icon and level, on to begin with
-        for key in ("chatShort", "chatAdsAll"):
-            self.assertFalse(e.db[key], key)
+        self.assertEqual((e.db.chatAds, e.db.chatNotices), (2, 2))    # ads once, the channel notices in one line
+        self.assertEqual((e.db.chatTagGroup, e.db.chatTagGuild, e.db.chatTagPublic), (1, 1, 1))   # tags as the game's
         self.assertEqual((e.db.chatNames, e.db.chatSize), (2, 20))    # First L. to begin with, text for a TV
         self.assertEqual(len(list(e.ns.Chat.hooked.keys())), 3)      # the chat windows the icon and level rewrite, on to begin with
         e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, "as it came")
         self.assertEqual(e.g.GOT, "as it came")
         had = Env(db="{ v = 15, chatInfo = false, chatShort = true, chatNames = 3 }")
-        self.assertEqual((had.db.chatInfo, had.db.chatShort, had.db.chatNames), (True, False, 2))  # reset to the new defaults once
+        self.assertEqual((had.db.chatInfo, had.db.chatTagPublic, had.db.chatNames), (True, 1, 2))  # reset to the new defaults once
         self.assertEqual(len(list(had.ns.Chat.hooked.keys())), 3)
         chosen = Env(db="{ v = 16, chatShort = true, nativeDefaulted = { chatclass = true } }")
-        self.assertTrue(chosen.db.chatShort)                          # turned on since: it stays on
+        self.assertEqual((chosen.db.chatTagGroup, chosen.db.chatTagGuild, chosen.db.chatTagPublic),
+                         (2, 2, 2))                                   # turned on since: short tags stay short
+        self.assertIsNone(chosen.db.chatShort)
+        for saved, ads in (("chatRecruit = false", 1), ("chatRecruit = true", 2), ("chatAdsAll = true", 3),
+                           ("chatRecruit = false, chatAdsAll = true", 3)):
+            self.assertEqual(Env(db="{ v = 16, %s }" % saved).db.chatAds, ads, saved)   # your two switches, one choice
+        self.assertEqual(Env(db="{ v = 17, chatAds = 3, chatNotices = 1 }").db.chatAds, 3)
         self.assertEqual(had.errors() + chosen.errors(), [])
         self.assertTrue(e.ns.GetNative("chatclass"))                  # names in their class colour (the game's setting)
         old = Env(db="{ v = 14, chatInfo = false, chatShort = false, chatSpam = false, chatRecruit = false }")
-        for key in ("chatSpam", "chatRecruit"):
-            self.assertTrue(old.db[key], key)                         # switched on once for older settings
+        self.assertTrue(old.db.chatSpam)                              # switched on once for older settings
+        self.assertEqual(old.db.chatAds, 2)
         yours = Env(db="{ v = 16, chatInfo = false, chatShort = false, nativeDefaulted = { chatclass = true } }")
-        self.assertFalse(yours.db.chatInfo or yours.db.chatShort)     # switched off since: it stays off
+        self.assertFalse(yours.db.chatInfo)                           # switched off since: it stays off
+        self.assertEqual(yours.db.chatTagGuild, 1)
         self.assertFalse(yours.ns.GetNative("chatclass"))             # set once already: never again
         self.assertEqual(e.errors() + old.errors() + yours.errors(), [])
 
@@ -10003,7 +10036,6 @@ class Chat(unittest.TestCase):
         e = self.env()
         C = e.ns.Chat
         self.assertEqual(e.db.chatNames, 2)                          # First L. to begin with
-        e.cmd("chatshort off")
         e.cmd("chatinfo off")
         line = "|Hplayer:Jory Spleeneater:7:CHANNEL|h[|cff3fc7ebJory Spleeneater|r]|h: crowd of alliance"
         for style, shown in ((2, "Jory S."), (3, "J.S."), (4, "J. Spleeneater"), (1, "Jory Spleeneater")):
@@ -10021,9 +10053,14 @@ class Chat(unittest.TestCase):
         small = Env(db="{ v = 15, chatScale = 1 }")
         self.assertEqual((big.db.chatSize, small.db.chatSize), (20, 0))   # the game's own size stays the game's
 
+    @staticmethod
+    def tags(e, style):
+        for kind in ("group", "guild", "public"):
+            e.cmd("chattag%s %d" % (kind, style))
+
     def test_channel_names_are_short(self):
         e = self.env()
-        e.cmd("chatshort on")                                       # (off by default since 1.4.15)
+        self.tags(e, 2)                                             # (in full to begin with)
         C = e.ns.Chat
         line = lambda channel, name: "|Hchannel:%s|h[%s]|h |Hplayer:Uther:5:%s|h[Uther]|h: hi" % (channel, name, channel)
         for channel, name, short in (("PARTY", "Party", "P"), ("PARTY", "Party Leader", "PL"), ("GUILD", "Guild", "G"),
@@ -10044,16 +10081,69 @@ class Chat(unittest.TestCase):
         e.g.CHAT_MSG_GUILD = "Gilde"                                 # the game's own word, in your language
         fresh = Env(setup=lambda env: env.lua.execute(
             "CHAT_MSG_GUILD = 'Gilde'; ChatFrame1.AddMessage = function(self, text) GOT = text end"))
-        fresh.cmd("chatshort on")
+        self.tags(fresh, 2)
         fresh.g.ChatFrame1.AddMessage(fresh.g.ChatFrame1, "|Hchannel:GUILD|h[Gilde]|h x")
         self.assertEqual(fresh.g.GOT, "|Hchannel:GUILD|h[G]|h x")
-        e.cmd("chatshort off")
+        self.tags(e, 1)
         e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line("GUILD", "Guild"))
         self.assertEqual(e.g.GOT, line("GUILD", "Guild"))
         e.cmd("chatinfo off")
-        e.cmd("chatshort on")                                         # on by itself: the window is still wrapped
+        e.cmd("chattagguild 2")                                       # on by itself: the window is still wrapped
         e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line("GUILD", "Guild"))
         self.assertEqual(e.g.GOT, line("GUILD", "G"))
+        self.assertEqual(e.errors(), [])
+
+    def test_each_kind_of_tag_is_chosen_by_itself_and_can_be_hidden(self):
+        e = self.env()
+        e.cmd("chatinfo off")
+        e.cmd("chatnames 1")
+        self.assertEqual(len(list(e.ns.Chat.hooked.keys())), 0)      # everything as the game's: no window wrapped
+        e.cmd("chattagguild 3")
+        e.cmd("chattagpublic 2")
+
+        def shown(text):
+            e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, text)
+            return e.g.GOT
+        said = " |Hplayer:Uther:5:X|h[Uther]|h: hi"
+        self.assertEqual(shown("12:00 |Hchannel:GUILD|h[Guild]|h" + said), "12:00" + said)   # hidden, no gap left
+        self.assertEqual(shown("|Hchannel:channel:2|h[2. Trade - City]|h" + said),
+                         "|Hchannel:channel:2|h[2.T]|h" + said)
+        self.assertEqual(shown("|Hchannel:PARTY|h[Party]|h" + said), "|Hchannel:PARTY|h[Party]|h" + said)   # in full
+        e.cmd("chattagpublic 3")
+        self.assertEqual(shown("|Hchannel:channel:2|h[2. Trade - City]|h" + said), said.lstrip())
+        notice = "Changed Channel: |Hchannel:2|h[2. Trade - City]|h"
+        self.assertEqual(shown(notice), notice)                       # nobody talking: the name is what it says
+        self.assertEqual(e.errors(), [])
+
+    def test_channel_notices_are_one_line_or_none(self):
+        e = self.env()
+        e.lua.execute("SAID = {}; print = function(...) SAID[#SAID + 1] = table.concat({...}, ' ') end")
+
+        def said():
+            return list(e.g.SAID.values())
+        for kind, name, number in (("YOU_LEFT", "2. Trade - City", 2), ("YOU_CHANGED", "1. General - Durotar", 1),
+                                   ("YOU_CHANGED", "3. LocalDefense - Durotar", 3)):
+            for _window in range(2):                                  # each window that has the channel is asked
+                self.assertFalse(e.mock.notice(kind, name, number), name)
+        self.assertEqual(said(), [])                                  # gathered first
+        e.mock.advance(2)
+        self.assertEqual(len(said()), 1)
+        self.assertIn("|Hchannel:channel:1|h1.G|h  |Hchannel:channel:3|h3.D|h,  left 2.T", said()[0])
+        self.assertEqual(e.ns.Chat.Shorten(said()[0]), said()[0])
+        self.assertTrue(e.mock.notice("WRONG_PASSWORD", "5. secret", 5))   # a warning is the game's to show
+        self.assertTrue(e.mock.notice("YOU_JOINED", "NoNumber", 0))
+        e.cmd("chatnotices 3")
+        del_from = len(said())
+        self.assertFalse(e.mock.notice("YOU_CHANGED", "1. General - Mulgore", 1))
+        e.mock.advance(2)
+        self.assertEqual(len(said()), del_from)                       # hidden: no line of ours either
+        e.cmd("chatnotices 1")
+        self.assertTrue(e.mock.notice("YOU_CHANGED", "1. General - Mulgore", 1))
+        for key in ("chatSpam", "chatInfo"):                          # the notices alone still need the filter
+            e.cmd("%s off" % key.lower())
+        e.cmd("chatads 1")
+        e.cmd("chatnotices 3")
+        self.assertFalse(e.mock.notice("YOU_JOINED", "1. General - Mulgore", 1))
         self.assertEqual(e.errors(), [])
 
     def test_levels_come_from_friends_guild_and_who(self):
@@ -16904,6 +16994,7 @@ class Flights(unittest.TestCase):
 
     def test_the_weather_where_you_land(self):
         e = Env()
+        e.cmd("narrative off")                                               # (chat: with it on, your character says it)
         F = e.ns.Flights
         e.lua.execute("C_Map.GetBestMapForUnit = function() return 1434 end; GetGameTime = function() return 19, 30 end")
         self.fly(e)
@@ -16934,10 +17025,11 @@ class Flights(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
     def test_the_weather_is_said_as_you_come_in_to_land(self):
-        # a known route: fifteen seconds out, the weather where you land (by its zone, though you are still over
+        # a known route: thirty seconds out, the weather where you land (by its zone, though you are still over
         # another one), and not again once you are down
         db = "{ flightTimes = { ['Stormwind, Elwynn > Booty Bay, Stranglethorn'] = { t = 100, n = 1 } } }"
         e = Env(db=db)
+        e.cmd("narrative off")                                               # (chat: with it on, your character says it)
         F = e.ns.Flights
         e.lua.execute("""C_Map.GetBestMapForUnit = function() return 1436 end
             C_Map.GetMapInfo = function(id)
@@ -16947,13 +17039,13 @@ class Flights(unittest.TestCase):
             GetGameTime = function() return 19, 30 end""")
         self.fly(e)
         n = len(e.mock.printed)
-        e.update(80, step=0.5)
+        e.update(60, step=0.5)
         self.assertEqual([l for l in said(e, n) if " at Booty Bay: " in l], [])      # not yet
-        e.update(6, step=0.5)                                                       # 14 s out
+        e.update(12, step=0.5)                                                      # 28 s out
         lines = [l for l in said(e, n) if " at Booty Bay: " in l]
         self.assertEqual(len(lines), 1)
         self.assertIn(lines[0], ["[F] Evening at Booty Bay: " + a for a in F.CLIMATES.jungle.values()])
-        e.update(15, step=0.5)
+        e.update(29, step=0.5)
         e.mock.landFlight("Booty Bay")
         e.mock.advance(1.2)
         self.assertEqual(len([l for l in said(e, n) if " at Booty Bay: " in l]), 1)   # said once
@@ -17177,14 +17269,13 @@ class Recruitment(unittest.TestCase):
 
     def test_ads_can_be_hidden_from_the_first_time(self):
         e = Env()
-        self.assertIn("on", e.cmd("chatadsall on"))
+        self.assertIn("3", e.cmd("chatads 3"))
         for msg in (self.AD, "WTS Copper Bar x20"):
             self.assertIsNone(e.mock.chat("CHAT_MSG_CHANNEL", msg, "Anna", "Player-1-1"), msg)
         self.assertIsNotNone(e.mock.chat("CHAT_MSG_CHANNEL", "LFM Deadmines need tank", "Anna", "Player-1-1"))
         self.assertIsNotNone(e.mock.chat("CHAT_MSG_PARTY", "WTS Copper Bar x20", "Anna", "Player-1-1"))   # your group
         self.assertEqual(e.ns.Chat.recruitHidden, 0)                          # (none of them was a repeat)
-        e.cmd("chatadsall off")
-        e.cmd("chatrecruit off")
+        e.cmd("chatads 1")                                                    # all of them shown, every time
         self.assertIsNotNone(e.mock.chat("CHAT_MSG_CHANNEL", "WTS Copper Bar x20", "Bo", "Player-1-2"))
         self.assertEqual(e.errors(), [])
 
@@ -17200,7 +17291,7 @@ class Recruitment(unittest.TestCase):
         e.cmd("chatspam off")                                                 # the spam filter off: this still works
         e.mock.chat("CHAT_MSG_CHANNEL", self.AD, "Anna", "Player-1-1")
         self.assertIsNone(e.mock.chat("CHAT_MSG_CHANNEL", self.AD, "Anna", "Player-1-1"))
-        self.assertIn("off", e.cmd("chatrecruit off"))
+        self.assertIn("1", e.cmd("chatads 1"))
         self.assertIsNotNone(e.mock.chat("CHAT_MSG_CHANNEL", self.AD, "Anna", "Player-1-1"))
         self.assertEqual(e.errors(), [])
 
@@ -23986,9 +24077,14 @@ class Commentary(unittest.TestCase):
         self.assertIsNone(self.words(e))
         self.assertIsNone(C.Mine().zones["Ashenvale"])
         e.update(C.AMBIENT)
+        e.db.fishLog.zones["Orgrimmar"] = e.lua.table(n=1, fish=e.lua.table())
+        walk("Orgrimmar")                                             # a catch or two makes no fishing place
+        self.assertNotIn("journal", self.words(e))
+        self.assertTrue(self.words(e).startswith("Orgrimmar. "), self.words(e))
+        e.update(C.AMBIENT)
         e.db.fishLog.zones["Ashenvale"] = e.lua.table(n=12, fish=e.lua.table())
         walk("Ashenvale")
-        self.assertEqual(self.words(e), "Ashenvale. My journal has 12 catches from here.")
+        self.assertEqual(self.words(e), "Ashenvale. Catches from here in my journal: 12.")
         e.update(C.AMBIENT)
         walk("The Barrens")                                           # been there
         self.assertIsNone(self.words(e))
@@ -25105,13 +25201,19 @@ class FieldGuide(unittest.TestCase):
         e.cmd("guide")
         f = W.frame
         self.assertTrue(f.shown)
+        self.assertEqual(W.page, "journal")                          # it opens at what it learned lately:
+        self.assertEqual(f.name.text, "Arathi Highlands")            # the place you stand in
+        self.assertIn("a new place", W.rows[1].sub.text)
+        self.assertIn("Open", f.hint.text)
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page: Money
         self.assertEqual(W.page, "money")
         self.assertEqual(f.name.text, "Oily Blackmouth")             # the best thing your skills bring
         self.assertIn("Gather: 5s each", W.rows[1].sub.text)
         self.assertEqual(f.whereHead.text, "Where")
         self.assertIn("Wetlands", f.where.text)
         self.assertIn("By repute", f.lore.text)
-        self.assertTrue(W.Pad(W, "PADRSHOULDER"))                    # the next page: fish
+        for _ in range(5):                                           # down the tabs: Journal, Bestiary, Fauna,
+            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Flora, and Fish
         self.assertEqual(W.page, "fishing")
         self.assertEqual(f.summary.text, "Fishing 100")
         shown = [r.name.text for r in W.rows.values() if r.shown]
@@ -25132,9 +25234,10 @@ class FieldGuide(unittest.TestCase):
         self.assertIn("By name", f.hint.text)
         self.assertTrue(W.Pad(W, "PAD1"))                            # onto the farm list
         self.assertEqual([x.id for x in e.db.farm.values()], [6358])
-        self.assertTrue(W.Pad(W, "PADLSHOULDER"))
-        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page,
+        for _ in range(5):
+            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Ore, Places, Hides, Cloth, Items
         self.assertEqual(W.page, "item")
+        self.assertEqual(W.byPrice, False)                           # each page opens in its own order
         W.Pad(W, "PADLSHOULDER")
         W.Pad(W, "PADLSHOULDER")                                     # and two before it
         self.assertEqual(W.page, "skinning")
@@ -25181,6 +25284,7 @@ class FieldGuide(unittest.TestCase):
     def test_the_letters_and_what_is_shown(self):
         e = self.env()
         W = e.ns.GuideWindow
+        e.cmd("guidelook 1")                                         # (the dark page's colours)
         e.cmd("guide peaceb")
         f = W.frame
         self.assertEqual((W.page, f.name.text), ("herbalism", "Peacebloom"))
@@ -25219,13 +25323,13 @@ class FieldGuide(unittest.TestCase):
         f = W.frame
         self.assertFalse(e.db.guideFills)                            # a window, unless you say otherwise
         self.assertFalse(W.full)
-        self.assertEqual((f.width, f.height, f.scale, f.page.scale), (720, 537, 1, 1))   # 70% of the screen's height
+        self.assertEqual((f.width, f.height, f.scale, f.page.scale), (860, 537, 1, 1))   # 70% of the screen's height
         self.assertEqual(f.strata, "FULLSCREEN_DIALOG")
         self.assertEqual(W.shown, 9)                                 # as many rows as the page is tall for
         e.lua.execute("UIParent.GetWidth = function() return 1600 end UIParent.GetHeight = function() return 900 end")
         e.cmd("guidesize 100")
         self.assertEqual((f.width, f.height), (1040, 630))           # about two thirds of a wide screen
-        self.assertEqual(W.rows[1].width, 400)
+        self.assertEqual(W.rows[1].width, 371)                       # beside the tabs
         e.lua.execute("UIParent.GetWidth = nil UIParent.GetHeight = function() return 768 end")
         self.assertIn("on", e.cmd("guidefull on"))
         self.assertTrue(W.full)
@@ -25240,6 +25344,7 @@ class FieldGuide(unittest.TestCase):
         self.assertLessEqual(f.page.width, W.MOST_WIDE)              # a wide screen: the page stays a page
         e.cmd("guidetext 900")
         self.assertEqual(e.db.guideFullText, 2.4)
+        self.assertLessEqual(W.tabsEnd, W.tall - 22)                 # the last tab clear of the hints at the foot
         e.cmd("guidefull off")
         self.assertEqual(f.page.scale, 1)                            # the window keeps its own size of text
         e.cmd("guidesize 150")
@@ -25380,36 +25485,44 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual((W.page, W.frame.name.text), ("item", "Chunk of Boar Meat"))
         self.assertEqual(e.errors(), [])
 
-    def test_dark_or_parchment(self):
+    def test_a_book_or_the_dark_page(self):
         e = self.env()
         W, G = e.ns.GuideWindow, e.ns.Guide
         e.cmd("guide blackmouth")
         f = W.frame
-        self.assertEqual(W.ink.back[1], 0.05)                        # the HUD's dark page
-        self.assertIn("|cff", W.rows[2].sub.text)                    # coins in the game's colours
-        self.assertEqual(f.name.fontFlags, "OUTLINE")
-        self.assertIn("|cfffad14dO|r", f.letters.text)
-        self.assertFalse(f.art.shown)
-        e.cmd("guidelook 2")
-        self.assertEqual(e.db.guideLook, 2)
+        self.assertEqual(e.db.guideLook, 2)                          # a book to begin with:
         self.assertEqual(W.ink.back[1], 0.87)                        # parchment,
         self.assertEqual(W.art, "plain")                             # (this client has no parchment art: its colour)
         self.assertEqual(tuple(f.name.tcolor.values())[:3], (0.17, 0.11, 0.05))   # with dark ink,
         self.assertEqual(f.name.fontFlags, "")                       # no outline on it,
         self.assertEqual(W.rows[1].name.fontFlags, "")
+        self.assertEqual(W.tabs.fishing.name.fontFlags, "")
         self.assertEqual(W.rows[2].sub.text, "5s")                   # coins in plain ink,
         self.assertIn("|cff8c1a10O|r", f.letters.text)               # and the chosen letter in red ink
         self.assertNotIn("|cff9aa3b5", f.where.text)                 # no pale grey anywhere on it
         self.assertIn("|cff5c4a32", f.where.text)
-        self.assertIn("look: parchment (plain)", G.Describe())
+        self.assertIn("look: book (plain)", G.Describe())
+        e.lua.execute("""C_Texture = { GetAtlasInfo = function(name)
+            return (name == "QuestBG-Parchment" or name == "spellbook-Page-Right-C60" or name == "spellbook-divider") and {} or nil end }""")
+        e.cmd("guidelook 2")
+        self.assertEqual((W.art, f.art.atlas, f.art.shown), ("spellbook-Page-Right-C60", "spellbook-Page-Right-C60", True))
+        self.assertEqual(f.rule.atlas, "spellbook-divider")          # the game's spellbook, where it has one
         e.lua.execute("""C_Texture = { GetAtlasInfo = function(name) return name == "QuestBG-Parchment" and {} or nil end }""")
         e.cmd("guidelook 2")
-        self.assertEqual((W.art, f.art.atlas, f.art.shown), ("QuestBG-Parchment", "QuestBG-Parchment", True))
-        e.cmd("guidelook 1")
+        self.assertEqual(W.art, "QuestBG-Parchment")                 # else its quest parchment
+        e.cmd("guidelook 1")                                         # the HUD's dark page
+        self.assertEqual(W.ink.back[1], 0.05)
         self.assertFalse(f.art.shown)
         self.assertEqual(f.name.fontFlags, "OUTLINE")
+        self.assertIn("|cff", W.rows[2].sub.text)                    # coins in the game's colours
+        self.assertIn("|cfffad14dO|r", f.letters.text)
         self.assertIn("|cff9aa3b5", f.where.text)
-        self.assertEqual(e.errors(), [])
+        self.assertIn("look: dark", G.Describe())
+        old = Env(db="{ v = 17, asked = true, enabled = true, guideLook = 1 }")    # the dark page of before: a book once
+        self.assertEqual(old.db.guideLook, 2)
+        kept = Env(db="{ v = 18, asked = true, enabled = true, guideLook = 1 }")   # chosen since: yours
+        self.assertEqual(kept.db.guideLook, 1)
+        self.assertEqual(e.errors() + old.errors() + kept.errors(), [])
 
     def test_the_way_in_is_under_the_games_menu(self):
         e = Env(db="{ v = 14, asked = true, enabled = true, screenAsked = true }", setup=lambda env: env.lua.execute("""
@@ -25519,6 +25632,316 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(e.errors() + old.errors(), [])
 
 
+class FieldJournal(unittest.TestCase):
+    """The field guide's journal: the creatures you fight and the places you walk, learned by playing."""
+
+    SETUP = """
+        function UnitCreatureFamily(unit) local u = mock.units[unit] return u and u.family end
+        LOOT_FROM = nil
+        function GetLootSourceInfo(slot) return LOOT_FROM end
+        COMBATLOG_XPGAIN_FIRSTPERSON = "%s dies, you gain %d experience."
+        FACTION_STANDING_INCREASED = "Your %s reputation has increased by %d."
+        FACTION_STANDING_DECREASED = "Your %s reputation has decreased by %d."
+        MAPS = { [1436] = { name = "Westfall", mapType = 3, parentMapID = 13 }, [13] = { name = "Eastern Kingdoms", mapType = 2 },
+                 [1429] = { name = "Elwynn Forest", mapType = 3, parentMapID = 13 } }
+        HERE = 1436
+        C_Map.GetMapInfo = function(id) return MAPS[id] end
+        C_Map.GetBestMapForUnit = function() return HERE end"""
+
+    def env(self, db=""):
+        def setup(env):
+            env.lua.execute(self.SETUP)
+            env.mock.zone = "Westfall"
+        e = Env(db="{ v = 18, asked = true, enabled = true, screenAsked = true%s }" % db, setup=setup)
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        e.update(4)                                                  # (the news of where you stand, told)
+        return e
+
+    def foe(self, e, n, name="Defias Thug", npc=38, **more):
+        data = dict(name=name, guid="Creature-0-1-0-1-%d-%08X" % (npc, n), creature="Humanoid", level=10 + n % 3,
+                    attackable=True, health=100, healthMax=100, combat=True, threat=1)
+        data.update(more)
+        return e.lua.table(**data)
+
+    def defeat(self, e, n, unit="nameplate1", **more):
+        """One seen on a nameplate, fought, and dead: its health tells."""
+        u = self.foe(e, n, **more)
+        e.mock.addPlate(unit, u)
+        u.dead = True
+        u.health = 0
+        e.mock.fire("UNIT_HEALTH", unit)
+        e.mock.removePlate(unit)
+        return u
+
+    def said(self, e, mark):
+        return "\n".join(list(e.mock.printed.values())[mark:])
+
+    def test_a_creature_tells_more_the_more_you_defeat(self):
+        e = self.env()
+        B, S = e.ns.Bestiary, e.ns.GuidePages
+        u = self.foe(e, 1)
+        e.mock.addPlate("nameplate1", u)                             # seen: on its nameplate
+        entry = B.Get("n:38")
+        self.assertEqual((entry.name, entry.seen, entry.kills, entry.type), ("Defias Thug", 1, 0, "Humanoid"))
+        self.assertEqual(entry.maps[1436], 1)
+        self.assertEqual(B.Step("n:38")[0], 0)
+        d = S.CreatureDetail(e.lua.table(key="n:38"))
+        self.assertIn("Seen once, not fought yet.", d.facts)
+        self.assertIn("Defeat 1 more to learn what it is and where it lives.", plain(d.facts))
+        self.assertEqual(d.head, "Last seen")
+        self.assertNotIn("Humanoid", d.facts)                        # what it is, only once you have fought one
+        self.assertIsNone(d.npc)
+        mark = len(e.mock.printed)
+        u.dead, u.health = True, 0
+        e.mock.fire("UNIT_HEALTH", "nameplate1")                    # it falls while you fight it: yours
+        e.mock.fire("UNIT_HEALTH", "nameplate1")                    # (one death, said twice)
+        self.assertEqual(entry.kills, 1)
+        self.assertEqual(e.db.journal.chars[e.ns.GuideJournal.Me()].kills["n:38"], 1)
+        e.update(4)
+        self.assertIn("New in your field guide: Defias Thug (now known: what it is and where it lives).", self.said(e, mark))
+        d = S.CreatureDetail(e.lua.table(key="n:38"))
+        self.assertIn("Humanoid", d.facts)
+        self.assertIn("Level 11", d.facts)
+        self.assertIn("Defeated: 1", d.facts)
+        self.assertEqual(d.npc, 38)                                  # its likeness, from its number
+        self.assertEqual(d.head, "Where it lives")
+        self.assertIn("1. Westfall", plain(d.where))
+        self.assertIn("Defeat 4 more to learn its habits.", plain(d.facts))
+        u2 = self.foe(e, 2)
+        e.mock.addPlate("nameplate2", u2)
+        u2.cast = e.lua.table(name="Backstab", start=0, stop=1)
+        e.mock.fire("UNIT_SPELLCAST_START", "nameplate2")           # what it does to you
+        e.mock.fire("CHAT_MSG_MONSTER_SAY", "Ghostlight, your purse is mine!", "Defias Thug")
+        e.mock.fire("CHAT_MSG_MONSTER_EMOTE", "%s attempts to run away in fear!", "Defias Thug")
+        e.mock.fire("CHAT_MSG_MONSTER_SAY", "For the Alliance!", "Stormwind Guard")   # (not a creature you fight)
+        for n in range(3, 7):
+            self.defeat(e, n)
+        self.assertEqual(entry.kills, 5)
+        self.assertEqual(entry.lo, 10)
+        self.assertEqual(entry.hi, 12)
+        d = S.CreatureDetail(e.lua.table(key="n:38"))
+        self.assertIn("Casts: Backstab", d.lore)
+        self.assertIn("Defias Thug attempts to run away in fear!", d.lore)
+        self.assertIn('"Ghostlight, your purse is mine!"', d.lore)  # (said to whoever plays)
+        self.assertEqual(list(entry.said.values()), ["%n, your purse is mine!"])
+        self.assertIsNone(B.KeyByName("Stormwind Guard"))
+        self.assertIn("Defeat 10 more to learn what it carries.", plain(d.facts))
+        self.assertEqual(e.errors(), [])
+
+    def test_only_your_own_fights_count(self):
+        e = self.env()
+        B = e.ns.Bestiary
+        self.defeat(e, 1, tapped=True)                               # someone else's
+        self.defeat(e, 2, threat=None, combat=False)                 # one that fell to nobody you know
+        e.mock.addPlate("nameplate1", self.foe(e, 3, dead=True))     # a body found on the road
+        self.assertEqual(B.Get("n:38").kills, 0)
+        self.defeat(e, 4, guid=e.mock.secret())                      # its GUID kept secret (in a dungeon): left out
+        self.assertEqual(B.Get("n:38").kills, 0)
+        self.assertNotIn("secret 0", B.Describe())
+        friend = self.foe(e, 5, name="Stormwind Guard", npc=68, attackable=False)
+        e.mock.addPlate("nameplate1", friend)                        # not one to fight: not in the bestiary
+        self.assertIsNone(B.Get("n:68"))
+        pet = self.foe(e, 6, name="Wolf", guid="Pet-0-1-0-1-299-0000AA01")
+        e.mock.addPlate("nameplate2", pet)
+        self.assertIsNone(B.KeyByName("Wolf"))
+        e.cmd("fieldguide off")                                      # off: nothing is counted
+        self.defeat(e, 7)
+        self.assertEqual(B.Get("n:38").kills, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_experience_line_counts_what_no_unit_showed(self):
+        e = self.env()
+        B = e.ns.Bestiary
+        e.mock.fire("CHAT_MSG_COMBAT_XP_GAIN", "Kobold Vermin dies, you gain 45 experience.")
+        e.update(1.5)
+        key = B.KeyByName("Kobold Vermin")
+        self.assertEqual(B.Get(key).kills, 1)
+        self.defeat(e, 1)                                            # seen to die, and its line after:
+        e.mock.fire("CHAT_MSG_COMBAT_XP_GAIN", "Defias Thug dies, you gain 120 experience. (+60 exp Rested bonus)")
+        e.update(1.5)
+        self.assertEqual(B.Get("n:38").kills, 1)                     # one death
+        e.mock.fire("CHAT_MSG_COMBAT_XP_GAIN", "Defias Thug dies, you gain 120 experience.")
+        e.update(1.5)
+        self.assertEqual(B.Get("n:38").kills, 2)                     # another, that no unit showed
+        u = self.foe(e, 9, name="Kobold Vermin", npc=6, creature="Beast")   # met at last: its number joins its entry,
+        e.mock.addPlate("nameplate1", u)
+        self.assertIsNone(B.Get("Kobold Vermin"))
+        self.assertEqual(B.Get("n:6").kills, 1)
+        self.assertEqual(e.db.journal.chars[e.ns.GuideJournal.Me()].kills["n:6"], 1)   # with your kills of it
+        news = [n for n in e.db.journal.news.values() if n.key == "n:6"]
+        self.assertEqual(len(news), 1)                               # and what the journal learned of it
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        W.Page(W, "journal")
+        at = [i for i, r in W.list.items() if r.news.key == "n:6"][0]
+        W.Choose(W, at)
+        W.Pad(W, "PAD1")                                             # opened where it is now: a beast
+        self.assertEqual((W.page, W.frame.name.text), ("fauna", "Kobold Vermin"))
+        self.assertEqual(e.errors(), [])
+
+    def test_what_it_carried_and_its_kin(self):
+        e = self.env()
+        B, S, T = e.ns.Bestiary, e.ns.GuidePages, e.lua.table
+        for iid, name in ((2589, "Linen Cloth"), (2318, "Light Leather"), (1129, "Red Defias Mask")):
+            e.mock["items"][iid] = T(id=iid, name=name, quality=1, price=4, **{"class": 7})
+        for n in range(1, 5):
+            self.defeat(e, n, classification="elite")                # an elite tells more for each
+            e.lua.execute('LOOT_FROM = "Creature-0-1-0-1-38-%08X"' % n)
+            e.mock.loot = e.lua.table_from([T(id=2589, name="Linen Cloth", count=2)])
+            e.mock.fishingLoot = False
+            e.mock.fire("LOOT_OPENED")
+            e.mock.fire("LOOT_CLOSED")
+        e.mock.loot = e.lua.table_from([T(id=1129, name="Red Defias Mask", count=1)])
+        e.mock.fire("LOOT_OPENED")                                   # the same body again: one body
+        e.mock.fire("LOOT_CLOSED")
+        entry = B.Get("n:38")
+        self.assertEqual((entry.looted, entry.loot[2589], entry.loot[1129]), (4, 8, 1))
+        self.assertEqual(B.Step("n:38")[0], 3)                       # four elites: what it carries
+        d = S.CreatureDetail(T(key="n:38"))
+        self.assertIn("Carried, of 4 you looted: Linen Cloth (8), Red Defias Mask (1)", d.lore)
+        self.assertIn("Elite", d.facts)
+        e.lua.execute('LOOT_FROM = "Creature-0-1-0-1-38-%08X"' % 1)
+        e.mock.loot = e.lua.table_from([T(id=2318, name="Light Leather", count=1)])
+        e.mock.fire("LOOT_OPENED")                                   # skinned
+        e.mock.fire("LOOT_CLOSED")
+        self.assertEqual(entry.body[2318], 1)
+        self.assertIn("Taken from its body: Light Leather (1)", S.CreatureDetail(T(key="n:38")).lore)
+        # its kin: the Defias you defeat teach you of the next one
+        for n in range(10, 22):
+            self.defeat(e, n, name="Defias Pillager", npc=589)
+        kin = B.KinOf("n:38")
+        self.assertEqual((kin.word, kin.n, kin.kills), ("Defias", 2, 12))
+        self.defeat(e, 30, name="Defias Smuggler", npc=95)
+        step, known, more = B.Step("n:95")
+        self.assertEqual((step, known), (2, 5))                      # one of its own and four from its kin: its habits
+        d = S.CreatureDetail(T(key="n:95"))
+        self.assertIn("Kin: Defias, 3 kinds known, 17 of them defeated", d.facts)
+        self.assertIn("every 4 of them defeated is one more", plain(d.facts))
+        e.lua.execute('LOOT_FROM = nil')
+        self.defeat(e, 40, name="Bloodsail Swabby", npc=1563)        # a reputation it changed is its kin's
+        e.mock.fire("CHAT_MSG_COMBAT_FACTION_CHANGE", "Your Booty Bay reputation has decreased by 25.")
+        self.assertEqual(B.Get("n:1563").rep["Booty Bay"], -25)
+        self.assertEqual(e.errors(), [])
+
+    def test_beasts_go_to_fauna_and_the_pages_with_the_controller(self):
+        e = self.env()
+        W, B = e.ns.GuideWindow, e.ns.Bestiary
+        for n in range(1, 4):
+            self.defeat(e, n, name="Young Wolf", npc=299, creature="Beast", family="Wolf")
+        self.defeat(e, 5)
+        e.cmd("guide")
+        f = W.frame
+        e.lua.execute("""local m = ControllerCamHUD.ns.GuideWindow.frame.model
+            m.SetCreature = function(self, id) self.creature = id end""")
+        W.Page(W, "fauna")
+        self.assertEqual([r.name.text for r in W.rows.values() if r.shown], ["Young Wolf"])
+        self.assertEqual(f.name.text, "Young Wolf")
+        self.assertIn("Defeated: 3", W.rows[1].sub.text)
+        self.assertIn("Beast", f.facts.text)
+        self.assertEqual((f.model.creature, f.model.shown), (299, True))   # its likeness beside it
+        self.assertIn("By most defeated", f.hint.text)
+        W.Page(W, "bestiary")
+        self.assertEqual(f.name.text, "Defias Thug")
+        self.assertIn("Known: 1, 0 of them fully", f.summary.text)
+        e.mock.addPlate("nameplate3", self.foe(e, 50, name="Harvest Watcher", npc=114, creature="Mechanical"))
+        self.assertEqual([r.name.text for r in W.rows.values() if r.shown], ["Defias Thug", "Harvest Watcher"])
+        self.assertTrue(W.Pad(W, "PAD3"))                            # only what you defeated
+        self.assertIn("Showing: defeated by you", f.summary.text)
+        self.assertEqual([r.name.text for r in W.rows.values() if r.shown], ["Defias Thug"])
+        W.Pad(W, "PAD3")                                             # only what you have not fought yet
+        self.assertEqual(f.name.text, "Harvest Watcher")
+        self.assertFalse(f.model.shown)                              # never fought: no likeness yet
+        self.assertEqual(W.rows[1].icon.texture, B.UNKNOWN)
+        W.Pad(W, "PAD3")
+        self.assertTrue(W.Pad(W, "PAD4"))                            # the most defeated first
+        self.assertEqual(f.letters.text, "")
+        e.cmd("guide young w")                                       # by a piece of its name
+        self.assertEqual((W.page, f.name.text), ("fauna", "Young Wolf"))
+        W.Page(W, "journal")
+        names = [r.name.text for r in W.rows.values() if r.shown]
+        self.assertEqual(names[:2], ["Defias Thug", "Young Wolf"])   # what it learned, newest first
+        W.Choose(W, 2)
+        self.assertIn("Learned", f.facts.text)
+        self.assertTrue(W.Pad(W, "PAD1"))                            # A opens it on its own page
+        self.assertEqual((W.page, f.name.text), ("fauna", "Young Wolf"))
+        self.assertEqual(e.errors(), [])
+
+    def test_places_you_walked_and_what_is_there(self):
+        e = self.env(db=""", fishLog = { total = 9, away = 0, fish = {}, zones = { Westfall = { n = 9, map = 1436, fish = {} } } },
+            guideSeen = { items = { [2447] = { [1436] = 14 } }, zones = { herbalism = { [1436] = 14 } }, names = {} }""")
+        J, P, S, T = e.ns.GuideJournal, e.ns.GuidePlaces, e.ns.GuidePages, e.lua.table
+        e.mock["items"][2447] = T(id=2447, name="Peacebloom", quality=1, price=4, **{"class": 7})
+        place = e.db.journal.places[1436]
+        self.assertEqual((place.name, place.continent, place.parent), ("Westfall", "Eastern Kingdoms", 13))
+        mine = J.Mine().places[1436]
+        self.assertEqual((mine.level, mine.visits), (33, 1))
+        e.mock.subzone = "Moonbrook"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(1.5)
+        self.assertTrue(place.subs["Moonbrook"])
+        self.defeat(e, 1)
+        d = S.PlaceDetail(T(key=1436))
+        self.assertIn("You first came here", d.facts)
+        self.assertIn("at level 33", d.facts)
+        self.assertIn("Visited once", d.facts)
+        self.assertIn("Creatures here: level 11", d.facts)
+        self.assertEqual(d.head, "Places within")
+        self.assertEqual(d.where, "Moonbrook")
+        self.assertIn("Lives here: Defias Thug", d.lore)
+        self.assertIn("Gathered here: Peacebloom (14)", d.lore)
+        self.assertIn("Fish caught here: 9", d.lore)
+        e.mock.advance(P.AWAY + 60)                                  # away a while, and back: another visit
+        e.mock.fire("ZONE_CHANGED_NEW_AREA")
+        e.update(1.5)
+        self.assertEqual(mine.visits, 2)
+        e.lua.execute("ControllerCamHUD.ns.Inventory.Me = function() return 'Otherone-Realm' end")
+        d = S.PlaceDetail(T(key=1436))                               # another character: the place is known,
+        self.assertIn("Not yet visited by this character", d.facts)  # but not walked
+        self.assertIn("|cff", d.where)                               # (Moonbrook faint: not found by this one)
+        rows = S.places.List(False, 3)
+        self.assertEqual([r.name for r in rows.values()], ["Westfall"])
+        self.assertIn("not yet by you", rows[1].sub)
+        self.assertEqual(e.errors(), [])
+
+    def test_news_waits_for_a_fight_and_can_be_switched_off(self):
+        e = self.env()
+        mark = len(e.mock.printed)
+        e.mock.state.combat = True
+        self.defeat(e, 1)
+        e.update(5)
+        self.assertNotIn("New in your field guide", self.said(e, mark))
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        self.assertIn("New in your field guide: Defias Thug", self.said(e, mark))
+        e.cmd("guidenews off")
+        mark = len(e.mock.printed)
+        e.mock.zone = "Elwynn Forest"
+        e.lua.execute("HERE = 1429")
+        e.mock.fire("ZONE_CHANGED_NEW_AREA")
+        e.update(5)
+        self.assertNotIn("New in your field guide", self.said(e, mark))
+        self.assertEqual(e.db.journal.news[1].key, 1429)             # on the journal's page all the same
+        self.assertEqual(e.errors(), [])
+
+    def test_what_was_saved_is_read_carefully(self):
+        e = self.env(db=""", journal = { beasts = { ["n:38"] = { name = "Defias Thug", kills = "7", seen = 2,
+                maps = { [1436] = 3, x = "no" }, said = { "Hi", 4 }, rep = {} }, bad = 4, [7] = { kills = 2 } },
+            places = { [1436] = { name = "Westfall", subs = { Moonbrook = true, [3] = true } }, x = { } },
+            chars = { ["A-B"] = { kills = { ["n:38"] = 3 }, places = { [1436] = { visits = "2", subs = { Moonbrook = 5 } } } } },
+            news = { { at = 5, page = "bestiary", key = "n:38", step = 1 }, { page = 3 } } }""")
+        j = e.db.journal
+        self.assertEqual(j.beasts["n:38"].kills, 7)
+        self.assertEqual(dict(j.beasts["n:38"].maps.items()), {1436: 3})
+        self.assertEqual(list(j.beasts["n:38"].said.values()), ["Hi"])
+        self.assertEqual(list(j.beasts.keys()), ["n:38"])
+        self.assertEqual(list(j.places[1436].subs.keys()), ["Moonbrook"])
+        self.assertEqual(j.chars["A-B"].places[1436].visits, 2)
+        self.assertEqual(j.news[len(j.news)].key, "n:38")            # (the bad one gone)
+        junk = self.env(db=", journal = 'creatures'")
+        self.assertIn("bestiary: 0 known", junk.ns.Guide.Describe())
+        self.assertEqual(e.errors() + junk.errors(), [])
+
+
 class Stories(unittest.TestCase):
     """Stories your character recalls and their people's wider voice (the Stories module), told across the
     narrative's stage: four spots, zig-zagging like a dialogue."""
@@ -25598,37 +26021,56 @@ class Stories(unittest.TestCase):
         self.assertFalse(e.ns.Stage.Playing())
         self.assertEqual(e.errors(), [])
 
-    def test_a_tale_zig_zags_across_four_spots_and_is_remembered(self):
+    def inside(self, e, shown):
+        G = e.ns.Stage                                                # inside a margin as tall as a film's bars
+        self.assertAlmostEqual(G.hy, 768 / 2 - 768 * G.MARGIN)
+        for s in shown:
+            self.assertGreaterEqual(s["left"], -G.hx - 0.5, s["spot"])
+            self.assertLessEqual(s["right"], G.hx + 0.5, s["spot"])
+            self.assertLessEqual(s["top"], G.hy + 0.5, s["spot"])
+            self.assertGreaterEqual(s["bottom"], -G.hy - 0.5, s["spot"])
+
+    def told(self, e, tale):
+        """Where each line of a tale stands, told start to finish."""
+        G = e.ns.Stage
+        spots = []
+        e.update(G.OUT + 0.1)                                         # (the line before last faded out by then)
+        for i, line in enumerate(e.ns.Stories.Script(tale).lines.values()):
+            shown = self.showing(e)
+            self.assertEqual(shown[-1]["text"], line.text)
+            self.assertLessEqual(len(shown), 2)                       # never more than two to read
+            self.inside(e, shown)
+            spots.append(shown[-1]["spot"])
+            e.update(G.Hold(line))
+        return spots
+
+    def test_a_tale_cascades_down_the_centre_and_is_remembered(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
+        G.random = lambda: 0.0                                        # (the first of a tale's ways)
         tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
         passages = self.passages(tale)
         self.assertTrue(S.Tell(tale, "test"))
         self.assertTrue(G.Playing())
+        self.assertIn("as a column", G.Describe())
         e.update(1)
         first = self.showing(e)
         self.assertEqual(len(first), 1)
-        self.assertEqual((first[0]["spot"], first[0]["kind"], first[0]["text"]), (1, "tale", passages[0]))
+        self.assertEqual((first[0]["spot"], first[0]["kind"], first[0]["text"]), ("centre, top", "tale", passages[0]))
         self.assertEqual(first[0]["title"], tale.title)              # the tale's name over its first passage
         self.assertEqual(first[0]["alpha"], 1)
-        self.assertLess(first[0]["x"], 0)                             # top left,
-        self.assertGreater(first[0]["y"], 0)
+        self.assertAlmostEqual(first[0]["left"] + first[0]["right"], 0)   # top middle,
+        self.assertAlmostEqual(first[0]["top"], G.hy - G.TITLE)          # its edge to the margin (its name above)
         e.update(G.Hold(passages[0]))
         two = self.showing(e)
-        self.assertEqual([s["spot"] for s in two], [1, 2])
-        self.assertGreater(two[1]["x"], 0)                            # then bottom right: across, like a reply
-        self.assertLess(two[1]["y"], 0)
+        self.assertEqual([s["spot"] for s in two], ["centre, top", "centre, bottom"])   # then the bottom
+        self.assertAlmostEqual(two[1]["bottom"], -G.hy)
         self.assertEqual(two[0]["alpha"], G.OLDER)                    # the one before is dimmed
         e.update(G.Hold(passages[1]))
         e.update(G.Hold(passages[2]))
         four = self.showing(e)
-        self.assertEqual([s["spot"] for s in four], [3, 4])           # never more than two to read
-        self.assertEqual((four[0]["x"] > 0, four[0]["y"] > 0), (True, True))       # top right, bottom left
-        self.assertEqual((four[1]["x"] < 0, four[1]["y"] < 0), (True, True))
-        margin = 768 * G.MARGIN                                       # inside a margin as tall as a film's bars
-        for s in four:
-            self.assertLess(abs(s["y"]) + 60, 768 / 2 - margin)
-            self.assertGreater(abs(s["x"]) - G.wide / 2, 60)          # and clear of your character in the middle
+        self.assertEqual([s["spot"] for s in four], ["centre, top", "centre, bottom"])   # never more than two
+        self.inside(e, four)
         self.assertIsNone(S.Mine().told[tale.key])                    # (not heard until every passage has come up)
         e.update(S.Length(tale))
         self.assertFalse(G.Playing())
@@ -25636,6 +26078,30 @@ class Stories(unittest.TestCase):
         self.assertTrue(mine.told[tale.key])                          # heard: not again until the rest is
         self.assertEqual(mine.heard, 1)
         self.assertEqual(S.Count()[0], 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tale_cascades_on_a_diagonal_or_in_a_wave_and_the_ways_take_turns(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 5)
+        G.random = lambda: 0.5
+        S.Tell(tale, "test")
+        self.assertEqual(self.told(e, tale)[:6], ["far left, top", "centre, middle", "far right, bottom",
+                                                   "far right, top", "centre, middle", "far left, bottom"])
+        e.update(2)
+        G.random = lambda: 0.9
+        S.Tell(tale, "test")
+        self.assertEqual(self.told(e, tale)[:5], ["far left, top", "left, bottom", "right, top",
+                                                   "far right, bottom", "far left, top"])
+        e.update(2)
+        G.random = None                                               # the commentary chooses: never the same twice
+        ways = []
+        for _ in range(4):
+            S.Tell(tale, "test")
+            ways.append(G.now.pattern)
+            G.Stop("test")
+        self.assertTrue(all(a != b for a, b in zip(ways, ways[1:])), ways)
+        self.assertEqual(set(ways), set(G.MONOLOGUE.values()))
         self.assertEqual(e.errors(), [])
 
     def test_a_tale_ends_on_a_question_in_the_pale_of_a_thought(self):
@@ -25797,14 +26263,16 @@ class Stories(unittest.TestCase):
         e.mock.taxi.onTaxi = True
         e.update(S.OPENING + 2)
         first = self.showing(e)
-        self.assertEqual((first[0]["spot"], first[0]["kind"]), (1, "said"))
+        self.assertEqual((first[0]["spot"], first[0]["kind"]), ("far left, top", "said"))   # a dialogue: far left,
+        self.assertGreater(first[0]["left"], -e.ns.Stage.hx + e.ns.Stage.FACE)            # (room for your face)
         self.assertIn(first[0]["text"], self.lines(voice.said.flight))
         slot = G.slots[1]
         self.assertTrue(slot.face.shown)                              # your portrait, with what is said out loud
         self.assertIn("“", slot.text.text)                       # in quotes
         e.update(G.Hold(first[0]["text"]) + 0.2)                      # (a margin: the clock's 0.05 steps add up short)
         two = self.showing(e)
-        self.assertEqual((two[1]["spot"], two[1]["kind"]), (2, "thought"))
+        self.assertEqual((two[1]["spot"], two[1]["kind"]), ("far right, middle", "thought"))   # then far right
+        self.assertAlmostEqual(two[1]["right"], e.ns.Stage.hx)
         self.assertIn(two[1]["text"], self.lines(voice.thought.flight))
         self.assertFalse(slot.face.shown)                             # (a 3D portrait cannot dim: it goes)
         self.assertEqual(e.errors(), [])
@@ -26015,6 +26483,650 @@ class StoryBook(unittest.TestCase):
     def test_the_writers_guide_and_the_checker_are_there(self):
         for name in ("WRITING.md", "check_voice.py", "README.md"):
             self.assertTrue(os.path.isfile(os.path.join(ROOT, "docs", "narrative", name)), name)
+
+
+class Weather(unittest.TestCase):
+    """The weather as the game tells it (C_Weather, where it has it): a thought when it turns, and the report your
+    character gives as a flight comes in to land."""
+
+    ROUTE = "{ flightTimes = { ['Stormwind, Elwynn > Booty Bay, Stranglethorn'] = { t = 100, n = 1 } } }"
+    KINDS = {"clear": 0, "rain": 1, "snow": 2, "sand": 3, "other": 4}
+
+    def env(self, sky=True, **kw):
+        def setup(env):
+            env.lua.execute("""
+                SKY = { type = 0, intensity = 0 }
+                function GetGameTime() return 19, 30 end""")
+            if sky:
+                env.lua.execute("C_Weather = { GetCurrentWeather = function() "
+                                "return { type = SKY.type, intensity = SKY.intensity } end }")
+        e = Env(setup=setup, **kw)
+        e.update(2)
+        return e
+
+    def sky(self, e, kind, intensity=0.5):
+        e.g.SKY.type, e.g.SKY.intensity = self.KINDS[kind], intensity
+
+    def words(self, e):
+        r = e.ns.Commentary.Current()
+        return plain(e.ns.Commentary.Words(r)) if r else None
+
+    def lines(self, t):
+        return list(t.values())
+
+    def reported(self, e):
+        """What your character says on the stage now, or None."""
+        said = [s for s in (dict(x.items()) for x in e.ns.Stage.Showing().values()) if s["kind"] == "said"]
+        return said[-1]["text"] if said else None
+
+    def test_the_weather_is_read_where_the_game_tells_it(self):
+        e = self.env()
+        self.sky(e, "rain", 0.9)
+        w = e.ns.WeatherNow()
+        self.assertEqual((w.kind, w.strength, w.type, w.intensity), ("rain", "heavy", 1, 0.9))
+        self.sky(e, "snow", 0.1)
+        self.assertEqual((e.ns.WeatherNow().kind, e.ns.WeatherNow().strength), ("snow", "light"))
+        self.sky(e, "sand", 40)
+        self.assertEqual(e.ns.WeatherNow().kind, "sand")
+        self.assertIsNone(e.ns.WeatherNow().strength)                 # a scale not known: nothing said of strength
+        self.sky(e, "other")
+        self.assertEqual(e.ns.WeatherNow().kind, "other")
+        e.lua.execute("Enum = Enum or {}; Enum.WeatherType = { Clear = 3, Rain = 2, Snow = 1, Sandstorm = 0 }")
+        self.sky(e, "clear")                                          # (the game's own names win over the numbers)
+        self.assertEqual(e.ns.WeatherNow().kind, "sand")
+        e.lua.execute("Enum.WeatherType = nil")
+        e.lua.execute("C_Weather.GetCurrentWeather = function() return { type = mock.secret(), intensity = 1 } end")
+        self.assertIsNone(e.ns.WeatherNow())                          # kept from addons: not known
+        e.lua.execute("C_Weather.GetCurrentWeather = function() error('no') end")
+        self.assertIsNone(e.ns.WeatherNow())
+        self.assertIn("weather: the game does not say", e.ns.Commentary.Describe())
+        bare = self.env(sky=False)                                    # a game without it: nothing, and no errors
+        self.assertIsNone(bare.ns.WeatherNow())
+        bare.update(30)
+        self.assertEqual(e.errors() + bare.errors(), [])
+
+    def test_a_thought_when_the_weather_turns_and_holds(self):
+        e = self.env()
+        C, R = e.ns.Commentary, e.ns.Remarks
+        C.random = lambda: 0.0
+        e.update(C.SKY_LOOK + 1)                                      # the first look: how it is, no news
+        self.assertIsNone(self.words(e))
+        self.sky(e, "rain", 0.5)
+        e.update(C.SKY_HOLD - C.SKY_LOOK)                             # a passing shower: not yet
+        self.assertIsNone(self.words(e))
+        e.update(2 * C.SKY_LOOK + 1)
+        self.assertIn(self.words(e), self.lines(R.sky.rain))
+        self.assertNotIn("“", self.words(e))                    # a thought, in plain words
+        e.mock.fire("WEATHER_CHANGED")
+        self.assertIn("WEATHER_CHANGED seen 1", C.Describe())         # (counted for the debug report)
+        self.assertIn("weather: rain, steady", C.Describe())
+        e.update(C.HOLD + 1)
+        self.sky(e, "clear", 0)
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIsNone(self.words(e))                              # too soon after the last
+        e.update(C.SKY_EVERY)
+        self.sky(e, "rain", 0.9)
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIn(self.words(e), self.lines(R.sky.storm))         # heavy rain: a downpour
+        e.update(C.HOLD + C.SKY_EVERY)
+        self.sky(e, "clear", 0)
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIn(self.words(e), self.lines(R.sky.clears.rain))   # and the rain's end
+        self.assertEqual(e.errors(), [])
+
+    def test_no_word_indoors_in_the_air_or_with_the_commentary_off(self):
+        e = self.env()
+        C = e.ns.Commentary
+        C.random = lambda: 0.0
+        e.update(C.SKY_LOOK + 1)
+        e.mock.state.indoors = True
+        self.sky(e, "snow")
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIsNone(self.words(e))
+        e.mock.state.indoors = False
+        e.lua.execute("UnitOnTaxi = function() return true end")
+        self.sky(e, "sand")
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIsNone(self.words(e))
+        e.lua.execute("UnitOnTaxi = function() return false end")
+        e.cmd("commentary off")
+        self.sky(e, "rain")
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIsNone(self.words(e))
+        e.cmd("commentary on")                                        # the weather as it is then is no news
+        e.update(C.SKY_HOLD + 2 * C.SKY_LOOK)
+        self.assertIsNone(self.words(e))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_report_as_you_come_in_is_the_weather_there_once_you_are_over_it(self):
+        e = self.env(db=self.ROUTE)
+        e.cmd("stories off")                                          # (no tale on the stage meanwhile)
+        F, G = e.ns.Flights, e.ns.Stage
+        e.mock.zone = "Westfall"
+        self.sky(e, "rain", 0.9)
+        Flights().fly(e)
+        e.update(70, step=0.5)                                        # 30 s out
+        e.update(5, step=0.5)                                         # over Westfall still: its rain is not theirs
+        self.assertIsNone(self.reported(e))
+        e.mock.zone = "Stranglethorn Vale"
+        e.update(1, step=0.5)
+        first = self.reported(e)
+        self.assertIn(first, [t % ("Booty Bay", "pouring") for t in self.lines(F.REPORT)])
+        self.assertTrue(G.slots[1].face.shown)                        # your portrait, your lips moving
+        self.assertIn("“", G.slots[1].text.text)
+        e.update(24, step=0.5)
+        n = len(e.mock.printed)
+        e.mock.landFlight("Booty Bay")
+        e.mock.advance(1.5)
+        self.assertIsNone(e.ns.Commentary.Current())                  # said once a flight: not again on landing
+        self.assertEqual([l for l in said(e, n) if "Booty Bay: " in l], [])
+        e.update(e.ns.Commentary.HOLD + 2)
+        e.mock.zone = "Westfall"                                      # the next flight: said another way
+        Flights().fly(e)
+        e.mock.zone = "Stranglethorn Vale"
+        e.update(71, step=0.5)
+        second = self.reported(e)
+        self.assertIn(second, [t % ("Booty Bay", "pouring") for t in self.lines(F.REPORT)])
+        self.assertNotEqual(second, first)
+        self.assertEqual(e.errors(), [])
+
+    def test_never_over_the_place_or_no_word_of_the_weather_it_says_what_the_place_is_usually_like(self):
+        for sky in (True, False):
+            e = self.env(sky=sky, db=self.ROUTE)
+            e.cmd("stories off")
+            F = e.ns.Flights
+            e.lua.execute("""C_Map.GetBestMapForUnit = function() return 1436 end
+                C_Map.GetMapInfo = function(id)
+                    local names = { [1434] = "Stranglethorn Vale", [1436] = "Westfall" }
+                    return names[id] and { name = names[id] } or nil
+                end""")
+            e.mock.zone = "Westfall"
+            self.sky(e, "snow") if sky else None
+            Flights().fly(e)
+            e.update(60, step=0.5)                                    # 40 s out: not yet
+            self.assertIsNone(self.reported(e))
+            e.update(12, step=0.5)                                    # 28 s out
+            usual = [t % ("Booty Bay", a) for t in self.lines(F.USUAL) for a in self.lines(F.CLIMATES.jungle)]
+            if sky:                                                   # the game tells it, but not for there yet
+                self.assertIsNone(self.reported(e))
+                e.update(21, step=0.5)                                # 7 s out, still over Westfall
+            self.assertIn(self.reported(e), usual, sky)
+            self.assertNotIn("snow", self.reported(e))                # never Westfall's weather for Booty Bay
+            self.assertEqual(e.errors(), [])
+
+    def test_down_without_a_word_on_the_way_your_character_thinks_of_the_place_not_the_weather(self):
+        e = self.env()                                                # (no time known: no report in the air)
+        e.cmd("stories off")
+        F, C = e.ns.Flights, e.ns.Commentary
+        self.sky(e, "clear", 0)
+        e.mock.zone = "Stranglethorn Vale"
+        Flights().fly(e)
+        e.update(40, step=0.5)
+        n = len(e.mock.printed)
+        e.mock.landFlight("Booty Bay")
+        e.update(C.SETTLE + 1)
+        r = C.Current()
+        self.assertIsNotNone(r)                                       # a thought about where you are,
+        self.assertIn("Stranglethorn Vale", r.thought)
+        reports = [t % ("Booty Bay", w) for t in self.lines(F.REPORT) for w in self.lines(F.CLEAR) + [F.CLEAR_NIGHT]]
+        self.assertNotIn(r.said, reports)                             # never the report, once down
+        self.assertEqual([l for l in said(e, n) if "Booty Bay: " in l], [])
+        off = self.env()                                              # with the narrative off, chat says it
+        off.cmd("narrative off")
+        self.sky(off, "clear", 0)
+        off.mock.zone = "Stranglethorn Vale"
+        Flights().fly(off)
+        off.update(40, step=0.5)
+        n = len(off.mock.printed)
+        off.mock.landFlight("Booty Bay")
+        off.update(2)
+        self.assertEqual(len([l for l in said(off, n) if "Booty Bay: " in l]), 1)
+        self.assertEqual(e.errors() + off.errors(), [])
+
+    def test_with_the_narrative_off_chat_says_it_with_the_time_of_day(self):
+        e = self.env(db=self.ROUTE)
+        e.cmd("narrative off")
+        e.mock.zone = "Stranglethorn Vale"
+        self.sky(e, "snow", 0.9)
+        Flights().fly(e)
+        n = len(e.mock.printed)
+        e.update(72, step=0.5)
+        self.assertEqual([l for l in said(e, n) if "Booty Bay: " in l], ["[F] Evening at Booty Bay: snowing hard"])
+        e.cmd("flightweather off")                                    # off: not said at all
+        e.update(28, step=0.5)
+        e.mock.landFlight("Booty Bay")
+        n = len(e.mock.printed)
+        Flights().fly(e)
+        e.update(72, step=0.5)
+        self.assertEqual([l for l in said(e, n) if "Booty Bay: " in l], [])
+        self.assertEqual(e.errors(), [])
+
+
+class StoryRehearsal(unittest.TestCase):
+    """/cchud storytest: the stories far sooner, for trying the lines out, and each written down to answer."""
+
+    env, showing, words, lines = Stories.env, Stories.showing, Stories.words, Stories.lines
+
+    def test_it_brings_everything_sooner_and_goes_back_to_the_usual_pace(self):
+        e = self.env()
+        S, C = e.ns.Stories, e.ns.Commentary
+        usual = (S.TALE_EVERY, S.FLIGHT_EVERY, S.WAIT.flight, S.SETTLE, C.AMBIENT, C.RETURN)
+        said = e.cmd("storytest")
+        self.assertIn("rehearsal: on", said)
+        self.assertTrue(S.rehearsing)
+        self.assertTrue(e.db.storyTest)
+        self.assertLess(S.TALE_EVERY, usual[0])
+        self.assertLess(S.FLIGHT_EVERY, usual[1])
+        self.assertLess(C.AMBIENT, usual[4])
+        self.assertEqual(C.RETURN, 1)                                     # a place you know: always another thought
+        self.assertIn("rehearsing", S.Describe())
+        said = e.cmd("storytest off")
+        self.assertIn("usual pace", said)
+        self.assertFalse(S.rehearsing)
+        self.assertIsNone(e.db.storyTest)
+        self.assertEqual((S.TALE_EVERY, S.FLIGHT_EVERY, S.WAIT.flight, S.SETTLE, C.AMBIENT, C.RETURN), usual)
+        self.assertEqual(e.errors(), [])
+
+    def test_it_is_kept_until_switched_off_with_a_reminder_at_login(self):
+        e = self.env(db="{ storyTest = true }")
+        self.assertTrue(e.ns.Stories.rehearsing)
+        self.assertIn("Story rehearsal is on", "\n".join(e.mock.printed.values()))
+        self.assertFalse(self.env().ns.Stories.rehearsing)               # (never on by itself)
+        self.assertEqual(e.errors(), [])
+
+    def test_on_foot_your_character_thinks_of_the_place_and_it_is_written_down(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        e.cmd("storytest")
+        home = self.lines(S.voices.Scourge.places[1420])
+        S.lastTale = e.g.GetTime()                                       # (a tale was told just now)
+        e.g.SPEED = 7                                                    # walking, not mounted
+        e.update(S.SETTLE + 3)
+        self.assertIn(self.words(e), home)                               # a thought of the place, not of the saddle
+        log = e.db.storyLog
+        last = log[len(log)]
+        self.assertEqual(last.how, "card")
+        self.assertEqual(last.lines[1], "thought: " + self.words(e))
+        self.assertIn("Tirisfal Glades", last.where)
+        self.assertIn("(1420)", last.where)
+        said = e.cmd("storytest flag Too Modern for a Forsaken")
+        self.assertIn("Marked", said)
+        self.assertEqual(last.note, "Too Modern for a Forsaken")         # (the note as typed)
+        e.update(S.TALE_EVERY, 0.25)                                     # on foot, tales come too
+        self.assertTrue(G.Playing())
+        self.assertEqual(S.telling.why, "ride")
+        self.assertEqual(e.db.storyLog[len(e.db.storyLog)].key, S.telling.tale.key)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_flight_has_as_many_tales_as_it_has_time_for(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        e.cmd("storytest")
+        S.OPEN = 0                                                       # (no word about taking off this time)
+        S.random = lambda: 0.9
+        e.mock.taxi.onTaxi = True
+        e.update(S.WAIT.flight + 2)
+        self.assertTrue(G.Playing())
+        first = S.telling.tale.key
+        e.update(S.Length(S.telling.tale) + S.FLIGHT_EVERY + 12, 0.25)
+        self.assertTrue(G.Playing())
+        self.assertNotEqual(S.telling.tale.key, first)                  # a second, on the same flight
+        keys = [l.key for l in e.db.storyLog.values() if l.key]
+        self.assertEqual(keys, [first, S.telling.tale.key])
+        self.assertEqual(e.errors(), [])
+
+    def test_here_a_thought_about_this_place_now_and_reset_to_hear_them_all_again(self):
+        e = self.env()
+        S = e.ns.Stories
+        self.assertIn("Stories are off", self.env(db="{ stories = false }").cmd("storytest"))
+        e.cmd("storytest")
+        home = self.lines(S.voices.Scourge.places[1420])
+        e.cmd("storytest here")
+        self.assertIn(self.words(e), home)
+        self.assertEqual(len(list(S.Mine().seen["1420"].values())), 1)
+        said = e.cmd("storytest reset")
+        self.assertIn("heard none", said)
+        self.assertEqual(list(S.Mine().seen.keys()), [])
+        self.assertEqual(S.Count()[0], 0)
+        self.assertIn("Nothing has been shown", self.env().cmd("storytest flag"))
+        self.assertEqual(e.errors(), [])
+
+
+class Visits(unittest.TestCase):
+    """Your character remembers their last visit to a zone: coming back (off a flight above all) they think of when
+    that was and what they did then."""
+
+    env, words = Stories.env, Stories.words
+
+    def clocked(self, **kw):
+        e = self.env(**kw)
+        e.lua.execute("""CLOCK, LEVEL = 1000000, 10
+            time = function() return CLOCK end
+            local level = UnitLevel
+            UnitLevel = function(u) if u == 'player' then return LEVEL end return level(u) end""")
+        return e
+
+    def test_the_last_visit_when_and_what_was_done(self):
+        e = self.clocked()
+        C = e.ns.Commentary
+        C.random = lambda: 0.0
+        self.assertIsNone(C.Visit("The Barrens"))                     # the first: nothing to remember yet
+        self.assertEqual(C.Mine().visits["The Barrens"].level, 10)
+        C.Mine().quests["The Barrens"] = 7                            # seven jobs done on that visit
+        e.g.CLOCK = e.g.CLOCK + 2 * 3600                              # left two hours ago
+        C.Stay("The Barrens")                                         # (still there till then)
+        e.g.CLOCK, e.g.LEVEL = e.g.CLOCK + 3 * 86400, 14              # back three days on, four levels up
+        line = C.Visit("The Barrens")
+        self.assertIn("The Barrens", line)
+        self.assertIn("a few days ago", line)
+        self.assertIn("level 10", line)
+        self.assertIn("plenty of work", line)
+        e.g.CLOCK = e.g.CLOCK + 600                                   # out and back across a border: the same visit
+        self.assertIsNone(C.Visit("The Barrens"))
+        e.g.CLOCK = e.g.CLOCK + 3 * 3600                              # back the same day: only now and then
+        C.random = lambda: 0.9
+        self.assertIsNone(C.Visit("The Barrens"))
+        e.g.CLOCK = e.g.CLOCK + 3 * 3600
+        C.random = lambda: 0.0
+        line = C.Visit("The Barrens")
+        self.assertIn("earlier today", line)
+        self.assertNotIn("level", line)                               # (no levels gained since)
+        self.assertNotIn("jobs", line)                                # (nothing done on that visit)
+        self.assertEqual(e.errors(), [])
+
+    def test_off_a_flight_a_thought_about_where_you_landed(self):
+        e = self.clocked()
+        C = e.ns.Commentary
+        C.random = lambda: 0.0
+        e.mock.zone = "Durotar"
+        C.Visit("Durotar")
+        e.g.CLOCK = e.g.CLOCK + 8 * 86400
+        e.mock.zone = "Tirisfal Glades"
+        C.here = "Tirisfal Glades"                                    # (walked back home since)
+        e.mock.taxi.onTaxi = True
+        e.update(C.SKY_LOOK + 1)
+        C.roadAt = e.g.GetTime()                                      # (a thought on the road just now: no matter)
+        e.mock.zone = "Durotar"
+        e.mock.landFlight("Razor Hill")
+        e.update(C.SETTLE + 1)
+        r = C.Current()
+        self.assertIsNotNone(r)
+        self.assertIn("Durotar", r.thought)
+        self.assertIn("about a week ago", r.thought)
+        self.assertEqual(e.errors(), [])
+
+    def test_into_another_part_of_the_zone_now_and_then_a_thought_of_where_you_are(self):
+        e = self.clocked()
+        C, S = e.ns.Commentary, e.ns.Stories
+        voice = S.voices.Scourge
+        place = [l for pool in voice.places.values() for l in pool.values()] + list(voice.abroad.values())
+        C.random = lambda: 0.9                                        # (not this time)
+        e.mock.subzone = "Brill"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(C.SETTLE + 1)
+        self.assertIsNone(C.Current())
+        C.random = lambda: 0.0
+        e.mock.subzone = "Deathknell"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(C.SETTLE + 1)
+        self.assertIn(self.words(e), place)                           # your people's thought of the place
+        e.update(C.HOLD + 2)
+        e.mock.subzone = "Brill"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(C.SETTLE + 1)
+        self.assertIsNone(C.Current())                                # not so soon after the last
+        e.cmd("storytest")                                            # rehearsing: every time, every half minute
+        e.update(C.SUB_EVERY + C.AMBIENT)
+        e.mock.subzone = "Deathknell"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(C.SETTLE + 1)
+        self.assertIn(self.words(e), place)
+        self.assertEqual(e.errors(), [])
+
+    def test_off_a_flight_somewhere_not_long_left_a_thought_of_the_place_itself(self):
+        e = self.clocked()
+        C, S = e.ns.Commentary, e.ns.Stories
+        C.random = lambda: 0.9                                        # (no word out loud)
+        e.mock.taxi.onTaxi = True
+        e.update(C.SKY_LOOK + 1)
+        C.roadAt = e.g.GetTime()
+        e.mock.landFlight("Brill")                                    # Tirisfal, where you were not long ago
+        e.update(C.SETTLE + 1)
+        self.assertIn(self.words(e), list(S.voices.Scourge.places[1420].values()))
+        self.assertEqual(e.errors(), [])
+
+
+class DungeonMaps(unittest.TestCase):
+    """Dungeon maps on the game's world map (ControllerCam_HUD_Maps): ours laid over its picture, never its own
+    frames touched; Santiago Reyes's maps credited under each."""
+
+    MAPS = os.path.join(ROOT, "ControllerCam_HUD_Maps", "Media", "Maps")
+    WORLD = """
+        local box = CreateFrame("Frame", nil, WorldMapFrame)
+        box:SetFrameLevel(3)
+        box.Child = CreateFrame("Frame", nil, box)
+        box.Child:SetFrameLevel(4)
+        local pin = CreateFrame("Frame", nil, box.Child)
+        pin:SetFrameLevel(40)
+        box.Child.GetChildren = function() return pin end
+        WorldMapFrame.ScrollContainer = box
+        WorldMapFrame.mapID = 1429
+        WorldMapFrame.GetMapID = function(self) return self.mapID end
+        mock.setMap = 0
+        WorldMapFrame.SetMapID = function(self) mock.setMap = mock.setMap + 1 end
+        mock.maps = { [1429] = { mapType = 3 }, [1414] = { mapType = 2 }, [7001] = { mapType = 4 }, [7002] = { mapType = 4 } }
+        mock.mapArt = { [7002] = { 1, 2 } }
+        C_Map.GetBestMapForUnit = function() return mock.bestMap end
+        C_Map.GetMapInfo = function(id) return mock.maps[id] end
+        C_Map.GetMapArtLayerTextures = function(id) return mock.mapArt[id] or {} end
+        function GetInstanceInfo()
+            local i = mock.instanceInfo
+            if i then return i.name, "party", 1, "Normal", 5, 0, false, i.id end
+            return "Eastern Kingdoms", "none", 0, "", 0, 0, false, 0
+        end
+        mock.zoneNames = {}
+        function GetRealZoneText(id)
+            if id == nil then return mock.zone end
+            return mock.zoneNames[id]
+        end
+        function mock.openMap(open)
+            WorldMapFrame.shown = open
+            local script = WorldMapFrame.scripts[open and "OnShow" or "OnHide"]
+            if script then script(WorldMapFrame) end
+        end
+    """
+
+    def env(self, db=None):
+        e = Env(db=db)
+        e.lua.eval("function(mock) " + self.WORLD + " end")(e.mock)
+        return e
+
+    def enter(self, e, iid, name="A dungeon", subzone=""):
+        e.mock.state.instance = "party"
+        e.mock.instanceInfo = e.lua.table(id=iid, name=name)
+        e.mock.subzone = subzone
+
+    def leave(self, e):
+        e.mock.state.instance = None
+        e.mock.instanceInfo = None
+        e.mock.subzone = ""
+
+    def test_every_map_has_its_pictures_and_santiago_reyes_is_credited(self):
+        e = self.env()
+        D, M = e.ns.DungeonMapData, e.ns.DungeonMaps
+        self.assertTrue(M.Complete())
+        artist = [d for d in D.list.values() if d.artist]
+        self.assertEqual(sorted(d.key for d in artist),
+                         ["alcaz", "blackmaw", "dal", "drowned", "exc", "hot", "kroldok", "rol", "shaper"])
+        floors = 0
+        for d in artist:
+            for f in d.floors.values():
+                floors += 1
+                for half, size in (("a", (1024, 1024)), ("b", (512, 1024))):
+                    data = open(os.path.join(self.MAPS, f.art + half + ".blp"), "rb").read()
+                    self.assertEqual(data[:4], b"BLP2", f.art)
+                    self.assertEqual(struct.unpack("<I4B", data[4:12]), (1, 2, 0, 0, 1), f.art)   # DXT1, mipmaps
+                    self.assertEqual(struct.unpack("<II", data[12:20]), size, f.art)
+        self.assertEqual(floors, 18)
+        on_disk = sorted(os.listdir(self.MAPS))
+        self.assertEqual(len(on_disk), 36)                                        # nothing else, nothing missing
+        for d in D.list.values():
+            self.assertEqual(D.byInstance[d.instance].key, d.key)
+            if not d.artist:
+                for f in d.floors.values():
+                    self.assertEqual(len(f.tiles), 12, d.key)
+        credits = open(os.path.join(ROOT, "ControllerCam_HUD_Maps", "CREDITS.md"), encoding="utf-8").read()
+        for words in ("Santiago Reyes", "sreyesmaps.com", "not covered by the HUD's MIT licence", "watermark"):
+            self.assertIn(words, credits)
+        self.assertIn("Santiago Reyes", module_toc("ControllerCam_HUD_Maps")[1]["Notes"])
+        self.assertEqual(M.Credit(D.byKey.blackmaw), "Map by Santiago Reyes, sreyesmaps.com")
+        self.assertEqual(M.Credit(D.byKey.dm), "The game's own map")
+
+    def test_inside_a_dungeon_the_world_map_shows_its_map_with_the_credit(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2974, "Blackmaw Hold")
+        e.mock.openMap(True)
+        self.assertTrue(M.Shown())
+        self.assertEqual((M.key, M.floor), ("blackmaw", 1))
+        self.assertEqual(M.view.title.text, "Blackmaw Hold  -  Blackmaw Grove  (1/6)")
+        self.assertEqual(M.view.credit.text, "Map by Santiago Reyes, sreyesmaps.com")
+        self.assertEqual(M.view.halves[1].texture, M.ART + "blackmaw1a")
+        self.assertEqual(M.view.halves[2].texture, M.ART + "blackmaw1b")
+        self.assertEqual(M.button.label.text, "World map")
+        box = e.g.WorldMapFrame.ScrollContainer
+        self.assertTrue(e.same(M.view.parent, box))
+        self.assertGreater(M.view.level, 40)                                     # above the map's pins
+        self.assertGreater(M.button.level, M.view.level)
+        # the game's map is never touched: its picture stays shown, its map never switched
+        self.assertTrue(box.Child.shown)
+        self.assertEqual(e.mock.setMap, 0)
+        e.mock.openMap(False)
+        self.assertFalse(M.Shown())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_dungeon_the_game_draws_itself_keeps_the_games_map_until_asked(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 36, "The Deadmines")
+        e.mock.bestMap = 7002                                                     # a dungeon map with a picture
+        e.mock.openMap(True)
+        self.assertFalse(M.Shown())
+        self.assertTrue(M.button.shown)
+        self.assertEqual(M.button.label.text, "Dungeon map")
+        M.button.scripts.OnClick(M.button)                                        # the button: ours, here
+        self.assertEqual(M.key, "dm")
+        self.assertEqual([t.texture for t in M.view.tiles.values()][:2], [449591, 449595])   # the game's own tiles
+        self.assertFalse(M.view.halves[1].shown)
+        self.assertEqual(M.view.credit.text, "The game's own map")
+        M.button.scripts.OnClick(M.button)                                        # and back
+        self.assertFalse(M.Shown())
+        self.assertEqual(e.errors(), [])
+
+    def test_anywhere_the_button_lists_the_dungeons(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.mock.openMap(True)
+        self.assertFalse(M.Shown())                                               # nothing pops up outside
+        M.Toggle()
+        self.assertTrue(M.Shown())
+        self.assertTrue(M.list.shown)
+        names = [r.label.text for r in M.list.rows.values() if r.shown]
+        self.assertEqual(names, sorted(names))
+        self.assertEqual(len(names), len(e.ns.DungeonMapData.list))
+        row = next(r for r in M.list.rows.values() if r.dungeon.key == "shaper")
+        row.scripts.OnClick(row)
+        self.assertEqual(M.key, "shaper")
+        self.assertFalse(M.list.shown)
+        self.assertEqual(M.view.title.text, "Shaper's Terrace  -  Shaper's Terrace  (1/2)")
+        M.Close("test")
+        M.Toggle()                                                                # the one looked at last
+        self.assertEqual(M.key, "shaper")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_floor_picked_inside_is_kept_for_that_part_of_the_dungeon(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2959, "City of Dalaran", subzone="The Underbelly")
+        e.mock.openMap(True)
+        self.assertEqual(M.floor, 1)
+        M.view.next.scripts.OnClick(M.view.next)
+        self.assertEqual(M.floor, 2)
+        M.view.scripts.OnMouseWheel(M.view, -1)                                  # no floor past the last
+        self.assertEqual(M.floor, 2)
+        kept = e.db.dungeonMapFloors.dal
+        self.assertEqual((kept.last, kept.subzones["The Underbelly"]), (2, 2))
+        e.mock.openMap(False)
+        e.mock.subzone = "Krasus' Landing"
+        e.mock.openMap(True)
+        self.assertEqual(M.floor, 2)                                              # not known here: the last one
+        M.Step(-1)
+        e.mock.openMap(False)
+        e.mock.subzone = "The Underbelly"
+        e.mock.openMap(True)
+        self.assertEqual(M.floor, 2)                                              # known here
+        self.leave(e)
+        e.mock.openMap(False)
+        e.mock.openMap(True)
+        M.Toggle()
+        M.Step(-1)                                                                # outside: no part is learned
+        self.assertEqual(len(list(e.db.dungeonMapFloors.dal.subzones.keys())), 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_dungeons_go_by_the_games_own_names_where_it_gives_them(self):
+        e = self.env()
+        M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
+        e.mock.zoneNames[2974] = "Bastion Faucenegra"                            # the game, in its language
+        self.assertEqual(M.Name(D.byKey.blackmaw), "Bastion Faucenegra")
+        self.assertEqual(M.Name(D.byKey.alcaz), "Alcaz Prison")                  # not given: ours
+        e.mock.zone = "Elwynn Forest"
+        e.mock.zoneNames[2959] = "Elwynn Forest"                                 # a game that only says where you are
+        self.assertEqual(M.Name(D.byKey.dal), "City of Dalaran")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_kept_floors_are_cleaned(self):
+        e = self.env(db="{ enabled = true, asked = true, screenAsked = true, dungeonMapFloors = {"
+                        " dal = { last = 9, subzones = { Here = 2, There = 7, [3] = 1 } }, nowhere = { last = 1 } } }")
+        kept = e.db.dungeonMapFloors
+        self.assertIsNone(kept.nowhere)
+        self.assertIsNone(kept.dal.last)
+        self.assertEqual(dict(kept.dal.subzones.items()), {"Here": 2})
+
+    def test_it_goes_when_you_take_the_map_elsewhere_and_stays_for_the_dungeons_own_parts(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2970, "The Drowned City")
+        e.mock.openMap(True)
+        e.g.WorldMapFrame.mapID = 7001                                            # the game, between pictureless maps
+        e.update(1)
+        self.assertTrue(M.Shown())
+        e.g.WorldMapFrame.mapID = 1414                                            # you, to the continent
+        e.update(1)
+        self.assertFalse(M.Shown())
+        self.assertEqual(e.errors(), [])
+
+    def test_switched_off_it_steps_away(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 3065, "Hall of Thanes")
+        e.mock.openMap(True)
+        self.assertEqual(M.view.title.text, "Hall of Thanes")
+        rows = []
+        for fn in e.ns.checks.values():                                          # the self-check: ours pass
+            fn(lambda name, ok, *rest: rows.append((name, ok)), True, e.db)
+        self.assertIn(("dungeon maps watch the world map", True), rows)
+        self.assertIn(("every dungeon map has its pictures", True), rows)
+        self.assertRegex(e.cmd("check"), r"check: (\d+) of \1 passed")
+        e.cmd("dungeonmaps off")
+        self.assertFalse(M.Shown())
+        self.assertFalse(M.button.shown)
+        e.mock.openMap(False)
+        e.mock.openMap(True)
+        self.assertFalse(M.Shown())
+        e.cmd("dungeonmaps on")
+        self.assertTrue(M.Shown())                                                # the map open: back at once
+        self.assertIn("dungeon maps", [s[1] for s in e.ns.Debug.SECTIONS.values()])
+        self.assertEqual(e.errors(), [])
 
 
 if __name__ == "__main__":

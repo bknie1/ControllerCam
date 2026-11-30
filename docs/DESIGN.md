@@ -146,11 +146,12 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 | `ControllerCam_HUD_Transmog` | Transmog | 85 KB | `transmogSets`, `tipAppearance` | ControllerCam_HUD |
 | `ControllerCam_HUD_Compass` | Compass | 84 KB | `compass` | ControllerCam_HUD |
 | `ControllerCam_HUD_Fishing` | Fishing, FishLore, FishLog, FishPanel, FishGame, FishJournal | 193 KB | `fishMode`, `fishJournal`, `fishPanel` | ControllerCam_HUD |
-| `ControllerCam_HUD_Guide` (field guide: where things are found, what they pay, what is worth your time) | GuideData, Guide, GuideWindow | not measured yet | `fieldGuide` | ControllerCam_HUD |
+| `ControllerCam_HUD_Guide` (field guide: the journal of what you learn by playing: creatures, places, where things are found, what they pay, what is worth your time) | GuideData, Guide, Journal, Bestiary, Places, GuidePages, GuideWindow, GuideMacro | not measured yet | `fieldGuide` | ControllerCam_HUD |
 | `ControllerCam_HUD_Narrative` | Narrative, Stage, Remarks, Commentary | 158 KB (before the stage) | `narrative` | ControllerCam_HUD |
 | `ControllerCam_HUD_Stories` (your character's wider voice, thoughts on each place, and the tales they recall; see docs/narrative) | Stories, and a Voice_ and a Tales_ file for each people, Tales_World, Tales_Horde, Tales_Alliance, and the tales of each zone in Tales_Kalimdor and Tales_Eastern: only the files that match your character keep their lines in memory | not measured yet | `stories` | ControllerCam_HUD, ControllerCam_HUD_Narrative (told on its stage, in the commentary's voice) |
 | `ControllerCam_HUD_Campfire` | Campfire | 105 KB | `campScene` | ControllerCam_HUD |
 | `ControllerCam_HUD_Flights` (flight bar, flight game, flight film) | Flights, FlightGame, Ride | 224 KB | `flights`, `flightScene`, `flightGame` | ControllerCam_HUD, ControllerCam_HUD_Campfire (the flight film uses the camp fire's) |
+| `ControllerCam_HUD_Maps` (dungeon maps laid over the world map's picture; Santiago Reyes's maps in `Media/Maps`, 19 MB, see its CREDITS.md) | MapData, DungeonMaps | not measured yet | `dungeonMaps` | ControllerCam_HUD |
 
 **Changes from the plan:**
 - **No Items module.** Vendor, Market, Professions, Inventory, ItemInfo and Mail stay in core. Their tooltip
@@ -326,3 +327,10 @@ Ideas for later. Nothing here is built.
 
 DynamicCam (camera), Improved Forever (controller quality of life), GatherMate2 (gathering nodes on the maps).
 No code or data is copied from any of them.
+
+The maps of the dungeons new in WoW: Forever are Santiago Reyes's (sreyesmaps.com), used with his permission on his
+terms: credited under each map and in `ControllerCam_HUD_Maps/CREDITS.md`, his watermark and credits left on them
+(`docs/make_dungeon_maps.py` only scales), never sold. They are not under the HUD's licence. The classic dungeon maps
+are the game's own pictures, named by their file numbers; the dungeons are known by the game's own instance numbers.
+Both lists were read from Beester's Dungeon Maps (a GPL addon) as facts of the game only, with the user's leave: none
+of its code, art, boss places, loot or quest data is in the HUD.

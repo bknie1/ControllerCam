@@ -1,49 +1,67 @@
 -- ControllerCam HUD: the field guide (the window).
--- /cchud guide, or its key binding. Five pages: Money (what is worth your time: what to sell of what you hold,
--- what to gather with your skills, what to make with your recipes, each with its reasons), then Fish, Herbs,
--- Ore and Hides (every kind, with where it is found, what it takes and what it pays).
--- With the controller: up and down choose, left and right jump to the next letter (the letters run along the
--- top), the shoulder buttons turn the page, Y sorts by name or by price, X shows everything, what is within
--- your skill, or what you have taken yourself, A puts the chosen thing on your farm list, B closes. With the
--- mouse: point at a row.
--- It fills the screen, or is a window in the middle of it (the option "Field guide fills the screen"), at the
--- game's own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field
--- guide button under the game's menu (ours, hung under the menu as the Reload button is: nothing is added to it). Those buttons are bound to the window while it is open (ns.PadKeys); every other button
--- stays the game's, and so does a fight. /cchud guide <a piece of a name> opens it at that item.
--- A window of our own: the game has none for this. What it shows is worked out in Guide.lua.
+-- /cchud guide, or its key binding. The journal of everything you learn by playing, its pages down the left edge as
+-- the game's own controller windows keep their tabs:
+--   Journal (what it learned lately), Bestiary and Fauna (the creatures you came across, telling more the more you
+--   defeat), Flora, Fish and Ore (every herb, fish and ore, where each is found and what it pays), Places (the
+--   zones you walked), then Hides, Cloth, Items and Money (what is worth your time: what to sell of what you hold,
+--   what to gather with your skills, what to make with your recipes, each with its reasons).
+-- With the controller: the shoulder buttons go up and down the pages, the D-pad up and down the list, left and
+-- right to the next letter (the letters run along the top), Y orders by name or the other way (price, most
+-- defeated, latest visit), X shows everything or a part of it, A puts the chosen thing on your farm list (on the
+-- Journal: opens what it learned), B closes. With the mouse: point at a row, click a page.
+-- It is a book: the game's own spellbook parchment with dark ink (or the HUD's dark page: "Field guide look"). It
+-- fills the screen, or is a window in the middle of it (the option "Field guide fills the screen"), at the game's
+-- own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field guide button
+-- under the game's menu (ours, hung under the menu as the Reload button is: nothing is added to it). Those buttons
+-- are bound to the window while it is open (ns.PadKeys); every other button stays the game's, and so does a fight.
+-- /cchud guide <a piece of a name> opens it at that item, creature or place.
+-- A window of our own: the game has none for this. What it shows is worked out in Guide.lua (items) and
+-- GuidePages.lua (the journal's pages).
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local L = ns.L
 local C = ns.colors
 
-local W = { page = "money", index = 1, top = 1, rows = {}, list = {}, tabs = {}, byPrice = false, filter = 1,
+local W = { page = "journal", index = 1, top = 1, rows = {}, list = {}, tabs = {}, byPrice = false, filter = 1,
             shown = 8 }
 ns.GuideWindow = W
 
-W.PAGES = { "money", "fishing", "herbalism", "mining", "skinning", "cloth", "item" }
-W.TITLES = { money = L["Money"], fishing = L["Fish"], herbalism = L["Herbs"], mining = L["Ore"], skinning = L["Hides"],
-             cloth = L["Cloth"], item = L["Items"] }
+W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "places", "skinning", "cloth", "item", "money" }
+W.GAP_BEFORE = { bestiary = true, skinning = true }  -- the pages come in three parts: the news, the world, the goods
+W.TITLES = { journal = L["Journal"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
+             fishing = L["Fish"], mining = L["Ore"], places = L["Places"], skinning = L["Hides"], cloth = L["Cloth"],
+             item = L["Items"], money = L["Money"] }
+W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interface\\Icons\\Ability_DualWield",
+            fauna = "Interface\\Icons\\Ability_Hunter_Pet_Wolf", herbalism = "Interface\\Icons\\INV_Misc_Flower_02",
+            fishing = "Interface\\Icons\\INV_Misc_Fish_02", mining = "Interface\\Icons\\INV_Ore_Copper_01",
+            places = "Interface\\Icons\\INV_Misc_Map_01", skinning = "Interface\\Icons\\INV_Misc_LeatherScrap_03",
+            cloth = "Interface\\Icons\\INV_Fabric_Linen_01", item = "Interface\\Icons\\INV_Misc_Bag_08",
+            money = "Interface\\Icons\\INV_Misc_Coin_01" }
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD1", "PAD3", "PAD4",
            "PAD2", "ESCAPE" }
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
 local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above the rows and below them
-local WIDTH, HEIGHT = 720, 480                 -- as a window, at least (tall enough for the longest entry)
+local WIDTH, HEIGHT = 860, 480                 -- as a window, at least (tall enough for the longest entry)
+W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 12, 132, 64   -- the pages' tabs, down the left edge, from under the rule
+W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 18, 8 -- a tab's height (less on a short page), and between the parts
 W.PART_WIDE, W.PART_TALL = 0.65, 0.7           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
 
--- The two looks: the HUD's dark page, and parchment with dark ink (the game's own quest parchment where this
--- client has it, else a plain parchment colour)
+-- The two looks: the HUD's dark page, and a book: the game's own spellbook parchment (where this client has it,
+-- else its quest parchment, else a plain parchment colour) with dark ink
 W.LOOKS = {
     { text = C.text, muted = C.muted, head = { 0.98, 0.82, 0.3 }, hl = { 1, 1, 1, 0.09 },
-      back = { 0.05, 0.05, 0.04, 0.96 }, line = { 0.98, 0.82, 0.3, 0.6 },
+      back = { 0.05, 0.05, 0.04, 0.96 }, line = { 0.98, 0.82, 0.3, 0.6 }, spine = { 0, 0, 0, 0.35 },
       red = "|cffff6060", gold = "|cfffad14d", lit = "|cffffffff", dim = "|cff5a6070" },
     { text = { 0.17, 0.11, 0.05 }, muted = { 0.36, 0.28, 0.18 }, head = { 0.5, 0.1, 0.05 },
       hl = { 0.25, 0.15, 0.05, 0.16 }, back = { 0.87, 0.79, 0.62, 1 }, line = { 0.35, 0.22, 0.1, 0.8 },
+      spine = { 0.3, 0.18, 0.06, 0.28 },
       red = "|cff8c1a10", gold = "|cff8c1a10", lit = "|cff2b1c0d", dim = "|cffb39d78", parchment = true },
 }
-W.PARCHMENT = { "QuestBG-Parchment", "QuestDetailsBackgrounds", "UI-Frame-Parchment" }   -- the game's art, if here
-W.ink = W.LOOKS[1]
+W.PARCHMENT = { "spellbook-Page-Right-C60", "QuestBG-Parchment", "QuestDetailsBackgrounds", "UI-Frame-Parchment" }
+W.DIVIDER = "spellbook-divider"                -- the spellbook's rule, under the title
+W.ink = W.LOOKS[2]
 
 ns.RegisterSetting({
     key = "guideFills", kind = "boolean", default = false, command = "guidefull", section = "Fishing",
@@ -56,10 +74,10 @@ ns.RegisterSetting({
     tip = "how much larger the field guide's text, rows and icons are drawn when it fills the screen, in percent of their size as a window",
 })
 ns.RegisterSetting({
-    key = "guideLook", kind = "number", default = 1, min = 1, max = 2, command = "guidelook", section = "Fishing",
-    choices = { "Dark", "Parchment" },
+    key = "guideLook", kind = "number", default = 2, min = 1, max = 2, command = "guidelook", section = "Fishing",
+    choices = { "Dark", "Book" },
     label = "Field guide look",
-    tip = "the HUD's dark page, or parchment with dark ink, like the game's books and quest pages",
+    tip = "a book: the game's own spellbook parchment with dark ink, as its journal and spellbook are; or the HUD's dark page",
 })
 ns.RegisterSetting({
     key = "guideScale", kind = "number", default = 1, min = 0.8, max = 2, percent = true,
@@ -84,9 +102,43 @@ local function Icon(id)
     return 134400
 end
 
+local function HasAtlas(name)
+    if not (C_Texture and C_Texture.GetAtlasInfo) then return false end
+    local ok, info = pcall(C_Texture.GetAtlasInfo, name)
+    return ok and info and true or false
+end
+
+-- The journal's page shown now (GuidePages.lua), or nil on an item page
+local function Source(page)
+    local S = ns.GuidePages
+    return S and S[page or W.page] or nil
+end
+W.Source = Source
+
 ---------------------------------------------------------------------------
 -- Building
 ---------------------------------------------------------------------------
+local function Tab(page)
+    local t = CreateFrame("Button", nil, frame.page)
+    t.page = page
+    t.sel = t:CreateTexture(nil, "BACKGROUND")
+    t.sel:SetAllPoints(t)
+    t.bar = t:CreateTexture(nil, "ARTWORK")                        -- the chosen page's mark, along its edge
+    t.bar:SetPoint("TOPLEFT", t, "TOPLEFT", 0, 0)
+    t.bar:SetPoint("BOTTOMLEFT", t, "BOTTOMLEFT", 0, 0)
+    t.bar:SetWidth(3)
+    t.icon = t:CreateTexture(nil, "ARTWORK")
+    t.icon:SetSize(18, 18)
+    t.icon:SetPoint("LEFT", t, "LEFT", 9, 0)
+    t.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    t.icon:SetTexture(W.ICONS[page])
+    t.name = ns.FontString(t, 10, "LEFT")
+    t.name:SetPoint("LEFT", t.icon, "RIGHT", 7, 0)
+    t.name:SetText(W.TITLES[page])
+    t:SetScript("OnClick", ns.Protect(function(self) W:Page(self.page) end))
+    return t
+end
+
 local function Build()
     frame = CreateFrame("Frame", "ControllerCamHUD_GuideWindow", UIParent)
     frame:SetSize(WIDTH, HEIGHT)
@@ -112,21 +164,20 @@ local function Build()
         frame.lines[i] = t
     end
     local page = frame.page
+    -- the book's spine between the list and the entry, and the edge of the tabs (W:Layout places them)
+    frame.spine = page:CreateTexture(nil, "BORDER")
+    frame.spine:SetWidth(10)
+    frame.edge = page:CreateTexture(nil, "ARTWORK")
+    frame.edge:SetWidth(1)
+    frame.rule = page:CreateTexture(nil, "ARTWORK")                -- under the title
+    frame.rule:SetHeight(2)
     frame.title = ns.FontString(page, 15, "LEFT")
     frame.title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -12)
     frame.title:SetText(L["Field guide"])
     frame.summary = ns.FontString(page, 9, "LEFT")
     frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -4)
     frame.summary:SetTextColor(unpack(C.muted))
-    local last
-    for i = #W.PAGES, 1, -1 do                                     -- the pages' names, along the top right
-        local tab = ns.FontString(page, 11, "RIGHT")
-        if last then tab:SetPoint("RIGHT", last, "LEFT", -16, 0)
-        else tab:SetPoint("TOPRIGHT", page, "TOPRIGHT", -16, -14) end
-        tab:SetText(W.TITLES[W.PAGES[i]])
-        W.tabs[W.PAGES[i]] = tab
-        last = tab
-    end
+    for _, p in ipairs(W.PAGES) do W.tabs[p] = Tab(p) end
 
     -- On parchment the words are plain ink: no outline, no shadow (and the HUD's outline again on the dark look)
     function W.Plain(fs)
@@ -141,12 +192,10 @@ local function Build()
         end
     end
     frame.letters = ns.FontString(page, 10, "LEFT")                -- the letters of this page's names
-    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -56)
     function W.Row(i)
         if W.rows[i] then return W.rows[i] end
         local r = CreateFrame("Button", nil, page)
-        r:SetSize(300, ROW - 2)                                   -- (its width is the layout's: W:Layout)
-        r:SetPoint("TOPLEFT", page, "TOPLEFT", 10, -TOP - (i - 1) * ROW)
+        r:SetSize(300, ROW - 2)                                   -- (its width and place are the layout's: W:Layout)
         r.hl = r:CreateTexture(nil, "BACKGROUND")
         r.hl:SetAllPoints(r)
         r.hl:SetColorTexture(unpack(W.ink.hl))
@@ -170,10 +219,13 @@ local function Build()
     frame.count = ns.FontString(page, 9, "LEFT")
     frame.count:SetTextColor(unpack(C.muted))
 
-    -- the chosen one, beside the list: its facts, then where, then a few lines about it
+    -- the chosen one, beside the list: its facts, then where, then a few lines about it; a creature's likeness
     frame.bigIcon = page:CreateTexture(nil, "ARTWORK")
     frame.bigIcon:SetSize(48, 48)
     frame.bigIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    local okModel, model = pcall(CreateFrame, "PlayerModel", nil, page)
+    frame.model = okModel and model or nil
+    if frame.model then frame.model:Hide() end
     frame.name = ns.FontString(page, 13, "LEFT")
     frame.name:SetPoint("TOPLEFT", frame.bigIcon, "TOPRIGHT", 10, -4)
     frame.facts = ns.FontString(page, 10, "LEFT")
@@ -192,7 +244,6 @@ local function Build()
         if fs.SetSpacing then fs:SetSpacing(3) end
     end
     frame.empty = ns.FontString(page, 11, "CENTER")
-    frame.empty:SetPoint("CENTER", page, "CENTER", 0, 0)
     if frame.empty.SetWordWrap then frame.empty:SetWordWrap(true) end
     frame.empty:SetTextColor(unpack(C.muted))
     frame.hint = ns.FontString(page, 9, "LEFT")
@@ -211,16 +262,15 @@ end
 -- The look: the page's colour and art, and the ink of every word on it
 function W:Ink()
     local db = ns.db or {}
-    local ink = W.LOOKS[tonumber(db.guideLook) or 1] or W.LOOKS[1]
+    local ink = W.LOOKS[tonumber(db.guideLook) or 2] or W.LOOKS[2]
     W.ink = ink
     if ns.Guide and ns.Guide.Ink then ns.Guide.Ink(ink.parchment) end
     if not frame then return end
     frame.back:SetColorTexture(unpack(ink.back))
     local art
-    if ink.parchment and C_Texture and C_Texture.GetAtlasInfo and frame.art.SetAtlas then
+    if ink.parchment and frame.art.SetAtlas then
         for _, name in ipairs(W.PARCHMENT) do
-            local ok, info = pcall(C_Texture.GetAtlasInfo, name)
-            if ok and info then art = name; break end
+            if HasAtlas(name) then art = name; break end
         end
     end
     if art then
@@ -231,6 +281,13 @@ function W:Ink()
     end
     W.art = ink.parchment and (art or "plain") or nil
     for _, t in ipairs(frame.lines) do t:SetColorTexture(unpack(ink.line)) end
+    frame.spine:SetColorTexture(unpack(ink.spine))
+    frame.edge:SetColorTexture(unpack(ink.line))
+    if ink.parchment and frame.rule.SetAtlas and HasAtlas(W.DIVIDER) then
+        frame.rule:SetAtlas(W.DIVIDER)
+    else
+        frame.rule:SetColorTexture(ink.line[1], ink.line[2], ink.line[3], 0.5)
+    end
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where }) do fs:SetTextColor(unpack(ink.text)) end
     for _, fs in ipairs({ frame.summary, frame.count, frame.lore, frame.empty, frame.hint }) do
         fs:SetTextColor(unpack(ink.muted))
@@ -238,7 +295,11 @@ function W:Ink()
     frame.whereHead:SetTextColor(unpack(ink.head))
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.summary, frame.count, frame.lore,
                           frame.empty, frame.hint, frame.whereHead, frame.letters }) do W.Plain(fs) end
-    for _, tab in pairs(W.tabs) do W.Plain(tab) end
+    for _, tab in pairs(W.tabs) do
+        W.Plain(tab.name)
+        tab.sel:SetColorTexture(unpack(ink.hl))
+        tab.bar:SetColorTexture(unpack(ink.head))
+    end
     for _, r in ipairs(W.rows) do
         r.hl:SetColorTexture(unpack(ink.hl))
         r.sub:SetTextColor(unpack(ink.muted))
@@ -248,7 +309,8 @@ function W:Ink()
 end
 
 -- The frame's size and the page's: a window over most of the screen, or the whole screen with everything on
--- the page drawn larger, at the size set. The rows are as many as the page is tall for.
+-- the page drawn larger, at the size set. The tabs down the left, then the list (as many rows as the page is tall
+-- for), the spine, and the chosen one's entry.
 function W:Layout()
     self:Ink()
     if not frame then return end
@@ -277,21 +339,63 @@ function W:Layout()
         page:SetAllPoints(frame)
     end
     frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
-    local list = ns.Clamp(math.floor(pw * 0.42), 280, 400)
     self.full, self.wide, self.tall, self.zoom = full, pw, ph, zoom
+    -- the tabs: as tall as there is room for
+    local gaps = 0
+    for _, p in ipairs(W.PAGES) do if W.GAP_BEFORE[p] then gaps = gaps + 1 end end
+    local tall = math.floor((ph - W.TABS_TOP - 40 - gaps * W.TAB_GAP) / #W.PAGES)   -- (clear of the hints at the foot)
+    tall = ns.Clamp(tall, W.TAB_LEAST, W.TAB_TALL)
+    self.tabTall = tall
+    local y = W.TABS_TOP
+    for _, p in ipairs(W.PAGES) do
+        if W.GAP_BEFORE[p] then y = y + W.TAB_GAP end
+        local t = W.tabs[p]
+        t:ClearAllPoints()
+        t:SetPoint("TOPLEFT", page, "TOPLEFT", W.TABS_X, -y)
+        t:SetSize(W.TABS_WIDE, tall - 2)
+        y = y + tall
+    end
+    local left = W.TABS_X + W.TABS_WIDE + 12                       -- where the list begins
+    frame.edge:ClearAllPoints()
+    frame.edge:SetPoint("TOPLEFT", page, "TOPLEFT", left - 6, -W.TABS_TOP)
+    frame.edge:SetHeight(math.max(1, y - W.TABS_TOP))
+    self.tabsEnd = y
+    local list = ns.Clamp(math.floor((pw - left) * 0.42), 260, 400)
+    self.left, self.listWide = left, list
     self.shown = math.max(3, math.floor((ph - TOP - FOOT) / ROW))
-    for i = 1, self.shown do W.Row(i):SetWidth(list) end
+    for i = 1, self.shown do
+        local r = W.Row(i)
+        r:ClearAllPoints()
+        r:SetPoint("TOPLEFT", page, "TOPLEFT", left, -TOP - (i - 1) * ROW)
+        r:SetWidth(list)
+    end
     for i = self.shown + 1, #self.rows do self.rows[i]:Hide() end
+    frame.letters:ClearAllPoints()
+    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -56)
     frame.count:ClearAllPoints()
-    frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -TOP - self.shown * ROW - 2)
-    local x = list + 28
+    frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -TOP - self.shown * ROW - 2)
+    local x = left + list + 28
     local wide = pw - x - 18
+    self.x, self.detailWide = x, wide
+    frame.spine:ClearAllPoints()
+    frame.spine:SetPoint("TOPLEFT", page, "TOPLEFT", x - 19, -TOP + 8)
+    frame.spine:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", x - 19, FOOT - 70)
+    frame.rule:ClearAllPoints()
+    frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", 14, -50)
+    frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -14, -50)
     frame.bigIcon:ClearAllPoints()
     frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -TOP)
     frame.name:SetWidth(wide - 58)
-    for _, fs in ipairs({ frame.facts, frame.where, frame.lore }) do fs:SetWidth(wide) end
+    self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)
+    if frame.model then
+        frame.model:ClearAllPoints()
+        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -18, -TOP - 56)
+        frame.model:SetSize(self.modelSize, self.modelSize)
+    end
+    frame.empty:ClearAllPoints()
+    frame.empty:SetPoint("CENTER", page, "TOPLEFT", left + (pw - left) / 2, -ph / 2)
     frame.summary:SetWidth(pw - 32)
-    frame.empty:SetWidth(pw - 120)
+    frame.empty:SetWidth(pw - left - 60)
     self:Refresh()
 end
 
@@ -300,6 +404,12 @@ end
 ---------------------------------------------------------------------------
 -- The chosen row beside the list: icon, name, its facts, where it is found, and a few lines about it
 local function Detail(item)
+    local S = Source()
+    if S then
+        local d = S.Detail(item)
+        if not d then return nil end
+        return d.facts or "", d.where, d.lore, d.head, d.icon, d.name, d.npc
+    end
     local G = ns.Guide
     local facts, where, hearsay
     if W.page == "money" then
@@ -314,10 +424,12 @@ local function Detail(item)
         local said = L["By repute: what gatherers say of the old world. What you take yourself sets it right."]
         lore = lore and (lore .. "\n\n" .. said) or said
     end
-    return table.concat(facts, "\n"), where and table.concat(where, "\n") or nil, lore
+    return table.concat(facts, "\n"), where and table.concat(where, "\n") or nil, lore, where and L["Where"] or nil,
+        Icon(item.id), item.name
 end
 
 local function RowWords(item)
+    if Source() then return item.sub or "" end
     local G = ns.Guide
     if W.page == "money" then return G.PickWords(item) end
     local text = item.price and G.Coin(item.price) or L["no price yet"]
@@ -328,11 +440,41 @@ local function RowWords(item)
     return text
 end
 
+-- A creature's likeness beside its entry, once you have defeated one (the game draws it from its number)
+local function Likeness(npc)
+    local m = frame.model
+    if not (m and npc and m.SetCreature) then
+        if m then m:Hide() end
+        return false
+    end
+    if m.shownFor ~= npc then
+        if m.ClearModel then pcall(m.ClearModel, m) end
+        local ok = pcall(m.SetCreature, m, npc)
+        if not ok then m:Hide(); return false end
+        if m.SetPortraitZoom then pcall(m.SetPortraitZoom, m, 0) end
+        if m.SetFacing then pcall(m.SetFacing, m, -0.45) end
+        m.shownFor = npc
+    end
+    m:Show()
+    return true
+end
+
+-- Does this page's list go by name (the letters along the top mean something)?
+local function ByName(page)
+    local S = Source(page)
+    if S then return S.orders ~= nil and not W.byPrice end
+    return page ~= "money" and not W.byPrice
+end
+
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
     local G = ns.Guide
+    local S = Source()
     local unpriced
-    if self.page == "money" then
+    if S then
+        self.list = S.List(self.byPrice, self.filter)
+        frame.summary:SetText(S.Summary(self.list, self.filter, S) or "")
+    elseif self.page == "money" then
         self.list, unpriced = G.Picks()
         frame.summary:SetText(G.MoneyWords(unpriced))
     else
@@ -355,7 +497,11 @@ function W:Refresh()
     if self.index > self.top + ROWS - 1 then self.top = self.index - ROWS + 1 end
     self.top = ns.Clamp(self.top, 1, math.max(1, n - ROWS + 1))
     for _, page in ipairs(W.PAGES) do
-        W.tabs[page]:SetTextColor(unpack(page == self.page and W.ink.text or W.ink.muted))
+        local t = W.tabs[page]
+        local on = page == self.page
+        t.name:SetTextColor(unpack(on and W.ink.text or W.ink.muted))
+        if on then t.sel:Show(); t.bar:Show() else t.sel:Hide(); t.bar:Hide() end
+        if t.icon.SetDesaturated then t.icon:SetDesaturated(not on and W.ink.parchment or false) end
     end
     for i = 1, ROWS do
         local r = self.rows[i]
@@ -363,7 +509,7 @@ function W:Refresh()
         local item = self.list[at]
         if item then
             r.at = at
-            r.icon:SetTexture(Icon(item.id))
+            r.icon:SetTexture(S and item.icon or Icon(item.id))
             r.name:SetText(item.name)
             r.name:SetTextColor(unpack(item.out and W.ink.muted or W.ink.text))
             r.sub:SetText(RowWords(item))
@@ -376,25 +522,33 @@ function W:Refresh()
     end
     frame.count:SetText(n > ROWS and ("%d - %d / %d"):format(self.top, math.min(n, self.top + ROWS - 1), n) or "")
     local chosen = self.list[self.index]
-    if chosen then
-        local facts, where, lore = Detail(chosen)
-        frame.bigIcon:SetTexture(Icon(chosen.id))
+    local facts, where, lore, head, icon, name, npc
+    if chosen then facts, where, lore, head, icon, name, npc = Detail(chosen) end
+    if facts then
+        frame.bigIcon:SetTexture(icon)
         frame.bigIcon:Show()
-        frame.name:SetText(chosen.name)
+        frame.name:SetText(name or chosen.name)
+        local drawn = Likeness(npc)
+        local wide = self.detailWide - (drawn and (self.modelSize + 12) or 0)
+        for _, fs in ipairs({ frame.facts, frame.where, frame.lore }) do fs:SetWidth(math.max(120, wide)) end
         frame.facts:SetText(facts)
-        frame.whereHead:SetText(where and L["Where"] or "")
+        frame.whereHead:SetText(head or "")
         frame.where:SetText(where or "")
         frame.lore:SetText(lore or "")
         frame.empty:Hide()
     else
         frame.bigIcon:Hide()
+        Likeness(nil)
         for _, fs in ipairs({ frame.name, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
-        frame.empty:SetText(self.page == "money" and G.MoneyWords(unpriced) or L["Nothing to show here yet."])
+        local empty = L["Nothing to show here yet."]
+        if self.page == "money" then empty = G.MoneyWords(unpriced)
+        elseif S and S.empty and self.filter == 1 then empty = S.empty end
+        frame.empty:SetText(empty)
         frame.empty:Show()
     end
     -- the letters this page's names begin with, the chosen one's in gold (by name only: by price they mean nothing)
     local strip = ""
-    if self.page ~= "money" and not self.byPrice and n > 0 then
+    if ByName(self.page) and n > 0 then
         local has = {}
         for _, item in ipairs(self.list) do has[(item.name or ""):sub(1, 1):upper()] = true end
         local at = chosen and (chosen.name or ""):sub(1, 1):upper()
@@ -406,13 +560,30 @@ function W:Refresh()
         strip = table.concat(parts, " ")
     end
     frame.letters:SetText(strip)
+    frame.hint:SetText(self:Hint())
+end
+
+-- The buttons and what they do here, along the foot
+function W:Hint()
+    local S = Source()
     local hint = ("%s %s    %s %s"):format(KeyName("PADDUP"), L["Choose"], KeyName("PADRSHOULDER"), L["Page"])
+    if S then
+        if S.orders then
+            hint = hint .. ("    %s %s    %s %s"):format(KeyName("PADDRIGHT"), self.byPrice and L["Further"] or L["Letter"],
+                KeyName("PAD4"), self.byPrice and S.orders[1] or S.orders[2])
+        end
+        if S.filters then
+            hint = hint .. ("    %s %s"):format(KeyName("PAD3"), L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)]))
+        end
+        if S.Activate and self.list[self.index] then hint = hint .. ("    %s %s"):format(KeyName("PAD1"), S.verb) end
+        return hint .. ("    %s %s"):format(KeyName("PAD2"), L["Close"])
+    end
     if self.page ~= "money" then
         hint = hint .. ("    %s %s    %s %s    %s %s"):format(KeyName("PADDRIGHT"),
             self.byPrice and L["Further"] or L["Letter"], KeyName("PAD4"), self.byPrice and L["By name"] or L["By price"],
             KeyName("PAD3"), L["Show: %s"]:format(W.FILTERS[W.NextFilter(self.page, self.filter)]))
     end
-    frame.hint:SetText(hint .. ("    %s %s    %s %s"):format(KeyName("PAD1"), L["Farm list"], KeyName("PAD2"), L["Close"]))
+    return hint .. ("    %s %s    %s %s"):format(KeyName("PAD1"), L["Farm list"], KeyName("PAD2"), L["Close"])
 end
 
 function W:Choose(at)
@@ -420,11 +591,23 @@ function W:Choose(at)
     self:Refresh()
 end
 
+-- To a page (and a place on it). Each page opens in its own order, showing everything.
 function W:Page(page, index)
     if page == self.page and not index then return end
+    if page ~= self.page then self.filter, self.byPrice = 1, false end
     self.page, self.index, self.top = page, index or 1, 1
-    if self.filter == 2 and not ns.Guide.Gathered(page) then self.filter = 1 end
     self:Refresh()
+end
+
+-- To a page at the entry with this key (the Journal's A, and /cchud guide <a name>)
+function W:Show(page, key)
+    self:Open()
+    self.filter, self.byPrice = 1, false
+    self:Page(page, 1)
+    for i, row in ipairs(self.list) do
+        if row.key == key then self:Choose(i); return true end
+    end
+    return false
 end
 
 -- The page before or after this one, round and round
@@ -437,10 +620,10 @@ function W:Turn(by)
     end
 end
 
--- To the next letter of the names (or the one before); by price, or on the Money page, a screenful on
+-- To the next letter of the names (or the one before); in another order, or on the Money page, a screenful on
 function W:Leap(by)
     local list, at = self.list, self.index
-    if self.page == "money" or self.byPrice or not list[at] then
+    if not ByName(self.page) or not list[at] then
         self:Choose(ns.Clamp(at + by * self.shown, 1, math.max(1, #list)))
         return
     end
@@ -472,6 +655,8 @@ end
 
 -- The filter after this one ("within your skill" says nothing where no skill is needed)
 function W.NextFilter(page, filter)
+    local S = Source(page)
+    if S then return S.filters and (filter % #S.filters + 1) or 1 end
     local to = filter % #W.FILTERS + 1
     if to == 2 and not ns.Guide.Gathered(page) then to = 3 end
     return to
@@ -479,20 +664,27 @@ end
 
 function W:Pad(button)
     if not (frame and frame:IsShown()) then return false end
+    local S = Source()
     if button == "PADDUP" then self:Choose(self.index - 1)
     elseif button == "PADDDOWN" then self:Choose(self.index + 1)
     elseif button == "PADDLEFT" then self:Leap(-1)
     elseif button == "PADDRIGHT" then self:Leap(1)
     elseif button == "PADLSHOULDER" then self:Turn(-1)
     elseif button == "PADRSHOULDER" then self:Turn(1)
-    elseif button == "PAD1" then self:Farm()
+    elseif button == "PAD1" then
+        if S then
+            local chosen = self.list[self.index]
+            if S.Activate and chosen then S.Activate(chosen, self) end
+        else
+            self:Farm()
+        end
     elseif button == "PAD3" then
-        if self.page ~= "money" then
+        if (S and S.filters) or (not S and self.page ~= "money") then
             self.filter, self.index, self.top = W.NextFilter(self.page, self.filter), 1, 1
             self:Refresh()
         end
     elseif button == "PAD4" then
-        if self.page ~= "money" then
+        if (S and S.orders) or (not S and self.page ~= "money") then
             self.byPrice, self.index, self.top = not self.byPrice, 1, 1
             self:Refresh()
         end
@@ -521,22 +713,49 @@ function W:Toggle()
     return true
 end
 
+-- A creature or a place by a piece of its name: its page and key
+local function FindInJournal(piece)
+    local J = ns.GuideJournal
+    if not J then return nil end
+    piece = piece:lower()
+    local best
+    for key, e in pairs(J.Data().beasts) do
+        if e.name:lower():find(piece, 1, true) and (not best or e.name < best.name) then
+            best = { page = (ns.Bestiary.FAUNA[e.tid or 0] and "fauna" or "bestiary"), key = key, name = e.name }
+        end
+    end
+    if best then return best.page, best.key end
+    for key, p in pairs(J.Data().places) do
+        if p.name:lower():find(piece, 1, true) and (not best or p.name < best.name) then
+            best = { page = "places", key = key, name = p.name }
+        end
+    end
+    if best then return best.page, best.key end
+end
+
 function ControllerCamHUD_FieldGuide() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_FIELDGUIDE = L["Field guide"]
 ns.RegisterCommand("guide", function(arg)
     if type(arg) == "string" and arg:match("%S") then
-        local kind, at = ns.Guide.Find(arg:match("^%s*(.-)%s*$"))
-        if not kind then
-            ns.Say(L["The field guide has nothing by that name."])
+        local what = arg:match("^%s*(.-)%s*$")
+        local kind, at = ns.Guide.Find(what)
+        if kind then
+            W:Open()
+            W:Page(kind, 1)
+            W.byPrice, W.filter = false, 1
+            W:Choose(at)
             return
         end
-        W.byPrice, W.filter = false, 1
-        W:Open()
-        W:Page(kind, at)
+        local page, key = FindInJournal(what)
+        if page then
+            W:Show(page, key)
+            return
+        end
+        ns.Say(L["The field guide has nothing by that name."])
         return
     end
     W:Toggle()
-end, "/cchud guide", "open or close the field guide: fish, herbs, ore and hides, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item")
+end, "/cchud guide", "open or close the field guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place")
 
 ---------------------------------------------------------------------------
 -- The way in: a Field guide button under the game's menu. Our own button, hung under the menu while it is up, as

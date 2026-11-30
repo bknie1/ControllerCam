@@ -7,9 +7,12 @@
 --     The game builds "[Name]: text" itself and an addon cannot change that part, so the finished line is
 --     dressed on its way into the chat window: the brackets move from the name to the badge. Nothing else of
 --     the line is touched, and the name stays the link it was (right-click, whisper).
---   * Short channel names: [P] party, [PL] party leader, [G] guild, [O] officer, [R] raid, [RL] raid leader,
+--   * Channel tags, chosen for each kind (party and raid; guild and officer; public channels): in full, short or
+--     hidden. Short is [P] party, [PL] party leader, [G] guild, [O] officer, [R] raid, [RL] raid leader,
 --     [RW] raid warning, [I] instance, [IL] instance leader, and a numbered channel by its number and a letter or
---     two ("[1. General - Stranglethorn Vale]" is "[1.G]"). The channel stays the link it was.
+--     two ("[1. General - Stranglethorn Vale]" is "[1.G]"). A short tag stays the link it was.
+--   * Channel change notices ("Changed Channel: [1. General - Durotar]", a line for each channel as you travel):
+--     gathered into one short line, hidden, or the game's own.
 --   * Names in your style: First Last, First L. (to begin with), F.L. or F. Last. Only the name shown is
 --     shortened (and a realm after it kept); the link under it is the whole name, so a whisper or a right-click
 --     still finds them.
@@ -19,8 +22,8 @@
 --   * Spam: gold sellers and adverts with a web address are hidden, and so is the same message repeated by
 --     the same player within a couple of minutes. Your group, guild and friends are never filtered.
 --     /cchud spam lists what was hidden lately, so nothing disappears without a trace.
---   * Chat ads (guild recruitment; selling, buying and services): each shown the first time and not again this
---     login, or never if you say so. Counted in /cchud spam.
+--   * Chat ads (guild recruitment; selling, buying and services): all shown, each shown the first time and not
+--     again this login, or all hidden before they reach the chat. Counted in /cchud spam.
 --   * The HUD's own short lines (CH.Line): "[Q] Bloody Bone Necklaces: 4/25", "[F] Booty Bay: about 2:10", in
 --     the look of the short channel names. Printed like any addon's line.
 -- Uses the game's message filters for addons; the chat itself is the game's.
@@ -29,6 +32,8 @@ local ADDON, ns = ...
 local L = ns.L
 
 local NAME_STYLE_WORDS = { L["First Last"], L["First L."], L["F.L."], L["F. Last"] }     -- the choices, translated
+local CHOICE_WORDS = { L["Full"], L["Short"], L["Hidden"], L["Game's own"], L["One line"], L["Show all"],
+                       L["Show once"], L["Hide all"] }
 
 local CH = { active = false, hidden = 0, recent = {}, levels = {}, byName = {}, lines = {}, authors = {}, said = {},
              dressed = 0 }
@@ -39,10 +44,30 @@ ns.RegisterSetting({
     label = "Class icon and level in chat",
     tip = "a player's class icon and level in brackets in front of their name, when the game lets us know them. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off",
 })
+local TAG_CHOICES = { "Full", "Short", "Hidden" }
 ns.RegisterSetting({
-    key = "chatShort", kind = "boolean", default = false, command = "chatshort", section = "Quests, chat and map",
-    label = "Short channel names in chat",
-    tip = "the channel in front of a line, shortened: [P] party, [PL] party leader, [G] guild, [O] officer, [R] raid, [RL] raid leader, [I] instance, and a numbered channel by its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off",
+    key = "chatTagGroup", kind = "number", default = 1, min = 1, max = 3, command = "chattaggroup",
+    section = "Quests, chat and map", choices = TAG_CHOICES,
+    label = "Party and raid tags",
+    tip = "the tag in front of party, raid and instance lines: Full as the game writes it, Short ([P], [PL], [R], [RL], [RW], [I], [IL]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full",
+})
+ns.RegisterSetting({
+    key = "chatTagGuild", kind = "number", default = 1, min = 1, max = 3, command = "chattagguild",
+    section = "Quests, chat and map", choices = TAG_CHOICES,
+    label = "Guild and officer tags",
+    tip = "the tag in front of guild and officer lines: Full as the game writes it, Short ([G], [O]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full",
+})
+ns.RegisterSetting({
+    key = "chatTagPublic", kind = "number", default = 1, min = 1, max = 3, command = "chattagpublic",
+    section = "Quests, chat and map", choices = TAG_CHOICES,
+    label = "Public channel tags",
+    tip = "the tag in front of General, Trade and the other numbered channels: Full as the game writes it, Short (its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense) or Hidden (public channels usually share a colour, so you can't tell which one spoke). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full",
+})
+ns.RegisterSetting({
+    key = "chatNotices", kind = "number", default = 2, min = 1, max = 3, command = "chatnotices",
+    section = "Quests, chat and map", choices = { "Game's own", "One line", "Hidden" },
+    label = "Channel change notices",
+    tip = "the Changed, Joined and Left Channel lines the game writes as you travel: the game's own, gathered into one line (click a channel in it to talk there) or hidden. Warnings about a channel, such as a wrong password or a ban, always show",
 })
 ns.RegisterSetting({
     key = "chatNames", kind = "number", default = 2, min = 1, max = 4, command = "chatnames",
@@ -61,14 +86,10 @@ ns.RegisterSetting({
     tip = "messages selling gold or services with a web address, and the same message repeated by one player, are hidden (never from your group, guild or friends)",
 })
 ns.RegisterSetting({
-    key = "chatRecruit", kind = "boolean", default = true, command = "chatrecruit", section = "Quests, chat and map",
-    label = "Show each chat ad only once",
-    tip = "in public channels, guild recruitment and selling, buying and service ads show the first time and not again until you log in anew or reload. An ad nearly word for word counts as the same one; a different one from the same trader still shows (never hidden from your group, guild or friends)",
-})
-ns.RegisterSetting({
-    key = "chatAdsAll", kind = "boolean", default = false, command = "chatadsall", section = "Quests, chat and map",
-    label = "Hide chat ads from the first time",
-    tip = "guild recruitment and selling, buying and service ads in public channels are never shown, not even once. Looking for a group is not an ad (your group, guild and friends are never hidden)",
+    key = "chatAds", kind = "number", default = 2, min = 1, max = 3, command = "chatads",
+    section = "Quests, chat and map", choices = { "Show all", "Show once", "Hide all" },
+    label = "Chat ads",
+    tip = "guild recruitment and selling, buying and service ads in public channels. Show all leaves them be. Show once lets each through the first time, then hides it until you log in anew or reload; an ad nearly word for word counts as the same one. Hide all stops them before they reach the chat. Looking for a group is not an ad, and your group, guild and friends are never hidden",
 })
 
 local REPEAT = 120              -- seconds within which the same message from the same player is a repeat
@@ -283,10 +304,10 @@ local function Spam(event, msg, author, guid, lineID)
         if ns.db.chatSpam and CH.IsAdvert(msg) then
             verdict = true
             Hide(author, msg, "advert")
-        elseif (ns.db.chatRecruit or ns.db.chatAdsAll) and RECRUIT_EVENTS[event] and CH.AdKind(msg) then
+        elseif ns.db.chatAds ~= 1 and RECRUIT_EVENTS[event] and CH.AdKind(msg) then
             local kind = CH.AdKind(msg)
             local again = SeenAd(author, msg, kind)
-            if again or ns.db.chatAdsAll then
+            if again or ns.db.chatAds == 3 then
                 verdict = true
                 if again and kind == "recruit" then CH.recruitHidden = CH.recruitHidden + 1 end
                 Hide(author, msg, kind)
@@ -379,9 +400,20 @@ function CH.Numbered(name)
     return letters == "" and number or (number .. "." .. letters)
 end
 
+-- Which setting chooses a tag, by its short form (a numbered channel is a public one)
+local TAG_SETTING = { P = "chatTagGroup", PL = "chatTagGroup", R = "chatTagGroup", RL = "chatTagGroup",
+                      RW = "chatTagGroup", I = "chatTagGroup", IL = "chatTagGroup", G = "chatTagGuild",
+                      O = "chatTagGuild" }
+
+-- Is any kind of tag to be written other than as the game writes it?
+local function Tagging()
+    local db = ns.db
+    return db.chatTagGroup ~= 1 or db.chatTagGuild ~= 1 or db.chatTagPublic ~= 1
+end
+
 local shortOf
 function CH.Shorten(text)
-    if not (CH.running and ns.db.chatShort) or type(text) ~= "string" or ns.IsSecret(text) then return text end
+    if not CH.running or type(text) ~= "string" or ns.IsSecret(text) or not Tagging() then return text end
     if not shortOf then
         shortOf = {}
         for _, s in ipairs(CH.SHORT) do
@@ -390,9 +422,15 @@ function CH.Shorten(text)
             if type(own) == "string" and own ~= "" then shortOf[own] = s[3] end
         end
     end
-    return (text:gsub("(|Hchannel:[^|]*|h)%[(.-)%](|h)", function(open, name, close)
-        local short = CH.Numbered(name) or shortOf[name]
-        if short then return open .. "[" .. short .. "]" .. close end
+    -- a tag is only hidden on a line of someone talking: elsewhere the channel's name is what the line is about
+    local talking = text:find("|Hplayer:", 1, true) ~= nil
+    return (text:gsub("(|Hchannel:[^|]*|h)%[(.-)%](|h)( ?)", function(open, name, close, space)
+        local numbered = CH.Numbered(name)
+        local short = numbered or shortOf[name]
+        if not short then return end
+        local style = ns.db[numbered and "chatTagPublic" or TAG_SETTING[short]]
+        if style == 2 then return open .. "[" .. short .. "]" .. close .. space end
+        if style == 3 and talking then return "" end
     end))
 end
 
@@ -507,7 +545,7 @@ local function Filter(_, event, msg, author, ...)
     local guid, lineID = select(10, ...), select(9, ...)
     if ns.IsSecret(guid) then guid = nil end
     if ns.IsSecret(lineID) then lineID = nil end
-    if ns.db.chatSpam or ns.db.chatRecruit or ns.db.chatAdsAll then
+    if ns.db.chatSpam or ns.db.chatAds ~= 1 then
         local ok, spam = pcall(Spam, event, msg, author, guid, lineID)
         if not ok then ns.Error(spam) elseif spam then return true end
     end
@@ -518,9 +556,59 @@ local function Filter(_, event, msg, author, ...)
     return false
 end
 
+---------------------------------------------------------------------------
+-- Channel change notices: one short line for the lot, or none
+---------------------------------------------------------------------------
+CH.NOTICE_WAIT = 1               -- seconds the notices of one move are gathered for
+-- Only the comings and goings: a warning (a wrong password, a ban, not so fast) is always the game's to show
+local NOTICES = { YOU_CHANGED = "joined", YOU_JOINED = "joined", YOU_LEFT = "left", SUSPENDED = "left" }
+local moved, waiting = {}, false          -- channel number -> { how, tag }: the latest word on each
+
+local function SayMoves()
+    waiting = false
+    local numbers = {}
+    for number in pairs(moved) do numbers[#numbers + 1] = number end
+    table.sort(numbers)
+    local joined, left = {}, {}
+    for _, number in ipairs(numbers) do
+        local m = moved[number]
+        if m.how == "joined" then          -- click it to talk there (no brackets: the tag settings leave it be)
+            joined[#joined + 1] = ("|Hchannel:channel:%d|h%s|h"):format(number, m.tag)
+        else
+            left[#left + 1] = m.tag
+        end
+    end
+    moved = {}
+    local parts = {}
+    if #joined > 0 then parts[#parts + 1] = table.concat(joined, "  ") end
+    if #left > 0 then parts[#parts + 1] = L["left %s"]:format(table.concat(left, "  ")) end
+    CH.Line("channel", table.concat(parts, ",  "))
+end
+
+-- The game's filter call for a notice about a channel: msg is its kind; after the author come the language, the
+-- channel's full name and, four on, its number. The same notice reaches every window that has the channel.
+local function NoticeFilter(_, _, msg, _, ...)
+    local style = ns.db.chatNotices
+    if not CH.active or style == 1 or type(msg) ~= "string" or ns.IsSecret(msg) or not NOTICES[msg] then return false end
+    local name, number = select(2, ...), select(6, ...)
+    if ns.IsSecret(name) or ns.IsSecret(number) or type(name) ~= "string" then return false end
+    local ok, tag = pcall(CH.Numbered, name)
+    if not ok or not tag then return false end                  -- not a numbered channel: the game's own line
+    if style == 2 then
+        number = tonumber(tag:match("^%d+")) or tonumber(number)
+        if not (number and C_Timer and C_Timer.After) then return false end
+        moved[number] = { how = NOTICES[msg], tag = tag }
+        if not waiting then
+            waiting = true
+            C_Timer.After(CH.NOTICE_WAIT, ns.Protect(SayMoves))
+        end
+    end
+    return true
+end
+
 ns.RegisterCommand("spam", function()
     ns.Say(L["%d messages hidden as spam since you logged in."]:format(CH.hidden))
-    if CH.recruitHidden > 0 or ns.db.chatRecruit then
+    if CH.recruitHidden > 0 or ns.db.chatAds ~= 1 then
         ns.Say(L["%d of them were repeated guild recruitment."]:format(CH.recruitHidden))
     end
     for _, r in ipairs(CH.recent) do
@@ -549,11 +637,13 @@ function CH:Apply(run)
     if run then
         for _, e in ipairs({ "UPDATE_CHAT_WINDOWS", "UPDATE_FLOATING_CHAT_WINDOWS" }) do pcall(seen.RegisterEvent, seen, e) end
     end
-    local want = run and (ns.db.chatInfo or ns.db.chatSpam or ns.db.chatRecruit or ns.db.chatAdsAll) and true or false
+    local want = run and (ns.db.chatInfo or ns.db.chatSpam or ns.db.chatAds ~= 1 or ns.db.chatNotices ~= 1)
+        and true or false
     local add = ChatFrame_AddMessageEventFilter or (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter)
     if want and not filtering and add then
         filtering = true                     -- added once: they check whether we are on
         for _, e in ipairs(EVENTS) do pcall(add, e, Filter) end
+        pcall(add, "CHAT_MSG_CHANNEL_NOTICE", NoticeFilter)
     end
     if want ~= self.active then
         self.active = want
@@ -572,7 +662,7 @@ function CH:Apply(run)
             end
         end
     end
-    Hook(run and (ns.db.chatInfo or ns.db.chatShort or (ns.db.chatNames or 1) ~= 1) and true or false)
+    Hook(run and (ns.db.chatInfo or Tagging() or (ns.db.chatNames or 1) ~= 1) and true or false)
 end
 
 function CH.Describe()
@@ -586,7 +676,8 @@ end
 ---------------------------------------------------------------------------
 -- The HUD's own short lines in chat, in the look of the short channel names
 ---------------------------------------------------------------------------
-CH.TAGS = { quest = { "Q", "ffd24a" }, flight = { "F", "8fd3ff" }, water = { "W", "7fc8ff" } }
+CH.TAGS = { quest = { "Q", "ffd24a" }, flight = { "F", "8fd3ff" }, water = { "W", "7fc8ff" },
+            channel = { "C", "c0b8a8" } }
 function CH.Line(kind, text)
     if type(text) ~= "string" or ns.IsSecret(text) or text == "" then return false end
     local tag = CH.TAGS[kind] or { "HUD", "66ccff" }

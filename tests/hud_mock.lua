@@ -753,6 +753,14 @@ function mock.chat(event, msg, author, guid)
     mock.lastArgs = args
     return args[1]
 end
+-- A notice about a channel as one chat window would show it: false when hidden
+function mock.notice(kind, channel, number)
+    local args = { kind, "", "", channel, "", "", 0, number or 0, channel, 0, 0, "", 0, false, false, false, false }
+    for _, fn in ipairs(mock.chatFilters.CHAT_MSG_CHANNEL_NOTICE or {}) do
+        if fn(ChatFrame1, "CHAT_MSG_CHANNEL_NOTICE", unpack(args, 1, 17)) then return false end
+    end
+    return true
+end
 mock.guids = {}
 function GetPlayerInfoByGUID(guid)
     local p = mock.guids[guid]

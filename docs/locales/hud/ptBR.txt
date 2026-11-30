@@ -48,7 +48,7 @@ com uma vara de pesca nas mãos: seu botão de interagir para lançar a linha se
 Diário de pesca
 cada captura é anotada no seu diário de pesca: quantas de cada tipo, onde você a pegou pela primeira vez, e um peso inventado por diversão com o seu melhor de cada uma (/cchud journal abre o diário)
 Guia de campo
-um livro de tudo o que você encontra: cada peixe, erva, minério, couro e tecido, e qualquer outro item que você saquear ou carregar, com onde conseguiu, para que serve, quem vende e quanto rende. A página de dinheiro escolhe o que vale o seu tempo: o que vender do que você tem, o que coletar com suas perícias, o que fabricar com suas receitas, cada um com seus motivos (/cchud guide abre)
+um diário de tudo o que você aprende jogando: as criaturas que você enfrenta (quanto mais derrota, mais aprende sobre a espécie delas), os lugares por onde passa, cada peixe, erva, minério, couro e tecido, e qualquer outro item que você saqueia ou carrega, com onde você o conseguiu, para que serve, quem vende e quanto rende. Compartilhado pelos seus personagens. A página Dinheiro escolhe o que vale o seu tempo: o que vender do que você tem, o que coletar com suas habilidades, o que fabricar com suas receitas, cada um com seus motivos (/cchud guide o abre)
 Interface de pesca
 com uma vara de pescar nas mãos: os peixes da água onde você está (os que você ainda não pegou aqui ficam ocultos), sua perícia em pesca e o que sua isca acrescenta, quantos você pegou e quantos escaparam, quanto tempo sua isca dura, e suas últimas capturas
 Narrativa: personagens nas janelas
@@ -67,6 +67,8 @@ Jogo de voo: fácil
 as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhum recorde é guardado. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e o seu recorde em cada rota é guardado
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
+Mapas de masmorras
+dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o mapa da masmorra, no andar em que você esteve lá por último. Um botão no canto do mapa mostra o mapa de qualquer masmorra em qualquer lugar, e volta. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -662,22 +664,34 @@ Nome Sobrenome
 Nome S.
 N.S.
 N. Sobrenome
+Curto
+Oculto
+Do jogo
+Uma linha
+Todos
+Uma vez
+Nenhum
+saiu de %s
 %d mensagens ocultadas como spam desde que você entrou.
 %d delas eram recrutamento de guilda repetido.
 Ícone de classe e nível no chat
 o ícone de classe e o nível de um jogador entre colchetes na frente do nome, quando o jogo nos deixa conhecê-los. Reescreve as linhas do chat do jogo: se o jogo avisar de erros de addons em um campo de batalha ou instância, desligue
-Nomes de canal curtos no bate-papo
-o canal na frente de uma linha, abreviado: [P] grupo, [PL] líder do grupo, [G] guilda, [O] oficial, [R] raide, [RL] líder da raide, [I] instância, e um canal numerado pelo número e a inicial: [1.G] General, [2.T] Trade, [3.D] LocalDefense. Reescreve as linhas do chat do jogo: se o jogo avisar de erros de addons em um campo de batalha ou instância, desligue
+Etiquetas de grupo e raide
+a etiqueta antes das linhas de grupo, raide e instância: Completo como o jogo escreve, Curto ([P], [PL], [R], [RL], [RW], [I], [IL]) ou Oculto (a cor da linha ainda as distingue). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
+Etiquetas de guilda e oficiais
+a etiqueta antes das linhas de guilda e oficiais: Completo como o jogo escreve, Curto ([G], [O]) ou Oculto (a cor da linha ainda as distingue). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
+Etiquetas dos canais públicos
+a etiqueta antes de Geral, Comércio e dos outros canais numerados: Completo como o jogo escreve, Curto (o número e a primeira letra: [1.G] General, [2.T] Trade, [3.D] LocalDefense) ou Oculto (os canais públicos costumam ter a mesma cor, então não dá para saber qual falou). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
+Avisos de troca de canal
+as linhas de canal trocado, acessado ou abandonado que o jogo escreve enquanto você viaja: as do jogo, reunidas em uma linha (clique em um canal nela para falar ali) ou ocultas. Alertas sobre um canal, como senha errada ou banimento, sempre aparecem
 Como os nomes aparecem no chat
 um nome com sobrenome como Nome Sobrenome, Nome S. (Jory Spleeneater como Jory S.), N.S. (J.S.) ou N. Sobrenome (J. Spleeneater); um nome sem sobrenome aparece como é. Sussurrar ou clicar com o botão direito ainda alcança o nome inteiro. Nomes abreviados reescrevem as linhas do chat: se o jogo avisar de erros de addons em um campo de batalha ou instância, escolha Nome Sobrenome
 Tamanho do texto do chat
 o tamanho do texto das janelas de chat, em pontos: 20 serve para uma TV do outro lado da sala (com nomes abreviados, 22 também), 0 mantém o tamanho do jogo (a configuração do jogo não é alterada)
 Ocultar vendedores de ouro e anúncios repetidos
 mensagens que vendem ouro ou serviços com um endereço web, e a mesma mensagem repetida por um jogador, são ocultadas (nunca do seu grupo, guilda ou amigos)
-Mostrar cada anúncio do chat só uma vez
-nos canais públicos, o recrutamento de guilda e os anúncios de venda, compra e serviços aparecem na primeira vez e não voltam até você entrar de novo ou recarregar. Um anúncio quase igual palavra por palavra conta como o mesmo; outro do mesmo vendedor ainda aparece (nunca ocultos os do seu grupo, guilda ou amigos)
-Ocultar anúncios do chat desde a primeira vez
-o recrutamento de guilda e os anúncios de venda, compra e serviços dos canais públicos nunca aparecem, nem uma vez. Procurar grupo não é anúncio (seu grupo, sua guilda e seus amigos nunca são ocultados)
+Anúncios no bate-papo
+recrutamento de guildas e anúncios de venda, compra e serviços nos canais públicos. Todos deixa como estão. Uma vez deixa cada um passar na primeira vez e depois o oculta até você entrar de novo ou recarregar; um anúncio quase igual conta como o mesmo. Nenhum os barra antes de chegarem ao bate-papo. Procurar grupo não é anúncio, e seu grupo, sua guilda e seus amigos nunca são ocultados
 lista as mensagens do chat ocultadas como spam recentemente
 Um voo é um bom momento para isso.
 Você está jogando há %s.
@@ -913,6 +927,7 @@ O que esmaece
 Quais quadros
 Janela de bate-papo
 Nomes no bate-papo
+Canais
 Filtros
 Mensagens de erro
 Lista de missões
@@ -1242,6 +1257,26 @@ Em voo, destino desconhecido
 %s: tempo de voo aprendido, %s
 Pouso antecipado: %s, cerca de %s
 Pouso antecipado no próximo ponto de voo
+garoa
+chuva
+chuva forte
+neve fraca
+neve
+neve pesada
+vento com areia
+uma tempestade de areia
+céu limpo
+tempo bom e céu limpo
+uma noite limpa
+O boletim de %s diz: %s.
+%s à frente. Segundo o boletim, lá embaixo: %s.
+Notícias de %s: %s.
+Chegando a %s. Dizem: %s.
+O mestre de voo tinha notícias de %s: %s.
+Quase em %s. O último boletim dizia: %s.
+Nenhuma notícia nova de %s. Normalmente: %s.
+Ninguém deu notícias de %s hoje. Lá costuma ser: %s.
+%s em breve. Sem boletim, mas costuma ser: %s.
 fresco e frio, neve sob os pés e o fôlego pairando no ar
 um frio cortante, com um vento dos picos que encontra cada fresta da armadura
 quente e úmido, um ar tão denso que dá para beber
@@ -1263,7 +1298,7 @@ ar quente e molhado, e o cheiro do pântano
 Voos: sua montaria ao longo da barra
 um grifo, uma mantícora ou um morcego (o que o mestre de voo lhe deu) plana pela barra do voo até onde você pousa
 Voos: o tempo onde você pousa
-ao pousar, o chat diz como é o ar onde você chegou, como o lugar costuma ser (quente e úmido em Selva do Espinhaço, neve sob os pés em Dun Morogh), e a hora do dia
+no último meio minuto de um voo, seu personagem diz o que o boletim do lugar onde você pousa diz sobre o tempo: o próprio clima do jogo lá quando você está sobre ele, ou então como o lugar costuma ser (quente e úmido em Selva do Espinhaço, neve sob os pés em Dun Morogh). Na tela com a narrativa ligada, senão no chat com a hora do dia
 listar as rotas de voo cujo tempo é conhecido
 alcance da rede de %d para %d
 de %d para %d redes de uma vez
@@ -1378,26 +1413,103 @@ Criado com a sua perícia %s.
 Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
 O que dá dinheiro, pelos preços que você viu por último na casa de leilões.
 %d coisas que você poderia coletar ainda não têm preço.
-Dinheiro
-Ervas
+Novo no seu guia de campo: %s.
+Novidades do guia de campo
+uma linha no chat quando seu guia de campo aprende algo: a espécie e o lar de uma criatura, seus hábitos, o que ela carrega, um lugar novo. Guardada até a luta acabar
+o que é e onde vive
+seus hábitos
+o que carrega
+Elite
+Raro
+Elite raro
+Chefe
+Masmorra
+Campo de batalha
+Arena
+Nível ??
+Nível %d
+Nível %d a %d
+vista, ainda não enfrentada
+Derrotadas: %d
+Vista uma vez, ainda não enfrentada.
+Vista %d vezes, ainda não enfrentada.
+De uma espécie que o jogo não nomeia
+Derrotadas: %d, %d delas por você
+Parentes: %s, %d tipos conhecidos, %d deles derrotados
+Já matou você uma vez.
+Já matou você %d vezes.
+Encontrada pela primeira vez em %s, derrotada pela última vez em %s.
+Derrote mais %d para conhecê-la por completo.
+Derrote mais %d para saber %s.
+Os parentes também contam: cada %d derrotados contam como mais um.
+aqui
+Lança: %s
+Derrotá-las mudou sua reputação: %s
+Carregava, de %d que você saqueou: %s
+Tirado do seu corpo: %s
+Vista pela última vez
+Onde vive
+Conhecidas: %d, %d por completo
+Mostrando: %s
+tudo
+derrotadas por você
+ainda não enfrentadas
+Por nome
+Por mais derrotadas
+Nenhuma criatura encontrada ainda. Cada uma que você vê entra aqui, e cada uma que derrota ensina mais sobre a espécie dela.
+Nenhuma fera encontrada ainda. Os lobos, javalis e coelhos que você encontrar entram aqui.
+%d lugares dentro
+visitado uma vez
+visitado %d vezes
+ainda não por você
+Você veio aqui pela primeira vez em %s, no nível %d.
+Você veio aqui pela primeira vez em %s.
+Visitado uma vez
+Visitado %d vezes
+Ainda não visitado por este personagem: o que há aqui, seus outros aprenderam.
+Criaturas aqui: nível %d
+Criaturas aqui: nível %d a %d
+Trabalhos feitos aqui: %d
+e mais %d
+Vive aqui: %s
+Coletado aqui: %s
+Peixes pescados aqui: %d
+Mercadores encontrados aqui: %s
+Lugares dentro
+visitados por você
+Por última visita
+Conhecidos: %d, %d deles visitados por você
+Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
+encontrado: %s
+um lugar novo
+conhecida por completo
+agora conhecido: %s
+por %s
+Aprendido em %s por %s.
+Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
+Abrir
+Nada aprendido ainda. Lute, colete e viaje: o diário se preenche enquanto você joga.
+Diário
+Bestiário
+Fauna
+Flora
 Minério
+Lugares
 Couros
 Tecido
 Itens
-tudo
+Dinheiro
 ao alcance da sua perícia
 coletado por você
 Pelo que se diz: o que os coletores contam do velho mundo. O que você mesmo coleta corrige isso.
-O que você já encontrou: %d
-Mostrando: %s
 Onde
+O que você já encontrou: %d
 Ainda não há nada para mostrar aqui.
 Página
 Mais adiante
 Letra
-Por nome
-Por preço
 Mostrar: %s
+Por preço
 Ative primeiro a lista de coleta nas opções do HUD.
 O guia de campo não tem nada com esse nome.
 O Guia de campo fica sob o menu do jogo: peixes, ervas, minérios e couros, onde cada um é encontrado e o que rende. Ou dê a ele um botão próprio nas teclas de atalho do jogo.
@@ -1406,10 +1518,10 @@ o guia de campo abre na tela inteira, desenhado maior; desligado, é uma janela 
 Texto do guia de campo em tela cheia
 quão maiores o texto, as linhas e os ícones do guia de campo são desenhados quando ele ocupa a tela, em porcentagem do tamanho que têm em janela
 Aparência do guia de campo
-a página escura do HUD, ou pergaminho com tinta escura, como os livros e as páginas de missão do jogo
+um livro: o pergaminho do grimório do jogo com tinta escura, como o seu diário e o grimório; ou a página escura do HUD
 Tamanho do guia de campo
 o tamanho em que o guia de campo é desenhado, em porcentagem da escala de interface do jogo (100 é o tamanho das janelas do jogo)
-abre ou fecha o guia de campo: peixes, ervas, minério e couros, onde cada um é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, abre nesse item
+abrir ou fechar o guia de campo: as criaturas que você encontrou, os lugares por onde passou, cada peixe, erva, minério e couro, onde é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, ele abre nesse item, criatura ou lugar
 Não há espaço vazio nas suas barras de controle. A macro do Guia de campo está nas suas macros: coloque onde quiser.
 Este jogo não tem barras de controle para o Guia de campo. A macro ou a tecla de atalho dele o abre.
 Não há espaço para outra macro, então o Guia de campo ainda não tem botão.
@@ -1421,6 +1533,55 @@ O Guia de campo já está na sua barra, página %d: %s.
 Botão do guia de campo na sua barra
 uma vez em cada personagem, uma macro do guia de campo vai para o primeiro espaço vazio das suas barras de controle; nada é movido nem sobrescrito, e se você tirá-la, ela continua fora (/cchud guidebar a coloca de novo)
 coloca o botão do Guia de campo no primeiro espaço vazio das suas barras de controle (nada é movido nem sobrescrito)
+Salão dos Thanes
+Ruínas de Lordaeron
+Sítio de Escavação: Pantanal
+Fortaleza Krol'dok
+Cidade de Dalaran
+Esgotos de Dalaran
+A Cidade Afogada
+Atal'Byzal
+Prisão de Alcaz
+Ala principal
+Ala de segurança máxima
+Bastião Bocanegra
+Bosque Bocanegra
+Gruta Pestilenta
+Profundezas do Bosque Caído
+Profundezas dos Anciãos
+Profundezas da Toca
+Profundezas da Magia Proibida
+Terraço do Moldador
+Talude Prismático
+Cavernas Ígneas
+Minas Mortas
+Caverna Ululante
+Bastilha da Presa Negra
+O Cárcere
+Profundezas Negras
+Gnomeregan
+Urzal dos Navalhas
+Monastério Escarlate
+Colinas dos Navalhas
+Uldaman
+Zul'Farrak
+Maraudon
+O Templo de Atal'Hakkar
+Abismo Rocha Negra
+Pico da Rocha Negra
+Gládio Cruel
+Leste
+Norte
+Oeste
+Scholomance
+Stratholme
+Covil da Onyxia
+Andar %d
+Mapa de %s, %s
+O mapa do próprio jogo
+Masmorras
+Mapa da masmorra
+Mapa-múndi
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -1949,6 +2110,37 @@ Por que alguém largaria uma coisa dessas?
 Alguém deve ter sentido falta disto.
 Isso subiu lá do fundo. Quem terá deixado cair?
 Uma caixa na linha. O que será que tem dentro?
+Vem chuva aí. Em uma hora a estrada vira lama.
+As primeiras gotas. Em algum lugar um fazendeiro está contente.
+Chuva. De repente tudo cheira a terra molhada.
+Começou a chover. Quem por aqui tem um teto pra se abrigar?
+Chuva nas folhas, depois em todo o resto.
+Que aguaceiro. Mal dá pra ouvir outra coisa.
+Chove a cântaros. Cada trilha virou um riacho.
+Tudo encharcado em um minuto. Vai sobrar algo seco nessas bolsas esta noite?
+Uma tempestade de verdade. Os bichos ficaram todos quietos.
+Neve caindo de leve. O mundo silencia debaixo dela.
+Flocos de neve na manga. Dizem que não há dois iguais.
+Está nevando. Vai ser fácil seguir rastros agora, e alguém seguir os meus também.
+Neve no vento. Quanto frio faz aqui à noite?
+A neve está caindo. Tudo parece mais novo debaixo dela.
+Uma nevasca de verdade. Mal se vê a alguns passos.
+A neve vem de lado. Onde é que alguém se abriga por aqui?
+Branco por todo lado. Para que lado era a estrada?
+Areia no vento. Entra em tudo.
+Lá vem uma tempestade de areia. Olhos baixos, boca fechada.
+Já tem areia nos meus dentes. Como o povo daqui aguenta?
+O horizonte ficou marrom. Vem areia.
+A chuva parou. Tudo pinga e brilha.
+Está abrindo. O ar tem cheiro de lavado.
+Acabou a chuva. Agora as poças têm o céu dentro delas.
+As nuvens estão se abrindo. Que belo banho.
+A neve parou. Nem um som em lugar nenhum.
+A neve diminuiu. Agora toda pegada vai aparecer.
+Não cai mais neve. Mas o frio fica.
+A areia assentou. O horizonte voltou.
+O vento baixou. Metade do deserto veio junto nas minhas botas.
+A tempestade de areia passou. Tudo ficou um tom mais amarelo.
 Uma caverna de fogo bem debaixo de Orgrimmar. Será que quem vive em cima pensa nisso?
 A Lâmina Ardente se instalou aqui embaixo, com uma cidade inteira sobre a cabeça.
 Os Défias fizeram de uma mina velha um esconderijo, com espaço para um navio.
@@ -2015,10 +2207,25 @@ Já são %d achados assim desde que comecei a contar.
 %s caiu.
 %s outra vez. Com esta são %d vezes.
 Essa luta eu conheço. Com esta são %d vezes.
-%s. Meu diário tem %d capturas daqui.
+hoje mais cedo
+ontem
+há alguns dias
+há coisa de uma semana
+há algumas semanas
+há meses
+De volta a %s. A última vez foi %s.
+%s de novo. Estive aqui pela última vez %s.
+Aqui de novo: %s. Passei por último %s.
+De volta a %s. A última vez foi %s, e eu era nível %d.
+%s de novo. Estive aqui pela última vez %s, no nível %d.
+Trabalhei bastante para o pessoal daqui.
+Fiz alguns serviços para o pessoal daqui.
+Fiz um serviço para o pessoal daqui.
+E passei um bom tempo pescando.
+%s. Capturas daqui no meu diário: %d.
 %s: %d tarefas feitas aqui desde que comecei a contar.
 Comentários do seu personagem
-de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada
+de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo, uma mudança no tempo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada
 %d absorvido
 Lista à direita
 Um no centro
@@ -2035,8 +2242,16 @@ Nenhuma história vem à lembrança agora.
 As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.
 História: pausar, continuar ou contar uma agora
 História: agora não
+Nada foi mostrado ainda para marcar.
+Marcado: %s
+Por enquanto, nada mais a pensar sobre este lugar.
+Este personagem agora não ouviu nenhuma das histórias.
+Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.
+Ensaio de histórias: desligado. As histórias voltam ao ritmo de sempre.
+O ensaio de histórias está ligado: /cchud storytest off encerra.
 pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora
 para a história que está sendo contada e adia as histórias por meia hora
+experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo
 coletada
 coletada por outro item
 ainda não coletada

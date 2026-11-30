@@ -190,17 +190,41 @@ end
 ---------------------------------------------------------------------------
 -- Reading the unit
 ---------------------------------------------------------------------------
+-- A player's name with its title, as the game words it, with the last name by the first. A title may come before
+-- the name or after it ("... of the Dawn"), so a last name is never added at the end of the line: it goes right
+-- after the first name, and only where the line does not hold it already.
+local function Titled(unit, titled)
+    local first, last = UnitName(unit)
+    first, last = Text(first), Text(last)
+    if first then
+        local f, joined = first:match("^([^%-]+)%-(.+)$")
+        if f then first, last = f, last or joined end
+    end
+    if not first then return ns.FullName(titled) end
+    if not last then return (titled:gsub("%-", " ")) end
+    -- the game's "Name-Last": at the end of the line, or where the name stands in it
+    local tail = "-" .. last
+    if titled:sub(-#tail) == tail then titled = titled:sub(1, -#tail - 1) end
+    local from, to = titled:find(first .. tail, 1, true)
+    if from then titled = titled:sub(1, from - 1) .. first .. titled:sub(to + 1) end
+    if not ns.db.lastNames then return titled end
+    local line = " " .. titled:gsub(",", " ") .. " "          -- (the same length: places in it hold for titled)
+    -- there already: by the first name, or (the game's own wording) closing the line
+    if line:find(" " .. first .. " " .. last .. " ", 1, true) or line:sub(-(#last + 2)) == " " .. last .. " " then
+        return titled
+    end
+    local at = line:find(" " .. first .. " ", 1, true)
+    if not at then return titled end
+    local stop = at + #first - 1                                 -- (in titled, which has no space in front)
+    return titled:sub(1, stop) .. " " .. last .. titled:sub(stop + 1)
+end
+
 -- The name as players know it: with the title when wanted, and the realm of someone from another realm
 local function FullName(unit, noTitle)
     local db = ns.db
     if db.plateTitles and not noTitle and ns.Yes(UnitIsPlayer(unit)) and UnitPVPName then
         local titled = Text(UnitPVPName(unit))
-        if titled then
-            local bare, realm = titled:match("^(.-)%-([^%-%s]+)$")      -- a title may come with "-Realm" on
-            if bare then return ns.FullName(bare, realm) end
-            local _, r = UnitName(unit)
-            return ns.FullName(titled, Text(r))
-        end
+        if titled then return Titled(unit, titled) end
     end
     local name, realm = UnitName(unit)
     if ns.IsSecret(name) and ns.IsTarget(unit) then

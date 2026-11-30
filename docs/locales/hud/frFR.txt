@@ -48,7 +48,7 @@ avec une canne à pêche en main: votre bouton d'interaction pour lancer la lign
 Journal de pêche
 chaque prise est notée dans votre journal de pêche: combien de chaque espèce, où vous l'avez sortie la première fois, et un poids inventé pour le plaisir avec votre record pour chacune (/cchud journal l'ouvre)
 Guide de terrain
-un livre de tout ce que vous croisez : chaque poisson, herbe, minerai, peau et étoffe, et tout autre objet que vous ramassez ou portez, avec sa provenance, son usage, ses vendeurs et son rapport. Sa page Argent choisit ce qui vaut votre temps : quoi vendre de ce que vous avez, quoi récolter avec vos compétences, quoi fabriquer avec vos recettes, chacun avec ses raisons (/cchud guide l'ouvre)
+un journal de tout ce que vous apprenez en jouant : les créatures que vous combattez (plus vous en battez, plus vous en apprenez sur leur espèce), les lieux que vous parcourez, chaque poisson, herbe, minerai, cuir et tissu, et tout autre objet que vous ramassez ou portez, avec l'endroit où vous l'avez obtenu, ce qu'il sert à fabriquer, qui le vend et ce qu'il rapporte. Partagé par vos personnages. Sa page Argent choisit ce qui vaut votre temps : ce qu'il faut vendre de ce que vous possédez, récolter avec vos compétences, fabriquer avec vos recettes, chaque fois avec ses raisons (/cchud guide l'ouvre)
 Interface de pêche
 avec une canne à pêche en main: les poissons de l'eau où vous vous tenez (ceux que vous n'avez pas encore sortis ici restent cachés), votre compétence de pêche et ce qu'ajoute votre appât, combien vous en avez pris et combien se sont échappés, combien de temps dure votre appât, et vos dernières prises
 Récit : des personnages dans les fenêtres
@@ -67,6 +67,8 @@ Jeu de vol : facile
 les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucun meilleur score n'est conservé. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et votre meilleur score sur chaque trajet est conservé
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
+Cartes des donjons
+dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon, à l'étage où vous étiez la dernière fois. Un bouton dans le coin de la carte montre la carte de n'importe quel donjon, où que vous soyez, et y revient. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -662,22 +664,34 @@ Prénom Nom
 Prénom N.
 P.N.
 P. Nom
+Court
+Masqué
+Celles du jeu
+Une ligne
+Toutes
+Une fois
+Aucune
+quitté %s
 %d messages masqués comme spam depuis votre connexion.
 %d d'entre eux étaient du recrutement de guilde répété.
 Icône de classe et niveau dans le chat
 l'icône de classe et le niveau d'un joueur entre crochets devant son nom, quand le jeu nous les fait connaître. Cela réécrit les lignes de discussion du jeu : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
-Noms de canaux courts dans la discussion
-le canal devant une ligne, raccourci: [P] groupe, [PL] chef de groupe, [G] guilde, [O] officier, [R] raid, [RL] chef de raid, [I] instance, et un canal numéroté par son numéro et son initiale : [1.G] General, [2.T] Trade, [3.D] LocalDefense. Cela réécrit les lignes de discussion du jeu : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
+Étiquettes de groupe et de raid
+l'étiquette devant les lignes de groupe, de raid et d'instance : Complet comme le jeu l'écrit, Court ([P], [PL], [R], [RL], [RW], [I], [IL]) ou Masqué (la couleur de la ligne les distingue toujours). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
+Étiquettes de guilde et d'officiers
+l'étiquette devant les lignes de guilde et d'officiers : Complet comme le jeu l'écrit, Court ([G], [O]) ou Masqué (la couleur de la ligne les distingue toujours). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
+Étiquettes des canaux publics
+l'étiquette devant Général, Commerce et les autres canaux numérotés : Complet comme le jeu l'écrit, Court (son numéro et sa première lettre : [1.G] General, [2.T] Trade, [3.D] LocalDefense) ou Masqué (les canaux publics ont en général la même couleur, vous ne saurez donc pas lequel a parlé). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
+Messages de changement de canal
+les lignes de canal changé, rejoint ou quitté que le jeu écrit pendant vos trajets : celles du jeu, réunies en une ligne (cliquez-y sur un canal pour y parler) ou masquées. Les avertissements sur un canal, comme un mauvais mot de passe ou un bannissement, s'affichent toujours
 Affichage des noms dans la discussion
 un nom avec nom de famille sous la forme Prénom Nom, Prénom N. (Jory Spleeneater en Jory S.), P.N. (J.S.) ou P. Nom (J. Spleeneater) ; un nom sans nom de famille reste tel quel. Chuchoter ou faire un clic droit atteint toujours le nom complet. Les noms raccourcis réécrivent les lignes de discussion : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, choisissez Prénom Nom
 Taille du texte du chat
 la taille du texte des fenêtres de discussion, en points : 20 convient à une télé à l'autre bout de la pièce (22 aussi avec des noms raccourcis), 0 garde la taille du jeu (le réglage du jeu n'est pas modifié)
 Masquer les vendeurs d'or et les annonces répétées
 les messages qui vendent de l'or ou des services avec une adresse web, et le même message répété par un joueur, sont masqués (jamais ceux de votre groupe, guilde ou amis)
-N'afficher chaque annonce du chat qu'une fois
-dans les canaux publics, le recrutement de guilde et les annonces de vente, d'achat et de services s'affichent la première fois, puis plus avant une nouvelle connexion ou un rechargement. Une annonce presque identique mot pour mot compte comme la même ; une autre du même vendeur s'affiche (jamais masqué pour votre groupe, votre guilde ou vos amis)
-Masquer les annonces du chat dès la première fois
-le recrutement de guilde et les annonces de vente, d'achat et de services des canaux publics ne s'affichent jamais, pas même une fois. Chercher un groupe n'est pas une annonce (votre groupe, votre guilde et vos amis ne sont jamais masqués)
+Annonces dans la discussion
+recrutement de guilde et annonces de vente, d'achat et de services dans les canaux publics. Toutes les laisse telles quelles. Une fois laisse passer chacune la première fois, puis la masque jusqu'à votre prochaine connexion ou un rechargement ; une annonce presque identique compte comme la même. Aucune les arrête avant qu'elles n'atteignent la discussion. Chercher un groupe n'est pas une annonce, et votre groupe, votre guilde et vos amis ne sont jamais masqués
 liste les messages du chat récemment masqués comme spam
 Un vol est un bon moment pour ça.
 Vous jouez depuis %s.
@@ -913,6 +927,7 @@ Ce qui s'estompe
 Quels cadres
 Fenêtre de discussion
 Noms dans la discussion
+Canaux
 Filtres
 Messages d'erreur
 Liste de quêtes
@@ -1242,6 +1257,26 @@ En vol, destination inconnue
 %s : durée du vol apprise, %s
 Atterrissage anticipé : %s, environ %s
 Atterrissage anticipé au prochain point de vol
+bruine
+pluie
+pluie battante
+un peu de neige
+neige
+forte neige
+vent de sable
+tempête de sable
+ciel dégagé
+beau temps, ciel dégagé
+nuit claire
+Le rapport pour %s annonce : %s.
+%s en vue. D'après le rapport, en bas : %s.
+Des nouvelles du côté de %s : %s.
+En approche : %s. On annonce : %s.
+Le maître de vol avait des nouvelles du côté de %s : %s.
+Plus très loin : %s. Dernier rapport : %s.
+Pas de nouvelles fraîches pour %s. D'habitude : %s.
+Personne n'a rien signalé pour %s aujourd'hui. D'habitude, là-bas : %s.
+%s bientôt. Pas de rapport, mais d'habitude : %s.
 vif et froid, la neige sous les pieds et le souffle suspendu dans l'air
 un froid mordant, avec un vent des sommets qui trouve chaque faille de votre armure
 chaud et humide, un air si épais qu'on pourrait le boire
@@ -1263,7 +1298,7 @@ un air chaud et mouillé, et l'odeur du marais
 Vols : votre monture le long de la barre
 un griffon, un coursier du vent ou une chauve-souris (celui que le maître de vol vous a donné) plane le long de la barre de vol vers votre point d’arrivée
 Vols : le temps à l'arrivée
-à l'atterrissage, la discussion dit comment est l'air là où vous arrivez, tel que l'endroit est d'habitude (chaud et humide à Strangleronce, neige sous les pieds à Dun Morogh), et le moment de la journée
+dans la dernière demi-minute d'un vol, votre personnage dit ce que le rapport du lieu d'arrivée annonce du temps : le temps du jeu lui-même là-bas une fois que vous le survolez, ou sinon tel que l'endroit est d'habitude (chaud et humide à Strangleronce, neige sous les pieds à Dun Morogh). À l'écran avec la narration activée, sinon dans la discussion avec le moment de la journée
 lister les trajets aériens dont la durée est connue
 portée du filet de %d à %d
 de %d à %d filets à la fois
@@ -1378,26 +1413,103 @@ Fabriqué avec votre %s.
 Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
 Ce qui rapporte, d'après les prix vus la dernière fois à l'hôtel des ventes.
 %d choses que vous pourriez récolter n'ont pas encore de prix.
-Argent
-Herbes
+Nouveau dans votre guide de terrain : %s.
+Nouvelles du guide de terrain
+une ligne dans la discussion quand votre guide de terrain apprend quelque chose : l'espèce et le territoire d'une créature, ses habitudes, ce qu'elle porte, un nouveau lieu. Retenue jusqu'à la fin d'un combat
+ce qu'elle est et où elle vit
+ses habitudes
+ce qu'elle porte
+Élite
+Rare
+Élite rare
+Boss
+Donjon
+Champ de bataille
+Arène
+Niveau ??
+Niveau %d
+Niveau %d à %d
+vue, pas encore combattue
+Vaincues : %d
+Vue une fois, pas encore combattue.
+Vue %d fois, pas encore combattue.
+D'une espèce que le jeu ne nomme pas
+Vaincues : %d, dont %d par vous
+Parenté : %s, %d espèces connues, %d d'entre elles vaincues
+Elle vous a tué une fois.
+Elle vous a tué %d fois.
+Rencontrée pour la première fois le %s, vaincue la dernière fois le %s.
+Vainquez-en encore %d pour tout en savoir.
+Vainquez-en encore %d pour apprendre %s.
+Sa parenté compte aussi : toutes les %d vaincues en comptent une de plus.
+ici
+Lance : %s
+Les vaincre a changé votre réputation : %s
+Portait, sur %d que vous avez fouillées : %s
+Pris sur son corps : %s
+Vue pour la dernière fois
+Où elle vit
+Connues : %d, dont %d entièrement
+Affiché : %s
+tout
+vaincues par vous
+pas encore combattues
+Par nom
+Par nombre de victoires
+Aucune créature rencontrée pour l'instant. Chacune que vous voyez est notée ici, et chacune que vous vainquez vous en apprend plus sur son espèce.
+Aucune bête rencontrée pour l'instant. Les loups, sangliers et lapins que vous croisez sont notés ici.
+%d lieux à l'intérieur
+visité une fois
+visité %d fois
+pas encore par vous
+Vous êtes venu ici pour la première fois le %s, au niveau %d.
+Vous êtes venu ici pour la première fois le %s.
+Visité une fois
+Visité %d fois
+Pas encore visité par ce personnage : ce qui se trouve ici, vos autres l'ont appris.
+Créatures ici : niveau %d
+Créatures ici : niveau %d à %d
+Tâches accomplies ici : %d
+et %d de plus
+Vit ici : %s
+Récolté ici : %s
+Poissons pêchés ici : %d
+Marchands rencontrés ici : %s
+Lieux à l'intérieur
+visités par vous
+Par dernière visite
+Connus : %d, dont %d visités par vous
+Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
+trouvé : %s
+un nouveau lieu
+entièrement connue
+désormais connu : %s
+par %s
+Appris le %s par %s.
+Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
+Ouvrir
+Rien d'appris pour l'instant. Combattez, récoltez et voyagez : le journal se remplit à mesure que vous jouez.
+Journal
+Bestiaire
+Faune
+Flore
 Minerai
+Lieux
 Peaux
 Étoffe
 Objets
-tout
+Argent
 à la portée de votre compétence
 pris par vous
 D'après ce qu'on dit : ce que les récolteurs racontent du vieux monde. Ce que vous prenez vous-même le corrige.
-Ce que vous avez croisé : %d
-Affiché : %s
 Où
+Ce que vous avez croisé : %d
 Rien à montrer ici pour l'instant.
 Page
 Plus loin
 Lettre
-Par nom
-Par prix
 Afficher : %s
+Par prix
 Activez d'abord la liste de récolte dans les options du HUD.
 Le guide de terrain n'a rien à ce nom.
 Le Guide de terrain est sous le menu du jeu : poissons, herbes, minerais et peaux, où trouver chacun et ce qui rapporte. Ou donnez-lui un bouton à lui dans les raccourcis clavier du jeu.
@@ -1406,10 +1518,10 @@ le guide de terrain s'ouvre sur tout l'écran, dessiné en plus grand ; désacti
 Texte du guide de terrain en plein écran
 de combien le texte, les lignes et les icônes du guide de terrain sont agrandis quand il remplit l'écran, en pourcentage de leur taille en fenêtre
 Apparence du guide de terrain
-la page sombre du HUD, ou du parchemin à l'encre sombre, comme les livres et les pages de quête du jeu
+un livre : le parchemin du grimoire du jeu à l'encre sombre, comme son journal et son grimoire ; ou la page sombre du HUD
 Taille du guide de terrain
 la taille à laquelle le guide de terrain est dessiné, en pourcentage de l'échelle d'interface du jeu (100 est la taille des fenêtres du jeu)
-ouvre ou ferme le guide de terrain : poissons, herbes, minerai et peaux, où on trouve chacun et ce qu'il rapporte, et ce qui vaut votre temps ; avec un bout de nom, il s'ouvre sur cet objet
+ouvrir ou fermer le guide de terrain : les créatures rencontrées, les lieux parcourus, chaque poisson, herbe, minerai et cuir, où le trouver et ce qu'il rapporte, et ce qui vaut votre temps ; avec un morceau de nom, il s'ouvre sur cet objet, cette créature ou ce lieu
 Aucun emplacement libre sur vos barres de manette. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
 Ce jeu n'a pas de barres de manette pour le Guide de terrain. Sa macro ou son raccourci l'ouvre.
 Plus de place pour une autre macro : le Guide de terrain n'a pas encore de bouton.
@@ -1421,6 +1533,55 @@ Le Guide de terrain est déjà sur votre barre, page %d : %s.
 Bouton du guide de terrain sur votre barre
 une fois par personnage, une macro du guide de terrain va dans le premier emplacement libre de vos barres de manette ; rien n'y est déplacé ni écrasé, et si vous la retirez, elle reste retirée (/cchud guidebar la remet)
 place le bouton du Guide de terrain dans le premier emplacement libre de vos barres de manette (rien n'y est déplacé ni écrasé)
+Salle des Thanes
+Ruines de Lordaeron
+Site de fouilles : Les Paluns
+Bastion de Krol'dok
+Cité de Dalaran
+Égouts de Dalaran
+La Cité engloutie
+Atal'Byzal
+Prison d'Alcaz
+Quartier principal
+Quartier de haute sécurité
+Fort de Gueule-Noire
+Bosquet de Gueule-Noire
+Grotte purulente
+Profondeurs du Bosquet déchu
+Profondeurs des Anciens
+Profondeurs du Terrier
+Profondeurs de la Magie interdite
+Terrasse du Façonneur
+Éboulis prismatique
+Gouffre de Ragefeu
+Les Mortemines
+Cavernes des Lamentations
+Donjon d'Ombrecroc
+La Prison
+Profondeurs de Brassenoire
+Gnomeregan
+Kraal de Tranchebauge
+Monastère Écarlate
+Souilles de Tranchebauge
+Uldaman
+Zul'Farrak
+Maraudon
+Le temple d'Atal'Hakkar
+Profondeurs de Rochenoire
+Pic de Rochenoire
+Hache-Tripes
+Est
+Nord
+Ouest
+Scholomance
+Stratholme
+Repaire d'Onyxia
+Étage %d
+Carte de %s, %s
+La carte du jeu lui-même
+Donjons
+Carte du donjon
+Carte du monde
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)
@@ -1949,6 +2110,37 @@ Pourquoi laisser une chose pareille derrière soi ?
 Quelqu'un a dû le chercher.
 C'est remonté du fond. Qui l'a laissé tomber ?
 Une caisse au bout de la ligne. Que peut-il y avoir dedans ?
+La pluie arrive. D'ici une heure, la route ne sera que boue.
+Les premières gouttes. Quelque part, un fermier s'en réjouit.
+La pluie. D'un coup, tout sent la terre mouillée.
+Il s'est mis à pleuvoir. Qui a un toit où s'abriter, par ici ?
+La pluie sur les feuilles, puis sur tout le reste.
+Quelle averse. On n'entend plus qu'elle.
+Il pleut à verse. Chaque sentier est devenu un ruisseau.
+Tout est trempé en une minute. Restera-t-il quelque chose de sec dans ces sacs ce soir ?
+Un vrai orage. Les bêtes se sont toutes tues.
+La neige tombe doucement. Le monde se tait sous elle.
+Des flocons sur ma manche. Pas deux pareils, à ce qu'on dit.
+Il neige. Les traces seront faciles à suivre, et les miennes aussi.
+De la neige dans le vent. Il fait froid comment, ici, la nuit ?
+La neige tombe. Tout semble plus neuf dessous.
+Un vrai blizzard. On ne voit pas à plus de quelques pas.
+La neige arrive de côté. Où s'abrite-t-on, par ici ?
+Du blanc de tous côtés. La route, c'était par où ?
+Du sable dans le vent. Il s'infiltre partout.
+Une tempête de sable approche. Les yeux baissés, la bouche fermée.
+Déjà du sable entre les dents. Comment font les gens d'ici ?
+L'horizon a bruni. Le sable arrive.
+La pluie a cessé. Tout goutte et brille.
+Ça se dégage. L'air sent le propre.
+Fini, la pluie. Les flaques ont le ciel dedans, maintenant.
+Les nuages se déchirent. C'était une bonne saucée.
+La neige a cessé. Pas un bruit nulle part.
+La neige se calme. Chaque empreinte se verra, maintenant.
+Il ne neige plus. Le froid, lui, reste.
+Le sable est retombé. L'horizon est revenu.
+Le vent est tombé. La moitié du désert a suivi dans mes bottes.
+La tempête de sable est passée. Tout a pris une teinte plus jaune.
 Une caverne de feu juste sous Orgrimmar. Ceux d'en haut y pensent-ils parfois ?
 La Lame ardente a pris ses aises ici, avec toute une ville au-dessus de la tête.
 Les Défias ont fait d'une vieille mine un repaire, avec la place d'y loger un navire.
@@ -2015,10 +2207,25 @@ Mon meilleur jusqu'ici : %s.
 %s est à terre.
 Encore %s. Ça fait %d fois.
 Ce combat, je le connais. Ça fait %d fois.
-%s. Mon journal compte %d prises d'ici.
+plus tôt aujourd'hui
+hier
+il y a quelques jours
+il y a une semaine environ
+il y a quelques semaines
+il y a des mois
+De retour à %s. La dernière fois, c'était %s.
+Encore %s. J'y étais pour la dernière fois %s.
+Me revoilà : %s. Dernier passage %s.
+De retour à %s. La dernière fois, c'était %s, et j'étais niveau %d.
+Encore %s. J'y étais pour la dernière fois %s, au niveau %d.
+J'ai beaucoup travaillé pour les gens d'ici.
+J'ai fait quelques travaux pour les gens d'ici.
+J'ai fait un travail pour les gens d'ici.
+Et j'ai pêché un bon moment, aussi.
+%s. Prises d'ici dans mon journal : %d.
 %s : %d tâches accomplies ici depuis que je tiens le compte.
 Commentaires de votre personnage
-de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée
+de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau, un changement de temps ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée
 %d absorbés
 Liste à droite
 Un au centre
@@ -2035,8 +2242,16 @@ Aucune histoire ne lui revient pour l'instant.
 Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.
 Histoire : pause, reprise, ou en raconter une maintenant
 Histoire : pas maintenant
+Rien n'a encore été montré à marquer.
+Marqué : %s
+Plus rien à penser de cet endroit pour l'instant.
+Ce personnage n'a plus entendu aucune des histoires.
+Répétition des histoires : activée. Les histoires viennent bien plus tôt, à pied aussi, et chacune est notée pour être relue. /cchud storytest flag <une note> marque la dernière ; /cchud storytest off y met fin.
+Répétition des histoires : désactivée. Les histoires reprennent leur rythme habituel.
+La répétition des histoires est activée : /cchud storytest off y met fin.
 met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant
 arrête l'histoire en cours et remet les histoires à dans une demi-heure
+essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes
 collectée
 collectée via un autre objet
 pas encore collectée

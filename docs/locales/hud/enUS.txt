@@ -48,7 +48,7 @@ with a fishing pole in your hands: your interact button to cast your line whenev
 Fish journal
 every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)
 Field guide
-a book of everything you come across: every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
+a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
 Fishing interface
 with a fishing pole in your hands: the fish of the water you stand at (the ones you have not landed here stay hidden), your Fishing skill and what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches
 Narrative: characters in the windows
@@ -67,6 +67,8 @@ Flight game: easy
 the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
+Dungeon maps
+inside a dungeon the game has no map for, the world map shows the dungeon's map, at the floor you were on there last. A button in the map's corner shows any dungeon's map anywhere, and goes back. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
@@ -662,22 +664,34 @@ First Last
 First L.
 F.L.
 F. Last
+Short
+Hidden
+Game's own
+One line
+Show all
+Show once
+Hide all
+left %s
 %d messages hidden as spam since you logged in.
 %d of them were repeated guild recruitment.
 Class icon and level in chat
 a player's class icon and level in brackets in front of their name, when the game lets us know them. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off
-Short channel names in chat
-the channel in front of a line, shortened: [P] party, [PL] party leader, [G] guild, [O] officer, [R] raid, [RL] raid leader, [I] instance, and a numbered channel by its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off
+Party and raid tags
+the tag in front of party, raid and instance lines: Full as the game writes it, Short ([P], [PL], [R], [RL], [RW], [I], [IL]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
+Guild and officer tags
+the tag in front of guild and officer lines: Full as the game writes it, Short ([G], [O]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
+Public channel tags
+the tag in front of General, Trade and the other numbered channels: Full as the game writes it, Short (its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense) or Hidden (public channels usually share a colour, so you can't tell which one spoke). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
+Channel change notices
+the Changed, Joined and Left Channel lines the game writes as you travel: the game's own, gathered into one line (click a channel in it to talk there) or hidden. Warnings about a channel, such as a wrong password or a ban, always show
 How names show in chat
 a name with a surname as First Last, First L. (Jory Spleeneater as Jory S.), F.L. (J.S.) or F. Last (J. Spleeneater); one without a surname shows as it is. A whisper or a right-click still reaches the whole name. Shortened names rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose First Last
 Chat text size
 the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's own size (the game's own setting is left as it is)
 Hide gold sellers and repeated adverts
 messages selling gold or services with a web address, and the same message repeated by one player, are hidden (never from your group, guild or friends)
-Show each chat ad only once
-in public channels, guild recruitment and selling, buying and service ads show the first time and not again until you log in anew or reload. An ad nearly word for word counts as the same one; a different one from the same trader still shows (never hidden from your group, guild or friends)
-Hide chat ads from the first time
-guild recruitment and selling, buying and service ads in public channels are never shown, not even once. Looking for a group is not an ad (your group, guild and friends are never hidden)
+Chat ads
+guild recruitment and selling, buying and service ads in public channels. Show all leaves them be. Show once lets each through the first time, then hides it until you log in anew or reload; an ad nearly word for word counts as the same one. Hide all stops them before they reach the chat. Looking for a group is not an ad, and your group, guild and friends are never hidden
 list the chat messages hidden as spam lately
 A flight is a good moment for it.
 You have played for %s.
@@ -913,6 +927,7 @@ What fades
 Which frames
 Chat window
 Names in chat
+Channels
 Filters
 Error messages
 Quest list
@@ -1242,6 +1257,26 @@ On a flight, destination unknown
 %s: flight time learned, %s
 Landing early: %s, about %s
 Landing early at the next flight point
+drizzling
+raining
+pouring
+snowing lightly
+snowing
+snowing hard
+blowing sand
+a sandstorm
+clear
+fair and clear
+a clear night
+Report from %s says it's %s.
+%s ahead. Report says it's %s down there.
+Word from %s: it's %s.
+Coming in to %s. They say it's %s.
+The flight master had word from %s: it's %s.
+Nearly at %s. Last report said it's %s.
+No fresh word from %s. Usually it's %s.
+Nobody's reported on %s today. It's usually %s there.
+%s soon. No report, but it's usually %s.
 crisp and cold, snow underfoot and your breath hanging in the air
 bitterly cold, with a wind off the peaks that finds every gap in your armour
 hot and humid, the air thick enough to drink
@@ -1263,7 +1298,7 @@ warm, wet air and the smell of the bog
 Flights: your mount along the bar
 a gryphon, a wind rider or a bat (whichever the flight master gave you) glides along the flight bar towards where you land
 Flights: the weather where you land
-on landing, chat says what the air is like where you came down, as the place usually is (hot and humid in Stranglethorn, snow underfoot in Dun Morogh), and the time of day
+in the last half minute of a flight your character says what the report from where you land says of the weather: the game's own weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with the narrative on, else in chat with the time of day
 list the flight routes whose times are known
 net reach %d to %d
 %d to %d nets at once
@@ -1378,26 +1413,103 @@ Made with your %s.
 Few prices to go by yet. Visit an auction house, and this page fills in.
 What pays, by the prices you last saw at the auction house.
 %d things you could gather have no price yet.
-Money
-Herbs
+New in your field guide: %s.
+Field guide news
+a line in chat when your field guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over
+what it is and where it lives
+its habits
+what it carries
+Elite
+Rare
+Rare elite
+Boss
+Dungeon
+Battleground
+Arena
+Level ??
+Level %d
+Level %d to %d
+seen, not fought yet
+Defeated: %d
+Seen once, not fought yet.
+Seen %d times, not fought yet.
+Of a kind the game did not name
+Defeated: %d, %d of them by you
+Kin: %s, %d kinds known, %d of them defeated
+It has killed you once.
+It has killed you %d times.
+First met %s, last defeated %s.
+Defeat %d more to know it fully.
+Defeat %d more to learn %s.
+Its kin count too: every %d of them defeated is one more.
+here
+Casts: %s
+Defeating them changed your standing: %s
+Carried, of %d you looted: %s
+Taken from its body: %s
+Last seen
+Where it lives
+Known: %d, %d of them fully
+Showing: %s
+everything
+defeated by you
+not fought yet
+By name
+By most defeated
+No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind.
+No beast met yet. The wolves, boars and rabbits you come across go in here.
+%d places within
+visited once
+visited %d times
+not yet by you
+You first came here %s, at level %d.
+You first came here %s.
+Visited once
+Visited %d times
+Not yet visited by this character: what is here, your others learned.
+Creatures here: level %d
+Creatures here: level %d to %d
+Jobs done here: %d
+and %d more
+Lives here: %s
+Gathered here: %s
+Fish caught here: %d
+Merchants met here: %s
+Places within
+visited by you
+By latest visit
+Known: %d, %d of them visited by you
+No place yet. Every zone you walk into goes in here, with the places you find within it.
+found: %s
+a new place
+known fully
+now known: %s
+by %s
+Learned %s by %s.
+Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
+Open
+Nothing learned yet. Fight, gather and travel: the journal fills in as you play.
+Journal
+Bestiary
+Fauna
+Flora
 Ore
+Places
 Hides
 Cloth
 Items
-everything
+Money
 within your skill
 taken by you
 By repute: what gatherers say of the old world. What you take yourself sets it right.
-What you have come across: %d
-Showing: %s
 Where
+What you have come across: %d
 Nothing to show here yet.
 Page
 Further
 Letter
-By name
-By price
 Show: %s
+By price
 Switch the farm list on first, in the HUD's options.
 The field guide has nothing by that name.
 The Field guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings.
@@ -1406,10 +1518,10 @@ the field guide opens over the whole screen, drawn larger; off, it is a window o
 Field guide text, filling the screen
 how much larger the field guide's text, rows and icons are drawn when it fills the screen, in percent of their size as a window
 Field guide look
-the HUD's dark page, or parchment with dark ink, like the game's books and quest pages
+a book: the game's own spellbook parchment with dark ink, as its journal and spellbook are; or the HUD's dark page
 Field guide size
 how large the field guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)
-open or close the field guide: fish, herbs, ore and hides, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item
+open or close the field guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place
 No empty place on your gamepad bars. The Field guide macro is in your macros: put it where you like.
 This game has no gamepad bars to put the Field guide on. Its macro or key binding opens it.
 No room for another macro, so the Field guide has no button yet.
@@ -1421,6 +1533,55 @@ The Field guide is already on your bar, page %d: %s.
 Field guide button on your bar
 once on each character, a Field guide macro goes into the first empty place on your gamepad bars; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)
 put the Field guide's button on the first empty place of your gamepad bars (nothing on them is moved or written over)
+Hall of Thanes
+Ruins of Lordaeron
+Excavation Site: Wetlands
+Krol'dok Stronghold
+City of Dalaran
+Dalaran Sewers
+The Drowned City
+Atal'Byzal
+Alcaz Prison
+Main Unit
+Maximum Security Unit
+Blackmaw Hold
+Blackmaw Grove
+Festering Grotto
+Depths of the Fallen Grove
+Depths of the Elders
+Depths of the Burrow
+Depths of Forbidden Magic
+Shaper's Terrace
+Prismatic Scree
+Ragefire Chasm
+The Deadmines
+Wailing Caverns
+Shadowfang Keep
+The Stockade
+Blackfathom Deeps
+Gnomeregan
+Razorfen Kraul
+Scarlet Monastery
+Razorfen Downs
+Uldaman
+Zul'Farrak
+Maraudon
+The Temple of Atal'Hakkar
+Blackrock Depths
+Blackrock Spire
+Dire Maul
+East
+North
+West
+Scholomance
+Stratholme
+Onyxia's Lair
+Floor %d
+Map by %s, %s
+The game's own map
+Dungeons
+Dungeon map
+World map
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)
@@ -1949,6 +2110,37 @@ Why would anyone leave something like this behind?
 Somebody must have missed this.
 That came up from the bottom. Who dropped it?
 A box on a fishing line. What could be inside?
+Rain coming on. The road will be mud within the hour.
+The first drops. Somewhere a farmer is glad of it.
+Rain. Everything smells of wet earth all at once.
+It's started raining. Who out here has a roof to get under?
+Rain on the leaves, then on everything else.
+That's a downpour. Hard to hear anything over it.
+Rain coming down in sheets. Every path is a stream now.
+Soaked in a minute. Will anything in these bags be dry tonight?
+A proper storm. The animals have all gone quiet.
+Snow, falling soft. The world goes quiet under it.
+Snowflakes on my sleeve. Every one a different shape, they say.
+It's snowing. Tracks will be easy to follow now, and to be followed by.
+Snow on the wind. How cold does it get here at night?
+Snow coming down. Everything looks newer under it.
+A real blizzard. Hard to see more than a few paces.
+Snow driving sideways. Where does anyone shelter out here?
+White on every side. Which way was the road?
+Sand on the wind. It gets into everything.
+A sandstorm rolling in. Eyes down, mouth shut.
+Grit in my teeth already. How do the people here bear it?
+The horizon's gone brown. Sand coming.
+The rain's stopped. Everything is dripping and bright.
+Clearing up. The air smells washed.
+Rain's done. The puddles have the sky in them now.
+The clouds are breaking. That was a good soaking.
+The snow's stopped. Not a sound anywhere.
+Snow's eased off. Every footprint will show now.
+No more snow falling. The cold stays, though.
+The sand's settled. The horizon is back.
+The wind's dropped. Half the desert came along in my boots.
+The sandstorm's passed. Everything is a shade more yellow.
 A cavern of fire right under Orgrimmar. Do the people overhead ever think about it?
 The Searing Blade made themselves at home down here, with a whole city overhead.
 The Defias turned an old mine into a hideout, with room down here for a ship.
@@ -2015,10 +2207,25 @@ My best before was %s.
 %s is down.
 %s again. That makes %d times.
 I know this fight. That makes %d times.
-%s. My journal has %d catches from here.
+earlier today
+yesterday
+a few days ago
+about a week ago
+a few weeks ago
+months ago
+Back in %s. Last time was %s.
+%s again. I was last here %s.
+Here again: %s. Last came through %s.
+Back in %s. Last time was %s, and I was level %d then.
+%s again. I was last here %s, at level %d.
+I did plenty of work for them while I was here.
+I did a few jobs for them while I was here.
+I did a job for them while I was here.
+Spent a good while fishing, too.
+%s. Catches from here in my journal: %d.
 %s: %d jobs done here since I started keeping count.
 Character commentary
-now and then your character has something to say about a catch, a chest, a dungeon boss, a new place or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on
+now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on
 %d absorbed
 Feed on the right
 One in the middle
@@ -2035,8 +2242,16 @@ No story comes to mind just now.
 Stories are put off for half an hour. /cchud story tells one sooner.
 Story: pause, go on, or tell one now
 Story: not now
+Nothing has been shown to mark yet.
+Marked: %s
+Nothing more to think about this place for now.
+This character has heard none of the stories now.
+Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.
+Story rehearsal: off. Stories keep their usual pace.
+Story rehearsal is on: /cchud storytest off ends it.
 pause the story being told or go on with it; with none, tell one now
 stop the story being told and put stories off for half an hour
+try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again
 collected
 collected from another item
 not collected yet

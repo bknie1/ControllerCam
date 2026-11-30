@@ -223,4 +223,36 @@ ns.RegisterCheck(function(row, run, db)
     end
 end)
 
+---------------------------------------------------------------------------
+-- The weather where you stand, as the game tells it (C_Weather, where this game has it; WEATHER_CHANGED when it
+-- turns): { kind = "clear" | "rain" | "snow" | "sand" | "other", strength = "light" | "steady" | "heavy" or nil
+-- (an intensity on a scale not known), type and intensity = the game's own values }, or nil where the game does
+-- not say (no such call here, or a value it keeps from addons). Read by the commentary (a word when it turns)
+-- and the flights (the report as you come in to land).
+---------------------------------------------------------------------------
+W.SKY = { [0] = "clear", [1] = "rain", [2] = "snow", [3] = "sand", [4] = "other" }
+W.SKY_NAMES = { clear = "clear", rain = "rain", snow = "snow", sandstorm = "sand" }
+local function SkyKind(t)
+    local enum = rawget(_G, "Enum") and Enum.WeatherType
+    if type(enum) == "table" then
+        for name, value in pairs(enum) do
+            if value == t and type(name) == "string" then return W.SKY_NAMES[name:lower()] or "other" end
+        end
+    end
+    return W.SKY[t] or "other"
+end
+function ns.WeatherNow()
+    local CW = rawget(_G, "C_Weather")
+    local get = type(CW) == "table" and CW.GetCurrentWeather
+    if type(get) ~= "function" then return nil end
+    local ok, info = pcall(get)
+    if not ok or type(info) ~= "table" or ns.IsSecret(info.type) or ns.IsSecret(info.intensity) then return nil end
+    local t, level = tonumber(info.type) or 0, tonumber(info.intensity)     -- (no type: clear, as the game has it)
+    local strength
+    if level and level >= 0 and level <= 1 then
+        strength = level < 0.34 and "light" or level > 0.66 and "heavy" or "steady"
+    end
+    return { kind = SkyKind(t), strength = strength, type = t, intensity = level }
+end
+
 ns.RegisterModule("world", W)

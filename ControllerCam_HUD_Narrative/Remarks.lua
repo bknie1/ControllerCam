@@ -207,6 +207,45 @@ R.boxes = {
 }
 
 ---------------------------------------------------------------------------
+-- Thoughts: the weather turning (where the game tells its weather)
+---------------------------------------------------------------------------
+R.sky = {
+    rain = { L["Rain coming on. The road will be mud within the hour."],
+             L["The first drops. Somewhere a farmer is glad of it."],
+             L["Rain. Everything smells of wet earth all at once."],
+             L["It's started raining. Who out here has a roof to get under?"],
+             L["Rain on the leaves, then on everything else."] },
+    storm = { L["That's a downpour. Hard to hear anything over it."],
+              L["Rain coming down in sheets. Every path is a stream now."],
+              L["Soaked in a minute. Will anything in these bags be dry tonight?"],
+              L["A proper storm. The animals have all gone quiet."] },
+    snow = { L["Snow, falling soft. The world goes quiet under it."],
+             L["Snowflakes on my sleeve. Every one a different shape, they say."],
+             L["It's snowing. Tracks will be easy to follow now, and to be followed by."],
+             L["Snow on the wind. How cold does it get here at night?"],
+             L["Snow coming down. Everything looks newer under it."] },
+    blizzard = { L["A real blizzard. Hard to see more than a few paces."],
+                 L["Snow driving sideways. Where does anyone shelter out here?"],
+                 L["White on every side. Which way was the road?"] },
+    sand = { L["Sand on the wind. It gets into everything."],
+             L["A sandstorm rolling in. Eyes down, mouth shut."],
+             L["Grit in my teeth already. How do the people here bear it?"],
+             L["The horizon's gone brown. Sand coming."] },
+    clears = {      -- (by what it was)
+        rain = { L["The rain's stopped. Everything is dripping and bright."],
+                 L["Clearing up. The air smells washed."],
+                 L["Rain's done. The puddles have the sky in them now."],
+                 L["The clouds are breaking. That was a good soaking."] },
+        snow = { L["The snow's stopped. Not a sound anywhere."],
+                 L["Snow's eased off. Every footprint will show now."],
+                 L["No more snow falling. The cold stays, though."] },
+        sand = { L["The sand's settled. The horizon is back."],
+                 L["The wind's dropped. Half the desert came along in my boots."],
+                 L["The sandstorm's passed. Everything is a shade more yellow."] },
+    },
+}
+
+---------------------------------------------------------------------------
 -- Thoughts: bosses (by the dungeon's number, the eighth thing GetInstanceInfo says)
 ---------------------------------------------------------------------------
 R.dungeons = {

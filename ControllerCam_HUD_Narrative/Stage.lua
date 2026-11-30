@@ -1,9 +1,14 @@
 -- ControllerCam HUD: the stage. A few lines told across the screen like a dialogue, for a story your character
 -- recalls or an exchange between what they say and what they think (Stories.lua tells them).
---   * Four spots: the screen less a margin all round (as tall as a film's black bars) is cut in four, and a spot
---     is the middle of each quarter, clear of your character in the centre and of the corners.
---   * The lines zig-zag: top left, bottom right, top right, bottom left, and round again. The newest is bright,
---     the one before it dimmed, the one before that gone: never more than two to read.
+--   * Where a line stands: the screen less a margin all round (as tall as a film's black bars), in three rows (top,
+--     middle, bottom) and five places across: far left, left, centre, right, far right (four columns, and the
+--     middle between the two inner ones). A line at the top or the bottom keeps its edge to the margin, one far
+--     left or far right its side, so a long line grows inwards and never off the screen.
+--   * Lines follow a pattern (G.PATTERNS), so where the next one comes up makes sense: an exchange between what is
+--     said and what is thought is a dialogue, far left and far right in turn, stepping down; a tale told is a
+--     monologue that cascades, one of three ways (G.MONOLOGUE): down the centre, top to bottom; a diagonal, top
+--     left through the middle to bottom right and back the other way; or a wave across the four columns. The
+--     newest line is bright, the one before it dimmed, the one before that gone: never more than two to read.
 --   * A line stays as long as it takes to read, by its length.
 --   * What is told is parchment, a thought is pale, what is said out loud is in quotes beside your portrait
 --     (shown and hidden with its line: a 3D portrait does not fade with its frame).
@@ -33,7 +38,17 @@ G.MIN, G.MAX = 5, 17             -- within these
 G.CALM = 2                       -- a fight this long over, and it picks up again
 G.STALE = 180                    -- put away for longer than this, it is dropped (yours to pause: G.YOURS)
 G.YOURS = 900
-G.SPOTS = { { -1, 1 }, { 1, -1 }, { 1, 1 }, { -1, -1 } }
+G.SLOTS = 4                      -- lines on screen at once, at most (the newest, the one before, one fading out)
+-- across: 0 far left, 1 left, 2 centre, 3 right, 4 far right; down: 1 top, 2 middle, 3 bottom
+G.ACROSS = { [0] = "far left", "left", "centre", "right", "far right" }
+G.DOWN = { "top", "middle", "bottom" }
+G.PATTERNS = {
+    dialogue = { { 0, 1 }, { 4, 2 }, { 0, 3 }, { 4, 1 }, { 0, 2 }, { 4, 3 } },
+    column = { { 2, 1 }, { 2, 3 } },
+    diagonal = { { 0, 1 }, { 2, 2 }, { 4, 3 }, { 4, 1 }, { 2, 2 }, { 0, 3 } },
+    wave = { { 0, 1 }, { 1, 3 }, { 3, 1 }, { 4, 3 } },
+}
+G.MONOLOGUE = { "column", "diagonal", "wave" }   -- a tale's ways, one chosen for each telling
 G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 } }
 -- a window open: the stage waits (the game's own panels are asked too)
 G.WINDOWS = { "GameMenuFrame", "WorldMapFrame", "SettingsPanel", "MailFrame", "MerchantFrame", "BankFrame",
@@ -89,7 +104,7 @@ local function Build()
     stage:SetAllPoints(UIParent)
     stage:Hide()
     G.frame = stage
-    for i = 1, #G.SPOTS do
+    for i = 1, G.SLOTS do
         local s = CreateFrame("Frame", nil, stage)
         s:SetSize(G.WIDE, 40)
         s.shade = s:CreateTexture(nil, "BACKGROUND")
@@ -113,7 +128,8 @@ local function Build()
     end
 end
 
--- Where the four spots are on this screen, and how wide a line may be
+-- The room inside the margin on this screen (half of it each way from the centre), and how wide a line may be:
+-- three side by side across it, with room for your portrait beside the far left one
 function G.Layout()
     Build()
     local w = Num(Try(UIParent.GetWidth, UIParent)) or 1365
@@ -121,15 +137,53 @@ function G.Layout()
     local scale = Num(Try(UIParent.GetEffectiveScale, UIParent))
     stage:SetScale((scale and scale > 0) and scale or 1)
     local margin = h * G.MARGIN
-    local innerW, innerH = w - 2 * margin, h - 2 * margin
-    G.wide = math.max(220, math.min(G.WIDE, innerW / 2 - 60 - G.FACE))
-    for i, spot in ipairs(G.SPOTS) do
-        local s = G.slots[i]
-        s.x, s.y = spot[1] * innerW / 4, spot[2] * innerH / 4
-    end
+    G.hx, G.hy = (w - 2 * margin) / 2, (h - 2 * margin) / 2
+    G.wide = math.max(220, math.min(G.WIDE, (2 * G.hx - G.FACE - 10) / 3 - 20))
 end
 
-local function Put(s, line)
+-- A place on the stage: the point of the line that stands there (its edge to the margin), and where that is
+G.TITLE = 22                     -- room above a line at the top for a tale's name
+function G.Spot(across, down)
+    local hx, hy = G.hx or 500, G.hy or 300
+    local h, x = "", 0
+    if across == 0 then h, x = "LEFT", -hx + G.FACE + 10
+    elseif across == 4 then h, x = "RIGHT", hx
+    elseif across == 1 then x = -hx / 2
+    elseif across == 3 then x = hx / 2 end
+    local v, y = "", 0
+    if down == 1 then v, y = "TOP", hy - G.TITLE
+    elseif down == 3 then v, y = "BOTTOM", -hy end
+    local point = (v .. h ~= "") and (v .. h) or "CENTER"
+    return point, x, y
+end
+
+-- Where a line stands, as its edges (from the centre of the screen): left, right, top, bottom
+function G.Bounds(s)
+    local w, h = s:GetWidth() or G.wide, s:GetHeight() or 40
+    local point = s.point or "CENTER"
+    local left = point:find("LEFT") and s.x or point:find("RIGHT") and s.x - w or s.x - w / 2
+    local top = point:find("TOP") and s.y or point:find("BOTTOM") and s.y + h or s.y + h / 2
+    return left, left + w, top, top - h
+end
+
+-- The way a script is told: its own, a dialogue where nothing in it is a tale, else one of a tale's ways (a
+-- different one each time, where the commentary is there to choose)
+function G.PatternOf(script)
+    if script.pattern and G.PATTERNS[script.pattern] then return script.pattern end
+    local tale = false
+    for _, line in ipairs(script.lines) do if line.kind == "tale" then tale = true end end
+    if not tale then return "dialogue" end
+    if G.random then
+        return G.MONOLOGUE[math.min(#G.MONOLOGUE, math.floor(G.random() * #G.MONOLOGUE) + 1)]
+    end
+    local C = ns.Commentary
+    if C and C.Pick then return C.Pick("stage:monologue", G.MONOLOGUE) end
+    return G.MONOLOGUE[math.random(#G.MONOLOGUE)]
+end
+
+local function Put(s, line, spot)
+    s.point, s.x, s.y = G.Spot(spot[1], spot[2])
+    s.spot = G.ACROSS[spot[1]] .. ", " .. G.DOWN[spot[2]]
     local color = G.COLORS[line.kind] or G.COLORS.tale
     local text = line.text
     if line.kind == "said" then text = L["“%s”"]:format(text) end
@@ -153,14 +207,14 @@ end
 
 local function Place(s, alpha, rise)
     s:ClearAllPoints()
-    s:SetPoint("CENTER", stage, "CENTER", s.x, s.y - (rise or 0))
+    s:SetPoint(s.point or "CENTER", stage, "CENTER", s.x, s.y - (rise or 0))
     s:SetAlpha(alpha)
 end
 
 ---------------------------------------------------------------------------
 -- Telling
 ---------------------------------------------------------------------------
-local function SlotOf(i) return G.slots[(i - 1) % #G.SPOTS + 1] end
+local function SlotOf(i) return G.slots[(i - 1) % G.SLOTS + 1] end
 
 local function Finish(finished)
     local now = G.now
@@ -186,7 +240,8 @@ local function Next()
     now.at = GetTime()
     local line = now.script.lines[now.i]
     now.hold = G.Hold(line)
-    Put(SlotOf(now.i), line)
+    local pattern = G.PATTERNS[now.pattern]
+    Put(SlotOf(now.i), line, pattern[(now.i - 1) % #pattern + 1])
     -- a 3D portrait keeps its own alpha and cannot dim with its line: it goes as the next line comes
     if now.i > 1 then SlotOf(now.i - 1).face:Hide() end
 end
@@ -257,7 +312,7 @@ function G.Play(script)
     if not (N.On() and type(script) == "table" and script.lines and #script.lines > 0) then return false end
     if G.now or Fighting() then return false end
     G.Layout()
-    G.now = { script = script, i = 0 }
+    G.now = { script = script, i = 0, pattern = G.PatternOf(script) }
     since = 0
     Next()
     Paint(0)
@@ -311,7 +366,8 @@ function G.Stop(why)
     return true
 end
 
--- What can be read now (for the tests and the debug report): { { spot, kind, text, alpha } }, the newest last
+-- What can be read now (for the tests and the debug report): { { spot = "far left, top", kind, text, alpha, x, y,
+-- left, right, top, bottom } }, the newest last
 function G.Showing()
     local out = {}
     local now = G.now
@@ -319,8 +375,10 @@ function G.Showing()
     for i = math.max(1, now.i - 2), now.i do
         local s = SlotOf(i)
         if s:IsShown() and s.line == now.script.lines[i] then
-            out[#out + 1] = { spot = (i - 1) % #G.SPOTS + 1, kind = s.line.kind, text = s.line.text,
-                              title = s.line.title, alpha = s:GetAlpha(), x = s.x, y = s.y }
+            local left, right, top, bottom = G.Bounds(s)
+            out[#out + 1] = { spot = s.spot, kind = s.line.kind, text = s.line.text, title = s.line.title,
+                              alpha = s:GetAlpha(), x = s.x, y = s.y, left = left, right = right, top = top,
+                              bottom = bottom }
         end
     end
     return out
@@ -329,7 +387,7 @@ end
 function G.Describe()
     local now = G.now
     if not now then return "stage: quiet" end
-    return ("stage: line %d of %d%s"):format(now.i, #now.script.lines,
+    return ("stage: line %d of %d, as a %s%s"):format(now.i, #now.script.lines, tostring(now.pattern),
         now.paused and (" (put away: " .. now.paused .. ")") or "")
 end
 

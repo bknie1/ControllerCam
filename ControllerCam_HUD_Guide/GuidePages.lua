@@ -1,0 +1,404 @@
+-- ControllerCam HUD: the field guide's journal pages (what the window shows of the journal).
+-- Four pages, each a list and an entry beside it, as the item pages are (GuideWindow.lua draws them all):
+--   * Journal: what the guide learned lately, newest first, and the entry it learned it of (A opens that page).
+--   * Bestiary and Fauna: the creatures you came across (Fauna: beasts and critters; the Bestiary: the rest),
+--     each entry telling as much as you know of it (Bestiary.lua's steps), and what the next step takes.
+--   * Places: the zones you walked, the places found within them, what lives there, what you gathered and
+--     fished there, and when this character first came.
+-- A page here is a table: List(alt, filter) -> rows { key, name, icon, sub, out }; Detail(row) -> { name, icon,
+-- npc (its likeness), facts, head, where, lore }; Summary(list, filter); filters (X goes round them); orders
+-- (Y: by name, or the other); Activate(row) (A) with its verb.
+
+local ADDON = ...
+local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
+local L = ns.L
+local J, B, P = ns.GuideJournal, ns.Bestiary, ns.GuidePlaces
+
+local S = {}
+ns.GuidePages = S
+
+S.PLACE_ICON = "Interface\\Icons\\INV_Misc_Map_01"
+S.INSTANCE_ICON = "Interface\\Icons\\INV_Misc_Key_03"
+S.TOP = 3                    -- places shown for a creature
+S.LIVES = 6                  -- creatures shown for a place
+S.SUBS = 14                  -- places within shown for a zone
+S.STEP_WORDS = { L["what it is and where it lives"], L["its habits"], L["what it carries"] }   -- (the last: "known fully")
+S.RANKS = { elite = L["Elite"], rare = L["Rare"], rareelite = L["Rare elite"], worldboss = L["Boss"] }
+S.KINDS = { party = L["Dungeon"], raid = L["Raid"], pvp = L["Battleground"], arena = L["Arena"] }
+
+local function Ink() return ns.GuideWindow and ns.GuideWindow.ink or {} end
+local function Muted(text) return (Ink().parchment and "|cff5c4a32" or "|cff9aa3b5") .. text .. "|r" end
+local function Count(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
+local function Join(lines)
+    local out = {}
+    for i = 1, table.maxn(lines) do if lines[i] then out[#out + 1] = lines[i] end end
+    return #out > 0 and table.concat(out, "\n") or nil
+end
+local function ZoneName(key)
+    local place = J.Data().places[key]
+    return (place and place.name) or ns.Guide.ZoneName(key)
+end
+-- The keys of a table of counts, the most first (then by name), at most so many
+local function Most(t, most, name)
+    local list = {}
+    for k, n in pairs(t or {}) do list[#list + 1] = { k = k, n = n, name = name and name(k) or tostring(k) } end
+    table.sort(list, function(a, b)
+        if a.n ~= b.n then return a.n > b.n end
+        return a.name < b.name
+    end)
+    while #list > most do table.remove(list) end
+    return list
+end
+
+---------------------------------------------------------------------------
+-- Creatures
+---------------------------------------------------------------------------
+function S.CreatureIcon(e, step)
+    if step == 0 then return B.UNKNOWN end
+    return B.ICONS[e.tid or 0] or B.UNKNOWN
+end
+
+local function Levels(e)
+    if e.boss and not e.lo then return L["Level ??"] end
+    if not e.lo then return nil end
+    if e.lo == e.hi then return L["Level %d"]:format(e.lo) end
+    return L["Level %d to %d"]:format(e.lo, e.hi)
+end
+
+local function CreatureRow(key, e, step)
+    local sub
+    if step == 0 then
+        sub = L["seen, not fought yet"]
+    else
+        sub = L["Defeated: %d"]:format(e.kills)
+        local levels = Levels(e)
+        if levels then sub = sub .. "     " .. levels end
+        if step >= 2 and S.RANKS[e.class or ""] then sub = sub .. "     " .. S.RANKS[e.class] end
+    end
+    return { key = key, name = e.name, icon = S.CreatureIcon(e, step), sub = sub, out = step == 0, kills = e.kills,
+             step = step }
+end
+
+local function CreatureList(fauna, alt, filter)
+    local mine = J.Mine().kills
+    local out = {}
+    for key, e in pairs(J.Data().beasts) do
+        if (B.FAUNA[e.tid or 0] or false) == fauna then
+            local keep = filter == 1 or (filter == 2 and (mine[key] or 0) > 0) or (filter == 3 and e.kills == 0)
+            if keep then out[#out + 1] = CreatureRow(key, e, (B.Step(key))) end
+        end
+    end
+    table.sort(out, function(a, b)
+        if alt and a.kills ~= b.kills then return a.kills > b.kills end
+        if a.name ~= b.name then return a.name < b.name end
+        return tostring(a.key) < tostring(b.key)
+    end)
+    return out
+end
+
+-- What is known of a creature, in words
+function S.CreatureDetail(row)
+    local key = row.key
+    local e = B.Get(key)
+    if not e then return nil end
+    local step, _, more = B.Step(key)
+    local facts, lore = {}, {}
+    local mine = J.Mine().kills[key] or 0
+    if step == 0 then
+        facts[#facts + 1] = e.seen == 1 and L["Seen once, not fought yet."] or L["Seen %d times, not fought yet."]:format(e.seen)
+    else
+        local what = e.type or L["Of a kind the game did not name"]
+        if step >= 2 and e.family and e.family ~= e.type then what = what .. ", " .. e.family end
+        if step >= 2 and S.RANKS[e.class or ""] then what = what .. ", " .. S.RANKS[e.class] end
+        facts[#facts + 1] = what
+        facts[#facts + 1] = Levels(e)
+        if mine == e.kills then
+            facts[#facts + 1] = L["Defeated: %d"]:format(e.kills)
+        else
+            facts[#facts + 1] = L["Defeated: %d, %d of them by you"]:format(e.kills, mine)
+        end
+    end
+    local kin = step >= 1 and B.KinOf(key)
+    if kin then
+        facts[#facts + 1] = L["Kin: %s, %d kinds known, %d of them defeated"]:format(kin.word, kin.n, kin.kills + e.kills)
+    end
+    if step >= 4 then
+        if e.deaths == 1 then facts[#facts + 1] = L["It has killed you once."]
+        elseif e.deaths > 1 then facts[#facts + 1] = L["It has killed you %d times."]:format(e.deaths) end
+        facts[#facts + 1] = L["First met %s, last defeated %s."]:format(J.Day(e.first), J.Day(e.lastKill or e.last))
+    end
+    if more then
+        local next = S.STEP_WORDS[step + 1]
+        facts[#facts + 1] = Muted(step == 3 and L["Defeat %d more to know it fully."]:format(more)
+            or L["Defeat %d more to learn %s."]:format(more, next))
+        if kin and step >= 1 then facts[#facts + 1] = Muted(L["Its kin count too: every %d of them defeated is one more."]:format(B.KIN_SHARE)) end
+    end
+    -- where it lives (only where you last saw it, before you fought one)
+    local where = {}
+    local here = ns.Guide.Here()
+    for i, m in ipairs(Most(e.maps, step == 0 and 1 or S.TOP, ZoneName)) do
+        local line = ("%d. %s"):format(i, m.name)
+        if m.k == here then line = line .. "  " .. Muted(L["here"]) end
+        where[#where + 1] = line
+    end
+    -- its habits, and what it carried
+    if step >= 2 then
+        local casts = {}
+        for _, c in ipairs(Most(e.casts, 4)) do casts[#casts + 1] = c.name end
+        if #casts > 0 then lore[#lore + 1] = L["Casts: %s"]:format(table.concat(casts, ", ")) end
+        for _, act in ipairs(e.acts) do lore[#lore + 1] = (act:gsub("%%s", function() return e.name end)) end
+        local me = ns.Plain(UnitName and UnitName("player")) or "?"
+        for _, said in ipairs(e.said) do
+            lore[#lore + 1] = "\"" .. said:gsub("%%n", function() return me end) .. "\""
+        end
+        local rep = {}
+        for _, r in ipairs(Most(e.rep, 3)) do rep[#rep + 1] = ("%s %+d"):format(r.k, r.n) end
+        if #rep > 0 then lore[#lore + 1] = L["Defeating them changed your standing: %s"]:format(table.concat(rep, ", ")) end
+    end
+    if step >= 3 then
+        local carried = {}
+        for _, l in ipairs(Most(e.loot, 5, ns.Guide.Name)) do carried[#carried + 1] = ("%s (%d)"):format(l.name, l.n) end
+        if #carried > 0 then
+            lore[#lore + 1] = L["Carried, of %d you looted: %s"]:format(e.looted, table.concat(carried, ", "))
+        end
+        local body = {}
+        for _, l in ipairs(Most(e.body, 3, ns.Guide.Name)) do body[#body + 1] = ("%s (%d)"):format(l.name, l.n) end
+        if #body > 0 then lore[#lore + 1] = L["Taken from its body: %s"]:format(table.concat(body, ", ")) end
+    end
+    return { name = e.name, icon = S.CreatureIcon(e, step), npc = step >= 1 and e.npc or nil, facts = Join(facts),
+             head = #where > 0 and (step == 0 and L["Last seen"] or L["Where it lives"]) or nil, where = Join(where),
+             lore = Join(lore) }
+end
+
+local function CreatureSummary(fauna)
+    return function(list, filter, page)
+        local known, fully = 0, 0
+        for key, e in pairs(J.Data().beasts) do
+            if (B.FAUNA[e.tid or 0] or false) == fauna then
+                known = known + 1
+                if B.Step(key) >= 4 then fully = fully + 1 end
+            end
+        end
+        local text = L["Known: %d, %d of them fully"]:format(known, fully)
+        if filter ~= 1 then text = text .. "     " .. L["Showing: %s"]:format(page.filters[filter]) end
+        return text
+    end
+end
+
+S.bestiary = {
+    filters = { L["everything"], L["defeated by you"], L["not fought yet"] },
+    orders = { L["By name"], L["By most defeated"] },
+    List = function(alt, filter) return CreatureList(false, alt, filter) end,
+    Detail = S.CreatureDetail,
+    Summary = CreatureSummary(false),
+    empty = L["No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind."],
+}
+S.fauna = {
+    filters = S.bestiary.filters,
+    orders = S.bestiary.orders,
+    List = function(alt, filter) return CreatureList(true, alt, filter) end,
+    Detail = S.CreatureDetail,
+    Summary = CreatureSummary(true),
+    empty = L["No beast met yet. The wolves, boars and rabbits you come across go in here."],
+}
+
+---------------------------------------------------------------------------
+-- Places
+---------------------------------------------------------------------------
+local function PlaceRow(key, p, my)
+    local parts = { p.continent or S.KINDS[p.kind or ""] }
+    local subs = Count(p.subs)
+    if subs > 0 then parts[#parts + 1] = L["%d places within"]:format(subs) end
+    parts[#parts + 1] = my and (my.visits == 1 and L["visited once"] or L["visited %d times"]:format(my.visits))
+        or L["not yet by you"]
+    local words = {}
+    for i = 1, table.maxn(parts) do if parts[i] then words[#words + 1] = parts[i] end end
+    return { key = key, name = p.name, icon = (p.kind and S.KINDS[p.kind]) and S.INSTANCE_ICON or S.PLACE_ICON,
+             sub = table.concat(words, "     "), out = not my, last = my and my.last or 0 }
+end
+
+-- Who lives in a place, by what you saw there: { key, name, n, step }, the most seen first
+function S.Lives(key)
+    local out = {}
+    for k, e in pairs(J.Data().beasts) do
+        local n = e.maps[key]
+        if n and n > 0 then out[#out + 1] = { key = k, name = e.name, n = n, e = e } end
+    end
+    table.sort(out, function(a, b)
+        if a.n ~= b.n then return a.n > b.n end
+        return a.name < b.name
+    end)
+    return out
+end
+
+local function Jobs(name)
+    local memory = ns.db.remarkMemory                                -- (the commentary's count, when it keeps one)
+    local mine = type(memory) == "table" and type(memory.chars) == "table" and memory.chars[J.Me()]
+    return type(mine) == "table" and type(mine.quests) == "table" and tonumber(mine.quests[name]) or nil
+end
+
+function S.PlaceDetail(row)
+    local key = row.key
+    local p = J.Data().places[key]
+    if not p then return nil end
+    local my = J.Mine().places[key]
+    local facts, lore = {}, {}
+    facts[#facts + 1] = S.KINDS[p.kind or ""] or p.continent
+    if my then
+        facts[#facts + 1] = my.level and L["You first came here %s, at level %d."]:format(J.Day(my.first), my.level)
+            or L["You first came here %s."]:format(J.Day(my.first))
+        facts[#facts + 1] = my.visits == 1 and L["Visited once"] or L["Visited %d times"]:format(my.visits)
+    else
+        facts[#facts + 1] = L["Not yet visited by this character: what is here, your others learned."]
+    end
+    local lives = S.Lives(key)
+    local lo, hi
+    for _, c in ipairs(lives) do
+        if B.Step(c.key) >= 1 and c.e.lo then
+            lo, hi = math.min(lo or c.e.lo, c.e.lo), math.max(hi or c.e.hi, c.e.hi)
+        end
+    end
+    if lo then
+        facts[#facts + 1] = lo == hi and L["Creatures here: level %d"]:format(lo) or L["Creatures here: level %d to %d"]:format(lo, hi)
+    end
+    local jobs = Jobs(p.name)
+    if jobs and jobs > 0 then facts[#facts + 1] = L["Jobs done here: %d"]:format(jobs) end
+    -- the places within: the ones this character has not found yet are faint
+    local subs = {}
+    for name in pairs(p.subs) do subs[#subs + 1] = name end
+    table.sort(subs)
+    local where = {}
+    for i = 1, math.min(S.SUBS, #subs) do
+        local name = subs[i]
+        where[#where + 1] = (my and my.subs[name]) and name or Muted(name)
+    end
+    if #subs > S.SUBS then where[#where + 1] = Muted(L["and %d more"]:format(#subs - S.SUBS)) end
+    -- who lives here, and what you took here
+    local names = {}
+    for i = 1, math.min(S.LIVES, #lives) do names[#names + 1] = lives[i].name end
+    if #names > 0 then
+        lore[#lore + 1] = L["Lives here: %s"]:format(table.concat(names, ", ") .. (#lives > S.LIVES and ", ..." or ""))
+    end
+    local seen = ns.db.guideSeen
+    local took = {}
+    for id, places in pairs(type(seen) == "table" and type(seen.items) == "table" and seen.items or {}) do
+        local n = type(places) == "table" and tonumber(places[key])
+        if n and n > 0 and ns.Guide.Gathered(ns.Guide.Kind(id)) then took[id] = n end
+    end
+    local gathered = {}
+    for _, t in ipairs(Most(took, 4, ns.Guide.Name)) do gathered[#gathered + 1] = ("%s (%d)"):format(t.name, t.n) end
+    if #gathered > 0 then lore[#lore + 1] = L["Gathered here: %s"]:format(table.concat(gathered, ", ")) end
+    local log = ns.db.fishLog
+    local fished = type(log) == "table" and type(log.zones) == "table" and log.zones[p.name]
+    local catches = type(fished) == "table" and tonumber(fished.n) or 0
+    if catches > 0 then lore[#lore + 1] = L["Fish caught here: %d"]:format(catches) end
+    local Sl = ns.Sellers
+    if Sl and Sl.All then
+        local who = {}
+        for _, seller in pairs(Sl.All()) do
+            if seller.zone == p.name and type(seller.name) == "string" then who[#who + 1] = seller.name end
+        end
+        table.sort(who)
+        if #who > 0 then
+            lore[#lore + 1] = L["Merchants met here: %s"]:format(table.concat(who, ", ", 1, math.min(4, #who))
+                .. (#who > 4 and ", ..." or ""))
+        end
+    end
+    return { name = p.name, icon = row.icon, facts = Join(facts), head = #where > 0 and L["Places within"] or nil,
+             where = Join(where), lore = Join(lore) }
+end
+
+S.places = {
+    filters = { L["everything"], L["visited by you"], L["not yet by you"] },
+    orders = { L["By name"], L["By latest visit"] },
+    List = function(alt, filter)
+        local mine = J.Mine().places
+        local out = {}
+        for key, p in pairs(J.Data().places) do
+            local my = mine[key]
+            if filter == 1 or (filter == 2 and my) or (filter == 3 and not my) then out[#out + 1] = PlaceRow(key, p, my) end
+        end
+        table.sort(out, function(a, b)
+            if alt and a.last ~= b.last then return a.last > b.last end
+            if a.name ~= b.name then return a.name < b.name end
+            return tostring(a.key) < tostring(b.key)
+        end)
+        return out
+    end,
+    Detail = S.PlaceDetail,
+    Summary = function(list, filter, page)
+        local text = L["Known: %d, %d of them visited by you"]:format(Count(J.Data().places), Count(J.Mine().places))
+        if filter ~= 1 then text = text .. "     " .. L["Showing: %s"]:format(page.filters[filter]) end
+        return text
+    end,
+    empty = L["No place yet. Every zone you walk into goes in here, with the places you find within it."],
+}
+
+---------------------------------------------------------------------------
+-- The journal: what was learned lately
+---------------------------------------------------------------------------
+-- A piece of news in words: the name of what it is about, and what was learned
+function S.NewsWords(n)
+    if n.page == "places" then
+        local p = J.Data().places[n.key]
+        if not p then return nil end
+        if n.step == 2 and n.note then return p.name, L["found: %s"]:format(n.note) end
+        return p.name, L["a new place"]
+    end
+    local e = B.Get(n.key)
+    if not e then return nil end
+    if n.step >= 4 then return e.name, L["known fully"] end
+    return e.name, L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
+end
+
+S.journal = {
+    List = function()
+        local out = {}
+        local me = J.Me()
+        for i, n in ipairs(J.Data().news) do
+            local name, what = S.NewsWords(n)
+            if name then
+                local sub = what .. "     " .. J.Day(n.at)
+                if n.who and n.who ~= me then sub = sub .. "     " .. L["by %s"]:format(J.Short(n.who)) end
+                local icon = S.PLACE_ICON
+                if n.page ~= "places" then
+                    local e = B.Get(n.key)
+                    icon = S.CreatureIcon(e, n.step)
+                end
+                out[#out + 1] = { key = i, news = n, name = name, icon = icon, sub = sub }
+            end
+        end
+        return out
+    end,
+    Detail = function(row)
+        local n = row.news
+        local page = S[n.page]
+        local d = page and page.Detail({ key = n.key, icon = row.icon })
+        if not d then return nil end
+        local said = L["Learned %s by %s."]:format(J.Day(n.at), J.Short(n.who))
+        d.facts = Muted(said) .. (d.facts and ("\n" .. d.facts) or "")
+        return d
+    end,
+    Summary = function()
+        local beasts, fully = 0, 0
+        for key in pairs(J.Data().beasts) do
+            beasts = beasts + 1
+            if B.Step(key) >= 4 then fully = fully + 1 end
+        end
+        return L["Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters."]:format(beasts, fully,
+            Count(J.Data().places))
+    end,
+    Activate = function(row, W)
+        local n = row.news
+        if not (n and W) then return false end
+        local page = n.page
+        if page ~= "places" then                                     -- (a creature's page is the one it is on now)
+            local e = B.Get(n.key)
+            page = (e and B.FAUNA[e.tid or 0]) and "fauna" or "bestiary"
+        end
+        W:Show(page, n.key)
+        return true
+    end,
+    verb = L["Open"],
+    empty = L["Nothing learned yet. Fight, gather and travel: the journal fills in as you play."],
+}

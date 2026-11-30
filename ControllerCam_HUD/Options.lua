@@ -127,7 +127,7 @@ for _, label in ipairs({
     "Seconds before chat fades", "Quest list: short objectives", "Gamepad bars put away while fishing",
     "Reduce animations", "Catches and camp buffs across the screen",
     "Quest progress in chat", "Flights: time and countdown", "Flights: a game on the way", "Reminder to drink water", "Water reminder every (minutes)",
-    "Show each chat ad only once", "Hide chat ads from the first time", "Short channel names in chat",
+    "Chat ads", "Channel change notices", "Party and raid tags", "Guild and officer tags", "Public channel tags",
     "Keep what your quests need", "Quest compass", "Quest compass: place",
     "Quest progress to your party", "Show which quests your party shares",
     "Fades: gamepad bars", "Fades: minimap", "Fades: quest list", "Fades: damage meter", "Fades: experience bar",
@@ -204,8 +204,9 @@ local LAYOUT = {
     } },
     { page = "Chat and messages", groups = {
         { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime" },
-        { head = "Names in chat", "Class colours for names in chat", "chatInfo", "chatShort", "chatNames" },
-        { head = "Filters", "chatSpam", "chatRecruit", "chatAdsAll" },
+        { head = "Names in chat", "Class colours for names in chat", "chatInfo", "chatNames" },
+        { head = "Channels", "chatTagGroup", "chatTagGuild", "chatTagPublic", "chatNotices" },
+        { head = "Filters", "chatSpam", "chatAds" },
         { head = "Error messages", "quietErrors", "quietNotReady" },
     } },
     { page = "Quests and map", groups = {
@@ -214,7 +215,7 @@ local LAYOUT = {
         { head = "Quest compass", "compass", "compassPlace" },
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
-        { head = "Map", "mapCoords" },
+        { head = "Map", "mapCoords", "dungeonMaps" },
     } },
     { page = "Flights", groups = {
         { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy" },
@@ -237,7 +238,7 @@ local LAYOUT = {
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame" },
-        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideLook", "guideFills", "guideFullText", "guideScale" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },

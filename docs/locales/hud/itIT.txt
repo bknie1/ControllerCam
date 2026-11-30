@@ -48,7 +48,7 @@ con una canna da pesca in mano: il tuo tasto di interazione per lanciare la lenz
 Diario di pesca
 ogni cattura viene scritta nel tuo diario di pesca: quante di ogni tipo, dove l'hai presa la prima volta, e un peso inventato per divertimento con il tuo record per ciascuna (/cchud journal lo apre)
 Guida da campo
-un libro di tutto ciò che incontri: ogni pesce, erba, minerale, pelle e stoffa, e qualsiasi altro oggetto che saccheggi o porti, con dove l'hai preso, a cosa serve, chi lo vende e quanto rende. La pagina Denaro sceglie cosa vale il tuo tempo: cosa vendere di ciò che hai, cosa raccogliere con le tue abilità, cosa creare con le tue ricette, ciascuno con i suoi motivi (/cchud guide la apre)
+un diario di tutto ciò che impari giocando: le creature che combatti (più ne sconfiggi, più impari sulla loro specie), i luoghi che percorri, ogni pesce, erba, minerale, pelle e stoffa, e ogni altro oggetto che raccogli o porti, con dove l'hai ottenuto, a cosa serve, chi lo vende e quanto rende. Condiviso dai tuoi personaggi. La sua pagina Denaro sceglie ciò che vale il tuo tempo: cosa vendere di ciò che possiedi, cosa raccogliere con le tue abilità, cosa creare con le tue ricette, ognuno con le sue ragioni (/cchud guide la apre)
 Interfaccia di pesca
 con una canna da pesca tra le mani: i pesci dell'acqua in cui ti trovi (quelli che non hai ancora preso qui restano nascosti), la tua abilità di pesca e ciò che aggiunge la tua esca, quanti ne hai presi e quanti sono scappati, quanto dura la tua esca, e le tue ultime catture
 Narrazione: personaggi nelle finestre
@@ -67,6 +67,8 @@ Gioco di volo: facile
 i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
+Mappe delle spedizioni
+dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione, al piano in cui eri l'ultima volta. Un pulsante nell'angolo della mappa mostra la mappa di qualsiasi spedizione ovunque tu sia, e torna indietro. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
@@ -662,22 +664,34 @@ Nome Cognome
 Nome C.
 N.C.
 N. Cognome
+Breve
+Nascosto
+Del gioco
+Una riga
+Tutti
+Una volta
+Nessuno
+lasciato %s
 %d messaggi nascosti come spam da quando hai effettuato l'accesso.
 %d di questi erano reclutamenti di gilda ripetuti.
 Icona di classe e livello nella chat
 l'icona di classe e il livello di un giocatore tra parentesi quadre davanti al suo nome, quando il gioco ce li fa conoscere. Riscrive le righe della chat del gioco: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
-Nomi dei canali brevi nella chat
-il canale davanti a una riga, abbreviato: [P] gruppo, [PL] capogruppo, [G] gilda, [O] ufficiale, [R] incursione, [RL] capo incursione, [I] istanza, e un canale numerato col suo numero e l'iniziale: [1.G] General, [2.T] Trade, [3.D] LocalDefense. Riscrive le righe della chat del gioco: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
+Etichette di gruppo e incursione
+l'etichetta davanti alle righe di gruppo, incursione e istanza: Completo come la scrive il gioco, Breve ([P], [PL], [R], [RL], [RW], [I], [IL]) o Nascosto (il colore della riga le distingue comunque). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
+Etichette di gilda e ufficiali
+l'etichetta davanti alle righe di gilda e ufficiali: Completo come la scrive il gioco, Breve ([G], [O]) o Nascosto (il colore della riga le distingue comunque). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
+Etichette dei canali pubblici
+l'etichetta davanti a Generale, Commercio e agli altri canali numerati: Completo come la scrive il gioco, Breve (numero e prima lettera: [1.G] General, [2.T] Trade, [3.D] LocalDefense) o Nascosto (i canali pubblici di solito hanno lo stesso colore, quindi non saprai quale ha parlato). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
+Avvisi di cambio canale
+le righe di canale cambiato, raggiunto o lasciato che il gioco scrive mentre viaggi: quelle del gioco, raccolte in una riga (clicca lì su un canale per parlarci) o nascoste. Gli avvertimenti su un canale, come una password errata o un'espulsione, si vedono sempre
 Come appaiono i nomi in chat
 un nome con cognome come Nome Cognome, Nome C. (Jory Spleeneater come Jory S.), N.C. (J.S.) o N. Cognome (J. Spleeneater); un nome senza cognome resta com'è. Un sussurro o un clic destro raggiunge sempre il nome intero. I nomi abbreviati riscrivono le righe della chat: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, scegli Nome Cognome
 Dimensione del testo della chat
 la dimensione del testo delle finestre di chat, in punti: 20 va bene per una TV dall'altra parte della stanza (con i nomi abbreviati anche 22), 0 tiene la dimensione del gioco (l'impostazione del gioco non viene toccata)
 Nascondi venditori di oro e annunci ripetuti
 i messaggi che vendono oro o servizi con un indirizzo web, e lo stesso messaggio ripetuto da un giocatore, vengono nascosti (mai quelli del tuo gruppo, gilda o amici)
-Mostra ogni annuncio in chat una sola volta
-nei canali pubblici il reclutamento di gilda e gli annunci di vendita, acquisto e servizi compaiono la prima volta e poi non più finché non rientri o ricarichi. Un annuncio quasi uguale parola per parola conta come lo stesso; uno diverso dello stesso venditore compare ancora (mai nascosti quelli di gruppo, gilda o amici)
-Nascondi gli annunci in chat dalla prima volta
-il reclutamento di gilda e gli annunci di vendita, acquisto e servizi nei canali pubblici non compaiono mai, nemmeno una volta. Cercare un gruppo non è un annuncio (gruppo, gilda e amici non vengono mai nascosti)
+Annunci in chat
+reclutamento di gilde e annunci di vendita, acquisto e servizi nei canali pubblici. Tutti li lascia come sono. Una volta fa passare ognuno la prima volta, poi lo nasconde finché non accedi di nuovo o ricarichi; un annuncio quasi identico conta come lo stesso. Nessuno li ferma prima che arrivino in chat. Cercare un gruppo non è un annuncio, e il tuo gruppo, la tua gilda e i tuoi amici non vengono mai nascosti
 elenca i messaggi della chat nascosti come spam di recente
 Un volo è un buon momento per farlo.
 Stai giocando da %s.
@@ -913,6 +927,7 @@ Cosa sfuma
 Quali riquadri
 Finestra della chat
 Nomi in chat
+Canali
 Filtri
 Messaggi di errore
 Elenco missioni
@@ -1242,6 +1257,26 @@ In volo, destinazione sconosciuta
 %s: durata del volo imparata, %s
 Atterraggio anticipato: %s, circa %s
 Atterraggio anticipato al prossimo punto di volo
+pioggerella
+pioggia
+pioggia battente
+neve leggera
+neve
+neve fitta
+vento di sabbia
+una tempesta di sabbia
+sereno
+bel tempo e sereno
+una notte serena
+Il rapporto da %s dice: %s.
+%s in vista. Secondo il rapporto, laggiù: %s.
+Notizie da %s: %s.
+In arrivo a %s. Dicono: %s.
+Il maestro di volo aveva notizie da %s: %s.
+Quasi a %s. L'ultimo rapporto diceva: %s.
+Nessuna notizia fresca da %s. Di solito: %s.
+Oggi nessuno ha riferito di %s. Di solito lì: %s.
+%s tra poco. Nessun rapporto, ma di solito: %s.
 fresco e freddo, neve sotto i piedi e il fiato sospeso nell'aria
 un freddo pungente, con un vento dalle vette che trova ogni fessura dell'armatura
 caldo e umido, un'aria così densa da poterla bere
@@ -1263,7 +1298,7 @@ aria calda e umida, e l'odore della palude
 Voli: la tua cavalcatura lungo la barra
 un grifone, un cavaliere del vento o un pipistrello (quello che ti ha dato il maestro di volo) plana lungo la barra del volo verso dove atterri
 Voli: il tempo all'arrivo
-all'atterraggio, la chat dice com'è l'aria dove arrivi, com'è di solito il luogo (caldo e umido a Rovotorto, neve sotto i piedi a Dun Morogh), e l'ora del giorno
+nell'ultimo mezzo minuto di volo il tuo personaggio dice cosa riporta del tempo il rapporto dal luogo dove atterri: il meteo del gioco stesso lì una volta che ci sei sopra, oppure com'è di solito il luogo (caldo e umido a Rovotorto, neve sotto i piedi a Dun Morogh). Sullo schermo con la narrazione attiva, altrimenti in chat con l'ora del giorno
 elenca le rotte di volo di cui si conosce la durata
 portata della rete da %d a %d
 da %d a %d reti alla volta
@@ -1378,26 +1413,103 @@ Creato con la tua abilità %s.
 Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
 Cosa rende, secondo i prezzi visti l'ultima volta alla casa d'aste.
 %d cose che potresti raccogliere non hanno ancora un prezzo.
-Denaro
-Erbe
+Novità nella tua guida da campo: %s.
+Novità della guida da campo
+una riga in chat quando la tua guida da campo impara qualcosa: la specie e la dimora di una creatura, le sue abitudini, ciò che porta con sé, un luogo nuovo. Trattenuta finché il combattimento non è finito
+cos'è e dove vive
+le sue abitudini
+ciò che porta con sé
+Élite
+Raro
+Élite raro
+Boss
+Spedizione
+Campo di battaglia
+Arena
+Livello ??
+Livello %d
+Livello da %d a %d
+vista, non ancora affrontata
+Sconfitte: %d
+Vista una volta, non ancora affrontata.
+Vista %d volte, non ancora affrontata.
+Di una specie che il gioco non nomina
+Sconfitte: %d, %d delle quali da te
+Stirpe: %s, %d tipi conosciuti, %d di loro sconfitti
+Ti ha ucciso una volta.
+Ti ha ucciso %d volte.
+Incontrata la prima volta il %s, sconfitta l'ultima volta il %s.
+Sconfiggine altre %d per conoscerla del tutto.
+Sconfiggine altre %d per scoprire %s.
+Conta anche la sua stirpe: ogni %d sconfitti vale uno in più.
+qui
+Lancia: %s
+Sconfiggerle ha cambiato la tua reputazione: %s
+Portava, su %d che hai saccheggiato: %s
+Preso dal suo corpo: %s
+Vista l'ultima volta
+Dove vive
+Conosciute: %d, %d del tutto
+In mostra: %s
+tutto
+sconfitte da te
+non ancora affrontate
+Per nome
+Per più sconfitte
+Nessuna creatura incontrata finora. Ognuna che vedi finisce qui, e ognuna che sconfiggi ti insegna di più sulla sua specie.
+Nessuna bestia incontrata finora. I lupi, i cinghiali e i conigli che incontri finiscono qui.
+%d luoghi al suo interno
+visitato una volta
+visitato %d volte
+non ancora da te
+Sei arrivato qui la prima volta il %s, al livello %d.
+Sei arrivato qui la prima volta il %s.
+Visitato una volta
+Visitato %d volte
+Non ancora visitato da questo personaggio: ciò che c'è qui l'hanno imparato gli altri tuoi.
+Creature qui: livello %d
+Creature qui: livello da %d a %d
+Lavori svolti qui: %d
+e altri %d
+Vive qui: %s
+Raccolto qui: %s
+Pesci pescati qui: %d
+Mercanti incontrati qui: %s
+Luoghi al suo interno
+visitati da te
+Per ultima visita
+Conosciuti: %d, %d visitati da te
+Ancora nessun luogo. Ogni zona in cui entri finisce qui, con i luoghi che vi trovi.
+trovato: %s
+un luogo nuovo
+conosciuta del tutto
+ora sai: %s
+da %s
+Imparato il %s da %s.
+Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
+Apri
+Ancora niente di imparato. Combatti, raccogli e viaggia: il diario si riempie mentre giochi.
+Diario
+Bestiario
+Fauna
+Flora
 Minerale
+Luoghi
 Pelli
 Stoffa
 Oggetti
-tutto
+Denaro
 alla portata della tua abilità
 raccolto da te
 Per sentito dire: ciò che i raccoglitori raccontano del vecchio mondo. Ciò che raccogli tu lo corregge.
-Ciò che hai incontrato: %d
-In mostra: %s
 Dove
+Ciò che hai incontrato: %d
 Qui non c'è ancora niente da mostrare.
 Pagina
 Più avanti
 Lettera
-Per nome
-Per prezzo
 Mostra: %s
+Per prezzo
 Attiva prima la lista di raccolta nelle opzioni dell'HUD.
 La guida da campo non ha niente con quel nome.
 La Guida da campo è sotto il menu di gioco: pesci, erbe, minerali e pelli, dove si trova ciascuno e cosa rende. Oppure dalle un pulsante tutto suo nelle assegnazioni dei tasti del gioco.
@@ -1406,10 +1518,10 @@ la guida da campo si apre su tutto lo schermo, disegnata più grande; disattivat
 Testo della guida da campo a schermo intero
 quanto più grandi vengono disegnati testo, righe e icone della guida da campo quando riempie lo schermo, in percentuale della loro dimensione in finestra
 Aspetto della guida da campo
-la pagina scura dell'HUD, oppure pergamena con inchiostro scuro, come i libri e le pagine delle missioni del gioco
+un libro: la pergamena del libro degli incantesimi del gioco con inchiostro scuro, come il suo diario e il suo libro degli incantesimi; oppure la pagina scura dell'HUD
 Dimensione della guida da campo
 quanto grande viene disegnata la guida da campo, in percentuale della scala dell'interfaccia del gioco (100 è la dimensione delle finestre del gioco)
-apre o chiude la guida da campo: pesci, erbe, minerale e pelli, dove si trova ciascuno e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto
+aprire o chiudere la guida da campo: le creature incontrate, i luoghi percorsi, ogni pesce, erba, minerale e pelle, dove si trova e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto, creatura o luogo
 Nessun posto libero sulle barre del controller. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
 Questo gioco non ha barre del controller per la Guida da campo. La aprono la sua macro o il suo tasto assegnato.
 Non c'è posto per un'altra macro, quindi la Guida da campo non ha ancora un pulsante.
@@ -1421,6 +1533,55 @@ La Guida da campo è già sulla tua barra, pagina %d: %s.
 Pulsante della guida da campo sulla barra
 una volta per personaggio, una macro della guida da campo va nel primo posto libero delle barre del controller; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud guidebar la rimette)
 mette il pulsante della Guida da campo nel primo posto libero delle barre del controller (nulla viene spostato o sovrascritto)
+Sala dei Thane
+Rovine di Lordaeron
+Sito di scavo: Paludi
+Roccaforte di Krol'dok
+Città di Dalaran
+Fogne di Dalaran
+La Città Sommersa
+Atal'Byzal
+Prigione di Alcaz
+Blocco principale
+Blocco di massima sicurezza
+Fortezza di Fauci Nere
+Bosco di Fauci Nere
+Grotta Purulenta
+Profondità del Bosco Caduto
+Profondità degli Anziani
+Profondità della Tana
+Profondità della Magia Proibita
+Terrazza del Plasmatore
+Ghiaione Prismatico
+Baratro di Fuocofuria
+Miniere della Morte
+Caverne dei Lamenti
+Forte di Zannascura
+La Prigione
+Abissi Oscuri
+Gnomeregan
+Kraal di Lamaspina
+Monastero Scarlatto
+Tumuli di Lamaspina
+Uldaman
+Zul'Farrak
+Maraudon
+Tempio di Atal'Hakkar
+Profondità di Roccianera
+Guglia di Roccianera
+Maglio Infausto
+Est
+Nord
+Ovest
+Scholomance
+Stratholme
+Antro di Onyxia
+Piano %d
+Mappa di %s, %s
+La mappa del gioco stesso
+Spedizioni
+Mappa della spedizione
+Mappa del mondo
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
@@ -1949,6 +2110,37 @@ Perché mai lasciare indietro una cosa così?
 Qualcuno l'avrà pur cercata.
 È venuta su dal fondo. A chi sarà caduta?
 Una cassa appesa alla lenza. Che ci sarà dentro?
+Arriva la pioggia. Entro un'ora la strada sarà fango.
+Le prime gocce. Da qualche parte un contadino ne è contento.
+Pioggia. D'un tratto tutto odora di terra bagnata.
+Ha cominciato a piovere. Chi ha un tetto sotto cui ripararsi, qui fuori?
+Pioggia sulle foglie, poi su tutto il resto.
+Che acquazzone. Non si sente quasi nient'altro.
+Piove a catinelle. Ogni sentiero adesso è un ruscello.
+Tutto fradicio in un minuto. Ci sarà qualcosa di asciutto in queste borse stanotte?
+Un vero temporale. Gli animali si sono zittiti tutti.
+Neve che cade lieve. Il mondo tace sotto di lei.
+Fiocchi di neve sulla manica. Dicono che non ce ne siano due uguali.
+Nevica. Ora sarà facile seguire le tracce, e farsi seguire.
+Neve nel vento. Quanto fa freddo qui di notte?
+Scende la neve. Sotto, tutto sembra più nuovo.
+Una vera bufera di neve. Si vede a stento a pochi passi.
+La neve arriva di traverso. Dove ci si ripara, qui fuori?
+Bianco da ogni parte. Da che parte era la strada?
+Sabbia nel vento. Si infila dappertutto.
+Arriva una tempesta di sabbia. Occhi bassi, bocca chiusa.
+Già sabbia tra i denti. Come fa la gente di qui a sopportarlo?
+L'orizzonte si è fatto marrone. Arriva la sabbia.
+Ha smesso di piovere. Tutto gocciola e luccica.
+Si rasserena. L'aria sa di pulito.
+La pioggia è finita. Ora le pozzanghere hanno dentro il cielo.
+Le nuvole si aprono. Che bella lavata.
+Ha smesso di nevicare. Non un suono da nessuna parte.
+La neve si è calmata. Ora si vedrà ogni impronta.
+Non nevica più. Il freddo però resta.
+La sabbia si è posata. L'orizzonte è tornato.
+Il vento è calato. Mezzo deserto è venuto con me negli stivali.
+La tempesta di sabbia è passata. Tutto è di una sfumatura più gialla.
 Una caverna di fuoco proprio sotto Orgrimmar. Chi sta sopra ci pensa mai?
 La Lama Ardente si è sistemata quaggiù, con un'intera città sopra la testa.
 I Defias hanno fatto di una vecchia miniera un covo, con spazio per una nave.
@@ -2015,10 +2207,25 @@ E fanno %d ritrovamenti così da quando tengo il conto.
 %s è a terra.
 Di nuovo %s. E fanno %d volte.
 Questo scontro lo conosco. E fanno %d volte.
-%s. Nel mio diario ci sono %d catture da qui.
+oggi stesso, poco fa
+ieri
+qualche giorno fa
+circa una settimana fa
+qualche settimana fa
+mesi fa
+Di nuovo a %s. L'ultima volta è stata %s.
+Ancora %s. L'ultima volta qui: %s.
+Eccomi di nuovo: %s. Ultimo passaggio: %s.
+Di nuovo a %s. L'ultima volta è stata %s, ed ero di livello %d.
+Ancora %s. L'ultima volta qui: %s, al livello %d.
+Ho lavorato parecchio per la gente di qui.
+Ho fatto qualche lavoro per la gente di qui.
+Ho fatto un lavoro per la gente di qui.
+E ho passato un bel po' a pescare.
+%s. Catture da qui nel mio diario: %d.
 %s: %d incarichi fatti qui da quando tengo il conto.
 Commenti del tuo personaggio
-ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva
+ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo, un cambio del tempo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva
 %d assorbiti
 Elenco a destra
 Uno al centro
@@ -2035,8 +2242,16 @@ In questo momento non gli viene in mente nessuna storia.
 Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.
 Storia: pausa, riprendi o raccontane una ora
 Storia: non ora
+Non è ancora stato mostrato nulla da segnare.
+Segnato: %s
+Per ora non c'è altro da pensare su questo posto.
+Questo personaggio ora non ha ascoltato nessuna delle storie.
+Prova delle storie: attiva. Le storie arrivano molto prima, anche a piedi, e ognuna viene annotata per rileggerla. /cchud storytest flag <una nota> segna l'ultima; /cchud storytest off la termina.
+Prova delle storie: disattivata. Le storie tornano al loro ritmo solito.
+La prova delle storie è attiva: /cchud storytest off la termina.
 mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora
 ferma la storia in corso e rimanda le storie di mezz'ora
+provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte
 ottenuto
 ottenuto da un altro oggetto
 non ancora ottenuto

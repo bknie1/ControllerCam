@@ -153,4 +153,53 @@ S.Shelf("Windshaper", {
       "At home the ruins of Falaath Village are a thing people walk past, not a thing they explain. Ask, and the talk turns to the weather, which among my people can take up the whole afternoon.",
       "So all there is to tell is what anyone can see from the path: walls without roofs, doorways the wind goes through as it likes, grass where the floors were. The wind seems as much at home there as anywhere.",
       ask = "When a place empties, do its debts leave with the people, or stay with the stones?" },
+
+    { id = "hollow_child", title = "The Child in the Wind Hollow", at = "Shen'dar Highlands",
+      "In Shen'dar Village they tell of a child who followed the galestriders up onto the Highlands one spring, only to see where they went, and was still up there when the gale rose.",
+      "The whole village went up after dark with lamps. The wind on the Highlands that night was loud enough to lean on, and every voice calling the child's name was torn off the ridge before it had gone ten paces.",
+      "They found the child at first light, curled asleep in a wind hollow, out of the gale. Warm, dry, and cross to be woken. The hollow had been singing all night, the child said, and had let nothing else in.",
+      "Every telling ends with the family going back up a few days later to leave something at the mouth of the hollow. What they left changes with the teller. That they went back never does.",
+      ask = "What do you leave for a place that kept someone safe all night and asked for nothing?" },
+
+    { id = "still_night", title = "The Still Night",
+      "Children at home frighten each other with the tale of the still night. Nobody claims it ever happened. It is told the way other peoples tell of things under the bed: in a whisper, with the lamp turned low.",
+      "In the tale, one evening the wind simply stops. The flags hang. The cirrusflies come down out of the air and sit in the grass. The wind hollows, which have never once been silent, have nothing to say.",
+      "Everyone goes outside and waits. Nobody speaks, because nobody wants to be the one who is heard. And then, the teller whispers, somewhere on the isle a single voice asks the wind for something, and does not say thank you.",
+      "The tale stops there, every time. The child always asks what happened next, and the teller always says, “Well, the wind came back, didn't it? Listen.” And outside it is blowing, as it always is.",
+      ask = "Why would a people frighten their children with a world that simply goes quiet?" },
+
+    { id = "prideclaw_rule", title = "Prideclaw Manners", at = "Shadowgale Forest",
+      "Every child raised near Shadowgale learns the prideclaw rule before being let under the trees: never turn your back on one, and never look it in the eye. Children point out that this leaves very little to do.",
+      "The old answer is to watch its paws, walk backwards slowly, and thank it for its patience. Whether the thanks helps, nobody has ever properly tested. Nobody has ever been willing to leave it out, either.",
+      ask = "Is a thanks given out of fear any less a thanks?" },
+
+    { id = "shrieking", title = "The Shrieking Contest",
+      "Back home the young hold a shrieking contest when the shrieklings are calling: whoever best copies their cry is the winner, and the shrieklings themselves, so everyone agrees, are the judges.",
+      "If they answer, it was a good call. If they fly off, it was better. One year a child's call sent every shriekling out of Shadowgale at once, and the elders closed the contest for the season. The child is still proud of it.",
+      ask = "Is a perfect imitation a compliment to the creature, or an insult?" },
+
+    { id = "ragefire", title = "Fire Under the City", at = 1454,
+      "An orc shaman in the Valley of Wisdom told me something about Orgrimmar I had not expected. Under the city, under the rock itself, there is a chasm full of fire, and it was there long before any orc arrived.",
+      "Fire spirits live down there, he said, and worse things than spirits. A cult has crept in among them: orcs who still follow the demons the rest of the Horde turned away from. They meet in the heat, where the guards do not go.",
+      "I asked why anyone would build a city on top of such a thing. He laughed and said the Warchief knew exactly what was down there. You keep a fire where you can watch it, he said, not where it can watch you.",
+      "Shamans go down now and then, he told me, not to fight but to speak with the fire that has no part in the cult's business. Not friendship, he said. Only being a decent neighbour to something that could burn the house down.",
+      ask = "Is living above a fire you have agreed not to quarrel with a kind of peace, or a kind of debt?" },
+
+    { id = "two_banners", title = "Two Banners, Explained", at = 1412,
+      "In the first days in Mulgore, an old tauren at Bloodhoof Village took it on himself to explain the world to a few of us newly come. He did it with pebbles on a flat stone, the way one sets out a game for children.",
+      "Here were the orcs, he said, from another world entirely. Here the trolls of the coast, and here his own people. Here the dead who walk and talk, far to the north across the sea. These stood together, and that was the Horde.",
+      "Then he set out the others: humans, dwarves, gnomes, the night elves of the forests. That was the Alliance. The two heaps sat a hand's width apart. The space between them, he said, was where most of the trouble lived.",
+      "Then a gust came off the plain and rolled both heaps into the grass together. The old tauren watched them go, said that was about right, and went to find his pipe. Nobody went after the pebbles.",
+      ask = "Does a wind that blows over both sides owe anything to either?" },
+
+    { id = "thunder_lizards", title = "The Lizards That Carry Storms", at = 1413,
+      "A tauren scout in the Barrens told me the thunder lizards there carry storms in their hides, and pointed one out far off, grazing, with sparks crawling along its back like fleas.",
+      "I asked whether the storm belonged to the lizard or the lizard to the storm. He said nobody had ever asked him that, that he would be thinking about it all week now, and that he did not thank me for it.",
+      ask = "When a creature carries weather on its back, which of them does the weather answer to?" },
+
+    { id = "flutterfly_year", title = "The Year of Flutterflies", at = "Gustberry Lowlands",
+      "The old ones in the Lowlands talk about a summer when the flutterflies came in such numbers that the fields looked as if they were moving. Nobody could walk a row without wearing a few of them home.",
+      "Some said it meant a good harvest, and it was one. Some said it meant the wind was pleased, and nobody could prove otherwise. One farmer said it meant the flutterflies had found something good to eat, and was asked to keep that to himself.",
+      "The children of that summer are grown now, and every one of them, they say, still stops to let a flutterfly settle before brushing it off. It is not a custom. Nobody taught it. They simply all do it.",
+      ask = "Can a single summer leave its mark on a whole crop of children without anyone meaning it to?" },
 })

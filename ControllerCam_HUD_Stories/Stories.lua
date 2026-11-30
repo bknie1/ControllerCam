@@ -37,7 +37,7 @@ S.ALOUD = 0.3                -- how often a thought comes with a word out loud
 S.CAMP_TALE = 0.5            -- by the fire: a tale this often, else a word on the day
 S.SHORT = 3                  -- a tale for the road or the water has at most this many passages
 S.FLIGHT_MOST = 80           -- a flight of unknown length: a tale no longer than this (seconds)
-S.LANDING = 8                -- a tale is over this long before a flight lands
+S.LANDING = 35               -- a tale is over this long before a flight lands (the weather report comes in the last half minute)
 S.SNOOZE = 1800              -- /cchud storylater: this long
 S.AGAIN = 30 * 86400         -- a place's thoughts, all had, rest this long before they come round again
 S.HERE = 0.7                 -- how often a tale about the place you are in goes first
@@ -230,7 +230,7 @@ function S.Script(t)
     local lines = {}
     for i = 1, #t do lines[i] = { kind = "tale", text = t[i], title = i == 1 and t.title or nil } end
     if t.ask then lines[#lines + 1] = { kind = "thought", text = t.ask } end
-    return { lines = lines }
+    return { lines = lines, key = t.key }
 end
 
 -- How long a tale takes to tell (seconds)
@@ -342,10 +342,11 @@ function S.Think(occasion)
     local C = ns.Commentary
     if not (C and C.On()) then return false end
     local thought, heard
-    if occasion == "ride" and Roll() < S.PLACE then thought, heard = S.PlaceLine() end
-    thought = thought or S.Line("thought", occasion)
+    local afoot = occasion == "ride" and not ns.Yes(Try(IsMounted))       -- (rehearsing: the road's lines are a rider's)
+    if occasion == "ride" and (afoot or Roll() < S.PLACE) then thought, heard = S.PlaceLine() end
+    if not afoot then thought = thought or S.Line("thought", occasion) end
     if not thought then return false end
-    local said = Roll() < S.ALOUD and S.Line("said", occasion) or nil
+    local said = not afoot and Roll() < S.ALOUD and S.Line("said", occasion) or nil
     if not C.Say({ said = said, thought = thought, rank = C.RANK.LESSER }) then return false end
     if heard and not Fighting() then heard() end
     C.roadAt = GetTime()                                 -- (the commentary's own thoughts of the road wait their turn)
@@ -357,6 +358,7 @@ end
 ---------------------------------------------------------------------------
 local function OnTaxi() return ns.Yes(Try(UnitOnTaxi, "player")) end
 local function Mounted() return ns.Yes(Try(IsMounted)) end
+local function Riding() return Mounted() or S.rehearsing == true end          -- (rehearsing: on foot as well)
 local function AtWater()
     local f = rawget(_G, "ControllerCamHUD_FishPanel")
     return f ~= nil and ns.ShownPlain(f)
@@ -380,7 +382,7 @@ function S.Moment()
     if OnTaxi() then return "flight" end
     if ByTheFire() then return "camp" end
     if AtWater() then return "water" end
-    if Mounted() then return "ride" end
+    if Riding() then return "ride" end
     return nil
 end
 
@@ -412,7 +414,9 @@ function S.Step()
             did.opening = true
             if Roll() < S.OPEN and S.Exchange("flight", OnTaxi) then return end
         end
-        if not did.tale and t >= S.WAIT.flight and Since(S.lastTale) >= S.FLIGHT_EVERY then
+        if (not did.tale or S.rehearsing) and t >= S.WAIT.flight and Since(S.lastTale) >= S.FLIGHT_EVERY
+                and Since(did.tried) >= 10 then                    -- (rehearsing: as many as the flight has time for)
+            did.tried = now
             did.tale = true
             local left = S.FlightLeft()
             local tale = S.PickTale(left and (left - S.LANDING) or S.FLIGHT_MOST, nil, true)
@@ -429,7 +433,7 @@ function S.Step()
             if not (tale and S.Tell(tale, "camp", ByTheFire)) then S.Exchange("rest", ByTheFire) end
         end
     elseif moment == "water" or moment == "ride" then
-        local alive = moment == "water" and AtWater or Mounted
+        local alive = moment == "water" and AtWater or Riding
         if moment == "ride" and not Moving() then return end
         if t >= S.WAIT[moment] and Since(S.lastTale) >= S.TALE_EVERY and Since(did.tried) >= 60 then
             did.tried = now
@@ -487,6 +491,141 @@ ns.RegisterCommand("story", function() S.Toggle() end, "/cchud story",
 ns.RegisterCommand("storylater", function() S.Later() end, "/cchud storylater",
     "stop the story being told and put stories off for half an hour")
 
+---------------------------------------------------------------------------
+-- Rehearsal (/cchud storytest): for trying the lines out, not for playing with. Everything comes far sooner
+-- (S.REHEARSAL), on foot as well as in the saddle (thoughts of the place only: the road's are a rider's), and
+-- as many tales to a flight as it has time for. Whatever your character says or thinks is written down
+-- (storyLog, the last S.LOG_MOST, with where it was), to be read back after a /reload; "flag <a note>" marks
+-- the last one. Kept until it is switched off, with a reminder at each login.
+---------------------------------------------------------------------------
+S.REHEARSAL = {
+    stories = { WAIT = { flight = 8, camp = 4, ride = 20, water = 30 }, TALE_EVERY = 90, FLIGHT_EVERY = 20,
+                THOUGHT_EVERY = { ride = 40, water = 60 }, SETTLE = 10, OPEN = 1, CAMP_TALE = 1, PLACE = 0.8 },
+    commentary = { AMBIENT = 40, RETURN = 1, ARRIVE_ALOUD = 0.5, SUB_CHANCE = 1, SUB_EVERY = 30 },
+}
+S.LOG_MOST = 300
+
+ns.RegisterSaved("storyTest", function(v) return v == true or nil end)
+ns.RegisterSaved("storyLog", function(old)
+    local out = {}
+    for _, e in ipairs(type(old) == "table" and old or {}) do
+        if type(e) == "table" and type(e.lines) == "table" then out[#out + 1] = e end
+    end
+    while #out > S.LOG_MOST do table.remove(out, 1) end
+    return out
+end)
+
+local function Text(v)
+    v = ns.Plain(v)
+    return type(v) == "string" and v ~= "" and v or nil
+end
+
+-- Written down: how it was shown ("stage" or "card"), the tale's key where it was one, and its lines
+function S.Log(how, lines, key)
+    if not (S.rehearsing and #lines > 0) then return end
+    local log = ns.db.storyLog
+    if type(log) ~= "table" then log = {}; ns.db.storyLog = log end
+    local map, zone, sub = S.Where()
+    local where = (zone or "?") .. (sub and sub ~= zone and (" / " .. sub) or "") .. (map and (" (" .. map .. ")") or "")
+    log[#log + 1] = { at = Text(Try(date, "%Y-%m-%d %H:%M")) or "", where = where, how = how, key = key,
+                      moment = S.moment, lines = lines }
+    while #log > S.LOG_MOST do table.remove(log, 1) end
+end
+
+-- The stage and the commentary's card are listened to while rehearsing (once wrapped, only then written down)
+local function Listen()
+    if S.listening then return end
+    S.listening = true
+    local G, C = ns.Stage, ns.Commentary
+    if G and G.Play then
+        local play = G.Play
+        G.Play = function(script, ...)
+            local ok = play(script, ...)
+            if ok and S.rehearsing and type(script) == "table" and type(script.lines) == "table" then
+                local lines = {}
+                for _, l in ipairs(script.lines) do
+                    local text = Text(l.text)
+                    if text then lines[#lines + 1] = tostring(l.kind) .. ": " .. text end
+                end
+                S.Log("stage", lines, script.key)
+            end
+            return ok
+        end
+    end
+    if C and C.Say then
+        local say = C.Say
+        C.Say = function(r, ...)
+            local ok = say(r, ...)
+            if ok and S.rehearsing and type(r) == "table" then
+                local lines = {}
+                if Text(r.said) then lines[#lines + 1] = "said: " .. Text(r.said) end
+                if Text(r.thought) then lines[#lines + 1] = "thought: " .. Text(r.thought) end
+                S.Log("card", lines, r.lore)
+            end
+            return ok
+        end
+    end
+end
+
+local function Swap(into, values, kept)
+    for k, v in pairs(values) do kept[k] = into[k]; into[k] = v end
+end
+
+-- Faster, or back to the usual pace
+function S.Rehearse(on)
+    on = on and true or false
+    if on == (S.rehearsing == true) then return end
+    local C = ns.Commentary
+    if on then
+        Listen()
+        S.kept = { stories = {}, commentary = {} }
+        Swap(S, S.REHEARSAL.stories, S.kept.stories)
+        if C then Swap(C, S.REHEARSAL.commentary, S.kept.commentary) end
+    else
+        for k, v in pairs(S.kept.stories) do S[k] = v end
+        if C then for k, v in pairs(S.kept.commentary) do C[k] = v end end
+        S.kept = nil
+    end
+    S.rehearsing = on
+    S.moment = nil                                         -- (the moment is looked at again, as rehearsing sees it)
+end
+
+function S.Test(arg, msg)
+    if not S.English() then ns.Say(L["Stories are written in English only for now."]); return end
+    if not S.On() then ns.Say(L["Stories are off: /cchud stories on (they need the narrative on too)."]); return end
+    local word = (arg or ""):match("^(%S*)")
+    if word == "flag" then
+        local log = ns.db.storyLog
+        local last = type(log) == "table" and log[#log]
+        if not last then ns.Say(L["Nothing has been shown to mark yet."]); return end
+        local note = (msg or ""):match("^%s*%S+%s+%S+%s*(.-)%s*$") or ""
+        last.note = note ~= "" and note or "flagged"
+        ns.Say(L["Marked: %s"]:format(last.lines[#last.lines]))
+    elseif word == "here" then
+        local C = ns.Commentary
+        local line, heard = S.PlaceLine()
+        if not (line and C and C.Say({ thought = line, rank = C.RANK.ROAD })) then
+            ns.Say(L["Nothing more to think about this place for now."])
+            return
+        end
+        heard()
+    elseif word == "reset" then
+        local mine = S.Mine()
+        mine.told, mine.seen, mine.done, mine.heard = {}, {}, {}, 0
+        ns.Say(L["This character has heard none of the stories now."])
+    else
+        local on = ns.Toggle(word, ns.db.storyTest == true)
+        ns.db.storyTest = on or nil
+        S.Rehearse(on)
+        ns.Say(on and L["Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it."]
+            or L["Story rehearsal: off. Stories keep their usual pace."])
+    end
+end
+
+ns.RegisterCommand("storytest", function(arg, msg) S.Test(arg, msg) end,
+    "/cchud storytest [on | off | here | flag <a note> | reset]",
+    "try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again")
+
 function S:Apply(run)
     local want = run and ns.db.stories ~= false and ns.db.narrative ~= false and S.English() and true or false
     if want == (self.running == true) then return end
@@ -494,8 +633,13 @@ function S:Apply(run)
     if want then
         S.moment, S.since, S.did = nil, GetTime(), {}
         driver:SetScript("OnUpdate", Tick)
+        if ns.db.storyTest then
+            S.Rehearse(true)
+            ns.Say(L["Story rehearsal is on: /cchud storytest off ends it."])
+        end
     else
         driver:SetScript("OnUpdate", nil)
+        S.Rehearse(false)
         if S.telling and ns.Stage then ns.Stage.Stop("off") end
     end
 end
@@ -511,6 +655,7 @@ function S.Describe()
         S.Own() and tostring(N.Race()) or "none of its own", table.concat(shelves, ", "), heard, all,
         tostring(S.moment), S.telling and ("telling " .. S.telling.tale.key) or "none being told",
         (S.quietUntil and GetTime() < S.quietUntil) and "; put off" or "")
+        .. (S.rehearsing and ("; rehearsing, %d written down"):format(#(ns.db and ns.db.storyLog or {})) or "")
 end
 
 ns.RegisterModule("stories", S)

@@ -1,0 +1,198 @@
+-- ControllerCam HUD: the field guide's journal (what you learned by playing, kept).
+-- One record for the creatures you fought (Bestiary.lua) and the places you walked (Places.lua):
+--   * what the world is, shared by all your characters: a creature's kind, where it lives, what it carries; a
+--     place's name and the places within it. What one character learned, the others can read.
+--   * what each character did: its own kills, the places it walked and the level it was then.
+--   * the news: the last things the journal learned, for its first page, and a line in chat as it learns them
+--     (the option "Field guide news"; held until a fight is over).
+-- Everything here comes from what you saw and did: nothing is looked up.
+
+local ADDON = ...
+local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
+local L = ns.L
+
+local J = { pending = {} }
+ns.GuideJournal = J
+
+J.NEWS_MOST = 60             -- things learned, kept for the journal's first page
+J.HOLD = 3                   -- seconds the chat line waits for more news to tell with it
+
+ns.RegisterSetting({
+    key = "guideNews", kind = "boolean", default = true, command = "guidenews", section = "Fishing",
+    label = "Field guide news",
+    tip = "a line in chat when your field guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over",
+})
+
+---------------------------------------------------------------------------
+-- Reading what was saved, carefully
+---------------------------------------------------------------------------
+local function Num(v) return tonumber(v) end
+local function Str(v) return (type(v) == "string" and v ~= "") and v or nil end
+local function Key(k) return (type(k) == "number" or (type(k) == "string" and k ~= "")) and k or nil end
+
+-- { [key] = n } with numbers only
+function J.Counts(old, most)
+    local out, n = {}, 0
+    for k, v in pairs(type(old) == "table" and old or {}) do
+        if Key(k) and tonumber(v) and (not most or n < most) then
+            out[k] = math.max(0, tonumber(v))
+            n = n + 1
+        end
+    end
+    return out
+end
+
+-- A list of a few distinct words
+function J.Words(old, most)
+    local out = {}
+    for _, v in ipairs(type(old) == "table" and old or {}) do
+        if Str(v) and #out < most then out[#out + 1] = v end
+    end
+    return out
+end
+
+local function Beast(e)
+    if type(e) ~= "table" or not Str(e.name) then return nil end
+    return { name = e.name, npc = Num(e.npc), type = Str(e.type), tid = Num(e.tid), family = Str(e.family),
+             class = Str(e.class), lo = Num(e.lo), hi = Num(e.hi), boss = e.boss == true or nil,
+             seen = math.max(0, Num(e.seen) or 0), kills = math.max(0, Num(e.kills) or 0),
+             looted = math.max(0, Num(e.looted) or 0), deaths = math.max(0, Num(e.deaths) or 0),
+             first = Num(e.first), last = Num(e.last), lastKill = Num(e.lastKill),
+             maps = J.Counts(e.maps, 12), loot = J.Counts(e.loot, 16), body = J.Counts(e.body, 8),
+             casts = J.Counts(e.casts, 8), rep = J.Counts(e.rep, 4),
+             said = J.Words(e.said, 3), acts = J.Words(e.acts, 3) }
+end
+
+local function Place(p)
+    if type(p) ~= "table" or not Str(p.name) then return nil end
+    local subs = {}
+    for name, yes in pairs(type(p.subs) == "table" and p.subs or {}) do
+        if Str(name) and yes then subs[name] = true end
+    end
+    return { name = p.name, parent = Num(p.parent), continent = Str(p.continent), kind = Str(p.kind),
+             first = Num(p.first), subs = subs }
+end
+
+local function Char(c)
+    c = type(c) == "table" and c or {}
+    local out = { kills = J.Counts(c.kills), died = J.Counts(c.died), places = {} }
+    for key, p in pairs(type(c.places) == "table" and c.places or {}) do
+        if Key(key) and type(p) == "table" then
+            local subs = {}
+            for name, at in pairs(type(p.subs) == "table" and p.subs or {}) do
+                if Str(name) and tonumber(at) then subs[name] = tonumber(at) end
+            end
+            out.places[key] = { first = Num(p.first), level = Num(p.level), visits = math.max(0, Num(p.visits) or 0),
+                                last = Num(p.last), subs = subs }
+        end
+    end
+    return out
+end
+
+function J.Clean(old)
+    old = type(old) == "table" and old or {}
+    local out = { beasts = {}, places = {}, chars = {}, news = {} }
+    for key, e in pairs(type(old.beasts) == "table" and old.beasts or {}) do
+        if Key(key) then out.beasts[key] = Beast(e) end
+    end
+    for key, p in pairs(type(old.places) == "table" and old.places or {}) do
+        if Key(key) then out.places[key] = Place(p) end
+    end
+    for who, c in pairs(type(old.chars) == "table" and old.chars or {}) do
+        if Str(who) then out.chars[who] = Char(c) end
+    end
+    for _, n in ipairs(type(old.news) == "table" and old.news or {}) do
+        if type(n) == "table" and Str(n.page) and Key(n.key) and tonumber(n.at) and #out.news < J.NEWS_MOST then
+            out.news[#out.news + 1] = { at = tonumber(n.at), page = n.page, key = n.key, step = Num(n.step) or 1,
+                                        who = Str(n.who), note = Str(n.note) }
+        end
+    end
+    return out
+end
+ns.RegisterSaved("journal", J.Clean)
+
+function J.Data()
+    local db = ns.db
+    if type(db.journal) ~= "table" then db.journal = J.Clean(nil) end
+    return db.journal
+end
+
+---------------------------------------------------------------------------
+-- Who you are, and what you did
+---------------------------------------------------------------------------
+function J.Me()
+    return (ns.Inventory and ns.Inventory.Me and ns.Inventory.Me()) or "?"
+end
+
+function J.Mine()
+    local chars = J.Data().chars
+    local me = J.Me()
+    chars[me] = chars[me] or Char(nil)
+    return chars[me]
+end
+
+-- Your name, short: the part before the realm
+function J.Short(who)
+    return type(who) == "string" and (who:match("^([^%-]+)") or who) or "?"
+end
+
+function J.Now() return time and time() or 0 end
+
+-- A day, in the game's own words where it has them
+function J.Day(at)
+    if not (at and date) then return "?" end
+    local ok, text = pcall(date, "%d %b %Y", at)
+    return ok and type(text) == "string" and text:gsub("^0", "") or "?"
+end
+
+---------------------------------------------------------------------------
+-- The news: what was learned, newest first
+---------------------------------------------------------------------------
+-- page: "bestiary", "fauna" or "places"; key: the creature's or place's; step: what was learned (the page says in
+-- words); quiet: on the journal's page only, not in chat; note: a name to go with it (a place found within a zone)
+function J.News(page, key, step, quiet, note)
+    local news = J.Data().news
+    for _, n in ipairs(news) do
+        if n.page == page and n.key == key and n.step == step and n.note == note then return false end
+    end
+    table.insert(news, 1, { at = J.Now(), page = page, key = key, step = step, who = J.Me(), note = note })
+    while #news > J.NEWS_MOST do table.remove(news) end
+    if not quiet and ns.db.guideNews ~= false then
+        J.pending[#J.pending + 1] = { page = page, key = key, step = step }
+        J.Later()
+    end
+    if ns.GuideWindow then ns.GuideWindow:Refresh() end
+    return true
+end
+
+-- The chat line waits a moment for more news to tell with it, and for a fight to end
+function J.Later()
+    if J.waiting then return end
+    J.waiting = true
+    local function Tell()
+        J.waiting = false
+        J.Tell()
+    end
+    if C_Timer and C_Timer.After then C_Timer.After(J.HOLD, ns.Protect(Tell)) else Tell() end
+end
+
+function J.Tell()
+    if #J.pending == 0 then return end
+    if InCombatLockdown and InCombatLockdown() then return end       -- (told when the fight is over)
+    local parts = {}
+    local P = ns.GuidePages
+    for _, n in ipairs(J.pending) do
+        local name, what
+        if P and P.NewsWords then name, what = P.NewsWords(n) end
+        if name then parts[#parts + 1] = what and ("%s (%s)"):format(name, what) or name end
+    end
+    J.pending = {}
+    if #parts > 0 then ns.Say(L["New in your field guide: %s."]:format(table.concat(parts, "; "))) end
+end
+
+local events = CreateFrame("Frame")
+events:SetScript("OnEvent", ns.Protect(function() J.Tell() end))
+function J.Listen(on)
+    if on then pcall(events.RegisterEvent, events, "PLAYER_REGEN_ENABLED") else events:UnregisterAllEvents() end
+    if not on then J.pending = {} end
+end

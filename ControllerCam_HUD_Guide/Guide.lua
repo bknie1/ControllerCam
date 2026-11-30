@@ -354,7 +354,10 @@ function G:Read()
             end
             -- the count by place is the fish journal's for fish; the spot on the map is kept here for all
             if kind ~= "fishing" then any = G.Note(id, count) or any end
-            if not fishing then G.NoteFrom(i, id) end
+            if not fishing then
+                G.NoteFrom(i, id)
+                if ns.Bestiary then ns.Bestiary.Loot(i, id, count, kind) end   -- (what the creature carried)
+            end
             if G.Gathered(kind) then
                 taken[kind] = taken[kind] or {}
                 taken[kind][id] = (taken[kind][id] or 0) + math.max(1, count or 1)
@@ -996,6 +999,8 @@ function G:Apply(run)
     if ns.GuideWindow then ns.GuideWindow:Layout() end             -- (its size, and whether it fills the screen)
     if on == self.active then return end
     self.active = on
+    -- the journal: the creatures you fight (Bestiary.lua) and the places you walk (Places.lua)
+    for _, part in ipairs({ ns.GuideJournal, ns.Bestiary, ns.GuidePlaces }) do part.Listen(on) end
     if on then
         for _, e in ipairs({ "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED" }) do pcall(events.RegisterEvent, events, e) end
         if C_Timer and C_Timer.After and not ns.db.guideTold then  -- said once, a while after you arrive: the way in
@@ -1032,7 +1037,9 @@ function G.Describe()
         table.concat(skills, ", "), W and W.full and "full screen" or "windowed",
         tostring(ns.db and ns.db.guideScale), tostring(W and W.shown))
         .. (", bar macro: %s"):format(tostring(ns.GuideMacro and ns.GuideMacro.last or "not tried since reload"))
-        .. (", look: %s (%s)"):format(G.parchment and "parchment" or "dark", tostring(W and W.art or "-"))
+        .. (", look: %s (%s)"):format(G.parchment and "book" or "dark", tostring(W and W.art or "-"))
+        .. "; " .. (ns.Bestiary and ns.Bestiary.Describe() or "no bestiary")
+        .. "; " .. (ns.GuidePlaces and ns.GuidePlaces.Describe() or "no places")
 end
 
 ns.RegisterModule("guide", G)

@@ -2,14 +2,17 @@
 the logo and a title top left, ringed callouts on the feature, chips of what it does at the bottom. Other players'
 names (party frames, chat) are painted out.
 
-    python docs/make_feature_images.py <screenshots folder> docs/logo.png <out folder>
+    python docs/make_feature_images.py <screenshots folder> docs/logo.png <out folder> [only these, by name]
+
+(e.g. `python docs/make_feature_images.py docs/gallery docs/logo.png docs/gallery feature-stories`)
 """
 import math
 import os
 import sys
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageEnhance, ImageStat
 
 SHOTS, LOGO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+ONLY = set(sys.argv[4:])
 os.makedirs(OUT, exist_ok=True)
 S = 2
 BW, BH = 2000, 1125
@@ -55,6 +58,15 @@ FEATURES = [
                   ((1077, 520), (1200, 440), "AND ON ITS NAMEPLATE", "left")],
      "chips": ["Auras that matter", "Execute glow", "Quest list"],
      "paint": [PARTY, CHAT, (880, 155, 1112, 210)]},
+    {"file": "flight-story-dialogue.jpg", "out": "feature-stories",
+     "title": "Stories", "sub": "Your character talks it over on the way",
+     "callouts": [((556, 400), (300, 460), "SAID OUT LOUD, IN YOUR PEOPLE'S VOICE", "top"),
+                  ((1420, 706), (1060, 600), "THOUGHT, AS A REPLY ACROSS THE SCREEN", "bottom")],
+     "chips": ["A dialogue far left, then far right", "Tales of the land below", "Never the same twice"],
+     "paint": [],
+     # the dialogue lifted a little out of the scene, so it reads first
+     "lift": [(1160, 728, 1690, 840)],
+     "pop": [(262, 290, 860, 400)]},
 ]
 
 
@@ -85,6 +97,24 @@ def build(spec):
     # blurred past reading and a little darker, so the scene still shows through
     hidden = ImageEnhance.Brightness(base.filter(ImageFilter.GaussianBlur(16))).enhance(0.8)
     base = Image.composite(hidden, base, patch.filter(ImageFilter.GaussianBlur(8)))
+    if spec.get("lift"):                                      # bright text to emphasise: a soft dark bed under it,
+        bed = Image.new("L", (BW, BH), 0)                     # its letters (the light pixels) kept as bright as they were
+        bd = ImageDraw.Draw(bed)
+        for x0, y0, x1, y1 in spec["lift"]:
+            bd.rounded_rectangle((x0 - 30, y0 - 22, x1 + 30, y1 + 22), radius=40, fill=165)
+        bed = bed.filter(ImageFilter.GaussianBlur(26))
+        letters = base.convert("L").point(lambda v: 255 if v > 172 else 0).filter(ImageFilter.MaxFilter(3))
+        bed = ImageChops.subtract(bed, letters)
+        darker = ImageEnhance.Brightness(base).enhance(0.42)
+        base = Image.composite(darker, base, bed)
+    for x0, y0, x1, y1 in spec.get("pop", []):               # faint text over a busy ground: the ground muted and
+        crop = base.crop((x0, y0, x1, y1))                     # darkened, the lighter letters pulled apart from it
+        grey = ImageEnhance.Color(crop).enhance(0.5)
+        mean = ImageStat.Stat(grey.convert("L")).mean[0]
+        popped = grey.point(lambda v: max(0, min(255, int(mean * 0.55 + (v - mean) * 2.6))))
+        mask = Image.new("L", crop.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((24, 18, crop.width - 24, crop.height - 18), radius=30, fill=255)
+        base.paste(Image.composite(popped, crop, mask.filter(ImageFilter.GaussianBlur(16))), (x0, y0))
 
     W, H = BW * S, BH * S
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -149,4 +179,5 @@ def build(spec):
 
 
 for spec in FEATURES:
-    build(spec)
+    if not ONLY or spec["out"] in ONLY:
+        build(spec)

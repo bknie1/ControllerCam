@@ -25,7 +25,7 @@ local FUNCS = {
     "UnitClassification", "UnitIsTapDenied", "UnitHealthPercent", "UnitGetTotalAbsorbs", "UnitThreatSituation",
     "C_EditMode", "EditModeManagerFrame", "C_GamePad", "C_GamepadUI", "C_GamepadTargeting",
     "C_InputInterfaceStyle", "C_NamePlate", "C_AddOns", "GetBuildInfo", "Settings", "BackdropTemplateMixin",
-    "PixelUtil", "C_Spell", "GetSpellInfo", "UnitPowerType", "UnitPartialPower", "GetComboPoints",
+    "PixelUtil", "C_Spell", "GetSpellInfo", "UnitPowerType", "UnitPartialPower", "GetComboPoints", "C_Weather",
 }
 
 local NAME_PATTERNS = {

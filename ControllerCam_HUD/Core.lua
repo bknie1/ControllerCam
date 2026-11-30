@@ -328,7 +328,8 @@ end
 -- Saved settings
 ---------------------------------------------------------------------------
 -- Saved values no version reads any more (they are not kept for a module that may come back)
-local DROPPED = { barsFade = true, barsIdle = true, nativeScale = true, guideFull = true, guideWheel = true, guideRadial = true }
+local DROPPED = { barsFade = true, barsIdle = true, nativeScale = true, guideFull = true, guideWheel = true, guideRadial = true,
+                  chatShort = true, chatRecruit = true, chatAdsAll = true }
 
 local function InitDB()
     local had = type(ControllerCamHUDDB) == "table"
@@ -379,9 +380,18 @@ local function InitDB()
     -- before version 16 the three chat rewrites were on again: the same battleground errors came back, every
     -- frame until a reload. Off once for everyone (yours to turn on again, warned); the spam filters stay as they are
     if (tonumber(old.v) or 0) < 16 then old.chatInfo, old.chatShort, old.chatNames = nil, nil, nil end
+    -- before version 17 chat ads were two switches and short channel names one: each is a choice of three now,
+    -- and what you had chosen carries over
+    if (tonumber(old.v) or 0) < 17 then
+        if old.chatAdsAll == true then old.chatAds = 3 elseif old.chatRecruit == false then old.chatAds = 1 end
+        if old.chatShort == true then old.chatTagGroup, old.chatTagGuild, old.chatTagPublic = 2, 2, 2 end
+    end
     -- the chat text's size was a share of the game's own: the game's own (100%) stays that; the rest start at 20
     if old.chatSize == nil and tonumber(old.chatScale) == 1 then old.chatSize = 0 end
-    local db = { v = 16, units = {}, pos = {}, saved = {} }
+    -- before version 18 the field guide was a dark page to begin with; it is a book now (the game's spellbook
+    -- parchment). The book once for everyone (yours to turn back: "Field guide look")
+    if (tonumber(old.v) or 0) < 18 then old.guideLook = nil end
+    local db = { v = 18, units = {}, pos = {}, saved = {} }
     -- game settings we changed, with the value they had (put back when the HUD stops)
     if type(old.saved) == "table" then
         for name, value in pairs(old.saved) do

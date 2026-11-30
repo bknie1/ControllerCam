@@ -1,6 +1,6 @@
 -- ControllerCam HUD: your character's commentary. Now and then you have something to say about what just
--- happened: a fish you landed, a chest you looted, a boss that fell, a place you walked into, a job you finished
--- (Remarks.lua).
+-- happened: a fish you landed, a chest you looted, a boss that fell, a place you walked into, a job you finished,
+-- the weather turning (where the game tells its weather) (Remarks.lua).
 --   * out loud: in quotes, in your race's voice, your portrait's lips moving;
 --   * a thought: pale, in plain words, lips still.
 -- On screen only: nothing is ever sent to chat, nobody else sees or hears it.
@@ -34,6 +34,7 @@ M.AMBIENT = 180        -- thoughts on the road (a place, a job done) at least th
 M.WAIT = 90            -- what happened in a fight is still said this long after
 M.SETTLE = 3           -- after walking into a place, before a thought about it
 M.EVERY = 10           -- every so many jobs done in a zone get a word
+M.FISHED = 5           -- a place fished this much (your journal's catches there) gets a word on it as you walk in
 M.TREASURE = 60        -- finds at least this far apart, unless there is something rare in one
 M.TREASURE_ALOUD = 0.5 -- how often a find gets a word out loud too (always, with something rare in it)
 M.PRIZE = 3            -- the quality that is rare
@@ -43,6 +44,14 @@ M.ARRIVE_ALOUD = 0.3   -- how often a thought about a place comes with a word ou
 M.RETURN = 0.5         -- how often a place you know gets another thought, while there are thoughts left for it
 M.JOB_ALOUD = 0.15     -- how often a job done gets just a word out loud
 M.AFTER = 4            -- after you grow stronger, before a word on it (the game's own fanfare first)
+M.SKY_HOLD = 20        -- the weather turned this long ago, and still is: news (not a passing shower at a border)
+M.SKY_EVERY = 600      -- thoughts on the weather at least this far apart,
+M.SKY_CHANCE = 0.6     -- and then this often
+M.SKY_LOOK = 5         -- the weather looked at this often (the game's event besides)
+M.AWAY = 2 * 3600      -- away from a zone this long (real time), and coming back is another visit, worth a word
+M.SOON = 0.3           -- back the same day: a word on it only this often (a town you pass through all the time)
+M.SUB_CHANCE = 0.25    -- into another part of a zone (a town, a lake): a thought about where you are this often,
+M.SUB_EVERY = 300      -- and no more often than this
 M.THOUGHT = "ffaebfd6" -- a thought's pale colour
 
 -- how much a remark matters: a lesser one does not push a greater one off the card
@@ -70,6 +79,7 @@ local function Clean(old)
             out.chars[k] = { zones = type(c.zones) == "table" and c.zones or {},
                              bosses = type(c.bosses) == "table" and c.bosses or {},
                              quests = type(c.quests) == "table" and c.quests or {},
+                             visits = type(c.visits) == "table" and c.visits or {},
                              finds = tonumber(c.finds) }
         end
     end
@@ -91,7 +101,8 @@ function M.Mine()
     local realm = Str(Try(GetNormalizedRealmName)) or Str(Try(GetRealmName)) or ""
     local chars = M.Memory().chars
     local key = name .. "-" .. realm
-    if not chars[key] then chars[key] = { zones = {}, bosses = {}, quests = {} } end
+    if not chars[key] then chars[key] = { zones = {}, bosses = {}, quests = {}, visits = {} } end
+    chars[key].visits = chars[key].visits or {}
     return chars[key]
 end
 
@@ -546,35 +557,120 @@ end
 
 local function Zone() return Str(Try(GetRealZoneText)) or Str(Try(GetZoneText)) end
 
--- Walked into a zone. quiet = you were simply there (logging in): noted, not thought about.
-function M.Zone(quiet)
+-- Your visits to each zone: when the last one began and when you were last seen there (real time), your level as
+-- it began, and the jobs done and catches made in the zone so far as it began (what was done on that visit is
+-- what has been added since, for nothing is done in a zone between visits to it)
+M.WHEN = { { 20 * 3600, L["earlier today"] }, { 48 * 3600, L["yesterday"] }, { 6 * 86400, L["a few days ago"] },
+           { 12 * 86400, L["about a week ago"] }, { 45 * 86400, L["a few weeks ago"] }, { math.huge, L["months ago"] } }
+M.BACK = { L["Back in %s. Last time was %s."], L["%s again. I was last here %s."],
+           L["Here again: %s. Last came through %s."] }
+M.BACK_LEVEL = { L["Back in %s. Last time was %s, and I was level %d then."],
+                 L["%s again. I was last here %s, at level %d."] }
+
+local function Now() return time and time() or 0 end
+local function MyLevel() return Num(Try(UnitLevel, "player")) end
+local function Fished(zone)
+    local log = ns.db.fishLog
+    local z = log and log.zones and log.zones[zone]
+    return z and tonumber(z.n) or 0
+end
+
+-- Still here: the visit goes on (looked at now and then). Only the zone whose visit has begun: one just walked or
+-- flown into waits for M.Zone, which looks first at how long it has been.
+function M.Stay(zone)
+    local v = zone and zone == M.here and M.Mine().visits[zone]
+    if type(v) == "table" then v.seen = Now() end
+end
+
+-- Walked into a zone: a new visit begins (unless you were only just here: out and back across a border), and a
+-- word on the last one, when it was long enough ago, or nil. quiet: noted, no word.
+function M.Visit(zone, quiet)
+    local visits, now = M.Mine().visits, Now()
+    local was = visits[zone]
+    M.here = zone
+    local seen = type(was) == "table" and tonumber(was.seen) or nil
+    if seen and now - seen < M.AWAY then
+        was.seen = now
+        return nil
+    end
+    local jobs = tonumber(M.Mine().quests[zone]) or 0
+    visits[zone] = { at = now, seen = now, level = MyLevel(), jobs = jobs, fish = Fished(zone) }
+    if quiet or not seen then return nil end
+    local away, when = now - seen, nil
+    for _, w in ipairs(M.WHEN) do
+        if away < w[1] then when = w[2]; break end
+    end
+    if away < M.WHEN[1][1] and Roll() >= M.SOON then return nil end
+    local level, before = MyLevel(), tonumber(was.level)
+    local line
+    if level and before and level - before >= 2 then
+        line = M.Pick("back:level", M.BACK_LEVEL):format(zone, when, before)
+    else
+        line = M.Pick("back", M.BACK):format(zone, when)
+    end
+    local did, what = jobs - (tonumber(was.jobs) or jobs), nil
+    if did >= 6 then what = L["I did plenty of work for them while I was here."]
+    elseif did >= 2 then what = L["I did a few jobs for them while I was here."]
+    elseif did == 1 then what = L["I did a job for them while I was here."] end
+    if Fished(zone) - (tonumber(was.fish) or Fished(zone)) >= M.FISHED then
+        what = (what and (what .. " ") or "") .. L["Spent a good while fishing, too."]
+    end
+    return what and (line .. " " .. what) or line
+end
+
+-- Walked into a zone. quiet = you were simply there (logging in): noted, not thought about. landed = off a
+-- flight: the moment for a thought about where you are, however soon after the last one.
+function M.Zone(quiet, landed)
     if not M.On() then return false end
     local zone = Zone()
     if not zone or Instance() or ns.Yes(Try(UnitOnTaxi, "player")) then return false end
     local zones = M.Mine().zones
+    local back = M.Visit(zone, quiet)                            -- the last time you were here, long enough ago
     -- what one of your people thinks of this place (Stories.lua), while there is something not thought yet:
     -- a place you know may get another thought on a later visit
     local B = ns.Stories
     local line, heard
-    if B and B.PlaceLine and not quiet then line, heard = B.PlaceLine() end
-    if zones[zone] and not line then return false end
+    if B and B.PlaceLine and not quiet and not back then line, heard = B.PlaceLine() end
+    if zones[zone] and not line and not back then return false end
     if quiet then zones[zone] = true; return false end
-    if not Ambient() then return false end                       -- (left unnoted: another visit may get a word)
-    if zones[zone] and Roll() >= M.RETURN then return false end
+    if not (landed or back) and not Ambient() then return false end   -- (left unnoted: another visit may get a word)
+    if zones[zone] and not (landed or back) and Roll() >= M.RETURN then return false end
     local thought, said
     local log = ns.db.fishLog
     local fished = log and log.zones and log.zones[zone]
-    if line then
+    if back then
+        thought = back
+    elseif line then
         thought = line
         said = Roll() < M.ARRIVE_ALOUD and M.Aloud("arrive") or nil
-    elseif fished and (fished.n or 0) > 0 then
-        thought = L["%s. My journal has %d catches from here."]:format(zone, fished.n)
+    elseif fished and (fished.n or 0) >= M.FISHED then                    -- (a catch or two is no fishing place)
+        thought = L["%s. Catches from here in my journal: %d."]:format(zone, fished.n)
     else
         thought = M.Pick("arrive", R.arrive):format(zone)
     end
     if not Road(thought, said) then return false end
     zones[zone] = true
     if heard and M.Current() then heard() end                    -- (shown now: had. Held for a fight: not yet)
+    return true
+end
+
+-- Into another part of the zone (the game's sub-zone: a town, a lake, a camp): now and then a thought about where
+-- you are, your people's (Stories.lua: the sub-zone's own lines where there are any, else the zone's). Where there
+-- is nothing left to think about it, nothing is said: the commentary's own lines are for walking into a zone.
+function M.SubZone()
+    if not M.On() then return false end
+    local sub = Str(Try(GetSubZoneText))
+    if not sub or sub == M.sub then return false end
+    M.sub = sub                                                  -- (back and forth across one border: once)
+    if Instance() or ns.Yes(Try(UnitOnTaxi, "player")) then return false end
+    if not Ambient() or (M.subAt and GetTime() - M.subAt < M.SUB_EVERY) then return false end
+    if Roll() >= M.SUB_CHANCE then return false end
+    local B = ns.Stories
+    local line, heard
+    if B and B.PlaceLine then line, heard = B.PlaceLine() end
+    if not line or not Road(line) then return false end
+    M.subAt = GetTime()
+    if M.Current() then heard() end
     return true
 end
 
@@ -632,6 +728,41 @@ function M.Level()
     local said = M.Aloud("level")
     if not (thought or said) then return false end
     return M.Say({ said = said, thought = thought, rank = GREAT })
+end
+
+---------------------------------------------------------------------------
+-- The weather turning: a thought, now and then. Only where the game tells its weather (ns.WeatherNow), only once
+-- the new weather has held a while, never indoors, in a dungeon or in the air (the flight's report says it)
+---------------------------------------------------------------------------
+function M.Sky()
+    local w = ns.WeatherNow and ns.WeatherNow()
+    if not (w and M.running) or w.kind == "other" then return end
+    local t = GetTime()
+    if not M.sky then M.sky = w.kind; return end                -- (the first look: how it is, no news)
+    if w.kind == M.sky then M.skyNext = nil; return end
+    local nxt = M.skyNext
+    if not nxt or nxt.kind ~= w.kind then M.skyNext = { kind = w.kind, at = t }; return end
+    if t - nxt.at < M.SKY_HOLD then return end
+    local was = M.sky
+    M.sky, M.skyNext = w.kind, nil
+    return M.SkyTurned(was, w)
+end
+
+function M.SkyTurned(was, w)
+    if not M.On() or Instance() or ns.Yes(Try(UnitOnTaxi, "player")) or ns.Yes(Try(IsIndoors))
+        or ns.Yes(Try(UnitIsDeadOrGhost, "player")) then return false end
+    if M.skyAt and GetTime() - M.skyAt < M.SKY_EVERY then return false end
+    if Roll() >= M.SKY_CHANCE then return false end
+    local key, pool
+    if w.kind == "clear" then key, pool = "clears:" .. tostring(was), R.sky.clears[was]
+    elseif w.kind == "rain" then key = w.strength == "heavy" and "storm" or "rain"
+    elseif w.kind == "snow" then key = w.strength == "heavy" and "blizzard" or "snow"
+    elseif w.kind == "sand" then key = "sand" end
+    pool = pool or (key and R.sky[key])
+    local line = pool and M.Pick("sky:" .. key, pool)
+    if not (line and M.Say({ thought = line, rank = LESSER })) then return false end
+    M.skyAt = GetTime()
+    return true
 end
 
 ---------------------------------------------------------------------------
@@ -699,12 +830,39 @@ watch:SetScript("OnEvent", ns.Protect(function(_, event, a, b, _, d, e)
         M.Quest(a)
     elseif event == "PLAYER_LEVEL_UP" then
         Later(M.AFTER, function() M.Level() end)
+    elseif event == "WEATHER_CHANGED" then
+        Count(event)
+        M.Sky()
+    elseif event == "PLAYER_CONTROL_GAINED" then
+        M.Aboard()
+    elseif event == "ZONE_CHANGED" then
+        Later(M.SETTLE, function() M.SubZone() end)
     end
 end))
 
+-- Off a flight: a thought about where you have landed (the zones flown over were not walked into)
+function M.Aboard()
+    local aboard = ns.Yes(Try(UnitOnTaxi, "player"))
+    if M.aboard and not aboard then Later(M.SETTLE, function() M.Zone(false, true) end) end
+    M.aboard = aboard
+end
+
+-- The game may not send WEATHER_CHANGED (or not every time): looked at now and then besides. So are the flight
+-- (a landing) and the zone you are in (your visit goes on)
+local skyWatch, skySince = CreateFrame("Frame"), 0
+local SkyTick = ns.Protect(function(_, dt)
+    skySince = skySince + (dt or 0)
+    if skySince < M.SKY_LOOK then return end
+    skySince = 0
+    M.Sky()
+    M.Aboard()
+    if not M.aboard and not Instance() then M.Stay(Zone()) end
+end)
+
 local EVENTS = { "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "BOSS_KILL", "ENCOUNTER_END",
                  "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "QUEST_COMPLETE", "QUEST_TURNED_IN",
-                 "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED", "UNIT_SPELLCAST_SENT", "PLAYER_LEVEL_UP" }
+                 "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED", "UNIT_SPELLCAST_SENT", "PLAYER_LEVEL_UP",
+                 "WEATHER_CHANGED", "PLAYER_CONTROL_GAINED", "ZONE_CHANGED" }
 
 function M:Apply(run)
     local want = run and ns.db.narrative ~= false and ns.db.commentary ~= false and true or false
@@ -713,8 +871,11 @@ function M:Apply(run)
     if want then
         for _, e in ipairs(EVENTS) do pcall(watch.RegisterEvent, watch, e) end
         M.Zone(true)                                    -- (where you stand now is no news)
+        M.sky, M.skyNext = nil, nil                     -- (nor the weather)
+        skyWatch:SetScript("OnUpdate", SkyTick)
     else
         watch:UnregisterAllEvents()
+        skyWatch:SetScript("OnUpdate", nil)
         M.Clear()
         if N.Fishing then N.Fishing() end
     end
@@ -723,15 +884,18 @@ end
 function M.Describe()
     local events = ns.db and ns.db.remarkMemory and ns.db.remarkMemory.events or {}
     local r = M.Current()
-    return ("commentary %s; boss events seen: ENCOUNTER_END %d, BOSS_KILL %d; %s"):format(tostring(M.On()),
-        events.ENCOUNTER_END or 0, events.BOSS_KILL or 0,
+    local w = ns.WeatherNow and ns.WeatherNow()
+    local sky = w and ("%s, %s (the game's type %s, intensity %s)"):format(w.kind, tostring(w.strength),
+        tostring(w.type), tostring(w.intensity)) or "the game does not say"
+    return ("commentary %s; boss events seen: ENCOUNTER_END %d, BOSS_KILL %d; weather: %s, WEATHER_CHANGED seen %d; %s")
+        :format(tostring(M.On()), events.ENCOUNTER_END or 0, events.BOSS_KILL or 0, sky, events.WEATHER_CHANGED or 0,
         r and ("showing (" .. tostring(M.at) .. "): " .. M.Words(r)) or (M.waiting and "one waiting" or "quiet"))
 end
 
 ns.RegisterSetting({
     key = "commentary", kind = "boolean", default = true, command = "commentary", section = "General",
     label = "Character commentary",
-    tip = "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",
+    tip = "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",
 })
 
 ns.RegisterModule("commentary", M)

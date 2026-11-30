@@ -48,7 +48,7 @@ mit einer Angel in der Hand: deine Interaktionstaste zum Auswerfen, wann immer e
 Angeltagebuch
 jeder Fang wird in dein Angeltagebuch geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet es)
 Feldführer
-ein Buch über alles, was Euch begegnet: jeder Fisch, jedes Kraut, Erz, jede Haut, jeder Stoff und jeder andere Gegenstand, den Ihr plündert oder tragt, mit Fundort, Verwendung, Verkäufern und Ertrag. Die Geldseite wählt, was Eure Zeit lohnt: was Ihr von Eurem Besitz verkaufen, mit Euren Fertigkeiten sammeln und mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet es)
+ein Tagebuch von allem, was Ihr beim Spielen lernt: die Kreaturen, die Ihr bekämpft (je mehr Ihr besiegt, desto mehr erfahrt Ihr über ihre Art), die Orte, die Ihr bereist, jeder Fisch, jedes Kraut, Erz, Leder und Stoff und jeder andere Gegenstand, den Ihr erbeutet oder tragt, mit dem Ort, an dem Ihr ihn bekommen habt, wofür er gebraucht wird, wer ihn verkauft und was er einbringt. Von all Euren Charakteren geteilt. Seine Seite Geld wählt aus, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, was Ihr mit Euren Fertigkeiten sammeln und was Ihr mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet ihn)
 Angelanzeige
 mit einer Angelrute in den Händen: die Fische des Gewässers, an dem du stehst (die hier noch nicht gefangenen bleiben verborgen), deine Angelfertigkeit und was dein Köder dazugibt, wie viele du gefangen hast und wie viele entkommen sind, wie lange dein Köder hält, und deine letzten Fänge
 Erzählung: Figuren in den Fenstern
@@ -67,6 +67,8 @@ Flugspiel: leicht
 die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber es werden keine Bestwerte festgehalten. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und dein Bestwert auf jeder Route wird festgehalten
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
+Dungeonkarten
+in einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Ein Knopf in der Ecke der Karte zeigt überall die Karte jedes Dungeons und wieder zurück. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
@@ -662,22 +664,34 @@ Vorname Nachname
 Vorname N.
 V.N.
 V. Nachname
+Kurz
+Versteckt
+Vom Spiel
+Eine Zeile
+Alle zeigen
+Einmal
+Keine
+%s verlassen
 %d Nachrichten seit deiner Anmeldung als Spam ausgeblendet.
 %d davon waren wiederholte Gildenwerbung.
 Klassensymbol und Stufe im Chat
 Klassensymbol und Stufe eines Spielers in Klammern vor seinem Namen, wenn das Spiel sie uns wissen lässt. Es schreibt die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, schalte es aus
-Kurze Kanalnamen im Chat
-der Kanal vor einer Zeile, gekürzt: [P] Gruppe, [PL] Gruppenleiter, [G] Gilde, [O] Offizier, [R] Schlachtzug, [RL] Schlachtzugsleiter, [I] Instanz, und ein nummerierter Kanal mit Nummer und Anfangsbuchstabe: [1.G] General, [2.T] Trade, [3.D] LocalDefense. Es schreibt die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, schalte es aus
+Kürzel für Gruppe und Schlachtzug
+das Kürzel vor Zeilen aus Gruppe, Schlachtzug und Instanz: Voll wie vom Spiel geschrieben, Kurz ([P], [PL], [R], [RL], [RW], [I], [IL]) oder Versteckt (die Farbe der Zeile unterscheidet sie weiterhin). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
+Kürzel für Gilde und Offiziere
+das Kürzel vor Zeilen aus dem Gilden- und Offizierschat: Voll wie vom Spiel geschrieben, Kurz ([G], [O]) oder Versteckt (die Farbe der Zeile unterscheidet sie weiterhin). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
+Kürzel für öffentliche Kanäle
+das Kürzel vor Allgemein, Handel und den anderen nummerierten Kanälen: Voll wie vom Spiel geschrieben, Kurz (Nummer und Anfangsbuchstabe: [1.G] General, [2.T] Trade, [3.D] LocalDefense) oder Versteckt (öffentliche Kanäle haben meist dieselbe Farbe, du erkennst also nicht, aus welchem eine Zeile kommt). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
+Meldungen zum Kanalwechsel
+die Zeilen über gewechselte, betretene und verlassene Kanäle, die das Spiel unterwegs schreibt: vom Spiel, in einer Zeile gesammelt (klicke darin auf einen Kanal, um dort zu schreiben) oder versteckt. Warnungen zu einem Kanal, etwa ein falsches Passwort oder ein Bann, werden immer gezeigt
 Namen im Chat
 ein Name mit Nachnamen als Vorname Nachname, Vorname N. (Jory Spleeneater als Jory S.), V.N. (J.S.) oder V. Nachname (J. Spleeneater); ein Name ohne Nachnamen bleibt, wie er ist. Flüstern und Rechtsklick erreichen weiter den ganzen Namen. Gekürzte Namen schreiben die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, wähle Vorname Nachname
 Größe des Chattexts
 die Textgröße der Chatfenster in Punkt: 20 passt zu einem Fernseher am anderen Ende des Raums (mit gekürzten Namen geht auch 22), 0 behält die eigene Größe des Spiels (die Einstellung des Spiels bleibt unberührt)
 Goldverkäufer und wiederholte Werbung ausblenden
 Nachrichten, die Gold oder Dienste mit einer Webadresse anbieten, und dieselbe Nachricht, die ein Spieler wiederholt, werden ausgeblendet (nie von deiner Gruppe, Gilde oder deinen Freunden)
-Jede Chat-Werbung nur einmal zeigen
-in öffentlichen Kanälen erscheinen Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen beim ersten Mal und dann erst nach neuem Einloggen oder Neuladen wieder. Eine fast wortgleiche Anzeige gilt als dieselbe; eine andere desselben Händlers erscheint trotzdem (nie ausgeblendet bei Gruppe, Gilde oder Freunden)
-Chat-Werbung schon beim ersten Mal ausblenden
-Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen in öffentlichen Kanälen werden nie gezeigt, auch nicht einmal. Eine Gruppensuche ist keine Werbung (Gruppe, Gilde und Freunde werden nie ausgeblendet)
+Anzeigen im Chat
+Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen in öffentlichen Kanälen. Alle zeigen lässt sie, wie sie sind. Einmal lässt jede beim ersten Mal durch und versteckt sie dann, bis du dich neu einloggst oder neu lädst; eine fast wortgleiche Anzeige gilt als dieselbe. Keine hält sie auf, bevor sie den Chat erreichen. Die Gruppensuche ist keine Anzeige, und deine Gruppe, Gilde und Freunde werden nie versteckt
 listet die zuletzt als Spam ausgeblendeten Chatnachrichten auf
 Ein Flug ist ein guter Moment dafür.
 Du spielst seit %s.
@@ -913,6 +927,7 @@ Was ausgeblendet wird
 Welche Rahmen
 Chatfenster
 Namen im Chat
+Kanäle
 Filter
 Fehlermeldungen
 Questliste
@@ -1242,6 +1257,26 @@ Im Flug, Ziel unbekannt
 %s: Flugzeit gelernt, %s
 Vorzeitige Landung: %s, etwa %s
 Vorzeitige Landung am nächsten Flugpunkt
+Nieselregen
+Regen
+Regen in Strömen
+leichter Schneefall
+Schneefall
+dichter Schneefall
+Flugsand
+ein Sandsturm
+klar
+heiter und klar
+eine klare Nacht
+Der Bericht aus %s meldet: %s.
+%s voraus. Laut Bericht da unten: %s.
+Nachricht aus %s: %s.
+Anflug auf %s. Es heißt: %s.
+Der Flugmeister hatte Nachricht aus %s: %s.
+%s ist fast erreicht. Letzter Bericht: %s.
+Keine neue Nachricht aus %s. Meist heißt es dort: %s.
+Heute hat niemand etwas aus %s gemeldet. Gewöhnlich ist es dort so: %s.
+%s ist bald da. Kein Bericht, aber meist heißt es: %s.
 frisch und kalt, Schnee unter den Füßen und der Atem hängt in der Luft
 bitterkalt, mit einem Wind von den Gipfeln, der jede Lücke in der Rüstung findet
 heiß und schwül, die Luft so dick, dass man sie trinken könnte
@@ -1263,7 +1298,7 @@ warme, nasse Luft und der Geruch des Moors
 Flüge: dein Reittier entlang der Leiste
 ein Greif, ein Windreiter oder eine Fledermaus (was der Flugmeister dir gab) gleitet die Flugleiste entlang zu deinem Landeplatz
 Flüge: das Wetter am Ziel
-bei der Landung sagt der Chat, wie die Luft dort ist, wo Ihr ankommt, so wie der Ort gewöhnlich ist (heiß und schwül im Schlingendorntal, Schnee unter den Füßen in Dun Morogh), und die Tageszeit
+in der letzten halben Minute eines Flugs sagt dein Charakter, was der Bericht vom Landeort über das Wetter sagt: das Wetter des Spiels dort, sobald du darüber bist, sonst wie der Ort gewöhnlich ist (heiß und schwül im Schlingendorntal, Schnee unter den Füßen in Dun Morogh). Auf dem Bildschirm, wenn die Erzählung eingeschaltet ist, sonst im Chat mit der Tageszeit
 die Flugstrecken mit bekannter Zeit auflisten
 Netzreichweite %d auf %d
 %d auf %d Netze gleichzeitig
@@ -1378,26 +1413,103 @@ Hergestellt mit Eurem Beruf %s.
 Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
 Was sich lohnt, nach den Preisen, die Ihr zuletzt im Auktionshaus gesehen habt.
 %d Dinge, die Ihr sammeln könntet, haben noch keinen Preis.
-Geld
-Kräuter
+Neu in Eurem Feldführer: %s.
+Neues im Feldführer
+eine Zeile im Chat, wenn Euer Feldführer etwas lernt: Art und Heimat einer Kreatur, ihre Gewohnheiten, was sie bei sich trägt, einen neuen Ort. Bis zum Ende eines Kampfes zurückgehalten
+was es ist und wo es lebt
+seine Gewohnheiten
+was es bei sich trägt
+Elite
+Selten
+Seltene Elite
+Boss
+Dungeon
+Schlachtfeld
+Arena
+Stufe ??
+Stufe %d
+Stufe %d bis %d
+gesehen, noch nicht bekämpft
+Besiegt: %d
+Einmal gesehen, noch nicht bekämpft.
+%d-mal gesehen, noch nicht bekämpft.
+Von einer Art, die das Spiel nicht nennt
+Besiegt: %d, davon %d von Euch
+Sippe: %s, %d Arten bekannt, %d davon besiegt
+Es hat Euch einmal getötet.
+Es hat Euch %d-mal getötet.
+Zuerst getroffen am %s, zuletzt besiegt am %s.
+Besiegt noch %d, um alles darüber zu wissen.
+Besiegt noch %d, um zu erfahren: %s.
+Auch seine Sippe zählt: je %d besiegte davon zählen als einer mehr.
+hier
+Wirkt: %s
+Sie zu besiegen änderte Euren Ruf: %s
+Bei sich, von %d, die Ihr geplündert habt: %s
+Von seinem Körper genommen: %s
+Zuletzt gesehen
+Wo es lebt
+Bekannt: %d, davon %d ganz
+Angezeigt: %s
+alles
+von Euch besiegt
+noch nicht bekämpft
+Nach Name
+Nach meisten Siegen
+Noch keine Kreatur getroffen. Jede, die Ihr seht, kommt hier hinein, und jede, die Ihr besiegt, lehrt Euch mehr über ihre Art.
+Noch kein Tier getroffen. Die Wölfe, Eber und Hasen, denen Ihr begegnet, kommen hier hinein.
+%d Orte darin
+einmal besucht
+%d-mal besucht
+noch nicht von Euch
+Ihr kamt zuerst am %s hierher, auf Stufe %d.
+Ihr kamt zuerst am %s hierher.
+Einmal besucht
+%d-mal besucht
+Von diesem Charakter noch nicht besucht: was es hier gibt, haben Eure anderen gelernt.
+Kreaturen hier: Stufe %d
+Kreaturen hier: Stufe %d bis %d
+Hier erledigte Aufträge: %d
+und %d weitere
+Lebt hier: %s
+Hier gesammelt: %s
+Hier gefangene Fische: %d
+Hier getroffene Händler: %s
+Orte darin
+von Euch besucht
+Nach letztem Besuch
+Bekannt: %d, davon %d von Euch besucht
+Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
+gefunden: %s
+ein neuer Ort
+ganz bekannt
+jetzt bekannt: %s
+von %s
+Gelernt am %s von %s.
+Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
+Öffnen
+Noch nichts gelernt. Kämpft, sammelt und reist: Das Tagebuch füllt sich beim Spielen.
+Tagebuch
+Bestiarium
+Fauna
+Flora
 Erz
+Orte
 Leder
 Stoff
 Gegenstände
-alles
+Geld
 in Reichweite Eurer Fertigkeit
 von Euch geholt
 Dem Hörensagen nach: was Sammler über die alte Welt erzählen. Was Ihr selbst holt, rückt es zurecht.
-Was Euch begegnet ist: %d
-Angezeigt: %s
 Wo
+Was Euch begegnet ist: %d
 Hier gibt es noch nichts zu zeigen.
 Seite
 Weiter
 Buchstabe
-Nach Name
-Nach Preis
 Zeigen: %s
+Nach Preis
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
 Der Feldführer hängt unter dem Spielmenü: Fische, Kräuter, Erze und Häute, wo jedes zu finden ist und was sich lohnt. Oder gebt ihm in den Tastaturbelegungen des Spiels einen eigenen Knopf.
@@ -1406,10 +1518,10 @@ der Feldführer öffnet sich über den ganzen Bildschirm und wird größer gezei
 Feldführer-Text im Vollbild
 wie viel größer Text, Zeilen und Symbole des Feldführers gezeichnet werden, wenn er den Bildschirm füllt, in Prozent ihrer Größe als Fenster
 Aussehen des Feldführers
-die dunkle Seite des HUD oder Pergament mit dunkler Tinte, wie die Bücher und Questseiten des Spiels
+ein Buch: das Pergament des Zauberbuchs des Spiels mit dunkler Tinte, wie sein Tagebuch und Zauberbuch; oder die dunkle Seite des HUD
 Größe des Feldführers
 wie groß der Feldführer gezeichnet wird, in Prozent der Interface-Skalierung des Spiels (100 ist die Größe der Spielfenster)
-öffnet oder schließt den Feldführer: Fische, Kräuter, Erz und Leder, wo sie zu finden sind und was sie einbringen, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand
+den Feldführer öffnen oder schließen: die Kreaturen, denen Ihr begegnet seid, die Orte, die Ihr bereist habt, jeder Fisch, jedes Kraut, Erz und Leder, wo es zu finden ist und was es einbringt, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand, dieser Kreatur oder diesem Ort
 Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
 Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Sein Makro oder seine Tastenbelegung öffnet ihn.
 Kein Platz für ein weiteres Makro, daher hat der Feldführer noch keine Taste.
@@ -1421,6 +1533,55 @@ Der Feldführer liegt schon auf Eurer Leiste, Seite %d: %s.
 Feldführer-Taste auf Eurer Leiste
 einmal pro Charakter kommt ein Feldführer-Makro auf den ersten freien Platz Eurer Gamepad-Leisten; nichts darauf wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es unten (/cchud guidebar legt es wieder hin)
 legt die Feldführer-Taste auf den ersten freien Platz Eurer Gamepad-Leisten (nichts darauf wird verschoben oder überschrieben)
+Halle der Thane
+Ruinen von Lordaeron
+Ausgrabungsstätte: Sumpfland
+Festung Krol'dok
+Stadt Dalaran
+Kanalisation von Dalaran
+Die Ertrunkene Stadt
+Atal'Byzal
+Gefängnis von Alcaz
+Haupttrakt
+Hochsicherheitstrakt
+Feste Schwarzschlund
+Schwarzschlundhain
+Eiternde Grotte
+Tiefen des Gefallenen Hains
+Tiefen der Ältesten
+Tiefen des Baus
+Tiefen der Verbotenen Magie
+Terrasse des Formers
+Prismatisches Geröll
+Der Flammenschlund
+Die Todesminen
+Die Höhlen des Wehklagens
+Burg Schattenfang
+Das Verlies
+Die Tiefschwarze Grotte
+Gnomeregan
+Der Kral der Klingenhauer
+Das Scharlachrote Kloster
+Die Hügel der Klingenhauer
+Uldaman
+Zul'Farrak
+Maraudon
+Der Tempel von Atal'Hakkar
+Die Schwarzfelstiefen
+Die Schwarzfelsspitze
+Düsterbruch
+Ost
+Nord
+West
+Scholomance
+Stratholme
+Onyxias Hort
+Ebene %d
+Karte von %s, %s
+Die Karte des Spiels selbst
+Dungeons
+Dungeonkarte
+Weltkarte
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -1949,6 +2110,37 @@ Warum sollte jemand so etwas zurücklassen?
 Das hat bestimmt jemand vermisst.
 Das kam vom Grund herauf. Wer hat es fallen lassen?
 Eine Kiste an der Angel. Was wohl drin ist?
+Regen zieht auf. In einer Stunde ist der Weg nur noch Schlamm.
+Die ersten Tropfen. Irgendwo freut sich ein Bauer.
+Regen. Auf einmal riecht alles nach nasser Erde.
+Es hat angefangen zu regnen. Wer hat hier draußen schon ein Dach zum Unterstellen?
+Regen auf den Blättern, dann auf allem anderen.
+Das ist ein Wolkenbruch. Man hört kaum noch etwas anderes.
+Es schüttet wie aus Eimern. Jeder Pfad ist jetzt ein Bach.
+In einer Minute durchnässt. Ob heute Nacht irgendwas in diesen Taschen trocken ist?
+Ein richtiges Unwetter. Die Tiere sind alle verstummt.
+Schnee, der sacht fällt. Darunter wird die Welt still.
+Schneeflocken auf meinem Ärmel. Jede hat eine andere Form, sagt man.
+Es schneit. Spuren lassen sich jetzt leicht verfolgen, und meine auch.
+Schnee im Wind. Wie kalt wird es hier nachts?
+Schnee fällt. Darunter wirkt alles wie neu.
+Ein echter Schneesturm. Man sieht kaum ein paar Schritte weit.
+Der Schnee kommt von der Seite. Wo sucht man hier draußen Schutz?
+Weiß, wohin man schaut. Wo war noch mal der Weg?
+Sand im Wind. Er dringt überall hinein.
+Ein Sandsturm zieht auf. Augen runter, Mund zu.
+Schon Sand zwischen den Zähnen. Wie halten die Leute hier das aus?
+Der Horizont ist braun geworden. Sand kommt.
+Der Regen hat aufgehört. Alles tropft und glänzt.
+Es klart auf. Die Luft riecht frisch gewaschen.
+Der Regen ist vorbei. In den Pfützen liegt jetzt der Himmel.
+Die Wolken reißen auf. Das war eine ordentliche Dusche.
+Es schneit nicht mehr. Nirgends ein Laut.
+Der Schneefall hat nachgelassen. Jetzt sieht man jeden Fußabdruck.
+Kein Schnee mehr. Die Kälte bleibt aber.
+Der Sand hat sich gelegt. Der Horizont ist wieder da.
+Der Wind hat sich gelegt. Die halbe Wüste steckt in meinen Stiefeln.
+Der Sandsturm ist vorbei. Alles ist einen Hauch gelber.
 Eine Höhle voller Feuer, genau unter Orgrimmar. Ob die Leute oben je daran denken?
 Die Sengende Klinge hat sich hier unten eingerichtet, mit einer ganzen Stadt über dem Kopf.
 Die Defias haben aus einer alten Mine ein Versteck gemacht, mit Platz für ein Schiff.
@@ -2015,10 +2207,25 @@ Mein bisher bester war %s.
 %s ist besiegt.
 Wieder %s. Das macht %d Mal.
 Diesen Kampf kenne ich. Das macht %d Mal.
-%s. In meinem Journal stehen %d Fänge von hier.
+heute schon einmal
+gestern
+vor ein paar Tagen
+vor etwa einer Woche
+vor ein paar Wochen
+vor Monaten
+Wieder in %s. Das letzte Mal war %s.
+Wieder %s. Zuletzt war ich %s hier.
+Wieder hier: %s. Zuletzt durchgekommen %s.
+Wieder in %s. Das letzte Mal war %s, damals auf Stufe %d.
+Wieder %s. Zuletzt war ich %s hier, auf Stufe %d.
+Ich habe damals eine Menge Arbeit für die Leute hier erledigt.
+Ich habe damals ein paar Aufträge für die Leute hier erledigt.
+Ich habe damals einen Auftrag für die Leute hier erledigt.
+Und eine ganze Weile geangelt.
+%s. Fänge von hier in meinem Journal: %d.
 %s: %d Aufgaben hier erledigt, seit ich mitzähle.
 Kommentare deines Charakters
-ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein
+ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort, einem Wetterumschwung oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein
 %d absorbiert
 Liste rechts
 Einzeln in der Mitte
@@ -2035,8 +2242,16 @@ Gerade fällt deinem Charakter keine Geschichte ein.
 Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.
 Geschichte: anhalten, weiter oder jetzt eine erzählen
 Geschichte: nicht jetzt
+Noch nichts gezeigt, das sich markieren ließe.
+Markiert: %s
+Zu diesem Ort gibt es vorerst nichts mehr zu denken.
+Diese Figur hat jetzt noch keine der Geschichten gehört.
+Geschichtenprobe: an. Geschichten kommen viel früher, auch zu Fuß, und jede wird zum Nachlesen notiert. /cchud storytest flag <Notiz> markiert die letzte; /cchud storytest off beendet die Probe.
+Geschichtenprobe: aus. Geschichten kommen wieder im gewohnten Takt.
+Die Geschichtenprobe läuft: /cchud storytest off beendet sie.
 die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen
 die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben
+die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören
 gesammelt
 über einen anderen Gegenstand gesammelt
 noch nicht gesammelt

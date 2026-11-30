@@ -28,7 +28,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightWeather", kind = "boolean", default = true, command = "flightweather", section = "Quests, chat and map",
     label = "Flights: the weather where you land",
-    tip = "on landing, chat says what the air is like where you came down, as the place usually is (hot and humid in Stranglethorn, snow underfoot in Dun Morogh), and the time of day",
+    tip = "in the last half minute of a flight your character says what the report from where you land says of the weather: the game's own weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with the narrative on, else in chat with the time of day",
 })
 
 F.W, F.H, F.Y = 300, 10, -96   -- the bar: width, height; where it sits under the top of the screen
@@ -555,7 +555,10 @@ function F.Land()
     local route = F.Route(fl.from, to)
     ns.Note("flight: landed at %s after %s (route %s%s)", tostring(to), F.Clock(took), tostring(route),
         fl.early and ", landed early: not learned" or "")
-    if took >= 5 and ns.db.flightWeather and not fl.weatherSaid then   -- (not said already as you came in)
+    -- not said as you came in: chat says it now. Your character does not: a report on where you are going is
+    -- for the air, and once down they think about the place itself (the commentary's landing thought)
+    local N = ns.Narrative
+    if took >= 5 and ns.db.flightWeather and not fl.weatherSaid and not (N and N.On()) then
         C_Timer.After(F.WEATHER_AFTER, function() F.SayWeather(to) end)   -- (once the zone is the new one)
     end
     if fl.early then return end                               -- (a landing asked for is no measure of the route)
@@ -619,12 +622,41 @@ if type(TaxiRequestEarlyLanding) == "function" and hooksecurefunc then
 end
 
 ---------------------------------------------------------------------------
--- The weather where you land. The game says nothing of its weather, so this is the air of the place as it usually
--- is, by its map (Stranglethorn is hot and humid, Dun Morogh cold), never rain or sun it cannot see; two ways of
--- saying each, which one by the day. With the time of day: "Evening at Booty Bay: hot and humid, ..."
+-- The weather where you land. Where the game tells its weather (C_Weather: ns.WeatherNow, only ever for where you
+-- are) the report is the weather there now, read once you are over the place's zone; otherwise it is the air of
+-- the place as it usually is, by its map (Stranglethorn is hot and humid, Dun Morogh cold), and says so. With the
+-- narrative on your character says it on screen, a different way each time ("Report from Booty Bay says it's
+-- pouring."), on the narrative's stage and only in the air (it stays when a flight's film fades the screen): with no
+-- room for it before the landing (a tale still being told, a flight of unknown length) it is let go, and on the
+-- ground your character thinks about the place instead (Commentary.lua, M.Zone). With the narrative off, chat says
+-- it with the time of day, after the landing too: "Evening at Booty Bay: ..."
 ---------------------------------------------------------------------------
 F.WEATHER_AFTER = 1
-F.WEATHER_BEFORE = 15          -- seconds before the landing: said as you come in (when the flight's time is known)
+F.WEATHER_BEFORE = 30          -- seconds before the landing: the report from here on (when the flight's time is known),
+F.WEATHER_LAST = 8             -- once over the place's zone, or by this many seconds out whatever the weather there
+-- what the weather is ("it's ..."), by its strength
+F.SKY = {
+    rain = { light = L["drizzling"], steady = L["raining"], heavy = L["pouring"] },
+    snow = { light = L["snowing lightly"], steady = L["snowing"], heavy = L["snowing hard"] },
+    sand = { light = L["blowing sand"], steady = L["blowing sand"], heavy = L["a sandstorm"] },
+}
+F.CLEAR = { L["clear"], L["fair and clear"] }
+F.CLEAR_NIGHT = L["a clear night"]
+-- your character's word on it: the place, then the weather
+F.REPORT = {
+    L["Report from %s says it's %s."],
+    L["%s ahead. Report says it's %s down there."],
+    L["Word from %s: it's %s."],
+    L["Coming in to %s. They say it's %s."],
+    L["The flight master had word from %s: it's %s."],
+    L["Nearly at %s. Last report said it's %s."],
+}
+-- or, with no word of the weather there: the place, then what it is usually like
+F.USUAL = {
+    L["No fresh word from %s. Usually it's %s."],
+    L["Nobody's reported on %s today. It's usually %s there."],
+    L["%s soon. No report, but it's usually %s."],
+}
 F.CLIMATES = {
     snow = { L["crisp and cold, snow underfoot and your breath hanging in the air"],
              L["bitterly cold, with a wind off the peaks that finds every gap in your armour"] },
@@ -689,37 +721,127 @@ function F.ClimateOf(place)
     end
 end
 
--- The line said as you land at `place` (ahead: still in the air, so by the place's own zone first), or nil where
--- the place's air is not known
-function F.Weather(place, ahead)
+-- One of a set, a different one each time (the commentary's way of choosing where it is loaded: none again until
+-- all have had their turn; else in turn)
+F.turns = {}
+function F.Pick(key, pool)
+    local C = ns.Commentary
+    if C and C.Pick then return C.Pick("flights:" .. key, pool) end
+    local i = ((F.turns[key] or math.random(#pool)) % #pool) + 1
+    F.turns[key] = i
+    return pool[i]
+end
+
+-- The weather in words ("pouring", "a clear night"), or nil (the game does not say, or not in words worth saying)
+function F.SkyWords(w)
+    if type(w) ~= "table" then return nil end
+    if w.kind == "clear" then
+        if F.TimeOfDay() == L["Night"] then return F.CLEAR_NIGHT end
+        return F.Pick("clear", F.CLEAR)
+    end
+    local ways = F.SKY[w.kind]
+    return ways and ways[w.strength or "steady"] or nil
+end
+
+-- Over the place now? Its zone, or the place itself, is the zone you are in
+function F.Over(place)
+    local here = Ask(GetZoneText)
+    here = type(here) == "string" and here ~= "" and here:lower() or nil
+    if not here then return false end
+    for _, n in ipairs({ F.Split(place) }) do
+        if type(n) == "string" and n ~= "" then
+            n = n:lower()
+            if here == n or here:sub(1, #n) == n or n:sub(1, #here) == here then return true end
+        end
+    end
+    return false
+end
+
+-- The air of the place as it usually is: its climate's words, and the map they are for (ahead: still in the air,
+-- so by the place's own zone first), or nil where it is not known
+local function Usual(place, ahead)
     local climate, map
     if ahead then climate, map = F.ClimateOf(place) end
     if not climate then climate, map = F.Climate() end
     if not climate then return nil end
-    local ways = F.CLIMATES[climate]
-    local day = math.floor((time and time() or 0) / 86400)
-    local air = ways[(day + map) % #ways + 1]
+    return F.CLIMATES[climate], map, climate
+end
+
+-- The line chat says as you land at `place`, with the time of day, or nil where the place's air is not known.
+-- live: the game's weather there (ns.WeatherNow), when it is known
+function F.Weather(place, ahead, live)
+    local air = F.SkyWords(live)
+    if not air then
+        local ways, map = Usual(place, ahead)
+        if not ways then return nil end
+        local day = math.floor((time and time() or 0) / 86400)
+        air = ways[(day + map) % #ways + 1]
+    end
     local name = F.Split(place) or Ask(GetSubZoneText) or Ask(GetZoneText)
     local when = F.TimeOfDay()
     if type(name) == "string" and name ~= "" and when then return L["%s at %s: %s"]:format(when, name, air) end
     return air
 end
 
--- As you come in to land: the weather where you land, said once, F.WEATHER_BEFORE seconds out
+-- Your character says it: on the stage in the air, on the commentary's card on the ground (the stage where the
+-- commentary is off), in chat where neither can. False while the stage is busy with something else: tried again.
+function F.Speak(line)
+    local G, C = ns.Stage, ns.Commentary
+    local said = { lines = { { kind = "said", text = line } } }
+    if OnTaxi() then
+        if not G then Say(line); return true end
+        said.alive = OnTaxi
+        return G.Play(said) and true or false
+    end
+    if C and C.On() and C.Say({ said = line, rank = C.RANK.ROAD }) then return true end
+    if G and G.Play(said) then return true end
+    Say(line)
+    return true
+end
+
+-- The report of the weather at `place` (ahead: still in the air), said by your character with the narrative on,
+-- else in chat. Returns true once it is done with (said, or nothing to say), false to try again
+function F.Report(place, ahead, live)
+    local N = ns.Narrative
+    if not (N and N.On()) then
+        local line = F.Weather(place, ahead, live)
+        if line then Say(line) end
+        return true
+    end
+    local name = F.Split(place) or Ask(GetSubZoneText) or Ask(GetZoneText)
+    if type(name) ~= "string" or name == "" then return true end
+    local sky, line = F.SkyWords(live), nil
+    if sky then
+        line = F.Pick("report", F.REPORT):format(name, sky)
+    else
+        local ways, _, climate = Usual(place, ahead)
+        if not ways then return true end
+        line = F.Pick("usual", F.USUAL):format(name, F.Pick("air:" .. climate, ways))
+    end
+    return F.Speak(line)
+end
+
+-- As you come in to land: the weather where you land, said once in the last F.WEATHER_BEFORE seconds. Where the
+-- game tells its weather, it waits until you are over the place's zone (the weather it tells is where you are),
+-- or until F.WEATHER_LAST seconds out, and then says what the place is usually like
 function F.WeatherAhead(now)
     local fl = F.flight
     if not (fl and fl.eta and fl.to and ns.db.flightWeather) or fl.weatherSaid then return end
     local left = fl.eta - (now - fl.at)
     if left > F.WEATHER_BEFORE or left <= 0 then return end
-    fl.weatherSaid = true
-    local line = F.Weather(fl.to, true)
-    if line then Say(line) end
+    local live = ns.WeatherNow and ns.WeatherNow()
+    if live and not F.Over(fl.to) then
+        if left > F.WEATHER_LAST then return end
+        live = nil
+    end
+    if F.Report(fl.to, true, live) then fl.weatherSaid = true end
 end
 
+-- Down without a word of it on the way (the flight's time was not known): the weather here, now, in chat
 function F.SayWeather(place)
-    if not (F.running and ns.db.flightWeather) or F.flight then return end
-    local line = F.Weather(place)
-    if line then Say(line) end
+    local N = ns.Narrative
+    if not (F.running and ns.db.flightWeather) or F.flight or (N and N.On()) then return end
+    F.Report(place, false, ns.WeatherNow and ns.WeatherNow())
 end
 
 -- On a flight now? (the map just closed, control was lost): taken off

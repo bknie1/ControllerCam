@@ -17,7 +17,7 @@ same thing twice for a long time.
 |---|---|---|
 | Characters in the windows | `ControllerCam_HUD_Narrative/Narrative.lua` | Vendor, banker, Postmaster, flight master, and you over your bags and at the water: a portrait and one line. Translated. |
 | Commentary | `ControllerCam_HUD_Narrative/Commentary.lua`, `Remarks.lua` | Now and then a remark on a catch, a chest, a first boss kill, a new place, a job done, a level gained. Out loud (quoted, race voice, lips move) or a thought (pale, plain). On the card under your unit frame. Translated lines in `Remarks.lua`. |
-| The stage | `ControllerCam_HUD_Narrative/Stage.lua` | Four spots on the screen, inside a margin as tall as a film's black bars. Lines zig-zag top left, bottom right, top right, bottom left, like a dialogue. At most two are readable at once. It is not under `UIParent`, so it stays readable while the camp scene or a flight's film fades the screen. |
+| The stage | `ControllerCam_HUD_Narrative/Stage.lua` | Inside a margin as tall as a film's black bars: three rows and five places across (far left, left, centre, right, far right). A dialogue goes far left, far right, stepping down; a tale cascades one of three ways (down the centre; a diagonal through the middle; a wave across the four columns), a different way each time. At most two lines are readable at once. It is not under `UIParent`, so it stays readable while the camp scene or a flight's film fades the screen. |
 | Stories module | `ControllerCam_HUD_Stories/Stories.lua` | Load-on-demand module, switch `stories`. Holds the voices and the tales, remembers what each character has heard, and decides when to tell. |
 | A voice per people | `ControllerCam_HUD_Stories/Voice_*.lua` | Lines out loud for 10 occasions, thoughts for 5, thoughts about every zone (more for home, fewer for foreign lands), and 20 that fit anywhere. |
 | Tales | `ControllerCam_HUD_Stories/Tales_*.lua` | Things the character was told: 2 to 5 passages and a closing question. A shelf per people, per side (Horde, Alliance) and one for the world. |
@@ -53,28 +53,33 @@ come up; cut short, it will be told another time.
 
 ### What is written so far
 
-3,130 voice lines and 688 tales, all passing `check_voice.py`. Every playable people of this game has a voice:
+3,250 voice lines and 868 tales, all passing `check_voice.py`. Every playable people of this game has a voice:
 the eight original races and both Skyborne.
 
 | Voice | Out loud | Thoughts | Thoughts about places | Fit anywhere | Tales |
 |---|---|---|---|---|---|
-| Human | 100 | 50 | 148 over 46 zones | 20 | 50 |
-| Dwarf | 100 | 50 | 144 over 46 zones | 20 | 50 |
-| Gnome | 100 | 50 | 126 over 46 zones | 20 | 50 |
-| Night elf (`NightElf`) | 100 | 50 | 154 over 46 zones | 20 | 50 |
-| Orc | 100 | 50 | 152 over 46 zones | 20 | 50 |
-| Forsaken (`Scourge`) | 100 | 50 | 144 over 46 zones | 20 | 50 |
-| Tauren | 100 | 50 | 142 over 46 zones | 20 | 50 |
-| Troll | 100 | 50 | 134 over 46 zones | 20 | 50 |
-| High Order Skyborne | 100 | 50 | 144 over 51 places | 20 | 25 |
-| Windshaper Skyborne | 100 | 50 | 142 over 51 places | 20 | 25 |
+| Human | 100 | 62 | 148 over 46 zones | 20 | 62 |
+| Dwarf | 100 | 62 | 144 over 46 zones | 20 | 62 |
+| Gnome | 100 | 62 | 126 over 46 zones | 20 | 60 |
+| Night elf (`NightElf`) | 100 | 62 | 154 over 46 zones | 20 | 60 |
+| Orc | 100 | 62 | 152 over 46 zones | 20 | 62 |
+| Forsaken (`Scourge`) | 100 | 62 | 144 over 46 zones | 20 | 60 |
+| Tauren | 100 | 62 | 142 over 46 zones | 20 | 60 |
+| Troll | 100 | 62 | 134 over 46 zones | 20 | 62 |
+| High Order Skyborne | 100 | 62 | 144 over 51 places | 20 | 33 |
+| Windshaper Skyborne | 100 | 62 | 142 over 51 places | 20 | 33 |
 
-Shared shelves: World 40 tales, Horde 30, Alliance 30. Zone shelves: Kalimdor 63 (21 maps), Eastern Kingdoms 75
+Shared shelves: World 70 tales, Horde 55, Alliance 55. Zone shelves: Kalimdor 63 (21 maps), Eastern Kingdoms 75
 (25 maps), three a zone.
 
-So a Forsaken character has 314 voice lines and 120 tales of their own to hear (50 Forsaken, 30 Horde, 40
-World) before anything repeats, plus three tales in every zone they pass through (138 in all). At one tale a
-flight and a few on the road, that is some weeks of play.
+So a Forsaken character has 326 voice lines and 185 tales of their own to hear (60 Forsaken, 55 Horde, 70
+World) before anything repeats, plus three tales in every zone they pass through (138 in all). About 40 of those
+185 are long (4 or 5 passages), the ones a flight prefers. At one tale a flight and a few on the road, that is
+some weeks of play.
+
+The second round (2026-11-30) added: World +30, Horde +25, Alliance +25, each original people +10 or +12, each
+Skyborne +8, and 6 flight and 6 ride thoughts to every voice. The writers' notes on what a person who knows the
+lore should check are under "For the player to approve or strike".
 
 Home lands get 6 place lines each, known lands 4, foreign lands 2. For a Forsaken, Tirisfal has 6 and Feralas
 2; for a tauren, Feralas has 6.
@@ -106,6 +111,21 @@ Goblins and worgen are not playable in this game: a goblin voice that was writte
   short translated lines.
 - **Names from later lore stay out.** The reviewers took out the name of the loa of the Darkspear dead, and
   hedged anything that comes from novels or later expansions as "they say".
+
+## Trying the lines out (rehearsal)
+
+`/cchud storytest` switches a rehearsal on, for the player to hear many lines in one sitting and answer them.
+Not for playing with: it is kept until `/cchud storytest off`, and every login says it is on.
+
+- Everything comes far sooner (`S.REHEARSAL` in Stories.lua): a thought of the road every 40 s, a tale every
+  90 s, as many tales to a flight as it has time for (20 s apart), always a thought on walking into a zone.
+- On foot counts as the road, but only thoughts of the place are thought then (the road's own lines are a
+  rider's).
+- `/cchud storytest here`: a thought about this place now. `reset`: this character has heard nothing again.
+- Everything said or thought, on the stage or the commentary's card, is written down in `storyLog` (the HUD's
+  saved variables, the last 300, with the zone, sub-zone and map number, and the tale's key).
+  `/cchud storytest flag <a note>` puts a note on the last one. After a `/reload` the file can be read and the
+  flagged lines found by their text (`rg` over ControllerCam_HUD_Stories) or the tale's key.
 
 ## For the player to approve or strike
 
@@ -145,7 +165,43 @@ died; the Silithus war's sealed wall (kept vague). Several dwarf lines said out 
 **Tauren myths**: five tales retell the Thunder Bluff books. A reviewer found the first drafts too close to
 the books' wording and rewrote them from memory. Someone with the books open in the game should compare.
 
+**The second round's writers asked for a look at** (all told as hearsay, names mostly left out):
+- World:
+  - `floating_city`: the necropolis over the Plaguelands, from the late patches.
+  - `ashbringer`: the Mograine betrayal.
+  - `black_one`: Deathwing's man-shape and his two children.
+  - `eyes_shut`: the four great trees and the green dragons.
+  - `elders`: the Lunar Festival.
+- Horde:
+  - `spirit_rise`: Forsaken trainers in the Pools of Vision.
+  - `kargath`: why he cut off his hand.
+  - `truce`: Brackenwall and Theramore.
+  - `newcomers`: a Horde-shelf tale about the Windshapers arriving. Strike it if the Skyborne should stay out of the shared shelves.
+- Alliance:
+  - `hyjal_home`: a Lordaeron man at Hyjal with Jaina's people.
+  - `three_banners`: battleground envoys in the capitals.
+  - `prestor`: court gossip only.
+- Orc and troll:
+  - `prophet_raven` and `oracle_peak` (tauren): the raven-shaped seer.
+  - `left_beyond`: which clans stayed beyond the Portal.
+  - `sleepers`: druids asleep under Moonglade.
+- Forsaken:
+  - `praying`: whether the Light stings a Forsaken priest, which may be later lore.
+  - `crusader`: a dreadlord behind the Scarlet Crusade.
+- Human:
+  - `elves_count`: why the high elves left the Alliance.
+  - `players`: the play with no ending since the king went missing.
+- Night elf: `circle`, whether the Cenarion Circle "takes no side, not even ours" sits right.
+- Gnome: `span`, that the Thandol Span is tagged to the Wetlands.
+
 ## Not done
+
+- **The game's weather is not confirmed.** The weather lines read `C_Weather.GetCurrentWeather` and
+  `WEATHER_CHANGED`, which no installed addon uses and no debug report has seen yet. Without them nothing breaks:
+  no weather thoughts, and the landing report says what the place is usually like. The debug report's Narrative
+  section says what the game returned ("weather: rain, heavy (the game's type 1, intensity 0.9)") and how often
+  the event came; the API probe lists `C_Weather`. The intensity's scale is a guess (0 to 1); on another scale
+  only the kind is used.
 
 - **Not seen in the game.** Everything here runs in the tests only. To look at first: where the four spots sit
   against the HUD (quest list top right, chat bottom left), whether the portrait shows beside a spoken line,
@@ -160,8 +216,8 @@ the books' wording and rewrote them from memory. Someone with the books open in 
 - **Celebrations** (a title and a sweep of light for a first boss kill, an upgrade put on, a level, a rare
   find) are planned and not built.
 - **The camp scene's own line** (rested experience) still sits in the lower bar; it could move to the stage.
-- **No changelog entry yet**: the changelog's first heading must match the released version (a test checks
-  it), so the entry below waits for the next version.
+- **The weather is not in the changelog yet**: the changelog's first heading must match the released version (a
+  test checks it), and 1.6.8 is out; the entry below waits for the next version.
 
 ## Next steps, in order
 
@@ -178,13 +234,24 @@ the books' wording and rewrote them from memory. Someone with the books open in 
 
 ## Changelog entry for the next release
 
-> **Stories your character recalls.** Your character is an everyday adventurer of their people and has heard
-> things. On a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes
-> back to them across the screen, a passage at a time, and leaves a question. They also have far more to say
-> out loud, and thoughts about each place as one of their people would see it: a tauren knows Feralas, a
-> Forsaken knows Tirisfal. Every zone has stories of its own, told there. Nothing repeats until the rest has
-> been told. A Skyborne says nothing of the wider world until they have set foot in it. A fight puts a story away and it
-> picks up after. `/cchud story` pauses it or tells one now; `/cchud storylater` puts stories off for half an
-> hour; both have key bindings. Its own switch, **Stories your character recalls** (`/cchud stories`), under
-> the narrative's. Every people has a voice of its own. Written in English only for now. A new module: restart the game, and link its folder
-> (`docs/link_modules.ps1`) when playing from a checkout. Not yet seen in the game.
+The stories went out in 1.6.8. Not released yet: the weather.
+
+> **Your character notices the weather.** Where the game tells its weather, a quiet thought when it turns: rain
+> coming on, a downpour, snow, a blizzard, a sandstorm, and the clearing after. Only once the new weather has
+> held a while, at most every ten minutes, never indoors, in a dungeon or in the air. Under **Character
+> commentary**.
+> **The weather where you land is the game's own.** In the last half minute of a flight your character says
+> what the report from where you land says ("Report from Booty Bay says it's pouring."), on screen and a
+> different way each time. Once you are over that zone it is the game's weather there now; before that, or in a
+> game that does not tell its weather, it is what the place is usually like, and says so. With the narrative
+> off it is still said in chat. Not yet seen in the game: whether this game tells addons its weather shows in
+> the debug report (Narrative: "weather: ...").
+> **Off a flight, a thought about where you landed.** Never the weather once you are down: when you were last
+> there and what you did then ("Back in Durotar. Last time was about a week ago, and I was level 14 then. I did a
+> few jobs for them while I was here."), or what one of your people thinks of the place.
+> **Into another part of a zone, now and then a thought about it** (a town, a lake): your people's lines for
+> the place, and nothing where there are none left.
+> **`/cchud storytest`** tries the stories out: far sooner, on foot too, every line written down to answer.
+> - Fixed: walking into a place you once caught a single fish in (a city, say) got "My journal has 1 catches
+>   from here." Your journal is mentioned now only for a place you have fished five times or more, as
+>   "Catches from here in my journal: 12."

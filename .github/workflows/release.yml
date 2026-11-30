@@ -64,6 +64,9 @@ jobs:
             d=${d%/}
             mkdir -p "dist/$d"
             cp "$d/$d.toc" "$d"/*.lua LICENSE "dist/$d/"
+            # a module's own pictures, and the credits of pictures that are not under the HUD's licence (the maps)
+            if [ -d "$d/Media" ]; then cp -r "$d/Media" "dist/$d/Media"; fi
+            if [ -f "$d/CREDITS.md" ]; then cp "$d/CREDITS.md" "dist/$d/"; fi
           done
           mkdir -p dist/InputSwap
           cp InputSwap/InputSwap.toc InputSwap/*.lua InputSwap/LICENSE InputSwap/README.md InputSwap/CHANGELOG.md dist/InputSwap/
