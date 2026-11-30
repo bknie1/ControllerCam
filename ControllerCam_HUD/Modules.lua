@@ -226,6 +226,19 @@ ns.RegisterSetting({
     tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on",
 })
 
+-- How long what is said and thought stays on screen (the stage, the commentary's card, quest talk), as a share of
+-- the usual: their own timings are by length, this stretches or shortens them all alike
+ns.RegisterSetting({
+    key = "readingTime", kind = "number", default = 1, min = 0.5, max = 2, percent = true, command = "readingtime",
+    section = "General", label = "Reading time",
+    tip = "how long what your character says and thinks, the stories and quest talk stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly",
+    onChange = function() end,                           -- (read as each line comes up: nothing to redo)
+})
+function ns.ReadingTime()
+    local v = ns.db and tonumber(ns.db.readingTime)
+    return (v and v > 0) and v or 1
+end
+
 ns.RegisterSetting({
     key = "campScene", kind = "boolean", default = true, command = "campscene", section = "Effects",
     label = "Campfire scene",

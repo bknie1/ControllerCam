@@ -143,7 +143,7 @@ ns.BASIC_OPTIONS = BASIC
 local LAYOUT = {
     { page = "General", groups = {
         { "enabled", "always", "hideBlizzard", "menuReload", "debug" },
-        { head = "Narrative", "narrative", "commentary", "stories" },
+        { head = "Narrative", "narrative", "commentary", "stories", "readingTime" },
         { head = "Water reminder", "hydrate", "hydrateEvery", "hydrateFlight" },
     } },
     { page = "Your frames", groups = {

@@ -32,9 +32,11 @@ G.FACE = 36                      -- your portrait, beside what is said out loud
 G.IN, G.OUT = 0.7, 0.9           -- a line's fading in, and out
 G.RISE = 12                      -- it comes up this far as it fades in
 G.OLDER = 0.5                    -- the line before the newest: this dim
-G.PACE = 13.6                    -- reading: letters a second (an unhurried reader: a quarter slower than 17),
+G.PACE = 17                      -- reading: letters a second,
 G.BREATH = 2                     -- and this long besides,
-G.MIN, G.MAX = 6, 22             -- within these
+G.MIN, G.MAX = 5, 17             -- within these;
+G.NOTICE = 3                     -- and what your character says or thinks this much more: it comes up unlooked-for
+                                 -- (a tale's passages are read as they follow one another)
 G.CALM = 2                       -- a fight this long over, and it picks up again
 G.STALE = 180                    -- put away for longer than this, it is dropped (yours to pause: G.YOURS)
 G.YOURS = 900
@@ -81,7 +83,8 @@ end
 -- How long a line stays, by its length
 function G.Hold(line)
     local text = type(line) == "table" and line.text or line
-    return ns.Clamp(G.BREATH + #tostring(text or "") / G.PACE, G.MIN, G.MAX)
+    local notice = (type(line) == "table" and (line.kind == "said" or line.kind == "thought")) and G.NOTICE or 0
+    return (ns.Clamp(G.BREATH + #tostring(text or "") / G.PACE, G.MIN, G.MAX) + notice) * ns.ReadingTime()
 end
 
 -- How long a script takes, start to finish

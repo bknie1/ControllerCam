@@ -235,7 +235,8 @@ end
 
 -- How long a tale takes to tell (seconds)
 function S.Length(t)
-    if not t.secs then t.secs = ns.Stage.Duration(S.Script(t)) end
+    local pace = ns.ReadingTime()
+    if not t.secs or t.secsAt ~= pace then t.secs, t.secsAt = ns.Stage.Duration(S.Script(t)), pace end
     return t.secs
 end
 

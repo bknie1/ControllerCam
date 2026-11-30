@@ -55,6 +55,8 @@ Narrative: characters in the windows
 every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet
 Stories your character recalls
 your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on
+Reading time
+how long what your character says and thinks, the stories and quest talk stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly
 Campfire scene
 sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it
 Flights: time and countdown

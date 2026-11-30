@@ -55,6 +55,8 @@ Narrativa: personajes en las ventanas
 cada ventana que mejora el HUD tiene a alguien que te ayuda, con su retrato y una frase corta sobre lo que tienes delante y por qué: tú con tus bolsas y junto al agua, el vendedor, el banquero, el jefe de correos, el maestro de vuelo, el Corredor en la casa de subastas y el Mentor en tu profesión; desactivado: las ventanas quedan sencillas y en silencio
 Historias que recuerda tu personaje
 tu personaje es un aventurero corriente de su pueblo y ha oído cosas: en un vuelo, junto a una hoguera, en una cabalgada larga o mientras el sedal está echado, le vuelve una historia que le contaron, cruza la pantalla y deja una pregunta. También tiene mucho más que decir en voz alta, y pensamientos sobre cada lugar tal como lo vería alguien de su pueblo. Nada se repite hasta que se ha contado lo demás. Un combate aparta la historia y después sigue; /cchud story la pausa o cuenta una ahora, /cchud storylater aplaza las historias media hora. Por ahora solo están escritas en inglés. Necesita la narración activada
+Tiempo de lectura
+cuánto tiempo permanecen en pantalla lo que tu personaje dice y piensa, las historias y la conversación de misión, en porcentaje: 100 es un ritmo pausado, con unos segundos más para una línea que aparece sin esperarla. Más si las líneas se van antes de que las leas, menos si lees rápido
 Escena de la hoguera
 quédate quieto unos segundos en un campamento y la pantalla se vuelve película durante un minuto: la cámara gira a tu alrededor, se cuentan tus grandes momentos desde el último campamento (jefes, niveles, profesiones, monturas nuevas) y cierran los beneficios del campamento, por clase. Cualquier movimiento o botón la termina
 Vuelos: tiempo y cuenta atrás

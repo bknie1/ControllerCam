@@ -26269,7 +26269,7 @@ class Stories(unittest.TestCase):
         slot = G.slots[1]
         self.assertTrue(slot.face.shown)                              # your portrait, with what is said out loud
         self.assertIn("“", slot.text.text)                       # in quotes
-        e.update(G.Hold(first[0]["text"]) + 0.2)                      # (a margin: the clock's 0.05 steps add up short)
+        e.update(G.Hold(e.lua.table(kind="said", text=first[0]["text"])) + 0.2)   # (a margin: the 0.05 steps add up short)
         two = self.showing(e)
         self.assertEqual((two[1]["spot"], two[1]["kind"]), ("far right, middle", "thought"))   # then far right
         self.assertAlmostEqual(two[1]["right"], e.ns.Stage.hx)
@@ -26438,6 +26438,30 @@ class Stories(unittest.TestCase):
         e.update(0.2)
         self.assertEqual(slot.points[1][5], slot.y)                   # still: only its fading in
         self.assertLess(slot.alpha, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_your_reading_time_stretches_every_line_and_a_word_of_yours_gets_time_to_be_noticed(self):
+        e = self.env()
+        S, G, C = e.ns.Stories, e.ns.Stage, e.ns.Commentary
+        self.assertEqual(e.db.readingTime, 1)                         # unhurried, as it starts
+        text = "Higher! No, that's high enough. Let's not be greedy."
+        tale = G.Hold(e.lua.table(kind="tale", text=text))
+        said = G.Hold(e.lua.table(kind="said", text=text))
+        self.assertAlmostEqual(said - tale, G.NOTICE)                 # a word of yours: time to notice it too
+        length = S.Length(next(iter(S.shelves.World.values())))
+        said_text = e.cmd("readingtime 150")
+        self.assertIn("150%", said_text)
+        self.assertAlmostEqual(G.Hold(e.lua.table(kind="said", text=text)), said * 1.5)
+        self.assertAlmostEqual(S.Length(next(iter(S.shelves.World.values()))),   # (the last fade is not stretched)
+                               (length - G.OUT) * 1.5 + G.OUT, places=3)
+        C.random = lambda: 0.4
+        self.assertTrue(C.Zone())
+        r = C.Current()
+        self.assertAlmostEqual(r.till - e.g.GetTime(), C.HOLD * 1.5)  # the commentary's card too
+        e.cmd("readingtime 20")                                       # (kept within its range)
+        self.assertEqual(e.db.readingTime, 0.5)
+        place = e.ns.OptionsLook.PlaceOf(next(d for d in e.ns.settings.values() if d.key == "readingTime"))
+        self.assertEqual((place.page, place.group.head), ("General", "Narrative"))
         self.assertEqual(e.errors(), [])
 
     def test_the_debug_report_says_what_the_stories_are_doing(self):

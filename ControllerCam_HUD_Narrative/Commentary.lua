@@ -21,7 +21,7 @@ local R = ns.Remarks
 local M = {}
 ns.Commentary = M
 
-M.HOLD = 15            -- seconds a remark stays
+M.HOLD = 15            -- seconds a remark stays (times your reading time: ns.ReadingTime)
 M.FADE = 1.5           -- the last of them, fading (on its own card)
 M.QUIET = 60           -- an ordinary catch is spoken of only this long after the last remark,
 M.CHANCE = 0.25        -- and then this often
@@ -264,7 +264,7 @@ function M.Say(r)
     end
     local now = M.Current()
     if now and now.rank > r.rank then return false end
-    r.till = GetTime() + M.HOLD
+    r.till = GetTime() + M.HOLD * ns.ReadingTime()
     M.now, M.saidAt = r, GetTime()
     if r.lore then M.Memory().told[r.lore] = true end      -- (heard now: not before)
     since = 0
