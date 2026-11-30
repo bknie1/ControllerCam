@@ -68,6 +68,7 @@ local MODULES = {
       commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidenews", "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" } },
+    { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -265,6 +266,12 @@ ns.RegisterSetting({
     key = "dungeonMaps", kind = "boolean", default = true, command = "dungeonmaps", section = "Quests, chat and map",
     label = "Dungeon maps",
     tip = "inside a dungeon the game has no map for, the world map shows the dungeon's map, at the floor you were on there last. A button in the map's corner shows any dungeon's map anywhere, and goes back. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",
+})
+
+ns.RegisterSetting({
+    key = "questTalk", kind = "boolean", default = false, command = "questtalk", section = "Quests, chat and map",
+    label = "Quest talk (experimental)",
+    tip = "talking to an NPC becomes a conversation low on the screen: their face, their words a few sentences at a time as they say them, what the quest asks and its rewards, and your answers. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words and its buttons are in the conversation; pick quest talk among Spoken's narrator styles to hide Spoken's own window",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is

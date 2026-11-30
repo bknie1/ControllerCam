@@ -69,6 +69,8 @@ Tamaño del juego de vuelo
 el tamaño con que se dibuja el juego de vuelo en el centro de la pantalla, en porcentaje (100 es el doble de lo que era antes)
 Mapas de mazmorras
 dentro de una mazmorra de la que el juego no tiene mapa, el mapa del mundo muestra el mapa de la mazmorra, en el piso en el que estuviste allí la última vez. Un botón en la esquina del mapa muestra el mapa de cualquier mazmorra en cualquier lugar, y vuelve. Las mazmorras nuevas de WoW: Forever las dibuja Santiago Reyes (sreyesmaps.com); las clásicas son los mapas del propio juego
+Conversación de misión (experimental)
+hablar con un PNJ se convierte en una conversación en la parte baja de la pantalla: su cara, sus palabras unas pocas frases cada vez según las dice, lo que pide la misión y sus recompensas, y tus respuestas. La ventana del juego sigue funcionando invisible debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras y sus botones están en la conversación; elige la conversación de misión entre los estilos de narrador de Spoken para ocultar la ventana propia de Spoken
 La del juego
 Las fuentes solo se pueden elegir donde el idioma del juego se escribe con letras latinas.
 Fuente: %s
@@ -933,6 +935,7 @@ Mensajes de error
 Lista de misiones
 Progreso de misiones
 Lista de farmeo
+Conversaciones
 Mapa
 Barra de vuelo
 Bolsas
@@ -2252,6 +2255,23 @@ El ensayo de historias está activado: /cchud storytest off lo termina.
 pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora
 detiene la historia que se está contando y aplaza las historias media hora
 probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas
+Elige una de estas recompensas:
+Recompensas
+Adiós
+Vale
+Aceptar
+Rechazar
+Objetos necesarios:
+Continuar
+Completar misión
+Elige primero tu recompensa.
+Pausa
+Siguiente
+Objetivos de la misión
+%d de experiencia
+Reanudar
+ControllerCam: conversación de misión
+Habla con un PNJ como en una conversación: su cara y sus palabras al ritmo en que las dice, tus respuestas debajo, con los propios botones de Spoken. Las demás líneas aparecen en la parte baja de la pantalla con su retrato y subtítulos.
 conseguida
 conseguida con otro objeto
 aún no conseguida

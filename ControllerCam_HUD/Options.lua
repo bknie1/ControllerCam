@@ -215,6 +215,7 @@ local LAYOUT = {
         { head = "Quest compass", "compass", "compassPlace" },
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
+        { head = "Conversations", "questTalk" },
         { head = "Map", "mapCoords", "dungeonMaps" },
     } },
     { page = "Flights", groups = {

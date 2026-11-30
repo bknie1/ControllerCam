@@ -69,6 +69,8 @@ Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
 Dungeonkarten
 in einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Ein Knopf in der Ecke der Karte zeigt überall die Karte jedes Dungeons und wieder zurück. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
+Questgespräch (experimentell)
+ein Gespräch mit einem NSC wird zu einer Unterhaltung unten auf dem Bildschirm: sein Gesicht, seine Worte ein paar Sätze nach dem anderen, so wie er sie sagt, was die Quest verlangt und ihre Belohnungen, und deine Antworten. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte und seine Knöpfe sind im Gespräch; wähle das Questgespräch unter Spokens Erzählstilen, um Spokens eigenes Fenster auszublenden
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
@@ -933,6 +935,7 @@ Fehlermeldungen
 Questliste
 Questfortschritt
 Farmliste
+Gespräche
 Karte
 Flugleiste
 Taschen
@@ -2252,6 +2255,23 @@ Die Geschichtenprobe läuft: /cchud storytest off beendet sie.
 die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen
 die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben
 die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören
+Wähle eine dieser Belohnungen:
+Belohnungen
+Lebt wohl
+Okay
+Annehmen
+Ablehnen
+Benötigte Gegenstände:
+Weiter
+Quest abschließen
+Wähle zuerst deine Belohnung.
+Pause
+Vor
+Questziele
+%d Erfahrung
+Fortsetzen
+ControllerCam: Questgespräch
+Sprich mit einem NSC wie in einer Unterhaltung: sein Gesicht und seine Worte im Takt, in dem er sie sagt, deine Antworten darunter, mit Spokens eigenen Knöpfen. Andere Zeilen erscheinen unten auf dem Bildschirm mit Porträt und Untertiteln.
 gesammelt
 über einen anderen Gegenstand gesammelt
 noch nicht gesammelt

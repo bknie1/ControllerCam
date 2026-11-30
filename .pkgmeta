@@ -16,6 +16,7 @@ move-folders:
   ControllerCam/ControllerCam_HUD_Narrative: ControllerCam_HUD_Narrative
   ControllerCam/ControllerCam_HUD_Numbers: ControllerCam_HUD_Numbers
   ControllerCam/ControllerCam_HUD_Stories: ControllerCam_HUD_Stories
+  ControllerCam/ControllerCam_HUD_Talk: ControllerCam_HUD_Talk
   ControllerCam/ControllerCam_HUD_Transmog: ControllerCam_HUD_Transmog
   ControllerCam/InputSwap: InputSwap
 

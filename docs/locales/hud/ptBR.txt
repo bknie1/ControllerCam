@@ -69,6 +69,8 @@ Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
 Mapas de masmorras
 dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o mapa da masmorra, no andar em que você esteve lá por último. Um botão no canto do mapa mostra o mapa de qualquer masmorra em qualquer lugar, e volta. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
+Conversa de missão (experimental)
+falar com um PNJ vira uma conversa na parte de baixo da tela: o rosto dele, suas palavras algumas frases por vez conforme ele fala, o que a missão pede e suas recompensas, e suas respostas. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras e os botões dele ficam na conversa; escolha a conversa de missão entre os estilos de narrador do Spoken para esconder a janela do próprio Spoken
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -933,6 +935,7 @@ Mensagens de erro
 Lista de missões
 Progresso das missões
 Lista de farm
+Conversas
 Mapa
 Barra de voo
 Bolsas
@@ -2252,6 +2255,23 @@ O ensaio de histórias está ligado: /cchud storytest off encerra.
 pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora
 para a história que está sendo contada e adia as histórias por meia hora
 experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo
+Escolha uma destas recompensas:
+Recompensas
+Adeus
+Certo
+Aceitar
+Recusar
+Itens necessários:
+Continuar
+Concluir missão
+Escolha sua recompensa primeiro.
+Pausar
+Próximo
+Objetivos da missão
+%d de experiência
+Retomar
+ControllerCam: conversa de missão
+Fale com um PNJ como numa conversa: o rosto e as palavras dele no ritmo em que ele as diz, suas respostas embaixo, com os próprios botões do Spoken. As outras falas aparecem na parte de baixo da tela com retrato e legendas.
 coletada
 coletada por outro item
 ainda não coletada

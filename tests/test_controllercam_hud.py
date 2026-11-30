@@ -268,7 +268,7 @@ class Packaging(unittest.TestCase):
 class LoadOnDemand(unittest.TestCase):
     """The HUD's modules: each an addon of its own, loaded only while one of its switches is on (Modules.lua)."""
 
-    ON = "{ v = 14, bagWindow = true, enabled = true, asked = true, screenAsked = true }"
+    ON = "{ v = 14, bagWindow = true, questTalk = true, enabled = true, asked = true, screenAsked = true }"
 
     def manifest(self, e):
         return {m.addon: m for m in e.ns.ModuleList.list.values()}
@@ -287,7 +287,7 @@ class LoadOnDemand(unittest.TestCase):
                 seen[f] = folder
 
     def test_each_module_is_load_on_demand_and_one_of_the_family(self):
-        self.assertEqual(len(MODULES), 15)
+        self.assertEqual(len(MODULES), 16)
         core = read_toc(TOC)[1]
         for name in MODULES:
             meta = module_toc(name)[1]
@@ -358,7 +358,7 @@ class LoadOnDemand(unittest.TestCase):
             self.assertEqual(m.state, "loaded", m.addon)
 
     def test_nothing_is_loaded_while_the_hud_is_off(self):
-        e = Env(db="{ v = 14, bagWindow = true, enabled = false, asked = true, screenAsked = true }", modules="game")
+        e = Env(db="{ v = 14, bagWindow = true, questTalk = true, enabled = false, asked = true, screenAsked = true }", modules="game")
         self.assertEqual(e.loaded_modules, [])
         e.cmd("on")
         self.assertEqual(sorted(e.loaded_modules), MODULES)
@@ -27126,6 +27126,421 @@ class DungeonMaps(unittest.TestCase):
         e.cmd("dungeonmaps on")
         self.assertTrue(M.Shown())                                                # the map open: back at once
         self.assertIn("dungeon maps", [s[1] for s in e.ns.Debug.SECTIONS.values()])
+        self.assertEqual(e.errors(), [])
+
+
+# The game's quest and gossip windows and their API, as quest talk reads them (ControllerCam_HUD_Talk)
+TALK_GAME = r"""
+TQ = { accepted = 0, declined = 0, completed = 0, closed = 0, gossipClosed = 0, reward = nil, picked = {},
+       auto = false, completable = true, cursor = nil,
+       text = "You there! The wolves have taken the Stonefield sheep again. Old Ma Stonefield is beside herself. "
+           .. "Would you go up to the ridge and thin them out?\n\nBring me eight of their pelts, and be quick about it.",
+       objectives = "Bring 8 Wolf Pelts to Marshal Dughan.",
+       choices = { { "Stonefield Boots", "Interface\\Icons\\INV_Boots_01", 1 }, { "Ridge Cloak", "Interface\\Icons\\INV_Misc_Cape_01", 1 } },
+       rewards = { { "Bread", "Interface\\Icons\\INV_Misc_Food_11", 5 } },
+       gossip = "Light be with you, friend.",
+       options = { { name = "I want to browse your goods.", gossipOptionID = 501, orderIndex = 1, icon = 132060 } },
+       available = { { title = "Wolves on the Ridge", questID = 33 } }, active = {} }
+local function Panel(name, parent, shown)
+    local f = CreateFrame("Frame", name, parent)
+    if not shown then f:Hide() end
+    return f
+end
+local function Button(name, parent, text)
+    local b = CreateFrame("Button", name, parent)
+    b:SetText(text)
+    return b
+end
+QuestFrame = Panel("QuestFrame", UIParent, false)
+QuestFrameDetailPanel = Panel("QuestFrameDetailPanel", QuestFrame, true)
+QuestFrameProgressPanel = Panel("QuestFrameProgressPanel", QuestFrame, false)
+QuestFrameRewardPanel = Panel("QuestFrameRewardPanel", QuestFrame, false)
+QuestFrameGreetingPanel = Panel("QuestFrameGreetingPanel", QuestFrame, false)
+Button("QuestFrameAcceptButton", QuestFrame, "Accept")
+Button("QuestFrameDeclineButton", QuestFrame, "Decline")
+Button("QuestFrameCompleteButton", QuestFrame, "Continue")
+Button("QuestFrameGoodbyeButton", QuestFrame, "Goodbye")
+Button("QuestFrameCompleteQuestButton", QuestFrame, "Complete Quest")
+Button("QuestFrameGreetingGoodbyeButton", QuestFrame, "Goodbye")
+for i = 1, 3 do Button("QuestInfoRewardsFrameQuestInfoItem" .. i, QuestFrame, "") end
+QuestInfoFrame = {}
+GossipFrame = Panel("GossipFrame", UIParent, false)
+GossipFrame.GreetingPanel = Panel(nil, GossipFrame, true)
+GossipFrame.GreetingPanel.GoodbyeButton = Button(nil, GossipFrame.GreetingPanel, "Goodbye")
+TQ.optionButton = Button(nil, GossipFrame.GreetingPanel, "I want to browse your goods.")
+
+function GetTitleText() return "Wolves on the Ridge" end
+function GetQuestText() return TQ.text end
+function GetObjectiveText() return TQ.objectives end
+function GetProgressText() return "Have you got those pelts?" end
+function GetRewardText() return "Ma Stonefield will sleep tonight. Take one of these, with my thanks." end
+function GetGreetingText() return "What brings you to Goldshire?" end
+function GetNumQuestChoices() return #TQ.choices end
+function GetNumQuestRewards() return #TQ.rewards end
+function GetNumQuestItems() return 1 end
+function GetQuestItemInfo(kind, i)
+    local list = kind == "choice" and TQ.choices or (kind == "reward" and TQ.rewards or { { "Wolf Pelt", "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", 8 } })
+    local it = list[i]
+    if it then return it[1], it[2], it[3], 2, true end
+end
+function GetRewardMoney() return 1250 end
+function GetRewardXP() return 450 end
+function QuestGetAutoAccept() return TQ.auto end
+function AcceptQuest() TQ.accepted = TQ.accepted + 1 end
+function AcknowledgeAutoAcceptQuest() TQ.accepted = TQ.accepted + 1 end
+function DeclineQuest() TQ.declined = TQ.declined + 1 end
+function IsQuestCompletable() return TQ.completable end
+function CompleteQuest() TQ.completed = TQ.completed + 1 end
+function GetQuestReward(choice) TQ.reward = choice end
+function CloseQuest() TQ.closed = TQ.closed + 1 end
+function GetNumActiveQuests() return 0 end
+function GetNumAvailableQuests() return 1 end
+function GetAvailableTitle(i) return "Wolves on the Ridge" end
+function SelectAvailableQuest(i) TQ.picked[#TQ.picked + 1] = "available " .. i end
+C_GossipInfo = {
+    GetText = function() return TQ.gossip end,
+    GetOptions = function() return TQ.options end,
+    GetAvailableQuests = function() return TQ.available end,
+    GetActiveQuests = function() return TQ.active end,
+    SelectOption = function(id) TQ.picked[#TQ.picked + 1] = "option " .. id end,
+    SelectAvailableQuest = function(id) TQ.picked[#TQ.picked + 1] = "quest " .. id end,
+    SelectActiveQuest = function(id) TQ.picked[#TQ.picked + 1] = "active " .. id end,
+    CloseGossip = function() TQ.gossipClosed = TQ.gossipClosed + 1 end,
+}
+SmartNavigation.GetCurrentButton = function() return TQ.cursor end
+"""
+
+# Spoken's public API, as far as quest talk uses it
+SPOKEN = r"""
+SP = { suggested = {}, previous = 0, skipped = 0, paused = false, style = "subtitle", clip = nil, caption = nil,
+       controls = {}, captionsIn = nil }
+Spoken = { API_VERSION = 1, ADDON_VERSION = "3.13.2" }
+function Spoken:IsCompatible(n) return type(n) == "number" and n <= 1 end
+function Spoken:Supports(f) return f == "narrators" or f == "captions" end
+function Spoken:RegisterNarrator(id, info) SP.id, SP.narrator = id, info end
+function Spoken:SuggestNarrator(id) SP.suggested[#SP.suggested + 1] = id end
+function Spoken:GetPlayerStyle() return SP.style end
+function Spoken:GetNowPlaying() return SP.clip end
+function Spoken:GetCaption() return SP.caption end
+function Spoken:IsPlaying() return SP.clip ~= nil end
+function Spoken:IsPaused() return SP.paused end
+function Spoken:Previous() SP.previous = SP.previous + 1 end
+function Spoken:Skip() SP.skipped = SP.skipped + 1 end
+function Spoken:Pause() SP.paused = true end
+function Spoken:Resume() SP.paused = false end
+function Spoken:CreateControl(parent, kind)
+    local b = CreateFrame("Button", nil, parent)
+    b.kind = kind
+    SP.controls[#SP.controls + 1] = b
+    return b
+end
+function Spoken:CreateActions(parent)
+    local row = CreateFrame("Frame", nil, parent)
+    row.SetClip = function(self, clip) self.clip = clip end
+    return row
+end
+function Spoken:CreatePortrait(parent, size)
+    local p = CreateFrame("Frame", nil, parent)
+    p.SetClip = function(self, clip) self.clip = clip end
+    return p
+end
+function Spoken:ShowCaptions(parent, width) SP.captionsIn = parent; return 40 end
+"""
+
+
+class QuestTalk(unittest.TestCase):
+    """Quest talk: the NPC's words as a conversation over the game's own quest and gossip windows."""
+
+    DB = "{ v = 14, questTalk = true, enabled = true, asked = true, screenAsked = true }"
+
+    def env(self, spoken=False, db=None):
+        def setup(e):
+            e.lua.execute(TALK_GAME)
+            if spoken:
+                e.lua.execute(SPOKEN)
+        e = Env(db=db or self.DB, modules="game", setup=setup)
+        e.mock.setUnit("npc", e.lua.table(name="Marshal Dughan", health=100, healthMax=100, level=25))
+        e.T, e.TQ = e.ns.Talk, e.g.TQ
+        return e
+
+    def open(self, e, page="detail"):
+        g = e.g
+        for name in ("QuestFrameDetailPanel", "QuestFrameProgressPanel", "QuestFrameRewardPanel", "QuestFrameGreetingPanel"):
+            g[name].Hide(g[name])
+        if page == "gossip":
+            g.GossipFrame.Show(g.GossipFrame)
+            e.mock.fire("GOSSIP_SHOW")
+        else:
+            panel = {"detail": "QuestFrameDetailPanel", "progress": "QuestFrameProgressPanel",
+                     "reward": "QuestFrameRewardPanel", "greeting": "QuestFrameGreetingPanel"}[page]
+            g[panel].Show(g[panel])
+            g.QuestFrame.Show(g.QuestFrame)
+            e.mock.fire({"detail": "QUEST_DETAIL", "progress": "QUEST_PROGRESS", "reward": "QUEST_COMPLETE",
+                         "greeting": "QUEST_GREETING"}[page])
+        e.update(0.1)
+
+    def answers(self, e):
+        return [plain(r.text.text) for r in e.T.rows.values() if r.answer and r.shown]
+
+    def click(self, frame):
+        frame.scripts["OnMouseUp"](frame, "LeftButton")
+
+    def test_off_by_default_and_not_loaded(self):
+        e = Env(db="{ v = 14, enabled = true, asked = true, screenAsked = true }", modules="game")
+        self.assertNotIn("ControllerCam_HUD_Talk", e.loaded_modules)
+        self.assertIs(e.db.questTalk, False)
+        e.cmd("questtalk on")
+        self.assertIn("ControllerCam_HUD_Talk", e.loaded_modules)
+        self.assertTrue(e.ns.Talk.running)
+        self.assertEqual(e.errors(), [])
+
+    def test_beats_are_a_few_sentences_each(self):
+        e = self.env()
+        beats = list(e.T.Beats(e.TQ.text, 120).values())
+        self.assertEqual(len(beats), 3)
+        self.assertTrue(beats[0].startswith("You there! The wolves"))
+        self.assertTrue(beats[2].startswith("Bring me eight"))                    # a paragraph starts a beat
+        self.assertTrue(all(len(b) <= 120 for b in beats))
+        long = " ".join(["word"] * 80)                                              # one sentence too long for a beat
+        cut = list(e.T.Beats(long, 60).values())
+        self.assertTrue(all(len(b) <= 60 for b in cut))
+        self.assertEqual(" ".join(cut), long)
+        zh = "你好。狼又来了。"                    # Chinese full stops end sentences
+        self.assertEqual(list(e.T.Beats(zh, 20).values()), ["你好。", "狼又来了。"])
+        self.assertTrue(all(b for b in e.T.Beats(zh, 7).values()))               # cut where a letter ends, never inside
+        self.assertEqual(len(list(e.T.Beats("", 60).values())), 0)
+
+    def test_a_quest_offer_is_a_conversation_over_the_games_window(self):
+        e = self.env()
+        self.open(e)
+        T, g = e.T, e.g
+        self.assertTrue(T.band.shown)
+        self.assertEqual(plain(T.band.name.text), "Marshal Dughan")
+        self.assertEqual(plain(T.band.title.text), "Wolves on the Ridge")
+        self.assertTrue(plain(T.band.words.text).startswith("You there!"))
+        self.assertEqual(self.answers(e), ["Accept", "Decline"])
+        self.assertTrue(e.aside("QuestFrame"))                                    # invisible, never hidden or moved
+        self.assertTrue(g.QuestFrame.shown)
+        self.assertTrue(T.cover.shown)                                            # the mouse kept off it
+        self.assertTrue(e.same(T.dock.parent, g.QuestFrame))                      # our buttons in it, for its cursor
+        self.assertTrue(T.dock.ignoreParentAlpha)
+        self.assertEqual(len([i for i in T["items"].values() if i.reward]), 3)      # two to choose from, bread
+        self.assertIn("450", plain(T.band.coin.text))
+        self.assertEqual(T.band.task.alpha, 0)                                    # the task once they've said it
+        self.assertEqual(e.errors(), [])
+
+    def test_the_words_are_paced_and_yours_to_page(self):
+        e = self.env()
+        self.open(e)
+        T = e.T
+        n = len(list(T.beats.values()))
+        self.assertGreater(n, 1)
+        self.assertEqual(T.beat, 1)
+        e.update(T.Hold(T.beats[1]) + 0.2)
+        self.assertEqual(T.beat, 2)                                               # held as long as it takes to read
+        back, pause, nxt, everything = [T.dock.ours[i] for i in range(1, 5)]
+        back.scripts["OnClick"](back)
+        self.assertEqual(T.beat, 1)
+        pause.scripts["OnClick"](pause)
+        self.assertEqual(plain(pause.label.text), "Resume")
+        e.update(T.MAX + 1)
+        self.assertEqual(T.beat, 1)                                               # paused: it waits for you
+        nxt.scripts["OnClick"](nxt)
+        self.assertEqual(T.beat, 2)
+        everything.scripts["OnClick"](everything)
+        self.assertTrue(T.all)
+        self.assertIn("Bring me eight", plain(T.band.words.text))
+        self.assertIn("You there!", plain(T.band.words.text))
+        self.assertEqual(T.band.task.alpha, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_answers_go_through_the_games_api(self):
+        e = self.env()
+        self.open(e)
+        self.click(e.T.rows[1])
+        self.assertEqual(e.TQ.accepted, 1)
+        self.click(e.T.rows[2])
+        self.assertEqual(e.TQ.declined, 1)
+        e.TQ.auto = True                                                          # a quest the game takes for you
+        e.T.want = "QUEST_DETAIL"
+        e.update(0.1)
+        self.assertEqual(self.answers(e), ["Okay"])
+        self.assertEqual(e.errors(), [])
+
+    def test_a_reward_is_chosen_before_the_quest_is_completed(self):
+        e = self.env()
+        self.open(e, "reward")
+        T = e.T
+        self.assertEqual(self.answers(e), ["Complete quest"])
+        self.click(T.rows[1])
+        self.assertIsNone(e.TQ.reward)                                            # two to choose from, none chosen
+        self.assertEqual(plain(T.band.warn.text), "Choose your reward first.")
+        self.click(T["items"][2])
+        self.assertTrue(T["items"][2].lit.shown)
+        self.click(T.rows[1])
+        self.assertEqual(e.TQ.reward, 2)
+        e.g.QuestInfoFrame.itemChoice = 1                                         # or the one picked in the game's window
+        T.choice = None
+        self.assertEqual(T.Choice(), 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_progress_waits_until_the_quest_can_be_handed_in(self):
+        e = self.env()
+        e.TQ.completable = False
+        self.open(e, "progress")
+        self.assertEqual(self.answers(e), ["Continue", "Goodbye"])
+        self.click(e.T.rows[1])
+        self.assertEqual(e.TQ.completed, 0)
+        self.click(e.T.rows[2])
+        self.assertEqual(e.TQ.closed, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_cursor_lights_the_answer_and_reaches_our_buttons(self):
+        e = self.env()
+        self.open(e)
+        T, g = e.T, e.g
+        e.TQ.cursor = g.QuestFrameDeclineButton
+        e.update(0.2)
+        self.assertFalse(T.rows[1].lit.shown)
+        self.assertTrue(T.rows[2].lit.shown)                                     # what A will do there
+        self.assertFalse(T.reached)
+        e.TQ.cursor = T.dock.ours[3]
+        e.update(0.2)
+        self.assertTrue(T.reached)
+        self.assertIn("reached them true", T.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_gossip_and_the_greeting(self):
+        e = self.env()
+        self.open(e, "gossip")
+        self.assertEqual(self.answers(e), ["Wolves on the Ridge", "I want to browse your goods.", "Goodbye"])
+        self.assertTrue(e.aside("GossipFrame"))
+        self.assertFalse(e.ns.IsBlizzardFaded("QuestFrame"))
+        self.click(e.T.rows[2])
+        self.click(e.T.rows[1])
+        self.click(e.T.rows[3])
+        self.assertEqual(list(e.TQ.picked.values()), ["option 501", "quest 33"])
+        self.assertEqual(e.TQ.gossipClosed, 1)
+        e.TQ.cursor = e.TQ.optionButton                                          # matched by its words
+        e.update(0.2)
+        self.assertTrue(e.T.rows[2].lit.shown)
+        e.g.GossipFrame.Hide(e.g.GossipFrame)
+        self.open(e, "greeting")
+        self.assertEqual(self.answers(e), ["Wolves on the Ridge", "Goodbye"])
+        self.click(e.T.rows[1])
+        self.assertIn("available 1", list(e.TQ.picked.values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_closing_gives_the_window_back(self):
+        e = self.env()
+        self.open(e)
+        g, T = e.g, e.T
+        g.QuestFrame.Hide(g.QuestFrame)
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        self.assertFalse(T.band.shown)
+        self.assertFalse(T.cover.shown)
+        self.assertFalse(e.ns.IsBlizzardFaded("QuestFrame"))
+        self.assertEqual(g.QuestFrame.alpha, 1)
+        self.assertFalse(e.same(T.dock.parent, g.QuestFrame))
+        self.open(e)                                                              # and comes again next time
+        self.assertTrue(T.band.shown)
+        e.cmd("questtalk off")                                                    # switched off mid-talk: given back
+        self.assertFalse(T.band.shown)
+        self.assertEqual(g.QuestFrame.alpha, 1)
+        e.update(0.2)
+        self.assertFalse(T.band.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_nothing_to_say_is_left_to_the_game(self):
+        e = self.env()
+        e.TQ.gossip = None
+        e.TQ.options = e.lua.table()
+        e.TQ.available = e.lua.table()
+        self.open(e, "gossip")
+        self.assertFalse(e.T.band is not None and e.T.band.shown)
+        self.assertFalse(e.ns.IsBlizzardFaded("GossipFrame"))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_failure_gives_the_window_back(self):
+        e = self.env()
+        e.T.Layout = e.lua.eval("function() error('boom') end")
+        self.open(e)
+        self.assertFalse(e.ns.IsBlizzardFaded("QuestFrame"))
+        self.assertEqual(e.g.QuestFrame.alpha, 1)
+        self.assertEqual(e.T.broken, 1)
+        self.assertEqual(len(e.errors()), 1)                                       # said once, in the error log
+
+    def test_without_spoken_nothing_of_it_is_asked(self):
+        e = self.env()
+        S = e.ns.TalkSpoken
+        self.assertIsNone(S.Here())
+        self.assertIsNone(S.Voice())
+        self.assertIn("not installed", S.Describe())
+        self.open(e)
+        self.assertTrue(e.T.dock.ours[1].shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_with_spoken_its_voice_leads_and_its_buttons_stand_in(self):
+        e = self.env(spoken=True)
+        SP, T = e.g.SP, e.T
+        self.assertEqual(SP.id, "controllercam_talk")                              # one of Spoken's narrator styles
+        self.assertEqual(SP.narrator.addon, "ControllerCam_HUD_Talk")
+        self.assertEqual(list(SP.suggested.values()), ["controllercam_talk"])       # offered once, by Spoken
+        self.open(e)
+        self.assertTrue(T.dock.ours[1].shown)                                     # no voice yet: our own pace
+        clip = e.lua.table(name="Marshal Dughan", source=e.lua.table(key="quests"))
+        SP.clip = clip
+        SP.caption = e.lua.table(clip=clip, progress=0.95)
+        e.update(0.1)
+        self.assertTrue(T.voiced)
+        self.assertFalse(T.dock.ours[1].shown)
+        kinds = [b.kind for b in SP.controls.values()]
+        self.assertEqual(kinds, ["previous", "pause", "stop", "skip"])
+        self.assertTrue(all(b.shown and e.same(b.parent, T.dock) for b in SP.controls.values()))
+        self.assertEqual(T.beat, len(list(T.beats.values())))                    # the words follow the voice
+        T.Back()
+        self.assertEqual(SP.previous, 1)
+        SP.clip, SP.caption = None, None                                          # the voice is done
+        e.update(0.1)
+        self.assertFalse(T.voiced)
+        self.assertTrue(T.dock.ours[1].shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_with_our_style_chosen_other_lines_show_with_spokens_parts(self):
+        e = self.env(spoken=True)
+        SP, S = e.g.SP, e.ns.TalkSpoken
+        SP.style = "controllercam_talk"
+        self.assertTrue(S.Ours())
+        book = e.lua.table(source=e.lua.table(key="readables"),
+                           present=e.lua.table(header="The Seven Kings", label="A book"))
+        SP.narrator.Update(book)
+        self.assertTrue(S.card.shown)
+        self.assertEqual(plain(S.card.header.text), "The Seven Kings")
+        self.assertTrue(e.same(SP.captionsIn, S.card.body))
+        self.assertTrue(e.same(S.card.face.clip, book))
+        SP.narrator.Update(None)
+        self.assertFalse(S.card.shown)
+        self.open(e)                                                              # the NPC's own line: the conversation
+        SP.narrator.Update(e.lua.table(name="Marshal Dughan", source=e.lua.table(key="gossip")))
+        self.assertFalse(S.card.shown)
+        self.assertIn("chosen", S.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_spoken_loading_after_the_hud_is_joined_once_it_has(self):
+        e = self.env()
+        e.lua.execute(SPOKEN)
+        self.assertIsNone(e.g.SP.id)
+        e.mock.fire("ADDON_LOADED", "Spoken")
+        self.assertEqual(e.g.SP.id, "controllercam_talk")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_and_check(self):
+        e = self.env()
+        self.open(e)
+        self.assertIn("quest talk", [s[1] for s in e.ns.Debug.SECTIONS.values()])
+        self.assertIn("open detail (QuestFrame)", e.T.Describe())
+        self.assertEqual(e.ns.RunCheck(False)[0], 0)
         self.assertEqual(e.errors(), [])
 
 

@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ControllerCam HUD: Quest talk
+## Notes: Quest talk: talking to an NPC as a conversation, their face and their words paced as they say them, your answers under them. Works with Spoken when it is installed. Loaded only while it is switched on in the HUD's options.
+## Author: bknie1
+## Version: 1.6.8
+## X-License: MIT
+## IconTexture: Interface\AddOns\ControllerCam\Media\icon
+## Dependencies: ControllerCam_HUD
+## LoadOnDemand: 1
+## Group: ControllerCam
+
+Talk.lua
+TalkSpoken.lua

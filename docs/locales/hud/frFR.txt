@@ -69,6 +69,8 @@ Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Cartes des donjons
 dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon, à l'étage où vous étiez la dernière fois. Un bouton dans le coin de la carte montre la carte de n'importe quel donjon, où que vous soyez, et y revient. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
+Dialogue de quête (expérimental)
+parler à un PNJ devient une conversation en bas de l'écran : son visage, ses paroles quelques phrases à la fois au fil de sa voix, ce que demande la quête et ses récompenses, et vos réponses. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles et ses boutons sont dans la conversation ; choisissez le dialogue de quête parmi les styles de narrateur de Spoken pour masquer la fenêtre de Spoken
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -933,6 +935,7 @@ Messages d'erreur
 Liste de quêtes
 Progression des quêtes
 Liste à farmer
+Dialogues
 Carte
 Barre de vol
 Sacs
@@ -2252,6 +2255,23 @@ La répétition des histoires est activée : /cchud storytest off y met fin.
 met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant
 arrête l'histoire en cours et remet les histoires à dans une demi-heure
 essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes
+Choisissez une de ces récompenses :
+Récompenses
+Au revoir
+D'accord
+Accepter
+Refuser
+Objets requis :
+Continuer
+Terminer la quête
+Choisissez d'abord votre récompense.
+Pause
+Suivant
+Objectifs de la quête
+%d points d'expérience
+Reprendre
+ControllerCam : dialogue de quête
+Parlez à un PNJ comme dans une conversation : son visage et ses paroles au rythme où il les dit, vos réponses en dessous, avec les boutons de Spoken. Les autres répliques s'affichent en bas de l'écran avec leur portrait et leurs sous-titres.
 collectée
 collectée via un autre objet
 pas encore collectée

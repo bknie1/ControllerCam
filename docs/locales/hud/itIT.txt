@@ -69,6 +69,8 @@ Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
 Mappe delle spedizioni
 dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione, al piano in cui eri l'ultima volta. Un pulsante nell'angolo della mappa mostra la mappa di qualsiasi spedizione ovunque tu sia, e torna indietro. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
+Dialogo delle missioni (sperimentale)
+parlare con un PNG diventa una conversazione in basso sullo schermo: il suo volto, le sue parole poche frasi alla volta mentre le pronuncia, ciò che chiede la missione e le sue ricompense, e le tue risposte. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller fa lì quello che fa sempre. Con Spoken installato, la sua voce guida le parole e i suoi pulsanti sono nella conversazione; scegli il dialogo delle missioni tra gli stili di narratore di Spoken per nascondere la finestra di Spoken
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
@@ -933,6 +935,7 @@ Messaggi di errore
 Elenco missioni
 Progressi delle missioni
 Lista da farmare
+Conversazioni
 Mappa
 Barra di volo
 Borse
@@ -2252,6 +2255,23 @@ La prova delle storie è attiva: /cchud storytest off la termina.
 mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora
 ferma la storia in corso e rimanda le storie di mezz'ora
 provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte
+Scegli una di queste ricompense:
+Ricompense
+Arrivederci
+Va bene
+Accetta
+Rifiuta
+Oggetti richiesti:
+Continua
+Completa la missione
+Scegli prima la tua ricompensa.
+Pausa
+Avanti
+Obiettivi della missione
+%d esperienza
+Riprendi
+ControllerCam: dialogo delle missioni
+Parla con un PNG come in una conversazione: il suo volto e le sue parole al ritmo con cui le dice, le tue risposte sotto, con i pulsanti di Spoken. Le altre battute appaiono in basso sullo schermo con ritratto e sottotitoli.
 ottenuto
 ottenuto da un altro oggetto
 non ancora ottenuto

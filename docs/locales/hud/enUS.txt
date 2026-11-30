@@ -69,6 +69,8 @@ Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
 Dungeon maps
 inside a dungeon the game has no map for, the world map shows the dungeon's map, at the floor you were on there last. A button in the map's corner shows any dungeon's map anywhere, and goes back. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
+Quest talk (experimental)
+talking to an NPC becomes a conversation low on the screen: their face, their words a few sentences at a time as they say them, what the quest asks and its rewards, and your answers. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words and its buttons are in the conversation; pick quest talk among Spoken's narrator styles to hide Spoken's own window
 The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
@@ -933,6 +935,7 @@ Error messages
 Quest list
 Quest progress
 Farm list
+Conversations
 Map
 Flight bar
 Bags
@@ -2252,6 +2255,23 @@ Story rehearsal is on: /cchud storytest off ends it.
 pause the story being told or go on with it; with none, tell one now
 stop the story being told and put stories off for half an hour
 try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again
+Choose one of these rewards:
+Rewards
+Goodbye
+Okay
+Accept
+Decline
+Required items:
+Continue
+Complete quest
+Choose your reward first.
+Pause
+Next
+Quest Objectives
+%d experience
+Resume
+ControllerCam: quest talk
+Talk with an NPC as a conversation, their face and their words paced as they say them, your answers under them, with Spoken's own buttons. Other lines show low on the screen with their portrait and captions.
 collected
 collected from another item
 not collected yet
