@@ -21,7 +21,7 @@ local R = ns.Remarks
 local M = {}
 ns.Commentary = M
 
-M.HOLD = 12            -- seconds a remark stays
+M.HOLD = 15            -- seconds a remark stays
 M.FADE = 1.5           -- the last of them, fading (on its own card)
 M.QUIET = 60           -- an ordinary catch is spoken of only this long after the last remark,
 M.CHANCE = 0.25        -- and then this often
