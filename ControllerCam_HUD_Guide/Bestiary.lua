@@ -2,8 +2,9 @@
 -- Every creature you could fight that you came across has an entry, and the more of it you defeat, the more the
 -- entry tells, in steps (B.STEPS): first only that you saw it; then what it is and where it lives; then its
 -- habits (what it cast at you, what it did and said); then what it carried; then all of it. Elites, rares and
--- bosses tell more for each one. Its kin count too: every Defias you defeat teaches you a little of the next
--- Defias you meet.
+-- bosses tell more for each one. Its kin count as its own: every Defias you defeat teaches you of the Defias, so
+-- the steps are sized to what questing where they live brings (B.STEPS_KIN), and the chat line names the kin
+-- ("New entry for Defias!"), not each kind of them.
 -- Where it comes from: the game says nothing to addons of a fight here (its combat log stays closed: the debug
 -- report says "combat log read: false"), so a defeat is seen on the creature itself. Your target, your focus,
 -- what you point at, the nameplates and your party's targets are looked at as their health changes; one that
@@ -24,9 +25,10 @@ ns.Bestiary = B
 
 B.MOST = 2500                -- creatures remembered (the ones only seen make room first)
 B.LOOT_MOST, B.MAPS_MOST, B.CASTS_MOST, B.WORDS_MOST, B.REP_MOST = 12, 8, 6, 3, 3
-B.STEPS = { 1, 5, 15, 40 }   -- defeats to learn more of a creature: steps 1 to 4
+B.STEPS = { 1, 4, 10, 25 }   -- defeats to learn more of a creature alone of its kind: steps 1 to 4
+B.STEPS_KIN = { 1, 8, 25, 60 } -- one with kin: its kin's defeats and its own together (what questing among them
+                               -- brings; the last a few more)
 B.STEPS_RANK = { 1, 2, 4, 8 } -- an elite, a rare or a boss: fewer
-B.KIN_SHARE = 4              -- every so many of its kin defeated count as one of its own
 B.WATCH_MOST = 200           -- creatures followed at once
 B.XP_WAIT = 1                -- seconds the experience line waits for the creature's own death to be seen
 B.SAME_DEATH = 4             -- seconds within which the two are one death
@@ -61,6 +63,50 @@ for word in ("the of and young elder old greater lesser great dire large small b
     .. "rabid diseased mangy starving enraged angry wild feral vicious savage frenzied corrupted ancient elite "
     .. "black red blue green gray grey white brown dark pale giant lord lady chief captain"):gmatch("%S+") do
     B.PLAIN_WORDS[word] = true
+end
+
+-- The peoples the classic world's creatures belong to, by the word their names share: what a kin is called
+-- ("New entry for Kolkar Tribe!"). Written from memory of the game, not taken from a wiki. English names, used on
+-- an English client (elsewhere the names' words differ, and a kin goes by its word).
+B.KIN_NAMES = {
+    -- Eastern Kingdoms
+    defias = "Defias Brotherhood", riverpaw = "Riverpaw Gnolls", kobold = "Kobolds", tunnel = "Tunnel Rat Kobolds",
+    murloc = "Murlocs", mosshide = "Mosshide Gnolls", redridge = "Redridge Gnolls", shadowhide = "Shadowhide Gnolls",
+    blackrock = "Blackrock Clan", dragonmaw = "Dragonmaw Clan", rockjaw = "Rockjaw Troggs",
+    stonesplinter = "Stonesplinter Troggs", frostmane = "Frostmane Trolls", leper = "Leper Gnomes",
+    scarlet = "Scarlet Crusade", syndicate = "The Syndicate", crushridge = "Crushridge Ogres",
+    mudsnout = "Mudsnout Gnolls", moonrage = "Moonrage Gnolls", daggerspine = "Daggerspine Naga",
+    witherbark = "Witherbark Trolls", boulderfist = "Boulderfist Ogres", vilebranch = "Vilebranch Trolls",
+    bloodscalp = "Bloodscalp Tribe", skullsplitter = "Skullsplitter Tribe", venture = "Venture Company",
+    bloodsail = "Bloodsail Buccaneers", dustbelcher = "Dustbelcher Ogres", firegut = "Firegut Ogres",
+    dreadmaul = "Dreadmaul Ogres", smolderthorn = "Smolderthorn Trolls", iron = "Dark Iron Dwarves",
+    shadowforge = "Dark Iron Dwarves", twilight = "Twilight's Hammer",
+    -- Kalimdor
+    kolkar = "Kolkar Tribe", galak = "Galak Tribe", maraudine = "Maraudine Tribe", magram = "Magram Clan",
+    gelkis = "Gelkis Clan", razormane = "Razormane Tribe", bristleback = "Bristleback Tribe",
+    burning = "Burning Blade", grimtotem = "Grimtotem Clan", palemane = "Palemane Gnolls",
+    bloodfeather = "Bloodfeather Harpies", windfury = "Windfury Harpies", witchwing = "Witchwing Harpies",
+    southsea = "Southsea Pirates", thistlefur = "Thistlefur Furbolgs", foulweald = "Foulweald Furbolgs",
+    gnarlpine = "Gnarlpine Furbolgs", blackwood = "Blackwood Furbolgs", deadwood = "Deadwood Furbolgs",
+    hatecrest = "Hatecrest Naga", slitherblade = "Slitherblade Naga", spitelash = "Spitelash Naga",
+    dunemaul = "Dunemaul Ogres", gordunni = "Gordunni Ogres", woodpaw = "Woodpaw Gnolls",
+    wastewander = "Wastewander Bandits", sandfury = "Sandfury Trolls", bael = "Bael'dun Dwarves",
+    jadefire = "Jadefire Satyrs", fallenroot = "Fallenroot Satyrs", silithid = "Silithid",
+}
+B.FAMILY_NAMES = { Wolf = "Wolves", Wolves = "Wolves" }   -- a beast family's name for many, where not just an "s"
+
+-- What a kin is called: its people's name (B.KIN_NAMES), a beast family's name for many ("Wolves"), or the
+-- reputation that is theirs, as the game names it; else the word their names share
+function B.KinName(kin)
+    if type(kin) ~= "table" then return nil end
+    if kin.how == "faction" then return kin.word end
+    local loc = GetLocale and GetLocale() or "enUS"
+    if loc ~= "enUS" and loc ~= "enGB" then return kin.word end
+    if kin.how == "family" then
+        local w = kin.word
+        return B.FAMILY_NAMES[w] or (w:sub(-1) == "s" and w or w .. "s")
+    end
+    return B.KIN_NAMES[kin.word:lower()] or kin.word
 end
 
 local function Try(fn, ...)
@@ -239,24 +285,28 @@ function B.KinOf(key)
                 index.families[x.family] = index.families[x.family] or { word = x.family, keys = {} }
                 index.families[x.family].keys[k] = true
             end
-            for faction in pairs(x.rep) do
-                index.factions[faction] = index.factions[faction] or { word = faction, keys = {} }
-                index.factions[faction].keys[k] = true
+            for faction, change in pairs(x.rep) do
+                if change < 0 then
+                    index.factions[faction] = index.factions[faction] or { word = faction, keys = {} }
+                    index.factions[faction].keys[k] = true
+                end
             end
         end
         B.kinIndex = index
     end
     local index = B.kinIndex
     local best
-    local function Consider(group)
+    local function Consider(group, how)
         if not (group and group.keys[key]) then return end
         local n = Count(group.keys)
-        if n >= 2 and (not best or n > best.n) then best = { word = group.word, keys = group.keys, n = n } end
+        if n >= 2 and (not best or n > best.n) then best = { word = group.word, keys = group.keys, n = n, how = how } end
     end
-    for faction in pairs(e.rep) do Consider(index.factions[faction]) end
-    if not best and e.family then Consider(index.families[e.family]) end
+    for faction, change in pairs(e.rep) do                   -- (their own: the standing their defeat lowers)
+        if change < 0 then Consider(index.factions[faction], "faction") end
+    end
+    if not best and e.family then Consider(index.families[e.family], "family") end
     if not best then
-        for word in e.name:gmatch("[^%s%-,']+") do Consider(index.words[word:lower() .. "|" .. tostring(e.tid or "?")]) end
+        for word in e.name:gmatch("[^%s%-,']+") do Consider(index.words[word:lower() .. "|" .. tostring(e.tid or "?")], "word") end
     end
     if not best then return nil end
     local kills = 0
@@ -264,6 +314,7 @@ function B.KinOf(key)
         if k ~= key and beasts[k] then kills = kills + beasts[k].kills end
     end
     best.kills = kills
+    best.name = B.KinName(best)
     return best
 end
 
@@ -271,17 +322,29 @@ end
 local function Ranked(e)
     return e.boss or (e.class and e.class ~= "normal" and e.class ~= "trivial" and e.class ~= "minus")
 end
-function B.Steps(e) return Ranked(e) and B.STEPS_RANK or B.STEPS end
+function B.Steps(e, kin)
+    if Ranked(e) then return B.STEPS_RANK end
+    return kin and B.STEPS_KIN or B.STEPS
+end
 
--- What you know of it: 0 (only seen) to 4 (all), with what counts towards it (its own defeats and a share of its
--- kin's) and how many more the next step takes
+-- The step a count of defeats reaches
+function B.StepAt(steps, known)
+    local step = 0
+    for i, need in ipairs(steps) do
+        if known >= need then step = i end
+    end
+    return step
+end
+
+-- What you know of it: 0 (only seen) to 4 (all), with what counts towards it (its own defeats and its kin's)
+-- and how many more the next step takes
 function B.Step(key)
     local e = Beasts()[key]
     if not e then return 0, 0, nil end
     local kin = B.KinOf(key)
-    local known = e.kills + (kin and math.floor(kin.kills / B.KIN_SHARE) or 0)
+    local known = e.kills + (kin and kin.kills or 0)
     if e.kills == 0 then known = 0 end                       -- (its kin tell you nothing of one never fought)
-    local steps, step = B.Steps(e), 0
+    local steps, step = B.Steps(e, kin), 0
     for i, need in ipairs(steps) do
         if known >= need then step = i end
     end
@@ -366,8 +429,20 @@ function B.Kill(key, how)
         local c = B.credited[e.name]
         if c and GetTime() - c.at < B.SAME_DEATH then c.n = c.n + 1 else B.credited[e.name] = { n = 1, at = GetTime() } end
     end
+    -- what that taught you: on the journal's page for this kind; in chat for its kin as a whole (or for it, alone
+    -- of its kind), with how many have been defeated
+    local page = B.FAUNA[e.tid or 0] and "fauna" or "bestiary"
     local now = B.Step(key)
-    for step = was + 1, now do J.News(B.FAUNA[e.tid or 0] and "fauna" or "bestiary", key, step) end
+    local kin = B.KinOf(key)
+    for step = was + 1, now do J.News(page, key, step, kin ~= nil, nil, e.kills) end
+    if kin then
+        local total = kin.kills + e.kills
+        local told = J.Data().kin                            -- (each step of a kin told once)
+        for step = (told[kin.word] or 0) + 1, B.StepAt(B.STEPS_KIN, total) do
+            J.News(page, key, step, false, "kin:" .. kin.name, total)
+            told[kin.word] = step
+        end
+    end
     if ns.GuideWindow then ns.GuideWindow:Refresh() end
 end
 

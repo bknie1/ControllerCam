@@ -29,7 +29,7 @@ S.Shelf("HighOrder", {
 
     { id = "portal", title = "The Door in the Morass", at = 1419,
       "This is how an old soldier of Stormwind told me the fall of his city, the first time it fell. He was a boy then. He told it flatly, as people tell things they have had to tell too often.",
-      "Far to the south, in a marsh, a gateway was opened between this world and another. The orcs came through it: a whole people under arms, with nothing behind them that they wanted to go back to.",
+      "Far in the south of the eastern kingdoms, in a marsh, a gateway was opened between this world and another. The orcs came through it: a whole people under arms, with nothing behind them that they wanted to go back to.",
       "Who opened it from this side? Here he lowered his voice. The mage Medivh, people say: the one man the kingdom trusted most with such matters. He would not swear to it. He plainly believed it.",
       "The war went on for years. The king of Stormwind was murdered in his own hall, the city burned, and those who could reach the ships sailed north to warn the kingdom of Lordaeron and ask its shelter.",
       "They came back in the end and built the city again from the ground. The soldier pointed at the white walls as he said it. “None of that is as old as I am,” he said, and seemed unsure whether to be proud of it.",

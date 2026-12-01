@@ -57,7 +57,7 @@ S.Shelf("Windshaper", {
     { id = "soulflayer", title = "The God Who Wanted More", at = 1434,
       "The trolls of the coast do not enjoy telling this one. Long ago the jungle trolls had an empire, and its priests called on a god of blood to make it greater. The god came, and for a while it did.",
       "But the Soulflayer, as they call him, asked for blood, then more blood, then for the people themselves. In the end the trolls rose against his priests and cast the god out, and the empire tore itself apart in the doing.",
-      "Some of those priests fled to a swamp in the east and built a temple to call him back, I was told, and it was sunk under the water to stop them. The troll who told me spat after saying the name.",
+      "Some of those priests fled to a swamp across the sea in the eastern kingdoms and built a temple to call him back, I was told, and it was sunk under the water to stop them. The troll who told me spat after saying the name.",
       ask = "The trolls gave their god all he asked and it was never enough. How is a spirit worth honouring told from one that only feeds?" },
 
     { id = "forsaken_free", title = "The Dead Who Said No", at = 1458,

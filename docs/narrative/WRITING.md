@@ -57,6 +57,12 @@ only from this season's news, if that. So:
 9. **Small and human.** Food, weather, boots, coin, smells, rumours, manners, what the locals stare at.
    One concrete detail beats a general statement.
 10. **British spelling** (honour, colour, grey, favourite), as the rest of the HUD.
+11. **Directions are tied to a place, never to where the reader stands.** A tale or thought is heard wherever
+    the character happens to be, so "a village in the east" or "the mountains to the north" reads as east or
+    north of *them*, and is wrong in most of the world. Name the place ("a village in the Eastern Plaguelands",
+    "the Stonetalon Mountains") or tie the direction to one in the same sentence ("the hills north of
+    Lakeshire", "the north of the Barrens"). Only lines for a place of their own (`places`, and the zone
+    shelves) may point from where the reader is; the weather and the wind always may.
 
 ## The voices
 

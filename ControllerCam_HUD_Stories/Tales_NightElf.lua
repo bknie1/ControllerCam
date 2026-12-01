@@ -79,7 +79,7 @@ S.Shelf("NightElf", {
     { id = "sentinels", title = "Those Who Stayed Awake", at = 1444,
       "My people say the forest was kept by its women, and that is simply true. When the druids went to their long sleep, someone had to stand guard over the land and over the sleepers. Tyrande gathered those who would.",
       "They were called the Sentinels: archers, huntresses on great cats, scouts with owls. They held Ashenvale and the slopes of Hyjal through an age in which, the old ones say, hardly a stranger crossed the border unseen.",
-      "Their general keeps the stronghold at Feathermoon now, far to the south, and the watch goes on. Ask a sentinel when it ends and she will look at you as though you had asked when the forest ends.",
+      "Their general keeps the stronghold at Feathermoon now, off the coast of Feralas, and the watch goes on. Ask a sentinel when it ends and she will look at you as though you had asked when the forest ends.",
       ask = "What does standing guard for an age do to the way a person looks at a stranger on the road?" },
 
     { id = "daylight", title = "The Child Who Stayed Up",

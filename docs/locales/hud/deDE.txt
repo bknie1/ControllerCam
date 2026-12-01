@@ -1418,7 +1418,12 @@ Hergestellt mit Eurem Beruf %s.
 Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
 Was sich lohnt, nach den Preisen, die Ihr zuletzt im Auktionshaus gesehen habt.
 %d Dinge, die Ihr sammeln könntet, haben noch keinen Preis.
-Neu in Eurem Feldführer: %s.
+[Feldführer] Neue Einträge: %s!
+[Feldführer] Neuer Eintrag: %s!
+[Feldführer] %s: Eintrag vollständig (%d besiegt)
+[Feldführer] %s: mehr erfahren (%d besiegt)
+[Feldführer] %s: Eintrag vollständig
+[Feldführer] %s: mehr erfahren
 Neues im Feldführer
 eine Zeile im Chat, wenn Euer Feldführer etwas lernt: Art und Heimat einer Kreatur, ihre Gewohnheiten, was sie bei sich trägt, einen neuen Ort. Bis zum Ende eines Kampfes zurückgehalten
 was es ist und wo es lebt
@@ -1446,7 +1451,7 @@ Es hat Euch %d-mal getötet.
 Zuerst getroffen am %s, zuletzt besiegt am %s.
 Besiegt noch %d, um alles darüber zu wissen.
 Besiegt noch %d, um zu erfahren: %s.
-Auch seine Sippe zählt: je %d besiegte davon zählen als einer mehr.
+Jeder %s, den Ihr besiegt, zählt dazu.
 hier
 Wirkt: %s
 Sie zu besiegen änderte Euren Ruf: %s
@@ -1487,7 +1492,10 @@ Bekannt: %d, davon %d von Euch besucht
 Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
 gefunden: %s
 ein neuer Ort
+ein neuer Eintrag
 ganz bekannt
+mehr erfahren
+(%d besiegt)
 jetzt bekannt: %s
 von %s
 Gelernt am %s von %s.

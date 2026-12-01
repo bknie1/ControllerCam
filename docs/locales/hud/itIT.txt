@@ -1418,7 +1418,12 @@ Creato con la tua abilità %s.
 Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
 Cosa rende, secondo i prezzi visti l'ultima volta alla casa d'aste.
 %d cose che potresti raccogliere non hanno ancora un prezzo.
-Novità nella tua guida da campo: %s.
+[Guida da campo] Nuove voci: %s!
+[Guida da campo] Nuova voce: %s!
+[Guida da campo] %s: voce completa (%d sconfitti)
+[Guida da campo] %s: ne sai di più (%d sconfitti)
+[Guida da campo] %s: voce completa
+[Guida da campo] %s: ne sai di più
 Novità della guida da campo
 una riga in chat quando la tua guida da campo impara qualcosa: la specie e la dimora di una creatura, le sue abitudini, ciò che porta con sé, un luogo nuovo. Trattenuta finché il combattimento non è finito
 cos'è e dove vive
@@ -1446,7 +1451,7 @@ Ti ha ucciso %d volte.
 Incontrata la prima volta il %s, sconfitta l'ultima volta il %s.
 Sconfiggine altre %d per conoscerla del tutto.
 Sconfiggine altre %d per scoprire %s.
-Conta anche la sua stirpe: ogni %d sconfitti vale uno in più.
+Ogni %s che sconfiggi conta.
 qui
 Lancia: %s
 Sconfiggerle ha cambiato la tua reputazione: %s
@@ -1487,7 +1492,10 @@ Conosciuti: %d, %d visitati da te
 Ancora nessun luogo. Ogni zona in cui entri finisce qui, con i luoghi che vi trovi.
 trovato: %s
 un luogo nuovo
+una nuova voce
 conosciuta del tutto
+ne sai di più
+(%d sconfitti)
 ora sai: %s
 da %s
 Imparato il %s da %s.

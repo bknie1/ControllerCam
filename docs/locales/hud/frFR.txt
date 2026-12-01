@@ -1418,7 +1418,12 @@ Fabriqué avec votre %s.
 Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
 Ce qui rapporte, d'après les prix vus la dernière fois à l'hôtel des ventes.
 %d choses que vous pourriez récolter n'ont pas encore de prix.
-Nouveau dans votre guide de terrain : %s.
+[Guide de terrain] Nouvelles entrées : %s !
+[Guide de terrain] Nouvelle entrée : %s !
+[Guide de terrain] %s : entrée complète (%d vaincus)
+[Guide de terrain] %s : vous en savez plus (%d vaincus)
+[Guide de terrain] %s : entrée complète
+[Guide de terrain] %s : vous en savez plus
 Nouvelles du guide de terrain
 une ligne dans la discussion quand votre guide de terrain apprend quelque chose : l'espèce et le territoire d'une créature, ses habitudes, ce qu'elle porte, un nouveau lieu. Retenue jusqu'à la fin d'un combat
 ce qu'elle est et où elle vit
@@ -1446,7 +1451,7 @@ Elle vous a tué %d fois.
 Rencontrée pour la première fois le %s, vaincue la dernière fois le %s.
 Vainquez-en encore %d pour tout en savoir.
 Vainquez-en encore %d pour apprendre %s.
-Sa parenté compte aussi : toutes les %d vaincues en comptent une de plus.
+Chaque %s que vous vainquez compte.
 ici
 Lance : %s
 Les vaincre a changé votre réputation : %s
@@ -1487,7 +1492,10 @@ Connus : %d, dont %d visités par vous
 Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
 trouvé : %s
 un nouveau lieu
+une nouvelle entrée
 entièrement connue
+vous en savez plus
+(%d vaincus)
 désormais connu : %s
 par %s
 Appris le %s par %s.

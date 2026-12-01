@@ -266,7 +266,7 @@ S.Shelf("Human", {
       ask = "Would you stop for a stranger in the mud if nobody would ever know you had driven past?" },
 
     { id = "bread", title = "The Price of a Loaf", at = 1436,
-      "Bakers in Stormwind can tell you the trouble in Westfall without ever going there. When the farms out west were full, a loaf in the Trade District cost what a loaf ought to. Now the flour comes from further off and the price climbs every season.",
+      "Bakers in Stormwind can tell you the trouble in Westfall without ever going there. When the farms of Westfall were full, a loaf in the Trade District cost what a loaf ought to. Now the flour comes from further off and the price climbs every season.",
       "Westfall was the kingdom's bread basket, and the city never gave it a thought until it went empty. A baker put it plainly: everyone in Stormwind is paying the masons' bill now, a copper at a time, every breakfast, and only the nobles fail to notice.",
       ask = "Who in a city notices first when the fields that feed it go quiet?" },
 

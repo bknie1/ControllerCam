@@ -1418,7 +1418,12 @@ Criado com a sua perícia %s.
 Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
 O que dá dinheiro, pelos preços que você viu por último na casa de leilões.
 %d coisas que você poderia coletar ainda não têm preço.
-Novo no seu guia de campo: %s.
+[Guia de campo] Novas entradas: %s!
+[Guia de campo] Nova entrada: %s!
+[Guia de campo] %s: entrada completa (%d derrotados)
+[Guia de campo] %s: você sabe mais (%d derrotados)
+[Guia de campo] %s: entrada completa
+[Guia de campo] %s: você sabe mais
 Novidades do guia de campo
 uma linha no chat quando seu guia de campo aprende algo: a espécie e o lar de uma criatura, seus hábitos, o que ela carrega, um lugar novo. Guardada até a luta acabar
 o que é e onde vive
@@ -1446,7 +1451,7 @@ Já matou você %d vezes.
 Encontrada pela primeira vez em %s, derrotada pela última vez em %s.
 Derrote mais %d para conhecê-la por completo.
 Derrote mais %d para saber %s.
-Os parentes também contam: cada %d derrotados contam como mais um.
+Cada %s que você derrota conta.
 aqui
 Lança: %s
 Derrotá-las mudou sua reputação: %s
@@ -1487,7 +1492,10 @@ Conhecidos: %d, %d deles visitados por você
 Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
 encontrado: %s
 um lugar novo
+uma nova entrada
 conhecida por completo
+você sabe mais
+(%d derrotados)
 agora conhecido: %s
 por %s
 Aprendido em %s por %s.

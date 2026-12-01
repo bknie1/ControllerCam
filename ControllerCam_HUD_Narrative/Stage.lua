@@ -41,6 +41,13 @@ G.CALM = 2                       -- a fight this long over, and it picks up agai
 G.STALE = 180                    -- put away for longer than this, it is dropped (yours to pause: G.YOURS)
 G.YOURS = 900
 G.SLOTS = 4                      -- lines on screen at once, at most (the newest, the one before, one fading out)
+G.SHADE = 0.9                    -- the soft dark ground under a line, so it reads over a bright sky or leaves
+G.SHADE_X, G.SHADE_Y = 70, 48    -- how far it reaches past the line each way (its edges fade: past the words)
+-- the HUD's own frames a line keeps clear of, with this much room (the fishing panel and its catches, the flight
+-- bar and the flight game's line): a line that would cover one moves up or down out of its way
+G.CLEAR = { "ControllerCamHUD_FishPanel", "ControllerCamHUD_FishGame", "ControllerCamHUD_FishingHint",
+            "ControllerCamHUD_FishingAgain", "ControllerCamHUD_Flight", "ControllerCamHUD_FlightGameHint" }
+G.GAP = 16
 -- across: 0 far left, 1 left, 2 centre, 3 right, 4 far right; down: 1 top, 2 middle, 3 bottom
 G.ACROSS = { [0] = "far left", "left", "centre", "right", "far right" }
 G.DOWN = { "top", "middle", "bottom" }
@@ -113,11 +120,12 @@ local function Build()
         s.shade = s:CreateTexture(nil, "BACKGROUND")
         s.shade:SetTexture(ns.media.soft)
         s.shade:SetVertexColor(0, 0, 0, 1)
-        s.shade:SetPoint("TOPLEFT", s, "TOPLEFT", -70, 34)
-        s.shade:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 70, -34)
-        s.shade:SetAlpha(0.6)
+        s.shade:SetPoint("TOPLEFT", s, "TOPLEFT", -G.SHADE_X, G.SHADE_Y)
+        s.shade:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", G.SHADE_X, -G.SHADE_Y)
+        s.shade:SetAlpha(G.SHADE)
         s.text = ns.FontString(s, G.SIZE, "LEFT")
         s.text:SetPoint("TOPLEFT", s, "TOPLEFT", 0, 0)
+        s.text:SetShadowOffset(2, -2)                                -- (a deeper shadow than the HUD's own)
         if s.text.SetWordWrap then s.text:SetWordWrap(true) end
         if s.text.SetSpacing then s.text:SetSpacing(3) end
         s.title = ns.FontString(s, 11, "LEFT")
@@ -140,6 +148,7 @@ function G.Layout()
     local scale = Num(Try(UIParent.GetEffectiveScale, UIParent))
     stage:SetScale((scale and scale > 0) and scale or 1)
     local margin = h * G.MARGIN
+    G.w, G.h = w, h
     G.hx, G.hy = (w - 2 * margin) / 2, (h - 2 * margin) / 2
     G.wide = math.max(220, math.min(G.WIDE, (2 * G.hx - G.FACE - 10) / 3 - 20))
 end
@@ -184,6 +193,50 @@ function G.PatternOf(script)
     return G.MONOLOGUE[math.random(#G.MONOLOGUE)]
 end
 
+-- Where a frame is on screen, from the centre, in the stage's measure: the frame and what it draws around it
+-- (its words, its shades), as left, right, top, bottom. Nil where the game cannot say.
+function G.Taken(f)
+    local ss = Num(Try(stage.GetEffectiveScale, stage)) or 1
+    local k = (Num(Try(f.GetEffectiveScale, f)) or ss) / ss
+    local l, r, t, b
+    local function Add(o)
+        if not ns.ShownPlain(o) then return end
+        local x1, x2 = Num(Try(o.GetLeft, o)), Num(Try(o.GetRight, o))
+        local y1, y2 = Num(Try(o.GetBottom, o)), Num(Try(o.GetTop, o))
+        if not (x1 and x2 and y1 and y2) or x2 <= x1 or y2 <= y1 then return end   -- (nothing drawn: no room taken)
+        l, r = math.min(l or x1, x1), math.max(r or x2, x2)
+        b, t = math.min(b or y1, y1), math.max(t or y2, y2)
+    end
+    Add(f)
+    if not l then return nil end
+    local got = { pcall(f.GetRegions, f) }
+    if got[1] then for i = 2, #got do Add(got[i]) end end
+    local w, h = G.w or 1365, G.h or 768
+    return l * k - w / 2, r * k - w / 2, t * k - h / 2, b * k - h / 2
+end
+
+-- A line that would cover one of the HUD's frames (G.CLEAR) moves up or down out of its way: away from it,
+-- towards the middle of the screen
+function G.Clear(s)
+    for _, name in ipairs(G.CLEAR) do
+        local f = rawget(_G, name)
+        if ns.ShownPlain(f) then
+            local fl, fr, ft, fb = G.Taken(f)
+            local l, r, t, b = G.Bounds(s)
+            if fl and l < fr + G.GAP and r > fl - G.GAP and b < ft + G.GAP and t > fb - G.GAP then
+                if (ft + fb) / 2 < (t + b) / 2 then s.y = s.y + (ft + G.GAP - b)      -- under the line: up
+                else s.y = s.y - (t - fb + G.GAP) end                                  -- over it: down
+                s.cleared = name
+            end
+        end
+    end
+    if s.cleared then                                     -- (never off the screen, whatever stands in the way)
+        local _, _, t, b = G.Bounds(s)
+        local edge = (G.h or 768) / 2 - 8
+        if t > edge then s.y = s.y - (t - edge) elseif b < -edge then s.y = s.y + (-edge - b) end
+    end
+end
+
 local function Put(s, line, spot)
     s.point, s.x, s.y = G.Spot(spot[1], spot[2])
     s.spot = G.ACROSS[spot[1]] .. ", " .. G.DOWN[spot[2]]
@@ -194,6 +247,8 @@ local function Put(s, line, spot)
     s.text:SetText(text)
     s.text:SetTextColor(color[1], color[2], color[3])
     s:SetSize(G.wide, N.Height(s.text, G.SIZE, G.wide))
+    s.cleared = nil
+    G.Clear(s)
     s.title:SetText(line.title or "")
     if line.title then s.title:Show() else s.title:Hide() end
     if line.kind == "said" then
@@ -381,7 +436,7 @@ function G.Showing()
             local left, right, top, bottom = G.Bounds(s)
             out[#out + 1] = { spot = s.spot, kind = s.line.kind, text = s.line.text, title = s.line.title,
                               alpha = s:GetAlpha(), x = s.x, y = s.y, left = left, right = right, top = top,
-                              bottom = bottom }
+                              bottom = bottom, cleared = s.cleared }
         end
     end
     return out

@@ -17333,6 +17333,25 @@ class Ride(unittest.TestCase):
     def turned(self, e):
         return [k for k in e.g.TURNS.values() if k != "stop"]
 
+    def test_the_top_bar_holds_its_words_with_room(self):
+        for scale in (1, 1.5):
+            e = self.env()
+            e.db.textScale = scale
+            R, F, G = e.ns.Ride, e.ns.Flights, e.ns.FlightGame
+            self.fly(e)
+            e.update(8, 0.1)
+            self.assertIsNotNone(R.scene)
+            self.assertTrue(G.hint and G.hint.shown)                 # the flight game's line, offered under it
+            film, bar = R.frame, e.g.ControllerCamHUD_Flight
+            above, below, need = R.Room()
+            self.assertGreater(below, 36)                            # (the game's line counted in)
+            self.assertGreaterEqual(film.top.height, need - 0.5)     # the black bar is tall enough for them,
+            self.assertAlmostEqual(film.bottom.height, film.top.height, places=3)   # and the bars match
+            top = bar.points[len(bar.points)][5]
+            self.assertLessEqual(top + above, -R.PAD + 0.5)          # room over the name and time
+            self.assertGreaterEqual(top - F.H - below, -film.top.height + R.PAD - 0.5)   # and under the game's line
+            self.assertEqual(e.errors(), [])
+
     def test_names_and_nameplates_leave_the_film(self):
         e = self.env()
         e.mock.cvars.nameplateShowFriends, e.mock.knownCVars.nameplateShowFriends = "1", True
@@ -25493,10 +25512,15 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(e.db.guideLook, 2)                          # a book to begin with:
         self.assertEqual(W.ink.back[1], 0.87)                        # parchment,
         self.assertEqual(W.art, "plain")                             # (this client has no parchment art: its colour)
-        self.assertEqual(tuple(f.name.tcolor.values())[:3], (0.17, 0.11, 0.05))   # with dark ink,
+        self.assertEqual(tuple(f.name.tcolor.values())[:3], (0.14, 0.09, 0.03))   # with dark ink,
         self.assertEqual(f.name.fontFlags, "")                       # no outline on it,
         self.assertEqual(W.rows[1].name.fontFlags, "")
         self.assertEqual(W.tabs.fishing.name.fontFlags, "")
+        e.ns.ApplyFonts()                                            # (nor once the HUD sets its text size again)
+        self.assertEqual((f.name.fontFlags, W.tabs.fishing.name.fontFlags, f.hint.fontFlags), ("", "", ""))
+        self.assertEqual(tuple(W.tabs.fishing.name.tcolor.values())[:3], (0.47, 0.09, 0.03))   # this page's tab in red,
+        self.assertEqual(tuple(W.tabs.bestiary.name.tcolor.values())[:3], (0.22, 0.15, 0.07))  # the others in ink
+        self.assertTrue(f.head.shown)                                # the title on plain paper
         self.assertEqual(W.rows[2].sub.text, "5s")                   # coins in plain ink,
         self.assertIn("|cff8c1a10O|r", f.letters.text)               # and the chosen letter in red ink
         self.assertNotIn("|cff9aa3b5", f.where.text)                 # no pale grey anywhere on it
@@ -25513,7 +25537,10 @@ class FieldGuide(unittest.TestCase):
         e.cmd("guidelook 1")                                         # the HUD's dark page
         self.assertEqual(W.ink.back[1], 0.05)
         self.assertFalse(f.art.shown)
+        self.assertFalse(f.head.shown)
         self.assertEqual(f.name.fontFlags, "OUTLINE")
+        e.ns.ApplyFonts()
+        self.assertEqual(f.name.fontFlags, "OUTLINE")                # the HUD's outline on the dark page
         self.assertIn("|cff", W.rows[2].sub.text)                    # coins in the game's colours
         self.assertIn("|cfffad14dO|r", f.letters.text)
         self.assertIn("|cff9aa3b5", f.where.text)
@@ -25698,7 +25725,7 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(entry.kills, 1)
         self.assertEqual(e.db.journal.chars[e.ns.GuideJournal.Me()].kills["n:38"], 1)
         e.update(4)
-        self.assertIn("New in your field guide: Defias Thug (now known: what it is and where it lives).", self.said(e, mark))
+        self.assertEqual(self.said(e, mark), "[Field Guide] New entry for Defias Thug!")   # one short line
         d = S.CreatureDetail(e.lua.table(key="n:38"))
         self.assertIn("Humanoid", d.facts)
         self.assertIn("Level 11", d.facts)
@@ -25706,7 +25733,7 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(d.npc, 38)                                  # its likeness, from its number
         self.assertEqual(d.head, "Where it lives")
         self.assertIn("1. Westfall", plain(d.where))
-        self.assertIn("Defeat 4 more to learn its habits.", plain(d.facts))
+        self.assertIn("Defeat 3 more to learn its habits.", plain(d.facts))
         u2 = self.foe(e, 2)
         e.mock.addPlate("nameplate2", u2)
         u2.cast = e.lua.table(name="Backstab", start=0, stop=1)
@@ -25714,9 +25741,12 @@ class FieldJournal(unittest.TestCase):
         e.mock.fire("CHAT_MSG_MONSTER_SAY", "Ghostlight, your purse is mine!", "Defias Thug")
         e.mock.fire("CHAT_MSG_MONSTER_EMOTE", "%s attempts to run away in fear!", "Defias Thug")
         e.mock.fire("CHAT_MSG_MONSTER_SAY", "For the Alliance!", "Stormwind Guard")   # (not a creature you fight)
+        mark = len(e.mock.printed)
         for n in range(3, 7):
             self.defeat(e, n)
         self.assertEqual(entry.kills, 5)
+        e.update(4)
+        self.assertEqual(self.said(e, mark), "[Field Guide] Defias Thug: more learned (4 kills)")   # known better
         self.assertEqual(entry.lo, 10)
         self.assertEqual(entry.hi, 12)
         d = S.CreatureDetail(e.lua.table(key="n:38"))
@@ -25725,7 +25755,7 @@ class FieldJournal(unittest.TestCase):
         self.assertIn('"Ghostlight, your purse is mine!"', d.lore)  # (said to whoever plays)
         self.assertEqual(list(entry.said.values()), ["%n, your purse is mine!"])
         self.assertIsNone(B.KeyByName("Stormwind Guard"))
-        self.assertIn("Defeat 10 more to learn what it carries.", plain(d.facts))
+        self.assertIn("Defeat 5 more to learn what it carries.", plain(d.facts))   # (alone of its kind: 10)
         self.assertEqual(e.errors(), [])
 
     def test_only_your_own_fights_count(self):
@@ -25806,21 +25836,38 @@ class FieldJournal(unittest.TestCase):
         e.mock.fire("LOOT_CLOSED")
         self.assertEqual(entry.body[2318], 1)
         self.assertIn("Taken from its body: Light Leather (1)", S.CreatureDetail(T(key="n:38")).lore)
-        # its kin: the Defias you defeat teach you of the next one
+        # its kin: the Defias you defeat teach you of the Defias, and the news is theirs
+        e.update(4)
+        mark = len(e.mock.printed)
         for n in range(10, 22):
             self.defeat(e, n, name="Defias Pillager", npc=589)
         kin = B.KinOf("n:38")
         self.assertEqual((kin.word, kin.n, kin.kills), ("Defias", 2, 12))
+        e.update(4)
+        self.assertEqual(self.said(e, mark).split("\n"), ["[Field Guide] New entry for Defias Brotherhood!",   # (not each kind
+                                                          "[Field Guide] Defias Brotherhood: more learned (8 kills)"])
         self.defeat(e, 30, name="Defias Smuggler", npc=95)
         step, known, more = B.Step("n:95")
-        self.assertEqual((step, known), (2, 5))                      # one of its own and four from its kin: its habits
+        self.assertEqual((step, known, more), (2, 17, 8))            # one of its own and all its kin's: its habits
         d = S.CreatureDetail(T(key="n:95"))
-        self.assertIn("Kin: Defias, 3 kinds known, 17 of them defeated", d.facts)
-        self.assertIn("every 4 of them defeated is one more", plain(d.facts))
+        self.assertIn("Kin: Defias Brotherhood, 3 kinds known, 17 of them defeated", d.facts)   # its people's name
+        self.assertIn("Every Defias you defeat counts towards it.", plain(d.facts))
+        mark = len(e.mock.printed)
+        e.update(4)
+        self.assertNotIn("[Field Guide]", self.said(e, mark))       # a new kind of Defias: on the journal's page only
+        self.assertEqual(e.db.journal.news[1].key, "n:95")
         e.lua.execute('LOOT_FROM = nil')
         self.defeat(e, 40, name="Bloodsail Swabby", npc=1563)        # a reputation it changed is its kin's
         e.mock.fire("CHAT_MSG_COMBAT_FACTION_CHANGE", "Your Booty Bay reputation has decreased by 25.")
         self.assertEqual(B.Get("n:1563").rep["Booty Bay"], -25)
+        T = e.lua.table                                              # what a kin is called:
+        self.assertEqual(B.KinName(T(how="word", word="Kolkar")), "Kolkar Tribe")      # its people,
+        self.assertEqual(B.KinName(T(how="word", word="Harvest")), "Harvest")          # (none known: the word)
+        self.assertEqual(B.KinName(T(how="family", word="Wolf")), "Wolves")            # beasts, many,
+        self.assertEqual(B.KinName(T(how="family", word="Spider")), "Spiders")
+        self.assertEqual(B.KinName(T(how="faction", word="Booty Bay")), "Booty Bay")   # the game's own name
+        e.lua.execute("function GetLocale() return 'deDE' end")
+        self.assertEqual(B.KinName(T(how="word", word="Kolkar")), "Kolkar")            # (English names only)
         self.assertEqual(e.errors(), [])
 
     def test_beasts_go_to_fauna_and_the_pages_with_the_controller(self):
@@ -25909,17 +25956,17 @@ class FieldJournal(unittest.TestCase):
         e.mock.state.combat = True
         self.defeat(e, 1)
         e.update(5)
-        self.assertNotIn("New in your field guide", self.said(e, mark))
+        self.assertNotIn("[Field Guide]", self.said(e, mark))
         e.mock.state.combat = False
         e.mock.fire("PLAYER_REGEN_ENABLED")
-        self.assertIn("New in your field guide: Defias Thug", self.said(e, mark))
+        self.assertIn("[Field Guide] New entry for Defias Thug!", self.said(e, mark))
         e.cmd("guidenews off")
         mark = len(e.mock.printed)
         e.mock.zone = "Elwynn Forest"
         e.lua.execute("HERE = 1429")
         e.mock.fire("ZONE_CHANGED_NEW_AREA")
         e.update(5)
-        self.assertNotIn("New in your field guide", self.said(e, mark))
+        self.assertNotIn("[Field Guide]", self.said(e, mark))
         self.assertEqual(e.db.journal.news[1].key, 1429)             # on the journal's page all the same
         self.assertEqual(e.errors(), [])
 
@@ -26078,6 +26125,36 @@ class Stories(unittest.TestCase):
         self.assertTrue(mine.told[tale.key])                          # heard: not again until the rest is
         self.assertEqual(mine.heard, 1)
         self.assertEqual(S.Count()[0], 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_line_keeps_clear_of_the_fishing_panel_on_a_dark_ground(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        G.random = lambda: 0.0                                        # (down the centre: top, then bottom)
+        e.lua.execute("""
+            local f = CreateFrame("Frame", "ControllerCamHUD_FishPanel", UIParent)
+            f.GetLeft = function() return 482 end
+            f.GetRight = function() return 882 end
+            f.GetBottom = function() return 40 end
+            f.GetTop = function() return 160 end
+            f:Show()""")
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
+        passages = self.passages(tale)
+        self.assertTrue(S.Tell(tale, "test"))
+        e.update(1)
+        e.update(G.Hold(passages[0]))
+        top, bottom = self.showing(e)
+        self.assertEqual((top["spot"], bottom["spot"]), ("centre, top", "centre, bottom"))
+        self.assertIsNone(top.get("cleared"))                          # clear of it: where it stands
+        self.assertEqual(bottom["cleared"], "ControllerCamHUD_FishPanel")   # over it: moved up out of its way
+        self.assertAlmostEqual(bottom["bottom"], 160 - 768 / 2 + G.GAP)
+        self.assertLess(bottom["top"], top["bottom"])                  # (and still under the line before)
+        e.g.ControllerCamHUD_FishPanel.Hide(e.g.ControllerCamHUD_FishPanel)
+        e.update(G.Hold(passages[1]))
+        e.update(G.Hold(passages[2]))
+        self.assertAlmostEqual(self.showing(e)[-1]["bottom"], -G.hy)   # put away: the bottom line where it was
+        shade = G.slots[1].shade
+        self.assertEqual(shade.alpha, G.SHADE)                        # a dark ground under every line
         self.assertEqual(e.errors(), [])
 
     def test_a_tale_cascades_on_a_diagonal_or_in_a_wave_and_the_ways_take_turns(self):

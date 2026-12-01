@@ -120,7 +120,7 @@ function S.CreatureDetail(row)
     end
     local kin = step >= 1 and B.KinOf(key)
     if kin then
-        facts[#facts + 1] = L["Kin: %s, %d kinds known, %d of them defeated"]:format(kin.word, kin.n, kin.kills + e.kills)
+        facts[#facts + 1] = L["Kin: %s, %d kinds known, %d of them defeated"]:format(kin.name, kin.n, kin.kills + e.kills)
     end
     if step >= 4 then
         if e.deaths == 1 then facts[#facts + 1] = L["It has killed you once."]
@@ -131,7 +131,7 @@ function S.CreatureDetail(row)
         local next = S.STEP_WORDS[step + 1]
         facts[#facts + 1] = Muted(step == 3 and L["Defeat %d more to know it fully."]:format(more)
             or L["Defeat %d more to learn %s."]:format(more, next))
-        if kin and step >= 1 then facts[#facts + 1] = Muted(L["Its kin count too: every %d of them defeated is one more."]:format(B.KIN_SHARE)) end
+        if kin and step >= 1 then facts[#facts + 1] = Muted(L["Every %s you defeat counts towards it."]:format(kin.word)) end
     end
     -- where it lives (only where you last saw it, before you fought one)
     local where = {}
@@ -347,6 +347,13 @@ function S.NewsWords(n)
     end
     local e = B.Get(n.key)
     if not e then return nil end
+    local kin = type(n.note) == "string" and n.note:match("^kin:(.+)$")
+    if kin then                                              -- (its kin as a whole: Defias)
+        if n.step <= 1 then return kin, L["a new entry"] end
+        local what = n.step >= 4 and L["known fully"] or L["more learned"]
+        if n.count then what = what .. "  " .. L["(%d kills)"]:format(n.count) end
+        return kin, what
+    end
     if n.step >= 4 then return e.name, L["known fully"] end
     return e.name, L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
 end

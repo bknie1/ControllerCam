@@ -91,7 +91,7 @@ end
 
 function J.Clean(old)
     old = type(old) == "table" and old or {}
-    local out = { beasts = {}, places = {}, chars = {}, news = {} }
+    local out = { beasts = {}, places = {}, chars = {}, news = {}, kin = {} }
     for key, e in pairs(type(old.beasts) == "table" and old.beasts or {}) do
         if Key(key) then out.beasts[key] = Beast(e) end
     end
@@ -104,8 +104,11 @@ function J.Clean(old)
     for _, n in ipairs(type(old.news) == "table" and old.news or {}) do
         if type(n) == "table" and Str(n.page) and Key(n.key) and tonumber(n.at) and #out.news < J.NEWS_MOST then
             out.news[#out.news + 1] = { at = tonumber(n.at), page = n.page, key = n.key, step = Num(n.step) or 1,
-                                        who = Str(n.who), note = Str(n.note) }
+                                        who = Str(n.who), note = Str(n.note), count = Num(n.count) }
         end
+    end
+    for word, step in pairs(type(old.kin) == "table" and old.kin or {}) do   -- (how far each kin has been told)
+        if Str(word) and Num(step) then out.kin[word] = Num(step) end
     end
     return out
 end
@@ -149,16 +152,18 @@ end
 -- The news: what was learned, newest first
 ---------------------------------------------------------------------------
 -- page: "bestiary", "fauna" or "places"; key: the creature's or place's; step: what was learned (the page says in
--- words); quiet: on the journal's page only, not in chat; note: a name to go with it (a place found within a zone)
-function J.News(page, key, step, quiet, note)
+-- words); quiet: on the journal's page only, not in chat; note: a name to go with it (a place found within a zone,
+-- or "kin:Defias" for a creature's kin as a whole); count: the defeats that taught it
+function J.News(page, key, step, quiet, note, count)
     local news = J.Data().news
     for _, n in ipairs(news) do
         if n.page == page and n.key == key and n.step == step and n.note == note then return false end
     end
-    table.insert(news, 1, { at = J.Now(), page = page, key = key, step = step, who = J.Me(), note = note })
+    table.insert(news, 1, { at = J.Now(), page = page, key = key, step = step, who = J.Me(), note = note,
+                            count = count })
     while #news > J.NEWS_MOST do table.remove(news) end
     if not quiet and ns.db.guideNews ~= false then
-        J.pending[#J.pending + 1] = { page = page, key = key, step = step }
+        J.pending[#J.pending + 1] = { page = page, key = key, step = step, note = note, count = count }
         J.Later()
     end
     if ns.GuideWindow then ns.GuideWindow:Refresh() end
@@ -176,19 +181,50 @@ function J.Later()
     if C_Timer and C_Timer.After then C_Timer.After(J.HOLD, ns.Protect(Tell)) else Tell() end
 end
 
+-- In chat, short: what is new on one line ("[Field Guide] New entry for Defias!"), and each that is known better
+-- on its own, with how many have been defeated ("[Field Guide] Defias: more learned (25 kills)"). Several steps
+-- of one at once: new (if it is) and the furthest.
 function J.Tell()
     if #J.pending == 0 then return end
     if InCombatLockdown and InCombatLockdown() then return end       -- (told when the fight is over)
-    local parts = {}
     local P = ns.GuidePages
+    local order, best, isNew = {}, {}, {}
     for _, n in ipairs(J.pending) do
-        local name, what
-        if P and P.NewsWords then name, what = P.NewsWords(n) end
-        if name then parts[#parts + 1] = what and ("%s (%s)"):format(name, what) or name end
+        local name
+        if P and P.NewsWords then name = P.NewsWords(n) end
+        if name then
+            local was = best[name]
+            if not was then order[#order + 1] = name end
+            if not was or (n.step or 1) > (was.step or 1) then best[name] = n end
+            if (n.step or 1) <= 1 then isNew[name] = true end
+        end
     end
     J.pending = {}
-    if #parts > 0 then ns.Say(L["New in your field guide: %s."]:format(table.concat(parts, "; "))) end
+    local new = {}
+    for _, name in ipairs(order) do
+        if isNew[name] then new[#new + 1] = name end
+    end
+    if #new > 0 then
+        local shown = {}
+        for i = 1, math.min(#new, J.NAMES) do shown[i] = new[i] end
+        local words = table.concat(shown, ", ")
+        if #new > J.NAMES then words = words .. (" +%d"):format(#new - J.NAMES) end
+        print((#new > 1 and L["[Field Guide] New entries for %s!"] or L["[Field Guide] New entry for %s!"]):format(words))
+    end
+    for _, name in ipairs(order) do
+        local n = best[name]
+        if (n.step or 1) > 1 then
+            local full = n.step >= 4
+            if n.count then
+                print((full and L["[Field Guide] %s: entry complete (%d kills)"] or L["[Field Guide] %s: more learned (%d kills)"])
+                    :format(name, n.count))
+            else
+                print((full and L["[Field Guide] %s: entry complete"] or L["[Field Guide] %s: more learned"]):format(name))
+            end
+        end
+    end
 end
+J.NAMES = 3                      -- names in a line of new entries, at most (then how many more)
 
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", ns.Protect(function() J.Tell() end))

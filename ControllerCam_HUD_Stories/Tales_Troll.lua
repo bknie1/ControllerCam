@@ -367,7 +367,7 @@ S.Shelf("Troll", {
       ask = "If you could take only a handful of home with you, what would it be?" },
 
     { id = "sleepers", title = "The Sleepers in the Glade", at = 1450,
-      "There is a glade in the north where the druids keep the peace, night elf and tauren together, and anyone may come who keeps their hands off their weapons. Darkspear who have been there come back with stories.",
+      "There is a glade far in the north of Kalimdor where the druids keep the peace, night elf and tauren together, and anyone may come who keeps their hands off their weapons. Darkspear who have been there come back with stories.",
       "One witch doctor was told that some of the druids lie down in the dens under the hills and sleep, not for a night but for years, walking in a dream the whole time. He did not believe it until he was shown the sleepers.",
       "He came home troubled. Among the tribe, dreams are where spirits come calling, and you keep them short for that reason. A people who go to sleep on purpose and stay there seemed to him very brave or very careless.",
       ask = "What would make anyone leave their waking life for a dream, and trust it to let them back?" },

@@ -39,7 +39,7 @@ S.Shelf("Tauren", {
 
     { id = "hatred", title = "The Curse from the West",
       "I was told that when the dawn age had passed, Cenarius wandered off about his own affairs, and little by little the Shu'halo forgot what he had taught. The trees stopped answering.",
-      "The whispers from under the earth came back then. The people would not listen, the elders insist. All the same, a curse came upon them out of the dark country to the west: the centaur.",
+      "The whispers from under the earth came back then. The people would not listen, the elders insist. All the same, a curse came upon them out of the dark country west of their plains: the centaur.",
       "They went through the tribes like fire through dry grass. The hunters fought well and it made no difference: there was always another warband. In the end the people left their old grounds to wander the plains with no home at all.",
       ask = "Why would a curse fall on the very people who refused to listen to the whispers?" },
 
@@ -72,7 +72,7 @@ S.Shelf("Tauren", {
     { id = "strangers", title = "The Strangers from the Sea", at = 1413,
       "The elders tell it this way: in the last days of the wandering, when the centaur were pressing the Bloodhoof hard, green-skinned strangers came up from the eastern shore.",
       "They were orcs, newly landed from across the sea, led by a young warchief named Thrall. They knew nothing of Kalimdor. They found tauren fighting centaur, and they took the tauren side.",
-      "Cairne Bloodhoof saw in them something he knew: a people without a home, who still honoured the spirits. He told Thrall of an oracle in the mountains to the north who might show them their path.",
+      "Cairne Bloodhoof saw in them something he knew: a people without a home, who still honoured the spirits. He told Thrall of an oracle in the Stonetalon Mountains who might show them their path.",
       "So the first friends the tribes made in all those hunted years were strangers from another world. The old ones still shake their heads at that part.",
       ask = "Why would newcomers with troubles of their own stop to fight someone else's enemy?" },
 

@@ -129,11 +129,13 @@ end, "/cchud font game | friz | arial | skurri | morpheus",
     "one font for the HUD and the game's own text (windows, tooltips, chat, buttons); each keeps its size")
 local function TextScale() return ns.db and ns.db.textScale or 1 end
 
--- Re-applies the text size setting to every text of the HUD.
+-- Re-applies the text size setting to every text of the HUD. A text written as ink on a page (fs.plainInk: the
+-- field guide's book) keeps no outline.
 function ns.ApplyFonts()
     for _, fs in ipairs(ns.fonts) do
-        fs.fontK, fs.fontFlags = 1, "OUTLINE"
-        fs:SetFont(FontFile(), fs.baseSize * TextScale(), "OUTLINE")
+        local flags = fs.plainInk and "" or "OUTLINE"
+        fs.fontK, fs.fontFlags = 1, flags
+        fs:SetFont(FontFile(), fs.baseSize * TextScale(), flags)
     end
 end
 

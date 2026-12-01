@@ -43,21 +43,25 @@ W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRS
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
 local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above the rows and below them
 local WIDTH, HEIGHT = 860, 480                 -- as a window, at least (tall enough for the longest entry)
-W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 12, 132, 64   -- the pages' tabs, down the left edge, from under the rule
+W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 16, 128, 66   -- the pages' tabs, down the left edge, from under the rule
 W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 18, 8 -- a tab's height (less on a short page), and between the parts
 W.PART_WIDE, W.PART_TALL = 0.65, 0.7           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
+W.MARGIN = 22                                  -- room between the words and the page's edges
+W.RULE_Y = 52                                  -- the rule under the title, this far down the page
 
 -- The two looks: the HUD's dark page, and a book: the game's own spellbook parchment (where this client has it,
--- else its quest parchment, else a plain parchment colour) with dark ink
+-- else its quest parchment, else a plain parchment colour) with dark ink. On the book every word is ink: the
+-- quieter words a lighter brown, never grey, so they read on the paper; the chosen page's tab in red ink.
 W.LOOKS = {
     { text = C.text, muted = C.muted, head = { 0.98, 0.82, 0.3 }, hl = { 1, 1, 1, 0.09 },
+      tab = C.muted, tabOn = C.text,
       back = { 0.05, 0.05, 0.04, 0.96 }, line = { 0.98, 0.82, 0.3, 0.6 }, spine = { 0, 0, 0, 0.35 },
       red = "|cffff6060", gold = "|cfffad14d", lit = "|cffffffff", dim = "|cff5a6070" },
-    { text = { 0.17, 0.11, 0.05 }, muted = { 0.36, 0.28, 0.18 }, head = { 0.5, 0.1, 0.05 },
-      hl = { 0.25, 0.15, 0.05, 0.16 }, back = { 0.87, 0.79, 0.62, 1 }, line = { 0.35, 0.22, 0.1, 0.8 },
-      spine = { 0.3, 0.18, 0.06, 0.28 },
-      red = "|cff8c1a10", gold = "|cff8c1a10", lit = "|cff2b1c0d", dim = "|cffb39d78", parchment = true },
+    { text = { 0.14, 0.09, 0.03 }, muted = { 0.31, 0.22, 0.12 }, head = { 0.47, 0.09, 0.03 },
+      hl = { 0.42, 0.25, 0.08, 0.2 }, tab = { 0.22, 0.15, 0.07 }, tabOn = { 0.47, 0.09, 0.03 },
+      back = { 0.87, 0.79, 0.62, 1 }, line = { 0.35, 0.22, 0.1, 0.8 }, spine = { 0.3, 0.18, 0.06, 0.28 },
+      red = "|cff8c1a10", gold = "|cff8c1a10", lit = "|cff24170a", dim = "|cffa08a66", parchment = true },
 }
 W.PARCHMENT = { "spellbook-Page-Right-C60", "QuestBG-Parchment", "QuestDetailsBackgrounds", "UI-Frame-Parchment" }
 W.DIVIDER = "spellbook-divider"                -- the spellbook's rule, under the title
@@ -155,6 +159,11 @@ local function Build()
     frame.art = frame:CreateTexture(nil, "BORDER")                 -- the parchment's own art, over its colour
     frame.art:SetAllPoints(frame)
     frame.art:Hide()
+    frame.head = frame:CreateTexture(nil, "BORDER", nil, 2)       -- the title's strip of plain paper, so the title
+    frame.head:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)         -- reads whatever the art's top edge is like
+    frame.head:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)       -- (its height: W:Layout, down to the rule)
+    frame.head:SetHeight(W.RULE_Y)
+    frame.head:Hide()
     frame.lines = {}
     for i, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
         local t = frame:CreateTexture(nil, "ARTWORK")
@@ -172,10 +181,10 @@ local function Build()
     frame.rule = page:CreateTexture(nil, "ARTWORK")                -- under the title
     frame.rule:SetHeight(2)
     frame.title = ns.FontString(page, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -12)
+    frame.title:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN, -14)
     frame.title:SetText(L["Field guide"])
     frame.summary = ns.FontString(page, 9, "LEFT")
-    frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -4)
+    frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -5)
     frame.summary:SetTextColor(unpack(C.muted))
     for _, p in ipairs(W.PAGES) do W.tabs[p] = Tab(p) end
 
@@ -183,6 +192,7 @@ local function Build()
     function W.Plain(fs)
         local file, size = fs:GetFont()
         if not file then return end
+        fs.plainInk = W.ink.parchment and true or nil              -- (kept so when the HUD sets its text size)
         if W.ink.parchment then
             fs:SetFont(file, size, "")
             fs:SetShadowOffset(0, 0)
@@ -202,12 +212,12 @@ local function Build()
         r.hl:Hide()
         r.icon = r:CreateTexture(nil, "ARTWORK")
         r.icon:SetSize(28, 28)
-        r.icon:SetPoint("LEFT", r, "LEFT", 6, 0)
+        r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
         r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         r.name = ns.FontString(r, 10, "LEFT")
-        r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 8, -1)
+        r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 10, -1)
         r.sub = ns.FontString(r, 8, "LEFT")
-        r.sub:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 8, 1)
+        r.sub:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 10, 1)
         r.sub:SetTextColor(unpack(W.ink.muted))
         W.Plain(r.name)
         W.Plain(r.sub)
@@ -247,7 +257,7 @@ local function Build()
     if frame.empty.SetWordWrap then frame.empty:SetWordWrap(true) end
     frame.empty:SetTextColor(unpack(C.muted))
     frame.hint = ns.FontString(page, 9, "LEFT")
-    frame.hint:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 14, 8)
+    frame.hint:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", W.MARGIN, 16)
     frame.hint:SetTextColor(unpack(C.muted))
 
     W.keys = ns.PadKeys("Guide", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
@@ -280,6 +290,8 @@ function W:Ink()
         frame.art:Hide()
     end
     W.art = ink.parchment and (art or "plain") or nil
+    frame.head:SetColorTexture(unpack(ink.back))
+    if ink.parchment then frame.head:Show() else frame.head:Hide() end
     for _, t in ipairs(frame.lines) do t:SetColorTexture(unpack(ink.line)) end
     frame.spine:SetColorTexture(unpack(ink.spine))
     frame.edge:SetColorTexture(unpack(ink.line))
@@ -298,7 +310,7 @@ function W:Ink()
     for _, tab in pairs(W.tabs) do
         W.Plain(tab.name)
         tab.sel:SetColorTexture(unpack(ink.hl))
-        tab.bar:SetColorTexture(unpack(ink.head))
+        tab.bar:SetColorTexture(unpack(ink.tabOn))
     end
     for _, r in ipairs(W.rows) do
         r.hl:SetColorTexture(unpack(ink.hl))
@@ -371,30 +383,32 @@ function W:Layout()
     end
     for i = self.shown + 1, #self.rows do self.rows[i]:Hide() end
     frame.letters:ClearAllPoints()
-    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -56)
+    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -W.RULE_Y - 7)
     frame.count:ClearAllPoints()
     frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -TOP - self.shown * ROW - 2)
     local x = left + list + 28
-    local wide = pw - x - 18
+    local wide = pw - x - W.MARGIN
     self.x, self.detailWide = x, wide
     frame.spine:ClearAllPoints()
     frame.spine:SetPoint("TOPLEFT", page, "TOPLEFT", x - 19, -TOP + 8)
     frame.spine:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", x - 19, FOOT - 70)
     frame.rule:ClearAllPoints()
-    frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", 14, -50)
-    frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -14, -50)
+    frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN - 6, -W.RULE_Y)
+    frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -(W.MARGIN - 6), -W.RULE_Y)
+    -- the title's paper: down to the rule (filling the screen, from the top of the screen to the page's rule)
+    frame.head:SetHeight(full and ((sh - ph * zoom) / 2 + W.RULE_Y * zoom) or W.RULE_Y)
     frame.bigIcon:ClearAllPoints()
     frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -TOP)
     frame.name:SetWidth(wide - 58)
     self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)
     if frame.model then
         frame.model:ClearAllPoints()
-        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -18, -TOP - 56)
+        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.MARGIN, -TOP - 56)
         frame.model:SetSize(self.modelSize, self.modelSize)
     end
     frame.empty:ClearAllPoints()
     frame.empty:SetPoint("CENTER", page, "TOPLEFT", left + (pw - left) / 2, -ph / 2)
-    frame.summary:SetWidth(pw - 32)
+    frame.summary:SetWidth(pw - 2 * W.MARGIN)
     frame.empty:SetWidth(pw - left - 60)
     self:Refresh()
 end
@@ -499,9 +513,10 @@ function W:Refresh()
     for _, page in ipairs(W.PAGES) do
         local t = W.tabs[page]
         local on = page == self.page
-        t.name:SetTextColor(unpack(on and W.ink.text or W.ink.muted))
+        t.name:SetTextColor(unpack(on and W.ink.tabOn or W.ink.tab))
         if on then t.sel:Show(); t.bar:Show() else t.sel:Hide(); t.bar:Hide() end
-        if t.icon.SetDesaturated then t.icon:SetDesaturated(not on and W.ink.parchment or false) end
+        if t.icon.SetDesaturated then t.icon:SetDesaturated(false) end   -- (grey icons wash out on the paper)
+        t.icon:SetAlpha(on and 1 or 0.8)
     end
     for i = 1, ROWS do
         local r = self.rows[i]

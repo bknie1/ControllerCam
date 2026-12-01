@@ -37,7 +37,8 @@ R.BOW = 2                        -- it bows out this long before the weather lin
 R.MIN = 25                       -- a flight with less than this left on film after take-off is not filmed at all
 R.BACK = 8                       -- the controller left alone this long after a button or a stick: back on film
 R.RETURN = 3                     -- back this long after the game is put away or a window closes
-R.BAR = 0.11                     -- each black bar: this share of the screen's height
+R.BAR = 0.11                     -- each black bar: this share of the screen's height, or more (R.Room)
+R.PAD = 14                       -- room kept between the top bar's words and its edges
 R.ZOOM = 8                       -- the camera draws out this much further
 R.ORBIT = 4                      -- the camera circles you this fast (degrees a second: a whole turn in 90 seconds)
 R.HOME_LEAD, R.HOME_TIME = 10, 12   -- coming in: it starts round behind you this long before it bows out, and takes
@@ -144,6 +145,31 @@ local function Release(s)
         pcall(f.SetFrameStrata, f, rec.strata)
     end
     s.adopted, s.bar = {}, nil
+end
+
+-- How tall a text is drawn (its size at the text size set, when the game cannot say)
+local function Tall(fs, least)
+    if not fs then return 0 end
+    local ok, v = pcall(fs.GetStringHeight, fs)
+    v = ok and Plain(v)
+    if type(v) ~= "number" or v <= 0 then v = least end
+    return math.max(v, least or 0)
+end
+
+-- The top bar's words: the flight bar with its name and time over it and its line under it, and the flight game's
+-- line under that while it is offered. How far they reach over the flight bar's top and under its bottom, and how
+-- tall the black bar must be to hold them with room above and below.
+function R.Room()
+    local F, G = ns.Flights, ns.FlightGame
+    local f = F and F.frame
+    local k = (ns.db and ns.db.textScale) or 1
+    local above = 15 + math.max(Tall(f and f.name, 14 * k), Tall(f and f.time, 15 * k))
+    local below = 15 + Tall(f and f.status, 11 * k)
+    local hint = G and G.hint
+    local okS, shown = pcall(function() return hint and hint:IsShown() end)
+    if okS and shown then below = math.max(below, 36 + Tall(hint.text, math.max(14, 9 * k))) end
+    local h = (F and F.H) or 10
+    return above, below, above + h + below + 2 * R.PAD
 end
 
 local function SetUIAlpha(a) pcall(UIParent.SetAlpha, UIParent, a) end
@@ -338,7 +364,10 @@ function R.Step(now, dt, why, hard)
     if ns.Campfire and ns.Campfire.Minimap then ns.Campfire.Minimap(s, k > 0.5) end   -- (its marks don't fade)
     local okH, h = pcall(UIParent.GetHeight, UIParent)             -- (the film is scaled as the screen is)
     h = (okH and type(Plain(h)) == "number" and h > 0) and h or 768
-    local bar = h * R.BAR
+    local above, below, need = R.Room()                            -- tall enough for its words, with room
+    local want = math.max(h * R.BAR, need)
+    s.room = s.room and (s.room + (want - s.room) * math.min(1, dt * 6)) or want   -- (grows as the game's line comes)
+    local bar = s.room
     if s.calm then
         film.top:SetHeight(bar)
         film.bottom:SetHeight(bar)
@@ -350,10 +379,11 @@ function R.Step(now, dt, why, hard)
         film.top:SetAlpha(k > 0 and 1 or 0)
         film.bottom:SetAlpha(k > 0 and 1 or 0)
     end
-    -- the flight bar rises into the top bar (its middle a little over the bar's middle)
+    -- the flight bar rises into the top bar, its words in the bar's middle
     local b = s.bar
     if b then
-        local y = b.y + (-(bar / 2) + 9 - b.y) * k
+        local top = -(bar / 2) - (above - ((ns.Flights and ns.Flights.H) or 10) - below) / 2
+        local y = b.y + (top - b.y) * k
         pcall(b.f.ClearAllPoints, b.f)
         pcall(b.f.SetPoint, b.f, b.point, b.rel or UIParent, b.relPoint, b.x, y)
     end

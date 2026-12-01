@@ -1418,7 +1418,12 @@ Made with your %s.
 Few prices to go by yet. Visit an auction house, and this page fills in.
 What pays, by the prices you last saw at the auction house.
 %d things you could gather have no price yet.
-New in your field guide: %s.
+[Field Guide] New entries for %s!
+[Field Guide] New entry for %s!
+[Field Guide] %s: entry complete (%d kills)
+[Field Guide] %s: more learned (%d kills)
+[Field Guide] %s: entry complete
+[Field Guide] %s: more learned
 Field guide news
 a line in chat when your field guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over
 what it is and where it lives
@@ -1446,7 +1451,7 @@ It has killed you %d times.
 First met %s, last defeated %s.
 Defeat %d more to know it fully.
 Defeat %d more to learn %s.
-Its kin count too: every %d of them defeated is one more.
+Every %s you defeat counts towards it.
 here
 Casts: %s
 Defeating them changed your standing: %s
@@ -1487,7 +1492,10 @@ Known: %d, %d of them visited by you
 No place yet. Every zone you walk into goes in here, with the places you find within it.
 found: %s
 a new place
+a new entry
 known fully
+more learned
+(%d kills)
 now known: %s
 by %s
 Learned %s by %s.

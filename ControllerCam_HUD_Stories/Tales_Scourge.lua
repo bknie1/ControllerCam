@@ -210,7 +210,7 @@ S.Shelf("Scourge", {
       ask = "What goes on behind a gate that has stayed shut through all of this?" },
 
     { id = "dalaran", title = "The City of Mages", at = 1416,
-      "People in Lordaeron used to say you did not have to like wizards to be proud of Dalaran. It stood on the lake shore to the south, all spires and towers, ruled by its own council of mages, the Kirin Tor.",
+      "People in Lordaeron used to say you did not have to like wizards to be proud of Dalaran. It stood on the shore of Lordamere Lake, all spires and towers, ruled by its own council of mages, the Kirin Tor.",
       "Farmers said the Kirin Tor could do anything except give a straight answer. They kept libraries of things best left unread. One of those books is what the Scourge came for, in the end.",
       "The dead took the city and the book, and used it to call something through from outside the world. A demon lord, the story goes. He brought down the towers of Dalaran in less time than it takes to tell.",
       "The mages who lived came back. They have raised a dome of violet light over the ruins that nothing can pass, and they say they are rebuilding. Nobody outside can check.",
@@ -250,7 +250,7 @@ S.Shelf("Scourge", {
       ask = "Why did the same plague leave some of the dead their own minds and take everything from others?" },
 
     { id = "darrowshire", title = "Darrowshire", at = 1423,
-      "An old soldier at the Bulwark told me about Darrowshire, a village in the east, small enough to shout across. When the Scourge came down on it, the villagers did not run. They formed a militia.",
+      "An old soldier at the Bulwark told me about Darrowshire, a village in the Eastern Plaguelands, small enough to shout across. When the Scourge came down on it, the villagers did not run. They formed a militia.",
       "Knights of the Silver Hand stood with them, he said, and for a while the line held. Then it did not. He would not tell me how it broke, only that it broke from the inside, and that the village was lost.",
       "There is nothing there now but foundations. Travellers say the dead of Darrowshire have never left it, and that some of them are still waiting for somebody to come home.",
       ask = "Is it better to be the village that ran, or the village that stood?" },
@@ -294,7 +294,7 @@ S.Shelf("Scourge", {
       ask = "If the bell does ring, who is it warning now, and about what?" },
 
     { id = "arathor", title = "What the Schoolmaster Said", at = 1417,
-      "Every schoolmaster in Lordaeron began history at the same place: Arathor, the first kingdom of men, in the highlands to the south-east, with its capital at Strom and trolls on every border.",
+      "Every schoolmaster in Lordaeron began history at the same place: Arathor, the first kingdom of men, in the Arathi Highlands, with its capital at Strom and trolls on every border.",
       "The trolls were winning their war on the high elves, the lesson went, until the elves asked Arathor for help and paid for it by teaching a handful of men magic. Elf and human broke the trolls together. Dalaran grew out of those pupils.",
       "Then Arathor did what kingdoms do, and split. Lordaeron, Gilneas, Alterac and the rest were all its children. Strom became Stromgarde, proud and poor, and it is ogres and thieves who walk its streets today.",
       ask = "If every human kingdom came from one, what was it that pulled them apart?" },

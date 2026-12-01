@@ -1418,7 +1418,12 @@ Fabricado con tu %s.
 Aún hay pocos precios. Visita una casa de subastas y esta página se llenará.
 Lo que da dinero, según los precios que viste por última vez en la casa de subastas.
 %d cosas que podrías recolectar aún no tienen precio.
-Nuevo en tu guía de campo: %s.
+[Guía de campo] ¡Nuevas entradas: %s!
+[Guía de campo] ¡Nueva entrada: %s!
+[Guía de campo] %s: entrada completa (%d derrotados)
+[Guía de campo] %s: sabes más (%d derrotados)
+[Guía de campo] %s: entrada completa
+[Guía de campo] %s: sabes más
 Novedades de la guía de campo
 una línea en el chat cuando tu guía de campo aprende algo: la especie y el hogar de una criatura, sus costumbres, lo que lleva, un lugar nuevo. Se guarda hasta que termina el combate
 qué es y dónde vive
@@ -1446,7 +1451,7 @@ Te ha matado %d veces.
 Vista por primera vez el %s, derrotada por última vez el %s.
 Derrota %d más para conocerla del todo.
 Derrota %d más para saber %s.
-Sus parientes también cuentan: cada %d derrotados cuentan como uno más.
+Cada %s que derrotas cuenta.
 aquí
 Lanza: %s
 Derrotarlas cambió tu reputación: %s
@@ -1487,7 +1492,10 @@ Conocidos: %d, %d de ellos visitados por ti
 Aún no hay ningún lugar. Cada zona en la que entres se anota aquí, con los lugares que encuentres dentro.
 encontrado: %s
 un lugar nuevo
+una nueva entrada
 conocida del todo
+sabes más
+(%d derrotados)
 ahora sabes: %s
 por %s
 Aprendido el %s por %s.
