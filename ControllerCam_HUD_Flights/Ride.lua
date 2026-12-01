@@ -33,7 +33,8 @@ ns.RegisterSetting({
 
 R.AFTER = 3                      -- seconds after take-off before it comes in
 R.IN, R.OUT, R.QUICK = 2.5, 3.5, 0.8   -- seconds to come in, to bow out as you land, to step out of your way
-R.BOW = 2                        -- it bows out this long before the weather line (Flights' WEATHER_BEFORE)
+R.COMING = 15                    -- the landing this far off: coming in (the weather report is said on the stage before
+R.BOW = 2                        -- that, which the film leaves readable), and it bows out this long before
 R.MIN = 25                       -- a flight with less than this left on film after take-off is not filmed at all
 R.BACK = 8                       -- the controller left alone this long after a button or a stick: back on film
 R.RETURN = 3                     -- back this long after the game is put away or a window closes
@@ -81,7 +82,7 @@ local function Left(fl, now)
 end
 
 local function BowAt()
-    return ((ns.Flights and tonumber(ns.Flights.WEATHER_BEFORE)) or 15) + R.BOW
+    return R.COMING + R.BOW
 end
 
 ---------------------------------------------------------------------------

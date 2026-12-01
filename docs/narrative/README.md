@@ -217,7 +217,7 @@ the books' wording and rewrote them from memory. Someone with the books open in 
   find) are planned and not built.
 - **The camp scene's own line** (rested experience) still sits in the lower bar; it could move to the stage.
 - **The weather is not in the changelog yet**: the changelog's first heading must match the released version (a
-  test checks it), and 1.6.8 is out; the entry below waits for the next version.
+  test checks it), and the entry below went out in 1.6.9.
 
 ## Next steps, in order
 
@@ -234,7 +234,7 @@ the books' wording and rewrote them from memory. Someone with the books open in 
 
 ## Changelog entry for the next release
 
-The stories went out in 1.6.8. Not released yet: the weather.
+The stories went out in 1.6.8. In 1.6.9 (in CHANGELOG.md): the weather, the thought on landing, sub-zone thoughts, the new stage, reading time, the rehearsal and the second round of tales. The draft below is kept for reference.
 
 > **Your character notices the weather.** Where the game tells its weather, a quiet thought when it turns: rain
 > coming on, a downpour, snow, a blizzard, a sandstorm, and the clearing after. Only once the new weather has
