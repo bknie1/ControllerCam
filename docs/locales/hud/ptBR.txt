@@ -742,6 +742,7 @@ os momentos em que o jogo travou desde que você entrou, e quanto de cada um foi
 o que o jogo esconde da classe do seu alvo e quais formas ainda podem mostrá-la (execute uma vez, em um jogador inimigo num campo de batalha)
 Predefinição do HUD: %s, combinando com a câmera
 predefinição: %s
+Um layout chamado '%s' foi adicionado ao Modo de Edição do jogo só para este personagem, pois os layouts da sua conta estão cheios. Escolha-o lá para usá-lo (Menu do Jogo > Modo de Edição > Layout).
 Um layout chamado '%s' foi adicionado ao Modo de Edição do jogo. Escolha-o lá para usá-lo (Menu do Jogo > Modo de Edição > Layout).
 predefinição desconhecida '%s'
 Para uma TV: texto maior no HUD e no chat.
@@ -792,9 +793,11 @@ suas configurações como uma linha de texto, para guardar ou compartilhar
 pega configurações de uma linha de texto feita com /cchud export
 O HUD fica ativo enquanto a interface de controle está em uso. Suas opções: Opções > AddOns > ControllerCam > HUD, ou /cchud.
 Só a câmera: o HUD descansa e a interface do jogo fica como estava. /cchud on o ativa.
+O jogo não tem espaço para outro layout seu, então '%s' não foi adicionado. Seus layouts são mantidos: apague um no Modo de Edição e depois /cchud setup.
 Preparar também a tela para o controle? Isso adiciona um layout chamado CCHUD ao Modo de Edição do jogo, para você escolher lá: ele põe as fileiras de recarga sob o alvo, longe dos botões do controle. Seus próprios layouts são mantidos (/cchud setup oferece isso de novo).
 Preparar
 Agora não
+Preparar também a tela para o HUD com mouse e teclado? Isso adiciona um layout chamado CCHUD (Mouse/Keyboard) ao Modo de Edição do jogo, para você escolher lá: o layout Moderno do jogo, com as fileiras de recarga sob o alvo. Seus próprios layouts são mantidos (/cchud setup oferece isso de novo).
 O ControllerCam vem com uma interface para controle, o HUD: seus próprios quadros de unidade, placas de identificação, barra de lançamento e mais enquanto a interface de controle está em uso. Você quer o HUD, ou só a câmera?
 Câmera + HUD
 Só a câmera
@@ -1130,11 +1133,17 @@ a bússola mostra para onde a câmera olha, não para onde seu personagem olha (
 algumas marcas na bússola de missões, ao seu redor, por vinte segundos
 Modo de pesca: desligado.
 Pesca: %s para lançar
+Pesca: %s ou clique aqui para lançar
+Pesca: clique aqui para lançar
 Sem isca: %s duas vezes para usar %s
 %s para guardar a vara
+Clique aqui para guardar a vara
+Modo de pesca: clique aqui
 %s Modo de pesca
 Modo pesca: %s para lançar a linha, e de novo para fisgar o peixe quando a boia mexer.
 %s para fisgar, %s para lançar de novo
+%s para fisgar, ou clique aqui para lançar de novo
+Clique com o botão direito na boia para fisgar, ou clique aqui para lançar de novo
 O modo de pesca precisa de uma vara de pescar nas suas mãos.
 Você não conhece Pesca.
 Modo de pesca: um botão lança e fisga
@@ -1234,6 +1243,7 @@ Próxima captura +%d%%
 Mantenha sua isca ao lado do peixe
 Segure %s: a isca corre pela linha
 %s: guardar
+O jogo de pesca é jogado com controle, na interface de controle.
 O jogo de pesca está desligado: /cchud fishgame on
 O jogo de pesca é jogado com uma vara de pesca nas mãos.
 Um jogo enquanto a boia está na água
@@ -1349,6 +1359,7 @@ Abatido na rodada %d com %d de ouro de voo
 recorde nesta rota: %d
 %d de ouro de voo para melhorias
 %s: voltar ao jogo (%d de ouro de voo)
+O jogo de voo é jogado com controle, na interface de controle.
 O jogo de voo está desligado: /cchud flightgame on
 O jogo de voo é jogado durante um voo.
 Jogo de voo: jogar / grande altitude

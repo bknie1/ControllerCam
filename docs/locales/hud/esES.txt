@@ -742,6 +742,7 @@ los momentos en que el juego se detuvo desde que entraste, y cuánto de cada uno
 qué oculta el juego de la clase de tu objetivo y qué formas pueden mostrarla igualmente (ejecútalo una vez, sobre un jugador enemigo en un campo de batalla)
 Ajuste del HUD: %s, a juego con la cámara
 preajuste: %s
+Se ha añadido un diseño llamado '%s' al modo edición del juego solo para este personaje, porque los diseños de tu cuenta están llenos. Elígelo allí para usarlo (Menú del juego > Modo edición > Diseño).
 Se ha añadido un diseño llamado '%s' al modo edición del juego. Elígelo allí para usarlo (Menú del juego > Modo edición > Diseño).
 preajuste desconocido '%s'
 Para un televisor: texto más grande en el HUD y en el chat.
@@ -792,9 +793,11 @@ tus ajustes como una línea de texto, para guardar o compartir
 toma ajustes de una línea de texto creada con /cchud export
 El HUD está activo mientras se usa la interfaz de mando. Sus opciones: Opciones > AddOns > ControllerCam > HUD, o /cchud.
 Solo cámara: el HUD descansa y la interfaz del juego queda como estaba. /cchud on lo activa.
+El juego no tiene sitio para otro diseño tuyo, así que '%s' no se añadió. Tus diseños se conservan: borra uno en el modo edición y luego /cchud setup.
 ¿Configurar también la pantalla para el mando? Esto añade un diseño llamado CCHUD al modo edición del juego, para que lo elijas allí: coloca las filas de reutilización bajo el objetivo, lejos de los botones del mando. Tus propios diseños se conservan (/cchud setup lo ofrece de nuevo).
 Configurar
 Ahora no
+¿Configurar también la pantalla para el HUD con ratón y teclado? Esto añade un diseño llamado CCHUD (Mouse/Keyboard) al modo edición del juego, para que lo elijas allí: el diseño Moderno del juego, con las filas de reutilización bajo el objetivo. Tus propios diseños se conservan (/cchud setup lo ofrece de nuevo).
 ControllerCam incluye una interfaz para mando, el HUD: sus propios marcos de unidad, placas de nombre, barra de lanzamiento y más mientras se usa la interfaz de mando. ¿La quieres, o solo la cámara?
 Cámara + HUD
 Solo cámara
@@ -1130,11 +1133,17 @@ la brújula muestra hacia dónde mira la cámara, no hacia dónde mira tu person
 unas marcas en la brújula de misiones, a tu alrededor, durante veinte segundos
 Modo de pesca: desactivado.
 Pesca: %s para lanzar
+Pesca: %s o haz clic aquí para lanzar
+Pesca: haz clic aquí para lanzar
 Sin cebo: %s dos veces para usar %s
 %s para guardar la caña
+Haz clic aquí para guardar la caña
+Modo de pesca: haz clic aquí
 %s Modo de pesca
 Modo pesca: %s para lanzar el sedal, y otra vez para enganchar el pez cuando el corcho se mueva.
 %s para enganchar, %s para lanzar de nuevo
+%s para enganchar, o haz clic aquí para lanzar de nuevo
+Clic derecho en el corcho para enganchar, o haz clic aquí para lanzar de nuevo
 El modo de pesca necesita una caña de pescar en tus manos.
 No conoces Pesca.
 Modo de pesca: un botón lanza y engancha
@@ -1234,6 +1243,7 @@ Próxima captura +%d%%
 Mantén tu señuelo junto al pez
 Mantén %s: el señuelo corre por el sedal
 %s: guardarlo
+El juego de pesca se juega con mando, en la interfaz de mando.
 El juego de pesca está desactivado: /cchud fishgame on
 El juego de pesca se juega con una caña en las manos.
 Un juego mientras el flotador está fuera
@@ -1349,6 +1359,7 @@ Derribado en la ronda %d con %d de oro de vuelo
 mejor marca en esta ruta: %d
 %d de oro de vuelo para mejoras
 %s: volver al juego (%d de oro de vuelo)
+El juego de vuelo se juega con mando, en la interfaz de mando.
 El juego de vuelo está desactivado: /cchud flightgame on
 El juego de vuelo se juega durante un vuelo.
 Juego de vuelo: jugar / gran altitud

@@ -164,8 +164,12 @@ function I.Markup(key, size)
     return ("|T%s%s:%d:%d|t"):format(I.ART, art, size or 0, size or 0)
 end
 -- What a prompt of ours writes for a button: our icon, else the game's own name for it (its icon), else the key
+-- With mouse and keyboard: the key's name, never a pad's icon. B is Escape there: every window and question of
+-- ours that closes on B closes on Escape too (ns.PadKeys lists both).
 function I.KeyText(key, size)
-    local markup = I.Markup(key, size)
+    local pad = not ns.IsGamepadUI or ns.IsGamepadUI()
+    if not pad and key == "PAD2" then key = "ESCAPE" end
+    local markup = pad and I.Markup(key, size)
     if markup then return markup end
     local text = GetBindingText and GetBindingText(key) or key
     if type(text) ~= "string" or ns.IsSecret(text) or text == "" then return tostring(key) end

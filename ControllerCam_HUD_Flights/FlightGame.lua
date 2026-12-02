@@ -1851,7 +1851,8 @@ events:SetScript("OnEvent", ns.Protect(function()
 end))
 
 function G:Apply(run)
-    self.active = run and ns.db.flightGame and true or false
+    -- (played on a controller's buttons: with mouse and keyboard it is not offered)
+    self.active = run and ns.db.flightGame and ns.IsGamepadUI() and true or false
     if self.active then
         driver:SetScript("OnUpdate", Tick)
         pcall(events.RegisterEvent, events, "PLAYER_CONTROL_GAINED")
@@ -1868,7 +1869,9 @@ end
 -- A key binding, commands, the debug report
 ---------------------------------------------------------------------------
 function G.Command()
-    if not G.active then
+    if not G.active and ns.db.flightGame and ns.ShouldRun() and not ns.IsGamepadUI() then
+        ns.Say(L["The flight game is played with a controller, in the Gamepad UI."])
+    elseif not G.active then
         ns.Say(L["The flight game is off: /cchud flightgame on"])
     elseif not G.Flying() then
         ns.Say(L["The flight game is played on a flight."])

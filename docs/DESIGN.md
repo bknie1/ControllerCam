@@ -43,7 +43,12 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
    the game's own.
 9. **Follows the Gamepad UI switch.** Our elements show while `InputDeviceInterfaceStyle` is 1 and the game's
    own show otherwise, so both look right when InputSwap flips between them. InputSwap stays a separate
-   addon; this design only reads the setting it controls.
+   addon; this design only reads the setting it controls. One answer says which interface is in use
+   (`ns.InputMode()`, the game's `C_InputInterfaceStyle` first), and a switch made in the game's own settings,
+   with no reload, is followed at once (Core.lua). Where the HUD runs with mouse and keyboard too ("always"),
+   nothing waits on a controller's button: the controller's games are not offered, the gamepad bars and wheels
+   are the game's, prompts name keys and are clicked (one-button fishing), and the screen layout offered is
+   CCHUD (Mouse/Keyboard), the game's own Modern layout with CCHUD's cooldown rows.
 10. **Proven end to end.** Every module has mock tests, a grid over every combination of its switches,
     an in-game self-check (`/cchud check`) and a demo (`/cchud demo`).
 11. **The game's tooltips are only looked at.** Nothing is added to one (`AddLine`, `AddDoubleLine`) and none

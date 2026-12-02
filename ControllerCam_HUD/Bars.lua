@@ -76,7 +76,8 @@ end)
 function B:Apply(run)
     local db = ns.db
     local main = _G[self.MAIN]
-    local want = run and db.bars and not ns.arranging and type(main) == "table" and true or false
+    -- (the gamepad bars are only there in the Gamepad UI: with mouse and keyboard they are left as the game has them)
+    local want = run and db.bars and ns.IsGamepadUI() and not ns.arranging and type(main) == "table" and true or false
     if want then
         if not self.active then
             self.active = true
@@ -100,7 +101,7 @@ ns.RegisterCheck(function(row, run, db)
         row("this client has the gamepad action bars", not (run and db.bars), "GamepadMainActionBarFrame not found")
         return
     end
-    local want = (run and db.bars and not ns.arranging) and true or false
+    local want = (run and db.bars and ns.IsGamepadUI() and not ns.arranging) and true or false
     row(want and "the gamepad bars are slimmed" or "the gamepad bars are left alone", B.active == want)
     if want then row("the gamepad bars' background art was found", #B:Art() > 0, #B:Art() .. " textures") end
 end)

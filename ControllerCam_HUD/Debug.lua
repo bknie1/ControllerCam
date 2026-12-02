@@ -330,7 +330,21 @@ local function Layouts()
         out[#out + 1] = ("active: '%s', its text:"):format(layout.name)
         out[#out + 1] = layout.text
     end
-    out[#out + 1] = "screen offered: " .. tostring(ns.db.screenAsked)
+    out[#out + 1] = "screen offered: " .. tostring(ns.db.screenAsked) .. ", for mouse and keyboard: "
+        .. tostring(ns.db.screenAskedMouse)
+    -- the input mode, and what the mouse and keyboard layout is made from (SetActiveLayout is never called: the
+    -- game refused it from a click; whether it has the function is listed above)
+    out[#out + 1] = ("input mode %s (the game says %s, its setting %s), the HUD applied for %s; changes seen: %s"):format(
+        ns.InputMode(), tostring(_G.C_InputInterfaceStyle and _G.C_InputInterfaceStyle.GetCurrentStyle
+            and select(2, pcall(_G.C_InputInterfaceStyle.GetCurrentStyle))),
+        Text((GetCVar(ns.STYLE_CVAR))), tostring(ns.modeApplied),
+        #ns.modeChanges > 0 and table.concat(ns.modeChanges, ", ") or "none")
+    local M = _G.EditModePresetLayoutManager
+    out[#out + 1] = ("the game's preset layouts can be copied: %s; CCHUD (Mouse/Keyboard) can be made: %s; ours "
+        .. "there: CCHUD %s, CCHUD (Mouse/Keyboard) %s"):format(
+        tostring(type(M) == "table" and type(M.GetCopyOfPresetLayouts) == "function"),
+        tostring(ns.Presets and ns.Presets.MouseLayout() ~= nil),
+        tostring(ns.Share.HasLayout(ns.Presets.SCREEN.name)), tostring(ns.Share.HasLayout(ns.Presets.SCREEN_MOUSE.name)))
     return out
 end
 

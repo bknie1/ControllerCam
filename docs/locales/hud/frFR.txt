@@ -742,6 +742,7 @@ les moments où le jeu s’est figé depuis votre connexion, et la part de chacu
 ce que le jeu cache de la classe de votre cible, et quels moyens peuvent encore la montrer (à lancer une fois, sur un joueur ennemi en champ de bataille)
 Préréglage du HUD : %s, assorti à la caméra
 préréglage : %s
+Une disposition nommée '%s' a été ajoutée au mode Édition du jeu pour ce personnage seulement, car les dispositions de votre compte sont pleines. Choisissez-la là pour l'utiliser (Menu du jeu > Mode Édition > Disposition).
 Une disposition nommée '%s' a été ajoutée au mode Édition du jeu. Choisissez-la là pour l'utiliser (Menu du jeu > Mode Édition > Disposition).
 préréglage inconnu '%s'
 Pour une télé : texte plus grand sur le HUD et dans la discussion.
@@ -792,9 +793,11 @@ vos réglages sous forme d'une ligne de texte, à garder ou partager
 reprend les réglages d'une ligne de texte créée par /cchud export
 Le HUD est actif tant que l'interface manette est utilisée. Ses options : Options > AddOns > ControllerCam > HUD, ou /cchud.
 Caméra seule : le HUD reste au repos et l'interface du jeu est comme avant. /cchud on l'active.
+Le jeu n'a plus de place pour une autre de vos dispositions, donc '%s' n'a pas été ajoutée. Vos dispositions sont conservées : supprimez-en une dans le mode Édition, puis /cchud setup.
 Préparer aussi l'écran pour la manette ? Cela ajoute une disposition nommée CCHUD au mode Édition du jeu, à choisir là-bas : elle place les rangées de temps de recharge sous la cible, à l'écart des boutons de la manette. Vos propres dispositions sont conservées (/cchud setup le propose de nouveau).
 Préparer
 Pas maintenant
+Préparer aussi l'écran pour le HUD à la souris et au clavier ? Cela ajoute une disposition nommée CCHUD (Mouse/Keyboard) au mode Édition du jeu, à choisir là-bas : la disposition Moderne du jeu, avec les rangées de temps de recharge sous la cible. Vos propres dispositions sont conservées (/cchud setup le propose de nouveau).
 ControllerCam est fourni avec une interface pour manette, le HUD : ses propres cadres d'unité, barres de nom, barre d'incantation et plus encore tant que l'interface manette est utilisée. La voulez-vous, ou la caméra seule ?
 Caméra + HUD
 Caméra seule
@@ -1130,11 +1133,17 @@ la boussole montre où regarde la caméra, pas où regarde votre personnage (ce 
 quelques repères sur la boussole de quêtes, autour de vous, pendant vingt secondes
 Mode pêche : désactivé.
 Pêche: %s pour lancer
+Pêche: %s ou cliquez ici pour lancer
+Pêche: cliquez ici pour lancer
 Pas d'appât: %s deux fois pour utiliser %s
 %s pour ranger la canne
+Cliquez ici pour ranger la canne
+Mode pêche: cliquez ici
 %s Mode pêche
 Mode pêche: %s pour lancer la ligne, et encore pour ferrer le poisson quand le bouchon bouge.
 %s pour ferrer, %s pour relancer
+%s pour ferrer, ou cliquez ici pour relancer
+Clic droit sur le flotteur pour ferrer, ou cliquez ici pour relancer
 Le mode pêche demande une canne à pêche dans vos mains.
 Vous ne connaissez pas la Pêche.
 Mode pêche : un bouton lance et ferre
@@ -1234,6 +1243,7 @@ Prochaine prise +%d%%
 Gardez votre leurre près du poisson
 Maintenez %s : le leurre court le long de la ligne
 %s : le ranger
+Le jeu de pêche se joue à la manette, dans l'interface manette.
 Le jeu de pêche est désactivé : /cchud fishgame on
 Le jeu de pêche se joue avec une canne à pêche en main.
 Un jeu pendant que le bouchon est à l'eau
@@ -1349,6 +1359,7 @@ Abattu à la manche %d avec %d d'or de vol
 record sur cette route : %d
 %d d'or de vol à dépenser en améliorations
 %s : retour au jeu (%d d'or de vol)
+Le jeu de vol se joue à la manette, dans l'interface manette.
 Le jeu de vol est désactivé : /cchud flightgame on
 Le jeu de vol se joue pendant un vol.
 Jeu de vol : jouer / haute altitude

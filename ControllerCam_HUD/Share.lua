@@ -196,17 +196,23 @@ function SH.Layout()
 end
 
 -- Adds a layout to the game's own (or replaces yours of the same name). The game reads the text itself; a
--- text it does not accept changes nothing. Returns true, the name, and whether it is the active layout.
+-- text it does not accept changes nothing. Returns true, the name, whether it is the active layout, and whether
+-- it went to this character only; or false and why ("full": no room left, nothing of yours was touched).
+-- text: the game's share text of a layout, or a layout the game gave us (Presets.MouseLayout).
+-- spare: when your account's layouts are full, the layout is kept for this character instead (the game keeps as
+-- many of those again).
 -- Choosing a layout is the player's to do, in Edit Mode: the game refuses that to addons (seen in the game:
 -- "blocked from an action only available to the Blizzard UI"), so it is never tried here.
-function SH.SetLayout(name, text)
+function SH.SetLayout(name, text, spare)
     if InCombatLockdown() then return false end
     local E = EditMode("GetLayouts", "SaveLayouts", "ConvertStringToLayoutInfo")
-    if not E or type(text) ~= "string" or text == "" or #text > MAX_LAYOUT or text:find("[^\32-\126]") then
+    if not E or (type(text) ~= "table" and (type(text) ~= "string" or text == "" or #text > MAX_LAYOUT
+            or text:find("[^\32-\126]"))) then
         ns.Note("layout: not tried (%s)", E and "the text is not one" or "the game lacks the functions")
         return false
     end
-    local ok, info = pcall(E.ConvertStringToLayoutInfo, text)
+    local ok, info
+    if type(text) == "table" then ok, info = true, text else ok, info = pcall(E.ConvertStringToLayoutInfo, text) end
     local ok2, all = pcall(E.GetLayouts)
     if not (ok and ok2 and type(info) == "table" and type(all) == "table" and type(all.layouts) == "table") then
         ns.Note("layout: the game did not take the text (%s / %s)", tostring(ok and type(info) or info),
@@ -215,21 +221,40 @@ function SH.SetLayout(name, text)
     end
     name = type(name) == "string" and name:gsub("[|%c]", "") or ""
     if name == "" or #name > 60 then name = "ControllerCam" end
-    local kind = Enum and Enum.EditModeLayoutType and Enum.EditModeLayoutType.Account or 1
-    info.layoutName, info.layoutType = name, kind
-    local at, count, last = nil, 0, 0                -- yours for the whole account come first, in a row
-    for i, layout in ipairs(all.layouts) do
-        if type(layout) == "table" and layout.layoutType == kind then
-            count, last = count + 1, i
-            if layout.layoutName == name then at = i end
+    local kinds = Enum and Enum.EditModeLayoutType
+    local account = kinds and kinds.Account or 1
+    local character = kinds and kinds.Character or 2
+    -- yours of one kind come in a row: where a layout of that name is, how many there are, where the row ends
+    local function Find(kind)
+        local at, count, last = nil, 0, 0
+        for i, layout in ipairs(all.layouts) do
+            if type(layout) == "table" and layout.layoutType == kind then
+                count, last = count + 1, i
+                if layout.layoutName == name then at = i end
+            end
+        end
+        return at, count, last
+    end
+    local kind = account
+    local at, count, last = Find(account)
+    if not at and spare then                         -- kept for this character before: there it stays
+        local atC = Find(character)
+        if atC then kind, at = character, atC end
+    end
+    if not at and count >= SH.MAX_LAYOUTS and spare then
+        local _, countC, lastC = Find(character)
+        if countC < SH.MAX_LAYOUTS then
+            kind, count, last = character, countC, lastC
+            if lastC == 0 then last = #all.layouts end   -- (the first of this character's: after the account's)
         end
     end
+    info.layoutName, info.layoutType = name, kind
     if at then
         all.layouts[at] = info
     else
         if count >= SH.MAX_LAYOUTS then
             ns.Note("layout: the game already keeps %d of yours", count)
-            return false
+            return false, "full"
         end
         at = last + 1
         table.insert(all.layouts, at, info)
@@ -248,6 +273,7 @@ function SH.SetLayout(name, text)
     ns.Note("layout: '%s' as number %d: the game %s it, active is now %s", name, index, kept and "has" or "does not have",
         tostring(active))
     if not kept then return false end
+    if spare then return true, name, active == index, kind == character end   -- (asked of it: kept for this character)
     return true, name, active == index
 end
 

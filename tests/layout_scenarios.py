@@ -21,6 +21,8 @@ PROFILES = {
              "textScale = 1.5, followRef = 12, followZoom = true, castScale = 1.35, bars = true, "
              "barScale = 0.85, healerFrames = 2, padIcons = \"steam\" }" % BASE,
     "fresh": "{ %s }" % BASE,
+#   mouse    a fresh install that runs the HUD with mouse and keyboard too (Options: "always")
+    "mouse": "{ %s, always = true }" % BASE,
 }
 
 # Pairs of OUR elements that are meant to lie over each other, or right beside each other, each with why:
@@ -169,6 +171,22 @@ def fishing(e):
     e.update(1.0)
 
 
+def mouse_fishing(e):
+    """Switched to mouse and keyboard in the game's settings (no reload), fishing: the prompt is clicked."""
+    e.mock.setMode("0")
+    e.update(1.2)
+    e.mock["items"][6256] = e.lua.table(name="Fishing Pole", **{"class": 2, "sub": 20})
+    e.mock.state.mainHand = 6256
+    e.mock.spellNames = e.lua.table_from({7620: "Fishing"})
+    e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
+    zoom(e, 12)
+    now = e.mock.time                                           # the line is out: hook, or click to cast again
+    e.mock.units.player.cast = e.lua.table(name="Fishing", start=now * 1000, stop=(now + 30) * 1000,
+                                           channel=True, spellId=7620)
+    e.mock.fire("UNIT_SPELLCAST_CHANNEL_START", "player")
+    e.update(1.0)
+
+
 def flight(e):
     e.ns.FlightGame.random = lambda: 0.5
     zoom(e, 12)
@@ -194,6 +212,8 @@ SCENARIOS = [
     Scenario("far_party", "Camera far out (30), party of 5, target, casting", "yours", far_party),
     Scenario("fishing", "Fishing with a pole, the line out, its game playing", "yours", fishing),
     Scenario("flight", "On a flight, the flight game playing", "yours", flight),
+    Scenario("mouse_fishing", "Mouse and keyboard, switched to in play: fishing, the line out", "mouse",
+             mouse_fishing),
     Scenario("fresh_first_person_party", "A fresh install: first person, party of 5, target, casting",
              "fresh", first_person_party),
 ]

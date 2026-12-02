@@ -30,6 +30,12 @@
 -- Back (B, or Circle): while the button casts, it puts the pole away and takes back the weapons you held before
 -- it (remembered for each character), as the game's equip command does; with none remembered it just ends
 -- fishing mode for now. Not while a window of the game's is open: B closes it, as always.
+--
+-- With mouse and keyboard (the game's mouse and keyboard UI, with the HUD on there too): no controller button is
+-- bound. The fishing button is your Interact key, when one is bound in the game's Key Bindings, and the rest is
+-- clicked on the prompt: the prompt itself casts (a button of the game's secure kind lies over it), the line under
+-- it puts the pole away, the quiet line under your bars brings fishing mode back. The float is hooked as the game
+-- does it: your Interact key, or a right-click on the float. The gamepad bars are left alone.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -65,6 +71,9 @@ F.HOOK = "PAD1"               -- A / Cross: casts again while the float is out (
 -- Bait, best first: the item, and what it adds to your fishing
 F.BAITS = { { 6533, 100 }, { 7307, 75 }, { 6532, 75 }, { 6811, 50 }, { 6530, 50 }, { 6529, 25 } }
 local POLE_SUBCLASS = 20      -- the game's item sub-class of fishing poles (a weapon)
+
+-- Is a controller in use (the Gamepad UI)? Else mouse and keyboard: see the top of this file.
+function F.Pad() return ns.IsGamepadUI() end
 
 ns.RegisterSaved("fishKey", function(old)
     return (type(old) == "string" and old:match("^PAD%w+$")) and old or nil
@@ -190,6 +199,7 @@ end
 -- Could a double press put bait on right now? (it is wanted, there is some, and the pole has none)
 function F.BaitReady()
     if not (ns.db and ns.db.fishBait and SetOverrideBindingClick) then return false end
+    if #F.Keys() == 0 then return false end                  -- (a double press needs a key: clicks cast)
     if F.BaitLeft() then return false end
     return F.Bait() ~= nil
 end
@@ -277,7 +287,7 @@ function F.Keys()
             if type(key) == "string" then keys[#keys + 1] = key end
         end
     end
-    if #keys == 0 then keys[1] = (ns.db and ns.db.fishKey) or F.KEY end
+    if #keys == 0 and F.Pad() then keys[1] = (ns.db and ns.db.fishKey) or F.KEY end   -- (none: the prompt is clicked)
     return keys
 end
 
@@ -288,7 +298,7 @@ function F.IsInteract(key)
             if k == key then return true end
         end
     end
-    return key == F.KEY
+    return key ~= nil and key == F.KEY and F.Pad()
 end
 
 ---------------------------------------------------------------------------
@@ -374,9 +384,15 @@ end
 function F:Prompt()
     local h = Hint()
     local key = F.Keys()[1]
-    h.text:SetText(L["Fishing: %s to cast"]:format(KeyName(key)))
+    if F.Pad() then
+        h.text:SetText(L["Fishing: %s to cast"]:format(KeyName(key)))
+    elseif key then
+        h.text:SetText(L["Fishing: %s or click here to cast"]:format(KeyName(key)))
+    else
+        h.text:SetText(L["Fishing: click here to cast"])
+    end
     local _, name = F.Bait()
-    if name and not F.BaitLeft() and F.BaitReady() then
+    if key and name and not F.BaitLeft() and F.BaitReady() then
         h.sub:SetText(L["No bait: %s twice to use %s"]:format(KeyName(key), name))
         h.sub:Show()
     else
@@ -384,7 +400,8 @@ function F:Prompt()
         h.sub:Hide()
     end
     if self.back then
-        h.back:SetText(L["%s to put the pole away"]:format(KeyName(F.BACK)))
+        h.back:SetText(F.Pad() and L["%s to put the pole away"]:format(KeyName(F.BACK))
+            or L["Click here to put the pole away"])
         h.back:Show()
     else
         h.back:Hide()
@@ -395,8 +412,8 @@ end
 -- The gamepad bars: out of sight while you fish (never in a fight)
 function F:Bars()
     if not (ns.Rest and ns.Rest.Mute) then return end
-    local hide = self.active and ns.db.fishHideBars and not self.paused and self.pole and not InCombatLockdown()
-        and true or false
+    local hide = self.active and ns.db.fishHideBars and F.Pad() and not self.paused and self.pole
+        and not InCombatLockdown() and true or false
     if hide ~= (self.barsHidden or false) then
         self.barsHidden = hide
         ns.Rest.Mute(F.BARS, hide)
@@ -451,6 +468,10 @@ function Again()
     again:SetAlpha(F.AGAIN_ALPHA)
     again.text = ns.FontString(again, 10, "LEFT")
     again.text:SetTextColor(unpack(ns.colors.muted))
+    again.click = CreateFrame("Button", "ControllerCamHUD_FishingAgainClick", again)    -- (mouse and keyboard)
+    again.click:SetAllPoints(again)
+    again.click:SetScript("OnClick", ns.Protect(function() F:Resume() end))
+    again.click:Hide()
     again:Hide()
     F.again = again
     return again
@@ -466,11 +487,11 @@ function F:OfferResume()
     local want = nil
     if self.active and self.paused and F.HasPole() and F.Spell() and not InCombatLockdown() and not ns.arranging
             and not F.WindowOpen() then
-        want = F.ResumeKey()
+        want = F.Pad() and F.ResumeKey() or "click"           -- (mouse and keyboard: the line is clicked)
     end
     if want ~= self.resumeKey then
-        if self.resumeKey then resumers[self.resumeKey]:Set(false) end
-        if want then
+        if self.resumeKey and resumers[self.resumeKey] then resumers[self.resumeKey]:Set(false) end
+        if want and want ~= "click" then
             if ns.FishGame then ns.FishGame:Follow(); ns.FishGame:Bind() end      -- (the game lets its button go first)
             if not resumers[want] then
                 resumers[want] = ns.PadKeys("FishResume", { want }, function() F:Resume() end,
@@ -483,9 +504,10 @@ function F:OfferResume()
     end
     if want then
         local a = Again()
-        a.text:SetText(L["%s Fishing mode"]:format(KeyName(want)))
+        a.text:SetText(want == "click" and L["Fishing mode: click here"] or L["%s Fishing mode"]:format(KeyName(want)))
         F.PlaceAgain()                                             -- (your bars change with the camera)
         a:Show()
+        if want == "click" then a.click:Show() else a.click:Hide() end
     elseif again then
         again:Hide()
     end
@@ -497,16 +519,26 @@ function F:Bind()
 end
 
 function F:BindState()
+    self:Buttons()
+    self:Clicks()
+end
+
+function F:Buttons()
     -- the pole looked at again each time: put away a moment after the game said the gear changed (B, a swap),
     -- an old answer kept the bars put away and the prompt up after you stopped fishing
     self.pole = self.active and F.HasPole() or false
     self:Bars()
     if InCombatLockdown() then return end
+    local pad = F.Pad()
+    if pad ~= self.padMode then                                  -- (the input mode changed: everything bound anew)
+        self.padMode, self.state = pad, false
+    end
     local state = self:Want()
-    -- B puts the pole away while the button casts (not when B is the fishing button, nor over a window)
+    -- B puts the pole away while the button casts (not when B is the fishing button, nor over a window); with mouse
+    -- and keyboard the line saying so is clicked instead. Only with weapons to take back: B is yours else.
     local rec = ns.db.fishWeapons and ns.db.fishWeapons[Me()]
-    local back = state == "cast" and rec and rec[16] and not F.WindowOpen() and F.Keys()[1] ~= F.BACK
-        and SetOverrideBindingClick and true or false          -- (only with weapons to take back: B is yours else)
+    local back = state == "cast" and rec and rec[16] and not F.WindowOpen()
+        and (not pad or (F.Keys()[1] ~= F.BACK and SetOverrideBindingClick)) and true or false
     if state == self.state and back == (self.back or false) then
         if state == "cast" then                                  -- (bait put on, or run out; bait going on now)
             if F.Casting() then
@@ -521,16 +553,17 @@ function F:BindState()
     end
     self.state, self.back = state, back
     ClearOverrideBindings(owner)
-    if back then SetOverrideBindingClick(owner, true, F.BACK, BackButton():GetName(), "LeftButton") end
+    if back and pad then SetOverrideBindingClick(owner, true, F.BACK, BackButton():GetName(), "LeftButton") end
     if state == "cast" then
         self.keys, self.spell = F.Keys(), F.Spell()
         for _, key in ipairs(self.keys) do
             if SetOverrideBindingSpell then SetOverrideBindingSpell(owner, true, key, self.spell) end
         end
         local key = self.keys[1]
-        ns.Note("fishing: %s to cast (the game now says: %s)", key, tostring(GetBindingAction and GetBindingAction(key, true)))
+        ns.Note("fishing: %s to cast (the game now says: %s)", tostring(key),
+            tostring(key and GetBindingAction and GetBindingAction(key, true)))
         if F.Casting() then self:Prompt():Hide() else self:Prompt():Show() end   -- (bait going on: out of the way)
-        if not self.told then                                   -- said once, the first time it happens
+        if not self.told and key then                           -- said once, the first time it happens
             self.told = true
             ns.Say(L["Fishing mode: %s to cast your line, and again to hook the fish when the float bobs."]:format(KeyName(key)))
         end
@@ -547,21 +580,84 @@ function F:BindState()
         if not F.IsInteract(self.keys[1]) then
             for _, key in ipairs(self.keys) do SetOverrideBinding(owner, true, key, "INTERACTTARGET") end
         end
-        if SetOverrideBindingSpell then SetOverrideBindingSpell(owner, true, F.HOOK, self.spell) end
-        ns.Note("fishing: %s hooks, %s casts again", self.keys[1], F.HOOK)
+        if pad and SetOverrideBindingSpell then SetOverrideBindingSpell(owner, true, F.HOOK, self.spell) end
+        ns.Note("fishing: %s hooks, %s casts again", tostring(self.keys[1]), pad and F.HOOK or "a click")
         local h = Hint()
-        h.text:SetText(L["%s to hook, %s to cast again"]:format(KeyName(self.keys[1]), KeyName(F.HOOK)))
+        if pad then
+            h.text:SetText(L["%s to hook, %s to cast again"]:format(KeyName(self.keys[1]), KeyName(F.HOOK)))
+        elseif self.keys[1] then
+            h.text:SetText(L["%s to hook, or click here to cast again"]:format(KeyName(self.keys[1])))
+        else
+            h.text:SetText(L["Right-click the float to hook, or click here to cast again"])
+        end
         h.sub:Hide()
         h.back:Hide()
         h:Show()
     elseif state == "hook" then
         local keys = F.Keys()
         for _, key in ipairs(keys) do SetOverrideBinding(owner, true, key, "INTERACTTARGET") end
-        ns.Note("fishing: %s hooks (the game now says: %s)", keys[1], tostring(GetBindingAction and GetBindingAction(keys[1], true)))
+        ns.Note("fishing: %s hooks (the game now says: %s)", tostring(keys[1]),
+            tostring(keys[1] and GetBindingAction and GetBindingAction(keys[1], true)))
         if hint then hint:Hide() end
     else
         ns.Note("fishing: the button is the game's again")
         if hint then hint:Hide() end
+    end
+end
+
+-- Mouse and keyboard: the prompt is clicked. A button of the game's secure kind lies over its first line and casts
+-- Fishing (a spell is only cast by a press: this one is yours, with the mouse); the line under it puts the pole
+-- away. Both are set and shown out of combat only, and put away the moment a fight starts (Release). The cast
+-- button is placed on the screen where the prompt is, never fastened to a frame of ours or the game's.
+local castButton
+local function CastButton()
+    if castButton then return castButton end
+    local ok, b = pcall(CreateFrame, "Button", "ControllerCamHUD_FishingCast", UIParent, "SecureActionButtonTemplate")
+    if not ok or not b then return nil end
+    if b.RegisterForClicks then pcall(b.RegisterForClicks, b, "AnyUp", "AnyDown") end
+    b:SetSize(260, 24)
+    b:SetFrameStrata("MEDIUM")
+    b:SetAttribute("type", "spell")
+    b:Hide()
+    castButton, F.castButton = b, b
+    return b
+end
+
+function F:Clicks()
+    if InCombatLockdown() then return end
+    local mouse = self.active and not F.Pad()
+    local shown = hint and hint:IsShown()
+    local cast = mouse and shown and (self.state == "cast" or self.state == "recast") and self.spell
+    local b = cast and CastButton() or castButton
+    if b then
+        if cast then
+            if b:GetAttribute("spell") ~= self.spell then b:SetAttribute("spell", self.spell) end
+            local okW, w = pcall(hint.text.GetStringWidth, hint.text)       -- as wide as the words and the float
+            w = (okW and type(w) == "number" and not ns.IsSecret(w)) and w or 0
+            b:SetSize(math.max(260, w + F.FLOAT + 24), 26)
+            local x, y = hint:GetCenter()
+            b:ClearAllPoints()
+            if type(x) == "number" and type(y) == "number" and not ns.IsSecret(x) and not ns.IsSecret(y) then
+                b:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x, y)
+            else
+                b:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 302)
+            end
+            b:Show()
+        elseif b:IsShown() then
+            b:Hide()
+        end
+    end
+    if hint then
+        if not hint.backClick and mouse then
+            hint.backClick = CreateFrame("Button", "ControllerCamHUD_FishingBackClick", hint)
+            hint.backClick:SetPoint("TOPLEFT", hint.back, "TOPLEFT", -4, 3)
+            hint.backClick:SetPoint("BOTTOMRIGHT", hint.back, "BOTTOMRIGHT", 4, -3)
+            hint.backClick:SetScript("OnClick", ns.Protect(function() F:Back() end))
+        end
+        if hint.backClick then
+            if mouse and shown and self.back and hint.back:IsShown() then hint.backClick:Show()
+            else hint.backClick:Hide() end
+        end
     end
 end
 
@@ -598,6 +694,8 @@ local function Release()
     end
     ClearOverrideBindings(owner)
     if hint then hint:Hide() end
+    if castButton then castButton:Hide() end                -- (a fight is starting: still allowed at this moment)
+    if hint and hint.backClick then hint.backClick:Hide() end
 end
 
 local events = CreateFrame("Frame")
@@ -665,8 +763,9 @@ end
 function F.Describe()
     local rank, bonus, cap = F.Skill()
     local bait, baitName = F.Bait()
-    return ("on %s, paused %s, button does %s, pole %s, spell %s, keys %s (the game's interact: %s), something to interact with %s, soft interact %s; skill %s +%s of %s; bait on the pole for %s s, best in the bags %s (%s), a double press can use it %s"):format(
-        tostring(F.active), tostring(F.paused), tostring(F.state or "the game's"), tostring(F.HasPole()),
+    return ("on %s, %s, paused %s, button does %s, pole %s, spell %s, keys %s (the game's interact: %s), something to interact with %s, soft interact %s; skill %s +%s of %s; bait on the pole for %s s, best in the bags %s (%s), a double press can use it %s"):format(
+        tostring(F.active), F.Pad() and "gamepad" or "mouse and keyboard", tostring(F.paused),
+        tostring(F.state or "the game's"), tostring(F.HasPole()),
         tostring((F.Spell())), table.concat(F.Keys(), " "), tostring(F.IsInteract(F.Keys()[1])), tostring(F.Busy()),
         tostring((GetCVar and GetCVar("SoftTargetInteract")) or nil), tostring(rank), tostring(bonus), tostring(cap),
         tostring(F.BaitLeft()), tostring(bait), tostring(baitName), tostring(F.BaitReady()))

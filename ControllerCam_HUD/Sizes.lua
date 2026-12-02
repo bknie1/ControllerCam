@@ -65,7 +65,9 @@ function Z.BuiltinLayout()
 end
 
 function Z:Set(on)
-    local rows = on and ns.db.rowsAside and Z.BuiltinLayout() == true
+    -- (only in the Gamepad UI, where the gamepad buttons sit at the bottom middle: with mouse and keyboard the
+    -- game's own place for them is clear of the action bars)
+    local rows = on and ns.db.rowsAside and ns.IsGamepadUI() and Z.BuiltinLayout() == true
     for _, row in ipairs(self.ROWS) do
         local f = _G[row.name]
         if Usable(f) and f.GetPoint and f.SetPoint then

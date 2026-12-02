@@ -577,7 +577,9 @@ function G:Toggle()
 end
 
 local function Command()
-    if not G.active then
+    if not G.active and ns.db.fishGame and ns.ShouldRun() and not ns.IsGamepadUI() then
+        ns.Say(L["The fishing game is played with a controller, in the Gamepad UI."])
+    elseif not G.active then
         ns.Say(L["The fishing game is off: /cchud fishgame on"])
     elseif G.state == "off" then
         ns.Say(L["The fishing game is played with a fishing pole in your hands."])
@@ -590,7 +592,8 @@ ns.RegisterCommand("fishplay", Command, "/cchud fishplay",
 
 function G:Apply(run)
     OfferOnce()                                               -- (the settings are read by now)
-    self.active = run and ns.db.fishGame and ns.db.fishJournal and true or false
+    -- (played on a controller's trigger and buttons: with mouse and keyboard it is not offered)
+    self.active = run and ns.db.fishGame and ns.db.fishJournal and ns.IsGamepadUI() and true or false
     if not self.active then
         self.m, self.streak, self.state = 0, 0, "off"
         if frame then frame:Hide() end

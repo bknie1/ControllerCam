@@ -8643,6 +8643,286 @@ class FishingMode(unittest.TestCase):
         self.assertIsNone(e.mock.cvars.autoLootDefault)
 
 
+class MouseAndKeyboard(unittest.TestCase):
+    """The game's mouse and keyboard UI: the HUD follows a switch made in play (no reload), and where it runs there
+    too (always), nothing waits on a controller's button."""
+
+    def fishing(self, style="0", interact=None, db="{ v = 8, always = true }"):
+        e = Env(style=style, db=db)
+        e.mock["items"][6256] = e.lua.table(name="Fishing Pole", **{"class": 2, "sub": 20})
+        e.mock["items"][25] = e.lua.table(name="Worn Shortsword", **{"class": 2, "sub": 7})
+        e.mock.state.mainHand = 6256
+        e.mock.spellNames = e.lua.table_from({7620: "Fishing"})
+        if interact:
+            e.mock.bindings.INTERACTTARGET = e.lua.table(interact)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
+        e.update(0.6)
+        return e
+
+    def test_one_input_mode_the_games_own_answer(self):
+        e = Env()
+        self.assertEqual(e.ns.InputMode(), "gamepad")
+        e.mock.cvars.InputDeviceInterfaceStyle = "0"
+        self.assertEqual(e.ns.InputMode(), "mouse")
+        e.lua.execute("C_InputInterfaceStyle = nil")                  # a client without it: the setting
+        self.assertEqual(e.ns.InputMode(), "mouse")
+        e.mock.cvars.InputDeviceInterfaceStyle = "1"
+        self.assertTrue(e.ns.IsGamepadUI())
+
+    def test_switched_in_the_games_settings_the_hud_steps_aside_and_comes_back(self):
+        e = Env()
+        e.target()
+        self.assertTrue(e.frames.player.on)
+        self.assertTrue(e.aside("PlayerFrame"))
+        e.mock.setMode("0")                                           # the game's settings: no reload
+        self.assertFalse(e.frames.player.button.shown)
+        self.assertFalse(e.aside("PlayerFrame"))                     # the game's frames are back
+        self.assertFalse(e.aside("TargetFrame"))
+        e.mock.setMode("1")
+        self.assertTrue(e.frames.player.on)
+        self.assertTrue(e.aside("PlayerFrame"))
+        self.assertEqual(list(e.ns.modeChanges.values()), ["gamepad -> mouse", "mouse -> gamepad"])
+        self.assertEqual(e.errors(), [])
+
+    def test_a_switch_the_game_does_not_announce_is_seen_within_a_second(self):
+        e = Env()
+        e.mock.cvars.InputDeviceInterfaceStyle = "0"                  # no event at all
+        self.assertTrue(e.frames.player.button.shown)
+        e.update(1.2)
+        self.assertFalse(e.frames.player.button.shown)
+        self.assertFalse(e.aside("PlayerFrame"))
+        e.mock.state.combat = True                                    # in a fight: after it
+        e.mock.cvars.InputDeviceInterfaceStyle = "1"
+        e.update(1.2)
+        self.assertFalse(e.aside("PlayerFrame"))
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        e.update(1.2)
+        self.assertTrue(e.aside("PlayerFrame"))
+        self.assertEqual(e.errors(), [])
+
+    def test_fishing_puts_back_what_it_set_aside_when_the_mode_changes(self):
+        e = self.fishing(style="1", db="{ v = 8 }")
+        F, ov = e.ns.Fishing, e.mock.overrides
+        self.assertTrue(F.barsHidden)                                 # the gamepad bars put away while fishing
+        self.assertEqual(ov.PAD3, "SPELL Fishing")
+        e.mock.setMode("0")                                           # mouse and keyboard, the HUD off there
+        self.assertFalse(F.barsHidden)
+        self.assertFalse(F.active)
+        self.assertEqual([k for k in ov.keys() if str(k).startswith("PAD")], [])
+        self.assertFalse(F.hint.shown)
+        e2 = self.fishing(style="1")                                  # the HUD runs in both
+        F2, ov2 = e2.ns.Fishing, e2.mock.overrides
+        e2.mock.setMode("0")
+        e2.update(0.6)
+        self.assertTrue(F2.active)
+        self.assertFalse(F2.barsHidden)                               # the gamepad bars are the game's
+        self.assertEqual([k for k in ov2.keys() if str(k).startswith("PAD")], [])
+        self.assertEqual(plain(F2.hint.text.text), "Fishing: click here to cast")
+        e2.mock.setMode("1")
+        e2.update(0.6)
+        self.assertTrue(F2.barsHidden)
+        self.assertEqual(ov2.PAD3, "SPELL Fishing")
+        self.assertFalse(F2.castButton.shown)
+        self.assertEqual(e2.errors(), [])
+
+    def test_fishing_with_the_mouse_casts_hooks_and_puts_away_by_clicks(self):
+        e = self.fishing()
+        e.lua.execute("EQUIPPED = {}; function EquipItemByName(item, slot) EQUIPPED[#EQUIPPED + 1] = { item, slot } end")
+        F, ov = e.ns.Fishing, e.mock.overrides
+        e.mock.state.mainHand = 25                                    # (your weapons remembered for later)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
+        e.mock.state.mainHand = 6256
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
+        e.update(0.6)
+        self.assertEqual(F.state, "cast")
+        self.assertEqual(dict(ov), {})                                # no controller button, no key taken
+        self.assertTrue(F.hint.shown)
+        self.assertEqual(plain(F.hint.text.text), "Fishing: click here to cast")
+        b = F.castButton                                              # the prompt casts when clicked
+        self.assertTrue(b.shown)
+        self.assertEqual((b.attrs.type, b.attrs.spell), ("spell", "Fishing"))
+        self.assertEqual(plain(F.hint.back.text), "Click here to put the pole away")
+        self.assertTrue(F.hint.backClick.shown)
+        FishingMode.line(self, e, True)                               # the float is out
+        self.assertEqual(F.state, "recast")
+        self.assertEqual(plain(F.hint.text.text), "Right-click the float to hook, or click here to cast again")
+        self.assertTrue(b.shown)
+        self.assertEqual(dict(ov), {})
+        FishingMode.line(self, e, False)
+        F.hint.backClick.scripts.OnClick(F.hint.backClick)
+        self.assertEqual(list(e.g.EQUIPPED[1].values()), [25, 16])    # the sword back
+        e.mock.state.combat = True                                    # a fight: all of it put away at once
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(b.shown)
+        self.assertFalse(F.hint.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_fishing_with_an_interact_key_uses_it(self):
+        e = self.fishing(interact="F")
+        F, ov = e.ns.Fishing, e.mock.overrides
+        self.assertEqual(ov.F, "SPELL Fishing")
+        self.assertEqual(plain(F.hint.text.text), "Fishing: F or click here to cast")
+        FishingMode.line(self, e, True)
+        self.assertIsNone(ov.F)                                       # F hooks: the game's own interact
+        self.assertIsNone(ov.PAD1)
+        self.assertEqual(plain(F.hint.text.text), "F to hook, or click here to cast again")
+        self.assertEqual(e.errors(), [])
+
+    def test_fishing_mode_comes_back_by_a_click(self):
+        e = self.fishing()
+        F, ov = e.ns.Fishing, e.mock.overrides
+        e.cmd("fish")                                                 # off for now
+        e.update(0.6)
+        self.assertTrue(F.paused)
+        self.assertIsNone(ov.PAD4)
+        self.assertEqual(plain(F.again.text.text), "Fishing mode: click here")
+        self.assertTrue(F.again.click.shown)
+        F.again.click.scripts.OnClick(F.again.click)
+        e.update(0.6)
+        self.assertFalse(F.paused)
+        self.assertTrue(F.castButton.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_for_a_controller_are_not_offered(self):
+        e = Env(style="0", db="{ v = 8, always = true, fishGame = true, fishJournal = true, flightGame = true }")
+        self.assertFalse(e.ns.FishGame.active)
+        self.assertFalse(e.ns.FlightGame.active)
+        self.assertIn("played with a controller", e.cmd("fishplay"))
+        self.assertIn("played with a controller", e.cmd("flightplay"))
+        e.mock.setMode("1")
+        self.assertTrue(e.ns.FishGame.active)
+        self.assertTrue(e.ns.FlightGame.active)
+        self.assertEqual(e.errors(), [])
+
+    def test_questions_and_prompts_name_keys_not_a_controllers_buttons(self):
+        e = Env(style="0", db="{ v = 8, always = true, padIcons = 'steam' }")
+        self.assertEqual(e.ns.KeyText("PAD2"), "ESCAPE")              # B is Escape there: every window closes on it
+        self.assertEqual(e.ns.KeyText("PAD1"), "PAD1")                # (never our controller art)
+        self.assertNotIn("|T", e.ns.KeyText("PAD3"))
+        e.ns.Dialog.Define("MK_TEST", e.lua.table(text="Sell it?", button1="Yes", button2="No", button3="Mark"))
+        e.ns.Dialog.Show("MK_TEST")
+        texts = [plain(b.text.text) for b in e.ns.Dialog.frame.buttons.values() if b.shown]
+        self.assertEqual(sorted(texts), sorted(["Yes", "ESCAPE  No", "Mark"]))
+        pad = Env(db="{ v = 8, padIcons = 'steam' }")
+        self.assertIn("|T", pad.ns.KeyText("PAD2"))                   # the controller's own icon on the pad
+        self.assertEqual(e.errors(), [])
+
+    def test_the_controller_parts_step_aside(self):
+        e = Env(style="0", db="{ v = 8, always = true, bars = true }")
+        self.assertFalse(e.ns.Bars.active)                            # the gamepad bars are the game's there
+        self.assertFalse(e.ns.PadButtons.front)                       # and so are its wheels
+        e.mock.setMode("1")
+        self.assertTrue(e.ns.Bars.active)
+        self.assertTrue(e.ns.PadButtons.front)
+        e.mock.setMode("0")
+        self.assertFalse(e.ns.Bars.active)
+        self.assertFalse(e.ns.PadButtons.front)
+        self.assertEqual(e.errors(), [])
+
+
+class MouseLayout(unittest.TestCase):
+    """CCHUD (Mouse/Keyboard): the game's own Modern layout with CCHUD's cooldown rows, offered in the mouse and
+    keyboard UI while the HUD runs there. Never chosen for you, and nothing of yours taken away to make room."""
+
+    MODERN = """{ layoutName = "Modern", layoutType = 0, systems = {
+        { system = 0, systemIndex = 1, anchorInfo = { point = "BOTTOM" } },
+        { system = 20, systemIndex = 0, anchorInfo = { point = "BOTTOM", offsetY = 200 } },
+        { system = 20, systemIndex = 1, anchorInfo = { point = "BOTTOM", offsetY = 160 } } } }"""
+
+    def env(self, layouts="{ activeLayout = 1, layouts = {} }", db="{ v = 8, always = true }", style="0", presets=True):
+        modern = self.MODERN
+
+        def setup(env):
+            MarketAndItems.game(layouts, camera=False)(env)
+            env.lua.execute("""
+                local convert = C_EditMode.ConvertStringToLayoutInfo
+                C_EditMode.ConvertStringToLayoutInfo = function(text)
+                    local info = convert(text)
+                    info.systems = { { system = 20, systemIndex = 0, anchorInfo = { point = "BOTTOM", offsetY = 634 } },
+                                     { system = 20, systemIndex = 1, anchorInfo = { point = "TOP", offsetY = -4 } },
+                                     { system = 3, systemIndex = 0, anchorInfo = { point = "TOPLEFT" } } }
+                    return info
+                end""")
+            if presets:
+                env.lua.execute("""EditModePresetLayoutManager = { GetCopyOfPresetLayouts = function(self)
+                    return { %s, { layoutName = "Classic", layoutType = 0, systems = {} } } end }""" % modern)
+        return Env(style=style, db=db, setup=setup)
+
+    def last_popup(self, e):
+        popups = list(e.mock.popups.values())
+        return popups[-1].which if popups else None
+
+    def test_offered_and_made_from_the_games_modern_layout(self):
+        e = self.env()
+        e.update(4)
+        self.assertEqual(self.last_popup(e), "CCHUD_SCREEN_MOUSE")
+        e.mock.answer("accept")
+        mine = e.mock.layouts.layouts[1]
+        self.assertEqual((mine.layoutName, mine.layoutType), ("CCHUD (Mouse/Keyboard)", 1))
+        systems = [mine.systems[i] for i in range(1, 4)]
+        self.assertEqual(systems[0].system, 0)                        # the game's Modern layout ...
+        self.assertEqual(systems[1].anchorInfo.offsetY, 634)          # ... with CCHUD's cooldown rows
+        self.assertEqual(systems[2].anchorInfo.point, "TOP")
+        self.assertIsNone(mine.systems[4])                            # and nothing else of CCHUD's
+        self.assertIsNone(e.mock.layoutChosen)                        # choosing it is yours to do
+        self.assertIn("CCHUD (Mouse/Keyboard)", list(e.mock.printed.values())[-1])
+        self.assertTrue(e.db.screenAskedMouse)
+        self.assertFalse(e.db.screenAsked)                            # the controller's own is asked apart
+        self.assertEqual(e.errors(), [])
+
+    def test_not_offered_while_the_hud_rests_there_and_setup_asks_for_the_mode_in_use(self):
+        e = self.env(db="{ v = 8 }")                                  # always off: the HUD rests with the mouse
+        e.update(4)
+        self.assertIsNone(self.last_popup(e))
+        e.cmd("setup")
+        self.assertEqual(self.last_popup(e), "CCHUD_SCREEN_MOUSE")
+        pad = self.env(style="1", db="{ v = 8 }")
+        pad.update(4)
+        self.assertEqual(self.last_popup(pad), "CCHUD_SCREEN")
+        bare = self.env(presets=False)                                # nothing to make it from: not offered
+        bare.update(4)
+        self.assertIsNone(self.last_popup(bare))
+
+    def test_a_full_account_keeps_it_for_this_character_and_a_full_game_says_so(self):
+        five = ", ".join('{ layoutName = "L%d", layoutType = 1, text = "x" }' % i for i in range(5))
+        e = self.env(layouts="{ activeLayout = 1, layouts = { %s } }" % five)
+        e.update(4)
+        e.mock.answer("accept")
+        names = [(l.layoutName, l.layoutType) for l in e.mock.layouts.layouts.values()]
+        self.assertEqual(names[:5], [("L%d" % i, 1) for i in range(5)])    # yours, all kept
+        self.assertEqual(names[5], ("CCHUD (Mouse/Keyboard)", 2))          # for this character
+        self.assertIn("this character only", list(e.mock.printed.values())[-1])
+        ten = five + ", " + ", ".join('{ layoutName = "C%d", layoutType = 2, text = "x" }' % i for i in range(5))
+        full = self.env(layouts="{ activeLayout = 1, layouts = { %s } }" % ten)
+        full.update(4)
+        full.mock.answer("accept")
+        self.assertIsNone(full.mock.layoutsWritten)                    # nothing of yours touched
+        said = list(full.mock.printed.values())[-1]
+        self.assertIn("no room", said)
+        self.assertIn("CCHUD (Mouse/Keyboard)", said)
+        self.assertEqual(full.errors(), [])
+
+    def test_a_preset_adds_the_one_for_the_mode_in_use(self):
+        e = self.env(db="{ v = 8, always = true, screenAskedMouse = true }")
+        said = e.cmd("preset action")
+        self.assertIn("A layout named 'CCHUD (Mouse/Keyboard)' was added", said)
+        self.assertEqual([l.layoutName for l in e.mock.layouts.layouts.values()], ["CCHUD (Mouse/Keyboard)"])
+
+    def test_the_cooldown_rows_move_only_in_the_gamepad_ui(self):
+        e = self.env(db="{ v = 8, always = true, screenAskedMouse = true, screenAsked = true }")
+        rows = e.g.EssentialCooldownViewer
+        e.update(1.2)
+        self.assertEqual(len(list(e.ns.Sizes.placed.keys())), 0)       # mouse and keyboard: where the game has them
+        e.mock.setMode("1")
+        e.update(1.2)
+        self.assertIsNotNone(e.ns.Sizes.placed[rows])                 # the Gamepad UI: under the target
+        e.mock.setMode("0")
+        e.update(1.2)
+        self.assertEqual(len(list(e.ns.Sizes.placed.keys())), 0)       # and given back
+        self.assertEqual(e.errors(), [])
+
+
 class FishJournal(unittest.TestCase):
     """Catches are written down, with weights made up for fun; the fishing interface and the journal show them."""
 

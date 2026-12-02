@@ -742,6 +742,7 @@ i momenti in cui il gioco si è bloccato dall’accesso, e quanto di ciascuno è
 cosa il gioco tiene nascosto della classe del tuo bersaglio e quali modi possono ancora mostrarla (da eseguire una volta, su un giocatore nemico in un campo di battaglia)
 Preset dell'HUD: %s, abbinato alla telecamera
 preset: %s
+Un layout chiamato '%s' è stato aggiunto alla Modalità modifica del gioco solo per questo personaggio, perché i layout del tuo account sono pieni. Sceglilo lì per usarlo (Menu di gioco > Modalità modifica > Layout).
 Un layout chiamato '%s' è stato aggiunto alla Modalità modifica del gioco. Sceglilo lì per usarlo (Menu di gioco > Modalità modifica > Layout).
 preset sconosciuto '%s'
 Per una TV: testo più grande sull'HUD e nella chat.
@@ -792,9 +793,11 @@ le tue impostazioni come una riga di testo, da tenere o condividere
 prende le impostazioni da una riga di testo creata con /cchud export
 L'HUD è attivo mentre è in uso l'interfaccia gamepad. Le sue opzioni: Opzioni > AddOns > ControllerCam > HUD, oppure /cchud.
 Solo telecamera: l'HUD riposa e l'interfaccia del gioco resta com'era. /cchud on lo attiva.
+Il gioco non ha spazio per un altro tuo layout, quindi '%s' non è stato aggiunto. I tuoi layout restano: eliminane uno nella Modalità modifica, poi /cchud setup.
 Preparare anche lo schermo per il controller? Aggiunge un layout chiamato CCHUD alla Modalità modifica del gioco, da scegliere lì: mette le righe dei recuperi sotto il bersaglio, lontano dai pulsanti del gamepad. I tuoi layout restano (/cchud setup lo propone di nuovo).
 Prepara
 Non ora
+Preparare anche lo schermo per l'HUD con mouse e tastiera? Aggiunge un layout chiamato CCHUD (Mouse/Keyboard) alla Modalità modifica del gioco, da scegliere lì: il layout Moderno del gioco, con le righe dei recuperi sotto il bersaglio. I tuoi layout restano (/cchud setup lo propone di nuovo).
 ControllerCam include un'interfaccia per controller, l'HUD: i suoi riquadri delle unità, le barre dei nomi, la barra di lancio e altro mentre è in uso l'interfaccia gamepad. La vuoi, o solo la telecamera?
 Telecamera + HUD
 Solo telecamera
@@ -1130,11 +1133,17 @@ la bussola mostra dove guarda la visuale, non dove guarda il tuo personaggio (so
 alcuni segni sulla bussola delle missioni, intorno a te, per venti secondi
 Modalità pesca: disattivata.
 Pesca: %s per lanciare
+Pesca: %s o clicca qui per lanciare
+Pesca: clicca qui per lanciare
 Niente esca: %s due volte per usare %s
 %s per riporre la canna
+Clicca qui per riporre la canna
+Modalità pesca: clicca qui
 %s Modalità pesca
 Modalità pesca: %s per lanciare la lenza, e di nuovo per ferrare il pesce quando il galleggiante si muove.
 %s per ferrare, %s per rilanciare
+%s per ferrare, o clicca qui per rilanciare
+Clic destro sul galleggiante per ferrare, o clicca qui per rilanciare
 La modalità pesca richiede una canna da pesca tra le mani.
 Non conosci Pesca.
 Modalità pesca: un pulsante lancia e aggancia
@@ -1234,6 +1243,7 @@ Prossima cattura +%d%%
 Tieni l'esca accanto al pesce
 Tieni premuto %s: l’esca corre lungo la lenza
 %s: mettilo via
+Il gioco di pesca si gioca con il controller, nell'interfaccia gamepad.
 Il gioco di pesca è disattivato: /cchud fishgame on
 Il gioco di pesca si gioca con una canna da pesca in mano.
 Un gioco mentre il galleggiante è in acqua
@@ -1349,6 +1359,7 @@ Abbattuto al round %d con %d oro di volo
 record su questa rotta: %d
 %d oro di volo da spendere in potenziamenti
 %s: torna al gioco (%d oro di volo)
+Il gioco di volo si gioca con il controller, nell'interfaccia gamepad.
 Il gioco di volo è disattivato: /cchud flightgame on
 Il gioco di volo si gioca durante un volo.
 Gioco di volo: gioca / alta quota

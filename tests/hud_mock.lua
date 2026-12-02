@@ -247,6 +247,19 @@ function GameTooltip_SetDefaultAnchor(tooltip, parent)
     tooltip.cornered = true
 end
 
+-- The input mode, as the game says it, follows its setting here (the Gamepad UI while it is "1"). In the game
+-- the two agree; a test switches the mode with mock.setMode, the way the game's own settings do (no reload).
+C_InputInterfaceStyle = {
+    GetCurrentStyle = function()
+        return mock.cvars.InputDeviceInterfaceStyle == "1" and Enum.InputDeviceInterfaceType.Gamepad
+            or Enum.InputDeviceInterfaceType.Mouse
+    end,
+}
+function mock.setMode(style)
+    mock.cvars.InputDeviceInterfaceStyle = style
+    mock.fire("CVAR_UPDATE", "InputDeviceInterfaceStyle", style)
+end
+
 -- Edit Mode and the Cooldown Manager
 EditModeManagerFrame = CreateFrame("Frame", "EditModeManagerFrame", UIParent)
 EditModeManagerFrame.shown = false

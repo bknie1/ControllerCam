@@ -453,14 +453,15 @@ layers:SetScript("OnUpdate", ns.Protect(function()
 end))
 
 function P:Apply(run)
-    if run and ns.db.padWheels and not ns.arranging then
+    if run and ns.db.padWheels and ns.IsGamepadUI() and not ns.arranging then     -- (the wheels are the Gamepad UI's)
         self.front = true
         self:Front()
     elseif self.front then
         self.front = false
         self:PutBackWheels()
     end
-    local want = run and ns.db.padRaise and not ns.arranging and type(_G[PAGE]) == "table" and true or false
+    local want = run and ns.db.padRaise and ns.IsGamepadUI() and not ns.arranging and type(_G[PAGE]) == "table"
+        and true or false
     if want then
         self.active = true
         self:Arrange()
@@ -472,7 +473,7 @@ end
 
 ns.RegisterCheck(function(row, run, db)
     if not _G[PAGE] then return end
-    local want = (run and db.padRaise and not ns.arranging) and true or false
+    local want = (run and db.padRaise and ns.IsGamepadUI() and not ns.arranging) and true or false
     row(want and "the stance and pet buttons sit above the bars" or "the stance and pet buttons are where the game puts them",
         P.active == want)
 end)

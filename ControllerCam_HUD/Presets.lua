@@ -262,9 +262,10 @@ end
 function P:EnsureScreen()
     local S = ns.Share
     local layout = S and S.Layout()
-    if not (layout and layout.builtin) or InCombatLockdown() or S.HasLayout(self.SCREEN.name) then return nil end
-    local ok, name = self:Screen()
-    return ok and name or nil
+    local kind = P.ScreenKind()
+    if not (layout and layout.builtin) or InCombatLockdown() or S.HasLayout(P.ScreenName(kind)) then return nil end
+    local ok, name, _, mine = self:Screen(kind)
+    return ok and name or nil, mine
 end
 
 -- Everything of ours back to how it starts: every setting, which frames show, where they sit, and the
@@ -293,8 +294,58 @@ P.SCREEN = {
     text = "1 52 0 10 1 7 7 UIParent 0.0 -4.0 -1 ##$$&('% 0 11 1 7 7 UIParent 0.0 -4.0 -1 ##$$&('%,# 0 12 1 7 7 UIParent 0.0 -4.0 -1 ##$$&('% 1 -1 1 7 1 GamepadMainActionBarFrame 0.0 20.0 -1 ##$#%# 2 -1 1 2 2 UIParent 0.0 0.0 -1 ##$#%(&( 3 0 1 8 7 UIParent -185.0 295.0 -1 $#3# 3 1 1 6 7 UIParent 185.0 295.0 -1 %$3# 3 2 1 6 7 UIParent 386.0 316.0 -1 %#&#3# 3 3 1 0 2 CompactRaidFrameManager 30.0 -170.0 -1 '#(#)#-#.#/#1$3#5#6(7-7$8(9( 3 4 1 0 2 CompactRaidFrameManager 30.0 -150.0 -1 ,#-#.#/#0#1#2(3#5#6(7-7$8(9( 3 5 1 5 5 UIParent 0.0 0.0 -1 &#*$3# 3 6 1 5 5 UIParent 0.0 0.0 -1 -#.#/#4$5#6(7-7$8(9( 3 7 1 4 4 UIParent 0.0 0.0 -1 3# 4 -1 1 7 7 UIParent 0.0 -4.0 -1 # 5 -1 1 7 7 UIParent 0.0 -4.0 -1 # 6 0 1 2 2 UIParent -255.0 -10.0 -1 ##$#%#&.(()( 6 1 1 2 2 UIParent -270.0 -155.0 -1 ##$#%#'+(()(-$ 6 2 1 1 1 UIParent 0.0 -25.0 -1 ##$#%$&.(()(+#,-,$ 7 -1 1 7 7 UIParent 0.0 -4.0 -1 # 8 -1 1 6 6 UIParent 55.0 90.0 -1 #'$A%$&7 9 -1 1 7 7 UIParent 0.0 -4.0 -1 # 10 -1 1 0 0 UIParent 16.0 -116.0 -1 # 11 -1 1 8 8 UIParent -9.0 9.0 -1 # 12 -1 1 2 2 UIParent -110.0 -275.0 -1 #K$#%# 13 -1 1 7 7 UIParent 116.5 6.0 -1 ##$#%) 14 -1 1 6 8 MicroMenuContainer 7.0 -4.0 -1 ##$#%( 15 0 1 7 7 StatusTrackingBarManager 0.0 0.0 -1 &- 15 1 1 7 7 StatusTrackingBarManager 0.0 17.0 -1 &- 16 -1 1 5 5 UIParent 0.0 0.0 -1 #( 17 -1 1 1 1 UIParent 0.0 -100.0 -1 ## 18 -1 1 5 5 UIParent 0.0 0.0 -1 #- 19 -1 1 7 7 UIParent 0.0 0.0 -1 ## 20 0 0 7 7 UIParent 0.0 634.0 -1 ##$/%$&#'%(-($)#+$,$-$ 20 1 0 0 6 EssentialCooldownViewer 0.0 -4.0 -1 ##$*%$&%'%(-($)#+$,$-$ 20 2 0 6 0 EssentialCooldownViewer 0.0 4.0 -1 ##$$%$&#'((-($)#+$,$-$ 20 3 1 7 7 UIParent 420.0 430.0 -1 #$$$%#&('((-($)#*#+$,$-$.-.$ 21 -1 1 7 7 UIParent -410.0 380.0 -1 ##%#&#'((()#*-*$+#,&-#.#/(0#1# 22 0 1 8 7 UIParent -457.0 336.0 -1 #$$$%#&('((#)U*$+%,$-#.#/U0% 22 1 1 1 1 UIParent 0.0 -40.0 -1 &('()U*#+% 22 2 1 1 1 UIParent 0.0 -90.0 -1 &('()U*#+% 22 3 1 1 1 UIParent 0.0 -130.0 -1 &('()U*#+% 23 -1 1 0 0 UIParent 0.0 0.0 -1 ##$#%$&7&%'7(%)U+$,$-$.(/U 24 -1 1 1 1 UIParent 0.0 -182.0 -1 # 25 -1 1 5 7 UIParent -28.0 128.0 -1 # 26 0 0 0 0 UIParent -26.0 5.0 -1 ## 26 1 1 3 5 BagsBar -30.0 5.0 -1 ## 27 -1 1 4 4 Minimap -68.0 -68.0 -1 #- 28 -1 1 4 4 UIParent 0.0 0.0 -1 #( 29 0 1 7 7 UIParent 0.0 450.0 -1 #($U%#&A&$')($)$ 29 1 1 7 7 UIParent 0.0 425.0 -1 #($U%#&A&$')($)$ 29 2 1 7 7 UIParent 0.0 400.0 -1 #($U%#&A&$')($)$ 30 -1 0 7 7 UIParent 0.0 34.0 -1 #$$$%#&$'$",
 }
 
-function P:Screen()
+-- The same for mouse and keyboard. The game keeps the Gamepad UI's layouts and those of mouse and keyboard apart:
+-- CCHUD can't be chosen there. This one is the game's own Modern layout, asked of the game when it is added (so
+-- it is the game's, whatever this client's version of it), with CCHUD's cooldown rows: under the target.
+P.SCREEN_MOUSE = { name = "CCHUD (Mouse/Keyboard)" }
+P.COOLDOWN_SYSTEM = 20        -- the Cooldown Manager's number in Edit Mode (where the game has no name for it)
+
+-- Which screen layout fits the interface in use: "pad" (CCHUD) or "mouse" (CCHUD (Mouse/Keyboard))
+function P.ScreenKind() return ns.IsGamepadUI() and "pad" or "mouse" end
+function P.ScreenName(kind)
+    return ((kind or P.ScreenKind()) == "mouse" and P.SCREEN_MOUSE or P.SCREEN).name
+end
+
+-- The layout itself, as the game's Edit Mode keeps one (nil when this client can't give us its Modern layout)
+function P.MouseLayout()
+    local M, E = _G.EditModePresetLayoutManager, _G.C_EditMode
+    if type(M) ~= "table" or type(M.GetCopyOfPresetLayouts) ~= "function" or type(E) ~= "table"
+            or type(E.ConvertStringToLayoutInfo) ~= "function" then
+        return nil
+    end
+    local ok, presets = pcall(M.GetCopyOfPresetLayouts, M)           -- (a copy: the game's own stay as they are)
+    local modern = ok and type(presets) == "table" and presets[P.GameLayoutIndex("modern")]
+    if type(modern) ~= "table" or type(modern.systems) ~= "table" then return nil end
+    local ok2, ours = pcall(E.ConvertStringToLayoutInfo, P.SCREEN.text)
+    if not ok2 or type(ours) ~= "table" or type(ours.systems) ~= "table" then return nil end
+    local rows = Enum and Enum.EditModeSystem and Enum.EditModeSystem.CooldownViewer or P.COOLDOWN_SYSTEM
+    local moved = 0
+    for _, sys in ipairs(ours.systems) do
+        if type(sys) == "table" and sys.system == rows then
+            for i, have in ipairs(modern.systems) do
+                if type(have) == "table" and have.system == rows and have.systemIndex == sys.systemIndex then
+                    modern.systems[i] = sys
+                    moved = moved + 1
+                end
+            end
+        end
+    end
+    if moved == 0 then return nil end
+    return modern
+end
+
+-- Adds the screen layout for the interface in use (kind: "pad" or "mouse", else the one in use). Returns as
+-- Share.SetLayout does.
+function P:Screen(kind)
     if not (ns.Share and ns.Share.SetLayout) then return false end
+    if (kind or P.ScreenKind()) == "mouse" then
+        local info = P.MouseLayout()
+        if not info then
+            ns.Note("layout: the game's Modern layout could not be had")
+            return false
+        end
+        return ns.Share.SetLayout(self.SCREEN_MOUSE.name, info, true)
+    end
     return ns.Share.SetLayout(self.SCREEN.name, self.SCREEN.text)
 end
 
@@ -308,8 +359,10 @@ ns.RegisterCommand("preset", function(arg)
     if P:Apply(arg) then
         ns.Say(L["preset: %s"]:format(L[P:Find(arg).label]))
         if ns.IsPending() then ns.Say(L["Changes are applied when combat ends."]) end
-        local added = P:EnsureScreen()               -- the game's side of the screen, for you to choose
-        if added then
+        local added, mine = P:EnsureScreen()         -- the game's side of the screen, for you to choose
+        if added and mine then
+            ns.Say(L["A layout named '%s' was added to the game's Edit Mode for this character only, as your account's layouts are full. Choose it there to use it (Game Menu > Edit Mode > Layout)."]:format(added))
+        elseif added then
             ns.Say(L["A layout named '%s' was added to the game's Edit Mode. Choose it there to use it (Game Menu > Edit Mode > Layout)."]:format(added))
         end
     else

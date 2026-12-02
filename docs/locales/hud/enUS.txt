@@ -742,6 +742,7 @@ the moments the game stood still since you logged in, and how much of each was t
 what the game keeps secret about your target's class, and which ways can still show it (run once, on an enemy player in a battleground)
 HUD preset: %s, to match the camera
 preset: %s
+A layout named '%s' was added to the game's Edit Mode for this character only, as your account's layouts are full. Choose it there to use it (Game Menu > Edit Mode > Layout).
 A layout named '%s' was added to the game's Edit Mode. Choose it there to use it (Game Menu > Edit Mode > Layout).
 unknown preset '%s'
 Sized for a TV: bigger text on the HUD and in chat.
@@ -792,9 +793,11 @@ your settings as one line of text, to keep or share
 take settings from a line of text made by /cchud export
 The HUD is on while the Gamepad UI is in use. Its options: Options > AddOns > ControllerCam > HUD, or /cchud.
 Camera only: the HUD rests and the game's interface is as it was. /cchud on switches it on.
+The game has no room for another layout of yours, so '%s' was not added. Your layouts are kept: delete one in Edit Mode, then /cchud setup.
 Set up the screen for the controller too? This adds a layout named CCHUD to the game's Edit Mode, for you to choose there: it puts the cooldown rows under the target, clear of the gamepad buttons. Your own layouts are kept (/cchud setup offers this again).
 Set it up
 Not now
+Set up the screen for the HUD with mouse and keyboard too? This adds a layout named CCHUD (Mouse/Keyboard) to the game's Edit Mode, for you to choose there: the game's Modern layout with the cooldown rows under the target. Your own layouts are kept (/cchud setup offers this again).
 ControllerCam comes with a controller interface, the HUD: its own unit frames, nameplates, cast bar and more while the Gamepad UI is in use. Do you want it, or the camera alone?
 Camera + HUD
 Camera only
@@ -1130,11 +1133,17 @@ the compass shows the way the camera looks, not the way your character faces (th
 a few marks on the quest compass, around you, for twenty seconds
 Fishing mode: off.
 Fishing: %s to cast
+Fishing: %s or click here to cast
+Fishing: click here to cast
 No bait: %s twice to use %s
 %s to put the pole away
+Click here to put the pole away
+Fishing mode: click here
 %s Fishing mode
 Fishing mode: %s to cast your line, and again to hook the fish when the float bobs.
 %s to hook, %s to cast again
+%s to hook, or click here to cast again
+Right-click the float to hook, or click here to cast again
 Fishing mode needs a fishing pole in your hands.
 You do not know Fishing.
 Fishing mode: one button casts and hooks
@@ -1234,6 +1243,7 @@ Next catch +%d%%
 Keep your lure beside the fish
 Hold %s: the lure runs along the line
 %s: put it away
+The fishing game is played with a controller, in the Gamepad UI.
 The fishing game is off: /cchud fishgame on
 The fishing game is played with a fishing pole in your hands.
 A game while the float is out
@@ -1349,6 +1359,7 @@ Shot down in round %d with %d flight gold
 best on this route: %d
 %d flight gold to spend on upgrades
 %s: back to the game (%d flight gold)
+The flight game is played with a controller, in the Gamepad UI.
 The flight game is off: /cchud flightgame on
 The flight game is played on a flight.
 Flight game: play / high altitude

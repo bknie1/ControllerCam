@@ -457,6 +457,7 @@ local function InitDB()
     if type(old.asked) == "boolean" then db.asked = old.asked else db.asked = had end
     if not had then db.enabled = false end
     db.screenAsked = old.screenAsked == true           -- the screen layout was offered (Welcome.lua)
+    db.screenAskedMouse = old.screenAskedMouse == true -- ... and the one for mouse and keyboard
     db.sizedFor = (old.sizedFor == "tv" or old.sizedFor == "monitor") and old.sizedFor or nil
     ControllerCamHUDDB = db
     ns.db = db
@@ -465,8 +466,23 @@ end
 ---------------------------------------------------------------------------
 -- When the HUD runs
 ---------------------------------------------------------------------------
+-- Which interface the game is in: "gamepad" (the Gamepad UI) or "mouse" (mouse and keyboard). The game's own
+-- answer first (as the camera addon reads it), the setting InputSwap switches where the game has none. The mode
+-- can change in play, through the game's settings without a reload: Core watches it and applies again.
+function ns.InputMode()
+    local S, E = _G.C_InputInterfaceStyle, _G.Enum
+    if type(S) == "table" and type(S.GetCurrentStyle) == "function" and type(E) == "table"
+            and type(E.InputDeviceInterfaceType) == "table" then
+        local ok, style = pcall(S.GetCurrentStyle)
+        if ok and style ~= nil and not ns.IsSecret(style) then
+            return style == E.InputDeviceInterfaceType.Gamepad and "gamepad" or "mouse"
+        end
+    end
+    return GetCVar(ns.STYLE_CVAR) == "1" and "gamepad" or "mouse"
+end
+
 function ns.IsGamepadUI()
-    return GetCVar(ns.STYLE_CVAR) == "1"
+    return ns.InputMode() == "gamepad"
 end
 
 function ns.ShouldRun()
@@ -677,7 +693,12 @@ local function BuildDialog()
     end, function() Dialog.Close("override") end)
 end
 
-local function KeyLabel(key, text)
+local function KeyLabel(key, text, spec)
+    -- with mouse and keyboard the buttons are clicked; only "no" has a key of its own, Escape (when it closes)
+    if not ns.IsGamepadUI() then
+        if key ~= "PAD2" or spec.hideOnEscape == false then return text end
+        key = "ESCAPE"
+    end
     local name = ns.KeyText and ns.KeyText(key) or (GetBindingText and GetBindingText(key)) or key
     if type(name) ~= "string" or name == "" then name = key end
     return ("%s  %s"):format(name, text)
@@ -703,7 +724,7 @@ function Dialog.Show(which, ...)
     for _, o in ipairs(order) do
         local b = f.buttons[o[1]]
         if o[2] then
-            b.text:SetText(KeyLabel(o[3], o[2]))
+            b.text:SetText(KeyLabel(o[3], o[2], spec))
             b:Show()
             shown[#shown + 1] = b
         else
@@ -783,6 +804,7 @@ function ns.Apply()
     if not ns.db then return end
     if InCombatLockdown() then pending = true; return false end
     pending = false
+    ns.modeApplied = ns.InputMode()                     -- (what the parts were last told: the watcher below)
     if ns.LoadWanted then ns.LoadWanted() end          -- a module switched on: its addon now (Modules.lua)
     local run = ns.ShouldRun()
     for _, module in ipairs(ns.modules) do
@@ -811,6 +833,34 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "PLAYER_REGEN_ENABLED" then
         if pending then ns.Apply() end
     elseif event == "CVAR_UPDATE" then
-        if ns.db and arg1 == ns.NATIVE.tot then ns.Apply() end
+        if not ns.db or type(arg1) ~= "string" or ns.IsSecret(arg1) then return end
+        if arg1 == ns.NATIVE.tot then ns.Apply()
+        elseif arg1:lower() == ns.STYLE_CVAR:lower() then ns.ModeChanged() end
     end
+end)
+
+-- The input mode changed in play: InputSwap reloads the interface, the game's own settings do not. Every part is
+-- told again (ns.Apply): the HUD steps aside in the mouse and keyboard UI (unless it runs there too, Options >
+-- "always"), and what it set aside of the game's comes back. Looked at once a second as well, since the game
+-- does not always say (and the game's own answer can come a moment after its setting).
+ns.modeChanges = {}
+function ns.ModeChanged()
+    local now = ns.InputMode()
+    if not ns.db or not ns.modeApplied or now == ns.modeApplied then return end     -- (before login: applied then)
+    local list = ns.modeChanges
+    list[#list + 1] = ("%s -> %s"):format(tostring(ns.modeApplied), now)
+    if #list > 10 then table.remove(list, 1) end
+    if ns.Note then ns.Note("input mode: %s, the HUD applied again", now) end
+    ns.Apply()
+end
+
+local modeWatch = CreateFrame("Frame")
+local modeSince = 0
+modeWatch:SetScript("OnUpdate", function(_, dt)
+    modeSince = modeSince + (dt or 0)
+    if modeSince < 1 then return end
+    modeSince = 0
+    if not ns.modeApplied or InCombatLockdown() then return end     -- (before login; a fight: applied after it)
+    local ok, err = pcall(ns.ModeChanged)
+    if not ok and ns.Error then ns.Error("input mode: " .. tostring(err)) end
 end)

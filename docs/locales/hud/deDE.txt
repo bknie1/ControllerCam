@@ -742,6 +742,7 @@ die Momente, in denen das Spiel seit dem Einloggen stand, und wie viel davon die
 was das Spiel über die Klasse Eures Ziels geheim hält und wie sie sich trotzdem zeigen lässt (einmal ausführen, bei einem feindlichen Spieler auf einem Schlachtfeld)
 HUD-Voreinstellung: %s, passend zur Kamera
 Preset: %s
+Ein Layout namens '%s' wurde dem Bearbeitungsmodus des Spiels nur für diesen Charakter hinzugefügt, da die Layouts deines Accounts voll sind. Wähle es dort aus, um es zu benutzen (Spielmenü > Bearbeitungsmodus > Layout).
 Ein Layout namens '%s' wurde dem Bearbeitungsmodus des Spiels hinzugefügt. Wähle es dort aus, um es zu benutzen (Spielmenü > Bearbeitungsmodus > Layout).
 unbekanntes Preset '%s'
 Für einen Fernseher: größerer Text im HUD und im Chat.
@@ -792,9 +793,11 @@ deine Einstellungen als eine Textzeile, zum Behalten oder Teilen
 übernimmt Einstellungen aus einer Textzeile, die mit /cchud export erstellt wurde
 Das HUD ist an, solange die Gamepad-Oberfläche benutzt wird. Seine Optionen: Optionen > AddOns > ControllerCam > HUD oder /cchud.
 Nur Kamera: Das HUD ruht und die Oberfläche des Spiels ist wie zuvor. /cchud on schaltet es ein.
+Das Spiel hat keinen Platz für ein weiteres Layout von dir, daher wurde '%s' nicht hinzugefügt. Deine Layouts bleiben erhalten: Lösche eines im Bearbeitungsmodus, dann /cchud setup.
 Auch den Bildschirm für den Controller einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD hinzu, das du dort auswählen kannst: Es setzt die Abklingzeit-Reihen unter das Ziel, weg von den Gamepad-Tasten. Deine eigenen Layouts bleiben erhalten (/cchud setup bietet das erneut an).
 Einrichten
 Jetzt nicht
+Auch den Bildschirm für das HUD mit Maus und Tastatur einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD (Mouse/Keyboard) hinzu, das du dort auswählen kannst: das moderne Layout des Spiels, mit den Abklingzeit-Reihen unter dem Ziel. Deine eigenen Layouts bleiben erhalten (/cchud setup bietet das erneut an).
 ControllerCam bringt eine Controller-Oberfläche mit, das HUD: eigene Einheitenfenster, Namensplaketten, Zauberleiste und mehr, solange die Gamepad-Oberfläche benutzt wird. Möchtest du es oder nur die Kamera?
 Kamera + HUD
 Nur Kamera
@@ -1130,11 +1133,17 @@ der Kompass zeigt, wohin die Kamera blickt, nicht, wohin Eure Figur schaut (das 
 ein paar Markierungen auf dem Questkompass, um dich herum, für zwanzig Sekunden
 Angelmodus: aus.
 Angeln: %s zum Auswerfen
+Angeln: %s oder hier klicken zum Auswerfen
+Angeln: hier klicken zum Auswerfen
 Kein Köder: %s zweimal für %s
 %s, um die Angel wegzustecken
+Hier klicken, um die Angel wegzustecken
+Angelmodus: hier klicken
 %s Angelmodus
 Angelmodus: %s zum Auswerfen, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt.
 %s zum Anhauen, %s zum erneuten Auswerfen
+%s zum Anhauen, oder hier klicken zum erneuten Auswerfen
+Rechtsklick auf den Schwimmer zum Anhauen, oder hier klicken zum erneuten Auswerfen
 Der Angelmodus braucht eine Angelrute in deinen Händen.
 Du beherrschst Angeln nicht.
 Angelmodus: eine Taste wirft aus und hakt
@@ -1234,6 +1243,7 @@ Nächster Fang +%d%%
 Halte deinen Köder neben dem Fisch
 %s halten: der Köder läuft die Schnur entlang
 %s: weglegen
+Das Angelspiel wird mit einem Controller gespielt, in der Gamepad-Oberfläche.
 Das Angelspiel ist aus: /cchud fishgame on
 Das Angelspiel spielst du mit einer Angelrute in der Hand.
 Ein Spiel, während der Schwimmer draußen ist
@@ -1349,6 +1359,7 @@ In Runde %d mit %d Fluggold abgeschossen
 Bestleistung auf dieser Strecke: %d
 %d Fluggold für Verbesserungen
 %s: zurück zum Spiel (%d Fluggold)
+Das Flugspiel wird mit einem Controller gespielt, in der Gamepad-Oberfläche.
 Das Flugspiel ist aus: /cchud flightgame on
 Das Flugspiel wird auf einem Flug gespielt.
 Flugspiel: spielen / große Höhe
