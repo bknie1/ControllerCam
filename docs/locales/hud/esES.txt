@@ -70,9 +70,11 @@ las mejoras que compras en el juego de vuelo siguen siendo tuyas de un vuelo a o
 Tamaño del juego de vuelo
 el tamaño con que se dibuja el juego de vuelo en el centro de la pantalla, en porcentaje (100 es el doble de lo que era antes)
 Mapas de mazmorras
-dentro de una mazmorra de la que el juego no tiene mapa, el mapa del mundo muestra el mapa de la mazmorra, en el piso en el que estuviste allí la última vez. Un botón en la esquina del mapa muestra el mapa de cualquier mazmorra en cualquier lugar, y vuelve. Las mazmorras nuevas de WoW: Forever las dibuja Santiago Reyes (sreyesmaps.com); las clásicas son los mapas del propio juego
+la ruta de la parte superior del mapa del mundo gana un paso más, Mazmorras: en una zona muestra las mazmorras de esa zona, en un continente sus zonas con las suyas, y cada una muestra su mapa. Dentro de una mazmorra de la que el juego no tiene mapa, el mapa del mundo muestra el de la mazmorra al abrirlo, en el piso en el que estuviste allí la última vez. Las mazmorras nuevas de WoW: Forever las dibuja Santiago Reyes (sreyesmaps.com); las clásicas son los mapas del propio juego
+Entradas de mazmorras
+un icono en el mapa de la zona en la entrada de cada mazmorra; al pulsarlo se muestra el mapa de la mazmorra. Una entrada se conoce cuando has entrado por ella tú mismo (con cualquiera de tus personajes), o cuando el propio juego dice dónde está
 Conversación de misión (experimental)
-hablar con un PNJ se convierte en una conversación en la parte baja de la pantalla: su cara, sus palabras unas pocas frases cada vez según las dice, lo que pide la misión y sus recompensas, y tus respuestas. La ventana del juego sigue funcionando invisible debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras y sus botones están en la conversación; elige la conversación de misión entre los estilos de narrador de Spoken para ocultar la ventana propia de Spoken
+hablar con un PNJ se convierte en una escena: tú y tu grupo a la izquierda, el PNJ a la derecha y, entre vosotros, sus palabras unas pocas frases cada vez, lo que pide la misión, sus recompensas y tus respuestas. La ventana del juego sigue funcionando sin verse debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras y los botones de lectura la controlan; pon Spoken en Voice only para que sus propias palabras no salgan en pantalla
 La del juego
 Las fuentes solo se pueden elegir donde el idioma del juego se escribe con letras latinas.
 Fuente: %s
@@ -1497,7 +1499,6 @@ conocida del todo
 sabes más
 (%d derrotados)
 ahora sabes: %s
-por %s
 Aprendido el %s por %s.
 Criaturas conocidas: %d (%d del todo).  Lugares: %d.  Compartido por todos tus personajes.
 Abrir
@@ -1589,12 +1590,17 @@ Oeste
 Scholomance
 Stratholme
 Guarida de Onyxia
+En otra parte
 Piso %d
 Mapa de %s, %s
 El mapa del propio juego
-Mazmorras
-Mapa de mazmorra
 Mapa del mundo
+Mazmorras
+Misión %d
+Jefes
+Misiones
+Todas las mazmorras
+Pulsa para ver su mapa
 %d%% de venderse
 Se va seguro (%d%%)
 Eso se vende solo (%d%%)
@@ -2280,8 +2286,6 @@ Siguiente
 Objetivos de la misión
 %d de experiencia
 Reanudar
-ControllerCam: conversación de misión
-Habla con un PNJ como en una conversación: su cara y sus palabras al ritmo en que las dice, tus respuestas debajo, con los propios botones de Spoken. Las demás líneas aparecen en la parte baja de la pantalla con su retrato y subtítulos.
 conseguida
 conseguida con otro objeto
 aún no conseguida

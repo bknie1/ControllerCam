@@ -333,4 +333,6 @@ terms: credited under each map and in `ControllerCam_HUD_Maps/CREDITS.md`, his w
 (`docs/make_dungeon_maps.py` only scales), never sold. They are not under the HUD's licence. The classic dungeon maps
 are the game's own pictures, named by their file numbers; the dungeons are known by the game's own instance numbers.
 Both lists were read from Beester's Dungeon Maps (a GPL addon) as facts of the game only, with the user's leave: none
-of its code, art, boss places, loot or quest data is in the HUD.
+of its code, art, boss places, loot or quest data is in the HUD. Which zone each new dungeon lies in comes from Santiago
+Reyes's own map pages. Boss loot and dungeon quests wait for a source the user allows; the "dungeon maps" debug
+section says what this client's Adventure Guide API offers, as a possible one.

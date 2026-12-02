@@ -152,8 +152,31 @@ D.list = {
     } },
 }
 
-D.byKey, D.byInstance = {}, {}
+-- The zone (the game's map number) each dungeon's way in lies in: what the Dungeons list on the world map goes by.
+-- Names and continents come from the game itself (C_Map.GetMapInfo), in its language. The new dungeons' zones are
+-- as Santiago Reyes's map pages place them; Riverglades is the game's own map 2548. Blackrock Mountain lies between
+-- two zones, and is listed under both.
+D.ZONES = {
+    hot = { 1426 }, rol = { 1420 }, exc = { 1437 }, kroldok = { 2548 }, dal = { 1416 }, drowned = { 1434 },
+    alcaz = { 1445 }, blackmaw = { 1447 }, shaper = { 1449 },
+    rfc = { 1454 }, dm = { 1436 }, wc = { 1413 }, sfk = { 1421 }, stocks = { 1453 }, bfd = { 1440 },
+    gnomer = { 1426 }, rfk = { 1413 }, sm = { 1420 }, rfd = { 1413 }, ulda = { 1418 }, zf = { 1446 },
+    mara = { 1443 }, st = { 1435 }, brd = { 1427, 1428 }, brs = { 1427, 1428 }, diremaul = { 1444 },
+    scholo = { 1422 }, strat = { 1423 }, ony = { 1445 },
+}
+
+-- Room for what a dungeon holds, for when there is a source the HUD may use (none yet: the game's own Adventure
+-- Guide, if this client has one, is looked for in the debug report). On a dungeon:
+--   bosses = { { name = <the boss's name, translated>, loot = { itemID, ... } }, ... }   quests = { questID, ... }
+-- Its map then shows them down its right side; with neither, nothing is shown.
+
+D.byKey, D.byInstance, D.byZone = {}, {}, {}
 for _, d in ipairs(D.list) do
     D.byKey[d.key] = d
     D.byInstance[d.instance] = d
+    d.zones = D.ZONES[d.key] or {}
+    for _, zone in ipairs(d.zones) do
+        D.byZone[zone] = D.byZone[zone] or {}
+        table.insert(D.byZone[zone], d)
+    end
 end

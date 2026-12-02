@@ -27016,28 +27016,49 @@ class Visits(unittest.TestCase):
 
 
 class DungeonMaps(unittest.TestCase):
-    """Dungeon maps on the game's world map (ControllerCam_HUD_Maps): ours laid over its picture, never its own
-    frames touched; Santiago Reyes's maps credited under each."""
+    """Dungeon maps on the game's world map (ControllerCam_HUD_Maps): a "Dungeons" step beside the map's own path,
+    ours laid over its picture, never its own frames touched; Santiago Reyes's maps credited under each."""
 
     MAPS = os.path.join(ROOT, "ControllerCam_HUD_Maps", "Media", "Maps")
+    EASTERN = {1416: "Alterac Mountains", 1418: "Badlands", 1420: "Tirisfal Glades", 1421: "Silverpine Forest",
+               1422: "Western Plaguelands", 1423: "Eastern Plaguelands", 1426: "Dun Morogh", 1427: "Searing Gorge",
+               1428: "Burning Steppes", 1429: "Elwynn Forest", 1434: "Stranglethorn Vale", 1435: "Swamp of Sorrows",
+               1436: "Westfall", 1437: "Wetlands", 1453: "Stormwind City", 2548: "Riverglades"}
+    KALIMDOR = {1411: "Durotar", 1413: "The Barrens", 1440: "Ashenvale", 1443: "Desolace", 1444: "Feralas",
+                1445: "Dustwallow Marsh", 1446: "Tanaris", 1447: "Azshara", 1449: "Un'Goro Crater", 1454: "Orgrimmar"}
     WORLD = """
         local box = CreateFrame("Frame", nil, WorldMapFrame)
         box:SetFrameLevel(3)
+        box:SetHeight(500)
         box.Child = CreateFrame("Frame", nil, box)
         box.Child:SetFrameLevel(4)
+        box.Child:SetSize(1000, 667)
         local pin = CreateFrame("Frame", nil, box.Child)
         pin:SetFrameLevel(40)
-        box.Child.GetChildren = function() return pin end
         WorldMapFrame.ScrollContainer = box
+        local home = CreateFrame("Button", nil, WorldMapFrame); home:Show()
+        local continent = CreateFrame("Button", nil, WorldMapFrame); continent:Show()
+        local spare = CreateFrame("Button", nil, WorldMapFrame); spare:Hide()
+        WorldMapFrame.NavBar = { navList = { home, continent, spare } }
+        mock.crumbs = { home = home, continent = continent, spare = spare }
         WorldMapFrame.mapID = 1429
         WorldMapFrame.GetMapID = function(self) return self.mapID end
         mock.setMap = 0
         WorldMapFrame.SetMapID = function(self) mock.setMap = mock.setMap + 1 end
-        mock.maps = { [1429] = { mapType = 3 }, [1414] = { mapType = 2 }, [7001] = { mapType = 4 }, [7002] = { mapType = 4 } }
+        mock.maps = { [947] = { mapType = 1, name = "Azeroth" },
+                      [1414] = { mapType = 2, name = "Kalimdor", parentMapID = 947 },
+                      [1415] = { mapType = 2, name = "Eastern Kingdoms", parentMapID = 947 },
+                      [7001] = { mapType = 4 }, [7002] = { mapType = 4 } }
+        for id, name in pairs(mock.eastern) do mock.maps[id] = { mapType = 3, name = name, parentMapID = 1415 } end
+        for id, name in pairs(mock.kalimdor) do mock.maps[id] = { mapType = 3, name = name, parentMapID = 1414 } end
         mock.mapArt = { [7002] = { 1, 2 } }
         C_Map.GetBestMapForUnit = function() return mock.bestMap end
         C_Map.GetMapInfo = function(id) return mock.maps[id] end
         C_Map.GetMapArtLayerTextures = function(id) return mock.mapArt[id] or {} end
+        C_Map.GetPlayerMapPosition = function(map)
+            if not mock.pos then return nil end
+            return { GetXY = function() return mock.pos[1], mock.pos[2] end }
+        end
         function GetInstanceInfo()
             local i = mock.instanceInfo
             if i then return i.name, "party", 1, "Normal", 5, 0, false, i.id end
@@ -27048,15 +27069,25 @@ class DungeonMaps(unittest.TestCase):
             if id == nil then return mock.zone end
             return mock.zoneNames[id]
         end
+        function IsInLFGDungeon() return mock.finder == true end
+        C_QuestLog.GetTitleForQuestID = function(id) return mock.questTitles and mock.questTitles[id] end
+        C_QuestLog.IsQuestFlaggedCompleted = function(id) return mock.questsDone and mock.questsDone[id] == true end
         function mock.openMap(open)
             WorldMapFrame.shown = open
             local script = WorldMapFrame.scripts[open and "OnShow" or "OnHide"]
             if script then script(WorldMapFrame) end
         end
+        function mock.fire(event)
+            for _, f in ipairs(mock.frames) do
+                if f.events and f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event) end
+            end
+        end
     """
 
     def env(self, db=None):
         e = Env(db=db)
+        e.mock.eastern = e.lua.table_from(self.EASTERN)
+        e.mock.kalimdor = e.lua.table_from(self.KALIMDOR)
         e.lua.eval("function(mock) " + self.WORLD + " end")(e.mock)
         return e
 
@@ -27069,6 +27100,24 @@ class DungeonMaps(unittest.TestCase):
         e.mock.state.instance = None
         e.mock.instanceInfo = None
         e.mock.subzone = ""
+
+    def menu(self, e):
+        """The list's rows as shown: ("head", text), ("zone", text), ("dungeon", key) or ("all", text)."""
+        zones = set(self.EASTERN.values()) | set(self.KALIMDOR.values())
+        out = []
+        rows = sorted(((i, r) for i, r in e.ns.DungeonMaps.menu.rows.items() if r.shown), key=lambda p: p[0])
+        for _, r in rows:
+            if r.dungeon:
+                out.append(("dungeon", r.dungeon.key))
+            elif r.all:
+                out.append(("all", r.label.text))
+            else:
+                out.append(("zone" if r.label.text in zones else "head", r.label.text))
+        return out
+
+    def click(self, e, key):
+        row = next(r for r in e.ns.DungeonMaps.menu.rows.values() if r.shown and r.dungeon and r.dungeon.key == key)
+        row.scripts.OnClick(row)
 
     def test_every_map_has_its_pictures_and_santiago_reyes_is_credited(self):
         e = self.env()
@@ -27089,8 +27138,12 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(floors, 18)
         on_disk = sorted(os.listdir(self.MAPS))
         self.assertEqual(len(on_disk), 36)                                        # nothing else, nothing missing
+        known = {**self.EASTERN, **self.KALIMDOR}
         for d in D.list.values():
             self.assertEqual(D.byInstance[d.instance].key, d.key)
+            self.assertGreater(len(d.zones), 0, d.key)                           # every dungeon has its zone
+            for zone in d.zones.values():
+                self.assertIn(zone, known, d.key)
             if not d.artist:
                 for f in d.floors.values():
                     self.assertEqual(len(f.tiles), 12, d.key)
@@ -27112,55 +27165,103 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.view.credit.text, "Map by Santiago Reyes, sreyesmaps.com")
         self.assertEqual(M.view.halves[1].texture, M.ART + "blackmaw1a")
         self.assertEqual(M.view.halves[2].texture, M.ART + "blackmaw1b")
-        self.assertEqual(M.button.label.text, "World map")
+        self.assertEqual(M.view.back.label.text, "World map")
+        self.assertFalse(M.view.side.shown)                                       # no bosses or quests: no column
         box = e.g.WorldMapFrame.ScrollContainer
         self.assertTrue(e.same(M.view.parent, box))
         self.assertGreater(M.view.level, 40)                                     # above the map's pins
-        self.assertGreater(M.button.level, M.view.level)
+        self.assertGreater(M.crumb.level, M.view.level)
         # the game's map is never touched: its picture stays shown, its map never switched
         self.assertTrue(box.Child.shown)
         self.assertEqual(e.mock.setMap, 0)
-        e.mock.openMap(False)
+        M.view.back.scripts.OnClick(M.view.back)                                  # and back to the world map
         self.assertFalse(M.Shown())
+        e.mock.openMap(False)
         self.assertEqual(e.errors(), [])
 
-    def test_a_dungeon_the_game_draws_itself_keeps_the_games_map_until_asked(self):
+    def test_the_dungeons_step_sits_beside_the_maps_own_path(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.mock.openMap(True)
+        self.assertTrue(M.crumb.shown)
+        self.assertEqual(M.crumb.label.text, "Dungeons")
+        point = M.crumb.points[1]
+        self.assertEqual(point[1], "LEFT")
+        self.assertTrue(e.same(point[2], e.mock.crumbs.continent))                # the last step shown, not a hidden one
+        e.mock.crumbs.spare.Show(e.mock.crumbs.spare)                            # the map went one step deeper
+        e.update(1)
+        self.assertTrue(e.same(M.crumb.points[1][2], e.mock.crumbs.spare))
+        self.assertIsNone(e.g.WorldMapFrame.NavBar.navList[4])                    # nothing added to the game's path
+        e.g.WorldMapFrame.NavBar = None                                          # no path: the map's corner
+        M.crumbAt = None
+        M.PlaceCrumb()
+        self.assertEqual(M.crumb.points[1][1], "BOTTOMLEFT")
+        self.assertEqual(e.errors(), [])
+
+    def test_on_a_zone_the_list_is_its_dungeons_and_picking_one_shows_its_map(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.g.WorldMapFrame.mapID = 1413                                            # The Barrens
+        e.mock.openMap(True)
+        self.assertFalse(M.Shown())                                               # nothing pops up outside
+        M.crumb.scripts.OnClick(M.crumb)
+        self.assertTrue(M.menu.shown)
+        self.assertEqual(self.menu(e), [("zone", "The Barrens"), ("dungeon", "rfd"), ("dungeon", "rfk"),
+                                        ("dungeon", "wc"), ("all", "All dungeons")])
+        self.click(e, "wc")
+        self.assertEqual(M.key, "wc")
+        self.assertFalse(M.menu.shown)
+        self.assertEqual(M.view.title.text, "Wailing Caverns")
+        self.assertEqual(e.errors(), [])
+
+    def test_on_a_continent_its_zones_and_anywhere_else_all_by_continent(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.g.WorldMapFrame.mapID = 1414                                            # Kalimdor
+        e.mock.openMap(True)
+        M.Menu(True)
+        rows = self.menu(e)
+        self.assertNotIn("head", [k for k, _ in rows])
+        zones = [t for k, t in rows if k == "zone"]
+        self.assertEqual(zones, sorted(zones))
+        self.assertIn("Azshara", zones)
+        self.assertNotIn("Wetlands", zones)
+        self.assertEqual(rows[rows.index(("zone", "Azshara")) + 1], ("dungeon", "blackmaw"))
+        e.g.WorldMapFrame.mapID = 1429                                            # Elwynn: none of ours, so its continent
+        e.update(1)
+        rows = self.menu(e)
+        self.assertIn(("zone", "Riverglades"), rows)
+        self.assertIn(("dungeon", "kroldok"), rows)
+        self.assertNotIn(("zone", "Azshara"), rows)
+        all_row = next(r for r in M.menu.rows.values() if r.shown and r.all)     # all of them, by continent
+        all_row.scripts.OnClick(all_row)
+        rows = self.menu(e)
+        self.assertEqual([t for k, t in rows if k == "head"], ["Eastern Kingdoms", "Kalimdor"])
+        self.assertEqual(sum(1 for k, _ in rows if k == "dungeon"), 31)          # Blackrock under both its zones
+        self.assertNotIn("all", [k for k, _ in rows])
+        M.Menu(False)
+        e.g.WorldMapFrame.mapID = 947                                             # the world: all
+        e.update(1)
+        M.Menu(True)
+        self.assertEqual([t for k, t in self.menu(e) if k == "head"], ["Eastern Kingdoms", "Kalimdor"])
+        self.assertEqual(e.errors(), [])
+
+    def test_a_dungeon_the_game_draws_itself_keeps_the_games_map_until_picked(self):
         e = self.env()
         M = e.ns.DungeonMaps
         self.enter(e, 36, "The Deadmines")
         e.mock.bestMap = 7002                                                     # a dungeon map with a picture
         e.mock.openMap(True)
         self.assertFalse(M.Shown())
-        self.assertTrue(M.button.shown)
-        self.assertEqual(M.button.label.text, "Dungeon map")
-        M.button.scripts.OnClick(M.button)                                        # the button: ours, here
+        M.crumb.scripts.OnClick(M.crumb)
+        self.assertEqual(self.menu(e)[:2], [("zone", "Westfall"), ("dungeon", "dm")])   # inside: its own zone
+        self.click(e, "dm")
         self.assertEqual(M.key, "dm")
         self.assertEqual([t.texture for t in M.view.tiles.values()][:2], [449591, 449595])   # the game's own tiles
         self.assertFalse(M.view.halves[1].shown)
         self.assertEqual(M.view.credit.text, "The game's own map")
-        M.button.scripts.OnClick(M.button)                                        # and back
+        M.view.scripts.OnMouseUp(M.view, "RightButton")                          # and back
         self.assertFalse(M.Shown())
-        self.assertEqual(e.errors(), [])
-
-    def test_anywhere_the_button_lists_the_dungeons(self):
-        e = self.env()
-        M = e.ns.DungeonMaps
-        e.mock.openMap(True)
-        self.assertFalse(M.Shown())                                               # nothing pops up outside
-        M.Toggle()
-        self.assertTrue(M.Shown())
-        self.assertTrue(M.list.shown)
-        names = [r.label.text for r in M.list.rows.values() if r.shown]
-        self.assertEqual(names, sorted(names))
-        self.assertEqual(len(names), len(e.ns.DungeonMapData.list))
-        row = next(r for r in M.list.rows.values() if r.dungeon.key == "shaper")
-        row.scripts.OnClick(row)
-        self.assertEqual(M.key, "shaper")
-        self.assertFalse(M.list.shown)
-        self.assertEqual(M.view.title.text, "Shaper's Terrace  -  Shaper's Terrace  (1/2)")
-        M.Close("test")
-        M.Toggle()                                                                # the one looked at last
-        self.assertEqual(M.key, "shaper")
         self.assertEqual(e.errors(), [])
 
     def test_a_floor_picked_inside_is_kept_for_that_part_of_the_dungeon(self):
@@ -27187,12 +27288,13 @@ class DungeonMaps(unittest.TestCase):
         self.leave(e)
         e.mock.openMap(False)
         e.mock.openMap(True)
-        M.Toggle()
-        M.Step(-1)                                                                # outside: no part is learned
+        M.Show("dal", M.FloorFor(e.ns.DungeonMapData.byKey.dal, False), "test")
+        self.assertEqual(M.floor, 1)                                              # the one looked at last
+        M.Step(1)                                                                 # outside: no part is learned
         self.assertEqual(len(list(e.db.dungeonMapFloors.dal.subzones.keys())), 2)
         self.assertEqual(e.errors(), [])
 
-    def test_dungeons_go_by_the_games_own_names_where_it_gives_them(self):
+    def test_dungeons_and_zones_go_by_the_games_own_names(self):
         e = self.env()
         M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
         e.mock.zoneNames[2974] = "Bastion Faucenegra"                            # the game, in its language
@@ -27201,15 +27303,114 @@ class DungeonMaps(unittest.TestCase):
         e.mock.zone = "Elwynn Forest"
         e.mock.zoneNames[2959] = "Elwynn Forest"                                 # a game that only says where you are
         self.assertEqual(M.Name(D.byKey.dal), "City of Dalaran")
+        e.mock.maps[2548].name = "Claros del Río"
+        e.g.WorldMapFrame.mapID = 2548
+        e.mock.openMap(True)
+        M.Menu(True)
+        self.assertEqual(self.menu(e)[1], ("dungeon", "kroldok"))
+        self.assertEqual(M.menu.rows[1].label.text, "Claros del Río")
+        e.mock.maps[2548] = None                                                 # a zone the game does not know
+        self.assertIn("zones the game does not name: 2548", M.Describe())
         self.assertEqual(e.errors(), [])
 
-    def test_the_kept_floors_are_cleaned(self):
+    def test_the_kept_floors_and_ways_in_are_cleaned(self):
         e = self.env(db="{ enabled = true, asked = true, screenAsked = true, dungeonMapFloors = {"
-                        " dal = { last = 9, subzones = { Here = 2, There = 7, [3] = 1 } }, nowhere = { last = 1 } } }")
+                        " dal = { last = 9, subzones = { Here = 2, There = 7, [3] = 1 } }, nowhere = { last = 1 } },"
+                        " dungeonEntrances = { wc = { { map = 1413, x = 0.4, y = 0.3 }, { map = 1429, x = 0.5, y = 0.5 },"
+                        " { map = 1413, x = 2, y = 0.5 } }, nowhere = { { map = 1, x = 0.1, y = 0.1 } }, sm = {} } }")
         kept = e.db.dungeonMapFloors
         self.assertIsNone(kept.nowhere)
         self.assertIsNone(kept.dal.last)
         self.assertEqual(dict(kept.dal.subzones.items()), {"Here": 2})
+        ways = e.db.dungeonEntrances
+        self.assertEqual([(w.map, w.x, w.y) for w in ways.wc.values()], [(1413, 0.4, 0.3)])   # its zone, on the map
+        self.assertIsNone(ways.nowhere)
+        self.assertIsNone(ways.sm)
+
+    def test_a_way_in_is_learned_by_walking_in_and_shown_when_asked(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.mock.bestMap, e.mock.pos = 1413, e.lua.table(0.46, 0.36)
+        e.mock.fire("PLAYER_LEAVING_WORLD")                                       # at the cave's mouth
+        self.enter(e, 43, "Wailing Caverns")
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        self.assertEqual([(w.map, w.x, w.y) for w in e.db.dungeonEntrances.wc.values()], [(1413, 0.46, 0.36)])
+        self.leave(e)
+        e.mock.bestMap, e.mock.pos = 1440, e.lua.table(0.14, 0.14)               # by the dungeon finder: not a way in
+        e.mock.fire("PLAYER_LEAVING_WORLD")
+        self.enter(e, 48, "Blackfathom Deeps")
+        e.mock.finder = True
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        self.assertIsNone(e.db.dungeonEntrances.bfd)
+        e.mock.finder = False
+        self.leave(e)
+        e.mock.bestMap, e.mock.pos = 1429, e.lua.table(0.5, 0.5)                 # from another zone (a hearthstone)
+        e.mock.fire("PLAYER_LEAVING_WORLD")
+        self.enter(e, 48, "Blackfathom Deeps")
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        self.assertIsNone(e.db.dungeonEntrances.bfd)
+        self.leave(e)
+        # the icons: off by default
+        e.g.WorldMapFrame.mapID = 1413
+        e.mock.openMap(True)
+        self.assertEqual(M.pinsShown, 0)
+        e.cmd("dungeonicons on")
+        self.assertEqual(M.pinsShown, 1)
+        canvas = e.g.WorldMapFrame.ScrollContainer.Child
+        pin = next(f for f in e.mock.frames.values() if f.dungeonPin and f.shown)
+        self.assertTrue(e.same(pin.parent, canvas))
+        point = pin.points[1]
+        self.assertEqual((point[1], point[3]), ("CENTER", "TOPLEFT"))
+        self.assertAlmostEqual(point[4], 460)
+        self.assertAlmostEqual(point[5], -0.36 * 667)
+        canvas.SetScale(canvas, 2)                                                # zoomed in: the same size
+        e.update(0.1)
+        self.assertEqual(pin.scale, 0.5)
+        self.assertAlmostEqual(pin.points[1][4], 920)
+        pin.scripts.OnClick(pin)
+        self.assertEqual(M.key, "wc")
+        self.assertFalse(pin.shown)                                               # under our map: hidden
+        M.Close("test")
+        e.g.WorldMapFrame.mapID = 1440                                            # a zone with none found
+        e.update(1)
+        self.assertEqual(M.pinsShown, 0)
+        self.assertIn("ways in found 1, icons true", M.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_bosses_and_quests_show_beside_a_map_only_when_there_are_some(self):
+        e = self.env()
+        M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
+        e.mock.openMap(True)
+        M.Show("rfc", 1, "test")
+        self.assertFalse(M.view.side.shown)
+        art_wide = M.view.art.width
+        d = D.byKey.rfc
+        d.bosses = e.lua.eval('{ { name = "Taragaman the Hungerer", loot = { 14148, 14149 } } }')
+        d.quests = e.lua.eval("{ 5722, 5761 }")
+        e.mock.questTitles = e.lua.table_from({5722: "Searching for the Lost Satchel"})
+        e.mock.questsDone = e.lua.table_from({5722: True})
+        M.Draw()
+        self.assertTrue(M.view.side.shown)
+        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
+        self.assertEqual(texts, ["Bosses", "Taragaman the Hungerer", "Quests",
+                                 "Searching for the Lost Satchel  (done)", "Quest 5761"])
+        icons = [i for i in M.view.side.loot.values() if i.shown]
+        self.assertEqual([i.item for i in icons], [14148, 14149])
+        self.assertEqual(icons[0].art.texture, 1000 + 14148)
+        self.assertLess(M.view.art.width, art_wide)                               # the map makes room
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_says_what_the_games_adventure_guide_offers(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.assertEqual(M.Journal(), "Adventure Guide: none; not in a dungeon")
+        e.lua.execute("EJ_GetInstanceForMap = function(map) return map == 7002 and 63 or nil end;"
+                      "C_EncounterJournal = { GetLootInfoByIndex = function() end }")
+        self.enter(e, 36, "The Deadmines")
+        e.mock.bestMap = 7002
+        self.assertEqual(M.Journal(), "Adventure Guide: EJ_GetInstanceForMap, C_EncounterJournal.GetLootInfoByIndex;"
+                                      " its guide entry here: 63")
+        self.assertEqual(e.errors(), [])
 
     def test_it_goes_when_you_take_the_map_elsewhere_and_stays_for_the_dungeons_own_parts(self):
         e = self.env()
@@ -27234,11 +27435,11 @@ class DungeonMaps(unittest.TestCase):
         for fn in e.ns.checks.values():                                          # the self-check: ours pass
             fn(lambda name, ok, *rest: rows.append((name, ok)), True, e.db)
         self.assertIn(("dungeon maps watch the world map", True), rows)
-        self.assertIn(("every dungeon map has its pictures", True), rows)
+        self.assertIn(("every dungeon map has its pictures and its zone", True), rows)
         self.assertRegex(e.cmd("check"), r"check: (\d+) of \1 passed")
         e.cmd("dungeonmaps off")
         self.assertFalse(M.Shown())
-        self.assertFalse(M.button.shown)
+        self.assertFalse(M.crumb.shown)
         e.mock.openMap(False)
         e.mock.openMap(True)
         self.assertFalse(M.Shown())
@@ -27327,17 +27528,15 @@ C_GossipInfo = {
     CloseGossip = function() TQ.gossipClosed = TQ.gossipClosed + 1 end,
 }
 SmartNavigation.GetCurrentButton = function() return TQ.cursor end
+TQ.visible = {}
+function UnitIsVisible(unit) return TQ.visible[unit] == true end
 """
 
 # Spoken's public API, as far as quest talk uses it
 SPOKEN = r"""
-SP = { suggested = {}, previous = 0, skipped = 0, paused = false, style = "subtitle", clip = nil, caption = nil,
-       controls = {}, captionsIn = nil }
+SP = { previous = 0, skipped = 0, paused = false, style = "none", clip = nil, caption = nil }
 Spoken = { API_VERSION = 1, ADDON_VERSION = "3.13.2" }
 function Spoken:IsCompatible(n) return type(n) == "number" and n <= 1 end
-function Spoken:Supports(f) return f == "narrators" or f == "captions" end
-function Spoken:RegisterNarrator(id, info) SP.id, SP.narrator = id, info end
-function Spoken:SuggestNarrator(id) SP.suggested[#SP.suggested + 1] = id end
 function Spoken:GetPlayerStyle() return SP.style end
 function Spoken:GetNowPlaying() return SP.clip end
 function Spoken:GetCaption() return SP.caption end
@@ -27347,28 +27546,11 @@ function Spoken:Previous() SP.previous = SP.previous + 1 end
 function Spoken:Skip() SP.skipped = SP.skipped + 1 end
 function Spoken:Pause() SP.paused = true end
 function Spoken:Resume() SP.paused = false end
-function Spoken:CreateControl(parent, kind)
-    local b = CreateFrame("Button", nil, parent)
-    b.kind = kind
-    SP.controls[#SP.controls + 1] = b
-    return b
-end
-function Spoken:CreateActions(parent)
-    local row = CreateFrame("Frame", nil, parent)
-    row.SetClip = function(self, clip) self.clip = clip end
-    return row
-end
-function Spoken:CreatePortrait(parent, size)
-    local p = CreateFrame("Frame", nil, parent)
-    p.SetClip = function(self, clip) self.clip = clip end
-    return p
-end
-function Spoken:ShowCaptions(parent, width) SP.captionsIn = parent; return 40 end
 """
 
 
 class QuestTalk(unittest.TestCase):
-    """Quest talk: the NPC's words as a conversation over the game's own quest and gossip windows."""
+    """Quest talk: talking to an NPC as a scene over the game's own quest and gossip windows."""
 
     DB = "{ v = 14, questTalk = true, enabled = true, asked = true, screenAsked = true }"
 
@@ -27433,10 +27615,10 @@ class QuestTalk(unittest.TestCase):
         e = self.env()
         self.open(e)
         T, g = e.T, e.g
-        self.assertTrue(T.band.shown)
-        self.assertEqual(plain(T.band.name.text), "Marshal Dughan")
-        self.assertEqual(plain(T.band.title.text), "Wolves on the Ridge")
-        self.assertTrue(plain(T.band.words.text).startswith("You there!"))
+        self.assertTrue(T.stage.shown)
+        self.assertEqual(plain(T.say.name.text), "Marshal Dughan")
+        self.assertEqual(plain(T.say.title.text), "Wolves on the Ridge")
+        self.assertTrue(plain(T.say.words.text).startswith("You there!"))
         self.assertEqual(self.answers(e), ["Accept", "Decline"])
         self.assertTrue(e.aside("QuestFrame"))                                    # invisible, never hidden or moved
         self.assertTrue(g.QuestFrame.shown)
@@ -27444,8 +27626,8 @@ class QuestTalk(unittest.TestCase):
         self.assertTrue(e.same(T.dock.parent, g.QuestFrame))                      # our buttons in it, for its cursor
         self.assertTrue(T.dock.ignoreParentAlpha)
         self.assertEqual(len([i for i in T["items"].values() if i.reward]), 3)      # two to choose from, bread
-        self.assertIn("450", plain(T.band.coin.text))
-        self.assertEqual(T.band.task.alpha, 0)                                    # the task once they've said it
+        self.assertIn("450", plain(T.say.coin.text))
+        self.assertEqual(T.say.task.alpha, 0)                                    # the task once they've said it
         self.assertEqual(e.errors(), [])
 
     def test_the_words_are_paced_and_yours_to_page(self):
@@ -27468,9 +27650,9 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(T.beat, 2)
         everything.scripts["OnClick"](everything)
         self.assertTrue(T.all)
-        self.assertIn("Bring me eight", plain(T.band.words.text))
-        self.assertIn("You there!", plain(T.band.words.text))
-        self.assertEqual(T.band.task.alpha, 1)
+        self.assertIn("Bring me eight", plain(T.say.words.text))
+        self.assertIn("You there!", plain(T.say.words.text))
+        self.assertEqual(T.say.task.alpha, 1)
         self.assertEqual(e.errors(), [])
 
     def test_answers_go_through_the_games_api(self):
@@ -27493,7 +27675,7 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(self.answers(e), ["Complete quest"])
         self.click(T.rows[1])
         self.assertIsNone(e.TQ.reward)                                            # two to choose from, none chosen
-        self.assertEqual(plain(T.band.warn.text), "Choose your reward first.")
+        self.assertEqual(plain(T.think.warn.text), "Choose your reward first.")
         self.click(T["items"][2])
         self.assertTrue(T["items"][2].lit.shown)
         self.click(T.rows[1])
@@ -27557,18 +27739,19 @@ class QuestTalk(unittest.TestCase):
         g.QuestFrame.Hide(g.QuestFrame)
         e.mock.fire("QUEST_FINISHED")
         e.update(0.1)
-        self.assertFalse(T.band.shown)
+        self.assertFalse(T.stage.shown)
         self.assertFalse(T.cover.shown)
+        self.assertFalse(T.stage.npc.shown)                                       # the models let go
         self.assertFalse(e.ns.IsBlizzardFaded("QuestFrame"))
         self.assertEqual(g.QuestFrame.alpha, 1)
         self.assertFalse(e.same(T.dock.parent, g.QuestFrame))
         self.open(e)                                                              # and comes again next time
-        self.assertTrue(T.band.shown)
+        self.assertTrue(T.stage.shown)
         e.cmd("questtalk off")                                                    # switched off mid-talk: given back
-        self.assertFalse(T.band.shown)
+        self.assertFalse(T.stage.shown)
         self.assertEqual(g.QuestFrame.alpha, 1)
         e.update(0.2)
-        self.assertFalse(T.band.shown)
+        self.assertFalse(T.stage.shown)
         self.assertEqual(e.errors(), [])
 
     def test_nothing_to_say_is_left_to_the_game(self):
@@ -27577,7 +27760,7 @@ class QuestTalk(unittest.TestCase):
         e.TQ.options = e.lua.table()
         e.TQ.available = e.lua.table()
         self.open(e, "gossip")
-        self.assertFalse(e.T.band is not None and e.T.band.shown)
+        self.assertFalse(e.T.stage is not None and e.T.stage.shown)
         self.assertFalse(e.ns.IsBlizzardFaded("GossipFrame"))
         self.assertEqual(e.errors(), [])
 
@@ -27600,58 +27783,75 @@ class QuestTalk(unittest.TestCase):
         self.assertTrue(e.T.dock.ours[1].shown)
         self.assertEqual(e.errors(), [])
 
-    def test_with_spoken_its_voice_leads_and_its_buttons_stand_in(self):
+    def test_with_spoken_its_voice_leads_and_our_buttons_drive_it(self):
         e = self.env(spoken=True)
         SP, T = e.g.SP, e.T
-        self.assertEqual(SP.id, "controllercam_talk")                              # one of Spoken's narrator styles
-        self.assertEqual(SP.narrator.addon, "ControllerCam_HUD_Talk")
-        self.assertEqual(list(SP.suggested.values()), ["controllercam_talk"])       # offered once, by Spoken
         self.open(e)
-        self.assertTrue(T.dock.ours[1].shown)                                     # no voice yet: our own pace
+        back, pause, nxt, everything = [T.dock.ours[i] for i in range(1, 5)]
+        self.assertFalse(T.voiced)                                                # no voice yet: our own pace
         clip = e.lua.table(name="Marshal Dughan", source=e.lua.table(key="quests"))
         SP.clip = clip
         SP.caption = e.lua.table(clip=clip, progress=0.95)
         e.update(0.1)
         self.assertTrue(T.voiced)
-        self.assertFalse(T.dock.ours[1].shown)
-        kinds = [b.kind for b in SP.controls.values()]
-        self.assertEqual(kinds, ["previous", "pause", "stop", "skip"])
-        self.assertTrue(all(b.shown and e.same(b.parent, T.dock) for b in SP.controls.values()))
+        self.assertTrue(back.shown)                                               # ours stay, for the controller
         self.assertEqual(T.beat, len(list(T.beats.values())))                    # the words follow the voice
-        T.Back()
+        back.scripts["OnClick"](back)
         self.assertEqual(SP.previous, 1)
-        SP.clip, SP.caption = None, None                                          # the voice is done
+        nxt.scripts["OnClick"](nxt)
+        self.assertEqual(SP.skipped, 1)
+        pause.scripts["OnClick"](pause)
+        self.assertTrue(SP.paused)
+        self.assertEqual(plain(pause.label.text), "Resume")
+        pause.scripts["OnClick"](pause)
+        self.assertFalse(SP.paused)
+        self.assertEqual(plain(pause.label.text), "Pause")
+        SP.clip = e.lua.table(name="Someone Else", source=e.lua.table(key="quests"))
+        SP.caption = None                                                         # another NPC's line: not ours
         e.update(0.1)
         self.assertFalse(T.voiced)
-        self.assertTrue(T.dock.ours[1].shown)
+        SP.clip = None                                                            # the voice is done
+        e.update(0.1)
+        self.assertFalse(T.voiced)
+        self.assertIn("voice only", e.ns.TalkSpoken.Describe())
+        SP.style = "subtitle"
+        self.assertIn("shows its own words too", e.ns.TalkSpoken.Describe())
         self.assertEqual(e.errors(), [])
 
-    def test_with_our_style_chosen_other_lines_show_with_spokens_parts(self):
-        e = self.env(spoken=True)
-        SP, S = e.g.SP, e.ns.TalkSpoken
-        SP.style = "controllercam_talk"
-        self.assertTrue(S.Ours())
-        book = e.lua.table(source=e.lua.table(key="readables"),
-                           present=e.lua.table(header="The Seven Kings", label="A book"))
-        SP.narrator.Update(book)
-        self.assertTrue(S.card.shown)
-        self.assertEqual(plain(S.card.header.text), "The Seven Kings")
-        self.assertTrue(e.same(SP.captionsIn, S.card.body))
-        self.assertTrue(e.same(S.card.face.clip, book))
-        SP.narrator.Update(None)
-        self.assertFalse(S.card.shown)
-        self.open(e)                                                              # the NPC's own line: the conversation
-        SP.narrator.Update(e.lua.table(name="Marshal Dughan", source=e.lua.table(key="gossip")))
-        self.assertFalse(S.card.shown)
-        self.assertIn("chosen", S.Describe())
-        self.assertEqual(e.errors(), [])
-
-    def test_spoken_loading_after_the_hud_is_joined_once_it_has(self):
+    def test_the_scene_you_and_your_party_face_the_npc(self):
         e = self.env()
-        e.lua.execute(SPOKEN)
-        self.assertIsNone(e.g.SP.id)
-        e.mock.fire("ADDON_LOADED", "Spoken")
-        self.assertEqual(e.g.SP.id, "controllercam_talk")
+        e.mock.setUnit("party1", e.lua.table(name="Brother Anton", health=100, healthMax=100, level=24))
+        e.mock.setUnit("party2", e.lua.table(name="Far Away", health=100, healthMax=100, level=24))
+        e.TQ.visible["party1"] = True                                             # near enough to be seen
+        self.open(e)
+        T = e.T
+        st = T.stage
+        self.assertEqual(T.cast.you, "model")
+        self.assertEqual(T.cast.npc, "model")
+        self.assertEqual(T.cast.party, 1)
+        self.assertGreater(st.you.facing, 0)                                      # turned to each other
+        self.assertLess(st.npc.facing, 0)
+        self.assertTrue(st.party[1].shown)
+        self.assertFalse(st.party[2].shown)
+        self.assertIn("figures: you model, NPC model, party 1", T.Describe())
+        st.you.model.SetAnimation = e.lua.eval("function(self, a) self.anim = a end")
+        self.click(T.rows[1])                                                     # you answer: your lips move
+        e.update(0.1)
+        self.assertEqual(st.you.model.anim, T.TALK_ANIM)
+        e.update(T.YOU_SAY + 0.2)
+        self.assertEqual(st.you.model.anim, T.REST_ANIM)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_scene_fades_in_with_the_words_between_you(self):
+        e = self.env()
+        self.open(e)
+        T = e.T
+        self.assertLess(T.stage.alpha, 1)                                         # fading in
+        e.update(T.ENTER + 0.1)
+        self.assertEqual(T.stage.alpha, 1)
+        self.assertTrue(T.say.shown and T.think.shown)
+        self.assertGreater(T.thinkH, 0)
+        self.assertTrue(e.same(T.dock.parent, e.g.QuestFrame))
         self.assertEqual(e.errors(), [])
 
     def test_the_debug_report_and_check(self):

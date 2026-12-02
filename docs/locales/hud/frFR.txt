@@ -70,9 +70,11 @@ les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'au
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Cartes des donjons
-dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon, à l'étage où vous étiez la dernière fois. Un bouton dans le coin de la carte montre la carte de n'importe quel donjon, où que vous soyez, et y revient. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
+le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
+Entrées de donjon
+une icône sur la carte de la zone à l'entrée de chaque donjon ; un clic dessus montre la carte du donjon. Une entrée est connue une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu lui-même dit où elle se trouve
 Dialogue de quête (expérimental)
-parler à un PNJ devient une conversation en bas de l'écran : son visage, ses paroles quelques phrases à la fois au fil de sa voix, ce que demande la quête et ses récompenses, et vos réponses. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles et ses boutons sont dans la conversation ; choisissez le dialogue de quête parmi les styles de narrateur de Spoken pour masquer la fenêtre de Spoken
+parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous ses paroles quelques phrases à la fois, ce que demande la quête, ses récompenses et vos réponses. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles et les boutons de lecture la pilotent ; réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -1497,7 +1499,6 @@ entièrement connue
 vous en savez plus
 (%d vaincus)
 désormais connu : %s
-par %s
 Appris le %s par %s.
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
@@ -1589,12 +1590,17 @@ Ouest
 Scholomance
 Stratholme
 Repaire d'Onyxia
+Ailleurs
 Étage %d
 Carte de %s, %s
 La carte du jeu lui-même
-Donjons
-Carte du donjon
 Carte du monde
+Donjons
+Quête %d
+Boss
+Quêtes
+Tous les donjons
+Cliquez pour voir sa carte
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)
@@ -2280,8 +2286,6 @@ Suivant
 Objectifs de la quête
 %d points d'expérience
 Reprendre
-ControllerCam : dialogue de quête
-Parlez à un PNJ comme dans une conversation : son visage et ses paroles au rythme où il les dit, vos réponses en dessous, avec les boutons de Spoken. Les autres répliques s'affichent en bas de l'écran avec leur portrait et leurs sous-titres.
 collectée
 collectée via un autre objet
 pas encore collectée

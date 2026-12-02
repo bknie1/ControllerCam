@@ -70,9 +70,11 @@ as melhorias que você compra no jogo de voo continuam suas de um voo para outro
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
 Mapas de masmorras
-dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o mapa da masmorra, no andar em que você esteve lá por último. Um botão no canto do mapa mostra o mapa de qualquer masmorra em qualquer lugar, e volta. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
+o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
+Entradas de masmorras
+um ícone no mapa da zona na entrada de cada masmorra; clicar nele mostra o mapa da masmorra. Uma entrada é conhecida depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o próprio jogo diz onde ela fica
 Conversa de missão (experimental)
-falar com um PNJ vira uma conversa na parte de baixo da tela: o rosto dele, suas palavras algumas frases por vez conforme ele fala, o que a missão pede e suas recompensas, e suas respostas. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras e os botões dele ficam na conversa; escolha a conversa de missão entre os estilos de narrador do Spoken para esconder a janela do próprio Spoken
+falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, as palavras dele algumas frases por vez, o que a missão pede, suas recompensas e suas respostas. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras e os botões de leitura a controlam; deixe o Spoken em Voice only para manter os textos dele fora da tela
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -1497,7 +1499,6 @@ conhecida por completo
 você sabe mais
 (%d derrotados)
 agora conhecido: %s
-por %s
 Aprendido em %s por %s.
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
@@ -1589,12 +1590,17 @@ Oeste
 Scholomance
 Stratholme
 Covil da Onyxia
+Em outro lugar
 Andar %d
 Mapa de %s, %s
 O mapa do próprio jogo
-Masmorras
-Mapa da masmorra
 Mapa-múndi
+Masmorras
+Missão %d
+Chefes
+Missões
+Todas as masmorras
+Clique para ver o mapa
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -2280,8 +2286,6 @@ Próximo
 Objetivos da missão
 %d de experiência
 Retomar
-ControllerCam: conversa de missão
-Fale com um PNJ como numa conversa: o rosto e as palavras dele no ritmo em que ele as diz, suas respostas embaixo, com os próprios botões do Spoken. As outras falas aparecem na parte de baixo da tela com retrato e legendas.
 coletada
 coletada por outro item
 ainda não coletada

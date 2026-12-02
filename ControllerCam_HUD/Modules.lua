@@ -278,13 +278,19 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "dungeonMaps", kind = "boolean", default = true, command = "dungeonmaps", section = "Quests, chat and map",
     label = "Dungeon maps",
-    tip = "inside a dungeon the game has no map for, the world map shows the dungeon's map, at the floor you were on there last. A button in the map's corner shows any dungeon's map anywhere, and goes back. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",
+    tip = "the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",
+})
+
+ns.RegisterSetting({
+    key = "dungeonMapIcons", kind = "boolean", default = false, command = "dungeonicons", section = "Quests, chat and map",
+    label = "Dungeon entrances",
+    tip = "an icon on the zone map at each dungeon's way in; clicking it shows the dungeon's map. A way in is known once you have walked in there yourself (on any of your characters), or when the game itself says where it is",
 })
 
 ns.RegisterSetting({
     key = "questTalk", kind = "boolean", default = false, command = "questtalk", section = "Quests, chat and map",
     label = "Quest talk (experimental)",
-    tip = "talking to an NPC becomes a conversation low on the screen: their face, their words a few sentences at a time as they say them, what the quest asks and its rewards, and your answers. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words and its buttons are in the conversation; pick quest talk among Spoken's narrator styles to hide Spoken's own window",
+    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you their words a few sentences at a time, what the quest asks, its rewards and your answers. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words and the reading buttons drive it; set Spoken to Voice only to keep its own words off the screen",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is
