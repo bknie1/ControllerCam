@@ -57,6 +57,8 @@ Histórias que seu personagem recorda
 seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram volta à lembrança, atravessa a tela e deixa uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Um combate guarda a história, que continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da narrativa ligada
 Tempo de leitura
 quanto tempo o que seu personagem diz e pensa, as histórias e a conversa de missão ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
+Liberar a tela para as histórias
+enquanto uma história é contada, fora de combate, a lista de missões, os quadros do seu grupo e o seu esmaecem para que a história tenha toda a largura da tela. Tudo volta de uma vez quando a história termina ou um combate começa. Seu alvo, uma conjuração e as barras ficam
 Cena da fogueira
 fique parado alguns segundos num acampamento e a tela vira filme por um minuto: a câmera gira ao seu redor, seus grandes momentos desde o último acampamento são contados (chefes, níveis, profissões, novas montarias) e os bônus do acampamento fecham, por classe. Qualquer movimento ou botão encerra
 Voos: tempo e contagem regressiva
@@ -112,7 +114,7 @@ o nome completo de um jogador nos quadros de unidade e nas placas de nome, com s
 Vida na barra do alvo
 a vida restante (12.3k) e a porcentagem nas barras do alvo e do foco; um alvo compacto mostra só a porcentagem
 Sonolento ao descansar
-em uma estalagem ou cidade seu quadro cochila: pequenos z sobem flutuando e um suave brilho de lua respira ao redor (nunca em combate)
+numa estalagem ou cidade, depois de ficar parado cerca de um minuto, seu quadro cochila: pequenos z sobem dele e um suave brilho de lua respira ao redor (um passo ou um combate o acorda)
 Alvo
 Alvo do alvo
 Foco
@@ -699,6 +701,11 @@ mensagens que vendem ouro ou serviços com um endereço web, e a mesma mensagem 
 Anúncios no bate-papo
 recrutamento de guildas e anúncios de venda, compra e serviços nos canais públicos. Todos deixa como estão. Uma vez deixa cada um passar na primeira vez e depois o oculta até você entrar de novo ou recarregar; um anúncio quase igual conta como o mesmo. Nenhum os barra antes de chegarem ao bate-papo. Procurar grupo não é anúncio, e seu grupo, sua guilda e seus amigos nunca são ocultados
 lista as mensagens do chat ocultadas como spam recentemente
+Link da web
+Alguém escreveu isto no chat: abra só se você confiar na pessoa.
+Ctrl+C copia. Cole no seu navegador.
+Links da web clicáveis
+endereços web no chat viram links: clique em um para tê-lo numa caixinha, pronto para copiar (Ctrl+C). Reescreve as linhas do chat do jogo: se o jogo avisar de erros de addons em um campo de batalha ou instância, desligue
 Um voo é um bom momento para isso.
 Você está jogando há %s.
 Hora de um gole de água
@@ -1607,7 +1614,9 @@ Mapa de %s, %s
 O mapa do próprio jogo
 Mapa-múndi
 Masmorras
+No guia de aventura do jogo
 Visto cair %d vezes
+Ainda não visto cair
 Missão %d
 Chefes
 Nada visto cair ainda
@@ -2293,6 +2302,7 @@ O ensaio de histórias está ligado: /cchud storytest off encerra.
 pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora
 para a história que está sendo contada e adia as histórias por meia hora
 experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo
+Honra
 Escolha uma destas recompensas:
 Recompensas
 Adeus
@@ -2303,11 +2313,16 @@ Itens necessários:
 Continuar
 Concluir missão
 Escolha sua recompensa primeiro.
+Equipado no momento
 Pausar
 Próximo
 Objetivos da missão
 %d de experiência
 Retomar
+Pressione %s de novo para concluir a missão.
+Clique de novo para concluir a missão.
+Pressione %s para escolher esta recompensa.
+Clique para escolher esta recompensa.
 coletada
 coletada por outro item
 ainda não coletada

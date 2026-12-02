@@ -57,6 +57,8 @@ Stories your character recalls
 your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on
 Reading time
 how long what your character says and thinks, the stories and quest talk stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly
+Clear the screen for stories
+while a story is told, out of a fight, the quest list, your party's frames and your own fade away so the story has the width of the screen. All of it comes back at once when the story ends or a fight begins. Your target, a cast and the bars stay
 Campfire scene
 sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it
 Flights: time and countdown
@@ -112,7 +114,7 @@ a player's full name on the unit frames and nameplates, last name included: Fait
 Health on the target bar
 the health left (12.3k) and the percent on the target and focus bars; a compact target shows the percent alone
 Sleepy while resting
-in an inn or a city your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (never in a fight)
+in an inn or a city, once you have stood still for about a minute, your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (a step or a fight wakes it)
 Target
 Target of target
 Focus
@@ -699,6 +701,11 @@ messages selling gold or services with a web address, and the same message repea
 Chat ads
 guild recruitment and selling, buying and service ads in public channels. Show all leaves them be. Show once lets each through the first time, then hides it until you log in anew or reload; an ad nearly word for word counts as the same one. Hide all stops them before they reach the chat. Looking for a group is not an ad, and your group, guild and friends are never hidden
 list the chat messages hidden as spam lately
+Web link
+Someone in chat wrote this: open it only if you trust them.
+Ctrl+C copies it. Paste it into your web browser.
+Clickable web links
+web addresses in chat become links: click one to get it in a small box, ready to copy (Ctrl+C). It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off
 A flight is a good moment for it.
 You have played for %s.
 Time for a sip of water
@@ -1607,7 +1614,9 @@ Map by %s, %s
 The game's own map
 World map
 Dungeons
+In the game's Adventure Guide
 Seen to drop %d times
+Not seen to drop yet
 Quest %d
 Bosses
 Nothing seen to drop yet
@@ -2293,6 +2302,7 @@ Story rehearsal is on: /cchud storytest off ends it.
 pause the story being told or go on with it; with none, tell one now
 stop the story being told and put stories off for half an hour
 try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again
+Honor
 Choose one of these rewards:
 Rewards
 Goodbye
@@ -2303,11 +2313,16 @@ Required items:
 Continue
 Complete quest
 Choose your reward first.
+Currently equipped
 Pause
 Next
 Quest Objectives
 %d experience
 Resume
+Press %s again to complete the quest.
+Click again to complete the quest.
+Press %s to choose this reward.
+Click to choose this reward.
 collected
 collected from another item
 not collected yet

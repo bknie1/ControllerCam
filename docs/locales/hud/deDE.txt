@@ -57,6 +57,8 @@ Geschichten, an die sich dein Charakter erinnert
 dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein
 Lesezeit
 wie lange das, was deine Figur sagt und denkt, die Geschichten und das Questgespräch auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
+Bildschirm für Geschichten freiräumen
+während eine Geschichte erzählt wird, außerhalb eines Kampfes, blenden die Questliste, die Rahmen deiner Gruppe und dein eigener aus, damit die Geschichte die ganze Breite des Bildschirms hat. Alles kehrt sofort zurück, wenn die Geschichte endet oder ein Kampf beginnt. Dein Ziel, ein Zauber und die Leisten bleiben
 Lagerfeuerszene
 sitz ein paar Sekunden still in einem Lager, und der Bildschirm wird für eine Minute zum Film: Die Kamera umkreist dich, deine großen Momente seit dem letzten Lager werden erzählt (Bosse, Stufen, Berufe, neue Reittiere), und zum Schluss die Stärkungen des Lagers, nach Klasse. Jede Bewegung oder Taste beendet ihn
 Flüge: Zeit und Countdown
@@ -112,7 +114,7 @@ der volle Name eines Spielers auf den Einheitenfenstern und Namensplaketten, mit
 Gesundheit auf der Zielleiste
 die verbleibende Gesundheit (12.3k) und der Prozentwert auf Ziel- und Fokusleiste; ein kompaktes Ziel zeigt nur den Prozentwert
 Schläfrig beim Ausruhen
-in einem Gasthaus oder einer Stadt döst dein Rahmen: kleine Z steigen auf und ein sanftes Mondlicht atmet um ihn (nie im Kampf)
+in einem Gasthaus oder einer Stadt döst dein Rahmen, sobald du etwa eine Minute stillgestanden hast: kleine z steigen von ihm auf, und ein sanfter Mondschein atmet um ihn (ein Schritt oder ein Kampf weckt ihn)
 Ziel
 Ziel des Ziels
 Fokus
@@ -699,6 +701,11 @@ Nachrichten, die Gold oder Dienste mit einer Webadresse anbieten, und dieselbe N
 Anzeigen im Chat
 Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen in öffentlichen Kanälen. Alle zeigen lässt sie, wie sie sind. Einmal lässt jede beim ersten Mal durch und versteckt sie dann, bis du dich neu einloggst oder neu lädst; eine fast wortgleiche Anzeige gilt als dieselbe. Keine hält sie auf, bevor sie den Chat erreichen. Die Gruppensuche ist keine Anzeige, und deine Gruppe, Gilde und Freunde werden nie versteckt
 listet die zuletzt als Spam ausgeblendeten Chatnachrichten auf
+Weblink
+Jemand im Chat hat das geschrieben: Öffne es nur, wenn du der Person vertraust.
+Strg+C kopiert sie. Füge sie in deinen Webbrowser ein.
+Anklickbare Weblinks
+Webadressen im Chat werden zu Links: Klicke eine an, um sie in einem kleinen Feld zu erhalten, bereit zum Kopieren (Strg+C). Es schreibt die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, schalte es aus
 Ein Flug ist ein guter Moment dafür.
 Du spielst seit %s.
 Zeit für einen Schluck Wasser
@@ -1607,7 +1614,9 @@ Karte von %s, %s
 Die Karte des Spiels selbst
 Weltkarte
 Dungeons
+Im Abenteuerführer des Spiels
 %d-mal fallen gesehen
+Noch nicht fallen gesehen
 Quest %d
 Bosse
 Noch nichts fallen gesehen
@@ -2293,6 +2302,7 @@ Die Geschichtenprobe läuft: /cchud storytest off beendet sie.
 die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen
 die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben
 die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören
+Ehre
 Wähle eine dieser Belohnungen:
 Belohnungen
 Lebt wohl
@@ -2303,11 +2313,16 @@ Benötigte Gegenstände:
 Weiter
 Quest abschließen
 Wähle zuerst deine Belohnung.
+Derzeit angelegt
 Pause
 Vor
 Questziele
 %d Erfahrung
 Fortsetzen
+Drücke %s erneut, um die Quest abzuschließen.
+Klicke erneut, um die Quest abzuschließen.
+Drücke %s, um diese Belohnung zu wählen.
+Klicke, um diese Belohnung zu wählen.
 gesammelt
 über einen anderen Gegenstand gesammelt
 noch nicht gesammelt

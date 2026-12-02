@@ -240,6 +240,14 @@ function ns.ReadingTime()
     return (v and v > 0) and v or 1
 end
 
+-- While a story is told, the quest list, the party and your own frame fade away (ControllerCam_HUD_Narrative/Stage.lua)
+ns.RegisterSetting({
+    key = "storyClear", kind = "boolean", default = true, command = "storyclear", section = "General",
+    label = "Clear the screen for stories",
+    tip = "while a story is told, out of a fight, the quest list, your party's frames and your own fade away so the story has the width of the screen. All of it comes back at once when the story ends or a fight begins. Your target, a cast and the bars stay",
+    onChange = function() if ns.Stage and ns.Stage.Unfade then ns.Stage.Unfade() end end,
+})
+
 ns.RegisterSetting({
     key = "campScene", kind = "boolean", default = true, command = "campscene", section = "Effects",
     label = "Campfire scene",

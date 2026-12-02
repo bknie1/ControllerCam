@@ -28,7 +28,7 @@ N.PORTRAIT = 44              -- the portrait's side
 N.MIN_W, N.MAX_W = 260, 420  -- how wide a card may be (as wide as its window, between these)
 N.GAP = 4                    -- between a card and its window
 N.MINE = { fish = true, remark = true }  -- your monologue, about no window: it hangs under your unit frame
-N.MINE_W = 300               -- how wide that card is
+N.MINE_W = 450               -- how wide that card is (wider than a window's: room for a thought)
 N.MINE_GAP = 24              -- below your frame: clears the pet and breath bars that hang under the player bar
 N.TALK = 2.4                 -- how long a speaker's lips move for a new line
 N.SOON = 0.3                 -- a window's line is worked out again at most this often
@@ -186,7 +186,7 @@ end
 function N.Place(card, host)
     local mine = N.MINE[card.id] and N.YourFrame() or nil
     local w = mine and N.MINE_W or Num(Try(host.GetWidth, host)) or N.MIN_W
-    w = ns.Clamp(w, N.MIN_W, N.MAX_W)
+    if not mine then w = ns.Clamp(w, N.MIN_W, N.MAX_W) end
     card:SetWidth(w)
     local text = w - 8 - N.PORTRAIT - 10 - 10
     card.words:SetWidth(text)

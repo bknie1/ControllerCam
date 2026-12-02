@@ -57,6 +57,8 @@ Les histoires dont votre personnage se souvient
 votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée lui revient, traverse l'écran et laisse une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Un combat écarte l'histoire, qui reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée
 Temps de lecture
 combien de temps ce que ton personnage dit et pense, les histoires et la conversation de quête restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
+Dégager l'écran pour les histoires
+pendant qu'une histoire est racontée, hors combat, la liste de quêtes, les cadres de ton groupe et le tien s'effacent pour laisser à l'histoire toute la largeur de l'écran. Tout revient d'un coup quand l'histoire se termine ou qu'un combat commence. Ta cible, un sort en cours et les barres restent
 Scène du feu de camp
 reste immobile quelques secondes dans un campement et l'écran devient un film pendant une minute : la caméra tourne autour de toi, tes grands moments depuis le dernier campement sont racontés (boss, niveaux, métiers, nouvelles montures), et les améliorations du campement concluent, par classe. Un mouvement ou un bouton l'arrête
 Vols : durée et compte à rebours
@@ -112,7 +114,7 @@ le nom complet d'un joueur sur les cadres d'unité et les barres de nom, nom de 
 Santé sur la barre de la cible
 la santé restante (12.3k) et le pourcentage sur les barres de la cible et de la focalisation ; une cible compacte n'affiche que le pourcentage
 Somnolent au repos
-dans une auberge ou une ville, votre cadre somnole : de petits z s’envolent et une douce lueur de lune respire autour (jamais en combat)
+dans une auberge ou une ville, une fois resté immobile environ une minute, ton cadre somnole : de petits z s'en élèvent et une douce lueur de lune respire autour (un pas ou un combat le réveille)
 Cible
 Cible de la cible
 Focalisation
@@ -699,6 +701,11 @@ les messages qui vendent de l'or ou des services avec une adresse web, et le mê
 Annonces dans la discussion
 recrutement de guilde et annonces de vente, d'achat et de services dans les canaux publics. Toutes les laisse telles quelles. Une fois laisse passer chacune la première fois, puis la masque jusqu'à votre prochaine connexion ou un rechargement ; une annonce presque identique compte comme la même. Aucune les arrête avant qu'elles n'atteignent la discussion. Chercher un groupe n'est pas une annonce, et votre groupe, votre guilde et vos amis ne sont jamais masqués
 liste les messages du chat récemment masqués comme spam
+Lien web
+Quelqu'un l'a écrit dans la discussion : ouvrez-le seulement si vous lui faites confiance.
+Ctrl+C la copie. Collez-la dans votre navigateur web.
+Liens web cliquables
+les adresses web du chat deviennent des liens : cliquez sur l'une d'elles pour l'avoir dans une petite boîte, prête à copier (Ctrl+C). Cela réécrit les lignes de discussion du jeu : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
 Un vol est un bon moment pour ça.
 Vous jouez depuis %s.
 C'est l'heure d'une gorgée d'eau
@@ -1607,7 +1614,9 @@ Carte de %s, %s
 La carte du jeu lui-même
 Carte du monde
 Donjons
+Dans le guide de l'aventurier du jeu
 Vu tomber %d fois
+Pas encore vu tomber
 Quête %d
 Boss
 Rien vu tomber pour l'instant
@@ -2293,6 +2302,7 @@ La répétition des histoires est activée : /cchud storytest off y met fin.
 met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant
 arrête l'histoire en cours et remet les histoires à dans une demi-heure
 essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes
+Honneur
 Choisissez une de ces récompenses :
 Récompenses
 Au revoir
@@ -2303,11 +2313,16 @@ Objets requis :
 Continuer
 Terminer la quête
 Choisissez d'abord votre récompense.
+Actuellement équipé
 Pause
 Suivant
 Objectifs de la quête
 %d points d'expérience
 Reprendre
+Appuie de nouveau sur %s pour terminer la quête.
+Clique de nouveau pour terminer la quête.
+Appuie sur %s pour choisir cette récompense.
+Clique pour choisir cette récompense.
 collectée
 collectée via un autre objet
 pas encore collectée

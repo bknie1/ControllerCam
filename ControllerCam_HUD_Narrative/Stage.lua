@@ -1,14 +1,16 @@
 -- ControllerCam HUD: the stage. A few lines told across the screen like a dialogue, for a story your character
 -- recalls or an exchange between what they say and what they think (Stories.lua tells them).
---   * Where a line stands: the screen less a margin all round (as tall as a film's black bars), in three rows (top,
---     middle, bottom) and five places across: far left, left, centre, right, far right (four columns, and the
---     middle between the two inner ones). A line at the top or the bottom keeps its edge to the margin, one far
---     left or far right its side, so a long line grows inwards and never off the screen.
---   * Lines follow a pattern (G.PATTERNS), so where the next one comes up makes sense: an exchange between what is
---     said and what is thought is a dialogue, far left and far right in turn, stepping down; a tale told is a
---     monologue that cascades, one of three ways (G.MONOLOGUE): down the centre, top to bottom; a diagonal, top
---     left through the middle to bottom right and back the other way; or a wave across the four columns. The
---     newest line is bright, the one before it dimmed, the one before that gone: never more than two to read.
+--   * Where a line stands: inside a margin at the sides, under a band kept clear at the top and over one at the
+--     bottom (G.TOP, G.BOTTOM), which rises over the game's action bars and the cast bar where they stand
+--     higher (G.FLOOR). In three rows (top, middle, bottom) and five places across: far left, left, centre,
+--     right, far right. A line at the top or the bottom keeps its edge to the band, one far left or far right its
+--     side, so a long line grows inwards and never off the screen.
+--   * Every story is told like a conversation (G.PATTERNS.dialogue): far left, then far right, back and forth
+--     between the two columns, stepping down from the top to the bottom. The newest line is bright, the one
+--     before it dimmed, the one before that gone: never more than two to read.
+--   * While a story is told, out of a fight, what is not needed then fades away (G.FADE: the quest list, the
+--     party and your own frame), leaving the width of the screen to it; all of it comes back at once when the
+--     story ends or a fight begins. The target, a cast, a prompt and the bars are left alone. A switch: storyClear.
 --   * A line stays as long as it takes to read, by its length.
 --   * What is told is parchment, a thought is pale, what is said out loud is in quotes beside your portrait
 --     (shown and hidden with its line: a 3D portrait does not fade with its frame).
@@ -27,7 +29,17 @@ local N = ns.Narrative
 local G = { slots = {} }
 ns.Stage = G
 
-G.MARGIN = 0.11                  -- the margin all round: this share of the screen's height (a film's black bar)
+G.MARGIN = 0.11                  -- the margin at the sides: this share of the screen's height (a film's black bar)
+G.TOP, G.BOTTOM = 0.14, 0.24     -- the bands kept clear at the top and the bottom: these shares of the height,
+-- and the bottom band higher still where one of these stands higher (the game's action bars, the cast bar)
+G.FLOOR = { "GamepadMainActionBarFramePageUnit", "MainMenuBar", "MainActionBar", "MultiBarBottomLeft",
+            "MultiBarBottomRight", "PlayerCastingBarFrame", "ControllerCamHUD_CastBar" }
+-- what fades while a story is told: the quest list, your frame and your party's (the HUD's party frames fade
+-- themselves, by ns.StoryShade: they set their own alpha as they go)
+G.FADE = { "ObjectiveTrackerFrame", "QuestWatchFrame", "WatchFrame", "ControllerCamHUD_FarmList",
+           "ControllerCamHUD_Compass", "PlayerFrame", "PetFrame", "ControllerCamHUD_player", "ControllerCamHUD_pet",
+           "ControllerCamHUD_vertical", "ControllerCamHUD_vpet", "PartyFrame", "CompactPartyFrame" }
+G.FADING = 0.6                   -- seconds to fade them away
 G.WIDE = 400                     -- a line is at most this wide
 G.SIZE = 14
 G.FACE = 36                      -- your portrait, beside what is said out loud
@@ -56,11 +68,7 @@ G.ACROSS = { [0] = "far left", "left", "centre", "right", "far right" }
 G.DOWN = { "top", "middle", "bottom" }
 G.PATTERNS = {
     dialogue = { { 0, 1 }, { 4, 2 }, { 0, 3 }, { 4, 1 }, { 0, 2 }, { 4, 3 } },
-    column = { { 2, 1 }, { 2, 3 } },
-    diagonal = { { 0, 1 }, { 2, 2 }, { 4, 3 }, { 4, 1 }, { 2, 2 }, { 0, 3 } },
-    wave = { { 0, 1 }, { 1, 3 }, { 3, 1 }, { 4, 3 } },
 }
-G.MONOLOGUE = { "column", "diagonal", "wave" }   -- a tale's ways, one chosen for each telling
 G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 } }
 
 local Num, Try = N.Num, N.Try
@@ -134,22 +142,33 @@ function G.Layout()
     stage:SetScale((scale and scale > 0) and scale or 1)
     local margin = h * G.MARGIN
     G.w, G.h = w, h
-    G.hx, G.hy = (w - 2 * margin) / 2, (h - 2 * margin) / 2
+    G.hx = (w - 2 * margin) / 2
+    G.top = h / 2 - h * G.TOP                                         -- (from the middle of the screen, up)
+    local floor = -(h / 2 - h * G.BOTTOM)                              -- (and down: below the middle)
+    for _, name in ipairs(G.FLOOR) do
+        local f = rawget(_G, name)
+        if ns.ShownPlain(f) then
+            local _, _, t = G.Taken(f)
+            if t and t < 0 and t + G.GAP > floor then floor = t + G.GAP end   -- (in the lower half only)
+        end
+    end
+    G.bottom = -floor
+    G.hy = (G.top + G.bottom) / 2                                     -- (half the room, top to bottom)
     G.wide = math.max(220, math.min(G.WIDE, (2 * G.hx - G.FACE - 10) / 3 - 20))
 end
 
 -- A place on the stage: the point of the line that stands there (its edge to the margin), and where that is
 G.TITLE = 22                     -- room above a line at the top for a tale's name
 function G.Spot(across, down)
-    local hx, hy = G.hx or 500, G.hy or 300
+    local hx, top, bottom = G.hx or 500, G.top or 300, G.bottom or 300
     local h, x = "", 0
     if across == 0 then h, x = "LEFT", -hx + G.FACE + 10
     elseif across == 4 then h, x = "RIGHT", hx
     elseif across == 1 then x = -hx / 2
     elseif across == 3 then x = hx / 2 end
-    local v, y = "", 0
-    if down == 1 then v, y = "TOP", hy - G.TITLE
-    elseif down == 3 then v, y = "BOTTOM", -hy end
+    local v, y = "", (top - bottom) / 2
+    if down == 1 then v, y = "TOP", top - G.TITLE
+    elseif down == 3 then v, y = "BOTTOM", -bottom end
     local point = (v .. h ~= "") and (v .. h) or "CENTER"
     return point, x, y
 end
@@ -163,19 +182,41 @@ function G.Bounds(s)
     return left, left + w, top, top - h
 end
 
--- The way a script is told: its own, a dialogue where nothing in it is a tale, else one of a tale's ways (a
--- different one each time, where the commentary is there to choose)
+-- The way a script is told: its own where it names one, else as a conversation
 function G.PatternOf(script)
     if script.pattern and G.PATTERNS[script.pattern] then return script.pattern end
-    local tale = false
-    for _, line in ipairs(script.lines) do if line.kind == "tale" then tale = true end end
-    if not tale then return "dialogue" end
-    if G.random then
-        return G.MONOLOGUE[math.min(#G.MONOLOGUE, math.floor(G.random() * #G.MONOLOGUE) + 1)]
+    return "dialogue"
+end
+
+---------------------------------------------------------------------------
+-- The screen cleared for a story: what is not needed then fades (G.FADE), and comes back at once
+---------------------------------------------------------------------------
+G.faded, G.shade = {}, 0
+
+local function Clearing()
+    return ns.db and ns.db.storyClear ~= false
+end
+
+-- How much of what fades for a story is still to be seen: 1 all of it, 0 none (for frames that set their own
+-- alpha, the HUD's party frames: they multiply theirs by it)
+function ns.StoryShade() return 1 - (G.shade or 0) end
+
+local function Fade(dt)
+    if not Clearing() then return end
+    G.shade = math.min(1, (G.shade or 0) + (dt or 0) / G.FADING)
+    for _, name in ipairs(G.FADE) do
+        local f = rawget(_G, name)
+        if f and f.SetAlpha and (G.faded[f] or ns.ShownPlain(f)) then
+            if G.faded[f] == nil then G.faded[f] = Num(Try(f.GetAlpha, f)) or 1 end
+            f:SetAlpha(G.faded[f] * (1 - G.shade))
+        end
     end
-    local C = ns.Commentary
-    if C and C.Pick then return C.Pick("stage:monologue", G.MONOLOGUE) end
-    return G.MONOLOGUE[math.random(#G.MONOLOGUE)]
+end
+
+-- All of it back as it was, at once
+function G.Unfade()
+    for f, a in pairs(G.faded) do pcall(f.SetAlpha, f, a) end
+    G.faded, G.shade = {}, 0
 end
 
 -- Where a frame is on screen, from the centre, in the stage's measure: the frame and what it draws around it
@@ -264,6 +305,7 @@ local function Finish(finished)
     if not now then return end
     G.now = nil
     driver:SetScript("OnUpdate", nil)
+    G.Unfade()
     if stage then
         for _, s in ipairs(G.slots) do s:Hide(); s.face:Hide(); s.line = nil end
         stage:Hide()
@@ -326,6 +368,7 @@ local Tick = ns.Protect(function(_, dt)
     end
     if Fighting() then return G.Pause("combat") end
     stage:SetAlpha(ns.ShownPlain(UIParent) and 1 or 0)                 -- (the whole interface hidden: this too)
+    Fade(dt)
     if now.ending then
         local a = 1 - (t - now.ending) / G.OUT
         if a <= 0 then return Finish(true) end
@@ -368,6 +411,7 @@ function G.Pause(why)
     if not now or now.paused then return false end
     now.paused, now.pausedAt, now.calmAt = why or "you", GetTime(), nil
     now.left = now.ending and 0 or math.max(0, (now.hold or 0) - (GetTime() - (now.at or GetTime())))
+    G.Unfade()                                            -- (a fight, or you: everything back at once)
     for _, s in ipairs(G.slots) do s.face:Hide() end
     stage:Hide()
     ns.Note("stage: put away (%s) at line %d", now.paused, now.i)

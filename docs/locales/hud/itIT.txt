@@ -57,6 +57,8 @@ Storie che il tuo personaggio ricorda
 il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, gli torna in mente una storia che gli hanno raccontato, attraversa lo schermo e lascia una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Un combattimento mette via la storia, che poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la narrazione attiva
 Tempo di lettura
 quanto restano sullo schermo ciò che il tuo personaggio dice e pensa, le storie e il dialogo delle missioni, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
+Liberare lo schermo per le storie
+mentre si racconta una storia, fuori dal combattimento, l'elenco delle missioni, i riquadri del gruppo e il tuo svaniscono, così la storia ha tutta la larghezza dello schermo. Tutto torna subito quando la storia finisce o inizia un combattimento. Il bersaglio, un lancio e le barre restano
 Scena del falò
 resta fermo qualche secondo in un accampamento e lo schermo diventa un film per un minuto: la telecamera ti gira intorno, vengono raccontati i tuoi grandi momenti dall'ultimo accampamento (boss, livelli, professioni, nuove cavalcature) e chiudono i benefici dell'accampamento, per classe. Qualsiasi movimento o tasto la interrompe
 Voli: durata e conto alla rovescia
@@ -112,7 +114,7 @@ il nome completo di un giocatore sui riquadri e sulle targhette, cognome compres
 Salute sulla barra del bersaglio
 la salute rimasta (12.3k) e la percentuale sulle barre di bersaglio e focus; un bersaglio compatto mostra solo la percentuale
 Assonnato a riposo
-in una locanda o in città il tuo riquadro sonnecchia: piccole z salgono fluttuando e un tenue chiarore lunare respira intorno (mai in combattimento)
+in una locanda o in una città, dopo circa un minuto fermo, il tuo riquadro sonnecchia: piccole z ne salgono e un tenue chiarore lunare gli respira intorno (un passo o un combattimento lo svegliano)
 Bersaglio
 Bersaglio del bersaglio
 Focus
@@ -699,6 +701,11 @@ i messaggi che vendono oro o servizi con un indirizzo web, e lo stesso messaggio
 Annunci in chat
 reclutamento di gilde e annunci di vendita, acquisto e servizi nei canali pubblici. Tutti li lascia come sono. Una volta fa passare ognuno la prima volta, poi lo nasconde finché non accedi di nuovo o ricarichi; un annuncio quasi identico conta come lo stesso. Nessuno li ferma prima che arrivino in chat. Cercare un gruppo non è un annuncio, e il tuo gruppo, la tua gilda e i tuoi amici non vengono mai nascosti
 elenca i messaggi della chat nascosti come spam di recente
+Link web
+Qualcuno l'ha scritto in chat: aprilo solo se ti fidi di questa persona.
+Ctrl+C lo copia. Incollalo nel tuo browser web.
+Link web cliccabili
+gli indirizzi web in chat diventano link: cliccane uno per averlo in un piccolo riquadro, pronto da copiare (Ctrl+C). Riscrive le righe della chat del gioco: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
 Un volo è un buon momento per farlo.
 Stai giocando da %s.
 È ora di un sorso d'acqua
@@ -1607,7 +1614,9 @@ Mappa di %s, %s
 La mappa del gioco stesso
 Mappa del mondo
 Spedizioni
+Nella guida all'avventura del gioco
 Visto cadere %d volte
+Non ancora visto cadere
 Missione %d
 Boss
 Ancora nulla visto cadere
@@ -2293,6 +2302,7 @@ La prova delle storie è attiva: /cchud storytest off la termina.
 mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora
 ferma la storia in corso e rimanda le storie di mezz'ora
 provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte
+Onore
 Scegli una di queste ricompense:
 Ricompense
 Arrivederci
@@ -2303,11 +2313,16 @@ Oggetti richiesti:
 Continua
 Completa la missione
 Scegli prima la tua ricompensa.
+Attualmente equipaggiato
 Pausa
 Avanti
 Obiettivi della missione
 %d esperienza
 Riprendi
+Premi di nuovo %s per completare la missione.
+Fai di nuovo clic per completare la missione.
+Premi %s per scegliere questa ricompensa.
+Fai clic per scegliere questa ricompensa.
 ottenuto
 ottenuto da un altro oggetto
 non ancora ottenuto

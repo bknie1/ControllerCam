@@ -253,14 +253,15 @@ local function Glance(o)
     if Plainly(UnitIsUnit(o.unit, "target")) then o.edge:Show() else o.edge:Hide() end
     local inRange, checked = true, false
     if UnitInRange then inRange, checked = UnitInRange(o.unit) end
+    local k = ns.StoryShade and ns.StoryShade() or 1         -- (faded away while a story is told: Stage.lua)
     if ns.IsSecret(inRange) or ns.IsSecret(checked) then
         -- the game keeps range secret: it sets the alpha from its own answer, unseen by us
-        if o.SetAlphaFromBoolean and not ns.IsSecret(checked) and checked == false then o:SetAlpha(1)
-        elseif o.SetAlphaFromBoolean then pcall(o.SetAlphaFromBoolean, o, inRange, 1, OUT_OF_RANGE)
-        else o:SetAlpha(1) end
+        if o.SetAlphaFromBoolean and not ns.IsSecret(checked) and checked == false then o:SetAlpha(k)
+        elseif o.SetAlphaFromBoolean then pcall(o.SetAlphaFromBoolean, o, inRange, k, OUT_OF_RANGE * k)
+        else o:SetAlpha(k) end
         return
     end
-    o:SetAlpha((checked and not inRange) and OUT_OF_RANGE or 1)
+    o:SetAlpha(((checked and not inRange) and OUT_OF_RANGE or 1) * k)
 end
 
 ---------------------------------------------------------------------------

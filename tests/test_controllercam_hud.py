@@ -2331,8 +2331,8 @@ class Campfire(unittest.TestCase):
         e.update(12, 0.25)
         self.assertEqual(CF.shown, 0)                                # no camp, no scene
         self.fire(e)
-        e.update(5, 0.25)
-        self.assertEqual(CF.shown, 0)                                # not still for long enough yet
+        e.update(CF.WAIT - 5, 0.25)
+        self.assertEqual(CF.shown, 0)                                # not still for long enough yet (a minute)
         e.update(6, 0.25)
         self.assertEqual(CF.shown, 1)
         self.assertTrue(CF.frame.shown)
@@ -2370,7 +2370,7 @@ class Campfire(unittest.TestCase):
         e.mock.units.player.auras = e.lua.table_from([])            # left it
         e.update(CF.AWAY + 1, 0.25)
         self.fire(e)                                                 # the next camp
-        e.update(11, 0.25)
+        e.update(CF.WAIT + 1, 0.25)
         self.assertEqual(CF.shown, 2)
         e.mock.fire("PLAYER_REGEN_DISABLED")                         # a fight
         self.assertIsNone(CF.scene)
@@ -2384,7 +2384,7 @@ class Campfire(unittest.TestCase):
         e.mock.units.player.auras = e.lua.table_from([T(name="Restful Shelter", icon=2, duration=1800,
                                                         expirationTime=e.g.GetTime() + 1790, auraInstanceID=5)])
         self.assertIn("Restful Shelter", CF.CampReason())
-        e.update(11, 0.25)
+        e.update(CF.WAIT + 1, 0.25)
         self.assertEqual(CF.shown, 1)
         e.update(3, 0.1)
         self.assertEqual(len(g.ORBIT), 0)                            # calm: the camera stays still
@@ -2471,7 +2471,7 @@ class Campfire(unittest.TestCase):
         e.mock.units.player.auras = e.lua.table_from([T(name="Welcoming Campfire", icon=5, duration=60,
                                                         sourceUnit="player", expirationTime=e.g.GetTime() + 60,
                                                         auraInstanceID=4)])
-        e.update(11, 0.25)                                           # sitting, reading its minute count down
+        e.update(CF.WAIT + 1, 0.25)                                  # sitting, reading its minute count down
         self.assertEqual(CF.shown, 1)
         e.update(5, 0.25)
         self.assertIsNotNone(CF.scene)                               # and it plays on
@@ -2484,7 +2484,7 @@ class Campfire(unittest.TestCase):
         welcome = T(name="Welcoming Campfire", icon=5, duration=60, sourceUnit="player",
                     expirationTime=e.g.GetTime() + 60, auraInstanceID=4)
         e.mock.units.player.auras = e.lua.table_from([welcome])
-        e.update(11, 0.25)
+        e.update(CF.WAIT + 1, 0.25)
         e.update(4, 0.25)
         count = CF.frame.count
         self.assertRegex(count.text, r"^Camp benefits in 0:4\d$")
@@ -2516,7 +2516,7 @@ class Campfire(unittest.TestCase):
         self.assertIn("Resting", CF.CampReason())
         self.assertTrue(CF.AtRest())
         self.assertEqual([m.name for m in CF.Company().values()], ["Pablo Bile", "Norkus Sunstrider"])
-        e.update(11, 0.25)
+        e.update(CF.WAIT + 1, 0.25)
         self.assertEqual(CF.shown, 1)                                # lying down at rest: the scene
         e.update(3, 0.25)
         w = CF.frame["with"]
@@ -17361,11 +17361,17 @@ class Sleepy(unittest.TestCase):
 
     def test_your_frame_dozes_where_you_rest(self):
         e = Env()
+        e.lua.execute("SPEED = 7; function GetUnitSpeed() return SPEED end")
         UF = e.ns.UnitFrames
         e.update(1)
         self.assertFalse(UF.sleep.shown)
-        e.mock.state.resting = True                                  # an inn
-        e.update(1)
+        e.mock.state.resting = True                                  # a city, running through it: not resting
+        e.update(UF.DOZE_AFTER + 5)
+        self.assertFalse(UF.sleep.shown)
+        e.g.SPEED = 0                                                # stood still: a minute first
+        e.update(UF.DOZE_AFTER - 5)
+        self.assertFalse(UF.sleep.shown)
+        e.update(6)
         self.assertTrue(UF.sleep.shown)
         f = UF.sleep.f
         self.assertTrue(f.sleepGlow.shown)
@@ -17377,6 +17383,12 @@ class Sleepy(unittest.TestCase):
         self.assertFalse(f.sleepGlow.shown)
         e.mock.state.combat = False
         e.update(1)
+        self.assertTrue(UF.sleep.shown)
+        e.g.SPEED = 7                                                # a step: awake at once
+        e.update(1)
+        self.assertFalse(UF.sleep.shown)
+        e.g.SPEED = 0
+        e.update(UF.DOZE_AFTER + 1)
         self.assertTrue(UF.sleep.shown)
         e.cmd("sleepy off")
         e.update(1)
@@ -23532,7 +23544,7 @@ class Narrative(unittest.TestCase):
             if not on:
                 e.cmd("narrative off")
             c.fire(e)
-            e.update(14, 0.25)
+            e.update(e.ns.Campfire.WAIT + 4, 0.25)
             CF = e.ns.Campfire
             self.assertEqual(CF.shown, 1)
             if on:
@@ -26814,13 +26826,13 @@ class Stories(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
     def inside(self, e, shown):
-        G = e.ns.Stage                                                # inside a margin as tall as a film's bars
-        self.assertAlmostEqual(G.hy, 768 / 2 - 768 * G.MARGIN)
+        G = e.ns.Stage                                                # inside the margin and the bands kept clear
+        self.assertAlmostEqual(G.top, 768 / 2 - 768 * G.TOP)
         for s in shown:
             self.assertGreaterEqual(s["left"], -G.hx - 0.5, s["spot"])
             self.assertLessEqual(s["right"], G.hx + 0.5, s["spot"])
-            self.assertLessEqual(s["top"], G.hy + 0.5, s["spot"])
-            self.assertGreaterEqual(s["bottom"], -G.hy - 0.5, s["spot"])
+            self.assertLessEqual(s["top"], G.top + 0.5, s["spot"])
+            self.assertGreaterEqual(s["bottom"], -G.bottom - 0.5, s["spot"])
 
     def told(self, e, tale):
         """Where each line of a tale stands, told start to finish."""
@@ -26836,32 +26848,31 @@ class Stories(unittest.TestCase):
             e.update(G.Hold(line))
         return spots
 
-    def test_a_tale_cascades_down_the_centre_and_is_remembered(self):
+    def test_a_tale_goes_back_and_forth_between_two_columns_and_is_remembered(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
-        G.random = lambda: 0.0                                        # (the first of a tale's ways)
         tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
         passages = self.passages(tale)
         self.assertTrue(S.Tell(tale, "test"))
         self.assertTrue(G.Playing())
-        self.assertIn("as a column", G.Describe())
+        self.assertIn("as a dialogue", G.Describe())                 # told like a conversation
         e.update(1)
         first = self.showing(e)
         self.assertEqual(len(first), 1)
-        self.assertEqual((first[0]["spot"], first[0]["kind"], first[0]["text"]), ("centre, top", "tale", passages[0]))
+        self.assertEqual((first[0]["spot"], first[0]["kind"], first[0]["text"]), ("far left, top", "tale", passages[0]))
         self.assertEqual(first[0]["title"], tale.title)              # the tale's name over its first passage
         self.assertEqual(first[0]["alpha"], 1)
-        self.assertAlmostEqual(first[0]["left"] + first[0]["right"], 0)   # top middle,
-        self.assertAlmostEqual(first[0]["top"], G.hy - G.TITLE)          # its edge to the margin (its name above)
+        self.assertAlmostEqual(first[0]["top"], G.top - G.TITLE)     # its edge to the band (its name above)
         e.update(G.Hold(passages[0]))
         two = self.showing(e)
-        self.assertEqual([s["spot"] for s in two], ["centre, top", "centre, bottom"])   # then the bottom
-        self.assertAlmostEqual(two[1]["bottom"], -G.hy)
+        self.assertEqual([s["spot"] for s in two], ["far left, top", "far right, middle"])   # across, and down
+        self.assertAlmostEqual(two[1]["right"], G.hx)
         self.assertEqual(two[0]["alpha"], G.OLDER)                    # the one before is dimmed
         e.update(G.Hold(passages[1]))
         e.update(G.Hold(passages[2]))
         four = self.showing(e)
-        self.assertEqual([s["spot"] for s in four], ["centre, top", "centre, bottom"])   # never more than two
+        self.assertEqual([s["spot"] for s in four], ["far left, bottom", "far right, top"])   # never more than two
+        self.assertAlmostEqual(four[0]["bottom"], -G.bottom)
         self.inside(e, four)
         self.assertIsNone(S.Mine().told[tale.key])                    # (not heard until every passage has come up)
         e.update(S.Length(tale))
@@ -26875,55 +26886,71 @@ class Stories(unittest.TestCase):
     def test_a_line_keeps_clear_of_the_fishing_panel_on_a_dark_ground(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
-        G.random = lambda: 0.0                                        # (down the centre: top, then bottom)
         e.lua.execute("""
             local f = CreateFrame("Frame", "ControllerCamHUD_FishPanel", UIParent)
-            f.GetLeft = function() return 482 end
-            f.GetRight = function() return 882 end
+            f.GetLeft = function() return 60 end
+            f.GetRight = function() return 1300 end
             f.GetBottom = function() return 40 end
-            f.GetTop = function() return 160 end
+            f.GetTop = function() return 260 end
             f:Show()""")
-        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) == 5)
         passages = self.passages(tale)
         self.assertTrue(S.Tell(tale, "test"))
         e.update(1)
-        e.update(G.Hold(passages[0]))
-        top, bottom = self.showing(e)
-        self.assertEqual((top["spot"], bottom["spot"]), ("centre, top", "centre, bottom"))
-        self.assertIsNone(top.get("cleared"))                          # clear of it: where it stands
+        e.update(G.Hold(passages[0]) + G.Hold(passages[1]))
+        before, bottom = self.showing(e)
+        self.assertEqual(bottom["spot"], "far left, bottom")
         self.assertEqual(bottom["cleared"], "ControllerCamHUD_FishPanel")   # over it: moved up out of its way
-        self.assertAlmostEqual(bottom["bottom"], 160 - 768 / 2 + G.GAP)
-        self.assertLess(bottom["top"], top["bottom"])                  # (and still under the line before)
+        self.assertAlmostEqual(bottom["bottom"], 260 - 768 / 2 + G.GAP)
         e.g.ControllerCamHUD_FishPanel.Hide(e.g.ControllerCamHUD_FishPanel)
-        e.update(G.Hold(passages[1]))
-        e.update(G.Hold(passages[2]))
-        self.assertAlmostEqual(self.showing(e)[-1]["bottom"], -G.hy)   # put away: the bottom line where it was
+        e.update(G.Hold(passages[2]) + G.Hold(passages[3]) + G.Hold(passages[4]))
+        last = self.showing(e)[-1]
+        self.assertEqual(last["spot"], "far right, bottom")
+        self.assertAlmostEqual(last["bottom"], -G.bottom)              # put away: the bottom line where it was
         shade = G.slots[1].shade
         self.assertEqual(shade.alpha, G.SHADE)                        # a dark ground under every line
         self.assertEqual(e.errors(), [])
 
-    def test_a_tale_cascades_on_a_diagonal_or_in_a_wave_and_the_ways_take_turns(self):
+    def test_lines_keep_over_the_bars_and_the_screen_clears_for_a_story(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
-        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 5)
-        G.random = lambda: 0.5
-        S.Tell(tale, "test")
-        self.assertEqual(self.told(e, tale)[:6], ["far left, top", "centre, middle", "far right, bottom",
-                                                   "far right, top", "centre, middle", "far left, bottom"])
-        e.update(2)
-        G.random = lambda: 0.9
-        S.Tell(tale, "test")
-        self.assertEqual(self.told(e, tale)[:5], ["far left, top", "left, bottom", "right, top",
-                                                   "far right, bottom", "far left, top"])
-        e.update(2)
-        G.random = None                                               # the commentary chooses: never the same twice
-        ways = []
-        for _ in range(4):
-            S.Tell(tale, "test")
-            ways.append(G.now.pattern)
-            G.Stop("test")
-        self.assertTrue(all(a != b for a, b in zip(ways, ways[1:])), ways)
-        self.assertEqual(set(ways), set(G.MONOLOGUE.values()))
+        e.lua.execute("""
+            local bar = CreateFrame("Frame", "GamepadMainActionBarFramePageUnit", UIParent)
+            bar.GetLeft = function() return 550 end
+            bar.GetRight = function() return 816 end
+            bar.GetBottom = function() return 34 end
+            bar.GetTop = function() return 330 end
+            bar:Show()
+            local f = ObjectiveTrackerFrame or CreateFrame("Frame", "ObjectiveTrackerFrame", UIParent)
+            f:Show(); f:SetAlpha(1)
+            ControllerCamHUD_player:Show(); ControllerCamHUD_player:SetAlpha(0.8)
+            ControllerCamHUD_target:Show(); ControllerCamHUD_target:SetAlpha(1)""")
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
+        self.assertTrue(S.Tell(tale, "test"))
+        self.assertAlmostEqual(G.bottom, 768 / 2 - 330 - G.GAP)       # the bottom band over the bars
+        self.assertGreater(G.bottom, 0)
+        e.update(G.FADING + 0.3)
+        g = e.g
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 0)            # the quest list and your frame fade away,
+        self.assertEqual(g.ControllerCamHUD_player.alpha, 0)
+        self.assertEqual(g.ControllerCamHUD_target.alpha, 1)          # your target does not
+        self.assertEqual(e.ns.StoryShade(), 0)                        # (the party frames read this)
+        e.mock.state.combat = True                                    # a fight: all back at once
+        e.update(0.1)
+        self.assertEqual(G.Paused(), "combat")
+        self.assertEqual((g.ObjectiveTrackerFrame.alpha, g.ControllerCamHUD_player.alpha), (1, 0.8))
+        self.assertEqual(e.ns.StoryShade(), 1)
+        e.mock.state.combat = False
+        e.update(G.CALM + G.FADING + 0.5)
+        self.assertEqual(g.ControllerCamHUD_player.alpha, 0)           # the story back: so is the clearing
+        G.Stop("test")                                                # the story over: all back
+        self.assertEqual((g.ObjectiveTrackerFrame.alpha, g.ControllerCamHUD_player.alpha), (1, 0.8))
+        e.cmd("storyclear off")                                       # yours to switch off
+        self.assertTrue(S.Tell(tale, "again"))
+        e.update(G.FADING + 0.3)
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 1)
+        place = e.ns.OptionsLook.PlaceOf(next(d for d in e.ns.settings.values() if d.key == "storyClear"))
+        self.assertEqual((place.page, place.group.head), ("General", "Narrative"))
         self.assertEqual(e.errors(), [])
 
     def test_a_tale_ends_on_a_question_in_the_pale_of_a_thought(self):

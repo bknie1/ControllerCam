@@ -1520,20 +1520,22 @@ function UF:SetDemo(on)
 end
 
 ---------------------------------------------------------------------------
--- At rest (an inn, a city): your frame dozes. Little z's drift up from the top of your health one after
--- another, growing as they rise and fading away, and a soft moonlit glow breathes slowly round your bar. The
--- z's keep their own light, so they show even while the frame itself has faded out of combat. Never in a
--- fight; with Reduce animations the z's stand still.
+-- At rest (an inn, a city) and standing still a while (UF.DOZE_AFTER: running through a city is not rest): your
+-- frame dozes. Little z's drift up from the top of your health one after another, growing as they rise and fading
+-- away, and a soft moonlit glow breathes slowly round your bar. The z's keep their own light, so they show even
+-- while the frame itself has faded out of combat. A step or a fight wakes it at once; with Reduce animations the
+-- z's stand still.
 ---------------------------------------------------------------------------
 ns.RegisterSetting({
     key = "sleepy", kind = "boolean", default = true, command = "sleepy", section = "Frames",
     label = "Sleepy while resting",
-    tip = "in an inn or a city your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (never in a fight)",
+    tip = "in an inn or a city, once you have stood still for about a minute, your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (a step or a fight wakes it)",
 })
 UF.MOON = { 0.70, 0.74, 1.00 }  -- moonlight
 UF.Z_LIFE = 3.3                  -- seconds for a z to rise and fade
 UF.Z_FROM, UF.Z_TO = 9, 18       -- its size as it starts and as it fades
 UF.BREATH = 5                    -- seconds for the glow to breathe in and out
+UF.DOZE_AFTER = 60               -- standing still this long before it dozes
 UF.dozes = 0
 
 local sleep = CreateFrame("Frame", "ControllerCamHUD_Sleep", UIParent)
@@ -1558,7 +1560,16 @@ function UF.Dozing()
     if not (f and f.on and f.health and f.visual) then return nil end
     if ns.Yes(UnitAffectingCombat("player")) then return nil end
     if not (IsResting and ns.Yes(IsResting())) then return nil end
+    if not UF.stillSince or GetTime() - UF.stillSince < UF.DOZE_AFTER then return nil end
     return f
+end
+
+-- Standing still since when (nil while moving; a speed the game does not say counts as still)
+function UF.Still()
+    local ok, v = pcall(GetUnitSpeed or function() return 0 end, "player")
+    v = ok and ns.Plain(v)
+    if type(v) == "number" and v > 0 then UF.stillSince = nil
+    else UF.stillSince = UF.stillSince or GetTime() end
 end
 
 function UF.Doze(f)
@@ -1596,6 +1607,7 @@ doze:SetScript("OnUpdate", ns.Protect(function(_, dt)
     dozeLook = dozeLook + dt
     if dozeLook >= 0.5 then                                  -- (a look at the world twice a second)
         dozeLook = 0
+        UF.Still()
         local f = UF.Dozing()
         if f ~= sleep.f then UF.Doze(f) end
     end

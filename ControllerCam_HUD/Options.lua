@@ -143,7 +143,7 @@ ns.BASIC_OPTIONS = BASIC
 local LAYOUT = {
     { page = "General", groups = {
         { "enabled", "always", "hideBlizzard", "menuReload", "debug" },
-        { head = "Narrative", "narrative", "commentary", "stories", "readingTime" },
+        { head = "Narrative", "narrative", "commentary", "stories", "readingTime", "storyClear" },
         { head = "Water reminder", "hydrate", "hydrateEvery", "hydrateFlight" },
     } },
     { page = "Your frames", groups = {
@@ -203,7 +203,7 @@ local LAYOUT = {
           "xpScale", "skinchat", "skindamagemeter" },
     } },
     { page = "Chat and messages", groups = {
-        { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime" },
+        { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime", "chatLinks" },
         { head = "Names in chat", "Class colours for names in chat", "chatInfo", "chatNames" },
         { head = "Channels", "chatTagGroup", "chatTagGuild", "chatTagPublic", "chatNotices" },
         { head = "Filters", "chatSpam", "chatAds" },

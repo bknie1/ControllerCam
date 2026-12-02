@@ -57,6 +57,8 @@ Historias que recuerda tu personaje
 tu personaje es un aventurero corriente de su pueblo y ha oído cosas: en un vuelo, junto a una hoguera, en una cabalgada larga o mientras el sedal está echado, le vuelve una historia que le contaron, cruza la pantalla y deja una pregunta. También tiene mucho más que decir en voz alta, y pensamientos sobre cada lugar tal como lo vería alguien de su pueblo. Nada se repite hasta que se ha contado lo demás. Un combate aparta la historia y después sigue; /cchud story la pausa o cuenta una ahora, /cchud storylater aplaza las historias media hora. Por ahora solo están escritas en inglés. Necesita la narración activada
 Tiempo de lectura
 cuánto tiempo permanecen en pantalla lo que tu personaje dice y piensa, las historias y la conversación de misión, en porcentaje: 100 es un ritmo pausado, con unos segundos más para una línea que aparece sin esperarla. Más si las líneas se van antes de que las leas, menos si lees rápido
+Despejar la pantalla para las historias
+mientras se cuenta una historia, fuera de combate, la lista de misiones, los marcos de tu grupo y el tuyo se desvanecen para que la historia tenga todo el ancho de la pantalla. Todo vuelve de inmediato cuando la historia termina o empieza un combate. Tu objetivo, un lanzamiento y las barras se quedan
 Escena de la hoguera
 quédate quieto unos segundos en un campamento y la pantalla se vuelve película durante un minuto: la cámara gira a tu alrededor, se cuentan tus grandes momentos desde el último campamento (jefes, niveles, profesiones, monturas nuevas) y cierran los beneficios del campamento, por clase. Cualquier movimiento o botón la termina
 Vuelos: tiempo y cuenta atrás
@@ -112,7 +114,7 @@ el nombre completo de un jugador en los marcos de unidad y las placas de nombre,
 Salud en la barra del objetivo
 la salud restante (12.3k) y el porcentaje en las barras del objetivo y el foco; un objetivo compacto muestra solo el porcentaje
 Somnoliento al descansar
-en una posada o una ciudad tu marco dormita: pequeñas z suben flotando y un suave brillo de luna respira a su alrededor (nunca en combate)
+en una posada o una ciudad, cuando llevas cerca de un minuto quieto, tu marco dormita: pequeñas z suben de él y un suave brillo de luna respira a su alrededor (un paso o un combate lo despiertan)
 Objetivo
 Objetivo del objetivo
 Foco
@@ -699,6 +701,11 @@ se ocultan los mensajes que venden oro o servicios con una dirección web, y el 
 Anuncios del chat
 reclutamiento de hermandades y anuncios de venta, compra y servicios en canales públicos. Todos los deja como están. Una vez deja pasar cada uno la primera vez y luego lo oculta hasta que vuelvas a conectarte o recargues; un anuncio casi idéntico cuenta como el mismo. Ninguno los detiene antes de que lleguen al chat. Buscar grupo no es un anuncio, y tu grupo, tu hermandad y tus amigos nunca se ocultan
 lista los mensajes de chat ocultados como spam recientemente
+Enlace web
+Alguien lo escribió en el chat: ábrelo solo si confías en esa persona.
+Ctrl+C la copia. Pégala en tu navegador web.
+Enlaces web clicables
+las direcciones web del chat se vuelven enlaces: haz clic en una para tenerla en un cuadro pequeño, lista para copiar (Ctrl+C). Reescribe las líneas del chat del juego: si el juego avisa de errores de addons en un campo de batalla o una estancia, desactívalo
 Un vuelo es un buen momento para ello.
 Llevas jugando %s.
 Hora de un sorbo de agua
@@ -1607,7 +1614,9 @@ Mapa de %s, %s
 El mapa del propio juego
 Mapa del mundo
 Mazmorras
+En la guía de aventuras del juego
 Visto caer %d veces
+Aún no se ha visto caer
 Misión %d
 Jefes
 Aún no se ha visto caer nada
@@ -2293,6 +2302,7 @@ El ensayo de historias está activado: /cchud storytest off lo termina.
 pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora
 detiene la historia que se está contando y aplaza las historias media hora
 probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas
+Honor
 Elige una de estas recompensas:
 Recompensas
 Adiós
@@ -2303,11 +2313,16 @@ Objetos necesarios:
 Continuar
 Completar misión
 Elige primero tu recompensa.
+Equipado actualmente
 Pausa
 Siguiente
 Objetivos de la misión
 %d de experiencia
 Reanudar
+Pulsa %s otra vez para completar la misión.
+Haz clic otra vez para completar la misión.
+Pulsa %s para elegir esta recompensa.
+Haz clic para elegir esta recompensa.
 conseguida
 conseguida con otro objeto
 aún no conseguida
