@@ -306,7 +306,16 @@ function READ.gossip(page)
                                             key = "active:" .. tostring(id),
                                             run = function() Try(GI.SelectActiveQuest, id) end }
     end
-    for _, o in ipairs(GI and Try(GI.GetOptions) or {}) do
+    -- the options as the game's window sorts them (by their order index), whatever order the server sent
+    local options = {}
+    for _, o in ipairs(GI and Try(GI.GetOptions) or {}) do options[#options + 1] = o end
+    local sent = {}
+    for _, o in ipairs(options) do sent[#sent + 1] = "option:" .. tostring(o.orderIndex) end
+    table.sort(options, function(a, b) return (Num(a.orderIndex) or 0) < (Num(b.orderIndex) or 0) end)
+    local sorted = {}
+    for _, o in ipairs(options) do sorted[#sorted + 1] = "option:" .. tostring(o.orderIndex) end
+    if table.concat(sent, " ") ~= table.concat(sorted, " ") then page.sent = table.concat(sent, " ") end
+    for _, o in ipairs(options) do
         local id, order = o.gossipOptionID, o.orderIndex
         page.answers[#page.answers + 1] = { text = Str(o.name), icon = Str(o.icon) or Num(o.icon) or T.ICON.gossip,
             key = "option:" .. tostring(order), key2 = "optionid:" .. tostring(id),
@@ -384,7 +393,45 @@ function T.Read(kind, window)
         if a.text then kept[#kept + 1] = a end
     end
     page.answers = kept
+    T.InGameOrder(page, kind, window)
     return page
+end
+
+-- Our answers in the order of the game's own list, top to bottom, so the d-pad moves the game's cursor and our
+-- light the same way: the gossip window's list (its data: every row, scrolled into sight or not), or the greeting
+-- page's quest buttons by where they stand. An answer the game's list doesn't have keeps its place after them
+-- (the goodbye last).
+function T.InGameOrder(page, kind, window)
+    local game, from = T.GameKeys(kind, window)
+    local rank = {}
+    for i, row in ipairs(game) do
+        for _, k in ipairs(row) do if rank[k] == nil then rank[k] = i end end
+    end
+    local ranked, rest = {}, {}
+    for i, a in ipairs(page.answers) do
+        local words = T.WordsKey(a.text)
+        local r = (a.key and rank[a.key]) or (a.key2 and rank[a.key2]) or (words and rank[words])
+        if r then ranked[#ranked + 1] = { a = a, r = r, i = i } else rest[#rest + 1] = a end
+    end
+    table.sort(ranked, function(x, y) if x.r ~= y.r then return x.r < y.r end return x.i < y.i end)
+    local function Keys(list)
+        local out = {}
+        for _, a in ipairs(list) do out[#out + 1] = tostring(a.key or (a.leave and "goodbye") or "?") end
+        return table.concat(out, " ")
+    end
+    local before = Keys(page.answers)
+    local out = {}
+    for _, x in ipairs(ranked) do out[#out + 1] = x.a end
+    for _, a in ipairs(rest) do out[#out + 1] = a end
+    page.answers = out
+    local after = Keys(out)
+    if before ~= after and T.Log then T.Log("answers put in the game's order (" .. from .. "): " .. after) end
+    local shown = {}
+    for i = 1, math.min(#game, 16) do shown[i] = game[i][1] end
+    T.order = ("answers top to bottom: ours %s%s%s; the game's list (%s) %s"):format(after,
+        page.sent and (" (the options as the API sent them: " .. page.sent .. ")") or "",
+        before ~= after and (" (before the game's list put them in order: " .. before .. ")") or "",
+        from, #game > 0 and table.concat(shown, " ") or "none read")
 end
 
 -- The reward you take: yours (a click), else the one the game's cursor picked in its window, else the only one
@@ -1141,19 +1188,29 @@ end
 
 -- Each greyed while it can do nothing; Pause says Resume while paused (ours, or Spoken's voice)
 function T.Buttons()
-    if not dock then return end
+    if not dock or not T.beats then return end
     local S = ns.TalkSpoken
     local back, pause, nextB, all = unpack(dock.ours)
+    -- the d-pad's key beside each while the d-pad is theirs (with the controller); only their names otherwise
+    local keyed = T.dpadOwner == "ours"
+    local function Label(b, key, text)
+        local glyph = keyed and Glyph(key) or ""
+        b.label:SetText(glyph ~= "" and (glyph .. " " .. text) or text)
+    end
+    local paused
+    if T.voiced and S then paused = S.Paused() else paused = T.paused end
+    Label(back, "PADDLEFT", L["Back"])
+    Label(pause, "PADDDOWN", paused and L["Resume"] or L["Pause"])
+    Label(nextB, "PADDRIGHT", L["Next"])
+    Label(all, "PADDUP", L["Show all"])
     if T.voiced and S then
         Able(back, true)
-        pause.label:SetText(S.Paused() and L["Resume"] or L["Pause"])
         Able(pause, true)
         Able(nextB, true)
         Able(all, not T.all and #T.beats > 1)
         return
     end
     Able(back, T.beat > 1 or T.all)
-    pause.label:SetText(T.paused and L["Resume"] or L["Pause"])
     Able(pause, not T.all and #T.beats > 1)
     Able(nextB, not T.all)
     Able(all, not T.all and #T.beats > 1)
@@ -1224,6 +1281,7 @@ function T.Tick(dt)
         T.Cover(T.window)
         T.Mirror()
         T.MouseLook()
+        T.DPadLook()
         if T.voiced then T.Buttons() end         -- (Spoken's pause can change from its own keys)
     end
 end
@@ -1269,18 +1327,21 @@ local function ButtonWords(b)
 end
 
 -- What a button of the game's stands for, in the keys our answers and rewards carry
+local function KeyOfData(data)
+    local info = type(data) == "table" and data.info
+    if type(info) ~= "table" then return nil end
+    if data.availableQuestButton then return "avail:" .. tostring(info.questID) end
+    if data.activeQuestButton then return "active:" .. tostring(info.questID) end
+    if data.titleOptionButton then
+        return "option:" .. tostring(info.orderIndex), "optionid:" .. tostring(info.gossipOptionID)
+    end
+end
+
 local function KeyOf(b)
     if type(b) ~= "table" then return nil end
     if type(b.GetElementData) == "function" then
-        local data = Try(b.GetElementData, b)
-        local info = type(data) == "table" and data.info
-        if type(info) == "table" then
-            if data.availableQuestButton then return "avail:" .. tostring(info.questID) end
-            if data.activeQuestButton then return "active:" .. tostring(info.questID) end
-            if data.titleOptionButton then
-                return "option:" .. tostring(info.orderIndex), "optionid:" .. tostring(info.gossipOptionID)
-            end
-        end
+        local key, key2 = KeyOfData(Try(b.GetElementData, b))
+        if key then return key, key2 end
     end
     local id = Num(Try(b.GetID, b))
     if b.isActive ~= nil and id then
@@ -1290,6 +1351,80 @@ local function KeyOf(b)
     if (b.type == "choice" or b.type == "reward" or b.type == "required") and id then return b.type .. ":" .. id end
 end
 T.KeyOf = KeyOf
+
+-- The game's own list of what can be said, top to bottom: each row's keys (what it stands for, and its words, for
+-- a row whose data this client shapes otherwise); and where it was read from. The gossip window's list data first
+-- (every row, scrolled into sight or not); else its buttons as they stand on screen, top to bottom.
+local function WordsKey(text)
+    local w = Clean(text)
+    return w and ("words:" .. w) or nil
+end
+T.WordsKey = WordsKey
+
+local function ByPlace(buttons)
+    local found = {}
+    for i, b in ipairs(buttons) do
+        if type(b) == "table" and Try(b.IsShown, b) then
+            local key, key2 = KeyOf(b)
+            local row = { key, key2, WordsKey(ButtonWords(b)) }
+            if next(row) then found[#found + 1] = { row = row, top = Num(Try(b.GetTop, b)), i = i } end
+        end
+    end
+    table.sort(found, function(x, y)
+        if x.top and y.top and x.top ~= y.top then return x.top > y.top end
+        return x.i < y.i
+    end)
+    local rows = {}
+    for _, f in ipairs(found) do
+        local row = {}
+        for k = 1, 3 do if f.row[k] then row[#row + 1] = f.row[k] end end
+        rows[#rows + 1] = row
+    end
+    return rows
+end
+
+local function Numbered(prefix)
+    local out = {}
+    for i = 1, 32 do
+        local b = Game(prefix .. i)
+        if type(b) ~= "table" then break end
+        out[#out + 1] = b
+    end
+    return out
+end
+
+function T.GameKeys(kind, window)
+    if kind == "gossip" then
+        local panel = type(window) == "table" and window.GreetingPanel
+        local box = type(panel) == "table" and panel.ScrollBox
+        local list = type(box) == "table" and Try(box.GetDataProvider, box)
+        if type(list) == "table" then
+            local n = Num(Try(list.GetSize, list)) or (type(list.collection) == "table" and #list.collection) or 0
+            local rows = {}
+            for i = 1, n do
+                local data = Try(list.Find, list, i)
+                if data == nil and type(list.collection) == "table" then data = list.collection[i] end
+                local info = type(data) == "table" and type(data.info) == "table" and data.info or {}
+                local key, key2 = KeyOfData(data)
+                local row = {}
+                for _, k in ipairs({ key or false, key2 or false, WordsKey(info.name or info.title) or false }) do
+                    if k then row[#row + 1] = k end
+                end
+                if #row > 0 then rows[#rows + 1] = row end
+            end
+            if #rows > 0 then return rows, "its gossip list, " .. n .. " rows" end
+        end
+        local frames = type(box) == "table" and Try(box.GetFrames, box)
+        if type(frames) == "table" and #frames > 0 then
+            return ByPlace(frames), "its gossip rows on screen"
+        end
+        return ByPlace(Numbered("GossipTitleButton")), "its gossip buttons on screen"
+    end
+    if kind == "greeting" then
+        return ByPlace(Numbered("QuestTitleButton")), "its quest buttons"
+    end
+    return {}, "not a list page"
+end
 
 -- Where each reward goes, as the game's own reward buttons stand in its (invisible) window: their rows and
 -- columns read from where they are, so the game's cursor moves over ours the way it moves over its own. A reward
@@ -1604,6 +1739,7 @@ function T.Watch(dt)
         end
         T.held[key] = down
     end
+    T.DPadWatch()
     local p = T.press
     if not p then return end
     if T.events ~= p.events or not rawequal(T.page, p.page) then
@@ -1685,6 +1821,118 @@ local function Unload(f)
 end
 
 -- Give the game's window back as it was, and put ours away
+---------------------------------------------------------------------------
+-- The d-pad while the NPC is still speaking: left Back, right Next, up Show all, down Pause (Resume); with
+-- Spoken voicing them, its voice (as our buttons). Once the words are all there (and Spoken is quiet) the d-pad
+-- is the game's cursor's again, over the answers; a fight, the window closing, or mouse and keyboard give it
+-- back at once.
+-- Taken by key bindings of our own while it is ours (ns.PadKeys), and watched besides (ns.KeyHeld): the game's
+-- own window navigation may come before an addon's bindings, and the debug report says which of the two heard
+-- each press. The left stick is watched too, to learn whether it moves the game's cursor over the answers on
+-- this client (then the d-pad could stay ours all through).
+---------------------------------------------------------------------------
+T.DPAD = { PADDLEFT = "back", PADDRIGHT = "next", PADDUP = "all", PADDDOWN = "pause" }
+T.DPAD_KEYS = { "PADDLEFT", "PADDRIGHT", "PADDUP", "PADDDOWN" }
+T.DPAD_ECHO = 0.25             -- a press the binding took is not taken again as seen held this soon after
+
+-- Whether the NPC is still speaking: words still to come (paused or not), the last ones still being read (their
+-- reading time not yet over), or Spoken's voice still on them
+function T.Speaking()
+    if not T.page then return false end
+    local S = ns.TalkSpoken
+    if T.voiced and S then
+        if Try(S.Speaking) or Try(S.Paused) then return true end
+    end
+    if T.all or not T.beats or #T.beats == 0 then return false end
+    if (T.beat or 1) < #T.beats then return true end
+    return (T.t or 0) < T.Hold(T.beats[#T.beats] or "")
+end
+
+-- Who has the d-pad: "ours" (the voice controls) or "the game's" (its cursor, over the answers)
+function T.DPadOwner()
+    if not T.page or not (ns.IsGamepadUI and ns.IsGamepadUI()) or ns.Yes(Call("InCombatLockdown")) then
+        return "the game's"
+    end
+    return T.Speaking() and "ours" or "the game's"
+end
+
+function T.DPad(key, how)
+    local what = T.DPAD[key]
+    if not what then return end
+    T.dpadHeard = T.dpadHeard or { binding = 0, held = 0 }
+    if how == "binding" then
+        T.dpadBoundAt = T.dpadBoundAt or {}
+        T.dpadBoundAt[key] = Num(Try(GetTime)) or 0
+    end
+    T.dpadHeard[how] = (T.dpadHeard[how] or 0) + 1
+    T.Log(("d-pad %s (%s): %s"):format(key, how == "binding" and "by our binding" or "seen held", what))
+    if what == "back" then T.Back()
+    elseif what == "next" then T.Next()
+    elseif what == "all" then T.All()
+    else T.Pause() end
+    T.Buttons()
+end
+
+-- Each look: the bindings set or cleared as the owner changes, the buttons' keys shown with it
+function T.DPadLook(off)
+    local owner = off and "the game's" or T.DPadOwner()
+    if owner ~= T.dpadOwner then
+        T.dpadOwner = owner
+        T.Log(owner == "ours" and "the d-pad: ours (Back, Next, Show all, Pause) while the NPC speaks"
+              or "the d-pad: the game's cursor's, over the answers")
+        T.Buttons()
+    end
+    if owner == "ours" and not T.dpadKeys and ns.PadKeys then
+        T.dpadKeys = ns.PadKeys("Talk", T.DPAD_KEYS, function(key) T.DPad(key, "binding") end, function()
+            T.dpadOwner = "the game's"                  -- (a fight: the bindings are already cleared)
+            T.Buttons()
+        end)
+    end
+    if T.dpadKeys then T.dpadKeys:Set(owner == "ours") end
+end
+
+-- Each frame: the d-pad watched while it is ours (a press the game's navigation kept from our binding), and the
+-- left stick against the game's cursor
+function T.DPadWatch()
+    T.dpadHeld = T.dpadHeld or {}
+    local ours = T.dpadOwner == "ours"
+    local now = Num(Try(GetTime)) or 0
+    for _, key in ipairs(T.DPAD_KEYS) do
+        local down = ns.KeyHeld(key) and true or false
+        if ours and down and not T.dpadHeld[key] then
+            local bound = T.dpadBoundAt and T.dpadBoundAt[key]
+            if not (bound and now - bound < T.DPAD_ECHO) then T.DPad(key, "held") end
+        end
+        T.dpadHeld[key] = down
+    end
+    local G = Game("C_GamePad")
+    if type(G) ~= "table" or type(G.GetDeviceMappedState) ~= "function" then return end
+    local state = Try(G.GetDeviceMappedState, Try(G.GetActiveDeviceID))
+    local stick = type(state) == "table" and type(state.sticks) == "table" and state.sticks[1]
+    local x = type(stick) == "table" and Num(stick.x)
+    local y = type(stick) == "table" and Num(stick.y)
+    local pushed = x and y and (x * x + y * y) > 0.36
+    if pushed and not T.stickAt then
+        T.stickAt = { cursor = CursorButton() }
+        T.stickPushed = (T.stickPushed or 0) + 1
+    elseif pushed and T.stickAt and not T.stickAt.moved and not rawequal(CursorButton(), T.stickAt.cursor) then
+        T.stickAt.moved = true
+        T.stickMoved = (T.stickMoved or 0) + 1
+        T.Log("the left stick moved the game's cursor")
+    elseif not pushed then
+        T.stickAt = nil
+    end
+end
+
+function T.DescribeDPad()
+    local h = T.dpadHeard or {}
+    local stick = (T.stickPushed or 0) == 0 and "not pushed yet"
+        or ("pushed %d times, the game's cursor moved with it %d"):format(T.stickPushed, T.stickMoved or 0)
+    return ("the d-pad: %s; its presses heard %d by our binding, %d seen held; left stick %s"):format(
+        T.dpadOwner == "ours" and "ours (Back, Next, Show all, Pause) while the NPC speaks"
+            or "the game's cursor's, over the answers", h.binding or 0, h.held or 0, stick)
+end
+
 function T.GiveBack()
     for _, name in pairs(T.WINDOWS) do
         if ns.IsBlizzardFaded(name) then ns.SetBlizzardFaded(name, false) end
@@ -1700,6 +1948,7 @@ function T.GiveBack()
     T.Preview(nil)
     T.ShowOther(nil)
     T.mouseItem = nil
+    T.DPadLook(true)
     T.press, T.cursor, T.onWhat, T.onWhich = nil, nil, nil, nil
     T.held = {}
     if dock then
@@ -1832,6 +2081,7 @@ function T.Describe()
             T.PointerHidden() and "faded" or "as the game has it", T.previews or 0, T.shownPreviews or 0,
             T.preview and (", showing " .. tostring(T.preview.r.key) .. " by " .. tostring(T.preview.by)) or "")
         .. (T.layers and ("; " .. T.layers) or "") .. (T.grid and ("; rewards laid out " .. T.grid) or "")
+        .. (T.order and ("; " .. T.order) or "") .. "; " .. T.DescribeDPad()
 end
 
 -- Which window the game gives the controller to (its frame manager, only read)
