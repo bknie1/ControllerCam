@@ -28456,7 +28456,8 @@ class QuestTalk(unittest.TestCase):
         self.assertIsNone(e.TQ.reward)                                            # two to choose from, none chosen
         self.assertEqual(plain(T.think.warn.text), "Choose your reward first.")
         self.click(T["items"][2])
-        self.assertTrue(T["items"][2].lit.shown)
+        self.assertTrue(T["items"][2].ring.shown)                               # picked: ringed in gold
+        self.assertEqual(plain(T.think.warn.text), "")                           # (the warning answered)
         self.click(T.rows[1])
         self.assertEqual(e.TQ.reward, 2)
         e.g.QuestInfoFrame.itemChoice = 1                                         # or the one picked in the game's window
@@ -28727,6 +28728,220 @@ class QuestTalk(unittest.TestCase):
         self.assertIn("quest talk", [s[1] for s in e.ns.Debug.SECTIONS.values()])
         self.assertIn("open detail (QuestFrame)", e.T.Describe())
         self.assertEqual(e.ns.RunCheck(False)[0], 0)
+        self.assertEqual(e.errors(), [])
+
+    # Our own tooltip, with the game's calls as a tooltip has them: each fills it with three lines
+    def own_tip(self, e):
+        tip = e.ns.Tooltip.Own()
+        e.lua.execute(r"""
+            local tip = ControllerCamHUD_Tip
+            tip.SetOwner = function(self, owner, anchor) self.owner, self.anchor, self.n, self.added = owner, anchor, 0, {} end
+            tip.NumLines = function(self) return self.n or 0 end
+            tip.SetQuestItem = function(self, kind, i) self.quest = kind .. ":" .. i; self.n = 3 end
+            tip.AddLine = function(self, line) self.added[#self.added + 1] = line; self.n = (self.n or 0) + 1 end
+        """)
+        return tip
+
+    def test_every_reward_previews_in_our_own_tooltip_under_the_mouse(self):
+        e = self.env()
+        e.lua.execute('for i = 1, 9 do TQ.rewards[i] = { "Bread " .. i, "Interface\\\\Icons\\\\INV_Misc_Food_11", i } end')
+        self.open(e)
+        T, g = e.T, e.g
+        tip = self.own_tip(e)
+        items = [i for i in T["items"].values() if i.reward and i.shown]
+        self.assertEqual(len(items), 11)                                          # two choices and nine more:
+        self.assertEqual(items[10].reward.key, "reward:9")                       # the second row too
+        for it in items:
+            self.assertGreater(it.level, T.say.GetFrameLevel(T.say))
+            it.scripts["OnEnter"](it)
+            self.assertTrue(tip.shown)
+            self.assertTrue(e.same(tip.owner, it))
+            self.assertEqual(tip.quest, it.reward.key)                             # filled by the game's own call
+            it.scripts["OnLeave"](it)
+            self.assertFalse(tip.shown)
+        coin = T.say.coinHit                                                      # the money and experience too
+        self.assertTrue(coin.shown)
+        coin.scripts["OnEnter"](coin)
+        self.assertTrue(tip.shown)
+        self.assertIn("450", " ".join(plain(l) for l in tip.added.values()))
+        coin.scripts["OnLeave"](coin)
+        self.assertFalse(tip.shown)
+        self.assertIsNone(g.GameTooltip.owned)                                    # the game's own tooltip untouched
+        self.assertIn("mouse over choice:1 (Stonefield Boots): tooltip asked, filled by the game true, shown true",
+                      " ".join(T.log.values()))
+        self.assertIn("reward previews asked 12, shown 12", T.Describe())
+        e.mock.focus = items[3]                                                   # what the mouse is over, logged
+        e.update(0.2)
+        self.assertIn("mouse over reward reward:2", " ".join(T.log.values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_ours_stays_above_the_mouse_cover_whatever_the_windows_strata(self):
+        e = self.env()
+        self.open(e)
+        T, g = e.T, e.g
+        self.assertEqual(T.stage.strata, "DIALOG")                                # the window below ours: as it was
+        g.QuestFrame.SetFrameStrata(g.QuestFrame, "DIALOG")                       # ours at its strata: the cover
+        e.update(0.2)                                                             # would lie over our rewards
+        self.assertEqual(T.cover.strata, "DIALOG")
+        self.assertEqual(T.stage.strata, "FULLSCREEN")
+        self.assertEqual(T.dock.strata, "FULLSCREEN")
+        self.assertIn("the game's window in DIALOG", T.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_the_controllers_cursor_previews_the_reward_it_is_on_with_what_you_wear(self):
+        e = self.env()
+        e.lua.execute(r"""
+            C_Item = C_Item or {}
+            C_Item.GetItemInfoInstant = function(link) return 9, "Armor", "Cloth", "INVTYPE_FEET" end
+            function GetQuestItemLink(kind, i) return "|Hitem:9|h[Stonefield Boots]|h" end
+            function GetInventorySlotInfo(slot) return slot == "FeetSlot" and 8 or 1 end
+            function GetInventoryItemLink(unit, id) return id == 8 and "|Hitem:7|h[Old Boots]|h" or nil end
+        """)
+        e.mock.cvars["alwaysCompareItems"] = "1"
+        self.open(e, "reward")
+        T, TQ, g = e.T, e.TQ, e.g
+        tip = self.own_tip(e)
+        worn = T.CompareTip(1)
+        e.lua.execute(r"""
+            local c = ControllerCamHUD_TipCompare1
+            c.SetOwner = function(self, owner) self.owner = owner end
+            c.SetInventoryItem = function(self, unit, slot) self.slot = slot end
+        """)
+        TQ.cursor = TQ.Button(e.lua.table(type="choice"), None, 2)                 # the game's cursor on a choice
+        e.update(0.2)
+        self.assertTrue(tip.shown)
+        self.assertEqual(tip.quest, "choice:2")
+        self.assertEqual(T.preview.by, "cursor")
+        self.assertTrue(worn.shown)                                               # beside it, what you wear there
+        self.assertEqual(worn.slot, 8)
+        self.assertEqual(plain(worn.head.text), "Currently equipped")
+        self.assertIn("1 worn compared", " ".join(T.log.values()))
+        TQ.cursor = g.QuestFrameCompleteQuestButton                               # off it: put away
+        e.update(0.2)
+        self.assertFalse(tip.shown)
+        self.assertFalse(worn.shown)
+        e.mock.cvars["alwaysCompareItems"] = "0"                                  # with the mouse, no compare asked
+        e.mock.cvars["InputDeviceInterfaceStyle"] = "0"
+        it = [i for i in T["items"].values() if i.reward and i.reward.key == "choice:1"][0]
+        it.scripts["OnEnter"](it)
+        self.assertTrue(tip.shown)
+        self.assertFalse(worn.shown)
+        self.assertIsNone(g.GameTooltip.owned)
+        g.QuestFrame.Hide(g.QuestFrame)                                          # closed: the preview with it
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        self.assertFalse(tip.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_rewards_stand_as_the_games_buttons_do_and_the_preview_beside_the_panel(self):
+        e = self.env()
+        e.lua.execute(r"""                                -- the game's grid: two choices side by side, bread under the first
+            local function At(b, kind, id, top, left)
+                b.type = kind
+                b.GetID = function() return id end
+                b.GetTop = function() return top end
+                b.GetLeft = function() return left end
+            end
+            At(QuestInfoRewardsFrameQuestInfoItem1, "choice", 1, 300, 40)
+            At(QuestInfoRewardsFrameQuestInfoItem2, "choice", 2, 301, 200)
+            At(QuestInfoRewardsFrameQuestInfoItem3, "reward", 1, 250, 41)
+        """)
+        self.open(e)
+        T = e.T
+        items = {i.reward.key: i for i in T["items"].values() if i.reward and i.shown}
+        x = {k: i.points[1][4] for k, i in items.items()}
+        y = {k: i.points[1][5] for k, i in items.items()}
+        self.assertEqual(y["choice:1"], y["choice:2"])                           # side by side,
+        self.assertGreater(x["choice:2"], x["choice:1"])
+        self.assertEqual(x["reward:1"], x["choice:1"])                           # the bread under the first
+        self.assertLess(y["reward:1"], y["choice:1"])
+        self.assertEqual(plain(items["choice:1"].name.text), "Stonefield Boots")  # each with its name
+        self.assertIn("rewards laid out the game's: 2 rows, 2 columns", T.Describe())
+        tip = self.own_tip(e)
+        it = items["choice:2"]
+        it.scripts["OnEnter"](it)
+        self.assertEqual(tip.points[1][1], "TOPLEFT")                            # beside our panel, not over it
+        self.assertTrue(e.same(tip.points[1][2], T.say))
+        self.assertEqual(tip.points[1][3], "TOPRIGHT")
+        it.scripts["OnLeave"](it)
+        e.lua.execute("ControllerCamHUD_Talk_SayRight = 1900")
+        T.say.GetRight = e.lua.eval("function() return 1900 end")
+        e.g.UIParent.GetWidth = e.lua.eval("function() return 2000 end")
+        it.scripts["OnEnter"](it)                                                # no room on the right: the left
+        self.assertEqual(tip.points[1][1], "TOPRIGHT")
+        self.assertEqual(tip.points[1][3], "TOPLEFT")
+        self.assertEqual(e.errors(), [])
+
+    def test_another_button_in_the_window_shows_over_our_panel_while_the_cursor_is_on_it(self):
+        e = self.env()
+        self.open(e)
+        T, TQ, g = e.T, e.TQ, e.g
+        e.lua.execute(r"""                                -- another addon's round button on the quest window
+            TQ.other = CreateFrame("Button", nil, QuestFrame)
+            TQ.other.icon = TQ.other:CreateTexture()
+            TQ.other.icon:SetTexture(5341597)
+            TQ.other.Click = function() TQ.otherClicked = (TQ.otherClicked or 0) + 1 end
+            GameTooltipTextLeft1 = GameTooltip:CreateFontString()
+            GameTooltipTextLeft1:SetText("Open in Azeroth's Compendium")
+            GameTooltip:SetOwner(TQ.other, "ANCHOR_LEFT")                   -- (its own tooltip, as it shows it)
+            GameTooltip:Show()
+        """)
+        TQ.cursor = TQ.other
+        e.update(0.2)
+        chip = T.say.other
+        self.assertTrue(chip.shown)
+        self.assertEqual(plain(chip.text.text), "Open in Azeroth's Compendium")
+        self.assertEqual(chip.icon.texture, 5341597)
+        self.assertTrue(T.PointerHidden())                                      # ours shows where the cursor is
+        self.assertIn("another button in the window", " ".join(T.log.values()))
+        chip.scripts["OnMouseUp"](chip)                                          # and the mouse can press it
+        self.assertEqual(TQ.otherClicked, 1)
+        TQ.cursor = g.QuestFrameAcceptButton
+        e.update(0.2)
+        self.assertFalse(chip.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_reward_is_picked_then_a_second_press_completes_the_quest(self):
+        e = self.env()
+        self.open(e, "reward")
+        T, TQ, g, keys = e.T, e.TQ, e.g, e.mock.keysDown
+        items = {i.reward.key: i for i in T["items"].values() if i.reward and i.shown}
+        boots = items["choice:1"]
+        boots.scripts["OnEnter"](boots)                                           # the mouse: what a click does
+        self.assertEqual(plain(T.think.warn.text), "Click to choose this reward.")
+        self.click(boots)
+        self.assertTrue(boots.ring.shown and boots.pick.shown)                   # picked,
+        self.assertTrue(boots.lit.shown)                                         # and the mouse still on it
+        self.assertEqual(plain(T.think.warn.text), "Click again to complete the quest.")
+        self.assertIsNone(TQ.reward)
+        self.click(boots)                                                         # the second click completes it
+        self.assertEqual(TQ.reward, 1)
+        boots.scripts["OnLeave"](boots)
+        self.assertEqual(plain(T.think.warn.text), "")
+
+        e = self.env()                                                            # the controller, the game's window
+        self.open(e, "reward")
+        T, TQ, g, keys = e.T, e.TQ, e.g, e.mock.keysDown
+        cloak = [i for i in T["items"].values() if i.reward and i.reward.key == "choice:2"][0]
+        TQ.cursor = TQ.Button(e.lua.table(type="choice"), None, 2)
+        e.update(0.2)
+        self.assertTrue(cloak.lit.shown)
+        self.assertFalse(cloak.ring.shown)
+        self.assertTrue(plain(T.think.warn.text).endswith("to choose this reward."))
+        keys["PAD1"] = True                                                       # the game picks it in its window
+        e.update(0.05)
+        keys["PAD1"] = False
+        g.QuestInfoFrame.itemChoice = 2
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertTrue(cloak.ring.shown)
+        self.assertTrue(plain(T.think.warn.text).endswith("again to complete the quest."))
+        self.assertIsNone(TQ.reward)                                              # the first press only picks
+        keys["PAD1"] = True                                                       # the second: should the game let
+        e.update(0.05)                                                            # it fall, it is given for it
+        keys["PAD1"] = False
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.reward, 2)
+        self.assertIn("was picked, the quest completed", " ".join(T.log.values()))
         self.assertEqual(e.errors(), [])
 
 

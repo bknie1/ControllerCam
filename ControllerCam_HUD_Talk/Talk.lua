@@ -56,7 +56,8 @@ T.YOU_SAY = 1.4                -- your lips move this long when you answer
 T.NAME, T.WORDS, T.SMALL = 17, 15, 12   -- text sizes
 T.ROW = 24                     -- an answer's height
 T.ITEM = 30                    -- a reward's side
-T.PER_ROW = 10                 -- rewards in a row, at most
+T.PER_ROW = 2                  -- rewards in a row, as the game's window has them (T.Grid reads its own)
+T.TIP_ROOM = 300               -- the room a reward's preview needs beside the panel
 T.BUTTON_W, T.BUTTON_H = 64, 20
 T.BEAT = 220                   -- a few sentences at a time: at most this many letters
 T.PACE, T.BREATH = 17, 1.8     -- reading: letters a second, and this long besides,
@@ -207,7 +208,64 @@ local function Items(list, kind, count, choice)
         local name, icon, n, quality, usable = Call("GetQuestItemInfo", kind, i)
         list[#list + 1] = { name = Str(name), icon = Str(icon) or Num(icon) or T.ICON.npc, count = Num(n) or 1,
                             quality = Num(quality), usable = usable ~= false, kind = kind, index = i,
-                            choice = choice or nil, key = kind .. ":" .. i }
+                            choice = choice or nil, key = kind .. ":" .. i, item = true }
+    end
+end
+
+-- The currencies a quest pays (the game's own call for them, where this client has it)
+local function Currencies(list)
+    for i = 1, Num(Call("GetNumRewardCurrencies")) or 0 do
+        local name, icon, n = Call("GetQuestCurrencyInfo", "reward", i)
+        local offer = Game("C_QuestOffer")
+        if not name and type(offer) == "table" then
+            local info = Try(offer.GetQuestRewardCurrencyInfo, "reward", i)
+            if type(info) == "table" then name, icon, n = info.name, info.texture, info.totalRewardAmount end
+        end
+        if Str(name) then
+            list[#list + 1] = { name = Str(name), icon = Str(icon) or Num(icon) or T.ICON.npc, count = Num(n) or 1,
+                                usable = true, kind = "currency", index = i, key = "currency:" .. i }
+        end
+    end
+end
+
+-- The spells a quest teaches: by the newer call (spell ids for the quest) or the older one (one at a time)
+local function Spells(list)
+    local QI, quest = Game("C_QuestInfoSystem"), Num(Call("GetQuestID"))
+    if type(QI) == "table" and quest and type(QI.GetQuestRewardSpells) == "function" then
+        for _, id in ipairs(Try(QI.GetQuestRewardSpells, quest) or {}) do
+            local info = Try(QI.GetQuestRewardSpellInfo, quest, id)
+            info = type(info) == "table" and info or {}
+            local name = Str(info.name) or Str(Call("GetSpellInfo", id))
+            if name then
+                list[#list + 1] = { name = name, icon = Str(info.texture) or Num(info.texture) or T.ICON.npc, count = 1,
+                                    usable = true, kind = "spell", spellID = Num(id), key = "spell:" .. tostring(id) }
+            end
+        end
+        return
+    end
+    local n = Num(Call("GetNumRewardSpells"))
+    for i = 1, n or 1 do
+        local icon, name, _, _, _, _, _, _, id = Call("GetRewardSpell", n and i or nil)
+        if Str(name) then
+            list[#list + 1] = { name = Str(name), icon = Str(icon) or Num(icon) or T.ICON.npc, count = 1, usable = true,
+                                kind = "spell", index = i, spellID = Num(id), key = "spell:" .. i }
+        end
+    end
+end
+
+-- A profession's skill points, and honor
+local function Points(list)
+    local name, icon, points = Call("GetRewardSkillPoints")
+    if Str(name) and (Num(points) or 0) > 0 then
+        list[#list + 1] = { name = Str(name), icon = Str(icon) or Num(icon) or T.ICON.npc, count = 1, usable = true,
+                            kind = "skill", key = "skill", lines = { ("+%d %s"):format(Num(points), Str(name)) } }
+    end
+    local honor = Num(Call("GetRewardHonor")) or 0
+    if honor > 0 then
+        local side = Str(Call("UnitFactionGroup", "player")) == "Horde" and "Horde" or "Alliance"
+        local word = Word("HONOR", L["Honor"])
+        list[#list + 1] = { name = word, icon = "Interface\\PVPFrame\\PVP-Currency-" .. side, count = honor,
+                            usable = true, kind = "honor", key = "honor", lines = { ("%d %s"):format(honor, word) } }
     end
 end
 
@@ -216,6 +274,9 @@ local function Rewards(page)
     local choices = Num(Call("GetNumQuestChoices")) or 0
     Items(list, "choice", choices, true)
     Items(list, "reward", Call("GetNumQuestRewards"))
+    Spells(list)
+    Currencies(list)
+    Points(list)
     page.rewards, page.choices = list, choices
     page.money = Num(Call("GetRewardMoney"))
     page.xp = Num(Call("GetRewardXP"))
@@ -336,6 +397,25 @@ function T.Choice()
     if game and game > 0 and game <= page.choices then return game end
     if page.choices == 1 then return 1 end
     return nil
+end
+
+-- The reward picked by you or in the game's window (not the only one, taken without a pick): a second press on
+-- it completes the quest, as the game's window does
+function T.Picked()
+    local page = T.page
+    if not page or (page.choices or 0) == 0 then return nil end
+    if T.choice then return T.choice end
+    local info = Game("QuestInfoFrame")
+    local game = info and Num(info.itemChoice)
+    if game and game > 0 and game <= page.choices then return game end
+    return nil
+end
+
+-- The page's "Complete quest" answer (where rewards are chosen), by its number
+function T.CompleteAt()
+    for i, a in ipairs(T.page and T.page.answers or {}) do
+        if a.complete then return i end
+    end
 end
 
 function T.Complete()
@@ -504,35 +584,204 @@ end
 local function Item(i)
     local it = T.items[i]
     if it then return it end
-    it = CreateFrame("Frame", nil, say)
+    it = CreateFrame("Frame", nil, say)              -- (a cell: the icon, its name beside it, as the game's)
     it:SetSize(T.ITEM, T.ITEM)
     it:EnableMouse(true)
-    Paint(it:CreateTexture(nil, "BACKGROUND"), 0, 0, 0, 0.8):SetAllPoints(it)
+    it.box = Paint(it:CreateTexture(nil, "BACKGROUND"), 0, 0, 0, 0.8)
+    it.box:SetPoint("TOPLEFT", it, "TOPLEFT", 0, 0)
+    it.box:SetSize(T.ITEM, T.ITEM)
     it.icon = it:CreateTexture(nil, "ARTWORK")
-    it.icon:SetPoint("TOPLEFT", it, "TOPLEFT", 1, -1)
-    it.icon:SetPoint("BOTTOMRIGHT", it, "BOTTOMRIGHT", -1, 1)
+    it.icon:SetPoint("TOPLEFT", it.box, "TOPLEFT", 1, -1)
+    it.icon:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", -1, 1)
     it.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-    it.lit = Paint(it:CreateTexture(nil, "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 0.35)
+    it.lit = Paint(it:CreateTexture(nil, "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 0.25)
     it.lit:SetAllPoints(it)
     it.lit:Hide()
+    -- picked: a gold ring round the icon and a gold wash over the cell (the cursor's light is blue: both can show)
+    it.ring = Paint(it:CreateTexture(nil, "BACKGROUND", nil, -1), T.GOLD[1], T.GOLD[2], T.GOLD[3], 1)
+    it.ring:SetPoint("TOPLEFT", it.box, "TOPLEFT", -2, 2)
+    it.ring:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", 2, -2)
+    it.ring:Hide()
+    it.pick = Paint(it:CreateTexture(nil, "BORDER"), T.GOLD[1], T.GOLD[2], T.GOLD[3], 0.18)
+    it.pick:SetAllPoints(it)
+    it.pick:Hide()
     it.count = ns.FontString(it, 10, "RIGHT")
-    it.count:SetPoint("BOTTOMRIGHT", it, "BOTTOMRIGHT", -2, 2)
+    it.count:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", -2, 2)
+    it.name = ns.FontString(it, T.SMALL, "LEFT")
+    it.name:SetPoint("LEFT", it.box, "RIGHT", 6, 0)
+    it.name:SetPoint("RIGHT", it, "RIGHT", -2, 0)
+    it.name:SetHeight(T.ITEM)
+    if it.name.SetWordWrap then it.name:SetWordWrap(true) end
+    it:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 4)      -- (over everything else of the panel)
     it:SetScript("OnEnter", ns.Protect(function(self)
-        local r = self.reward
-        if not r or not GameTooltip then return end
-        GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        if not Try(GameTooltip.SetQuestItem, GameTooltip, r.kind, r.index) then
-            GameTooltip:SetText(r.name or "")
-        end
-        GameTooltip:Show()
+        T.mouseItem = self
+        if self.reward then T.Preview(self, self.reward, "mouse") end
+        T.Mirror(true)
     end))
-    it:SetScript("OnLeave", ns.Protect(function() if GameTooltip then GameTooltip:Hide() end end))
+    it:SetScript("OnLeave", ns.Protect(function(self)
+        if rawequal(T.mouseItem, self) then T.mouseItem = nil end
+        T.Preview(nil, nil, "mouse")
+        T.Mirror(true)
+    end))
+    -- a click picks the reward; a click on the one picked completes the quest (as the game's window: twice)
     it:SetScript("OnMouseUp", ns.Protect(function(self)
         local r = self.reward
-        if r and r.choice then T.choice = r.index; T.Mirror(true) end
+        if not (r and r.choice) then return end
+        local complete = T.CompleteAt()
+        if complete and T.Picked() == r.index then
+            T.Log("clicked the reward picked: " .. tostring(r.key) .. ", the quest completed")   -- (Log: further down)
+            T.Answer(complete)
+            return
+        end
+        T.choice = r.index
+        T.Mirror(true)
     end))
     T.items[i] = it
     return it
+end
+
+---------------------------------------------------------------------------
+-- A reward's preview: what it is, in a tooltip of the HUD's own (ns.Tooltip.Own, the game's tooltip template)
+-- filled by the game's own calls (SetQuestItem, SetQuestCurrency, SetSpellByID), so it reads as the game's;
+-- beside it, what you wear in the slot an item would take, as the game compares (with "always compare items"
+-- on, the compare key held, or on the controller, which has no such key). Shown while the mouse is over a
+-- reward, or the game's cursor is on it. The game's own tooltip is never opened, filled or closed by us
+-- (docs/DESIGN.md rule 11).
+---------------------------------------------------------------------------
+T.SLOTS = {
+    INVTYPE_HEAD = { "HeadSlot" }, INVTYPE_NECK = { "NeckSlot" }, INVTYPE_SHOULDER = { "ShoulderSlot" },
+    INVTYPE_BODY = { "ShirtSlot" }, INVTYPE_CHEST = { "ChestSlot" }, INVTYPE_ROBE = { "ChestSlot" },
+    INVTYPE_WAIST = { "WaistSlot" }, INVTYPE_LEGS = { "LegsSlot" }, INVTYPE_FEET = { "FeetSlot" },
+    INVTYPE_WRIST = { "WristSlot" }, INVTYPE_HAND = { "HandsSlot" }, INVTYPE_FINGER = { "Finger0Slot", "Finger1Slot" },
+    INVTYPE_TRINKET = { "Trinket0Slot", "Trinket1Slot" }, INVTYPE_CLOAK = { "BackSlot" },
+    INVTYPE_WEAPON = { "MainHandSlot", "SecondaryHandSlot" }, INVTYPE_SHIELD = { "SecondaryHandSlot" },
+    INVTYPE_2HWEAPON = { "MainHandSlot" }, INVTYPE_WEAPONMAINHAND = { "MainHandSlot" },
+    INVTYPE_WEAPONOFFHAND = { "SecondaryHandSlot" }, INVTYPE_HOLDABLE = { "SecondaryHandSlot" },
+    INVTYPE_RANGED = { "RangedSlot", "MainHandSlot" }, INVTYPE_RANGEDRIGHT = { "RangedSlot", "MainHandSlot" },
+    INVTYPE_THROWN = { "RangedSlot", "MainHandSlot" }, INVTYPE_RELIC = { "RangedSlot" }, INVTYPE_TABARD = { "TabardSlot" },
+}
+
+local compares = {}
+
+local function Tip() return ns.Tooltip and ns.Tooltip.Own and ns.Tooltip.Own() or nil end
+
+local function CompareTip(i)
+    if compares[i] == nil then
+        local ok, tip = pcall(CreateFrame, "GameTooltip", "ControllerCamHUD_TipCompare" .. i, UIParent, "GameTooltipTemplate")
+        if ok and type(tip) == "table" then
+            tip.head = ns.FontString(tip, T.SMALL, "LEFT")
+            tip.head:SetPoint("BOTTOMLEFT", tip, "TOPLEFT", 4, 2)
+            tip.head:SetTextColor(T.GREY[1], T.GREY[2], T.GREY[3])
+            tip.head:SetText(Word("CURRENTLY_EQUIPPED", L["Currently equipped"]))
+        end
+        compares[i] = (ok and tip) or false
+    end
+    return compares[i] or nil
+end
+T.CompareTip = CompareTip
+
+-- Where the game would compare: its setting, its compare key held, or the controller (which has no key for it)
+function T.WantCompare()
+    if Call("GetCVar", "alwaysCompareItems") == "1" then return true end
+    if ns.Yes(Call("IsModifiedClick", "COMPAREITEMS")) then return true end
+    return ns.IsGamepadUI and ns.IsGamepadUI() or false
+end
+
+-- The slots a quest item would go in, holding something now (their ids)
+function T.WornFor(r)
+    local link = Str(Call("GetQuestItemLink", r.kind, r.index))
+    if not link then return {} end
+    local item = Game("C_Item")
+    local instant = type(item) == "table" and item.GetItemInfoInstant or rawget(_G, "GetItemInfoInstant")
+    local _, _, _, loc = Try(instant, link)
+    local out = {}
+    for _, slot in ipairs(T.SLOTS[Str(loc) or ""] or {}) do
+        local id = Num(Call("GetInventorySlotInfo", slot))
+        if id and Str(Call("GetInventoryItemLink", "player", id)) then out[#out + 1] = id end
+    end
+    return out
+end
+
+-- Which side of our panel a preview goes: the right where the screen has room for it, else the left
+function T.TipSide()
+    local edge, screen = Num(Try(say.GetRight, say)), Num(Try(UIParent.GetWidth, UIParent))
+    if edge and screen and screen - edge < T.TIP_ROOM then return "left" end
+    return "right"
+end
+
+local function Fill(tip, r)
+    if r.item then return pcall(tip.SetQuestItem, tip, r.kind, r.index) end
+    if r.kind == "currency" then return pcall(tip.SetQuestCurrency, tip, "reward", r.index) end
+    if r.kind == "spell" then
+        if r.spellID and pcall(tip.SetSpellByID, tip, r.spellID) then return true end
+        return pcall(tip.SetQuestRewardSpell, tip, r.index)
+    end
+    return false
+end
+
+local function HideCompares()
+    for _, c in pairs(compares) do if c then c:Hide() end end
+end
+
+-- Show r's preview beside owner (by "mouse" or "cursor"); with no r, put away the one shown by that means
+function T.Preview(owner, r, by)
+    local tip = Tip()
+    local now = T.preview
+    if not r then
+        if now and (by == nil or now.by == by) then
+            T.preview = nil
+            if tip then tip:Hide() end
+            HideCompares()
+        end
+        return
+    end
+    if now and rawequal(now.r, r) and rawequal(now.owner, owner) then return end
+    T.preview = { r = r, owner = owner, by = by }
+    T.previews = (T.previews or 0) + 1
+    if not tip then
+        if T.Log then T.Log(("%s over %s: no tooltip of ours to show it in"):format(by, tostring(r.key))) end
+        return
+    end
+    -- beside our panel, never over it: the rewards next to this one and the HUD's notes under the tooltip stay clear
+    local right = T.TipSide() == "right"
+    tip:SetOwner(owner, "ANCHOR_NONE")
+    tip:ClearAllPoints()
+    if right then tip:SetPoint("TOPLEFT", say, "TOPRIGHT", 8, 0) else tip:SetPoint("TOPRIGHT", say, "TOPLEFT", -8, 0) end
+    local filled = Fill(tip, r)
+    local lines = Num(Try(tip.NumLines, tip)) or 0
+    if lines == 0 then
+        tip:SetText(r.name or "", 1, 1, 1)
+        for _, line in ipairs(r.lines or {}) do tip:AddLine(line, 1, 1, 1, true) end
+        if r.money then tip:AddLine(r.money, 1, 1, 1) end
+        if r.xp then tip:AddLine(r.xp, 1, 1, 1) end
+    end
+    tip:Show()
+    HideCompares()
+    local compared = 0
+    if r.item and T.WantCompare() then
+        local prev = tip
+        for i, slot in ipairs(T.WornFor(r)) do
+            local c = CompareTip(i)
+            if c then
+                c:SetOwner(owner, "ANCHOR_NONE")
+                c:ClearAllPoints()
+                if right then c:SetPoint("TOPLEFT", prev, "TOPRIGHT", 4, 0) else c:SetPoint("TOPRIGHT", prev, "TOPLEFT", -4, 0) end
+                if pcall(c.SetInventoryItem, c, "player", slot) then
+                    c:Show()
+                    prev, compared = c, compared + 1
+                end
+            end
+        end
+    end
+    T.shownPreviews = (T.shownPreviews or 0) + ((Try(tip.IsShown, tip) and true) and 1 or 0)
+    if T.Log then
+        local game = Game("GameTooltip")
+        local gameOwner = game and Try(game.GetOwner, game)
+        T.Log(("%s over %s (%s): tooltip asked, filled by the game %s, shown %s, %d lines, %d worn compared; the game's own tooltip %s"):format(
+            by, tostring(r.key), tostring(r.name), tostring(filled and lines > 0), tostring(Try(tip.IsShown, tip) == true),
+            Num(Try(tip.NumLines, tip)) or 0, compared,
+            (game and Try(game.IsShown, game)) and ("shown, owned by " .. tostring(gameOwner and (Str(Try(gameOwner.GetName, gameOwner)) or "(unnamed)"))) or "not shown"))
+    end
 end
 
 local function Build()
@@ -583,6 +832,13 @@ local function Build()
     say.rewardsHead = ns.FontString(say, T.SMALL, "LEFT")
     say.rewardsHead:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
     say.coin = ns.FontString(say, T.SMALL, "LEFT")
+    say.coinHit = CreateFrame("Frame", nil, say)            -- (the money and experience, previewed as the rest)
+    say.coinHit:EnableMouse(true)
+    say.coinHit:SetScript("OnEnter", ns.Protect(function(self)
+        if self.reward then T.Preview(self, self.reward, "mouse") end
+    end))
+    say.coinHit:SetScript("OnLeave", ns.Protect(function() T.Preview(nil, nil, "mouse") end))
+    say.coinHit:Hide()
     measure = ns.FontString(say, T.WORDS, "LEFT")
     if measure.SetWordWrap then measure:SetWordWrap(true) end
     if measure.SetSpacing then measure:SetSpacing(3) end
@@ -729,19 +985,29 @@ function T.Layout()
         say.rewardsHead:SetText(page.rewardsHead)
         say.rewardsHead:Show()
         y = y - (T.SMALL + 6)
+        -- laid out as the game's own buttons are, so its cursor's up, down, left and right go where they look to
+        local at, cols = T.Places(page.rewards)
+        local cell = math.floor((wide - (cols - 1) * 6) / cols)
+        local lines = 0
         for i, r in ipairs(page.rewards) do
             local it = Item(i)
             it.reward = r
-            local col, line = (i - 1) % T.PER_ROW, math.floor((i - 1) / T.PER_ROW)
+            local col, line = at[i][1], at[i][2]
+            lines = math.max(lines, line + 1)
             it:ClearAllPoints()
-            it:SetPoint("TOPLEFT", say, "TOPLEFT", left + col * (T.ITEM + 6), y - line * (T.ITEM + 6))
+            it:SetPoint("TOPLEFT", say, "TOPLEFT", left + col * (cell + 6), y - line * (T.ITEM + 6))
+            it:SetWidth(cell)
             it.icon:SetTexture(r.icon)
             if r.usable then it.icon:SetVertexColor(1, 1, 1) else it.icon:SetVertexColor(1, 0.3, 0.3) end
             it.count:SetText(r.count > 1 and tostring(r.count) or "")
+            it.name:SetText(r.name or "")
+            local q = r.quality and type(Game("ITEM_QUALITY_COLORS")) == "table" and ITEM_QUALITY_COLORS[r.quality]
+            if type(q) == "table" and Num(q.r) then it.name:SetTextColor(q.r, q.g, q.b)
+            else it.name:SetTextColor(T.SAYS[1], T.SAYS[2], T.SAYS[3]) end
             it:Show()
             shown = i
         end
-        if shown > 0 then y = y - (math.floor((shown - 1) / T.PER_ROW) + 1) * (T.ITEM + 6) end
+        y = y - lines * (T.ITEM + 6)
         local coin = {}
         if page.money and ns.Money then coin[#coin + 1] = ns.Money(page.money) end
         if page.xp then coin[#coin + 1] = L["%d experience"]:format(page.xp) end
@@ -750,13 +1016,21 @@ function T.Layout()
             say.coin:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
             say.coin:SetText(table.concat(coin, "   "))
             say.coin:Show()
+            say.coinHit:ClearAllPoints()
+            say.coinHit:SetPoint("TOPLEFT", say.coin, "TOPLEFT", -2, 2)
+            say.coinHit:SetSize(math.max(40, Num(Try(say.coin.GetStringWidth, say.coin)) or 120) + 4, T.SMALL + 6)
+            say.coinHit:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 4)
+            say.coinHit.reward = { key = "money and experience", name = page.rewardsHead, lines = coin }
+            say.coinHit:Show()
             y = y - (T.SMALL + 6)
         else
             say.coin:Hide()
+            say.coinHit:Hide()
         end
     else
         say.rewardsHead:Hide()
         say.coin:Hide()
+        say.coinHit:Hide()
     end
     for i = shown + 1, #T.items do T.items[i]:Hide(); T.items[i].reward = nil end
     say:SetHeight(-y + T.PAD - 6)
@@ -792,6 +1066,7 @@ function T.Layout()
 end
 
 function T.Warn(text)
+    T.warnText = text
     if think then think.warn:SetText(text or "") end
 end
 
@@ -948,6 +1223,7 @@ function T.Tick(dt)
         T.since = 0
         T.Cover(T.window)
         T.Mirror()
+        T.MouseLook()
         if T.voiced then T.Buttons() end         -- (Spoken's pause can change from its own keys)
     end
 end
@@ -1010,9 +1286,137 @@ local function KeyOf(b)
     if b.isActive ~= nil and id then
         return ((b.isActive == 1 or b.isActive == true) and "qactive:" or "qavail:") .. id
     end
-    if (b.type == "choice" or b.type == "reward") and id then return b.type .. ":" .. id end
+    if b.objectType == "currency" and id then return "currency:" .. id end
+    if (b.type == "choice" or b.type == "reward" or b.type == "required") and id then return b.type .. ":" .. id end
 end
 T.KeyOf = KeyOf
+
+-- Where each reward goes, as the game's own reward buttons stand in its (invisible) window: their rows and
+-- columns read from where they are, so the game's cursor moves over ours the way it moves over its own. A reward
+-- with no button of the game's found goes after them, T.PER_ROW a row.
+T.GAME_REWARDS = { "QuestInfoRewardsFrameQuestInfoItem", "QuestProgressItem" }
+local function Bands(values, desc)
+    table.sort(values, function(a, b) if desc then return a > b end return a < b end)
+    local bands = {}
+    for _, v in ipairs(values) do
+        if #bands == 0 or math.abs(v - bands[#bands]) > 4 then bands[#bands + 1] = v end
+    end
+    return bands
+end
+local function Band(bands, v)
+    local best, gap = 0, math.huge
+    for i, b in ipairs(bands) do
+        if math.abs(v - b) < gap then best, gap = i - 1, math.abs(v - b) end
+    end
+    return best
+end
+function T.Places(rewards)
+    local found = {}
+    for _, prefix in ipairs(T.GAME_REWARDS) do
+        for i = 1, 20 do
+            local b = Game(prefix .. i)
+            if type(b) == "table" and Try(b.IsVisible, b) then
+                local key = KeyOf(b)
+                local top, l = Num(Try(b.GetTop, b)), Num(Try(b.GetLeft, b))
+                if key and top and l then found[key] = { top, l } end
+            end
+        end
+    end
+    local tops, lefts = {}, {}
+    for _, r in ipairs(rewards) do
+        local f = found[r.key]
+        if f then tops[#tops + 1], lefts[#lefts + 1] = f[1], f[2] end
+    end
+    local rows, columns = Bands(tops, true), Bands(lefts, false)
+    local cols = math.max(1, math.min(#columns > 0 and #columns or T.PER_ROW, 3))
+    local at, rest = {}, 0
+    for i, r in ipairs(rewards) do
+        local f = found[r.key]
+        local col = f and Band(columns, f[2])
+        if f and col < cols then
+            at[i] = { col, Band(rows, f[1]) }
+        else
+            at[i] = { rest % cols, #rows + math.floor(rest / cols) }
+            rest = rest + 1
+        end
+    end
+    T.grid = #columns > 0 and ("the game's: %d rows, %d columns"):format(#rows, #columns) or ("%d a row"):format(cols)
+    return at, cols
+end
+
+-- Another button in the game's window, the cursor on it: not an answer or a reward of ours (another addon's,
+-- as Spoken Quests' "Open in Azeroth's Compendium", or the window's own close button). Shown in our scene over
+-- the panel's corner, its words and picture, so you see where the cursor is; A presses it, as the game does.
+local function InWindow(b)
+    local f = b
+    for _ = 1, 8 do
+        f = type(f) == "table" and Try(f.GetParent, f) or nil
+        if not f then return false end
+        if rawequal(f, T.window) then return true end
+    end
+    return false
+end
+T.InWindow = InWindow
+
+function T.WordsOf(b)
+    local words = ButtonWords(b)
+    if words then return words end
+    local tip = Game("GameTooltip")                          -- (what it says of itself in the game's tooltip: read only)
+    if tip and Try(tip.IsShown, tip) and rawequal(Try(tip.GetOwner, tip), b) then
+        local line = Game("GameTooltipTextLeft1")
+        words = line and Clean(Try(line.GetText, line))
+    end
+    return words or Clean(b.tooltipText)
+end
+
+function T.PictureOf(b)
+    for _, key in ipairs({ "icon", "Icon", "glyph", "picture" }) do
+        local t = type(b[key]) == "table" and Try(b[key].GetTexture, b[key])
+        if Str(t) or Num(t) then return t end
+    end
+    for _, region in ipairs({ Try(b.GetRegions, b) }) do
+        if type(region) == "table" and Try(region.GetObjectType, region) == "Texture" then
+            local layer = Try(region.GetDrawLayer, region)
+            local t = Try(region.GetTexture, region)
+            if layer ~= "BACKGROUND" and layer ~= "HIGHLIGHT" and (Str(t) or Num(t)) then return t end
+        end
+    end
+end
+
+function T.ShowOther(b)
+    local chip = say and say.other
+    if not b then
+        if chip then chip:Hide(); chip.button = nil end
+        return
+    end
+    if not say then return end
+    if not chip then
+        chip = CreateFrame("Frame", nil, say)
+        chip:EnableMouse(true)
+        Paint(chip:CreateTexture(nil, "BACKGROUND"), T.SAY_FILL[1], T.SAY_FILL[2], T.SAY_FILL[3], T.SAY_FILL[4]):SetAllPoints(chip)
+        Paint(chip:CreateTexture(nil, "BORDER"), T.LIT[1], T.LIT[2], T.LIT[3], 0.25):SetAllPoints(chip)
+        chip.icon = chip:CreateTexture(nil, "ARTWORK")
+        chip.icon:SetSize(T.ITEM - 6, T.ITEM - 6)
+        chip.icon:SetPoint("LEFT", chip, "LEFT", 3, 0)
+        chip.text = ns.FontString(chip, T.SMALL, "LEFT")
+        chip.text:SetPoint("LEFT", chip.icon, "RIGHT", 6, 0)
+        chip.text:SetTextColor(T.LIT[1], T.LIT[2], T.LIT[3])
+        chip:SetPoint("BOTTOMRIGHT", say, "TOPRIGHT", 0, 4)
+        chip:SetScript("OnMouseUp", ns.Protect(function(self)
+            local button = self.button
+            if button and Try(button.IsEnabled, button) ~= false then Try(button.Click, button) end
+        end))
+        say.other = chip
+    end
+    chip.button = b
+    local picture = T.PictureOf(b)
+    chip.icon:SetTexture(picture)
+    Shown(chip.icon, picture ~= nil)
+    chip.text:SetText(T.WordsOf(b) or "")
+    chip:SetSize((Num(Try(chip.text.GetStringWidth, chip.text)) or 120) + T.ITEM + 12, T.ITEM)
+    chip:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 4)
+    chip:Show()
+end
 
 local function Log(line)
     T.log = T.log or {}
@@ -1093,6 +1497,10 @@ local function Said(what, which)
         return "answer " .. tostring(which) .. (a and (" (" .. tostring(a.text) .. ")") or "")
     end
     if what == "reward" then return "reward " .. tostring(which.key) end
+    if what == "other" then
+        local ok, words = pcall(T.WordsOf, which)
+        return "another button in the window, shown over our panel (" .. tostring(ok and words or "?") .. ")"
+    end
     return what or "none of ours"
 end
 
@@ -1101,6 +1509,7 @@ function T.Mirror(now)
     if not (page and think) then return end
     local cursor = CursorButton()
     local what, which = T.Match(cursor)
+    if cursor and not what and InWindow(cursor) then what, which = "other", cursor end
     if cursor and not rawequal(cursor, T.cursor) then
         Note(cursor)
         local ok, line = pcall(About, cursor)
@@ -1108,7 +1517,8 @@ function T.Mirror(now)
     end
     T.cursor, T.onWhat, T.onWhich = cursor, what, which
     if what == "dock" then T.reached = true end
-    HidePointer(what == "answer" or what == "reward")
+    HidePointer(what == "answer" or what == "reward" or what == "other")
+    T.ShowOther(what == "other" and which or nil)
     local pad = ns.IsGamepadUI and ns.IsGamepadUI()
     for i, r in ipairs(T.rows) do
         local a = r.answer
@@ -1120,14 +1530,50 @@ function T.Mirror(now)
             r.key:SetText(pad and (on and Glyph("PAD1") or (a.leave and Glyph("PAD2")) or "") or "")
         end
     end
-    local choice = T.Choice()
+    local picked, complete = T.Picked(), T.CompleteAt()
+    local under, hint
     for _, it in ipairs(T.items) do
         local rw = it.reward
         if rw then
-            local on = (rw.choice and choice == rw.index) or (what == "reward" and rawequal(which, rw))
+            local cursorOn = what == "reward" and rawequal(which, rw)
+            local on = cursorOn or (rawequal(T.mouseItem, it) and it:IsShown())
+            local mine = (rw.choice and picked == rw.index) and true or false
             Shown(it.lit, on and true or false)
+            Shown(it.ring, mine)
+            Shown(it.pick, mine)
+            if cursorOn then under = it end
+            -- where a reward is chosen: what this press does, the first time and the second
+            if on and rw.choice and complete then
+                local a = Glyph("PAD1")
+                if a == "" then a = "A" end
+                if mine then
+                    hint = cursorOn and L["Press %s again to complete the quest."]:format(a) or L["Click again to complete the quest."]
+                else
+                    hint = cursorOn and L["Press %s to choose this reward."]:format(a) or L["Click to choose this reward."]
+                end
+            end
         end
     end
+    if picked and T.warnText == L["Choose your reward first."] then T.warnText = nil end
+    think.warn:SetText(hint or T.warnText or "")
+    -- the reward under the game's cursor: its preview beside it, as the mouse's
+    if under then T.Preview(under, which, "cursor") else T.Preview(nil, nil, "cursor") end
+end
+
+-- What the mouse is over, for the debug report: one line each time it changes
+function T.MouseLook()
+    local foci = Call("GetMouseFoci")
+    local f = type(foci) == "table" and foci[1] or Call("GetMouseFocus")
+    if rawequal(f, T.mouseOn) then return end
+    T.mouseOn = f
+    if type(f) ~= "table" then return end
+    local what
+    for _, it in ipairs(T.items) do
+        if rawequal(f, it) and it.reward then what = "reward " .. tostring(it.reward.key) end
+    end
+    if say and rawequal(f, say.coinHit) then what = "the money and experience" end
+    local ok, name = pcall(f.GetName, f)
+    Log("mouse over " .. (what or (ok and Str(name)) or "a frame without a name"))
 end
 
 -- An answer given with the mouse (or for the controller, below): through the game's API, as its own button would
@@ -1152,7 +1598,8 @@ function T.Watch(dt)
         local down = ns.KeyHeld(key)
         if down and not T.held[key] then
             T.heardPresses = (T.heardPresses or 0) + 1
-            T.press = { key = key, t = 0, events = T.events, page = T.page, what = T.onWhat, which = T.onWhich }
+            T.press = { key = key, t = 0, events = T.events, page = T.page, what = T.onWhat, which = T.onWhich,
+                        picked = T.Picked() }
             Log(key .. " pressed on " .. Said(T.onWhat, T.onWhich))
         end
         T.held[key] = down
@@ -1172,6 +1619,10 @@ function T.Watch(dt)
         T.rescued = (T.rescued or 0) + 1
         Log("PAD1: the game did nothing; given through the API: " .. Said("answer", p.which))
         T.Answer(p.which)
+    elseif p.key == "PAD1" and p.what == "reward" and p.which.choice and p.picked == p.which.index and T.CompleteAt() then
+        T.rescued = (T.rescued or 0) + 1                  -- (pressed on the reward already picked: the second press)
+        Log("PAD1: the game did nothing; reward " .. tostring(p.which.index) .. " was picked, the quest completed")
+        T.Answer(T.CompleteAt())
     elseif p.key == "PAD1" and p.what == "reward" and p.which.choice then
         T.rescued = (T.rescued or 0) + 1
         T.choice = p.which.index
@@ -1205,10 +1656,20 @@ function T.Cover(window)
     cover:ClearAllPoints()
     cover:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l * k, b * k)
     cover:SetSize(w * k, h * k)
-    cover:SetFrameStrata(Str(Try(window.GetFrameStrata, window)) or "MEDIUM")
-    cover:SetFrameLevel((Num(Try(window.GetFrameLevel, window)) or 1) + 20)
+    local strata, level = Str(Try(window.GetFrameStrata, window)) or "MEDIUM", Num(Try(window.GetFrameLevel, window)) or 1
+    cover:SetFrameStrata(strata)
+    cover:SetFrameLevel(level + 20)
     cover:Show()
+    -- ours above the cover: where the game's window shares our strata (or is above it), the cover at its level
+    -- would sit over the rewards and answers drawn where the window was, and the mouse could not reach them
+    local ours = (T.STRATA[strata] or 3) >= T.STRATA.DIALOG and T.ABOVE[strata] or "DIALOG"
+    if stage and Str(Try(stage.GetFrameStrata, stage)) ~= ours then stage:SetFrameStrata(ours) end
+    if dock and Str(Try(dock.GetFrameStrata, dock)) ~= ours then dock:SetFrameStrata(ours) end
+    T.layers = ("the game's window in %s (level %d), its cover at %d, ours in %s"):format(strata, level, level + 20, ours)
 end
+T.STRATA = { BACKGROUND = 1, LOW = 2, MEDIUM = 3, HIGH = 4, DIALOG = 5, FULLSCREEN = 6, FULLSCREEN_DIALOG = 7, TOOLTIP = 8 }
+T.ABOVE = { DIALOG = "FULLSCREEN", FULLSCREEN = "FULLSCREEN_DIALOG", FULLSCREEN_DIALOG = "FULLSCREEN_DIALOG",
+            TOOLTIP = "FULLSCREEN_DIALOG" }
 
 ---------------------------------------------------------------------------
 -- Opening and closing with the game's window
@@ -1236,6 +1697,9 @@ function T.GiveBack()
     end
     if cover then cover:Hide() end
     T.HidePointer(false)
+    T.Preview(nil)
+    T.ShowOther(nil)
+    T.mouseItem = nil
     T.press, T.cursor, T.onWhat, T.onWhich = nil, nil, nil, nil
     T.held = {}
     if dock then
@@ -1269,6 +1733,7 @@ function T.Open(kind, window)
     end
     local before = T.page
     local same = before and before.kind == page.kind and before.text == page.text and before.name == page.name
+    T.Preview(nil)                                      -- (the rewards are read anew: a preview shown is of the old)
     T.page, T.window = page, window
     if not same then
         T.beats = T.Beats(page.text)
@@ -1293,7 +1758,7 @@ function T.Open(kind, window)
         T.youSay = T.youSay or T.YOU_SAY             -- the talk goes on: you said something to get here
     end
     dock:SetParent(window)
-    dock:SetFrameStrata("DIALOG")
+    dock:SetFrameStrata(Str(Try(stage.GetFrameStrata, stage)) or "DIALOG")   -- (as ours is: T.Cover)
     dock:SetFrameLevel(40)
     dock:ClearAllPoints()
     dock:SetPoint("TOPRIGHT", say, "BOTTOMRIGHT", 0, -5)
@@ -1362,9 +1827,11 @@ function T.Describe()
         cast.you or "none", cast.npc or "none", cast.party or 0,
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
-        .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s"):format(
+        .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s; reward previews asked %d, shown %d%s"):format(
             T.Focus(), T.heardPresses or 0, T.gameAnswered or 0, T.rescued or 0,
-            T.PointerHidden() and "faded" or "as the game has it")
+            T.PointerHidden() and "faded" or "as the game has it", T.previews or 0, T.shownPreviews or 0,
+            T.preview and (", showing " .. tostring(T.preview.r.key) .. " by " .. tostring(T.preview.by)) or "")
+        .. (T.layers and ("; " .. T.layers) or "") .. (T.grid and ("; rewards laid out " .. T.grid) or "")
 end
 
 -- Which window the game gives the controller to (its frame manager, only read)
