@@ -27501,6 +27501,42 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(False)
         self.assertEqual(e.errors(), [])
 
+    def test_back_goes_on_to_the_world_map_and_ours_goes_with_it(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2974, "Blackmaw Hold")
+        e.mock.bestMap = 7001
+        e.g.WorldMapFrame.mapID = 7001                                             # the game's map of the dungeon
+        e.mock.openMap(True)
+        self.assertTrue(M.Shown())
+        self.assertTrue(M.passBack)                                               # the game hears Back, not ours
+        over = e.lua.eval("function(v, yes) v.IsMouseOver = function() return yes end end")
+        over(M.view, False)
+        e.mock.fire("GLOBAL_MOUSE_UP", "RightButton")                             # a click somewhere else
+        self.assertTrue(M.Shown())
+        over(M.view, True)
+        e.mock.fire("GLOBAL_MOUSE_UP", "LeftButton")                              # a pick is not Back
+        self.assertTrue(M.Shown())
+        e.mock.fire("GLOBAL_MOUSE_UP", "RightButton")                             # Back: the game goes up, ours goes
+        M.passBack = False                                                        # in a fight it waits for the next opening
+        e.lua.execute("InCombatLockdown = function() return true end")
+        M.LetBackThrough()
+        self.assertFalse(M.passBack)
+        e.lua.execute("InCombatLockdown = function() return false end")
+        M.LetBackThrough()
+        self.assertTrue(M.passBack)
+        self.assertFalse(M.Shown())
+        self.assertEqual(M.backs, 1)
+        self.assertEqual(e.mock.setMap, 0)                                        # the map is never switched by us
+        # the debug report says whether the game's own Back has a level to go up to
+        self.assertEqual(M.MapChain(), "map 7001 (kind 4, above it nil, picture false)")
+        e.g.WorldMapFrame.mapID = 1436
+        self.assertEqual(M.MapChain(), "map 1436 (kind 3, above it 1415, picture false)")
+        self.assertIn("Back let through true, used 1; the world map shows map 1436", M.Describe())
+        e.mock.openMap(False)
+        self.assertIn("the world map shows nothing (closed)", M.Describe())
+        self.assertEqual(e.errors(), [])
+
     def test_the_dungeons_step_sits_beside_the_maps_own_path(self):
         e = self.env()
         M = e.ns.DungeonMaps

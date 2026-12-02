@@ -465,6 +465,12 @@ local function Build()
     view:SetScript("OnMouseUp", ns.Protect(function(_, which)
         if which == "RightButton" then M.Close("right click") end
     end))
+    -- Back (a right-click, which is what the controller's Back is on the game's cursor) is let through to the world
+    -- map under ours, so the game goes up a level itself, as it does on any map; ours closes with it (M.Back). Taken
+    -- by ours, it only closed ours and the game never heard it: a dungeon then took two presses to leave, or seemed
+    -- not to let you up at all. Where this client cannot let a click through, ours still takes it and closes.
+    M.passBack = false
+    M.LetBackThrough()
     view:SetScript("OnSizeChanged", ns.Protect(function() M.Draw() end))
     Paint(view:CreateTexture(nil, "BACKGROUND"), 0.05, 0.045, 0.04, 1):SetAllPoints(view)
 
@@ -732,12 +738,22 @@ end
 ---------------------------------------------------------------------------
 -- Showing it, the floors, the list
 ---------------------------------------------------------------------------
+-- Out of a fight only (the game may count it as an addon reaching for its controls in one); tried again on each
+-- opening until it has been done
+function M.LetBackThrough()
+    if M.passBack or not view or type(view.SetPassThroughButtons) ~= "function" then return end
+    local okC, fight = Call(InCombatLockdown)
+    if okC and fight == true then return end
+    M.passBack = pcall(view.SetPassThroughButtons, view, "RightButton") and true or false
+end
+
 function M.Shown() return view ~= nil and view:IsShown() and M.key ~= nil end
 
 function M.Show(key, floor, why)
     local d = D.byKey[key]
     if not d then return false end
     if not view and not Build() then return false end
+    M.LetBackThrough()
     M.key, M.last = key, key
     M.floor = (floor and d.floors[floor]) and floor or 1
     M.mapID = MapID()
@@ -746,6 +762,7 @@ function M.Show(key, floor, why)
     view:Show()
     M.Draw()
     M.Pins()
+    if M.passBack then pcall(events.RegisterEvent, events, "GLOBAL_MOUSE_UP") end
     ns.Note("dungeon map: %s floor %d (%s), on world map %s", key, M.floor, tostring(why), tostring(M.mapID))
     return true
 end
@@ -754,8 +771,31 @@ function M.Close(why)
     if not M.Shown() then return end
     view:Hide()
     M.key, M.why = nil, nil
+    pcall(events.UnregisterEvent, events, "GLOBAL_MOUSE_UP")
     M.Pins()
-    ns.Note("dungeon map closed: %s", tostring(why))
+    ns.Note("dungeon map closed: %s; the world map shows %s", tostring(why), M.MapChain())
+end
+
+-- A right-click let through to the world map while ours is over it: the game goes up a level where it has one to go
+-- to (a map with a parent), and ours goes too
+function M.Back(which)
+    if which ~= "RightButton" or not (M.passBack and M.Shown()) then return false end
+    local ok, over = Call(view.IsMouseOver, view)
+    if not (ok and over == true) then return false end
+    M.backs = (M.backs or 0) + 1
+    M.Close("back")
+    return true
+end
+
+-- What the world map shows: its number, its kind, the map above it (0: none, so the game's Back has nowhere to go)
+-- and whether it has a picture
+function M.MapChain()
+    local id = MapID()
+    local info = Info(id)
+    if not info then return ("map %s (unknown to the game)"):format(tostring(id)) end
+    local okA, art = Call(C_Map.GetMapArtLayerTextures, id, 1)
+    return ("map %s (kind %s, above it %s, picture %s)"):format(tostring(id), tostring(ns.Plain(info.mapType)),
+        tostring(ns.Plain(info.parentMapID)), tostring(okA and type(art) == "table" and #art > 0))
 end
 
 -- The next floor (+1) or the one before (-1); a floor picked by hand inside the dungeon is kept for that part of it
@@ -918,6 +958,8 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, _, _, e)
         M.Learn()
     elseif event == "ENCOUNTER_END" then
         M.Boss(a, b, e)
+    elseif event == "GLOBAL_MOUSE_UP" then
+        M.Back(a)
     end
 end))
 
@@ -1352,13 +1394,14 @@ function M.Describe()
     end
     table.sort(unknown)
     for _ in pairs(ns.db and ns.db.dungeonEntrances or {}) do found = found + 1 end
-    return ("on %s, hooked %s, map canvas %s, path step %s; in %s (instance %s, %s), game map here %s; shown %s; part %s; %d dungeons; zones the game does not name: %s; ways in found %d, icons %s (%d shown)"):format(
+    return ("on %s, hooked %s, map canvas %s, path step %s; in %s (instance %s, %s), game map here %s; shown %s; part %s; %d dungeons; zones the game does not name: %s; ways in found %d, icons %s (%d shown); Back let through %s, used %d; the world map shows %s"):format(
         tostring(M.running), tostring(M.hooked), Box() and "found" or "missing",
         M.crumbAt and "beside the game's" or "in the corner",
         here and here.key or "no dungeon of ours", tostring(okI and ns.Plain(id)), tostring(okI and ns.Plain(name)),
         tostring(M.gameMap), M.Shown() and (M.key .. " floor " .. M.floor .. " (" .. tostring(M.why) .. ")") or "no",
         tostring(Part()), #D.list, #unknown > 0 and table.concat(unknown, " ") or "none", found,
-        tostring(ns.db and ns.db.dungeonMapIcons), M.pinsShown or 0)
+        tostring(ns.db and ns.db.dungeonMapIcons), M.pinsShown or 0, tostring(M.passBack), M.backs or 0,
+        ns.MapOpen() and M.MapChain() or "nothing (closed)")
 end
 
 ns.RegisterCheck(function(row, run, db)
