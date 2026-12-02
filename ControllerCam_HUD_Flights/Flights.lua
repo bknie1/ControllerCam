@@ -790,8 +790,7 @@ function F.Speak(line)
     local said = { lines = { { kind = "said", text = line } } }
     if OnTaxi() then
         if not G then Say(line); return true end
-        said.alive = OnTaxi
-        return G.Play(said) and true or false
+        return G.Play(said) and true or false              -- (said to the end, landed or not)
     end
     if C and C.On() and C.Say({ said = line, rank = C.RANK.ROAD }) then return true end
     if G and G.Play(said) then return true end

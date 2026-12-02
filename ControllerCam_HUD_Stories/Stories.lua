@@ -304,13 +304,13 @@ function S.PickTale(most, passages, long)
     return shelf.fit[math.min(#shelf.fit, math.floor(Roll() * #shelf.fit) + 1)]
 end
 
--- Tell it on the stage. alive: a function that says the moment it is told in still lasts. A tale counts as
--- told once every passage has come up; cut short before that, it will be told again another time.
-function S.Tell(t, why, alive)
+-- Tell it on the stage. Once begun it is told to the end, whatever the moment it began in does (the flight lands,
+-- the line comes in, the camp scene ends): only a fight puts it away, and it picks up after (Stage.lua). A tale
+-- counts as told once every passage has come up; stopped before that, it will be told again another time.
+function S.Tell(t, why)
     local G = ns.Stage
     if not (G and t) then return false end
     local script = S.Script(t)
-    script.alive = alive
     script.onDone = function(_, reached)
         S.telling = nil
         S.lastTale = GetTime()
@@ -328,14 +328,14 @@ end
 
 -- A word and a thought, as a dialogue across the stage (in a scene that fades the screen away, where the
 -- commentary's card cannot be seen)
-function S.Exchange(occasion, alive)
+function S.Exchange(occasion)
     local G = ns.Stage
     local said, thought = S.Line("said", occasion), S.Line("thought", occasion)
     local lines = {}
     if said then lines[#lines + 1] = { kind = "said", text = said } end
     if thought then lines[#lines + 1] = { kind = "thought", text = thought } end
     if #lines == 0 or not G then return false end
-    return G.Play({ lines = lines, alive = alive })
+    return G.Play({ lines = lines })
 end
 
 -- A passing thought on the commentary's card: of the place you ride through, or of the moment
@@ -413,7 +413,7 @@ function S.Step()
         if game and game.started then return end                   -- (the flight game has your eyes)
         if not did.opening and t >= S.OPENING then
             did.opening = true
-            if Roll() < S.OPEN and S.Exchange("flight", OnTaxi) then return end
+            if Roll() < S.OPEN and S.Exchange("flight") then return end
         end
         if (not did.tale or S.rehearsing) and t >= S.WAIT.flight and Since(S.lastTale) >= S.FLIGHT_EVERY
                 and Since(did.tried) >= 10 then                    -- (rehearsing: as many as the flight has time for)
@@ -421,7 +421,7 @@ function S.Step()
             did.tale = true
             local left = S.FlightLeft()
             local tale = S.PickTale(left and (left - S.LANDING) or S.FLIGHT_MOST, nil, true)
-            if tale then S.Tell(tale, "flight", OnTaxi) end
+            if tale then S.Tell(tale, "flight") end
         end
     elseif moment == "camp" then
         local CF = ns.Campfire
@@ -431,15 +431,14 @@ function S.Step()
             did.camp = true
             local room = (tonumber(CF.BUFFS_AT) or 48) - 2 - into    -- (done before the camp's gifts come up)
             local tale = Roll() < S.CAMP_TALE and Since(S.lastTale) >= S.FLIGHT_EVERY and S.PickTale(room) or nil
-            if not (tale and S.Tell(tale, "camp", ByTheFire)) then S.Exchange("rest", ByTheFire) end
+            if not (tale and S.Tell(tale, "camp")) then S.Exchange("rest") end
         end
     elseif moment == "water" or moment == "ride" then
-        local alive = moment == "water" and AtWater or Riding
         if moment == "ride" and not Moving() then return end
         if t >= S.WAIT[moment] and Since(S.lastTale) >= S.TALE_EVERY and Since(did.tried) >= 60 then
             did.tried = now
             local tale = S.PickTale(nil, S.SHORT)
-            if tale and S.Tell(tale, moment, alive) then return end
+            if tale and S.Tell(tale, moment) then return end
         end
         if t >= S.SETTLE and Since(S.lastThought) >= S.THOUGHT_EVERY[moment] then
             S.lastThought = now

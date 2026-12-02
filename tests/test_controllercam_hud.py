@@ -26201,19 +26201,26 @@ class Stories(unittest.TestCase):
         S, G = e.ns.Stories, e.ns.Stage
         tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 3)
         S.Tell(tale, "test")
-        e.update(G.Hold(tale[1]) + 1)                                 # on its second passage
+        e.update(G.Hold(tale[1]) + 1)                                 # on its second passage, a second in
         self.assertEqual(self.showing(e)[-1]["text"], tale[2])
         e.mock.state.combat = True
         e.update(0.5)
         self.assertEqual(G.Paused(), "combat")
         self.assertEqual(self.showing(e), [])
         self.assertFalse(e.g.ControllerCamHUD_Stage.shown)
+        left = G.now.left
+        self.assertGreater(left, G.Hold(tale[2]) - 1.6)              # (what was left of the line, kept: about
+        self.assertLess(left, G.Hold(tale[2]) - 0.9)                 # a second of it had been read)
         e.update(30)                                                  # a long fight: it waits
         self.assertEqual(G.Paused(), "combat")
         e.mock.state.combat = False
-        e.update(G.CALM + 1)
+        e.update(G.CALM + 0.5)
         self.assertIsNone(G.Paused())
-        self.assertEqual(self.showing(e)[-1]["text"], tale[2])        # the same line, from its start
+        self.assertEqual(self.showing(e)[-1]["text"], tale[2])        # the same line, for the rest of it
+        e.update(left - 0.5)
+        self.assertEqual(self.showing(e)[-1]["text"], tale[2])
+        e.update(1)
+        self.assertEqual(self.showing(e)[-1]["text"], tale[3])        # (not the whole line over again)
         self.assertFalse(S.Tell(tale, "again"))                       # one at a time
         e.mock.state.combat = True
         e.update(G.STALE + 5)                                         # put away too long: dropped, not heard
@@ -26310,7 +26317,7 @@ class Stories(unittest.TestCase):
         self.assertNotIn(S.PickTale().tag, ("Kalimdor", "Eastern"))   # all told: back to their own shelves
         self.assertEqual(e.errors(), [])
 
-    def test_a_flight_is_time_for_a_long_tale_and_landing_ends_it(self):
+    def test_a_flight_is_time_for_a_long_tale_told_to_the_end_after_landing_too(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
         S.random = lambda: 0.9                                        # (no word about taking off this time)
@@ -26323,10 +26330,12 @@ class Stories(unittest.TestCase):
         tale = S.telling.tale
         self.assertLessEqual(S.Length(tale), S.FLIGHT_MOST)           # (a flight of unknown length)
         self.assertGreater(len(self.passages(tale)), S.SHORT)         # the longer ones go on flights
-        e.mock.taxi.onTaxi = False                                    # landed mid-tale
+        e.mock.taxi.onTaxi = False                                    # landed mid-tale: it is told to the end
         e.update(1.5)
+        self.assertTrue(G.Playing())
+        e.update(S.Length(tale), 0.25)
         self.assertFalse(G.Playing())
-        self.assertIsNone(S.Mine().told[tale.key])
+        self.assertTrue(S.Mine().told[tale.key])
         e.mock.taxi.onTaxi = True                                     # the next flight is too soon after for another
         e.update(S.WAIT.flight + 5)
         self.assertFalse(G.Playing())
@@ -26458,9 +26467,9 @@ class Stories(unittest.TestCase):
         self.assertTrue(G.Playing())
         self.assertEqual(S.telling.why, "ride")
         self.assertLessEqual(len(self.passages(S.telling.tale)), S.SHORT)
-        e.mock.state.mounted = False                                  # out of the saddle: it ends
+        e.mock.state.mounted = False                                  # out of the saddle: it goes on
         e.update(1.5)
-        self.assertFalse(G.Playing())
+        self.assertTrue(G.Playing())
         self.assertEqual(e.errors(), [])
 
     def test_by_the_camp_fire_a_word_on_the_day_or_a_short_tale(self):
@@ -26477,7 +26486,7 @@ class Stories(unittest.TestCase):
         self.assertIsNone(e.g.ControllerCamHUD_Stage.parent)          # not under the screen the scene fades away
         CF.Finish("test")
         e.update(1.5)
-        self.assertFalse(G.Playing())                                 # the scene over: so is this
+        self.assertTrue(G.Playing())                                  # the scene over: the word is said to the end
         e2 = self.env()
         S2, CF2 = e2.ns.Stories, e2.ns.Campfire
         Campfire().fire(e2)
@@ -26488,17 +26497,18 @@ class Stories(unittest.TestCase):
         self.assertLessEqual(S2.Length(S2.telling.tale), CF2.BUFFS_AT - 2 - S2.WAIT.camp)
         self.assertEqual(e.errors() + e2.errors(), [])
 
-    def test_a_window_open_makes_it_wait(self):
+    def test_a_window_or_a_catch_does_not_stop_it_only_a_fight_does(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
-        S.Tell(next(iter(S.shelves.World.values())), "test")
+        tale = next(t for t in S.shelves.World.values() if len(self.passages(t)) >= 3)
+        S.Tell(tale, "test")
         e.update(1)
-        e.g.WorldMapFrame.Show(e.g.WorldMapFrame)
-        e.update(1)
-        self.assertEqual(G.Paused(), "window")
-        e.g.WorldMapFrame.Hide(e.g.WorldMapFrame)
-        e.update(1)
+        e.g.WorldMapFrame.Show(e.g.WorldMapFrame)                     # a window open
+        e.lua.execute("LootFrame = LootFrame or CreateFrame('Frame', 'LootFrame'); LootFrame:Show()")   # a catch's loot
+        e.update(G.Hold(tale[1]))
         self.assertIsNone(G.Paused())
+        self.assertEqual(self.showing(e)[-1]["text"], tale[2])        # it went on, on time
+        self.assertTrue(e.g.ControllerCamHUD_Stage.shown)
         self.assertEqual(e.errors(), [])
 
     def test_reduce_animations_fades_a_line_in_where_it_stands(self):

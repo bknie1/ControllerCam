@@ -14,7 +14,9 @@
 --     (shown and hidden with its line: a 3D portrait does not fade with its frame).
 -- Draws only: takes no clicks and no buttons, changes nothing of the game's. It is not under the game's screen
 -- (UIParent), so a scene that fades the screen away (the camp fire's, a flight's) leaves it to be read.
--- A fight puts it away at once and it picks up at the same line after; so does a window, while it is open.
+-- Once begun it plays out: landing, a camp scene ending, the fishing pole put away, a window or the loot of a catch
+-- leave it be. Only a fight puts it away (at once), and it picks up after where it was, with what was left of that
+-- line (G.AGAIN at least); and you can pause it or put it off yourself.
 -- With Reduce animations on a line fades in where it stands and nothing moves.
 
 local ADDON = ...
@@ -37,7 +39,8 @@ G.BREATH = 2                     -- and this long besides,
 G.MIN, G.MAX = 5, 17             -- within these;
 G.NOTICE = 3                     -- and what your character says or thinks this much more: it comes up unlooked-for
                                  -- (a tale's passages are read as they follow one another)
-G.CALM = 2                       -- a fight this long over, and it picks up again
+G.CALM = 2                       -- a fight this long over, and it picks up again,
+G.AGAIN = 3                      -- with the rest of the line it was on, and this long of it at least
 G.STALE = 180                    -- put away for longer than this, it is dropped (yours to pause: G.YOURS)
 G.YOURS = 900
 G.SLOTS = 4                      -- lines on screen at once, at most (the newest, the one before, one fading out)
@@ -59,11 +62,6 @@ G.PATTERNS = {
 }
 G.MONOLOGUE = { "column", "diagonal", "wave" }   -- a tale's ways, one chosen for each telling
 G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 } }
--- a window open: the stage waits (the game's own panels are asked too)
-G.WINDOWS = { "GameMenuFrame", "WorldMapFrame", "SettingsPanel", "MailFrame", "MerchantFrame", "BankFrame",
-              "GossipFrame", "QuestFrame", "CharacterFrame", "SpellBookFrame", "PlayerSpellsFrame", "TaxiFrame",
-              "FlightMapFrame", "AuctionHouseFrame", "AuctionFrame", "TradeSkillFrame", "ProfessionsFrame",
-              "ContainerFrameCombinedBags", "ContainerFrame1", "ControllerCamHUD_Bags", "LootFrame" }
 
 local Num, Try = N.Num, N.Try
 local function Clamp01(k) return math.max(0, math.min(1, k)) end
@@ -73,19 +71,6 @@ local function Fighting()
     return ns.Yes(Try(InCombatLockdown)) or ns.Yes(Try(UnitAffectingCombat, "player"))
 end
 G.Fighting = Fighting
-
-function G.WindowOpen()
-    if GetUIPanel then
-        for _, where in ipairs({ "left", "center", "right", "doublewide", "fullscreen" }) do
-            local ok, f = pcall(GetUIPanel, where)
-            if ok and f then return true end
-        end
-    end
-    for _, name in ipairs(G.WINDOWS) do
-        if ns.ShownPlain(rawget(_G, name)) then return true end
-    end
-    return false
-end
 
 -- How long a line stays, by its length
 function G.Hold(line)
@@ -323,7 +308,6 @@ local Tick = ns.Protect(function(_, dt)
     local now = G.now
     if not now then driver:SetScript("OnUpdate", nil); return end
     local script, t = now.script, GetTime()
-    if script.alive and not script.alive() then now.why = "the moment passed"; return Finish(false) end
     since = since + (dt or 0)
     local look = since >= 0.3
     if look then since = 0 end
@@ -337,13 +321,10 @@ local Tick = ns.Protect(function(_, dt)
                 now.calmAt = now.calmAt or t
                 if t - now.calmAt >= G.CALM then G.Resume() end
             end
-        elseif now.paused == "window" then
-            if not G.WindowOpen() then G.Resume() end
         end
         return
     end
     if Fighting() then return G.Pause("combat") end
-    if look and not script.overWindows and G.WindowOpen() then return G.Pause("window") end
     stage:SetAlpha(ns.ShownPlain(UIParent) and 1 or 0)                 -- (the whole interface hidden: this too)
     if now.ending then
         local a = 1 - (t - now.ending) / G.OUT
@@ -362,8 +343,6 @@ local Tick = ns.Protect(function(_, dt)
 end)
 
 -- script = { lines = { { kind = "tale" | "thought" | "said", text, title = over the line }, ... },
---            alive = function: false ends it (the moment it was for has passed),
---            overWindows = true: it does not wait for windows to close,
 --            onDone = function(finished, the line reached, how many lines) }
 -- Returns whether it began. Nothing while another is being told, in a fight, or with the narrative off.
 function G.Play(script)
@@ -383,11 +362,12 @@ end
 function G.Playing() return G.now ~= nil end
 function G.Paused() return G.now and G.now.paused or nil end
 
--- Put away, to pick up at the same line: why = "combat", "window" (both pick up by themselves) or "you"
+-- Put away, to pick up where it was: why = "combat" (picks up by itself once the fight is over) or "you"
 function G.Pause(why)
     local now = G.now
     if not now or now.paused then return false end
     now.paused, now.pausedAt, now.calmAt = why or "you", GetTime(), nil
+    now.left = now.ending and 0 or math.max(0, (now.hold or 0) - (GetTime() - (now.at or GetTime())))
     for _, s in ipairs(G.slots) do s.face:Hide() end
     stage:Hide()
     ns.Note("stage: put away (%s) at line %d", now.paused, now.i)
@@ -398,7 +378,8 @@ function G.Resume()
     local now = G.now
     if not (now and now.paused) or Fighting() then return false end
     now.paused, now.pausedAt, now.calmAt, now.ending = nil, nil, nil, nil
-    now.at = GetTime()                                    -- (the line you were on, from its start)
+    -- the line you were on, for what was left of it (G.AGAIN at least: it has been out of sight a while)
+    now.at = GetTime() - math.max(0, (now.hold or 0) - math.max(now.left or 0, G.AGAIN))
     local s = SlotOf(now.i)
     if s.line and s.line.kind == "said" then s.face:Show() end
     stage:Show()
