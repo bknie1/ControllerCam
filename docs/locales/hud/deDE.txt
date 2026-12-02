@@ -1607,11 +1607,15 @@ Karte von %s, %s
 Die Karte des Spiels selbst
 Weltkarte
 Dungeons
+%d-mal fallen gesehen
 Quest %d
 Bosse
+Noch nichts fallen gesehen
 Quests
 Alle Dungeons
 Klicken für seine Karte
+Dungeons in der Kartenliste des Spiels (experimentell)
+experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)

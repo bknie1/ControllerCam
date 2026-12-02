@@ -12,8 +12,17 @@
 -- Adventure Guide, when this client has one) or where you walked in yourself. Clicking one shows its map.
 --
 -- The maps: Santiago Reyes's of the dungeons new in WoW: Forever (credited under each, with his watermark left on
--- them), and the game's own classic dungeon maps (MapData.lua). Room is kept beside a map for its bosses' loot and
--- its quests, for when there is a source the HUD may use; until then nothing is shown there.
+-- them), and the game's own classic dungeon maps (MapData.lua).
+--
+-- Bosses: a boss you defeat in a dungeon (the game's ENCOUNTER_END, won) is remembered for that dungeon, on any of
+-- your characters, and listed beside its map with what the field guide's bestiary saw it drop (ns.Bestiary.LootOf:
+-- only drops seen in play, nothing shipped). Nothing defeated yet: no list.
+--
+-- Experimental, off by default: the dungeons also in the game's own list of maps, the menu each step of the map's
+-- path opens (Kalimdor's lists its zones, and then its dungeons). Added through the game's own way for addons to add
+-- to a menu (Menu.ModifyMenu with that menu's tag), never by changing the menu. The tag is not known ahead: the debug
+-- report reads it from the menu the first time you open one on the map's path (only read: nothing is hooked or
+-- written), and says whether anything of the world map, its path or the menus is no longer the game's own.
 --
 -- Native is law: the world map stays the game's. Nothing of it is moved, hidden, switched or opened by us, and
 -- nothing is written into its menus (an addon that switches the map, hides its picture or adds to its menus taints
@@ -35,7 +44,8 @@ local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file 
 local L = ns.L
 local D = ns.DungeonMapData
 
-local M = { running = false, hooked = false, key = nil, floor = 1, mapID = nil, why = nil, gameMap = false }
+local M = { running = false, hooked = false, key = nil, floor = 1, mapID = nil, why = nil, gameMap = false,
+            heard = {}, probe = {} }
 ns.DungeonMaps = M
 
 M.ART = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\Maps\\"
@@ -54,10 +64,19 @@ M.WAYS = 4                     -- ways in kept per dungeon (Dire Maul has severa
 M.SAME_WAY = 0.02              -- ways in nearer than this (a share of the zone map) are one
 M.PIN = 20                     -- an icon at a way in
 M.SIDE, M.LOOT = 210, 24       -- the column of bosses and quests beside a map, and a loot icon in it
+M.BOSSES = 20                  -- bosses remembered, at most, per dungeon
+M.LOOT_SHOWN = 40              -- drops shown, at most, per boss (most seen first; as many as the bestiary keeps)
+M.TAINT_ROWS = 20              -- values not the game's own, at most, named in the debug report
 M.JOURNAL = {                  -- the game's Adventure Guide, looked for (debug report only)
     "EJ_GetInstanceForMap", "EJ_SelectInstance", "EJ_GetEncounterInfoByIndex", "EJ_GetLootInfoByIndex",
 }
 M.JOURNAL_C = { "GetLootInfoByIndex", "GetDungeonEntrancesForMap", "GetEncountersOnMap", "GetInstanceForGameMap" }
+
+ns.RegisterSetting({
+    key = "dungeonMapsInline", kind = "boolean", default = false, command = "dungeonmenu", section = "Quests, chat and map",
+    label = "Dungeons in the map's own list (experimental)",
+    tip = "experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so",
+})
 
 local view, crumb, menu
 local pins = {}
@@ -115,6 +134,34 @@ ns.RegisterSaved("dungeonEntrances", function(v)
             if #clean > 0 then out[key] = clean end
         end
     end
+    return out
+end)
+
+-- The bosses defeated in each dungeon: { name, id (the game's encounter number), kills }, in the order first defeated
+ns.RegisterSaved("dungeonBosses", function(v)
+    local out = {}
+    if type(v) ~= "table" then return out end
+    for key, list in pairs(v) do
+        if D.byKey[key] and type(list) == "table" then
+            local clean = {}
+            for _, b in ipairs(list) do
+                local name = type(b) == "table" and b.name
+                if type(name) == "string" and name ~= "" and #clean < M.BOSSES then
+                    clean[#clean + 1] = { name = name, id = tonumber(b.id), kills = math.max(tonumber(b.kills) or 1, 1) }
+                end
+            end
+            if #clean > 0 then out[key] = clean end
+        end
+    end
+    return out
+end)
+
+-- What the debug report read of the menu on the map's path: its tag, and whether it was surely the path's
+ns.RegisterSaved("dungeonMapMenu", function(v)
+    local out = {}
+    if type(v) ~= "table" then return out end
+    if type(v.tag) == "string" and v.tag ~= "" and #v.tag < 100 then out.tag = v.tag end
+    out.path = v.path == true or nil
     return out
 end)
 
@@ -461,16 +508,19 @@ end
 
 -- The "Dungeons" step: beside the last step of the world map's own path, read where it is (never changed); without
 -- one, in the map's bottom-left corner
-function M.PlaceCrumb()
-    if not crumb then return end
+local function NavList()
     local m = _G.WorldMapFrame
     local nav = type(m) == "table" and m.NavBar or nil
     local list = type(nav) == "table" and nav.navList or nil
+    return type(list) == "table" and list or {}, type(nav) == "table" and nav or nil
+end
+
+function M.PlaceCrumb()
+    if not crumb then return end
+    local list = NavList()
     local last
-    if type(list) == "table" then
-        for i = 1, #list do
-            if Shown(list[i]) then last = list[i] end
-        end
+    for i = 1, #list do
+        if Shown(list[i]) then last = list[i] end
     end
     if last == M.crumbAt and last then return end
     M.crumbAt = last
@@ -499,7 +549,7 @@ local function SideRow(i, indent, text, r, g, b)
     side.y = side.y + M.ROW
 end
 
-local function LootIcon(i, id, x)
+local function LootIcon(i, id, x, count)
     local side = view.side
     local icon = side.loot[i]
     if not icon then
@@ -508,12 +558,15 @@ local function LootIcon(i, id, x)
         icon.art = icon:CreateTexture(nil, "ARTWORK")
         icon.art:SetAllPoints(icon)
         icon:SetScript("OnEnter", ns.Protect(function(self)
-            Tip(self, function(tip) tip:SetItemByID(self.item) end)
+            Tip(self, function(tip)
+                tip:SetItemByID(self.item)
+                if self.count then tip:AddLine(L["Seen to drop %d times"]:format(self.count), 0.86, 0.7, 0.42) end
+            end)
         end))
         icon:SetScript("OnLeave", ns.Protect(Untip))
         side.loot[i] = icon
     end
-    icon.item = id
+    icon.item, icon.count = id, count
     local ok, art = Call(C_Item and C_Item.GetItemIconByID, id)
     icon.art:SetTexture(ok and ns.Plain(art) or 134400)                -- (the game's question mark, not known yet)
     icon:ClearAllPoints()
@@ -532,11 +585,65 @@ function M.QuestDone(id)
     return ok and ns.Yes(done) or false
 end
 
+-- The bosses defeated in a dungeon, in the order first defeated
+function M.Bosses(d)
+    local all = ns.db and ns.db.dungeonBosses
+    return type(all) == "table" and all[d.key] or {}
+end
+
+-- What the field guide's bestiary saw a creature drop: { { id, count }, ... } most seen first, and the bodies looted.
+-- Nothing when the field guide is not loaded (it loads only while it is on)
+function M.LootOf(name)
+    local B = ns.Bestiary
+    if not (type(B) == "table" and type(B.LootOf) == "function") then return {}, 0 end
+    local ok, list, bodies = pcall(B.LootOf, name)
+    local out = {}
+    if ok and type(list) == "table" then
+        for _, e in ipairs(list) do
+            local id = type(e) == "table" and tonumber(e.id or e[1])
+            if id and #out < M.LOOT_SHOWN then out[#out + 1] = { id = id, count = tonumber(e.count or e[2]) or 1 } end
+        end
+    end
+    return out, ok and tonumber(bodies) or 0
+end
+
+-- A boss you defeated (the game's ENCOUNTER_END, won), in one of ours: remembered for the dungeon
+function M.Boss(id, name, success)
+    M.heard.encounters = (M.heard.encounters or 0) + 1
+    local won = ns.Plain(success)
+    if not (won == 1 or won == true) then return false end
+    local d = M.Here()
+    if not d then return false end
+    if ns.IsSecret(name) then M.heard.secret = (M.heard.secret or 0) + 1; return false end
+    name = type(name) == "string" and name ~= "" and name or nil
+    if not name then return false end
+    id = tonumber(ns.Plain(id))
+    local all = ns.db and ns.db.dungeonBosses
+    if type(all) ~= "table" then return false end
+    local list = all[d.key] or {}
+    local boss
+    for _, b in ipairs(list) do
+        if b.name == name or (id and b.id == id) then boss = b end
+    end
+    if boss then
+        boss.name, boss.id, boss.kills = name, id or boss.id, boss.kills + 1
+    elseif #list < M.BOSSES then
+        list[#list + 1] = { name = name, id = id, kills = 1 }
+        ns.Note("dungeon maps: %s remembered in %s", name, d.key)
+    else
+        return false
+    end
+    all[d.key] = list
+    M.heard.bosses = (M.heard.bosses or 0) + 1
+    if M.Shown() and M.key == d.key then M.Draw() end
+    return true
+end
+
 function M.DrawSide(d)
     local side = view.side
     for _, row in pairs(side.rows) do row:Hide() end
     for _, icon in pairs(side.loot) do icon:Hide() end
-    local bosses = type(d.bosses) == "table" and d.bosses or {}
+    local bosses = M.Bosses(d)
     local quests = type(d.quests) == "table" and d.quests or {}
     if #bosses == 0 and #quests == 0 then side:Hide(); return false end
     side.y = 0
@@ -545,11 +652,14 @@ function M.DrawSide(d)
     if #bosses > 0 then
         r = r + 1; SideRow(r, 0, L["Bosses"], 1, 0.82, 0.3)
         for _, boss in ipairs(bosses) do
-            r = r + 1; SideRow(r, 6, tostring(boss.name), 0.9, 0.86, 0.78)
-            local loot = type(boss.loot) == "table" and boss.loot or {}
-            for i, id in ipairs(loot) do
+            r = r + 1; SideRow(r, 6, boss.name, 0.9, 0.86, 0.78)
+            local loot = M.LootOf(boss.name)
+            if #loot == 0 then
+                r = r + 1; SideRow(r, 14, L["Nothing seen to drop yet"], 0.55, 0.52, 0.46)
+            end
+            for i, e in ipairs(loot) do
                 n = n + 1
-                LootIcon(n, id, 6 + ((i - 1) % per) * M.LOOT)
+                LootIcon(n, e.id, 6 + ((i - 1) % per) * M.LOOT, e.count)
                 if i % per == 0 or i == #loot then side.y = side.y + M.LOOT end
             end
         end
@@ -800,12 +910,14 @@ function M.Learn()
     return true
 end
 
-events:SetScript("OnEvent", ns.Protect(function(_, event)
+events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, _, _, e)
     if event == "PLAYER_LEAVING_WORLD" then
         local map, x, y = M.Spot()
         M.left = map and { map = map, x = x, y = y, at = Now() } or nil
     elseif event == "PLAYER_ENTERING_WORLD" then
         M.Learn()
+    elseif event == "ENCOUNTER_END" then
+        M.Boss(a, b, e)
     end
 end))
 
@@ -909,6 +1021,192 @@ function M.Pins()
 end
 
 ---------------------------------------------------------------------------
+-- The game's own list of maps (experimental): reading its menu's tag, and adding our dungeons to it
+---------------------------------------------------------------------------
+local function MenuManager()
+    local Menu = _G.Menu
+    if type(Menu) ~= "table" or type(Menu.GetManager) ~= "function" then return nil end
+    local ok, man = pcall(Menu.GetManager)
+    return ok and type(man) == "table" and man or nil
+end
+
+-- A menu's tag, read in whatever way this client offers (nil when it has none, or none can be read)
+function M.TagOf(open)
+    if type(open) ~= "table" then return nil end
+    local desc
+    for _, how in ipairs({ "GetMenuDescription", "GetDescription" }) do
+        local ok, d = Call(open[how], open)
+        if ok and type(d) == "table" then desc = d; break end
+    end
+    if not desc and type(open.menuDescription) == "table" then desc = open.menuDescription end
+    if not desc then return nil end
+    local ok, tag = Call(desc.GetTag, desc)
+    tag = ok and ns.Plain(tag) or nil
+    if type(tag) ~= "string" and type(desc.tag) == "string" then tag = desc.tag end
+    return type(tag) == "string" and tag ~= "" and tag or nil
+end
+
+-- Which step of the map's path has its menu open: its place in the path; nil for none; false when this client
+-- cannot say
+function M.PathMenuOpen()
+    local list = NavList()
+    local can = false
+    for i = 1, #list do
+        local step = list[i]
+        for _, b in ipairs({ type(step) == "table" and step.MenuArrowButton or nil, step }) do
+            if type(b) == "table" and type(b.IsMenuOpen) == "function" then
+                can = true
+                local ok, open = pcall(b.IsMenuOpen, b)
+                if ok and open == true then return i end
+            end
+        end
+    end
+    return can and nil or false
+end
+
+-- Looked at while the world map is open: a menu open now, and if it is one of the path's, its tag (kept)
+function M.Probe()
+    local probe = M.probe
+    local man = MenuManager()
+    probe.manager = man ~= nil
+    if not man then return end
+    local ok, open = Call(man.GetOpenMenu, man)
+    if not (ok and type(open) == "table") then probe.wasOpen = nil; return end
+    if probe.wasOpen == open then return end
+    probe.wasOpen = open
+    probe.menus = (probe.menus or 0) + 1
+    local step = M.PathMenuOpen()
+    if step == nil then return end                                  -- (someone else's menu)
+    local tag = M.TagOf(open)
+    probe.lastTag = tag or "none"
+    local saved = ns.db and ns.db.dungeonMapMenu
+    if type(saved) ~= "table" or (saved.path and step == false) then return end
+    if tag then
+        saved.tag, saved.path = tag, step ~= false or nil
+        ns.Note("dungeon maps: the map's own list goes by the tag %s (%s)", tag,
+            step and "its menu, on the path" or "a menu open over the map; whose, the game does not say")
+        M.Inline()
+    end
+end
+
+-- The map a step of the path stands for: by the map number it carries, else by its name (the game's own)
+function M.StepMap(step)
+    if type(step) ~= "table" then return nil end
+    local data = step.data
+    local id = type(data) == "table" and tonumber(ns.Plain(data.id)) or tonumber(ns.Plain(step.id))
+    if id and Info(id) then return id end
+    local ok, text = Call(step.GetText, step)
+    text = ok and ns.Plain(text)
+    if type(text) ~= "string" or text == "" then return nil end
+    for zone in pairs(D.byZone) do
+        if M.MapName(zone) == text then return zone end
+        local continent = M.Continent(zone)
+        if continent and M.MapName(continent) == text then return continent end
+    end
+end
+
+-- The dungeons for a map's own list: a continent's, or a zone's; sorted by name
+function M.ListFor(id)
+    local out, seen = {}, {}
+    local info = Info(id)
+    local kind = info and ns.Plain(info.mapType)
+    for _, d in ipairs(D.list) do
+        for _, zone in ipairs(d.zones) do
+            local fits = zone == id or (kind == Kind("Continent", 2) and M.Continent(zone) == id)
+            if fits and not seen[d] then seen[d] = true; out[#out + 1] = d end
+        end
+    end
+    table.sort(out, function(a, b) return M.Name(a) < M.Name(b) end)
+    return out
+end
+
+-- The game builds the menu and lets us add to it: our dungeons under its own entries, each showing its map
+function M.AddToMenu(owner, root)
+    if not (M.running and ns.db and ns.db.dungeonMapsInline) or type(root) ~= "table" then return end
+    local list = NavList()
+    local step = M.PathMenuOpen()
+    local at = step and list[step] or nil
+    if not at then
+        for i = 1, #list do
+            local s = list[i]
+            if s == owner or (type(s) == "table" and s.MenuArrowButton == owner) then at = s end
+        end
+    end
+    local id = M.StepMap(at)
+    local dungeons = id and M.ListFor(id) or {}
+    M.heard.menuAsked = (M.heard.menuAsked or 0) + 1
+    if #dungeons == 0 then return end
+    Call(root.CreateDivider, root)
+    Call(root.CreateTitle, root, L["Dungeons"])
+    for _, d in ipairs(dungeons) do
+        local dungeon = d
+        Call(root.CreateButton, root, M.Name(d), function()
+            M.Show(dungeon.key, M.FloorFor(dungeon, M.Here() == dungeon), "the map's own list")
+        end)
+    end
+    M.heard.menuAdded = (M.heard.menuAdded or 0) + 1
+end
+
+-- Asking the game to let us add to its menu: once, when switched on and the tag is known (it cannot be taken back
+-- before a reload; switched off, nothing is added)
+function M.Inline()
+    if M.inlined or not (M.running and ns.db and ns.db.dungeonMapsInline) then return false end
+    local saved = ns.db.dungeonMapMenu
+    local tag = type(saved) == "table" and saved.path and saved.tag
+    local Menu = _G.Menu
+    if not (tag and type(Menu) == "table" and type(Menu.ModifyMenu) == "function") then return false end
+    local ok = pcall(Menu.ModifyMenu, tag, ns.Protect(function(owner, root) M.AddToMenu(owner, root) end))
+    M.inlined = ok
+    ns.Note("dungeon maps: added to the game's menu %s: %s", tag, tostring(ok))
+    return ok
+end
+
+-- Whether anything of the world map, its path or the menus is no longer the game's own (the game can say who wrote
+-- each value last): only looked at, never changed
+function M.MapTaint()
+    if type(issecurevariable) ~= "function" then return "the game cannot say who wrote a value" end
+    local rows, asked = {}, 0
+    local function Look(t, label)
+        if type(t) ~= "table" then return end
+        for k in pairs(t) do
+            if type(k) == "string" then
+                asked = asked + 1
+                local ok, secure, by = pcall(issecurevariable, t, k)
+                if ok and not secure and #rows < M.TAINT_ROWS then rows[#rows + 1] = ("%s.%s (%s)"):format(label, k, tostring(by)) end
+            end
+        end
+    end
+    local m = _G.WorldMapFrame
+    Look(m, "WorldMapFrame")
+    local list, nav = NavList()
+    Look(nav, "NavBar")
+    for i = 1, #list do Look(list[i], "NavBar step " .. i) end
+    Look(Box(), "ScrollContainer")
+    Look(MenuManager(), "Menu manager")
+    table.sort(rows)
+    return ("%d values asked about: %s"):format(asked, #rows > 0 and ("not the game's own: " .. table.concat(rows, ", ")) or "all the game's own")
+end
+
+function M.MenuReport()
+    local Menu, probe = _G.Menu, M.probe
+    local saved = ns.db and ns.db.dungeonMapMenu or {}
+    return ("map's own list: menus %s, ModifyMenu %s, menu manager %s, menus seen open %d, last tag %s; tag kept %s (%s); inline %s, added %s, asked %d, added to %d"):format(
+        type(Menu) == "table" and "yes" or "no", type(Menu) == "table" and type(Menu.ModifyMenu) == "function" and "yes" or "no",
+        tostring(probe.manager), probe.menus or 0, tostring(probe.lastTag), tostring(saved.tag),
+        saved.path and "from the path" or "not from the path yet", tostring(ns.db and ns.db.dungeonMapsInline),
+        tostring(M.inlined or false), M.heard.menuAsked or 0, M.heard.menuAdded or 0)
+end
+
+function M.BossReport()
+    local parts = {}
+    for key, list in pairs(ns.db and ns.db.dungeonBosses or {}) do parts[#parts + 1] = key .. " " .. #list end
+    table.sort(parts)
+    return ("bosses remembered: %s; ENCOUNTER_END heard %d, remembered %d, names kept secret %d; field guide asked %s"):format(
+        #parts > 0 and table.concat(parts, ", ") or "none", M.heard.encounters or 0, M.heard.bosses or 0,
+        M.heard.secret or 0, tostring(type(ns.Bestiary) == "table" and type(ns.Bestiary.LootOf) == "function"))
+end
+
+---------------------------------------------------------------------------
 -- The world map opening, moving and closing
 ---------------------------------------------------------------------------
 -- The world map went to another map. You took it to a zone, a continent or the world (its own path above ours), or
@@ -934,6 +1232,7 @@ watch:SetScript("OnUpdate", ns.Protect(function(_, elapsed)
     if wait > 0 then return end
     wait = M.LOOK
     M.PlaceCrumb()
+    M.Probe()
     local id = MapID()
     if id ~= M.seen then
         M.seen = id
@@ -990,10 +1289,13 @@ function M:Apply(run)
         local was = self.running
         self.running = true
         if not was then
-            for _, e in ipairs({ "PLAYER_LEAVING_WORLD", "PLAYER_ENTERING_WORLD" }) do pcall(events.RegisterEvent, events, e) end
+            for _, e in ipairs({ "PLAYER_LEAVING_WORLD", "PLAYER_ENTERING_WORLD", "ENCOUNTER_END" }) do
+                pcall(events.RegisterEvent, events, e)
+            end
             if ns.MapOpen() then M.MapShown() end
         end
         if ns.MapOpen() then M.Pins() end                          -- (the icons switched on or off)
+        M.Inline()
     elseif self.running then
         self.running = false
         events:UnregisterAllEvents()
@@ -1002,7 +1304,9 @@ function M:Apply(run)
     end
     if not self.listed and ns.Debug and type(ns.Debug.SECTIONS) == "table" then      -- (in the debug reports)
         self.listed = true
-        table.insert(ns.Debug.SECTIONS, { "dungeon maps", function() return { M.Describe(), M.Journal() } end })
+        table.insert(ns.Debug.SECTIONS, { "dungeon maps", function()
+            return { M.Describe(), M.Journal(), M.BossReport(), M.MenuReport(), M.MapTaint() }
+        end })
     end
 end
 

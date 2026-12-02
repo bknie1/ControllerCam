@@ -67,7 +67,8 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 2, guideMacro = true, guideNews = true },
       commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidenews", "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
-    { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" } },
+    { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
+      commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
 }
 

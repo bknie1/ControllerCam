@@ -165,10 +165,9 @@ D.ZONES = {
     scholo = { 1422 }, strat = { 1423 }, ony = { 1445 },
 }
 
--- Room for what a dungeon holds, for when there is a source the HUD may use (none yet: the game's own Adventure
--- Guide, if this client has one, is looked for in the debug report). On a dungeon:
---   bosses = { { name = <the boss's name, translated>, loot = { itemID, ... } }, ... }   quests = { questID, ... }
--- Its map then shows them down its right side; with neither, nothing is shown.
+-- Bosses are not listed here: the ones you defeat are remembered (DungeonMaps.lua), with what the field guide saw
+-- them drop. Room is kept for a dungeon's quests, for when there is a source the HUD may use (none yet):
+--   quests = { questID, ... }   shown down its map's right side, under its bosses.
 
 D.byKey, D.byInstance, D.byZone = {}, {}, {}
 for _, d in ipairs(D.list) do

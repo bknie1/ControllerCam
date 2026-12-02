@@ -1607,11 +1607,15 @@ Mapa de %s, %s
 O mapa do próprio jogo
 Mapa-múndi
 Masmorras
+Visto cair %d vezes
 Missão %d
 Chefes
+Nada visto cair ainda
 Missões
 Todas as masmorras
 Clique para ver o mapa
+Masmorras na lista de mapas do jogo (experimental)
+experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)

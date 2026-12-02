@@ -1607,11 +1607,15 @@ Map by %s, %s
 The game's own map
 World map
 Dungeons
+Seen to drop %d times
 Quest %d
 Bosses
+Nothing seen to drop yet
 Quests
 All dungeons
 Click for its map
+Dungeons in the map's own list (experimental)
+experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)

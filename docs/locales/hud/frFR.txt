@@ -1607,11 +1607,15 @@ Carte de %s, %s
 La carte du jeu lui-même
 Carte du monde
 Donjons
+Vu tomber %d fois
 Quête %d
 Boss
+Rien vu tomber pour l'instant
 Quêtes
 Tous les donjons
 Cliquez pour voir sa carte
+Donjons dans la liste de cartes du jeu (expérimental)
+expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste qu'ouvre chaque étape du chemin de la carte du monde, sous ses zones (celle de Kalimdor montre alors aussi ses donjons). Attend que vous ayez ouvert une de ces listes une fois avec le HUD chargé. Si le jeu se met à refuser des choses après usage, désactivez-le et signalez-le
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)

@@ -1616,723 +1616,727 @@ local ENGLISH = {
     "The game's own map",  -- 1607
     "World map",  -- 1608
     "Dungeons",  -- 1609
-    "Quest %d",  -- 1610
-    "Bosses",  -- 1611
-    "Quests",  -- 1612
-    "All dungeons",  -- 1613
-    "Click for its map",  -- 1614
-    "%d%% to sell",  -- 1615
-    "Sure to go (%d%%)",  -- 1616
-    "That one sells itself (%d%%)",  -- 1617
-    "I think it'll sell (%d%%)",  -- 1618
-    "Should find a buyer (%d%%)",  -- 1619
-    "Even odds (%d%%)",  -- 1620
-    "Could go either way (%d%%)",  -- 1621
-    "A bit of a gamble (%d%%)",  -- 1622
-    "Might sit a while (%d%%)",  -- 1623
-    "I wouldn't hold my breath (%d%%)",  -- 1624
-    "Long odds, friend (%d%%)",  -- 1625
-    "+%s over a vendor",  -- 1626
-    "no price known yet",  -- 1627
-    "a vendor pays as much",  -- 1628
-    "post the %d you carry",  -- 1629
-    "none on you: make more, %s each after materials",  -- 1630
-    "none on you: farm more",  -- 1631
-    "%d of %d auctions sold",  -- 1632
-    "about %s earned",  -- 1633
-    "Keep selling",  -- 1634
-    "Sells slowly",  -- 1635
-    "ask less, or post fewer at a time",  -- 1636
-    "Stop posting it",  -- 1637
-    "the deposits cost more than it brings",  -- 1638
-    "the rest may still be up",  -- 1639
-    "Too soon to tell",  -- 1640
-    "The Broker",  -- 1641
-    "Market",  -- 1642
-    "every coin counted, friend",  -- 1643
-    "Nothing in your bags can be sold here.",  -- 1644
-    "One day of prices so far: a candle comes each day you visit the auction house.",  -- 1645
-    "Each visit a candle: green closed higher, red lower",  -- 1646
-    "30 days, the day's lowest: green up, red down",  -- 1647
-    "No price history yet: read the auction house on a few days.",  -- 1648
-    "One day of prices so far: the line grows each day you visit the auction house.",  -- 1649
-    "Would ask %s each",  -- 1650
-    "Asking %s each, %s for the %d you let go; %d stay with you",  -- 1651
-    "Asking %s each, %s for all %d",  -- 1652
-    "Lowest",  -- 1653
-    "read %s",  -- 1654
-    "Usual",  -- 1655
-    "7 days: %s to %s",  -- 1656
-    "Up: %d auctions, %d items",  -- 1657
-    "each",  -- 1658
-    "%s each, %s for all %d",  -- 1659
-    "You posted %d here, %d auctions sold",  -- 1660
-    "No price known: read the auction house first.",  -- 1661
-    "%d came back unsold",  -- 1662
-    "Nothing in your bags to sell here.",  -- 1663
-    "Nothing sells better here than at a vendor today; %d might, with patience.",  -- 1664
-    "Best first: %d sell better here than at a vendor, %d more with patience.",  -- 1665
-    "Empty bags, friend. Bring me something to sell.",  -- 1666
-    "Nothing here beats a vendor today. %d might, with a little patience.",  -- 1667
-    "No sure profits in these bags, friend. %d could pay if you wait.",  -- 1668
-    "Best on top: %d here beat any vendor, %d more for the patient.",  -- 1669
-    "%d pay better here than at a vendor, best first. %d more if you wait.",  -- 1670
-    "Top of the pile pays best: %d sure sales, %d more if you can wait.",  -- 1671
-    "No prices yet: %s reads the auction house.",  -- 1672
-    "Prices read just now: %d.",  -- 1673
-    "%d prices, read %s.",  -- 1674
-    "%d prices, read %s. %s reads them again.",  -- 1675
-    "Haven't read the board yet. %s and I'll fetch every price.",  -- 1676
-    "No prices yet, friend. %s reads the whole board.",  -- 1677
-    "Prices fresh off the board, friend: %d of them.",  -- 1678
-    "Just read the board: %d prices, still warm.",  -- 1679
-    "%d prices, read %s. Near enough, friend.",  -- 1680
-    "Last look at the board was %s: %d prices.",  -- 1681
-    "Prices from %s, stale as old bread. %s reads the board again.",  -- 1682
-    "%d prices, but I read them %s. %s and I'll look again.",  -- 1683
-    "Showing what you keep too. %s hides it.",  -- 1684
-    "Kept back: %d, for your professions, your gear and your marks. %s shows them.",  -- 1685
-    "Your keepers are on the list too. %s tucks them away.",  -- 1686
-    "Showing what you keep as well. %s hides it again.",  -- 1687
-    "%d kept back: trade goods, gear to wear, things you marked. %s shows them.",  -- 1688
-    "Set %d aside for your crafts, your back and your marks. %s if you want them.",  -- 1689
-    "Nothing in my book under your name yet, friend. Post from here and I keep count.",  -- 1690
-    "Nothing posted from here yet: what you post from the Market is counted, and what of it sells.",  -- 1691
-    "Your book, friend, best first: %d of %d sell well.",  -- 1692
-    "Your sales, best first: %d of %d sell well.",  -- 1693
-    "About %s earned in all.",  -- 1694
-    "Nothing posted from here yet.",  -- 1695
-    "no data",  -- 1696
-    "Quick sale",  -- 1697
-    "Patient",  -- 1698
-    "Read all prices",  -- 1699
-    "Hide kept",  -- 1700
-    "Show kept",  -- 1701
-    "Your bags",  -- 1702
-    "Your sales",  -- 1703
-    "Line",  -- 1704
-    "Candles",  -- 1705
-    "Post",  -- 1706
-    "%d of %d",  -- 1707
-    "Post %d of %d for %s each",  -- 1708
-    "Post %d for %s",  -- 1709
-    "Post all %d for %s",  -- 1710
-    "This client's auction house cannot be posted to from here.",  -- 1711
-    "Posted %d for %s.",  -- 1712
-    "Market at the auction house: open / close",  -- 1713
-    "Auctioneer's greeting on the Market",  -- 1714
-    "a goblin auctioneer says one short line, from the game's own sounds, when the Market opens; off: it opens in silence",  -- 1715
-    "Market: show what you keep",  -- 1716
-    "the Market lists what you keep too: what your professions still learn from or make into something worth more, and what you marked to keep; off: only what you would sell",  -- 1717
-    "Market: price chart as candles",  -- 1718
-    "the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days",  -- 1719
-    "Market: price tape",  -- 1720
-    "a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape",  -- 1721
-    "open or close the Market (a tab of the auction house)",  -- 1722
-    "which auction house this client has (for troubleshooting)",  -- 1723
-    "farm",  -- 1724
-    "vendor",  -- 1725
-    "auction",  -- 1726
-    "Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay.",  -- 1727
-    "Sells well: about %s profit each (%s at auction after the cut, materials %s).",  -- 1728
-    "[by auction]",  -- 1729
-    "[slow farm]",  -- 1730
-    "[costly]",  -- 1731
-    "Needs %s, which you'd buy at the auction house: for levelling with money to spend.",  -- 1732
-    "A slow farm: %s. Few skins give a hide.",  -- 1733
-    "About %s of materials to buy.",  -- 1734
-    "Open a profession's window and I'll look over your recipes.",  -- 1735
-    "That's the cap, %d. A trainer has the next rank for you.",  -- 1736
-    "Nothing more to learn at %d. Go and see a trainer about the next rank.",  -- 1737
-    "You've outgrown your recipes. See a trainer: %s is waiting at %d.",  -- 1738
-    "%d more to %d, and what you know won't take you there. A trainer has %s for you at %d.",  -- 1739
-    "You've outgrown your recipes. See a trainer: %s is waiting.",  -- 1740
-    "Your recipes stop teaching you %d short of %d. Ask a trainer for %s.",  -- 1741
-    "Your recipes run dry %d short of %d. A trainer will have something new.",  -- 1742
-    "What you know won't carry you the last %d. Time to see a trainer.",  -- 1743
-    "%s won't teach you much now, but it's the best you have. %d more to %d.",  -- 1744
-    "Slow going from here: %s gives a point now and then. %d to go.",  -- 1745
-    "First you'll want %s, %s. The guides start this stretch with it.",  -- 1746
-    "Learn %s, %s, and we'll begin: %d more to %d.",  -- 1747
-    "%d more to %d. The guides send you out for %s until %d.",  -- 1748
-    "Gathering teaches you here: %s until %d.",  -- 1749
-    "%d more to %d. Start with %s, or %s if you'd rather: %s.",  -- 1750
-    "%s first, as the guides have it. %s does the job too: %s.",  -- 1751
-    "%d more to %d. Start with %s.",  -- 1752
-    "%s is your best teacher now. %d points to %d.",  -- 1753
-    "Steady hands. %s first, and %d to go.",  -- 1754
-    "at a trainer",  -- 1755
-    "from a vendor",  -- 1756
-    "found as loot",  -- 1757
-    "from a quest",  -- 1758
-    "cheaper materials",  -- 1759
-    "materials from a vendor",  -- 1760
-    "materials you gather yourself",  -- 1761
-    "it sells well",  -- 1762
-    "something you'll use",  -- 1763
-    "fewer crafts",  -- 1764
-    "a recipe you find or buy",  -- 1765
-    "other materials",  -- 1766
-    "the guides' first choice",  -- 1767
-    "no slow farm",  -- 1768
-    "less to buy",  -- 1769
-    "Open a profession's window for a levelling plan.",  -- 1770
-    "At the cap, %d. A trainer has the next rank.",  -- 1771
-    "%d more to %d; your recipes stop short. A trainer has %s at %d.",  -- 1772
-    "%d more to %d; your recipes stop short. A trainer has %s.",  -- 1773
-    "Your recipes stop %d short of %d. A trainer has more.",  -- 1774
-    "%d more to %d. Best now: %s, green (a point now and then).",  -- 1775
-    "%d more to %d. First learn %s, %s.",  -- 1776
-    "%d more to %d. Gather %s until %d.",  -- 1777
-    "%d more to %d. First: %s, or %s (%s).",  -- 1778
-    "%d more to %d. First: %s.",  -- 1779
-    "Still needed to reach %d, at most:",  -- 1780
-    "Worth making to sell:",  -- 1781
-    "At most %d crafts: %s",  -- 1782
-    "Learn it at %d. %s.",  -- 1783
-    "Learn it %s, at %d.",  -- 1784
-    "Learn it %s.",  -- 1785
-    "Farm it: your %s brings it in.",  -- 1786
-    "Buy it from a vendor: %s.",  -- 1787
-    "Buy it from a vendor.",  -- 1788
-    "Buy it at the auction house (%s each when last seen).",  -- 1789
-    "Buy it at the auction house.",  -- 1790
-    "%s: %d in your bags, %d in the bank, %d each",  -- 1791
-    "Grey for you now, so it gives no skill points. Make it for %s.",  -- 1792
-    "The guides level this stretch by gathering %s.",  -- 1793
-    "%s: at most %d to reach %d. You have %d, so %d more at most.",  -- 1794
-    "for %s",  -- 1795
-    "Cheaper to buy it than to make it from %s",  -- 1796
-    "Made from %s",  -- 1797
-    "The Mentor: what your bank can make",  -- 1798
-    "What your bank can make",  -- 1799
-    "Nothing more to make with what's in your bank.",  -- 1800
-    "%d you can make counting your bank, %d of them only with it.",  -- 1801
-    "The Mentor: %s %d > %d",  -- 1802
-    "The Mentor",  -- 1803
-    "Levelling plan",  -- 1804
-    "make for %s",  -- 1805
-    "or",  -- 1806
-    "Gather %s",  -- 1807
-    "up to x%d",  -- 1808
-    "up to %d",  -- 1809
-    "Hide",  -- 1810
-    "The plan",  -- 1811
-    "Farm this",  -- 1812
-    "Farm all",  -- 1813
-    "With the bank",  -- 1814
-    "Use the plan",  -- 1815
-    "twice to hide",  -- 1816
-    "Nothing here to try on.",  -- 1817
-    "%d added to the farm list.",  -- 1818
-    "Nothing missing: you have what it takes.",  -- 1819
-    "Open a profession's window to make a plan.",  -- 1820
-    "The Mentor (levelling plan): show / hide",  -- 1821
-    "show the levelling plan of the profession window you opened last, with the controller's buttons on it",  -- 1822
-    "Left of the quests",  -- 1823
-    "Right of the quests",  -- 1824
-    "Under the quests",  -- 1825
-    "The farm list is full.",  -- 1826
-    "Farm list: %s, %d wanted.",  -- 1827
-    "Farm",  -- 1828
-    "%d more",  -- 1829
-    "Nothing to farm yet.",  -- 1830
-    "A stack more",  -- 1831
-    "Take off",  -- 1832
-    "Clear",  -- 1833
-    "Done",  -- 1834
-    "Take everything off the farm list?",  -- 1835
-    "Farm list: choose / done",  -- 1836
-    "Farm list: add the item you point at",  -- 1837
-    "That is not on the farm list.",  -- 1838
-    "The farm list is empty.",  -- 1839
-    "Farm list: where it sits",  -- 1840
-    "the farm list to the left of the quest list, to its right, or under its quests",  -- 1841
-    "the farm list beside the quest list: choose with the controller; add <item> [how many], remove <item>, clear, or left / right / bottom for where it sits",  -- 1842
-    "Threat percent",  -- 1843
-    "your share of the threat as a number beside the threat icon, on the target frame and nameplates",  -- 1844
-    "Health number",  -- 1845
-    "the health left, shortened (12.3k), on the bar (not on compact plates: the percent says enough there)",  -- 1846
-    "Your debuffs",  -- 1847
-    "your debuffs on the unit, above its name, with their time",  -- 1848
-    "Everyone's debuffs",  -- 1849
-    "the debuffs the game marks for nameplates from everyone, not only yours",  -- 1850
-    "Enemy buffs",  -- 1851
-    "an enemy's buffs beside its debuffs: the ones that matter (important, enraged, or ones you can dispel or steal), or all of them when Only the effects that matter is off",  -- 1852
-    "Crowd control icon",  -- 1853
-    "a large icon with its time when the unit is stunned, rooted, feared...",  -- 1854
-    "Aggro glow",  -- 1855
-    "a shield icon and a glow behind the name: red while it attacks you, red and yellow when you are about to pull it, yellow and blue when you are losing it, blue when it is not on you",  -- 1856
-    "Quest marker",  -- 1857
-    "a gold marker on units your quests still need",  -- 1858
-    "Nameplate animations",  -- 1859
-    "plates fade in, low health breathes, crowd control shimmers",  -- 1860
-    "Small",  -- 1861
-    "Normal",  -- 1862
-    "Large",  -- 1863
-    "Full name",  -- 1864
-    "Short name",  -- 1865
-    "No name",  -- 1866
-    "Minimal mini",  -- 1867
-    "Nameplate size",  -- 1868
-    "how big the bars on nameplates are: small and slim, normal, or large (wider and taller)",  -- 1869
-    "Names on nameplates",  -- 1870
-    "the name on a plate with a health bar: in full, cut short, or left out (the target frame gives it in full; the level and class icon stay). A plate with no bar, a friendly NPC's, always keeps its name",  -- 1871
-    "Nameplate look",  -- 1872
-    "the nameplate switches in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",  -- 1873
-    "Player titles",  -- 1874
-    "show a player's title with their name",  -- 1875
-    "Guilds and NPC jobs",  -- 1876
-    "a line under the name: the player's guild, or what the NPC does",  -- 1877
-    "Bars for friends in a fight",  -- 1878
-    "friendly plates show health, power and casts while that unit is in combat",  -- 1879
-    "The game's own friendly nameplates",  -- 1880
-    "leave friendly plates (your party, other players, friendly NPCs) to the game's own look; ours only on enemies",  -- 1881
-    "Power bars",  -- 1882
-    "a thin mana, rage or energy bar under the health bar",  -- 1883
-    "Cast target",  -- 1884
-    "who a cast is aimed at, next to the spell's name",  -- 1885
-    "Health percent",  -- 1886
-    "the health percent on the bar",  -- 1887
-    "Name on your target's plate",  -- 1888
-    "off: your target's plate drops its name and level (the target frame shows them)",  -- 1889
-    "Levels on nameplates",  -- 1890
-    "the level in front of an enemy's name, coloured by difficulty",  -- 1891
-    "Compact nameplates",  -- 1892
-    "nameplates about half as wide",  -- 1893
-    "Loud enemy casts",  -- 1894
-    "an enemy's cast flashes, swells and pulses ever faster until it lands, so it can be interrupted in time",  -- 1895
-    "Class icons on nameplates",  -- 1896
-    "a player's class icon in front of their name, friend or enemy",  -- 1897
-    "What NPCs do, as icons",  -- 1898
-    "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's own icons; they show even while the plate itself waits to be pointed at)",  -- 1899
-    "Friendly NPCs only when pointed at",  -- 1900
-    "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip",  -- 1901
-    "Names on things you can interact with",  -- 1902
-    "a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)",  -- 1903
-    "Mini plates",  -- 1904
-    "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)",  -- 1905
-    "Party nameplates in dungeons: names only",  -- 1906
-    "inside a dungeon or raid the game draws friendly players' nameplates itself and addons may not change them: in there the game's own options are set to show them as class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); all put back when you leave",  -- 1907
-    "Party nameplates in dungeons: hidden",  -- 1908
-    "inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)",  -- 1909
-    "show what the game gives for your target's name (for troubleshooting)",  -- 1910
-    "list the nameplates on screen and whether they wear our look (for troubleshooting)",  -- 1911
-    "Right, then.",  -- 1912
-    "Och, what a heap.",  -- 1913
-    "Now, let's see, let's see...",  -- 1914
-    "Elune grant me patience.",  -- 1915
-    "By the Naaru, such a jumble.",  -- 1916
-    "Blasted pack.",  -- 1917
-    "A tidy pack is a light pack.",  -- 1918
-    "Bah. Too much clutter.",  -- 1919
-    "Dead weight, the lot of it.",  -- 1920
-    "Patience. The Earth Mother provides.",  -- 1921
-    "Ey, what we got here, mon?",  -- 1922
-    "Such clutter. Unbecoming.",  -- 1923
-    "Time is money. Let's count it.",  -- 1924
-    "Disorder. This will not do.",  -- 1925
-    "Too heavy. The wind likes a light traveller.",  -- 1926
-    "Aye, that'll do.",  -- 1927
-    "Elune be thanked.",  -- 1928
-    "The Light provides.",  -- 1929
-    "Hrm. Good enough.",  -- 1930
-    "Hm. Enough to fight with.",  -- 1931
-    "Travelling light. Good.",  -- 1932
-    "Acceptable. Barely.",  -- 1933
-    "Everything catalogued. Good.",  -- 1934
-    "Light enough for the wind. Good.",  -- 1935
-    "Not a slot to spare. The junk would fetch %s: selling it makes room.",  -- 1936
-    "Not a slot to spare. Anything I won't need on the road can wait in the bank.",  -- 1937
-    "Junk: %d, worth %s here. X sells the one I've picked; Smart sell takes it all.",  -- 1938
-    "%d of these belong in the bank: it holds more of the same, or I marked them. Deposit puts them away.",  -- 1939
-    "Only %d slots left. The junk would fetch %s at any vendor.",  -- 1940
-    "Only %d slots left. Time to sell or bank a few things.",  -- 1941
-    "New since I last looked: %d. The gold dot marks each one.",  -- 1942
-    "Worth selling: %d. The Sell filter gathers them, and each tooltip says where it fetches most.",  -- 1943
-    "Junk: %d, worth %s. The next vendor can have it.",  -- 1944
-    "Just the essentials. Nothing worth selling.",  -- 1945
-    "All in order, and %d slots free.",  -- 1946
-    "Your gear's mended: %s.",  -- 1947
-    "I can mend your gear for %s; a broken piece gives you none of its armour or stats.",  -- 1948
-    "Your bags are full. I'll take %d things for %s: Smart sell, and you have room again.",  -- 1949
-    "I'll give you %s for %d things: the junk, and what the auction house wouldn't pay more for. Smart sell, and it's done.",  -- 1950
-    "Keep the %d the auction house wants: it pays %s more than I would.",  -- 1951
-    "Your bags are full. Sell me something before you buy.",  -- 1952
-    "Nothing in your bags I'd pay well for. Have a look at my wares.",  -- 1953
-    "%d of what you carry belong in here: I hold more of the same, or you marked them. Deposit puts them away.",  -- 1954
-    "I hold more of %d things you carry. Withdraw tops your bags up before you head out.",  -- 1955
-    "Your bags are nearly full. Leave what you won't need on the road with me.",  -- 1956
-    "All safe with me, and your bags have %d slots free.",  -- 1957
-    "Nothing for you today. I checked twice.",  -- 1958
-    "Letters for you: %d, nothing attached. Read them when you like.",  -- 1959
-    "Letters for you: %d. In them: %s.",  -- 1960
-    "Take everything empties them in one go.",  -- 1961
-    "Coin on delivery: %d. Those you open and pay for yourself.",  -- 1962
-    "Your bags are full: the items wait in their letters.",  -- 1963
-    "Where to? Point at a place and I'll tell you how long the ride takes.",  -- 1964
-    "%s: about %s by the map. You haven't flown that one yet.",  -- 1965
-    "%s: about %s, going by your last flight there.",  -- 1966
-    "%s: I can't say how long yet. Fly it once and I'll know.",  -- 1967
-    "%d got away. This water wants more skill than I have: bait helps, and so does a better pole.",  -- 1968
-    "No bait on the hook. It adds to my skill, so fewer get away.",  -- 1969
-    "Bait's nearly spent. Another on the hook keeps my skill up.",  -- 1970
-    "Fish here I haven't landed yet: %d. Keep casting.",  -- 1971
-    "I've landed every fish this water has. Somewhere new, then.",  -- 1972
-    "Nothing landed yet. The first fish of every water goes in here.",  -- 1973
-    "Kinds landed: %d. Every water hides a few more: the fishing panel shows a ? for each I haven't caught there.",  -- 1974
-    "Kinds landed: %d. Every water has fish of its own.",  -- 1975
-    "Rested by the fire: the next %d experience from kills comes double.",  -- 1976
-    "No rest saved up. A night at an inn or in a city, and kills give double experience for a while.",  -- 1977
-    "“%s”",  -- 1978
-    "Well now, what have we here?",  -- 1979
-    "Light's grace, there's a new one!",  -- 1980
-    "Och, now what're you, then?",  -- 1981
-    "Aye, there's a new find!",  -- 1982
-    "Ooh! A new specimen!",  -- 1983
-    "Fascinating! Does it come with a manual?",  -- 1984
-    "By Elune's light, what are you?",  -- 1985
-    "The deep still has something to show me.",  -- 1986
-    "The Light shows me something new!",  -- 1987
-    "Ah! We have not met, little one.",  -- 1988
-    "Hrm. Now that's one I don't know.",  -- 1989
-    "Well, well. A newcomer.",  -- 1990
-    "Ah, a new friend! Welcome, welcome.",  -- 1991
-    "Every pond has a surprise.",  -- 1992
-    "Hah! A new foe. A short fight.",  -- 1993
-    "Spirits, what is this one?",  -- 1994
-    "Dragged up from the deep. I know the feeling.",  -- 1995
-    "A new one. Relax, being dead isn't so bad.",  -- 1996
-    "A new face from the water. Greetings, little one.",  -- 1997
-    "The Earth Mother still has things to show me.",  -- 1998
-    "Ain't never seen ya kind on me hook, mon!",  -- 1999
-    "What da loa be sendin' me now?",  -- 2000
-    "Oh? Something I haven't seen.",  -- 2001
-    "How exotic. And how damp.",  -- 2002
-    "New merchandise! I wonder what it'll fetch.",  -- 2003
-    "Never seen one. Nobody needs to know that.",  -- 2004
-    "Unrecorded, until now. I shall correct that.",  -- 2005
-    "A new specimen. The archives will want this.",  -- 2006
-    "Something I don't know yet. The winds still teach.",  -- 2007
-    "The wind led me to the right water.",  -- 2008
-    "That'd feed the whole village!",  -- 2009
-    "Now that's fit for the king's own table!",  -- 2010
-    "Och, would ye look at the size o' that!",  -- 2011
-    "By the forge, there's a find for the museum!",  -- 2012
-    "Remarkable! My scales were not built for this!",  -- 2013
-    "A new record! I'm going to need a bigger net!",  -- 2014
-    "Elune's light falls kindly on me.",  -- 2015
-    "A magnificent creature. Of course it came to me.",  -- 2016
-    "By the Naaru, it is magnificent!",  -- 2017
-    "A great gift. I am grateful.",  -- 2018
-    "Blimey, that's a monster!",  -- 2019
-    "Now that is a proper catch.",  -- 2020
-    "Ho ho! That one is a feast all by itself!",  -- 2021
-    "Be patient, and look what comes!",  -- 2022
-    "A worthy opponent!",  -- 2023
-    "It fought with honour. It will feed us well.",  -- 2024
-    "Well. That almost made me feel something.",  -- 2025
-    "Look at that. Something down there was thriving.",  -- 2026
-    "The Earth Mother is generous today.",  -- 2027
-    "That deserves a quiet pipe of peacebloom.",  -- 2028
-    "Whoa, mon! Dat's a big one!",  -- 2029
-    "Da loa be generous. Dey gonna want somethin' back.",  -- 2030
-    "Now that is worthy of me.",  -- 2031
-    "Magnificent. Naturally.",  -- 2032
-    "Cha-ching! Look at the size of that!",  -- 2033
-    "And when I tell it, it'll be twice as big!",  -- 2034
-    "Exceptional. And no spirit had to hand it to me.",  -- 2035
-    "Remarkable. Our scholars would envy this.",  -- 2036
-    "A great gift! I owe the wind for this one.",  -- 2037
-    "Look at that! A debt I'll gladly pay.",  -- 2038
-    "And that's the end of that!",  -- 2039
-    "The Light stands with us!",  -- 2040
-    "Ha! Down ye go, and stay down!",  -- 2041
-    "That's worth a round o' ale!",  -- 2042
-    "Hypothesis confirmed: we win!",  -- 2043
-    "Test complete! Hardly any explosions!",  -- 2044
-    "Elune's light has judged you.",  -- 2045
-    "It is done. It was never truly in doubt.",  -- 2046
-    "The Light prevails!",  -- 2047
-    "It is finished. May it trouble no one again.",  -- 2048
-    "Stay down this time.",  -- 2049
-    "Hunt's over.",  -- 2050
-    "A fine fight! Now, who is hungry?",  -- 2051
-    "Breathe out. It is over.",  -- 2052
-    "Victory! Lok'tar!",  -- 2053
-    "You fought well. Die with honour.",  -- 2054
-    "Stay dead. Some of us didn't.",  -- 2055
-    "Welcome to the other side. You get used to the smell.",  -- 2056
-    "Walk with the ancestors now.",  -- 2057
-    "It is done. Let the land rest.",  -- 2058
-    "Stay down, mon, an' take ya bad juju wit' ya!",  -- 2059
-    "Da loa seen dat. Hope dey liked it.",  -- 2060
-    "Flawless. As expected.",  -- 2061
-    "How tiresome. Next?",  -- 2062
-    "Ha! Did you SEE that?",  -- 2063
-    "Small package, big finish!",  -- 2064
-    "Skill and study. We needed nothing else.",  -- 2065
-    "More proof of what we can do on our own.",  -- 2066
-    "The winds were with us. We owe them for it.",  -- 2067
-    "It is done. Give the wind its due.",  -- 2068
-    "Light's mercy, look at this!",  -- 2069
-    "That'll help see us through the winter!",  -- 2070
-    "Och, now there's a bit o' treasure!",  -- 2071
-    "Aye, worth the diggin'!",  -- 2072
-    "Ooh, what's inside? What's inside?",  -- 2073
-    "A mystery box! My favourite kind!",  -- 2074
-    "What others lose, Elune reveals.",  -- 2075
-    "Well hidden. Not well enough.",  -- 2076
-    "A blessing, unlooked for!",  -- 2077
-    "Someone's loss. May it find good use.",  -- 2078
-    "Hrm. Smelled that one coming.",  -- 2079
-    "Let's see what was worth hiding.",  -- 2080
-    "Ooh, a present! For me?",  -- 2081
-    "Every box holds a story. Some hold snacks.",  -- 2082
-    "Spoils! Good.",  -- 2083
-    "Take it. Whoever left it could not keep it.",  -- 2084
-    "The last owner isn't complaining.",  -- 2085
-    "A gift from the dearly departed. Don't mind if I do.",  -- 2086
-    "Let us take only what we need.",  -- 2087
-    "May whoever left this be at peace.",  -- 2088
-    "Ooh, shiny! Hope it ain't cursed, mon.",  -- 2089
-    "Nobody leave loot for free. Watch ya back.",  -- 2090
-    "At last, something with taste.",  -- 2091
-    "Dusty. Still, I'll take it.",  -- 2092
-    "Jackpot! I mean... a very modest find.",  -- 2093
-    "Finder's fee: all of it!",  -- 2094
-    "Lost to others. Recovered by those who look.",  -- 2095
-    "Let's see what lesser seekers overlooked.",  -- 2096
-    "The wind leads, and look what's there!",  -- 2097
-    "A gift along the way. Remember to give something back.",  -- 2098
-    "Worth remembering where it came from.",  -- 2099
-    "Another page for the journal.",  -- 2100
-    "Heavy for its kind. That one has been eating well.",  -- 2101
-    "A big one. It put up a proper argument.",  -- 2102
-    "You don't see many that size.",  -- 2103
-    "My arms noticed that one.",  -- 2104
-    "Barely worth the bait. It can tell its friends it was bigger.",  -- 2105
-    "A little one. Given another season, it would have been a real catch.",  -- 2106
-    "Small, but it counts.",  -- 2107
-    "More promise than fish.",  -- 2108
-    "Snappers have the jaws for the name. Mind your fingers on the hook.",  -- 2109
-    "Catfish feel their way along the bottom with those whiskers. Muddy water is no trouble to them.",  -- 2110
-    "Eels are all muscle and slime. Getting one off the hook is a fight of its own.",  -- 2111
-    "Salmon swim against the current. Is that stubbornness, or knowing the way home?",  -- 2112
-    "Trout like cold, clear, moving water, and they spook at a shadow.",  -- 2113
-    "Cod is honest food: plain, filling, and it keeps well salted.",  -- 2114
-    "Where there's one mackerel there's usually a shoal.",  -- 2115
-    "Albacore are built for speed. That one never stopped pulling.",  -- 2116
-    "Small fry. A pan full of them still makes a meal.",  -- 2117
-    "Lobsters don't so much bite as hold on and refuse to let go.",  -- 2118
-    "Squid. Mind the ink.",  -- 2119
-    "Bass fight hard, and jump when they can.",  -- 2120
-    "Sagefish keep to quiet water. Do they know something the others don't?",  -- 2121
-    "Mightfish earns its name on the end of a line.",  -- 2122
-    "While the line is out, nothing else needs deciding.",  -- 2123
-    "How long have I been standing here?",  -- 2124
-    "Quiet water. Time to think.",  -- 2125
-    "I wonder what else is down there.",  -- 2126
-    "Who else has stood on this spot with a line in the water?",  -- 2127
-    "One more cast, or back to the road?",  -- 2128
-    "Not a fish. Somebody may be missing that.",  -- 2129
-    "The water gives back all sorts.",  -- 2130
-    "That has been down there a while.",  -- 2131
-    "Not what I was after. How did it get down there?",  -- 2132
-    "Somebody left this behind. Did they mean to come back?",  -- 2133
-    "Who packed this, and what happened to them?",  -- 2134
-    "How long has this been sitting here?",  -- 2135
-    "Does this still belong to anyone?",  -- 2136
-    "Every closed lid is a question.",  -- 2137
-    "That was worth stopping for.",  -- 2138
-    "Why would anyone leave something like this behind?",  -- 2139
-    "Somebody must have missed this.",  -- 2140
-    "That came up from the bottom. Who dropped it?",  -- 2141
-    "A box on a fishing line. What could be inside?",  -- 2142
-    "Rain coming on. The road will be mud within the hour.",  -- 2143
-    "The first drops. Somewhere a farmer is glad of it.",  -- 2144
-    "Rain. Everything smells of wet earth all at once.",  -- 2145
-    "It's started raining. Who out here has a roof to get under?",  -- 2146
-    "Rain on the leaves, then on everything else.",  -- 2147
-    "That's a downpour. Hard to hear anything over it.",  -- 2148
-    "Rain coming down in sheets. Every path is a stream now.",  -- 2149
-    "Soaked in a minute. Will anything in these bags be dry tonight?",  -- 2150
-    "A proper storm. The animals have all gone quiet.",  -- 2151
-    "Snow, falling soft. The world goes quiet under it.",  -- 2152
-    "Snowflakes on my sleeve. Every one a different shape, they say.",  -- 2153
-    "It's snowing. Tracks will be easy to follow now, and to be followed by.",  -- 2154
-    "Snow on the wind. How cold does it get here at night?",  -- 2155
-    "Snow coming down. Everything looks newer under it.",  -- 2156
-    "A real blizzard. Hard to see more than a few paces.",  -- 2157
-    "Snow driving sideways. Where does anyone shelter out here?",  -- 2158
-    "White on every side. Which way was the road?",  -- 2159
-    "Sand on the wind. It gets into everything.",  -- 2160
-    "A sandstorm rolling in. Eyes down, mouth shut.",  -- 2161
-    "Grit in my teeth already. How do the people here bear it?",  -- 2162
-    "The horizon's gone brown. Sand coming.",  -- 2163
-    "The rain's stopped. Everything is dripping and bright.",  -- 2164
-    "Clearing up. The air smells washed.",  -- 2165
-    "Rain's done. The puddles have the sky in them now.",  -- 2166
-    "The clouds are breaking. That was a good soaking.",  -- 2167
-    "The snow's stopped. Not a sound anywhere.",  -- 2168
-    "Snow's eased off. Every footprint will show now.",  -- 2169
-    "No more snow falling. The cold stays, though.",  -- 2170
-    "The sand's settled. The horizon is back.",  -- 2171
-    "The wind's dropped. Half the desert came along in my boots.",  -- 2172
-    "The sandstorm's passed. Everything is a shade more yellow.",  -- 2173
-    "A cavern of fire right under Orgrimmar. Do the people overhead ever think about it?",  -- 2174
-    "The Searing Blade made themselves at home down here, with a whole city overhead.",  -- 2175
-    "The Defias turned an old mine into a hideout, with room down here for a ship.",  -- 2176
-    "All that digging, and it ends up sheltering the Defias.",  -- 2177
-    "A druid came here to heal the land through the Emerald Dream. These caverns show how that went.",  -- 2178
-    "All this water under the dry Barrens. No wonder someone thought healing could start here.",  -- 2179
-    "Arugal summoned the worgen, and they overran this keep.",  -- 2180
-    "A whole keep in Silverpine, and the worgen have the run of it.",  -- 2181
-    "This was a temple to Elune once, before the water and worse things took it.",  -- 2182
-    "The Twilight's Hammer picked a drowned temple to gather in. They never choose anywhere cheerful.",  -- 2183
-    "A prison in the middle of Stormwind, and the prisoners took it over.",  -- 2184
-    "Strange to think of ordinary city streets just above all that.",  -- 2185
-    "The gnomes lost their whole city here. Every broken machine was somebody's work.",  -- 2186
-    "Troggs came up from below, and what was meant to stop them poisoned the city.",  -- 2187
-    "The quillboar hold these thorns sacred. How must we look to them, walking in like this?",  -- 2188
-    "The story goes that these thorns grew where the demigod Agamaggan fell.",  -- 2189
-    "Quillboar thorns again, with the dead stirring among them. The Scourge has found its way here.",  -- 2190
-    "Someone has been raising the dead on ground the quillboar hold sacred.",  -- 2191
-    "The Scarlet Crusade set out to fight the Scourge. When did they start seeing it in everyone?",  -- 2192
-    "These halls are as grand as any chapel. What gets preached in them now?",  -- 2193
-    "The titans left this place long before any of today's kingdoms. Who has been through it since?",  -- 2194
-    "Dwarves have been digging here for answers about where they came from.",  -- 2195
-    "The Sandfury trolls have held this city through more sandstorms than anyone has counted.",  -- 2196
-    "A troll city out in Tanaris, and the desert still hasn't swallowed it.",  -- 2197
-    "The centaur hold this place sacred. Their story began down here.",  -- 2198
-    "If the old tale is true, every centaur descends from Zaetar and Theradras.",  -- 2199
-    "The Atal'ai raised this temple for Hakkar. It went down into the swamp for good reason.",  -- 2200
-    "The green dragonflight sank this place, and they're still keeping watch over it.",  -- 2201
-    "A whole Dark Iron city inside the mountain. How long would it take to learn every road in it?",  -- 2202
-    "The Dark Irons answer to Ragnaros down here, whether they like it or not.",  -- 2203
-    "Orcs and black dragons, all wanting the same mountain.",  -- 2204
-    "Rend Blackhand calls himself warchief up here. Not every orc would agree.",  -- 2205
-    "This was a night elf city once. Ogres and satyrs squat in what's left.",  -- 2206
-    "All that old learning, and now the ogres have a king in the ruins.",  -- 2207
-    "A school for necromancy under Caer Darrow. Who signs up for lessons like these?",  -- 2208
-    "This ground belonged to the Barov family once. What would they make of it now?",  -- 2209
-    "This was a living city once. Arthas saw to it that it wouldn't be again.",  -- 2210
-    "Parts of the city still burn. Some stories don't end, they smoulder.",  -- 2211
-    "All this fire, and Ragnaros at the heart of it.",  -- 2212
-    "A black dragon doesn't give up her lair politely.",  -- 2213
-    "One less thing waiting in the dark.",  -- 2214
-    "I wonder what it was guarding, and for whom.",  -- 2215
-    "Will anyone miss it?",  -- 2216
-    "That's the end of its story. How did it begin?",  -- 2217
-    "%s. Worth a good look around.",  -- 2218
-    "%s. I wonder who calls this home, and how they like it.",  -- 2219
-    "%s. Eyes open: every place has its own trouble.",  -- 2220
-    "%s. What stories do they tell about a place like this?",  -- 2221
-    "“%s”, done. That one was no errand.",  -- 2222
-    "“%s” is finished. Was it worth what it took?",  -- 2223
-    "“%s”, finished. Someone's day just got better.",  -- 2224
-    "“%s”, done. I wonder what happens to them now.",  -- 2225
-    "That makes %d of these in my journal.",  -- 2226
-    "My journal's first of these came from %s.",  -- 2227
-    "My heaviest of these is still %s, landed at %s.",  -- 2228
-    "That's %d of these since I got to this water.",  -- 2229
-    "%d got away since I started here. This one didn't.",  -- 2230
-    "Catch number %d for the journal.",  -- 2231
-    "%s, %s.",  -- 2232
-    "%s.",  -- 2233
-    "A new one for my journal.",  -- 2234
-    "My best before was %s.",  -- 2235
-    "%d finds like this since I started keeping count.",  -- 2236
-    "%s is down.",  -- 2237
-    "%s again. That makes %d times.",  -- 2238
-    "I know this fight. That makes %d times.",  -- 2239
-    "earlier today",  -- 2240
-    "yesterday",  -- 2241
-    "a few days ago",  -- 2242
-    "about a week ago",  -- 2243
-    "a few weeks ago",  -- 2244
-    "months ago",  -- 2245
-    "Back in %s. Last time was %s.",  -- 2246
-    "%s again. I was last here %s.",  -- 2247
-    "Here again: %s. Last came through %s.",  -- 2248
-    "Back in %s. Last time was %s, and I was level %d then.",  -- 2249
-    "%s again. I was last here %s, at level %d.",  -- 2250
-    "I did plenty of work for them while I was here.",  -- 2251
-    "I did a few jobs for them while I was here.",  -- 2252
-    "I did a job for them while I was here.",  -- 2253
-    "Spent a good while fishing, too.",  -- 2254
-    "%s. Catches from here in my journal: %d.",  -- 2255
-    "%s: %d jobs done here since I started keeping count.",  -- 2256
-    "Character commentary",  -- 2257
-    "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",  -- 2258
-    "%d absorbed",  -- 2259
-    "Feed on the right",  -- 2260
-    "One in the middle",  -- 2261
-    "%d crit heals",  -- 2262
-    "%d crits",  -- 2263
-    "Judgement",  -- 2264
-    "Big moments: where",  -- 2265
-    "a block just above the cooldown callouts on the right of your character, the newest nearest them and the older ones moving up over it as they fade, or one at a time in the middle",  -- 2266
-    "show what a big moment looks and feels like",  -- 2267
-    "Stories are written in English only for now.",  -- 2268
-    "Stories are off: /cchud stories on (they need the narrative on too).",  -- 2269
-    "Stories wait until you are out of combat.",  -- 2270
-    "No story comes to mind just now.",  -- 2271
-    "Stories are put off for half an hour. /cchud story tells one sooner.",  -- 2272
-    "Story: pause, go on, or tell one now",  -- 2273
-    "Story: not now",  -- 2274
-    "Nothing has been shown to mark yet.",  -- 2275
-    "Marked: %s",  -- 2276
-    "Nothing more to think about this place for now.",  -- 2277
-    "This character has heard none of the stories now.",  -- 2278
-    "Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.",  -- 2279
-    "Story rehearsal: off. Stories keep their usual pace.",  -- 2280
-    "Story rehearsal is on: /cchud storytest off ends it.",  -- 2281
-    "pause the story being told or go on with it; with none, tell one now",  -- 2282
-    "stop the story being told and put stories off for half an hour",  -- 2283
-    "try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again",  -- 2284
-    "Choose one of these rewards:",  -- 2285
-    "Rewards",  -- 2286
-    "Goodbye",  -- 2287
-    "Okay",  -- 2288
-    "Accept",  -- 2289
-    "Decline",  -- 2290
-    "Required items:",  -- 2291
-    "Continue",  -- 2292
-    "Complete quest",  -- 2293
-    "Choose your reward first.",  -- 2294
-    "Pause",  -- 2295
-    "Next",  -- 2296
-    "Quest Objectives",  -- 2297
-    "%d experience",  -- 2298
-    "Resume",  -- 2299
-    "collected",  -- 2300
-    "collected from another item",  -- 2301
-    "not collected yet",  -- 2302
-    "Appearance",  -- 2303
-    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2304
-    "Looking through your collection...",  -- 2305
-    "Your outfit is back as it was.",  -- 2306
-    "%s: %d of %d pieces put on.",  -- 2307
-    "%d would not go on this outfit.",  -- 2308
-    "One complete set",  -- 2309
-    "One set you have pieces of",  -- 2310
-    "%d complete sets",  -- 2311
-    "%d sets you have pieces of",  -- 2312
-    "you can't wear this",  -- 2313
-    "missing",  -- 2314
-    "All %d pieces",  -- 2315
-    "%d of %d pieces",  -- 2316
-    "Missing: %s",  -- 2317
-    "No complete sets yet. %s shows all your sets.",  -- 2318
-    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2319
-    "Undo",  -- 2320
-    "Show all sets",  -- 2321
-    "Complete sets only",  -- 2322
-    "Delete the custom set %s? It can't be brought back.",  -- 2323
-    "Delete",  -- 2324
-    "Point at a custom set first.",  -- 2325
-    "%s  Delete custom set",  -- 2326
+    "Seen to drop %d times",  -- 1610
+    "Quest %d",  -- 1611
+    "Bosses",  -- 1612
+    "Nothing seen to drop yet",  -- 1613
+    "Quests",  -- 1614
+    "All dungeons",  -- 1615
+    "Click for its map",  -- 1616
+    "Dungeons in the map's own list (experimental)",  -- 1617
+    "experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so",  -- 1618
+    "%d%% to sell",  -- 1619
+    "Sure to go (%d%%)",  -- 1620
+    "That one sells itself (%d%%)",  -- 1621
+    "I think it'll sell (%d%%)",  -- 1622
+    "Should find a buyer (%d%%)",  -- 1623
+    "Even odds (%d%%)",  -- 1624
+    "Could go either way (%d%%)",  -- 1625
+    "A bit of a gamble (%d%%)",  -- 1626
+    "Might sit a while (%d%%)",  -- 1627
+    "I wouldn't hold my breath (%d%%)",  -- 1628
+    "Long odds, friend (%d%%)",  -- 1629
+    "+%s over a vendor",  -- 1630
+    "no price known yet",  -- 1631
+    "a vendor pays as much",  -- 1632
+    "post the %d you carry",  -- 1633
+    "none on you: make more, %s each after materials",  -- 1634
+    "none on you: farm more",  -- 1635
+    "%d of %d auctions sold",  -- 1636
+    "about %s earned",  -- 1637
+    "Keep selling",  -- 1638
+    "Sells slowly",  -- 1639
+    "ask less, or post fewer at a time",  -- 1640
+    "Stop posting it",  -- 1641
+    "the deposits cost more than it brings",  -- 1642
+    "the rest may still be up",  -- 1643
+    "Too soon to tell",  -- 1644
+    "The Broker",  -- 1645
+    "Market",  -- 1646
+    "every coin counted, friend",  -- 1647
+    "Nothing in your bags can be sold here.",  -- 1648
+    "One day of prices so far: a candle comes each day you visit the auction house.",  -- 1649
+    "Each visit a candle: green closed higher, red lower",  -- 1650
+    "30 days, the day's lowest: green up, red down",  -- 1651
+    "No price history yet: read the auction house on a few days.",  -- 1652
+    "One day of prices so far: the line grows each day you visit the auction house.",  -- 1653
+    "Would ask %s each",  -- 1654
+    "Asking %s each, %s for the %d you let go; %d stay with you",  -- 1655
+    "Asking %s each, %s for all %d",  -- 1656
+    "Lowest",  -- 1657
+    "read %s",  -- 1658
+    "Usual",  -- 1659
+    "7 days: %s to %s",  -- 1660
+    "Up: %d auctions, %d items",  -- 1661
+    "each",  -- 1662
+    "%s each, %s for all %d",  -- 1663
+    "You posted %d here, %d auctions sold",  -- 1664
+    "No price known: read the auction house first.",  -- 1665
+    "%d came back unsold",  -- 1666
+    "Nothing in your bags to sell here.",  -- 1667
+    "Nothing sells better here than at a vendor today; %d might, with patience.",  -- 1668
+    "Best first: %d sell better here than at a vendor, %d more with patience.",  -- 1669
+    "Empty bags, friend. Bring me something to sell.",  -- 1670
+    "Nothing here beats a vendor today. %d might, with a little patience.",  -- 1671
+    "No sure profits in these bags, friend. %d could pay if you wait.",  -- 1672
+    "Best on top: %d here beat any vendor, %d more for the patient.",  -- 1673
+    "%d pay better here than at a vendor, best first. %d more if you wait.",  -- 1674
+    "Top of the pile pays best: %d sure sales, %d more if you can wait.",  -- 1675
+    "No prices yet: %s reads the auction house.",  -- 1676
+    "Prices read just now: %d.",  -- 1677
+    "%d prices, read %s.",  -- 1678
+    "%d prices, read %s. %s reads them again.",  -- 1679
+    "Haven't read the board yet. %s and I'll fetch every price.",  -- 1680
+    "No prices yet, friend. %s reads the whole board.",  -- 1681
+    "Prices fresh off the board, friend: %d of them.",  -- 1682
+    "Just read the board: %d prices, still warm.",  -- 1683
+    "%d prices, read %s. Near enough, friend.",  -- 1684
+    "Last look at the board was %s: %d prices.",  -- 1685
+    "Prices from %s, stale as old bread. %s reads the board again.",  -- 1686
+    "%d prices, but I read them %s. %s and I'll look again.",  -- 1687
+    "Showing what you keep too. %s hides it.",  -- 1688
+    "Kept back: %d, for your professions, your gear and your marks. %s shows them.",  -- 1689
+    "Your keepers are on the list too. %s tucks them away.",  -- 1690
+    "Showing what you keep as well. %s hides it again.",  -- 1691
+    "%d kept back: trade goods, gear to wear, things you marked. %s shows them.",  -- 1692
+    "Set %d aside for your crafts, your back and your marks. %s if you want them.",  -- 1693
+    "Nothing in my book under your name yet, friend. Post from here and I keep count.",  -- 1694
+    "Nothing posted from here yet: what you post from the Market is counted, and what of it sells.",  -- 1695
+    "Your book, friend, best first: %d of %d sell well.",  -- 1696
+    "Your sales, best first: %d of %d sell well.",  -- 1697
+    "About %s earned in all.",  -- 1698
+    "Nothing posted from here yet.",  -- 1699
+    "no data",  -- 1700
+    "Quick sale",  -- 1701
+    "Patient",  -- 1702
+    "Read all prices",  -- 1703
+    "Hide kept",  -- 1704
+    "Show kept",  -- 1705
+    "Your bags",  -- 1706
+    "Your sales",  -- 1707
+    "Line",  -- 1708
+    "Candles",  -- 1709
+    "Post",  -- 1710
+    "%d of %d",  -- 1711
+    "Post %d of %d for %s each",  -- 1712
+    "Post %d for %s",  -- 1713
+    "Post all %d for %s",  -- 1714
+    "This client's auction house cannot be posted to from here.",  -- 1715
+    "Posted %d for %s.",  -- 1716
+    "Market at the auction house: open / close",  -- 1717
+    "Auctioneer's greeting on the Market",  -- 1718
+    "a goblin auctioneer says one short line, from the game's own sounds, when the Market opens; off: it opens in silence",  -- 1719
+    "Market: show what you keep",  -- 1720
+    "the Market lists what you keep too: what your professions still learn from or make into something worth more, and what you marked to keep; off: only what you would sell",  -- 1721
+    "Market: price chart as candles",  -- 1722
+    "the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days",  -- 1723
+    "Market: price tape",  -- 1724
+    "a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape",  -- 1725
+    "open or close the Market (a tab of the auction house)",  -- 1726
+    "which auction house this client has (for troubleshooting)",  -- 1727
+    "farm",  -- 1728
+    "vendor",  -- 1729
+    "auction",  -- 1730
+    "Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay.",  -- 1731
+    "Sells well: about %s profit each (%s at auction after the cut, materials %s).",  -- 1732
+    "[by auction]",  -- 1733
+    "[slow farm]",  -- 1734
+    "[costly]",  -- 1735
+    "Needs %s, which you'd buy at the auction house: for levelling with money to spend.",  -- 1736
+    "A slow farm: %s. Few skins give a hide.",  -- 1737
+    "About %s of materials to buy.",  -- 1738
+    "Open a profession's window and I'll look over your recipes.",  -- 1739
+    "That's the cap, %d. A trainer has the next rank for you.",  -- 1740
+    "Nothing more to learn at %d. Go and see a trainer about the next rank.",  -- 1741
+    "You've outgrown your recipes. See a trainer: %s is waiting at %d.",  -- 1742
+    "%d more to %d, and what you know won't take you there. A trainer has %s for you at %d.",  -- 1743
+    "You've outgrown your recipes. See a trainer: %s is waiting.",  -- 1744
+    "Your recipes stop teaching you %d short of %d. Ask a trainer for %s.",  -- 1745
+    "Your recipes run dry %d short of %d. A trainer will have something new.",  -- 1746
+    "What you know won't carry you the last %d. Time to see a trainer.",  -- 1747
+    "%s won't teach you much now, but it's the best you have. %d more to %d.",  -- 1748
+    "Slow going from here: %s gives a point now and then. %d to go.",  -- 1749
+    "First you'll want %s, %s. The guides start this stretch with it.",  -- 1750
+    "Learn %s, %s, and we'll begin: %d more to %d.",  -- 1751
+    "%d more to %d. The guides send you out for %s until %d.",  -- 1752
+    "Gathering teaches you here: %s until %d.",  -- 1753
+    "%d more to %d. Start with %s, or %s if you'd rather: %s.",  -- 1754
+    "%s first, as the guides have it. %s does the job too: %s.",  -- 1755
+    "%d more to %d. Start with %s.",  -- 1756
+    "%s is your best teacher now. %d points to %d.",  -- 1757
+    "Steady hands. %s first, and %d to go.",  -- 1758
+    "at a trainer",  -- 1759
+    "from a vendor",  -- 1760
+    "found as loot",  -- 1761
+    "from a quest",  -- 1762
+    "cheaper materials",  -- 1763
+    "materials from a vendor",  -- 1764
+    "materials you gather yourself",  -- 1765
+    "it sells well",  -- 1766
+    "something you'll use",  -- 1767
+    "fewer crafts",  -- 1768
+    "a recipe you find or buy",  -- 1769
+    "other materials",  -- 1770
+    "the guides' first choice",  -- 1771
+    "no slow farm",  -- 1772
+    "less to buy",  -- 1773
+    "Open a profession's window for a levelling plan.",  -- 1774
+    "At the cap, %d. A trainer has the next rank.",  -- 1775
+    "%d more to %d; your recipes stop short. A trainer has %s at %d.",  -- 1776
+    "%d more to %d; your recipes stop short. A trainer has %s.",  -- 1777
+    "Your recipes stop %d short of %d. A trainer has more.",  -- 1778
+    "%d more to %d. Best now: %s, green (a point now and then).",  -- 1779
+    "%d more to %d. First learn %s, %s.",  -- 1780
+    "%d more to %d. Gather %s until %d.",  -- 1781
+    "%d more to %d. First: %s, or %s (%s).",  -- 1782
+    "%d more to %d. First: %s.",  -- 1783
+    "Still needed to reach %d, at most:",  -- 1784
+    "Worth making to sell:",  -- 1785
+    "At most %d crafts: %s",  -- 1786
+    "Learn it at %d. %s.",  -- 1787
+    "Learn it %s, at %d.",  -- 1788
+    "Learn it %s.",  -- 1789
+    "Farm it: your %s brings it in.",  -- 1790
+    "Buy it from a vendor: %s.",  -- 1791
+    "Buy it from a vendor.",  -- 1792
+    "Buy it at the auction house (%s each when last seen).",  -- 1793
+    "Buy it at the auction house.",  -- 1794
+    "%s: %d in your bags, %d in the bank, %d each",  -- 1795
+    "Grey for you now, so it gives no skill points. Make it for %s.",  -- 1796
+    "The guides level this stretch by gathering %s.",  -- 1797
+    "%s: at most %d to reach %d. You have %d, so %d more at most.",  -- 1798
+    "for %s",  -- 1799
+    "Cheaper to buy it than to make it from %s",  -- 1800
+    "Made from %s",  -- 1801
+    "The Mentor: what your bank can make",  -- 1802
+    "What your bank can make",  -- 1803
+    "Nothing more to make with what's in your bank.",  -- 1804
+    "%d you can make counting your bank, %d of them only with it.",  -- 1805
+    "The Mentor: %s %d > %d",  -- 1806
+    "The Mentor",  -- 1807
+    "Levelling plan",  -- 1808
+    "make for %s",  -- 1809
+    "or",  -- 1810
+    "Gather %s",  -- 1811
+    "up to x%d",  -- 1812
+    "up to %d",  -- 1813
+    "Hide",  -- 1814
+    "The plan",  -- 1815
+    "Farm this",  -- 1816
+    "Farm all",  -- 1817
+    "With the bank",  -- 1818
+    "Use the plan",  -- 1819
+    "twice to hide",  -- 1820
+    "Nothing here to try on.",  -- 1821
+    "%d added to the farm list.",  -- 1822
+    "Nothing missing: you have what it takes.",  -- 1823
+    "Open a profession's window to make a plan.",  -- 1824
+    "The Mentor (levelling plan): show / hide",  -- 1825
+    "show the levelling plan of the profession window you opened last, with the controller's buttons on it",  -- 1826
+    "Left of the quests",  -- 1827
+    "Right of the quests",  -- 1828
+    "Under the quests",  -- 1829
+    "The farm list is full.",  -- 1830
+    "Farm list: %s, %d wanted.",  -- 1831
+    "Farm",  -- 1832
+    "%d more",  -- 1833
+    "Nothing to farm yet.",  -- 1834
+    "A stack more",  -- 1835
+    "Take off",  -- 1836
+    "Clear",  -- 1837
+    "Done",  -- 1838
+    "Take everything off the farm list?",  -- 1839
+    "Farm list: choose / done",  -- 1840
+    "Farm list: add the item you point at",  -- 1841
+    "That is not on the farm list.",  -- 1842
+    "The farm list is empty.",  -- 1843
+    "Farm list: where it sits",  -- 1844
+    "the farm list to the left of the quest list, to its right, or under its quests",  -- 1845
+    "the farm list beside the quest list: choose with the controller; add <item> [how many], remove <item>, clear, or left / right / bottom for where it sits",  -- 1846
+    "Threat percent",  -- 1847
+    "your share of the threat as a number beside the threat icon, on the target frame and nameplates",  -- 1848
+    "Health number",  -- 1849
+    "the health left, shortened (12.3k), on the bar (not on compact plates: the percent says enough there)",  -- 1850
+    "Your debuffs",  -- 1851
+    "your debuffs on the unit, above its name, with their time",  -- 1852
+    "Everyone's debuffs",  -- 1853
+    "the debuffs the game marks for nameplates from everyone, not only yours",  -- 1854
+    "Enemy buffs",  -- 1855
+    "an enemy's buffs beside its debuffs: the ones that matter (important, enraged, or ones you can dispel or steal), or all of them when Only the effects that matter is off",  -- 1856
+    "Crowd control icon",  -- 1857
+    "a large icon with its time when the unit is stunned, rooted, feared...",  -- 1858
+    "Aggro glow",  -- 1859
+    "a shield icon and a glow behind the name: red while it attacks you, red and yellow when you are about to pull it, yellow and blue when you are losing it, blue when it is not on you",  -- 1860
+    "Quest marker",  -- 1861
+    "a gold marker on units your quests still need",  -- 1862
+    "Nameplate animations",  -- 1863
+    "plates fade in, low health breathes, crowd control shimmers",  -- 1864
+    "Small",  -- 1865
+    "Normal",  -- 1866
+    "Large",  -- 1867
+    "Full name",  -- 1868
+    "Short name",  -- 1869
+    "No name",  -- 1870
+    "Minimal mini",  -- 1871
+    "Nameplate size",  -- 1872
+    "how big the bars on nameplates are: small and slim, normal, or large (wider and taller)",  -- 1873
+    "Names on nameplates",  -- 1874
+    "the name on a plate with a health bar: in full, cut short, or left out (the target frame gives it in full; the level and class icon stay). A plate with no bar, a friendly NPC's, always keeps its name",  -- 1875
+    "Nameplate look",  -- 1876
+    "the nameplate switches in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",  -- 1877
+    "Player titles",  -- 1878
+    "show a player's title with their name",  -- 1879
+    "Guilds and NPC jobs",  -- 1880
+    "a line under the name: the player's guild, or what the NPC does",  -- 1881
+    "Bars for friends in a fight",  -- 1882
+    "friendly plates show health, power and casts while that unit is in combat",  -- 1883
+    "The game's own friendly nameplates",  -- 1884
+    "leave friendly plates (your party, other players, friendly NPCs) to the game's own look; ours only on enemies",  -- 1885
+    "Power bars",  -- 1886
+    "a thin mana, rage or energy bar under the health bar",  -- 1887
+    "Cast target",  -- 1888
+    "who a cast is aimed at, next to the spell's name",  -- 1889
+    "Health percent",  -- 1890
+    "the health percent on the bar",  -- 1891
+    "Name on your target's plate",  -- 1892
+    "off: your target's plate drops its name and level (the target frame shows them)",  -- 1893
+    "Levels on nameplates",  -- 1894
+    "the level in front of an enemy's name, coloured by difficulty",  -- 1895
+    "Compact nameplates",  -- 1896
+    "nameplates about half as wide",  -- 1897
+    "Loud enemy casts",  -- 1898
+    "an enemy's cast flashes, swells and pulses ever faster until it lands, so it can be interrupted in time",  -- 1899
+    "Class icons on nameplates",  -- 1900
+    "a player's class icon in front of their name, friend or enemy",  -- 1901
+    "What NPCs do, as icons",  -- 1902
+    "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's own icons; they show even while the plate itself waits to be pointed at)",  -- 1903
+    "Friendly NPCs only when pointed at",  -- 1904
+    "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip",  -- 1905
+    "Names on things you can interact with",  -- 1906
+    "a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)",  -- 1907
+    "Mini plates",  -- 1908
+    "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)",  -- 1909
+    "Party nameplates in dungeons: names only",  -- 1910
+    "inside a dungeon or raid the game draws friendly players' nameplates itself and addons may not change them: in there the game's own options are set to show them as class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); all put back when you leave",  -- 1911
+    "Party nameplates in dungeons: hidden",  -- 1912
+    "inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)",  -- 1913
+    "show what the game gives for your target's name (for troubleshooting)",  -- 1914
+    "list the nameplates on screen and whether they wear our look (for troubleshooting)",  -- 1915
+    "Right, then.",  -- 1916
+    "Och, what a heap.",  -- 1917
+    "Now, let's see, let's see...",  -- 1918
+    "Elune grant me patience.",  -- 1919
+    "By the Naaru, such a jumble.",  -- 1920
+    "Blasted pack.",  -- 1921
+    "A tidy pack is a light pack.",  -- 1922
+    "Bah. Too much clutter.",  -- 1923
+    "Dead weight, the lot of it.",  -- 1924
+    "Patience. The Earth Mother provides.",  -- 1925
+    "Ey, what we got here, mon?",  -- 1926
+    "Such clutter. Unbecoming.",  -- 1927
+    "Time is money. Let's count it.",  -- 1928
+    "Disorder. This will not do.",  -- 1929
+    "Too heavy. The wind likes a light traveller.",  -- 1930
+    "Aye, that'll do.",  -- 1931
+    "Elune be thanked.",  -- 1932
+    "The Light provides.",  -- 1933
+    "Hrm. Good enough.",  -- 1934
+    "Hm. Enough to fight with.",  -- 1935
+    "Travelling light. Good.",  -- 1936
+    "Acceptable. Barely.",  -- 1937
+    "Everything catalogued. Good.",  -- 1938
+    "Light enough for the wind. Good.",  -- 1939
+    "Not a slot to spare. The junk would fetch %s: selling it makes room.",  -- 1940
+    "Not a slot to spare. Anything I won't need on the road can wait in the bank.",  -- 1941
+    "Junk: %d, worth %s here. X sells the one I've picked; Smart sell takes it all.",  -- 1942
+    "%d of these belong in the bank: it holds more of the same, or I marked them. Deposit puts them away.",  -- 1943
+    "Only %d slots left. The junk would fetch %s at any vendor.",  -- 1944
+    "Only %d slots left. Time to sell or bank a few things.",  -- 1945
+    "New since I last looked: %d. The gold dot marks each one.",  -- 1946
+    "Worth selling: %d. The Sell filter gathers them, and each tooltip says where it fetches most.",  -- 1947
+    "Junk: %d, worth %s. The next vendor can have it.",  -- 1948
+    "Just the essentials. Nothing worth selling.",  -- 1949
+    "All in order, and %d slots free.",  -- 1950
+    "Your gear's mended: %s.",  -- 1951
+    "I can mend your gear for %s; a broken piece gives you none of its armour or stats.",  -- 1952
+    "Your bags are full. I'll take %d things for %s: Smart sell, and you have room again.",  -- 1953
+    "I'll give you %s for %d things: the junk, and what the auction house wouldn't pay more for. Smart sell, and it's done.",  -- 1954
+    "Keep the %d the auction house wants: it pays %s more than I would.",  -- 1955
+    "Your bags are full. Sell me something before you buy.",  -- 1956
+    "Nothing in your bags I'd pay well for. Have a look at my wares.",  -- 1957
+    "%d of what you carry belong in here: I hold more of the same, or you marked them. Deposit puts them away.",  -- 1958
+    "I hold more of %d things you carry. Withdraw tops your bags up before you head out.",  -- 1959
+    "Your bags are nearly full. Leave what you won't need on the road with me.",  -- 1960
+    "All safe with me, and your bags have %d slots free.",  -- 1961
+    "Nothing for you today. I checked twice.",  -- 1962
+    "Letters for you: %d, nothing attached. Read them when you like.",  -- 1963
+    "Letters for you: %d. In them: %s.",  -- 1964
+    "Take everything empties them in one go.",  -- 1965
+    "Coin on delivery: %d. Those you open and pay for yourself.",  -- 1966
+    "Your bags are full: the items wait in their letters.",  -- 1967
+    "Where to? Point at a place and I'll tell you how long the ride takes.",  -- 1968
+    "%s: about %s by the map. You haven't flown that one yet.",  -- 1969
+    "%s: about %s, going by your last flight there.",  -- 1970
+    "%s: I can't say how long yet. Fly it once and I'll know.",  -- 1971
+    "%d got away. This water wants more skill than I have: bait helps, and so does a better pole.",  -- 1972
+    "No bait on the hook. It adds to my skill, so fewer get away.",  -- 1973
+    "Bait's nearly spent. Another on the hook keeps my skill up.",  -- 1974
+    "Fish here I haven't landed yet: %d. Keep casting.",  -- 1975
+    "I've landed every fish this water has. Somewhere new, then.",  -- 1976
+    "Nothing landed yet. The first fish of every water goes in here.",  -- 1977
+    "Kinds landed: %d. Every water hides a few more: the fishing panel shows a ? for each I haven't caught there.",  -- 1978
+    "Kinds landed: %d. Every water has fish of its own.",  -- 1979
+    "Rested by the fire: the next %d experience from kills comes double.",  -- 1980
+    "No rest saved up. A night at an inn or in a city, and kills give double experience for a while.",  -- 1981
+    "“%s”",  -- 1982
+    "Well now, what have we here?",  -- 1983
+    "Light's grace, there's a new one!",  -- 1984
+    "Och, now what're you, then?",  -- 1985
+    "Aye, there's a new find!",  -- 1986
+    "Ooh! A new specimen!",  -- 1987
+    "Fascinating! Does it come with a manual?",  -- 1988
+    "By Elune's light, what are you?",  -- 1989
+    "The deep still has something to show me.",  -- 1990
+    "The Light shows me something new!",  -- 1991
+    "Ah! We have not met, little one.",  -- 1992
+    "Hrm. Now that's one I don't know.",  -- 1993
+    "Well, well. A newcomer.",  -- 1994
+    "Ah, a new friend! Welcome, welcome.",  -- 1995
+    "Every pond has a surprise.",  -- 1996
+    "Hah! A new foe. A short fight.",  -- 1997
+    "Spirits, what is this one?",  -- 1998
+    "Dragged up from the deep. I know the feeling.",  -- 1999
+    "A new one. Relax, being dead isn't so bad.",  -- 2000
+    "A new face from the water. Greetings, little one.",  -- 2001
+    "The Earth Mother still has things to show me.",  -- 2002
+    "Ain't never seen ya kind on me hook, mon!",  -- 2003
+    "What da loa be sendin' me now?",  -- 2004
+    "Oh? Something I haven't seen.",  -- 2005
+    "How exotic. And how damp.",  -- 2006
+    "New merchandise! I wonder what it'll fetch.",  -- 2007
+    "Never seen one. Nobody needs to know that.",  -- 2008
+    "Unrecorded, until now. I shall correct that.",  -- 2009
+    "A new specimen. The archives will want this.",  -- 2010
+    "Something I don't know yet. The winds still teach.",  -- 2011
+    "The wind led me to the right water.",  -- 2012
+    "That'd feed the whole village!",  -- 2013
+    "Now that's fit for the king's own table!",  -- 2014
+    "Och, would ye look at the size o' that!",  -- 2015
+    "By the forge, there's a find for the museum!",  -- 2016
+    "Remarkable! My scales were not built for this!",  -- 2017
+    "A new record! I'm going to need a bigger net!",  -- 2018
+    "Elune's light falls kindly on me.",  -- 2019
+    "A magnificent creature. Of course it came to me.",  -- 2020
+    "By the Naaru, it is magnificent!",  -- 2021
+    "A great gift. I am grateful.",  -- 2022
+    "Blimey, that's a monster!",  -- 2023
+    "Now that is a proper catch.",  -- 2024
+    "Ho ho! That one is a feast all by itself!",  -- 2025
+    "Be patient, and look what comes!",  -- 2026
+    "A worthy opponent!",  -- 2027
+    "It fought with honour. It will feed us well.",  -- 2028
+    "Well. That almost made me feel something.",  -- 2029
+    "Look at that. Something down there was thriving.",  -- 2030
+    "The Earth Mother is generous today.",  -- 2031
+    "That deserves a quiet pipe of peacebloom.",  -- 2032
+    "Whoa, mon! Dat's a big one!",  -- 2033
+    "Da loa be generous. Dey gonna want somethin' back.",  -- 2034
+    "Now that is worthy of me.",  -- 2035
+    "Magnificent. Naturally.",  -- 2036
+    "Cha-ching! Look at the size of that!",  -- 2037
+    "And when I tell it, it'll be twice as big!",  -- 2038
+    "Exceptional. And no spirit had to hand it to me.",  -- 2039
+    "Remarkable. Our scholars would envy this.",  -- 2040
+    "A great gift! I owe the wind for this one.",  -- 2041
+    "Look at that! A debt I'll gladly pay.",  -- 2042
+    "And that's the end of that!",  -- 2043
+    "The Light stands with us!",  -- 2044
+    "Ha! Down ye go, and stay down!",  -- 2045
+    "That's worth a round o' ale!",  -- 2046
+    "Hypothesis confirmed: we win!",  -- 2047
+    "Test complete! Hardly any explosions!",  -- 2048
+    "Elune's light has judged you.",  -- 2049
+    "It is done. It was never truly in doubt.",  -- 2050
+    "The Light prevails!",  -- 2051
+    "It is finished. May it trouble no one again.",  -- 2052
+    "Stay down this time.",  -- 2053
+    "Hunt's over.",  -- 2054
+    "A fine fight! Now, who is hungry?",  -- 2055
+    "Breathe out. It is over.",  -- 2056
+    "Victory! Lok'tar!",  -- 2057
+    "You fought well. Die with honour.",  -- 2058
+    "Stay dead. Some of us didn't.",  -- 2059
+    "Welcome to the other side. You get used to the smell.",  -- 2060
+    "Walk with the ancestors now.",  -- 2061
+    "It is done. Let the land rest.",  -- 2062
+    "Stay down, mon, an' take ya bad juju wit' ya!",  -- 2063
+    "Da loa seen dat. Hope dey liked it.",  -- 2064
+    "Flawless. As expected.",  -- 2065
+    "How tiresome. Next?",  -- 2066
+    "Ha! Did you SEE that?",  -- 2067
+    "Small package, big finish!",  -- 2068
+    "Skill and study. We needed nothing else.",  -- 2069
+    "More proof of what we can do on our own.",  -- 2070
+    "The winds were with us. We owe them for it.",  -- 2071
+    "It is done. Give the wind its due.",  -- 2072
+    "Light's mercy, look at this!",  -- 2073
+    "That'll help see us through the winter!",  -- 2074
+    "Och, now there's a bit o' treasure!",  -- 2075
+    "Aye, worth the diggin'!",  -- 2076
+    "Ooh, what's inside? What's inside?",  -- 2077
+    "A mystery box! My favourite kind!",  -- 2078
+    "What others lose, Elune reveals.",  -- 2079
+    "Well hidden. Not well enough.",  -- 2080
+    "A blessing, unlooked for!",  -- 2081
+    "Someone's loss. May it find good use.",  -- 2082
+    "Hrm. Smelled that one coming.",  -- 2083
+    "Let's see what was worth hiding.",  -- 2084
+    "Ooh, a present! For me?",  -- 2085
+    "Every box holds a story. Some hold snacks.",  -- 2086
+    "Spoils! Good.",  -- 2087
+    "Take it. Whoever left it could not keep it.",  -- 2088
+    "The last owner isn't complaining.",  -- 2089
+    "A gift from the dearly departed. Don't mind if I do.",  -- 2090
+    "Let us take only what we need.",  -- 2091
+    "May whoever left this be at peace.",  -- 2092
+    "Ooh, shiny! Hope it ain't cursed, mon.",  -- 2093
+    "Nobody leave loot for free. Watch ya back.",  -- 2094
+    "At last, something with taste.",  -- 2095
+    "Dusty. Still, I'll take it.",  -- 2096
+    "Jackpot! I mean... a very modest find.",  -- 2097
+    "Finder's fee: all of it!",  -- 2098
+    "Lost to others. Recovered by those who look.",  -- 2099
+    "Let's see what lesser seekers overlooked.",  -- 2100
+    "The wind leads, and look what's there!",  -- 2101
+    "A gift along the way. Remember to give something back.",  -- 2102
+    "Worth remembering where it came from.",  -- 2103
+    "Another page for the journal.",  -- 2104
+    "Heavy for its kind. That one has been eating well.",  -- 2105
+    "A big one. It put up a proper argument.",  -- 2106
+    "You don't see many that size.",  -- 2107
+    "My arms noticed that one.",  -- 2108
+    "Barely worth the bait. It can tell its friends it was bigger.",  -- 2109
+    "A little one. Given another season, it would have been a real catch.",  -- 2110
+    "Small, but it counts.",  -- 2111
+    "More promise than fish.",  -- 2112
+    "Snappers have the jaws for the name. Mind your fingers on the hook.",  -- 2113
+    "Catfish feel their way along the bottom with those whiskers. Muddy water is no trouble to them.",  -- 2114
+    "Eels are all muscle and slime. Getting one off the hook is a fight of its own.",  -- 2115
+    "Salmon swim against the current. Is that stubbornness, or knowing the way home?",  -- 2116
+    "Trout like cold, clear, moving water, and they spook at a shadow.",  -- 2117
+    "Cod is honest food: plain, filling, and it keeps well salted.",  -- 2118
+    "Where there's one mackerel there's usually a shoal.",  -- 2119
+    "Albacore are built for speed. That one never stopped pulling.",  -- 2120
+    "Small fry. A pan full of them still makes a meal.",  -- 2121
+    "Lobsters don't so much bite as hold on and refuse to let go.",  -- 2122
+    "Squid. Mind the ink.",  -- 2123
+    "Bass fight hard, and jump when they can.",  -- 2124
+    "Sagefish keep to quiet water. Do they know something the others don't?",  -- 2125
+    "Mightfish earns its name on the end of a line.",  -- 2126
+    "While the line is out, nothing else needs deciding.",  -- 2127
+    "How long have I been standing here?",  -- 2128
+    "Quiet water. Time to think.",  -- 2129
+    "I wonder what else is down there.",  -- 2130
+    "Who else has stood on this spot with a line in the water?",  -- 2131
+    "One more cast, or back to the road?",  -- 2132
+    "Not a fish. Somebody may be missing that.",  -- 2133
+    "The water gives back all sorts.",  -- 2134
+    "That has been down there a while.",  -- 2135
+    "Not what I was after. How did it get down there?",  -- 2136
+    "Somebody left this behind. Did they mean to come back?",  -- 2137
+    "Who packed this, and what happened to them?",  -- 2138
+    "How long has this been sitting here?",  -- 2139
+    "Does this still belong to anyone?",  -- 2140
+    "Every closed lid is a question.",  -- 2141
+    "That was worth stopping for.",  -- 2142
+    "Why would anyone leave something like this behind?",  -- 2143
+    "Somebody must have missed this.",  -- 2144
+    "That came up from the bottom. Who dropped it?",  -- 2145
+    "A box on a fishing line. What could be inside?",  -- 2146
+    "Rain coming on. The road will be mud within the hour.",  -- 2147
+    "The first drops. Somewhere a farmer is glad of it.",  -- 2148
+    "Rain. Everything smells of wet earth all at once.",  -- 2149
+    "It's started raining. Who out here has a roof to get under?",  -- 2150
+    "Rain on the leaves, then on everything else.",  -- 2151
+    "That's a downpour. Hard to hear anything over it.",  -- 2152
+    "Rain coming down in sheets. Every path is a stream now.",  -- 2153
+    "Soaked in a minute. Will anything in these bags be dry tonight?",  -- 2154
+    "A proper storm. The animals have all gone quiet.",  -- 2155
+    "Snow, falling soft. The world goes quiet under it.",  -- 2156
+    "Snowflakes on my sleeve. Every one a different shape, they say.",  -- 2157
+    "It's snowing. Tracks will be easy to follow now, and to be followed by.",  -- 2158
+    "Snow on the wind. How cold does it get here at night?",  -- 2159
+    "Snow coming down. Everything looks newer under it.",  -- 2160
+    "A real blizzard. Hard to see more than a few paces.",  -- 2161
+    "Snow driving sideways. Where does anyone shelter out here?",  -- 2162
+    "White on every side. Which way was the road?",  -- 2163
+    "Sand on the wind. It gets into everything.",  -- 2164
+    "A sandstorm rolling in. Eyes down, mouth shut.",  -- 2165
+    "Grit in my teeth already. How do the people here bear it?",  -- 2166
+    "The horizon's gone brown. Sand coming.",  -- 2167
+    "The rain's stopped. Everything is dripping and bright.",  -- 2168
+    "Clearing up. The air smells washed.",  -- 2169
+    "Rain's done. The puddles have the sky in them now.",  -- 2170
+    "The clouds are breaking. That was a good soaking.",  -- 2171
+    "The snow's stopped. Not a sound anywhere.",  -- 2172
+    "Snow's eased off. Every footprint will show now.",  -- 2173
+    "No more snow falling. The cold stays, though.",  -- 2174
+    "The sand's settled. The horizon is back.",  -- 2175
+    "The wind's dropped. Half the desert came along in my boots.",  -- 2176
+    "The sandstorm's passed. Everything is a shade more yellow.",  -- 2177
+    "A cavern of fire right under Orgrimmar. Do the people overhead ever think about it?",  -- 2178
+    "The Searing Blade made themselves at home down here, with a whole city overhead.",  -- 2179
+    "The Defias turned an old mine into a hideout, with room down here for a ship.",  -- 2180
+    "All that digging, and it ends up sheltering the Defias.",  -- 2181
+    "A druid came here to heal the land through the Emerald Dream. These caverns show how that went.",  -- 2182
+    "All this water under the dry Barrens. No wonder someone thought healing could start here.",  -- 2183
+    "Arugal summoned the worgen, and they overran this keep.",  -- 2184
+    "A whole keep in Silverpine, and the worgen have the run of it.",  -- 2185
+    "This was a temple to Elune once, before the water and worse things took it.",  -- 2186
+    "The Twilight's Hammer picked a drowned temple to gather in. They never choose anywhere cheerful.",  -- 2187
+    "A prison in the middle of Stormwind, and the prisoners took it over.",  -- 2188
+    "Strange to think of ordinary city streets just above all that.",  -- 2189
+    "The gnomes lost their whole city here. Every broken machine was somebody's work.",  -- 2190
+    "Troggs came up from below, and what was meant to stop them poisoned the city.",  -- 2191
+    "The quillboar hold these thorns sacred. How must we look to them, walking in like this?",  -- 2192
+    "The story goes that these thorns grew where the demigod Agamaggan fell.",  -- 2193
+    "Quillboar thorns again, with the dead stirring among them. The Scourge has found its way here.",  -- 2194
+    "Someone has been raising the dead on ground the quillboar hold sacred.",  -- 2195
+    "The Scarlet Crusade set out to fight the Scourge. When did they start seeing it in everyone?",  -- 2196
+    "These halls are as grand as any chapel. What gets preached in them now?",  -- 2197
+    "The titans left this place long before any of today's kingdoms. Who has been through it since?",  -- 2198
+    "Dwarves have been digging here for answers about where they came from.",  -- 2199
+    "The Sandfury trolls have held this city through more sandstorms than anyone has counted.",  -- 2200
+    "A troll city out in Tanaris, and the desert still hasn't swallowed it.",  -- 2201
+    "The centaur hold this place sacred. Their story began down here.",  -- 2202
+    "If the old tale is true, every centaur descends from Zaetar and Theradras.",  -- 2203
+    "The Atal'ai raised this temple for Hakkar. It went down into the swamp for good reason.",  -- 2204
+    "The green dragonflight sank this place, and they're still keeping watch over it.",  -- 2205
+    "A whole Dark Iron city inside the mountain. How long would it take to learn every road in it?",  -- 2206
+    "The Dark Irons answer to Ragnaros down here, whether they like it or not.",  -- 2207
+    "Orcs and black dragons, all wanting the same mountain.",  -- 2208
+    "Rend Blackhand calls himself warchief up here. Not every orc would agree.",  -- 2209
+    "This was a night elf city once. Ogres and satyrs squat in what's left.",  -- 2210
+    "All that old learning, and now the ogres have a king in the ruins.",  -- 2211
+    "A school for necromancy under Caer Darrow. Who signs up for lessons like these?",  -- 2212
+    "This ground belonged to the Barov family once. What would they make of it now?",  -- 2213
+    "This was a living city once. Arthas saw to it that it wouldn't be again.",  -- 2214
+    "Parts of the city still burn. Some stories don't end, they smoulder.",  -- 2215
+    "All this fire, and Ragnaros at the heart of it.",  -- 2216
+    "A black dragon doesn't give up her lair politely.",  -- 2217
+    "One less thing waiting in the dark.",  -- 2218
+    "I wonder what it was guarding, and for whom.",  -- 2219
+    "Will anyone miss it?",  -- 2220
+    "That's the end of its story. How did it begin?",  -- 2221
+    "%s. Worth a good look around.",  -- 2222
+    "%s. I wonder who calls this home, and how they like it.",  -- 2223
+    "%s. Eyes open: every place has its own trouble.",  -- 2224
+    "%s. What stories do they tell about a place like this?",  -- 2225
+    "“%s”, done. That one was no errand.",  -- 2226
+    "“%s” is finished. Was it worth what it took?",  -- 2227
+    "“%s”, finished. Someone's day just got better.",  -- 2228
+    "“%s”, done. I wonder what happens to them now.",  -- 2229
+    "That makes %d of these in my journal.",  -- 2230
+    "My journal's first of these came from %s.",  -- 2231
+    "My heaviest of these is still %s, landed at %s.",  -- 2232
+    "That's %d of these since I got to this water.",  -- 2233
+    "%d got away since I started here. This one didn't.",  -- 2234
+    "Catch number %d for the journal.",  -- 2235
+    "%s, %s.",  -- 2236
+    "%s.",  -- 2237
+    "A new one for my journal.",  -- 2238
+    "My best before was %s.",  -- 2239
+    "%d finds like this since I started keeping count.",  -- 2240
+    "%s is down.",  -- 2241
+    "%s again. That makes %d times.",  -- 2242
+    "I know this fight. That makes %d times.",  -- 2243
+    "earlier today",  -- 2244
+    "yesterday",  -- 2245
+    "a few days ago",  -- 2246
+    "about a week ago",  -- 2247
+    "a few weeks ago",  -- 2248
+    "months ago",  -- 2249
+    "Back in %s. Last time was %s.",  -- 2250
+    "%s again. I was last here %s.",  -- 2251
+    "Here again: %s. Last came through %s.",  -- 2252
+    "Back in %s. Last time was %s, and I was level %d then.",  -- 2253
+    "%s again. I was last here %s, at level %d.",  -- 2254
+    "I did plenty of work for them while I was here.",  -- 2255
+    "I did a few jobs for them while I was here.",  -- 2256
+    "I did a job for them while I was here.",  -- 2257
+    "Spent a good while fishing, too.",  -- 2258
+    "%s. Catches from here in my journal: %d.",  -- 2259
+    "%s: %d jobs done here since I started keeping count.",  -- 2260
+    "Character commentary",  -- 2261
+    "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",  -- 2262
+    "%d absorbed",  -- 2263
+    "Feed on the right",  -- 2264
+    "One in the middle",  -- 2265
+    "%d crit heals",  -- 2266
+    "%d crits",  -- 2267
+    "Judgement",  -- 2268
+    "Big moments: where",  -- 2269
+    "a block just above the cooldown callouts on the right of your character, the newest nearest them and the older ones moving up over it as they fade, or one at a time in the middle",  -- 2270
+    "show what a big moment looks and feels like",  -- 2271
+    "Stories are written in English only for now.",  -- 2272
+    "Stories are off: /cchud stories on (they need the narrative on too).",  -- 2273
+    "Stories wait until you are out of combat.",  -- 2274
+    "No story comes to mind just now.",  -- 2275
+    "Stories are put off for half an hour. /cchud story tells one sooner.",  -- 2276
+    "Story: pause, go on, or tell one now",  -- 2277
+    "Story: not now",  -- 2278
+    "Nothing has been shown to mark yet.",  -- 2279
+    "Marked: %s",  -- 2280
+    "Nothing more to think about this place for now.",  -- 2281
+    "This character has heard none of the stories now.",  -- 2282
+    "Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.",  -- 2283
+    "Story rehearsal: off. Stories keep their usual pace.",  -- 2284
+    "Story rehearsal is on: /cchud storytest off ends it.",  -- 2285
+    "pause the story being told or go on with it; with none, tell one now",  -- 2286
+    "stop the story being told and put stories off for half an hour",  -- 2287
+    "try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again",  -- 2288
+    "Choose one of these rewards:",  -- 2289
+    "Rewards",  -- 2290
+    "Goodbye",  -- 2291
+    "Okay",  -- 2292
+    "Accept",  -- 2293
+    "Decline",  -- 2294
+    "Required items:",  -- 2295
+    "Continue",  -- 2296
+    "Complete quest",  -- 2297
+    "Choose your reward first.",  -- 2298
+    "Pause",  -- 2299
+    "Next",  -- 2300
+    "Quest Objectives",  -- 2301
+    "%d experience",  -- 2302
+    "Resume",  -- 2303
+    "collected",  -- 2304
+    "collected from another item",  -- 2305
+    "not collected yet",  -- 2306
+    "Appearance",  -- 2307
+    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2308
+    "Looking through your collection...",  -- 2309
+    "Your outfit is back as it was.",  -- 2310
+    "%s: %d of %d pieces put on.",  -- 2311
+    "%d would not go on this outfit.",  -- 2312
+    "One complete set",  -- 2313
+    "One set you have pieces of",  -- 2314
+    "%d complete sets",  -- 2315
+    "%d sets you have pieces of",  -- 2316
+    "you can't wear this",  -- 2317
+    "missing",  -- 2318
+    "All %d pieces",  -- 2319
+    "%d of %d pieces",  -- 2320
+    "Missing: %s",  -- 2321
+    "No complete sets yet. %s shows all your sets.",  -- 2322
+    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2323
+    "Undo",  -- 2324
+    "Show all sets",  -- 2325
+    "Complete sets only",  -- 2326
+    "Delete the custom set %s? It can't be brought back.",  -- 2327
+    "Delete",  -- 2328
+    "Point at a custom set first.",  -- 2329
+    "%s  Delete custom set",  -- 2330
 }
 
 local TRANSLATIONS = {
@@ -3946,723 +3950,727 @@ local TRANSLATIONS = {
         "Die Karte des Spiels selbst",  -- 1607
         "Weltkarte",  -- 1608
         "Dungeons",  -- 1609
-        "Quest %d",  -- 1610
-        "Bosse",  -- 1611
-        "Quests",  -- 1612
-        "Alle Dungeons",  -- 1613
-        "Klicken für seine Karte",  -- 1614
-        "%d%% Verkaufschance",  -- 1615
-        "Geht sicher weg (%d%%)",  -- 1616
-        "Das verkauft sich von selbst (%d%%)",  -- 1617
-        "Ich denke, das geht weg (%d%%)",  -- 1618
-        "Sollte einen Käufer finden (%d%%)",  -- 1619
-        "Halbe-halbe (%d%%)",  -- 1620
-        "Kann so oder so ausgehen (%d%%)",  -- 1621
-        "Ein kleines Glücksspiel (%d%%)",  -- 1622
-        "Könnte eine Weile liegen (%d%%)",  -- 1623
-        "Darauf würde ich nicht wetten (%d%%)",  -- 1624
-        "Schlechte Karten, Freund (%d%%)",  -- 1625
-        "+%s gegenüber einem Händler",  -- 1626
-        "noch kein Preis bekannt",  -- 1627
-        "ein Händler zahlt genauso viel",  -- 1628
-        "stell die %d ein, die du dabeihast",  -- 1629
-        "keins dabei: stell mehr her, %s pro Stück nach Materialien",  -- 1630
-        "keins dabei: farme mehr",  -- 1631
-        "%d von %d Auktionen verkauft",  -- 1632
-        "etwa %s verdient",  -- 1633
-        "Weiter verkaufen",  -- 1634
-        "Verkauft sich langsam",  -- 1635
-        "verlange weniger oder stell weniger auf einmal ein",  -- 1636
-        "Nicht mehr einstellen",  -- 1637
-        "die Einlagen kosten mehr, als es einbringt",  -- 1638
-        "der Rest läuft vielleicht noch",  -- 1639
-        "Noch zu früh für ein Urteil",  -- 1640
-        "Der Makler",  -- 1641
-        "Markt",  -- 1642
-        "jede Münze gezählt, Freund",  -- 1643
-        "In deinen Taschen lässt sich hier nichts verkaufen.",  -- 1644
-        "Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.",  -- 1645
-        "Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer",  -- 1646
-        "30 Tage, der niedrigste des Tages: grün hoch, rot runter",  -- 1647
-        "Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.",  -- 1648
-        "Erst ein Tag Preise: Die Linie wächst mit jedem Tag, an dem du das Auktionshaus besuchst.",  -- 1649
-        "Würde %s pro Stück verlangen",  -- 1650
-        "Verlange %s pro Stück, %s für die %d, die du abgibst; %d bleiben bei dir",  -- 1651
-        "Verlangt %s pro Stück, %s für alle %d",  -- 1652
-        "Niedrigster",  -- 1653
-        "gelesen %s",  -- 1654
-        "Üblich",  -- 1655
-        "7 Tage: %s bis %s",  -- 1656
-        "Eingestellt: %d Auktionen, %d Gegenstände",  -- 1657
-        "pro Stück",  -- 1658
-        "%s pro Stück, %s für alle %d",  -- 1659
-        "Du hast hier %d eingestellt, %d Auktionen verkauft",  -- 1660
-        "Kein Preis bekannt: lies zuerst das Auktionshaus.",  -- 1661
-        "%d kamen unverkauft zurück",  -- 1662
-        "Nichts in deinen Taschen, das sich hier verkaufen lässt.",  -- 1663
-        "Heute bringt hier nichts mehr als beim Händler; %d vielleicht, mit Geduld.",  -- 1664
-        "Das Beste zuerst: %d bringen hier mehr als beim Händler, %d weitere mit Geduld.",  -- 1665
-        "Leere Taschen, Freund. Bring mir was zum Verkaufen.",  -- 1666
-        "Hier schlägt heute nichts den Händler. %d vielleicht, mit etwas Geduld.",  -- 1667
-        "Kein sicherer Gewinn in diesen Taschen, Freund. %d lohnen sich, wenn du wartest.",  -- 1668
-        "Das Beste oben: %d hier schlagen jeden Händler, %d mehr für Geduldige.",  -- 1669
-        "%d bringen hier mehr als beim Händler, Bestes zuerst. %d mehr, wenn du wartest.",  -- 1670
-        "Oben liegt das Geld: %d sichere Verkäufe, %d mehr, wenn du warten kannst.",  -- 1671
-        "Noch keine Preise: %s liest das Auktionshaus.",  -- 1672
-        "Gerade gelesene Preise: %d.",  -- 1673
-        "%d Preise, gelesen %s.",  -- 1674
-        "%d Preise, gelesen %s. %s liest sie neu.",  -- 1675
-        "Hab das Brett noch nicht gelesen. %s, und ich hol jeden Preis.",  -- 1676
-        "Noch keine Preise, Freund. %s liest das ganze Brett.",  -- 1677
-        "Preise frisch vom Brett, Freund: %d Stück.",  -- 1678
-        "Gerade das Brett gelesen: %d Preise, noch warm.",  -- 1679
-        "%d Preise, gelesen %s. Gut genug, Freund.",  -- 1680
-        "Zuletzt aufs Brett geschaut: %s, %d Preise.",  -- 1681
-        "Preise von %s, altbacken wie Brot von gestern. %s liest das Brett neu.",  -- 1682
-        "%d Preise, aber gelesen %s. %s, und ich schau nochmal.",  -- 1683
-        "Was du behältst, wird auch gezeigt. %s blendet es aus.",  -- 1684
-        "Zurückbehalten: %d, für deine Berufe, deine Ausrüstung und deine Markierungen. %s zeigt sie.",  -- 1685
-        "Was du behältst, steht auch auf der Liste. %s räumt es weg.",  -- 1686
-        "Ich zeig auch, was du behältst. %s blendet es wieder aus.",  -- 1687
-        "%d zurückgelegt: Material für Berufe, Ausrüstung, Markiertes. %s zeigt sie.",  -- 1688
-        "%d beiseitegelegt: fürs Handwerk, zum Anziehen, von dir markiert. %s, wenn du sie willst.",  -- 1689
-        "Noch nichts in meinem Buch unter deinem Namen, Freund. Stell von hier ein, und ich zähle mit.",  -- 1690
-        "Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezählt, und was davon sich verkauft.",  -- 1691
-        "Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.",  -- 1692
-        "Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.",  -- 1693
-        "Insgesamt etwa %s verdient.",  -- 1694
-        "Von hier wurde noch nichts eingestellt.",  -- 1695
-        "keine Daten",  -- 1696
-        "Schnellverkauf",  -- 1697
-        "Geduldig",  -- 1698
-        "Alle Preise lesen",  -- 1699
-        "Behaltenes verbergen",  -- 1700
-        "Behaltenes zeigen",  -- 1701
-        "Deine Taschen",  -- 1702
-        "Deine Verkäufe",  -- 1703
-        "Linie",  -- 1704
-        "Kerzen",  -- 1705
-        "Einstellen",  -- 1706
-        "%d von %d",  -- 1707
-        "%d von %d einstellen, je %s",  -- 1708
-        "%d für %s einstellen",  -- 1709
-        "Alle %d für %s einstellen",  -- 1710
-        "In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.",  -- 1711
-        "%d für %s eingestellt.",  -- 1712
-        "Markt im Auktionshaus: öffnen / schließen",  -- 1713
-        "Gruß des Auktionators im Markt",  -- 1714
-        "ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn der Markt öffnet; aus: er öffnet still",  -- 1715
-        "Markt: zeigen, was du behältst",  -- 1716
-        "der Markt listet auch, was du behältst: woraus deine Berufe noch lernen oder etwas Wertvolleres herstellen, und was du zum Behalten markiert hast; aus: nur, was du verkaufen würdest",  -- 1717
-        "Markt: Preisverlauf als Kerzen",  -- 1718
-        "der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage",  -- 1719
-        "Markt: Kursband",  -- 1720
-        "ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band",  -- 1721
-        "den Markt öffnen oder schließen (ein Reiter des Auktionshauses)",  -- 1722
-        "welches Auktionshaus dieser Client hat (zur Fehlersuche)",  -- 1723
-        "sammeln",  -- 1724
-        "Händler",  -- 1725
-        "Auktionshaus",  -- 1726
-        "Verkauft sich gut mit dem, was du schon hast (%s): etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, noch %s an Materialien zu kaufen). Alle Materialien zu kaufen würde sich nicht lohnen.",  -- 1727
-        "Verkauft sich gut: etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, Materialien %s).",  -- 1728
-        "[per Auktion]",  -- 1729
-        "[mühsam zu farmen]",  -- 1730
-        "[teuer]",  -- 1731
-        "Braucht %s, das du im Auktionshaus kaufen müsstest: fürs Hochleveln mit Geld in der Tasche.",  -- 1732
-        "Mühsam zu farmen: %s. Nur wenige Häute geben einen Balg.",  -- 1733
-        "Etwa %s an Materialien zu kaufen.",  -- 1734
-        "Öffne das Fenster eines Berufs, und ich sehe mir deine Rezepte an.",  -- 1735
-        "Das ist die Grenze, %d. Ein Lehrer hat den nächsten Rang für dich.",  -- 1736
-        "Bei %d gibt es nichts mehr zu lernen. Sprich mit einem Lehrer über den nächsten Rang.",  -- 1737
-        "Du bist deinen Rezepten entwachsen. Geh zum Lehrer: %s wartet bei %d auf dich.",  -- 1738
-        "Noch %d bis %d, und was du kannst, bringt dich nicht dorthin. Ein Lehrer hat %s für dich, ab %d.",  -- 1739
-        "Du bist deinen Rezepten entwachsen. Geh zum Lehrer: %s wartet auf dich.",  -- 1740
-        "Deine Rezepte lehren dich nichts mehr, %d vor %d. Frag einen Lehrer nach %s.",  -- 1741
-        "Deine Rezepte geben %d vor %d nichts mehr her. Ein Lehrer hat etwas Neues für dich.",  -- 1742
-        "Was du kannst, trägt dich nicht über die letzten %d. Zeit für einen Lehrer.",  -- 1743
-        "%s lehrt dich jetzt nicht mehr viel, aber es ist das Beste, was du hast. Noch %d bis %d.",  -- 1744
-        "Ab hier geht es langsam: %s gibt ab und zu einen Punkt. Noch %d.",  -- 1745
-        "Zuerst brauchst du %s, %s. Die Anleitungen beginnen diesen Abschnitt damit.",  -- 1746
-        "Lerne %s, %s, dann fangen wir an: noch %d bis %d.",  -- 1747
-        "Noch %d bis %d. Die Anleitungen schicken dich nach %s, bis %d.",  -- 1748
-        "Hier lehrt dich das Sammeln: %s bis %d.",  -- 1749
-        "Noch %d bis %d. Fang mit %s an, oder mit %s, wenn dir das lieber ist: %s.",  -- 1750
-        "Zuerst %s, so sehen es die Anleitungen. %s tut es auch: %s.",  -- 1751
-        "Noch %d bis %d. Fang mit %s an.",  -- 1752
-        "%s ist jetzt dein bester Lehrer. Noch %d Punkte bis %d.",  -- 1753
-        "Ruhige Hände. Zuerst %s, dann noch %d.",  -- 1754
-        "bei einem Lehrer",  -- 1755
-        "bei einem Händler",  -- 1756
-        "als Beute",  -- 1757
-        "aus einer Quest",  -- 1758
-        "günstigere Materialien",  -- 1759
-        "Materialien vom Händler",  -- 1760
-        "Materialien, die du selbst sammelst",  -- 1761
-        "verkauft sich gut",  -- 1762
-        "etwas, das du selbst nutzt",  -- 1763
-        "weniger Herstellungen",  -- 1764
-        "ein Rezept, das du findest oder kaufst",  -- 1765
-        "andere Materialien",  -- 1766
-        "die erste Wahl der Anleitungen",  -- 1767
-        "kein mühsames Farmen",  -- 1768
-        "weniger zu kaufen",  -- 1769
-        "Öffne das Fenster eines Berufs für einen Levelplan.",  -- 1770
-        "Am Limit, %d. Ein Lehrer hat den nächsten Rang.",  -- 1771
-        "Noch %d bis %d; deine Rezepte reichen nicht. Ein Lehrer hat %s ab %d.",  -- 1772
-        "Noch %d bis %d; deine Rezepte reichen nicht. Ein Lehrer hat %s.",  -- 1773
-        "Deine Rezepte enden %d vor %d. Ein Lehrer hat mehr.",  -- 1774
-        "Noch %d bis %d. Am besten jetzt: %s, grün (ab und zu ein Punkt).",  -- 1775
-        "Noch %d bis %d. Lerne zuerst %s, %s.",  -- 1776
-        "Noch %d bis %d. Sammle %s bis %d.",  -- 1777
-        "Noch %d bis %d. Zuerst: %s, oder %s (%s).",  -- 1778
-        "Noch %d bis %d. Zuerst: %s.",  -- 1779
-        "Bis %d noch höchstens nötig:",  -- 1780
-        "Lohnt sich zum Verkaufen:",  -- 1781
-        "Höchstens %d Herstellungen: %s",  -- 1782
-        "Ab %d zu lernen. %s.",  -- 1783
-        "Lerne es %s, ab %d.",  -- 1784
-        "Lerne es %s.",  -- 1785
-        "Selbst sammeln: dein Beruf %s liefert es.",  -- 1786
-        "Beim Händler kaufen: %s.",  -- 1787
-        "Beim Händler kaufen.",  -- 1788
-        "Im Auktionshaus kaufen (zuletzt %s pro Stück).",  -- 1789
-        "Im Auktionshaus kaufen.",  -- 1790
-        "%s: %d in deinen Taschen, %d in der Bank, %d pro Herstellung",  -- 1791
-        "Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.",  -- 1792
-        "Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.",  -- 1793
-        "%s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.",  -- 1794
-        "für %s",  -- 1795
-        "Kaufen ist billiger, als es aus %s herzustellen",  -- 1796
-        "Hergestellt aus %s",  -- 1797
-        "Der Mentor: was deine Bank herstellen lässt",  -- 1798
-        "Was deine Bank herstellen kann",  -- 1799
-        "Mit dem, was in deiner Bank liegt, lässt sich nichts mehr herstellen.",  -- 1800
-        "%d kannst du mit deiner Bank herstellen, %d davon nur mit ihr.",  -- 1801
-        "Der Mentor: %s %d > %d",  -- 1802
-        "Der Mentor",  -- 1803
-        "Levelplan",  -- 1804
-        "herstellen für %s",  -- 1805
-        "oder",  -- 1806
-        "Sammle %s",  -- 1807
-        "bis zu x%d",  -- 1808
-        "bis zu %d",  -- 1809
-        "Ausblenden",  -- 1810
-        "Der Plan",  -- 1811
-        "Das farmen",  -- 1812
-        "Alles farmen",  -- 1813
-        "Mit der Bank",  -- 1814
-        "Plan bedienen",  -- 1815
-        "zweimal zum Ausblenden",  -- 1816
-        "Hier gibt es nichts anzuprobieren.",  -- 1817
-        "%d zur Farmliste hinzugefügt.",  -- 1818
-        "Nichts fehlt: Du hast alles, was nötig ist.",  -- 1819
-        "Öffne das Fenster eines Berufs, um einen Plan zu erstellen.",  -- 1820
-        "Der Mentor (Levelplan): zeigen / verbergen",  -- 1821
-        "zeigt den Levelplan des zuletzt geöffneten Berufsfensters, mit den Tasten des Controllers darauf",  -- 1822
-        "Links der Quests",  -- 1823
-        "Rechts der Quests",  -- 1824
-        "Unter den Quests",  -- 1825
-        "Die Farmliste ist voll.",  -- 1826
-        "Farmliste: %s, %d gewünscht.",  -- 1827
-        "Farmen",  -- 1828
-        "%d weitere",  -- 1829
-        "Noch nichts zu farmen.",  -- 1830
-        "Einen Stapel mehr",  -- 1831
-        "Entfernen",  -- 1832
-        "Leeren",  -- 1833
-        "Fertig",  -- 1834
-        "Alles von der Farmliste nehmen?",  -- 1835
-        "Farmliste: wählen / fertig",  -- 1836
-        "Farmliste: den Gegenstand hinzufügen, auf den du zeigst",  -- 1837
-        "Das steht nicht auf der Farmliste.",  -- 1838
-        "Die Farmliste ist leer.",  -- 1839
-        "Farmliste: wo sie sitzt",  -- 1840
-        "die Farmliste links der Questliste, rechts davon oder unter ihren Quests",  -- 1841
-        "die Farmliste neben der Questliste: mit dem Controller wählen; add <Gegenstand> [wie viele], remove <Gegenstand>, clear, oder left / right / bottom für ihren Platz",  -- 1842
-        "Bedrohung in Prozent",  -- 1843
-        "dein Anteil an der Bedrohung als Zahl neben dem Bedrohungssymbol, am Zielrahmen und an Namensplaketten",  -- 1844
-        "Gesundheitszahl",  -- 1845
-        "die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten: dort reicht der Prozentwert)",  -- 1846
-        "Deine Debuffs",  -- 1847
-        "deine Debuffs auf der Einheit, über ihrem Namen, mit ihrer Zeit",  -- 1848
-        "Debuffs von allen",  -- 1849
-        "die Debuffs, die das Spiel für Namensplaketten von allen markiert, nicht nur von dir",  -- 1850
-        "Gegnerische Buffs",  -- 1851
-        "die Stärkungen eines Feindes neben seinen Schwächungen: die wichtigen (wichtig, wütend oder von dir bannbar oder stehlbar), oder alle, wenn Nur die Effekte, die zählen aus ist",  -- 1852
-        "Massenkontroll-Symbol",  -- 1853
-        "ein großes Symbol mit Restzeit, wenn die Einheit betäubt, bewegungsunfähig, in Furcht versetzt ist...",  -- 1854
-        "Aggro-Leuchten",  -- 1855
-        "ein Schildsymbol und ein Leuchten hinter dem Namen: rot, solange es dich angreift, rot und gelb, wenn du es gleich ziehst, gelb und blau, wenn du es verlierst, blau, wenn es nicht auf dir ist",  -- 1856
-        "Questmarkierung",  -- 1857
-        "eine goldene Markierung an Einheiten, die deine Quests noch brauchen",  -- 1858
-        "Namensplaketten-Animationen",  -- 1859
-        "Plaketten blenden ein, niedrige Gesundheit atmet, Massenkontrolle schimmert",  -- 1860
-        "Klein",  -- 1861
-        "Normal",  -- 1862
-        "Groß",  -- 1863
-        "Voller Name",  -- 1864
-        "Kurzer Name",  -- 1865
-        "Kein Name",  -- 1866
-        "Minimal mini",  -- 1867
-        "Namensplakettengröße",  -- 1868
-        "wie groß die Leisten auf Namensplaketten sind: klein und schmal, normal oder groß (breiter und höher)",  -- 1869
-        "Namen auf Namensplaketten",  -- 1870
-        "der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder weggelassen (der Zielrahmen nennt ihn voll; Stufe und Klassensymbol bleiben). Eine Plakette ohne Leiste, die eines freundlichen NPCs, behält immer ihren Namen",  -- 1871
-        "Aussehen der Namensplaketten",  -- 1872
-        "die Schalter der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer",  -- 1873
-        "Spielertitel",  -- 1874
-        "zeigt den Titel eines Spielers neben seinem Namen an",  -- 1875
-        "Gilden und NSC-Berufe",  -- 1876
-        "eine Zeile unter dem Namen: die Gilde des Spielers oder die Tätigkeit des NSC",  -- 1877
-        "Leisten für Freunde im Kampf",  -- 1878
-        "freundliche Namensplaketten zeigen Gesundheit, Ressource und Zauber, solange sich die Einheit im Kampf befindet",  -- 1879
-        "Die eigenen freundlichen Namensplaketten des Spiels",  -- 1880
-        "freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) im Aussehen des Spiels lassen; unsere nur bei Feinden",  -- 1881
-        "Ressourcenleisten",  -- 1882
-        "eine schmale Mana-, Wut- oder Energieleiste unter der Gesundheitsleiste",  -- 1883
-        "Zauberziel",  -- 1884
-        "wer das Ziel eines Zaubers ist, neben dem Namen des Zaubers",  -- 1885
-        "Gesundheit in Prozent",  -- 1886
-        "der Gesundheitswert in Prozent auf der Leiste",  -- 1887
-        "Name auf der Plakette deines Ziels",  -- 1888
-        "aus: die Plakette deines Ziels zeigt weder Namen noch Stufe (der Zielrahmen zeigt sie)",  -- 1889
-        "Stufen auf Namensplaketten",  -- 1890
-        "die Stufe vor dem Namen eines Gegners, nach Schwierigkeit gefärbt",  -- 1891
-        "Kompakte Namensplaketten",  -- 1892
-        "Namensplaketten etwa halb so breit",  -- 1893
-        "Auffällige Gegnerzauber",  -- 1894
-        "der Zauber eines Gegners blinkt, schwillt an und pulsiert immer schneller, bis er gewirkt wird, damit er rechtzeitig unterbrochen werden kann",  -- 1895
-        "Klassensymbole auf Namensplaketten",  -- 1896
-        "das Klassensymbol eines Spielers vor seinem Namen, ob Freund oder Feind",  -- 1897
-        "Was NPCs tun, als Symbole",  -- 1898
-        "ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die eigenen Symbole des Spiels; sie erscheinen auch, solange die Plakette darauf wartet, dass du auf sie zeigst)",  -- 1899
-        "Freundliche NPCs nur beim Zeigen",  -- 1900
-        "die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip",  -- 1901
-        "Namen über Dingen, mit denen du interagieren kannst",  -- 1902
-        "ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: sie bleiben ohne Namen, die Anzeige des Spiels sagt bereits, was sie sind)",  -- 1903
-        "Mini-Namensplaketten",  -- 1904
-        "Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, entscheidet die Option des Spiels)",  -- 1905
-        "Gruppen-Namensplaketten in Dungeons: nur Namen",  -- 1906
-        "in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler selbst, und Addons dürfen sie nicht ändern: dort werden die eigenen Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); beim Verlassen wird alles zurückgestellt",  -- 1907
-        "Gruppen-Namensplaketten in Dungeons: ausgeblendet",  -- 1908
-        "in einem Dungeon oder Schlachtzug die Namensplaketten des Spiels für freundliche Spieler ganz ausschalten (und beim Verlassen wieder so, wie du sie hattest)",  -- 1909
-        "zeigt, was das Spiel für den Namen deines Ziels liefert (zur Fehlersuche)",  -- 1910
-        "die Namensplaketten auf dem Bildschirm auflisten und ob sie unser Aussehen tragen (zur Fehlersuche)",  -- 1911
-        "Also gut.",  -- 1912
-        "Och, was für ein Haufen.",  -- 1913
-        "So, mal sehen, mal sehen...",  -- 1914
-        "Elune, gib mir Geduld.",  -- 1915
-        "Bei den Naaru, was für ein Durcheinander.",  -- 1916
-        "Verflixter Rucksack.",  -- 1917
-        "Ein ordentlicher Rucksack ist ein leichter Rucksack.",  -- 1918
-        "Pah. Zu viel Kram.",  -- 1919
-        "Totes Gewicht, das alles.",  -- 1920
-        "Geduld. Die Erdenmutter sorgt für uns.",  -- 1921
-        "Ey, was ham wir denn hier, Mann?",  -- 1922
-        "Welch ein Durcheinander. Unschicklich.",  -- 1923
-        "Zeit ist Geld. Zählen wir nach.",  -- 1924
-        "Unordnung. So geht das nicht.",  -- 1925
-        "Zu schwer. Der Wind mag leichtes Gepäck.",  -- 1926
-        "Jo, das reicht.",  -- 1927
-        "Elune sei Dank.",  -- 1928
-        "Das Licht sorgt für uns.",  -- 1929
-        "Hrm. Gut genug.",  -- 1930
-        "Hm. Genug zum Kämpfen.",  -- 1931
-        "Mit leichtem Gepäck. Gut.",  -- 1932
-        "Annehmbar. Gerade so.",  -- 1933
-        "Alles erfasst. Gut.",  -- 1934
-        "Leicht genug für den Wind. Gut.",  -- 1935
-        "Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.",  -- 1936
-        "Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.",  -- 1937
-        "Plunder: %d, hier %s wert. X verkauft das Gewählte; Schlau verkaufen nimmt alles.",  -- 1938
-        "%d davon gehören in die Bank: dort liegt schon mehr davon, oder ich habe sie markiert. Einlagern räumt sie weg.",  -- 1939
-        "Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.",  -- 1940
-        "Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.",  -- 1941
-        "Neu seit dem letzten Blick: %d. Der goldene Punkt markiert jedes.",  -- 1942
-        "Lohnt den Verkauf: %d. Der Filter Verkaufen sammelt sie, und jeder Tooltip sagt, wo es am meisten bringt.",  -- 1943
-        "Plunder: %d, %s wert. Der nächste Händler kann ihn haben.",  -- 1944
-        "Nur das Nötigste. Nichts, was sich zu verkaufen lohnt.",  -- 1945
-        "Alles in Ordnung, und %d Plätze frei.",  -- 1946
-        "Deine Ausrüstung ist repariert: %s.",  -- 1947
-        "Ich kann deine Ausrüstung für %s reparieren; ein kaputtes Teil gibt dir weder Rüstung noch Werte.",  -- 1948
-        "Deine Taschen sind voll. Ich nehme %d Sachen für %s: Schlau verkaufen, und du hast wieder Platz.",  -- 1949
-        "Ich gebe dir %s für %d Sachen: den Plunder und was das Auktionshaus nicht besser bezahlt. Schlau verkaufen, und fertig.",  -- 1950
-        "Behalte die %d, die das Auktionshaus will: es zahlt %s mehr als ich.",  -- 1951
-        "Deine Taschen sind voll. Verkauf mir erst etwas, bevor du kaufst.",  -- 1952
-        "Nichts in deinen Taschen, wofür ich gut zahlen würde. Sieh dir meine Waren an.",  -- 1953
-        "%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Einlagern räumt sie weg.",  -- 1954
-        "Ich verwahre mehr von %d Sachen, die du trägst. Abheben füllt deine Taschen auf, bevor du aufbrichst.",  -- 1955
-        "Deine Taschen sind fast voll. Lass bei mir, was du unterwegs nicht brauchst.",  -- 1956
-        "Alles sicher bei mir, und deine Taschen haben %d Plätze frei.",  -- 1957
-        "Heute nichts für dich. Ich hab zweimal nachgesehen.",  -- 1958
-        "Briefe für dich: %d, nichts angehängt. Lies sie, wann du magst.",  -- 1959
-        "Briefe für dich: %d. Darin: %s.",  -- 1960
-        "Alles nehmen leert sie in einem Rutsch.",  -- 1961
-        "Nachnahme: %d. Die öffnest und bezahlst du selbst.",  -- 1962
-        "Deine Taschen sind voll: die Gegenstände warten in ihren Briefen.",  -- 1963
-        "Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.",  -- 1964
-        "%s: etwa %s laut Karte. Diese Strecke bist du noch nicht geflogen.",  -- 1965
-        "%s: etwa %s, nach deinem letzten Flug dorthin.",  -- 1966
-        "%s: wie lange, kann ich noch nicht sagen. Flieg es einmal, dann weiß ich es.",  -- 1967
-        "%d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.",  -- 1968
-        "Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.",  -- 1969
-        "Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.",  -- 1970
-        "Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.",  -- 1971
-        "Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.",  -- 1972
-        "Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.",  -- 1973
-        "Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: die Angelanzeige zeigt ein ? für jede, die ich dort noch nicht gefangen habe.",  -- 1974
-        "Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.",  -- 1975
-        "Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.",  -- 1976
-        "Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.",  -- 1977
-        "„%s“",  -- 1978
-        "Na, was haben wir denn da?",  -- 1979
-        "Beim Licht, da ist ja was Neues!",  -- 1980
-        "Och, was bist du denn für einer?",  -- 1981
-        "Aye, das ist 'n neuer Fund!",  -- 1982
-        "Ooh! Ein neues Exemplar!",  -- 1983
-        "Faszinierend! Liegt da eine Anleitung bei?",  -- 1984
-        "Bei Elunes Licht, was bist du?",  -- 1985
-        "Die Tiefe hat mir noch immer etwas zu zeigen.",  -- 1986
-        "Das Licht zeigt mir etwas Neues!",  -- 1987
-        "Ah! Wir kennen uns noch nicht, Kleines.",  -- 1988
-        "Hrm. Den da kenne ich nicht.",  -- 1989
-        "Na so was. Ein Neuling.",  -- 1990
-        "Ah, ein neuer Freund! Willkommen, willkommen.",  -- 1991
-        "Jeder Teich hat eine Überraschung.",  -- 1992
-        "Hah! Ein neuer Gegner. Ein kurzer Kampf.",  -- 1993
-        "Geister, was ist das für einer?",  -- 1994
-        "Aus der Tiefe gezerrt. Das Gefühl kenne ich.",  -- 1995
-        "Ein Neuer. Ganz ruhig, tot sein ist gar nicht so schlimm.",  -- 1996
-        "Ein neues Gesicht aus dem Wasser. Sei gegrüßt, Kleines.",  -- 1997
-        "Die Erdenmutter hat mir noch immer etwas zu zeigen.",  -- 1998
-        "So einen hatt ich noch nie am Haken, Mann!",  -- 1999
-        "Was schicken mir die Loa jetz'?",  -- 2000
-        "Oh? Etwas, das ich noch nicht gesehen habe.",  -- 2001
-        "Wie exotisch. Und wie nass.",  -- 2002
-        "Neue Ware! Was die wohl einbringt?",  -- 2003
-        "So was noch nie gesehen. Muss ja keiner wissen.",  -- 2004
-        "Bisher nirgends verzeichnet. Das werde ich ändern.",  -- 2005
-        "Ein neues Exemplar. Das gehört in die Archive.",  -- 2006
-        "Etwas, das ich noch nicht kenne. Die Winde lehren noch immer.",  -- 2007
-        "Der Wind hat mich ans richtige Wasser geführt.",  -- 2008
-        "Davon würde das ganze Dorf satt!",  -- 2009
-        "Also der gehört auf die Tafel des Königs!",  -- 2010
-        "Och, nu guck dir diesen Brocken an!",  -- 2011
-        "Bei der Esse, der gehört ins Museum!",  -- 2012
-        "Bemerkenswert! Dafür ist meine Waage nicht gebaut!",  -- 2013
-        "Ein neuer Rekord! Ich brauche ein größeres Netz!",  -- 2014
-        "Elunes Licht meint es gut mit mir.",  -- 2015
-        "Ein prachtvolles Geschöpf. Natürlich kam es zu mir.",  -- 2016
-        "Bei den Naaru, wie prächtig!",  -- 2017
-        "Ein großes Geschenk. Ich danke dafür.",  -- 2018
-        "Donnerwetter, was für ein Ungetüm!",  -- 2019
-        "Das nenne ich mal einen Fang.",  -- 2020
-        "Ho ho! Der ist ja allein schon ein Festmahl!",  -- 2021
-        "Hab Geduld, und sieh, was kommt!",  -- 2022
-        "Ein würdiger Gegner!",  -- 2023
-        "Er hat ehrenhaft gekämpft. Er wird uns gut nähren.",  -- 2024
-        "Tja. Da hätte ich fast etwas gefühlt.",  -- 2025
-        "Sieh an. Da unten ist etwas prächtig gediehen.",  -- 2026
-        "Die Erdenmutter ist heute großzügig.",  -- 2027
-        "Darauf eine ruhige Pfeife Friedensblume.",  -- 2028
-        "Boah, Mann! Is' das 'n Riese!",  -- 2029
-        "Die Loa sind großzügig. Die wolln dafür was zurück.",  -- 2030
-        "Das ist meiner doch würdig.",  -- 2031
-        "Prächtig. Natürlich.",  -- 2032
-        "Ka-tsching! Seht euch diese Größe an!",  -- 2033
-        "Und wenn ich's erzähle, ist er doppelt so groß!",  -- 2034
-        "Außergewöhnlich. Und kein Geist musste ihn mir reichen.",  -- 2035
-        "Bemerkenswert. Unsere Gelehrten wären neidisch.",  -- 2036
-        "Ein großes Geschenk! Dafür stehe ich beim Wind in der Schuld.",  -- 2037
-        "Seht nur! Diese Schuld begleiche ich gern.",  -- 2038
-        "Und damit hat sich's!",  -- 2039
-        "Das Licht steht uns bei!",  -- 2040
-        "Ha! Runter mit dir, und bleib liegen!",  -- 2041
-        "Darauf 'ne Runde Bier!",  -- 2042
-        "Hypothese bestätigt: Wir gewinnen!",  -- 2043
-        "Testlauf beendet! Kaum Explosionen!",  -- 2044
-        "Elunes Licht hat dich gerichtet.",  -- 2045
-        "Es ist vollbracht. Es stand nie wirklich in Zweifel.",  -- 2046
-        "Das Licht siegt!",  -- 2047
-        "Es ist zu Ende. Möge es niemanden mehr plagen.",  -- 2048
-        "Diesmal bleibst du liegen.",  -- 2049
-        "Die Jagd ist vorbei.",  -- 2050
-        "Ein guter Kampf! Na, wer hat Hunger?",  -- 2051
-        "Ausatmen. Es ist vorbei.",  -- 2052
-        "Sieg! Lok'tar!",  -- 2053
-        "Du hast gut gekämpft. Stirb in Ehren.",  -- 2054
-        "Bleib tot. Manche von uns durften das nicht.",  -- 2055
-        "Willkommen auf der anderen Seite. An den Geruch gewöhnt man sich.",  -- 2056
-        "Wandle nun mit den Ahnen.",  -- 2057
-        "Es ist getan. Lasst das Land ruhen.",  -- 2058
-        "Bleib liegen, Mann, un' nimm dein' bösen Juju mit!",  -- 2059
-        "Die Loa ham's gesehn. Hoffentlich hat's denen gefallen.",  -- 2060
-        "Makellos. Wie erwartet.",  -- 2061
-        "Wie ermüdend. Der Nächste?",  -- 2062
-        "Ha! Habt ihr DAS gesehen?",  -- 2063
-        "Kleines Paket, großes Finale!",  -- 2064
-        "Können und Studium. Mehr haben wir nicht gebraucht.",  -- 2065
-        "Ein weiterer Beweis, was wir aus eigener Kraft vermögen.",  -- 2066
-        "Die Winde waren mit uns. Dafür schulden wir ihnen etwas.",  -- 2067
-        "Es ist getan. Gebt dem Wind, was ihm zusteht.",  -- 2068
-        "Beim Licht, seht euch das an!",  -- 2069
-        "Das hilft uns über den Winter!",  -- 2070
-        "Och, na das is' mal 'n Schatz!",  -- 2071
-        "Aye, das Graben hat sich gelohnt!",  -- 2072
-        "Ooh, was ist drin? Was ist drin?",  -- 2073
-        "Eine Überraschungskiste! Die liebste Sorte!",  -- 2074
-        "Was andere verlieren, enthüllt Elune.",  -- 2075
-        "Gut versteckt. Nicht gut genug.",  -- 2076
-        "Ein unverhoffter Segen!",  -- 2077
-        "Der Verlust eines anderen. Möge er gut genutzt werden.",  -- 2078
-        "Hrm. Das hab ich kommen riechen.",  -- 2079
-        "Mal sehen, was das Verstecken wert war.",  -- 2080
-        "Oh, ein Geschenk! Für mich?",  -- 2081
-        "In jeder Kiste steckt eine Geschichte. In manchen auch Naschwerk.",  -- 2082
-        "Beute! Gut.",  -- 2083
-        "Nimm es. Wer es hierließ, konnte es nicht halten.",  -- 2084
-        "Der Vorbesitzer beschwert sich nicht.",  -- 2085
-        "Ein Geschenk von lieben Verblichenen. Da sage ich nicht nein.",  -- 2086
-        "Nehmen wir nur, was wir brauchen.",  -- 2087
-        "Möge Frieden finden, wer dies zurückließ.",  -- 2088
-        "Ooh, glänzt ja! Hoffentlich is' da kein Fluch drauf, Mann.",  -- 2089
-        "Keiner lässt Beute umsonst liegen. Pass auf dein' Rücken auf.",  -- 2090
-        "Endlich etwas mit Geschmack.",  -- 2091
-        "Staubig. Ich nehme es trotzdem.",  -- 2092
-        "Hauptgewinn! Ich meine... ein sehr bescheidener Fund.",  -- 2093
-        "Finderlohn: alles!",  -- 2094
-        "Von anderen verloren. Von denen geborgen, die hinsehen.",  -- 2095
-        "Mal sehen, was geringere Sucher übersehen haben.",  -- 2096
-        "Der Wind führt, und seht, was da liegt!",  -- 2097
-        "Eine Gabe am Wegesrand. Vergiss nicht, etwas zurückzugeben.",  -- 2098
-        "Merk dir, wo der herkam.",  -- 2099
-        "Noch eine Seite fürs Journal.",  -- 2100
-        "Schwer für seine Art. Der hat gut gefressen.",  -- 2101
-        "Ein großer. Der hat sich ordentlich gewehrt.",  -- 2102
-        "So große sieht man nicht oft.",  -- 2103
-        "Den haben meine Arme gespürt.",  -- 2104
-        "Kaum den Köder wert. Seinen Freunden kann er erzählen, er sei größer gewesen.",  -- 2105
-        "Ein kleiner. In einem Jahr wäre das ein richtiger Fang gewesen.",  -- 2106
-        "Klein, aber er zählt.",  -- 2107
-        "Mehr Versprechen als Fisch.",  -- 2108
-        "Schnapper haben das Maul zum Namen. Vorsicht mit den Fingern am Haken.",  -- 2109
-        "Welse tasten sich mit ihren Barteln über den Grund. Trübes Wasser macht ihnen nichts.",  -- 2110
-        "Aale sind nur Muskeln und Schleim. Einen vom Haken zu bekommen ist ein Kampf für sich.",  -- 2111
-        "Lachse schwimmen gegen den Strom. Ist das Sturheit, oder kennen sie den Heimweg?",  -- 2112
-        "Forellen mögen kaltes, klares, fließendes Wasser, und ein Schatten verscheucht sie.",  -- 2113
-        "Kabeljau ist ehrliches Essen: schlicht, sättigend und gesalzen lange haltbar.",  -- 2114
-        "Wo eine Makrele ist, ist meist ein ganzer Schwarm.",  -- 2115
-        "Thunfische sind für Tempo gebaut. Der hat nicht aufgehört zu ziehen.",  -- 2116
-        "Kleinzeug. Eine volle Pfanne davon macht trotzdem satt.",  -- 2117
-        "Hummer beißen weniger an, als dass sie sich festhalten und nicht mehr loslassen.",  -- 2118
-        "Tintenfisch. Vorsicht mit der Tinte.",  -- 2119
-        "Barsche kämpfen hart und springen, wann sie nur können.",  -- 2120
-        "Die hier halten sich an stilles Wasser. Wissen sie etwas, was die anderen nicht wissen?",  -- 2121
-        "Seine Kraft beweist so einer am Ende der Schnur.",  -- 2122
-        "Solange die Schnur draußen ist, muss nichts anderes entschieden werden.",  -- 2123
-        "Wie lange stehe ich schon hier?",  -- 2124
-        "Stilles Wasser. Zeit zum Nachdenken.",  -- 2125
-        "Was wohl sonst noch da unten ist?",  -- 2126
-        "Wer wohl sonst schon an dieser Stelle die Angel ausgeworfen hat?",  -- 2127
-        "Noch ein Wurf, oder zurück auf die Straße?",  -- 2128
-        "Kein Fisch. Das vermisst vielleicht jemand.",  -- 2129
-        "Das Wasser gibt allerlei zurück.",  -- 2130
-        "Das lag schon eine Weile da unten.",  -- 2131
-        "Nicht das, worauf ich aus war. Wie ist das da hinuntergekommen?",  -- 2132
-        "Das hat jemand zurückgelassen. Wollte er noch einmal wiederkommen?",  -- 2133
-        "Wer hat das wohl gepackt, und was ist aus ihm geworden?",  -- 2134
-        "Wie lange liegt das schon hier?",  -- 2135
-        "Gehört das noch jemandem?",  -- 2136
-        "Jeder geschlossene Deckel ist eine Frage.",  -- 2137
-        "Dafür hat sich der Halt gelohnt.",  -- 2138
-        "Warum sollte jemand so etwas zurücklassen?",  -- 2139
-        "Das hat bestimmt jemand vermisst.",  -- 2140
-        "Das kam vom Grund herauf. Wer hat es fallen lassen?",  -- 2141
-        "Eine Kiste an der Angel. Was wohl drin ist?",  -- 2142
-        "Regen zieht auf. In einer Stunde ist der Weg nur noch Schlamm.",  -- 2143
-        "Die ersten Tropfen. Irgendwo freut sich ein Bauer.",  -- 2144
-        "Regen. Auf einmal riecht alles nach nasser Erde.",  -- 2145
-        "Es hat angefangen zu regnen. Wer hat hier draußen schon ein Dach zum Unterstellen?",  -- 2146
-        "Regen auf den Blättern, dann auf allem anderen.",  -- 2147
-        "Das ist ein Wolkenbruch. Man hört kaum noch etwas anderes.",  -- 2148
-        "Es schüttet wie aus Eimern. Jeder Pfad ist jetzt ein Bach.",  -- 2149
-        "In einer Minute durchnässt. Ob heute Nacht irgendwas in diesen Taschen trocken ist?",  -- 2150
-        "Ein richtiges Unwetter. Die Tiere sind alle verstummt.",  -- 2151
-        "Schnee, der sacht fällt. Darunter wird die Welt still.",  -- 2152
-        "Schneeflocken auf meinem Ärmel. Jede hat eine andere Form, sagt man.",  -- 2153
-        "Es schneit. Spuren lassen sich jetzt leicht verfolgen, und meine auch.",  -- 2154
-        "Schnee im Wind. Wie kalt wird es hier nachts?",  -- 2155
-        "Schnee fällt. Darunter wirkt alles wie neu.",  -- 2156
-        "Ein echter Schneesturm. Man sieht kaum ein paar Schritte weit.",  -- 2157
-        "Der Schnee kommt von der Seite. Wo sucht man hier draußen Schutz?",  -- 2158
-        "Weiß, wohin man schaut. Wo war noch mal der Weg?",  -- 2159
-        "Sand im Wind. Er dringt überall hinein.",  -- 2160
-        "Ein Sandsturm zieht auf. Augen runter, Mund zu.",  -- 2161
-        "Schon Sand zwischen den Zähnen. Wie halten die Leute hier das aus?",  -- 2162
-        "Der Horizont ist braun geworden. Sand kommt.",  -- 2163
-        "Der Regen hat aufgehört. Alles tropft und glänzt.",  -- 2164
-        "Es klart auf. Die Luft riecht frisch gewaschen.",  -- 2165
-        "Der Regen ist vorbei. In den Pfützen liegt jetzt der Himmel.",  -- 2166
-        "Die Wolken reißen auf. Das war eine ordentliche Dusche.",  -- 2167
-        "Es schneit nicht mehr. Nirgends ein Laut.",  -- 2168
-        "Der Schneefall hat nachgelassen. Jetzt sieht man jeden Fußabdruck.",  -- 2169
-        "Kein Schnee mehr. Die Kälte bleibt aber.",  -- 2170
-        "Der Sand hat sich gelegt. Der Horizont ist wieder da.",  -- 2171
-        "Der Wind hat sich gelegt. Die halbe Wüste steckt in meinen Stiefeln.",  -- 2172
-        "Der Sandsturm ist vorbei. Alles ist einen Hauch gelber.",  -- 2173
-        "Eine Höhle voller Feuer, genau unter Orgrimmar. Ob die Leute oben je daran denken?",  -- 2174
-        "Die Sengende Klinge hat sich hier unten eingerichtet, mit einer ganzen Stadt über dem Kopf.",  -- 2175
-        "Die Defias haben aus einer alten Mine ein Versteck gemacht, mit Platz für ein Schiff.",  -- 2176
-        "So viel Graberei, und am Ende finden die Defias darin Unterschlupf.",  -- 2177
-        "Ein Druide kam her, um das Land durch den Smaragdgrünen Traum zu heilen. Diese Höhlen zeigen, wie es ausging.",  -- 2178
-        "So viel Wasser unter dem trockenen Brachland. Kein Wunder, dass jemand glaubte, hier könne die Heilung beginnen.",  -- 2179
-        "Arugal hat die Worgen beschworen, und sie haben diese Burg überrannt.",  -- 2180
-        "Eine ganze Burg im Silberwald, und die Worgen haben darin das Sagen.",  -- 2181
-        "Dies war einst ein Tempel der Elune, bevor das Wasser und Schlimmeres ihn nahmen.",  -- 2182
-        "Der Schattenhammer hat sich für seine Treffen einen versunkenen Tempel ausgesucht. Heitere Orte wählt er nie.",  -- 2183
-        "Ein Gefängnis mitten in Sturmwind, und die Gefangenen haben es übernommen.",  -- 2184
-        "Seltsam, dass gleich darüber ganz gewöhnliche Straßen liegen.",  -- 2185
-        "Hier haben die Gnome ihre ganze Stadt verloren. Jede kaputte Maschine war jemandes Werk.",  -- 2186
-        "Die Troggs kamen von unten, und was sie aufhalten sollte, hat die Stadt vergiftet.",  -- 2187
-        "Den Stachelschweinmenschen sind diese Dornen heilig. Wie müssen wir auf sie wirken, wenn wir so hier eindringen?",  -- 2188
-        "Es heißt, diese Dornen wuchsen dort, wo der Halbgott Agamaggan fiel.",  -- 2189
-        "Wieder die Dornen der Stachelschweinmenschen, und dazwischen regen sich Tote. Die Geißel hat hergefunden.",  -- 2190
-        "Jemand hat auf Boden, der den Stachelschweinmenschen heilig ist, die Toten erweckt.",  -- 2191
-        "Der Scharlachrote Kreuzzug zog aus, die Geißel zu bekämpfen. Wann hat er angefangen, sie in jedem zu sehen?",  -- 2192
-        "Diese Hallen sind so prächtig wie nur je eine Kapelle. Was wird jetzt darin gepredigt?",  -- 2193
-        "Die Titanen haben diesen Ort lange vor allen heutigen Reichen verlassen. Wer ist seither hindurchgegangen?",  -- 2194
-        "Zwerge graben hier nach Antworten darauf, woher sie kommen.",  -- 2195
-        "Die Sandwüter haben diese Stadt durch mehr Sandstürme gehalten, als je einer gezählt hat.",  -- 2196
-        "Eine Trollstadt mitten in Tanaris, und die Wüste hat sie noch immer nicht verschluckt.",  -- 2197
-        "Den Zentauren ist dieser Ort heilig. Ihre Geschichte begann hier unten.",  -- 2198
-        "Wenn die alte Sage stimmt, stammt jeder Zentaur von Zaetar und Theradras ab.",  -- 2199
-        "Die Atal'ai haben diesen Tempel für Hakkar errichtet. Er versank nicht ohne Grund im Sumpf.",  -- 2200
-        "Der grüne Drachenschwarm hat diesen Ort versenkt und wacht noch immer darüber.",  -- 2201
-        "Eine ganze Stadt der Dunkeleisen im Berg. Wie lange es wohl dauert, jeden Weg darin zu kennen?",  -- 2202
-        "Hier unten gehorchen die Dunkeleisen Ragnaros, ob es ihnen gefällt oder nicht.",  -- 2203
-        "Orcs und schwarze Drachen, und alle wollen denselben Berg.",  -- 2204
-        "Rend Schwarzfaust nennt sich hier oben Kriegshäuptling. Nicht jeder Orc sähe das so.",  -- 2205
-        "Das war einst eine Stadt der Nachtelfen. In ihren Resten hausen Oger und Satyrn.",  -- 2206
-        "All die alte Gelehrsamkeit, und nun haben die Oger in den Ruinen einen König.",  -- 2207
-        "Eine Schule der Totenbeschwörung unter Caer Darrow. Wer meldet sich für solchen Unterricht?",  -- 2208
-        "Dieser Grund gehörte einst der Familie Barov. Was würde sie jetzt dazu sagen?",  -- 2209
-        "Das war einst eine lebendige Stadt. Arthas sorgte dafür, dass sie es nie wieder sein würde.",  -- 2210
-        "Teile der Stadt brennen noch immer. Manche Geschichten enden nicht, sie schwelen.",  -- 2211
-        "All das Feuer, und mittendrin Ragnaros.",  -- 2212
-        "Ein schwarzer Drache gibt seinen Hort nicht höflich auf.",  -- 2213
-        "Etwas weniger, das im Dunkeln lauert.",  -- 2214
-        "Was es wohl bewacht hat, und für wen?",  -- 2215
-        "Wird es jemand vermissen?",  -- 2216
-        "Seine Geschichte ist zu Ende. Wie hat sie wohl begonnen?",  -- 2217
-        "%s. Hier lohnt es, sich gut umzusehen.",  -- 2218
-        "%s. Wer hier wohl zu Hause ist, und wie es denen gefällt?",  -- 2219
-        "%s. Augen auf: Jeder Ort hat seine eigenen Sorgen.",  -- 2220
-        "%s. Welche Geschichten man sich über so einen Ort wohl erzählt?",  -- 2221
-        "„%s“ ist erledigt. Das war kein Botengang.",  -- 2222
-        "„%s“ ist geschafft. War es den Preis wert?",  -- 2223
-        "„%s“ ist erledigt. Jemand hat jetzt einen besseren Tag.",  -- 2224
-        "„%s“ ist erledigt. Was jetzt wohl aus ihnen wird?",  -- 2225
-        "Damit stehen %d davon in meinem Journal.",  -- 2226
-        "Den ersten davon in meinem Journal gab es hier: %s.",  -- 2227
-        "Mein schwerster davon ist noch immer %s, geangelt hier: %s.",  -- 2228
-        "Das sind %d davon, seit ich an diesem Gewässer bin.",  -- 2229
-        "%d sind entkommen, seit ich hier angefangen habe. Dieser nicht.",  -- 2230
-        "Fang Nummer %d fürs Journal.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Ein Neuer für mein Journal.",  -- 2234
-        "Mein bisher bester war %s.",  -- 2235
-        "%d solche Funde, seit ich mitzähle.",  -- 2236
-        "%s ist besiegt.",  -- 2237
-        "Wieder %s. Das macht %d Mal.",  -- 2238
-        "Diesen Kampf kenne ich. Das macht %d Mal.",  -- 2239
-        "heute schon einmal",  -- 2240
-        "gestern",  -- 2241
-        "vor ein paar Tagen",  -- 2242
-        "vor etwa einer Woche",  -- 2243
-        "vor ein paar Wochen",  -- 2244
-        "vor Monaten",  -- 2245
-        "Wieder in %s. Das letzte Mal war %s.",  -- 2246
-        "Wieder %s. Zuletzt war ich %s hier.",  -- 2247
-        "Wieder hier: %s. Zuletzt durchgekommen %s.",  -- 2248
-        "Wieder in %s. Das letzte Mal war %s, damals auf Stufe %d.",  -- 2249
-        "Wieder %s. Zuletzt war ich %s hier, auf Stufe %d.",  -- 2250
-        "Ich habe damals eine Menge Arbeit für die Leute hier erledigt.",  -- 2251
-        "Ich habe damals ein paar Aufträge für die Leute hier erledigt.",  -- 2252
-        "Ich habe damals einen Auftrag für die Leute hier erledigt.",  -- 2253
-        "Und eine ganze Weile geangelt.",  -- 2254
-        "%s. Fänge von hier in meinem Journal: %d.",  -- 2255
-        "%s: %d Aufgaben hier erledigt, seit ich mitzähle.",  -- 2256
-        "Kommentare deines Charakters",  -- 2257
-        "ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort, einem Wetterumschwung oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein",  -- 2258
-        "%d absorbiert",  -- 2259
-        "Liste rechts",  -- 2260
-        "Einzeln in der Mitte",  -- 2261
-        "%d kritische Heilungen",  -- 2262
-        "%d Krits",  -- 2263
-        "Richturteil",  -- 2264
-        "Große Momente: wo",  -- 2265
-        "ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neueste am nächsten daran und die älteren darüber aufsteigend, während sie verblassen, oder einzeln in der Mitte",  -- 2266
-        "zeigt, wie ein großer Moment aussieht und sich anfühlt",  -- 2267
-        "Die Geschichten gibt es vorerst nur auf Englisch.",  -- 2268
-        "Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).",  -- 2269
-        "Geschichten warten, bis du nicht mehr im Kampf bist.",  -- 2270
-        "Gerade fällt deinem Charakter keine Geschichte ein.",  -- 2271
-        "Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.",  -- 2272
-        "Geschichte: anhalten, weiter oder jetzt eine erzählen",  -- 2273
-        "Geschichte: nicht jetzt",  -- 2274
-        "Noch nichts gezeigt, das sich markieren ließe.",  -- 2275
-        "Markiert: %s",  -- 2276
-        "Zu diesem Ort gibt es vorerst nichts mehr zu denken.",  -- 2277
-        "Diese Figur hat jetzt noch keine der Geschichten gehört.",  -- 2278
-        "Geschichtenprobe: an. Geschichten kommen viel früher, auch zu Fuß, und jede wird zum Nachlesen notiert. /cchud storytest flag <Notiz> markiert die letzte; /cchud storytest off beendet die Probe.",  -- 2279
-        "Geschichtenprobe: aus. Geschichten kommen wieder im gewohnten Takt.",  -- 2280
-        "Die Geschichtenprobe läuft: /cchud storytest off beendet sie.",  -- 2281
-        "die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen",  -- 2282
-        "die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben",  -- 2283
-        "die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören",  -- 2284
-        "Wähle eine dieser Belohnungen:",  -- 2285
-        "Belohnungen",  -- 2286
-        "Lebt wohl",  -- 2287
-        "Okay",  -- 2288
-        "Annehmen",  -- 2289
-        "Ablehnen",  -- 2290
-        "Benötigte Gegenstände:",  -- 2291
-        "Weiter",  -- 2292
-        "Quest abschließen",  -- 2293
-        "Wähle zuerst deine Belohnung.",  -- 2294
-        "Pause",  -- 2295
-        "Vor",  -- 2296
-        "Questziele",  -- 2297
-        "%d Erfahrung",  -- 2298
-        "Fortsetzen",  -- 2299
-        "gesammelt",  -- 2300
-        "über einen anderen Gegenstand gesammelt",  -- 2301
-        "noch nicht gesammelt",  -- 2302
-        "Vorlage",  -- 2303
-        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2304
-        "Deine Sammlung wird durchgesehen...",  -- 2305
-        "Dein Outfit ist wieder wie vorher.",  -- 2306
-        "%s: %d von %d Teilen angelegt.",  -- 2307
-        "%d passten nicht auf dieses Outfit.",  -- 2308
-        "Ein vollständiges Set",  -- 2309
-        "Ein Set, von dem du Teile hast",  -- 2310
-        "%d vollständige Sets",  -- 2311
-        "%d Sets, von denen du Teile hast",  -- 2312
-        "kannst du nicht tragen",  -- 2313
-        "fehlt",  -- 2314
-        "Alle %d Teile",  -- 2315
-        "%d von %d Teilen",  -- 2316
-        "Fehlt: %s",  -- 2317
-        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2318
-        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2319
-        "Rückgängig",  -- 2320
-        "Alle Sets zeigen",  -- 2321
-        "Nur vollständige Sets",  -- 2322
-        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2323
-        "Löschen",  -- 2324
-        "Zeigt zuerst auf ein eigenes Set.",  -- 2325
-        "%s  Eigenes Set löschen",  -- 2326
+        "%d-mal fallen gesehen",  -- 1610
+        "Quest %d",  -- 1611
+        "Bosse",  -- 1612
+        "Noch nichts fallen gesehen",  -- 1613
+        "Quests",  -- 1614
+        "Alle Dungeons",  -- 1615
+        "Klicken für seine Karte",  -- 1616
+        "Dungeons in der Kartenliste des Spiels (experimentell)",  -- 1617
+        "experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid",  -- 1618
+        "%d%% Verkaufschance",  -- 1619
+        "Geht sicher weg (%d%%)",  -- 1620
+        "Das verkauft sich von selbst (%d%%)",  -- 1621
+        "Ich denke, das geht weg (%d%%)",  -- 1622
+        "Sollte einen Käufer finden (%d%%)",  -- 1623
+        "Halbe-halbe (%d%%)",  -- 1624
+        "Kann so oder so ausgehen (%d%%)",  -- 1625
+        "Ein kleines Glücksspiel (%d%%)",  -- 1626
+        "Könnte eine Weile liegen (%d%%)",  -- 1627
+        "Darauf würde ich nicht wetten (%d%%)",  -- 1628
+        "Schlechte Karten, Freund (%d%%)",  -- 1629
+        "+%s gegenüber einem Händler",  -- 1630
+        "noch kein Preis bekannt",  -- 1631
+        "ein Händler zahlt genauso viel",  -- 1632
+        "stell die %d ein, die du dabeihast",  -- 1633
+        "keins dabei: stell mehr her, %s pro Stück nach Materialien",  -- 1634
+        "keins dabei: farme mehr",  -- 1635
+        "%d von %d Auktionen verkauft",  -- 1636
+        "etwa %s verdient",  -- 1637
+        "Weiter verkaufen",  -- 1638
+        "Verkauft sich langsam",  -- 1639
+        "verlange weniger oder stell weniger auf einmal ein",  -- 1640
+        "Nicht mehr einstellen",  -- 1641
+        "die Einlagen kosten mehr, als es einbringt",  -- 1642
+        "der Rest läuft vielleicht noch",  -- 1643
+        "Noch zu früh für ein Urteil",  -- 1644
+        "Der Makler",  -- 1645
+        "Markt",  -- 1646
+        "jede Münze gezählt, Freund",  -- 1647
+        "In deinen Taschen lässt sich hier nichts verkaufen.",  -- 1648
+        "Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.",  -- 1649
+        "Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer",  -- 1650
+        "30 Tage, der niedrigste des Tages: grün hoch, rot runter",  -- 1651
+        "Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.",  -- 1652
+        "Erst ein Tag Preise: Die Linie wächst mit jedem Tag, an dem du das Auktionshaus besuchst.",  -- 1653
+        "Würde %s pro Stück verlangen",  -- 1654
+        "Verlange %s pro Stück, %s für die %d, die du abgibst; %d bleiben bei dir",  -- 1655
+        "Verlangt %s pro Stück, %s für alle %d",  -- 1656
+        "Niedrigster",  -- 1657
+        "gelesen %s",  -- 1658
+        "Üblich",  -- 1659
+        "7 Tage: %s bis %s",  -- 1660
+        "Eingestellt: %d Auktionen, %d Gegenstände",  -- 1661
+        "pro Stück",  -- 1662
+        "%s pro Stück, %s für alle %d",  -- 1663
+        "Du hast hier %d eingestellt, %d Auktionen verkauft",  -- 1664
+        "Kein Preis bekannt: lies zuerst das Auktionshaus.",  -- 1665
+        "%d kamen unverkauft zurück",  -- 1666
+        "Nichts in deinen Taschen, das sich hier verkaufen lässt.",  -- 1667
+        "Heute bringt hier nichts mehr als beim Händler; %d vielleicht, mit Geduld.",  -- 1668
+        "Das Beste zuerst: %d bringen hier mehr als beim Händler, %d weitere mit Geduld.",  -- 1669
+        "Leere Taschen, Freund. Bring mir was zum Verkaufen.",  -- 1670
+        "Hier schlägt heute nichts den Händler. %d vielleicht, mit etwas Geduld.",  -- 1671
+        "Kein sicherer Gewinn in diesen Taschen, Freund. %d lohnen sich, wenn du wartest.",  -- 1672
+        "Das Beste oben: %d hier schlagen jeden Händler, %d mehr für Geduldige.",  -- 1673
+        "%d bringen hier mehr als beim Händler, Bestes zuerst. %d mehr, wenn du wartest.",  -- 1674
+        "Oben liegt das Geld: %d sichere Verkäufe, %d mehr, wenn du warten kannst.",  -- 1675
+        "Noch keine Preise: %s liest das Auktionshaus.",  -- 1676
+        "Gerade gelesene Preise: %d.",  -- 1677
+        "%d Preise, gelesen %s.",  -- 1678
+        "%d Preise, gelesen %s. %s liest sie neu.",  -- 1679
+        "Hab das Brett noch nicht gelesen. %s, und ich hol jeden Preis.",  -- 1680
+        "Noch keine Preise, Freund. %s liest das ganze Brett.",  -- 1681
+        "Preise frisch vom Brett, Freund: %d Stück.",  -- 1682
+        "Gerade das Brett gelesen: %d Preise, noch warm.",  -- 1683
+        "%d Preise, gelesen %s. Gut genug, Freund.",  -- 1684
+        "Zuletzt aufs Brett geschaut: %s, %d Preise.",  -- 1685
+        "Preise von %s, altbacken wie Brot von gestern. %s liest das Brett neu.",  -- 1686
+        "%d Preise, aber gelesen %s. %s, und ich schau nochmal.",  -- 1687
+        "Was du behältst, wird auch gezeigt. %s blendet es aus.",  -- 1688
+        "Zurückbehalten: %d, für deine Berufe, deine Ausrüstung und deine Markierungen. %s zeigt sie.",  -- 1689
+        "Was du behältst, steht auch auf der Liste. %s räumt es weg.",  -- 1690
+        "Ich zeig auch, was du behältst. %s blendet es wieder aus.",  -- 1691
+        "%d zurückgelegt: Material für Berufe, Ausrüstung, Markiertes. %s zeigt sie.",  -- 1692
+        "%d beiseitegelegt: fürs Handwerk, zum Anziehen, von dir markiert. %s, wenn du sie willst.",  -- 1693
+        "Noch nichts in meinem Buch unter deinem Namen, Freund. Stell von hier ein, und ich zähle mit.",  -- 1694
+        "Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezählt, und was davon sich verkauft.",  -- 1695
+        "Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.",  -- 1696
+        "Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.",  -- 1697
+        "Insgesamt etwa %s verdient.",  -- 1698
+        "Von hier wurde noch nichts eingestellt.",  -- 1699
+        "keine Daten",  -- 1700
+        "Schnellverkauf",  -- 1701
+        "Geduldig",  -- 1702
+        "Alle Preise lesen",  -- 1703
+        "Behaltenes verbergen",  -- 1704
+        "Behaltenes zeigen",  -- 1705
+        "Deine Taschen",  -- 1706
+        "Deine Verkäufe",  -- 1707
+        "Linie",  -- 1708
+        "Kerzen",  -- 1709
+        "Einstellen",  -- 1710
+        "%d von %d",  -- 1711
+        "%d von %d einstellen, je %s",  -- 1712
+        "%d für %s einstellen",  -- 1713
+        "Alle %d für %s einstellen",  -- 1714
+        "In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.",  -- 1715
+        "%d für %s eingestellt.",  -- 1716
+        "Markt im Auktionshaus: öffnen / schließen",  -- 1717
+        "Gruß des Auktionators im Markt",  -- 1718
+        "ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn der Markt öffnet; aus: er öffnet still",  -- 1719
+        "Markt: zeigen, was du behältst",  -- 1720
+        "der Markt listet auch, was du behältst: woraus deine Berufe noch lernen oder etwas Wertvolleres herstellen, und was du zum Behalten markiert hast; aus: nur, was du verkaufen würdest",  -- 1721
+        "Markt: Preisverlauf als Kerzen",  -- 1722
+        "der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage",  -- 1723
+        "Markt: Kursband",  -- 1724
+        "ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band",  -- 1725
+        "den Markt öffnen oder schließen (ein Reiter des Auktionshauses)",  -- 1726
+        "welches Auktionshaus dieser Client hat (zur Fehlersuche)",  -- 1727
+        "sammeln",  -- 1728
+        "Händler",  -- 1729
+        "Auktionshaus",  -- 1730
+        "Verkauft sich gut mit dem, was du schon hast (%s): etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, noch %s an Materialien zu kaufen). Alle Materialien zu kaufen würde sich nicht lohnen.",  -- 1731
+        "Verkauft sich gut: etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, Materialien %s).",  -- 1732
+        "[per Auktion]",  -- 1733
+        "[mühsam zu farmen]",  -- 1734
+        "[teuer]",  -- 1735
+        "Braucht %s, das du im Auktionshaus kaufen müsstest: fürs Hochleveln mit Geld in der Tasche.",  -- 1736
+        "Mühsam zu farmen: %s. Nur wenige Häute geben einen Balg.",  -- 1737
+        "Etwa %s an Materialien zu kaufen.",  -- 1738
+        "Öffne das Fenster eines Berufs, und ich sehe mir deine Rezepte an.",  -- 1739
+        "Das ist die Grenze, %d. Ein Lehrer hat den nächsten Rang für dich.",  -- 1740
+        "Bei %d gibt es nichts mehr zu lernen. Sprich mit einem Lehrer über den nächsten Rang.",  -- 1741
+        "Du bist deinen Rezepten entwachsen. Geh zum Lehrer: %s wartet bei %d auf dich.",  -- 1742
+        "Noch %d bis %d, und was du kannst, bringt dich nicht dorthin. Ein Lehrer hat %s für dich, ab %d.",  -- 1743
+        "Du bist deinen Rezepten entwachsen. Geh zum Lehrer: %s wartet auf dich.",  -- 1744
+        "Deine Rezepte lehren dich nichts mehr, %d vor %d. Frag einen Lehrer nach %s.",  -- 1745
+        "Deine Rezepte geben %d vor %d nichts mehr her. Ein Lehrer hat etwas Neues für dich.",  -- 1746
+        "Was du kannst, trägt dich nicht über die letzten %d. Zeit für einen Lehrer.",  -- 1747
+        "%s lehrt dich jetzt nicht mehr viel, aber es ist das Beste, was du hast. Noch %d bis %d.",  -- 1748
+        "Ab hier geht es langsam: %s gibt ab und zu einen Punkt. Noch %d.",  -- 1749
+        "Zuerst brauchst du %s, %s. Die Anleitungen beginnen diesen Abschnitt damit.",  -- 1750
+        "Lerne %s, %s, dann fangen wir an: noch %d bis %d.",  -- 1751
+        "Noch %d bis %d. Die Anleitungen schicken dich nach %s, bis %d.",  -- 1752
+        "Hier lehrt dich das Sammeln: %s bis %d.",  -- 1753
+        "Noch %d bis %d. Fang mit %s an, oder mit %s, wenn dir das lieber ist: %s.",  -- 1754
+        "Zuerst %s, so sehen es die Anleitungen. %s tut es auch: %s.",  -- 1755
+        "Noch %d bis %d. Fang mit %s an.",  -- 1756
+        "%s ist jetzt dein bester Lehrer. Noch %d Punkte bis %d.",  -- 1757
+        "Ruhige Hände. Zuerst %s, dann noch %d.",  -- 1758
+        "bei einem Lehrer",  -- 1759
+        "bei einem Händler",  -- 1760
+        "als Beute",  -- 1761
+        "aus einer Quest",  -- 1762
+        "günstigere Materialien",  -- 1763
+        "Materialien vom Händler",  -- 1764
+        "Materialien, die du selbst sammelst",  -- 1765
+        "verkauft sich gut",  -- 1766
+        "etwas, das du selbst nutzt",  -- 1767
+        "weniger Herstellungen",  -- 1768
+        "ein Rezept, das du findest oder kaufst",  -- 1769
+        "andere Materialien",  -- 1770
+        "die erste Wahl der Anleitungen",  -- 1771
+        "kein mühsames Farmen",  -- 1772
+        "weniger zu kaufen",  -- 1773
+        "Öffne das Fenster eines Berufs für einen Levelplan.",  -- 1774
+        "Am Limit, %d. Ein Lehrer hat den nächsten Rang.",  -- 1775
+        "Noch %d bis %d; deine Rezepte reichen nicht. Ein Lehrer hat %s ab %d.",  -- 1776
+        "Noch %d bis %d; deine Rezepte reichen nicht. Ein Lehrer hat %s.",  -- 1777
+        "Deine Rezepte enden %d vor %d. Ein Lehrer hat mehr.",  -- 1778
+        "Noch %d bis %d. Am besten jetzt: %s, grün (ab und zu ein Punkt).",  -- 1779
+        "Noch %d bis %d. Lerne zuerst %s, %s.",  -- 1780
+        "Noch %d bis %d. Sammle %s bis %d.",  -- 1781
+        "Noch %d bis %d. Zuerst: %s, oder %s (%s).",  -- 1782
+        "Noch %d bis %d. Zuerst: %s.",  -- 1783
+        "Bis %d noch höchstens nötig:",  -- 1784
+        "Lohnt sich zum Verkaufen:",  -- 1785
+        "Höchstens %d Herstellungen: %s",  -- 1786
+        "Ab %d zu lernen. %s.",  -- 1787
+        "Lerne es %s, ab %d.",  -- 1788
+        "Lerne es %s.",  -- 1789
+        "Selbst sammeln: dein Beruf %s liefert es.",  -- 1790
+        "Beim Händler kaufen: %s.",  -- 1791
+        "Beim Händler kaufen.",  -- 1792
+        "Im Auktionshaus kaufen (zuletzt %s pro Stück).",  -- 1793
+        "Im Auktionshaus kaufen.",  -- 1794
+        "%s: %d in deinen Taschen, %d in der Bank, %d pro Herstellung",  -- 1795
+        "Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.",  -- 1796
+        "Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.",  -- 1797
+        "%s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.",  -- 1798
+        "für %s",  -- 1799
+        "Kaufen ist billiger, als es aus %s herzustellen",  -- 1800
+        "Hergestellt aus %s",  -- 1801
+        "Der Mentor: was deine Bank herstellen lässt",  -- 1802
+        "Was deine Bank herstellen kann",  -- 1803
+        "Mit dem, was in deiner Bank liegt, lässt sich nichts mehr herstellen.",  -- 1804
+        "%d kannst du mit deiner Bank herstellen, %d davon nur mit ihr.",  -- 1805
+        "Der Mentor: %s %d > %d",  -- 1806
+        "Der Mentor",  -- 1807
+        "Levelplan",  -- 1808
+        "herstellen für %s",  -- 1809
+        "oder",  -- 1810
+        "Sammle %s",  -- 1811
+        "bis zu x%d",  -- 1812
+        "bis zu %d",  -- 1813
+        "Ausblenden",  -- 1814
+        "Der Plan",  -- 1815
+        "Das farmen",  -- 1816
+        "Alles farmen",  -- 1817
+        "Mit der Bank",  -- 1818
+        "Plan bedienen",  -- 1819
+        "zweimal zum Ausblenden",  -- 1820
+        "Hier gibt es nichts anzuprobieren.",  -- 1821
+        "%d zur Farmliste hinzugefügt.",  -- 1822
+        "Nichts fehlt: Du hast alles, was nötig ist.",  -- 1823
+        "Öffne das Fenster eines Berufs, um einen Plan zu erstellen.",  -- 1824
+        "Der Mentor (Levelplan): zeigen / verbergen",  -- 1825
+        "zeigt den Levelplan des zuletzt geöffneten Berufsfensters, mit den Tasten des Controllers darauf",  -- 1826
+        "Links der Quests",  -- 1827
+        "Rechts der Quests",  -- 1828
+        "Unter den Quests",  -- 1829
+        "Die Farmliste ist voll.",  -- 1830
+        "Farmliste: %s, %d gewünscht.",  -- 1831
+        "Farmen",  -- 1832
+        "%d weitere",  -- 1833
+        "Noch nichts zu farmen.",  -- 1834
+        "Einen Stapel mehr",  -- 1835
+        "Entfernen",  -- 1836
+        "Leeren",  -- 1837
+        "Fertig",  -- 1838
+        "Alles von der Farmliste nehmen?",  -- 1839
+        "Farmliste: wählen / fertig",  -- 1840
+        "Farmliste: den Gegenstand hinzufügen, auf den du zeigst",  -- 1841
+        "Das steht nicht auf der Farmliste.",  -- 1842
+        "Die Farmliste ist leer.",  -- 1843
+        "Farmliste: wo sie sitzt",  -- 1844
+        "die Farmliste links der Questliste, rechts davon oder unter ihren Quests",  -- 1845
+        "die Farmliste neben der Questliste: mit dem Controller wählen; add <Gegenstand> [wie viele], remove <Gegenstand>, clear, oder left / right / bottom für ihren Platz",  -- 1846
+        "Bedrohung in Prozent",  -- 1847
+        "dein Anteil an der Bedrohung als Zahl neben dem Bedrohungssymbol, am Zielrahmen und an Namensplaketten",  -- 1848
+        "Gesundheitszahl",  -- 1849
+        "die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten: dort reicht der Prozentwert)",  -- 1850
+        "Deine Debuffs",  -- 1851
+        "deine Debuffs auf der Einheit, über ihrem Namen, mit ihrer Zeit",  -- 1852
+        "Debuffs von allen",  -- 1853
+        "die Debuffs, die das Spiel für Namensplaketten von allen markiert, nicht nur von dir",  -- 1854
+        "Gegnerische Buffs",  -- 1855
+        "die Stärkungen eines Feindes neben seinen Schwächungen: die wichtigen (wichtig, wütend oder von dir bannbar oder stehlbar), oder alle, wenn Nur die Effekte, die zählen aus ist",  -- 1856
+        "Massenkontroll-Symbol",  -- 1857
+        "ein großes Symbol mit Restzeit, wenn die Einheit betäubt, bewegungsunfähig, in Furcht versetzt ist...",  -- 1858
+        "Aggro-Leuchten",  -- 1859
+        "ein Schildsymbol und ein Leuchten hinter dem Namen: rot, solange es dich angreift, rot und gelb, wenn du es gleich ziehst, gelb und blau, wenn du es verlierst, blau, wenn es nicht auf dir ist",  -- 1860
+        "Questmarkierung",  -- 1861
+        "eine goldene Markierung an Einheiten, die deine Quests noch brauchen",  -- 1862
+        "Namensplaketten-Animationen",  -- 1863
+        "Plaketten blenden ein, niedrige Gesundheit atmet, Massenkontrolle schimmert",  -- 1864
+        "Klein",  -- 1865
+        "Normal",  -- 1866
+        "Groß",  -- 1867
+        "Voller Name",  -- 1868
+        "Kurzer Name",  -- 1869
+        "Kein Name",  -- 1870
+        "Minimal mini",  -- 1871
+        "Namensplakettengröße",  -- 1872
+        "wie groß die Leisten auf Namensplaketten sind: klein und schmal, normal oder groß (breiter und höher)",  -- 1873
+        "Namen auf Namensplaketten",  -- 1874
+        "der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder weggelassen (der Zielrahmen nennt ihn voll; Stufe und Klassensymbol bleiben). Eine Plakette ohne Leiste, die eines freundlichen NPCs, behält immer ihren Namen",  -- 1875
+        "Aussehen der Namensplaketten",  -- 1876
+        "die Schalter der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer",  -- 1877
+        "Spielertitel",  -- 1878
+        "zeigt den Titel eines Spielers neben seinem Namen an",  -- 1879
+        "Gilden und NSC-Berufe",  -- 1880
+        "eine Zeile unter dem Namen: die Gilde des Spielers oder die Tätigkeit des NSC",  -- 1881
+        "Leisten für Freunde im Kampf",  -- 1882
+        "freundliche Namensplaketten zeigen Gesundheit, Ressource und Zauber, solange sich die Einheit im Kampf befindet",  -- 1883
+        "Die eigenen freundlichen Namensplaketten des Spiels",  -- 1884
+        "freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) im Aussehen des Spiels lassen; unsere nur bei Feinden",  -- 1885
+        "Ressourcenleisten",  -- 1886
+        "eine schmale Mana-, Wut- oder Energieleiste unter der Gesundheitsleiste",  -- 1887
+        "Zauberziel",  -- 1888
+        "wer das Ziel eines Zaubers ist, neben dem Namen des Zaubers",  -- 1889
+        "Gesundheit in Prozent",  -- 1890
+        "der Gesundheitswert in Prozent auf der Leiste",  -- 1891
+        "Name auf der Plakette deines Ziels",  -- 1892
+        "aus: die Plakette deines Ziels zeigt weder Namen noch Stufe (der Zielrahmen zeigt sie)",  -- 1893
+        "Stufen auf Namensplaketten",  -- 1894
+        "die Stufe vor dem Namen eines Gegners, nach Schwierigkeit gefärbt",  -- 1895
+        "Kompakte Namensplaketten",  -- 1896
+        "Namensplaketten etwa halb so breit",  -- 1897
+        "Auffällige Gegnerzauber",  -- 1898
+        "der Zauber eines Gegners blinkt, schwillt an und pulsiert immer schneller, bis er gewirkt wird, damit er rechtzeitig unterbrochen werden kann",  -- 1899
+        "Klassensymbole auf Namensplaketten",  -- 1900
+        "das Klassensymbol eines Spielers vor seinem Namen, ob Freund oder Feind",  -- 1901
+        "Was NPCs tun, als Symbole",  -- 1902
+        "ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die eigenen Symbole des Spiels; sie erscheinen auch, solange die Plakette darauf wartet, dass du auf sie zeigst)",  -- 1903
+        "Freundliche NPCs nur beim Zeigen",  -- 1904
+        "die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip",  -- 1905
+        "Namen über Dingen, mit denen du interagieren kannst",  -- 1906
+        "ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: sie bleiben ohne Namen, die Anzeige des Spiels sagt bereits, was sie sind)",  -- 1907
+        "Mini-Namensplaketten",  -- 1908
+        "Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, entscheidet die Option des Spiels)",  -- 1909
+        "Gruppen-Namensplaketten in Dungeons: nur Namen",  -- 1910
+        "in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler selbst, und Addons dürfen sie nicht ändern: dort werden die eigenen Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); beim Verlassen wird alles zurückgestellt",  -- 1911
+        "Gruppen-Namensplaketten in Dungeons: ausgeblendet",  -- 1912
+        "in einem Dungeon oder Schlachtzug die Namensplaketten des Spiels für freundliche Spieler ganz ausschalten (und beim Verlassen wieder so, wie du sie hattest)",  -- 1913
+        "zeigt, was das Spiel für den Namen deines Ziels liefert (zur Fehlersuche)",  -- 1914
+        "die Namensplaketten auf dem Bildschirm auflisten und ob sie unser Aussehen tragen (zur Fehlersuche)",  -- 1915
+        "Also gut.",  -- 1916
+        "Och, was für ein Haufen.",  -- 1917
+        "So, mal sehen, mal sehen...",  -- 1918
+        "Elune, gib mir Geduld.",  -- 1919
+        "Bei den Naaru, was für ein Durcheinander.",  -- 1920
+        "Verflixter Rucksack.",  -- 1921
+        "Ein ordentlicher Rucksack ist ein leichter Rucksack.",  -- 1922
+        "Pah. Zu viel Kram.",  -- 1923
+        "Totes Gewicht, das alles.",  -- 1924
+        "Geduld. Die Erdenmutter sorgt für uns.",  -- 1925
+        "Ey, was ham wir denn hier, Mann?",  -- 1926
+        "Welch ein Durcheinander. Unschicklich.",  -- 1927
+        "Zeit ist Geld. Zählen wir nach.",  -- 1928
+        "Unordnung. So geht das nicht.",  -- 1929
+        "Zu schwer. Der Wind mag leichtes Gepäck.",  -- 1930
+        "Jo, das reicht.",  -- 1931
+        "Elune sei Dank.",  -- 1932
+        "Das Licht sorgt für uns.",  -- 1933
+        "Hrm. Gut genug.",  -- 1934
+        "Hm. Genug zum Kämpfen.",  -- 1935
+        "Mit leichtem Gepäck. Gut.",  -- 1936
+        "Annehmbar. Gerade so.",  -- 1937
+        "Alles erfasst. Gut.",  -- 1938
+        "Leicht genug für den Wind. Gut.",  -- 1939
+        "Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.",  -- 1940
+        "Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.",  -- 1941
+        "Plunder: %d, hier %s wert. X verkauft das Gewählte; Schlau verkaufen nimmt alles.",  -- 1942
+        "%d davon gehören in die Bank: dort liegt schon mehr davon, oder ich habe sie markiert. Einlagern räumt sie weg.",  -- 1943
+        "Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.",  -- 1944
+        "Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.",  -- 1945
+        "Neu seit dem letzten Blick: %d. Der goldene Punkt markiert jedes.",  -- 1946
+        "Lohnt den Verkauf: %d. Der Filter Verkaufen sammelt sie, und jeder Tooltip sagt, wo es am meisten bringt.",  -- 1947
+        "Plunder: %d, %s wert. Der nächste Händler kann ihn haben.",  -- 1948
+        "Nur das Nötigste. Nichts, was sich zu verkaufen lohnt.",  -- 1949
+        "Alles in Ordnung, und %d Plätze frei.",  -- 1950
+        "Deine Ausrüstung ist repariert: %s.",  -- 1951
+        "Ich kann deine Ausrüstung für %s reparieren; ein kaputtes Teil gibt dir weder Rüstung noch Werte.",  -- 1952
+        "Deine Taschen sind voll. Ich nehme %d Sachen für %s: Schlau verkaufen, und du hast wieder Platz.",  -- 1953
+        "Ich gebe dir %s für %d Sachen: den Plunder und was das Auktionshaus nicht besser bezahlt. Schlau verkaufen, und fertig.",  -- 1954
+        "Behalte die %d, die das Auktionshaus will: es zahlt %s mehr als ich.",  -- 1955
+        "Deine Taschen sind voll. Verkauf mir erst etwas, bevor du kaufst.",  -- 1956
+        "Nichts in deinen Taschen, wofür ich gut zahlen würde. Sieh dir meine Waren an.",  -- 1957
+        "%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Einlagern räumt sie weg.",  -- 1958
+        "Ich verwahre mehr von %d Sachen, die du trägst. Abheben füllt deine Taschen auf, bevor du aufbrichst.",  -- 1959
+        "Deine Taschen sind fast voll. Lass bei mir, was du unterwegs nicht brauchst.",  -- 1960
+        "Alles sicher bei mir, und deine Taschen haben %d Plätze frei.",  -- 1961
+        "Heute nichts für dich. Ich hab zweimal nachgesehen.",  -- 1962
+        "Briefe für dich: %d, nichts angehängt. Lies sie, wann du magst.",  -- 1963
+        "Briefe für dich: %d. Darin: %s.",  -- 1964
+        "Alles nehmen leert sie in einem Rutsch.",  -- 1965
+        "Nachnahme: %d. Die öffnest und bezahlst du selbst.",  -- 1966
+        "Deine Taschen sind voll: die Gegenstände warten in ihren Briefen.",  -- 1967
+        "Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.",  -- 1968
+        "%s: etwa %s laut Karte. Diese Strecke bist du noch nicht geflogen.",  -- 1969
+        "%s: etwa %s, nach deinem letzten Flug dorthin.",  -- 1970
+        "%s: wie lange, kann ich noch nicht sagen. Flieg es einmal, dann weiß ich es.",  -- 1971
+        "%d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.",  -- 1972
+        "Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.",  -- 1973
+        "Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.",  -- 1974
+        "Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.",  -- 1975
+        "Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.",  -- 1976
+        "Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.",  -- 1977
+        "Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: die Angelanzeige zeigt ein ? für jede, die ich dort noch nicht gefangen habe.",  -- 1978
+        "Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.",  -- 1979
+        "Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.",  -- 1980
+        "Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.",  -- 1981
+        "„%s“",  -- 1982
+        "Na, was haben wir denn da?",  -- 1983
+        "Beim Licht, da ist ja was Neues!",  -- 1984
+        "Och, was bist du denn für einer?",  -- 1985
+        "Aye, das ist 'n neuer Fund!",  -- 1986
+        "Ooh! Ein neues Exemplar!",  -- 1987
+        "Faszinierend! Liegt da eine Anleitung bei?",  -- 1988
+        "Bei Elunes Licht, was bist du?",  -- 1989
+        "Die Tiefe hat mir noch immer etwas zu zeigen.",  -- 1990
+        "Das Licht zeigt mir etwas Neues!",  -- 1991
+        "Ah! Wir kennen uns noch nicht, Kleines.",  -- 1992
+        "Hrm. Den da kenne ich nicht.",  -- 1993
+        "Na so was. Ein Neuling.",  -- 1994
+        "Ah, ein neuer Freund! Willkommen, willkommen.",  -- 1995
+        "Jeder Teich hat eine Überraschung.",  -- 1996
+        "Hah! Ein neuer Gegner. Ein kurzer Kampf.",  -- 1997
+        "Geister, was ist das für einer?",  -- 1998
+        "Aus der Tiefe gezerrt. Das Gefühl kenne ich.",  -- 1999
+        "Ein Neuer. Ganz ruhig, tot sein ist gar nicht so schlimm.",  -- 2000
+        "Ein neues Gesicht aus dem Wasser. Sei gegrüßt, Kleines.",  -- 2001
+        "Die Erdenmutter hat mir noch immer etwas zu zeigen.",  -- 2002
+        "So einen hatt ich noch nie am Haken, Mann!",  -- 2003
+        "Was schicken mir die Loa jetz'?",  -- 2004
+        "Oh? Etwas, das ich noch nicht gesehen habe.",  -- 2005
+        "Wie exotisch. Und wie nass.",  -- 2006
+        "Neue Ware! Was die wohl einbringt?",  -- 2007
+        "So was noch nie gesehen. Muss ja keiner wissen.",  -- 2008
+        "Bisher nirgends verzeichnet. Das werde ich ändern.",  -- 2009
+        "Ein neues Exemplar. Das gehört in die Archive.",  -- 2010
+        "Etwas, das ich noch nicht kenne. Die Winde lehren noch immer.",  -- 2011
+        "Der Wind hat mich ans richtige Wasser geführt.",  -- 2012
+        "Davon würde das ganze Dorf satt!",  -- 2013
+        "Also der gehört auf die Tafel des Königs!",  -- 2014
+        "Och, nu guck dir diesen Brocken an!",  -- 2015
+        "Bei der Esse, der gehört ins Museum!",  -- 2016
+        "Bemerkenswert! Dafür ist meine Waage nicht gebaut!",  -- 2017
+        "Ein neuer Rekord! Ich brauche ein größeres Netz!",  -- 2018
+        "Elunes Licht meint es gut mit mir.",  -- 2019
+        "Ein prachtvolles Geschöpf. Natürlich kam es zu mir.",  -- 2020
+        "Bei den Naaru, wie prächtig!",  -- 2021
+        "Ein großes Geschenk. Ich danke dafür.",  -- 2022
+        "Donnerwetter, was für ein Ungetüm!",  -- 2023
+        "Das nenne ich mal einen Fang.",  -- 2024
+        "Ho ho! Der ist ja allein schon ein Festmahl!",  -- 2025
+        "Hab Geduld, und sieh, was kommt!",  -- 2026
+        "Ein würdiger Gegner!",  -- 2027
+        "Er hat ehrenhaft gekämpft. Er wird uns gut nähren.",  -- 2028
+        "Tja. Da hätte ich fast etwas gefühlt.",  -- 2029
+        "Sieh an. Da unten ist etwas prächtig gediehen.",  -- 2030
+        "Die Erdenmutter ist heute großzügig.",  -- 2031
+        "Darauf eine ruhige Pfeife Friedensblume.",  -- 2032
+        "Boah, Mann! Is' das 'n Riese!",  -- 2033
+        "Die Loa sind großzügig. Die wolln dafür was zurück.",  -- 2034
+        "Das ist meiner doch würdig.",  -- 2035
+        "Prächtig. Natürlich.",  -- 2036
+        "Ka-tsching! Seht euch diese Größe an!",  -- 2037
+        "Und wenn ich's erzähle, ist er doppelt so groß!",  -- 2038
+        "Außergewöhnlich. Und kein Geist musste ihn mir reichen.",  -- 2039
+        "Bemerkenswert. Unsere Gelehrten wären neidisch.",  -- 2040
+        "Ein großes Geschenk! Dafür stehe ich beim Wind in der Schuld.",  -- 2041
+        "Seht nur! Diese Schuld begleiche ich gern.",  -- 2042
+        "Und damit hat sich's!",  -- 2043
+        "Das Licht steht uns bei!",  -- 2044
+        "Ha! Runter mit dir, und bleib liegen!",  -- 2045
+        "Darauf 'ne Runde Bier!",  -- 2046
+        "Hypothese bestätigt: Wir gewinnen!",  -- 2047
+        "Testlauf beendet! Kaum Explosionen!",  -- 2048
+        "Elunes Licht hat dich gerichtet.",  -- 2049
+        "Es ist vollbracht. Es stand nie wirklich in Zweifel.",  -- 2050
+        "Das Licht siegt!",  -- 2051
+        "Es ist zu Ende. Möge es niemanden mehr plagen.",  -- 2052
+        "Diesmal bleibst du liegen.",  -- 2053
+        "Die Jagd ist vorbei.",  -- 2054
+        "Ein guter Kampf! Na, wer hat Hunger?",  -- 2055
+        "Ausatmen. Es ist vorbei.",  -- 2056
+        "Sieg! Lok'tar!",  -- 2057
+        "Du hast gut gekämpft. Stirb in Ehren.",  -- 2058
+        "Bleib tot. Manche von uns durften das nicht.",  -- 2059
+        "Willkommen auf der anderen Seite. An den Geruch gewöhnt man sich.",  -- 2060
+        "Wandle nun mit den Ahnen.",  -- 2061
+        "Es ist getan. Lasst das Land ruhen.",  -- 2062
+        "Bleib liegen, Mann, un' nimm dein' bösen Juju mit!",  -- 2063
+        "Die Loa ham's gesehn. Hoffentlich hat's denen gefallen.",  -- 2064
+        "Makellos. Wie erwartet.",  -- 2065
+        "Wie ermüdend. Der Nächste?",  -- 2066
+        "Ha! Habt ihr DAS gesehen?",  -- 2067
+        "Kleines Paket, großes Finale!",  -- 2068
+        "Können und Studium. Mehr haben wir nicht gebraucht.",  -- 2069
+        "Ein weiterer Beweis, was wir aus eigener Kraft vermögen.",  -- 2070
+        "Die Winde waren mit uns. Dafür schulden wir ihnen etwas.",  -- 2071
+        "Es ist getan. Gebt dem Wind, was ihm zusteht.",  -- 2072
+        "Beim Licht, seht euch das an!",  -- 2073
+        "Das hilft uns über den Winter!",  -- 2074
+        "Och, na das is' mal 'n Schatz!",  -- 2075
+        "Aye, das Graben hat sich gelohnt!",  -- 2076
+        "Ooh, was ist drin? Was ist drin?",  -- 2077
+        "Eine Überraschungskiste! Die liebste Sorte!",  -- 2078
+        "Was andere verlieren, enthüllt Elune.",  -- 2079
+        "Gut versteckt. Nicht gut genug.",  -- 2080
+        "Ein unverhoffter Segen!",  -- 2081
+        "Der Verlust eines anderen. Möge er gut genutzt werden.",  -- 2082
+        "Hrm. Das hab ich kommen riechen.",  -- 2083
+        "Mal sehen, was das Verstecken wert war.",  -- 2084
+        "Oh, ein Geschenk! Für mich?",  -- 2085
+        "In jeder Kiste steckt eine Geschichte. In manchen auch Naschwerk.",  -- 2086
+        "Beute! Gut.",  -- 2087
+        "Nimm es. Wer es hierließ, konnte es nicht halten.",  -- 2088
+        "Der Vorbesitzer beschwert sich nicht.",  -- 2089
+        "Ein Geschenk von lieben Verblichenen. Da sage ich nicht nein.",  -- 2090
+        "Nehmen wir nur, was wir brauchen.",  -- 2091
+        "Möge Frieden finden, wer dies zurückließ.",  -- 2092
+        "Ooh, glänzt ja! Hoffentlich is' da kein Fluch drauf, Mann.",  -- 2093
+        "Keiner lässt Beute umsonst liegen. Pass auf dein' Rücken auf.",  -- 2094
+        "Endlich etwas mit Geschmack.",  -- 2095
+        "Staubig. Ich nehme es trotzdem.",  -- 2096
+        "Hauptgewinn! Ich meine... ein sehr bescheidener Fund.",  -- 2097
+        "Finderlohn: alles!",  -- 2098
+        "Von anderen verloren. Von denen geborgen, die hinsehen.",  -- 2099
+        "Mal sehen, was geringere Sucher übersehen haben.",  -- 2100
+        "Der Wind führt, und seht, was da liegt!",  -- 2101
+        "Eine Gabe am Wegesrand. Vergiss nicht, etwas zurückzugeben.",  -- 2102
+        "Merk dir, wo der herkam.",  -- 2103
+        "Noch eine Seite fürs Journal.",  -- 2104
+        "Schwer für seine Art. Der hat gut gefressen.",  -- 2105
+        "Ein großer. Der hat sich ordentlich gewehrt.",  -- 2106
+        "So große sieht man nicht oft.",  -- 2107
+        "Den haben meine Arme gespürt.",  -- 2108
+        "Kaum den Köder wert. Seinen Freunden kann er erzählen, er sei größer gewesen.",  -- 2109
+        "Ein kleiner. In einem Jahr wäre das ein richtiger Fang gewesen.",  -- 2110
+        "Klein, aber er zählt.",  -- 2111
+        "Mehr Versprechen als Fisch.",  -- 2112
+        "Schnapper haben das Maul zum Namen. Vorsicht mit den Fingern am Haken.",  -- 2113
+        "Welse tasten sich mit ihren Barteln über den Grund. Trübes Wasser macht ihnen nichts.",  -- 2114
+        "Aale sind nur Muskeln und Schleim. Einen vom Haken zu bekommen ist ein Kampf für sich.",  -- 2115
+        "Lachse schwimmen gegen den Strom. Ist das Sturheit, oder kennen sie den Heimweg?",  -- 2116
+        "Forellen mögen kaltes, klares, fließendes Wasser, und ein Schatten verscheucht sie.",  -- 2117
+        "Kabeljau ist ehrliches Essen: schlicht, sättigend und gesalzen lange haltbar.",  -- 2118
+        "Wo eine Makrele ist, ist meist ein ganzer Schwarm.",  -- 2119
+        "Thunfische sind für Tempo gebaut. Der hat nicht aufgehört zu ziehen.",  -- 2120
+        "Kleinzeug. Eine volle Pfanne davon macht trotzdem satt.",  -- 2121
+        "Hummer beißen weniger an, als dass sie sich festhalten und nicht mehr loslassen.",  -- 2122
+        "Tintenfisch. Vorsicht mit der Tinte.",  -- 2123
+        "Barsche kämpfen hart und springen, wann sie nur können.",  -- 2124
+        "Die hier halten sich an stilles Wasser. Wissen sie etwas, was die anderen nicht wissen?",  -- 2125
+        "Seine Kraft beweist so einer am Ende der Schnur.",  -- 2126
+        "Solange die Schnur draußen ist, muss nichts anderes entschieden werden.",  -- 2127
+        "Wie lange stehe ich schon hier?",  -- 2128
+        "Stilles Wasser. Zeit zum Nachdenken.",  -- 2129
+        "Was wohl sonst noch da unten ist?",  -- 2130
+        "Wer wohl sonst schon an dieser Stelle die Angel ausgeworfen hat?",  -- 2131
+        "Noch ein Wurf, oder zurück auf die Straße?",  -- 2132
+        "Kein Fisch. Das vermisst vielleicht jemand.",  -- 2133
+        "Das Wasser gibt allerlei zurück.",  -- 2134
+        "Das lag schon eine Weile da unten.",  -- 2135
+        "Nicht das, worauf ich aus war. Wie ist das da hinuntergekommen?",  -- 2136
+        "Das hat jemand zurückgelassen. Wollte er noch einmal wiederkommen?",  -- 2137
+        "Wer hat das wohl gepackt, und was ist aus ihm geworden?",  -- 2138
+        "Wie lange liegt das schon hier?",  -- 2139
+        "Gehört das noch jemandem?",  -- 2140
+        "Jeder geschlossene Deckel ist eine Frage.",  -- 2141
+        "Dafür hat sich der Halt gelohnt.",  -- 2142
+        "Warum sollte jemand so etwas zurücklassen?",  -- 2143
+        "Das hat bestimmt jemand vermisst.",  -- 2144
+        "Das kam vom Grund herauf. Wer hat es fallen lassen?",  -- 2145
+        "Eine Kiste an der Angel. Was wohl drin ist?",  -- 2146
+        "Regen zieht auf. In einer Stunde ist der Weg nur noch Schlamm.",  -- 2147
+        "Die ersten Tropfen. Irgendwo freut sich ein Bauer.",  -- 2148
+        "Regen. Auf einmal riecht alles nach nasser Erde.",  -- 2149
+        "Es hat angefangen zu regnen. Wer hat hier draußen schon ein Dach zum Unterstellen?",  -- 2150
+        "Regen auf den Blättern, dann auf allem anderen.",  -- 2151
+        "Das ist ein Wolkenbruch. Man hört kaum noch etwas anderes.",  -- 2152
+        "Es schüttet wie aus Eimern. Jeder Pfad ist jetzt ein Bach.",  -- 2153
+        "In einer Minute durchnässt. Ob heute Nacht irgendwas in diesen Taschen trocken ist?",  -- 2154
+        "Ein richtiges Unwetter. Die Tiere sind alle verstummt.",  -- 2155
+        "Schnee, der sacht fällt. Darunter wird die Welt still.",  -- 2156
+        "Schneeflocken auf meinem Ärmel. Jede hat eine andere Form, sagt man.",  -- 2157
+        "Es schneit. Spuren lassen sich jetzt leicht verfolgen, und meine auch.",  -- 2158
+        "Schnee im Wind. Wie kalt wird es hier nachts?",  -- 2159
+        "Schnee fällt. Darunter wirkt alles wie neu.",  -- 2160
+        "Ein echter Schneesturm. Man sieht kaum ein paar Schritte weit.",  -- 2161
+        "Der Schnee kommt von der Seite. Wo sucht man hier draußen Schutz?",  -- 2162
+        "Weiß, wohin man schaut. Wo war noch mal der Weg?",  -- 2163
+        "Sand im Wind. Er dringt überall hinein.",  -- 2164
+        "Ein Sandsturm zieht auf. Augen runter, Mund zu.",  -- 2165
+        "Schon Sand zwischen den Zähnen. Wie halten die Leute hier das aus?",  -- 2166
+        "Der Horizont ist braun geworden. Sand kommt.",  -- 2167
+        "Der Regen hat aufgehört. Alles tropft und glänzt.",  -- 2168
+        "Es klart auf. Die Luft riecht frisch gewaschen.",  -- 2169
+        "Der Regen ist vorbei. In den Pfützen liegt jetzt der Himmel.",  -- 2170
+        "Die Wolken reißen auf. Das war eine ordentliche Dusche.",  -- 2171
+        "Es schneit nicht mehr. Nirgends ein Laut.",  -- 2172
+        "Der Schneefall hat nachgelassen. Jetzt sieht man jeden Fußabdruck.",  -- 2173
+        "Kein Schnee mehr. Die Kälte bleibt aber.",  -- 2174
+        "Der Sand hat sich gelegt. Der Horizont ist wieder da.",  -- 2175
+        "Der Wind hat sich gelegt. Die halbe Wüste steckt in meinen Stiefeln.",  -- 2176
+        "Der Sandsturm ist vorbei. Alles ist einen Hauch gelber.",  -- 2177
+        "Eine Höhle voller Feuer, genau unter Orgrimmar. Ob die Leute oben je daran denken?",  -- 2178
+        "Die Sengende Klinge hat sich hier unten eingerichtet, mit einer ganzen Stadt über dem Kopf.",  -- 2179
+        "Die Defias haben aus einer alten Mine ein Versteck gemacht, mit Platz für ein Schiff.",  -- 2180
+        "So viel Graberei, und am Ende finden die Defias darin Unterschlupf.",  -- 2181
+        "Ein Druide kam her, um das Land durch den Smaragdgrünen Traum zu heilen. Diese Höhlen zeigen, wie es ausging.",  -- 2182
+        "So viel Wasser unter dem trockenen Brachland. Kein Wunder, dass jemand glaubte, hier könne die Heilung beginnen.",  -- 2183
+        "Arugal hat die Worgen beschworen, und sie haben diese Burg überrannt.",  -- 2184
+        "Eine ganze Burg im Silberwald, und die Worgen haben darin das Sagen.",  -- 2185
+        "Dies war einst ein Tempel der Elune, bevor das Wasser und Schlimmeres ihn nahmen.",  -- 2186
+        "Der Schattenhammer hat sich für seine Treffen einen versunkenen Tempel ausgesucht. Heitere Orte wählt er nie.",  -- 2187
+        "Ein Gefängnis mitten in Sturmwind, und die Gefangenen haben es übernommen.",  -- 2188
+        "Seltsam, dass gleich darüber ganz gewöhnliche Straßen liegen.",  -- 2189
+        "Hier haben die Gnome ihre ganze Stadt verloren. Jede kaputte Maschine war jemandes Werk.",  -- 2190
+        "Die Troggs kamen von unten, und was sie aufhalten sollte, hat die Stadt vergiftet.",  -- 2191
+        "Den Stachelschweinmenschen sind diese Dornen heilig. Wie müssen wir auf sie wirken, wenn wir so hier eindringen?",  -- 2192
+        "Es heißt, diese Dornen wuchsen dort, wo der Halbgott Agamaggan fiel.",  -- 2193
+        "Wieder die Dornen der Stachelschweinmenschen, und dazwischen regen sich Tote. Die Geißel hat hergefunden.",  -- 2194
+        "Jemand hat auf Boden, der den Stachelschweinmenschen heilig ist, die Toten erweckt.",  -- 2195
+        "Der Scharlachrote Kreuzzug zog aus, die Geißel zu bekämpfen. Wann hat er angefangen, sie in jedem zu sehen?",  -- 2196
+        "Diese Hallen sind so prächtig wie nur je eine Kapelle. Was wird jetzt darin gepredigt?",  -- 2197
+        "Die Titanen haben diesen Ort lange vor allen heutigen Reichen verlassen. Wer ist seither hindurchgegangen?",  -- 2198
+        "Zwerge graben hier nach Antworten darauf, woher sie kommen.",  -- 2199
+        "Die Sandwüter haben diese Stadt durch mehr Sandstürme gehalten, als je einer gezählt hat.",  -- 2200
+        "Eine Trollstadt mitten in Tanaris, und die Wüste hat sie noch immer nicht verschluckt.",  -- 2201
+        "Den Zentauren ist dieser Ort heilig. Ihre Geschichte begann hier unten.",  -- 2202
+        "Wenn die alte Sage stimmt, stammt jeder Zentaur von Zaetar und Theradras ab.",  -- 2203
+        "Die Atal'ai haben diesen Tempel für Hakkar errichtet. Er versank nicht ohne Grund im Sumpf.",  -- 2204
+        "Der grüne Drachenschwarm hat diesen Ort versenkt und wacht noch immer darüber.",  -- 2205
+        "Eine ganze Stadt der Dunkeleisen im Berg. Wie lange es wohl dauert, jeden Weg darin zu kennen?",  -- 2206
+        "Hier unten gehorchen die Dunkeleisen Ragnaros, ob es ihnen gefällt oder nicht.",  -- 2207
+        "Orcs und schwarze Drachen, und alle wollen denselben Berg.",  -- 2208
+        "Rend Schwarzfaust nennt sich hier oben Kriegshäuptling. Nicht jeder Orc sähe das so.",  -- 2209
+        "Das war einst eine Stadt der Nachtelfen. In ihren Resten hausen Oger und Satyrn.",  -- 2210
+        "All die alte Gelehrsamkeit, und nun haben die Oger in den Ruinen einen König.",  -- 2211
+        "Eine Schule der Totenbeschwörung unter Caer Darrow. Wer meldet sich für solchen Unterricht?",  -- 2212
+        "Dieser Grund gehörte einst der Familie Barov. Was würde sie jetzt dazu sagen?",  -- 2213
+        "Das war einst eine lebendige Stadt. Arthas sorgte dafür, dass sie es nie wieder sein würde.",  -- 2214
+        "Teile der Stadt brennen noch immer. Manche Geschichten enden nicht, sie schwelen.",  -- 2215
+        "All das Feuer, und mittendrin Ragnaros.",  -- 2216
+        "Ein schwarzer Drache gibt seinen Hort nicht höflich auf.",  -- 2217
+        "Etwas weniger, das im Dunkeln lauert.",  -- 2218
+        "Was es wohl bewacht hat, und für wen?",  -- 2219
+        "Wird es jemand vermissen?",  -- 2220
+        "Seine Geschichte ist zu Ende. Wie hat sie wohl begonnen?",  -- 2221
+        "%s. Hier lohnt es, sich gut umzusehen.",  -- 2222
+        "%s. Wer hier wohl zu Hause ist, und wie es denen gefällt?",  -- 2223
+        "%s. Augen auf: Jeder Ort hat seine eigenen Sorgen.",  -- 2224
+        "%s. Welche Geschichten man sich über so einen Ort wohl erzählt?",  -- 2225
+        "„%s“ ist erledigt. Das war kein Botengang.",  -- 2226
+        "„%s“ ist geschafft. War es den Preis wert?",  -- 2227
+        "„%s“ ist erledigt. Jemand hat jetzt einen besseren Tag.",  -- 2228
+        "„%s“ ist erledigt. Was jetzt wohl aus ihnen wird?",  -- 2229
+        "Damit stehen %d davon in meinem Journal.",  -- 2230
+        "Den ersten davon in meinem Journal gab es hier: %s.",  -- 2231
+        "Mein schwerster davon ist noch immer %s, geangelt hier: %s.",  -- 2232
+        "Das sind %d davon, seit ich an diesem Gewässer bin.",  -- 2233
+        "%d sind entkommen, seit ich hier angefangen habe. Dieser nicht.",  -- 2234
+        "Fang Nummer %d fürs Journal.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Ein Neuer für mein Journal.",  -- 2238
+        "Mein bisher bester war %s.",  -- 2239
+        "%d solche Funde, seit ich mitzähle.",  -- 2240
+        "%s ist besiegt.",  -- 2241
+        "Wieder %s. Das macht %d Mal.",  -- 2242
+        "Diesen Kampf kenne ich. Das macht %d Mal.",  -- 2243
+        "heute schon einmal",  -- 2244
+        "gestern",  -- 2245
+        "vor ein paar Tagen",  -- 2246
+        "vor etwa einer Woche",  -- 2247
+        "vor ein paar Wochen",  -- 2248
+        "vor Monaten",  -- 2249
+        "Wieder in %s. Das letzte Mal war %s.",  -- 2250
+        "Wieder %s. Zuletzt war ich %s hier.",  -- 2251
+        "Wieder hier: %s. Zuletzt durchgekommen %s.",  -- 2252
+        "Wieder in %s. Das letzte Mal war %s, damals auf Stufe %d.",  -- 2253
+        "Wieder %s. Zuletzt war ich %s hier, auf Stufe %d.",  -- 2254
+        "Ich habe damals eine Menge Arbeit für die Leute hier erledigt.",  -- 2255
+        "Ich habe damals ein paar Aufträge für die Leute hier erledigt.",  -- 2256
+        "Ich habe damals einen Auftrag für die Leute hier erledigt.",  -- 2257
+        "Und eine ganze Weile geangelt.",  -- 2258
+        "%s. Fänge von hier in meinem Journal: %d.",  -- 2259
+        "%s: %d Aufgaben hier erledigt, seit ich mitzähle.",  -- 2260
+        "Kommentare deines Charakters",  -- 2261
+        "ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort, einem Wetterumschwung oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein",  -- 2262
+        "%d absorbiert",  -- 2263
+        "Liste rechts",  -- 2264
+        "Einzeln in der Mitte",  -- 2265
+        "%d kritische Heilungen",  -- 2266
+        "%d Krits",  -- 2267
+        "Richturteil",  -- 2268
+        "Große Momente: wo",  -- 2269
+        "ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neueste am nächsten daran und die älteren darüber aufsteigend, während sie verblassen, oder einzeln in der Mitte",  -- 2270
+        "zeigt, wie ein großer Moment aussieht und sich anfühlt",  -- 2271
+        "Die Geschichten gibt es vorerst nur auf Englisch.",  -- 2272
+        "Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).",  -- 2273
+        "Geschichten warten, bis du nicht mehr im Kampf bist.",  -- 2274
+        "Gerade fällt deinem Charakter keine Geschichte ein.",  -- 2275
+        "Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.",  -- 2276
+        "Geschichte: anhalten, weiter oder jetzt eine erzählen",  -- 2277
+        "Geschichte: nicht jetzt",  -- 2278
+        "Noch nichts gezeigt, das sich markieren ließe.",  -- 2279
+        "Markiert: %s",  -- 2280
+        "Zu diesem Ort gibt es vorerst nichts mehr zu denken.",  -- 2281
+        "Diese Figur hat jetzt noch keine der Geschichten gehört.",  -- 2282
+        "Geschichtenprobe: an. Geschichten kommen viel früher, auch zu Fuß, und jede wird zum Nachlesen notiert. /cchud storytest flag <Notiz> markiert die letzte; /cchud storytest off beendet die Probe.",  -- 2283
+        "Geschichtenprobe: aus. Geschichten kommen wieder im gewohnten Takt.",  -- 2284
+        "Die Geschichtenprobe läuft: /cchud storytest off beendet sie.",  -- 2285
+        "die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen",  -- 2286
+        "die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben",  -- 2287
+        "die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören",  -- 2288
+        "Wähle eine dieser Belohnungen:",  -- 2289
+        "Belohnungen",  -- 2290
+        "Lebt wohl",  -- 2291
+        "Okay",  -- 2292
+        "Annehmen",  -- 2293
+        "Ablehnen",  -- 2294
+        "Benötigte Gegenstände:",  -- 2295
+        "Weiter",  -- 2296
+        "Quest abschließen",  -- 2297
+        "Wähle zuerst deine Belohnung.",  -- 2298
+        "Pause",  -- 2299
+        "Vor",  -- 2300
+        "Questziele",  -- 2301
+        "%d Erfahrung",  -- 2302
+        "Fortsetzen",  -- 2303
+        "gesammelt",  -- 2304
+        "über einen anderen Gegenstand gesammelt",  -- 2305
+        "noch nicht gesammelt",  -- 2306
+        "Vorlage",  -- 2307
+        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2308
+        "Deine Sammlung wird durchgesehen...",  -- 2309
+        "Dein Outfit ist wieder wie vorher.",  -- 2310
+        "%s: %d von %d Teilen angelegt.",  -- 2311
+        "%d passten nicht auf dieses Outfit.",  -- 2312
+        "Ein vollständiges Set",  -- 2313
+        "Ein Set, von dem du Teile hast",  -- 2314
+        "%d vollständige Sets",  -- 2315
+        "%d Sets, von denen du Teile hast",  -- 2316
+        "kannst du nicht tragen",  -- 2317
+        "fehlt",  -- 2318
+        "Alle %d Teile",  -- 2319
+        "%d von %d Teilen",  -- 2320
+        "Fehlt: %s",  -- 2321
+        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2322
+        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2323
+        "Rückgängig",  -- 2324
+        "Alle Sets zeigen",  -- 2325
+        "Nur vollständige Sets",  -- 2326
+        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2327
+        "Löschen",  -- 2328
+        "Zeigt zuerst auf ein eigenes Set.",  -- 2329
+        "%s  Eigenes Set löschen",  -- 2330
     },
     esES = {
         "error:",  -- 1
@@ -6274,723 +6282,727 @@ local TRANSLATIONS = {
         "El mapa del propio juego",  -- 1607
         "Mapa del mundo",  -- 1608
         "Mazmorras",  -- 1609
-        "Misión %d",  -- 1610
-        "Jefes",  -- 1611
-        "Misiones",  -- 1612
-        "Todas las mazmorras",  -- 1613
-        "Pulsa para ver su mapa",  -- 1614
-        "%d%% de venderse",  -- 1615
-        "Se va seguro (%d%%)",  -- 1616
-        "Eso se vende solo (%d%%)",  -- 1617
-        "Creo que se venderá (%d%%)",  -- 1618
-        "Debería encontrar comprador (%d%%)",  -- 1619
-        "Mitad y mitad (%d%%)",  -- 1620
-        "Puede salir de cualquier manera (%d%%)",  -- 1621
-        "Es un poco de apuesta (%d%%)",  -- 1622
-        "Puede que tarde un rato (%d%%)",  -- 1623
-        "Yo no contaría con ello (%d%%)",  -- 1624
-        "Lo veo difícil, amigo (%d%%)",  -- 1625
-        "+%s más que un vendedor",  -- 1626
-        "aún no se conoce el precio",  -- 1627
-        "un vendedor paga lo mismo",  -- 1628
-        "pon a la venta los %d que llevas",  -- 1629
-        "no llevas ninguno: fabrica más, %s cada uno tras los materiales",  -- 1630
-        "no llevas ninguno: consigue más",  -- 1631
-        "%d de %d subastas vendidas",  -- 1632
-        "unos %s ganados",  -- 1633
-        "Sigue vendiéndolo",  -- 1634
-        "Se vende despacio",  -- 1635
-        "pide menos, o pon menos de una vez",  -- 1636
-        "Deja de ponerlo",  -- 1637
-        "los depósitos cuestan más de lo que da",  -- 1638
-        "el resto puede seguir a la venta",  -- 1639
-        "Demasiado pronto para saberlo",  -- 1640
-        "El Corredor",  -- 1641
-        "Mercado",  -- 1642
-        "cada moneda contada, amigo",  -- 1643
-        "No hay nada en tus bolsas que se pueda vender aquí.",  -- 1644
-        "Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.",  -- 1645
-        "Cada visita una vela: verde cerró más alto, rojo más bajo",  -- 1646
-        "30 días, el más bajo del día: verde sube, rojo baja",  -- 1647
-        "Aún no hay historial de precios: lee la casa de subastas durante unos días.",  -- 1648
-        "Solo un día de precios: la línea crece cada día que visitas la casa de subastas.",  -- 1649
-        "Pediría %s cada uno",  -- 1650
-        "Pido %s cada uno, %s por los %d que sueltas; %d se quedan contigo",  -- 1651
-        "Pide %s cada uno, %s por los %d",  -- 1652
-        "Más bajo",  -- 1653
-        "leído %s",  -- 1654
-        "Habitual",  -- 1655
-        "7 días: de %s a %s",  -- 1656
-        "En venta: %d subastas, %d objetos",  -- 1657
-        "cada uno",  -- 1658
-        "%s cada uno, %s por los %d",  -- 1659
-        "Pusiste %d aquí, %d subastas vendidas",  -- 1660
-        "No se conoce ningún precio: lee primero la casa de subastas.",  -- 1661
-        "%d volvieron sin venderse",  -- 1662
-        "Nada en tus bolsas que vender aquí.",  -- 1663
-        "Hoy nada se vende mejor aquí que en un vendedor; %d quizá, con paciencia.",  -- 1664
-        "Lo mejor primero: %d se venden mejor aquí que en un vendedor, %d más con paciencia.",  -- 1665
-        "Bolsas vacías, amigo. Tráeme algo que vender.",  -- 1666
-        "Hoy nada supera al vendedor. %d quizá, con un poco de paciencia.",  -- 1667
-        "Nada de ganancia segura en estas bolsas, amigo. %d pagarían si esperas.",  -- 1668
-        "Lo mejor arriba: %d aquí superan a cualquier vendedor, %d más para los pacientes.",  -- 1669
-        "%d pagan más aquí que en un vendedor, lo mejor primero. %d más si esperas.",  -- 1670
-        "Lo de arriba paga más: %d ventas seguras, %d más si puedes esperar.",  -- 1671
-        "Aún no hay precios: %s lee la casa de subastas.",  -- 1672
-        "Precios leídos ahora mismo: %d.",  -- 1673
-        "%d precios, leídos %s.",  -- 1674
-        "%d precios, leídos %s. %s los vuelve a leer.",  -- 1675
-        "Aún no he leído el tablón. %s y te traigo todos los precios.",  -- 1676
-        "Sin precios todavía, amigo. %s lee el tablón entero.",  -- 1677
-        "Precios recién sacados del tablón, amigo: %d.",  -- 1678
-        "Acabo de leer el tablón: %d precios, aún calientes.",  -- 1679
-        "%d precios, leídos %s. Suficiente, amigo.",  -- 1680
-        "Última mirada al tablón: %s, %d precios.",  -- 1681
-        "Precios de %s, más duros que pan viejo. %s vuelve a leer el tablón.",  -- 1682
-        "%d precios, pero los leí %s. %s y vuelvo a mirar.",  -- 1683
-        "También se muestra lo que guardas. %s lo oculta.",  -- 1684
-        "Apartados: %d, para tus profesiones, tu equipo y tus marcas. %s los muestra.",  -- 1685
-        "Lo que guardas también está en la lista. %s lo aparta.",  -- 1686
-        "También muestro lo que guardas. %s lo vuelve a ocultar.",  -- 1687
-        "%d apartados: material de oficio, equipo para llevar, lo que marcaste. %s los muestra.",  -- 1688
-        "Aparté %d: para tus oficios, para vestir y los que marcaste. %s si los quieres.",  -- 1689
-        "Aún no hay nada en mi libro a tu nombre, amigo. Pon a la venta desde aquí y llevo la cuenta.",  -- 1690
-        "Aún no has puesto nada desde aquí: lo que pones desde el Mercado se cuenta, y lo que de ello se vende.",  -- 1691
-        "Tu libro, amigo, lo mejor primero: %d de %d se venden bien.",  -- 1692
-        "Tus ventas, lo mejor primero: %d de %d se venden bien.",  -- 1693
-        "Unos %s ganados en total.",  -- 1694
-        "Aún no has puesto nada desde aquí.",  -- 1695
-        "sin datos",  -- 1696
-        "Venta rápida",  -- 1697
-        "Paciente",  -- 1698
-        "Leer todos los precios",  -- 1699
-        "Ocultar lo guardado",  -- 1700
-        "Mostrar lo guardado",  -- 1701
-        "Tus bolsas",  -- 1702
-        "Tus ventas",  -- 1703
-        "Línea",  -- 1704
-        "Velas",  -- 1705
-        "Publicar",  -- 1706
-        "%d de %d",  -- 1707
-        "Publicar %d de %d a %s cada uno",  -- 1708
-        "Publicar %d por %s",  -- 1709
-        "Poner los %d por %s",  -- 1710
-        "Este cliente no permite publicar en la casa de subastas desde aquí.",  -- 1711
-        "Publicado %d por %s.",  -- 1712
-        "Mercado en la casa de subastas: abrir / cerrar",  -- 1713
-        "Saludo del subastador en el Mercado",  -- 1714
-        "un subastador goblin dice una frase corta, de los sonidos del propio juego, cuando abre el Mercado; desactivado: se abre en silencio",  -- 1715
-        "Mercado: mostrar lo que guardas",  -- 1716
-        "el Mercado también lista lo que guardas: de lo que tus profesiones aún aprenden o convierten en algo que vale más, y lo que marcaste para guardar; desactivado: solo lo que venderías",  -- 1717
-        "Mercado: gráfico de precios en velas",  -- 1718
-        "el gráfico de precios del Mercado es una vela por cada día que visitaste la casa de subastas, los últimos 14 (dónde abrió el precio, su máximo y su mínimo, y dónde cerró: verde si cerró más alto, rojo si más bajo); desactivado: una línea del precio más bajo de cada día durante 30 días",  -- 1719
-        "Mercado: cinta de precios",  -- 1720
-        "una cinta en la parte inferior del Mercado: adónde fueron los precios desde tu penúltima visita, verde al alza y rojo a la baja, para lo que llevas y vendiste y para los mercados concurridos que más se movieron; desactivado: sin cinta",  -- 1721
-        "abrir o cerrar el Mercado (una pestaña de la casa de subastas)",  -- 1722
-        "qué casa de subastas tiene este cliente (para solucionar problemas)",  -- 1723
-        "recolectar",  -- 1724
-        "vendedor",  -- 1725
-        "subasta",  -- 1726
-        "Se vende bien con lo que ya tienes (%s): unos %s de ganancia por unidad (%s en la subasta tras la comisión, %s de materiales aún por comprar). Comprar todos los materiales no compensaría.",  -- 1727
-        "Se vende bien: unos %s de ganancia por unidad (%s en la subasta tras la comisión, materiales %s).",  -- 1728
-        "[por subasta]",  -- 1729
-        "[farmeo lento]",  -- 1730
-        "[caro]",  -- 1731
-        "Necesita %s, que tendrías que comprar en la subasta: para subir con dinero de sobra.",  -- 1732
-        "Farmeo lento: %s. Pocos desuellos dan un pellejo.",  -- 1733
-        "Unos %s en materiales que comprar.",  -- 1734
-        "Abre la ventana de una profesión y echaré un vistazo a tus recetas.",  -- 1735
-        "Ese es el tope, %d. Un instructor tiene el siguiente rango para ti.",  -- 1736
-        "Nada más que aprender en %d. Ve a ver a un instructor por el siguiente rango.",  -- 1737
-        "Tus recetas se te han quedado pequeñas. Ve a un instructor: %s te espera en %d.",  -- 1738
-        "Faltan %d para %d, y lo que sabes no te llevará hasta allí. Un instructor tiene %s para ti en %d.",  -- 1739
-        "Tus recetas se te han quedado pequeñas. Ve a un instructor: %s te espera.",  -- 1740
-        "Tus recetas dejan de enseñarte a %d de %d. Pide a un instructor %s.",  -- 1741
-        "Tus recetas se agotan a %d de %d. Un instructor tendrá algo nuevo.",  -- 1742
-        "Lo que sabes no te llevará los últimos %d. Es hora de ver a un instructor.",  -- 1743
-        "%s ya no te enseñará mucho, pero es lo mejor que tienes. Faltan %d para %d.",  -- 1744
-        "A partir de aquí va despacio: %s da un punto de vez en cuando. Faltan %d.",  -- 1745
-        "Primero te hará falta %s, %s. Las guías empiezan este tramo con ella.",  -- 1746
-        "Aprende %s, %s, y empezamos: faltan %d para %d.",  -- 1747
-        "Faltan %d para %d. Las guías te mandan a por %s hasta %d.",  -- 1748
-        "Aquí aprendes recolectando: %s hasta %d.",  -- 1749
-        "Faltan %d para %d. Empieza con %s, o con %s si lo prefieres: %s.",  -- 1750
-        "Primero %s, como dicen las guías. %s también sirve: %s.",  -- 1751
-        "Faltan %d para %d. Empieza con %s.",  -- 1752
-        "%s es ahora tu mejor maestro. %d puntos hasta %d.",  -- 1753
-        "Pulso firme. Primero %s, y faltan %d.",  -- 1754
-        "con un instructor",  -- 1755
-        "de un vendedor",  -- 1756
-        "como botín",  -- 1757
-        "de una misión",  -- 1758
-        "materiales más baratos",  -- 1759
-        "materiales de un vendedor",  -- 1760
-        "materiales que recolectas tú",  -- 1761
-        "se vende bien",  -- 1762
-        "algo que usarás",  -- 1763
-        "menos fabricaciones",  -- 1764
-        "una receta que encuentras o compras",  -- 1765
-        "otros materiales",  -- 1766
-        "la primera opción de las guías",  -- 1767
-        "sin farmeo lento",  -- 1768
-        "menos que comprar",  -- 1769
-        "Abre la ventana de una profesión para ver un plan de subida.",  -- 1770
-        "En el tope, %d. Un instructor tiene el siguiente rango.",  -- 1771
-        "Faltan %d hasta %d; tus recetas se quedan cortas. Un instructor tiene %s a %d.",  -- 1772
-        "Faltan %d hasta %d; tus recetas se quedan cortas. Un instructor tiene %s.",  -- 1773
-        "Tus recetas se quedan a %d de %d. Un instructor tiene más.",  -- 1774
-        "Faltan %d hasta %d. Lo mejor ahora: %s, verde (un punto de vez en cuando).",  -- 1775
-        "Faltan %d hasta %d. Aprende primero %s, %s.",  -- 1776
-        "Faltan %d hasta %d. Recolecta %s hasta %d.",  -- 1777
-        "Faltan %d hasta %d. Primero: %s, o %s (%s).",  -- 1778
-        "Faltan %d hasta %d. Primero: %s.",  -- 1779
-        "Aún falta para llegar a %d, como máximo:",  -- 1780
-        "Vale la pena fabricar para vender:",  -- 1781
-        "Como máximo %d fabricaciones: %s",  -- 1782
-        "Se aprende con %d. %s.",  -- 1783
-        "Apréndela %s, a partir de %d.",  -- 1784
-        "Apréndela %s.",  -- 1785
-        "Recoléctalo: tu %s te lo consigue.",  -- 1786
-        "Cómpralo a un vendedor: %s.",  -- 1787
-        "Cómpralo a un vendedor.",  -- 1788
-        "Cómpralo en la casa de subastas (%s cada uno la última vez).",  -- 1789
-        "Cómpralo en la casa de subastas.",  -- 1790
-        "%s: %d en tus bolsas, %d en el banco, %d por fabricación",  -- 1791
-        "Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.",  -- 1792
-        "Las guías suben este tramo recolectando %s.",  -- 1793
-        "%s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.",  -- 1794
-        "para %s",  -- 1795
-        "Es más barato comprarlo que fabricarlo con %s",  -- 1796
-        "Hecho con %s",  -- 1797
-        "El Mentor: lo que tu banco te deja fabricar",  -- 1798
-        "Lo que tu banco puede fabricar",  -- 1799
-        "Con lo que hay en tu banco no se puede fabricar nada más.",  -- 1800
-        "%d que puedes fabricar contando tu banco, %d de ellas solo con él.",  -- 1801
-        "El Mentor: %s %d > %d",  -- 1802
-        "El Mentor",  -- 1803
-        "Plan de subida",  -- 1804
-        "fabricar para %s",  -- 1805
-        "o",  -- 1806
-        "Recolecta %s",  -- 1807
-        "hasta x%d",  -- 1808
-        "hasta %d",  -- 1809
-        "Ocultar",  -- 1810
-        "El plan",  -- 1811
-        "Farmear esto",  -- 1812
-        "Farmear todo",  -- 1813
-        "Con el banco",  -- 1814
-        "Usar el plan",  -- 1815
-        "dos veces para ocultar",  -- 1816
-        "Aquí no hay nada que probarse.",  -- 1817
-        "%d añadido(s) a la lista de farmeo.",  -- 1818
-        "No falta nada: tienes lo necesario.",  -- 1819
-        "Abre la ventana de una profesión para hacer un plan.",  -- 1820
-        "El Mentor (plan de subida): mostrar / ocultar",  -- 1821
-        "muestra el plan de subida de la última ventana de profesión abierta, con los botones del mando en él",  -- 1822
-        "A la izquierda de las misiones",  -- 1823
-        "A la derecha de las misiones",  -- 1824
-        "Bajo las misiones",  -- 1825
-        "La lista de farmeo está llena.",  -- 1826
-        "Lista de farmeo: %s, %d deseados.",  -- 1827
-        "Farmeo",  -- 1828
-        "%d más",  -- 1829
-        "Nada que farmear aún.",  -- 1830
-        "Una pila más",  -- 1831
-        "Quitar",  -- 1832
-        "Vaciar",  -- 1833
-        "Hecho",  -- 1834
-        "¿Quitar todo de la lista de farmeo?",  -- 1835
-        "Lista de farmeo: elegir / hecho",  -- 1836
-        "Lista de farmeo: añadir el objeto al que apuntas",  -- 1837
-        "Eso no está en la lista de farmeo.",  -- 1838
-        "La lista de farmeo está vacía.",  -- 1839
-        "Lista de farmeo: dónde se sitúa",  -- 1840
-        "la lista de farmeo a la izquierda de la lista de misiones, a su derecha o bajo sus misiones",  -- 1841
-        "la lista de farmeo junto a la lista de misiones: elige con el mando; add <objeto> [cuántos], remove <objeto>, clear, o left / right / bottom para su sitio",  -- 1842
-        "Porcentaje de amenaza",  -- 1843
-        "tu parte de la amenaza como número junto al icono de amenaza, en el marco del objetivo y en las placas de nombre",  -- 1844
-        "Número de salud",  -- 1845
-        "la salud restante, abreviada (12.3k), en la barra (no en las placas compactas: allí basta el porcentaje)",  -- 1846
-        "Tus perjuicios",  -- 1847
-        "tus perjuicios sobre la unidad, sobre su nombre, con su tiempo",  -- 1848
-        "Perjuicios de todos",  -- 1849
-        "los perjuicios que el juego marca para las placas de nombre de todos, no solo los tuyos",  -- 1850
-        "Beneficios del enemigo",  -- 1851
-        "los beneficios de un enemigo junto a sus perjuicios: los que importan (importantes, enfurecido o que puedes disipar o robar), o todos si Solo los efectos que importan está desactivado",  -- 1852
-        "Icono de control de masas",  -- 1853
-        "un icono grande con su tiempo cuando la unidad está aturdida, inmovilizada, aterrorizada...",  -- 1854
-        "Resplandor de amenaza",  -- 1855
-        "un icono de escudo y un brillo tras el nombre: rojo mientras te ataca, rojo y amarillo cuando estás a punto de atraerlo, amarillo y azul cuando lo estás perdiendo, azul cuando no está sobre ti",  -- 1856
-        "Marcador de misión",  -- 1857
-        "una marca dorada en las unidades que tus misiones aún necesitan",  -- 1858
-        "Animaciones de placas de nombre",  -- 1859
-        "las placas aparecen con fundido, la salud baja respira, el control de masas brilla",  -- 1860
-        "Pequeño",  -- 1861
-        "Normal",  -- 1862
-        "Grande",  -- 1863
-        "Nombre completo",  -- 1864
-        "Nombre corto",  -- 1865
-        "Sin nombre",  -- 1866
-        "Mínimo mini",  -- 1867
-        "Tamaño de las placas",  -- 1868
-        "lo grandes que son las barras de las placas de nombre: pequeñas y finas, normales o grandes (más anchas y altas)",  -- 1869
-        "Nombres en las placas",  -- 1870
-        "el nombre en una placa con barra de salud: completo, recortado u omitido (el marco del objetivo lo da completo; el nivel y el icono de clase se quedan). Una placa sin barra, la de un PNJ amistoso, siempre conserva su nombre",  -- 1871
-        "Aspecto de las placas",  -- 1872
-        "los interruptores de las placas de una vez. Completo: todo. Mínimo: sin barra de poder, hermandad ni título, nombres cortos. Mínimo mini: barras pequeñas con salud, tus perjuicios y los beneficios que importan, nivel y clase, sin nombre (lo tiene el marco del objetivo). La amenaza, el control y los lanzamientos llamativos siempre se quedan",  -- 1873
-        "Títulos de jugador",  -- 1874
-        "muestra el título de un jugador junto a su nombre",  -- 1875
-        "Hermandades y oficios de PNJ",  -- 1876
-        "una línea bajo el nombre: la hermandad del jugador o a qué se dedica el PNJ",  -- 1877
-        "Barras de amigos en combate",  -- 1878
-        "las placas de nombre amistosas muestran salud, poder y lanzamientos mientras esa unidad está en combate",  -- 1879
-        "Placas de nombre amistosas del propio juego",  -- 1880
-        "deja las placas amistosas (tu grupo, otros jugadores, PNJ amistosos) con el aspecto del juego; las nuestras solo en enemigos",  -- 1881
-        "Barras de poder",  -- 1882
-        "una barra fina de maná, ira o energía bajo la barra de salud",  -- 1883
-        "Objetivo del lanzamiento",  -- 1884
-        "a quién va dirigido un lanzamiento, junto al nombre del hechizo",  -- 1885
-        "Porcentaje de salud",  -- 1886
-        "el porcentaje de salud en la barra",  -- 1887
-        "Nombre en la placa de tu objetivo",  -- 1888
-        "desactivado: la placa de tu objetivo no muestra su nombre ni su nivel (los muestra el marco del objetivo)",  -- 1889
-        "Niveles en las placas de nombre",  -- 1890
-        "el nivel delante del nombre de un enemigo, coloreado según la dificultad",  -- 1891
-        "Placas de nombre compactas",  -- 1892
-        "placas de nombre de aproximadamente la mitad de ancho",  -- 1893
-        "Lanzamientos enemigos llamativos",  -- 1894
-        "el lanzamiento de un enemigo parpadea, se hincha y pulsa cada vez más rápido hasta completarse, para que puedas interrumpirlo a tiempo",  -- 1895
-        "Iconos de clase en las placas",  -- 1896
-        "el icono de clase de un jugador delante de su nombre, amigo o enemigo",  -- 1897
-        "Lo que hacen los PNJ, como iconos",  -- 1898
-        "un icono sobre los PNJ amistosos que ofrecen algo: una bolsa sobre los vendedores, un yunque sobre los herreros que reparan, un libro sobre los instructores... (los iconos del propio juego; se ven aunque la placa espere a que la señales)",  -- 1899
-        "PNJ amistosos solo al apuntarlos",  -- 1900
-        "las placas de los PNJ amistosos (vendedores, dadores de misiones, habitantes) solo se muestran mientras los apuntas, como su descripción",  -- 1901
-        "Nombres sobre las cosas con las que puedes interactuar",  -- 1902
-        "un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: quedan sin nombre, el aviso del propio juego ya dice qué son)",  -- 1903
-        "Minipanel de nombre",  -- 1904
-        "esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; la opción del juego decide si tienen placa)",  -- 1905
-        "Placas de nombre del grupo en mazmorras: solo nombres",  -- 1906
-        "dentro de una mazmorra o banda el juego dibuja él mismo las placas de nombre de los jugadores amistosos y los addons no pueden cambiarlas: allí se ajustan las opciones propias del juego para mostrarlas como nombres con el color de clase y sin barras, como las nuestras, y las barras del juego vuelven mientras luchas (si las barras de amigos en combate están activadas); todo se restaura al salir",  -- 1907
-        "Placas de nombre del grupo en mazmorras: ocultas",  -- 1908
-        "dentro de una mazmorra o banda, apagar del todo las placas de nombre del juego para los jugadores amistosos (y dejarlas como las tenías al salir)",  -- 1909
-        "muestra lo que da el juego para el nombre de tu objetivo (para solucionar problemas)",  -- 1910
-        "lista las placas de nombre en pantalla y si llevan nuestro aspecto (para solucionar problemas)",  -- 1911
-        "Bueno, veamos.",  -- 1912
-        "Ay, menudo montón.",  -- 1913
-        "A ver, a ver...",  -- 1914
-        "Elune, dame paciencia.",  -- 1915
-        "Por los naaru, qué revoltijo.",  -- 1916
-        "Maldita mochila.",  -- 1917
-        "Mochila ordenada, mochila ligera.",  -- 1918
-        "Bah. Demasiados trastos.",  -- 1919
-        "Peso muerto, todo esto.",  -- 1920
-        "Paciencia. La Madre Tierra provee.",  -- 1921
-        "Eh, ¿qué tenemos aquí, man?",  -- 1922
-        "Qué desorden. Impropio.",  -- 1923
-        "El tiempo es oro. Contemos.",  -- 1924
-        "Desorden. Así no puede ser.",  -- 1925
-        "Demasiado peso. Al viento le gusta quien viaja ligero.",  -- 1926
-        "Sí, con esto basta.",  -- 1927
-        "Gracias a Elune.",  -- 1928
-        "La Luz provee.",  -- 1929
-        "Hrm. Suficiente.",  -- 1930
-        "Hm. Basta para pelear.",  -- 1931
-        "Viajo ligero. Bien.",  -- 1932
-        "Aceptable. Apenas.",  -- 1933
-        "Todo catalogado. Bien.",  -- 1934
-        "Lo bastante ligero para el viento. Bien.",  -- 1935
-        "No queda ni un hueco. La basura daría %s: venderla hace sitio.",  -- 1936
-        "No queda ni un hueco. Lo que no necesite en el camino puede esperar en el banco.",  -- 1937
-        "Basura: %d, vale %s aquí. X vende lo que he elegido; Venta inteligente se lo lleva todo.",  -- 1938
-        "%d de estos van al banco: allí hay más iguales, o los marqué. Depositar los guarda.",  -- 1939
-        "Solo quedan %d huecos. La basura daría %s en cualquier vendedor.",  -- 1940
-        "Solo quedan %d huecos. Hora de vender o guardar en el banco unas cuantas cosas.",  -- 1941
-        "Nuevo desde la última vez: %d. El punto dorado marca cada uno.",  -- 1942
-        "Vale la pena vender: %d. El filtro Vender los reúne, y cada descripción dice dónde se paga más.",  -- 1943
-        "Basura: %d, vale %s. Para el próximo vendedor.",  -- 1944
-        "Solo lo esencial. Nada que valga la pena vender.",  -- 1945
-        "Todo en orden, y %d huecos libres.",  -- 1946
-        "Tu equipo está reparado: %s.",  -- 1947
-        "Puedo reparar tu equipo por %s; una pieza rota no te da ni armadura ni atributos.",  -- 1948
-        "Tus bolsas están llenas. Me quedo %d cosas por %s: Venta inteligente, y vuelves a tener sitio.",  -- 1949
-        "Te doy %s por %d cosas: la basura y lo que la casa de subastas no pagaría mejor. Venta inteligente, y listo.",  -- 1950
-        "Quédate los %d que quiere la casa de subastas: paga %s más que yo.",  -- 1951
-        "Tus bolsas están llenas. Véndeme algo antes de comprar.",  -- 1952
-        "Nada en tus bolsas por lo que pagaría bien. Echa un vistazo a mi mercancía.",  -- 1953
-        "%d de lo que llevas va aquí: guardo más iguales, o los marcaste. Depositar los guarda.",  -- 1954
-        "Guardo más de %d cosas que llevas. Retirar rellena tus bolsas antes de partir.",  -- 1955
-        "Tus bolsas están casi llenas. Déjame lo que no necesites en el camino.",  -- 1956
-        "Todo a salvo conmigo, y tus bolsas tienen %d huecos libres.",  -- 1957
-        "Hoy no hay nada para ti. Lo he mirado dos veces.",  -- 1958
-        "Cartas para ti: %d, sin nada adjunto. Léelas cuando quieras.",  -- 1959
-        "Cartas para ti: %d. Dentro: %s.",  -- 1960
-        "Recogerlo todo las vacía de una vez.",  -- 1961
-        "Contra reembolso: %d. Esas las abres y pagas tú.",  -- 1962
-        "Tus bolsas están llenas: los objetos esperan en sus cartas.",  -- 1963
-        "¿Adónde? Señala un lugar y te diré cuánto dura el viaje.",  -- 1964
-        "%s: unos %s según el mapa. Esa ruta aún no la has volado.",  -- 1965
-        "%s: unos %s, según tu último vuelo allí.",  -- 1966
-        "%s: aún no sé decirte cuánto. Vuélalo una vez y lo sabré.",  -- 1967
-        "Se han escapado %d. Esta agua pide más habilidad de la que tengo: el cebo ayuda, y una caña mejor también.",  -- 1968
-        "No hay cebo en el anzuelo. Suma a mi habilidad, y así se escapan menos.",  -- 1969
-        "El cebo casi se ha acabado. Otro en el anzuelo mantiene mi habilidad.",  -- 1970
-        "Peces de aquí que aún no he pescado: %d. A seguir lanzando.",  -- 1971
-        "He pescado todos los peces de esta agua. A otro sitio, entonces.",  -- 1972
-        "Aún no he pescado nada. El primer pez de cada agua va aquí.",  -- 1973
-        "Especies pescadas: %d. Cada agua esconde algunas más: el panel de pesca muestra un ? por cada una que no he pescado allí.",  -- 1974
-        "Especies pescadas: %d. Cada agua tiene sus propios peces.",  -- 1975
-        "Descansado junto al fuego: los próximos %d de experiencia por muertes valen el doble.",  -- 1976
-        "Sin descanso acumulado. Una noche en una posada o en una ciudad, y las muertes dan el doble de experiencia un rato.",  -- 1977
-        "«%s»",  -- 1978
-        "Vaya, vaya, ¿qué tenemos aquí?",  -- 1979
-        "¡Por la Luz, uno nuevo!",  -- 1980
-        "Och, ¿y tú qué eres?",  -- 1981
-        "¡Sí, señor, un hallazgo nuevo!",  -- 1982
-        "¡Uuh! ¡Un espécimen nuevo!",  -- 1983
-        "¡Fascinante! ¿Viene con manual?",  -- 1984
-        "Por la luz de Elune, ¿qué eres?",  -- 1985
-        "Las profundidades aún tienen algo que mostrarme.",  -- 1986
-        "¡La Luz me muestra algo nuevo!",  -- 1987
-        "¡Ah! No nos conocíamos, pequeñín.",  -- 1988
-        "Hum. A este no lo conozco.",  -- 1989
-        "Vaya, vaya. Un recién llegado.",  -- 1990
-        "¡Ah, un amigo nuevo! Bienvenido, bienvenido.",  -- 1991
-        "Cada estanque guarda una sorpresa.",  -- 1992
-        "¡Ja! Un enemigo nuevo. Un combate corto.",  -- 1993
-        "Espíritus, ¿qué es esto?",  -- 1994
-        "Arrancado de las profundidades. Conozco la sensación.",  -- 1995
-        "Uno nuevo. Tranquilo, estar muerto no es para tanto.",  -- 1996
-        "Una cara nueva salida del agua. Saludos, pequeñín.",  -- 1997
-        "La Madre Tierra aún tiene cosas que mostrarme.",  -- 1998
-        "¡Nunca había visto uno como tú en mi anzuelo, mon!",  -- 1999
-        "¿Qué me mandan ahora los loa?",  -- 2000
-        "¿Oh? Algo que no había visto.",  -- 2001
-        "Qué exótico. Y qué mojado.",  -- 2002
-        "¡Mercancía nueva! ¿Cuánto darán por ella?",  -- 2003
-        "Nunca había visto uno. No hace falta que nadie lo sepa.",  -- 2004
-        "Sin registrar, hasta ahora. Eso voy a corregirlo.",  -- 2005
-        "Un espécimen nuevo. Los archivos lo querrán.",  -- 2006
-        "Algo que aún no conozco. Los vientos siguen enseñando.",  -- 2007
-        "El viento me ha traído al agua adecuada.",  -- 2008
-        "¡Con eso come toda la aldea!",  -- 2009
-        "¡Esto es digno de la mesa del rey!",  -- 2010
-        "¡Och, mira qué tamaño tiene!",  -- 2011
-        "¡Por la forja, esto es pieza de museo!",  -- 2012
-        "¡Extraordinario! ¡Mi báscula no está hecha para esto!",  -- 2013
-        "¡Nuevo récord! ¡Voy a necesitar una red más grande!",  -- 2014
-        "La luz de Elune me sonríe.",  -- 2015
-        "Una criatura magnífica. Claro que ha venido a mí.",  -- 2016
-        "¡Por los naaru, es magnífico!",  -- 2017
-        "Un gran regalo. Doy las gracias.",  -- 2018
-        "¡Caray, qué monstruo!",  -- 2019
-        "Eso sí que es una buena captura.",  -- 2020
-        "¡Jo, jo! ¡Ese es un banquete él solo!",  -- 2021
-        "¡Ten paciencia y mira lo que llega!",  -- 2022
-        "¡Un rival digno!",  -- 2023
-        "Ha luchado con honor. Nos alimentará bien.",  -- 2024
-        "Vaya. Casi he sentido algo.",  -- 2025
-        "Mira eso. A algo le iba muy bien ahí abajo.",  -- 2026
-        "La Madre Tierra está generosa hoy.",  -- 2027
-        "Esto merece una pipa tranquila de flor de paz.",  -- 2028
-        "¡Uoh, mon! ¡Qué grandote e'!",  -- 2029
-        "Los loa e'tán generosos. Van a querer algo a cambio.",  -- 2030
-        "Esto sí que está a mi altura.",  -- 2031
-        "Magnífico. Naturalmente.",  -- 2032
-        "¡Chachín! ¡Mirad qué tamaño!",  -- 2033
-        "¡Y cuando lo cuente, será el doble de grande!",  -- 2034
-        "Excepcional. Y ningún espíritu ha tenido que dármelo.",  -- 2035
-        "Extraordinario. Nuestros eruditos lo envidiarían.",  -- 2036
-        "¡Un gran regalo! Por este quedo en deuda con el viento.",  -- 2037
-        "¡Mirad eso! Una deuda que pagaré con gusto.",  -- 2038
-        "¡Y se acabó!",  -- 2039
-        "¡La Luz está con nosotros!",  -- 2040
-        "¡Ja! ¡Al suelo, y ahí te quedas!",  -- 2041
-        "¡Esto merece una ronda de cerveza!",  -- 2042
-        "Hipótesis confirmada: ¡ganamos!",  -- 2043
-        "¡Prueba completada! ¡Casi sin explosiones!",  -- 2044
-        "La luz de Elune te ha juzgado.",  -- 2045
-        "Está hecho. Nunca hubo verdadera duda.",  -- 2046
-        "¡La Luz prevalece!",  -- 2047
-        "Se acabó. Que no vuelva a molestar a nadie.",  -- 2048
-        "Esta vez quédate en el suelo.",  -- 2049
-        "Se acabó la caza.",  -- 2050
-        "¡Buen combate! A ver, ¿quién tiene hambre?",  -- 2051
-        "Suelta el aire. Ya ha terminado.",  -- 2052
-        "¡Victoria! ¡Lok'tar!",  -- 2053
-        "Has luchado bien. Muere con honor.",  -- 2054
-        "Quédate muerto. A algunos no nos dejaron.",  -- 2055
-        "Bienvenido al otro lado. Al olor te acostumbras.",  -- 2056
-        "Camina ahora con los ancestros.",  -- 2057
-        "Está hecho. Que la tierra descanse.",  -- 2058
-        "¡Quédate ahí, mon, y llévate tu mal juju!",  -- 2059
-        "Los loa lo han vi'to. E'pero que les haya gu'tado.",  -- 2060
-        "Impecable. Como cabía esperar.",  -- 2061
-        "Qué tedio. ¿El siguiente?",  -- 2062
-        "¡Ja! ¿Habéis VISTO eso?",  -- 2063
-        "¡Envase pequeño, final a lo grande!",  -- 2064
-        "Destreza y estudio. No nos hizo falta nada más.",  -- 2065
-        "Otra prueba de lo que podemos lograr por nuestra cuenta.",  -- 2066
-        "Los vientos estaban con nosotros. Se lo debemos.",  -- 2067
-        "Está hecho. Dad al viento lo que le corresponde.",  -- 2068
-        "¡Por la Luz, mirad esto!",  -- 2069
-        "¡Con esto pasamos el invierno!",  -- 2070
-        "¡Och, esto sí que es un tesorillo!",  -- 2071
-        "¡Sí, señor, ha valido la pena cavar!",  -- 2072
-        "Uuh, ¿qué hay dentro? ¿Qué hay dentro?",  -- 2073
-        "¡Una caja sorpresa! ¡Mis favoritas!",  -- 2074
-        "Lo que otros pierden, Elune lo revela.",  -- 2075
-        "Bien escondido. No lo suficiente.",  -- 2076
-        "¡Una bendición inesperada!",  -- 2077
-        "Lo que alguien perdió. Que tenga buen uso.",  -- 2078
-        "Hum. Esto lo olí venir.",  -- 2079
-        "A ver qué merecía la pena esconder.",  -- 2080
-        "¡Uh, un regalo! ¿Para mí?",  -- 2081
-        "Cada caja guarda una historia. Algunas guardan chucherías.",  -- 2082
-        "¡Botín! Bien.",  -- 2083
-        "Cógelo. Quien lo dejó no pudo conservarlo.",  -- 2084
-        "El anterior dueño no se queja.",  -- 2085
-        "Un regalo de los queridos difuntos. No voy a decir que no.",  -- 2086
-        "Tomemos solo lo que necesitemos.",  -- 2087
-        "Que quien dejó esto descanse en paz.",  -- 2088
-        "¡Uuh, cómo brilla! E'pero que no e'té maldito, mon.",  -- 2089
-        "Nadie deja botín de gratis. Cuida tu e'palda.",  -- 2090
-        "Por fin, algo con gusto.",  -- 2091
-        "Tiene polvo. Aun así, me lo quedo.",  -- 2092
-        "¡Premio gordo! Digo... un hallazgo muy modesto.",  -- 2093
-        "Comisión por encontrarlo: ¡todo!",  -- 2094
-        "Perdido por otros. Recuperado por quien sabe mirar.",  -- 2095
-        "Veamos qué pasaron por alto buscadores menores.",  -- 2096
-        "¡El viento guía, y mirad lo que hay!",  -- 2097
-        "Un regalo del camino. Recuerda dar algo a cambio.",  -- 2098
-        "Habrá que recordar de dónde ha salido.",  -- 2099
-        "Otra página para el diario.",  -- 2100
-        "Pesa mucho para su especie. Este ha comido bien.",  -- 2101
-        "Uno grande. Ha discutido como es debido.",  -- 2102
-        "No se ven muchos de ese tamaño.",  -- 2103
-        "Mis brazos lo han notado.",  -- 2104
-        "Apenas valía el cebo. A sus amigos puede decirles que era más grande.",  -- 2105
-        "Uno pequeño. En una temporada más habría sido una buena captura.",  -- 2106
-        "Pequeño, pero cuenta.",  -- 2107
-        "Más promesa que pez.",  -- 2108
-        "Los pargos tienen mandíbulas de cuidado. Ojo con los dedos en el anzuelo.",  -- 2109
-        "Los bagres tantean el fondo con sus bigotes. El agua turbia no les estorba.",  -- 2110
-        "Las anguilas son puro músculo y baba. Sacarlas del anzuelo es otra pelea.",  -- 2111
-        "El salmón nada contra corriente. ¿Es terquedad, o es que sabe el camino a casa?",  -- 2112
-        "A la trucha le gusta el agua fría, clara y corriente, y se espanta de una sombra.",  -- 2113
-        "El bacalao es comida honrada: sencilla, llena y en salazón aguanta mucho.",  -- 2114
-        "Donde hay una caballa suele haber un banco entero.",  -- 2115
-        "Los atunes están hechos para la velocidad. Ese no ha dejado de tirar.",  -- 2116
-        "Morralla. Aun así, una sartén llena da para comer.",  -- 2117
-        "Las langostas, más que picar, se agarran y no sueltan.",  -- 2118
-        "Calamar. Cuidado con la tinta.",  -- 2119
-        "Las lubinas pelean duro y saltan cuando pueden.",  -- 2120
-        "Estos no salen del agua tranquila. ¿Sabrán algo que los demás no saben?",  -- 2121
-        "La fuerza que tiene se nota al final del sedal.",  -- 2122
-        "Mientras el sedal está en el agua, no hay nada más que decidir.",  -- 2123
-        "¿Cuánto tiempo llevo aquí de pie?",  -- 2124
-        "Agua tranquila. Tiempo para pensar.",  -- 2125
-        "¿Qué más habrá ahí abajo?",  -- 2126
-        "¿Quién más habrá echado el sedal desde este sitio?",  -- 2127
-        "¿Un lance más, o de vuelta al camino?",  -- 2128
-        "No es un pez. Puede que alguien lo eche de menos.",  -- 2129
-        "El agua devuelve de todo.",  -- 2130
-        "Eso llevaba tiempo ahí abajo.",  -- 2131
-        "No es lo que buscaba. ¿Cómo habrá llegado ahí abajo?",  -- 2132
-        "Alguien dejó esto aquí. ¿Pensaba volver?",  -- 2133
-        "¿Quién habrá guardado esto, y qué habrá sido de esa persona?",  -- 2134
-        "¿Cuánto tiempo llevará esto aquí?",  -- 2135
-        "¿Seguirá siendo de alguien?",  -- 2136
-        "Cada tapa cerrada es una pregunta.",  -- 2137
-        "Ha valido la pena parar.",  -- 2138
-        "¿Por qué dejaría alguien algo así?",  -- 2139
-        "Alguien tiene que haberlo echado de menos.",  -- 2140
-        "Esto ha subido del fondo. ¿A quién se le caería?",  -- 2141
-        "Una caja en el sedal. ¿Qué habrá dentro?",  -- 2142
-        "Se acerca la lluvia. En una hora el camino será puro barro.",  -- 2143
-        "Las primeras gotas. En algún sitio un granjero se alegra.",  -- 2144
-        "Lluvia. De pronto todo huele a tierra mojada.",  -- 2145
-        "Ha empezado a llover. ¿Quién tiene aquí un techo bajo el que meterse?",  -- 2146
-        "Lluvia sobre las hojas, y luego sobre todo lo demás.",  -- 2147
-        "Menudo chaparrón. Apenas se oye nada más.",  -- 2148
-        "Llueve a cántaros. Cada sendero es ahora un arroyo.",  -- 2149
-        "Todo empapado en un minuto. ¿Quedará algo seco en estas bolsas esta noche?",  -- 2150
-        "Una tormenta de verdad. Los animales se han callado.",  -- 2151
-        "Nieve, cayendo suave. El mundo se queda en silencio bajo ella.",  -- 2152
-        "Copos de nieve en la manga. Dicen que no hay dos iguales.",  -- 2153
-        "Está nevando. Ahora será fácil seguir huellas, y que te sigan a ti.",  -- 2154
-        "Nieve en el viento. ¿Cuánto frío hará aquí de noche?",  -- 2155
-        "Cae la nieve. Todo parece más nuevo debajo.",  -- 2156
-        "Una ventisca de verdad. Apenas se ve a unos pasos.",  -- 2157
-        "La nieve viene de lado. ¿Dónde se resguarda la gente aquí?",  -- 2158
-        "Blanco por todas partes. ¿Por dónde iba el camino?",  -- 2159
-        "Arena en el viento. Se mete en todo.",  -- 2160
-        "Llega una tormenta de arena. Ojos abajo, boca cerrada.",  -- 2161
-        "Ya tengo arena entre los dientes. ¿Cómo lo aguanta la gente de aquí?",  -- 2162
-        "El horizonte se ha vuelto pardo. Viene arena.",  -- 2163
-        "Ha parado de llover. Todo gotea y brilla.",  -- 2164
-        "Escampa. El aire huele a limpio.",  -- 2165
-        "Se acabó la lluvia. Ahora los charcos tienen el cielo dentro.",  -- 2166
-        "Las nubes se abren. Menudo remojón.",  -- 2167
-        "Ha dejado de nevar. Ni un ruido en ninguna parte.",  -- 2168
-        "Ya nieva menos. Ahora se verá cada pisada.",  -- 2169
-        "Ya no nieva. Pero el frío se queda.",  -- 2170
-        "La arena se ha asentado. El horizonte ha vuelto.",  -- 2171
-        "El viento ha amainado. Medio desierto se me ha metido en las botas.",  -- 2172
-        "La tormenta de arena ha pasado. Todo está un tono más amarillo.",  -- 2173
-        "Una caverna de fuego justo bajo Orgrimmar. ¿Pensarán en ello los de arriba?",  -- 2174
-        "El Filo Ardiente se ha instalado aquí abajo, con toda una ciudad encima.",  -- 2175
-        "Los Defias convirtieron una vieja mina en guarida, con sitio para un barco.",  -- 2176
-        "Tanto excavar, y al final sirve de refugio a los Defias.",  -- 2177
-        "Un druida vino a sanar la tierra a través del Sueño Esmeralda. Estas cuevas muestran cómo salió.",  -- 2178
-        "Toda esta agua bajo los secos Baldíos. No es raro que alguien pensara que la sanación podía empezar aquí.",  -- 2179
-        "Arugal invocó a los huargen, y arrasaron este castillo.",  -- 2180
-        "Un castillo entero en Argénteos, y los huargen mandan en él.",  -- 2181
-        "Esto fue un templo de Elune, antes de que se lo quedaran el agua y cosas peores.",  -- 2182
-        "El Martillo Crepuscular eligió un templo hundido para reunirse. Nunca escogen un sitio alegre.",  -- 2183
-        "Una prisión en pleno Ventormenta, y los presos se hicieron con ella.",  -- 2184
-        "Qué raro pensar que justo encima hay calles de lo más corriente.",  -- 2185
-        "Aquí los gnomos perdieron su ciudad entera. Cada máquina rota fue el trabajo de alguien.",  -- 2186
-        "Los troggs subieron desde abajo, y lo que debía detenerlos envenenó la ciudad.",  -- 2187
-        "Para los jabaespines estas espinas son sagradas. ¿Cómo nos verán, entrando así?",  -- 2188
-        "Cuentan que estas espinas crecieron donde cayó el semidiós Agamaggan.",  -- 2189
-        "Otra vez espinas de jabaespín, y muertos que se agitan entre ellas. La Plaga ha llegado hasta aquí.",  -- 2190
-        "Alguien ha estado alzando muertos en tierra sagrada para los jabaespines.",  -- 2191
-        "La Cruzada Escarlata nació para combatir a la Plaga. ¿Cuándo empezó a verla en todo el mundo?",  -- 2192
-        "Estas salas son tan grandiosas como cualquier capilla. ¿Qué se predica ahora en ellas?",  -- 2193
-        "Los titanes dejaron este lugar mucho antes de los reinos de hoy. ¿Quién habrá pasado por aquí desde entonces?",  -- 2194
-        "Los enanos excavan aquí en busca de respuestas sobre su origen.",  -- 2195
-        "Los trols Furiarena han conservado esta ciudad durante más tormentas de arena de las que nadie ha contado.",  -- 2196
-        "Una ciudad trol en pleno Tanaris, y el desierto aún no se la ha tragado.",  -- 2197
-        "Para los centauros este lugar es sagrado. Su historia empezó aquí abajo.",  -- 2198
-        "Si el viejo relato es cierto, todo centauro desciende de Zaetar y Theradras.",  -- 2199
-        "Los Atal'ai alzaron este templo para Hakkar. Por algo acabó hundido en el pantano.",  -- 2200
-        "El vuelo verde hundió este lugar, y aún lo vigila.",  -- 2201
-        "Toda una ciudad Hierro Negro dentro de la montaña. ¿Cuánto se tardará en aprender todos sus caminos?",  -- 2202
-        "Aquí abajo los Hierro Negro responden ante Ragnaros, les guste o no.",  -- 2203
-        "Orcos y dragones negros, y todos quieren la misma montaña.",  -- 2204
-        "Aquí arriba Rend Puño Negro se hace llamar Jefe de Guerra. No todos los orcos estarían de acuerdo.",  -- 2205
-        "Esto fue una ciudad de elfos de la noche. En lo que queda malviven ogros y sátiros.",  -- 2206
-        "Tanto saber antiguo, y ahora los ogros tienen un rey entre las ruinas.",  -- 2207
-        "Una escuela de nigromancia bajo Castel Darrow. ¿Quién se apunta a unas clases así?",  -- 2208
-        "Estas tierras fueron de la familia Barov. ¿Qué dirían de ellas ahora?",  -- 2209
-        "Esto fue una ciudad viva. Arthas se encargó de que no volviera a serlo.",  -- 2210
-        "Parte de la ciudad aún arde. Hay historias que no acaban: siguen en rescoldo.",  -- 2211
-        "Todo este fuego, y Ragnaros en su corazón.",  -- 2212
-        "Un dragón negro no entrega su guarida por las buenas.",  -- 2213
-        "Una cosa menos acechando en la oscuridad.",  -- 2214
-        "¿Qué estaría guardando, y para quién?",  -- 2215
-        "¿Alguien lo echará de menos?",  -- 2216
-        "Ahí termina su historia. ¿Cómo empezaría?",  -- 2217
-        "%s. Merece la pena echar un buen vistazo.",  -- 2218
-        "%s. ¿Quién tendrá aquí su hogar, y qué le parecerá?",  -- 2219
-        "%s. Ojo avizor: cada lugar tiene sus propios problemas.",  -- 2220
-        "%s. ¿Qué historias contarán de un sitio así?",  -- 2221
-        "«%s», hecho. Eso no era un simple recado.",  -- 2222
-        "«%s» ya está. ¿Habrá merecido lo que ha costado?",  -- 2223
-        "«%s», terminado. Alguien tiene hoy un día mejor.",  -- 2224
-        "«%s», hecho. ¿Qué será de esa gente ahora?",  -- 2225
-        "Con este van %d como él en mi diario.",  -- 2226
-        "El primero así de mi diario salió de: %s.",  -- 2227
-        "El más pesado así que tengo sigue siendo de %s, pescado en: %s.",  -- 2228
-        "Ya van %d como este desde que llegué a estas aguas.",  -- 2229
-        "Se han escapado %d desde que empecé aquí. Este no.",  -- 2230
-        "Captura número %d para el diario.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Uno nuevo para mi diario.",  -- 2234
-        "Mi mejor marca era %s.",  -- 2235
-        "Ya van %d hallazgos así desde que llevo la cuenta.",  -- 2236
-        "%s ha caído.",  -- 2237
-        "%s otra vez. Con esta van %d veces.",  -- 2238
-        "Este combate me lo conozco. Con esta van %d veces.",  -- 2239
-        "hoy mismo, más temprano",  -- 2240
-        "ayer",  -- 2241
-        "hace unos días",  -- 2242
-        "hace cosa de una semana",  -- 2243
-        "hace unas semanas",  -- 2244
-        "hace meses",  -- 2245
-        "De vuelta en %s. La última vez fue %s.",  -- 2246
-        "%s otra vez. Estuve aquí por última vez %s.",  -- 2247
-        "Aquí de nuevo: %s. Pasé por última vez %s.",  -- 2248
-        "De vuelta en %s. La última vez fue %s, y entonces era de nivel %d.",  -- 2249
-        "%s otra vez. Estuve aquí por última vez %s, con nivel %d.",  -- 2250
-        "Trabajé bastante para la gente de aquí.",  -- 2251
-        "Hice unos cuantos encargos para la gente de aquí.",  -- 2252
-        "Hice un encargo para la gente de aquí.",  -- 2253
-        "Y pasé un buen rato pescando.",  -- 2254
-        "%s. Capturas de aquí en mi diario: %d.",  -- 2255
-        "%s: %d encargos hechos aquí desde que llevo la cuenta.",  -- 2256
-        "Comentarios de tu personaje",  -- 2257
-        "de vez en cuando tu personaje tiene algo que decir sobre una captura, un cofre, un jefe de mazmorra, un lugar nuevo, un cambio de tiempo o una misión terminada: en voz alta con el habla de su pueblo, o en un pensamiento callado y llano. Solo en pantalla, nunca en el chat y nunca en combate. Necesita la narración activada",  -- 2258
-        "%d absorbido",  -- 2259
-        "Lista a la derecha",  -- 2260
-        "Uno en el centro",  -- 2261
-        "%d sanaciones críticas",  -- 2262
-        "%d críticos",  -- 2263
-        "Sentencia",  -- 2264
-        "Grandes momentos: dónde",  -- 2265
-        "un bloque justo encima de los avisos de reutilización a la derecha de tu personaje, el más reciente junto a ellos y los anteriores subiendo por encima mientras se desvanecen, o uno a la vez en el centro",  -- 2266
-        "muestra cómo se ve y se siente un gran momento",  -- 2267
-        "Por ahora las historias solo están escritas en inglés.",  -- 2268
-        "Las historias están desactivadas: /cchud stories on (también necesitan la narración activada).",  -- 2269
-        "Las historias esperan a que salgas de combate.",  -- 2270
-        "Ahora mismo no le viene ninguna historia a la cabeza.",  -- 2271
-        "Las historias quedan aplazadas media hora. /cchud story cuenta una antes.",  -- 2272
-        "Historia: pausar, seguir o contar una ahora",  -- 2273
-        "Historia: ahora no",  -- 2274
-        "Aún no se ha mostrado nada que marcar.",  -- 2275
-        "Marcado: %s",  -- 2276
-        "Por ahora no hay nada más que pensar sobre este lugar.",  -- 2277
-        "Este personaje ya no ha oído ninguna de las historias.",  -- 2278
-        "Ensayo de historias: activado. Las historias llegan mucho antes, también a pie, y cada una se anota para releerla. /cchud storytest flag <una nota> marca la última; /cchud storytest off lo termina.",  -- 2279
-        "Ensayo de historias: desactivado. Las historias vuelven a su ritmo habitual.",  -- 2280
-        "El ensayo de historias está activado: /cchud storytest off lo termina.",  -- 2281
-        "pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora",  -- 2282
-        "detiene la historia que se está contando y aplaza las historias media hora",  -- 2283
-        "probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas",  -- 2284
-        "Elige una de estas recompensas:",  -- 2285
-        "Recompensas",  -- 2286
-        "Adiós",  -- 2287
-        "Vale",  -- 2288
-        "Aceptar",  -- 2289
-        "Rechazar",  -- 2290
-        "Objetos necesarios:",  -- 2291
-        "Continuar",  -- 2292
-        "Completar misión",  -- 2293
-        "Elige primero tu recompensa.",  -- 2294
-        "Pausa",  -- 2295
-        "Siguiente",  -- 2296
-        "Objetivos de la misión",  -- 2297
-        "%d de experiencia",  -- 2298
-        "Reanudar",  -- 2299
-        "conseguida",  -- 2300
-        "conseguida con otro objeto",  -- 2301
-        "aún no conseguida",  -- 2302
-        "Apariencia",  -- 2303
-        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2304
-        "Revisando tu colección...",  -- 2305
-        "Tu atuendo vuelve a estar como antes.",  -- 2306
-        "%s: %d de %d piezas puestas.",  -- 2307
-        "%d no se pudieron poner en este atuendo.",  -- 2308
-        "Un conjunto completo",  -- 2309
-        "Un conjunto del que tienes piezas",  -- 2310
-        "%d conjuntos completos",  -- 2311
-        "%d conjuntos de los que tienes piezas",  -- 2312
-        "no puedes llevarlo",  -- 2313
-        "falta",  -- 2314
-        "Las %d piezas",  -- 2315
-        "%d de %d piezas",  -- 2316
-        "Falta: %s",  -- 2317
-        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2318
-        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2319
-        "Deshacer",  -- 2320
-        "Ver todos los conjuntos",  -- 2321
-        "Solo conjuntos completos",  -- 2322
-        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2323
-        "Borrar",  -- 2324
-        "Apunta primero a un conjunto personalizado.",  -- 2325
-        "%s  Borrar conjunto personalizado",  -- 2326
+        "Visto caer %d veces",  -- 1610
+        "Misión %d",  -- 1611
+        "Jefes",  -- 1612
+        "Aún no se ha visto caer nada",  -- 1613
+        "Misiones",  -- 1614
+        "Todas las mazmorras",  -- 1615
+        "Pulsa para ver su mapa",  -- 1616
+        "Mazmorras en la lista de mapas del juego (experimental)",  -- 1617
+        "experimental: añade las mazmorras al menú de mapas del propio juego, la lista que abre cada paso de la ruta del mapa del mundo, bajo sus zonas (la de Kalimdor muestra entonces también sus mazmorras). Espera hasta que hayas abierto una de esas listas una vez con el HUD cargado. Si el juego empieza a rechazar cosas después de usarlo, desactívalo y avisa",  -- 1618
+        "%d%% de venderse",  -- 1619
+        "Se va seguro (%d%%)",  -- 1620
+        "Eso se vende solo (%d%%)",  -- 1621
+        "Creo que se venderá (%d%%)",  -- 1622
+        "Debería encontrar comprador (%d%%)",  -- 1623
+        "Mitad y mitad (%d%%)",  -- 1624
+        "Puede salir de cualquier manera (%d%%)",  -- 1625
+        "Es un poco de apuesta (%d%%)",  -- 1626
+        "Puede que tarde un rato (%d%%)",  -- 1627
+        "Yo no contaría con ello (%d%%)",  -- 1628
+        "Lo veo difícil, amigo (%d%%)",  -- 1629
+        "+%s más que un vendedor",  -- 1630
+        "aún no se conoce el precio",  -- 1631
+        "un vendedor paga lo mismo",  -- 1632
+        "pon a la venta los %d que llevas",  -- 1633
+        "no llevas ninguno: fabrica más, %s cada uno tras los materiales",  -- 1634
+        "no llevas ninguno: consigue más",  -- 1635
+        "%d de %d subastas vendidas",  -- 1636
+        "unos %s ganados",  -- 1637
+        "Sigue vendiéndolo",  -- 1638
+        "Se vende despacio",  -- 1639
+        "pide menos, o pon menos de una vez",  -- 1640
+        "Deja de ponerlo",  -- 1641
+        "los depósitos cuestan más de lo que da",  -- 1642
+        "el resto puede seguir a la venta",  -- 1643
+        "Demasiado pronto para saberlo",  -- 1644
+        "El Corredor",  -- 1645
+        "Mercado",  -- 1646
+        "cada moneda contada, amigo",  -- 1647
+        "No hay nada en tus bolsas que se pueda vender aquí.",  -- 1648
+        "Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.",  -- 1649
+        "Cada visita una vela: verde cerró más alto, rojo más bajo",  -- 1650
+        "30 días, el más bajo del día: verde sube, rojo baja",  -- 1651
+        "Aún no hay historial de precios: lee la casa de subastas durante unos días.",  -- 1652
+        "Solo un día de precios: la línea crece cada día que visitas la casa de subastas.",  -- 1653
+        "Pediría %s cada uno",  -- 1654
+        "Pido %s cada uno, %s por los %d que sueltas; %d se quedan contigo",  -- 1655
+        "Pide %s cada uno, %s por los %d",  -- 1656
+        "Más bajo",  -- 1657
+        "leído %s",  -- 1658
+        "Habitual",  -- 1659
+        "7 días: de %s a %s",  -- 1660
+        "En venta: %d subastas, %d objetos",  -- 1661
+        "cada uno",  -- 1662
+        "%s cada uno, %s por los %d",  -- 1663
+        "Pusiste %d aquí, %d subastas vendidas",  -- 1664
+        "No se conoce ningún precio: lee primero la casa de subastas.",  -- 1665
+        "%d volvieron sin venderse",  -- 1666
+        "Nada en tus bolsas que vender aquí.",  -- 1667
+        "Hoy nada se vende mejor aquí que en un vendedor; %d quizá, con paciencia.",  -- 1668
+        "Lo mejor primero: %d se venden mejor aquí que en un vendedor, %d más con paciencia.",  -- 1669
+        "Bolsas vacías, amigo. Tráeme algo que vender.",  -- 1670
+        "Hoy nada supera al vendedor. %d quizá, con un poco de paciencia.",  -- 1671
+        "Nada de ganancia segura en estas bolsas, amigo. %d pagarían si esperas.",  -- 1672
+        "Lo mejor arriba: %d aquí superan a cualquier vendedor, %d más para los pacientes.",  -- 1673
+        "%d pagan más aquí que en un vendedor, lo mejor primero. %d más si esperas.",  -- 1674
+        "Lo de arriba paga más: %d ventas seguras, %d más si puedes esperar.",  -- 1675
+        "Aún no hay precios: %s lee la casa de subastas.",  -- 1676
+        "Precios leídos ahora mismo: %d.",  -- 1677
+        "%d precios, leídos %s.",  -- 1678
+        "%d precios, leídos %s. %s los vuelve a leer.",  -- 1679
+        "Aún no he leído el tablón. %s y te traigo todos los precios.",  -- 1680
+        "Sin precios todavía, amigo. %s lee el tablón entero.",  -- 1681
+        "Precios recién sacados del tablón, amigo: %d.",  -- 1682
+        "Acabo de leer el tablón: %d precios, aún calientes.",  -- 1683
+        "%d precios, leídos %s. Suficiente, amigo.",  -- 1684
+        "Última mirada al tablón: %s, %d precios.",  -- 1685
+        "Precios de %s, más duros que pan viejo. %s vuelve a leer el tablón.",  -- 1686
+        "%d precios, pero los leí %s. %s y vuelvo a mirar.",  -- 1687
+        "También se muestra lo que guardas. %s lo oculta.",  -- 1688
+        "Apartados: %d, para tus profesiones, tu equipo y tus marcas. %s los muestra.",  -- 1689
+        "Lo que guardas también está en la lista. %s lo aparta.",  -- 1690
+        "También muestro lo que guardas. %s lo vuelve a ocultar.",  -- 1691
+        "%d apartados: material de oficio, equipo para llevar, lo que marcaste. %s los muestra.",  -- 1692
+        "Aparté %d: para tus oficios, para vestir y los que marcaste. %s si los quieres.",  -- 1693
+        "Aún no hay nada en mi libro a tu nombre, amigo. Pon a la venta desde aquí y llevo la cuenta.",  -- 1694
+        "Aún no has puesto nada desde aquí: lo que pones desde el Mercado se cuenta, y lo que de ello se vende.",  -- 1695
+        "Tu libro, amigo, lo mejor primero: %d de %d se venden bien.",  -- 1696
+        "Tus ventas, lo mejor primero: %d de %d se venden bien.",  -- 1697
+        "Unos %s ganados en total.",  -- 1698
+        "Aún no has puesto nada desde aquí.",  -- 1699
+        "sin datos",  -- 1700
+        "Venta rápida",  -- 1701
+        "Paciente",  -- 1702
+        "Leer todos los precios",  -- 1703
+        "Ocultar lo guardado",  -- 1704
+        "Mostrar lo guardado",  -- 1705
+        "Tus bolsas",  -- 1706
+        "Tus ventas",  -- 1707
+        "Línea",  -- 1708
+        "Velas",  -- 1709
+        "Publicar",  -- 1710
+        "%d de %d",  -- 1711
+        "Publicar %d de %d a %s cada uno",  -- 1712
+        "Publicar %d por %s",  -- 1713
+        "Poner los %d por %s",  -- 1714
+        "Este cliente no permite publicar en la casa de subastas desde aquí.",  -- 1715
+        "Publicado %d por %s.",  -- 1716
+        "Mercado en la casa de subastas: abrir / cerrar",  -- 1717
+        "Saludo del subastador en el Mercado",  -- 1718
+        "un subastador goblin dice una frase corta, de los sonidos del propio juego, cuando abre el Mercado; desactivado: se abre en silencio",  -- 1719
+        "Mercado: mostrar lo que guardas",  -- 1720
+        "el Mercado también lista lo que guardas: de lo que tus profesiones aún aprenden o convierten en algo que vale más, y lo que marcaste para guardar; desactivado: solo lo que venderías",  -- 1721
+        "Mercado: gráfico de precios en velas",  -- 1722
+        "el gráfico de precios del Mercado es una vela por cada día que visitaste la casa de subastas, los últimos 14 (dónde abrió el precio, su máximo y su mínimo, y dónde cerró: verde si cerró más alto, rojo si más bajo); desactivado: una línea del precio más bajo de cada día durante 30 días",  -- 1723
+        "Mercado: cinta de precios",  -- 1724
+        "una cinta en la parte inferior del Mercado: adónde fueron los precios desde tu penúltima visita, verde al alza y rojo a la baja, para lo que llevas y vendiste y para los mercados concurridos que más se movieron; desactivado: sin cinta",  -- 1725
+        "abrir o cerrar el Mercado (una pestaña de la casa de subastas)",  -- 1726
+        "qué casa de subastas tiene este cliente (para solucionar problemas)",  -- 1727
+        "recolectar",  -- 1728
+        "vendedor",  -- 1729
+        "subasta",  -- 1730
+        "Se vende bien con lo que ya tienes (%s): unos %s de ganancia por unidad (%s en la subasta tras la comisión, %s de materiales aún por comprar). Comprar todos los materiales no compensaría.",  -- 1731
+        "Se vende bien: unos %s de ganancia por unidad (%s en la subasta tras la comisión, materiales %s).",  -- 1732
+        "[por subasta]",  -- 1733
+        "[farmeo lento]",  -- 1734
+        "[caro]",  -- 1735
+        "Necesita %s, que tendrías que comprar en la subasta: para subir con dinero de sobra.",  -- 1736
+        "Farmeo lento: %s. Pocos desuellos dan un pellejo.",  -- 1737
+        "Unos %s en materiales que comprar.",  -- 1738
+        "Abre la ventana de una profesión y echaré un vistazo a tus recetas.",  -- 1739
+        "Ese es el tope, %d. Un instructor tiene el siguiente rango para ti.",  -- 1740
+        "Nada más que aprender en %d. Ve a ver a un instructor por el siguiente rango.",  -- 1741
+        "Tus recetas se te han quedado pequeñas. Ve a un instructor: %s te espera en %d.",  -- 1742
+        "Faltan %d para %d, y lo que sabes no te llevará hasta allí. Un instructor tiene %s para ti en %d.",  -- 1743
+        "Tus recetas se te han quedado pequeñas. Ve a un instructor: %s te espera.",  -- 1744
+        "Tus recetas dejan de enseñarte a %d de %d. Pide a un instructor %s.",  -- 1745
+        "Tus recetas se agotan a %d de %d. Un instructor tendrá algo nuevo.",  -- 1746
+        "Lo que sabes no te llevará los últimos %d. Es hora de ver a un instructor.",  -- 1747
+        "%s ya no te enseñará mucho, pero es lo mejor que tienes. Faltan %d para %d.",  -- 1748
+        "A partir de aquí va despacio: %s da un punto de vez en cuando. Faltan %d.",  -- 1749
+        "Primero te hará falta %s, %s. Las guías empiezan este tramo con ella.",  -- 1750
+        "Aprende %s, %s, y empezamos: faltan %d para %d.",  -- 1751
+        "Faltan %d para %d. Las guías te mandan a por %s hasta %d.",  -- 1752
+        "Aquí aprendes recolectando: %s hasta %d.",  -- 1753
+        "Faltan %d para %d. Empieza con %s, o con %s si lo prefieres: %s.",  -- 1754
+        "Primero %s, como dicen las guías. %s también sirve: %s.",  -- 1755
+        "Faltan %d para %d. Empieza con %s.",  -- 1756
+        "%s es ahora tu mejor maestro. %d puntos hasta %d.",  -- 1757
+        "Pulso firme. Primero %s, y faltan %d.",  -- 1758
+        "con un instructor",  -- 1759
+        "de un vendedor",  -- 1760
+        "como botín",  -- 1761
+        "de una misión",  -- 1762
+        "materiales más baratos",  -- 1763
+        "materiales de un vendedor",  -- 1764
+        "materiales que recolectas tú",  -- 1765
+        "se vende bien",  -- 1766
+        "algo que usarás",  -- 1767
+        "menos fabricaciones",  -- 1768
+        "una receta que encuentras o compras",  -- 1769
+        "otros materiales",  -- 1770
+        "la primera opción de las guías",  -- 1771
+        "sin farmeo lento",  -- 1772
+        "menos que comprar",  -- 1773
+        "Abre la ventana de una profesión para ver un plan de subida.",  -- 1774
+        "En el tope, %d. Un instructor tiene el siguiente rango.",  -- 1775
+        "Faltan %d hasta %d; tus recetas se quedan cortas. Un instructor tiene %s a %d.",  -- 1776
+        "Faltan %d hasta %d; tus recetas se quedan cortas. Un instructor tiene %s.",  -- 1777
+        "Tus recetas se quedan a %d de %d. Un instructor tiene más.",  -- 1778
+        "Faltan %d hasta %d. Lo mejor ahora: %s, verde (un punto de vez en cuando).",  -- 1779
+        "Faltan %d hasta %d. Aprende primero %s, %s.",  -- 1780
+        "Faltan %d hasta %d. Recolecta %s hasta %d.",  -- 1781
+        "Faltan %d hasta %d. Primero: %s, o %s (%s).",  -- 1782
+        "Faltan %d hasta %d. Primero: %s.",  -- 1783
+        "Aún falta para llegar a %d, como máximo:",  -- 1784
+        "Vale la pena fabricar para vender:",  -- 1785
+        "Como máximo %d fabricaciones: %s",  -- 1786
+        "Se aprende con %d. %s.",  -- 1787
+        "Apréndela %s, a partir de %d.",  -- 1788
+        "Apréndela %s.",  -- 1789
+        "Recoléctalo: tu %s te lo consigue.",  -- 1790
+        "Cómpralo a un vendedor: %s.",  -- 1791
+        "Cómpralo a un vendedor.",  -- 1792
+        "Cómpralo en la casa de subastas (%s cada uno la última vez).",  -- 1793
+        "Cómpralo en la casa de subastas.",  -- 1794
+        "%s: %d en tus bolsas, %d en el banco, %d por fabricación",  -- 1795
+        "Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.",  -- 1796
+        "Las guías suben este tramo recolectando %s.",  -- 1797
+        "%s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.",  -- 1798
+        "para %s",  -- 1799
+        "Es más barato comprarlo que fabricarlo con %s",  -- 1800
+        "Hecho con %s",  -- 1801
+        "El Mentor: lo que tu banco te deja fabricar",  -- 1802
+        "Lo que tu banco puede fabricar",  -- 1803
+        "Con lo que hay en tu banco no se puede fabricar nada más.",  -- 1804
+        "%d que puedes fabricar contando tu banco, %d de ellas solo con él.",  -- 1805
+        "El Mentor: %s %d > %d",  -- 1806
+        "El Mentor",  -- 1807
+        "Plan de subida",  -- 1808
+        "fabricar para %s",  -- 1809
+        "o",  -- 1810
+        "Recolecta %s",  -- 1811
+        "hasta x%d",  -- 1812
+        "hasta %d",  -- 1813
+        "Ocultar",  -- 1814
+        "El plan",  -- 1815
+        "Farmear esto",  -- 1816
+        "Farmear todo",  -- 1817
+        "Con el banco",  -- 1818
+        "Usar el plan",  -- 1819
+        "dos veces para ocultar",  -- 1820
+        "Aquí no hay nada que probarse.",  -- 1821
+        "%d añadido(s) a la lista de farmeo.",  -- 1822
+        "No falta nada: tienes lo necesario.",  -- 1823
+        "Abre la ventana de una profesión para hacer un plan.",  -- 1824
+        "El Mentor (plan de subida): mostrar / ocultar",  -- 1825
+        "muestra el plan de subida de la última ventana de profesión abierta, con los botones del mando en él",  -- 1826
+        "A la izquierda de las misiones",  -- 1827
+        "A la derecha de las misiones",  -- 1828
+        "Bajo las misiones",  -- 1829
+        "La lista de farmeo está llena.",  -- 1830
+        "Lista de farmeo: %s, %d deseados.",  -- 1831
+        "Farmeo",  -- 1832
+        "%d más",  -- 1833
+        "Nada que farmear aún.",  -- 1834
+        "Una pila más",  -- 1835
+        "Quitar",  -- 1836
+        "Vaciar",  -- 1837
+        "Hecho",  -- 1838
+        "¿Quitar todo de la lista de farmeo?",  -- 1839
+        "Lista de farmeo: elegir / hecho",  -- 1840
+        "Lista de farmeo: añadir el objeto al que apuntas",  -- 1841
+        "Eso no está en la lista de farmeo.",  -- 1842
+        "La lista de farmeo está vacía.",  -- 1843
+        "Lista de farmeo: dónde se sitúa",  -- 1844
+        "la lista de farmeo a la izquierda de la lista de misiones, a su derecha o bajo sus misiones",  -- 1845
+        "la lista de farmeo junto a la lista de misiones: elige con el mando; add <objeto> [cuántos], remove <objeto>, clear, o left / right / bottom para su sitio",  -- 1846
+        "Porcentaje de amenaza",  -- 1847
+        "tu parte de la amenaza como número junto al icono de amenaza, en el marco del objetivo y en las placas de nombre",  -- 1848
+        "Número de salud",  -- 1849
+        "la salud restante, abreviada (12.3k), en la barra (no en las placas compactas: allí basta el porcentaje)",  -- 1850
+        "Tus perjuicios",  -- 1851
+        "tus perjuicios sobre la unidad, sobre su nombre, con su tiempo",  -- 1852
+        "Perjuicios de todos",  -- 1853
+        "los perjuicios que el juego marca para las placas de nombre de todos, no solo los tuyos",  -- 1854
+        "Beneficios del enemigo",  -- 1855
+        "los beneficios de un enemigo junto a sus perjuicios: los que importan (importantes, enfurecido o que puedes disipar o robar), o todos si Solo los efectos que importan está desactivado",  -- 1856
+        "Icono de control de masas",  -- 1857
+        "un icono grande con su tiempo cuando la unidad está aturdida, inmovilizada, aterrorizada...",  -- 1858
+        "Resplandor de amenaza",  -- 1859
+        "un icono de escudo y un brillo tras el nombre: rojo mientras te ataca, rojo y amarillo cuando estás a punto de atraerlo, amarillo y azul cuando lo estás perdiendo, azul cuando no está sobre ti",  -- 1860
+        "Marcador de misión",  -- 1861
+        "una marca dorada en las unidades que tus misiones aún necesitan",  -- 1862
+        "Animaciones de placas de nombre",  -- 1863
+        "las placas aparecen con fundido, la salud baja respira, el control de masas brilla",  -- 1864
+        "Pequeño",  -- 1865
+        "Normal",  -- 1866
+        "Grande",  -- 1867
+        "Nombre completo",  -- 1868
+        "Nombre corto",  -- 1869
+        "Sin nombre",  -- 1870
+        "Mínimo mini",  -- 1871
+        "Tamaño de las placas",  -- 1872
+        "lo grandes que son las barras de las placas de nombre: pequeñas y finas, normales o grandes (más anchas y altas)",  -- 1873
+        "Nombres en las placas",  -- 1874
+        "el nombre en una placa con barra de salud: completo, recortado u omitido (el marco del objetivo lo da completo; el nivel y el icono de clase se quedan). Una placa sin barra, la de un PNJ amistoso, siempre conserva su nombre",  -- 1875
+        "Aspecto de las placas",  -- 1876
+        "los interruptores de las placas de una vez. Completo: todo. Mínimo: sin barra de poder, hermandad ni título, nombres cortos. Mínimo mini: barras pequeñas con salud, tus perjuicios y los beneficios que importan, nivel y clase, sin nombre (lo tiene el marco del objetivo). La amenaza, el control y los lanzamientos llamativos siempre se quedan",  -- 1877
+        "Títulos de jugador",  -- 1878
+        "muestra el título de un jugador junto a su nombre",  -- 1879
+        "Hermandades y oficios de PNJ",  -- 1880
+        "una línea bajo el nombre: la hermandad del jugador o a qué se dedica el PNJ",  -- 1881
+        "Barras de amigos en combate",  -- 1882
+        "las placas de nombre amistosas muestran salud, poder y lanzamientos mientras esa unidad está en combate",  -- 1883
+        "Placas de nombre amistosas del propio juego",  -- 1884
+        "deja las placas amistosas (tu grupo, otros jugadores, PNJ amistosos) con el aspecto del juego; las nuestras solo en enemigos",  -- 1885
+        "Barras de poder",  -- 1886
+        "una barra fina de maná, ira o energía bajo la barra de salud",  -- 1887
+        "Objetivo del lanzamiento",  -- 1888
+        "a quién va dirigido un lanzamiento, junto al nombre del hechizo",  -- 1889
+        "Porcentaje de salud",  -- 1890
+        "el porcentaje de salud en la barra",  -- 1891
+        "Nombre en la placa de tu objetivo",  -- 1892
+        "desactivado: la placa de tu objetivo no muestra su nombre ni su nivel (los muestra el marco del objetivo)",  -- 1893
+        "Niveles en las placas de nombre",  -- 1894
+        "el nivel delante del nombre de un enemigo, coloreado según la dificultad",  -- 1895
+        "Placas de nombre compactas",  -- 1896
+        "placas de nombre de aproximadamente la mitad de ancho",  -- 1897
+        "Lanzamientos enemigos llamativos",  -- 1898
+        "el lanzamiento de un enemigo parpadea, se hincha y pulsa cada vez más rápido hasta completarse, para que puedas interrumpirlo a tiempo",  -- 1899
+        "Iconos de clase en las placas",  -- 1900
+        "el icono de clase de un jugador delante de su nombre, amigo o enemigo",  -- 1901
+        "Lo que hacen los PNJ, como iconos",  -- 1902
+        "un icono sobre los PNJ amistosos que ofrecen algo: una bolsa sobre los vendedores, un yunque sobre los herreros que reparan, un libro sobre los instructores... (los iconos del propio juego; se ven aunque la placa espere a que la señales)",  -- 1903
+        "PNJ amistosos solo al apuntarlos",  -- 1904
+        "las placas de los PNJ amistosos (vendedores, dadores de misiones, habitantes) solo se muestran mientras los apuntas, como su descripción",  -- 1905
+        "Nombres sobre las cosas con las que puedes interactuar",  -- 1906
+        "un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: quedan sin nombre, el aviso del propio juego ya dice qué son)",  -- 1907
+        "Minipanel de nombre",  -- 1908
+        "esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; la opción del juego decide si tienen placa)",  -- 1909
+        "Placas de nombre del grupo en mazmorras: solo nombres",  -- 1910
+        "dentro de una mazmorra o banda el juego dibuja él mismo las placas de nombre de los jugadores amistosos y los addons no pueden cambiarlas: allí se ajustan las opciones propias del juego para mostrarlas como nombres con el color de clase y sin barras, como las nuestras, y las barras del juego vuelven mientras luchas (si las barras de amigos en combate están activadas); todo se restaura al salir",  -- 1911
+        "Placas de nombre del grupo en mazmorras: ocultas",  -- 1912
+        "dentro de una mazmorra o banda, apagar del todo las placas de nombre del juego para los jugadores amistosos (y dejarlas como las tenías al salir)",  -- 1913
+        "muestra lo que da el juego para el nombre de tu objetivo (para solucionar problemas)",  -- 1914
+        "lista las placas de nombre en pantalla y si llevan nuestro aspecto (para solucionar problemas)",  -- 1915
+        "Bueno, veamos.",  -- 1916
+        "Ay, menudo montón.",  -- 1917
+        "A ver, a ver...",  -- 1918
+        "Elune, dame paciencia.",  -- 1919
+        "Por los naaru, qué revoltijo.",  -- 1920
+        "Maldita mochila.",  -- 1921
+        "Mochila ordenada, mochila ligera.",  -- 1922
+        "Bah. Demasiados trastos.",  -- 1923
+        "Peso muerto, todo esto.",  -- 1924
+        "Paciencia. La Madre Tierra provee.",  -- 1925
+        "Eh, ¿qué tenemos aquí, man?",  -- 1926
+        "Qué desorden. Impropio.",  -- 1927
+        "El tiempo es oro. Contemos.",  -- 1928
+        "Desorden. Así no puede ser.",  -- 1929
+        "Demasiado peso. Al viento le gusta quien viaja ligero.",  -- 1930
+        "Sí, con esto basta.",  -- 1931
+        "Gracias a Elune.",  -- 1932
+        "La Luz provee.",  -- 1933
+        "Hrm. Suficiente.",  -- 1934
+        "Hm. Basta para pelear.",  -- 1935
+        "Viajo ligero. Bien.",  -- 1936
+        "Aceptable. Apenas.",  -- 1937
+        "Todo catalogado. Bien.",  -- 1938
+        "Lo bastante ligero para el viento. Bien.",  -- 1939
+        "No queda ni un hueco. La basura daría %s: venderla hace sitio.",  -- 1940
+        "No queda ni un hueco. Lo que no necesite en el camino puede esperar en el banco.",  -- 1941
+        "Basura: %d, vale %s aquí. X vende lo que he elegido; Venta inteligente se lo lleva todo.",  -- 1942
+        "%d de estos van al banco: allí hay más iguales, o los marqué. Depositar los guarda.",  -- 1943
+        "Solo quedan %d huecos. La basura daría %s en cualquier vendedor.",  -- 1944
+        "Solo quedan %d huecos. Hora de vender o guardar en el banco unas cuantas cosas.",  -- 1945
+        "Nuevo desde la última vez: %d. El punto dorado marca cada uno.",  -- 1946
+        "Vale la pena vender: %d. El filtro Vender los reúne, y cada descripción dice dónde se paga más.",  -- 1947
+        "Basura: %d, vale %s. Para el próximo vendedor.",  -- 1948
+        "Solo lo esencial. Nada que valga la pena vender.",  -- 1949
+        "Todo en orden, y %d huecos libres.",  -- 1950
+        "Tu equipo está reparado: %s.",  -- 1951
+        "Puedo reparar tu equipo por %s; una pieza rota no te da ni armadura ni atributos.",  -- 1952
+        "Tus bolsas están llenas. Me quedo %d cosas por %s: Venta inteligente, y vuelves a tener sitio.",  -- 1953
+        "Te doy %s por %d cosas: la basura y lo que la casa de subastas no pagaría mejor. Venta inteligente, y listo.",  -- 1954
+        "Quédate los %d que quiere la casa de subastas: paga %s más que yo.",  -- 1955
+        "Tus bolsas están llenas. Véndeme algo antes de comprar.",  -- 1956
+        "Nada en tus bolsas por lo que pagaría bien. Echa un vistazo a mi mercancía.",  -- 1957
+        "%d de lo que llevas va aquí: guardo más iguales, o los marcaste. Depositar los guarda.",  -- 1958
+        "Guardo más de %d cosas que llevas. Retirar rellena tus bolsas antes de partir.",  -- 1959
+        "Tus bolsas están casi llenas. Déjame lo que no necesites en el camino.",  -- 1960
+        "Todo a salvo conmigo, y tus bolsas tienen %d huecos libres.",  -- 1961
+        "Hoy no hay nada para ti. Lo he mirado dos veces.",  -- 1962
+        "Cartas para ti: %d, sin nada adjunto. Léelas cuando quieras.",  -- 1963
+        "Cartas para ti: %d. Dentro: %s.",  -- 1964
+        "Recogerlo todo las vacía de una vez.",  -- 1965
+        "Contra reembolso: %d. Esas las abres y pagas tú.",  -- 1966
+        "Tus bolsas están llenas: los objetos esperan en sus cartas.",  -- 1967
+        "¿Adónde? Señala un lugar y te diré cuánto dura el viaje.",  -- 1968
+        "%s: unos %s según el mapa. Esa ruta aún no la has volado.",  -- 1969
+        "%s: unos %s, según tu último vuelo allí.",  -- 1970
+        "%s: aún no sé decirte cuánto. Vuélalo una vez y lo sabré.",  -- 1971
+        "Se han escapado %d. Esta agua pide más habilidad de la que tengo: el cebo ayuda, y una caña mejor también.",  -- 1972
+        "No hay cebo en el anzuelo. Suma a mi habilidad, y así se escapan menos.",  -- 1973
+        "El cebo casi se ha acabado. Otro en el anzuelo mantiene mi habilidad.",  -- 1974
+        "Peces de aquí que aún no he pescado: %d. A seguir lanzando.",  -- 1975
+        "He pescado todos los peces de esta agua. A otro sitio, entonces.",  -- 1976
+        "Aún no he pescado nada. El primer pez de cada agua va aquí.",  -- 1977
+        "Especies pescadas: %d. Cada agua esconde algunas más: el panel de pesca muestra un ? por cada una que no he pescado allí.",  -- 1978
+        "Especies pescadas: %d. Cada agua tiene sus propios peces.",  -- 1979
+        "Descansado junto al fuego: los próximos %d de experiencia por muertes valen el doble.",  -- 1980
+        "Sin descanso acumulado. Una noche en una posada o en una ciudad, y las muertes dan el doble de experiencia un rato.",  -- 1981
+        "«%s»",  -- 1982
+        "Vaya, vaya, ¿qué tenemos aquí?",  -- 1983
+        "¡Por la Luz, uno nuevo!",  -- 1984
+        "Och, ¿y tú qué eres?",  -- 1985
+        "¡Sí, señor, un hallazgo nuevo!",  -- 1986
+        "¡Uuh! ¡Un espécimen nuevo!",  -- 1987
+        "¡Fascinante! ¿Viene con manual?",  -- 1988
+        "Por la luz de Elune, ¿qué eres?",  -- 1989
+        "Las profundidades aún tienen algo que mostrarme.",  -- 1990
+        "¡La Luz me muestra algo nuevo!",  -- 1991
+        "¡Ah! No nos conocíamos, pequeñín.",  -- 1992
+        "Hum. A este no lo conozco.",  -- 1993
+        "Vaya, vaya. Un recién llegado.",  -- 1994
+        "¡Ah, un amigo nuevo! Bienvenido, bienvenido.",  -- 1995
+        "Cada estanque guarda una sorpresa.",  -- 1996
+        "¡Ja! Un enemigo nuevo. Un combate corto.",  -- 1997
+        "Espíritus, ¿qué es esto?",  -- 1998
+        "Arrancado de las profundidades. Conozco la sensación.",  -- 1999
+        "Uno nuevo. Tranquilo, estar muerto no es para tanto.",  -- 2000
+        "Una cara nueva salida del agua. Saludos, pequeñín.",  -- 2001
+        "La Madre Tierra aún tiene cosas que mostrarme.",  -- 2002
+        "¡Nunca había visto uno como tú en mi anzuelo, mon!",  -- 2003
+        "¿Qué me mandan ahora los loa?",  -- 2004
+        "¿Oh? Algo que no había visto.",  -- 2005
+        "Qué exótico. Y qué mojado.",  -- 2006
+        "¡Mercancía nueva! ¿Cuánto darán por ella?",  -- 2007
+        "Nunca había visto uno. No hace falta que nadie lo sepa.",  -- 2008
+        "Sin registrar, hasta ahora. Eso voy a corregirlo.",  -- 2009
+        "Un espécimen nuevo. Los archivos lo querrán.",  -- 2010
+        "Algo que aún no conozco. Los vientos siguen enseñando.",  -- 2011
+        "El viento me ha traído al agua adecuada.",  -- 2012
+        "¡Con eso come toda la aldea!",  -- 2013
+        "¡Esto es digno de la mesa del rey!",  -- 2014
+        "¡Och, mira qué tamaño tiene!",  -- 2015
+        "¡Por la forja, esto es pieza de museo!",  -- 2016
+        "¡Extraordinario! ¡Mi báscula no está hecha para esto!",  -- 2017
+        "¡Nuevo récord! ¡Voy a necesitar una red más grande!",  -- 2018
+        "La luz de Elune me sonríe.",  -- 2019
+        "Una criatura magnífica. Claro que ha venido a mí.",  -- 2020
+        "¡Por los naaru, es magnífico!",  -- 2021
+        "Un gran regalo. Doy las gracias.",  -- 2022
+        "¡Caray, qué monstruo!",  -- 2023
+        "Eso sí que es una buena captura.",  -- 2024
+        "¡Jo, jo! ¡Ese es un banquete él solo!",  -- 2025
+        "¡Ten paciencia y mira lo que llega!",  -- 2026
+        "¡Un rival digno!",  -- 2027
+        "Ha luchado con honor. Nos alimentará bien.",  -- 2028
+        "Vaya. Casi he sentido algo.",  -- 2029
+        "Mira eso. A algo le iba muy bien ahí abajo.",  -- 2030
+        "La Madre Tierra está generosa hoy.",  -- 2031
+        "Esto merece una pipa tranquila de flor de paz.",  -- 2032
+        "¡Uoh, mon! ¡Qué grandote e'!",  -- 2033
+        "Los loa e'tán generosos. Van a querer algo a cambio.",  -- 2034
+        "Esto sí que está a mi altura.",  -- 2035
+        "Magnífico. Naturalmente.",  -- 2036
+        "¡Chachín! ¡Mirad qué tamaño!",  -- 2037
+        "¡Y cuando lo cuente, será el doble de grande!",  -- 2038
+        "Excepcional. Y ningún espíritu ha tenido que dármelo.",  -- 2039
+        "Extraordinario. Nuestros eruditos lo envidiarían.",  -- 2040
+        "¡Un gran regalo! Por este quedo en deuda con el viento.",  -- 2041
+        "¡Mirad eso! Una deuda que pagaré con gusto.",  -- 2042
+        "¡Y se acabó!",  -- 2043
+        "¡La Luz está con nosotros!",  -- 2044
+        "¡Ja! ¡Al suelo, y ahí te quedas!",  -- 2045
+        "¡Esto merece una ronda de cerveza!",  -- 2046
+        "Hipótesis confirmada: ¡ganamos!",  -- 2047
+        "¡Prueba completada! ¡Casi sin explosiones!",  -- 2048
+        "La luz de Elune te ha juzgado.",  -- 2049
+        "Está hecho. Nunca hubo verdadera duda.",  -- 2050
+        "¡La Luz prevalece!",  -- 2051
+        "Se acabó. Que no vuelva a molestar a nadie.",  -- 2052
+        "Esta vez quédate en el suelo.",  -- 2053
+        "Se acabó la caza.",  -- 2054
+        "¡Buen combate! A ver, ¿quién tiene hambre?",  -- 2055
+        "Suelta el aire. Ya ha terminado.",  -- 2056
+        "¡Victoria! ¡Lok'tar!",  -- 2057
+        "Has luchado bien. Muere con honor.",  -- 2058
+        "Quédate muerto. A algunos no nos dejaron.",  -- 2059
+        "Bienvenido al otro lado. Al olor te acostumbras.",  -- 2060
+        "Camina ahora con los ancestros.",  -- 2061
+        "Está hecho. Que la tierra descanse.",  -- 2062
+        "¡Quédate ahí, mon, y llévate tu mal juju!",  -- 2063
+        "Los loa lo han vi'to. E'pero que les haya gu'tado.",  -- 2064
+        "Impecable. Como cabía esperar.",  -- 2065
+        "Qué tedio. ¿El siguiente?",  -- 2066
+        "¡Ja! ¿Habéis VISTO eso?",  -- 2067
+        "¡Envase pequeño, final a lo grande!",  -- 2068
+        "Destreza y estudio. No nos hizo falta nada más.",  -- 2069
+        "Otra prueba de lo que podemos lograr por nuestra cuenta.",  -- 2070
+        "Los vientos estaban con nosotros. Se lo debemos.",  -- 2071
+        "Está hecho. Dad al viento lo que le corresponde.",  -- 2072
+        "¡Por la Luz, mirad esto!",  -- 2073
+        "¡Con esto pasamos el invierno!",  -- 2074
+        "¡Och, esto sí que es un tesorillo!",  -- 2075
+        "¡Sí, señor, ha valido la pena cavar!",  -- 2076
+        "Uuh, ¿qué hay dentro? ¿Qué hay dentro?",  -- 2077
+        "¡Una caja sorpresa! ¡Mis favoritas!",  -- 2078
+        "Lo que otros pierden, Elune lo revela.",  -- 2079
+        "Bien escondido. No lo suficiente.",  -- 2080
+        "¡Una bendición inesperada!",  -- 2081
+        "Lo que alguien perdió. Que tenga buen uso.",  -- 2082
+        "Hum. Esto lo olí venir.",  -- 2083
+        "A ver qué merecía la pena esconder.",  -- 2084
+        "¡Uh, un regalo! ¿Para mí?",  -- 2085
+        "Cada caja guarda una historia. Algunas guardan chucherías.",  -- 2086
+        "¡Botín! Bien.",  -- 2087
+        "Cógelo. Quien lo dejó no pudo conservarlo.",  -- 2088
+        "El anterior dueño no se queja.",  -- 2089
+        "Un regalo de los queridos difuntos. No voy a decir que no.",  -- 2090
+        "Tomemos solo lo que necesitemos.",  -- 2091
+        "Que quien dejó esto descanse en paz.",  -- 2092
+        "¡Uuh, cómo brilla! E'pero que no e'té maldito, mon.",  -- 2093
+        "Nadie deja botín de gratis. Cuida tu e'palda.",  -- 2094
+        "Por fin, algo con gusto.",  -- 2095
+        "Tiene polvo. Aun así, me lo quedo.",  -- 2096
+        "¡Premio gordo! Digo... un hallazgo muy modesto.",  -- 2097
+        "Comisión por encontrarlo: ¡todo!",  -- 2098
+        "Perdido por otros. Recuperado por quien sabe mirar.",  -- 2099
+        "Veamos qué pasaron por alto buscadores menores.",  -- 2100
+        "¡El viento guía, y mirad lo que hay!",  -- 2101
+        "Un regalo del camino. Recuerda dar algo a cambio.",  -- 2102
+        "Habrá que recordar de dónde ha salido.",  -- 2103
+        "Otra página para el diario.",  -- 2104
+        "Pesa mucho para su especie. Este ha comido bien.",  -- 2105
+        "Uno grande. Ha discutido como es debido.",  -- 2106
+        "No se ven muchos de ese tamaño.",  -- 2107
+        "Mis brazos lo han notado.",  -- 2108
+        "Apenas valía el cebo. A sus amigos puede decirles que era más grande.",  -- 2109
+        "Uno pequeño. En una temporada más habría sido una buena captura.",  -- 2110
+        "Pequeño, pero cuenta.",  -- 2111
+        "Más promesa que pez.",  -- 2112
+        "Los pargos tienen mandíbulas de cuidado. Ojo con los dedos en el anzuelo.",  -- 2113
+        "Los bagres tantean el fondo con sus bigotes. El agua turbia no les estorba.",  -- 2114
+        "Las anguilas son puro músculo y baba. Sacarlas del anzuelo es otra pelea.",  -- 2115
+        "El salmón nada contra corriente. ¿Es terquedad, o es que sabe el camino a casa?",  -- 2116
+        "A la trucha le gusta el agua fría, clara y corriente, y se espanta de una sombra.",  -- 2117
+        "El bacalao es comida honrada: sencilla, llena y en salazón aguanta mucho.",  -- 2118
+        "Donde hay una caballa suele haber un banco entero.",  -- 2119
+        "Los atunes están hechos para la velocidad. Ese no ha dejado de tirar.",  -- 2120
+        "Morralla. Aun así, una sartén llena da para comer.",  -- 2121
+        "Las langostas, más que picar, se agarran y no sueltan.",  -- 2122
+        "Calamar. Cuidado con la tinta.",  -- 2123
+        "Las lubinas pelean duro y saltan cuando pueden.",  -- 2124
+        "Estos no salen del agua tranquila. ¿Sabrán algo que los demás no saben?",  -- 2125
+        "La fuerza que tiene se nota al final del sedal.",  -- 2126
+        "Mientras el sedal está en el agua, no hay nada más que decidir.",  -- 2127
+        "¿Cuánto tiempo llevo aquí de pie?",  -- 2128
+        "Agua tranquila. Tiempo para pensar.",  -- 2129
+        "¿Qué más habrá ahí abajo?",  -- 2130
+        "¿Quién más habrá echado el sedal desde este sitio?",  -- 2131
+        "¿Un lance más, o de vuelta al camino?",  -- 2132
+        "No es un pez. Puede que alguien lo eche de menos.",  -- 2133
+        "El agua devuelve de todo.",  -- 2134
+        "Eso llevaba tiempo ahí abajo.",  -- 2135
+        "No es lo que buscaba. ¿Cómo habrá llegado ahí abajo?",  -- 2136
+        "Alguien dejó esto aquí. ¿Pensaba volver?",  -- 2137
+        "¿Quién habrá guardado esto, y qué habrá sido de esa persona?",  -- 2138
+        "¿Cuánto tiempo llevará esto aquí?",  -- 2139
+        "¿Seguirá siendo de alguien?",  -- 2140
+        "Cada tapa cerrada es una pregunta.",  -- 2141
+        "Ha valido la pena parar.",  -- 2142
+        "¿Por qué dejaría alguien algo así?",  -- 2143
+        "Alguien tiene que haberlo echado de menos.",  -- 2144
+        "Esto ha subido del fondo. ¿A quién se le caería?",  -- 2145
+        "Una caja en el sedal. ¿Qué habrá dentro?",  -- 2146
+        "Se acerca la lluvia. En una hora el camino será puro barro.",  -- 2147
+        "Las primeras gotas. En algún sitio un granjero se alegra.",  -- 2148
+        "Lluvia. De pronto todo huele a tierra mojada.",  -- 2149
+        "Ha empezado a llover. ¿Quién tiene aquí un techo bajo el que meterse?",  -- 2150
+        "Lluvia sobre las hojas, y luego sobre todo lo demás.",  -- 2151
+        "Menudo chaparrón. Apenas se oye nada más.",  -- 2152
+        "Llueve a cántaros. Cada sendero es ahora un arroyo.",  -- 2153
+        "Todo empapado en un minuto. ¿Quedará algo seco en estas bolsas esta noche?",  -- 2154
+        "Una tormenta de verdad. Los animales se han callado.",  -- 2155
+        "Nieve, cayendo suave. El mundo se queda en silencio bajo ella.",  -- 2156
+        "Copos de nieve en la manga. Dicen que no hay dos iguales.",  -- 2157
+        "Está nevando. Ahora será fácil seguir huellas, y que te sigan a ti.",  -- 2158
+        "Nieve en el viento. ¿Cuánto frío hará aquí de noche?",  -- 2159
+        "Cae la nieve. Todo parece más nuevo debajo.",  -- 2160
+        "Una ventisca de verdad. Apenas se ve a unos pasos.",  -- 2161
+        "La nieve viene de lado. ¿Dónde se resguarda la gente aquí?",  -- 2162
+        "Blanco por todas partes. ¿Por dónde iba el camino?",  -- 2163
+        "Arena en el viento. Se mete en todo.",  -- 2164
+        "Llega una tormenta de arena. Ojos abajo, boca cerrada.",  -- 2165
+        "Ya tengo arena entre los dientes. ¿Cómo lo aguanta la gente de aquí?",  -- 2166
+        "El horizonte se ha vuelto pardo. Viene arena.",  -- 2167
+        "Ha parado de llover. Todo gotea y brilla.",  -- 2168
+        "Escampa. El aire huele a limpio.",  -- 2169
+        "Se acabó la lluvia. Ahora los charcos tienen el cielo dentro.",  -- 2170
+        "Las nubes se abren. Menudo remojón.",  -- 2171
+        "Ha dejado de nevar. Ni un ruido en ninguna parte.",  -- 2172
+        "Ya nieva menos. Ahora se verá cada pisada.",  -- 2173
+        "Ya no nieva. Pero el frío se queda.",  -- 2174
+        "La arena se ha asentado. El horizonte ha vuelto.",  -- 2175
+        "El viento ha amainado. Medio desierto se me ha metido en las botas.",  -- 2176
+        "La tormenta de arena ha pasado. Todo está un tono más amarillo.",  -- 2177
+        "Una caverna de fuego justo bajo Orgrimmar. ¿Pensarán en ello los de arriba?",  -- 2178
+        "El Filo Ardiente se ha instalado aquí abajo, con toda una ciudad encima.",  -- 2179
+        "Los Defias convirtieron una vieja mina en guarida, con sitio para un barco.",  -- 2180
+        "Tanto excavar, y al final sirve de refugio a los Defias.",  -- 2181
+        "Un druida vino a sanar la tierra a través del Sueño Esmeralda. Estas cuevas muestran cómo salió.",  -- 2182
+        "Toda esta agua bajo los secos Baldíos. No es raro que alguien pensara que la sanación podía empezar aquí.",  -- 2183
+        "Arugal invocó a los huargen, y arrasaron este castillo.",  -- 2184
+        "Un castillo entero en Argénteos, y los huargen mandan en él.",  -- 2185
+        "Esto fue un templo de Elune, antes de que se lo quedaran el agua y cosas peores.",  -- 2186
+        "El Martillo Crepuscular eligió un templo hundido para reunirse. Nunca escogen un sitio alegre.",  -- 2187
+        "Una prisión en pleno Ventormenta, y los presos se hicieron con ella.",  -- 2188
+        "Qué raro pensar que justo encima hay calles de lo más corriente.",  -- 2189
+        "Aquí los gnomos perdieron su ciudad entera. Cada máquina rota fue el trabajo de alguien.",  -- 2190
+        "Los troggs subieron desde abajo, y lo que debía detenerlos envenenó la ciudad.",  -- 2191
+        "Para los jabaespines estas espinas son sagradas. ¿Cómo nos verán, entrando así?",  -- 2192
+        "Cuentan que estas espinas crecieron donde cayó el semidiós Agamaggan.",  -- 2193
+        "Otra vez espinas de jabaespín, y muertos que se agitan entre ellas. La Plaga ha llegado hasta aquí.",  -- 2194
+        "Alguien ha estado alzando muertos en tierra sagrada para los jabaespines.",  -- 2195
+        "La Cruzada Escarlata nació para combatir a la Plaga. ¿Cuándo empezó a verla en todo el mundo?",  -- 2196
+        "Estas salas son tan grandiosas como cualquier capilla. ¿Qué se predica ahora en ellas?",  -- 2197
+        "Los titanes dejaron este lugar mucho antes de los reinos de hoy. ¿Quién habrá pasado por aquí desde entonces?",  -- 2198
+        "Los enanos excavan aquí en busca de respuestas sobre su origen.",  -- 2199
+        "Los trols Furiarena han conservado esta ciudad durante más tormentas de arena de las que nadie ha contado.",  -- 2200
+        "Una ciudad trol en pleno Tanaris, y el desierto aún no se la ha tragado.",  -- 2201
+        "Para los centauros este lugar es sagrado. Su historia empezó aquí abajo.",  -- 2202
+        "Si el viejo relato es cierto, todo centauro desciende de Zaetar y Theradras.",  -- 2203
+        "Los Atal'ai alzaron este templo para Hakkar. Por algo acabó hundido en el pantano.",  -- 2204
+        "El vuelo verde hundió este lugar, y aún lo vigila.",  -- 2205
+        "Toda una ciudad Hierro Negro dentro de la montaña. ¿Cuánto se tardará en aprender todos sus caminos?",  -- 2206
+        "Aquí abajo los Hierro Negro responden ante Ragnaros, les guste o no.",  -- 2207
+        "Orcos y dragones negros, y todos quieren la misma montaña.",  -- 2208
+        "Aquí arriba Rend Puño Negro se hace llamar Jefe de Guerra. No todos los orcos estarían de acuerdo.",  -- 2209
+        "Esto fue una ciudad de elfos de la noche. En lo que queda malviven ogros y sátiros.",  -- 2210
+        "Tanto saber antiguo, y ahora los ogros tienen un rey entre las ruinas.",  -- 2211
+        "Una escuela de nigromancia bajo Castel Darrow. ¿Quién se apunta a unas clases así?",  -- 2212
+        "Estas tierras fueron de la familia Barov. ¿Qué dirían de ellas ahora?",  -- 2213
+        "Esto fue una ciudad viva. Arthas se encargó de que no volviera a serlo.",  -- 2214
+        "Parte de la ciudad aún arde. Hay historias que no acaban: siguen en rescoldo.",  -- 2215
+        "Todo este fuego, y Ragnaros en su corazón.",  -- 2216
+        "Un dragón negro no entrega su guarida por las buenas.",  -- 2217
+        "Una cosa menos acechando en la oscuridad.",  -- 2218
+        "¿Qué estaría guardando, y para quién?",  -- 2219
+        "¿Alguien lo echará de menos?",  -- 2220
+        "Ahí termina su historia. ¿Cómo empezaría?",  -- 2221
+        "%s. Merece la pena echar un buen vistazo.",  -- 2222
+        "%s. ¿Quién tendrá aquí su hogar, y qué le parecerá?",  -- 2223
+        "%s. Ojo avizor: cada lugar tiene sus propios problemas.",  -- 2224
+        "%s. ¿Qué historias contarán de un sitio así?",  -- 2225
+        "«%s», hecho. Eso no era un simple recado.",  -- 2226
+        "«%s» ya está. ¿Habrá merecido lo que ha costado?",  -- 2227
+        "«%s», terminado. Alguien tiene hoy un día mejor.",  -- 2228
+        "«%s», hecho. ¿Qué será de esa gente ahora?",  -- 2229
+        "Con este van %d como él en mi diario.",  -- 2230
+        "El primero así de mi diario salió de: %s.",  -- 2231
+        "El más pesado así que tengo sigue siendo de %s, pescado en: %s.",  -- 2232
+        "Ya van %d como este desde que llegué a estas aguas.",  -- 2233
+        "Se han escapado %d desde que empecé aquí. Este no.",  -- 2234
+        "Captura número %d para el diario.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Uno nuevo para mi diario.",  -- 2238
+        "Mi mejor marca era %s.",  -- 2239
+        "Ya van %d hallazgos así desde que llevo la cuenta.",  -- 2240
+        "%s ha caído.",  -- 2241
+        "%s otra vez. Con esta van %d veces.",  -- 2242
+        "Este combate me lo conozco. Con esta van %d veces.",  -- 2243
+        "hoy mismo, más temprano",  -- 2244
+        "ayer",  -- 2245
+        "hace unos días",  -- 2246
+        "hace cosa de una semana",  -- 2247
+        "hace unas semanas",  -- 2248
+        "hace meses",  -- 2249
+        "De vuelta en %s. La última vez fue %s.",  -- 2250
+        "%s otra vez. Estuve aquí por última vez %s.",  -- 2251
+        "Aquí de nuevo: %s. Pasé por última vez %s.",  -- 2252
+        "De vuelta en %s. La última vez fue %s, y entonces era de nivel %d.",  -- 2253
+        "%s otra vez. Estuve aquí por última vez %s, con nivel %d.",  -- 2254
+        "Trabajé bastante para la gente de aquí.",  -- 2255
+        "Hice unos cuantos encargos para la gente de aquí.",  -- 2256
+        "Hice un encargo para la gente de aquí.",  -- 2257
+        "Y pasé un buen rato pescando.",  -- 2258
+        "%s. Capturas de aquí en mi diario: %d.",  -- 2259
+        "%s: %d encargos hechos aquí desde que llevo la cuenta.",  -- 2260
+        "Comentarios de tu personaje",  -- 2261
+        "de vez en cuando tu personaje tiene algo que decir sobre una captura, un cofre, un jefe de mazmorra, un lugar nuevo, un cambio de tiempo o una misión terminada: en voz alta con el habla de su pueblo, o en un pensamiento callado y llano. Solo en pantalla, nunca en el chat y nunca en combate. Necesita la narración activada",  -- 2262
+        "%d absorbido",  -- 2263
+        "Lista a la derecha",  -- 2264
+        "Uno en el centro",  -- 2265
+        "%d sanaciones críticas",  -- 2266
+        "%d críticos",  -- 2267
+        "Sentencia",  -- 2268
+        "Grandes momentos: dónde",  -- 2269
+        "un bloque justo encima de los avisos de reutilización a la derecha de tu personaje, el más reciente junto a ellos y los anteriores subiendo por encima mientras se desvanecen, o uno a la vez en el centro",  -- 2270
+        "muestra cómo se ve y se siente un gran momento",  -- 2271
+        "Por ahora las historias solo están escritas en inglés.",  -- 2272
+        "Las historias están desactivadas: /cchud stories on (también necesitan la narración activada).",  -- 2273
+        "Las historias esperan a que salgas de combate.",  -- 2274
+        "Ahora mismo no le viene ninguna historia a la cabeza.",  -- 2275
+        "Las historias quedan aplazadas media hora. /cchud story cuenta una antes.",  -- 2276
+        "Historia: pausar, seguir o contar una ahora",  -- 2277
+        "Historia: ahora no",  -- 2278
+        "Aún no se ha mostrado nada que marcar.",  -- 2279
+        "Marcado: %s",  -- 2280
+        "Por ahora no hay nada más que pensar sobre este lugar.",  -- 2281
+        "Este personaje ya no ha oído ninguna de las historias.",  -- 2282
+        "Ensayo de historias: activado. Las historias llegan mucho antes, también a pie, y cada una se anota para releerla. /cchud storytest flag <una nota> marca la última; /cchud storytest off lo termina.",  -- 2283
+        "Ensayo de historias: desactivado. Las historias vuelven a su ritmo habitual.",  -- 2284
+        "El ensayo de historias está activado: /cchud storytest off lo termina.",  -- 2285
+        "pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora",  -- 2286
+        "detiene la historia que se está contando y aplaza las historias media hora",  -- 2287
+        "probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas",  -- 2288
+        "Elige una de estas recompensas:",  -- 2289
+        "Recompensas",  -- 2290
+        "Adiós",  -- 2291
+        "Vale",  -- 2292
+        "Aceptar",  -- 2293
+        "Rechazar",  -- 2294
+        "Objetos necesarios:",  -- 2295
+        "Continuar",  -- 2296
+        "Completar misión",  -- 2297
+        "Elige primero tu recompensa.",  -- 2298
+        "Pausa",  -- 2299
+        "Siguiente",  -- 2300
+        "Objetivos de la misión",  -- 2301
+        "%d de experiencia",  -- 2302
+        "Reanudar",  -- 2303
+        "conseguida",  -- 2304
+        "conseguida con otro objeto",  -- 2305
+        "aún no conseguida",  -- 2306
+        "Apariencia",  -- 2307
+        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2308
+        "Revisando tu colección...",  -- 2309
+        "Tu atuendo vuelve a estar como antes.",  -- 2310
+        "%s: %d de %d piezas puestas.",  -- 2311
+        "%d no se pudieron poner en este atuendo.",  -- 2312
+        "Un conjunto completo",  -- 2313
+        "Un conjunto del que tienes piezas",  -- 2314
+        "%d conjuntos completos",  -- 2315
+        "%d conjuntos de los que tienes piezas",  -- 2316
+        "no puedes llevarlo",  -- 2317
+        "falta",  -- 2318
+        "Las %d piezas",  -- 2319
+        "%d de %d piezas",  -- 2320
+        "Falta: %s",  -- 2321
+        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2322
+        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2323
+        "Deshacer",  -- 2324
+        "Ver todos los conjuntos",  -- 2325
+        "Solo conjuntos completos",  -- 2326
+        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2327
+        "Borrar",  -- 2328
+        "Apunta primero a un conjunto personalizado.",  -- 2329
+        "%s  Borrar conjunto personalizado",  -- 2330
     },
     frFR = {
         "erreur:",  -- 1
@@ -8602,723 +8614,727 @@ local TRANSLATIONS = {
         "La carte du jeu lui-même",  -- 1607
         "Carte du monde",  -- 1608
         "Donjons",  -- 1609
-        "Quête %d",  -- 1610
-        "Boss",  -- 1611
-        "Quêtes",  -- 1612
-        "Tous les donjons",  -- 1613
-        "Cliquez pour voir sa carte",  -- 1614
-        "%d%% de chances de vendre",  -- 1615
-        "Ça part à coup sûr (%d%%)",  -- 1616
-        "Ça se vend tout seul (%d%%)",  -- 1617
-        "Je pense que ça se vendra (%d%%)",  -- 1618
-        "Devrait trouver preneur (%d%%)",  -- 1619
-        "Une chance sur deux (%d%%)",  -- 1620
-        "Ça peut aller dans les deux sens (%d%%)",  -- 1621
-        "Un peu un pari (%d%%)",  -- 1622
-        "Pourrait traîner un moment (%d%%)",  -- 1623
-        "Je ne compterais pas dessus (%d%%)",  -- 1624
-        "Mal parti, l'ami (%d%%)",  -- 1625
-        "+%s de plus qu'un marchand",  -- 1626
-        "pas encore de prix connu",  -- 1627
-        "un marchand paie autant",  -- 1628
-        "mettez en vente les %d que vous portez",  -- 1629
-        "aucun sur vous : fabriquez-en, %s pièce après les matériaux",  -- 1630
-        "aucun sur vous : récoltez-en d'autres",  -- 1631
-        "%d enchères vendues sur %d",  -- 1632
-        "environ %s gagnés",  -- 1633
-        "À vendre encore",  -- 1634
-        "Se vend lentement",  -- 1635
-        "demandez moins, ou mettez-en moins à la fois",  -- 1636
-        "À ne plus mettre en vente",  -- 1637
-        "les dépôts coûtent plus que ce que ça rapporte",  -- 1638
-        "le reste est peut-être encore en vente",  -- 1639
-        "Trop tôt pour le dire",  -- 1640
-        "Le Courtier",  -- 1641
-        "Marché",  -- 1642
-        "chaque pièce comptée, l'ami",  -- 1643
-        "Rien dans vos sacs ne peut être vendu ici.",  -- 1644
-        "Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.",  -- 1645
-        "Une bougie par visite : vert clôturé plus haut, rouge plus bas",  -- 1646
-        "30 jours, le plus bas du jour : vert en hausse, rouge en baisse",  -- 1647
-        "Pas encore d'historique des prix : lisez l'hôtel des ventes quelques jours.",  -- 1648
-        "Un seul jour de prix pour l'instant: la ligne s'allonge chaque jour où vous passez à l'hôtel des ventes.",  -- 1649
-        "Demanderait %s pièce",  -- 1650
-        "Je demande %s l'unité, %s pour les %d que tu lâches ; %d restent avec toi",  -- 1651
-        "Demande %s pièce, %s pour les %d",  -- 1652
-        "Plus bas",  -- 1653
-        "lu %s",  -- 1654
-        "Habituel",  -- 1655
-        "7 jours : de %s à %s",  -- 1656
-        "En vente : %d enchères, %d objets",  -- 1657
-        "pièce",  -- 1658
-        "%s pièce, %s pour les %d",  -- 1659
-        "Vous avez mis %d en vente ici, %d enchères vendues",  -- 1660
-        "Aucun prix connu : lisez d'abord l'hôtel des ventes.",  -- 1661
-        "%d revenus invendus",  -- 1662
-        "Rien dans vos sacs à vendre ici.",  -- 1663
-        "Rien ne se vend mieux ici que chez un marchand aujourd'hui ; %d peut-être, avec de la patience.",  -- 1664
-        "Le meilleur d'abord : %d se vendent mieux ici que chez un marchand, %d de plus avec de la patience.",  -- 1665
-        "Sacs vides, l'ami. Apporte-moi de quoi vendre.",  -- 1666
-        "Rien ici ne bat un marchand aujourd'hui. %d peut-être, avec un peu de patience.",  -- 1667
-        "Pas de profit sûr dans ces sacs, l'ami. %d pourraient payer si tu attends.",  -- 1668
-        "Le meilleur en haut : %d ici battent tout marchand, %d de plus pour les patients.",  -- 1669
-        "%d rapportent plus ici qu'au marchand, le meilleur d'abord. %d de plus si tu attends.",  -- 1670
-        "Le haut de la pile paie le mieux : %d ventes sûres, %d de plus si tu peux attendre.",  -- 1671
-        "Pas encore de prix : %s lit l'hôtel des ventes.",  -- 1672
-        "Prix lus à l'instant : %d.",  -- 1673
-        "%d prix, lus %s.",  -- 1674
-        "%d prix, lus %s. %s les relit.",  -- 1675
-        "Pas encore lu le tableau. %s et je te ramène tous les prix.",  -- 1676
-        "Pas encore de prix, l'ami. %s lit tout le tableau.",  -- 1677
-        "Prix tout frais du tableau, l'ami : %d.",  -- 1678
-        "Je viens de lire le tableau : %d prix, encore chauds.",  -- 1679
-        "%d prix, lus %s. Ça ira, l'ami.",  -- 1680
-        "Dernier coup d'œil au tableau : %s, %d prix.",  -- 1681
-        "Prix relevés %s, rassis comme du vieux pain. %s relit le tableau.",  -- 1682
-        "%d prix, mais lus %s. %s et je regarde à nouveau.",  -- 1683
-        "Ce que vous gardez est aussi affiché. %s le masque.",  -- 1684
-        "Mis de côté : %d, pour vos métiers, votre équipement et vos marques. %s les affiche.",  -- 1685
-        "Ce que tu gardes est aussi sur la liste. %s le range.",  -- 1686
-        "J'affiche aussi ce que tu gardes. %s le cache à nouveau.",  -- 1687
-        "%d mis de côté : matériaux de métier, équipement à porter, ce que tu as marqué. %s les montre.",  -- 1688
-        "%d gardés pour tes métiers, à porter ou marqués par toi. %s si tu les veux.",  -- 1689
-        "Rien encore à ton nom dans mon livre, l'ami. Mets en vente d'ici et je tiens le compte.",  -- 1690
-        "Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le Marché est compté, et ce qui s'en vend.",  -- 1691
-        "Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.",  -- 1692
-        "Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.",  -- 1693
-        "Environ %s gagnés en tout.",  -- 1694
-        "Rien mis en vente d'ici pour l'instant.",  -- 1695
-        "aucune donnée",  -- 1696
-        "Vente rapide",  -- 1697
-        "Patient",  -- 1698
-        "Lire tous les prix",  -- 1699
-        "Masquer le gardé",  -- 1700
-        "Montrer le gardé",  -- 1701
-        "Vos sacs",  -- 1702
-        "Vos ventes",  -- 1703
-        "Ligne",  -- 1704
-        "Bougies",  -- 1705
-        "Poster",  -- 1706
-        "%d sur %d",  -- 1707
-        "Poster %d sur %d à %s l'unité",  -- 1708
-        "Poster %d pour %s",  -- 1709
-        "Mettre les %d en vente pour %s",  -- 1710
-        "Ce client ne permet pas de poster à l'hôtel des ventes depuis ici.",  -- 1711
-        "%d posté pour %s.",  -- 1712
-        "Marché à l'hôtel des ventes : ouvrir / fermer",  -- 1713
-        "Salut du commissaire-priseur au Marché",  -- 1714
-        "un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, à l'ouverture du Marché ; désactivé : il s'ouvre en silence",  -- 1715
-        "Marché : montrer ce que vous gardez",  -- 1716
-        "le Marché liste aussi ce que vous gardez : ce dont vos métiers apprennent encore ou qu'ils transforment en quelque chose de plus cher, et ce que vous avez marqué à garder ; désactivé : seulement ce que vous vendriez",  -- 1717
-        "Marché : graphique des prix en bougies",  -- 1718
-        "le graphique des prix du Marché est une bougie pour chaque jour où vous êtes passé à l'hôtel des ventes, les 14 derniers (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours",  -- 1719
-        "Marché : bandeau des cours",  -- 1720
-        "un bandeau en bas du Marché : où sont allés les prix depuis votre avant-dernière visite, vert en hausse et rouge en baisse, pour ce que vous portez et avez vendu et pour les marchés animés qui ont le plus bougé ; désactivé : pas de bandeau",  -- 1721
-        "ouvrir ou fermer le Marché (un onglet de l'hôtel des ventes)",  -- 1722
-        "quel hôtel des ventes a ce client (pour le dépannage)",  -- 1723
-        "récolter",  -- 1724
-        "marchand",  -- 1725
-        "enchères",  -- 1726
-        "Se vend bien avec ce que vous avez déjà (%s) : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, %s de composants encore à acheter). Acheter tous les composants ne serait pas rentable.",  -- 1727
-        "Se vend bien : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, composants %s).",  -- 1728
-        "[aux enchères]",  -- 1729
-        "[long à farmer]",  -- 1730
-        "[coûteux]",  -- 1731
-        "Demande %s, à acheter à l’hôtel des ventes : pour monter avec de l’argent à dépenser.",  -- 1732
-        "Long à farmer : %s. Peu de dépeçages donnent une peau.",  -- 1733
-        "Environ %s de composants à acheter.",  -- 1734
-        "Ouvrez la fenêtre d'un métier et je jetterai un œil à vos recettes.",  -- 1735
-        "C'est le plafond, %d. Un maître a le rang suivant pour vous.",  -- 1736
-        "Plus rien à apprendre à %d. Allez voir un maître pour le rang suivant.",  -- 1737
-        "Vos recettes ne vous suffisent plus. Allez voir un maître : %s vous attend à %d.",  -- 1738
-        "Encore %d jusqu'à %d, et ce que vous savez ne vous y mènera pas. Un maître a %s pour vous à %d.",  -- 1739
-        "Vos recettes ne vous suffisent plus. Allez voir un maître : %s vous attend.",  -- 1740
-        "Vos recettes cessent de vous apprendre quoi que ce soit à %d de %d. Demandez %s à un maître.",  -- 1741
-        "Vos recettes s'épuisent à %d de %d. Un maître aura quelque chose de nouveau.",  -- 1742
-        "Ce que vous savez ne vous portera pas sur les %d derniers. Il est temps de voir un maître.",  -- 1743
-        "%s ne vous apprendra plus grand-chose, mais c'est ce que vous avez de mieux. Encore %d jusqu'à %d.",  -- 1744
-        "Ça avance lentement à partir d'ici : %s donne un point de temps en temps. Encore %d.",  -- 1745
-        "Il vous faudra d'abord %s, %s. Les guides commencent cette étape avec.",  -- 1746
-        "Apprenez %s, %s, et on commence : encore %d jusqu'à %d.",  -- 1747
-        "Encore %d jusqu'à %d. Les guides vous envoient chercher %s jusqu'à %d.",  -- 1748
-        "Ici, c'est la récolte qui vous apprend : %s jusqu'à %d.",  -- 1749
-        "Encore %d jusqu'à %d. Commencez par %s, ou %s si vous préférez : %s.",  -- 1750
-        "D'abord %s, comme le disent les guides. %s fait aussi l'affaire : %s.",  -- 1751
-        "Encore %d jusqu'à %d. Commencez par %s.",  -- 1752
-        "%s est votre meilleur maître à présent. %d points jusqu'à %d.",  -- 1753
-        "Les mains sûres. D'abord %s, et encore %d.",  -- 1754
-        "auprès d'un maître",  -- 1755
-        "auprès d'un marchand",  -- 1756
-        "en butin",  -- 1757
-        "par une quête",  -- 1758
-        "composants moins chers",  -- 1759
-        "composants vendus par un marchand",  -- 1760
-        "composants que vous récoltez vous-même",  -- 1761
-        "se vend bien",  -- 1762
-        "quelque chose que vous utiliserez",  -- 1763
-        "moins de fabrications",  -- 1764
-        "une recette à trouver ou acheter",  -- 1765
-        "d'autres composants",  -- 1766
-        "le premier choix des guides",  -- 1767
-        "rien de long à farmer",  -- 1768
-        "moins à acheter",  -- 1769
-        "Ouvrez la fenêtre d'un métier pour un plan de progression.",  -- 1770
-        "Au plafond, %d. Un maître a le rang suivant.",  -- 1771
-        "Encore %d jusqu'à %d ; vos recettes s'arrêtent avant. Un maître a %s à %d.",  -- 1772
-        "Encore %d jusqu'à %d ; vos recettes s'arrêtent avant. Un maître a %s.",  -- 1773
-        "Vos recettes s'arrêtent à %d de %d. Un maître en a d'autres.",  -- 1774
-        "Encore %d jusqu'à %d. Le mieux maintenant : %s, vert (un point de temps en temps).",  -- 1775
-        "Encore %d jusqu'à %d. Apprenez d'abord %s, %s.",  -- 1776
-        "Encore %d jusqu'à %d. Récoltez %s jusqu'à %d.",  -- 1777
-        "Encore %d jusqu'à %d. D'abord : %s, ou %s (%s).",  -- 1778
-        "Encore %d jusqu'à %d. D'abord : %s.",  -- 1779
-        "Encore nécessaire pour atteindre %d, au maximum :",  -- 1780
-        "Rentable à fabriquer pour vendre :",  -- 1781
-        "Au maximum %d fabrications : %s",  -- 1782
-        "À apprendre à %d. %s.",  -- 1783
-        "Apprenez-la %s, à partir de %d.",  -- 1784
-        "Apprenez-la %s.",  -- 1785
-        "À récolter : votre métier %s vous le procure.",  -- 1786
-        "Achetez-le à un marchand : %s.",  -- 1787
-        "Achetez-le à un marchand.",  -- 1788
-        "Achetez-le à l'hôtel des ventes (%s pièce la dernière fois).",  -- 1789
-        "Achetez-le à l'hôtel des ventes.",  -- 1790
-        "%s : %d dans vos sacs, %d à la banque, %d par fabrication",  -- 1791
-        "Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.",  -- 1792
-        "Les guides montent cette étape en récoltant %s.",  -- 1793
-        "%s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.",  -- 1794
-        "pour %s",  -- 1795
-        "Moins cher à acheter qu'à fabriquer avec %s",  -- 1796
-        "Fabriqué avec %s",  -- 1797
-        "Le Mentor : ce que votre banque permet de fabriquer",  -- 1798
-        "Ce que votre banque permet de fabriquer",  -- 1799
-        "Rien de plus à fabriquer avec ce qu'il y a dans votre banque.",  -- 1800
-        "%d à fabriquer en comptant votre banque, dont %d seulement grâce à elle.",  -- 1801
-        "Le Mentor : %s %d > %d",  -- 1802
-        "Le Mentor",  -- 1803
-        "Plan de progression",  -- 1804
-        "à fabriquer pour %s",  -- 1805
-        "ou",  -- 1806
-        "Récolter %s",  -- 1807
-        "jusqu'à x%d",  -- 1808
-        "jusqu'à %d",  -- 1809
-        "Masquer",  -- 1810
-        "Le plan",  -- 1811
-        "Farmer ceci",  -- 1812
-        "Tout farmer",  -- 1813
-        "Avec la banque",  -- 1814
-        "Utiliser le plan",  -- 1815
-        "deux fois pour masquer",  -- 1816
-        "Rien à essayer ici.",  -- 1817
-        "%d ajouté(s) à la liste à farmer.",  -- 1818
-        "Rien ne manque : vous avez ce qu'il faut.",  -- 1819
-        "Ouvrez la fenêtre d'un métier pour faire un plan.",  -- 1820
-        "Le Mentor (plan de progression) : afficher / masquer",  -- 1821
-        "affiche le plan de progression de la dernière fenêtre de métier ouverte, avec les boutons de la manette dessus",  -- 1822
-        "À gauche des quêtes",  -- 1823
-        "À droite des quêtes",  -- 1824
-        "Sous les quêtes",  -- 1825
-        "La liste à farmer est pleine.",  -- 1826
-        "Liste à farmer : %s, %d voulu(s).",  -- 1827
-        "À farmer",  -- 1828
-        "%d de plus",  -- 1829
-        "Rien à farmer pour l'instant.",  -- 1830
-        "Une pile de plus",  -- 1831
-        "Retirer",  -- 1832
-        "Vider",  -- 1833
-        "Terminé",  -- 1834
-        "Tout retirer de la liste à farmer ?",  -- 1835
-        "Liste à farmer : choisir / terminé",  -- 1836
-        "Liste à farmer : ajouter l'objet pointé",  -- 1837
-        "Ce n'est pas sur la liste à farmer.",  -- 1838
-        "La liste à farmer est vide.",  -- 1839
-        "Liste à farmer : où elle se place",  -- 1840
-        "la liste à farmer à gauche de la liste de quêtes, à sa droite ou sous ses quêtes",  -- 1841
-        "la liste à farmer à côté de la liste de quêtes : choisir avec la manette ; add <objet> [combien], remove <objet>, clear, ou left / right / bottom pour sa place",  -- 1842
-        "Pourcentage de menace",  -- 1843
-        "votre part de la menace en chiffre à côté de l'icône de menace, sur le cadre de la cible et les barres de nom",  -- 1844
-        "Nombre de santé",  -- 1845
-        "la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes : le pourcentage y suffit)",  -- 1846
-        "Vos affaiblissements",  -- 1847
-        "vos affaiblissements sur l'unité, au-dessus de son nom, avec leur durée",  -- 1848
-        "Affaiblissements de tous",  -- 1849
-        "les affaiblissements que le jeu signale pour les barres de nom de tous, pas seulement les vôtres",  -- 1850
-        "Bonus de l'ennemi",  -- 1851
-        "les améliorations d'un ennemi à côté de ses affaiblissements : celles qui comptent (importantes, enragé, ou que vous pouvez dissiper ou voler), ou toutes si Seulement les effets qui comptent est désactivé",  -- 1852
-        "Icône de contrôle des foules",  -- 1853
-        "une grande icône avec sa durée quand l'unité est étourdie, immobilisée, effrayée...",  -- 1854
-        "Lueur d'aggro",  -- 1855
-        "une icône de bouclier et une lueur derrière le nom : rouge tant qu'il vous attaque, rouge et jaune quand vous êtes sur le point de l'attirer, jaune et bleu quand vous le perdez, bleu quand il n'est pas sur vous",  -- 1856
-        "Marqueur de quête",  -- 1857
-        "un repère doré sur les unités dont vos quêtes ont encore besoin",  -- 1858
-        "Animations des barres de nom",  -- 1859
-        "les barres apparaissent en fondu, la santé basse respire, le contrôle des foules scintille",  -- 1860
-        "Petite",  -- 1861
-        "Normale",  -- 1862
-        "Grande",  -- 1863
-        "Nom complet",  -- 1864
-        "Nom court",  -- 1865
-        "Sans nom",  -- 1866
-        "Minimal mini",  -- 1867
-        "Taille des barres d'info",  -- 1868
-        "la taille des barres sur les barres d'info : petites et fines, normales ou grandes (plus larges et plus hautes)",  -- 1869
-        "Noms sur les barres d'info",  -- 1870
-        "le nom sur une barre d'info avec barre de vie : en entier, raccourci ou omis (le cadre de la cible le donne en entier ; le niveau et l'icône de classe restent). Une barre d'info sans barre, celle d'un PNJ amical, garde toujours son nom",  -- 1871
-        "Style des barres d'info",  -- 1872
-        "les interrupteurs des barres d'info en une fois. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours",  -- 1873
-        "Titres des joueurs",  -- 1874
-        "affiche le titre d'un joueur avec son nom",  -- 1875
-        "Guildes et métiers des PNJ",  -- 1876
-        "une ligne sous le nom : la guilde du joueur, ou ce que fait le PNJ",  -- 1877
-        "Barres des amis en combat",  -- 1878
-        "les plaques de nom amicales affichent santé, ressource et incantations tant que l'unité est en combat",  -- 1879
-        "Barres d'info amicales du jeu",  -- 1880
-        "laisser les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) à l'apparence du jeu ; les nôtres seulement sur les ennemis",  -- 1881
-        "Barres de ressource",  -- 1882
-        "une fine barre de mana, de rage ou d'énergie sous la barre de santé",  -- 1883
-        "Cible de l'incantation",  -- 1884
-        "qui est visé par une incantation, à côté du nom du sort",  -- 1885
-        "Pourcentage de santé",  -- 1886
-        "le pourcentage de santé sur la barre",  -- 1887
-        "Nom sur la barre de votre cible",  -- 1888
-        "désactivé : la barre de votre cible n'affiche ni nom ni niveau (le cadre de la cible les montre)",  -- 1889
-        "Niveaux sur les barres d'info",  -- 1890
-        "le niveau devant le nom d'un ennemi, coloré selon la difficulté",  -- 1891
-        "Barres de nom compactes",  -- 1892
-        "barres de nom environ moitié moins larges",  -- 1893
-        "Incantations ennemies marquées",  -- 1894
-        "l'incantation d'un ennemi clignote, gonfle et pulse de plus en plus vite jusqu'à son terme, pour pouvoir être interrompue à temps",  -- 1895
-        "Icônes de classe sur les barres de nom",  -- 1896
-        "l'icône de classe d'un joueur devant son nom, ami ou ennemi",  -- 1897
-        "Ce que font les PNJ, en icônes",  -- 1898
-        "une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac pour les marchands, une enclume pour les forgerons qui réparent, un livre pour les maîtres... (les icônes du jeu ; elles restent visibles même quand la barre attend d'être pointée)",  -- 1899
-        "PNJ amicaux seulement quand pointés",  -- 1900
-        "les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle",  -- 1901
-        "Noms sur les objets avec lesquels vous pouvez interagir",  -- 1902
-        "un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : ils restent sans nom, l'invite du jeu dit déjà ce qu'ils sont)",  -- 1903
-        "Mini-plaques",  -- 1904
-        "les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre: une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom; l'option du jeu décide s'ils ont une barre)",  -- 1905
-        "Barres de nom du groupe en donjon: noms seuls",  -- 1906
-        "dans un donjon ou un raid, le jeu dessine lui-même les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier: les options propres au jeu y sont réglées pour les afficher comme des noms à la couleur de la classe, sans barres, comme les nôtres, et les barres du jeu reviennent pendant un combat (si les barres des alliés en combat sont activées); tout est remis en place à la sortie",  -- 1907
-        "Barres de nom du groupe en donjon: masquées",  -- 1908
-        "dans un donjon ou un raid, désactiver complètement les barres de nom du jeu pour les joueurs alliés (et les remettre comme vous les aviez à la sortie)",  -- 1909
-        "affiche ce que le jeu donne pour le nom de votre cible (pour le dépannage)",  -- 1910
-        "lister les barres d'info à l'écran et si elles portent notre apparence (pour le dépannage)",  -- 1911
-        "Bon, voyons.",  -- 1912
-        "Och, quel fatras.",  -- 1913
-        "Voyons, voyons...",  -- 1914
-        "Elune, donne-moi de la patience.",  -- 1915
-        "Par les naaru, quel fouillis.",  -- 1916
-        "Fichu sac.",  -- 1917
-        "Sac bien rangé, sac léger.",  -- 1918
-        "Bah. Trop de bric-à-brac.",  -- 1919
-        "Du poids mort, tout ça.",  -- 1920
-        "Patience. La Terre-Mère pourvoit.",  -- 1921
-        "Hé, qu'est-ce qu'on a là, mon ?",  -- 1922
-        "Quel désordre. Indigne de moi.",  -- 1923
-        "Le temps, c'est de l'argent. Comptons.",  -- 1924
-        "Quel désordre. Ça ne va pas du tout.",  -- 1925
-        "Trop lourd. Le vent aime qu'on voyage léger.",  -- 1926
-        "Ouais, ça fera l'affaire.",  -- 1927
-        "Elune soit remerciée.",  -- 1928
-        "La Lumière pourvoit.",  -- 1929
-        "Hrm. Ça ira.",  -- 1930
-        "Hm. Assez pour se battre.",  -- 1931
-        "Je voyage léger. Bien.",  -- 1932
-        "Acceptable. De justesse.",  -- 1933
-        "Tout est répertorié. Bien.",  -- 1934
-        "Assez léger pour le vent. Bien.",  -- 1935
-        "Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.",  -- 1936
-        "Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.",  -- 1937
-        "Camelote : %d, %s ici. X vend celle que j'ai choisie ; Vente futée prend tout.",  -- 1938
-        "%d d'entre eux vont à la banque : elle en garde déjà, ou je les ai marqués. Déposer les range.",  -- 1939
-        "Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.",  -- 1940
-        "Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.",  -- 1941
-        "Nouveau depuis mon dernier coup d'œil : %d. Le point doré marque chacun.",  -- 1942
-        "Bon à vendre : %d. Le filtre Vendre les rassemble, et chaque info-bulle dit où ça rapporte le plus.",  -- 1943
-        "Camelote : %d, %s. Le prochain marchand peut la prendre.",  -- 1944
-        "Juste l'essentiel. Rien qui vaille la peine d'être vendu.",  -- 1945
-        "Tout est en ordre, et %d places libres.",  -- 1946
-        "Votre équipement est réparé : %s.",  -- 1947
-        "Je peux réparer votre équipement pour %s ; une pièce cassée ne donne ni armure ni caractéristiques.",  -- 1948
-        "Vos sacs sont pleins. Je prends %d objets pour %s : Vente futée, et vous avez de nouveau de la place.",  -- 1949
-        "Je vous donne %s pour %d objets : la camelote, et ce que l'hôtel des ventes ne paierait pas mieux. Vente futée, et c'est fait.",  -- 1950
-        "Gardez les %d que l'hôtel des ventes réclame : il paie %s de plus que moi.",  -- 1951
-        "Vos sacs sont pleins. Vendez-moi quelque chose avant d'acheter.",  -- 1952
-        "Rien dans vos sacs que je paierais bien. Jetez un œil à mes marchandises.",  -- 1953
-        "%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Déposer les range.",  -- 1954
-        "Je garde davantage de %d objets que vous portez. Retirer remplit vos sacs avant le départ.",  -- 1955
-        "Vos sacs sont presque pleins. Laissez-moi ce dont vous n'aurez pas besoin en route.",  -- 1956
-        "Tout est en sécurité chez moi, et vos sacs ont %d places libres.",  -- 1957
-        "Rien pour vous aujourd'hui. J'ai vérifié deux fois.",  -- 1958
-        "Lettres pour vous : %d, rien de joint. Lisez-les quand vous voulez.",  -- 1959
-        "Lettres pour vous : %d. Dedans : %s.",  -- 1960
-        "Tout prendre les vide d'un coup.",  -- 1961
-        "Contre remboursement : %d. Celles-là, vous les ouvrez et payez vous-même.",  -- 1962
-        "Vos sacs sont pleins : les objets attendent dans leurs lettres.",  -- 1963
-        "Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le trajet.",  -- 1964
-        "%s : environ %s d'après la carte. Vous n'avez pas encore fait ce trajet.",  -- 1965
-        "%s : environ %s, d'après votre dernier vol là-bas.",  -- 1966
-        "%s : je ne peux pas encore dire combien de temps. Faites-le une fois et je saurai.",  -- 1967
-        "%d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.",  -- 1968
-        "Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.",  -- 1969
-        "L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.",  -- 1970
-        "Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.",  -- 1971
-        "J'ai pris tous les poissons de cette eau. Ailleurs, alors.",  -- 1972
-        "Rien de pris encore. Le premier poisson de chaque eau va ici.",  -- 1973
-        "Espèces prises : %d. Chaque eau en cache quelques autres : le panneau de pêche montre un ? pour chacune que je n'y ai pas prise.",  -- 1974
-        "Espèces prises : %d. Chaque eau a ses propres poissons.",  -- 1975
-        "Reposé près du feu : les %d prochains points d'expérience des victoires comptent double.",  -- 1976
-        "Aucun repos en réserve. Une nuit à l'auberge ou en ville, et les victoires donnent double expérience pendant un moment.",  -- 1977
-        "« %s »",  -- 1978
-        "Tiens, tiens, qu'avons-nous là ?",  -- 1979
-        "Par la Lumière, en voilà un nouveau !",  -- 1980
-        "Och, et toi, t'es quoi ?",  -- 1981
-        "Pardi, une nouvelle trouvaille !",  -- 1982
-        "Oh ! Un nouveau spécimen !",  -- 1983
-        "Fascinant ! C'est livré avec un mode d'emploi ?",  -- 1984
-        "Par la lumière d'Élune, qu'es-tu ?",  -- 1985
-        "Les profondeurs ont encore des choses à me montrer.",  -- 1986
-        "La Lumière me montre quelque chose de nouveau !",  -- 1987
-        "Ah ! Nous ne nous connaissions pas, petite chose.",  -- 1988
-        "Hrm. Celui-là, je ne le connais pas.",  -- 1989
-        "Tiens donc. Un nouveau venu.",  -- 1990
-        "Ah, un nouvel ami ! Bienvenue, bienvenue.",  -- 1991
-        "Chaque étang cache une surprise.",  -- 1992
-        "Ha ! Un nouvel ennemi. Un combat vite réglé.",  -- 1993
-        "Esprits, qu'est-ce que c'est que ça ?",  -- 1994
-        "Tiré des profondeurs. Je connais cette sensation.",  -- 1995
-        "Un nouveau. Du calme, être mort, ce n'est pas si terrible.",  -- 1996
-        "Un nouveau visage sorti de l'eau. Salut à toi, petite chose.",  -- 1997
-        "La Terre-Mère a encore des choses à me montrer.",  -- 1998
-        "Jamais vu ton pareil au bout d'mon hameçon, mon gars !",  -- 1999
-        "Qu'est-ce que les loas m'envoient, là ?",  -- 2000
-        "Oh ? Quelque chose que je n'avais jamais vu.",  -- 2001
-        "Comme c'est exotique. Et mouillé.",  -- 2002
-        "De la nouvelle marchandise ! Ça va rapporter combien ?",  -- 2003
-        "Jamais vu ça. Personne n'a besoin de le savoir.",  -- 2004
-        "Jamais consigné, jusqu'ici. Je vais y remédier.",  -- 2005
-        "Un nouveau spécimen. Les archives le voudront.",  -- 2006
-        "Quelque chose que je ne connais pas encore. Les vents enseignent toujours.",  -- 2007
-        "Le vent m'a menée vers la bonne eau.",  -- 2008
-        "De quoi nourrir tout le village !",  -- 2009
-        "Voilà qui est digne de la table du roi !",  -- 2010
-        "Och, regarde-moi un peu cette taille !",  -- 2011
-        "Par la forge, en voilà un pour le musée !",  -- 2012
-        "Remarquable ! Ma balance n'est pas faite pour ça !",  -- 2013
-        "Nouveau record ! Il va me falloir un plus grand filet !",  -- 2014
-        "La lumière d'Élune me sourit.",  -- 2015
-        "Une créature magnifique. Évidemment, elle est venue à moi.",  -- 2016
-        "Par les naaru, quelle splendeur !",  -- 2017
-        "Un grand cadeau. Merci du fond du cœur.",  -- 2018
-        "Bigre, quel monstre !",  -- 2019
-        "Ça, c'est une vraie prise.",  -- 2020
-        "Ho ho ! Un festin à lui tout seul !",  -- 2021
-        "De la patience, et voyez ce qui vient !",  -- 2022
-        "Un adversaire de valeur !",  -- 2023
-        "Il s'est battu avec honneur. Il nous nourrira bien.",  -- 2024
-        "Eh bien. J'ai failli ressentir quelque chose.",  -- 2025
-        "Regardez ça. En bas, quelque chose se portait à merveille.",  -- 2026
-        "La Terre-Mère est généreuse aujourd'hui.",  -- 2027
-        "Ça mérite une pipe de pacifique, au calme.",  -- 2028
-        "Ouah, mon gars ! L'est énorme, çui-là !",  -- 2029
-        "Les loas sont généreux. Y vont vouloir quelque chose en retour.",  -- 2030
-        "Voilà qui est digne de moi.",  -- 2031
-        "Magnifique. Naturellement.",  -- 2032
-        "Dzing ! Regardez-moi cette taille !",  -- 2033
-        "Et quand je le raconterai, il sera deux fois plus gros !",  -- 2034
-        "Exceptionnel. Et aucun esprit n'a eu à me le donner.",  -- 2035
-        "Remarquable. Nos érudits en seraient jaloux.",  -- 2036
-        "Un grand cadeau ! Pour celui-là, je dois quelque chose au vent.",  -- 2037
-        "Voyez ça ! Une dette que je paierai de bon cœur.",  -- 2038
-        "Et voilà qui est réglé !",  -- 2039
-        "La Lumière est avec nous !",  -- 2040
-        "Ha ! À terre, et restes-y !",  -- 2041
-        "Ça vaut bien une tournée de bière !",  -- 2042
-        "Hypothèse confirmée : on gagne !",  -- 2043
-        "Essai terminé ! Presque pas d'explosions !",  -- 2044
-        "La lumière d'Élune t'a jugé.",  -- 2045
-        "C'est fait. Le doute n'a jamais été permis.",  -- 2046
-        "La Lumière triomphe !",  -- 2047
-        "C'est fini. Que cela ne tourmente plus personne.",  -- 2048
-        "Cette fois, reste à terre.",  -- 2049
-        "La chasse est finie.",  -- 2050
-        "Beau combat ! Alors, qui a faim ?",  -- 2051
-        "Soufflez. C'est terminé.",  -- 2052
-        "Victoire ! Lok'tar !",  -- 2053
-        "Tu t'es bien battu. Meurs avec honneur.",  -- 2054
-        "Reste mort. Certains d'entre nous n'ont pas eu cette chance.",  -- 2055
-        "Bienvenue de l'autre côté. On s'habitue à l'odeur.",  -- 2056
-        "Marche à présent avec les ancêtres.",  -- 2057
-        "C'est fait. Laissons la terre se reposer.",  -- 2058
-        "Reste couché, mon gars, et emporte ton mauvais juju !",  -- 2059
-        "Les loas ont tout vu. J'espère qu'ça leur a plu.",  -- 2060
-        "Impeccable. Comme prévu.",  -- 2061
-        "Quel ennui. Au suivant ?",  -- 2062
-        "Ha ! Vous avez VU ça ?",  -- 2063
-        "Petit format, grand final !",  -- 2064
-        "Du talent et de l'étude. Il ne nous fallait rien d'autre.",  -- 2065
-        "Une preuve de plus de ce que nous pouvons faire seuls.",  -- 2066
-        "Les vents étaient avec nous. Nous le leur devons.",  -- 2067
-        "C'est fait. Rendez au vent ce qui lui revient.",  -- 2068
-        "Par la Lumière, regardez-moi ça !",  -- 2069
-        "Voilà de quoi passer l'hiver !",  -- 2070
-        "Och, en voilà un petit trésor !",  -- 2071
-        "Pardi, ça valait la peine de creuser !",  -- 2072
-        "Oh, y a quoi dedans ? Y a quoi dedans ?",  -- 2073
-        "Une boîte mystère ! Mes préférées !",  -- 2074
-        "Ce que d'autres perdent, Élune le révèle.",  -- 2075
-        "Bien caché. Pas assez.",  -- 2076
-        "Une bénédiction inattendue !",  -- 2077
-        "La perte de quelqu'un. Qu'on en fasse bon usage.",  -- 2078
-        "Hrm. Je l'avais flairé.",  -- 2079
-        "Voyons ce qui valait la peine d'être caché.",  -- 2080
-        "Oh, un cadeau ! Pour moi ?",  -- 2081
-        "Chaque boîte renferme une histoire. Certaines, des friandises.",  -- 2082
-        "Du butin ! Bien.",  -- 2083
-        "Prends-le. Qui l'a laissé n'a pas su le garder.",  -- 2084
-        "L'ancien propriétaire ne se plaint pas.",  -- 2085
-        "Un cadeau de nos chers disparus. Ce n'est pas de refus.",  -- 2086
-        "Ne prenons que ce qu'il nous faut.",  -- 2087
-        "Que celui qui a laissé ceci repose en paix.",  -- 2088
-        "Ouh, ça brille ! Pourvu qu'ce soit pas maudit, mon gars.",  -- 2089
-        "Personne laisse un butin pour rien. Gare à ton dos.",  -- 2090
-        "Enfin, quelque chose de bon goût.",  -- 2091
-        "Poussiéreux. Je prends quand même.",  -- 2092
-        "Le gros lot ! Enfin... une trouvaille très modeste.",  -- 2093
-        "Commission pour la trouvaille : le tout !",  -- 2094
-        "Perdu par d'autres. Retrouvé par qui sait regarder.",  -- 2095
-        "Voyons ce que de moindres chercheurs ont manqué.",  -- 2096
-        "Le vent guide, et voyez ce qui est là !",  -- 2097
-        "Un cadeau sur le chemin. Pensez à donner quelque chose en retour.",  -- 2098
-        "À retenir, l'endroit d'où il vient.",  -- 2099
-        "Encore une page pour le journal.",  -- 2100
-        "Lourd pour son espèce. Celui-là a bien mangé.",  -- 2101
-        "Un gros. Il a défendu son point de vue.",  -- 2102
-        "On n'en voit pas souvent de cette taille.",  -- 2103
-        "Mes bras l'ont senti passer.",  -- 2104
-        "À peine de quoi valoir l'appât. À ses amis, il pourra dire qu'il était plus gros.",  -- 2105
-        "Un petit. Une saison de plus, et c'était une belle prise.",  -- 2106
-        "Petit, mais il compte.",  -- 2107
-        "Plus une promesse qu'un poisson.",  -- 2108
-        "Les lutjans ont de sacrées mâchoires. Gare aux doigts près de l'hameçon.",  -- 2109
-        "Les poissons-chats tâtent le fond avec leurs moustaches. L'eau trouble ne les gêne pas.",  -- 2110
-        "Les anguilles, c'est du muscle et de la bave. En décrocher une est un combat à part.",  -- 2111
-        "Le saumon nage à contre-courant. Est-ce de l'entêtement, ou connaît-il le chemin de chez lui ?",  -- 2112
-        "La truite aime l'eau froide, claire et vive, et une ombre suffit à la faire fuir.",  -- 2113
-        "La morue est une nourriture honnête : simple, bourrative, et elle se garde bien salée.",  -- 2114
-        "Là où il y a un maquereau, il y a souvent tout un banc.",  -- 2115
-        "Les thons sont taillés pour la vitesse. Celui-là n'a pas cessé de tirer.",  -- 2116
-        "Du menu fretin. Une pleine poêlée fait tout de même un repas.",  -- 2117
-        "Les homards ne mordent pas tant qu'ils s'accrochent et refusent de lâcher.",  -- 2118
-        "Un calmar. Attention à l'encre.",  -- 2119
-        "Les bars se défendent dur et sautent dès qu'ils le peuvent.",  -- 2120
-        "Ceux-là s'en tiennent aux eaux calmes. Savent-ils quelque chose que les autres ignorent ?",  -- 2121
-        "C'est au bout de la ligne qu'on mesure sa force.",  -- 2122
-        "Tant que la ligne est à l'eau, rien d'autre n'est à décider.",  -- 2123
-        "Depuis combien de temps suis-je là ?",  -- 2124
-        "Une eau tranquille. Le temps de réfléchir.",  -- 2125
-        "Qu'y a-t-il d'autre là-dessous ?",  -- 2126
-        "Qui d'autre a lancé sa ligne depuis cet endroit ?",  -- 2127
-        "Encore un lancer, ou retour sur la route ?",  -- 2128
-        "Ce n'est pas un poisson. Quelqu'un le cherche peut-être.",  -- 2129
-        "L'eau rend toutes sortes de choses.",  -- 2130
-        "Ça traînait là-dessous depuis un moment.",  -- 2131
-        "Ce n'est pas ce que je visais. Comment est-ce arrivé là-dessous ?",  -- 2132
-        "Quelqu'un a laissé ça là. Comptait-on revenir ?",  -- 2133
-        "Qui a rangé tout ça, et qu'est devenue cette personne ?",  -- 2134
-        "Depuis combien de temps est-ce là ?",  -- 2135
-        "Est-ce que ça appartient encore à quelqu'un ?",  -- 2136
-        "Chaque couvercle fermé est une question.",  -- 2137
-        "Ça valait le détour.",  -- 2138
-        "Pourquoi laisser une chose pareille derrière soi ?",  -- 2139
-        "Quelqu'un a dû le chercher.",  -- 2140
-        "C'est remonté du fond. Qui l'a laissé tomber ?",  -- 2141
-        "Une caisse au bout de la ligne. Que peut-il y avoir dedans ?",  -- 2142
-        "La pluie arrive. D'ici une heure, la route ne sera que boue.",  -- 2143
-        "Les premières gouttes. Quelque part, un fermier s'en réjouit.",  -- 2144
-        "La pluie. D'un coup, tout sent la terre mouillée.",  -- 2145
-        "Il s'est mis à pleuvoir. Qui a un toit où s'abriter, par ici ?",  -- 2146
-        "La pluie sur les feuilles, puis sur tout le reste.",  -- 2147
-        "Quelle averse. On n'entend plus qu'elle.",  -- 2148
-        "Il pleut à verse. Chaque sentier est devenu un ruisseau.",  -- 2149
-        "Tout est trempé en une minute. Restera-t-il quelque chose de sec dans ces sacs ce soir ?",  -- 2150
-        "Un vrai orage. Les bêtes se sont toutes tues.",  -- 2151
-        "La neige tombe doucement. Le monde se tait sous elle.",  -- 2152
-        "Des flocons sur ma manche. Pas deux pareils, à ce qu'on dit.",  -- 2153
-        "Il neige. Les traces seront faciles à suivre, et les miennes aussi.",  -- 2154
-        "De la neige dans le vent. Il fait froid comment, ici, la nuit ?",  -- 2155
-        "La neige tombe. Tout semble plus neuf dessous.",  -- 2156
-        "Un vrai blizzard. On ne voit pas à plus de quelques pas.",  -- 2157
-        "La neige arrive de côté. Où s'abrite-t-on, par ici ?",  -- 2158
-        "Du blanc de tous côtés. La route, c'était par où ?",  -- 2159
-        "Du sable dans le vent. Il s'infiltre partout.",  -- 2160
-        "Une tempête de sable approche. Les yeux baissés, la bouche fermée.",  -- 2161
-        "Déjà du sable entre les dents. Comment font les gens d'ici ?",  -- 2162
-        "L'horizon a bruni. Le sable arrive.",  -- 2163
-        "La pluie a cessé. Tout goutte et brille.",  -- 2164
-        "Ça se dégage. L'air sent le propre.",  -- 2165
-        "Fini, la pluie. Les flaques ont le ciel dedans, maintenant.",  -- 2166
-        "Les nuages se déchirent. C'était une bonne saucée.",  -- 2167
-        "La neige a cessé. Pas un bruit nulle part.",  -- 2168
-        "La neige se calme. Chaque empreinte se verra, maintenant.",  -- 2169
-        "Il ne neige plus. Le froid, lui, reste.",  -- 2170
-        "Le sable est retombé. L'horizon est revenu.",  -- 2171
-        "Le vent est tombé. La moitié du désert a suivi dans mes bottes.",  -- 2172
-        "La tempête de sable est passée. Tout a pris une teinte plus jaune.",  -- 2173
-        "Une caverne de feu juste sous Orgrimmar. Ceux d'en haut y pensent-ils parfois ?",  -- 2174
-        "La Lame ardente a pris ses aises ici, avec toute une ville au-dessus de la tête.",  -- 2175
-        "Les Défias ont fait d'une vieille mine un repaire, avec la place d'y loger un navire.",  -- 2176
-        "Tant creuser, pour finir par abriter les Défias.",  -- 2177
-        "Un druide est venu guérir la terre par le Rêve d'émeraude. Ces cavernes montrent ce qu'il en est advenu.",  -- 2178
-        "Toute cette eau sous les Tarides si sèches. Pas étonnant qu'on ait cru que la guérison pouvait partir d'ici.",  -- 2179
-        "Arugal a invoqué les worgens, et ils ont envahi ce donjon.",  -- 2180
-        "Tout un château dans les Pins-Argentés, et les worgens y règnent.",  -- 2181
-        "C'était jadis un temple d'Élune, avant que l'eau, et pire encore, ne le prennent.",  -- 2182
-        "Le Marteau du crépuscule a choisi un temple englouti pour se réunir. Jamais un endroit gai.",  -- 2183
-        "Une prison en plein Hurlevent, et les prisonniers s'en sont emparés.",  -- 2184
-        "Étrange de penser que des rues bien ordinaires passent juste au-dessus.",  -- 2185
-        "C'est ici que les gnomes ont perdu leur ville tout entière. Chaque machine brisée était l'ouvrage de quelqu'un.",  -- 2186
-        "Les troggs sont montés des profondeurs, et ce qui devait les arrêter a empoisonné la ville.",  -- 2187
-        "Ces ronces sont sacrées pour les hurans. De quoi avons-nous l'air, à entrer comme ça ?",  -- 2188
-        "On raconte que ces ronces ont poussé là où est tombé le demi-dieu Agamaggan.",  -- 2189
-        "Encore les ronces des hurans, et des morts qui remuent au milieu. Le Fléau est arrivé jusqu'ici.",  -- 2190
-        "Quelqu'un relève les morts sur une terre sacrée pour les hurans.",  -- 2191
-        "La Croisade écarlate s'est levée contre le Fléau. Quand s'est-elle mise à le voir en tout le monde ?",  -- 2192
-        "Ces salles ont la grandeur d'une chapelle. Qu'y prêche-t-on à présent ?",  -- 2193
-        "Les titans ont quitté ces lieux bien avant les royaumes d'aujourd'hui. Qui les a parcourus depuis ?",  -- 2194
-        "Les nains fouillent ici pour apprendre d'où ils viennent.",  -- 2195
-        "Les trolls Furie-des-sables ont tenu cette ville à travers plus de tempêtes de sable qu'on n'en a compté.",  -- 2196
-        "Une cité troll en plein Tanaris, et le désert ne l'a toujours pas avalée.",  -- 2197
-        "Ce lieu est sacré pour les centaures. Leur histoire a commencé là-dessous.",  -- 2198
-        "Si le vieux récit dit vrai, tout centaure descend de Zaetar et de Theradras.",  -- 2199
-        "Les Atal'ai ont élevé ce temple pour Hakkar. Ce n'est pas pour rien qu'il a sombré dans le marais.",  -- 2200
-        "Le Vol vert a englouti ces lieux, et veille toujours dessus.",  -- 2201
-        "Toute une cité sombrefer au cœur de la montagne. Combien de temps pour en apprendre tous les chemins ?",  -- 2202
-        "Ici-bas, les Sombrefers répondent à Ragnaros, que ça leur plaise ou non.",  -- 2203
-        "Des orcs et des dragons noirs, et tous veulent la même montagne.",  -- 2204
-        "Là-haut, Rend Main-Noire se dit chef de guerre. Tous les orcs ne seraient pas d'accord.",  -- 2205
-        "C'était jadis une cité des elfes de la nuit. Ogres et satyres squattent ce qu'il en reste.",  -- 2206
-        "Tout ce savoir ancien, et voilà que les ogres ont un roi dans les ruines.",  -- 2207
-        "Une école de nécromancie sous Caer Darrow. Qui s'inscrit à des leçons pareilles ?",  -- 2208
-        "Ces terres appartenaient à la famille Barov. Qu'en dirait-elle aujourd'hui ?",  -- 2209
-        "C'était une ville bien vivante. Arthas a fait en sorte qu'elle ne le soit plus jamais.",  -- 2210
-        "Des quartiers brûlent encore. Certaines histoires ne finissent pas : elles couvent.",  -- 2211
-        "Tout ce feu, et Ragnaros en son cœur.",  -- 2212
-        "Un dragon noir ne cède pas son antre poliment.",  -- 2213
-        "Une chose de moins tapie dans le noir.",  -- 2214
-        "Que gardait-il donc, et pour qui ?",  -- 2215
-        "Quelqu'un le regrettera-t-il ?",  -- 2216
-        "Voilà la fin de son histoire. Comment a-t-elle commencé ?",  -- 2217
-        "%s. Ça mérite qu'on regarde bien autour de soi.",  -- 2218
-        "%s. Qui peut bien vivre ici, et s'y plaît-on ?",  -- 2219
-        "%s. L'œil ouvert : chaque endroit a ses ennuis.",  -- 2220
-        "%s. Quelles histoires raconte-t-on sur un endroit pareil ?",  -- 2221
-        "« %s », c'est fait. Ce n'était pas une simple course.",  -- 2222
-        "« %s », c'est terminé. Est-ce que ça valait ce que ça a coûté ?",  -- 2223
-        "« %s », c'est fini. Quelqu'un passe une meilleure journée.",  -- 2224
-        "« %s », c'est fait. Que vont devenir ces gens, maintenant ?",  -- 2225
-        "Ça en fait %d comme celui-ci dans mon journal.",  -- 2226
-        "Le premier de ce genre dans mon journal venait d'ici : %s.",  -- 2227
-        "Mon plus lourd de ce genre reste celui de %s, pêché ici : %s.",  -- 2228
-        "Ça fait %d comme celui-ci depuis mon arrivée au bord de cette eau.",  -- 2229
-        "%d se sont échappés depuis que j'ai commencé ici. Pas celui-là.",  -- 2230
-        "Prise numéro %d pour le journal.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Un nouveau pour mon journal.",  -- 2234
-        "Mon meilleur jusqu'ici : %s.",  -- 2235
-        "Ça fait %d trouvailles comme celle-ci depuis que je tiens le compte.",  -- 2236
-        "%s est à terre.",  -- 2237
-        "Encore %s. Ça fait %d fois.",  -- 2238
-        "Ce combat, je le connais. Ça fait %d fois.",  -- 2239
-        "plus tôt aujourd'hui",  -- 2240
-        "hier",  -- 2241
-        "il y a quelques jours",  -- 2242
-        "il y a une semaine environ",  -- 2243
-        "il y a quelques semaines",  -- 2244
-        "il y a des mois",  -- 2245
-        "De retour à %s. La dernière fois, c'était %s.",  -- 2246
-        "Encore %s. J'y étais pour la dernière fois %s.",  -- 2247
-        "Me revoilà : %s. Dernier passage %s.",  -- 2248
-        "De retour à %s. La dernière fois, c'était %s, et j'étais niveau %d.",  -- 2249
-        "Encore %s. J'y étais pour la dernière fois %s, au niveau %d.",  -- 2250
-        "J'ai beaucoup travaillé pour les gens d'ici.",  -- 2251
-        "J'ai fait quelques travaux pour les gens d'ici.",  -- 2252
-        "J'ai fait un travail pour les gens d'ici.",  -- 2253
-        "Et j'ai pêché un bon moment, aussi.",  -- 2254
-        "%s. Prises d'ici dans mon journal : %d.",  -- 2255
-        "%s : %d tâches accomplies ici depuis que je tiens le compte.",  -- 2256
-        "Commentaires de votre personnage",  -- 2257
-        "de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau, un changement de temps ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée",  -- 2258
-        "%d absorbés",  -- 2259
-        "Liste à droite",  -- 2260
-        "Un au centre",  -- 2261
-        "%d soins critiques",  -- 2262
-        "%d critiques",  -- 2263
-        "Jugement",  -- 2264
-        "Grands moments : où",  -- 2265
-        "un bloc juste au-dessus des annonces de temps de recharge à droite de votre personnage, le plus récent au plus près et les précédents montant au-dessus en s'effaçant, ou un seul à la fois au centre",  -- 2266
-        "montre l'aspect et la sensation d'un grand moment",  -- 2267
-        "Les histoires ne sont écrites qu'en anglais pour l'instant.",  -- 2268
-        "Les histoires sont désactivées : /cchud stories on (la narration doit aussi être activée).",  -- 2269
-        "Les histoires attendent la fin du combat.",  -- 2270
-        "Aucune histoire ne lui revient pour l'instant.",  -- 2271
-        "Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.",  -- 2272
-        "Histoire : pause, reprise, ou en raconter une maintenant",  -- 2273
-        "Histoire : pas maintenant",  -- 2274
-        "Rien n'a encore été montré à marquer.",  -- 2275
-        "Marqué : %s",  -- 2276
-        "Plus rien à penser de cet endroit pour l'instant.",  -- 2277
-        "Ce personnage n'a plus entendu aucune des histoires.",  -- 2278
-        "Répétition des histoires : activée. Les histoires viennent bien plus tôt, à pied aussi, et chacune est notée pour être relue. /cchud storytest flag <une note> marque la dernière ; /cchud storytest off y met fin.",  -- 2279
-        "Répétition des histoires : désactivée. Les histoires reprennent leur rythme habituel.",  -- 2280
-        "La répétition des histoires est activée : /cchud storytest off y met fin.",  -- 2281
-        "met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant",  -- 2282
-        "arrête l'histoire en cours et remet les histoires à dans une demi-heure",  -- 2283
-        "essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes",  -- 2284
-        "Choisissez une de ces récompenses :",  -- 2285
-        "Récompenses",  -- 2286
-        "Au revoir",  -- 2287
-        "D'accord",  -- 2288
-        "Accepter",  -- 2289
-        "Refuser",  -- 2290
-        "Objets requis :",  -- 2291
-        "Continuer",  -- 2292
-        "Terminer la quête",  -- 2293
-        "Choisissez d'abord votre récompense.",  -- 2294
-        "Pause",  -- 2295
-        "Suivant",  -- 2296
-        "Objectifs de la quête",  -- 2297
-        "%d points d'expérience",  -- 2298
-        "Reprendre",  -- 2299
-        "collectée",  -- 2300
-        "collectée via un autre objet",  -- 2301
-        "pas encore collectée",  -- 2302
-        "Apparence",  -- 2303
-        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2304
-        "Examen de votre collection...",  -- 2305
-        "Votre tenue est revenue telle qu'elle était.",  -- 2306
-        "%s : %d pièces sur %d mises en place.",  -- 2307
-        "%d n'ont pas pu aller sur cette tenue.",  -- 2308
-        "Un ensemble complet",  -- 2309
-        "Un ensemble dont vous avez des pièces",  -- 2310
-        "%d ensembles complets",  -- 2311
-        "%d ensembles dont vous avez des pièces",  -- 2312
-        "vous ne pouvez pas le porter",  -- 2313
-        "manquant",  -- 2314
-        "Les %d pièces",  -- 2315
-        "%d pièces sur %d",  -- 2316
-        "Manque : %s",  -- 2317
-        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2318
-        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2319
-        "Annuler",  -- 2320
-        "Tous les ensembles",  -- 2321
-        "Ensembles complets",  -- 2322
-        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2323
-        "Supprimer",  -- 2324
-        "Visez d'abord un ensemble personnalisé.",  -- 2325
-        "%s  Supprimer l'ensemble personnalisé",  -- 2326
+        "Vu tomber %d fois",  -- 1610
+        "Quête %d",  -- 1611
+        "Boss",  -- 1612
+        "Rien vu tomber pour l'instant",  -- 1613
+        "Quêtes",  -- 1614
+        "Tous les donjons",  -- 1615
+        "Cliquez pour voir sa carte",  -- 1616
+        "Donjons dans la liste de cartes du jeu (expérimental)",  -- 1617
+        "expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste qu'ouvre chaque étape du chemin de la carte du monde, sous ses zones (celle de Kalimdor montre alors aussi ses donjons). Attend que vous ayez ouvert une de ces listes une fois avec le HUD chargé. Si le jeu se met à refuser des choses après usage, désactivez-le et signalez-le",  -- 1618
+        "%d%% de chances de vendre",  -- 1619
+        "Ça part à coup sûr (%d%%)",  -- 1620
+        "Ça se vend tout seul (%d%%)",  -- 1621
+        "Je pense que ça se vendra (%d%%)",  -- 1622
+        "Devrait trouver preneur (%d%%)",  -- 1623
+        "Une chance sur deux (%d%%)",  -- 1624
+        "Ça peut aller dans les deux sens (%d%%)",  -- 1625
+        "Un peu un pari (%d%%)",  -- 1626
+        "Pourrait traîner un moment (%d%%)",  -- 1627
+        "Je ne compterais pas dessus (%d%%)",  -- 1628
+        "Mal parti, l'ami (%d%%)",  -- 1629
+        "+%s de plus qu'un marchand",  -- 1630
+        "pas encore de prix connu",  -- 1631
+        "un marchand paie autant",  -- 1632
+        "mettez en vente les %d que vous portez",  -- 1633
+        "aucun sur vous : fabriquez-en, %s pièce après les matériaux",  -- 1634
+        "aucun sur vous : récoltez-en d'autres",  -- 1635
+        "%d enchères vendues sur %d",  -- 1636
+        "environ %s gagnés",  -- 1637
+        "À vendre encore",  -- 1638
+        "Se vend lentement",  -- 1639
+        "demandez moins, ou mettez-en moins à la fois",  -- 1640
+        "À ne plus mettre en vente",  -- 1641
+        "les dépôts coûtent plus que ce que ça rapporte",  -- 1642
+        "le reste est peut-être encore en vente",  -- 1643
+        "Trop tôt pour le dire",  -- 1644
+        "Le Courtier",  -- 1645
+        "Marché",  -- 1646
+        "chaque pièce comptée, l'ami",  -- 1647
+        "Rien dans vos sacs ne peut être vendu ici.",  -- 1648
+        "Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.",  -- 1649
+        "Une bougie par visite : vert clôturé plus haut, rouge plus bas",  -- 1650
+        "30 jours, le plus bas du jour : vert en hausse, rouge en baisse",  -- 1651
+        "Pas encore d'historique des prix : lisez l'hôtel des ventes quelques jours.",  -- 1652
+        "Un seul jour de prix pour l'instant: la ligne s'allonge chaque jour où vous passez à l'hôtel des ventes.",  -- 1653
+        "Demanderait %s pièce",  -- 1654
+        "Je demande %s l'unité, %s pour les %d que tu lâches ; %d restent avec toi",  -- 1655
+        "Demande %s pièce, %s pour les %d",  -- 1656
+        "Plus bas",  -- 1657
+        "lu %s",  -- 1658
+        "Habituel",  -- 1659
+        "7 jours : de %s à %s",  -- 1660
+        "En vente : %d enchères, %d objets",  -- 1661
+        "pièce",  -- 1662
+        "%s pièce, %s pour les %d",  -- 1663
+        "Vous avez mis %d en vente ici, %d enchères vendues",  -- 1664
+        "Aucun prix connu : lisez d'abord l'hôtel des ventes.",  -- 1665
+        "%d revenus invendus",  -- 1666
+        "Rien dans vos sacs à vendre ici.",  -- 1667
+        "Rien ne se vend mieux ici que chez un marchand aujourd'hui ; %d peut-être, avec de la patience.",  -- 1668
+        "Le meilleur d'abord : %d se vendent mieux ici que chez un marchand, %d de plus avec de la patience.",  -- 1669
+        "Sacs vides, l'ami. Apporte-moi de quoi vendre.",  -- 1670
+        "Rien ici ne bat un marchand aujourd'hui. %d peut-être, avec un peu de patience.",  -- 1671
+        "Pas de profit sûr dans ces sacs, l'ami. %d pourraient payer si tu attends.",  -- 1672
+        "Le meilleur en haut : %d ici battent tout marchand, %d de plus pour les patients.",  -- 1673
+        "%d rapportent plus ici qu'au marchand, le meilleur d'abord. %d de plus si tu attends.",  -- 1674
+        "Le haut de la pile paie le mieux : %d ventes sûres, %d de plus si tu peux attendre.",  -- 1675
+        "Pas encore de prix : %s lit l'hôtel des ventes.",  -- 1676
+        "Prix lus à l'instant : %d.",  -- 1677
+        "%d prix, lus %s.",  -- 1678
+        "%d prix, lus %s. %s les relit.",  -- 1679
+        "Pas encore lu le tableau. %s et je te ramène tous les prix.",  -- 1680
+        "Pas encore de prix, l'ami. %s lit tout le tableau.",  -- 1681
+        "Prix tout frais du tableau, l'ami : %d.",  -- 1682
+        "Je viens de lire le tableau : %d prix, encore chauds.",  -- 1683
+        "%d prix, lus %s. Ça ira, l'ami.",  -- 1684
+        "Dernier coup d'œil au tableau : %s, %d prix.",  -- 1685
+        "Prix relevés %s, rassis comme du vieux pain. %s relit le tableau.",  -- 1686
+        "%d prix, mais lus %s. %s et je regarde à nouveau.",  -- 1687
+        "Ce que vous gardez est aussi affiché. %s le masque.",  -- 1688
+        "Mis de côté : %d, pour vos métiers, votre équipement et vos marques. %s les affiche.",  -- 1689
+        "Ce que tu gardes est aussi sur la liste. %s le range.",  -- 1690
+        "J'affiche aussi ce que tu gardes. %s le cache à nouveau.",  -- 1691
+        "%d mis de côté : matériaux de métier, équipement à porter, ce que tu as marqué. %s les montre.",  -- 1692
+        "%d gardés pour tes métiers, à porter ou marqués par toi. %s si tu les veux.",  -- 1693
+        "Rien encore à ton nom dans mon livre, l'ami. Mets en vente d'ici et je tiens le compte.",  -- 1694
+        "Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le Marché est compté, et ce qui s'en vend.",  -- 1695
+        "Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.",  -- 1696
+        "Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.",  -- 1697
+        "Environ %s gagnés en tout.",  -- 1698
+        "Rien mis en vente d'ici pour l'instant.",  -- 1699
+        "aucune donnée",  -- 1700
+        "Vente rapide",  -- 1701
+        "Patient",  -- 1702
+        "Lire tous les prix",  -- 1703
+        "Masquer le gardé",  -- 1704
+        "Montrer le gardé",  -- 1705
+        "Vos sacs",  -- 1706
+        "Vos ventes",  -- 1707
+        "Ligne",  -- 1708
+        "Bougies",  -- 1709
+        "Poster",  -- 1710
+        "%d sur %d",  -- 1711
+        "Poster %d sur %d à %s l'unité",  -- 1712
+        "Poster %d pour %s",  -- 1713
+        "Mettre les %d en vente pour %s",  -- 1714
+        "Ce client ne permet pas de poster à l'hôtel des ventes depuis ici.",  -- 1715
+        "%d posté pour %s.",  -- 1716
+        "Marché à l'hôtel des ventes : ouvrir / fermer",  -- 1717
+        "Salut du commissaire-priseur au Marché",  -- 1718
+        "un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, à l'ouverture du Marché ; désactivé : il s'ouvre en silence",  -- 1719
+        "Marché : montrer ce que vous gardez",  -- 1720
+        "le Marché liste aussi ce que vous gardez : ce dont vos métiers apprennent encore ou qu'ils transforment en quelque chose de plus cher, et ce que vous avez marqué à garder ; désactivé : seulement ce que vous vendriez",  -- 1721
+        "Marché : graphique des prix en bougies",  -- 1722
+        "le graphique des prix du Marché est une bougie pour chaque jour où vous êtes passé à l'hôtel des ventes, les 14 derniers (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours",  -- 1723
+        "Marché : bandeau des cours",  -- 1724
+        "un bandeau en bas du Marché : où sont allés les prix depuis votre avant-dernière visite, vert en hausse et rouge en baisse, pour ce que vous portez et avez vendu et pour les marchés animés qui ont le plus bougé ; désactivé : pas de bandeau",  -- 1725
+        "ouvrir ou fermer le Marché (un onglet de l'hôtel des ventes)",  -- 1726
+        "quel hôtel des ventes a ce client (pour le dépannage)",  -- 1727
+        "récolter",  -- 1728
+        "marchand",  -- 1729
+        "enchères",  -- 1730
+        "Se vend bien avec ce que vous avez déjà (%s) : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, %s de composants encore à acheter). Acheter tous les composants ne serait pas rentable.",  -- 1731
+        "Se vend bien : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, composants %s).",  -- 1732
+        "[aux enchères]",  -- 1733
+        "[long à farmer]",  -- 1734
+        "[coûteux]",  -- 1735
+        "Demande %s, à acheter à l’hôtel des ventes : pour monter avec de l’argent à dépenser.",  -- 1736
+        "Long à farmer : %s. Peu de dépeçages donnent une peau.",  -- 1737
+        "Environ %s de composants à acheter.",  -- 1738
+        "Ouvrez la fenêtre d'un métier et je jetterai un œil à vos recettes.",  -- 1739
+        "C'est le plafond, %d. Un maître a le rang suivant pour vous.",  -- 1740
+        "Plus rien à apprendre à %d. Allez voir un maître pour le rang suivant.",  -- 1741
+        "Vos recettes ne vous suffisent plus. Allez voir un maître : %s vous attend à %d.",  -- 1742
+        "Encore %d jusqu'à %d, et ce que vous savez ne vous y mènera pas. Un maître a %s pour vous à %d.",  -- 1743
+        "Vos recettes ne vous suffisent plus. Allez voir un maître : %s vous attend.",  -- 1744
+        "Vos recettes cessent de vous apprendre quoi que ce soit à %d de %d. Demandez %s à un maître.",  -- 1745
+        "Vos recettes s'épuisent à %d de %d. Un maître aura quelque chose de nouveau.",  -- 1746
+        "Ce que vous savez ne vous portera pas sur les %d derniers. Il est temps de voir un maître.",  -- 1747
+        "%s ne vous apprendra plus grand-chose, mais c'est ce que vous avez de mieux. Encore %d jusqu'à %d.",  -- 1748
+        "Ça avance lentement à partir d'ici : %s donne un point de temps en temps. Encore %d.",  -- 1749
+        "Il vous faudra d'abord %s, %s. Les guides commencent cette étape avec.",  -- 1750
+        "Apprenez %s, %s, et on commence : encore %d jusqu'à %d.",  -- 1751
+        "Encore %d jusqu'à %d. Les guides vous envoient chercher %s jusqu'à %d.",  -- 1752
+        "Ici, c'est la récolte qui vous apprend : %s jusqu'à %d.",  -- 1753
+        "Encore %d jusqu'à %d. Commencez par %s, ou %s si vous préférez : %s.",  -- 1754
+        "D'abord %s, comme le disent les guides. %s fait aussi l'affaire : %s.",  -- 1755
+        "Encore %d jusqu'à %d. Commencez par %s.",  -- 1756
+        "%s est votre meilleur maître à présent. %d points jusqu'à %d.",  -- 1757
+        "Les mains sûres. D'abord %s, et encore %d.",  -- 1758
+        "auprès d'un maître",  -- 1759
+        "auprès d'un marchand",  -- 1760
+        "en butin",  -- 1761
+        "par une quête",  -- 1762
+        "composants moins chers",  -- 1763
+        "composants vendus par un marchand",  -- 1764
+        "composants que vous récoltez vous-même",  -- 1765
+        "se vend bien",  -- 1766
+        "quelque chose que vous utiliserez",  -- 1767
+        "moins de fabrications",  -- 1768
+        "une recette à trouver ou acheter",  -- 1769
+        "d'autres composants",  -- 1770
+        "le premier choix des guides",  -- 1771
+        "rien de long à farmer",  -- 1772
+        "moins à acheter",  -- 1773
+        "Ouvrez la fenêtre d'un métier pour un plan de progression.",  -- 1774
+        "Au plafond, %d. Un maître a le rang suivant.",  -- 1775
+        "Encore %d jusqu'à %d ; vos recettes s'arrêtent avant. Un maître a %s à %d.",  -- 1776
+        "Encore %d jusqu'à %d ; vos recettes s'arrêtent avant. Un maître a %s.",  -- 1777
+        "Vos recettes s'arrêtent à %d de %d. Un maître en a d'autres.",  -- 1778
+        "Encore %d jusqu'à %d. Le mieux maintenant : %s, vert (un point de temps en temps).",  -- 1779
+        "Encore %d jusqu'à %d. Apprenez d'abord %s, %s.",  -- 1780
+        "Encore %d jusqu'à %d. Récoltez %s jusqu'à %d.",  -- 1781
+        "Encore %d jusqu'à %d. D'abord : %s, ou %s (%s).",  -- 1782
+        "Encore %d jusqu'à %d. D'abord : %s.",  -- 1783
+        "Encore nécessaire pour atteindre %d, au maximum :",  -- 1784
+        "Rentable à fabriquer pour vendre :",  -- 1785
+        "Au maximum %d fabrications : %s",  -- 1786
+        "À apprendre à %d. %s.",  -- 1787
+        "Apprenez-la %s, à partir de %d.",  -- 1788
+        "Apprenez-la %s.",  -- 1789
+        "À récolter : votre métier %s vous le procure.",  -- 1790
+        "Achetez-le à un marchand : %s.",  -- 1791
+        "Achetez-le à un marchand.",  -- 1792
+        "Achetez-le à l'hôtel des ventes (%s pièce la dernière fois).",  -- 1793
+        "Achetez-le à l'hôtel des ventes.",  -- 1794
+        "%s : %d dans vos sacs, %d à la banque, %d par fabrication",  -- 1795
+        "Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.",  -- 1796
+        "Les guides montent cette étape en récoltant %s.",  -- 1797
+        "%s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.",  -- 1798
+        "pour %s",  -- 1799
+        "Moins cher à acheter qu'à fabriquer avec %s",  -- 1800
+        "Fabriqué avec %s",  -- 1801
+        "Le Mentor : ce que votre banque permet de fabriquer",  -- 1802
+        "Ce que votre banque permet de fabriquer",  -- 1803
+        "Rien de plus à fabriquer avec ce qu'il y a dans votre banque.",  -- 1804
+        "%d à fabriquer en comptant votre banque, dont %d seulement grâce à elle.",  -- 1805
+        "Le Mentor : %s %d > %d",  -- 1806
+        "Le Mentor",  -- 1807
+        "Plan de progression",  -- 1808
+        "à fabriquer pour %s",  -- 1809
+        "ou",  -- 1810
+        "Récolter %s",  -- 1811
+        "jusqu'à x%d",  -- 1812
+        "jusqu'à %d",  -- 1813
+        "Masquer",  -- 1814
+        "Le plan",  -- 1815
+        "Farmer ceci",  -- 1816
+        "Tout farmer",  -- 1817
+        "Avec la banque",  -- 1818
+        "Utiliser le plan",  -- 1819
+        "deux fois pour masquer",  -- 1820
+        "Rien à essayer ici.",  -- 1821
+        "%d ajouté(s) à la liste à farmer.",  -- 1822
+        "Rien ne manque : vous avez ce qu'il faut.",  -- 1823
+        "Ouvrez la fenêtre d'un métier pour faire un plan.",  -- 1824
+        "Le Mentor (plan de progression) : afficher / masquer",  -- 1825
+        "affiche le plan de progression de la dernière fenêtre de métier ouverte, avec les boutons de la manette dessus",  -- 1826
+        "À gauche des quêtes",  -- 1827
+        "À droite des quêtes",  -- 1828
+        "Sous les quêtes",  -- 1829
+        "La liste à farmer est pleine.",  -- 1830
+        "Liste à farmer : %s, %d voulu(s).",  -- 1831
+        "À farmer",  -- 1832
+        "%d de plus",  -- 1833
+        "Rien à farmer pour l'instant.",  -- 1834
+        "Une pile de plus",  -- 1835
+        "Retirer",  -- 1836
+        "Vider",  -- 1837
+        "Terminé",  -- 1838
+        "Tout retirer de la liste à farmer ?",  -- 1839
+        "Liste à farmer : choisir / terminé",  -- 1840
+        "Liste à farmer : ajouter l'objet pointé",  -- 1841
+        "Ce n'est pas sur la liste à farmer.",  -- 1842
+        "La liste à farmer est vide.",  -- 1843
+        "Liste à farmer : où elle se place",  -- 1844
+        "la liste à farmer à gauche de la liste de quêtes, à sa droite ou sous ses quêtes",  -- 1845
+        "la liste à farmer à côté de la liste de quêtes : choisir avec la manette ; add <objet> [combien], remove <objet>, clear, ou left / right / bottom pour sa place",  -- 1846
+        "Pourcentage de menace",  -- 1847
+        "votre part de la menace en chiffre à côté de l'icône de menace, sur le cadre de la cible et les barres de nom",  -- 1848
+        "Nombre de santé",  -- 1849
+        "la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes : le pourcentage y suffit)",  -- 1850
+        "Vos affaiblissements",  -- 1851
+        "vos affaiblissements sur l'unité, au-dessus de son nom, avec leur durée",  -- 1852
+        "Affaiblissements de tous",  -- 1853
+        "les affaiblissements que le jeu signale pour les barres de nom de tous, pas seulement les vôtres",  -- 1854
+        "Bonus de l'ennemi",  -- 1855
+        "les améliorations d'un ennemi à côté de ses affaiblissements : celles qui comptent (importantes, enragé, ou que vous pouvez dissiper ou voler), ou toutes si Seulement les effets qui comptent est désactivé",  -- 1856
+        "Icône de contrôle des foules",  -- 1857
+        "une grande icône avec sa durée quand l'unité est étourdie, immobilisée, effrayée...",  -- 1858
+        "Lueur d'aggro",  -- 1859
+        "une icône de bouclier et une lueur derrière le nom : rouge tant qu'il vous attaque, rouge et jaune quand vous êtes sur le point de l'attirer, jaune et bleu quand vous le perdez, bleu quand il n'est pas sur vous",  -- 1860
+        "Marqueur de quête",  -- 1861
+        "un repère doré sur les unités dont vos quêtes ont encore besoin",  -- 1862
+        "Animations des barres de nom",  -- 1863
+        "les barres apparaissent en fondu, la santé basse respire, le contrôle des foules scintille",  -- 1864
+        "Petite",  -- 1865
+        "Normale",  -- 1866
+        "Grande",  -- 1867
+        "Nom complet",  -- 1868
+        "Nom court",  -- 1869
+        "Sans nom",  -- 1870
+        "Minimal mini",  -- 1871
+        "Taille des barres d'info",  -- 1872
+        "la taille des barres sur les barres d'info : petites et fines, normales ou grandes (plus larges et plus hautes)",  -- 1873
+        "Noms sur les barres d'info",  -- 1874
+        "le nom sur une barre d'info avec barre de vie : en entier, raccourci ou omis (le cadre de la cible le donne en entier ; le niveau et l'icône de classe restent). Une barre d'info sans barre, celle d'un PNJ amical, garde toujours son nom",  -- 1875
+        "Style des barres d'info",  -- 1876
+        "les interrupteurs des barres d'info en une fois. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours",  -- 1877
+        "Titres des joueurs",  -- 1878
+        "affiche le titre d'un joueur avec son nom",  -- 1879
+        "Guildes et métiers des PNJ",  -- 1880
+        "une ligne sous le nom : la guilde du joueur, ou ce que fait le PNJ",  -- 1881
+        "Barres des amis en combat",  -- 1882
+        "les plaques de nom amicales affichent santé, ressource et incantations tant que l'unité est en combat",  -- 1883
+        "Barres d'info amicales du jeu",  -- 1884
+        "laisser les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) à l'apparence du jeu ; les nôtres seulement sur les ennemis",  -- 1885
+        "Barres de ressource",  -- 1886
+        "une fine barre de mana, de rage ou d'énergie sous la barre de santé",  -- 1887
+        "Cible de l'incantation",  -- 1888
+        "qui est visé par une incantation, à côté du nom du sort",  -- 1889
+        "Pourcentage de santé",  -- 1890
+        "le pourcentage de santé sur la barre",  -- 1891
+        "Nom sur la barre de votre cible",  -- 1892
+        "désactivé : la barre de votre cible n'affiche ni nom ni niveau (le cadre de la cible les montre)",  -- 1893
+        "Niveaux sur les barres d'info",  -- 1894
+        "le niveau devant le nom d'un ennemi, coloré selon la difficulté",  -- 1895
+        "Barres de nom compactes",  -- 1896
+        "barres de nom environ moitié moins larges",  -- 1897
+        "Incantations ennemies marquées",  -- 1898
+        "l'incantation d'un ennemi clignote, gonfle et pulse de plus en plus vite jusqu'à son terme, pour pouvoir être interrompue à temps",  -- 1899
+        "Icônes de classe sur les barres de nom",  -- 1900
+        "l'icône de classe d'un joueur devant son nom, ami ou ennemi",  -- 1901
+        "Ce que font les PNJ, en icônes",  -- 1902
+        "une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac pour les marchands, une enclume pour les forgerons qui réparent, un livre pour les maîtres... (les icônes du jeu ; elles restent visibles même quand la barre attend d'être pointée)",  -- 1903
+        "PNJ amicaux seulement quand pointés",  -- 1904
+        "les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle",  -- 1905
+        "Noms sur les objets avec lesquels vous pouvez interagir",  -- 1906
+        "un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : ils restent sans nom, l'invite du jeu dit déjà ce qu'ils sont)",  -- 1907
+        "Mini-plaques",  -- 1908
+        "les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre: une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom; l'option du jeu décide s'ils ont une barre)",  -- 1909
+        "Barres de nom du groupe en donjon: noms seuls",  -- 1910
+        "dans un donjon ou un raid, le jeu dessine lui-même les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier: les options propres au jeu y sont réglées pour les afficher comme des noms à la couleur de la classe, sans barres, comme les nôtres, et les barres du jeu reviennent pendant un combat (si les barres des alliés en combat sont activées); tout est remis en place à la sortie",  -- 1911
+        "Barres de nom du groupe en donjon: masquées",  -- 1912
+        "dans un donjon ou un raid, désactiver complètement les barres de nom du jeu pour les joueurs alliés (et les remettre comme vous les aviez à la sortie)",  -- 1913
+        "affiche ce que le jeu donne pour le nom de votre cible (pour le dépannage)",  -- 1914
+        "lister les barres d'info à l'écran et si elles portent notre apparence (pour le dépannage)",  -- 1915
+        "Bon, voyons.",  -- 1916
+        "Och, quel fatras.",  -- 1917
+        "Voyons, voyons...",  -- 1918
+        "Elune, donne-moi de la patience.",  -- 1919
+        "Par les naaru, quel fouillis.",  -- 1920
+        "Fichu sac.",  -- 1921
+        "Sac bien rangé, sac léger.",  -- 1922
+        "Bah. Trop de bric-à-brac.",  -- 1923
+        "Du poids mort, tout ça.",  -- 1924
+        "Patience. La Terre-Mère pourvoit.",  -- 1925
+        "Hé, qu'est-ce qu'on a là, mon ?",  -- 1926
+        "Quel désordre. Indigne de moi.",  -- 1927
+        "Le temps, c'est de l'argent. Comptons.",  -- 1928
+        "Quel désordre. Ça ne va pas du tout.",  -- 1929
+        "Trop lourd. Le vent aime qu'on voyage léger.",  -- 1930
+        "Ouais, ça fera l'affaire.",  -- 1931
+        "Elune soit remerciée.",  -- 1932
+        "La Lumière pourvoit.",  -- 1933
+        "Hrm. Ça ira.",  -- 1934
+        "Hm. Assez pour se battre.",  -- 1935
+        "Je voyage léger. Bien.",  -- 1936
+        "Acceptable. De justesse.",  -- 1937
+        "Tout est répertorié. Bien.",  -- 1938
+        "Assez léger pour le vent. Bien.",  -- 1939
+        "Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.",  -- 1940
+        "Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.",  -- 1941
+        "Camelote : %d, %s ici. X vend celle que j'ai choisie ; Vente futée prend tout.",  -- 1942
+        "%d d'entre eux vont à la banque : elle en garde déjà, ou je les ai marqués. Déposer les range.",  -- 1943
+        "Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.",  -- 1944
+        "Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.",  -- 1945
+        "Nouveau depuis mon dernier coup d'œil : %d. Le point doré marque chacun.",  -- 1946
+        "Bon à vendre : %d. Le filtre Vendre les rassemble, et chaque info-bulle dit où ça rapporte le plus.",  -- 1947
+        "Camelote : %d, %s. Le prochain marchand peut la prendre.",  -- 1948
+        "Juste l'essentiel. Rien qui vaille la peine d'être vendu.",  -- 1949
+        "Tout est en ordre, et %d places libres.",  -- 1950
+        "Votre équipement est réparé : %s.",  -- 1951
+        "Je peux réparer votre équipement pour %s ; une pièce cassée ne donne ni armure ni caractéristiques.",  -- 1952
+        "Vos sacs sont pleins. Je prends %d objets pour %s : Vente futée, et vous avez de nouveau de la place.",  -- 1953
+        "Je vous donne %s pour %d objets : la camelote, et ce que l'hôtel des ventes ne paierait pas mieux. Vente futée, et c'est fait.",  -- 1954
+        "Gardez les %d que l'hôtel des ventes réclame : il paie %s de plus que moi.",  -- 1955
+        "Vos sacs sont pleins. Vendez-moi quelque chose avant d'acheter.",  -- 1956
+        "Rien dans vos sacs que je paierais bien. Jetez un œil à mes marchandises.",  -- 1957
+        "%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Déposer les range.",  -- 1958
+        "Je garde davantage de %d objets que vous portez. Retirer remplit vos sacs avant le départ.",  -- 1959
+        "Vos sacs sont presque pleins. Laissez-moi ce dont vous n'aurez pas besoin en route.",  -- 1960
+        "Tout est en sécurité chez moi, et vos sacs ont %d places libres.",  -- 1961
+        "Rien pour vous aujourd'hui. J'ai vérifié deux fois.",  -- 1962
+        "Lettres pour vous : %d, rien de joint. Lisez-les quand vous voulez.",  -- 1963
+        "Lettres pour vous : %d. Dedans : %s.",  -- 1964
+        "Tout prendre les vide d'un coup.",  -- 1965
+        "Contre remboursement : %d. Celles-là, vous les ouvrez et payez vous-même.",  -- 1966
+        "Vos sacs sont pleins : les objets attendent dans leurs lettres.",  -- 1967
+        "Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le trajet.",  -- 1968
+        "%s : environ %s d'après la carte. Vous n'avez pas encore fait ce trajet.",  -- 1969
+        "%s : environ %s, d'après votre dernier vol là-bas.",  -- 1970
+        "%s : je ne peux pas encore dire combien de temps. Faites-le une fois et je saurai.",  -- 1971
+        "%d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.",  -- 1972
+        "Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.",  -- 1973
+        "L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.",  -- 1974
+        "Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.",  -- 1975
+        "J'ai pris tous les poissons de cette eau. Ailleurs, alors.",  -- 1976
+        "Rien de pris encore. Le premier poisson de chaque eau va ici.",  -- 1977
+        "Espèces prises : %d. Chaque eau en cache quelques autres : le panneau de pêche montre un ? pour chacune que je n'y ai pas prise.",  -- 1978
+        "Espèces prises : %d. Chaque eau a ses propres poissons.",  -- 1979
+        "Reposé près du feu : les %d prochains points d'expérience des victoires comptent double.",  -- 1980
+        "Aucun repos en réserve. Une nuit à l'auberge ou en ville, et les victoires donnent double expérience pendant un moment.",  -- 1981
+        "« %s »",  -- 1982
+        "Tiens, tiens, qu'avons-nous là ?",  -- 1983
+        "Par la Lumière, en voilà un nouveau !",  -- 1984
+        "Och, et toi, t'es quoi ?",  -- 1985
+        "Pardi, une nouvelle trouvaille !",  -- 1986
+        "Oh ! Un nouveau spécimen !",  -- 1987
+        "Fascinant ! C'est livré avec un mode d'emploi ?",  -- 1988
+        "Par la lumière d'Élune, qu'es-tu ?",  -- 1989
+        "Les profondeurs ont encore des choses à me montrer.",  -- 1990
+        "La Lumière me montre quelque chose de nouveau !",  -- 1991
+        "Ah ! Nous ne nous connaissions pas, petite chose.",  -- 1992
+        "Hrm. Celui-là, je ne le connais pas.",  -- 1993
+        "Tiens donc. Un nouveau venu.",  -- 1994
+        "Ah, un nouvel ami ! Bienvenue, bienvenue.",  -- 1995
+        "Chaque étang cache une surprise.",  -- 1996
+        "Ha ! Un nouvel ennemi. Un combat vite réglé.",  -- 1997
+        "Esprits, qu'est-ce que c'est que ça ?",  -- 1998
+        "Tiré des profondeurs. Je connais cette sensation.",  -- 1999
+        "Un nouveau. Du calme, être mort, ce n'est pas si terrible.",  -- 2000
+        "Un nouveau visage sorti de l'eau. Salut à toi, petite chose.",  -- 2001
+        "La Terre-Mère a encore des choses à me montrer.",  -- 2002
+        "Jamais vu ton pareil au bout d'mon hameçon, mon gars !",  -- 2003
+        "Qu'est-ce que les loas m'envoient, là ?",  -- 2004
+        "Oh ? Quelque chose que je n'avais jamais vu.",  -- 2005
+        "Comme c'est exotique. Et mouillé.",  -- 2006
+        "De la nouvelle marchandise ! Ça va rapporter combien ?",  -- 2007
+        "Jamais vu ça. Personne n'a besoin de le savoir.",  -- 2008
+        "Jamais consigné, jusqu'ici. Je vais y remédier.",  -- 2009
+        "Un nouveau spécimen. Les archives le voudront.",  -- 2010
+        "Quelque chose que je ne connais pas encore. Les vents enseignent toujours.",  -- 2011
+        "Le vent m'a menée vers la bonne eau.",  -- 2012
+        "De quoi nourrir tout le village !",  -- 2013
+        "Voilà qui est digne de la table du roi !",  -- 2014
+        "Och, regarde-moi un peu cette taille !",  -- 2015
+        "Par la forge, en voilà un pour le musée !",  -- 2016
+        "Remarquable ! Ma balance n'est pas faite pour ça !",  -- 2017
+        "Nouveau record ! Il va me falloir un plus grand filet !",  -- 2018
+        "La lumière d'Élune me sourit.",  -- 2019
+        "Une créature magnifique. Évidemment, elle est venue à moi.",  -- 2020
+        "Par les naaru, quelle splendeur !",  -- 2021
+        "Un grand cadeau. Merci du fond du cœur.",  -- 2022
+        "Bigre, quel monstre !",  -- 2023
+        "Ça, c'est une vraie prise.",  -- 2024
+        "Ho ho ! Un festin à lui tout seul !",  -- 2025
+        "De la patience, et voyez ce qui vient !",  -- 2026
+        "Un adversaire de valeur !",  -- 2027
+        "Il s'est battu avec honneur. Il nous nourrira bien.",  -- 2028
+        "Eh bien. J'ai failli ressentir quelque chose.",  -- 2029
+        "Regardez ça. En bas, quelque chose se portait à merveille.",  -- 2030
+        "La Terre-Mère est généreuse aujourd'hui.",  -- 2031
+        "Ça mérite une pipe de pacifique, au calme.",  -- 2032
+        "Ouah, mon gars ! L'est énorme, çui-là !",  -- 2033
+        "Les loas sont généreux. Y vont vouloir quelque chose en retour.",  -- 2034
+        "Voilà qui est digne de moi.",  -- 2035
+        "Magnifique. Naturellement.",  -- 2036
+        "Dzing ! Regardez-moi cette taille !",  -- 2037
+        "Et quand je le raconterai, il sera deux fois plus gros !",  -- 2038
+        "Exceptionnel. Et aucun esprit n'a eu à me le donner.",  -- 2039
+        "Remarquable. Nos érudits en seraient jaloux.",  -- 2040
+        "Un grand cadeau ! Pour celui-là, je dois quelque chose au vent.",  -- 2041
+        "Voyez ça ! Une dette que je paierai de bon cœur.",  -- 2042
+        "Et voilà qui est réglé !",  -- 2043
+        "La Lumière est avec nous !",  -- 2044
+        "Ha ! À terre, et restes-y !",  -- 2045
+        "Ça vaut bien une tournée de bière !",  -- 2046
+        "Hypothèse confirmée : on gagne !",  -- 2047
+        "Essai terminé ! Presque pas d'explosions !",  -- 2048
+        "La lumière d'Élune t'a jugé.",  -- 2049
+        "C'est fait. Le doute n'a jamais été permis.",  -- 2050
+        "La Lumière triomphe !",  -- 2051
+        "C'est fini. Que cela ne tourmente plus personne.",  -- 2052
+        "Cette fois, reste à terre.",  -- 2053
+        "La chasse est finie.",  -- 2054
+        "Beau combat ! Alors, qui a faim ?",  -- 2055
+        "Soufflez. C'est terminé.",  -- 2056
+        "Victoire ! Lok'tar !",  -- 2057
+        "Tu t'es bien battu. Meurs avec honneur.",  -- 2058
+        "Reste mort. Certains d'entre nous n'ont pas eu cette chance.",  -- 2059
+        "Bienvenue de l'autre côté. On s'habitue à l'odeur.",  -- 2060
+        "Marche à présent avec les ancêtres.",  -- 2061
+        "C'est fait. Laissons la terre se reposer.",  -- 2062
+        "Reste couché, mon gars, et emporte ton mauvais juju !",  -- 2063
+        "Les loas ont tout vu. J'espère qu'ça leur a plu.",  -- 2064
+        "Impeccable. Comme prévu.",  -- 2065
+        "Quel ennui. Au suivant ?",  -- 2066
+        "Ha ! Vous avez VU ça ?",  -- 2067
+        "Petit format, grand final !",  -- 2068
+        "Du talent et de l'étude. Il ne nous fallait rien d'autre.",  -- 2069
+        "Une preuve de plus de ce que nous pouvons faire seuls.",  -- 2070
+        "Les vents étaient avec nous. Nous le leur devons.",  -- 2071
+        "C'est fait. Rendez au vent ce qui lui revient.",  -- 2072
+        "Par la Lumière, regardez-moi ça !",  -- 2073
+        "Voilà de quoi passer l'hiver !",  -- 2074
+        "Och, en voilà un petit trésor !",  -- 2075
+        "Pardi, ça valait la peine de creuser !",  -- 2076
+        "Oh, y a quoi dedans ? Y a quoi dedans ?",  -- 2077
+        "Une boîte mystère ! Mes préférées !",  -- 2078
+        "Ce que d'autres perdent, Élune le révèle.",  -- 2079
+        "Bien caché. Pas assez.",  -- 2080
+        "Une bénédiction inattendue !",  -- 2081
+        "La perte de quelqu'un. Qu'on en fasse bon usage.",  -- 2082
+        "Hrm. Je l'avais flairé.",  -- 2083
+        "Voyons ce qui valait la peine d'être caché.",  -- 2084
+        "Oh, un cadeau ! Pour moi ?",  -- 2085
+        "Chaque boîte renferme une histoire. Certaines, des friandises.",  -- 2086
+        "Du butin ! Bien.",  -- 2087
+        "Prends-le. Qui l'a laissé n'a pas su le garder.",  -- 2088
+        "L'ancien propriétaire ne se plaint pas.",  -- 2089
+        "Un cadeau de nos chers disparus. Ce n'est pas de refus.",  -- 2090
+        "Ne prenons que ce qu'il nous faut.",  -- 2091
+        "Que celui qui a laissé ceci repose en paix.",  -- 2092
+        "Ouh, ça brille ! Pourvu qu'ce soit pas maudit, mon gars.",  -- 2093
+        "Personne laisse un butin pour rien. Gare à ton dos.",  -- 2094
+        "Enfin, quelque chose de bon goût.",  -- 2095
+        "Poussiéreux. Je prends quand même.",  -- 2096
+        "Le gros lot ! Enfin... une trouvaille très modeste.",  -- 2097
+        "Commission pour la trouvaille : le tout !",  -- 2098
+        "Perdu par d'autres. Retrouvé par qui sait regarder.",  -- 2099
+        "Voyons ce que de moindres chercheurs ont manqué.",  -- 2100
+        "Le vent guide, et voyez ce qui est là !",  -- 2101
+        "Un cadeau sur le chemin. Pensez à donner quelque chose en retour.",  -- 2102
+        "À retenir, l'endroit d'où il vient.",  -- 2103
+        "Encore une page pour le journal.",  -- 2104
+        "Lourd pour son espèce. Celui-là a bien mangé.",  -- 2105
+        "Un gros. Il a défendu son point de vue.",  -- 2106
+        "On n'en voit pas souvent de cette taille.",  -- 2107
+        "Mes bras l'ont senti passer.",  -- 2108
+        "À peine de quoi valoir l'appât. À ses amis, il pourra dire qu'il était plus gros.",  -- 2109
+        "Un petit. Une saison de plus, et c'était une belle prise.",  -- 2110
+        "Petit, mais il compte.",  -- 2111
+        "Plus une promesse qu'un poisson.",  -- 2112
+        "Les lutjans ont de sacrées mâchoires. Gare aux doigts près de l'hameçon.",  -- 2113
+        "Les poissons-chats tâtent le fond avec leurs moustaches. L'eau trouble ne les gêne pas.",  -- 2114
+        "Les anguilles, c'est du muscle et de la bave. En décrocher une est un combat à part.",  -- 2115
+        "Le saumon nage à contre-courant. Est-ce de l'entêtement, ou connaît-il le chemin de chez lui ?",  -- 2116
+        "La truite aime l'eau froide, claire et vive, et une ombre suffit à la faire fuir.",  -- 2117
+        "La morue est une nourriture honnête : simple, bourrative, et elle se garde bien salée.",  -- 2118
+        "Là où il y a un maquereau, il y a souvent tout un banc.",  -- 2119
+        "Les thons sont taillés pour la vitesse. Celui-là n'a pas cessé de tirer.",  -- 2120
+        "Du menu fretin. Une pleine poêlée fait tout de même un repas.",  -- 2121
+        "Les homards ne mordent pas tant qu'ils s'accrochent et refusent de lâcher.",  -- 2122
+        "Un calmar. Attention à l'encre.",  -- 2123
+        "Les bars se défendent dur et sautent dès qu'ils le peuvent.",  -- 2124
+        "Ceux-là s'en tiennent aux eaux calmes. Savent-ils quelque chose que les autres ignorent ?",  -- 2125
+        "C'est au bout de la ligne qu'on mesure sa force.",  -- 2126
+        "Tant que la ligne est à l'eau, rien d'autre n'est à décider.",  -- 2127
+        "Depuis combien de temps suis-je là ?",  -- 2128
+        "Une eau tranquille. Le temps de réfléchir.",  -- 2129
+        "Qu'y a-t-il d'autre là-dessous ?",  -- 2130
+        "Qui d'autre a lancé sa ligne depuis cet endroit ?",  -- 2131
+        "Encore un lancer, ou retour sur la route ?",  -- 2132
+        "Ce n'est pas un poisson. Quelqu'un le cherche peut-être.",  -- 2133
+        "L'eau rend toutes sortes de choses.",  -- 2134
+        "Ça traînait là-dessous depuis un moment.",  -- 2135
+        "Ce n'est pas ce que je visais. Comment est-ce arrivé là-dessous ?",  -- 2136
+        "Quelqu'un a laissé ça là. Comptait-on revenir ?",  -- 2137
+        "Qui a rangé tout ça, et qu'est devenue cette personne ?",  -- 2138
+        "Depuis combien de temps est-ce là ?",  -- 2139
+        "Est-ce que ça appartient encore à quelqu'un ?",  -- 2140
+        "Chaque couvercle fermé est une question.",  -- 2141
+        "Ça valait le détour.",  -- 2142
+        "Pourquoi laisser une chose pareille derrière soi ?",  -- 2143
+        "Quelqu'un a dû le chercher.",  -- 2144
+        "C'est remonté du fond. Qui l'a laissé tomber ?",  -- 2145
+        "Une caisse au bout de la ligne. Que peut-il y avoir dedans ?",  -- 2146
+        "La pluie arrive. D'ici une heure, la route ne sera que boue.",  -- 2147
+        "Les premières gouttes. Quelque part, un fermier s'en réjouit.",  -- 2148
+        "La pluie. D'un coup, tout sent la terre mouillée.",  -- 2149
+        "Il s'est mis à pleuvoir. Qui a un toit où s'abriter, par ici ?",  -- 2150
+        "La pluie sur les feuilles, puis sur tout le reste.",  -- 2151
+        "Quelle averse. On n'entend plus qu'elle.",  -- 2152
+        "Il pleut à verse. Chaque sentier est devenu un ruisseau.",  -- 2153
+        "Tout est trempé en une minute. Restera-t-il quelque chose de sec dans ces sacs ce soir ?",  -- 2154
+        "Un vrai orage. Les bêtes se sont toutes tues.",  -- 2155
+        "La neige tombe doucement. Le monde se tait sous elle.",  -- 2156
+        "Des flocons sur ma manche. Pas deux pareils, à ce qu'on dit.",  -- 2157
+        "Il neige. Les traces seront faciles à suivre, et les miennes aussi.",  -- 2158
+        "De la neige dans le vent. Il fait froid comment, ici, la nuit ?",  -- 2159
+        "La neige tombe. Tout semble plus neuf dessous.",  -- 2160
+        "Un vrai blizzard. On ne voit pas à plus de quelques pas.",  -- 2161
+        "La neige arrive de côté. Où s'abrite-t-on, par ici ?",  -- 2162
+        "Du blanc de tous côtés. La route, c'était par où ?",  -- 2163
+        "Du sable dans le vent. Il s'infiltre partout.",  -- 2164
+        "Une tempête de sable approche. Les yeux baissés, la bouche fermée.",  -- 2165
+        "Déjà du sable entre les dents. Comment font les gens d'ici ?",  -- 2166
+        "L'horizon a bruni. Le sable arrive.",  -- 2167
+        "La pluie a cessé. Tout goutte et brille.",  -- 2168
+        "Ça se dégage. L'air sent le propre.",  -- 2169
+        "Fini, la pluie. Les flaques ont le ciel dedans, maintenant.",  -- 2170
+        "Les nuages se déchirent. C'était une bonne saucée.",  -- 2171
+        "La neige a cessé. Pas un bruit nulle part.",  -- 2172
+        "La neige se calme. Chaque empreinte se verra, maintenant.",  -- 2173
+        "Il ne neige plus. Le froid, lui, reste.",  -- 2174
+        "Le sable est retombé. L'horizon est revenu.",  -- 2175
+        "Le vent est tombé. La moitié du désert a suivi dans mes bottes.",  -- 2176
+        "La tempête de sable est passée. Tout a pris une teinte plus jaune.",  -- 2177
+        "Une caverne de feu juste sous Orgrimmar. Ceux d'en haut y pensent-ils parfois ?",  -- 2178
+        "La Lame ardente a pris ses aises ici, avec toute une ville au-dessus de la tête.",  -- 2179
+        "Les Défias ont fait d'une vieille mine un repaire, avec la place d'y loger un navire.",  -- 2180
+        "Tant creuser, pour finir par abriter les Défias.",  -- 2181
+        "Un druide est venu guérir la terre par le Rêve d'émeraude. Ces cavernes montrent ce qu'il en est advenu.",  -- 2182
+        "Toute cette eau sous les Tarides si sèches. Pas étonnant qu'on ait cru que la guérison pouvait partir d'ici.",  -- 2183
+        "Arugal a invoqué les worgens, et ils ont envahi ce donjon.",  -- 2184
+        "Tout un château dans les Pins-Argentés, et les worgens y règnent.",  -- 2185
+        "C'était jadis un temple d'Élune, avant que l'eau, et pire encore, ne le prennent.",  -- 2186
+        "Le Marteau du crépuscule a choisi un temple englouti pour se réunir. Jamais un endroit gai.",  -- 2187
+        "Une prison en plein Hurlevent, et les prisonniers s'en sont emparés.",  -- 2188
+        "Étrange de penser que des rues bien ordinaires passent juste au-dessus.",  -- 2189
+        "C'est ici que les gnomes ont perdu leur ville tout entière. Chaque machine brisée était l'ouvrage de quelqu'un.",  -- 2190
+        "Les troggs sont montés des profondeurs, et ce qui devait les arrêter a empoisonné la ville.",  -- 2191
+        "Ces ronces sont sacrées pour les hurans. De quoi avons-nous l'air, à entrer comme ça ?",  -- 2192
+        "On raconte que ces ronces ont poussé là où est tombé le demi-dieu Agamaggan.",  -- 2193
+        "Encore les ronces des hurans, et des morts qui remuent au milieu. Le Fléau est arrivé jusqu'ici.",  -- 2194
+        "Quelqu'un relève les morts sur une terre sacrée pour les hurans.",  -- 2195
+        "La Croisade écarlate s'est levée contre le Fléau. Quand s'est-elle mise à le voir en tout le monde ?",  -- 2196
+        "Ces salles ont la grandeur d'une chapelle. Qu'y prêche-t-on à présent ?",  -- 2197
+        "Les titans ont quitté ces lieux bien avant les royaumes d'aujourd'hui. Qui les a parcourus depuis ?",  -- 2198
+        "Les nains fouillent ici pour apprendre d'où ils viennent.",  -- 2199
+        "Les trolls Furie-des-sables ont tenu cette ville à travers plus de tempêtes de sable qu'on n'en a compté.",  -- 2200
+        "Une cité troll en plein Tanaris, et le désert ne l'a toujours pas avalée.",  -- 2201
+        "Ce lieu est sacré pour les centaures. Leur histoire a commencé là-dessous.",  -- 2202
+        "Si le vieux récit dit vrai, tout centaure descend de Zaetar et de Theradras.",  -- 2203
+        "Les Atal'ai ont élevé ce temple pour Hakkar. Ce n'est pas pour rien qu'il a sombré dans le marais.",  -- 2204
+        "Le Vol vert a englouti ces lieux, et veille toujours dessus.",  -- 2205
+        "Toute une cité sombrefer au cœur de la montagne. Combien de temps pour en apprendre tous les chemins ?",  -- 2206
+        "Ici-bas, les Sombrefers répondent à Ragnaros, que ça leur plaise ou non.",  -- 2207
+        "Des orcs et des dragons noirs, et tous veulent la même montagne.",  -- 2208
+        "Là-haut, Rend Main-Noire se dit chef de guerre. Tous les orcs ne seraient pas d'accord.",  -- 2209
+        "C'était jadis une cité des elfes de la nuit. Ogres et satyres squattent ce qu'il en reste.",  -- 2210
+        "Tout ce savoir ancien, et voilà que les ogres ont un roi dans les ruines.",  -- 2211
+        "Une école de nécromancie sous Caer Darrow. Qui s'inscrit à des leçons pareilles ?",  -- 2212
+        "Ces terres appartenaient à la famille Barov. Qu'en dirait-elle aujourd'hui ?",  -- 2213
+        "C'était une ville bien vivante. Arthas a fait en sorte qu'elle ne le soit plus jamais.",  -- 2214
+        "Des quartiers brûlent encore. Certaines histoires ne finissent pas : elles couvent.",  -- 2215
+        "Tout ce feu, et Ragnaros en son cœur.",  -- 2216
+        "Un dragon noir ne cède pas son antre poliment.",  -- 2217
+        "Une chose de moins tapie dans le noir.",  -- 2218
+        "Que gardait-il donc, et pour qui ?",  -- 2219
+        "Quelqu'un le regrettera-t-il ?",  -- 2220
+        "Voilà la fin de son histoire. Comment a-t-elle commencé ?",  -- 2221
+        "%s. Ça mérite qu'on regarde bien autour de soi.",  -- 2222
+        "%s. Qui peut bien vivre ici, et s'y plaît-on ?",  -- 2223
+        "%s. L'œil ouvert : chaque endroit a ses ennuis.",  -- 2224
+        "%s. Quelles histoires raconte-t-on sur un endroit pareil ?",  -- 2225
+        "« %s », c'est fait. Ce n'était pas une simple course.",  -- 2226
+        "« %s », c'est terminé. Est-ce que ça valait ce que ça a coûté ?",  -- 2227
+        "« %s », c'est fini. Quelqu'un passe une meilleure journée.",  -- 2228
+        "« %s », c'est fait. Que vont devenir ces gens, maintenant ?",  -- 2229
+        "Ça en fait %d comme celui-ci dans mon journal.",  -- 2230
+        "Le premier de ce genre dans mon journal venait d'ici : %s.",  -- 2231
+        "Mon plus lourd de ce genre reste celui de %s, pêché ici : %s.",  -- 2232
+        "Ça fait %d comme celui-ci depuis mon arrivée au bord de cette eau.",  -- 2233
+        "%d se sont échappés depuis que j'ai commencé ici. Pas celui-là.",  -- 2234
+        "Prise numéro %d pour le journal.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Un nouveau pour mon journal.",  -- 2238
+        "Mon meilleur jusqu'ici : %s.",  -- 2239
+        "Ça fait %d trouvailles comme celle-ci depuis que je tiens le compte.",  -- 2240
+        "%s est à terre.",  -- 2241
+        "Encore %s. Ça fait %d fois.",  -- 2242
+        "Ce combat, je le connais. Ça fait %d fois.",  -- 2243
+        "plus tôt aujourd'hui",  -- 2244
+        "hier",  -- 2245
+        "il y a quelques jours",  -- 2246
+        "il y a une semaine environ",  -- 2247
+        "il y a quelques semaines",  -- 2248
+        "il y a des mois",  -- 2249
+        "De retour à %s. La dernière fois, c'était %s.",  -- 2250
+        "Encore %s. J'y étais pour la dernière fois %s.",  -- 2251
+        "Me revoilà : %s. Dernier passage %s.",  -- 2252
+        "De retour à %s. La dernière fois, c'était %s, et j'étais niveau %d.",  -- 2253
+        "Encore %s. J'y étais pour la dernière fois %s, au niveau %d.",  -- 2254
+        "J'ai beaucoup travaillé pour les gens d'ici.",  -- 2255
+        "J'ai fait quelques travaux pour les gens d'ici.",  -- 2256
+        "J'ai fait un travail pour les gens d'ici.",  -- 2257
+        "Et j'ai pêché un bon moment, aussi.",  -- 2258
+        "%s. Prises d'ici dans mon journal : %d.",  -- 2259
+        "%s : %d tâches accomplies ici depuis que je tiens le compte.",  -- 2260
+        "Commentaires de votre personnage",  -- 2261
+        "de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau, un changement de temps ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée",  -- 2262
+        "%d absorbés",  -- 2263
+        "Liste à droite",  -- 2264
+        "Un au centre",  -- 2265
+        "%d soins critiques",  -- 2266
+        "%d critiques",  -- 2267
+        "Jugement",  -- 2268
+        "Grands moments : où",  -- 2269
+        "un bloc juste au-dessus des annonces de temps de recharge à droite de votre personnage, le plus récent au plus près et les précédents montant au-dessus en s'effaçant, ou un seul à la fois au centre",  -- 2270
+        "montre l'aspect et la sensation d'un grand moment",  -- 2271
+        "Les histoires ne sont écrites qu'en anglais pour l'instant.",  -- 2272
+        "Les histoires sont désactivées : /cchud stories on (la narration doit aussi être activée).",  -- 2273
+        "Les histoires attendent la fin du combat.",  -- 2274
+        "Aucune histoire ne lui revient pour l'instant.",  -- 2275
+        "Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.",  -- 2276
+        "Histoire : pause, reprise, ou en raconter une maintenant",  -- 2277
+        "Histoire : pas maintenant",  -- 2278
+        "Rien n'a encore été montré à marquer.",  -- 2279
+        "Marqué : %s",  -- 2280
+        "Plus rien à penser de cet endroit pour l'instant.",  -- 2281
+        "Ce personnage n'a plus entendu aucune des histoires.",  -- 2282
+        "Répétition des histoires : activée. Les histoires viennent bien plus tôt, à pied aussi, et chacune est notée pour être relue. /cchud storytest flag <une note> marque la dernière ; /cchud storytest off y met fin.",  -- 2283
+        "Répétition des histoires : désactivée. Les histoires reprennent leur rythme habituel.",  -- 2284
+        "La répétition des histoires est activée : /cchud storytest off y met fin.",  -- 2285
+        "met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant",  -- 2286
+        "arrête l'histoire en cours et remet les histoires à dans une demi-heure",  -- 2287
+        "essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes",  -- 2288
+        "Choisissez une de ces récompenses :",  -- 2289
+        "Récompenses",  -- 2290
+        "Au revoir",  -- 2291
+        "D'accord",  -- 2292
+        "Accepter",  -- 2293
+        "Refuser",  -- 2294
+        "Objets requis :",  -- 2295
+        "Continuer",  -- 2296
+        "Terminer la quête",  -- 2297
+        "Choisissez d'abord votre récompense.",  -- 2298
+        "Pause",  -- 2299
+        "Suivant",  -- 2300
+        "Objectifs de la quête",  -- 2301
+        "%d points d'expérience",  -- 2302
+        "Reprendre",  -- 2303
+        "collectée",  -- 2304
+        "collectée via un autre objet",  -- 2305
+        "pas encore collectée",  -- 2306
+        "Apparence",  -- 2307
+        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2308
+        "Examen de votre collection...",  -- 2309
+        "Votre tenue est revenue telle qu'elle était.",  -- 2310
+        "%s : %d pièces sur %d mises en place.",  -- 2311
+        "%d n'ont pas pu aller sur cette tenue.",  -- 2312
+        "Un ensemble complet",  -- 2313
+        "Un ensemble dont vous avez des pièces",  -- 2314
+        "%d ensembles complets",  -- 2315
+        "%d ensembles dont vous avez des pièces",  -- 2316
+        "vous ne pouvez pas le porter",  -- 2317
+        "manquant",  -- 2318
+        "Les %d pièces",  -- 2319
+        "%d pièces sur %d",  -- 2320
+        "Manque : %s",  -- 2321
+        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2322
+        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2323
+        "Annuler",  -- 2324
+        "Tous les ensembles",  -- 2325
+        "Ensembles complets",  -- 2326
+        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2327
+        "Supprimer",  -- 2328
+        "Visez d'abord un ensemble personnalisé.",  -- 2329
+        "%s  Supprimer l'ensemble personnalisé",  -- 2330
     },
     itIT = {
         "errore:",  -- 1
@@ -10930,723 +10946,727 @@ local TRANSLATIONS = {
         "La mappa del gioco stesso",  -- 1607
         "Mappa del mondo",  -- 1608
         "Spedizioni",  -- 1609
-        "Missione %d",  -- 1610
-        "Boss",  -- 1611
-        "Missioni",  -- 1612
-        "Tutte le spedizioni",  -- 1613
-        "Clicca per la sua mappa",  -- 1614
-        "%d%% di vendita",  -- 1615
-        "Va via di sicuro (%d%%)",  -- 1616
-        "Si vende da solo (%d%%)",  -- 1617
-        "Penso che si venderà (%d%%)",  -- 1618
-        "Dovrebbe trovare un compratore (%d%%)",  -- 1619
-        "Metà e metà (%d%%)",  -- 1620
-        "Può andare in tutti e due i modi (%d%%)",  -- 1621
-        "Un po' un azzardo (%d%%)",  -- 1622
-        "Potrebbe restare lì un po' (%d%%)",  -- 1623
-        "Non ci conterei (%d%%)",  -- 1624
-        "Brutte probabilità, amico (%d%%)",  -- 1625
-        "+%s rispetto a un mercante",  -- 1626
-        "nessun prezzo ancora noto",  -- 1627
-        "un mercante paga altrettanto",  -- 1628
-        "metti in vendita i %d che porti",  -- 1629
-        "nessuno con te: creane altri, %s l'uno dopo i materiali",  -- 1630
-        "nessuno con te: raccogline altri",  -- 1631
-        "%d aste vendute su %d",  -- 1632
-        "circa %s guadagnati",  -- 1633
-        "Continua a venderlo",  -- 1634
-        "Si vende lentamente",  -- 1635
-        "chiedi meno, o mettine meno alla volta",  -- 1636
-        "Smetti di metterlo in vendita",  -- 1637
-        "i depositi costano più di quanto rende",  -- 1638
-        "il resto potrebbe essere ancora in vendita",  -- 1639
-        "Troppo presto per dirlo",  -- 1640
-        "Il Mediatore",  -- 1641
-        "Mercato",  -- 1642
-        "ogni moneta contata, amico",  -- 1643
-        "Nelle tue borse non c'è niente che si possa vendere qui.",  -- 1644
-        "Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.",  -- 1645
-        "Ogni visita una candela: verde chiusa più in alto, rossa più in basso",  -- 1646
-        "30 giorni, il più basso del giorno: verde su, rosso giù",  -- 1647
-        "Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.",  -- 1648
-        "Un solo giorno di prezzi finora: la linea cresce ogni giorno in cui visiti la casa d'aste.",  -- 1649
-        "Chiederebbe %s l'uno",  -- 1650
-        "Chiedo %s l'uno, %s per i %d che lasci andare; %d restano a te",  -- 1651
-        "Chiede %s l'uno, %s per tutti i %d",  -- 1652
-        "Più basso",  -- 1653
-        "letto %s",  -- 1654
-        "Solito",  -- 1655
-        "7 giorni: da %s a %s",  -- 1656
-        "In vendita: %d aste, %d oggetti",  -- 1657
-        "l'uno",  -- 1658
-        "%s l'uno, %s per tutti i %d",  -- 1659
-        "Hai messo in vendita %d qui, %d aste vendute",  -- 1660
-        "Nessun prezzo noto: leggi prima la casa d'aste.",  -- 1661
-        "%d tornati invenduti",  -- 1662
-        "Niente nelle tue borse da vendere qui.",  -- 1663
-        "Oggi niente rende più qui che da un mercante; %d forse, con pazienza.",  -- 1664
-        "Prima i migliori: %d rendono più qui che da un mercante, altri %d con pazienza.",  -- 1665
-        "Borse vuote, amico. Portami qualcosa da vendere.",  -- 1666
-        "Oggi niente batte un mercante. %d forse, con un po' di pazienza.",  -- 1667
-        "Nessun guadagno sicuro in queste borse, amico. %d potrebbero rendere se aspetti.",  -- 1668
-        "Il meglio in cima: %d qui battono ogni mercante, %d in più per i pazienti.",  -- 1669
-        "%d rendono più qui che da un mercante, prima il meglio. %d in più se aspetti.",  -- 1670
-        "In cima alla pila si guadagna di più: %d vendite sicure, %d in più se sai aspettare.",  -- 1671
-        "Ancora nessun prezzo: %s legge la casa d'aste.",  -- 1672
-        "Prezzi letti or ora: %d.",  -- 1673
-        "%d prezzi, letti %s.",  -- 1674
-        "%d prezzi, letti %s. %s li rilegge.",  -- 1675
-        "Non ho ancora letto la bacheca. %s e ti porto ogni prezzo.",  -- 1676
-        "Ancora nessun prezzo, amico. %s legge tutta la bacheca.",  -- 1677
-        "Prezzi freschi dalla bacheca, amico: %d.",  -- 1678
-        "Ho appena letto la bacheca: %d prezzi, ancora caldi.",  -- 1679
-        "%d prezzi, letti %s. Basta così, amico.",  -- 1680
-        "Ultima occhiata alla bacheca: %s, %d prezzi.",  -- 1681
-        "Prezzi di %s, raffermi come pane vecchio. %s rilegge la bacheca.",  -- 1682
-        "%d prezzi, ma letti %s. %s e ci do un'altra occhiata.",  -- 1683
-        "Viene mostrato anche ciò che tieni. %s lo nasconde.",  -- 1684
-        "Messi da parte: %d, per le tue professioni, il tuo equipaggiamento e i tuoi segni. %s li mostra.",  -- 1685
-        "Anche ciò che tieni è in lista. %s lo mette via.",  -- 1686
-        "Mostro anche ciò che tieni. %s lo nasconde di nuovo.",  -- 1687
-        "%d messi da parte: roba per le professioni, da indossare, segnata da te. %s li mostra.",  -- 1688
-        "Ne ho tenuti %d per i tuoi mestieri, da indossare o segnati. %s se li vuoi.",  -- 1689
-        "Ancora niente a tuo nome nel mio libro, amico. Metti in vendita da qui e io tengo il conto.",  -- 1690
-        "Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato viene contato, e ciò che se ne vende.",  -- 1691
-        "Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.",  -- 1692
-        "Le tue vendite, il meglio per primo: %d su %d si vendono bene.",  -- 1693
-        "Circa %s guadagnati in tutto.",  -- 1694
-        "Ancora niente messo in vendita da qui.",  -- 1695
-        "nessun dato",  -- 1696
-        "Vendita rapida",  -- 1697
-        "Paziente",  -- 1698
-        "Leggi tutti i prezzi",  -- 1699
-        "Nascondi i tenuti",  -- 1700
-        "Mostra i tenuti",  -- 1701
-        "Le tue borse",  -- 1702
-        "Le tue vendite",  -- 1703
-        "Linea",  -- 1704
-        "Candele",  -- 1705
-        "Metti",  -- 1706
-        "%d di %d",  -- 1707
-        "Metti %d di %d a %s l'uno",  -- 1708
-        "Metti %d a %s",  -- 1709
-        "Metti in vendita tutti i %d per %s",  -- 1710
-        "Da qui non si può mettere in vendita alla casa d'aste di questo client.",  -- 1711
-        "Messo %d a %s.",  -- 1712
-        "Mercato alla casa d'aste: apri / chiudi",  -- 1713
-        "Saluto del banditore al Mercato",  -- 1714
-        "un banditore goblin dice una breve battuta, dai suoni del gioco, quando si apre il Mercato; disattivato: si apre in silenzio",  -- 1715
-        "Mercato: mostra ciò che tieni",  -- 1716
-        "il Mercato elenca anche ciò che tieni: ciò da cui le tue professioni imparano ancora o che trasformano in qualcosa di più prezioso, e ciò che hai segnato da tenere; disattivato: solo ciò che venderesti",  -- 1717
-        "Mercato: grafico dei prezzi a candele",  -- 1718
-        "il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni",  -- 1719
-        "Mercato: nastro dei prezzi",  -- 1720
-        "un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro",  -- 1721
-        "apri o chiudi il Mercato (una scheda della casa d'aste)",  -- 1722
-        "quale casa d'aste ha questo client (per la risoluzione dei problemi)",  -- 1723
-        "raccogli",  -- 1724
-        "mercante",  -- 1725
-        "asta",  -- 1726
-        "Si vende bene con ciò che hai già (%s): circa %s di guadagno l'uno (%s all'asta al netto della commissione, %s di materiali ancora da comprare). Comprare tutti i materiali non converrebbe.",  -- 1727
-        "Si vende bene: circa %s di guadagno l'uno (%s all'asta al netto della commissione, materiali %s).",  -- 1728
-        "[dall'asta]",  -- 1729
-        "[farm lento]",  -- 1730
-        "[costoso]",  -- 1731
-        "Richiede %s, da comprare all'asta: per salire con soldi da spendere.",  -- 1732
-        "Farm lento: %s. Poche scuoiature danno una pelle.",  -- 1733
-        "Circa %s di materiali da comprare.",  -- 1734
-        "Apri la finestra di una professione e darò un'occhiata alle tue ricette.",  -- 1735
-        "È il tetto, %d. Un istruttore ha il grado successivo per te.",  -- 1736
-        "Niente più da imparare a %d. Va' da un istruttore per il grado successivo.",  -- 1737
-        "Le tue ricette ti stanno strette. Va' da un istruttore: %s ti aspetta a %d.",  -- 1738
-        "Mancano %d a %d, e ciò che sai non ti ci porterà. Un istruttore ha %s per te a %d.",  -- 1739
-        "Le tue ricette ti stanno strette. Va' da un istruttore: %s ti aspetta.",  -- 1740
-        "Le tue ricette smettono di insegnarti a %d da %d. Chiedi %s a un istruttore.",  -- 1741
-        "Le tue ricette si esauriscono a %d da %d. Un istruttore avrà qualcosa di nuovo.",  -- 1742
-        "Ciò che sai non ti porterà per gli ultimi %d. È ora di vedere un istruttore.",  -- 1743
-        "%s non ti insegnerà più molto, ma è il meglio che hai. Mancano %d a %d.",  -- 1744
-        "Da qui si va piano: %s dà un punto ogni tanto. Ne mancano %d.",  -- 1745
-        "Prima ti servirà %s, %s. Le guide iniziano questo tratto con questa.",  -- 1746
-        "Impara %s, %s, e cominciamo: mancano %d a %d.",  -- 1747
-        "Mancano %d a %d. Le guide ti mandano a cercare %s fino a %d.",  -- 1748
-        "Qui impari raccogliendo: %s fino a %d.",  -- 1749
-        "Mancano %d a %d. Comincia con %s, o con %s se preferisci: %s.",  -- 1750
-        "Prima %s, come dicono le guide. Va bene anche %s: %s.",  -- 1751
-        "Mancano %d a %d. Comincia con %s.",  -- 1752
-        "%s è ora il tuo miglior maestro. %d punti a %d.",  -- 1753
-        "Mani ferme. Prima %s, e ne mancano %d.",  -- 1754
-        "da un istruttore",  -- 1755
-        "da un mercante",  -- 1756
-        "come bottino",  -- 1757
-        "da una missione",  -- 1758
-        "materiali più economici",  -- 1759
-        "materiali da un mercante",  -- 1760
-        "materiali che raccogli tu",  -- 1761
-        "si vende bene",  -- 1762
-        "qualcosa che userai",  -- 1763
-        "meno creazioni",  -- 1764
-        "una ricetta da trovare o comprare",  -- 1765
-        "altri materiali",  -- 1766
-        "la prima scelta delle guide",  -- 1767
-        "nessun farm lento",  -- 1768
-        "meno da comprare",  -- 1769
-        "Apri la finestra di una professione per un piano di avanzamento.",  -- 1770
-        "Al limite, %d. Un istruttore ha il grado successivo.",  -- 1771
-        "Ancora %d fino a %d; le tue ricette non bastano. Un istruttore ha %s a %d.",  -- 1772
-        "Ancora %d fino a %d; le tue ricette non bastano. Un istruttore ha %s.",  -- 1773
-        "Le tue ricette si fermano a %d da %d. Un istruttore ne ha altre.",  -- 1774
-        "Ancora %d fino a %d. Il migliore ora: %s, verde (un punto ogni tanto).",  -- 1775
-        "Ancora %d fino a %d. Prima impara %s, %s.",  -- 1776
-        "Ancora %d fino a %d. Raccogli %s fino a %d.",  -- 1777
-        "Ancora %d fino a %d. Prima: %s, oppure %s (%s).",  -- 1778
-        "Ancora %d fino a %d. Prima: %s.",  -- 1779
-        "Ancora da trovare per arrivare a %d, al massimo:",  -- 1780
-        "Conviene crearli per venderli:",  -- 1781
-        "Al massimo %d creazioni: %s",  -- 1782
-        "Si impara a %d. %s.",  -- 1783
-        "Imparala %s, da %d.",  -- 1784
-        "Imparala %s.",  -- 1785
-        "Raccoglilo: la tua professione %s te lo procura.",  -- 1786
-        "Compralo da un mercante: %s.",  -- 1787
-        "Compralo da un mercante.",  -- 1788
-        "Compralo alla casa d'aste (%s l'uno l'ultima volta).",  -- 1789
-        "Compralo alla casa d'aste.",  -- 1790
-        "%s: %d nelle borse, %d in banca, %d per creazione",  -- 1791
-        "Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.",  -- 1792
-        "Le guide salgono questo tratto raccogliendo %s.",  -- 1793
-        "%s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.",  -- 1794
-        "per %s",  -- 1795
-        "Costa meno comprarlo che produrlo con %s",  -- 1796
-        "Prodotto con %s",  -- 1797
-        "Il Mentore: cosa ti fa creare la tua banca",  -- 1798
-        "Cosa puoi creare con la banca",  -- 1799
-        "Con ciò che hai in banca non si crea nient'altro.",  -- 1800
-        "%d che puoi creare contando la banca, %d solo grazie a lei.",  -- 1801
-        "Il Mentore: %s %d > %d",  -- 1802
-        "Il Mentore",  -- 1803
-        "Piano di avanzamento",  -- 1804
-        "da creare per %s",  -- 1805
-        "o",  -- 1806
-        "Raccogli %s",  -- 1807
-        "fino a x%d",  -- 1808
-        "fino a %d",  -- 1809
-        "Nascondi",  -- 1810
-        "Il piano",  -- 1811
-        "Farma questo",  -- 1812
-        "Farma tutto",  -- 1813
-        "Con la banca",  -- 1814
-        "Usa il piano",  -- 1815
-        "due volte per nascondere",  -- 1816
-        "Niente da provare qui.",  -- 1817
-        "%d aggiunti alla lista da farmare.",  -- 1818
-        "Non manca niente: hai quello che serve.",  -- 1819
-        "Apri la finestra di una professione per fare un piano.",  -- 1820
-        "Il Mentore (piano di avanzamento): mostra / nascondi",  -- 1821
-        "mostra il piano di avanzamento dell'ultima finestra di professione aperta, con i pulsanti del controller",  -- 1822
-        "A sinistra delle missioni",  -- 1823
-        "A destra delle missioni",  -- 1824
-        "Sotto le missioni",  -- 1825
-        "La lista da farmare è piena.",  -- 1826
-        "Lista da farmare: %s, %d voluti.",  -- 1827
-        "Da farmare",  -- 1828
-        "altri %d",  -- 1829
-        "Ancora niente da farmare.",  -- 1830
-        "Una pila in più",  -- 1831
-        "Togli",  -- 1832
-        "Svuota",  -- 1833
-        "Fatto",  -- 1834
-        "Togliere tutto dalla lista da farmare?",  -- 1835
-        "Lista da farmare: scegli / fatto",  -- 1836
-        "Lista da farmare: aggiungi l'oggetto indicato",  -- 1837
-        "Non è nella lista da farmare.",  -- 1838
-        "La lista da farmare è vuota.",  -- 1839
-        "Lista da farmare: dove si trova",  -- 1840
-        "la lista da farmare a sinistra dell'elenco delle missioni, alla sua destra o sotto le sue missioni",  -- 1841
-        "la lista da farmare accanto all'elenco delle missioni: scegli col controller; add <oggetto> [quanti], remove <oggetto>, clear, o left / right / bottom per la posizione",  -- 1842
-        "Percentuale di minaccia",  -- 1843
-        "la tua parte di minaccia come numero accanto all'icona della minaccia, sul riquadro del bersaglio e sulle barre del nome",  -- 1844
-        "Numero della salute",  -- 1845
-        "la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte: lì basta la percentuale)",  -- 1846
-        "I tuoi debuff",  -- 1847
-        "i tuoi debuff sull'unità, sopra il suo nome, con il loro tempo",  -- 1848
-        "Malus di tutti",  -- 1849
-        "i malus che il gioco segna per le barre dei nomi di tutti, non solo i tuoi",  -- 1850
-        "Bonus del nemico",  -- 1851
-        "i benefici di un nemico accanto alle sue penalità: quelli che contano (importanti, infuriato o che puoi dissolvere o rubare), o tutti se Solo gli effetti che contano è disattivato",  -- 1852
-        "Icona di controllo di massa",  -- 1853
-        "una grande icona con il tempo quando l'unità è stordita, immobilizzata, impaurita...",  -- 1854
-        "Bagliore di aggro",  -- 1855
-        "un'icona a scudo e un bagliore dietro il nome: rosso mentre ti attacca, rosso e giallo quando stai per attirarlo, giallo e blu quando lo stai perdendo, blu quando non è su di te",  -- 1856
-        "Indicatore missione",  -- 1857
-        "un indicatore dorato sulle unità di cui le tue missioni hanno ancora bisogno",  -- 1858
-        "Animazioni delle targhette",  -- 1859
-        "le targhette appaiono in dissolvenza, la salute bassa respira, il controllo delle masse brilla",  -- 1860
-        "Piccola",  -- 1861
-        "Normale",  -- 1862
-        "Grande",  -- 1863
-        "Nome intero",  -- 1864
-        "Nome breve",  -- 1865
-        "Nessun nome",  -- 1866
-        "Minimale mini",  -- 1867
-        "Dimensione delle targhette",  -- 1868
-        "quanto sono grandi le barre delle targhette: piccole e sottili, normali o grandi (più larghe e più alte)",  -- 1869
-        "Nomi sulle targhette",  -- 1870
-        "il nome su una targhetta con barra della salute: intero, accorciato o tolto (il riquadro del bersaglio lo mostra intero; livello e icona di classe restano). Una targhetta senza barra, quella di un PNG amichevole, tiene sempre il suo nome",  -- 1871
-        "Aspetto delle targhette",  -- 1872
-        "gli interruttori delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre",  -- 1873
-        "Titoli dei giocatori",  -- 1874
-        "mostra il titolo di un giocatore insieme al suo nome",  -- 1875
-        "Gilde e mestieri dei PNG",  -- 1876
-        "una riga sotto il nome: la gilda del giocatore, o cosa fa il PNG",  -- 1877
-        "Barre per gli amici in combattimento",  -- 1878
-        "le targhette amichevoli mostrano salute, risorsa e lanci finché quell'unità è in combattimento",  -- 1879
-        "Targhette amiche del gioco",  -- 1880
-        "lascia le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) all'aspetto del gioco; le nostre solo sui nemici",  -- 1881
-        "Barre delle risorse",  -- 1882
-        "una sottile barra di mana, rabbia o energia sotto la barra della salute",  -- 1883
-        "Bersaglio del lancio",  -- 1884
-        "a chi è diretto un lancio, accanto al nome dell'incantesimo",  -- 1885
-        "Percentuale di salute",  -- 1886
-        "la percentuale di salute sulla barra",  -- 1887
-        "Nome sulla barra del bersaglio",  -- 1888
-        "disattivato: la barra del tuo bersaglio non mostra nome né livello (li mostra il riquadro del bersaglio)",  -- 1889
-        "Livelli sulle barre del nome",  -- 1890
-        "il livello davanti al nome di un nemico, colorato in base alla difficoltà",  -- 1891
-        "Targhette compatte",  -- 1892
-        "targhette larghe circa la metà",  -- 1893
-        "Lanci nemici vistosi",  -- 1894
-        "il lancio di un nemico lampeggia, si ingrandisce e pulsa sempre più veloce finché non va a segno, così da poterlo interrompere in tempo",  -- 1895
-        "Icone di classe sulle targhette",  -- 1896
-        "l'icona di classe di un giocatore davanti al nome, amico o nemico",  -- 1897
-        "Cosa fanno i PNG, come icone",  -- 1898
-        "un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; si vedono anche mentre la targhetta aspetta di essere indicata)",  -- 1899
-        "PNG amichevoli solo se puntati",  -- 1900
-        "le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip",  -- 1901
-        "Nomi sulle cose con cui puoi interagire",  -- 1902
-        "un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: restano senza nome, il messaggio del gioco dice già cosa sono)",  -- 1903
-        "Mini targhette",  -- 1904
-        "servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; l'opzione del gioco decide se hanno targhette)",  -- 1905
-        "Barre del nome del gruppo nelle spedizioni: solo nomi",  -- 1906
-        "dentro una spedizione o un'incursione il gioco disegna da sé le barre del nome dei giocatori amici e gli addon non possono cambiarle: lì le opzioni proprie del gioco vengono impostate per mostrarle come nomi nel colore della classe, senza barre, come le nostre, e le barre del gioco tornano mentre combatti (se le barre per gli amici in combattimento sono attive); tutto viene ripristinato quando esci",  -- 1907
-        "Barre del nome del gruppo nelle spedizioni: nascoste",  -- 1908
-        "dentro una spedizione o un'incursione, spegni del tutto le barre del nome del gioco per i giocatori amici (e rimettile come le avevi quando esci)",  -- 1909
-        "mostra cosa fornisce il gioco per il nome del tuo bersaglio (per la risoluzione dei problemi)",  -- 1910
-        "elenca le targhette sullo schermo e se hanno il nostro aspetto (per la risoluzione dei problemi)",  -- 1911
-        "Bene, allora.",  -- 1912
-        "Ah, che mucchio.",  -- 1913
-        "Vediamo, vediamo...",  -- 1914
-        "Elune, dammi pazienza.",  -- 1915
-        "Per i naaru, che confusione.",  -- 1916
-        "Maledetto zaino.",  -- 1917
-        "Zaino in ordine, zaino leggero.",  -- 1918
-        "Bah. Troppa roba.",  -- 1919
-        "Peso morto, tutto quanto.",  -- 1920
-        "Pazienza. La Madre Terra provvede.",  -- 1921
-        "Ehi, cosa abbiamo qui, amico?",  -- 1922
-        "Che disordine. Sconveniente.",  -- 1923
-        "Il tempo è denaro. Contiamo.",  -- 1924
-        "Che disordine. Così non va.",  -- 1925
-        "Troppo pesante. Al vento piace chi viaggia leggero.",  -- 1926
-        "Sì, può andare.",  -- 1927
-        "Sia ringraziata Elune.",  -- 1928
-        "La Luce provvede.",  -- 1929
-        "Hrm. Abbastanza.",  -- 1930
-        "Hm. Basta per combattere.",  -- 1931
-        "Viaggio leggero. Bene.",  -- 1932
-        "Accettabile. A malapena.",  -- 1933
-        "Tutto catalogato. Bene.",  -- 1934
-        "Abbastanza leggero per il vento. Bene.",  -- 1935
-        "Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.",  -- 1936
-        "Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.",  -- 1937
-        "Robaccia: %d, vale %s qui. X vende quella che ho scelto; Vendita furba prende tutto.",  -- 1938
-        "%d di questi vanno in banca: ne contiene già altri uguali, o li ho segnati. Deposita li mette via.",  -- 1939
-        "Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.",  -- 1940
-        "Solo %d posti liberi. È ora di vendere o depositare qualcosa.",  -- 1941
-        "Nuovi dall'ultima occhiata: %d. Il punto dorato segna ciascuno.",  -- 1942
-        "Da vendere: %d. Il filtro Vendi li raccoglie, e ogni descrizione dice dove rende di più.",  -- 1943
-        "Robaccia: %d, vale %s. Al prossimo mercante.",  -- 1944
-        "Solo l'essenziale. Niente che valga la pena vendere.",  -- 1945
-        "Tutto in ordine, e %d posti liberi.",  -- 1946
-        "Il tuo equipaggiamento è riparato: %s.",  -- 1947
-        "Posso riparare il tuo equipaggiamento per %s; un pezzo rotto non ti dà né armatura né statistiche.",  -- 1948
-        "Le tue borse sono piene. Prendo %d cose per %s: Vendita furba, e hai di nuovo spazio.",  -- 1949
-        "Ti do %s per %d cose: la robaccia e ciò che la casa d'aste non pagherebbe di più. Vendita furba, ed è fatta.",  -- 1950
-        "Tieni i %d che vuole la casa d'aste: paga %s più di me.",  -- 1951
-        "Le tue borse sono piene. Vendimi qualcosa prima di comprare.",  -- 1952
-        "Niente nelle tue borse per cui pagherei bene. Dai un'occhiata alla mia merce.",  -- 1953
-        "%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Deposita le mette via.",  -- 1954
-        "Custodisco altre scorte di %d cose che porti. Preleva riempie le borse prima di partire.",  -- 1955
-        "Le tue borse sono quasi piene. Lascia a me ciò che non ti serve in viaggio.",  -- 1956
-        "Tutto al sicuro con me, e le tue borse hanno %d posti liberi.",  -- 1957
-        "Oggi niente per te. Ho controllato due volte.",  -- 1958
-        "Lettere per te: %d, niente allegato. Leggile quando vuoi.",  -- 1959
-        "Lettere per te: %d. Dentro: %s.",  -- 1960
-        "Prendi tutto le svuota in un colpo.",  -- 1961
-        "Contrassegno: %d. Quelle le apri e paghi tu.",  -- 1962
-        "Le tue borse sono piene: gli oggetti aspettano nelle loro lettere.",  -- 1963
-        "Dove si va? Indica un luogo e ti dirò quanto dura il volo.",  -- 1964
-        "%s: circa %s secondo la mappa. Quella rotta non l'hai ancora volata.",  -- 1965
-        "%s: circa %s, secondo il tuo ultimo volo lì.",  -- 1966
-        "%s: non so ancora dirti quanto. Volalo una volta e lo saprò.",  -- 1967
-        "Ne sono scappati %d. Quest'acqua chiede più abilità di quanta ne ho: l'esca aiuta, e anche una canna migliore.",  -- 1968
-        "Niente esca sull'amo. Aumenta la mia abilità, così ne scappano meno.",  -- 1969
-        "L'esca è quasi finita. Un'altra sull'amo tiene alta la mia abilità.",  -- 1970
-        "Pesci di qui che non ho ancora preso: %d. Continuo a lanciare.",  -- 1971
-        "Ho preso ogni pesce di quest'acqua. Altrove, allora.",  -- 1972
-        "Ancora niente preso. Il primo pesce di ogni acqua va qui.",  -- 1973
-        "Specie prese: %d. Ogni acqua ne nasconde altre: il pannello di pesca mostra un ? per ciascuna che non ho preso lì.",  -- 1974
-        "Specie prese: %d. Ogni acqua ha i suoi pesci.",  -- 1975
-        "Riposato accanto al fuoco: i prossimi %d punti esperienza dalle uccisioni valgono doppio.",  -- 1976
-        "Nessun riposo accumulato. Una notte in una locanda o in città, e le uccisioni danno esperienza doppia per un po'.",  -- 1977
-        "«%s»",  -- 1978
-        "Toh, e qui cosa abbiamo?",  -- 1979
-        "Per la Luce, eccone uno nuovo!",  -- 1980
-        "Och, e tu che sei?",  -- 1981
-        "Eh già, un ritrovamento nuovo!",  -- 1982
-        "Uuh! Un nuovo esemplare!",  -- 1983
-        "Affascinante! C'è anche il manuale?",  -- 1984
-        "Per la luce di Elune, che cosa sei?",  -- 1985
-        "Il profondo ha ancora qualcosa da mostrarmi.",  -- 1986
-        "La Luce mi mostra qualcosa di nuovo!",  -- 1987
-        "Ah! Non ci conoscevamo, piccolino.",  -- 1988
-        "Hrm. Questo non lo conosco.",  -- 1989
-        "Bene, bene. Un nuovo arrivato.",  -- 1990
-        "Ah, un nuovo amico! Benvenuto, benvenuto.",  -- 1991
-        "Ogni stagno ha la sua sorpresa.",  -- 1992
-        "Ah! Un nuovo nemico. Uno scontro breve.",  -- 1993
-        "Spiriti, che roba è questa?",  -- 1994
-        "Trascinato su dal profondo. Conosco la sensazione.",  -- 1995
-        "Uno nuovo. Calma, essere morti non è poi così male.",  -- 1996
-        "Un volto nuovo uscito dall'acqua. Salve, piccolino.",  -- 1997
-        "La Madre Terra ha ancora cose da mostrarmi.",  -- 1998
-        "Mai visto uno come te sul mio amo, mon!",  -- 1999
-        "Che mi mandano adesso i loa?",  -- 2000
-        "Oh? Qualcosa che non avevo mai visto.",  -- 2001
-        "Che cosa esotica. E che bagnata.",  -- 2002
-        "Merce nuova! Chissà quanto rende.",  -- 2003
-        "Mai visto uno così. Non c'è bisogno che si sappia.",  -- 2004
-        "Mai registrato, finora. Vi porrò rimedio.",  -- 2005
-        "Un nuovo esemplare. Gli archivi lo vorranno.",  -- 2006
-        "Qualcosa che ancora non conosco. I venti insegnano ancora.",  -- 2007
-        "Il vento mi ha portato all'acqua giusta.",  -- 2008
-        "Ci mangerebbe tutto il villaggio!",  -- 2009
-        "Questo è degno della tavola del re!",  -- 2010
-        "Och, ma guarda quant'è grosso!",  -- 2011
-        "Per la forgia, questo va al museo!",  -- 2012
-        "Straordinario! La mia bilancia non è fatta per questo!",  -- 2013
-        "Nuovo primato! Mi servirà una rete più grande!",  -- 2014
-        "La luce di Elune mi sorride.",  -- 2015
-        "Una creatura magnifica. È ovvio che sia venuta da me.",  -- 2016
-        "Per i naaru, è magnifico!",  -- 2017
-        "Un grande dono. Rendo grazie.",  -- 2018
-        "Accidenti, che mostro!",  -- 2019
-        "Questa sì che è una bella preda.",  -- 2020
-        "Oh oh! Questo è un banchetto da solo!",  -- 2021
-        "Abbi pazienza, e guarda cosa arriva!",  -- 2022
-        "Un avversario degno!",  -- 2023
-        "Ha lottato con onore. Ci sfamerà bene.",  -- 2024
-        "Be'. Stavo quasi per provare qualcosa.",  -- 2025
-        "Guarda un po'. Laggiù qualcosa se la passava benone.",  -- 2026
-        "La Madre Terra oggi è generosa.",  -- 2027
-        "Questo merita una pipata tranquilla di fiordipace.",  -- 2028
-        "Uoh, mon! Quant'è grosso!",  -- 2029
-        "I loa sono generosi. Mo' vorranno qualcosa in cambio.",  -- 2030
-        "Questo sì che è degno di me.",  -- 2031
-        "Magnifico. Naturalmente.",  -- 2032
-        "Ca-ching! Guardate che stazza!",  -- 2033
-        "E quando lo racconterò, sarà grosso il doppio!",  -- 2034
-        "Eccezionale. E nessuno spirito ha dovuto darmelo.",  -- 2035
-        "Straordinario. I nostri eruditi ne sarebbero invidiosi.",  -- 2036
-        "Un grande dono! Per questo ho un debito col vento.",  -- 2037
-        "Guardate qua! Un debito che pagherò volentieri.",  -- 2038
-        "E con questo è finita!",  -- 2039
-        "La Luce è con noi!",  -- 2040
-        "Ah! Giù, e restaci!",  -- 2041
-        "Questo vale un giro di birra!",  -- 2042
-        "Ipotesi confermata: vinciamo noi!",  -- 2043
-        "Collaudo concluso! Quasi nessuna esplosione!",  -- 2044
-        "La luce di Elune ti ha giudicato.",  -- 2045
-        "È fatta. Non c'è mai stato vero dubbio.",  -- 2046
-        "La Luce prevale!",  -- 2047
-        "È finita. Che non tormenti più nessuno.",  -- 2048
-        "Stavolta resta giù.",  -- 2049
-        "La caccia è finita.",  -- 2050
-        "Bella lotta! Allora, chi ha fame?",  -- 2051
-        "Tirate il fiato. È finita.",  -- 2052
-        "Vittoria! Lok'tar!",  -- 2053
-        "Hai combattuto bene. Muori con onore.",  -- 2054
-        "Resta morto. Ad alcuni di noi non è stato concesso.",  -- 2055
-        "Benvenuto dall'altra parte. All'odore ci si abitua.",  -- 2056
-        "Cammina ora con gli antenati.",  -- 2057
-        "È fatta. Lasciamo riposare la terra.",  -- 2058
-        "Resta giù, mon, e portati via il tuo juju cattivo!",  -- 2059
-        "I loa hanno visto tutto. Spero gli sia piaciuto.",  -- 2060
-        "Impeccabile. Come previsto.",  -- 2061
-        "Che noia. Il prossimo?",  -- 2062
-        "Ah! Avete VISTO che roba?",  -- 2063
-        "Taglia piccola, gran finale!",  -- 2064
-        "Abilità e studio. Non ci serviva altro.",  -- 2065
-        "Un'altra prova di cosa sappiamo fare da soli.",  -- 2066
-        "I venti erano con noi. Glielo dobbiamo.",  -- 2067
-        "È fatta. Date al vento ciò che gli spetta.",  -- 2068
-        "Per la Luce, guardate qua!",  -- 2069
-        "Con questo ci passiamo l'inverno!",  -- 2070
-        "Och, questo sì che è un tesoretto!",  -- 2071
-        "Eh già, valeva la pena scavare!",  -- 2072
-        "Uuh, cosa c'è dentro? Cosa c'è dentro?",  -- 2073
-        "Una scatola a sorpresa! Le mie preferite!",  -- 2074
-        "Ciò che altri perdono, Elune lo rivela.",  -- 2075
-        "Ben nascosto. Non abbastanza.",  -- 2076
-        "Una benedizione insperata!",  -- 2077
-        "La perdita di qualcuno. Che se ne faccia buon uso.",  -- 2078
-        "Hrm. Questo l'avevo fiutato.",  -- 2079
-        "Vediamo cosa valeva la pena nascondere.",  -- 2080
-        "Oh, un regalo! Per me?",  -- 2081
-        "Ogni scatola custodisce una storia. Certe, anche dolcetti.",  -- 2082
-        "Bottino! Bene.",  -- 2083
-        "Prendilo. Chi l'ha lasciato non ha saputo tenerselo.",  -- 2084
-        "Il vecchio proprietario non si lamenta.",  -- 2085
-        "Un dono dei cari estinti. Non dico di no.",  -- 2086
-        "Prendiamo solo quello che ci serve.",  -- 2087
-        "Che chi ha lasciato questo riposi in pace.",  -- 2088
-        "Uuh, come brilla! Speriamo non sia maledetto, mon.",  -- 2089
-        "Nessuno lascia bottino gratis. Guardati le spalle.",  -- 2090
-        "Finalmente qualcosa di buon gusto.",  -- 2091
-        "Impolverato. Lo prendo lo stesso.",  -- 2092
-        "Il colpo grosso! Cioè... un ritrovamento modestissimo.",  -- 2093
-        "Percentuale per il ritrovamento: tutto!",  -- 2094
-        "Perduto da altri. Recuperato da chi sa guardare.",  -- 2095
-        "Vediamo cosa è sfuggito a cercatori da meno.",  -- 2096
-        "Il vento guida, e guardate cosa c'è!",  -- 2097
-        "Un dono lungo la via. Ricorda di ridare qualcosa.",  -- 2098
-        "Meglio ricordare da dove viene.",  -- 2099
-        "Un'altra pagina per il diario.",  -- 2100
-        "Pesante per la sua specie. Questo ha mangiato bene.",  -- 2101
-        "Uno grosso. Ha detto la sua fino in fondo.",  -- 2102
-        "Non se ne vedono molti di quella taglia.",  -- 2103
-        "Le braccia l'hanno sentito.",  -- 2104
-        "Valeva a malapena l'esca. Agli amici potrà dire che era più grosso.",  -- 2105
-        "Uno piccolo. Ancora una stagione e sarebbe stata una bella preda.",  -- 2106
-        "Piccolo, ma conta.",  -- 2107
-        "Più promessa che pesce.",  -- 2108
-        "I lutiani hanno mascelle da rispettare. Occhio alle dita sull'amo.",  -- 2109
-        "I pesci gatto tastano il fondo coi baffi. L'acqua torbida non li disturba.",  -- 2110
-        "Le anguille sono tutte muscoli e viscidume. Staccarle dall'amo è un'altra lotta.",  -- 2111
-        "Il salmone nuota controcorrente. Testardaggine, o sa la strada di casa?",  -- 2112
-        "Alla trota piace l'acqua fredda, limpida e corrente, e un'ombra basta a farla scappare.",  -- 2113
-        "Il merluzzo è cibo onesto: semplice, sazia, e sotto sale dura a lungo.",  -- 2114
-        "Dove c'è uno sgombro, di solito c'è tutto il branco.",  -- 2115
-        "I tonni sono fatti per la velocità. Questo non ha mai smesso di tirare.",  -- 2116
-        "Pesciolini. Una padella piena fa comunque un pasto.",  -- 2117
-        "Le aragoste, più che abboccare, si aggrappano e non mollano.",  -- 2118
-        "Un calamaro. Attenzione all'inchiostro.",  -- 2119
-        "I persici lottano duro e saltano appena possono.",  -- 2120
-        "Questi stanno nelle acque quiete. Sapranno qualcosa che gli altri non sanno?",  -- 2121
-        "La sua forza si misura in fondo alla lenza.",  -- 2122
-        "Finché la lenza è in acqua, non c'è altro da decidere.",  -- 2123
-        "Da quanto sto qui in piedi?",  -- 2124
-        "Acqua quieta. Tempo per pensare.",  -- 2125
-        "Chissà che altro c'è là sotto.",  -- 2126
-        "Chi altro avrà gettato la lenza da questo punto?",  -- 2127
-        "Ancora un lancio, o di nuovo in strada?",  -- 2128
-        "Non è un pesce. Forse qualcuno lo sta cercando.",  -- 2129
-        "L'acqua restituisce di tutto.",  -- 2130
-        "Stava là sotto da un bel pezzo.",  -- 2131
-        "Non è quello che cercavo. Come ci sarà finito laggiù?",  -- 2132
-        "Qualcuno ha lasciato qui questa roba. Pensava di tornare?",  -- 2133
-        "Chi avrà messo via tutto questo, e che fine avrà fatto?",  -- 2134
-        "Da quanto tempo starà qui?",  -- 2135
-        "Apparterrà ancora a qualcuno?",  -- 2136
-        "Ogni coperchio chiuso è una domanda.",  -- 2137
-        "Valeva la pena fermarsi.",  -- 2138
-        "Perché mai lasciare indietro una cosa così?",  -- 2139
-        "Qualcuno l'avrà pur cercata.",  -- 2140
-        "È venuta su dal fondo. A chi sarà caduta?",  -- 2141
-        "Una cassa appesa alla lenza. Che ci sarà dentro?",  -- 2142
-        "Arriva la pioggia. Entro un'ora la strada sarà fango.",  -- 2143
-        "Le prime gocce. Da qualche parte un contadino ne è contento.",  -- 2144
-        "Pioggia. D'un tratto tutto odora di terra bagnata.",  -- 2145
-        "Ha cominciato a piovere. Chi ha un tetto sotto cui ripararsi, qui fuori?",  -- 2146
-        "Pioggia sulle foglie, poi su tutto il resto.",  -- 2147
-        "Che acquazzone. Non si sente quasi nient'altro.",  -- 2148
-        "Piove a catinelle. Ogni sentiero adesso è un ruscello.",  -- 2149
-        "Tutto fradicio in un minuto. Ci sarà qualcosa di asciutto in queste borse stanotte?",  -- 2150
-        "Un vero temporale. Gli animali si sono zittiti tutti.",  -- 2151
-        "Neve che cade lieve. Il mondo tace sotto di lei.",  -- 2152
-        "Fiocchi di neve sulla manica. Dicono che non ce ne siano due uguali.",  -- 2153
-        "Nevica. Ora sarà facile seguire le tracce, e farsi seguire.",  -- 2154
-        "Neve nel vento. Quanto fa freddo qui di notte?",  -- 2155
-        "Scende la neve. Sotto, tutto sembra più nuovo.",  -- 2156
-        "Una vera bufera di neve. Si vede a stento a pochi passi.",  -- 2157
-        "La neve arriva di traverso. Dove ci si ripara, qui fuori?",  -- 2158
-        "Bianco da ogni parte. Da che parte era la strada?",  -- 2159
-        "Sabbia nel vento. Si infila dappertutto.",  -- 2160
-        "Arriva una tempesta di sabbia. Occhi bassi, bocca chiusa.",  -- 2161
-        "Già sabbia tra i denti. Come fa la gente di qui a sopportarlo?",  -- 2162
-        "L'orizzonte si è fatto marrone. Arriva la sabbia.",  -- 2163
-        "Ha smesso di piovere. Tutto gocciola e luccica.",  -- 2164
-        "Si rasserena. L'aria sa di pulito.",  -- 2165
-        "La pioggia è finita. Ora le pozzanghere hanno dentro il cielo.",  -- 2166
-        "Le nuvole si aprono. Che bella lavata.",  -- 2167
-        "Ha smesso di nevicare. Non un suono da nessuna parte.",  -- 2168
-        "La neve si è calmata. Ora si vedrà ogni impronta.",  -- 2169
-        "Non nevica più. Il freddo però resta.",  -- 2170
-        "La sabbia si è posata. L'orizzonte è tornato.",  -- 2171
-        "Il vento è calato. Mezzo deserto è venuto con me negli stivali.",  -- 2172
-        "La tempesta di sabbia è passata. Tutto è di una sfumatura più gialla.",  -- 2173
-        "Una caverna di fuoco proprio sotto Orgrimmar. Chi sta sopra ci pensa mai?",  -- 2174
-        "La Lama Ardente si è sistemata quaggiù, con un'intera città sopra la testa.",  -- 2175
-        "I Defias hanno fatto di una vecchia miniera un covo, con spazio per una nave.",  -- 2176
-        "Tanto scavare, e alla fine dà riparo ai Defias.",  -- 2177
-        "Un druido venne a guarire la terra attraverso il Sogno di Smeraldo. Queste caverne mostrano com'è andata.",  -- 2178
-        "Tutta quest'acqua sotto le aride Savane. Non stupisce che qualcuno credesse di poter partire da qui.",  -- 2179
-        "Arugal evocò i worgen, e loro invasero questa rocca.",  -- 2180
-        "Un'intera fortezza nella Selva Pinargento, e a comandare sono i worgen.",  -- 2181
-        "Un tempo questo era un tempio di Elune, prima che se lo prendessero l'acqua e cose peggiori.",  -- 2182
-        "Il Martello del Crepuscolo ha scelto un tempio sommerso per radunarsi. Mai un posto allegro.",  -- 2183
-        "Una prigione in mezzo a Roccavento, e i prigionieri se ne sono impadroniti.",  -- 2184
-        "Strano pensare che lì sopra ci siano strade del tutto normali.",  -- 2185
-        "Qui gli gnomi persero la loro intera città. Ogni macchina rotta era il lavoro di qualcuno.",  -- 2186
-        "I trogg salirono dal basso, e ciò che doveva fermarli avvelenò la città.",  -- 2187
-        "Per i verrospini queste spine sono sacre. Che impressione faremo, entrando così?",  -- 2188
-        "Si narra che queste spine crebbero dove cadde il semidio Agamaggan.",  -- 2189
-        "Ancora spine dei verrospini, e morti che si agitano in mezzo. Il Flagello è arrivato fin qui.",  -- 2190
-        "Qualcuno ha rianimato i morti su una terra sacra ai verrospini.",  -- 2191
-        "La Crociata Scarlatta nacque per combattere il Flagello. Quando ha cominciato a vederlo in chiunque?",  -- 2192
-        "Queste sale sono maestose come una cappella. Che cosa vi si predica ora?",  -- 2193
-        "I titani lasciarono questo luogo ben prima dei regni di oggi. Chi l'ha attraversato da allora?",  -- 2194
-        "I nani scavano qui in cerca di risposte sulle loro origini.",  -- 2195
-        "I troll Sabbiafuria tengono questa città da più tempeste di sabbia di quante se ne siano contate.",  -- 2196
-        "Una città troll in pieno Tanaris, e il deserto non l'ha ancora inghiottita.",  -- 2197
-        "Per i centauri questo luogo è sacro. La loro storia cominciò quaggiù.",  -- 2198
-        "Se l'antico racconto dice il vero, ogni centauro discende da Zaetar e Theradras.",  -- 2199
-        "Gli Atal'ai eressero questo tempio per Hakkar. Se è sprofondato nella palude, un motivo c'era.",  -- 2200
-        "Lo stormo verde ha fatto sprofondare questo luogo, e ancora lo sorveglia.",  -- 2201
-        "Un'intera città dei Ferroscuro dentro la montagna. Quanto ci vorrà a impararne tutte le vie?",  -- 2202
-        "Quaggiù i Ferroscuro rispondono a Ragnaros, che gli piaccia o no.",  -- 2203
-        "Orchi e draghi neri, e tutti vogliono la stessa montagna.",  -- 2204
-        "Quassù Rend Manonera si fa chiamare Capoguerra. Non tutti gli orchi sarebbero d'accordo.",  -- 2205
-        "Un tempo era una città degli elfi della notte. In ciò che resta bivaccano ogre e satiri.",  -- 2206
-        "Tutto quel sapere antico, e ora gli ogre hanno un re tra le rovine.",  -- 2207
-        "Una scuola di negromanzia sotto Caer Darrow. Chi si iscrive a lezioni del genere?",  -- 2208
-        "Questa terra era della famiglia Barov. Che cosa ne direbbe adesso?",  -- 2209
-        "Era una città viva. Arthas fece in modo che non lo fosse mai più.",  -- 2210
-        "Parte della città brucia ancora. Certe storie non finiscono: covano.",  -- 2211
-        "Tutto questo fuoco, e Ragnaros nel suo cuore.",  -- 2212
-        "Un drago nero non cede la tana con le buone.",  -- 2213
-        "Una cosa in meno in agguato nel buio.",  -- 2214
-        "A cosa faceva la guardia, e per chi?",  -- 2215
-        "Mancherà a qualcuno?",  -- 2216
-        "La sua storia finisce qui. Come sarà cominciata?",  -- 2217
-        "%s. Vale la pena guardarsi bene attorno.",  -- 2218
-        "%s. Chi chiamerà casa questo posto, e come ci si troverà?",  -- 2219
-        "%s. Occhi aperti: ogni luogo ha i suoi guai.",  -- 2220
-        "%s. Che storie si raccontano di un posto così?",  -- 2221
-        "«%s», fatto. Non era una semplice commissione.",  -- 2222
-        "«%s» è conclusa. Sarà valsa quel che è costata?",  -- 2223
-        "«%s», finita. Per qualcuno la giornata è migliorata.",  -- 2224
-        "«%s», fatto. Chissà che ne sarà di loro, adesso.",  -- 2225
-        "E fanno %d così nel mio diario.",  -- 2226
-        "Il primo così nel mio diario veniva da qui: %s.",  -- 2227
-        "Il mio più pesante così resta quello da %s, pescato qui: %s.",  -- 2228
-        "E sono %d così da quando sono arrivato a quest'acqua.",  -- 2229
-        "Ne sono scappati %d da quando ho iniziato qui. Questo no.",  -- 2230
-        "Cattura numero %d per il diario.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Uno nuovo per il mio diario.",  -- 2234
-        "Finora il mio migliore era %s.",  -- 2235
-        "E fanno %d ritrovamenti così da quando tengo il conto.",  -- 2236
-        "%s è a terra.",  -- 2237
-        "Di nuovo %s. E fanno %d volte.",  -- 2238
-        "Questo scontro lo conosco. E fanno %d volte.",  -- 2239
-        "oggi stesso, poco fa",  -- 2240
-        "ieri",  -- 2241
-        "qualche giorno fa",  -- 2242
-        "circa una settimana fa",  -- 2243
-        "qualche settimana fa",  -- 2244
-        "mesi fa",  -- 2245
-        "Di nuovo a %s. L'ultima volta è stata %s.",  -- 2246
-        "Ancora %s. L'ultima volta qui: %s.",  -- 2247
-        "Eccomi di nuovo: %s. Ultimo passaggio: %s.",  -- 2248
-        "Di nuovo a %s. L'ultima volta è stata %s, ed ero di livello %d.",  -- 2249
-        "Ancora %s. L'ultima volta qui: %s, al livello %d.",  -- 2250
-        "Ho lavorato parecchio per la gente di qui.",  -- 2251
-        "Ho fatto qualche lavoro per la gente di qui.",  -- 2252
-        "Ho fatto un lavoro per la gente di qui.",  -- 2253
-        "E ho passato un bel po' a pescare.",  -- 2254
-        "%s. Catture da qui nel mio diario: %d.",  -- 2255
-        "%s: %d incarichi fatti qui da quando tengo il conto.",  -- 2256
-        "Commenti del tuo personaggio",  -- 2257
-        "ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo, un cambio del tempo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva",  -- 2258
-        "%d assorbiti",  -- 2259
-        "Elenco a destra",  -- 2260
-        "Uno al centro",  -- 2261
-        "%d cure critiche",  -- 2262
-        "%d critici",  -- 2263
-        "Giudizio",  -- 2264
-        "Grandi momenti: dove",  -- 2265
-        "un blocco appena sopra gli avvisi di ricarica a destra del tuo personaggio, il più recente vicino a loro e i precedenti che salgono sopra mentre svaniscono, o uno alla volta al centro",  -- 2266
-        "mostra come appare e si sente un grande momento",  -- 2267
-        "Per ora le storie sono scritte solo in inglese.",  -- 2268
-        "Le storie sono disattivate: /cchud stories on (serve anche la narrazione attiva).",  -- 2269
-        "Le storie aspettano che tu sia fuori dal combattimento.",  -- 2270
-        "In questo momento non gli viene in mente nessuna storia.",  -- 2271
-        "Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.",  -- 2272
-        "Storia: pausa, riprendi o raccontane una ora",  -- 2273
-        "Storia: non ora",  -- 2274
-        "Non è ancora stato mostrato nulla da segnare.",  -- 2275
-        "Segnato: %s",  -- 2276
-        "Per ora non c'è altro da pensare su questo posto.",  -- 2277
-        "Questo personaggio ora non ha ascoltato nessuna delle storie.",  -- 2278
-        "Prova delle storie: attiva. Le storie arrivano molto prima, anche a piedi, e ognuna viene annotata per rileggerla. /cchud storytest flag <una nota> segna l'ultima; /cchud storytest off la termina.",  -- 2279
-        "Prova delle storie: disattivata. Le storie tornano al loro ritmo solito.",  -- 2280
-        "La prova delle storie è attiva: /cchud storytest off la termina.",  -- 2281
-        "mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora",  -- 2282
-        "ferma la storia in corso e rimanda le storie di mezz'ora",  -- 2283
-        "provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte",  -- 2284
-        "Scegli una di queste ricompense:",  -- 2285
-        "Ricompense",  -- 2286
-        "Arrivederci",  -- 2287
-        "Va bene",  -- 2288
-        "Accetta",  -- 2289
-        "Rifiuta",  -- 2290
-        "Oggetti richiesti:",  -- 2291
-        "Continua",  -- 2292
-        "Completa la missione",  -- 2293
-        "Scegli prima la tua ricompensa.",  -- 2294
-        "Pausa",  -- 2295
-        "Avanti",  -- 2296
-        "Obiettivi della missione",  -- 2297
-        "%d esperienza",  -- 2298
-        "Riprendi",  -- 2299
-        "ottenuto",  -- 2300
-        "ottenuto da un altro oggetto",  -- 2301
-        "non ancora ottenuto",  -- 2302
-        "Aspetto",  -- 2303
-        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2304
-        "Sto guardando la tua collezione...",  -- 2305
-        "Il tuo completo è tornato com'era.",  -- 2306
-        "%s: %d pezzi su %d indossati.",  -- 2307
-        "%d non si potevano mettere su questo completo.",  -- 2308
-        "Un set completo",  -- 2309
-        "Un set di cui hai dei pezzi",  -- 2310
-        "%d set completi",  -- 2311
-        "%d set di cui hai dei pezzi",  -- 2312
-        "non puoi indossarlo",  -- 2313
-        "mancante",  -- 2314
-        "Tutti i %d pezzi",  -- 2315
-        "%d pezzi su %d",  -- 2316
-        "Manca: %s",  -- 2317
-        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2318
-        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2319
-        "Annulla",  -- 2320
-        "Mostra tutti i set",  -- 2321
-        "Solo set completi",  -- 2322
-        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2323
-        "Elimina",  -- 2324
-        "Punta prima un set personalizzato.",  -- 2325
-        "%s  Elimina set personalizzato",  -- 2326
+        "Visto cadere %d volte",  -- 1610
+        "Missione %d",  -- 1611
+        "Boss",  -- 1612
+        "Ancora nulla visto cadere",  -- 1613
+        "Missioni",  -- 1614
+        "Tutte le spedizioni",  -- 1615
+        "Clicca per la sua mappa",  -- 1616
+        "Spedizioni nell'elenco delle mappe del gioco (sperimentale)",  -- 1617
+        "sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo",  -- 1618
+        "%d%% di vendita",  -- 1619
+        "Va via di sicuro (%d%%)",  -- 1620
+        "Si vende da solo (%d%%)",  -- 1621
+        "Penso che si venderà (%d%%)",  -- 1622
+        "Dovrebbe trovare un compratore (%d%%)",  -- 1623
+        "Metà e metà (%d%%)",  -- 1624
+        "Può andare in tutti e due i modi (%d%%)",  -- 1625
+        "Un po' un azzardo (%d%%)",  -- 1626
+        "Potrebbe restare lì un po' (%d%%)",  -- 1627
+        "Non ci conterei (%d%%)",  -- 1628
+        "Brutte probabilità, amico (%d%%)",  -- 1629
+        "+%s rispetto a un mercante",  -- 1630
+        "nessun prezzo ancora noto",  -- 1631
+        "un mercante paga altrettanto",  -- 1632
+        "metti in vendita i %d che porti",  -- 1633
+        "nessuno con te: creane altri, %s l'uno dopo i materiali",  -- 1634
+        "nessuno con te: raccogline altri",  -- 1635
+        "%d aste vendute su %d",  -- 1636
+        "circa %s guadagnati",  -- 1637
+        "Continua a venderlo",  -- 1638
+        "Si vende lentamente",  -- 1639
+        "chiedi meno, o mettine meno alla volta",  -- 1640
+        "Smetti di metterlo in vendita",  -- 1641
+        "i depositi costano più di quanto rende",  -- 1642
+        "il resto potrebbe essere ancora in vendita",  -- 1643
+        "Troppo presto per dirlo",  -- 1644
+        "Il Mediatore",  -- 1645
+        "Mercato",  -- 1646
+        "ogni moneta contata, amico",  -- 1647
+        "Nelle tue borse non c'è niente che si possa vendere qui.",  -- 1648
+        "Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.",  -- 1649
+        "Ogni visita una candela: verde chiusa più in alto, rossa più in basso",  -- 1650
+        "30 giorni, il più basso del giorno: verde su, rosso giù",  -- 1651
+        "Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.",  -- 1652
+        "Un solo giorno di prezzi finora: la linea cresce ogni giorno in cui visiti la casa d'aste.",  -- 1653
+        "Chiederebbe %s l'uno",  -- 1654
+        "Chiedo %s l'uno, %s per i %d che lasci andare; %d restano a te",  -- 1655
+        "Chiede %s l'uno, %s per tutti i %d",  -- 1656
+        "Più basso",  -- 1657
+        "letto %s",  -- 1658
+        "Solito",  -- 1659
+        "7 giorni: da %s a %s",  -- 1660
+        "In vendita: %d aste, %d oggetti",  -- 1661
+        "l'uno",  -- 1662
+        "%s l'uno, %s per tutti i %d",  -- 1663
+        "Hai messo in vendita %d qui, %d aste vendute",  -- 1664
+        "Nessun prezzo noto: leggi prima la casa d'aste.",  -- 1665
+        "%d tornati invenduti",  -- 1666
+        "Niente nelle tue borse da vendere qui.",  -- 1667
+        "Oggi niente rende più qui che da un mercante; %d forse, con pazienza.",  -- 1668
+        "Prima i migliori: %d rendono più qui che da un mercante, altri %d con pazienza.",  -- 1669
+        "Borse vuote, amico. Portami qualcosa da vendere.",  -- 1670
+        "Oggi niente batte un mercante. %d forse, con un po' di pazienza.",  -- 1671
+        "Nessun guadagno sicuro in queste borse, amico. %d potrebbero rendere se aspetti.",  -- 1672
+        "Il meglio in cima: %d qui battono ogni mercante, %d in più per i pazienti.",  -- 1673
+        "%d rendono più qui che da un mercante, prima il meglio. %d in più se aspetti.",  -- 1674
+        "In cima alla pila si guadagna di più: %d vendite sicure, %d in più se sai aspettare.",  -- 1675
+        "Ancora nessun prezzo: %s legge la casa d'aste.",  -- 1676
+        "Prezzi letti or ora: %d.",  -- 1677
+        "%d prezzi, letti %s.",  -- 1678
+        "%d prezzi, letti %s. %s li rilegge.",  -- 1679
+        "Non ho ancora letto la bacheca. %s e ti porto ogni prezzo.",  -- 1680
+        "Ancora nessun prezzo, amico. %s legge tutta la bacheca.",  -- 1681
+        "Prezzi freschi dalla bacheca, amico: %d.",  -- 1682
+        "Ho appena letto la bacheca: %d prezzi, ancora caldi.",  -- 1683
+        "%d prezzi, letti %s. Basta così, amico.",  -- 1684
+        "Ultima occhiata alla bacheca: %s, %d prezzi.",  -- 1685
+        "Prezzi di %s, raffermi come pane vecchio. %s rilegge la bacheca.",  -- 1686
+        "%d prezzi, ma letti %s. %s e ci do un'altra occhiata.",  -- 1687
+        "Viene mostrato anche ciò che tieni. %s lo nasconde.",  -- 1688
+        "Messi da parte: %d, per le tue professioni, il tuo equipaggiamento e i tuoi segni. %s li mostra.",  -- 1689
+        "Anche ciò che tieni è in lista. %s lo mette via.",  -- 1690
+        "Mostro anche ciò che tieni. %s lo nasconde di nuovo.",  -- 1691
+        "%d messi da parte: roba per le professioni, da indossare, segnata da te. %s li mostra.",  -- 1692
+        "Ne ho tenuti %d per i tuoi mestieri, da indossare o segnati. %s se li vuoi.",  -- 1693
+        "Ancora niente a tuo nome nel mio libro, amico. Metti in vendita da qui e io tengo il conto.",  -- 1694
+        "Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato viene contato, e ciò che se ne vende.",  -- 1695
+        "Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.",  -- 1696
+        "Le tue vendite, il meglio per primo: %d su %d si vendono bene.",  -- 1697
+        "Circa %s guadagnati in tutto.",  -- 1698
+        "Ancora niente messo in vendita da qui.",  -- 1699
+        "nessun dato",  -- 1700
+        "Vendita rapida",  -- 1701
+        "Paziente",  -- 1702
+        "Leggi tutti i prezzi",  -- 1703
+        "Nascondi i tenuti",  -- 1704
+        "Mostra i tenuti",  -- 1705
+        "Le tue borse",  -- 1706
+        "Le tue vendite",  -- 1707
+        "Linea",  -- 1708
+        "Candele",  -- 1709
+        "Metti",  -- 1710
+        "%d di %d",  -- 1711
+        "Metti %d di %d a %s l'uno",  -- 1712
+        "Metti %d a %s",  -- 1713
+        "Metti in vendita tutti i %d per %s",  -- 1714
+        "Da qui non si può mettere in vendita alla casa d'aste di questo client.",  -- 1715
+        "Messo %d a %s.",  -- 1716
+        "Mercato alla casa d'aste: apri / chiudi",  -- 1717
+        "Saluto del banditore al Mercato",  -- 1718
+        "un banditore goblin dice una breve battuta, dai suoni del gioco, quando si apre il Mercato; disattivato: si apre in silenzio",  -- 1719
+        "Mercato: mostra ciò che tieni",  -- 1720
+        "il Mercato elenca anche ciò che tieni: ciò da cui le tue professioni imparano ancora o che trasformano in qualcosa di più prezioso, e ciò che hai segnato da tenere; disattivato: solo ciò che venderesti",  -- 1721
+        "Mercato: grafico dei prezzi a candele",  -- 1722
+        "il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni",  -- 1723
+        "Mercato: nastro dei prezzi",  -- 1724
+        "un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro",  -- 1725
+        "apri o chiudi il Mercato (una scheda della casa d'aste)",  -- 1726
+        "quale casa d'aste ha questo client (per la risoluzione dei problemi)",  -- 1727
+        "raccogli",  -- 1728
+        "mercante",  -- 1729
+        "asta",  -- 1730
+        "Si vende bene con ciò che hai già (%s): circa %s di guadagno l'uno (%s all'asta al netto della commissione, %s di materiali ancora da comprare). Comprare tutti i materiali non converrebbe.",  -- 1731
+        "Si vende bene: circa %s di guadagno l'uno (%s all'asta al netto della commissione, materiali %s).",  -- 1732
+        "[dall'asta]",  -- 1733
+        "[farm lento]",  -- 1734
+        "[costoso]",  -- 1735
+        "Richiede %s, da comprare all'asta: per salire con soldi da spendere.",  -- 1736
+        "Farm lento: %s. Poche scuoiature danno una pelle.",  -- 1737
+        "Circa %s di materiali da comprare.",  -- 1738
+        "Apri la finestra di una professione e darò un'occhiata alle tue ricette.",  -- 1739
+        "È il tetto, %d. Un istruttore ha il grado successivo per te.",  -- 1740
+        "Niente più da imparare a %d. Va' da un istruttore per il grado successivo.",  -- 1741
+        "Le tue ricette ti stanno strette. Va' da un istruttore: %s ti aspetta a %d.",  -- 1742
+        "Mancano %d a %d, e ciò che sai non ti ci porterà. Un istruttore ha %s per te a %d.",  -- 1743
+        "Le tue ricette ti stanno strette. Va' da un istruttore: %s ti aspetta.",  -- 1744
+        "Le tue ricette smettono di insegnarti a %d da %d. Chiedi %s a un istruttore.",  -- 1745
+        "Le tue ricette si esauriscono a %d da %d. Un istruttore avrà qualcosa di nuovo.",  -- 1746
+        "Ciò che sai non ti porterà per gli ultimi %d. È ora di vedere un istruttore.",  -- 1747
+        "%s non ti insegnerà più molto, ma è il meglio che hai. Mancano %d a %d.",  -- 1748
+        "Da qui si va piano: %s dà un punto ogni tanto. Ne mancano %d.",  -- 1749
+        "Prima ti servirà %s, %s. Le guide iniziano questo tratto con questa.",  -- 1750
+        "Impara %s, %s, e cominciamo: mancano %d a %d.",  -- 1751
+        "Mancano %d a %d. Le guide ti mandano a cercare %s fino a %d.",  -- 1752
+        "Qui impari raccogliendo: %s fino a %d.",  -- 1753
+        "Mancano %d a %d. Comincia con %s, o con %s se preferisci: %s.",  -- 1754
+        "Prima %s, come dicono le guide. Va bene anche %s: %s.",  -- 1755
+        "Mancano %d a %d. Comincia con %s.",  -- 1756
+        "%s è ora il tuo miglior maestro. %d punti a %d.",  -- 1757
+        "Mani ferme. Prima %s, e ne mancano %d.",  -- 1758
+        "da un istruttore",  -- 1759
+        "da un mercante",  -- 1760
+        "come bottino",  -- 1761
+        "da una missione",  -- 1762
+        "materiali più economici",  -- 1763
+        "materiali da un mercante",  -- 1764
+        "materiali che raccogli tu",  -- 1765
+        "si vende bene",  -- 1766
+        "qualcosa che userai",  -- 1767
+        "meno creazioni",  -- 1768
+        "una ricetta da trovare o comprare",  -- 1769
+        "altri materiali",  -- 1770
+        "la prima scelta delle guide",  -- 1771
+        "nessun farm lento",  -- 1772
+        "meno da comprare",  -- 1773
+        "Apri la finestra di una professione per un piano di avanzamento.",  -- 1774
+        "Al limite, %d. Un istruttore ha il grado successivo.",  -- 1775
+        "Ancora %d fino a %d; le tue ricette non bastano. Un istruttore ha %s a %d.",  -- 1776
+        "Ancora %d fino a %d; le tue ricette non bastano. Un istruttore ha %s.",  -- 1777
+        "Le tue ricette si fermano a %d da %d. Un istruttore ne ha altre.",  -- 1778
+        "Ancora %d fino a %d. Il migliore ora: %s, verde (un punto ogni tanto).",  -- 1779
+        "Ancora %d fino a %d. Prima impara %s, %s.",  -- 1780
+        "Ancora %d fino a %d. Raccogli %s fino a %d.",  -- 1781
+        "Ancora %d fino a %d. Prima: %s, oppure %s (%s).",  -- 1782
+        "Ancora %d fino a %d. Prima: %s.",  -- 1783
+        "Ancora da trovare per arrivare a %d, al massimo:",  -- 1784
+        "Conviene crearli per venderli:",  -- 1785
+        "Al massimo %d creazioni: %s",  -- 1786
+        "Si impara a %d. %s.",  -- 1787
+        "Imparala %s, da %d.",  -- 1788
+        "Imparala %s.",  -- 1789
+        "Raccoglilo: la tua professione %s te lo procura.",  -- 1790
+        "Compralo da un mercante: %s.",  -- 1791
+        "Compralo da un mercante.",  -- 1792
+        "Compralo alla casa d'aste (%s l'uno l'ultima volta).",  -- 1793
+        "Compralo alla casa d'aste.",  -- 1794
+        "%s: %d nelle borse, %d in banca, %d per creazione",  -- 1795
+        "Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.",  -- 1796
+        "Le guide salgono questo tratto raccogliendo %s.",  -- 1797
+        "%s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.",  -- 1798
+        "per %s",  -- 1799
+        "Costa meno comprarlo che produrlo con %s",  -- 1800
+        "Prodotto con %s",  -- 1801
+        "Il Mentore: cosa ti fa creare la tua banca",  -- 1802
+        "Cosa puoi creare con la banca",  -- 1803
+        "Con ciò che hai in banca non si crea nient'altro.",  -- 1804
+        "%d che puoi creare contando la banca, %d solo grazie a lei.",  -- 1805
+        "Il Mentore: %s %d > %d",  -- 1806
+        "Il Mentore",  -- 1807
+        "Piano di avanzamento",  -- 1808
+        "da creare per %s",  -- 1809
+        "o",  -- 1810
+        "Raccogli %s",  -- 1811
+        "fino a x%d",  -- 1812
+        "fino a %d",  -- 1813
+        "Nascondi",  -- 1814
+        "Il piano",  -- 1815
+        "Farma questo",  -- 1816
+        "Farma tutto",  -- 1817
+        "Con la banca",  -- 1818
+        "Usa il piano",  -- 1819
+        "due volte per nascondere",  -- 1820
+        "Niente da provare qui.",  -- 1821
+        "%d aggiunti alla lista da farmare.",  -- 1822
+        "Non manca niente: hai quello che serve.",  -- 1823
+        "Apri la finestra di una professione per fare un piano.",  -- 1824
+        "Il Mentore (piano di avanzamento): mostra / nascondi",  -- 1825
+        "mostra il piano di avanzamento dell'ultima finestra di professione aperta, con i pulsanti del controller",  -- 1826
+        "A sinistra delle missioni",  -- 1827
+        "A destra delle missioni",  -- 1828
+        "Sotto le missioni",  -- 1829
+        "La lista da farmare è piena.",  -- 1830
+        "Lista da farmare: %s, %d voluti.",  -- 1831
+        "Da farmare",  -- 1832
+        "altri %d",  -- 1833
+        "Ancora niente da farmare.",  -- 1834
+        "Una pila in più",  -- 1835
+        "Togli",  -- 1836
+        "Svuota",  -- 1837
+        "Fatto",  -- 1838
+        "Togliere tutto dalla lista da farmare?",  -- 1839
+        "Lista da farmare: scegli / fatto",  -- 1840
+        "Lista da farmare: aggiungi l'oggetto indicato",  -- 1841
+        "Non è nella lista da farmare.",  -- 1842
+        "La lista da farmare è vuota.",  -- 1843
+        "Lista da farmare: dove si trova",  -- 1844
+        "la lista da farmare a sinistra dell'elenco delle missioni, alla sua destra o sotto le sue missioni",  -- 1845
+        "la lista da farmare accanto all'elenco delle missioni: scegli col controller; add <oggetto> [quanti], remove <oggetto>, clear, o left / right / bottom per la posizione",  -- 1846
+        "Percentuale di minaccia",  -- 1847
+        "la tua parte di minaccia come numero accanto all'icona della minaccia, sul riquadro del bersaglio e sulle barre del nome",  -- 1848
+        "Numero della salute",  -- 1849
+        "la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte: lì basta la percentuale)",  -- 1850
+        "I tuoi debuff",  -- 1851
+        "i tuoi debuff sull'unità, sopra il suo nome, con il loro tempo",  -- 1852
+        "Malus di tutti",  -- 1853
+        "i malus che il gioco segna per le barre dei nomi di tutti, non solo i tuoi",  -- 1854
+        "Bonus del nemico",  -- 1855
+        "i benefici di un nemico accanto alle sue penalità: quelli che contano (importanti, infuriato o che puoi dissolvere o rubare), o tutti se Solo gli effetti che contano è disattivato",  -- 1856
+        "Icona di controllo di massa",  -- 1857
+        "una grande icona con il tempo quando l'unità è stordita, immobilizzata, impaurita...",  -- 1858
+        "Bagliore di aggro",  -- 1859
+        "un'icona a scudo e un bagliore dietro il nome: rosso mentre ti attacca, rosso e giallo quando stai per attirarlo, giallo e blu quando lo stai perdendo, blu quando non è su di te",  -- 1860
+        "Indicatore missione",  -- 1861
+        "un indicatore dorato sulle unità di cui le tue missioni hanno ancora bisogno",  -- 1862
+        "Animazioni delle targhette",  -- 1863
+        "le targhette appaiono in dissolvenza, la salute bassa respira, il controllo delle masse brilla",  -- 1864
+        "Piccola",  -- 1865
+        "Normale",  -- 1866
+        "Grande",  -- 1867
+        "Nome intero",  -- 1868
+        "Nome breve",  -- 1869
+        "Nessun nome",  -- 1870
+        "Minimale mini",  -- 1871
+        "Dimensione delle targhette",  -- 1872
+        "quanto sono grandi le barre delle targhette: piccole e sottili, normali o grandi (più larghe e più alte)",  -- 1873
+        "Nomi sulle targhette",  -- 1874
+        "il nome su una targhetta con barra della salute: intero, accorciato o tolto (il riquadro del bersaglio lo mostra intero; livello e icona di classe restano). Una targhetta senza barra, quella di un PNG amichevole, tiene sempre il suo nome",  -- 1875
+        "Aspetto delle targhette",  -- 1876
+        "gli interruttori delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre",  -- 1877
+        "Titoli dei giocatori",  -- 1878
+        "mostra il titolo di un giocatore insieme al suo nome",  -- 1879
+        "Gilde e mestieri dei PNG",  -- 1880
+        "una riga sotto il nome: la gilda del giocatore, o cosa fa il PNG",  -- 1881
+        "Barre per gli amici in combattimento",  -- 1882
+        "le targhette amichevoli mostrano salute, risorsa e lanci finché quell'unità è in combattimento",  -- 1883
+        "Targhette amiche del gioco",  -- 1884
+        "lascia le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) all'aspetto del gioco; le nostre solo sui nemici",  -- 1885
+        "Barre delle risorse",  -- 1886
+        "una sottile barra di mana, rabbia o energia sotto la barra della salute",  -- 1887
+        "Bersaglio del lancio",  -- 1888
+        "a chi è diretto un lancio, accanto al nome dell'incantesimo",  -- 1889
+        "Percentuale di salute",  -- 1890
+        "la percentuale di salute sulla barra",  -- 1891
+        "Nome sulla barra del bersaglio",  -- 1892
+        "disattivato: la barra del tuo bersaglio non mostra nome né livello (li mostra il riquadro del bersaglio)",  -- 1893
+        "Livelli sulle barre del nome",  -- 1894
+        "il livello davanti al nome di un nemico, colorato in base alla difficoltà",  -- 1895
+        "Targhette compatte",  -- 1896
+        "targhette larghe circa la metà",  -- 1897
+        "Lanci nemici vistosi",  -- 1898
+        "il lancio di un nemico lampeggia, si ingrandisce e pulsa sempre più veloce finché non va a segno, così da poterlo interrompere in tempo",  -- 1899
+        "Icone di classe sulle targhette",  -- 1900
+        "l'icona di classe di un giocatore davanti al nome, amico o nemico",  -- 1901
+        "Cosa fanno i PNG, come icone",  -- 1902
+        "un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; si vedono anche mentre la targhetta aspetta di essere indicata)",  -- 1903
+        "PNG amichevoli solo se puntati",  -- 1904
+        "le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip",  -- 1905
+        "Nomi sulle cose con cui puoi interagire",  -- 1906
+        "un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: restano senza nome, il messaggio del gioco dice già cosa sono)",  -- 1907
+        "Mini targhette",  -- 1908
+        "servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; l'opzione del gioco decide se hanno targhette)",  -- 1909
+        "Barre del nome del gruppo nelle spedizioni: solo nomi",  -- 1910
+        "dentro una spedizione o un'incursione il gioco disegna da sé le barre del nome dei giocatori amici e gli addon non possono cambiarle: lì le opzioni proprie del gioco vengono impostate per mostrarle come nomi nel colore della classe, senza barre, come le nostre, e le barre del gioco tornano mentre combatti (se le barre per gli amici in combattimento sono attive); tutto viene ripristinato quando esci",  -- 1911
+        "Barre del nome del gruppo nelle spedizioni: nascoste",  -- 1912
+        "dentro una spedizione o un'incursione, spegni del tutto le barre del nome del gioco per i giocatori amici (e rimettile come le avevi quando esci)",  -- 1913
+        "mostra cosa fornisce il gioco per il nome del tuo bersaglio (per la risoluzione dei problemi)",  -- 1914
+        "elenca le targhette sullo schermo e se hanno il nostro aspetto (per la risoluzione dei problemi)",  -- 1915
+        "Bene, allora.",  -- 1916
+        "Ah, che mucchio.",  -- 1917
+        "Vediamo, vediamo...",  -- 1918
+        "Elune, dammi pazienza.",  -- 1919
+        "Per i naaru, che confusione.",  -- 1920
+        "Maledetto zaino.",  -- 1921
+        "Zaino in ordine, zaino leggero.",  -- 1922
+        "Bah. Troppa roba.",  -- 1923
+        "Peso morto, tutto quanto.",  -- 1924
+        "Pazienza. La Madre Terra provvede.",  -- 1925
+        "Ehi, cosa abbiamo qui, amico?",  -- 1926
+        "Che disordine. Sconveniente.",  -- 1927
+        "Il tempo è denaro. Contiamo.",  -- 1928
+        "Che disordine. Così non va.",  -- 1929
+        "Troppo pesante. Al vento piace chi viaggia leggero.",  -- 1930
+        "Sì, può andare.",  -- 1931
+        "Sia ringraziata Elune.",  -- 1932
+        "La Luce provvede.",  -- 1933
+        "Hrm. Abbastanza.",  -- 1934
+        "Hm. Basta per combattere.",  -- 1935
+        "Viaggio leggero. Bene.",  -- 1936
+        "Accettabile. A malapena.",  -- 1937
+        "Tutto catalogato. Bene.",  -- 1938
+        "Abbastanza leggero per il vento. Bene.",  -- 1939
+        "Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.",  -- 1940
+        "Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.",  -- 1941
+        "Robaccia: %d, vale %s qui. X vende quella che ho scelto; Vendita furba prende tutto.",  -- 1942
+        "%d di questi vanno in banca: ne contiene già altri uguali, o li ho segnati. Deposita li mette via.",  -- 1943
+        "Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.",  -- 1944
+        "Solo %d posti liberi. È ora di vendere o depositare qualcosa.",  -- 1945
+        "Nuovi dall'ultima occhiata: %d. Il punto dorato segna ciascuno.",  -- 1946
+        "Da vendere: %d. Il filtro Vendi li raccoglie, e ogni descrizione dice dove rende di più.",  -- 1947
+        "Robaccia: %d, vale %s. Al prossimo mercante.",  -- 1948
+        "Solo l'essenziale. Niente che valga la pena vendere.",  -- 1949
+        "Tutto in ordine, e %d posti liberi.",  -- 1950
+        "Il tuo equipaggiamento è riparato: %s.",  -- 1951
+        "Posso riparare il tuo equipaggiamento per %s; un pezzo rotto non ti dà né armatura né statistiche.",  -- 1952
+        "Le tue borse sono piene. Prendo %d cose per %s: Vendita furba, e hai di nuovo spazio.",  -- 1953
+        "Ti do %s per %d cose: la robaccia e ciò che la casa d'aste non pagherebbe di più. Vendita furba, ed è fatta.",  -- 1954
+        "Tieni i %d che vuole la casa d'aste: paga %s più di me.",  -- 1955
+        "Le tue borse sono piene. Vendimi qualcosa prima di comprare.",  -- 1956
+        "Niente nelle tue borse per cui pagherei bene. Dai un'occhiata alla mia merce.",  -- 1957
+        "%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Deposita le mette via.",  -- 1958
+        "Custodisco altre scorte di %d cose che porti. Preleva riempie le borse prima di partire.",  -- 1959
+        "Le tue borse sono quasi piene. Lascia a me ciò che non ti serve in viaggio.",  -- 1960
+        "Tutto al sicuro con me, e le tue borse hanno %d posti liberi.",  -- 1961
+        "Oggi niente per te. Ho controllato due volte.",  -- 1962
+        "Lettere per te: %d, niente allegato. Leggile quando vuoi.",  -- 1963
+        "Lettere per te: %d. Dentro: %s.",  -- 1964
+        "Prendi tutto le svuota in un colpo.",  -- 1965
+        "Contrassegno: %d. Quelle le apri e paghi tu.",  -- 1966
+        "Le tue borse sono piene: gli oggetti aspettano nelle loro lettere.",  -- 1967
+        "Dove si va? Indica un luogo e ti dirò quanto dura il volo.",  -- 1968
+        "%s: circa %s secondo la mappa. Quella rotta non l'hai ancora volata.",  -- 1969
+        "%s: circa %s, secondo il tuo ultimo volo lì.",  -- 1970
+        "%s: non so ancora dirti quanto. Volalo una volta e lo saprò.",  -- 1971
+        "Ne sono scappati %d. Quest'acqua chiede più abilità di quanta ne ho: l'esca aiuta, e anche una canna migliore.",  -- 1972
+        "Niente esca sull'amo. Aumenta la mia abilità, così ne scappano meno.",  -- 1973
+        "L'esca è quasi finita. Un'altra sull'amo tiene alta la mia abilità.",  -- 1974
+        "Pesci di qui che non ho ancora preso: %d. Continuo a lanciare.",  -- 1975
+        "Ho preso ogni pesce di quest'acqua. Altrove, allora.",  -- 1976
+        "Ancora niente preso. Il primo pesce di ogni acqua va qui.",  -- 1977
+        "Specie prese: %d. Ogni acqua ne nasconde altre: il pannello di pesca mostra un ? per ciascuna che non ho preso lì.",  -- 1978
+        "Specie prese: %d. Ogni acqua ha i suoi pesci.",  -- 1979
+        "Riposato accanto al fuoco: i prossimi %d punti esperienza dalle uccisioni valgono doppio.",  -- 1980
+        "Nessun riposo accumulato. Una notte in una locanda o in città, e le uccisioni danno esperienza doppia per un po'.",  -- 1981
+        "«%s»",  -- 1982
+        "Toh, e qui cosa abbiamo?",  -- 1983
+        "Per la Luce, eccone uno nuovo!",  -- 1984
+        "Och, e tu che sei?",  -- 1985
+        "Eh già, un ritrovamento nuovo!",  -- 1986
+        "Uuh! Un nuovo esemplare!",  -- 1987
+        "Affascinante! C'è anche il manuale?",  -- 1988
+        "Per la luce di Elune, che cosa sei?",  -- 1989
+        "Il profondo ha ancora qualcosa da mostrarmi.",  -- 1990
+        "La Luce mi mostra qualcosa di nuovo!",  -- 1991
+        "Ah! Non ci conoscevamo, piccolino.",  -- 1992
+        "Hrm. Questo non lo conosco.",  -- 1993
+        "Bene, bene. Un nuovo arrivato.",  -- 1994
+        "Ah, un nuovo amico! Benvenuto, benvenuto.",  -- 1995
+        "Ogni stagno ha la sua sorpresa.",  -- 1996
+        "Ah! Un nuovo nemico. Uno scontro breve.",  -- 1997
+        "Spiriti, che roba è questa?",  -- 1998
+        "Trascinato su dal profondo. Conosco la sensazione.",  -- 1999
+        "Uno nuovo. Calma, essere morti non è poi così male.",  -- 2000
+        "Un volto nuovo uscito dall'acqua. Salve, piccolino.",  -- 2001
+        "La Madre Terra ha ancora cose da mostrarmi.",  -- 2002
+        "Mai visto uno come te sul mio amo, mon!",  -- 2003
+        "Che mi mandano adesso i loa?",  -- 2004
+        "Oh? Qualcosa che non avevo mai visto.",  -- 2005
+        "Che cosa esotica. E che bagnata.",  -- 2006
+        "Merce nuova! Chissà quanto rende.",  -- 2007
+        "Mai visto uno così. Non c'è bisogno che si sappia.",  -- 2008
+        "Mai registrato, finora. Vi porrò rimedio.",  -- 2009
+        "Un nuovo esemplare. Gli archivi lo vorranno.",  -- 2010
+        "Qualcosa che ancora non conosco. I venti insegnano ancora.",  -- 2011
+        "Il vento mi ha portato all'acqua giusta.",  -- 2012
+        "Ci mangerebbe tutto il villaggio!",  -- 2013
+        "Questo è degno della tavola del re!",  -- 2014
+        "Och, ma guarda quant'è grosso!",  -- 2015
+        "Per la forgia, questo va al museo!",  -- 2016
+        "Straordinario! La mia bilancia non è fatta per questo!",  -- 2017
+        "Nuovo primato! Mi servirà una rete più grande!",  -- 2018
+        "La luce di Elune mi sorride.",  -- 2019
+        "Una creatura magnifica. È ovvio che sia venuta da me.",  -- 2020
+        "Per i naaru, è magnifico!",  -- 2021
+        "Un grande dono. Rendo grazie.",  -- 2022
+        "Accidenti, che mostro!",  -- 2023
+        "Questa sì che è una bella preda.",  -- 2024
+        "Oh oh! Questo è un banchetto da solo!",  -- 2025
+        "Abbi pazienza, e guarda cosa arriva!",  -- 2026
+        "Un avversario degno!",  -- 2027
+        "Ha lottato con onore. Ci sfamerà bene.",  -- 2028
+        "Be'. Stavo quasi per provare qualcosa.",  -- 2029
+        "Guarda un po'. Laggiù qualcosa se la passava benone.",  -- 2030
+        "La Madre Terra oggi è generosa.",  -- 2031
+        "Questo merita una pipata tranquilla di fiordipace.",  -- 2032
+        "Uoh, mon! Quant'è grosso!",  -- 2033
+        "I loa sono generosi. Mo' vorranno qualcosa in cambio.",  -- 2034
+        "Questo sì che è degno di me.",  -- 2035
+        "Magnifico. Naturalmente.",  -- 2036
+        "Ca-ching! Guardate che stazza!",  -- 2037
+        "E quando lo racconterò, sarà grosso il doppio!",  -- 2038
+        "Eccezionale. E nessuno spirito ha dovuto darmelo.",  -- 2039
+        "Straordinario. I nostri eruditi ne sarebbero invidiosi.",  -- 2040
+        "Un grande dono! Per questo ho un debito col vento.",  -- 2041
+        "Guardate qua! Un debito che pagherò volentieri.",  -- 2042
+        "E con questo è finita!",  -- 2043
+        "La Luce è con noi!",  -- 2044
+        "Ah! Giù, e restaci!",  -- 2045
+        "Questo vale un giro di birra!",  -- 2046
+        "Ipotesi confermata: vinciamo noi!",  -- 2047
+        "Collaudo concluso! Quasi nessuna esplosione!",  -- 2048
+        "La luce di Elune ti ha giudicato.",  -- 2049
+        "È fatta. Non c'è mai stato vero dubbio.",  -- 2050
+        "La Luce prevale!",  -- 2051
+        "È finita. Che non tormenti più nessuno.",  -- 2052
+        "Stavolta resta giù.",  -- 2053
+        "La caccia è finita.",  -- 2054
+        "Bella lotta! Allora, chi ha fame?",  -- 2055
+        "Tirate il fiato. È finita.",  -- 2056
+        "Vittoria! Lok'tar!",  -- 2057
+        "Hai combattuto bene. Muori con onore.",  -- 2058
+        "Resta morto. Ad alcuni di noi non è stato concesso.",  -- 2059
+        "Benvenuto dall'altra parte. All'odore ci si abitua.",  -- 2060
+        "Cammina ora con gli antenati.",  -- 2061
+        "È fatta. Lasciamo riposare la terra.",  -- 2062
+        "Resta giù, mon, e portati via il tuo juju cattivo!",  -- 2063
+        "I loa hanno visto tutto. Spero gli sia piaciuto.",  -- 2064
+        "Impeccabile. Come previsto.",  -- 2065
+        "Che noia. Il prossimo?",  -- 2066
+        "Ah! Avete VISTO che roba?",  -- 2067
+        "Taglia piccola, gran finale!",  -- 2068
+        "Abilità e studio. Non ci serviva altro.",  -- 2069
+        "Un'altra prova di cosa sappiamo fare da soli.",  -- 2070
+        "I venti erano con noi. Glielo dobbiamo.",  -- 2071
+        "È fatta. Date al vento ciò che gli spetta.",  -- 2072
+        "Per la Luce, guardate qua!",  -- 2073
+        "Con questo ci passiamo l'inverno!",  -- 2074
+        "Och, questo sì che è un tesoretto!",  -- 2075
+        "Eh già, valeva la pena scavare!",  -- 2076
+        "Uuh, cosa c'è dentro? Cosa c'è dentro?",  -- 2077
+        "Una scatola a sorpresa! Le mie preferite!",  -- 2078
+        "Ciò che altri perdono, Elune lo rivela.",  -- 2079
+        "Ben nascosto. Non abbastanza.",  -- 2080
+        "Una benedizione insperata!",  -- 2081
+        "La perdita di qualcuno. Che se ne faccia buon uso.",  -- 2082
+        "Hrm. Questo l'avevo fiutato.",  -- 2083
+        "Vediamo cosa valeva la pena nascondere.",  -- 2084
+        "Oh, un regalo! Per me?",  -- 2085
+        "Ogni scatola custodisce una storia. Certe, anche dolcetti.",  -- 2086
+        "Bottino! Bene.",  -- 2087
+        "Prendilo. Chi l'ha lasciato non ha saputo tenerselo.",  -- 2088
+        "Il vecchio proprietario non si lamenta.",  -- 2089
+        "Un dono dei cari estinti. Non dico di no.",  -- 2090
+        "Prendiamo solo quello che ci serve.",  -- 2091
+        "Che chi ha lasciato questo riposi in pace.",  -- 2092
+        "Uuh, come brilla! Speriamo non sia maledetto, mon.",  -- 2093
+        "Nessuno lascia bottino gratis. Guardati le spalle.",  -- 2094
+        "Finalmente qualcosa di buon gusto.",  -- 2095
+        "Impolverato. Lo prendo lo stesso.",  -- 2096
+        "Il colpo grosso! Cioè... un ritrovamento modestissimo.",  -- 2097
+        "Percentuale per il ritrovamento: tutto!",  -- 2098
+        "Perduto da altri. Recuperato da chi sa guardare.",  -- 2099
+        "Vediamo cosa è sfuggito a cercatori da meno.",  -- 2100
+        "Il vento guida, e guardate cosa c'è!",  -- 2101
+        "Un dono lungo la via. Ricorda di ridare qualcosa.",  -- 2102
+        "Meglio ricordare da dove viene.",  -- 2103
+        "Un'altra pagina per il diario.",  -- 2104
+        "Pesante per la sua specie. Questo ha mangiato bene.",  -- 2105
+        "Uno grosso. Ha detto la sua fino in fondo.",  -- 2106
+        "Non se ne vedono molti di quella taglia.",  -- 2107
+        "Le braccia l'hanno sentito.",  -- 2108
+        "Valeva a malapena l'esca. Agli amici potrà dire che era più grosso.",  -- 2109
+        "Uno piccolo. Ancora una stagione e sarebbe stata una bella preda.",  -- 2110
+        "Piccolo, ma conta.",  -- 2111
+        "Più promessa che pesce.",  -- 2112
+        "I lutiani hanno mascelle da rispettare. Occhio alle dita sull'amo.",  -- 2113
+        "I pesci gatto tastano il fondo coi baffi. L'acqua torbida non li disturba.",  -- 2114
+        "Le anguille sono tutte muscoli e viscidume. Staccarle dall'amo è un'altra lotta.",  -- 2115
+        "Il salmone nuota controcorrente. Testardaggine, o sa la strada di casa?",  -- 2116
+        "Alla trota piace l'acqua fredda, limpida e corrente, e un'ombra basta a farla scappare.",  -- 2117
+        "Il merluzzo è cibo onesto: semplice, sazia, e sotto sale dura a lungo.",  -- 2118
+        "Dove c'è uno sgombro, di solito c'è tutto il branco.",  -- 2119
+        "I tonni sono fatti per la velocità. Questo non ha mai smesso di tirare.",  -- 2120
+        "Pesciolini. Una padella piena fa comunque un pasto.",  -- 2121
+        "Le aragoste, più che abboccare, si aggrappano e non mollano.",  -- 2122
+        "Un calamaro. Attenzione all'inchiostro.",  -- 2123
+        "I persici lottano duro e saltano appena possono.",  -- 2124
+        "Questi stanno nelle acque quiete. Sapranno qualcosa che gli altri non sanno?",  -- 2125
+        "La sua forza si misura in fondo alla lenza.",  -- 2126
+        "Finché la lenza è in acqua, non c'è altro da decidere.",  -- 2127
+        "Da quanto sto qui in piedi?",  -- 2128
+        "Acqua quieta. Tempo per pensare.",  -- 2129
+        "Chissà che altro c'è là sotto.",  -- 2130
+        "Chi altro avrà gettato la lenza da questo punto?",  -- 2131
+        "Ancora un lancio, o di nuovo in strada?",  -- 2132
+        "Non è un pesce. Forse qualcuno lo sta cercando.",  -- 2133
+        "L'acqua restituisce di tutto.",  -- 2134
+        "Stava là sotto da un bel pezzo.",  -- 2135
+        "Non è quello che cercavo. Come ci sarà finito laggiù?",  -- 2136
+        "Qualcuno ha lasciato qui questa roba. Pensava di tornare?",  -- 2137
+        "Chi avrà messo via tutto questo, e che fine avrà fatto?",  -- 2138
+        "Da quanto tempo starà qui?",  -- 2139
+        "Apparterrà ancora a qualcuno?",  -- 2140
+        "Ogni coperchio chiuso è una domanda.",  -- 2141
+        "Valeva la pena fermarsi.",  -- 2142
+        "Perché mai lasciare indietro una cosa così?",  -- 2143
+        "Qualcuno l'avrà pur cercata.",  -- 2144
+        "È venuta su dal fondo. A chi sarà caduta?",  -- 2145
+        "Una cassa appesa alla lenza. Che ci sarà dentro?",  -- 2146
+        "Arriva la pioggia. Entro un'ora la strada sarà fango.",  -- 2147
+        "Le prime gocce. Da qualche parte un contadino ne è contento.",  -- 2148
+        "Pioggia. D'un tratto tutto odora di terra bagnata.",  -- 2149
+        "Ha cominciato a piovere. Chi ha un tetto sotto cui ripararsi, qui fuori?",  -- 2150
+        "Pioggia sulle foglie, poi su tutto il resto.",  -- 2151
+        "Che acquazzone. Non si sente quasi nient'altro.",  -- 2152
+        "Piove a catinelle. Ogni sentiero adesso è un ruscello.",  -- 2153
+        "Tutto fradicio in un minuto. Ci sarà qualcosa di asciutto in queste borse stanotte?",  -- 2154
+        "Un vero temporale. Gli animali si sono zittiti tutti.",  -- 2155
+        "Neve che cade lieve. Il mondo tace sotto di lei.",  -- 2156
+        "Fiocchi di neve sulla manica. Dicono che non ce ne siano due uguali.",  -- 2157
+        "Nevica. Ora sarà facile seguire le tracce, e farsi seguire.",  -- 2158
+        "Neve nel vento. Quanto fa freddo qui di notte?",  -- 2159
+        "Scende la neve. Sotto, tutto sembra più nuovo.",  -- 2160
+        "Una vera bufera di neve. Si vede a stento a pochi passi.",  -- 2161
+        "La neve arriva di traverso. Dove ci si ripara, qui fuori?",  -- 2162
+        "Bianco da ogni parte. Da che parte era la strada?",  -- 2163
+        "Sabbia nel vento. Si infila dappertutto.",  -- 2164
+        "Arriva una tempesta di sabbia. Occhi bassi, bocca chiusa.",  -- 2165
+        "Già sabbia tra i denti. Come fa la gente di qui a sopportarlo?",  -- 2166
+        "L'orizzonte si è fatto marrone. Arriva la sabbia.",  -- 2167
+        "Ha smesso di piovere. Tutto gocciola e luccica.",  -- 2168
+        "Si rasserena. L'aria sa di pulito.",  -- 2169
+        "La pioggia è finita. Ora le pozzanghere hanno dentro il cielo.",  -- 2170
+        "Le nuvole si aprono. Che bella lavata.",  -- 2171
+        "Ha smesso di nevicare. Non un suono da nessuna parte.",  -- 2172
+        "La neve si è calmata. Ora si vedrà ogni impronta.",  -- 2173
+        "Non nevica più. Il freddo però resta.",  -- 2174
+        "La sabbia si è posata. L'orizzonte è tornato.",  -- 2175
+        "Il vento è calato. Mezzo deserto è venuto con me negli stivali.",  -- 2176
+        "La tempesta di sabbia è passata. Tutto è di una sfumatura più gialla.",  -- 2177
+        "Una caverna di fuoco proprio sotto Orgrimmar. Chi sta sopra ci pensa mai?",  -- 2178
+        "La Lama Ardente si è sistemata quaggiù, con un'intera città sopra la testa.",  -- 2179
+        "I Defias hanno fatto di una vecchia miniera un covo, con spazio per una nave.",  -- 2180
+        "Tanto scavare, e alla fine dà riparo ai Defias.",  -- 2181
+        "Un druido venne a guarire la terra attraverso il Sogno di Smeraldo. Queste caverne mostrano com'è andata.",  -- 2182
+        "Tutta quest'acqua sotto le aride Savane. Non stupisce che qualcuno credesse di poter partire da qui.",  -- 2183
+        "Arugal evocò i worgen, e loro invasero questa rocca.",  -- 2184
+        "Un'intera fortezza nella Selva Pinargento, e a comandare sono i worgen.",  -- 2185
+        "Un tempo questo era un tempio di Elune, prima che se lo prendessero l'acqua e cose peggiori.",  -- 2186
+        "Il Martello del Crepuscolo ha scelto un tempio sommerso per radunarsi. Mai un posto allegro.",  -- 2187
+        "Una prigione in mezzo a Roccavento, e i prigionieri se ne sono impadroniti.",  -- 2188
+        "Strano pensare che lì sopra ci siano strade del tutto normali.",  -- 2189
+        "Qui gli gnomi persero la loro intera città. Ogni macchina rotta era il lavoro di qualcuno.",  -- 2190
+        "I trogg salirono dal basso, e ciò che doveva fermarli avvelenò la città.",  -- 2191
+        "Per i verrospini queste spine sono sacre. Che impressione faremo, entrando così?",  -- 2192
+        "Si narra che queste spine crebbero dove cadde il semidio Agamaggan.",  -- 2193
+        "Ancora spine dei verrospini, e morti che si agitano in mezzo. Il Flagello è arrivato fin qui.",  -- 2194
+        "Qualcuno ha rianimato i morti su una terra sacra ai verrospini.",  -- 2195
+        "La Crociata Scarlatta nacque per combattere il Flagello. Quando ha cominciato a vederlo in chiunque?",  -- 2196
+        "Queste sale sono maestose come una cappella. Che cosa vi si predica ora?",  -- 2197
+        "I titani lasciarono questo luogo ben prima dei regni di oggi. Chi l'ha attraversato da allora?",  -- 2198
+        "I nani scavano qui in cerca di risposte sulle loro origini.",  -- 2199
+        "I troll Sabbiafuria tengono questa città da più tempeste di sabbia di quante se ne siano contate.",  -- 2200
+        "Una città troll in pieno Tanaris, e il deserto non l'ha ancora inghiottita.",  -- 2201
+        "Per i centauri questo luogo è sacro. La loro storia cominciò quaggiù.",  -- 2202
+        "Se l'antico racconto dice il vero, ogni centauro discende da Zaetar e Theradras.",  -- 2203
+        "Gli Atal'ai eressero questo tempio per Hakkar. Se è sprofondato nella palude, un motivo c'era.",  -- 2204
+        "Lo stormo verde ha fatto sprofondare questo luogo, e ancora lo sorveglia.",  -- 2205
+        "Un'intera città dei Ferroscuro dentro la montagna. Quanto ci vorrà a impararne tutte le vie?",  -- 2206
+        "Quaggiù i Ferroscuro rispondono a Ragnaros, che gli piaccia o no.",  -- 2207
+        "Orchi e draghi neri, e tutti vogliono la stessa montagna.",  -- 2208
+        "Quassù Rend Manonera si fa chiamare Capoguerra. Non tutti gli orchi sarebbero d'accordo.",  -- 2209
+        "Un tempo era una città degli elfi della notte. In ciò che resta bivaccano ogre e satiri.",  -- 2210
+        "Tutto quel sapere antico, e ora gli ogre hanno un re tra le rovine.",  -- 2211
+        "Una scuola di negromanzia sotto Caer Darrow. Chi si iscrive a lezioni del genere?",  -- 2212
+        "Questa terra era della famiglia Barov. Che cosa ne direbbe adesso?",  -- 2213
+        "Era una città viva. Arthas fece in modo che non lo fosse mai più.",  -- 2214
+        "Parte della città brucia ancora. Certe storie non finiscono: covano.",  -- 2215
+        "Tutto questo fuoco, e Ragnaros nel suo cuore.",  -- 2216
+        "Un drago nero non cede la tana con le buone.",  -- 2217
+        "Una cosa in meno in agguato nel buio.",  -- 2218
+        "A cosa faceva la guardia, e per chi?",  -- 2219
+        "Mancherà a qualcuno?",  -- 2220
+        "La sua storia finisce qui. Come sarà cominciata?",  -- 2221
+        "%s. Vale la pena guardarsi bene attorno.",  -- 2222
+        "%s. Chi chiamerà casa questo posto, e come ci si troverà?",  -- 2223
+        "%s. Occhi aperti: ogni luogo ha i suoi guai.",  -- 2224
+        "%s. Che storie si raccontano di un posto così?",  -- 2225
+        "«%s», fatto. Non era una semplice commissione.",  -- 2226
+        "«%s» è conclusa. Sarà valsa quel che è costata?",  -- 2227
+        "«%s», finita. Per qualcuno la giornata è migliorata.",  -- 2228
+        "«%s», fatto. Chissà che ne sarà di loro, adesso.",  -- 2229
+        "E fanno %d così nel mio diario.",  -- 2230
+        "Il primo così nel mio diario veniva da qui: %s.",  -- 2231
+        "Il mio più pesante così resta quello da %s, pescato qui: %s.",  -- 2232
+        "E sono %d così da quando sono arrivato a quest'acqua.",  -- 2233
+        "Ne sono scappati %d da quando ho iniziato qui. Questo no.",  -- 2234
+        "Cattura numero %d per il diario.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Uno nuovo per il mio diario.",  -- 2238
+        "Finora il mio migliore era %s.",  -- 2239
+        "E fanno %d ritrovamenti così da quando tengo il conto.",  -- 2240
+        "%s è a terra.",  -- 2241
+        "Di nuovo %s. E fanno %d volte.",  -- 2242
+        "Questo scontro lo conosco. E fanno %d volte.",  -- 2243
+        "oggi stesso, poco fa",  -- 2244
+        "ieri",  -- 2245
+        "qualche giorno fa",  -- 2246
+        "circa una settimana fa",  -- 2247
+        "qualche settimana fa",  -- 2248
+        "mesi fa",  -- 2249
+        "Di nuovo a %s. L'ultima volta è stata %s.",  -- 2250
+        "Ancora %s. L'ultima volta qui: %s.",  -- 2251
+        "Eccomi di nuovo: %s. Ultimo passaggio: %s.",  -- 2252
+        "Di nuovo a %s. L'ultima volta è stata %s, ed ero di livello %d.",  -- 2253
+        "Ancora %s. L'ultima volta qui: %s, al livello %d.",  -- 2254
+        "Ho lavorato parecchio per la gente di qui.",  -- 2255
+        "Ho fatto qualche lavoro per la gente di qui.",  -- 2256
+        "Ho fatto un lavoro per la gente di qui.",  -- 2257
+        "E ho passato un bel po' a pescare.",  -- 2258
+        "%s. Catture da qui nel mio diario: %d.",  -- 2259
+        "%s: %d incarichi fatti qui da quando tengo il conto.",  -- 2260
+        "Commenti del tuo personaggio",  -- 2261
+        "ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo, un cambio del tempo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva",  -- 2262
+        "%d assorbiti",  -- 2263
+        "Elenco a destra",  -- 2264
+        "Uno al centro",  -- 2265
+        "%d cure critiche",  -- 2266
+        "%d critici",  -- 2267
+        "Giudizio",  -- 2268
+        "Grandi momenti: dove",  -- 2269
+        "un blocco appena sopra gli avvisi di ricarica a destra del tuo personaggio, il più recente vicino a loro e i precedenti che salgono sopra mentre svaniscono, o uno alla volta al centro",  -- 2270
+        "mostra come appare e si sente un grande momento",  -- 2271
+        "Per ora le storie sono scritte solo in inglese.",  -- 2272
+        "Le storie sono disattivate: /cchud stories on (serve anche la narrazione attiva).",  -- 2273
+        "Le storie aspettano che tu sia fuori dal combattimento.",  -- 2274
+        "In questo momento non gli viene in mente nessuna storia.",  -- 2275
+        "Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.",  -- 2276
+        "Storia: pausa, riprendi o raccontane una ora",  -- 2277
+        "Storia: non ora",  -- 2278
+        "Non è ancora stato mostrato nulla da segnare.",  -- 2279
+        "Segnato: %s",  -- 2280
+        "Per ora non c'è altro da pensare su questo posto.",  -- 2281
+        "Questo personaggio ora non ha ascoltato nessuna delle storie.",  -- 2282
+        "Prova delle storie: attiva. Le storie arrivano molto prima, anche a piedi, e ognuna viene annotata per rileggerla. /cchud storytest flag <una nota> segna l'ultima; /cchud storytest off la termina.",  -- 2283
+        "Prova delle storie: disattivata. Le storie tornano al loro ritmo solito.",  -- 2284
+        "La prova delle storie è attiva: /cchud storytest off la termina.",  -- 2285
+        "mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora",  -- 2286
+        "ferma la storia in corso e rimanda le storie di mezz'ora",  -- 2287
+        "provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte",  -- 2288
+        "Scegli una di queste ricompense:",  -- 2289
+        "Ricompense",  -- 2290
+        "Arrivederci",  -- 2291
+        "Va bene",  -- 2292
+        "Accetta",  -- 2293
+        "Rifiuta",  -- 2294
+        "Oggetti richiesti:",  -- 2295
+        "Continua",  -- 2296
+        "Completa la missione",  -- 2297
+        "Scegli prima la tua ricompensa.",  -- 2298
+        "Pausa",  -- 2299
+        "Avanti",  -- 2300
+        "Obiettivi della missione",  -- 2301
+        "%d esperienza",  -- 2302
+        "Riprendi",  -- 2303
+        "ottenuto",  -- 2304
+        "ottenuto da un altro oggetto",  -- 2305
+        "non ancora ottenuto",  -- 2306
+        "Aspetto",  -- 2307
+        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2308
+        "Sto guardando la tua collezione...",  -- 2309
+        "Il tuo completo è tornato com'era.",  -- 2310
+        "%s: %d pezzi su %d indossati.",  -- 2311
+        "%d non si potevano mettere su questo completo.",  -- 2312
+        "Un set completo",  -- 2313
+        "Un set di cui hai dei pezzi",  -- 2314
+        "%d set completi",  -- 2315
+        "%d set di cui hai dei pezzi",  -- 2316
+        "non puoi indossarlo",  -- 2317
+        "mancante",  -- 2318
+        "Tutti i %d pezzi",  -- 2319
+        "%d pezzi su %d",  -- 2320
+        "Manca: %s",  -- 2321
+        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2322
+        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2323
+        "Annulla",  -- 2324
+        "Mostra tutti i set",  -- 2325
+        "Solo set completi",  -- 2326
+        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2327
+        "Elimina",  -- 2328
+        "Punta prima un set personalizzato.",  -- 2329
+        "%s  Elimina set personalizzato",  -- 2330
     },
     koKR = {
         "오류:",  -- 1
@@ -13258,723 +13278,727 @@ local TRANSLATIONS = {
         "게임 자체의 지도",  -- 1607
         "세계 지도",  -- 1608
         "던전",  -- 1609
-        "퀘스트 %d",  -- 1610
-        "우두머리",  -- 1611
-        "퀘스트",  -- 1612
-        "모든 던전",  -- 1613
-        "눌러서 지도 보기",  -- 1614
-        "판매 확률 %d%%",  -- 1615
-        "확실히 팔려 (%d%%)",  -- 1616
-        "저건 알아서 팔려 (%d%%)",  -- 1617
-        "팔릴 것 같아 (%d%%)",  -- 1618
-        "살 사람이 있을 거야 (%d%%)",  -- 1619
-        "반반이야 (%d%%)",  -- 1620
-        "어느 쪽이든 될 수 있어 (%d%%)",  -- 1621
-        "좀 도박이야 (%d%%)",  -- 1622
-        "한동안 안 팔릴지도 (%d%%)",  -- 1623
-        "기대는 안 하는 게 좋아 (%d%%)",  -- 1624
-        "가망이 적어, 친구 (%d%%)",  -- 1625
-        "상인보다 +%s",  -- 1626
-        "아직 알려진 가격 없음",  -- 1627
-        "상인도 그만큼 줍니다",  -- 1628
-        "가지고 있는 %d개를 등록하세요",  -- 1629
-        "가진 것 없음: 더 만드세요, 재료비 제하고 개당 %s",  -- 1630
-        "가진 것 없음: 더 모으세요",  -- 1631
-        "%d건 판매 (경매 %d건 중)",  -- 1632
-        "약 %s 벌었음",  -- 1633
-        "계속 파세요",  -- 1634
-        "천천히 팔림",  -- 1635
-        "가격을 낮추거나 한 번에 적게 등록하세요",  -- 1636
-        "그만 등록하세요",  -- 1637
-        "보증금이 수익보다 더 듭니다",  -- 1638
-        "나머지는 아직 등록 중일 수 있음",  -- 1639
-        "아직 판단하기 이름",  -- 1640
-        "중개인",  -- 1641
-        "시장",  -- 1642
-        "동전 한 닢까지 셌다네, 친구",  -- 1643
-        "가방에 여기서 팔 수 있는 아이템이 없습니다.",  -- 1644
-        "아직 하루치 가격뿐: 경매장에 들르는 날마다 캔들이 하나씩 늘어납니다.",  -- 1645
-        "방문마다 캔들 하나: 초록은 더 높게 마감, 빨강은 더 낮게",  -- 1646
-        "30일, 그날의 최저가: 초록 상승, 빨강 하락",  -- 1647
-        "아직 가격 기록 없음: 며칠 동안 경매장을 읽으세요.",  -- 1648
-        "아직 하루치 가격뿐입니다: 경매장을 방문하는 날마다 선이 이어집니다.",  -- 1649
-        "개당 %s 요구할 것",  -- 1650
-        "개당 %s 요청, 모두 %s (%d개 내놓고 %d개는 네게 남아)",  -- 1651
-        "개당 %s 요구, 전부 %s (%d개)",  -- 1652
-        "최저",  -- 1653
-        "%s 읽음",  -- 1654
-        "평소",  -- 1655
-        "7일: %s ~ %s",  -- 1656
-        "등록: 경매 %d건, 물품 %d개",  -- 1657
-        "개당",  -- 1658
-        "개당 %s, 전부 %s (%d개)",  -- 1659
-        "여기에 %d개 등록, 경매 %d건 판매",  -- 1660
-        "알려진 가격 없음: 먼저 경매장을 읽으세요.",  -- 1661
-        "%d건이 안 팔리고 돌아옴",  -- 1662
-        "여기서 팔 물건이 가방에 없음.",  -- 1663
-        "오늘은 상인보다 여기서 더 잘 팔리는 게 없음. 기다리면 %d개는 가능.",  -- 1664
-        "좋은 것부터: %d개는 상인보다 여기서 더 잘 팔림, 기다리면 %d개 더.",  -- 1665
-        "가방이 텅 비었군, 친구. 팔 물건 좀 가져와.",  -- 1666
-        "오늘은 상인보다 나은 게 없어. 조금만 참으면 %d개는 될지도.",  -- 1667
-        "이 가방엔 확실한 벌이가 없군, 친구. 기다리면 %d개는 돈이 될 거야.",  -- 1668
-        "좋은 건 위에: 여기서 %d개는 어느 상인보다 낫고, 참을성 있으면 %d개 더.",  -- 1669
-        "%d개는 상인보다 여기서 더 받아, 좋은 것부터. 기다리면 %d개 더.",  -- 1670
-        "맨 위가 제일 남아: 확실한 판매 %d개, 기다릴 수 있으면 %d개 더.",  -- 1671
-        "아직 가격 없음: %s로 경매장을 읽음.",  -- 1672
-        "방금 읽은 가격: %d개.",  -- 1673
-        "가격 %d개, %s 읽음.",  -- 1674
-        "가격 %d개, %s 읽음. %s로 다시 읽음.",  -- 1675
-        "아직 게시판을 안 읽었어. %s 누르면 가격을 전부 가져오지.",  -- 1676
-        "아직 가격이 없어, 친구. %s 누르면 게시판을 전부 읽어.",  -- 1677
-        "게시판에서 갓 읽은 가격이야, 친구: %d개.",  -- 1678
-        "방금 게시판을 읽었어: 가격 %d개, 아직 따끈해.",  -- 1679
-        "가격 %d개, %s 읽었지. 그 정도면 됐어, 친구.",  -- 1680
-        "마지막으로 게시판을 본 건 %s: 가격 %d개.",  -- 1681
-        "%s 가격이라 묵은 빵처럼 굳었어. %s 누르면 다시 읽어.",  -- 1682
-        "가격 %d개, 하지만 %s 읽은 거야. %s 누르면 다시 볼게.",  -- 1683
-        "보관하는 물건도 표시 중. %s로 숨김.",  -- 1684
-        "보류: %d개, 전문 기술, 장비, 표시용. %s로 표시.",  -- 1685
-        "보관하는 것도 목록에 있어. %s 누르면 치워 둘게.",  -- 1686
-        "보관하는 것도 보여 주는 중이야. %s 누르면 다시 숨겨.",  -- 1687
-        "%d개는 빼 뒀어: 제작 재료, 입을 장비, 표시한 것. %s 누르면 보여 줄게.",  -- 1688
-        "%d개는 따로 챙겨 뒀어: 전문 기술용, 착용용, 표시한 것. 원하면 %s.",  -- 1689
-        "내 장부에 아직 자네 이름으로 된 게 없군, 친구. 여기서 등록하면 내가 세어 두지.",  -- 1690
-        "아직 여기서 등록한 것이 없습니다: 시장에서 등록한 것과 그중 팔린 것을 셉니다.",  -- 1691
-        "자네 장부일세, 친구, 좋은 것부터: %d개가 잘 팔려 (%d개 중).",  -- 1692
-        "내 판매, 좋은 것부터: %d개가 잘 팔림 (%d개 중).",  -- 1693
-        "모두 약 %s 벌었음.",  -- 1694
-        "아직 여기서 등록한 것이 없습니다.",  -- 1695
-        "데이터 없음",  -- 1696
-        "빠른 판매",  -- 1697
-        "느긋하게",  -- 1698
-        "모든 가격 읽기",  -- 1699
-        "보관품 숨기기",  -- 1700
-        "보관품 표시",  -- 1701
-        "내 가방",  -- 1702
-        "내 판매",  -- 1703
-        "선",  -- 1704
-        "캔들",  -- 1705
-        "등록",  -- 1706
-        "%d / %d",  -- 1707
-        "%d / %d개 등록, 개당 %s",  -- 1708
-        "%d개를 %s에 등록",  -- 1709
-        "%d개 모두 %s에 등록",  -- 1710
-        "이 클라이언트의 경매장에는 여기서 등록할 수 없습니다.",  -- 1711
-        "%d개를 %s에 등록했습니다.",  -- 1712
-        "경매장의 시장: 열기 / 닫기",  -- 1713
-        "시장에서 경매인의 인사",  -- 1714
-        "시장을 열 때 고블린 경매인이 게임 자체 소리로 짧은 한마디를 합니다. 끄면 조용히 열립니다",  -- 1715
-        "시장: 보관하는 것 표시",  -- 1716
-        "시장에 보관하는 것도 표시합니다: 전문 기술이 아직 배울 수 있거나 더 비싼 것으로 만들 수 있는 것, 보관하도록 표시한 것. 끄면 팔 것만 표시합니다",  -- 1717
-        "시장: 가격 차트를 캔들로",  -- 1718
-        "시장의 가격 차트를 경매장을 방문한 날마다 캔들 하나로, 최근 14개 표시 (가격이 시작한 곳, 최고와 최저, 마감한 곳: 더 높게 마감하면 초록, 더 낮게 마감하면 빨강); 끔: 30일 동안 그날 최저가의 선",  -- 1719
-        "시장: 시세 띠",  -- 1720
-        "시장 아래쪽의 띠: 지지난 방문 이후 가격이 어디로 갔는지, 오르면 초록, 내리면 빨강, 가지고 있거나 팔았던 것과 가장 크게 움직인 활발한 시장을 표시; 끔: 띠 없음",  -- 1721
-        "시장 열기 또는 닫기 (경매장의 탭)",  -- 1722
-        "이 클라이언트의 경매장 종류 (문제 해결용)",  -- 1723
-        "직접 채집",  -- 1724
-        "상인",  -- 1725
-        "경매장",  -- 1726
-        "가지고 있는 재료(%s)로 만들면 잘 팔립니다: 개당 약 %s 이익 (수수료를 뺀 경매가 %s, 더 사야 할 재료 %s). 재료를 전부 사서 만들면 남지 않습니다.",  -- 1727
-        "잘 팔립니다: 개당 약 %s 이익 (수수료를 뺀 경매가 %s, 재료 %s).",  -- 1728
-        "[경매 구매]",  -- 1729
-        "[느린 파밍]",  -- 1730
-        "[비쌈]",  -- 1731
-        "%s이(가) 필요하며 경매장에서 사야 합니다: 돈을 들여 올릴 때 알맞습니다.",  -- 1732
-        "느린 파밍: %s. 가죽 벗기기에서 생가죽은 드물게 나옵니다.",  -- 1733
-        "사야 할 재료가 약 %s입니다.",  -- 1734
-        "전문 기술 창을 열면 제가 제조법을 살펴보겠습니다.",  -- 1735
-        "%d, 여기가 한계입니다. 다음 단계는 상급자에게 배우세요.",  -- 1736
-        "%d에서는 더 배울 것이 없습니다. 상급자를 찾아가 다음 단계를 배우세요.",  -- 1737
-        "지금 제조법으로는 부족합니다. 상급자를 찾아가세요: %s, %d에서 기다리고 있습니다.",  -- 1738
-        "%d 남았습니다(목표 %d). 아는 것만으로는 닿지 않습니다. 상급자가 %s 제조법을 %d에 가르쳐 줍니다.",  -- 1739
-        "지금 제조법으로는 부족합니다. 상급자를 찾아가세요: %s 제조법이 기다리고 있습니다.",  -- 1740
-        "제조법이 %d 남기고(목표 %d) 더는 가르쳐 주지 않습니다. 상급자에게 %s 제조법을 물어보세요.",  -- 1741
-        "제조법이 %d 남기고(목표 %d) 바닥났습니다. 상급자에게 새것이 있을 겁니다.",  -- 1742
-        "아는 것만으로는 마지막 %d을 채울 수 없습니다. 상급자를 만날 때입니다.",  -- 1743
-        "%s 제조법은 이제 별로 가르쳐 주지 않지만, 가진 것 중엔 최선입니다. %d 남았습니다(목표 %d).",  -- 1744
-        "여기서부터는 더딥니다: %s 제조법은 가끔 한 점을 줍니다. %d 남았습니다.",  -- 1745
-        "먼저 %s 제조법이 필요합니다(%s). 가이드는 이 구간을 그것으로 시작합니다.",  -- 1746
-        "%s 제조법을 배우세요(%s). 그러면 시작합니다: %d 남았습니다(목표 %d).",  -- 1747
-        "%d 남았습니다(목표 %d). 가이드는 %s 채집을 권합니다(%d까지).",  -- 1748
-        "여기서는 채집이 스승입니다: %s, %d까지.",  -- 1749
-        "%d 남았습니다(목표 %d). %s부터 시작하세요. 원하면 %s도 좋습니다: %s.",  -- 1750
-        "가이드대로 먼저 %s. %s도 됩니다: %s.",  -- 1751
-        "%d 남았습니다(목표 %d). %s부터 시작하세요.",  -- 1752
-        "지금은 %s 제조법이 가장 좋은 스승입니다. %d점 남았습니다(목표 %d).",  -- 1753
-        "손은 차분하게. 먼저 %s, 그리고 %d 남았습니다.",  -- 1754
-        "상급자에게서",  -- 1755
-        "상인에게서",  -- 1756
-        "전리품으로",  -- 1757
-        "퀘스트로",  -- 1758
-        "더 싼 재료",  -- 1759
-        "상인에게 파는 재료",  -- 1760
-        "직접 채집하는 재료",  -- 1761
-        "잘 팔림",  -- 1762
-        "직접 쓸 물건",  -- 1763
-        "더 적은 제작 횟수",  -- 1764
-        "찾거나 사야 하는 제조법",  -- 1765
-        "다른 재료",  -- 1766
-        "가이드의 첫 선택",  -- 1767
-        "느린 파밍 없음",  -- 1768
-        "살 것이 적음",  -- 1769
-        "숙련도 계획을 보려면 전문 기술 창을 여세요.",  -- 1770
-        "한계 %d 도달. 다음 단계는 상급자에게.",  -- 1771
-        "%d 남음, 목표 %d. 아는 제조법으론 부족함. 상급자에게 %s (%d).",  -- 1772
-        "%d 남음, 목표 %d. 아는 제조법으론 부족함. 상급자에게 %s.",  -- 1773
-        "아는 제조법은 %d 모자람 (목표 %d). 상급자에게 더 있음.",  -- 1774
-        "%d 남음, 목표 %d. 지금 최선: %s, 녹색 (가끔 1점).",  -- 1775
-        "%d 남음, 목표 %d. 먼저 %s 배우기, %s.",  -- 1776
-        "%d 남음, 목표 %d. %s 채집, %d까지.",  -- 1777
-        "%d 남음, 목표 %d. 먼저: %s, 또는 %s (%s).",  -- 1778
-        "%d 남음, 목표 %d. 먼저: %s.",  -- 1779
-        "%d까지 아직 필요한 양 (최대):",  -- 1780
-        "만들어 팔 만한 것:",  -- 1781
-        "최대 %d회 제작: %s",  -- 1782
-        "숙련도 %d에 배웁니다. %s.",  -- 1783
-        "%s 배울 수 있습니다(%d부터).",  -- 1784
-        "%s 배울 수 있습니다.",  -- 1785
-        "직접 채집: %s 기술로 얻을 수 있습니다.",  -- 1786
-        "상인에게 구입: %s.",  -- 1787
-        "상인에게 구입하세요.",  -- 1788
-        "경매장에서 구입하세요 (마지막 확인: 개당 %s).",  -- 1789
-        "경매장에서 구입하세요.",  -- 1790
-        "%s: 가방 %d, 은행 %d, 제작당 %d",  -- 1791
-        "이제 회색이라 숙련도가 오르지 않습니다. %s 재료로 만드세요.",  -- 1792
-        "가이드는 이 구간을 %s 채집으로 올립니다.",  -- 1793
-        "%s: 최대 %d개면 %d에 도달합니다. 보유 %d개, 최대 %d개 더 필요합니다.",  -- 1794
-        "용도: %s",  -- 1795
-        "%s(으)로 만드는 것보다 사는 편이 쌉니다",  -- 1796
-        "%s(으)로 제작",  -- 1797
-        "멘토: 은행 재료로 만들 수 있는 것",  -- 1798
-        "은행 재료로 만들 수 있는 것",  -- 1799
-        "은행에 있는 것으로 더 만들 수 있는 것이 없습니다.",  -- 1800
-        "은행까지 세면 %d개를 만들 수 있고, 그중 %d개는 은행 덕분입니다.",  -- 1801
-        "멘토: %s %d > %d",  -- 1802
-        "멘토",  -- 1803
-        "숙련도 계획",  -- 1804
-        "%s 재료로 제작",  -- 1805
-        "또는",  -- 1806
-        "%s 채집",  -- 1807
-        "최대 x%d",  -- 1808
-        "최대 %d",  -- 1809
-        "숨기기",  -- 1810
-        "계획",  -- 1811
-        "이것 파밍",  -- 1812
-        "모두 파밍",  -- 1813
-        "은행 포함",  -- 1814
-        "계획 사용",  -- 1815
-        "두 번 누르면 숨김",  -- 1816
-        "입어 볼 것이 없습니다.",  -- 1817
-        "파밍 목록에 %d개 추가했습니다.",  -- 1818
-        "부족한 것이 없습니다: 필요한 것을 모두 가지고 있습니다.",  -- 1819
-        "전문 기술 창을 열면 계획을 세웁니다.",  -- 1820
-        "멘토 (숙련 계획): 표시 / 숨기기",  -- 1821
-        "마지막으로 연 전문 기술 창의 숙련 계획을 컨트롤러 버튼과 함께 표시합니다",  -- 1822
-        "퀘스트 왼쪽",  -- 1823
-        "퀘스트 오른쪽",  -- 1824
-        "퀘스트 아래",  -- 1825
-        "파밍 목록이 가득 찼습니다.",  -- 1826
-        "파밍 목록: %s, %d개 원함.",  -- 1827
-        "파밍",  -- 1828
-        "%d개 더",  -- 1829
-        "아직 파밍할 것이 없습니다.",  -- 1830
-        "한 묶음 더",  -- 1831
-        "빼기",  -- 1832
-        "비우기",  -- 1833
-        "완료",  -- 1834
-        "파밍 목록을 모두 비울까요?",  -- 1835
-        "파밍 목록: 선택 / 완료",  -- 1836
-        "파밍 목록: 가리킨 아이템 추가",  -- 1837
-        "파밍 목록에 없습니다.",  -- 1838
-        "파밍 목록이 비었습니다.",  -- 1839
-        "파밍 목록: 위치",  -- 1840
-        "파밍 목록을 퀘스트 목록의 왼쪽, 오른쪽 또는 퀘스트 아래에 둡니다",  -- 1841
-        "퀘스트 목록 옆의 파밍 목록: 컨트롤러로 선택; add <아이템> [수량], remove <아이템>, clear, 또는 위치는 left / right / bottom",  -- 1842
-        "위협 수준 백분율",  -- 1843
-        "대상 프레임과 이름표의 위협 아이콘 옆에 내 위협 비율을 숫자로 표시",  -- 1844
-        "체력 수치",  -- 1845
-        "남은 생명력을 줄여서(12.3k) 바에 표시 (소형 이름표에는 표시 안 함: 백분율로 충분)",  -- 1846
-        "내 약화 효과",  -- 1847
-        "대상 이름 위에 내 약화 효과와 남은 시간 표시",  -- 1848
-        "모두의 디버프",  -- 1849
-        "내 것만이 아니라 모두의 디버프 중 게임이 이름표용으로 표시하는 것",  -- 1850
-        "적 버프",  -- 1851
-        "적의 약화 효과 옆에 강화 효과: 중요한 것(중요, 격노, 또는 내가 해제하거나 훔칠 수 있는 것)만, 또는 중요한 효과만 표시가 꺼져 있으면 전부",  -- 1852
-        "군중 제어 아이콘",  -- 1853
-        "유닛이 기절, 이동 불가, 공포 상태일 때 남은 시간과 함께 표시되는 큰 아이콘...",  -- 1854
-        "어그로 광채",  -- 1855
-        "이름 뒤의 방패 아이콘과 빛: 나를 공격하는 동안 빨강, 곧 끌어올 때 빨강과 노랑, 잃고 있을 때 노랑과 파랑, 나를 노리지 않을 때 파랑",  -- 1856
-        "퀘스트 표시",  -- 1857
-        "진행 중인 퀘스트에 아직 필요한 대상에 금색 표시를 띄웁니다",  -- 1858
-        "이름표 애니메이션",  -- 1859
-        "이름표가 서서히 나타나고, 체력이 낮으면 숨쉬듯 깜박이고, 군중 제어는 반짝임",  -- 1860
-        "작게",  -- 1861
-        "보통",  -- 1862
-        "크게",  -- 1863
-        "전체 이름",  -- 1864
-        "짧은 이름",  -- 1865
-        "이름 없음",  -- 1866
-        "최소 미니",  -- 1867
-        "이름표 크기",  -- 1868
-        "이름표 막대의 크기: 작고 가늘게, 보통, 또는 크게 (더 넓고 높게)",  -- 1869
-        "이름표의 이름",  -- 1870
-        "생명력 막대가 있는 이름표의 이름: 전체, 줄임, 또는 생략 (대상 프레임에 전체 이름이 표시되며 레벨과 직업 아이콘은 유지됩니다). 막대가 없는 이름표(우호적인 NPC)는 항상 이름을 유지합니다",  -- 1871
-        "이름표 모양",  -- 1872
-        "이름표 설정을 한 번에. 전체: 모두. 최소: 자원 막대, 길드, 칭호 없음, 짧은 이름. 최소 미니: 생명력이 있는 작은 막대, 내 약화 효과와 중요한 강화 효과, 레벨과 직업, 이름 없음 (대상 프레임에 표시). 위협, 군중 제어, 눈에 띄는 시전은 항상 유지됩니다",  -- 1873
-        "플레이어 칭호",  -- 1874
-        "플레이어의 칭호를 이름과 함께 표시",  -- 1875
-        "길드와 NPC 직업",  -- 1876
-        "이름 아래 한 줄: 플레이어의 길드 또는 NPC가 하는 일",  -- 1877
-        "전투 중인 아군 바",  -- 1878
-        "아군 이름표가 해당 대상이 전투 중인 동안 체력, 자원, 시전을 표시",  -- 1879
-        "게임 기본 우호 이름표",  -- 1880
-        "우호 이름표(파티, 다른 플레이어, 우호 NPC)는 게임 기본 모양으로 두고, 우리 이름표는 적에게만",  -- 1881
-        "자원 바",  -- 1882
-        "체력 바 아래의 얇은 마나, 분노 또는 기력 바",  -- 1883
-        "시전 대상",  -- 1884
-        "주문 이름 옆에 표시되는 시전의 대상",  -- 1885
-        "체력 퍼센트",  -- 1886
-        "바에 표시되는 체력 퍼센트",  -- 1887
-        "대상 이름표에 이름 표시",  -- 1888
-        "끄면: 대상의 이름표에 이름과 레벨이 표시되지 않음 (대상 창에 표시됨)",  -- 1889
-        "이름표에 레벨 표시",  -- 1890
-        "적 이름 앞의 레벨, 난이도에 따라 색상 표시",  -- 1891
-        "간략한 이름표",  -- 1892
-        "이름표 너비를 약 절반으로",  -- 1893
-        "강조된 적 시전",  -- 1894
-        "적의 시전이 깜박이고 커지며 완료될 때까지 점점 빠르게 맥동하므로 제때 차단할 수 있습니다",  -- 1895
-        "이름표 직업 아이콘",  -- 1896
-        "아군이든 적이든 플레이어 이름 앞에 직업 아이콘 표시",  -- 1897
-        "NPC 역할 아이콘",  -- 1898
-        "무언가를 제공하는 우호적인 NPC 위에 아이콘 표시: 상인은 가방, 수리하는 대장장이는 모루, 전문기술 상급자는 책... (게임 자체 아이콘이며, 이름표가 가리켜지기를 기다리는 동안에도 보임)",  -- 1899
-        "가리킬 때만 우호적 NPC 표시",  -- 1900
-        "우호적 NPC(상인, 퀘스트 제공자, 마을 주민)의 이름표를 툴팁처럼 가리키고 있을 때만 표시",  -- 1901
-        "상호작용할 수 있는 사물의 이름",  -- 1902
-        "광석, 상자, 명판 등을 마주보는 동안 그 위에 이름 표시 (끄면 이름 없이 둡니다. 게임 자체 안내가 이미 무엇인지 알려 줍니다)",  -- 1903
-        "미니 이름표",  -- 1904
-        "하수인, 동물, 경험치를 주지 않는 회색 적은 작은 이름표: 내 약화 효과가 표시된 가는 바, 이름 없음 (바가 없는 동물은 이름 유지; 이름표 표시 여부는 게임 설정이 결정)",  -- 1905
-        "던전의 파티 이름표: 이름만",  -- 1906
-        "던전이나 공격대 안에서는 게임이 아군 플레이어의 이름표를 직접 그리며 애드온이 바꿀 수 없습니다. 그 안에서는 게임 자체 옵션을 설정해 우리 이름표처럼 바 없이 직업 색상의 이름으로만 표시하고, 전투 중에는 게임의 바가 다시 나타납니다 (전투 중 아군 바가 켜져 있을 때). 나갈 때 모두 원래대로 되돌립니다",  -- 1907
-        "던전의 파티 이름표: 숨김",  -- 1908
-        "던전이나 공격대 안에서 게임의 아군 플레이어 이름표를 완전히 끕니다 (나갈 때 원래 설정대로 되돌립니다)",  -- 1909
-        "대상의 이름에 대해 게임이 제공하는 정보 표시 (문제 해결용)",  -- 1910
-        "화면의 이름표와 우리 모양을 쓰고 있는지 표시 (문제 해결용)",  -- 1911
-        "자, 그럼.",  -- 1912
-        "어이쿠, 이게 다 뭐야.",  -- 1913
-        "어디 보자, 어디 보자...",  -- 1914
-        "엘룬이시여, 인내심을 주소서.",  -- 1915
-        "나루의 이름으로, 이게 무슨 뒤죽박죽이람.",  -- 1916
-        "망할 배낭.",  -- 1917
-        "잘 정돈된 배낭이 가벼운 배낭이지.",  -- 1918
-        "흥. 잡동사니가 너무 많아.",  -- 1919
-        "전부 쓸모없는 짐이군.",  -- 1920
-        "인내하라. 대지모신께서 베푸시리라.",  -- 1921
-        "어이, 뭐가 있나 볼까, 친구?",  -- 1922
-        "이런 어수선함이라니. 품위 없군.",  -- 1923
-        "시간은 금이지. 세어 보자고.",  -- 1924
-        "어수선해. 이래선 안 되지.",  -- 1925
-        "너무 무거워. 바람은 가벼운 길손을 좋아해.",  -- 1926
-        "그래, 이 정도면 됐어.",  -- 1927
-        "엘룬께 감사를.",  -- 1928
-        "빛이 베푸시리라.",  -- 1929
-        "흠. 이 정도면 충분해.",  -- 1930
-        "흠. 싸우기엔 충분해.",  -- 1931
-        "가볍게 다니니 좋군.",  -- 1932
-        "봐줄 만하군. 겨우.",  -- 1933
-        "전부 목록에 올렸군. 좋아.",  -- 1934
-        "바람이 좋아할 만큼 가볍군. 좋아.",  -- 1935
-        "빈칸이 하나도 없어. 잡동사니를 팔면 %s: 팔아야 자리가 생기지.",  -- 1936
-        "빈칸이 하나도 없어. 길에서 안 쓸 건 은행에 맡겨 두자.",  -- 1937
-        "잡동사니 %d개, 여기선 %s. X는 고른 것을 팔고, 똑똑한 판매는 전부 팔아.",  -- 1938
-        "이 중 %d개는 은행에 둘 것: 은행에 같은 게 더 있거나 내가 표시해 뒀지. 보관을 누르면 넣어 둬.",  -- 1939
-        "빈칸이 %d개뿐이야. 잡동사니는 어느 상인한테든 %s는 받겠어.",  -- 1940
-        "빈칸이 %d개뿐이야. 몇 개는 팔거나 은행에 맡길 때야.",  -- 1941
-        "지난번 이후 새로 생긴 것: %d개. 금색 점이 표시돼 있어.",  -- 1942
-        "팔 만한 것: %d개. 판매 필터에 모여 있고, 툴팁마다 어디서 제일 비싸게 팔리는지 나와.",  -- 1943
-        "잡동사니 %d개, %s 가치. 다음 상인한테 넘기자.",  -- 1944
-        "꼭 필요한 것만 있어. 팔 만한 건 없어.",  -- 1945
-        "다 정리됐고, 빈칸은 %d개.",  -- 1946
-        "장비 수리 끝났소: %s.",  -- 1947
-        "%s면 장비를 고쳐 주겠소. 부서진 장비는 방어도도 능력치도 주지 않소.",  -- 1948
-        "가방이 꽉 찼구려. 물건 %d개를 %s에 사겠소: 똑똑한 판매를 누르면 다시 자리가 생기오.",  -- 1949
-        "%s 주겠소, 물건 %d개에: 잡동사니와 경매장에서 더 받지 못할 것들이오. 똑똑한 판매면 끝이오.",  -- 1950
-        "경매장이 원하는 %d개는 가지고 있으시오: 나보다 %s 더 쳐 주니까.",  -- 1951
-        "가방이 꽉 찼구려. 사기 전에 뭐라도 파시오.",  -- 1952
-        "가방에 내가 후하게 쳐 줄 물건은 없구려. 내 물건이나 구경하시오.",  -- 1953
-        "가지고 계신 것 중 %d개는 여기 둘 물건입니다: 같은 게 더 보관돼 있거나 표시해 두셨지요. 보관을 누르시면 넣어 드립니다.",  -- 1954
-        "지니신 물건 %d종을 더 보관하고 있습니다. 꺼내기로 떠나기 전에 가방을 채우세요.",  -- 1955
-        "가방이 거의 찼습니다. 길에서 안 쓰실 건 제게 맡기세요.",  -- 1956
-        "모두 안전하게 맡아 두었습니다. 가방엔 빈칸이 %d개 있습니다.",  -- 1957
-        "오늘은 온 게 없네요. 두 번이나 확인했어요.",  -- 1958
-        "편지 %d통이 왔어요. 첨부물은 없으니 편할 때 읽으세요.",  -- 1959
-        "편지 %d통이 왔어요. 안에 든 것: %s.",  -- 1960
-        "모두 받기로 한 번에 비울 수 있어요.",  -- 1961
-        "착불 편지: %d통. 그건 직접 열고 값을 치르세요.",  -- 1962
-        "가방이 꽉 찼어요: 물건은 편지 안에서 기다립니다.",  -- 1963
-        "어디로 가시겠소? 장소를 가리키면 얼마나 걸리는지 알려 주겠소.",  -- 1964
-        "%s: 지도로 보면 약 %s. 아직 그 길은 날아 본 적이 없소.",  -- 1965
-        "%s: 지난번 비행으로 보면 약 %s.",  -- 1966
-        "%s: 아직은 얼마나 걸릴지 모르겠소. 한 번 날아 보면 알게 될 거요.",  -- 1967
-        "%d마리나 놓쳤군. 이 물엔 내 실력이 모자라: 미끼도 좋고, 더 좋은 낚싯대도 도움이 돼.",  -- 1968
-        "바늘에 미끼가 없네. 미끼는 기술을 올려 줘서 덜 놓치게 돼.",  -- 1969
-        "미끼가 거의 다 됐어. 새로 달면 기술이 유지되지.",  -- 1970
-        "여기서 아직 못 낚은 물고기: %d종. 계속 던지자.",  -- 1971
-        "이 물의 물고기는 다 낚았어. 그럼 새로운 곳으로.",  -- 1972
-        "아직 낚은 게 없어. 물마다 첫 물고기는 여기 적히지.",  -- 1973
-        "낚은 종류: %d. 물마다 몇 종이 더 숨어 있어: 낚시 패널에 거기서 못 낚은 건 ?로 나와.",  -- 1974
-        "낚은 종류: %d. 물마다 사는 물고기가 따로 있어.",  -- 1975
-        "불가에서 푹 쉬었어: 처치로 얻는 다음 경험치 %d은 두 배야.",  -- 1976
-        "쌓아 둔 휴식이 없어. 여관이나 도시에서 하룻밤 자면 한동안 처치 경험치가 두 배야.",  -- 1977
-        "“%s”",  -- 1978
-        "어이쿠, 이게 뭐람?",  -- 1979
-        "빛이여, 처음 보는 녀석이네!",  -- 1980
-        "어이쿠, 넌 또 뭐냐?",  -- 1981
-        "그렇지, 새 발견이야!",  -- 1982
-        "우와! 새 표본이다!",  -- 1983
-        "흥미진진한데! 설명서도 딸려 오나?",  -- 1984
-        "엘룬의 빛이여, 너는 무엇이냐?",  -- 1985
-        "깊은 물은 아직도 내게 보여 줄 것이 있구나.",  -- 1986
-        "빛이 내게 새로운 것을 보여 주시는군요!",  -- 1987
-        "아! 우린 초면이구나, 꼬마야.",  -- 1988
-        "흐음. 이건 모르는 놈인데.",  -- 1989
-        "이런, 이런. 새 손님이군.",  -- 1990
-        "아, 새 친구로군! 어서 와, 어서 와.",  -- 1991
-        "연못마다 놀랄 거리가 하나씩 있지.",  -- 1992
-        "하! 새 적수군. 싸움은 짧겠어.",  -- 1993
-        "정령이여, 이게 대체 뭐요?",  -- 1994
-        "깊은 곳에서 끌려 나왔군. 그 기분 알지.",  -- 1995
-        "새 얼굴이네. 진정해, 죽어 있는 것도 그리 나쁘지 않아.",  -- 1996
-        "물에서 온 새 얼굴이구나. 반갑다, 꼬마야.",  -- 1997
-        "대지모신께서는 아직도 내게 보여 주실 것이 있군.",  -- 1998
-        "내 바늘에 너 같은 놈은 첨이여, 몬!",  -- 1999
-        "로아가 이번엔 뭘 보내시는 겨?",  -- 2000
-        "오? 처음 보는 거로군.",  -- 2001
-        "참 이국적이야. 그리고 참 축축해.",  -- 2002
-        "새 상품이다! 얼마나 받을 수 있으려나?",  -- 2003
-        "처음 보는 거야. 남들이 알 필요는 없지.",  -- 2004
-        "지금까지는 기록에 없었지. 내가 바로잡아야겠어.",  -- 2005
-        "새 표본이로군. 기록 보관소에서 탐낼 거야.",  -- 2006
-        "아직 모르는 것이군. 바람은 지금도 가르쳐 주는구나.",  -- 2007
-        "바람이 알맞은 물가로 이끌어 줬어.",  -- 2008
-        "이거면 온 마을이 배불리 먹겠네!",  -- 2009
-        "이건 임금님 밥상에 올려도 되겠어!",  -- 2010
-        "어이쿠, 저 크기 좀 보게!",  -- 2011
-        "모루를 걸고, 이건 박물관감이야!",  -- 2012
-        "놀라워! 내 저울은 이런 걸 재라고 만든 게 아닌데!",  -- 2013
-        "신기록이다! 더 큰 그물이 필요하겠어!",  -- 2014
-        "엘룬의 빛이 내게 미소 짓는군.",  -- 2015
-        "훌륭한 생명체야. 당연히 내게 올 수밖에.",  -- 2016
-        "나루의 이름으로, 장엄하군요!",  -- 2017
-        "큰 선물이로군요. 감사드립니다.",  -- 2018
-        "맙소사, 괴물이잖아!",  -- 2019
-        "이런 게 제대로 된 수확이지.",  -- 2020
-        "허허! 이 한 마리로도 잔치가 되겠어!",  -- 2021
-        "참고 기다리면 뭐가 오는지 보라고!",  -- 2022
-        "상대할 만한 놈이었다!",  -- 2023
-        "명예롭게 싸웠다. 우릴 든든히 먹여 줄 거다.",  -- 2024
-        "이런. 하마터면 뭔가 느낄 뻔했네.",  -- 2025
-        "이것 봐. 저 아래서 아주 잘 지냈던 모양이야.",  -- 2026
-        "오늘은 대지모신께서 너그러우시군.",  -- 2027
-        "이럴 땐 조용히 평온초 한 대 피워야지.",  -- 2028
-        "우와, 몬! 겁나게 크구먼!",  -- 2029
-        "로아가 인심 썼어. 대신 뭘 달라 할 겨.",  -- 2030
-        "이 정도는 돼야 내게 어울리지.",  -- 2031
-        "훌륭해. 당연히.",  -- 2032
-        "짤랑! 저 크기 좀 봐!",  -- 2033
-        "내가 얘기할 땐 두 배는 더 커져 있을걸!",  -- 2034
-        "비범하군. 정령이 건네줄 필요도 없었어.",  -- 2035
-        "놀랍군. 우리 학자들이 부러워하겠어.",  -- 2036
-        "큰 선물이야! 이번엔 바람에게 빚을 졌어.",  -- 2037
-        "저것 좀 봐! 이런 빚은 기꺼이 갚지.",  -- 2038
-        "이걸로 끝이다!",  -- 2039
-        "빛께서 우리와 함께하신다!",  -- 2040
-        "하! 쓰러져서 일어나지 마!",  -- 2041
-        "이건 맥주 한 순배 돌릴 일이지!",  -- 2042
-        "가설 입증: 우리가 이긴다!",  -- 2043
-        "실험 끝! 폭발은 거의 없었어!",  -- 2044
-        "엘룬의 빛이 너를 심판했다.",  -- 2045
-        "끝났다. 의심할 여지는 애초에 없었지.",  -- 2046
-        "빛이 승리합니다!",  -- 2047
-        "끝났습니다. 다시는 누구도 괴롭히지 않기를.",  -- 2048
-        "이번엔 일어나지 마.",  -- 2049
-        "사냥 끝.",  -- 2050
-        "좋은 싸움이었어! 자, 배고픈 사람?",  -- 2051
-        "숨을 내쉬어. 끝났어.",  -- 2052
-        "승리다! 록타르!",  -- 2053
-        "잘 싸웠다. 명예롭게 죽어라.",  -- 2054
-        "그대로 죽어 있어. 우리 중엔 그러지도 못한 이들이 있어.",  -- 2055
-        "저세상에 온 걸 환영해. 냄새는 곧 익숙해져.",  -- 2056
-        "이제 선조들과 함께 걸으라.",  -- 2057
-        "끝났다. 이 땅을 쉬게 하자.",  -- 2058
-        "누워 있어, 몬! 네 나쁜 주주도 가져가!",  -- 2059
-        "로아가 다 보셨어. 맘에 드셨길 비네.",  -- 2060
-        "완벽해. 예상대로야.",  -- 2061
-        "지루하긴. 다음은?",  -- 2062
-        "하! 방금 그거 봤어?",  -- 2063
-        "몸집은 작아도 마무리는 크게!",  -- 2064
-        "실력과 학문. 그 밖엔 아무것도 필요 없었어.",  -- 2065
-        "우리 힘만으로 해낼 수 있다는 또 하나의 증거야.",  -- 2066
-        "바람이 우리와 함께했어. 빚을 진 거야.",  -- 2067
-        "끝났어. 바람의 몫은 바람에게 줘.",  -- 2068
-        "빛이여, 이것 좀 보게!",  -- 2069
-        "이거면 겨울은 거뜬히 나겠어!",  -- 2070
-        "어이쿠, 이건 제법 보물이구먼!",  -- 2071
-        "그렇지, 파 본 보람이 있어!",  -- 2072
-        "우와, 안에 뭐가 있지? 뭐가 있지?",  -- 2073
-        "수수께끼 상자다! 내가 제일 좋아하는 거!",  -- 2074
-        "남들이 잃은 것을 엘룬께서 드러내시는군.",  -- 2075
-        "잘 숨겼어. 충분하진 않았지만.",  -- 2076
-        "뜻밖의 축복이군요!",  -- 2077
-        "누군가의 상실이지요. 좋은 데 쓰이기를.",  -- 2078
-        "흐음. 냄새로 알아챘지.",  -- 2079
-        "숨길 만한 게 뭐였는지 보자고.",  -- 2080
-        "와, 선물이다! 내 거야?",  -- 2081
-        "상자마다 이야기가 하나씩 있지. 간식이 든 것도 있고.",  -- 2082
-        "전리품! 좋다.",  -- 2083
-        "가져라. 두고 간 놈은 지키지 못한 거다.",  -- 2084
-        "전 주인은 불평이 없네.",  -- 2085
-        "고인께서 주신 선물이군. 사양하진 않겠어.",  -- 2086
-        "필요한 만큼만 가져가자.",  -- 2087
-        "이걸 두고 간 이에게 평안이 있기를.",  -- 2088
-        "우와, 번쩍이네! 저주만 안 걸렸으면 좋겠구먼, 몬.",  -- 2089
-        "공짜로 보물 두고 가는 놈은 없어. 뒤 조심혀.",  -- 2090
-        "드디어 안목 있는 물건이군.",  -- 2091
-        "먼지투성이네. 그래도 가져가지.",  -- 2092
-        "대박! 아니... 아주 소박한 발견이야.",  -- 2093
-        "발견 수수료는 전부 다!",  -- 2094
-        "남들은 잃었고, 눈 밝은 이는 되찾지.",  -- 2095
-        "덜떨어진 탐색자들이 뭘 놓쳤는지 보자고.",  -- 2096
-        "바람이 이끄니, 저것 좀 봐!",  -- 2097
-        "길에서 만난 선물이야. 잊지 말고 보답해야지.",  -- 2098
-        "어디서 났는지 기억해 둬야지.",  -- 2099
-        "일지에 한 쪽이 더 늘었군.",  -- 2100
-        "제 종치고는 묵직해. 잘 먹고 지냈나 봐.",  -- 2101
-        "큰 놈이야. 제대로 버티더라.",  -- 2102
-        "저만한 크기는 흔치 않지.",  -- 2103
-        "팔이 먼저 알아차렸어.",  -- 2104
-        "미끼값도 겨우 하겠네. 친구들한텐 더 컸다고 해도 돼.",  -- 2105
-        "작은 놈이야. 한 철만 더 있었으면 제법이었을 텐데.",  -- 2106
-        "작아도 한 마리는 한 마리지.",  -- 2107
-        "물고기라기보단 가능성이야.",  -- 2108
-        "도미는 턱이 대단해. 바늘 뺄 때 손가락 조심해야지.",  -- 2109
-        "메기는 수염으로 바닥을 더듬어. 흙탕물쯤은 문제도 아니지.",  -- 2110
-        "장어는 온통 근육과 점액이야. 바늘에서 빼는 것도 한바탕 싸움이지.",  -- 2111
-        "연어는 물살을 거슬러 헤엄쳐. 고집일까, 집 가는 길을 아는 걸까?",  -- 2112
-        "송어는 차고 맑고 흐르는 물을 좋아하고, 그림자에도 놀라.",  -- 2113
-        "대구는 정직한 먹거리야. 담백하고 든든하고, 절이면 오래 가.",  -- 2114
-        "고등어가 한 마리 있으면 대개 떼가 있지.",  -- 2115
-        "다랑어는 빠르라고 생긴 놈이야. 끝까지 당기더라.",  -- 2116
-        "잔챙이지. 그래도 한 팬 가득이면 한 끼는 돼.",  -- 2117
-        "가재는 미끼를 문다기보다 붙들고 안 놓는 거야.",  -- 2118
-        "오징어네. 먹물 조심.",  -- 2119
-        "농어는 거세게 버티고 틈만 나면 뛰어올라.",  -- 2120
-        "이 녀석들은 잔잔한 물에만 있어. 남들이 모르는 걸 아는 걸까?",  -- 2121
-        "이런 놈의 힘은 낚싯줄 끝에서 알게 되지.",  -- 2122
-        "낚싯줄이 물에 있는 동안은 달리 정할 게 없어.",  -- 2123
-        "여기 얼마나 서 있었지?",  -- 2124
-        "잔잔한 물. 생각할 시간이야.",  -- 2125
-        "저 아래엔 또 뭐가 있을까.",  -- 2126
-        "이 자리에서 또 누가 낚싯줄을 드리웠을까?",  -- 2127
-        "한 번 더 던질까, 다시 길을 갈까?",  -- 2128
-        "물고기는 아니네. 누가 찾고 있을지도 몰라.",  -- 2129
-        "물은 별걸 다 돌려주는군.",  -- 2130
-        "저 아래 꽤 오래 있었나 봐.",  -- 2131
-        "노리던 건 아닌데. 어쩌다 저 아래까지 갔을까?",  -- 2132
-        "누군가 두고 갔네. 다시 올 생각이었을까?",  -- 2133
-        "누가 챙겨 둔 걸까, 그 사람은 어떻게 됐을까?",  -- 2134
-        "이건 여기 얼마나 있었을까?",  -- 2135
-        "아직 주인이 있는 물건일까?",  -- 2136
-        "닫힌 뚜껑은 하나하나가 다 물음이지.",  -- 2137
-        "멈춰 설 만했어.",  -- 2138
-        "왜 이런 걸 두고 갔을까?",  -- 2139
-        "분명 누군가 애타게 찾았을 거야.",  -- 2140
-        "바닥에서 올라온 거네. 누가 떨어뜨렸을까?",  -- 2141
-        "낚싯줄에 상자라니. 안에 뭐가 들었을까?",  -- 2142
-        "비가 오려나 봐. 한 시간 안에 길이 진창이 되겠어.",  -- 2143
-        "첫 빗방울이다. 어디선가 농부 하나는 반기겠지.",  -- 2144
-        "비다. 갑자기 온통 젖은 흙냄새야.",  -- 2145
-        "비가 오기 시작했네. 이런 데서 비 피할 지붕이 있는 사람이 있을까?",  -- 2146
-        "나뭇잎 위로 비가 떨어지고, 이내 다른 모든 것 위로도.",  -- 2147
-        "폭우네. 빗소리에 아무것도 안 들려.",  -- 2148
-        "비가 억수같이 쏟아져. 길마다 개울이 됐어.",  -- 2149
-        "금세 흠뻑 젖었어. 오늘 밤 이 가방 속에 마른 게 남아 있을까?",  -- 2150
-        "제대로 된 폭풍이야. 짐승들도 다 조용해졌어.",  -- 2151
-        "눈이 사뿐히 내려. 세상이 그 아래서 고요해져.",  -- 2152
-        "소매에 눈송이가. 하나하나 모양이 다 다르다던데.",  -- 2153
-        "눈이 온다. 이제 발자국 쫓기가 쉽겠어. 내 발자국도 마찬가지고.",  -- 2154
-        "바람에 눈이 섞였어. 여긴 밤에 얼마나 추워질까?",  -- 2155
-        "눈이 내려. 눈에 덮이니 모든 게 새것 같아.",  -- 2156
-        "진짜 눈보라야. 몇 걸음 앞도 안 보여.",  -- 2157
-        "눈이 옆으로 몰아쳐. 여기선 다들 어디서 피하지?",  -- 2158
-        "사방이 하얘. 길이 어느 쪽이었더라?",  -- 2159
-        "바람에 모래가 섞였어. 어디든 다 파고들어.",  -- 2160
-        "모래폭풍이 몰려와. 눈은 내리깔고, 입은 다물고.",  -- 2161
-        "벌써 이 사이에 모래가 씹혀. 여기 사람들은 어떻게 견디지?",  -- 2162
-        "지평선이 갈색이 됐어. 모래가 온다.",  -- 2163
-        "비가 그쳤어. 온통 물방울이 맺혀 반짝여.",  -- 2164
-        "날이 갠다. 공기에서 씻긴 냄새가 나.",  -- 2165
-        "비가 끝났어. 이제 웅덩이마다 하늘이 담겼네.",  -- 2166
-        "구름이 걷히고 있어. 실컷 젖었네.",  -- 2167
-        "눈이 그쳤어. 어디에서도 소리 하나 안 나.",  -- 2168
-        "눈이 잦아들었어. 이제 발자국이 다 드러나겠지.",  -- 2169
-        "눈은 더 안 내려. 추위는 그대로지만.",  -- 2170
-        "모래가 가라앉았어. 지평선이 돌아왔네.",  -- 2171
-        "바람이 잦아들었어. 사막 절반이 내 장화에 따라 들어왔네.",  -- 2172
-        "모래폭풍이 지나갔어. 모든 게 한층 더 누레졌어.",  -- 2173
-        "오그리마 바로 밑에 불의 동굴이라니. 위에 사는 이들은 생각이나 해 봤을까?",  -- 2174
-        "불타는 칼날단이 이 아래 자리를 잡았어. 머리 위엔 도시가 통째로 있는데.",  -- 2175
-        "데피아즈단이 낡은 광산을 은신처로 만들었어. 배 한 척 들어갈 자리까지.",  -- 2176
-        "그렇게 파 내려간 곳이 결국 데피아즈단의 소굴이 됐군.",  -- 2177
-        "한 드루이드가 에메랄드의 꿈으로 이 땅을 치유하러 왔었지. 어떻게 됐는지는 이 동굴이 말해 줘.",  -- 2178
-        "메마른 불모의 땅 밑에 이렇게 물이 많다니. 여기서 치유를 시작하려 한 것도 무리는 아니야.",  -- 2179
-        "아루갈이 늑대인간을 소환했고, 놈들이 이 성채를 덮쳤지.",  -- 2180
-        "은빛소나무 숲의 성 하나가 통째로 늑대인간 차지라니.",  -- 2181
-        "한때는 엘룬의 신전이었지. 물과 더 나쁜 것들이 차지하기 전까지는.",  -- 2182
-        "황혼의 망치단은 모일 곳으로 가라앉은 신전을 골랐어. 밝은 데는 절대 안 고르지.",  -- 2183
-        "스톰윈드 한복판의 감옥을 죄수들이 차지하다니.",  -- 2184
-        "바로 위에 평범한 거리가 있다고 생각하면 묘해.",  -- 2185
-        "노움들은 여기서 도시를 통째로 잃었어. 부서진 기계 하나하나가 누군가의 작품이었지.",  -- 2186
-        "트로그가 아래에서 올라왔고, 그들을 막으려던 것이 도시를 오염시켰어.",  -- 2187
-        "가시멧돼지에게 이 가시덤불은 성지야. 이렇게 들어서는 우리가 어떻게 보일까?",  -- 2188
-        "반신 아가마간이 쓰러진 자리에서 이 가시가 자랐다고 하지.",  -- 2189
-        "또 가시멧돼지의 가시덤불이군. 그 사이에서 죽은 자들이 꿈틀대. 스컬지가 여기까지 왔어.",  -- 2190
-        "누군가 가시멧돼지의 성지에서 죽은 자를 일으켜 왔어.",  -- 2191
-        "붉은십자군은 스컬지와 싸우려고 일어섰지. 언제부터 모두에게서 스컬지를 보게 됐을까?",  -- 2192
-        "이 전당은 어느 예배당 못지않게 웅장해. 지금은 여기서 무슨 설교를 할까?",  -- 2193
-        "티탄은 지금의 어느 왕국보다도 훨씬 전에 이곳을 떠났어. 그 뒤로 누가 이곳을 지나갔을까?",  -- 2194
-        "드워프들은 자기들이 어디서 왔는지 알아내려고 여길 파 왔어.",  -- 2195
-        "성난모래부족은 셀 수도 없는 모래 폭풍을 견디며 이 도시를 지켜 왔어.",  -- 2196
-        "타나리스 한복판의 트롤 도시인데, 사막은 아직도 이곳을 삼키지 못했어.",  -- 2197
-        "켄타우로스에게 이곳은 성지야. 그들의 이야기가 이 아래에서 시작됐지.",  -- 2198
-        "옛이야기가 맞다면 모든 켄타우로스는 재타르와 테라드라스의 후손이야.",  -- 2199
-        "아탈라이는 학카르를 위해 이 신전을 세웠어. 늪에 가라앉은 데는 까닭이 있지.",  -- 2200
-        "녹색용군단이 이곳을 가라앉혔고, 지금도 지켜보고 있어.",  -- 2201
-        "산속에 검은무쇠의 도시가 통째로 있다니. 길을 다 익히려면 얼마나 걸릴까?",  -- 2202
-        "이 아래에서 검은무쇠는 좋든 싫든 라그나로스를 따라야 해.",  -- 2203
-        "오크와 검은용이 모두 같은 산을 원하는군.",  -- 2204
-        "이 위에선 렌드 블랙핸드가 대족장을 자처해. 모든 오크가 동의하진 않겠지.",  -- 2205
-        "한때는 나이트 엘프의 도시였지. 남은 자리엔 오우거와 사티로스가 눌러앉았어.",  -- 2206
-        "그 옛 학문의 터에 이제는 오우거가 왕을 세웠군.",  -- 2207
-        "카엘 다로우 아래의 강령술 학교라. 이런 수업엔 누가 지원할까?",  -- 2208
-        "이 땅은 한때 바로브 가문의 것이었어. 지금 모습을 보면 뭐라고 할까?",  -- 2209
-        "한때는 살아 있는 도시였어. 아서스가 다시는 그럴 수 없게 만들었지.",  -- 2210
-        "도시 일부는 아직도 불타고 있어. 어떤 이야기는 끝나지 않고 잦아든 채 타오르지.",  -- 2211
-        "온통 불길이고, 그 한가운데에 라그나로스가 있어.",  -- 2212
-        "검은용이 둥지를 점잖게 내줄 리 없지.",  -- 2213
-        "어둠 속에서 기다리는 것이 하나 줄었군.",  -- 2214
-        "무엇을, 누구를 위해 지키고 있었을까?",  -- 2215
-        "그리워할 누군가가 있을까?",  -- 2216
-        "저 이야기는 여기서 끝이군. 어떻게 시작됐을까?",  -- 2217
-        "%s. 찬찬히 둘러볼 만한 곳이야.",  -- 2218
-        "%s. 누가 여길 집이라 부를까, 살기는 어떨까?",  -- 2219
-        "%s. 눈을 크게 떠야지. 어느 곳이나 나름의 골칫거리가 있으니.",  -- 2220
-        "%s. 이런 곳엔 어떤 이야기가 전해질까?",  -- 2221
-        "“%s”, 끝냈어. 단순한 심부름은 아니었지.",  -- 2222
-        "“%s”, 마무리했어. 치른 값만큼의 일이었을까?",  -- 2223
-        "“%s”, 마쳤어. 누군가의 하루가 나아졌겠지.",  -- 2224
-        "“%s”, 끝냈어. 이제 그들은 어떻게 될까.",  -- 2225
-        "이걸로 내 일지에 같은 게 %d개야.",  -- 2226
-        "내 일지에 같은 게 처음 오른 곳은 여기였지: %s.",  -- 2227
-        "같은 것 중 가장 무거운 건 아직도 %s짜리야. 낚은 곳: %s.",  -- 2228
-        "이 물가에 온 뒤로 같은 게 벌써 %d개째야.",  -- 2229
-        "여기서 시작한 뒤로 %d마리를 놓쳤어. 이번 건 안 놓쳤지.",  -- 2230
-        "일지의 %d번째 수확이야.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "내 일지에 새로 올릴 거야.",  -- 2234
-        "지금까지 최고는 %s였어.",  -- 2235
-        "세기 시작한 뒤로 이런 발견이 %d번째야.",  -- 2236
-        "%s, 쓰러졌다.",  -- 2237
-        "또 %s. 이걸로 %d번째야.",  -- 2238
-        "아는 싸움이야. 이걸로 %d번째야.",  -- 2239
-        "오늘 아까",  -- 2240
-        "어제",  -- 2241
-        "며칠 전",  -- 2242
-        "일주일쯤 전",  -- 2243
-        "몇 주 전",  -- 2244
-        "몇 달 전",  -- 2245
-        "다시 %s. 마지막으로 온 건 %s였다.",  -- 2246
-        "또 %s. 마지막으로 여기 있었던 건 %s.",  -- 2247
-        "다시 여기, %s. 마지막으로 지나간 건 %s.",  -- 2248
-        "다시 %s. 마지막으로 온 건 %s였고, 그때는 %d레벨이었다.",  -- 2249
-        "또 %s. 마지막으로 여기 있었던 건 %s, %d레벨 때였다.",  -- 2250
-        "그때 여기 사람들 일을 꽤 많이 해 줬다.",  -- 2251
-        "그때 여기 사람들 일을 몇 가지 해 줬다.",  -- 2252
-        "그때 여기 사람들 일을 하나 해 줬다.",  -- 2253
-        "낚시도 한참 했었다.",  -- 2254
-        "%s. 내 일지에 여기서 낚은 기록: %d개.",  -- 2255
-        "%s: 세기 시작한 뒤로 여기서 끝낸 일이 %d건.",  -- 2256
-        "내 캐릭터의 한마디",  -- 2257
-        "가끔 캐릭터가 낚은 것, 상자, 던전 우두머리, 새로운 장소, 날씨 변화, 끝낸 퀘스트에 대해 한마디 해요. 종족 말투로 소리 내어 말하거나, 담담한 말로 속으로 생각해요. 화면에만 보이고 대화창에는 절대 올라가지 않으며 전투 중에는 나오지 않아요. 내레이션이 켜져 있어야 해요",  -- 2258
-        "%d 흡수",  -- 2259
-        "오른쪽 목록",  -- 2260
-        "가운데에 하나씩",  -- 2261
-        "치명타 치유 %d회",  -- 2262
-        "치명타 %d회",  -- 2263
-        "심판",  -- 2264
-        "큰 순간: 위치",  -- 2265
-        "캐릭터 오른쪽 재사용 대기시간 알림 바로 위의 블록(최신이 알림에 가장 가깝고, 이전 것은 흐려지며 위로 올라감) 또는 가운데에 하나씩",  -- 2266
-        "큰 순간이 어떻게 보이고 느껴지는지 보여줌",  -- 2267
-        "이야기는 지금은 영어로만 쓰여 있습니다.",  -- 2268
-        "이야기가 꺼져 있습니다: /cchud stories on (내레이션도 켜져 있어야 합니다).",  -- 2269
-        "이야기는 전투가 끝난 뒤에 이어집니다.",  -- 2270
-        "지금은 떠오르는 이야기가 없습니다.",  -- 2271
-        "이야기를 30분 미뤘습니다. /cchud story 로 더 일찍 들을 수 있습니다.",  -- 2272
-        "이야기: 멈춤, 계속, 또는 지금 하나 듣기",  -- 2273
-        "이야기: 지금은 말고",  -- 2274
-        "아직 표시할 만한 것이 나오지 않았습니다.",  -- 2275
-        "표시함: %s",  -- 2276
-        "지금은 이곳에 대해 더 떠오르는 생각이 없습니다.",  -- 2277
-        "이제 이 캐릭터는 어떤 이야기도 들은 적이 없습니다.",  -- 2278
-        "이야기 리허설: 켜짐. 이야기가 훨씬 빨리, 걸어 다닐 때도 나오며, 나중에 다시 읽을 수 있게 하나하나 기록됩니다. /cchud storytest flag <메모> 로 마지막 것을 표시하고, /cchud storytest off 로 끝냅니다.",  -- 2279
-        "이야기 리허설: 꺼짐. 이야기가 평소 속도로 돌아갑니다.",  -- 2280
-        "이야기 리허설이 켜져 있습니다: /cchud storytest off 로 끝냅니다.",  -- 2281
-        "듣고 있는 이야기를 멈추거나 이어 갑니다. 없으면 지금 하나를 들려줍니다",  -- 2282
-        "듣고 있는 이야기를 멈추고 이야기를 30분 미룹니다",  -- 2283
-        "이야기 시험해 보기: 훨씬 빨리, 걸어 다닐 때도, 하나하나 기록. here: 지금 이곳에 대한 생각; flag <메모>: 마지막 것 표시; reset: 모두 다시 듣기",  -- 2284
-        "다음 보상 중 하나를 선택하세요:",  -- 2285
-        "보상",  -- 2286
-        "작별 인사",  -- 2287
-        "확인",  -- 2288
-        "수락",  -- 2289
-        "거절",  -- 2290
-        "필요한 아이템:",  -- 2291
-        "계속",  -- 2292
-        "퀘스트 완료",  -- 2293
-        "먼저 보상을 선택하세요.",  -- 2294
-        "일시 정지",  -- 2295
-        "다음",  -- 2296
-        "퀘스트 목표",  -- 2297
-        "경험치 %d",  -- 2298
-        "재개",  -- 2299
-        "수집함",  -- 2300
-        "다른 아이템으로 수집함",  -- 2301
-        "아직 수집하지 않음",  -- 2302
-        "외형",  -- 2303
-        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2304
-        "수집품을 살펴보는 중...",  -- 2305
-        "의상이 원래대로 돌아왔습니다.",  -- 2306
-        "%s: %d/%d개 조각 적용.",  -- 2307
-        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2308
-        "완성한 세트 1개",  -- 2309
-        "조각을 가진 세트 1개",  -- 2310
-        "완성한 세트 %d개",  -- 2311
-        "조각을 가진 세트 %d개",  -- 2312
-        "착용할 수 없음",  -- 2313
-        "없음",  -- 2314
-        "조각 %d개 모두",  -- 2315
-        "%d/%d개 조각",  -- 2316
-        "없음: %s",  -- 2317
-        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2318
-        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2319
-        "되돌리기",  -- 2320
-        "모든 세트 보기",  -- 2321
-        "완성한 세트만",  -- 2322
-        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2323
-        "삭제",  -- 2324
-        "먼저 사용자 세트에 커서를 올리세요.",  -- 2325
-        "%s  사용자 세트 삭제",  -- 2326
+        "%d번 떨어지는 것을 봄",  -- 1610
+        "퀘스트 %d",  -- 1611
+        "우두머리",  -- 1612
+        "아직 떨어진 것을 보지 못함",  -- 1613
+        "퀘스트",  -- 1614
+        "모든 던전",  -- 1615
+        "눌러서 지도 보기",  -- 1616
+        "게임 자체 지도 목록에 던전 표시 (실험적)",  -- 1617
+        "실험적: 게임 자체 지도 메뉴, 즉 세계 지도 경로의 각 단계가 여는 목록에 지역 아래로 던전을 추가합니다 (칼림도어 목록에 그 던전들도 나옵니다). HUD가 켜진 상태에서 그 목록을 한 번 열 때까지 기다립니다. 사용한 뒤 게임이 동작을 거부하기 시작하면 끄고 알려 주세요",  -- 1618
+        "판매 확률 %d%%",  -- 1619
+        "확실히 팔려 (%d%%)",  -- 1620
+        "저건 알아서 팔려 (%d%%)",  -- 1621
+        "팔릴 것 같아 (%d%%)",  -- 1622
+        "살 사람이 있을 거야 (%d%%)",  -- 1623
+        "반반이야 (%d%%)",  -- 1624
+        "어느 쪽이든 될 수 있어 (%d%%)",  -- 1625
+        "좀 도박이야 (%d%%)",  -- 1626
+        "한동안 안 팔릴지도 (%d%%)",  -- 1627
+        "기대는 안 하는 게 좋아 (%d%%)",  -- 1628
+        "가망이 적어, 친구 (%d%%)",  -- 1629
+        "상인보다 +%s",  -- 1630
+        "아직 알려진 가격 없음",  -- 1631
+        "상인도 그만큼 줍니다",  -- 1632
+        "가지고 있는 %d개를 등록하세요",  -- 1633
+        "가진 것 없음: 더 만드세요, 재료비 제하고 개당 %s",  -- 1634
+        "가진 것 없음: 더 모으세요",  -- 1635
+        "%d건 판매 (경매 %d건 중)",  -- 1636
+        "약 %s 벌었음",  -- 1637
+        "계속 파세요",  -- 1638
+        "천천히 팔림",  -- 1639
+        "가격을 낮추거나 한 번에 적게 등록하세요",  -- 1640
+        "그만 등록하세요",  -- 1641
+        "보증금이 수익보다 더 듭니다",  -- 1642
+        "나머지는 아직 등록 중일 수 있음",  -- 1643
+        "아직 판단하기 이름",  -- 1644
+        "중개인",  -- 1645
+        "시장",  -- 1646
+        "동전 한 닢까지 셌다네, 친구",  -- 1647
+        "가방에 여기서 팔 수 있는 아이템이 없습니다.",  -- 1648
+        "아직 하루치 가격뿐: 경매장에 들르는 날마다 캔들이 하나씩 늘어납니다.",  -- 1649
+        "방문마다 캔들 하나: 초록은 더 높게 마감, 빨강은 더 낮게",  -- 1650
+        "30일, 그날의 최저가: 초록 상승, 빨강 하락",  -- 1651
+        "아직 가격 기록 없음: 며칠 동안 경매장을 읽으세요.",  -- 1652
+        "아직 하루치 가격뿐입니다: 경매장을 방문하는 날마다 선이 이어집니다.",  -- 1653
+        "개당 %s 요구할 것",  -- 1654
+        "개당 %s 요청, 모두 %s (%d개 내놓고 %d개는 네게 남아)",  -- 1655
+        "개당 %s 요구, 전부 %s (%d개)",  -- 1656
+        "최저",  -- 1657
+        "%s 읽음",  -- 1658
+        "평소",  -- 1659
+        "7일: %s ~ %s",  -- 1660
+        "등록: 경매 %d건, 물품 %d개",  -- 1661
+        "개당",  -- 1662
+        "개당 %s, 전부 %s (%d개)",  -- 1663
+        "여기에 %d개 등록, 경매 %d건 판매",  -- 1664
+        "알려진 가격 없음: 먼저 경매장을 읽으세요.",  -- 1665
+        "%d건이 안 팔리고 돌아옴",  -- 1666
+        "여기서 팔 물건이 가방에 없음.",  -- 1667
+        "오늘은 상인보다 여기서 더 잘 팔리는 게 없음. 기다리면 %d개는 가능.",  -- 1668
+        "좋은 것부터: %d개는 상인보다 여기서 더 잘 팔림, 기다리면 %d개 더.",  -- 1669
+        "가방이 텅 비었군, 친구. 팔 물건 좀 가져와.",  -- 1670
+        "오늘은 상인보다 나은 게 없어. 조금만 참으면 %d개는 될지도.",  -- 1671
+        "이 가방엔 확실한 벌이가 없군, 친구. 기다리면 %d개는 돈이 될 거야.",  -- 1672
+        "좋은 건 위에: 여기서 %d개는 어느 상인보다 낫고, 참을성 있으면 %d개 더.",  -- 1673
+        "%d개는 상인보다 여기서 더 받아, 좋은 것부터. 기다리면 %d개 더.",  -- 1674
+        "맨 위가 제일 남아: 확실한 판매 %d개, 기다릴 수 있으면 %d개 더.",  -- 1675
+        "아직 가격 없음: %s로 경매장을 읽음.",  -- 1676
+        "방금 읽은 가격: %d개.",  -- 1677
+        "가격 %d개, %s 읽음.",  -- 1678
+        "가격 %d개, %s 읽음. %s로 다시 읽음.",  -- 1679
+        "아직 게시판을 안 읽었어. %s 누르면 가격을 전부 가져오지.",  -- 1680
+        "아직 가격이 없어, 친구. %s 누르면 게시판을 전부 읽어.",  -- 1681
+        "게시판에서 갓 읽은 가격이야, 친구: %d개.",  -- 1682
+        "방금 게시판을 읽었어: 가격 %d개, 아직 따끈해.",  -- 1683
+        "가격 %d개, %s 읽었지. 그 정도면 됐어, 친구.",  -- 1684
+        "마지막으로 게시판을 본 건 %s: 가격 %d개.",  -- 1685
+        "%s 가격이라 묵은 빵처럼 굳었어. %s 누르면 다시 읽어.",  -- 1686
+        "가격 %d개, 하지만 %s 읽은 거야. %s 누르면 다시 볼게.",  -- 1687
+        "보관하는 물건도 표시 중. %s로 숨김.",  -- 1688
+        "보류: %d개, 전문 기술, 장비, 표시용. %s로 표시.",  -- 1689
+        "보관하는 것도 목록에 있어. %s 누르면 치워 둘게.",  -- 1690
+        "보관하는 것도 보여 주는 중이야. %s 누르면 다시 숨겨.",  -- 1691
+        "%d개는 빼 뒀어: 제작 재료, 입을 장비, 표시한 것. %s 누르면 보여 줄게.",  -- 1692
+        "%d개는 따로 챙겨 뒀어: 전문 기술용, 착용용, 표시한 것. 원하면 %s.",  -- 1693
+        "내 장부에 아직 자네 이름으로 된 게 없군, 친구. 여기서 등록하면 내가 세어 두지.",  -- 1694
+        "아직 여기서 등록한 것이 없습니다: 시장에서 등록한 것과 그중 팔린 것을 셉니다.",  -- 1695
+        "자네 장부일세, 친구, 좋은 것부터: %d개가 잘 팔려 (%d개 중).",  -- 1696
+        "내 판매, 좋은 것부터: %d개가 잘 팔림 (%d개 중).",  -- 1697
+        "모두 약 %s 벌었음.",  -- 1698
+        "아직 여기서 등록한 것이 없습니다.",  -- 1699
+        "데이터 없음",  -- 1700
+        "빠른 판매",  -- 1701
+        "느긋하게",  -- 1702
+        "모든 가격 읽기",  -- 1703
+        "보관품 숨기기",  -- 1704
+        "보관품 표시",  -- 1705
+        "내 가방",  -- 1706
+        "내 판매",  -- 1707
+        "선",  -- 1708
+        "캔들",  -- 1709
+        "등록",  -- 1710
+        "%d / %d",  -- 1711
+        "%d / %d개 등록, 개당 %s",  -- 1712
+        "%d개를 %s에 등록",  -- 1713
+        "%d개 모두 %s에 등록",  -- 1714
+        "이 클라이언트의 경매장에는 여기서 등록할 수 없습니다.",  -- 1715
+        "%d개를 %s에 등록했습니다.",  -- 1716
+        "경매장의 시장: 열기 / 닫기",  -- 1717
+        "시장에서 경매인의 인사",  -- 1718
+        "시장을 열 때 고블린 경매인이 게임 자체 소리로 짧은 한마디를 합니다. 끄면 조용히 열립니다",  -- 1719
+        "시장: 보관하는 것 표시",  -- 1720
+        "시장에 보관하는 것도 표시합니다: 전문 기술이 아직 배울 수 있거나 더 비싼 것으로 만들 수 있는 것, 보관하도록 표시한 것. 끄면 팔 것만 표시합니다",  -- 1721
+        "시장: 가격 차트를 캔들로",  -- 1722
+        "시장의 가격 차트를 경매장을 방문한 날마다 캔들 하나로, 최근 14개 표시 (가격이 시작한 곳, 최고와 최저, 마감한 곳: 더 높게 마감하면 초록, 더 낮게 마감하면 빨강); 끔: 30일 동안 그날 최저가의 선",  -- 1723
+        "시장: 시세 띠",  -- 1724
+        "시장 아래쪽의 띠: 지지난 방문 이후 가격이 어디로 갔는지, 오르면 초록, 내리면 빨강, 가지고 있거나 팔았던 것과 가장 크게 움직인 활발한 시장을 표시; 끔: 띠 없음",  -- 1725
+        "시장 열기 또는 닫기 (경매장의 탭)",  -- 1726
+        "이 클라이언트의 경매장 종류 (문제 해결용)",  -- 1727
+        "직접 채집",  -- 1728
+        "상인",  -- 1729
+        "경매장",  -- 1730
+        "가지고 있는 재료(%s)로 만들면 잘 팔립니다: 개당 약 %s 이익 (수수료를 뺀 경매가 %s, 더 사야 할 재료 %s). 재료를 전부 사서 만들면 남지 않습니다.",  -- 1731
+        "잘 팔립니다: 개당 약 %s 이익 (수수료를 뺀 경매가 %s, 재료 %s).",  -- 1732
+        "[경매 구매]",  -- 1733
+        "[느린 파밍]",  -- 1734
+        "[비쌈]",  -- 1735
+        "%s이(가) 필요하며 경매장에서 사야 합니다: 돈을 들여 올릴 때 알맞습니다.",  -- 1736
+        "느린 파밍: %s. 가죽 벗기기에서 생가죽은 드물게 나옵니다.",  -- 1737
+        "사야 할 재료가 약 %s입니다.",  -- 1738
+        "전문 기술 창을 열면 제가 제조법을 살펴보겠습니다.",  -- 1739
+        "%d, 여기가 한계입니다. 다음 단계는 상급자에게 배우세요.",  -- 1740
+        "%d에서는 더 배울 것이 없습니다. 상급자를 찾아가 다음 단계를 배우세요.",  -- 1741
+        "지금 제조법으로는 부족합니다. 상급자를 찾아가세요: %s, %d에서 기다리고 있습니다.",  -- 1742
+        "%d 남았습니다(목표 %d). 아는 것만으로는 닿지 않습니다. 상급자가 %s 제조법을 %d에 가르쳐 줍니다.",  -- 1743
+        "지금 제조법으로는 부족합니다. 상급자를 찾아가세요: %s 제조법이 기다리고 있습니다.",  -- 1744
+        "제조법이 %d 남기고(목표 %d) 더는 가르쳐 주지 않습니다. 상급자에게 %s 제조법을 물어보세요.",  -- 1745
+        "제조법이 %d 남기고(목표 %d) 바닥났습니다. 상급자에게 새것이 있을 겁니다.",  -- 1746
+        "아는 것만으로는 마지막 %d을 채울 수 없습니다. 상급자를 만날 때입니다.",  -- 1747
+        "%s 제조법은 이제 별로 가르쳐 주지 않지만, 가진 것 중엔 최선입니다. %d 남았습니다(목표 %d).",  -- 1748
+        "여기서부터는 더딥니다: %s 제조법은 가끔 한 점을 줍니다. %d 남았습니다.",  -- 1749
+        "먼저 %s 제조법이 필요합니다(%s). 가이드는 이 구간을 그것으로 시작합니다.",  -- 1750
+        "%s 제조법을 배우세요(%s). 그러면 시작합니다: %d 남았습니다(목표 %d).",  -- 1751
+        "%d 남았습니다(목표 %d). 가이드는 %s 채집을 권합니다(%d까지).",  -- 1752
+        "여기서는 채집이 스승입니다: %s, %d까지.",  -- 1753
+        "%d 남았습니다(목표 %d). %s부터 시작하세요. 원하면 %s도 좋습니다: %s.",  -- 1754
+        "가이드대로 먼저 %s. %s도 됩니다: %s.",  -- 1755
+        "%d 남았습니다(목표 %d). %s부터 시작하세요.",  -- 1756
+        "지금은 %s 제조법이 가장 좋은 스승입니다. %d점 남았습니다(목표 %d).",  -- 1757
+        "손은 차분하게. 먼저 %s, 그리고 %d 남았습니다.",  -- 1758
+        "상급자에게서",  -- 1759
+        "상인에게서",  -- 1760
+        "전리품으로",  -- 1761
+        "퀘스트로",  -- 1762
+        "더 싼 재료",  -- 1763
+        "상인에게 파는 재료",  -- 1764
+        "직접 채집하는 재료",  -- 1765
+        "잘 팔림",  -- 1766
+        "직접 쓸 물건",  -- 1767
+        "더 적은 제작 횟수",  -- 1768
+        "찾거나 사야 하는 제조법",  -- 1769
+        "다른 재료",  -- 1770
+        "가이드의 첫 선택",  -- 1771
+        "느린 파밍 없음",  -- 1772
+        "살 것이 적음",  -- 1773
+        "숙련도 계획을 보려면 전문 기술 창을 여세요.",  -- 1774
+        "한계 %d 도달. 다음 단계는 상급자에게.",  -- 1775
+        "%d 남음, 목표 %d. 아는 제조법으론 부족함. 상급자에게 %s (%d).",  -- 1776
+        "%d 남음, 목표 %d. 아는 제조법으론 부족함. 상급자에게 %s.",  -- 1777
+        "아는 제조법은 %d 모자람 (목표 %d). 상급자에게 더 있음.",  -- 1778
+        "%d 남음, 목표 %d. 지금 최선: %s, 녹색 (가끔 1점).",  -- 1779
+        "%d 남음, 목표 %d. 먼저 %s 배우기, %s.",  -- 1780
+        "%d 남음, 목표 %d. %s 채집, %d까지.",  -- 1781
+        "%d 남음, 목표 %d. 먼저: %s, 또는 %s (%s).",  -- 1782
+        "%d 남음, 목표 %d. 먼저: %s.",  -- 1783
+        "%d까지 아직 필요한 양 (최대):",  -- 1784
+        "만들어 팔 만한 것:",  -- 1785
+        "최대 %d회 제작: %s",  -- 1786
+        "숙련도 %d에 배웁니다. %s.",  -- 1787
+        "%s 배울 수 있습니다(%d부터).",  -- 1788
+        "%s 배울 수 있습니다.",  -- 1789
+        "직접 채집: %s 기술로 얻을 수 있습니다.",  -- 1790
+        "상인에게 구입: %s.",  -- 1791
+        "상인에게 구입하세요.",  -- 1792
+        "경매장에서 구입하세요 (마지막 확인: 개당 %s).",  -- 1793
+        "경매장에서 구입하세요.",  -- 1794
+        "%s: 가방 %d, 은행 %d, 제작당 %d",  -- 1795
+        "이제 회색이라 숙련도가 오르지 않습니다. %s 재료로 만드세요.",  -- 1796
+        "가이드는 이 구간을 %s 채집으로 올립니다.",  -- 1797
+        "%s: 최대 %d개면 %d에 도달합니다. 보유 %d개, 최대 %d개 더 필요합니다.",  -- 1798
+        "용도: %s",  -- 1799
+        "%s(으)로 만드는 것보다 사는 편이 쌉니다",  -- 1800
+        "%s(으)로 제작",  -- 1801
+        "멘토: 은행 재료로 만들 수 있는 것",  -- 1802
+        "은행 재료로 만들 수 있는 것",  -- 1803
+        "은행에 있는 것으로 더 만들 수 있는 것이 없습니다.",  -- 1804
+        "은행까지 세면 %d개를 만들 수 있고, 그중 %d개는 은행 덕분입니다.",  -- 1805
+        "멘토: %s %d > %d",  -- 1806
+        "멘토",  -- 1807
+        "숙련도 계획",  -- 1808
+        "%s 재료로 제작",  -- 1809
+        "또는",  -- 1810
+        "%s 채집",  -- 1811
+        "최대 x%d",  -- 1812
+        "최대 %d",  -- 1813
+        "숨기기",  -- 1814
+        "계획",  -- 1815
+        "이것 파밍",  -- 1816
+        "모두 파밍",  -- 1817
+        "은행 포함",  -- 1818
+        "계획 사용",  -- 1819
+        "두 번 누르면 숨김",  -- 1820
+        "입어 볼 것이 없습니다.",  -- 1821
+        "파밍 목록에 %d개 추가했습니다.",  -- 1822
+        "부족한 것이 없습니다: 필요한 것을 모두 가지고 있습니다.",  -- 1823
+        "전문 기술 창을 열면 계획을 세웁니다.",  -- 1824
+        "멘토 (숙련 계획): 표시 / 숨기기",  -- 1825
+        "마지막으로 연 전문 기술 창의 숙련 계획을 컨트롤러 버튼과 함께 표시합니다",  -- 1826
+        "퀘스트 왼쪽",  -- 1827
+        "퀘스트 오른쪽",  -- 1828
+        "퀘스트 아래",  -- 1829
+        "파밍 목록이 가득 찼습니다.",  -- 1830
+        "파밍 목록: %s, %d개 원함.",  -- 1831
+        "파밍",  -- 1832
+        "%d개 더",  -- 1833
+        "아직 파밍할 것이 없습니다.",  -- 1834
+        "한 묶음 더",  -- 1835
+        "빼기",  -- 1836
+        "비우기",  -- 1837
+        "완료",  -- 1838
+        "파밍 목록을 모두 비울까요?",  -- 1839
+        "파밍 목록: 선택 / 완료",  -- 1840
+        "파밍 목록: 가리킨 아이템 추가",  -- 1841
+        "파밍 목록에 없습니다.",  -- 1842
+        "파밍 목록이 비었습니다.",  -- 1843
+        "파밍 목록: 위치",  -- 1844
+        "파밍 목록을 퀘스트 목록의 왼쪽, 오른쪽 또는 퀘스트 아래에 둡니다",  -- 1845
+        "퀘스트 목록 옆의 파밍 목록: 컨트롤러로 선택; add <아이템> [수량], remove <아이템>, clear, 또는 위치는 left / right / bottom",  -- 1846
+        "위협 수준 백분율",  -- 1847
+        "대상 프레임과 이름표의 위협 아이콘 옆에 내 위협 비율을 숫자로 표시",  -- 1848
+        "체력 수치",  -- 1849
+        "남은 생명력을 줄여서(12.3k) 바에 표시 (소형 이름표에는 표시 안 함: 백분율로 충분)",  -- 1850
+        "내 약화 효과",  -- 1851
+        "대상 이름 위에 내 약화 효과와 남은 시간 표시",  -- 1852
+        "모두의 디버프",  -- 1853
+        "내 것만이 아니라 모두의 디버프 중 게임이 이름표용으로 표시하는 것",  -- 1854
+        "적 버프",  -- 1855
+        "적의 약화 효과 옆에 강화 효과: 중요한 것(중요, 격노, 또는 내가 해제하거나 훔칠 수 있는 것)만, 또는 중요한 효과만 표시가 꺼져 있으면 전부",  -- 1856
+        "군중 제어 아이콘",  -- 1857
+        "유닛이 기절, 이동 불가, 공포 상태일 때 남은 시간과 함께 표시되는 큰 아이콘...",  -- 1858
+        "어그로 광채",  -- 1859
+        "이름 뒤의 방패 아이콘과 빛: 나를 공격하는 동안 빨강, 곧 끌어올 때 빨강과 노랑, 잃고 있을 때 노랑과 파랑, 나를 노리지 않을 때 파랑",  -- 1860
+        "퀘스트 표시",  -- 1861
+        "진행 중인 퀘스트에 아직 필요한 대상에 금색 표시를 띄웁니다",  -- 1862
+        "이름표 애니메이션",  -- 1863
+        "이름표가 서서히 나타나고, 체력이 낮으면 숨쉬듯 깜박이고, 군중 제어는 반짝임",  -- 1864
+        "작게",  -- 1865
+        "보통",  -- 1866
+        "크게",  -- 1867
+        "전체 이름",  -- 1868
+        "짧은 이름",  -- 1869
+        "이름 없음",  -- 1870
+        "최소 미니",  -- 1871
+        "이름표 크기",  -- 1872
+        "이름표 막대의 크기: 작고 가늘게, 보통, 또는 크게 (더 넓고 높게)",  -- 1873
+        "이름표의 이름",  -- 1874
+        "생명력 막대가 있는 이름표의 이름: 전체, 줄임, 또는 생략 (대상 프레임에 전체 이름이 표시되며 레벨과 직업 아이콘은 유지됩니다). 막대가 없는 이름표(우호적인 NPC)는 항상 이름을 유지합니다",  -- 1875
+        "이름표 모양",  -- 1876
+        "이름표 설정을 한 번에. 전체: 모두. 최소: 자원 막대, 길드, 칭호 없음, 짧은 이름. 최소 미니: 생명력이 있는 작은 막대, 내 약화 효과와 중요한 강화 효과, 레벨과 직업, 이름 없음 (대상 프레임에 표시). 위협, 군중 제어, 눈에 띄는 시전은 항상 유지됩니다",  -- 1877
+        "플레이어 칭호",  -- 1878
+        "플레이어의 칭호를 이름과 함께 표시",  -- 1879
+        "길드와 NPC 직업",  -- 1880
+        "이름 아래 한 줄: 플레이어의 길드 또는 NPC가 하는 일",  -- 1881
+        "전투 중인 아군 바",  -- 1882
+        "아군 이름표가 해당 대상이 전투 중인 동안 체력, 자원, 시전을 표시",  -- 1883
+        "게임 기본 우호 이름표",  -- 1884
+        "우호 이름표(파티, 다른 플레이어, 우호 NPC)는 게임 기본 모양으로 두고, 우리 이름표는 적에게만",  -- 1885
+        "자원 바",  -- 1886
+        "체력 바 아래의 얇은 마나, 분노 또는 기력 바",  -- 1887
+        "시전 대상",  -- 1888
+        "주문 이름 옆에 표시되는 시전의 대상",  -- 1889
+        "체력 퍼센트",  -- 1890
+        "바에 표시되는 체력 퍼센트",  -- 1891
+        "대상 이름표에 이름 표시",  -- 1892
+        "끄면: 대상의 이름표에 이름과 레벨이 표시되지 않음 (대상 창에 표시됨)",  -- 1893
+        "이름표에 레벨 표시",  -- 1894
+        "적 이름 앞의 레벨, 난이도에 따라 색상 표시",  -- 1895
+        "간략한 이름표",  -- 1896
+        "이름표 너비를 약 절반으로",  -- 1897
+        "강조된 적 시전",  -- 1898
+        "적의 시전이 깜박이고 커지며 완료될 때까지 점점 빠르게 맥동하므로 제때 차단할 수 있습니다",  -- 1899
+        "이름표 직업 아이콘",  -- 1900
+        "아군이든 적이든 플레이어 이름 앞에 직업 아이콘 표시",  -- 1901
+        "NPC 역할 아이콘",  -- 1902
+        "무언가를 제공하는 우호적인 NPC 위에 아이콘 표시: 상인은 가방, 수리하는 대장장이는 모루, 전문기술 상급자는 책... (게임 자체 아이콘이며, 이름표가 가리켜지기를 기다리는 동안에도 보임)",  -- 1903
+        "가리킬 때만 우호적 NPC 표시",  -- 1904
+        "우호적 NPC(상인, 퀘스트 제공자, 마을 주민)의 이름표를 툴팁처럼 가리키고 있을 때만 표시",  -- 1905
+        "상호작용할 수 있는 사물의 이름",  -- 1906
+        "광석, 상자, 명판 등을 마주보는 동안 그 위에 이름 표시 (끄면 이름 없이 둡니다. 게임 자체 안내가 이미 무엇인지 알려 줍니다)",  -- 1907
+        "미니 이름표",  -- 1908
+        "하수인, 동물, 경험치를 주지 않는 회색 적은 작은 이름표: 내 약화 효과가 표시된 가는 바, 이름 없음 (바가 없는 동물은 이름 유지; 이름표 표시 여부는 게임 설정이 결정)",  -- 1909
+        "던전의 파티 이름표: 이름만",  -- 1910
+        "던전이나 공격대 안에서는 게임이 아군 플레이어의 이름표를 직접 그리며 애드온이 바꿀 수 없습니다. 그 안에서는 게임 자체 옵션을 설정해 우리 이름표처럼 바 없이 직업 색상의 이름으로만 표시하고, 전투 중에는 게임의 바가 다시 나타납니다 (전투 중 아군 바가 켜져 있을 때). 나갈 때 모두 원래대로 되돌립니다",  -- 1911
+        "던전의 파티 이름표: 숨김",  -- 1912
+        "던전이나 공격대 안에서 게임의 아군 플레이어 이름표를 완전히 끕니다 (나갈 때 원래 설정대로 되돌립니다)",  -- 1913
+        "대상의 이름에 대해 게임이 제공하는 정보 표시 (문제 해결용)",  -- 1914
+        "화면의 이름표와 우리 모양을 쓰고 있는지 표시 (문제 해결용)",  -- 1915
+        "자, 그럼.",  -- 1916
+        "어이쿠, 이게 다 뭐야.",  -- 1917
+        "어디 보자, 어디 보자...",  -- 1918
+        "엘룬이시여, 인내심을 주소서.",  -- 1919
+        "나루의 이름으로, 이게 무슨 뒤죽박죽이람.",  -- 1920
+        "망할 배낭.",  -- 1921
+        "잘 정돈된 배낭이 가벼운 배낭이지.",  -- 1922
+        "흥. 잡동사니가 너무 많아.",  -- 1923
+        "전부 쓸모없는 짐이군.",  -- 1924
+        "인내하라. 대지모신께서 베푸시리라.",  -- 1925
+        "어이, 뭐가 있나 볼까, 친구?",  -- 1926
+        "이런 어수선함이라니. 품위 없군.",  -- 1927
+        "시간은 금이지. 세어 보자고.",  -- 1928
+        "어수선해. 이래선 안 되지.",  -- 1929
+        "너무 무거워. 바람은 가벼운 길손을 좋아해.",  -- 1930
+        "그래, 이 정도면 됐어.",  -- 1931
+        "엘룬께 감사를.",  -- 1932
+        "빛이 베푸시리라.",  -- 1933
+        "흠. 이 정도면 충분해.",  -- 1934
+        "흠. 싸우기엔 충분해.",  -- 1935
+        "가볍게 다니니 좋군.",  -- 1936
+        "봐줄 만하군. 겨우.",  -- 1937
+        "전부 목록에 올렸군. 좋아.",  -- 1938
+        "바람이 좋아할 만큼 가볍군. 좋아.",  -- 1939
+        "빈칸이 하나도 없어. 잡동사니를 팔면 %s: 팔아야 자리가 생기지.",  -- 1940
+        "빈칸이 하나도 없어. 길에서 안 쓸 건 은행에 맡겨 두자.",  -- 1941
+        "잡동사니 %d개, 여기선 %s. X는 고른 것을 팔고, 똑똑한 판매는 전부 팔아.",  -- 1942
+        "이 중 %d개는 은행에 둘 것: 은행에 같은 게 더 있거나 내가 표시해 뒀지. 보관을 누르면 넣어 둬.",  -- 1943
+        "빈칸이 %d개뿐이야. 잡동사니는 어느 상인한테든 %s는 받겠어.",  -- 1944
+        "빈칸이 %d개뿐이야. 몇 개는 팔거나 은행에 맡길 때야.",  -- 1945
+        "지난번 이후 새로 생긴 것: %d개. 금색 점이 표시돼 있어.",  -- 1946
+        "팔 만한 것: %d개. 판매 필터에 모여 있고, 툴팁마다 어디서 제일 비싸게 팔리는지 나와.",  -- 1947
+        "잡동사니 %d개, %s 가치. 다음 상인한테 넘기자.",  -- 1948
+        "꼭 필요한 것만 있어. 팔 만한 건 없어.",  -- 1949
+        "다 정리됐고, 빈칸은 %d개.",  -- 1950
+        "장비 수리 끝났소: %s.",  -- 1951
+        "%s면 장비를 고쳐 주겠소. 부서진 장비는 방어도도 능력치도 주지 않소.",  -- 1952
+        "가방이 꽉 찼구려. 물건 %d개를 %s에 사겠소: 똑똑한 판매를 누르면 다시 자리가 생기오.",  -- 1953
+        "%s 주겠소, 물건 %d개에: 잡동사니와 경매장에서 더 받지 못할 것들이오. 똑똑한 판매면 끝이오.",  -- 1954
+        "경매장이 원하는 %d개는 가지고 있으시오: 나보다 %s 더 쳐 주니까.",  -- 1955
+        "가방이 꽉 찼구려. 사기 전에 뭐라도 파시오.",  -- 1956
+        "가방에 내가 후하게 쳐 줄 물건은 없구려. 내 물건이나 구경하시오.",  -- 1957
+        "가지고 계신 것 중 %d개는 여기 둘 물건입니다: 같은 게 더 보관돼 있거나 표시해 두셨지요. 보관을 누르시면 넣어 드립니다.",  -- 1958
+        "지니신 물건 %d종을 더 보관하고 있습니다. 꺼내기로 떠나기 전에 가방을 채우세요.",  -- 1959
+        "가방이 거의 찼습니다. 길에서 안 쓰실 건 제게 맡기세요.",  -- 1960
+        "모두 안전하게 맡아 두었습니다. 가방엔 빈칸이 %d개 있습니다.",  -- 1961
+        "오늘은 온 게 없네요. 두 번이나 확인했어요.",  -- 1962
+        "편지 %d통이 왔어요. 첨부물은 없으니 편할 때 읽으세요.",  -- 1963
+        "편지 %d통이 왔어요. 안에 든 것: %s.",  -- 1964
+        "모두 받기로 한 번에 비울 수 있어요.",  -- 1965
+        "착불 편지: %d통. 그건 직접 열고 값을 치르세요.",  -- 1966
+        "가방이 꽉 찼어요: 물건은 편지 안에서 기다립니다.",  -- 1967
+        "어디로 가시겠소? 장소를 가리키면 얼마나 걸리는지 알려 주겠소.",  -- 1968
+        "%s: 지도로 보면 약 %s. 아직 그 길은 날아 본 적이 없소.",  -- 1969
+        "%s: 지난번 비행으로 보면 약 %s.",  -- 1970
+        "%s: 아직은 얼마나 걸릴지 모르겠소. 한 번 날아 보면 알게 될 거요.",  -- 1971
+        "%d마리나 놓쳤군. 이 물엔 내 실력이 모자라: 미끼도 좋고, 더 좋은 낚싯대도 도움이 돼.",  -- 1972
+        "바늘에 미끼가 없네. 미끼는 기술을 올려 줘서 덜 놓치게 돼.",  -- 1973
+        "미끼가 거의 다 됐어. 새로 달면 기술이 유지되지.",  -- 1974
+        "여기서 아직 못 낚은 물고기: %d종. 계속 던지자.",  -- 1975
+        "이 물의 물고기는 다 낚았어. 그럼 새로운 곳으로.",  -- 1976
+        "아직 낚은 게 없어. 물마다 첫 물고기는 여기 적히지.",  -- 1977
+        "낚은 종류: %d. 물마다 몇 종이 더 숨어 있어: 낚시 패널에 거기서 못 낚은 건 ?로 나와.",  -- 1978
+        "낚은 종류: %d. 물마다 사는 물고기가 따로 있어.",  -- 1979
+        "불가에서 푹 쉬었어: 처치로 얻는 다음 경험치 %d은 두 배야.",  -- 1980
+        "쌓아 둔 휴식이 없어. 여관이나 도시에서 하룻밤 자면 한동안 처치 경험치가 두 배야.",  -- 1981
+        "“%s”",  -- 1982
+        "어이쿠, 이게 뭐람?",  -- 1983
+        "빛이여, 처음 보는 녀석이네!",  -- 1984
+        "어이쿠, 넌 또 뭐냐?",  -- 1985
+        "그렇지, 새 발견이야!",  -- 1986
+        "우와! 새 표본이다!",  -- 1987
+        "흥미진진한데! 설명서도 딸려 오나?",  -- 1988
+        "엘룬의 빛이여, 너는 무엇이냐?",  -- 1989
+        "깊은 물은 아직도 내게 보여 줄 것이 있구나.",  -- 1990
+        "빛이 내게 새로운 것을 보여 주시는군요!",  -- 1991
+        "아! 우린 초면이구나, 꼬마야.",  -- 1992
+        "흐음. 이건 모르는 놈인데.",  -- 1993
+        "이런, 이런. 새 손님이군.",  -- 1994
+        "아, 새 친구로군! 어서 와, 어서 와.",  -- 1995
+        "연못마다 놀랄 거리가 하나씩 있지.",  -- 1996
+        "하! 새 적수군. 싸움은 짧겠어.",  -- 1997
+        "정령이여, 이게 대체 뭐요?",  -- 1998
+        "깊은 곳에서 끌려 나왔군. 그 기분 알지.",  -- 1999
+        "새 얼굴이네. 진정해, 죽어 있는 것도 그리 나쁘지 않아.",  -- 2000
+        "물에서 온 새 얼굴이구나. 반갑다, 꼬마야.",  -- 2001
+        "대지모신께서는 아직도 내게 보여 주실 것이 있군.",  -- 2002
+        "내 바늘에 너 같은 놈은 첨이여, 몬!",  -- 2003
+        "로아가 이번엔 뭘 보내시는 겨?",  -- 2004
+        "오? 처음 보는 거로군.",  -- 2005
+        "참 이국적이야. 그리고 참 축축해.",  -- 2006
+        "새 상품이다! 얼마나 받을 수 있으려나?",  -- 2007
+        "처음 보는 거야. 남들이 알 필요는 없지.",  -- 2008
+        "지금까지는 기록에 없었지. 내가 바로잡아야겠어.",  -- 2009
+        "새 표본이로군. 기록 보관소에서 탐낼 거야.",  -- 2010
+        "아직 모르는 것이군. 바람은 지금도 가르쳐 주는구나.",  -- 2011
+        "바람이 알맞은 물가로 이끌어 줬어.",  -- 2012
+        "이거면 온 마을이 배불리 먹겠네!",  -- 2013
+        "이건 임금님 밥상에 올려도 되겠어!",  -- 2014
+        "어이쿠, 저 크기 좀 보게!",  -- 2015
+        "모루를 걸고, 이건 박물관감이야!",  -- 2016
+        "놀라워! 내 저울은 이런 걸 재라고 만든 게 아닌데!",  -- 2017
+        "신기록이다! 더 큰 그물이 필요하겠어!",  -- 2018
+        "엘룬의 빛이 내게 미소 짓는군.",  -- 2019
+        "훌륭한 생명체야. 당연히 내게 올 수밖에.",  -- 2020
+        "나루의 이름으로, 장엄하군요!",  -- 2021
+        "큰 선물이로군요. 감사드립니다.",  -- 2022
+        "맙소사, 괴물이잖아!",  -- 2023
+        "이런 게 제대로 된 수확이지.",  -- 2024
+        "허허! 이 한 마리로도 잔치가 되겠어!",  -- 2025
+        "참고 기다리면 뭐가 오는지 보라고!",  -- 2026
+        "상대할 만한 놈이었다!",  -- 2027
+        "명예롭게 싸웠다. 우릴 든든히 먹여 줄 거다.",  -- 2028
+        "이런. 하마터면 뭔가 느낄 뻔했네.",  -- 2029
+        "이것 봐. 저 아래서 아주 잘 지냈던 모양이야.",  -- 2030
+        "오늘은 대지모신께서 너그러우시군.",  -- 2031
+        "이럴 땐 조용히 평온초 한 대 피워야지.",  -- 2032
+        "우와, 몬! 겁나게 크구먼!",  -- 2033
+        "로아가 인심 썼어. 대신 뭘 달라 할 겨.",  -- 2034
+        "이 정도는 돼야 내게 어울리지.",  -- 2035
+        "훌륭해. 당연히.",  -- 2036
+        "짤랑! 저 크기 좀 봐!",  -- 2037
+        "내가 얘기할 땐 두 배는 더 커져 있을걸!",  -- 2038
+        "비범하군. 정령이 건네줄 필요도 없었어.",  -- 2039
+        "놀랍군. 우리 학자들이 부러워하겠어.",  -- 2040
+        "큰 선물이야! 이번엔 바람에게 빚을 졌어.",  -- 2041
+        "저것 좀 봐! 이런 빚은 기꺼이 갚지.",  -- 2042
+        "이걸로 끝이다!",  -- 2043
+        "빛께서 우리와 함께하신다!",  -- 2044
+        "하! 쓰러져서 일어나지 마!",  -- 2045
+        "이건 맥주 한 순배 돌릴 일이지!",  -- 2046
+        "가설 입증: 우리가 이긴다!",  -- 2047
+        "실험 끝! 폭발은 거의 없었어!",  -- 2048
+        "엘룬의 빛이 너를 심판했다.",  -- 2049
+        "끝났다. 의심할 여지는 애초에 없었지.",  -- 2050
+        "빛이 승리합니다!",  -- 2051
+        "끝났습니다. 다시는 누구도 괴롭히지 않기를.",  -- 2052
+        "이번엔 일어나지 마.",  -- 2053
+        "사냥 끝.",  -- 2054
+        "좋은 싸움이었어! 자, 배고픈 사람?",  -- 2055
+        "숨을 내쉬어. 끝났어.",  -- 2056
+        "승리다! 록타르!",  -- 2057
+        "잘 싸웠다. 명예롭게 죽어라.",  -- 2058
+        "그대로 죽어 있어. 우리 중엔 그러지도 못한 이들이 있어.",  -- 2059
+        "저세상에 온 걸 환영해. 냄새는 곧 익숙해져.",  -- 2060
+        "이제 선조들과 함께 걸으라.",  -- 2061
+        "끝났다. 이 땅을 쉬게 하자.",  -- 2062
+        "누워 있어, 몬! 네 나쁜 주주도 가져가!",  -- 2063
+        "로아가 다 보셨어. 맘에 드셨길 비네.",  -- 2064
+        "완벽해. 예상대로야.",  -- 2065
+        "지루하긴. 다음은?",  -- 2066
+        "하! 방금 그거 봤어?",  -- 2067
+        "몸집은 작아도 마무리는 크게!",  -- 2068
+        "실력과 학문. 그 밖엔 아무것도 필요 없었어.",  -- 2069
+        "우리 힘만으로 해낼 수 있다는 또 하나의 증거야.",  -- 2070
+        "바람이 우리와 함께했어. 빚을 진 거야.",  -- 2071
+        "끝났어. 바람의 몫은 바람에게 줘.",  -- 2072
+        "빛이여, 이것 좀 보게!",  -- 2073
+        "이거면 겨울은 거뜬히 나겠어!",  -- 2074
+        "어이쿠, 이건 제법 보물이구먼!",  -- 2075
+        "그렇지, 파 본 보람이 있어!",  -- 2076
+        "우와, 안에 뭐가 있지? 뭐가 있지?",  -- 2077
+        "수수께끼 상자다! 내가 제일 좋아하는 거!",  -- 2078
+        "남들이 잃은 것을 엘룬께서 드러내시는군.",  -- 2079
+        "잘 숨겼어. 충분하진 않았지만.",  -- 2080
+        "뜻밖의 축복이군요!",  -- 2081
+        "누군가의 상실이지요. 좋은 데 쓰이기를.",  -- 2082
+        "흐음. 냄새로 알아챘지.",  -- 2083
+        "숨길 만한 게 뭐였는지 보자고.",  -- 2084
+        "와, 선물이다! 내 거야?",  -- 2085
+        "상자마다 이야기가 하나씩 있지. 간식이 든 것도 있고.",  -- 2086
+        "전리품! 좋다.",  -- 2087
+        "가져라. 두고 간 놈은 지키지 못한 거다.",  -- 2088
+        "전 주인은 불평이 없네.",  -- 2089
+        "고인께서 주신 선물이군. 사양하진 않겠어.",  -- 2090
+        "필요한 만큼만 가져가자.",  -- 2091
+        "이걸 두고 간 이에게 평안이 있기를.",  -- 2092
+        "우와, 번쩍이네! 저주만 안 걸렸으면 좋겠구먼, 몬.",  -- 2093
+        "공짜로 보물 두고 가는 놈은 없어. 뒤 조심혀.",  -- 2094
+        "드디어 안목 있는 물건이군.",  -- 2095
+        "먼지투성이네. 그래도 가져가지.",  -- 2096
+        "대박! 아니... 아주 소박한 발견이야.",  -- 2097
+        "발견 수수료는 전부 다!",  -- 2098
+        "남들은 잃었고, 눈 밝은 이는 되찾지.",  -- 2099
+        "덜떨어진 탐색자들이 뭘 놓쳤는지 보자고.",  -- 2100
+        "바람이 이끄니, 저것 좀 봐!",  -- 2101
+        "길에서 만난 선물이야. 잊지 말고 보답해야지.",  -- 2102
+        "어디서 났는지 기억해 둬야지.",  -- 2103
+        "일지에 한 쪽이 더 늘었군.",  -- 2104
+        "제 종치고는 묵직해. 잘 먹고 지냈나 봐.",  -- 2105
+        "큰 놈이야. 제대로 버티더라.",  -- 2106
+        "저만한 크기는 흔치 않지.",  -- 2107
+        "팔이 먼저 알아차렸어.",  -- 2108
+        "미끼값도 겨우 하겠네. 친구들한텐 더 컸다고 해도 돼.",  -- 2109
+        "작은 놈이야. 한 철만 더 있었으면 제법이었을 텐데.",  -- 2110
+        "작아도 한 마리는 한 마리지.",  -- 2111
+        "물고기라기보단 가능성이야.",  -- 2112
+        "도미는 턱이 대단해. 바늘 뺄 때 손가락 조심해야지.",  -- 2113
+        "메기는 수염으로 바닥을 더듬어. 흙탕물쯤은 문제도 아니지.",  -- 2114
+        "장어는 온통 근육과 점액이야. 바늘에서 빼는 것도 한바탕 싸움이지.",  -- 2115
+        "연어는 물살을 거슬러 헤엄쳐. 고집일까, 집 가는 길을 아는 걸까?",  -- 2116
+        "송어는 차고 맑고 흐르는 물을 좋아하고, 그림자에도 놀라.",  -- 2117
+        "대구는 정직한 먹거리야. 담백하고 든든하고, 절이면 오래 가.",  -- 2118
+        "고등어가 한 마리 있으면 대개 떼가 있지.",  -- 2119
+        "다랑어는 빠르라고 생긴 놈이야. 끝까지 당기더라.",  -- 2120
+        "잔챙이지. 그래도 한 팬 가득이면 한 끼는 돼.",  -- 2121
+        "가재는 미끼를 문다기보다 붙들고 안 놓는 거야.",  -- 2122
+        "오징어네. 먹물 조심.",  -- 2123
+        "농어는 거세게 버티고 틈만 나면 뛰어올라.",  -- 2124
+        "이 녀석들은 잔잔한 물에만 있어. 남들이 모르는 걸 아는 걸까?",  -- 2125
+        "이런 놈의 힘은 낚싯줄 끝에서 알게 되지.",  -- 2126
+        "낚싯줄이 물에 있는 동안은 달리 정할 게 없어.",  -- 2127
+        "여기 얼마나 서 있었지?",  -- 2128
+        "잔잔한 물. 생각할 시간이야.",  -- 2129
+        "저 아래엔 또 뭐가 있을까.",  -- 2130
+        "이 자리에서 또 누가 낚싯줄을 드리웠을까?",  -- 2131
+        "한 번 더 던질까, 다시 길을 갈까?",  -- 2132
+        "물고기는 아니네. 누가 찾고 있을지도 몰라.",  -- 2133
+        "물은 별걸 다 돌려주는군.",  -- 2134
+        "저 아래 꽤 오래 있었나 봐.",  -- 2135
+        "노리던 건 아닌데. 어쩌다 저 아래까지 갔을까?",  -- 2136
+        "누군가 두고 갔네. 다시 올 생각이었을까?",  -- 2137
+        "누가 챙겨 둔 걸까, 그 사람은 어떻게 됐을까?",  -- 2138
+        "이건 여기 얼마나 있었을까?",  -- 2139
+        "아직 주인이 있는 물건일까?",  -- 2140
+        "닫힌 뚜껑은 하나하나가 다 물음이지.",  -- 2141
+        "멈춰 설 만했어.",  -- 2142
+        "왜 이런 걸 두고 갔을까?",  -- 2143
+        "분명 누군가 애타게 찾았을 거야.",  -- 2144
+        "바닥에서 올라온 거네. 누가 떨어뜨렸을까?",  -- 2145
+        "낚싯줄에 상자라니. 안에 뭐가 들었을까?",  -- 2146
+        "비가 오려나 봐. 한 시간 안에 길이 진창이 되겠어.",  -- 2147
+        "첫 빗방울이다. 어디선가 농부 하나는 반기겠지.",  -- 2148
+        "비다. 갑자기 온통 젖은 흙냄새야.",  -- 2149
+        "비가 오기 시작했네. 이런 데서 비 피할 지붕이 있는 사람이 있을까?",  -- 2150
+        "나뭇잎 위로 비가 떨어지고, 이내 다른 모든 것 위로도.",  -- 2151
+        "폭우네. 빗소리에 아무것도 안 들려.",  -- 2152
+        "비가 억수같이 쏟아져. 길마다 개울이 됐어.",  -- 2153
+        "금세 흠뻑 젖었어. 오늘 밤 이 가방 속에 마른 게 남아 있을까?",  -- 2154
+        "제대로 된 폭풍이야. 짐승들도 다 조용해졌어.",  -- 2155
+        "눈이 사뿐히 내려. 세상이 그 아래서 고요해져.",  -- 2156
+        "소매에 눈송이가. 하나하나 모양이 다 다르다던데.",  -- 2157
+        "눈이 온다. 이제 발자국 쫓기가 쉽겠어. 내 발자국도 마찬가지고.",  -- 2158
+        "바람에 눈이 섞였어. 여긴 밤에 얼마나 추워질까?",  -- 2159
+        "눈이 내려. 눈에 덮이니 모든 게 새것 같아.",  -- 2160
+        "진짜 눈보라야. 몇 걸음 앞도 안 보여.",  -- 2161
+        "눈이 옆으로 몰아쳐. 여기선 다들 어디서 피하지?",  -- 2162
+        "사방이 하얘. 길이 어느 쪽이었더라?",  -- 2163
+        "바람에 모래가 섞였어. 어디든 다 파고들어.",  -- 2164
+        "모래폭풍이 몰려와. 눈은 내리깔고, 입은 다물고.",  -- 2165
+        "벌써 이 사이에 모래가 씹혀. 여기 사람들은 어떻게 견디지?",  -- 2166
+        "지평선이 갈색이 됐어. 모래가 온다.",  -- 2167
+        "비가 그쳤어. 온통 물방울이 맺혀 반짝여.",  -- 2168
+        "날이 갠다. 공기에서 씻긴 냄새가 나.",  -- 2169
+        "비가 끝났어. 이제 웅덩이마다 하늘이 담겼네.",  -- 2170
+        "구름이 걷히고 있어. 실컷 젖었네.",  -- 2171
+        "눈이 그쳤어. 어디에서도 소리 하나 안 나.",  -- 2172
+        "눈이 잦아들었어. 이제 발자국이 다 드러나겠지.",  -- 2173
+        "눈은 더 안 내려. 추위는 그대로지만.",  -- 2174
+        "모래가 가라앉았어. 지평선이 돌아왔네.",  -- 2175
+        "바람이 잦아들었어. 사막 절반이 내 장화에 따라 들어왔네.",  -- 2176
+        "모래폭풍이 지나갔어. 모든 게 한층 더 누레졌어.",  -- 2177
+        "오그리마 바로 밑에 불의 동굴이라니. 위에 사는 이들은 생각이나 해 봤을까?",  -- 2178
+        "불타는 칼날단이 이 아래 자리를 잡았어. 머리 위엔 도시가 통째로 있는데.",  -- 2179
+        "데피아즈단이 낡은 광산을 은신처로 만들었어. 배 한 척 들어갈 자리까지.",  -- 2180
+        "그렇게 파 내려간 곳이 결국 데피아즈단의 소굴이 됐군.",  -- 2181
+        "한 드루이드가 에메랄드의 꿈으로 이 땅을 치유하러 왔었지. 어떻게 됐는지는 이 동굴이 말해 줘.",  -- 2182
+        "메마른 불모의 땅 밑에 이렇게 물이 많다니. 여기서 치유를 시작하려 한 것도 무리는 아니야.",  -- 2183
+        "아루갈이 늑대인간을 소환했고, 놈들이 이 성채를 덮쳤지.",  -- 2184
+        "은빛소나무 숲의 성 하나가 통째로 늑대인간 차지라니.",  -- 2185
+        "한때는 엘룬의 신전이었지. 물과 더 나쁜 것들이 차지하기 전까지는.",  -- 2186
+        "황혼의 망치단은 모일 곳으로 가라앉은 신전을 골랐어. 밝은 데는 절대 안 고르지.",  -- 2187
+        "스톰윈드 한복판의 감옥을 죄수들이 차지하다니.",  -- 2188
+        "바로 위에 평범한 거리가 있다고 생각하면 묘해.",  -- 2189
+        "노움들은 여기서 도시를 통째로 잃었어. 부서진 기계 하나하나가 누군가의 작품이었지.",  -- 2190
+        "트로그가 아래에서 올라왔고, 그들을 막으려던 것이 도시를 오염시켰어.",  -- 2191
+        "가시멧돼지에게 이 가시덤불은 성지야. 이렇게 들어서는 우리가 어떻게 보일까?",  -- 2192
+        "반신 아가마간이 쓰러진 자리에서 이 가시가 자랐다고 하지.",  -- 2193
+        "또 가시멧돼지의 가시덤불이군. 그 사이에서 죽은 자들이 꿈틀대. 스컬지가 여기까지 왔어.",  -- 2194
+        "누군가 가시멧돼지의 성지에서 죽은 자를 일으켜 왔어.",  -- 2195
+        "붉은십자군은 스컬지와 싸우려고 일어섰지. 언제부터 모두에게서 스컬지를 보게 됐을까?",  -- 2196
+        "이 전당은 어느 예배당 못지않게 웅장해. 지금은 여기서 무슨 설교를 할까?",  -- 2197
+        "티탄은 지금의 어느 왕국보다도 훨씬 전에 이곳을 떠났어. 그 뒤로 누가 이곳을 지나갔을까?",  -- 2198
+        "드워프들은 자기들이 어디서 왔는지 알아내려고 여길 파 왔어.",  -- 2199
+        "성난모래부족은 셀 수도 없는 모래 폭풍을 견디며 이 도시를 지켜 왔어.",  -- 2200
+        "타나리스 한복판의 트롤 도시인데, 사막은 아직도 이곳을 삼키지 못했어.",  -- 2201
+        "켄타우로스에게 이곳은 성지야. 그들의 이야기가 이 아래에서 시작됐지.",  -- 2202
+        "옛이야기가 맞다면 모든 켄타우로스는 재타르와 테라드라스의 후손이야.",  -- 2203
+        "아탈라이는 학카르를 위해 이 신전을 세웠어. 늪에 가라앉은 데는 까닭이 있지.",  -- 2204
+        "녹색용군단이 이곳을 가라앉혔고, 지금도 지켜보고 있어.",  -- 2205
+        "산속에 검은무쇠의 도시가 통째로 있다니. 길을 다 익히려면 얼마나 걸릴까?",  -- 2206
+        "이 아래에서 검은무쇠는 좋든 싫든 라그나로스를 따라야 해.",  -- 2207
+        "오크와 검은용이 모두 같은 산을 원하는군.",  -- 2208
+        "이 위에선 렌드 블랙핸드가 대족장을 자처해. 모든 오크가 동의하진 않겠지.",  -- 2209
+        "한때는 나이트 엘프의 도시였지. 남은 자리엔 오우거와 사티로스가 눌러앉았어.",  -- 2210
+        "그 옛 학문의 터에 이제는 오우거가 왕을 세웠군.",  -- 2211
+        "카엘 다로우 아래의 강령술 학교라. 이런 수업엔 누가 지원할까?",  -- 2212
+        "이 땅은 한때 바로브 가문의 것이었어. 지금 모습을 보면 뭐라고 할까?",  -- 2213
+        "한때는 살아 있는 도시였어. 아서스가 다시는 그럴 수 없게 만들었지.",  -- 2214
+        "도시 일부는 아직도 불타고 있어. 어떤 이야기는 끝나지 않고 잦아든 채 타오르지.",  -- 2215
+        "온통 불길이고, 그 한가운데에 라그나로스가 있어.",  -- 2216
+        "검은용이 둥지를 점잖게 내줄 리 없지.",  -- 2217
+        "어둠 속에서 기다리는 것이 하나 줄었군.",  -- 2218
+        "무엇을, 누구를 위해 지키고 있었을까?",  -- 2219
+        "그리워할 누군가가 있을까?",  -- 2220
+        "저 이야기는 여기서 끝이군. 어떻게 시작됐을까?",  -- 2221
+        "%s. 찬찬히 둘러볼 만한 곳이야.",  -- 2222
+        "%s. 누가 여길 집이라 부를까, 살기는 어떨까?",  -- 2223
+        "%s. 눈을 크게 떠야지. 어느 곳이나 나름의 골칫거리가 있으니.",  -- 2224
+        "%s. 이런 곳엔 어떤 이야기가 전해질까?",  -- 2225
+        "“%s”, 끝냈어. 단순한 심부름은 아니었지.",  -- 2226
+        "“%s”, 마무리했어. 치른 값만큼의 일이었을까?",  -- 2227
+        "“%s”, 마쳤어. 누군가의 하루가 나아졌겠지.",  -- 2228
+        "“%s”, 끝냈어. 이제 그들은 어떻게 될까.",  -- 2229
+        "이걸로 내 일지에 같은 게 %d개야.",  -- 2230
+        "내 일지에 같은 게 처음 오른 곳은 여기였지: %s.",  -- 2231
+        "같은 것 중 가장 무거운 건 아직도 %s짜리야. 낚은 곳: %s.",  -- 2232
+        "이 물가에 온 뒤로 같은 게 벌써 %d개째야.",  -- 2233
+        "여기서 시작한 뒤로 %d마리를 놓쳤어. 이번 건 안 놓쳤지.",  -- 2234
+        "일지의 %d번째 수확이야.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "내 일지에 새로 올릴 거야.",  -- 2238
+        "지금까지 최고는 %s였어.",  -- 2239
+        "세기 시작한 뒤로 이런 발견이 %d번째야.",  -- 2240
+        "%s, 쓰러졌다.",  -- 2241
+        "또 %s. 이걸로 %d번째야.",  -- 2242
+        "아는 싸움이야. 이걸로 %d번째야.",  -- 2243
+        "오늘 아까",  -- 2244
+        "어제",  -- 2245
+        "며칠 전",  -- 2246
+        "일주일쯤 전",  -- 2247
+        "몇 주 전",  -- 2248
+        "몇 달 전",  -- 2249
+        "다시 %s. 마지막으로 온 건 %s였다.",  -- 2250
+        "또 %s. 마지막으로 여기 있었던 건 %s.",  -- 2251
+        "다시 여기, %s. 마지막으로 지나간 건 %s.",  -- 2252
+        "다시 %s. 마지막으로 온 건 %s였고, 그때는 %d레벨이었다.",  -- 2253
+        "또 %s. 마지막으로 여기 있었던 건 %s, %d레벨 때였다.",  -- 2254
+        "그때 여기 사람들 일을 꽤 많이 해 줬다.",  -- 2255
+        "그때 여기 사람들 일을 몇 가지 해 줬다.",  -- 2256
+        "그때 여기 사람들 일을 하나 해 줬다.",  -- 2257
+        "낚시도 한참 했었다.",  -- 2258
+        "%s. 내 일지에 여기서 낚은 기록: %d개.",  -- 2259
+        "%s: 세기 시작한 뒤로 여기서 끝낸 일이 %d건.",  -- 2260
+        "내 캐릭터의 한마디",  -- 2261
+        "가끔 캐릭터가 낚은 것, 상자, 던전 우두머리, 새로운 장소, 날씨 변화, 끝낸 퀘스트에 대해 한마디 해요. 종족 말투로 소리 내어 말하거나, 담담한 말로 속으로 생각해요. 화면에만 보이고 대화창에는 절대 올라가지 않으며 전투 중에는 나오지 않아요. 내레이션이 켜져 있어야 해요",  -- 2262
+        "%d 흡수",  -- 2263
+        "오른쪽 목록",  -- 2264
+        "가운데에 하나씩",  -- 2265
+        "치명타 치유 %d회",  -- 2266
+        "치명타 %d회",  -- 2267
+        "심판",  -- 2268
+        "큰 순간: 위치",  -- 2269
+        "캐릭터 오른쪽 재사용 대기시간 알림 바로 위의 블록(최신이 알림에 가장 가깝고, 이전 것은 흐려지며 위로 올라감) 또는 가운데에 하나씩",  -- 2270
+        "큰 순간이 어떻게 보이고 느껴지는지 보여줌",  -- 2271
+        "이야기는 지금은 영어로만 쓰여 있습니다.",  -- 2272
+        "이야기가 꺼져 있습니다: /cchud stories on (내레이션도 켜져 있어야 합니다).",  -- 2273
+        "이야기는 전투가 끝난 뒤에 이어집니다.",  -- 2274
+        "지금은 떠오르는 이야기가 없습니다.",  -- 2275
+        "이야기를 30분 미뤘습니다. /cchud story 로 더 일찍 들을 수 있습니다.",  -- 2276
+        "이야기: 멈춤, 계속, 또는 지금 하나 듣기",  -- 2277
+        "이야기: 지금은 말고",  -- 2278
+        "아직 표시할 만한 것이 나오지 않았습니다.",  -- 2279
+        "표시함: %s",  -- 2280
+        "지금은 이곳에 대해 더 떠오르는 생각이 없습니다.",  -- 2281
+        "이제 이 캐릭터는 어떤 이야기도 들은 적이 없습니다.",  -- 2282
+        "이야기 리허설: 켜짐. 이야기가 훨씬 빨리, 걸어 다닐 때도 나오며, 나중에 다시 읽을 수 있게 하나하나 기록됩니다. /cchud storytest flag <메모> 로 마지막 것을 표시하고, /cchud storytest off 로 끝냅니다.",  -- 2283
+        "이야기 리허설: 꺼짐. 이야기가 평소 속도로 돌아갑니다.",  -- 2284
+        "이야기 리허설이 켜져 있습니다: /cchud storytest off 로 끝냅니다.",  -- 2285
+        "듣고 있는 이야기를 멈추거나 이어 갑니다. 없으면 지금 하나를 들려줍니다",  -- 2286
+        "듣고 있는 이야기를 멈추고 이야기를 30분 미룹니다",  -- 2287
+        "이야기 시험해 보기: 훨씬 빨리, 걸어 다닐 때도, 하나하나 기록. here: 지금 이곳에 대한 생각; flag <메모>: 마지막 것 표시; reset: 모두 다시 듣기",  -- 2288
+        "다음 보상 중 하나를 선택하세요:",  -- 2289
+        "보상",  -- 2290
+        "작별 인사",  -- 2291
+        "확인",  -- 2292
+        "수락",  -- 2293
+        "거절",  -- 2294
+        "필요한 아이템:",  -- 2295
+        "계속",  -- 2296
+        "퀘스트 완료",  -- 2297
+        "먼저 보상을 선택하세요.",  -- 2298
+        "일시 정지",  -- 2299
+        "다음",  -- 2300
+        "퀘스트 목표",  -- 2301
+        "경험치 %d",  -- 2302
+        "재개",  -- 2303
+        "수집함",  -- 2304
+        "다른 아이템으로 수집함",  -- 2305
+        "아직 수집하지 않음",  -- 2306
+        "외형",  -- 2307
+        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2308
+        "수집품을 살펴보는 중...",  -- 2309
+        "의상이 원래대로 돌아왔습니다.",  -- 2310
+        "%s: %d/%d개 조각 적용.",  -- 2311
+        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2312
+        "완성한 세트 1개",  -- 2313
+        "조각을 가진 세트 1개",  -- 2314
+        "완성한 세트 %d개",  -- 2315
+        "조각을 가진 세트 %d개",  -- 2316
+        "착용할 수 없음",  -- 2317
+        "없음",  -- 2318
+        "조각 %d개 모두",  -- 2319
+        "%d/%d개 조각",  -- 2320
+        "없음: %s",  -- 2321
+        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2322
+        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2323
+        "되돌리기",  -- 2324
+        "모든 세트 보기",  -- 2325
+        "완성한 세트만",  -- 2326
+        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2327
+        "삭제",  -- 2328
+        "먼저 사용자 세트에 커서를 올리세요.",  -- 2329
+        "%s  사용자 세트 삭제",  -- 2330
     },
     ptBR = {
         "erro:",  -- 1
@@ -15586,723 +15610,727 @@ local TRANSLATIONS = {
         "O mapa do próprio jogo",  -- 1607
         "Mapa-múndi",  -- 1608
         "Masmorras",  -- 1609
-        "Missão %d",  -- 1610
-        "Chefes",  -- 1611
-        "Missões",  -- 1612
-        "Todas as masmorras",  -- 1613
-        "Clique para ver o mapa",  -- 1614
-        "%d%% de vender",  -- 1615
-        "Vende com certeza (%d%%)",  -- 1616
-        "Isso se vende sozinho (%d%%)",  -- 1617
-        "Acho que vende (%d%%)",  -- 1618
-        "Deve achar comprador (%d%%)",  -- 1619
-        "Meio a meio (%d%%)",  -- 1620
-        "Pode ir pra qualquer lado (%d%%)",  -- 1621
-        "Meio que uma aposta (%d%%)",  -- 1622
-        "Pode ficar parado um tempo (%d%%)",  -- 1623
-        "Eu não contaria com isso (%d%%)",  -- 1624
-        "Chance pequena, amigo (%d%%)",  -- 1625
-        "+%s a mais que um vendedor",  -- 1626
-        "nenhum preço conhecido ainda",  -- 1627
-        "um vendedor paga o mesmo",  -- 1628
-        "anuncie os %d que você carrega",  -- 1629
-        "nenhum com você: faça mais, %s cada depois dos materiais",  -- 1630
-        "nenhum com você: colete mais",  -- 1631
-        "%d de %d leilões vendidos",  -- 1632
-        "cerca de %s ganhos",  -- 1633
-        "Continue vendendo",  -- 1634
-        "Vende devagar",  -- 1635
-        "peça menos, ou anuncie menos de cada vez",  -- 1636
-        "Pare de anunciar",  -- 1637
-        "os depósitos custam mais do que rende",  -- 1638
-        "o resto ainda pode estar à venda",  -- 1639
-        "Cedo demais para dizer",  -- 1640
-        "O Corretor",  -- 1641
-        "Mercado",  -- 1642
-        "cada moeda contada, amigo",  -- 1643
-        "Nada nas suas bolsas pode ser vendido aqui.",  -- 1644
-        "Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.",  -- 1645
-        "Cada visita uma vela: verde fechou mais alto, vermelho mais baixo",  -- 1646
-        "30 dias, o menor do dia: verde sobe, vermelho desce",  -- 1647
-        "Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.",  -- 1648
-        "Só um dia de preços até agora: a linha cresce a cada dia que você visita a casa de leilões.",  -- 1649
-        "Pediria %s cada",  -- 1650
-        "Peço %s cada, %s pelos %d que você solta; %d ficam com você",  -- 1651
-        "Pede %s cada, %s por todos os %d",  -- 1652
-        "Menor",  -- 1653
-        "lido %s",  -- 1654
-        "Usual",  -- 1655
-        "7 dias: de %s a %s",  -- 1656
-        "À venda: %d leilões, %d itens",  -- 1657
-        "cada",  -- 1658
-        "%s cada, %s por todos os %d",  -- 1659
-        "Você anunciou %d aqui, %d leilões vendidos",  -- 1660
-        "Nenhum preço conhecido: leia a Casa de Leilões primeiro.",  -- 1661
-        "%d voltaram sem vender",  -- 1662
-        "Nada nas suas bolsas para vender aqui.",  -- 1663
-        "Hoje nada vende melhor aqui que num vendedor; %d talvez, com paciência.",  -- 1664
-        "O melhor primeiro: %d vendem melhor aqui que num vendedor, mais %d com paciência.",  -- 1665
-        "Bolsas vazias, amigo. Traga algo pra vender.",  -- 1666
-        "Hoje nada aqui bate um vendedor. %d talvez, com um pouco de paciência.",  -- 1667
-        "Nenhum lucro certo nessas bolsas, amigo. %d podem pagar se você esperar.",  -- 1668
-        "O melhor em cima: %d aqui batem qualquer vendedor, %d a mais pros pacientes.",  -- 1669
-        "%d pagam melhor aqui que num vendedor, o melhor primeiro. %d a mais se esperar.",  -- 1670
-        "O topo da pilha paga mais: %d vendas certas, %d a mais se puder esperar.",  -- 1671
-        "Ainda sem preços: %s lê a casa de leilões.",  -- 1672
-        "Preços lidos agora mesmo: %d.",  -- 1673
-        "%d preços, lidos %s.",  -- 1674
-        "%d preços, lidos %s. %s lê de novo.",  -- 1675
-        "Ainda não li o quadro. %s e eu busco todos os preços.",  -- 1676
-        "Nenhum preço ainda, amigo. %s lê o quadro inteiro.",  -- 1677
-        "Preços fresquinhos do quadro, amigo: %d.",  -- 1678
-        "Acabei de ler o quadro: %d preços, ainda quentes.",  -- 1679
-        "%d preços, lidos %s. Tá bom, amigo.",  -- 1680
-        "Última olhada no quadro: %s, %d preços.",  -- 1681
-        "Preços lidos %s, duros como pão velho. %s lê o quadro de novo.",  -- 1682
-        "%d preços, mas lidos %s. %s e eu olho de novo.",  -- 1683
-        "Mostrando também o que você guarda. %s esconde.",  -- 1684
-        "Separados: %d, para suas profissões, seu equipamento e suas marcas. %s mostra.",  -- 1685
-        "O que você guarda também está na lista. %s tira de vista.",  -- 1686
-        "Mostrando o que você guarda também. %s esconde de novo.",  -- 1687
-        "%d guardados: material de profissão, equipamento pra usar, o que você marcou. %s mostra.",  -- 1688
-        "Separei %d pras suas profissões, pra vestir e os marcados. %s se quiser.",  -- 1689
-        "Nada no meu livro em seu nome ainda, amigo. Anuncie daqui e eu faço a conta.",  -- 1690
-        "Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que disso vende.",  -- 1691
-        "Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.",  -- 1692
-        "Suas vendas, o melhor primeiro: %d de %d vendem bem.",  -- 1693
-        "Cerca de %s ganhos ao todo.",  -- 1694
-        "Nada anunciado daqui ainda.",  -- 1695
-        "sem dados",  -- 1696
-        "Venda rápida",  -- 1697
-        "Paciente",  -- 1698
-        "Ler todos os preços",  -- 1699
-        "Ocultar guardados",  -- 1700
-        "Mostrar guardados",  -- 1701
-        "Suas bolsas",  -- 1702
-        "Suas vendas",  -- 1703
-        "Linha",  -- 1704
-        "Velas",  -- 1705
-        "Postar",  -- 1706
-        "%d de %d",  -- 1707
-        "Postar %d de %d a %s cada",  -- 1708
-        "Postar %d por %s",  -- 1709
-        "Anunciar todos os %d por %s",  -- 1710
-        "Não é possível postar na Casa de Leilões deste cliente a partir daqui.",  -- 1711
-        "Postado %d por %s.",  -- 1712
-        "Mercado na casa de leilões: abrir / fechar",  -- 1713
-        "Saudação do leiloeiro no Mercado",  -- 1714
-        "um leiloeiro goblin diz uma frase curta, dos sons do próprio jogo, quando o Mercado abre; desligado: abre em silêncio",  -- 1715
-        "Mercado: mostrar o que você guarda",  -- 1716
-        "o Mercado também lista o que você guarda: o que suas profissões ainda aprendem ou transformam em algo que vale mais, e o que você marcou para guardar; desligado: só o que você venderia",  -- 1717
-        "Mercado: gráfico de preços em velas",  -- 1718
-        "o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias",  -- 1719
-        "Mercado: fita de preços",  -- 1720
-        "uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita",  -- 1721
-        "abrir ou fechar o Mercado (uma aba da casa de leilões)",  -- 1722
-        "qual Casa de Leilões este cliente tem (para solução de problemas)",  -- 1723
-        "coletar",  -- 1724
-        "vendedor",  -- 1725
-        "leilão",  -- 1726
-        "Vende bem com o que você já tem (%s): cerca de %s de lucro cada (%s no leilão já sem a taxa, %s de materiais ainda a comprar). Comprar todos os materiais não compensaria.",  -- 1727
-        "Vende bem: cerca de %s de lucro cada (%s no leilão já sem a taxa, materiais %s).",  -- 1728
-        "[pelo leilão]",  -- 1729
-        "[coleta lenta]",  -- 1730
-        "[caro]",  -- 1731
-        "Precisa de %s, que você teria de comprar no leilão: para evoluir com dinheiro sobrando.",  -- 1732
-        "Coleta lenta: %s. Poucos esfolamentos dão uma pele crua.",  -- 1733
-        "Cerca de %s em materiais para comprar.",  -- 1734
-        "Abra a janela de uma profissão e eu dou uma olhada nas suas receitas.",  -- 1735
-        "Esse é o teto, %d. Um instrutor tem a próxima categoria para você.",  -- 1736
-        "Nada mais a aprender em %d. Vá ver um instrutor sobre a próxima categoria.",  -- 1737
-        "Suas receitas ficaram pequenas para você. Procure um instrutor: %s espera por você em %d.",  -- 1738
-        "Faltam %d para %d, e o que você sabe não vai levá-lo até lá. Um instrutor tem %s para você em %d.",  -- 1739
-        "Suas receitas ficaram pequenas para você. Procure um instrutor: %s espera por você.",  -- 1740
-        "Suas receitas param de ensinar a %d de %d. Peça %s a um instrutor.",  -- 1741
-        "Suas receitas se esgotam a %d de %d. Um instrutor terá algo novo.",  -- 1742
-        "O que você sabe não vai levá-lo pelos últimos %d. Hora de ver um instrutor.",  -- 1743
-        "%s já não vai ensinar muito, mas é o melhor que você tem. Faltam %d para %d.",  -- 1744
-        "Daqui em diante é devagar: %s dá um ponto de vez em quando. Faltam %d.",  -- 1745
-        "Primeiro você vai querer %s, %s. Os guias começam este trecho com ela.",  -- 1746
-        "Aprenda %s, %s, e começamos: faltam %d para %d.",  -- 1747
-        "Faltam %d para %d. Os guias mandam você atrás de %s até %d.",  -- 1748
-        "Aqui a coleta ensina: %s até %d.",  -- 1749
-        "Faltam %d para %d. Comece com %s, ou com %s se preferir: %s.",  -- 1750
-        "Primeiro %s, como dizem os guias. %s também serve: %s.",  -- 1751
-        "Faltam %d para %d. Comece com %s.",  -- 1752
-        "%s é agora o seu melhor mestre. %d pontos até %d.",  -- 1753
-        "Mãos firmes. Primeiro %s, e faltam %d.",  -- 1754
-        "com um instrutor",  -- 1755
-        "de um vendedor",  -- 1756
-        "como saque",  -- 1757
-        "de uma missão",  -- 1758
-        "materiais mais baratos",  -- 1759
-        "materiais de um vendedor",  -- 1760
-        "materiais que você mesmo coleta",  -- 1761
-        "vende bem",  -- 1762
-        "algo que você vai usar",  -- 1763
-        "menos criações",  -- 1764
-        "uma receita que você acha ou compra",  -- 1765
-        "outros materiais",  -- 1766
-        "a primeira escolha dos guias",  -- 1767
-        "sem coleta lenta",  -- 1768
-        "menos para comprar",  -- 1769
-        "Abra a janela de uma profissão para um plano de evolução.",  -- 1770
-        "No limite, %d. Um instrutor tem o próximo nível.",  -- 1771
-        "Faltam %d até %d; suas receitas não chegam. Um instrutor tem %s em %d.",  -- 1772
-        "Faltam %d até %d; suas receitas não chegam. Um instrutor tem %s.",  -- 1773
-        "Suas receitas param a %d de %d. Um instrutor tem mais.",  -- 1774
-        "Faltam %d até %d. Melhor agora: %s, verde (um ponto de vez em quando).",  -- 1775
-        "Faltam %d até %d. Primeiro aprenda %s, %s.",  -- 1776
-        "Faltam %d até %d. Colete %s até %d.",  -- 1777
-        "Faltam %d até %d. Primeiro: %s, ou %s (%s).",  -- 1778
-        "Faltam %d até %d. Primeiro: %s.",  -- 1779
-        "Ainda falta para chegar a %d, no máximo:",  -- 1780
-        "Vale a pena fabricar para vender:",  -- 1781
-        "No máximo %d fabricações: %s",  -- 1782
-        "Aprenda com %d. %s.",  -- 1783
-        "Aprenda %s, a partir de %d.",  -- 1784
-        "Aprenda %s.",  -- 1785
-        "Colete: sua profissão %s fornece.",  -- 1786
-        "Compre de um vendedor: %s.",  -- 1787
-        "Compre de um vendedor.",  -- 1788
-        "Compre na casa de leilões (%s cada na última vez).",  -- 1789
-        "Compre na casa de leilões.",  -- 1790
-        "%s: %d nas bolsas, %d no banco, %d por criação",  -- 1791
-        "Agora está cinza para você, então não dá perícia. Fabrique para %s.",  -- 1792
-        "Os guias sobem este trecho coletando %s.",  -- 1793
-        "%s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.",  -- 1794
-        "para %s",  -- 1795
-        "É mais barato comprar do que fabricar com %s",  -- 1796
-        "Feito com %s",  -- 1797
-        "O Mentor: o que o seu banco deixa fazer",  -- 1798
-        "O que seu banco pode fabricar",  -- 1799
-        "Nada mais a fazer com o que está no seu banco.",  -- 1800
-        "%d que você pode fazer contando o banco, %d delas só com ele.",  -- 1801
-        "O Mentor: %s %d > %d",  -- 1802
-        "O Mentor",  -- 1803
-        "Plano de evolução",  -- 1804
-        "fabricar para %s",  -- 1805
-        "ou",  -- 1806
-        "Colete %s",  -- 1807
-        "até x%d",  -- 1808
-        "até %d",  -- 1809
-        "Ocultar",  -- 1810
-        "O plano",  -- 1811
-        "Farmar isto",  -- 1812
-        "Farmar tudo",  -- 1813
-        "Com o banco",  -- 1814
-        "Usar o plano",  -- 1815
-        "duas vezes para ocultar",  -- 1816
-        "Nada aqui para experimentar.",  -- 1817
-        "%d adicionado(s) à lista de farm.",  -- 1818
-        "Nada faltando: você tem o necessário.",  -- 1819
-        "Abra a janela de uma profissão para fazer um plano.",  -- 1820
-        "O Mentor (plano de evolução): mostrar / ocultar",  -- 1821
-        "mostra o plano de evolução da última janela de profissão aberta, com os botões do controle nele",  -- 1822
-        "À esquerda das missões",  -- 1823
-        "À direita das missões",  -- 1824
-        "Abaixo das missões",  -- 1825
-        "A lista de farm está cheia.",  -- 1826
-        "Lista de farm: %s, %d desejados.",  -- 1827
-        "Farm",  -- 1828
-        "mais %d",  -- 1829
-        "Nada para farmar ainda.",  -- 1830
-        "Uma pilha a mais",  -- 1831
-        "Tirar",  -- 1832
-        "Limpar",  -- 1833
-        "Pronto",  -- 1834
-        "Tirar tudo da lista de farm?",  -- 1835
-        "Lista de farm: escolher / pronto",  -- 1836
-        "Lista de farm: adicionar o item que você aponta",  -- 1837
-        "Isso não está na lista de farm.",  -- 1838
-        "A lista de farm está vazia.",  -- 1839
-        "Lista de farm: onde fica",  -- 1840
-        "a lista de farm à esquerda da lista de missões, à direita dela ou abaixo das missões",  -- 1841
-        "a lista de farm ao lado da lista de missões: escolha com o controle; add <item> [quantos], remove <item>, clear, ou left / right / bottom para o lugar",  -- 1842
-        "Porcentagem de ameaça",  -- 1843
-        "sua parte da ameaça como número ao lado do ícone de ameaça, no quadro do alvo e nas placas de nome",  -- 1844
-        "Número de vida",  -- 1845
-        "a vida restante, abreviada (12.3k), na barra (não nas placas compactas: a porcentagem basta ali)",  -- 1846
-        "Seus debuffs",  -- 1847
-        "seus debuffs na unidade, acima do nome dela, com o tempo",  -- 1848
-        "Debuffs de todos",  -- 1849
-        "os debuffs que o jogo marca para as placas de nome de todos, não só os seus",  -- 1850
-        "Buffs do inimigo",  -- 1851
-        "os bônus de um inimigo ao lado das penalidades: os que importam (importantes, enfurecido ou que você pode dissipar ou roubar), ou todos quando Só os efeitos que importam está desligado",  -- 1852
-        "Ícone de controle de grupo",  -- 1853
-        "um ícone grande com o tempo quando a unidade está atordoada, imobilizada, amedrontada...",  -- 1854
-        "Brilho de aggro",  -- 1855
-        "um ícone de escudo e um brilho atrás do nome: vermelho enquanto ataca você, vermelho e amarelo quando você está prestes a puxá-lo, amarelo e azul quando você está perdendo, azul quando não está em você",  -- 1856
-        "Marcador de missão",  -- 1857
-        "uma marca dourada nas unidades de que suas missões ainda precisam",  -- 1858
-        "Animações das placas de identificação",  -- 1859
-        "as placas surgem aos poucos, vida baixa respira, controle de grupo cintila",  -- 1860
-        "Pequena",  -- 1861
-        "Normal",  -- 1862
-        "Grande",  -- 1863
-        "Nome completo",  -- 1864
-        "Nome curto",  -- 1865
-        "Sem nome",  -- 1866
-        "Mínimo mini",  -- 1867
-        "Tamanho das placas",  -- 1868
-        "o tamanho das barras nas placas de nome: pequenas e finas, normais ou grandes (mais largas e mais altas)",  -- 1869
-        "Nomes nas placas",  -- 1870
-        "o nome numa placa com barra de vida: completo, encurtado ou omitido (o quadro do alvo mostra completo; o nível e o ícone de classe ficam). Uma placa sem barra, a de um PNJ amigável, sempre mantém o nome",  -- 1871
-        "Visual das placas",  -- 1872
-        "os interruptores das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam",  -- 1873
-        "Títulos de jogadores",  -- 1874
-        "mostra o título de um jogador junto ao nome dele",  -- 1875
-        "Guildas e funções de NPCs",  -- 1876
-        "uma linha abaixo do nome: a guilda do jogador ou o que o NPC faz",  -- 1877
-        "Barras de aliados em combate",  -- 1878
-        "as placas de identificação amigas mostram vida, recurso e lançamentos enquanto a unidade estiver em combate",  -- 1879
-        "Placas de nome amigáveis do próprio jogo",  -- 1880
-        "deixa as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) com a aparência do jogo; as nossas só em inimigos",  -- 1881
-        "Barras de recurso",  -- 1882
-        "uma barra fina de mana, fúria ou energia abaixo da barra de vida",  -- 1883
-        "Alvo do lançamento",  -- 1884
-        "quem é o alvo de um lançamento, ao lado do nome da magia",  -- 1885
-        "Porcentagem de vida",  -- 1886
-        "a porcentagem de vida na barra",  -- 1887
-        "Nome na placa do seu alvo",  -- 1888
-        "desligado: a placa do seu alvo não mostra nome nem nível (o quadro do alvo mostra)",  -- 1889
-        "Níveis nas placas de nome",  -- 1890
-        "o nível antes do nome de um inimigo, colorido pela dificuldade",  -- 1891
-        "Placas de nome compactas",  -- 1892
-        "placas de nome com cerca de metade da largura",  -- 1893
-        "Lançamentos inimigos chamativos",  -- 1894
-        "o lançamento de um inimigo pisca, incha e pulsa cada vez mais rápido até concluir, para que possa ser interrompido a tempo",  -- 1895
-        "Ícones de classe nas placas",  -- 1896
-        "o ícone de classe de um jogador antes do nome, amigo ou inimigo",  -- 1897
-        "O que os PNJs fazem, como ícones",  -- 1898
-        "um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do próprio jogo; aparecem mesmo enquanto a placa espera ser apontada)",  -- 1899
-        "NPCs amigos só ao apontar",  -- 1900
-        "as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles",  -- 1901
-        "Nomes nas coisas com que você pode interagir",  -- 1902
-        "um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: ficam sem nome, o aviso do próprio jogo já diz o que são)",  -- 1903
-        "Mini placas",  -- 1904
-        "lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; a opção do jogo decide se eles têm placas)",  -- 1905
-        "Placas de nome do grupo em masmorras: só nomes",  -- 1906
-        "dentro de uma masmorra ou raide o próprio jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las: lá as opções do próprio jogo são ajustadas para mostrá-las como nomes na cor da classe, sem barras, como as nossas, e as barras do jogo voltam enquanto você luta (se as barras de aliados em combate estiverem ligadas); tudo volta ao que era quando você sai",  -- 1907
-        "Placas de nome do grupo em masmorras: ocultas",  -- 1908
-        "dentro de uma masmorra ou raide, desligar de vez as placas de nome do jogo para jogadores aliados (e deixá-las como estavam quando você sai)",  -- 1909
-        "mostra o que o jogo fornece para o nome do seu alvo (para solucionar problemas)",  -- 1910
-        "lista as placas de nome na tela e se usam nossa aparência (para solução de problemas)",  -- 1911
-        "Muito bem, então.",  -- 1912
-        "Ora, que monte.",  -- 1913
-        "Vejamos, vejamos...",  -- 1914
-        "Elune, me dê paciência.",  -- 1915
-        "Pelos naaru, que bagunça.",  -- 1916
-        "Mochila maldita.",  -- 1917
-        "Mochila arrumada é mochila leve.",  -- 1918
-        "Bah. Tralha demais.",  -- 1919
-        "Peso morto, tudo isso.",  -- 1920
-        "Paciência. A Mãe Terra provê.",  -- 1921
-        "Ei, o que temos aqui, mano?",  -- 1922
-        "Que bagunça. Indigno.",  -- 1923
-        "Tempo é dinheiro. Vamos contar.",  -- 1924
-        "Que desordem. Assim não dá.",  -- 1925
-        "Pesado demais. O vento gosta de quem viaja leve.",  -- 1926
-        "É, isso serve.",  -- 1927
-        "Graças a Elune.",  -- 1928
-        "A Luz provê.",  -- 1929
-        "Hrm. Bom o bastante.",  -- 1930
-        "Hm. Dá para lutar.",  -- 1931
-        "Viajando leve. Bom.",  -- 1932
-        "Aceitável. Por pouco.",  -- 1933
-        "Tudo catalogado. Bom.",  -- 1934
-        "Leve o bastante para o vento. Bom.",  -- 1935
-        "Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.",  -- 1936
-        "Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.",  -- 1937
-        "Lixo: %d, vale %s aqui. X vende o que escolhi; Venda esperta leva tudo.",  -- 1938
-        "%d destes são do banco: lá já tem mais iguais, ou eu os marquei. Depositar guarda tudo.",  -- 1939
-        "Só restam %d espaços. O lixo renderia %s em qualquer vendedor.",  -- 1940
-        "Só restam %d espaços. Hora de vender ou guardar algumas coisas.",  -- 1941
-        "Novos desde a última olhada: %d. O ponto dourado marca cada um.",  -- 1942
-        "Vale vender: %d. O filtro Vender junta todos, e cada dica diz onde rende mais.",  -- 1943
-        "Lixo: %d, vale %s. O próximo vendedor pode ficar com ele.",  -- 1944
-        "Só o essencial. Nada que valha a pena vender.",  -- 1945
-        "Tudo em ordem, e %d espaços livres.",  -- 1946
-        "Seu equipamento está consertado: %s.",  -- 1947
-        "Posso consertar seu equipamento por %s; uma peça quebrada não dá armadura nem atributos.",  -- 1948
-        "Suas bolsas estão cheias. Fico com %d coisas por %s: Venda esperta, e você tem espaço de novo.",  -- 1949
-        "Dou %s por %d coisas: o lixo e o que a casa de leilões não pagaria mais. Venda esperta, e pronto.",  -- 1950
-        "Fique com os %d que a casa de leilões quer: ela paga %s a mais que eu.",  -- 1951
-        "Suas bolsas estão cheias. Venda algo antes de comprar.",  -- 1952
-        "Nada nas suas bolsas pelo que eu pagaria bem. Dê uma olhada nas minhas mercadorias.",  -- 1953
-        "%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Depositar guarda tudo.",  -- 1954
-        "Guardo mais de %d coisas que você carrega. Retirar completa suas bolsas antes de partir.",  -- 1955
-        "Suas bolsas estão quase cheias. Deixe comigo o que não vai precisar na estrada.",  -- 1956
-        "Tudo seguro comigo, e suas bolsas têm %d espaços livres.",  -- 1957
-        "Nada para você hoje. Conferi duas vezes.",  -- 1958
-        "Cartas para você: %d, nada anexado. Leia quando quiser.",  -- 1959
-        "Cartas para você: %d. Dentro: %s.",  -- 1960
-        "Pegar tudo esvazia todas de uma vez.",  -- 1961
-        "Pagamento na entrega: %d. Essas você abre e paga por conta própria.",  -- 1962
-        "Suas bolsas estão cheias: os itens esperam nas cartas.",  -- 1963
-        "Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.",  -- 1964
-        "%s: cerca de %s pelo mapa. Você ainda não voou essa rota.",  -- 1965
-        "%s: cerca de %s, pelo seu último voo até lá.",  -- 1966
-        "%s: ainda não sei dizer quanto tempo. Voe uma vez e eu saberei.",  -- 1967
-        "%d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.",  -- 1968
-        "Sem isca no anzol. Ela soma à minha perícia, e menos escapam.",  -- 1969
-        "A isca está quase no fim. Outra no anzol mantém minha perícia.",  -- 1970
-        "Peixes daqui que ainda não pesquei: %d. Continue lançando.",  -- 1971
-        "Já pesquei todo peixe desta água. Para outro lugar, então.",  -- 1972
-        "Nada pescado ainda. O primeiro peixe de cada água vai aqui.",  -- 1973
-        "Espécies pescadas: %d. Cada água esconde mais algumas: o painel de pesca mostra um ? para cada uma que não peguei lá.",  -- 1974
-        "Espécies pescadas: %d. Cada água tem os seus próprios peixes.",  -- 1975
-        "Descansado junto ao fogo: os próximos %d de experiência de abates valem o dobro.",  -- 1976
-        "Nenhum descanso acumulado. Uma noite numa estalagem ou numa cidade, e os abates dão o dobro de experiência por um tempo.",  -- 1977
-        "“%s”",  -- 1978
-        "Ora, ora, o que temos aqui?",  -- 1979
-        "Pela Luz, mais um novo!",  -- 1980
-        "Och, e tu, o que és?",  -- 1981
-        "Opa, um achado novo!",  -- 1982
-        "Uuh! Um espécime novo!",  -- 1983
-        "Fascinante! Vem com manual?",  -- 1984
-        "Pela luz de Eluna, o que é você?",  -- 1985
-        "As profundezas ainda têm o que me mostrar.",  -- 1986
-        "A Luz me mostra algo novo!",  -- 1987
-        "Ah! Ainda não nos conhecíamos, pequenino.",  -- 1988
-        "Hrm. Esse eu não conheço.",  -- 1989
-        "Ora, ora. Um recém-chegado.",  -- 1990
-        "Ah, um novo amigo! Bem-vindo, bem-vindo.",  -- 1991
-        "Todo lago guarda uma surpresa.",  -- 1992
-        "Rá! Um inimigo novo. Uma luta curta.",  -- 1993
-        "Espíritos, que bicho é esse?",  -- 1994
-        "Arrancado das profundezas. Conheço a sensação.",  -- 1995
-        "Mais um novo. Calma, estar morto não é tão ruim.",  -- 1996
-        "Um rosto novo saído da água. Saudações, pequenino.",  -- 1997
-        "A Mãe Terra ainda tem coisas para me mostrar.",  -- 1998
-        "Nunca vi um igual a tu no meu anzol, mon!",  -- 1999
-        "O que os loa tão me mandando agora?",  -- 2000
-        "Oh? Algo que eu nunca tinha visto.",  -- 2001
-        "Que exótico. E que molhado.",  -- 2002
-        "Mercadoria nova! Quanto será que rende?",  -- 2003
-        "Nunca vi um desses. Ninguém precisa saber.",  -- 2004
-        "Sem registro, até agora. Vou corrigir isso.",  -- 2005
-        "Um espécime novo. Os arquivos vão querer.",  -- 2006
-        "Algo que ainda não conheço. Os ventos continuam ensinando.",  -- 2007
-        "O vento me guiou até a água certa.",  -- 2008
-        "Isso alimentava a aldeia inteira!",  -- 2009
-        "Isso é digno da mesa do rei!",  -- 2010
-        "Och, olha só o tamanho disso!",  -- 2011
-        "Pela forja, essa é peça de museu!",  -- 2012
-        "Notável! Minha balança não foi feita para isso!",  -- 2013
-        "Novo recorde! Vou precisar de uma rede maior!",  -- 2014
-        "A luz de Eluna me sorri.",  -- 2015
-        "Uma criatura magnífica. Claro que veio até mim.",  -- 2016
-        "Pelos naarus, é magnífico!",  -- 2017
-        "Um grande presente. Dou graças.",  -- 2018
-        "Caramba, que monstro!",  -- 2019
-        "Isso sim é uma pescaria.",  -- 2020
-        "Ho ho! Esse sozinho já é um banquete!",  -- 2021
-        "Tenha paciência e veja o que vem!",  -- 2022
-        "Um adversário à altura!",  -- 2023
-        "Lutou com honra. Vai nos alimentar bem.",  -- 2024
-        "Bem. Quase senti alguma coisa.",  -- 2025
-        "Olha só. Alguma coisa estava prosperando lá embaixo.",  -- 2026
-        "A Mãe Terra está generosa hoje.",  -- 2027
-        "Isso merece um cachimbo sossegado de botão-da-paz.",  -- 2028
-        "Uou, mon! É grandão demais!",  -- 2029
-        "Os loa tão generosos. Vão querer algo de volta.",  -- 2030
-        "Isso sim está à minha altura.",  -- 2031
-        "Magnífico. Naturalmente.",  -- 2032
-        "Tchi-tchim! Olha o tamanho disso!",  -- 2033
-        "E quando eu contar, vai ser o dobro do tamanho!",  -- 2034
-        "Excepcional. E nenhum espírito precisou me dar.",  -- 2035
-        "Notável. Nossos eruditos teriam inveja.",  -- 2036
-        "Um grande presente! Por este fico devendo ao vento.",  -- 2037
-        "Vejam só! Uma dívida que pago com gosto.",  -- 2038
-        "E assim se acaba!",  -- 2039
-        "A Luz está conosco!",  -- 2040
-        "Rá! Pro chão, e fica aí!",  -- 2041
-        "Isso vale uma rodada de cerveja!",  -- 2042
-        "Hipótese confirmada: nós vencemos!",  -- 2043
-        "Teste concluído! Quase sem explosões!",  -- 2044
-        "A luz de Eluna te julgou.",  -- 2045
-        "Está feito. Nunca houve dúvida de verdade.",  -- 2046
-        "A Luz prevalece!",  -- 2047
-        "Acabou. Que não incomode mais ninguém.",  -- 2048
-        "Desta vez, fica no chão.",  -- 2049
-        "Fim da caçada.",  -- 2050
-        "Boa luta! E então, quem está com fome?",  -- 2051
-        "Solte o ar. Acabou.",  -- 2052
-        "Vitória! Lok'tar!",  -- 2053
-        "Você lutou bem. Morra com honra.",  -- 2054
-        "Fique morto. Alguns de nós não puderam.",  -- 2055
-        "Bem-vindo ao outro lado. Com o cheiro a gente se acostuma.",  -- 2056
-        "Agora caminhe com os ancestrais.",  -- 2057
-        "Está feito. Que a terra descanse.",  -- 2058
-        "Fica aí, mon, e leva teu juju ruim contigo!",  -- 2059
-        "Os loa viram tudo. Tomara que tenham gostado.",  -- 2060
-        "Impecável. Como esperado.",  -- 2061
-        "Que cansativo. O próximo?",  -- 2062
-        "Rá! Vocês VIRAM isso?",  -- 2063
-        "Pacote pequeno, final grandioso!",  -- 2064
-        "Perícia e estudo. Não precisamos de mais nada.",  -- 2065
-        "Mais uma prova do que podemos fazer por conta própria.",  -- 2066
-        "Os ventos estavam conosco. Devemos isso a eles.",  -- 2067
-        "Está feito. Deem ao vento o que lhe é devido.",  -- 2068
-        "Pela Luz, olha só isso!",  -- 2069
-        "Com isso a gente atravessa o inverno!",  -- 2070
-        "Och, isso sim é um tesourinho!",  -- 2071
-        "Opa, valeu a pena cavar!",  -- 2072
-        "Uuh, o que tem dentro? O que tem dentro?",  -- 2073
-        "Uma caixa surpresa! Minhas favoritas!",  -- 2074
-        "O que outros perdem, Eluna revela.",  -- 2075
-        "Bem escondido. Mas não o bastante.",  -- 2076
-        "Uma bênção inesperada!",  -- 2077
-        "A perda de alguém. Que tenha bom uso.",  -- 2078
-        "Hrm. Esse eu farejei de longe.",  -- 2079
-        "Vamos ver o que valia a pena esconder.",  -- 2080
-        "Uh, um presente! Para mim?",  -- 2081
-        "Toda caixa guarda uma história. Algumas guardam petiscos.",  -- 2082
-        "Espólio! Bom.",  -- 2083
-        "Pegue. Quem deixou não soube guardar.",  -- 2084
-        "O antigo dono não está reclamando.",  -- 2085
-        "Um presente dos queridos falecidos. Não vou recusar.",  -- 2086
-        "Levemos só o que precisamos.",  -- 2087
-        "Que quem deixou isto esteja em paz.",  -- 2088
-        "Uuh, que brilho! Tomara que não teja amaldiçoado, mon.",  -- 2089
-        "Ninguém larga tesouro de graça. Fica de olho nas costas.",  -- 2090
-        "Enfim, algo de bom gosto.",  -- 2091
-        "Empoeirado. Mesmo assim, fico com ele.",  -- 2092
-        "Bolada! Quer dizer... um achado bem modesto.",  -- 2093
-        "Taxa de quem achou: tudo!",  -- 2094
-        "Perdido por outros. Recuperado por quem sabe olhar.",  -- 2095
-        "Vejamos o que buscadores menores deixaram passar.",  -- 2096
-        "O vento guia, e vejam o que há ali!",  -- 2097
-        "Um presente do caminho. Lembre-se de dar algo em troca.",  -- 2098
-        "Bom lembrar de onde veio.",  -- 2099
-        "Mais uma página para o diário.",  -- 2100
-        "Pesado para a espécie. Esse andou comendo bem.",  -- 2101
-        "Um grandão. Discutiu como se deve.",  -- 2102
-        "Não se vê muito desse tamanho.",  -- 2103
-        "Meus braços sentiram esse.",  -- 2104
-        "Mal valeu a isca. Para os amigos, pode dizer que era maior.",  -- 2105
-        "Um pequeno. Mais uma temporada e seria uma bela pesca.",  -- 2106
-        "Pequeno, mas conta.",  -- 2107
-        "Mais promessa que peixe.",  -- 2108
-        "Os pargos têm mandíbulas de respeito. Cuidado com os dedos no anzol.",  -- 2109
-        "Os bagres tateiam o fundo com os bigodes. Água barrenta não atrapalha.",  -- 2110
-        "Enguias são só músculo e gosma. Tirar uma do anzol é outra luta.",  -- 2111
-        "O salmão nada contra a correnteza. É teimosia, ou ele sabe o caminho de casa?",  -- 2112
-        "A truta gosta de água fria, limpa e corrente, e se assusta com uma sombra.",  -- 2113
-        "Bacalhau é comida honesta: simples, sustenta e salgado dura muito.",  -- 2114
-        "Onde há uma cavala, geralmente há um cardume.",  -- 2115
-        "Os atuns são feitos para a velocidade. Esse não parou de puxar.",  -- 2116
-        "Peixe miúdo. Uma frigideira cheia ainda dá uma refeição.",  -- 2117
-        "Lagostas, mais do que morder a isca, se agarram e não soltam.",  -- 2118
-        "Uma lula. Cuidado com a tinta.",  -- 2119
-        "Os robalos brigam duro e saltam quando podem.",  -- 2120
-        "Esses ficam em água calma. Será que sabem algo que os outros não sabem?",  -- 2121
-        "A força dele se mede na ponta da linha.",  -- 2122
-        "Enquanto a linha está na água, não há mais nada a decidir.",  -- 2123
-        "Há quanto tempo estou aqui de pé?",  -- 2124
-        "Água calma. Tempo para pensar.",  -- 2125
-        "O que mais será que há lá embaixo?",  -- 2126
-        "Quem mais já lançou a linha deste mesmo lugar?",  -- 2127
-        "Mais um arremesso, ou de volta à estrada?",  -- 2128
-        "Não é peixe. Alguém pode estar sentindo falta.",  -- 2129
-        "A água devolve de tudo.",  -- 2130
-        "Isso estava lá embaixo havia um tempo.",  -- 2131
-        "Não era o que eu procurava. Como foi parar lá embaixo?",  -- 2132
-        "Alguém deixou isto para trás. Pretendia voltar?",  -- 2133
-        "Quem guardou isto, e o que foi feito dessa pessoa?",  -- 2134
-        "Há quanto tempo isto está aqui?",  -- 2135
-        "Será que ainda pertence a alguém?",  -- 2136
-        "Toda tampa fechada é uma pergunta.",  -- 2137
-        "Valeu a parada.",  -- 2138
-        "Por que alguém largaria uma coisa dessas?",  -- 2139
-        "Alguém deve ter sentido falta disto.",  -- 2140
-        "Isso subiu lá do fundo. Quem terá deixado cair?",  -- 2141
-        "Uma caixa na linha. O que será que tem dentro?",  -- 2142
-        "Vem chuva aí. Em uma hora a estrada vira lama.",  -- 2143
-        "As primeiras gotas. Em algum lugar um fazendeiro está contente.",  -- 2144
-        "Chuva. De repente tudo cheira a terra molhada.",  -- 2145
-        "Começou a chover. Quem por aqui tem um teto pra se abrigar?",  -- 2146
-        "Chuva nas folhas, depois em todo o resto.",  -- 2147
-        "Que aguaceiro. Mal dá pra ouvir outra coisa.",  -- 2148
-        "Chove a cântaros. Cada trilha virou um riacho.",  -- 2149
-        "Tudo encharcado em um minuto. Vai sobrar algo seco nessas bolsas esta noite?",  -- 2150
-        "Uma tempestade de verdade. Os bichos ficaram todos quietos.",  -- 2151
-        "Neve caindo de leve. O mundo silencia debaixo dela.",  -- 2152
-        "Flocos de neve na manga. Dizem que não há dois iguais.",  -- 2153
-        "Está nevando. Vai ser fácil seguir rastros agora, e alguém seguir os meus também.",  -- 2154
-        "Neve no vento. Quanto frio faz aqui à noite?",  -- 2155
-        "A neve está caindo. Tudo parece mais novo debaixo dela.",  -- 2156
-        "Uma nevasca de verdade. Mal se vê a alguns passos.",  -- 2157
-        "A neve vem de lado. Onde é que alguém se abriga por aqui?",  -- 2158
-        "Branco por todo lado. Para que lado era a estrada?",  -- 2159
-        "Areia no vento. Entra em tudo.",  -- 2160
-        "Lá vem uma tempestade de areia. Olhos baixos, boca fechada.",  -- 2161
-        "Já tem areia nos meus dentes. Como o povo daqui aguenta?",  -- 2162
-        "O horizonte ficou marrom. Vem areia.",  -- 2163
-        "A chuva parou. Tudo pinga e brilha.",  -- 2164
-        "Está abrindo. O ar tem cheiro de lavado.",  -- 2165
-        "Acabou a chuva. Agora as poças têm o céu dentro delas.",  -- 2166
-        "As nuvens estão se abrindo. Que belo banho.",  -- 2167
-        "A neve parou. Nem um som em lugar nenhum.",  -- 2168
-        "A neve diminuiu. Agora toda pegada vai aparecer.",  -- 2169
-        "Não cai mais neve. Mas o frio fica.",  -- 2170
-        "A areia assentou. O horizonte voltou.",  -- 2171
-        "O vento baixou. Metade do deserto veio junto nas minhas botas.",  -- 2172
-        "A tempestade de areia passou. Tudo ficou um tom mais amarelo.",  -- 2173
-        "Uma caverna de fogo bem debaixo de Orgrimmar. Será que quem vive em cima pensa nisso?",  -- 2174
-        "A Lâmina Ardente se instalou aqui embaixo, com uma cidade inteira sobre a cabeça.",  -- 2175
-        "Os Défias fizeram de uma mina velha um esconderijo, com espaço para um navio.",  -- 2176
-        "Tanta escavação, para acabar abrigando os Défias.",  -- 2177
-        "Um druida veio curar a terra por meio do Sonho Esmeralda. Estas cavernas mostram no que deu.",  -- 2178
-        "Toda esta água sob os secos Sertões. Não admira que alguém achasse que a cura podia começar aqui.",  -- 2179
-        "Arugal invocou os worgens, e eles tomaram esta fortaleza.",  -- 2180
-        "Uma fortaleza inteira em Pinhaprata, e quem manda são os worgens.",  -- 2181
-        "Isto já foi um templo de Eluna, antes que a água e coisas piores o tomassem.",  -- 2182
-        "O Martelo do Crepúsculo escolheu um templo afundado para se reunir. Nunca é um lugar alegre.",  -- 2183
-        "Uma prisão no meio de Ventobravo, e os presos tomaram conta dela.",  -- 2184
-        "Estranho pensar que logo acima há ruas bem comuns.",  -- 2185
-        "Aqui os gnomos perderam a cidade inteira. Cada máquina quebrada foi o trabalho de alguém.",  -- 2186
-        "Os troggs subiram das profundezas, e o que devia detê-los envenenou a cidade.",  -- 2187
-        "Para os javatuscos, estes espinhos são sagrados. O que devem pensar de nós, entrando assim?",  -- 2188
-        "Contam que estes espinhos cresceram onde o semideus Agamaggan caiu.",  -- 2189
-        "Outra vez espinhos dos javatuscos, e mortos se mexendo entre eles. O Flagelo chegou até aqui.",  -- 2190
-        "Alguém andou erguendo os mortos em chão sagrado para os javatuscos.",  -- 2191
-        "A Cruzada Escarlate surgiu para combater o Flagelo. Quando passou a vê-lo em todo mundo?",  -- 2192
-        "Estes salões são grandiosos como qualquer capela. O que se prega neles agora?",  -- 2193
-        "Os titãs deixaram este lugar muito antes dos reinos de hoje. Quem passou por aqui desde então?",  -- 2194
-        "Os anões escavam aqui em busca de respostas sobre sua origem.",  -- 2195
-        "Os trolls Fúria da Areia mantêm esta cidade há mais tempestades de areia do que se pode contar.",  -- 2196
-        "Uma cidade troll em pleno Tanaris, e o deserto ainda não a engoliu.",  -- 2197
-        "Para os centauros, este lugar é sagrado. A história deles começou aqui embaixo.",  -- 2198
-        "Se a velha lenda for verdadeira, todo centauro descende de Zaetar e Theradras.",  -- 2199
-        "Os Atal'ai ergueram este templo para Hakkar. Não foi à toa que afundou no pântano.",  -- 2200
-        "A revoada verde afundou este lugar e ainda o vigia.",  -- 2201
-        "Uma cidade Ferro Negro inteira dentro da montanha. Quanto tempo leva para aprender todos os caminhos?",  -- 2202
-        "Aqui embaixo os Ferro Negro respondem a Ragnaros, gostem ou não.",  -- 2203
-        "Orcs e dragões negros, todos querendo a mesma montanha.",  -- 2204
-        "Aqui em cima, Rend Mão Negra se diz Chefe Guerreiro. Nem todo orc concordaria.",  -- 2205
-        "Isto já foi uma cidade dos elfos noturnos. No que sobrou, se amontoam ogros e sátiros.",  -- 2206
-        "Tanto saber antigo, e agora os ogros têm um rei nas ruínas.",  -- 2207
-        "Uma escola de necromancia sob Caer Darrow. Quem se matricula em aulas assim?",  -- 2208
-        "Estas terras foram da família Barov. O que ela diria delas agora?",  -- 2209
-        "Isto já foi uma cidade viva. Arthas cuidou para que nunca mais fosse.",  -- 2210
-        "Partes da cidade ainda ardem. Há histórias que não acabam: ficam em brasa.",  -- 2211
-        "Todo este fogo, e Ragnaros no coração dele.",  -- 2212
-        "Um dragão negro não entrega o covil por gentileza.",  -- 2213
-        "Uma coisa a menos à espreita no escuro.",  -- 2214
-        "O que será que guardava, e para quem?",  -- 2215
-        "Alguém vai sentir falta?",  -- 2216
-        "Aqui termina a história dele. Como será que começou?",  -- 2217
-        "%s. Vale a pena olhar bem em volta.",  -- 2218
-        "%s. Quem será que chama isto de lar, e o que acha daqui?",  -- 2219
-        "%s. Olho vivo: cada lugar tem seus problemas.",  -- 2220
-        "%s. Que histórias contam de um lugar assim?",  -- 2221
-        "“%s”, feito. Esse não foi um simples recado.",  -- 2222
-        "“%s” está concluída. Valeu o que custou?",  -- 2223
-        "“%s”, terminada. O dia de alguém ficou melhor.",  -- 2224
-        "“%s”, feito. O que será deles agora?",  -- 2225
-        "Com este são %d iguais no meu diário.",  -- 2226
-        "O primeiro destes no meu diário veio daqui: %s.",  -- 2227
-        "O mais pesado destes que tenho ainda é o de %s, pescado aqui: %s.",  -- 2228
-        "Já são %d destes desde que cheguei a estas águas.",  -- 2229
-        "%d escaparam desde que comecei aqui. Este não.",  -- 2230
-        "Captura número %d para o diário.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Um novo para o meu diário.",  -- 2234
-        "Meu melhor até agora era %s.",  -- 2235
-        "Já são %d achados assim desde que comecei a contar.",  -- 2236
-        "%s caiu.",  -- 2237
-        "%s outra vez. Com esta são %d vezes.",  -- 2238
-        "Essa luta eu conheço. Com esta são %d vezes.",  -- 2239
-        "hoje mais cedo",  -- 2240
-        "ontem",  -- 2241
-        "há alguns dias",  -- 2242
-        "há coisa de uma semana",  -- 2243
-        "há algumas semanas",  -- 2244
-        "há meses",  -- 2245
-        "De volta a %s. A última vez foi %s.",  -- 2246
-        "%s de novo. Estive aqui pela última vez %s.",  -- 2247
-        "Aqui de novo: %s. Passei por último %s.",  -- 2248
-        "De volta a %s. A última vez foi %s, e eu era nível %d.",  -- 2249
-        "%s de novo. Estive aqui pela última vez %s, no nível %d.",  -- 2250
-        "Trabalhei bastante para o pessoal daqui.",  -- 2251
-        "Fiz alguns serviços para o pessoal daqui.",  -- 2252
-        "Fiz um serviço para o pessoal daqui.",  -- 2253
-        "E passei um bom tempo pescando.",  -- 2254
-        "%s. Capturas daqui no meu diário: %d.",  -- 2255
-        "%s: %d tarefas feitas aqui desde que comecei a contar.",  -- 2256
-        "Comentários do seu personagem",  -- 2257
-        "de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo, uma mudança no tempo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada",  -- 2258
-        "%d absorvido",  -- 2259
-        "Lista à direita",  -- 2260
-        "Um no centro",  -- 2261
-        "%d curas críticas",  -- 2262
-        "%d críticos",  -- 2263
-        "Julgamento",  -- 2264
-        "Grandes momentos: onde",  -- 2265
-        "um bloco logo acima dos avisos de recarga à direita do seu personagem, o mais recente junto a eles e os anteriores subindo enquanto somem, ou um de cada vez no centro",  -- 2266
-        "mostra como é ver e sentir um grande momento",  -- 2267
-        "Por enquanto as histórias estão escritas só em inglês.",  -- 2268
-        "As histórias estão desligadas: /cchud stories on (a narrativa também precisa estar ligada).",  -- 2269
-        "As histórias esperam você sair de combate.",  -- 2270
-        "Nenhuma história vem à lembrança agora.",  -- 2271
-        "As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.",  -- 2272
-        "História: pausar, continuar ou contar uma agora",  -- 2273
-        "História: agora não",  -- 2274
-        "Nada foi mostrado ainda para marcar.",  -- 2275
-        "Marcado: %s",  -- 2276
-        "Por enquanto, nada mais a pensar sobre este lugar.",  -- 2277
-        "Este personagem agora não ouviu nenhuma das histórias.",  -- 2278
-        "Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.",  -- 2279
-        "Ensaio de histórias: desligado. As histórias voltam ao ritmo de sempre.",  -- 2280
-        "O ensaio de histórias está ligado: /cchud storytest off encerra.",  -- 2281
-        "pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora",  -- 2282
-        "para a história que está sendo contada e adia as histórias por meia hora",  -- 2283
-        "experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo",  -- 2284
-        "Escolha uma destas recompensas:",  -- 2285
-        "Recompensas",  -- 2286
-        "Adeus",  -- 2287
-        "Certo",  -- 2288
-        "Aceitar",  -- 2289
-        "Recusar",  -- 2290
-        "Itens necessários:",  -- 2291
-        "Continuar",  -- 2292
-        "Concluir missão",  -- 2293
-        "Escolha sua recompensa primeiro.",  -- 2294
-        "Pausar",  -- 2295
-        "Próximo",  -- 2296
-        "Objetivos da missão",  -- 2297
-        "%d de experiência",  -- 2298
-        "Retomar",  -- 2299
-        "coletada",  -- 2300
-        "coletada por outro item",  -- 2301
-        "ainda não coletada",  -- 2302
-        "Aparência",  -- 2303
-        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2304
-        "Examinando sua coleção...",  -- 2305
-        "Seu traje voltou a ser como era.",  -- 2306
-        "%s: %d de %d peças colocadas.",  -- 2307
-        "%d não puderam ir para este traje.",  -- 2308
-        "Um conjunto completo",  -- 2309
-        "Um conjunto do qual você tem peças",  -- 2310
-        "%d conjuntos completos",  -- 2311
-        "%d conjuntos dos quais você tem peças",  -- 2312
-        "você não pode usar isto",  -- 2313
-        "faltando",  -- 2314
-        "Todas as %d peças",  -- 2315
-        "%d de %d peças",  -- 2316
-        "Faltando: %s",  -- 2317
-        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2318
-        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2319
-        "Desfazer",  -- 2320
-        "Ver todos os conjuntos",  -- 2321
-        "Só conjuntos completos",  -- 2322
-        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2323
-        "Excluir",  -- 2324
-        "Aponte primeiro para um conjunto personalizado.",  -- 2325
-        "%s  Excluir conjunto personalizado",  -- 2326
+        "Visto cair %d vezes",  -- 1610
+        "Missão %d",  -- 1611
+        "Chefes",  -- 1612
+        "Nada visto cair ainda",  -- 1613
+        "Missões",  -- 1614
+        "Todas as masmorras",  -- 1615
+        "Clique para ver o mapa",  -- 1616
+        "Masmorras na lista de mapas do jogo (experimental)",  -- 1617
+        "experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise",  -- 1618
+        "%d%% de vender",  -- 1619
+        "Vende com certeza (%d%%)",  -- 1620
+        "Isso se vende sozinho (%d%%)",  -- 1621
+        "Acho que vende (%d%%)",  -- 1622
+        "Deve achar comprador (%d%%)",  -- 1623
+        "Meio a meio (%d%%)",  -- 1624
+        "Pode ir pra qualquer lado (%d%%)",  -- 1625
+        "Meio que uma aposta (%d%%)",  -- 1626
+        "Pode ficar parado um tempo (%d%%)",  -- 1627
+        "Eu não contaria com isso (%d%%)",  -- 1628
+        "Chance pequena, amigo (%d%%)",  -- 1629
+        "+%s a mais que um vendedor",  -- 1630
+        "nenhum preço conhecido ainda",  -- 1631
+        "um vendedor paga o mesmo",  -- 1632
+        "anuncie os %d que você carrega",  -- 1633
+        "nenhum com você: faça mais, %s cada depois dos materiais",  -- 1634
+        "nenhum com você: colete mais",  -- 1635
+        "%d de %d leilões vendidos",  -- 1636
+        "cerca de %s ganhos",  -- 1637
+        "Continue vendendo",  -- 1638
+        "Vende devagar",  -- 1639
+        "peça menos, ou anuncie menos de cada vez",  -- 1640
+        "Pare de anunciar",  -- 1641
+        "os depósitos custam mais do que rende",  -- 1642
+        "o resto ainda pode estar à venda",  -- 1643
+        "Cedo demais para dizer",  -- 1644
+        "O Corretor",  -- 1645
+        "Mercado",  -- 1646
+        "cada moeda contada, amigo",  -- 1647
+        "Nada nas suas bolsas pode ser vendido aqui.",  -- 1648
+        "Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.",  -- 1649
+        "Cada visita uma vela: verde fechou mais alto, vermelho mais baixo",  -- 1650
+        "30 dias, o menor do dia: verde sobe, vermelho desce",  -- 1651
+        "Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.",  -- 1652
+        "Só um dia de preços até agora: a linha cresce a cada dia que você visita a casa de leilões.",  -- 1653
+        "Pediria %s cada",  -- 1654
+        "Peço %s cada, %s pelos %d que você solta; %d ficam com você",  -- 1655
+        "Pede %s cada, %s por todos os %d",  -- 1656
+        "Menor",  -- 1657
+        "lido %s",  -- 1658
+        "Usual",  -- 1659
+        "7 dias: de %s a %s",  -- 1660
+        "À venda: %d leilões, %d itens",  -- 1661
+        "cada",  -- 1662
+        "%s cada, %s por todos os %d",  -- 1663
+        "Você anunciou %d aqui, %d leilões vendidos",  -- 1664
+        "Nenhum preço conhecido: leia a Casa de Leilões primeiro.",  -- 1665
+        "%d voltaram sem vender",  -- 1666
+        "Nada nas suas bolsas para vender aqui.",  -- 1667
+        "Hoje nada vende melhor aqui que num vendedor; %d talvez, com paciência.",  -- 1668
+        "O melhor primeiro: %d vendem melhor aqui que num vendedor, mais %d com paciência.",  -- 1669
+        "Bolsas vazias, amigo. Traga algo pra vender.",  -- 1670
+        "Hoje nada aqui bate um vendedor. %d talvez, com um pouco de paciência.",  -- 1671
+        "Nenhum lucro certo nessas bolsas, amigo. %d podem pagar se você esperar.",  -- 1672
+        "O melhor em cima: %d aqui batem qualquer vendedor, %d a mais pros pacientes.",  -- 1673
+        "%d pagam melhor aqui que num vendedor, o melhor primeiro. %d a mais se esperar.",  -- 1674
+        "O topo da pilha paga mais: %d vendas certas, %d a mais se puder esperar.",  -- 1675
+        "Ainda sem preços: %s lê a casa de leilões.",  -- 1676
+        "Preços lidos agora mesmo: %d.",  -- 1677
+        "%d preços, lidos %s.",  -- 1678
+        "%d preços, lidos %s. %s lê de novo.",  -- 1679
+        "Ainda não li o quadro. %s e eu busco todos os preços.",  -- 1680
+        "Nenhum preço ainda, amigo. %s lê o quadro inteiro.",  -- 1681
+        "Preços fresquinhos do quadro, amigo: %d.",  -- 1682
+        "Acabei de ler o quadro: %d preços, ainda quentes.",  -- 1683
+        "%d preços, lidos %s. Tá bom, amigo.",  -- 1684
+        "Última olhada no quadro: %s, %d preços.",  -- 1685
+        "Preços lidos %s, duros como pão velho. %s lê o quadro de novo.",  -- 1686
+        "%d preços, mas lidos %s. %s e eu olho de novo.",  -- 1687
+        "Mostrando também o que você guarda. %s esconde.",  -- 1688
+        "Separados: %d, para suas profissões, seu equipamento e suas marcas. %s mostra.",  -- 1689
+        "O que você guarda também está na lista. %s tira de vista.",  -- 1690
+        "Mostrando o que você guarda também. %s esconde de novo.",  -- 1691
+        "%d guardados: material de profissão, equipamento pra usar, o que você marcou. %s mostra.",  -- 1692
+        "Separei %d pras suas profissões, pra vestir e os marcados. %s se quiser.",  -- 1693
+        "Nada no meu livro em seu nome ainda, amigo. Anuncie daqui e eu faço a conta.",  -- 1694
+        "Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que disso vende.",  -- 1695
+        "Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.",  -- 1696
+        "Suas vendas, o melhor primeiro: %d de %d vendem bem.",  -- 1697
+        "Cerca de %s ganhos ao todo.",  -- 1698
+        "Nada anunciado daqui ainda.",  -- 1699
+        "sem dados",  -- 1700
+        "Venda rápida",  -- 1701
+        "Paciente",  -- 1702
+        "Ler todos os preços",  -- 1703
+        "Ocultar guardados",  -- 1704
+        "Mostrar guardados",  -- 1705
+        "Suas bolsas",  -- 1706
+        "Suas vendas",  -- 1707
+        "Linha",  -- 1708
+        "Velas",  -- 1709
+        "Postar",  -- 1710
+        "%d de %d",  -- 1711
+        "Postar %d de %d a %s cada",  -- 1712
+        "Postar %d por %s",  -- 1713
+        "Anunciar todos os %d por %s",  -- 1714
+        "Não é possível postar na Casa de Leilões deste cliente a partir daqui.",  -- 1715
+        "Postado %d por %s.",  -- 1716
+        "Mercado na casa de leilões: abrir / fechar",  -- 1717
+        "Saudação do leiloeiro no Mercado",  -- 1718
+        "um leiloeiro goblin diz uma frase curta, dos sons do próprio jogo, quando o Mercado abre; desligado: abre em silêncio",  -- 1719
+        "Mercado: mostrar o que você guarda",  -- 1720
+        "o Mercado também lista o que você guarda: o que suas profissões ainda aprendem ou transformam em algo que vale mais, e o que você marcou para guardar; desligado: só o que você venderia",  -- 1721
+        "Mercado: gráfico de preços em velas",  -- 1722
+        "o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias",  -- 1723
+        "Mercado: fita de preços",  -- 1724
+        "uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita",  -- 1725
+        "abrir ou fechar o Mercado (uma aba da casa de leilões)",  -- 1726
+        "qual Casa de Leilões este cliente tem (para solução de problemas)",  -- 1727
+        "coletar",  -- 1728
+        "vendedor",  -- 1729
+        "leilão",  -- 1730
+        "Vende bem com o que você já tem (%s): cerca de %s de lucro cada (%s no leilão já sem a taxa, %s de materiais ainda a comprar). Comprar todos os materiais não compensaria.",  -- 1731
+        "Vende bem: cerca de %s de lucro cada (%s no leilão já sem a taxa, materiais %s).",  -- 1732
+        "[pelo leilão]",  -- 1733
+        "[coleta lenta]",  -- 1734
+        "[caro]",  -- 1735
+        "Precisa de %s, que você teria de comprar no leilão: para evoluir com dinheiro sobrando.",  -- 1736
+        "Coleta lenta: %s. Poucos esfolamentos dão uma pele crua.",  -- 1737
+        "Cerca de %s em materiais para comprar.",  -- 1738
+        "Abra a janela de uma profissão e eu dou uma olhada nas suas receitas.",  -- 1739
+        "Esse é o teto, %d. Um instrutor tem a próxima categoria para você.",  -- 1740
+        "Nada mais a aprender em %d. Vá ver um instrutor sobre a próxima categoria.",  -- 1741
+        "Suas receitas ficaram pequenas para você. Procure um instrutor: %s espera por você em %d.",  -- 1742
+        "Faltam %d para %d, e o que você sabe não vai levá-lo até lá. Um instrutor tem %s para você em %d.",  -- 1743
+        "Suas receitas ficaram pequenas para você. Procure um instrutor: %s espera por você.",  -- 1744
+        "Suas receitas param de ensinar a %d de %d. Peça %s a um instrutor.",  -- 1745
+        "Suas receitas se esgotam a %d de %d. Um instrutor terá algo novo.",  -- 1746
+        "O que você sabe não vai levá-lo pelos últimos %d. Hora de ver um instrutor.",  -- 1747
+        "%s já não vai ensinar muito, mas é o melhor que você tem. Faltam %d para %d.",  -- 1748
+        "Daqui em diante é devagar: %s dá um ponto de vez em quando. Faltam %d.",  -- 1749
+        "Primeiro você vai querer %s, %s. Os guias começam este trecho com ela.",  -- 1750
+        "Aprenda %s, %s, e começamos: faltam %d para %d.",  -- 1751
+        "Faltam %d para %d. Os guias mandam você atrás de %s até %d.",  -- 1752
+        "Aqui a coleta ensina: %s até %d.",  -- 1753
+        "Faltam %d para %d. Comece com %s, ou com %s se preferir: %s.",  -- 1754
+        "Primeiro %s, como dizem os guias. %s também serve: %s.",  -- 1755
+        "Faltam %d para %d. Comece com %s.",  -- 1756
+        "%s é agora o seu melhor mestre. %d pontos até %d.",  -- 1757
+        "Mãos firmes. Primeiro %s, e faltam %d.",  -- 1758
+        "com um instrutor",  -- 1759
+        "de um vendedor",  -- 1760
+        "como saque",  -- 1761
+        "de uma missão",  -- 1762
+        "materiais mais baratos",  -- 1763
+        "materiais de um vendedor",  -- 1764
+        "materiais que você mesmo coleta",  -- 1765
+        "vende bem",  -- 1766
+        "algo que você vai usar",  -- 1767
+        "menos criações",  -- 1768
+        "uma receita que você acha ou compra",  -- 1769
+        "outros materiais",  -- 1770
+        "a primeira escolha dos guias",  -- 1771
+        "sem coleta lenta",  -- 1772
+        "menos para comprar",  -- 1773
+        "Abra a janela de uma profissão para um plano de evolução.",  -- 1774
+        "No limite, %d. Um instrutor tem o próximo nível.",  -- 1775
+        "Faltam %d até %d; suas receitas não chegam. Um instrutor tem %s em %d.",  -- 1776
+        "Faltam %d até %d; suas receitas não chegam. Um instrutor tem %s.",  -- 1777
+        "Suas receitas param a %d de %d. Um instrutor tem mais.",  -- 1778
+        "Faltam %d até %d. Melhor agora: %s, verde (um ponto de vez em quando).",  -- 1779
+        "Faltam %d até %d. Primeiro aprenda %s, %s.",  -- 1780
+        "Faltam %d até %d. Colete %s até %d.",  -- 1781
+        "Faltam %d até %d. Primeiro: %s, ou %s (%s).",  -- 1782
+        "Faltam %d até %d. Primeiro: %s.",  -- 1783
+        "Ainda falta para chegar a %d, no máximo:",  -- 1784
+        "Vale a pena fabricar para vender:",  -- 1785
+        "No máximo %d fabricações: %s",  -- 1786
+        "Aprenda com %d. %s.",  -- 1787
+        "Aprenda %s, a partir de %d.",  -- 1788
+        "Aprenda %s.",  -- 1789
+        "Colete: sua profissão %s fornece.",  -- 1790
+        "Compre de um vendedor: %s.",  -- 1791
+        "Compre de um vendedor.",  -- 1792
+        "Compre na casa de leilões (%s cada na última vez).",  -- 1793
+        "Compre na casa de leilões.",  -- 1794
+        "%s: %d nas bolsas, %d no banco, %d por criação",  -- 1795
+        "Agora está cinza para você, então não dá perícia. Fabrique para %s.",  -- 1796
+        "Os guias sobem este trecho coletando %s.",  -- 1797
+        "%s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.",  -- 1798
+        "para %s",  -- 1799
+        "É mais barato comprar do que fabricar com %s",  -- 1800
+        "Feito com %s",  -- 1801
+        "O Mentor: o que o seu banco deixa fazer",  -- 1802
+        "O que seu banco pode fabricar",  -- 1803
+        "Nada mais a fazer com o que está no seu banco.",  -- 1804
+        "%d que você pode fazer contando o banco, %d delas só com ele.",  -- 1805
+        "O Mentor: %s %d > %d",  -- 1806
+        "O Mentor",  -- 1807
+        "Plano de evolução",  -- 1808
+        "fabricar para %s",  -- 1809
+        "ou",  -- 1810
+        "Colete %s",  -- 1811
+        "até x%d",  -- 1812
+        "até %d",  -- 1813
+        "Ocultar",  -- 1814
+        "O plano",  -- 1815
+        "Farmar isto",  -- 1816
+        "Farmar tudo",  -- 1817
+        "Com o banco",  -- 1818
+        "Usar o plano",  -- 1819
+        "duas vezes para ocultar",  -- 1820
+        "Nada aqui para experimentar.",  -- 1821
+        "%d adicionado(s) à lista de farm.",  -- 1822
+        "Nada faltando: você tem o necessário.",  -- 1823
+        "Abra a janela de uma profissão para fazer um plano.",  -- 1824
+        "O Mentor (plano de evolução): mostrar / ocultar",  -- 1825
+        "mostra o plano de evolução da última janela de profissão aberta, com os botões do controle nele",  -- 1826
+        "À esquerda das missões",  -- 1827
+        "À direita das missões",  -- 1828
+        "Abaixo das missões",  -- 1829
+        "A lista de farm está cheia.",  -- 1830
+        "Lista de farm: %s, %d desejados.",  -- 1831
+        "Farm",  -- 1832
+        "mais %d",  -- 1833
+        "Nada para farmar ainda.",  -- 1834
+        "Uma pilha a mais",  -- 1835
+        "Tirar",  -- 1836
+        "Limpar",  -- 1837
+        "Pronto",  -- 1838
+        "Tirar tudo da lista de farm?",  -- 1839
+        "Lista de farm: escolher / pronto",  -- 1840
+        "Lista de farm: adicionar o item que você aponta",  -- 1841
+        "Isso não está na lista de farm.",  -- 1842
+        "A lista de farm está vazia.",  -- 1843
+        "Lista de farm: onde fica",  -- 1844
+        "a lista de farm à esquerda da lista de missões, à direita dela ou abaixo das missões",  -- 1845
+        "a lista de farm ao lado da lista de missões: escolha com o controle; add <item> [quantos], remove <item>, clear, ou left / right / bottom para o lugar",  -- 1846
+        "Porcentagem de ameaça",  -- 1847
+        "sua parte da ameaça como número ao lado do ícone de ameaça, no quadro do alvo e nas placas de nome",  -- 1848
+        "Número de vida",  -- 1849
+        "a vida restante, abreviada (12.3k), na barra (não nas placas compactas: a porcentagem basta ali)",  -- 1850
+        "Seus debuffs",  -- 1851
+        "seus debuffs na unidade, acima do nome dela, com o tempo",  -- 1852
+        "Debuffs de todos",  -- 1853
+        "os debuffs que o jogo marca para as placas de nome de todos, não só os seus",  -- 1854
+        "Buffs do inimigo",  -- 1855
+        "os bônus de um inimigo ao lado das penalidades: os que importam (importantes, enfurecido ou que você pode dissipar ou roubar), ou todos quando Só os efeitos que importam está desligado",  -- 1856
+        "Ícone de controle de grupo",  -- 1857
+        "um ícone grande com o tempo quando a unidade está atordoada, imobilizada, amedrontada...",  -- 1858
+        "Brilho de aggro",  -- 1859
+        "um ícone de escudo e um brilho atrás do nome: vermelho enquanto ataca você, vermelho e amarelo quando você está prestes a puxá-lo, amarelo e azul quando você está perdendo, azul quando não está em você",  -- 1860
+        "Marcador de missão",  -- 1861
+        "uma marca dourada nas unidades de que suas missões ainda precisam",  -- 1862
+        "Animações das placas de identificação",  -- 1863
+        "as placas surgem aos poucos, vida baixa respira, controle de grupo cintila",  -- 1864
+        "Pequena",  -- 1865
+        "Normal",  -- 1866
+        "Grande",  -- 1867
+        "Nome completo",  -- 1868
+        "Nome curto",  -- 1869
+        "Sem nome",  -- 1870
+        "Mínimo mini",  -- 1871
+        "Tamanho das placas",  -- 1872
+        "o tamanho das barras nas placas de nome: pequenas e finas, normais ou grandes (mais largas e mais altas)",  -- 1873
+        "Nomes nas placas",  -- 1874
+        "o nome numa placa com barra de vida: completo, encurtado ou omitido (o quadro do alvo mostra completo; o nível e o ícone de classe ficam). Uma placa sem barra, a de um PNJ amigável, sempre mantém o nome",  -- 1875
+        "Visual das placas",  -- 1876
+        "os interruptores das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam",  -- 1877
+        "Títulos de jogadores",  -- 1878
+        "mostra o título de um jogador junto ao nome dele",  -- 1879
+        "Guildas e funções de NPCs",  -- 1880
+        "uma linha abaixo do nome: a guilda do jogador ou o que o NPC faz",  -- 1881
+        "Barras de aliados em combate",  -- 1882
+        "as placas de identificação amigas mostram vida, recurso e lançamentos enquanto a unidade estiver em combate",  -- 1883
+        "Placas de nome amigáveis do próprio jogo",  -- 1884
+        "deixa as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) com a aparência do jogo; as nossas só em inimigos",  -- 1885
+        "Barras de recurso",  -- 1886
+        "uma barra fina de mana, fúria ou energia abaixo da barra de vida",  -- 1887
+        "Alvo do lançamento",  -- 1888
+        "quem é o alvo de um lançamento, ao lado do nome da magia",  -- 1889
+        "Porcentagem de vida",  -- 1890
+        "a porcentagem de vida na barra",  -- 1891
+        "Nome na placa do seu alvo",  -- 1892
+        "desligado: a placa do seu alvo não mostra nome nem nível (o quadro do alvo mostra)",  -- 1893
+        "Níveis nas placas de nome",  -- 1894
+        "o nível antes do nome de um inimigo, colorido pela dificuldade",  -- 1895
+        "Placas de nome compactas",  -- 1896
+        "placas de nome com cerca de metade da largura",  -- 1897
+        "Lançamentos inimigos chamativos",  -- 1898
+        "o lançamento de um inimigo pisca, incha e pulsa cada vez mais rápido até concluir, para que possa ser interrompido a tempo",  -- 1899
+        "Ícones de classe nas placas",  -- 1900
+        "o ícone de classe de um jogador antes do nome, amigo ou inimigo",  -- 1901
+        "O que os PNJs fazem, como ícones",  -- 1902
+        "um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do próprio jogo; aparecem mesmo enquanto a placa espera ser apontada)",  -- 1903
+        "NPCs amigos só ao apontar",  -- 1904
+        "as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles",  -- 1905
+        "Nomes nas coisas com que você pode interagir",  -- 1906
+        "um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: ficam sem nome, o aviso do próprio jogo já diz o que são)",  -- 1907
+        "Mini placas",  -- 1908
+        "lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; a opção do jogo decide se eles têm placas)",  -- 1909
+        "Placas de nome do grupo em masmorras: só nomes",  -- 1910
+        "dentro de uma masmorra ou raide o próprio jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las: lá as opções do próprio jogo são ajustadas para mostrá-las como nomes na cor da classe, sem barras, como as nossas, e as barras do jogo voltam enquanto você luta (se as barras de aliados em combate estiverem ligadas); tudo volta ao que era quando você sai",  -- 1911
+        "Placas de nome do grupo em masmorras: ocultas",  -- 1912
+        "dentro de uma masmorra ou raide, desligar de vez as placas de nome do jogo para jogadores aliados (e deixá-las como estavam quando você sai)",  -- 1913
+        "mostra o que o jogo fornece para o nome do seu alvo (para solucionar problemas)",  -- 1914
+        "lista as placas de nome na tela e se usam nossa aparência (para solução de problemas)",  -- 1915
+        "Muito bem, então.",  -- 1916
+        "Ora, que monte.",  -- 1917
+        "Vejamos, vejamos...",  -- 1918
+        "Elune, me dê paciência.",  -- 1919
+        "Pelos naaru, que bagunça.",  -- 1920
+        "Mochila maldita.",  -- 1921
+        "Mochila arrumada é mochila leve.",  -- 1922
+        "Bah. Tralha demais.",  -- 1923
+        "Peso morto, tudo isso.",  -- 1924
+        "Paciência. A Mãe Terra provê.",  -- 1925
+        "Ei, o que temos aqui, mano?",  -- 1926
+        "Que bagunça. Indigno.",  -- 1927
+        "Tempo é dinheiro. Vamos contar.",  -- 1928
+        "Que desordem. Assim não dá.",  -- 1929
+        "Pesado demais. O vento gosta de quem viaja leve.",  -- 1930
+        "É, isso serve.",  -- 1931
+        "Graças a Elune.",  -- 1932
+        "A Luz provê.",  -- 1933
+        "Hrm. Bom o bastante.",  -- 1934
+        "Hm. Dá para lutar.",  -- 1935
+        "Viajando leve. Bom.",  -- 1936
+        "Aceitável. Por pouco.",  -- 1937
+        "Tudo catalogado. Bom.",  -- 1938
+        "Leve o bastante para o vento. Bom.",  -- 1939
+        "Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.",  -- 1940
+        "Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.",  -- 1941
+        "Lixo: %d, vale %s aqui. X vende o que escolhi; Venda esperta leva tudo.",  -- 1942
+        "%d destes são do banco: lá já tem mais iguais, ou eu os marquei. Depositar guarda tudo.",  -- 1943
+        "Só restam %d espaços. O lixo renderia %s em qualquer vendedor.",  -- 1944
+        "Só restam %d espaços. Hora de vender ou guardar algumas coisas.",  -- 1945
+        "Novos desde a última olhada: %d. O ponto dourado marca cada um.",  -- 1946
+        "Vale vender: %d. O filtro Vender junta todos, e cada dica diz onde rende mais.",  -- 1947
+        "Lixo: %d, vale %s. O próximo vendedor pode ficar com ele.",  -- 1948
+        "Só o essencial. Nada que valha a pena vender.",  -- 1949
+        "Tudo em ordem, e %d espaços livres.",  -- 1950
+        "Seu equipamento está consertado: %s.",  -- 1951
+        "Posso consertar seu equipamento por %s; uma peça quebrada não dá armadura nem atributos.",  -- 1952
+        "Suas bolsas estão cheias. Fico com %d coisas por %s: Venda esperta, e você tem espaço de novo.",  -- 1953
+        "Dou %s por %d coisas: o lixo e o que a casa de leilões não pagaria mais. Venda esperta, e pronto.",  -- 1954
+        "Fique com os %d que a casa de leilões quer: ela paga %s a mais que eu.",  -- 1955
+        "Suas bolsas estão cheias. Venda algo antes de comprar.",  -- 1956
+        "Nada nas suas bolsas pelo que eu pagaria bem. Dê uma olhada nas minhas mercadorias.",  -- 1957
+        "%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Depositar guarda tudo.",  -- 1958
+        "Guardo mais de %d coisas que você carrega. Retirar completa suas bolsas antes de partir.",  -- 1959
+        "Suas bolsas estão quase cheias. Deixe comigo o que não vai precisar na estrada.",  -- 1960
+        "Tudo seguro comigo, e suas bolsas têm %d espaços livres.",  -- 1961
+        "Nada para você hoje. Conferi duas vezes.",  -- 1962
+        "Cartas para você: %d, nada anexado. Leia quando quiser.",  -- 1963
+        "Cartas para você: %d. Dentro: %s.",  -- 1964
+        "Pegar tudo esvazia todas de uma vez.",  -- 1965
+        "Pagamento na entrega: %d. Essas você abre e paga por conta própria.",  -- 1966
+        "Suas bolsas estão cheias: os itens esperam nas cartas.",  -- 1967
+        "Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.",  -- 1968
+        "%s: cerca de %s pelo mapa. Você ainda não voou essa rota.",  -- 1969
+        "%s: cerca de %s, pelo seu último voo até lá.",  -- 1970
+        "%s: ainda não sei dizer quanto tempo. Voe uma vez e eu saberei.",  -- 1971
+        "%d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.",  -- 1972
+        "Sem isca no anzol. Ela soma à minha perícia, e menos escapam.",  -- 1973
+        "A isca está quase no fim. Outra no anzol mantém minha perícia.",  -- 1974
+        "Peixes daqui que ainda não pesquei: %d. Continue lançando.",  -- 1975
+        "Já pesquei todo peixe desta água. Para outro lugar, então.",  -- 1976
+        "Nada pescado ainda. O primeiro peixe de cada água vai aqui.",  -- 1977
+        "Espécies pescadas: %d. Cada água esconde mais algumas: o painel de pesca mostra um ? para cada uma que não peguei lá.",  -- 1978
+        "Espécies pescadas: %d. Cada água tem os seus próprios peixes.",  -- 1979
+        "Descansado junto ao fogo: os próximos %d de experiência de abates valem o dobro.",  -- 1980
+        "Nenhum descanso acumulado. Uma noite numa estalagem ou numa cidade, e os abates dão o dobro de experiência por um tempo.",  -- 1981
+        "“%s”",  -- 1982
+        "Ora, ora, o que temos aqui?",  -- 1983
+        "Pela Luz, mais um novo!",  -- 1984
+        "Och, e tu, o que és?",  -- 1985
+        "Opa, um achado novo!",  -- 1986
+        "Uuh! Um espécime novo!",  -- 1987
+        "Fascinante! Vem com manual?",  -- 1988
+        "Pela luz de Eluna, o que é você?",  -- 1989
+        "As profundezas ainda têm o que me mostrar.",  -- 1990
+        "A Luz me mostra algo novo!",  -- 1991
+        "Ah! Ainda não nos conhecíamos, pequenino.",  -- 1992
+        "Hrm. Esse eu não conheço.",  -- 1993
+        "Ora, ora. Um recém-chegado.",  -- 1994
+        "Ah, um novo amigo! Bem-vindo, bem-vindo.",  -- 1995
+        "Todo lago guarda uma surpresa.",  -- 1996
+        "Rá! Um inimigo novo. Uma luta curta.",  -- 1997
+        "Espíritos, que bicho é esse?",  -- 1998
+        "Arrancado das profundezas. Conheço a sensação.",  -- 1999
+        "Mais um novo. Calma, estar morto não é tão ruim.",  -- 2000
+        "Um rosto novo saído da água. Saudações, pequenino.",  -- 2001
+        "A Mãe Terra ainda tem coisas para me mostrar.",  -- 2002
+        "Nunca vi um igual a tu no meu anzol, mon!",  -- 2003
+        "O que os loa tão me mandando agora?",  -- 2004
+        "Oh? Algo que eu nunca tinha visto.",  -- 2005
+        "Que exótico. E que molhado.",  -- 2006
+        "Mercadoria nova! Quanto será que rende?",  -- 2007
+        "Nunca vi um desses. Ninguém precisa saber.",  -- 2008
+        "Sem registro, até agora. Vou corrigir isso.",  -- 2009
+        "Um espécime novo. Os arquivos vão querer.",  -- 2010
+        "Algo que ainda não conheço. Os ventos continuam ensinando.",  -- 2011
+        "O vento me guiou até a água certa.",  -- 2012
+        "Isso alimentava a aldeia inteira!",  -- 2013
+        "Isso é digno da mesa do rei!",  -- 2014
+        "Och, olha só o tamanho disso!",  -- 2015
+        "Pela forja, essa é peça de museu!",  -- 2016
+        "Notável! Minha balança não foi feita para isso!",  -- 2017
+        "Novo recorde! Vou precisar de uma rede maior!",  -- 2018
+        "A luz de Eluna me sorri.",  -- 2019
+        "Uma criatura magnífica. Claro que veio até mim.",  -- 2020
+        "Pelos naarus, é magnífico!",  -- 2021
+        "Um grande presente. Dou graças.",  -- 2022
+        "Caramba, que monstro!",  -- 2023
+        "Isso sim é uma pescaria.",  -- 2024
+        "Ho ho! Esse sozinho já é um banquete!",  -- 2025
+        "Tenha paciência e veja o que vem!",  -- 2026
+        "Um adversário à altura!",  -- 2027
+        "Lutou com honra. Vai nos alimentar bem.",  -- 2028
+        "Bem. Quase senti alguma coisa.",  -- 2029
+        "Olha só. Alguma coisa estava prosperando lá embaixo.",  -- 2030
+        "A Mãe Terra está generosa hoje.",  -- 2031
+        "Isso merece um cachimbo sossegado de botão-da-paz.",  -- 2032
+        "Uou, mon! É grandão demais!",  -- 2033
+        "Os loa tão generosos. Vão querer algo de volta.",  -- 2034
+        "Isso sim está à minha altura.",  -- 2035
+        "Magnífico. Naturalmente.",  -- 2036
+        "Tchi-tchim! Olha o tamanho disso!",  -- 2037
+        "E quando eu contar, vai ser o dobro do tamanho!",  -- 2038
+        "Excepcional. E nenhum espírito precisou me dar.",  -- 2039
+        "Notável. Nossos eruditos teriam inveja.",  -- 2040
+        "Um grande presente! Por este fico devendo ao vento.",  -- 2041
+        "Vejam só! Uma dívida que pago com gosto.",  -- 2042
+        "E assim se acaba!",  -- 2043
+        "A Luz está conosco!",  -- 2044
+        "Rá! Pro chão, e fica aí!",  -- 2045
+        "Isso vale uma rodada de cerveja!",  -- 2046
+        "Hipótese confirmada: nós vencemos!",  -- 2047
+        "Teste concluído! Quase sem explosões!",  -- 2048
+        "A luz de Eluna te julgou.",  -- 2049
+        "Está feito. Nunca houve dúvida de verdade.",  -- 2050
+        "A Luz prevalece!",  -- 2051
+        "Acabou. Que não incomode mais ninguém.",  -- 2052
+        "Desta vez, fica no chão.",  -- 2053
+        "Fim da caçada.",  -- 2054
+        "Boa luta! E então, quem está com fome?",  -- 2055
+        "Solte o ar. Acabou.",  -- 2056
+        "Vitória! Lok'tar!",  -- 2057
+        "Você lutou bem. Morra com honra.",  -- 2058
+        "Fique morto. Alguns de nós não puderam.",  -- 2059
+        "Bem-vindo ao outro lado. Com o cheiro a gente se acostuma.",  -- 2060
+        "Agora caminhe com os ancestrais.",  -- 2061
+        "Está feito. Que a terra descanse.",  -- 2062
+        "Fica aí, mon, e leva teu juju ruim contigo!",  -- 2063
+        "Os loa viram tudo. Tomara que tenham gostado.",  -- 2064
+        "Impecável. Como esperado.",  -- 2065
+        "Que cansativo. O próximo?",  -- 2066
+        "Rá! Vocês VIRAM isso?",  -- 2067
+        "Pacote pequeno, final grandioso!",  -- 2068
+        "Perícia e estudo. Não precisamos de mais nada.",  -- 2069
+        "Mais uma prova do que podemos fazer por conta própria.",  -- 2070
+        "Os ventos estavam conosco. Devemos isso a eles.",  -- 2071
+        "Está feito. Deem ao vento o que lhe é devido.",  -- 2072
+        "Pela Luz, olha só isso!",  -- 2073
+        "Com isso a gente atravessa o inverno!",  -- 2074
+        "Och, isso sim é um tesourinho!",  -- 2075
+        "Opa, valeu a pena cavar!",  -- 2076
+        "Uuh, o que tem dentro? O que tem dentro?",  -- 2077
+        "Uma caixa surpresa! Minhas favoritas!",  -- 2078
+        "O que outros perdem, Eluna revela.",  -- 2079
+        "Bem escondido. Mas não o bastante.",  -- 2080
+        "Uma bênção inesperada!",  -- 2081
+        "A perda de alguém. Que tenha bom uso.",  -- 2082
+        "Hrm. Esse eu farejei de longe.",  -- 2083
+        "Vamos ver o que valia a pena esconder.",  -- 2084
+        "Uh, um presente! Para mim?",  -- 2085
+        "Toda caixa guarda uma história. Algumas guardam petiscos.",  -- 2086
+        "Espólio! Bom.",  -- 2087
+        "Pegue. Quem deixou não soube guardar.",  -- 2088
+        "O antigo dono não está reclamando.",  -- 2089
+        "Um presente dos queridos falecidos. Não vou recusar.",  -- 2090
+        "Levemos só o que precisamos.",  -- 2091
+        "Que quem deixou isto esteja em paz.",  -- 2092
+        "Uuh, que brilho! Tomara que não teja amaldiçoado, mon.",  -- 2093
+        "Ninguém larga tesouro de graça. Fica de olho nas costas.",  -- 2094
+        "Enfim, algo de bom gosto.",  -- 2095
+        "Empoeirado. Mesmo assim, fico com ele.",  -- 2096
+        "Bolada! Quer dizer... um achado bem modesto.",  -- 2097
+        "Taxa de quem achou: tudo!",  -- 2098
+        "Perdido por outros. Recuperado por quem sabe olhar.",  -- 2099
+        "Vejamos o que buscadores menores deixaram passar.",  -- 2100
+        "O vento guia, e vejam o que há ali!",  -- 2101
+        "Um presente do caminho. Lembre-se de dar algo em troca.",  -- 2102
+        "Bom lembrar de onde veio.",  -- 2103
+        "Mais uma página para o diário.",  -- 2104
+        "Pesado para a espécie. Esse andou comendo bem.",  -- 2105
+        "Um grandão. Discutiu como se deve.",  -- 2106
+        "Não se vê muito desse tamanho.",  -- 2107
+        "Meus braços sentiram esse.",  -- 2108
+        "Mal valeu a isca. Para os amigos, pode dizer que era maior.",  -- 2109
+        "Um pequeno. Mais uma temporada e seria uma bela pesca.",  -- 2110
+        "Pequeno, mas conta.",  -- 2111
+        "Mais promessa que peixe.",  -- 2112
+        "Os pargos têm mandíbulas de respeito. Cuidado com os dedos no anzol.",  -- 2113
+        "Os bagres tateiam o fundo com os bigodes. Água barrenta não atrapalha.",  -- 2114
+        "Enguias são só músculo e gosma. Tirar uma do anzol é outra luta.",  -- 2115
+        "O salmão nada contra a correnteza. É teimosia, ou ele sabe o caminho de casa?",  -- 2116
+        "A truta gosta de água fria, limpa e corrente, e se assusta com uma sombra.",  -- 2117
+        "Bacalhau é comida honesta: simples, sustenta e salgado dura muito.",  -- 2118
+        "Onde há uma cavala, geralmente há um cardume.",  -- 2119
+        "Os atuns são feitos para a velocidade. Esse não parou de puxar.",  -- 2120
+        "Peixe miúdo. Uma frigideira cheia ainda dá uma refeição.",  -- 2121
+        "Lagostas, mais do que morder a isca, se agarram e não soltam.",  -- 2122
+        "Uma lula. Cuidado com a tinta.",  -- 2123
+        "Os robalos brigam duro e saltam quando podem.",  -- 2124
+        "Esses ficam em água calma. Será que sabem algo que os outros não sabem?",  -- 2125
+        "A força dele se mede na ponta da linha.",  -- 2126
+        "Enquanto a linha está na água, não há mais nada a decidir.",  -- 2127
+        "Há quanto tempo estou aqui de pé?",  -- 2128
+        "Água calma. Tempo para pensar.",  -- 2129
+        "O que mais será que há lá embaixo?",  -- 2130
+        "Quem mais já lançou a linha deste mesmo lugar?",  -- 2131
+        "Mais um arremesso, ou de volta à estrada?",  -- 2132
+        "Não é peixe. Alguém pode estar sentindo falta.",  -- 2133
+        "A água devolve de tudo.",  -- 2134
+        "Isso estava lá embaixo havia um tempo.",  -- 2135
+        "Não era o que eu procurava. Como foi parar lá embaixo?",  -- 2136
+        "Alguém deixou isto para trás. Pretendia voltar?",  -- 2137
+        "Quem guardou isto, e o que foi feito dessa pessoa?",  -- 2138
+        "Há quanto tempo isto está aqui?",  -- 2139
+        "Será que ainda pertence a alguém?",  -- 2140
+        "Toda tampa fechada é uma pergunta.",  -- 2141
+        "Valeu a parada.",  -- 2142
+        "Por que alguém largaria uma coisa dessas?",  -- 2143
+        "Alguém deve ter sentido falta disto.",  -- 2144
+        "Isso subiu lá do fundo. Quem terá deixado cair?",  -- 2145
+        "Uma caixa na linha. O que será que tem dentro?",  -- 2146
+        "Vem chuva aí. Em uma hora a estrada vira lama.",  -- 2147
+        "As primeiras gotas. Em algum lugar um fazendeiro está contente.",  -- 2148
+        "Chuva. De repente tudo cheira a terra molhada.",  -- 2149
+        "Começou a chover. Quem por aqui tem um teto pra se abrigar?",  -- 2150
+        "Chuva nas folhas, depois em todo o resto.",  -- 2151
+        "Que aguaceiro. Mal dá pra ouvir outra coisa.",  -- 2152
+        "Chove a cântaros. Cada trilha virou um riacho.",  -- 2153
+        "Tudo encharcado em um minuto. Vai sobrar algo seco nessas bolsas esta noite?",  -- 2154
+        "Uma tempestade de verdade. Os bichos ficaram todos quietos.",  -- 2155
+        "Neve caindo de leve. O mundo silencia debaixo dela.",  -- 2156
+        "Flocos de neve na manga. Dizem que não há dois iguais.",  -- 2157
+        "Está nevando. Vai ser fácil seguir rastros agora, e alguém seguir os meus também.",  -- 2158
+        "Neve no vento. Quanto frio faz aqui à noite?",  -- 2159
+        "A neve está caindo. Tudo parece mais novo debaixo dela.",  -- 2160
+        "Uma nevasca de verdade. Mal se vê a alguns passos.",  -- 2161
+        "A neve vem de lado. Onde é que alguém se abriga por aqui?",  -- 2162
+        "Branco por todo lado. Para que lado era a estrada?",  -- 2163
+        "Areia no vento. Entra em tudo.",  -- 2164
+        "Lá vem uma tempestade de areia. Olhos baixos, boca fechada.",  -- 2165
+        "Já tem areia nos meus dentes. Como o povo daqui aguenta?",  -- 2166
+        "O horizonte ficou marrom. Vem areia.",  -- 2167
+        "A chuva parou. Tudo pinga e brilha.",  -- 2168
+        "Está abrindo. O ar tem cheiro de lavado.",  -- 2169
+        "Acabou a chuva. Agora as poças têm o céu dentro delas.",  -- 2170
+        "As nuvens estão se abrindo. Que belo banho.",  -- 2171
+        "A neve parou. Nem um som em lugar nenhum.",  -- 2172
+        "A neve diminuiu. Agora toda pegada vai aparecer.",  -- 2173
+        "Não cai mais neve. Mas o frio fica.",  -- 2174
+        "A areia assentou. O horizonte voltou.",  -- 2175
+        "O vento baixou. Metade do deserto veio junto nas minhas botas.",  -- 2176
+        "A tempestade de areia passou. Tudo ficou um tom mais amarelo.",  -- 2177
+        "Uma caverna de fogo bem debaixo de Orgrimmar. Será que quem vive em cima pensa nisso?",  -- 2178
+        "A Lâmina Ardente se instalou aqui embaixo, com uma cidade inteira sobre a cabeça.",  -- 2179
+        "Os Défias fizeram de uma mina velha um esconderijo, com espaço para um navio.",  -- 2180
+        "Tanta escavação, para acabar abrigando os Défias.",  -- 2181
+        "Um druida veio curar a terra por meio do Sonho Esmeralda. Estas cavernas mostram no que deu.",  -- 2182
+        "Toda esta água sob os secos Sertões. Não admira que alguém achasse que a cura podia começar aqui.",  -- 2183
+        "Arugal invocou os worgens, e eles tomaram esta fortaleza.",  -- 2184
+        "Uma fortaleza inteira em Pinhaprata, e quem manda são os worgens.",  -- 2185
+        "Isto já foi um templo de Eluna, antes que a água e coisas piores o tomassem.",  -- 2186
+        "O Martelo do Crepúsculo escolheu um templo afundado para se reunir. Nunca é um lugar alegre.",  -- 2187
+        "Uma prisão no meio de Ventobravo, e os presos tomaram conta dela.",  -- 2188
+        "Estranho pensar que logo acima há ruas bem comuns.",  -- 2189
+        "Aqui os gnomos perderam a cidade inteira. Cada máquina quebrada foi o trabalho de alguém.",  -- 2190
+        "Os troggs subiram das profundezas, e o que devia detê-los envenenou a cidade.",  -- 2191
+        "Para os javatuscos, estes espinhos são sagrados. O que devem pensar de nós, entrando assim?",  -- 2192
+        "Contam que estes espinhos cresceram onde o semideus Agamaggan caiu.",  -- 2193
+        "Outra vez espinhos dos javatuscos, e mortos se mexendo entre eles. O Flagelo chegou até aqui.",  -- 2194
+        "Alguém andou erguendo os mortos em chão sagrado para os javatuscos.",  -- 2195
+        "A Cruzada Escarlate surgiu para combater o Flagelo. Quando passou a vê-lo em todo mundo?",  -- 2196
+        "Estes salões são grandiosos como qualquer capela. O que se prega neles agora?",  -- 2197
+        "Os titãs deixaram este lugar muito antes dos reinos de hoje. Quem passou por aqui desde então?",  -- 2198
+        "Os anões escavam aqui em busca de respostas sobre sua origem.",  -- 2199
+        "Os trolls Fúria da Areia mantêm esta cidade há mais tempestades de areia do que se pode contar.",  -- 2200
+        "Uma cidade troll em pleno Tanaris, e o deserto ainda não a engoliu.",  -- 2201
+        "Para os centauros, este lugar é sagrado. A história deles começou aqui embaixo.",  -- 2202
+        "Se a velha lenda for verdadeira, todo centauro descende de Zaetar e Theradras.",  -- 2203
+        "Os Atal'ai ergueram este templo para Hakkar. Não foi à toa que afundou no pântano.",  -- 2204
+        "A revoada verde afundou este lugar e ainda o vigia.",  -- 2205
+        "Uma cidade Ferro Negro inteira dentro da montanha. Quanto tempo leva para aprender todos os caminhos?",  -- 2206
+        "Aqui embaixo os Ferro Negro respondem a Ragnaros, gostem ou não.",  -- 2207
+        "Orcs e dragões negros, todos querendo a mesma montanha.",  -- 2208
+        "Aqui em cima, Rend Mão Negra se diz Chefe Guerreiro. Nem todo orc concordaria.",  -- 2209
+        "Isto já foi uma cidade dos elfos noturnos. No que sobrou, se amontoam ogros e sátiros.",  -- 2210
+        "Tanto saber antigo, e agora os ogros têm um rei nas ruínas.",  -- 2211
+        "Uma escola de necromancia sob Caer Darrow. Quem se matricula em aulas assim?",  -- 2212
+        "Estas terras foram da família Barov. O que ela diria delas agora?",  -- 2213
+        "Isto já foi uma cidade viva. Arthas cuidou para que nunca mais fosse.",  -- 2214
+        "Partes da cidade ainda ardem. Há histórias que não acabam: ficam em brasa.",  -- 2215
+        "Todo este fogo, e Ragnaros no coração dele.",  -- 2216
+        "Um dragão negro não entrega o covil por gentileza.",  -- 2217
+        "Uma coisa a menos à espreita no escuro.",  -- 2218
+        "O que será que guardava, e para quem?",  -- 2219
+        "Alguém vai sentir falta?",  -- 2220
+        "Aqui termina a história dele. Como será que começou?",  -- 2221
+        "%s. Vale a pena olhar bem em volta.",  -- 2222
+        "%s. Quem será que chama isto de lar, e o que acha daqui?",  -- 2223
+        "%s. Olho vivo: cada lugar tem seus problemas.",  -- 2224
+        "%s. Que histórias contam de um lugar assim?",  -- 2225
+        "“%s”, feito. Esse não foi um simples recado.",  -- 2226
+        "“%s” está concluída. Valeu o que custou?",  -- 2227
+        "“%s”, terminada. O dia de alguém ficou melhor.",  -- 2228
+        "“%s”, feito. O que será deles agora?",  -- 2229
+        "Com este são %d iguais no meu diário.",  -- 2230
+        "O primeiro destes no meu diário veio daqui: %s.",  -- 2231
+        "O mais pesado destes que tenho ainda é o de %s, pescado aqui: %s.",  -- 2232
+        "Já são %d destes desde que cheguei a estas águas.",  -- 2233
+        "%d escaparam desde que comecei aqui. Este não.",  -- 2234
+        "Captura número %d para o diário.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Um novo para o meu diário.",  -- 2238
+        "Meu melhor até agora era %s.",  -- 2239
+        "Já são %d achados assim desde que comecei a contar.",  -- 2240
+        "%s caiu.",  -- 2241
+        "%s outra vez. Com esta são %d vezes.",  -- 2242
+        "Essa luta eu conheço. Com esta são %d vezes.",  -- 2243
+        "hoje mais cedo",  -- 2244
+        "ontem",  -- 2245
+        "há alguns dias",  -- 2246
+        "há coisa de uma semana",  -- 2247
+        "há algumas semanas",  -- 2248
+        "há meses",  -- 2249
+        "De volta a %s. A última vez foi %s.",  -- 2250
+        "%s de novo. Estive aqui pela última vez %s.",  -- 2251
+        "Aqui de novo: %s. Passei por último %s.",  -- 2252
+        "De volta a %s. A última vez foi %s, e eu era nível %d.",  -- 2253
+        "%s de novo. Estive aqui pela última vez %s, no nível %d.",  -- 2254
+        "Trabalhei bastante para o pessoal daqui.",  -- 2255
+        "Fiz alguns serviços para o pessoal daqui.",  -- 2256
+        "Fiz um serviço para o pessoal daqui.",  -- 2257
+        "E passei um bom tempo pescando.",  -- 2258
+        "%s. Capturas daqui no meu diário: %d.",  -- 2259
+        "%s: %d tarefas feitas aqui desde que comecei a contar.",  -- 2260
+        "Comentários do seu personagem",  -- 2261
+        "de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo, uma mudança no tempo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada",  -- 2262
+        "%d absorvido",  -- 2263
+        "Lista à direita",  -- 2264
+        "Um no centro",  -- 2265
+        "%d curas críticas",  -- 2266
+        "%d críticos",  -- 2267
+        "Julgamento",  -- 2268
+        "Grandes momentos: onde",  -- 2269
+        "um bloco logo acima dos avisos de recarga à direita do seu personagem, o mais recente junto a eles e os anteriores subindo enquanto somem, ou um de cada vez no centro",  -- 2270
+        "mostra como é ver e sentir um grande momento",  -- 2271
+        "Por enquanto as histórias estão escritas só em inglês.",  -- 2272
+        "As histórias estão desligadas: /cchud stories on (a narrativa também precisa estar ligada).",  -- 2273
+        "As histórias esperam você sair de combate.",  -- 2274
+        "Nenhuma história vem à lembrança agora.",  -- 2275
+        "As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.",  -- 2276
+        "História: pausar, continuar ou contar uma agora",  -- 2277
+        "História: agora não",  -- 2278
+        "Nada foi mostrado ainda para marcar.",  -- 2279
+        "Marcado: %s",  -- 2280
+        "Por enquanto, nada mais a pensar sobre este lugar.",  -- 2281
+        "Este personagem agora não ouviu nenhuma das histórias.",  -- 2282
+        "Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.",  -- 2283
+        "Ensaio de histórias: desligado. As histórias voltam ao ritmo de sempre.",  -- 2284
+        "O ensaio de histórias está ligado: /cchud storytest off encerra.",  -- 2285
+        "pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora",  -- 2286
+        "para a história que está sendo contada e adia as histórias por meia hora",  -- 2287
+        "experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo",  -- 2288
+        "Escolha uma destas recompensas:",  -- 2289
+        "Recompensas",  -- 2290
+        "Adeus",  -- 2291
+        "Certo",  -- 2292
+        "Aceitar",  -- 2293
+        "Recusar",  -- 2294
+        "Itens necessários:",  -- 2295
+        "Continuar",  -- 2296
+        "Concluir missão",  -- 2297
+        "Escolha sua recompensa primeiro.",  -- 2298
+        "Pausar",  -- 2299
+        "Próximo",  -- 2300
+        "Objetivos da missão",  -- 2301
+        "%d de experiência",  -- 2302
+        "Retomar",  -- 2303
+        "coletada",  -- 2304
+        "coletada por outro item",  -- 2305
+        "ainda não coletada",  -- 2306
+        "Aparência",  -- 2307
+        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2308
+        "Examinando sua coleção...",  -- 2309
+        "Seu traje voltou a ser como era.",  -- 2310
+        "%s: %d de %d peças colocadas.",  -- 2311
+        "%d não puderam ir para este traje.",  -- 2312
+        "Um conjunto completo",  -- 2313
+        "Um conjunto do qual você tem peças",  -- 2314
+        "%d conjuntos completos",  -- 2315
+        "%d conjuntos dos quais você tem peças",  -- 2316
+        "você não pode usar isto",  -- 2317
+        "faltando",  -- 2318
+        "Todas as %d peças",  -- 2319
+        "%d de %d peças",  -- 2320
+        "Faltando: %s",  -- 2321
+        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2322
+        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2323
+        "Desfazer",  -- 2324
+        "Ver todos os conjuntos",  -- 2325
+        "Só conjuntos completos",  -- 2326
+        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2327
+        "Excluir",  -- 2328
+        "Aponte primeiro para um conjunto personalizado.",  -- 2329
+        "%s  Excluir conjunto personalizado",  -- 2330
     },
     ruRU = {
         "ошибка:",  -- 1
@@ -17914,723 +17942,727 @@ local TRANSLATIONS = {
         "Собственная карта игры",  -- 1607
         "Карта мира",  -- 1608
         "Подземелья",  -- 1609
-        "Задание %d",  -- 1610
-        "Боссы",  -- 1611
-        "Задания",  -- 1612
-        "Все подземелья",  -- 1613
-        "Щелкните, чтобы увидеть карту",  -- 1614
-        "шанс продажи %d%%",  -- 1615
-        "Уйдёт наверняка (%d%%)",  -- 1616
-        "Само продастся (%d%%)",  -- 1617
-        "Думаю, продастся (%d%%)",  -- 1618
-        "Покупатель найдётся (%d%%)",  -- 1619
-        "Пятьдесят на пятьдесят (%d%%)",  -- 1620
-        "Может пойти как угодно (%d%%)",  -- 1621
-        "Немного рискованно (%d%%)",  -- 1622
-        "Может полежать (%d%%)",  -- 1623
-        "Я бы не рассчитывал (%d%%)",  -- 1624
-        "Шансы так себе, друг (%d%%)",  -- 1625
-        "+%s сверх цены торговца",  -- 1626
-        "цена пока неизвестна",  -- 1627
-        "торговец платит столько же",  -- 1628
-        "выставьте %d, что у вас с собой",  -- 1629
-        "с собой нет: изготовьте ещё, %s за шт. после материалов",  -- 1630
-        "с собой нет: добудьте ещё",  -- 1631
-        "продано аукционов: %d из %d",  -- 1632
-        "заработано около %s",  -- 1633
-        "Продавайте дальше",  -- 1634
-        "Продаётся медленно",  -- 1635
-        "просите меньше или выставляйте меньше за раз",  -- 1636
-        "Больше не выставляйте",  -- 1637
-        "залоги стоят больше, чем это приносит",  -- 1638
-        "остальное, возможно, ещё выставлено",  -- 1639
-        "Пока рано судить",  -- 1640
-        "Маклер",  -- 1641
-        "Рынок",  -- 1642
-        "каждая монета на счету, друг",  -- 1643
-        "Ничего из вашей сумки нельзя продать здесь.",  -- 1644
-        "Пока цены лишь за один день: каждый день, когда вы заходите на аукцион, добавляется свеча.",  -- 1645
-        "Свеча на каждый визит: зелёная закрылась выше, красная ниже",  -- 1646
-        "30 дней, минимум дня: зелёный рост, красный спад",  -- 1647
-        "Истории цен пока нет: прочитайте аукцион в течение нескольких дней.",  -- 1648
-        "Пока цены лишь за один день: линия растёт с каждым днём, когда вы заходите на аукцион.",  -- 1649
-        "Просил бы %s за шт.",  -- 1650
-        "Прошу %s за штуку, %s за %d, что отпускаешь; %d остаются у тебя",  -- 1651
-        "Просит %s за шт., %s за все %d",  -- 1652
-        "Мин.",  -- 1653
-        "прочитано %s",  -- 1654
-        "Обычно",  -- 1655
-        "7 дней: от %s до %s",  -- 1656
-        "Выставлено: %d аукционов, %d предметов",  -- 1657
-        "за шт.",  -- 1658
-        "%s за шт., %s за все %d",  -- 1659
-        "Вы выставили здесь %d, продано аукционов: %d",  -- 1660
-        "Цена неизвестна: сначала прочитайте аукцион.",  -- 1661
-        "вернулось непроданными: %d",  -- 1662
-        "В сумках нечего продать здесь.",  -- 1663
-        "Сегодня здесь ничего не продать дороже, чем торговцу; %d, может быть, если подождать.",  -- 1664
-        "Лучшее сверху: %d продать здесь выгоднее, чем торговцу, ещё %d - если подождать.",  -- 1665
-        "Сумки пусты, друг. Принеси что-нибудь на продажу.",  -- 1666
-        "Сегодня ничто не обгонит торговца. Разве что %d, если потерпеть.",  -- 1667
-        "Верной прибыли в этих сумках нет, друг. %d могут окупиться, если подождёшь.",  -- 1668
-        "Лучшее наверху: %d тут выгоднее любого торговца, ещё %d — для терпеливых.",  -- 1669
-        "%d здесь дадут больше, чем торговец, лучшее первым. Ещё %d, если подождёшь.",  -- 1670
-        "Верх кучи платит лучше всех: %d верных продаж, ещё %d, если подождёшь.",  -- 1671
-        "Цен пока нет: %s прочитает аукцион.",  -- 1672
-        "Цены только что прочитаны: %d.",  -- 1673
-        "Цен: %d, прочитаны %s.",  -- 1674
-        "Цен: %d, прочитаны %s. %s прочитает снова.",  -- 1675
-        "Доску я ещё не читал. %s — и принесу все цены.",  -- 1676
-        "Цен пока нет, друг. %s читает всю доску.",  -- 1677
-        "Цены свежие, прямо с доски, друг: %d.",  -- 1678
-        "Только что прочёл доску: %d цен, ещё тёплые.",  -- 1679
-        "%d цен, прочитано %s. Сойдёт, друг.",  -- 1680
-        "Последний взгляд на доску: %s, %d цен.",  -- 1681
-        "Цены прочитаны %s, чёрствые, как старый хлеб. %s перечитает доску.",  -- 1682
-        "%d цен, но прочитаны %s. %s — и я взгляну снова.",  -- 1683
-        "Показано и то, что вы храните. %s скроет.",  -- 1684
-        "Отложено: %d - для профессий, снаряжения и ваших меток. %s покажет.",  -- 1685
-        "То, что ты оставляешь, тоже в списке. %s уберёт.",  -- 1686
-        "Показываю и то, что ты оставляешь. %s снова скроет.",  -- 1687
-        "Отложено: %d — для ремёсел, чтобы надеть, отмеченное тобой. %s покажет.",  -- 1688
-        "%d отложил: на ремесло, на себя и по твоим отметкам. %s, если нужны.",  -- 1689
-        "В моей книге на твоё имя пока ничего, друг. Выставляй отсюда, а я веду счёт.",  -- 1690
-        "Отсюда пока ничего не выставлено: считается то, что вы выставляете через Рынок, и что из этого продаётся.",  -- 1691
-        "Твоя книга, друг, лучшее сверху: хорошо продаются %d из %d.",  -- 1692
-        "Ваши продажи, лучшее сверху: хорошо продаются %d из %d.",  -- 1693
-        "Всего заработано около %s.",  -- 1694
-        "Отсюда пока ничего не выставлено.",  -- 1695
-        "нет данных",  -- 1696
-        "Быстро",  -- 1697
-        "Терпеливо",  -- 1698
-        "Прочитать все цены",  -- 1699
-        "Скрыть хранимое",  -- 1700
-        "Показать хранимое",  -- 1701
-        "Ваши сумки",  -- 1702
-        "Ваши продажи",  -- 1703
-        "Линия",  -- 1704
-        "Свечи",  -- 1705
-        "Выставить",  -- 1706
-        "%d из %d",  -- 1707
-        "Выставить %d из %d по %s за штуку",  -- 1708
-        "Выставить %d за %s",  -- 1709
-        "Выставить все %d за %s",  -- 1710
-        "Отсюда нельзя выставлять лоты на аукцион этого клиента.",  -- 1711
-        "Выставлено %d за %s.",  -- 1712
-        "Рынок на аукционе: открыть / закрыть",  -- 1713
-        "Приветствие аукциониста на Рынке",  -- 1714
-        "гоблин-аукционист произносит короткую фразу из звуков самой игры, когда открывается Рынок; выкл.: открывается молча",  -- 1715
-        "Рынок: показывать хранимое",  -- 1716
-        "Рынок показывает и то, что вы храните: на чём ваши профессии ещё учатся или что превращают в более ценное, и то, что вы отметили для хранения; выкл.: только то, что вы бы продали",  -- 1717
-        "Рынок: график цен свечами",  -- 1718
-        "график цен на Рынке — свеча на каждый день, когда вы заходили на аукцион, последние 14 (где цена открылась, её максимум и минимум и где закрылась: зелёная, если закрылась выше, красная — если ниже); выкл.: линия дневного минимума за 30 дней",  -- 1719
-        "Рынок: лента цен",  -- 1720
-        "лента внизу Рынка: куда ушли цены с вашего позапрошлого визита, зелёным рост и красным падение, для того, что у вас с собой и что вы продавали, и для оживлённых рынков, сдвинувшихся сильнее всего; выкл.: без ленты",  -- 1721
-        "открыть или закрыть Рынок (вкладка аукциона)",  -- 1722
-        "какой аукцион у этого клиента (для поиска неисправностей)",  -- 1723
-        "добыть",  -- 1724
-        "торговец",  -- 1725
-        "аукцион",  -- 1726
-        "Хорошо продаётся с тем, что у вас уже есть (%s): около %s прибыли за штуку (%s на аукционе за вычетом сбора, ещё докупить материалов на %s). Покупать все материалы невыгодно.",  -- 1727
-        "Хорошо продаётся: около %s прибыли за штуку (%s на аукционе за вычетом сбора, материалы %s).",  -- 1728
-        "[с аукциона]",  -- 1729
-        "[долгий сбор]",  -- 1730
-        "[дорого]",  -- 1731
-        "Нужно: %s — это придётся купить на аукционе: для прокачки, когда есть лишние деньги.",  -- 1732
-        "Долгий сбор: %s. Шкура падает лишь при редком свежевании.",  -- 1733
-        "Материалов на покупку примерно на %s.",  -- 1734
-        "Откройте окно профессии, и я посмотрю ваши рецепты.",  -- 1735
-        "Это предел, %d. Следующий уровень даст наставник профессии.",  -- 1736
-        "На %d учиться больше нечему. Сходите к наставнику за следующим уровнем.",  -- 1737
-        "Вы переросли свои рецепты. Сходите к наставнику: %s ждёт вас на %d.",  -- 1738
-        "Ещё %d до %d, а то, что вы знаете, туда не доведёт. У наставника есть %s для вас на %d.",  -- 1739
-        "Вы переросли свои рецепты. Сходите к наставнику: %s ждёт вас.",  -- 1740
-        "Рецепты перестают учить вас за %d до %d. Спросите у наставника %s.",  -- 1741
-        "Рецепты иссякают за %d до %d. У наставника найдётся что-то новое.",  -- 1742
-        "Того, что вы знаете, не хватит на последние %d. Пора к наставнику.",  -- 1743
-        "%s уже мало чему научит, но лучше у вас ничего нет. Ещё %d до %d.",  -- 1744
-        "Дальше медленно: %s изредка даёт очко. Осталось %d.",  -- 1745
-        "Сначала вам понадобится %s, %s. С этого гайды начинают этот отрезок.",  -- 1746
-        "Выучите %s, %s, и начнём: ещё %d до %d.",  -- 1747
-        "Ещё %d до %d. Гайды отправляют вас за %s до %d.",  -- 1748
-        "Здесь учит сбор: %s до %d.",  -- 1749
-        "Ещё %d до %d. Начните с %s или, если хотите, с %s: %s.",  -- 1750
-        "Сначала %s, как в гайдах. %s тоже подойдёт: %s.",  -- 1751
-        "Ещё %d до %d. Начните с %s.",  -- 1752
-        "%s — теперь ваш лучший учитель. %d очков до %d.",  -- 1753
-        "Твёрдая рука. Сначала %s, и осталось %d.",  -- 1754
-        "у наставника",  -- 1755
-        "у торговца",  -- 1756
-        "в добыче",  -- 1757
-        "за задание",  -- 1758
-        "материалы дешевле",  -- 1759
-        "материалы у торговца",  -- 1760
-        "материалы, которые вы собираете сами",  -- 1761
-        "хорошо продаётся",  -- 1762
-        "пригодится вам самим",  -- 1763
-        "меньше изготовлений",  -- 1764
-        "рецепт, который надо найти или купить",  -- 1765
-        "другие материалы",  -- 1766
-        "первый выбор гайдов",  -- 1767
-        "без долгого сбора",  -- 1768
-        "меньше покупать",  -- 1769
-        "Откройте окно профессии, чтобы увидеть план прокачки.",  -- 1770
-        "Предел, %d. Следующий ранг у учителя.",  -- 1771
-        "Ещё %d до %d; рецептов не хватит. У учителя есть %s на %d.",  -- 1772
-        "Ещё %d до %d; рецептов не хватит. У учителя есть %s.",  -- 1773
-        "Рецепты заканчиваются за %d до %d. У учителя есть ещё.",  -- 1774
-        "Ещё %d до %d. Лучшее сейчас: %s, зелёный (очко время от времени).",  -- 1775
-        "Ещё %d до %d. Сначала выучите %s, %s.",  -- 1776
-        "Ещё %d до %d. Собирайте %s до %d.",  -- 1777
-        "Ещё %d до %d. Сначала: %s или %s (%s).",  -- 1778
-        "Ещё %d до %d. Сначала: %s.",  -- 1779
-        "Ещё нужно до %d, не больше:",  -- 1780
-        "Стоит делать на продажу:",  -- 1781
-        "Не больше %d изготовлений: %s",  -- 1782
-        "Учится с %d. %s.",  -- 1783
-        "Выучите %s, с %d.",  -- 1784
-        "Выучите %s.",  -- 1785
-        "Добудьте сами: это даёт ваша профессия «%s».",  -- 1786
-        "Купите у торговца: %s.",  -- 1787
-        "Купите у торговца.",  -- 1788
-        "Купите на аукционе (в последний раз %s за штуку).",  -- 1789
-        "Купите на аукционе.",  -- 1790
-        "%s: %d в сумках, %d в банке, %d за раз",  -- 1791
-        "Для вас рецепт уже серый и навыка не даёт. Сделайте это для: %s.",  -- 1792
-        "Гайды проходят этот отрезок, собирая %s.",  -- 1793
-        "%s: не больше %d до %d. У вас %d, значит нужно ещё не больше %d.",  -- 1794
-        "для %s",  -- 1795
-        "Купить дешевле, чем делать из: %s",  -- 1796
-        "Делается из: %s",  -- 1797
-        "Наставник: что можно сделать с банком",  -- 1798
-        "Что можно сделать из банка",  -- 1799
-        "С тем, что лежит в банке, больше ничего не сделать.",  -- 1800
-        "%d можно сделать с учётом банка, %d из них только с ним.",  -- 1801
-        "Наставник: %s %d > %d",  -- 1802
-        "Наставник",  -- 1803
-        "План прокачки",  -- 1804
-        "сделать для: %s",  -- 1805
-        "или",  -- 1806
-        "Собирать %s",  -- 1807
-        "до x%d",  -- 1808
-        "до %d",  -- 1809
-        "Скрыть",  -- 1810
-        "План",  -- 1811
-        "Фармить это",  -- 1812
-        "Фармить всё",  -- 1813
-        "С банком",  -- 1814
-        "Управлять планом",  -- 1815
-        "дважды — скрыть",  -- 1816
-        "Здесь нечего примерить.",  -- 1817
-        "Добавлено в список фарма: %d.",  -- 1818
-        "Всего хватает: у вас есть всё нужное.",  -- 1819
-        "Откройте окно профессии, чтобы составить план.",  -- 1820
-        "Наставник (план прокачки): показать / скрыть",  -- 1821
-        "показывает план прокачки последнего открытого окна профессии, с кнопками контроллера на нём",  -- 1822
-        "Слева от заданий",  -- 1823
-        "Справа от заданий",  -- 1824
-        "Под заданиями",  -- 1825
-        "Список фарма полон.",  -- 1826
-        "Список фарма: %s, нужно %d.",  -- 1827
-        "Фарм",  -- 1828
-        "ещё %d",  -- 1829
-        "Пока нечего фармить.",  -- 1830
-        "На стопку больше",  -- 1831
-        "Убрать",  -- 1832
-        "Очистить",  -- 1833
-        "Готово",  -- 1834
-        "Убрать всё из списка фарма?",  -- 1835
-        "Список фарма: выбрать / готово",  -- 1836
-        "Список фарма: добавить предмет под указателем",  -- 1837
-        "Этого нет в списке фарма.",  -- 1838
-        "Список фарма пуст.",  -- 1839
-        "Список фарма: где он стоит",  -- 1840
-        "список фарма слева от списка заданий, справа от него или под его заданиями",  -- 1841
-        "список фарма рядом со списком заданий: выбор контроллером; add <предмет> [сколько], remove <предмет>, clear, или left / right / bottom для его места",  -- 1842
-        "Процент угрозы",  -- 1843
-        "ваша доля угрозы числом рядом со значком угрозы, на рамке цели и на индикаторах здоровья",  -- 1844
-        "Число здоровья",  -- 1845
-        "оставшееся здоровье, сокращённо (12.3k), на полосе (не на компактных индикаторах: там хватает процента)",  -- 1846
-        "Ваши ослабления",  -- 1847
-        "ваши ослабления на цели, над её именем, с оставшимся временем",  -- 1848
-        "Дебаффы от всех",  -- 1849
-        "дебаффы, которые игра отмечает для индикаторов здоровья от всех, а не только ваши",  -- 1850
-        "Баффы врага",  -- 1851
-        "усиления врага рядом с его ослаблениями: только важные (важные, исступление или те, что вы можете рассеять или украсть), или все, если «Только важные эффекты» выключено",  -- 1852
-        "Значок контроля",  -- 1853
-        "большой значок с временем, когда цель оглушена, обездвижена, испугана...",  -- 1854
-        "Свечение угрозы",  -- 1855
-        "значок щита и свечение за именем: красное, пока он атакует вас, красное и жёлтое, когда вы вот-вот перетянете его, жёлтое и синее, когда вы его теряете, синее, когда он не на вас",  -- 1856
-        "Метка задания",  -- 1857
-        "золотая отметка на целях, которые еще нужны для ваших заданий",  -- 1858
-        "Анимация индикаторов здоровья",  -- 1859
-        "индикаторы плавно появляются, низкое здоровье «дышит», контроль толпы мерцает",  -- 1860
-        "Маленькие",  -- 1861
-        "Обычные",  -- 1862
-        "Большие",  -- 1863
-        "Полное имя",  -- 1864
-        "Короткое имя",  -- 1865
-        "Без имени",  -- 1866
-        "Минимальный мини",  -- 1867
-        "Размер индикаторов",  -- 1868
-        "размер полос на индикаторах здоровья: маленькие и тонкие, обычные или большие (шире и выше)",  -- 1869
-        "Имена на индикаторах",  -- 1870
-        "имя на индикаторе с полосой здоровья: полностью, сокращённо или без него (рамка цели показывает его полностью; уровень и значок класса остаются). Индикатор без полосы, у дружественного НИП, всегда сохраняет имя",  -- 1871
-        "Вид индикаторов",  -- 1872
-        "переключатели индикаторов одним нажатием. Полный: всё. Минимальный: без полосы ресурса, гильдии и звания, короткие имена. Минимальный мини: маленькие полосы со здоровьем, ваши отрицательные эффекты и важные положительные, уровень и класс, без имени (оно в рамке цели). Угроза, контроль и заметные заклинания остаются всегда",  -- 1873
-        "Звания игроков",  -- 1874
-        "показывает звание игрока рядом с его именем",  -- 1875
-        "Гильдии и занятия NPC",  -- 1876
-        "строка под именем: гильдия игрока или чем занимается NPC",  -- 1877
-        "Полосы союзников в бою",  -- 1878
-        "индикаторы дружественных целей показывают здоровье, ресурс и заклинания, пока цель в бою",  -- 1879
-        "Собственные дружественные индикаторы игры",  -- 1880
-        "оставить дружественные индикаторы (ваша группа, другие игроки, дружественные NPC) в виде игры; наши — только на врагах",  -- 1881
-        "Полосы ресурса",  -- 1882
-        "тонкая полоса маны, ярости или энергии под полосой здоровья",  -- 1883
-        "Цель заклинания",  -- 1884
-        "на кого направлено заклинание, рядом с его названием",  -- 1885
-        "Здоровье в процентах",  -- 1886
-        "процент здоровья на полосе",  -- 1887
-        "Имя на табличке цели",  -- 1888
-        "выкл.: табличка вашей цели не показывает имя и уровень (их показывает рамка цели)",  -- 1889
-        "Уровни на табличках",  -- 1890
-        "уровень перед именем противника, цвет по сложности",  -- 1891
-        "Компактные индикаторы здоровья",  -- 1892
-        "индикаторы здоровья примерно вдвое уже",  -- 1893
-        "Заметные заклинания врагов",  -- 1894
-        "заклинание врага мигает, раздувается и пульсирует все быстрее, пока не завершится, чтобы его можно было прервать вовремя",  -- 1895
-        "Значки классов на индикаторах",  -- 1896
-        "значок класса игрока перед его именем, друг это или враг",  -- 1897
-        "Чем заняты НИП, значками",  -- 1898
-        "значок над дружественными НИП, которые что-то предлагают: сумка над торговцами, наковальня над кузнецами, которые чинят, книга над учителями... (значки самой игры; видны, даже пока индикатор ждёт, чтобы на него указали)",  -- 1899
-        "Дружественные NPC только при наведении",  -- 1900
-        "индикаторы дружественных NPC (торговцев, раздающих задания, горожан) показываются, только пока вы наводите на них курсор, как и их подсказка",  -- 1901
-        "Названия над предметами, с которыми можно взаимодействовать",  -- 1902
-        "название над рудой, сундуками, табличками и тому подобным, пока вы стоите к ним лицом (выкл.: они остаются без названия, подсказка самой игры уже говорит, что это)",  -- 1903
-        "Мини-индикаторы",  -- 1904
-        "прислужники, зверьки и серые противники без опыта получают маленькую табличку: тонкая полоса с вашими эффектами на ней и без имени (зверёк без полосы сохраняет имя; есть ли таблички вообще, решает настройка игры)",  -- 1905
-        "Индикаторы группы в подземельях: только имена",  -- 1906
-        "в подземелье или рейде игра сама рисует индикаторы здоровья дружественных игроков, и аддоны не могут их менять: там собственные настройки игры выставляются так, чтобы они показывались как имена цвета класса без полос, как наши, а на время боя полосы игры возвращаются (если включены полосы союзников в бою); при выходе всё возвращается обратно",  -- 1907
-        "Индикаторы группы в подземельях: скрыты",  -- 1908
-        "в подземелье или рейде полностью выключить индикаторы здоровья дружественных игроков (и вернуть как было, когда вы выходите)",  -- 1909
-        "показывает, что игра отдаёт для имени вашей цели (для поиска неполадок)",  -- 1910
-        "показать индикаторы на экране и в нашем ли они виде (для поиска проблем)",  -- 1911
-        "Так, ладно.",  -- 1912
-        "Ох, ну и куча.",  -- 1913
-        "Так, посмотрим, посмотрим...",  -- 1914
-        "Элуна, дай мне терпения.",  -- 1915
-        "Во имя наару, ну и мешанина.",  -- 1916
-        "Проклятый мешок.",  -- 1917
-        "Опрятный мешок - лёгкий мешок.",  -- 1918
-        "Ба. Слишком много барахла.",  -- 1919
-        "Мёртвый груз, всё до последнего.",  -- 1920
-        "Терпение. Мать-Земля даст.",  -- 1921
-        "Эй, что тут у нас, мон?",  -- 1922
-        "Какой беспорядок. Недостойно.",  -- 1923
-        "Время - деньги. Посчитаем.",  -- 1924
-        "Беспорядок. Так не годится.",  -- 1925
-        "Слишком тяжело. Ветер любит путников налегке.",  -- 1926
-        "Ага, сойдёт.",  -- 1927
-        "Хвала Элуне.",  -- 1928
-        "Свет даст.",  -- 1929
-        "Хрм. Сойдёт.",  -- 1930
-        "Хм. Хватит, чтобы сражаться.",  -- 1931
-        "Путешествую налегке. Хорошо.",  -- 1932
-        "Приемлемо. Едва.",  -- 1933
-        "Всё занесено в каталог. Отлично.",  -- 1934
-        "Достаточно легко для ветра. Хорошо.",  -- 1935
-        "Ни одного свободного места. Хлам принесёт %s: продав его, освобожу место.",  -- 1936
-        "Ни одного свободного места. Всё, что не нужно в пути, подождёт в банке.",  -- 1937
-        "Хлам: %d, здесь стоит %s. X продаёт выбранное; Умная продажа забирает всё.",  -- 1938
-        "%d из этого место в банке: там уже есть такое же, или я это пометил. «Положить» уберёт.",  -- 1939
-        "Осталось всего %d мест. Хлам у любого торговца принесёт %s.",  -- 1940
-        "Осталось всего %d мест. Пора что-то продать или сдать в банк.",  -- 1941
-        "Нового с прошлого раза: %d. Каждое отмечено золотой точкой.",  -- 1942
-        "Стоит продать: %d. Фильтр «Продать» собирает их, а подсказка говорит, где дадут больше.",  -- 1943
-        "Хлам: %d, стоит %s. Отдам ближайшему торговцу.",  -- 1944
-        "Только самое нужное. Продавать нечего.",  -- 1945
-        "Всё в порядке, свободно мест: %d.",  -- 1946
-        "Ваше снаряжение починено: %s.",  -- 1947
-        "Могу починить снаряжение за %s; сломанная вещь не даёт ни брони, ни характеристик.",  -- 1948
-        "Сумки полны. Возьму %d вещей за %s: «Умная продажа» - и снова есть место.",  -- 1949
-        "Дам %s за %d вещей: хлам и то, за что аукцион больше не даст. «Умная продажа» - и готово.",  -- 1950
-        "Оставьте %d вещей для аукциона: там дадут на %s больше, чем я.",  -- 1951
-        "Сумки полны. Продайте мне что-нибудь, прежде чем покупать.",  -- 1952
-        "В ваших сумках нет ничего, за что я хорошо заплачу. Взгляните на мой товар.",  -- 1953
-        "%d из того, что вы носите, место здесь: у меня есть такое же, или вы это пометили. «Положить» уберёт.",  -- 1954
-        "У меня есть ещё %d вещей из тех, что вы носите. «Забрать» пополнит сумки перед дорогой.",  -- 1955
-        "Сумки почти полны. Оставьте у меня то, что не понадобится в пути.",  -- 1956
-        "У меня всё в сохранности, а в сумках свободно мест: %d.",  -- 1957
-        "Сегодня для вас ничего. Я проверил дважды.",  -- 1958
-        "Писем для вас: %d, без вложений. Читайте, когда захотите.",  -- 1959
-        "Писем для вас: %d. Внутри: %s.",  -- 1960
-        "«Забрать всё» опустошит их за раз.",  -- 1961
-        "Наложенным платежом: %d. Их вы открываете и оплачиваете сами.",  -- 1962
-        "Сумки полны: предметы подождут в письмах.",  -- 1963
-        "Куда летим? Укажите место, и я скажу, сколько длится полёт.",  -- 1964
-        "%s: около %s по карте. Этот маршрут вы ещё не летали.",  -- 1965
-        "%s: около %s, судя по вашему прошлому полёту туда.",  -- 1966
-        "%s: пока не скажу, сколько. Слетайте разок, и я буду знать.",  -- 1967
-        "Сорвалось: %d. Этой воде нужно больше навыка, чем у меня: поможет наживка, и удочка получше тоже.",  -- 1968
-        "На крючке нет наживки. Она прибавляет к навыку, и срывается меньше.",  -- 1969
-        "Наживка почти кончилась. Новая на крючке сохранит навык.",  -- 1970
-        "Рыбы здесь, что я ещё не ловил: %d. Забрасываю дальше.",  -- 1971
-        "Я поймал всю рыбу этой воды. Значит, в новое место.",  -- 1972
-        "Ещё ничего не поймано. Первая рыба каждой воды записывается сюда.",  -- 1973
-        "Поймано видов: %d. В каждой воде прячется ещё несколько: панель рыбалки показывает ? для тех, что я там не ловил.",  -- 1974
-        "Поймано видов: %d. В каждой воде свои рыбы.",  -- 1975
-        "Отдохнул у огня: следующие %d опыта за убийства идут вдвойне.",  -- 1976
-        "Отдыха не накоплено. Ночь в таверне или в городе - и какое-то время убийства дают двойной опыт.",  -- 1977
-        "«%s»",  -- 1978
-        "Так-так, и что это у нас?",  -- 1979
-        "Свет милостивый, что-то новенькое!",  -- 1980
-        "Ох, а ты ещё кто такой?",  -- 1981
-        "Ага, новая находка!",  -- 1982
-        "О! Новый экземпляр!",  -- 1983
-        "Поразительно! А инструкция прилагается?",  -- 1984
-        "Во имя света Элуны, что ты такое?",  -- 1985
-        "Глубинам всё ещё есть что мне показать.",  -- 1986
-        "Свет являет мне нечто новое!",  -- 1987
-        "Ах! Мы ещё не знакомы, малыш.",  -- 1988
-        "Хрм. Такого не знаю.",  -- 1989
-        "Ну и ну. Новичок.",  -- 1990
-        "Ах, новый друг! Добро пожаловать, добро пожаловать.",  -- 1991
-        "В каждом пруду свой сюрприз.",  -- 1992
-        "Ха! Новый враг. Бой будет коротким.",  -- 1993
-        "Духи, это ещё что такое?",  -- 1994
-        "Выдернут из глубин. Знакомое чувство.",  -- 1995
-        "Что-то новое. Спокойно, мёртвым быть не так уж плохо.",  -- 1996
-        "Новое лицо из воды. Приветствую, малыш.",  -- 1997
-        "Матери-Земле всё ещё есть что мне показать.",  -- 1998
-        "Такого на моём крючке ещё не бывало, мон!",  -- 1999
-        "И чё мне щас шлют лоа?",  -- 2000
-        "О? Такого мне видеть не доводилось.",  -- 2001
-        "Какая экзотика. И какая мокрая.",  -- 2002
-        "Новый товар! Интересно, почём пойдёт?",  -- 2003
-        "Первый раз такое вижу. Но знать об этом никому не надо.",  -- 2004
-        "Нигде не описано. Пока что. Это надо исправить.",  -- 2005
-        "Новый экземпляр. Архивам он пригодится.",  -- 2006
-        "Что-то мне ещё незнакомое. Ветра всё ещё учат.",  -- 2007
-        "Ветер привёл меня к нужной воде.",  -- 2008
-        "Этим всю деревню накормить можно!",  -- 2009
-        "Такое и к королевскому столу подать не стыдно!",  -- 2010
-        "Ох, ты глянь, какая здоровенная!",  -- 2011
-        "Клянусь горном, этому место в музее!",  -- 2012
-        "Невероятно! Мои весы на такое не рассчитаны!",  -- 2013
-        "Новый рекорд! Мне понадобится сеть побольше!",  -- 2014
-        "Свет Элуны благоволит мне.",  -- 2015
-        "Великолепное создание. Разумеется, оно пришло ко мне.",  -- 2016
-        "Во имя наару, какое великолепие!",  -- 2017
-        "Щедрый дар. Благодарю.",  -- 2018
-        "Вот это чудище, чтоб мне провалиться!",  -- 2019
-        "Вот это настоящий улов.",  -- 2020
-        "Хо-хо! Да это целый пир!",  -- 2021
-        "Имейте терпение и смотрите, что приходит!",  -- 2022
-        "Достойный противник!",  -- 2023
-        "Он бился с честью. Он хорошо нас накормит.",  -- 2024
-        "Надо же. Что-то во мне чуть не шевельнулось.",  -- 2025
-        "Ты погляди. Кому-то там внизу жилось прекрасно.",  -- 2026
-        "Мать-Земля сегодня щедра.",  -- 2027
-        "Это стоит тихой трубочки мироцвета.",  -- 2028
-        "Ого, мон! Вот это здоровяк!",  -- 2029
-        "Лоа щедрые. Щас захотят чё-нибудь взамен.",  -- 2030
-        "Вот это уже достойно меня.",  -- 2031
-        "Великолепно. Естественно.",  -- 2032
-        "Дзынь! Вы гляньте на размерчик!",  -- 2033
-        "А в моём пересказе будет вдвое больше!",  -- 2034
-        "Исключительно. И ни один дух мне это не подносил.",  -- 2035
-        "Замечательно. Наши учёные позавидовали бы.",  -- 2036
-        "Щедрый дар! За это я в долгу у ветра.",  -- 2037
-        "Вы только гляньте! Такой долг вернуть в радость.",  -- 2038
-        "Вот и всё!",  -- 2039
-        "Свет с нами!",  -- 2040
-        "Ха! Падай и не вставай!",  -- 2041
-        "За это надо по кружечке!",  -- 2042
-        "Гипотеза подтверждена: мы побеждаем!",  -- 2043
-        "Испытание окончено! Почти без взрывов!",  -- 2044
-        "Свет Элуны вынес тебе приговор.",  -- 2045
-        "Свершилось. Сомнений и не было.",  -- 2046
-        "Свет торжествует!",  -- 2047
-        "Всё кончено. Пусть это больше никого не тревожит.",  -- 2048
-        "На этот раз лежи.",  -- 2049
-        "Охота окончена.",  -- 2050
-        "Славный бой! Ну, кто голоден?",  -- 2051
-        "Выдохните. Всё позади.",  -- 2052
-        "Победа! Лок'тар!",  -- 2053
-        "Ты славно бился. Умри с честью.",  -- 2054
-        "Лежи мёртвым. Некоторым из нас этого не дали.",  -- 2055
-        "Добро пожаловать на ту сторону. К запаху привыкаешь.",  -- 2056
-        "Ступай теперь с предками.",  -- 2057
-        "Свершилось. Пусть земля отдохнёт.",  -- 2058
-        "Лежи, мон, и забирай своё дурное джуджу!",  -- 2059
-        "Лоа всё видели. Надеюсь, им понравилось.",  -- 2060
-        "Безупречно. Как и ожидалось.",  -- 2061
-        "Какая скука. Кто следующий?",  -- 2062
-        "Ха! Вы это ВИДЕЛИ?",  -- 2063
-        "Росточек маленький, а финал большой!",  -- 2064
-        "Мастерство и знания. Больше нам ничего не понадобилось.",  -- 2065
-        "Ещё одно доказательство того, на что мы способны сами.",  -- 2066
-        "Ветра были с нами. Мы им за это должны.",  -- 2067
-        "Свершилось. Отдайте ветру должное.",  -- 2068
-        "Свет милостивый, вы только гляньте!",  -- 2069
-        "С этим и зиму переживём!",  -- 2070
-        "Ох, вот это уже сокровище!",  -- 2071
-        "Ага, не зря копали!",  -- 2072
-        "Ой, а что внутри? Что внутри?",  -- 2073
-        "Коробка с загадкой! Самые лучшие!",  -- 2074
-        "Что другие теряют, то Элуна открывает.",  -- 2075
-        "Спрятано хорошо. Но недостаточно.",  -- 2076
-        "Нежданное благословение!",  -- 2077
-        "Чья-то утрата. Пусть послужит на благо.",  -- 2078
-        "Хрм. Это чуялось издалека.",  -- 2079
-        "Посмотрим, что тут стоило прятать.",  -- 2080
-        "Ой, подарок! Мне?",  -- 2081
-        "В каждой коробке своя история. А в некоторых ещё и вкусности.",  -- 2082
-        "Добыча! Хорошо.",  -- 2083
-        "Бери. Кто это оставил, тот не сумел удержать.",  -- 2084
-        "Прежний хозяин не жалуется.",  -- 2085
-        "Подарок от дорогих усопших. Не откажусь.",  -- 2086
-        "Возьмём лишь то, что нужно.",  -- 2087
-        "Пусть оставивший это покоится с миром.",  -- 2088
-        "У, блестит! Лишь бы без проклятья, мон.",  -- 2089
-        "Никто добычу задаром не бросает. Оглядывайся, мон.",  -- 2090
-        "Наконец-то что-то со вкусом.",  -- 2091
-        "Пыльно. Но я всё равно возьму.",  -- 2092
-        "Джекпот! То есть... очень скромная находка.",  -- 2093
-        "Плата за находку: всё целиком!",  -- 2094
-        "Утрачено другими. Найдено теми, кто умеет смотреть.",  -- 2095
-        "Посмотрим, что проглядели искатели поскромнее.",  -- 2096
-        "Ветер ведёт, и вот что тут нашлось!",  -- 2097
-        "Дар в пути. Не забудьте отдать что-то взамен.",  -- 2098
-        "Стоит запомнить, откуда это.",  -- 2099
-        "Ещё одна страница для журнала.",  -- 2100
-        "Тяжеловато для своей породы. Кормили тут неплохо.",  -- 2101
-        "Крупный экземпляр. Спорил на совесть.",  -- 2102
-        "Такие размеры нечасто встретишь.",  -- 2103
-        "Руки это почувствовали.",  -- 2104
-        "Наживки еле стоит. Друзьям может рассказывать, что размер был побольше.",  -- 2105
-        "Мелочь. Ещё бы сезон, и вышел бы настоящий улов.",  -- 2106
-        "Невелик, но в счёт идёт.",  -- 2107
-        "Больше надежда, чем рыба.",  -- 2108
-        "У луцианов челюсти что надо. Берегите пальцы у крючка.",  -- 2109
-        "Сомы шарят по дну усами. Мутная вода им не помеха.",  -- 2110
-        "Угорь — это одни мышцы и слизь. Снять его с крючка — отдельный бой.",  -- 2111
-        "Лосось плывёт против течения. Это упрямство или он знает дорогу домой?",  -- 2112
-        "Форель любит холодную, чистую, проточную воду и пугается тени.",  -- 2113
-        "Треска — честная еда: простая, сытная, а солёная долго хранится.",  -- 2114
-        "Где одна скумбрия, там обычно целый косяк.",  -- 2115
-        "Тунец создан для скорости. Этот тянул без передышки.",  -- 2116
-        "Мелюзга. Но полная сковорода — уже обед.",  -- 2117
-        "Омар не столько клюёт, сколько вцепляется и не отпускает.",  -- 2118
-        "Кальмар. Осторожно, чернила.",  -- 2119
-        "Окуни бьются отчаянно и выпрыгивают при любом случае.",  -- 2120
-        "Эти держатся тихой воды. Может, они знают то, чего не знают другие?",  -- 2121
-        "Силу такой рыбы чувствуешь на конце лески.",  -- 2122
-        "Пока леска в воде, ничего другого решать не нужно.",  -- 2123
-        "Сколько я уже тут стою?",  -- 2124
-        "Тихая вода. Есть время подумать.",  -- 2125
-        "Интересно, что там ещё внизу.",  -- 2126
-        "Кто ещё забрасывал здесь удочку?",  -- 2127
-        "Ещё один заброс или снова в дорогу?",  -- 2128
-        "Не рыба. Может, кто-то это ищет.",  -- 2129
-        "Вода возвращает всякое.",  -- 2130
-        "Это там пролежало немало.",  -- 2131
-        "Ловилось вовсе не это. Как оно туда попало?",  -- 2132
-        "Кто-то это здесь оставил. Собирались ли за этим вернуться?",  -- 2133
-        "Кто это сложил, и что стало с этим человеком?",  -- 2134
-        "Сколько это тут пролежало?",  -- 2135
-        "Принадлежит ли это ещё кому-нибудь?",  -- 2136
-        "Каждая закрытая крышка — это вопрос.",  -- 2137
-        "Остановиться стоило.",  -- 2138
-        "Зачем кому-то бросать такое?",  -- 2139
-        "Кто-то наверняка этого хватился.",  -- 2140
-        "Это поднялось со дна. Кто это обронил?",  -- 2141
-        "Ящик на леске. Что же там внутри?",  -- 2142
-        "Собирается дождь. Через час дорога превратится в грязь.",  -- 2143
-        "Первые капли. Где-то сейчас радуется фермер.",  -- 2144
-        "Дождь. Всё разом запахло мокрой землёй.",  -- 2145
-        "Пошёл дождь. Есть ли тут у кого-нибудь крыша, чтобы укрыться?",  -- 2146
-        "Дождь по листьям, а потом и по всему остальному.",  -- 2147
-        "Вот это ливень. Ничего за ним не слышно.",  -- 2148
-        "Льёт стеной. Каждая тропа теперь ручей.",  -- 2149
-        "Всё промокло за минуту. Останется ли к ночи в этих сумках хоть что-то сухое?",  -- 2150
-        "Настоящая буря. Звери все притихли.",  -- 2151
-        "Снег падает мягко. Мир под ним затихает.",  -- 2152
-        "Снежинки на рукаве. Говорят, двух одинаковых не бывает.",  -- 2153
-        "Идёт снег. Теперь легко идти по следу, и по моему тоже.",  -- 2154
-        "Ветер несёт снег. Насколько тут холодно ночью?",  -- 2155
-        "Падает снег. Под ним всё кажется новее.",  -- 2156
-        "Настоящая метель. Дальше пары шагов ничего не видно.",  -- 2157
-        "Снег метёт вбок. Где здесь вообще укрываются?",  -- 2158
-        "Кругом белым-бело. Где была дорога?",  -- 2159
-        "Ветер несёт песок. Он забивается во всё.",  -- 2160
-        "Надвигается песчаная буря. Глаза вниз, рот на замок.",  -- 2161
-        "Уже скрипит на зубах. Как здешние это терпят?",  -- 2162
-        "Горизонт побурел. Идёт песок.",  -- 2163
-        "Дождь кончился. Всё капает и блестит.",  -- 2164
-        "Проясняется. Воздух пахнет так, будто его вымыли.",  -- 2165
-        "Дождь прошёл. Теперь в лужах небо.",  -- 2166
-        "Тучи расходятся. Хорошо же вымочило.",  -- 2167
-        "Снег перестал. Ни звука вокруг.",  -- 2168
-        "Снег утих. Теперь будет виден каждый след.",  -- 2169
-        "Снег больше не идёт. А холод остаётся.",  -- 2170
-        "Песок улёгся. Горизонт вернулся.",  -- 2171
-        "Ветер стих. Полпустыни теперь у меня в сапогах.",  -- 2172
-        "Песчаная буря прошла. Всё стало на оттенок желтее.",  -- 2173
-        "Огненная пещера прямо под Оргриммаром. Думают ли об этом там, наверху?",  -- 2174
-        "Пылающий Клинок обжился здесь, а над головой — целый город.",  -- 2175
-        "Братство Справедливости устроило в старой шахте убежище, да такое, что и корабль поместился.",  -- 2176
-        "Столько копали, а в итоге это укрытие для Братства Справедливости.",  -- 2177
-        "Сюда пришёл друид, чтобы исцелить землю через Изумрудный Сон. Эти пещеры показывают, чем всё кончилось.",  -- 2178
-        "Столько воды под сухими Степями. Неудивительно, что кто-то думал начать исцеление отсюда.",  -- 2179
-        "Аругал призвал воргенов, и они захватили этот замок.",  -- 2180
-        "Целый замок в Серебряном бору, а хозяйничают в нём воргены.",  -- 2181
-        "Когда-то это был храм Элуны, пока его не забрали вода и кое-что похуже.",  -- 2182
-        "Сумеречный Молот выбрал для сборищ затонувший храм. Весёлых мест он не выбирает.",  -- 2183
-        "Тюрьма посреди Штормграда, и заключённые захватили её.",  -- 2184
-        "Странно думать, что прямо над этим — самые обычные улицы.",  -- 2185
-        "Здесь гномы потеряли целый город. Каждая сломанная машина была чьим-то трудом.",  -- 2186
-        "Трогги пришли снизу, а то, что должно было их остановить, отравило город.",  -- 2187
-        "Для свинобразов эти шипы священны. Каково им видеть, как мы вот так входим?",  -- 2188
-        "Говорят, эти шипы выросли там, где пал полубог Агамагган.",  -- 2189
-        "Снова шипы свинобразов, и среди них шевелятся мертвецы. Плеть добралась и сюда.",  -- 2190
-        "Кто-то поднимал мёртвых на земле, священной для свинобразов.",  -- 2191
-        "Алый орден поднялся на борьбу с Плетью. Когда же он начал видеть её в каждом?",  -- 2192
-        "Эти залы величественны, как настоящая часовня. Что в них проповедуют теперь?",  -- 2193
-        "Титаны покинули это место задолго до нынешних королевств. Кто побывал здесь с тех пор?",  -- 2194
-        "Дворфы копают здесь в поисках ответов о своём происхождении.",  -- 2195
-        "Тролли из племени Песчаной Бури удерживают этот город дольше, чем кто-либо считал песчаные бури.",  -- 2196
-        "Город троллей посреди Танариса, и пустыня всё ещё его не поглотила.",  -- 2197
-        "Для кентавров это место священно. Их история началась здесь, внизу.",  -- 2198
-        "Если старое предание не лжёт, все кентавры происходят от Зейтара и Терадрас.",  -- 2199
-        "Атал'ай воздвигли этот храм для Хаккара. Не зря он ушёл в болото.",  -- 2200
-        "Род зелёных драконов утопил это место и до сих пор стережёт его.",  -- 2201
-        "Целый город клана Черного Железа внутри горы. Сколько нужно времени, чтобы изучить все его дороги?",  -- 2202
-        "Здесь, внизу, Черное Железо держит ответ перед Рагнаросом, нравится им это или нет.",  -- 2203
-        "Орки и чёрные драконы, и всем нужна одна и та же гора.",  -- 2204
-        "Здесь, наверху, Ренд Чернорук зовёт себя вождём. Не всякий орк согласится.",  -- 2205
-        "Когда-то это был город ночных эльфов. В том, что осталось, ютятся огры и сатиры.",  -- 2206
-        "Столько древней учёности, а теперь у огров в руинах свой король.",  -- 2207
-        "Школа некромантии под Каэр Дарроу. Кто записывается на такие уроки?",  -- 2208
-        "Эта земля принадлежала семье Баровых. Что бы они сказали о ней теперь?",  -- 2209
-        "Когда-то это был живой город. Артас позаботился о том, чтобы он им больше не стал.",  -- 2210
-        "Часть города всё ещё горит. Некоторые истории не кончаются, а тлеют.",  -- 2211
-        "Столько огня, а в самом сердце — Рагнарос.",  -- 2212
-        "Чёрный дракон не уступает логово по-хорошему.",  -- 2213
-        "Одной угрозой в темноте меньше.",  -- 2214
-        "Что же оно стерегло и для кого?",  -- 2215
-        "Будет ли кто-то по нему скучать?",  -- 2216
-        "На этом его история окончена. А с чего она началась?",  -- 2217
-        "%s. Стоит как следует осмотреться.",  -- 2218
-        "%s. Интересно, кто зовёт это место домом и как им тут живётся?",  -- 2219
-        "%s. Смотреть в оба: у каждого места свои беды.",  -- 2220
-        "%s. Какие истории рассказывают о таком месте?",  -- 2221
-        "«%s» — сделано. Это было не просто поручение.",  -- 2222
-        "«%s» — позади. Стоило ли оно такой цены?",  -- 2223
-        "«%s» — выполнено. У кого-то сегодня день стал лучше.",  -- 2224
-        "«%s» — сделано. Что же с ними теперь будет?",  -- 2225
-        "Таких в моём журнале уже %d.",  -- 2226
-        "Первый такой улов в моём журнале — отсюда: %s.",  -- 2227
-        "Самый тяжёлый такой улов в моём журнале — всё ещё %s, место: %s.",  -- 2228
-        "С начала рыбалки здесь таких уже %d.",  -- 2229
-        "Сорвалось с начала рыбалки: %d. Эта не сорвалась.",  -- 2230
-        "Улов номер %d для журнала.",  -- 2231
-        "%s, %s.",  -- 2232
-        "%s.",  -- 2233
-        "Новая запись для моего журнала.",  -- 2234
-        "Прежний лучший вес: %s.",  -- 2235
-        "Таких находок с начала подсчёта: %d.",  -- 2236
-        "%s повержен.",  -- 2237
-        "Снова %s. Это уже %d-й раз.",  -- 2238
-        "Знакомый бой. Это уже %d-й раз.",  -- 2239
-        "сегодня же, раньше",  -- 2240
-        "вчера",  -- 2241
-        "несколько дней назад",  -- 2242
-        "около недели назад",  -- 2243
-        "несколько недель назад",  -- 2244
-        "много месяцев назад",  -- 2245
-        "Снова %s. В последний раз — %s.",  -- 2246
-        "Опять %s. Последний раз здесь — %s.",  -- 2247
-        "Снова здесь: %s. Последний раз — %s.",  -- 2248
-        "Снова %s. В последний раз — %s, тогда на уровне %d.",  -- 2249
-        "Опять %s. Последний раз здесь — %s, на уровне %d.",  -- 2250
-        "Тогда здесь нашлось для меня немало работы.",  -- 2251
-        "Тогда здесь нашлось для меня несколько дел.",  -- 2252
-        "Тогда здесь нашлось для меня одно дело.",  -- 2253
-        "И рыбалки тут было немало.",  -- 2254
-        "%s. Уловов отсюда в моём журнале: %d.",  -- 2255
-        "%s: выполнено дел здесь с начала подсчёта: %d.",  -- 2256
-        "Реплики вашего персонажа",  -- 2257
-        "время от времени вашему персонажу есть что сказать об улове, сундуке, боссе подземелья, новом месте, перемене погоды или выполненном задании: вслух на манер своего народа или тихой мыслью простыми словами. Только на экране, никогда в чате и никогда в бою. Требуется включённое повествование",  -- 2258
-        "%d поглощено",  -- 2259
-        "Лента справа",  -- 2260
-        "По одному в центре",  -- 2261
-        "Крит. исцелений: %d",  -- 2262
-        "Критов: %d",  -- 2263
-        "Правосудие",  -- 2264
-        "Яркие моменты: где",  -- 2265
-        "блок прямо над оповещениями о восстановлении справа от вашего персонажа: новый ближе к ним, а прежние поднимаются выше, угасая, или по одному в центре",  -- 2266
-        "показывает, как выглядит и ощущается большой момент",  -- 2267
-        "Истории пока написаны только по-английски.",  -- 2268
-        "Истории выключены: /cchud stories on (повествование тоже должно быть включено).",  -- 2269
-        "Истории подождут, пока вы не выйдете из боя.",  -- 2270
-        "Сейчас на ум не приходит ни одной истории.",  -- 2271
-        "Истории отложены на полчаса. /cchud story расскажет одну раньше.",  -- 2272
-        "История: пауза, продолжить или рассказать сейчас",  -- 2273
-        "История: не сейчас",  -- 2274
-        "Пока нечего отметить: ещё ничего не было показано.",  -- 2275
-        "Отмечено: %s",  -- 2276
-        "Пока больше нечего подумать об этом месте.",  -- 2277
-        "Теперь этот персонаж не слышал ни одной истории.",  -- 2278
-        "Репетиция историй: вкл. Истории звучат гораздо чаще, и пешком тоже, и каждая записывается, чтобы её перечитать. /cchud storytest flag <заметка> отмечает последнюю; /cchud storytest off завершает репетицию.",  -- 2279
-        "Репетиция историй: выкл. Истории снова звучат в обычном темпе.",  -- 2280
-        "Репетиция историй включена: /cchud storytest off завершает её.",  -- 2281
-        "поставить текущую историю на паузу или продолжить её; если её нет, рассказать одну сейчас",  -- 2282
-        "остановить текущую историю и отложить истории на полчаса",  -- 2283
-        "опробовать истории: гораздо чаще, и пешком тоже, каждая записывается. here: мысль об этом месте сейчас; flag <заметка>: отметить последнюю; reset: услышать все заново",  -- 2284
-        "Выберите одну из этих наград:",  -- 2285
-        "Награды",  -- 2286
-        "До свидания",  -- 2287
-        "Хорошо",  -- 2288
-        "Принять",  -- 2289
-        "Отказаться",  -- 2290
-        "Нужные предметы:",  -- 2291
-        "Продолжить",  -- 2292
-        "Завершить задание",  -- 2293
-        "Сначала выберите награду.",  -- 2294
-        "Пауза",  -- 2295
-        "Дальше",  -- 2296
-        "Цели задания",  -- 2297
-        "Опыт: %d",  -- 2298
-        "Возобновить",  -- 2299
-        "собрана",  -- 2300
-        "собрана через другой предмет",  -- 2301
-        "еще не собрана",  -- 2302
-        "Модель",  -- 2303
-        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2304
-        "Просматриваем вашу коллекцию...",  -- 2305
-        "Образ снова такой, каким был.",  -- 2306
-        "%s: надето %d из %d предметов.",  -- 2307
-        "Не подошло к этому образу: %d.",  -- 2308
-        "Один полный комплект",  -- 2309
-        "Один комплект, от которого у вас есть предметы",  -- 2310
-        "Полных комплектов: %d",  -- 2311
-        "Комплектов, от которых у вас есть предметы: %d",  -- 2312
-        "вы не можете это носить",  -- 2313
-        "нет",  -- 2314
-        "Все предметы: %d",  -- 2315
-        "%d из %d предметов",  -- 2316
-        "Нет: %s",  -- 2317
-        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2318
-        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2319
-        "Отменить",  -- 2320
-        "Все комплекты",  -- 2321
-        "Только полные",  -- 2322
-        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2323
-        "Удалить",  -- 2324
-        "Сначала наведите курсор на собственный комплект.",  -- 2325
-        "%s  Удалить собственный комплект",  -- 2326
+        "Видели, как выпадало, %d раз",  -- 1610
+        "Задание %d",  -- 1611
+        "Боссы",  -- 1612
+        "Пока ничего не видели",  -- 1613
+        "Задания",  -- 1614
+        "Все подземелья",  -- 1615
+        "Щелкните, чтобы увидеть карту",  -- 1616
+        "Подземелья в списке карт самой игры (экспериментально)",  -- 1617
+        "экспериментально: добавляет подземелья в меню карт самой игры — список, который открывает каждый шаг пути на карте мира, под его зонами (в списке Калимдора тогда будут и его подземелья). Ждёт, пока вы хотя бы раз не откроете такой список с загруженным HUD. Если после этого игра начнёт что-то запрещать, выключите и сообщите",  -- 1618
+        "шанс продажи %d%%",  -- 1619
+        "Уйдёт наверняка (%d%%)",  -- 1620
+        "Само продастся (%d%%)",  -- 1621
+        "Думаю, продастся (%d%%)",  -- 1622
+        "Покупатель найдётся (%d%%)",  -- 1623
+        "Пятьдесят на пятьдесят (%d%%)",  -- 1624
+        "Может пойти как угодно (%d%%)",  -- 1625
+        "Немного рискованно (%d%%)",  -- 1626
+        "Может полежать (%d%%)",  -- 1627
+        "Я бы не рассчитывал (%d%%)",  -- 1628
+        "Шансы так себе, друг (%d%%)",  -- 1629
+        "+%s сверх цены торговца",  -- 1630
+        "цена пока неизвестна",  -- 1631
+        "торговец платит столько же",  -- 1632
+        "выставьте %d, что у вас с собой",  -- 1633
+        "с собой нет: изготовьте ещё, %s за шт. после материалов",  -- 1634
+        "с собой нет: добудьте ещё",  -- 1635
+        "продано аукционов: %d из %d",  -- 1636
+        "заработано около %s",  -- 1637
+        "Продавайте дальше",  -- 1638
+        "Продаётся медленно",  -- 1639
+        "просите меньше или выставляйте меньше за раз",  -- 1640
+        "Больше не выставляйте",  -- 1641
+        "залоги стоят больше, чем это приносит",  -- 1642
+        "остальное, возможно, ещё выставлено",  -- 1643
+        "Пока рано судить",  -- 1644
+        "Маклер",  -- 1645
+        "Рынок",  -- 1646
+        "каждая монета на счету, друг",  -- 1647
+        "Ничего из вашей сумки нельзя продать здесь.",  -- 1648
+        "Пока цены лишь за один день: каждый день, когда вы заходите на аукцион, добавляется свеча.",  -- 1649
+        "Свеча на каждый визит: зелёная закрылась выше, красная ниже",  -- 1650
+        "30 дней, минимум дня: зелёный рост, красный спад",  -- 1651
+        "Истории цен пока нет: прочитайте аукцион в течение нескольких дней.",  -- 1652
+        "Пока цены лишь за один день: линия растёт с каждым днём, когда вы заходите на аукцион.",  -- 1653
+        "Просил бы %s за шт.",  -- 1654
+        "Прошу %s за штуку, %s за %d, что отпускаешь; %d остаются у тебя",  -- 1655
+        "Просит %s за шт., %s за все %d",  -- 1656
+        "Мин.",  -- 1657
+        "прочитано %s",  -- 1658
+        "Обычно",  -- 1659
+        "7 дней: от %s до %s",  -- 1660
+        "Выставлено: %d аукционов, %d предметов",  -- 1661
+        "за шт.",  -- 1662
+        "%s за шт., %s за все %d",  -- 1663
+        "Вы выставили здесь %d, продано аукционов: %d",  -- 1664
+        "Цена неизвестна: сначала прочитайте аукцион.",  -- 1665
+        "вернулось непроданными: %d",  -- 1666
+        "В сумках нечего продать здесь.",  -- 1667
+        "Сегодня здесь ничего не продать дороже, чем торговцу; %d, может быть, если подождать.",  -- 1668
+        "Лучшее сверху: %d продать здесь выгоднее, чем торговцу, ещё %d - если подождать.",  -- 1669
+        "Сумки пусты, друг. Принеси что-нибудь на продажу.",  -- 1670
+        "Сегодня ничто не обгонит торговца. Разве что %d, если потерпеть.",  -- 1671
+        "Верной прибыли в этих сумках нет, друг. %d могут окупиться, если подождёшь.",  -- 1672
+        "Лучшее наверху: %d тут выгоднее любого торговца, ещё %d — для терпеливых.",  -- 1673
+        "%d здесь дадут больше, чем торговец, лучшее первым. Ещё %d, если подождёшь.",  -- 1674
+        "Верх кучи платит лучше всех: %d верных продаж, ещё %d, если подождёшь.",  -- 1675
+        "Цен пока нет: %s прочитает аукцион.",  -- 1676
+        "Цены только что прочитаны: %d.",  -- 1677
+        "Цен: %d, прочитаны %s.",  -- 1678
+        "Цен: %d, прочитаны %s. %s прочитает снова.",  -- 1679
+        "Доску я ещё не читал. %s — и принесу все цены.",  -- 1680
+        "Цен пока нет, друг. %s читает всю доску.",  -- 1681
+        "Цены свежие, прямо с доски, друг: %d.",  -- 1682
+        "Только что прочёл доску: %d цен, ещё тёплые.",  -- 1683
+        "%d цен, прочитано %s. Сойдёт, друг.",  -- 1684
+        "Последний взгляд на доску: %s, %d цен.",  -- 1685
+        "Цены прочитаны %s, чёрствые, как старый хлеб. %s перечитает доску.",  -- 1686
+        "%d цен, но прочитаны %s. %s — и я взгляну снова.",  -- 1687
+        "Показано и то, что вы храните. %s скроет.",  -- 1688
+        "Отложено: %d - для профессий, снаряжения и ваших меток. %s покажет.",  -- 1689
+        "То, что ты оставляешь, тоже в списке. %s уберёт.",  -- 1690
+        "Показываю и то, что ты оставляешь. %s снова скроет.",  -- 1691
+        "Отложено: %d — для ремёсел, чтобы надеть, отмеченное тобой. %s покажет.",  -- 1692
+        "%d отложил: на ремесло, на себя и по твоим отметкам. %s, если нужны.",  -- 1693
+        "В моей книге на твоё имя пока ничего, друг. Выставляй отсюда, а я веду счёт.",  -- 1694
+        "Отсюда пока ничего не выставлено: считается то, что вы выставляете через Рынок, и что из этого продаётся.",  -- 1695
+        "Твоя книга, друг, лучшее сверху: хорошо продаются %d из %d.",  -- 1696
+        "Ваши продажи, лучшее сверху: хорошо продаются %d из %d.",  -- 1697
+        "Всего заработано около %s.",  -- 1698
+        "Отсюда пока ничего не выставлено.",  -- 1699
+        "нет данных",  -- 1700
+        "Быстро",  -- 1701
+        "Терпеливо",  -- 1702
+        "Прочитать все цены",  -- 1703
+        "Скрыть хранимое",  -- 1704
+        "Показать хранимое",  -- 1705
+        "Ваши сумки",  -- 1706
+        "Ваши продажи",  -- 1707
+        "Линия",  -- 1708
+        "Свечи",  -- 1709
+        "Выставить",  -- 1710
+        "%d из %d",  -- 1711
+        "Выставить %d из %d по %s за штуку",  -- 1712
+        "Выставить %d за %s",  -- 1713
+        "Выставить все %d за %s",  -- 1714
+        "Отсюда нельзя выставлять лоты на аукцион этого клиента.",  -- 1715
+        "Выставлено %d за %s.",  -- 1716
+        "Рынок на аукционе: открыть / закрыть",  -- 1717
+        "Приветствие аукциониста на Рынке",  -- 1718
+        "гоблин-аукционист произносит короткую фразу из звуков самой игры, когда открывается Рынок; выкл.: открывается молча",  -- 1719
+        "Рынок: показывать хранимое",  -- 1720
+        "Рынок показывает и то, что вы храните: на чём ваши профессии ещё учатся или что превращают в более ценное, и то, что вы отметили для хранения; выкл.: только то, что вы бы продали",  -- 1721
+        "Рынок: график цен свечами",  -- 1722
+        "график цен на Рынке — свеча на каждый день, когда вы заходили на аукцион, последние 14 (где цена открылась, её максимум и минимум и где закрылась: зелёная, если закрылась выше, красная — если ниже); выкл.: линия дневного минимума за 30 дней",  -- 1723
+        "Рынок: лента цен",  -- 1724
+        "лента внизу Рынка: куда ушли цены с вашего позапрошлого визита, зелёным рост и красным падение, для того, что у вас с собой и что вы продавали, и для оживлённых рынков, сдвинувшихся сильнее всего; выкл.: без ленты",  -- 1725
+        "открыть или закрыть Рынок (вкладка аукциона)",  -- 1726
+        "какой аукцион у этого клиента (для поиска неисправностей)",  -- 1727
+        "добыть",  -- 1728
+        "торговец",  -- 1729
+        "аукцион",  -- 1730
+        "Хорошо продаётся с тем, что у вас уже есть (%s): около %s прибыли за штуку (%s на аукционе за вычетом сбора, ещё докупить материалов на %s). Покупать все материалы невыгодно.",  -- 1731
+        "Хорошо продаётся: около %s прибыли за штуку (%s на аукционе за вычетом сбора, материалы %s).",  -- 1732
+        "[с аукциона]",  -- 1733
+        "[долгий сбор]",  -- 1734
+        "[дорого]",  -- 1735
+        "Нужно: %s — это придётся купить на аукционе: для прокачки, когда есть лишние деньги.",  -- 1736
+        "Долгий сбор: %s. Шкура падает лишь при редком свежевании.",  -- 1737
+        "Материалов на покупку примерно на %s.",  -- 1738
+        "Откройте окно профессии, и я посмотрю ваши рецепты.",  -- 1739
+        "Это предел, %d. Следующий уровень даст наставник профессии.",  -- 1740
+        "На %d учиться больше нечему. Сходите к наставнику за следующим уровнем.",  -- 1741
+        "Вы переросли свои рецепты. Сходите к наставнику: %s ждёт вас на %d.",  -- 1742
+        "Ещё %d до %d, а то, что вы знаете, туда не доведёт. У наставника есть %s для вас на %d.",  -- 1743
+        "Вы переросли свои рецепты. Сходите к наставнику: %s ждёт вас.",  -- 1744
+        "Рецепты перестают учить вас за %d до %d. Спросите у наставника %s.",  -- 1745
+        "Рецепты иссякают за %d до %d. У наставника найдётся что-то новое.",  -- 1746
+        "Того, что вы знаете, не хватит на последние %d. Пора к наставнику.",  -- 1747
+        "%s уже мало чему научит, но лучше у вас ничего нет. Ещё %d до %d.",  -- 1748
+        "Дальше медленно: %s изредка даёт очко. Осталось %d.",  -- 1749
+        "Сначала вам понадобится %s, %s. С этого гайды начинают этот отрезок.",  -- 1750
+        "Выучите %s, %s, и начнём: ещё %d до %d.",  -- 1751
+        "Ещё %d до %d. Гайды отправляют вас за %s до %d.",  -- 1752
+        "Здесь учит сбор: %s до %d.",  -- 1753
+        "Ещё %d до %d. Начните с %s или, если хотите, с %s: %s.",  -- 1754
+        "Сначала %s, как в гайдах. %s тоже подойдёт: %s.",  -- 1755
+        "Ещё %d до %d. Начните с %s.",  -- 1756
+        "%s — теперь ваш лучший учитель. %d очков до %d.",  -- 1757
+        "Твёрдая рука. Сначала %s, и осталось %d.",  -- 1758
+        "у наставника",  -- 1759
+        "у торговца",  -- 1760
+        "в добыче",  -- 1761
+        "за задание",  -- 1762
+        "материалы дешевле",  -- 1763
+        "материалы у торговца",  -- 1764
+        "материалы, которые вы собираете сами",  -- 1765
+        "хорошо продаётся",  -- 1766
+        "пригодится вам самим",  -- 1767
+        "меньше изготовлений",  -- 1768
+        "рецепт, который надо найти или купить",  -- 1769
+        "другие материалы",  -- 1770
+        "первый выбор гайдов",  -- 1771
+        "без долгого сбора",  -- 1772
+        "меньше покупать",  -- 1773
+        "Откройте окно профессии, чтобы увидеть план прокачки.",  -- 1774
+        "Предел, %d. Следующий ранг у учителя.",  -- 1775
+        "Ещё %d до %d; рецептов не хватит. У учителя есть %s на %d.",  -- 1776
+        "Ещё %d до %d; рецептов не хватит. У учителя есть %s.",  -- 1777
+        "Рецепты заканчиваются за %d до %d. У учителя есть ещё.",  -- 1778
+        "Ещё %d до %d. Лучшее сейчас: %s, зелёный (очко время от времени).",  -- 1779
+        "Ещё %d до %d. Сначала выучите %s, %s.",  -- 1780
+        "Ещё %d до %d. Собирайте %s до %d.",  -- 1781
+        "Ещё %d до %d. Сначала: %s или %s (%s).",  -- 1782
+        "Ещё %d до %d. Сначала: %s.",  -- 1783
+        "Ещё нужно до %d, не больше:",  -- 1784
+        "Стоит делать на продажу:",  -- 1785
+        "Не больше %d изготовлений: %s",  -- 1786
+        "Учится с %d. %s.",  -- 1787
+        "Выучите %s, с %d.",  -- 1788
+        "Выучите %s.",  -- 1789
+        "Добудьте сами: это даёт ваша профессия «%s».",  -- 1790
+        "Купите у торговца: %s.",  -- 1791
+        "Купите у торговца.",  -- 1792
+        "Купите на аукционе (в последний раз %s за штуку).",  -- 1793
+        "Купите на аукционе.",  -- 1794
+        "%s: %d в сумках, %d в банке, %d за раз",  -- 1795
+        "Для вас рецепт уже серый и навыка не даёт. Сделайте это для: %s.",  -- 1796
+        "Гайды проходят этот отрезок, собирая %s.",  -- 1797
+        "%s: не больше %d до %d. У вас %d, значит нужно ещё не больше %d.",  -- 1798
+        "для %s",  -- 1799
+        "Купить дешевле, чем делать из: %s",  -- 1800
+        "Делается из: %s",  -- 1801
+        "Наставник: что можно сделать с банком",  -- 1802
+        "Что можно сделать из банка",  -- 1803
+        "С тем, что лежит в банке, больше ничего не сделать.",  -- 1804
+        "%d можно сделать с учётом банка, %d из них только с ним.",  -- 1805
+        "Наставник: %s %d > %d",  -- 1806
+        "Наставник",  -- 1807
+        "План прокачки",  -- 1808
+        "сделать для: %s",  -- 1809
+        "или",  -- 1810
+        "Собирать %s",  -- 1811
+        "до x%d",  -- 1812
+        "до %d",  -- 1813
+        "Скрыть",  -- 1814
+        "План",  -- 1815
+        "Фармить это",  -- 1816
+        "Фармить всё",  -- 1817
+        "С банком",  -- 1818
+        "Управлять планом",  -- 1819
+        "дважды — скрыть",  -- 1820
+        "Здесь нечего примерить.",  -- 1821
+        "Добавлено в список фарма: %d.",  -- 1822
+        "Всего хватает: у вас есть всё нужное.",  -- 1823
+        "Откройте окно профессии, чтобы составить план.",  -- 1824
+        "Наставник (план прокачки): показать / скрыть",  -- 1825
+        "показывает план прокачки последнего открытого окна профессии, с кнопками контроллера на нём",  -- 1826
+        "Слева от заданий",  -- 1827
+        "Справа от заданий",  -- 1828
+        "Под заданиями",  -- 1829
+        "Список фарма полон.",  -- 1830
+        "Список фарма: %s, нужно %d.",  -- 1831
+        "Фарм",  -- 1832
+        "ещё %d",  -- 1833
+        "Пока нечего фармить.",  -- 1834
+        "На стопку больше",  -- 1835
+        "Убрать",  -- 1836
+        "Очистить",  -- 1837
+        "Готово",  -- 1838
+        "Убрать всё из списка фарма?",  -- 1839
+        "Список фарма: выбрать / готово",  -- 1840
+        "Список фарма: добавить предмет под указателем",  -- 1841
+        "Этого нет в списке фарма.",  -- 1842
+        "Список фарма пуст.",  -- 1843
+        "Список фарма: где он стоит",  -- 1844
+        "список фарма слева от списка заданий, справа от него или под его заданиями",  -- 1845
+        "список фарма рядом со списком заданий: выбор контроллером; add <предмет> [сколько], remove <предмет>, clear, или left / right / bottom для его места",  -- 1846
+        "Процент угрозы",  -- 1847
+        "ваша доля угрозы числом рядом со значком угрозы, на рамке цели и на индикаторах здоровья",  -- 1848
+        "Число здоровья",  -- 1849
+        "оставшееся здоровье, сокращённо (12.3k), на полосе (не на компактных индикаторах: там хватает процента)",  -- 1850
+        "Ваши ослабления",  -- 1851
+        "ваши ослабления на цели, над её именем, с оставшимся временем",  -- 1852
+        "Дебаффы от всех",  -- 1853
+        "дебаффы, которые игра отмечает для индикаторов здоровья от всех, а не только ваши",  -- 1854
+        "Баффы врага",  -- 1855
+        "усиления врага рядом с его ослаблениями: только важные (важные, исступление или те, что вы можете рассеять или украсть), или все, если «Только важные эффекты» выключено",  -- 1856
+        "Значок контроля",  -- 1857
+        "большой значок с временем, когда цель оглушена, обездвижена, испугана...",  -- 1858
+        "Свечение угрозы",  -- 1859
+        "значок щита и свечение за именем: красное, пока он атакует вас, красное и жёлтое, когда вы вот-вот перетянете его, жёлтое и синее, когда вы его теряете, синее, когда он не на вас",  -- 1860
+        "Метка задания",  -- 1861
+        "золотая отметка на целях, которые еще нужны для ваших заданий",  -- 1862
+        "Анимация индикаторов здоровья",  -- 1863
+        "индикаторы плавно появляются, низкое здоровье «дышит», контроль толпы мерцает",  -- 1864
+        "Маленькие",  -- 1865
+        "Обычные",  -- 1866
+        "Большие",  -- 1867
+        "Полное имя",  -- 1868
+        "Короткое имя",  -- 1869
+        "Без имени",  -- 1870
+        "Минимальный мини",  -- 1871
+        "Размер индикаторов",  -- 1872
+        "размер полос на индикаторах здоровья: маленькие и тонкие, обычные или большие (шире и выше)",  -- 1873
+        "Имена на индикаторах",  -- 1874
+        "имя на индикаторе с полосой здоровья: полностью, сокращённо или без него (рамка цели показывает его полностью; уровень и значок класса остаются). Индикатор без полосы, у дружественного НИП, всегда сохраняет имя",  -- 1875
+        "Вид индикаторов",  -- 1876
+        "переключатели индикаторов одним нажатием. Полный: всё. Минимальный: без полосы ресурса, гильдии и звания, короткие имена. Минимальный мини: маленькие полосы со здоровьем, ваши отрицательные эффекты и важные положительные, уровень и класс, без имени (оно в рамке цели). Угроза, контроль и заметные заклинания остаются всегда",  -- 1877
+        "Звания игроков",  -- 1878
+        "показывает звание игрока рядом с его именем",  -- 1879
+        "Гильдии и занятия NPC",  -- 1880
+        "строка под именем: гильдия игрока или чем занимается NPC",  -- 1881
+        "Полосы союзников в бою",  -- 1882
+        "индикаторы дружественных целей показывают здоровье, ресурс и заклинания, пока цель в бою",  -- 1883
+        "Собственные дружественные индикаторы игры",  -- 1884
+        "оставить дружественные индикаторы (ваша группа, другие игроки, дружественные NPC) в виде игры; наши — только на врагах",  -- 1885
+        "Полосы ресурса",  -- 1886
+        "тонкая полоса маны, ярости или энергии под полосой здоровья",  -- 1887
+        "Цель заклинания",  -- 1888
+        "на кого направлено заклинание, рядом с его названием",  -- 1889
+        "Здоровье в процентах",  -- 1890
+        "процент здоровья на полосе",  -- 1891
+        "Имя на табличке цели",  -- 1892
+        "выкл.: табличка вашей цели не показывает имя и уровень (их показывает рамка цели)",  -- 1893
+        "Уровни на табличках",  -- 1894
+        "уровень перед именем противника, цвет по сложности",  -- 1895
+        "Компактные индикаторы здоровья",  -- 1896
+        "индикаторы здоровья примерно вдвое уже",  -- 1897
+        "Заметные заклинания врагов",  -- 1898
+        "заклинание врага мигает, раздувается и пульсирует все быстрее, пока не завершится, чтобы его можно было прервать вовремя",  -- 1899
+        "Значки классов на индикаторах",  -- 1900
+        "значок класса игрока перед его именем, друг это или враг",  -- 1901
+        "Чем заняты НИП, значками",  -- 1902
+        "значок над дружественными НИП, которые что-то предлагают: сумка над торговцами, наковальня над кузнецами, которые чинят, книга над учителями... (значки самой игры; видны, даже пока индикатор ждёт, чтобы на него указали)",  -- 1903
+        "Дружественные NPC только при наведении",  -- 1904
+        "индикаторы дружественных NPC (торговцев, раздающих задания, горожан) показываются, только пока вы наводите на них курсор, как и их подсказка",  -- 1905
+        "Названия над предметами, с которыми можно взаимодействовать",  -- 1906
+        "название над рудой, сундуками, табличками и тому подобным, пока вы стоите к ним лицом (выкл.: они остаются без названия, подсказка самой игры уже говорит, что это)",  -- 1907
+        "Мини-индикаторы",  -- 1908
+        "прислужники, зверьки и серые противники без опыта получают маленькую табличку: тонкая полоса с вашими эффектами на ней и без имени (зверёк без полосы сохраняет имя; есть ли таблички вообще, решает настройка игры)",  -- 1909
+        "Индикаторы группы в подземельях: только имена",  -- 1910
+        "в подземелье или рейде игра сама рисует индикаторы здоровья дружественных игроков, и аддоны не могут их менять: там собственные настройки игры выставляются так, чтобы они показывались как имена цвета класса без полос, как наши, а на время боя полосы игры возвращаются (если включены полосы союзников в бою); при выходе всё возвращается обратно",  -- 1911
+        "Индикаторы группы в подземельях: скрыты",  -- 1912
+        "в подземелье или рейде полностью выключить индикаторы здоровья дружественных игроков (и вернуть как было, когда вы выходите)",  -- 1913
+        "показывает, что игра отдаёт для имени вашей цели (для поиска неполадок)",  -- 1914
+        "показать индикаторы на экране и в нашем ли они виде (для поиска проблем)",  -- 1915
+        "Так, ладно.",  -- 1916
+        "Ох, ну и куча.",  -- 1917
+        "Так, посмотрим, посмотрим...",  -- 1918
+        "Элуна, дай мне терпения.",  -- 1919
+        "Во имя наару, ну и мешанина.",  -- 1920
+        "Проклятый мешок.",  -- 1921
+        "Опрятный мешок - лёгкий мешок.",  -- 1922
+        "Ба. Слишком много барахла.",  -- 1923
+        "Мёртвый груз, всё до последнего.",  -- 1924
+        "Терпение. Мать-Земля даст.",  -- 1925
+        "Эй, что тут у нас, мон?",  -- 1926
+        "Какой беспорядок. Недостойно.",  -- 1927
+        "Время - деньги. Посчитаем.",  -- 1928
+        "Беспорядок. Так не годится.",  -- 1929
+        "Слишком тяжело. Ветер любит путников налегке.",  -- 1930
+        "Ага, сойдёт.",  -- 1931
+        "Хвала Элуне.",  -- 1932
+        "Свет даст.",  -- 1933
+        "Хрм. Сойдёт.",  -- 1934
+        "Хм. Хватит, чтобы сражаться.",  -- 1935
+        "Путешествую налегке. Хорошо.",  -- 1936
+        "Приемлемо. Едва.",  -- 1937
+        "Всё занесено в каталог. Отлично.",  -- 1938
+        "Достаточно легко для ветра. Хорошо.",  -- 1939
+        "Ни одного свободного места. Хлам принесёт %s: продав его, освобожу место.",  -- 1940
+        "Ни одного свободного места. Всё, что не нужно в пути, подождёт в банке.",  -- 1941
+        "Хлам: %d, здесь стоит %s. X продаёт выбранное; Умная продажа забирает всё.",  -- 1942
+        "%d из этого место в банке: там уже есть такое же, или я это пометил. «Положить» уберёт.",  -- 1943
+        "Осталось всего %d мест. Хлам у любого торговца принесёт %s.",  -- 1944
+        "Осталось всего %d мест. Пора что-то продать или сдать в банк.",  -- 1945
+        "Нового с прошлого раза: %d. Каждое отмечено золотой точкой.",  -- 1946
+        "Стоит продать: %d. Фильтр «Продать» собирает их, а подсказка говорит, где дадут больше.",  -- 1947
+        "Хлам: %d, стоит %s. Отдам ближайшему торговцу.",  -- 1948
+        "Только самое нужное. Продавать нечего.",  -- 1949
+        "Всё в порядке, свободно мест: %d.",  -- 1950
+        "Ваше снаряжение починено: %s.",  -- 1951
+        "Могу починить снаряжение за %s; сломанная вещь не даёт ни брони, ни характеристик.",  -- 1952
+        "Сумки полны. Возьму %d вещей за %s: «Умная продажа» - и снова есть место.",  -- 1953
+        "Дам %s за %d вещей: хлам и то, за что аукцион больше не даст. «Умная продажа» - и готово.",  -- 1954
+        "Оставьте %d вещей для аукциона: там дадут на %s больше, чем я.",  -- 1955
+        "Сумки полны. Продайте мне что-нибудь, прежде чем покупать.",  -- 1956
+        "В ваших сумках нет ничего, за что я хорошо заплачу. Взгляните на мой товар.",  -- 1957
+        "%d из того, что вы носите, место здесь: у меня есть такое же, или вы это пометили. «Положить» уберёт.",  -- 1958
+        "У меня есть ещё %d вещей из тех, что вы носите. «Забрать» пополнит сумки перед дорогой.",  -- 1959
+        "Сумки почти полны. Оставьте у меня то, что не понадобится в пути.",  -- 1960
+        "У меня всё в сохранности, а в сумках свободно мест: %d.",  -- 1961
+        "Сегодня для вас ничего. Я проверил дважды.",  -- 1962
+        "Писем для вас: %d, без вложений. Читайте, когда захотите.",  -- 1963
+        "Писем для вас: %d. Внутри: %s.",  -- 1964
+        "«Забрать всё» опустошит их за раз.",  -- 1965
+        "Наложенным платежом: %d. Их вы открываете и оплачиваете сами.",  -- 1966
+        "Сумки полны: предметы подождут в письмах.",  -- 1967
+        "Куда летим? Укажите место, и я скажу, сколько длится полёт.",  -- 1968
+        "%s: около %s по карте. Этот маршрут вы ещё не летали.",  -- 1969
+        "%s: около %s, судя по вашему прошлому полёту туда.",  -- 1970
+        "%s: пока не скажу, сколько. Слетайте разок, и я буду знать.",  -- 1971
+        "Сорвалось: %d. Этой воде нужно больше навыка, чем у меня: поможет наживка, и удочка получше тоже.",  -- 1972
+        "На крючке нет наживки. Она прибавляет к навыку, и срывается меньше.",  -- 1973
+        "Наживка почти кончилась. Новая на крючке сохранит навык.",  -- 1974
+        "Рыбы здесь, что я ещё не ловил: %d. Забрасываю дальше.",  -- 1975
+        "Я поймал всю рыбу этой воды. Значит, в новое место.",  -- 1976
+        "Ещё ничего не поймано. Первая рыба каждой воды записывается сюда.",  -- 1977
+        "Поймано видов: %d. В каждой воде прячется ещё несколько: панель рыбалки показывает ? для тех, что я там не ловил.",  -- 1978
+        "Поймано видов: %d. В каждой воде свои рыбы.",  -- 1979
+        "Отдохнул у огня: следующие %d опыта за убийства идут вдвойне.",  -- 1980
+        "Отдыха не накоплено. Ночь в таверне или в городе - и какое-то время убийства дают двойной опыт.",  -- 1981
+        "«%s»",  -- 1982
+        "Так-так, и что это у нас?",  -- 1983
+        "Свет милостивый, что-то новенькое!",  -- 1984
+        "Ох, а ты ещё кто такой?",  -- 1985
+        "Ага, новая находка!",  -- 1986
+        "О! Новый экземпляр!",  -- 1987
+        "Поразительно! А инструкция прилагается?",  -- 1988
+        "Во имя света Элуны, что ты такое?",  -- 1989
+        "Глубинам всё ещё есть что мне показать.",  -- 1990
+        "Свет являет мне нечто новое!",  -- 1991
+        "Ах! Мы ещё не знакомы, малыш.",  -- 1992
+        "Хрм. Такого не знаю.",  -- 1993
+        "Ну и ну. Новичок.",  -- 1994
+        "Ах, новый друг! Добро пожаловать, добро пожаловать.",  -- 1995
+        "В каждом пруду свой сюрприз.",  -- 1996
+        "Ха! Новый враг. Бой будет коротким.",  -- 1997
+        "Духи, это ещё что такое?",  -- 1998
+        "Выдернут из глубин. Знакомое чувство.",  -- 1999
+        "Что-то новое. Спокойно, мёртвым быть не так уж плохо.",  -- 2000
+        "Новое лицо из воды. Приветствую, малыш.",  -- 2001
+        "Матери-Земле всё ещё есть что мне показать.",  -- 2002
+        "Такого на моём крючке ещё не бывало, мон!",  -- 2003
+        "И чё мне щас шлют лоа?",  -- 2004
+        "О? Такого мне видеть не доводилось.",  -- 2005
+        "Какая экзотика. И какая мокрая.",  -- 2006
+        "Новый товар! Интересно, почём пойдёт?",  -- 2007
+        "Первый раз такое вижу. Но знать об этом никому не надо.",  -- 2008
+        "Нигде не описано. Пока что. Это надо исправить.",  -- 2009
+        "Новый экземпляр. Архивам он пригодится.",  -- 2010
+        "Что-то мне ещё незнакомое. Ветра всё ещё учат.",  -- 2011
+        "Ветер привёл меня к нужной воде.",  -- 2012
+        "Этим всю деревню накормить можно!",  -- 2013
+        "Такое и к королевскому столу подать не стыдно!",  -- 2014
+        "Ох, ты глянь, какая здоровенная!",  -- 2015
+        "Клянусь горном, этому место в музее!",  -- 2016
+        "Невероятно! Мои весы на такое не рассчитаны!",  -- 2017
+        "Новый рекорд! Мне понадобится сеть побольше!",  -- 2018
+        "Свет Элуны благоволит мне.",  -- 2019
+        "Великолепное создание. Разумеется, оно пришло ко мне.",  -- 2020
+        "Во имя наару, какое великолепие!",  -- 2021
+        "Щедрый дар. Благодарю.",  -- 2022
+        "Вот это чудище, чтоб мне провалиться!",  -- 2023
+        "Вот это настоящий улов.",  -- 2024
+        "Хо-хо! Да это целый пир!",  -- 2025
+        "Имейте терпение и смотрите, что приходит!",  -- 2026
+        "Достойный противник!",  -- 2027
+        "Он бился с честью. Он хорошо нас накормит.",  -- 2028
+        "Надо же. Что-то во мне чуть не шевельнулось.",  -- 2029
+        "Ты погляди. Кому-то там внизу жилось прекрасно.",  -- 2030
+        "Мать-Земля сегодня щедра.",  -- 2031
+        "Это стоит тихой трубочки мироцвета.",  -- 2032
+        "Ого, мон! Вот это здоровяк!",  -- 2033
+        "Лоа щедрые. Щас захотят чё-нибудь взамен.",  -- 2034
+        "Вот это уже достойно меня.",  -- 2035
+        "Великолепно. Естественно.",  -- 2036
+        "Дзынь! Вы гляньте на размерчик!",  -- 2037
+        "А в моём пересказе будет вдвое больше!",  -- 2038
+        "Исключительно. И ни один дух мне это не подносил.",  -- 2039
+        "Замечательно. Наши учёные позавидовали бы.",  -- 2040
+        "Щедрый дар! За это я в долгу у ветра.",  -- 2041
+        "Вы только гляньте! Такой долг вернуть в радость.",  -- 2042
+        "Вот и всё!",  -- 2043
+        "Свет с нами!",  -- 2044
+        "Ха! Падай и не вставай!",  -- 2045
+        "За это надо по кружечке!",  -- 2046
+        "Гипотеза подтверждена: мы побеждаем!",  -- 2047
+        "Испытание окончено! Почти без взрывов!",  -- 2048
+        "Свет Элуны вынес тебе приговор.",  -- 2049
+        "Свершилось. Сомнений и не было.",  -- 2050
+        "Свет торжествует!",  -- 2051
+        "Всё кончено. Пусть это больше никого не тревожит.",  -- 2052
+        "На этот раз лежи.",  -- 2053
+        "Охота окончена.",  -- 2054
+        "Славный бой! Ну, кто голоден?",  -- 2055
+        "Выдохните. Всё позади.",  -- 2056
+        "Победа! Лок'тар!",  -- 2057
+        "Ты славно бился. Умри с честью.",  -- 2058
+        "Лежи мёртвым. Некоторым из нас этого не дали.",  -- 2059
+        "Добро пожаловать на ту сторону. К запаху привыкаешь.",  -- 2060
+        "Ступай теперь с предками.",  -- 2061
+        "Свершилось. Пусть земля отдохнёт.",  -- 2062
+        "Лежи, мон, и забирай своё дурное джуджу!",  -- 2063
+        "Лоа всё видели. Надеюсь, им понравилось.",  -- 2064
+        "Безупречно. Как и ожидалось.",  -- 2065
+        "Какая скука. Кто следующий?",  -- 2066
+        "Ха! Вы это ВИДЕЛИ?",  -- 2067
+        "Росточек маленький, а финал большой!",  -- 2068
+        "Мастерство и знания. Больше нам ничего не понадобилось.",  -- 2069
+        "Ещё одно доказательство того, на что мы способны сами.",  -- 2070
+        "Ветра были с нами. Мы им за это должны.",  -- 2071
+        "Свершилось. Отдайте ветру должное.",  -- 2072
+        "Свет милостивый, вы только гляньте!",  -- 2073
+        "С этим и зиму переживём!",  -- 2074
+        "Ох, вот это уже сокровище!",  -- 2075
+        "Ага, не зря копали!",  -- 2076
+        "Ой, а что внутри? Что внутри?",  -- 2077
+        "Коробка с загадкой! Самые лучшие!",  -- 2078
+        "Что другие теряют, то Элуна открывает.",  -- 2079
+        "Спрятано хорошо. Но недостаточно.",  -- 2080
+        "Нежданное благословение!",  -- 2081
+        "Чья-то утрата. Пусть послужит на благо.",  -- 2082
+        "Хрм. Это чуялось издалека.",  -- 2083
+        "Посмотрим, что тут стоило прятать.",  -- 2084
+        "Ой, подарок! Мне?",  -- 2085
+        "В каждой коробке своя история. А в некоторых ещё и вкусности.",  -- 2086
+        "Добыча! Хорошо.",  -- 2087
+        "Бери. Кто это оставил, тот не сумел удержать.",  -- 2088
+        "Прежний хозяин не жалуется.",  -- 2089
+        "Подарок от дорогих усопших. Не откажусь.",  -- 2090
+        "Возьмём лишь то, что нужно.",  -- 2091
+        "Пусть оставивший это покоится с миром.",  -- 2092
+        "У, блестит! Лишь бы без проклятья, мон.",  -- 2093
+        "Никто добычу задаром не бросает. Оглядывайся, мон.",  -- 2094
+        "Наконец-то что-то со вкусом.",  -- 2095
+        "Пыльно. Но я всё равно возьму.",  -- 2096
+        "Джекпот! То есть... очень скромная находка.",  -- 2097
+        "Плата за находку: всё целиком!",  -- 2098
+        "Утрачено другими. Найдено теми, кто умеет смотреть.",  -- 2099
+        "Посмотрим, что проглядели искатели поскромнее.",  -- 2100
+        "Ветер ведёт, и вот что тут нашлось!",  -- 2101
+        "Дар в пути. Не забудьте отдать что-то взамен.",  -- 2102
+        "Стоит запомнить, откуда это.",  -- 2103
+        "Ещё одна страница для журнала.",  -- 2104
+        "Тяжеловато для своей породы. Кормили тут неплохо.",  -- 2105
+        "Крупный экземпляр. Спорил на совесть.",  -- 2106
+        "Такие размеры нечасто встретишь.",  -- 2107
+        "Руки это почувствовали.",  -- 2108
+        "Наживки еле стоит. Друзьям может рассказывать, что размер был побольше.",  -- 2109
+        "Мелочь. Ещё бы сезон, и вышел бы настоящий улов.",  -- 2110
+        "Невелик, но в счёт идёт.",  -- 2111
+        "Больше надежда, чем рыба.",  -- 2112
+        "У луцианов челюсти что надо. Берегите пальцы у крючка.",  -- 2113
+        "Сомы шарят по дну усами. Мутная вода им не помеха.",  -- 2114
+        "Угорь — это одни мышцы и слизь. Снять его с крючка — отдельный бой.",  -- 2115
+        "Лосось плывёт против течения. Это упрямство или он знает дорогу домой?",  -- 2116
+        "Форель любит холодную, чистую, проточную воду и пугается тени.",  -- 2117
+        "Треска — честная еда: простая, сытная, а солёная долго хранится.",  -- 2118
+        "Где одна скумбрия, там обычно целый косяк.",  -- 2119
+        "Тунец создан для скорости. Этот тянул без передышки.",  -- 2120
+        "Мелюзга. Но полная сковорода — уже обед.",  -- 2121
+        "Омар не столько клюёт, сколько вцепляется и не отпускает.",  -- 2122
+        "Кальмар. Осторожно, чернила.",  -- 2123
+        "Окуни бьются отчаянно и выпрыгивают при любом случае.",  -- 2124
+        "Эти держатся тихой воды. Может, они знают то, чего не знают другие?",  -- 2125
+        "Силу такой рыбы чувствуешь на конце лески.",  -- 2126
+        "Пока леска в воде, ничего другого решать не нужно.",  -- 2127
+        "Сколько я уже тут стою?",  -- 2128
+        "Тихая вода. Есть время подумать.",  -- 2129
+        "Интересно, что там ещё внизу.",  -- 2130
+        "Кто ещё забрасывал здесь удочку?",  -- 2131
+        "Ещё один заброс или снова в дорогу?",  -- 2132
+        "Не рыба. Может, кто-то это ищет.",  -- 2133
+        "Вода возвращает всякое.",  -- 2134
+        "Это там пролежало немало.",  -- 2135
+        "Ловилось вовсе не это. Как оно туда попало?",  -- 2136
+        "Кто-то это здесь оставил. Собирались ли за этим вернуться?",  -- 2137
+        "Кто это сложил, и что стало с этим человеком?",  -- 2138
+        "Сколько это тут пролежало?",  -- 2139
+        "Принадлежит ли это ещё кому-нибудь?",  -- 2140
+        "Каждая закрытая крышка — это вопрос.",  -- 2141
+        "Остановиться стоило.",  -- 2142
+        "Зачем кому-то бросать такое?",  -- 2143
+        "Кто-то наверняка этого хватился.",  -- 2144
+        "Это поднялось со дна. Кто это обронил?",  -- 2145
+        "Ящик на леске. Что же там внутри?",  -- 2146
+        "Собирается дождь. Через час дорога превратится в грязь.",  -- 2147
+        "Первые капли. Где-то сейчас радуется фермер.",  -- 2148
+        "Дождь. Всё разом запахло мокрой землёй.",  -- 2149
+        "Пошёл дождь. Есть ли тут у кого-нибудь крыша, чтобы укрыться?",  -- 2150
+        "Дождь по листьям, а потом и по всему остальному.",  -- 2151
+        "Вот это ливень. Ничего за ним не слышно.",  -- 2152
+        "Льёт стеной. Каждая тропа теперь ручей.",  -- 2153
+        "Всё промокло за минуту. Останется ли к ночи в этих сумках хоть что-то сухое?",  -- 2154
+        "Настоящая буря. Звери все притихли.",  -- 2155
+        "Снег падает мягко. Мир под ним затихает.",  -- 2156
+        "Снежинки на рукаве. Говорят, двух одинаковых не бывает.",  -- 2157
+        "Идёт снег. Теперь легко идти по следу, и по моему тоже.",  -- 2158
+        "Ветер несёт снег. Насколько тут холодно ночью?",  -- 2159
+        "Падает снег. Под ним всё кажется новее.",  -- 2160
+        "Настоящая метель. Дальше пары шагов ничего не видно.",  -- 2161
+        "Снег метёт вбок. Где здесь вообще укрываются?",  -- 2162
+        "Кругом белым-бело. Где была дорога?",  -- 2163
+        "Ветер несёт песок. Он забивается во всё.",  -- 2164
+        "Надвигается песчаная буря. Глаза вниз, рот на замок.",  -- 2165
+        "Уже скрипит на зубах. Как здешние это терпят?",  -- 2166
+        "Горизонт побурел. Идёт песок.",  -- 2167
+        "Дождь кончился. Всё капает и блестит.",  -- 2168
+        "Проясняется. Воздух пахнет так, будто его вымыли.",  -- 2169
+        "Дождь прошёл. Теперь в лужах небо.",  -- 2170
+        "Тучи расходятся. Хорошо же вымочило.",  -- 2171
+        "Снег перестал. Ни звука вокруг.",  -- 2172
+        "Снег утих. Теперь будет виден каждый след.",  -- 2173
+        "Снег больше не идёт. А холод остаётся.",  -- 2174
+        "Песок улёгся. Горизонт вернулся.",  -- 2175
+        "Ветер стих. Полпустыни теперь у меня в сапогах.",  -- 2176
+        "Песчаная буря прошла. Всё стало на оттенок желтее.",  -- 2177
+        "Огненная пещера прямо под Оргриммаром. Думают ли об этом там, наверху?",  -- 2178
+        "Пылающий Клинок обжился здесь, а над головой — целый город.",  -- 2179
+        "Братство Справедливости устроило в старой шахте убежище, да такое, что и корабль поместился.",  -- 2180
+        "Столько копали, а в итоге это укрытие для Братства Справедливости.",  -- 2181
+        "Сюда пришёл друид, чтобы исцелить землю через Изумрудный Сон. Эти пещеры показывают, чем всё кончилось.",  -- 2182
+        "Столько воды под сухими Степями. Неудивительно, что кто-то думал начать исцеление отсюда.",  -- 2183
+        "Аругал призвал воргенов, и они захватили этот замок.",  -- 2184
+        "Целый замок в Серебряном бору, а хозяйничают в нём воргены.",  -- 2185
+        "Когда-то это был храм Элуны, пока его не забрали вода и кое-что похуже.",  -- 2186
+        "Сумеречный Молот выбрал для сборищ затонувший храм. Весёлых мест он не выбирает.",  -- 2187
+        "Тюрьма посреди Штормграда, и заключённые захватили её.",  -- 2188
+        "Странно думать, что прямо над этим — самые обычные улицы.",  -- 2189
+        "Здесь гномы потеряли целый город. Каждая сломанная машина была чьим-то трудом.",  -- 2190
+        "Трогги пришли снизу, а то, что должно было их остановить, отравило город.",  -- 2191
+        "Для свинобразов эти шипы священны. Каково им видеть, как мы вот так входим?",  -- 2192
+        "Говорят, эти шипы выросли там, где пал полубог Агамагган.",  -- 2193
+        "Снова шипы свинобразов, и среди них шевелятся мертвецы. Плеть добралась и сюда.",  -- 2194
+        "Кто-то поднимал мёртвых на земле, священной для свинобразов.",  -- 2195
+        "Алый орден поднялся на борьбу с Плетью. Когда же он начал видеть её в каждом?",  -- 2196
+        "Эти залы величественны, как настоящая часовня. Что в них проповедуют теперь?",  -- 2197
+        "Титаны покинули это место задолго до нынешних королевств. Кто побывал здесь с тех пор?",  -- 2198
+        "Дворфы копают здесь в поисках ответов о своём происхождении.",  -- 2199
+        "Тролли из племени Песчаной Бури удерживают этот город дольше, чем кто-либо считал песчаные бури.",  -- 2200
+        "Город троллей посреди Танариса, и пустыня всё ещё его не поглотила.",  -- 2201
+        "Для кентавров это место священно. Их история началась здесь, внизу.",  -- 2202
+        "Если старое предание не лжёт, все кентавры происходят от Зейтара и Терадрас.",  -- 2203
+        "Атал'ай воздвигли этот храм для Хаккара. Не зря он ушёл в болото.",  -- 2204
+        "Род зелёных драконов утопил это место и до сих пор стережёт его.",  -- 2205
+        "Целый город клана Черного Железа внутри горы. Сколько нужно времени, чтобы изучить все его дороги?",  -- 2206
+        "Здесь, внизу, Черное Железо держит ответ перед Рагнаросом, нравится им это или нет.",  -- 2207
+        "Орки и чёрные драконы, и всем нужна одна и та же гора.",  -- 2208
+        "Здесь, наверху, Ренд Чернорук зовёт себя вождём. Не всякий орк согласится.",  -- 2209
+        "Когда-то это был город ночных эльфов. В том, что осталось, ютятся огры и сатиры.",  -- 2210
+        "Столько древней учёности, а теперь у огров в руинах свой король.",  -- 2211
+        "Школа некромантии под Каэр Дарроу. Кто записывается на такие уроки?",  -- 2212
+        "Эта земля принадлежала семье Баровых. Что бы они сказали о ней теперь?",  -- 2213
+        "Когда-то это был живой город. Артас позаботился о том, чтобы он им больше не стал.",  -- 2214
+        "Часть города всё ещё горит. Некоторые истории не кончаются, а тлеют.",  -- 2215
+        "Столько огня, а в самом сердце — Рагнарос.",  -- 2216
+        "Чёрный дракон не уступает логово по-хорошему.",  -- 2217
+        "Одной угрозой в темноте меньше.",  -- 2218
+        "Что же оно стерегло и для кого?",  -- 2219
+        "Будет ли кто-то по нему скучать?",  -- 2220
+        "На этом его история окончена. А с чего она началась?",  -- 2221
+        "%s. Стоит как следует осмотреться.",  -- 2222
+        "%s. Интересно, кто зовёт это место домом и как им тут живётся?",  -- 2223
+        "%s. Смотреть в оба: у каждого места свои беды.",  -- 2224
+        "%s. Какие истории рассказывают о таком месте?",  -- 2225
+        "«%s» — сделано. Это было не просто поручение.",  -- 2226
+        "«%s» — позади. Стоило ли оно такой цены?",  -- 2227
+        "«%s» — выполнено. У кого-то сегодня день стал лучше.",  -- 2228
+        "«%s» — сделано. Что же с ними теперь будет?",  -- 2229
+        "Таких в моём журнале уже %d.",  -- 2230
+        "Первый такой улов в моём журнале — отсюда: %s.",  -- 2231
+        "Самый тяжёлый такой улов в моём журнале — всё ещё %s, место: %s.",  -- 2232
+        "С начала рыбалки здесь таких уже %d.",  -- 2233
+        "Сорвалось с начала рыбалки: %d. Эта не сорвалась.",  -- 2234
+        "Улов номер %d для журнала.",  -- 2235
+        "%s, %s.",  -- 2236
+        "%s.",  -- 2237
+        "Новая запись для моего журнала.",  -- 2238
+        "Прежний лучший вес: %s.",  -- 2239
+        "Таких находок с начала подсчёта: %d.",  -- 2240
+        "%s повержен.",  -- 2241
+        "Снова %s. Это уже %d-й раз.",  -- 2242
+        "Знакомый бой. Это уже %d-й раз.",  -- 2243
+        "сегодня же, раньше",  -- 2244
+        "вчера",  -- 2245
+        "несколько дней назад",  -- 2246
+        "около недели назад",  -- 2247
+        "несколько недель назад",  -- 2248
+        "много месяцев назад",  -- 2249
+        "Снова %s. В последний раз — %s.",  -- 2250
+        "Опять %s. Последний раз здесь — %s.",  -- 2251
+        "Снова здесь: %s. Последний раз — %s.",  -- 2252
+        "Снова %s. В последний раз — %s, тогда на уровне %d.",  -- 2253
+        "Опять %s. Последний раз здесь — %s, на уровне %d.",  -- 2254
+        "Тогда здесь нашлось для меня немало работы.",  -- 2255
+        "Тогда здесь нашлось для меня несколько дел.",  -- 2256
+        "Тогда здесь нашлось для меня одно дело.",  -- 2257
+        "И рыбалки тут было немало.",  -- 2258
+        "%s. Уловов отсюда в моём журнале: %d.",  -- 2259
+        "%s: выполнено дел здесь с начала подсчёта: %d.",  -- 2260
+        "Реплики вашего персонажа",  -- 2261
+        "время от времени вашему персонажу есть что сказать об улове, сундуке, боссе подземелья, новом месте, перемене погоды или выполненном задании: вслух на манер своего народа или тихой мыслью простыми словами. Только на экране, никогда в чате и никогда в бою. Требуется включённое повествование",  -- 2262
+        "%d поглощено",  -- 2263
+        "Лента справа",  -- 2264
+        "По одному в центре",  -- 2265
+        "Крит. исцелений: %d",  -- 2266
+        "Критов: %d",  -- 2267
+        "Правосудие",  -- 2268
+        "Яркие моменты: где",  -- 2269
+        "блок прямо над оповещениями о восстановлении справа от вашего персонажа: новый ближе к ним, а прежние поднимаются выше, угасая, или по одному в центре",  -- 2270
+        "показывает, как выглядит и ощущается большой момент",  -- 2271
+        "Истории пока написаны только по-английски.",  -- 2272
+        "Истории выключены: /cchud stories on (повествование тоже должно быть включено).",  -- 2273
+        "Истории подождут, пока вы не выйдете из боя.",  -- 2274
+        "Сейчас на ум не приходит ни одной истории.",  -- 2275
+        "Истории отложены на полчаса. /cchud story расскажет одну раньше.",  -- 2276
+        "История: пауза, продолжить или рассказать сейчас",  -- 2277
+        "История: не сейчас",  -- 2278
+        "Пока нечего отметить: ещё ничего не было показано.",  -- 2279
+        "Отмечено: %s",  -- 2280
+        "Пока больше нечего подумать об этом месте.",  -- 2281
+        "Теперь этот персонаж не слышал ни одной истории.",  -- 2282
+        "Репетиция историй: вкл. Истории звучат гораздо чаще, и пешком тоже, и каждая записывается, чтобы её перечитать. /cchud storytest flag <заметка> отмечает последнюю; /cchud storytest off завершает репетицию.",  -- 2283
+        "Репетиция историй: выкл. Истории снова звучат в обычном темпе.",  -- 2284
+        "Репетиция историй включена: /cchud storytest off завершает её.",  -- 2285
+        "поставить текущую историю на паузу или продолжить её; если её нет, рассказать одну сейчас",  -- 2286
+        "остановить текущую историю и отложить истории на полчаса",  -- 2287
+        "опробовать истории: гораздо чаще, и пешком тоже, каждая записывается. here: мысль об этом месте сейчас; flag <заметка>: отметить последнюю; reset: услышать все заново",  -- 2288
+        "Выберите одну из этих наград:",  -- 2289
+        "Награды",  -- 2290
+        "До свидания",  -- 2291
+        "Хорошо",  -- 2292
+        "Принять",  -- 2293
+        "Отказаться",  -- 2294
+        "Нужные предметы:",  -- 2295
+        "Продолжить",  -- 2296
+        "Завершить задание",  -- 2297
+        "Сначала выберите награду.",  -- 2298
+        "Пауза",  -- 2299
+        "Дальше",  -- 2300
+        "Цели задания",  -- 2301
+        "Опыт: %d",  -- 2302
+        "Возобновить",  -- 2303
+        "собрана",  -- 2304
+        "собрана через другой предмет",  -- 2305
+        "еще не собрана",  -- 2306
+        "Модель",  -- 2307
+        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2308
+        "Просматриваем вашу коллекцию...",  -- 2309
+        "Образ снова такой, каким был.",  -- 2310
+        "%s: надето %d из %d предметов.",  -- 2311
+        "Не подошло к этому образу: %d.",  -- 2312
+        "Один полный комплект",  -- 2313
+        "Один комплект, от которого у вас есть предметы",  -- 2314
+        "Полных комплектов: %d",  -- 2315
+        "Комплектов, от которых у вас есть предметы: %d",  -- 2316
+        "вы не можете это носить",  -- 2317
+        "нет",  -- 2318
+        "Все предметы: %d",  -- 2319
+        "%d из %d предметов",  -- 2320
+        "Нет: %s",  -- 2321
+        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2322
+        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2323
+        "Отменить",  -- 2324
+        "Все комплекты",  -- 2325
+        "Только полные",  -- 2326
+        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2327
+        "Удалить",  -- 2328
+        "Сначала наведите курсор на собственный комплект.",  -- 2329
+        "%s  Удалить собственный комплект",  -- 2330
     },
     zhCN = {
         "错误：",  -- 1
@@ -20242,723 +20274,727 @@ local TRANSLATIONS = {
         "游戏自带的地图",  -- 1607
         "世界地图",  -- 1608
         "地下城",  -- 1609
-        "任务 %d",  -- 1610
-        "首领",  -- 1611
-        "任务",  -- 1612
-        "所有地下城",  -- 1613
-        "点击查看地图",  -- 1614
-        "%d%%可能售出",  -- 1615
-        "稳卖 (%d%%)",  -- 1616
-        "这个自己就能卖掉 (%d%%)",  -- 1617
-        "我看能卖 (%d%%)",  -- 1618
-        "应该有人买 (%d%%)",  -- 1619
-        "一半一半 (%d%%)",  -- 1620
-        "说不准 (%d%%)",  -- 1621
-        "有点赌运气 (%d%%)",  -- 1622
-        "可能要挂一阵 (%d%%)",  -- 1623
-        "别抱太大希望 (%d%%)",  -- 1624
-        "希望不大，朋友 (%d%%)",  -- 1625
-        "比商人多 +%s",  -- 1626
-        "尚无已知价格",  -- 1627
-        "商人给的一样多",  -- 1628
-        "把你带着的%d个上架",  -- 1629
-        "身上没有：再做一些，扣除材料后每个%s",  -- 1630
-        "身上没有：再去采集一些",  -- 1631
-        "售出%d个拍卖（共%d个）",  -- 1632
-        "大约赚了%s",  -- 1633
-        "继续卖",  -- 1634
-        "卖得慢",  -- 1635
-        "要价低一点，或每次少上架一些",  -- 1636
-        "别再上架了",  -- 1637
-        "保证金比赚到的还多",  -- 1638
-        "其余的可能还在架上",  -- 1639
-        "现在下结论还太早",  -- 1640
-        "经纪人",  -- 1641
-        "市场",  -- 1642
-        "每个铜板都算清了，朋友",  -- 1643
-        "你的背包里没有可以在这里出售的物品。",  -- 1644
-        "目前只有一天的价格：你每天访问拍卖行都会多一根蜡烛。",  -- 1645
-        "每次来访一根蜡烛：绿色收盘更高，红色更低",  -- 1646
-        "30 天，每天的最低价：绿色上涨，红色下跌",  -- 1647
-        "暂无价格记录：请在几天内读取拍卖行。",  -- 1648
-        "目前只有一天的价格：你每去一天拍卖行，这条线就会延长一点。",  -- 1649
-        "会要价每个%s",  -- 1650
-        "每件要价 %s，你放出的共 %s（%d 件），%d 件留给你",  -- 1651
-        "每个要价%s，全部%s（%d个）",  -- 1652
-        "最低",  -- 1653
-        "读取于%s",  -- 1654
-        "常价",  -- 1655
-        "7天：%s 至 %s",  -- 1656
-        "在售：%d个拍卖，%d件物品",  -- 1657
-        "每个",  -- 1658
-        "每个%s，全部%s（%d个）",  -- 1659
-        "你在这里上架了%d件，售出%d个拍卖",  -- 1660
-        "未知价格：请先读取拍卖行。",  -- 1661
-        "%d个流拍退回",  -- 1662
-        "包里没有可在这里卖的东西。",  -- 1663
-        "今天没有比卖给商人更划算的；耐心等等，%d件或许可以。",  -- 1664
-        "最好的在前：%d件在这里比卖给商人更值，耐心等还有%d件。",  -- 1665
-        "包里空空的，朋友。拿点能卖的来。",  -- 1666
-        "今天没什么比卖给商人强。耐心点的话，%d 件或许可以。",  -- 1667
-        "这些包里没有稳赚的，朋友。等一等，%d 件也许能赚。",  -- 1668
-        "好货在上头：这里 %d 件胜过任何商人，耐心点还有 %d 件。",  -- 1669
-        "%d 件在这里比卖商人赚得多，好的在前。等等还有 %d 件。",  -- 1670
-        "最上面的最赚钱：%d 件稳卖，能等的话还有 %d 件。",  -- 1671
-        "还没有价格：%s读取拍卖行。",  -- 1672
-        "刚读取的价格：%d个。",  -- 1673
-        "%d个价格，读取于%s。",  -- 1674
-        "%d个价格，读取于%s。%s重新读取。",  -- 1675
-        "还没看过行情板。按 %s，我把价格全拿来。",  -- 1676
-        "还没有价格，朋友。按 %s 读整块行情板。",  -- 1677
-        "刚从行情板上拿的新鲜价格，朋友：%d 个。",  -- 1678
-        "刚看过行情板：%d 个价格，还热乎着。",  -- 1679
-        "%d 个价格，%s读的。够用了，朋友。",  -- 1680
-        "上次看行情板是%s：%d 个价格。",  -- 1681
-        "%s的价格，跟隔夜面包一样硬了。按 %s 再读一遍。",  -- 1682
-        "%d 个价格，但那是%s读的。按 %s 我再看看。",  -- 1683
-        "也显示你保留的物品。%s隐藏。",  -- 1684
-        "保留：%d件，供你的专业、装备和标记之用。%s显示。",  -- 1685
-        "你保留的也在单子上。按 %s 收起来。",  -- 1686
-        "你保留的也显示着。按 %s 再藏起来。",  -- 1687
-        "留下了 %d 件：做专业用的、穿的、你标记的。按 %s 显示。",  -- 1688
-        "给你留了 %d 件：专业、装备和标记的。要的话按 %s。",  -- 1689
-        "我的账本上还没有你的名字，朋友。从这儿上架，我来记账。",  -- 1690
-        "还没有从这里上架过：从市场上架的东西会被记录，卖出了多少也会。",  -- 1691
-        "你的账本，朋友，最好的在前：%d种卖得好（共%d种）。",  -- 1692
-        "你的销售，最好的在前：%d种卖得好（共%d种）。",  -- 1693
-        "总共大约赚了%s。",  -- 1694
-        "还没有从这里上架过。",  -- 1695
-        "无数据",  -- 1696
-        "快速出售",  -- 1697
-        "耐心",  -- 1698
-        "读取所有价格",  -- 1699
-        "隐藏保留物品",  -- 1700
-        "显示保留物品",  -- 1701
-        "你的背包",  -- 1702
-        "你的销售",  -- 1703
-        "折线",  -- 1704
-        "蜡烛图",  -- 1705
-        "上架",  -- 1706
-        "%d / %d",  -- 1707
-        "上架 %d / %d 件，每件 %s",  -- 1708
-        "上架 %d 件，价格 %s",  -- 1709
-        "全部%d件上架，共%s",  -- 1710
-        "此客户端无法从这里在拍卖行上架。",  -- 1711
-        "已上架 %d 件，价格 %s。",  -- 1712
-        "拍卖行的市场：打开 / 关闭",  -- 1713
-        "市场的拍卖师问候",  -- 1714
-        "打开市场时，一位地精拍卖师会用游戏自带的声音说一句短语；关闭：静默打开",  -- 1715
-        "市场：显示保留的物品",  -- 1716
-        "市场也会列出你保留的物品：你的专业技能仍能借以升级、或能制成更值钱物品的东西，以及你标记为保留的物品；关闭：只显示你会出售的物品",  -- 1717
-        "市场：价格图显示为蜡烛图",  -- 1718
-        "市场的价格图为你每次到访拍卖行的那天一根蜡烛，最近 14 根（价格的开盘、最高、最低和收盘：收盘更高为绿色，更低为红色）；关闭：30 天内每天最低价的折线",  -- 1719
-        "市场：行情滚动条",  -- 1720
-        "市场底部的滚动条：自你上上次来访以来价格的走向，涨为绿色，跌为红色，先是你带着的和卖过的，再是变动最大的热门市场；关闭：没有滚动条",  -- 1721
-        "打开或关闭市场（拍卖行的一个标签）",  -- 1722
-        "此客户端使用哪种拍卖行（用于排查问题）",  -- 1723
-        "采集",  -- 1724
-        "商人",  -- 1725
-        "拍卖行",  -- 1726
-        "用你已有的%s来做销路好：每件约赚 %s（扣除手续费后拍卖价 %s，还需购买的材料 %s）。全部材料都靠购买则不划算。",  -- 1727
-        "销路好：每件约赚 %s（扣除手续费后拍卖价 %s，材料 %s）。",  -- 1728
-        "[拍卖购买]",  -- 1729
-        "[采集很慢]",  -- 1730
-        "[花费高]",  -- 1731
-        "需要%s，得在拍卖行购买：适合有闲钱冲级的玩家。",  -- 1732
-        "采集很慢：%s。剥皮时很少出生皮。",  -- 1733
-        "要购买的材料约%s。",  -- 1734
-        "打开一个专业技能窗口，我来看看你的配方。",  -- 1735
-        "这就是上限了，%d。训练师那里有下一个等级。",  -- 1736
-        "到了 %d 已经没什么可学了。去找训练师学下一个等级吧。",  -- 1737
-        "你的配方已经跟不上你了。去找训练师：%s 在 %d 等着你。",  -- 1738
-        "还差 %d 到 %d，你会的这些到不了那里。训练师有 %s 给你，%d 可学。",  -- 1739
-        "你的配方已经跟不上你了。去找训练师：%s 在等着你。",  -- 1740
-        "你的配方差 %d 到 %d 就不再教你了。向训练师要 %s。",  -- 1741
-        "你的配方差 %d 到 %d 就用尽了。训练师会有新东西。",  -- 1742
-        "你会的这些撑不过最后 %d 点。该去找训练师了。",  -- 1743
-        "%s 现在教不了你多少了，但这是你最好的。还差 %d 到 %d。",  -- 1744
-        "从这里开始会慢：%s 偶尔才给一点。还差 %d。",  -- 1745
-        "你先需要 %s，%s。指南从它开始这一段。",  -- 1746
-        "学会 %s，%s，我们就开始：还差 %d 到 %d。",  -- 1747
-        "还差 %d 到 %d。指南让你去采集 %s，直到 %d。",  -- 1748
-        "这里靠采集来提升：%s，直到 %d。",  -- 1749
-        "还差 %d 到 %d。先做 %s，或者你更想做 %s：%s。",  -- 1750
-        "指南说先做 %s。%s 也行：%s。",  -- 1751
-        "还差 %d 到 %d。先做 %s。",  -- 1752
-        "%s 现在是你最好的老师。还差 %d 点到 %d。",  -- 1753
-        "手要稳。先做 %s，还差 %d。",  -- 1754
-        "在训练师处",  -- 1755
-        "从商人处",  -- 1756
-        "从战利品中",  -- 1757
-        "通过任务",  -- 1758
-        "材料更便宜",  -- 1759
-        "商人出售的材料",  -- 1760
-        "自己采集的材料",  -- 1761
-        "好卖",  -- 1762
-        "你自己用得上",  -- 1763
-        "制作次数更少",  -- 1764
-        "需要找到或买到的配方",  -- 1765
-        "其他材料",  -- 1766
-        "指南的首选",  -- 1767
-        "没有难刷的材料",  -- 1768
-        "要买的更少",  -- 1769
-        "打开专业技能窗口查看升级计划。",  -- 1770
-        "已到上限%d。下一等级找训练师。",  -- 1771
-        "还差%d到%d；现有配方不够。训练师有%s（%d）。",  -- 1772
-        "还差%d到%d；现有配方不够。训练师有%s。",  -- 1773
-        "现有配方还差%d点到%d。训练师有更多。",  -- 1774
-        "还差%d到%d。目前最佳：%s，绿色（偶尔加一点）。",  -- 1775
-        "还差%d到%d。先学%s，%s。",  -- 1776
-        "还差%d到%d。采集%s直到%d。",  -- 1777
-        "还差%d到%d。先做：%s，或%s（%s）。",  -- 1778
-        "还差%d到%d。先做：%s。",  -- 1779
-        "升到%d最多还需要：",  -- 1780
-        "值得制作出售：",  -- 1781
-        "最多制作%d次：%s",  -- 1782
-        "%d点可学。%s。",  -- 1783
-        "%s 学会它，%d 起。",  -- 1784
-        "%s 学会它。",  -- 1785
-        "自己采集：你的%s能弄到。",  -- 1786
-        "向商人购买：%s。",  -- 1787
-        "向商人购买。",  -- 1788
-        "在拍卖行购买（上次每个%s）。",  -- 1789
-        "在拍卖行购买。",  -- 1790
-        "%s：背包 %d，银行 %d，每次 %d",  -- 1791
-        "对你已经是灰色，不再提升技能。请为%s制作。",  -- 1792
-        "指南这一段靠采集 %s 来提升。",  -- 1793
-        "%s：最多需要%d个即可升到%d。你有%d个，最多还差%d个。",  -- 1794
-        "用于%s",  -- 1795
-        "购买比用%s制作更便宜",  -- 1796
-        "用%s制作",  -- 1797
-        "导师：银行能让你做什么",  -- 1798
-        "用银行材料能做的",  -- 1799
-        "银行里的东西已经做不了更多了。",  -- 1800
-        "算上银行能做 %d 种，其中 %d 种只靠银行。",  -- 1801
-        "导师：%s %d > %d",  -- 1802
-        "导师",  -- 1803
-        "升级计划",  -- 1804
-        "为%s制作",  -- 1805
-        "或",  -- 1806
-        "采集 %s",  -- 1807
-        "最多x%d",  -- 1808
-        "最多%d",  -- 1809
-        "隐藏",  -- 1810
-        "计划",  -- 1811
-        "采集此项",  -- 1812
-        "全部采集",  -- 1813
-        "算上银行",  -- 1814
-        "使用计划",  -- 1815
-        "按两次隐藏",  -- 1816
-        "这里没有可以试穿的。",  -- 1817
-        "已将%d项加入采集清单。",  -- 1818
-        "什么都不缺：所需材料都已齐备。",  -- 1819
-        "打开专业技能窗口即可制定计划。",  -- 1820
-        "导师（升级计划）：显示 / 隐藏",  -- 1821
-        "显示你最后打开的专业技能窗口的升级计划，并启用手柄按键",  -- 1822
-        "任务左侧",  -- 1823
-        "任务右侧",  -- 1824
-        "任务下方",  -- 1825
-        "采集清单已满。",  -- 1826
-        "采集清单：%s，需要%d个。",  -- 1827
-        "采集",  -- 1828
-        "还有%d项",  -- 1829
-        "暂无需采集的物品。",  -- 1830
-        "再加一组",  -- 1831
-        "移除",  -- 1832
-        "清空",  -- 1833
-        "完成",  -- 1834
-        "清空整个采集清单？",  -- 1835
-        "采集清单：选择 / 完成",  -- 1836
-        "采集清单：添加你指向的物品",  -- 1837
-        "它不在采集清单上。",  -- 1838
-        "采集清单为空。",  -- 1839
-        "采集清单：位置",  -- 1840
-        "采集清单放在任务列表左侧、右侧或其任务下方",  -- 1841
-        "任务列表旁的采集清单：用手柄选择；add <物品> [数量]，remove <物品>，clear，或用 left / right / bottom 设置位置",  -- 1842
-        "仇恨百分比",  -- 1843
-        "在目标框体和姓名板的仇恨图标旁以数字显示你的仇恨占比",  -- 1844
-        "生命值数字",  -- 1845
-        "在条上显示缩写的剩余生命值（12.3k）（紧凑姓名板不显示：百分比就够了）",  -- 1846
-        "你的减益",  -- 1847
-        "目标姓名上方显示你的减益效果及其剩余时间",  -- 1848
-        "所有人的减益",  -- 1849
-        "游戏为姓名板标记的所有人的减益，而不只是你的",  -- 1850
-        "敌方增益",  -- 1851
-        "敌人减益效果旁的增益效果：只显示重要的（重要、激怒或你能驱散或偷取的），关闭“只显示重要效果”时显示全部",  -- 1852
-        "群体控制图标",  -- 1853
-        "单位被击晕、定身、恐惧时显示带剩余时间的大图标...",  -- 1854
-        "仇恨光晕",  -- 1855
-        "名字后的盾牌图标和光晕：攻击你时为红色，即将拉到仇恨时红黄交替，正在失去仇恨时黄蓝交替，不在你身上时为蓝色",  -- 1856
-        "任务标记",  -- 1857
-        "在你的任务仍然需要的单位上显示金色标记",  -- 1858
-        "姓名板动画",  -- 1859
-        "姓名板淡入，低生命值时呼吸闪动，群体控制时闪烁",  -- 1860
-        "小",  -- 1861
-        "普通",  -- 1862
-        "大",  -- 1863
-        "完整名字",  -- 1864
-        "简短名字",  -- 1865
-        "不显示名字",  -- 1866
-        "极简迷你",  -- 1867
-        "姓名板大小",  -- 1868
-        "姓名板上条的大小：小而细、普通，或大（更宽更高）",  -- 1869
-        "姓名板上的名字",  -- 1870
-        "有生命条的姓名板上的名字：完整、缩短或不显示（目标框体会显示完整名字；等级和职业图标保留）。没有生命条的姓名板（友方NPC）始终保留名字",  -- 1871
-        "姓名板样式",  -- 1872
-        "一键设置姓名板开关。完整：全部。极简：无能量条、公会或头衔，名字缩短。极简迷你：带生命值的小条、你的减益和重要的增益、等级和职业，不显示名字（目标框体有）。仇恨、控制和醒目的施法始终保留",  -- 1873
-        "玩家头衔",  -- 1874
-        "在玩家姓名旁显示其头衔",  -- 1875
-        "公会与NPC职业",  -- 1876
-        "姓名下方的一行：玩家的公会，或NPC的职业",  -- 1877
-        "战斗中的友方血条",  -- 1878
-        "友方姓名板在该单位处于战斗状态时显示生命值、能量和施法",  -- 1879
-        "游戏自带的友方姓名板",  -- 1880
-        "友方姓名板（你的队伍、其他玩家、友方NPC）使用游戏自带外观；我们的只用于敌人",  -- 1881
-        "能量条",  -- 1882
-        "生命条下方的细长法力、怒气或能量条",  -- 1883
-        "施法目标",  -- 1884
-        "施法所指向的目标，显示在法术名称旁",  -- 1885
-        "生命值百分比",  -- 1886
-        "血条上的生命值百分比",  -- 1887
-        "目标姓名板上显示名字",  -- 1888
-        "关闭：目标的姓名板不显示名字和等级（目标框体会显示）",  -- 1889
-        "姓名板显示等级",  -- 1890
-        "敌人名字前的等级，按难度着色",  -- 1891
-        "紧凑姓名板",  -- 1892
-        "姓名板宽度约为一半",  -- 1893
-        "醒目的敌方施法",  -- 1894
-        "敌人的施法会闪烁、膨胀并越来越快地脉动直到完成，让你能及时打断",  -- 1895
-        "姓名板职业图标",  -- 1896
-        "在玩家名字前显示职业图标，无论敌友",  -- 1897
-        "NPC职能图标",  -- 1898
-        "在提供服务的友方NPC上方显示图标：商人显示背包，可修理的铁匠显示铁砧，训练师显示书本……（游戏自带图标；即使姓名板在等待你指向时也会显示）",  -- 1899
-        "友方NPC仅在指向时显示",  -- 1900
-        "友方NPC（商人、任务发布者、市民）的姓名板只在你指向时显示，与其鼠标提示一样",  -- 1901
-        "可互动物体上的名称",  -- 1902
-        "面对矿石、宝箱、铭牌等物体时在其上方显示名称（关闭：不显示名称，游戏自身的提示已说明它们是什么）",  -- 1903
-        "迷你姓名板",  -- 1904
-        "仆从、小动物和不给经验的灰色敌人显示小型姓名板：一条细条，上面显示你的减益效果，不显示名字（没有血条的小动物保留名字；是否显示姓名板由游戏自身选项决定）",  -- 1905
-        "地下城中的队友姓名板：仅名字",  -- 1906
-        "在地下城或团队副本中，友方玩家的姓名板由游戏自己绘制，插件不能修改：在那里会调整游戏自带的选项，让它们像我们的一样只显示职业颜色的名字而没有血条，战斗时游戏的血条会回来（开启了战斗中显示友方血条时）；离开时全部恢复原样",  -- 1907
-        "地下城中的队友姓名板：隐藏",  -- 1908
-        "在地下城或团队副本中，完全关闭游戏的友方玩家姓名板（离开时恢复成你原来的设置）",  -- 1909
-        "显示游戏为你的目标名字提供的内容（用于排查问题）",  -- 1910
-        "列出屏幕上的姓名板及其是否使用我们的外观（用于排查问题）",  -- 1911
-        "好吧，看看。",  -- 1912
-        "哎哟，这一大堆。",  -- 1913
-        "嗯，让我看看，看看……",  -- 1914
-        "艾露恩啊，赐我耐心。",  -- 1915
-        "以纳鲁之名，真是一团乱。",  -- 1916
-        "该死的背包。",  -- 1917
-        "包袱整齐，包袱就轻。",  -- 1918
-        "哼。破烂太多了。",  -- 1919
-        "全是累赘。",  -- 1920
-        "耐心。大地母亲自会赐予。",  -- 1921
-        "嘿，看看我们有啥，老兄？",  -- 1922
-        "如此杂乱，有失体面。",  -- 1923
-        "时间就是金钱。数一数。",  -- 1924
-        "乱七八糟。这可不行。",  -- 1925
-        "太沉了。风喜欢轻装的旅人。",  -- 1926
-        "嗯，这就行了。",  -- 1927
-        "感谢艾露恩。",  -- 1928
-        "圣光自会赐予。",  -- 1929
-        "哼。够用了。",  -- 1930
-        "嗯。够打一仗了。",  -- 1931
-        "轻装上路。不错。",  -- 1932
-        "还行。勉强。",  -- 1933
-        "全都登记在册了。很好。",  -- 1934
-        "轻得足以乘风。很好。",  -- 1935
-        "一格都不剩了。垃圾能卖%s：卖掉就有地方了。",  -- 1936
-        "一格都不剩了。路上用不着的，可以先存银行。",  -- 1937
-        "垃圾：%d件，这里值%s。X 卖掉选中的那件；智能出售一次卖光。",  -- 1938
-        "其中%d件该放银行：银行里有同样的，或是我标记过。存入就会收好。",  -- 1939
-        "只剩%d格了。垃圾在任何商人那里都能卖%s。",  -- 1940
-        "只剩%d格了。该卖掉或存掉一些东西了。",  -- 1941
-        "上次看过之后新添了%d件。每件都有金色小点标着。",  -- 1942
-        "值得卖的：%d件。出售筛选会把它们集中起来，每件的提示都写着在哪卖最值。",  -- 1943
-        "垃圾：%d件，值%s。下个商人收走吧。",  -- 1944
-        "只有必需品。没什么值得卖的。",  -- 1945
-        "一切井井有条，还空着%d格。",  -- 1946
-        "装备修好了：%s。",  -- 1947
-        "我可以花%s帮你修装备；坏掉的装备既没护甲也没属性。",  -- 1948
-        "你的包满了。%d件东西我出%s收：点智能出售，就又有空位了。",  -- 1949
-        "我出%s收%d件东西：垃圾，还有拍卖行不会出更高价的。点智能出售就行。",  -- 1950
-        "拍卖行想要的那%d件留着：比我多给%s。",  -- 1951
-        "你的包满了。买东西之前先卖我点什么吧。",  -- 1952
-        "你包里没什么值得我出好价的。看看我的货吧。",  -- 1953
-        "你身上有%d件该放这里：我这儿存着同样的，或是你标记过。存入就会收好。",  -- 1954
-        "你身上有%d种东西我这儿还存着更多。取出能在出发前把包补满。",  -- 1955
-        "你的包快满了。路上用不着的就放我这儿吧。",  -- 1956
-        "东西在我这儿很安全，你的包还空着%d格。",  -- 1957
-        "今天没有你的信。我查了两遍。",  -- 1958
-        "你的信：%d封，没有附件。有空再看吧。",  -- 1959
-        "你的信：%d封。里面有：%s。",  -- 1960
-        "全部拿取能一次清空。",  -- 1961
-        "货到付款：%d封。这些你自己打开、自己付钱。",  -- 1962
-        "你的包满了：物品先留在信里。",  -- 1963
-        "去哪儿？指个地方，我告诉你要飞多久。",  -- 1964
-        "%s：按地图算大约%s。这条航线你还没飞过。",  -- 1965
-        "%s：按你上次飞那里算，大约%s。",  -- 1966
-        "%s：还说不准要多久。飞一次我就知道了。",  -- 1967
-        "跑了%d条。这片水域要的技能比我高：鱼饵有用，好一点的鱼竿也有用。",  -- 1968
-        "钩上没挂鱼饵。鱼饵能加技能，跑掉的就少了。",  -- 1969
-        "鱼饵快用完了。再挂一个，技能就不掉。",  -- 1970
-        "这里还没钓到的鱼：%d种。接着抛竿。",  -- 1971
-        "这片水里的鱼我都钓过了。那就换个地方。",  -- 1972
-        "还什么都没钓到。每片水域的第一条鱼都记在这里。",  -- 1973
-        "钓到的种类：%d。每片水域都还藏着几种：钓鱼面板上没钓到的会显示 ?。",  -- 1974
-        "钓到的种类：%d。每片水域都有自己的鱼。",  -- 1975
-        "在火边歇好了：接下来击杀获得的%d点经验翻倍。",  -- 1976
-        "没攒下休息。去旅店或城里过一夜，一段时间内击杀经验翻倍。",  -- 1977
-        "“%s”",  -- 1978
-        "哟，这是什么呀？",  -- 1979
-        "圣光啊，来了个新鲜的！",  -- 1980
-        "嘿哟，你又是个啥？",  -- 1981
-        "没错，新发现！",  -- 1982
-        "哇！新标本！",  -- 1983
-        "太有意思了！带说明书吗？",  -- 1984
-        "以艾露恩之光起誓，你是什么？",  -- 1985
-        "深水里还有东西要让我见识。",  -- 1986
-        "圣光让我见到了新事物！",  -- 1987
-        "啊！我们还没见过呢，小家伙。",  -- 1988
-        "唔。这个我可不认识。",  -- 1989
-        "好啊，来了个生面孔。",  -- 1990
-        "啊，新朋友！欢迎欢迎。",  -- 1991
-        "每口池塘都藏着惊喜。",  -- 1992
-        "哈！新对手。很快就能打完。",  -- 1993
-        "先灵在上，这是什么东西？",  -- 1994
-        "从深处被拽上来。这感觉我懂。",  -- 1995
-        "新来的。别怕，死掉也没那么糟。",  -- 1996
-        "水里来了张新面孔。你好啊，小家伙。",  -- 1997
-        "大地母亲还有东西要让我见识。",  -- 1998
-        "俺的钩子上还从没见过你这号的，伙计！",  -- 1999
-        "洛阿这回给俺送啥来啦？",  -- 2000
-        "哦？这东西我没见过。",  -- 2001
-        "真有异域风情。也真够湿的。",  -- 2002
-        "新货！能卖多少钱呢？",  -- 2003
-        "这玩意儿没见过。不过没必要让别人知道。",  -- 2004
-        "此前从无记载。我来补上。",  -- 2005
-        "新标本。档案馆会想要的。",  -- 2006
-        "还有我不认识的东西。风依然在教导我们。",  -- 2007
-        "是风把我带到了对的水边。",  -- 2008
-        "这够全村人吃一顿了！",  -- 2009
-        "这个配得上国王的餐桌！",  -- 2010
-        "嘿哟，瞧瞧这个头！",  -- 2011
-        "以熔炉起誓，这得送进博物馆！",  -- 2012
-        "了不起！我的秤可不是为这个造的！",  -- 2013
-        "新纪录！我得弄张更大的网！",  -- 2014
-        "艾露恩之光眷顾着我。",  -- 2015
-        "多么壮美的生灵。它当然会来找我。",  -- 2016
-        "纳鲁在上，太壮丽了！",  -- 2017
-        "一份厚礼。我心怀感激。",  -- 2018
-        "老天，好一个大怪物！",  -- 2019
-        "这才叫像样的收获。",  -- 2020
-        "嚯嚯！光这一条就是一顿大餐！",  -- 2021
-        "耐心点，看看等来了什么！",  -- 2022
-        "值得一战的对手！",  -- 2023
-        "它战得光荣。它会让我们吃饱。",  -- 2024
-        "哎呀。我差点就有感觉了。",  -- 2025
-        "瞧瞧。下面有东西过得挺滋润。",  -- 2026
-        "大地母亲今天很慷慨。",  -- 2027
-        "这值得安安静静抽一斗宁神花。",  -- 2028
-        "哇，伙计！好大一个！",  -- 2029
-        "洛阿可真大方。回头准得要点啥回报。",  -- 2030
-        "这才配得上我。",  -- 2031
-        "华丽。理所当然。",  -- 2032
-        "叮当！瞧瞧这个头！",  -- 2033
-        "等我讲给别人听，它还能再大一倍！",  -- 2034
-        "出类拔萃。而且不用哪个元素之灵赏给我。",  -- 2035
-        "了不起。我们的学者会眼红的。",  -- 2036
-        "一份厚礼！这回我欠了风一个人情。",  -- 2037
-        "瞧瞧！这样的债我还得心甘情愿。",  -- 2038
-        "到此为止！",  -- 2039
-        "圣光与我们同在！",  -- 2040
-        "哈！趴下，别起来了！",  -- 2041
-        "这得喝上一轮麦酒！",  -- 2042
-        "假设成立：我们赢了！",  -- 2043
-        "测试完毕！几乎没爆炸！",  -- 2044
-        "艾露恩之光已审判了你。",  -- 2045
-        "结束了。从来就没有什么悬念。",  -- 2046
-        "圣光必胜！",  -- 2047
-        "结束了。愿它不再侵扰任何人。",  -- 2048
-        "这回别再起来了。",  -- 2049
-        "狩猎结束。",  -- 2050
-        "打得漂亮！好了，谁饿了？",  -- 2051
-        "呼口气。都过去了。",  -- 2052
-        "胜利！洛克塔尔！",  -- 2053
-        "你打得不错。光荣地死去吧。",  -- 2054
-        "好好死着。我们有些人还没这福分呢。",  -- 2055
-        "欢迎来到另一边。那股味儿习惯就好。",  -- 2056
-        "去与先祖同行吧。",  -- 2057
-        "完成了。让这片土地安歇吧。",  -- 2058
-        "躺好别动，伙计，把你的坏巫术也带走！",  -- 2059
-        "洛阿都瞧见啦。盼着他们看得高兴。",  -- 2060
-        "完美无瑕。不出所料。",  -- 2061
-        "真无聊。下一个？",  -- 2062
-        "哈！你们看见那一下没？",  -- 2063
-        "个头虽小，收场够大！",  -- 2064
-        "靠的是本事和学识。别的一概不需要。",  -- 2065
-        "这又一次证明，靠我们自己也行。",  -- 2066
-        "风与我们同在。我们欠它们一份情。",  -- 2067
-        "完成了。把风应得的还给风。",  -- 2068
-        "圣光啊，快看这个！",  -- 2069
-        "这下过冬有着落了！",  -- 2070
-        "嘿哟，这可算得上宝贝了！",  -- 2071
-        "没错，没白挖！",  -- 2072
-        "哇，里面是什么？里面是什么？",  -- 2073
-        "神秘盒子！我最喜欢这种了！",  -- 2074
-        "他人所失，艾露恩使之重现。",  -- 2075
-        "藏得不错。可惜还不够好。",  -- 2076
-        "意外的赐福！",  -- 2077
-        "是某人的损失。愿它物尽其用。",  -- 2078
-        "唔。老远就闻出来了。",  -- 2079
-        "瞧瞧是什么值得藏起来。",  -- 2080
-        "呀，礼物！给我的？",  -- 2081
-        "每个盒子都有个故事。有些还有零嘴。",  -- 2082
-        "战利品！好。",  -- 2083
-        "拿着。丢下它的人没本事守住。",  -- 2084
-        "前任主人没有意见。",  -- 2085
-        "来自已故亲友的礼物。那我就不客气了。",  -- 2086
-        "我们只取所需。",  -- 2087
-        "愿留下此物之人得享安宁。",  -- 2088
-        "哇，亮闪闪的！但愿没下咒，伙计。",  -- 2089
-        "没人白白丢下宝贝。当心背后。",  -- 2090
-        "总算有件有品位的东西。",  -- 2091
-        "落满了灰。不过我还是收下了。",  -- 2092
-        "发大财了！我是说……一点小小的发现。",  -- 2093
-        "寻获费：全部！",  -- 2094
-        "他人遗失之物，为有心人寻回。",  -- 2095
-        "看看那些平庸的寻宝者漏掉了什么。",  -- 2096
-        "风在引路，瞧瞧那是什么！",  -- 2097
-        "路上的馈赠。记得回报一些。",  -- 2098
-        "得记住它是从哪儿来的。",  -- 2099
-        "日志又添一页。",  -- 2100
-        "在同类里算沉的了。看来吃得不错。",  -- 2101
-        "大家伙。跟我好好较了一番劲。",  -- 2102
-        "这么大的可不多见。",  -- 2103
-        "我的胳膊可算领教了。",  -- 2104
-        "连鱼饵都快不值。它可以跟朋友吹自己更大。",  -- 2105
-        "小个子。再长一季，就是像样的收获了。",  -- 2106
-        "虽小，也算一条。",  -- 2107
-        "与其说是鱼，不如说是潜力。",  -- 2108
-        "笛鲷的颌可厉害。摘钩时当心手指。",  -- 2109
-        "鲶鱼靠胡须在水底探路。浑水难不倒它。",  -- 2110
-        "鳗鱼一身都是肌肉和黏液。从钩上摘下来又是一场恶战。",  -- 2111
-        "鲑鱼逆流而上。是固执，还是认得回家的路？",  -- 2112
-        "鳟鱼喜欢又冷又清的活水，一个影子就能把它吓跑。",  -- 2113
-        "鳕鱼是实在的吃食：朴素管饱，腌起来放得久。",  -- 2114
-        "有一条鲭鱼的地方，多半有一整群。",  -- 2115
-        "金枪鱼天生就是为速度长的。那条一直在拼命拽。",  -- 2116
-        "小鱼小虾。煎上一大锅照样是顿饭。",  -- 2117
-        "龙虾与其说是咬钩，不如说是死死抓住不撒手。",  -- 2118
-        "是鱿鱼。当心墨汁。",  -- 2119
-        "鲈鱼拼劲十足，一有机会就跃出水面。",  -- 2120
-        "它们只待在静水里。是不是知道些别的鱼不知道的事？",  -- 2121
-        "这种鱼的力气，要到鱼线那头才知道。",  -- 2122
-        "只要鱼线还在水里，就没别的事需要拿主意。",  -- 2123
-        "我在这儿站了多久了？",  -- 2124
-        "静静的水。正好想想事情。",  -- 2125
-        "下面还有些什么呢？",  -- 2126
-        "还有谁在这个地方下过钩？",  -- 2127
-        "再抛一竿，还是回到路上？",  -- 2128
-        "不是鱼。也许有人正惦记着它。",  -- 2129
-        "水里什么都能还回来。",  -- 2130
-        "这东西在下面有些年头了。",  -- 2131
-        "这可不是我要钓的。它是怎么掉下去的？",  -- 2132
-        "有人把它留在这儿了。原本打算回来取吗？",  -- 2133
-        "这是谁装起来的？那人后来怎么样了？",  -- 2134
-        "它在这儿放了多久了？",  -- 2135
-        "它现在还算是谁的吗？",  -- 2136
-        "每个合着的盖子都是一个疑问。",  -- 2137
-        "停下来这一趟值了。",  -- 2138
-        "怎么会有人丢下这样的东西？",  -- 2139
-        "肯定有人惦记过它。",  -- 2140
-        "从水底捞上来的。是谁掉的呢？",  -- 2141
-        "鱼线上挂着个箱子。里面会是什么？",  -- 2142
-        "要下雨了。不出一个钟头，路就成烂泥了。",  -- 2143
-        "第一滴雨。某处的农夫该高兴了。",  -- 2144
-        "下雨了。一下子到处都是湿泥土的气味。",  -- 2145
-        "开始下雨了。这荒郊野外，谁有个屋顶能躲？",  -- 2146
-        "雨落在叶子上，接着落在别的一切上。",  -- 2147
-        "好大的雨。雨声盖过了一切。",  -- 2148
-        "大雨如注。每条小路都成了小溪。",  -- 2149
-        "一分钟就湿透了。今晚这些包里还有什么是干的吗？",  -- 2150
-        "真正的暴风雨。动物们全都安静了。",  -- 2151
-        "雪轻轻落下。世界在雪下安静下来。",  -- 2152
-        "雪花落在袖子上。听说每一片形状都不一样。",  -- 2153
-        "下雪了。现在追踪足迹很容易，被人追踪也一样。",  -- 2154
-        "风里夹着雪。这里夜里会有多冷？",  -- 2155
-        "雪落下来了。雪下的一切都显得更新了。",  -- 2156
-        "真正的暴风雪。几步之外就看不清了。",  -- 2157
-        "雪横着吹过来。在这野外，人们去哪儿避一避？",  -- 2158
-        "四下一片白。路是往哪边来着？",  -- 2159
-        "风里夹着沙。什么地方都钻得进去。",  -- 2160
-        "沙暴来了。眼睛朝下，嘴巴闭紧。",  -- 2161
-        "牙缝里已经有沙子了。这里的人是怎么受得了的？",  -- 2162
-        "天边变成了褐色。沙子要来了。",  -- 2163
-        "雨停了。到处都在滴水，亮晶晶的。",  -- 2164
-        "天放晴了。空气闻起来像洗过一样。",  -- 2165
-        "雨过去了。现在水洼里映着天空。",  -- 2166
-        "云开了。刚才淋得够透。",  -- 2167
-        "雪停了。四下里一点声音都没有。",  -- 2168
-        "雪小了。现在每个脚印都会留下。",  -- 2169
-        "不再下雪了。不过寒意还在。",  -- 2170
-        "沙尘落定了。地平线又出现了。",  -- 2171
-        "风停了。半个沙漠都跟着进了我的靴子。",  -- 2172
-        "沙暴过去了。一切都黄了一层。",  -- 2173
-        "奥格瑞玛正下方就是个火焰洞窟。上面的人可曾想过？",  -- 2174
-        "火刃氏族在下面安了家，头顶上就是一整座城。",  -- 2175
-        "迪菲亚兄弟会把旧矿井改成了老巢，里面大得能藏下一艘船。",  -- 2176
-        "挖了那么多，最后成了迪菲亚的藏身处。",  -- 2177
-        "曾有位德鲁伊来此，想借翡翠梦境治愈大地。结果如何，这些洞穴就是答案。",  -- 2178
-        "干旱的贫瘠之地下面竟有这么多水。难怪有人觉得治愈可以从这里开始。",  -- 2179
-        "阿鲁高召来了狼人，它们占领了这座城堡。",  -- 2180
-        "银松森林里整整一座城堡，如今由狼人说了算。",  -- 2181
-        "这里曾是艾露恩的神殿，后来被水和更糟的东西占了去。",  -- 2182
-        "暮光之锤偏挑一座沉没的神殿聚会。他们从不选敞亮地方。",  -- 2183
-        "暴风城中心的监狱，竟被囚犯占了。",  -- 2184
-        "想到正上方就是寻常的街道，真是奇怪。",  -- 2185
-        "侏儒在这里失去了整座城。每一台坏掉的机器都曾是某人的心血。",  -- 2186
-        "穴居人从地下涌上来，而本该阻止他们的东西却毒害了整座城。",  -- 2187
-        "对野猪人来说，这些荆棘是圣物。我们就这么闯进来，在他们眼里是什么样？",  -- 2188
-        "传说这些荆棘长在半神阿迦玛甘倒下的地方。",  -- 2189
-        "又是野猪人的荆棘，其间还有亡者在蠢动。天灾军团找到这儿来了。",  -- 2190
-        "有人在野猪人的圣地上唤起亡者。",  -- 2191
-        "血色十字军起初是为了对抗天灾。他们从什么时候起，看谁都像天灾了？",  -- 2192
-        "这些厅堂宏伟得堪比任何礼拜堂。如今里面宣讲的又是什么？",  -- 2193
-        "早在今日这些王国之前很久，泰坦就离开了这里。从那以后，又有谁来过？",  -- 2194
-        "矮人一直在这里挖掘，想弄清自己从何而来。",  -- 2195
-        "沙怒巨魔守着这座城，熬过的沙暴多得没人数得清。",  -- 2196
-        "塔纳利斯腹地的巨魔城市，沙漠至今没能吞掉它。",  -- 2197
-        "对半人马来说，这里是圣地。他们的故事就从这下面开始。",  -- 2198
-        "如果古老的传说不假，所有半人马都是扎尔塔和瑟莱德丝的后代。",  -- 2199
-        "阿塔莱巨魔为哈卡建起这座神庙。它沉入沼泽是有缘由的。",  -- 2200
-        "绿龙军团让此地沉了下去，至今仍在看守着它。",  -- 2201
-        "山腹里竟有整整一座黑铁矮人的城市。要多久才能认全里面的路？",  -- 2202
-        "在这下面，黑铁矮人不管愿不愿意，都得听命于拉格纳罗斯。",  -- 2203
-        "兽人和黑龙，全都想要同一座山。",  -- 2204
-        "在这上面，雷德·黑手自称大酋长。可不是每个兽人都认。",  -- 2205
-        "这里曾是暗夜精灵的城市。如今食人魔和萨特霸占着残垣。",  -- 2206
-        "那么多古老的学问，如今废墟里却立起了一位食人魔国王。",  -- 2207
-        "凯尔达隆地下的通灵学校。什么人会报名上这种课？",  -- 2208
-        "这片土地曾属于巴罗夫家族。看到如今这样，他们会怎么说？",  -- 2209
-        "这里曾是座鲜活的城市。阿尔萨斯让它再也活不过来。",  -- 2210
-        "城里有些地方还在燃烧。有些故事不会结束，只是闷烧着。",  -- 2211
-        "满眼烈火，而拉格纳罗斯就在正中央。",  -- 2212
-        "黑龙可不会客客气气地让出巢穴。",  -- 2213
-        "黑暗中潜伏的东西又少了一个。",  -- 2214
-        "它守的究竟是什么，又是为了谁？",  -- 2215
-        "会有人想念它吗？",  -- 2216
-        "它的故事到此为止。可又是怎么开始的呢？",  -- 2217
-        "%s。值得好好看看。",  -- 2218
-        "%s。把这里当家的会是谁，他们过得惯吗？",  -- 2219
-        "%s。眼睛放亮些：每个地方都有自己的麻烦。",  -- 2220
-        "%s。像这样的地方，流传着什么故事呢？",  -- 2221
-        "“%s”，办成了。这可不是跑跑腿的活儿。",  -- 2222
-        "“%s”总算了结。付出的代价值得吗？",  -- 2223
-        "“%s”，完成了。有人今天能过得舒心些了。",  -- 2224
-        "“%s”，办成了。不知他们往后会怎样。",  -- 2225
-        "这样一来，我的日志里这种鱼有%d条了。",  -- 2226
-        "我日志里的第一条是在这儿钓到的：%s。",  -- 2227
-        "这种鱼我最重的纪录仍是%s，钓获地点：%s。",  -- 2228
-        "到这片水域以来，这种已经%d条了。",  -- 2229
-        "从开始钓到现在跑了%d条。这条没跑掉。",  -- 2230
-        "日志里的第%d次收获。",  -- 2231
-        "%s，%s。",  -- 2232
-        "%s。",  -- 2233
-        "我的日志又添了一个新品种。",  -- 2234
-        "我之前的最好成绩是%s。",  -- 2235
-        "从我开始记数以来，这样的发现有%d次了。",  -- 2236
-        "%s倒下了。",  -- 2237
-        "又是%s。这是第%d次了。",  -- 2238
-        "这一仗我熟。这是第%d次了。",  -- 2239
-        "今天早些时候",  -- 2240
-        "昨天",  -- 2241
-        "几天前",  -- 2242
-        "大约一周前",  -- 2243
-        "几周前",  -- 2244
-        "几个月前",  -- 2245
-        "又回到%s了。上次来是%s。",  -- 2246
-        "又是%s。我上次在这儿是%s。",  -- 2247
-        "又来了：%s。上次路过是%s。",  -- 2248
-        "又回到%s了。上次来是%s，那时我%d级。",  -- 2249
-        "又是%s。我上次在这儿是%s，%d级的时候。",  -- 2250
-        "那时我替这里的人干了不少活。",  -- 2251
-        "那时我替这里的人干了几件活。",  -- 2252
-        "那时我替这里的人干了一件活。",  -- 2253
-        "还钓了好一阵子鱼。",  -- 2254
-        "%s。我的日志里记着这里的收获：%d次。",  -- 2255
-        "%s：从我开始记数以来，在这儿办成了%d件事。",  -- 2256
-        "角色独白",  -- 2257
-        "你的角色偶尔会就钓到的东西、宝箱、地下城首领、新到的地方、天气变化或完成的任务说上几句：用本族的腔调说出口，或是用平实的话在心里想一想。只显示在屏幕上，绝不发到聊天里，战斗中也不会出现。需要开启叙事功能",  -- 2258
-        "吸收 %d",  -- 2259
-        "右侧列表",  -- 2260
-        "中间逐个显示",  -- 2261
-        "%d 次治疗暴击",  -- 2262
-        "%d 次暴击",  -- 2263
-        "审判",  -- 2264
-        "高光时刻：位置",  -- 2265
-        "角色右侧冷却提示正上方的一块区域：最新的紧挨提示，旧的向上移动并淡出；或在中间一次显示一个",  -- 2266
-        "展示高光时刻的样子和手感",  -- 2267
-        "故事目前只有英文。",  -- 2268
-        "故事已关闭：/cchud stories on（还需要开启叙事功能）。",  -- 2269
-        "故事会等你脱离战斗。",  -- 2270
-        "这会儿想不起什么故事。",  -- 2271
-        "故事已推后半小时。/cchud story 可以提前讲一个。",  -- 2272
-        "故事：暂停、继续，或现在讲一个",  -- 2273
-        "故事：现在不要",  -- 2274
-        "还没有显示过可以标记的内容。",  -- 2275
-        "已标记：%s",  -- 2276
-        "目前对这个地方没有更多想法了。",  -- 2277
-        "这个角色现在一个故事也没听过了。",  -- 2278
-        "故事试听：开启。故事会来得更快，步行时也会出现，每一条都会记下以便回看。/cchud storytest flag <备注> 标记最后一条；/cchud storytest off 结束试听。",  -- 2279
-        "故事试听：关闭。故事恢复平常的节奏。",  -- 2280
-        "故事试听已开启：/cchud storytest off 可结束。",  -- 2281
-        "暂停或继续正在讲的故事；没有在讲时，现在讲一个",  -- 2282
-        "停下正在讲的故事，并把故事推后半小时",  -- 2283
-        "试听故事：来得更快，步行时也有，每条都会记下。here：现在想想这个地方；flag <备注>：标记最后一条；reset：全部重新听一遍",  -- 2284
-        "从这些奖励中选择一个：",  -- 2285
-        "奖励",  -- 2286
-        "再见",  -- 2287
-        "好的",  -- 2288
-        "接受",  -- 2289
-        "拒绝",  -- 2290
-        "需要的物品：",  -- 2291
-        "继续",  -- 2292
-        "完成任务",  -- 2293
-        "请先选择你的奖励。",  -- 2294
-        "暂停",  -- 2295
-        "下一段",  -- 2296
-        "任务目标",  -- 2297
-        "%d点经验",  -- 2298
-        "恢复",  -- 2299
-        "已收藏",  -- 2300
-        "已通过其他物品收藏",  -- 2301
-        "尚未收藏",  -- 2302
-        "外观",  -- 2303
-        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2304
-        "正在查看你的收藏...",  -- 2305
-        "你的外观方案已恢复原样。",  -- 2306
-        "%s：已穿上 %d/%d 件。",  -- 2307
-        "有 %d 件无法用于此外观方案。",  -- 2308
-        "1 个完整套装",  -- 2309
-        "你拥有部件的套装：1 个",  -- 2310
-        "%d 个完整套装",  -- 2311
-        "你拥有部件的套装：%d 个",  -- 2312
-        "你无法穿戴",  -- 2313
-        "缺少",  -- 2314
-        "全部 %d 件",  -- 2315
-        "%d/%d 件",  -- 2316
-        "缺少：%s",  -- 2317
-        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2318
-        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2319
-        "撤销",  -- 2320
-        "显示全部套装",  -- 2321
-        "只看完整套装",  -- 2322
-        "删除自定义套装%s？删除后无法恢复。",  -- 2323
-        "删除",  -- 2324
-        "请先指向一个自定义套装。",  -- 2325
-        "%s  删除自定义套装",  -- 2326
+        "见过掉落 %d 次",  -- 1610
+        "任务 %d",  -- 1611
+        "首领",  -- 1612
+        "尚未见过掉落",  -- 1613
+        "任务",  -- 1614
+        "所有地下城",  -- 1615
+        "点击查看地图",  -- 1616
+        "地下城列入游戏自带的地图列表（实验性）",  -- 1617
+        "实验性：把地下城加入游戏自带的地图菜单，即世界地图路径每一步打开的列表，列在其区域下方（卡利姆多的列表也会显示它的地下城）。要等你在加载 HUD 的情况下打开过一次这样的列表。如果使用后游戏开始拒绝操作，请关闭它并告诉我们",  -- 1618
+        "%d%%可能售出",  -- 1619
+        "稳卖 (%d%%)",  -- 1620
+        "这个自己就能卖掉 (%d%%)",  -- 1621
+        "我看能卖 (%d%%)",  -- 1622
+        "应该有人买 (%d%%)",  -- 1623
+        "一半一半 (%d%%)",  -- 1624
+        "说不准 (%d%%)",  -- 1625
+        "有点赌运气 (%d%%)",  -- 1626
+        "可能要挂一阵 (%d%%)",  -- 1627
+        "别抱太大希望 (%d%%)",  -- 1628
+        "希望不大，朋友 (%d%%)",  -- 1629
+        "比商人多 +%s",  -- 1630
+        "尚无已知价格",  -- 1631
+        "商人给的一样多",  -- 1632
+        "把你带着的%d个上架",  -- 1633
+        "身上没有：再做一些，扣除材料后每个%s",  -- 1634
+        "身上没有：再去采集一些",  -- 1635
+        "售出%d个拍卖（共%d个）",  -- 1636
+        "大约赚了%s",  -- 1637
+        "继续卖",  -- 1638
+        "卖得慢",  -- 1639
+        "要价低一点，或每次少上架一些",  -- 1640
+        "别再上架了",  -- 1641
+        "保证金比赚到的还多",  -- 1642
+        "其余的可能还在架上",  -- 1643
+        "现在下结论还太早",  -- 1644
+        "经纪人",  -- 1645
+        "市场",  -- 1646
+        "每个铜板都算清了，朋友",  -- 1647
+        "你的背包里没有可以在这里出售的物品。",  -- 1648
+        "目前只有一天的价格：你每天访问拍卖行都会多一根蜡烛。",  -- 1649
+        "每次来访一根蜡烛：绿色收盘更高，红色更低",  -- 1650
+        "30 天，每天的最低价：绿色上涨，红色下跌",  -- 1651
+        "暂无价格记录：请在几天内读取拍卖行。",  -- 1652
+        "目前只有一天的价格：你每去一天拍卖行，这条线就会延长一点。",  -- 1653
+        "会要价每个%s",  -- 1654
+        "每件要价 %s，你放出的共 %s（%d 件），%d 件留给你",  -- 1655
+        "每个要价%s，全部%s（%d个）",  -- 1656
+        "最低",  -- 1657
+        "读取于%s",  -- 1658
+        "常价",  -- 1659
+        "7天：%s 至 %s",  -- 1660
+        "在售：%d个拍卖，%d件物品",  -- 1661
+        "每个",  -- 1662
+        "每个%s，全部%s（%d个）",  -- 1663
+        "你在这里上架了%d件，售出%d个拍卖",  -- 1664
+        "未知价格：请先读取拍卖行。",  -- 1665
+        "%d个流拍退回",  -- 1666
+        "包里没有可在这里卖的东西。",  -- 1667
+        "今天没有比卖给商人更划算的；耐心等等，%d件或许可以。",  -- 1668
+        "最好的在前：%d件在这里比卖给商人更值，耐心等还有%d件。",  -- 1669
+        "包里空空的，朋友。拿点能卖的来。",  -- 1670
+        "今天没什么比卖给商人强。耐心点的话，%d 件或许可以。",  -- 1671
+        "这些包里没有稳赚的，朋友。等一等，%d 件也许能赚。",  -- 1672
+        "好货在上头：这里 %d 件胜过任何商人，耐心点还有 %d 件。",  -- 1673
+        "%d 件在这里比卖商人赚得多，好的在前。等等还有 %d 件。",  -- 1674
+        "最上面的最赚钱：%d 件稳卖，能等的话还有 %d 件。",  -- 1675
+        "还没有价格：%s读取拍卖行。",  -- 1676
+        "刚读取的价格：%d个。",  -- 1677
+        "%d个价格，读取于%s。",  -- 1678
+        "%d个价格，读取于%s。%s重新读取。",  -- 1679
+        "还没看过行情板。按 %s，我把价格全拿来。",  -- 1680
+        "还没有价格，朋友。按 %s 读整块行情板。",  -- 1681
+        "刚从行情板上拿的新鲜价格，朋友：%d 个。",  -- 1682
+        "刚看过行情板：%d 个价格，还热乎着。",  -- 1683
+        "%d 个价格，%s读的。够用了，朋友。",  -- 1684
+        "上次看行情板是%s：%d 个价格。",  -- 1685
+        "%s的价格，跟隔夜面包一样硬了。按 %s 再读一遍。",  -- 1686
+        "%d 个价格，但那是%s读的。按 %s 我再看看。",  -- 1687
+        "也显示你保留的物品。%s隐藏。",  -- 1688
+        "保留：%d件，供你的专业、装备和标记之用。%s显示。",  -- 1689
+        "你保留的也在单子上。按 %s 收起来。",  -- 1690
+        "你保留的也显示着。按 %s 再藏起来。",  -- 1691
+        "留下了 %d 件：做专业用的、穿的、你标记的。按 %s 显示。",  -- 1692
+        "给你留了 %d 件：专业、装备和标记的。要的话按 %s。",  -- 1693
+        "我的账本上还没有你的名字，朋友。从这儿上架，我来记账。",  -- 1694
+        "还没有从这里上架过：从市场上架的东西会被记录，卖出了多少也会。",  -- 1695
+        "你的账本，朋友，最好的在前：%d种卖得好（共%d种）。",  -- 1696
+        "你的销售，最好的在前：%d种卖得好（共%d种）。",  -- 1697
+        "总共大约赚了%s。",  -- 1698
+        "还没有从这里上架过。",  -- 1699
+        "无数据",  -- 1700
+        "快速出售",  -- 1701
+        "耐心",  -- 1702
+        "读取所有价格",  -- 1703
+        "隐藏保留物品",  -- 1704
+        "显示保留物品",  -- 1705
+        "你的背包",  -- 1706
+        "你的销售",  -- 1707
+        "折线",  -- 1708
+        "蜡烛图",  -- 1709
+        "上架",  -- 1710
+        "%d / %d",  -- 1711
+        "上架 %d / %d 件，每件 %s",  -- 1712
+        "上架 %d 件，价格 %s",  -- 1713
+        "全部%d件上架，共%s",  -- 1714
+        "此客户端无法从这里在拍卖行上架。",  -- 1715
+        "已上架 %d 件，价格 %s。",  -- 1716
+        "拍卖行的市场：打开 / 关闭",  -- 1717
+        "市场的拍卖师问候",  -- 1718
+        "打开市场时，一位地精拍卖师会用游戏自带的声音说一句短语；关闭：静默打开",  -- 1719
+        "市场：显示保留的物品",  -- 1720
+        "市场也会列出你保留的物品：你的专业技能仍能借以升级、或能制成更值钱物品的东西，以及你标记为保留的物品；关闭：只显示你会出售的物品",  -- 1721
+        "市场：价格图显示为蜡烛图",  -- 1722
+        "市场的价格图为你每次到访拍卖行的那天一根蜡烛，最近 14 根（价格的开盘、最高、最低和收盘：收盘更高为绿色，更低为红色）；关闭：30 天内每天最低价的折线",  -- 1723
+        "市场：行情滚动条",  -- 1724
+        "市场底部的滚动条：自你上上次来访以来价格的走向，涨为绿色，跌为红色，先是你带着的和卖过的，再是变动最大的热门市场；关闭：没有滚动条",  -- 1725
+        "打开或关闭市场（拍卖行的一个标签）",  -- 1726
+        "此客户端使用哪种拍卖行（用于排查问题）",  -- 1727
+        "采集",  -- 1728
+        "商人",  -- 1729
+        "拍卖行",  -- 1730
+        "用你已有的%s来做销路好：每件约赚 %s（扣除手续费后拍卖价 %s，还需购买的材料 %s）。全部材料都靠购买则不划算。",  -- 1731
+        "销路好：每件约赚 %s（扣除手续费后拍卖价 %s，材料 %s）。",  -- 1732
+        "[拍卖购买]",  -- 1733
+        "[采集很慢]",  -- 1734
+        "[花费高]",  -- 1735
+        "需要%s，得在拍卖行购买：适合有闲钱冲级的玩家。",  -- 1736
+        "采集很慢：%s。剥皮时很少出生皮。",  -- 1737
+        "要购买的材料约%s。",  -- 1738
+        "打开一个专业技能窗口，我来看看你的配方。",  -- 1739
+        "这就是上限了，%d。训练师那里有下一个等级。",  -- 1740
+        "到了 %d 已经没什么可学了。去找训练师学下一个等级吧。",  -- 1741
+        "你的配方已经跟不上你了。去找训练师：%s 在 %d 等着你。",  -- 1742
+        "还差 %d 到 %d，你会的这些到不了那里。训练师有 %s 给你，%d 可学。",  -- 1743
+        "你的配方已经跟不上你了。去找训练师：%s 在等着你。",  -- 1744
+        "你的配方差 %d 到 %d 就不再教你了。向训练师要 %s。",  -- 1745
+        "你的配方差 %d 到 %d 就用尽了。训练师会有新东西。",  -- 1746
+        "你会的这些撑不过最后 %d 点。该去找训练师了。",  -- 1747
+        "%s 现在教不了你多少了，但这是你最好的。还差 %d 到 %d。",  -- 1748
+        "从这里开始会慢：%s 偶尔才给一点。还差 %d。",  -- 1749
+        "你先需要 %s，%s。指南从它开始这一段。",  -- 1750
+        "学会 %s，%s，我们就开始：还差 %d 到 %d。",  -- 1751
+        "还差 %d 到 %d。指南让你去采集 %s，直到 %d。",  -- 1752
+        "这里靠采集来提升：%s，直到 %d。",  -- 1753
+        "还差 %d 到 %d。先做 %s，或者你更想做 %s：%s。",  -- 1754
+        "指南说先做 %s。%s 也行：%s。",  -- 1755
+        "还差 %d 到 %d。先做 %s。",  -- 1756
+        "%s 现在是你最好的老师。还差 %d 点到 %d。",  -- 1757
+        "手要稳。先做 %s，还差 %d。",  -- 1758
+        "在训练师处",  -- 1759
+        "从商人处",  -- 1760
+        "从战利品中",  -- 1761
+        "通过任务",  -- 1762
+        "材料更便宜",  -- 1763
+        "商人出售的材料",  -- 1764
+        "自己采集的材料",  -- 1765
+        "好卖",  -- 1766
+        "你自己用得上",  -- 1767
+        "制作次数更少",  -- 1768
+        "需要找到或买到的配方",  -- 1769
+        "其他材料",  -- 1770
+        "指南的首选",  -- 1771
+        "没有难刷的材料",  -- 1772
+        "要买的更少",  -- 1773
+        "打开专业技能窗口查看升级计划。",  -- 1774
+        "已到上限%d。下一等级找训练师。",  -- 1775
+        "还差%d到%d；现有配方不够。训练师有%s（%d）。",  -- 1776
+        "还差%d到%d；现有配方不够。训练师有%s。",  -- 1777
+        "现有配方还差%d点到%d。训练师有更多。",  -- 1778
+        "还差%d到%d。目前最佳：%s，绿色（偶尔加一点）。",  -- 1779
+        "还差%d到%d。先学%s，%s。",  -- 1780
+        "还差%d到%d。采集%s直到%d。",  -- 1781
+        "还差%d到%d。先做：%s，或%s（%s）。",  -- 1782
+        "还差%d到%d。先做：%s。",  -- 1783
+        "升到%d最多还需要：",  -- 1784
+        "值得制作出售：",  -- 1785
+        "最多制作%d次：%s",  -- 1786
+        "%d点可学。%s。",  -- 1787
+        "%s 学会它，%d 起。",  -- 1788
+        "%s 学会它。",  -- 1789
+        "自己采集：你的%s能弄到。",  -- 1790
+        "向商人购买：%s。",  -- 1791
+        "向商人购买。",  -- 1792
+        "在拍卖行购买（上次每个%s）。",  -- 1793
+        "在拍卖行购买。",  -- 1794
+        "%s：背包 %d，银行 %d，每次 %d",  -- 1795
+        "对你已经是灰色，不再提升技能。请为%s制作。",  -- 1796
+        "指南这一段靠采集 %s 来提升。",  -- 1797
+        "%s：最多需要%d个即可升到%d。你有%d个，最多还差%d个。",  -- 1798
+        "用于%s",  -- 1799
+        "购买比用%s制作更便宜",  -- 1800
+        "用%s制作",  -- 1801
+        "导师：银行能让你做什么",  -- 1802
+        "用银行材料能做的",  -- 1803
+        "银行里的东西已经做不了更多了。",  -- 1804
+        "算上银行能做 %d 种，其中 %d 种只靠银行。",  -- 1805
+        "导师：%s %d > %d",  -- 1806
+        "导师",  -- 1807
+        "升级计划",  -- 1808
+        "为%s制作",  -- 1809
+        "或",  -- 1810
+        "采集 %s",  -- 1811
+        "最多x%d",  -- 1812
+        "最多%d",  -- 1813
+        "隐藏",  -- 1814
+        "计划",  -- 1815
+        "采集此项",  -- 1816
+        "全部采集",  -- 1817
+        "算上银行",  -- 1818
+        "使用计划",  -- 1819
+        "按两次隐藏",  -- 1820
+        "这里没有可以试穿的。",  -- 1821
+        "已将%d项加入采集清单。",  -- 1822
+        "什么都不缺：所需材料都已齐备。",  -- 1823
+        "打开专业技能窗口即可制定计划。",  -- 1824
+        "导师（升级计划）：显示 / 隐藏",  -- 1825
+        "显示你最后打开的专业技能窗口的升级计划，并启用手柄按键",  -- 1826
+        "任务左侧",  -- 1827
+        "任务右侧",  -- 1828
+        "任务下方",  -- 1829
+        "采集清单已满。",  -- 1830
+        "采集清单：%s，需要%d个。",  -- 1831
+        "采集",  -- 1832
+        "还有%d项",  -- 1833
+        "暂无需采集的物品。",  -- 1834
+        "再加一组",  -- 1835
+        "移除",  -- 1836
+        "清空",  -- 1837
+        "完成",  -- 1838
+        "清空整个采集清单？",  -- 1839
+        "采集清单：选择 / 完成",  -- 1840
+        "采集清单：添加你指向的物品",  -- 1841
+        "它不在采集清单上。",  -- 1842
+        "采集清单为空。",  -- 1843
+        "采集清单：位置",  -- 1844
+        "采集清单放在任务列表左侧、右侧或其任务下方",  -- 1845
+        "任务列表旁的采集清单：用手柄选择；add <物品> [数量]，remove <物品>，clear，或用 left / right / bottom 设置位置",  -- 1846
+        "仇恨百分比",  -- 1847
+        "在目标框体和姓名板的仇恨图标旁以数字显示你的仇恨占比",  -- 1848
+        "生命值数字",  -- 1849
+        "在条上显示缩写的剩余生命值（12.3k）（紧凑姓名板不显示：百分比就够了）",  -- 1850
+        "你的减益",  -- 1851
+        "目标姓名上方显示你的减益效果及其剩余时间",  -- 1852
+        "所有人的减益",  -- 1853
+        "游戏为姓名板标记的所有人的减益，而不只是你的",  -- 1854
+        "敌方增益",  -- 1855
+        "敌人减益效果旁的增益效果：只显示重要的（重要、激怒或你能驱散或偷取的），关闭“只显示重要效果”时显示全部",  -- 1856
+        "群体控制图标",  -- 1857
+        "单位被击晕、定身、恐惧时显示带剩余时间的大图标...",  -- 1858
+        "仇恨光晕",  -- 1859
+        "名字后的盾牌图标和光晕：攻击你时为红色，即将拉到仇恨时红黄交替，正在失去仇恨时黄蓝交替，不在你身上时为蓝色",  -- 1860
+        "任务标记",  -- 1861
+        "在你的任务仍然需要的单位上显示金色标记",  -- 1862
+        "姓名板动画",  -- 1863
+        "姓名板淡入，低生命值时呼吸闪动，群体控制时闪烁",  -- 1864
+        "小",  -- 1865
+        "普通",  -- 1866
+        "大",  -- 1867
+        "完整名字",  -- 1868
+        "简短名字",  -- 1869
+        "不显示名字",  -- 1870
+        "极简迷你",  -- 1871
+        "姓名板大小",  -- 1872
+        "姓名板上条的大小：小而细、普通，或大（更宽更高）",  -- 1873
+        "姓名板上的名字",  -- 1874
+        "有生命条的姓名板上的名字：完整、缩短或不显示（目标框体会显示完整名字；等级和职业图标保留）。没有生命条的姓名板（友方NPC）始终保留名字",  -- 1875
+        "姓名板样式",  -- 1876
+        "一键设置姓名板开关。完整：全部。极简：无能量条、公会或头衔，名字缩短。极简迷你：带生命值的小条、你的减益和重要的增益、等级和职业，不显示名字（目标框体有）。仇恨、控制和醒目的施法始终保留",  -- 1877
+        "玩家头衔",  -- 1878
+        "在玩家姓名旁显示其头衔",  -- 1879
+        "公会与NPC职业",  -- 1880
+        "姓名下方的一行：玩家的公会，或NPC的职业",  -- 1881
+        "战斗中的友方血条",  -- 1882
+        "友方姓名板在该单位处于战斗状态时显示生命值、能量和施法",  -- 1883
+        "游戏自带的友方姓名板",  -- 1884
+        "友方姓名板（你的队伍、其他玩家、友方NPC）使用游戏自带外观；我们的只用于敌人",  -- 1885
+        "能量条",  -- 1886
+        "生命条下方的细长法力、怒气或能量条",  -- 1887
+        "施法目标",  -- 1888
+        "施法所指向的目标，显示在法术名称旁",  -- 1889
+        "生命值百分比",  -- 1890
+        "血条上的生命值百分比",  -- 1891
+        "目标姓名板上显示名字",  -- 1892
+        "关闭：目标的姓名板不显示名字和等级（目标框体会显示）",  -- 1893
+        "姓名板显示等级",  -- 1894
+        "敌人名字前的等级，按难度着色",  -- 1895
+        "紧凑姓名板",  -- 1896
+        "姓名板宽度约为一半",  -- 1897
+        "醒目的敌方施法",  -- 1898
+        "敌人的施法会闪烁、膨胀并越来越快地脉动直到完成，让你能及时打断",  -- 1899
+        "姓名板职业图标",  -- 1900
+        "在玩家名字前显示职业图标，无论敌友",  -- 1901
+        "NPC职能图标",  -- 1902
+        "在提供服务的友方NPC上方显示图标：商人显示背包，可修理的铁匠显示铁砧，训练师显示书本……（游戏自带图标；即使姓名板在等待你指向时也会显示）",  -- 1903
+        "友方NPC仅在指向时显示",  -- 1904
+        "友方NPC（商人、任务发布者、市民）的姓名板只在你指向时显示，与其鼠标提示一样",  -- 1905
+        "可互动物体上的名称",  -- 1906
+        "面对矿石、宝箱、铭牌等物体时在其上方显示名称（关闭：不显示名称，游戏自身的提示已说明它们是什么）",  -- 1907
+        "迷你姓名板",  -- 1908
+        "仆从、小动物和不给经验的灰色敌人显示小型姓名板：一条细条，上面显示你的减益效果，不显示名字（没有血条的小动物保留名字；是否显示姓名板由游戏自身选项决定）",  -- 1909
+        "地下城中的队友姓名板：仅名字",  -- 1910
+        "在地下城或团队副本中，友方玩家的姓名板由游戏自己绘制，插件不能修改：在那里会调整游戏自带的选项，让它们像我们的一样只显示职业颜色的名字而没有血条，战斗时游戏的血条会回来（开启了战斗中显示友方血条时）；离开时全部恢复原样",  -- 1911
+        "地下城中的队友姓名板：隐藏",  -- 1912
+        "在地下城或团队副本中，完全关闭游戏的友方玩家姓名板（离开时恢复成你原来的设置）",  -- 1913
+        "显示游戏为你的目标名字提供的内容（用于排查问题）",  -- 1914
+        "列出屏幕上的姓名板及其是否使用我们的外观（用于排查问题）",  -- 1915
+        "好吧，看看。",  -- 1916
+        "哎哟，这一大堆。",  -- 1917
+        "嗯，让我看看，看看……",  -- 1918
+        "艾露恩啊，赐我耐心。",  -- 1919
+        "以纳鲁之名，真是一团乱。",  -- 1920
+        "该死的背包。",  -- 1921
+        "包袱整齐，包袱就轻。",  -- 1922
+        "哼。破烂太多了。",  -- 1923
+        "全是累赘。",  -- 1924
+        "耐心。大地母亲自会赐予。",  -- 1925
+        "嘿，看看我们有啥，老兄？",  -- 1926
+        "如此杂乱，有失体面。",  -- 1927
+        "时间就是金钱。数一数。",  -- 1928
+        "乱七八糟。这可不行。",  -- 1929
+        "太沉了。风喜欢轻装的旅人。",  -- 1930
+        "嗯，这就行了。",  -- 1931
+        "感谢艾露恩。",  -- 1932
+        "圣光自会赐予。",  -- 1933
+        "哼。够用了。",  -- 1934
+        "嗯。够打一仗了。",  -- 1935
+        "轻装上路。不错。",  -- 1936
+        "还行。勉强。",  -- 1937
+        "全都登记在册了。很好。",  -- 1938
+        "轻得足以乘风。很好。",  -- 1939
+        "一格都不剩了。垃圾能卖%s：卖掉就有地方了。",  -- 1940
+        "一格都不剩了。路上用不着的，可以先存银行。",  -- 1941
+        "垃圾：%d件，这里值%s。X 卖掉选中的那件；智能出售一次卖光。",  -- 1942
+        "其中%d件该放银行：银行里有同样的，或是我标记过。存入就会收好。",  -- 1943
+        "只剩%d格了。垃圾在任何商人那里都能卖%s。",  -- 1944
+        "只剩%d格了。该卖掉或存掉一些东西了。",  -- 1945
+        "上次看过之后新添了%d件。每件都有金色小点标着。",  -- 1946
+        "值得卖的：%d件。出售筛选会把它们集中起来，每件的提示都写着在哪卖最值。",  -- 1947
+        "垃圾：%d件，值%s。下个商人收走吧。",  -- 1948
+        "只有必需品。没什么值得卖的。",  -- 1949
+        "一切井井有条，还空着%d格。",  -- 1950
+        "装备修好了：%s。",  -- 1951
+        "我可以花%s帮你修装备；坏掉的装备既没护甲也没属性。",  -- 1952
+        "你的包满了。%d件东西我出%s收：点智能出售，就又有空位了。",  -- 1953
+        "我出%s收%d件东西：垃圾，还有拍卖行不会出更高价的。点智能出售就行。",  -- 1954
+        "拍卖行想要的那%d件留着：比我多给%s。",  -- 1955
+        "你的包满了。买东西之前先卖我点什么吧。",  -- 1956
+        "你包里没什么值得我出好价的。看看我的货吧。",  -- 1957
+        "你身上有%d件该放这里：我这儿存着同样的，或是你标记过。存入就会收好。",  -- 1958
+        "你身上有%d种东西我这儿还存着更多。取出能在出发前把包补满。",  -- 1959
+        "你的包快满了。路上用不着的就放我这儿吧。",  -- 1960
+        "东西在我这儿很安全，你的包还空着%d格。",  -- 1961
+        "今天没有你的信。我查了两遍。",  -- 1962
+        "你的信：%d封，没有附件。有空再看吧。",  -- 1963
+        "你的信：%d封。里面有：%s。",  -- 1964
+        "全部拿取能一次清空。",  -- 1965
+        "货到付款：%d封。这些你自己打开、自己付钱。",  -- 1966
+        "你的包满了：物品先留在信里。",  -- 1967
+        "去哪儿？指个地方，我告诉你要飞多久。",  -- 1968
+        "%s：按地图算大约%s。这条航线你还没飞过。",  -- 1969
+        "%s：按你上次飞那里算，大约%s。",  -- 1970
+        "%s：还说不准要多久。飞一次我就知道了。",  -- 1971
+        "跑了%d条。这片水域要的技能比我高：鱼饵有用，好一点的鱼竿也有用。",  -- 1972
+        "钩上没挂鱼饵。鱼饵能加技能，跑掉的就少了。",  -- 1973
+        "鱼饵快用完了。再挂一个，技能就不掉。",  -- 1974
+        "这里还没钓到的鱼：%d种。接着抛竿。",  -- 1975
+        "这片水里的鱼我都钓过了。那就换个地方。",  -- 1976
+        "还什么都没钓到。每片水域的第一条鱼都记在这里。",  -- 1977
+        "钓到的种类：%d。每片水域都还藏着几种：钓鱼面板上没钓到的会显示 ?。",  -- 1978
+        "钓到的种类：%d。每片水域都有自己的鱼。",  -- 1979
+        "在火边歇好了：接下来击杀获得的%d点经验翻倍。",  -- 1980
+        "没攒下休息。去旅店或城里过一夜，一段时间内击杀经验翻倍。",  -- 1981
+        "“%s”",  -- 1982
+        "哟，这是什么呀？",  -- 1983
+        "圣光啊，来了个新鲜的！",  -- 1984
+        "嘿哟，你又是个啥？",  -- 1985
+        "没错，新发现！",  -- 1986
+        "哇！新标本！",  -- 1987
+        "太有意思了！带说明书吗？",  -- 1988
+        "以艾露恩之光起誓，你是什么？",  -- 1989
+        "深水里还有东西要让我见识。",  -- 1990
+        "圣光让我见到了新事物！",  -- 1991
+        "啊！我们还没见过呢，小家伙。",  -- 1992
+        "唔。这个我可不认识。",  -- 1993
+        "好啊，来了个生面孔。",  -- 1994
+        "啊，新朋友！欢迎欢迎。",  -- 1995
+        "每口池塘都藏着惊喜。",  -- 1996
+        "哈！新对手。很快就能打完。",  -- 1997
+        "先灵在上，这是什么东西？",  -- 1998
+        "从深处被拽上来。这感觉我懂。",  -- 1999
+        "新来的。别怕，死掉也没那么糟。",  -- 2000
+        "水里来了张新面孔。你好啊，小家伙。",  -- 2001
+        "大地母亲还有东西要让我见识。",  -- 2002
+        "俺的钩子上还从没见过你这号的，伙计！",  -- 2003
+        "洛阿这回给俺送啥来啦？",  -- 2004
+        "哦？这东西我没见过。",  -- 2005
+        "真有异域风情。也真够湿的。",  -- 2006
+        "新货！能卖多少钱呢？",  -- 2007
+        "这玩意儿没见过。不过没必要让别人知道。",  -- 2008
+        "此前从无记载。我来补上。",  -- 2009
+        "新标本。档案馆会想要的。",  -- 2010
+        "还有我不认识的东西。风依然在教导我们。",  -- 2011
+        "是风把我带到了对的水边。",  -- 2012
+        "这够全村人吃一顿了！",  -- 2013
+        "这个配得上国王的餐桌！",  -- 2014
+        "嘿哟，瞧瞧这个头！",  -- 2015
+        "以熔炉起誓，这得送进博物馆！",  -- 2016
+        "了不起！我的秤可不是为这个造的！",  -- 2017
+        "新纪录！我得弄张更大的网！",  -- 2018
+        "艾露恩之光眷顾着我。",  -- 2019
+        "多么壮美的生灵。它当然会来找我。",  -- 2020
+        "纳鲁在上，太壮丽了！",  -- 2021
+        "一份厚礼。我心怀感激。",  -- 2022
+        "老天，好一个大怪物！",  -- 2023
+        "这才叫像样的收获。",  -- 2024
+        "嚯嚯！光这一条就是一顿大餐！",  -- 2025
+        "耐心点，看看等来了什么！",  -- 2026
+        "值得一战的对手！",  -- 2027
+        "它战得光荣。它会让我们吃饱。",  -- 2028
+        "哎呀。我差点就有感觉了。",  -- 2029
+        "瞧瞧。下面有东西过得挺滋润。",  -- 2030
+        "大地母亲今天很慷慨。",  -- 2031
+        "这值得安安静静抽一斗宁神花。",  -- 2032
+        "哇，伙计！好大一个！",  -- 2033
+        "洛阿可真大方。回头准得要点啥回报。",  -- 2034
+        "这才配得上我。",  -- 2035
+        "华丽。理所当然。",  -- 2036
+        "叮当！瞧瞧这个头！",  -- 2037
+        "等我讲给别人听，它还能再大一倍！",  -- 2038
+        "出类拔萃。而且不用哪个元素之灵赏给我。",  -- 2039
+        "了不起。我们的学者会眼红的。",  -- 2040
+        "一份厚礼！这回我欠了风一个人情。",  -- 2041
+        "瞧瞧！这样的债我还得心甘情愿。",  -- 2042
+        "到此为止！",  -- 2043
+        "圣光与我们同在！",  -- 2044
+        "哈！趴下，别起来了！",  -- 2045
+        "这得喝上一轮麦酒！",  -- 2046
+        "假设成立：我们赢了！",  -- 2047
+        "测试完毕！几乎没爆炸！",  -- 2048
+        "艾露恩之光已审判了你。",  -- 2049
+        "结束了。从来就没有什么悬念。",  -- 2050
+        "圣光必胜！",  -- 2051
+        "结束了。愿它不再侵扰任何人。",  -- 2052
+        "这回别再起来了。",  -- 2053
+        "狩猎结束。",  -- 2054
+        "打得漂亮！好了，谁饿了？",  -- 2055
+        "呼口气。都过去了。",  -- 2056
+        "胜利！洛克塔尔！",  -- 2057
+        "你打得不错。光荣地死去吧。",  -- 2058
+        "好好死着。我们有些人还没这福分呢。",  -- 2059
+        "欢迎来到另一边。那股味儿习惯就好。",  -- 2060
+        "去与先祖同行吧。",  -- 2061
+        "完成了。让这片土地安歇吧。",  -- 2062
+        "躺好别动，伙计，把你的坏巫术也带走！",  -- 2063
+        "洛阿都瞧见啦。盼着他们看得高兴。",  -- 2064
+        "完美无瑕。不出所料。",  -- 2065
+        "真无聊。下一个？",  -- 2066
+        "哈！你们看见那一下没？",  -- 2067
+        "个头虽小，收场够大！",  -- 2068
+        "靠的是本事和学识。别的一概不需要。",  -- 2069
+        "这又一次证明，靠我们自己也行。",  -- 2070
+        "风与我们同在。我们欠它们一份情。",  -- 2071
+        "完成了。把风应得的还给风。",  -- 2072
+        "圣光啊，快看这个！",  -- 2073
+        "这下过冬有着落了！",  -- 2074
+        "嘿哟，这可算得上宝贝了！",  -- 2075
+        "没错，没白挖！",  -- 2076
+        "哇，里面是什么？里面是什么？",  -- 2077
+        "神秘盒子！我最喜欢这种了！",  -- 2078
+        "他人所失，艾露恩使之重现。",  -- 2079
+        "藏得不错。可惜还不够好。",  -- 2080
+        "意外的赐福！",  -- 2081
+        "是某人的损失。愿它物尽其用。",  -- 2082
+        "唔。老远就闻出来了。",  -- 2083
+        "瞧瞧是什么值得藏起来。",  -- 2084
+        "呀，礼物！给我的？",  -- 2085
+        "每个盒子都有个故事。有些还有零嘴。",  -- 2086
+        "战利品！好。",  -- 2087
+        "拿着。丢下它的人没本事守住。",  -- 2088
+        "前任主人没有意见。",  -- 2089
+        "来自已故亲友的礼物。那我就不客气了。",  -- 2090
+        "我们只取所需。",  -- 2091
+        "愿留下此物之人得享安宁。",  -- 2092
+        "哇，亮闪闪的！但愿没下咒，伙计。",  -- 2093
+        "没人白白丢下宝贝。当心背后。",  -- 2094
+        "总算有件有品位的东西。",  -- 2095
+        "落满了灰。不过我还是收下了。",  -- 2096
+        "发大财了！我是说……一点小小的发现。",  -- 2097
+        "寻获费：全部！",  -- 2098
+        "他人遗失之物，为有心人寻回。",  -- 2099
+        "看看那些平庸的寻宝者漏掉了什么。",  -- 2100
+        "风在引路，瞧瞧那是什么！",  -- 2101
+        "路上的馈赠。记得回报一些。",  -- 2102
+        "得记住它是从哪儿来的。",  -- 2103
+        "日志又添一页。",  -- 2104
+        "在同类里算沉的了。看来吃得不错。",  -- 2105
+        "大家伙。跟我好好较了一番劲。",  -- 2106
+        "这么大的可不多见。",  -- 2107
+        "我的胳膊可算领教了。",  -- 2108
+        "连鱼饵都快不值。它可以跟朋友吹自己更大。",  -- 2109
+        "小个子。再长一季，就是像样的收获了。",  -- 2110
+        "虽小，也算一条。",  -- 2111
+        "与其说是鱼，不如说是潜力。",  -- 2112
+        "笛鲷的颌可厉害。摘钩时当心手指。",  -- 2113
+        "鲶鱼靠胡须在水底探路。浑水难不倒它。",  -- 2114
+        "鳗鱼一身都是肌肉和黏液。从钩上摘下来又是一场恶战。",  -- 2115
+        "鲑鱼逆流而上。是固执，还是认得回家的路？",  -- 2116
+        "鳟鱼喜欢又冷又清的活水，一个影子就能把它吓跑。",  -- 2117
+        "鳕鱼是实在的吃食：朴素管饱，腌起来放得久。",  -- 2118
+        "有一条鲭鱼的地方，多半有一整群。",  -- 2119
+        "金枪鱼天生就是为速度长的。那条一直在拼命拽。",  -- 2120
+        "小鱼小虾。煎上一大锅照样是顿饭。",  -- 2121
+        "龙虾与其说是咬钩，不如说是死死抓住不撒手。",  -- 2122
+        "是鱿鱼。当心墨汁。",  -- 2123
+        "鲈鱼拼劲十足，一有机会就跃出水面。",  -- 2124
+        "它们只待在静水里。是不是知道些别的鱼不知道的事？",  -- 2125
+        "这种鱼的力气，要到鱼线那头才知道。",  -- 2126
+        "只要鱼线还在水里，就没别的事需要拿主意。",  -- 2127
+        "我在这儿站了多久了？",  -- 2128
+        "静静的水。正好想想事情。",  -- 2129
+        "下面还有些什么呢？",  -- 2130
+        "还有谁在这个地方下过钩？",  -- 2131
+        "再抛一竿，还是回到路上？",  -- 2132
+        "不是鱼。也许有人正惦记着它。",  -- 2133
+        "水里什么都能还回来。",  -- 2134
+        "这东西在下面有些年头了。",  -- 2135
+        "这可不是我要钓的。它是怎么掉下去的？",  -- 2136
+        "有人把它留在这儿了。原本打算回来取吗？",  -- 2137
+        "这是谁装起来的？那人后来怎么样了？",  -- 2138
+        "它在这儿放了多久了？",  -- 2139
+        "它现在还算是谁的吗？",  -- 2140
+        "每个合着的盖子都是一个疑问。",  -- 2141
+        "停下来这一趟值了。",  -- 2142
+        "怎么会有人丢下这样的东西？",  -- 2143
+        "肯定有人惦记过它。",  -- 2144
+        "从水底捞上来的。是谁掉的呢？",  -- 2145
+        "鱼线上挂着个箱子。里面会是什么？",  -- 2146
+        "要下雨了。不出一个钟头，路就成烂泥了。",  -- 2147
+        "第一滴雨。某处的农夫该高兴了。",  -- 2148
+        "下雨了。一下子到处都是湿泥土的气味。",  -- 2149
+        "开始下雨了。这荒郊野外，谁有个屋顶能躲？",  -- 2150
+        "雨落在叶子上，接着落在别的一切上。",  -- 2151
+        "好大的雨。雨声盖过了一切。",  -- 2152
+        "大雨如注。每条小路都成了小溪。",  -- 2153
+        "一分钟就湿透了。今晚这些包里还有什么是干的吗？",  -- 2154
+        "真正的暴风雨。动物们全都安静了。",  -- 2155
+        "雪轻轻落下。世界在雪下安静下来。",  -- 2156
+        "雪花落在袖子上。听说每一片形状都不一样。",  -- 2157
+        "下雪了。现在追踪足迹很容易，被人追踪也一样。",  -- 2158
+        "风里夹着雪。这里夜里会有多冷？",  -- 2159
+        "雪落下来了。雪下的一切都显得更新了。",  -- 2160
+        "真正的暴风雪。几步之外就看不清了。",  -- 2161
+        "雪横着吹过来。在这野外，人们去哪儿避一避？",  -- 2162
+        "四下一片白。路是往哪边来着？",  -- 2163
+        "风里夹着沙。什么地方都钻得进去。",  -- 2164
+        "沙暴来了。眼睛朝下，嘴巴闭紧。",  -- 2165
+        "牙缝里已经有沙子了。这里的人是怎么受得了的？",  -- 2166
+        "天边变成了褐色。沙子要来了。",  -- 2167
+        "雨停了。到处都在滴水，亮晶晶的。",  -- 2168
+        "天放晴了。空气闻起来像洗过一样。",  -- 2169
+        "雨过去了。现在水洼里映着天空。",  -- 2170
+        "云开了。刚才淋得够透。",  -- 2171
+        "雪停了。四下里一点声音都没有。",  -- 2172
+        "雪小了。现在每个脚印都会留下。",  -- 2173
+        "不再下雪了。不过寒意还在。",  -- 2174
+        "沙尘落定了。地平线又出现了。",  -- 2175
+        "风停了。半个沙漠都跟着进了我的靴子。",  -- 2176
+        "沙暴过去了。一切都黄了一层。",  -- 2177
+        "奥格瑞玛正下方就是个火焰洞窟。上面的人可曾想过？",  -- 2178
+        "火刃氏族在下面安了家，头顶上就是一整座城。",  -- 2179
+        "迪菲亚兄弟会把旧矿井改成了老巢，里面大得能藏下一艘船。",  -- 2180
+        "挖了那么多，最后成了迪菲亚的藏身处。",  -- 2181
+        "曾有位德鲁伊来此，想借翡翠梦境治愈大地。结果如何，这些洞穴就是答案。",  -- 2182
+        "干旱的贫瘠之地下面竟有这么多水。难怪有人觉得治愈可以从这里开始。",  -- 2183
+        "阿鲁高召来了狼人，它们占领了这座城堡。",  -- 2184
+        "银松森林里整整一座城堡，如今由狼人说了算。",  -- 2185
+        "这里曾是艾露恩的神殿，后来被水和更糟的东西占了去。",  -- 2186
+        "暮光之锤偏挑一座沉没的神殿聚会。他们从不选敞亮地方。",  -- 2187
+        "暴风城中心的监狱，竟被囚犯占了。",  -- 2188
+        "想到正上方就是寻常的街道，真是奇怪。",  -- 2189
+        "侏儒在这里失去了整座城。每一台坏掉的机器都曾是某人的心血。",  -- 2190
+        "穴居人从地下涌上来，而本该阻止他们的东西却毒害了整座城。",  -- 2191
+        "对野猪人来说，这些荆棘是圣物。我们就这么闯进来，在他们眼里是什么样？",  -- 2192
+        "传说这些荆棘长在半神阿迦玛甘倒下的地方。",  -- 2193
+        "又是野猪人的荆棘，其间还有亡者在蠢动。天灾军团找到这儿来了。",  -- 2194
+        "有人在野猪人的圣地上唤起亡者。",  -- 2195
+        "血色十字军起初是为了对抗天灾。他们从什么时候起，看谁都像天灾了？",  -- 2196
+        "这些厅堂宏伟得堪比任何礼拜堂。如今里面宣讲的又是什么？",  -- 2197
+        "早在今日这些王国之前很久，泰坦就离开了这里。从那以后，又有谁来过？",  -- 2198
+        "矮人一直在这里挖掘，想弄清自己从何而来。",  -- 2199
+        "沙怒巨魔守着这座城，熬过的沙暴多得没人数得清。",  -- 2200
+        "塔纳利斯腹地的巨魔城市，沙漠至今没能吞掉它。",  -- 2201
+        "对半人马来说，这里是圣地。他们的故事就从这下面开始。",  -- 2202
+        "如果古老的传说不假，所有半人马都是扎尔塔和瑟莱德丝的后代。",  -- 2203
+        "阿塔莱巨魔为哈卡建起这座神庙。它沉入沼泽是有缘由的。",  -- 2204
+        "绿龙军团让此地沉了下去，至今仍在看守着它。",  -- 2205
+        "山腹里竟有整整一座黑铁矮人的城市。要多久才能认全里面的路？",  -- 2206
+        "在这下面，黑铁矮人不管愿不愿意，都得听命于拉格纳罗斯。",  -- 2207
+        "兽人和黑龙，全都想要同一座山。",  -- 2208
+        "在这上面，雷德·黑手自称大酋长。可不是每个兽人都认。",  -- 2209
+        "这里曾是暗夜精灵的城市。如今食人魔和萨特霸占着残垣。",  -- 2210
+        "那么多古老的学问，如今废墟里却立起了一位食人魔国王。",  -- 2211
+        "凯尔达隆地下的通灵学校。什么人会报名上这种课？",  -- 2212
+        "这片土地曾属于巴罗夫家族。看到如今这样，他们会怎么说？",  -- 2213
+        "这里曾是座鲜活的城市。阿尔萨斯让它再也活不过来。",  -- 2214
+        "城里有些地方还在燃烧。有些故事不会结束，只是闷烧着。",  -- 2215
+        "满眼烈火，而拉格纳罗斯就在正中央。",  -- 2216
+        "黑龙可不会客客气气地让出巢穴。",  -- 2217
+        "黑暗中潜伏的东西又少了一个。",  -- 2218
+        "它守的究竟是什么，又是为了谁？",  -- 2219
+        "会有人想念它吗？",  -- 2220
+        "它的故事到此为止。可又是怎么开始的呢？",  -- 2221
+        "%s。值得好好看看。",  -- 2222
+        "%s。把这里当家的会是谁，他们过得惯吗？",  -- 2223
+        "%s。眼睛放亮些：每个地方都有自己的麻烦。",  -- 2224
+        "%s。像这样的地方，流传着什么故事呢？",  -- 2225
+        "“%s”，办成了。这可不是跑跑腿的活儿。",  -- 2226
+        "“%s”总算了结。付出的代价值得吗？",  -- 2227
+        "“%s”，完成了。有人今天能过得舒心些了。",  -- 2228
+        "“%s”，办成了。不知他们往后会怎样。",  -- 2229
+        "这样一来，我的日志里这种鱼有%d条了。",  -- 2230
+        "我日志里的第一条是在这儿钓到的：%s。",  -- 2231
+        "这种鱼我最重的纪录仍是%s，钓获地点：%s。",  -- 2232
+        "到这片水域以来，这种已经%d条了。",  -- 2233
+        "从开始钓到现在跑了%d条。这条没跑掉。",  -- 2234
+        "日志里的第%d次收获。",  -- 2235
+        "%s，%s。",  -- 2236
+        "%s。",  -- 2237
+        "我的日志又添了一个新品种。",  -- 2238
+        "我之前的最好成绩是%s。",  -- 2239
+        "从我开始记数以来，这样的发现有%d次了。",  -- 2240
+        "%s倒下了。",  -- 2241
+        "又是%s。这是第%d次了。",  -- 2242
+        "这一仗我熟。这是第%d次了。",  -- 2243
+        "今天早些时候",  -- 2244
+        "昨天",  -- 2245
+        "几天前",  -- 2246
+        "大约一周前",  -- 2247
+        "几周前",  -- 2248
+        "几个月前",  -- 2249
+        "又回到%s了。上次来是%s。",  -- 2250
+        "又是%s。我上次在这儿是%s。",  -- 2251
+        "又来了：%s。上次路过是%s。",  -- 2252
+        "又回到%s了。上次来是%s，那时我%d级。",  -- 2253
+        "又是%s。我上次在这儿是%s，%d级的时候。",  -- 2254
+        "那时我替这里的人干了不少活。",  -- 2255
+        "那时我替这里的人干了几件活。",  -- 2256
+        "那时我替这里的人干了一件活。",  -- 2257
+        "还钓了好一阵子鱼。",  -- 2258
+        "%s。我的日志里记着这里的收获：%d次。",  -- 2259
+        "%s：从我开始记数以来，在这儿办成了%d件事。",  -- 2260
+        "角色独白",  -- 2261
+        "你的角色偶尔会就钓到的东西、宝箱、地下城首领、新到的地方、天气变化或完成的任务说上几句：用本族的腔调说出口，或是用平实的话在心里想一想。只显示在屏幕上，绝不发到聊天里，战斗中也不会出现。需要开启叙事功能",  -- 2262
+        "吸收 %d",  -- 2263
+        "右侧列表",  -- 2264
+        "中间逐个显示",  -- 2265
+        "%d 次治疗暴击",  -- 2266
+        "%d 次暴击",  -- 2267
+        "审判",  -- 2268
+        "高光时刻：位置",  -- 2269
+        "角色右侧冷却提示正上方的一块区域：最新的紧挨提示，旧的向上移动并淡出；或在中间一次显示一个",  -- 2270
+        "展示高光时刻的样子和手感",  -- 2271
+        "故事目前只有英文。",  -- 2272
+        "故事已关闭：/cchud stories on（还需要开启叙事功能）。",  -- 2273
+        "故事会等你脱离战斗。",  -- 2274
+        "这会儿想不起什么故事。",  -- 2275
+        "故事已推后半小时。/cchud story 可以提前讲一个。",  -- 2276
+        "故事：暂停、继续，或现在讲一个",  -- 2277
+        "故事：现在不要",  -- 2278
+        "还没有显示过可以标记的内容。",  -- 2279
+        "已标记：%s",  -- 2280
+        "目前对这个地方没有更多想法了。",  -- 2281
+        "这个角色现在一个故事也没听过了。",  -- 2282
+        "故事试听：开启。故事会来得更快，步行时也会出现，每一条都会记下以便回看。/cchud storytest flag <备注> 标记最后一条；/cchud storytest off 结束试听。",  -- 2283
+        "故事试听：关闭。故事恢复平常的节奏。",  -- 2284
+        "故事试听已开启：/cchud storytest off 可结束。",  -- 2285
+        "暂停或继续正在讲的故事；没有在讲时，现在讲一个",  -- 2286
+        "停下正在讲的故事，并把故事推后半小时",  -- 2287
+        "试听故事：来得更快，步行时也有，每条都会记下。here：现在想想这个地方；flag <备注>：标记最后一条；reset：全部重新听一遍",  -- 2288
+        "从这些奖励中选择一个：",  -- 2289
+        "奖励",  -- 2290
+        "再见",  -- 2291
+        "好的",  -- 2292
+        "接受",  -- 2293
+        "拒绝",  -- 2294
+        "需要的物品：",  -- 2295
+        "继续",  -- 2296
+        "完成任务",  -- 2297
+        "请先选择你的奖励。",  -- 2298
+        "暂停",  -- 2299
+        "下一段",  -- 2300
+        "任务目标",  -- 2301
+        "%d点经验",  -- 2302
+        "恢复",  -- 2303
+        "已收藏",  -- 2304
+        "已通过其他物品收藏",  -- 2305
+        "尚未收藏",  -- 2306
+        "外观",  -- 2307
+        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2308
+        "正在查看你的收藏...",  -- 2309
+        "你的外观方案已恢复原样。",  -- 2310
+        "%s：已穿上 %d/%d 件。",  -- 2311
+        "有 %d 件无法用于此外观方案。",  -- 2312
+        "1 个完整套装",  -- 2313
+        "你拥有部件的套装：1 个",  -- 2314
+        "%d 个完整套装",  -- 2315
+        "你拥有部件的套装：%d 个",  -- 2316
+        "你无法穿戴",  -- 2317
+        "缺少",  -- 2318
+        "全部 %d 件",  -- 2319
+        "%d/%d 件",  -- 2320
+        "缺少：%s",  -- 2321
+        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2322
+        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2323
+        "撤销",  -- 2324
+        "显示全部套装",  -- 2325
+        "只看完整套装",  -- 2326
+        "删除自定义套装%s？删除后无法恢复。",  -- 2327
+        "删除",  -- 2328
+        "请先指向一个自定义套装。",  -- 2329
+        "%s  删除自定义套装",  -- 2330
     },
     zhTW = {
         "錯誤：",  -- 1
@@ -22570,723 +22606,727 @@ local TRANSLATIONS = {
         "遊戲本身的地圖",  -- 1607
         "世界地圖",  -- 1608
         "地城",  -- 1609
-        "任務 %d",  -- 1610
-        "首領",  -- 1611
-        "任務",  -- 1612
-        "所有地城",  -- 1613
-        "點擊查看地圖",  -- 1614
-        "%d%%可能售出",  -- 1615
-        "穩賣 (%d%%)",  -- 1616
-        "這個自己就能賣掉 (%d%%)",  -- 1617
-        "我看能賣 (%d%%)",  -- 1618
-        "應該有人買 (%d%%)",  -- 1619
-        "一半一半 (%d%%)",  -- 1620
-        "說不準 (%d%%)",  -- 1621
-        "有點賭運氣 (%d%%)",  -- 1622
-        "可能要掛一陣 (%d%%)",  -- 1623
-        "別抱太大希望 (%d%%)",  -- 1624
-        "希望不大，朋友 (%d%%)",  -- 1625
-        "比商人多 +%s",  -- 1626
-        "尚無已知價格",  -- 1627
-        "商人給的一樣多",  -- 1628
-        "把你帶著的%d個上架",  -- 1629
-        "身上沒有：再做一些，扣除材料後每個%s",  -- 1630
-        "身上沒有：再去採集一些",  -- 1631
-        "售出%d筆拍賣（共%d筆）",  -- 1632
-        "大約賺了%s",  -- 1633
-        "繼續賣",  -- 1634
-        "賣得慢",  -- 1635
-        "要價低一點，或每次少上架一些",  -- 1636
-        "別再上架了",  -- 1637
-        "保證金比賺到的還多",  -- 1638
-        "其餘的可能還在架上",  -- 1639
-        "現在下結論還太早",  -- 1640
-        "經紀人",  -- 1641
-        "市場",  -- 1642
-        "每個銅板都算清了，朋友",  -- 1643
-        "你的背包裡沒有可以在這裡出售的物品。",  -- 1644
-        "目前只有一天的價格：你每天造訪拍賣場都會多一根蠟燭。",  -- 1645
-        "每次來訪一根蠟燭：綠色收盤更高，紅色更低",  -- 1646
-        "30 天，每天的最低價：綠色上漲，紅色下跌",  -- 1647
-        "尚無價格記錄：請在幾天內讀取拍賣場。",  -- 1648
-        "目前只有一天的價格：你每去一天拍賣場，這條線就會延長一點。",  -- 1649
-        "會要價每個%s",  -- 1650
-        "每件要價 %s，你放出的共 %s（%d 件），%d 件留給你",  -- 1651
-        "每個要價%s，全部%s（%d個）",  -- 1652
-        "最低",  -- 1653
-        "讀取於%s",  -- 1654
-        "常價",  -- 1655
-        "7天：%s 至 %s",  -- 1656
-        "拍賣中：%d筆拍賣，%d件物品",  -- 1657
-        "每個",  -- 1658
-        "每個%s，全部%s（%d個）",  -- 1659
-        "你在這裡上架了%d件，售出%d筆拍賣",  -- 1660
-        "未知價格：請先讀取拍賣場。",  -- 1661
-        "%d筆流標退回",  -- 1662
-        "包裡沒有可在這裡賣的東西。",  -- 1663
-        "今天沒有比賣給商人更划算的；耐心等等，%d件或許可以。",  -- 1664
-        "最好的在前：%d件在這裡比賣給商人更值，耐心等還有%d件。",  -- 1665
-        "包裡空空的，朋友。拿點能賣的來。",  -- 1666
-        "今天沒什麼比賣給商人強。耐心點的話，%d 件或許可以。",  -- 1667
-        "這些包裡沒有穩賺的，朋友。等一等，%d 件也許能賺。",  -- 1668
-        "好貨在上頭：這裡 %d 件勝過任何商人，耐心點還有 %d 件。",  -- 1669
-        "%d 件在這裡比賣商人賺得多，好的在前。等等還有 %d 件。",  -- 1670
-        "最上面的最賺錢：%d 件穩賣，能等的話還有 %d 件。",  -- 1671
-        "還沒有價格：%s讀取拍賣場。",  -- 1672
-        "剛讀取的價格：%d個。",  -- 1673
-        "%d個價格，讀取於%s。",  -- 1674
-        "%d個價格，讀取於%s。%s重新讀取。",  -- 1675
-        "還沒看過行情板。按 %s，我把價格全拿來。",  -- 1676
-        "還沒有價格，朋友。按 %s 讀整塊行情板。",  -- 1677
-        "剛從行情板上拿的新鮮價格，朋友：%d 個。",  -- 1678
-        "剛看過行情板：%d 個價格，還熱呼著。",  -- 1679
-        "%d 個價格，%s讀的。夠用了，朋友。",  -- 1680
-        "上次看行情板是%s：%d 個價格。",  -- 1681
-        "%s的價格，跟隔夜麵包一樣硬了。按 %s 再讀一遍。",  -- 1682
-        "%d 個價格，但那是%s讀的。按 %s 我再看看。",  -- 1683
-        "也顯示你保留的物品。%s隱藏。",  -- 1684
-        "保留：%d件，供你的專業、裝備和標記之用。%s顯示。",  -- 1685
-        "你保留的也在單子上。按 %s 收起來。",  -- 1686
-        "你保留的也顯示著。按 %s 再藏起來。",  -- 1687
-        "留下了 %d 件：做專業用的、穿的、你標記的。按 %s 顯示。",  -- 1688
-        "給你留了 %d 件：專業、裝備和標記的。要的話按 %s。",  -- 1689
-        "我的帳本上還沒有你的名字，朋友。從這兒上架，我來記帳。",  -- 1690
-        "還沒有從這裡上架過：從市場上架的東西會被記錄，賣出了多少也會。",  -- 1691
-        "你的帳本，朋友，最好的在前：%d種賣得好（共%d種）。",  -- 1692
-        "你的銷售，最好的在前：%d種賣得好（共%d種）。",  -- 1693
-        "總共大約賺了%s。",  -- 1694
-        "還沒有從這裡上架過。",  -- 1695
-        "無資料",  -- 1696
-        "快速出售",  -- 1697
-        "耐心",  -- 1698
-        "讀取所有價格",  -- 1699
-        "隱藏保留物品",  -- 1700
-        "顯示保留物品",  -- 1701
-        "你的背包",  -- 1702
-        "你的銷售",  -- 1703
-        "折線",  -- 1704
-        "蠟燭圖",  -- 1705
-        "上架",  -- 1706
-        "%d / %d",  -- 1707
-        "上架 %d / %d 件，每件 %s",  -- 1708
-        "上架 %d 件，價格 %s",  -- 1709
-        "全部%d件上架，共%s",  -- 1710
-        "此客戶端無法從這裡在拍賣場上架。",  -- 1711
-        "已上架 %d 件，價格 %s。",  -- 1712
-        "拍賣場的市場：開啟 / 關閉",  -- 1713
-        "市場的拍賣師問候",  -- 1714
-        "開啟市場時，一位哥布林拍賣師會用遊戲本身的聲音說一句短語；關閉：靜默開啟",  -- 1715
-        "市場：顯示保留的物品",  -- 1716
-        "市場也會列出你保留的物品：你的專業技能仍能藉以升級、或能製成更值錢物品的東西，以及你標記為保留的物品；關閉：只顯示你會出售的物品",  -- 1717
-        "市場：價格圖顯示為蠟燭圖",  -- 1718
-        "市場的價格圖為你每次到訪拍賣場的那天一根蠟燭，最近 14 根（價格的開盤、最高、最低和收盤：收盤更高為綠色，更低為紅色）；關閉：30 天內每天最低價的折線",  -- 1719
-        "市場：行情跑馬燈",  -- 1720
-        "市場底部的跑馬燈：自你上上次來訪以來價格的走向，漲為綠色，跌為紅色，先是你帶著的和賣過的，再是變動最大的熱門市場；關閉：沒有跑馬燈",  -- 1721
-        "開啟或關閉市場（拍賣場的一個分頁）",  -- 1722
-        "此客戶端使用哪種拍賣場（用於排查問題）",  -- 1723
-        "採集",  -- 1724
-        "商人",  -- 1725
-        "拍賣場",  -- 1726
-        "用你已有的%s來做銷路好：每件約賺 %s（扣除手續費後拍賣價 %s，還需購買的材料 %s）。全部材料都靠購買則不划算。",  -- 1727
-        "銷路好：每件約賺 %s（扣除手續費後拍賣價 %s，材料 %s）。",  -- 1728
-        "[拍賣購買]",  -- 1729
-        "[採集很慢]",  -- 1730
-        "[花費高]",  -- 1731
-        "需要%s，得在拍賣場購買：適合有閒錢衝級的玩家。",  -- 1732
-        "採集很慢：%s。剝皮時很少出生皮。",  -- 1733
-        "要購買的材料約%s。",  -- 1734
-        "打開一個專業技能視窗，我來看看你的配方。",  -- 1735
-        "這就是上限了，%d。訓練師那裡有下一個等級。",  -- 1736
-        "到了 %d 已經沒什麼可學了。去找訓練師學下一個等級吧。",  -- 1737
-        "你的配方已經跟不上你了。去找訓練師：%s 在 %d 等著你。",  -- 1738
-        "還差 %d 到 %d，你會的這些到不了那裡。訓練師有 %s 給你，%d 可學。",  -- 1739
-        "你的配方已經跟不上你了。去找訓練師：%s 在等著你。",  -- 1740
-        "你的配方差 %d 到 %d 就不再教你了。向訓練師要 %s。",  -- 1741
-        "你的配方差 %d 到 %d 就用盡了。訓練師會有新東西。",  -- 1742
-        "你會的這些撐不過最後 %d 點。該去找訓練師了。",  -- 1743
-        "%s 現在教不了你多少了，但這是你最好的。還差 %d 到 %d。",  -- 1744
-        "從這裡開始會慢：%s 偶爾才給一點。還差 %d。",  -- 1745
-        "你先需要 %s，%s。指南從它開始這一段。",  -- 1746
-        "學會 %s，%s，我們就開始：還差 %d 到 %d。",  -- 1747
-        "還差 %d 到 %d。指南讓你去採集 %s，直到 %d。",  -- 1748
-        "這裡靠採集來提升：%s，直到 %d。",  -- 1749
-        "還差 %d 到 %d。先做 %s，或者你更想做 %s：%s。",  -- 1750
-        "指南說先做 %s。%s 也行：%s。",  -- 1751
-        "還差 %d 到 %d。先做 %s。",  -- 1752
-        "%s 現在是你最好的老師。還差 %d 點到 %d。",  -- 1753
-        "手要穩。先做 %s，還差 %d。",  -- 1754
-        "在訓練師處",  -- 1755
-        "從商人處",  -- 1756
-        "從戰利品中",  -- 1757
-        "透過任務",  -- 1758
-        "材料更便宜",  -- 1759
-        "商人出售的材料",  -- 1760
-        "自己採集的材料",  -- 1761
-        "好賣",  -- 1762
-        "你自己用得上",  -- 1763
-        "製作次數更少",  -- 1764
-        "需要找到或買到的配方",  -- 1765
-        "其他材料",  -- 1766
-        "指南的首選",  -- 1767
-        "沒有難刷的材料",  -- 1768
-        "要買的更少",  -- 1769
-        "打開專業技能視窗查看升級計畫。",  -- 1770
-        "已到上限%d。下一等級找訓練師。",  -- 1771
-        "還差%d到%d；現有配方不夠。訓練師有%s（%d）。",  -- 1772
-        "還差%d到%d；現有配方不夠。訓練師有%s。",  -- 1773
-        "現有配方還差%d點到%d。訓練師有更多。",  -- 1774
-        "還差%d到%d。目前最佳：%s，綠色（偶爾加一點）。",  -- 1775
-        "還差%d到%d。先學%s，%s。",  -- 1776
-        "還差%d到%d。採集%s直到%d。",  -- 1777
-        "還差%d到%d。先做：%s，或%s（%s）。",  -- 1778
-        "還差%d到%d。先做：%s。",  -- 1779
-        "升到%d最多還需要：",  -- 1780
-        "值得製作出售：",  -- 1781
-        "最多製作%d次：%s",  -- 1782
-        "%d點可學。%s。",  -- 1783
-        "%s 學會它，%d 起。",  -- 1784
-        "%s 學會它。",  -- 1785
-        "自己採集：你的%s能弄到。",  -- 1786
-        "向商人購買：%s。",  -- 1787
-        "向商人購買。",  -- 1788
-        "在拍賣場購買（上次每個%s）。",  -- 1789
-        "在拍賣場購買。",  -- 1790
-        "%s：背包 %d，銀行 %d，每次 %d",  -- 1791
-        "對你已經是灰色，不再提升技能。請為%s製作。",  -- 1792
-        "指南這一段靠採集 %s 來提升。",  -- 1793
-        "%s：最多需要%d個即可升到%d。你有%d個，最多還差%d個。",  -- 1794
-        "用於%s",  -- 1795
-        "購買比用%s製作更便宜",  -- 1796
-        "用%s製作",  -- 1797
-        "導師：銀行能讓你做什麼",  -- 1798
-        "用銀行材料能做的",  -- 1799
-        "銀行裡的東西已經做不了更多了。",  -- 1800
-        "算上銀行能做 %d 種，其中 %d 種只靠銀行。",  -- 1801
-        "導師：%s %d > %d",  -- 1802
-        "導師",  -- 1803
-        "升級計畫",  -- 1804
-        "為%s製作",  -- 1805
-        "或",  -- 1806
-        "採集 %s",  -- 1807
-        "最多x%d",  -- 1808
-        "最多%d",  -- 1809
-        "隱藏",  -- 1810
-        "計畫",  -- 1811
-        "採集此項",  -- 1812
-        "全部採集",  -- 1813
-        "算上銀行",  -- 1814
-        "使用計畫",  -- 1815
-        "按兩次隱藏",  -- 1816
-        "這裡沒有可以試穿的。",  -- 1817
-        "已將%d項加入採集清單。",  -- 1818
-        "什麼都不缺：所需材料都已齊備。",  -- 1819
-        "開啟專業技能視窗即可擬定計畫。",  -- 1820
-        "導師（升級計畫）：顯示 / 隱藏",  -- 1821
-        "顯示你最後開啟的專業技能視窗的升級計畫，並啟用手把按鍵",  -- 1822
-        "任務左側",  -- 1823
-        "任務右側",  -- 1824
-        "任務下方",  -- 1825
-        "採集清單已滿。",  -- 1826
-        "採集清單：%s，需要%d個。",  -- 1827
-        "採集",  -- 1828
-        "還有%d項",  -- 1829
-        "暫無需採集的物品。",  -- 1830
-        "再加一組",  -- 1831
-        "移除",  -- 1832
-        "清空",  -- 1833
-        "完成",  -- 1834
-        "清空整個採集清單？",  -- 1835
-        "採集清單：選擇 / 完成",  -- 1836
-        "採集清單：加入你指向的物品",  -- 1837
-        "它不在採集清單上。",  -- 1838
-        "採集清單為空。",  -- 1839
-        "採集清單：位置",  -- 1840
-        "採集清單放在任務列表左側、右側或其任務下方",  -- 1841
-        "任務列表旁的採集清單：用手把選擇；add <物品> [數量]，remove <物品>，clear，或用 left / right / bottom 設定位置",  -- 1842
-        "仇恨百分比",  -- 1843
-        "在目標框架和名條的仇恨圖示旁以數字顯示你的仇恨佔比",  -- 1844
-        "生命值數字",  -- 1845
-        "在條上顯示縮寫的剩餘生命值（12.3k）（緊湊名條不顯示：百分比就夠了）",  -- 1846
-        "你的減益",  -- 1847
-        "目標名稱上方顯示你的減益效果及其剩餘時間",  -- 1848
-        "所有人的減益",  -- 1849
-        "遊戲為名條標記的所有人的減益，而不只是你的",  -- 1850
-        "敵方增益",  -- 1851
-        "敵人減益效果旁的增益效果：只顯示重要的（重要、狂怒或你能驅散或竊取的），關閉「只顯示重要效果」時顯示全部",  -- 1852
-        "群體控制圖示",  -- 1853
-        "單位被擊昏、定身、恐懼時顯示帶剩餘時間的大圖示...",  -- 1854
-        "仇恨光暈",  -- 1855
-        "名字後的盾牌圖示和光暈：攻擊你時為紅色，即將拉到仇恨時紅黃交替，正在失去仇恨時黃藍交替，不在你身上時為藍色",  -- 1856
-        "任務標記",  -- 1857
-        "在你的任務仍然需要的單位上顯示金色標記",  -- 1858
-        "名條動畫",  -- 1859
-        "名條淡入，低生命值時呼吸閃動，群體控制時閃爍",  -- 1860
-        "小",  -- 1861
-        "普通",  -- 1862
-        "大",  -- 1863
-        "完整名字",  -- 1864
-        "簡短名字",  -- 1865
-        "不顯示名字",  -- 1866
-        "極簡迷你",  -- 1867
-        "名條大小",  -- 1868
-        "名條上條的大小：小而細、普通，或大（更寬更高）",  -- 1869
-        "名條上的名字",  -- 1870
-        "有生命條的名條上的名字：完整、縮短或不顯示（目標框架會顯示完整名字；等級和職業圖示保留）。沒有生命條的名條（友方NPC）始終保留名字",  -- 1871
-        "名條樣式",  -- 1872
-        "一鍵設定名條開關。完整：全部。極簡：無能量條、公會或頭銜，名字縮短。極簡迷你：帶生命值的小條、你的減益和重要的增益、等級和職業，不顯示名字（目標框架有）。仇恨、控制和醒目的施法始終保留",  -- 1873
-        "玩家頭銜",  -- 1874
-        "在玩家名稱旁顯示其頭銜",  -- 1875
-        "公會與NPC職業",  -- 1876
-        "名稱下方的一行：玩家的公會，或NPC的職業",  -- 1877
-        "戰鬥中的友方血條",  -- 1878
-        "友方名條在該單位處於戰鬥狀態時顯示生命力、能量與施法",  -- 1879
-        "遊戲內建的友方名條",  -- 1880
-        "友方名條（你的隊伍、其他玩家、友方NPC）使用遊戲內建外觀；我們的只用於敵人",  -- 1881
-        "能量條",  -- 1882
-        "生命力條下方的細長法力、怒氣或能量條",  -- 1883
-        "施法目標",  -- 1884
-        "施法所指向的目標，顯示在法術名稱旁",  -- 1885
-        "生命力百分比",  -- 1886
-        "血條上的生命力百分比",  -- 1887
-        "目標名條上顯示名字",  -- 1888
-        "關閉：目標的名條不顯示名字和等級（目標框架會顯示）",  -- 1889
-        "名條顯示等級",  -- 1890
-        "敵人名字前的等級，依難度著色",  -- 1891
-        "精簡名條",  -- 1892
-        "名條寬度約為一半",  -- 1893
-        "醒目的敵方施法",  -- 1894
-        "敵人的施法會閃爍、膨脹並越來越快地脈動直到完成，讓你能及時打斷",  -- 1895
-        "名條職業圖示",  -- 1896
-        "在玩家名字前顯示職業圖示，無論敵友",  -- 1897
-        "NPC職能圖示",  -- 1898
-        "在提供服務的友方NPC上方顯示圖示：商人顯示背包，可修理的鐵匠顯示鐵砧，訓練師顯示書本……（遊戲自帶圖示；即使名條在等待你指向時也會顯示）",  -- 1899
-        "友方NPC僅在指向時顯示",  -- 1900
-        "友方NPC（商人、任務發布者、市民）的名條只在你指向時顯示，與其滑鼠提示一樣",  -- 1901
-        "可互動物件上的名稱",  -- 1902
-        "面對礦石、寶箱、銘牌等物件時在其上方顯示名稱（關閉：不顯示名稱，遊戲本身的提示已說明它們是什麼）",  -- 1903
-        "迷你名條",  -- 1904
-        "僕從、小動物和不給經驗的灰色敵人顯示小型名條：一條細條，上面顯示你的減益效果，不顯示名字（沒有血條的小動物保留名字；是否顯示名條由遊戲自身選項決定）",  -- 1905
-        "地城中的隊友名條：僅名字",  -- 1906
-        "在地城或團隊副本中，友方玩家的名條由遊戲自己繪製，插件不能修改：在那裡會調整遊戲內建的選項，讓它們像我們的一樣只顯示職業顏色的名字而沒有血條，戰鬥時遊戲的血條會回來（開啟了戰鬥中顯示友方血條時）；離開時全部恢復原樣",  -- 1907
-        "地城中的隊友名條：隱藏",  -- 1908
-        "在地城或團隊副本中，完全關閉遊戲的友方玩家名條（離開時恢復成你原來的設定）",  -- 1909
-        "顯示遊戲為你的目標名字提供的內容（用於排查問題）",  -- 1910
-        "列出畫面上的名條及其是否使用我們的外觀（用於排查問題）",  -- 1911
-        "好吧，看看。",  -- 1912
-        "哎喲，這一大堆。",  -- 1913
-        "嗯，讓我看看，看看……",  -- 1914
-        "伊露恩啊，賜我耐心。",  -- 1915
-        "以那魯之名，真是一團亂。",  -- 1916
-        "該死的背包。",  -- 1917
-        "包袱整齊，包袱就輕。",  -- 1918
-        "哼。破爛太多了。",  -- 1919
-        "全是累贅。",  -- 1920
-        "耐心。大地之母自會賜予。",  -- 1921
-        "嘿，看看我們有啥，老兄？",  -- 1922
-        "如此雜亂，有失體面。",  -- 1923
-        "時間就是金錢。數一數。",  -- 1924
-        "亂七八糟。這可不行。",  -- 1925
-        "太沉了。風喜歡輕裝的旅人。",  -- 1926
-        "嗯，這就行了。",  -- 1927
-        "感謝伊露恩。",  -- 1928
-        "聖光自會賜予。",  -- 1929
-        "哼。夠用了。",  -- 1930
-        "嗯。夠打一仗了。",  -- 1931
-        "輕裝上路。不錯。",  -- 1932
-        "還行。勉強。",  -- 1933
-        "全都登記在冊了。很好。",  -- 1934
-        "輕得足以乘風。很好。",  -- 1935
-        "一格都不剩了。垃圾能賣%s：賣掉就有地方了。",  -- 1936
-        "一格都不剩了。路上用不著的，可以先存銀行。",  -- 1937
-        "垃圾：%d件，這裡值%s。X 賣掉選中的那件；智慧出售一次賣光。",  -- 1938
-        "其中%d件該放銀行：銀行裡有同樣的，或是我標記過。存入就會收好。",  -- 1939
-        "只剩%d格了。垃圾在任何商人那裡都能賣%s。",  -- 1940
-        "只剩%d格了。該賣掉或存掉一些東西了。",  -- 1941
-        "上次看過之後新添了%d件。每件都有金色小點標著。",  -- 1942
-        "值得賣的：%d件。出售篩選會把它們集中起來，每件的提示都寫著在哪賣最值。",  -- 1943
-        "垃圾：%d件，值%s。下個商人收走吧。",  -- 1944
-        "只有必需品。沒什麼值得賣的。",  -- 1945
-        "一切井井有條，還空著%d格。",  -- 1946
-        "裝備修好了：%s。",  -- 1947
-        "我可以花%s幫你修裝備；壞掉的裝備既沒護甲也沒屬性。",  -- 1948
-        "你的包滿了。%d件東西我出%s收：點智慧出售，就又有空位了。",  -- 1949
-        "我出%s收%d件東西：垃圾，還有拍賣場不會出更高價的。點智慧出售就行。",  -- 1950
-        "拍賣場想要的那%d件留著：比我多給%s。",  -- 1951
-        "你的包滿了。買東西之前先賣我點什麼吧。",  -- 1952
-        "你包裡沒什麼值得我出好價的。看看我的貨吧。",  -- 1953
-        "你身上有%d件該放這裡：我這兒存著同樣的，或是你標記過。存入就會收好。",  -- 1954
-        "你身上有%d種東西我這兒還存著更多。取出能在出發前把包補滿。",  -- 1955
-        "你的包快滿了。路上用不著的就放我這兒吧。",  -- 1956
-        "東西在我這兒很安全，你的包還空著%d格。",  -- 1957
-        "今天沒有你的信。我查了兩遍。",  -- 1958
-        "你的信：%d封，沒有附件。有空再看吧。",  -- 1959
-        "你的信：%d封。裡面有：%s。",  -- 1960
-        "全部拿取能一次清空。",  -- 1961
-        "貨到付款：%d封。這些你自己打開、自己付錢。",  -- 1962
-        "你的包滿了：物品先留在信裡。",  -- 1963
-        "去哪兒？指個地方，我告訴你要飛多久。",  -- 1964
-        "%s：按地圖算大約%s。這條航線你還沒飛過。",  -- 1965
-        "%s：按你上次飛那裡算，大約%s。",  -- 1966
-        "%s：還說不準要多久。飛一次我就知道了。",  -- 1967
-        "跑了%d條。這片水域要的技能比我高：魚餌有用，好一點的釣竿也有用。",  -- 1968
-        "鉤上沒掛魚餌。魚餌能加技能，跑掉的就少了。",  -- 1969
-        "魚餌快用完了。再掛一個，技能就不掉。",  -- 1970
-        "這裡還沒釣到的魚：%d種。接著拋竿。",  -- 1971
-        "這片水裡的魚我都釣過了。那就換個地方。",  -- 1972
-        "還什麼都沒釣到。每片水域的第一條魚都記在這裡。",  -- 1973
-        "釣到的種類：%d。每片水域都還藏著幾種：釣魚面板上沒釣到的會顯示 ?。",  -- 1974
-        "釣到的種類：%d。每片水域都有自己的魚。",  -- 1975
-        "在火邊歇好了：接下來擊殺獲得的%d點經驗翻倍。",  -- 1976
-        "沒攢下休息。去旅店或城裡過一夜，一段時間內擊殺經驗翻倍。",  -- 1977
-        "「%s」",  -- 1978
-        "喲，這是什麼呀？",  -- 1979
-        "聖光啊，來了個新鮮的！",  -- 1980
-        "嘿喲，你又是個啥？",  -- 1981
-        "沒錯，新發現！",  -- 1982
-        "哇！新標本！",  -- 1983
-        "太有意思了！有附說明書嗎？",  -- 1984
-        "以伊露恩之光起誓，你是什麼？",  -- 1985
-        "深水裡還有東西要讓我見識。",  -- 1986
-        "聖光讓我見到了新事物！",  -- 1987
-        "啊！我們還沒見過呢，小傢伙。",  -- 1988
-        "唔。這個我可不認識。",  -- 1989
-        "好啊，來了個生面孔。",  -- 1990
-        "啊，新朋友！歡迎歡迎。",  -- 1991
-        "每口池塘都藏著驚喜。",  -- 1992
-        "哈！新對手。很快就能打完。",  -- 1993
-        "先靈在上，這是什麼東西？",  -- 1994
-        "從深處被拽上來。這感覺我懂。",  -- 1995
-        "新來的。別怕，死掉也沒那麼糟。",  -- 1996
-        "水裡來了張新面孔。你好啊，小傢伙。",  -- 1997
-        "大地之母還有東西要讓我見識。",  -- 1998
-        "俺的鉤子上還從沒見過你這號的，夥計！",  -- 1999
-        "羅亞這回給俺送啥來啦？",  -- 2000
-        "哦？這東西我沒見過。",  -- 2001
-        "真有異國風情。也真夠濕的。",  -- 2002
-        "新貨！能賣多少錢呢？",  -- 2003
-        "這玩意兒沒見過。不過沒必要讓別人知道。",  -- 2004
-        "此前從無記載。我來補上。",  -- 2005
-        "新標本。檔案館會想要的。",  -- 2006
-        "還有我不認識的東西。風依然在教導我們。",  -- 2007
-        "是風把我帶到了對的水邊。",  -- 2008
-        "這夠全村人吃一頓了！",  -- 2009
-        "這個配得上國王的餐桌！",  -- 2010
-        "嘿喲，瞧瞧這個頭！",  -- 2011
-        "以熔爐起誓，這得送進博物館！",  -- 2012
-        "了不起！我的秤可不是為這個造的！",  -- 2013
-        "新紀錄！我得弄張更大的網！",  -- 2014
-        "伊露恩之光眷顧著我。",  -- 2015
-        "多麼壯美的生靈。牠當然會來找我。",  -- 2016
-        "那魯在上，太壯麗了！",  -- 2017
-        "一份厚禮。我心懷感激。",  -- 2018
-        "老天，好一個大怪物！",  -- 2019
-        "這才叫像樣的收穫。",  -- 2020
-        "嚯嚯！光這一條就是一頓大餐！",  -- 2021
-        "耐心點，看看等來了什麼！",  -- 2022
-        "值得一戰的對手！",  -- 2023
-        "牠戰得光榮。牠會讓我們吃飽。",  -- 2024
-        "哎呀。我差點就有感覺了。",  -- 2025
-        "瞧瞧。下面有東西過得挺滋潤。",  -- 2026
-        "大地之母今天很慷慨。",  -- 2027
-        "這值得安安靜靜抽一斗寧神花。",  -- 2028
-        "哇，夥計！好大一個！",  -- 2029
-        "羅亞可真大方。回頭準得要點啥回報。",  -- 2030
-        "這才配得上我。",  -- 2031
-        "華麗。理所當然。",  -- 2032
-        "叮噹！瞧瞧這個頭！",  -- 2033
-        "等我講給別人聽，牠還能再大一倍！",  -- 2034
-        "出類拔萃。而且不用哪個元素之靈賞給我。",  -- 2035
-        "了不起。我們的學者會眼紅的。",  -- 2036
-        "一份厚禮！這回我欠了風一個人情。",  -- 2037
-        "瞧瞧！這樣的債我還得心甘情願。",  -- 2038
-        "到此為止！",  -- 2039
-        "聖光與我們同在！",  -- 2040
-        "哈！趴下，別起來了！",  -- 2041
-        "這得喝上一輪麥酒！",  -- 2042
-        "假設成立：我們贏了！",  -- 2043
-        "測試完畢！幾乎沒爆炸！",  -- 2044
-        "伊露恩之光已審判了你。",  -- 2045
-        "結束了。從來就沒有什麼懸念。",  -- 2046
-        "聖光必勝！",  -- 2047
-        "結束了。願它不再侵擾任何人。",  -- 2048
-        "這回別再起來了。",  -- 2049
-        "狩獵結束。",  -- 2050
-        "打得漂亮！好了，誰餓了？",  -- 2051
-        "呼口氣。都過去了。",  -- 2052
-        "勝利！洛克塔爾！",  -- 2053
-        "你打得不錯。光榮地死去吧。",  -- 2054
-        "好好死著。我們有些人還沒這福分呢。",  -- 2055
-        "歡迎來到另一邊。那股味兒習慣就好。",  -- 2056
-        "去與先祖同行吧。",  -- 2057
-        "完成了。讓這片土地安歇吧。",  -- 2058
-        "躺好別動，夥計，把你的壞巫術也帶走！",  -- 2059
-        "羅亞都瞧見啦。盼著祂們看得高興。",  -- 2060
-        "完美無瑕。不出所料。",  -- 2061
-        "真無聊。下一個？",  -- 2062
-        "哈！你們看見那一下沒？",  -- 2063
-        "個頭雖小，收場夠大！",  -- 2064
-        "靠的是本事和學識。別的一概不需要。",  -- 2065
-        "這又一次證明，靠我們自己也行。",  -- 2066
-        "風與我們同在。我們欠它們一份情。",  -- 2067
-        "完成了。把風應得的還給風。",  -- 2068
-        "聖光啊，快看這個！",  -- 2069
-        "這下過冬有著落了！",  -- 2070
-        "嘿喲，這可算得上寶貝了！",  -- 2071
-        "沒錯，沒白挖！",  -- 2072
-        "哇，裡面是什麼？裡面是什麼？",  -- 2073
-        "神祕盒子！我最喜歡這種了！",  -- 2074
-        "他人所失，伊露恩使之重現。",  -- 2075
-        "藏得不錯。可惜還不夠好。",  -- 2076
-        "意外的賜福！",  -- 2077
-        "是某人的損失。願它物盡其用。",  -- 2078
-        "唔。老遠就聞出來了。",  -- 2079
-        "瞧瞧是什麼值得藏起來。",  -- 2080
-        "呀，禮物！給我的？",  -- 2081
-        "每個盒子都有個故事。有些還有零嘴。",  -- 2082
-        "戰利品！好。",  -- 2083
-        "拿著。丟下它的人沒本事守住。",  -- 2084
-        "前任主人沒有意見。",  -- 2085
-        "來自已故親友的禮物。那我就不客氣了。",  -- 2086
-        "我們只取所需。",  -- 2087
-        "願留下此物之人得享安寧。",  -- 2088
-        "哇，亮閃閃的！但願沒下咒，夥計。",  -- 2089
-        "沒人白白丟下寶貝。當心背後。",  -- 2090
-        "總算有件有品味的東西。",  -- 2091
-        "落滿了灰。不過我還是收下了。",  -- 2092
-        "發大財了！我是說……一點小小的發現。",  -- 2093
-        "尋獲費：全部！",  -- 2094
-        "他人遺失之物，為有心人尋回。",  -- 2095
-        "看看那些平庸的尋寶者漏掉了什麼。",  -- 2096
-        "風在引路，瞧瞧那是什麼！",  -- 2097
-        "路上的餽贈。記得回報一些。",  -- 2098
-        "得記住牠是從哪兒來的。",  -- 2099
-        "日誌又添一頁。",  -- 2100
-        "在同類裡算沉的了。看來吃得不錯。",  -- 2101
-        "大傢伙。跟我好好較了一番勁。",  -- 2102
-        "這麼大的可不多見。",  -- 2103
-        "我的胳膊可算領教了。",  -- 2104
-        "連魚餌都快不值。牠可以跟朋友吹自己更大。",  -- 2105
-        "小個子。再長一季，就是像樣的收穫了。",  -- 2106
-        "雖小，也算一條。",  -- 2107
-        "與其說是魚，不如說是潛力。",  -- 2108
-        "笛鯛的顎可厲害。摘鉤時當心手指。",  -- 2109
-        "鯰魚靠鬍鬚在水底探路。濁水難不倒牠。",  -- 2110
-        "鰻魚一身都是肌肉和黏液。從鉤上摘下來又是一場惡戰。",  -- 2111
-        "鮭魚逆流而上。是固執，還是認得回家的路？",  -- 2112
-        "鱒魚喜歡又冷又清的活水，一個影子就能把牠嚇跑。",  -- 2113
-        "鱈魚是實在的吃食：樸素管飽，醃起來放得久。",  -- 2114
-        "有一條鯖魚的地方，多半有一整群。",  -- 2115
-        "鮪魚天生就是為速度長的。那條一直在拚命拽。",  -- 2116
-        "小魚小蝦。煎上一大鍋照樣是頓飯。",  -- 2117
-        "龍蝦與其說是咬鉤，不如說是死死抓住不撒手。",  -- 2118
-        "是魷魚。當心墨汁。",  -- 2119
-        "鱸魚拚勁十足，一有機會就躍出水面。",  -- 2120
-        "牠們只待在靜水裡。是不是知道些別的魚不知道的事？",  -- 2121
-        "這種魚的力氣，要到魚線那頭才知道。",  -- 2122
-        "只要魚線還在水裡，就沒別的事需要拿主意。",  -- 2123
-        "我在這兒站了多久了？",  -- 2124
-        "靜靜的水。正好想想事情。",  -- 2125
-        "下面還有些什麼呢？",  -- 2126
-        "還有誰在這個地方下過鉤？",  -- 2127
-        "再拋一竿，還是回到路上？",  -- 2128
-        "不是魚。也許有人正惦記著它。",  -- 2129
-        "水裡什麼都能還回來。",  -- 2130
-        "這東西在下面有些年頭了。",  -- 2131
-        "這可不是我要釣的。它是怎麼掉下去的？",  -- 2132
-        "有人把它留在這兒了。原本打算回來取嗎？",  -- 2133
-        "這是誰裝起來的？那人後來怎麼樣了？",  -- 2134
-        "它在這兒放了多久了？",  -- 2135
-        "它現在還算是誰的嗎？",  -- 2136
-        "每個合著的蓋子都是一個疑問。",  -- 2137
-        "停下來這一趟值了。",  -- 2138
-        "怎麼會有人丟下這樣的東西？",  -- 2139
-        "肯定有人惦記過它。",  -- 2140
-        "從水底撈上來的。是誰掉的呢？",  -- 2141
-        "魚線上掛著個箱子。裡面會是什麼？",  -- 2142
-        "要下雨了。不出一個小時，路就變成爛泥了。",  -- 2143
-        "第一滴雨。某處的農夫該高興了。",  -- 2144
-        "下雨了。一下子到處都是濕泥土的氣味。",  -- 2145
-        "開始下雨了。這荒郊野外，誰有個屋頂能躲？",  -- 2146
-        "雨落在葉子上，接著落在其他所有東西上。",  -- 2147
-        "好大的雨。雨聲蓋過了一切。",  -- 2148
-        "大雨如注。每條小路都成了小溪。",  -- 2149
-        "一分鐘就濕透了。今晚這些背包裡還有什麼是乾的嗎？",  -- 2150
-        "真正的暴風雨。動物們全都安靜了。",  -- 2151
-        "雪輕輕落下。世界在雪下安靜下來。",  -- 2152
-        "雪花落在袖子上。聽說每一片形狀都不一樣。",  -- 2153
-        "下雪了。現在追蹤足跡很容易，被人追蹤也一樣。",  -- 2154
-        "風裡夾著雪。這裡晚上會有多冷？",  -- 2155
-        "雪落下來了。雪下的一切都顯得更新了。",  -- 2156
-        "真正的暴風雪。幾步之外就看不清了。",  -- 2157
-        "雪橫著吹過來。在這野外，大家都去哪裡躲？",  -- 2158
-        "四下一片白。剛剛的路是往哪邊？",  -- 2159
-        "風裡夾著沙。什麼地方都鑽得進去。",  -- 2160
-        "沙塵暴來了。眼睛朝下，嘴巴閉緊。",  -- 2161
-        "牙縫裡已經有沙子了。這裡的人是怎麼受得了的？",  -- 2162
-        "天邊變成了褐色。沙子要來了。",  -- 2163
-        "雨停了。到處都在滴水，亮晶晶的。",  -- 2164
-        "天放晴了。空氣聞起來像洗過一樣。",  -- 2165
-        "雨過去了。現在水窪裡映著天空。",  -- 2166
-        "雲散開了。剛才淋得夠透。",  -- 2167
-        "雪停了。四下裡一點聲音都沒有。",  -- 2168
-        "雪小了。現在每個腳印都會留下。",  -- 2169
-        "不再下雪了。不過寒意還在。",  -- 2170
-        "沙塵落定了。地平線又出現了。",  -- 2171
-        "風停了。半個沙漠都跟著進了我的靴子。",  -- 2172
-        "沙塵暴過去了。一切都黃了一層。",  -- 2173
-        "奧格瑪正下方就是個火焰洞窟。上面的人可曾想過？",  -- 2174
-        "火刃氏族在下面安了家，頭頂上就是一整座城。",  -- 2175
-        "迪菲亞兄弟會把舊礦坑改成了老巢，裡面大得能藏下一艘船。",  -- 2176
-        "挖了那麼多，最後成了迪菲亞的藏身處。",  -- 2177
-        "曾有位德魯伊來此，想藉翡翠夢境治癒大地。結果如何，這些洞穴就是答案。",  -- 2178
-        "乾旱的貧瘠之地下面竟有這麼多水。難怪有人覺得治癒可以從這裡開始。",  -- 2179
-        "阿魯高召來了狼人，牠們佔領了這座城堡。",  -- 2180
-        "銀松森林裡整整一座城堡，如今由狼人說了算。",  -- 2181
-        "這裡曾是伊露恩的神殿，後來被水和更糟的東西佔了去。",  -- 2182
-        "暮光之鎚偏挑一座沉沒的神殿聚會。他們從不選敞亮地方。",  -- 2183
-        "暴風城中心的監獄，竟被囚犯佔了。",  -- 2184
-        "想到正上方就是尋常的街道，真是奇怪。",  -- 2185
-        "地精在這裡失去了整座城。每一臺壞掉的機器都曾是某人的心血。",  -- 2186
-        "穴居怪從地下湧上來，而本該阻止牠們的東西卻毒害了整座城。",  -- 2187
-        "對野豬人來說，這些荊棘是聖物。我們就這麼闖進來，在他們眼裡是什麼樣？",  -- 2188
-        "傳說這些荊棘長在半神阿迦瑪甘倒下的地方。",  -- 2189
-        "又是野豬人的荊棘，其間還有亡者在蠢動。天譴軍團找到這兒來了。",  -- 2190
-        "有人在野豬人的聖地上喚起亡者。",  -- 2191
-        "血色十字軍起初是為了對抗天譴軍團。他們從什麼時候起，看誰都像天譴了？",  -- 2192
-        "這些廳堂宏偉得堪比任何禮拜堂。如今裡面宣講的又是什麼？",  -- 2193
-        "早在今日這些王國之前很久，泰坦就離開了這裡。從那以後，又有誰來過？",  -- 2194
-        "矮人一直在這裡挖掘，想弄清自己從何而來。",  -- 2195
-        "沙怒食人妖守著這座城，熬過的沙暴多得沒人數得清。",  -- 2196
-        "塔納利斯腹地的食人妖城市，沙漠至今沒能吞掉它。",  -- 2197
-        "對半人馬來說，這裡是聖地。他們的故事就從這下面開始。",  -- 2198
-        "如果古老的傳說不假，所有半人馬都是札爾塔和瑟萊德絲的後代。",  -- 2199
-        "阿塔萊食人妖為哈卡建起這座神廟。它沉入沼澤是有緣由的。",  -- 2200
-        "綠龍軍團讓此地沉了下去，至今仍在看守著它。",  -- 2201
-        "山腹裡竟有整整一座黑鐵矮人的城市。要多久才能認全裡面的路？",  -- 2202
-        "在這下面，黑鐵矮人不管願不願意，都得聽命於拉格納羅斯。",  -- 2203
-        "獸人和黑龍，全都想要同一座山。",  -- 2204
-        "在這上面，雷德·黑手自稱大酋長。可不是每個獸人都認。",  -- 2205
-        "這裡曾是夜精靈的城市。如今巨魔和薩特霸佔著殘垣。",  -- 2206
-        "那麼多古老的學問，如今廢墟裡卻立起了一位巨魔國王。",  -- 2207
-        "凱爾達隆地下的通靈學校。什麼人會報名上這種課？",  -- 2208
-        "這片土地曾屬於巴羅夫家族。看到如今這樣，他們會怎麼說？",  -- 2209
-        "這裡曾是座鮮活的城市。阿薩斯讓它再也活不過來。",  -- 2210
-        "城裡有些地方還在燃燒。有些故事不會結束，只是悶燒著。",  -- 2211
-        "滿眼烈火，而拉格納羅斯就在正中央。",  -- 2212
-        "黑龍可不會客客氣氣地讓出巢穴。",  -- 2213
-        "黑暗中潛伏的東西又少了一個。",  -- 2214
-        "牠守的究竟是什麼，又是為了誰？",  -- 2215
-        "會有人想念牠嗎？",  -- 2216
-        "牠的故事到此為止。可又是怎麼開始的呢？",  -- 2217
-        "%s。值得好好看看。",  -- 2218
-        "%s。把這裡當家的會是誰，他們過得慣嗎？",  -- 2219
-        "%s。眼睛放亮些：每個地方都有自己的麻煩。",  -- 2220
-        "%s。像這樣的地方，流傳著什麼故事呢？",  -- 2221
-        "「%s」，辦成了。這可不是跑跑腿的活兒。",  -- 2222
-        "「%s」總算了結。付出的代價值得嗎？",  -- 2223
-        "「%s」，完成了。有人今天能過得舒心些了。",  -- 2224
-        "「%s」，辦成了。不知他們往後會怎樣。",  -- 2225
-        "這樣一來，我的日誌裡這種魚有%d條了。",  -- 2226
-        "我日誌裡的第一條是在這兒釣到的：%s。",  -- 2227
-        "這種魚我最重的紀錄仍是%s，釣獲地點：%s。",  -- 2228
-        "到這片水域以來，這種已經%d條了。",  -- 2229
-        "從開始釣到現在跑了%d條。這條沒跑掉。",  -- 2230
-        "日誌裡的第%d次收穫。",  -- 2231
-        "%s，%s。",  -- 2232
-        "%s。",  -- 2233
-        "我的日誌又添了一個新品種。",  -- 2234
-        "我之前的最好成績是%s。",  -- 2235
-        "從我開始記數以來，這樣的發現有%d次了。",  -- 2236
-        "%s倒下了。",  -- 2237
-        "又是%s。這是第%d次了。",  -- 2238
-        "這一仗我熟。這是第%d次了。",  -- 2239
-        "今天早些時候",  -- 2240
-        "昨天",  -- 2241
-        "幾天前",  -- 2242
-        "大約一週前",  -- 2243
-        "幾週前",  -- 2244
-        "幾個月前",  -- 2245
-        "又回到%s了。上次來是%s。",  -- 2246
-        "又是%s。我上次在這兒是%s。",  -- 2247
-        "又來了：%s。上次路過是%s。",  -- 2248
-        "又回到%s了。上次來是%s，那時我%d級。",  -- 2249
-        "又是%s。我上次在這兒是%s，%d級的時候。",  -- 2250
-        "那時我替這裡的人幹了不少活。",  -- 2251
-        "那時我替這裡的人幹了幾件活。",  -- 2252
-        "那時我替這裡的人幹了一件活。",  -- 2253
-        "還釣了好一陣子魚。",  -- 2254
-        "%s。我的日誌裡記著這裡的收穫：%d次。",  -- 2255
-        "%s：從我開始記數以來，在這兒辦成了%d件事。",  -- 2256
-        "角色獨白",  -- 2257
-        "你的角色偶爾會就釣到的東西、寶箱、地城首領、新到的地方、天氣變化或完成的任務說上幾句：用本族的腔調說出口，或是用平實的話在心裡想一想。只顯示在畫面上，絕不發到聊天裡，戰鬥中也不會出現。需要開啟敘事功能",  -- 2258
-        "吸收 %d",  -- 2259
-        "右側列表",  -- 2260
-        "中間逐個顯示",  -- 2261
-        "%d 次治療致命一擊",  -- 2262
-        "%d 次致命一擊",  -- 2263
-        "審判",  -- 2264
-        "高光時刻：位置",  -- 2265
-        "角色右側冷卻提示正上方的一塊區域：最新的緊挨提示，舊的向上移動並淡出；或在中間一次顯示一個",  -- 2266
-        "展示高光時刻的樣子和手感",  -- 2267
-        "故事目前只有英文。",  -- 2268
-        "故事已關閉：/cchud stories on（還需要開啟敘事功能）。",  -- 2269
-        "故事會等你脫離戰鬥。",  -- 2270
-        "這會兒想不起什麼故事。",  -- 2271
-        "故事已延後半小時。/cchud story 可以提前講一個。",  -- 2272
-        "故事：暫停、繼續，或現在講一個",  -- 2273
-        "故事：現在不要",  -- 2274
-        "還沒有顯示過可以標記的內容。",  -- 2275
-        "已標記：%s",  -- 2276
-        "目前對這個地方沒有更多想法了。",  -- 2277
-        "這個角色現在一個故事也沒聽過了。",  -- 2278
-        "故事試聽：開啟。故事會來得更快，步行時也會出現，每一條都會記下以便回看。/cchud storytest flag <備註> 標記最後一條；/cchud storytest off 結束試聽。",  -- 2279
-        "故事試聽：關閉。故事恢復平常的節奏。",  -- 2280
-        "故事試聽已開啟：/cchud storytest off 可結束。",  -- 2281
-        "暫停或繼續正在講的故事；沒有在講時，現在講一個",  -- 2282
-        "停下正在講的故事，並把故事延後半小時",  -- 2283
-        "試聽故事：來得更快，步行時也有，每條都會記下。here：現在想想這個地方；flag <備註>：標記最後一條；reset：全部重新聽一遍",  -- 2284
-        "從這些獎勵中選擇一個：",  -- 2285
-        "獎勵",  -- 2286
-        "再見",  -- 2287
-        "好的",  -- 2288
-        "接受",  -- 2289
-        "拒絕",  -- 2290
-        "需要的物品：",  -- 2291
-        "繼續",  -- 2292
-        "完成任務",  -- 2293
-        "請先選擇你的獎勵。",  -- 2294
-        "暫停",  -- 2295
-        "下一段",  -- 2296
-        "任務目標",  -- 2297
-        "%d點經驗",  -- 2298
-        "恢復",  -- 2299
-        "已收藏",  -- 2300
-        "已透過其他物品收藏",  -- 2301
-        "尚未收藏",  -- 2302
-        "外觀",  -- 2303
-        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2304
-        "正在查看你的收藏...",  -- 2305
-        "你的外觀方案已恢復原樣。",  -- 2306
-        "%s：已穿上 %d/%d 件。",  -- 2307
-        "有 %d 件無法用於此外觀方案。",  -- 2308
-        "1 個完整套裝",  -- 2309
-        "你擁有部件的套裝：1 個",  -- 2310
-        "%d 個完整套裝",  -- 2311
-        "你擁有部件的套裝：%d 個",  -- 2312
-        "你無法穿戴",  -- 2313
-        "缺少",  -- 2314
-        "全部 %d 件",  -- 2315
-        "%d/%d 件",  -- 2316
-        "缺少：%s",  -- 2317
-        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2318
-        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2319
-        "復原",  -- 2320
-        "顯示全部套裝",  -- 2321
-        "只看完整套裝",  -- 2322
-        "刪除自訂套裝%s？刪除後無法復原。",  -- 2323
-        "刪除",  -- 2324
-        "請先指向一個自訂套裝。",  -- 2325
-        "%s  刪除自訂套裝",  -- 2326
+        "見過掉落 %d 次",  -- 1610
+        "任務 %d",  -- 1611
+        "首領",  -- 1612
+        "尚未見過掉落",  -- 1613
+        "任務",  -- 1614
+        "所有地城",  -- 1615
+        "點擊查看地圖",  -- 1616
+        "地城列入遊戲本身的地圖清單（實驗性）",  -- 1617
+        "實驗性：把地城加入遊戲本身的地圖選單，即世界地圖路徑每一步打開的清單，列在其區域下方（卡林多的清單也會顯示它的地城）。要等你在載入 HUD 的情況下打開過一次這樣的清單。如果使用後遊戲開始拒絕操作，請關閉它並告訴我們",  -- 1618
+        "%d%%可能售出",  -- 1619
+        "穩賣 (%d%%)",  -- 1620
+        "這個自己就能賣掉 (%d%%)",  -- 1621
+        "我看能賣 (%d%%)",  -- 1622
+        "應該有人買 (%d%%)",  -- 1623
+        "一半一半 (%d%%)",  -- 1624
+        "說不準 (%d%%)",  -- 1625
+        "有點賭運氣 (%d%%)",  -- 1626
+        "可能要掛一陣 (%d%%)",  -- 1627
+        "別抱太大希望 (%d%%)",  -- 1628
+        "希望不大，朋友 (%d%%)",  -- 1629
+        "比商人多 +%s",  -- 1630
+        "尚無已知價格",  -- 1631
+        "商人給的一樣多",  -- 1632
+        "把你帶著的%d個上架",  -- 1633
+        "身上沒有：再做一些，扣除材料後每個%s",  -- 1634
+        "身上沒有：再去採集一些",  -- 1635
+        "售出%d筆拍賣（共%d筆）",  -- 1636
+        "大約賺了%s",  -- 1637
+        "繼續賣",  -- 1638
+        "賣得慢",  -- 1639
+        "要價低一點，或每次少上架一些",  -- 1640
+        "別再上架了",  -- 1641
+        "保證金比賺到的還多",  -- 1642
+        "其餘的可能還在架上",  -- 1643
+        "現在下結論還太早",  -- 1644
+        "經紀人",  -- 1645
+        "市場",  -- 1646
+        "每個銅板都算清了，朋友",  -- 1647
+        "你的背包裡沒有可以在這裡出售的物品。",  -- 1648
+        "目前只有一天的價格：你每天造訪拍賣場都會多一根蠟燭。",  -- 1649
+        "每次來訪一根蠟燭：綠色收盤更高，紅色更低",  -- 1650
+        "30 天，每天的最低價：綠色上漲，紅色下跌",  -- 1651
+        "尚無價格記錄：請在幾天內讀取拍賣場。",  -- 1652
+        "目前只有一天的價格：你每去一天拍賣場，這條線就會延長一點。",  -- 1653
+        "會要價每個%s",  -- 1654
+        "每件要價 %s，你放出的共 %s（%d 件），%d 件留給你",  -- 1655
+        "每個要價%s，全部%s（%d個）",  -- 1656
+        "最低",  -- 1657
+        "讀取於%s",  -- 1658
+        "常價",  -- 1659
+        "7天：%s 至 %s",  -- 1660
+        "拍賣中：%d筆拍賣，%d件物品",  -- 1661
+        "每個",  -- 1662
+        "每個%s，全部%s（%d個）",  -- 1663
+        "你在這裡上架了%d件，售出%d筆拍賣",  -- 1664
+        "未知價格：請先讀取拍賣場。",  -- 1665
+        "%d筆流標退回",  -- 1666
+        "包裡沒有可在這裡賣的東西。",  -- 1667
+        "今天沒有比賣給商人更划算的；耐心等等，%d件或許可以。",  -- 1668
+        "最好的在前：%d件在這裡比賣給商人更值，耐心等還有%d件。",  -- 1669
+        "包裡空空的，朋友。拿點能賣的來。",  -- 1670
+        "今天沒什麼比賣給商人強。耐心點的話，%d 件或許可以。",  -- 1671
+        "這些包裡沒有穩賺的，朋友。等一等，%d 件也許能賺。",  -- 1672
+        "好貨在上頭：這裡 %d 件勝過任何商人，耐心點還有 %d 件。",  -- 1673
+        "%d 件在這裡比賣商人賺得多，好的在前。等等還有 %d 件。",  -- 1674
+        "最上面的最賺錢：%d 件穩賣，能等的話還有 %d 件。",  -- 1675
+        "還沒有價格：%s讀取拍賣場。",  -- 1676
+        "剛讀取的價格：%d個。",  -- 1677
+        "%d個價格，讀取於%s。",  -- 1678
+        "%d個價格，讀取於%s。%s重新讀取。",  -- 1679
+        "還沒看過行情板。按 %s，我把價格全拿來。",  -- 1680
+        "還沒有價格，朋友。按 %s 讀整塊行情板。",  -- 1681
+        "剛從行情板上拿的新鮮價格，朋友：%d 個。",  -- 1682
+        "剛看過行情板：%d 個價格，還熱呼著。",  -- 1683
+        "%d 個價格，%s讀的。夠用了，朋友。",  -- 1684
+        "上次看行情板是%s：%d 個價格。",  -- 1685
+        "%s的價格，跟隔夜麵包一樣硬了。按 %s 再讀一遍。",  -- 1686
+        "%d 個價格，但那是%s讀的。按 %s 我再看看。",  -- 1687
+        "也顯示你保留的物品。%s隱藏。",  -- 1688
+        "保留：%d件，供你的專業、裝備和標記之用。%s顯示。",  -- 1689
+        "你保留的也在單子上。按 %s 收起來。",  -- 1690
+        "你保留的也顯示著。按 %s 再藏起來。",  -- 1691
+        "留下了 %d 件：做專業用的、穿的、你標記的。按 %s 顯示。",  -- 1692
+        "給你留了 %d 件：專業、裝備和標記的。要的話按 %s。",  -- 1693
+        "我的帳本上還沒有你的名字，朋友。從這兒上架，我來記帳。",  -- 1694
+        "還沒有從這裡上架過：從市場上架的東西會被記錄，賣出了多少也會。",  -- 1695
+        "你的帳本，朋友，最好的在前：%d種賣得好（共%d種）。",  -- 1696
+        "你的銷售，最好的在前：%d種賣得好（共%d種）。",  -- 1697
+        "總共大約賺了%s。",  -- 1698
+        "還沒有從這裡上架過。",  -- 1699
+        "無資料",  -- 1700
+        "快速出售",  -- 1701
+        "耐心",  -- 1702
+        "讀取所有價格",  -- 1703
+        "隱藏保留物品",  -- 1704
+        "顯示保留物品",  -- 1705
+        "你的背包",  -- 1706
+        "你的銷售",  -- 1707
+        "折線",  -- 1708
+        "蠟燭圖",  -- 1709
+        "上架",  -- 1710
+        "%d / %d",  -- 1711
+        "上架 %d / %d 件，每件 %s",  -- 1712
+        "上架 %d 件，價格 %s",  -- 1713
+        "全部%d件上架，共%s",  -- 1714
+        "此客戶端無法從這裡在拍賣場上架。",  -- 1715
+        "已上架 %d 件，價格 %s。",  -- 1716
+        "拍賣場的市場：開啟 / 關閉",  -- 1717
+        "市場的拍賣師問候",  -- 1718
+        "開啟市場時，一位哥布林拍賣師會用遊戲本身的聲音說一句短語；關閉：靜默開啟",  -- 1719
+        "市場：顯示保留的物品",  -- 1720
+        "市場也會列出你保留的物品：你的專業技能仍能藉以升級、或能製成更值錢物品的東西，以及你標記為保留的物品；關閉：只顯示你會出售的物品",  -- 1721
+        "市場：價格圖顯示為蠟燭圖",  -- 1722
+        "市場的價格圖為你每次到訪拍賣場的那天一根蠟燭，最近 14 根（價格的開盤、最高、最低和收盤：收盤更高為綠色，更低為紅色）；關閉：30 天內每天最低價的折線",  -- 1723
+        "市場：行情跑馬燈",  -- 1724
+        "市場底部的跑馬燈：自你上上次來訪以來價格的走向，漲為綠色，跌為紅色，先是你帶著的和賣過的，再是變動最大的熱門市場；關閉：沒有跑馬燈",  -- 1725
+        "開啟或關閉市場（拍賣場的一個分頁）",  -- 1726
+        "此客戶端使用哪種拍賣場（用於排查問題）",  -- 1727
+        "採集",  -- 1728
+        "商人",  -- 1729
+        "拍賣場",  -- 1730
+        "用你已有的%s來做銷路好：每件約賺 %s（扣除手續費後拍賣價 %s，還需購買的材料 %s）。全部材料都靠購買則不划算。",  -- 1731
+        "銷路好：每件約賺 %s（扣除手續費後拍賣價 %s，材料 %s）。",  -- 1732
+        "[拍賣購買]",  -- 1733
+        "[採集很慢]",  -- 1734
+        "[花費高]",  -- 1735
+        "需要%s，得在拍賣場購買：適合有閒錢衝級的玩家。",  -- 1736
+        "採集很慢：%s。剝皮時很少出生皮。",  -- 1737
+        "要購買的材料約%s。",  -- 1738
+        "打開一個專業技能視窗，我來看看你的配方。",  -- 1739
+        "這就是上限了，%d。訓練師那裡有下一個等級。",  -- 1740
+        "到了 %d 已經沒什麼可學了。去找訓練師學下一個等級吧。",  -- 1741
+        "你的配方已經跟不上你了。去找訓練師：%s 在 %d 等著你。",  -- 1742
+        "還差 %d 到 %d，你會的這些到不了那裡。訓練師有 %s 給你，%d 可學。",  -- 1743
+        "你的配方已經跟不上你了。去找訓練師：%s 在等著你。",  -- 1744
+        "你的配方差 %d 到 %d 就不再教你了。向訓練師要 %s。",  -- 1745
+        "你的配方差 %d 到 %d 就用盡了。訓練師會有新東西。",  -- 1746
+        "你會的這些撐不過最後 %d 點。該去找訓練師了。",  -- 1747
+        "%s 現在教不了你多少了，但這是你最好的。還差 %d 到 %d。",  -- 1748
+        "從這裡開始會慢：%s 偶爾才給一點。還差 %d。",  -- 1749
+        "你先需要 %s，%s。指南從它開始這一段。",  -- 1750
+        "學會 %s，%s，我們就開始：還差 %d 到 %d。",  -- 1751
+        "還差 %d 到 %d。指南讓你去採集 %s，直到 %d。",  -- 1752
+        "這裡靠採集來提升：%s，直到 %d。",  -- 1753
+        "還差 %d 到 %d。先做 %s，或者你更想做 %s：%s。",  -- 1754
+        "指南說先做 %s。%s 也行：%s。",  -- 1755
+        "還差 %d 到 %d。先做 %s。",  -- 1756
+        "%s 現在是你最好的老師。還差 %d 點到 %d。",  -- 1757
+        "手要穩。先做 %s，還差 %d。",  -- 1758
+        "在訓練師處",  -- 1759
+        "從商人處",  -- 1760
+        "從戰利品中",  -- 1761
+        "透過任務",  -- 1762
+        "材料更便宜",  -- 1763
+        "商人出售的材料",  -- 1764
+        "自己採集的材料",  -- 1765
+        "好賣",  -- 1766
+        "你自己用得上",  -- 1767
+        "製作次數更少",  -- 1768
+        "需要找到或買到的配方",  -- 1769
+        "其他材料",  -- 1770
+        "指南的首選",  -- 1771
+        "沒有難刷的材料",  -- 1772
+        "要買的更少",  -- 1773
+        "打開專業技能視窗查看升級計畫。",  -- 1774
+        "已到上限%d。下一等級找訓練師。",  -- 1775
+        "還差%d到%d；現有配方不夠。訓練師有%s（%d）。",  -- 1776
+        "還差%d到%d；現有配方不夠。訓練師有%s。",  -- 1777
+        "現有配方還差%d點到%d。訓練師有更多。",  -- 1778
+        "還差%d到%d。目前最佳：%s，綠色（偶爾加一點）。",  -- 1779
+        "還差%d到%d。先學%s，%s。",  -- 1780
+        "還差%d到%d。採集%s直到%d。",  -- 1781
+        "還差%d到%d。先做：%s，或%s（%s）。",  -- 1782
+        "還差%d到%d。先做：%s。",  -- 1783
+        "升到%d最多還需要：",  -- 1784
+        "值得製作出售：",  -- 1785
+        "最多製作%d次：%s",  -- 1786
+        "%d點可學。%s。",  -- 1787
+        "%s 學會它，%d 起。",  -- 1788
+        "%s 學會它。",  -- 1789
+        "自己採集：你的%s能弄到。",  -- 1790
+        "向商人購買：%s。",  -- 1791
+        "向商人購買。",  -- 1792
+        "在拍賣場購買（上次每個%s）。",  -- 1793
+        "在拍賣場購買。",  -- 1794
+        "%s：背包 %d，銀行 %d，每次 %d",  -- 1795
+        "對你已經是灰色，不再提升技能。請為%s製作。",  -- 1796
+        "指南這一段靠採集 %s 來提升。",  -- 1797
+        "%s：最多需要%d個即可升到%d。你有%d個，最多還差%d個。",  -- 1798
+        "用於%s",  -- 1799
+        "購買比用%s製作更便宜",  -- 1800
+        "用%s製作",  -- 1801
+        "導師：銀行能讓你做什麼",  -- 1802
+        "用銀行材料能做的",  -- 1803
+        "銀行裡的東西已經做不了更多了。",  -- 1804
+        "算上銀行能做 %d 種，其中 %d 種只靠銀行。",  -- 1805
+        "導師：%s %d > %d",  -- 1806
+        "導師",  -- 1807
+        "升級計畫",  -- 1808
+        "為%s製作",  -- 1809
+        "或",  -- 1810
+        "採集 %s",  -- 1811
+        "最多x%d",  -- 1812
+        "最多%d",  -- 1813
+        "隱藏",  -- 1814
+        "計畫",  -- 1815
+        "採集此項",  -- 1816
+        "全部採集",  -- 1817
+        "算上銀行",  -- 1818
+        "使用計畫",  -- 1819
+        "按兩次隱藏",  -- 1820
+        "這裡沒有可以試穿的。",  -- 1821
+        "已將%d項加入採集清單。",  -- 1822
+        "什麼都不缺：所需材料都已齊備。",  -- 1823
+        "開啟專業技能視窗即可擬定計畫。",  -- 1824
+        "導師（升級計畫）：顯示 / 隱藏",  -- 1825
+        "顯示你最後開啟的專業技能視窗的升級計畫，並啟用手把按鍵",  -- 1826
+        "任務左側",  -- 1827
+        "任務右側",  -- 1828
+        "任務下方",  -- 1829
+        "採集清單已滿。",  -- 1830
+        "採集清單：%s，需要%d個。",  -- 1831
+        "採集",  -- 1832
+        "還有%d項",  -- 1833
+        "暫無需採集的物品。",  -- 1834
+        "再加一組",  -- 1835
+        "移除",  -- 1836
+        "清空",  -- 1837
+        "完成",  -- 1838
+        "清空整個採集清單？",  -- 1839
+        "採集清單：選擇 / 完成",  -- 1840
+        "採集清單：加入你指向的物品",  -- 1841
+        "它不在採集清單上。",  -- 1842
+        "採集清單為空。",  -- 1843
+        "採集清單：位置",  -- 1844
+        "採集清單放在任務列表左側、右側或其任務下方",  -- 1845
+        "任務列表旁的採集清單：用手把選擇；add <物品> [數量]，remove <物品>，clear，或用 left / right / bottom 設定位置",  -- 1846
+        "仇恨百分比",  -- 1847
+        "在目標框架和名條的仇恨圖示旁以數字顯示你的仇恨佔比",  -- 1848
+        "生命值數字",  -- 1849
+        "在條上顯示縮寫的剩餘生命值（12.3k）（緊湊名條不顯示：百分比就夠了）",  -- 1850
+        "你的減益",  -- 1851
+        "目標名稱上方顯示你的減益效果及其剩餘時間",  -- 1852
+        "所有人的減益",  -- 1853
+        "遊戲為名條標記的所有人的減益，而不只是你的",  -- 1854
+        "敵方增益",  -- 1855
+        "敵人減益效果旁的增益效果：只顯示重要的（重要、狂怒或你能驅散或竊取的），關閉「只顯示重要效果」時顯示全部",  -- 1856
+        "群體控制圖示",  -- 1857
+        "單位被擊昏、定身、恐懼時顯示帶剩餘時間的大圖示...",  -- 1858
+        "仇恨光暈",  -- 1859
+        "名字後的盾牌圖示和光暈：攻擊你時為紅色，即將拉到仇恨時紅黃交替，正在失去仇恨時黃藍交替，不在你身上時為藍色",  -- 1860
+        "任務標記",  -- 1861
+        "在你的任務仍然需要的單位上顯示金色標記",  -- 1862
+        "名條動畫",  -- 1863
+        "名條淡入，低生命值時呼吸閃動，群體控制時閃爍",  -- 1864
+        "小",  -- 1865
+        "普通",  -- 1866
+        "大",  -- 1867
+        "完整名字",  -- 1868
+        "簡短名字",  -- 1869
+        "不顯示名字",  -- 1870
+        "極簡迷你",  -- 1871
+        "名條大小",  -- 1872
+        "名條上條的大小：小而細、普通，或大（更寬更高）",  -- 1873
+        "名條上的名字",  -- 1874
+        "有生命條的名條上的名字：完整、縮短或不顯示（目標框架會顯示完整名字；等級和職業圖示保留）。沒有生命條的名條（友方NPC）始終保留名字",  -- 1875
+        "名條樣式",  -- 1876
+        "一鍵設定名條開關。完整：全部。極簡：無能量條、公會或頭銜，名字縮短。極簡迷你：帶生命值的小條、你的減益和重要的增益、等級和職業，不顯示名字（目標框架有）。仇恨、控制和醒目的施法始終保留",  -- 1877
+        "玩家頭銜",  -- 1878
+        "在玩家名稱旁顯示其頭銜",  -- 1879
+        "公會與NPC職業",  -- 1880
+        "名稱下方的一行：玩家的公會，或NPC的職業",  -- 1881
+        "戰鬥中的友方血條",  -- 1882
+        "友方名條在該單位處於戰鬥狀態時顯示生命力、能量與施法",  -- 1883
+        "遊戲內建的友方名條",  -- 1884
+        "友方名條（你的隊伍、其他玩家、友方NPC）使用遊戲內建外觀；我們的只用於敵人",  -- 1885
+        "能量條",  -- 1886
+        "生命力條下方的細長法力、怒氣或能量條",  -- 1887
+        "施法目標",  -- 1888
+        "施法所指向的目標，顯示在法術名稱旁",  -- 1889
+        "生命力百分比",  -- 1890
+        "血條上的生命力百分比",  -- 1891
+        "目標名條上顯示名字",  -- 1892
+        "關閉：目標的名條不顯示名字和等級（目標框架會顯示）",  -- 1893
+        "名條顯示等級",  -- 1894
+        "敵人名字前的等級，依難度著色",  -- 1895
+        "精簡名條",  -- 1896
+        "名條寬度約為一半",  -- 1897
+        "醒目的敵方施法",  -- 1898
+        "敵人的施法會閃爍、膨脹並越來越快地脈動直到完成，讓你能及時打斷",  -- 1899
+        "名條職業圖示",  -- 1900
+        "在玩家名字前顯示職業圖示，無論敵友",  -- 1901
+        "NPC職能圖示",  -- 1902
+        "在提供服務的友方NPC上方顯示圖示：商人顯示背包，可修理的鐵匠顯示鐵砧，訓練師顯示書本……（遊戲自帶圖示；即使名條在等待你指向時也會顯示）",  -- 1903
+        "友方NPC僅在指向時顯示",  -- 1904
+        "友方NPC（商人、任務發布者、市民）的名條只在你指向時顯示，與其滑鼠提示一樣",  -- 1905
+        "可互動物件上的名稱",  -- 1906
+        "面對礦石、寶箱、銘牌等物件時在其上方顯示名稱（關閉：不顯示名稱，遊戲本身的提示已說明它們是什麼）",  -- 1907
+        "迷你名條",  -- 1908
+        "僕從、小動物和不給經驗的灰色敵人顯示小型名條：一條細條，上面顯示你的減益效果，不顯示名字（沒有血條的小動物保留名字；是否顯示名條由遊戲自身選項決定）",  -- 1909
+        "地城中的隊友名條：僅名字",  -- 1910
+        "在地城或團隊副本中，友方玩家的名條由遊戲自己繪製，插件不能修改：在那裡會調整遊戲內建的選項，讓它們像我們的一樣只顯示職業顏色的名字而沒有血條，戰鬥時遊戲的血條會回來（開啟了戰鬥中顯示友方血條時）；離開時全部恢復原樣",  -- 1911
+        "地城中的隊友名條：隱藏",  -- 1912
+        "在地城或團隊副本中，完全關閉遊戲的友方玩家名條（離開時恢復成你原來的設定）",  -- 1913
+        "顯示遊戲為你的目標名字提供的內容（用於排查問題）",  -- 1914
+        "列出畫面上的名條及其是否使用我們的外觀（用於排查問題）",  -- 1915
+        "好吧，看看。",  -- 1916
+        "哎喲，這一大堆。",  -- 1917
+        "嗯，讓我看看，看看……",  -- 1918
+        "伊露恩啊，賜我耐心。",  -- 1919
+        "以那魯之名，真是一團亂。",  -- 1920
+        "該死的背包。",  -- 1921
+        "包袱整齊，包袱就輕。",  -- 1922
+        "哼。破爛太多了。",  -- 1923
+        "全是累贅。",  -- 1924
+        "耐心。大地之母自會賜予。",  -- 1925
+        "嘿，看看我們有啥，老兄？",  -- 1926
+        "如此雜亂，有失體面。",  -- 1927
+        "時間就是金錢。數一數。",  -- 1928
+        "亂七八糟。這可不行。",  -- 1929
+        "太沉了。風喜歡輕裝的旅人。",  -- 1930
+        "嗯，這就行了。",  -- 1931
+        "感謝伊露恩。",  -- 1932
+        "聖光自會賜予。",  -- 1933
+        "哼。夠用了。",  -- 1934
+        "嗯。夠打一仗了。",  -- 1935
+        "輕裝上路。不錯。",  -- 1936
+        "還行。勉強。",  -- 1937
+        "全都登記在冊了。很好。",  -- 1938
+        "輕得足以乘風。很好。",  -- 1939
+        "一格都不剩了。垃圾能賣%s：賣掉就有地方了。",  -- 1940
+        "一格都不剩了。路上用不著的，可以先存銀行。",  -- 1941
+        "垃圾：%d件，這裡值%s。X 賣掉選中的那件；智慧出售一次賣光。",  -- 1942
+        "其中%d件該放銀行：銀行裡有同樣的，或是我標記過。存入就會收好。",  -- 1943
+        "只剩%d格了。垃圾在任何商人那裡都能賣%s。",  -- 1944
+        "只剩%d格了。該賣掉或存掉一些東西了。",  -- 1945
+        "上次看過之後新添了%d件。每件都有金色小點標著。",  -- 1946
+        "值得賣的：%d件。出售篩選會把它們集中起來，每件的提示都寫著在哪賣最值。",  -- 1947
+        "垃圾：%d件，值%s。下個商人收走吧。",  -- 1948
+        "只有必需品。沒什麼值得賣的。",  -- 1949
+        "一切井井有條，還空著%d格。",  -- 1950
+        "裝備修好了：%s。",  -- 1951
+        "我可以花%s幫你修裝備；壞掉的裝備既沒護甲也沒屬性。",  -- 1952
+        "你的包滿了。%d件東西我出%s收：點智慧出售，就又有空位了。",  -- 1953
+        "我出%s收%d件東西：垃圾，還有拍賣場不會出更高價的。點智慧出售就行。",  -- 1954
+        "拍賣場想要的那%d件留著：比我多給%s。",  -- 1955
+        "你的包滿了。買東西之前先賣我點什麼吧。",  -- 1956
+        "你包裡沒什麼值得我出好價的。看看我的貨吧。",  -- 1957
+        "你身上有%d件該放這裡：我這兒存著同樣的，或是你標記過。存入就會收好。",  -- 1958
+        "你身上有%d種東西我這兒還存著更多。取出能在出發前把包補滿。",  -- 1959
+        "你的包快滿了。路上用不著的就放我這兒吧。",  -- 1960
+        "東西在我這兒很安全，你的包還空著%d格。",  -- 1961
+        "今天沒有你的信。我查了兩遍。",  -- 1962
+        "你的信：%d封，沒有附件。有空再看吧。",  -- 1963
+        "你的信：%d封。裡面有：%s。",  -- 1964
+        "全部拿取能一次清空。",  -- 1965
+        "貨到付款：%d封。這些你自己打開、自己付錢。",  -- 1966
+        "你的包滿了：物品先留在信裡。",  -- 1967
+        "去哪兒？指個地方，我告訴你要飛多久。",  -- 1968
+        "%s：按地圖算大約%s。這條航線你還沒飛過。",  -- 1969
+        "%s：按你上次飛那裡算，大約%s。",  -- 1970
+        "%s：還說不準要多久。飛一次我就知道了。",  -- 1971
+        "跑了%d條。這片水域要的技能比我高：魚餌有用，好一點的釣竿也有用。",  -- 1972
+        "鉤上沒掛魚餌。魚餌能加技能，跑掉的就少了。",  -- 1973
+        "魚餌快用完了。再掛一個，技能就不掉。",  -- 1974
+        "這裡還沒釣到的魚：%d種。接著拋竿。",  -- 1975
+        "這片水裡的魚我都釣過了。那就換個地方。",  -- 1976
+        "還什麼都沒釣到。每片水域的第一條魚都記在這裡。",  -- 1977
+        "釣到的種類：%d。每片水域都還藏著幾種：釣魚面板上沒釣到的會顯示 ?。",  -- 1978
+        "釣到的種類：%d。每片水域都有自己的魚。",  -- 1979
+        "在火邊歇好了：接下來擊殺獲得的%d點經驗翻倍。",  -- 1980
+        "沒攢下休息。去旅店或城裡過一夜，一段時間內擊殺經驗翻倍。",  -- 1981
+        "「%s」",  -- 1982
+        "喲，這是什麼呀？",  -- 1983
+        "聖光啊，來了個新鮮的！",  -- 1984
+        "嘿喲，你又是個啥？",  -- 1985
+        "沒錯，新發現！",  -- 1986
+        "哇！新標本！",  -- 1987
+        "太有意思了！有附說明書嗎？",  -- 1988
+        "以伊露恩之光起誓，你是什麼？",  -- 1989
+        "深水裡還有東西要讓我見識。",  -- 1990
+        "聖光讓我見到了新事物！",  -- 1991
+        "啊！我們還沒見過呢，小傢伙。",  -- 1992
+        "唔。這個我可不認識。",  -- 1993
+        "好啊，來了個生面孔。",  -- 1994
+        "啊，新朋友！歡迎歡迎。",  -- 1995
+        "每口池塘都藏著驚喜。",  -- 1996
+        "哈！新對手。很快就能打完。",  -- 1997
+        "先靈在上，這是什麼東西？",  -- 1998
+        "從深處被拽上來。這感覺我懂。",  -- 1999
+        "新來的。別怕，死掉也沒那麼糟。",  -- 2000
+        "水裡來了張新面孔。你好啊，小傢伙。",  -- 2001
+        "大地之母還有東西要讓我見識。",  -- 2002
+        "俺的鉤子上還從沒見過你這號的，夥計！",  -- 2003
+        "羅亞這回給俺送啥來啦？",  -- 2004
+        "哦？這東西我沒見過。",  -- 2005
+        "真有異國風情。也真夠濕的。",  -- 2006
+        "新貨！能賣多少錢呢？",  -- 2007
+        "這玩意兒沒見過。不過沒必要讓別人知道。",  -- 2008
+        "此前從無記載。我來補上。",  -- 2009
+        "新標本。檔案館會想要的。",  -- 2010
+        "還有我不認識的東西。風依然在教導我們。",  -- 2011
+        "是風把我帶到了對的水邊。",  -- 2012
+        "這夠全村人吃一頓了！",  -- 2013
+        "這個配得上國王的餐桌！",  -- 2014
+        "嘿喲，瞧瞧這個頭！",  -- 2015
+        "以熔爐起誓，這得送進博物館！",  -- 2016
+        "了不起！我的秤可不是為這個造的！",  -- 2017
+        "新紀錄！我得弄張更大的網！",  -- 2018
+        "伊露恩之光眷顧著我。",  -- 2019
+        "多麼壯美的生靈。牠當然會來找我。",  -- 2020
+        "那魯在上，太壯麗了！",  -- 2021
+        "一份厚禮。我心懷感激。",  -- 2022
+        "老天，好一個大怪物！",  -- 2023
+        "這才叫像樣的收穫。",  -- 2024
+        "嚯嚯！光這一條就是一頓大餐！",  -- 2025
+        "耐心點，看看等來了什麼！",  -- 2026
+        "值得一戰的對手！",  -- 2027
+        "牠戰得光榮。牠會讓我們吃飽。",  -- 2028
+        "哎呀。我差點就有感覺了。",  -- 2029
+        "瞧瞧。下面有東西過得挺滋潤。",  -- 2030
+        "大地之母今天很慷慨。",  -- 2031
+        "這值得安安靜靜抽一斗寧神花。",  -- 2032
+        "哇，夥計！好大一個！",  -- 2033
+        "羅亞可真大方。回頭準得要點啥回報。",  -- 2034
+        "這才配得上我。",  -- 2035
+        "華麗。理所當然。",  -- 2036
+        "叮噹！瞧瞧這個頭！",  -- 2037
+        "等我講給別人聽，牠還能再大一倍！",  -- 2038
+        "出類拔萃。而且不用哪個元素之靈賞給我。",  -- 2039
+        "了不起。我們的學者會眼紅的。",  -- 2040
+        "一份厚禮！這回我欠了風一個人情。",  -- 2041
+        "瞧瞧！這樣的債我還得心甘情願。",  -- 2042
+        "到此為止！",  -- 2043
+        "聖光與我們同在！",  -- 2044
+        "哈！趴下，別起來了！",  -- 2045
+        "這得喝上一輪麥酒！",  -- 2046
+        "假設成立：我們贏了！",  -- 2047
+        "測試完畢！幾乎沒爆炸！",  -- 2048
+        "伊露恩之光已審判了你。",  -- 2049
+        "結束了。從來就沒有什麼懸念。",  -- 2050
+        "聖光必勝！",  -- 2051
+        "結束了。願它不再侵擾任何人。",  -- 2052
+        "這回別再起來了。",  -- 2053
+        "狩獵結束。",  -- 2054
+        "打得漂亮！好了，誰餓了？",  -- 2055
+        "呼口氣。都過去了。",  -- 2056
+        "勝利！洛克塔爾！",  -- 2057
+        "你打得不錯。光榮地死去吧。",  -- 2058
+        "好好死著。我們有些人還沒這福分呢。",  -- 2059
+        "歡迎來到另一邊。那股味兒習慣就好。",  -- 2060
+        "去與先祖同行吧。",  -- 2061
+        "完成了。讓這片土地安歇吧。",  -- 2062
+        "躺好別動，夥計，把你的壞巫術也帶走！",  -- 2063
+        "羅亞都瞧見啦。盼著祂們看得高興。",  -- 2064
+        "完美無瑕。不出所料。",  -- 2065
+        "真無聊。下一個？",  -- 2066
+        "哈！你們看見那一下沒？",  -- 2067
+        "個頭雖小，收場夠大！",  -- 2068
+        "靠的是本事和學識。別的一概不需要。",  -- 2069
+        "這又一次證明，靠我們自己也行。",  -- 2070
+        "風與我們同在。我們欠它們一份情。",  -- 2071
+        "完成了。把風應得的還給風。",  -- 2072
+        "聖光啊，快看這個！",  -- 2073
+        "這下過冬有著落了！",  -- 2074
+        "嘿喲，這可算得上寶貝了！",  -- 2075
+        "沒錯，沒白挖！",  -- 2076
+        "哇，裡面是什麼？裡面是什麼？",  -- 2077
+        "神祕盒子！我最喜歡這種了！",  -- 2078
+        "他人所失，伊露恩使之重現。",  -- 2079
+        "藏得不錯。可惜還不夠好。",  -- 2080
+        "意外的賜福！",  -- 2081
+        "是某人的損失。願它物盡其用。",  -- 2082
+        "唔。老遠就聞出來了。",  -- 2083
+        "瞧瞧是什麼值得藏起來。",  -- 2084
+        "呀，禮物！給我的？",  -- 2085
+        "每個盒子都有個故事。有些還有零嘴。",  -- 2086
+        "戰利品！好。",  -- 2087
+        "拿著。丟下它的人沒本事守住。",  -- 2088
+        "前任主人沒有意見。",  -- 2089
+        "來自已故親友的禮物。那我就不客氣了。",  -- 2090
+        "我們只取所需。",  -- 2091
+        "願留下此物之人得享安寧。",  -- 2092
+        "哇，亮閃閃的！但願沒下咒，夥計。",  -- 2093
+        "沒人白白丟下寶貝。當心背後。",  -- 2094
+        "總算有件有品味的東西。",  -- 2095
+        "落滿了灰。不過我還是收下了。",  -- 2096
+        "發大財了！我是說……一點小小的發現。",  -- 2097
+        "尋獲費：全部！",  -- 2098
+        "他人遺失之物，為有心人尋回。",  -- 2099
+        "看看那些平庸的尋寶者漏掉了什麼。",  -- 2100
+        "風在引路，瞧瞧那是什麼！",  -- 2101
+        "路上的餽贈。記得回報一些。",  -- 2102
+        "得記住牠是從哪兒來的。",  -- 2103
+        "日誌又添一頁。",  -- 2104
+        "在同類裡算沉的了。看來吃得不錯。",  -- 2105
+        "大傢伙。跟我好好較了一番勁。",  -- 2106
+        "這麼大的可不多見。",  -- 2107
+        "我的胳膊可算領教了。",  -- 2108
+        "連魚餌都快不值。牠可以跟朋友吹自己更大。",  -- 2109
+        "小個子。再長一季，就是像樣的收穫了。",  -- 2110
+        "雖小，也算一條。",  -- 2111
+        "與其說是魚，不如說是潛力。",  -- 2112
+        "笛鯛的顎可厲害。摘鉤時當心手指。",  -- 2113
+        "鯰魚靠鬍鬚在水底探路。濁水難不倒牠。",  -- 2114
+        "鰻魚一身都是肌肉和黏液。從鉤上摘下來又是一場惡戰。",  -- 2115
+        "鮭魚逆流而上。是固執，還是認得回家的路？",  -- 2116
+        "鱒魚喜歡又冷又清的活水，一個影子就能把牠嚇跑。",  -- 2117
+        "鱈魚是實在的吃食：樸素管飽，醃起來放得久。",  -- 2118
+        "有一條鯖魚的地方，多半有一整群。",  -- 2119
+        "鮪魚天生就是為速度長的。那條一直在拚命拽。",  -- 2120
+        "小魚小蝦。煎上一大鍋照樣是頓飯。",  -- 2121
+        "龍蝦與其說是咬鉤，不如說是死死抓住不撒手。",  -- 2122
+        "是魷魚。當心墨汁。",  -- 2123
+        "鱸魚拚勁十足，一有機會就躍出水面。",  -- 2124
+        "牠們只待在靜水裡。是不是知道些別的魚不知道的事？",  -- 2125
+        "這種魚的力氣，要到魚線那頭才知道。",  -- 2126
+        "只要魚線還在水裡，就沒別的事需要拿主意。",  -- 2127
+        "我在這兒站了多久了？",  -- 2128
+        "靜靜的水。正好想想事情。",  -- 2129
+        "下面還有些什麼呢？",  -- 2130
+        "還有誰在這個地方下過鉤？",  -- 2131
+        "再拋一竿，還是回到路上？",  -- 2132
+        "不是魚。也許有人正惦記著它。",  -- 2133
+        "水裡什麼都能還回來。",  -- 2134
+        "這東西在下面有些年頭了。",  -- 2135
+        "這可不是我要釣的。它是怎麼掉下去的？",  -- 2136
+        "有人把它留在這兒了。原本打算回來取嗎？",  -- 2137
+        "這是誰裝起來的？那人後來怎麼樣了？",  -- 2138
+        "它在這兒放了多久了？",  -- 2139
+        "它現在還算是誰的嗎？",  -- 2140
+        "每個合著的蓋子都是一個疑問。",  -- 2141
+        "停下來這一趟值了。",  -- 2142
+        "怎麼會有人丟下這樣的東西？",  -- 2143
+        "肯定有人惦記過它。",  -- 2144
+        "從水底撈上來的。是誰掉的呢？",  -- 2145
+        "魚線上掛著個箱子。裡面會是什麼？",  -- 2146
+        "要下雨了。不出一個小時，路就變成爛泥了。",  -- 2147
+        "第一滴雨。某處的農夫該高興了。",  -- 2148
+        "下雨了。一下子到處都是濕泥土的氣味。",  -- 2149
+        "開始下雨了。這荒郊野外，誰有個屋頂能躲？",  -- 2150
+        "雨落在葉子上，接著落在其他所有東西上。",  -- 2151
+        "好大的雨。雨聲蓋過了一切。",  -- 2152
+        "大雨如注。每條小路都成了小溪。",  -- 2153
+        "一分鐘就濕透了。今晚這些背包裡還有什麼是乾的嗎？",  -- 2154
+        "真正的暴風雨。動物們全都安靜了。",  -- 2155
+        "雪輕輕落下。世界在雪下安靜下來。",  -- 2156
+        "雪花落在袖子上。聽說每一片形狀都不一樣。",  -- 2157
+        "下雪了。現在追蹤足跡很容易，被人追蹤也一樣。",  -- 2158
+        "風裡夾著雪。這裡晚上會有多冷？",  -- 2159
+        "雪落下來了。雪下的一切都顯得更新了。",  -- 2160
+        "真正的暴風雪。幾步之外就看不清了。",  -- 2161
+        "雪橫著吹過來。在這野外，大家都去哪裡躲？",  -- 2162
+        "四下一片白。剛剛的路是往哪邊？",  -- 2163
+        "風裡夾著沙。什麼地方都鑽得進去。",  -- 2164
+        "沙塵暴來了。眼睛朝下，嘴巴閉緊。",  -- 2165
+        "牙縫裡已經有沙子了。這裡的人是怎麼受得了的？",  -- 2166
+        "天邊變成了褐色。沙子要來了。",  -- 2167
+        "雨停了。到處都在滴水，亮晶晶的。",  -- 2168
+        "天放晴了。空氣聞起來像洗過一樣。",  -- 2169
+        "雨過去了。現在水窪裡映著天空。",  -- 2170
+        "雲散開了。剛才淋得夠透。",  -- 2171
+        "雪停了。四下裡一點聲音都沒有。",  -- 2172
+        "雪小了。現在每個腳印都會留下。",  -- 2173
+        "不再下雪了。不過寒意還在。",  -- 2174
+        "沙塵落定了。地平線又出現了。",  -- 2175
+        "風停了。半個沙漠都跟著進了我的靴子。",  -- 2176
+        "沙塵暴過去了。一切都黃了一層。",  -- 2177
+        "奧格瑪正下方就是個火焰洞窟。上面的人可曾想過？",  -- 2178
+        "火刃氏族在下面安了家，頭頂上就是一整座城。",  -- 2179
+        "迪菲亞兄弟會把舊礦坑改成了老巢，裡面大得能藏下一艘船。",  -- 2180
+        "挖了那麼多，最後成了迪菲亞的藏身處。",  -- 2181
+        "曾有位德魯伊來此，想藉翡翠夢境治癒大地。結果如何，這些洞穴就是答案。",  -- 2182
+        "乾旱的貧瘠之地下面竟有這麼多水。難怪有人覺得治癒可以從這裡開始。",  -- 2183
+        "阿魯高召來了狼人，牠們佔領了這座城堡。",  -- 2184
+        "銀松森林裡整整一座城堡，如今由狼人說了算。",  -- 2185
+        "這裡曾是伊露恩的神殿，後來被水和更糟的東西佔了去。",  -- 2186
+        "暮光之鎚偏挑一座沉沒的神殿聚會。他們從不選敞亮地方。",  -- 2187
+        "暴風城中心的監獄，竟被囚犯佔了。",  -- 2188
+        "想到正上方就是尋常的街道，真是奇怪。",  -- 2189
+        "地精在這裡失去了整座城。每一臺壞掉的機器都曾是某人的心血。",  -- 2190
+        "穴居怪從地下湧上來，而本該阻止牠們的東西卻毒害了整座城。",  -- 2191
+        "對野豬人來說，這些荊棘是聖物。我們就這麼闖進來，在他們眼裡是什麼樣？",  -- 2192
+        "傳說這些荊棘長在半神阿迦瑪甘倒下的地方。",  -- 2193
+        "又是野豬人的荊棘，其間還有亡者在蠢動。天譴軍團找到這兒來了。",  -- 2194
+        "有人在野豬人的聖地上喚起亡者。",  -- 2195
+        "血色十字軍起初是為了對抗天譴軍團。他們從什麼時候起，看誰都像天譴了？",  -- 2196
+        "這些廳堂宏偉得堪比任何禮拜堂。如今裡面宣講的又是什麼？",  -- 2197
+        "早在今日這些王國之前很久，泰坦就離開了這裡。從那以後，又有誰來過？",  -- 2198
+        "矮人一直在這裡挖掘，想弄清自己從何而來。",  -- 2199
+        "沙怒食人妖守著這座城，熬過的沙暴多得沒人數得清。",  -- 2200
+        "塔納利斯腹地的食人妖城市，沙漠至今沒能吞掉它。",  -- 2201
+        "對半人馬來說，這裡是聖地。他們的故事就從這下面開始。",  -- 2202
+        "如果古老的傳說不假，所有半人馬都是札爾塔和瑟萊德絲的後代。",  -- 2203
+        "阿塔萊食人妖為哈卡建起這座神廟。它沉入沼澤是有緣由的。",  -- 2204
+        "綠龍軍團讓此地沉了下去，至今仍在看守著它。",  -- 2205
+        "山腹裡竟有整整一座黑鐵矮人的城市。要多久才能認全裡面的路？",  -- 2206
+        "在這下面，黑鐵矮人不管願不願意，都得聽命於拉格納羅斯。",  -- 2207
+        "獸人和黑龍，全都想要同一座山。",  -- 2208
+        "在這上面，雷德·黑手自稱大酋長。可不是每個獸人都認。",  -- 2209
+        "這裡曾是夜精靈的城市。如今巨魔和薩特霸佔著殘垣。",  -- 2210
+        "那麼多古老的學問，如今廢墟裡卻立起了一位巨魔國王。",  -- 2211
+        "凱爾達隆地下的通靈學校。什麼人會報名上這種課？",  -- 2212
+        "這片土地曾屬於巴羅夫家族。看到如今這樣，他們會怎麼說？",  -- 2213
+        "這裡曾是座鮮活的城市。阿薩斯讓它再也活不過來。",  -- 2214
+        "城裡有些地方還在燃燒。有些故事不會結束，只是悶燒著。",  -- 2215
+        "滿眼烈火，而拉格納羅斯就在正中央。",  -- 2216
+        "黑龍可不會客客氣氣地讓出巢穴。",  -- 2217
+        "黑暗中潛伏的東西又少了一個。",  -- 2218
+        "牠守的究竟是什麼，又是為了誰？",  -- 2219
+        "會有人想念牠嗎？",  -- 2220
+        "牠的故事到此為止。可又是怎麼開始的呢？",  -- 2221
+        "%s。值得好好看看。",  -- 2222
+        "%s。把這裡當家的會是誰，他們過得慣嗎？",  -- 2223
+        "%s。眼睛放亮些：每個地方都有自己的麻煩。",  -- 2224
+        "%s。像這樣的地方，流傳著什麼故事呢？",  -- 2225
+        "「%s」，辦成了。這可不是跑跑腿的活兒。",  -- 2226
+        "「%s」總算了結。付出的代價值得嗎？",  -- 2227
+        "「%s」，完成了。有人今天能過得舒心些了。",  -- 2228
+        "「%s」，辦成了。不知他們往後會怎樣。",  -- 2229
+        "這樣一來，我的日誌裡這種魚有%d條了。",  -- 2230
+        "我日誌裡的第一條是在這兒釣到的：%s。",  -- 2231
+        "這種魚我最重的紀錄仍是%s，釣獲地點：%s。",  -- 2232
+        "到這片水域以來，這種已經%d條了。",  -- 2233
+        "從開始釣到現在跑了%d條。這條沒跑掉。",  -- 2234
+        "日誌裡的第%d次收穫。",  -- 2235
+        "%s，%s。",  -- 2236
+        "%s。",  -- 2237
+        "我的日誌又添了一個新品種。",  -- 2238
+        "我之前的最好成績是%s。",  -- 2239
+        "從我開始記數以來，這樣的發現有%d次了。",  -- 2240
+        "%s倒下了。",  -- 2241
+        "又是%s。這是第%d次了。",  -- 2242
+        "這一仗我熟。這是第%d次了。",  -- 2243
+        "今天早些時候",  -- 2244
+        "昨天",  -- 2245
+        "幾天前",  -- 2246
+        "大約一週前",  -- 2247
+        "幾週前",  -- 2248
+        "幾個月前",  -- 2249
+        "又回到%s了。上次來是%s。",  -- 2250
+        "又是%s。我上次在這兒是%s。",  -- 2251
+        "又來了：%s。上次路過是%s。",  -- 2252
+        "又回到%s了。上次來是%s，那時我%d級。",  -- 2253
+        "又是%s。我上次在這兒是%s，%d級的時候。",  -- 2254
+        "那時我替這裡的人幹了不少活。",  -- 2255
+        "那時我替這裡的人幹了幾件活。",  -- 2256
+        "那時我替這裡的人幹了一件活。",  -- 2257
+        "還釣了好一陣子魚。",  -- 2258
+        "%s。我的日誌裡記著這裡的收穫：%d次。",  -- 2259
+        "%s：從我開始記數以來，在這兒辦成了%d件事。",  -- 2260
+        "角色獨白",  -- 2261
+        "你的角色偶爾會就釣到的東西、寶箱、地城首領、新到的地方、天氣變化或完成的任務說上幾句：用本族的腔調說出口，或是用平實的話在心裡想一想。只顯示在畫面上，絕不發到聊天裡，戰鬥中也不會出現。需要開啟敘事功能",  -- 2262
+        "吸收 %d",  -- 2263
+        "右側列表",  -- 2264
+        "中間逐個顯示",  -- 2265
+        "%d 次治療致命一擊",  -- 2266
+        "%d 次致命一擊",  -- 2267
+        "審判",  -- 2268
+        "高光時刻：位置",  -- 2269
+        "角色右側冷卻提示正上方的一塊區域：最新的緊挨提示，舊的向上移動並淡出；或在中間一次顯示一個",  -- 2270
+        "展示高光時刻的樣子和手感",  -- 2271
+        "故事目前只有英文。",  -- 2272
+        "故事已關閉：/cchud stories on（還需要開啟敘事功能）。",  -- 2273
+        "故事會等你脫離戰鬥。",  -- 2274
+        "這會兒想不起什麼故事。",  -- 2275
+        "故事已延後半小時。/cchud story 可以提前講一個。",  -- 2276
+        "故事：暫停、繼續，或現在講一個",  -- 2277
+        "故事：現在不要",  -- 2278
+        "還沒有顯示過可以標記的內容。",  -- 2279
+        "已標記：%s",  -- 2280
+        "目前對這個地方沒有更多想法了。",  -- 2281
+        "這個角色現在一個故事也沒聽過了。",  -- 2282
+        "故事試聽：開啟。故事會來得更快，步行時也會出現，每一條都會記下以便回看。/cchud storytest flag <備註> 標記最後一條；/cchud storytest off 結束試聽。",  -- 2283
+        "故事試聽：關閉。故事恢復平常的節奏。",  -- 2284
+        "故事試聽已開啟：/cchud storytest off 可結束。",  -- 2285
+        "暫停或繼續正在講的故事；沒有在講時，現在講一個",  -- 2286
+        "停下正在講的故事，並把故事延後半小時",  -- 2287
+        "試聽故事：來得更快，步行時也有，每條都會記下。here：現在想想這個地方；flag <備註>：標記最後一條；reset：全部重新聽一遍",  -- 2288
+        "從這些獎勵中選擇一個：",  -- 2289
+        "獎勵",  -- 2290
+        "再見",  -- 2291
+        "好的",  -- 2292
+        "接受",  -- 2293
+        "拒絕",  -- 2294
+        "需要的物品：",  -- 2295
+        "繼續",  -- 2296
+        "完成任務",  -- 2297
+        "請先選擇你的獎勵。",  -- 2298
+        "暫停",  -- 2299
+        "下一段",  -- 2300
+        "任務目標",  -- 2301
+        "%d點經驗",  -- 2302
+        "恢復",  -- 2303
+        "已收藏",  -- 2304
+        "已透過其他物品收藏",  -- 2305
+        "尚未收藏",  -- 2306
+        "外觀",  -- 2307
+        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2308
+        "正在查看你的收藏...",  -- 2309
+        "你的外觀方案已恢復原樣。",  -- 2310
+        "%s：已穿上 %d/%d 件。",  -- 2311
+        "有 %d 件無法用於此外觀方案。",  -- 2312
+        "1 個完整套裝",  -- 2313
+        "你擁有部件的套裝：1 個",  -- 2314
+        "%d 個完整套裝",  -- 2315
+        "你擁有部件的套裝：%d 個",  -- 2316
+        "你無法穿戴",  -- 2317
+        "缺少",  -- 2318
+        "全部 %d 件",  -- 2319
+        "%d/%d 件",  -- 2320
+        "缺少：%s",  -- 2321
+        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2322
+        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2323
+        "復原",  -- 2324
+        "顯示全部套裝",  -- 2325
+        "只看完整套裝",  -- 2326
+        "刪除自訂套裝%s？刪除後無法復原。",  -- 2327
+        "刪除",  -- 2328
+        "請先指向一個自訂套裝。",  -- 2329
+        "%s  刪除自訂套裝",  -- 2330
     },
 }
 TRANSLATIONS.esMX = TRANSLATIONS.esES      -- Latin American Spanish uses the same text

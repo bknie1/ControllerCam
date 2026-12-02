@@ -216,7 +216,7 @@ local LAYOUT = {
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
         { head = "Conversations", "questTalk" },
-        { head = "Map", "mapCoords", "dungeonMaps", "dungeonMapIcons" },
+        { head = "Map", "mapCoords", "dungeonMaps", "dungeonMapIcons", "dungeonMapsInline" },
     } },
     { page = "Flights", groups = {
         { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy" },

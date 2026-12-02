@@ -1607,11 +1607,15 @@ Mapa de %s, %s
 El mapa del propio juego
 Mapa del mundo
 Mazmorras
+Visto caer %d veces
 Misión %d
 Jefes
+Aún no se ha visto caer nada
 Misiones
 Todas las mazmorras
 Pulsa para ver su mapa
+Mazmorras en la lista de mapas del juego (experimental)
+experimental: añade las mazmorras al menú de mapas del propio juego, la lista que abre cada paso de la ruta del mapa del mundo, bajo sus zonas (la de Kalimdor muestra entonces también sus mazmorras). Espera hasta que hayas abierto una de esas listas una vez con el HUD cargado. Si el juego empieza a rechazar cosas después de usarlo, desactívalo y avisa
 %d%% de venderse
 Se va seguro (%d%%)
 Eso se vende solo (%d%%)

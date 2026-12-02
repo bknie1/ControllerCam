@@ -27399,9 +27399,9 @@ class DungeonMaps(unittest.TestCase):
             local script = WorldMapFrame.scripts[open and "OnShow" or "OnHide"]
             if script then script(WorldMapFrame) end
         end
-        function mock.fire(event)
+        function mock.fire(event, ...)
             for _, f in ipairs(mock.frames) do
-                if f.events and f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event) end
+                if f.events and f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event, ...) end
             end
         end
     """
@@ -27699,27 +27699,141 @@ class DungeonMaps(unittest.TestCase):
         self.assertIn("ways in found 1, icons true", M.Describe())
         self.assertEqual(e.errors(), [])
 
-    def test_bosses_and_quests_show_beside_a_map_only_when_there_are_some(self):
+    def test_bosses_you_defeat_are_listed_with_the_drops_the_field_guide_saw(self):
         e = self.env()
         M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
         e.mock.openMap(True)
-        M.Show("rfc", 1, "test")
-        self.assertFalse(M.view.side.shown)
+        M.Show("wc", 1, "test")
+        self.assertFalse(M.view.side.shown)                                       # nothing defeated: no column
         art_wide = M.view.art.width
-        d = D.byKey.rfc
-        d.bosses = e.lua.eval('{ { name = "Taragaman the Hungerer", loot = { 14148, 14149 } } }')
-        d.quests = e.lua.eval("{ 5722, 5761 }")
-        e.mock.questTitles = e.lua.table_from({5722: "Searching for the Lost Satchel"})
-        e.mock.questsDone = e.lua.table_from({5722: True})
+        e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)              # outside a dungeon: not one of ours
+        self.assertIsNone(e.db.dungeonBosses.wc)
+        self.enter(e, 43, "Wailing Caverns")
+        e.mock.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 0)                # lost: not remembered
+        e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+        e.mock.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 1)
+        e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)              # again: one boss, two kills
+        bosses = [(b.name, b.id, b.kills) for b in e.db.dungeonBosses.wc.values()]
+        self.assertEqual(bosses, [("Lady Anacondra", 585, 2), ("Lord Cobrahn", 586, 1)])
+        e.ns.Bestiary = None                                                      # the field guide not loaded
         M.Draw()
-        self.assertTrue(M.view.side.shown)
         texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
-        self.assertEqual(texts, ["Bosses", "Taragaman the Hungerer", "Quests",
-                                 "Searching for the Lost Satchel  (done)", "Quest 5761"])
+        self.assertEqual(texts, ["Bosses", "Lady Anacondra", "Nothing seen to drop yet", "Lord Cobrahn",
+                                 "Nothing seen to drop yet"])
+        e.lua.execute("""
+            ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
+                if name == "Lady Anacondra" then return { { id = 5404, count = 3 }, { 6446, 1 } }, 4 end
+            end }""")
+        M.Draw()
+        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
+        self.assertEqual(texts, ["Bosses", "Lady Anacondra", "Lord Cobrahn", "Nothing seen to drop yet"])
         icons = [i for i in M.view.side.loot.values() if i.shown]
-        self.assertEqual([i.item for i in icons], [14148, 14149])
-        self.assertEqual(icons[0].art.texture, 1000 + 14148)
+        self.assertEqual([(i.item, i.count) for i in icons], [(5404, 3), (6446, 1)])   # most seen first, as given
+        self.assertEqual(icons[0].art.texture, 1000 + 5404)
         self.assertLess(M.view.art.width, art_wide)                               # the map makes room
+        D.byKey.wc.quests = e.lua.eval("{ 914, 1491 }")                          # quests, when a source gives them
+        e.mock.questTitles = e.lua.table_from({914: "Leaders of the Fang"})
+        e.mock.questsDone = e.lua.table_from({914: True})
+        M.Draw()
+        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
+        self.assertEqual(texts[-3:], ["Quests", "Leaders of the Fang  (done)", "Quest 1491"])
+        self.assertIn("bosses remembered: wc 2; ENCOUNTER_END heard 5, remembered 3", M.BossReport())
+        self.assertEqual(e.errors(), [])
+
+    def test_the_bosses_kept_are_cleaned(self):
+        e = self.env(db="{ enabled = true, asked = true, screenAsked = true, dungeonBosses = {"
+                        " wc = { { name = 'Lady Anacondra', id = 585, kills = 2 }, { name = '' }, { kills = 3 } },"
+                        " nowhere = { { name = 'Somebody' } }, rfc = {} }, dungeonMapMenu = { tag = 7, path = 'yes' } }")
+        kept = e.db.dungeonBosses
+        self.assertEqual([(b.name, b.id, b.kills) for b in kept.wc.values()], [("Lady Anacondra", 585, 2)])
+        self.assertIsNone(kept.nowhere)
+        self.assertIsNone(kept.rfc)
+        self.assertIsNone(e.db.dungeonMapMenu.tag)
+        self.assertIsNone(e.db.dungeonMapMenu.path)
+
+    MENU = """
+        mock.modified = {}
+        local desc = { GetTag = function() return "MENU_TEST_NAVBAR" end }
+        mock.openMenu = nil
+        local manager = { GetOpenMenu = function() return mock.openMenu end }
+        Menu = { GetManager = function() return manager end,
+                 ModifyMenu = function(tag, fn) mock.modified[tag] = fn end }
+        mock.menuFrame = { GetMenuDescription = function() return desc end }
+        local arrow = CreateFrame("Button", nil, mock.crumbs.continent)
+        arrow.IsMenuOpen = function() return mock.arrowOpen == true end
+        mock.crumbs.continent.MenuArrowButton = arrow
+        mock.crumbs.continent:SetText("Kalimdor")
+        mock.arrow = arrow
+        function mock.root()
+            local r = { made = {} }
+            function r:CreateDivider() self.made[#self.made + 1] = { "divider" } end
+            function r:CreateTitle(text) self.made[#self.made + 1] = { "title", text } end
+            function r:CreateButton(text, fn) self.made[#self.made + 1] = { "button", text, fn } end
+            return r
+        end
+    """
+
+    def menu_env(self):
+        e = self.env()
+        e.lua.eval("function(mock) " + self.MENU + " end")(e.mock)
+        return e
+
+    def test_the_maps_own_list_has_its_tag_read_and_nothing_written(self):
+        e = self.menu_env()
+        M = e.ns.DungeonMaps
+        step = e.mock.crumbs.continent
+        before = sorted(str(k) for k in step.keys())
+        e.mock.openMap(True)
+        e.mock.openMenu = e.lua.table()                                          # someone else's menu, no tag
+        e.update(1)
+        self.assertIsNone(e.db.dungeonMapMenu.tag)
+        e.mock.openMenu = e.mock.menuFrame                                        # the path's own, opened from Kalimdor
+        e.mock.arrowOpen = True
+        e.update(1)
+        self.assertEqual((e.db.dungeonMapMenu.tag, e.db.dungeonMapMenu.path), ("MENU_TEST_NAVBAR", True))
+        self.assertEqual(len(list(e.mock.modified.keys())), 0)                   # switched off: only read
+        self.assertEqual(sorted(str(k) for k in step.keys()), before)            # nothing written on the game's step
+        self.assertIn("tag kept MENU_TEST_NAVBAR (from the path); inline false", M.MenuReport())
+        self.assertEqual(e.errors(), [])
+
+    def test_switched_on_the_dungeons_join_the_maps_own_list(self):
+        e = self.menu_env()
+        M = e.ns.DungeonMaps
+        e.mock.openMap(True)
+        e.mock.openMenu, e.mock.arrowOpen = e.mock.menuFrame, True
+        e.update(1)
+        e.cmd("dungeonmenu on")
+        add = e.mock.modified["MENU_TEST_NAVBAR"]
+        self.assertIsNotNone(add)
+        root = e.mock.root()
+        add(e.mock.arrow, root)                                                   # the game builds Kalimdor's list
+        made = [tuple(m.values()) for m in root.made.values()]
+        self.assertEqual(made[0], ("divider",))
+        self.assertEqual(made[1], ("title", "Dungeons"))
+        names = [m[1] for m in made[2:]]
+        self.assertEqual(names, sorted(names))
+        self.assertIn("Wailing Caverns", names)
+        self.assertIn("Blackmaw Hold", names)
+        self.assertNotIn("The Deadmines", names)
+        self.assertEqual(names.count("Blackrock Depths"), 0)                      # (Eastern Kingdoms)
+        pick = next(m for m in made[2:] if m[1] == "Wailing Caverns")
+        pick[2]()
+        self.assertEqual(M.key, "wc")
+        e.cmd("dungeonmenu off")                                                  # off: the game's list as it was
+        root = e.mock.root()
+        add(e.mock.arrow, root)
+        self.assertEqual(len(list(root.made.keys())), 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_names_what_is_no_longer_the_games_own(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.assertEqual(M.MapTaint(), "the game cannot say who wrote a value")
+        e.lua.execute("issecurevariable = function(t, k) if t == WorldMapFrame and k == 'mapID' then"
+                      " return false, 'SomeAddon' end return true end")
+        self.assertIn("not the game's own: WorldMapFrame.mapID (SomeAddon)", M.MapTaint())
+        e.lua.execute("issecurevariable = function() return true end")
+        self.assertTrue(M.MapTaint().endswith("all the game's own"))
         self.assertEqual(e.errors(), [])
 
     def test_the_debug_report_says_what_the_games_adventure_guide_offers(self):

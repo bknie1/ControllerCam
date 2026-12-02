@@ -1607,11 +1607,15 @@ Mappa di %s, %s
 La mappa del gioco stesso
 Mappa del mondo
 Spedizioni
+Visto cadere %d volte
 Missione %d
 Boss
+Ancora nulla visto cadere
 Missioni
 Tutte le spedizioni
 Clicca per la sua mappa
+Spedizioni nell'elenco delle mappe del gioco (sperimentale)
+sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
