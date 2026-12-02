@@ -25359,7 +25359,8 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(W.shown, 7)
         self.assertTrue(f.shown)                                     # changed while open: it stays open
         e.cmd("guidetext 100")                                       # yours to set: as small as the window's
-        self.assertEqual((f.page.scale, W.shown), (1, 15))
+        self.assertEqual((f.page.scale, W.shown), (1, 14))
+        self.assertGreater(W.ruleY, W.RULE_Y)                         # (the title's room, as large as its words)
         self.assertLessEqual(f.page.width, W.MOST_WIDE)              # a wide screen: the page stays a page
         e.cmd("guidetext 900")
         self.assertEqual(e.db.guideFullText, 2.4)
@@ -25855,7 +25856,14 @@ class FieldJournal(unittest.TestCase):
         mark = len(e.mock.printed)
         e.update(4)
         self.assertNotIn("[Field Guide]", self.said(e, mark))       # a new kind of Defias: on the journal's page only
-        self.assertEqual(e.db.journal.news[1].key, "n:95")
+        self.assertNotEqual(e.db.journal.news[1].key, "n:95")       # (nor a row of its own: it is a Defias)
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        names = [r.name.text for r in W.rows.values() if r.shown]
+        self.assertEqual(names.count("Defias Brotherhood"), 1)       # each entry once, at its latest
+        self.assertNotIn("Defias Pillager", names)                    # its kinds under its name
+        self.assertLessEqual(W.rows[1].sub.width, W.listWide - 52)    # cut to the list: never into the entry
+        self.assertFalse(W.rows[1].sub.wordWrap)
         e.lua.execute('LOOT_FROM = nil')
         self.defeat(e, 40, name="Bloodsail Swabby", npc=1563)        # a reputation it changed is its kin's
         e.mock.fire("CHAT_MSG_COMBAT_FACTION_CHANGE", "Your Booty Bay reputation has decreased by 25.")

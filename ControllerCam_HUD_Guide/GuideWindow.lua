@@ -44,7 +44,7 @@ W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
 local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above the rows and below them
 local WIDTH, HEIGHT = 860, 480                 -- as a window, at least (tall enough for the longest entry)
 W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 16, 128, 66   -- the pages' tabs, down the left edge, from under the rule
-W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 18, 8 -- a tab's height (less on a short page), and between the parts
+W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 16, 8 -- a tab's height (less on a short page), and between the parts
 W.PART_WIDE, W.PART_TALL = 0.65, 0.7           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
 W.MARGIN = 22                                  -- room between the words and the page's edges
@@ -219,6 +219,9 @@ local function Build()
         r.sub = ns.FontString(r, 8, "LEFT")
         r.sub:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 10, 1)
         r.sub:SetTextColor(unpack(W.ink.muted))
+        for _, fs in ipairs({ r.name, r.sub }) do
+            if fs.SetWordWrap then fs:SetWordWrap(false) end
+        end
         W.Plain(r.name)
         W.Plain(r.sub)
         r:SetScript("OnEnter", ns.Protect(function(self) if self.at then W:Choose(self.at) end end))
@@ -323,6 +326,13 @@ end
 -- The frame's size and the page's: a window over most of the screen, or the whole screen with everything on
 -- the page drawn larger, at the size set. The tabs down the left, then the list (as many rows as the page is tall
 -- for), the spine, and the chosen one's entry.
+-- How tall a text is drawn (at least its size at the text size set, where the game cannot say)
+local function Tall(fs, least)
+    local ok, v = pcall(fs.GetStringHeight, fs)
+    v = ok and ns.Plain(v)
+    return math.max(type(v) == "number" and v or 0, least)
+end
+
 function W:Layout()
     self:Ink()
     if not frame then return end
@@ -352,13 +362,19 @@ function W:Layout()
     end
     frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
     self.full, self.wide, self.tall, self.zoom = full, pw, ph, zoom
+    -- the title and the line under it: as tall as the words are drawn (a larger text size takes more room), and
+    -- everything under the rule moved down by as much
+    local ts = (ns.db and tonumber(ns.db.textScale)) or 1
+    local ruleY = math.max(W.RULE_Y, math.ceil(14 + Tall(frame.title, 15 * ts) + 5 + Tall(frame.summary, 9 * ts) + 10))
+    local top, tabsTop = TOP + ruleY - W.RULE_Y, W.TABS_TOP + ruleY - W.RULE_Y
+    self.ruleY = ruleY
     -- the tabs: as tall as there is room for
     local gaps = 0
     for _, p in ipairs(W.PAGES) do if W.GAP_BEFORE[p] then gaps = gaps + 1 end end
-    local tall = math.floor((ph - W.TABS_TOP - 40 - gaps * W.TAB_GAP) / #W.PAGES)   -- (clear of the hints at the foot)
+    local tall = math.floor((ph - tabsTop - 40 - gaps * W.TAB_GAP) / #W.PAGES)   -- (clear of the hints at the foot)
     tall = ns.Clamp(tall, W.TAB_LEAST, W.TAB_TALL)
     self.tabTall = tall
-    local y = W.TABS_TOP
+    local y = tabsTop
     for _, p in ipairs(W.PAGES) do
         if W.GAP_BEFORE[p] then y = y + W.TAB_GAP end
         local t = W.tabs[p]
@@ -369,41 +385,43 @@ function W:Layout()
     end
     local left = W.TABS_X + W.TABS_WIDE + 12                       -- where the list begins
     frame.edge:ClearAllPoints()
-    frame.edge:SetPoint("TOPLEFT", page, "TOPLEFT", left - 6, -W.TABS_TOP)
-    frame.edge:SetHeight(math.max(1, y - W.TABS_TOP))
+    frame.edge:SetPoint("TOPLEFT", page, "TOPLEFT", left - 6, -tabsTop)
+    frame.edge:SetHeight(math.max(1, y - tabsTop))
     self.tabsEnd = y
     local list = ns.Clamp(math.floor((pw - left) * 0.42), 260, 400)
     self.left, self.listWide = left, list
-    self.shown = math.max(3, math.floor((ph - TOP - FOOT) / ROW))
+    self.shown = math.max(3, math.floor((ph - top - FOOT) / ROW))
     for i = 1, self.shown do
         local r = W.Row(i)
         r:ClearAllPoints()
-        r:SetPoint("TOPLEFT", page, "TOPLEFT", left, -TOP - (i - 1) * ROW)
+        r:SetPoint("TOPLEFT", page, "TOPLEFT", left, -top - (i - 1) * ROW)
         r:SetWidth(list)
+        r.name:SetWidth(list - 52)                                 -- (one line each, cut short: never into the entry)
+        r.sub:SetWidth(list - 52)
     end
     for i = self.shown + 1, #self.rows do self.rows[i]:Hide() end
     frame.letters:ClearAllPoints()
-    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -W.RULE_Y - 7)
+    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -ruleY - 7)
     frame.count:ClearAllPoints()
-    frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -TOP - self.shown * ROW - 2)
+    frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -top - self.shown * ROW - 2)
     local x = left + list + 28
     local wide = pw - x - W.MARGIN
     self.x, self.detailWide = x, wide
     frame.spine:ClearAllPoints()
-    frame.spine:SetPoint("TOPLEFT", page, "TOPLEFT", x - 19, -TOP + 8)
+    frame.spine:SetPoint("TOPLEFT", page, "TOPLEFT", x - 19, -top + 8)
     frame.spine:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", x - 19, FOOT - 70)
     frame.rule:ClearAllPoints()
-    frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN - 6, -W.RULE_Y)
-    frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -(W.MARGIN - 6), -W.RULE_Y)
+    frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN - 6, -ruleY)
+    frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -(W.MARGIN - 6), -ruleY)
     -- the title's paper: down to the rule (filling the screen, from the top of the screen to the page's rule)
-    frame.head:SetHeight(full and ((sh - ph * zoom) / 2 + W.RULE_Y * zoom) or W.RULE_Y)
+    frame.head:SetHeight(full and ((sh - ph * zoom) / 2 + ruleY * zoom) or ruleY)
     frame.bigIcon:ClearAllPoints()
-    frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -TOP)
+    frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -top)
     frame.name:SetWidth(wide - 58)
     self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)
     if frame.model then
         frame.model:ClearAllPoints()
-        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.MARGIN, -TOP - 56)
+        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.MARGIN, -top - 56)
         frame.model:SetSize(self.modelSize, self.modelSize)
     end
     frame.empty:ClearAllPoints()

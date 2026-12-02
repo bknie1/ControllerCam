@@ -429,13 +429,14 @@ function B.Kill(key, how)
         local c = B.credited[e.name]
         if c and GetTime() - c.at < B.SAME_DEATH then c.n = c.n + 1 else B.credited[e.name] = { n = 1, at = GetTime() } end
     end
-    -- what that taught you: on the journal's page for this kind; in chat for its kin as a whole (or for it, alone
-    -- of its kind), with how many have been defeated
+    -- what that taught you, on the journal's page and in chat, with how many have been defeated: for its kin as a
+    -- whole, or for it, alone of its kind
     local page = B.FAUNA[e.tid or 0] and "fauna" or "bestiary"
     local now = B.Step(key)
     local kin = B.KinOf(key)
-    for step = was + 1, now do J.News(page, key, step, kin ~= nil, nil, e.kills) end
-    if kin then
+    if not kin then                                          -- (one with kin: its kin's news is its own)
+        for step = was + 1, now do J.News(page, key, step, false, nil, e.kills) end
+    else
         local total = kin.kills + e.kills
         local told = J.Data().kin                            -- (each step of a kin told once)
         for step = (told[kin.word] or 0) + 1, B.StepAt(B.STEPS_KIN, total) do

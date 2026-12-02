@@ -360,13 +360,16 @@ end
 
 S.journal = {
     List = function()
-        local out = {}
-        local me = J.Me()
+        -- each entry once, at the latest it learned (newest first); a creature with kin goes under its kin's name
+        -- (the kin's own rows), and who learned it is said on its page, not here
+        local out, had = {}, {}
         for i, n in ipairs(J.Data().news) do
             local name, what = S.NewsWords(n)
-            if name then
+            local own = n.page ~= "places" and not n.note and B.KinOf(n.key)
+            local id = name and (n.page == "places" and "p:" or "c:") .. name
+            if name and not own and not had[id] then
+                had[id] = true
                 local sub = what .. "     " .. J.Day(n.at)
-                if n.who and n.who ~= me then sub = sub .. "     " .. L["by %s"]:format(J.Short(n.who)) end
                 local icon = S.PLACE_ICON
                 if n.page ~= "places" then
                     local e = B.Get(n.key)
@@ -382,6 +385,7 @@ S.journal = {
         local page = S[n.page]
         local d = page and page.Detail({ key = n.key, icon = row.icon })
         if not d then return nil end
+        if type(n.note) == "string" and n.note:find("^kin:") then d.name = row.name end   -- (a kin: by its name)
         local said = L["Learned %s by %s."]:format(J.Day(n.at), J.Short(n.who))
         d.facts = Muted(said) .. (d.facts and ("\n" .. d.facts) or "")
         return d
