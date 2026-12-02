@@ -71,6 +71,11 @@ M.JOURNAL = {                  -- the game's Adventure Guide, looked for (debug 
     "EJ_GetInstanceForMap", "EJ_SelectInstance", "EJ_GetEncounterInfoByIndex", "EJ_GetLootInfoByIndex",
 }
 M.JOURNAL_C = { "GetLootInfoByIndex", "GetDungeonEntrancesForMap", "GetEncountersOnMap", "GetInstanceForGameMap" }
+M.GUIDE_LOOT = 600             -- the guide's loot rows read, at most, per dungeon
+M.GUIDE_LIST = 200             -- the guide's own list of dungeons, read this far at most
+M.GUIDE_TRIES = 3              -- times a dungeon's loot is asked for while the guide still has none to give
+M.SCROLL = 3                   -- rows the bosses' column moves a turn of the wheel
+M.SEEN = "Interface\\RaidFrame\\ReadyCheck-Ready"   -- the tick on a drop you have seen
 
 ns.RegisterSetting({
     key = "dungeonMapsInline", kind = "boolean", default = false, command = "dungeonmenu", section = "Quests, chat and map",
@@ -492,6 +497,12 @@ local function Build()
     view.side:SetPoint("TOPRIGHT", view, "TOPRIGHT", -M.EDGE, -(M.BAR + M.EDGE))
     view.side:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, M.EDGE + 12)
     view.side:SetWidth(M.SIDE)
+    if view.side.SetClipsChildren then view.side:SetClipsChildren(true) end
+    view.side.content = CreateFrame("Frame", nil, view.side)       -- (moved up and down by the wheel when long)
+    view.side.content:SetPoint("TOPLEFT", view.side, "TOPLEFT", 0, 0)
+    view.side.content:SetSize(M.SIDE, 1)
+    view.side.offset = 0
+    view.side:SetScript("OnMouseWheel", ns.Protect(function(_, delta) M.ScrollSide(delta) end))
     view.side.rows, view.side.loot = {}, {}
     view.side:Hide()
     view:Hide()
@@ -544,39 +555,48 @@ local function SideRow(i, indent, text, r, g, b)
     local side = view.side
     local row = side.rows[i]
     if not row then
-        row = ns.FontString(side, 9, "LEFT")
+        row = ns.FontString(side.content, 9, "LEFT")
         side.rows[i] = row
     end
     row:ClearAllPoints()
-    row:SetPoint("TOPLEFT", side, "TOPLEFT", indent, -side.y)
+    row:SetPoint("TOPLEFT", side.content, "TOPLEFT", indent, -side.y)
     row:SetText(text)
     row:SetTextColor(r, g, b)
     row:Show()
     side.y = side.y + M.ROW
 end
 
-local function LootIcon(i, id, x, count)
+-- A drop: the game's own item tooltip, then whether you have seen it drop. One from the game's Adventure Guide that
+-- you have seen drop carries a tick (the tooltip says the same in words)
+local function LootIcon(i, id, x, count, guide)
     local side = view.side
     local icon = side.loot[i]
     if not icon then
-        icon = CreateFrame("Button", nil, side)
+        icon = CreateFrame("Button", nil, side.content)
         icon:SetSize(M.LOOT - 2, M.LOOT - 2)
         icon.art = icon:CreateTexture(nil, "ARTWORK")
         icon.art:SetAllPoints(icon)
+        icon.seen = icon:CreateTexture(nil, "OVERLAY")
+        icon.seen:SetSize(11, 11)
+        icon.seen:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 2, -2)
+        icon.seen:SetTexture(M.SEEN)
         icon:SetScript("OnEnter", ns.Protect(function(self)
             Tip(self, function(tip)
                 tip:SetItemByID(self.item)
-                if self.count then tip:AddLine(L["Seen to drop %d times"]:format(self.count), 0.86, 0.7, 0.42) end
+                if self.guide then tip:AddLine(L["In the game's Adventure Guide"], 0.62, 0.66, 0.74) end
+                if self.count then tip:AddLine(L["Seen to drop %d times"]:format(self.count), 0.86, 0.7, 0.42)
+                elseif self.guide then tip:AddLine(L["Not seen to drop yet"], 0.62, 0.66, 0.74) end
             end)
         end))
         icon:SetScript("OnLeave", ns.Protect(Untip))
         side.loot[i] = icon
     end
-    icon.item, icon.count = id, count
+    icon.item, icon.count, icon.guide = id, count, guide or nil
     local ok, art = Call(C_Item and C_Item.GetItemIconByID, id)
     icon.art:SetTexture(ok and ns.Plain(art) or 134400)                -- (the game's question mark, not known yet)
+    if guide and count then icon.seen:Show() else icon.seen:Hide() end
     icon:ClearAllPoints()
-    icon:SetPoint("TOPLEFT", side, "TOPLEFT", x, -side.y)
+    icon:SetPoint("TOPLEFT", side.content, "TOPLEFT", x, -side.y)
     icon:Show()
 end
 
@@ -645,13 +665,230 @@ function M.Boss(id, name, success)
     return true
 end
 
+---------------------------------------------------------------------------
+-- The game's own Adventure Guide: which of its dungeons is which of ours, its bosses and their loot. Read only:
+-- its window is never opened, and its loot is read only while that window is closed and out of a fight (reading
+-- loot means choosing a dungeon in it; what it had chosen is put back). This client's guide may know only some
+-- dungeons; what it does not know, you learn by playing (bosses you defeat, drops the field guide sees).
+---------------------------------------------------------------------------
+M.guide, M.guideHeard = {}, {}
+
+local function Fight()
+    local ok, yes = Call(InCombatLockdown)
+    return ok and yes == true
+end
+
+-- A call that returns many values: { ok, ... }
+local function Pack(fn, ...)
+    if type(fn) ~= "function" then return { false } end
+    return { pcall(fn, ...) }
+end
+
+local function GuideRec(d)
+    M.guide[d.key] = M.guide[d.key] or { bosses = {}, loot = 0, tries = 0 }
+    return M.guide[d.key]
+end
+
+-- Ours for one of the guide's dungeons: by the game's number for the place, else by its name
+function M.GuideDungeon(jid, name)
+    jid = tonumber(ns.Plain(jid))
+    local d
+    if jid then
+        local r = Pack(_G.EJ_GetInstanceInfo, jid)
+        local place = r[1] and tonumber(ns.Plain(r[11]))
+        d = place and D.byInstance[place]
+        if not d and r[1] and name == nil then name = ns.Plain(r[2]) end
+    end
+    if not d and type(name) == "string" and name ~= "" then
+        for _, each in ipairs(D.list) do
+            if each.name == name or M.Name(each) == name then d = each; break end
+        end
+    end
+    return d, jid
+end
+
+local function Found(d, jid, from)
+    if not (d and jid) then return end
+    local g = GuideRec(d)
+    if g.id then return end
+    g.id, g.from = jid, from
+end
+
+-- Which of the guide's dungeons is which of ours: from the ways in it marks on our zones, from its own list, and
+-- (from inside) from the map you stand on. Once a session; inside a dungeon, again for that one
+function M.GuideScan()
+    if not M.guideScanned then
+        M.guideScanned = true
+        local C = _G.C_EncounterJournal
+        for zone in pairs(D.byZone) do
+            local ok, list = Call(type(C) == "table" and C.GetDungeonEntrancesForMap, zone)
+            for _, e in ipairs(ok and type(list) == "table" and list or {}) do
+                if type(e) == "table" then
+                    local d, jid = M.GuideDungeon(e.journalInstanceID, ns.Plain(e.name))
+                    Found(d, jid, "ways in")
+                end
+            end
+        end
+        for _, raid in ipairs({ false, true }) do
+            for i = 1, M.GUIDE_LIST do
+                local r = Pack(_G.EJ_GetInstanceByIndex, i, raid)
+                local jid = r[1] and tonumber(ns.Plain(r[2]))
+                if not jid then break end
+                local place = tonumber(ns.Plain(r[12]))
+                local d = place and D.byInstance[place] or M.GuideDungeon(jid, ns.Plain(r[3]))
+                Found(d, jid, "its list")
+            end
+        end
+    end
+    local here = M.Here()
+    if here and not GuideRec(here).id then
+        local okM, map = Call(C_Map and C_Map.GetBestMapForUnit, "player")
+        local ok, jid = Call(_G.EJ_GetInstanceForMap, okM and ns.Plain(map))
+        Found(here, ok and tonumber(ns.Plain(jid)), "inside")
+    end
+end
+
+-- The guide's bosses for a dungeon, in its order: { name, journal (its encounter number), encounter (the number
+-- the game's ENCOUNTER_END gives), loot = { itemID, ... } }
+function M.GuideBosses(d)
+    M.GuideScan()
+    local g = GuideRec(d)
+    if not g.id or g.bossesRead then return g end
+    g.bossesRead = true
+    for i = 1, M.BOSSES * 2 do
+        local r = Pack(_G.EJ_GetEncounterInfoByIndex, i, g.id)
+        local name = r[1] and r[2]
+        if name == nil or ns.IsSecret(name) then break end
+        name = ns.Plain(name)
+        if type(name) == "string" and name ~= "" and #g.bosses < M.BOSSES then
+            g.bosses[#g.bosses + 1] = { name = name, journal = tonumber(ns.Plain(r[4])),
+                                        encounter = tonumber(ns.Plain(r[8])), loot = {} }
+        end
+    end
+    return g
+end
+
+-- The guide's loot for a dungeon, shared out to its bosses. Its window closed and out of a fight only; the dungeon,
+-- the loot filters and the tier it had chosen are put back after
+function M.GuideLoot(d)
+    local g = M.GuideBosses(d)
+    if not g.id or g.lootRead or #g.bosses == 0 then return g end
+    local C = _G.C_EncounterJournal
+    if not (type(C) == "table" and type(C.GetLootInfoByIndex) == "function"
+            and type(_G.EJ_SelectInstance) == "function") then
+        g.lootRead = true
+        return g
+    end
+    if Fight() then M.guideHeard.fight = (M.guideHeard.fight or 0) + 1; return g end
+    if Shown(_G.EncounterJournal) then M.guideHeard.open = (M.guideHeard.open or 0) + 1; return g end
+    g.tries = g.tries + 1
+    local tier = Pack(_G.EJ_GetCurrentTier)
+    local filter = Pack(_G.EJ_GetLootFilter)
+    local slot = Pack(C.GetSlotFilter)
+    local byJournal = {}
+    for _, b in ipairs(g.bosses) do
+        b.loot, b.had = {}, {}
+        if b.journal then byJournal[b.journal] = b end
+    end
+    local read = 0
+    if Call(_G.EJ_SelectInstance, g.id) then
+        Call(_G.EJ_ResetLootFilter)
+        Call(C.ResetSlotFilter)
+        local okN, n = Call(_G.EJ_GetNumLoot)
+        n = okN and tonumber(ns.Plain(n)) or 0
+        for i = 1, math.min(n, M.GUIDE_LOOT) do
+            local ok, info = Call(C.GetLootInfoByIndex, i)
+            local item = ok and type(info) == "table" and tonumber(ns.Plain(info.itemID))
+            local b = item and byJournal[tonumber(ns.Plain(info.encounterID))]
+            if b and not b.had[item] and #b.loot < M.LOOT_SHOWN then
+                b.had[item] = true
+                b.loot[#b.loot + 1] = item
+                read = read + 1
+            end
+        end
+    end
+    -- what the guide had chosen, put back
+    if filter[1] and filter[2] ~= nil then Call(_G.EJ_SetLootFilter, filter[2], filter[3]) end
+    if slot[1] and slot[2] ~= nil then Call(C.SetSlotFilter, slot[2]) end
+    if tier[1] and tier[2] ~= nil then Call(_G.EJ_SelectTier, tier[2]) end
+    local ej = _G.EncounterJournal
+    local was = type(ej) == "table" and tonumber(rawget(ej, "instanceID"))
+    if was then Call(_G.EJ_SelectInstance, was) end
+    g.loot = read
+    g.lootRead = read > 0 or g.tries >= M.GUIDE_TRIES
+    return g
+end
+
+-- Every dungeon read from the guide (the debug report: one /reload says what this client's guide knows)
+function M.GuideReport()
+    M.GuideScan()
+    local found, bosses, loot, withLoot, from, each = 0, 0, 0, 0, {}, {}
+    for _, d in ipairs(D.list) do
+        local g = M.GuideLoot(d)
+        if g.id then
+            found = found + 1
+            from[g.from] = (from[g.from] or 0) + 1
+            bosses = bosses + #g.bosses
+            loot = loot + (g.loot or 0)
+            if (g.loot or 0) > 0 then withLoot = withLoot + 1 end
+            each[#each + 1] = ("%s %d: %d/%d"):format(d.key, g.id, #g.bosses, g.loot or 0)
+        end
+    end
+    local ways, maps = 0, 0
+    for zone in pairs(D.byZone) do
+        local n = #M.GameWays(zone)
+        if n > 0 then ways, maps = ways + n, maps + 1 end
+    end
+    local how = {}
+    for k, n in pairs(from) do how[#how + 1] = k .. " " .. n end
+    table.sort(how)
+    return ("the game's Adventure Guide knows %d of our %d dungeons (%s), %d bosses, %d drops (in %d dungeons); "
+        .. "ways in from it %d, on %d maps; loot left for later: in a fight %d, its window open %d; "
+        .. "each (bosses/drops): %s"):format(found, #D.list, #how > 0 and table.concat(how, ", ") or "none",
+        bosses, loot, withLoot, ways, maps, M.guideHeard.fight or 0, M.guideHeard.open or 0,
+        #each > 0 and table.concat(each, ", ") or "none")
+end
+
+-- The bosses to list beside a dungeon: the guide's, with its loot, when it has them; else the ones you defeated.
+-- Each: { name, loot = { { id, count, guide } } }: the guide's drops (with the times you saw each drop) when it has
+-- any for that boss, else what the field guide saw it drop
+function M.SideBosses(d)
+    local g = M.GuideLoot(d)
+    local out = {}
+    local list = #g.bosses > 0 and g.bosses or M.Bosses(d)
+    for _, b in ipairs(list) do
+        local seen = M.LootOf(b.name)
+        local loot = seen
+        if type(b.loot) == "table" and #b.loot > 0 then
+            local count = {}
+            for _, e in ipairs(seen) do count[e.id] = e.count end
+            loot = {}
+            for _, id in ipairs(b.loot) do loot[#loot + 1] = { id = id, count = count[id], guide = true } end
+        end
+        out[#out + 1] = { name = b.name, loot = loot }
+    end
+    return out, #g.bosses > 0
+end
+
+-- The bosses' column moved by the wheel, when it is longer than the map
+function M.ScrollSide(delta)
+    local side = view and view.side
+    if not side then return end
+    local room = side:GetHeight() or 0
+    local most = math.max((side.y or 0) - room, 0)
+    side.offset = math.max(0, math.min(most, (side.offset or 0) - (tonumber(delta) or 0) * M.ROW * M.SCROLL))
+    side.content:ClearAllPoints()
+    side.content:SetPoint("TOPLEFT", side, "TOPLEFT", 0, side.offset)
+end
+
 function M.DrawSide(d)
     local side = view.side
     for _, row in pairs(side.rows) do row:Hide() end
     for _, icon in pairs(side.loot) do icon:Hide() end
-    local bosses = M.Bosses(d)
+    local bosses = M.SideBosses(d)
     local quests = type(d.quests) == "table" and d.quests or {}
     if #bosses == 0 and #quests == 0 then side:Hide(); return false end
+    if side.key ~= d.key then side.key, side.offset = d.key, 0 end
     side.y = 0
     local r, n = 0, 0
     local per = math.max(math.floor(M.SIDE / M.LOOT), 1)
@@ -659,13 +896,13 @@ function M.DrawSide(d)
         r = r + 1; SideRow(r, 0, L["Bosses"], 1, 0.82, 0.3)
         for _, boss in ipairs(bosses) do
             r = r + 1; SideRow(r, 6, boss.name, 0.9, 0.86, 0.78)
-            local loot = M.LootOf(boss.name)
+            local loot = boss.loot
             if #loot == 0 then
                 r = r + 1; SideRow(r, 14, L["Nothing seen to drop yet"], 0.55, 0.52, 0.46)
             end
             for i, e in ipairs(loot) do
                 n = n + 1
-                LootIcon(n, e.id, 6 + ((i - 1) % per) * M.LOOT, e.count)
+                LootIcon(n, e.id, 6 + ((i - 1) % per) * M.LOOT, e.count, e.guide)
                 if i % per == 0 or i == #loot then side.y = side.y + M.LOOT end
             end
         end
@@ -681,6 +918,9 @@ function M.DrawSide(d)
         end
     end
     side:Show()
+    side.content:SetHeight(math.max(side.y, 1))
+    if side.EnableMouseWheel then side:EnableMouseWheel(side.y > (side:GetHeight() or 0)) end
+    M.ScrollSide(0)
     return true
 end
 
@@ -976,6 +1216,12 @@ function M.GameWays(id)
     for _, e in ipairs(list) do
         local name = type(e) == "table" and ns.Plain(e.name)
         local d = name and byName[name]
+        if not d and type(e) == "table" then                 -- (named otherwise: by the guide's number for it)
+            local other = M.GuideDungeon(e.journalInstanceID)
+            for _, here in ipairs(D.byZone[id] or {}) do
+                if here == other then d = other end
+            end
+        end
         local pos = d and e.position
         if type(pos) == "table" then
             local okXY, x, y = Call(pos.GetXY, pos)
@@ -1347,7 +1593,7 @@ function M:Apply(run)
     if not self.listed and ns.Debug and type(ns.Debug.SECTIONS) == "table" then      -- (in the debug reports)
         self.listed = true
         table.insert(ns.Debug.SECTIONS, { "dungeon maps", function()
-            return { M.Describe(), M.Journal(), M.BossReport(), M.MenuReport(), M.MapTaint() }
+            return { M.Describe(), M.Journal(), M.GuideReport(), M.BossReport(), M.MenuReport(), M.MapTaint() }
         end })
     end
 end

@@ -27596,6 +27596,56 @@ class DungeonMaps(unittest.TestCase):
         end
     """
 
+    # The game's Adventure Guide: Wailing Caverns in its own list only, the Deadmines (by another name) only by its
+    # way in on Westfall; loot shown in full only with its filters reset, as the game's own guide does
+    GUIDE = """
+        mock.ej = { selected = nil, filter = { 4, 0 }, slot = 7, tier = 1 }
+        local INST = { [240] = { name = "Wailing Caverns", place = 43,
+                                 bosses = { { "Lady Anacondra", 478, 585 }, { "Lord Cobrahn", 479, 586 } } },
+                       [63] = { name = "Deadmines", place = 36, bosses = { { "Rhahk'Zor", 89, 1 } } } }
+        mock.ejLoot = { [240] = { { 5404, 478 }, { 6446, 478 }, { 5404, 478 }, { 6627, 479 }, { 9999, 1234 } } }
+        function EJ_GetInstanceInfo(id)
+            local i = INST[id]
+            if i then return i.name, "", 0, 0, 0, 0, 0, "", false, i.place end
+        end
+        function EJ_GetInstanceByIndex(index, raid)
+            if raid or index ~= 1 then return nil end
+            local i = INST[240]
+            return 240, i.name, "", 0, 0, 0, 0, 0, "", false, i.place
+        end
+        function EJ_GetEncounterInfoByIndex(index, inst)
+            local i = INST[inst]
+            local b = i and i.bosses[index]
+            if b then return b[1], "", b[2], 0, "", inst, b[3], i.place end
+        end
+        function EJ_SelectInstance(id) mock.ej.selected = id end
+        function EJ_GetCurrentTier() return mock.ej.tier end
+        function EJ_SelectTier(t) mock.ej.tier = t end
+        function EJ_GetLootFilter() return mock.ej.filter[1], mock.ej.filter[2] end
+        function EJ_SetLootFilter(c, sp) mock.ej.filter = { c, sp } end
+        function EJ_ResetLootFilter() mock.ej.filter = { 0, 0 } end
+        function EJ_GetNumLoot()
+            local l = mock.ejLoot[mock.ej.selected] or {}
+            if mock.ej.filter[1] ~= 0 or mock.ej.slot ~= 0 then return math.min(#l, 1) end
+            return #l
+        end
+        C_EncounterJournal = {
+            GetLootInfoByIndex = function(i)
+                local l = mock.ejLoot[mock.ej.selected]
+                local e = l and l[i]
+                if e then return { itemID = e[1], encounterID = e[2] } end
+            end,
+            GetSlotFilter = function() return mock.ej.slot end,
+            ResetSlotFilter = function() mock.ej.slot = 0 end,
+            SetSlotFilter = function(sl) mock.ej.slot = sl end,
+            GetDungeonEntrancesForMap = function(map)
+                if map ~= 1436 then return {} end
+                return { { name = "Deadmines", journalInstanceID = 63,
+                           position = { GetXY = function() return 0.42, 0.72 end } } }
+            end,
+        }
+    """
+
     def env(self, db=None):
         e = Env(db=db)
         e.mock.eastern = e.lua.table_from(self.EASTERN)
@@ -27964,6 +28014,62 @@ class DungeonMaps(unittest.TestCase):
         texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
         self.assertEqual(texts[-3:], ["Quests", "Leaders of the Fang  (done)", "Quest 1491"])
         self.assertIn("bosses remembered: wc 2; ENCOUNTER_END heard 5, remembered 3", M.BossReport())
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_adventure_guide_gives_bosses_and_drops_before_any_kill(self):
+        e = self.env()
+        M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
+        e.lua.eval("function(mock) " + self.GUIDE + " end")(e.mock)
+        e.lua.execute("""
+            ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
+                if name == "Lady Anacondra" then return { { id = 6446, count = 2 }, { id = 7777, count = 1 } }, 3 end
+            end }""")
+        e.mock.openMap(True)
+        M.Show("wc", 1, "test")                                                   # nothing defeated yet
+        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
+        self.assertEqual(texts, ["Bosses", "Lady Anacondra", "Lord Cobrahn"])
+        icons = [i for i in M.view.side.loot.values() if i.shown]
+        # the guide's drops, once each; the one you saw drop has its tick; one only you saw is not the guide's
+        self.assertEqual([(i.item, i.count, i.guide, i.seen.shown) for i in icons],
+                         [(5404, None, True, False), (6446, 2, True, True), (6627, None, True, False)])
+        # what the guide had chosen is put back
+        self.assertEqual((e.mock.ej.filter[1], e.mock.ej.slot, e.mock.ej.tier), (4, 7, 1))
+        # in a fight, or with its window open, its loot waits; its chosen dungeon is put back after
+        e.lua.execute("ControllerCamHUD.ns.DungeonMaps.guide = {} ControllerCamHUD.ns.DungeonMaps.guideScanned = nil "
+                      "InCombatLockdown = function() return true end")
+        g = M.GuideLoot(D.byKey.wc)
+        self.assertEqual((len(list(g.bosses.values())), g.loot, g.lootRead), (2, 0, None))
+        e.lua.execute("InCombatLockdown = function() return false end "
+                      "EncounterJournal = CreateFrame('Frame') EncounterJournal:Show() EncounterJournal.instanceID = 63")
+        self.assertIsNone(M.GuideLoot(D.byKey.wc).lootRead)
+        e.lua.execute("EncounterJournal:Hide()")
+        self.assertEqual(M.GuideLoot(D.byKey.wc).loot, 3)
+        self.assertEqual(e.mock.ej.selected, 63)
+        report = M.GuideReport()
+        self.assertIn("knows 2 of our %d dungeons (its list 1, ways in 1), 3 bosses, 3 drops (in 1 dungeons); "
+                      "ways in from it 1, on 1 maps; loot left for later: in a fight 1, its window open 1; "
+                      "each (bosses/drops): dm 63: 1/0, wc 240: 2/3" % len(list(D.list.values())), report)
+        # a long column moves with the wheel, no further than its end
+        side = M.view.side
+        M.ScrollSide(-1)
+        most = max(side.y - side.GetHeight(side), 0)
+        self.assertEqual(side.offset, min(60, most))
+        self.assertEqual(side.content.points[1][5], side.offset)
+        M.ScrollSide(5)
+        self.assertEqual(side.offset, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_ways_in_are_known_by_the_guides_number_for_the_dungeon(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.GUIDE + " end")(e.mock)
+        e.g.WorldMapFrame.mapID = 1436
+        e.cmd("dungeonicons on")
+        e.mock.openMap(True)                                                      # never walked in: the game's way
+        self.assertEqual(M.pinsShown, 1)
+        pin = next(f for f in e.mock.frames.values() if f.dungeonPin and f.shown)
+        self.assertEqual((pin.dungeon.key, pin.x, pin.y), ("dm", 0.42, 0.72))
+        self.assertIn("ways in found 0", M.Describe())
         self.assertEqual(e.errors(), [])
 
     def test_the_bosses_kept_are_cleaned(self):
