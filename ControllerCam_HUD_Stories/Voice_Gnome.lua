@@ -13,7 +13,7 @@ S.Voice("Gnome", {
             "Right. What runs this place, and where do they keep the spare parts?",
             "Interesting. No, wait, too soon to say. Possibly interesting.",
             "Somebody built all this without a single drawing, I'd wager.",
-            "First observation: it's tall. Most places are, from down here.",
+            "First thing I notice is how tall it all is. Most places are, from down here.",
             "A new place! I'll want a sketch, a sample and something hot to drink.",
             "Sound footings, poor signage. I've seen worse.",
             "Here already? I'd only just worked out the last place.",
@@ -92,7 +92,7 @@ S.Voice("Gnome", {
             "Stronger! I'd lift something to prove it, given something small.",
         },
         rest = {
-            "Fire: the oldest machine there is. I still can't fault it.",
+            "Fire's the oldest machine there is, and I still can't fault it.",
             "Boots off. Toes present and correct.",
             "A sit, a fire and nothing ticking. Lovely.",
             "It burns unevenly. I could fix that. I won't, I'm sitting.",
@@ -108,7 +108,7 @@ S.Voice("Gnome", {
             "Nine hundred bumps so far. Counting keeps the mind busy.",
             "Onward! At a sensible speed, with both hands on.",
             "Long legs would be nice. A saddle's the next best thing.",
-            "Miles per hour: a few. Hours remaining: best not to ask.",
+            "A few miles an hour, and how many hours left? Best not to ask.",
             "Mind the ruts. I'm closer to them than most riders.",
             "Left at the next fork. Or was it right? One way to find out.",
             "A fine day for it. Wind behind, road ahead, nothing smoking.",
@@ -131,7 +131,7 @@ S.Voice("Gnome", {
 
     thought = {
         level = {
-            "The same task took twice as long a month ago. What changed: the hands, the head, or only the nerve?",
+            "The same task took twice as long a month ago. What changed? The hands, the head, or only the nerve?",
             "Nobody hands out a certificate for this. How does anyone know they have improved, except by trying the thing that used to fail?",
             "In a workshop, skill is something you can set down on a bench and show. What is the bench for this kind of work?",
             "Each mistake gets made once now, where it used to take three goes. Is that all learning is, a shorter list of errors?",
@@ -140,13 +140,13 @@ S.Voice("Gnome", {
             "It felt easy today. Easy is suspicious. What have I stopped noticing?",
             "Every material has a limit somewhere, and so must this. How would anyone know it before they reached it?",
             "Tinkers say a thing is not understood until it has been taken apart twice. How many times has this been taken apart?",
-            "Better, and no single day when it happened. Improvement seems to arrive the way wear does, too slowly to catch.",
+            "Better, and no single day when it happened. Somehow I improved the way a bearing wears, too slowly to catch.",
         },
         rest = {
             "A fire is fuel, air and heat, and nothing else. Why is it so hard to stop looking at one?",
             "Tinker Town is never dark and never quiet. Out here both come at once. Which takes longer to get used to?",
             "The wood spits where the sap is. Every log is a slightly different experiment.",
-            "Gnomeregan had lamps that never went out, people say. Are any still lit, with nobody there to see by them?",
+            "Gnomeregan's lamps were made never to go out. Are any still lit, with nobody there to see by them?",
             "Smoke rises, sparks rise, heat rises. Everything about a fire is trying to leave, and it still warms whoever stays.",
             "How many fires like this are burning tonight, and how many of the people beside them are a long way from home?",
             "Dwarves say a good fire needs a good story. Gnomes say it needs a good draught. Possibly both are right.",
@@ -173,7 +173,7 @@ S.Voice("Gnome", {
             "Rain on the road, and every joint of the saddle creaks a different note. A tinker could tune it. A rider just gets wet.",
         },
         flight = {
-            "From this height a town is a diagram: roads in, roads out, a square in the middle. Does every people draw the same one?",
+            "From this height a town is a diagram. Roads in, roads out, a square in the middle. Does every people draw the same one?",
             "Gnomish flying machines went up to scout in the Second War, the old engineers say. Did the pilots look at the view, or only at the gauges?",
             "The beast corrects its wings without thinking, a hundred small adjustments a minute. How much of flying is just that?",
             "How fast is this? There is nothing up here to measure against but a shadow on the ground.",
@@ -186,12 +186,12 @@ S.Voice("Gnome", {
             "The beast banks and the whole land tilts, like a drawing turned on a desk. Which way up is the map supposed to be?",
             "Gnomeregan was built downwards, into the dark. Up here there is no ceiling at all. Is it the same urge, only pointed the other way?",
             "No gauge for height, none for speed, none for anything. The handler seemed to think this was perfectly normal.",
-            "Every roof down there is pitched for its weather: steep for snow, flat for sun. The whole country is a chart of its own rain.",
+            "Every roof down there is pitched for its weather, steep for snow and flat for sun. Could the rainfall be read off them, roof by roof?",
             "A mine shows from here as one dark dot in a hillside. Somebody is working under that hill with no idea anyone is passing over.",
             "If the straps gave way, how long would the fall take? The sum is easy. It is not a comfortable sum to do just now.",
         },
         water = {
-            "A float is the simplest instrument there is: it reports one thing and never lies about it.",
+            "A float is the simplest instrument there is. It reports one thing, and it has never lied about it yet.",
             "How deep is it here? A line, a weight and a few knots would answer that. Would knowing spoil it?",
             "Fish breathe water and drown in air. From their side, are we the ones doing something impossible?",
             "Ripples spread at the same speed whatever made them. Somebody ought to have measured that. Perhaps somebody has.",
@@ -208,7 +208,7 @@ S.Voice("Gnome", {
         -- HOME ---------------------------------------------------------------------------------------------
         [1426] = {     -- Dun Morogh
             "Gnomeregan is in these western hills, behind its own doors. The vents still breathe. On a cold morning the haze shows from the road.",
-            "The gnomes at the gates were ours. The poison left them alive and took nearly everything else. They do not know us now.",
+            "The gnomes at the gates were ours. They lived through the poison and lost nearly everything else. They do not know us now.",
             "Our people walked out across this snow to Ironforge with what could be carried. It is the same snow. Does anyone still count the crossings?",
             "Troggs wander these slopes as well. Dwarves treat them as a nuisance. A gnome cannot look at one without doing sums about tunnels.",
             "Kharanos smells of brewing and wood smoke. The dwarves there have never asked how long we mean to stay. Is that tact, or do they know?",
@@ -218,7 +218,7 @@ S.Voice("Gnome", {
             "Tinker Town is one corner of a dwarven city, and every pipe in it was carried here or made since. It hums almost like home. Almost is a long way.",
             "The Great Forge has never gone out, the dwarves say. Gnomes admire that, and would still like to see the maintenance schedule.",
             "The tram leaves from Tinker Town and runs to time under mountain and water. One thing of ours still works exactly as it was drawn.",
-            "The dwarves have borne the bangs, the smoke and the smell of solder without one complaint to our faces. What do they say at home?",
+            "The dwarves have borne the bangs, the smoke and the smell of solder without one complaint to our faces. What gets said over their own supper tables?",
             "The High Tinker works here in borrowed rooms like the rest of us. Nobody chose him to lose a city. He carries on as if he means to pay it back.",
             "A good guest is tidy, grateful and no trouble. Gnomes manage two of the three. How long can anyone stay a guest before it becomes something else?",
         },
@@ -233,7 +233,7 @@ S.Voice("Gnome", {
         [1437] = {     -- Wetlands
             "Everything in the Wetlands rusts. A good steel spring left out for one season here would be an orange stain.",
             "Menethil Harbor has a tide that is slowly winning. A seawall is a simple thing, and a mended one simpler. Who is waiting on whom?",
-            "The road north crosses a great dwarven bridge, and part of that has fallen in. Dark Iron work, the dwarves say. What would it take to span it again?",
+            "The road north crosses a great dwarven bridge, partly fallen in. Dark Iron work, the dwarves say. Could it be spanned again with cable instead of stone?",
             "A crocolisk is armoured, low to the ground and mostly jaw. As a design it is hard to improve. As a neighbour, less so.",
         },
         [1453] = {     -- Stormwind City
@@ -249,22 +249,22 @@ S.Voice("Gnome", {
             "It is warm here, and things grow without being asked. After Dun Morogh the green takes some getting used to. Do they ever miss snow?",
         },
         [1441] = {     -- Thousand Needles
-            "The Shimmering Flats are dead flat salt for miles: the best test track in the world. Gnomes and goblins both found it. Neither will leave.",
+            "The Shimmering Flats are dead flat salt for miles, the best test track in the world. Gnomes and goblins both found it. Neither will leave.",
             "A gnomish racer is tuned until nothing more can come off it. A goblin racer gets another rocket. Both finish. One does it in fewer pieces.",
             "The stone needles stand like the pillars of a hall with the roof gone. What wore everything else away and left these?",
             "The tauren reach their villages on the spires by rope bridge, with no handrail to speak of. Is that trust in the rope, or in themselves?",
         },
         [1446] = {     -- Tanaris
             "Gadgetzan is a goblin town with walls, wells and a rule that nobody fights inside. The goblins enforce it. Fighting is bad for trade.",
-            "They say a fair number of gnomes work in Gadgetzan beside the goblins. In a desert the old rivalry seems to matter less than who has shade.",
-            "Sand gets into every joint. A machine built for Dun Morogh would seize here in a day. What does it want: better seals, or fewer moving parts?",
+            "A fair number of gnomes work in Gadgetzan beside the goblins. In a desert the old rivalry seems to matter less than who has shade.",
+            "Sand gets into every joint. A machine built for Dun Morogh would seize here in a day. Would it want better seals, or fewer moving parts?",
             "The goblins hold the wells and sell the water. Any gnome can see how the pump could be improved. Any goblin can see why it will not be.",
         },
         [1434] = {     -- Stranglethorn Vale
             "Booty Bay is planks and stilts up the side of a cliff, with no plan anyone could draw. By rights it should be in the sea. Why isn't it?",
             "The goblins of Booty Bay will sell a gnome anything at a fair price, and then sell the same thing to whoever is next in the queue.",
             "Heat, damp, and something growing on whatever stays still. Leather rots, steel rusts, paper curls. How does anyone keep notes in a jungle?",
-            "Pirates hold part of the southern coast, they say, and the goblins sell to them as readily as to anyone. Neutrality, in a merchant, seems to mean not asking.",
+            "Pirates hold part of the southern coast, and the goblins sell to them as readily as to anyone. In a merchant, neutrality seems to mean not asking.",
         },
         [1452] = {     -- Winterspring
             "Everlook is a goblin town in deep snow, with walls, an inn and guards who keep the peace. Goblins will open a shop wherever two roads meet.",
@@ -273,10 +273,10 @@ S.Voice("Gnome", {
             "The goblins up here swear by their own engineering, loudly. Going by the scorch marks on their walls, the testing is done on site.",
         },
         [1413] = {     -- The Barrens
-            "Ratchet is a goblin port: crates, cranes and a ship to Booty Bay. Everything is for sale and nothing comes with a guarantee.",
+            "Ratchet is a goblin port of crates and cranes, with a ship to Booty Bay. Everything is for sale and nothing comes with a guarantee.",
             "Away from the coast this is Horde country. From the road an orc town is hide, timber and spikes. Quick to put up, and not meant to be argued with.",
             "Miles of dry grass and one long road. Whatever lives out here is fast or has horns, or both. A gnome on foot is neither.",
-            "They say in Ratchet that a goblin company keeps a works in the north, in a fen it has turned to sludge. Is that carelessness, or the design?",
+            "Dockhands in Ratchet talk of a goblin company's works in the north, in a fen it has turned to sludge. Is that carelessness, or the design?",
         },
         [1427] = {     -- Searing Gorge
             "The Dark Irons build golems that walk on steam and fire. The engineering is first rate. It is a pity about whom they answer to.",
@@ -294,12 +294,12 @@ S.Voice("Gnome", {
             "The dwarves found a buried vault of the titans out here, with troggs inside it. Gnomes ask whether those are our troggs. Nobody likes the question.",
             "Dry, cracked, the colour of rust. Nothing here to corrode, at least. Dust is the enemy instead, and dust gets in everywhere.",
             "Every second rock out here has a dwarf digging beside it. They want to know where they came from. Gnomes mostly ask what comes next.",
-            "The Horde keeps a fort out in this waste: orcs, dust and a watchtower. Everybody seems to want a piece of a place where nobody would live.",
+            "The Horde keeps a fort out in this waste, little more than orcs, dust and a watchtower. Everybody seems to want a piece of a place where nobody would live.",
         },
         [1457] = {     -- Darnassus
             "A whole city and not one gear in it. The lamps burn without fuel and the houses look grown. How is any of it kept up, and by whom?",
             "Night elves are tall, quiet and a great many years old. They look at a gnome with a spanner as one looks at a child with a drum.",
-            "Spirits of the forest raise the elves' buildings for them, people say. No scaffolding, no plans, no noise. It works. That is the irritating part.",
+            "The elves claim spirits of the forest raise their buildings for them. No scaffolding, no plans, no noise. It works, which is the irritating part.",
             "The tree is new, the elves say, grown since the last war. A city on a branch, with pools. What holds the water up? Nobody here thinks that is a question.",
         },
 
@@ -310,18 +310,18 @@ S.Voice("Gnome", {
         },
         [1412] = {     -- Mulgore
             "Open grass, and tents that come down in an hour. The tauren are enormous and move quietly. It is odd to be overlooked by someone that careful.",
-            "A goblin company has been digging in this valley, I am told, and the tauren mind very much. For once a gnome can see both the machine and the complaint.",
+            "A goblin company has been digging in this valley, and the tauren mind very much. For once a gnome can see both the machine and the complaint.",
         },
         [1416] = {     -- Alterac Mountains
             "Snow, broken keeps and ogres in the ruins. Dun Morogh has the snow without the ruins. What became of the kingdom here? Humans change the subject.",
-            "A dome of violet light stands over a ruined city by the lake: no frame, no props, no visible source. What keeps it up? The mages are not saying.",
+            "A dome of violet light stands over a ruined city by the lake, with no frame, no props and no visible source. What keeps it up? The mages are not saying.",
         },
         [1417] = {     -- Arathi Highlands
             "A ruined city here has ogres in one quarter, bandits in another and soldiers in a third, each behind a barricade. Who mends the walls between?",
             "An old wall closes the western pass, tall and straight. Human work from long ago, I gather, and still standing. What did they use for mortar?",
         },
         [1419] = {     -- Blasted Lands
-            "Red, cracked and dead, as if burned from underneath. They say a gate to another world stands at the far end. What would it take to drive a door like that?",
+            "Red, cracked and dead, as if burned from underneath. A gate to another world stands at the far end. What could possibly power a door like that?",
             "Nothing grows and the air tastes of metal. Gnomes know one place where the air went wrong. Is this the same kind of wrong, or another?",
         },
         [1420] = {     -- Tirisfal Glades
@@ -329,16 +329,16 @@ S.Voice("Gnome", {
             "Farms, fences, a windmill with its sails still on. Everything ordinary is here but the people. How does a plague work? Nobody has explained it.",
         },
         [1421] = {     -- Silverpine Forest
-            "Tall pines, fog and a road gone to ruts. A keep stands dark on a hill, I am told, and the locals keep away. Do they know what is in it?",
+            "Tall pines, fog and a road gone to ruts. A keep stands dark on a hill, and the locals give it a wide berth. Do they know what is in it?",
             "Something howls in these woods at night that is not a wolf. The locals, such as they are, do not seem inclined to discuss it.",
         },
         [1422] = {     -- Western Plaguelands
-            "The plague here travelled in grain, by all accounts. A kingdom undone through its bread. Can a sack of flour be tested for that? It ought to be possible.",
+            "The plague here travelled in grain. A whole kingdom was undone through its bread. Can a sack of flour be tested for that? It ought to be possible.",
             "Cauldrons stand smoking in the farmyards, tended by the dead. It is somebody's process, with something going in. What comes out?",
         },
         [1423] = {     -- Eastern Plaguelands
             "The grass is the wrong colour and the animals have stopped looking up. The soil has been changed, not only spoiled. Could it be changed back, with enough study?",
-            "A chapel stands in the middle of all this, held by people who have not given up, they say. In a place this sick, who delivers their bread?",
+            "A chapel stands in the middle of all this, held by people who have not given up. In a place this sick, who delivers their bread?",
         },
         [1424] = {     -- Hillsbrad Foothills
             "Human farms at one end of the valley, a town of the walking dead at the other, and one river past both. Which of them is downstream?",
@@ -350,10 +350,10 @@ S.Voice("Gnome", {
         },
         [1430] = {     -- Deadwind Pass
             "No birds, no insects, no wind in a place named for wind. Something has gone out of the air here. What would one even measure to find it?",
-            "A lone tower stands at the end of the pass, taller than it has any need to be. A wizard's, they say. Wizards never explain the extra floors.",
+            "A lone tower stands at the end of the pass, taller than it has any need to be. It belonged to a wizard. Wizards never explain the extra floors.",
         },
         [1431] = {     -- Duskwood
-            "It is dusk here at midday. Not cloud, not smoke: the light itself is wrong. What does that to a forest, and can it be undone?",
+            "It is dusk here at midday, with no cloud or smoke to blame. The light itself is wrong. What does that to a forest, and can it be undone?",
             "The townsfolk keep watch all night with torches. Torches. Half a dozen good lamps on poles would do more. Would it be rude to offer?",
         },
         [1433] = {     -- Redridge Mountains
@@ -365,7 +365,7 @@ S.Voice("Gnome", {
             "The ground cannot decide whether it is land or water. Whatever is built here must float or sink. Who plans a building where nobody can stand?",
         },
         [1436] = {     -- Westfall
-            "The scarecrows in these fields are machines: iron, gears and a blade. They have turned on the farms. Who built them, and who gave the order?",
+            "The scarecrows in these fields are machines, all iron and gears, with a blade for a hand. They have turned on the farms. Who built them, and who gave the order?",
             "Good soil gone to dust and half the farmhouses empty. No plague, no war. Only bandits, and nobody coming. How does a kingdom lose track of its wheat?",
         },
         [1438] = {     -- Teldrassil
@@ -393,12 +393,12 @@ S.Voice("Gnome", {
             "It is so wet that a notebook swells shut overnight. How did the builders of those ruins keep anything dry? Or did they not need to?",
         },
         [1445] = {     -- Dustwallow Marsh
-            "A human city stands on a rock in this marsh: towers, a harbour, proper walls. Built since the last war, they say. Quick work, in mud.",
+            "A human city stands on a rock in this marsh, with towers, a harbour and proper walls, all built since the last war. Quick work, in mud.",
             "Mud, midges and a road that sinks in wet weather, by report. Whoever picked this site wanted something more than comfort. Distance, perhaps?",
         },
         [1447] = {     -- Azshara
             "A coast of stairs that start nowhere and end in water. A stair is a very exact thing. What was at the top of this one?",
-            "Pieces of the old stonework keep turning up on the beach, I am told, and something in the sea seems to be fetching them. Scavenging, or building?",
+            "Pieces of the old stonework wash up on the beach, and something in the sea seems to come back for them. Scavenging, or building?",
         },
         [1448] = {     -- Felwood
             "Something has gone wrong in the ground here, and the animals show it first. A gnome knows poisoned land on sight. Can it be cleaned, or only fenced?",
@@ -406,7 +406,7 @@ S.Voice("Gnome", {
         },
         [1449] = {     -- Un'Goro Crater
             "A crater full of jungle, steam and lizards the size of siege engines. The walls are sheer all round. What makes a hole this big and this tidy?",
-            "Tall pylons stand round the crater that nobody living put up, I am told. What are they for, and are they still on?",
+            "Tall pylons stand round the crater, and nobody living put them up. What are they for, and are they still on?",
         },
         [1450] = {     -- Moonglade
             "A lake, a village and nobody raising their voice, with not a guard in sight. What is the arrangement, and who keeps it?",
@@ -417,7 +417,7 @@ S.Voice("Gnome", {
             "The druids keep a hold at the edge of the desert, with watchers on the walls, and they do not say what for. What does one watch for, year after year?",
         },
         [1454] = {     -- Orgrimmar
-            "Seen from far off: a wall on a cliff edge, and gates an army could march through. Orcs build as if the argument were already under way.",
+            "From far off it is a wall on a cliff edge, with gates an army could march through. Orcs build as if the argument were already under way.",
             "Goblins fly airships from a tower near the orc city, I am told. A balloon, an engine and a long drop. It would be worth seeing from behind something.",
         },
         [1456] = {     -- Thunder Bluff
@@ -425,18 +425,18 @@ S.Voice("Gnome", {
             "From below one sees tents and banners on the heights and bridges strung between them. Wood, hide and rope, and none of it afraid of the wind.",
         },
         [1458] = {     -- Undercity
-            "The dead keep a city in the sewers under a ruined capital, people say, with canals that run green. What flows in them? Better not to take a sample.",
+            "The dead keep a city in the sewers under a ruined capital, with canals that run green. What flows in them? Better not to take a sample.",
             "Their city stood above ground and fell, and what is left lives beneath it. Ours was below ground. What is left lives in somebody else's mountain.",
         },
     },
 
     abroad = {
-        "Every place runs on something: water, trade, fear, a forge. What does this one run on?",
+        "Every place runs on something. Water, trade, fear, a forge. What does this one run on?",
         "Most of the world is built for people twice a gnome's height. One learns a great deal about a place from its door handles.",
         "Somebody keeps this place going. There is always one person who knows where everything is. Who is it here?",
         "What would break first here, if nobody mended anything for a year?",
         "Gnomes had a city once. One looks at other people's homes differently after that.",
-        "Is there a tinker here? There usually is, under some other name: a smith who likes clocks, a child who takes things apart.",
+        "Is there a tinker here? There usually is, under some other name. A smith who likes clocks, say, or a child who takes things apart.",
         "The locals look down, then look again. A gnome a long way from Ironforge is still a surprise in most places.",
         "How do they get their water? It is the first thing to find out about anywhere, and the last thing anyone thinks to mention.",
         "Nothing here ticks. It takes a while to notice what is missing, and after that it is hard to stop hearing it.",
@@ -445,7 +445,7 @@ S.Voice("Gnome", {
         "A place looks permanent from inside. So did ours. What would the people here take with them, given an hour?",
         "Somebody chose this spot before anything was built on it. What did they see that made them stop?",
         "Every place has a smell its own people cannot notice. What was Gnomeregan's? Oil, most likely, and warm brass.",
-        "Whatever this place is afraid of will show in what it has built: walls, watchtowers, or nothing at all.",
+        "Whatever this place is afraid of will show in what it has built. Walls? Watchtowers? Nothing at all?",
         "Dwarves would dig here, humans would farm it and goblins would sell it. What would gnomes do? Measure it first.",
         "Worn paths show what people actually do, whatever the map says they ought to. Where do the worn ones lead here?",
         "How far is this from the nearest working lathe? Farther than is comfortable.",

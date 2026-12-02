@@ -85,7 +85,7 @@ S.Voice("NightElf", {
             "I improve. It was to be expected, and is pleasant all the same.",
             "A little wiser than at moonrise. Only a little, the elders would say.",
             "Stronger, and in so short a time. Is this how everyone else feels?",
-            "The road is teaching me. I had not thought I needed lessons.",
+            "I am learning out here. I had not thought I needed lessons.",
             "Surer of foot, surer of hand. Elune lights the next step.",
             "Growth, in a single season. The oaks at home would be scandalised.",
             "Something has ripened. I shall not boast. I shall merely know.",
@@ -136,7 +136,7 @@ S.Voice("NightElf", {
             "The hands were quicker than the thought just now. Is that skill, or only a habit that has not yet been tested?",
             "The sentinels drill one movement until the body keeps it. How many times was that, before today?",
             "A little more able than before. Does anyone feel the moment it happens, or only notice afterwards?",
-            "At home, patience is the first thing taught. Nobody mentioned how quickly a road teaches the rest.",
+            "At home, patience is the first thing taught. Nobody mentioned how quickly the rest is learned on a road.",
             "The short-lived peoples measure themselves all the time. Is that why they improve so fast?",
             "Would the old ones call this growth, or only the start of it? They are sparing with praise.",
             "What was hard a moon ago is ordinary now. What is hard now, then, that will be ordinary soon?",
@@ -209,7 +209,7 @@ S.Voice("NightElf", {
         -- HOME ---------------------------------------------------------------------------------------------
         [1438] = {     -- Teldrassil
             "A whole country in the crown of one tree, and none of it older than the last war. People call it home. Some of the old ones still try the word carefully.",
-            "The druids grew this tree, they say, without the dragons' blessing. At home that is said quietly, and seldom twice in one evening.",
+            "The druids grew this tree without the dragons' blessing. At home that is said quietly, and seldom twice in one evening.",
             "Dolanaar keeps its moonwell at the heart of the village, as villages always have. Some customs came up the trunk with us untouched.",
             "The Gnarlpine were decent neighbours, by every account. Something has soured them. Furbolg do not turn on friends for nothing. So what was it?",
             "Shadowglen is where the young begin, and the glen is hardly older than they are. What does a sapling learn from a sapling?",
@@ -226,13 +226,13 @@ S.Voice("NightElf", {
         [1439] = {     -- Darkshore
             "This coast is where the land tore. Our towns stood further west once, the elders say, where there is only grey water now.",
             "Ameth'Aran and Bashal'Aran were places people lived. The Highborne who haunt them have not noticed the change. Would anyone tell them, if they could?",
-            "Auberdine: grey boards, sea fog, and the boat to the tree. Every elf who leaves for the wider world walks down this pier first.",
+            "Auberdine is grey boards, sea fog and the boat to the tree. Every elf who leaves for the wider world walks down this pier first.",
             "The Blackwood furbolg were friends to the villages here. Now they rage at anything that moves. It is hard to be angry with them, and harder to be safe.",
             "In the south a great blade stands in the earth among bones too large for any beast. The elders do not say what died there. Do they know?",
             "An ancient keeps a grove in the hills above the shore, older than the coastline it looks out on. One speaks slowly there, and listens longer.",
         },
         [1440] = {     -- Ashenvale
-            "This is the forest every song at home is about: the tall trees, the violet shade, the quiet. The songs were made before the axes came.",
+            "Every song at home is about this forest, the tall trees and the violet shade and the quiet. The songs were made before the axes came.",
             "Astranaar sits on its lake with a bridge at either end, and the sentinels there sleep lightly. The Horde's road runs closer than it used to.",
             "The Warsong orcs came for timber and are cutting still, in the east. To them it is wood. How does one explain a forest to people who see planks?",
             "Cenarius fell in these woods, to orcs with a demon's blood in them. Our people have fought beside orcs since. Nobody claims it sits easily.",
@@ -259,7 +259,7 @@ S.Voice("NightElf", {
             "Our people keep Starfall up in the snow, and the goblins keep Everlook at the crossroads. It is not hard to guess which has the tavern.",
             "The frostsabers of these hills are the proudest of the great cats. A rider does not break one. The story is that one asks, for a very long time.",
             "Owlkin stand in the thickets like things set there on purpose. They are Elune's own creatures, we are taught. What has made them so wild of late?",
-            "Highborne ghosts walk the frozen lake at Kel'Theril, over some relic of the old empire, the story goes. Even dead, they will not put it down.",
+            "Highborne ghosts walk the frozen lake at Kel'Theril, over some relic of the old empire, if the tale is right. Even dead, they will not put it down.",
             "Blue dragons are said to lair in the ice caves to the south and wish to be left alone. On that point, at least, dragons and night elves have always agreed.",
             "Snow all year, and hot springs steaming among the pines. Even the cold here has something gentle in it. Why does the forest below not fare as well?",
         },
@@ -273,9 +273,9 @@ S.Voice("NightElf", {
         },
         [1444] = {     -- Feralas
             "Feathermoon Stronghold stands on its island off the coast, and the general of the Sentinels keeps it herself. The naga who test that shore find it awake.",
-            "The ogres hold an old ruined city here and call it Dire Maul. It was ours once, the story goes, and has been theirs a long while now.",
+            "The ogres hold an old ruined city here and call it Dire Maul. It was ours once, and has been theirs a long while now.",
             "The trees here are among the tallest left on Kalimdor, and the rain hardly stops. The whole land looked like this once, by our telling.",
-            "Hippogryphs nest on the high rocks: antlers, feathers and a temper. They were a gift to us, the story goes, and have never forgotten they were given.",
+            "Hippogryphs nest on the high rocks, all antlers, feathers and temper. They were a gift to our people, and have never forgotten they were given.",
             "Tauren hunters keep a camp inland. They walk this forest more quietly than their size would suggest. The sentinels have noticed, and said nothing.",
             "Green dragons guard a great tree in the north of the forest, where the Dream lies close. Nobody lingers near. One does not disturb a dragon's watch.",
         },
@@ -283,7 +283,7 @@ S.Voice("NightElf", {
         -- KNOWN --------------------------------------------------------------------------------------------
         [1442] = {     -- Stonetalon Mountains
             "Our people keep the high peak, where the air is thin and the trees still stand. Lower down, the saws have been busy.",
-            "A goblin company is cutting the slopes to bare rock. They do not even hate the forest. It is simply standing between them and the money.",
+            "A goblin company is cutting the slopes to bare rock, and without any malice. The forest only stands between them and the money.",
             "One valley here burned so badly that nothing has grown back. Fire a forest can forgive. What happened in that vale that it will not?",
             "Tauren keep a quiet retreat on the rocks and mean the mountain no harm. Strange, to find the Horde the gentler neighbour.",
         },
@@ -294,7 +294,7 @@ S.Voice("NightElf", {
             "Centaur, quillboar, harpies, and the Horde's road through the middle. Whatever this land was, it has new tenants, and they quarrel.",
         },
         [1443] = {     -- Desolace
-            "Grey dust and old bones. The centaur did this, people say: they wear a land out and then fight over what is left of it.",
+            "Grey dust and old bones. The sentinels blame the centaur, who wear a land out and then fight over what is left of it.",
             "The story at home is that the centaur are sprung from one of Cenarius's own sons. It is told as a warning. Of what depends on the teller.",
             "Nijel's Point looks down on all of it from the northern hills. There is a great deal to look down on, and little to be done about most of it.",
             "Demons still walk the south of this land, and warlocks court them. The Legion was beaten at Hyjal. Its stragglers seem to be waiting for other news.",
@@ -308,7 +308,7 @@ S.Voice("NightElf", {
         [1441] = {     -- Thousand Needles
             "Stone pillars where there ought to be trees, and tauren living on top of them. One can respect the wish to be up high.",
             "Our people keep a small post at Thalanaar, on the Feralas border. It looks out over the canyon like someone leaning from a doorway.",
-            "They say water cut these pillars in some age before ours. True or not, the canyon has the look of something drained.",
+            "Water cut these pillars in some age before ours, the tauren claim. True or not, the canyon has the look of something drained.",
             "Past the needles the ground turns to white salt, and goblins and gnomes race machines across it. Of course those two found each other.",
         },
         [1446] = {     -- Tanaris
@@ -321,31 +321,31 @@ S.Voice("NightElf", {
             "At home this is spoken of as wild ground, not ours to tend. Standing in it, the advice to leave it alone seems sound.",
             "Everything here grows too large and too fast. Druids come to study it. Do they envy the place, or worry about it?",
             "Great lizards walk the crater floor, and the ground smokes in the middle. No forest of ours was ever this loud about being alive.",
-            "Travellers of every people share one camp on the northern ledge. Fear of the same teeth makes good neighbours quickly.",
+            "Travellers of every people share one camp on the northern ledge. They are all afraid of the same teeth, and get on quickly.",
         },
         [1451] = {     -- Silithus
             "Our people fought a war in this desert once. The elders name it when they must, and then speak of something else. Children learn not to ask.",
             "A wall stands across the south, sealed. Those who raised it were content never to see it again. Now the druids are camped in front of it.",
             "The insects here build hills, and the sand hums underfoot. Nothing about the place wants visitors. Why does it feel as if it expects them?",
-            "There was a village of ours out here, the story goes. Sand and insects have it now. Nobody at home ever mentioned that it had been lost.",
+            "There was a village of ours out here, the druids at the hold say. Sand and insects have it now. Nobody at home ever mentioned it had been lost.",
         },
         [1425] = {     -- The Hinterlands
             "Green dragons guard a great tree in these hills, as they do in a few places at home. Even this far east, the Dream has a door.",
             "The Wildhammer dwarves fly gryphons from their peak and live under open sky. Of all dwarves, they are the ones a forest person can talk to.",
             "Forest trolls hold the ruins here. Trolls again. Our peoples were enemies before either of us kept a count of anything.",
-            "There is a lodge of high elves in these woods, people say. Cousins. One could visit. One would have to think what to say first.",
+            "There is a lodge of high elves in these woods. Cousins. One could visit. One would have to think what to say first.",
         },
         [1431] = {     -- Duskwood
             "Green dragons guard a grove at the heart of this forest. It is the one part of the wood that feels watched over and not merely watched.",
             "The humans say the dark came on slowly. A forest does not go dark by itself. Has anyone asked the trees, in the way that druids can?",
             "The townsfolk keep their lamps lit and a watch of their own. They are frightened, and they stay. One learns something about humans from that.",
-            "At home there is a tale of a sentinel who came to these woods on some errand and was not heard from again. It reached us without its ending.",
+            "At home they tell of a sentinel who came to these woods on some errand and was never heard from again. We only ever heard it without its ending.",
         },
         [1435] = {     -- Swamp of Sorrows
             "The green dragons sank a troll temple into this marsh and set a watch on the water. When the Dreamer's brood buries a thing, it is best left buried.",
-            "It was raised to a god of blood, by all accounts. Trolls and their gods. Our people could have told anyone how that would end.",
+            "It was raised to a god of blood. Trolls and their gods. Our people could have told anyone how that would end.",
             "Warm, wet and green, and still nothing like a forest. What is the difference? A forest is going somewhere. A swamp has stopped.",
-            "The watch here has been kept a long time. Dragons are patient, more patient even than we were. Does so long a watch change the watcher?",
+            "The watch here has been kept a long time. Dragons are patient, more patient even than we were. Do the watchers change, after a watch that long?",
         },
         [1453] = {     -- Stormwind City
             "Stone on stone, as high as they could pile it. Humans build as if daring the world to knock it down. The world did, once. They built it again.",
@@ -355,19 +355,19 @@ S.Voice("NightElf", {
         },
         [1455] = {     -- Ironforge
             "A city inside a mountain, with molten stone running through the middle and no sky anywhere. The dwarves are proud of it, and not wrongly.",
-            "Dwarves dig. Now and then it turns up something worth a thought. They are digging for their own beginnings, they say. What if they find them?",
+            "Dwarves dig, and now and then they turn up something worth a thought. They are looking for their own beginnings. What if they find them?",
             "The gnomes lost their city and live in a corner of this one, tinkering as loudly as ever. Is that resilience, or have they not stopped to feel it yet?",
             "Loud, loyal and free with their ale. A dwarf decides you are a friend in an evening. Our people take rather longer. Which of us is being careless?",
         },
 
         -- FOREIGN ------------------------------------------------------------------------------------------
         [1411] = {     -- Durotar
-            "Red rock and thorn, and the orcs chose it. A people who settle here are not afraid of hardship. That is worth knowing about them.",
+            "Red rock and thorn, and the orcs chose it. A people who settle here must think little of hardship. That is worth knowing about them.",
             "Hardly a tree in the whole land. Is that why they came to ours with axes? It explains the need. It does not mend the forest.",
         },
         [1412] = {     -- Mulgore
             "Open grass under a wide sky, and the tauren crossing it as if every step were a courtesy. They are druids too, now. Some elders are still getting used to it.",
-            "The tauren call the land their mother. Our people say much the same of the forest, in more words. Why did it take so long for us to meet?",
+            "The tauren call the land their mother. Our people speak of the forest much the same way, at greater length. Why did it take so long for us to meet?",
         },
         [1416] = {     -- Alterac Mountains
             "Snow, broken walls and ogres. Some human kingdom stood here and is gone, within their own memory. They lose kingdoms as trees lose leaves.",
@@ -382,11 +382,11 @@ S.Voice("NightElf", {
             "Not a leaf anywhere. Did anything ever grow here, or was this land thirsty from the start?",
         },
         [1419] = {     -- Blasted Lands
-            "The orcs first came into the world through a gate somewhere in this waste, I am told. The ground looks burned from underneath. Demons leave land so.",
+            "The orcs first came into the world through a gate somewhere in this waste, I am told. The ground looks burned from underneath. Demons leave land like that.",
             "Felwood is sick. This is dead. Is that a difference that would matter to a druid who tried to heal it?",
         },
         [1420] = {     -- Tirisfal Glades
-            "The trees here are standing and are not quite alive. Neither are the people. Whatever befell this kingdom befell all of it at once.",
+            "The trees here are standing and are not quite alive. Neither are the people. Whatever happened to this kingdom happened to all of it at once.",
             "The dead here keep a village and a tavern as if nothing were amiss. The forest has no word for a thing that dies and walks on. Should it?",
         },
         [1421] = {     -- Silverpine Forest
@@ -418,7 +418,7 @@ S.Voice("NightElf", {
             "Our Tree burned once, at Hyjal, and an age ended with it. This land seems to burn from habit. What is left here for fire to take?",
         },
         [1429] = {     -- Elwynn Forest
-            "A pleasant wood by human lights: young oaks, birdsong, sun on the paths. It is the forest of a people who have never seen an old one.",
+            "A pleasant wood by human lights, with young oaks, birdsong and sun on the paths. Have the people here ever seen an old forest?",
             "Farms right up to the trees, and woodcutters who whistle at their work. They mean no harm by it. Does the wood know that?",
         },
         [1430] = {     -- Deadwind Pass
@@ -461,7 +461,7 @@ S.Voice("NightElf", {
 
     abroad = {
         "Which way do the doors face here? Our villages turn towards the moonwell. Other peoples seem to turn towards the road.",
-        "How old is the oldest thing in sight? It is a habit from home, and away from home the answer is usually: not very.",
+        "How old is the oldest thing in sight? It is a habit from home. Away from home, the answer is usually not very.",
         "The moon is the same here. It is the first thing a night elf checks, and it has never yet failed.",
         "People here sleep at night and work in the glare. Is it only habit, or do they truly see so badly in the dark?",
         "Who tends this land? Not who owns it. The two are not always the same, and the land generally knows the difference.",

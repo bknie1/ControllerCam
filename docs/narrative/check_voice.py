@@ -2,6 +2,7 @@
 
     python docs/narrative/check_voice.py                 every Voice_*.lua and Tales_*.lua of the Stories module
     python docs/narrative/check_voice.py FILE [FILE...]  only these
+    add --tells to list each line that reads as written by a machine (WRITING.md rule 12; counted, never a failure)
 
 Each file is run in a Lua 5.1 interpreter with a stand-in for the Stories module, so a file that does not parse
 is said too. Exit code 0 when nothing is wrong. Warnings (words to look at again) do not fail it.
@@ -80,8 +81,41 @@ def look_again(warnings, where, text):
             warnings.append("%s: the word '%s': %s" % (where, w, text))
 
 
+# What makes a line read as written by a machine (WRITING.md rule 12). Counted for each file, never a failure:
+# a few are fine, a habit is not. --tells lists the lines.
+TELLS = {
+    "hedge": re.compile(r"\b(they say|the story goes|so the story goes|as it is told|as the story goes|the tale goes|"
+                        r"by all accounts|so they say|people say|the old ones say|or so it is told|so it is said)\b", re.I),
+    "colon reveal": re.compile(r"[a-z]: [a-z]"),
+    "not X but Y": re.compile(r"\bnot (just |only |merely )?[^.,;]{1,40}(, but| but rather|\. (It|That|This) (is|was))\b"),
+    "stock phrase": re.compile(r"\b(what would it take|what is owed|the old ones say|there is a tale of|nobody agrees|"
+                               r"nobody knows why|which is the point|that is the point|for as long as anyone|"
+                               r"if anyone (asked|asks))\b", re.I),
+}
+ASK_YOU = re.compile(r"\b(you|your)\b", re.I)
+
+
+def tells_in(text):
+    return [name for name, rx in TELLS.items() if isinstance(text, str) and rx.search(text)]
+
+
 def check_file(path):
     problems, warnings, counts = [], [], {}
+    tells, flagged = {name: 0 for name in TELLS}, []
+    lines_seen, asks_you, asks = [0], [0], [0]
+
+    def tell(where, text, ask=False):
+        if not isinstance(text, str):
+            return
+        if ask:
+            asks[0] += 1
+            if ASK_YOU.search(text):
+                asks_you[0] += 1
+            return
+        lines_seen[0] += 1
+        for name in tells_in(text):
+            tells[name] += 1
+            flagged.append("%s (%s): %s" % (where, name, text))
     lua = LuaRuntime(unpack_returned_tuples=True)
     got = lua.execute(STUB)
     try:
@@ -117,6 +151,7 @@ def check_file(path):
                     where = "%s.%s.%s[%d]" % (race, part, name, i)
                     check_line(problems, where, text, limits)
                     once(where, text)
+                    tell(where, text)
                     if isinstance(text, str):
                         look_again(warnings, where, text)
                         if part == "said" and text[:1] in "“'":
@@ -142,6 +177,7 @@ def check_file(path):
                     where = "%s.places[%s][%d]" % (race, key, i)
                     check_line(problems, where, text, PLACE_LEN)
                     once(where, text)
+                    tell(where, text)
                     if isinstance(text, str):
                         look_again(warnings, where, text)
             missing = sorted(m for m in MAPS if places[m] is None)
@@ -155,6 +191,7 @@ def check_file(path):
             where = "%s.abroad[%d]" % (race, i)
             check_line(problems, where, text, PLACE_LEN)
             once(where, text)
+            tell(where, text)
             if isinstance(text, str):
                 look_again(warnings, where, text)
         counts["abroad"] = len(abroad or [])
@@ -181,12 +218,14 @@ def check_file(path):
             for i, text in enumerate(passages, 1):
                 check_line(problems, "%s [%d]" % (where, i), text, PASSAGE_LEN)
                 once("%s [%d]" % (where, i), text)
+                tell("%s [%d]" % (where, i), text)
                 if isinstance(text, str):
                     look_again(warnings, "%s [%d]" % (where, i), text)
             check_line(problems, where + " ask", tale.ask, ASK_LEN)
             if isinstance(tale.ask, str) and not tale.ask.endswith("?"):
                 problems.append("%s: the ask does not end with a question mark: %s" % (where, tale.ask))
             once(where + " ask", tale.ask)
+            tell(where + " ask", tale.ask, ask=True)
             at = tale.at
             if at is not None and not (isinstance(at, str) or int(at) in MAPS):
                 problems.append("%s: at = %s is not a map number of the guide" % (where, at))
@@ -208,17 +247,29 @@ def check_file(path):
 
     if not (lua_list(got.voices) or lua_list(got.shelves)):
         problems.append("registers nothing (no S.Voice and no S.Shelf)")
+    if lines_seen[0]:
+        summary = ", ".join("%s %d" % (k, v) for k, v in tells.items())
+        if asks[0]:
+            summary += ", questions to 'you' %d of %d" % (asks_you[0], asks[0])
+        counts["machine tells (WRITING.md 12) in %d lines" % lines_seen[0]] = summary
+    counts["_flagged"] = flagged
     return problems, warnings, counts
 
 
 def main(argv):
+    listing = "--tells" in argv
+    argv = [a for a in argv if a != "--tells"]
     files = argv or sorted(glob.glob(os.path.join(FOLDER, "Voice_*.lua")) + glob.glob(os.path.join(FOLDER, "Tales_*.lua")))
     bad = 0
     for path in files:
         problems, warnings, counts = check_file(os.path.abspath(path))
         print("%s: %d problems, %d to look at again" % (os.path.basename(path), len(problems), len(warnings)))
+        flagged = counts.pop("_flagged", [])
         for k, v in counts.items():
             print("    %s: %s" % (k, v))
+        if listing:
+            for f in flagged:
+                print("  tell: " + f)
         for p in problems:
             print("  PROBLEM " + p)
         for w in warnings:

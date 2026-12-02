@@ -10,23 +10,23 @@ S.Shelf("Scourge", {
     { id = "grain", title = "The Grain from Andorhal", at = 1422,
       "Everyone from Lordaeron knows how it began: with bread. The grain went out from Andorhal that autumn as it did every year, to every village in the north, and nobody thought to look at it twice.",
       "The plague was in the sacks. People baked it, ate it and fed it to their children. They sickened, died, and then got up again, which was the part no healer had a word for.",
-      "It was no accident. The Cult of the Damned had seen to the granaries. They picked the one thing a farming kingdom trusts without question: its own harvest.",
+      "It was no accident. The Cult of the Damned had seen to the granaries. They went for its own harvest, the one thing a farming kingdom trusts without question.",
       "By the time the prince's soldiers traced it back to Andorhal, the carts had already gone out. A shipment of grain can be stopped. Nobody can unbake a kingdom's bread.",
       ask = "What does a people trust so completely that nobody would think to check it?" },
 
     { id = "coins", title = "Coins for the Dead",
-      "An old custom in the villages of Lordaeron, the story goes: two coppers laid on the eyes of the dead, so that they would not see the way back. People laughed at it and did it anyway.",
+      "In the villages of Lordaeron the old custom was two coppers on the eyes of the dead, so that they would not see the way back. People laughed at it and did it anyway.",
       "They tell of a gravedigger who made a tidy living lifting those coppers before he filled the hole. When the dead rose in his village, the tale has it, a fair number of them seemed to know exactly where he lived.",
       ask = "Which old customs were only superstition, and which were somebody trying to tell us something?" },
 
     { id = "kelthuzad", title = "The Mage Who Went North",
       "I was told that the man behind the plague began as a mage of Dalaran, one of the Kirin Tor, and a respected one. Kel'Thuzad was his name. Lordaeron learned it too late.",
-      "The story goes that he heard a voice calling from the frozen north and went to find it. He came back with a master, a purpose and a great deal of patience, and spent his fortune gathering followers.",
+      "He heard a voice calling from the frozen north and went to find it. He came back with a master, a purpose and a great deal of patience, and spent his fortune gathering followers.",
       "The prince killed him at Andorhal. It did not take. The Scourge brought him back as something worse, a lich, and people say death only improved his position.",
       ask = "What could a voice promise that would make a learned man walk away from everything he had?" },
 
     { id = "homecoming", title = "The Day the Prince Came Home", at = 1458,
-      "Back home the old ones tell it this way: the prince had been gone a long while in the north, and when word came that he was riding back, the whole capital turned out to see him.",
+      "Back home the old ones tell it this way: the prince had been gone a long while in the north, and when people heard he was riding back, the whole capital turned out to see him.",
       "The bells rang. People threw flower petals from the walls and windows, and he walked through them to the throne room hooded and armoured, carrying a sword nobody had seen him wear before.",
       "He knelt before King Terenas, his father. Then he rose, climbed to the throne and ran him through. The crown rolled across the floor, they say, though everyone who says it heard it from someone else.",
       "The bells stopped after that. The great one lies where it fell in the ruins, and the Forsaken walk past it every day on the way down to the city underneath.",
@@ -74,7 +74,7 @@ S.Shelf("Scourge", {
       ask = "How would you end that story, if you were the one telling it?" },
 
     { id = "terenas", title = "Good King Terenas",
-      "The old folk called him Good King Terenas, and mostly meant it. He was the one who gathered the human kingdoms into an Alliance when the orcs came north, and he held it together for as long as anyone could.",
+      "The old folk called him Good King Terenas, and mostly meant it. He was the one who gathered the human kingdoms into an Alliance when the orcs came north, and he held it together for as long as he could.",
       "He was also the one who taxed everybody to pay for the orc camps afterwards, and the farmers called him other things for that. A king is remembered for the war and blamed for the bill.",
       "A stranger came to his court before the plague, the story goes, and warned him to take his people west across the sea. The king had him shown out. It is easy to be wise about that now.",
       ask = "How would a king tell a true warning from a madman's, with nothing to go on but the telling?" },
@@ -100,7 +100,7 @@ S.Shelf("Scourge", {
 
     { id = "noise", title = "The Noise the Living Make",
       "Something the dead say among themselves, and the living never believe: the living are loud. Not their talk. Their breathing, their swallowing, their hearts going like a fist on a door. A room of them is never quiet.",
-      "A newly risen man, the story goes, could not think what was wrong with the crypt until he worked out that the missing sound was his own. After that, they say, one hears it in everybody else.",
+      "There was a newly risen man who could not think what was wrong with the crypt until he worked out that the missing sound was his own. After that, they say, one hears it in everybody else.",
       ask = "What else is so constant that the living have never once noticed it?" },
 
     { id = "voice", title = "The Day the Voice Stopped",
@@ -151,7 +151,7 @@ S.Shelf("Scourge", {
 
     { id = "crusade", title = "The Scarlet Crusade",
       "Any Forsaken will tell you the first thing about the Scarlet Crusade: they are ours. Lordaeron's knights, priests and farm boys, the ones who lived, sworn to burn the plague out of the kingdom to the last trace.",
-      "It began well enough, people say. Somebody had to fight the Scourge, and they did. But a man who looks for the plague everywhere starts to find it everywhere: in strangers, in travellers, in his own ranks.",
+      "It began well enough. Somebody had to fight the Scourge, and they did. But a man who looks for the plague everywhere starts to find it everywhere: in strangers, in travellers, in his own ranks.",
       "To them there is no difference between the Scourge and the Forsaken. A dead man who speaks, remembers his village and asks after his sister is only a cleverer trick. They burn us with the same torch.",
       "They hold the Monastery in Tirisfal, Hearthglen in the west and Tyr's Hand in the east, and they trust nobody outside the red tabard. By all accounts they are running short of people inside it.",
       ask = "How would a Crusader ever find out he was wrong, if every proof walks up to him looking like the enemy?" },
@@ -187,7 +187,7 @@ S.Shelf("Scourge", {
 
     { id = "camps", title = "What the Camps Cost", at = 1424,
       "Old farmers could not mention the orcs without mentioning the tax. After the Second War the beaten Horde was herded into camps across the southern lands, and somebody had to pay to wall, guard and feed them.",
-      "King Terenas thought it more decent than killing them all. Other kings thought killing cheaper. The argument over that bill did the Alliance more harm than the orcs had managed with armies.",
+      "King Terenas thought it more decent than killing them all. Other kings thought killing cheaper. The kings did the Alliance more harm arguing over that bill than the orcs had managed with armies.",
       "The orcs themselves did nothing. Guards said they sat in the mud, staring, with no fight left in them, as if something had gone out of them along with the war. It made the expense look foolish.",
       "Then a young orc who had been raised by humans broke the camps open one after another, and in time took his people over the sea. Lordaeron soon had worse to worry about. The tax, at least, stopped.",
       ask = "Which costs a kingdom more in the end: its mercy, or what it charges for it?" },
@@ -263,7 +263,7 @@ S.Shelf("Scourge", {
     { id = "durnholde", title = "The Warchief's Cradle", at = 1424,
       "The orcs tell this one, and they tell it proudly. Above Hillsbrad stand the ruins of Durnholde Keep, where the man who ran the orc camps kept one orc of his own, raised from a baby to fight for sport.",
       "They taught him to read, to plan battles and to obey. Two of the three took. He escaped, found what was left of his people, and came back for the camps one after another, and at the end for Durnholde itself.",
-      "That orc is Thrall, who is Warchief now. It is worth remembering when dealing with orcs: their leader learned what he knows about humans from the inside of a human fortress.",
+      "That orc is Thrall, who is Warchief now. When dealing with orcs, it is worth remembering that their leader learned what he knows about humans from the inside of a human fortress.",
       ask = "What did the humans of Durnholde think they were raising?" },
 
     { id = "lothar", title = "The Lion of Azeroth",
@@ -303,7 +303,7 @@ S.Shelf("Scourge", {
       "This is Undercity gossip, and worth what gossip is worth. Of the three dreadlords who held Lordaeron when the Dark Lady woke, one serves her now and one is dead. The third, everyone was told, died in the capital. Not everyone believes it.",
       "Look at the Scarlet Crusade, people say. It began as honest folk fighting the plague. Now it burns anyone not wearing red, and its leaders grow harder and stranger every season, as if somebody were turning a screw.",
       "The rumour is that in Stratholme, behind the Crusade's walls, its highest officer is not what he appears. That something wearing a Crusader's face is steering the last living soldiers of Lordaeron against everyone else alive.",
-      "Nobody who says it has been inside. It would be like a demon, though: to take the bravest people the kingdom has left and make them its most useful tools. It is exactly the sort of joke a dreadlord would enjoy.",
+      "Nobody who says it has been inside. It would be very like a demon, though, to take the bravest people the kingdom has left and make them its most useful tools. It is exactly the sort of joke a dreadlord would enjoy.",
       ask = "How would anyone inside the Crusade notice the hand on the screw, when every order sounds like the cause?" },
 
     { id = "ford", title = "Two Brothers at the Ford", at = 1424,
@@ -317,7 +317,7 @@ S.Shelf("Scourge", {
       "They tell of a village priest from the north who rose with the rest and found, once he could think again, that the first thing his hands did was fold. Old habit. He had said the morning prayers every day of his life.",
       "So he said them, in the Undercity of all places, kneeling on wet stone. The story goes that the Light answered, a little, and that it stung him like a hand held too near a fire. He went on regardless.",
       "Some of the Forsaken think him a fool for praying to something that burns him. Others have turned to a colder faith that asks nothing of the Light and expects nothing back. The two sorts argue about it for hours.",
-      "He has the same answer for both, they say. The Light never promised it would be comfortable, only that it would be there. He has found that much to be true, and he does not ask it for more.",
+      "He has the same answer for both. The Light never promised it would be comfortable, only that it would be there. He has found that much to be true, and he does not ask it for more.",
       ask = "Is a faith that hurts to keep any stronger for it, or only more stubborn?" },
 
     { id = "zeppelin", title = "The First Ship of the Air", at = 1420,
@@ -325,13 +325,13 @@ S.Shelf("Scourge", {
       "Nobody in Brill had seen such a thing and nobody wanted to be first aboard. The dead have no reason to fear falling, people kept pointing out. Then they kept finding reasons to be somewhere else.",
       "In the end an old Deathguard went, on the grounds that he had already died once and found it overrated. He came back some days later, and the whole town turned out to hear what the far side of the sea was like.",
       "Hot, he said, and red, and full of orcs, and the goblin at the wheel had sung the entire way. Asked whether the flight had frightened him, he thought it over and said: only the singing.",
-      ask = "What would it take to be the first aboard something nobody has ever had reason to trust?" },
+      ask = "What did the goblin sing, all that way?" },
 
     { id = "verdict", title = "The Question of the Scourge Years", at = 1458,
       "There is an argument that comes round in the Undercity every so often and never gets settled. While the Lich King held them, the Forsaken were Scourge, and their hands did what Scourge hands do. Some of it was done in their own villages.",
       "A tale goes with it. A Forsaken man swore that a Forsaken woman had been among the dead who came for his village that night. He remembered her face, he said, because it had been his neighbour's.",
       "She did not deny it. She said she remembered nothing of that time but cold and a voice. He said that was convenient. Half the people listening nodded at each. Most had nights of their own they preferred not to recall.",
-      "It was taken to the Royal Quarter to be judged, the story goes. The ruling was that nobody could be tried for what the voice had done, or the whole city would be in the dock. He was not satisfied. She was not exactly cleared.",
+      "It was taken to the Royal Quarter to be judged. The ruling was that nobody could be tried for what the voice had done, or the whole city would be in the dock. He was not satisfied. She was not exactly cleared.",
       "They were told to keep to different quarters, and mostly they do. Now and then, they say, the two of them pass on the outer ring, and neither stops. Nobody in the city thinks it is finished. Nobody can think what would finish it.",
       ask = "Who answers for what a body did while somebody else was working it?" },
 

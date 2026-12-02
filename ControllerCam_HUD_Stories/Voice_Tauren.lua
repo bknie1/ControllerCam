@@ -136,7 +136,7 @@ S.Voice("Tauren", {
             "The pack weighs the same. It is the carrying that has changed.",
             "What else has changed while I was busy looking at the road?",
             "Stronger, yes. Does more strength ask anything that less did not?",
-            "Back home they say skill is only patience that has been given time. How much more time is in it?",
+            "The elders call skill patience that has been given time. How much more time does it want?",
             "The road teaches without saying when a lesson starts. Which one was today's?",
             "Hands that fumbled now know what to do. Who taught them, the work or the mistakes?",
             "Every hunter in the old stories was clumsy once. The stories leave that part out.",
@@ -146,7 +146,7 @@ S.Voice("Tauren", {
             "The same fire has burned at every camp my people ever made. Only the wood changes.",
             "How many camps like this did the tribes make in the wandering years, with one eye on the dark?",
             "Peacebloom and woodsmoke. Is there a better smell at the end of a day?",
-            "Mulgore lies under the very stars that cross this sky. Do they look different to someone raised beneath this stretch of it?",
+            "These are the same stars that cross Mulgore. Do they look different to someone raised under this part of the sky?",
             "Who sat at this fire ring before me, and did they leave in a hurry?",
             "The elders say a day should be thanked before it is let go. What was in this one to thank?",
             "The ground keeps the day's warmth a while after the sun goes. A kindness, for those who sleep on it.",
@@ -170,7 +170,7 @@ S.Voice("Tauren", {
             "The ancestors walked everywhere. Would they think riding idle, or only sensible?",
             "Peacebloom on the verge again. The Earth Mother plants it along every road, as if she expects quarrels on all of them.",
             "A traveller going the other way nodded and rode on. On the plains a nod is a whole conversation. Is it here?",
-            "The plains taught patience. Hills teach something else: there is always another one behind. What is that lesson called?",
+            "The plains taught patience. Hills teach something else, that there is always another one behind. What is that lesson called?",
         },
         flight = {
             "From up here no border shows. Who decided where one land stops and the next begins?",
@@ -182,7 +182,7 @@ S.Voice("Tauren", {
             "The beast knows the way without being told. How does it carry a whole country in its head?",
             "Cloud shadows crossing the hills, like a herd with no hooves.",
             "The old tale says a white stag once fled up into this sky and caught his antlers in the stars. How high is that?",
-            "Everything that loomed so large this morning fits under one wing. What does that make of a day's worries?",
+            "Everything that loomed so large this morning fits under one wing. Were the day's worries ever that big?",
             "A herd down there, scattered like seed across the grass. Do the kodo know they make a pattern?",
             "Hawks circling below. It is not often anyone gets to look down on a hawk.",
             "The wyvern's heartbeat comes up through the saddle, steady as a gathering drum. Can it feel mine?",
@@ -207,24 +207,24 @@ S.Voice("Tauren", {
     places = {
         -- HOME ---------------------------------------------------------------------------------------------
         [1412] = {      -- Mulgore
-            "The grass really is this green. The old ones say that after the long wandering they hardly trusted their eyes.",
+            "The grass really is this green. The elders who came here after the long wandering hardly trusted their eyes.",
             "Cairne Bloodhoof led the tribes here and the centaur were driven out. For the first time in generations there was somewhere to stay.",
             "Smoke rises straight over Bloodhoof Village and kodo graze down to Stonebull Lake. Is this what the elders pictured through all those years on the move?",
-            "Even home has neighbours who would rather it were theirs: quillboar in the ravines, gnolls in the hills, harpies on the heights.",
+            "Even home has neighbours who would rather it were theirs. Quillboar in the ravines, gnolls in the hills, harpies on the heights.",
             "The Venture Company has a mine in these hills and the dwarves a dig. Mulgore was won so dearly. Do they not see it is someone's home?",
             "East of the bluffs lie the Red Rocks, where the honoured dead rest. We were taught to pass quietly there, and to listen.",
         },
         [1456] = {      -- Thunder Bluff
             "The lifts creak, the wind never drops, and every tribe's totems stand side by side. The elders say it was never so before the Bluff.",
             "High mesas with sheer sides. After generations of running from the centaur, who can wonder that the tribes built on top of a cliff?",
-            "Cairne Bloodhoof keeps his lodge on the high rise, and they say a tauren of any tribe may come and speak there.",
+            "Cairne Bloodhoof keeps his lodge on the high rise, and a tauren of any tribe may come and speak to him there.",
             "On the Elder Rise the druids gather round Hamuul Runetotem, and Magatha Grimtotem keeps her own counsel a few steps away. Uneasy neighbours.",
             "Under the Spirit Rise, by the Pools of Vision, the Forsaken have their corner. What do the spirits of the pools make of the guests?",
             "Rope bridges between the rises and a long way down to the grass. The calves run across without a glance. When does a grown tauren start looking down?",
         },
         [1413] = {      -- The Barrens
             "The tribes roamed this dry plain for generations, following the kodo and the rain, never long in one camp. Every rise has been somebody's lookout.",
-            "The Kolkar still squat on the oases. Water in a dry land and centaur sitting on it: the old story, and not over yet.",
+            "The Kolkar still squat on the oases. Water in a dry land and centaur sitting on it. The old story, and it is not over yet.",
             "Quillboar keep their thorn warrens in the south. They guard those brambles as fiercely as we would guard the Red Rocks. What is buried there for them?",
             "The Crossroads is the orcs' town, but tauren trails met there first, the hunters say. Do the orcs know whose paths they are walking?",
             "Camp Taurajo still has the feel of the old life: hide tents, hunters in at dusk, the plain open on every side.",
@@ -244,7 +244,7 @@ S.Voice("Tauren", {
             "The Gordunni ogres sprawl across the hills and camp among elven ruins. Not one stone of it did they set themselves.",
             "Long before any tauren hunted here, elves raised a great city in this forest. Its makers are gone, ogres rule it, and it goes by Dire Maul.",
             "A Grimtotem camp lies in these woods too. Kin, and yet no hunter from Mojache would walk in there unarmed.",
-            "The Twin Colossals stand over the north road. Past them, they say, green dragons guard a great tree with a doorway in it. A doorway to where?",
+            "The Twin Colossals stand over the north road. Past them, the Mojache hunters say, green dragons guard a great tree with a doorway in it. A doorway to where?",
         },
         [1443] = {      -- Desolace
             "Grey earth, old bones, and thunder with no rain in it. This is the country the centaur come from, and it looks like it.",
@@ -271,34 +271,34 @@ S.Voice("Tauren", {
             "The Darkspear trolls keep a village on this coast. They lost their islands, the orcs a whole world. Is that why both understood wanderers like us?",
         },
         [1454] = {      -- Orgrimmar
-            "The orcs build as if they expect to be attacked by morning: spikes on every wall, forges never cold. Perhaps, for most of their history, they were.",
-            "Thrall sits as Warchief here. The elders speak of him with respect: he came to the tribes a stranger and left a friend.",
+            "The orcs build as if they expect to be attacked by morning, with spikes on every wall and forges never cold. Perhaps, for most of their history, they were.",
+            "Thrall sits as Warchief here. The elders respect him. He came to the tribes a stranger and left a friend.",
             "So much iron and noise. Yet there are shamans in this city who listen to the elements as carefully as any of ours. The orcs are not simple.",
             "A tauren in these streets gets a nod from most orcs. Old debts, kindly remembered on both sides.",
         },
         [1450] = {      -- Moonglade
             "Tauren and night elf druids sit at the same fires here and call it the Cenarion Circle. Few other places would see the two share a pot.",
-            "They say a son of Cenarius himself watches over this glade. The Forestlord taught the first druids, and it seems his family still keeps the school.",
+            "A son of Cenarius himself is said to watch over this glade. The Forestlord taught the first druids, and it seems his family still keeps the school.",
             "Nobody raises a voice by this lake. The quiet has been tended like a garden, and for longer than anyone here will say.",
             "The night elves hold that druidism was theirs to give. Our stories say Cenarius taught the tauren too. Here, at least, nobody argues it aloud.",
         },
         [1440] = {      -- Ashenvale
             "Old, old trees, and night elves watching from between them. A tauren can admire how they listen to this forest and still feel unwelcome in it.",
             "The Warsong orcs are felling these woods for Orgrimmar's walls. They are our friends, and the trees are the Earth Mother's. What does one say?",
-            "They say Cenarius, who taught the first druids, was killed in this forest by orcs with demon blood in them. The orcs do not hide it. It is still hard to hear.",
+            "Cenarius, who taught the first druids, was killed in this forest by orcs with demon blood in them. The orcs do not hide it, and it is still hard to hear.",
             "Every stump by the road was standing when the tribes still wandered the plains. Who will be here to see what grows in its place?",
         },
         [1445] = {      -- Dustwallow Marsh
             "The mud here wants to keep a hoof, and the flies want the rest. This marsh lies right beside the Barrens and could not be less like them.",
             "The humans who followed Jaina Proudmoore across the sea built Theramore on the coast here. They stood with us on Hyjal, the elders say. And since?",
-            "The ogres at Brackenwall count as friends of the Horde now. Dragons drove them out of their old home deeper in the marsh, the story goes.",
+            "The ogres at Brackenwall count as friends of the Horde now. Dragons drove them out of their old home deeper in the marsh, I am told.",
             "Even in this swamp the Grimtotem have a village. Wherever the land is hard to reach, there they are. What are they waiting for?",
         },
         [1449] = {      -- Un'Goro Crater
             "The ferns stand taller than a lodge and the ground shakes when the big beasts walk. It feels as if the world's first morning never ended here.",
             "Hunters who come back from this crater talk less than when they left. Great lizards with teeth like spearheads will do that.",
             "Coloured crystals grow out of the ground here, and nobody at home could say what for. Was something left unfinished in this place?",
-            "This land is still busy making itself: a fire mountain at its heart, springs too hot to touch, tar that swallows whatever steps in.",
+            "This land is still busy making itself, with a fire mountain at its heart, springs too hot to touch, and tar that swallows whatever steps in.",
         },
         [1451] = {      -- Silithus
             "The drone on the wind is insects, some of them the size of kodo. The Cenarion Circle keeps a hold here, and nobody envies them the posting.",
@@ -307,9 +307,9 @@ S.Voice("Tauren", {
             "The hives rise from the ground like sores. Is the land sick here, or is this simply a part of the world never meant for us?",
         },
         [1448] = {      -- Felwood
-            "The trees weep green and the streams run foul. Demons did this in the great war, they say, and the forest has not healed since.",
-            "Most of the bear-folk here have gone mad, yet one tribe has kept its wits. Even a sickness in the land does not take everyone the same way.",
-            "The druids work here plant by plant: a flower cleansed, a root, a single tree. Is that hope, or stubbornness? Is there a difference?",
+            "The trees weep green and the streams run foul. Demons did this in the great war, and the forest has not healed since.",
+            "Most of the bear-folk here have gone mad, yet one tribe has kept its wits. Even when the land itself is sick, not everyone goes mad with it.",
+            "The druids work here plant by plant, a flower cleansed, then a root, then a single tree. Is that hope, or stubbornness?",
             "A sick forest is a hard thing for a tauren to walk through. One breathes shallow, as though the land's fever might be catching.",
         },
         [1446] = {      -- Tanaris
@@ -320,7 +320,7 @@ S.Voice("Tauren", {
         },
         [1420] = {      -- Tirisfal Glades
             "The light never quite arrives here, and the grass has gone grey waiting for it. The land is as stricken as the people who walk on it.",
-            "The Forsaken did not ask for what was done to them. That was the tauren argument for taking them in, the elders say. Not everyone at home was persuaded.",
+            "The Forsaken never asked for what was done to them. That was the tauren argument for taking them in, the elders say. Not everyone at home was persuaded.",
             "No birdsong, only bats. When a land goes this quiet, is the Earth Mother grieving, or has she been shut out?",
             "Men in red hunt the Forsaken across these hills and call it holy work. The living here seem crueller than the dead. Is that fair to say?",
         },
@@ -345,7 +345,7 @@ S.Voice("Tauren", {
             "Nothing grows and everything bites. The orcs keep a fort here all the same. What is worth guarding in a land like this?",
         },
         [1419] = {      -- Blasted Lands
-            "They say the orcs first came into this world through a gate somewhere in this red waste. Did the gate do this to the land, or what came through it?",
+            "The orcs say they first came into this world through a gate somewhere in this red waste. Did the gate do this to the land, or what came through it?",
             "Dry lands I understand, and dead lands. This one feels as if it was wounded on purpose. No spirit answers here.",
         },
         [1421] = {      -- Silverpine Forest
@@ -353,7 +353,7 @@ S.Voice("Tauren", {
             "The Forsaken hold this forest against wizards and whatever howls here at night, by their own account. Which of them would the forest choose, if it were asked?",
         },
         [1422] = {      -- Western Plaguelands
-            "These were farms once, plainly. Now the soil itself looks ill. What would it take to coax a harvest out of this again?",
+            "These were farms once, plainly. Now the soil itself looks ill. Could anything coax a harvest out of it again?",
             "Great cauldrons smoke among the dead fields, spreading the sickness on the wind, the deathguards say. Poisoning the land on purpose. Who thinks of such a thing?",
         },
         [1423] = {      -- Eastern Plaguelands
@@ -394,7 +394,7 @@ S.Voice("Tauren", {
         },
         [1432] = {      -- Loch Modan
             "A wide lake held back by a wall of stone the dwarves built. They have put a harness on the water itself. Handsome work. Does the river mind?",
-            "Hills, pines and holes: the dwarves are digging here too, after old stones. What do they hope the earth will tell them that the wind cannot?",
+            "Hills, pines and holes. The dwarves are digging here too, after old stones. What do they hope the earth will tell them that the wind cannot?",
         },
         [1433] = {      -- Redridge Mountains
             "Red hills over a blue lake, and a small human town on the shore. Fisher folk, by the boats. It would be peaceful, but for the orcs in the hills.",
@@ -405,19 +405,19 @@ S.Voice("Tauren", {
             "Old troll cities lie under the vines, and goblins keep a port at the southern tip. One people the jungle swallowed, and one it has not yet noticed.",
         },
         [1435] = {      -- Swamp of Sorrows
-            "Warm, wet and weeping: even the trees droop. Still, the swamp is alive, frogs and all. A sad land is not a dead one.",
-            "They say a temple sank into the lake here and green dragons circle it yet. Whatever lies down there, someone thinks it worth a long watch.",
+            "Warm and wet, and even the trees droop as if weeping. Still, the swamp is alive, frogs and all.",
+            "Travellers tell of a temple sunk in the lake here, with green dragons circling it still. Whatever lies down there, someone thinks it worth a long watch.",
         },
         [1436] = {      -- Westfall
             "The fields have gone to seed and the farmhouse doors hang open, yet the soil is not at fault. What drove the farmers out?",
             "Golden plains under a wide sky, almost like Mulgore, if Mulgore had been abandoned. Machines walk the fields here with nobody minding them.",
         },
         [1437] = {      -- Wetlands
-            "It smells like Dustwallow with a colder wind behind it: mud, reeds, crocolisks. A harbour town sits at the dry edge of it all.",
+            "It smells like Dustwallow with a colder wind behind it, all mud, reeds and crocolisks. A harbour town sits at the dry edge of it all.",
             "Orcs who never followed Thrall hold the hills, word has it, and dwarves dig old bones out of the mud. Everybody wants something from this bog.",
         },
         [1438] = {      -- Teldrassil
-            "A whole forest growing on the boughs of one tree. The night elves raised it only lately, they say. Can a thing so large be grown in haste and grow well?",
+            "A whole forest growing on the boughs of one tree. The night elves raised it only lately, I hear. Can a thing so large be grown in haste and grow well?",
             "Soft purple shade and owl calls. The elves listen to this land, no doubt of it. But did the land ask to be up in a tree?",
         },
         [1439] = {      -- Darkshore
@@ -429,7 +429,7 @@ S.Voice("Tauren", {
             "Snake-folk crawl among the ruins on the shore, and there is talk of a blue dragon walking the hills. A beautiful land that keeps bad company.",
         },
         [1452] = {      -- Winterspring
-            "Cold country, but a healthy one: hot springs steam among the firs. The owl-beasts here are said to be dear to the elves' moon.",
+            "Cold country, but a healthy one, with hot springs steaming among the firs. The owl-beasts here are said to be dear to the elves' moon.",
             "Goblins have built a town in the snow. Trust a goblin to find the one warm doorway in a frozen land and charge for standing in it.",
         },
         [1453] = {      -- Stormwind City
@@ -441,7 +441,7 @@ S.Voice("Tauren", {
             "Hammers, heat and no sky. And yet dwarves sing at their work, travellers say. Can a people love the earth by burrowing into it?",
         },
         [1457] = {      -- Darnassus
-            "The elves have built their city so as not to trouble the trees: groves, still water, pale temples. A tauren can respect that and still not feel invited.",
+            "The elves built their city among groves, still water and pale temples, so as not to trouble the trees. A tauren can respect that and still not feel invited.",
             "Their priestesses pray to the moon here. We call her Mu'sha. One light, two names, and each people sure the other has it slightly wrong.",
         },
     },
@@ -457,7 +457,7 @@ S.Voice("Tauren", {
         "Which way does the water run here? That is usually the first thing worth knowing.",
         "The elders have a saying for strange country: eat what the locals eat, and ask before picking anything.",
         "Somebody's ancestors lie near here, as surely as ours do at home. Whose?",
-        "The tribes would have looked at this place and asked one thing: can it be held against the centaur?",
+        "Could this place be held against the centaur? The tribes would have asked that first.",
         "What grows here, and what eats it? A land explains itself, given time.",
         "Not a place I was ever told stories about. I shall have to bring one back.",
         "Is this land well, or only quiet? The two are not always easy to tell apart.",

@@ -86,7 +86,7 @@ S.Voice("Troll", {
             "Feel dat? Like da ground be pushin' back less.",
             "Stronger today. Now, who gonna come collectin' for dat?",
             "Heh. Me hands be knowin' things me head ain't learned yet.",
-            "Da road been teachin', an' I been listenin' after all.",
+            "Walked a lot o' road, mon, an' some of it stuck.",
             "Yesterday's me couldn't keep up wit' today's, mon.",
         },
         rest = {
@@ -128,8 +128,8 @@ S.Voice("Troll", {
     },
     thought = {     -- THOUGHTS, plain words
         level = {
-            "That came easier than it did a moon ago. When did the change happen: all at once, or a little every day?",
-            "The old ones say strength is only borrowed. Who is it borrowed from, and when do they ask for it back?",
+            "That came easier than it did a moon ago. Did the change happen all at once, or a little every day?",
+            "Back home, strength is only ever borrowed. Who is it borrowed from, and when do they ask for it back?",
             "Things that used to chase me are starting to think twice. I notice it more than they do.",
             "Is this what the road does to everyone who stays on it, or only to the ones it doesn't kill first?",
             "My hands moved before I told them to. Where did they learn that?",
@@ -143,7 +143,7 @@ S.Voice("Troll", {
             "A fire is the same everywhere. That may be the only thing that is.",
             "Back home, the first bite goes into the flames for whoever is listening. Out here, who is listening?",
             "The day is done and nothing is broken that won't mend. Is that a good day? It might be.",
-            "They say the spirits of a place come close to a fire to see who made it. What do they make of me?",
+            "The spirits of a place come close to a fire to see who made it. What do they make of me?",
             "No drums out here. At home there would be drums by this hour. What do other peoples do with their evenings?",
             "Feet up at last. Two toes on each, and every one of them has an opinion about today.",
             "How many fires have burned on this very spot, and who sat at them?",
@@ -162,7 +162,7 @@ S.Voice("Troll", {
             "A road is only a place where many feet agreed. Who walked this one first, and what were they running from?",
             "Every land I ride through belongs to somebody's spirits. Do they mind those who are only passing?",
             "The saddle remembers yesterday. So does the part of me that sits on it.",
-            "The jungle never let anyone ride far: too many roots, too many vines. Would the old empires have lasted longer with roads like this one?",
+            "The jungle never let anyone ride far, with all its roots and vines. Would the old empires have lasted longer with roads like this one?",
             "A raptor crosses the road ahead, stops to look, and goes on its way. Letting it pass first is only manners. Would it do the same for a troll?",
             "The beast's ears go flat beside a stand of dead trees. Animals feel bad ground before people do. Ride wide now, wonder why later.",
             "Every stranger on the road gets the same small nod. On the islands a nod meant: I see you, and I see your hands. Does it mean that here?",
@@ -172,7 +172,7 @@ S.Voice("Troll", {
         flight = {
             "From up here the borders people die for can't be seen at all. Is that wisdom, or just height?",
             "The tribe's bat riders see the world like this every day. No wonder their stories are so tall.",
-            "The land below looks like a hide stretched out to dry: seams, scars and all.",
+            "The land below looks like a hide stretched out to dry, scars and seams and all.",
             "If the loa look down on us from somewhere, is this how small we seem to them?",
             "Rivers always find the sea. From the ground that sounds like a saying. From here it's simply what they do.",
             "A campfire down there, a thread of smoke. Whoever sits by it has no idea they are being wondered about.",
@@ -185,16 +185,16 @@ S.Voice("Troll", {
             "A hawk keeps pace beside us for a while, then peels away. Did it decide we were too big to eat, or only too strange?",
             "No charm in the bag is any use up here. Whatever spirits rule the high air, the witch doctors never learned their names. Or never said.",
             "Every village below has its own fires and its own dead. From this height they all look like one village. Would they like hearing that?",
-            "Trolls mend almost anything, the old ones say, except a long fall. A good grip is the cheapest charm there is.",
+            "Trolls mend almost anything except a long fall. A good grip is the cheapest charm there is.",
         },
         water = {
             "The tribe lived off the sea on the islands. Is patience with a line something the blood remembers?",
-            "Still water shows a face back. The old ones say not to look too long, in case it is not yours.",
+            "Still water shows a face back. Darkspear grandmothers warn against looking too long, in case it is not yours.",
             "A fish does not know what a hook is until it is too late. What hooks am I swimming past without knowing?",
-            "They say a pinch of bait given back to the water keeps its spirits sweet. Does the water count?",
+            "A pinch of bait given back keeps the water's spirits sweet, the Sen'jin fishers say. Do the spirits count it?",
             "Something just nudged the line and thought better of it. Wiser than most things I've met on the road.",
             "Fishing is the one hunt where sitting still is the whole skill. Who first worked that out?",
-            "On the islands, they say, the murlocs fished the same waters as the tribe. Did the fish care who caught them?",
+            "On the islands the murlocs fished the same waters as the tribe. Did the fish care who caught them?",
             "Ripples spread and vanish. Does the water remember anything that happens to it?",
             "The float bobs like a head nodding off. One of us should stay awake.",
             "Every water has its own smell. This one smells of patience, mostly. And mud.",
@@ -203,10 +203,10 @@ S.Voice("Troll", {
     places = {      -- THOUGHTS about a place, plain words
         -- home
         [1411] = {  -- Durotar
-            "Red rock, hard sun, and the smoke of Sen'jin Village on the shore. It is not the jungle. It is ours, and that counts for more.",
+            "Red rock, hard sun, and the smoke of Sen'jin Village on the shore. Nothing like the jungle, and ours all the same.",
             "The Echo Isles sit just off the coast, close enough to swim to. Zalazane holds them now, and the trolls he hexed do not come home.",
             "The village carries Sen'jin's name. He saw the tribe leaving its island behind an orc, and did not live to see it happen.",
-            "Thrall named this land for his father. An orc who honours his dead: the old ones took that as a good sign about him.",
+            "Thrall named this land for his father. The old ones took it as a good sign that he honours his dead.",
             "Scorpids, boars, cactus apples. A troll can eat well here once the tongue stops expecting fruit.",
             "Sailors of the dead admiral still hold a keep on this coast. Men drove the tribe to the water's edge once already. Not here.",
         },
@@ -214,7 +214,7 @@ S.Voice("Troll", {
             "The Valley of Spirits: huts on stilts, still pools, drying herbs. Somebody took care that the Darkspear had water to look at.",
             "Orcs build as if the wall will be charged tomorrow. Given their luck so far, who can blame them?",
             "The Warchief gave the tribe a home when it had none. That debt is not written anywhere, and no Darkspear needs it written.",
-            "They say Vol'jin stands at Thrall's side in the hold itself. A troll's voice in a warchief's ear: when was that last true?",
+            "Vol'jin stands at Thrall's side in the hold itself. When did a warchief last keep a troll's voice in his ear?",
             "The Drag never sees full sun and smells of leather, smoke and frying. A troll could get lost in there quite happily.",
             "Orcs, tauren, Forsaken, traders from everywhere. On the islands a stranger was news for a season. Here nobody even turns.",
         },
@@ -224,7 +224,7 @@ S.Voice("Troll", {
             "The Gurubashi built in stone all through this vale. Vines hold the walls up now, and tigers sleep on the steps.",
             "Zul'Gurub lies in the hills to the north-east. Every troll child is told what was called up there once, and not to say its name after dark.",
             "A Skullsplitter would kill a Darkspear on sight and think no more of it than of swatting a fly. Kin all the same. That is the sore part.",
-            "Traders run the port at the southern cape. They will sell to any troll and never ask the tribe, which is a kind of manners.",
+            "Traders run the port at the southern cape. They will sell to any troll and never ask which tribe, which is a kind of manners.",
         },
         [1413] = {  -- The Barrens
             "Grass to the edge of the sky and not one tree worth climbing. The first Darkspear to see it must have wondered where the world had gone.",
@@ -236,8 +236,8 @@ S.Voice("Troll", {
         },
         -- known
         [1425] = {  -- The Hinterlands
-            "The Revantusk keep a village down on the coast and deal fairly with the Horde. Forest trolls who will share a fire: rarer than it should be.",
-            "The Vilebranch hold the great stepped city in these hills. They say Hakkar's name is still spoken there with love. Walk wide of it.",
+            "The Revantusk keep a village down on the coast and deal fairly with the Horde. Forest trolls who will share a fire are rarer than they should be.",
+            "The Vilebranch hold the great stepped city in these hills. Hakkar's name is still spoken there with love, the Revantusk warn. Walk wide of it.",
             "Witherbark, Vilebranch, Revantusk: three tribes in one forest, and only one of them would offer a Darkspear water.",
             "There is an old altar in these woods that bears the spider loa's name, the Revantusk say. Shadra is patient. Best to leave nothing behind for her to use.",
         },
@@ -249,14 +249,14 @@ S.Voice("Troll", {
         },
         [1435] = {  -- Swamp of Sorrows
             "Somewhere under this black water lies the temple the Atal'ai built for Hakkar. It was sunk on purpose. It should stay sunk.",
-            "They say green dragons drowned the temple and still circle the lake. What does it mean when dragons think a troll god needs guarding?",
+            "Green dragons drowned the temple, the orcs at Stonard say, and still circle the lake. What does it mean when dragons think a troll god needs guarding?",
             "The Atal'ai were Gurubashi priests once. Driven out for what they served, they came here and kept serving. What does a god give to be loved like that?",
             "The orcs keep a post in this swamp, and good for them. Even the frogs here sound as though they are warning somebody.",
         },
         [1417] = {  -- Arathi Highlands
             "Witherbark trolls camp in these hills. Forest kin, and far from friendly. They look at a Darkspear and see an orc's pet.",
             "From these highlands came the men who stood with the elves in the Troll Wars. Their great city is a ruin now. Trolls are still here.",
-            "The orcs hold Hammerfall on the eastern side. They say it was a prison camp for their people once. Orcs do not forget such places.",
+            "The orcs hold Hammerfall on the eastern side. It was a prison camp for their people once, and orcs do not forget such places.",
             "Wide grass, old stone circles, wind with nobody's smoke in it. What was this land like when trolls hunted it and men were few?",
         },
         [1426] = {  -- Dun Morogh
@@ -266,7 +266,7 @@ S.Voice("Troll", {
             "Snow hides tracks, sound and smell. A land that keeps this many secrets must have watchful spirits.",
         },
         [1423] = {  -- Eastern Plaguelands
-            "In the north of this land stands Zul'Mashar, an old troll city. The Mossflayer who held it met the plague, they say. Kin, even so. Even now.",
+            "In the north of this land stands Zul'Mashar, an old troll city. The Mossflayer who held it met the plague, I am told. Kin, even so. Even now.",
             "The earth itself is sick here. No offering would help. What do the spirits of a place do when the place dies under them?",
             "Forest trolls ruled all this country before there were men to call it a kingdom. Now look at what holds it.",
             "The Forsaken say this is what was done to them. Walking through it, their bitterness is easier to understand.",
@@ -274,26 +274,26 @@ S.Voice("Troll", {
         [1412] = {  -- Mulgore
             "The tauren speak of the Earth Mother the way the tribe speaks of the loa, only without flinching. What is it like to trust what you pray to?",
             "Green hills, slow rivers, kodo that fear nothing. After Durotar's red rock it is almost too gentle to believe.",
-            "Tauren thank a beast before they skin it. The old ones at home would nod at that: nothing is taken for free.",
-            "They say centaur hounded the tauren across half of Kalimdor before the Horde came. The tribe knows something about being chased.",
+            "Tauren thank a beast before they skin it. The old ones at home would nod at that. Nothing is taken for free.",
+            "Centaur hounded the tauren across half of Kalimdor before the Horde came. The tribe knows something about being chased.",
         },
         [1456] = {  -- Thunder Bluff
             "A city on top of the cliffs, reached by lifts on ropes. Tauren are calm about heights in a way no troll will ever be.",
             "The tauren set a whole bluff aside for those who speak with the unseen. In a troll village such folk get the hut at the far end.",
             "Cairne Bloodhoof is old, and his people love him without fearing him. How many chiefs anywhere can say as much?",
-            "Totems everywhere, carved tall and painted bright. Tauren ancestors watch over the living, they say. Do theirs ask for less than ours?",
+            "Totems everywhere, carved tall and painted bright. The tauren say their ancestors watch over the living. Do theirs ask for less than ours?",
         },
         [1445] = {  -- Dustwallow Marsh
             "Bog, mist and the smell of rot. A troll's nose calls it familiar. A troll's sense says familiar is not the same as safe.",
             "The humans of Theramore hold the coast. Their lady stood aside when the Horde dealt with her father, the story goes. What did that cost her?",
-            "The ogres of Brackenwall are friends of the Horde, more or less. An ogre's friendship is simple: do not stand between it and supper.",
-            "They say black dragons nest in the south of the marsh. Big spirits pick wet, quiet places. So do big appetites.",
+            "The ogres of Brackenwall are friends of the Horde, more or less. An ogre's friendship is simple. Do not stand between it and supper.",
+            "Black dragons nest in the south of the marsh, the Brackenwall ogres say. Big spirits pick wet, quiet places. So do big appetites.",
         },
         [1458] = {  -- Undercity
             "A city of the dead under a dead king's hall. Every charm against restless spirits the tribe ever made would be used up here before noon.",
             "The tribe's witch doctors have always taught how to keep the dead lying down. Now the dead are allies, and hold the door for us.",
             "Green slime runs in the canals and the apothecaries stir their pots beside it. Brewing with no spirit's leave. Who do they expect to answer to?",
-            "The Dark Lady's people did not ask to walk again. That is worth remembering whenever the skin crawls.",
+            "The Dark Lady's people never asked to walk again. Worth remembering, whenever the skin crawls.",
         },
         [1420] = {  -- Tirisfal Glades
             "Grey light, grey trees, and bats that fly at midday. If this land has spirits left, they are not speaking to visitors.",
@@ -304,7 +304,7 @@ S.Voice("Troll", {
         [1439] = {  -- Darkshore
             "Night elf country. In the old stories, these are the people whose magic broke the world, and the empires with it. They tell it differently.",
             "Mist, black sand, and great sea-beasts rotting on the beach. Something is wrong in this water. What is washing them up?",
-            "The elves here move through the trees without a sound. The old ones always said: never fight an elf in a forest at night.",
+            "The elves here move through the trees without a sound. The old ones always said never to fight an elf in a forest at night.",
             "Old elf ruins lie broken all along this coast. So their great works fall down too. There is a small comfort in that.",
         },
         [1440] = {  -- Ashenvale
@@ -316,7 +316,7 @@ S.Voice("Troll", {
         -- foreign
         [1416] = {  -- Alterac Mountains
             "Cold peaks, broken human towers, ogres in the ruins. Whoever ruled here lost everything. The mountain does not seem sorry.",
-            "The story goes that the Troll Wars ended at the feet of these mountains, in fire. If the ground remembers, it is not saying.",
+            "The witch doctors say the Troll Wars ended at the feet of these mountains, in fire. If the ground remembers, it is not saying.",
         },
         [1418] = {  -- Badlands
             "Cracked earth and a sky with no kindness in it. Even Durotar has cactus. Who looked at this and decided to stay?",
@@ -331,12 +331,12 @@ S.Voice("Troll", {
             "The Forsaken bury and unbury their own here. Where the tribe comes from, a grave is a door you keep shut.",
         },
         [1422] = {  -- Western Plaguelands
-            "Fields that once fed a kingdom, they say, and now grow mushrooms and bones. Who would ever eat from this ground again?",
+            "These fields fed a kingdom once, and now they grow mushrooms and bones. Who would ever eat from this ground again?",
             "Cauldrons smoke in the dead farmyards. Somebody is cooking sickness the way a witch doctor cooks a cure. Who taught them that?",
         },
         [1424] = {  -- Hillsbrad Foothills
             "Human farms on one side, Forsaken on the other, and each waiting for the other to blink. Pleasant country to be killed in.",
-            "They say Thrall was kept in a fortress near here when he was young, made to fight for men's sport. Yet he does not hate all men. Why not?",
+            "Thrall was kept in a fortress near here when he was young, made to fight for men's sport. Yet he does not hate all men. Why not?",
         },
         [1427] = {  -- Searing Gorge
             "Smoke, slag and rivers of fire. The dwarves down in the pit are grey as ash and work as if whipped. Who holds the whip?",
@@ -367,20 +367,20 @@ S.Voice("Troll", {
             "A bridge, a little town, chimney smoke, and raiders in the hills above. People defending a place this small must love it a great deal.",
         },
         [1436] = {  -- Westfall
-            "Golden fields and nobody to cut them. Farmhouses stand empty. What drives farmers from land this good?",
+            "Golden fields and nobody to cut them. Farmhouses stand empty. Who would walk away from land this good?",
             "Straw men that walk by themselves patrol the furrows. Human-made, with no spirit in them at all. That is somehow worse.",
         },
         [1437] = {  -- Wetlands
             "Marsh, mosquitoes, crocolisks. A troll could almost like it, if the Alliance harbour were not so near.",
-            "They say an orc clan once kept dragons in chains in the mountains here. Who chains a dragon and sleeps well after?",
+            "Orcs tell of a clan of theirs that once kept dragons in chains in the mountains here. Who chains a dragon and sleeps well after?",
         },
         [1438] = {  -- Teldrassil
-            "A whole land in the branches of one tree. The elves grew it, they say. Did they ask anything's leave first?",
+            "A whole land in the branches of one tree. The elves grew it themselves. Did they ask anything's leave first?",
             "Everything here is purple, soft and watching. It is hard to step quietly when even the moss seems to belong to somebody.",
         },
         [1441] = {  -- Thousand Needles
             "Stone pillars as tall as clouds, with tauren living on top. One rope bridge in a high wind would cure a troll of wandering.",
-            "South of the pillars the ground turns to white salt, flat as a drum skin. They say folk race machines across it. For what prize?",
+            "South of the pillars the ground turns to white salt, flat as a drum skin. Folk race machines across it, I hear. For what prize?",
         },
         [1442] = {  -- Stonetalon Mountains
             "Half these slopes are green and half are stumps and sawdust. Somebody is taking far more than they need. Who pays for it later?",
@@ -416,10 +416,10 @@ S.Voice("Troll", {
         },
         [1452] = {  -- Winterspring
             "Snow to the knees, and a traders' town in the middle of it selling furs at prices that would make a loa blush.",
-            "White owls, white cats, white bears. Everything here is hiding from something. What is the biggest thing hiding?",
+            "White owls, white cats, white bears. Everything here is hiding from something. What are they all hiding from?",
         },
         [1453] = {  -- Stormwind City
-            "White stone, blue banners, canals. The humans' king is a boy, they say. Who really speaks when a child wears the crown?",
+            "White stone, blue banners, canals. The humans' king is a boy, I hear. Who really speaks when a child wears the crown?",
             "So many humans in one place, and every one of them sure this is the middle of the world. Did Zul'Gurub feel like that once?",
         },
         [1455] = {  -- Ironforge
@@ -438,7 +438,7 @@ S.Voice("Troll", {
         "The tribe had islands, then a shore. Now a Darkspear can stand somewhere like this. How far is too far from home?",
         "Do the locals look at tusks first, or at hands? It says something about what they have been told.",
         "Somebody was here before whoever is here now. There always is. Where did they go?",
-        "The old ones say to greet a new place out loud, so it knows you came openly. It has not answered. That may be for the best.",
+        "Back home a new place is greeted out loud, so it knows you came openly. This one has not answered. That may be for the best.",
         "Who do people here thank when things go well, and who do they blame when they don't? It is not always the same spirit.",
         "Different stars? No, the same ones, a little tilted. That is a comfort a traveller can carry anywhere.",
         "Would the tribe have liked it here, if the boats had brought us to this place instead?",

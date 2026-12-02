@@ -88,7 +88,7 @@ S.Voice("Windshaper", {
             "I'm getting better at this. More to give back, then.",
             "The wind answers a little quicker now. I noticed.",
             "Surer hands. Now to see I use them well.",
-            "Power you don't pay for turns on you. So: thank you.",
+            "Power you don't pay for turns on you. So, thank you.",
         },
         rest = {
             "Sit. Let the fire do the talking for a while.",
@@ -112,7 +112,7 @@ S.Voice("Windshaper", {
             "I could listen to this wind all day. Just as well.",
             "Clouds building ahead. We'll see who's right, them or me.",
             "Careful on the stones. And thank you for the legs, friend.",
-            "A long road gives you time to count what you owe.",
+            "Plenty of time on a long road to count what you owe.",
         },
         flight = {
             "Up we go! This is where the wind really talks.",
@@ -132,16 +132,16 @@ S.Voice("Windshaper", {
             "That was easier than last time. When did it stop being hard?",
             "Things come when I reach for them now. Is that skill, or is something out there getting to know me?",
             "Stronger than I was. Does a debt grow with the strength, or only with what is done with it?",
-            "At home they say power is lent, never owned. Out here nobody says who the lender is.",
+            "At home we are taught that power is lent, never owned. Out here nobody says who the lender is.",
             "My hands knew what to do before I did. Where did they learn that?",
             "Better at fighting, certainly. Is that the same as better?",
             "Not long ago this would have sent me running. What changed, the world or me?",
-            "The High Order would call this progress and close the book. What comes after the word?",
-            "Practice did some of this. What did the rest?",
+            "The High Order would call this progress and close the book. What would they write on the next page?",
+            "Some of this is practice. Where did the rest come from?",
             "More strength means more can be asked of it. Who will do the asking?",
         },
         rest = {
-            "Smoke going straight up tonight. No wind at all. Where does a wind go when it rests?",
+            "Smoke going straight up tonight. No wind at all. Where does the wind go when it rests?",
             "Every camp fire sounds the same. The nights around them never do.",
             "Who was kind to me today, and did I notice at the time?",
             "Feet first, then supper, then the day's thinking. In that order.",
@@ -149,7 +149,7 @@ S.Voice("Windshaper", {
             "What are they arguing about at home tonight? The same thing as ever, most likely.",
             "The fire takes air and gives heat. Is that a fair trade, from the air's side?",
             "Quiet enough to hear the embers settle. What else is listening?",
-            "No windstone for a very long way in any direction. Strange, the things an eye goes looking for.",
+            "No windstone for a very long way in any direction. Strange, what the eye goes looking for.",
             "Tomorrow's weather is already somewhere over the horizon, on its way. What is it bringing?",
         },
         ride = {
@@ -158,7 +158,7 @@ S.Voice("Windshaper", {
             "Footfalls, harness, breath. A ride has a weather of its own.",
             "Somebody built this road and somebody keeps it. Does anyone riding it know their names?",
             "How far does a wind travel before it is a different wind?",
-            "Long roads make good listeners. There is little else to do.",
+            "On a long road a person learns to listen. There is little else to do.",
             "This animal has carried me all day and wants only its feed. Who taught it such a poor bargain?",
             "Every signpost is in somebody else's letters. How long before they stop looking strange?",
             "Flat-bottomed clouds ahead. At home that would mean rain by evening. Does the sky keep the same rules here?",
@@ -175,7 +175,7 @@ S.Voice("Windshaper", {
             "The beast leans on the wind without a thought. Was it taught that, or does it simply trust?",
             "Rivers, roads, smoke from chimneys. Everything down there is going somewhere.",
             "The air up here is thin and cold and tastes of nothing. Why does that feel like being closer to home?",
-            "Whoever first climbed onto an animal like this: what were they promised?",
+            "Somebody was the first to climb onto an animal like this. What were they promised?",
             "Cloud shadows cross the land faster than any army. Does anyone below look up?",
             "The flight master took coin for this. What does the wind take?",
             "From this height a forest is a single green patch. How much is lost by looking from far off?",
@@ -186,7 +186,7 @@ S.Voice("Windshaper", {
             "A cirrusfly would be lost in a sky like this, with no Skywall anywhere in it. Would it keep looking, or simply settle for this one?",
             "They call this flying here. At home it would be called being carried. Is that a difference worth an argument? At home it would get one.",
             "Grey-bottomed clouds piling up over the far hills. Rain for somebody by evening. Do they know yet?",
-            "A different smell rises off each land below: grass, then dust, then salt. Which of them would the wind call its own?",
+            "A different smell rises off each land below. Grass, then dust, then salt. Which of them would the wind call its own?",
         },
         water = {
             "Wind writes on the water and the water keeps none of it. What was it saying?",
@@ -206,7 +206,7 @@ S.Voice("Windshaper", {
         ["Thendal Grove"] = {
             "Thendal Grove, where the young start out. Everything is smaller than I kept it in my head, except the wind.",
             "Flutterflies over the grass, the same breeze in the same leaves. Did the grove wait, or does it not notice who leaves?",
-            "It is as good a place as any to learn to stand still and listen, and better than most. Some of us are still at it.",
+            "There is no better place to learn to stand still and listen. Some of us are still learning.",
             "The grove smells of green things and rain that has not fallen yet. No other air has matched it.",
             "Young ones on the paths, already certain which order has it right. Was anyone ever quiet about it at that age?",
             "Even here the Al'Aketh are spoken of now, in lowered voices. A grove for beginners should not need to know that word.",
@@ -214,9 +214,9 @@ S.Voice("Windshaper", {
         ["Shen'dar Highlands"] = {
             "The Highlands wind never asks leave. It leans on you like an old friend who is slightly too heavy.",
             "Galestriders up on the ridge. The Highlands would look unfinished without them.",
-            "From up here Shen'dar Village is a handful of roofs and a thread of smoke. It looks as if it needs nothing. No place does.",
+            "From up here Shen'dar Village is a handful of roofs and a thread of smoke. It looks as if it needs nothing from anyone, which is never true up close.",
             "Cold, clean and loud. If the wind spirits have a voice, the Highlands are where it carries furthest.",
-            "A scholar of the High Order would measure this wind and write the number down. Would the number know what it built?",
+            "A scholar of the High Order would measure this wind and write the number down. Would the number say anything about what this wind built?",
             "Cirrusflies ride the updraught along the ridge, going nowhere in particular. There are worse ways to spend a windy day.",
         },
         ["Gustberry Lowlands"] = {
@@ -224,8 +224,8 @@ S.Voice("Windshaper", {
             "Windfield Orchard is near enough to smell when the stormapples are ripe. Nothing out in the wide world has come close.",
             "Does a farmer need a scholar's leave to thank the wind for a harvest? In the Lowlands the question would only get a laugh.",
             "Soft ground, warm air, flutterflies busy along the rows. The Lowlands sound like an afternoon with nothing to prove.",
-            "Since the trouble with the Al'Aketh, gates here are shut at dusk that never used to be shut at all.",
-            "A harvest is the plainest debt there is: the field gave, so something goes back. Why is that so hard to say in Valanaar?",
+            "Since the trouble with the Al'Aketh, gates that were never shut before are closed at dusk.",
+            "A harvest is the plainest debt there is. The field gave, so something goes back. Why is that so hard to say in Valanaar?",
         },
         ["Shadowgale Forest"] = {
             "Shadowgale. The wind does not blow through this forest so much as prowl it.",
@@ -246,21 +246,21 @@ S.Voice("Windshaper", {
 
         -- KNOWN: the Horde's lands, and places where the elements are loud
         [1454] = {  -- Orgrimmar
-            "The wind comes down Orgrimmar's canyons hot and leaves smelling of the forge. Red rock, iron, drums: nothing in this city is done quietly.",
+            "The wind comes down Orgrimmar's canyons hot and leaves smelling of the forge. Red rock, iron, drums. Nothing in this city is done quietly.",
             "The shamans keep a quiet corner of this loud city. Nobody had to explain to me what they were doing there.",
             "Goblins fly an airship from a tower outside the gates, held up by gas and nerve. They never asked the wind. So far it carries them.",
             "An orc says thanks with a grunt and seems to mean it for life. I could get used to that. Could they get used to me?",
         },
         [1411] = {  -- Durotar
-            "Durotar gives almost nothing: dust, cactus, scorpions, heat. The orcs thank it anyway. That much I understand.",
+            "Durotar gives almost nothing but dust, cactus, scorpions and heat. The orcs thank it anyway. That much I understand.",
             "The wind here is dry enough to drink the water out of you. What did the orcs see in this land that I am missing?",
-            "They say the orcs took this hard country on purpose, to begin again. Is a harsh home a kind of payment?",
+            "An orc at Razor Hill told me they took this hard country on purpose, to begin again. Is a harsh home a kind of payment?",
             "Trolls on the coast, orcs inland, boars everywhere. Everyone in Durotar seems to be making do, and proud of it.",
         },
         [1456] = {  -- Thunder Bluff
-            "Thunder Bluff sits up in the wind on purpose. A people who build where the air is loudest: I was won over before the lift stopped.",
+            "Thunder Bluff sits up in the wind on purpose. A people who build where the air is loudest had won me over before the lift stopped.",
             "The tauren speak of the Earth Mother the way we speak of the wind: quietly, often, and as if she were in earshot.",
-            "Windmills, totems, pipe smoke going sideways off the bluff. Nobody up here needs telling what is owed.",
+            "Windmills, totems, pipe smoke going sideways off the bluff. Nobody up here has to be taught to give thanks.",
             "A tauren wished the winds at my back without knowing a thing about me. How far did I have to travel to hear that?",
         },
         [1412] = {  -- Mulgore
@@ -270,7 +270,7 @@ S.Voice("Windshaper", {
             "Kodo graze, hawks turn overhead, and the grass bows all one way. The wind here has had a long time to practise.",
         },
         [1413] = {  -- The Barrens
-            "The Barrens wind has yellow grass to the edge of the sky and nothing to stop it. It knows.",
+            "The Barrens wind has yellow grass to the edge of the sky and nothing to stop it, and it knows it.",
             "There are great lizards here that crackle like storm clouds. Who owes whom for that, the beast or the weather?",
             "Orcs, tauren and trolls share one dusty crossroads and nobody seems to keep count of favours. Or everybody does, quietly.",
             "Green oases in the middle of all this dust, as if something under the ground were being generous. Does anyone know what?",
@@ -294,7 +294,7 @@ S.Voice("Windshaper", {
             "This does not feel like a wind that wants thanks. Is there such a thing as a wind that owes nobody, and likes it that way?",
         },
         [1449] = {  -- Un'Goro Crater
-            "Every element is shouting at once in this crater: wet heat, rank green growth, a mountain of fire smoking in the middle.",
+            "Every element is shouting at once in this crater. Wet heat, rank green growth, and a mountain of fire smoking in the middle.",
             "The beasts here are enormous, as if the place had been set aside for them. Who is keeping it as it was?",
             "Coloured crystals grow out of the ground here, and travellers prise them loose by the sackful. Has anyone asked what they are for?",
             "The air is so thick it is more drunk than breathed. Whatever made this crater loved growing things more than comfort.",
@@ -303,7 +303,7 @@ S.Voice("Windshaper", {
             "The wind stops at the ruined gate and will not come down. I do not blame it. I went down anyway.",
             "No weather at all down here, only green canals and cold stone. The Forsaken do not seem to miss it. What do the dead breathe?",
             "The city lies under the ruin of a human palace. Many who walk it lived up there once. Is it still home if you have to go down to reach it?",
-            "A Forsaken sold me bread he could have had no use for himself, and counted the change exactly. Manners outlast a great deal.",
+            "A Forsaken sold me bread he could have had no use for himself, and counted the change exactly. He had kept his manners, if nothing else.",
         },
 
         -- FOREIGN: the weather first, then who is owed what
@@ -321,7 +321,7 @@ S.Voice("Windshaper", {
         },
         [1419] = {  -- Blasted Lands
             "The sky here is the colour of a bruise and the air tastes of old lightning. Whatever was used on this ground, nothing was given back.",
-            "This is where the orcs first stepped into this world, they say, through a great stone gate. The land around it never healed. Whose debt is that?",
+            "The orcs first stepped into this world here, through a great stone gate. The land around it never healed. Whose debt is that?",
         },
         [1420] = {  -- Tirisfal Glades
             "The mist in Tirisfal never lifts, and the breeze smells of wet leaves and something under them. The pumpkins do well. I did not ask on what.",
@@ -353,11 +353,11 @@ S.Voice("Windshaper", {
         },
         [1427] = {  -- Searing Gorge
             "Here the wind is an oven door opening. Ash comes down like snow, and somewhere below the hammers never stop.",
-            "The dwarves here dig for a master of fire, people say, and not by choice. Is this what a debt looks like when the lender is cruel?",
+            "The dwarves here dig for a master of fire, and not by choice. Is this what a debt looks like when the lender is cruel?",
         },
         [1428] = {  -- Burning Steppes
             "A hot wind carries cinders off the mountain and the sky stays red all day. The mountain itself is the wound, they tell me.",
-            "Orcs live on these slopes who never followed the Warchief back to the spirits. From a distance they look like any others. What changes when nobody listens?",
+            "Orcs who never followed the Warchief back to the spirits live on these slopes. From a distance they look like any others. What changes when nobody listens?",
         },
         [1429] = {  -- Elwynn Forest
             "Mild air, tidy fields, light through the leaves like something poured. The humans have a gentle land and look worried all the same.",
@@ -377,7 +377,7 @@ S.Voice("Windshaper", {
         },
         [1433] = {  -- Redridge Mountains
             "The breeze off the lake smells of cut timber and fish. A pretty town sits on the shore among red hills, forever mending its bridge.",
-            "Orcs raid down from these hills who answer to no Warchief I know. The town below cannot tell one orc from another. How long does a people pay for its cousins?",
+            "Orcs who answer to no Warchief I know raid down from these hills. The town below cannot tell one orc from another. How long does a people pay for its cousins?",
         },
         [1434] = {  -- Stranglethorn Vale
             "The air in Stranglethorn is a wet cloth. It rains twice a day and everything green is trying to eat everything else. The jungle settles its own scores.",
@@ -393,11 +393,11 @@ S.Voice("Windshaper", {
         },
         [1437] = {  -- Wetlands
             "It rained as I came in and it will rain as I leave. The sea wind smells of salt and rot in equal parts, and nothing here has ever been dry.",
-            "There are orcs in the hills here who once chained dragons to fight for them, the story goes. A power only used. I hear the dragons have not forgotten.",
+            "The orcs in these hills once chained dragons to fight for them, and never paid for it. I hear the dragons have not forgotten.",
         },
         [1438] = {  -- Teldrassil
             "A whole land in the branches of one tree, and the wind going through it like breath through a flute. Whatever I think of its owners, I stopped to listen.",
-            "The night elves grew this tree themselves, not long ago, I am told. Did they ask anything's blessing first? I may have that wrong, but the air feels unsettled.",
+            "The night elves grew this tree themselves, not long ago, I am told. Did they ask anyone's blessing first? I may have that wrong, but the air feels unsettled.",
         },
         [1439] = {  -- Darkshore
             "A long grey shore under a long grey sky. The wind comes in off the water tired, as if it had crossed the whole sea to get here.",
@@ -412,20 +412,20 @@ S.Voice("Windshaper", {
             "Centaur clans fight each other across this waste, and have for longer than anyone could tell me. Did they use the land up, or did it do that to them?",
         },
         [1444] = {  -- Feralas
-            "Feralas after rain: every leaf dripping, the air sweet and heavy. It is the first forest here that sounded glad to be one.",
+            "In Feralas after rain every leaf drips, and the air is sweet and heavy. It is the first forest here that sounded glad to be one.",
             "The tauren keep a camp by the water and take from this forest lightly. Not far off, ogres squat in a ruined elven city and take whatever is left.",
         },
         [1445] = {  -- Dustwallow Marsh
             "Fog, frogs, and a warm stale breeze that cannot decide where to go. My boots will not forgive me for Dustwallow.",
-            "A human city stands on this coast whose lady once fought beside the Warchief, they say. A favour like that between enemies: who keeps the tally now?",
+            "The lady of the human city on this coast once fought beside the Warchief. Who keeps the tally on a favour like that, between enemies?",
         },
         [1446] = {  -- Tanaris
             "The wind here moves the whole desert one grain at a time. Patient work. I respect it, from under whatever shade I can find.",
             "Goblins sell water in the middle of the sand and call the price fair. The well was surely there before the goblins. Does the desert see a copper of it?",
         },
         [1447] = {  -- Azshara
-            "Azshara is beautiful the way an empty house is: autumn leaves, sea cliffs, salt on the wind, and every door left open.",
-            "Old elven ruins slide into the sea all along this coast. Someone told me a queen's pride sank them. I cannot vouch for it, but the tide seems to agree.",
+            "Azshara is beautiful the way an empty house is. Autumn leaves, sea cliffs, salt on the wind, and every door left open.",
+            "Old elven ruins slide into the sea all along this coast. Someone blamed a queen's pride for it. I cannot vouch for that, but the tide seems to agree.",
         },
         [1448] = {  -- Felwood
             "The air in Felwood is sour and the sap runs green. The wind comes through the trees sounding short of breath.",
@@ -440,12 +440,12 @@ S.Voice("Windshaper", {
             "Goblins keep a walled town in the middle of the snow, selling furs and hot drinks at a wicked price. At least they never pretend it is anything but a sale.",
         },
         [1453] = {  -- Stormwind City
-            "Stormwind. The name promised more weather than I found: white stone, canals, and a sea breeze kept politely outside the walls.",
+            "Stormwind. The name promised more weather than I found. White stone, canals, and a sea breeze kept politely outside the walls.",
             "The humans raised a great cathedral to their Light and have a child for a king. They give thanks upward, often. Do they ever look down at what holds them up?",
         },
         [1455] = {  -- Ironforge
             "Not a breath of Ironforge's air has seen the sky. It is a city inside a mountain, hot and close, lit by its own melted heart.",
-            "Dwarves know stone the way we know wind, I think: they can tell you its moods. But they hollowed their mountain. Does the mountain call that love?",
+            "Dwarves know stone the way we know wind, I think. They can tell you its moods. Yet they hollowed out their mountain. Does the mountain call that love?",
         },
         [1457] = {  -- Darnassus
             "The breeze in Darnassus smells of blossom and seems to be on its best behaviour. Lantern light, wet leaves, a temple to the moon.",

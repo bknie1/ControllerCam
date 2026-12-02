@@ -134,7 +134,7 @@ S.Voice("Scourge", {
             "The hands do it now before I have finished thinking it. When did that start?",
             "Skill kept growing after everything else stopped. Is that all a person comes down to, what they can still learn?",
             "A season ago this would have gone badly. What changed, apart from me?",
-            "They say will is what divides us from the Scourge. Is getting better at something a kind of will?",
+            "The Undercity holds that will is what divides us from the Scourge. Is getting better at something a kind of will?",
             "Nobody is keeping count of this but me. Does it matter less for that?",
             "Practice still works, even on a body like this one. Who would have thought to promise that?",
             "The mistakes are getting smaller. Some of the old ones were at least instructive.",
@@ -244,7 +244,7 @@ S.Voice("Scourge", {
             "Light's Hope Chapel takes anyone who will fight the Scourge, even us. That is rarer than it ought to be.",
             "Corin's Crossing was a crossroads town, the sort one passed through without remembering. It is harder to pass through now.",
             "The Scarlet Crusade holds Tyr's Hand and trusts nobody outside its walls. Do they still trust everyone inside them?",
-            "Darrowshire stood and fought when the Scourge came, the story goes. There is not enough of it left to say how that went.",
+            "Darrowshire stood and fought when the Scourge came. There is not enough of it left to say how that went.",
         },
         [1424] = {     -- Hillsbrad Foothills
             "Tarren Mill is ours. Southshore, down the road, is theirs. The farms in between pay for the arrangement.",
@@ -267,7 +267,7 @@ S.Voice("Scourge", {
         [1417] = {     -- Arathi Highlands
             "Every human kingdom started here, the schoolmasters said: Arathor first, and the rest of us its quarrelling grandchildren.",
             "Stromgarde stood through the Second War and came apart afterwards. Thieves and ogres hold most of it now, street by street.",
-            "Hammerfall, they say, was one of the camps where orcs were penned. Their old warchief died breaking it open, and the name remembers him.",
+            "Hammerfall was one of the camps where orcs were penned. Their old warchief died breaking it open, and the name remembers him.",
             "Wide, windy grass and old stone circles nobody can explain to me. Good grazing, a farmer would say, and then ask about the ogres.",
         },
         [1425] = {     -- The Hinterlands
@@ -284,7 +284,7 @@ S.Voice("Scourge", {
         },
         [1456] = {     -- Thunder Bluff
             "A city on top of the mesas, with lifts and rope bridges. Nobody is going to march an army up to this one. Was that the idea?",
-            "It was the tauren who argued for letting us into the Horde, or so they say at home. They look at us the way a healer looks at a wound.",
+            "It was the tauren who argued for letting us into the Horde, or so the Undercity tells it. They look at us the way a healer looks at a wound.",
             "The tauren have given our apothecaries a cave under one of their rises. Close enough to be polite. Far enough for the smell.",
             "Everything here is hide, timber and wind. Nothing is built to outlast its makers. Have they understood something Lordaeron did not?",
         },
@@ -454,7 +454,7 @@ S.Voice("Scourge", {
         "Somebody was born here. To them this is the middle of the world, and everywhere else is far away.",
         "What do they tell their children about the dead, in a place like this?",
         "The ground does not care whose kingdom it was. It let Lordaeron's name go without a murmur.",
-        "Is there anywhere the news from the north never reached? What would it be like, to stand where nobody has heard of the plague?",
+        "Is there anywhere nobody has heard the news from the north? What would it be like, to stand where nobody has heard of the plague?",
         "People from farming country look at the soil first. Habit outlasts a great deal.",
         "No bells here. Do I miss them, or only notice the quiet where they would be?",
         "An inn, a smith and somebody selling something. The living are nothing if not consistent.",

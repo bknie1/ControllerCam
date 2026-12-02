@@ -63,6 +63,30 @@ only from this season's news, if that. So:
     "the Stonetalon Mountains") or tie the direction to one in the same sentence ("the hills north of
     Lakeshire", "the north of the Barrens"). Only lines for a place of their own (`places`, and the zone
     shelves) may point from where the reader is; the weather and the wind always may.
+12. **It must not read as written by a machine.** The player reads hundreds of these lines, and habits show.
+    `check_voice.py` counts the ones below for each file (`--tells` lists the lines); a few are fine, a habit is
+    not. The Forsaken files have the fewest and are the model.
+    - **The hedge.** "They say", "the story goes", "the old ones say", "or so it is told": once in a tale at
+      most, and only where the doubt matters. A tale is already something told; it does not need to keep
+      saying so. Say who told it instead ("a carter out of Ratchet"), or just tell it.
+    - **The colon reveal.** "Their advice would fit on a thumbnail: fill every skin, muzzle the beast..." One in
+      ten lines does this. Use a full stop, or let the list be the sentence.
+    - **"Not X, but Y" and "It was not X. It was Y."** A contrast set up to be knocked down.
+    - **The deadpan button.** A short dry last sentence ("There are also rats.") is good once in a while; at the
+      end of every other tale it is a tic.
+    - **The epigram.** A tidy saying that sums up the line ("A map of roofs would tell more than a map of
+      borders"). Leave the thought unfinished, or end on the concrete thing.
+    - **Stock phrases** repeated across files: "what would it take", "what is owed", "there is a tale of",
+      "nobody agrees", "for as long as anyone". Vary them, or cut them.
+    - **The question at the end.** Small and concrete, about the thing in the tale, and in the character's own
+      head ("I never did find out what was in the jar." then "What was in the jar?"), not a moral seminar put to
+      "you" ("When someone is looking for a home that is gone, is it kinder to tell them...?"). At most one tale
+      in four asks the reader something about themselves.
+    - **Events do not act; people do.** "A fight hides the story", "the frost took the harvest", "word reached
+      the village": a thing that happened made the subject of a busy verb. Say who did it, or say it plainly
+      ("we lost the harvest to the frost", "we heard in the spring").
+    - **Plain grammar over a turn of phrase.** "Where does the wind go", not "where does a wind go": the odd
+      article, the inverted word order, the poetic plural. Read it aloud; if a person would not say it so, fix it.
 
 ## The voices
 
