@@ -27530,6 +27530,17 @@ C_GossipInfo = {
 SmartNavigation.GetCurrentButton = function() return TQ.cursor end
 TQ.visible = {}
 function UnitIsVisible(unit) return TQ.visible[unit] == true end
+QuestFrame.GetRect = function() return 20, 120, 384, 512 end
+GossipFrame.GetRect = function() return 20, 120, 384, 512 end
+SmartNavigation.Pointer = CreateFrame("Frame", nil, UIParent)
+-- a button of the game's as its gamepad windows make them: what it stands for in its element data, or a type and id
+function TQ.Button(fields, data, id)
+    local b = CreateFrame("Button", nil, QuestFrame)
+    for k, v in pairs(fields or {}) do b[k] = v end
+    if data then b.GetElementData = function() return data end end
+    if id then b.GetID = function() return id end end
+    return b
+end
 """
 
 # Spoken's public API, as far as quest talk uses it
@@ -27852,6 +27863,94 @@ class QuestTalk(unittest.TestCase):
         self.assertTrue(T.say.shown and T.think.shown)
         self.assertGreater(T.thinkH, 0)
         self.assertTrue(e.same(T.dock.parent, e.g.QuestFrame))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_cursor_is_matched_by_what_the_games_button_stands_for(self):
+        e = self.env()
+        self.open(e, "gossip")
+        T, TQ, g = e.T, e.TQ, e.g
+        pointer = g.SmartNavigation.Pointer
+        TQ.cursor = TQ.Button(None, e.lua.table(titleOptionButton=True,
+                                                info=e.lua.table(orderIndex=1, gossipOptionID=501)))
+        e.update(0.2)
+        self.assertTrue(T.rows[2].lit.shown)                                     # the option, by its number
+        self.assertFalse(T.rows[1].lit.shown)
+        self.assertTrue(T.PointerHidden())                                      # ours shows it: the arrow fades
+        self.assertEqual(pointer.alpha, 0)
+        TQ.cursor = TQ.Button(None, e.lua.table(availableQuestButton=True, info=e.lua.table(questID=33)))
+        e.update(0.2)
+        self.assertTrue(T.rows[1].lit.shown)                                     # the quest, by its id
+        TQ.cursor = T.dock.ours[2]                                               # one of our reading buttons:
+        e.update(0.2)
+        self.assertFalse(T.PointerHidden())                                     # the arrow points at it, seen
+        self.assertEqual(pointer.alpha, 1)
+        e.g.GossipFrame.Hide(e.g.GossipFrame)
+        self.open(e)
+        TQ.cursor = TQ.Button(e.lua.table(type="reward"), None, 1)                       # a reward, by its kind and slot
+        e.update(0.2)
+        lit = [i for i in T["items"].values() if i.reward and i.lit.shown]
+        self.assertEqual([i.reward.key for i in lit], ["reward:1"])
+        self.assertIn("cursor on", " ".join(T.log.values()))
+        g.QuestFrame.Hide(g.QuestFrame)                                          # closed: the arrow as it was
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        self.assertFalse(T.PointerHidden())
+        self.assertEqual(e.errors(), [])
+
+    def test_an_a_or_b_the_game_lets_fall_is_given_through_the_api(self):
+        e = self.env()
+        self.open(e)
+        T, TQ, g, keys = e.T, e.TQ, e.g, e.mock.keysDown
+        TQ.cursor = g.QuestFrameAcceptButton
+        e.update(0.2)
+        keys["PAD1"] = True
+        e.update(0.05)
+        keys["PAD1"] = False
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.accepted, 1)                                         # the game did nothing: given for it
+        self.assertEqual(T.rescued, 1)
+        keys["PAD1"] = True                                                       # the game answers this one
+        e.update(0.05)
+        keys["PAD1"] = False
+        e.mock.fire("QUEST_ACCEPTED")
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.accepted, 1)                                         # left to it: never twice
+        self.assertEqual(T.gameAnswered, 1)
+        TQ.cursor = None                                                          # on none of ours: nothing given
+        e.update(0.2)
+        keys["PAD1"] = True
+        e.update(0.05)
+        keys["PAD1"] = False
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.accepted, 1)
+        self.assertEqual(TQ.declined, 0)
+        keys["PAD2"] = True                                                       # B: the page's goodbye (Decline)
+        e.update(0.05)
+        keys["PAD2"] = False
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.declined, 1)
+        self.assertEqual(dict(e.mock.overrides), {})                              # watched, never bound
+        self.assertIn("A/B heard 4", T.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_mouse_and_keyboard(self):
+        e = self.env()
+        self.open(e)
+        T, g = e.T, e.g
+        self.assertEqual(T.cover.strata, g.QuestFrame.GetFrameStrata(g.QuestFrame))  # in the window's strata,
+        self.assertTrue(T.cover.shown)                                            # over its unseen buttons
+        row = T.rows[1]
+        row.scripts["OnEnter"](row)                                               # the mouse over an answer lights it
+        self.assertTrue(row.lit.shown)
+        row.scripts["OnLeave"](row)
+        self.assertFalse(row.lit.shown)
+        self.click(row)
+        self.assertEqual(e.TQ.accepted, 1)
+        self.assertEqual(dict(e.mock.overrides), {})                              # no key of the game's taken
+        g.QuestFrame.Hide(g.QuestFrame)                                          # Escape: the game closes its window
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        self.assertFalse(T.stage.shown)
         self.assertEqual(e.errors(), [])
 
     def test_the_debug_report_and_check(self):

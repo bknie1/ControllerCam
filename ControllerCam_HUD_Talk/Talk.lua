@@ -19,7 +19,11 @@
 --     so nothing invisible is clicked.
 --   * the controller stays the game's: its cursor moves over the game's own buttons as always, and A, B and
 --     the d-pad do what they always do there. Ours shows which answer that cursor is on (read from
---     SmartNavigation, never set), so you see what A will do.
+--     SmartNavigation, never set), so you see what A will do, and the game's arrow fades while ours shows it.
+--     Should the game let an A or B on one of our answers fall (nothing happens at all), that answer is given
+--     through the game's API, as a click would give it; the buttons are only watched, never bound.
+--   * mouse and keyboard: a click on an answer or a reward works as on the game's window; the keyboard is the
+--     game's (Escape closes its window, and the scene with it).
 --   * our reading buttons sit inside the game's window (a child of it that ignores its fading), so the game's
 --     own cursor can reach them like any of its buttons, and no key of the game's is taken.
 --   * a click on an answer answers through the game's quest and gossip API (AcceptQuest, GetQuestReward,
@@ -31,7 +35,8 @@ local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local L = ns.L
 
-local T = { running = false, rows = {}, items = {}, seen = {}, seenCount = 0, reached = false, opened = 0 }
+local T = { running = false, rows = {}, items = {}, seen = {}, seenCount = 0, reached = false, opened = 0,
+            events = 0, held = {}, log = {} }
 ns.Talk = T
 
 T.COL = 560                    -- the conversation's width, between you and the NPC
@@ -63,7 +68,7 @@ T.SEEN = 12                    -- buttons the game's cursor was seen on, kept fo
 T.PARTY = 4
 T.WINDOWS = { gossip = "GossipFrame", quest = "QuestFrame" }
 T.EVENTS = { "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "QUEST_GREETING", "GOSSIP_SHOW",
-             "QUEST_FINISHED", "GOSSIP_CLOSED", "QUEST_ITEM_UPDATE" }
+             "QUEST_FINISHED", "GOSSIP_CLOSED", "QUEST_ITEM_UPDATE", "QUEST_ACCEPTED" }
 
 T.GOLD = { 1, 0.82, 0.32 }
 T.SAYS = { 0.93, 0.89, 0.78 }  -- what the NPC says: warm parchment, as the narrative's speakers
@@ -202,7 +207,7 @@ local function Items(list, kind, count, choice)
         local name, icon, n, quality, usable = Call("GetQuestItemInfo", kind, i)
         list[#list + 1] = { name = Str(name), icon = Str(icon) or Num(icon) or T.ICON.npc, count = Num(n) or 1,
                             quality = Num(quality), usable = usable ~= false, kind = kind, index = i,
-                            choice = choice or nil }
+                            choice = choice or nil, key = kind .. ":" .. i }
     end
 end
 
@@ -231,17 +236,19 @@ function READ.gossip(page)
     page.text = GI and Str(Try(GI.GetText))
     for _, q in ipairs(GI and Try(GI.GetAvailableQuests) or {}) do
         local id = q.questID
-        page.answers[#page.answers + 1] = { text = Str(q.title), icon = T.ICON.available,
+        page.answers[#page.answers + 1] = { text = Str(q.title), icon = T.ICON.available, key = "avail:" .. tostring(id),
                                             run = function() Try(GI.SelectAvailableQuest, id) end }
     end
     for _, q in ipairs(GI and Try(GI.GetActiveQuests) or {}) do
         local id = q.questID
         page.answers[#page.answers + 1] = { text = Str(q.title), icon = q.isComplete and T.ICON.active or T.ICON.incomplete,
+                                            key = "active:" .. tostring(id),
                                             run = function() Try(GI.SelectActiveQuest, id) end }
     end
     for _, o in ipairs(GI and Try(GI.GetOptions) or {}) do
         local id, order = o.gossipOptionID, o.orderIndex
         page.answers[#page.answers + 1] = { text = Str(o.name), icon = Str(o.icon) or Num(o.icon) or T.ICON.gossip,
+            key = "option:" .. tostring(order), key2 = "optionid:" .. tostring(id),
             run = function()
                 if id and GI.SelectOption then Try(GI.SelectOption, id)
                 elseif order and GI.SelectOptionByIndex then Try(GI.SelectOptionByIndex, order) end
@@ -257,11 +264,11 @@ function READ.greeting(page)
     page.text = Str(Call("GetGreetingText"))
     for i = 1, Num(Call("GetNumActiveQuests")) or 0 do
         page.answers[#page.answers + 1] = { text = Str(Call("GetActiveTitle", i)), icon = T.ICON.incomplete,
-                                            run = function() Call("SelectActiveQuest", i) end }
+                                            key = "qactive:" .. i, run = function() Call("SelectActiveQuest", i) end }
     end
     for i = 1, Num(Call("GetNumAvailableQuests")) or 0 do
         page.answers[#page.answers + 1] = { text = Str(Call("GetAvailableTitle", i)), icon = T.ICON.available,
-                                            run = function() Call("SelectAvailableQuest", i) end }
+                                            key = "qavail:" .. i, run = function() Call("SelectAvailableQuest", i) end }
     end
     Goodbye(page, Game("QuestFrameGreetingGoodbyeButton"), function() Call("CloseQuest") end)
 end
@@ -599,10 +606,8 @@ local function Build()
     think.warn = ns.FontString(think, T.SMALL, "LEFT")
     think.warn:SetTextColor(1, 0.45, 0.3)
 
-    -- the mouse's cover over the game's invisible window (its size is the window's, while it is open)
+    -- the mouse's cover over the game's invisible window (where the window is, while it is open: T.Cover)
     cover = CreateFrame("Frame", nil, UIParent)
-    cover:SetFrameStrata("DIALOG")
-    cover:SetFrameLevel(1)
     cover:EnableMouse(true)
     if cover.EnableMouseWheel then cover:EnableMouseWheel(true) end
     cover:Hide()
@@ -937,20 +942,39 @@ function T.Tick(dt)
     else
         T.Lips(false)
     end
+    T.Watch(dt)
     T.since = (T.since or 0) + dt
     if T.since >= T.LOOK then
         T.since = 0
+        T.Cover(T.window)
         T.Mirror()
         if T.voiced then T.Buttons() end         -- (Spoken's pause can change from its own keys)
     end
 end
 
 ---------------------------------------------------------------------------
--- The game's cursor: the answer (or reward) it is on is lit in ours, with the controller's A beside it
+-- The game's cursor. The controller stays the game's: its d-pad moves the game's cursor over the game's own
+-- (unseen) buttons, and its A and B press them. Ours lights what that cursor is on (an answer, a reward), with
+-- A beside it, and fades the game's own arrow while it points at something lit in ours (on one of our reading
+-- buttons the arrow stays: they are seen where it points). Matched by what the game's button stands for (a
+-- gossip row's quest or option, a greeting's quest, a reward's kind and slot), else by being the button an
+-- answer names, else by its words.
+-- A safety net: an A or B pressed while the game's cursor is on one of our answers, after which the game does
+-- nothing at all (no event, the same page still open), is given through the game's API as a click would be.
+-- The buttons are only watched (IsKeyDown), never bound: they stay the game's.
 ---------------------------------------------------------------------------
-local function CursorButton()
+T.PRESS_WAIT = 0.4             -- after an A or B, the game has this long to answer it
+T.LOG = 24                     -- lines kept for the debug report
+T.PRESSES = { "PAD1", "PAD2" }
+
+local function Nav()
     local nav = Game("SmartNavigation")
-    if type(nav) ~= "table" or type(nav.GetCurrentButton) ~= "function" then return nil end
+    return type(nav) == "table" and nav or nil
+end
+
+local function CursorButton()
+    local nav = Nav()
+    if not nav or type(nav.GetCurrentButton) ~= "function" then return nil end
     if type(nav.IsCursorHidden) == "function" then
         local ok, hidden = pcall(nav.IsCursorHidden, nav)
         if not ok or ns.IsSecret(hidden) or hidden then return nil end
@@ -968,6 +992,46 @@ local function ButtonWords(b)
     return Clean(t)
 end
 
+-- What a button of the game's stands for, in the keys our answers and rewards carry
+local function KeyOf(b)
+    if type(b) ~= "table" then return nil end
+    if type(b.GetElementData) == "function" then
+        local data = Try(b.GetElementData, b)
+        local info = type(data) == "table" and data.info
+        if type(info) == "table" then
+            if data.availableQuestButton then return "avail:" .. tostring(info.questID) end
+            if data.activeQuestButton then return "active:" .. tostring(info.questID) end
+            if data.titleOptionButton then
+                return "option:" .. tostring(info.orderIndex), "optionid:" .. tostring(info.gossipOptionID)
+            end
+        end
+    end
+    local id = Num(Try(b.GetID, b))
+    if b.isActive ~= nil and id then
+        return ((b.isActive == 1 or b.isActive == true) and "qactive:" or "qavail:") .. id
+    end
+    if (b.type == "choice" or b.type == "reward") and id then return b.type .. ":" .. id end
+end
+T.KeyOf = KeyOf
+
+local function Log(line)
+    T.log = T.log or {}
+    T.log[#T.log + 1] = ("%.1f %s"):format(Num(Try(GetTime)) or 0, line)
+    if #T.log > T.LOG then table.remove(T.log, 1) end
+end
+T.Log = Log
+
+-- One line about a button of the game's, for the debug report
+local function About(b)
+    local nav = Nav()
+    local parent = Try(b.GetParent, b)
+    local valid = nav and type(nav.IsButtonValid) == "function" and Try(nav.IsButtonValid, nav, b)
+    return ("%s type=%s id=%s parent=%s words=%s valid=%s alpha=%s"):format(
+        Str(Try(b.GetName, b)) or "(unnamed)", tostring(Str(b.type)), tostring(Num(Try(b.GetID, b))),
+        parent and (Str(Try(parent.GetName, parent)) or "(unnamed)") or "-", tostring(ButtonWords(b)),
+        tostring(ns.Plain(valid)), tostring(Num(Try(b.GetEffectiveAlpha, b))))
+end
+
 local function Note(b)
     local key = Str(Try(b.GetName, b)) or ButtonWords(b) or "a button"
     if not T.seen[key] and T.seenCount < T.SEEN then
@@ -975,25 +1039,81 @@ local function Note(b)
     end
 end
 
+-- What of ours the game's cursor is on: "answer" and its number, "reward" and the reward, "dock", or nil
+function T.Match(cursor)
+    local page = T.page
+    if type(cursor) ~= "table" or not page then return nil end
+    local f = cursor
+    for _ = 1, 4 do
+        if type(f) ~= "table" then break end
+        if dock and rawequal(f, dock) then return "dock" end
+        f = Try(f.GetParent, f)
+    end
+    local key, key2 = KeyOf(cursor)
+    for i, a in ipairs(page.answers) do
+        if rawequal(cursor, a.frame) or (key and (key == a.key or key == a.key2)) or (key2 and key2 == a.key2) then
+            return "answer", i
+        end
+    end
+    for _, rw in ipairs(page.rewards) do
+        if key and key == rw.key then return "reward", rw end
+    end
+    local words = ButtonWords(cursor)
+    if words then
+        for i, a in ipairs(page.answers) do
+            if words == Clean(a.text) then return "answer", i end
+        end
+        for _, rw in ipairs(page.rewards) do
+            if rw.name and words == Clean(rw.name) then return "reward", rw end
+        end
+    end
+end
+
+-- The game's arrow: faded while ours shows what it points at, as it was again after
+local pointer, pointerWas
+local function HidePointer(hide)
+    local nav = Nav()
+    local p = hide and nav and type(nav.Pointer) == "table" and nav.Pointer or nil
+    if pointer and not rawequal(pointer, p) then
+        ns.KeepAlphaFast(pointer, nil)
+        pcall(pointer.SetAlpha, pointer, pointerWas or 1)
+        pointer, pointerWas = nil, nil
+    end
+    if p and not pointer then
+        pointer, pointerWas = p, ns.AlphaOf(p) or 1
+        ns.KeepAlphaFast(p, 0)
+    end
+end
+T.HidePointer = HidePointer
+function T.PointerHidden() return pointer ~= nil end
+
+local function Said(what, which)
+    if what == "answer" then
+        local a = T.page and T.page.answers[which]
+        return "answer " .. tostring(which) .. (a and (" (" .. tostring(a.text) .. ")") or "")
+    end
+    if what == "reward" then return "reward " .. tostring(which.key) end
+    return what or "none of ours"
+end
+
 function T.Mirror(now)
     local page = T.page
     if not (page and think) then return end
     local cursor = CursorButton()
-    local words = cursor and ButtonWords(cursor)
-    if cursor then
+    local what, which = T.Match(cursor)
+    if cursor and not rawequal(cursor, T.cursor) then
         Note(cursor)
-        local f = cursor                                -- one of our reading buttons
-        for _ = 1, 4 do
-            if type(f) ~= "table" then break end
-            if rawequal(f, dock) then T.reached = true; break end
-            f = Try(f.GetParent, f)
-        end
+        local ok, line = pcall(About, cursor)
+        Log("cursor on " .. (ok and line or "?") .. ": " .. Said(what, which))
     end
+    T.cursor, T.onWhat, T.onWhich = cursor, what, which
+    if what == "dock" then T.reached = true end
+    HidePointer(what == "answer" or what == "reward")
     local pad = ns.IsGamepadUI and ns.IsGamepadUI()
     for i, r in ipairs(T.rows) do
         local a = r.answer
         if a then
-            local on = T.hover == i or (cursor ~= nil and (rawequal(cursor, a.frame) or (words ~= nil and words == Clean(a.text))))
+            local on = T.hover == i or (what == "answer" and which == i)
             local color = a.off and T.OFF or (on and T.LIT or (a.leave and T.GREY or T.THINKS))
             r.text:SetTextColor(color[1], color[2], color[3])
             Shown(r.lit, on and true or false)
@@ -1004,17 +1124,13 @@ function T.Mirror(now)
     for _, it in ipairs(T.items) do
         local rw = it.reward
         if rw then
-            local on = rw.choice and choice == rw.index
-            if cursor and not on then
-                on = rawequal(cursor, Game("QuestInfoRewardsFrameQuestInfoItem" .. rw.index))
-                    or (words ~= nil and rw.name ~= nil and words == Clean(rw.name))
-            end
+            local on = (rw.choice and choice == rw.index) or (what == "reward" and rawequal(which, rw))
             Shown(it.lit, on and true or false)
         end
     end
 end
 
--- An answer given with the mouse: through the game's API, as its own button would
+-- An answer given with the mouse (or for the controller, below): through the game's API, as its own button would
 function T.Answer(i)
     local a = T.page and T.page.answers[i]
     if not a then return false end
@@ -1026,6 +1142,72 @@ function T.Answer(i)
     T.youSay = T.YOU_SAY
     a.run()
     return true
+end
+
+-- The controller's A and B, watched each frame while a window is open (never bound). A press the game answers
+-- (an event, or another page) is left to it; one it lets fall is given as the click it stood for.
+function T.Watch(dt)
+    T.held = T.held or {}
+    for _, key in ipairs(T.PRESSES) do
+        local down = ns.KeyHeld(key)
+        if down and not T.held[key] then
+            T.heardPresses = (T.heardPresses or 0) + 1
+            T.press = { key = key, t = 0, events = T.events, page = T.page, what = T.onWhat, which = T.onWhich }
+            Log(key .. " pressed on " .. Said(T.onWhat, T.onWhich))
+        end
+        T.held[key] = down
+    end
+    local p = T.press
+    if not p then return end
+    if T.events ~= p.events or not rawequal(T.page, p.page) then
+        T.press = nil
+        T.gameAnswered = (T.gameAnswered or 0) + 1
+        Log(p.key .. ": the game answered it")
+        return
+    end
+    p.t = p.t + dt
+    if p.t < T.PRESS_WAIT then return end
+    T.press = nil
+    if p.key == "PAD1" and p.what == "answer" then
+        T.rescued = (T.rescued or 0) + 1
+        Log("PAD1: the game did nothing; given through the API: " .. Said("answer", p.which))
+        T.Answer(p.which)
+    elseif p.key == "PAD1" and p.what == "reward" and p.which.choice then
+        T.rescued = (T.rescued or 0) + 1
+        T.choice = p.which.index
+        Log("PAD1: the game did nothing; reward " .. tostring(p.which.index) .. " chosen")
+        T.Mirror(true)
+    elseif p.key == "PAD2" then
+        local leave
+        for i, a in ipairs(T.page and T.page.answers or {}) do
+            if a.leave then leave = i end
+        end
+        if leave then
+            T.rescued = (T.rescued or 0) + 1
+            Log("PAD2: the game did nothing; given through the API: " .. Said("answer", leave))
+            T.Answer(leave)
+        else
+            Log("PAD2: the game did nothing, and this page has no goodbye")
+        end
+    else
+        Log(p.key .. ": the game did nothing (the cursor was on " .. Said(p.what, p.which) .. ")")
+    end
+end
+
+-- The mouse's cover over the game's unseen window: placed where the window is (never anchored to it), in its
+-- strata over its buttons, so a click there reaches nothing unseen; windows opened over it still get the mouse
+function T.Cover(window)
+    if not cover then return end
+    local l, b, w, h = Try(window.GetRect, window)
+    l, b, w, h = Num(l), Num(b), Num(w), Num(h)
+    if not (l and b and w and h) then cover:Hide(); return end
+    local k = (Num(Try(window.GetEffectiveScale, window)) or 1) / (Num(Try(UIParent.GetEffectiveScale, UIParent)) or 1)
+    cover:ClearAllPoints()
+    cover:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l * k, b * k)
+    cover:SetSize(w * k, h * k)
+    cover:SetFrameStrata(Str(Try(window.GetFrameStrata, window)) or "MEDIUM")
+    cover:SetFrameLevel((Num(Try(window.GetFrameLevel, window)) or 1) + 20)
+    cover:Show()
 end
 
 ---------------------------------------------------------------------------
@@ -1053,6 +1235,9 @@ function T.GiveBack()
         for _, f in ipairs(stage.party) do Unload(f) end
     end
     if cover then cover:Hide() end
+    T.HidePointer(false)
+    T.press, T.cursor, T.onWhat, T.onWhich = nil, nil, nil, nil
+    T.held = {}
     if dock then
         dock:SetParent(holder)
         dock:ClearAllPoints()
@@ -1095,9 +1280,7 @@ function T.Open(kind, window)
     for _, name in pairs(T.WINDOWS) do
         ns.SetBlizzardFaded(name, rawequal(Game(name), window))
     end
-    cover:ClearAllPoints()
-    cover:SetAllPoints(window)
-    cover:Show()
+    T.Cover(window)
     if not stage:IsShown() then
         stage:SetAlpha(ns.Calm() and 1 or 0)
         T.entering = not ns.Calm() and 0 or nil
@@ -1156,6 +1339,8 @@ end
 
 local function OnEvent(_, event)
     if not T.running then return end
+    T.events = T.events + 1                      -- (the game answered something: Watch leaves the press to it)
+    if event == "QUEST_ACCEPTED" then return end
     if event == "QUEST_FINISHED" or event == "GOSSIP_CLOSED" then
         driver:Show()                            -- (it gives the window back once the game's is gone)
         return
@@ -1177,6 +1362,19 @@ function T.Describe()
         cast.you or "none", cast.npc or "none", cast.party or 0,
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
+        .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s"):format(
+            T.Focus(), T.heardPresses or 0, T.gameAnswered or 0, T.rescued or 0,
+            T.PointerHidden() and "faded" or "as the game has it")
+end
+
+-- Which window the game gives the controller to (its frame manager, only read)
+function T.Focus()
+    local mode = Game("GamepadMode")
+    local m = type(mode) == "table" and mode.FrameControlsManager
+    if type(m) ~= "table" then return "no frame manager" end
+    local f = m.focusedFrame
+    local name = type(f) == "table" and (Str(Try(f.GetName, f)) or "(unnamed)") or "none"
+    return ("focused %s, on the interface %s"):format(name, tostring(ns.Plain(m.isUIFocused)))
 end
 
 function T:Apply(run)
@@ -1199,7 +1397,11 @@ function T:Apply(run)
     end
     if not self.listed and ns.Debug and type(ns.Debug.SECTIONS) == "table" then      -- (in the debug reports)
         self.listed = true
-        table.insert(ns.Debug.SECTIONS, { "quest talk", function() return { T.Describe() } end })
+        table.insert(ns.Debug.SECTIONS, { "quest talk", function()
+            local out = { T.Describe() }
+            for _, line in ipairs(T.log) do out[#out + 1] = line end
+            return out
+        end })
     end
 end
 
