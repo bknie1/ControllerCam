@@ -646,7 +646,7 @@ class Gate(unittest.TestCase):
         self.assertFalse(e.frames.player.button.shown)
         self.assertFalse(e.frames.target.button.shown)
         self.assertEqual(e.g.ChatFrame1.points[1][1], "CENTER")
-        self.assertEqual(e.mock.anchorCalls, 1)
+        self.assertEqual(e.mock.anchorCalls, 0)                # put back by hand: the window's own code is the game's to run
         e.cmd("on")
         self.assertEqual(e.aside("PlayerFrame"), True)
         self.assertEqual(e.g.ChatFrame1.points[1][1], "TOPLEFT")
@@ -8143,11 +8143,43 @@ class StanceAndPetButtons(unittest.TestCase):
         wheel.Show(wheel)
         e.update(0.1)
         self.assertEqual(left.points[1][5], 50)                     # the button is up again at once,
-        self.assertTrue(e.same(wheel.points[1][2], left))           # and the wheel is around it where it is now
+        w = wheel.points[1]                                         # and the wheel is around it,
+        self.assertEqual((w[3], w[4], w[5]), ("BOTTOMLEFT", 420, 150))
+        self.assertTrue(e.same(wheel.points[1][2], e.g.UIParent))   # set on the screen, never hung from the button
         self.assertEqual(wheel.points[1][1], "CENTER")
         self.assertEqual(e.ns.PadButtons.wheels, 1)
         e.update(0.5)                                               # (once it is there, it is left alone)
         self.assertEqual(e.ns.PadButtons.wheels, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_game_sets_the_button_into_its_open_wheel(self):
+        # Battleground, 2026-12-02: "ActionBarStyles.lua:154: Action[SetPoint] failed because[Cannot anchor to a
+        # region dependent on it]". The game hangs the class button from its open wheel; the wheel hung from the
+        # button made each depend on the other. Now the wheel sits on the screen and the button is the game's
+        # while the wheel holds it.
+        e = self.env()
+        e.lua.execute("""
+            GamepadSpellFlyout = CreateFrame("Frame", "GamepadSpellFlyout", UIParent)
+            GamepadSpellFlyout:Hide()""")
+        page = e.g.GamepadMainActionBarFramePageUnit
+        left, wheel = page.LeftClassAction, e.g.GamepadSpellFlyout
+        e.update(0.2)
+        moved = e.ns.PadButtons.moved[left]
+        wheel.cx, wheel.cy = 362, 8                                 # the wheel opens at the button's old spot
+        wheel.Show(wheel)
+        e.update(0.1)
+        self.assertFalse(e.same(wheel.points[1][2], left))
+        left.ClearAllPoints(left)                                   # and the game sets the button into it
+        left.SetPoint(left, "CENTER", wheel, "CENTER", 0, 0)
+        e.update(0.5)
+        self.assertTrue(e.same(left.points[1][2], wheel))           # left there while the wheel is open,
+        self.assertTrue(e.same(e.ns.PadButtons.moved[left], moved)) # the game's own place for it kept as it was
+        self.assertTrue(e.same(moved.points[1][2], page))
+        wheel.Hide(wheel)                                           # the wheel closes; the game puts it home
+        left.ClearAllPoints(left)
+        left.SetPoint(left, "CENTER", page, "CENTER", -138, -92)
+        e.update(0.1)
+        self.assertEqual(left.points[1][5], 50)                     # and it is up again
         self.assertEqual(e.errors(), [])
 
     WHEEL = """
@@ -8191,7 +8223,8 @@ class StanceAndPetButtons(unittest.TestCase):
         wheel.GetRect = e.lua.eval("function() return 212, 0, 300, 300 end")
         wheel.Show(wheel)
         e.update(0.1)
-        self.assertTrue(e.same(wheel.points[1][2], left))
+        self.assertTrue(e.same(wheel.points[1][2], e.g.UIParent))
+        self.assertEqual((wheel.points[1][4], wheel.points[1][5]), (420, 150))
         self.assertEqual(e.errors(), [])
 
     def test_the_wheels_are_set_before_a_fight_and_left_alone_in_it(self):
@@ -9625,6 +9658,105 @@ class WhoWroteIt(unittest.TestCase):
         self.assertEqual(len(list(e.ns.Debug.tainted.values())), 0)
 
 
+class BattlegroundReport(unittest.TestCase):
+    """In a battleground the game's own code fails every frame when it runs in our name, and its log names no
+    line: the report keeps the first errors with their path, the countdowns, how often each battleground line came,
+    and whose values the chat windows and the battleground's frames hold. Only looked at."""
+
+    TAINT = "attempted to iterate a table that cannot be accessed while tainted (execution tainted by '%s')"
+
+    def env(self, debug=True, tainted=True):
+        def setup(env):
+            env.lua.execute("""
+                ScriptErrorsFrame = { heard = {} }
+                function ScriptErrorsFrame:OnError(msg) self.heard[#self.heard + 1] = msg end
+                function debugstack() return "Interface/AddOns/Blizzard_SharedXML/ScrollingMessageFrame.lua:765: in function 'UpdateFading'\\n" ..
+                    "Interface/AddOns/Blizzard_SharedXML/ScrollingMessageFrame.lua:375: in function <OnUpdate>" end
+                TimerTrackerTimer1 = CreateFrame("Frame", "TimerTrackerTimer1", UIParent)
+                TimerTracker = { timerList = { TimerTrackerTimer1 } }
+                ourWrites = {}
+                issecurevariable = function(t, k)
+                    if k == nil then return true, nil end
+                    local by = ourWrites[t] and ourWrites[t][k]
+                    if by then return false, by end
+                    return true, nil
+                end""")
+            if tainted:
+                env.lua.execute("""
+                    ChatFrame2.AddMessage = function() end
+                    ChatFrame1.oldestFadingLineTimestamp = 1
+                    ourWrites[ChatFrame2] = { AddMessage = "ControllerCam_HUD" }
+                    ourWrites[ChatFrame1] = { oldestFadingLineTimestamp = "ControllerCam_HUD" }""")
+        e = Env(db="{ v = 18, debug = %s }" % ("true" if debug else "false"), setup=setup)
+        e.mock.state.instance = "pvp"
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        return e
+
+    def section(self, e):
+        return list(e.ns.Debug.Battleground().values())
+
+    def test_an_error_in_our_name_is_kept_with_its_path_and_a_look_at_the_battle(self):
+        e = self.env()
+        D = e.ns.Debug
+        errors = e.lua.globals().ScriptErrorsFrame
+        errors.OnError(errors, self.TAINT % "OtherAddon")                   # not ours: not counted
+        for _ in range(5):
+            errors.OnError(errors, self.TAINT % "ControllerCam_HUD")
+        self.assertEqual(len(list(errors.heard.values())), 6)               # the game's window still hears them all
+        self.assertEqual(D.bg.errors, 5)
+        rows = self.section(e)
+        self.assertIn("errors in our name the game's error window heard: 5 (listening)", rows)
+        kept = [r for r in rows if r.startswith("error: ")]
+        self.assertEqual(len(kept), 1)                                      # the same error kept once
+        self.assertIn("ScrollingMessageFrame.lua:765", kept[0])             # where the game was when it failed
+        self.assertTrue(any("at the first error (pvp)" in r for r in rows))
+        self.assertIn("  chat windows whose way in is an addon's: 2 (ControllerCam_HUD)", rows)
+        self.assertIn("  ChatFrame1: not the game's own: oldestFadingLineTimestamp (ControllerCam_HUD)", rows)
+        self.assertTrue(any(r.startswith("  timer bar 1: shown true") for r in rows))
+        self.assertTrue(D.asked)                                            # and the wider sweep, once
+        self.assertEqual(e.errors(), [])
+
+    def test_battleground_lines_are_counted_and_countdowns_kept(self):
+        e = self.env(tainted=False)
+        e.update(6)
+        e.mock.fire("CHAT_MSG_BG_SYSTEM_NEUTRAL", "John Zugget has joined the battle.")
+        e.mock.fire("CHAT_MSG_BG_SYSTEM_NEUTRAL", "John Zugget has joined the battle.")
+        e.mock.fire("CHAT_MSG_BG_SYSTEM_NEUTRAL", "The battle begins in 1 minute.")
+        e.mock.fire("START_TIMER", 0, 60, 120)
+        e.update(1.2)
+        rows = self.section(e)
+        self.assertIn("the game said 2 times: John Zugget has joined the battle.", rows)
+        self.assertIn("the game said 1 time: The battle begins in 1 minute.", rows)
+        self.assertTrue(any(r.endswith("countdown 0: 60 of 120 seconds left") for r in rows))
+        self.assertTrue(any(r.startswith("  after the countdown came: timer bar 1") for r in rows))
+        self.assertTrue(any("on the way in (pvp)" in r for r in rows))     # looked at once inside
+        self.assertIn("  chat windows whose way in is an addon's: none", rows)
+        self.assertIn("now: chat windows whose way in is an addon's: none", rows)
+        e.mock.state.instance = None                                        # outside: lines are not counted
+        e.mock.fire("CHAT_MSG_BG_SYSTEM_NEUTRAL", "John Zugget has joined the battle.")
+        self.assertIn("the game said 2 times: John Zugget has joined the battle.", self.section(e))
+        self.assertEqual(e.errors(), [])
+
+    def test_with_the_reports_off_nothing_is_listened_to(self):
+        e = self.env(debug=False)
+        D = e.ns.Debug
+        self.assertFalse(D.bg.heard)
+        errors = e.lua.globals().ScriptErrorsFrame
+        errors.OnError(errors, self.TAINT % "ControllerCam_HUD")
+        e.mock.fire("CHAT_MSG_BG_SYSTEM_NEUTRAL", "John Zugget has joined the battle.")
+        e.mock.fire("START_TIMER", 0, 60, 120)
+        self.assertEqual(D.bg.errors, 0)
+        self.assertEqual(len(list(D.bg.timers.values())), 0)
+        self.assertFalse(any("the game said" in r for r in self.section(e)))
+
+    def test_the_report_has_the_section(self):
+        e = self.env(tainted=False)
+        report = e.ns.Debug.Collect("asked")
+        rows = list(report["battleground"].values())
+        self.assertIn("now: chat windows whose way in is an addon's: none", rows)
+        self.assertTrue(any(r.startswith("now: ChatFrame1: all ") and r.endswith("fields the game's own") for r in rows))
+
+
 class FishingGame(unittest.TestCase):
     """Something to do while the float is out, offered like the flight game; it never touches the fishing itself."""
 
@@ -10245,155 +10377,80 @@ class Chat(unittest.TestCase):
 
     LINE = "12:00 |Hchannel:SAY|h[S]|h |Hplayer:%s:%d:SAY|h[|cff3fc7eb%s|r]|h says: %s"
 
-    def test_the_chat_filters_are_on_and_the_rewrites_off_to_begin_with(self):
+    def test_the_chat_filters_are_on_to_begin_with(self):
         e = self.env()
-        for key in ("chatSpam", "chatInfo"):
-            self.assertTrue(e.db[key], key)                           # icon and level, on to begin with
-        self.assertEqual((e.db.chatAds, e.db.chatNotices), (2, 2))    # ads once, the channel notices in one line
-        self.assertEqual((e.db.chatTagGroup, e.db.chatTagGuild, e.db.chatTagPublic), (1, 1, 1))   # tags as the game's
-        self.assertEqual((e.db.chatNames, e.db.chatSize), (2, 20))    # First L. to begin with, text for a TV
-        self.assertEqual(len(list(e.ns.Chat.hooked.keys())), 3)      # the chat windows the icon and level rewrite, on to begin with
+        self.assertTrue(e.db.chatSpam)
+        self.assertEqual((e.db.chatAds, e.db.chatNotices, e.db.chatSize), (2, 2, 20))   # ads once, notices in one line, text for a TV
         e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, "as it came")
         self.assertEqual(e.g.GOT, "as it came")
-        had = Env(db="{ v = 15, chatInfo = false, chatShort = true, chatNames = 3 }")
-        self.assertEqual((had.db.chatInfo, had.db.chatTagPublic, had.db.chatNames), (True, 1, 2))  # reset to the new defaults once
-        self.assertEqual(len(list(had.ns.Chat.hooked.keys())), 3)
-        chosen = Env(db="{ v = 16, chatShort = true, nativeDefaulted = { chatclass = true } }")
-        self.assertEqual((chosen.db.chatTagGroup, chosen.db.chatTagGuild, chosen.db.chatTagPublic),
-                         (2, 2, 2))                                   # turned on since: short tags stay short
-        self.assertIsNone(chosen.db.chatShort)
         for saved, ads in (("chatRecruit = false", 1), ("chatRecruit = true", 2), ("chatAdsAll = true", 3),
                            ("chatRecruit = false, chatAdsAll = true", 3)):
             self.assertEqual(Env(db="{ v = 16, %s }" % saved).db.chatAds, ads, saved)   # your two switches, one choice
         self.assertEqual(Env(db="{ v = 17, chatAds = 3, chatNotices = 1 }").db.chatAds, 3)
-        self.assertEqual(had.errors() + chosen.errors(), [])
         self.assertTrue(e.ns.GetNative("chatclass"))                  # names in their class colour (the game's setting)
         old = Env(db="{ v = 14, chatInfo = false, chatShort = false, chatSpam = false, chatRecruit = false }")
         self.assertTrue(old.db.chatSpam)                              # switched on once for older settings
         self.assertEqual(old.db.chatAds, 2)
         yours = Env(db="{ v = 16, chatInfo = false, chatShort = false, nativeDefaulted = { chatclass = true } }")
-        self.assertFalse(yours.db.chatInfo)                           # switched off since: it stays off
-        self.assertEqual(yours.db.chatTagGuild, 1)
         self.assertFalse(yours.ns.GetNative("chatclass"))             # set once already: never again
-        self.assertEqual(e.errors() + old.errors() + yours.errors(), [])
-
-    def test_class_icon_and_level_in_brackets_before_the_name(self):
-        e = self.env()
-        e.cmd("chatinfo on")                                        # (off by default since 1.4.15)
-        C = e.ns.Chat
-        self.assertEqual(e.mock.chat("CHAT_MSG_SAY", "hello there", "Uther-Forever", self.GUID), "hello there")
-        self.assertEqual(e.mock.lastArgs[12], self.GUID)            # what is said, and all else, passed on as it was
-        line = self.LINE % ("Uther-Forever", e.mock.lineID, "Uther", "hello there")
-        self.assertRegex(C.Dress(line),                             # [icon] Name: the brackets moved to the badge
-                         r"^12:00 \|Hchannel:SAY\|h\[S\]\|h \[\|T[^|]*UI-CHARACTERCREATE-CLASSES[^|]*\|t\] "
-                         r"\|Hplayer:Uther-Forever:\d+:SAY\|h\|cff3fc7ebUther\|r\|h says: hello there$")
-        C.levels[self.GUID] = 60                                    # a level we have seen
-        self.assertRegex(C.Dress(line), r"\|cff[0-9a-f]{6}60\|r\|T[^|]*UI-CHARACTERCREATE-CLASSES[^|]*\|t\] \|Hplayer:")    # the level right against the icon
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line)             # the same on its way into the chat window
-        self.assertEqual(e.g.GOT, C.Dress(line))
-        # someone known by name only (your guild's list, a /who): the level alone
-        C.byName["Jaina"] = 33
-        e.mock.chat("CHAT_MSG_GUILD", "hi", "Jaina-Forever", "Player-1-77777777")
-        jaina = self.LINE % ("Jaina-Forever", e.mock.lineID, "Jaina", "hi")
-        self.assertRegex(C.Dress(jaina), r"\[\|cff[0-9a-f]{6}33\|r\] \|Hplayer:Jaina-Forever")
-        # nothing known, another kind of line, and not a player's line at all: untouched
-        e.mock.chat("CHAT_MSG_SAY", "plain", "Someone", "Creature-0-1")
-        nobody = self.LINE % ("Someone", e.mock.lineID, "Someone", "plain")
-        self.assertEqual(C.Dress(nobody), nobody)
-        earned = "|Hplayer:Uther-Forever:99999:ACHIEVEMENT|h[Uther]|h has earned the achievement"
-        self.assertEqual(C.Dress(earned), earned)
-        self.assertEqual(C.Dress("The door is locked."), "The door is locked.")
-        e.cmd("chatinfo off")                                       # off: the window's own way in is given back
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line)
-        self.assertEqual(e.g.GOT, line)
-        self.assertEqual(C.Dress(line), line)
-        e.cmd("chatinfo on")
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line)
-        self.assertNotEqual(e.g.GOT, line)
-        self.assertEqual(e.errors(), [])
-
-    def test_names_show_in_your_style(self):
-        e = self.env()
-        C = e.ns.Chat
-        self.assertEqual(e.db.chatNames, 2)                          # First L. to begin with
-        e.cmd("chatinfo off")
-        line = "|Hplayer:Jory Spleeneater:7:CHANNEL|h[|cff3fc7ebJory Spleeneater|r]|h: crowd of alliance"
-        for style, shown in ((2, "Jory S."), (3, "J.S."), (4, "J. Spleeneater"), (1, "Jory Spleeneater")):
-            e.cmd("chatnames %d" % style)
-            e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line)          # coloured as it was, the link whole
-            self.assertEqual(e.g.GOT, line.replace("|cff3fc7ebJory Spleeneater|r", "|cff3fc7eb%s|r" % shown), style)
-        self.assertEqual(C.NameAs("Jory Spleeneater-Forever", 2), "Jory S.-Forever")   # (a realm kept)
-        self.assertEqual(C.NameAs("Jory Spleeneater-Forever", 3), "J.S.-Forever")
-        self.assertEqual(C.NameAs("Émile Éclair", 3), "É.É.")        # a letter whole in any language
-        for style in (2, 3, 4):
-            self.assertEqual(C.NameAs("Uther", style), "Uther")      # one name: as it is
-            self.assertEqual(C.NameAs("|cffffffffUther|r", style), "|cffffffffUther|r")
-        self.assertEqual(e.errors(), [])
         big = Env(db="{ v = 15, chatScale = 1.5 }")
         small = Env(db="{ v = 15, chatScale = 1 }")
         self.assertEqual((big.db.chatSize, small.db.chatSize), (20, 0))   # the game's own size stays the game's
+        self.assertEqual(e.errors() + old.errors() + yours.errors(), [])
 
-    @staticmethod
-    def tags(e, style):
-        for kind in ("group", "guild", "public"):
-            e.cmd("chattag%s %d" % (kind, style))
+    WINDOW_CODE = ("AddMessage", "SetFont", "SetFading", "SetTimeVisible")
 
-    def test_channel_names_are_short(self):
-        e = self.env()
-        self.tags(e, 2)                                             # (in full to begin with)
-        C = e.ns.Chat
-        line = lambda channel, name: "|Hchannel:%s|h[%s]|h |Hplayer:Uther:5:%s|h[Uther]|h: hi" % (channel, name, channel)
-        for channel, name, short in (("PARTY", "Party", "P"), ("PARTY", "Party Leader", "PL"), ("GUILD", "Guild", "G"),
-                                     ("OFFICER", "Officer", "O"), ("RAID", "Raid Leader", "RL"),
-                                     ("INSTANCE_CHAT", "Instance", "I"),
-                                     ("channel:1", "1. General - Stranglethorn Vale", "1.G"),
-                                     ("channel:2", "2. Trade - City", "2.T"),
-                                     ("channel:3", "3. LocalDefense - Durotar", "3.D"),
-                                     ("channel:4", "4. WorldDefense", "4.WD"),
-                                     ("channel:5", "5. LookingForGroup", "5.LFG"),
-                                     ("channel:6", "6. my-guild-friends", "6.M"),
-                                     ("channel:8", "8. éclair", "8.é"),
-                                     ("channel:7", "7. 综合 - 杜隆塔尔", "7.综")):
-            e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line(channel, name))
-            self.assertEqual(e.g.GOT, line(channel, short), name)    # the link stays: click it to talk there
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, "|Hchannel:channel:9|h[MyChannel]|h hi")
-        self.assertEqual(e.g.GOT, "|Hchannel:channel:9|h[MyChannel]|h hi")   # a name we do not know: as it was
-        e.g.CHAT_MSG_GUILD = "Gilde"                                 # the game's own word, in your language
-        fresh = Env(setup=lambda env: env.lua.execute(
-            "CHAT_MSG_GUILD = 'Gilde'; ChatFrame1.AddMessage = function(self, text) GOT = text end"))
-        self.tags(fresh, 2)
-        fresh.g.ChatFrame1.AddMessage(fresh.g.ChatFrame1, "|Hchannel:GUILD|h[Gilde]|h x")
-        self.assertEqual(fresh.g.GOT, "|Hchannel:GUILD|h[G]|h x")
-        self.tags(e, 1)
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line("GUILD", "Guild"))
-        self.assertEqual(e.g.GOT, line("GUILD", "Guild"))
-        e.cmd("chatinfo off")
-        e.cmd("chattagguild 2")                                       # on by itself: the window is still wrapped
-        e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, line("GUILD", "Guild"))
-        self.assertEqual(e.g.GOT, line("GUILD", "G"))
-        self.assertEqual(e.errors(), [])
+    def watched(self, db=None):
+        """Every chat window's own code counted when it runs: none of it may run because of us, and none of it may
+        be replaced (in the game it is Lua, and run by us it runs in our name: in a battleground the game then
+        fails every frame)."""
+        def setup(env):
+            env.lua.execute("""
+                WINDOW_CALLS, WINDOW_CODE = {}, {}
+                for i = 1, 3 do
+                    local f = _G["ChatFrame" .. i]
+                    WINDOW_CODE[i] = {}
+                    for _, name in ipairs({ "AddMessage", "SetFont", "SetFading", "SetTimeVisible" }) do
+                        local own = f[name] or function() end
+                        local counted = function(...)
+                            WINDOW_CALLS[#WINDOW_CALLS + 1] = name .. " on ChatFrame" .. i
+                            return own(...)
+                        end
+                        f[name] = counted
+                        WINDOW_CODE[i][name] = counted
+                    end
+                end""")
+        return Env(db=db, setup=setup)
 
-    def test_each_kind_of_tag_is_chosen_by_itself_and_can_be_hidden(self):
-        e = self.env()
-        e.cmd("chatinfo off")
-        e.cmd("chatnames 1")
-        self.assertEqual(len(list(e.ns.Chat.hooked.keys())), 0)      # everything as the game's: no window wrapped
-        e.cmd("chattagguild 3")
-        e.cmd("chattagpublic 2")
+    def untouched(self, e, label=""):
+        self.assertEqual(list(e.g.WINDOW_CALLS.values()), [], label)
+        for i in (1, 2, 3):
+            for name in self.WINDOW_CODE:
+                self.assertTrue(e.same(e.g["ChatFrame%d" % i][name], e.g.WINDOW_CODE[i][name]), (label, i, name))
 
-        def shown(text):
-            e.g.ChatFrame1.AddMessage(e.g.ChatFrame1, text)
-            return e.g.GOT
-        said = " |Hplayer:Uther:5:X|h[Uther]|h: hi"
-        self.assertEqual(shown("12:00 |Hchannel:GUILD|h[Guild]|h" + said), "12:00" + said)   # hidden, no gap left
-        self.assertEqual(shown("|Hchannel:channel:2|h[2. Trade - City]|h" + said),
-                         "|Hchannel:channel:2|h[2.T]|h" + said)
-        self.assertEqual(shown("|Hchannel:PARTY|h[Party]|h" + said), "|Hchannel:PARTY|h[Party]|h" + said)   # in full
-        e.cmd("chattagpublic 3")
-        self.assertEqual(shown("|Hchannel:channel:2|h[2. Trade - City]|h" + said), said.lstrip())
-        notice = "Changed Channel: |Hchannel:2|h[2. Trade - City]|h"
-        self.assertEqual(shown(notice), notice)                       # nobody talking: the name is what it says
-        self.assertEqual(e.errors(), [])
+    def test_no_chat_window_is_touched(self):
+        e = self.watched()
+        self.untouched(e, "login")
+        self.assertEqual(e.g.ChatFrame1.fontSize, 20)                 # its text sized through the font it follows
+        for cmd in ("chatsize 24", "chattime 30", "chatfade off", "chatfade on", "chatspam off", "chatads 3",
+                    "chatnotices 3", "chatnotices 1", "off", "on"):
+            e.cmd(cmd)
+            self.untouched(e, cmd)
+        e.mock.fire("UPDATE_CHAT_WINDOWS")
+        e.mock.chat("CHAT_MSG_SAY", "hello there", "Uther-Forever", self.GUID)
+        e.ns.Chat.Line("quest", "Bloody Bone Necklaces: 4/25")
+        e.update(60)
+        self.untouched(e, "in use")
+        self.assertEqual(e.g.ChatFrame1.fontSize, 24)
+        keys = [d.key for d in e.ns.settings.values()]
+        for gone in ("chatInfo", "chatNames", "chatTagGroup", "chatTagGuild", "chatTagPublic"):
+            self.assertNotIn(gone, keys)                              # their settings and commands are gone
+        # what was chosen before is left in the saved settings, and nothing reads it
+        had = self.watched(db="{ v = 18, chatInfo = true, chatNames = 3, chatTagGuild = 2, chatTagPublic = 3 }")
+        self.untouched(had, "old choices")
+        self.assertEqual(had.db.chatNames, 3)
+        self.assertNotIn("dressed", e.ns.Chat.Describe())
+        self.assertEqual(e.errors() + had.errors(), [])
 
     def test_channel_notices_are_one_line_or_none(self):
         e = self.env()
@@ -10409,7 +10466,6 @@ class Chat(unittest.TestCase):
         e.mock.advance(2)
         self.assertEqual(len(said()), 1)
         self.assertIn("|Hchannel:channel:1|h1.G|h  |Hchannel:channel:3|h3.D|h,  left 2.T", said()[0])
-        self.assertEqual(e.ns.Chat.Shorten(said()[0]), said()[0])
         self.assertTrue(e.mock.notice("WRONG_PASSWORD", "5. secret", 5))   # a warning is the game's to show
         self.assertTrue(e.mock.notice("YOU_JOINED", "NoNumber", 0))
         e.cmd("chatnotices 3")
@@ -10419,24 +10475,10 @@ class Chat(unittest.TestCase):
         self.assertEqual(len(said()), del_from)                       # hidden: no line of ours either
         e.cmd("chatnotices 1")
         self.assertTrue(e.mock.notice("YOU_CHANGED", "1. General - Mulgore", 1))
-        for key in ("chatSpam", "chatInfo"):                          # the notices alone still need the filter
-            e.cmd("%s off" % key.lower())
+        e.cmd("chatspam off")                                         # the notices alone still need the filter
         e.cmd("chatads 1")
         e.cmd("chatnotices 3")
         self.assertFalse(e.mock.notice("YOU_JOINED", "1. General - Mulgore", 1))
-        self.assertEqual(e.errors(), [])
-
-    def test_levels_come_from_friends_guild_and_who(self):
-        e = Env(setup=lambda env: env.lua.execute("""
-            C_FriendList = C_FriendList or {}
-            C_FriendList.GetNumFriends = function() return 1 end
-            C_FriendList.GetFriendInfoByIndex = function(i) return { name = "Thrall", level = 60 } end
-            C_FriendList.GetNumWhoResults = function() return 1 end
-            C_FriendList.GetWhoInfo = function(i) return { fullName = "Vol-Forever", level = 41 } end
-            function GetNumGuildMembers() return 2 end
-            function GetGuildRosterInfo(i) return (i == 1 and "Cairne-Forever" or "Rexxar-Forever"), "Rank", 1, 50 + i end"""))
-        names = e.ns.Chat.byName
-        self.assertEqual((names.Thrall, names.Vol, names.Cairne, names.Rexxar), (60, 41, 51, 52))
         self.assertEqual(e.errors(), [])
 
     def test_gold_sellers_are_hidden(self):
@@ -15035,7 +15077,7 @@ class SizedForTheScreen(unittest.TestCase):
         self.assertEqual(frames[1].fontSize, 24)
         mouse = Env(style="0")                                      # not while the HUD is not running
         self.assertIn(mouse.g.ChatFrame1.fontSize, (None, 12))
-        self.assertIsNone(mouse.ns.Chat.sized[mouse.g.ChatFrame1])
+        self.assertIsNone(mouse.ns.Chat.sized[mouse.g.ChatFrame1.fontObject])
         placed = Env(db="{ v = 8, pos = { vertical = { x = -460, y = -20 }, target = { x = -460, y = 5 } } }")
         self.assertEqual(placed.db.pos.vertical.x, -280)            # the bars' old starting spot comes in once
         newer = Env(db="{ v = 10, pos = { vertical = { x = -320, y = -30 } } }")
@@ -15120,19 +15162,53 @@ class ChatAndMap(unittest.TestCase):
     def test_chat_fades_and_is_put_back(self):
         e = Env()
         frames = [e.g["ChatFrame%d" % i] for i in (1, 2, 3)]
-        self.assertTrue(all(f.fading and f.timeVisible == 45 for f in frames))
+        W = e.ns.World
+        self.assertTrue(all(f.alpha == 1 for f in frames))
+        e.update(44)
+        self.assertTrue(all(f.alpha == 1 for f in frames))          # 45 seconds of quiet first
+        e.update(1.75)
+        self.assertTrue(all(0 < f.alpha < 1 for f in frames))       # then down, over a moment
+        e.update(1.5)
+        self.assertTrue(all(f.alpha == 0 for f in frames))
+        e.mock.fire("CHAT_MSG_SAY", "hello", "Someone-Forever")
+        self.assertTrue(all(f.alpha == 1 for f in frames))          # a new line: back at once
         self.assertIn("30", e.cmd("chattime 30"))
-        self.assertEqual(frames[1].timeVisible, 30)
+        e.update(32)
+        self.assertEqual(frames[1].alpha, 0)
+        e.ns.Chat.Line("quest", "Bloody Bone Necklaces: 4/25")      # a line of ours shows too
+        self.assertEqual(frames[1].alpha, 1)
+        e.update(32)
         e.cmd("chatfade off")
-        self.assertTrue(all(f.fading is False and f.timeVisible == 120 for f in frames))
+        self.assertTrue(all(f.alpha == 1 for f in frames))          # off: the alpha they had
+        self.assertFalse(W.chatActive)
+        e.update(60)
+        self.assertTrue(all(f.alpha == 1 for f in frames))
         e.cmd("chatfade on")
         e.cmd("off")
-        self.assertTrue(all(f.fading is False and f.timeVisible == 120 for f in frames))
+        self.assertTrue(all(f.alpha == 1 for f in frames))
+        self.assertTrue(all(f.fading is False and f.timeVisible == 120 for f in frames))   # their own fading: the game's
         e2 = Env(style="0")
-        self.assertFalse(e2.g.ChatFrame1.fading)
+        e2.update(60)
+        self.assertEqual(e2.g.ChatFrame1.alpha, 1)
+        self.assertEqual(e.errors() + e2.errors(), [])
+
+    def test_typing_or_pointing_keeps_chat_up(self):
+        e = Env()
+        e.g.ChatFrame1EditBox.HasFocus = lambda self: True
+        e.update(60)
+        self.assertEqual(e.g.ChatFrame1.alpha, 1)
+        e.g.ChatFrame1EditBox.HasFocus = lambda self: False
+        e.g.ChatFrame2.IsMouseOver = lambda self: True
+        e.update(60)
+        self.assertEqual(e.g.ChatFrame1.alpha, 1)
+        e.g.ChatFrame2.IsMouseOver = lambda self: False
+        e.update(60)
+        self.assertEqual(e.g.ChatFrame1.alpha, 0)
+        self.assertEqual(e.errors(), [])
 
     def test_a_player_who_already_fades_chat_keeps_their_setting(self):
         e = Env(setup=lambda env: env.lua.execute("ChatFrame2.fading = true; ChatFrame2.timeVisible = 40"))
+        self.assertEqual((e.g.ChatFrame2.fading, e.g.ChatFrame2.timeVisible), (True, 40))   # never changed by us
         e.cmd("chatfade off")
         self.assertEqual((e.g.ChatFrame2.fading, e.g.ChatFrame2.timeVisible), (True, 40))
 
@@ -15495,6 +15571,7 @@ class Grid(unittest.TestCase):
         self.assertEqual(e.parent("PlayerCastingBarFrame"), "UIParent", label)
         self.assertEqual(e.g.GamepadMainActionBarFrame.scale, 1, label)
         self.assertEqual((e.g.ChatFrame1.fading, e.g.ChatFrame1.timeVisible), (False, 120), label)
+        self.assertEqual(e.g.ChatFrame1.alpha, 1, label)
         for key in ("player", "target", "pet", "tot", "focus"):
             f = e.frames[key]
             self.assertFalse(bool(f and f.button.shown), label)

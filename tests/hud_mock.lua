@@ -226,6 +226,12 @@ for i = 1, 3 do
     f.GetFading = function(self) return self.fading end
     f.SetTimeVisible = function(self, v) self.timeVisible = v end
     f.GetTimeVisible = function(self) return self.timeVisible end
+    -- the font the window's text follows (the game makes one for each window): sizing it sizes the window's text
+    local font = { window = f }
+    font.SetFont = function(self, file, size, flags) self.window.fontFile, self.window.fontSize, self.window.fontFlags = file, size, flags end
+    font.GetFont = function(self) return self.window:GetFont() end
+    f.fontObject = font
+    f.GetFontObject = function(self) return self.fontObject end
 end
 NUM_CHAT_WINDOWS = 3
 WorldMapFrame = CreateFrame("Frame", "WorldMapFrame", UIParent)

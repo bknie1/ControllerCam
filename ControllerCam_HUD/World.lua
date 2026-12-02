@@ -1,6 +1,7 @@
 -- ControllerCam HUD: chat and map.
---   * Chat: the text of every chat window fades out after a few seconds without new messages, so the screen
---     stays clear; new messages show again. Uses the chat windows' own fading, put back as it was when off.
+--   * Chat: the chat windows fade out after a few seconds without new messages, so the screen stays clear; a new
+--     message, typing or the pointer on a window brings them back. Only their alpha is set (their own fading is
+--     the game's code, never called by us), and put back as it was when off.
 --   * Map: your coordinates under the world map.
 
 local ADDON, ns = ...
@@ -22,32 +23,101 @@ ns.RegisterSetting({
     label = "Coordinates on the map", tip = "your coordinates under the world map",
 })
 
+-- The chat windows fade out when chat is quiet: chatTime seconds after the last message they go down to nothing
+-- over W.CHAT_FADE seconds, and the next message (or typing, or the pointer on a window) brings them back at
+-- once. Only their alpha is set, from a timer of our own: the windows' own fading (SetFading, SetTimeVisible) is
+-- the game's code, and run by us it runs in our name (in a battleground the game then fails every frame). Off,
+-- each window has the alpha it had.
+W.CHAT_FADE, W.CHAT_TICK = 1.5, 0.05
+W.CHAT_EVENTS = { "CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_EMOTE", "CHAT_MSG_TEXT_EMOTE", "CHAT_MSG_WHISPER",
+                  "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_BN_WHISPER", "CHAT_MSG_BN_WHISPER_INFORM", "CHAT_MSG_PARTY",
+                  "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_RAID_WARNING",
+                  "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER",
+                  "CHAT_MSG_CHANNEL", "CHAT_MSG_SYSTEM", "CHAT_MSG_BG_SYSTEM_NEUTRAL", "CHAT_MSG_BG_SYSTEM_ALLIANCE",
+                  "CHAT_MSG_BG_SYSTEM_HORDE", "CHAT_MSG_LOOT", "CHAT_MSG_MONEY", "CHAT_MSG_COMBAT_XP_GAIN",
+                  "CHAT_MSG_SKILL", "CHAT_MSG_ACHIEVEMENT", "CHAT_MSG_GUILD_ACHIEVEMENT", "CHAT_MSG_MONSTER_SAY",
+                  "CHAT_MSG_MONSTER_YELL", "CHAT_MSG_MONSTER_EMOTE", "CHAT_MSG_MONSTER_WHISPER",
+                  "CHAT_MSG_RAID_BOSS_EMOTE", "CHAT_MSG_RAID_BOSS_WHISPER" }
+W.lastLine = 0
+
 local function ChatFrames()
     local list = {}
     for i = 1, (NUM_CHAT_WINDOWS or 10) do
-        local f = _G["ChatFrame" .. i]
-        if type(f) == "table" and f.SetFading and f.SetTimeVisible then list[#list + 1] = f end
+        local f = rawget(_G, "ChatFrame" .. i)
+        if type(f) == "table" and f.SetAlpha then list[#list + 1] = f end
     end
     return list
 end
 W.ChatFrames = ChatFrames
 
+-- Someone typing, or the pointer on a window: chat is being looked at
+local function ChatLookedAt()
+    for i = 1, (NUM_CHAT_WINDOWS or 10) do
+        local box = rawget(_G, "ChatFrame" .. i .. "EditBox")
+        if type(box) == "table" and box.HasFocus then
+            local ok, focus = pcall(box.HasFocus, box)
+            if ok and not ns.IsSecret(focus) and focus == true then return true end
+        end
+    end
+    for f in pairs(W.chatSaved) do
+        if f.IsMouseOver and ns.ShownPlain(f) then
+            local ok, over = pcall(f.IsMouseOver, f)
+            if ok and not ns.IsSecret(over) and over == true then return true end
+        end
+    end
+    return false
+end
+
+-- How far faded the windows should be now: 1 seen, 0 gone
+function W.ChatAlpha(now)
+    local quiet = now - W.lastLine - (tonumber(ns.db.chatTime) or 45)
+    if quiet <= 0 then return 1 end
+    local a = 1 - quiet / W.CHAT_FADE
+    return a > 0.01 and a or 0
+end
+
+function W.ChatTick()
+    if not W.chatActive then return end
+    local now = GetTime()
+    for _, f in ipairs(ChatFrames()) do                          -- (a window the game made since)
+        if W.chatSaved[f] == nil then W.chatSaved[f] = ns.AlphaOf(f) or 1 end
+    end
+    if ChatLookedAt() then W.lastLine = now end
+    local a = W.ChatAlpha(now)
+    W.chatAlpha = a
+    for f, base in pairs(W.chatSaved) do
+        local want = base * a
+        if math.abs((ns.AlphaOf(f) or 1) - want) > 0.004 then f:SetAlpha(want) end
+    end
+end
+
+-- A new line: back at once
+function W.ChatWake()
+    W.lastLine = GetTime()
+    if W.chatActive then W.ChatTick() end
+end
+
+local chatWatch, chatSince = CreateFrame("Frame"), 0
+chatWatch:SetScript("OnEvent", ns.Protect(function() W.ChatWake() end))
+local ChatUpdate = ns.Protect(function(_, dt)
+    chatSince = chatSince + dt
+    if chatSince < W.CHAT_TICK then return end
+    chatSince = 0
+    W.ChatTick()
+end)
+
 function W:ApplyChat(want)
-    if want then
-        for _, f in ipairs(ChatFrames()) do
-            if not self.chatSaved[f] then
-                self.chatSaved[f] = { fading = f.GetFading and f:GetFading(), time = f.GetTimeVisible and f:GetTimeVisible() }
-            end
-            f:SetFading(true)
-            f:SetTimeVisible(ns.db.chatTime)
-        end
+    if want and not self.chatActive then
+        for _, e in ipairs(W.CHAT_EVENTS) do pcall(chatWatch.RegisterEvent, chatWatch, e) end
+        chatWatch:SetScript("OnUpdate", ChatUpdate)
         self.chatActive = true
-    elseif self.chatActive then
-        for f, was in pairs(self.chatSaved) do
-            if was.fading ~= nil then f:SetFading(was.fading) end
-            if was.time ~= nil then f:SetTimeVisible(was.time) end
-        end
-        self.chatSaved, self.chatActive = {}, false
+        W.lastLine = GetTime()
+        W.ChatTick()
+    elseif not want and self.chatActive then
+        chatWatch:UnregisterAllEvents()
+        chatWatch:SetScript("OnUpdate", nil)
+        for f, was in pairs(self.chatSaved) do f:SetAlpha(was) end
+        self.chatSaved, self.chatActive, self.chatAlpha = {}, false, nil
     end
 end
 

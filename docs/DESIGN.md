@@ -63,6 +63,15 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
     cursor works on all of those with the game's own code, which then runs in our name and is refused what it
     does next. Our questions are asked by `ns.Dialog`, our windows take their keys with `ns.PadKeys` (Escape
     among them). Still on the game's dialog box: `/cchud export` and `/cchud import` (`Share.lua`).
+13. **The game's chat windows are the game's.** No function of ours goes into a chat window (its `AddMessage`)
+    and none of the window's own is called by us (`SetFont`, `SetFading`, `SetTimeVisible`): here they are Lua,
+    and run by us they write the window's fields in our name. The window then fades and draws in our name every
+    frame, and in a battleground the game refuses that every frame ("attempted to iterate a table that cannot be
+    accessed while tainted") until a reload; writing the function back does not undo it. A line is changed only
+    through the game's message filters; the look in place (the window's alpha, the font its text follows). Gone
+    for this on 2026-12-02: a player's class icon and level, short channel tags and short names, which could only
+    be had by rewriting each line on its way into the window. The debug report's `battleground` section says
+    which windows have an addon's way in.
 
 ## Modules
 
@@ -84,7 +93,7 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
 | Item actions on the game's own bags and bank (`ItemActions.lua`): hold R3 on an item for try on, mark, details, destroy, asked by `ns.Dialog` | built, mock-tested only: whether `ns.Dialog`'s A, X and Y reach it while the game's bags hold the controller has not been seen. Nothing goes into the game's item menu (which menu it is, and whether adding to it taints, is for `/cchud bagprobe` to show) |
 | Spare Soul Shards destroyed (`Shards.lua`), off by default: by itself, or by its key binding if the game wants a press | built, mock-tested only: whether the game deletes without a press is unknown |
 | Gamepad wheels in front and on screen (`PadButtons.lua`): layer fixed on DIALOG and clamped to the screen, set out of combat | built, mock-tested only |
-| Chat: class icon and level, spam filter | built, mock-tested only |
+| Chat: spam and ad filters, channel notices in one line (class icon and level, short tags and names removed: rule 13) | built, mock-tested only |
 | Items your quests need: a Quest verdict beside auction, vendor and keep (Quests.lua decides, Market.lua says it, Vendor.lua and the Market keep it) | built, mock-tested only |
 | Quest progress in chat; flights: destination, learned times and a countdown bar; a reminder to drink water; repeated guild recruitment hidden | built, mock-tested only: how the flight map says the chosen place under the Gamepad UI has not been seen in the game |
 | A game on the way under the flight bar (`FlightGame.lua`): its buttons bound only on a flight, A, X and Y only while it is played | built, mock-tested only |

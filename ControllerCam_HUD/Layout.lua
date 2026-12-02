@@ -1,6 +1,6 @@
 -- ControllerCam HUD: screen layout. Moves the chat window to the top left so the bottom left is free for the
--- player bar. The move only lasts while the HUD runs: the position is never saved, and the game's own
--- layout (Edit Mode) puts the window back as soon as the HUD stops, or on the next login without the addon.
+-- player bar. The move only lasts while the HUD runs: the position is never saved; the window goes back where it
+-- was as soon as the HUD stops, and the game's own layout (Edit Mode) places it on the next login without the addon.
 
 local ADDON, ns = ...
 
@@ -29,13 +29,12 @@ function Layout:MoveChat()
     SetPoint(chat, p[1], UIParent, p[1], p[2], p[3])
 end
 
+-- Back where the game had it, with the plain widget methods: the window's own ApplySystemAnchor is the game's
+-- code, and run by us it would run in our name (docs/DESIGN.md, rule 13). The game's next layout pass puts it
+-- wherever its layout says, as ever.
 function Layout:RestoreChat()
     local chat = Chat()
     if not chat then return end
-    if chat.ApplySystemAnchor then
-        local ok = pcall(chat.ApplySystemAnchor, chat)
-        if ok then self.saved = nil; return end
-    end
     if self.saved and #self.saved > 0 then
         ClearPoints(chat)
         for _, pt in ipairs(self.saved) do SetPoint(chat, unpack(pt)) end

@@ -261,6 +261,39 @@ end
 -- What the game refused us: an action only its own interface may take, or one that our code had touched.
 -- The game names what was called; kept here so it can be read afterwards.
 D.refused = {}
+
+-- The path that led here, from a stack the game gives: our own files and lines (from), and every line with the
+-- game's own (path: where it was when it refused or failed)
+local function Trail(stack)
+    local from, path = {}, {}
+    if type(stack) ~= "string" or ns.IsSecret(stack) then return from, path end
+    for file, n in stack:gmatch("ControllerCam_HUD[/\\]([%w_]+%.lua)[^:\n]*:(%d+)") do
+        if file ~= "Debug.lua" then from[#from + 1] = file .. ":" .. n end
+    end
+    for row in stack:gmatch("[^\n]+") do
+        if #path < 24 and not row:find("Debug%.lua") then
+            path[#path + 1] = (row:gsub("^%s+", ""):gsub("Interface[/\\]", ""):gsub("AddOns/Blizzard_", "B_"):sub(1, 120))
+        end
+    end
+    return from, path
+end
+D.Trail = Trail
+
+-- Once: what was open, and whose values the game read (the first refusal, or the first battleground error)
+function D.AskOnce()
+    if D.asked or not (ns.db and ns.db.debug) then return end
+    D.asked = true
+    local ok, windows = pcall(D.Windows)
+    D.windows = ok and windows or { tostring(windows) }
+    local function Ask()
+        local ok2, found = pcall(D.Tainted)
+        D.tainted = ok2 and found or { tostring(found) }
+        for i = 1, math.min(#D.tainted, 12) do ns.Note("not the game's own: %s", D.tainted[i]) end
+        if C_Timer and C_Timer.After then pcall(D.TaintedEverywhere) end
+    end
+    if C_Timer and C_Timer.After then C_Timer.After(0, Ask) else Ask() end
+end
+
 local guard = CreateFrame("Frame")
 pcall(guard.RegisterEvent, guard, "ADDON_ACTION_FORBIDDEN")
 pcall(guard.RegisterEvent, guard, "ADDON_ACTION_BLOCKED")
@@ -271,36 +304,203 @@ guard:SetScript("OnEvent", function(_, event, addon, what)
     if debugstack and (D.traced or 0) < 4 then              -- the first few: the path that led to it
         D.traced = (D.traced or 0) + 1
         local ok, stack = pcall(debugstack, 2, 30, 0)
-        local from, path = {}, {}
-        if ok and type(stack) == "string" then
-            for file, n in stack:gmatch("ControllerCam_HUD[/\\]([%w_]+%.lua)[^:\n]*:(%d+)") do
-                if file ~= "Debug.lua" then from[#from + 1] = file .. ":" .. n end
-            end
-            for row in stack:gmatch("[^\n]+") do              -- the game's own lines too: where it was when it refused
-                if #path < 24 and not row:find("Debug%.lua") then
-                    path[#path + 1] = (row:gsub("^%s+", ""):gsub("Interface[/\\]", ""):gsub("AddOns/Blizzard_", "B_"):sub(1, 120))
-                end
-            end
-        end
+        local from, path = Trail(ok and stack)
         if #from > 0 then line = line .. " from " .. table.concat(from, " < ") end
         if #path > 0 then line = line .. " | path: " .. table.concat(path, " < ") end
     end
     D.refused[#D.refused + 1] = line
     if #D.refused > 30 then table.remove(D.refused, 1) end
     ns.Note("refused: %s", line)
-    if not D.asked and ns.db and ns.db.debug then          -- once: what was open, and whose values the game read
-        D.asked = true
-        local ok, windows = pcall(D.Windows)
-        D.windows = ok and windows or { tostring(windows) }
-        local function Ask()
-            local ok2, found = pcall(D.Tainted)
-            D.tainted = ok2 and found or { tostring(found) }
-            for i = 1, math.min(#D.tainted, 12) do ns.Note("not the game's own: %s", D.tainted[i]) end
-            if C_Timer and C_Timer.After then pcall(D.TaintedEverywhere) end
-        end
-        if C_Timer and C_Timer.After then C_Timer.After(0, Ask) else Ask() end
-    end
+    D.AskOnce()
 end)
+
+---------------------------------------------------------------------------
+-- Battlegrounds and arenas. The game's own code there goes through tables it keeps from addons, and when it
+-- runs in our name it fails, every frame ("attempted to iterate a table that cannot be accessed while tainted";
+-- its log names no line). So while the reports are on, what can be caught there is kept:
+--   * the game's start countdowns (START_TIMER: which and how long) and where its timer bars are,
+--   * its battleground lines ("Jory has joined the battle.") and how many times each came: the game sending one
+--     again, or a chat window showing one again,
+--   * the first few errors the game blames on us, with the path that led to each: its error window is listened
+--     to (hooksecurefunc: only heard, never changed),
+--   * which values of the chat windows and of the battleground's own frames carry an addon's name.
+-- Looked at on the way in, at the first error and in every report. Nothing is called on the game's frames and
+-- nothing is written to them.
+---------------------------------------------------------------------------
+D.BG_FRAMES = { "ChatFrame1", "TimerTracker", "TimerTrackerTimer1", "TimerTrackerTimer2", "UIErrorsFrame",
+                "UIWidgetTopCenterContainerFrame", "UIWidgetBelowMinimapContainerFrame", "WorldStateScoreFrame",
+                "PVPMatchScoreboard", "PVPMatchResults", "ArenaEnemyFramesContainer", "ArenaEnemyFrames",
+                "CompactArenaFrame", "MiniMapBattlefieldFrame", "QueueStatusButton" }
+D.BG_KEPT, D.BG_ERRORS_KEPT = 80, 3
+D.bg = { looks = {}, said = {}, kinds = 0, timers = {}, errors = 0, first = {}, heard = nil }
+
+local function InBattle()
+    local ok, inside, kind = pcall(IsInInstance)
+    if not ok or ns.IsSecret(kind) then return nil end
+    return (inside and (kind == "pvp" or kind == "arena")) and kind or nil
+end
+D.InBattle = InBattle
+
+local function Keep(row)
+    local looks = D.bg.looks
+    looks[#looks + 1] = row
+    while #looks > D.BG_KEPT do table.remove(looks, 1) end
+end
+
+-- The fields of one of the game's frames (or tables) that the game did not write itself, and who did
+function D.WrittenBy(name)
+    local t = rawget(_G, name)
+    if type(t) ~= "table" then return nil end
+    if type(issecurevariable) ~= "function" then return name .. ": the game cannot say who wrote a value" end
+    local rows, n = {}, 0
+    local ok, err = pcall(function()
+        for k in pairs(t) do
+            if type(k) == "string" then
+                n = n + 1
+                local okS, secure, by = pcall(issecurevariable, t, k)
+                if okS and not secure and #rows < 12 then rows[#rows + 1] = ("%s (%s)"):format(k, tostring(by)) end
+            end
+        end
+    end)
+    if not ok then return ("%s: cannot be looked at here (%s)"):format(name, tostring(err):sub(1, 100)) end
+    table.sort(rows)
+    if #rows == 0 then return ("%s: all %d fields the game's own"):format(name, n) end
+    return ("%s: not the game's own: %s"):format(name, table.concat(rows, ", "))
+end
+
+-- Which chat windows have a function of an addon's as their way in (AddMessage): then the game's chat code runs
+-- in that addon's name, every line and every frame after
+function D.ChatWindows()
+    if type(issecurevariable) ~= "function" then return "chat windows: the game cannot say who wrote a value" end
+    local whose = {}
+    for i = 1, (NUM_CHAT_WINDOWS or 10) do
+        local f = rawget(_G, "ChatFrame" .. i)
+        if type(f) == "table" then
+            local ok, secure, by = pcall(issecurevariable, f, "AddMessage")
+            if ok and not secure then whose[#whose + 1] = ("%d (%s)"):format(i, tostring(by)) end
+        end
+    end
+    return "chat windows whose way in is an addon's: " .. (#whose > 0 and table.concat(whose, ", ") or "none")
+end
+
+-- Where the game's timer bars are: shown, seen, and what they hang from
+function D.TimerBars()
+    local out = {}
+    for i = 1, 4 do
+        local t = rawget(_G, "TimerTrackerTimer" .. i)
+        if type(t) == "table" and t.IsShown then
+            local okP, point, rel, relPoint, x, y = pcall(t.GetPoint, t, 1)
+            local relName = okP and type(rel) == "table" and rel.GetName and select(2, pcall(rel.GetName, rel)) or nil
+            local okT, top = pcall(t.GetTop, t)
+            local okV, seen = pcall(t.IsVisible, t)
+            out[#out + 1] = ("timer bar %d: shown %s, seen %s, alpha %s, %s of %s %s %s,%s, top %s"):format(i,
+                tostring(ns.ShownPlain(t)), Text(okV and seen), Text(ns.AlphaOf and ns.AlphaOf(t)),
+                Text(okP and point), Text(relName or (okP and rel and "a frame without a name") or "the screen"),
+                Text(okP and relPoint), Text(okP and x), Text(okP and y), Text(okT and top))
+        end
+    end
+    if #out == 0 then out[1] = "no timer bars of the game's yet" end
+    return out
+end
+
+-- Everything above, as it is now, kept under what asked for it
+function D.LookAtBattle(why)
+    Keep(("%s %s (%s)"):format(date and date("%H:%M:%S") or "", why, tostring(InBattle() or "not in a battleground")))
+    Keep("  " .. D.ChatWindows())
+    for _, row in ipairs(D.TimerBars()) do Keep("  " .. row) end
+    for _, name in ipairs(D.BG_FRAMES) do
+        local ok, row = pcall(D.WrittenBy, name)
+        if ok and row then Keep("  " .. row) elseif not ok then Keep("  " .. name .. ": " .. tostring(row)) end
+    end
+end
+
+-- The game's error window heard an error: one of ours (its message names us) is counted, and the first few kept
+-- with the path that led to them. Called from inside the game's error handling: it never fails itself.
+function D.HeardError(_, msg)
+    if type(msg) ~= "string" or ns.IsSecret(msg) then return end
+    local by = msg:match("tainted by '([^']+)'")
+    if not ns.IsOurAddon(by) then return end
+    local bg = D.bg
+    bg.errors = bg.errors + 1
+    if #bg.first >= D.BG_ERRORS_KEPT then return end
+    for _, f in ipairs(bg.first) do
+        if f.msg == msg then return end
+    end
+    local okS, stack = pcall(debugstack, 2, 30, 0)
+    local from, path = Trail(okS and stack)
+    local row = ("%s %s%s"):format(date and date("%H:%M:%S") or "", msg:sub(1, 160),
+        (#from > 0 and " from " .. table.concat(from, " < ") or "") ..
+        (#path > 0 and " | path: " .. table.concat(path, " < ") or ""))
+    bg.first[#bg.first + 1] = { msg = msg, row = row }
+    ns.Note("error in our name: %s", row:sub(1, 200))
+    if #bg.first == 1 then
+        pcall(D.LookAtBattle, "at the first error")
+        D.AskOnce()
+    end
+end
+
+-- The game's error window, listened to once it is there (only with the reports on)
+function D.HearErrors()
+    if D.bg.heard or not (ns.db and ns.db.debug) then return D.bg.heard end
+    local f = rawget(_G, "ScriptErrorsFrame")
+    if type(f) == "table" and type(f.OnError) == "function" and hooksecurefunc then
+        local ok = pcall(hooksecurefunc, f, "OnError", function(...) pcall(D.HeardError, ...) end)
+        D.bg.heard = ok or nil
+    end
+    return D.bg.heard
+end
+
+local battle = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ADDON_LOADED", "START_TIMER", "CHAT_MSG_BG_SYSTEM_NEUTRAL",
+                     "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE" }) do
+    pcall(battle.RegisterEvent, battle, e)
+end
+battle:SetScript("OnEvent", ns.Protect(function(_, event, a, b, c)
+    if not (ns.db and ns.db.debug) then return end
+    if event == "ADDON_LOADED" or event == "PLAYER_ENTERING_WORLD" then D.HearErrors() end
+    if event == "PLAYER_ENTERING_WORLD" then
+        if InBattle() and C_Timer and C_Timer.After then
+            C_Timer.After(5, ns.Protect(function() if InBattle() then D.LookAtBattle("on the way in") end end))
+        end
+    elseif event == "START_TIMER" then
+        local bg = D.bg
+        bg.timers[#bg.timers + 1] = ("%s countdown %s: %s of %s seconds left"):format(date and date("%H:%M:%S") or "",
+            Text(a), Text(b), Text(c))
+        while #bg.timers > 10 do table.remove(bg.timers, 1) end
+        if C_Timer and C_Timer.After then
+            C_Timer.After(1, ns.Protect(function()
+                for _, row in ipairs(D.TimerBars()) do Keep("  after the countdown came: " .. row) end
+            end))
+        end
+    elseif event:find("^CHAT_MSG_BG_SYSTEM") and InBattle() then
+        local key = ns.IsSecret(a) and "(a line the game keeps secret)" or tostring(a):sub(1, 100)
+        local bg = D.bg
+        if not bg.said[key] then
+            if bg.kinds >= 40 then return end
+            bg.kinds = bg.kinds + 1
+            bg.said[key] = 0
+        end
+        bg.said[key] = bg.said[key] + 1
+    end
+end))
+
+-- The report's section: what was caught, then how things stand now
+function D.Battleground()
+    local bg, out = D.bg, {}
+    out[#out + 1] = ("errors in our name the game's error window heard: %d (%s)"):format(bg.errors,
+        bg.heard and "listening" or "its error window could not be listened to")
+    for _, f in ipairs(bg.first) do out[#out + 1] = "error: " .. f.row end
+    for _, row in ipairs(bg.timers) do out[#out + 1] = row end
+    local lines = {}
+    for text, n in pairs(bg.said) do lines[#lines + 1] = ("the game said %d time%s: %s"):format(n, n == 1 and "" or "s", text) end
+    table.sort(lines)
+    for _, row in ipairs(lines) do out[#out + 1] = row end
+    for _, row in ipairs(bg.looks) do out[#out + 1] = row end
+    out[#out + 1] = "now: " .. D.ChatWindows()
+    local ok, row = pcall(D.WrittenBy, "ChatFrame1")
+    if ok and row then out[#out + 1] = "now: " .. row end
+    return out
+end
 
 local function Layouts()
     local out, E = {}, _G.C_EditMode
@@ -485,6 +685,7 @@ D.SECTIONS = {
     { "damage meter", function() return ns.Skin and ns.Skin.MeterDescribe and ns.Skin.MeterDescribe() or {} end },
     { "aura rows", function() return ns.AuraWidgets and ns.AuraWidgets.Describe and { ns.AuraWidgets.Describe() } or {} end },
     { "tainted", function() return D.tainted end },
+    { "battleground", function() return D.Battleground() end },
     { "open when refused", function() return D.windows end },
     { "sizes", function() return ns.Sizes and ns.Sizes.Describe() or {} end },
     { "screen", Screen },

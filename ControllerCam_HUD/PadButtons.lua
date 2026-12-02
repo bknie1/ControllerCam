@@ -113,10 +113,21 @@ local function Ours(f, m)
         and math.abs((x or 0) - m.x) < 0.5 and math.abs((y or 0) - m.y) < 0.5
 end
 
+-- Is the frame hung from one of the game's wheels? (the game sets the class button into its wheel while it is open)
+local function OnWheel(f)
+    local point, rel = Anchor(f, 1)
+    if not point or type(rel) ~= "table" then return false end
+    for _, name in ipairs(P.FLYOUTS) do
+        if rawequal(rel, _G[name]) then return true end
+    end
+    return false
+end
+
 function P:Place(page, side)
     local b = Field(page, side.button)
     if not (b and b.SetPoint and b.GetPoint) then return false end
     local m = self.moved[b]
+    if OnWheel(b) then return m ~= nil end                   -- the open wheel holds it: the game's, until it closes
     if m and Ours(b, m) ~= false then return true end       -- still where we put it (or can't be told)
     local old = m
     -- the game's own place for it (now, if it laid the bars out again)
@@ -148,7 +159,7 @@ function P:Place(page, side)
         end
     end
     m = { page = page, points = points, x = (tx - px) / s, y = (ty - py) / s, how = how, side = side.button,
-          ox = bx, oy = by }                                 -- (where the game keeps it: its wheel opens there)
+          ox = bx, oy = by, s = s }                          -- (where the game keeps it: its wheel opens there)
     b:ClearAllPoints()
     b:SetPoint("CENTER", page, "CENTER", m.x, m.y)
     if promptMove then
@@ -408,7 +419,18 @@ local function Lift(f)
     return type(h) == "number" and h / 2 * Scale(f) or 0
 end
 
--- A wheel that is open around a moved button's old spot: around the button itself instead
+-- Where we put a moved button, in screen units (from its page, not from the button: while its wheel is open the
+-- game hangs the button from the wheel)
+local function Spot(m)
+    local px, py = Middle(m.page)
+    if not px then return nil end
+    local s = m.s or 1
+    return px + m.x * s, py + m.y * s
+end
+
+-- A wheel that is open around a moved button's old spot: around the button's new spot instead. The wheel is set on
+-- the screen there, never hung from the button: the game hangs the button from its wheel while it is open, and a
+-- wheel hung from the button would make the two depend on each other (the game's own SetPoint then fails)
 function P:Wheels()
     for _, name in ipairs(self.FLYOUTS) do
         local f = _G[name]
@@ -424,11 +446,16 @@ function P:Wheels()
                     if d < self.NEAR * Scale(b) and (not bestD or d < bestD) then best, bestD = b, d end
                 end
             end
-            local point, rel = nil, nil
-            if best then point, rel = Anchor(f, 1) end
-            if best and point ~= false and not (point == "CENTER" and rel == best) then   -- (not around it already, nor unreadable)
+            local tx, ty
+            if best then tx, ty = Spot(self.moved[best]) end
+            local fs = Scale(f)
+            local point, rel, relPoint, x, y
+            if tx then point, rel, relPoint, x, y = Anchor(f, 1) end
+            local there = point == "CENTER" and rel == UIParent and relPoint == "BOTTOMLEFT"
+                and math.abs((x or 0) - tx / fs) < 0.5 and math.abs((y or 0) - ty / fs) < 0.5
+            if tx and point ~= false and not there then        -- (not there already, nor unreadable)
                 f:ClearAllPoints()
-                f:SetPoint("CENTER", best, "CENTER", 0, 0)
+                f:SetPoint("CENTER", UIParent, "BOTTOMLEFT", tx / fs, ty / fs)
                 self.wheels = (self.wheels or 0) + 1
                 ns.Note("pad: %s put around %s", name, self.moved[best].side)
             end
