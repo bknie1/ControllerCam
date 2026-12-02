@@ -10481,6 +10481,231 @@ class Chat(unittest.TestCase):
                          "WTS gold www.x.com")
 
 
+class ChatLinks(unittest.TestCase):
+    """Web addresses in chat: links of ours, and a box to copy one from."""
+
+    # The game's way with a click on a link: an addon link goes to EventRegistry ("SetItemRef"), any other is the
+    # game's own (here: written down in GAME_REF)
+    GAME = """
+        EventRegistry = { callbacks = {} }
+        function EventRegistry:RegisterCallback(event, fn, owner)
+            self.callbacks[#self.callbacks + 1] = { event = event, fn = fn, owner = owner }
+        end
+        function EventRegistry:TriggerEvent(event, ...)
+            for _, c in ipairs(self.callbacks) do
+                if c.event == event then if c.owner ~= nil then c.fn(c.owner, ...) else c.fn(...) end end
+            end
+        end
+        GAME_REF = nil
+        function SetItemRef(link, text, button, chatFrame)
+            if link:sub(1, 6) == "addon:" then
+                EventRegistry:TriggerEvent("SetItemRef", link, text, button, chatFrame)
+                return
+            end
+            GAME_REF = link
+        end
+    """
+
+    def env(self, **kw):
+        kw["setup"] = lambda env: env.lua.execute(self.GAME)
+        return Env(**kw)
+
+    def link(self, e, url):
+        return e.ns.ChatLinks.Link(url)
+
+    def test_on_to_begin_with_and_in_the_chat_options(self):
+        e = self.env()
+        self.assertTrue(e.db.chatLinks)
+        ways = e.ns.ChatLinks.ways
+        self.assertTrue(ways.registry and ways.hook)                 # the game's call for addon links, and a hook
+        opts = open(hud_file("Options.lua"), encoding="utf-8").read()
+        self.assertRegex(opts, r'head = "Chat window"[^}]*"chatLinks"')
+        self.assertIn("ChatLinks.lua", toc_files())
+        e.cmd("chatlinks off")
+        self.assertEqual(e.mock.chat("CHAT_MSG_SAY", "see www.example.com", "Uther"), "see www.example.com")
+        e.cmd("chatlinks on")
+        self.assertIn("|Haddon:ControllerCam_HUD:url:www.example.com|h",
+                      e.mock.chat("CHAT_MSG_SAY", "see www.example.com too", "Uther"))
+        self.assertEqual(e.errors(), [])
+
+    def test_web_addresses_are_found(self):
+        e = self.env()
+        CL = e.ns.ChatLinks
+        L = lambda url: self.link(e, url)
+        cases = [
+            ("join us https://discord.gg/abc123", "join us " + L("https://discord.gg/abc123")),
+            ("HTTP://Example.com/Path", L("HTTP://Example.com/Path")),
+            ("see www.example.com.", "see " + L("www.example.com") + "."),
+            ("(discord.gg/xyz)", "(" + L("discord.gg/xyz") + ")"),
+            ("go to https://x.com/a?b=1, then!", "go to " + L("https://x.com/a?b=1") + ", then!"),
+            ("read https://site.org/guide!!", "read " + L("https://site.org/guide") + "!!"),
+            ("wiki (https://en.wikipedia.org/wiki/Foo_(bar))",
+             "wiki (" + L("https://en.wikipedia.org/wiki/Foo_(bar)") + ")"),
+            ('"bit.ly/abc"', '"' + L("bit.ly/abc") + '"'),
+            ("看这个https://x.com，好", "看这个" + L("https://x.com") + "，好"),
+            # several in one message, each its own link
+            ("twitch.tv/someone and youtube.com/watch?v=x",
+             L("twitch.tv/someone") + " and " + L("youtube.com/watch?v=x")),
+        ]
+        for msg, want in cases:
+            self.assertEqual(CL.Linkify(msg), want, msg)
+        # words with a dot that are no web address
+        for msg in ("e.g. that", "lvl.60 mage", "ok.no thanks", "do.it now", "1.5k gold", "mail me@mail.com",
+                    "at time:12.30", "wait...", "www.", "https://", "http://nodot/x", "a..b.com", "the end."):
+            self.assertEqual(CL.Linkify(msg), msg, msg)
+        self.assertEqual(CL.Linkify("bit.ly/x ok.no/path"), L("bit.ly/x") + " " + L("ok.no/path"))
+        self.assertEqual(e.errors(), [])
+
+    def test_what_is_already_a_link_is_left_alone(self):
+        e = self.env()
+        CL = e.ns.ChatLinks
+        item = "|cffa335ee|Hitem:19019::::::::60:::::|h[Thunderfury www.fake.com]|h|r"
+        named = "|cnIQ4:|Hitem:19019|h[Blade discord.gg/x]|h|r"
+        theirs = "|cff00ccff|Hurl:https://a.com|h[https://a.com]|h|r"
+        player = "|Hplayer:Uther-Forever:12:SAY|h[Uther]|h"
+        icon = "|TInterface\\Icons\\inv_misc_web.com:0|t"
+        for msg in (item, named, theirs, player, icon, "price " + item + " each", "{rt1} " + theirs):
+            self.assertEqual(CL.Linkify(msg), msg, msg)
+        once = CL.Linkify("look www.a.com and " + item + " at https://b.org/c")
+        self.assertEqual(once, "look " + self.link(e, "www.a.com") + " and " + item + " at "
+                         + self.link(e, "https://b.org/c"))
+        self.assertEqual(CL.Linkify(once), once)                     # ours too: never linked twice
+        coloured = "|cffff0000red www.a.com|r"
+        self.assertEqual(CL.Linkify(coloured), "|cffff0000red " + self.link(e, "www.a.com") + "|r")
+        secret = e.mock.secret()
+        self.assertTrue(e.same(CL.Linkify(secret), secret))
+        self.assertEqual(e.errors(), [])
+
+    def test_every_kind_of_chat_and_the_rest_passed_on(self):
+        e = self.env()
+        for i, event in enumerate(("CHAT_MSG_SAY", "CHAT_MSG_GUILD", "CHAT_MSG_PARTY", "CHAT_MSG_RAID",
+                                   "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_BN_WHISPER",
+                                   "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_OFFICER", "CHAT_MSG_YELL",
+                                   "CHAT_MSG_CHANNEL", "CHAT_MSG_COMMUNITIES_CHANNEL")):
+            url = "https://guide%d.example.com/page" % i
+            shown = e.mock.chat(event, "the guide: " + url, "Uther-Forever", "Player-1-0000ABCD")
+            self.assertEqual(shown, "the guide: " + self.link(e, url), event)
+            self.assertEqual(e.mock.lastArgs[2], "Uther-Forever", event)            # the rest as it came
+            self.assertEqual(e.mock.lastArgs[12], "Player-1-0000ABCD", event)
+        self.assertEqual(e.mock.chat("CHAT_MSG_SAY", "no address here", "Uther"), "no address here")
+        self.assertIsNone(e.mock.chat("CHAT_MSG_CHANNEL", "WTS cheap gold www.goldshop.com", "Spammer",
+                                      "Player-1-1"))                 # a gold seller is still hidden
+        self.assertEqual(e.errors(), [])
+
+    def test_a_click_opens_the_box_with_the_address_selected(self):
+        e = self.env()
+        CL = e.ns.ChatLinks
+        url = "https://discord.gg/abc123"
+        e.g.SetItemRef("addon:ControllerCam_HUD:url:" + url, url, "LeftButton", e.g.ChatFrame1)
+        f = CL.frame
+        self.assertTrue(f.shown)
+        self.assertEqual(f.box.text, url)
+        self.assertIsNone(e.g.GAME_REF)                              # the game did nothing else with it
+        self.assertEqual(e.mock.overrides["PAD2"], "CLICK ControllerCamHUD_Key_LinkCopy_PAD2:LeftButton")
+        self.assertEqual(e.mock.overrides["ESCAPE"], "CLICK ControllerCamHUD_Key_LinkCopy_ESCAPE:LeftButton")
+        self.assertIn(e.ns.L["Close"], f.close.text.text)
+        # selected and in focus, each time it opens
+        e.lua.execute("""local box = ControllerCamHUD_LinkCopyBox
+            box.HighlightText = function(self) self.highlighted = (self.highlighted or 0) + 1 end
+            box.SetFocus = function(self) self.focused = true end""")
+        e.g.SetItemRef("addon:ControllerCam_HUD:url:www.example.com/a:b", "x", "LeftButton", e.g.ChatFrame1)
+        self.assertEqual(f.box.text, "www.example.com/a:b")          # (an address with a colon in it, whole)
+        self.assertTrue(f.box.focused)
+        self.assertGreaterEqual(f.box.highlighted, 1)
+        # typing in it puts the address back, selected
+        f.box.text = "oops"
+        f.box.scripts.OnTextChanged(f.box, True)
+        self.assertEqual(f.box.text, "www.example.com/a:b")
+        # B closes it, and gives B and Escape back to the game
+        e.g.ControllerCamHUD_Key_LinkCopy_PAD2.scripts.OnClick()
+        self.assertFalse(f.shown)
+        self.assertIsNone(e.mock.overrides["PAD2"])
+        self.assertIsNone(e.mock.overrides["ESCAPE"])
+        # Escape or Enter in the text field, and the Close button, close it too
+        for close in (lambda: f.box.scripts.OnEscapePressed(f.box), lambda: f.box.scripts.OnEnterPressed(f.box),
+                      lambda: f.close.scripts.OnClick(f.close)):
+            self.assertTrue(CL.Open(url))
+            self.assertTrue(f.shown)
+            close()
+            self.assertFalse(f.shown)
+        # a fight takes the keys back, and the box with them
+        CL.Open(url)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(f.shown)
+        self.assertEqual(CL.opened, 6)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_own_links_pass_through(self):
+        e = self.env()
+        CL = e.ns.ChatLinks
+        for link in ("item:19019::::::::60", "player:Uther-Forever:12:SAY", "quest:123:60", "channel:SAY",
+                     "url:https://a.com"):
+            e.g.SetItemRef(link, "[x]", "LeftButton", e.g.ChatFrame1)
+            self.assertEqual(e.g.GAME_REF, link)                     # the game's, as it always is
+        e.g.SetItemRef("addon:Overlord:layer::12", "[x]", "LeftButton", e.g.ChatFrame1)   # another addon's
+        self.assertIsNone(CL.frame)
+        self.assertEqual(CL.opened, 0)
+        self.assertFalse(CL.OnLink("addon:ControllerCam_HUD:url:"))
+        self.assertEqual(e.errors(), [])
+
+    def test_without_the_games_addon_call_it_follows_set_item_ref(self):
+        def setup(env):
+            env.lua.execute("GAME_REF = nil; function SetItemRef(link) GAME_REF = link end")
+        e = Env(setup=setup)
+        CL = e.ns.ChatLinks
+        self.assertTrue(CL.ways.hook)
+        self.assertIsNone(CL.ways.registry)
+        e.g.SetItemRef("item:19019", "[x]", "LeftButton")
+        self.assertEqual(e.g.GAME_REF, "item:19019")
+        self.assertIsNone(CL.frame)
+        e.g.SetItemRef("addon:ControllerCam_HUD:url:https://a.com", "x", "LeftButton")
+        self.assertEqual(e.g.GAME_REF, "addon:ControllerCam_HUD:url:https://a.com")   # the game's ran first
+        self.assertTrue(CL.frame.shown)
+        self.assertEqual(CL.frame.box.text, "https://a.com")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_client_that_never_calls_the_registry_still_opens_it_by_the_hook(self):
+        def setup(env):
+            env.lua.execute(self.GAME)
+            env.lua.execute("function SetItemRef(link) GAME_REF = link end")      # addon links: no call made
+        e = Env(setup=setup)
+        CL = e.ns.ChatLinks
+        self.assertTrue(CL.ways.registry and CL.ways.hook)
+        e.g.SetItemRef("addon:ControllerCam_HUD:url:https://a.com", "x", "LeftButton")
+        self.assertTrue(CL.frame.shown)
+        self.assertEqual(CL.frame.box.text, "https://a.com")
+        self.assertEqual((CL.opened, CL.heard.hook, CL.heard.registry, CL.lastWay), (1, 1, 0, "hook"))
+        self.assertIn("by hook 1 (last hook)", CL.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_click_heard_both_ways_opens_the_box_once(self):
+        e = self.env()
+        CL = e.ns.ChatLinks
+        link = "addon:ControllerCam_HUD:url:https://a.com"
+        e.g.SetItemRef(link, "x", "LeftButton", e.g.ChatFrame1)
+        self.assertTrue(CL.frame.shown)
+        self.assertEqual((CL.opened, CL.heard.registry, CL.heard.hook, CL.heard.repeats), (1, 1, 0, 1))
+        self.assertEqual(CL.lastWay, "registry")                     # the game's call comes first, inside its own
+        CL.Close()
+        e.mock.advance(0.05)                                         # the same click, heard late: still the one
+        CL.OnLink(link, "hook")
+        self.assertFalse(CL.frame.shown)
+        e.mock.advance(0.5)                                          # a new click on the same link
+        e.g.SetItemRef(link, "x", "LeftButton", e.g.ChatFrame1)
+        self.assertTrue(CL.frame.shown)
+        self.assertEqual((CL.opened, CL.heard.repeats), (2, 3))
+        e.g.SetItemRef("addon:ControllerCam_HUD:url:https://b.com", "x", "LeftButton", e.g.ChatFrame1)
+        self.assertEqual((CL.opened, CL.frame.box.text), (3, "https://b.com"))   # another link: at once
+        self.assertIn("clicks by registry 3, by hook 0 (last registry), the same click heard twice 4",
+                      CL.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_mouse_ui_untouched(self):
+        e = self.env(style="0")
+        self.assertEqual(e.mock.chat("CHAT_MSG_SAY", "see www.example.com", "Uther"), "see www.example.com")
+
+
 class Repair(unittest.TestCase):
     def test_repairs_when_a_vendor_opens(self):
         e = Env()

@@ -58,6 +58,7 @@ PadIcons.lua
 Sizes.lua
 World.lua
 Chat.lua
+ChatLinks.lua
 Hydrate.lua
 Tooltip.lua
 Skin.lua

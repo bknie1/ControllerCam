@@ -462,6 +462,7 @@ D.SECTIONS = {
     { "layout", Layouts },
     { "geometry", D.Geometry },
     { "chat", function() return ns.Chat and ns.Chat.Describe and { ns.Chat.Describe() } or {} end },
+    { "chat links", function() return ns.ChatLinks and { ns.ChatLinks.Describe() } or {} end },
     { "refused", function() return D.refused end },
     { "enemy casts", function() return ns.CastRoutes and ns.CastRoutes() or {} end },
     { "cast targets", function() return ns.Nameplates and ns.Nameplates.DescribeAims and ns.Nameplates.DescribeAims() or {} end },
