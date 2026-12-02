@@ -26277,6 +26277,48 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(e.errors() + junk.errors(), [])
 
 
+    def test_a_boss_keeps_more_loot_another_module_can_read_and_the_dungeon_probe(self):
+        e = self.env()
+        B, J, T = e.ns.Bestiary, e.ns.GuideJournal, e.lua.table
+        for iid in range(5000, 5030):
+            e.mock["items"][iid] = T(id=iid, name="Thing %d" % iid, quality=2, price=4, **{"class": 4})
+        self.defeat(e, 1, name="Mutanus the Devourer", npc=3654, classification="worldboss")
+        self.defeat(e, 2)                                            # and an ordinary Defias Thug
+        for npc, n in ((3654, 1), (38, 2)):
+            e.lua.execute('LOOT_FROM = "Creature-0-1-0-1-%d-%08X"' % (npc, n))
+            e.mock.loot = e.lua.table_from([T(id=iid, name="Thing %d" % iid, count=1) for iid in range(5000, 5030)])
+            e.mock.fishingLoot = False
+            e.mock.fire("LOOT_OPENED")
+            e.mock.fire("LOOT_CLOSED")
+        boss, thug = B.Get("n:3654"), B.Get("n:38")
+        self.assertEqual(len(list(boss.loot.keys())), 30)            # a boss: up to 40 kinds,
+        self.assertEqual(len(list(thug.loot.keys())), B.LOOT_MOST)    # an ordinary one: 12
+        kept = J.Clean(e.db.journal)                                  # (and as many kept when the record is read)
+        self.assertEqual(len(list(kept.beasts["n:3654"].loot.keys())), 30)
+        e.lua.execute('LOOT_FROM = "Creature-0-1-0-1-3654-00000009"')
+        e.mock.loot = e.lua.table_from([T(id=5001, name="Thing 5001", count=1)])
+        e.mock.fire("LOOT_OPENED")
+        e.mock.fire("LOOT_CLOSED")
+        items, bodies = B.LootOf("Mutanus the Devourer")             # read by name (or by key)
+        self.assertEqual((items[1].id, items[1].count, bodies), (5001, 2, 2))   # most seen first
+        self.assertEqual(B.LootOf("n:3654")[0][1].id, 5001)
+        self.assertIsNone(B.LootOf("Nobody Known"))
+        # the dungeon probe: is a boss's name, and the loot's source, plain inside a dungeon?
+        e.lua.execute("function IsInInstance() return true, 'party' end")
+        e.mock.fire("ENCOUNTER_END", 481, "Mutanus the Devourer", 1, 5, 1)
+        e.g.ControllerCamHUD_Test_Secret = e.mock.secret()           # its body's GUID kept secret
+        e.lua.execute("LOOT_FROM = ControllerCamHUD_Test_Secret")
+        e.mock.loot = e.lua.table_from([T(id=5002, name="Thing 5002", count=1)])
+        e.mock.fire("LOOT_OPENED")
+        e.mock.fire("LOOT_CLOSED")
+        e.mock.fire("ENCOUNTER_END", 482, e.mock.secret(), 1, 5, 0)
+        words = B.ProbeWords()
+        self.assertIn("bosses ended 2 (name plain 1, hidden 1; last no name (482))", words)
+        self.assertIn("loot slots in an instance 1: source plain 0 (0 of a known creature), hidden 1, none 0; "
+                      "1 within 120s of a boss", words)
+        self.assertIn("dungeon probe:", e.ns.Guide.Describe())       # on the debug report's field guide line
+        self.assertEqual(e.errors(), [])
+
 class Stories(unittest.TestCase):
     """Stories your character recalls and their people's wider voice (the Stories module), told across the
     narrative's stage: four spots, zig-zagging like a dialogue."""

@@ -31,6 +31,8 @@ local function Str(v) return (type(v) == "string" and v ~= "") and v or nil end
 local function Key(k) return (type(k) == "number" or (type(k) == "string" and k ~= "")) and k or nil end
 
 -- { [key] = n } with numbers only
+J.LOOT_KEPT = 40                 -- kinds of loot kept for a creature when the record is read (a boss's: the Bestiary's
+                                 -- LOOT_RANKED; an ordinary creature's are fewer, LOOT_MOST)
 function J.Counts(old, most)
     local out, n = {}, 0
     for k, v in pairs(type(old) == "table" and old or {}) do
@@ -58,7 +60,7 @@ local function Beast(e)
              seen = math.max(0, Num(e.seen) or 0), kills = math.max(0, Num(e.kills) or 0),
              looted = math.max(0, Num(e.looted) or 0), deaths = math.max(0, Num(e.deaths) or 0),
              first = Num(e.first), last = Num(e.last), lastKill = Num(e.lastKill),
-             maps = J.Counts(e.maps, 12), loot = J.Counts(e.loot, 16), body = J.Counts(e.body, 8),
+             maps = J.Counts(e.maps, 12), loot = J.Counts(e.loot, J.LOOT_KEPT), body = J.Counts(e.body, 8),
              casts = J.Counts(e.casts, 8), rep = J.Counts(e.rep, 4),
              said = J.Words(e.said, 3), acts = J.Words(e.acts, 3) }
 end

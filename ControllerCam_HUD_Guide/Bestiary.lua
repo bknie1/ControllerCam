@@ -25,6 +25,8 @@ ns.Bestiary = B
 
 B.MOST = 2500                -- creatures remembered (the ones only seen make room first)
 B.LOOT_MOST, B.MAPS_MOST, B.CASTS_MOST, B.WORDS_MOST, B.REP_MOST = 12, 8, 6, 3, 3
+B.LOOT_RANKED = 40           -- kinds of loot kept for an elite, a rare or a boss (a boss drops many, a few at a time)
+B.ENCOUNTER_WAIT = 120       -- loot this soon after a boss is beaten is noted as after it (the dungeon probe)
 B.STEPS = { 1, 4, 10, 25 }   -- defeats to learn more of a creature alone of its kind: steps 1 to 4
 B.STEPS_KIN = { 1, 8, 25, 60 } -- one with kin: its kin's defeats and its own together (what questing among them
                                -- brings; the last a few more)
@@ -537,11 +539,12 @@ end
 -- Something looted off a creature's body (Guide.lua reads the loot): what it carried, or what you skinned off it
 function B.Loot(slot, id, count, kind)
     if not (B.active and GetLootSourceInfo) then return end
-    local ok, guid = pcall(GetLootSourceInfo, slot)
-    guid = ok and Str(guid)
+    local ok, raw = pcall(GetLootSourceInfo, slot)
+    local guid = ok and Str(raw)
     local npc = B.NpcID(guid)
     local key = npc and ("n:" .. npc)
     local e = key and Beasts()[key]
+    B.Probe(ok and raw, e ~= nil)
     if not e then return end
     local G = ns.Guide
     local skinned = G and G.Gathered(kind) and kind ~= "fishing"
@@ -554,9 +557,55 @@ function B.Loot(slot, id, count, kind)
             B.looted[guid] = true
             e.looted = e.looted + 1
         end
-        Add(e.loot, id, count or 1, B.LOOT_MOST)
+        Add(e.loot, id, count or 1, Ranked(e) and B.LOOT_RANKED or B.LOOT_MOST)
     end
     Heard("loot")
+end
+
+-- What another module may read of a creature's loot (the dungeon maps' boss lists): by its name or its key, the
+-- kinds it was seen to carry, most often first, as { { id = item, count = how many seen }, ... }, and how many of
+-- its bodies were looted. Nil for one not known.
+function B.LootOf(nameOrKey)
+    local key = (type(nameOrKey) == "string" and Beasts()[nameOrKey]) and nameOrKey or B.KeyByName(nameOrKey)
+    local e = key and Beasts()[key]
+    if not e then return nil end
+    local out = {}
+    for id, n in pairs(e.loot) do out[#out + 1] = { id = id, count = n } end
+    table.sort(out, function(x, y) if x.count ~= y.count then return x.count > y.count end return x.id < y.id end)
+    return out, e.looted
+end
+
+-- The dungeon probe (the debug report's field guide line): inside a dungeon the game keeps creatures' names and
+-- GUIDs secret, so nothing is noted there. Whether a boss beaten (ENCOUNTER_END) gives its name plainly, and
+-- whether the loot window says plainly whose body it is, decides how a boss's loot could be noted there.
+B.probe = { enc = 0, encPlain = 0, encSecret = 0, slots = 0, plain = 0, known = 0, secret = 0, none = 0, after = 0 }
+function B.Encounter(id, name, success)
+    local p = B.probe
+    p.enc = p.enc + 1
+    if ns.IsSecret(name) then p.encSecret = p.encSecret + 1 elseif Str(name) then p.encPlain = p.encPlain + 1 end
+    p.last = { id = Num(id), name = Str(name), won = ns.Plain(success) == 1 or ns.Plain(success) == true, at = GetTime() }
+end
+
+function B.Probe(guid, known)
+    local inside = ns.Yes(Try(IsInInstance))
+    if not inside then return end
+    local p = B.probe
+    p.slots = p.slots + 1
+    if ns.IsSecret(guid) then p.secret = p.secret + 1
+    elseif Str(guid) then
+        p.plain = p.plain + 1
+        if known then p.known = p.known + 1 end
+    else p.none = p.none + 1 end
+    if p.last and GetTime() - p.last.at <= B.ENCOUNTER_WAIT then p.after = p.after + 1 end
+end
+
+function B.ProbeWords()
+    local p = B.probe
+    local last = p.last and ("; last %s (%s)%s"):format(p.last.name and ('"' .. p.last.name .. '"') or "no name",
+        tostring(p.last.id or "?"), p.last.won and ", won" or "") or ""
+    return ("dungeon probe: bosses ended %d (name plain %d, hidden %d%s); loot slots in an instance %d: source plain %d "
+        .. "(%d of a known creature), hidden %d, none %d; %d within %ds of a boss"):format(p.enc, p.encPlain,
+        p.encSecret, last, p.slots, p.plain, p.known, p.secret, p.none, p.after, B.ENCOUNTER_WAIT)
 end
 
 -- You died: the creature you were fighting did it
@@ -579,7 +628,7 @@ local function Watched(unit)
 end
 
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, c)
+events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, c, ...)
     if event == "UNIT_HEALTH" or event == "UNIT_FLAGS" or event == "NAME_PLATE_UNIT_ADDED"
         or event == "NAME_PLATE_UNIT_REMOVED" then
         if type(a) == "string" and Watched(a) then B.Look(a) end
@@ -595,13 +644,15 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, c)
     elseif event == "CHAT_MSG_MONSTER_SAY" or event == "CHAT_MSG_MONSTER_YELL" or event == "CHAT_MSG_MONSTER_EMOTE" then
         B.Heard(event, a, b)
     elseif event == "PLAYER_DEAD" then B.Died()
+    elseif event == "ENCOUNTER_END" then B.Encounter(a, b, select(2, ...))   -- (id, name, ..., success)
     end
 end))
 
 B.EVENTS = { "UNIT_HEALTH", "UNIT_FLAGS", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "PLAYER_TARGET_CHANGED",
              "UPDATE_MOUSEOVER_UNIT", "PLAYER_FOCUS_CHANGED", "UNIT_TARGET", "UNIT_SPELLCAST_START",
              "UNIT_SPELLCAST_CHANNEL_START", "CHAT_MSG_COMBAT_XP_GAIN", "CHAT_MSG_COMBAT_FACTION_CHANGE",
-             "CHAT_MSG_MONSTER_SAY", "CHAT_MSG_MONSTER_YELL", "CHAT_MSG_MONSTER_EMOTE", "PLAYER_DEAD" }
+             "CHAT_MSG_MONSTER_SAY", "CHAT_MSG_MONSTER_YELL", "CHAT_MSG_MONSTER_EMOTE", "PLAYER_DEAD",
+             "ENCOUNTER_END" }
 
 function B.Listen(on)
     B.active = on and true or false
@@ -624,6 +675,6 @@ function B.Describe()
     end
     local heard = {}
     for _, k in ipairs({ "seen", "unit", "xp", "loot", "rep", "secret" }) do heard[#heard + 1] = k .. " " .. (B.heard[k] or 0) end
-    return ("bestiary: %d known, %d fought, %d known fully; followed now %d; since reload: %s"):format(known, fought,
-        full, B.watched, table.concat(heard, ", "))
+    return ("bestiary: %d known, %d fought, %d known fully; followed now %d; since reload: %s; %s"):format(known,
+        fought, full, B.watched, table.concat(heard, ", "), B.ProbeWords())
 end
