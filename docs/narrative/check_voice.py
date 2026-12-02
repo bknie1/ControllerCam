@@ -1,6 +1,6 @@
 """Checks the lines written for the player's character (docs/narrative/WRITING.md).
 
-    python docs/narrative/check_voice.py                 every Voice_*.lua and Tales_*.lua of the Stories module
+    python docs/narrative/check_voice.py                 every Voice_*.lua, Tales_*.lua and Chatter_*.lua
     python docs/narrative/check_voice.py FILE [FILE...]  only these
     add --tells to list each line that reads as written by a machine (WRITING.md rule 12; counted, never a failure)
 
@@ -28,6 +28,11 @@ PLACE_SHELVES = {
     "Eastern": list(range(1416, 1438)) + [1453, 1455, 1458],
 }
 PLACE_TALES = 3
+# overheard chatter: what other passengers say on a zeppelin, a boat or the tram (Chatter_*.lua)
+CHAT_LEN, WHO_LEN = (15, 150), (4, 40)
+CHAT_AT = ("zeppelin", "boat", "tram")
+SIDES = {"Horde": ("Orc", "Troll", "Tauren", "Scourge", "Windshaper"),
+         "Alliance": ("Human", "Dwarf", "Gnome", "NightElf", "HighOrder")}
 FORBIDDEN = ('|', '%', '\\', '"', '\n', '\t')
 # game words, and a hero's words: looked for as whole words, in lower case
 GAME_WORDS = ("level", "levels", "quest", "quests", "xp", "experience points", "respawn", "npc", "mob", "mobs",
@@ -35,11 +40,12 @@ GAME_WORDS = ("level", "levels", "quest", "quests", "xp", "experience points", "
 HERO_WORDS = ("hero", "champion", "chosen one", "destiny", "legendary")
 
 STUB = """
-local got = { voices = {}, shelves = {} }
+local got = { voices = {}, shelves = {}, chatter = {} }
 ControllerCamHUD = { ns = { Stories = {
     Wants = function() return true end,
     Voice = function(race, t) got.voices[#got.voices + 1] = { race = race, data = t } end,
     Shelf = function(tag, t) got.shelves[#got.shelves + 1] = { tag = tag, tales = t } end,
+    Chatter = function(tag, t) got.chatter[#got.chatter + 1] = { tag = tag, talks = t } end,
 } } }
 return got
 """
@@ -245,8 +251,45 @@ def check_file(path):
                 if per.get(m, 0) < PLACE_TALES:
                     problems.append("%s: map %d has %d tales (wants %d at least)" % (tag, m, per.get(m, 0), PLACE_TALES))
 
-    if not (lua_list(got.voices) or lua_list(got.shelves)):
-        problems.append("registers nothing (no S.Voice and no S.Shelf)")
+    for c in lua_list(got.chatter) or []:
+        tag, ids = c.tag, {}
+        talks = lua_list(c.talks) or []
+        if tag not in SIDES:
+            problems.append("chatter for '%s': wants Horde or Alliance" % tag)
+        counts["exchanges (%s)" % tag] = len(talks)
+        for n, talk in enumerate(talks, 1):
+            tid = talk.id
+            where = "%s chatter %s" % (tag, tid if isinstance(tid, str) else "#%d" % n)
+            if not (isinstance(tid, str) and re.fullmatch(r"[a-z0-9_]{2,24}", tid)):
+                problems.append("%s: id wants 2 to 24 of a-z, 0-9, _" % where)
+            elif tid in ids:
+                problems.append("%s: the id is used twice" % where)
+            ids[tid] = True
+            lines = lua_list(talk) or []
+            if not (2 <= len(lines) <= 4):
+                problems.append("%s: %d lines (wants 2 to 4)" % (where, len(lines)))
+            for i, text in enumerate(lines, 1):
+                check_line(problems, "%s [%d]" % (where, i), text, CHAT_LEN)
+                once("%s [%d]" % (where, i), text)
+                tell("%s [%d]" % (where, i), text)
+                if isinstance(text, str):
+                    look_again(warnings, "%s [%d]" % (where, i), text)
+            who = lua_list(talk.who)
+            if talk.who is not None:
+                if not who or not (1 <= len(who) <= 3):
+                    problems.append("%s: who wants 1 to 3 names of who speaks" % where)
+                for i, w in enumerate(who or [], 1):
+                    check_line(problems, "%s who[%d]" % (where, i), w, WHO_LEN)
+            if talk.race is not None and talk.race not in SIDES.get(tag, ()):
+                problems.append("%s: race '%s' is not one of this side's peoples" % (where, talk.race))
+            if talk.at is not None and talk.at not in CHAT_AT:
+                problems.append("%s: at = '%s' wants one of %s" % (where, talk.at, ", ".join(CHAT_AT)))
+            for key in list(talk.keys()):
+                if not isinstance(key, (int, float)) and key not in ("id", "who", "race", "at"):
+                    problems.append("%s: unknown field '%s'" % (where, key))
+
+    if not (lua_list(got.voices) or lua_list(got.shelves) or lua_list(got.chatter)):
+        problems.append("registers nothing (no S.Voice, S.Shelf or S.Chatter)")
     if lines_seen[0]:
         summary = ", ".join("%s %d" % (k, v) for k, v in tells.items())
         if asks[0]:
@@ -259,7 +302,8 @@ def check_file(path):
 def main(argv):
     listing = "--tells" in argv
     argv = [a for a in argv if a != "--tells"]
-    files = argv or sorted(glob.glob(os.path.join(FOLDER, "Voice_*.lua")) + glob.glob(os.path.join(FOLDER, "Tales_*.lua")))
+    files = argv or sorted(glob.glob(os.path.join(FOLDER, "Voice_*.lua")) + glob.glob(os.path.join(FOLDER, "Tales_*.lua"))
+                           + glob.glob(os.path.join(FOLDER, "Chatter_*.lua")))
     bad = 0
     for path in files:
         problems, warnings, counts = check_file(os.path.abspath(path))

@@ -248,6 +248,14 @@ ns.RegisterSetting({
     onChange = function() if ns.Stage and ns.Stage.Unfade then ns.Stage.Unfade() end end,
 })
 
+-- Other passengers talking on a zeppelin, a boat or the tram (ControllerCam_HUD_Stories/Overheard.lua)
+ns.RegisterSetting({
+    key = "overheard", kind = "boolean", default = true, command = "overheard", section = "General",
+    label = "Overheard on the way",
+    tip = "on a zeppelin, a boat or the tram, or waiting at a dock or tower for one, you now and then overhear other passengers of your side talking: a few lines between strangers, once a ride at most. Sooner when players of your side are about. Written in English only for now; it needs the stories switched on",
+    onChange = function() end,                           -- (looked at as you ride: nothing to redo)
+})
+
 ns.RegisterSetting({
     key = "campScene", kind = "boolean", default = true, command = "campscene", section = "Effects",
     label = "Campfire scene",

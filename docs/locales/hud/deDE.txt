@@ -59,6 +59,8 @@ Lesezeit
 wie lange das, was deine Figur sagt und denkt, die Geschichten und das Questgespräch auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
 Bildschirm für Geschichten freiräumen
 während eine Geschichte erzählt wird, außerhalb eines Kampfes, blenden die Questliste, die Rahmen deiner Gruppe und dein eigener aus, damit die Geschichte die ganze Breite des Bildschirms hat. Alles kehrt sofort zurück, wenn die Geschichte endet oder ein Kampf beginnt. Dein Ziel, ein Zauber und die Leisten bleiben
+Unterwegs aufgeschnappt
+auf einem Zeppelin, einem Schiff oder in der Tiefenbahn, oder beim Warten am Anleger oder Turm, hörst du ab und zu andere Reisende deiner Seite reden: ein paar Zeilen zwischen Fremden, höchstens einmal pro Fahrt. Früher, wenn Spieler deiner Seite in der Nähe sind. Vorerst nur auf Englisch geschrieben; die Geschichten müssen eingeschaltet sein
 Lagerfeuerszene
 sitz ein paar Sekunden still in einem Lager, und der Bildschirm wird für eine Minute zum Film: Die Kamera umkreist dich, deine großen Momente seit dem letzten Lager werden erzählt (Bosse, Stufen, Berufe, neue Reittiere), und zum Schluss die Stärkungen des Lagers, nach Klasse. Jede Bewegung oder Taste beendet ihn
 Flüge: Zeit und Countdown
@@ -668,11 +670,6 @@ Die roten Fehlermeldungen des Spiels ausblenden
 „Zauber ist noch nicht bereit“, „Nicht genug Mana“ und dergleichen in der Bildschirmmitte werden ausgeblendet
 Meldungen „noch nicht bereit“ ausblenden
 „Der Zauber ist noch nicht bereit“, „Die Fähigkeit ist noch nicht bereit“ und „Der Gegenstand ist noch nicht bereit“ bleiben aus der Bildschirmmitte fern; die anderen roten Meldungen des Spiels erscheinen weiterhin
-Vorname Nachname
-Vorname N.
-V.N.
-V. Nachname
-Kurz
 Versteckt
 Vom Spiel
 Eine Zeile
@@ -682,18 +679,8 @@ Keine
 %s verlassen
 %d Nachrichten seit deiner Anmeldung als Spam ausgeblendet.
 %d davon waren wiederholte Gildenwerbung.
-Klassensymbol und Stufe im Chat
-Klassensymbol und Stufe eines Spielers in Klammern vor seinem Namen, wenn das Spiel sie uns wissen lässt. Es schreibt die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, schalte es aus
-Kürzel für Gruppe und Schlachtzug
-das Kürzel vor Zeilen aus Gruppe, Schlachtzug und Instanz: Voll wie vom Spiel geschrieben, Kurz ([P], [PL], [R], [RL], [RW], [I], [IL]) oder Versteckt (die Farbe der Zeile unterscheidet sie weiterhin). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
-Kürzel für Gilde und Offiziere
-das Kürzel vor Zeilen aus dem Gilden- und Offizierschat: Voll wie vom Spiel geschrieben, Kurz ([G], [O]) oder Versteckt (die Farbe der Zeile unterscheidet sie weiterhin). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
-Kürzel für öffentliche Kanäle
-das Kürzel vor Allgemein, Handel und den anderen nummerierten Kanälen: Voll wie vom Spiel geschrieben, Kurz (Nummer und Anfangsbuchstabe: [1.G] General, [2.T] Trade, [3.D] LocalDefense) oder Versteckt (öffentliche Kanäle haben meist dieselbe Farbe, du erkennst also nicht, aus welchem eine Zeile kommt). Kurz und Versteckt schreiben die Chatzeilen des Spiels um: Warnt das Spiel auf einem Schlachtfeld oder in einer Instanz vor Addonfehlern, wähle Voll
 Meldungen zum Kanalwechsel
 die Zeilen über gewechselte, betretene und verlassene Kanäle, die das Spiel unterwegs schreibt: vom Spiel, in einer Zeile gesammelt (klicke darin auf einen Kanal, um dort zu schreiben) oder versteckt. Warnungen zu einem Kanal, etwa ein falsches Passwort oder ein Bann, werden immer gezeigt
-Namen im Chat
-ein Name mit Nachnamen als Vorname Nachname, Vorname N. (Jory Spleeneater als Jory S.), V.N. (J.S.) oder V. Nachname (J. Spleeneater); ein Name ohne Nachnamen bleibt, wie er ist. Flüstern und Rechtsklick erreichen weiter den ganzen Namen. Gekürzte Namen schreiben die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, wähle Vorname Nachname
 Größe des Chattexts
 die Textgröße der Chatfenster in Punkt: 20 passt zu einem Fernseher am anderen Ende des Raums (mit gekürzten Namen geht auch 22), 0 behält die eigene Größe des Spiels (die Einstellung des Spiels bleibt unberührt)
 Goldverkäufer und wiederholte Werbung ausblenden

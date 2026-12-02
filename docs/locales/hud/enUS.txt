@@ -59,6 +59,8 @@ Reading time
 how long what your character says and thinks, the stories and quest talk stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly
 Clear the screen for stories
 while a story is told, out of a fight, the quest list, your party's frames and your own fade away so the story has the width of the screen. All of it comes back at once when the story ends or a fight begins. Your target, a cast and the bars stay
+Overheard on the way
+on a zeppelin, a boat or the tram, or waiting at a dock or tower for one, you now and then overhear other passengers of your side talking: a few lines between strangers, once a ride at most. Sooner when players of your side are about. Written in English only for now; it needs the stories switched on
 Campfire scene
 sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it
 Flights: time and countdown
@@ -668,11 +670,6 @@ Hide the game's red error messages
 Spell is not ready yet, Not enough mana and the like in the middle of the screen are kept out of sight
 Hide the not-ready-yet errors
 Spell is not ready yet, Ability is not ready yet and Item is not ready yet stay out of the middle of the screen; the game's other red messages still show
-First Last
-First L.
-F.L.
-F. Last
-Short
 Hidden
 Game's own
 One line
@@ -682,18 +679,8 @@ Hide all
 left %s
 %d messages hidden as spam since you logged in.
 %d of them were repeated guild recruitment.
-Class icon and level in chat
-a player's class icon and level in brackets in front of their name, when the game lets us know them. It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off
-Party and raid tags
-the tag in front of party, raid and instance lines: Full as the game writes it, Short ([P], [PL], [R], [RL], [RW], [I], [IL]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
-Guild and officer tags
-the tag in front of guild and officer lines: Full as the game writes it, Short ([G], [O]) or Hidden (the line's colour still tells them apart). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
-Public channel tags
-the tag in front of General, Trade and the other numbered channels: Full as the game writes it, Short (its number and first letter: [1.G] General, [2.T] Trade, [3.D] LocalDefense) or Hidden (public channels usually share a colour, so you can't tell which one spoke). Short and Hidden rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose Full
 Channel change notices
 the Changed, Joined and Left Channel lines the game writes as you travel: the game's own, gathered into one line (click a channel in it to talk there) or hidden. Warnings about a channel, such as a wrong password or a ban, always show
-How names show in chat
-a name with a surname as First Last, First L. (Jory Spleeneater as Jory S.), F.L. (J.S.) or F. Last (J. Spleeneater); one without a surname shows as it is. A whisper or a right-click still reaches the whole name. Shortened names rewrite the game's chat lines: if the game warns about addon errors in a battleground or instance, choose First Last
 Chat text size
 the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's own size (the game's own setting is left as it is)
 Hide gold sellers and repeated adverts

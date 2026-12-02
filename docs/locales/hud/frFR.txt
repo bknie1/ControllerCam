@@ -59,6 +59,8 @@ Temps de lecture
 combien de temps ce que ton personnage dit et pense, les histoires et la conversation de quête restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
 Dégager l'écran pour les histoires
 pendant qu'une histoire est racontée, hors combat, la liste de quêtes, les cadres de ton groupe et le tien s'effacent pour laisser à l'histoire toute la largeur de l'écran. Tout revient d'un coup quand l'histoire se termine ou qu'un combat commence. Ta cible, un sort en cours et les barres restent
+Entendu en chemin
+dans un zeppelin, un bateau ou le tram, ou en attendant au quai ou à la tour, tu entends de temps en temps d'autres passagers de ton camp parler : quelques répliques entre inconnus, une fois par trajet au plus. Plus tôt quand des joueurs de ton camp sont là. Écrit en anglais seulement pour l'instant ; il faut que les histoires soient activées
 Scène du feu de camp
 reste immobile quelques secondes dans un campement et l'écran devient un film pendant une minute : la caméra tourne autour de toi, tes grands moments depuis le dernier campement sont racontés (boss, niveaux, métiers, nouvelles montures), et les améliorations du campement concluent, par classe. Un mouvement ou un bouton l'arrête
 Vols : durée et compte à rebours
@@ -668,11 +670,6 @@ Masquer les messages d'erreur rouges du jeu
 « Ce sort n'est pas encore prêt », « Pas assez de mana » et autres au milieu de l'écran sont masqués
 Masquer les erreurs « pas encore prêt »
 « Le sort n'est pas encore prêt », « La technique n'est pas encore prête » et « L'objet n'est pas encore prêt » restent hors du centre de l'écran ; les autres messages rouges du jeu s'affichent toujours
-Prénom Nom
-Prénom N.
-P.N.
-P. Nom
-Court
 Masqué
 Celles du jeu
 Une ligne
@@ -682,18 +679,8 @@ Aucune
 quitté %s
 %d messages masqués comme spam depuis votre connexion.
 %d d'entre eux étaient du recrutement de guilde répété.
-Icône de classe et niveau dans le chat
-l'icône de classe et le niveau d'un joueur entre crochets devant son nom, quand le jeu nous les fait connaître. Cela réécrit les lignes de discussion du jeu : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
-Étiquettes de groupe et de raid
-l'étiquette devant les lignes de groupe, de raid et d'instance : Complet comme le jeu l'écrit, Court ([P], [PL], [R], [RL], [RW], [I], [IL]) ou Masqué (la couleur de la ligne les distingue toujours). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
-Étiquettes de guilde et d'officiers
-l'étiquette devant les lignes de guilde et d'officiers : Complet comme le jeu l'écrit, Court ([G], [O]) ou Masqué (la couleur de la ligne les distingue toujours). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
-Étiquettes des canaux publics
-l'étiquette devant Général, Commerce et les autres canaux numérotés : Complet comme le jeu l'écrit, Court (son numéro et sa première lettre : [1.G] General, [2.T] Trade, [3.D] LocalDefense) ou Masqué (les canaux publics ont en général la même couleur, vous ne saurez donc pas lequel a parlé). Court et Masqué réécrivent les lignes de discussion du jeu : si le jeu signale des erreurs d'addon dans un champ de bataille ou une instance, choisissez Complet
 Messages de changement de canal
 les lignes de canal changé, rejoint ou quitté que le jeu écrit pendant vos trajets : celles du jeu, réunies en une ligne (cliquez-y sur un canal pour y parler) ou masquées. Les avertissements sur un canal, comme un mauvais mot de passe ou un bannissement, s'affichent toujours
-Affichage des noms dans la discussion
-un nom avec nom de famille sous la forme Prénom Nom, Prénom N. (Jory Spleeneater en Jory S.), P.N. (J.S.) ou P. Nom (J. Spleeneater) ; un nom sans nom de famille reste tel quel. Chuchoter ou faire un clic droit atteint toujours le nom complet. Les noms raccourcis réécrivent les lignes de discussion : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, choisissez Prénom Nom
 Taille du texte du chat
 la taille du texte des fenêtres de discussion, en points : 20 convient à une télé à l'autre bout de la pièce (22 aussi avec des noms raccourcis), 0 garde la taille du jeu (le réglage du jeu n'est pas modifié)
 Masquer les vendeurs d'or et les annonces répétées

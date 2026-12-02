@@ -59,6 +59,8 @@ Tempo di lettura
 quanto restano sullo schermo ciò che il tuo personaggio dice e pensa, le storie e il dialogo delle missioni, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
 Liberare lo schermo per le storie
 mentre si racconta una storia, fuori dal combattimento, l'elenco delle missioni, i riquadri del gruppo e il tuo svaniscono, così la storia ha tutta la larghezza dello schermo. Tutto torna subito quando la storia finisce o inizia un combattimento. Il bersaglio, un lancio e le barre restano
+Sentito per strada
+su uno zeppelin, una nave o il tram, o aspettandone uno al molo o alla torre, ogni tanto senti parlare altri passeggeri della tua fazione: qualche battuta tra sconosciuti, al massimo una volta per viaggio. Prima se ci sono giocatori della tua fazione nei paraggi. Per ora scritto solo in inglese; servono le storie attive
 Scena del falò
 resta fermo qualche secondo in un accampamento e lo schermo diventa un film per un minuto: la telecamera ti gira intorno, vengono raccontati i tuoi grandi momenti dall'ultimo accampamento (boss, livelli, professioni, nuove cavalcature) e chiudono i benefici dell'accampamento, per classe. Qualsiasi movimento o tasto la interrompe
 Voli: durata e conto alla rovescia
@@ -668,11 +670,6 @@ Nascondi i messaggi di errore rossi del gioco
 «L'incantesimo non è ancora pronto», «Mana insufficiente» e simili al centro dello schermo restano nascosti
 Nascondi gli errori «non ancora pronto»
 «L'incantesimo non è ancora pronto», «L'abilità non è ancora pronta» e «L'oggetto non è ancora pronto» restano fuori dal centro dello schermo; gli altri messaggi rossi del gioco compaiono ancora
-Nome Cognome
-Nome C.
-N.C.
-N. Cognome
-Breve
 Nascosto
 Del gioco
 Una riga
@@ -682,18 +679,8 @@ Nessuno
 lasciato %s
 %d messaggi nascosti come spam da quando hai effettuato l'accesso.
 %d di questi erano reclutamenti di gilda ripetuti.
-Icona di classe e livello nella chat
-l'icona di classe e il livello di un giocatore tra parentesi quadre davanti al suo nome, quando il gioco ce li fa conoscere. Riscrive le righe della chat del gioco: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
-Etichette di gruppo e incursione
-l'etichetta davanti alle righe di gruppo, incursione e istanza: Completo come la scrive il gioco, Breve ([P], [PL], [R], [RL], [RW], [I], [IL]) o Nascosto (il colore della riga le distingue comunque). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
-Etichette di gilda e ufficiali
-l'etichetta davanti alle righe di gilda e ufficiali: Completo come la scrive il gioco, Breve ([G], [O]) o Nascosto (il colore della riga le distingue comunque). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
-Etichette dei canali pubblici
-l'etichetta davanti a Generale, Commercio e agli altri canali numerati: Completo come la scrive il gioco, Breve (numero e prima lettera: [1.G] General, [2.T] Trade, [3.D] LocalDefense) o Nascosto (i canali pubblici di solito hanno lo stesso colore, quindi non saprai quale ha parlato). Breve e Nascosto riscrivono le righe della chat del gioco: se il gioco segnala errori degli addon in un campo di battaglia o in un'istanza, scegli Completo
 Avvisi di cambio canale
 le righe di canale cambiato, raggiunto o lasciato che il gioco scrive mentre viaggi: quelle del gioco, raccolte in una riga (clicca lì su un canale per parlarci) o nascoste. Gli avvertimenti su un canale, come una password errata o un'espulsione, si vedono sempre
-Come appaiono i nomi in chat
-un nome con cognome come Nome Cognome, Nome C. (Jory Spleeneater come Jory S.), N.C. (J.S.) o N. Cognome (J. Spleeneater); un nome senza cognome resta com'è. Un sussurro o un clic destro raggiunge sempre il nome intero. I nomi abbreviati riscrivono le righe della chat: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, scegli Nome Cognome
 Dimensione del testo della chat
 la dimensione del testo delle finestre di chat, in punti: 20 va bene per una TV dall'altra parte della stanza (con i nomi abbreviati anche 22), 0 tiene la dimensione del gioco (l'impostazione del gioco non viene toccata)
 Nascondi venditori di oro e annunci ripetuti

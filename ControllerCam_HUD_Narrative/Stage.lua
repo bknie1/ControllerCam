@@ -69,7 +69,8 @@ G.DOWN = { "top", "middle", "bottom" }
 G.PATTERNS = {
     dialogue = { { 0, 1 }, { 4, 2 }, { 0, 3 }, { 4, 1 }, { 0, 2 }, { 4, 3 } },
 }
-G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 } }
+G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 },
+             overheard = { 0.80, 0.86, 0.74 } }   -- (other people's words: a passenger's, a stranger's)
 
 local Num, Try = N.Num, N.Try
 local function Clamp01(k) return math.max(0, math.min(1, k)) end
@@ -83,7 +84,8 @@ G.Fighting = Fighting
 -- How long a line stays, by its length
 function G.Hold(line)
     local text = type(line) == "table" and line.text or line
-    local notice = (type(line) == "table" and (line.kind == "said" or line.kind == "thought")) and G.NOTICE or 0
+    local kind = type(line) == "table" and line.kind
+    local notice = (kind == "said" or kind == "thought" or kind == "overheard") and G.NOTICE or 0
     return (ns.Clamp(G.BREATH + #tostring(text or "") / G.PACE, G.MIN, G.MAX) + notice) * ns.ReadingTime()
 end
 
@@ -268,7 +270,7 @@ local function Put(s, line, spot)
     s.spot = G.ACROSS[spot[1]] .. ", " .. G.DOWN[spot[2]]
     local color = G.COLORS[line.kind] or G.COLORS.tale
     local text = line.text
-    if line.kind == "said" then text = L["“%s”"]:format(text) end
+    if line.kind == "said" or line.kind == "overheard" then text = L["“%s”"]:format(text) end
     s.text:SetWidth(G.wide)
     s.text:SetText(text)
     s.text:SetTextColor(color[1], color[2], color[3])

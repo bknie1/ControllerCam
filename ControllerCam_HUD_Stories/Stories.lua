@@ -502,6 +502,7 @@ S.REHEARSAL = {
     stories = { WAIT = { flight = 8, camp = 4, ride = 20, water = 30 }, TALE_EVERY = 90, FLIGHT_EVERY = 20,
                 THOUGHT_EVERY = { ride = 40, water = 60 }, SETTLE = 10, OPEN = 1, CAMP_TALE = 1, PLACE = 0.8 },
     commentary = { AMBIENT = 40, RETURN = 1, ARRIVE_ALOUD = 0.5, SUB_CHANCE = 1, SUB_EVERY = 30 },
+    overheard = { ABOARD = 8, WAIT = 15 },                 -- (Overheard.lua: passengers talk sooner)
 }
 S.LOG_MOST = 300
 
@@ -581,8 +582,10 @@ function S.Rehearse(on)
         S.kept = { stories = {}, commentary = {} }
         Swap(S, S.REHEARSAL.stories, S.kept.stories)
         if C then Swap(C, S.REHEARSAL.commentary, S.kept.commentary) end
+        if S.Overheard then S.kept.overheard = {}; Swap(S.Overheard, S.REHEARSAL.overheard, S.kept.overheard) end
     else
         for k, v in pairs(S.kept.stories) do S[k] = v end
+        if S.Overheard and S.kept.overheard then for k, v in pairs(S.kept.overheard) do S.Overheard[k] = v end end
         if C then for k, v in pairs(S.kept.commentary) do C[k] = v end end
         S.kept = nil
     end
@@ -656,6 +659,7 @@ function S.Describe()
         tostring(S.moment), S.telling and ("telling " .. S.telling.tale.key) or "none being told",
         (S.quietUntil and GetTime() < S.quietUntil) and "; put off" or "")
         .. (S.rehearsing and ("; rehearsing, %d written down"):format(#(ns.db and ns.db.storyLog or {})) or "")
+        .. (S.Overheard and ("; " .. S.Overheard.Describe()) or "")
 end
 
 ns.RegisterModule("stories", S)

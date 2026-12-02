@@ -10,6 +10,7 @@
 ## Group: ControllerCam
 
 Stories.lua
+Overheard.lua
 Tales_World.lua
 Tales_Horde.lua
 Tales_Alliance.lua
@@ -35,3 +36,5 @@ Voice_Gnome.lua
 Tales_Gnome.lua
 Voice_NightElf.lua
 Tales_NightElf.lua
+Chatter_Horde.lua
+Chatter_Alliance.lua

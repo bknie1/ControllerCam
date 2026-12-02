@@ -59,6 +59,8 @@ Tiempo de lectura
 cuánto tiempo permanecen en pantalla lo que tu personaje dice y piensa, las historias y la conversación de misión, en porcentaje: 100 es un ritmo pausado, con unos segundos más para una línea que aparece sin esperarla. Más si las líneas se van antes de que las leas, menos si lees rápido
 Despejar la pantalla para las historias
 mientras se cuenta una historia, fuera de combate, la lista de misiones, los marcos de tu grupo y el tuyo se desvanecen para que la historia tenga todo el ancho de la pantalla. Todo vuelve de inmediato cuando la historia termina o empieza un combate. Tu objetivo, un lanzamiento y las barras se quedan
+Oído de camino
+en un zepelín, un barco o el tranvía, o esperando uno en un muelle o una torre, de vez en cuando oyes hablar a otros pasajeros de tu bando: unas líneas entre desconocidos, como mucho una vez por viaje. Antes si hay jugadores de tu bando cerca. Por ahora solo escrito en inglés; necesita las historias activadas
 Escena de la hoguera
 quédate quieto unos segundos en un campamento y la pantalla se vuelve película durante un minuto: la cámara gira a tu alrededor, se cuentan tus grandes momentos desde el último campamento (jefes, niveles, profesiones, monturas nuevas) y cierran los beneficios del campamento, por clase. Cualquier movimiento o botón la termina
 Vuelos: tiempo y cuenta atrás
@@ -668,11 +670,6 @@ Ocultar los mensajes de error rojos del juego
 «El hechizo aún no está listo», «No hay suficiente maná» y similares en el centro de la pantalla quedan ocultos
 Ocultar los errores de «aún no está listo»
 «El hechizo aún no está listo», «La habilidad aún no está lista» y «El objeto aún no está listo» no aparecen en el centro de la pantalla; los demás mensajes rojos del juego siguen apareciendo
-Nombre Apellido
-Nombre A.
-N.A.
-N. Apellido
-Corto
 Oculto
 Del juego
 Una línea
@@ -682,18 +679,8 @@ Ninguno
 dejas %s
 %d mensajes ocultados como spam desde que iniciaste sesión.
 %d de ellos eran reclutamiento de hermandad repetido.
-Icono de clase y nivel en el chat
-el icono de clase y el nivel de un jugador entre corchetes delante de su nombre, cuando el juego nos deja conocerlos. Reescribe las líneas del chat del juego: si el juego avisa de errores de addons en un campo de batalla o una estancia, desactívalo
-Etiquetas de grupo y banda
-la etiqueta delante de las líneas de grupo, banda y estancia: Completo como la escribe el juego, Corto ([P], [PL], [R], [RL], [RW], [I], [IL]) u Oculto (el color de la línea las sigue distinguiendo). Corto y Oculto reescriben las líneas de chat del juego: si el juego avisa de errores de addon en un campo de batalla o una estancia, elige Completo
-Etiquetas de hermandad y oficiales
-la etiqueta delante de las líneas de hermandad y oficiales: Completo como la escribe el juego, Corto ([G], [O]) u Oculto (el color de la línea las sigue distinguiendo). Corto y Oculto reescriben las líneas de chat del juego: si el juego avisa de errores de addon en un campo de batalla o una estancia, elige Completo
-Etiquetas de canales públicos
-la etiqueta delante de General, Comercio y los demás canales numerados: Completo como la escribe el juego, Corto (su número y su primera letra: [1.G] General, [2.T] Trade, [3.D] LocalDefense) u Oculto (los canales públicos suelen compartir color, así que no sabrás cuál ha hablado). Corto y Oculto reescriben las líneas de chat del juego: si el juego avisa de errores de addon en un campo de batalla o una estancia, elige Completo
 Avisos de cambio de canal
 las líneas de canal cambiado, unido o abandonado que el juego escribe mientras viajas: las del juego, reunidas en una línea (haz clic en un canal de ella para hablar allí) u ocultas. Las advertencias sobre un canal, como una contraseña errónea o una expulsión, siempre se muestran
-Cómo se ven los nombres en el chat
-un nombre con apellido como Nombre Apellido, Nombre A. (Jory Spleeneater como Jory S.), N.A. (J.S.) o N. Apellido (J. Spleeneater); uno sin apellido se ve tal cual. Susurrar o hacer clic derecho sigue llegando al nombre completo. Los nombres abreviados reescriben las líneas del chat: si el juego avisa de errores de addons en un campo de batalla o una estancia, elige Nombre Apellido
 Tamaño del texto del chat
 el tamaño del texto de las ventanas de chat, en puntos: 20 va bien en una tele al otro lado de la sala (con nombres abreviados también 22), 0 deja el tamaño propio del juego (el ajuste del juego no se toca)
 Ocultar vendedores de oro y anuncios repetidos

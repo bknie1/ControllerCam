@@ -115,7 +115,7 @@ for _, label in ipairs({
     "Vendor and bank help", "Sell junk when a vendor opens", "Slim gamepad bars",
     "Target of target", "Cooldown Manager", "Personal Resource Display", "Tooltip when a buff starts",
     "Restyle the game's own frames", "Stylized numbers on you", "Item counts in tooltips", "Repair at vendors",
-    "Class icon and level in chat", "Hide gold sellers and repeated adverts", "Class colours for names in chat",
+    "Hide gold sellers and repeated adverts", "Class colours for names in chat",
     "Friendly NPCs only when pointed at", "Incoming heals in their school's colour", "Heals over time grow on the bar",
     "Controller vibration", "Rumble: your key abilities", "Big moments", "Vibration strength", "Light bar shows your health",
     "Cast bar animations", "The screen at rest", "Stance and pet buttons above the bars", "One-button fishing",
@@ -127,12 +127,12 @@ for _, label in ipairs({
     "Seconds before chat fades", "Quest list: short objectives", "Gamepad bars put away while fishing",
     "Reduce animations", "Catches and camp buffs across the screen",
     "Quest progress in chat", "Flights: time and countdown", "Flights: a game on the way", "Reminder to drink water", "Water reminder every (minutes)",
-    "Chat ads", "Channel change notices", "Party and raid tags", "Guild and officer tags", "Public channel tags",
+    "Chat ads", "Channel change notices",
     "Keep what your quests need", "Quest compass", "Quest compass: place",
     "Quest progress to your party", "Show which quests your party shares",
     "Fades: gamepad bars", "Fades: minimap", "Fades: quest list", "Fades: damage meter", "Fades: experience bar",
     "Fades: buffs", "Fades: cooldown rows", "Aiming dot", "Narrative: characters in the windows",
-    "Character commentary", "Reload button by the game menu", "How names show in chat", "Names of incoming healers",
+    "Character commentary", "Reload button by the game menu", "Names of incoming healers",
     "Hit and cast effects",
 }) do BASIC[label] = true end
 ns.BASIC_OPTIONS = BASIC
@@ -143,7 +143,7 @@ ns.BASIC_OPTIONS = BASIC
 local LAYOUT = {
     { page = "General", groups = {
         { "enabled", "always", "hideBlizzard", "menuReload", "debug" },
-        { head = "Narrative", "narrative", "commentary", "stories", "readingTime", "storyClear" },
+        { head = "Narrative", "narrative", "commentary", "stories", "readingTime", "storyClear", "overheard" },
         { head = "Water reminder", "hydrate", "hydrateEvery", "hydrateFlight" },
     } },
     { page = "Your frames", groups = {
@@ -204,8 +204,8 @@ local LAYOUT = {
     } },
     { page = "Chat and messages", groups = {
         { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime", "chatLinks" },
-        { head = "Names in chat", "Class colours for names in chat", "chatInfo", "chatNames" },
-        { head = "Channels", "chatTagGroup", "chatTagGuild", "chatTagPublic", "chatNotices" },
+        { head = "Names in chat", "Class colours for names in chat" },
+        { head = "Channels", "chatNotices" },
         { head = "Filters", "chatSpam", "chatAds" },
         { head = "Error messages", "quietErrors", "quietNotReady" },
     } },

@@ -29426,6 +29426,125 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class Overheard(unittest.TestCase):
+    """On a zeppelin, a boat or the tram, other passengers of your side talk now and then, and you overhear them."""
+
+    env = Stories.env
+
+    POOL = """S.Chatter("Horde", {
+        { id = "rope", who = { "An orc passenger", "A tauren" },
+          "Hold the rope, not the rail. The rail is for looking at.",
+          "I am holding both. I have hooves.", "Fair." },
+        { id = "drums", who = { "A troll", "An old troll" }, race = "Troll",
+          "You hear the drums from the islands last night?",
+          "Every night, little one. Every night." },
+        { id = "gears", who = { "A Forsaken", "A goblin's mate" }, at = "zeppelin",
+          "Does it always make that noise in the gears?",
+          "Only when it is working." },
+        { id = "salt", who = { "A tauren", "An orc" }, at = "boat",
+          "The sea smells of salt and old rope.",
+          "And of the last fellow who was sick over the side." },
+    })"""
+
+    def ride(self, zone="Tirisfal Glades", sub=""):
+        e = self.env()
+        e.lua.execute("local S = ControllerCamHUD.ns.Stories\n" + self.POOL)
+        e.mock.zone, e.mock.subzone = zone, sub
+        return e
+
+    def overheard(self, e):
+        return [s for s in (dict(x.items()) for x in e.ns.Stage.Showing().values()) if s["kind"] == "overheard"]
+
+    def test_aboard_a_while_passengers_talk_once_a_ride(self):
+        e = self.ride(zone="Deeprun Tram")
+        S, G, O = e.ns.Stories, e.ns.Stage, e.ns.Overheard
+        O.random = None
+        S.random = lambda: 0.0
+        e.update(O.ABOARD - 3)
+        self.assertFalse(G.Playing())                                 # not yet
+        e.update(5)
+        self.assertTrue(G.Playing())
+        first = self.overheard(e)[-1]
+        self.assertIn(first["title"], ["An orc passenger", "A troll", "A Forsaken", "A tauren"])   # whoever says it
+        self.assertIn("“", G.slots[1].text.text)                 # in other people's quotes
+        self.assertFalse(G.slots[1].face.shown)                       # (not your face: not your words)
+        self.assertEqual(G.now.pattern, "dialogue")                    # back and forth, as a conversation
+        key = O.last
+        self.assertNotIn(":gears", key)                               # (the tram is no zeppelin)
+        self.assertNotIn(":salt", key)
+        e.update(30)
+        self.assertFalse(G.Playing())
+        self.assertTrue(S.Mine().told[key])                           # heard
+        e.update(O.ABOARD * 3)
+        self.assertFalse(G.Playing())                                 # once a ride
+        self.assertIn("overheard: here Deeprun Tram", S.Describe())
+        self.assertIn("tram, aboard, told", S.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_people_seen_about_goes_first_and_sooner(self):
+        e = self.ride(zone="The Great Sea")
+        S, G, O = e.ns.Stories, e.ns.Stage, e.ns.Overheard
+        e.lua.execute("""function UnitRace(u)
+                if u == "nameplate1" then return "Troll", "Troll", 8 end
+                return "Scourge", "Scourge", 5 end""")
+        e.mock.setUnit("nameplate1", e.lua.table(name="Zuljin Fan", isPlayer=True, health=5, healthMax=5))
+        S.random = lambda: 0.9
+        e.update(O.ABOARD * O.COMPANY + 2)
+        self.assertTrue(G.Playing())                                  # a troll about: sooner,
+        self.assertTrue(O.last.endswith(":drums"))                    # and theirs first
+        self.assertIn("players of your side about: Troll (seen by nameplates", S.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_waiting_at_a_dock_a_minute_standing_still(self):
+        e = self.ride(zone="Stranglethorn Vale", sub="Booty Bay")
+        S, G, O = e.ns.Stories, e.ns.Stage, e.ns.Overheard
+        S.random = lambda: 0.99
+        e.g.SPEED = 7
+        e.update(O.WAIT + 5)
+        self.assertFalse(G.Playing())                                 # walking about the docks
+        e.g.SPEED = 0
+        e.update(O.WAIT - 5)
+        self.assertFalse(G.Playing())
+        e.update(8)                                                   # (it looks once a second)
+        self.assertTrue(G.Playing())
+        self.assertNotIn(":gears", O.last)                            # a boat's dock: never the zeppelin's talk
+        e.mock.zone, e.mock.subzone = "Elwynn Forest", "Goldshire"    # off the ride
+        self.assertEqual(O.Where(), False)
+        self.assertEqual(e.errors(), [])
+
+    def test_never_in_a_fight_nor_switched_off_nor_off_a_ride(self):
+        e = self.ride()
+        S, G, O = e.ns.Stories, e.ns.Stage, e.ns.Overheard
+        e.update(O.ABOARD + O.WAIT)
+        self.assertFalse(G.Playing())                                 # Tirisfal: no ride
+        self.assertEqual(O.Where(), False)
+        e.mock.zone = "The Veiled Sea"
+        e.mock.state.combat = True
+        e.update(O.ABOARD + 2)
+        self.assertFalse(G.Playing())                                 # a fight
+        e.mock.state.combat = False
+        e.cmd("overheard off")
+        e.update(O.ABOARD + 2)
+        self.assertFalse(G.Playing())                                 # switched off
+        self.assertIn("overheard: off", S.Describe())
+        e.cmd("overheard on")
+        e.update(3)
+        self.assertTrue(G.Playing())
+        place = e.ns.OptionsLook.PlaceOf(next(d for d in e.ns.settings.values() if d.key == "overheard"))
+        self.assertEqual((place.page, place.group.head), ("General", "Narrative"))
+        self.assertEqual(e.errors(), [])
+
+    def test_only_your_sides_passengers_are_kept(self):
+        e = self.env()                                                # (a Forsaken: the Horde's)
+        O = e.ns.Overheard
+        self.assertEqual(sorted(str(k) for k in O.pools.keys()), ["Horde"])
+        self.assertGreaterEqual(len(list(O.pools.Horde.values())), 40)
+        a = self.env(race="Human", side="Alliance")
+        self.assertEqual(sorted(str(k) for k in a.ns.Overheard.pools.keys()), ["Alliance"])
+        tram = [t for t in a.ns.Overheard.pools.Alliance.values() if t.at == "tram"]
+        self.assertTrue(tram)                                         # (the tram is the Alliance's)
+        self.assertEqual(e.errors() + a.errors(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

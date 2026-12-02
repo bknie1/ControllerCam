@@ -59,6 +59,8 @@ Tempo de leitura
 quanto tempo o que seu personagem diz e pensa, as histórias e a conversa de missão ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
 Liberar a tela para as histórias
 enquanto uma história é contada, fora de combate, a lista de missões, os quadros do seu grupo e o seu esmaecem para que a história tenha toda a largura da tela. Tudo volta de uma vez quando a história termina ou um combate começa. Seu alvo, uma conjuração e as barras ficam
+Ouvido no caminho
+num zepelim, num barco ou no metrô, ou esperando um no cais ou na torre, de vez em quando você ouve outros passageiros da sua facção conversando: algumas falas entre desconhecidos, no máximo uma vez por viagem. Mais cedo quando há jogadores da sua facção por perto. Por enquanto escrito só em inglês; precisa das histórias ligadas
 Cena da fogueira
 fique parado alguns segundos num acampamento e a tela vira filme por um minuto: a câmera gira ao seu redor, seus grandes momentos desde o último acampamento são contados (chefes, níveis, profissões, novas montarias) e os bônus do acampamento fecham, por classe. Qualquer movimento ou botão encerra
 Voos: tempo e contagem regressiva
@@ -668,11 +670,6 @@ Ocultar as mensagens de erro vermelhas do jogo
 "O feitiço ainda não está pronto", "Mana insuficiente" e afins no meio da tela ficam ocultos
 Ocultar os erros de “ainda não está pronto”
 “O feitiço ainda não está pronto”, “A habilidade ainda não está pronta” e “O item ainda não está pronto” ficam fora do centro da tela; as outras mensagens vermelhas do jogo continuam aparecendo
-Nome Sobrenome
-Nome S.
-N.S.
-N. Sobrenome
-Curto
 Oculto
 Do jogo
 Uma linha
@@ -682,18 +679,8 @@ Nenhum
 saiu de %s
 %d mensagens ocultadas como spam desde que você entrou.
 %d delas eram recrutamento de guilda repetido.
-Ícone de classe e nível no chat
-o ícone de classe e o nível de um jogador entre colchetes na frente do nome, quando o jogo nos deixa conhecê-los. Reescreve as linhas do chat do jogo: se o jogo avisar de erros de addons em um campo de batalha ou instância, desligue
-Etiquetas de grupo e raide
-a etiqueta antes das linhas de grupo, raide e instância: Completo como o jogo escreve, Curto ([P], [PL], [R], [RL], [RW], [I], [IL]) ou Oculto (a cor da linha ainda as distingue). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
-Etiquetas de guilda e oficiais
-a etiqueta antes das linhas de guilda e oficiais: Completo como o jogo escreve, Curto ([G], [O]) ou Oculto (a cor da linha ainda as distingue). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
-Etiquetas dos canais públicos
-a etiqueta antes de Geral, Comércio e dos outros canais numerados: Completo como o jogo escreve, Curto (o número e a primeira letra: [1.G] General, [2.T] Trade, [3.D] LocalDefense) ou Oculto (os canais públicos costumam ter a mesma cor, então não dá para saber qual falou). Curto e Oculto reescrevem as linhas do bate-papo do jogo: se o jogo avisar de erros de addon num campo de batalha ou instância, escolha Completo
 Avisos de troca de canal
 as linhas de canal trocado, acessado ou abandonado que o jogo escreve enquanto você viaja: as do jogo, reunidas em uma linha (clique em um canal nela para falar ali) ou ocultas. Alertas sobre um canal, como senha errada ou banimento, sempre aparecem
-Como os nomes aparecem no chat
-um nome com sobrenome como Nome Sobrenome, Nome S. (Jory Spleeneater como Jory S.), N.S. (J.S.) ou N. Sobrenome (J. Spleeneater); um nome sem sobrenome aparece como é. Sussurrar ou clicar com o botão direito ainda alcança o nome inteiro. Nomes abreviados reescrevem as linhas do chat: se o jogo avisar de erros de addons em um campo de batalha ou instância, escolha Nome Sobrenome
 Tamanho do texto do chat
 o tamanho do texto das janelas de chat, em pontos: 20 serve para uma TV do outro lado da sala (com nomes abreviados, 22 também), 0 mantém o tamanho do jogo (a configuração do jogo não é alterada)
 Ocultar vendedores de ouro e anúncios repetidos
