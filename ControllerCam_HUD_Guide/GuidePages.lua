@@ -275,10 +275,8 @@ function S.PlaceDetail(row)
     if #subs > S.SUBS then where[#where + 1] = Muted(L["and %d more"]:format(#subs - S.SUBS)) end
     -- who lives here, and what you took here
     local names = {}
-    for i = 1, math.min(S.LIVES, #lives) do names[#names + 1] = lives[i].name end
-    if #names > 0 then
-        lore[#lore + 1] = L["Lives here: %s"]:format(table.concat(names, ", ") .. (#lives > S.LIVES and ", ..." or ""))
-    end
+    for i = 1, #lives do names[#names + 1] = lives[i].name end
+    if #names > 0 then lore[#lore + 1] = L["Lives here: %s"]:format(ns.NameList(names, S.LIVES)) end
     local seen = ns.db.guideSeen
     local took = {}
     for id, places in pairs(type(seen) == "table" and type(seen.items) == "table" and seen.items or {}) do
@@ -300,8 +298,7 @@ function S.PlaceDetail(row)
         end
         table.sort(who)
         if #who > 0 then
-            lore[#lore + 1] = L["Merchants met here: %s"]:format(table.concat(who, ", ", 1, math.min(4, #who))
-                .. (#who > 4 and ", ..." or ""))
+            lore[#lore + 1] = L["Merchants met here: %s"]:format(ns.NameList(who, 4))
         end
     end
     return { name = p.name, icon = row.icon, facts = Join(facts), head = #where > 0 and L["Places within"] or nil,

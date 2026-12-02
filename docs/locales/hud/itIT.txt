@@ -79,6 +79,7 @@ Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
 un carattere per l'HUD e i testi del gioco stesso (finestre, suggerimenti, chat, pulsanti); ognuno mantiene la sua dimensione
+%s e altri %d
 Colori di fazione
 Alleato o nemico
 Palla di fuoco
@@ -220,7 +221,6 @@ Prelievo...
 Prendi tutto
 prende denaro e oggetti da ogni lettera, vendite all’asta comprese, su tutte le pagine (premi di nuovo per fermare); le lettere con pagamento alla consegna restano intatte
 Prendi tutto dalla cassetta postale (di nuovo per fermare)
-%s e altri %d
 Prendi tutto dalla cassetta postale
 un pulsante accanto ad Apri tutto alla cassetta postale: prende denaro e oggetti da ogni lettera, vendite all’asta comprese, su tutte le pagine; le lettere con pagamento alla consegna restano intatte
 Posta: oggetto dagli allegati
@@ -1728,8 +1728,11 @@ quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli
 mercante
 asta
-Si vende bene con ciò che hai già (%s): circa %s di guadagno l'uno (%s all'asta al netto della commissione, %s di materiali ancora da comprare). Comprare tutti i materiali non converrebbe.
-Si vende bene: circa %s di guadagno l'uno (%s all'asta al netto della commissione, materiali %s).
+Si vende bene all'asta.
+Si vende bene con ciò che hai già (%s). Comprare tutto non converrebbe.
+Guadagno per creazione
+All'asta, al netto della commissione
+Ancora da comprare
 [dall'asta]
 [farm lento]
 [costoso]
@@ -1783,7 +1786,10 @@ Ancora %d fino a %d. Prima: %s, oppure %s (%s).
 Ancora %d fino a %d. Prima: %s.
 Ancora da trovare per arrivare a %d, al massimo:
 Conviene crearli per venderli:
-Al massimo %d creazioni: %s
+Hai
+Servono
+Mancano
+Al massimo %d creazioni.
 Si impara a %d. %s.
 Imparala %s, da %d.
 Imparala %s.
@@ -1792,7 +1798,8 @@ Compralo da un mercante: %s.
 Compralo da un mercante.
 Compralo alla casa d'aste (%s l'uno l'ultima volta).
 Compralo alla casa d'aste.
-%s: %d nelle borse, %d in banca, %d per creazione
+Ogni creazione richiede:
+Per uno
 Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.
 Le guide salgono questo tratto raccogliendo %s.
 %s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.

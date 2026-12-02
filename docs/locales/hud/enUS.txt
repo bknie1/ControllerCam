@@ -79,6 +79,7 @@ The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
 one font for the HUD and the game's own text (windows, tooltips, chat, buttons); each keeps its size
+%s and %d more
 Faction colours
 Ally or enemy
 Fireball
@@ -220,7 +221,6 @@ Taking...
 Take everything
 take the money and items from every letter, auction sales included, on every page (press again to stop); letters asking for payment on delivery are left alone
 Take everything from the mailbox (press again to stop)
-%s and %d more
 Take everything from the mailbox
 a button beside the mailbox's Open All: takes the money and items from every letter, auction sales included, on every page; letters asking for payment on delivery are left alone
 Mail: subject from what you attach
@@ -1728,8 +1728,11 @@ which auction house this client has (for troubleshooting)
 farm
 vendor
 auction
-Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay.
-Sells well: about %s profit each (%s at auction after the cut, materials %s).
+Sells well at the auction house.
+Sells well with the %s you hold. Buying it all would not pay.
+Profit per craft
+At auction, after the cut
+Still to buy
 [by auction]
 [slow farm]
 [costly]
@@ -1783,7 +1786,10 @@ Your recipes stop %d short of %d. A trainer has more.
 %d more to %d. First: %s.
 Still needed to reach %d, at most:
 Worth making to sell:
-At most %d crafts: %s
+Held
+Needed
+To get
+At most %d crafts.
 Learn it at %d. %s.
 Learn it %s, at %d.
 Learn it %s.
@@ -1792,7 +1798,8 @@ Buy it from a vendor: %s.
 Buy it from a vendor.
 Buy it at the auction house (%s each when last seen).
 Buy it at the auction house.
-%s: %d in your bags, %d in the bank, %d each
+Each craft takes:
+Each
 Grey for you now, so it gives no skill points. Make it for %s.
 The guides level this stretch by gathering %s.
 %s: at most %d to reach %d. You have %d, so %d more at most.

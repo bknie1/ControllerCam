@@ -300,19 +300,26 @@ local function RefreshAll()
 end
 ns.RefreshOptions = RefreshAll
 
+-- text: a translated text, or a tip of rows ({ lead, rows = { { k, v } }, trail }: ns.TipRows, Lists.lua)
 local function Tooltip(frame, text)
     -- (a tooltip of our own: the game's is never opened or closed by us, Tooltip.lua says why)
     frame:SetScript("OnEnter", function(self)
         local tip = ns.Tooltip and ns.Tooltip.Own()
         if not tip then return end
         tip:SetOwner(self, "ANCHOR_RIGHT")
-        tip:SetText(text, 1, 1, 1, 1, true)
+        ns.TipRows(tip, text)
         tip:Show()
     end)
     frame:SetScript("OnLeave", function()
         local tip = ns.Tooltip and ns.Tooltip.Own()
         if tip then tip:Hide() end
     end)
+end
+
+-- A setting's tip as Tooltip takes it: a text translated, a tip of rows as it is (ns.TipRows translates it)
+function Options.Tip(tip)
+    if type(tip) == "table" then return tip end
+    return tip and L[tip]
 end
 
 local function Text(parent, template, text)
@@ -380,7 +387,7 @@ local function Row(content, def)
                 if refreshing then return end
                 ns.Set(def, i)
                 RefreshAll()
-            end, def.tip and L[def.tip], 88)
+            end, Options.Tip(def.tip), 88)
             b:SetPoint("TOPLEFT", holder, "TOPLEFT", ((i - 1) % perRow) * 92, -math.floor((i - 1) / perRow) * 28)
             -- the chosen one: a gold line under it and gold text; the others dimmed (still pressable)
             b.chosenLine = b:CreateTexture(nil, "OVERLAY")
@@ -429,9 +436,14 @@ local function Row(content, def)
             show(v)
         end
     end
-    local tip = def.tip and L[def.tip]
+    local tip = Options.Tip(def.tip)
     local free = ns.ModuleList and ns.ModuleList.FreeNote(def)         -- a module's switch: when its memory is freed
-    if free then tip = (tip and (tip .. "\n\n") or "") .. free end
+    if free and type(tip) == "table" then
+        local note = (tip.trail and (L[tip.trail] .. "\n\n") or "") .. free
+        tip = { lead = tip.lead, rows = tip.rows, trail = note }
+    elseif free then
+        tip = (tip and (tip .. "\n\n") or "") .. free
+    end
     if tip then Tooltip(row.widget, tip) end
     ns.optionRows[#ns.optionRows + 1] = row
     return row

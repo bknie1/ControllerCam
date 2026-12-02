@@ -717,10 +717,9 @@ local function IntoLine(id)
     for _, product in ipairs(products) do
         local name = G.Name(product)
         if not name:find("^item %d") then names[#names + 1] = name end
-        if #names == 4 then break end
     end
     if #names == 0 then return nil end
-    return L["Goes into: %s"]:format(table.concat(names, ", ") .. (#products > #names and ", ..." or ""))
+    return L["Goes into: %s"]:format(ns.NameList(names, 4))
 end
 
 -- A merchant you have met who sells it

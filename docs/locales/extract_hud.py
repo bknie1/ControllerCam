@@ -26,6 +26,19 @@ def toc_files():
     return out
 
 
+def tip_tables(t):
+    """The texts of every tip of rows in a file: tip = { lead = "...", rows = { { "k", "v" } }, trail = "..." }
+    (ns.TipRows, Lists.lua), in order."""
+    out = []
+    for m in re.finditer(r"\btip = \{", t):
+        depth, i = 1, m.end()
+        while depth and i < len(t):
+            depth += {"{": 1, "}": -1}.get(t[i], 0)
+            i += 1
+        out += [q.group(1) for q in re.finditer(STR, t[m.end():i])]
+    return out
+
+
 def keys():
     found = []
 
@@ -40,6 +53,8 @@ def keys():
             add(m.group(1))
         for m in re.finditer(r"\b(?:label|tip) = " + STR, t):                       # registered settings
             add(m.group(1))
+        for k in tip_tables(t):
+            add(k)
         for m in re.finditer(r"\b(?:Unit|Sell|Native)\(" + STR + r",\s*" + STR + r",\s*" + STR + r"\)", t):
             add(m.group(2))
             add(m.group(3))

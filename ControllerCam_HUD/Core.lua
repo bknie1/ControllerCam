@@ -319,7 +319,7 @@ function ns.RegisterSetting(def)
                 ns.Say(("%s: %s"):format(L[def.label], def.percent and ("%d%%"):format(v * 100 + 0.5) or tostring(v)))
             end
             if ns.IsPending() then ns.Say(L["Changes are applied when combat ends."]) end
-        end, usage, def.tip or def.label)
+        end, usage, (type(def.tip) == "table" and (def.tip.lead or def.label)) or def.tip or def.label)
     end
     return def
 end

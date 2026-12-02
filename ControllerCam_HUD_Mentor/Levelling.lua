@@ -677,15 +677,20 @@ function LV.Sellers(read, plan)
     return out
 end
 
-function LV.SellSentence(worth)
-    if worth.held then                                 -- only with what you hold: say so, and that buying would not pay
+-- Why a recipe is worth making to sell: one verdict line, then its money in rows (one craft's worth). With only
+-- what you hold, the price counts only what is still to buy, never what you hold.
+function LV.SellParts(worth)
+    local verdict = L["Sells well at the auction house."]
+    if worth.held then
         local names = {}
         for _, id in ipairs(worth.held) do names[#names + 1] = ItemNameFor(id) end
-        return L["Sells well with the %s you hold: about %s profit each (%s at auction after the cut, %s of materials still to buy). Buying all the materials would not pay."]:format(
-            table.concat(names, ", "), ns.Money(worth.profit), ns.Money(worth.income), ns.Money(worth.cost))
+        verdict = L["Sells well with the %s you hold. Buying it all would not pay."]:format(ns.NameList(names))
     end
-    return L["Sells well: about %s profit each (%s at auction after the cut, materials %s)."]:format(
-        ns.Money(worth.profit), ns.Money(worth.income), ns.Money(worth.cost))
+    return verdict, ns.Rows({
+        { L["Profit per craft"], ns.Money(worth.profit), "good" },
+        { L["At auction, after the cut"], ns.Money(worth.income) },
+        { worth.held and L["Still to buy"] or L["Materials"], ns.Money(worth.cost) },
+    })
 end
 
 ---------------------------------------------------------------------------
@@ -1458,12 +1463,7 @@ local function Build()
         r:SetScript("OnClick", ns.Protect(function(self) if self.at then LV:Choose(self.at); LV:Farm(false) end end))
         LV.rows[i] = r
     end
-    frame.detail = ns.FontString(frame, 9, "LEFT")
-    frame.detail:SetPoint("LEFT", frame, "LEFT", 10, 0)
-    frame.detail:SetPoint("RIGHT", frame, "RIGHT", -10, 0)
-    frame.detail:SetWidth(WIDTH - 20)
-    if frame.detail.SetWordWrap then frame.detail:SetWordWrap(true) end
-    frame.detail:SetTextColor(0.78, 0.88, 1)
+    frame.detail = ns.Block(frame, { size = 9, color = { 0.78, 0.88, 1 } })   -- prose, and tables (Lists.lua)
     -- the bank's view and back: a button of ours (Y while the plan has the controller's buttons)
     frame.mode = CreateFrame("Button", nil, frame)
     frame.mode:SetSize(LV.MODE_W, 18)
@@ -1582,13 +1582,22 @@ local function BankEntries(read)
 end
 LV.BankEntries = BankEntries
 
-local function Reagents(rec, crafts)
-    local parts = {}
+-- A recipe's materials as a table: what you hold, what the crafts need, and what is still to get (amber while
+-- some is). Held counts yours, bags and bank (LV.Have).
+function LV.Materials(rec, crafts)
+    local rows = {}
     for _, x in ipairs(rec and rec.r or {}) do
         local need = crafts * x.n
-        parts[#parts + 1] = ("%s %d/%d"):format(ItemName(x.id), math.min(LV.Have(x.id), need), need)
+        local held = LV.Have(x.id)
+        local short = math.max(0, need - held)
+        rows[#rows + 1] = { ItemName(x.id), { held, need, short }, { nil, nil, short > 0 and "warn" or "muted" } }
     end
-    return L["At most %d crafts: %s"]:format(crafts, table.concat(parts, ", "))
+    return ns.Rows(rows, { head = { L["Held"], L["Needed"], L["To get"] } })
+end
+
+-- The lead-in and the table: "At most 12 crafts." over the materials
+local function Reagents(rec, crafts)
+    return L["At most %d crafts."]:format(crafts), LV.Materials(rec, crafts)
 end
 
 -- Where to learn a step's recipe: for Cooking and First Aid by name (who sells it and where, the quest, the drop),
@@ -1652,48 +1661,52 @@ function LV.HowSentence(id, how)
     return L["Buy it at the auction house."]
 end
 
+-- What the panel shows under the rows for the chosen one: a list of parts for ns.Block, prose (a string) to lead
+-- in and to close, tables (ns.Rows) for the facts
 local function Detail(plan, e)
-    if not e then return "" end
-    local function WithWorth(text, rec, what)
-        local hard = LV.CostSentence(what)
-        if hard then text = text .. "\n" .. hard end
+    if not e then return {} end
+    -- a craft: "At most 12 crafts.", its materials, why it is hard, whether it sells (a verdict and its money),
+    -- and where to learn it
+    local function Craft(rec, crafts, what, learn, why)
+        local lead, materials = Reagents(rec, crafts)
+        local out = { lead, materials, why or false, LV.CostSentence(what) or false }
         local worth = LV.Sells(rec)
-        return worth and (text .. "\n" .. LV.SellSentence(worth)) or text
+        if worth then
+            local verdict, money = LV.SellParts(worth)
+            out[#out + 1] = verdict
+            out[#out + 1] = money
+        end
+        out[#out + 1] = Learn(plan, rec, learn) or false
+        return out
     end
     if e.sell then
-        local parts = {}
-        for _, x in ipairs(e.sell.rec.r) do parts[#parts + 1] = ("%s x%d"):format(ItemName(x.id), x.n) end
-        return table.concat(parts, ", ") .. "\n" .. LV.SellSentence(e.sell.worth)
+        local verdict, money = LV.SellParts(e.sell.worth)
+        return { L["Each craft takes:"], LV.Materials(e.sell.rec, 1), verdict, money }
     end
     if e.make then
-        local parts = {}
+        local rows = {}
         for _, x in ipairs(e.make.r) do
             local bags, bank = LV.Bank.Held(x.id)
-            parts[#parts + 1] = L["%s: %d in your bags, %d in the bank, %d each"]:format(ItemName(x.id), bags, bank, x.n)
+            rows[#rows + 1] = { ItemName(x.id), { bags, bank, x.n } }
         end
-        return table.concat(parts, "\n")
+        return { ns.Rows(rows, { head = { L["Bags"], L["Bank"], L["Each"] } }) }
     end
     if e.mat then
-        return Reagents(e.mat.rec, e.mat.crafts) .. "\n"
-            .. L["Grey for you now, so it gives no skill points. Make it for %s."]:format(e.mat.wants)
+        local lead, materials = Reagents(e.mat.rec, e.mat.crafts)
+        return { lead, materials, L["Grey for you now, so it gives no skill points. Make it for %s."]:format(e.mat.wants) }
     end
     if e.alt and e.alt.gather then
-        return L["The guides level this stretch by gathering %s."]:format(ItemName(e.alt.gather))
+        return { L["The guides level this stretch by gathering %s."]:format(ItemName(e.alt.gather)) }
     end
     if e.alt then
-        local text = Reagents(e.alt.rec, e.alt.crafts)
-        if not (e.alt.side and #e.alt.why == 0) then text = text .. "\n" .. LV.Why(e.alt.why) end
-        text = WithWorth(text, e.alt.rec, e.alt.cost)
-        local learn = Learn(plan, e.alt.rec, e.alt.learn)
-        return learn and (text .. "\n" .. learn) or text
+        local why = not (e.alt.side and #e.alt.why == 0) and LV.Why(e.alt.why) or nil
+        return Craft(e.alt.rec, e.alt.crafts, e.alt.cost, e.alt.learn, why)
     end
     if e.step and e.step.gather then
-        return L["The guides level this stretch by gathering %s."]:format(ItemName(e.step.gather))
+        return { L["The guides level this stretch by gathering %s."]:format(ItemName(e.step.gather)) }
     end
     if e.step then
-        local text = WithWorth(Reagents(e.step.rec, e.step.crafts), e.step.rec, e.step.cost)
-        local learn = Learn(plan, e.step.rec, e.step.learn)
-        return learn and (text .. "\n" .. learn) or text
+        return Craft(e.step.rec, e.step.crafts, e.step.cost, e.step.learn)
     end
     if e.id then
         local have = LV.Have(e.id)
@@ -1709,9 +1722,9 @@ local function Detail(plan, e)
             end
             text = text .. "\n" .. (e.buy and L["Cheaper to buy it than to make it from %s"] or L["Made from %s"]):format(table.concat(parts, ", "))
         end
-        return text
+        return { text }
     end
-    return ""
+    return {}
 end
 
 -- How tall a wrapped text is (the game measures it; an estimate where it cannot)
@@ -1875,8 +1888,7 @@ function LV:Refresh()
     frame.detail:ClearAllPoints()
     frame.detail:SetPoint("TOPLEFT", frame, "TOPLEFT", 10, -y)
     frame.detail:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -10, -y)
-    frame.detail:SetText(self.focus and Detail(plan, self.entries[self.index]) or "")
-    local detail = TextHeight(frame.detail, 9)
+    local detail = frame.detail:Set(self.focus and Detail(plan, self.entries[self.index]) or {}, WIDTH - 20)
     if detail > 0 then y = y + detail + 6 end
     local wear = self.focus and LV.Wearable() and ("   %s %s"):format(KeyName("PADRSHOULDER"), L["Try on"]) or ""
     local away = ("   %s %s"):format(KeyName(LV.KEY), L["Hide"])

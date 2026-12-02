@@ -312,7 +312,7 @@ function MB.SubjectFor()
         local both = One(order[1]) .. ", " .. One(order[2])
         if #both <= MB.SUBJECT_MAX then return both end
     end
-    if #order >= 2 then return L["%s and %d more"]:format(One(order[1]), #order - 1):sub(1, MB.SUBJECT_MAX) end
+    if #order >= 2 then return ns.NameList({ One(order[1]), unpack(order, 2) }, 1):sub(1, MB.SUBJECT_MAX) end
     return One(order[1]):sub(1, MB.SUBJECT_MAX)
 end
 

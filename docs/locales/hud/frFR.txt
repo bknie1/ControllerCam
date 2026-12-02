@@ -79,6 +79,7 @@ Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
 une police pour le HUD et les textes du jeu lui-même (fenêtres, bulles d'aide, discussion, boutons); chacun garde sa taille
+%s et %d de plus
 Couleurs de faction
 Allié ou ennemi
 Boule de feu
@@ -220,7 +221,6 @@ Récupération...
 Tout prendre
 prend l’argent et les objets de chaque lettre, ventes aux enchères comprises, sur toutes les pages (appuyez à nouveau pour arrêter) ; les lettres contre remboursement ne sont pas touchées
 Tout prendre dans la boîte aux lettres (à nouveau pour arrêter)
-%s et %d de plus
 Tout prendre dans la boîte aux lettres
 un bouton à côté de Tout ouvrir à la boîte aux lettres : prend l’argent et les objets de chaque lettre, ventes aux enchères comprises, sur toutes les pages ; les lettres contre remboursement ne sont pas touchées
 Courrier : objet selon les pièces jointes
@@ -1728,8 +1728,11 @@ quel hôtel des ventes a ce client (pour le dépannage)
 récolter
 marchand
 enchères
-Se vend bien avec ce que vous avez déjà (%s) : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, %s de composants encore à acheter). Acheter tous les composants ne serait pas rentable.
-Se vend bien : environ %s de bénéfice à l’unité (%s à l’hôtel des ventes après la commission, composants %s).
+Se vend bien à l’hôtel des ventes.
+Se vend bien avec ce que vous avez déjà (%s). Tout acheter ne serait pas rentable.
+Bénéfice par fabrication
+Aux enchères, après commission
+Encore à acheter
 [aux enchères]
 [long à farmer]
 [coûteux]
@@ -1783,7 +1786,10 @@ Encore %d jusqu'à %d. D'abord : %s, ou %s (%s).
 Encore %d jusqu'à %d. D'abord : %s.
 Encore nécessaire pour atteindre %d, au maximum :
 Rentable à fabriquer pour vendre :
-Au maximum %d fabrications : %s
+Stock
+Requis
+Manque
+Au maximum %d fabrications.
 À apprendre à %d. %s.
 Apprenez-la %s, à partir de %d.
 Apprenez-la %s.
@@ -1792,7 +1798,8 @@ Achetez-le à un marchand : %s.
 Achetez-le à un marchand.
 Achetez-le à l'hôtel des ventes (%s pièce la dernière fois).
 Achetez-le à l'hôtel des ventes.
-%s : %d dans vos sacs, %d à la banque, %d par fabrication
+Chaque fabrication demande :
+Chacun
 Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.
 Les guides montent cette étape en récoltant %s.
 %s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.

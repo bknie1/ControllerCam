@@ -79,6 +79,7 @@ Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
 eine Schriftart für das HUD und die eigenen Texte des Spiels (Fenster, Tooltips, Chat, Tasten); alles behält seine Größe
+%s und %d weitere
 Fraktionsfarben
 Freund oder Feind
 Feuerball
@@ -220,7 +221,6 @@ Wird entnommen...
 Alles nehmen
 nimmt Geld und Gegenstände aus jedem Brief, Auktionsverkäufe eingeschlossen, auf jeder Seite (erneut drücken zum Anhalten); Briefe mit Nachnahme bleiben unberührt
 Alles aus dem Briefkasten nehmen (erneut drücken zum Anhalten)
-%s und %d weitere
 Alles aus dem Briefkasten nehmen
 ein Knopf neben Alle öffnen am Briefkasten: nimmt Geld und Gegenstände aus jedem Brief, Auktionsverkäufe eingeschlossen, auf jeder Seite; Briefe mit Nachnahme bleiben unberührt
 Post: Betreff aus den Anhängen
@@ -1728,8 +1728,11 @@ welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln
 Händler
 Auktionshaus
-Verkauft sich gut mit dem, was du schon hast (%s): etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, noch %s an Materialien zu kaufen). Alle Materialien zu kaufen würde sich nicht lohnen.
-Verkauft sich gut: etwa %s Gewinn pro Stück (%s im Auktionshaus nach Abzug der Gebühr, Materialien %s).
+Verkauft sich gut im Auktionshaus.
+Verkauft sich gut mit dem, was du schon hast (%s). Alles zu kaufen würde sich nicht lohnen.
+Gewinn pro Herstellung
+Im Auktionshaus, nach Gebühr
+Noch zu kaufen
 [per Auktion]
 [mühsam zu farmen]
 [teuer]
@@ -1783,7 +1786,10 @@ Noch %d bis %d. Zuerst: %s, oder %s (%s).
 Noch %d bis %d. Zuerst: %s.
 Bis %d noch höchstens nötig:
 Lohnt sich zum Verkaufen:
-Höchstens %d Herstellungen: %s
+Hast
+Nötig
+Fehlt
+Höchstens %d Herstellungen.
 Ab %d zu lernen. %s.
 Lerne es %s, ab %d.
 Lerne es %s.
@@ -1792,7 +1798,8 @@ Beim Händler kaufen: %s.
 Beim Händler kaufen.
 Im Auktionshaus kaufen (zuletzt %s pro Stück).
 Im Auktionshaus kaufen.
-%s: %d in deinen Taschen, %d in der Bank, %d pro Herstellung
+Eine Herstellung braucht:
+Je
 Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.
 Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.
 %s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.

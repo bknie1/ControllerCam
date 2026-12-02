@@ -13,6 +13,7 @@ Locales.lua
 Core.lua
 Modules.lua
 Theme.lua
+Lists.lua
 UnitFrames.lua
 Breath.lua
 Swing.lua

@@ -79,6 +79,7 @@ A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
 uma fonte para o HUD e os textos do próprio jogo (janelas, dicas, bate-papo, botões); tudo mantém o seu tamanho
+%s e mais %d
 Cores de facção
 Aliado ou inimigo
 Bola de Fogo
@@ -220,7 +221,6 @@ Pegando...
 Pegar tudo
 pega o dinheiro e os itens de cada carta, vendas no leilão incluídas, em todas as páginas (pressione de novo para parar); cartas com pagamento na entrega não são tocadas
 Pegar tudo da caixa de correio (de novo para parar)
-%s e mais %d
 Pegar tudo da caixa de correio
 um botão ao lado de Abrir tudo na caixa de correio: pega o dinheiro e os itens de cada carta, vendas no leilão incluídas, em todas as páginas; cartas com pagamento na entrega não são tocadas
 Correio: assunto pelos anexos
@@ -1728,8 +1728,11 @@ qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar
 vendedor
 leilão
-Vende bem com o que você já tem (%s): cerca de %s de lucro cada (%s no leilão já sem a taxa, %s de materiais ainda a comprar). Comprar todos os materiais não compensaria.
-Vende bem: cerca de %s de lucro cada (%s no leilão já sem a taxa, materiais %s).
+Vende bem na casa de leilões.
+Vende bem com o que você já tem (%s). Comprar tudo não compensaria.
+Lucro por criação
+No leilão, já sem a taxa
+Ainda a comprar
 [pelo leilão]
 [coleta lenta]
 [caro]
@@ -1783,7 +1786,10 @@ Faltam %d até %d. Primeiro: %s, ou %s (%s).
 Faltam %d até %d. Primeiro: %s.
 Ainda falta para chegar a %d, no máximo:
 Vale a pena fabricar para vender:
-No máximo %d fabricações: %s
+Tem
+Precisa
+Faltam
+No máximo %d fabricações.
 Aprenda com %d. %s.
 Aprenda %s, a partir de %d.
 Aprenda %s.
@@ -1792,7 +1798,8 @@ Compre de um vendedor: %s.
 Compre de um vendedor.
 Compre na casa de leilões (%s cada na última vez).
 Compre na casa de leilões.
-%s: %d nas bolsas, %d no banco, %d por criação
+Cada criação leva:
+Cada
 Agora está cinza para você, então não dá perícia. Fabrique para %s.
 Os guias sobem este trecho coletando %s.
 %s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.

@@ -15319,6 +15319,147 @@ class Grid(unittest.TestCase):
         self.assertIn("ok", e.cmd("check all"))
 
 
+class ListHelpers(unittest.TestCase):
+    """Lists.lua: what is a list shown as one. Names in a line, bullets, rows and tables, option tips of rows."""
+
+    def env(self, **kw):
+        return Env(modules=[], **kw)
+
+    def test_names_in_a_line_say_how_many_more(self):
+        e = self.env()
+        names = lambda *a: e.lua.table_from(list(a))
+        NL = e.ns.NameList
+        self.assertEqual(NL(names("A", "B", "C")), "A, B, C")                   # three fit by default
+        self.assertEqual(NL(names("A", "B", "C", "D", "E")), "A, B, C and 2 more")
+        self.assertEqual(NL(names("A", "B", "C"), 1), "A and 2 more")
+        self.assertEqual(NL(names("A", "", "B"), 2), "A, B")                    # empty names skipped
+        self.assertEqual(NL(names()), "")
+        self.assertEqual(NL(None), "")
+        de = self.env(locale="deDE")                                             # the words come from the translations
+        more = de.ns.L["%s and %d more"]
+        self.assertNotEqual(more, "%s and %d more")
+        self.assertEqual(de.ns.NameList(de.lua.table_from(["A", "B", "C"]), 1), more % ("A", 2))
+
+    def test_bullets_lead_in_and_close(self):
+        e = self.env()
+        B = e.ns.Bullets
+        items = e.lua.table_from(["Copper Ore", "Tin Ore"])
+        self.assertEqual(B(items, "Open these once:", "Then sell."),
+                         "Open these once:\n• Copper Ore\n• Tin Ore\nThen sell.")
+        self.assertEqual(B(items), "• Copper Ore\n• Tin Ore")
+        self.assertEqual(B(e.lua.table_from(["", "One"]), ""), "• One")
+
+    def test_rows_hold_cells_and_tones(self):
+        e = self.env()
+        T = e.lua.table_from
+        part = e.ns.Rows(T([T(["Profit", "87s", "good"]), T(["Peacebloom", T([3, 10, 7]), T([None, None, "warn"])]),
+                            T(["skipped"])]))
+        rows = list(part.rows.values())
+        self.assertEqual([r.label for r in rows], ["Profit", "Peacebloom"])     # a row without a value is no row
+        self.assertEqual(list(rows[0].cells.values()), ["87s"])
+        self.assertEqual(rows[0].tones[1], "good")
+        self.assertEqual(list(rows[1].cells.values()), ["3", "10", "7"])
+        self.assertEqual((rows[1].tones[1], rows[1].tones[3]), (None, "warn"))
+        table = e.ns.Rows(T([T(["Peacebloom", T([3, 10, 7])])]), e.lua.table(head=T(["Held", "Needed", "To get"])))
+        self.assertEqual(e.ns.RowsText(table), "Peacebloom: Held 3, Needed 10, To get 7")
+        self.assertEqual(e.ns.RowsText(part), "Profit: 87s\nPeacebloom: 3, 10, 7")
+        self.assertEqual(e.ns.Tone("7", "warn"), "|cfffac44f7|r")
+        self.assertEqual(e.ns.Tone("7", None), "7")
+
+    def test_a_block_draws_prose_and_tables_one_under_another(self):
+        e = self.env()
+        T = e.lua.table_from
+        block = e.ns.Block(e.g.UIParent, e.lua.table(size=9))
+        rows = e.ns.Rows(T([T(["Peacebloom", T([3, 10, 7]), T([None, None, "warn"])]),
+                            T(["Silverleaf", T([12, 10, 0]), T([None, None, "muted"])])]),
+                         e.lua.table(head=T(["Held", "Needed", "To get"])))
+        money = e.ns.Rows(T([T(["Profit per craft", "87s", "good"])]))
+        h = block.Set(block, T(["At most 10 crafts.", rows, False, "", "Sells well.", money]), 300)
+        self.assertGreater(h, 0)
+        self.assertTrue(block.shown)
+        self.assertEqual(block.text, "At most 10 crafts.\nPeacebloom: Held 3, Needed 10, To get 7\n"
+                                     "Silverleaf: Held 12, Needed 10, To get 0\nSells well.\nProfit per craft: 87s")
+        self.assertEqual(len(list(block.parts.values())), 4)                    # False and "" are skipped
+        shown = [fs for fs in list(block.pool.values())[:block.used] if fs.shown]
+        texts = [fs.text for fs in shown]
+        self.assertIn("|cfffac44f7|r", texts)                                    # the count still to get, in amber
+        self.assertIn("Peacebloom", texts)
+        heads = [t for t in texts if "Needed" in t]
+        self.assertEqual([plain(t) for t in heads], ["Needed"])                  # the columns named once, muted
+        self.assertTrue(heads[0].startswith("|c"))
+        cells = [fs for fs in shown if fs.text == "10"]
+        self.assertEqual(cells[0].points[1][1], "TOPRIGHT")                     # values right-aligned in columns
+        self.assertEqual(cells[0].width, e.ns.LIST_CELL)
+        label = next(fs for fs in shown if fs.text == "Peacebloom")
+        self.assertEqual(label.width, 300 - 3 * e.ns.LIST_CELL - e.ns.LIST_GAP)  # the label has the rest
+        self.assertEqual(label.wordWrap, False)
+        prose = next(fs for fs in shown if fs.text == "At most 10 crafts.")
+        self.assertEqual((prose.width, prose.wordWrap), (300, True))
+        tops = [-fs.points[1][5] for fs in (prose, label, next(fs for fs in shown if fs.text == "Sells well."))]
+        self.assertEqual(tops, sorted(tops))                                     # one under another
+        used = block.used
+        self.assertEqual(block.Set(block, T(["Only this."]), 300) > 0, True)     # drawn again: the rest put away
+        self.assertEqual(block.used, 1)
+        self.assertEqual(len([fs for fs in block.pool.values() if fs.shown]), 1)
+        self.assertEqual(len(list(block.pool.values())), used)                   # (and kept for the next time)
+        self.assertEqual(block.Set(block, T([]), 300), 0)
+        self.assertFalse(block.shown)
+        self.assertEqual(block.text, "")
+        self.assertEqual(e.errors(), [])
+
+    def tip(self, e):
+        return e.lua.eval("""function()
+            local t = { lines = {} }
+            function t:SetText(s) self.lines = { { "text", s } } end
+            function t:AddLine(s) self.lines[#self.lines + 1] = { "line", s } end
+            function t:AddDoubleLine(l, r) self.lines[#self.lines + 1] = { "double", l, r } end
+            return t
+        end""")()
+
+    def test_an_option_tip_of_rows_goes_on_our_own_tooltip(self):
+        e = self.env(locale="deDE")
+        T = e.lua.table_from
+        tip = self.tip(e)
+        spec = e.lua.table(lead="Bags", rows=T([T(["Held", "Needed"]), T(["Each", 3])]), trail="Bank")
+        e.ns.TipRows(tip, spec)
+        L = e.ns.L
+        self.assertEqual([list(x.values()) for x in tip.lines.values()],
+                         [["line", L["Bags"]], ["double", L["Held"], L["Needed"]], ["double", L["Each"], "3"],
+                          ["line", L["Bank"]]])                                  # translated here, one row a line
+        self.assertNotEqual(L["Held"], "Held")
+        e.ns.TipRows(tip, "Schon übersetzt")                                     # a plain tip: as it is given
+        self.assertEqual([list(x.values()) for x in tip.lines.values()], [["text", "Schon übersetzt"]])
+        self.assertEqual(e.ns.TipText(spec), "\n".join([L["Bags"], L["Held"] + ": " + L["Needed"], L["Each"] + ": 3",
+                                                        L["Bank"]]))
+        # a setting with such a tip: Options shows it as rows, /cchud help names its lead
+        e.ns.RegisterSetting(e.lua.table(key="listTipTest", kind="boolean", default=False, label="Bags",
+                                         command="listtiptest", tip=spec))
+        help = [list(r.values()) for r in e.ns.helpRows.values()]
+        self.assertIn(["/cchud listtiptest on | off", "Bags"], help)
+        self.assertTrue(e.same(e.ns.OptionsLook.Tip(spec), spec))
+        self.assertEqual(e.ns.OptionsLook.Tip("Held"), L["Held"])
+        self.assertIsNone(e.ns.OptionsLook.Tip(None))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_tips_of_rows_are_found_for_translation(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "docs", "locales"))
+        import extract_hud
+        source = '''Setting("x", "Label", "a plain tip")
+            local def = { key = "y", tip = { lead = "First this.", rows = { { "Red", "an enemy on you" } },
+                trail = "Then this." } }'''
+        self.assertEqual(extract_hud.tip_tables(source), ["First this.", "Red", "an enemy on you", "Then this."])
+        self.assertEqual(extract_hud.tip_tables('tip = { lead = tip.lead, rows = tip.rows, trail = note }'), [])
+
+    def test_the_old_name_lists_go_through_one_helper(self):
+        """No "A, B, ..." tails left where NameList replaced them."""
+        for path in ("ControllerCam_HUD/Vendor.lua", "ControllerCam_HUD/Mail.lua", "ControllerCam_HUD_Guide/Guide.lua",
+                     "ControllerCam_HUD_Guide/GuidePages.lua"):
+            text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
+            self.assertNotIn('", ..."', text.replace('text .. ", ..."', ""), path)
+        self.assertIn("ns.NameList(", open(os.path.join(ROOT, "ControllerCam_HUD/Mail.lua"), encoding="utf-8").read())
+
+
 class Levelling(unittest.TestCase):
     """A levelling plan beside a profession's window, broken down to what you gather."""
 
@@ -15359,6 +15500,45 @@ class Levelling(unittest.TestCase):
         e.window.shown = True
         e.mock.fire("TRADE_SKILL_SHOW")
         e.update(0.5)
+
+    def test_a_crafts_detail_is_a_table_of_its_materials(self):
+        """The chosen craft: a lead-in line, its materials in columns (held, needed, still to get), and whether it
+        sells as a verdict over its money in rows (Lists.lua)."""
+        e = self.env()
+        e.mock.put(0, 1, e.lua.table(id=2447, name="Peacebloom", count=4))
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.5)
+        LV = e.ns.Levelling
+        LV.plan = LV.Plan(LV.read)
+        LV.Focus(LV, True)
+        LV.Choose(LV, 1)
+        panel = e.g.ControllerCamHUD_SkillPlanPanel
+        parts = list(panel.detail.parts.values())
+        self.assertEqual(parts[0], "At most 11 crafts.")
+        self.assertEqual(list(parts[1].head.values()), ["Held", "Needed", "To get"])
+        row = parts[1].rows[1]
+        self.assertEqual((row.label, list(row.cells.values()), row.tones[3]), ("Peacebloom", ["4", "11", "7"], "warn"))
+        text = plain(panel.detail.text)
+        self.assertIn("Peacebloom: Held 4, Needed 11, To get 7", text)
+        self.assertNotIn("4/11", text)                                   # (the old run-on "Peacebloom 4/11")
+        self.assertNotIn("Sells well", text)                             # no prices: no verdict
+        self.assertGreater(LV.layout.detail, 0)                          # the panel makes room for it
+        e.mock.put(0, 2, e.lua.table(id=2447, name="Peacebloom", count=10))     # enough now: nothing to get
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.5)
+        LV.Refresh(LV)
+        row = list(panel.detail.parts.values())[1].rows[1]
+        self.assertEqual((list(row.cells.values()), row.tones[3]), (["14", "11", "0"], "muted"))
+        e.lua.execute("ControllerCamHUD.ns.db.auction = { [118] = { p = 5000, t = 0 }, [2447] = { p = 100, t = 0 } }")
+        LV.Refresh(LV)
+        parts = list(panel.detail.parts.values())
+        verdict = parts.index("Sells well at the auction house.")
+        money = parts[verdict + 1]
+        self.assertEqual([r.label for r in money.rows.values()], ["Profit per craft", "At auction, after the cut",
+                                                                  "Materials"])
+        self.assertEqual(money.rows[1].tones[1], "good")
+        self.assertIn("Profit per craft: 46s 50c", plain(panel.detail.text))
+        self.assertEqual(e.errors(), [])
 
     def test_the_plan_takes_the_cheapest_point_and_sits_beside_the_window(self):
         e = self.env()
@@ -15749,7 +15929,7 @@ class MentorGuides(unittest.TestCase):
         self.assertEqual(names, ["Minor Healing Potion", "Old Remedy", "Rage Potion", "Weak Troll Blood"])
         self.assertEqual(plain(panel.sub.text), "4 you can make counting your bank, 4 of them only with it.")
         self.assertEqual(plain(LV.rows[1].right.text), "3 [13]")
-        self.assertIn("Peacebloom: 3 in your bags, 10 in the bank, 1 each", plain(panel.detail.text))
+        self.assertIn("Peacebloom: Bags 3, Bank 10, Each 1", plain(panel.detail.text))       # a table (Lists.lua)
         self.assertIn("The plan", plain(panel.hint.text))
         e.g.ControllerCamHUD_Key_Plan_PAD1.scripts.OnClick()        # (A does nothing here)
         self.assertEqual(len(e.db.farm), 0)
@@ -23893,7 +24073,9 @@ class MentorGrey(unittest.TestCase):
         self.assertIn("87s", plain(belt[0][1]))
         LV.Focus(LV, True)
         LV.Choose(LV, next(i for i, x in enumerate(LV.entries.values(), 1) if x.sell))
-        self.assertIn("Sells well: about 87s profit each", plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text))
+        detail = plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text)
+        self.assertIn("Sells well at the auction house.\nProfit per craft: 87s\nAt auction, after the cut: 95s"
+                      "\nMaterials: 8s", detail)
         self.assertEqual(LV.Farm(LV, False), 0)
         e.lua.execute("ControllerCamHUD.ns.db.auction[4246].p = 1000")  # barely above its materials
         self.assertIsNone(LV.Sells(rec))
@@ -23905,9 +24087,10 @@ class MentorGrey(unittest.TestCase):
         e.update(0.5)
         worth = LV.Sells(rec)
         self.assertEqual((worth.income, worth.cost, worth.profit, list(worth.held.values())), (4750, 200, 4550, [2318]))
-        self.assertEqual(LV.SellSentence(worth),
-                         "Sells well with the Light Leather you hold: about 45s 50c profit each (47s 50c at auction "
-                         "after the cut, 2s of materials still to buy). Buying all the materials would not pay.")
+        verdict, money = LV.SellParts(worth)
+        self.assertEqual(verdict, "Sells well with the Light Leather you hold. Buying it all would not pay.")
+        self.assertEqual(e.ns.RowsText(money), "Profit per craft: 45s 50c\nAt auction, after the cut: 47s 50c"
+                                                "\nStill to buy: 2s")       # only what is still to buy is priced
         self.assertEqual(e.errors(), [])
 
     def test_the_headline_credits_the_guides_only_with_what_is_theirs(self):

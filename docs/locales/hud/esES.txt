@@ -79,6 +79,7 @@ La del juego
 Las fuentes solo se pueden elegir donde el idioma del juego se escribe con letras latinas.
 Fuente: %s
 una fuente para el HUD y los textos del propio juego (ventanas, descripciones, chat, botones); todo conserva su tamaño
+%s y %d más
 Colores de facción
 Aliado o enemigo
 Bola de fuego
@@ -220,7 +221,6 @@ Recogiendo...
 Recogerlo todo
 recoge el dinero y los objetos de cada carta, ventas de subasta incluidas, en todas las páginas (pulsa otra vez para parar); las cartas con pago contra reembolso no se tocan
 Recoger todo del buzón (pulsa otra vez para parar)
-%s y %d más
 Recoger todo del buzón
 un botón junto a Abrir todo en el buzón: recoge el dinero y los objetos de cada carta, ventas de subasta incluidas, en todas las páginas; las cartas con pago contra reembolso no se tocan
 Correo: asunto según lo adjunto
@@ -1728,8 +1728,11 @@ qué casa de subastas tiene este cliente (para solucionar problemas)
 recolectar
 vendedor
 subasta
-Se vende bien con lo que ya tienes (%s): unos %s de ganancia por unidad (%s en la subasta tras la comisión, %s de materiales aún por comprar). Comprar todos los materiales no compensaría.
-Se vende bien: unos %s de ganancia por unidad (%s en la subasta tras la comisión, materiales %s).
+Se vende bien en la casa de subastas.
+Se vende bien con lo que ya tienes (%s). Comprarlo todo no compensaría.
+Ganancia por fabricación
+En la subasta, tras la comisión
+Aún por comprar
 [por subasta]
 [farmeo lento]
 [caro]
@@ -1783,7 +1786,10 @@ Faltan %d hasta %d. Primero: %s, o %s (%s).
 Faltan %d hasta %d. Primero: %s.
 Aún falta para llegar a %d, como máximo:
 Vale la pena fabricar para vender:
-Como máximo %d fabricaciones: %s
+Tienes
+Necesitas
+Faltan
+Como máximo %d fabricaciones.
 Se aprende con %d. %s.
 Apréndela %s, a partir de %d.
 Apréndela %s.
@@ -1792,7 +1798,8 @@ Cómpralo a un vendedor: %s.
 Cómpralo a un vendedor.
 Cómpralo en la casa de subastas (%s cada uno la última vez).
 Cómpralo en la casa de subastas.
-%s: %d en tus bolsas, %d en el banco, %d por fabricación
+Cada fabricación lleva:
+Cada
 Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.
 Las guías suben este tramo recolectando %s.
 %s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.

@@ -1718,14 +1718,6 @@ end
 ---------------------------------------------------------------------------
 -- Asking what to sell (in a window of the HUD's own: A, X, Y and B answer it)
 ---------------------------------------------------------------------------
-local function Names(list, max)
-    local names = {}
-    for i = 1, math.min(#list, max) do names[i] = list[i].name end
-    local text = table.concat(names, ", ")
-    if #list > max then text = text .. ", ..." end
-    return text
-end
-
 local DefinePopups
 
 local function OnlyGrey(list)
@@ -1780,16 +1772,6 @@ local function Section(title, list, extra)
     return "|cffffd24a" .. title .. "|r\n" .. ItemLines(list, V.LIST_MAX, extra)
 end
 V.Section = Section
-
-local function SkillNames(list, max)
-    local names = {}
-    for i = 1, math.min(#list, max) do
-        names[i] = ("%s (%s)"):format(list[i].name, ns.Professions.Words(list[i].want))
-    end
-    local text = table.concat(names, ", ")
-    if #list > max then text = text .. ", ..." end
-    return text
-end
 
 function V:Confirm(list, total)
     if #list == 0 then say(L["Nothing to sell."]); return end
