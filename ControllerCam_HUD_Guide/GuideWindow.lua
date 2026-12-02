@@ -64,6 +64,11 @@ W.LOOKS = {
       red = "|cff8c1a10", gold = "|cff8c1a10", lit = "|cff24170a", dim = "|cffa08a66", parchment = true },
 }
 W.PARCHMENT = { "spellbook-Page-Right-C60", "QuestBG-Parchment", "QuestDetailsBackgrounds", "UI-Frame-Parchment" }
+-- The spellbook's page has a near-black band across its top, where the spellbook puts its tabs (about a tenth of
+-- the page), and a shadow under it that fades into the paper. The guide's title sits there, so that part of the
+-- art is left off: the page starts below it, still the game's own paper (measured from a screenshot of the guide:
+-- the band ends at 9% of the art's height, the shadow is faint by 14%)
+W.ART_TOP = { ["spellbook-Page-Right-C60"] = 0.14 }
 W.DIVIDER = "spellbook-divider"                -- the spellbook's rule, under the title
 W.ink = W.LOOKS[2]
 
@@ -106,10 +111,36 @@ local function Icon(id)
     return 134400
 end
 
-local function HasAtlas(name)
-    if not (C_Texture and C_Texture.GetAtlasInfo) then return false end
+local function AtlasInfo(name)
+    if not (C_Texture and C_Texture.GetAtlasInfo) then return nil end
     local ok, info = pcall(C_Texture.GetAtlasInfo, name)
-    return ok and info and true or false
+    return ok and type(info) == "table" and info or nil
+end
+local function HasAtlas(name) return AtlasInfo(name) ~= nil end
+
+-- An atlas on a texture, with this much of its top left off (its part of the art's file, from lower down)
+local function SetArt(tex, name, cut)
+    tex:SetAtlas(name)
+    local info = AtlasInfo(name)
+    local l, r, t, b = info and info.leftTexCoord, info and info.rightTexCoord, info and info.topTexCoord,
+                       info and info.bottomTexCoord
+    if cut and cut > 0 and tonumber(l) and tonumber(r) and tonumber(t) and tonumber(b) and tex.SetTexCoord then
+        tex:SetTexCoord(l, r, t + (b - t) * cut, b)
+        return cut
+    end
+    return 0
+end
+
+-- Whether a texture of ours shows what was asked of it: the atlas it has, and whether its file has loaded
+local function Loaded(tex, name)
+    if not tex then return "missing" end
+    local okA, atlas = pcall(function() return tex.GetAtlas and tex:GetAtlas() end)
+    local took = okA and atlas == name
+    local okL, loaded = pcall(function() if tex.IsObjectLoaded then return tex:IsObjectLoaded() end end)
+    local file = okL and loaded == true and "file loaded" or (okL and loaded == false and "file NOT loaded"
+                 or "file ?")
+    return (took and "set" or ("NOT set (has " .. tostring(okA and atlas or "?") .. ")")) .. ", " .. file
+        .. ", " .. (tex.IsShown and (tex:IsShown() and "shown" or "hidden") or "?")
 end
 
 -- The journal's page shown now (GuidePages.lua), or nil on an item page
@@ -157,13 +188,8 @@ local function Build()
     frame.back = frame:CreateTexture(nil, "BACKGROUND")
     frame.back:SetAllPoints(frame)
     frame.art = frame:CreateTexture(nil, "BORDER")                 -- the parchment's own art, over its colour
-    frame.art:SetAllPoints(frame)
+    frame.art:SetAllPoints(frame)                                  -- (the title on it too: W.ART_TOP)
     frame.art:Hide()
-    frame.head = frame:CreateTexture(nil, "BORDER", nil, 2)       -- the title's strip of plain paper, so the title
-    frame.head:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)         -- reads whatever the art's top edge is like
-    frame.head:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)       -- (its height: W:Layout, down to the rule)
-    frame.head:SetHeight(W.RULE_Y)
-    frame.head:Hide()
     frame.lines = {}
     for i, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
         local t = frame:CreateTexture(nil, "ARTWORK")
@@ -286,22 +312,23 @@ function W:Ink()
             if HasAtlas(name) then art = name; break end
         end
     end
+    W.artCut = 0
     if art then
-        frame.art:SetAtlas(art)
+        W.artCut = SetArt(frame.art, art, W.ART_TOP[art])
         frame.art:Show()
     else
         frame.art:Hide()
     end
     W.art = ink.parchment and (art or "plain") or nil
-    frame.head:SetColorTexture(unpack(ink.back))
-    if ink.parchment then frame.head:Show() else frame.head:Hide() end
     for _, t in ipairs(frame.lines) do t:SetColorTexture(unpack(ink.line)) end
     frame.spine:SetColorTexture(unpack(ink.spine))
     frame.edge:SetColorTexture(unpack(ink.line))
     if ink.parchment and frame.rule.SetAtlas and HasAtlas(W.DIVIDER) then
         frame.rule:SetAtlas(W.DIVIDER)
+        W.ruleArt = W.DIVIDER
     else
         frame.rule:SetColorTexture(ink.line[1], ink.line[2], ink.line[3], 0.5)
+        W.ruleArt = nil
     end
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where }) do fs:SetTextColor(unpack(ink.text)) end
     for _, fs in ipairs({ frame.summary, frame.count, frame.lore, frame.empty, frame.hint }) do
@@ -321,6 +348,24 @@ function W:Ink()
         W.Plain(r.name)
         W.Plain(r.sub)
     end
+end
+
+-- For the debug report: what is drawn at the top of the page, and whether each one took ("art <atlas>: set, file
+-- loaded, shown, top 14% left off; rule spellbook-divider: set, file loaded, shown"), so a page that looks wrong
+-- there says why after one reload
+function W.TopReport()
+    if not frame then return "not opened since reload" end
+    local parts = {}
+    if not W.ink.parchment then
+        parts[1] = "dark page, colour only"
+    elseif W.art and W.art ~= "plain" then
+        parts[1] = ("art %s: %s, top %d%% left off"):format(W.art, Loaded(frame.art, W.art),
+            math.floor((W.artCut or 0) * 100 + 0.5))
+    else
+        parts[1] = "no parchment art on this client, plain colour"
+    end
+    parts[2] = W.ruleArt and ("rule %s: %s"):format(W.ruleArt, Loaded(frame.rule, W.ruleArt)) or "rule: colour"
+    return table.concat(parts, "; ")
 end
 
 -- The frame's size and the page's: a window over most of the screen, or the whole screen with everything on
@@ -413,8 +458,6 @@ function W:Layout()
     frame.rule:ClearAllPoints()
     frame.rule:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN - 6, -ruleY)
     frame.rule:SetPoint("TOPRIGHT", page, "TOPRIGHT", -(W.MARGIN - 6), -ruleY)
-    -- the title's paper: down to the rule (filling the screen, from the top of the screen to the page's rule)
-    frame.head:SetHeight(full and ((sh - ph * zoom) / 2 + ruleY * zoom) or ruleY)
     frame.bigIcon:ClearAllPoints()
     frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -top)
     frame.name:SetWidth(wide - 58)

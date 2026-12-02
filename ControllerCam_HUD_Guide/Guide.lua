@@ -1037,6 +1037,7 @@ function G.Describe()
         tostring(ns.db and ns.db.guideScale), tostring(W and W.shown))
         .. (", bar macro: %s"):format(tostring(ns.GuideMacro and ns.GuideMacro.last or "not tried since reload"))
         .. (", look: %s (%s)"):format(G.parchment and "book" or "dark", tostring(W and W.art or "-"))
+        .. (", top: %s"):format(W and W.TopReport and W.TopReport() or "-")
         .. "; " .. (ns.Bestiary and ns.Bestiary.Describe() or "no bestiary")
         .. "; " .. (ns.GuidePlaces and ns.GuidePlaces.Describe() or "no places")
 end

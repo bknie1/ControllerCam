@@ -25984,24 +25984,31 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual((f.name.fontFlags, W.tabs.fishing.name.fontFlags, f.hint.fontFlags), ("", "", ""))
         self.assertEqual(tuple(W.tabs.fishing.name.tcolor.values())[:3], (0.47, 0.09, 0.03))   # this page's tab in red,
         self.assertEqual(tuple(W.tabs.bestiary.name.tcolor.values())[:3], (0.22, 0.15, 0.07))  # the others in ink
-        self.assertTrue(f.head.shown)                                # the title on plain paper
+        self.assertIsNone(getattr(f, "head"))                        # no strip of flat colour over the title
         self.assertEqual(W.rows[2].sub.text, "5s")                   # coins in plain ink,
         self.assertIn("|cff8c1a10O|r", f.letters.text)               # and the chosen letter in red ink
         self.assertNotIn("|cff9aa3b5", f.where.text)                 # no pale grey anywhere on it
         self.assertIn("|cff5c4a32", f.where.text)
         self.assertIn("look: book (plain)", G.Describe())
+        self.assertIn("top: no parchment art on this client, plain colour; rule: colour", G.Describe())
         e.lua.execute("""C_Texture = { GetAtlasInfo = function(name)
-            return (name == "QuestBG-Parchment" or name == "spellbook-Page-Right-C60" or name == "spellbook-divider") and {} or nil end }""")
+            if name == "spellbook-Page-Right-C60" then
+                return { file = 4200, leftTexCoord = 0.5, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 0.5 }
+            end
+            return (name == "QuestBG-Parchment" or name == "spellbook-divider") and {} or nil end }""")
         e.cmd("guidelook 2")
         self.assertEqual((W.art, f.art.atlas, f.art.shown), ("spellbook-Page-Right-C60", "spellbook-Page-Right-C60", True))
         self.assertEqual(f.rule.atlas, "spellbook-divider")          # the game's spellbook, where it has one
+        self.assertEqual(list(f.art.texCoord.values()), [0.5, 1, 0.07, 0.5])   # its dark top band left off
+        self.assertIn("top: art spellbook-Page-Right-C60: set, file ?", G.Describe())   # what is at the top, for
+        self.assertIn("top 14% left off; rule spellbook-divider: set", G.Describe())     # the report
         e.lua.execute("""C_Texture = { GetAtlasInfo = function(name) return name == "QuestBG-Parchment" and {} or nil end }""")
         e.cmd("guidelook 2")
         self.assertEqual(W.art, "QuestBG-Parchment")                 # else its quest parchment
         e.cmd("guidelook 1")                                         # the HUD's dark page
         self.assertEqual(W.ink.back[1], 0.05)
         self.assertFalse(f.art.shown)
-        self.assertFalse(f.head.shown)
+        self.assertIn("top: dark page, colour only; rule: colour", G.Describe())
         self.assertEqual(f.name.fontFlags, "OUTLINE")
         e.ns.ApplyFonts()
         self.assertEqual(f.name.fontFlags, "OUTLINE")                # the HUD's outline on the dark page
