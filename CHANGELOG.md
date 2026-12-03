@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.12
+
+ControllerCam: HUD
+- **Battlegrounds no longer fill with errors.** The HUD used to run every chat line through code of its own, to add class icons with levels, short channel tags and short names. That made the game's own chat code run in the HUD's name, and in a battleground it failed on every frame: the game's error box came up, the start countdown never showed, and each "has joined the battle" line came several times. Those three chat options are gone (your other chat options are unchanged), and nothing of the HUD's runs inside the chat windows any more. **Chat fades when quiet** now fades the whole window. Not yet seen in the game.
+- **The class action wheel opens cleanly.** While a class action wheel was open, it and its raised button were each placed from the other, and the game failed to place them. Now the wheel is placed on the screen where the button stands. Not yet seen in the game.
+- **The bestiary tells each people's story.** Every kin now has six parts of lore, a paragraph each, opened at 1, 5, 10, 25, 50 and 100 defeats: first its people in general, then its own tribe or band (Kolkar centaur, Razormane quilboar, Twilight's Hammer, eight gnoll and seven ogre clans: 43 kins of 16 peoples so far). An elite counts as 3 defeats, a rare as 5 and a boss as 10. Chat says so once at each milestone and not in between, and a character is never told twice. Press A on an entry to read its story, a part to a page. A kin's picture now moves between every member of it you have met instead of keeping the first one. Not yet seen in the game.
+- **Your character speaks to their class, now and then.** About a thousand lines for the nine classes, in each people's own voice: a Forsaken mage and a tauren druid do not sound alike. They come only at moments worth a word: learning something at your trainer, a new spell, the first time you call a pet, take a form, drop a totem or take up a seal, and after a long or close fight. Never during a fight, and seldom: each kind at most every two hours, and half an hour at least between any two.
+- **Overheard on the way.** On the tram, at sea, or standing a while at a dock or zeppelin tower, you may overhear a few lines between other passengers of your side, once a ride: 40 exchanges for each side, those of a people you see aboard first. **Overheard on the way** (`/cchud overheard`, on), under General > Narrative. Not yet seen in the game.
+- **140 more tales,** a thousand in all, about a third closing on a small question.
+- **Quest talk: the d-pad and the answers.** While the NPC is speaking, the d-pad drives the words, or Spoken's voice: left Back, right Next, up Show all, down Pause. Once the words are done, it moves over your answers again. Answers are listed in the game's own order, so on a long list (a guard's directions) up and down move the light the way they look. Not yet seen in the game.
+
 ## 1.6.11
 
 ControllerCam: HUD
