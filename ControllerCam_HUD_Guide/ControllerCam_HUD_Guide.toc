@@ -13,6 +13,7 @@ GuideData.lua
 Guide.lua
 Journal.lua
 Bestiary.lua
+BestiaryLore.lua
 Places.lua
 GuidePages.lua
 GuideWindow.lua

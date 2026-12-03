@@ -49,6 +49,7 @@ W.PART_WIDE, W.PART_TALL = 0.65, 0.7           -- as a window: this much of the 
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
 W.MARGIN = 22                                  -- room between the words and the page's edges
 W.RULE_Y = 52                                  -- the rule under the title, this far down the page
+W.LIKENESS_EVERY, W.LIKENESS_FADE = 6, 0.5     -- a kin's likenesses in turn: seconds each is shown, and to fade
 
 -- The two looks: the HUD's dark page, and a book: the game's own spellbook parchment (where this client has it,
 -- else its quest parchment, else a plain parchment colour) with dark ink. On the book every word is ink: the
@@ -289,6 +290,24 @@ local function Build()
     frame.hint:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", W.MARGIN, 16)
     frame.hint:SetTextColor(unpack(C.muted))
 
+    -- reading a creature's story (A on its entry): a part to a page, where the list and the entry were
+    frame.readTitle = ns.FontString(page, 13, "LEFT")
+    frame.read = ns.FontString(page, 11, "LEFT")
+    frame.read:SetPoint("TOPLEFT", frame.readTitle, "BOTTOMLEFT", 0, -12)
+    frame.readFoot = ns.FontString(page, 9, "LEFT")
+    frame.readFoot:SetPoint("TOPLEFT", frame.read, "BOTTOMLEFT", 0, -14)
+    for _, fs in ipairs({ frame.read, frame.readFoot }) do
+        if fs.SetWordWrap then fs:SetWordWrap(true) end
+        if fs.SetJustifyV then fs:SetJustifyV("TOP") end
+        if fs.SetSpacing then fs:SetSpacing(4) end
+    end
+    frame.readClick = CreateFrame("Button", nil, page)             -- (with the mouse: a click turns the page)
+    frame.readClick:SetAllPoints(frame.read)
+    if frame.readClick.RegisterForClicks then frame.readClick:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
+    frame.readClick:SetScript("OnClick", ns.Protect(function(_, mouse) W:TurnStory(mouse == "RightButton" and -1 or 1) end))
+    for _, x in ipairs({ frame.readTitle, frame.read, frame.readFoot, frame.readClick }) do x:Hide() end
+    frame:SetScript("OnUpdate", ns.Protect(function(_, elapsed) W:Turnover(elapsed) end))
+
     W.keys = ns.PadKeys("Guide", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
     frame:SetScript("OnHide", ns.Protect(function() W.keys:Set(false) end))
     -- (Escape is one of its keys while it is open. It is not put on the game's list of windows that Escape
@@ -330,13 +349,16 @@ function W:Ink()
         frame.rule:SetColorTexture(ink.line[1], ink.line[2], ink.line[3], 0.5)
         W.ruleArt = nil
     end
-    for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where }) do fs:SetTextColor(unpack(ink.text)) end
-    for _, fs in ipairs({ frame.summary, frame.count, frame.lore, frame.empty, frame.hint }) do
+    for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.readTitle, frame.read }) do
+        fs:SetTextColor(unpack(ink.text))
+    end
+    for _, fs in ipairs({ frame.summary, frame.count, frame.lore, frame.empty, frame.hint, frame.readFoot }) do
         fs:SetTextColor(unpack(ink.muted))
     end
     frame.whereHead:SetTextColor(unpack(ink.head))
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.summary, frame.count, frame.lore,
-                          frame.empty, frame.hint, frame.whereHead, frame.letters }) do W.Plain(fs) end
+                          frame.empty, frame.hint, frame.whereHead, frame.letters, frame.readTitle, frame.read,
+                          frame.readFoot }) do W.Plain(fs) end
     for _, tab in pairs(W.tabs) do
         W.Plain(tab.name)
         tab.sel:SetColorTexture(unpack(ink.hl))
@@ -469,6 +491,10 @@ function W:Layout()
     end
     frame.empty:ClearAllPoints()
     frame.empty:SetPoint("CENTER", page, "TOPLEFT", left + (pw - left) / 2, -ph / 2)
+    frame.readTitle:ClearAllPoints()
+    frame.readTitle:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -top)
+    local readWide = math.max(200, pw - left - 6 - W.MARGIN - (self.modelSize + 24))
+    for _, fs in ipairs({ frame.readTitle, frame.read, frame.readFoot }) do fs:SetWidth(readWide) end
     frame.summary:SetWidth(pw - 2 * W.MARGIN)
     frame.empty:SetWidth(pw - left - 60)
     self:Refresh()
@@ -483,7 +509,7 @@ local function Detail(item)
     if S then
         local d = S.Detail(item)
         if not d then return nil end
-        return d.facts or "", d.where, d.lore, d.head, d.icon, d.name, d.npc
+        return d.facts or "", d.where, d.lore, d.head, d.icon, d.name, d.npc, d.cycle
     end
     local G = ns.Guide
     local facts, where, hearsay
@@ -515,9 +541,18 @@ local function RowWords(item)
     return text
 end
 
--- A creature's likeness beside its entry, once you have defeated one (the game draws it from its number)
-local function Likeness(npc)
+-- A creature's likeness beside its entry, once you have defeated one (the game draws it from its number). A kin's
+-- entry shows each of its kin you came across in turn (cycle: their numbers): W:Turnover changes it, gently
+local function Likeness(npc, cycle)
     local m = frame.model
+    if type(cycle) == "table" and #cycle > 1 then
+        local id = table.concat(cycle, ",")
+        if not (W.cycle and W.cycle.id == id) then W.cycle = { id = id, list = cycle, at = 1, wait = 0 } end
+        npc = cycle[W.cycle.at]
+    else
+        W.cycle = nil
+        if m and m.SetAlpha then m:SetAlpha(1) end
+    end
     if not (m and npc and m.SetCreature) then
         if m then m:Hide() end
         return false
@@ -534,6 +569,80 @@ local function Likeness(npc)
     return true
 end
 
+-- The next of a kin's likenesses, every few seconds: fading out, the next one drawn, fading in. Never in a fight
+-- (the game has better things to draw then), and only while the book is open
+function W:Turnover(elapsed)
+    local c, m = self.cycle, frame and frame.model
+    if not (c and m and frame:IsShown() and m.SetAlpha) then return end
+    if (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and ns.Yes(UnitAffectingCombat("player"))) then
+        c.wait = 0
+        m:SetAlpha(1)
+        return
+    end
+    c.wait = c.wait + (tonumber(elapsed) or 0)
+    local every, fade = W.LIKENESS_EVERY, W.LIKENESS_FADE
+    if c.wait < fade then
+        m:SetAlpha(c.fresh and math.min(1, c.wait / fade) or 1)
+    elseif c.wait < every then
+        m:SetAlpha(1)
+    elseif c.wait < every + fade then
+        m:SetAlpha(math.max(0, 1 - (c.wait - every) / fade))
+    else
+        c.at = c.at % #c.list + 1
+        c.wait, c.fresh = 0, true
+        m:SetAlpha(0)
+        if m.ClearModel then pcall(m.ClearModel, m) end
+        local ok = pcall(m.SetCreature, m, c.list[c.at])
+        if ok then
+            if m.SetPortraitZoom then pcall(m.SetPortraitZoom, m, 0) end
+            if m.SetFacing then pcall(m.SetFacing, m, -0.45) end
+            m.shownFor = c.list[c.at]
+        end
+    end
+end
+
+-- Reading a story: its title, its pages (a part each), a word under the last, its likenesses, and how many parts it
+-- has in all (those not learned yet too)
+function W:Read(title, pages, foot, npcs, total)
+    if not (frame and type(pages) == "table" and #pages > 0) then return end
+    self.reading = { title = title, pages = pages, foot = foot, npcs = npcs, at = #pages, total = total or #pages }   -- (the newest part first)
+    self:Refresh()
+end
+
+function W:TurnStory(by)
+    local r = self.reading
+    if not r then return end
+    local at = r.at + by
+    if at < 1 or at > #r.pages then
+        self.reading = nil                                         -- (past either end: back to the entry)
+    else
+        r.at = at
+    end
+    self:Refresh()
+end
+
+local function Reading(show)
+    for _, x in ipairs({ frame.readTitle, frame.read, frame.readFoot, frame.readClick }) do
+        if show then x:Show() else x:Hide() end
+    end
+end
+
+function W:DrawReading()
+    local r = self.reading
+    for _, row in ipairs(self.rows) do row:Hide() end
+    frame.bigIcon:Hide()
+    for _, fs in ipairs({ frame.name, frame.facts, frame.whereHead, frame.where, frame.lore, frame.letters, frame.count }) do
+        fs:SetText("")
+    end
+    frame.empty:Hide()
+    Likeness(r.npcs and r.npcs[1], r.npcs)
+    frame.readTitle:SetText(r.title or "")
+    frame.read:SetText(W.ink.dim .. L["Part %d of %d of their story"]:format(r.at, r.total) .. "|r\n\n" .. r.pages[r.at])
+    frame.readFoot:SetText(r.at == #r.pages and r.foot or "")
+    Reading(true)
+    frame.hint:SetText(("%s %s    %s %s"):format(KeyName("PADDUP"), L["Page"], KeyName("PAD2"), L["Back"]))
+end
+
 -- Does this page's list go by name (the letters along the top mean something)?
 local function ByName(page)
     local S = Source(page)
@@ -543,6 +652,8 @@ end
 
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
+    if self.reading then return self:DrawReading() end
+    Reading(false)
     local G = ns.Guide
     local S = Source()
     local unpriced
@@ -598,13 +709,13 @@ function W:Refresh()
     end
     frame.count:SetText(n > ROWS and ("%d - %d / %d"):format(self.top, math.min(n, self.top + ROWS - 1), n) or "")
     local chosen = self.list[self.index]
-    local facts, where, lore, head, icon, name, npc
-    if chosen then facts, where, lore, head, icon, name, npc = Detail(chosen) end
+    local facts, where, lore, head, icon, name, npc, cycle
+    if chosen then facts, where, lore, head, icon, name, npc, cycle = Detail(chosen) end
     if facts then
         frame.bigIcon:SetTexture(icon)
         frame.bigIcon:Show()
         frame.name:SetText(name or chosen.name)
-        local drawn = Likeness(npc)
+        local drawn = Likeness(npc, cycle)
         local wide = self.detailWide - (drawn and (self.modelSize + 12) or 0)
         for _, fs in ipairs({ frame.facts, frame.where, frame.lore }) do fs:SetWidth(math.max(120, wide)) end
         frame.facts:SetText(facts)
@@ -669,6 +780,10 @@ end
 
 -- To a page (and a place on it). Each page opens in its own order, showing everything.
 function W:Page(page, index)
+    if self.reading then                                           -- (a tab chosen while reading: the reading ends)
+        self.reading = nil
+        if page == self.page and not index then return self:Refresh() end
+    end
     if page == self.page and not index then return end
     if page ~= self.page then self.filter, self.byPrice = 1, false end
     self.page, self.index, self.top = page, index or 1, 1
@@ -740,6 +855,15 @@ end
 
 function W:Pad(button)
     if not (frame and frame:IsShown()) then return false end
+    if self.reading then                                           -- (reading a story: the d-pad turns its pages)
+        if button == "PADDUP" or button == "PADDLEFT" or button == "PADLSHOULDER" then self:TurnStory(-1)
+        elseif button == "PADDDOWN" or button == "PADDRIGHT" or button == "PADRSHOULDER" then self:TurnStory(1)
+        elseif button == "PAD2" or button == "ESCAPE" or button == "PAD1" then
+            self.reading = nil
+            self:Refresh()
+        end
+        return true
+    end
     local S = Source()
     if button == "PADDUP" then self:Choose(self.index - 1)
     elseif button == "PADDDOWN" then self:Choose(self.index + 1)
@@ -770,6 +894,7 @@ function W:Pad(button)
 end
 
 function W:Close()
+    self.reading, self.cycle = nil, nil
     if frame then frame:Hide() end
     if self.keys then self.keys:Set(false) end
 end

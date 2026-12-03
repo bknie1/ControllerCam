@@ -26518,7 +26518,7 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(d.npc, 38)                                  # its likeness, from its number
         self.assertEqual(d.head, "Where it lives")
         self.assertIn("1. Westfall", plain(d.where))
-        self.assertIn("Defeat 3 more to learn its habits.", plain(d.facts))
+        self.assertIn("Defeat 4 more to learn its habits.", plain(d.facts))   # (the milestones: 1, 5, 10, 25, 50, 100)
         u2 = self.foe(e, 2)
         e.mock.addPlate("nameplate2", u2)
         u2.cast = e.lua.table(name="Backstab", start=0, stop=1)
@@ -26531,7 +26531,7 @@ class FieldJournal(unittest.TestCase):
             self.defeat(e, n)
         self.assertEqual(entry.kills, 5)
         e.update(4)
-        self.assertEqual(self.said(e, mark), "[Field Guide] Defias Thug: more learned (4 kills)")   # known better
+        self.assertEqual(self.said(e, mark), "[Field Guide] Defias Thug: more learned (5 kills)")   # known better
         self.assertEqual(entry.lo, 10)
         self.assertEqual(entry.hi, 12)
         d = S.CreatureDetail(e.lua.table(key="n:38"))
@@ -26611,10 +26611,11 @@ class FieldJournal(unittest.TestCase):
         e.mock.fire("LOOT_CLOSED")
         entry = B.Get("n:38")
         self.assertEqual((entry.looted, entry.loot[2589], entry.loot[1129]), (4, 8, 1))
-        self.assertEqual(B.Step("n:38")[0], 3)                       # four elites: what it carries
+        self.assertEqual(B.Step("n:38")[0], 3)                       # four elites, three each: what it carries
         d = S.CreatureDetail(T(key="n:38"))
         self.assertIn("Carried, of 4 you looted: Linen Cloth (8), Red Defias Mask (1)", d.lore)
         self.assertIn("Elite", d.facts)
+        self.assertIn("Each one counts as 3 defeats.", d.facts)
         e.lua.execute('LOOT_FROM = "Creature-0-1-0-1-38-%08X"' % 1)
         e.mock.loot = e.lua.table_from([T(id=2318, name="Light Leather", count=1)])
         e.mock.fire("LOOT_OPENED")                                   # skinned
@@ -26624,18 +26625,18 @@ class FieldJournal(unittest.TestCase):
         # its kin: the Defias you defeat teach you of the Defias, and the news is theirs
         e.update(4)
         mark = len(e.mock.printed)
-        for n in range(10, 22):
+        for n in range(10, 21):
             self.defeat(e, n, name="Defias Pillager", npc=589)
         kin = B.KinOf("n:38")
-        self.assertEqual((kin.word, kin.n, kin.kills), ("Defias", 2, 12))
+        self.assertEqual((kin.word, kin.n, kin.kills, kin.worth), ("Defias", 2, 11, 11))
         e.update(4)
         self.assertEqual(self.said(e, mark).split("\n"), ["[Field Guide] New entry for Defias Brotherhood!",   # (not each kind
-                                                          "[Field Guide] Defias Brotherhood: more learned (8 kills)"])
+                                                          "[Field Guide] Defias Brotherhood: more learned (5 kills)"])
         self.defeat(e, 30, name="Defias Smuggler", npc=95)
         step, known, more = B.Step("n:95")
-        self.assertEqual((step, known, more), (2, 17, 8))            # one of its own and all its kin's: its habits
-        d = S.CreatureDetail(T(key="n:95"))
-        self.assertIn("Kin: Defias Brotherhood, 3 kinds known, 17 of them defeated", d.facts)   # its people's name
+        self.assertEqual((step, known, more), (3, 24, 1))            # one of its own and all its kin's (the elites three
+        d = S.CreatureDetail(T(key="n:95"))                          # each): what it carries, the 25th a defeat away
+        self.assertIn("Kin: Defias Brotherhood, 3 kinds known, 16 of them defeated", d.facts)   # its people's name
         self.assertIn("Every Defias you defeat counts towards it.", plain(d.facts))
         mark = len(e.mock.printed)
         e.update(4)
@@ -26660,6 +26661,88 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(B.KinName(T(how="faction", word="Booty Bay")), "Booty Bay")   # the game's own name
         e.lua.execute("function GetLocale() return 'deDE' end")
         self.assertEqual(B.KinName(T(how="word", word="Kolkar")), "Kolkar")            # (English names only)
+        self.assertEqual(e.errors(), [])
+
+    def test_milestones_open_the_story_of_a_people(self):
+        e = self.env()
+        B, S, W, J, T = e.ns.Bestiary, e.ns.GuidePages, e.ns.GuideWindow, e.ns.GuideJournal, e.lua.table
+        self.assertEqual(list(B.MILESTONES.values()), [1, 5, 10, 25, 50, 100])
+        mark = len(e.mock.printed)
+        for n in range(1, 11):
+            self.defeat(e, n, name="Kolkar Wrangler", npc=3272)
+            e.update(4)
+        news = [line for line in self.said(e, mark).split("\n") if line.startswith("[Field Guide]")]
+        self.assertEqual(news, ["[Field Guide] New entry for Kolkar Wrangler!",          # (the book's own tip aside)
+                                                          "[Field Guide] Kolkar Wrangler: more learned (5 kills)",
+                                                          "[Field Guide] Kolkar Wrangler: more learned (10 kills)"])
+        parts = B.LoreParts("kolkar", "kin")                         # six parts: the centaur's, then the Kolkar's own
+        self.assertEqual(len(parts), 6)
+        self.assertIn("Centaur are the plainsfolk", parts[1].text)
+        self.assertIn("The Kolkar are the centaur of the Barrens", parts[4].text)
+        self.assertIsNotNone(parts[2].ask)                           # a question now and then
+        self.assertIsNone(parts[1].ask)
+        d = S.CreatureDetail(T(key="n:3272"))
+        self.assertIn(parts[3].text, d.lore)                         # the part the 10th opened, on its entry
+        self.assertIn("Part 3 of 6 of their story", plain(d.lore))
+        self.assertNotIn(parts[4].text, d.lore)
+        self.assertIn("Defeat 15 more to learn more of their story.", plain(d.facts))
+        e.cmd("guide kolkar")                                        # A reads all of it, a part to a page
+        f = W.frame
+        self.assertEqual((W.page, f.name.text), ("bestiary", "Kolkar Wrangler"))
+        self.assertIn("Read", f.hint.text)
+        self.assertTrue(W.Pad(W, "PAD1"))
+        self.assertIn(parts[3].text, f.read.text)                     # the newest part first
+        self.assertIn("Part 3 of 6 of their story", plain(f.read.text))
+        self.assertTrue(f.read.shown)
+        self.assertFalse(W.rows[1].shown)
+        self.assertIn("Defeat 15 more to learn more of their story.", plain(f.readFoot.text))
+        W.Pad(W, "PADDUP")
+        self.assertIn(parts[2].text, f.read.text)
+        self.assertIn(parts[2].ask, f.read.text)
+        self.assertEqual(f.readFoot.text, "")
+        self.assertTrue(W.Pad(W, "PAD2"))                            # B: back to the entry, the book still open
+        self.assertIsNone(W.reading)
+        self.assertTrue(f.shown)
+        self.assertFalse(f.read.shown)
+        self.assertEqual(f.name.text, "Kolkar Wrangler")
+        # its kin: a kin's entry shows each of its kind you met in turn, gently, never in a fight
+        e.lua.execute("""local m = ControllerCamHUD.ns.GuideWindow.frame.model
+            m.SetCreature = function(self, id) self.creature = id end""")
+        mark = len(e.mock.printed)
+        self.defeat(e, 20, name="Kolkar Stormer", npc=3273)
+        e.update(4)
+        self.assertEqual(self.said(e, mark).split("\n"), ["[Field Guide] New entry for Kolkar Tribe!",
+                                                          "[Field Guide] Kolkar Tribe: more learned (11 kills)"])
+        W.Page(W, "journal")
+        at = [i for i, r in W.list.items() if r.name == "Kolkar Tribe"][0]
+        W.Choose(W, at)
+        self.assertEqual(f.name.text, "Kolkar Tribe")
+        self.assertEqual(list(W.cycle.list.values()), [3273, 3272])  # the one it learned of first, then the others
+        self.assertEqual(f.model.creature, 3273)
+        e.update(W.LIKENESS_EVERY + 2)
+        self.assertEqual(f.model.creature, 3272)                     # the next
+        self.assertEqual(f.model.alpha, 1)                           # (faded back in)
+        e.mock.state.combat = True                                   # in a fight: it stays as it is
+        e.update(W.LIKENESS_EVERY + 1)
+        self.assertEqual(f.model.creature, 3272)
+        e.mock.state.combat = False
+        W.Page(W, "bestiary")
+        self.assertIsNone(W.cycle)                                   # one creature's own entry: its own likeness
+        at = [i for i, r in W.list.items() if r.name == "Kolkar Stormer"][0]
+        W.Choose(W, at)
+        W.Pad(W, "PAD1")                                             # its kin's story: the kin's likenesses in turn
+        self.assertEqual(f.readTitle.text, "Kolkar Tribe")
+        self.assertEqual(list(W.cycle.list.values()), [3273, 3272])
+        W.Pad(W, "PAD2")
+        # a record kept before the six milestones: each kin's step read as the milestone its defeats reach now
+        old = J.Clean(T(kin=T(Defias=4, Kolkar=2)))
+        self.assertEqual((old.kin.Defias, old.kin.Kolkar, old.miles), (5, 2, 6))
+        self.assertEqual(J.Clean(old).kin.Defias, 5)                 # (and not again)
+        e.lua.execute("function GetLocale() return 'deDE' end")
+        self.assertIsNone(B.LoreOf("n:3272"))                        # the lore is in English: on an English game only
+        for key in list(B.LORE.kin.keys()):                          # every kin written comes to its six parts,
+            self.assertEqual(len(B.LoreParts(key, "kin")), 6, key)
+            self.assertIsNotNone(B.KIN_NAMES[key], key)              # and has its people's name in chat
         self.assertEqual(e.errors(), [])
 
     def test_beasts_go_to_fauna_and_the_pages_with_the_controller(self):

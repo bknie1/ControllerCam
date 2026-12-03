@@ -1,10 +1,11 @@
 -- ControllerCam HUD: the field guide's bestiary (what you learned of the creatures you fight).
--- Every creature you could fight that you came across has an entry, and the more of it you defeat, the more the
--- entry tells, in steps (B.STEPS): first only that you saw it; then what it is and where it lives; then its
--- habits (what it cast at you, what it did and said); then what it carried; then all of it. Elites, rares and
--- bosses tell more for each one. Its kin count as its own: every Defias you defeat teaches you of the Defias, so
--- the steps are sized to what questing where they live brings (B.STEPS_KIN), and the chat line names the kin
--- ("New entry for Defias!"), not each kind of them.
+-- Every creature you could fight that you came across has an entry, and the more of its kind you defeat, the more
+-- the entry tells, at milestones (B.MILESTONES: the 1st, 5th, 10th, 25th, 50th and 100th defeat): first what it
+-- is and where it lives; then its habits (what it cast at you, what it did and said); then what it carried; then
+-- the rest of its story, to the end. Each milestone opens a part of its lore (BestiaryLore.lua), from the
+-- people it belongs to (ogres, furbolgs) to its own tribe or clan. An elite, a rare or a boss counts for more
+-- than one (B.WORTH). Its kin count as its own: every Defias you defeat teaches you of the Defias, and the chat
+-- line names the kin ("New entry for Defias Brotherhood!"), not each kind of them.
 -- Where it comes from: the game says nothing to addons of a fight here (its combat log stays closed: the debug
 -- report says "combat log read: false"), so a defeat is seen on the creature itself. Your target, your focus,
 -- what you point at, the nameplates and your party's targets are looked at as their health changes; one that
@@ -27,10 +28,11 @@ B.MOST = 2500                -- creatures remembered (the ones only seen make ro
 B.LOOT_MOST, B.MAPS_MOST, B.CASTS_MOST, B.WORDS_MOST, B.REP_MOST = 12, 8, 6, 3, 3
 B.LOOT_RANKED = 40           -- kinds of loot kept for an elite, a rare or a boss (a boss drops many, a few at a time)
 B.ENCOUNTER_WAIT = 120       -- loot this soon after a boss is beaten is noted as after it (the dungeon probe)
-B.STEPS = { 1, 4, 10, 25 }   -- defeats to learn more of a creature alone of its kind: steps 1 to 4
-B.STEPS_KIN = { 1, 8, 25, 60 } -- one with kin: its kin's defeats and its own together (what questing among them
-                               -- brings; the last a few more)
-B.STEPS_RANK = { 1, 2, 4, 8 } -- an elite, a rare or a boss: fewer
+B.MILESTONES = { 1, 5, 10, 25, 50, 100 }   -- defeats of a kind (its kin's and its own) at which more is learned:
+                                           -- steps 1 to 6, each told in chat, nothing in between
+B.FULL = #B.MILESTONES                     -- the step at which it is known fully
+B.WORTH = { elite = 3, rare = 5, rareelite = 5, worldboss = 10, boss = 10 }   -- what one defeat counts for: an
+                             -- elite is worth three of the ordinary, a rare five (seldom met), a boss ten; else one
 B.WATCH_MOST = 200           -- creatures followed at once
 B.XP_WAIT = 1                -- seconds the experience line waits for the creature's own death to be seen
 B.SAME_DEATH = 4             -- seconds within which the two are one death
@@ -94,6 +96,7 @@ B.KIN_NAMES = {
     dunemaul = "Dunemaul Ogres", gordunni = "Gordunni Ogres", woodpaw = "Woodpaw Gnolls",
     wastewander = "Wastewander Bandits", sandfury = "Sandfury Trolls", bael = "Bael'dun Dwarves",
     jadefire = "Jadefire Satyrs", fallenroot = "Fallenroot Satyrs", silithid = "Silithid",
+    bloodfury = "Bloodfury Harpies",
 }
 B.FAMILY_NAMES = { Wolf = "Wolves", Wolves = "Wolves" }   -- a beast family's name for many, where not just an "s"
 
@@ -116,6 +119,78 @@ local function Try(fn, ...)
     local ok, a, b, c = pcall(fn, ...)
     if not ok then return nil end
     return a, b, c
+end
+
+---------------------------------------------------------------------------
+-- Lore: what the guide tells of a people, a part at each milestone (written in BestiaryLore.lua, in English)
+---------------------------------------------------------------------------
+-- B.Lore("race", "ogre", { "the first part", "the next", ..., ask = { [2] = "a question after the second?" } })
+-- B.Lore("kin", "crushridge", { race = "ogre", parent = nil, "its own first part", ... }): a tribe, clan or band
+-- of a people (parent: a larger kin it is part of, whose parts come before its own)
+B.LORE = { race = {}, kin = {} }
+function B.Lore(kind, key, t)
+    if B.LORE[kind] and type(key) == "string" and type(t) == "table" then B.LORE[kind][key:lower()] = t end
+end
+
+local function English()
+    local loc = GetLocale and GetLocale() or "enUS"
+    return type(loc) == "string" and loc:sub(1, 2) == "en"
+end
+
+-- A creature's lore: by its kin's word (or the reputation that is theirs), else a word of its own name; a tribe's
+-- before a people's. Its key and kind ("kin" or "race"), or nil
+function B.LoreKey(key)
+    local e = J.Data().beasts[key]                           -- (Beasts() comes later in the file)
+    if not (e and English()) then return nil end
+    local words = {}
+    local kin = B.KinOf(key)
+    if kin then
+        words[#words + 1] = kin.word:lower()
+        for w in kin.word:gmatch("[^%s%-,']+") do words[#words + 1] = w:lower() end
+    end
+    for w in e.name:gmatch("[^%s%-,']+") do words[#words + 1] = w:lower() end
+    for _, kind in ipairs({ "kin", "race" }) do
+        for _, w in ipairs(words) do
+            if B.LORE[kind][w] then return w, kind end
+        end
+    end
+    return nil
+end
+
+-- Its parts, the people's first and its own last, at most B.FULL: { { text = , ask = }, ... }. Each kin
+-- keeps all of its own; its people's fill what room is left (a tribe with little of its own says more of
+-- its people)
+function B.LoreParts(lkey, kind)
+    local chain, layer = {}, kind == "kin" and B.LORE.kin[lkey] or nil
+    while layer and #chain < 4 do
+        chain[#chain + 1] = layer
+        layer = type(layer.parent) == "string" and B.LORE.kin[layer.parent:lower()] or nil
+    end
+    local raceKey = kind == "race" and lkey or (chain[#chain] and chain[#chain].race)
+    local race = type(raceKey) == "string" and B.LORE.race[raceKey:lower()] or nil
+    local layers, room = {}, B.FULL
+    for _, l in ipairs(chain) do
+        local n = math.min(#l, room)
+        table.insert(layers, 1, { l = l, n = n })
+        room = room - n
+    end
+    if race then table.insert(layers, 1, { l = race, n = math.min(#race, room) }) end
+    local out = {}
+    for _, part in ipairs(layers) do
+        for i = 1, part.n do
+            out[#out + 1] = { text = part.l[i], ask = type(part.l.ask) == "table" and part.l.ask[i] or nil }
+        end
+    end
+    return out
+end
+
+-- A creature's lore as far as you know it: its parts, the step you are at, and the name to give it
+function B.LoreOf(key)
+    local lkey, kind = B.LoreKey(key)
+    if not lkey then return nil end
+    local parts = B.LoreParts(lkey, kind)
+    if #parts == 0 then return nil end
+    return parts, (B.Step(key))
 end
 local function Str(v) v = ns.Plain(v); return (type(v) == "string" and v ~= "") and v or nil end
 local function Num(v) v = ns.Plain(v); return type(v) == "number" and v or nil end
@@ -266,7 +341,7 @@ end
 ---------------------------------------------------------------------------
 -- What you know of one: its step, and its kin
 ---------------------------------------------------------------------------
--- Its kin: { word, keys, kills } (the creatures that share a word of its name and are of its type, or its beast
+-- Its kin: { word, keys, n, kills, worth, how, name } (the creatures that share a word of its name and are of its type, or its beast
 -- family, or a faction whose standing its defeat changed), or nil
 function B.KinOf(key)
     local beasts = Beasts()
@@ -311,22 +386,29 @@ function B.KinOf(key)
         for word in e.name:gmatch("[^%s%-,']+") do Consider(index.words[word:lower() .. "|" .. tostring(e.tid or "?")], "word") end
     end
     if not best then return nil end
-    local kills = 0
+    local kills, worth = 0, 0                                -- (its kin's defeats, and what they count for)
     for k in pairs(best.keys) do
-        if k ~= key and beasts[k] then kills = kills + beasts[k].kills end
+        if k ~= key and beasts[k] then
+            kills = kills + beasts[k].kills
+            worth = worth + beasts[k].kills * B.Worth(beasts[k])
+        end
     end
-    best.kills = kills
+    best.kills, best.worth = kills, worth
     best.name = B.KinName(best)
     return best
 end
 
--- What it takes to learn the next step of a creature, and the steps
+-- An elite, a rare or a boss
 local function Ranked(e)
     return e.boss or (e.class and e.class ~= "normal" and e.class ~= "trivial" and e.class ~= "minus")
 end
-function B.Steps(e, kin)
-    if Ranked(e) then return B.STEPS_RANK end
-    return kin and B.STEPS_KIN or B.STEPS
+B.Ranked = Ranked
+
+-- What one defeat of it counts for (B.WORTH)
+function B.Worth(e)
+    if type(e) ~= "table" then return 1 end
+    if e.boss then return B.WORTH.boss end
+    return B.WORTH[e.class or ""] or 1
 end
 
 -- The step a count of defeats reaches
@@ -338,19 +420,17 @@ function B.StepAt(steps, known)
     return step
 end
 
--- What you know of it: 0 (only seen) to 4 (all), with what counts towards it (its own defeats and its kin's)
--- and how many more the next step takes
+-- What you know of it: 0 (only seen) to B.FULL (all), with what counts towards it (its own defeats and its
+-- kin's, by what each counts for) and how many more the next milestone takes
 function B.Step(key)
     local e = Beasts()[key]
     if not e then return 0, 0, nil end
     local kin = B.KinOf(key)
-    local known = e.kills + (kin and kin.kills or 0)
+    local known = e.kills * B.Worth(e) + (kin and kin.worth or 0)
     if e.kills == 0 then known = 0 end                       -- (its kin tell you nothing of one never fought)
-    local steps, step = B.Steps(e, kin), 0
-    for i, need in ipairs(steps) do
-        if known >= need then step = i end
-    end
-    return step, known, steps[step + 1] and (steps[step + 1] - known) or nil
+    local step = B.StepAt(B.MILESTONES, known)
+    local need = B.MILESTONES[step + 1]
+    return step, known, need and (need - known) or nil
 end
 
 ---------------------------------------------------------------------------
@@ -439,9 +519,9 @@ function B.Kill(key, how)
     if not kin then                                          -- (one with kin: its kin's news is its own)
         for step = was + 1, now do J.News(page, key, step, false, nil, e.kills) end
     else
-        local total = kin.kills + e.kills
-        local told = J.Data().kin                            -- (each step of a kin told once)
-        for step = (told[kin.word] or 0) + 1, B.StepAt(B.STEPS_KIN, total) do
+        local total = kin.kills + e.kills                    -- (in chat: how many were defeated)
+        local told = J.Data().kin                            -- (each milestone of a kin told once)
+        for step = (told[kin.word] or 0) + 1, B.StepAt(B.MILESTONES, kin.worth + e.kills * B.Worth(e)) do
             J.News(page, key, step, false, "kin:" .. kin.name, total)
             told[kin.word] = step
         end
@@ -671,10 +751,14 @@ function B.Describe()
     for key, e in pairs(beasts) do
         known = known + 1
         if e.kills > 0 then fought = fought + 1 end
-        if B.Step(key) >= 4 then full = full + 1 end
+        if B.Step(key) >= B.FULL then full = full + 1 end
     end
     local heard = {}
     for _, k in ipairs({ "seen", "unit", "xp", "loot", "rep", "secret" }) do heard[#heard + 1] = k .. " " .. (B.heard[k] or 0) end
-    return ("bestiary: %d known, %d fought, %d known fully; followed now %d; since reload: %s; %s"):format(known,
-        fought, full, B.watched, table.concat(heard, ", "), B.ProbeWords())
+    local peoples, kins = 0, 0
+    for _ in pairs(B.LORE.race) do peoples = peoples + 1 end
+    for _ in pairs(B.LORE.kin) do kins = kins + 1 end
+    return ("bestiary: %d known, %d fought, %d known fully; followed now %d; since reload: %s; lore of %d peoples, %d kins%s; %s")
+        :format(known, fought, full, B.watched, table.concat(heard, ", "), peoples, kins,
+            English() and "" or " (English game only)", B.ProbeWords())
 end

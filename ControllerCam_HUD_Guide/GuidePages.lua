@@ -22,7 +22,10 @@ S.INSTANCE_ICON = "Interface\\Icons\\INV_Misc_Key_03"
 S.TOP = 3                    -- places shown for a creature
 S.LIVES = 6                  -- creatures shown for a place
 S.SUBS = 14                  -- places within shown for a zone
-S.STEP_WORDS = { L["what it is and where it lives"], L["its habits"], L["what it carries"] }   -- (the last: "known fully")
+-- what each milestone teaches (the last: "known fully"); every one also opens a part of its story
+S.STEP_WORDS = { L["what it is and where it lives"], L["its habits"], L["what it carries"], L["more of their story"],
+                 L["more of their story"] }
+S.LIKENESSES = 12            -- kin shown in turn beside a kin's entry, at most
 S.RANKS = { elite = L["Elite"], rare = L["Rare"], rareelite = L["Rare elite"], worldboss = L["Boss"] }
 S.KINDS = { party = L["Dungeon"], raid = L["Raid"], pvp = L["Battleground"], arena = L["Arena"] }
 
@@ -122,14 +125,15 @@ function S.CreatureDetail(row)
     if kin then
         facts[#facts + 1] = L["Kin: %s, %d kinds known, %d of them defeated"]:format(kin.name, kin.n, kin.kills + e.kills)
     end
-    if step >= 4 then
+    if step >= 1 and B.Worth(e) > 1 then facts[#facts + 1] = L["Each one counts as %d defeats."]:format(B.Worth(e)) end
+    if step >= B.FULL then
         if e.deaths == 1 then facts[#facts + 1] = L["It has killed you once."]
         elseif e.deaths > 1 then facts[#facts + 1] = L["It has killed you %d times."]:format(e.deaths) end
         facts[#facts + 1] = L["First met %s, last defeated %s."]:format(J.Day(e.first), J.Day(e.lastKill or e.last))
     end
     if more then
         local next = S.STEP_WORDS[step + 1]
-        facts[#facts + 1] = Muted(step == 3 and L["Defeat %d more to know it fully."]:format(more)
+        facts[#facts + 1] = Muted(step == B.FULL - 1 and L["Defeat %d more to know it fully."]:format(more)
             or L["Defeat %d more to learn %s."]:format(more, next))
         if kin and step >= 1 then facts[#facts + 1] = Muted(L["Every %s you defeat counts towards it."]:format(kin.word)) end
     end
@@ -141,7 +145,14 @@ function S.CreatureDetail(row)
         if m.k == here then line = line .. "  " .. Muted(L["here"]) end
         where[#where + 1] = line
     end
-    -- its habits, and what it carried
+    -- the part of its story the last milestone opened (A reads all of it), then its habits, and what it carried
+    local parts = step >= 1 and B.LoreOf(key)
+    if parts then
+        local at = math.min(step, #parts)
+        local part = parts[at]
+        lore[#lore + 1] = part.text .. (part.ask and ("\n" .. part.ask) or "")
+        lore[#lore + 1] = Muted(L["Part %d of %d of their story"]:format(at, #parts)) .. "\n"
+    end
     if step >= 2 then
         local casts = {}
         for _, c in ipairs(Most(e.casts, 4)) do casts[#casts + 1] = c.name end
@@ -167,7 +178,47 @@ function S.CreatureDetail(row)
     end
     return { name = e.name, icon = S.CreatureIcon(e, step), npc = step >= 1 and e.npc or nil, facts = Join(facts),
              head = #where > 0 and (step == 0 and L["Last seen"] or L["Where it lives"]) or nil, where = Join(where),
-             lore = Join(lore) }
+             lore = Join(lore), kinNpcs = kin and S.Likenesses(key, kin) or nil }
+end
+
+-- A kin's likenesses: the one chosen first, then every other of its kin you came across, the most defeated first
+-- (the entry shows them in turn: GuideWindow.lua)
+function S.Likenesses(key, kin)
+    local beasts, list = J.Data().beasts, {}
+    for k in pairs(kin.keys) do
+        local x = beasts[k]
+        if x and x.npc and k ~= key then list[#list + 1] = { npc = x.npc, kills = x.kills, name = x.name } end
+    end
+    table.sort(list, function(a, b)
+        if a.kills ~= b.kills then return a.kills > b.kills end
+        return a.name < b.name
+    end)
+    local out = {}
+    local own = beasts[key] and beasts[key].npc
+    if own then out[1] = own end
+    for _, x in ipairs(list) do
+        if #out >= S.LIKENESSES then break end
+        out[#out + 1] = x.npc
+    end
+    return out
+end
+
+-- A: its story as far as you know it, a part to a page (the window's reading view), with the kin's likenesses
+function S.ReadStory(row, W)
+    local key = row.news and row.news.key or row.key
+    local e = B.Get(key)
+    local parts, step = B.LoreOf(key)
+    if not (e and parts and step and step >= 1 and W and W.Read) then return false end
+    local pages = {}
+    for i = 1, math.min(step, #parts) do
+        pages[i] = parts[i].text .. (parts[i].ask and ("\n\n" .. parts[i].ask) or "")
+    end
+    local _, _, more = B.Step(key)
+    local foot = more and #parts > #pages and Muted(L["Defeat %d more to learn %s."]:format(more, L["more of their story"]))
+        or nil
+    local kin = B.KinOf(key)
+    W:Read(kin and kin.name or e.name, pages, foot, kin and S.Likenesses(key, kin) or { e.npc }, #parts)
+    return true
 end
 
 local function CreatureSummary(fauna)
@@ -176,7 +227,7 @@ local function CreatureSummary(fauna)
         for key, e in pairs(J.Data().beasts) do
             if (B.FAUNA[e.tid or 0] or false) == fauna then
                 known = known + 1
-                if B.Step(key) >= 4 then fully = fully + 1 end
+                if B.Step(key) >= B.FULL then fully = fully + 1 end
             end
         end
         local text = L["Known: %d, %d of them fully"]:format(known, fully)
@@ -191,6 +242,8 @@ S.bestiary = {
     List = function(alt, filter) return CreatureList(false, alt, filter) end,
     Detail = S.CreatureDetail,
     Summary = CreatureSummary(false),
+    Activate = S.ReadStory,
+    verb = L["Read"],
     empty = L["No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind."],
 }
 S.fauna = {
@@ -199,6 +252,8 @@ S.fauna = {
     List = function(alt, filter) return CreatureList(true, alt, filter) end,
     Detail = S.CreatureDetail,
     Summary = CreatureSummary(true),
+    Activate = S.ReadStory,
+    verb = L["Read"],
     empty = L["No beast met yet. The wolves, boars and rabbits you come across go in here."],
 }
 
@@ -347,11 +402,11 @@ function S.NewsWords(n)
     local kin = type(n.note) == "string" and n.note:match("^kin:(.+)$")
     if kin then                                              -- (its kin as a whole: Defias)
         if n.step <= 1 then return kin, L["a new entry"] end
-        local what = n.step >= 4 and L["known fully"] or L["more learned"]
+        local what = n.step >= B.FULL and L["known fully"] or L["more learned"]
         if n.count then what = what .. "  " .. L["(%d kills)"]:format(n.count) end
         return kin, what
     end
-    if n.step >= 4 then return e.name, L["known fully"] end
+    if n.step >= B.FULL then return e.name, L["known fully"] end
     return e.name, L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
 end
 
@@ -382,7 +437,10 @@ S.journal = {
         local page = S[n.page]
         local d = page and page.Detail({ key = n.key, icon = row.icon })
         if not d then return nil end
-        if type(n.note) == "string" and n.note:find("^kin:") then d.name = row.name end   -- (a kin: by its name)
+        if type(n.note) == "string" and n.note:find("^kin:") then             -- (a kin: by its name, and every
+            d.name = row.name                                                    -- one of it you met in turn)
+            d.cycle = d.kinNpcs
+        end
         local said = L["Learned %s by %s."]:format(J.Day(n.at), J.Short(n.who))
         d.facts = Muted(said) .. (d.facts and ("\n" .. d.facts) or "")
         return d
@@ -391,7 +449,7 @@ S.journal = {
         local beasts, fully = 0, 0
         for key in pairs(J.Data().beasts) do
             beasts = beasts + 1
-            if B.Step(key) >= 4 then fully = fully + 1 end
+            if B.Step(key) >= B.FULL then fully = fully + 1 end
         end
         return L["Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters."]:format(beasts, fully,
             Count(J.Data().places))

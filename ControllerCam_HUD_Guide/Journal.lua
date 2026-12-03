@@ -30,6 +30,9 @@ local function Num(v) return tonumber(v) end
 local function Str(v) return (type(v) == "string" and v ~= "") and v or nil end
 local function Key(k) return (type(k) == "number" or (type(k) == "string" and k ~= "")) and k or nil end
 
+J.MILES = 6                      -- the bestiary's milestones (Bestiary.lua's B.MILESTONES), as the record keeps them
+J.OLD_KIN_STEPS = { 1, 2, 4, 5 } -- a kin's step told before: the milestone its defeats reach now (1, 8, 25, 60)
+
 -- { [key] = n } with numbers only
 J.LOOT_KEPT = 40                 -- kinds of loot kept for a creature when the record is read (a boss's: the Bestiary's
                                  -- LOOT_RANKED; an ordinary creature's are fewer, LOOT_MOST)
@@ -109,9 +112,13 @@ function J.Clean(old)
                                         who = Str(n.who), note = Str(n.note), count = Num(n.count) }
         end
     end
-    for word, step in pairs(type(old.kin) == "table" and old.kin or {}) do   -- (how far each kin has been told)
-        if Str(word) and Num(step) then out.kin[word] = Num(step) end
+    -- how far each kin has been told: the milestone reached (a record from before the six milestones told four
+    -- steps, at 1, 8, 25 and 60 defeats: each is read as the milestone those defeats reach, so none is told twice)
+    local before = old.miles ~= J.MILES
+    for word, step in pairs(type(old.kin) == "table" and old.kin or {}) do
+        if Str(word) and Num(step) then out.kin[word] = before and (J.OLD_KIN_STEPS[Num(step)] or Num(step)) or Num(step) end
     end
+    out.miles = J.MILES
     return out
 end
 ns.RegisterSaved("journal", J.Clean)
@@ -216,7 +223,7 @@ function J.Tell()
     for _, name in ipairs(order) do
         local n = best[name]
         if (n.step or 1) > 1 then
-            local full = n.step >= 4
+            local full = n.step >= ((ns.Bestiary and ns.Bestiary.FULL) or J.MILES)
             if n.count then
                 print((full and L["[Field Guide] %s: entry complete (%d kills)"] or L["[Field Guide] %s: more learned (%d kills)"])
                     :format(name, n.count))

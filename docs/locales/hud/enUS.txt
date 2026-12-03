@@ -1436,6 +1436,7 @@ a line in chat when your field guide learns something: a creature's kind and hom
 what it is and where it lives
 its habits
 what it carries
+more of their story
 Elite
 Rare
 Rare elite
@@ -1453,6 +1454,7 @@ Seen %d times, not fought yet.
 Of a kind the game did not name
 Defeated: %d, %d of them by you
 Kin: %s, %d kinds known, %d of them defeated
+Each one counts as %d defeats.
 It has killed you once.
 It has killed you %d times.
 First met %s, last defeated %s.
@@ -1460,6 +1462,7 @@ Defeat %d more to know it fully.
 Defeat %d more to learn %s.
 Every %s you defeat counts towards it.
 here
+Part %d of %d of their story
 Casts: %s
 Defeating them changed your standing: %s
 Carried, of %d you looted: %s
@@ -1473,6 +1476,7 @@ defeated by you
 not fought yet
 By name
 By most defeated
+Read
 No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind.
 No beast met yet. The wolves, boars and rabbits you come across go in here.
 %d places within
@@ -1522,9 +1526,9 @@ within your skill
 taken by you
 By repute: what gatherers say of the old world. What you take yourself sets it right.
 Where
+Page
 What you have come across: %d
 Nothing to show here yet.
-Page
 Further
 Letter
 Show: %s
