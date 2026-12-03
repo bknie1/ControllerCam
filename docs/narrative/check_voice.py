@@ -1,6 +1,6 @@
 """Checks the lines written for the player's character (docs/narrative/WRITING.md).
 
-    python docs/narrative/check_voice.py                 every Voice_*.lua, Tales_*.lua and Chatter_*.lua
+    python docs/narrative/check_voice.py                 every Voice_*.lua, Tales_*.lua, Chatter_*.lua and Class_*.lua
     python docs/narrative/check_voice.py FILE [FILE...]  only these
     add --tells to list each line that reads as written by a machine (WRITING.md rule 12; counted, never a failure)
 
@@ -31,6 +31,14 @@ PLACE_TALES = 3
 # overheard chatter: what other passengers say on a zeppelin, a boat or the tram (Chatter_*.lua)
 CHAT_LEN, WHO_LEN = (15, 150), (4, 40)
 CHAT_AT = ("zeppelin", "boat", "tram")
+# the field guide's lore of the peoples you fight (ControllerCam_HUD_Guide/BestiaryLore.lua): a paragraph a part,
+# six parts a kin (its people's and its own together)
+LORE_FILE = os.path.join(ROOT, "ControllerCam_HUD_Guide", "BestiaryLore.lua")
+LORE_LEN, LORE_PARTS = (120, 460), 6
+# class voices: the moments a class has (said and thought), besides the occasions every voice has
+CLASS_OCC = ("trainer", "learned", "hard", "pet", "form", "totem", "seal")
+CLASSES = ("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID")
+PEOPLES = ("Human", "Dwarf", "Gnome", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "HighOrder", "Windshaper")
 SIDES = {"Horde": ("Orc", "Troll", "Tauren", "Scourge", "Windshaper"),
          "Alliance": ("Human", "Dwarf", "Gnome", "NightElf", "HighOrder")}
 FORBIDDEN = ('|', '%', '\\', '"', '\n', '\t')
@@ -40,12 +48,16 @@ GAME_WORDS = ("level", "levels", "quest", "quests", "xp", "experience points", "
 HERO_WORDS = ("hero", "champion", "chosen one", "destiny", "legendary")
 
 STUB = """
-local got = { voices = {}, shelves = {}, chatter = {} }
-ControllerCamHUD = { ns = { Stories = {
+local got = { voices = {}, shelves = {}, chatter = {}, classes = {}, lore = {} }
+ControllerCamHUD = { ns = { Bestiary = {
+    Lore = function(kind, key, t) got.lore[#got.lore + 1] = { kind = kind, key = key, data = t } end,
+}, Stories = {
     Wants = function() return true end,
     Voice = function(race, t) got.voices[#got.voices + 1] = { race = race, data = t } end,
     Shelf = function(tag, t) got.shelves[#got.shelves + 1] = { tag = tag, tales = t } end,
     Chatter = function(tag, t) got.chatter[#got.chatter + 1] = { tag = tag, talks = t } end,
+    WantsClass = function() return true end,
+    ClassVoice = function(class, t) got.classes[#got.classes + 1] = { class = class, data = t } end,
 } } }
 return got
 """
@@ -227,7 +239,8 @@ def check_file(path):
                 tell("%s [%d]" % (where, i), text)
                 if isinstance(text, str):
                     look_again(warnings, "%s [%d]" % (where, i), text)
-            check_line(problems, where + " ask", tale.ask, ASK_LEN)
+            if tale.ask is not None:                            # (optional: a question now and then)
+                check_line(problems, where + " ask", tale.ask, ASK_LEN)
             if isinstance(tale.ask, str) and not tale.ask.endswith("?"):
                 problems.append("%s: the ask does not end with a question mark: %s" % (where, tale.ask))
             once(where + " ask", tale.ask)
@@ -288,8 +301,99 @@ def check_file(path):
                 if not isinstance(key, (int, float)) and key not in ("id", "who", "race", "at"):
                     problems.append("%s: unknown field '%s'" % (where, key))
 
-    if not (lua_list(got.voices) or lua_list(got.shelves) or lua_list(got.chatter)):
-        problems.append("registers nothing (no S.Voice, S.Shelf or S.Chatter)")
+    for c in lua_list(got.classes) or []:
+        cls, data = c["class"], c.data
+        if cls not in CLASSES:
+            problems.append("class voice for '%s': not one of %s" % (cls, ", ".join(CLASSES)))
+
+        def pools(where, d):
+            for part, names, limits in (("said", SAID + CLASS_OCC, SAID_LEN), ("thought", THOUGHT + CLASS_OCC, THOUGHT_LEN)):
+                table = d[part]
+                if table is None:
+                    continue
+                for key in list(table.keys()):
+                    if key not in names:
+                        problems.append("%s.%s: unknown occasion '%s'" % (where, part, key))
+                        continue
+                    lines = lua_list(table[key]) or []
+                    counts["%s.%s.%s" % (where, part, key)] = len(lines)
+                    for i, text in enumerate(lines, 1):
+                        w = "%s.%s.%s[%d]" % (where, part, key, i)
+                        check_line(problems, w, text, limits)
+                        once(w, text)
+                        tell(w, text)
+                        if isinstance(text, str):
+                            look_again(warnings, w, text)
+                            if part == "said" and text[:1] in "\u201c'":
+                                problems.append("%s: no quote marks round a line said out loud: %s" % (w, text))
+            for key in list(d.keys()):
+                if key not in ("said", "thought", "races"):
+                    problems.append("%s: unknown part '%s'" % (where, key))
+
+        pools(str(cls), data)
+        races = data.races
+        for race in (list(races.keys()) if races is not None else []):
+            if race not in PEOPLES:
+                problems.append("%s.races: '%s' is not one of the playable peoples" % (cls, race))
+                continue
+            pools("%s.%s" % (cls, race), races[race])
+
+    # the field guide's lore: B.Lore("race" or "kin", key, { paragraphs..., race = , parent = , ask = { [n] = } })
+    lore = lua_list(got.lore) or []
+    kinds = {"race": {}, "kin": {}}
+    for entry in lore:
+        kind, key, data = entry.kind, entry.key, entry.data
+        where = "lore %s %s" % (kind, key)
+        if kind not in kinds:
+            problems.append("%s: the kind wants race or kin" % where)
+            continue
+        if not (isinstance(key, str) and re.fullmatch(r"[a-z']{3,24}", key)):
+            problems.append("%s: the key wants the kin's word in lower case" % where)
+        elif key in kinds[kind]:
+            problems.append("%s: written twice" % where)
+        parts = lua_list(data) or []
+        kinds[kind][key] = (len(parts), data)
+        if not 1 <= len(parts) <= LORE_PARTS:
+            problems.append("%s: %d parts (wants 1 to %d)" % (where, len(parts), LORE_PARTS))
+        for i, text in enumerate(parts, 1):
+            check_line(problems, "%s [%d]" % (where, i), text, LORE_LEN)
+            once("%s [%d]" % (where, i), text)
+            tell("%s [%d]" % (where, i), text)
+            if isinstance(text, str):
+                look_again(warnings, "%s [%d]" % (where, i), text)
+        asked = data.ask
+        for n in (list(asked.keys()) if asked is not None else []):
+            if not (isinstance(n, int) and 1 <= n <= len(parts)):
+                problems.append("%s: an ask for part %s, which it does not have" % (where, n))
+            check_line(problems, "%s ask %s" % (where, n), asked[n], ASK_LEN)
+            if isinstance(asked[n], str) and not asked[n].endswith("?"):
+                problems.append("%s ask %s: does not end with a question mark" % (where, n))
+            once("%s ask %s" % (where, n), asked[n])
+            tell("%s ask %s" % (where, n), asked[n], ask=True)
+        for k in list(data.keys()):
+            if not isinstance(k, (int, float)) and k not in ("race", "parent", "ask"):
+                problems.append("%s: unknown field '%s'" % (where, k))
+    for key, (n, data) in kinds["kin"].items():                 # every kin comes to its six parts with its people's
+        race, parent, total, seen_ = data.race, data.parent, n, set()
+        while isinstance(parent, str) and parent not in seen_:
+            seen_.add(parent)
+            if parent not in kinds["kin"]:
+                problems.append("lore kin %s: its parent '%s' is not written" % (key, parent))
+                break
+            total += kinds["kin"][parent][0]
+            race = race or kinds["kin"][parent][1].race
+            parent = kinds["kin"][parent][1].parent
+        if race is not None and race not in kinds["race"]:
+            problems.append("lore kin %s: its people '%s' is not written" % (key, race))
+        elif race is not None:
+            total += kinds["race"][race][0]
+        if total < LORE_PARTS:
+            warnings.append("lore kin %s: %d parts in all (six milestones want %d)" % (key, total, LORE_PARTS))
+    if lore:
+        counts["lore (peoples, kins)"] = "%d, %d" % (len(kinds["race"]), len(kinds["kin"]))
+
+    if not (lua_list(got.voices) or lua_list(got.shelves) or lua_list(got.chatter) or lua_list(got.classes) or lore):
+        problems.append("registers nothing (no S.Voice, S.Shelf, S.Chatter, S.ClassVoice or B.Lore)")
     if lines_seen[0]:
         summary = ", ".join("%s %d" % (k, v) for k, v in tells.items())
         if asks[0]:
@@ -303,7 +407,9 @@ def main(argv):
     listing = "--tells" in argv
     argv = [a for a in argv if a != "--tells"]
     files = argv or sorted(glob.glob(os.path.join(FOLDER, "Voice_*.lua")) + glob.glob(os.path.join(FOLDER, "Tales_*.lua"))
-                           + glob.glob(os.path.join(FOLDER, "Chatter_*.lua")))
+                           + glob.glob(os.path.join(FOLDER, "Chatter_*.lua"))
+                           + glob.glob(os.path.join(FOLDER, "Class_*.lua"))
+                           + glob.glob(LORE_FILE))
     bad = 0
     for path in files:
         problems, warnings, counts = check_file(os.path.abspath(path))

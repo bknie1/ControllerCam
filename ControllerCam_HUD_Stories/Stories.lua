@@ -98,6 +98,23 @@ end
 -- Your people's voice, or nil
 function S.Own() return S.voices[N.Race() or ""] end
 
+-- Your class, as the game names it (WARRIOR, PRIEST...), or nil
+function S.Class()
+    local _, class = Try(UnitClass, "player")
+    return Str(class)
+end
+
+-- A class's voice (Class_*.lua): { said = { occasion = { lines } }, thought = { ... },
+-- races = { [people] = { said = { ... }, thought = { ... } } } }: what your character says and thinks because of
+-- their class, some lines for anyone of it, some only for their own people. Only yours is kept in memory.
+S.classes = {}
+function S.WantsClass(class)
+    return S.English() and S.Class() == class
+end
+function S.ClassVoice(class, data)
+    if type(class) == "string" and type(data) == "table" then S.classes[class] = data; S.pools = {} end
+end
+
 -- A people new to the old world (their voice says newcomer = true) speak as travellers who have seen it: their
 -- lines and tales wait until the character has stood in it once (any of the old world's maps), and are quiet
 -- at home before that. Everyone else has always been here.
@@ -159,11 +176,29 @@ end
 ---------------------------------------------------------------------------
 -- Lines: out loud, thoughts, and thoughts about a place
 ---------------------------------------------------------------------------
--- Your people's lines for an occasion, or nil: part = "said" or "thought"
+-- Your lines for an occasion, or nil: part = "said" or "thought". Your people's, then your class's (for anyone
+-- of it, and for your people as it), together: worked out once, the same table after
+S.pools = {}
 function S.Pool(part, occasion)
-    local v = S.On() and S.Own() or nil
-    local pool = v and type(v[part]) == "table" and v[part][occasion]
-    return (type(pool) == "table" and #pool > 0) and pool or nil
+    if not S.On() then return nil end
+    local race = N.Race()
+    if not race then return nil end
+    local key = part .. ":" .. occasion
+    local got = S.pools[key]
+    if got ~= nil then return got or nil end
+    local out = {}
+    local function Add(t)
+        local pool = type(t) == "table" and type(t[part]) == "table" and t[part][occasion]
+        if type(pool) == "table" then for _, line in ipairs(pool) do out[#out + 1] = line end end
+    end
+    Add(S.Own())
+    local class = S.classes[S.Class() or ""]
+    if class then
+        Add(class)
+        Add(type(class.races) == "table" and class.races[race] or nil)
+    end
+    S.pools[key] = #out > 0 and out or false
+    return S.pools[key] or nil
 end
 function S.Said(occasion) return S.Pool("said", occasion) end
 
@@ -660,6 +695,7 @@ function S.Describe()
         (S.quietUntil and GetTime() < S.quietUntil) and "; put off" or "")
         .. (S.rehearsing and ("; rehearsing, %d written down"):format(#(ns.db and ns.db.storyLog or {})) or "")
         .. (S.Overheard and ("; " .. S.Overheard.Describe()) or "")
+        .. (S.ClassMoments and ("; " .. S.ClassMoments.Describe()) or "")
 end
 
 ns.RegisterModule("stories", S)

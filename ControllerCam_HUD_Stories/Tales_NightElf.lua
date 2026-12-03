@@ -364,4 +364,50 @@ S.Shelf("NightElf", {
       "His followers tried to reach him, and some were changed by it. They call themselves the Druids of the Fang now, and keep the caves, and seem to believe the nightmare is the cure. A faithful few are said to be down there still, trying to wake him.",
       "When it is told at home, the elders always end on the same point. He went far from any grove that knew him, with only a few followers, sure that a good purpose would keep him safe.",
       ask = "Is Naralex still dreaming down there now?" },
+
+    { id = "blue_child", title = "The Blue Child",
+      "On clear nights there are two moons, the great White Lady and the small Blue Child, and village children are told how the two came to share one sky. A grandmother at Dolanaar told it to every child in reach, and this is her telling.",
+      "The Blue Child wandered off once, far across the sky, to see what lay past the stars, and the White Lady stopped and waited. Ever since, the small moon has run a little behind, and the great one does not set until she is sure it is following.",
+      "The priestesses do not teach it in the temple. Nor do they forbid it, and more than one has been heard telling it to a sleepy child, with the White Lady standing for Elune and nobody pretending otherwise.",
+      ask = "What did the Blue Child see, out past the stars?" },
+
+    { id = "eldrethalas", title = "The City That Did Not Drown", at = 1444,
+      "Our elders speak of Eldre'Thalas with a frown. It was a city of the Highborne in Feralas in the days of the queen, built for study, and when the Well fell and the land tore apart it stood far enough off to come through whole.",
+      "Its Highborne would no more give up their magic after the Sundering than the ones who sailed east. They stayed where they were and raised wards round the city, and the rest of our people, busy with their own losses, forgot them soon enough.",
+      "Hunters out of Feathermoon have seen its walls, deep in the forest under vines and moss. Ogres have moved into the outer halls, call the place Dire Maul, and keep their cooking fires in what were once reading rooms.",
+      "In the inner halls, a Feathermoon sentinel told me, a few Highborne live on behind their wards, working the old magic. What feeds it she would not guess aloud, except that it has been shut in a long while and does not like it.",
+      "Some at home want them brought out and judged. Some would leave them to their walls. A few of the young wonder what the last of the old court would make of us now, looking out at a people who sleep in a tree and have begun to grow old." },
+
+    { id = "blackfathom", title = "The Temple the Sea Took", at = 1440,
+      "On the Zoram Strand, the coast of Ashenvale, there was a temple to Elune in the old days, and the priestesses still name it in their prayers. It was half drowned in the Sundering, and our people left it to the water.",
+      "Blackfathom Deeps, it is called now, and its tenants keep changing. Naga came first, up out of the sea, and satyrs after them. Lately the sentinels have reported robed strangers in the lower halls, chanting in a tongue nobody at home can place.",
+      "A sentinel who went in told our village there is a pool at the very bottom, black and still, where the robed ones go to kneel. The water moved when nobody was near it, she said, slowly, as though something under it were turning over in its sleep.",
+      "The priestesses pray for the temple by its old name, and for the statue of Elune they remember in its great hall. Nobody at home has seen it since. The sentinel did not go far enough in to look, and when asked, she says she is glad of it.",
+      ask = "Does the statue of Elune still stand in that drowned hall?" },
+
+    { id = "aldrassil", title = "A Tree upon a Tree", at = 1438,
+      "The young who begin in Shadowglen grow up under Aldrassil, a great tree rooted in Teldrassil itself, so that the druids there live in a tree on a tree. Children who notice this are delighted with it for days.",
+      "One of them asked a druid in Shadowglen what Teldrassil grows on, and he said the sea, and she went off satisfied. He stood a while afterwards looking down at the roots, and later told another druid he would have liked a better answer himself." },
+
+    { id = "archer_stars", title = "The Archer in the Stars",
+      "Sentinels on long watches learn the stars, and they have names for them the priestesses never use. Seven bright ones in a curve low over the sea are the Archer's Bow, and the faint star beside them is her arrow, which never leaves the string.",
+      "Recruits always ask when she will loose it. The old sentinels tell them she is waiting for a clear shot, has waited since before there were trees on Teldrassil, and will know it when she sees it, and until then they had better watch the road." },
+
+    { id = "shandris", title = "The General's Letters", at = 1444,
+      "The sentinels at Feathermoon Stronghold, off the coast of Feralas, serve under General Shandris Feathermoon, and every recruit learns early that she began as an orphan. In the first war against the demons she lost her family, and Tyrande took her in.",
+      "The young priestess raised her through that war and after it, and taught her the bow before almost anything else. The two have stood by each other through every age since, one at the temple and the other in the field.",
+      "Recruits hear she is the finest archer living, and believe it. They hear less often that she writes to the High Priestess from Feathermoon, long letters, and sends them by hippogryph whenever the coast is quiet enough to spare a rider.",
+      "A rider who has carried them says the letters are thick and the replies are thicker, and that the general reads hers on the wall above the sea with her back to the stronghold. Nobody at Feathermoon goes up onto that wall while she is reading." },
+
+    { id = "move", title = "Moving to the Tree", at = 1438,
+      "When Teldrassil was grown and the city in its crown was ready, families in Ashenvale and on the slopes below Hyjal had to decide whether to move. For people who had lived in the same glades for an age, it took some deciding.",
+      "Some went at once, glad of a new start after the war. Some refused outright, and still live at Astranaar and the old villages. A great many went back and forth for a season, carrying a few things over each time, loath to leave the old house empty.",
+      "A huntress from Astranaar told of her grandmother, who moved to Darnassus and still, every so often, takes a basket down to the boat, crosses to Darkshore and walks south into Ashenvale to sweep out the old house and sleep in it for a night.",
+      "Nobody else lives there. The grandmother does not want anyone to, and she does not want it to fall into ruin either, and she has never seen any need to choose between the two.",
+      ask = "What does the grandmother do with her one night in the old house?" },
+
+    { id = "rifle", title = "Bow against Rifle", at = 1439,
+      "In Auberdine I was told of a contest on the beach between a dwarf from the digs and a young sentinel, to settle an argument about bow and rifle. They set up a row of driftwood along the sand, and half the village came down to watch.",
+      "The dwarf hit every mark from further off than the sentinel could have managed, and every bird for a mile went up screaming. The sentinel hit every mark too, closer in, and the gulls on the next post along never so much as looked round.",
+      "The village was split over who had won. The fishers backed the sentinel, since they had to live with the gulls. The dwarf went home to Ironforge with one of her arrow feathers in his hat, and when he tells the story there, she wins it." },
 })

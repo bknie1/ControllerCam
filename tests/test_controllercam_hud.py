@@ -26962,7 +26962,8 @@ class Stories(unittest.TestCase):
         d = self.env(race="Draenei", side="Alliance")                # (not playable in this game: no voice)
         self.assertEqual(self.keys(d.ns.Stories.voices), [])
         self.assertEqual(self.keys(d.ns.Stories.shelves), ["Alliance", "Eastern", "Kalimdor", "World"])
-        self.assertIsNone(d.ns.Stories.Said("boss"))
+        self.assertEqual(sorted(self.lines(d.ns.Stories.Said("boss"))),     # only the class's (the test's
+                         sorted(self.lines(d.ns.Stories.classes.HUNTER.said.boss)))   # character: a hunter)
         for race, number, side, voice in (("Skyborne", 95, "Alliance", "HighOrder"),
                                           ("Skyborne", 96, "Horde", "Windshaper")):
             sky = self.env(race=race, side=side, number=number)
@@ -27367,7 +27368,9 @@ class Stories(unittest.TestCase):
     def test_more_to_say_out_loud_for_what_the_commentary_marks(self):
         e = self.env()
         S, C = e.ns.Stories, e.ns.Commentary
-        more = self.lines(S.voices.Scourge.said.boss)
+        more = self.lines(S.Said("boss"))                             # your people's, and your class's (a hunter)
+        self.assertTrue(set(self.lines(S.voices.Scourge.said.boss)) <= set(more))
+        self.assertTrue(set(self.lines(S.classes.HUNTER.said.boss)) <= set(more))
         old = ["Stay dead. Some of us didn't.", "Welcome to the other side. You get used to the smell."]
         heard = set()
         for _ in range(len(more) + len(old)):
@@ -29627,6 +29630,107 @@ class Overheard(unittest.TestCase):
         tram = [t for t in a.ns.Overheard.pools.Alliance.values() if t.at == "tram"]
         self.assertTrue(tram)                                         # (the tram is the Alliance's)
         self.assertEqual(e.errors() + a.errors(), [])
+
+
+class ClassVoices(unittest.TestCase):
+    """Your character's class in their voice: lines at the class's moments, and your people's way of being it."""
+
+    env = Stories.env
+
+    VOICE = """S.ClassVoice("PRIEST", {
+        said = { trainer = { "Back for more prayers, teacher." }, seal = { "By the Light, then." } },
+        thought = { trainer = { "Every visit the old priest looks more tired." },
+                    learned = { "Another prayer to get wrong at the worst moment." },
+                    hard = { "That one went on too long. My hands are still shaking." },
+                    level = { "Steadier hands at the altar than last month." },
+                    seal = { "The Light settles on the blade like dust on a sill." } },
+        races = { Scourge = { thought = { level = { "The Light still stings. Less than it did, though." } } } },
+    })"""
+
+    def priest(self, **kw):
+        e = self.env(**kw)
+        e.mock.units.player["class"] = "PRIEST"
+        e.lua.execute("local S = ControllerCamHUD.ns.Stories\n" + self.VOICE)
+        K = e.ns.ClassMoments
+        K.random = lambda: 0.0
+        e.update(K.QUIET + 1)
+        return e, K
+
+    def thought(self, e):
+        r = e.ns.Commentary.Current()
+        return r and r.thought
+
+    def test_class_lines_join_your_peoples_and_your_people_as_this_class(self):
+        e, K = self.priest()
+        S = e.ns.Stories
+        level = list(S.Pool("thought", "level").values())
+        self.assertTrue(set(S.voices.Scourge.thought.level.values()) <= set(level))   # your people's,
+        self.assertIn("Steadier hands at the altar than last month.", level)            # the class's,
+        self.assertIn("The Light still stings. Less than it did, though.", level)       # and a Forsaken priest's
+        other = self.env(race="Tauren")                               # a tauren: not the Forsaken's line
+        other.mock.units.player["class"] = "PRIEST"
+        other.lua.execute("local S = ControllerCamHUD.ns.Stories\n" + self.VOICE)
+        self.assertNotIn("The Light still stings. Less than it did, though.",
+                         list(other.ns.Stories.Pool("thought", "level").values()))
+        self.assertIn("class voice: PRIEST", S.Describe())
+        self.assertEqual(e.errors() + other.errors(), [])
+
+    def test_a_trainer_visit_speaks_only_when_something_is_learned_there(self):
+        e, K = self.priest()
+        e.lua.execute("function IsTradeskillTrainer() return false end")
+        e.mock.fire("TRAINER_SHOW")
+        e.mock.fire("TRAINER_CLOSED")
+        e.update(K.SETTLE + 1)
+        self.assertIsNone(self.thought(e))                            # a visit, nothing learned: nothing
+        e.mock.fire("TRAINER_SHOW")
+        for _ in range(3):                                            # a visit's worth of new prayers: one thought
+            e.mock.fire("LEARNED_SPELL_IN_TAB", 2061, 2)
+            e.update(0.5)
+        self.assertIsNone(self.thought(e))                            # (still learning)
+        e.update(K.SETTLE + 0.5)
+        self.assertEqual(self.thought(e), "Every visit the old priest looks more tired.")
+        self.assertEqual(K.counted.trainer, 1)
+        e.mock.fire("TRAINER_CLOSED")
+        e.update(e.ns.Commentary.HOLD * 2)
+        e.mock.fire("LEARNED_SPELL_IN_TAB", 2062, 2)                  # soon after: not again (rare and earned)
+        e.update(K.SETTLE + 0.5)
+        self.assertIsNone(self.thought(e))
+        self.assertEqual(e.errors(), [])
+
+    def test_after_a_long_fight_or_a_close_call_and_never_in_one(self):
+        e, K = self.priest()
+        e.lua.execute("HP = 1000; function UnitHealth() return HP end; function UnitHealthMax() return 1000 end")
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        e.update(10)                                                  # a short, easy fight: nothing after
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        e.update(K.AFTER + 1)
+        self.assertIsNone(self.thought(e))
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        e.g.HP = 120                                                  # a close call
+        e.mock.fire("UNIT_HEALTH", "player")
+        e.update(5)
+        self.assertIsNone(self.thought(e))                            # nothing in the fight
+        e.g.HP = 700
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        e.update(K.AFTER + 0.5)
+        self.assertEqual(self.thought(e), "That one went on too long. My hands are still shaking.")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_seal_the_first_time_then_rarely(self):
+        e, K = self.priest()
+        K.random = lambda: 0.99                                       # (no luck needed the first time)
+        e.lua.execute("function GetSpellInfo(id) if id == 21084 then return 'Seal of Righteousness' end end")
+        e.mock.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 21084)
+        self.assertEqual(self.thought(e), "The Light settles on the blade like dust on a sill.")
+        self.assertTrue(e.ns.Stories.Mine().told["class:first:seal"])
+        e.update(K.APART + e.ns.Commentary.HOLD)
+        e.mock.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-2", 21084)
+        self.assertIsNone(self.thought(e))                            # after that: rarely
+        self.assertEqual(e.errors(), [])
 
 
 if __name__ == "__main__":

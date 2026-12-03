@@ -375,4 +375,50 @@ S.Shelf("Orc", {
       "Riders crossing the Barrens are told one thing about storms. Never shelter under the lone tree. Out on those plains there is often only one, and lightning goes looking for it like a thief for the only lit house.",
       "Every season some traveller forgets, and the grunts at the Crossroads say the same thing over what is left. Lie down in the open, get wet, live.",
       ask = "Why is the only shelter in sight so often the most dangerous place to stand?" },
+
+    { id = "taretha", title = "The Girl at Durnholde", at = 1424,
+      "A grunt who stands guard outside Grommash Hold told me this, and said he had it from an older guard. At Durnholde, when the Warchief was still a slave there, one human in the keep treated him as a person.",
+      "She was a servant's daughter called Taretha. She passed him notes in secret, and books, and wrote back whenever he answered, so that for years the only letters he ever had were hers.",
+      "When he made up his mind to escape, she helped him get out of the keep. Lord Blackmoore found out what she had done. The grunt would not say what Blackmoore did to her, and I did not ask twice.",
+      "The Warchief came back for Durnholde in the end, with the freed camps behind him, and Blackmoore did not live through the day. Of all the humans in that keep, hers is the one name the guards at the Hold say without spitting.",
+      ask = "What was in the first note she passed him?" },
+
+    { id = "cleft", title = "The Cleft of Shadow", at = 1454,
+      "Orgrimmar keeps its warlocks in the Cleft of Shadow, a dark, narrow gully cut into the floor of the city, and everyone who lives there knows exactly where it is. Old grunts walk the long way round.",
+      "A grandmother at Razor Hill would not let her grandsons buy so much as a candle in the Cleft. When they asked why the Warchief let warlocks stay in his city at all, she said he would sooner keep them where his guards could count them.",
+      "Those who train there now are mostly young, and polite in the market. Some old soldiers nod to them. One old grunt in the Drag spits in the dust whenever a robe goes past, and then rubs it out with his boot." },
+
+    { id = "cactus", title = "Cactus Apples", at = 1411,
+      "Every child in Durotar learns to peel a cactus apple without losing a finger. Cut off both ends, slit the skin from top to bottom, and roll the fruit out of it with the flat of the knife.",
+      "A peon from Razor Hill once lost his way in the dust for most of a week and lived on nothing else. His mother sat up half the night picking the spines out of him, and kept them in a jar on the shelf over the fire." },
+
+    { id = "gromgol", title = "Hammocks at Grom'gol", at = 1434,
+      "Grunts sent to Grom'gol, the Horde's camp in the north of Stranglethorn, come home talking about the wet before anything else. Nothing dries there. A shirt hung out at dawn is wetter by dusk.",
+      "Orcs raised in Durotar's dust sleep badly in it. A Darkspear at the camp showed them how to sling a hammock between two posts, high off the ground and out of reach of whatever walks about at night.",
+      "One grunt from Razor Hill would not have it. An orc sleeps on the ground, he said, and he did, until the morning he woke with a snake as long as a spear coiled on his chest for the warmth.",
+      "He lay still until the sun came round onto the tent and the snake went off to find somewhere warmer. That night he slung a hammock, badly, and the Darkspear came over without a word and tied the knots again." },
+
+    { id = "scorpid", title = "A Scorpid in a Jar", at = 1411,
+      "The young sent to the Valley of Trials come home with scorpid stories. The one told most is about a boy who caught a scorpid, snapped off its sting and kept it in a jar to show his mother.",
+      "It lived on beetles for a whole season and never forgave him. Every morning it stood in the same corner of the jar, facing his bed, with the stump of its tail working at nothing.",
+      "In the end his mother made him carry it back to the valley and tip it out where he had found it. It walked off under a rock without looking round, and he stood there a long while holding the empty jar." },
+
+    { id = "deserter", title = "Down from the Mountain", at = 1428,
+      "An old grunt at the Crossroads told me about a Blackrock orc who walked up to the gates of Orgrimmar one spring. He had served Rend at Blackrock Mountain, and had come all the way across the sea to be done with it.",
+      "The guards at the gate nearly killed him. He let them take his axe and sat down in the dust outside with his hands on his knees, and he was still sitting there when the sun went down.",
+      "In the end they took him in to be questioned. He told them what he knew of the mountain, the dragon, Rend's captains and the tunnels under the spire. The Warchief's people held it up against what their scouts had seen, and found no lie in it.",
+      "Then nobody knew what to do with him. Grunts who had lost friends to the Blackrock would not eat beside him, and he did not ask them to. He took work hauling stone with the peons, because nobody else would have him.",
+      "He hauled stone a long while before anyone sat down at his fire. The first was a woman whose brother the Blackrock had killed. She said nothing to him, ate her supper and left, and she came back the next night.",
+      ask = "What made her sit down at his fire that first night?" },
+
+    { id = "southfury", title = "Crossing the Southfury", at = 1411,
+      "Before there was a bridge over the Southfury, orcs going from Durotar into the Barrens crossed where the river ran wide and shallow, holding a rope strung from bank to bank, with their packs on their heads.",
+      "Wolves swam it on their own and waited on the far side, and shook themselves over anyone who climbed out dry. Riders swear the wolves liked that part of the journey better than any other.",
+      "An old peon who carried loads over that ford every day of the first seasons still goes down to look at it. One of the stakes the rope was tied to is still there, worn smooth on one side by every hand that took hold of it." },
+
+    { id = "flying_machines", title = "The Gnomes' Flying Machines",
+      "Old soldiers of the Second War carry worse things than most, and when the young ask about it, they talk about the gnomes' flying machines instead, because those at least make the young laugh.",
+      "The machines were small and noisy and carried nothing worth fearing. They buzzed round and round over a camp and flew off again. The grunts threw axes at them and hit nothing, and next morning a human army arrived knowing where everything was.",
+      "So the Horde came to hate the buzzing more than it hated cannon. An old grunt in Razor Hill still ducks at the sound of a big beetle, and then makes a show of reaching for his cup.",
+      "The goblins sold the Horde airships of its own, great bags of air with baskets slung under them. Grunts who went up in them could look down on the gnomes' machines from there, buzzing about below like flies over a midden." },
 })

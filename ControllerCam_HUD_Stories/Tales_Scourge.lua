@@ -360,4 +360,51 @@ S.Shelf("Scourge", {
       "Nobody has us, the Forsaken told him. We did not go anywhere. We are standing right here. The witch doctor was quiet a long moment, then asked, more politely still, whether anyone was waiting for them on the other side.",
       "There was no answer to give him. He left without finishing his drink, and since then, they say, the trolls in the Valley of Spirits make a small sign when one of us goes by. Nobody has explained what it is for.",
       ask = "If someone was meant to receive the dead, what are they doing while they wait?" },
+
+    { id = "bulwark", title = "Night at the Bulwark", at = 1422,
+      "The Bulwark is the Forsaken's wall at the edge of Tirisfal, where the glades end and the plaguelands begin. The Deathguard posted there watch the Scourge across the line every night of the year.",
+      "The Scourge do not hide. They stand out in the dead fields in plain sight, sometimes a great many of them, quite still, facing the wall. Then, for no reason anyone on the wall has ever found, they come.",
+      "A guard who served there a long while told me the hardest part is the faces. The Scourge were Lordaeron's people too, the same as the guards, and sooner or later everyone on that wall sees someone they knew.",
+      "He saw a baker from his own street standing among the dead, with flour still on her apron, or what had been flour. She was there three nights running. On the fourth she came at the wall with the rest.",
+      "He did what a guard does. Afterwards he went out with the burial detail and found her, and buried her apart from the others, under a stone with her name scratched on it, which is more than most of the Scourge get.",
+      ask = "Did she know him, at the end, or was there only the voice?" },
+
+    { id = "canals", title = "What Runs in the Canals", at = 1458,
+      "The canals of the Undercity run green, thick and slow, and give off a light of their own. Newcomers always ask what it is. Those who have lived down there a while give a different answer every time, each worse than the last.",
+      "The truth, as near as anyone can tell, is that the apothecaries pour their leavings into it and nobody has ever drained it. A Deathguard who fell in once climbed out with his tabard dyed to match, and wore it like that on watch until it faded." },
+
+    { id = "deathknell", title = "The Book at Deathknell", at = 1420,
+      "At Deathknell, where the dead who wake free in Tirisfal are brought to their senses, a priest keeps a book. Everyone who climbs out of the crypt is asked for a name, and it goes in the book with the day.",
+      "Most give the name they had. Some cannot remember it and choose another, from a headstone, a sign over a shop, a word they like the sound of. A few leave the line blank and come back to fill it in later.",
+      "A Deathguard who stood watch there told me a woman came back after a long while to cross out the name she had chosen and write her old one over it. It had come back to her on the road to Brill, while she was buying a lantern.",
+      ask = "What was it about buying a lantern that brought her name back?" },
+
+    { id = "veteran", title = "The Old Soldier at the Tower", at = 1420,
+      "One of the Forsaken who work the zeppelin tower outside Brill was a soldier of Lordaeron in the Second War. He fought the Horde from the hills of Hillsbrad to the walls of the capital, and he remembers all of it.",
+      "Now he sees orcs aboard. He hands them up the ramp, warns them about the gap and tells them how the wind is over the sea. He is perfectly civil, and he does not shake hands.",
+      "Once an orc veteran knew the old Lordaeron soldier in the way he stood, and asked him where he had fought. Between them they worked out that they had been at the same river crossing on the same day, on opposite banks.",
+      "They talked so long at the top of the tower that the zeppelin left without the orc. He caught the next one. On the ramp he stopped and put out his hand, and the Forsaken looked at it a while, and then took it." },
+
+    { id = "appetite", title = "A Matter of Appetite",
+      "Bread and meat taste of very little to the Forsaken. A fresh corpse, on the other hand, will close a wound in one of us faster than any bandage, if we are willing to kneel and eat from it.",
+      "Most do it only in need, out in the field, and do not talk about it afterwards. A few have grown fond of it, and the rest keep an eye on those few, the way a village kept an eye on a man who drank before noon.",
+      "An orc who saw it done near the Sepulcher told the Forsaken he was travelling with that he had seen worse in the old Horde, and went to look at the trees until it was over. When they walked on, he kept to the Forsaken's other side, upwind." },
+
+    { id = "lament", title = "The Song in the Royal Quarter", at = 1458,
+      "A Deathguard who has stood watch near the Royal Quarter told me that some nights a song comes out of it, in a tongue none of the guards know. It sounds like elvish, he said, though none of them would swear to it.",
+      "Nobody sings along and nobody asks. The guards stand a little straighter while it lasts. The Dark Lady was an elf of Quel'Thalas before she was anything else, and the Forsaken know better than to say so aloud.",
+      "The bats go quiet, he said. The apothecaries stop stirring, the bankers stop counting, and the whole ring of the city holds still until the last note has gone up into the ruins.",
+      "Then the noise comes back, a little at a time. He has never had the words put into Common for him, and he told me he would sooner not, though he could not say why.",
+      ask = "What would a song of Quel'Thalas be about, sung in a city of the dead?" },
+
+    { id = "lakebed", title = "The Short Way Across", at = 1420,
+      "The dead can stay under water a great deal longer than the living, and it took some of the Forsaken a surprisingly long while to see what that meant. The first in Brill to work it out was a carter who was tired of going round Brightwater Lake.",
+      "He walked into the water on one side with his pack on his back, along the bottom through the dark and the weed, and came up on the far shore wet through and well ahead of anyone on the road.",
+      "Couriers all over Tirisfal do it now. They come up out of the lakes with weed in their hair and the letters dry in waxed bags, and they have laid a line of stones along the bottom of Brightwater so the next one can find the way." },
+
+    { id = "whose_arm", title = "Whose Arm",
+      "Abominations are sewn together from whatever the Scourge had lying about, and the Forsaken have a few of their own. Nobody likes to look at them closely. A joiner in the Undercity looked closer than most.",
+      "He was from a village near Andorhal, and he was sure the left arm of an abomination he passed every day had been his brother's. He knew the scar across the knuckles. He had given it to him with a chisel when they were boys.",
+      "He went to the apothecaries about it. They told him the abomination had a good deal more use for the arm than his brother had now. He went to the Deathguard, who told him the same thing more slowly.",
+      "So he took to stopping by it on his way to work to tell the arm the news from home, such as there is. The abomination stands very still while he talks, and the Deathguard swear it does that for nobody else." },
 })

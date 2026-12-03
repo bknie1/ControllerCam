@@ -208,4 +208,53 @@ S.Shelf("HighOrder", {
       "A goblin in Booty Bay, learning that I came from a home the wind spirits had built, asked at once what they charged for it. Nothing, I said; it was a gift. He looked honestly sorry for me, and said there was no such thing.",
       "Then he offered to work out what we owed, with interest, for a small fee. I declined. But the sum has stayed with me, and I notice the Windshapers have been doing it for years without his help.",
       ask = "What would the goblin's sum have come to?" },
+
+    ---------------------------------------------------------------------------
+    -- More told to them in Azeroth, and one more of home
+    ---------------------------------------------------------------------------
+    { id = "sailors", title = "The Mate and the Wind", at = 1437,
+      "On the boat out of Menethil Harbor I asked the mate how his people had come to terms with the wind. He did not follow the question. I put it another way, and he said they set the sails to it and cursed it when it dropped, as sailors always had.",
+      "I watched him through the whole crossing. He read the sky by the colour of the cloud and the sea by the set of the swell, and changed the trim a dozen times without once looking pleased with himself. He knew the wind as well as any Windshaper.",
+      "He owes it nothing, he told me, and it owes him nothing. Some days it fills his sails and some days it drowns his friends. He leaves a coin on the rail as the boat comes into harbour, only because his mother did, and he would feel a fool not to.",
+      "When we came in at Auberdine he set the coin on the rail and did not watch to see what became of it. I did. It was still there when the passengers went ashore, and gone when I looked back from the end of the pier.",
+      ask = "Who took the mate's coin from the rail?" },
+
+    { id = "night_watch", title = "The Watch in Darkshire", at = 1431,
+      "The Night Watch of Darkshire is the town's own people, a blacksmith, a farmer's sons, the woman who keeps the inn's accounts, who stand at the edge of the wood with lanterns because the dead come walking out of Raven Hill after dark.",
+      "I asked one of them why Stormwind sent no soldiers. She said the town had written, more than once, and the king's men were needed elsewhere, and in any case the dead did not wait for letters. So they had stopped writing and taken up drilling instead.",
+      "Our order argues at home that a people should stand without leaning on anything above it. I had pictured that argument settled in libraries. In Darkshire a blacksmith with a lantern settles it every night, and I doubt she thinks it worth discussing." },
+
+    { id = "forest_lord", title = "The Forest Lord Who Fell", at = 1440,
+      "A sentinel in Astranaar told me of Cenarius, the great spirit of her people's forests, half stag and half giant, who taught their first druids. I asked what they had given him for it. She said they had loved him, and seemed to think that answered it.",
+      "Then orcs came into Ashenvale with axes, and Cenarius came out to drive them off, and the orcs killed him. She told that part plainly. A people that had leaned on him for an age found itself with nobody to lean on, in the middle of a war.",
+      "They held. The sentinels kept the borders, the druids woke from their long sleep, and within a season they stood beside strangers on Mount Hyjal and won. She told it the way one tells of a hard winter, without pride, as the work that came next.",
+      "I have thought since of the Windshapers, who dread the day the spirits who built our home might turn away, and of our own order, who at times talk as if we would welcome it. Neither of us had pictured it happening to people who still loved him.",
+      ask = "What did the sentinels do on the first night after Cenarius fell?" },
+
+    { id = "shamans", title = "Spirits of the Air",
+      "A trader from Theramore, who deals with the orcs under the Lady Proudmoore's peace, told me their shamans speak with the spirits of earth, fire, water and air. The air, he said, as if it were nothing much. I asked him to say that part again.",
+      "As he understood it, a shaman asks the spirits for help and they answer if they choose, a bargain struck with respect on both sides. Their Warchief is a shaman himself, and the trader thinks that is half the reason the orcs keep their word.",
+      "So this world has spirits of the wind as well, and a whole people who treat with them. I had thought of the wind spirits as ours, the ones who built our home. It had never crossed my mind that the air here might have spirits of its own.",
+      "I wrote the trader's words down that night and read them over more than once. If the orcs treat with the air here, somebody in this world has dealt with wind spirits all along, without our help or our argument, and I would like to hear how it goes." },
+
+    { id = "merit", title = "How the Gnomes Choose", at = 1455,
+      "A gnome in Tinker Town was pleased, when I asked, to explain how her people choose the one who leads them. The High Tinker is picked for his work, she said, by people who understand the work, and nobody is born to the post.",
+      "I asked whether it had served them well. She said the same way of choosing had given them the adviser whose plan cost them their city and the High Tinker who has held them together since, and that she would not trade it for any other.",
+      "Then she asked how my own people choose. I talked for some time about the two orders and their argument, and she listened politely, and it was only on the walk back to the inn that I noticed I had not answered her." },
+
+    { id = "mug", title = "A Mug on the Floor", at = 1455,
+      "In Ironforge, when a new cask is tapped, the brewer pours the first mug onto the stone floor, every drop. I saw it done and asked about it. The mountain's share, the brewer said, and drew the second mug as if that settled it.",
+      "I had taken these for the best example of what our order hopes for, a people with no spirits to thank, who dug their own halls and lit their own forge. And here they were, pouring good ale on the floor for a mountain that had never asked for any.",
+      "I asked whether the mountain had ever done anything for him. He laughed and stamped on the floor twice, the way one knocks at a door. It holds up the roof, he said, and drank the second mug himself.",
+      ask = "If the mountain never asked for the ale, what is the brewer paying for?" },
+
+    { id = "library", title = "The Shelf of Labels", at = 1453,
+      "The Royal Library in Stormwind Keep is smaller than I had hoped, and its librarian knew it before I spoke. Most of the old library burned with the first city, she told me, and the kingdom's scholars have been filling the shelves again ever since.",
+      "She was proudest of a long shelf of labels with no books behind them. Each label carries the title of a lost book, written from somebody's memory, with the name of whoever remembered it and what they could recall of what was inside.",
+      "Some labels have a line or two. One has a page pinned to it, in a shaky hand, by an old man who read the book as a boy. She would settle, she said, for people remembering more, and she gave me a blank label in case I ever came across one.",
+      "I keep the label pressed in my notebook, and find I look at it more often than at my own pages, wondering which of the things I set down out here will end up as somebody's label one day." },
+
+    { id = "spires", title = "Counting the Spires",
+      "Scholars of our order have counted the Rohashi Spires more than once and never agreed on the number. From the Shen'dar Highlands you get one count, from the Gustberry Lowlands another, and close up some that looked like one turn out to stand apart.",
+      "At home they tell of a child from Shen'dar Village who walked to the foot of every spire with a pebble for each in her pocket, and came home with a number nobody believed. The scholars still use her number, quietly, when nobody is checking." },
 })

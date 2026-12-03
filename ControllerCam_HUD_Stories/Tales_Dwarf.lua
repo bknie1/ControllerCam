@@ -369,4 +369,49 @@ S.Shelf("Dwarf", {
       "In an old working off one of the Dun Morogh mines, the rails were left in when the seam gave out, and a single cart with them. Night watchmen swear that now and then they hear it roll, slowly, the length of the gallery, and stop.",
       "Nobody has found it moved in the morning. The young ones say it is the wind. The old ones point out that it has no wind, and that some shifts never quite finish. Either way, the watchmen now call a polite good night down it before they go off.",
       ask = "Who is pushing the cart, and where do they think it is going?" },
+
+    { id = "helm", title = "Who Was Helm?", at = 1426,
+      "Every tavern in Kharanos has its own Helm for Helm's Bed Lake. A thane who drowned there. A ram called Helm that slept on the ice each winter. A miner who would sooner sleep by water than in a mine, and was found on the shore each morning for a year.",
+      "An old woman who lives by the lake says Helm was her grandfather's grandfather, a terrible cook who went out onto the ice to get away from his own kitchen. She keeps a ladle she says was his, and shows it to anyone who will buy her a drink." },
+
+    { id = "mortar", title = "The Mortar Crew",
+      "Old soldiers in Ironforge say the best mortar crew in the war in Lordaeron was three brothers from Thelsamar who could not agree on anything except where a shell would land. They argued about the wind, the powder and the angle before every shot.",
+      "The eldest measured. The middle one wet a finger and held it up. The youngest, who was only there to carry powder, would look at the target for a long while and then quietly say a number, and the other two ignored him for most of a season.",
+      "Then the eldest broke his wrist, the middle one went for a healer, and the youngest was left alone with the mortar and a ridge full of the walking dead. He hit with every shot, and afterwards he would not tell his brothers how he had worked it out.",
+      "They are old now and still drink together in Thelsamar, and the elder two have spent many evenings trying to get the method out of him. He offers to teach them for a round each, and they buy the round, and somehow the lesson never gets started." },
+
+    { id = "swim", title = "The Middle of the Deck", at = 1437,
+      "Sailors out of Menethil Harbor have a fixed rule for dwarven passengers. A dwarf gets the middle of the deck, well away from both rails, with a coil of rope beside him that is not to be used for anything else.",
+      "Anyone from home could tell you why. We are heavy, built close to the stone, and very few of us were ever taught to swim. There is little call for it under a mountain, and the lochs of Dun Morogh are frozen half the year.",
+      "A smith from Kharanos made the crossing to Auberdine and spent the whole voyage with both arms round the mast. When a night elf sailor asked kindly whether he was ill, he said he was only making sure it stayed where it was.",
+      "On Darkshore he asked the elves how their people had crossed the sea at all, and what they did when a boat went down. They told him they swam, and offered to show him in the shallows. He went back aboard early, to be sure of his place by the mast." },
+
+    { id = "light", title = "The Light under the Mountain", at = 1455,
+      "There are dwarven priests in the Mystic Ward of Ironforge who heal with the Light, and paladins who carry it in armour, and many old miners look at them sideways. Their grandfathers swore by the mountain and the forge, and kept clear of priests.",
+      "The priests answer that dwarves met the Light among the humans, as comrades in the wars, and found it fitted them well. A dwarf always did believe in standing firm and doing right by his kin, they argue, and the Light gave that a name and a glow.",
+      "One old miner's grandson came home from the Ward with his hands shining and offered to mend the old man's bad knee. The miner refused for a week on principle. Then it rained, the knee ached, and he sat down and held out his leg without a word.",
+      "The knee has been sound since. He still will not go near the Ward, and he still tells anyone who asks that the mountain was good enough for his grandfather. He has also started waiting up when the boy is out late, with a lamp lit in the window.",
+      ask = "What did the old miner say to the boy, once the knee was mended?" },
+
+    { id = "airfield", title = "The Field Behind the Mountain", at = 1426,
+      "A mountaineer on the high post above the Ironforge road swears that somewhere behind the mountain, where no road goes, there is a flat field of stone with a tower beside it and room to land a flying machine. He has seen lights there on clear nights.",
+      "The guards at the gate have never heard of it, and the gnomes in Tinker Town grow very interested in their soup whenever it comes up. How anyone gets up there the mountaineer cannot work out, and that is the part that keeps him awake.",
+      "He went looking for a way up once, on a day off, with a rope and a bag of bread. He came back at dusk with numb fingers and nothing to report but a long wall of rock where a path ought to have been, and a smell of engine oil on the wind." },
+
+    { id = "ledger", title = "The Box in the Vaults", at = 1455,
+      "A clerk of the vaults under Ironforge says the oldest box on his rolls belongs to a dwarf who marched south with the army in the Second War and was never heard of again. Somebody has paid the rent on it every year since.",
+      "The coins come with no name, in a twist of cloth left on the counter while the clerk's back is turned. He once watched from his desk from opening till dark to see who brought them. The cloth turned up anyway, in the minute he spent fetching a lamp.",
+      "Nobody has opened the box. The rules forbid it while the rent is paid, and the clerks would not want to in any case. The rolls give only a name, a clan and one word in the owner's own hand, which as near as anyone can read it says “later”.",
+      "The clerks have their guesses, a widow, a brother, an old comrade with a bad conscience. The one who told me would rather not know. He dusts the box with the rest and enters the rent in his neat hand, the year, the sum, and a dash for the name.",
+      ask = "What did the owner mean to do later, when he wrote that word on the rolls?" },
+
+    { id = "rope", title = "The Winter Rope", at = 1426,
+      "In a hard winter the mountaineers string a rope along the road from Kharanos to the gates of Ironforge, post to post, so that anyone caught in a white-out can keep a hand on it and walk home blind.",
+      "Travellers tie something to it as they pass, a ribbon, a scrap of wool, a bootlace, and by the end of the winter the rope looks like a washing line for the whole valley. Nobody unties anything until the thaw.",
+      "In spring the mountaineers take the rope down and burn it at the gate with a cask open beside the fire. They count the scraps aloud before the flames reach them, every one a traveller who got home, and drink to the total." },
+
+    { id = "loch", title = "The Thing in the Loch", at = 1432,
+      "Anglers at Thelsamar keep a beast in the loch for the benefit of strangers. It is long and dark, it only surfaces when nobody has a pipe lit, and it once took a whole boat from its mooring by the Stonewrought Dam, oars and all.",
+      "The League sent a prospector to look into it. He sat on the shore a week, drew a crocolisk, a big one, and wrote under it that the matter was settled. The anglers bought him a drink and listed what a crocolisk could not explain, the boat first.",
+      "The boat belonged to a brewer from Thelsamar. It went on a still night with its oars shipped, and the brewer still walks the shore some evenings, looking out over the water as though he expected an apology." },
 })

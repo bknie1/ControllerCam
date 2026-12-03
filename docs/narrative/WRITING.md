@@ -190,8 +190,10 @@ S.Shelf("Scourge", {
   characters and stands on the screen on its own, so it must read as a complete beat.
 - Open the first passage with the hearsay frame, and vary it: "I was told a story about...", "They say...",
   "Back home the old ones tell it this way:", "A sailor swore to me that...", "Everyone in Brill knows...".
-- `ask` is one open question (up to 150 characters, ends with `?`) that the tale leaves hanging: something for
-  the *player* to turn over. Not a moral, not rhetorical. It must not decide what the character feels.
+- `ask` is optional: one open question (up to 150 characters, ends with `?`) that the tale leaves hanging,
+  something for the *player* to turn over. The player likes them because they make you stop and think, but not
+  every time: about one tale in three has one, where the tale earns it. Not a moral, not rhetorical. It must
+  not decide what the character feels.
 - Lengths: about 4 in 10 tales have two passages (short: camp, fishing, a ride), 4 in 10 have three, and 2 in
   10 have four or five (long: flights).
 - `at` is optional: the map number of the place the tale is about. It is told sooner when the character is there.
@@ -232,6 +234,41 @@ Apostrophes are plain `'`. One line of text per string. Keep each `"..."` string
 1449 Un'Goro Crater     1450 Moonglade           1451 Silithus           1452 Winterspring
 1453 Stormwind City     1454 Orgrimmar           1455 Ironforge          1456 Thunder Bluff
 1457 Darnassus          1458 Undercity
+```
+
+## Class voices (Class_*.lua)
+
+What a character says and thinks because of their class, in their people's voice: a Forsaken mage and a tauren
+druid sound different. Shown on the commentary's card at the moments the game lets the HUD see. They are rare
+and earned, never routine, so the player never grows numb to them: nothing is said in a fight, each kind of
+moment comes at most every two hours, and any two at least half an hour apart (Classes.lua).
+
+| Occasion | When | Who |
+|---|---|---|
+| `trainer` | at your class trainer, on a visit where something new is learned | everyone |
+| `learned` | a new spell or rank learned | everyone |
+| `hard` | after a special fight: a long one, or a close call (never during it) | everyone |
+| `pet` | your pet called: above all the first time | hunters, warlocks |
+| `form` | a form, stance or stealth taken out of a fight: above all the first time | druids, warriors, rogues |
+| `totem` | a totem set down out of a fight: above all the first time | shamans |
+| `seal` | a Seal taken out of a fight: above all the first time | paladins |
+
+Besides these, a class file may add lines to the occasions every voice has (`level`, `boss`, `rest`, `ride`,
+`flight`...): they join the people's own lines there. `said` lines carry the people's accent, thoughts are
+plain, as everywhere. The class rules are this game's, not Classic's: in this game a Judgement does not use
+up a Seal. Where a rule of the class is not sure, the line leaves it out.
+
+```lua
+local ns = ControllerCamHUD.ns
+local S = ns.Stories
+if not S.WantsClass("PRIEST") then return end
+S.ClassVoice("PRIEST", {
+    said = { trainer = { "...", }, learned = { ... }, low = { ... }, boss = { ... } },
+    thought = { trainer = { ... }, learned = { ... }, low = { ... }, level = { ... }, rest = { ... } },
+    races = {                                         -- a people's own way of being this class
+        Scourge = { said = { trainer = { ... } }, thought = { learned = { ... }, low = { ... } } },
+    },
+})
 ```
 
 ## How much (the first full set for a voice)

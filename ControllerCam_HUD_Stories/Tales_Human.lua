@@ -374,4 +374,51 @@ S.Shelf("Human", {
       "It had come by a long road through more hands than anyone could trace. Everyone in the house knew the stories from the north by then, of the dead who walk, think for themselves and keep a city underground. Nobody could bring themselves to open it.",
       "They argued for a week. The grandmother wanted it burnt; the children wanted it read. In the end it went into a drawer, sealed still, where it lies yet. Visitors notice that the family lower their voices near that drawer without seeming to know it.",
       ask = "Would you open a letter from someone you had already buried?" },
+
+    { id = "camp_tax", title = "The Levy for the Camps", at = 1429,
+      "Older farmers in Elwynn still grumble about the levy for the camps. After the Second War the beaten orcs were penned in camps in Lordaeron, and every kingdom of the Alliance was asked to help pay for their keep.",
+      "The collector came round at harvest, the same as for the king's tithe. Stormwind was still rebuilding its walls just then, and farmers who had lost a barn to the orcs were asked for coppers to feed the very orcs who had burned it.",
+      "Some paid and swore. Some hid a pig, as farmers will. A miller near Goldshire paid in flour so coarse he said the orcs could build with it. At Lordaeron's table the kings argued harder over the cost, and a few left the Alliance over it.",
+      "Then the orcs broke out of the camps and sailed west over the sea, and the levy stopped. The old farmers still bring up the coppers they paid in that last year, when the camps were half empty already, as if somebody in the Keep might hand them back." },
+
+    { id = "hogger", title = "The Notice at Goldshire", at = 1429,
+      "On the board outside the Lion's Pride in Goldshire there is a notice about a gnoll called Hogger, who leads the Riverpaw packs in western Elwynn and is bigger than any two of them. Goldshire children can recite it, reward and all.",
+      "Every so often the sergeant puts the notice up again with a larger sum on it. Soldiers who go after Hogger come back bandaged and say very little, and the farmers by the Westfall road have started to speak of him the way they speak of hail.",
+      "A boy from one of those farms keeps a tally of every soldier he has seen set off down that road with the notice in his pocket. He has filled one side of a slate. His mother has rubbed it out twice, and twice he has started again from memory." },
+
+    { id = "quiet_house", title = "The House with No Sign", at = 1453,
+      "A washerwoman in Old Town told me about a house on her street with no sign over the door, where the shutters are always mended and nobody ever seems to be at home. The neighbours call it SI:7 when they call it anything, which is seldom.",
+      "People do go in and out. A pedlar, a gentleman, a girl with a basket of eggs. The washerwoman has seen the same man leave three times in one week, once dressed as a priest, and he tipped his hat to her each time in exactly the same way.",
+      "The street has its own manners about that door. Nobody stares at it or gossips on its step, and when a stranger asks the way to it, everyone within earshot turns out to be new to the district and very sorry not to be of help." },
+
+    { id = "stonefield", title = "The Stonefields and the Maclures", at = 1429,
+      "South of Goldshire two farms sit close enough to throw a stone between them, and the Stonefields and the Maclures have been doing exactly that since before the Second War. The cause of it depends on whose kitchen you are sitting in.",
+      "A Maclure will tell you a Stonefield moved a fence. A Stonefield will tell you a Maclure soured the well. Grandma Stonefield, on her porch from morning till dark, only says she remembers the two families sharing a plough, and offers you pie.",
+      "Meanwhile the youngest Stonefield boy and the youngest Maclure girl meet by the stream between the two farms, and everyone in Goldshire knows it except, it seems, their parents. The inn has a wager running on which house finds out first." },
+
+    { id = "timber", title = "Where the Timber Went", at = 1436,
+      "Lumber men at the Eastvale camp tell this one with a sour laugh. In the first years after the masons took to the roads, somebody made off with wagon after wagon of their seasoned timber, oak and pine, cut and squared for building.",
+      "Bandits want coin, food and horses. Nobody could think what masked men in the hills needed with timber enough for a barn, let alone ten, and the wagoners took to guessing over their beer, each guess grander than the last.",
+      "A fisherman from the Westfall coast thinks he settled it. He swears he saw the tops of masts one evening in a cove near Moonbrook, where there has never been a harbour, and heard hammering that seemed to come from inside the rock.",
+      "The Eastvale men say a ship would explain it. Masons know how to build, and a ship could carry the Brotherhood anywhere along the coast. The wagoners count their loads twice now before setting out, and look out to sea more than lumber men usually do.",
+      ask = "What does the Brotherhood mean to do with a ship?" },
+
+    { id = "old_cellar", title = "The Cellar under the Cellar", at = 1453,
+      "A cooper in the Trade District went down to clear out his cellar one winter and found a second door behind the shelving, low and charred black. The new city stands on the old one's footings, and nobody had told him anything was left underneath.",
+      "Behind it, steps went down into a room that had been somebody's kitchen before the orcs came. The hearth was still there, and a soot line ran along the wall at the height of a man's shoulder, above a row of hooks with nothing hanging from them.",
+      "He found one thing on the floor, a child's shoe, small and burnt along one side. He asked about it up and down the street. Nobody claimed it, and the old folk who had lived in that quarter before the war only shook their heads.",
+      "He shut the door again and put the shelving back. The shoe sits on a ledge by the cellar stairs now, where he sees it each time he goes down for a barrel, and his apprentices sweep round it without being told.",
+      ask = "Did the child who wore that shoe reach the boats in time?" },
+
+    { id = "crystal_pike", title = "The Pike in Crystal Lake", at = 1429,
+      "Anglers round Crystal Lake talk of one pike as long as a rowing boat, older than any of them, with somebody's hook still rusting in its lip. Each of them has hooked it once and lost it, and each puts its length a little higher than the last man did.",
+      "All of them agree they would put it back if they ever landed it. A Goldshire boy asked once why they bothered fishing for it, then. They looked at him as if he had asked why anybody goes to the inn, and went back to watching their floats.",
+      ask = "Whose hook is that, still rusting in the pike's lip?" },
+
+    { id = "perenolde", title = "The King Who Sold the Passes", at = 1416,
+      "In the taverns of Elwynn a card cheat gets called a Perenolde, and old soldiers explain the word to anyone young enough to ask. Aiden Perenolde was king of Alterac, a small mountain kingdom, and through the Second War he sat at the Alliance's table.",
+      "All that time he was dealing with the Horde in secret. He let the orcs through his passes and told them where the Alliance's armies were camped, hoping that whichever side won would leave Alterac in peace.",
+      "He was found out before the end. The other kings sent their armies into Alterac and put an end to his kingdom, and the old soldiers still argue over whether he got what he deserved or a good deal less than that.",
+      "Alterac has had no king since. Its capital lies in ruins up in the mountains, and the hills round it belong to the Syndicate, cutthroats in good boots who work, by most accounts, for what is left of the Perenolde family.",
+      "So the old soldiers wince to hear the name thrown about over a card game. A card cheat, one of them told me, at least sits where you can watch his hands. He would not say what that made a king who had sat beside the other kings through the whole war." },
 })

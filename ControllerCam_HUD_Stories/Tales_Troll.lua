@@ -371,4 +371,49 @@ S.Shelf("Troll", {
       "One witch doctor was told that some of the druids lie down in the dens under the hills and sleep, not for a night but for years, walking in a dream the whole time. He did not believe it until he was shown the sleepers.",
       "He came home troubled. Among the tribe, dreams are where spirits come calling, and you keep them short for that reason. A people who go to sleep on purpose and stay there seemed to him very brave or very careless.",
       ask = "What would make anyone leave their waking life for a dream, and trust it to let them back?" },
+
+    { id = "arena", title = "The Arena in the Vale", at = 1434,
+      "A sailor out of Booty Bay told our people about the great arena in the middle of Stranglethorn. The Gurubashi built it when the empire stood, tier on tier of stone round a floor of sand, so that a whole city could watch two fighters at once.",
+      "The empire fell and the arena stood. These days, he said, a chest of coin gets dropped into the middle of it now and then, and anyone who wants it climbs down and tries to be the last one left on their feet.",
+      "Humans fight there, and orcs, goblins, dwarves, anybody with a blade and no sense. The sailor thought it the finest sport in the vale, and could not see why the Darkspear listening to him had gone so quiet.",
+      "An old witch doctor explained it to him later. Trolls laid those stones, for trolls, and there was troll blood in that sand before men had a kingdom to their name. Now strangers fight on our grandfathers' floor for a box of coin." },
+
+    { id = "hair", title = "Burn the Clippings",
+      "A Darkspear grandmother cutting a child's hair does not let a single strand fall where it can be picked up. She sweeps every bit into the fire, the nail parings too, and watches until the last of it has curled up and gone.",
+      "A doll can be made from a few hairs, and a doll made with them feels for the one they came from. Children told that once start sweeping up after themselves, and some go back to look in the fire a second time." },
+
+    { id = "hyjal_spears", title = "Spears on the Mountain",
+      "Few of the tribe who went up Mount Hyjal with the Horde are still about, and those who are tell it short. An old headhunter in the Valley of Spirits gave it to me over a pipe, a piece at a time.",
+      "He remembered the cold first. Trolls from the islands had never been so high up a mountain, and the orcs laughed to see them wrapped in every hide in the camp, with their spears poking out of the top.",
+      "Then the demons came up the slope and nobody laughed. He threw until his arm gave out, he said, and then threw with the other one. A troll mends fast, so the witch doctors kept patching him and sending him back.",
+      "He never saw the night elves close until the last day, when the Horde fell back past them up the mountain. They looked at the trolls, he said, the way a hunter looks at a snake he has decided to leave alone.",
+      "At the very end the forest lit up with little lights, more of them than there are stars, and the demon lord was gone. He came home with a cough that lasted all spring and one spear he never threw. It hangs over his door in the valley.",
+      ask = "Why did he never throw that last spear?" },
+
+    { id = "spider", title = "The Spider in the Rafters",
+      "In many Darkspear huts there is a spider in the rafters that nobody is allowed to knock down. It belongs to Shadra, the grandmothers tell the children, and its web catches more than flies.",
+      "Hexes come in through the roof, by that reckoning, the way rain does, and a web over the bed snags them on the way down. When the spider dies, the hut is swept out the same day and a new one is coaxed in on a twig from a neighbour's.",
+      "An orc who stayed a season in a hut at Sen'jin knocked the web down in his first week. He meant nothing by it. He disliked spiders. His host said nothing, and that night moved her children's mats to the far side, under the other rafter." },
+
+    { id = "hatchling", title = "What the Hatchling Sees",
+      "Raptor riders of the tribe hold that a raptor belongs to whatever it sees first. So a rider sits up by the egg through the last nights, with a lamp, to make sure the first thing the hatchling sees is a troll's face.",
+      "It is hard waiting. An egg takes its own time, and a rider who nods off at the wrong moment may wake to find the little beast has already fixed on a goat, or a cooking pot, or a cousin passing the door.",
+      "A rider at Sen'jin tells of a hatchling that fixed on her brother while she was out fetching water. The raptor followed him for the rest of its life. He was afraid of it, and it would let nobody else on its back.",
+      "So he rode it, white-knuckled, up and down the coast for years. When he comes back from a ride she still walks out to the pen and holds her hand out to it. It looks past her every time, at him." },
+
+    { id = "first_brew", title = "The Apprentice Drinks First",
+      "Every witch doctor of the tribe keeps the same rule. The first brew an apprentice makes, the apprentice drinks, every drop, with the master watching and nobody else in the hut.",
+      "Most first brews do nothing at all, and a few do too much. The witch doctors at Sen'jin still talk about one apprentice who brewed for clear sight and saw nothing but colours for two days.",
+      "That apprentice keeps her own hut in Sen'jin now and has apprentices of her own. They complain that she weighs every root twice and sniffs the pot before anything goes in, and she lets them complain." },
+
+    { id = "canoes", title = "The Race at the Rains", at = 1411,
+      "On the Echo Isles, before Zalazane, the tribe raced canoes round the islands on the first day of the rains. Every family with a boat put it in, and the old ones stood along the shore shouting advice nobody could hear.",
+      "The course went right round the biggest island, through the shallows where the turtles feed, and back to the beach. The winner kept the race paddle until the next rains, painted with the mark of everyone who had won it before.",
+      "When the tribe fled to the mainland, the paddle was left behind in some hut on the isles, nobody is sure whose. At Sen'jin they race in a line along the shore now, in sight of the isles, and the winner gets a new paddle every time.",
+      "The old ones grumble that it is a different race, and shout their advice anyway. Every year some young one wants to row the old course round the isles, and an elder points across the water at the watch fires.",
+      ask = "Is the old race paddle still hanging in a hut on the Echo Isles?" },
+
+    { id = "cold_sea", title = "The Cold Sea off Durotar", at = 1411,
+      "The first Darkspear to wade into the sea off Durotar came out faster than they went in. The water at the far islands had been warm as a bath. This sea bit at the ankles, and the tribe's oldest fisher took it as an insult.",
+      "Children born at Sen'jin swim in it all day and think nothing of it. Their grandparents still stand in it of a morning up to the knee, muttering the island words for cold until their legs stop aching." },
 })

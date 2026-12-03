@@ -338,4 +338,87 @@ S.Shelf("Alliance", {
       "By the fourth day the game had seventeen rules and a crowd. The gnome's rules made it faster. The elf's made it slower and harder to win, and nobody could say whether that was better. The harbourmaster tried to ban it, and lost a round.",
       "When the boat came in at last, they boarded with the board between them and went on playing across the sea. Nobody in Menethil remembers the rules now. Nobody could agree on them then, either.",
       ask = "Who was winning when they came ashore on the other side?" },
+
+    { id = "grim_batol", title = "The Mountain the Gryphons Go Round", at = 1437,
+      "Gryphon riders on the road between Loch Modan and Menethil Harbor notice it sooner or later. Over the Wetlands the beast leans off its straight line and goes wide, round a dark mountain that stands alone above the marsh. That is Grim Batol.",
+      "The dwarf who keeps the gryphons at Thelsamar does not steer them round it. They do it themselves, young and old. The Wildhammers made their hold in that mountain after the war of the three clans, until a Dark Iron queen died there and fouled it.",
+      "After the Wildhammers went, it stood empty until the orcs of the Dragonmaw took it in the Second War. They kept the red dragons' queen in chains in its halls, and sent her young out to fight with orc riders on their backs.",
+      "A Wildhammer at Menethil told the rest with relish. After the war a young mage of Dalaran, an elf ranger and a gryphon rider of his own clan got in there and set the queen loose, and what she did to the halls afterwards was seen from far off.",
+      "The gryphons may simply remember the dragons. There are Dragonmaw about the mountain yet, and stranger things besides. The riders lean with their beasts and watch the dark crags slide past on one side, and nobody asks to go closer.",
+      ask = "What do the gryphons know about that mountain that their riders do not?" },
+
+    { id = "hippogryph", title = "Where the Hippogryph Stops", at = 1440,
+      "The hippogryphs that carry travellers from Auberdine to Astranaar know the road better than their riders, and one of them keeps a habit the night elves will not break it of. Halfway, over the green of Ashenvale, it comes down on the shore of a lake.",
+      "A pedlar from Stormwind rode it with no warning. The beast folded its wings at the water's edge, drank a little, then stood looking over the lake with its antlers up, still as a carved post, while he sat on its back and wondered what he had done.",
+      "After a while it shook its feathers and flew on as if nothing had happened. At Astranaar he complained. The Sentinel at the roost listened politely and said it always stops there, and has done since before he was born.",
+      "He asked her why. She told him it had once carried a rider who lived by that lake, and that the rider was gone now. Another elf told him later that the lake was simply where it liked to drink. He has never decided which answer he was being given." },
+
+    { id = "lighthouse", title = "The Lamp on the Westfall Coast", at = 1436,
+      "The old lighthouse on the Westfall coast still burns at night, though few ships have come that way since the farms emptied. Its keeper has been there since before the masons' riots, and nobody in Stormwind has sent him wages in years.",
+      "He keeps the lamp lit anyway, trading fish at Sentinel Hill for oil. The militia call him stubborn. Ships still pass whether anyone farms or not, he says, and a captain who loses his bearings off that coast needs the light the same as ever.",
+      "Lately he has a worry he shares with whoever brings the oil. On still nights, from the cliffs south of Moonbrook, he hears hammering long after dark, steady and heavy, the sound a shipyard makes. There is no shipyard down there that he knows of.",
+      ask = "Who is building a ship in Westfall, and where do they mean to sail it?" },
+
+    { id = "mardenholde", title = "The Lord of Mardenholde", at = 1423,
+      "Old paladins of the north will tell this if pressed, and would mostly rather not be. Tirion Fordring was a knight of the Silver Hand and lord of Mardenholde Keep, in the days when Lordaeron still had lords and keeps to give them.",
+      "Riding his lands, he came upon an orc, an old warrior of the Horde living hidden in a ruin, and they fought. Later the orc saved his life. When other men came to kill the orc, Tirion stood between them with his sword drawn.",
+      "For that he was tried as a traitor. His title went, his lands went, and his wife left with their young son. Some of those who sat in judgement on him had been his friends, and could not look at him while they did it.",
+      "He lives alone now, if the Argent Dawn's people have it right, in a hut by a river in the Plaguelands. Paladins who pass that way leave him bread. He takes it, asks how the Light fares in the towns, and never once asks after the son." },
+
+    { id = "canal_fish", title = "The Fish under the Bridge", at = 1453,
+      "Children fish in the canals of Stormwind off the bridges, with bent pins and crusts of bread. Mostly they catch weed. The patient ones learn sooner or later about the big fish that lives under the bridge by the Mage Quarter.",
+      "It is said to be as long as a man's arm, faintly purple from what the mages pour into the water, and to have taken every hook dropped near it for years. An old man fishes there daily with a bucket that stays empty, and will not tell anyone his bait." },
+
+    { id = "old_town", title = "The Quiet Customers of Old Town", at = 1453,
+      "Everybody in Old Town knows which house SI:7 keeps, the crown's eyes and ears, and everybody walks past it as if it belonged to a cooper. Nobody you meet in the street has ever worked there, and they will tell you so before you ask.",
+      "A pie seller on the corner says she can pick them out anyway. They pay the exact price, never a copper over, and never ask what is in the pie, which ordinary people always do. They also know her name, and she has never once told it to them.",
+      "She does well out of them, and sleeps well, which she puts down to the house on the corner. She keeps the best of the pies back for the end of the evening, when the quiet ones come off whatever it is they do all day." },
+
+    { id = "two_prayers", title = "Two Prayers over One Fever",
+      "When a fever went through Astranaar one spring, a priest of the Light from Stormwind and a priestess of Elune ended up sitting the same nights in the same sickroom. He prayed over the sick in Common. She sang to the moon, softly, in her own tongue.",
+      "The fever broke on the fifth night. Afterwards each of them, separately, went to thank the other, quite sure it had been the other's prayer that did it. Neither tried to argue the point, and the two of them went on writing to each other for years." },
+
+    { id = "morgans_vigil", title = "The Watch on the Mountain", at = 1428,
+      "Morgan's Vigil is the Alliance's camp at the edge of the Burning Steppes, on the Redridge side, and its whole duty is to watch Blackrock Mountain. The soldiers there could not tell me who Morgan was. They know the mountain very well.",
+      "Ash falls on the camp most days. It gets into the bread, the bedding and the ink, and new arrivals cough for a month. The mountain smokes day and night from somewhere deep inside, and black dragonkin wheel over it the way gulls wheel over a harbour.",
+      "Below it the Blackrock orcs gather and drill. Every so often a war band comes down out of the mountain towards Redridge, and the work of the Vigil is to see it first and get word to Lakeshire before the band is halfway there.",
+      "A soldier there keeps a slate of the days the mountain has gone quiet, with no smoke at all. It has three marks on it. On each of those days, he says, the whole camp stood to arms from dawn to dark, and nobody could say what they were waiting for." },
+
+    { id = "azora", title = "The Tower of Azora", at = 1429,
+      "Farmers in eastern Elwynn take the odd things they turn up with the plough to the Tower of Azora, where a mage lives, because he pays for anything strange. Coins with no king on them, a bottle that stays cold, a stone that hums in the rain.",
+      "Nobody is sure what he does with them. A boy who carried his father's finds up the hill a few times came home with a book under his arm and a sudden interest in the stars, and his father is still working out whether that was a fair trade." },
+
+    { id = "handful", title = "A Handful of Westfall", at = 1457,
+      "A Westfall farmer whose fields had gone to dust in the bad years walked and sailed all the way to Darnassus, with a handful of his own earth tied up in a cloth, to ask the druids how to make it live again.",
+      "The druids of the Cenarion Enclave heard him out kindly and told him their craft could not be taught to a human. He had come a long way to hear that. He was turning to go when one of the younger druids asked to see what was in the cloth.",
+      "She knelt, opened it on the floor, smelled it, rubbed it between her fingers and talked to him for an hour about clover, beans, sheep and patience. He went home and did as she said. He writes to her every spring about the beans.",
+      ask = "What did she smell in that handful of earth?" },
+
+    { id = "chillwind", title = "Nothing from the Land", at = 1422,
+      "Chillwind Camp sits on the southern edge of the Western Plaguelands, a few tents and a palisade where the Alliance keeps watch on the dead country north of it. It is cold there in every season, and the soldiers say the wind smells of old cellars.",
+      "The camp has a rule older than its officers. Nothing grown in the Plaguelands goes in a pot. Not the apples on the old trees, not the grain still standing in the fields, not the fish in the streams. Their food comes up on carts from Southshore.",
+      "A recruit from Elwynn, hungry on a long patrol, ate an apple off a tree by the road. It was sound and sweet and perfectly ordinary. He told nobody, and for a week afterwards he kept looking at his own hands for anything strange.",
+      "Nothing came of it. He told the story himself years later, at a table in Goldshire, and said he still could not eat a red apple without turning it over first. The others at the table laughed, and turned theirs over too." },
+
+    { id = "trogg_game", title = "Somebody Has to Be the Trogg", at = 1455,
+      "The gnome children of Tinker Town in Ironforge have a game they call taking back Gnomeregan. Half are engineers and half are troggs, and the troggs have to lose. The trouble has always been finding anyone willing to be a trogg.",
+      "Then a dwarf child from up the street joined in, and has played the trogg every day since, roaring, with enormous enjoyment. The gnome children win every game. Their parents watch from the doorways and do not always manage to smile." },
+
+    { id = "king_table", title = "The Place Laid in Theramore", at = 1445,
+      "In Theramore the talk is that King Varian was on his way there when he vanished. The Lady Proudmoore had asked him to sit down with her and talk about the orcs, and he had agreed, which surprised a good many people in both cities.",
+      "The town made itself ready. The guard drilled until it shone, the best rooms in the keep were aired, and the cooks laid in things Theramore had not seen since it was built. The harbour watch was doubled to look out for the king's sails.",
+      "No sails came. Days went by with the rooms made up and the table laid, and then a rider brought word from Stormwind that the king had not arrived anywhere at all. The Lady had boats out along the coast for a week. They found nothing.",
+      "The rooms have been used since by other guests. A maid in the keep says that for a long time nobody would clear the place set for him at the head of the table, until the Lady came down one evening and cleared it herself, without a word.",
+      ask = "What did the cooks do with everything they had laid in for the king?" },
+
+    { id = "came_back_red", title = "The Son Who Came Home in Red", at = 1429,
+      "A widow in Goldshire had a son who went north to fight the plague and joined the Scarlet Crusade, the red knights of Lordaeron who swore to burn the Scourge out of the land. She was proud of him, and the village was proud with her.",
+      "He came home on leave after a year and a half, in a red tabard, and the village laid on a supper. He would not sit down to it until he had looked closely into every face at the table and asked the dwarf smith where he had spent the winter.",
+      "A night elf was staying at the inn that week. He watched her at every meal and asked the innkeeper if she had come from the north. He washed his hands often, and burned his travelling shirt in the yard, standing over it until it was gone.",
+      "He was gentle with his mother the whole time, and she says so firmly. He went back north before the week was out. She writes to him every month and he answers, short, kind letters that say nothing at all about what he does there.",
+      ask = "What did his mother see in his face at that supper?" },
+
+    { id = "yew_bow", title = "A Yew Bow in Dolanaar", at = 1438,
+      "A human hunter from Elwynn came to Dolanaar with a yew bow his grandfather had cut and shaped. The Sentinels there gathered round it, ran their hands along the grain, and asked him which tree it came from and where that tree had stood.",
+      "He did not know. A yew from the woods by the Eastvale camp, he supposed. They looked at one another and handed the bow back very gently, as if he had said he did not know his grandmother's name, and one of them gave him a bowstring of her own." },
 })

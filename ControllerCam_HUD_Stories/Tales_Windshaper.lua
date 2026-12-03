@@ -202,4 +202,54 @@ S.Shelf("Windshaper", {
       "Some said it meant a good harvest, and it was one. Some said it meant the wind was pleased, and nobody could prove otherwise. One farmer said it meant the flutterflies had found something good to eat, and was asked to keep that to himself.",
       "The children of that summer are grown now, and every one of them still stops to let a flutterfly settle before brushing it off. It is not a custom. Nobody taught it. They simply all do it.",
       ask = "What did the flutterflies find to eat that summer?" },
+
+    -- More told since coming to Azeroth
+
+    { id = "first_mulgore", title = "The Wind That Did Not Know Us", at = 1412,
+      "Every Windshaper in Mulgore has heard what the first of us said, standing on that grass, that the wind here did not know our names. It blew warm off the plain, smelling of grass and kodo, and went past us as if we were stones.",
+      "At home the wind answers when a Windshaper speaks to it, or seems to. Here it blew where it liked. Some of the first took that hard, and stood out on the plain all night calling to it in the old way.",
+      "A tauren elder found them there in the morning and asked what they were doing. When they told her, she did not laugh. She said the wind of Mulgore had never met them, and nobody here walks up to a stranger and asks a favour on the first day.",
+      "So they began again, slowly, as anyone would with a new neighbour, with a word in the morning and a small gift and no asking. The young ones swear the wind turns their way now. Their elders are less sure, and leave the gifts all the same.",
+      ask = "What would the wind of Mulgore count as a proper first gift?" },
+
+    { id = "windfury", title = "The Windfury Harpies", at = 1412,
+      "A hunter in Bloodhoof Village warned me off Windfury Ridge, in the north-west of Mulgore. Harpies roost there, half woman and half bird, and the ridge and the harpies share the name.",
+      "I went to look from a long way off. They fly well, I will give them that, riding the updraughts off the ridge without a wingbeat. They also shriek at one another all day and rob every caravan that passes.",
+      "The hunter asked why I had gone so quiet on the walk back. I could not explain it to him. A whole people of the air, on the wind every hour of the day, and in all that watching I never saw one of them thank it." },
+
+    { id = "windshear", title = "Windshear Crag", at = 1442,
+      "When I heard of a place in the Stonetalon Mountains called Windshear Crag, I wanted to see it for the name alone. A wind rider master at Sun Rock Retreat said I would not like what I found there, and he was right.",
+      "The goblins of the Venture Company are cutting it down. Their machines walk on iron legs and saw through trees older than any of them, and the slopes behind them are stumps all the way down to the rock.",
+      "The wind still comes through. With nothing standing to turn it, it pours down the bare slopes hard and straight and full of grit, and the loggers work with cloths over their faces and curse it all day.",
+      "I stood at the edge of the cut a long while and listened. On a slope of stumps the wind has nothing to sing through, and it only hisses, like a kettle left on the fire. A logger asked what I was waiting for, and I had no answer for him." },
+
+    { id = "dead_skin", title = "Wind on Dead Skin",
+      "A Forsaken stood beside me at the rail all the way across on the zeppelin to Tirisfal. Halfway over he said, without turning his head, that he could no longer feel the wind. He could see it moving my hair, he said, and that was all.",
+      "He asked me what it was like. I tried. Cold on one side of the face and warm where the sun is, I told him, a push you lean into. He listened as if I were reading him a letter from someone he used to know.",
+      "At the tower he thanked me and went off down the steps into the fog. I stayed at the top a while longer with the wind on my face, trying to feel it for two.",
+      ask = "Does the wind know which of those it touches can no longer feel it?" },
+
+    { id = "skychaser", title = "The Skychasers", at = 1456,
+      "On Thunder Bluff a herder told me about the Skychaser, a tauren tribe known for its shamans. I went looking for one and found an old woman on the Spirit Rise, mending a drum in the sun.",
+      "I asked her what the Skychasers chase. She laughed, and said the young ones chase storms across the plain to stand in them and listen, and the old ones chase the young ones home before the lightning finds them.",
+      "I asked whether the storms ever want anything back. She thought about it while she pulled a thong tight. A storm had once carried off her brother's lodge, she said, and he had called it a fair price for the rain that came after." },
+
+    -- More small tales of home
+
+    { id = "akir_gifts", title = "Gifts at the Shrine of Akir", at = "Shrine of Akir",
+      "People at home leave things at the Shrine of Akir. Ribbons, mostly, and feathers and little carved birds, and now and then something that plainly cost a great deal and that nobody will own to bringing.",
+      "None of it stays. By morning the wind has taken it, and the shrine is bare again. Children go round the slope below hunting for what blew down, and the rule is that anything found there is left where it lies.",
+      "An old woman swept the shrine every morning for most of her life, though there was never anything to sweep. When a child asked her why, she said the wind did its share of the work and she did hers.",
+      "When she died, the children went down the slope to look for something of hers, a ribbon, a feather, anything at all. They found her broom at the bottom, and left it lying there, as the rule says.",
+      ask = "Where does the wind take the gifts from the Shrine of Akir?" },
+
+    { id = "spires", title = "Notes in the Rohashi Spires", at = "Rohashi Spires",
+      "Each of the Rohashi Spires sings its own note when the wind goes through, and children at home learn the notes before their letters. Low for the thickest spire, high for the thin one at the end, and the rest in between.",
+      "Grown Windshapers coming home can tell from the notes which way the wind has turned and how hard it blows, long before the spires are in sight. A child who mixes the notes up is sent back out to listen again, however cold it is." },
+
+    { id = "thendal", title = "The Quiet Day in Thendal Grove", at = "Thendal Grove",
+      "Thendal Grove is where the young of my people start out, and the first thing taught there is to keep quiet. A whole day of it, from first light, sitting under the trees and listening to the wind go through them.",
+      "Nobody tells them what to listen for. Most fidget by noon, and the teachers let them. Some fall asleep. Every year one or two sit stock still until dark, and the teachers say nothing to them either.",
+      "At sunset each of the young is asked what they heard. Branches, birds, somebody's stomach, a voice that was probably their own breathing. Nobody is told they heard it wrong.",
+      "A Windshaper I met in Mulgore said she still did not know what she had heard that day, and had been trying to hear it again under every tree she had passed since, even here, where the trees are all strangers." },
 })

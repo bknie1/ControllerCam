@@ -365,4 +365,50 @@ S.Shelf("Tauren", {
       "Every calf is shown how to lay an ear to the earth and listen. A herd on the move can be heard through the ground long before it is seen, and the old ones could tell kodo from zhevra by the beat alone.",
       "An elder listened one morning and heard something else. It was a slow, steady knocking, far off and far down. Picks. That was how her camp first learned the dwarves had come to dig.",
       ask = "What else might be heard through the ground, by someone who knew how to listen?" },
+
+    { id = "freewind", title = "The Bridges at Freewind", at = 1441,
+      "The tauren of Freewind Post live on top of a mesa in Thousand Needles, with nothing round them but air and other mesas. Rope bridges run from one top to the next, and a lift goes down to the canyon floor.",
+      "Calves up from Mulgore are frightened of the bridges for about a day. After that they run across them, and their elders do the worrying. Wind in the Needles comes in hard gusts, with no grass to give warning of it.",
+      "The bridge keepers walk every rope each morning, hand over hand, feeling for a frayed strand, and any they find is cut out and spliced the same day. Nobody at Freewind sets a hoof on a bridge that has not been walked.",
+      "Below the mesas the Galak centaur keep their camps, and from Darkcloud Pinnacle the Grimtotem watch Freewind as closely as Freewind watches them. So a guard sits at each bridgehead all night, with a lamp and a blanket, listening for knives on rope." },
+
+    { id = "dung_fire", title = "What Burns on the Plains",
+      "Trees are few on the open plains, and in the wandering years the tribes cooked over dried kodo dung. Calves went out with baskets to gather it, and learned early to tell a cake that would burn from one that would only smoke.",
+      "There is wood enough on the Bluff now, but some of the elders still send for a basket of the old fuel when the nights turn cold. It burns low and slow and smells of the road, and they sit closer to it than to any wood fire." },
+
+    { id = "lost_totem", title = "The Totem the Centaur Took", at = 1443,
+      "In the wandering years the Kolkar came down on a camp at a water hole and carried off its totem, a pole carved with the camp's ancestors, while the hunters were still out with the herds.",
+      "The camp mourned it like a death. They carved another, as they had to, but the old faces went with the first. The elders could describe them, more or less, and argued over the details for the rest of their lives.",
+      "Only lately, a scout from Ghost Walker Post found that pole in a Magram camp in Desolace, far from where it was taken. It had changed hands since, and it was hung with centaur trophies.",
+      "The scouts brought it home in pieces, by night. The people of that old camp, scattered among the tribes by now, came to the Elder Rise to see it, and the oldest of them, who had been a calf on the day of the raid, walked along it touching each face.",
+      "He named every one. Faces the elders had argued over until they died, he named without being asked. Then he sat down beside the pole and would not be moved until the sun came up.",
+      ask = "What did the centaur think those carved faces were?" },
+
+    { id = "little_druid", title = "The Calf Who Wanted Claws", at = 1456,
+      "A calf on the Bluff once watched a druid of the Elder Rise turn into a bear halfway through a sentence, finish the sentence as a bear, and turn back again. The calf talked of nothing else for a season.",
+      "It went about on all fours and growled at the lift-keepers. It would eat nothing but fish and honey, slept curled up across the lodge door and answered only to grunts. Its mother bore all this with great patience.",
+      "In the end the druid came to the lodge and took the calf to the edge of the mesa, to sit and listen to the plain below. They sat there until dark. The calf walked home on two legs and ate every scrap of supper it was given." },
+
+    { id = "palemane", title = "The Gnolls at Palemane Rock", at = 1412,
+      "The gnolls came into Mulgore from somewhere else and settled at Palemane Rock, in the south-west of the plain. Nobody on the Bluff invited them, and the elders cannot settle between them what season they turned up.",
+      "They poach. They snare plainstriders and leave the carcasses half used, and they stretch whatever they skin on frames in the open, where the wind carries the smell all the way to Bloodhoof Village.",
+      "The hunters of Bloodhoof Village go out against them most seasons. The elders send them, and the elders also make them give thanks over every gnoll they bring down, which the young hunters find hard to swallow.",
+      "One young hunter argued that a poacher deserved no thanks at all. The elder heard him out. Then she sent him back to the rock to dig up every snare the gnolls had set, and he was not to come home to eat until he had." },
+
+    { id = "first_sea", title = "Water with No Far Bank", at = 1413,
+      "A herder from Mulgore took a load of hides down to Ratchet for the goblins and saw the sea for the first time. She had heard of it, of course. She had pictured something like Stonebull Lake, only wider.",
+      "She stood on the dock until the goblin buying her hides gave up shouting at her. There was no far bank. The water went on until it met the sky, and it never stopped moving, as if something under it were breathing.",
+      "She could not make anyone at her fire understand it when she got home. In the end she went back and brought them a jar of it. They tasted it and spat, and asked why anyone would want that much water when none of it was fit to drink.",
+      ask = "What did she think was breathing under all that water?" },
+
+    { id = "lodge_blew", title = "The Lodge That Went Over", at = 1456,
+      "In the first windy season after Thunder Bluff was raised, one family pitched their lodge on the mesa the way they always had on the plains, with stakes that would have held against any wind down there.",
+      "The wind up on the mesa was another matter. In the night the lodge lifted, went over the edge and came down in pieces far below. The family woke on their sleeping hides under the open sky, and walked down in the morning for the poles." },
+
+    { id = "telling_back", title = "Telling It Back", at = 1412,
+      "An elder in a camp near Bloodhoof Village told the old stories every winter of her life, the eyes, the white stag, the long walk, and in her last years she began to lose them.",
+      "It went slowly. She would stop in the middle of the stag and look into the fire. Then she told the eyes twice in one night. Then she could not find the start of the long walk at all, and sat with her mouth open on the first word.",
+      "The young of the camp had heard her so often that one of them picked up the stag where she had stopped. The next night another took the walk. She listened and nodded, and now and then told them that was not how it went.",
+      "By the end of that winter they were telling her every story she had ever told them, and she was correcting them less. On her last night she stopped a calf in the middle of the stag to say the antlers were white, and then let the calf go on.",
+      ask = "Who told her the stories, when she was the calf?" },
 })

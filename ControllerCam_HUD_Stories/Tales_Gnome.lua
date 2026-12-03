@@ -358,4 +358,49 @@ S.Shelf("Gnome", {
       "If it runs, everybody cheers. If it does not, everybody cheers louder, because now there is something to fix together, and that is held to be the better sign. Guests have been known to drop in a loose screw, to help.",
       "The machines go on the mantelpiece afterwards. Old couples in Tinker Town have theirs still, or had them until Gnomeregan, and can tell you which half was whose, and which half got the blame, for a great many years.",
       ask = "Is it a better sign when a thing two people built works first time, or when it has to be mended?" },
+
+    { id = "went_goblin", title = "The Apprentice Who Went Goblin",
+      "Every generation in Tinker Town has one apprentice who goes to Gadgetzan, meets the goblin engineers and comes home talking about blast radius. The workshops treat it like a fever, keep the patient away from anything under pressure, and wait.",
+      "The one everybody remembers never got over it. She took the goblins' training, all of it, and came back with a bag of parts that rattled, a belt of charges and a habit of walking a long way off before she switched anything on.",
+      "Her old master would not speak to her for a season. Then his workshop boiler jammed with a full head of steam, and every careful gnomish way of easing it would take a day the boiler did not have. She came over, looked, and sent everyone outside.",
+      "Nobody was hurt, and the workshop kept three of its walls. Her master rebuilt the fourth himself, and asked her afterwards, without looking up, whether her notes had a figure for how far off was far enough. They had, and the two argued over it late." },
+
+    { id = "trogg_lever", title = "The Trogg and the Lever",
+      "A tinker in Tinker Town once kept a trogg. The mountaineers had taken it alive in the hills of Dun Morogh, and she asked to have it, since no gnome had ever been able to study a trogg at close quarters without being hit by one.",
+      "She put it in a pen with a lever that opened a hatch of food. It took the trogg most of a week to work the lever out. After that it pulled it whenever it was hungry, then whenever it was bored, and in the end whenever she came into the room.",
+      "The neighbours began to talk. A trogg that could work a lever could work a latch, they said, and there were many latches between Tinker Town and the snow. Then somebody brought up what had broken into Gnomeregan from below.",
+      "She gave it back to the mountaineers in the end, and they led it off into the hills. Her notes on it fill one book. The last page has a drawing of the lever, worn bright where the trogg's hand had gripped it, and nothing else on it at all.",
+      ask = "What did the trogg do, out in the hills, the first time it was hungry?" },
+
+    { id = "go_back_in", title = "The Ones Who Go Back In", at = 1426,
+      "Every few weeks a handful of gnomes put on heavy coats and masks and go down into Gnomeregan. They are volunteers. Each trip is for one thing, a box of cards from an office, a spring of a certain gauge, and they are out again before the masks clog.",
+      "The rule is that nobody goes in for a person. People have tried, and then their friends have had to go in after them. You go for things, you write down what you saw, and you leave the rest of the city where it is, however much of it you recognise.",
+      "Other things come out too. A teapot. A brass plate off a door. A tinker once came out holding a drawing she had pinned above her bench on the morning of the alarm, and sat in the snow outside the doors with it for an hour before anyone got her home.",
+      "What the volunteers write down goes into a ledger in Tinker Town. Most of it is dry, corridors flooded or clear, doors open or shut, lamps lit or dark. Now and then a line says only that somebody was seen in a workshop, working, who did not look up." },
+
+    { id = "rope_lifts", title = "Lifts Made of Rope", at = 1456,
+      "A goblin trader in Ratchet told a gnome engineer about the lifts at Thunder Bluff, where the tauren live on the flat tops of mesas high above Mulgore. Everything goes up and down on platforms of wood and hide, he said, hung on rope.",
+      "She wanted to know what drove them. No engine, the goblin told her, only a counterweight, a great deal of rope and somebody keeping an eye on it. She had him go over it twice more and wrote it down in capitals.",
+      "She has been building a model of it ever since, to the goblin's measurements, which may not be good ones. The trouble, she says, is that it works too simply to be any fun, and she keeps fitting gears to it and then taking them off again." },
+
+    { id = "forge_gauge", title = "A Gauge for the Great Forge", at = 1455,
+      "In the first year in Ironforge a tinker asked the smiths, very politely, whether she might lower a gauge into the Great Forge to learn how hot it really was. They looked at her the way a priest might look at somebody asking to weigh the Light.",
+      "One smith told her no, then a more senior one, then one so senior he had long since stopped wearing a shirt. So she went away and built a gauge that could read the heat from the far side of the hall, without going anywhere near the fire.",
+      "She set it up behind a pillar and took readings for a month. Her figures showed the Forge running a little hotter at night than by day, which made no sense, since the night shift worked it least. She could not explain it, and did not dare ask.",
+      "In the end she slipped the figures, folded small, to a smith she had got to know. He read them, went quiet, and dropped the paper in the Forge. The next evening he asked how the gauge worked, and the two have read it behind the pillar ever since.",
+      ask = "Why does the Great Forge burn hotter at night?" },
+
+    { id = "second_name", title = "A Name from the Bench",
+      "Most gnomes in Tinker Town carry a workshop name besides their own, given by the others for something they built or broke. Its owner has no say in it. One tinker spent years as Sprocket, after a sprocket she once dropped down a lift shaft.",
+      "She tried to wear it out by building something better. The workshop admired the new machine for a week and went on calling her Sprocket. When she moved to Stormwind the gnomes there knew her by that name already, and never learned her real one." },
+
+    { id = "leg", title = "The Mountaineer's Leg", at = 1426,
+      "A mountaineer from Kharanos lost a leg below the knee to a trogg's club, and a tinker in Tinker Town offered to build him a new one, out of steel, springs and a great deal of patience on both their parts.",
+      "It worked well from the first day. It also ticked like a slow clock, and the tinker was ashamed of that and offered to quiet it. He would not let her. The ticking kept him company on night watch, he said, and had once sent a Frostmane scout running.",
+      "He comes back to her once a season to have it oiled. They sit in her workshop for an afternoon, she with her ear close to the leg, listening, and he telling her about the passes, and neither of them seems in any hurry about the oiling.",
+      ask = "What does the tinker hear in the ticking, with her ear against the leg?" },
+
+    { id = "dragonling", title = "The Little Copper Dragon", at = 1426,
+      "Now and then a tinker builds a little mechanical dragon, copper and gears, with wings that beat and a small flame in its throat. The first, by the account in Tinker Town, was meant to scare crows off a dwarven barley field near Kharanos.",
+      "It scared the crows away. It also set the barley alight, and the farmer ran the whole way to Kharanos for help. When the fire was out the tinker found the crows back already, perched in a row along the dragon's wings, and wrote that down too." },
 })
