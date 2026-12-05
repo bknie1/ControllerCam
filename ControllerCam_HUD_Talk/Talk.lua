@@ -1,7 +1,8 @@
 -- ControllerCam HUD: quest talk. Talking to an NPC becomes a scene, as in a film:
 --   * you stand on the left, with your party behind you (those near enough to be seen), and the NPC stands on
 --     the right: the game's own 3D models of you all, turned to face each other. The NPC's lips move while
---     they speak, and yours move as you answer;
+--     they speak, and yours move as you answer; the camera pushes in slowly on whoever speaks and eases back
+--     out to full length when they are quiet;
 --   * between you, all they say at once, as the game's own window has it. Words too long for the screen
 --     scroll (the right stick or the mouse wheel), with a sign that more is below. With Spoken voicing them,
 --     the words not yet spoken are dimmed a little and the scroll follows the voice. What the quest asks of you
@@ -79,6 +80,10 @@ T.DIM = 0.68                   -- the answers and rewards not chosen, while one 
 T.UNSPOKEN = 0.55              -- the words Spoken has not reached yet: this bright
 T.LOOK = 0.1                   -- where the game's cursor is: looked at this often
 T.TALK_ANIM, T.REST_ANIM = 60, 0
+T.PUSH = 0.4                   -- the one speaking: the camera pushed in this far (0 full length, 1 their face)
+T.PUSH_IN = 1.4                -- ...slowly (seconds: a time constant, most of the way in after three of them)
+T.PUSH_OUT = 0.6               -- ...and back out to full length a little quicker once they are quiet
+T.SETTLE = 0.002               -- a change of zoom smaller than this is not sent to the model
 T.SEEN = 12                    -- buttons the game's cursor was seen on, kept for the debug report
 T.PARTY = 4
 T.WINDOWS = { gossip = "GossipFrame", quest = "QuestFrame" }
@@ -591,7 +596,8 @@ end
 function T.Pose(f)
     local m = f and f.model
     if not m or f.from ~= "model" then return end
-    Try(m.SetPortraitZoom, m, 0)
+    Try(m.SetPortraitZoom, m, f.zoom or 0)
+    f.sent = f.zoom or 0
     Try(m.SetCamDistanceScale, m, 1)
     Try(m.SetFacing, m, f.facing or 0)
     Try(m.SetAnimation, m, f.talking and T.TALK_ANIM or T.REST_ANIM)
@@ -600,6 +606,7 @@ end
 -- Put a unit in a figure, turned by `facing`; returns how it was drawn ("model", or nil for nothing)
 local function Cast(f, unit, facing)
     f.facing, f.talking, f.from = facing, false, nil
+    f.zoom, f.sent = 0, nil                        -- someone new: seen full length first
     local here = ns.Yes(Try(UnitExists, unit))
     if not (here and f.model) then
         f:Hide()
@@ -627,6 +634,34 @@ end
 function T.Lips(talking)
     T.talking = talking
     Talking(stage and stage.npc, talking)
+end
+
+-- The camera on the one speaking, as a film cuts between two people talking: it pushes in slowly from full
+-- length toward their chest while they talk (the NPC while its lips move or Spoken voices it, you while you
+-- answer), and eases back out to full length once they are quiet. The one listening stays full length. The
+-- model's own portrait zoom (SetPortraitZoom), eased a little each frame; none with the game's reduced motion.
+function T.Camera(dt)
+    if not stage then return end
+    local speaker = (T.youSay and stage.you) or (T.talking and stage.npc) or nil
+    local calm = ns.Calm()
+    for _, f in ipairs({ stage.you, stage.npc }) do
+        if f.from == "model" and f.model then
+            local goal = (not calm and rawequal(f, speaker)) and T.PUSH or 0
+            local z = f.zoom or 0
+            if calm then
+                z = 0
+            else
+                local tau = goal > z and T.PUSH_IN or T.PUSH_OUT
+                z = z + (goal - z) * math.min(1, (dt or 0) / tau)
+                if math.abs(goal - z) < T.SETTLE then z = goal end
+            end
+            f.zoom = z
+            if f.sent == nil or math.abs(z - f.sent) >= T.SETTLE or (z == goal and f.sent ~= z) then
+                Try(f.model.SetPortraitZoom, f.model, z)
+                f.sent = z
+            end
+        end
+    end
 end
 
 -- The light of the one chosen (an answer, a reward, a button), the same wherever it is: a faint fill of the
@@ -1477,6 +1512,7 @@ function T.Tick(dt)
         end
         T.Lips(T.t < T.LIPS)
     end
+    T.Camera(dt)
     T.Glide(dt)
     T.Stick(dt)
     T.Watch(dt)
@@ -1880,22 +1916,35 @@ function T.GameButtons(kind, window)
     return out
 end
 
--- The game's cursor onto our first answer's button, with its own call made for addons, when the cursor is on
--- nothing we show (where it starts on a new page, or a button of the window we don't draw): so what A does is
--- what ours lights. Once a page; never in a fight.
+-- Where the game's cursor starts on a page: the first answer that goes on (Accept, a quest, an option), else
+-- the first that can be given at all
+function T.Start()
+    local answers = T.page and T.page.answers or {}
+    for i, a in ipairs(answers) do
+        if not a.off and not a.leave then return i end
+    end
+    for i, a in ipairs(answers) do
+        if not a.off then return i end
+    end
+end
+
+-- The game's cursor onto the starting answer's button (T.Start), with its own call made for addons, when the
+-- cursor is on nothing we show (where it starts on a new page, or a button of the window we don't draw): so what
+-- A does is what ours lights. Once a page; never in a fight.
 function T.Aim()
     local page, window = T.page, T.window
     if not (page and window) or ns.Yes(Call("InCombatLockdown")) then return false end
     local nav = Nav()
     if not nav or type(nav.SetTargetButtonForFrame) ~= "function" then return false end
-    local first = page.answers[1]
+    local at = T.Start() or 1
+    local first = page.answers[at]
     if not first then return false end
     local target = type(first.frame) == "table" and first.frame or nil
     if not target then
         for _, b in ipairs(T.GameButtons(page.kind, window)) do
             if type(b) == "table" and Try(b.IsShown, b) then
                 local what, which = T.Match(b)
-                if what == "answer" and which == 1 then target = b; break end
+                if what == "answer" and which == at then target = b; break end
             end
         end
     end
@@ -1949,7 +1998,11 @@ function T.Mirror(now)
     T.ShowOther(what == "other" and which or nil)
     -- the answer chosen (the game's cursor's, or the mouse's): lit, its words near white; the others a little
     -- dimmer while one is
-    local chosen = T.hover or (what == "answer" and which) or nil
+    -- with the game's cursor on nothing (hidden until the d-pad first moves it, as on a new page), the answer it
+    -- was sent to is lit as where it stands, A beside it: never a window that looks as if it waits. An A pressed
+    -- then that the game lets fall gives that answer (T.Watch).
+    T.started = (pad and not cursor and not T.hover) and T.Start() or nil
+    local chosen = T.hover or (what == "answer" and which) or T.started
     if chosen and not (T.rows[chosen] and T.rows[chosen].answer) then chosen = nil end
     T.selGoal = nil
     for i, r in ipairs(T.rows) do
@@ -2049,7 +2102,7 @@ function T.Watch(dt)
         if down and not T.held[key] then
             T.heardPresses = (T.heardPresses or 0) + 1
             T.press = { key = key, t = 0, events = T.events, page = T.page, what = T.onWhat, which = T.onWhich,
-                        picked = T.Picked() }
+                        picked = T.Picked(), start = T.started }
             Log(key .. " pressed on " .. Said(T.onWhat, T.onWhich))
         end
         T.held[key] = down
@@ -2071,6 +2124,10 @@ function T.Watch(dt)
         T.rescued = (T.rescued or 0) + 1
         Log("PAD1: the game did nothing; given through the API: " .. Said("answer", p.which))
         T.Answer(p.which)
+    elseif p.key == "PAD1" and p.what == nil and p.start then
+        T.rescued = (T.rescued or 0) + 1                  -- (its cursor hidden: the answer lit where it starts)
+        Log("PAD1: the game's cursor hidden, and the game did nothing; given through the API: " .. Said("answer", p.start))
+        T.Answer(p.start)
     elseif p.key == "PAD1" and p.what == "reward" and p.which.choice and p.picked == p.which.index and T.CompleteAt() then
         T.rescued = (T.rescued or 0) + 1                  -- (pressed on the reward already picked: the second press)
         Log("PAD1: the game did nothing; reward " .. tostring(p.which.index) .. " was picked, the quest completed")
@@ -2132,7 +2189,7 @@ local function Unload(f)
         Try(f.model.ClearModel, f.model)
         f.model:Hide()
     end
-    f.from, f.talking = nil, nil
+    f.from, f.talking, f.zoom, f.sent = nil, nil, 0, nil
     f:Hide()
 end
 
@@ -2267,7 +2324,7 @@ function T.GiveBack()
     T.HidePointer(false)
     T.Preview(nil)
     T.ShowOther(nil)
-    T.mouseItem, T.mouseButton, T.selGoal = nil, nil, nil
+    T.mouseItem, T.mouseButton, T.selGoal, T.started = nil, nil, nil, nil
     if think then think.sel:Hide() end
     if say then say.more:Hide() end
     T.holding, T.holdDone, T.busy = nil, nil, nil
@@ -2400,11 +2457,12 @@ function T.Describe()
     table.sort(seen)
     local S = ns.TalkSpoken
     local cast = T.cast or {}
-    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), %s%s; figures: you %s, NPC %s, party %d; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
+    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), %s%s; figures: you %s, NPC %s, party %d%s; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
         tostring(T.running), T.opened, T.answered or 0, T.broken or 0, T.page and T.page.kind or "no",
         T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
         T.voiced and ", voiced" or "",
         cast.you or "none", cast.npc or "none", cast.party or 0,
+        stage and (" (camera pushed in: you %.2f, NPC %.2f)"):format(stage.you.zoom or 0, stage.npc.zoom or 0) or "",
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
         .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s; reward previews asked %d, shown %d%s"):format(

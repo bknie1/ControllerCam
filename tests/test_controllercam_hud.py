@@ -30705,9 +30705,14 @@ class QuestTalk(unittest.TestCase):
         r1.scripts["OnEnter"](r1)
         self.assertEqual(sel.points[1][5], r1.top)
         r1.scripts["OnLeave"](r1)
-        e.TQ.cursor = None
+        e.TQ.cursor = None                                                        # the game's cursor hidden:
         e.update(0.2)
-        self.assertFalse(sel.shown)                                               # nothing chosen: nothing lit,
+        self.assertEqual(T.started, 1)                                            # lit where it starts (Accept),
+        self.assertTrue(r1.lit.shown)                                             # never a window that seems to wait
+        self.assertEqual(r2.text.tcolor[4], T.DIM)
+        e.mock.setMode("0")                                                       # with the mouse: nothing chosen,
+        e.update(0.2)
+        self.assertFalse(sel.shown)                                               # nothing lit,
         self.assertEqual(r2.text.tcolor[4], 1)                                    # nothing dimmed
         self.assertEqual(e.errors(), [])
 
@@ -30938,6 +30943,35 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(st.you.model.anim, T.REST_ANIM)
         self.assertEqual(e.errors(), [])
 
+    def test_the_camera_pushes_in_on_whoever_speaks(self):
+        e = self.env()
+        self.open(e)
+        T = e.T
+        st = T.stage
+        for f in (st.you, st.npc):
+            f.model.SetPortraitZoom = e.lua.eval("function(self, z) self.zoomed = z; self.sends = (self.sends or 0) + 1 end")
+        self.assertLess(st.npc.zoom, 0.05)                                        # full length to begin
+        e.update(1.0)                                                             # the NPC speaks: pushed in, slowly
+        self.assertGreater(st.npc.zoom, 0.1)
+        self.assertLess(st.npc.zoom, T.PUSH)
+        self.assertAlmostEqual(st.npc.model.zoomed, st.npc.zoom, places=2)
+        self.assertEqual(st.you.zoom, 0)                                          # the one listening: full length
+        e.update(T.LIPS + 4)                                                      # quiet: back out, all the way
+        self.assertEqual(st.npc.zoom, 0)
+        self.assertEqual(st.npc.model.zoomed, 0)
+        sends = st.npc.model.sends
+        e.update(1.0)
+        self.assertEqual(st.npc.model.sends, sends)                               # (still: nothing sent)
+        self.click(T.rows[1])                                                     # you answer: on you
+        e.update(1.0)
+        self.assertGreater(st.you.zoom, 0.1)
+        self.assertIn("camera pushed in: you 0.", T.Describe())
+        e.ns.Calm = e.lua.eval("function() return true end")                      # reduced motion: no push at all
+        e.update(0.05)
+        self.assertEqual(st.you.zoom, 0)
+        self.assertEqual(st.npc.zoom, 0)
+        self.assertEqual(e.errors(), [])
+
     def test_the_scene_fades_in_with_the_words_between_you(self):
         e = self.env()
         self.open(e)
@@ -31045,13 +31079,21 @@ class QuestTalk(unittest.TestCase):
         e.update(T.PRESS_WAIT + 0.1)
         self.assertEqual(TQ.accepted, 1)                                         # left to it: never twice
         self.assertEqual(T.gameAnswered, 1)
-        TQ.cursor = None                                                          # on none of ours: nothing given
+        TQ.cursor = TQ.Button(None, None)                                         # on none of ours: nothing given
         e.update(0.2)
         keys["PAD1"] = True
         e.update(0.05)
         keys["PAD1"] = False
         e.update(T.PRESS_WAIT + 0.1)
         self.assertEqual(TQ.accepted, 1)
+        TQ.cursor = None                                                          # hidden: the answer lit where it
+        e.update(0.2)                                                             # starts is what A gives
+        keys["PAD1"] = True
+        e.update(0.05)
+        keys["PAD1"] = False
+        e.update(T.PRESS_WAIT + 0.1)
+        self.assertEqual(TQ.accepted, 2)
+        self.assertIn("cursor hidden", " ".join(T.log.values()))
         self.assertEqual(TQ.declined, 0)
         keys["PAD2"] = True                                                       # B: the page's goodbye (Decline)
         e.update(0.05)
@@ -31060,7 +31102,7 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(TQ.declined, 1)
         self.assertNotIn("PAD1", dict(e.mock.overrides))                          # A and B watched, never bound
         self.assertNotIn("PAD2", dict(e.mock.overrides))
-        self.assertIn("A/B heard 4", T.Describe())
+        self.assertIn("A/B heard 5", T.Describe())
         self.assertEqual(e.errors(), [])
 
     def test_mouse_and_keyboard(self):
@@ -31069,6 +31111,8 @@ class QuestTalk(unittest.TestCase):
         T, g = e.T, e.g
         self.assertEqual(T.cover.strata, g.QuestFrame.GetFrameStrata(g.QuestFrame))  # in the window's strata,
         self.assertTrue(T.cover.shown)                                            # over its unseen buttons
+        e.mock.setMode("0")                                                       # mouse and keyboard
+        e.update(0.2)
         row = T.rows[1]
         row.scripts["OnEnter"](row)                                               # the mouse over an answer lights it
         self.assertTrue(row.lit.shown)
