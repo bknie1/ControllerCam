@@ -42,9 +42,9 @@ S.BLOT = "Interface\\Buttons\\WHITE8x8"
 S.BLOT_TALL, S.BLOT_PER = 7, 5   -- a smudge's height, and its width for each letter of the word under it
 S.BLOT_WORDS = 22                -- on the entry, only the first words' shapes (all of them on the reading page)
 S.SMUDGES = {
-    L["Spilt ink has blotted out this part."],
+    L["Someone spilt ink over this part."],
     L["Someone has scribbled over this part and drawn a murloc in the margin."],
-    L["This part is smudged past reading, as if it was written in the rain."],
+    L["This page got wet, and the ink has run."],
     L["A ring from a mug of tea sits over this part."],
     L["This part is sealed with wax, to be opened later."],
     L["The pages here are stuck together. Best not to ask with what."],
@@ -186,7 +186,7 @@ function S.CreatureDetail(row)
     end
     -- its story: every part the milestones opened, from the first, each under its own small heading, then the next
     -- one smudged out (before you fight one, only the smudged shape of its first part). Then its habits, and what it
-    -- carried. The window shows as much of the story as it has room for, and A reads the rest (GuideWindow.lua).
+    -- carried. The window shows as much of the story as it has room for, and A turns to the next page (GuideWindow.lua).
     local story = {}
     local parts = B.LoreOf(key)
     if parts then
@@ -230,12 +230,12 @@ function S.CreatureDetail(row)
 end
 
 -- An entry's words under "Where it lives": the first `shown` parts of its story, then (when parts were left out)
--- a line saying A reads the rest, else the next part smudged out; then its habits
+-- an "A Next Page" line, else the next part smudged out; then its habits
 function S.StoryText(story, shown, habits)
     local out = {}
     for i = 1, math.min(shown, #story) do out[#out + 1] = story[i] end
     if shown < #story then
-        out[#out + 1] = Muted(L["%s reads the rest of their story."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")) .. "\n"
+        out[#out + 1] = Muted(L["%s Next Page"]:format(ns.KeyText and ns.KeyText("PAD1") or "A")) .. "\n"
     elseif story.locked then
         out[#out + 1] = story.locked
     end
@@ -371,7 +371,7 @@ function S.PlaceDetail(row)
             or L["You first came here %s."]:format(J.Day(my.first))
         facts[#facts + 1] = my.visits == 1 and L["Visited once"] or L["Visited %d times"]:format(my.visits)
     else
-        facts[#facts + 1] = L["Not yet visited by this character: what is here, your others learned."]
+        facts[#facts + 1] = L["This character has not been here yet. Your other characters found what is listed."]
     end
     local lives = S.Lives(key)
     local lo, hi
@@ -533,5 +533,5 @@ S.journal = {
         return true
     end,
     verb = L["Open"],
-    empty = L["Nothing learned yet. Fight, gather and travel: the journal fills in as you play."],
+    empty = L["Nothing learned yet. As you fight, gather and travel, the journal fills in."],
 }

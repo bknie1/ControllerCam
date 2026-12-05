@@ -33,7 +33,7 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Group", switches = { "group" }, keys = { healerFrames = 2 },
       commands = { "healerframes" } },
     { addon = "ControllerCam_HUD_Numbers",
-      switches = { "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "bigMoments",
+      switches = { "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "trackBuffs", "bigMoments",
                    "abilityRumble" },
       keys = { momentPlace = 1 },
       commands = { "momentplace", "momenttest" } },
@@ -124,6 +124,12 @@ ns.RegisterSetting({
     key = "stackFull", kind = "boolean", default = true, command = "stacks", section = "Frames",
     label = "Stacks at full",
     tip = "when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it",
+})
+
+ns.RegisterSetting({
+    key = "trackBuffs", kind = "boolean", default = true, command = "trackbuffs", section = "Frames",
+    label = "Buffs kept in sight",
+    tip = "a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) calls out in gold at the top of your cooldown callouts while it is up, and in a fight stays there until it is spent or fades. Each class starts with a few, and you can add your own",
 })
 
 ns.RegisterSetting({

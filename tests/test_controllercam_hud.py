@@ -80,6 +80,17 @@ def plain(text):
     return re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", str(text))
 
 
+def full_advice(e, iid):
+    """The whole advice for an item, as the Market words it ("Recommendation:", its word, every reason): the
+    tooltip's panel shows the first lines of it (Market.TipAdvice), the Item details window all of it."""
+    v = e.ns.Market.Verdict(iid)
+    if not isinstance(v, tuple):
+        v = (v, None, None)
+    if v[0] is None:
+        return []
+    return [plain(list(l.values())[0]) for l in e.ns.Market.Advice(v[0], v[1], v[2], iid).values()]
+
+
 def bare(text):
     """A player's name on a nameplate, without the level and the class icon in front of it."""
     return re.sub(r"^(\|cff[0-9a-fA-F]{6}[^|]*\|r)? ?(\|T[^|]*\|t)? ?", "", str(text))
@@ -207,7 +218,7 @@ class Files(unittest.TestCase):
         names = sorted(os.listdir(os.path.join(HUD, "Media")))
         self.assertEqual(names, ["bar.tga", "bobber.tga", "bolt.tga", "cloud.tga", "crystal.tga", "disc.tga", "dragon.tga", "fish.tga", "flame.tga",
                                  "flower.tga", "ghost.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
-                                 "mark.tga", "mask.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
+                                 "mark.tga", "mask.tga", "net.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
                                  "pad_ps_square.tga", "pad_ps_triangle.tga", "pad_steam_a.tga", "pad_steam_b.tga",
                                  "pad_steam_x.tga", "pad_steam_y.tga", "pad_xbox_a.tga", "pad_xbox_b.tga",
                                  "pad_xbox_x.tga", "pad_xbox_y.tga", "pick.tga", "quest.tga", "ring.tga", "roots.tga",
@@ -2256,7 +2267,7 @@ class Junk(unittest.TestCase):
         self.assertTrue(V.Upgrade(902, "INVTYPE_HAND"))         # item level 30 over the 20 you wear
         self.assertEqual(M.Verdict(902), "equip")
         lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(902).values()]
-        self.assertEqual(lines[lines.index("Recommendation:") + 1], "Equip")
+        self.assertEqual(lines[0], "Equip")                     # the advice first, its word in gold
         self.assertFalse(V.Upgrade(901, "INVTYPE_FEET"))        # worse than yours: not worth wearing
         e.mock["items"][953] = T(id=953, name="Ring", quality=2, ilvl=20, price=100, loc="INVTYPE_FINGER",
                                  **{"class": 4})
@@ -2759,7 +2770,7 @@ class Professions(SellWhenUnsure, unittest.TestCase):
         alchemy = self.me(e).prof.alchemy
         self.assertEqual((alchemy.uses[2447], alchemy.uses[2449]), (3, 3))   # added to, nothing taken away
         lines = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2447).values()]
-        self.assertIn(["Keep for Alchemy 50/150"], lines)
+        self.assertIn(["Keep", "Skill-up: Alchemy 50/150"], lines)
         self.assertIn("alchemy 50/150, recipes 3 (tradeskill)", "\n".join(P.Describe().values()))
         self.assertEqual(e.errors(), [])
 
@@ -12923,6 +12934,7 @@ class CooldownCallouts(unittest.TestCase):
         e = self.env()
         S = e.ns.Stacks
         e.mock.units.player["class"] = "PALADIN"
+        e.cmd("trackbuffs off")                                      # (a paladin's buffs kept in sight: below)
         e.mock.state.combat = True
         a = self.echo(e)
         other = e.lua.table(name="Vengeance", spellId=20050, icon=9, applications=3, auraInstanceID=61)
@@ -13384,7 +13396,7 @@ class Inventory(unittest.TestCase):
         rec = e.db.inventory["Ghostlight-Forever"]
         self.assertEqual(rec.bags[2589], 26)
         self.assertEqual(rec.money, 12345)
-        self.assertIn(["You", "Bag x26"], self.tip(e, 2589))
+        self.assertIn(["You: Bag x26"], self.tip(e, 2589))                # one line under the tooltip
 
     def tip(self, e, id):
         return [[plain(v) for v in l.values()] for l in e.mock.itemTooltip(id).values()]
@@ -13398,9 +13410,11 @@ class Inventory(unittest.TestCase):
         self.assertEqual(sorted(e.db.inventory.keys()), ["Ghostlight-Forever", "Other-Forever"])
         self.assertEqual(e.db.inventory["Ghostlight-Forever"].bank[2589], 40)      # what only the other one knew
         tip = self.tip(e, 2589)
-        self.assertIn(["You", "Bag x26  Bank x40  (x69)"], tip)
-        self.assertIn(["Other", "Bag x3"], tip)
-        self.assertFalse(any(l[0] == "Ghostlight" for l in tip))
+        self.assertIn(["You: Bag x26  Bank x40  ·  Other x3"], tip)
+        self.assertFalse(any("Ghostlight" in l[0] for l in tip))
+        lines = [[plain(x) for x in l.values()] for l in e.ns.Inventory.Lines(2589).values()]   # (Item details)
+        self.assertIn(["You", "Bag x26  Bank x40  (x69)"], lines)
+        self.assertIn(["Other", "Bag x3"], lines)
         self.assertEqual(e.errors(), [])
 
     def test_a_game_that_names_no_realm_keeps_one_record_too(self):
@@ -13414,8 +13428,8 @@ class Inventory(unittest.TestCase):
         e.update(0.5)
         self.assertEqual(list(e.db.inventory.keys()), ["Ghostlight-"])
         tip = self.tip(e, 2589)
-        self.assertIn(["You", "Bag x20  Bank x7"], tip)
-        self.assertFalse(any(l[0] == "Ghostlight" for l in tip))                   # no second line for yourself
+        self.assertIn(["You: Bag x20  Bank x7"], tip)
+        self.assertFalse(any("Ghostlight" in l[0] for l in tip))                   # no second line for yourself
         self.assertEqual(e.errors(), [])
 
     def test_the_lines_hang_under_the_tooltip_and_nothing_is_added_to_it(self):
@@ -13425,6 +13439,7 @@ class Inventory(unittest.TestCase):
             TITLE = "Linen Cloth"
             GameTooltip.GetName = function() return "GameTooltip" end
             GameTooltip.NumLines = function() return 1 end
+            GameTooltip.GetWidth = function() return 400 end
             GameTooltipTextLeft1 = { GetText = function() return TITLE end }
             GameTooltip.lines = {}
             GameTooltip.AddDoubleLine = function(self, l, r) self.lines[#self.lines + 1] = { l, r } end
@@ -13442,9 +13457,16 @@ class Inventory(unittest.TestCase):
         self.assertTrue(a.frame.shown)                               # ours is on a panel of its own,
         self.assertTrue(e.same(a.frame.parent, tip))
         self.assertEqual((a.frame.points[1][1], a.frame.points[1][3]), ("TOPLEFT", "BOTTOMLEFT"))   # under it
-        self.assertEqual((plain(a.rows[1].left.text), plain(a.rows[1].right.text)), ("Vendor: 13c", ""))  # price first
-        self.assertEqual((plain(a.rows[2].left.text), plain(a.rows[2].right.text)), ("You", "Bag x26"))
-        self.assertEqual(a.frame.height, len(list(a.lines.values())) * 14 + 10)
+        said = [(plain(r.left.text), plain(r.right.text)) for r in list(a.rows.values())[:4]]
+        self.assertEqual(said, [("Keep", "nothing says you need it"), ("Sell to a vendor", "13c"),   # the advice first,
+                                ("", ""), ("You: Bag x26", "")])                                     # then the facts
+        self.assertEqual(a.frame.height, 3 * T.ROW + T.GAP + 10)     # (between the parts, a small gap)
+        joined = [(p[1], p[3], p[5]) for p in a.frame.points.values()]
+        self.assertEqual(joined, [("TOPLEFT", "BOTTOMLEFT", 1), ("TOPRIGHT", "BOTTOMRIGHT", 1)])   # joined to it:
+        self.assertEqual(len(list(a.frame.edges.values())), 4)       # one edge between them, as wide as it is
+        e.lua.execute("GameTooltip.GetWidth = function() return 40 end")   # a tooltip narrower than our lines:
+        e.lua.execute("local slot = {}; GameTooltip.GetOwner = function() return slot end")   # (another slot)
+        e.g.ShowItem(2589)
         self.assertEqual(len(list(a.frame.points.values())), 1)      # one corner: its width is its own,
         e.lua.execute("""
             GameTooltip.GetOwner = function() return { GetCenter = function() return 900, 300 end } end
@@ -13514,18 +13536,23 @@ class Inventory(unittest.TestCase):
         e.mock.fire("BAG_UPDATE_DELAYED")
         e.update(0.5)
         self.assertEqual(e.db.inventory["Ghostlight-Forever"].bank[2589], 40)   # still remembered
-        self.assertIn(["You", "Bag x26  Bank x40"], self.tip(e, 2589))
+        self.assertIn(["You: Bag x26  Bank x40"], self.tip(e, 2589))
 
     def test_other_characters_and_the_total(self):
         e = self.env(db='{ v = 5, inventory = { ["Thrall-Forever"] = { class = "SHAMAN", money = 500, '
                         'bags = { [2589] = 4 }, bank = { [2589] = 10 } }, ["Empty-Forever"] = { bags = {}, bank = {} } } }')
-        lines = [list(l.values()) for l in e.mock.itemTooltip(2589).values()]
-        lines = [[plain(x) for x in l] for l in lines if len(l) == 2]    # the counts: the lines with two sides
+        tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
+        self.assertIn("You: Bag x26  ·  Thrall x14", tip)          # one line: yours, then theirs by name
+        lines = [[plain(x) for x in l.values()] for l in e.ns.Inventory.Lines(2589).values()]   # (Item details)
         self.assertEqual(lines[0], ["You", "Bag x26  (x40)"])         # the total across your characters
-        self.assertIn("Thrall", lines[1][0])                         # in the class colour
+        self.assertIn("Thrall", lines[1][0])
         self.assertEqual(lines[1][1], "Bag x4  Bank x10")
         self.assertEqual(len(lines), 2)                              # a character without any: not listed
         self.assertEqual(len(e.mock.itemTooltip(9999)), 0)
+        for who, n in (("Jaina", 5), ("Varian", 2), ("Anduin", 2)):  # more than two others: the most, and a count
+            e.db.inventory[who + "-Forever"] = e.lua.table(bags=e.lua.table_from({2589: n}), bank=e.lua.table(), money=0)
+        tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
+        self.assertIn("You: Bag x26  ·  Thrall x14, Jaina x5 and 2 more", tip)
         out = e.cmd("gold")
         self.assertIn("Thrall", out)
         self.assertIn("1g 23s 45c".split()[0], out)                  # yours, and the total
@@ -13707,10 +13734,13 @@ class AuctionHouse(SellWhenUnsure, unittest.TestCase):
             e.db.auction[iid] = e.lua.table(p=p, t=e.g.time(), q=223, n=34)
             self.assertEqual(M.Stack(iid), 20)
             self.assertEqual(M.Verdict(iid)[0], "auction", name)
-        lines =[plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
-        advice = lines[lines.index("Recommendation:"):]               # apart, under the prices:
-        self.assertEqual(advice[1], "Auction for +%s" % e.ns.Money(more))     # the keyword, and what it brings more
-        self.assertEqual(advice[2], "70% chance of sale")
+        rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2589).values()]
+        # first, over the prices: the auction house, what it is expected to bring, and its chance
+        self.assertEqual(rows[0][0], "Sell at auction")
+        self.assertTrue(rows[0][1].endswith("70% likely to sell"), rows[0])
+        self.assertEqual(rows[1], ["Sell to a vendor", "13c"])
+        advice = full_advice(e, 2589)                                 # (the whole advice: a line each)
+        self.assertEqual(advice[1:3], ["Auction for +%s" % e.ns.Money(more), "70% chance of sale"])
 
     def odds_env(self):
         e = self.env()
@@ -14038,12 +14068,13 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         self.assertIn("Skill-up: Blacksmithing 140/225", plain(P.panel.best.text))
         self.assertIn("Copper Chain Belt", plain(P.panel.why.text))          # the recipes it is for
         self.assertIn("Rough Bronze Boots", plain(P.panel.why.text))
-        lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2770).values()]
-        at = lines.index("Keep for Blacksmithing 140/225")                    # and in the tooltip, under its keyword,
-        self.assertIn("Professions-Icon-Skill-High", lines[at + 1])           # with the window's arrows and colours
-        self.assertTrue(lines[at + 1].endswith("Copper Chain Belt"))
-        self.assertIn("Professions-Icon-Skill-Medium", lines[at + 2])
-        self.assertTrue(lines[at + 2].endswith("Rough Bronze Boots"))
+        rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2770).values()]
+        self.assertEqual(rows[0], ["Keep", "Skill-up: Blacksmithing 140/225"])   # and in the tooltip, first,
+        lines = [r[0] for r in rows]
+        at = next(i for i, l in enumerate(lines) if l.endswith("Copper Chain Belt"))   # under the scorecard,
+        self.assertIn("Professions-Icon-Skill-High", lines[at])               # with the window's arrows and colours
+        self.assertIn("Professions-Icon-Skill-Medium", lines[at + 1])
+        self.assertTrue(lines[at + 1].endswith("Rough Bronze Boots"))
         self.assertEqual(e.errors(), [])
 
     def test_ore_is_kept_when_its_bar_gives_the_skill_up(self):
@@ -14062,10 +14093,11 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         prof.blacksmithing.why = e.lua.table_from({3575: e.lua.table_from([T(n="Iron Shield Spike", l=2)])})
         verdict, _, want = e.ns.Market.Verdict(2772)
         self.assertEqual((verdict, want.via), ("skill", 3575))
-        lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2772).values()]
-        at = lines.index("Keep for Blacksmithing 160/225")
-        self.assertEqual(lines[at + 1], "made into Iron Bar")                  # why: what it is made into
-        self.assertTrue(lines[at + 2].endswith("Iron Shield Spike"))
+        rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2772).values()]
+        self.assertEqual(rows[0], ["Keep", "Skill-up: Blacksmithing 160/225"])
+        lines = [r[0] for r in rows]
+        at = lines.index("made into Iron Bar")                                 # why: what it is made into
+        self.assertTrue(lines[at + 1].endswith("Iron Shield Spike"))
         prof.blacksmithing.rank = 225                                        # at its cap: no reason left
         self.assertNotEqual(e.ns.Market.Verdict(2772), "skill")
         self.assertEqual(e.errors(), [])
@@ -15360,9 +15392,13 @@ class MarketAndItems(unittest.TestCase):
     def test_vendor_price_each_and_for_a_stack(self):
         e = self.env()
         lines = [[plain(x) for x in l] for l in self.lines(e, 2589)]
-        self.assertEqual(lines[0], ["Vendor: 13c"])                    # each, first, on a line of its own: narrow
+        self.assertIn(["Sell to a vendor", "13c"], lines)              # each, in the scorecard
+        e.cmd("auctionverdict off")                                    # no advice: a line of its own
+        self.assertIn(["Vendor: 13c"], [[plain(x) for x in l] for l in self.lines(e, 2589)])
+        rows = [[plain(x) for x in l.values()] for l in e.ns.Market.Lines(2589).values()]
+        self.assertIn(["Vendor", "13c   2s 60c x20"], rows)              # (Item details: and for a stack)
         e.cmd("vendorprice off")
-        self.assertFalse(any(plain(l[0]).startswith("Vendor:") for l in self.lines(e, 2589)))
+        self.assertFalse(any(plain(l[0]).startswith(("Vendor", "Sell to a vendor")) for l in self.lines(e, 2589)))
 
     def test_an_item_says_where_its_price_went_with_a_small_line_of_it(self):
         e = self.env()
@@ -15375,32 +15411,96 @@ class MarketAndItems(unittest.TestCase):
             return [plain(l[1]) for l in lines.values()], e.ns.Tooltip.annex[e.mock.lastTip]
 
         said, a = tip([(0, 150)])                                      # one visit: nothing to compare with
-        self.assertFalse(any(s.startswith("Since your last visit") for s in said))
+        self.assertIn("Auction: 1s 50c (just now)", said)
         self.assertEqual(a.drawn, 0)
         said, a = tip([(5, 100), (3, 140), (1, 120), (0, 150)])
-        at = said.index("Since your last visit: +30c (+25%)")          # under the auction price
-        self.assertTrue(said[at - 1].startswith("Auction: 1s 50c"))
-        self.assertIn("ff6fe06a", e.mock.itemTooltip(2589)[at + 1][1])  # up: green
+        at = said.index("Auction: 1s 50c (just now)  +25%")            # on the auction price's own line
+        self.assertTrue(e.mock.itemTooltip(2589)[at + 1][1].endswith("|cff6fe06a+25%|r"))   # up: green
         self.assertEqual(a.drawn, 3)                                   # the line: a piece from visit to visit
         pieces = [p for p in a.pieces.values() if p.shown]
         self.assertEqual([p.way for p in pieces], ["up", "down", "up"])
         self.assertEqual(pieces[0]["from"][3], pieces[0].to[3] - e.ns.Tooltip.GRAPH_W / 3)   # left to right
         self.assertGreater(pieces[0].to[4], pieces[0]["from"][4])      # a higher price, higher up
         # the row with the line is the taller one, and the panel is wide enough for the line after the text
-        self.assertEqual(a.frame.height, (len(said) - 1) * e.ns.Tooltip.ROW + e.ns.Tooltip.GRAPH_ROW + 10)
+        TT, gaps = e.ns.Tooltip, said.count("")
+        self.assertEqual(a.frame.height, (len(said) - 1 - gaps) * TT.ROW + gaps * TT.GAP + TT.GRAPH_ROW + 10)
         said, a = tip([(1, 150), (0, 120)])
-        self.assertIn("Since your last visit: -30c (-20%)", said)
+        self.assertIn("Auction: 1s 50c (just now)  -20%", said)
         self.assertIn("ffff6060", [l[1] for l in e.mock.itemTooltip(2589).values()][said.index(
-            "Since your last visit: -30c (-20%)")])                    # down: red
+            "Auction: 1s 50c (just now)  -20%")])                      # down: red
         self.assertEqual([p.way for p in a.pieces.values() if p.shown], ["down"])
+        self.assertFalse(any(x.startswith("Since your last visit") for x in said))   # (no line of its own)
         e.cmd("auctionprice off")                                      # no auction price asked for: no change either
         said, a = tip([(1, 150), (0, 120)])
-        self.assertFalse(any(s.startswith("Since your last visit") for s in said))
+        self.assertFalse(any(x.startswith("Auction:") for x in said))
         self.assertEqual(a.drawn, 0)
         # the item window says it too, as a row
         e.cmd("auctionprice on")
         rows = [[plain(x) for x in l.values()] for l in M.Lines(2589).values()]
         self.assertIn(["Since your last visit", "-30c (-20%)"], rows)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_advice_under_a_tooltip_is_short_and_shorter_at_a_vendor(self):
+        # (2026-12-05: the panel was "often very crowded, hard to read", most of all at a vendor)
+        e = self.env()
+        M, T, today = e.ns.Market, e.lua.table, e.ns.Market.Today()
+
+        def advice(verdict, more, want, at_vendor):
+            return [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 2589, at_vendor).values()]
+        keep = T(why="your only tool of its kind")
+        self.assertEqual(advice("keep", None, keep, False),                  # its way first, with its reason
+                         [["Keep", "your only tool of its kind"], ["Sell to a vendor", "13c"]])
+        e.db.auction[2589] = T(p=150, t=e.g.time())
+        sale = T(chance=0.7, why="lighter armor than you wear", plain=True)
+        self.assertEqual(advice("auction", 100, sale, False),       # and why it is not kept
+                         [["Sell at auction", "~1s 2c  70% likely to sell"], ["Sell to a vendor", "13c"],
+                          ["Keep", "lighter armor than you wear"]])
+        spec = T(specs=e.lua.table_from([T(rel="current", name="Retribution")]))
+        self.assertEqual(advice("equip", None, spec, True)[0], ["Equip", "Upgrade: Retribution"])
+        # the auction line: its change on it; at a vendor, its graph only where the price moved
+        e.db.auction[2589] = T(p=150, t=e.g.time())
+        e.db.auctionHistory[2589] = e.lua.table_from([T(d=today - 1, p=150), T(d=today, p=150)])
+        prices, _ = M.TipLines(2589, None)
+        self.assertIsNotNone(prices[1].graph)
+        e.ns.Vendor.merchantOpen = True
+        prices, _ = M.TipLines(2589, None)
+        self.assertEqual(plain(list(prices[1].values())[0]), "Auction: 1s 50c (just now)  0%")
+        self.assertIsNone(prices[1].graph)                          # flat: no graph at a vendor
+        e.db.auctionHistory[2589] = e.lua.table_from([T(d=today - 1, p=120), T(d=today, p=150)])
+        prices, _ = M.TipLines(2589, None)
+        self.assertIsNotNone(prices[1].graph)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_pet_from_a_merchant_goes_to_auction_and_its_scorecard_says_why(self):
+        # (2026-12-05: the user's Ancona Chicken, bought from a merchant for 1g, sat in their bags as "Keep")
+        e = self.env()
+        M, T = e.ns.Market, e.lua.table
+        e.mock["items"][11023] = T(name="Ancona Chicken", quality=1, price=25, sub=2, **{"class": 15})
+        e.mock.put(0, 2, T(id=11023, name="Ancona Chicken", quality=1, price=25, count=1, sub=2, **{"class": 15}))
+        e.db.merchantPrice[11023] = 10000                                       # a merchant sells it for 1g
+        e.db.auction[11023] = T(p=9500, t=e.g.time(), q=4, n=4)
+        self.assertTrue(M.Novelty(11023))
+        verdict, more, want = M.Verdict(11023)
+        self.assertEqual(verdict, "auction")                                    # not "Keep" for want of a reason
+        self.assertTrue(want.novelty)
+        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
+        self.assertEqual(rows[0][0], "Sell at auction")                         # its way first, then the others
+        self.assertTrue(rows[0][1].startswith("~"))
+        self.assertEqual(rows[1], ["Sell to a vendor", "25c"])
+        self.assertEqual(rows[2], ["Keep", "a collectible: keep it if you want it"])
+        self.assertEqual(rows[3], ["a merchant sells it for 1g"])               # what caps what buyers pay
+        raw = list(M.TipAdvice(verdict, more, want, 11023, False)[1].values())[0]
+        self.assertTrue(raw.startswith("|cffffd100"))                           # the best way's name in gold
+        e.db.adviceUnsure = 1                                                   # ("when unsure: Keep" or not)
+        self.assertEqual(M.Verdict(11023)[0], "auction")
+        e.db.auction[11023] = None                                              # no price read: kept, unsure,
+        verdict, more, want = M.Verdict(11023)
+        self.assertEqual(verdict, "keep")
+        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
+        self.assertEqual(rows[0], ["Keep", "a collectible: keep it if you want it"])
+        self.assertIn(["Sell at auction", "no price read yet"], rows)           # and worth a look there
+        details = [[plain(x) for x in l.values()] for l in M.Lines(11023).values()]   # (Item details: the same)
+        self.assertEqual(details[0], ["Keep", "a collectible: keep it if you want it"])
         self.assertEqual(e.errors(), [])
 
     def test_at_a_merchant_its_price_comes_first(self):
@@ -15413,9 +15513,9 @@ class MarketAndItems(unittest.TestCase):
             function GetMerchantItemInfo(i) if i == 3 then return "Linen Cloth", 1, 4500, 5 end end
             function GetBuybackItemInfo(i) if i == 3 then return "Linen Cloth", 1, 260, 20 end end
             TIP = { GetOwner = function() return button end }""")
-        prices, _ = e.ns.Market.TipLines(2589, e.g.TIP)
+        prices, advice = e.ns.Market.TipLines(2589, e.g.TIP)
         self.assertEqual(plain(list(prices[1].values())[0]), "Cost: 45s x5")      # what the merchant asks
-        self.assertEqual(plain(list(prices[2].values())[0]), "Vendor: 13c")
+        self.assertIn(["Sell to a vendor", "13c"], [[plain(x) for x in l.values()] for l in advice.values()])
         e.g.MerchantFrame.selectedTab = 2                                       # the buyback tab
         self.assertEqual(plain(list(e.ns.Market.TipLines(2589, e.g.TIP)[0][1].values())[0]), "Cost: 2s 60c x20")
         self.assertIsNone(e.ns.Market.MerchantCost(e.lua.table()))             # an item anywhere else: no cost
@@ -19586,7 +19686,8 @@ class FlightGame(unittest.TestCase):
         self.assertTrue(e.same(point[2], G.frame))
         self.assertTrue(lines[3].shown)
         text = " ".join(plain(lines[i].text) for i in (1, 2, 3))
-        for words in ("flap", "dodge treetops, zeppelins, nets and fire", "net riders for flight gold", "high altitude",
+        for words in ("flap", "dodge treetops, nets, fire and zeppelins: your side's are friends",
+                      "net riders for flight gold", "left stick: forward and back", "high altitude",
                       "Clear a round to bank its gold", "upgrades"):
             self.assertIn(words, text)
         e.update(2)
@@ -19970,6 +20071,114 @@ class FlightGame(unittest.TestCase):
         self.assertEqual(G.roundNo, 2)                                       # the round cleared
         self.assertEqual(e.errors(), [])
 
+    def test_your_sides_zeppelins_drifting_by_are_friends_and_now_and_then_hand_you_something(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        lives = G.lives
+
+        def zep(side, dy=0):
+            return e.lua.table(kind="zeppelin", side=side, x=G.X, y=60 + dy, base=60 + dy, w=60, h=30, drift=0,
+                               phase=0)
+
+        def meet(side, dy=0, dice=(0.9,)):
+            seq = list(dice)
+            G.random = lambda: seq.pop(0) if seq else 0.9
+            G.y, G.vy, G.grace = 60, 0, 0
+            z = zep(side, dy)
+            G.things = e.lua.table_from([z])
+            G.Step(G, 0.01)
+            return z
+
+        z = meet("Horde")                                                    # your side's, flown into:
+        self.assertEqual((G.lives, G.bumps), (lives, 0))                     # no harm done
+        self.assertTrue(z.met)
+        meet("Alliance")                                                     # theirs still bumps you,
+        self.assertEqual((G.lives, G.bumps), (lives - 1, 1))
+        meet("neutral")                                                      # and so do the goblins'
+        self.assertEqual((G.lives, G.bumps), (lives - 2, 2))
+        G.lives = lives
+        meet("Horde", dice=(0.1, 0.1))                                       # now and then a gift: a life
+        self.assertEqual(G.lives, lives + 1)
+        self.assertIn("Your side's zeppelin: one more life!", plain(G.word))
+        e.update(0.05)
+        self.assertEqual(sum(1 for t in G.lifeTex.values() if t.shown), lives + 1)   # drawn with the others
+        meet("Horde", dice=(0.1, 0.9))                                       # never twice in a short while
+        self.assertEqual((G.lives, G.scatter), (lives + 1, 0))
+        G.clock = G.clock + G.GIFT_WAIT
+        t = zep("Horde", G.REACH + 0.3 * 30 + 4)                             # alongside, not touching, counts:
+        self.assertFalse(G.Touches(t, 60))
+        meet("Horde", dy=G.REACH + 0.3 * 30 + 4, dice=(0.1, 0.9))            # this time scatter nets
+        self.assertEqual(G.lives, lives + 1)
+        self.assertEqual(G.scatter, G.SCATTER_TIME)
+        self.assertIn("scatter nets for %d seconds" % G.SCATTER_TIME, plain(G.word))
+        G.things = e.lua.table()
+        e.update(0.05)
+        self.assertIn("Scatter nets", plain(G.frame.roundText.text))         # said beside the round while on
+        G.cool, G.dazed, G.nets = 0, 0, e.lua.table()
+        self.assertTrue(G.Fire(G))
+        self.assertEqual(len(G.nets), 3)                                     # each net goes out as three,
+        y0 = G.nets[1].y
+        G.Step(G, 0.3)
+        ys = sorted(n.y for n in G.nets.values())
+        self.assertLess(ys[0], y0 - 10)                                      # spreading up and down
+        self.assertGreater(ys[2], y0 + 10)
+        e.update(G.SCATTER_TIME + 2)
+        self.assertEqual(G.scatter, 0)                                       # for a while only
+        self.assertNotIn("Scatter nets", plain(G.frame.roundText.text))
+        G.cool, G.dazed, G.nets = 0, 0, e.lua.table()
+        self.assertTrue(G.Fire(G))
+        self.assertEqual(len(G.nets), 1)
+        G.lives = G.LIFE_SLOTS                                               # every life drawn already:
+        G.clock = G.clock + G.GIFT_WAIT
+        meet("Horde", dice=(0.1, 0.1))
+        self.assertEqual((G.lives, G.scatter), (G.LIFE_SLOTS, G.SCATTER_TIME))   # scatter nets instead
+        G.clock, G.scatter = G.clock + G.GIFT_WAIT, 0
+        G.lives = 1                                                          # short of lives: always a life
+        meet("Horde", dice=(0.1, 0.9))
+        self.assertEqual(G.lives, 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_nets_are_drawn_as_nets_and_the_left_stick_edges_you_forward_or_back(self):
+        e = self.env()
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nets = e.lua.table_from([e.lua.table(x=120, y=60, spin=0)])
+        G.foes = e.lua.table_from([e.lua.table(x=200, y=60, spin=0)])
+        e.update(0.01)
+        self.assertEqual(G.netTex[1].texture, G.ART.net)                     # a mesh with weights, ours,
+        self.assertEqual(G.foeTex[1].texture, G.ART.net)                     # theirs the same, reddish
+        self.assertTrue(G.ART.net.endswith("net"))
+        G.nets, G.foes = e.lua.table(), e.lua.table()
+        self.assertEqual(G.Stick(), 0)                                       # no stick read: where it was
+        self.assertEqual(G.MountX(G), G.X)
+        e.lua.execute("flight_stick = 1")
+        e.lua.execute("C_GamePad.GetDeviceMappedState = function() return { sticks = { { x = flight_stick, y = 0 } } } end")
+        G.y, G.vy = 60, 0
+        G.Step(G, 0.2)
+        self.assertAlmostEqual(G.MountX(G), G.X + G.NUDGE_SPEED * 0.2)       # edged forward,
+        G.Step(G, 2)
+        self.assertEqual(G.MountX(G), G.X + G.NUDGE)                         # a little only
+        e.lua.execute("flight_stick = 0.1")
+        G.Step(G, 1)
+        self.assertEqual(G.MountX(G), G.X + G.NUDGE)                         # at rest it stays where it was left
+        G.cool, G.dazed = 0, 0
+        self.assertTrue(G.Fire(G))
+        self.assertEqual(G.nets[1].x, G.X + G.NUDGE + G.YOU / 2)             # and fires from there
+        G.nets = e.lua.table()
+        G.grace = 0
+        G.things = e.lua.table_from([e.lua.table(kind="tree", x=G.X + G.NUDGE, top=90, w=20)])
+        lives = G.lives
+        G.Step(G, 0.01)
+        self.assertEqual(G.lives, lives - 1)                                 # what it flies into is where it is
+        e.lua.execute("flight_stick = -1")
+        G.Step(G, 3)
+        self.assertEqual(G.MountX(G), G.X - G.NUDGE)                         # and back
+        e.update(0.05)
+        point = G.frame.you.points[1]
+        self.assertAlmostEqual(point[4], G.X - G.NUDGE, delta=4)             # drawn where it flies
+        self.assertEqual(e.errors(), [])
+
     def test_their_zeppelin_nets_at_you_net_it_down_or_it_sails_off(self):
         e = self.env(faction="Horde")
         G = e.ns.FlightGame
@@ -20346,7 +20555,7 @@ class SpecUpgrades(unittest.TestCase):
         return e
 
     def advice(self, e, iid):
-        lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(iid).values()]
+        lines = full_advice(e, iid)
         return lines[lines.index("Recommendation:") + 1:]
 
     def words(self, e, iid):
@@ -24639,7 +24848,7 @@ class CraftValue(unittest.TestCase):
         return e.db.inventory["Ghostlight-Forever"]
 
     def advice(self, e, id):
-        lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(id).values()]
+        lines = full_advice(e, id)
         return lines[lines.index("Recommendation:"):]
 
     def why(self, e, id):
@@ -24776,10 +24985,10 @@ class CraftValue(unittest.TestCase):
         M = e.ns.Market
         self.golden_rod(e)
         tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(11128).values()]
-        self.assertIn("Materials: 65s", tip)                            # a Gold Bar and two stones, at what they cost
-        self.assertIn("Profit: +49s", tip)                              # 1g 14s after the house's cut
+        # a Gold Bar and two stones, at what they cost; 1g 14s after the house's cut: on one line
+        self.assertIn("Materials: 65s   Profit: +49s", tip)
         e.db.auction[11128].p = 6000
-        self.assertIn("Profit: -8s", [plain(list(l.values())[0]) for l in e.mock.itemTooltip(11128).values()])
+        self.assertIn("Materials: 65s   Profit: -8s", [plain(list(l.values())[0]) for l in e.mock.itemTooltip(11128).values()])
         e.db.auction[3478] = None
         self.assertIn("Materials: no price for Coarse Grinding Stone yet",
                       [plain(list(l.values())[0]) for l in e.mock.itemTooltip(11128).values()])
@@ -24840,7 +25049,7 @@ class CookingRecipes(unittest.TestCase):
         e.update(0.5)
 
     def advice(self, e, id):
-        lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(id).values()]
+        lines = full_advice(e, id)
         return lines[lines.index("Recommendation:") + 1:]
 
     def test_every_recipe_of_the_cooking_and_first_aid_guides_is_known(self):
@@ -26831,7 +27040,7 @@ class FieldGuide(unittest.TestCase):
         self.assertIn("likely to sell", why)
         why = plain("\n".join(G.PickLines(picks[1]).values()))
         self.assertIn("Sells for 5s each at the auction house.", why)
-        self.assertIn("not gold by the hour", why)
+        self.assertIn("prices for one of each", why)
         self.assertIn("What pays", G.MoneyWords(0))
         self.assertIn("3 things you could gather have no price yet.", G.MoneyWords(3))
         none = self.env(prices=False)
@@ -27231,7 +27440,7 @@ class FieldGuide(unittest.TestCase):
         before = len(e.mock.printed)
         e.update(13)
         told = list(e.mock.printed.values())[before:]
-        self.assertEqual(len([t for t in told if "Field Guide is under the game's menu" in t]), 1)   # said once
+        self.assertEqual(len([t for t in told if "Field Guide is in the game's menu" in t]), 1)   # said once
         self.assertTrue(e.db.guideTold)
         menu = e.g.GameMenuFrame
         menu.Show(menu)
@@ -27561,14 +27770,14 @@ class FieldJournal(unittest.TestCase):
                                                           "[Field Guide] Kolkar Wrangler: more learned (10 kills)"])
         parts = B.LoreParts("kolkar", "kin")                         # six parts: the centaur's, then the Kolkar's own
         self.assertEqual(len(parts), 6)
-        self.assertIn("Centaur are the plainsfolk", parts[1].text)
-        self.assertIn("The Kolkar are the centaur of the Barrens", parts[4].text)
+        self.assertIn("Centaur are horse from the waist down", parts[1].text)
+        self.assertIn("The Kolkar hold the water", parts[4].text)
         self.assertIsNotNone(parts[2].ask)                           # a question now and then
         self.assertIsNone(parts[1].ask)
         krol = B.LoreParts("krol'dok", "kin")                        # Forever's own: the ogres' parts, then theirs
         self.assertEqual(len(krol), 6)
-        self.assertTrue(krol[3].text.startswith("The Krol'dok are the ogres of Krol'dok Stronghold"))
-        self.assertTrue(B.LoreParts("twilight", "kin")[6].text.startswith("In the Riverglades"))
+        self.assertIn("Krol'dok Stronghold", krol[3].text)
+        self.assertIn("Sunnyglade", B.LoreParts("twilight", "kin")[6].text)
         d = S.CreatureDetail(T(key="n:3272"))
         self.assertIn(parts[3].text, d.lore)                         # the part the 10th opened, on its entry
         self.assertIn("Part 3 of 6 of their story", plain(d.lore))
@@ -27602,7 +27811,7 @@ class FieldJournal(unittest.TestCase):
         self.assertTrue(0 < shown < 3, shown)
         self.assertIn(parts[1].text, f.lore.text)
         self.assertNotIn(parts[3].text, f.lore.text)
-        self.assertIn("reads the rest of their story.", f.lore.text)
+        self.assertIn("Next Page", f.lore.text)
         self.assertNotIn("WHITE8x8", f.lore.text)                    # (the smudged part waits in the reading view)
         self.assertTrue(W.Pad(W, "PAD1"))
         self.assertIn(parts[shown + 1].text, f.read.text)
@@ -27754,7 +27963,7 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(mine.visits, 2)
         e.lua.execute("ControllerCamHUD.ns.Inventory.Me = function() return 'Otherone-Realm' end")
         d = S.PlaceDetail(T(key=1436))                               # another character: the place is known,
-        self.assertIn("Not yet visited by this character", d.facts)  # but not walked
+        self.assertIn("This character has not been here yet", d.facts)  # but not walked
         self.assertIn("|cff", d.where)                               # (Moonbrook faint: not found by this one)
         rows = S.places.List(False, 3)
         self.assertEqual([r.name for r in rows.values()], ["Westfall"])
@@ -29998,9 +30207,11 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(texts, [
             "Quests", "Not taken yet",
             "A Frightened Request", "From Wrong Giver, Tirisfal Glades",
-            "Into the Ruins", "From Deathstalker Rane, Undercity",             # (the one before it is done)
             "Rats in the Ruins", "Starts in Undercity",
-            "Lordaeron's Fallen", "From Apothecary Holt, Tirisfal Glades", "After Into the Ruins"])
+            # a chain of the table: shown once, by its last quest, with the step you are at (the one before it, not
+            # in the table, is done)
+            "[19] Lordaeron's Fallen", "Starts with Into the Ruins (1 of 2)",
+            "Speak with Deathstalker Rane in Undercity to start the chain"])
         self.assertNotIn("For the Alliance", texts)                              # the other side's: not shown
         # what you saw wins: offered it in play somewhere else
         e.mock.bestMap, e.mock.pos = 1458, e.lua.table(0.4, 0.3)
@@ -30028,9 +30239,111 @@ class DungeonMaps(unittest.TestCase):
                 self.assertEqual(e.errors(), [], (side, key))
             M.Show("rol", 1, "test")
             texts = self.side(e)
-            if side == "Horde":
-                self.assertIn("Rear Guard Patrol", texts)                       # the Forsaken's own, from the table
+            if side == "Horde":                                                 # the Forsaken's own, from the table
+                self.assertIn("Starts with Rear Guard Patrol (1 of 3)", texts)
             self.assertEqual(e.errors(), [])
+
+    CHAIN = """
+        UnitFactionGroup = function() return "Horde" end
+        ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
+            { id = 447, name = "A Recipe For Death", level = 12, from = "Apothecary Renferrel", zone = 1421,
+              lead = true },
+            { id = 450, name = "A Recipe For Death", level = 15, from = "Master Apothecary Faranell", map = 1458,
+              x = 0.5, y = 0.7, after = 447, lead = true },
+            { id = 451, name = "A Recipe For Death", level = 18, from = "Apothecary Renferrel", zone = 1421,
+              after = 450, lead = true },
+            { id = 95216, name = "The New Plague", level = 22, from = "Theodore Griffs", map = 1458, x = 0.466,
+              y = 0.718, after = 451 },
+        }"""
+
+    def test_a_chain_is_shown_once_by_its_dungeon_quest_with_the_step_you_are_at(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute(self.CHAIN)
+        e.mock.questLog = e.lua.table()
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        texts = self.side(e)
+        i = texts.index("[22] The New Plague")
+        self.assertEqual(texts[i + 1:i + 3], ["Starts with A Recipe For Death (1 of 4)",
+                                              "Speak with Apothecary Renferrel in Silverpine Forest to start the chain"])
+        self.assertEqual([t for t in texts if t.endswith("A Recipe For Death")], [])   # its steps: not listed besides
+        e.mock.questsDone[447] = True                                             # the first step done: the next
+        M.Draw()
+        texts = self.side(e)
+        i = texts.index("[22] The New Plague")
+        self.assertEqual(texts[i + 1:i + 3], ["Next: A Recipe For Death (2 of 4)",
+                                              "From Master Apothecary Faranell, Undercity"])
+        e.mock.questsDone[450] = True                                             # the third taken: in your log
+        e.mock.questLog = e.lua.eval('{ { title = "A Recipe For Death", questID = 451 } }')
+        M.Draw()
+        texts = self.side(e)
+        self.assertIn("[18] A Recipe For Death", texts)
+        i = texts.index("[22] The New Plague")
+        self.assertEqual(texts[i + 1], "Under way: A Recipe For Death (3 of 4) is in your quest log")
+        self.assertNotIn(95216, [q.id for q in M.Q.Showable(M.quests).values()])   # (yours is marked as yours)
+        e.mock.questsDone[451] = True                                             # all done but the last: itself
+        e.mock.questLog = e.lua.table()
+        M.Draw()
+        texts = self.side(e)
+        i = texts.index("[22] The New Plague")
+        self.assertEqual(texts[i + 1], "From Theodore Griffs, Undercity")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_quest_to_take_is_shown_on_its_givers_zone_with_a_red_flag(self):
+        e = self.env()
+        M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute(self.CHAIN)
+        e.mock.questLog = e.lua.table()
+        e.mock.questsDone[447] = True
+        e.mock.mapArt[1458] = e.lua.table(*range(101, 113))                       # the Undercity's twelve tiles
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        self.sized(e)
+        M.Draw()
+        self.assertIn("Mark the next quest", M.view.hint.text)
+        self.key(e, "PADRSHOULDER")                                               # RB: the first quest to take
+        self.assertEqual(M.mode, "giver")
+        self.assertEqual((e.mock.waypoint.map, e.mock.waypoint.x, e.mock.waypoint.y), (1458, 0.5, 0.7))
+        tiles = M.view.tiles
+        self.assertEqual([tiles[i].texture for i in range(1, 13)], list(range(101, 113)))
+        self.assertTrue(all(tiles[i].shown for i in range(1, 13)))
+        self.assertTrue(M.view.flag.shown)
+        art = M.view.art
+        point = self.last(M.view.flag)
+        self.assertEqual((point[1], point[3]), ("BOTTOM", "TOPLEFT"))             # the foot of its pole on the giver
+        self.assertAlmostEqual(point[4], 0.5 * art.width)
+        self.assertAlmostEqual(point[5], -0.7 * art.height)
+        self.assertEqual(M.view.flag.texture, M.FLAG)
+        self.assertEqual(M.view.flagName.text, "Master Apothecary Faranell")
+        self.assertEqual(M.view.title.text, "From Master Apothecary Faranell, Undercity")
+        self.assertIn("> [22] The New Plague", self.side(e))                      # the log beside it, marked
+        name = M.Name(D.byKey.rol)
+        self.assertIn(name, M.view.hint.text)                                     # B: back to the dungeon
+        self.key(e, "PAD2")
+        self.assertEqual(M.mode, "dungeon")
+        self.assertFalse(M.view.flag.shown)
+        mark = next(b for b in M.view.side.marks.values() if b.shown and b.quest.id == 450)
+        mark.scripts.OnClick(mark)                                                # clicked: its giver again
+        self.assertEqual(M.mode, "giver")
+        self.key(e, "PADDDOWN")                                                   # the d-pad: the dungeon's map
+        self.assertEqual(M.mode, "dungeon")
+        rats = next(b for b in M.view.side.marks.values() if b.shown and b.quest.id == 95600)
+        rats.scripts.OnClick(rats)                                                # the map's own offer: no table row
+        self.assertEqual(M.mode, "giver")
+        self.assertEqual(M.view.title.text, "Starts in Undercity")
+        self.assertEqual(self.last(M.view.flag)[4], 0.3 * art.width)
+        self.key(e, "PAD2")
+        self.key(e, "PAD2")                                                       # the list: the game's map dimmed
+        self.assertEqual(M.mode, "list")
+        self.assertTrue(M.view.dim.shown)
+        self.assertEqual(M.view.pick.text, name)
+        self.assertFalse(M.view.flag.shown)
+        self.key(e, "PADDRIGHT")
+        self.assertFalse(M.view.dim.shown)
+        self.assertEqual(e.errors(), [])
 
     def test_a_press_is_taken_once_though_the_binding_hears_it_as_it_comes_up(self):
         e = self.env()
@@ -30091,6 +30404,77 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(M.view.side.shown)                                        # a dungeon opens with its quests
         self.assertIn("Lordaeron's Fallen", self.side(e))
         self.assertEqual(M.QuestCount(e.ns.DungeonMapData.byKey.wc), "No quests known for it yet.")
+        self.assertEqual(e.errors(), [])
+
+    def last(self, f):
+        """A frame's last anchor (point, to, its point, x, y)."""
+        return f.points[len(f.points)]
+
+    def test_ours_keeps_clear_of_the_games_hint_bar_search_box_and_round_buttons(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2974, "Blackmaw Hold")
+        e.mock.openMap(True)
+        self.assertTrue(M.Shown())
+        self.assertIn("top 0, left 0, bottom 0", M.ClearReport())          # (nothing measured in the way: as before)
+        e.lua.execute("""
+            local M = ControllerCamHUD.ns.DungeonMaps
+            M.view.GetRect = function() return 0, 0, 1000, 600 end
+            local function Put(parent, name, l, b, w, h, strata)
+                local f = CreateFrame("Frame", name, parent)
+                f.GetRect = function() return l, b, w, h end
+                if strata then f:SetFrameStrata(strata) end
+                f:Show()
+                return f
+            end
+            Put(WorldMapFrame, "MockHintBar", 300, 0, 400, 50)            -- the game's A / X ... B Back, along the bottom
+            Put(WorldMapFrame, "MockSearch", 400, 575, 200, 30)           -- its search box, over our title
+            Put(WorldMapFrame, "MockPin", 0, 500, 34, 34)                 -- a round button down the left
+            Put(WorldMapFrame, "MockPane", 100, 100, 950, 500)            -- a pane of its own: not a bar
+            Put(WorldMapFrame, "MockHidden", 300, 60, 400, 50):Hide()     -- not shown: not in the way
+            Put(UIParent, "MockPopup", 300, 400, 400, 100, "DIALOG")      -- a pop-up over everything: not a bar
+            Put(UIParent, "MockOuter", 0, 0, 200, 30)                     -- a bar at the map's strata, from outside
+            local unplaced = CreateFrame("Frame", "MockUnplaced", WorldMapFrame)   -- not placed: no rect at all
+            unplaced.GetRect = function() return nil end
+            unplaced:Show()
+            local broken = CreateFrame("Frame", "MockBroken", WorldMapFrame)       -- one that refuses to say
+            broken.GetRect = function() error("forbidden") end
+            broken:Show()
+            """)
+        M.Draw()
+        c = M.clear
+        self.assertEqual((c.top, c.left, c.bottom), (29, 38, 54))
+        report = M.ClearReport()
+        for name in ("MockHintBar bottom 54", "MockSearch top 29", "MockPin left 38", "MockOuter bottom 34"):
+            self.assertIn(name, report)
+        for name in ("MockPane", "MockHidden", "MockPopup"):
+            self.assertNotIn(name, report)
+        self.assertEqual(self.last(M.view.hint)[5], M.EDGE - 2 + 54)           # our buttons above the game's
+        self.assertEqual(self.last(M.view.hint)[4], M.EDGE + 38)               # and right of its round buttons
+        self.assertEqual(self.last(M.view.title)[5], -8 - 29)                  # the title below its search box
+        self.assertEqual(self.last(M.view.back)[4], M.EDGE + 38)               # back: right of its round button
+        e.lua.execute("MockHintBar:Hide()")                                      # the mouse: its bar goes
+        e.update(M.LOOK + 0.1)
+        self.assertEqual(M.clear.bottom, 34)
+        self.assertEqual(self.last(M.view.hint)[5], M.EDGE - 2 + 34)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_list_is_drawn_even_when_measuring_the_games_frames_fails(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            local M = ControllerCamHUD.ns.DungeonMaps
+            M.Refit = function() error("measuring broke") end""")
+        e.g.WorldMapFrame.mapID = 1413                                            # The Barrens
+        e.mock.openMap(True)
+        self.key(e, "PADLSHOULDER", "DungeonMapsOpen")
+        self.assertEqual(M.mode, "list")
+        self.assertIn(("dungeon", "rfd"), self.menu(e))
+        self.assertTrue(any(r.shown and r.label.text for r in M.view.list.rows.values()))   # its rows on screen
+        self.assertIn("measuring failed", M.ClearReport())
+        self.key(e, "PADDRIGHT")
+        self.assertEqual(M.mode, "dungeon")
+        self.assertTrue(M.view.art.shown)
         self.assertEqual(e.errors(), [])
 
     def test_a_menu_or_window_of_the_games_has_the_pad_and_ours_takes_nothing(self):
@@ -32188,6 +32572,232 @@ class QuestItemButton(unittest.TestCase):
         for never in ("SetOverrideBinding", "SetBinding(", "GamepadRadial", "ModifyMenu", "SetCurrentPage"):
             self.assertNotIn(never, src)
 
+
+
+class TrackedBuffs(unittest.TestCase):
+    """Buffs kept in sight (Tracked.lua, Stacks.lua): a druid's Clearcasting hangs in the callouts while it is up."""
+
+    def env(self, cls="DRUID", db=None):
+        def setup(env):
+            env.mock.units.player["class"] = cls
+            env.lua.execute("LOCALIZED_CLASS_NAMES_MALE = { DRUID = 'Druid', PALADIN = 'Paladin' }")
+            env.mock.spellNames = env.lua.table_from({16870: "Clearcasting", 16886: "Nature's Grace",
+                                                      12536: "Clearcasting", 1311703: "Echo of Command",
+                                                      20925: "Holy Shield", 48108: "Hot Streak"})
+        return Env(setup=setup, **({"db": db} if db else {}))
+
+    def fulls(self, e):
+        return [c for c in e.ns.Numbers.Soon.live.values() if c.kind == "full"]
+
+    def clearcasting(self, e, spell=16870, name="Clearcasting"):
+        a = e.lua.table(name=name, spellId=spell, icon=136170, duration=15, applications=0,
+                        expirationTime=e.g.GetTime() + 15, sourceUnit="player", auraInstanceID=70)
+        e.mock.units.player.auras = e.lua.table_from([a])
+        return a
+
+    def names(self, e):
+        return [x.name for x in e.ns.Tracked.Watched().values()]
+
+    def test_every_class_starts_with_a_few_and_a_druid_with_clearcasting(self):
+        e = self.env()
+        T = e.ns.Tracked
+        self.assertEqual(self.names(e)[0], "Clearcasting")
+        self.assertIn(16870, list(T.Entries()[1].ids.values()))
+        for cls in ("DRUID", "MAGE", "PRIEST", "SHAMAN", "WARLOCK", "PALADIN", "HUNTER", "ROGUE", "WARRIOR"):
+            d = T.DEFAULTS[cls]
+            self.assertGreaterEqual(len(d), 2, cls)
+            for one in d.values():
+                self.assertTrue(one.tip and one.ids[1], one.name)        # each says why, and has a spell
+        self.assertEqual(e.errors(), [])
+
+    def test_clearcasting_hangs_in_the_callouts_while_it_is_up_and_goes_when_spent(self):
+        e = self.env()
+        RC = e.ns.Numbers.Soon
+        e.mock.state.combat = True
+        e.update(0.3)
+        self.assertEqual(self.fulls(e), [])
+        self.clearcasting(e)                                         # no stacks at all: up is enough
+        e.update(0.3)
+        c = self.fulls(e)[0]
+        self.assertEqual(c.w.text.text, "Clearcasting")
+        self.assertEqual(c.w.icon.texture, 136170)
+        self.assertEqual(tuple(round(x, 2) for x in list(c.w.text.tcolor.values())[:3]), (1.0, 0.82, 0.3))
+        e.update(12)                                                 # pinned while you fight
+        self.assertEqual(len(self.fulls(e)), 1)
+        self.assertEqual(c.alpha, 1)
+        e.mock.units.player.auras = e.lua.table_from([])             # spent on a Starfire: let go
+        e.update(RC.FADE + 0.4)
+        self.assertEqual(self.fulls(e), [])
+        self.assertEqual(e.ns.Stacks.shown, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_out_of_a_fight_it_calls_out_once_and_fades(self):
+        e = self.env()
+        RC = e.ns.Numbers.Soon
+        self.clearcasting(e)
+        e.update(0.3)
+        self.assertEqual(len(self.fulls(e)), 1)
+        e.update(RC.POP + RC.HOLD + RC.FADE + 0.3)
+        self.assertEqual(self.fulls(e), [])
+        self.assertEqual(e.errors(), [])
+
+    def test_in_a_fight_that_hides_its_details_it_is_still_found_by_its_spell(self):
+        e = self.env()
+        e.mock.state.combat = True
+        a = self.clearcasting(e)
+        a.spell = 16870
+        for field in ("name", "spellId", "applications", "auraInstanceID"):
+            a[field] = e.mock.secret()
+        e.update(0.3)
+        self.assertEqual(self.fulls(e)[0].w.text.text, "Clearcasting")     # present is all it needs
+        self.assertFalse(e.ns.Stacks.rows[1] and e.ns.Stacks.rows[1].shown)   # (no count to wait for)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fight_that_answers_nothing_by_spell_is_sorted_out_by_the_game_without_a_count(self):
+        e = self.env()
+        S = e.ns.Stacks
+        e.lua.execute("C_UnitAuras.GetPlayerAuraBySpellID = function() return nil end")
+        e.mock.state.combat = True
+        a = self.clearcasting(e)
+        for field in ("name", "spellId", "applications", "auraInstanceID", "icon"):
+            a[field] = e.mock.secret()
+        e.update(0.3)
+        rows = [r for r in S.sieve.values() if r.shown and r.text.text == "Clearcasting"]
+        self.assertEqual(len(rows), 2)                               # (both its spells: the game opens one)
+        r = rows[0]
+        self.assertEqual((r.lo.min, r.lo.max), (16869, 16870))
+        self.assertEqual((r.count.min, r.count.max, r.count.value), (0, 1, 1))     # always whole
+        grace = [x for x in S.sieve.values() if x.shown and x.text.text == "Nature's Grace"][0]
+        self.assertNotEqual(grace.points[1][5], r.points[1][5])      # each buff at its own height
+        self.assertEqual(e.errors(), [])
+
+    def test_add_your_own_by_name_or_number_and_switch_a_default_off(self):
+        e = self.env()
+        T = e.ns.Tracked
+        self.assertIn("kept in sight now", e.cmd("track Hot Streak"))
+        self.assertIn("kept in sight now", e.cmd("track 1311703"))  # by number: its name from the game
+        self.assertIn("already", e.cmd("track hot streak"))
+        self.assertIn("No spell 99999999", e.cmd("track 99999999"))
+        self.assertEqual(self.names(e)[-2:], ["Hot Streak", "Echo of Command"])
+        self.assertIn("no longer", e.cmd("untrack Nature's Grace"))          # a default: switched off
+        self.assertNotIn("Nature's Grace", self.names(e))
+        self.assertTrue(e.ns.db.trackedBuffs.DRUID.off["Nature's Grace"])
+        e.cmd("track nature's grace")                                # brought back
+        self.assertIn("Nature's Grace", self.names(e))
+        e.cmd("untrack Hot Streak")                                  # one of yours: gone
+        self.assertNotIn("Hot Streak", self.names(e))
+        self.assertIn("Clearcasting", e.cmd("track"))                # the list
+        a = self.clearcasting(e, spell=1311703, name="Echo of Command")      # your own one calls out too
+        e.update(0.3)
+        self.assertEqual(self.fulls(e)[0].w.text.text, "Echo of Command")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_new_number_under_a_listed_name_is_learned_for_fights(self):
+        e = self.env()
+        self.clearcasting(e, spell=777001)                           # this game's own number for it
+        e.update(0.3)
+        self.assertEqual(e.ns.db.trackedBuffs.DRUID.seen["Clearcasting"], 777001)
+        self.assertIn(777001, list(e.ns.Tracked.Entries()[1].ids.values()))
+        self.assertEqual(len(self.fulls(e)), 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_reset_asks_when_you_have_your_own_and_can_keep_them(self):
+        e = self.env()
+        T = e.ns.Tracked
+        e.cmd("untrack Clearcasting")
+        T.AskReset()                                                 # none of your own: no question
+        self.assertIsNone(e.ns.Dialog.visible)
+        self.assertIn("Clearcasting", self.names(e))
+        e.cmd("track Hot Streak")
+        e.cmd("untrack Clearcasting")
+        T.AskReset()
+        v = e.ns.Dialog.visible
+        self.assertEqual(v.which, "CCHUD_TRACK_RESET")
+        self.assertIn("Your own 1 buffs", v.text)
+        e.mock.answer("alt")                                         # X: the defaults back, yours kept
+        self.assertEqual(self.names(e)[0], "Clearcasting")
+        self.assertIn("Hot Streak", self.names(e))
+        T.AskReset()
+        e.mock.answer("accept")                                      # A: all of it back as it started
+        self.assertNotIn("Hot Streak", self.names(e))
+        self.assertEqual(len(e.ns.db.trackedBuffs.DRUID.own), 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_list_travels_as_one_line(self):
+        e = self.env()
+        T = e.ns.Tracked
+        e.cmd("track Hot Streak")
+        e.cmd("track Seal; of=Fun%")                                 # signs that mean something in the line
+        e.cmd("untrack Nature's Grace")
+        line = T.Export()
+        self.assertTrue(line.startswith("CCBUFF1:DRUID:"))
+        T.Reset("DRUID", False)
+        self.assertEqual(len(e.ns.db.trackedBuffs.DRUID.own), 0)
+        ok, words = T.ImportWords(" " + line + "\n")
+        self.assertTrue(ok)
+        self.assertIn("2 of your own, 1 defaults off", words)
+        self.assertEqual(self.names(e)[-2:], ["Hot Streak", "Seal; of=Fun%"])
+        self.assertNotIn("Nature's Grace", self.names(e))
+        self.assertIn("damaged", T.ImportWords(line[:-3] + "abc")[1])
+        self.assertIn("not a list", T.ImportWords("CCHUD1:foo=b1")[1])
+        self.assertIn("newer", T.ImportWords(line.replace("CCBUFF1", "CCBUFF9"))[1])
+        self.assertEqual(e.errors(), [])
+
+    def test_its_switch_takes_it_away_and_leaves_the_stacks(self):
+        e = self.env(cls="PALADIN")
+        e.mock.state.combat = True
+        e.cmd("track Clearcasting")
+        a = self.clearcasting(e, spell=12536)
+        e.update(0.3)
+        self.assertEqual(len(self.fulls(e)), 1)
+        e.mock.state.combat = False                                  # (switches are applied out of a fight)
+        e.cmd("trackbuffs off")
+        e.mock.state.combat = True
+        e.update(0.3)
+        self.assertEqual(self.fulls(e), [])
+        echo = e.lua.table(name="Echo of Command", spellId=1311703, icon=7, applications=3, sourceUnit="player",
+                           auraInstanceID=60)
+        e.mock.units.player.auras = e.lua.table_from([a, echo])
+        e.update(0.3)
+        self.assertEqual([c.w.text.text for c in self.fulls(e)], ["Echo of Command"])
+        e.mock.state.combat = False
+        e.cmd("stacks off")                                          # and the other way round
+        e.cmd("trackbuffs on")
+        e.mock.state.combat = True
+        e.update(0.3)
+        self.assertEqual([c.w.text.text for c in self.fulls(e)], ["Clearcasting"])
+        self.assertEqual(e.errors(), [])
+
+    def test_its_page_in_the_options_lists_them_and_adds_whats_on_you_with_a_press(self):
+        e = self.env()
+        a = self.clearcasting(e, spell=5215, name="Prowl")
+        e.ns.BuildOptions()
+        page = [r for r in e.ns.optionRows.values() if r["def"].key == "trackBuffs"][0]
+        E = e.ns.Tracked.editor
+        self.assertIsNotNone(E)
+        self.assertEqual(E.head.text, "Kept in sight for Druid")
+        lines = [l for l in E.lines.values() if l.shown]
+        self.assertEqual(lines[0].text.text, "Clearcasting")
+        self.assertIn("Starfire", lines[0].tip)                      # why it is worth watching
+        add = [b for b in E.adds.values() if b.shown]
+        self.assertEqual(add[0].text, "+ Prowl")
+        add[0].scripts.OnClick(add[0])                               # one press, nothing to type
+        self.assertIn("Prowl", self.names(e))
+        own = [l for l in E.lines.values() if l.shown][-1]
+        self.assertEqual(own.text.text, "Prowl  (yours)")
+        self.assertIn("Reset to class defaults removes it", own.tip)
+        own.button.scripts.OnClick(own.button)                       # Remove
+        self.assertNotIn("Prowl", self.names(e))
+        lines[0].button.scripts.OnClick(lines[0].button)             # a default: off, and Bring back
+        self.assertEqual(lines[0].button.text, "Bring back")
+        E.export.scripts.OnClick(E.export)
+        self.assertTrue(E.share.text.startswith("CCBUFF1:DRUID:"))
+        E.box.text = "Hot Streak"
+        E.add.scripts.OnClick(E.add)
+        self.assertIn("Hot Streak", self.names(e))
+        self.assertEqual(E.box.text, "")
+        self.assertTrue(page is not None)
+        self.assertEqual(e.errors(), [])
 
 
 if __name__ == "__main__":

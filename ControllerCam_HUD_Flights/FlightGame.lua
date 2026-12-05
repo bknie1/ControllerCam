@@ -9,6 +9,9 @@
 --     goblins', now and then the Horde's or the Alliance's, the factions' with the game's own badge), sometimes a
 --     treetop with a zeppelin over it and a gap between; how tall, how big, how wide the gap and how far apart all
 --     vary. Clouds drift behind as scenery only.
+--   * Your side's zeppelins drifting by are friends: flying into one does no harm (the goblins' and the other
+--     side's still bump you), and now and then, flown through or alongside, one hands you a life or scatter nets
+--     for a while (each net goes out as three, spreading). The left stick edges your mount a little forward or back.
 --   * Riders of the other side come the other way (the game's own portraits of their peoples, on their mounts).
 --     X fires a net: a rider it catches is grounded, never slain, and floats down under a parachute. Each is
 --     worth flight gold, more for a run of catches. Some riders throw a net at you.
@@ -36,7 +39,7 @@
 -- Its buttons are bound with key bindings of its own only while it is played (ns.PadKeys), never in a fight,
 -- and given back on landing. Nothing of the game's flight, map or buttons is touched. With fewer animations
 -- the riders and zeppelins fly straight, the clouds behind stand still, the grounded drop straight down and
--- nothing tilts or spins. The treetop, zeppelins, drake and cloud are drawings of our own
+-- nothing tilts or spins. The treetop, zeppelins, drake, cloud and net are drawings of our own
 -- (docs/make_flight_art.py); the fire is the HUD's own painted flame.
 --   * The lane is drawn large (G.SCALE: twice what it first was) and at a size of your own on top of that
 --     (Flight game size); its words keep a size that reads, whatever the lane's. Its top stays under the zone
@@ -61,7 +64,8 @@ ns.FlightGame = G
 
 local MEDIA = "Interface\\AddOns\\ControllerCam_HUD\\Media\\"
 G.ART = { tree = MEDIA .. "treetop", zeppelin = MEDIA .. "zeppelin", cloud = MEDIA .. "cloud",
-          Horde = MEDIA .. "zeppelin_horde", Alliance = MEDIA .. "zeppelin_alliance", drake = MEDIA .. "dragon" }
+          Horde = MEDIA .. "zeppelin_horde", Alliance = MEDIA .. "zeppelin_alliance", drake = MEDIA .. "dragon",
+          net = MEDIA .. "net" }
 G.BADGE = { Alliance = "Interface\\TargetingFrame\\UI-PVP-Alliance", Horde = "Interface\\TargetingFrame\\UI-PVP-Horde" }
 
 G.W, G.H = 300, 140                -- the lane, in its own units: as wide as the flight bar, and how tall
@@ -78,6 +82,8 @@ G.STARS = 9                        -- stars in a night sky
 G.POPS, G.SPARKS = 5, 18           -- gold rising from a catch, and sparks, at once at most
 G.SHAKE, G.FLASH = 0.3, 0.35       -- a hit shakes the lane this long, and flushes it red this long
 G.X = 48                           -- where your mount flies, from the lane's left
+G.NUDGE, G.NUDGE_SPEED = 26, 70    -- the left stick edges it forward or back: this far at most, this fast
+G.STICK_DEAD = 0.25                -- (a stick at rest reads a little off the middle)
 G.EDGE = 10                        -- your mount keeps this far from the lane's top and bottom
 G.GRAVITY, G.FLAP, G.FALL = 240, 120, 160    -- how fast it sinks, how hard a flap lifts it, its fastest fall
 G.SPEED = 44                       -- treetops (and the zeppelins with them) go by this fast (units a second)
@@ -93,6 +99,12 @@ G.PAIR_TREE = { 22, 52 }           -- how tall the treetop under a zeppelin is
 G.DRIFT = { 0, 14 }                -- a zeppelin alone drifts a little faster than the wind, by this much
 G.NEUTRAL = 0.7                    -- most zeppelins drifting by are the goblins'; the rest the Horde's or the Alliance's
 G.THINGS = 10                      -- treetops and zeppelins in the lane at once, at most
+-- Your side's zeppelins drifting by are friends: flying into one does no harm, and now and then its crew hands you
+-- something as you pass through or alongside: a life, or scatter nets for a while (each net goes out as three)
+G.ALONGSIDE = 8                    -- this much further out than a bump still counts as alongside
+G.GIFT, G.GIFT_WAIT = 0.5, 30      -- how often one hands you something, and never twice within this long
+G.SCATTER_TIME = 10                -- scatter nets: how long they last
+G.SCATTER_SPREAD = 55              -- how fast the outer two of a scatter shot spread up and down
 G.CLOUDS, G.CLOUD_SPEED = 3, 14    -- the clouds behind: how many, how fast they drift (scenery only)
 G.INTRO, G.AGAIN = 7, 3            -- how long how it is played shows: as a run starts, and when it comes back
 G.RIDER_EVERY = { 2.2, 4.2 }       -- a rider every this many seconds (between the two)
@@ -311,6 +323,7 @@ function G:NewRun()
     self.ups, self.runSpent = {}, 0                                 -- this run's upgrades: none yet
     self.roundNo, self.lives, self.purse = 1, G.Lives(), 0
     self.cool, self.dazed, self.grace, self.clock, self.downAt = 0, 0, 0, 0, nil
+    self.nudge, self.scatter, self.giftAt = 0, 0, nil
     self.gold, self.streak, self.grounded, self.fired, self.bumps, self.netted, self.burned = 0, 0, 0, 0, 0, 0, 0
     self.word, self.wordUntil, self.banner, self.bannerUntil = nil, nil, nil, nil
     self.fx, self.streaks, self.far = {}, {}, {}
@@ -380,12 +393,30 @@ function G:Earn(n)
     end
 end
 
+-- Where your mount flies across the lane: G.X, edged forward or back with the left stick
+function G:MountX()
+    return G.X + (self.nudge or 0)
+end
+
+-- The left stick, sideways (-1 back to 1 forward; 0 at rest). Only read, never bound: on a flight it moves nothing
+-- of the game's.
+function G.Stick()
+    local P = C_GamePad
+    if type(P) ~= "table" or type(P.GetDeviceMappedState) ~= "function" then return 0 end
+    local ok, state = pcall(P.GetDeviceMappedState)
+    if not ok or type(state) ~= "table" or type(state.sticks) ~= "table" then return 0 end
+    local stick = state.sticks[1]
+    local x = type(stick) == "table" and Plain(stick.x) or nil
+    if type(x) ~= "number" or math.abs(x) < G.STICK_DEAD then return 0 end
+    return math.max(-1, math.min(1, x))
+end
+
 function G:Flap()
     if self.state ~= "playing" or self.phase == "down" then return false end
     self.vy = G.FLAP
     self.flapAt = self.clock
     if self.fx and not ns.Calm() and #self.fx < G.SPARKS then             -- a puff of air under the wings
-        self.fx[#self.fx + 1] = { x = G.X - 4, y = self.y - 9, vx = -G.SPEED, vy = -26, age = 0, life = 0.35,
+        self.fx[#self.fx + 1] = { x = self:MountX() - 4, y = self.y - 9, vx = -G.SPEED, vy = -26, age = 0, life = 0.35,
                                   r = 0.85, g = 0.92, b = 1, size = 7, puff = true }
     end
     return true
@@ -393,10 +424,15 @@ end
 
 function G:Fire()
     if self.state ~= "playing" or self.phase == "down" or self.cool > 0 or self.dazed > 0
-            or #self.nets >= G.Nets() then
+            or #self.nets >= G.Nets() * ((self.scatter or 0) > 0 and 3 or 1) then
         return false
     end
-    self.nets[#self.nets + 1] = { x = G.X + G.YOU / 2, y = self.y, spin = 0, from = G.X + G.YOU / 2 }
+    local x = self:MountX() + G.YOU / 2
+    self.nets[#self.nets + 1] = { x = x, y = self.y, spin = 0, from = x }
+    if (self.scatter or 0) > 0 then                                 -- scatter nets: two more, spreading up and down
+        self.nets[#self.nets + 1] = { x = x, y = self.y, vy = G.SCATTER_SPREAD, spin = 0, from = x }
+        self.nets[#self.nets + 1] = { x = x, y = self.y, vy = -G.SCATTER_SPREAD, spin = 0, from = x }
+    end
     self.cool = G.Reload()
     self.firedAt = self.clock
     self.fired = self.fired + 1
@@ -421,6 +457,7 @@ function G:ShotDown()
     self.phase, self.downAt = "down", self.clock
     self.ship, self.boss, self.drake = nil, nil, nil
     self.foes, self.fires, self.nets = {}, {}, {}
+    self.scatter = 0
     self.word, self.wordUntil = nil, nil
     self:Banner(lost > 0 and L["Shot down! %d unbanked gold lost"]:format(lost) or L["Shot down!"], 3)
     ns.Note("flight game: shot down in round %d, %d gold this run, %d lost", self.roundNo, self.gold, lost)
@@ -433,7 +470,8 @@ function G:Hurt(why)
     self.lives = self.lives - 1
     self.grace, self.dazed = G.GRACE, G.DAZED
     self.shake, self.flash = G.SHAKE, G.FLASH
-    if why == "fire" then self:Burst(G.X, self.y, 7, 1, 0.55, 0.2) else self:Burst(G.X, self.y, 7, 1, 0.5, 0.45) end
+    local x = self:MountX()
+    if why == "fire" then self:Burst(x, self.y, 7, 1, 0.55, 0.2) else self:Burst(x, self.y, 7, 1, 0.5, 0.45) end
     self.streak = 0
     if why == "bump" then self.bumps = self.bumps + 1
     elseif why == "net" then self.netted = self.netted + 1
@@ -447,6 +485,29 @@ function G:Hurt(why)
     elseif why == "net" then self:Say(L["Netted! Lives left: %d"]:format(self.lives))
     else self:Say(L["Scorched! Lives left: %d"]:format(self.lives)) end
     return true
+end
+
+-- Your side's zeppelin, flown through or alongside: no harm done, and now and then (never twice in a short while)
+-- its crew hands you something. A life when you are short of one, else a life or scatter nets for a while; scatter
+-- nets when your lives are all drawn already.
+function G:Gift(z)
+    if self.phase == "down" or (self.giftAt and self.clock - self.giftAt < G.GIFT_WAIT) or Random() >= G.GIFT then
+        return false
+    end
+    self.giftAt = self.clock
+    self:Burst(z.x, z.y, 6, 0.6, 0.9, 1)
+    local x = self:MountX()
+    if self.lives < G.LIFE_SLOTS and (self.lives < G.Lives() or Random() < 0.5) then
+        self.lives = self.lives + 1
+        self:Pop(x, self.y + 14, "+1")
+        self:Say(L["Your side's zeppelin: one more life!"], 2.5)
+        ns.Note("flight game: a life from your side's zeppelin")
+        return "life"
+    end
+    self.scatter = G.SCATTER_TIME
+    self:Say(L["Your side's zeppelin: scatter nets for %d seconds!"]:format(G.SCATTER_TIME), 2.5)
+    ns.Note("flight game: scatter nets from your side's zeppelin")
+    return "scatter"
 end
 
 -- Shot down, A again: a new run from round one (on the same flight, the same route)
@@ -532,14 +593,15 @@ function G:Spawn()
     while #self.things > G.THINGS do table.remove(self.things, 1) end
 end
 
--- Is your mount (its middle at G.X, y) touching it? Forgiving: the canopy is taken narrower than drawn, the
--- zeppelin is its envelope only.
-function G.Touches(t, y)
-    local dx = math.abs(t.x - G.X)
+-- Is your mount (its middle at x, else G.X, and y) touching it? Forgiving: the canopy is taken narrower than drawn,
+-- the zeppelin is its envelope only. (pad: this much further out still counts)
+function G.Touches(t, y, pad, x)
+    local dx = math.abs(t.x - (x or G.X))
+    local reach = G.REACH + (pad or 0)
     if t.kind == "tree" then
-        return dx < t.w * 0.36 + G.REACH and y < t.top + G.REACH - 4
+        return dx < t.w * 0.36 + reach and y < t.top + reach - 4
     end
-    local a, b = t.w * 0.42 + G.REACH, t.h * 0.3 + G.REACH
+    local a, b = t.w * 0.42 + reach, t.h * 0.3 + reach
     local dy = y - t.y
     return (dx / a) ^ 2 + (dy / b) ^ 2 < 1
 end
@@ -578,15 +640,15 @@ end
 -- Their zeppelin throws: straight at you, curving, three in a fan, or weaving
 local function Volley(self, b)
     local kind = G.PATTERNS[math.floor(Random() * b.patterns) + 1] or "aimed"
-    local x, y = b.x - b.w * 0.4, b.y
+    local x, y, me = b.x - b.w * 0.4, b.y, self:MountX()
     if kind == "fan" then
-        for _, dy in ipairs({ -36, 0, 36 }) do Throw(self, x, y, G.X, self.y + dy, "you") end
+        for _, dy in ipairs({ -36, 0, 36 }) do Throw(self, x, y, me, self.y + dy, "you") end
     elseif kind == "lob" then
-        Throw(self, x, y, G.X, self.y, "you", Sign() * G.CURVE)
+        Throw(self, x, y, me, self.y, "you", Sign() * G.CURVE)
     elseif kind == "wave" then
-        Throw(self, x, y, G.X, self.y, "you", 0, G.WEAVE)
+        Throw(self, x, y, me, self.y, "you", 0, G.WEAVE)
     else
-        Throw(self, x, y, G.X, self.y, "you")
+        Throw(self, x, y, me, self.y, "you")
     end
     b.last = kind
 end
@@ -666,7 +728,7 @@ local function StepDrake(self, d, dt, hard)
                 d.from, d.to = d.aim + d.dir * G.DRAKE_SWEEP, d.aim - d.dir * G.DRAKE_SWEEP
             else                                             -- two fireballs, bending in from above and below
                 for _, way in ipairs({ 1, -1 }) do
-                    Shot(self.fires, G.FIRE_SPEED * 0.85, mx, my, G.X, self.y, way * G.CURVE).big = true
+                    Shot(self.fires, G.FIRE_SPEED * 0.85, mx, my, self:MountX(), self.y, way * G.CURVE).big = true
                 end
                 d.wait = Between(G.DRAKE_EVERY) / hard
             end
@@ -676,7 +738,9 @@ local function StepDrake(self, d, dt, hard)
         d.puff = d.puff - dt
         while d.puff <= 0 do
             local p = 1 - math.max(0, d.breath) / G.DRAKE_BREATH
-            if #self.fires < G.FIRES then Shot(self.fires, G.FIRE_SPEED, mx, my, G.X, d.from + (d.to - d.from) * p) end
+            if #self.fires < G.FIRES then
+                Shot(self.fires, G.FIRE_SPEED, mx, my, self:MountX(), d.from + (d.to - d.from) * p)
+            end
             d.puff = d.puff + 0.06
         end
         if d.breath <= 0 then
@@ -705,9 +769,18 @@ function G:Step(dt)
     elseif self.y > G.H - G.EDGE then
         self.y, self.vy = G.H - G.EDGE, math.min(self.vy, 0)
     end
+    -- the left stick edges you a little forward or back (and you stay where it left you)
+    if not down then
+        local push = G.Stick()
+        if push ~= 0 then
+            self.nudge = math.max(-G.NUDGE, math.min(G.NUDGE, (self.nudge or 0) + push * G.NUDGE_SPEED * dt))
+        end
+    end
+    local me = self:MountX()
     self.cool = math.max(0, self.cool - dt)
     self.dazed = math.max(0, self.dazed - dt)
     self.grace = math.max(0, self.grace - dt)
+    self.scatter = math.max(0, (self.scatter or 0) - dt)
     -- scenery, and what just happened (drawing only: nothing here is ever in the way)
     self.shake, self.flash = math.max(0, (self.shake or 0) - dt), math.max(0, (self.flash or 0) - dt)
     local fx = self.fx or {}
@@ -764,6 +837,7 @@ function G:Step(dt)
             self.nextThing = Between(G.SPACING) / math.sqrt(hard)
         end
     end
+    local mine = G.Sides()
     for i = #self.things, 1, -1 do
         local t = self.things[i]
         t.x = t.x - (G.SPEED + (t.drift or 0)) * dt
@@ -772,7 +846,12 @@ function G:Step(dt)
         end
         if t.x < -t.w then
             table.remove(self.things, i)
-        elseif not t.bumped and not down and G.Touches(t, self.y) then
+        elseif t.kind == "zeppelin" and t.side == mine then            -- your side's: a friend, never a bump
+            if not t.met and not down and G.Touches(t, self.y, G.ALONGSIDE, me) then
+                t.met = true
+                self:Gift(t)
+            end
+        elseif not t.bumped and not down and G.Touches(t, self.y, nil, me) then
             t.bumped = true
             self:Hurt("bump")
         end
@@ -838,10 +917,10 @@ function G:Step(dt)
                 if ship and r.x > ship.x and r.x - ship.x < 120 then
                     r.threw = true
                     Throw(self, r.x - 8, r.y, ship.x, ship.y, "ship")
-                elseif r.shooter and r.x - G.X < 150 and r.x - G.X > 60 then
+                elseif r.shooter and r.x - me < 150 and r.x - me > 60 then
                     r.threw = true                  -- (from the third round some of them curve)
                     local curve = (self.roundNo >= 3 and Random() < 0.4) and Sign() * G.CURVE * 0.7 or nil
-                    Throw(self, r.x - 8, r.y, G.X, self.y, "you", curve)
+                    Throw(self, r.x - 8, r.y, me, self.y, "you", curve)
                 end
             end
             if r.x < -14 then table.remove(self.riders, i) end
@@ -852,7 +931,7 @@ function G:Step(dt)
         local f = self.foes[i]
         Fly(f, dt)
         f.spin = f.spin + dt * 5
-        if not down and self.grace <= 0 and math.abs(f.x - G.X) < G.FOE_HIT and math.abs(f.y - self.y) < G.FOE_HIT then
+        if not down and self.grace <= 0 and math.abs(f.x - me) < G.FOE_HIT and math.abs(f.y - self.y) < G.FOE_HIT then
             table.remove(self.foes, i)
             self:Hurt("net")
             if self.phase == "down" then break end          -- (shot down: every net is gone)
@@ -870,7 +949,7 @@ function G:Step(dt)
         local f = self.fires[i]
         Fly(f, dt)
         local reach = f.big and G.FIRE_HIT + 2 or G.FIRE_HIT
-        if not down and self.grace <= 0 and (f.x - G.X) ^ 2 + (f.y - self.y) ^ 2 < reach * reach then
+        if not down and self.grace <= 0 and (f.x - me) ^ 2 + (f.y - self.y) ^ 2 < reach * reach then
             table.remove(self.fires, i)
             self:Hurt("fire")
             if self.phase == "down" then break end          -- (shot down: the fire is gone)
@@ -884,6 +963,7 @@ function G:Step(dt)
     for i = #self.nets, 1, -1 do
         local n = self.nets[i]
         n.x = n.x + G.NET_SPEED * dt
+        n.y = n.y + (n.vy or 0) * dt
         n.spin = n.spin + dt * 6
         local done = false
         for _, r in ipairs(self.riders) do
@@ -922,7 +1002,7 @@ function G:Step(dt)
                 if not self:Earn(G.DRAKE_BONUS) then self:Say(L["The drake flees! +%d"]:format(G.DRAKE_BONUS), 3) end
             end
         end
-        if done or n.x > G.W + 10 then table.remove(self.nets, i) end
+        if done or n.x > G.W + 10 or n.y < -10 or n.y > G.H + 10 then table.remove(self.nets, i) end
     end
 end
 
@@ -1033,6 +1113,7 @@ local function Zep(parent, sub)                         -- a zeppelin's picture,
 end
 
 G.LIFE_SLOTS = G.LIVES + 3                              -- (as many lives as Thick harness can give)
+G.NET_SLOTS = (G.NETS + 3) * 3                          -- (as many nets as Quick reload and scatter nets can fly)
 
 local function Build()
     -- the frame: the lane and the lines under it (never clipped); the sky inside it: what is drawn in the lane
@@ -1145,15 +1226,15 @@ local function Build()
         r.chute = Tex(sky, "ARTWORK", 0, ns.media.halo)                -- a small parachute, once grounded
         r.chute:SetSize(22, 12)
         r.chute:SetVertexColor(1, 0.95, 0.85, 0.85)
-        r.net = Tex(sky, "OVERLAY", 0, ns.media.ring)                  -- and the net round it
+        r.net = Tex(sky, "OVERLAY", 0, G.ART.net)                      -- and the net round it
         r.net:SetSize(G.RIDER + 6, G.RIDER + 6)
         r.net:SetVertexColor(0.85, 0.9, 1, 0.9)
         for _, t in pairs(r) do t:Hide() end
         G.riderTex[i] = r
     end
     G.netTex, G.netTrail = {}, {}
-    for i = 1, G.NETS + 3 do                                           -- your nets (more with Quick reload)
-        local t = Tex(sky, "OVERLAY", 1, ns.media.ring)
+    for i = 1, G.NET_SLOTS do                                          -- your nets (more with Quick reload, and
+        local t = Tex(sky, "OVERLAY", 1, G.ART.net)                    -- three a shot with scatter nets)
         t:SetSize(10, 10)
         t:SetVertexColor(0.85, 0.92, 1, 0.95)
         t:Hide()
@@ -1165,8 +1246,8 @@ local function Build()
     end
     G.foeTex = {}
     for i = 1, 10 do                                                   -- theirs, reddish
-        local t = Tex(sky, "OVERLAY", 1, ns.media.ring)
-        t:SetSize(11, 11)
+        local t = Tex(sky, "OVERLAY", 1, G.ART.net)
+        t:SetSize(14, 14)
         t:SetVertexColor(1, 0.55, 0.45, 0.95)
         t:Hide()
         G.foeTex[i] = t
@@ -1334,8 +1415,9 @@ end
 -- How it is played, in three short lines
 function G.HowTo()
     return {
-        L["%s flap  ·  dodge treetops, zeppelins, nets and fire"]:format(KeyText("PAD1")),
-        L["%s net riders for flight gold  ·  %s high altitude"]:format(KeyText("PAD3"), KeyText("PAD4")),
+        L["%s flap  ·  dodge treetops, nets, fire and zeppelins: your side's are friends"]:format(KeyText("PAD1")),
+        L["%s net riders for flight gold  ·  left stick: forward and back  ·  %s high altitude"]:format(KeyText("PAD3"),
+            KeyText("PAD4")),
         L["Clear a round to bank its gold: shot down, it is lost  ·  %s %s upgrades"]:format(
             KeyText("PADLSHOULDER"), KeyText("PADRSHOULDER")),
     }
@@ -1426,7 +1508,8 @@ function G:Draw(now)
     local flap = (not calm and self.flapAt) and math.max(0, 1 - (clock - self.flapAt) / 0.22) or 0
     local kick = (not calm and self.firedAt) and math.max(0, 1 - (clock - self.firedAt) / 0.15) or 0
     frame.you:SetSize(G.YOU * (1 + 0.16 * flap), G.YOU * (1 - 0.08 * flap))
-    At(frame.you, G.X - 2.5 * kick, self.y)
+    local mx = self:MountX()
+    At(frame.you, mx - 2.5 * kick, self.y)
     local tilt = down and -0.6 - (calm and 0 or (clock - (self.downAt or clock)) * 4) or ns.Clamp(self.vy / 400, -0.35, 0.3)
     Turn(frame.you, (calm and not down) and 0 or tilt)
     -- you on its back (the game's own portrait of you), leaning with it
@@ -1440,7 +1523,7 @@ function G:Draw(now)
     end
     if frame.hasMe then
         local ax, ay = G.ME_AT[1], G.ME_AT[2]
-        At(frame.me, G.X - 2.5 * kick + ax * math.cos(lean) - ay * math.sin(lean),
+        At(frame.me, mx - 2.5 * kick + ax * math.cos(lean) - ay * math.sin(lean),
             self.y + ax * math.sin(lean) + ay * math.cos(lean))
         Turn(frame.me, lean)
         frame.me:Show()
@@ -1465,7 +1548,8 @@ function G:Draw(now)
     end
     frame.roundText:ClearAllPoints()
     frame.roundText:SetPoint("LEFT", G.lifeTex[math.max(1, most)], "RIGHT", 5, 0)
-    frame.roundText:SetText(L["Round %d"]:format(self.roundNo) .. (self.easy and ("  ·  " .. L["Easy"]) or ""))
+    frame.roundText:SetText(L["Round %d"]:format(self.roundNo) .. (self.easy and ("  ·  " .. L["Easy"]) or "")
+        .. ((self.scatter or 0) > 0 and ("  ·  " .. L["Scatter nets"]) or ""))
     -- the clouds behind
     for i, t in ipairs(G.cloudTex) do
         local c = self.clouds[i]
@@ -1603,7 +1687,7 @@ function G:Draw(now)
     end
     -- nets: yours (as wide as they reach, opening as they leave, the air streaked behind them) and theirs; the
     -- drake's fire
-    local netSize = G.Hit() * 0.8
+    local netSize = G.Hit() * 1.2                                       -- (the mesh shows at this size)
     for _, pair in ipairs({ { G.netTex, self.nets }, { G.foeTex, self.foes }, { G.fireTex, self.fires } }) do
         local mine = pair[1] == G.netTex
         local fire = pair[1] == G.fireTex

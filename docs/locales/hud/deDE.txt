@@ -24,6 +24,8 @@ Stärkungszauber laufen aus
 ein Stärkungszauber, den du auf dich selbst wirkst (ein Siegel, Heiliger Schild, ein Ruf oder Schild), meldet sich mit deinen Abklingzeiten, wenn er ausläuft, und in Rot, sobald er weg ist, auch wenn er vorher verbraucht wird
 Volle Stapel
 wenn ein Stärkungszauber von dir, der sich stapelt, voll ist (Echo of Command beim Paladin bei drei, Waffe des Mahlstroms beim Schamanen bei fünf), meldet er sich golden ganz oben bei deinen Abklingzeit-Hinweisen und bleibt im Kampf dort, bis du ihn einsetzt
+Stärkungszauber im Blick
+ein Stärkungszauber von dir, auf den es zu reagieren lohnt (Freizaubern beim Druiden), meldet sich golden ganz oben bei deinen Abklingzeit-Meldungen, solange er wirkt, und bleibt im Kampf dort, bis er verbraucht ist oder ausläuft. Jede Klasse beginnt mit einigen, und du kannst eigene hinzufügen
 Große Momente
 ein Ausbruch wird groß und golden in der Bildschirmmitte angeheftet: kritische Treffer direkt nacheinander, jeder innerhalb einer Sekunde nach dem letzten (ein Doppelschlag, Richturteil und Heiliger Stoß zusammen), mit dem, was sie zusammen bewirkt haben (höchstens zweimal pro Kampf)
 Vibration: deine Schlüsselfähigkeiten
@@ -234,6 +236,7 @@ nimmt Geld und Gegenstände aus jedem Brief im offenen Briefkasten (erneut zum A
 Tasche
 Bank
 Du
+keine
 Die Bank dieses Clients lässt sich von hier nicht sortieren.
 Dieser Client hat keine Taschensortierung.
 Bank sortiert.
@@ -256,7 +259,6 @@ gerade eben
 vor %d Stunden
 vor %d Tagen
 Händler
-Am besten
 Rezepte
 Auktion
 Seit deinem letzten Besuch
@@ -325,8 +327,16 @@ du benutzt es
 einzigartig, und deins
 Verbesserung für %s
 das Beste seiner Art, das Ihr habt
+Sammler suchen so etwas im Auktionshaus
 behalten: nichts spricht für Plunder
 könnte %s im Auktionshaus bringen
+Im Auktionshaus verkaufen
+noch kein Preis gelesen
+An einen Händler verkaufen
+Herstellen
+ein Sammlerstück: behalte es, wenn du es willst
+nichts deutet darauf hin, dass du es brauchst
+du hast es als Plunder markiert
 nur deine sind eingestellt: so viel wie deine, nie darunter
 5% unter dem niedrigsten Preis, für einen schnellen Verkauf
 der Markt ist heute ungewöhnlich niedrig: nahe am üblichen Preis angesetzt, um auf Käufer zu warten
@@ -404,7 +414,6 @@ Benötigte Stufe
 Stapelt bis
 Gegenstands-ID
 noch nicht gesehen
-keine
 Plunder
 behalten
 Bank
@@ -816,6 +825,70 @@ Das Layout des Spiels ist jetzt '%s'.
 Das Layout des Spiels wurde nicht verändert.
 deine Einstellungen als eine Textzeile, zum Behalten oder Teilen
 übernimmt Einstellungen aus einer Textzeile, die mit /cchud export erstellt wurde
+%s ist jetzt im Blick.
+%s ist schon im Blick.
+Höchstens %d eigene Stärkungszauber: entferne zuerst einen.
+Keinen Zauber %d in diesem Spiel.
+Dieser Stärkungszauber ist nicht im Blick.
+%s ist nicht mehr im Blick.
+Die Vorgaben für %s sind zurück.
+Stärkungszauber für %s übernommen: %d eigene, %d Vorgaben aus.
+Das ist keine Liste von Stärkungszaubern.
+Die Vorgaben für %s zurückholen? Deine %d eigenen werden auch entfernt, außer du behältst sie. Exportiere die Liste vorher, um eine Kopie zu behalten.
+Alles zurücksetzen
+Meine behalten
+Im Blick: %s
+Nichts ist im Blick.
+Name oder Zaubernummer eines Stärkungszaubers
+Gib den Namen ein, wie das Spiel ihn zeigt, oder die Zaubernummer, und drücke dann Hinzufügen.
+Hinzufügen
+Klassenvorgaben zurücksetzen
+holt die Stärkungszauber zurück, mit denen deine Klasse beginnt; deine eigenen werden entfernt, außer du behältst sie
+Liste exportieren
+Kopiere diese Zeile (Strg+C), um die Liste zu behalten oder zu teilen.
+die Liste deiner Klasse als eine Zeile Text, zum Behalten oder Teilen
+Liste importieren
+übernimmt eine mit Liste exportieren erstellte Liste: sie ersetzt die Liste der Klasse, für die sie erstellt wurde
+Füge eine Listenzeile in das Feld ein und drücke dann Liste importieren.
+Entfernen
+Jetzt auf dir, drücke einen, um ihn im Blick zu behalten:
+Im Blick für %s
+Zurückholen
+(deiner)
+Von dir hinzugefügt. Klassenvorgaben zurücksetzen entfernt ihn.
+Außerhalb eines Kampfes erscheinen hier deine Stärkungszauber, mit einem Druck hinzuzufügen.
+Dein nächster Zauber kostet kein Mana: nimm Sternenfeuer oder einen anderen teuren.
+Dein nächster Zauber wirkt schneller: ein guter Moment für Sternenfeuer.
+Zorn trifft eine Weile härter: wirke Zorn.
+Sternenfeuer trifft eine Weile öfter kritisch: wirke Sternenfeuer.
+Dein nächster Zauber kostet kein Mana: nimm deinen teuersten.
+Dein nächster Pyroschlag ist sofort.
+Eislanze trifft, als wäre das Ziel eingefroren.
+Arkane Geschosse sind schneller und kosten kein Mana.
+Deine nächste Göttliche Pein oder Blitzheilung ist sofort und kostenlos.
+Dein nächster Zauber kostet kein Mana und trifft eher kritisch.
+Dein nächster Zauber wirkt schneller.
+Deine nächsten zwei Schadenszauber kosten weniger Mana.
+Dein nächster Schadenszauber trifft sicher kritisch und kostet kein Mana.
+Deine nächsten Heilungen wirken schneller oder treffen öfter kritisch.
+Lavaeruption ist bereit, und sofort.
+Dein nächster Schattenblitz ist sofort.
+Dein nächster Schattenblitz oder Verbrennen ist sofort.
+Verbrennen und Seelenfeuer sind für einige Zauber stärker und schneller.
+Deine nächsten Zerstörungszauber wirken schneller.
+Dein nächster Lichtblitz oder Exorzismus ist sofort.
+Dein nächstes Heiliges Licht oder dein nächster Lichtblitz wirkt schneller.
+Dein nächster Arkaner Schuss oder Explosivschuss kostet nichts und hat keine Abklingzeit.
+Deine Fernkampfangriffe sind eine Weile schneller.
+Dein nächster Gezielter Schuss, Arkaner Schuss oder Schimärenschuss trifft härter.
+Dein nächster Finsterer Stoß, Meucheln, Hinterhalt oder Blutsturz trifft eher kritisch.
+Dein nächster Finsterer Stoß, Meucheln, Hinterhalt oder Ausweiden trifft sicher kritisch.
+Hinrichten geht, egal wie viel Gesundheit das Ziel hat.
+Dein nächstes Zerschmettern ist sofort.
+Schildschlag ist bereit und kostet keine Wut.
+Überwältigen kann eingesetzt werden.
+einen Stärkungszauber im Blick behalten: er meldet sich golden, solange er wirkt (ohne Namen: die Liste)
+einen Stärkungszauber nicht mehr im Blick behalten
 Das HUD ist an, mit Controller und mit Maus und Tastatur. Seine Optionen: Optionen > AddOns > ControllerCam > HUD oder /cchud.
 Nur Kamera: Das HUD ruht und die Oberfläche des Spiels ist wie zuvor. /cchud on schaltet es ein.
 Das Spiel hat keinen Platz für ein weiteres Layout von dir, daher wurde '%s' nicht hinzugefügt. Deine Layouts bleiben erhalten: Lösche eines im Bearbeitungsmodus, dann /cchud setup.
@@ -1356,6 +1429,8 @@ Abgeschossen!
 Angestoßen! Verbleibende Leben: %d
 Im Netz! Verbleibende Leben: %d
 Versengt! Verbleibende Leben: %d
+Ein Zeppelin deiner Seite: ein Leben mehr!
+Ein Zeppelin deiner Seite: %d Sekunden lang Streunetze!
 Runde %d
 %s ist voll aufgerüstet
 Dafür fehlen noch %d Fluggold
@@ -1371,13 +1446,14 @@ Ihr Zeppelin segelt davon
 Ein Netz auf dem Zeppelin deiner Seite
 Ihr Zeppelin ist unten! +%d
 Der Drache flieht! +%d
-%s flattern  ·  weiche Baumkronen, Zeppelinen, Netzen und Feuer aus
-%s fang Reiter mit dem Netz für Fluggold  ·  %s große Höhe
+%s flattern  ·  weiche Baumkronen, Netzen, Feuer und Zeppelinen aus: die deiner Seite sind Freunde
+%s fang Reiter mit dem Netz für Fluggold  ·  linker Stick: vor und zurück  ·  %s große Höhe
 Schaffe eine Runde, um ihr Gold zu sichern: abgeschossen ist es verloren  ·  %s %s Verbesserungen
 %s %s %d: %s, %d Gold
 %s nächste
 %d Gold zum Ausgeben
 Leicht
+Streunetze
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s noch einmal ab Runde 1
@@ -1437,7 +1513,7 @@ Stellen, die Ihr auf dieser Karte kennt: %d. Die nächste ist %d Meter entfernt.
 Stellen, die Ihr kennt: %d, die meisten davon in %s.
 Dem Hörensagen nach von Humanoiden um Stufe %d bis %d.
 Noch kein Ort vermerkt. Plündert eines, und der Führer merkt sich, wo.
-Wildtiere gibt es überall: kein Ort ist der beste.
+Tiere leben überall, also ist kein Ort der beste.
 Niemand hat dem Feldführer gesagt, wo. Holt eins, und er merkt sich den Ort.
 %d in der Bank
 %d bei Euren anderen Charakteren
@@ -1454,7 +1530,7 @@ Sammeln: %s pro Stück
 Herstellen: %s über den Materialkosten
 Sie bringen %s pro Stück: etwa %s für alle zusammen, nach dem Anteil des Auktionshauses.
 Bringt im Auktionshaus %s pro Stück.
-Ein Preis pro Stück, kein Gold pro Stunde: wie schnell sie kommen, findet Ihr selbst heraus.
+Das sind Preise für je ein Stück. Wie viel du in einer Stunde sammelst, liegt bei dir.
 nach dem Anteil des Auktionshauses
 Hergestellt mit Eurem Beruf %s.
 Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
@@ -1479,9 +1555,9 @@ Boss
 Dungeon
 Schlachtfeld
 Arena
-Verschüttete Tinte hat diesen Teil ausgelöscht.
+Jemand hat Tinte über diesen Teil verschüttet.
 Jemand hat diesen Teil übermalt und einen Murloc an den Rand gezeichnet.
-Dieser Teil ist unleserlich verwischt, als wäre er im Regen geschrieben.
+Diese Seite ist nass geworden, und die Tinte ist verlaufen.
 Ein Ring von einem Becher Tee liegt über diesem Teil.
 Dieser Teil ist mit Wachs versiegelt, um später geöffnet zu werden.
 Die Seiten hier kleben zusammen. Frag lieber nicht, womit.
@@ -1510,7 +1586,7 @@ Bei sich, von %d, die Ihr geplündert habt: %s
 Von seinem Körper genommen: %s
 Zuletzt gesehen
 Wo es lebt
-%s liest den Rest ihrer Geschichte.
+%s Nächste Seite
 Bekannt: %d, davon %d ganz
 Angezeigt: %s
 alles
@@ -1529,7 +1605,7 @@ Ihr kamt zuerst am %s hierher, auf Stufe %d.
 Ihr kamt zuerst am %s hierher.
 Einmal besucht
 %d-mal besucht
-Von diesem Charakter noch nicht besucht: was es hier gibt, haben Eure anderen gelernt.
+Dieser Charakter war noch nicht hier. Deine anderen Charaktere haben gefunden, was hier steht.
 Kreaturen hier: Stufe %d
 Kreaturen hier: Stufe %d bis %d
 Hier erledigte Aufträge: %d
@@ -1553,7 +1629,7 @@ jetzt bekannt: %s
 Gelernt am %s von %s.
 Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
 Öffnen
-Noch nichts gelernt. Kämpft, sammelt und reist: Das Tagebuch füllt sich beim Spielen.
+Noch nichts gelernt. Wenn du kämpfst, sammelst und reist, füllt sich das Tagebuch.
 Tagebuch
 Bestiarium
 Fauna
@@ -1566,7 +1642,7 @@ Gegenstände
 Geld
 in Reichweite Eurer Fertigkeit
 von Euch geholt
-Dem Hörensagen nach: was Sammler über die alte Welt erzählen. Was Ihr selbst holt, rückt es zurecht.
+Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
 Wo
 Seite
 Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück
@@ -1580,7 +1656,7 @@ Details
 Nach Preis
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
-Der Feldführer hängt unter dem Spielmenü: Fische, Kräuter, Erze und Häute, wo jedes zu finden ist und was sich lohnt. Oder gebt ihm in den Tastaturbelegungen des Spiels einen eigenen Knopf.
+Das Feldhandbuch findest du im Spielmenü. Es führt Fische, Kräuter, Erz und Häute auf, wo es sie gibt und was sich lohnt. Du kannst ihm auch in den Tastenbelegungen des Spiels eine eigene Taste geben.
 Feldführer füllt den Bildschirm
 der Feldführer öffnet sich über den ganzen Bildschirm und wird größer gezeichnet; aus ist er ein Fenster über etwa zwei Drittel des Bildschirms
 Feldführer-Text im Vollbild
@@ -1660,6 +1736,9 @@ In deinem Questlog
 Bereit zum Abgeben
 Abgeben bei %s
 Noch nicht angenommen
+Unterwegs: %s (%d von %d) steht in eurem Questlog
+Beginnt mit %s (1 von %d)
+Als Nächstes: %s (%d von %d)
 Nach %s
 Ab Stufe %d
 Erledigt: %d
@@ -1674,14 +1753,17 @@ Noch keine Quests dafür bekannt.
 Quests: %d in deinem Log, %d noch nicht angenommen
 Log ausblenden
 Dungeon-Log
+Nächste Quest markieren
 Flügel
 Ebene
-Nächste Quest markieren
 Klicken für seine Karte
 Dungeons in der Kartenliste des Spiels (experimentell)
 experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid
 Quest %d
+[%d] %s
 Beginnt mit einem Gegenstand: %s
+Sprecht mit %s in %s, um die Reihe zu beginnen
+Sprecht mit %s, um die Reihe zu beginnen
 Von %s, %s
 Von %s
 Beginnt in %s
@@ -1792,6 +1874,7 @@ gelesen %s
 Eingestellt: %d Auktionen, %d Gegenstände
 %s pro Stück, %s für alle %d
 Du hast hier %d eingestellt, %d Auktionen verkauft
+Am besten
 Kein Preis bekannt: lies zuerst das Auktionshaus.
 %d kamen unverkauft zurück
 Nichts in deinen Taschen, das sich hier verkaufen lässt.

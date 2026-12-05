@@ -302,7 +302,38 @@ function I.Lines(id)
     return lines
 end
 
--- (they hang under the tooltip on a panel of ours, Tooltip.lua: nothing is added to the game's tooltip)
+-- The same, in one line for the panel under a tooltip: "You: Bag x26  Bank x40  ·  Sol x10, Ana x4" (your
+-- other characters by name, the most first, two of them and how many more); nil when none of yours hold any
+local GREY = "|cff9aa3b5"
+function I.Short(id)
+    local all = ns.db and ns.db.inventory
+    if not all or not id then return nil end
+    local me = Me()
+    local mine = me and all[me]
+    local bags, bank = mine and mine.bags[id] or 0, mine and mine.bank[id] or 0
+    local others = {}
+    for who, rec in pairs(all) do
+        local n = who ~= me and ((rec.bags[id] or 0) + (rec.bank[id] or 0)) or 0
+        if n > 0 then others[#others + 1] = { who = who, rec = rec, n = n } end
+    end
+    if bags + bank == 0 and #others == 0 then return nil end
+    table.sort(others, function(a, b) if a.n ~= b.n then return a.n > b.n end return a.who < b.who end)
+    local names = {}
+    for i = 1, math.min(2, #others) do
+        names[i] = ClassName(others[i].who, others[i].rec.class) .. " x" .. others[i].n
+    end
+    local text = bags + bank > 0 and Where(bags, bank) or (GREY .. L["none"] .. "|r")
+    if #others > 2 then
+        text = text .. GREY .. "  ·  |r" .. L["%s and %d more"]:format(table.concat(names, ", "), #others - 2)
+    elseif #others > 0 then
+        text = text .. GREY .. "  ·  |r" .. table.concat(names, ", ")
+    end
+    return { GREY .. L["You"] .. ":|r " .. text }
+end
+
+-- (they hang under the tooltip on a panel of ours, Tooltip.lua: nothing is added to the game's tooltip). In this
+-- order: the advice, its word first (what to do with it, at a glance); then the facts, a line each (the prices,
+-- its look, how many you hold); then what its stats are worth to you, where they did not fit beside its lines.
 local function OnItem(tooltip, data)
     if not tooltip or not (ns.Tooltip and ns.Tooltip.Annex) then return end
     local id = data and data.id
@@ -314,22 +345,21 @@ local function OnItem(tooltip, data)
     if I.active and id and not ns.IsSecret(id) and not comparing then
         local prices, advice = {}, {}
         if ns.Market then prices, advice = ns.Market.TipLines(id, tooltip) end      -- what it costs, what it is worth
-        for _, l in ipairs(prices) do lines[#lines + 1] = l end
-        if ns.db.invTotals then
-            for _, l in ipairs(I.Lines(id)) do lines[#lines + 1] = l end           -- how many you have, and where
-        end
-        if ns.TransmogSets then                                                    -- its look: in your collection yet?
-            for _, l in ipairs(ns.TransmogSets.TipLines(data)) do lines[#lines + 1] = l end
-        end
-        local stats = ns.Stats and ns.Stats.Lines(tooltip) or {}                   -- what its stats are worth to you
-        if #stats > 0 then
+        local function part(list)                                                  -- (a small gap between parts)
+            if #list == 0 then return end
             if #lines > 0 then lines[#lines + 1] = { "" } end
-            for _, l in ipairs(stats) do lines[#lines + 1] = l end
+            for _, l in ipairs(list) do lines[#lines + 1] = l end
         end
-        if #advice > 0 then
-            if #lines > 0 then lines[#lines + 1] = { "" } end                       -- the advice, apart
-            for _, l in ipairs(advice) do lines[#lines + 1] = l end
+        part(advice)
+        local facts = {}
+        for _, l in ipairs(prices) do facts[#facts + 1] = l end
+        if ns.TransmogSets then                                                    -- its look: in your collection yet?
+            for _, l in ipairs(ns.TransmogSets.TipLines(data)) do facts[#facts + 1] = l end
         end
+        local held = ns.db.invTotals and I.Short(id)                               -- how many you have, and where
+        if held then facts[#facts + 1] = held end
+        part(facts)
+        part(ns.Stats and ns.Stats.Lines(tooltip) or {})                           -- what its stats are worth to you
     end
     ns.Tooltip.Annex(tooltip, lines)
 end

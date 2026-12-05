@@ -74,6 +74,56 @@ Every part is now a paragraph, written in six batches; each batch's facts and th
 - Forever's own, kept on purpose: the Shadowhide at Krol'dok Stronghold, Spitelash on Durotar's Deadeye Shore,
   the Brotherhood of the Horse and the siege of Farholde (riverglades parts 5 and 6).
 
+## The voice pass (2026-12-05)
+
+Every part now carries the voices of the world's own people, from the classic quest texts (see
+field-guide-voice.md). New corrections: Marshal McBride, not Deputy Willem, gives the Northshire kobold job; the
+Thistlefur live north of Astranaar; the Deathknell armbands go to Executor Arren; Or'Kalar serving Mug'thol and
+Andi Lynn's Dunemaul job are confirmed by classic quests; Karang's "show of force" against Chief Murgut is in the
+classic job after all; the Krom'zar banner and Kolk's spirit are confirmed.
+
+Still doubtful: Fleet Master Firallon as the giver of the Bloodsail's last job ('sea dawg', the admiral's hat);
+Baron Vardus's signed contract (from a search summary); Draz'Zilb's race; Korin Fel's husband as Drum Fel; Thule
+Ravenclaw on Fenris Isle; Slavecrusher Grox over the slaves; three of the Nightbane kinds; Ashcrombe in a cell;
+Dalar's trinkets line; the Windfury and Burning Blade creature kinds; Sputtervalve and Yarrog unnamed on their
+pages; Makaba Flathoof as the giver against Grundig Darkcloud; the Abyssal dukes' signets; Je'neu's fathom core.
+
+## The plain-prose pass (2026-12-05)
+
+Every part was rewritten in plain prose, and doubtful facts were checked against warcraft.wiki.gg and Wowhead's
+classic pages (each batch's notes are at the end of bestiary-lore-sources.md).
+
+Corrected:
+- Goldtooth holds Bernice Stonefield's necklace, not the Maclures'.
+- Argent Guard Thaelrid, inside Blackfathom Deeps, asks for Kelris's head; Darnassus and Thunder Bluff don't.
+- The cult's Abyssal Council is watched from Cenarion Hold by Bor Wildmane.
+- Fairbanks is not executed in the old game; he lies undead in a hidden chamber of the cathedral.
+- Andre Firebeard's poster and head belong to Steamwheedle Port and Bilgewhizzle, not Gadgetzan.
+- Gor'tesh's head goes on top of Dreadmaul Rock.
+- The ogre magi, not the two-headed ogres as such, are the clever ones.
+- Uthek the Wise is a woman and the Gelkis shaman.
+- The Shadowhide pendants go to Theocritus; Mudsnout blossoms are white mushrooms.
+- The Hammer reached the Riverglades during the Second War; only Alden Amberhall survived the charge at Farholde,
+  and no page mentions a statue of Fern Crimsonleaf.
+- Morin Cloudstalker, not Baine, gives the job against the Venture Company's Mulgore mine.
+- The orcs left Sunnyglade's mage tower standing to study human magic.
+
+Cut as later lore: Prince Xavalis of the Jadefire and their range into Moonglade, Krol's disappearance (Outland),
+the "show of force" reason for the job against Chief Murgut.
+
+Still doubtful (from memory or from a creature's name only):
+- Darsok Swiftdagger as the giver of the Witchwing jobs; the names of the Windfury harpy kinds.
+- Burning Blade acolytes summoning imps and voidwalkers.
+- The Krom'zar banner job; "the Gelkis are the most civilised and speak Common"; Agama'gor on the old Barrens map.
+- Thule Ravenclaw on Fenris Isle; the Elixir of Agony as Apothecary Lydon's job; Calor as the giver against the
+  Nightbane; Slavecrusher Grox in charge of the slaves (from his title).
+- Varimathras as the Horde's giver for the Scarlet Monastery; Bloodsail warlocks and mages; Lost Rigger Cove's name.
+- Who gives the Dunemaul Compound job (perhaps Andi Lynn, unnamed in the text) and the Alliance job against Lord
+  Shalzaru (unnamed in the text); the kinds of Tunnel Rat kobold.
+- Deputy Willem's job against the Echo Ridge kobolds (added from memory to the kobold part 6).
+- The Blackfathom givers in the Twilight's Hammer part 4 (Thaelrid, the Earthen Ring and the sapphires of
+  Aku'mai) and Twilight's Shroud, whose direction no page gives.
+
 ## Still to check (the wiki did not settle these)
 
 | Kin | Fact | Doubt |

@@ -24,6 +24,8 @@ Améliorations qui s’estompent
 une amélioration que vous lancez sur vous-même (un Sceau, Bouclier sacré, un cri ou bouclier) s’annonce avec vos temps de recharge quand elle s’achève, et en rouge dès qu’elle a disparu, même consommée plus tôt
 Charges au maximum
 quand une amélioration à vous qui se cumule est pleine (Echo of Command du paladin à trois, Arme du Maelström du chaman à cinq), elle s'annonce en doré tout en haut de vos annonces de recharge et, en combat, y reste jusqu'à ce que vous la dépensiez
+Améliorations à l'œil
+une amélioration à vous qui appelle une action (Idées claires du druide) s'annonce en doré tout en haut de vos annonces de recharge tant qu'elle est active, et en combat elle y reste jusqu'à être consommée ou dissipée. Chaque classe commence avec quelques-unes, et vous pouvez ajouter les vôtres
 Grands moments
 une rafale s’affiche en grand et en or au centre de l’écran : des critiques coup sur coup, chacun moins d’une seconde après le précédent (un double coup, Jugement et Frappe sacrée ensemble), avec ce qu’ils ont fait ensemble (au plus deux fois par combat)
 Vibration : vos techniques clés
@@ -234,6 +236,7 @@ prend l’argent et les objets de chaque lettre de la boîte aux lettres ouverte
 Sac
 Banque
 Vous
+aucune
 La banque de ce client ne peut pas être triée d'ici.
 Ce client n'a pas de tri des sacs.
 Banque triée.
@@ -256,7 +259,6 @@ Garder
 il y a %d heures
 il y a %d jours
 Marchand
-Idéal
 Recettes
 Vente
 Depuis votre dernière visite
@@ -325,8 +327,16 @@ vous l'utilisez
 unique, et à vous
 Amélioration pour %s
 le meilleur de son type que vous portez
+les collectionneurs cherchent ce genre d'objet à l'hôtel des ventes
 gardé: rien ne dit que c'est de la camelote
 pourrait rapporter %s à l'hôtel des ventes
+Vendre aux enchères
+aucun prix lu pour l'instant
+Vendre à un marchand
+Fabriquer
+un objet de collection : gardez-le si vous le voulez
+rien n'indique que vous en ayez besoin
+vous l'avez marqué comme camelote
 il n'y a que les vôtres: au prix des vôtres, jamais en dessous
 5% en dessous du plus bas, pour une vente rapide
 le marché est exceptionnellement bas aujourd'hui : prix proche de l'habituel, pour attendre les acheteurs
@@ -404,7 +414,6 @@ Niveau requis
 Pile jusqu'à
 ID de l'objet
 pas encore vu
-aucune
 camelote
 conservé
 banque
@@ -816,6 +825,70 @@ La disposition du jeu est maintenant '%s'.
 La disposition du jeu est restée telle quelle.
 vos réglages sous forme d'une ligne de texte, à garder ou partager
 reprend les réglages d'une ligne de texte créée par /cchud export
+%s est maintenant à l'œil.
+%s est déjà à l'œil.
+Au plus %d améliorations à vous : retirez-en une d'abord.
+Aucun sort %d dans ce jeu.
+Cette amélioration n'est pas à l'œil.
+%s n'est plus à l'œil.
+Les valeurs par défaut de %s sont revenues.
+Améliorations pour %s importées : %d à vous, %d par défaut désactivées.
+Ce n'est pas une liste d'améliorations.
+Remettre les valeurs par défaut de %s ? Vos %d améliorations sont aussi retirées, sauf si vous les gardez. Exportez d'abord la liste pour en garder une copie.
+Tout réinitialiser
+Garder les miennes
+À l'œil : %s
+Rien n'est à l'œil.
+Nom ou numéro de sort d'une amélioration
+Tapez le nom tel que le jeu l'affiche, ou son numéro de sort, puis appuyez sur Ajouter.
+Ajouter
+Réinitialiser la classe
+remet les améliorations avec lesquelles votre classe commence ; les vôtres sont retirées, sauf si vous choisissez de les garder
+Exporter la liste
+Copiez cette ligne (Ctrl+C) pour garder ou partager la liste.
+la liste de votre classe en une ligne de texte, à garder ou partager
+Importer la liste
+prend une liste faite avec Exporter la liste : elle remplace la liste de la classe pour laquelle elle a été faite
+Collez une ligne de liste dans la case, puis appuyez sur Importer la liste.
+Retirer
+Sur vous maintenant, appuyez sur l'une pour la garder à l'œil :
+À l'œil pour : %s
+Remettre
+(la vôtre)
+Ajoutée par vous. Réinitialiser la classe la retire.
+Hors combat, les améliorations sur vous s'affichent ici, à ajouter d'une pression.
+Votre prochain sort ne coûte pas de mana : faites-en un Feu stellaire, ou un autre sort coûteux.
+Votre prochain sort est incanté plus vite : un bon moment pour Feu stellaire.
+Colère frappe plus fort un moment : lancez Colère.
+Feu stellaire fait plus souvent un critique un moment : lancez Feu stellaire.
+Votre prochain sort ne coûte pas de mana : faites-en votre plus coûteux.
+Votre prochaine Explosion pyrotechnique est instantanée.
+Javelot de glace frappe comme si la cible était gelée.
+Projectiles des Arcanes est plus rapide et ne coûte pas de mana.
+Votre prochain Châtiment ou Soins rapides est instantané et gratuit.
+Votre prochain sort ne coûte pas de mana et fait plus souvent un critique.
+Votre prochain sort est incanté plus vite.
+Vos deux prochains sorts de dégâts coûtent moins de mana.
+Votre prochain sort de dégâts fait un critique à coup sûr et ne coûte pas de mana.
+Vos prochains soins sont plus rapides ou font plus souvent un critique.
+Explosion de lave est prête, et instantanée.
+Votre prochain Trait de l'ombre est instantané.
+Votre prochain Trait de l'ombre ou Incinérer est instantané.
+Incinérer et Feu de l'âme sont plus forts et plus rapides pour quelques sorts.
+Vos prochains sorts de Destruction sont incantés plus vite.
+Votre prochain Éclair lumineux ou Exorcisme est instantané.
+Votre prochaine Lumière sacrée ou votre prochain Éclair lumineux est incanté plus vite.
+Votre prochain Tir des Arcanes ou Tir explosif ne coûte rien et n'a pas de recharge.
+Vos attaques à distance sont plus rapides un moment.
+Votre prochaine Visée, Tir des Arcanes ou Tir de la chimère frappe plus fort.
+Votre prochaine Attaque pernicieuse, Attaque sournoise, Embuscade ou Hémorragie fait plus souvent un critique.
+Votre prochaine Attaque pernicieuse, Attaque sournoise, Embuscade ou Éviscération fait un critique à coup sûr.
+Exécution peut être utilisée quelle que soit la vie de la cible.
+Votre prochain Heurtoir est instantané.
+Heurt de bouclier est prêt et ne coûte pas de rage.
+Fulgurance peut être utilisée.
+garder une amélioration à l'œil : elle s'annonce en doré tant qu'elle est active (sans nom : la liste)
+ne plus garder une amélioration à l'œil
 Le HUD est actif, à la manette comme à la souris et au clavier. Ses options : Options > AddOns > ControllerCam > HUD, ou /cchud.
 Caméra seule : le HUD reste au repos et l'interface du jeu est comme avant. /cchud on l'active.
 Le jeu n'a plus de place pour une autre de vos dispositions, donc '%s' n'a pas été ajoutée. Vos dispositions sont conservées : supprimez-en une dans le mode Édition, puis /cchud setup.
@@ -1356,6 +1429,8 @@ Abattu !
 Heurté ! Vies restantes : %d
 Pris au filet ! Vies restantes : %d
 Roussi ! Vies restantes : %d
+Un zeppelin de votre camp : une vie de plus !
+Un zeppelin de votre camp : filets en gerbe pendant %d secondes !
 Manche %d
 %s est amélioré au maximum
 Il vous manque %d d'or de vol pour cela
@@ -1371,13 +1446,14 @@ Leur zeppelin s'éloigne
 Un filet sur le zeppelin de votre camp
 Leur zeppelin est à terre ! +%d
 Le drake s'enfuit ! +%d
-%s battre des ailes  ·  évitez cimes des arbres, zeppelins, filets et feu
-%s prenez des cavaliers au filet pour de l'or de vol  ·  %s haute altitude
+%s battre des ailes  ·  évitez cimes des arbres, filets, feu et zeppelins : ceux de votre camp sont des amis
+%s prenez des cavaliers au filet pour de l'or de vol  ·  stick gauche : avancer et reculer  ·  %s haute altitude
 Réussissez une manche pour mettre son or à l'abri : abattu, il est perdu  ·  %s %s améliorations
 %s %s %d : %s, %d d'or
 %s suivante
 %d d'or à dépenser
 Facile
+Filets en gerbe
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
 %s revoler depuis la manche 1
@@ -1437,7 +1513,7 @@ Emplacements que vous connaissez sur cette carte : %d. Le plus proche est à %d 
 Emplacements que vous connaissez : %d, la plupart en %s.
 D'après ce qu'on dit, sur des humanoïdes de niveau %d à %d environ.
 Aucun endroit noté pour l'instant. Ramassez-en un, et le guide retiendra où.
-Il y a des bêtes partout : aucun lieu n'est meilleur qu'un autre.
+Il y a des bêtes partout, donc aucun endroit n'est meilleur qu'un autre.
 Personne n'a dit au guide où. Prenez-en un, et il retiendra l'endroit.
 %d à la banque
 %d sur vos autres personnages
@@ -1454,7 +1530,7 @@ Récolter : %s pièce
 Fabriquer : %s de plus que ses matériaux
 Ils se vendent %s pièce : environ %s pour le tout, après la commission de l'hôtel.
 Se vend %s pièce à l'hôtel des ventes.
-Un prix à la pièce, pas de l'or à l'heure : à vous de voir à quelle vitesse ils viennent.
+Ce sont des prix à l'unité. Combien vous en récoltez en une heure ne dépend que de vous.
 après la commission de l'hôtel
 Fabriqué avec votre %s.
 Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
@@ -1479,9 +1555,9 @@ Boss
 Donjon
 Champ de bataille
 Arène
-De l'encre renversée a effacé ce passage.
+Quelqu'un a renversé de l'encre sur ce passage.
 Quelqu'un a gribouillé sur ce passage et dessiné un murloc dans la marge.
-Ce passage est trop taché pour être lu, comme s'il avait été écrit sous la pluie.
+Cette page a pris l'eau et l'encre a coulé.
 Une trace de tasse de thé recouvre ce passage.
 Ce passage est scellé à la cire, pour être ouvert plus tard.
 Les pages sont collées ici. Mieux vaut ne pas demander avec quoi.
@@ -1510,7 +1586,7 @@ Portait, sur %d que vous avez fouillées : %s
 Pris sur son corps : %s
 Vue pour la dernière fois
 Où elle vit
-%s lit la suite de leur histoire.
+%s Page suivante
 Connues : %d, dont %d entièrement
 Affiché : %s
 tout
@@ -1529,7 +1605,7 @@ Vous êtes venu ici pour la première fois le %s, au niveau %d.
 Vous êtes venu ici pour la première fois le %s.
 Visité une fois
 Visité %d fois
-Pas encore visité par ce personnage : ce qui se trouve ici, vos autres l'ont appris.
+Ce personnage n'est pas encore venu ici. Vos autres personnages ont trouvé ce qui est listé.
 Créatures ici : niveau %d
 Créatures ici : niveau %d à %d
 Tâches accomplies ici : %d
@@ -1553,7 +1629,7 @@ désormais connu : %s
 Appris le %s par %s.
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
-Rien d'appris pour l'instant. Combattez, récoltez et voyagez : le journal se remplit à mesure que vous jouez.
+Rien d'appris pour l'instant. Le journal se remplit à mesure que vous combattez, récoltez et voyagez.
 Journal
 Bestiaire
 Faune
@@ -1566,7 +1642,7 @@ Objets
 Argent
 à la portée de votre compétence
 pris par vous
-D'après ce qu'on dit : ce que les récolteurs racontent du vieux monde. Ce que vous prenez vous-même le corrige.
+Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
 Où
 Page
 Clique sur la page pour la tourner, clic droit pour revenir
@@ -1580,7 +1656,7 @@ Détails
 Par prix
 Activez d'abord la liste de récolte dans les options du HUD.
 Le guide de terrain n'a rien à ce nom.
-Le Guide de terrain est sous le menu du jeu : poissons, herbes, minerais et peaux, où trouver chacun et ce qui rapporte. Ou donnez-lui un bouton à lui dans les raccourcis clavier du jeu.
+Le Guide de terrain se trouve dans le menu du jeu. Il recense poissons, herbes, minerai et peaux, où trouver chacun et ce qui rapporte. Vous pouvez aussi lui donner sa propre touche dans les raccourcis du jeu.
 Le guide de terrain remplit l'écran
 le guide de terrain s'ouvre sur tout l'écran, dessiné en plus grand ; désactivé, c'est une fenêtre sur environ deux tiers de l'écran
 Texte du guide de terrain en plein écran
@@ -1660,6 +1736,9 @@ Dans votre journal de quêtes
 Prête à rendre
 À rendre à %s
 Pas encore prise
+En cours : %s (%d sur %d) est dans votre journal de quêtes
+Commence par %s (1 sur %d)
+Ensuite : %s (%d sur %d)
 Après %s
 À partir du niveau %d
 Terminées : %d
@@ -1674,14 +1753,17 @@ Aucune quête connue pour l'instant.
 Quêtes : %d dans votre journal, %d pas encore acceptées
 Masquer le journal
 Journal du donjon
+Marquer la quête suivante
 Aile
 Niveau
-Marquer la quête suivante
 Cliquez pour voir sa carte
 Donjons dans la liste de cartes du jeu (expérimental)
 expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste qu'ouvre chaque étape du chemin de la carte du monde, sous ses zones (celle de Kalimdor montre alors aussi ses donjons). Attend que vous ayez ouvert une de ces listes une fois avec le HUD chargé. Si le jeu se met à refuser des choses après usage, désactivez-le et signalez-le
 Quête %d
+[%d] %s
 Commence par un objet : %s
+Parlez à %s, %s, pour commencer la suite
+Parlez à %s pour commencer la suite
 De %s, %s
 De %s
 Commence à %s
@@ -1792,6 +1874,7 @@ Habituel
 En vente : %d enchères, %d objets
 %s pièce, %s pour les %d
 Vous avez mis %d en vente ici, %d enchères vendues
+Idéal
 Aucun prix connu : lisez d'abord l'hôtel des ventes.
 %d revenus invendus
 Rien dans vos sacs à vendre ici.

@@ -387,7 +387,7 @@ function Q.For(d)
             local goals, ready, nextStep = Q.Progress(q.id)
             mine[#mine + 1] = { id = q.id, title = q.title or Q.Title(q.id) or L["Quest %d"]:format(q.id),
                                 goals = goals, ready = ready, next = nextStep, mine = true,
-                                to = registry[q.id] and registry[q.id].to }
+                                to = registry[q.id] and registry[q.id].to, level = registry[q.id] and registry[q.id].level }
             seen[q.id] = true
         end
     end
@@ -439,7 +439,7 @@ function Q.For(d)
             elseif Q.InLog(id) then                         -- (of its chain, filed under another heading)
                 local goals, ready, nextStep = Q.Progress(id)
                 mine[#mine + 1] = { id = id, title = title, goals = goals, ready = ready, next = nextStep, mine = true,
-                                    to = registry[id] and registry[id].to }
+                                    to = registry[id] and registry[id].to, level = registry[id] and registry[id].level }
             else
                 local reg = registry[id] or {}
                 local before = reg.after
@@ -453,18 +453,89 @@ function Q.For(d)
                 open[#open + 1] = { id = id, title = title, npc = rec.npc, map = map, x = o.x or rec.x,
                                     y = o.y or rec.y, after = after, zone = not map and reg.zone or nil,
                                     inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil,
-                                    min = reg.min }
+                                    min = reg.min, level = reg.level }
             end
         end
     end
     Q.heard.asked = (Q.heard.asked or 0) + 1
-    return { mine = mine, open = open, done = done }
+    return { mine = mine, open = Q.Chains(open, mine, registry), done = done }
 end
 
--- Where a quest not taken yet starts, in words: "From Name, Zone" / "Starts in Zone"
-function Q.Where(q)
+-- The table's chains: a quest that ends a chain of the table (no quest of it comes after it) and is not reached yet
+-- is shown once, by its own name and level, with the step you are at: "Starts with A (1 of 4)", "Next: B (2 of 4)",
+-- or the step that is in your log. The steps themselves are not listed besides. The entry is marked and shown on the
+-- map where that step starts (its id is the step's).
+Q.CHAIN = 30                                            -- steps followed back, at most (a loop in the table stops)
+function Q.Chains(open, mine, registry)
+    local byId, inLog, followed = {}, {}, {}
+    for _, q in ipairs(open) do byId[q.id] = q end
+    for _, q in ipairs(mine) do inLog[q.id] = true end
+    for _, r in pairs(registry) do
+        if r.after and registry[r.after] then followed[r.after] = true end
+    end
+    local hidden, swap = {}, {}
+    for _, q in ipairs(open) do
+        local reg = registry[q.id]
+        if reg and reg.after and registry[reg.after] and not followed[q.id] then
+            local steps, id = {}, q.id
+            while id and registry[id] and #steps < Q.CHAIN do
+                table.insert(steps, 1, id)
+                id = registry[id].after
+            end
+            local at
+            for i, sid in ipairs(steps) do
+                if not Q.Done(sid) then at = i; break end
+            end
+            if at and at < #steps then
+                local sid = steps[at]
+                local step = byId[sid]
+                local entry = { id = sid, title = q.title, level = q.level, chain = { step = at, of = #steps } }
+                if inLog[sid] then
+                    entry.chain.title, entry.chain.inLog = Q.Title(sid) or registry[sid].t, true
+                elseif step then
+                    for k, v in pairs(step) do
+                        if entry[k] == nil and k ~= "level" then entry[k] = v end
+                    end
+                    entry.chain.title = step.title
+                    hidden[sid] = true
+                end
+                for i = at + 1, #steps - 1 do hidden[steps[i]] = true end
+                swap[q.id] = entry
+            end
+        end
+    end
+    local out = {}
+    for _, q in ipairs(open) do
+        if swap[q.id] then out[#out + 1] = swap[q.id]
+        elseif not hidden[q.id] then out[#out + 1] = q end
+    end
+    return out
+end
+
+-- The quests a press of RB goes through, in the order of the log: yours, then the ones to take whose giver's zone is
+-- known (shown on its map)
+function Q.Showable(list)
+    local out = {}
+    for _, q in ipairs(list.mine) do out[#out + 1] = q end
+    for _, q in ipairs(list.open) do
+        if not (q.chain and q.chain.inLog) and ((q.map and q.x and q.y) or q.zone) then out[#out + 1] = q end
+    end
+    return out
+end
+
+-- A quest's title as the log shows it: its level first when the table knows it, "[22] The New Plague"
+function Q.Label(q)
+    if q.level then return L["[%d] %s"]:format(q.level, q.title) end
+    return q.title
+end
+
+-- Where a quest not taken yet starts, in words: "From Name, Zone" / "Starts in Zone"; the first step of a chain:
+-- "Speak with Name in Zone to start the chain"
+function Q.Where(q, start)
     if q.item and q.npc then return L["Starts from an item: %s"]:format(q.npc) end
     local zone = (q.map and M.MapName(q.map)) or (q.zone and M.MapName(q.zone)) or (q.inside and M.Name(q.inside))
+    if start and q.npc and zone then return L["Speak with %s in %s to start the chain"]:format(q.npc, zone) end
+    if start and q.npc then return L["Speak with %s to start the chain"]:format(q.npc) end
     if q.npc and zone then return L["From %s, %s"]:format(q.npc, zone) end
     if q.npc then return L["From %s"]:format(q.npc) end
     if zone then return L["Starts in %s"]:format(zone) end
@@ -499,24 +570,6 @@ function Q.Markable(list)
         if q.map and q.x and q.y then out[#out + 1] = q end
     end
     return out
-end
-
--- The next one marked (Y in a dungeon): the one after the last marked, round the list
-function Q.MarkNext(d)
-    local list = Q.Markable(Q.For(d))
-    if #list == 0 then return false end
-    local at = 0
-    for i, q in ipairs(list) do
-        if q.id == Q.marked then at = i end
-    end
-    for step = 1, #list do
-        local q = list[(at + step - 1) % #list + 1]
-        if Q.Mark(q) then
-            ns.Note("dungeon quests: marked %s (%d)", tostring(q.title), q.id)
-            return true
-        end
-    end
-    return false
 end
 
 ---------------------------------------------------------------------------

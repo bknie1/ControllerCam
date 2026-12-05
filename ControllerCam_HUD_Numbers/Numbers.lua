@@ -1113,7 +1113,8 @@ function RC.Learn()
 end
 
 function RC:Apply(run)
-    local want = run and (ns.db.soonCallouts or ns.db.soonBuffs or ns.db.stackFull or ns.db.readyAlerts)
+    local want = run and (ns.db.soonCallouts or ns.db.soonBuffs or ns.db.stackFull or ns.db.trackBuffs
+                          or ns.db.readyAlerts)
                  and true or false
     if want and not self.active then
         self.active = true
@@ -1137,7 +1138,8 @@ function RC:Apply(run)
         for i = #self.live, 1, -1 do                                   -- what was switched off goes at once
             local c = self.live[i]
             local on = ns.db.soonCallouts
-            if c.kind == "fade" then on = ns.db.soonBuffs elseif c.kind == "full" then on = ns.db.stackFull
+            if c.kind == "fade" then on = ns.db.soonBuffs
+            elseif c.kind == "full" then on = (c.t.tracked and ns.db.trackBuffs) or (not c.t.tracked and ns.db.stackFull)
             elseif c.kind == "now" then on = ns.db.readyAlerts end
             if not on then
                 c.w:Hide()

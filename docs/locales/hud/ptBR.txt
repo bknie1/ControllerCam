@@ -24,6 +24,8 @@ Bônus acabando
 um bônus que você lança em si mesmo (um Selo, Escudo Sagrado, um grito ou escudo) avisa junto com suas recargas quando está acabando, e em vermelho assim que some, também se for gasto antes
 Acúmulos no máximo
 quando um bônus seu que acumula está cheio (Echo of Command do paladino com três, Arma da Voragem do xamã com cinco), ele é anunciado em dourado no topo dos seus avisos de recarga e, em combate, fica lá até você gastá-lo
+Bônus à vista
+um bônus seu que pede ação (Lançamento Claro do druida) é anunciado em dourado no topo dos seus avisos de recarga enquanto dura e, em combate, fica lá até ser gasto ou acabar. Cada classe começa com alguns, e você pode adicionar os seus
 Grandes momentos
 uma rajada é fixada grande e dourada no meio da tela: críticos em sequência, cada um a menos de um segundo do anterior (um golpe duplo, Julgamento e Golpe Sagrado juntos), com o que fizeram juntos (no máximo duas vezes por luta)
 Vibração: suas habilidades-chave
@@ -234,6 +236,7 @@ pega o dinheiro e os itens de cada carta da caixa de correio aberta (de novo par
 Bolsa
 Banco
 Você
+nenhum
 O banco deste cliente não pode ser organizado daqui.
 Este cliente não tem organização de bolsas.
 Banco organizado.
@@ -256,7 +259,6 @@ agora mesmo
 há %d horas
 há %d dias
 Vendedor
-Melhor
 Receitas
 Leilão
 Desde sua última visita
@@ -325,8 +327,16 @@ você usa
 único, e seu
 Melhoria para %s
 o melhor do tipo que você carrega
+colecionadores procuram isso na casa de leilões
 mantido: nada diz que é lixo
 poderia render %s na casa de leilões
+Vender em leilão
+nenhum preço lido ainda
+Vender a um vendedor
+Criar
+um colecionável: fique com ele se quiser
+nada indica que você precise dele
+você marcou como lixo
 só os seus estão à venda: pelo preço dos seus, nunca abaixo
 5% abaixo do menor, para uma venda rápida
 o mercado está incomumente baixo hoje: preço perto do usual, para esperar compradores
@@ -404,7 +414,6 @@ Requer nível
 Empilha até
 ID do item
 ainda não visto
-nenhum
 lixo
 mantido
 banco
@@ -816,6 +825,70 @@ O layout do jogo agora é '%s'.
 O layout do jogo ficou como estava.
 suas configurações como uma linha de texto, para guardar ou compartilhar
 pega configurações de uma linha de texto feita com /cchud export
+%s está à vista agora.
+%s já está à vista.
+No máximo %d bônus seus: remova um primeiro.
+Nenhum feitiço %d neste jogo.
+Esse bônus não está à vista.
+%s não está mais à vista.
+Os padrões de %s voltaram.
+Bônus de %s importados: %d seus, %d padrões desligados.
+Isso não é uma lista de bônus.
+Voltar aos padrões de %s? Seus %d bônus também são removidos, a menos que você os mantenha. Exporte a lista antes para guardar uma cópia.
+Redefinir tudo
+Manter os meus
+À vista: %s
+Nada está à vista.
+Nome ou número de feitiço de um bônus
+Digite o nome como o jogo mostra, ou o número do feitiço, e pressione Adicionar.
+Adicionar
+Redefinir a classe
+devolve os bônus com que sua classe começa; os seus são removidos, a menos que você escolha mantê-los
+Exportar lista
+Copie esta linha (Ctrl+C) para guardar ou compartilhar a lista.
+a lista da sua classe como uma linha de texto, para guardar ou compartilhar
+Importar lista
+usa uma lista feita com Exportar lista: ela substitui a lista da classe para a qual foi feita
+Cole uma linha de lista na caixa e pressione Importar lista.
+Remover
+Em você agora, pressione um para mantê-lo à vista:
+À vista para: %s
+Trazer de volta
+(seu)
+Adicionado por você. Redefinir a classe o remove.
+Fora de combate, os bônus em você aparecem aqui para adicionar com um toque.
+Seu próximo feitiço não custa mana: use Fogo Estelar, ou outro caro.
+Seu próximo feitiço é lançado mais rápido: um bom momento para Fogo Estelar.
+Ira acerta mais forte por um tempo: lance Ira.
+Fogo Estelar acerta crítico com mais frequência por um tempo: lance Fogo Estelar.
+Seu próximo feitiço não custa mana: use o mais caro.
+Seu próximo Ignimpacto é instantâneo.
+Lança de Gelo acerta como se o alvo estivesse congelado.
+Mísseis Arcanos é mais rápido e não custa mana.
+Sua próxima Punição ou Cura Relâmpago é instantânea e grátis.
+Seu próximo feitiço não custa mana e acerta crítico com mais frequência.
+Seu próximo feitiço é lançado mais rápido.
+Seus próximos dois feitiços de dano custam menos mana.
+Seu próximo feitiço de dano é crítico com certeza e não custa mana.
+Suas próximas curas são lançadas mais rápido ou acertam crítico com mais frequência.
+Explosão de Lava está pronta, e instantânea.
+Sua próxima Seta Sombria é instantânea.
+Sua próxima Seta Sombria ou Incinerar é instantânea.
+Incinerar e Fogo da Alma ficam mais fortes e rápidos por alguns lançamentos.
+Seus próximos feitiços de Destruição são lançados mais rápido.
+Seu próximo Clarão de Luz ou Exorcismo é instantâneo.
+Sua próxima Luz Sagrada ou Clarão de Luz é lançada mais rápido.
+Seu próximo Tiro Arcano ou Tiro Explosivo não custa nada e não tem recarga.
+Seus ataques à distância ficam mais rápidos por um tempo.
+Seu próximo Tiro Mirado, Tiro Arcano ou Tiro de Quimera acerta mais forte.
+Seu próximo Golpe Sinistro, Punhalada, Emboscada ou Hemorragia acerta crítico com mais frequência.
+Seu próximo Golpe Sinistro, Punhalada, Emboscada ou Eviscerar é crítico com certeza.
+Executar pode ser usado seja qual for a vida do alvo.
+Sua próxima Batida é instantânea.
+Batida de Escudo está pronta e não custa raiva.
+Sobrepujar pode ser usado.
+manter um bônus à vista: ele é anunciado em dourado enquanto dura (sem nome: a lista)
+deixar de manter um bônus à vista
 O HUD está ativo, com controle e com mouse e teclado. Suas opções: Opções > AddOns > ControllerCam > HUD, ou /cchud.
 Só a câmera: o HUD descansa e a interface do jogo fica como estava. /cchud on o ativa.
 O jogo não tem espaço para outro layout seu, então '%s' não foi adicionado. Seus layouts são mantidos: apague um no Modo de Edição e depois /cchud setup.
@@ -1356,6 +1429,8 @@ Abatido!
 Bateu! Vidas restantes: %d
 Preso na rede! Vidas restantes: %d
 Chamuscado! Vidas restantes: %d
+Um zepelim do seu lado: uma vida a mais!
+Um zepelim do seu lado: redes espalhadas por %d segundos!
 Rodada %d
 %s está no máximo
 Faltam %d de ouro de voo para isso
@@ -1371,13 +1446,14 @@ O zepelim deles vai embora
 Uma rede no zepelim do seu lado
 O zepelim deles caiu! +%d
 O draco foge! +%d
-%s bater as asas  ·  desvie de copas das árvores, zepelins, redes e fogo
-%s pegue cavaleiros com a rede por ouro de voo  ·  %s grande altitude
+%s bater as asas  ·  desvie de copas das árvores, redes, fogo e zepelins: os do seu lado são amigos
+%s pegue cavaleiros com a rede por ouro de voo  ·  analógico esquerdo: para a frente e para trás  ·  %s grande altitude
 Conclua uma rodada para guardar o ouro dela: abatido, ele se perde  ·  %s %s melhorias
 %s %s %d: %s, %d de ouro
 %s próxima
 %d de ouro para gastar
 Fácil
+Redes espalhadas
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar de novo desde a rodada 1
@@ -1437,7 +1513,7 @@ Pontos que você conhece neste mapa: %d. O mais próximo fica a %d metros.
 Pontos que você conhece: %d, a maioria em %s.
 Pelo que se diz, de humanoides de nível %d a %d aproximadamente.
 Nenhum lugar anotado ainda. Saqueie um, e o guia vai lembrar onde.
-Há feras por toda parte: nenhum lugar é o melhor.
+Há feras em toda parte, então nenhum lugar é o melhor.
 Ninguém contou ao guia onde. Colete um, e ele vai lembrar do lugar.
 %d no banco
 %d nos seus outros personagens
@@ -1454,7 +1530,7 @@ Coletar: %s cada
 Criar: %s acima dos materiais
 Vendem por %s cada: cerca de %s pelo lote, depois da taxa da casa.
 Vende por %s cada na casa de leilões.
-Um preço por unidade, não ouro por hora: a rapidez com que eles vêm é você quem descobre.
+Estes são preços por unidade. Quanto você coleta em uma hora depende de você.
 depois da taxa da casa
 Criado com a sua perícia %s.
 Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
@@ -1479,9 +1555,9 @@ Chefe
 Masmorra
 Campo de batalha
 Arena
-Tinta derramada apagou esta parte.
+Alguém derramou tinta sobre esta parte.
 Alguém rabiscou por cima desta parte e desenhou um murloc na margem.
-Esta parte está borrada demais para ler, como se tivesse sido escrita na chuva.
+Esta página molhou e a tinta escorreu.
 A marca de uma caneca de chá cobre esta parte.
 Esta parte está selada com cera, para ser aberta mais tarde.
 As páginas aqui estão grudadas. Melhor não perguntar com o quê.
@@ -1510,7 +1586,7 @@ Carregava, de %d que você saqueou: %s
 Tirado do seu corpo: %s
 Vista pela última vez
 Onde vive
-%s lê o resto da história deles.
+%s Próxima página
 Conhecidas: %d, %d por completo
 Mostrando: %s
 tudo
@@ -1529,7 +1605,7 @@ Você veio aqui pela primeira vez em %s, no nível %d.
 Você veio aqui pela primeira vez em %s.
 Visitado uma vez
 Visitado %d vezes
-Ainda não visitado por este personagem: o que há aqui, seus outros aprenderam.
+Este personagem ainda não esteve aqui. Seus outros personagens encontraram o que está listado.
 Criaturas aqui: nível %d
 Criaturas aqui: nível %d a %d
 Trabalhos feitos aqui: %d
@@ -1553,7 +1629,7 @@ agora conhecido: %s
 Aprendido em %s por %s.
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
-Nada aprendido ainda. Lute, colete e viaje: o diário se preenche enquanto você joga.
+Nada aprendido ainda. O diário vai se preenchendo enquanto você luta, coleta e viaja.
 Diário
 Bestiário
 Fauna
@@ -1566,7 +1642,7 @@ Itens
 Dinheiro
 ao alcance da sua perícia
 coletado por você
-Pelo que se diz: o que os coletores contam do velho mundo. O que você mesmo coleta corrige isso.
+Por ouvir dizer é o que os coletores contam do velho mundo. O guia corrige isso com o que você mesmo coleta.
 Onde
 Página
 Clique na página para virá-la, clique direito para voltar
@@ -1580,7 +1656,7 @@ Detalhes
 Por preço
 Ative primeiro a lista de coleta nas opções do HUD.
 O guia de campo não tem nada com esse nome.
-O Guia de campo fica sob o menu do jogo: peixes, ervas, minérios e couros, onde cada um é encontrado e o que rende. Ou dê a ele um botão próprio nas teclas de atalho do jogo.
+O Guia de Campo fica no menu do jogo. Ele lista peixes, ervas, minério e peles, onde encontrar cada um e o que dá lucro. Você também pode dar a ele um botão próprio nas teclas de atalho do jogo.
 O guia de campo ocupa a tela
 o guia de campo abre na tela inteira, desenhado maior; desligado, é uma janela sobre cerca de dois terços da tela
 Texto do guia de campo em tela cheia
@@ -1660,6 +1736,9 @@ No seu registro de missões
 Pronta para entregar
 Entregar a %s
 Ainda não aceita
+Em andamento: %s (%d de %d) está no seu registro de missões
+Começa com %s (1 de %d)
+Próxima: %s (%d de %d)
 Depois de %s
 A partir do nível %d
 Concluídas: %d
@@ -1674,14 +1753,17 @@ Nenhuma missão conhecida ainda.
 Missões: %d no seu registro, %d ainda não aceitas
 Ocultar o registro
 Registro da masmorra
+Marcar a próxima missão
 Ala
 Andar
-Marcar a próxima missão
 Clique para ver o mapa
 Masmorras na lista de mapas do jogo (experimental)
 experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise
 Missão %d
+[%d] %s
 Começa com um item: %s
+Fale com %s em %s para começar a sequência
+Fale com %s para começar a sequência
 De %s, %s
 De %s
 Começa em %s
@@ -1792,6 +1874,7 @@ Usual
 À venda: %d leilões, %d itens
 %s cada, %s por todos os %d
 Você anunciou %d aqui, %d leilões vendidos
+Melhor
 Nenhum preço conhecido: leia a Casa de Leilões primeiro.
 %d voltaram sem vender
 Nada nas suas bolsas para vender aqui.

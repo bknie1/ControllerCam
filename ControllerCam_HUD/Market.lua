@@ -291,6 +291,13 @@ function M.ChangeText(by, share)
     return (by > 0 and GREEN or RED) .. sign .. ns.Money(math.abs(by)) .. " (" .. sign .. pct .. "%)|r"
 end
 
+-- The same, short, for the auction line under a tooltip: "+25%" green, "-8%" red, "0%" grey
+function M.ShareText(by, share)
+    if by == 0 then return GREY .. "0%|r" end
+    local pct = math.floor(math.abs(share) * 100 + 0.5)
+    return (by > 0 and GREEN or RED) .. (by > 0 and "+" or "-") .. pct .. "%|r"
+end
+
 -- Where the price closed on each of the last `count` (14) days you read it, oldest first: the small line
 -- beside the change, under an item's tooltip
 function M.Closes(id, count)
@@ -301,14 +308,18 @@ end
 
 function M.Lines(id)
     local lines = {}
-    if ns.db.vendorPrice then
+    local verdict, more, want
+    if ns.db.auctionVerdict then verdict, more, want = M.Verdict(id) end
+    if ns.db.vendorPrice and not verdict then                 -- (with advice: its scorecard has the vendor's price)
         local each, stack = M.Vendor(id)
         if each then lines[#lines + 1] = { L["Vendor"], Price(each, stack) } end
     end
     if ns.db.auctionVerdict then
-        local verdict, more, want = M.Verdict(id)
         if verdict then
-            lines[#lines + 1] = { L["Best"], M.BestText(verdict, more, want) }
+            -- what each way of using it is worth, the advice's own first (M.Scorecard)
+            for _, r in ipairs(M.Scorecard(id, verdict, more, want, nil, true)) do
+                lines[#lines + 1] = { r[1], r[2] .. (r.note and (GREY .. "  " .. r.note .. "|r") or "") }
+            end
             -- where the recipe it is kept for is learned (Recipes.lua)
             for _, text in ipairs(verdict == "keep" and type(want) == "table" and want.lines or {}) do
                 lines[#lines + 1] = { "", GREY .. text .. "|r" }
@@ -362,15 +373,16 @@ function M.CostLines(id)
     return out
 end
 
--- The panel under an item's tooltip: narrow, one line each, read top to bottom; the prices first (what a merchant
--- asks for it, when it is one of theirs), the advice apart, its keyword and its gain picked out:
+-- The panel under an item's tooltip: narrow, one line each, read top to bottom. The advice first, its keyword and
+-- its gain picked out and its reason under it; after a small gap the facts (what a merchant asks for it, when it
+-- is one of theirs; the prices; the change since your last visit with its graph; how many you hold):
+--   Auction for +46s 25c  80% chance of sale
+--   lighter armor than you wear
+--
 --   Cost: 45s
 --   Vendor: 12s 50c
---   Auction: 75s (2 hours ago)
---
---   Recommendation:
---   Auction for +46s 25c
---   80% chance of sale
+--   Auction: 75s (2 hours ago)  +8%  ~~~
+--   You: Bag x2  ·  Sol x1
 local GOLD, GAIN = "|cffffd100", "|cff6fe06a"
 local function Labelled(label, value) return { GREY .. label .. ":|r " .. value } end
 
@@ -461,8 +473,7 @@ function M.CraftValue(id, bound)
 end
 
 -- The advice, in lines of its own: { { text }, ... }; under it, for a material, what it is worth crafted
-function M.Advice(verdict, more, want, id)
-    local lines = M.AdviceOnly(verdict, more, want, id)
+local function AdviceTail(lines, verdict, want, id)
     for _, text in ipairs(M.LaterLines(id, verdict, want)) do lines[#lines + 1] = { GREY .. text .. "|r" } end
     if verdict ~= "quest" and verdict ~= "equip" and verdict ~= "disenchant" then
         local c = (type(want) == "table" and want.value) or M.CraftValue(id)
@@ -470,6 +481,39 @@ function M.Advice(verdict, more, want, id)
         if head then lines[#lines + 1] = { head } end
         if detail then lines[#lines + 1] = { GREY .. detail .. "|r" } end
         if stale then lines[#lines + 1] = { GREY .. stale .. "|r" } end
+    end
+    return lines
+end
+
+function M.Advice(verdict, more, want, id)
+    return AdviceTail(M.AdviceOnly(verdict, more, want, id), verdict, want, id)
+end
+
+-- The advice under an item's tooltip: its scorecard (M.Scorecard), the best way first in gold, with no
+-- "Recommendation:" over it; under it one line more: what a merchant sells it for (it caps what buyers pay),
+-- else, away from a vendor, the first of the advice's details (where a recipe is learned, the crafted
+-- comparison). The vendor's price is left out with "Vendor price in tooltips" off, unless it is the best way.
+-- All of it is in the Item details window (ItemInfo.lua).
+function M.TipAdvice(verdict, more, want, id, atVendor)
+    local lines, note = {}, nil
+    for _, r in ipairs(M.Scorecard(id, verdict, more, want)) do
+        if r.kind ~= "vendor" or r.best or ns.db.vendorPrice then
+            lines[#lines + 1] = { r[1], r[2] }
+            note = note or r.note
+        end
+    end
+    if note then
+        lines[#lines + 1] = { GREY .. note .. "|r" }
+    elseif not atVendor then
+        local w, more_, most = type(want) == "table" and want or {}, {}, 1
+        if verdict == "skill" then                  -- what it is made into, the recipes with the window's arrows
+            local all = M.AdviceOnly(verdict, more, want, id)
+            for i = 3, #all do more_[#more_ + 1] = all[i] end
+            most = 2
+        end
+        for _, t in ipairs(verdict == "keep" and w.lines or {}) do more_[#more_ + 1] = { GREY .. t .. "|r" } end
+        AdviceTail(more_, verdict, want, id)
+        for i = 1, math.min(most, #more_) do lines[#lines + 1] = more_[i] end
     end
     return lines
 end
@@ -528,33 +572,42 @@ function M.AdviceOnly(verdict, more, want, id)
     return lines
 end
 
--- The tooltip panel's two parts: the prices, and the advice
+-- The tooltip panel's two parts: the prices, and the advice. Short, one line each (2026-12-05: the panel was
+-- "often very crowded, hard to read", most of all at a vendor): the change since your last visit goes on the
+-- auction line, and its graph beside it; what making it costs, on one line. At a vendor, only what a sale or a
+-- purchase there turns on (what it costs, a vendor's and the auction house's price, the graph where the price
+-- moved).
 function M.TipLines(id, tooltip)
     local prices, advice = {}, {}
+    local atVendor = (ns.Vendor and ns.Vendor.merchantOpen) and true or false
     local cost, count = M.MerchantCost(tooltip)
     if cost then
         prices[#prices + 1] = Labelled(L["Cost"], ns.MoneyColored(cost) .. (count > 1 and (GREY .. " x" .. count .. "|r") or ""))
     end
-    if ns.db.vendorPrice then
+    local verdict, more, want
+    if ns.db.auctionVerdict then verdict, more, want = M.Verdict(id) end
+    if ns.db.vendorPrice and not verdict then                 -- (with advice: its scorecard says it)
         local each = M.Vendor(id)
         if each then prices[#prices + 1] = Labelled(L["Vendor"], ns.MoneyColored(each)) end
     end
     if ns.db.auctionPrice then
         local each, t = M.Auction(id)
-        if each then prices[#prices + 1] = Labelled(L["Auction"], ns.MoneyColored(each) .. GREY .. " (" .. Ago(t) .. ")|r") end
-        -- where it went from your visit before last to your last, and the line of its last visits beside it
-        local by, share = M.Change(id)
-        if each and by then
-            local line = Labelled(L["Since your last visit"], M.ChangeText(by, share))
-            line.graph = M.Closes(id, 14)
+        if each then
+            -- where it went from your visit before last to your last, and the line of its last visits beside it
+            local text = ns.MoneyColored(each) .. GREY .. " (" .. Ago(t) .. ")|r"
+            local by, share = M.Change(id)
+            if by then text = text .. "  " .. M.ShareText(by, share) end
+            local line = Labelled(L["Auction"], text)
+            if by and not (atVendor and by == 0) then line.graph = M.Closes(id, 14) end
             prices[#prices + 1] = line
         end
     end
-    for _, l in ipairs(M.CostLines(id)) do prices[#prices + 1] = Labelled(l[1], l[2]) end
-    if ns.db.auctionVerdict then
-        local verdict, more, want = M.Verdict(id)
-        if verdict then advice = M.Advice(verdict, more, want, id) end
+    if not atVendor then
+        local parts = {}
+        for _, l in ipairs(M.CostLines(id)) do parts[#parts + 1] = GREY .. l[1] .. ":|r " .. l[2] end
+        if #parts > 0 then prices[#prices + 1] = { table.concat(parts, "   ") } end
     end
+    if verdict then advice = M.TipAdvice(verdict, more, want, id, atVendor) end
     return prices, advice
 end
 
@@ -984,6 +1037,11 @@ function M.Verdict(id, bound)
     if craft then return "craft", math.floor(craft.each - own + 0.5), craft end   -- worth more made into something
     local more, how = M.Fetches(id, bound)
     if more then
+        if M.Novelty(id) then                       -- a pet, a mount, a toy, a holiday thing: sold, not kept unsure
+            how = how or {}
+            how.why, how.plain, how.novelty = L["collectors look for these at the auction house"], true, true
+            return "auction", more, how
+        end
         if M.KeepWhenUnsure() then return M.Unsure(id, more, how) end
         return "auction", more, how
     end
@@ -1041,6 +1099,96 @@ function M.Fetches(id, bound)
         return math.floor(expect - v + 0.5), { chance = p, deposit = M.Deposit(id) }
     end
     return nil
+end
+
+-- A collectible: a companion pet, a mount, a holiday thing (Miscellaneous: 2, 5, 3) or a toy. One more of these
+-- is for sale like any goods (2026-12-05: the user's Ancona Chicken sat in their bags as "Keep"; "novelty items
+-- are often of auction value").
+M.NOVELTY = { [2] = true, [3] = true, [5] = true }
+function M.Novelty(id)
+    local get = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if get then
+        local ok, _, _, _, _, _, classID, subclassID = pcall(get, id)
+        if ok and classID == 15 and M.NOVELTY[subclassID or -1] then return true end
+    end
+    if C_ToyBox and C_ToyBox.GetToyInfo then
+        local ok, toy = pcall(C_ToyBox.GetToyInfo, id)
+        if ok and toy ~= nil and not ns.IsSecret(toy) then return true end
+    end
+    return false
+end
+
+-- What one is expected to bring at the auction house at `price`: sold (its chance) for the price after the
+-- house's cut, or not, the deposit lost and a vendor paid after all (as M.Fetches reckons it)
+function M.Expected(id, price, chance)
+    local v = M.Vendor(id) or 0
+    return chance * price * CUT + (1 - chance) * (v - M.Deposit(id))
+end
+
+---------------------------------------------------------------------------
+-- What each way of using an item is worth, side by side (2026-12-05: "rate item value and show how something
+-- adds up as a keep, vendor, auction"). The advice's own way first, its name in gold; the others after it:
+--   Sell at auction    ~37s  40% likely to sell     (expected, after the cut, the chance and a lost deposit)
+--   Sell to a vendor   25c
+--   Keep               a collectible: keep it if you want it      (why it is kept, or why not)
+-- with Disenchant or Craft where one of yours would rather. Each, for one (stack: the vendor's price for a
+-- stack too). Returns { { label, text, kind =, best =, note = } }; note: what a merchant sells it for, which no
+-- buyer at the auction house pays more than.
+---------------------------------------------------------------------------
+function M.Scorecard(id, verdict, more, want, bound, stack)
+    local rows = {}
+    if not verdict then return rows end
+    local w = type(want) == "table" and want or {}
+    local money = ns.MoneyColored
+    local grey = M.Quality(id) == 0
+    local function add(kind, label, text, note) rows[#rows + 1] = { label, text, kind = kind, note = note } end
+    if not bound and not grey then
+        local price = M.Auction(id)
+        if price then
+            local chance = (verdict == "auction" and w.chance) or M.SellChance(id) or M.CHANCE
+            local expect = math.max(0, math.floor(M.Expected(id, price, chance) + 0.5))
+            local shop = M.MerchantPrice(id)
+            add("auction", L["Sell at auction"], "~" .. money(expect) .. GREY .. "  "
+                .. L["%d%% likely to sell"]:format(math.floor(chance * 100 + 0.5)) .. "|r",
+                shop and L["a merchant sells it for %s"]:format(ns.Money(math.floor(shop + 0.5))) or nil)
+        elseif verdict ~= "quest" and not M.ReadLately() and (M.Novelty(id) or (M.Quality(id) or 0) >= 2) then
+            -- (a collectible, or gear: worth a look. Read lately and none up: the house doesn't sell it)
+            add("auction", L["Sell at auction"], GREY .. L["no price read yet"] .. "|r")
+        end
+    end
+    local each, size = M.Vendor(id)
+    if each then add("vendor", L["Sell to a vendor"], stack and Price(each, size) or money(each)) end
+    if verdict == "disenchant" then
+        add("disenchant", L["Disenchant"], (w.value and ("~" .. money(math.floor(w.value + 0.5)) .. "  ") or "")
+            .. GREY .. ns.Professions.Words(want) .. "|r")
+    elseif verdict == "craft" then
+        add("craft", L["Craft"], (w.each and (money(math.floor(w.each + 0.5)) .. "  ") or "")
+            .. GREY .. ns.Professions.Words(want) .. "|r")
+    end
+    local keeps = verdict == "keep" or verdict == "quest" or verdict == "equip" or verdict == "skill"
+    if keeps or not grey then
+        local label, text = L["Keep"], nil
+        if verdict == "quest" then text = L["Quest: %s"]:format(ns.Quests.WantText(want))
+        elseif verdict == "equip" then label, text = L["Equip"], M.SpecWords(want) or L["better than what you wear"]
+        elseif verdict == "skill" then text = L["Skill-up: %s"]:format(ns.Professions.Words(want))
+        elseif verdict == "keep" and w.unsure then
+            text = M.Novelty(id) and L["a collectible: keep it if you want it"] or L["nothing says you need it"]
+        elseif verdict == "keep" then text = M.SpecWords(want) or w.why or L["you use it"]
+        elseif w.novelty then text = L["a collectible: keep it if you want it"]
+        elseif ns.db.sell and ns.db.sell.junk[id] then text = L["you marked it as junk"]
+        elseif w.plain and w.why then text = w.why
+        else text = L["nothing says you need it"] end
+        add("keep", label, keeps and text or (GREY .. text .. "|r"))
+    end
+    local best = (verdict == "auction" or verdict == "vendor" or verdict == "disenchant" or verdict == "craft")
+        and verdict or "keep"
+    local out = {}
+    for _, r in ipairs(rows) do
+        if r.kind == best then r.best = true; out[#out + 1] = r end
+    end
+    for _, r in ipairs(rows) do if not r.best then out[#out + 1] = r end end
+    for _, r in ipairs(out) do r[1] = (r.best and GOLD or GREY) .. r[1] .. "|r" end
+    return out
 end
 
 ---------------------------------------------------------------------------

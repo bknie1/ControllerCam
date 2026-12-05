@@ -34,7 +34,7 @@ CHAT_AT = ("zeppelin", "boat", "tram")
 # the field guide's lore of the peoples you fight (ControllerCam_HUD_Guide/BestiaryLore.lua): a paragraph a part,
 # six parts a kin (its people's and its own together)
 LORE_FILE = os.path.join(ROOT, "ControllerCam_HUD_Guide", "BestiaryLore.lua")
-LORE_LEN, LORE_PARTS = (300, 900), 6          # (a bestiary part: a real paragraph, five to eight sentences)
+LORE_LEN, LORE_PARTS = (250, 900), 6          # (a bestiary part: a real paragraph, four to eight sentences)
 # class voices: the moments a class has (said and thought), besides the occasions every voice has
 CLASS_OCC = ("trainer", "learned", "hard", "pet", "form", "totem", "seal")
 CLASSES = ("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID")

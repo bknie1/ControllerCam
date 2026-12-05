@@ -24,6 +24,8 @@ Benefici in esaurimento
 un beneficio che lanci su te stesso (un Sigillo, Scudo Sacro, un urlo o uno scudo) viene annunciato con i tuoi tempi di recupero quando sta per finire, e in rosso appena svanisce, anche se consumato prima
 Accumuli al massimo
 quando un tuo beneficio che si accumula è al massimo (Echo of Command del paladino a tre, Arma del Maelstrom dello sciamano a cinque), viene annunciato in oro in cima ai tuoi avvisi di recupero e in combattimento resta lì finché non lo spendi
+Benefici sott'occhio
+un tuo beneficio che chiede di agire (Lancio Libero del druido) viene annunciato in oro in cima ai tuoi avvisi di recupero finché è attivo, e in combattimento resta lì finché non viene consumato o svanisce. Ogni classe parte con alcuni, e puoi aggiungere i tuoi
 Grandi momenti
 una raffica viene fissata grande e dorata al centro dello schermo: critici uno dopo l’altro, ciascuno entro un secondo dal precedente (un doppio colpo, Giudizio e Colpo Sacro insieme), con ciò che hanno fatto insieme (al massimo due volte per combattimento)
 Vibrazione: le tue abilità chiave
@@ -234,6 +236,7 @@ prende denaro e oggetti da ogni lettera della cassetta postale aperta (di nuovo 
 Borsa
 Banca
 Tu
+nessuno
 La banca di questo client non si può riordinare da qui.
 Questo client non ha l'ordinamento delle borse.
 Banca riordinata.
@@ -256,7 +259,6 @@ adesso
 %d ore fa
 %d giorni fa
 Venditore
-Meglio
 Ricette
 Asta
 Dalla tua ultima visita
@@ -325,8 +327,16 @@ lo usi
 unico, e tuo
 Miglioramento per %s
 il migliore del suo tipo che porti
+i collezionisti cercano questi oggetti alla casa d'aste
 tenuto: niente dice che sia robaccia
 potrebbe fruttare %s alla casa d'aste
+Vendi all'asta
+nessun prezzo ancora letto
+Vendi a un mercante
+Crea
+un oggetto da collezione: tienilo se lo vuoi
+niente indica che ti serva
+l'hai segnato come cianfrusaglia
 ci sono solo le tue: al prezzo delle tue, mai sotto
 5% in meno del più basso, per una vendita rapida
 il mercato oggi è insolitamente basso: prezzo vicino al solito, per aspettare i compratori
@@ -404,7 +414,6 @@ Richiede livello
 Si impila fino a
 ID oggetto
 non ancora visto
-nessuno
 robaccia
 conservato
 banca
@@ -816,6 +825,70 @@ Il layout del gioco ora è '%s'.
 Il layout del gioco è rimasto com'era.
 le tue impostazioni come una riga di testo, da tenere o condividere
 prende le impostazioni da una riga di testo creata con /cchud export
+%s ora è sott'occhio.
+%s è già sott'occhio.
+Al massimo %d benefici tuoi: prima rimuovine uno.
+Nessun incantesimo %d in questo gioco.
+Quel beneficio non è sott'occhio.
+%s non è più sott'occhio.
+I predefiniti di %s sono tornati.
+Benefici per %s importati: %d tuoi, %d predefiniti disattivati.
+Questa non è una lista di benefici.
+Ripristinare i predefiniti di %s? Anche i tuoi %d benefici vengono rimossi, a meno che tu non li tenga. Esporta prima la lista per tenerne una copia.
+Ripristina tutto
+Tieni i miei
+Sott'occhio: %s
+Niente è sott'occhio.
+Nome o numero d'incantesimo di un beneficio
+Scrivi il nome come lo mostra il gioco, o il suo numero d'incantesimo, poi premi Aggiungi.
+Aggiungi
+Ripristina la classe
+rimette i benefici con cui parte la tua classe; i tuoi vengono rimossi, a meno che tu non scelga di tenerli
+Esporta lista
+Copia questa riga (Ctrl+C) per tenere o condividere la lista.
+la lista della tua classe come una riga di testo, da tenere o condividere
+Importa lista
+prende una lista fatta con Esporta lista: sostituisce la lista della classe per cui è stata fatta
+Incolla una riga di lista nella casella, poi premi Importa lista.
+Rimuovi
+Su di te ora, premine uno per tenerlo sott'occhio:
+Sott'occhio per: %s
+Rimetti
+(tuo)
+Aggiunto da te. Ripristina la classe lo rimuove.
+Fuori dal combattimento, i benefici che hai addosso compaiono qui, da aggiungere con una pressione.
+Il tuo prossimo incantesimo non costa mana: fa' che sia Fuoco Stellare, o un altro costoso.
+Il tuo prossimo incantesimo si lancia più in fretta: un buon momento per Fuoco Stellare.
+Ira colpisce più forte per un po': lancia Ira.
+Fuoco Stellare fa critico più spesso per un po': lancia Fuoco Stellare.
+Il tuo prossimo incantesimo non costa mana: fa' che sia il più costoso.
+La tua prossima Pirosfera è istantanea.
+Lancia di Ghiaccio colpisce come se il bersaglio fosse congelato.
+Missili Arcani è più rapido e non costa mana.
+La tua prossima Punizione o Cura Rapida è istantanea e gratuita.
+Il tuo prossimo incantesimo non costa mana e fa critico più spesso.
+Il tuo prossimo incantesimo si lancia più in fretta.
+I tuoi prossimi due incantesimi di danno costano meno mana.
+Il tuo prossimo incantesimo di danno fa critico di sicuro e non costa mana.
+Le tue prossime cure si lanciano più in fretta o fanno critico più spesso.
+Esplosione di Lava è pronta, e istantanea.
+Il tuo prossimo Dardo d'Ombra è istantaneo.
+Il tuo prossimo Dardo d'Ombra o Incenerimento è istantaneo.
+Incenerimento e Fuoco dell'Anima sono più forti e rapidi per qualche lancio.
+I tuoi prossimi incantesimi di Distruzione si lanciano più in fretta.
+Il tuo prossimo Lampo di Luce o Esorcismo è istantaneo.
+La tua prossima Luce Sacra o Lampo di Luce si lancia più in fretta.
+Il tuo prossimo Tiro Arcano o Tiro Esplosivo non costa nulla e non ha tempo di recupero.
+I tuoi attacchi a distanza sono più rapidi per un po'.
+Il tuo prossimo Tiro Mirato, Tiro Arcano o Tiro della Chimera colpisce più forte.
+Il tuo prossimo Colpo Sinistro, Pugnalata, Imboscata o Emorragia fa critico più spesso.
+Il tuo prossimo Colpo Sinistro, Pugnalata, Imboscata o Sventramento fa critico di sicuro.
+Esecuzione si può usare qualunque sia la salute del bersaglio.
+Il tuo prossimo Schianto è istantaneo.
+Schianto con lo Scudo è pronto e non costa ira.
+Sopraffazione si può usare.
+tenere un beneficio sott'occhio: viene annunciato in oro finché è attivo (senza nome: la lista)
+smettere di tenere un beneficio sott'occhio
 L'HUD è attivo, con il controller e con mouse e tastiera. Le sue opzioni: Opzioni > AddOns > ControllerCam > HUD, oppure /cchud.
 Solo telecamera: l'HUD riposa e l'interfaccia del gioco resta com'era. /cchud on lo attiva.
 Il gioco non ha spazio per un altro tuo layout, quindi '%s' non è stato aggiunto. I tuoi layout restano: eliminane uno nella Modalità modifica, poi /cchud setup.
@@ -1356,6 +1429,8 @@ Abbattuto!
 Urto! Vite rimaste: %d
 Preso nella rete! Vite rimaste: %d
 Bruciacchiato! Vite rimaste: %d
+Uno zeppelin della tua fazione: una vita in più!
+Uno zeppelin della tua fazione: reti a ventaglio per %d secondi!
 Round %d
 %s è al massimo
 Ti servono altri %d oro di volo
@@ -1371,13 +1446,14 @@ Il loro zeppelin si allontana
 Una rete sullo zeppelin della tua fazione
 Il loro zeppelin è a terra! +%d
 Il draco fugge! +%d
-%s battere le ali  ·  schiva cime degli alberi, zeppelin, reti e fuoco
-%s cattura cavalieri con la rete per oro di volo  ·  %s alta quota
+%s battere le ali  ·  schiva cime degli alberi, reti, fuoco e zeppelin: quelli della tua fazione sono amici
+%s cattura cavalieri con la rete per oro di volo  ·  levetta sinistra: avanti e indietro  ·  %s alta quota
 Supera un round per mettere al sicuro il suo oro: se ti abbattono, è perso  ·  %s %s potenziamenti
 %s %s %d: %s, %d oro
 %s successivo
 %d oro da spendere
 Facile
+Reti a ventaglio
 %d oro di volo
 Abbattuto al round %d con %d oro di volo
 %s vola di nuovo dal round 1
@@ -1437,7 +1513,7 @@ Punti che conosci su questa mappa: %d. Il più vicino è a %d metri.
 Punti che conosci: %d, la maggior parte in %s.
 Per sentito dire, da umanoidi di livello %d-%d circa.
 Nessun luogo annotato. Saccheggiane uno e la guida ricorderà dove.
-Le bestie sono ovunque: nessun luogo è il migliore.
+Le bestie vivono ovunque, quindi nessun posto è il migliore.
 Nessuno ha detto alla guida dove. Prendine uno, e ricorderà il posto.
 %d in banca
 %d sugli altri tuoi personaggi
@@ -1454,7 +1530,7 @@ Raccogli: %s l'uno
 Crea: %s oltre il costo dei materiali
 Si vendono a %s l'uno: circa %s in tutto, dopo la commissione della casa.
 Si vende a %s l'uno alla casa d'aste.
-Un prezzo per ciascuno, non oro all'ora: quanto in fretta arrivano lo scoprirai tu.
+Questi sono prezzi per un pezzo. Quanti ne raccogli in un'ora dipende da te.
 dopo la commissione della casa
 Creato con la tua abilità %s.
 Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
@@ -1479,9 +1555,9 @@ Boss
 Spedizione
 Campo di battaglia
 Arena
-L'inchiostro versato ha cancellato questa parte.
+Qualcuno ha rovesciato l'inchiostro su questa parte.
 Qualcuno ha scarabocchiato su questa parte e ha disegnato un murloc a margine.
-Questa parte è troppo sbavata per leggerla, come se fosse stata scritta sotto la pioggia.
+Questa pagina si è bagnata e l'inchiostro è colato.
 L'alone di una tazza di tè copre questa parte.
 Questa parte è sigillata con la ceralacca, da aprire più avanti.
 Qui le pagine sono incollate tra loro. Meglio non chiedere con cosa.
@@ -1510,7 +1586,7 @@ Portava, su %d che hai saccheggiato: %s
 Preso dal suo corpo: %s
 Vista l'ultima volta
 Dove vive
-%s legge il resto della loro storia.
+%s Pagina successiva
 Conosciute: %d, %d del tutto
 In mostra: %s
 tutto
@@ -1529,7 +1605,7 @@ Sei arrivato qui la prima volta il %s, al livello %d.
 Sei arrivato qui la prima volta il %s.
 Visitato una volta
 Visitato %d volte
-Non ancora visitato da questo personaggio: ciò che c'è qui l'hanno imparato gli altri tuoi.
+Questo personaggio non è ancora stato qui. Ciò che è elencato l'hanno trovato i tuoi altri personaggi.
 Creature qui: livello %d
 Creature qui: livello da %d a %d
 Lavori svolti qui: %d
@@ -1553,7 +1629,7 @@ ora sai: %s
 Imparato il %s da %s.
 Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
 Apri
-Ancora niente di imparato. Combatti, raccogli e viaggia: il diario si riempie mentre giochi.
+Niente ancora. Il diario si riempie man mano che combatti, raccogli e viaggi.
 Diario
 Bestiario
 Fauna
@@ -1566,7 +1642,7 @@ Oggetti
 Denaro
 alla portata della tua abilità
 raccolto da te
-Per sentito dire: ciò che i raccoglitori raccontano del vecchio mondo. Ciò che raccogli tu lo corregge.
+Per sentito dire indica ciò che i raccoglitori raccontano del vecchio mondo. La guida lo corregge in base a ciò che raccogli tu.
 Dove
 Pagina
 Fai clic sulla pagina per voltarla, clic destro per tornare indietro
@@ -1580,7 +1656,7 @@ Dettagli
 Per prezzo
 Attiva prima la lista di raccolta nelle opzioni dell'HUD.
 La guida da campo non ha niente con quel nome.
-La Guida da campo è sotto il menu di gioco: pesci, erbe, minerali e pelli, dove si trova ciascuno e cosa rende. Oppure dalle un pulsante tutto suo nelle assegnazioni dei tasti del gioco.
+La Guida da campo è nel menu del gioco. Elenca pesci, erbe, minerali e pelli, dove si trova ciascuno e cosa rende. Puoi anche darle un tasto tutto suo nelle assegnazioni dei tasti del gioco.
 La guida da campo riempie lo schermo
 la guida da campo si apre su tutto lo schermo, disegnata più grande; disattivata, è una finestra su circa due terzi dello schermo
 Testo della guida da campo a schermo intero
@@ -1660,6 +1736,9 @@ Nel tuo registro missioni
 Pronta da consegnare
 Da consegnare a %s
 Non ancora presa
+In corso: %s (%d di %d) è nel tuo registro delle missioni
+Inizia con %s (1 di %d)
+Prossima: %s (%d di %d)
 Dopo %s
 Dal livello %d
 Completate: %d
@@ -1674,14 +1753,17 @@ Nessuna missione nota per ora.
 Missioni: %d nel tuo registro, %d non ancora accettate
 Nascondi il registro
 Registro del dungeon
+Segna la prossima missione
 Ala
 Piano
-Segna la prossima missione
 Clicca per la sua mappa
 Spedizioni nell'elenco delle mappe del gioco (sperimentale)
 sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo
 Missione %d
+[%d] %s
 Inizia da un oggetto: %s
+Parla con %s in %s per iniziare la catena
+Parla con %s per iniziare la catena
 Da %s, %s
 Da %s
 Inizia a %s
@@ -1792,6 +1874,7 @@ Solito
 In vendita: %d aste, %d oggetti
 %s l'uno, %s per tutti i %d
 Hai messo in vendita %d qui, %d aste vendute
+Meglio
 Nessun prezzo noto: leggi prima la casa d'aste.
 %d tornati invenduti
 Niente nelle tue borse da vendere qui.

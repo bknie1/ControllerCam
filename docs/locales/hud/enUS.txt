@@ -24,6 +24,8 @@ Buffs wearing off
 a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) calls out with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early
 Stacks at full
 when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it
+Buffs kept in sight
+a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) calls out in gold at the top of your cooldown callouts while it is up, and in a fight stays there until it is spent or fades. Each class starts with a few, and you can add your own
 Big moments
 a burst is pinned big and golden in the middle of the screen: crits landing back to back, each within a second of the last (a double swing, Judgement and Holy Strike together), with what they did together (at most twice a fight)
 Rumble: your key abilities
@@ -234,6 +236,7 @@ take the money and items from every letter in the open mailbox (again to stop)
 Bag
 Bank
 You
+none
 This client's bank cannot be sorted from here.
 This client has no bag sorting.
 Bank sorted.
@@ -256,7 +259,6 @@ just now
 %d hours ago
 %d days ago
 Vendor
-Best
 Recipes
 Auction
 Since your last visit
@@ -325,8 +327,16 @@ you use it
 unique, and yours
 Upgrade for %s
 your best of its kind
+collectors look for these at the auction house
 kept: nothing says it's junk
 could fetch %s at the auction house
+Sell at auction
+no price read yet
+Sell to a vendor
+Craft
+a collectible: keep it if you want it
+nothing says you need it
+you marked it as junk
 only yours are up: asked as yours ask, never under them
 5% under the lowest, for a quick sale
 the market is unusually low today: priced near its usual, to wait for buyers
@@ -404,7 +414,6 @@ Requires level
 Stacks to
 Item ID
 not seen yet
-none
 junk
 kept
 bank
@@ -816,6 +825,70 @@ The game's layout is now '%s'.
 The game's layout was left as it is.
 your settings as one line of text, to keep or share
 take settings from a line of text made by /cchud export
+%s is kept in sight now.
+%s is already kept in sight.
+At most %d buffs of your own: remove one first.
+No spell %d in this game.
+That buff is not kept in sight.
+%s is no longer kept in sight.
+The %s defaults are back.
+Buffs for %s imported: %d of your own, %d defaults off.
+That is not a list of buffs.
+Put the %s defaults back? Your own %d buffs are removed too, unless you keep them. Export the list first to keep a copy.
+Reset all
+Keep mine
+Kept in sight: %s
+Nothing is kept in sight.
+A buff's name or spell number
+Type a buff's name as the game shows it, or its spell number, then press Add.
+Add
+Reset to class defaults
+puts back the buffs your class starts with; your own are removed, unless you choose to keep them
+Export list
+Copy this line (Ctrl+C) to keep or share the list.
+the list for your class as one line of text, to keep or share
+Import list
+takes a list made with Export list: it replaces the list of the class it was made for
+Paste a list line into the box, then press Import list.
+Remove
+On you now, press one to keep it in sight:
+Kept in sight for %s
+Bring back
+(yours)
+Added by you. Reset to class defaults removes it.
+Out of a fight, the buffs on you show here to add with a press.
+Your next spell costs no mana: make it Starfire, or another costly one.
+Your next spell casts faster: a good moment for Starfire.
+Wrath hits harder for a while: cast Wrath.
+Starfire crits more often for a while: cast Starfire.
+Your next spell costs no mana: make it your most costly one.
+Your next Pyroblast is instant.
+Ice Lance hits as if the target were frozen.
+Arcane Missiles is quicker and costs no mana.
+Your next Smite or Flash Heal is instant and free.
+Your next spell costs no mana and is more likely to crit.
+Your next spell casts faster.
+Your next two damage spells cost less mana.
+Your next damage spell is sure to crit and costs no mana.
+Your next heals cast faster or crit more often.
+Lava Burst is ready, and instant.
+Your next Shadow Bolt is instant.
+Your next Shadow Bolt or Incinerate is instant.
+Incinerate and Soul Fire are stronger and quicker for a few casts.
+Your next Destruction spells cast faster.
+Your next Flash of Light or Exorcism is instant.
+Your next Holy Light or Flash of Light casts faster.
+Your next Arcane or Explosive Shot costs nothing and has no cooldown.
+Your ranged attacks are quicker for a while.
+Your next Aimed, Arcane or Chimera Shot hits harder.
+Your next Sinister Strike, Backstab, Ambush or Hemorrhage is more likely to crit.
+Your next Sinister Strike, Backstab, Ambush or Eviscerate is sure to crit.
+Execute can be used whatever the target's health.
+Your next Slam is instant.
+Shield Slam is ready and costs no rage.
+Overpower can be used.
+keep a buff in sight: it calls out in gold while it is up (without a name: the list)
+stop keeping a buff in sight
 The HUD is on, with a controller and with mouse and keyboard. Its options: Options > AddOns > ControllerCam > HUD, or /cchud.
 Camera only: the HUD rests and the game's interface is as it was. /cchud on switches it on.
 The game has no room for another layout of yours, so '%s' was not added. Your layouts are kept: delete one in Edit Mode, then /cchud setup.
@@ -1356,6 +1429,8 @@ Shot down!
 Bumped! Lives left: %d
 Netted! Lives left: %d
 Scorched! Lives left: %d
+Your side's zeppelin: one more life!
+Your side's zeppelin: scatter nets for %d seconds!
 Round %d
 %s is fully upgraded
 %d more flight gold for that
@@ -1371,13 +1446,14 @@ Their zeppelin sails off
 A net on your side's zeppelin
 Their zeppelin is down! +%d
 The drake flees! +%d
-%s flap  ·  dodge treetops, zeppelins, nets and fire
-%s net riders for flight gold  ·  %s high altitude
+%s flap  ·  dodge treetops, nets, fire and zeppelins: your side's are friends
+%s net riders for flight gold  ·  left stick: forward and back  ·  %s high altitude
 Clear a round to bank its gold: shot down, it is lost  ·  %s %s upgrades
 %s %s %d: %s, %d gold
 %s next
 %d gold to spend
 Easy
+Scatter nets
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly again from round 1
@@ -1437,7 +1513,7 @@ Spots you know on this map: %d. The nearest is %d yards off.
 Spots you know: %d, the most of them in %s.
 By repute, off humanoids of about level %d to %d.
 No place noted yet. Loot one, and the guide remembers where.
-Beasts are everywhere: no one place is best.
+Beasts live everywhere, so no one place is best.
 Nobody has told the guide where. Take one, and it will remember the place.
 %d in the bank
 %d on your other characters
@@ -1454,7 +1530,7 @@ Gather: %s each
 Make: %s over its materials
 They sell for %s each: about %s for the lot, after the house's cut.
 Sells for %s each at the auction house.
-A price for each one, not gold by the hour: how fast they come is yours to find out.
+These are prices for one of each. How many you gather in an hour is up to you.
 after the house's cut
 Made with your %s.
 Few prices to go by yet. Visit an auction house, and this page fills in.
@@ -1479,9 +1555,9 @@ Boss
 Dungeon
 Battleground
 Arena
-Spilt ink has blotted out this part.
+Someone spilt ink over this part.
 Someone has scribbled over this part and drawn a murloc in the margin.
-This part is smudged past reading, as if it was written in the rain.
+This page got wet, and the ink has run.
 A ring from a mug of tea sits over this part.
 This part is sealed with wax, to be opened later.
 The pages here are stuck together. Best not to ask with what.
@@ -1510,7 +1586,7 @@ Carried, of %d you looted: %s
 Taken from its body: %s
 Last seen
 Where it lives
-%s reads the rest of their story.
+%s Next Page
 Known: %d, %d of them fully
 Showing: %s
 everything
@@ -1529,7 +1605,7 @@ You first came here %s, at level %d.
 You first came here %s.
 Visited once
 Visited %d times
-Not yet visited by this character: what is here, your others learned.
+This character has not been here yet. Your other characters found what is listed.
 Creatures here: level %d
 Creatures here: level %d to %d
 Jobs done here: %d
@@ -1553,7 +1629,7 @@ now known: %s
 Learned %s by %s.
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
-Nothing learned yet. Fight, gather and travel: the journal fills in as you play.
+Nothing learned yet. As you fight, gather and travel, the journal fills in.
 Journal
 Bestiary
 Fauna
@@ -1566,7 +1642,7 @@ Items
 Money
 within your skill
 taken by you
-By repute: what gatherers say of the old world. What you take yourself sets it right.
+By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
 Where
 Page
 Click the page to turn it, right-click to go back
@@ -1580,7 +1656,7 @@ Details
 By price
 Switch the farm list on first, in the HUD's options.
 The Field Guide has nothing by that name.
-The Field Guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings.
+The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also give it a button of its own in the game's key bindings.
 Field Guide fills the screen
 the Field Guide opens over the whole screen, drawn larger; off, it is a window over about two thirds of the screen
 Field Guide text, filling the screen
@@ -1660,6 +1736,9 @@ In your quest log
 Ready to turn in
 Turn in to %s
 Not taken yet
+Under way: %s (%d of %d) is in your quest log
+Starts with %s (1 of %d)
+Next: %s (%d of %d)
 After %s
 From level %d
 Done: %d
@@ -1674,14 +1753,17 @@ No quests known for it yet.
 Quests: %d in your log, %d not taken yet
 Hide the log
 Dungeon log
+Mark the next quest
 Wing
 Floor
-Mark the next quest
 Click for its map
 Dungeons in the map's own list (experimental)
 experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so
 Quest %d
+[%d] %s
 Starts from an item: %s
+Speak with %s in %s to start the chain
+Speak with %s to start the chain
 From %s, %s
 From %s
 Starts in %s
@@ -1792,6 +1874,7 @@ Usual
 Up: %d auctions, %d items
 %s each, %s for all %d
 You posted %d here, %d auctions sold
+Best
 No price known: read the auction house first.
 %d came back unsold
 Nothing in your bags to sell here.

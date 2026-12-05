@@ -1,4 +1,4 @@
-"""Draws the flight game's textures (FlightGame.lua): a treetop, zeppelins in three liveries, a drake and a cloud (32-bit TGA, power-of-two
+"""Draws the flight game's textures (FlightGame.lua): a treetop, zeppelins in three liveries, a drake, a cloud and a net (32-bit TGA, power-of-two
 sizes) with Pillow, in the flat three-tone look of the HUD's other drawings.
 
     python docs/make_flight_art.py ControllerCam_HUD/Media
@@ -181,3 +181,32 @@ for b in ((8, 28, 52, 58), (30, 12, 76, 54), (60, 18, 102, 56), (86, 30, 122, 58
 a = puff.filter(ImageFilter.GaussianBlur(2.5 * S)).resize((W, H), Image.LANCZOS)
 white = Image.new("L", (W, H), 255)
 save(Image.merge("RGBA", (white, white, white, a)), "cloud")
+
+# net: a round throwing net seen face on, a rope rim, a diamond mesh and weights round the rim; white (tinted in
+# the game: yours pale blue, theirs red), with a thin dark edge so it reads against a bright sky. 64 x 64.
+import math
+W = H = 64
+cx = cy = 32
+R = 26
+rim = sheet(W, H)
+ImageDraw.Draw(rim).ellipse([(cx - R) * S, (cy - R) * S, (cx + R) * S, (cy + R) * S], outline=255, width=int(3 * S))
+inside = blob(sheet(W, H), (cx - R + 1, cy - R + 1, cx + R - 1, cy + R - 1))
+mesh = sheet(W, H)
+d = ImageDraw.Draw(mesh)
+for k in range(-4, 5):                                            # two sets of strands, crossing in diamonds
+    o = k * 14
+    d.line(pts([(cx + o - 40, cy - 40), (cx + o + 40, cy + 40)]), fill=255, width=int(2.2 * S))
+    d.line(pts([(cx + o - 40, cy + 40), (cx + o + 40, cy - 40)]), fill=255, width=int(2.2 * S))
+mesh = ImageChops.multiply(mesh, inside)
+weights = sheet(W, H)
+for i in range(6):
+    a = i * math.pi / 3 + math.pi / 6
+    x, y = cx + R * math.cos(a), cy + R * math.sin(a)
+    blob(weights, (x - 3.2, y - 3.2, x + 3.2, y + 3.2))
+strands = ImageChops.lighter(ImageChops.lighter(rim, mesh), weights)
+net = layer(W, H)
+ink(net, (20, 24, 30), fatter(strands, 0.8))                       # the dark edge
+ink(net, (225, 230, 235), mesh)
+ink(net, (255, 255, 255), rim)
+ink(net, (190, 196, 205), weights)
+save(net.resize((W, H), Image.LANCZOS), "net")

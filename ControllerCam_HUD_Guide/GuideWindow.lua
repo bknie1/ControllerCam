@@ -666,7 +666,7 @@ local function Detail(item)
     end
     local lore = ns.FishLore and ns.FishLore.fish[item.id] or nil
     if hearsay then
-        local said = L["By repute: what gatherers say of the old world. What you take yourself sets it right."]
+        local said = L["By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself."]
         lore = lore and (lore .. "\n\n" .. said) or said
     end
     return table.concat(facts, "\n"), where and table.concat(where, "\n") or nil, lore, where and L["Where"] or nil,
@@ -1243,7 +1243,7 @@ end))
 function W:Tell()
     if ns.db.guideTold then return end
     ns.db.guideTold = true
-    ns.Say(L["The Field Guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings."])
+    ns.Say(L["The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also give it a button of its own in the game's key bindings."])
 end
 
 ns.RegisterCheck(function(row, run, db)

@@ -21,6 +21,10 @@
 --
 -- Only the buffs listed here: plenty of buffs stack without it being news (a paladin's Vengeance), so nothing
 -- is guessed from a count that grows.
+--
+-- The buffs kept in sight (Tracked.lua: a druid's Clearcasting, and any you add) go the same way, as a stack
+-- that is full while it is on you at all: the callout while it is up, pinned in a fight, let go when it is spent
+-- or fades; in a fight that hides it, the game shows it for us (the sieve, with no count to wait for).
 
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local N = ns.Numbers
@@ -32,14 +36,16 @@ local S = { active = false, watch = {}, rows = {}, ever = {},
 ns.Stacks = S
 
 -- Full at this many: the buff's spell, its name in English (should the game not tell the spell's name in your
--- language), how many
-S.KNOWN = {
+-- language), how many, whose. A fifth, true: a buff kept in sight (Tracked.lua), full while it is on you; its
+-- spell may be missing (one of yours known by its name only)
+S.STACKS = {
     { 1311703, "Echo of Command", 3, "PALADIN" },
     { 1311704, "Echo of Righteousness", 3, "PALADIN" },
     { 53817, "Maelstrom Weapon", 5, "SHAMAN" },
     { 344179, "Maelstrom Weapon", 5, "SHAMAN" },
 }
-S.SIEVE = 48                       -- at most this many rows of the sieve (hidden buffs times listed spells)
+S.KNOWN = S.STACKS
+S.SIEVE = 64                       -- at most this many rows of the sieve (hidden buffs times listed spells)
 S.ROWS = 2                         -- at most this many buffs the game shows for us at once
 S.ICON, S.SIZE, S.WIDE = 22, 18, 300
 S.UP = 74                          -- those sit this far over the cooldown callouts' start: clear of their pop
@@ -67,23 +73,58 @@ local function SpellIcon(id)
     return ok and ns.Plain(tex) or nil
 end
 
-local byId, byName
+local byId, byName, tracked, lowered
+local function Class()
+    if not UnitClass then return nil end
+    local ok, _, c = pcall(UnitClass, "player")
+    return ok and type(c) == "string" and not ns.IsSecret(c) and c or nil
+end
+
+-- What is listed now: the stacks (with "Stacks at full" on), and the buffs kept in sight (with that on)
 local function Lists()
-    byId, byName = {}, {}
-    -- the Echoes of other Seals, learned as they were seen on you (below), from sessions before too
-    local have = {}
-    for _, k in ipairs(S.KNOWN) do have[k[1]] = true end
-    for id, name in pairs(ns.db and ns.db.stackEchoes or {}) do
-        if type(id) == "number" and type(name) == "string" and not have[id] then
-            S.KNOWN[#S.KNOWN + 1] = { id, name, 3, "PALADIN" }
+    byId, byName, tracked, lowered = {}, {}, {}, {}
+    local known = {}
+    if ns.db and ns.db.stackFull then
+        for _, k in ipairs(S.STACKS) do known[#known + 1] = k end
+        -- the Echoes of other Seals, learned as they were seen on you (below), from sessions before too
+        local have = {}
+        for _, k in ipairs(S.STACKS) do have[k[1]] = true end
+        for id, name in pairs(ns.db.stackEchoes or {}) do
+            if type(id) == "number" and type(name) == "string" and not have[id] then
+                known[#known + 1] = { id, name, 3, "PALADIN" }
+            end
         end
     end
-    for _, k in ipairs(S.KNOWN) do
-        byId[k[1]] = k[3]
-        byName[k[2]] = k[3]
-        local n = SpellName(k[1])
-        if n then byName[n] = k[3] end
+    if ns.db and ns.db.trackBuffs and ns.Tracked then
+        local class = Class()
+        for _, e in ipairs(ns.Tracked.Watched(class)) do
+            if #e.ids == 0 then known[#known + 1] = { nil, e.name, 1, class, true } end
+            for _, id in ipairs(e.ids) do known[#known + 1] = { id, e.name, 1, class, true } end
+        end
     end
+    S.KNOWN = known
+    for _, k in ipairs(known) do
+        if k[1] then byId[k[1]] = k[3] end
+        byName[k[2]] = k[3]
+        local n = k[1] and SpellName(k[1])
+        if n then byName[n] = k[3] end
+        if k[5] then                                                  -- (one you typed: in any case)
+            if k[1] then tracked[k[1]] = true end
+            tracked[k[2]] = true
+            lowered[k[2]:lower()] = k[3]
+            if n then tracked[n] = true end
+        end
+    end
+end
+
+-- The list of buffs kept in sight changed (Tracked.lua): read again
+function S.Relist() byId = nil end
+
+-- Is this a buff kept in sight (full while it is on you)?
+function S.Tracked(name, id)
+    if not byId then Lists() end
+    return (id and tracked[id]) or (type(name) == "string" and (tracked[name] or lowered[name:lower()]) and true)
+        or false
 end
 
 -- Every Seal leaves an Echo of its own (Echo of Command, Echo of Righteousness...), each a buff with its own
@@ -95,13 +136,13 @@ function S.Learn(id, name)
     if ns.db.stackEchoes[id] then return end
     ns.db.stackEchoes[id] = name
     ns.Note("stacks: learned %s (%d)", name, id)
-    Lists()
+    byId = nil
 end
 
 -- How many stacks is full for this buff; nil for one that isn't listed
 function S.Top(name, id)
     if not byId then Lists() end
-    return byId[id] or byName[name]
+    return (id and byId[id]) or byName[name] or (type(name) == "string" and lowered[name:lower()]) or nil
 end
 
 -- A listed buff, asked for by its spell: the effect (its details may be ones we can't look at), or nil.
@@ -117,7 +158,8 @@ local function BySpell(id, name)
     local A, could, fighting = C_UnitAuras, false, nil
     for _, way in ipairs(S.WAYS) do
         local f = A and A[way[1]]
-        if f and (way[1] ~= "GetAuraDataBySpellName" or name) then
+        local byName = way[1] == "GetAuraDataBySpellName"
+        if f and ((byName and name) or (not byName and id)) then
             local ok, a = pcall(way[2], f, id, name)
             if not ok then
                 S.tally.refused = S.tally.refused + 1
@@ -274,12 +316,13 @@ local function Take(key, top, a, id, here)
     here[key] = true
     local count = Num(a.applications)
     w.top, w.aura, w.id = top, a, id or w.id
+    w.tracked = S.Tracked(key, id)
     w.icon = Num(a.icon) or ns.Plain(a.icon) or w.icon or (id and SpellIcon(id))
-    if count == nil and w.count ~= nil then
+    if count == nil and w.count ~= nil and not w.tracked then
         ns.Note("stacks: the game keeps %s's count to itself now (it shows it for us once full)", w.name)
     end
     w.count = count
-    local full = count and count >= top or false
+    local full = w.tracked or (count and count >= top) or false
     if full and not w.full then
         w.fresh = true                                               -- just filled: it calls out
         ns.Note("stacks: %s is full at %d", w.name, count)
@@ -299,7 +342,7 @@ local function Read()
     if not byId then Lists() end
     local here, asked, found = {}, true, {}
     for _, k in ipairs(S.KNOWN) do
-        local a, could = BySpell(k[1], SpellName(k[1]) or k[2])
+        local a, could = BySpell(k[1], (k[1] and SpellName(k[1])) or k[2])
         if not could then asked = false end
         if a then
             found[k[2]] = true
@@ -309,7 +352,7 @@ local function Read()
                 local count = Take(name, k[3], a, k[1], here)
                 T.found = T.found + 1
                 if fighting then T.foundFight = T.foundFight + 1 end
-                if count == nil then T.secret = T.secret + 1 end
+                if count == nil and not k[5] then T.secret = T.secret + 1 end
             end
         end
     end
@@ -373,6 +416,10 @@ local function Read()
             if fighting then ev.fight = true end
             if #said < 12 then said[#said + 1] = ("%s (%d) %s"):format(name, id, count and tostring(count) or "?") end
             if not byId[id] and name:find("^Echo of ") then S.Learn(id, name) end
+            if not byId then Lists() end
+            -- a buff kept in sight read under a number its list did not have: learned (Tracked.lua)
+            if not byId[id] and S.Tracked(name) and ns.Tracked then ns.Tracked.Seen(name, id) end
+            if not byId then Lists() end
             local top = S.Top(name, id)
             if top and not asked and not here[name] then Take(name, top, a, id, here) end
         else
@@ -408,7 +455,7 @@ S.fires = {}
 -- Whose colours a listed buff burns in
 function S.Flame(id, name)
     for _, k in ipairs(S.KNOWN) do
-        if k[1] == id or k[2] == name then return S.FLAMES[k[4]] or S.FLAMES.PALADIN end
+        if (id and k[1] == id) or k[2] == name then return S.FLAMES[k[4]] or S.FLAMES.PALADIN end
     end
     return S.FLAMES.PALADIN
 end
@@ -576,7 +623,7 @@ end
 local function Draw()
     local hidden = {}
     for _, w in ipairs(Sorted()) do
-        if w.count == nil and #hidden < S.ROWS then hidden[#hidden + 1] = w end
+        if w.count == nil and not w.tracked and #hidden < S.ROWS then hidden[#hidden + 1] = w end
     end
     for i = 1, math.max(#S.rows, #hidden) do
         local w = hidden[i]
@@ -656,24 +703,28 @@ local function Hand(bar, from, to, v)
 end
 
 local function Sieve()
-    local n, class = 0, nil
-    if UnitClass then
-        local ok, _, c = pcall(UnitClass, "player")
-        if ok and type(c) == "string" and not ns.IsSecret(c) then class = c end
-    end
+    local n, class = 0, Class()
     local T = S.tally
+    -- each buff its own height, so two that show at once stand one over the other (which of the rows shows
+    -- can't be known here: that is the point of them)
+    local slots, slotOf = 0, {}
     for _, k in ipairs(S.KNOWN) do
-        if not S.found[k[2]] and (not class or not k[4] or k[4] == class) then
+        if k[1] and not S.found[k[2]] and (not class or not k[4] or k[4] == class) then
+            if not slotOf[k[2]] then slotOf[k[2]] = slots; slots = slots + 1 end
             for _, a in ipairs(S.cands) do
                 if n < S.SIEVE then
                     local r = SieveRow(n + 1)
                     -- (one of the game's buttons has no spell: it is told by its picture)
                     local is, v = k[1], a.spellId
                     if a.byIcon then is, v = Num(SpellIcon(k[1])), a.iconId end
+                    local count = a.applications
+                    if k[5] then count = 1 end                       -- (kept in sight: full while it is on you)
                     local ok = is and Hand(r.lo, is - 1, is, v) and Hand(r.hi, is, is + 1, v)
-                        and Hand(r.count, k[3] - 1, k[3], a.applications)
+                        and Hand(r.count, k[3] - 1, k[3], count)
                     if ok then
                         n = n + 1
+                        r:ClearAllPoints()
+                        r:SetPoint("BOTTOMLEFT", holder, "CENTER", 0, math.min(slotOf[k[2]], 3) * S.ROW - S.ICON / 2)
                         r.k = k
                         r.icon:SetTexture(SpellIcon(k[1]) or 134400)
                         r.text:SetText(SpellName(k[1]) or k[2])
@@ -771,7 +822,17 @@ for _, event in ipairs({ "UNIT_SPELLCAST_SUCCEEDED", "COMBAT_TEXT_UPDATE", "SPEL
 end
 
 function S:Apply(run)
-    local want = run and ns.db.stackFull and true or false
+    local want = run and (ns.db.stackFull or ns.db.trackBuffs) and true or false
+    if want and self.active then
+        -- one of the two switched: what it lists goes at once (its callout is let go), the rest stays
+        byId = nil
+        for key, w in pairs(S.watch) do
+            if (w.tracked and not ns.db.trackBuffs) or (not w.tracked and not ns.db.stackFull) then
+                w.full = false
+                S.watch[key] = nil
+            end
+        end
+    end
     if want and not self.active then
         self.active = true
         byId = nil

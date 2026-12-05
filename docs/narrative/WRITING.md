@@ -88,6 +88,9 @@ only from this season's news, if that. So:
     - **Plain grammar over a turn of phrase.** "Where does the wind go", not "where does a wind go": the odd
       article, the inverted word order, the poetic plural. Read it aloud; if a person would not say it so, fix it.
 
+The Field Guide's bestiary lore has a voice of its own (the narrator reports, the world's people judge):
+`field-guide-voice.md`.
+
 ## The voices
 
 Described by the player whose game this is. Where a people is not listed, ask before inventing.

@@ -628,7 +628,7 @@ function G.WhereLines(id)
     if #places == 0 and not G.Gathered(kind) then
         lines[#lines + 1] = GREY .. L["No place noted yet. Loot one, and the guide remembers where."] .. "|r"
     elseif #places == 0 then
-        lines[#lines + 1] = GREY .. (kind == "skinning" and L["Beasts are everywhere: no one place is best."]
+        lines[#lines + 1] = GREY .. (kind == "skinning" and L["Beasts live everywhere, so no one place is best."]
             or L["Nobody has told the guide where. Take one, and it will remember the place."]) .. "|r"
     end
     return lines, hearsay
@@ -963,7 +963,7 @@ function G.PickLines(row)
         add(L["Sells for %s each at the auction house."]:format(G.Coin(row.price)))
         add(ChanceLine(row.id))
         add(HoldLine(row.id))
-        add(GREY .. L["A price for each one, not gold by the hour: how fast they come is yours to find out."] .. "|r")
+        add(GREY .. L["These are prices for one of each. How many you gather in an hour is up to you."] .. "|r")
     else
         add(L["Materials"] .. ": " .. G.Coin(math.floor(row.cost + 0.5)))
         add(L["Auction"] .. ": " .. G.Coin(row.price))

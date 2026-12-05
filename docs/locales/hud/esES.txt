@@ -24,6 +24,8 @@ Beneficios que se acaban
 un beneficio que te lanzas a ti mismo (un Sello, Escudo sagrado, un grito o escudo) avisa junto a tus reutilizaciones cuando se está acabando, y en rojo en cuanto desaparece, también si se gasta antes
 Acumulaciones al máximo
 cuando un beneficio tuyo que se acumula está al máximo (Echo of Command del paladín con tres, Arma vorágine del chamán con cinco), se anuncia en dorado en lo alto de tus avisos de reutilización y en combate se queda ahí hasta que lo gastas
+Beneficios a la vista
+un beneficio tuyo que pide actuar (Libre lanzamiento del druida) se anuncia en dorado en lo alto de tus avisos de reutilización mientras dura, y en combate se queda ahí hasta que se gasta o se agota. Cada clase empieza con algunos, y puedes añadir los tuyos
 Grandes momentos
 una ráfaga se fija grande y dorada en el centro de la pantalla: críticos que caen seguidos, cada uno a menos de un segundo del anterior (un doble golpe, Sentencia y Golpe sagrado juntos), con lo que hicieron juntos (como mucho dos veces por combate)
 Vibración: tus habilidades clave
@@ -234,6 +236,7 @@ recoge el dinero y los objetos de cada carta del buzón abierto (otra vez para p
 Bolsa
 Banco
 Tú
+ninguno
 El banco de este cliente no se puede ordenar desde aquí.
 Este cliente no tiene ordenación de bolsas.
 Banco ordenado.
@@ -256,7 +259,6 @@ justo ahora
 hace %d horas
 hace %d días
 Vendedor
-Mejor
 Recetas
 Subasta
 Desde tu última visita
@@ -325,8 +327,16 @@ lo usas
 único, y tuyo
 Mejora para %s
 lo mejor de su tipo que llevas
+los coleccionistas buscan esto en la casa de subastas
 conservado: nada dice que sea basura
 podría valer %s en la casa de subastas
+Vender en subasta
+aún no se ha leído un precio
+Vender a un vendedor
+Fabricar
+un coleccionable: quédatelo si lo quieres
+nada indica que lo necesites
+lo marcaste como basura
 solo están las tuyas: al precio de las tuyas, nunca por debajo
 5% por debajo del más bajo, para una venta rápida
 el mercado está hoy inusualmente bajo: precio cercano al habitual, para esperar compradores
@@ -404,7 +414,6 @@ Requiere nivel
 Se apila hasta
 ID de objeto
 aún no visto
-ninguno
 basura
 conservado
 banco
@@ -816,6 +825,70 @@ El diseño del juego es ahora '%s'.
 El diseño del juego se ha dejado como estaba.
 tus ajustes como una línea de texto, para guardar o compartir
 toma ajustes de una línea de texto creada con /cchud export
+%s está a la vista ahora.
+%s ya está a la vista.
+Como mucho %d beneficios tuyos: quita uno primero.
+No hay ningún hechizo %d en este juego.
+Ese beneficio no está a la vista.
+%s ya no está a la vista.
+Han vuelto los predeterminados de %s.
+Beneficios de %s importados: %d tuyos, %d predeterminados desactivados.
+Eso no es una lista de beneficios.
+¿Volver a los predeterminados de %s? Tus %d beneficios también se quitan, salvo que los conserves. Exporta antes la lista para guardar una copia.
+Restablecer todo
+Conservar los míos
+A la vista: %s
+No hay nada a la vista.
+Nombre o número de hechizo de un beneficio
+Escribe el nombre tal como lo muestra el juego, o su número de hechizo, y pulsa Añadir.
+Añadir
+Restablecer la clase
+devuelve los beneficios con los que empieza tu clase; los tuyos se quitan, salvo que elijas conservarlos
+Exportar lista
+Copia esta línea (Ctrl+C) para guardar o compartir la lista.
+la lista de tu clase como una línea de texto, para guardarla o compartirla
+Importar lista
+toma una lista hecha con Exportar lista: reemplaza la lista de la clase para la que se hizo
+Pega una línea de lista en la casilla y pulsa Importar lista.
+Quitar
+Sobre ti ahora, pulsa uno para tenerlo a la vista:
+A la vista para: %s
+Recuperar
+(tuyo)
+Añadido por ti. Restablecer la clase lo quita.
+Fuera de combate, los beneficios que llevas aparecen aquí para añadirlos con una pulsación.
+Tu próximo hechizo no cuesta maná: que sea Fuego estelar u otro costoso.
+Tu próximo hechizo se lanza más rápido: buen momento para Fuego estelar.
+Cólera golpea más fuerte un rato: lanza Cólera.
+Fuego estelar es crítico más a menudo un rato: lanza Fuego estelar.
+Tu próximo hechizo no cuesta maná: que sea el más costoso.
+Tu próxima Piroexplosión es instantánea.
+Lanza de hielo golpea como si el objetivo estuviera congelado.
+Misiles Arcanos es más rápido y no cuesta maná.
+Tu próximo Castigo o Sanación relámpago es instantáneo y gratis.
+Tu próximo hechizo no cuesta maná y es crítico más a menudo.
+Tu próximo hechizo se lanza más rápido.
+Tus próximos dos hechizos de daño cuestan menos maná.
+Tu próximo hechizo de daño es crítico seguro y no cuesta maná.
+Tus próximas sanaciones se lanzan más rápido o son críticas más a menudo.
+Ráfaga de lava está lista, e instantánea.
+Tu próxima Descarga de las Sombras es instantánea.
+Tu próxima Descarga de las Sombras o Incinerar es instantánea.
+Incinerar y Fuego de alma son más fuertes y rápidos durante unos lanzamientos.
+Tus próximos hechizos de Destrucción se lanzan más rápido.
+Tu próximo Destello de Luz o Exorcismo es instantáneo.
+Tu próxima Luz Sagrada o Destello de Luz se lanza más rápido.
+Tu próximo Disparo Arcano o Disparo explosivo no cuesta nada y no tiene reutilización.
+Tus ataques a distancia son más rápidos un rato.
+Tu próximo Disparo apuntado, Disparo Arcano o Disparo de quimera golpea más fuerte.
+Tu próximo Golpe siniestro, Puñalada, Emboscada o Hemorragia es crítico más a menudo.
+Tu próximo Golpe siniestro, Puñalada, Emboscada o Eviscerar es crítico seguro.
+Ejecutar se puede usar sea cual sea la salud del objetivo.
+Tu próximo Embate es instantáneo.
+Embate con escudo está listo y no cuesta ira.
+Abrumar se puede usar.
+tener un beneficio a la vista: se anuncia en dorado mientras dura (sin nombre: la lista)
+dejar de tener un beneficio a la vista
 El HUD está activo, con mando y con ratón y teclado. Sus opciones: Opciones > AddOns > ControllerCam > HUD, o /cchud.
 Solo cámara: el HUD descansa y la interfaz del juego queda como estaba. /cchud on lo activa.
 El juego no tiene sitio para otro diseño tuyo, así que '%s' no se añadió. Tus diseños se conservan: borra uno en el modo edición y luego /cchud setup.
@@ -1356,6 +1429,8 @@ de %d a %d vidas
 ¡Golpe! Vidas restantes: %d
 ¡Atrapado en la red! Vidas restantes: %d
 ¡Chamuscado! Vidas restantes: %d
+Un zepelín de tu bando: ¡una vida más!
+Un zepelín de tu bando: ¡redes dispersas durante %d segundos!
 Ronda %d
 %s está mejorado al máximo
 Te faltan %d de oro de vuelo para eso
@@ -1371,13 +1446,14 @@ Su zepelín se aleja
 Una red en el zepelín de tu bando
 ¡Su zepelín ha caído! +%d
 ¡El draco huye! +%d
-%s aletear  ·  esquiva copas de árboles, zepelines, redes y fuego
-%s atrapa jinetes con la red por oro de vuelo  ·  %s gran altitud
+%s aletear  ·  esquiva copas de árboles, redes, fuego y zepelines: los de tu bando son amigos
+%s atrapa jinetes con la red por oro de vuelo  ·  stick izquierdo: adelante y atrás  ·  %s gran altitud
 Supera una ronda para asegurar su oro: si te derriban, se pierde  ·  %s %s mejoras
 %s %s %d: %s, %d de oro
 %s siguiente
 %d de oro para gastar
 Fácil
+Redes dispersas
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
 %s volar de nuevo desde la ronda 1
@@ -1437,7 +1513,7 @@ Lugares que conoces en este mapa: %d. El más cercano está a %d metros.
 Lugares que conoces: %d, la mayoría en %s.
 Según se dice, de humanoides de nivel %d a %d aproximadamente.
 Aún no hay lugar anotado. Saquea uno y la guía recordará dónde.
-Hay bestias en todas partes: ningún lugar es el mejor.
+Hay bestias en todas partes, así que ningún sitio es el mejor.
 Nadie le ha dicho a la guía dónde. Recoge uno y recordará el lugar.
 %d en el banco
 %d en tus otros personajes
@@ -1454,7 +1530,7 @@ Recolectar: %s cada uno
 Fabricar: %s por encima de sus materiales
 Se venden a %s cada uno: unos %s por todos, tras la comisión de la casa.
 Se vende a %s cada uno en la casa de subastas.
-Un precio por unidad, no oro por hora: lo rápido que salen lo descubrirás tú.
+Son precios por unidad. Cuánto recoges en una hora depende de ti.
 tras la comisión de la casa
 Fabricado con tu %s.
 Aún hay pocos precios. Visita una casa de subastas y esta página se llenará.
@@ -1479,9 +1555,9 @@ Jefe
 Mazmorra
 Campo de batalla
 Arena
-La tinta derramada ha borrado esta parte.
+Alguien derramó tinta sobre esta parte.
 Alguien ha garabateado sobre esta parte y ha dibujado un múrloc en el margen.
-Esta parte está tan corrida que no se puede leer, como si la hubieran escrito bajo la lluvia.
+Esta página se mojó y la tinta se ha corrido.
 Un cerco de una taza de té cubre esta parte.
 Esta parte está sellada con lacre, para abrirla más adelante.
 Aquí las páginas están pegadas. Mejor no preguntar con qué.
@@ -1510,7 +1586,7 @@ Llevaba, de %d que despojaste: %s
 Tomado de su cuerpo: %s
 Vista por última vez
 Dónde vive
-%s lee el resto de su historia.
+%s Página siguiente
 Conocidas: %d, %d de ellas del todo
 Mostrando: %s
 todo
@@ -1529,7 +1605,7 @@ Llegaste aquí por primera vez el %s, a nivel %d.
 Llegaste aquí por primera vez el %s.
 Visitado una vez
 Visitado %d veces
-Este personaje aún no lo ha visitado: lo que hay aquí lo aprendieron tus otros personajes.
+Este personaje aún no ha estado aquí. Lo que aparece lo encontraron tus otros personajes.
 Criaturas aquí: nivel %d
 Criaturas aquí: nivel %d a %d
 Trabajos hechos aquí: %d
@@ -1553,7 +1629,7 @@ ahora sabes: %s
 Aprendido el %s por %s.
 Criaturas conocidas: %d (%d del todo).  Lugares: %d.  Compartido por todos tus personajes.
 Abrir
-Aún no has aprendido nada. Combate, recoge y viaja: el diario se llena mientras juegas.
+Aún no has aprendido nada. El diario se va llenando mientras luchas, recolectas y viajas.
 Diario
 Bestiario
 Fauna
@@ -1566,7 +1642,7 @@ Objetos
 Dinero
 al alcance de tu habilidad
 recogido por ti
-Según se dice: lo que cuentan los recolectores del viejo mundo. Lo que recoges tú lo corrige.
+De oídas significa lo que cuentan los recolectores del viejo mundo. La guía lo corrige con lo que recoges tú.
 Dónde
 Página
 Haz clic en la página para pasarla; clic derecho para volver
@@ -1580,7 +1656,7 @@ Detalles
 Por precio
 Activa primero la lista de farmeo en las opciones del HUD.
 La guía de campo no tiene nada con ese nombre.
-La Guía de campo está bajo el menú del juego: peces, hierbas, minerales y pieles, dónde se encuentra cada uno y qué da dinero. O dale un botón propio en las asignaciones de teclas del juego.
+La Guía de campo está en el menú del juego. Recoge peces, hierbas, mineral y pieles, dónde se encuentra cada cosa y qué da dinero. También puedes darle un botón propio en los atajos de teclado del juego.
 La guía de campo ocupa la pantalla
 la guía de campo se abre a pantalla completa y se dibuja más grande; desactivado, es una ventana que ocupa unos dos tercios de la pantalla
 Texto de la guía de campo a pantalla completa
@@ -1660,6 +1736,9 @@ En tu registro de misiones
 Lista para entregar
 Entregar a %s
 Aún no aceptada
+En curso: %s (%d de %d) está en tu registro de misiones
+Empieza con %s (1 de %d)
+Siguiente: %s (%d de %d)
 Después de %s
 Desde el nivel %d
 Completadas: %d
@@ -1674,14 +1753,17 @@ Aún no se conocen misiones para ella.
 Misiones: %d en tu registro, %d sin aceptar aún
 Ocultar el registro
 Registro de mazmorra
+Marcar la siguiente misión
 Ala
 Planta
-Marcar la siguiente misión
 Pulsa para ver su mapa
 Mazmorras en la lista de mapas del juego (experimental)
 experimental: añade las mazmorras al menú de mapas del propio juego, la lista que abre cada paso de la ruta del mapa del mundo, bajo sus zonas (la de Kalimdor muestra entonces también sus mazmorras). Espera hasta que hayas abierto una de esas listas una vez con el HUD cargado. Si el juego empieza a rechazar cosas después de usarlo, desactívalo y avisa
 Misión %d
+[%d] %s
 Empieza con un objeto: %s
+Habla con %s en %s para empezar la cadena
+Habla con %s para empezar la cadena
 De %s, %s
 De %s
 Empieza en %s
@@ -1792,6 +1874,7 @@ Habitual
 En venta: %d subastas, %d objetos
 %s cada uno, %s por los %d
 Pusiste %d aquí, %d subastas vendidas
+Mejor
 No se conoce ningún precio: lee primero la casa de subastas.
 %d volvieron sin venderse
 Nada en tus bolsas que vender aquí.

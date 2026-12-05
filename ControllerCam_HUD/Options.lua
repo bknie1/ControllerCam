@@ -175,7 +175,7 @@ local LAYOUT = {
     } },
     { page = "Effects", groups = {
         { head = "Hits", "effects", "impacts", "impactFx", "woundFx" },
-        { head = "Numbers and callouts", "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "Tooltip when a buff starts" },
+        { head = "Numbers and callouts", "numbers", "readyAlerts", "soonCallouts", "soonBuffs", "stackFull", "trackBuffs", "Tooltip when a buff starts" },
         { head = "Big moments", "bigMoments", "momentPlace" },
         { head = "Out of a fight", "readouts", "campScene" },
     } },
@@ -677,9 +677,19 @@ function ns.OptionsAddNew()
         end
         table.sort(placed, function(a, b) return a.place.rank < b.place.rank end)
         local rows, group, head = {}, nil, nil
+        page.extras = page.extras or {}
         local function put(row)
             rows[#rows + 1] = row
             if row.moduleNote then rows[#rows + 1] = row.moduleNote end
+            -- more than a switch: a part of its own under it (ns.optionExtras, e.g. the list of buffs kept in
+            -- sight, Tracked.lua), made once
+            local key = row.def and row.def.key
+            local build = key and ns.optionExtras and ns.optionExtras[key]
+            if build then
+                if not page.extras[key] then page.extras[key] = build(page.content) end
+                rows[#rows + 1] = page.extras[key]
+                if head then head.members[#head.members + 1] = page.extras[key] end
+            end
         end
         for _, p in ipairs(placed) do
             if p.place.group ~= group then

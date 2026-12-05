@@ -8,7 +8,8 @@
 -- reading such a piece, and it reads tooltips while the controller's cursor moves: seen here as the gamepad
 -- bars refusing their own buttons after a visit to a vendor, until a reload. So: our lines for an item hang
 -- under its tooltip on a panel of our own (T.Annex), and our own windows explain themselves in a tooltip of
--- our own (T.Own).
+-- our own (T.Own). The panel wears the tooltip's colours and is joined to it, as wide as it is, so the two read as
+-- one: its own last part, under a faint line.
 
 local ADDON, ns = ...
 
@@ -19,7 +20,8 @@ ns.Tooltip = T
 -- Our lines for what a tooltip shows, on a panel of our own under it
 ---------------------------------------------------------------------------
 T.annex = setmetatable({}, { __mode = "k" })
-T.ROW = 14
+T.ROW, T.FONT = 15, 11         -- a line, and its text: a little larger than it was (it was hard to read)
+T.GAP = 6                      -- a line with nothing in it: a small gap between the parts, not a whole line
 
 local function Title(tooltip)
     local ok, text = pcall(function()
@@ -68,24 +70,70 @@ local function Spot(a, tooltip, side)
     return "over"
 end
 
+-- The tooltip's own colours, for the panel to wear: its glass and its edge (the HUD's look: the colour of the
+-- item's quality; the game's look: its frame's), or ours when the game does not say
+local function Colours(tooltip)
+    local S = ns.Skin
+    local glass, edge = (S and S.GLASS) or { 0.03, 0.04, 0.07, 0.82 }, (S and S.EDGE) or { 0.55, 0.62, 0.75, 0.55 }
+    local p = S and S.active and S.PanelOf and S.PanelOf(tooltip)
+    if p then return glass, p.edge or edge end
+    local ok, r, g, b, al = pcall(function() return tooltip.NineSlice:GetCenterColor() end)
+    if ok and type(r) == "number" and not ns.IsSecret(r) then glass = { r, g, b, al or 1 } end
+    local okE, er, eg, eb, ea = pcall(function() return tooltip.NineSlice:GetBorderColor() end)
+    if okE and type(er) == "number" and not ns.IsSecret(er) then edge = { er, eg, eb, ea or 1 } end
+    return glass, edge
+end
+
+-- Its glass and edge, as the tooltip's are now (the HUD colours a tooltip's edge after it is filled: looked at
+-- again while it shows). The edge it shares with the tooltip is a faint line between the two, not a border.
+local DIVIDE = { below = 1, over = 2, right = 3 }
+local function Paint(a, tooltip)
+    local f = a.frame
+    local glass, edge = Colours(tooltip)
+    local key = table.concat({ glass[1], glass[2], glass[3], edge[1], edge[2], edge[3], edge[4] or 1, a.spot or "" }, ",")
+    if key == a.painted then return end
+    a.painted = key
+    f.back:SetColorTexture(glass[1], glass[2], glass[3], math.max(glass[4] or 1, 0.92))     -- solid: it is read
+    local between = DIVIDE[a.spot or "below"]
+    for i, t in ipairs(f.edges) do
+        if i == between then t:SetColorTexture(edge[1], edge[2], edge[3], 0.25 * (edge[4] or 1))
+        else t:SetColorTexture(edge[1], edge[2], edge[3], edge[4] or 1) end
+    end
+end
+
+-- Under the tooltip (or over it), joined to it: one edge between them, and as wide as the tooltip, so the two
+-- read as one. Wider than the tooltip: the edge on the item's side stays with the tooltip's and the panel grows
+-- the other way.
 local function PlaceAnnex(a, tooltip)
     local f = a.frame
     if a.settled then return end
     if a.since and GetTime() - a.since > T.SETTLE and a.spot ~= nil then a.settled = true; return end
     local side = Away(tooltip)
     local spot = Spot(a, tooltip, side)
-    if spot == a.spot and side == a.side then return end
-    a.spot, a.side = spot, side
-    -- the edge on the item's side stays with the tooltip's; the panel grows the other way
+    local okW, tw = pcall(function() return tooltip:GetWidth() end)
+    local fits = okW and type(tw) == "number" and not ns.IsSecret(tw) and (a.wide or 0) <= tw or false
+    if spot == a.spot and side == a.side and fits == a.fits then return end
+    a.spot, a.side, a.fits = spot, side, fits
     local edge = side == "LEFT" and "RIGHT" or "LEFT"
     f:ClearAllPoints()
     if spot == "below" then
-        f:SetPoint("TOP" .. edge, tooltip, "BOTTOM" .. edge, 0, -2)
+        if fits then
+            f:SetPoint("TOPLEFT", tooltip, "BOTTOMLEFT", 0, 1)
+            f:SetPoint("TOPRIGHT", tooltip, "BOTTOMRIGHT", 0, 1)
+        else
+            f:SetPoint("TOP" .. edge, tooltip, "BOTTOM" .. edge, 0, 1)
+        end
     elseif spot == "right" then
-        f:SetPoint("BOTTOMLEFT", tooltip, "BOTTOMRIGHT", 2, 0)
+        f:SetPoint("BOTTOMLEFT", tooltip, "BOTTOMRIGHT", -1, 0)
     else
-        f:SetPoint("BOTTOM" .. edge, tooltip, "TOP" .. edge, 0, 2)
+        if fits then
+            f:SetPoint("BOTTOMLEFT", tooltip, "TOPLEFT", 0, -1)
+            f:SetPoint("BOTTOMRIGHT", tooltip, "TOPRIGHT", 0, -1)
+        else
+            f:SetPoint("BOTTOM" .. edge, tooltip, "TOP" .. edge, 0, -1)
+        end
     end
+    Paint(a, tooltip)
 end
 
 local function BuildAnnex(a, tooltip)
@@ -96,10 +144,17 @@ local function BuildAnnex(a, tooltip)
     a.frame = f
     f.back = f:CreateTexture(nil, "BACKGROUND")
     f.back:SetAllPoints(f)
-    f.edge = f:CreateTexture(nil, "BORDER")
-    f.edge:SetHeight(1)
-    f.edge:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
-    f.edge:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
+    -- its edges, as the tooltip's: top, bottom, left, right
+    f.edges = {}
+    for i, e in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" },
+                         { "TOPRIGHT", "BOTTOMRIGHT" } }) do
+        local t = f:CreateTexture(nil, "BORDER")
+        t:SetPoint(e[1], f, e[1], 0, 0)
+        t:SetPoint(e[2], f, e[2], 0, 0)
+        if i <= 2 then t:SetHeight(1) else t:SetWidth(1) end
+        f.edges[i] = t
+    end
+    f.edge = f.edges[1]
     local since = 0
     f:SetScript("OnUpdate", ns.Protect(function(self, dt)   -- the tooltip went on to something else: gone
         since = since + dt
@@ -115,6 +170,7 @@ local function BuildAnnex(a, tooltip)
             a.otherSince = nil
         end
         PlaceAnnex(a, tooltip)
+        Paint(a, tooltip)
     end))
 end
 
@@ -198,22 +254,22 @@ function T.Annex(tooltip, lines)
     if not a.frame and not pcall(BuildAnnex, a, tooltip) then a.frame = nil end
     local f = a.frame
     if not f then return end
-    local S, C = ns.Skin, ns.colors
-    local glass, edge = (S and S.GLASS) or { 0.03, 0.04, 0.07, 0.82 }, (S and S.EDGE) or { 0.55, 0.62, 0.75, 0.55 }
-    f.back:SetColorTexture(glass[1], glass[2], glass[3], math.max(glass[4], 0.92))     -- solid: it is read
-    f.edge:SetColorTexture(edge[1], edge[2], edge[3], edge[4])
-    -- a line with a graph is a little taller (where this game draws lines at all)
+    local C = ns.colors
+    a.painted = nil
+    Paint(a, tooltip)
+    -- a line with a graph is a little taller (where this game draws lines at all); an empty one, a small gap
     local tops, y = {}, 5
     for _, p in ipairs(a.pieces or {}) do if p then p:Hide() end end
     for i, l in ipairs(lines) do
         local graph = type(l.graph) == "table" and #l.graph >= 2 and Piece(a, 1) ~= nil
-        tops[i] = { y = y, graph = graph, h = graph and T.GRAPH_ROW or T.ROW }
+        local gap = not graph and (l[1] == nil or l[1] == "") and l[2] == nil
+        tops[i] = { y = y, graph = graph, h = graph and T.GRAPH_ROW or gap and T.GAP or T.ROW }
         y = y + tops[i].h
     end
     for i, l in ipairs(lines) do
         local r = a.rows[i]
         if not r then
-            r = { left = ns.FontString(f, 10, "LEFT"), right = ns.FontString(f, 10, "RIGHT") }
+            r = { left = ns.FontString(f, T.FONT, "LEFT"), right = ns.FontString(f, T.FONT, "RIGHT") }
             r.left:SetTextColor(unpack(C.muted))
             a.rows[i] = r
         end
@@ -250,8 +306,14 @@ function T.Annex(tooltip, lines)
     a.wide = wide
     f:SetHeight(y + 5)
     if not same then
-        a.title, a.spot, a.side, a.settled, a.since = title, nil, nil, false, GetTime()
+        a.title, a.spot, a.side, a.fits, a.settled, a.since = title, nil, nil, nil, false, GetTime()
         PlaceAnnex(a, tooltip)
+    elseif a.fits then                                         -- the same item, new lines: still no wider?
+        local okW, tw = pcall(function() return tooltip:GetWidth() end)
+        if not (okW and type(tw) == "number" and not ns.IsSecret(tw) and a.wide <= tw) then
+            a.settled, a.spot = false, nil
+            PlaceAnnex(a, tooltip)
+        end
     end
     f:Show()
 end
