@@ -1,0 +1,577 @@
+-- ControllerCam HUD, dungeon maps: each dungeon's quests, in the dungeon log beside its map.
+--
+-- Where they come from, all of it the game's own or what you did:
+--   * Your quest log: the game files a dungeon's quests under the dungeon's name ("Ruins of Lordaeron"), so those
+--     are its quests, with their objectives and whether they are ready to turn in.
+--   * The game's quest lines (C_QuestLine): the chain each of those quests belongs to, so the rest of the chain is
+--     known too: done, in your log, or not taken yet.
+--   * The quests the game marks as there to take on the dungeon's zone maps (a "!" on its map): one tagged as a
+--     dungeon's, one of a chain already known, or any dungeon quest there when the zone has only that dungeon.
+--   * What you saw: who offered you a quest and where you stood (QUEST_DETAIL), kept once the quest turns out to be
+--     one of a dungeon's. Kept per account (dungeonQuests).
+--   * The table gathered by hand (DungeonQuestData.lua, D.QUESTS): facts only, for your side; the game and your
+--     play fill in and win over it. No other addon's data.
+--
+-- A quest with a place can be marked: one in your log through the game's own quest tracking (SetSuperTrackedQuestID),
+-- one not taken yet with the game's own map waypoint (SetUserWaypoint) where it starts.
+
+local ADDON = ...
+local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
+local L = ns.L
+local D = ns.DungeonMapData
+local M = ns.DungeonMaps
+
+local Q = { offers = {}, asked = {}, loading = {}, heard = {} }
+M.Q = Q
+
+Q.KEPT = 60                    -- quests kept, at most, per dungeon
+Q.LOG = 120                    -- rows of the quest log read, at most
+Q.CHAIN = 40                   -- quests of a chain read, at most
+Q.DUNGEON_TAG = 81             -- the game's tag for a dungeon quest
+Q.RAID_TAG = 62                -- and for a raid's
+
+local function Call(fn, ...)
+    if type(fn) ~= "function" then return false end
+    return pcall(fn, ...)
+end
+
+local function Num(v)
+    v = ns.Plain(v)
+    return type(v) == "number" and v or tonumber(v)
+end
+
+local function Text(v)
+    v = ns.Plain(v)
+    return type(v) == "string" and v ~= "" and v or nil
+end
+
+local function Share(v)
+    v = Num(v)
+    return v and v > 0 and v < 1 and v or nil
+end
+
+-- { [dungeon key] = { [questID] = { t = title, npc = who offered it, map, x, y = where, line = its chain } } }
+ns.RegisterSaved("dungeonQuests", function(v)
+    local out = {}
+    if type(v) ~= "table" then return out end
+    for key, list in pairs(v) do
+        if D.byKey[key] and type(list) == "table" then
+            local clean, n = {}, 0
+            for id, rec in pairs(list) do
+                id = tonumber(id)
+                if id and type(rec) == "table" and n < Q.KEPT then
+                    local x, y, map = Share(rec.x), Share(rec.y), tonumber(rec.map)
+                    clean[id] = { t = type(rec.t) == "string" and rec.t or nil,
+                                  npc = type(rec.npc) == "string" and rec.npc or nil,
+                                  map = x and y and map or nil, x = map and x or nil, y = map and y or nil,
+                                  line = tonumber(rec.line) }
+                    n = n + 1
+                end
+            end
+            if n > 0 then out[key] = clean end
+        end
+    end
+    return out
+end)
+
+local function Kept(key)
+    local all = ns.db and ns.db.dungeonQuests
+    if type(all) ~= "table" then return nil end
+    all[key] = all[key] or {}
+    return all[key]
+end
+
+---------------------------------------------------------------------------
+-- Which dungeon a heading of the quest log is
+---------------------------------------------------------------------------
+function Q.Norm(name)
+    if type(name) ~= "string" then return nil end
+    name = name:lower():gsub("^%s+", ""):gsub("%s+$", ""):gsub("^the ", "")
+    return name ~= "" and name or nil
+end
+
+function Q.DungeonOf(heading)
+    local want = Q.Norm(Text(heading))
+    if not want then return nil end
+    for _, d in ipairs(D.list) do
+        if Q.Norm(M.Name(d)) == want or Q.Norm(d.name) == want then return d end
+    end
+end
+
+local function DungeonTag(id)
+    local ok, tag = Call(C_QuestLog and C_QuestLog.GetQuestTagInfo, id)
+    local t = ok and type(tag) == "table" and Num(tag.tagID)
+    return t == Q.DUNGEON_TAG or t == Q.RAID_TAG
+end
+
+---------------------------------------------------------------------------
+-- Your quest log: which of its quests are a dungeon's
+---------------------------------------------------------------------------
+-- The map a quest of yours points to: where its next step is, else the zone the game files it in
+function Q.MapOf(id)
+    local ok, map = Call(C_QuestLog and C_QuestLog.GetNextWaypoint, id)
+    map = ok and Num(map) or nil
+    if map and map > 0 then return map end
+    for _, fn in ipairs({ _G.GetQuestUiMapID, C_TaskQuest and C_TaskQuest.GetQuestZoneID }) do
+        local okF, m = Call(fn, id)
+        m = okF and Num(m)
+        if m and m > 0 then return m end
+    end
+end
+
+-- The words of a quest: its name and its goals, as the log has them
+local function Words(id, title)
+    local parts = { title or "" }
+    local ok, list = Call(C_QuestLog and C_QuestLog.GetQuestObjectives, id)
+    for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+        parts[#parts + 1] = type(o) == "table" and Text(o.text) or ""
+    end
+    return Q.Norm(" " .. table.concat(parts, " ") .. " ") or ""
+end
+
+-- The dungeons whose way in lies in the zone a heading or a map names: { d, ... }
+local function InZone(zone)
+    return zone and D.byZone[zone] or {}
+end
+
+local function ZoneNamed(heading)
+    local want = Q.Norm(heading)
+    if not want then return nil end
+    for zone in pairs(D.byZone) do
+        if Q.Norm(M.MapName(zone)) == want then return zone end
+    end
+end
+
+-- Which dungeon a quest of your log is, and how that was found: (d, how), or (nil, why not). The game files a
+-- dungeon's quests under the dungeon's own name, or under its zone with the quest tagged (Dungeon). In order:
+-- the heading names it; then, for a quest tagged (Dungeon) or (Raid): kept from before or in the table, its
+-- name or goals name the dungeon, the map it points to is the dungeon's (by name, or by the game's Adventure
+-- Guide), that map's or the heading's zone has only that dungeon.
+function Q.Match(id, title, heading)
+    local d = Q.DungeonOf(heading)
+    if d then return d, "its heading" end
+    if not DungeonTag(id) then return nil, "not a dungeon quest" end
+    for key, list in pairs(ns.db and ns.db.dungeonQuests or {}) do
+        if type(list) == "table" and list[id] and D.byKey[key] then return D.byKey[key], "kept" end
+    end
+    for key, list in pairs(D.QUESTS or {}) do
+        for _, r in ipairs(type(list) == "table" and list or {}) do
+            if type(r) == "table" and Num(r.id) == id and D.byKey[key] then return D.byKey[key], "the table" end
+        end
+    end
+    local words = Words(id, title)
+    for _, each in ipairs(D.list) do
+        for _, name in ipairs({ Q.Norm(M.Name(each)), Q.Norm(each.name) }) do
+            if name and #name > 3 and words:find(name, 1, true) then return each, "its words" end
+        end
+    end
+    local map = Q.MapOf(id)
+    if map then
+        d = Q.DungeonOf(M.MapName(map))
+        if d then return d, "its map" end
+        local okJ, jid = Call(_G.EJ_GetInstanceForMap, map)
+        jid = okJ and Num(jid)
+        if jid and M.GuideDungeon then
+            d = M.GuideDungeon(jid)
+            if d then return d, "the Adventure Guide" end
+        end
+        local here = InZone(M.ZoneOf(map))
+        if #here == 1 then return here[1], "its map's zone" end
+    end
+    local zone = ZoneNamed(heading)
+    local there = InZone(zone)
+    if #there == 1 then return there[1], "its zone" end
+    if #there > 1 then return nil, ("%s has %d dungeons"):format(tostring(heading), #there) end
+    return nil, map and ("its map %d is no dungeon's zone"):format(map) or "nothing says which dungeon"
+end
+
+-- Every quest in the log that is a dungeon's: { id, title, d, how }. What was read is kept for the debug report
+-- (every quest tagged (Dungeon) or (Raid), and what it was matched to or why not)
+function Q.Log()
+    local out, seen = {}, {}
+    local C = C_QuestLog
+    local ok, n = Call(C and C.GetNumQuestLogEntries)
+    n = ok and Num(n) or 0
+    local heading
+    for i = 1, math.min(n, Q.LOG) do
+        local okI, info = Call(C.GetInfo, i)
+        if okI and type(info) == "table" then
+            local id = Num(info.questID)
+            if info.isHeader then
+                heading = Text(info.title)
+            elseif id and not info.isHidden then
+                local title = Text(info.title)
+                local d, how = Q.Match(id, title, heading)
+                if d then out[#out + 1] = { id = id, title = title, d = d, how = how } end
+                if how ~= "not a dungeon quest" then
+                    seen[#seen + 1] = { id = id, title = title, heading = heading, key = d and d.key, how = how }
+                end
+            end
+        end
+    end
+    Q.seen = seen
+    return out
+end
+
+-- The debug report: every dungeon quest of the log, and what it was matched to or why not
+function Q.LogReport()
+    Q.Log()
+    local parts = {}
+    for _, q in ipairs(Q.seen or {}) do
+        parts[#parts + 1] = ("%s (%d) under %s: %s"):format(tostring(q.title), q.id, tostring(q.heading),
+            q.key and (q.key .. " by " .. q.how) or ("not matched, " .. q.how))
+    end
+    return ("dungeon quests in your log (%d): %s"):format(#parts, #parts > 0 and table.concat(parts, "; ") or "none")
+end
+
+function Q.Title(id)
+    local ok, title = Call(C_QuestLog and C_QuestLog.GetTitleForQuestID, id)
+    title = ok and Text(title)
+    if title then return title end
+    if not Q.loading[id] then                                       -- (the game sends it later; drawn again then)
+        Q.loading[id] = true
+        Call(C_QuestLog and C_QuestLog.RequestLoadQuestByID, id)
+    end
+    return nil
+end
+
+function Q.Done(id)
+    local ok, done = Call(C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted, id)
+    return ok and ns.Yes(done) or false
+end
+
+function Q.InLog(id)
+    local ok, i = Call(C_QuestLog and C_QuestLog.GetLogIndexForQuestID, id)
+    i = ok and Num(i) or nil
+    return i ~= nil and i > 0
+end
+
+-- What the log says of a quest of yours: its objectives { text, done }, ready to turn in, and where to go next
+function Q.Progress(id)
+    local C = C_QuestLog
+    local goals = {}
+    local ok, list = Call(C and C.GetQuestObjectives, id)
+    for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+        local text = type(o) == "table" and Text(o.text)
+        if text then goals[#goals + 1] = { text = text, done = ns.Yes(o.finished) } end
+    end
+    local okR, ready = Call(C and C.ReadyForTurnIn, id)
+    local okC, complete = Call(C and C.IsComplete, id)
+    local okW, where = Call(C and C.GetNextWaypointText, id)
+    return goals, (okR and ns.Yes(ready)) or (okC and ns.Yes(complete)) or false, okW and Text(where) or nil
+end
+
+-- The chain a quest belongs to, on one of the dungeon's maps
+function Q.LineOf(id, d)
+    local C = _G.C_QuestLine
+    if type(C) ~= "table" then return nil end
+    for _, zone in ipairs(d.zones) do
+        local ok, info = Call(C.GetQuestLineInfo, id, zone)
+        local line = ok and type(info) == "table" and Num(info.questLineID)
+        if line then return line end
+    end
+end
+
+function Q.Chain(line)
+    local C = _G.C_QuestLine
+    local ok, list = Call(type(C) == "table" and C.GetQuestLineQuests, line)
+    local out = {}
+    for i, id in ipairs(ok and type(list) == "table" and list or {}) do
+        if i > Q.CHAIN then break end
+        id = Num(id)
+        if id then out[#out + 1] = id end
+    end
+    return out
+end
+
+-- The quests of the log under a dungeon's heading are kept as its own, with who offered each and where, when seen
+function Q.Learn()
+    local n = 0
+    for _, q in ipairs(Q.Log()) do
+        local kept = Kept(q.d.key)
+        if kept then
+            local rec = kept[q.id]
+            if not rec then
+                local count = 0
+                for _ in pairs(kept) do count = count + 1 end
+                if count < Q.KEPT then rec = {}; kept[q.id] = rec; n = n + 1 end
+            end
+            if rec then
+                rec.t = q.title or rec.t
+                local offer = Q.offers[q.id]
+                if offer then
+                    rec.npc, rec.map, rec.x, rec.y = offer.npc or rec.npc, offer.map or rec.map, offer.x or rec.x,
+                        offer.y or rec.y
+                end
+                rec.line = rec.line or Q.LineOf(q.id, q.d)
+            end
+        end
+    end
+    if n > 0 then ns.Note("dungeon quests: %d more known from the quest log", n) end
+    return n
+end
+
+---------------------------------------------------------------------------
+-- The game's quests to take on the dungeon's maps
+---------------------------------------------------------------------------
+function Q.Ask(d)
+    local C = _G.C_QuestLine
+    if type(C) ~= "table" then return end
+    for _, zone in ipairs(d.zones) do
+        if not Q.asked[zone] then
+            Q.asked[zone] = true
+            Call(C.RequestQuestLinesForMap, zone)
+        end
+    end
+end
+
+-- The quests the game shows as there to take on the dungeon's zone maps that are the dungeon's: { id, title, map, x,
+-- y, line }
+function Q.Offered(d, known, lines)
+    local C = _G.C_QuestLine
+    local out = {}
+    if type(C) ~= "table" then return out end
+    Q.Ask(d)
+    for _, zone in ipairs(d.zones) do
+        local ok, list = Call(C.GetAvailableQuestLines, zone)
+        local alone = #(D.byZone[zone] or {}) == 1
+        for _, q in ipairs(ok and type(list) == "table" and list or {}) do
+            local id = type(q) == "table" and Num(q.questID)
+            local line = id and Num(q.questLineID)
+            if id and (known[id] or (line and lines[line]) or (alone and DungeonTag(id))) then
+                out[#out + 1] = { id = id, title = Text(q.questName), map = zone, x = Share(q.x), y = Share(q.y),
+                                  line = line }
+            end
+        end
+    end
+    return out
+end
+
+-- The quests of the hand-gathered table for a dungeon, for your side and class: { [id] = { t, npc (who gives it, or
+-- the item it starts from), map, x, y, zone (the giver's zone when no spot is known), inside, item, to (who takes it
+-- back), min (the level it needs), after (a quest of the table before it), needs (one that is not), level } }
+function Q.Registry(d)
+    local out = {}
+    local list = D.QUESTS and D.QUESTS[d.key]
+    if type(list) ~= "table" then return out end
+    local ok, side = Call(UnitFactionGroup, "player")
+    side = ok and Text(side)
+    local okC, _, class = Call(UnitClass, "player")
+    class = okC and Text(class)
+    for _, r in ipairs(list) do
+        local id = type(r) == "table" and Num(r.id)
+        if id and (not r.side or not side or r.side == side) and (not r.class or not class or r.class == class) then
+            local x, y = Share(r.x), Share(r.y)
+            local map = x and y and Num(r.map) or nil
+            out[id] = { t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil, y = map and y or nil,
+                        zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
+                        item = r.item == true or nil, to = Text(r.to), min = Num(r.min), after = Num(r.after),
+                        needs = Text(r.needs), level = Num(r.level) }
+        end
+    end
+    return out
+end
+
+---------------------------------------------------------------------------
+-- A dungeon's quests, as the log beside its map shows them
+---------------------------------------------------------------------------
+-- { mine = { { id, title, goals, ready, next, to } }, open = { { id, title, npc, map, x, y, after, zone, inside, item,
+-- min } }, done = { titles } }
+function Q.For(d)
+    Q.Learn()
+    local mine, open, done = {}, {}, {}
+    local seen = {}
+    local registry = Q.Registry(d)
+    for _, q in ipairs(Q.Log()) do
+        if q.d == d then
+            local goals, ready, nextStep = Q.Progress(q.id)
+            mine[#mine + 1] = { id = q.id, title = q.title or Q.Title(q.id) or L["Quest %d"]:format(q.id),
+                                goals = goals, ready = ready, next = nextStep, mine = true,
+                                to = registry[q.id] and registry[q.id].to }
+            seen[q.id] = true
+        end
+    end
+    local kept = ns.db and ns.db.dungeonQuests and ns.db.dungeonQuests[d.key] or {}
+    local known, lines = {}, {}
+    for id, rec in pairs(kept) do
+        known[id] = rec
+        if rec.line then lines[rec.line] = true end
+    end
+    for line in pairs(lines) do
+        for _, id in ipairs(Q.Chain(line)) do known[id] = known[id] or {} end
+    end
+    for id, r in pairs(registry) do                         -- (what you saw first, the table where you saw nothing)
+        local rec = known[id]
+        if not rec then
+            known[id] = r
+        else
+            local placed = rec.map ~= nil
+            known[id] = { t = rec.t or r.t, npc = rec.npc or r.npc, map = placed and rec.map or r.map,
+                          x = placed and rec.x or r.x, y = placed and rec.y or r.y, line = rec.line, after = r.after }
+        end
+    end
+    local offered = {}
+    for _, q in ipairs(Q.Offered(d, known, lines)) do offered[q.id] = q end
+    local ids = {}
+    for id in pairs(known) do ids[#ids + 1] = id end
+    for id in pairs(offered) do if not known[id] then ids[#ids + 1] = id end end
+    table.sort(ids)
+    for _, id in ipairs(ids) do
+        if not seen[id] then
+            seen[id] = true
+            local rec, o = known[id] or {}, offered[id] or {}
+            local offer = Q.offers[id]
+            if offer and kept[id] == nil and ns.db and ns.db.dungeonQuests then   -- (offered you: where, kept)
+                local count = 0
+                for _ in pairs(kept) do count = count + 1 end
+                if count < Q.KEPT then
+                    ns.db.dungeonQuests[d.key] = kept
+                    kept[id] = { npc = offer.npc, map = offer.map, x = offer.x, y = offer.y }
+                    rec = kept[id]
+                end
+            elseif offer then
+                rec = { npc = offer.npc or rec.npc, map = offer.map or rec.map, x = offer.x or rec.x,
+                        y = offer.y or rec.y, t = rec.t }
+            end
+            local title = Q.Title(id) or rec.t or o.title or L["Quest %d"]:format(id)
+            if Q.Done(id) then
+                done[#done + 1] = title
+            elseif Q.InLog(id) then                         -- (of its chain, filed under another heading)
+                local goals, ready, nextStep = Q.Progress(id)
+                mine[#mine + 1] = { id = id, title = title, goals = goals, ready = ready, next = nextStep, mine = true,
+                                    to = registry[id] and registry[id].to }
+            else
+                local reg = registry[id] or {}
+                local before = reg.after
+                local after
+                if before and not Q.Done(before) then
+                    after = Q.Title(before) or (registry[before] and registry[before].t) or L["Quest %d"]:format(before)
+                elseif not before and reg.needs then
+                    after = reg.needs
+                end
+                local map = o.map or rec.map
+                open[#open + 1] = { id = id, title = title, npc = rec.npc, map = map, x = o.x or rec.x,
+                                    y = o.y or rec.y, after = after, zone = not map and reg.zone or nil,
+                                    inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil,
+                                    min = reg.min }
+            end
+        end
+    end
+    Q.heard.asked = (Q.heard.asked or 0) + 1
+    return { mine = mine, open = open, done = done }
+end
+
+-- Where a quest not taken yet starts, in words: "From Name, Zone" / "Starts in Zone"
+function Q.Where(q)
+    if q.item and q.npc then return L["Starts from an item: %s"]:format(q.npc) end
+    local zone = (q.map and M.MapName(q.map)) or (q.zone and M.MapName(q.zone)) or (q.inside and M.Name(q.inside))
+    if q.npc and zone then return L["From %s, %s"]:format(q.npc, zone) end
+    if q.npc then return L["From %s"]:format(q.npc) end
+    if zone then return L["Starts in %s"]:format(zone) end
+    return L["Where it starts is not known yet"]
+end
+
+-- Marked on the game's own map: yours through its quest tracking, one to take with its waypoint where it starts
+function Q.Mark(q)
+    if q.mine then
+        local ok = Call(C_SuperTrack and C_SuperTrack.SetSuperTrackedQuestID, q.id)
+        Q.marked = ok and q.id or Q.marked
+        return ok
+    end
+    if not (q.map and q.x and q.y) then return false end
+    local P = _G.UiMapPoint
+    local okC, can = Call(C_Map and C_Map.CanSetUserWaypointOnMap, q.map)
+    if not (type(P) == "table" and type(P.CreateFromCoordinates) == "function" and okC and ns.Yes(can)) then
+        return false
+    end
+    local okP, point = Call(P.CreateFromCoordinates, q.map, q.x, q.y)
+    if not (okP and point and Call(C_Map.SetUserWaypoint, point)) then return false end
+    Call(C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint, true)
+    Q.marked = q.id
+    return true
+end
+
+-- The quests that can be marked, in the order the log shows them
+function Q.Markable(list)
+    local out = {}
+    for _, q in ipairs(list.mine) do out[#out + 1] = q end
+    for _, q in ipairs(list.open) do
+        if q.map and q.x and q.y then out[#out + 1] = q end
+    end
+    return out
+end
+
+-- The next one marked (Y in a dungeon): the one after the last marked, round the list
+function Q.MarkNext(d)
+    local list = Q.Markable(Q.For(d))
+    if #list == 0 then return false end
+    local at = 0
+    for i, q in ipairs(list) do
+        if q.id == Q.marked then at = i end
+    end
+    for step = 1, #list do
+        local q = list[(at + step - 1) % #list + 1]
+        if Q.Mark(q) then
+            ns.Note("dungeon quests: marked %s (%d)", tostring(q.title), q.id)
+            return true
+        end
+    end
+    return false
+end
+
+---------------------------------------------------------------------------
+-- What you saw: who offered a quest and where
+---------------------------------------------------------------------------
+local events = CreateFrame("Frame")
+Q.events = events
+
+function Q.Offer()
+    local okI, id = Call(GetQuestID)
+    id = okI and Num(id)
+    if not id or id == 0 then return end
+    local okN, npc = Call(UnitName, "npc")
+    local map, x, y = M.Spot()
+    Q.offers[id] = { npc = okN and Text(npc) or nil, map = map, x = x, y = y }
+    Q.heard.offers = (Q.heard.offers or 0) + 1
+end
+
+events:SetScript("OnEvent", ns.Protect(function(_, event)
+    if event == "QUEST_DETAIL" then
+        Q.Offer()
+    elseif event == "QUEST_ACCEPTED" or event == "QUEST_LOG_UPDATE" or event == "QUEST_DATA_LOAD_RESULT"
+            or event == "QUESTLINE_UPDATE" then
+        if event == "QUEST_ACCEPTED" then Q.Learn() end
+        if M.Shown() and M.LogShown() then M.Later() end
+    end
+end))
+
+function Q.Listen(on)
+    if on then
+        for _, e in ipairs({ "QUEST_DETAIL", "QUEST_ACCEPTED", "QUEST_LOG_UPDATE", "QUEST_DATA_LOAD_RESULT",
+                             "QUESTLINE_UPDATE" }) do
+            pcall(events.RegisterEvent, events, e)
+        end
+    else
+        events:UnregisterAllEvents()
+    end
+end
+
+function Q.Report()
+    local parts = {}
+    for key, list in pairs(ns.db and ns.db.dungeonQuests or {}) do
+        local n, lines, placed = 0, {}, 0
+        for _, rec in pairs(list) do
+            n = n + 1
+            if rec.line then lines[rec.line] = true end
+            if rec.map then placed = placed + 1 end
+        end
+        local nl = 0
+        for _ in pairs(lines) do nl = nl + 1 end
+        parts[#parts + 1] = ("%s %d (chains %d, places %d)"):format(key, n, nl, placed)
+    end
+    table.sort(parts)
+    return ("dungeon quests kept: %s; offers seen %d, logs drawn %d, marked %s"):format(
+        #parts > 0 and table.concat(parts, ", ") or "none", Q.heard.offers or 0, Q.heard.asked or 0, tostring(Q.marked))
+end
+
+if M.running then Q.Listen(true) end                    -- (the module already running when this file loaded)

@@ -9,7 +9,8 @@
 --   * The game's own classic dungeon maps: twelve tiles of 256 (four across, three down) that still ship with the
 --     client, by file number. Only the top-left 1002 x 668 of them is the map.
 -- instance: the dungeon's number, the eighth thing GetInstanceInfo() says inside it. Dire Maul's wings share one, so
--- its floors are its wings. name: shown only where the game does not name the dungeon itself (GetRealZoneText).
+-- its floors are its wings. wing: the part of a place a floor belongs to (Scarlet Monastery's four wings, Dire Maul's
+-- three): the d-pad's left and right go from wing to wing, up and down from floor to floor. name: shown only where the game does not name the dungeon itself (GetRealZoneText).
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -94,10 +95,10 @@ D.list = {
             { tiles = { 448106, 448110, 448111, 448112, 448113, 448114, 448115, 448116, 448117, 448107, 448108, 448109 } },
     } },
     { key = "sm", instance = 189, name = L["Scarlet Monastery"], floors = {
-            { tiles = { 449760, 449764, 449765, 449766, 449767, 449768, 449769, 449770, 449771, 449761, 449762, 449763 } },
-            { tiles = { 449772, 449776, 449777, 449778, 449779, 449780, 449781, 449782, 449783, 449773, 449774, 449775 } },
-            { tiles = { 449784, 449788, 449789, 449790, 449791, 449792, 449793, 449794, 449795, 449785, 449786, 449787 } },
-            { tiles = { 449796, 449800, 449801, 449802, 449803, 449804, 449805, 449806, 449807, 449797, 449798, 449799 } },
+            { name = L["Graveyard"], wing = L["Graveyard"], tiles = { 449760, 449764, 449765, 449766, 449767, 449768, 449769, 449770, 449771, 449761, 449762, 449763 } },
+            { name = L["Library"], wing = L["Library"], tiles = { 449772, 449776, 449777, 449778, 449779, 449780, 449781, 449782, 449783, 449773, 449774, 449775 } },
+            { name = L["Armory"], wing = L["Armory"], tiles = { 449784, 449788, 449789, 449790, 449791, 449792, 449793, 449794, 449795, 449785, 449786, 449787 } },
+            { name = L["Cathedral"], wing = L["Cathedral"], tiles = { 449796, 449800, 449801, 449802, 449803, 449804, 449805, 449806, 449807, 449797, 449798, 449799 } },
     } },
     { key = "rfd", instance = 129, name = L["Razorfen Downs"], floors = {
             { tiles = { 448094, 448098, 448099, 448100, 448101, 448102, 448103, 448104, 448105, 448095, 448096, 448097 } },
@@ -130,12 +131,12 @@ D.list = {
             { tiles = { 447734, 447738, 447739, 447740, 447741, 447742, 447743, 447744, 447745, 447735, 447736, 447737 } },
     } },
     { key = "diremaul", instance = 429, name = L["Dire Maul"], floors = {
-            { name = L["East"] .. " 1", tiles = { 449556, 449560, 449561, 449562, 449563, 449564, 449565, 449566, 449567, 449557, 449558, 449559 } },
-            { name = L["East"] .. " 2", tiles = { 449568, 449572, 449573, 449574, 449575, 449576, 449577, 449578, 449579, 449569, 449570, 449571 } },
-            { name = L["North"], tiles = { 449508, 449512, 449513, 449514, 449515, 449516, 449517, 449518, 449519, 449509, 449510, 449511 } },
-            { name = L["West"] .. " 1", tiles = { 449520, 449524, 449525, 449526, 449527, 449528, 449529, 449530, 449531, 449521, 449522, 449523 } },
-            { name = L["West"] .. " 2", tiles = { 449532, 449536, 449537, 449538, 449539, 449540, 449541, 449542, 449543, 449533, 449534, 449535 } },
-            { name = L["West"] .. " 3", tiles = { 449544, 449548, 449549, 449550, 449551, 449552, 449553, 449554, 449555, 449545, 449546, 449547 } },
+            { name = L["East"] .. " 1", wing = L["East"], tiles = { 449556, 449560, 449561, 449562, 449563, 449564, 449565, 449566, 449567, 449557, 449558, 449559 } },
+            { name = L["East"] .. " 2", wing = L["East"], tiles = { 449568, 449572, 449573, 449574, 449575, 449576, 449577, 449578, 449579, 449569, 449570, 449571 } },
+            { name = L["North"], wing = L["North"], tiles = { 449508, 449512, 449513, 449514, 449515, 449516, 449517, 449518, 449519, 449509, 449510, 449511 } },
+            { name = L["West"] .. " 1", wing = L["West"], tiles = { 449520, 449524, 449525, 449526, 449527, 449528, 449529, 449530, 449531, 449521, 449522, 449523 } },
+            { name = L["West"] .. " 2", wing = L["West"], tiles = { 449532, 449536, 449537, 449538, 449539, 449540, 449541, 449542, 449543, 449533, 449534, 449535 } },
+            { name = L["West"] .. " 3", wing = L["West"], tiles = { 449544, 449548, 449549, 449550, 449551, 449552, 449553, 449554, 449555, 449545, 449546, 449547 } },
     } },
     { key = "scholo", instance = 289, name = L["Scholomance"], floors = {
             { tiles = { 5332424, 5332428, 5332429, 5332430, 5332431, 5332432, 5332433, 5332434, 5332435, 5332425, 5332426, 5332427 } },
@@ -157,7 +158,7 @@ D.list = {
 -- as Santiago Reyes's map pages place them; Riverglades is the game's own map 2548. Blackrock Mountain lies between
 -- two zones, and is listed under both.
 D.ZONES = {
-    hot = { 1426 }, rol = { 1420 }, exc = { 1437 }, kroldok = { 2548 }, dal = { 1416 }, drowned = { 1434 },
+    hot = { 1426 }, rol = { 1420, 1458 }, exc = { 1437 }, kroldok = { 2548 }, dal = { 1416 }, drowned = { 1434 },
     alcaz = { 1445 }, blackmaw = { 1447 }, shaper = { 1449 },
     rfc = { 1454 }, dm = { 1436 }, wc = { 1413 }, sfk = { 1421 }, stocks = { 1453 }, bfd = { 1440 },
     gnomer = { 1426 }, rfk = { 1413 }, sm = { 1420 }, rfd = { 1413 }, ulda = { 1418 }, zf = { 1446 },
@@ -165,9 +166,9 @@ D.ZONES = {
     scholo = { 1422 }, strat = { 1423 }, ony = { 1445 },
 }
 
--- Bosses are not listed here: the ones you defeat are remembered (DungeonMaps.lua), with what the field guide saw
--- them drop. Room is kept for a dungeon's quests, for when there is a source the HUD may use (none yet):
---   quests = { questID, ... }   shown down its map's right side, under its bosses.
+-- Bosses and quests are not listed here: the bosses you defeat are remembered (DungeonMaps.lua), with what the field
+-- guide saw them drop; the quests come from the game's quest log and quest lines, and the offers you saw in play
+-- (DungeonQuests.lua). The Ruins of Lordaeron lie under the Undercity (1458) as much as in Tirisfal Glades.
 
 D.byKey, D.byInstance, D.byZone = {}, {}, {}
 for _, d in ipairs(D.list) do

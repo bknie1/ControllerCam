@@ -10,4 +10,6 @@
 ## Group: ControllerCam
 
 MapData.lua
+DungeonQuestData.lua
 DungeonMaps.lua
+DungeonQuests.lua

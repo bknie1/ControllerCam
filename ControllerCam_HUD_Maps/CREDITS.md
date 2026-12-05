@@ -8,7 +8,7 @@ Wetlands, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold and
 
 They are used with his permission, which he gives to addons and other free projects on these terms:
 
-- he is credited (the HUD names him under every one of his maps, and here);
+- he is credited (his own credit is on every one of his maps, and he is named here and in the README);
 - his watermark and the credits on the maps stay as they are (the maps are only scaled to fit the game, never
   cropped or painted over: `docs/make_dungeon_maps.py`);
 - nobody sells them or charges for them.
@@ -20,3 +20,14 @@ permission: see his site.
 
 The maps of the classic dungeons are the game's own pictures, shown by the game's own file numbers. Nothing of them
 is in this addon.
+
+## The quests of each dungeon
+
+The table of dungeon quests in `DungeonQuestData.lua` holds facts gathered by hand from the **Warcraft Wiki**
+(<https://warcraft.wiki.gg>), whose text is under CC BY-SA 4.0: each quest's number, name, side, level and the
+level it needs, who gives it and where, who takes it back, and which quest comes before it. No quest text is copied.
+Each entry names its source (`src`). Forever's own quests come from the wiki's pages for World of Warcraft: Forever;
+the classic dungeons' quests come from its classic pages.
+
+What the game says always wins over this table: a quest you have done, have in your log or are offered is shown as the
+game has it.
