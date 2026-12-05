@@ -1,8 +1,8 @@
 -- ControllerCam HUD: quest talk. Talking to an NPC becomes a scene, as in a film:
 --   * you stand on the left, with your party behind you (those near enough to be seen), and the NPC stands on
 --     the right: the game's own 3D models of you all, turned to face each other. The NPC's lips move while
---     they speak, and yours move as you answer; the camera pushes in slowly on whoever speaks and eases back
---     out to full length when they are quiet;
+--     they speak, and yours move as you answer; whoever speaks steps slowly toward the camera, and back to full
+--     length when they are quiet;
 --   * between you, all they say at once, as the game's own window has it. Words too long for the screen
 --     scroll (the right stick or the mouse wheel), with a sign that more is below. With Spoken voicing them,
 --     the words not yet spoken are dimmed a little and the scroll follows the voice. What the quest asks of you
@@ -45,8 +45,10 @@ local T = { running = false, rows = {}, items = {}, seen = {}, seenCount = 0, re
             events = 0, held = {}, log = {} }
 ns.Talk = T
 
-T.COL = 600                    -- the conversation's width, between you and the NPC
-T.THINK = 500                  -- your answers' width (under the NPC's words, nearer you)
+T.COL = 520                    -- the conversation's width, between you and the NPC (narrow enough to leave the
+                               -- faces beside it in sight; long words grow it taller instead)
+T.THINK = 520                  -- your answers' width (under the NPC's words): as wide as theirs; its own colour
+                               -- and the gap between keep it apart
 T.PAD = 16                     -- room inside a panel's edges
 T.BOTTOM = 120                 -- the conversation's foot, this high over the bottom of the screen
 T.GAP = 30                     -- between the NPC's words and your answers (the reading buttons sit there)
@@ -67,23 +69,32 @@ T.ITEM = 32                    -- a reward's side
 T.PER_ROW = 2                  -- rewards in a row, as the game's window has them (T.Grid reads its own)
 T.TIP_ROOM = 300               -- the room a reward's preview needs beside the panel
 T.BUTTON_W, T.BUTTON_H = 76, 22
-T.TOP = 48                     -- room kept over the NPC's panel, at the top of the screen
+T.TOP = 36                     -- room kept over the NPC's panel, at the top of the screen
 T.MIN_LINES = 4                -- the words get at least this many lines' room before they scroll
 T.SCROLL = 520                 -- the right stick's scroll at full push, a second
 T.WHEEL = 3                    -- the mouse wheel's scroll, in lines a notch
 T.STICK = 0.25                 -- the right stick counts as pushed past this
 T.FOLLOW = 4                   -- after you scroll, the voice leaves the scroll to you this long
 T.FADE = 0.35                  -- the words fading in
-T.LIPS = 2.4                   -- the NPC's lips move this long on a new page (with no voice to follow)
+T.LIPS = 2.4                   -- the NPC's lips move at least this long on a new page (with no voice to follow),
+T.LIPS_MAX = 12                -- ...and at most this long,
+T.SPEAK_RATE = 15              -- ...as long as their words take to say, at this many letters a second
+T.TALK_LOOP = 2.2              -- the talk animation started again this often while they talk, where the game
+                               -- does not say when it ends (OnAnimFinished)
 T.GLIDE = 18                   -- the selection's move to another answer: this quick (a share a second)
 T.DIM = 0.68                   -- the answers and rewards not chosen, while one is
 T.UNSPOKEN = 0.55              -- the words Spoken has not reached yet: this bright
 T.LOOK = 0.1                   -- where the game's cursor is: looked at this often
 T.TALK_ANIM, T.REST_ANIM = 60, 0
-T.PUSH = 0.4                   -- the one speaking: the camera pushed in this far (0 full length, 1 their face)
+T.PUSH = 0.33                  -- the one speaking steps this share of the way to the camera (0.33: a third bigger
+                               -- than half again), and down as far as keeps their head in sight. Their model is
+                               -- moved, never its frame or camera: the game redraws a model afresh when those
+                               -- change, and a push-in that changed them each frame flashed (seen, 2026-12-05)
+T.DEPTH, T.MIDDLE = 4, 1       -- where the game does not say: its camera this far off, the model's middle this high
+T.RELOADS = 3                  -- a model loaded more often than this while pushed in is left full length
 T.PUSH_IN = 1.4                -- ...slowly (seconds: a time constant, most of the way in after three of them)
 T.PUSH_OUT = 0.6               -- ...and back out to full length a little quicker once they are quiet
-T.SETTLE = 0.002               -- a change of zoom smaller than this is not sent to the model
+T.SETTLE = 0.002               -- a change smaller than this is not drawn
 T.SEEN = 12                    -- buttons the game's cursor was seen on, kept for the debug report
 T.PARTY = 4
 T.WINDOWS = { gossip = "GossipFrame", quest = "QuestFrame" }
@@ -587,7 +598,22 @@ local function Figure(parent, w, h)
         model:Hide()
         f.model = model
         -- the game sets a model's pose afresh once it has loaded it: ours is put back then
-        pcall(model.SetScript, model, "OnModelLoaded", function() T.Pose(f) end)
+        -- the talk animation plays once: started again as it ends, for as long as they talk
+        pcall(model.SetScript, model, "OnAnimFinished", function()
+            f.ends = (f.ends or 0) + 1
+            if f.talking and f.from == "model" then
+                f.talkFor = 0
+                Try(model.SetAnimation, model, T.TALK_ANIM)
+            end
+        end)
+        pcall(model.SetScript, model, "OnModelLoaded", function()
+            f.loads = (f.loads or 0) + 1                -- (counted: a push-in that reloads the model would flash)
+            if (f.zoom or 0) > 0 and f.loads > T.RELOADS and not f.still then
+                f.still, f.zoom = true, 0               -- moving it reloads it here: this one is not pushed in
+                T.Log("a model reloaded as it was pushed in: the push-in stopped for it")
+            end
+            T.Pose(f)
+        end)
     end
     f:Hide()
     return f
@@ -596,17 +622,44 @@ end
 function T.Pose(f)
     local m = f and f.model
     if not m or f.from ~= "model" then return end
-    Try(m.SetPortraitZoom, m, f.zoom or 0)
-    f.sent = f.zoom or 0
+    Try(m.SetPortraitZoom, m, 0)
     Try(m.SetCamDistanceScale, m, 1)
     Try(m.SetFacing, m, f.facing or 0)
     Try(m.SetAnimation, m, f.talking and T.TALK_ANIM or T.REST_ANIM)
+    T.Measure(f)
+    T.Step(f)
+end
+
+-- How far a figure's camera stands from what it looks at, and how high that is (the middle of the model, its
+-- feet at 0): the game's own full-length framing, read once the model is loaded. A grown man's otherwise.
+function T.Measure(f)
+    local m = f and f.model
+    if not m then return end
+    local cx, cy, cz = Try(m.GetCameraPosition, m)
+    local tx, ty, tz = Try(m.GetCameraTarget, m)
+    cx, cy, cz, tx, ty, tz = Num(cx), Num(cy), Num(cz), Num(tx), Num(ty), Num(tz)
+    local d = (cx and cy and cz and tx and ty and tz)
+        and math.sqrt((cx - tx) ^ 2 + (cy - ty) ^ 2 + (cz - tz) ^ 2) or nil
+    f.depth = (d and d > 0.1 and d < 100) and d or T.DEPTH
+    f.middle = (tz and tz > 0.05 and tz < 50) and tz or T.MIDDLE
+    f.measured = d ~= nil
+end
+
+-- A figure's model put where its push-in (f.zoom) has it: toward its camera by that share of the way, and down
+-- by as much of its middle's height, so its head stays in sight as it grows
+function T.Step(f)
+    local m = f and f.model
+    if not m then return end
+    local z = f.zoom or 0
+    Try(m.SetPosition, m, z * (f.depth or T.DEPTH), 0, -z * (f.middle or T.MIDDLE))
+    f.sent = z
 end
 
 -- Put a unit in a figure, turned by `facing`; returns how it was drawn ("model", or nil for nothing)
 local function Cast(f, unit, facing)
     f.facing, f.talking, f.from = facing, false, nil
-    f.zoom, f.sent = 0, nil                        -- someone new: seen full length first
+    f.zoom, f.depth, f.middle, f.measured = 0, nil, nil, nil   -- someone new: seen full length first
+    f.loads, f.still = 0, nil
     local here = ns.Yes(Try(UnitExists, unit))
     if not (here and f.model) then
         f:Hide()
@@ -627,7 +680,23 @@ end
 local function Talking(f, on)
     if not (f and f.from == "model") or f.talking == on then return end
     f.talking = on
+    f.talkFor = 0
     Try(f.model.SetAnimation, f.model, on and T.TALK_ANIM or T.REST_ANIM)
+end
+
+-- Each frame: one talking whose model never says its animation ended (OnAnimFinished) has it started again
+-- every T.TALK_LOOP, so their lips keep moving for as long as they talk
+function T.KeepTalking(dt)
+    for _, f in ipairs(stage and { stage.you, stage.npc } or {}) do
+        if f.talking and f.from == "model" and (f.ends or 0) == 0 then
+            f.talkFor = (f.talkFor or 0) + (dt or 0)
+            if f.talkFor >= T.TALK_LOOP then
+                f.talkFor = 0
+                f.again = (f.again or 0) + 1
+                Try(f.model.SetAnimation, f.model, T.TALK_ANIM)
+            end
+        end
+    end
 end
 
 -- The NPC's lips move while their words come, and they stand at rest after
@@ -638,15 +707,26 @@ end
 
 -- The camera on the one speaking, as a film cuts between two people talking: it pushes in slowly from full
 -- length toward their chest while they talk (the NPC while its lips move or Spoken voices it, you while you
--- answer), and eases back out to full length once they are quiet. The one listening stays full length. The
--- model's own portrait zoom (SetPortraitZoom), eased a little each frame; none with the game's reduced motion.
+-- answer), and eases back out to full length once they are quiet. The one listening stays full length. Done by
+-- stepping the model toward its camera (T.Step): its frame and camera never change, as the game redraws a model
+-- afresh when they do (both flashed, eased each frame). None with the game's reduced motion.
+
+-- A figure's frame where T.Place stood it (f.base)
+function T.Frame(f)
+    local b = f and f.base
+    if not b then return end
+    f:SetSize(b.w, b.h)
+    f:ClearAllPoints()
+    f:SetPoint(b.point, UIParent, "BOTTOM", b.x, b.y)
+end
+
 function T.Camera(dt)
-    if not stage then return end
+    if not stage or (T.PUSH or 0) <= 0 then return end
     local speaker = (T.youSay and stage.you) or (T.talking and stage.npc) or nil
     local calm = ns.Calm()
     for _, f in ipairs({ stage.you, stage.npc }) do
         if f.from == "model" and f.model then
-            local goal = (not calm and rawequal(f, speaker)) and T.PUSH or 0
+            local goal = (not calm and not f.still and rawequal(f, speaker)) and T.PUSH or 0
             local z = f.zoom or 0
             if calm then
                 z = 0
@@ -657,8 +737,7 @@ function T.Camera(dt)
             end
             f.zoom = z
             if f.sent == nil or math.abs(z - f.sent) >= T.SETTLE or (z == goal and f.sent ~= z) then
-                Try(f.model.SetPortraitZoom, f.model, z)
-                f.sent = z
+                T.Step(f)
             end
         end
     end
@@ -1149,12 +1228,10 @@ function T.Place()
     say:ClearAllPoints()
     say:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOM", col / 2, T.BOTTOM + (T.thinkH or 60) + T.GAP)
     local you, npc = stage.you, stage.npc
-    you:SetSize(side, T.FIGURE_H)
-    you:ClearAllPoints()
-    you:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOM", -col / 2 + T.OVERLAP, T.FEET)
-    npc:SetSize(side, T.FIGURE_H)
-    npc:ClearAllPoints()
-    npc:SetPoint("BOTTOMLEFT", UIParent, "BOTTOM", col / 2 - T.OVERLAP, T.FEET)
+    you.base = { w = side, h = T.FIGURE_H, point = "BOTTOMRIGHT", x = -col / 2 + T.OVERLAP, y = T.FEET, dir = 1 }
+    npc.base = { w = side, h = T.FIGURE_H, point = "BOTTOMLEFT", x = col / 2 - T.OVERLAP, y = T.FEET, dir = -1 }
+    T.Frame(you)
+    T.Frame(npc)
     local right = -col / 2 + T.OVERLAP - side * 0.45
     for i, f in ipairs(stage.party) do
         f:ClearAllPoints()
@@ -1510,8 +1587,9 @@ function T.Tick(dt)
             T.heard = false                     -- the voice is done: everything it said stays, all bright
             FollowVoice(nil, dt)
         end
-        T.Lips(T.t < T.LIPS)
+        T.Lips(T.t < (T.lipsFor or T.LIPS))
     end
+    T.KeepTalking(dt)
     T.Camera(dt)
     T.Glide(dt)
     T.Stick(dt)
@@ -2189,7 +2267,7 @@ local function Unload(f)
         Try(f.model.ClearModel, f.model)
         f.model:Hide()
     end
-    f.from, f.talking, f.zoom, f.sent = nil, nil, 0, nil
+    f.from, f.talking, f.zoom = nil, nil, 0
     f:Hide()
 end
 
@@ -2366,6 +2444,8 @@ function T.Open(kind, window)
     T.page, T.window = page, window
     if not same then
         T.parts = T.Parts(page.text)
+        local _, letters = T.Count(T.parts)
+        T.lipsFor = math.max(T.LIPS, math.min(T.LIPS_MAX, letters / T.SPEAK_RATE))
         T.t, T.choice, T.heard, T.upto, T.scroll, T.scrolledAt = 0, nil, false, nil, 0, nil
         T.opened = T.opened + 1
     end
@@ -2462,7 +2542,9 @@ function T.Describe()
         T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
         T.voiced and ", voiced" or "",
         cast.you or "none", cast.npc or "none", cast.party or 0,
-        stage and (" (camera pushed in: you %.2f, NPC %.2f)"):format(stage.you.zoom or 0, stage.npc.zoom or 0) or "",
+        stage and (" (pushed in: you %.2f, NPC %.2f; NPC's camera %.1f away, its middle %.1f high%s; models loaded: you %d, NPC %d)"):format(
+            stage.you.zoom or 0, stage.npc.zoom or 0, stage.npc.depth or T.DEPTH, stage.npc.middle or T.MIDDLE,
+            stage.npc.measured and "" or ", not told: guessed", stage.you.loads or 0, stage.npc.loads or 0) or "",
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
         .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s; reward previews asked %d, shown %d%s"):format(

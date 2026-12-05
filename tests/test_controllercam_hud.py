@@ -30639,7 +30639,7 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(T.scrollMax, 0)
         self.assertFalse(T.say.more.shown)
         self.assertIn("5 sentences, all in sight", T.Describe())
-        e.update(T.LIPS + 0.5)
+        e.update(T.lipsFor + 0.5)
         self.assertEqual(words, plain(T.say.words.text))                          # nothing paced: still all of it
         para = "The ridge wolves grow bolder every night, and the farmers have stopped counting the sheep they lose."
         e.TQ.text = "\n\n".join([para] * 14)                                      # more than the screen has room for
@@ -30943,29 +30943,74 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(st.you.model.anim, T.REST_ANIM)
         self.assertEqual(e.errors(), [])
 
+    def test_the_npc_keeps_talking_for_as_long_as_their_words_take(self):
+        e = self.env()
+        self.open(e)
+        T = e.T
+        npc = T.stage.npc
+        npc.model.SetAnimation = e.lua.eval("function(self, a) self.anim = a; self.starts = (self.starts or 0) + 1 end")
+        n, letters = T.Count(T.parts)
+        self.assertAlmostEqual(T.lipsFor, max(T.LIPS, min(T.LIPS_MAX, letters / T.SPEAK_RATE)))
+        self.assertGreater(T.lipsFor, T.LIPS)                                     # a long page: longer than the least
+        e.update(T.TALK_LOOP * 2 + 0.1)                                           # the game never says it ended:
+        self.assertEqual(npc.model.anim, T.TALK_ANIM)                             # started again, still talking
+        self.assertGreaterEqual(npc.again, 2)
+        npc.model.scripts.OnAnimFinished()                                        # it says so: started again then,
+        self.assertEqual(npc.ends, 1)
+        again = npc.again
+        e.update(T.TALK_LOOP * 2)
+        self.assertEqual(npc.again, again)                                        # and no longer by the clock
+        e.update(T.lipsFor)                                                       # done: at rest
+        self.assertEqual(npc.model.anim, T.REST_ANIM)
+        starts = npc.model.starts
+        npc.model.scripts.OnAnimFinished()
+        self.assertEqual(npc.model.starts, starts)                                # (not started again at rest)
+        self.assertEqual(e.errors(), [])
+
     def test_the_camera_pushes_in_on_whoever_speaks(self):
         e = self.env()
         self.open(e)
         T = e.T
         st = T.stage
-        for f in (st.you, st.npc):
-            f.model.SetPortraitZoom = e.lua.eval("function(self, z) self.zoomed = z; self.sends = (self.sends or 0) + 1 end")
+        e.lua.execute("""
+            local st = ControllerCamHUD.ns.Talk.stage
+            for _, f in ipairs({ st.you, st.npc }) do
+                f.model.SetPosition = function(self, x, y, z) self.pos = { x, y, z }; self.moves = (self.moves or 0) + 1 end
+                f.model.GetCameraPosition = function() return 4.5, 0, 1.2 end
+                f.model.GetCameraTarget = function() return 0, 0, 1.2 end
+                local size = f.SetSize
+                f.SetSize = function(self, w, h) self.sizes = (self.sizes or 0) + 1; size(self, w, h) end
+                f.model.scripts.OnModelLoaded()          -- (the game has loaded it: measured)
+            end""")
+        self.assertAlmostEqual(st.npc.depth, 4.5)                                 # the game's own framing, read
+        self.assertAlmostEqual(st.npc.middle, 1.2)
         self.assertLess(st.npc.zoom, 0.05)                                        # full length to begin
+        sizes = st.npc.sizes or 0
         e.update(1.0)                                                             # the NPC speaks: pushed in, slowly
         self.assertGreater(st.npc.zoom, 0.1)
         self.assertLess(st.npc.zoom, T.PUSH)
-        self.assertAlmostEqual(st.npc.model.zoomed, st.npc.zoom, places=2)
+        x, y, z = list(st.npc.model.pos.values())
+        self.assertAlmostEqual(x, st.npc.zoom * 4.5, places=1)                    # toward its camera,
+        self.assertAlmostEqual(z, -st.npc.zoom * 1.2, places=1)                   # and down: its head in sight
+        self.assertEqual(st.npc.sizes or 0, sizes)                                # its frame never changed
         self.assertEqual(st.you.zoom, 0)                                          # the one listening: full length
-        e.update(T.LIPS + 4)                                                      # quiet: back out, all the way
+        e.update(T.lipsFor + 4)                                                   # quiet: back out, all the way
         self.assertEqual(st.npc.zoom, 0)
-        self.assertEqual(st.npc.model.zoomed, 0)
-        sends = st.npc.model.sends
+        self.assertEqual(list(st.npc.model.pos.values())[0], 0)
+        moves = st.npc.model.moves
         e.update(1.0)
-        self.assertEqual(st.npc.model.sends, sends)                               # (still: nothing sent)
+        self.assertEqual(st.npc.model.moves, moves)                               # (still: nothing sent)
         self.click(T.rows[1])                                                     # you answer: on you
         e.update(1.0)
         self.assertGreater(st.you.zoom, 0.1)
-        self.assertIn("camera pushed in: you 0.", T.Describe())
+        self.assertIn("pushed in: you 0.", T.Describe())
+        self.assertIn("models loaded: you 1, NPC 1", T.Describe())
+        for _ in range(T.RELOADS + 1):                                            # should moving it reload it, it
+            st.you.model.scripts.OnModelLoaded()                                  # stays full length: no flashing
+        self.assertTrue(st.you.still)
+        e.update(0.5)
+        self.assertEqual(st.you.zoom, 0)
+        self.assertIn("push-in stopped", " ".join(T.log.values()))
         e.ns.Calm = e.lua.eval("function() return true end")                      # reduced motion: no push at all
         e.update(0.05)
         self.assertEqual(st.you.zoom, 0)
