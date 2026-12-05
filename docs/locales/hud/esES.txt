@@ -79,7 +79,7 @@ la ruta de la parte superior del mapa del mundo gana un paso más, Mazmorras: en
 Entradas de mazmorras
 un icono en el mapa de la zona en la entrada de cada mazmorra; al pulsarlo se muestra el mapa de la mazmorra. Una entrada se conoce cuando has entrado por ella tú mismo (con cualquiera de tus personajes), o cuando el propio juego dice dónde está
 Conversación de misión (experimental)
-hablar con un PNJ se convierte en una escena: tú y tu grupo a la izquierda, el PNJ a la derecha y, entre vosotros, todas sus palabras a la vez, lo que pide la misión, sus recompensas y tus respuestas, con la elegida resaltada. Las palabras que no caben en pantalla se desplazan con el stick derecho o la rueda del ratón. La ventana del juego sigue funcionando sin verse debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras, y sus botones y la cruceta la controlan; pon Spoken en Voice only para que sus propias palabras no salgan en pantalla
+hablar con un PNJ se convierte en una escena: tú y tu grupo a la izquierda, el PNJ a la derecha y, entre vosotros, todas sus palabras a la vez, lo que pide la misión, sus recompensas y tus respuestas, con la elegida resaltada. Las palabras que no caben en pantalla se desplazan con el stick derecho o la rueda del ratón. La ventana del juego sigue funcionando sin verse debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras y puedes responder mientras habla; mantén la derecha de la cruceta para saltarla. Pon Spoken en Voice only para que sus propias palabras no salgan en pantalla
 La del juego
 Las fuentes solo se pueden elegir donde el idioma del juego se escribe con letras latinas.
 Fuente: %s
@@ -2499,12 +2499,13 @@ Completar misión
 Elige primero tu recompensa.
 Equipado actualmente
 Pausa
-Siguiente
+Saltar
 %d de experiencia
 Objetivos de la misión
 Hay más abajo: stick derecho
 Hay más abajo: rueda del ratón
 Reanudar
+Mantén %s para saltar
 Pulsa %s otra vez para completar la misión.
 Haz clic otra vez para completar la misión.
 Pulsa %s para elegir esta recompensa.

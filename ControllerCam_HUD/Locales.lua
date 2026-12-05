@@ -88,7 +88,7 @@ local ENGLISH = {
     "Dungeon entrances",  -- 79
     "an icon on the zone map at each dungeon's way in; clicking it shows the dungeon's map. A way in is known once you have walked in there yourself (on any of your characters), or when the game itself says where it is",  -- 80
     "Quest talk (experimental)",  -- 81
-    "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and its buttons and the d-pad drive it; set Spoken to Voice only to keep its own words off the screen",  -- 82
+    "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to keep its own words off the screen",  -- 82
     "The game's",  -- 83
     "Fonts can be chosen only where the game's language is written in Latin letters.",  -- 84
     "Font: %s",  -- 85
@@ -2508,43 +2508,44 @@ local ENGLISH = {
     "Choose your reward first.",  -- 2499
     "Currently equipped",  -- 2500
     "Pause",  -- 2501
-    "Next",  -- 2502
+    "Skip",  -- 2502
     "%d experience",  -- 2503
     "Quest Objectives",  -- 2504
     "More below: right stick",  -- 2505
     "More below: mouse wheel",  -- 2506
     "Resume",  -- 2507
-    "Press %s again to complete the quest.",  -- 2508
-    "Click again to complete the quest.",  -- 2509
-    "Press %s to choose this reward.",  -- 2510
-    "Click to choose this reward.",  -- 2511
-    "collected",  -- 2512
-    "collected from another item",  -- 2513
-    "not collected yet",  -- 2514
-    "Appearance",  -- 2515
-    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2516
-    "Looking through your collection...",  -- 2517
-    "Your outfit is back as it was.",  -- 2518
-    "%s: %d of %d pieces put on.",  -- 2519
-    "%d would not go on this outfit.",  -- 2520
-    "One complete set",  -- 2521
-    "One set you have pieces of",  -- 2522
-    "%d complete sets",  -- 2523
-    "%d sets you have pieces of",  -- 2524
-    "you can't wear this",  -- 2525
-    "missing",  -- 2526
-    "All %d pieces",  -- 2527
-    "%d of %d pieces",  -- 2528
-    "Missing: %s",  -- 2529
-    "No complete sets yet. %s shows all your sets.",  -- 2530
-    "Show all sets",  -- 2531
-    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2532
-    "Undo",  -- 2533
-    "Complete sets only",  -- 2534
-    "Delete the custom set %s? It can't be brought back.",  -- 2535
-    "Delete",  -- 2536
-    "Point at a custom set first.",  -- 2537
-    "%s  Delete custom set",  -- 2538
+    "Hold %s to skip",  -- 2508
+    "Press %s again to complete the quest.",  -- 2509
+    "Click again to complete the quest.",  -- 2510
+    "Press %s to choose this reward.",  -- 2511
+    "Click to choose this reward.",  -- 2512
+    "collected",  -- 2513
+    "collected from another item",  -- 2514
+    "not collected yet",  -- 2515
+    "Appearance",  -- 2516
+    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2517
+    "Looking through your collection...",  -- 2518
+    "Your outfit is back as it was.",  -- 2519
+    "%s: %d of %d pieces put on.",  -- 2520
+    "%d would not go on this outfit.",  -- 2521
+    "One complete set",  -- 2522
+    "One set you have pieces of",  -- 2523
+    "%d complete sets",  -- 2524
+    "%d sets you have pieces of",  -- 2525
+    "you can't wear this",  -- 2526
+    "missing",  -- 2527
+    "All %d pieces",  -- 2528
+    "%d of %d pieces",  -- 2529
+    "Missing: %s",  -- 2530
+    "No complete sets yet. %s shows all your sets.",  -- 2531
+    "Show all sets",  -- 2532
+    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2533
+    "Undo",  -- 2534
+    "Complete sets only",  -- 2535
+    "Delete the custom set %s? It can't be brought back.",  -- 2536
+    "Delete",  -- 2537
+    "Point at a custom set first.",  -- 2538
+    "%s  Delete custom set",  -- 2539
 }
 
 local TRANSLATIONS = {
@@ -2630,7 +2631,7 @@ local TRANSLATIONS = {
         "Dungeoneingänge",  -- 79
         "ein Symbol auf der Zonenkarte am Eingang jedes Dungeons; ein Klick darauf zeigt die Karte des Dungeons. Ein Eingang ist bekannt, sobald du dort selbst hineingegangen bist (mit einem deiner Charaktere) oder wenn das Spiel selbst sagt, wo er ist",  -- 80
         "Questgespräch (experimentell)",  -- 81
-        "ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und seine Knöpfe und das Steuerkreuz steuern sie; stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben",  -- 82
+        "ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und du kannst antworten, während sie spricht; halte rechts auf dem Steuerkreuz, um sie zu überspringen. Stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben",  -- 82
         "Die des Spiels",  -- 83
         "Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.",  -- 84
         "Schriftart: %s",  -- 85
@@ -5050,43 +5051,44 @@ local TRANSLATIONS = {
         "Wähle zuerst deine Belohnung.",  -- 2499
         "Derzeit angelegt",  -- 2500
         "Pause",  -- 2501
-        "Vor",  -- 2502
+        "Überspringen",  -- 2502
         "%d Erfahrung",  -- 2503
         "Questziele",  -- 2504
         "Mehr darunter: rechter Stick",  -- 2505
         "Mehr darunter: Mausrad",  -- 2506
         "Fortsetzen",  -- 2507
-        "Drücke %s erneut, um die Quest abzuschließen.",  -- 2508
-        "Klicke erneut, um die Quest abzuschließen.",  -- 2509
-        "Drücke %s, um diese Belohnung zu wählen.",  -- 2510
-        "Klicke, um diese Belohnung zu wählen.",  -- 2511
-        "gesammelt",  -- 2512
-        "über einen anderen Gegenstand gesammelt",  -- 2513
-        "noch nicht gesammelt",  -- 2514
-        "Vorlage",  -- 2515
-        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2516
-        "Deine Sammlung wird durchgesehen...",  -- 2517
-        "Dein Outfit ist wieder wie vorher.",  -- 2518
-        "%s: %d von %d Teilen angelegt.",  -- 2519
-        "%d passten nicht auf dieses Outfit.",  -- 2520
-        "Ein vollständiges Set",  -- 2521
-        "Ein Set, von dem du Teile hast",  -- 2522
-        "%d vollständige Sets",  -- 2523
-        "%d Sets, von denen du Teile hast",  -- 2524
-        "kannst du nicht tragen",  -- 2525
-        "fehlt",  -- 2526
-        "Alle %d Teile",  -- 2527
-        "%d von %d Teilen",  -- 2528
-        "Fehlt: %s",  -- 2529
-        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2530
-        "Alle Sets zeigen",  -- 2531
-        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2532
-        "Rückgängig",  -- 2533
-        "Nur vollständige Sets",  -- 2534
-        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2535
-        "Löschen",  -- 2536
-        "Zeigt zuerst auf ein eigenes Set.",  -- 2537
-        "%s  Eigenes Set löschen",  -- 2538
+        "%s halten zum Überspringen",  -- 2508
+        "Drücke %s erneut, um die Quest abzuschließen.",  -- 2509
+        "Klicke erneut, um die Quest abzuschließen.",  -- 2510
+        "Drücke %s, um diese Belohnung zu wählen.",  -- 2511
+        "Klicke, um diese Belohnung zu wählen.",  -- 2512
+        "gesammelt",  -- 2513
+        "über einen anderen Gegenstand gesammelt",  -- 2514
+        "noch nicht gesammelt",  -- 2515
+        "Vorlage",  -- 2516
+        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2517
+        "Deine Sammlung wird durchgesehen...",  -- 2518
+        "Dein Outfit ist wieder wie vorher.",  -- 2519
+        "%s: %d von %d Teilen angelegt.",  -- 2520
+        "%d passten nicht auf dieses Outfit.",  -- 2521
+        "Ein vollständiges Set",  -- 2522
+        "Ein Set, von dem du Teile hast",  -- 2523
+        "%d vollständige Sets",  -- 2524
+        "%d Sets, von denen du Teile hast",  -- 2525
+        "kannst du nicht tragen",  -- 2526
+        "fehlt",  -- 2527
+        "Alle %d Teile",  -- 2528
+        "%d von %d Teilen",  -- 2529
+        "Fehlt: %s",  -- 2530
+        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2531
+        "Alle Sets zeigen",  -- 2532
+        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2533
+        "Rückgängig",  -- 2534
+        "Nur vollständige Sets",  -- 2535
+        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2536
+        "Löschen",  -- 2537
+        "Zeigt zuerst auf ein eigenes Set.",  -- 2538
+        "%s  Eigenes Set löschen",  -- 2539
     },
     esES = {
         "error:",  -- 1
@@ -5170,7 +5172,7 @@ local TRANSLATIONS = {
         "Entradas de mazmorras",  -- 79
         "un icono en el mapa de la zona en la entrada de cada mazmorra; al pulsarlo se muestra el mapa de la mazmorra. Una entrada se conoce cuando has entrado por ella tú mismo (con cualquiera de tus personajes), o cuando el propio juego dice dónde está",  -- 80
         "Conversación de misión (experimental)",  -- 81
-        "hablar con un PNJ se convierte en una escena: tú y tu grupo a la izquierda, el PNJ a la derecha y, entre vosotros, todas sus palabras a la vez, lo que pide la misión, sus recompensas y tus respuestas, con la elegida resaltada. Las palabras que no caben en pantalla se desplazan con el stick derecho o la rueda del ratón. La ventana del juego sigue funcionando sin verse debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras, y sus botones y la cruceta la controlan; pon Spoken en Voice only para que sus propias palabras no salgan en pantalla",  -- 82
+        "hablar con un PNJ se convierte en una escena: tú y tu grupo a la izquierda, el PNJ a la derecha y, entre vosotros, todas sus palabras a la vez, lo que pide la misión, sus recompensas y tus respuestas, con la elegida resaltada. Las palabras que no caben en pantalla se desplazan con el stick derecho o la rueda del ratón. La ventana del juego sigue funcionando sin verse debajo, así que el mando hace allí lo de siempre. Con Spoken instalado, su voz guía las palabras y puedes responder mientras habla; mantén la derecha de la cruceta para saltarla. Pon Spoken en Voice only para que sus propias palabras no salgan en pantalla",  -- 82
         "La del juego",  -- 83
         "Las fuentes solo se pueden elegir donde el idioma del juego se escribe con letras latinas.",  -- 84
         "Fuente: %s",  -- 85
@@ -7590,43 +7592,44 @@ local TRANSLATIONS = {
         "Elige primero tu recompensa.",  -- 2499
         "Equipado actualmente",  -- 2500
         "Pausa",  -- 2501
-        "Siguiente",  -- 2502
+        "Saltar",  -- 2502
         "%d de experiencia",  -- 2503
         "Objetivos de la misión",  -- 2504
         "Hay más abajo: stick derecho",  -- 2505
         "Hay más abajo: rueda del ratón",  -- 2506
         "Reanudar",  -- 2507
-        "Pulsa %s otra vez para completar la misión.",  -- 2508
-        "Haz clic otra vez para completar la misión.",  -- 2509
-        "Pulsa %s para elegir esta recompensa.",  -- 2510
-        "Haz clic para elegir esta recompensa.",  -- 2511
-        "conseguida",  -- 2512
-        "conseguida con otro objeto",  -- 2513
-        "aún no conseguida",  -- 2514
-        "Apariencia",  -- 2515
-        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2516
-        "Revisando tu colección...",  -- 2517
-        "Tu atuendo vuelve a estar como antes.",  -- 2518
-        "%s: %d de %d piezas puestas.",  -- 2519
-        "%d no se pudieron poner en este atuendo.",  -- 2520
-        "Un conjunto completo",  -- 2521
-        "Un conjunto del que tienes piezas",  -- 2522
-        "%d conjuntos completos",  -- 2523
-        "%d conjuntos de los que tienes piezas",  -- 2524
-        "no puedes llevarlo",  -- 2525
-        "falta",  -- 2526
-        "Las %d piezas",  -- 2527
-        "%d de %d piezas",  -- 2528
-        "Falta: %s",  -- 2529
-        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2530
-        "Ver todos los conjuntos",  -- 2531
-        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2532
-        "Deshacer",  -- 2533
-        "Solo conjuntos completos",  -- 2534
-        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2535
-        "Borrar",  -- 2536
-        "Apunta primero a un conjunto personalizado.",  -- 2537
-        "%s  Borrar conjunto personalizado",  -- 2538
+        "Mantén %s para saltar",  -- 2508
+        "Pulsa %s otra vez para completar la misión.",  -- 2509
+        "Haz clic otra vez para completar la misión.",  -- 2510
+        "Pulsa %s para elegir esta recompensa.",  -- 2511
+        "Haz clic para elegir esta recompensa.",  -- 2512
+        "conseguida",  -- 2513
+        "conseguida con otro objeto",  -- 2514
+        "aún no conseguida",  -- 2515
+        "Apariencia",  -- 2516
+        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2517
+        "Revisando tu colección...",  -- 2518
+        "Tu atuendo vuelve a estar como antes.",  -- 2519
+        "%s: %d de %d piezas puestas.",  -- 2520
+        "%d no se pudieron poner en este atuendo.",  -- 2521
+        "Un conjunto completo",  -- 2522
+        "Un conjunto del que tienes piezas",  -- 2523
+        "%d conjuntos completos",  -- 2524
+        "%d conjuntos de los que tienes piezas",  -- 2525
+        "no puedes llevarlo",  -- 2526
+        "falta",  -- 2527
+        "Las %d piezas",  -- 2528
+        "%d de %d piezas",  -- 2529
+        "Falta: %s",  -- 2530
+        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2531
+        "Ver todos los conjuntos",  -- 2532
+        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2533
+        "Deshacer",  -- 2534
+        "Solo conjuntos completos",  -- 2535
+        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2536
+        "Borrar",  -- 2537
+        "Apunta primero a un conjunto personalizado.",  -- 2538
+        "%s  Borrar conjunto personalizado",  -- 2539
     },
     frFR = {
         "erreur:",  -- 1
@@ -7710,7 +7713,7 @@ local TRANSLATIONS = {
         "Entrées de donjon",  -- 79
         "une icône sur la carte de la zone à l'entrée de chaque donjon ; un clic dessus montre la carte du donjon. Une entrée est connue une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu lui-même dit où elle se trouve",  -- 80
         "Dialogue de quête (expérimental)",  -- 81
-        "parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et ses boutons et la croix directionnelle la pilotent ; réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran",  -- 82
+        "parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et vous pouvez répondre pendant qu'elle parle ; maintenez la droite de la croix directionnelle pour la passer. Réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran",  -- 82
         "Celle du jeu",  -- 83
         "Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.",  -- 84
         "Police: %s",  -- 85
@@ -10130,43 +10133,44 @@ local TRANSLATIONS = {
         "Choisissez d'abord votre récompense.",  -- 2499
         "Actuellement équipé",  -- 2500
         "Pause",  -- 2501
-        "Suivant",  -- 2502
+        "Passer",  -- 2502
         "%d points d'expérience",  -- 2503
         "Objectifs de la quête",  -- 2504
         "Suite plus bas : stick droit",  -- 2505
         "Suite plus bas : molette de la souris",  -- 2506
         "Reprendre",  -- 2507
-        "Appuie de nouveau sur %s pour terminer la quête.",  -- 2508
-        "Clique de nouveau pour terminer la quête.",  -- 2509
-        "Appuie sur %s pour choisir cette récompense.",  -- 2510
-        "Clique pour choisir cette récompense.",  -- 2511
-        "collectée",  -- 2512
-        "collectée via un autre objet",  -- 2513
-        "pas encore collectée",  -- 2514
-        "Apparence",  -- 2515
-        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2516
-        "Examen de votre collection...",  -- 2517
-        "Votre tenue est revenue telle qu'elle était.",  -- 2518
-        "%s : %d pièces sur %d mises en place.",  -- 2519
-        "%d n'ont pas pu aller sur cette tenue.",  -- 2520
-        "Un ensemble complet",  -- 2521
-        "Un ensemble dont vous avez des pièces",  -- 2522
-        "%d ensembles complets",  -- 2523
-        "%d ensembles dont vous avez des pièces",  -- 2524
-        "vous ne pouvez pas le porter",  -- 2525
-        "manquant",  -- 2526
-        "Les %d pièces",  -- 2527
-        "%d pièces sur %d",  -- 2528
-        "Manque : %s",  -- 2529
-        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2530
-        "Tous les ensembles",  -- 2531
-        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2532
-        "Annuler",  -- 2533
-        "Ensembles complets",  -- 2534
-        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2535
-        "Supprimer",  -- 2536
-        "Visez d'abord un ensemble personnalisé.",  -- 2537
-        "%s  Supprimer l'ensemble personnalisé",  -- 2538
+        "Maintenir %s pour passer",  -- 2508
+        "Appuie de nouveau sur %s pour terminer la quête.",  -- 2509
+        "Clique de nouveau pour terminer la quête.",  -- 2510
+        "Appuie sur %s pour choisir cette récompense.",  -- 2511
+        "Clique pour choisir cette récompense.",  -- 2512
+        "collectée",  -- 2513
+        "collectée via un autre objet",  -- 2514
+        "pas encore collectée",  -- 2515
+        "Apparence",  -- 2516
+        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2517
+        "Examen de votre collection...",  -- 2518
+        "Votre tenue est revenue telle qu'elle était.",  -- 2519
+        "%s : %d pièces sur %d mises en place.",  -- 2520
+        "%d n'ont pas pu aller sur cette tenue.",  -- 2521
+        "Un ensemble complet",  -- 2522
+        "Un ensemble dont vous avez des pièces",  -- 2523
+        "%d ensembles complets",  -- 2524
+        "%d ensembles dont vous avez des pièces",  -- 2525
+        "vous ne pouvez pas le porter",  -- 2526
+        "manquant",  -- 2527
+        "Les %d pièces",  -- 2528
+        "%d pièces sur %d",  -- 2529
+        "Manque : %s",  -- 2530
+        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2531
+        "Tous les ensembles",  -- 2532
+        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2533
+        "Annuler",  -- 2534
+        "Ensembles complets",  -- 2535
+        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2536
+        "Supprimer",  -- 2537
+        "Visez d'abord un ensemble personnalisé.",  -- 2538
+        "%s  Supprimer l'ensemble personnalisé",  -- 2539
     },
     itIT = {
         "errore:",  -- 1
@@ -10250,7 +10254,7 @@ local TRANSLATIONS = {
         "Ingressi delle spedizioni",  -- 79
         "un'icona sulla mappa della zona all'ingresso di ogni spedizione; cliccandola si vede la mappa della spedizione. Un ingresso è noto quando ci sei entrato tu stesso (con uno qualsiasi dei tuoi personaggi), o quando il gioco stesso dice dov'è",  -- 80
         "Dialogo delle missioni (sperimentale)",  -- 81
-        "parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e i suoi pulsanti e la croce direzionale la comandano; imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo",  -- 82
+        "parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e puoi rispondere mentre parla; tieni premuto destra sulla croce direzionale per saltarla. Imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo",  -- 82
         "Quello del gioco",  -- 83
         "I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.",  -- 84
         "Carattere: %s",  -- 85
@@ -12670,43 +12674,44 @@ local TRANSLATIONS = {
         "Scegli prima la tua ricompensa.",  -- 2499
         "Attualmente equipaggiato",  -- 2500
         "Pausa",  -- 2501
-        "Avanti",  -- 2502
+        "Salta",  -- 2502
         "%d esperienza",  -- 2503
         "Obiettivi della missione",  -- 2504
         "Altro sotto: levetta destra",  -- 2505
         "Altro sotto: rotella del mouse",  -- 2506
         "Riprendi",  -- 2507
-        "Premi di nuovo %s per completare la missione.",  -- 2508
-        "Fai di nuovo clic per completare la missione.",  -- 2509
-        "Premi %s per scegliere questa ricompensa.",  -- 2510
-        "Fai clic per scegliere questa ricompensa.",  -- 2511
-        "ottenuto",  -- 2512
-        "ottenuto da un altro oggetto",  -- 2513
-        "non ancora ottenuto",  -- 2514
-        "Aspetto",  -- 2515
-        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2516
-        "Sto guardando la tua collezione...",  -- 2517
-        "Il tuo completo è tornato com'era.",  -- 2518
-        "%s: %d pezzi su %d indossati.",  -- 2519
-        "%d non si potevano mettere su questo completo.",  -- 2520
-        "Un set completo",  -- 2521
-        "Un set di cui hai dei pezzi",  -- 2522
-        "%d set completi",  -- 2523
-        "%d set di cui hai dei pezzi",  -- 2524
-        "non puoi indossarlo",  -- 2525
-        "mancante",  -- 2526
-        "Tutti i %d pezzi",  -- 2527
-        "%d pezzi su %d",  -- 2528
-        "Manca: %s",  -- 2529
-        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2530
-        "Mostra tutti i set",  -- 2531
-        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2532
-        "Annulla",  -- 2533
-        "Solo set completi",  -- 2534
-        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2535
-        "Elimina",  -- 2536
-        "Punta prima un set personalizzato.",  -- 2537
-        "%s  Elimina set personalizzato",  -- 2538
+        "Tieni premuto %s per saltare",  -- 2508
+        "Premi di nuovo %s per completare la missione.",  -- 2509
+        "Fai di nuovo clic per completare la missione.",  -- 2510
+        "Premi %s per scegliere questa ricompensa.",  -- 2511
+        "Fai clic per scegliere questa ricompensa.",  -- 2512
+        "ottenuto",  -- 2513
+        "ottenuto da un altro oggetto",  -- 2514
+        "non ancora ottenuto",  -- 2515
+        "Aspetto",  -- 2516
+        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2517
+        "Sto guardando la tua collezione...",  -- 2518
+        "Il tuo completo è tornato com'era.",  -- 2519
+        "%s: %d pezzi su %d indossati.",  -- 2520
+        "%d non si potevano mettere su questo completo.",  -- 2521
+        "Un set completo",  -- 2522
+        "Un set di cui hai dei pezzi",  -- 2523
+        "%d set completi",  -- 2524
+        "%d set di cui hai dei pezzi",  -- 2525
+        "non puoi indossarlo",  -- 2526
+        "mancante",  -- 2527
+        "Tutti i %d pezzi",  -- 2528
+        "%d pezzi su %d",  -- 2529
+        "Manca: %s",  -- 2530
+        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2531
+        "Mostra tutti i set",  -- 2532
+        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2533
+        "Annulla",  -- 2534
+        "Solo set completi",  -- 2535
+        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2536
+        "Elimina",  -- 2537
+        "Punta prima un set personalizzato.",  -- 2538
+        "%s  Elimina set personalizzato",  -- 2539
     },
     koKR = {
         "오류:",  -- 1
@@ -12790,7 +12795,7 @@ local TRANSLATIONS = {
         "던전 입구",  -- 79
         "지역 지도에서 각 던전 입구에 아이콘을 표시하고, 누르면 던전의 지도를 보여줍니다. 입구는 직접 걸어 들어가 본 뒤에(어느 캐릭터로든), 또는 게임이 직접 위치를 알려줄 때 알게 됩니다",  -- 80
         "퀘스트 대화 (실험적)",  -- 81
-        "NPC와의 대화가 한 장면이 됩니다: 왼쪽에는 당신과 파티, 오른쪽에는 NPC, 그 사이에 NPC의 말 전부, 퀘스트 요구 사항, 보상, 그리고 당신의 대답이 한 번에 나오며 선택한 것이 강조됩니다. 화면에 다 들어가지 않는 말은 오른쪽 스틱이나 마우스 휠로 스크롤합니다. 게임의 창은 그 아래에서 보이지 않게 계속 작동하므로 컨트롤러는 평소대로 동작합니다. Spoken이 설치되어 있으면 그 음성이 대사를 이끌고 그 버튼과 방향 패드로 조작할 수 있습니다. Spoken의 글이 화면에 나오지 않게 하려면 Spoken을 Voice only로 설정하세요",  -- 82
+        "NPC와의 대화가 한 장면이 됩니다: 왼쪽에는 당신과 파티, 오른쪽에는 NPC, 그 사이에 NPC의 말 전부, 퀘스트 요구 사항, 보상, 그리고 당신의 대답이 한 번에 나오며 선택한 것이 강조됩니다. 화면에 다 들어가지 않는 말은 오른쪽 스틱이나 마우스 휠로 스크롤합니다. 게임의 창은 그 아래에서 보이지 않게 계속 작동하므로 컨트롤러는 평소대로 동작합니다. Spoken이 설치되어 있으면 그 음성이 대사를 이끌고, 음성이 나오는 동안에도 대답을 고를 수 있습니다. 방향 패드 오른쪽을 길게 누르면 음성을 건너뜁니다. Spoken의 글이 화면에 나오지 않게 하려면 Spoken을 Voice only로 설정하세요",  -- 82
         "게임 기본",  -- 83
         "글꼴은 게임 언어가 라틴 문자로 쓰이는 경우에만 고를 수 있습니다.",  -- 84
         "글꼴: %s",  -- 85
@@ -15210,43 +15215,44 @@ local TRANSLATIONS = {
         "먼저 보상을 선택하세요.",  -- 2499
         "현재 착용 중",  -- 2500
         "일시 정지",  -- 2501
-        "다음",  -- 2502
+        "건너뛰기",  -- 2502
         "경험치 %d",  -- 2503
         "퀘스트 목표",  -- 2504
         "아래에 더 있음: 오른쪽 스틱",  -- 2505
         "아래에 더 있음: 마우스 휠",  -- 2506
         "재개",  -- 2507
-        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 2508
-        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 2509
-        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 2510
-        "클릭하여 이 보상을 선택하세요.",  -- 2511
-        "수집함",  -- 2512
-        "다른 아이템으로 수집함",  -- 2513
-        "아직 수집하지 않음",  -- 2514
-        "외형",  -- 2515
-        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2516
-        "수집품을 살펴보는 중...",  -- 2517
-        "의상이 원래대로 돌아왔습니다.",  -- 2518
-        "%s: %d/%d개 조각 적용.",  -- 2519
-        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2520
-        "완성한 세트 1개",  -- 2521
-        "조각을 가진 세트 1개",  -- 2522
-        "완성한 세트 %d개",  -- 2523
-        "조각을 가진 세트 %d개",  -- 2524
-        "착용할 수 없음",  -- 2525
-        "없음",  -- 2526
-        "조각 %d개 모두",  -- 2527
-        "%d/%d개 조각",  -- 2528
-        "없음: %s",  -- 2529
-        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2530
-        "모든 세트 보기",  -- 2531
-        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2532
-        "되돌리기",  -- 2533
-        "완성한 세트만",  -- 2534
-        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2535
-        "삭제",  -- 2536
-        "먼저 사용자 세트에 커서를 올리세요.",  -- 2537
-        "%s  사용자 세트 삭제",  -- 2538
+        "%s 길게 눌러 건너뛰기",  -- 2508
+        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 2509
+        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 2510
+        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 2511
+        "클릭하여 이 보상을 선택하세요.",  -- 2512
+        "수집함",  -- 2513
+        "다른 아이템으로 수집함",  -- 2514
+        "아직 수집하지 않음",  -- 2515
+        "외형",  -- 2516
+        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2517
+        "수집품을 살펴보는 중...",  -- 2518
+        "의상이 원래대로 돌아왔습니다.",  -- 2519
+        "%s: %d/%d개 조각 적용.",  -- 2520
+        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2521
+        "완성한 세트 1개",  -- 2522
+        "조각을 가진 세트 1개",  -- 2523
+        "완성한 세트 %d개",  -- 2524
+        "조각을 가진 세트 %d개",  -- 2525
+        "착용할 수 없음",  -- 2526
+        "없음",  -- 2527
+        "조각 %d개 모두",  -- 2528
+        "%d/%d개 조각",  -- 2529
+        "없음: %s",  -- 2530
+        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2531
+        "모든 세트 보기",  -- 2532
+        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2533
+        "되돌리기",  -- 2534
+        "완성한 세트만",  -- 2535
+        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2536
+        "삭제",  -- 2537
+        "먼저 사용자 세트에 커서를 올리세요.",  -- 2538
+        "%s  사용자 세트 삭제",  -- 2539
     },
     ptBR = {
         "erro:",  -- 1
@@ -15330,7 +15336,7 @@ local TRANSLATIONS = {
         "Entradas de masmorras",  -- 79
         "um ícone no mapa da zona na entrada de cada masmorra; clicar nele mostra o mapa da masmorra. Uma entrada é conhecida depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o próprio jogo diz onde ela fica",  -- 80
         "Conversa de missão (experimental)",  -- 81
-        "falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e os botões dele e o direcional a controlam; deixe o Spoken em Voice only para manter os textos dele fora da tela",  -- 82
+        "falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e você pode responder enquanto ela fala; segure a direita do direcional para pulá-la. Deixe o Spoken em Voice only para manter os textos dele fora da tela",  -- 82
         "A do jogo",  -- 83
         "As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.",  -- 84
         "Fonte: %s",  -- 85
@@ -17750,43 +17756,44 @@ local TRANSLATIONS = {
         "Escolha sua recompensa primeiro.",  -- 2499
         "Equipado no momento",  -- 2500
         "Pausar",  -- 2501
-        "Próximo",  -- 2502
+        "Pular",  -- 2502
         "%d de experiência",  -- 2503
         "Objetivos da missão",  -- 2504
         "Mais abaixo: analógico direito",  -- 2505
         "Mais abaixo: roda do mouse",  -- 2506
         "Retomar",  -- 2507
-        "Pressione %s de novo para concluir a missão.",  -- 2508
-        "Clique de novo para concluir a missão.",  -- 2509
-        "Pressione %s para escolher esta recompensa.",  -- 2510
-        "Clique para escolher esta recompensa.",  -- 2511
-        "coletada",  -- 2512
-        "coletada por outro item",  -- 2513
-        "ainda não coletada",  -- 2514
-        "Aparência",  -- 2515
-        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2516
-        "Examinando sua coleção...",  -- 2517
-        "Seu traje voltou a ser como era.",  -- 2518
-        "%s: %d de %d peças colocadas.",  -- 2519
-        "%d não puderam ir para este traje.",  -- 2520
-        "Um conjunto completo",  -- 2521
-        "Um conjunto do qual você tem peças",  -- 2522
-        "%d conjuntos completos",  -- 2523
-        "%d conjuntos dos quais você tem peças",  -- 2524
-        "você não pode usar isto",  -- 2525
-        "faltando",  -- 2526
-        "Todas as %d peças",  -- 2527
-        "%d de %d peças",  -- 2528
-        "Faltando: %s",  -- 2529
-        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2530
-        "Ver todos os conjuntos",  -- 2531
-        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2532
-        "Desfazer",  -- 2533
-        "Só conjuntos completos",  -- 2534
-        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2535
-        "Excluir",  -- 2536
-        "Aponte primeiro para um conjunto personalizado.",  -- 2537
-        "%s  Excluir conjunto personalizado",  -- 2538
+        "Segure %s para pular",  -- 2508
+        "Pressione %s de novo para concluir a missão.",  -- 2509
+        "Clique de novo para concluir a missão.",  -- 2510
+        "Pressione %s para escolher esta recompensa.",  -- 2511
+        "Clique para escolher esta recompensa.",  -- 2512
+        "coletada",  -- 2513
+        "coletada por outro item",  -- 2514
+        "ainda não coletada",  -- 2515
+        "Aparência",  -- 2516
+        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2517
+        "Examinando sua coleção...",  -- 2518
+        "Seu traje voltou a ser como era.",  -- 2519
+        "%s: %d de %d peças colocadas.",  -- 2520
+        "%d não puderam ir para este traje.",  -- 2521
+        "Um conjunto completo",  -- 2522
+        "Um conjunto do qual você tem peças",  -- 2523
+        "%d conjuntos completos",  -- 2524
+        "%d conjuntos dos quais você tem peças",  -- 2525
+        "você não pode usar isto",  -- 2526
+        "faltando",  -- 2527
+        "Todas as %d peças",  -- 2528
+        "%d de %d peças",  -- 2529
+        "Faltando: %s",  -- 2530
+        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2531
+        "Ver todos os conjuntos",  -- 2532
+        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2533
+        "Desfazer",  -- 2534
+        "Só conjuntos completos",  -- 2535
+        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2536
+        "Excluir",  -- 2537
+        "Aponte primeiro para um conjunto personalizado.",  -- 2538
+        "%s  Excluir conjunto personalizado",  -- 2539
     },
     ruRU = {
         "ошибка:",  -- 1
@@ -17870,7 +17877,7 @@ local TRANSLATIONS = {
         "Входы в подземелья",  -- 79
         "значок на карте зоны у входа в каждое подземелье; щелчок по нему показывает карту подземелья. Вход становится известен, когда вы сами вошли через него (любым из ваших персонажей) или когда игра сама сообщает, где он",  -- 80
         "Разговор о задании (экспериментально)",  -- 81
-        "разговор с NPC становится сценой: вы и ваша группа слева, NPC справа, а между вами все его слова сразу, что требует задание, награды и ваши ответы, выбранный выделен. Слова, которые не помещаются на экран, прокручиваются правым стиком или колесом мыши. Окно игры продолжает работать под ним невидимо, так что контроллер делает там то же, что и всегда. Если установлен Spoken, его голос ведёт слова, а его кнопки и крестовина управляют им; выберите в Spoken Voice only, чтобы его собственный текст не появлялся на экране",  -- 82
+        "разговор с NPC становится сценой: вы и ваша группа слева, NPC справа, а между вами все его слова сразу, что требует задание, награды и ваши ответы, выбранный выделен. Слова, которые не помещаются на экран, прокручиваются правым стиком или колесом мыши. Окно игры продолжает работать под ним невидимо, так что контроллер делает там то же, что и всегда. Если установлен Spoken, его голос ведёт слова, и отвечать можно, пока он звучит; удерживайте крестовину вправо, чтобы пропустить его. Выберите в Spoken Voice only, чтобы его собственный текст не появлялся на экране",  -- 82
         "Как в игре",  -- 83
         "Шрифт можно выбрать, только если язык игры пишется латинскими буквами.",  -- 84
         "Шрифт: %s",  -- 85
@@ -20290,43 +20297,44 @@ local TRANSLATIONS = {
         "Сначала выберите награду.",  -- 2499
         "Надето сейчас",  -- 2500
         "Пауза",  -- 2501
-        "Дальше",  -- 2502
+        "Пропустить",  -- 2502
         "Опыт: %d",  -- 2503
         "Цели задания",  -- 2504
         "Дальше ниже: правый стик",  -- 2505
         "Дальше ниже: колесо мыши",  -- 2506
         "Возобновить",  -- 2507
-        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 2508
-        "Щелкните ещё раз, чтобы завершить задание.",  -- 2509
-        "Нажмите %s, чтобы выбрать эту награду.",  -- 2510
-        "Щелкните, чтобы выбрать эту награду.",  -- 2511
-        "собрана",  -- 2512
-        "собрана через другой предмет",  -- 2513
-        "еще не собрана",  -- 2514
-        "Модель",  -- 2515
-        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2516
-        "Просматриваем вашу коллекцию...",  -- 2517
-        "Образ снова такой, каким был.",  -- 2518
-        "%s: надето %d из %d предметов.",  -- 2519
-        "Не подошло к этому образу: %d.",  -- 2520
-        "Один полный комплект",  -- 2521
-        "Один комплект, от которого у вас есть предметы",  -- 2522
-        "Полных комплектов: %d",  -- 2523
-        "Комплектов, от которых у вас есть предметы: %d",  -- 2524
-        "вы не можете это носить",  -- 2525
-        "нет",  -- 2526
-        "Все предметы: %d",  -- 2527
-        "%d из %d предметов",  -- 2528
-        "Нет: %s",  -- 2529
-        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2530
-        "Все комплекты",  -- 2531
-        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2532
-        "Отменить",  -- 2533
-        "Только полные",  -- 2534
-        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2535
-        "Удалить",  -- 2536
-        "Сначала наведите курсор на собственный комплект.",  -- 2537
-        "%s  Удалить собственный комплект",  -- 2538
+        "Удерживайте %s, чтобы пропустить",  -- 2508
+        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 2509
+        "Щелкните ещё раз, чтобы завершить задание.",  -- 2510
+        "Нажмите %s, чтобы выбрать эту награду.",  -- 2511
+        "Щелкните, чтобы выбрать эту награду.",  -- 2512
+        "собрана",  -- 2513
+        "собрана через другой предмет",  -- 2514
+        "еще не собрана",  -- 2515
+        "Модель",  -- 2516
+        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2517
+        "Просматриваем вашу коллекцию...",  -- 2518
+        "Образ снова такой, каким был.",  -- 2519
+        "%s: надето %d из %d предметов.",  -- 2520
+        "Не подошло к этому образу: %d.",  -- 2521
+        "Один полный комплект",  -- 2522
+        "Один комплект, от которого у вас есть предметы",  -- 2523
+        "Полных комплектов: %d",  -- 2524
+        "Комплектов, от которых у вас есть предметы: %d",  -- 2525
+        "вы не можете это носить",  -- 2526
+        "нет",  -- 2527
+        "Все предметы: %d",  -- 2528
+        "%d из %d предметов",  -- 2529
+        "Нет: %s",  -- 2530
+        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2531
+        "Все комплекты",  -- 2532
+        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2533
+        "Отменить",  -- 2534
+        "Только полные",  -- 2535
+        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2536
+        "Удалить",  -- 2537
+        "Сначала наведите курсор на собственный комплект.",  -- 2538
+        "%s  Удалить собственный комплект",  -- 2539
     },
     zhCN = {
         "错误：",  -- 1
@@ -20410,7 +20418,7 @@ local TRANSLATIONS = {
         "地下城入口",  -- 79
         "在区域地图上每个地下城的入口处显示一个图标，点击即可查看该地下城的地图。入口在你亲自走进去之后（任一角色均可），或游戏本身告知位置时才会显示",  -- 80
         "任务对话（实验性）",  -- 81
-        "与NPC交谈会变成一个场景：你和你的队伍在左边，NPC在右边，你们之间一次显示全部台词、任务的要求、奖励以及你的回答，选中的那项会高亮。屏幕放不下的台词可以用右摇杆或鼠标滚轮滚动。游戏自己的窗口在下面隐形地继续工作，所以手柄在那里照常操作。安装了Spoken时，它的语音引领台词，它的按钮和十字键可以控制它；把Spoken设为Voice only，它自己的文字就不会出现在屏幕上",  -- 82
+        "与NPC交谈会变成一个场景：你和你的队伍在左边，NPC在右边，你们之间一次显示全部台词、任务的要求、奖励以及你的回答，选中的那项会高亮。屏幕放不下的台词可以用右摇杆或鼠标滚轮滚动。游戏自己的窗口在下面隐形地继续工作，所以手柄在那里照常操作。安装了Spoken时，它的语音引领台词，语音播放时也可以回答；按住十字键右键可跳过语音。把Spoken设为Voice only，它自己的文字就不会出现在屏幕上",  -- 82
         "游戏默认",  -- 83
         "只有在游戏语言使用拉丁字母书写时才能选择字体。",  -- 84
         "字体：%s",  -- 85
@@ -22830,43 +22838,44 @@ local TRANSLATIONS = {
         "请先选择你的奖励。",  -- 2499
         "当前装备",  -- 2500
         "暂停",  -- 2501
-        "下一段",  -- 2502
+        "跳过",  -- 2502
         "%d点经验",  -- 2503
         "任务目标",  -- 2504
         "下面还有：右摇杆",  -- 2505
         "下面还有：鼠标滚轮",  -- 2506
         "恢复",  -- 2507
-        "再按一次%s完成任务。",  -- 2508
-        "再点击一次完成任务。",  -- 2509
-        "按%s选择这个奖励。",  -- 2510
-        "点击选择这个奖励。",  -- 2511
-        "已收藏",  -- 2512
-        "已通过其他物品收藏",  -- 2513
-        "尚未收藏",  -- 2514
-        "外观",  -- 2515
-        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2516
-        "正在查看你的收藏...",  -- 2517
-        "你的外观方案已恢复原样。",  -- 2518
-        "%s：已穿上 %d/%d 件。",  -- 2519
-        "有 %d 件无法用于此外观方案。",  -- 2520
-        "1 个完整套装",  -- 2521
-        "你拥有部件的套装：1 个",  -- 2522
-        "%d 个完整套装",  -- 2523
-        "你拥有部件的套装：%d 个",  -- 2524
-        "你无法穿戴",  -- 2525
-        "缺少",  -- 2526
-        "全部 %d 件",  -- 2527
-        "%d/%d 件",  -- 2528
-        "缺少：%s",  -- 2529
-        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2530
-        "显示全部套装",  -- 2531
-        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2532
-        "撤销",  -- 2533
-        "只看完整套装",  -- 2534
-        "删除自定义套装%s？删除后无法恢复。",  -- 2535
-        "删除",  -- 2536
-        "请先指向一个自定义套装。",  -- 2537
-        "%s  删除自定义套装",  -- 2538
+        "按住%s跳过",  -- 2508
+        "再按一次%s完成任务。",  -- 2509
+        "再点击一次完成任务。",  -- 2510
+        "按%s选择这个奖励。",  -- 2511
+        "点击选择这个奖励。",  -- 2512
+        "已收藏",  -- 2513
+        "已通过其他物品收藏",  -- 2514
+        "尚未收藏",  -- 2515
+        "外观",  -- 2516
+        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2517
+        "正在查看你的收藏...",  -- 2518
+        "你的外观方案已恢复原样。",  -- 2519
+        "%s：已穿上 %d/%d 件。",  -- 2520
+        "有 %d 件无法用于此外观方案。",  -- 2521
+        "1 个完整套装",  -- 2522
+        "你拥有部件的套装：1 个",  -- 2523
+        "%d 个完整套装",  -- 2524
+        "你拥有部件的套装：%d 个",  -- 2525
+        "你无法穿戴",  -- 2526
+        "缺少",  -- 2527
+        "全部 %d 件",  -- 2528
+        "%d/%d 件",  -- 2529
+        "缺少：%s",  -- 2530
+        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2531
+        "显示全部套装",  -- 2532
+        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2533
+        "撤销",  -- 2534
+        "只看完整套装",  -- 2535
+        "删除自定义套装%s？删除后无法恢复。",  -- 2536
+        "删除",  -- 2537
+        "请先指向一个自定义套装。",  -- 2538
+        "%s  删除自定义套装",  -- 2539
     },
     zhTW = {
         "錯誤：",  -- 1
@@ -22950,7 +22959,7 @@ local TRANSLATIONS = {
         "地城入口",  -- 79
         "在區域地圖上每個地城的入口處顯示一個圖示，點擊即可查看該地城的地圖。入口在你親自走進去之後（任一角色皆可），或遊戲本身告知位置時才會顯示",  -- 80
         "任務對話（實驗性）",  -- 81
-        "與NPC交談會變成一個場景：你和你的隊伍在左邊，NPC在右邊，你們之間一次顯示全部台詞、任務的要求、獎勵以及你的回答，選中的那項會高亮。螢幕放不下的台詞可以用右搖桿或滑鼠滾輪捲動。遊戲自己的視窗在下面隱形地繼續運作，所以手把在那裡照常操作。安裝了Spoken時，它的語音引領台詞，它的按鈕和十字鍵可以控制它；把Spoken設為Voice only，它自己的文字就不會出現在螢幕上",  -- 82
+        "與NPC交談會變成一個場景：你和你的隊伍在左邊，NPC在右邊，你們之間一次顯示全部台詞、任務的要求、獎勵以及你的回答，選中的那項會高亮。螢幕放不下的台詞可以用右搖桿或滑鼠滾輪捲動。遊戲自己的視窗在下面隱形地繼續運作，所以手把在那裡照常操作。安裝了Spoken時，它的語音引領台詞，語音播放時也可以回答；按住十字鍵右鍵可跳過語音。把Spoken設為Voice only，它自己的文字就不會出現在螢幕上",  -- 82
         "遊戲預設",  -- 83
         "只有在遊戲語言使用拉丁字母書寫時才能選擇字型。",  -- 84
         "字型：%s",  -- 85
@@ -25370,43 +25379,44 @@ local TRANSLATIONS = {
         "請先選擇你的獎勵。",  -- 2499
         "目前裝備",  -- 2500
         "暫停",  -- 2501
-        "下一段",  -- 2502
+        "跳過",  -- 2502
         "%d點經驗",  -- 2503
         "任務目標",  -- 2504
         "下面還有：右搖桿",  -- 2505
         "下面還有：滑鼠滾輪",  -- 2506
         "恢復",  -- 2507
-        "再按一次%s完成任務。",  -- 2508
-        "再點擊一次完成任務。",  -- 2509
-        "按%s選擇這個獎勵。",  -- 2510
-        "點擊選擇這個獎勵。",  -- 2511
-        "已收藏",  -- 2512
-        "已透過其他物品收藏",  -- 2513
-        "尚未收藏",  -- 2514
-        "外觀",  -- 2515
-        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2516
-        "正在查看你的收藏...",  -- 2517
-        "你的外觀方案已恢復原樣。",  -- 2518
-        "%s：已穿上 %d/%d 件。",  -- 2519
-        "有 %d 件無法用於此外觀方案。",  -- 2520
-        "1 個完整套裝",  -- 2521
-        "你擁有部件的套裝：1 個",  -- 2522
-        "%d 個完整套裝",  -- 2523
-        "你擁有部件的套裝：%d 個",  -- 2524
-        "你無法穿戴",  -- 2525
-        "缺少",  -- 2526
-        "全部 %d 件",  -- 2527
-        "%d/%d 件",  -- 2528
-        "缺少：%s",  -- 2529
-        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2530
-        "顯示全部套裝",  -- 2531
-        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2532
-        "復原",  -- 2533
-        "只看完整套裝",  -- 2534
-        "刪除自訂套裝%s？刪除後無法復原。",  -- 2535
-        "刪除",  -- 2536
-        "請先指向一個自訂套裝。",  -- 2537
-        "%s  刪除自訂套裝",  -- 2538
+        "按住%s跳過",  -- 2508
+        "再按一次%s完成任務。",  -- 2509
+        "再點擊一次完成任務。",  -- 2510
+        "按%s選擇這個獎勵。",  -- 2511
+        "點擊選擇這個獎勵。",  -- 2512
+        "已收藏",  -- 2513
+        "已透過其他物品收藏",  -- 2514
+        "尚未收藏",  -- 2515
+        "外觀",  -- 2516
+        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2517
+        "正在查看你的收藏...",  -- 2518
+        "你的外觀方案已恢復原樣。",  -- 2519
+        "%s：已穿上 %d/%d 件。",  -- 2520
+        "有 %d 件無法用於此外觀方案。",  -- 2521
+        "1 個完整套裝",  -- 2522
+        "你擁有部件的套裝：1 個",  -- 2523
+        "%d 個完整套裝",  -- 2524
+        "你擁有部件的套裝：%d 個",  -- 2525
+        "你無法穿戴",  -- 2526
+        "缺少",  -- 2527
+        "全部 %d 件",  -- 2528
+        "%d/%d 件",  -- 2529
+        "缺少：%s",  -- 2530
+        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2531
+        "顯示全部套裝",  -- 2532
+        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2533
+        "復原",  -- 2534
+        "只看完整套裝",  -- 2535
+        "刪除自訂套裝%s？刪除後無法復原。",  -- 2536
+        "刪除",  -- 2537
+        "請先指向一個自訂套裝。",  -- 2538
+        "%s  刪除自訂套裝",  -- 2539
     },
 }
 TRANSLATIONS.esMX = TRANSLATIONS.esES      -- Latin American Spanish uses the same text

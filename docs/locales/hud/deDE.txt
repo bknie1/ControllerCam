@@ -79,7 +79,7 @@ der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer 
 Dungeoneingänge
 ein Symbol auf der Zonenkarte am Eingang jedes Dungeons; ein Klick darauf zeigt die Karte des Dungeons. Ein Eingang ist bekannt, sobald du dort selbst hineingegangen bist (mit einem deiner Charaktere) oder wenn das Spiel selbst sagt, wo er ist
 Questgespräch (experimentell)
-ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und seine Knöpfe und das Steuerkreuz steuern sie; stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben
+ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und du kannst antworten, während sie spricht; halte rechts auf dem Steuerkreuz, um sie zu überspringen. Stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
@@ -2499,12 +2499,13 @@ Quest abschließen
 Wähle zuerst deine Belohnung.
 Derzeit angelegt
 Pause
-Vor
+Überspringen
 %d Erfahrung
 Questziele
 Mehr darunter: rechter Stick
 Mehr darunter: Mausrad
 Fortsetzen
+%s halten zum Überspringen
 Drücke %s erneut, um die Quest abzuschließen.
 Klicke erneut, um die Quest abzuschließen.
 Drücke %s, um diese Belohnung zu wählen.

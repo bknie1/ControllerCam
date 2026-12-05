@@ -4,8 +4,9 @@
 -- written to, hooked or drawn:
 --   * the voice: while Spoken speaks the NPC's words, the conversation's words follow it (Spoken:GetCaption's
 --     progress), and the NPC's lips move while it speaks;
---   * its playback: the conversation's reading buttons drive Spoken's voice while it speaks (Back plays the
---     line before, Pause pauses or resumes, Next skips), so the controller's cursor reaches them too.
+--   * its playback: the conversation's reading buttons drive Spoken's voice while it speaks (Pause stops it,
+--     Resume plays the line again from its start, Skip ends it; Spoken has no "the line before"), and holding
+--     right on the d-pad skips it too.
 -- What Spoken shows on screen is Spoken's own choice: with its "Voice only" style it shows nothing, and the
 -- scene is quest talk's alone (the debug report says which style is chosen).
 
@@ -62,7 +63,6 @@ end
 function S.Paused() return Ask("IsPaused") == true end
 
 -- The reading buttons, while Spoken voices the NPC
-function S.Previous() Ask("Previous") end
 function S.Skip() Ask("Skip") end
 function S.Pause()
     if S.Paused() then Ask("Resume") else Ask("Pause") end

@@ -307,7 +307,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "questTalk", kind = "boolean", default = false, command = "questtalk", section = "Quests, chat and map",
     label = "Quest talk (experimental)",
-    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and its buttons and the d-pad drive it; set Spoken to Voice only to keep its own words off the screen",
+    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to keep its own words off the screen",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is

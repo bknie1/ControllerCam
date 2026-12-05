@@ -79,7 +79,7 @@ o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, list
 Entradas de masmorras
 um ícone no mapa da zona na entrada de cada masmorra; clicar nele mostra o mapa da masmorra. Uma entrada é conhecida depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o próprio jogo diz onde ela fica
 Conversa de missão (experimental)
-falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e os botões dele e o direcional a controlam; deixe o Spoken em Voice only para manter os textos dele fora da tela
+falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e você pode responder enquanto ela fala; segure a direita do direcional para pulá-la. Deixe o Spoken em Voice only para manter os textos dele fora da tela
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -2499,12 +2499,13 @@ Concluir missão
 Escolha sua recompensa primeiro.
 Equipado no momento
 Pausar
-Próximo
+Pular
 %d de experiência
 Objetivos da missão
 Mais abaixo: analógico direito
 Mais abaixo: roda do mouse
 Retomar
+Segure %s para pular
 Pressione %s de novo para concluir a missão.
 Clique de novo para concluir a missão.
 Pressione %s para escolher esta recompensa.

@@ -79,7 +79,7 @@ the world map's path along its top gets one more step, Dungeons: on a zone it li
 Dungeon entrances
 an icon on the zone map at each dungeon's way in; clicking it shows the dungeon's map. A way in is known once you have walked in there yourself (on any of your characters), or when the game itself says where it is
 Quest talk (experimental)
-talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and its buttons and the d-pad drive it; set Spoken to Voice only to keep its own words off the screen
+talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to keep its own words off the screen
 The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
@@ -2499,12 +2499,13 @@ Complete quest
 Choose your reward first.
 Currently equipped
 Pause
-Next
+Skip
 %d experience
 Quest Objectives
 More below: right stick
 More below: mouse wheel
 Resume
+Hold %s to skip
 Press %s again to complete the quest.
 Click again to complete the quest.
 Press %s to choose this reward.

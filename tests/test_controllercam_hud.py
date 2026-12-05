@@ -30447,7 +30447,7 @@ end
 
 # Spoken's public API, as far as quest talk uses it
 SPOKEN = r"""
-SP = { previous = 0, skipped = 0, paused = false, style = "none", clip = nil, caption = nil }
+SP = { skipped = 0, paused = false, style = "none", clip = nil, caption = nil }
 Spoken = { API_VERSION = 1, ADDON_VERSION = "3.13.2" }
 function Spoken:IsCompatible(n) return type(n) == "number" and n <= 1 end
 function Spoken:GetPlayerStyle() return SP.style end
@@ -30455,7 +30455,6 @@ function Spoken:GetNowPlaying() return SP.clip end
 function Spoken:GetCaption() return SP.caption end
 function Spoken:IsPlaying() return SP.clip ~= nil end
 function Spoken:IsPaused() return SP.paused end
-function Spoken:Previous() SP.previous = SP.previous + 1 end
 function Spoken:Skip() SP.skipped = SP.skipped + 1 end
 function Spoken:Pause() SP.paused = true end
 function Spoken:Resume() SP.paused = false end
@@ -30730,17 +30729,17 @@ class QuestTalk(unittest.TestCase):
         clip = e.lua.table(name="Marshal Dughan", source=e.lua.table(key="quests"))
         SP.clip, SP.caption = clip, e.lua.table(clip=clip, progress=0.2)
         e.update(0.2)
-        nxt = T.dock.ours[3]
-        e.TQ.cursor = nxt                                                         # the game's cursor on a button
+        skip = T.dock.ours[2]
+        e.TQ.cursor = skip                                                        # the game's cursor on a button
         e.update(0.2)
-        self.assertTrue(nxt.lit.shown)
-        self.assertEqual(list(nxt.label.tcolor.values())[:3], list(T.CHOSEN.values()))
+        self.assertTrue(skip.lit.shown)
+        self.assertEqual(list(skip.label.tcolor.values())[:3], list(T.CHOSEN.values()))
         self.assertFalse(T.dock.ours[1].lit.shown)
         e.TQ.cursor = None
-        back = T.dock.ours[1]
-        back.scripts["OnEnter"](back)                                             # or the mouse
-        self.assertTrue(back.lit.shown)
-        self.assertFalse(nxt.lit.shown)
+        pause = T.dock.ours[1]
+        pause.scripts["OnEnter"](pause)                                           # or the mouse
+        self.assertTrue(pause.lit.shown)
+        self.assertFalse(skip.lit.shown)
         self.assertEqual(e.errors(), [])
 
     def test_answers_go_through_the_games_api(self):
@@ -30794,9 +30793,11 @@ class QuestTalk(unittest.TestCase):
         self.assertFalse(T.rows[1].lit.shown)
         self.assertTrue(T.rows[2].lit.shown)                                     # what A will do there
         self.assertFalse(T.reached)
-        e.TQ.cursor = T.dock.ours[3]
+        T.dock.Show(T.dock)                                                      # (shown while a voice speaks)
+        e.TQ.cursor = T.dock.ours[2]
         e.update(0.2)
         self.assertTrue(T.reached)
+        self.assertTrue(T.PointerHidden())                                      # lit in ours: no arrow over it
         self.assertIn("reached them true", T.Describe())
         self.assertEqual(e.errors(), [])
 
@@ -30876,7 +30877,8 @@ class QuestTalk(unittest.TestCase):
         e = self.env(spoken=True)
         SP, T = e.g.SP, e.T
         self.open(e)
-        back, pause, nxt = [T.dock.ours[i] for i in range(1, 4)]
+        pause, skip = T.dock.ours[1], T.dock.ours[2]
+        self.assertEqual(len(T.dock.ours), 2)                                     # (Spoken has no line before)
         self.assertFalse(T.voiced)                                                # no voice yet: no buttons
         self.assertFalse(T.dock.shown)
         clip = e.lua.table(name="Marshal Dughan", source=e.lua.table(key="quests"))
@@ -30889,9 +30891,8 @@ class QuestTalk(unittest.TestCase):
         self.assertLess(T.upto, 5)
         self.assertIn("|cff", T.say.words.text)                                   # those not yet spoken dimmed,
         self.assertIn("Bring me eight", plain(T.say.words.text))                  # all of them there
-        back.scripts["OnClick"](back)
-        self.assertEqual(SP.previous, 1)
-        nxt.scripts["OnClick"](nxt)
+        self.assertIn("to skip", plain(skip.label.text))                           # how the d-pad gives it
+        skip.scripts["OnClick"](skip)
         self.assertEqual(SP.skipped, 1)
         pause.scripts["OnClick"](pause)
         self.assertTrue(SP.paused)
@@ -30964,10 +30965,10 @@ class QuestTalk(unittest.TestCase):
         TQ.cursor = TQ.Button(None, e.lua.table(availableQuestButton=True, info=e.lua.table(questID=33)))
         e.update(0.2)
         self.assertTrue(T.rows[1].lit.shown)                                     # the quest, by its id
-        TQ.cursor = T.dock.ours[2]                                               # one of our reading buttons:
+        TQ.cursor = T.dock.ours[2]                                               # a voice button put away:
         e.update(0.2)
-        self.assertFalse(T.PointerHidden())                                     # the arrow points at it, seen
-        self.assertEqual(pointer.alpha, 1)
+        self.assertTrue(T.PointerHidden())                                      # no arrow over the scene there
+        self.assertEqual(pointer.alpha, 0)
         e.g.GossipFrame.Hide(e.g.GossipFrame)
         self.open(e)
         TQ.cursor = TQ.Button(e.lua.table(type="reward"), None, 1)                       # a reward, by its kind and slot
@@ -30979,6 +30980,50 @@ class QuestTalk(unittest.TestCase):
         e.mock.fire("QUEST_FINISHED")
         e.update(0.1)
         self.assertFalse(T.PointerHidden())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_cursor_on_nothing_of_ours_is_sent_to_the_first_answer_and_its_arrow_never_shows(self):
+        e = self.env()
+        T, TQ, g = e.T, e.TQ, e.g
+        e.ns.IsGamepadUI = e.lua.eval("function() return true end")
+        TQ.active = e.lua.table(e.lua.table(title="Might Makes Right", questID=77, isComplete=True))
+        e.lua.execute("""
+            GOSSIP_BUTTON_TYPE_ACTIVE_QUEST = 4
+            TQ.nav = {}
+            SmartNavigation.SetTargetButtonForFrame = function(_, frame, button)
+                TQ.nav[#TQ.nav + 1] = { frame = frame, button = button }
+            end
+            for i, words in ipairs({ "Might Makes Right", "Wolves on the Ridge", "I want to browse your goods." }) do
+                local b = CreateFrame("Button", "GossipTitleButton" .. i, GossipFrame)
+                b:SetText(words)
+            end""")
+        self.open(e, "gossip")
+        first = T.page.answers[1]
+        nav = list(TQ.nav.values())
+        self.assertTrue(nav)                                                     # nothing of ours under it: sent
+        self.assertTrue(e.same(nav[-1].frame, g.GossipFrame))
+        self.assertEqual(plain(nav[-1].button.GetText(nav[-1].button)), first.text)
+        self.assertIn("sent to the first answer", " ".join(T.log.values()))
+        row = [i for i, a in enumerate(T.page.answers.values(), 1) if a.key == "active:77"][0]
+        for data in (e.lua.table(buttonType=4, info=e.lua.table(questID=77)),   # the newer shape: a type
+                     e.lua.table(info=e.lua.table(questID=77))):                 # or a quest, not said which
+            TQ.cursor = TQ.Button(None, data)
+            e.update(0.2)
+            self.assertTrue(T.rows[row].lit.shown)
+            self.assertTrue(T.PointerHidden())
+            TQ.cursor = None
+            e.update(0.2)
+        TQ.cursor = TQ.Button(None, None)                                        # its words, with more round them
+        TQ.cursor.SetText(TQ.cursor, "Might Makes Right (Complete)")
+        e.update(0.2)
+        self.assertTrue(T.rows[row].lit.shown)
+        sent = len(TQ.nav)
+        TQ.cursor = T.dock.ours[1]                                               # a voice button put away
+        e.update(0.2)
+        self.assertTrue(T.PointerHidden())
+        self.assertFalse(any(r.lit.shown for r in T.rows.values() if r.answer))
+        self.assertEqual(len(TQ.nav), sent)                                    # sent once a page, not again
+        self.assertIn("data=", " ".join(T.log.values()))
         self.assertEqual(e.errors(), [])
 
     def test_an_a_or_b_the_game_lets_fall_is_given_through_the_api(self):
@@ -31034,7 +31079,7 @@ class QuestTalk(unittest.TestCase):
         e.mock.setMode("0")                                                       # mouse and keyboard:
         e.update(0.2)
         self.assertEqual(dict(e.mock.overrides), {})                              # no key of the game's taken
-        self.assertEqual(plain(T.dock.ours[1].label.text), "Back")                # the buttons by their names
+        self.assertEqual(plain(T.dock.ours[2].label.text), "Skip")                # the buttons by their names
         g.QuestFrame.Hide(g.QuestFrame)                                          # Escape: the game closes its window
         e.mock.fire("QUEST_FINISHED")
         e.update(0.1)
@@ -31345,64 +31390,59 @@ class QuestTalk(unittest.TestCase):
         e.mock.keysDown[key] = False
         e.update(0.05)
 
-    def test_without_a_voice_the_dpad_is_the_games_all_through(self):
-        e = self.env()
-        self.open(e)
-        T = e.T
-        e.update(0.2)
-        self.assertEqual(T.dpadOwner, "the game's")                               # all the words there: nothing to
-        self.assertEqual(dict(e.mock.overrides), {})                              # page, the d-pad is the answers'
-        self.assertFalse(T.dock.shown)
-        self.press(e, "PADDRIGHT")
-        self.assertEqual(dict(e.mock.overrides), {})
-        self.assertIn("the d-pad: the game's cursor's, over the answers; its presses heard 0 by our binding, 0 seen held",
-                      T.Describe())
-        self.assertEqual(e.errors(), [])
-
-    def test_with_spoken_the_dpad_drives_its_voice_while_it_speaks(self):
+    def test_the_dpad_is_never_bound_so_an_answer_is_chosen_while_the_voice_speaks(self):
         e = self.env(spoken=True)
         self.open(e, "gossip")
-        T, SP = e.T, e.g.SP
+        T, SP, TQ = e.T, e.g.SP, e.TQ
         e.update(0.2)
-        self.assertEqual(T.dpadOwner, "the game's")                               # no voice: the answers have it
+        self.press(e, "PADDRIGHT")                                                # no voice: nothing to skip
+        self.assertEqual(SP.skipped, 0)
         clip = e.lua.table(name="Marshal Dughan", source=e.lua.table(key="gossip"))   # Spoken voices the NPC:
         SP.clip, SP.caption = clip, e.lua.table(clip=clip, progress=0.5)
         e.update(0.2)
         self.assertTrue(T.voiced)
-        self.assertEqual(T.dpadOwner, "ours")
-        self.assertEqual(sorted(dict(e.mock.overrides)), ["PADDDOWN", "PADDLEFT", "PADDRIGHT"])   # never up
-        nxt = T.dock.ours[3]
-        self.assertTrue(plain(nxt.label.text).endswith("Next"))                   # its key on each button
-        self.assertNotEqual(plain(nxt.label.text), "Next")
-        right = e.g.ControllerCamHUD_Key_Talk_PADDRIGHT
-        right.scripts["OnClick"](right)                                           # right skips its line (by our binding),
-        self.assertEqual(SP.skipped, 1)
-        self.press(e, "PADDRIGHT")                                                # (that press, seen held too: once)
-        self.assertEqual(SP.skipped, 1)
-        e.update(T.DPAD_ECHO)
-        self.press(e, "PADDLEFT")                                                 # left replays the one before,
-        self.assertEqual(SP.previous, 1)
-        self.press(e, "PADDDOWN")                                                 # down pauses it
-        self.assertTrue(SP.paused)
-        e.update(0.2)
-        self.assertEqual(T.dpadOwner, "ours")                                     # (paused: still its, to resume)
-        self.press(e, "PADDDOWN")
+        self.assertEqual(dict(e.mock.overrides), {})                              # still no key of the pad taken
+        for key in ("PADDDOWN", "PADDUP", "PADDLEFT", "PADDRIGHT"):               # a tap of any is the cursor's
+            self.press(e, key)
+        self.assertEqual(SP.skipped, 0)
         self.assertFalse(SP.paused)
+        self.assertEqual(dict(e.mock.overrides), {})
+        TQ.cursor = TQ.Button(None, e.lua.table(titleOptionButton=True,         # the game's cursor on an answer
+                                                info=e.lua.table(orderIndex=1, gossipOptionID=501)))
+        e.update(0.2)
+        self.assertTrue(T.rows[2].lit.shown)                                     # lit while the voice speaks
+        skip = T.dock.ours[2]
+        self.assertIn("to skip", plain(skip.label.text))
+        e.mock.keysDown["PADDRIGHT"] = True                                       # right held: Skip fills,
+        e.update(T.HOLD / 2)
+        self.assertTrue(skip.fill.shown)
+        self.assertEqual(SP.skipped, 0)
+        e.update(T.HOLD / 2 + 0.1)                                                # then skips the voice,
+        self.assertEqual(SP.skipped, 1)
+        self.assertFalse(skip.fill.shown)
+        e.update(T.HOLD * 2)                                                      # once a hold
+        self.assertEqual(SP.skipped, 1)
+        e.mock.keysDown["PADDRIGHT"] = False
+        e.update(0.1)
         e.lua.execute('StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent)')   # a pop-up of the game's:
-        e.update(0.2)
-        self.assertEqual(T.dpadOwner, "the game's")                               # its, at once
-        self.assertEqual(dict(e.mock.overrides), {})
-        self.assertIn("the d-pad left to the game: StaticPopup1 is open", " ".join(T.log.values()))
+        e.update(0.1)
+        e.mock.keysDown["PADDRIGHT"] = True                                       # the hold left alone
+        e.update(T.HOLD * 2)
+        e.mock.keysDown["PADDRIGHT"] = False
+        e.update(0.1)
+        self.assertEqual(SP.skipped, 1)
+        self.assertIn("holding right left alone: StaticPopup1 is open", " ".join(T.log.values()))
         e.g.StaticPopup1.Hide(e.g.StaticPopup1)
+        self.assertIn("never bound; right held to skip the voice 1 times", T.Describe())
+        e.mock.setMode("0")                                                       # mouse and keyboard: its name,
         e.update(0.2)
-        self.assertEqual(T.dpadOwner, "ours")
-        SP.clip = None                                                            # quiet: back to the answers
-        e.update(0.2)
-        self.assertEqual(T.dpadOwner, "the game's")
+        self.assertEqual(plain(skip.label.text), "Skip")
+        e.mock.keysDown["PADDRIGHT"] = True                                       # and no hold watched
+        e.update(T.HOLD * 2)
+        e.mock.keysDown["PADDRIGHT"] = False
+        self.assertEqual(SP.skipped, 1)
         self.assertEqual(dict(e.mock.overrides), {})
-        self.assertIn("its presses heard 1 by our binding, 3 seen held", T.Describe())
         self.assertEqual(e.errors(), [])
-
 
 class Overheard(unittest.TestCase):
     """On a zeppelin, a boat or the tram, other passengers of your side talk now and then, and you overhear them."""

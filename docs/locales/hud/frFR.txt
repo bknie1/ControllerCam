@@ -79,7 +79,7 @@ le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur u
 Entrées de donjon
 une icône sur la carte de la zone à l'entrée de chaque donjon ; un clic dessus montre la carte du donjon. Une entrée est connue une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu lui-même dit où elle se trouve
 Dialogue de quête (expérimental)
-parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et ses boutons et la croix directionnelle la pilotent ; réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
+parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et vous pouvez répondre pendant qu'elle parle ; maintenez la droite de la croix directionnelle pour la passer. Réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -2499,12 +2499,13 @@ Terminer la quête
 Choisissez d'abord votre récompense.
 Actuellement équipé
 Pause
-Suivant
+Passer
 %d points d'expérience
 Objectifs de la quête
 Suite plus bas : stick droit
 Suite plus bas : molette de la souris
 Reprendre
+Maintenir %s pour passer
 Appuie de nouveau sur %s pour terminer la quête.
 Clique de nouveau pour terminer la quête.
 Appuie sur %s pour choisir cette récompense.

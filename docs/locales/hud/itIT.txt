@@ -79,7 +79,7 @@ il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una
 Ingressi delle spedizioni
 un'icona sulla mappa della zona all'ingresso di ogni spedizione; cliccandola si vede la mappa della spedizione. Un ingresso è noto quando ci sei entrato tu stesso (con uno qualsiasi dei tuoi personaggi), o quando il gioco stesso dice dov'è
 Dialogo delle missioni (sperimentale)
-parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e i suoi pulsanti e la croce direzionale la comandano; imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo
+parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e puoi rispondere mentre parla; tieni premuto destra sulla croce direzionale per saltarla. Imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
@@ -2499,12 +2499,13 @@ Completa la missione
 Scegli prima la tua ricompensa.
 Attualmente equipaggiato
 Pausa
-Avanti
+Salta
 %d esperienza
 Obiettivi della missione
 Altro sotto: levetta destra
 Altro sotto: rotella del mouse
 Riprendi
+Tieni premuto %s per saltare
 Premi di nuovo %s per completare la missione.
 Fai di nuovo clic per completare la missione.
 Premi %s per scegliere questa ricompensa.

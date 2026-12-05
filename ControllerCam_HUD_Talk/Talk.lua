@@ -11,8 +11,9 @@
 --     (or the mouse) is on stands out by more than its colour: a lit band behind it in the game's own quest
 --     highlight, a bright edge and a pointer that slide to it, its words brighter and set in a little, the
 --     others a little dimmer, and the A button beside it. Rewards and buttons light the same way;
---   * Back, Pause and Next, only while Spoken speaks the NPC's words: they drive Spoken's voice (Back plays
---     the line before, Pause pauses it, Next skips it), as the d-pad's left, down and right do then.
+--   * Pause and Skip, only while Spoken speaks the NPC's words: they drive Spoken's voice. With the controller,
+--     holding right on the d-pad skips it too; a tap of the d-pad is always the game's cursor's, so an answer
+--     can be chosen while the voice still speaks.
 -- For the game's quest window (greeting, offer, progress, reward) and its gossip window. Spoken's own words on
 -- screen are Spoken's to show or not: with its "Voice only" style it draws nothing, and the scene is ours.
 --
@@ -21,8 +22,9 @@
 --     moved or written to; Spoken and the game still see it open). A cover of ours over it takes the mouse,
 --     so nothing invisible is clicked.
 --   * the controller stays the game's: its cursor moves over the game's own buttons as always, and A, B and
---     the d-pad do what they always do there. Ours shows which answer that cursor is on (read from
---     SmartNavigation, never set), so you see what A will do, and the game's arrow fades while ours shows it.
+--     the d-pad do what they always do there; no key of the controller is ever bound. Ours shows which answer
+--     that cursor is on (read from SmartNavigation; set only once a page, onto the first answer, when it is on
+--     nothing of ours), so you see what A will do, and the game's arrow fades while ours shows it.
 --     Should the game let an A or B on one of our answers fall (nothing happens at all), that answer is given
 --     through the game's API, as a click would give it; the buttons are only watched, never bound.
 --   * mouse and keyboard: a click on an answer or a reward works as on the game's window; the keyboard is the
@@ -1068,16 +1070,22 @@ local function Build()
     -- the voice's buttons, shown only while Spoken voices the NPC (they drive its voice: TalkSpoken.lua). Inside
     -- the game's window while it is open, so its cursor reaches them; they ignore the window's fading.
     dock = CreateFrame("Frame", nil, holder)
-    dock:SetSize(3 * T.BUTTON_W + 2 * 4, T.BUTTON_H)
+    dock:SetSize(2 * T.BUTTON_W + 4, T.BUTTON_H)
     Try(dock.SetIgnoreParentAlpha, dock, true)
     dock.ours = {
-        MakeButton(dock, L["Back"], function() T.Back() end),
         MakeButton(dock, L["Pause"], function() T.Pause() end),
-        MakeButton(dock, L["Next"], function() T.Next() end),
+        MakeButton(dock, L["Skip"], function() T.Skip() end),
     }
     for i, b in ipairs(dock.ours) do
         b:SetPoint("LEFT", dock, "LEFT", (i - 1) * (T.BUTTON_W + 4), 0)
     end
+    -- Skip fills from the left while right is held on the d-pad, so the hold is seen before it acts (T.HoldWatch)
+    local skip = dock.ours[2]
+    skip.fill = Paint(skip:CreateTexture(nil, "ARTWORK"), 1, 0.82, 0.3, 0.4)
+    skip.fill:SetPoint("TOPLEFT", skip, "TOPLEFT", 0, 0)
+    skip.fill:SetPoint("BOTTOMLEFT", skip, "BOTTOMLEFT", 0, 0)
+    skip.fill:SetWidth(1)
+    skip.fill:Hide()
     T.stage, T.say, T.think, T.cover, T.dock = stage, say, think, cover, dock   -- (for the self-check and the tests)
 end
 
@@ -1360,13 +1368,10 @@ local function FollowVoice(progress, dt)
     end
 end
 
--- The voice's buttons: shown only while Spoken voices the NPC, as they drive its voice
-function T.Back()
-    local S = ns.TalkSpoken
-    if T.voiced and S then S.Previous() end
-end
-
-function T.Next()
+-- The voice's buttons: shown only while Spoken voices the NPC, as they drive its voice. (Spoken has no "the line
+-- before": its Pause stops the line and Resume plays it again from its start; Skip ends it, so all the words
+-- stand bright.)
+function T.Skip()
     local S = ns.TalkSpoken
     if T.voiced and S then S.Skip() end
 end
@@ -1377,23 +1382,29 @@ function T.Pause()
     T.Buttons()
 end
 
--- Shown while the voice speaks; Pause says Resume while it is paused. The d-pad's key beside each while the
--- d-pad is theirs (with the controller); only their names otherwise.
+-- Shown while the voice speaks; Pause says Resume while it is paused. With the controller Skip says how the
+-- d-pad gives it ("Hold [right] to skip"); with the mouse, only its name. Each as wide as its words, from the
+-- right (the dock stands at the words' right edge).
 function T.Buttons()
     if not dock then return end
     local S = ns.TalkSpoken
     local voiced = (T.voiced and S and T.page) and true or false
     Shown(dock, voiced)
     if not voiced then return end
-    local back, pause, nextB = unpack(dock.ours)
-    local keyed = T.dpadOwner == "ours"
-    local function Label(b, key, text)
-        local glyph = keyed and Glyph(key) or ""
-        b.label:SetText(glyph ~= "" and (glyph .. " " .. text) or text)
+    local pause, skip = unpack(dock.ours)
+    pause.label:SetText(S.Paused() and L["Resume"] or L["Pause"])
+    local glyph = T.Pad() and Glyph(T.HOLD_KEY) or ""
+    skip.label:SetText(glyph ~= "" and L["Hold %s to skip"]:format(glyph) or L["Skip"])
+    local x = 0
+    for i = #dock.ours, 1, -1 do
+        local b = dock.ours[i]
+        local w = math.max(T.BUTTON_W, math.ceil((Num(Try(b.label.GetStringWidth, b.label)) or 0) + 16))
+        b:SetWidth(w)
+        b:ClearAllPoints()
+        b:SetPoint("RIGHT", dock, "RIGHT", -x, 0)
+        x = x + w + 4
     end
-    Label(back, "PADDLEFT", L["Back"])
-    Label(pause, "PADDDOWN", S.Paused() and L["Resume"] or L["Pause"])
-    Label(nextB, "PADDRIGHT", L["Next"])
+    dock:SetWidth(math.max(1, x - 4))
 end
 
 -- The chosen answer's light, eased: its edge and pointer slide to it from the one before, its band fades in and
@@ -1475,7 +1486,6 @@ function T.Tick(dt)
         T.Cover(T.window)
         T.Mirror()
         T.MouseLook()
-        T.DPadLook()
         if T.voiced then T.Buttons() end         -- (Spoken's pause can change from its own keys)
     end
 end
@@ -1524,10 +1534,19 @@ end
 local function KeyOfData(data)
     local info = type(data) == "table" and data.info
     if type(info) ~= "table" then return nil end
-    if data.availableQuestButton then return "avail:" .. tostring(info.questID) end
-    if data.activeQuestButton then return "active:" .. tostring(info.questID) end
-    if data.titleOptionButton then
+    local kind = data.buttonType                       -- (the newer windows' shape: a type, the game's constants)
+    local function Is(name) return kind ~= nil and kind == Game(name) end
+    if data.availableQuestButton or Is("GOSSIP_BUTTON_TYPE_AVAILABLE_QUEST") then
+        return "avail:" .. tostring(info.questID)
+    end
+    if data.activeQuestButton or Is("GOSSIP_BUTTON_TYPE_ACTIVE_QUEST") then
+        return "active:" .. tostring(info.questID)
+    end
+    if data.titleOptionButton or Is("GOSSIP_BUTTON_TYPE_OPTION") or info.gossipOptionID ~= nil then
         return "option:" .. tostring(info.orderIndex), "optionid:" .. tostring(info.gossipOptionID)
+    end
+    if info.questID ~= nil then                        -- a quest, not said which: either of its keys
+        return "active:" .. tostring(info.questID), "avail:" .. tostring(info.questID)
     end
 end
 
@@ -1759,10 +1778,22 @@ local function About(b)
     local nav = Nav()
     local parent = Try(b.GetParent, b)
     local valid = nav and type(nav.IsButtonValid) == "function" and Try(nav.IsButtonValid, nav, b)
-    return ("%s type=%s id=%s parent=%s words=%s valid=%s alpha=%s"):format(
+    local shape = "-"                                  -- (what its list data holds: the names, for a shape not known)
+    local data = type(b.GetElementData) == "function" and Try(b.GetElementData, b)
+    if type(data) == "table" then
+        local names = {}
+        for k, v in pairs(data) do
+            if #names < 8 and type(k) == "string" then
+                names[#names + 1] = k .. (type(v) == "table" and "{}" or "=" .. tostring(ns.Plain(v)))
+            end
+        end
+        table.sort(names)
+        shape = table.concat(names, ",")
+    end
+    return ("%s type=%s id=%s parent=%s words=%s valid=%s alpha=%s data=%s"):format(
         Str(Try(b.GetName, b)) or "(unnamed)", tostring(Str(b.type)), tostring(Num(Try(b.GetID, b))),
         parent and (Str(Try(parent.GetName, parent)) or "(unnamed)") or "-", tostring(ButtonWords(b)),
-        tostring(ns.Plain(valid)), tostring(Num(Try(b.GetEffectiveAlpha, b))))
+        tostring(ns.Plain(valid)), tostring(Num(Try(b.GetEffectiveAlpha, b))), shape)
 end
 
 local function Note(b)
@@ -1788,10 +1819,9 @@ function T.Match(cursor)
         f = Try(f.GetParent, f)
     end
     local key, key2 = KeyOf(cursor)
+    local function Keyed(k) return k ~= nil and (key == k or key2 == k) end
     for i, a in ipairs(page.answers) do
-        if rawequal(cursor, a.frame) or (key and (key == a.key or key == a.key2)) or (key2 and key2 == a.key2) then
-            return "answer", i
-        end
+        if rawequal(cursor, a.frame) or Keyed(a.key) or Keyed(a.key2) then return "answer", i end
     end
     for _, rw in ipairs(page.rewards) do
         if key and key == rw.key then return "reward", rw end
@@ -1804,8 +1834,16 @@ function T.Match(cursor)
         for _, rw in ipairs(page.rewards) do
             if rw.name and words == Clean(rw.name) then return "reward", rw end
         end
+        -- words with more round them (a level, "(Complete)", a mark of the game's): an answer's whole words in them
+        if #words >= T.LOOSE then
+            for i, a in ipairs(page.answers) do
+                local mine = Clean(a.text)
+                if mine and #mine >= T.LOOSE and words:find(mine, 1, true) then return "answer", i end
+            end
+        end
     end
 end
+T.LOOSE = 4                    -- words this long at least are found inside a button's longer words
 
 -- The game's arrow: faded while ours shows what it points at, as it was again after
 local pointer, pointerWas
@@ -1825,6 +1863,51 @@ end
 T.HidePointer = HidePointer
 function T.PointerHidden() return pointer ~= nil end
 
+-- The game's buttons for a list page's answers (its gossip rows, its greeting's quests), wherever they stand
+function T.GameButtons(kind, window)
+    local out = {}
+    if kind == "gossip" then
+        local panel = type(window) == "table" and window.GreetingPanel
+        local box = type(panel) == "table" and panel.ScrollBox
+        local frames = type(box) == "table" and Try(box.GetFrames, box)
+        if type(frames) == "table" then
+            for _, b in ipairs(frames) do out[#out + 1] = b end
+        end
+        for _, b in ipairs(Numbered("GossipTitleButton")) do out[#out + 1] = b end
+    elseif kind == "greeting" then
+        out = Numbered("QuestTitleButton")
+    end
+    return out
+end
+
+-- The game's cursor onto our first answer's button, with its own call made for addons, when the cursor is on
+-- nothing we show (where it starts on a new page, or a button of the window we don't draw): so what A does is
+-- what ours lights. Once a page; never in a fight.
+function T.Aim()
+    local page, window = T.page, T.window
+    if not (page and window) or ns.Yes(Call("InCombatLockdown")) then return false end
+    local nav = Nav()
+    if not nav or type(nav.SetTargetButtonForFrame) ~= "function" then return false end
+    local first = page.answers[1]
+    if not first then return false end
+    local target = type(first.frame) == "table" and first.frame or nil
+    if not target then
+        for _, b in ipairs(T.GameButtons(page.kind, window)) do
+            if type(b) == "table" and Try(b.IsShown, b) then
+                local what, which = T.Match(b)
+                if what == "answer" and which == 1 then target = b; break end
+            end
+        end
+    end
+    if not target then
+        Log("the game's cursor is on nothing of ours, and no button of the game's for the first answer was found")
+        return false
+    end
+    local ok = pcall(nav.SetTargetButtonForFrame, nav, window, target)
+    Log("the game's cursor sent to the first answer (" .. tostring(first.text) .. "): " .. tostring(ok))
+    return ok
+end
+
 local function Said(what, which)
     if what == "answer" then
         local a = T.page and T.page.answers[which]
@@ -1843,7 +1926,10 @@ function T.Mirror(now)
     if not (page and think) then return end
     local cursor = CursorButton()
     local what, which = T.Match(cursor)
-    if cursor and not what and InWindow(cursor) then what, which = "other", cursor end
+    if what == "dock" and not (dock and Try(dock.IsVisible, dock)) then what, which = nil, nil end  -- (put away)
+    if cursor and not what and InWindow(cursor) and Try(cursor.IsVisible, cursor) ~= false then
+        what, which = "other", cursor
+    end
     if cursor and not rawequal(cursor, T.cursor) then
         Note(cursor)
         local ok, line = pcall(About, cursor)
@@ -1851,9 +1937,16 @@ function T.Mirror(now)
     end
     T.cursor, T.onWhat, T.onWhich = cursor, what, which
     if what == "dock" then T.reached = true end
-    HidePointer(what == "answer" or what == "reward" or what == "other")
-    T.ShowOther(what == "other" and which or nil)
+    -- the game's arrow never shows over our scene: ours lights what it is on (an answer, a reward, a voice
+    -- button, another button of the window); on nothing of ours it is sent to the first answer
+    local inScene = cursor and (what ~= nil or InWindow(cursor)) and true or false
+    HidePointer(inScene)
     local pad = ns.IsGamepadUI and ns.IsGamepadUI()
+    if pad and not what and not rawequal(T.aimedPage, page) then
+        T.aimedPage = page
+        T.Aim()
+    end
+    T.ShowOther(what == "other" and which or nil)
     -- the answer chosen (the game's cursor's, or the mouse's): lit, its words near white; the others a little
     -- dimmer while one is
     local chosen = T.hover or (what == "answer" and which) or nil
@@ -1961,7 +2054,8 @@ function T.Watch(dt)
         end
         T.held[key] = down
     end
-    T.DPadWatch()
+    T.HoldWatch(dt)
+    T.StickWatch()
     local p = T.press
     if not p then return end
     if T.events ~= p.events or not rawequal(T.page, p.page) then
@@ -2044,20 +2138,22 @@ end
 
 -- Give the game's window back as it was, and put ours away
 ---------------------------------------------------------------------------
--- The d-pad while Spoken voices the NPC: left Back (the line before), right Next (skip it), down Pause (Resume),
--- as the voice's buttons. With no voice it is the game's cursor's all through, over the answers: the words are
--- all there at once, so there is nothing to page. A fight, a menu or pop-up of the game's (or a question of
--- ours) opening, the window closing, or mouse and keyboard give it back at once; up is never taken.
--- Taken by key bindings of our own while it is ours (ns.PadKeys), and watched besides (ns.KeyHeld): the game's
--- own window navigation may come before an addon's bindings, and the debug report says which of the two heard
--- each press. The left stick is watched too, to learn whether it moves the game's cursor over the answers on
--- this client.
+-- The d-pad is the game's cursor's all through: up and down over the answers, left and right over the rewards,
+-- whether or not a voice speaks, so an answer can be chosen while the NPC still talks. None of its keys is ever
+-- bound. While Spoken voices the NPC, holding right (T.HOLD seconds) skips the rest of the voice: the press is
+-- only watched (ns.KeyHeld), so a tap still moves the game's cursor, and Skip fills as it is held. A menu or
+-- pop-up of the game's (or a question of ours) being open leaves the hold alone. The left stick is watched too,
+-- to learn whether it moves the game's cursor over the answers on this client.
 ---------------------------------------------------------------------------
-T.DPAD = { PADDLEFT = "back", PADDRIGHT = "next", PADDDOWN = "pause" }
-T.DPAD_KEYS = { "PADDLEFT", "PADDRIGHT", "PADDDOWN" }
-T.DPAD_ECHO = 0.25             -- a press the binding took is not taken again as seen held this soon after
+T.HOLD_KEY = "PADDRIGHT"
+T.HOLD = 0.6                   -- seconds right is held before the voice is skipped
 T.GAME_POPUPS = { "DropDownList1", "DropDownList2", "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4",
                   "GameMenuFrame" }
+
+-- With the controller (its glyphs shown, its hold watched)
+function T.Pad()
+    return ns.IsGamepadUI and ns.IsGamepadUI() and true or false
+end
 
 -- Whether Spoken's voice is on the NPC's words (speaking them, or paused in them)
 function T.Speaking()
@@ -2069,8 +2165,7 @@ function T.Speaking()
     return false
 end
 
--- A menu or pop-up of the game's open (or a question of ours): what it is, or nil. While one is, the d-pad is
--- left to the game: its menus come first.
+-- A menu or pop-up of the game's open (or a question of ours): what it is, or nil
 function T.GameBusy()
     local menu = Game("Menu")
     local man = type(menu) == "table" and type(menu.GetManager) == "function" and Try(menu.GetManager) or nil
@@ -2084,69 +2179,54 @@ function T.GameBusy()
     return nil
 end
 
--- Who has the d-pad: "ours" (the voice controls) or "the game's" (its cursor, over the answers)
-function T.DPadOwner()
-    if not T.page or not (ns.IsGamepadUI and ns.IsGamepadUI()) or ns.Yes(Call("InCombatLockdown")) then
-        return "the game's"
-    end
+-- Whether a hold of right would skip the voice now
+function T.HoldReady()
+    if not (T.page and T.Pad() and T.Speaking()) then return false end
     local busy = T.GameBusy()
-    if busy then
-        if busy ~= T.busy then T.Log("the d-pad left to the game: " .. busy .. " is open") end
-        T.busy = busy
-        return "the game's"
-    end
-    T.busy = nil
-    return T.Speaking() and "ours" or "the game's"
+    if busy ~= T.busy and busy then T.Log("holding right left alone: " .. busy .. " is open") end
+    T.busy = busy
+    return busy == nil
 end
 
-function T.DPad(key, how)
-    local what = T.DPAD[key]
-    if not what then return end
-    T.dpadHeard = T.dpadHeard or { binding = 0, held = 0 }
-    if how == "binding" then
-        T.dpadBoundAt = T.dpadBoundAt or {}
-        T.dpadBoundAt[key] = Num(Try(GetTime)) or 0
+-- Skip's fill, 0 to 1
+function T.HoldShow(k)
+    local skip = dock and dock.ours and dock.ours[2]
+    local fill = skip and skip.fill
+    if not fill then return end
+    if not k or k <= 0 then fill:Hide(); return end
+    local w = Num(Try(skip.GetWidth, skip)) or T.BUTTON_W
+    fill:SetWidth(math.max(1, w * math.min(1, k)))
+    fill:Show()
+end
+
+-- Each frame: right held while the voice speaks fills Skip, then skips; once a hold (let go to skip again)
+function T.HoldWatch(dt)
+    local down = ns.KeyHeld(T.HOLD_KEY) and true or false
+    if not down then
+        if T.holding then T.HoldShow(0) end
+        T.holding, T.holdDone = nil, nil
+        return
     end
-    T.dpadHeard[how] = (T.dpadHeard[how] or 0) + 1
-    T.Log(("d-pad %s (%s): %s"):format(key, how == "binding" and "by our binding" or "seen held", what))
-    if what == "back" then T.Back()
-    elseif what == "next" then T.Next()
-    else T.Pause() end
+    if T.holdDone or not T.HoldReady() then
+        if T.holding then T.HoldShow(0) end
+        T.holding = nil
+        return
+    end
+    T.holding = (T.holding or 0) + (dt or 0)
+    if T.holding < T.HOLD then
+        T.HoldShow(T.holding / T.HOLD)
+        return
+    end
+    T.holding, T.holdDone = nil, true
+    T.HoldShow(0)
+    T.skips = (T.skips or 0) + 1
+    T.Log("right held: the voice skipped, all the words shown")
+    T.Skip()
     T.Buttons()
 end
 
--- Each look: the bindings set or cleared as the owner changes, the buttons' keys shown with it
-function T.DPadLook(off)
-    local owner = off and "the game's" or T.DPadOwner()
-    if owner ~= T.dpadOwner then
-        T.dpadOwner = owner
-        T.Log(owner == "ours" and "the d-pad: ours (Back, Next, Pause) while Spoken voices the NPC"
-              or "the d-pad: the game's cursor's, over the answers")
-        T.Buttons()
-    end
-    if owner == "ours" and not T.dpadKeys and ns.PadKeys then
-        T.dpadKeys = ns.PadKeys("Talk", T.DPAD_KEYS, function(key) T.DPad(key, "binding") end, function()
-            T.dpadOwner = "the game's"                  -- (a fight: the bindings are already cleared)
-            T.Buttons()
-        end)
-    end
-    if T.dpadKeys then T.dpadKeys:Set(owner == "ours") end
-end
-
--- Each frame: the d-pad watched while it is ours (a press the game's navigation kept from our binding), and the
--- left stick against the game's cursor
-function T.DPadWatch()
-    T.dpadHeld = T.dpadHeld or {}
-    local ours = T.dpadOwner == "ours"
-    local now = Num(Try(GetTime)) or 0
-    for _, key in ipairs(T.DPAD_KEYS) do
-        local down = ns.KeyHeld(key) and true or false
-        if ours and down and not T.dpadHeld[key] then
-            local bound = T.dpadBoundAt and T.dpadBoundAt[key]
-            if not (bound and now - bound < T.DPAD_ECHO) then T.DPad(key, "held") end
-        end
-        T.dpadHeld[key] = down
-    end
+-- Each frame: the left stick against the game's cursor
+function T.StickWatch()
     local G = Game("C_GamePad")
     if type(G) ~= "table" or type(G.GetDeviceMappedState) ~= "function" then return end
     local state = Try(G.GetDeviceMappedState, Try(G.GetActiveDeviceID))
@@ -2167,12 +2247,10 @@ function T.DPadWatch()
 end
 
 function T.DescribeDPad()
-    local h = T.dpadHeard or {}
     local stick = (T.stickPushed or 0) == 0 and "not pushed yet"
         or ("pushed %d times, the game's cursor moved with it %d"):format(T.stickPushed, T.stickMoved or 0)
-    return ("the d-pad: %s; its presses heard %d by our binding, %d seen held; left stick %s"):format(
-        T.dpadOwner == "ours" and "ours (Back, Next, Pause) while Spoken voices the NPC"
-            or "the game's cursor's, over the answers", h.binding or 0, h.held or 0, stick)
+    return ("the d-pad: the game's cursor's, never bound; right held to skip the voice %d times; left stick %s")
+        :format(T.skips or 0, stick)
 end
 
 function T.GiveBack()
@@ -2192,7 +2270,8 @@ function T.GiveBack()
     T.mouseItem, T.mouseButton, T.selGoal = nil, nil, nil
     if think then think.sel:Hide() end
     if say then say.more:Hide() end
-    T.DPadLook(true)
+    T.holding, T.holdDone, T.busy = nil, nil, nil
+    T.HoldShow(0)
     T.press, T.cursor, T.onWhat, T.onWhich = nil, nil, nil, nil
     T.held = {}
     if dock then
