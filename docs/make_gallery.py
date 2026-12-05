@@ -4,7 +4,7 @@ where it is small, one or two callouts, chips of what it does along the bottom. 
 painted out. The last one is a joke on purpose.
 
     python docs/make_gallery.py                 every image
-    python docs/make_gallery.py 05 09           only these, by number
+    python docs/make_gallery.py 02 05           only these, by number
     python docs/make_gallery.py --sheet out.jpg every image, then a contact sheet of them all
 
 Needs Pillow and numpy, and the Windows fonts (Bahnschrift, Segoe UI, Segoe UI Emoji, Impact, Comic Sans).
@@ -296,29 +296,12 @@ def camera():
     return c.save("01-action-camera")
 
 
-def cast_bars():
-    src = shot("entangling-roots-cast.jpg")
-    base = grade(src)
-    base = hide(base, [CHAT])
-    base = dim(base, [(1640, 370, 2000, 900)])
-    c = Canvas(base)
-    bar = (770, 770, 1232, 874)                         # every cast bar shot sits in the same place on the screen
-    y = 292
-    for name in ("first-person-wrath.jpg", "hearthstone-cast.jpg", "entangling-roots-cast.jpg"):
-        im = shot(name)
-        c.card(im.crop(scaled(bar, im.width / BW)), (70, y, 710, y + 144), radius=12)
-        y += 172
-    c.callout((1226, 832), (1290, 868), "ON YOUR OWN CAST BAR", "left")
-    c.title("Cast bars", "Each kind of spell plays out on the bar")
-    c.footer(["Lightning for nature, flames for fire", "Brighter as it fills", "Rumbles with the cast"])
-    return c.save("02-cast-bars")
-
-
-def nameplates():
+def hud():
+    """Nameplates and cast bars in one: the scene has both, the other spells' bars sit beside it."""
     src = shot("nameplate-entangling-roots.jpg")
     k = src.width / BW
     base = grade(src)
-    base = hide(base, [CHAT, (1700, 962, 2000, 1125)])
+    base = hide(base, [CHAT, (1700, 962, 2000, 1125), (330, 550, 375, 700)])     # the upright bars behind the cards
     base = dim(base, [(1640, 370, 2000, 880)])
     c = Canvas(base)
     plate = (820, 418, 1115, 492)
@@ -327,53 +310,39 @@ def nameplates():
     c.card(src.crop(scaled(plate, k)), card, radius=12)
     c.tab(684, 196, "YOUR TARGET'S NAMEPLATE, UP CLOSE")
     c.callout((1212, 138), (1290, 196), "SAME ON YOUR TARGET", "left")
-    c.title("Nameplates", "Health, threat and quest marks at a glance")
-    c.footer(["Full, minimal or mini", "Crowd control always shows", "Low health throbs red"])
-    return c.save("03-nameplates")
+    bar = (770, 770, 1232, 874)                         # every cast bar shot sits in the same place on the screen
+    c.tab(60, 404, "EVERY KIND OF SPELL, ITS OWN BAR")
+    y = 444
+    for name in ("first-person-wrath.jpg", "hearthstone-cast.jpg"):
+        im = shot(name)
+        c.card(im.crop(scaled(bar, im.width / BW)), (60, y, 580, y + 117), radius=12)
+        y += 140
+    c.callout((1226, 830), (1290, 868), "ROOTS GROW ALONG IT", "left")
+    c.title("The HUD", "Nameplates and cast bars that show the fight")
+    c.footer(["Crowd control always shows", "Lightning for nature, flames for fire", "Low health throbs red"])
+    return c.save("02-hud")
 
 
-def stories_flight():
+def stories():
+    """The flight, with the commentary from Tirisfal and Lordaeron laid over the grass below."""
     src = shot("flight-story-dialogue.jpg")
     base = grade(src, vig=0.35, title=None, foot=None)
     base = lift(base, [(1160, 728, 1690, 840)])
     base = pop(base, [(262, 290, 860, 400)])          # the line still fading in: faint, so pulled apart
     c = Canvas(base)
-    c.tab(300, 252, "SAID OUT LOUD")
+    c.tab(300, 252, "SAID OUT LOUD ON THE FLIGHT")
     c.tab(1178, 672, "THEN THOUGHT, ACROSS THE SCREEN")
     c.callout((1222, 56), (1290, 32), "WHERE YOU LAND, AND WHEN", "left")
-    c.title("Stories", "Your character talks it over on the flight", compact=True)
-    c.footer(["Far left, then far right", "Tales of the land below", "Passengers talk on rides"])
-    return c.save("04-stories-flight")
-
-
-def commentary_tirisfal():
-    src = shot("tirisfal-mist-narration.webp")
-    base = grade(src, color=1.06, bright=1.14, vig=0.4, title=(1000, 300, 0.7))
-    base = hide(base, [(36, 800, 640, 1052)], k=0.45, feather=34)
-    base = dim(base, [(1645, 370, 2000, 975)], k=0.45)
-    c = Canvas(base)
-    box = (58, 680, 648, 792)
-    c.card(src.crop(box), (50, 650, 50 + 885, 650 + 168), radius=8)
-    c.tab(50, 608, "A THOUGHT FOR EVERY ZONE")
-    c.title("Commentary", "A few words on where you are, in your people's voice")
-    c.footer(["Ten peoples, ten voices", "Weather, visits and landings", "Never the same twice"])
-    return c.save("05-commentary-tirisfal")
-
-
-def commentary_lordaeron():
-    src = shot("ruins-of-lordaeron-bread.webp")
-    base = grade(src)
-    base = hide(base, [(36, 672, 652, 1052)], k=0.45, feather=34)              # the box moves up, the chat goes
-    base = dim(base, [(1645, 370, 2000, 975)], k=0.45)
-    c = Canvas(base)
-    box = (58, 680, 648, 831)
-    card = (50, 300, 50 + 885, 300 + 227)
-    c.card(src.crop(box), card, radius=8)
-    c.side_label((935, 366), 975, "SAID OUT LOUD")
-    c.side_label((935, 466), 975, "THEN THOUGHT")
-    c.title("Commentary", "Something said, then something remembered")
-    c.footer(["Over a thousand tales", "Rain, mist and snow noticed", "What you know follows where you are from"])
-    return c.save("06-commentary-lordaeron")
+    g = 1.3
+    tir = shot("tirisfal-mist-narration.webp").crop((58, 680, 648, 792))
+    lor = shot("ruins-of-lordaeron-bread.webp").crop((58, 680, 648, 831))
+    c.tab(60, 500, "ON FOOT IN TIRISFAL")
+    c.card(tir, (60, 540, 60 + int(590 * g), 540 + int(112 * g)), radius=8)
+    c.tab(60, 722, "IN THE RUINS OF LORDAERON")
+    c.card(lor, (60, 762, 60 + int(590 * g), 762 + int(151 * g)), radius=8)
+    c.title("Stories", "Your character talks about the world as you go", compact=True)
+    c.footer(["Over a thousand tales", "Ten peoples, ten voices", "Passengers talk on rides"])
+    return c.save("03-stories")
 
 
 def mentor():
@@ -390,25 +359,31 @@ def mentor():
         c.side_label((card[2], row), 1530, label, font("segoeuib.ttf", 22))
     c.title("The Mentor", "A plan for your profession, from what you hold", compact=True)
     c.footer(["Steps from the well-known guides", "Counts what you already hold"])
-    return c.save("07-mentor")
+    return c.save("04-mentor")
+
+
+def first_shot(stem):
+    for ext in (".png", ".webp", ".jpg"):
+        if os.path.exists(os.path.join(SHOTS, stem + ext)):
+            return stem + ext
+    return None
 
 
 def field_guide():
-    name = "field-guide-herbalism.png"
-    for ext in (".png", ".webp", ".jpg"):
-        if os.path.exists(os.path.join(SHOTS, "field-guide-herbalism" + ext)):
-            name = "field-guide-herbalism" + ext
-            break
-    else:
-        print("skipped 08-field-guide: put the screenshot in docs/gallery/shots/field-guide-herbalism.png")
+    """The bestiary page, the window lifted off a darkened copy of its own scene. A portrait shot, if there is one,
+    goes beside it."""
+    name = first_shot("field-guide-bestiary")
+    if not name:
+        print("skipped field guide: put the screenshot in docs/gallery/shots/field-guide-bestiary.png")
         return None
     src = shot(name)
     if src.size != (BW, BH):
         src = src.resize((BW, BH), Image.LANCZOS)
-    back = ImageEnhance.Brightness(src.filter(ImageFilter.GaussianBlur(14))).enhance(0.55)
+    back = hide(src, [CHAT], blur=30, k=1.0)            # the chat names another player: gone before anything else
+    back = ImageEnhance.Brightness(back.filter(ImageFilter.GaussianBlur(14))).enhance(0.55)
     base = grade(back, vig=0.7)
     c = Canvas(base)
-    win = (262, 113, 1740, 1012)
+    win = (262, 113, 1740, 1008)
     sc = 0.9
     ox, oy = 610, 200
     card = (ox, oy, ox + int((win[2] - win[0]) * sc), oy + int((win[3] - win[1]) * sc))
@@ -417,13 +392,20 @@ def field_guide():
     def at(x, y):
         return ox + (x - win[0]) * sc, oy + (y - win[1]) * sc
 
-    c.callout(at(290, 294), (60, 340), "BEASTS, PLANTS, FISH, ORE, PLACES", "right")
-    c.callout(at(468, 542), (60, 562), "PRICES AND THE SKILL IT NEEDS", "right")
-    x, y = at(1380, 530)                                # after "1. The Barrens 25% of your 109 here"
-    c.callout((x, y), (x + 30, y - 25), "WHERE IT GROWS", "left", font("segoeuib.ttf", 22))
-    c.title("Field Guide", "A wiki of the world, written as you play")
-    c.footer(["Built from what you gather and see", "Auction prices and odds to sell", "A bestiary with lore"])
-    return c.save("08-field-guide")
+    # the rings sit in the margins, never on a word or an icon
+    c.callout(at(274, 294), (60, 338), "A BESTIARY OF EVERYTHING YOU MEET", "right")
+    c.callout(at(274, 440), (60, 452), "PLANTS, FISH, ORE, PLACES", "right")
+    x, y = at(1335, 757)                                # just after "reads the rest of their story."
+    c.callout((x, y), (x - 215, y + 64), "SIX PARTS OF LORE FOR EACH KIN", "top", font("segoeuib.ttf", 22))
+    portrait = first_shot("field-guide-portrait")
+    if portrait:
+        p = shot(portrait)
+        p = p.resize((BW, BH), Image.LANCZOS) if p.size != (BW, BH) else p
+        c.card(p.crop((1170, 300, 1570, 790)), (110, 600, 110 + 340, 600 + 417), radius=10)
+        c.tab(110, 560, "AND WHAT IT LOOKS LIKE")
+    c.title("Field Guide", "A bestiary and a wiki, written as you play")
+    c.footer(["Lore at 1, 5, 10, 25, 50 and 100 defeats", "Counts what you defeat", "Prices for what you gather"])
+    return c.save("05-field-guide")
 
 
 # ---------------------------------------------------------------------------------------------------- the joke
@@ -542,7 +524,7 @@ def ai_slop():
         x += gradient_chip(c, x, 1040, label) + 10
     note = "A joke. Yes, this addon was made with AI help. The other pictures are real screenshots."
     c.pill(44, 994, note, font("segoeui.ttf", 22), h=38, bg=(10, 12, 28, 220), edge=(255, 255, 255, 80))
-    return c.save("09-ai-slop")
+    return c.save("06-ai-slop")
 
 
 def rainbow_text(c, xy, s, fnt):
@@ -733,8 +715,7 @@ def draw_hand():
     return lay
 
 
-IMAGES = [camera, cast_bars, nameplates, stories_flight, commentary_tirisfal, commentary_lordaeron, mentor,
-          field_guide, ai_slop]
+IMAGES = [camera, hud, stories, mentor, field_guide, ai_slop]
 
 
 def contact_sheet(paths, out):
