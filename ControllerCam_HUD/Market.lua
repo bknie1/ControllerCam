@@ -44,19 +44,41 @@ ns.RegisterSetting({
 })
 ns.RegisterSaved("auctionScanAt", function(old) return tonumber(old) or 0 end)
 
--- [itemID] = { p = lowest buyout each (copper), t = when (time()) }
+-- Over its limit, a store keeps what you posted at the auction house first, then what was read most recently.
+-- (It used to keep whichever came first in the saved table's order, which is no order: a different few hundred
+-- items lost their prices and their history at each login.)
+function M.Newest(list, max, when)
+    local ids = {}
+    for id in pairs(list) do ids[#ids + 1] = id end
+    if #ids <= max then return list end
+    local saved = rawget(_G, "ControllerCamHUDDB")                   -- (while the settings are read: the old ones)
+    local ledger = (ns.db and ns.db.ahLedger) or (type(saved) == "table" and type(saved.ahLedger) == "table"
+        and saved.ahLedger) or {}
+    table.sort(ids, function(a, b)
+        local x, y = ledger[a] ~= nil, ledger[b] ~= nil
+        if x ~= y then return x end
+        local s, t = when(list[a]), when(list[b])
+        if s ~= t then return s > t end
+        return a < b
+    end)
+    local out = {}
+    for i = 1, max do out[ids[i]] = list[ids[i]] end
+    return out
+end
+
+-- [itemID] = { p = lowest buyout each of another seller (copper), t = when (time()), n = their auctions up,
+-- q = their items up, mine = your own auctions up then, own = true when only yours were up (p is then yours) }
 local MAX = 6000
 ns.RegisterSaved("auction", function(old)
-    local out, n = {}, 0
+    local out = {}
     if type(old) ~= "table" then return out end
     for id, rec in pairs(old) do
-        if n >= MAX then break end
         if type(id) == "number" and type(rec) == "table" and tonumber(rec.p) and tonumber(rec.t) then
-            out[id] = { p = tonumber(rec.p), t = tonumber(rec.t), n = tonumber(rec.n), q = tonumber(rec.q) }
-            n = n + 1
+            out[id] = { p = tonumber(rec.p), t = tonumber(rec.t), n = tonumber(rec.n), q = tonumber(rec.q),
+                        mine = tonumber(rec.mine), own = rec.own == true or nil }
         end
     end
-    return out
+    return M.Newest(out, MAX, function(r) return r.t end)
 end)
 
 local function Plain(v) if ns.IsSecret(v) then return nil end return v end
@@ -104,10 +126,9 @@ end
 -- The lowest price of each day, for the last 30 days: [itemID] = { { d = day number, p = copper }, ... }
 local DAYS, MAX_HISTORY = 30, 5000
 ns.RegisterSaved("auctionHistory", function(old)
-    local out, n = {}, 0
+    local out = {}
     if type(old) ~= "table" then return out end
     for id, list in pairs(old) do
-        if n >= MAX_HISTORY then break end
         if type(id) == "number" and type(list) == "table" then
             local clean = {}
             for _, e in ipairs(list) do
@@ -116,8 +137,18 @@ ns.RegisterSaved("auctionHistory", function(old)
                                           c = tonumber(e.c) }
                 end
             end
-            if #clean > 0 then out[id] = clean; n = n + 1 end
+            if #clean > 0 then out[id] = clean end
         end
+    end
+    return M.Newest(out, MAX_HISTORY, function(h) return h[#h].d end)
+end)
+
+-- Items you marked to sell at the auction house, whatever the advice says (a pet you could learn, a potion you
+-- could drink): [itemID] = true. The Market's R3 marks and unmarks.
+ns.RegisterSaved("ahSell", function(old)
+    local out = {}
+    for id, on in pairs(type(old) == "table" and old or {}) do
+        if type(id) == "number" and on == true then out[id] = true end
     end
     return out
 end)
@@ -546,16 +577,27 @@ function M.Deposit(id)
     return (each or 0) * M.DEPOSIT
 end
 
--- How likely an auction of it is to sell at `ask` each (the suggested price when not given). The house shows
--- listings, not sales, so this is a judgement, rounded to 5% (it is no more exact than that). A fresh price
--- just under the lowest starts at 70%; from there, up or down by:
---   the asking price against the lowest up and against the usual price (under sells, over waits);
---   how many auctions are up (plenty is a busy market, where things sell; next to none, few buyers look);
+-- The sell chance: how likely ONE auction of it is to sell before its time runs out, at `ask` each (the
+-- suggested price when not given). The house shows what is up, never what sold, so the market's part is a
+-- judgement, rounded to 5% (it is no more exact than that). It starts at 60% and moves by:
+--   the asking price against the cheapest OTHER seller (your own auctions never count as the market) and
+--   against the usual price (under sells, over waits);
+--   how many other sellers' auctions are up (plenty is a busy market; next to none, few buyers look), or none
+--   but yours;
 --   where the price went this week (rising, falling, jumping about) and on how many days it was seen;
---   how your own auctions of it did here (sold, or came back);
 --   a price held up by the vendor floor, and a price read days ago.
+-- A merchant who sells it for no more than you ask settles it: hardly anyone buys it here (5%).
+-- Then what really happened to your own auctions of it (M.OWN_WEIGHT): each one that ended, sold or came back,
+-- counts against the market's guess as one more try, so after a few it is mostly your own record.
 -- Returns the chance (0.05 to 0.95) and what moved it, biggest first: { { text =, d = +/- share }, ... }.
 M.ODDS = 0.60
+M.OWN_WEIGHT = 3                         -- the market's guess counts as three auctions of your own
+function M.Outcomes(id)
+    local rec = ns.db and ns.db.ahLedger and ns.db.ahLedger[id]
+    if not rec then return 0, 0 end
+    return rec.sold or 0, rec.back or 0
+end
+
 function M.SellChance(id, ask)
     local rec = ns.db and ns.db.auction and ns.db.auction[id]
     if not rec then return nil end
@@ -563,9 +605,22 @@ function M.SellChance(id, ask)
     local now = time and time() or 0
     local p, why = M.ODDS, {}
     local function By(d, text) p = p + d; why[#why + 1] = { text = text, d = d } end
+    local function Done()
+        p = math.floor(math.max(0.05, math.min(0.95, p)) * 20 + 0.5) / 20
+        table.sort(why, function(a, b) return math.abs(a.d) > math.abs(b.d) end)
+        return p, why
+    end
+    local shop = M.MerchantPrice(id)
+    if ask and shop and ask >= shop * 0.98 then
+        By(0.05 - p, L["a merchant sells it for %s"]:format(ns.Money(math.floor(shop + 0.5))))
+        return Done()
+    elseif shop then                                   -- under it: still, most buyers know where to get it
+        By(-0.20, L["a merchant sells it for %s"]:format(ns.Money(math.floor(shop + 0.5))))
+    end
+    if rec.own then By(-0.10, L["only yours are up"]) end
     local age = now - (rec.t or 0)
     if age > 3 * 86400 then By(-0.15, L["old prices"]) elseif age > 86400 then By(-0.05, L["old prices"]) end
-    local low = rec.p
+    local low = not rec.own and rec.p or nil
     if ask and low and low > 0 then
         local r = ask / low
         if r <= 0.96 then By(0.15, L["under the lowest"]) elseif r < 1 then By(0.10, L["under the lowest"])
@@ -591,17 +646,23 @@ function M.SellChance(id, ask)
         end
     end
     if (days or 0) >= 3 and lo and hi > lo * 1.6 then By(-0.05, L["prices jump about"]) end
-    local mine = ns.db.ahLedger and ns.db.ahLedger[id]               -- (a day after your last post of it)
-    if mine and (mine.lots or 0) >= 2 and now - (mine.t or 0) > 86400 then
-        local rate = math.min(1, (mine.sold or 0) / mine.lots)
-        if rate >= 0.6 then By(0.10, L["yours sold here before"])
-        elseif rate <= 0.25 then By(-0.15, L["yours went unsold before"]) end
-    end
     local vendor = M.Vendor(id)
     if ask and vendor and ask * CUT <= vendor * 1.06 then By(-0.05, L["held up by the vendor floor"]) end
-    p = math.floor(math.max(0.05, math.min(0.95, p)) * 20 + 0.5) / 20
-    table.sort(why, function(a, b) return math.abs(a.d) > math.abs(b.d) end)
-    return p, why
+    -- your own auctions of it that ended: sold, or came back (Sales.lua counts them)
+    local sold, back = M.Outcomes(id)
+    if sold + back > 0 then
+        local market = math.max(0.05, math.min(0.95, p))
+        p = market
+        local own = (market * M.OWN_WEIGHT + sold) / (M.OWN_WEIGHT + sold + back)
+        local d = own - market
+        if math.abs(d) >= 0.025 then
+            By(d, (d > 0 and L["yours sold here before"] or L["yours went unsold before"])
+                .. " (" .. L["%d of %d auctions sold"]:format(sold, sold + back) .. ")")
+        else
+            p = own
+        end
+    end
+    return Done()
 end
 M.ICON = {
     auction = "|TInterface\\Minimap\\Tracking\\Auctioneer:14:14|t",
@@ -784,6 +845,13 @@ function M.Verdict(id, bound)
     local sell = ns.db.sell
     if sell and sell.keep[id] then return Kept(L["you chose to keep it"]) end
     if sell and sell.junk[id] then return "vendor" end
+    -- marked in the Market to sell at the auction house: so it is, whatever else could keep it
+    if ns.db.ahSell and ns.db.ahSell[id] and not bound then
+        local more, how = M.Fetches(id, bound)
+        how = how or { chance = M.SellChance(id) }
+        how.why, how.plain, how.marked = L["you marked it for the auction house"], true, true
+        return "auction", more, how
+    end
     local quest = ns.Quests and ns.Quests.ItemWant and ns.Quests.ItemWant(id)
     if quest then return "quest", nil, quest end                         -- a quest of yours still needs it
     -- a recipe or a skill book one of your characters can still use (Recipes.lua)
@@ -843,9 +911,11 @@ function M.Verdict(id, bound)
                     or L["gear for one of your specs"])
             end
         end
-        -- something you use and keep (a sleeping bag, a toy, a hearthstone), and anything unique
-        if ok and V and V.Reusable and V.Reusable(id) then return Kept(L["you use it"]) end
-        if ok and V and V.UniqueKeep and V.UniqueKeep(id, nil, classID) then return Kept(L["unique, and yours"]) end
+        -- something you use and keep (a sleeping bag, a toy, a hearthstone), and anything unique. Not a companion
+        -- pet (Miscellaneous, Companion Pets): one more of those is for sale, like any other goods.
+        local pet = ok and classID == 15 and subclassID == 2
+        if ok and not pet and V and V.Reusable and V.Reusable(id) then return Kept(L["you use it"]) end
+        if ok and not pet and V and V.UniqueKeep and V.UniqueKeep(id, nil, classID) then return Kept(L["unique, and yours"]) end
         -- an upgrade for another character of yours: "Upgrade for Sol" (mail it over)
         if ok and V and V.AltUpgrades and (classID == 2 or classID == 4) then
             local alts = V.AltUpgrades(id, equipLoc, bound)
@@ -990,16 +1060,22 @@ local function Round(p)
     return math.max(1, math.floor(p))
 end
 
+-- Both go by the cheapest OTHER seller: your own auctions are never undercut (that only lowered your own price,
+-- day after day, with nobody else selling). With only yours up, it asks what yours ask. And never as much as a
+-- merchant sells it for: nobody pays that here.
 function M.Suggest(id, quick)
     if quick == nil then quick = ns.db.ahStrategy end
     local now = time and time() or 0
     local rec = ns.db.auction and ns.db.auction[id]
-    local low = rec and now - rec.t < FRESH and rec.p or nil
+    local fresh = rec and now - rec.t < FRESH
+    local low = fresh and not rec.own and rec.p or nil
     local usual = M.Usual(id, 7)
     local base = low or usual or (rec and rec.p)
     if not base then return nil end
     local price, why
-    if quick then
+    if fresh and rec.own then
+        price, why = rec.p, L["only yours are up: asked as yours ask, never under them"]
+    elseif quick then
         price, why = base * 0.95, L["5% under the lowest, for a quick sale"]
     elseif usual and low and low < usual * 0.75 then
         price, why = usual * 0.9, L["the market is unusually low today: priced near its usual, to wait for buyers"]
@@ -1008,10 +1084,14 @@ function M.Suggest(id, quick)
     else
         price, why = base * 0.99, L["a touch under the lowest: many are up"]
     end
-    if not low then why = L["no fresh prices: from the usual price (read the house for today's)"] end
+    if not low and not (fresh and rec.own) then why = L["no fresh prices: from the usual price (read the house for today's)"] end
     local vendor = M.Vendor(id)
     if vendor and price * 0.95 < vendor * 1.05 then
         price, why = vendor * 1.05 / 0.95, L["held above what a vendor pays"]
+    end
+    local shop = M.MerchantPrice(id)
+    if shop and price >= shop * 0.98 then
+        price, why = shop * 0.95, L["a merchant sells it for %s: asked a little under that"]:format(ns.Money(math.floor(shop + 0.5)))
     end
     return Round(price), why
 end
@@ -1022,26 +1102,55 @@ end
 local SLICE, WAIT = 400, 15 * 60
 local reader = CreateFrame("Frame")
 
+-- Your own name, and whether an auction's seller is you (by name, or name-realm)
+local function Me()
+    local ok, name = pcall(UnitName or function() end, "player")
+    name = ok and Plain(name)
+    return type(name) == "string" and name ~= "" and name or nil
+end
+function M.IsMine(owner, full)
+    local me = Me()
+    if not me then return false end
+    for _, who in ipairs({ Plain(owner), Plain(full) }) do
+        if type(who) == "string" and (who == me or who:sub(1, #me + 1) == me .. "-") then return true end
+    end
+    return false
+end
+
+-- The whole house, a slice at a time: each item's cheapest other seller, how many of theirs are up, and how
+-- many of yours (your own auctions are counted apart and never taken for the market's price)
 local function ReadAll(count, info)
     local i, low, n, listings, quantity = 1, {}, 0, {}, {}
+    local mine, mineLow = {}, {}
+    M.readMine = 0
     reader:SetScript("OnUpdate", ns.Protect(function()
         local stop = math.min(count, i + SLICE - 1)
         for k = i, stop do
-            local ok, _, _, c, _, _, _, _, _, _, buyout, _, _, _, _, _, _, id = pcall(info, k)
+            local ok, _, _, c, _, _, _, _, _, _, buyout, _, _, _, owner, full, _, id = pcall(info, k)
             c, buyout, id = ok and Plain(c), ok and Plain(buyout), ok and Plain(id)
             if type(id) == "number" and type(buyout) == "number" and buyout > 0 and type(c) == "number" and c > 0 then
                 local each = buyout / c
-                if not low[id] or each < low[id] then low[id] = each end
-                listings[id] = (listings[id] or 0) + 1
-                quantity[id] = (quantity[id] or 0) + c
+                if M.IsMine(owner, full) then
+                    mine[id] = (mine[id] or 0) + 1
+                    if not mineLow[id] or each < mineLow[id] then mineLow[id] = each end
+                    M.readMine = M.readMine + 1
+                else
+                    if not low[id] or each < low[id] then low[id] = each end
+                    listings[id] = (listings[id] or 0) + 1
+                    quantity[id] = (quantity[id] or 0) + c
+                end
             end
         end
         i = stop + 1
         if i > count then
             reader:SetScript("OnUpdate", nil)
-            for id, each in pairs(low) do M.Note(id, each, listings[id], quantity[id]); n = n + 1 end
+            for id, each in pairs(low) do M.Note(id, each, listings[id], quantity[id], mine[id] or 0); n = n + 1 end
+            for id, each in pairs(mineLow) do
+                if not low[id] then M.NoteOwn(id, each, mine[id]); n = n + 1 end
+            end
             ns.db.auctionReadAt = time and time() or 0
             M.scanning = nil
+            ns.Note("market: house read, %d auctions, %d of them yours (left out of the prices)", count, M.readMine)
             ns.Say(L["Auction house read: %d prices noted."]:format(n))
         end
     end))
@@ -1085,8 +1194,9 @@ ns.RegisterCommand("scan", function() M:Scan() end, "/cchud scan",
 ---------------------------------------------------------------------------
 -- Noting what the auction house shows (the newer and the older auction house alike)
 ---------------------------------------------------------------------------
--- listings, quantity: how many auctions and items were up (when the whole house was read)
-function M.Note(id, each, listings, quantity)
+-- each: the cheapest another seller asks. listings, quantity: how many auctions and items of theirs were up,
+-- mine: how many of yours (when the whole house was read)
+function M.Note(id, each, listings, quantity, mine)
     id, each = Plain(id), Plain(each)
     if type(id) ~= "number" or type(each) ~= "number" or each <= 0 then return end
     local db = ns.db
@@ -1095,10 +1205,22 @@ function M.Note(id, each, listings, quantity)
     local rec = db.auction[id]
     each = math.floor(each + 0.5)
     Remember(id, each)
-    -- a scan replaces an old price; within the hour the lowest seen counts
-    if rec and now - rec.t < 3600 and rec.p <= each and not listings then return end
-    db.auction[id] = { p = (rec and now - rec.t < 3600 and rec.p < each) and rec.p or each, t = now,
-                       n = listings or (rec and rec.n), q = quantity or (rec and rec.q) }
+    -- a scan replaces an old price; within the hour the lowest seen counts (a price of yours never does)
+    local recent = rec and not rec.own and now - rec.t < 3600
+    if recent and rec.p <= each and not listings then return end
+    db.auction[id] = { p = (recent and rec.p < each) and rec.p or each, t = now,
+                       n = listings or (rec and rec.n), q = quantity or (rec and rec.q),
+                       mine = mine or (rec and rec.mine) }
+    M.noted = (M.noted or 0) + 1
+end
+
+-- Only your own auctions of it were up: noted as yours (own), so nothing undercuts them. Its history is not
+-- written: that is the market's prices, and yours are not the market.
+function M.NoteOwn(id, each, mine)
+    id, each = Plain(id), Plain(each)
+    if type(id) ~= "number" or type(each) ~= "number" or each <= 0 then return end
+    ns.db.auction = ns.db.auction or {}
+    ns.db.auction[id] = { p = math.floor(each + 0.5), t = time and time() or 0, n = 0, q = 0, mine = mine or 1, own = true }
     M.noted = (M.noted or 0) + 1
 end
 
@@ -1117,9 +1239,10 @@ local function FromOldList()
     end
     local low = {}
     for i = 1, n do
-        local ok, _, _, count, _, _, _, _, _, _, buyout, _, _, _, _, _, _, id = pcall(GetAuctionItemInfo, "list", i)
+        local ok, _, _, count, _, _, _, _, _, _, buyout, _, _, _, owner, full, _, id = pcall(GetAuctionItemInfo, "list", i)
         count, buyout, id = ok and Plain(count), ok and Plain(buyout), ok and Plain(id)
-        if type(id) == "number" and type(buyout) == "number" and buyout > 0 and type(count) == "number" and count > 0 then
+        if type(id) == "number" and type(buyout) == "number" and buyout > 0 and type(count) == "number" and count > 0
+            and not M.IsMine(owner, full) then
             local each = buyout / count
             if not low[id] or each < low[id] then low[id] = each end
         end
@@ -1134,22 +1257,33 @@ local function FromBrowse()
     if not ok or type(results) ~= "table" then return end
     for _, r in ipairs(results) do
         local key = r.itemKey
-        if key then M.Note(key.itemID, r.minPrice) end
+        -- (a lowest price that may be your own says nothing of the market: its search says, below)
+        if key and not Plain(r.containsOwnerItem) then M.Note(key.itemID, r.minPrice) end
     end
+end
+
+-- A search's results, cheapest first: the first that is not yours is the market's price
+local function FirstOther(count, get, price)
+    for i = 1, math.min(tonumber(count) or 0, 50) do
+        local ok, r = pcall(get, i)
+        if not ok or type(r) ~= "table" then return nil end
+        if not Plain(r.containsOwnerItem) then return Plain(r[price]) end
+    end
+    return nil
 end
 
 local function FromCommodity(id)
     local AH = C_AuctionHouse
     if not (AH and AH.GetCommoditySearchResultInfo) then return end
-    local ok, r = pcall(AH.GetCommoditySearchResultInfo, id, 1)
-    if ok and type(r) == "table" then M.Note(id, r.unitPrice) end
+    local okN, n = pcall(AH.GetNumCommoditySearchResults or function() return 1 end, id)
+    M.Note(id, FirstOther(okN and Plain(n) or 1, function(i) return AH.GetCommoditySearchResultInfo(id, i) end, "unitPrice"))
 end
 
 local function FromItem(key)
     local AH = C_AuctionHouse
     if not (AH and AH.GetItemSearchResultInfo and type(key) == "table") then return end
-    local ok, r = pcall(AH.GetItemSearchResultInfo, key, 1)
-    if ok and type(r) == "table" then M.Note(key.itemID, r.buyoutAmount) end
+    local okN, n = pcall(AH.GetNumItemSearchResults or function() return 1 end, key)
+    M.Note(key.itemID, FirstOther(okN and Plain(n) or 1, function(i) return AH.GetItemSearchResultInfo(key, i) end, "buyoutAmount"))
 end
 
 -- What the open merchant sells for money and without running out: noted (M.MerchantPrice). How many were noted.

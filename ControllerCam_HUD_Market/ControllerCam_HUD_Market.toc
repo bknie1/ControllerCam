@@ -9,4 +9,6 @@
 ## LoadOnDemand: 1
 ## Group: ControllerCam
 
+Sales.lua
+Shop.lua
 AuctionPanel.lua

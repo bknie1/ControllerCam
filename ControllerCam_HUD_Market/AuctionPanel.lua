@@ -5,12 +5,20 @@
 --     vendor pays, after the house's cut), each with the price we would ask and why; then the rest.
 --   * beside the house, a pane that only shows (nothing in it to press): the chosen item's price chart for the
 --     last 30 days, its usual price, how many are up, what a vendor pays, and the reasoning in full.
---   * one press posts every one you carry of the chosen item at the asking price. Patient (the default) or
---     quick sale, and how long (12, 24 or 48 hours).
+--   * A opens the post sheet for the chosen item: the suggested price (patient, the default, or quick sale), which
+--     you can change (d-pad left and right a little, LB and RB by a tenth), how many (up and down) and how long
+--     (Y: 12, 24 or 48 hours); beside it the deposit, the house's cut, what you get, the cheapest other seller and
+--     the chance it sells at your price, with why. A again posts it; B closes the sheet.
 --   * by default only what you would sell is listed: what you keep for your professions (a recipe of yours
 --     still learns from it, or it is worth more made into something) and what you marked to keep are left
 --     out until you ask for them (RB, or the switch in the options).
---   * your sales (the Back button on the pad switches to them and back to your bags): what you posted from
+--   * four pages, turned with the triggers (LT, RT) and named along the top: buy, your bags, your auctions, your
+--     sales. Buy (Shop.lua): the house's goods by kind or by name, each auction of one, and buying (asked first).
+--   * by default it opens over the house's own window as the house opens (switch: ahFirst); the house's window
+--     stays open under it, and its tabs take you back to it.
+--   * your auctions: what you have up (time left, and whether another seller asks less), what sold (its money
+--     comes by mail) and what you bid on; A cancels one (asked first: the deposit is lost), X reads them again.
+--   * your sales: what you posted from
 --     here before, the best sellers first, each with how it did (how many of its auctions sold, about how much
 --     that earned) and what to do about it: keep selling it (post what you carry, or make or farm more), ask
 --     less, or stop posting it.
@@ -18,9 +26,10 @@
 --     for up and red for down; what you carry and what you sold first, then the busy markets that moved most.
 --   * the Broker: a goblin auctioneer's counter (the auctioneer you talk to as its portrait), who greets you
 --     with one of the game's own goblin lines when the Market opens (a switch turns it off).
--- From the controller: up and down choose (the pane follows), A posts, X switches patient and quick, Y how
--- long, RB shows or hides what you keep, Back switches your bags and your sales, B goes back to the house. With a mouse: point at a row to choose
--- it, click it to post.
+-- From the controller: up and down choose (the pane follows), A opens the post sheet, X switches patient and quick, Y how
+-- long, LB reads all prices, RB shows or hides what you keep, R3 marks it to sell, the triggers turn the pages, B goes
+-- back to the house (Back stays the game's). With a mouse: point at a row to choose it, click it for its post sheet
+-- and again to post (on your auctions: to cancel it, asked first; to buy: asked first).
 -- Posting needs your press (the game requires it); nothing is ever posted by itself.
 
 local ADDON = ...
@@ -41,6 +50,11 @@ ns.RegisterSetting({
     tip = "the Market lists what you keep too: what your professions still learn from or make into something worth more, and what you marked to keep; off: only what you would sell",
 })
 ns.RegisterSetting({
+    key = "ahFirst", kind = "boolean", default = true, command = "ahfirst", section = "Bags, bank and vendor",
+    label = "Market opens with the auction house",
+    tip = "the Market opens over the auction house's own window, which stays open under it (its tabs still take you back to it); off: the house opens as the game has it, with the Market as a tab",
+})
+ns.RegisterSetting({
     key = "ahCandles", kind = "boolean", default = false, command = "ahcandles", section = "Bags, bank and vendor",
     label = "Market: price chart as candles",
     tip = "the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days",
@@ -50,12 +64,20 @@ ns.RegisterSetting({
     label = "Market: price tape",
     tip = "a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape",
 })
-ns.RegisterSaved("ahDuration", function(old) local d = tonumber(old); return (d == 1 or d == 2 or d == 3) and d or 2 end)
+-- How long an auction runs: 1, 2 or 3, the house's own three lengths (this client: 12, 24 and 48 hours; the
+-- chip says the game's own names for them). 48 hours by default: an auction that runs longer meets more buyers,
+-- and its deposit, lost only when it does not sell, is small beside what it fetches.
+AP.DURATION = 3
+ns.RegisterSaved("ahDuration", function(old) local d = tonumber(old); return (d == 1 or d == 2 or d == 3) and d or AP.DURATION end)
+-- (1.6.13: the Y button had left many on 12 hours, which did not say how long it was; each is set to 48 once)
+ns.RegisterSaved("ahDurationV", function(old) return tonumber(old) end)
 ns.RegisterSaved("auctionReadAt", function(old) return tonumber(old) or 0 end)
 -- What you posted here and what of it sold: [itemID] = { posted = items, lots = auctions, sold = auctions,
 -- name = its name, t = when you last posted it, asked = what you asked for all of `al` auctions (those posted
 -- since asking prices are kept: what a sale earned is reckoned from them), back = auctions that came back
--- unsold, soldAt = when one last sold }
+-- unsold, soldAt = when one last sold, v = 2 }
+-- sold and back are counted by Sales.lua. Before 1.6.13 (no v) they never were: this client sends no chat line
+-- for a sale, so every count stood at 0 sold and said "unsold". Those are cleared once; what was posted stays.
 local MAX_LEDGER = 2000
 ns.RegisterSaved("ahLedger", function(old)
     local out, n = {}, 0
@@ -63,10 +85,11 @@ ns.RegisterSaved("ahLedger", function(old)
     for id, rec in pairs(old) do
         if n >= MAX_LEDGER then break end
         if type(id) == "number" and type(rec) == "table" then
-            out[id] = { posted = tonumber(rec.posted) or 0, sold = tonumber(rec.sold) or 0, lots = tonumber(rec.lots),
+            local counted = tonumber(rec.v) == 2
+            out[id] = { posted = tonumber(rec.posted) or 0, lots = tonumber(rec.lots),
+                        sold = counted and tonumber(rec.sold) or 0, back = counted and tonumber(rec.back) or 0,
                         name = type(rec.name) == "string" and rec.name or nil, t = tonumber(rec.t) or 0,
-                        asked = tonumber(rec.asked), al = tonumber(rec.al), back = tonumber(rec.back),
-                        soldAt = tonumber(rec.soldAt) }
+                        asked = tonumber(rec.asked), al = tonumber(rec.al), soldAt = tonumber(rec.soldAt), v = 2 }
             n = n + 1
         end
     end
@@ -79,11 +102,22 @@ local TOP = 70                                          -- where the rows begin 
 local TAPE_H = 16                                       -- the tape, between the rows and the actions
 AP.TAPE_SPEED, AP.TAPE_MAX = 28, 20                     -- how fast it runs (a second), how many prices it carries
 local GREY, GREEN, GOLD, RED = "|cff9aa3b5", "|cff6fe06a", "|cffffd25a", "|cffff6060"
-local DURATIONS = { "12h", "24h", "48h" }
+-- The three lengths by the game's own names for them (its auction house says those), else in hours
+AP.HOURS = { 12, 24, 48 }
+AP.DURATION_NAMES = { "AUCTION_DURATION_ONE", "AUCTION_DURATION_TWO", "AUCTION_DURATION_THREE" }
+function AP.DurationName(d)
+    local name = rawget(_G, AP.DURATION_NAMES[d] or "")
+    if type(name) == "string" and name ~= "" and not ns.IsSecret(name) then return name end
+    return L["%d h"]:format(AP.HOURS[d] or 24)
+end
 -- the Broker's colours: a goblin's counter, dark green felt under brass
 local FELT, BRASS = { 0.035, 0.06, 0.04 }, { 0.86, 0.69, 0.28 }
 AP.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD1", "PAD2", "PAD3", "PAD4", "PADLSHOULDER",
-            "PADRSHOULDER", "PADRSTICK", "PADBACK" }                                       -- while up
+            "PADRSHOULDER", "PADRSTICK", "PADLTRIGGER", "PADRTRIGGER" }                    -- while up
+-- The Market's pages, in order (the triggers go from one to the next): the house's goods to buy, what to sell of
+-- your bags, your auctions and bids, and your sales (how what you posted before did)
+AP.MODES = { "buy", "sell", "mine", "book" }
+AP.mode = "sell"
 -- The colours of a price going up, down or nowhere
 local UP, DOWN, FLAT = { 0.36, 0.84, 0.42 }, { 0.92, 0.32, 0.28 }, { 0.66, 0.7, 0.78 }
 -- The greeting: the game's own goblin NPC greetings (sound kits, each a few short lines the game picks from):
@@ -242,6 +276,15 @@ function AP.Odds(p, id)
 end
 
 local SAYS = "|cffe8dcb8"                                      -- the Broker's remarks: warm parchment
+
+-- Near a vendor's price: both numbers, so it is yours to choose (posting it is never held back)
+function AP.NearVendor(e)
+    local v = ns.Market.Vendor(e.id)
+    if not (v and e.price) then return GREY .. L["a vendor pays as much"] .. "|r" end
+    return GREY .. L["a vendor pays %s; here %s after the cut"]:format(ns.Money(v), ns.Money(math.floor(e.price * 0.95)))
+        .. "|r"
+end
+
 function AP.Reason(e)
     if e.worth then
         local odds = AP.Odds(e.chance, e.id)
@@ -249,7 +292,7 @@ function AP.Reason(e)
             .. (odds and ("  " .. SAYS .. odds .. "|r") or "")
     end
     if not e.price then return GREY .. L["no price known yet"] .. "|r" end
-    if e.verdict == "keep" and type(e.want) == "table" and e.want.unsure then return GREY .. L["a vendor pays as much"] .. "|r" end
+    if e.verdict == "keep" and type(e.want) == "table" and e.want.unsure then return AP.NearVendor(e) end
     if e.verdict == "keep" or e.verdict == "equip" then              -- (and which of your specs it is for)
         local specs = ns.Market.SpecWords(e.want)
         if not specs and e.verdict == "keep" and type(e.want) == "table" then specs = e.want.why end   -- (why kept)
@@ -263,25 +306,27 @@ function AP.Reason(e)
     if e.verdict == "disenchant" then
         return GREY .. L["Disenchant"] .. "  " .. ns.Professions.Words(e.want) .. "|r"
     end
-    return GREY .. L["a vendor pays as much"] .. "|r"
+    return AP.NearVendor(e)
 end
 
 ---------------------------------------------------------------------------
 -- Your sales: what you posted from here before, and what to do about each
 ---------------------------------------------------------------------------
--- How an item you posted here has done: { kind, lots, sold, back, rate, earned, fresh }.
---   kind "keep": most of its auctions sold (6 in 10 or more): keep selling it.
+-- How an item you posted here has done: { kind, lots, sold, back, rate, earned, fresh }. Only auctions that
+-- ended count (sold, or came back: Sales.lua follows each); one still up says nothing yet.
+--   kind "keep": most of those sold (6 in 10 or more): keep selling it.
 --        "slow": some did: ask less, or post fewer at a time.
 --        "stop": hardly any did (1 in 4 or fewer): the deposits cost more than it brings.
---        "soon": too few auctions to tell (under two), or posted in the last two days with some still up.
---   earned: about what its sales brought after the house's cut, from what you asked (nil for auctions posted
---   before asking prices were kept).
+--        "soon": too few ended to tell (under two), or posted in the last two days with some still up.
+--   lots: auctions that ended. earned: about what its sales brought after the house's cut, from what you asked
+--   (nil for auctions posted before asking prices were kept).
 AP.GOOD, AP.POOR, AP.SETTLE = 0.6, 0.25, 2 * 86400
 function AP.Standing(rec, now)
     now = now or (time and time() or 0)
-    local lots, sold = rec.lots or 0, rec.sold or 0
+    local sold, back = rec.sold or 0, rec.back or 0
+    local lots = sold + back
     local rate = lots > 0 and math.min(1, sold / lots) or 0
-    local fresh = sold < lots and now - (rec.t or 0) < AP.SETTLE
+    local fresh = (rec.lots or 0) > lots and now - (rec.t or 0) < AP.SETTLE
     local kind
     if lots < 2 then kind = "soon"
     elseif rate >= AP.GOOD then kind = "keep"
@@ -292,7 +337,7 @@ function AP.Standing(rec, now)
     if (rec.al or 0) > 0 and (rec.asked or 0) > 0 and sold > 0 then
         earned = math.floor(sold * rec.asked / rec.al * 0.95 + 0.5)
     end
-    return { kind = kind, lots = lots, sold = sold, back = rec.back or 0, rate = rate, earned = earned, fresh = fresh }
+    return { kind = kind, lots = lots, sold = sold, back = back, rate = rate, earned = earned, fresh = fresh }
 end
 
 -- How to have more of a good seller to sell: post what you carry; with none on you, make more where a recipe
@@ -313,6 +358,7 @@ function AP.SaleWords(e)
     local s = e.sale
     if not s then return nil end
     local why = L["%d of %d auctions sold"]:format(s.sold, s.lots)
+    if s.lots == 0 then return GREY .. L["Too soon to tell"] .. "|r", L["none has ended yet"] end
     if s.kind == "keep" then
         if s.earned then why = why .. ", " .. L["about %s earned"]:format(ns.Money(s.earned)) end
         return GREEN .. L["Keep selling"] .. "|r", why, (AP.More(e))
@@ -537,18 +583,32 @@ end
 -- Each chip as wide as what it says, side by side; the whole row smaller when it would not fit
 local function LayoutBar(bar, chips)
     local x, tall = 0, 0
+    for _, b in ipairs(view.allChips or {}) do b:Hide() end
     for _, b in ipairs(chips) do
-        local letter = b.glyph or Letter(b.key)
+        b:Show()
+        local letter, icons
+        if b.pair then                                       -- two buttons, one chip: "LT RT"
+            local one, two = Letter(b.pair[1]), Letter(b.pair[2])
+            if one and two then letter = one .. " " .. two else icons = KeyName(b.pair[1]) .. " " .. KeyName(b.pair[2]) end
+        elseif b.key then
+            letter = b.glyph or Letter(b.key)
+            if not letter then icons = KeyName(b.key) end
+        end
         local d = math.floor(LineH(b.letter) + 5 + 0.5)
         local w = d
-        if letter then
-            if #letter > 1 then w = d + 8 end
+        if not letter and not icons then                     -- the mouse's only: no button to name
+            w = 0
+            b.letter:SetText("")
+            b.rim:SetAlpha(0); b.disc:Hide()
+        elseif letter then
+            if #letter > 2 then w = d + 4 * #letter elseif #letter > 1 then w = d + 8 end
             b.letter:SetText(letter)
             b.rim:SetSize(w, d)
             b.disc:SetSize(w - 3, d - 3)
             b.rim:Show(); b.disc:Show()
         else
-            b.letter:SetText(KeyName(b.key))                -- the game's own icon for this pad
+            b.letter:SetText(icons)                          -- the game's own icon for this pad
+            if b.pair then w = d * 2 + 4 end
             b.rim:SetSize(w, d)
             b.rim:SetAlpha(0); b.disc:Hide()
         end
@@ -659,8 +719,11 @@ local function BuildView()
     view.keptNote:SetPoint("TOPLEFT", view.order, "BOTTOMLEFT", 0, -2)
     view.keptNote:SetTextColor(unpack(C.muted))
     OneLine(view.keptNote)
+    view.tabs = ns.FontString(view, 10, "RIGHT")              -- the pages, the one shown in gold
+    view.tabs:SetPoint("TOPRIGHT", view, "TOPRIGHT", -14, -12)
+    OneLine(view.tabs)
     view.pageText = ns.FontString(view, 9, "RIGHT")
-    view.pageText:SetPoint("TOPRIGHT", view, "TOPRIGHT", -14, -14)
+    view.pageText:SetPoint("TOPRIGHT", view.tabs, "BOTTOMRIGHT", 0, -4)
     view.pageText:SetTextColor(unpack(C.muted))
 
     for i = 1, MAX_ROWS do
@@ -693,24 +756,56 @@ local function BuildView()
         r:SetScript("OnEnter", ns.Protect(function(self) if self.at then AP:Choose(self.at) end end))
         r:SetScript("OnClick", ns.Protect(function(self)
             if not self.at then return end
-            if AP.index ~= self.at then AP:Choose(self.at) else AP:Post() end
+            if AP.index ~= self.at then AP:Choose(self.at)
+            elseif AP.mode == "mine" then AP:AskCancel()           -- (your auctions: it asks first)
+            elseif AP.mode == "buy" then AP:Pad("PAD1")             -- (to buy: it asks first)
+            elseif AP.sheet then AP:Post()                         -- (the post sheet open: it posts)
+            else AP:Sheet() end
         end))
         AP.rows[i] = r
     end
 
     view.bar = CreateFrame("Frame", nil, view)
-    view.post = Chip(view.bar, "PAD1", function() AP:Post() end)
+    view.post = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)   -- (opens the post sheet; in it, posts)
+    view.price = Chip(view.bar, "PADDRIGHT", function() AP:Price(1) end)  -- the post sheet: the price, a little
+    view.price.glyph = "<>"
+    view.priceBig = Chip(view.bar, "PADRSHOULDER", function() AP:Price(1, true) end)   -- and a lot
+    view.priceBig.pair = { "PADLSHOULDER", "PADRSHOULDER" }
+    view.sheetAmount = Chip(view.bar, "PADDUP", function() AP:Amounts(1) end)
+    view.sheetAmount.glyph = "^v"                             -- the d-pad, up and down
+    view.advised = Chip(view.bar, "PAD3", function() AP:Advised() end)
     view.strategy = Chip(view.bar, "PAD3", function() AP:Strategy() end)
     view.duration = Chip(view.bar, "PAD4", function() AP:Duration() end)
     view.scan = Chip(view.bar, "PADLSHOULDER", function() ns.Market:Scan() end)
     view.kept = Chip(view.bar, "PADRSHOULDER", function() AP:ShowKept() end)
-    view.chartKind = Chip(view.bar, "PADRSTICK", function() AP:ChartKind() end)
-    view.mode = Chip(view.bar, "PADBACK", function() AP:Mode() end)
-    view.leave = Chip(view.bar, "PAD2", function() AP:HideView() end)
+    view.mark = Chip(view.bar, "PADRSTICK", function() AP:Mark() end)
+    view.chartKind = Chip(view.bar, nil, function() AP:ChartKind() end)   -- (the mouse only; and in the options)
+    view.pages = Chip(view.bar, "PADRTRIGGER", function() AP:Page(1) end)
+    view.pages.pair = { "PADLTRIGGER", "PADRTRIGGER" }        -- (left: the page before)
+    view.cancel = Chip(view.bar, "PAD1", function() AP:AskCancel() end)
+    view.reread = Chip(view.bar, "PAD3", function() AP:Reread() end)
+    view.leave = Chip(view.bar, "PAD2", function() AP:Pad("PAD2") end)  -- (on the Buy page: one step back)
+    local Shop = ns.AuctionShop
+    view.open = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)
+    view.buyAmount = Chip(view.bar, "PADDRIGHT", function() AP:Pad("PADDRIGHT") end)
+    view.buyAmount.glyph = "<>"
+    view.bid = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)
+    view.find = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)
     view.amount = Chip(view.bar, "PADDRIGHT", function() AP:Amounts(1) end)   -- (d-pad left: one fewer)
     view.amount.glyph = "<>"                                  -- the d-pad, left and right, on every controller
-    view.chips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.chartKind,
-                   view.mode, view.leave }
+    -- each page's actions, in their order along the bottom
+    AP.CHIPS = {
+        sell = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
+                 view.chartKind, view.pages, view.leave },
+        mine = { view.cancel, view.reread, view.pages, view.leave },
+        buy = { view.open, view.buyAmount, view.bid, view.find, view.pages, view.leave },
+        sheet = { view.post, view.price, view.priceBig, view.sheetAmount, view.advised, view.duration, view.leave },
+        book = { view.post, view.pages, view.leave },
+    }
+    view.allChips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
+                      view.chartKind, view.pages, view.cancel, view.reread, view.leave, view.open, view.buyAmount,
+                      view.bid, view.find, view.price, view.priceBig, view.sheetAmount, view.advised }
+    view.chips = AP.CHIPS.sell
     -- the tape, over the actions: what it shows at its left, the prices running by beside it
     view.tapeLabel = ns.FontString(view, 8, "LEFT")
     view.tapeLabel:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
@@ -733,6 +828,7 @@ local function BuildView()
     view.empty:SetTextColor(unpack(C.muted))
     view.empty:SetText(L["Nothing in your bags can be sold here."])
     view.empty:Hide()
+    if Shop then Shop.Build(view, view.keptNote) end           -- the Buy page's search box, over its own line
 
     -- the controller: its buttons are bound to the Market while it is up (ns.PadKeys); the rest stay the game's
     AP.keys = ns.PadKeys("Market", AP.KEYS, function(key) AP:Pad(key) end, function() AP:HideView() end)
@@ -782,6 +878,15 @@ local function BuildPane()
     pane.chart.usual:SetHeight(1)
     pane.chart.usual:SetColorTexture(0.55, 0.85, 1, 0.8)
     pane.chart.usual:Hide()
+    -- what a vendor pays: an amber line across, named at its left, so you see how near the market is to it
+    pane.chart.vendor = pane.chart:CreateTexture(nil, "OVERLAY")
+    pane.chart.vendor:SetHeight(1)
+    pane.chart.vendor:SetColorTexture(0.98, 0.62, 0.22, 0.9)
+    pane.chart.vendor:Hide()
+    pane.chart.vendorTag = ns.FontString(pane.chart, 7, "LEFT")
+    pane.chart.vendorTag:SetTextColor(0.98, 0.62, 0.22)
+    OneLine(pane.chart.vendorTag)
+    pane.chart.vendorTag:Hide()
     pane.chart.empty = ns.FontString(pane.chart, 8, "CENTER")
     pane.chart.empty:SetPoint("TOP", pane.chart, "TOP", 0, -4)
     pane.chart.empty:SetWidth(cw - 20)
@@ -813,6 +918,9 @@ local function BuildPane()
     pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
     pane.facts:SetWidth(cw)
     pane.facts:SetJustifyH("LEFT")
+    pane.table = ns.Block(pane, { size = 9 })               -- an auction's or a bid's facts, a row each
+    pane.table:SetPoint("TOPLEFT", pane.facts, "BOTTOMLEFT", 0, -8)
+    pane.table:Hide()
     pane.why = ns.FontString(pane, 9, "LEFT")
     pane.why:SetPoint("TOPLEFT", pane.facts, "BOTTOMLEFT", 0, -8)
     pane.why:SetWidth(cw)
@@ -943,10 +1051,33 @@ end
 
 -- What the chart spans, bottom to top: the prices it shows (and the usual price) with a little room over and
 -- under, so a move fills the chart instead of lying flat along its top
-local function Span(lo, hi, usual)
+local function Span(lo, hi, usual, vendor)
     if usual then lo, hi = math.min(lo, usual), math.max(hi, usual) end
+    if vendor then lo, hi = math.min(lo, vendor), math.max(hi, vendor) end
     local room = math.max((hi - lo) * 0.12, hi * 0.04, 1)
     return math.max(0, lo - room), hi + room
+end
+
+-- What a vendor pays for one, when it is near enough to the market's prices to say something (at least 40% of the
+-- lowest shown): far under them, it would only flatten the chart
+AP.VENDOR_NEAR = 0.4
+local function NearVendor(id, lo)
+    local v = ns.Market.Vendor(id)
+    if v and lo and v >= lo * AP.VENDOR_NEAR then return v end
+    return nil
+end
+
+-- What a vendor pays for one, as a line across the days
+local function VendorLine(chart, y, vendor)
+    if not vendor then return end
+    chart.vendor:ClearAllPoints()
+    chart.vendor:SetPoint("BOTTOMLEFT", chart, "BOTTOMLEFT", 0, y)
+    chart.vendor:SetPoint("BOTTOMRIGHT", chart, "BOTTOMRIGHT", -AXIS, y)
+    chart.vendor:Show()
+    chart.vendorTag:ClearAllPoints()
+    chart.vendorTag:SetPoint("BOTTOMLEFT", chart, "BOTTOMLEFT", 2, y + 1)
+    chart.vendorTag:SetText(L["Vendor"] .. " " .. ns.Money(math.floor(vendor + 0.5)))
+    chart.vendorTag:Show()
 end
 
 -- A price short enough for the chart's side: its two biggest coins ("1g 20s", "45s 10c")
@@ -990,7 +1121,8 @@ local function Candles(chart, id, usual)
         if c.l < lo then lo = c.l end
         if c.h > hi then hi = c.h end
     end
-    local low, high = Span(lo, hi, usual)
+    local vendor = NearVendor(id, lo)
+    local low, high = Span(lo, hi, usual, vendor)
     local w, tall, today = PlotWidth(chart), chart.height, ns.Market.Today()
     -- side by side, the last at the right; a week's width at least, so a few candles are not drawn fat
     local slot = w / math.max(#list, 7)
@@ -1021,6 +1153,7 @@ local function Candles(chart, id, usual)
         chart.empty:Show()
     end
     if usual then Level(chart, Y(usual)) end
+    VendorLine(chart, Y(vendor or 0), vendor)
     Axis(chart, Y, lo, hi, last, lastColour)
 end
 
@@ -1037,6 +1170,7 @@ local function Chart(id)
     for _, g in ipairs(chart.grid) do g:Hide() end
     chart.hi:Hide(); chart.lo:Hide(); chart.tag:Hide()
     chart.usual:Hide()
+    chart.vendor:Hide(); chart.vendorTag:Hide()
     pane.caption:SetText(ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"]
         or L["30 days, the day's lowest: green up, red down"])
     if top == 0 then chart.empty:SetText(L["No price history yet: read the auction house on a few days."]); chart.empty:Show(); return end
@@ -1058,7 +1192,8 @@ local function Chart(id)
             chart.empty:Show()
             return
         end
-        local low, high = Span(lo, hi, usual)
+        local vendor = NearVendor(id, lo)
+        local low, high = Span(lo, hi, usual, vendor)
         local function Y(v) return chart.height * (v - low) / (high - low) end
         table.sort(points, function(a, b) return a.x < b.x end)
         local lastColour = FLAT
@@ -1088,6 +1223,7 @@ local function Chart(id)
             chart.empty:Show()
         end
         if usual then Level(chart, Y(usual)) end
+        VendorLine(chart, Y(vendor or 0), vendor)
         Axis(chart, Y, lo, hi, points[#points].p, lastColour)
         return
     end
@@ -1122,6 +1258,7 @@ end
 local function Icon(e)
     return e.icon or (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(e.id)) or 134400
 end
+AP.ItemName, AP.Icon = ItemName, Icon
 
 -- The lowest and highest of the days' lowest prices in the last `days` days (today among them), or nil
 function AP.Range(id, days)
@@ -1233,9 +1370,18 @@ local function ShowPane(e)
         if e.price and e.why then list[#list + 1] = GREY .. e.why .. "|r" end
         why = table.concat(list, "\n")
     end
+    if e.auction or e.bid then why = AP.MineWhy(e) end              -- your auctions and bids: what to do and why
+    if e.shop then why = ns.AuctionShop.Why(e) end                  -- the house's goods: how the price stands
+    local sheet = AP.sheet and AP.sheet.id == e.id and e.count > 0
+    if sheet then why = AP.SheetWhy(e) end                          -- the post sheet: your price, and why
     pane.why:SetText(why)
+    local rows = ((e.auction or e.bid) and AP.MineRows(e)) or (e.shop and ns.AuctionShop.Rows(e))
+        or (sheet and AP.SheetRows(e)) or nil
+    local table_ = pane.table:Set(rows and { rows } or {}, pane.chart:GetWidth())
+    pane.why:ClearAllPoints()
+    pane.why:SetPoint("TOPLEFT", rows and pane.table or pane.facts, "BOTTOMLEFT", 0, -8)
     pane:SetHeight(math.floor(head + 8 + pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6 + TextH(pane.facts, #facts) + 8
-        + TextH(pane.why, Lines(why)) + 14 + 0.5))
+        + (rows and (table_ + 8) or 0) + TextH(pane.why, Lines(why)) + 14 + 0.5))
     pane:Show()
 end
 
@@ -1417,15 +1563,30 @@ function AP:Refresh()
     if not view or not view:IsShown() then return end
     local M = ns.Market
     local list, hidden
-    if AP.book then list, hidden = AP.Book(), 0 else list, hidden = AP.Sellable() end
+    local mode = AP.mode or "sell"
+    AP.book = mode == "book" or nil
+    if mode == "book" then list, hidden = AP.Book(), 0
+    elseif mode == "mine" then list, hidden = AP.Mine(), 0
+    elseif mode == "buy" then list, hidden = ns.AuctionShop.List(), 0
+    else list, hidden = AP.Sellable() end
     AP.list, AP.hidden = list, hidden
-    -- keep the item you had chosen under the cursor when the list changes around it
+    -- keep the item you had chosen under the cursor when the list changes around it (an auction by its number)
     if AP.selected then
-        for i, e in ipairs(list) do if e.id == AP.selected then AP.index = i end end
+        for i, e in ipairs(list) do if (e.key or e.id) == AP.selected then AP.index = i; break end end
     end
     AP.index = math.max(1, math.min(AP.index, math.max(1, #list)))
     local chosen = list[AP.index]
-    AP.chosen, AP.selected = chosen, chosen and chosen.id or nil
+    AP.chosen, AP.selected = chosen, chosen and (chosen.key or chosen.id) or nil
+    if AP.sheet and not (chosen and chosen.id == AP.sheet.id and chosen.count > 0 and (mode == "sell" or mode == "book")) then
+        AP.sheet = nil                                       -- (what it was for is gone, or another page is shown)
+    end
+    if AP.sheet then                                         -- the post sheet: your price, its chance and why
+        chosen.advised, chosen.advisedWhy = chosen.price, chosen.why
+        chosen.price = AP.sheet.price
+        chosen.chance, chosen.odds = M.SellChance(chosen.id, chosen.price)
+    end
+    view.chips = AP.sheet and AP.CHIPS.sheet or AP.CHIPS[mode]
+    view.tabs:SetText(AP.TabsText(mode))
     local per = AP.perPage
     local pages = math.max(1, math.ceil(#list / per))
     AP.page = math.ceil(AP.index / per)
@@ -1433,14 +1594,20 @@ function AP:Refresh()
     for _, e in ipairs(list) do if e.worth then worth = worth + 1 end end
     for _ in pairs(ns.db.auction or {}) do seen = seen + 1 end
     local read = ns.db.auctionReadAt or 0
-    view.status:SetText(AP.book and AP.BookSays(list) or AP.Sales(worth, #list - worth, #list))
+    local Shop = ns.AuctionShop
+    view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long; A posts it."]:format(ItemName(chosen)))
+        or (mode == "book" and AP.BookSays(list)) or (mode == "mine" and AP.MineSays(list))
+        or (mode == "buy" and Shop.Says(list)) or AP.Sales(worth, #list - worth, #list))
     view.order:SetText(AP.Board(seen, read))
-    view.keptNote:SetText(AP.book and "" or AP.Kept(hidden))
-    view.empty:SetText(AP.book and L["Nothing posted from here yet."] or L["Nothing in your bags can be sold here."])
+    view.keptNote:SetText((mode == "sell" and AP.Kept(hidden)) or (mode == "buy" and Shop.Where()) or "")
+    view.empty:SetText((mode == "book" and L["Nothing posted from here yet."])
+        or (mode == "mine" and L["None of yours are up, and you have no bids."]) or (mode == "buy" and "")
+        or L["Nothing in your bags can be sold here."])
+    if mode == "buy" then Shop.More(AP.index) end           -- (near the end of what was found: more of it)
     -- the tape: what you carry and sold, then the movers; made again when prices were read or your bags changed
-    if not AP.book or not AP.bagIds then
+    if mode == "sell" or not AP.bagIds then
         AP.bagIds = {}
-        if not AP.book then for i, e in ipairs(list) do AP.bagIds[i] = e.id end end
+        if mode == "sell" then for i, e in ipairs(list) do AP.bagIds[i] = e.id end end
     end
     local tapeKey = table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
     if tapeKey ~= AP.tapeKey then
@@ -1458,16 +1625,26 @@ function AP:Refresh()
             r.name:SetText(name .. (e.count > 0 and (GREY .. " x" .. e.count .. "|r") or ""))
             if q then r.name:SetTextColor(q.r, q.g, q.b) else r.name:SetTextColor(unpack(C.text)) end
             local good = e.worth
-            if e.sale then                                   -- your sales: how it did, and for a good one what next
+            if e.auction or e.bid or e.shop then             -- your auctions and bids; the house's goods
+                local why, price, under
+                if e.shop then name, why, price, under, good = Shop.Row(e, name)
+                else name, why, price, under, good = AP.MineRow(e) end
+                r.name:SetText(name)
+                r.why:SetText(why)
+                r.price:SetText(price)
+                r.trend:SetText(under)
+            elseif e.sale then                                   -- your sales: how it did, and for a good one what next
                 local word, why, more = AP.SaleWords(e)
                 r.why:SetText(word .. GREY .. "  " .. why .. (more and ("  ·  " .. more) or "") .. "|r")
                 good = e.sale.kind == "keep"
             else
                 r.why:SetText(AP.Reason(e))
             end
-            r.price:SetText(e.price and (ns.MoneyColored(e.price) .. GREY .. " " .. L["each"] .. "|r")
-                or (GREY .. L["no data"] .. "|r"))
-            r.trend:SetText(TrendText(e.trend))
+            if not (e.auction or e.bid or e.shop) then
+                r.price:SetText(e.price and (ns.MoneyColored(e.price) .. GREY .. " " .. L["each"] .. "|r")
+                    or (GREY .. L["no data"] .. "|r"))
+                r.trend:SetText(TrendText(e.trend))
+            end
             if good then r.mark:Show() else r.mark:Hide() end
             r.icon:SetAlpha(good and 1 or 0.6)
             if at == AP.index then r.hl:Show() else r.hl:Hide() end
@@ -1478,12 +1655,17 @@ function AP:Refresh()
     end
     local quick = ns.db.ahStrategy
     ChipSays(view.strategy, quick and L["Quick sale"] or L["Patient"])
-    ChipSays(view.duration, DURATIONS[ns.db.ahDuration or 2])
+    ChipSays(view.duration, AP.DurationName(ns.db.ahDuration or AP.DURATION))
     ChipSays(view.scan, L["Read all prices"])
-    ChipSays(view.kept, ns.db.ahShowKept and L["Hide kept"] or L["Show kept"], not AP.book)
-    ChipSays(view.mode, AP.book and L["Your bags"] or L["Your sales"])
+    ChipSays(view.kept, ns.db.ahShowKept and L["Hide kept"] or L["Show kept"], mode == "sell")
+    ChipSays(view.pages, L["Pages"])                      -- (which: along the top, the one shown in gold)
     ChipSays(view.chartKind, ns.db.ahCandles and L["Line"] or L["Candles"])
+    ChipSays(view.mark, (chosen and ns.db.ahSell and ns.db.ahSell[chosen.id]) and L["Unmark"] or L["Mark to sell"],
+        chosen ~= nil and mode == "sell")
     ChipSays(view.leave, L["Back"])
+    ChipSays(view.cancel, L["Cancel auction"], chosen ~= nil and AP.CanCancel(chosen))
+    ChipSays(view.reread, L["Read again"])
+    if mode == "buy" then AP.ShopChips(chosen) end
     if not chosen then
         view.empty:Show()
         ChipSays(view.post, L["Post"], false)
@@ -1508,9 +1690,357 @@ function AP:Refresh()
     else
         ChipSays(view.post, L["Post"], false)
     end
+    if AP.sheet then
+        ChipSays(view.price, ns.MoneyColored(chosen.price) .. " " .. L["each"])
+        ChipSays(view.priceBig, L["Price by 10%"])
+        ChipSays(view.sheetAmount, L["%d of %d"]:format(amount, chosen.count), chosen.count > 1)
+        ChipSays(view.advised, L["Suggested price"], chosen.price ~= chosen.advised)
+    end
     RunTape(AP.tapeText or "", 8 + LayoutBar(view.bar, view.chips) + 5)
-    ShowPane(chosen)
-    AP.Tip(chosen)                                           -- after the pane: placed clear of its chart
+    local item = not chosen.cat and chosen or nil            -- (a kind of goods: no item to show)
+    ShowPane(item)
+    AP.Tip(item)                                             -- after the pane: placed clear of its chart
+end
+
+---------------------------------------------------------------------------
+-- Your auctions: what you have up, what sold, and what you bid on (the house's own lists, Sales.lua)
+---------------------------------------------------------------------------
+-- Every auction of yours, the sold ones first (their money waits in the mail), then the soonest to end; then
+-- your bids. Each entry carries the house's record of it (auction or bid) and its key ("a:" or "b:" and its number).
+function AP.Mine()
+    local S = ns.AuctionSales
+    local list = {}
+    for _, o in ipairs(S.owned or {}) do
+        list[#list + 1] = { id = o.id, key = "a:" .. o.aid, count = 0, known = o.name, link = o.link, auction = o }
+    end
+    table.sort(list, function(a, b)
+        local x, y = a.auction, b.auction
+        if (x.sold and true or false) ~= (y.sold and true or false) then return x.sold and true or false end
+        local lx, ly = x.left or math.huge, y.left or math.huge
+        if lx ~= ly then return lx < ly end
+        return x.aid < y.aid
+    end)
+    for _, b in ipairs(S.bids or {}) do
+        list[#list + 1] = { id = b.id, key = "b:" .. b.aid, count = 0, known = b.name, link = b.link, bid = b }
+    end
+    return list
+end
+
+-- The cheapest other seller's price when it is under yours, else nil and whether yours are the cheapest (nil:
+-- not known, no price of others read)
+function AP.Undercut(o)
+    if not (o and o.each) or o.sold then return nil, nil end
+    local rec = ns.db.auction and ns.db.auction[o.id]
+    if not rec then return nil, nil end
+    if rec.own then return nil, true end                      -- (only yours are up)
+    if not rec.p then return nil, nil end
+    if rec.p < o.each then return rec.p, false end
+    return nil, true
+end
+
+-- How long a bid's auction has left, as the house says it: a span, not a time
+AP.BANDS = { [0] = "under 30 min", "30 min to 2 h", "2 to 12 h", "over 12 h" }
+function AP.BandText(band) return AP.BANDS[band] and L[AP.BANDS[band]] or "" end
+
+function AP.CanCancel(e)
+    return e and e.auction and not e.auction.sold and C_AuctionHouse and C_AuctionHouse.CancelAuction and true or false
+end
+
+-- A row of your auctions: its name, what it is doing, its price, the cheapest other seller, and whether all is well
+function AP.MineRow(e)
+    local money, S = ns.MoneyColored, ns.AuctionSales
+    local name = ItemName(e)
+    local o, b = e.auction, e.bid
+    if o then
+        name = name .. ((o.n or 1) > 1 and (GREY .. " x" .. o.n .. "|r") or "")
+        if o.sold then
+            return name, GREEN .. L["Sold"] .. "|r" .. GREY .. "  " .. L["the money comes by mail"] .. "|r",
+                money(o.buyout or o.bid or 0), "", true
+        end
+        local left = S.LeftNow(o)
+        local why = left and L["%s left"]:format(S.Left(left)) or ""
+        if o.bid and o.bidder then why = why .. GREY .. "  ·  " .. L["bid %s"]:format(money(o.bid) .. GREY) .. "|r" end
+        local low, cheapest = AP.Undercut(o)
+        local under = (low and (RED .. L["undercut: %s"]:format(money(low) .. RED) .. "|r"))
+            or (cheapest and (GREEN .. L["yours are the cheapest"] .. "|r")) or ""
+        local price = o.each and (money(o.each) .. GREY .. " " .. L["each"] .. "|r") or (GREY .. L["bid only"] .. "|r")
+        return name, why, price, under, cheapest and true or false
+    end
+    local state = (b.highest == true and (GREEN .. L["you are the highest bidder"] .. "|r"))
+        or (b.highest == false and (RED .. L["outbid"] .. "|r")) or ""
+    local band = AP.BandText(b.band)
+    local why = state .. ((state ~= "" and band ~= "") and (GREY .. "  ·  |r") or "") .. GREY .. band .. "|r"
+    return name, why, money(b.bid or 0) .. GREY .. " " .. L["your bid"] .. "|r",
+        b.buyout and (GREY .. L["Buyout"] .. " " .. money(b.buyout) .. "|r") or "", b.highest == true
+end
+
+-- The pane's table for an auction or a bid of yours: a row a fact
+function AP.MineRows(e)
+    local money, S = ns.MoneyColored, ns.AuctionSales
+    local o, b = e.auction, e.bid
+    if o then
+        local low, cheapest = AP.Undercut(o)
+        local left = S.LeftNow(o)
+        return ns.Rows({
+            { L["Quantity"], o.n or 1 },
+            { L["Buyout each"], o.each and money(o.each) or nil },
+            { L["Buyout in all"], ((o.n or 1) > 1 and o.buyout) and money(o.buyout) or nil },
+            { L["Highest bid"], (o.bid and o.bidder) and money(o.bid) or nil },
+            { L["Time left"], o.sold and L["Sold"] or (left and S.Left(left)) or nil, o.sold and "good" or nil },
+            { L["Cheapest other seller"], (low and money(low)) or (cheapest and L["yours are the cheapest"]) or nil,
+              low and "bad" or "good" },
+        })
+    end
+    return ns.Rows({
+        { L["Your bid"], b.bid and money(b.bid) or nil },
+        { L["Least next bid"], (b.highest == false and b.min) and money(b.min) or nil },
+        { L["Buyout"], b.buyout and money(b.buyout) or nil },
+        { L["Time left"], AP.BandText(b.band) },
+        { L["Highest bidder"], (b.highest == true and L["you"]) or (b.highest == false and L["someone else"]) or nil,
+          b.highest == true and "good" or "bad" },
+    })
+end
+
+-- What to do about one of yours, and why
+function AP.MineWhy(e)
+    local o, b = e.auction, e.bid
+    if o then
+        if o.sold then return L["It sold. The money comes to your mailbox, less the house's cut; nothing to do here."] end
+        local low, cheapest = AP.Undercut(o)
+        if low then
+            return L["Another seller asks %s, under your %s, and buyers take the cheapest first. Cancel and post it again under theirs if that is worth losing the deposit; or wait, and yours sell once theirs have."]:format(
+                ns.MoneyColored(low), ns.MoneyColored(o.each))
+        end
+        if cheapest then return L["Yours are the cheapest up, so buyers see them first: leave them up."] end
+        return L["No other seller's price read yet: read all prices (LB) to see whether anyone asks less."]
+    end
+    if b.highest == true then
+        return L["You are the highest bidder: if no one bids more before it ends, it comes to you by mail."]
+    elseif b.highest == false then
+        return L["Someone bid more, and your money comes back by mail. Bid again only if it is still worth it to you."]
+    end
+    return L["Your bid stands until someone bids more or the auction ends."]
+end
+
+-- The header over your auctions: how many are up, sold and bid on, and how many were undercut
+function AP.MineSays(list)
+    local S = ns.AuctionSales
+    if not (C_AuctionHouse and C_AuctionHouse.QueryOwnedAuctions) then
+        return L["This client's auction house cannot list your auctions here."]
+    end
+    if not S.owned then return L["Reading your auctions..."] end
+    if #list == 0 then return L["None of yours are up, and you have no bids."] end
+    local up, sold, bids, under = 0, 0, 0, 0
+    for _, e in ipairs(list) do
+        if e.bid then bids = bids + 1
+        elseif e.auction.sold then sold = sold + 1
+        else
+            up = up + 1
+            if AP.Undercut(e.auction) then under = under + 1 end
+        end
+    end
+    local text = L["Your auctions: %d up, %d sold. Your bids: %d."]:format(up, sold, bids)
+    if under > 0 then text = text .. " " .. RED .. L["Undercut by another seller: %d."]:format(under) .. "|r" end
+    return text
+end
+
+-- Cancel one of yours: asked first, in a window of ours (the deposit is lost, and the house may charge for it)
+function AP:AskCancel()
+    local e = self.chosen
+    if not AP.CanCancel(e) then return false end
+    local o = e.auction
+    ns.Dialog.Define("CCHUD_AH_CANCEL", {
+        text = "%s\n\n%s",
+        button1 = L["Cancel auction"], button2 = L["Keep it up"],
+        Footer = function()
+            local AH = C_AuctionHouse
+            if not AH.GetCancelCost then return nil end
+            local ok, cost = pcall(AH.GetCancelCost, o.aid)
+            cost = ok and not ns.IsSecret(cost) and tonumber(cost) or nil
+            if cost and cost > 0 then return L["Cancelling costs %s."]:format(ns.MoneyColored(cost)) end
+        end,
+        OnAccept = function() AP.Cancel(o) end,
+    })
+    return ns.Dialog.Show("CCHUD_AH_CANCEL",
+        L["Cancel your auction of %s?"]:format(ItemName(e) .. ((o.n or 1) > 1 and (" x" .. o.n) or "")),
+        L["It comes back to you by mail; the deposit is not given back."])
+end
+
+function AP.Cancel(o)
+    local AH = C_AuctionHouse
+    if not (AH and AH.CancelAuction) then return false end
+    local ok, err = pcall(AH.CancelAuction, o.aid)
+    ns.AuctionSales.Log("cancel auction %d (%s x%d): %s", o.aid, tostring(o.name), o.n or 1,
+        ok and "asked" or ("refused: " .. tostring(err)))
+    if ok then
+        ns.Say(L["Cancelled: it comes back to you by mail."])
+        C_Timer.After(0.5, function() ns.AuctionSales.Ask() end)
+    else
+        ns.Error(err)
+    end
+    return ok
+end
+
+-- Ask the house for your auctions and bids again (the page follows when it answers)
+function AP:Reread()
+    local S = ns.AuctionSales
+    S.Ask()
+    S.AskBids()
+    self:Refresh()
+end
+
+---------------------------------------------------------------------------
+-- The post sheet: A on one of your bags' items. Before it goes up you set its price (the d-pad left and right a
+-- little, LB and RB by a tenth), how many (up and down) and how long (Y); X goes back to the suggested price;
+-- A posts it, B closes the sheet. Beside it, at the price you set: the deposit, the house's cut, what you get,
+-- what a vendor pays, the cheapest other seller and the chance it sells, with why.
+---------------------------------------------------------------------------
+function AP:Sheet()
+    local e = self.chosen
+    if not (e and e.price and e.count > 0 and e.bag) then return false end
+    AP.sheet = { id = e.id, price = math.max(1, math.floor(e.price + 0.5)) }
+    self:Refresh()
+    return true
+end
+
+function AP:CloseSheet()
+    AP.sheet = nil
+    self:Refresh()
+end
+
+-- A step of the price: about 1% of it (10% with `big`), as a coin a person would type (1, 2 or 5 of a size)
+AP.STEPS = { 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000 }
+function AP.PriceStep(price, big)
+    local want, step = price * (big and 0.1 or 0.01), 1
+    for _, s in ipairs(AP.STEPS) do if s <= want then step = s end end
+    return step
+end
+
+-- The price one step up or down: on a whole number of steps, so presses land on round coins
+function AP:Price(way, big)
+    local s = AP.sheet
+    if not s then return false end
+    local step = AP.PriceStep(s.price, big)
+    local p = way > 0 and (math.floor(s.price / step) + 1) * step or (math.ceil(s.price / step) - 1) * step
+    s.price = math.max(1, p)
+    self:Refresh()
+    return true
+end
+
+function AP:Advised()
+    local e = self.chosen
+    if not (AP.sheet and e and e.advised) then return false end
+    AP.sheet.price = math.max(1, math.floor(e.advised + 0.5))
+    self:Refresh()
+    return true
+end
+
+-- What the house keeps as a deposit for this post (given back when it sells), as the house reckons it; nil when
+-- this client cannot say
+function AP.DepositFor(e, n, dur)
+    local AH = C_AuctionHouse
+    if not (Newer() and e.bag and e.slot) then return nil end
+    local loc = ItemLocation:CreateFromBagAndSlot(e.bag, e.slot)
+    local okS, status = pcall(AH.GetItemCommodityStatus, loc)
+    local commodity = okS and Enum and Enum.ItemCommodityStatus and status == Enum.ItemCommodityStatus.Commodity
+    local ok, d
+    if commodity and AH.CalculateCommodityDeposit then ok, d = pcall(AH.CalculateCommodityDeposit, e.id, dur, n)
+    elseif not commodity and AH.CalculateItemDeposit then ok, d = pcall(AH.CalculateItemDeposit, loc, dur, n) end
+    if not ok or ns.IsSecret(d) then return nil end
+    return tonumber(d)
+end
+
+AP.CUT = 0.05                                               -- what the house keeps of a sale
+-- The cheapest other seller's price, or nil (and whether only yours are up)
+local function Others(id)
+    local rec = ns.db.auction and ns.db.auction[id]
+    if not rec then return nil, false end
+    if rec.own then return nil, true end
+    return rec.p, false
+end
+
+function AP.SheetRows(e)
+    local money = ns.MoneyColored
+    local n = AP.Amount(e)
+    local all = e.price * n
+    local get = math.floor(all * (1 - AP.CUT) + 0.5)
+    local vendor = ns.Market.Vendor(e.id)
+    local low = Others(e.id)
+    local dep = AP.DepositFor(e, n, ns.db.ahDuration or AP.DURATION)
+    local pct = e.chance and math.floor(e.chance * 100 + 0.5)
+    return ns.Rows({
+        { L["Your price"], money(e.price) .. " " .. L["each"] },
+        { L["In all"], n > 1 and money(all) or nil },
+        { L["How long"], AP.DurationName(ns.db.ahDuration or AP.DURATION) },
+        { L["Deposit"], dep and money(dep) or nil },
+        { L["The house's cut"], money(math.floor(all * AP.CUT + 0.5)) },
+        { L["You get if it sells"], money(get), "good" },
+        { L["A vendor pays"], vendor and money(vendor * n) or nil, (vendor and vendor * n >= get) and "bad" or "muted" },
+        { L["Cheapest other seller"], low and money(low) or nil, (low and e.price > low) and "warn" or "good" },
+        { L["Chance to sell"], pct and (pct .. "%") or nil,
+          pct and (pct >= 60 and "good" or pct >= 35 and "warn" or "bad") or nil },
+    })
+end
+
+-- Why your price stands where it does: against the cheapest other seller, a vendor and a merchant; the deposit;
+-- and what was suggested, with its reason (what moved the chance is in the facts above it)
+function AP.SheetWhy(e)
+    local money, M = ns.MoneyColored, ns.Market
+    local lines = {}
+    local low, only = Others(e.id)
+    if low and e.price < low then
+        lines[#lines + 1] = L["Under the cheapest other seller (%s): buyers see yours first."]:format(money(low))
+    elseif low and e.price == low then
+        lines[#lines + 1] = L["The same as the cheapest other seller: buyers take either."]
+    elseif low then
+        lines[#lines + 1] = L["Over the cheapest other seller (%s): yours sell once theirs have, if buyers wait that long."]:format(money(low))
+    elseif only then
+        lines[#lines + 1] = L["Only yours are up: no one sells it cheaper, but few buyers come looking."]
+    else
+        lines[#lines + 1] = L["No other seller's price read yet: read all prices first, on your bags."]
+    end
+    local vendor = M.Vendor(e.id)
+    if vendor and e.price * (1 - AP.CUT) <= vendor then
+        lines[#lines + 1] = L["After the house's cut you get no more than a vendor pays (%s each): the vendor is the better buyer."]:format(money(vendor))
+    end
+    local merchant = M.MerchantPrice and M.MerchantPrice(e.id)
+    if merchant and e.price >= merchant * 0.98 then
+        lines[#lines + 1] = L["A merchant sells it for %s: few pay more than that here."]:format(money(merchant))
+    end
+    local dep = AP.DepositFor(e, AP.Amount(e), ns.db.ahDuration or AP.DURATION)
+    if dep and dep > 0 then
+        lines[#lines + 1] = L["The deposit, %s, comes back if it sells and is lost if it does not."]:format(money(dep))
+    end
+    if e.advised and e.advised ~= e.price then
+        lines[#lines + 1] = GREY .. L["Suggested: %s (%s)."]:format(money(e.advised) .. GREY, tostring(e.advisedWhy or "")) .. "|r"
+    end
+    return table.concat(lines, "\n")
+end
+
+-- The Buy page's actions, as the chosen line has them
+function AP.ShopChips(e)
+    local Shop, money = ns.AuctionShop, ns.MoneyColored
+    local open, on = L["Open"], e ~= nil
+    if e and e.shop == "result" then open = L["See its auctions"]
+    elseif e and e.shop == "tier" then
+        local cost, n = Shop.Cost(Shop.amount or 1)
+        open, on = L["Buy %d for %s"]:format(n, money(cost)), n > 0 and not e.own
+    elseif e and e.shop == "lot" then
+        open, on = e.buyout and L["Buy out for %s"]:format(money(e.buyout)) or L["Buy out"], (e.buyout and not e.own) and true or false
+    end
+    ChipSays(view.open, open, on)
+    local most = 0
+    for _, x in ipairs(Shop.lots or {}) do if not x.own then most = x.through or 0 end end
+    ChipSays(view.buyAmount, L["%d of %d"]:format(math.min(Shop.amount or 1, most), most),
+        Shop.level == "item" and Shop.commodity and most > 1)
+    ChipSays(view.bid, (e and e.min) and L["Bid %s"]:format(money(e.min)) or L["Bid"], Shop.CanBid(e))
+    ChipSays(view.find, L["Search"])
+end
+
+-- The list changed under the cursor (a step in or out on the Buy page): it starts at the top
+function AP:Fresh()
+    self.index, self.selected = 1, nil
+    self:Refresh()
 end
 
 ---------------------------------------------------------------------------
@@ -1520,7 +2050,9 @@ function AP:Choose(at)
     local n = #(self.list or {})
     if n == 0 then return end
     self.index = math.max(1, math.min(n, at))
-    self.selected = self.list[self.index].id
+    local e = self.list[self.index]
+    self.selected = e.key or e.id
+    if self.mode == "buy" then ns.AuctionShop.Chose(e) end  -- (a price step: as many as are up to it)
     self:Refresh()
 end
 
@@ -1530,7 +2062,9 @@ function AP:Strategy()
 end
 
 function AP:Duration()
-    ns.db.ahDuration = (ns.db.ahDuration or 2) % 3 + 1
+    ns.db.ahDuration = (ns.db.ahDuration or AP.DURATION) % 3 + 1
+    AP.GameDuration(ns.db.ahDuration)
+    ns.AuctionSales.Log("duration chosen: %d (%s)", ns.db.ahDuration, AP.DurationName(ns.db.ahDuration))
     self:Refresh()
 end
 
@@ -1541,6 +2075,23 @@ function AP:ShowKept()
     self:Refresh()
 end
 
+-- Mark the chosen item to sell here whatever the advice says (a pet you could learn, a potion you could drink),
+-- or take the mark off (R3)
+function AP:Mark()
+    local e = self.chosen
+    if not e then return end
+    ns.db.ahSell = ns.db.ahSell or {}
+    local name = ItemName(e)
+    if ns.db.ahSell[e.id] then
+        ns.db.ahSell[e.id] = nil
+        ns.Say(L["%s: no longer marked for the auction house"]:format(name))
+    else
+        ns.db.ahSell[e.id] = true
+        ns.Say(L["%s: marked to sell at the auction house"]:format(name))
+    end
+    self:Refresh()
+end
+
 -- How many of the chosen item to post: one fewer (way -1) or one more
 function AP:Amounts(way)
     if not self.chosen then return end
@@ -1548,12 +2099,38 @@ function AP:Amounts(way)
     self:Refresh()
 end
 
--- Your bags (what to sell of what you carry) or your sales (what you posted from here before, and how it did).
--- The cursor starts at the top of the other list.
-function AP:Mode()
-    AP.book = not AP.book
+-- The pages: the one `way` (1 or -1) from `mode`, round from the last to the first
+function AP.Next(mode, way)
+    local at = 1
+    for i, m in ipairs(AP.MODES) do if m == mode then at = i end end
+    return AP.MODES[(at - 1 + way) % #AP.MODES + 1]
+end
+
+AP.PAGE_NAMES = { buy = "Buy", sell = "Your bags", mine = "Your auctions", book = "Your sales" }
+function AP.PageName(mode) return L[AP.PAGE_NAMES[mode] or "Your bags"] end
+
+-- Along the top: every page by name, the one shown in gold
+function AP.TabsText(mode)
+    local parts = {}
+    for i, m in ipairs(AP.MODES) do
+        parts[i] = (m == mode and GOLD or GREY) .. AP.PageName(m) .. "|r"
+    end
+    return table.concat(parts, GREY .. "  ·  |r")
+end
+
+-- Go to a page (the triggers: the one before, the one after; or by its name). The cursor starts at its top;
+-- your auctions and bids are asked of the house afresh.
+function AP:Page(way, to)
+    AP.mode = to or AP.Next(AP.mode or "sell", way or 1)
+    AP.book = AP.mode == "book" or nil
     self.index, self.selected = 1, nil
+    if AP.mode == "mine" then self:Reread() return end
     self:Refresh()
+end
+
+-- Your bags or your sales, from either (the older way in: kept for the key binding's sake)
+function AP:Mode()
+    self:Page(nil, AP.mode == "book" and "sell" or "book")
 end
 
 -- The price chart: a candle for each day you visited, or the line of a month's lowest prices
@@ -1566,18 +2143,53 @@ end
 function AP:Pad(button)
     if not (view and view:IsShown()) then return false end
     ns.Note("market: button %s", tostring(button))
+    local mode = AP.mode or "sell"
+    if AP.sheet then                                         -- the post sheet
+        if button == "PADDLEFT" then self:Price(-1)
+        elseif button == "PADDRIGHT" then self:Price(1)
+        elseif button == "PADLSHOULDER" then self:Price(-1, true)
+        elseif button == "PADRSHOULDER" then self:Price(1, true)
+        elseif button == "PADDUP" then self:Amounts(1)
+        elseif button == "PADDDOWN" then self:Amounts(-1)
+        elseif button == "PAD1" then self:Post()
+        elseif button == "PAD3" then self:Advised()
+        elseif button == "PAD4" then self:Duration()
+        elseif button == "PAD2" then self:CloseSheet()
+        elseif button == "PADLTRIGGER" then AP.sheet = nil; self:Page(-1)
+        elseif button == "PADRTRIGGER" then AP.sheet = nil; self:Page(1)
+        else return false end
+        return true
+    end
     if button == "PADDUP" then self:Choose(self.index - 1)
     elseif button == "PADDDOWN" then self:Choose(self.index + 1)
+    elseif button == "PADLTRIGGER" then self:Page(-1)
+    elseif button == "PADRTRIGGER" then self:Page(1)
+    elseif button == "PAD2" then
+        if mode == "buy" and ns.AuctionShop.Up() then self:Fresh() else self:HideView() end
+    elseif button == "PADLSHOULDER" then ns.Market:Scan()
+    elseif mode == "buy" then                                -- the house's goods
+        local Shop, e = ns.AuctionShop, self.chosen
+        if button == "PAD1" then
+            local into = e and (e.shop == "cat" or e.shop == "result")
+            if Shop.Act(e) and into then self:Fresh() end
+        elseif button == "PAD3" then Shop.AskBid(e)
+        elseif button == "PAD4" then Shop.Type()
+        elseif button == "PADDLEFT" then if Shop.Amount(-1) then self:Refresh() end
+        elseif button == "PADDRIGHT" then if Shop.Amount(1) then self:Refresh() end
+        else return false end
+    elseif mode == "mine" then                               -- your auctions: A cancels (asked first), X reads again
+        if button == "PAD1" then self:AskCancel()
+        elseif button == "PAD3" then self:Reread()
+        else return false end
+    elseif mode == "book" then                               -- your sales: A posts what you carry of one
+        if button == "PAD1" then self:Sheet() else return false end
     elseif button == "PADDLEFT" then self:Amounts(-1)
     elseif button == "PADDRIGHT" then self:Amounts(1)
-    elseif button == "PAD1" then self:Post()
+    elseif button == "PAD1" then self:Sheet()
     elseif button == "PAD3" then self:Strategy()
     elseif button == "PAD4" then self:Duration()
-    elseif button == "PADRSHOULDER" then if not AP.book then self:ShowKept() end
-    elseif button == "PADBACK" then self:Mode()
-    elseif button == "PADLSHOULDER" then ns.Market:Scan()
-    elseif button == "PADRSTICK" then self:ChartKind()
-    elseif button == "PAD2" then self:HideView()
+    elseif button == "PADRSHOULDER" then self:ShowKept()
+    elseif button == "PADRSTICK" then self:Mark()
     else return false end
     return true
 end
@@ -1598,9 +2210,10 @@ local function Ledger(e, n, lots)
         local known = 0
         for _ in pairs(db.ahLedger) do known = known + 1 end
         if known >= MAX_LEDGER then return end
-        rec = { posted = 0, sold = 0 }
+        rec = { posted = 0, sold = 0, back = 0, v = 2 }
         db.ahLedger[e.id] = rec
     end
+    rec.v = 2
     rec.posted = (rec.posted or 0) + n
     rec.lots = (rec.lots or 0) + (lots or 1)
     rec.asked = (rec.asked or 0) + (e.price or 0) * n       -- (what a sale of it earns is reckoned from these)
@@ -1612,7 +2225,7 @@ end
 function AP:Post()
     local e = self.chosen
     if not (e and e.price and e.count > 0 and e.bag) then return false end   -- (your sales: none on you to post)
-    local dur = ns.db.ahDuration or 2
+    local dur = ns.db.ahDuration or AP.DURATION
     local AH = C_AuctionHouse
     local ok, err, n, lots
     if Newer() then
@@ -1640,9 +2253,22 @@ function AP:Post()
         ns.Say(L["This client's auction house cannot be posted to from here."])
         return false
     end
+    -- what this post was, and why its price: proven against the house's own word on it (Sales.lua)
+    local low, at = ns.Market.Auction(e.id)
+    local rec = ns.db.auction and ns.db.auction[e.id]
+    ns.AuctionSales.Log("post %s x%d in %d auctions at %s each, duration %d (%s), %s; cheapest other seller %s read %s, theirs up %s, yours %s%s; merchant %s, vendor %s; chance %s: %s",
+        tostring(ItemName(e)), n or 0, lots or 0, ns.Money(e.price), dur, AP.DurationName(dur)
+            .. ((e.advised and e.advised ~= e.price) and (", suggested " .. ns.Money(e.advised)) or ""),
+        ok and "posted" or ("refused: " .. tostring(err)), low and ns.Money(low) or "-", at and ns.Market.Ago(at) or "-",
+        tostring(rec and rec.n), tostring(rec and rec.mine), (rec and rec.own) and " (only yours)" or "",
+        ns.Market.MerchantPrice(e.id) and ns.Money(ns.Market.MerchantPrice(e.id)) or "-",
+        ns.Market.Vendor(e.id) and ns.Money(ns.Market.Vendor(e.id)) or "-", tostring(e.chance), tostring(e.why))
     if ok then
+        ns.AuctionSales.Posted(e.id, ItemName(e), lots, lots == 1 and n or math.max(1, math.floor(n / math.max(1, lots))),
+            e.price, dur)
         ns.Say(L["Posted %d for %s."]:format(n, ns.MoneyColored(e.price * n)))
         self.posted = (self.posted or 0) + 1
+        AP.sheet = nil                                       -- (posted: the sheet closes)
         Ledger(e, n, lots)
         C_Timer.After(0.5, function() AP:Refresh() end)
     else
@@ -1651,36 +2277,21 @@ function AP:Post()
     return ok
 end
 
--- A sale of yours (the game says so in the chat: "A buyer has been found for your auction of %s."), or an
--- auction of yours that came back ("Your auction of %s has expired."): counted for the item of that name you
--- posted here
-local patterns = {}
-local function Named(msg, format)
-    if type(msg) ~= "string" or ns.IsSecret(msg) or type(format) ~= "string" then return nil end
-    if not patterns[format] then
-        patterns[format] = "^" .. format:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.+)") .. "$"
-    end
-    local name = msg:match(patterns[format])
-    if not name then return nil end
-    for id, rec in pairs(ns.db.ahLedger or {}) do
-        if rec.name == name then return id, rec end
-    end
-    return nil
-end
+-- A sale or a return, as an older client says it in the chat (Sales.lua counts them now, by the auction)
+function AP.Sold(msg) return ns.AuctionSales.Chat(msg) end
+AP.Expired = AP.Sold
 
-function AP.Sold(msg)
-    local id, rec = Named(msg, ERR_AUCTION_SOLD_S)
-    if not id then return nil end
-    rec.sold = (rec.sold or 0) + 1
-    rec.soldAt = time and time() or 0
-    return id
-end
-
-function AP.Expired(msg)
-    local id, rec = Named(msg, ERR_AUCTION_EXPIRED_S)
-    if not id then return nil end
-    rec.back = (rec.back or 0) + 1
-    return id
+-- The game's own auction house remembers the length last chosen in it (a setting of the game's, where this
+-- client has it): set to ours, so both windows agree
+AP.DURATION_CVAR = "auctionHouseDurationDropdown"
+function AP.GameDuration(d)
+    local get = C_CVar and C_CVar.GetCVar or GetCVar
+    local set = C_CVar and C_CVar.SetCVar or SetCVar
+    if not (get and set) then return nil end
+    local ok, was = pcall(get, AP.DURATION_CVAR)
+    if not ok or was == nil then return nil end
+    if tostring(was) ~= tostring(d) then pcall(set, AP.DURATION_CVAR, tostring(d)) end
+    return was
 end
 
 ---------------------------------------------------------------------------
@@ -1742,7 +2353,7 @@ function AP:HideView()
     if view then view:Hide() end
     if self.keys then self.keys:Set(false) end
     if pane then pane:Hide() end
-    AP.book = nil                                            -- (it opens on your bags)
+    AP.book, AP.mode = nil, "sell"                           -- (it opens on your bags)
     TabLook()
 end
 
@@ -1757,6 +2368,8 @@ function AP:Open()
     if house and house.CreateTexture and self.tabHouse ~= house then pcall(BuildTab, house) end
     if self.tab then self.tab:Show() end
     TabLook()
+    -- the Market in front, the house's own window open under it (once the game has shown it)
+    if ns.db.ahFirst then C_Timer.After(0, function() if HouseFrame() and HouseFrame():IsShown() then AP:ShowView() end end) end
 end
 
 function AP:Close()
@@ -1770,15 +2383,16 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, arg)
     elseif event == "BAG_UPDATE_DELAYED" then
         AP.want = {}                                         -- what you carry changed: all of each again
         AP:Refresh()
-    elseif event == "CHAT_MSG_SYSTEM" then
-        if AP.Sold(arg) or AP.Expired(arg) then AP:Refresh() end
     end
 end))
 
 function AP:Apply(run)
     if run and ns.db.ahPanel and not self.active then
         self.active = true
-        for _, e in ipairs({ "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SYSTEM" }) do
+        if ns.db.ahDurationV ~= 2 then                    -- (once: 48 hours, see ahDurationV)
+            ns.db.ahDuration, ns.db.ahDurationV = AP.DURATION, 2
+        end
+        for _, e in ipairs({ "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED", "BAG_UPDATE_DELAYED" }) do
             pcall(events.RegisterEvent, events, e)
         end
         local house = HouseFrame()
@@ -1798,6 +2412,15 @@ function AP.Describe()
     local rows = {}
     rows[#rows + 1] = ("newer auction house: %s, older: %s"):format(tostring(AH and AH.PostCommodity ~= nil),
         tostring(PostAuction ~= nil))
+    local cvarOk, cvar = pcall(function() return (C_CVar and C_CVar.GetCVar or GetCVar)(AP.DURATION_CVAR) end)
+    rows[#rows + 1] = ("duration: %s (%s); the game's names: %s / %s / %s; the game's own setting %s: %s"):format(
+        tostring(ns.db.ahDuration), AP.DurationName(ns.db.ahDuration or AP.DURATION), AP.DurationName(1),
+        AP.DurationName(2), AP.DurationName(3), AP.DURATION_CVAR, cvarOk and tostring(cvar) or "not on this client")
+    rows[#rows + 1] = ("pricing: %s; marked to sell: %d"):format(ns.db.ahStrategy and "quick" or "patient",
+        (function() local n = 0; for _ in pairs(ns.db.ahSell or {}) do n = n + 1 end; return n end)())
+    for _, row in ipairs(ns.AuctionSales and ns.AuctionSales.Describe() or {}) do rows[#rows + 1] = row end
+    for _, row in ipairs(ns.AuctionShop and ns.AuctionShop.Describe() or {}) do rows[#rows + 1] = row end
+    rows[#rows + 1] = ("opens with the house: %s"):format(tostring(ns.db.ahFirst))
     if not house then
         rows[#rows + 1] = "frame: not loaded"
         return rows
