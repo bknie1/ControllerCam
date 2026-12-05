@@ -2,7 +2,7 @@
 ## Title: ControllerCam HUD: Stories
 ## Notes: Stories: your character's wider voice, their thoughts on each place, and the tales they recall on a flight, by a fire, on a ride or at the water. Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
-## Version: 1.6.12
+## Version: 1.6.13
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\ControllerCam\Media\icon
 ## Dependencies: ControllerCam_HUD, ControllerCam_HUD_Narrative
