@@ -3,6 +3,7 @@ an
 aus
 Verwendung:
 Änderungen werden nach dem Kampf übernommen.
+Die Oberfläche hat im Kampf gewechselt: Das HUD folgt, sobald er endet.
 %s ist nicht installiert: Der Ordner %s fehlt in deinem AddOns-Ordner.
 %s ist in der AddOns-Liste des Spiels ausgeschaltet: Hake dort %s an, um es zu nutzen.
 %s konnte nicht geladen werden: Das Spiel hat es abgelehnt (%s).
@@ -56,7 +57,7 @@ jedes Fenster, das das HUD verbessert, hat jemanden, der dir hilft, mit Porträt
 Geschichten, an die sich dein Charakter erinnert
 dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein
 Lesezeit
-wie lange das, was deine Figur sagt und denkt, die Geschichten und das Questgespräch auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
+wie lange das, was deine Figur sagt und denkt und die Geschichten auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
 Bildschirm für Geschichten freiräumen
 während eine Geschichte erzählt wird, außerhalb eines Kampfes, blenden die Questliste, die Rahmen deiner Gruppe und dein eigener aus, damit die Geschichte die ganze Breite des Bildschirms hat. Alles kehrt sofort zurück, wenn die Geschichte endet oder ein Kampf beginnt. Dein Ziel, ein Zauber und die Leisten bleiben
 Unterwegs aufgeschnappt
@@ -78,7 +79,7 @@ der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer 
 Dungeoneingänge
 ein Symbol auf der Zonenkarte am Eingang jedes Dungeons; ein Klick darauf zeigt die Karte des Dungeons. Ein Eingang ist bekannt, sobald du dort selbst hineingegangen bist (mit einem deiner Charaktere) oder wenn das Spiel selbst sagt, wo er ist
 Questgespräch (experimentell)
-ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch seine Worte ein paar Sätze nach dem anderen, was die Quest verlangt, ihre Belohnungen und deine Antworten. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte und die Leseknöpfe steuern sie; stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben
+ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und seine Knöpfe und das Steuerkreuz steuern sie; stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
@@ -282,6 +283,8 @@ was es ergibt, bringt noch einen Fertigkeitspunkt
 verarbeitet zu %s
 %d%% Verkaufschance
 Kosten
+ein Händler verkauft es für %s
+nur deine sind eingestellt
 alte Preise
 unter dem Niedrigsten
 über dem Niedrigsten
@@ -293,9 +296,10 @@ kaum etwas im Angebot
 Preise steigen
 Preise fallen
 Preise springen
+vom Händlerpreis gestützt
 deine gingen hier schon weg
 deine blieben schon liegen
-vom Händlerpreis gestützt
+%d von %d Auktionen verkauft
 Auktionshaus
 diese Spezialisierung
 %s (andere Spezialisierung)
@@ -311,6 +315,7 @@ in einem Eurer Ausrüstungssets
 im Auktionshaus %s wert
 mehr, als es Euch zum Tragen wert ist
 Ihr habt es zum Behalten markiert
+von dir fürs Auktionshaus markiert
 Euer einziges Werkzeug dieser Art
 eine Verbesserung für eine andere Spezialisierung von Euch
 Ihr tragt es
@@ -322,12 +327,14 @@ Verbesserung für %s
 das Beste seiner Art, das Ihr habt
 behalten: nichts spricht für Plunder
 könnte %s im Auktionshaus bringen
+nur deine sind eingestellt: so viel wie deine, nie darunter
 5% unter dem niedrigsten Preis, für einen schnellen Verkauf
 der Markt ist heute ungewöhnlich niedrig: nahe am üblichen Preis angesetzt, um auf Käufer zu warten
 knapp unter dem niedrigsten Preis: wenige im Angebot, sollte sich verkaufen
 etwas unter dem niedrigsten Preis: viele im Angebot
 keine frischen Preise: vom üblichen Preis aus (lies das Auktionshaus für die heutigen)
 über dem gehalten, was ein Händler zahlt
+ein Händler verkauft es für %s: etwas darunter angesetzt
 Auktionshaus gelesen: %d Preise notiert.
 Das Auktionshaus kann in %d Minuten wieder gelesen werden.
 Das Auktionshaus kann gerade nicht auf einmal gelesen werden.
@@ -445,6 +452,8 @@ jede Zauberleisten-Animation einmal auf deiner Zauberleiste zeigen
 zeigt die eigenen Zauberanimationen der wichtigsten Fähigkeiten einmal auf deiner Zauberleiste
 Unterbrochen
 Wahrscheinlich:
+Deine Zauberleiste folgt der Zauberleiste des Spiels, die in diesem Layout am Spielerrahmen festgemacht ist: Wähle sie hier aus, entferne den Haken bei Am Spielerrahmen fixieren und ziehe sie dann. Unsere wandert mit.
+Deine Zauberleiste folgt der Zauberleiste des Spiels: Ziehe diese hier, und unsere wandert mit.
 Zauber-Aufladung
 deine Zauberleiste leuchtet heller, je voller der Zauber wird, und entlädt sich beim Wirken
 Zähler für Zauberketten
@@ -454,7 +463,7 @@ während du zauberst, zeigen bis zu drei Symbole über dem rechten Ende deiner Z
 Angelschwimmer
 beim Angeln wippt ein Schwimmer auf deiner Zauberleiste und zeigt, was hier wahrscheinlich anbeißt
 Zauberleiste
-unsere Zauberleiste anstelle der des Spiels (sie bleibt dort, wo der Bearbeitungsmodus die des Spiels platziert)
+unsere Zauberleiste anstelle der des Spiels. Zum Verschieben den Bearbeitungsmodus öffnen (Spielmenü > Bearbeitungsmodus) und die Zauberleiste des Spiels ziehen: Unsere sitzt dort, wo diese ist, mit Controller wie mit Maus und Tastatur
 Größe der Zauberleiste
 wie groß deine Zauberleiste gezeichnet wird, mit dem Schwimmer beim Angeln und allem anderen, was darauf spielt
 Zauberleiste neben den senkrechten Leisten
@@ -604,6 +613,28 @@ Gruppenmitglied
 Ganze Gruppe
 Zeigen, welche Quests deine Gruppe teilt
 in einer Gruppe wird eine Quest markiert, an der auch jemand anderes arbeitet: die Namen in Klassenfarben neben ihr in der Questliste, und im Questlog vor ihrem Namen je ein Quadrat in der jeweiligen Farbe
+Kein freier Platz auf Euren Gamepad-Leisten. Das Makro „Quest Item“ liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
+Dieses Spiel hat hier keine Gamepad-Leisten. Klickt den Questgegenstand an oder legt in den Tastaturbelegungen des Spiels eine Taste dafür fest.
+Kein Platz für ein weiteres Makro, daher hat der Questgegenstand keine Taste auf Eurer Leiste.
+Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
+Legt erst ab, was Ihr in der Hand haltet.
+Das Spiel wollte das Makro „Quest Item“ nicht auf Eure Leiste legen.
+Der Questgegenstand liegt auf Eurer Leiste, Seite %d: %s.
+Der Questgegenstand liegt schon auf Eurer Leiste, Seite %d: %s.
+Rechtsklick: der nächste Questgegenstand
+Questgegenstand: %s benutzt %s, an Eurem Ziel, wenn er eins braucht. Er ist eine Taste auf Eurer Gamepad-Leiste und geht darum auch im Kampf.
+Questgegenstand: Klickt %s über Euren Leisten an, um ihn zu benutzen, an Eurem Ziel, wenn er eins braucht. Oder legt in den Tastaturbelegungen des Spiels eine Taste dafür fest.
+Zum Wechseln zwischen ihnen: Rechtsklick darauf, oder legt in den Tastaturbelegungen des Spiels eine Taste für Nächster Questgegenstand fest.
+Der Questgegenstand wechselt nach dem Kampf: Das Spiel lässt eine Taste währenddessen nicht ändern.
+Gerade kein Questgegenstand in Euren Taschen.
+Questgegenstand jetzt: %s (%s).
+Nächster Questgegenstand
+Den Questgegenstand über Euren Leisten benutzen
+Questgegenstand-Taste
+der Gegenstand, den eine Eurer Quests Euch benutzen lässt (an Ebern etwa), sitzt über Euren Leisten, mit dem Druck, der ihn benutzt; bei mehreren kommt zuerst die Quest, die Ihr verfolgt, oder die, die Euer Ziel nennt
+Questgegenstand auf Eurer Gamepad-Leiste
+einmal je Charakter kommt ein Makro „Quest Item“ auf den ersten freien Platz Eurer Gamepad-Leisten, damit der Gegenstand mit einem Druck geht, auch im Kampf; nichts wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es weg (/cchud questitem bar legt es wieder hin)
+der Questgegenstand über Euren Leisten: zum nächsten wechseln oder seine Taste auf Eure Gamepad-Leiste legen
 Nicht im Kampf.
 Dieser Client hat keine Gamepad-Leisten.
 Dieser Client erlaubt Addons keine Änderung; benutze den Bearbeitungsmodus.
@@ -704,7 +735,7 @@ Wassererinnerung zu Beginn eines Flugs
 ein Flug ist eine natürliche Pause: die Erinnerung ans Wassertrinken kommt, wenn einer beginnt, außer die letzte ist noch nicht lange her
 die Erinnerung ans Wassertrinken zeigen
 Eigene Rahmen des Spiels umgestalten
-Tooltips, Buffs, Questverfolgung, Minikarte, Erfahrungsleiste, Chat-Reiter und Gamepad-Leisten im Aussehen des HUDs (die Maus-Oberfläche behält die des Spiels)
+Tooltips, Buffs, Questverfolgung, Minikarte, Erfahrungsleiste, Chat-Reiter und Gamepad-Leisten im Aussehen des HUDs (die Aktionsleisten der Maus-und-Tastatur-Oberfläche behalten die des Spiels)
 Größe der Erfahrungsleiste
 die Größe der Erfahrungs- und Rufleisten, solange sie neu gestaltet sind, in Prozent
 Tooltips
@@ -785,9 +816,12 @@ Das Layout des Spiels ist jetzt '%s'.
 Das Layout des Spiels wurde nicht verändert.
 deine Einstellungen als eine Textzeile, zum Behalten oder Teilen
 übernimmt Einstellungen aus einer Textzeile, die mit /cchud export erstellt wurde
-Das HUD ist an, solange die Gamepad-Oberfläche benutzt wird. Seine Optionen: Optionen > AddOns > ControllerCam > HUD oder /cchud.
+Das HUD ist an, mit Controller und mit Maus und Tastatur. Seine Optionen: Optionen > AddOns > ControllerCam > HUD oder /cchud.
 Nur Kamera: Das HUD ruht und die Oberfläche des Spiels ist wie zuvor. /cchud on schaltet es ein.
 Das Spiel hat keinen Platz für ein weiteres Layout von dir, daher wurde '%s' nicht hinzugefügt. Deine Layouts bleiben erhalten: Lösche eines im Bearbeitungsmodus, dann /cchud setup.
+'%s' wurde ebenfalls hinzugefügt, für die Gamepad-Oberfläche. Das Spiel merkt sich für jede Oberfläche ein eigenes Layout und wechselt selbst zwischen ihnen: Wähle es einmal im Bearbeitungsmodus aus, während du mit dem Controller spielst.
+'%s' wurde ebenfalls hinzugefügt, für Maus und Tastatur. Das Spiel merkt sich für jede Oberfläche ein eigenes Layout und wechselt selbst zwischen ihnen: Wähle es einmal im Bearbeitungsmodus aus, während du mit Maus und Tastatur spielst.
+Mit dieser Oberfläche nutzt das Spiel sein eigenes Layout. '%s' steht hier in der Liste: Spielmenü > Bearbeitungsmodus > Layout. Das Spiel merkt sich ein Layout für den Controller und eines für Maus und Tastatur.
 Auch den Bildschirm für den Controller einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD hinzu, das du dort auswählen kannst: Es setzt die Abklingzeit-Reihen unter das Ziel, weg von den Gamepad-Tasten. Deine eigenen Layouts bleiben erhalten (/cchud setup bietet das erneut an).
 Einrichten
 Jetzt nicht
@@ -824,7 +858,7 @@ Das Optionsfenster ist in diesem Client nicht verfügbar.
 Aktiviert
 das gesamte HUD; aus bringt die eigenen Rahmen des Spiels zurück
 Auch in der Maus-und-Tastatur-Oberfläche
-normalerweise läuft das HUD nur, solange die Gamepad-Oberfläche verwendet wird
+mit Maus und Tastatur sind die Rahmen, Namensplaketten, Hinweise und Fenster des HUDs dieselben wie mit Controller; nur die Aktionsleisten sind dort die des Spiels. Aus: Das HUD tritt zurück, solange die Gamepad-Oberfläche aus ist
 Rahmen des Spiels beiseitelegen
 blende die Spieler-, Ziel- und Fokusrahmen des Spiels aus, solange unsere angezeigt werden
 Chatfenster oben links
@@ -934,6 +968,7 @@ Kanäle
 Filter
 Fehlermeldungen
 Questliste
+Questgegenstände
 Questfortschritt
 Farmliste
 Gespräche
@@ -1444,6 +1479,12 @@ Boss
 Dungeon
 Schlachtfeld
 Arena
+Verschüttete Tinte hat diesen Teil ausgelöscht.
+Jemand hat diesen Teil übermalt und einen Murloc an den Rand gezeichnet.
+Dieser Teil ist unleserlich verwischt, als wäre er im Regen geschrieben.
+Ein Ring von einem Becher Tee liegt über diesem Teil.
+Dieser Teil ist mit Wachs versiegelt, um später geöffnet zu werden.
+Die Seiten hier kleben zusammen. Frag lieber nicht, womit.
 Stufe ??
 Stufe %d
 Stufe %d bis %d
@@ -1469,6 +1510,7 @@ Bei sich, von %d, die Ihr geplündert habt: %s
 Von seinem Körper genommen: %s
 Zuletzt gesehen
 Wo es lebt
+%s liest den Rest ihrer Geschichte.
 Bekannt: %d, davon %d ganz
 Angezeigt: %s
 alles
@@ -1527,11 +1569,14 @@ von Euch geholt
 Dem Hörensagen nach: was Sammler über die alte Welt erzählen. Was Ihr selbst holt, rückt es zurecht.
 Wo
 Seite
+Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück
 Was Euch begegnet ist: %d
 Hier gibt es noch nichts zu zeigen.
 Weiter
 Buchstabe
 Zeigen: %s
+Porträt
+Details
 Nach Preis
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
@@ -1541,15 +1586,13 @@ der Feldführer öffnet sich über den ganzen Bildschirm und wird größer gezei
 Feldführer-Text im Vollbild
 wie viel größer Text, Zeilen und Symbole des Feldführers gezeichnet werden, wenn er den Bildschirm füllt, in Prozent ihrer Größe als Fenster
 Aussehen des Feldführers
-ein Buch: das Pergament des Zauberbuchs des Spiels mit dunkler Tinte, wie sein Tagebuch und Zauberbuch; oder die dunkle Seite des HUD
+ein Buch: das Pergament des Zauberbuchs des Spiels um eine dunkelbraune Fläche, wie bei seinen Lehrerfenstern; oder die dunkle Seite des HUD
 Größe des Feldführers
 wie groß der Feldführer gezeichnet wird, in Prozent der Interface-Skalierung des Spiels (100 ist die Größe der Spielfenster)
 den Feldführer öffnen oder schließen: die Kreaturen, denen Ihr begegnet seid, die Orte, die Ihr bereist habt, jeder Fisch, jedes Kraut, Erz und Leder, wo es zu finden ist und was es einbringt, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand, dieser Kreatur oder diesem Ort
 Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
 Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Sein Makro oder seine Tastenbelegung öffnet ihn.
 Kein Platz für ein weiteres Makro, daher hat der Feldführer noch keine Taste.
-Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
-Legt erst ab, was Ihr in der Hand haltet.
 Das Spiel wollte den Feldführer nicht auf Eure Leiste legen.
 Der Feldführer liegt auf Eurer Leiste, Seite %d: %s.
 Der Feldführer liegt schon auf Eurer Leiste, Seite %d: %s.
@@ -1585,6 +1628,10 @@ Die Tiefschwarze Grotte
 Gnomeregan
 Der Kral der Klingenhauer
 Das Scharlachrote Kloster
+Friedhof
+Bibliothek
+Waffenkammer
+Kathedrale
 Die Hügel der Klingenhauer
 Uldaman
 Zul'Farrak
@@ -1601,21 +1648,104 @@ Stratholme
 Onyxias Hort
 Anderswo
 Ebene %d
-Karte von %s, %s
 Die Karte des Spiels selbst
 Weltkarte
 Dungeons
 Im Abenteuerführer des Spiels
 %d-mal fallen gesehen
 Noch nicht fallen gesehen
-Quest %d
+Quests
+Noch keine bekannt. Die Quests, die du für diesen Dungeon annimmst, erscheinen hier.
+In deinem Questlog
+Bereit zum Abgeben
+Abgeben bei %s
+Noch nicht angenommen
+Nach %s
+Ab Stufe %d
+Erledigt: %d
 Bosse
 Noch nichts fallen gesehen
-Quests
 Alle Dungeons
+Dieser Kontinent
+Dieses Gebiet
+Keine Dungeons in diesem Gebiet.
+Hier gibt es keine Dungeons.
+Noch keine Quests dafür bekannt.
+Quests: %d in deinem Log, %d noch nicht angenommen
+Log ausblenden
+Dungeon-Log
+Flügel
+Ebene
+Nächste Quest markieren
 Klicken für seine Karte
 Dungeons in der Kartenliste des Spiels (experimentell)
 experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid
+Quest %d
+Beginnt mit einem Gegenstand: %s
+Von %s, %s
+Von %s
+Beginnt in %s
+Wo sie beginnt, ist noch nicht bekannt
+Alles aus %s
+unter dem, was ein Händler zahlt (%s)
+noch kein üblicher Preis bekannt
+%d%% unter dem üblichen Preis
+%d%% über dem üblichen Preis
+etwa der übliche Preis
+%d Arten
+ab
+%d im Angebot
+auch deine
+deine
+pro Stück
+noch %s
+Gebot %s
+du bietest am meisten
+nur Gebot
+Menge
+Sofortkauf pro Stück
+Bis zu diesem Preis
+Sofortkauf
+Mindestens nächstes Gebot
+Restzeit
+Diese gehört dir: Das Auktionshaus verkauft dir nicht deine eigenen.
+Ein Händler verkauft es für %s, nicht mehr als hier: Kauf es dort.
+Ein Händler zahlt %s dafür, mehr als es hier kostet: Hier gekauft und beim Händler verkauft, bringt es die Differenz.
+Es kostet %d%% weniger als die üblichen %s: ein guter Zeitpunkt zum Kaufen, wenn du es brauchst.
+Es kostet %d%% mehr als die üblichen %s: Kauf nur, wenn du es jetzt brauchst; meist ist es günstiger.
+Etwa die üblichen %s: ein fairer Preis.
+Noch kein üblicher Preis bekannt: Der Markt lernt ihn an jedem Tag, an dem du die Preise des Auktionshauses liest.
+A zeigt jede Auktion davon, die günstigste zuerst.
+Das Auktionshaus verkauft dir die günstigsten zuerst: Wähle die Menge mit dem Steuerkreuz; es nennt den Preis, bevor du zahlst.
+A kauft es sofort. X bietet stattdessen: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
+Nur Gebote: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
+Das Auktionshaus dieses Clients lässt sich von hier aus nicht durchsuchen.
+Wähle eine Warenart oder drücke Y, um nach Namen zu suchen.
+%s: Wähle eine Art oder die erste Zeile für alles.
+Frage das Auktionshaus...
+Davon ist nichts im Angebot.
+%d gefunden, die günstigsten zuerst.
+Mehr, wenn du nach unten gehst.
+Davon ist nichts mehr im Angebot.
+%s: %d zu verkaufen, die günstigsten zuerst.
+Suchen
+Frage das Auktionshaus nach dem Preis...
+Nicht kaufen
+Du hast %s: nicht genug.
+Der Preis ist gestiegen, seit die Liste gelesen wurde: Er war %s.
+%d %s für %s kaufen?
+%s pro Stück. Es kommt per Post.
+Sofort kaufen
+%s für %s sofort kaufen?
+Es kommt per Post.
+Bieten
+Nicht bieten
+%s auf %s bieten?
+Bietet bis zum Ende niemand mehr, kommt es per Post zu dir; bietet jemand mehr, kommt dein Geld per Post zurück.
+Der Kauf ist nicht durchgegangen: Die Liste wird neu gelesen.
+Die sind weg oder der Preis hat sich geändert: Die Liste wird neu gelesen.
+Gekauft: Es kommt per Post.
+Dein Gebot steht: Bietet niemand mehr, kommt es per Post.
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -1627,13 +1757,15 @@ Ein kleines Glücksspiel (%d%%)
 Könnte eine Weile liegen (%d%%)
 Darauf würde ich nicht wetten (%d%%)
 Schlechte Karten, Freund (%d%%)
+ein Händler zahlt genauso viel
+ein Händler zahlt %s; hier %s nach der Gebühr
 +%s gegenüber einem Händler
 noch kein Preis bekannt
-ein Händler zahlt genauso viel
 stell die %d ein, die du dabeihast
 keins dabei: stell mehr her, %s pro Stück nach Materialien
 keins dabei: farme mehr
-%d von %d Auktionen verkauft
+Noch zu früh für ein Urteil
+noch keine ist beendet
 etwa %s verdient
 Weiter verkaufen
 Verkauft sich langsam
@@ -1641,7 +1773,6 @@ verlange weniger oder stell weniger auf einmal ein
 Nicht mehr einstellen
 die Einlagen kosten mehr, als es einbringt
 der Rest läuft vielleicht noch
-Noch zu früh für ein Urteil
 Der Makler
 Markt
 jede Münze gezählt, Freund
@@ -1659,7 +1790,6 @@ gelesen %s
 Üblich
 7 Tage: %s bis %s
 Eingestellt: %d Auktionen, %d Gegenstände
-pro Stück
 %s pro Stück, %s für alle %d
 Du hast hier %d eingestellt, %d Auktionen verkauft
 Kein Preis bekannt: lies zuerst das Auktionshaus.
@@ -1696,22 +1826,81 @@ Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezähl
 Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
 Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
 Insgesamt etwa %s verdient.
+%s einstellen: Wähle Preis, Menge und Dauer; A stellt es ein.
 Von hier wurde noch nichts eingestellt.
+Keine deiner Auktionen läuft, und du hast keine Gebote.
 keine Daten
 Schnellverkauf
 Geduldig
 Alle Preise lesen
 Behaltenes verbergen
 Behaltenes zeigen
-Deine Taschen
-Deine Verkäufe
+Seiten
 Linie
 Kerzen
+Markierung weg
+Zum Verkauf markieren
+Auktion abbrechen
+Neu lesen
 Einstellen
 %d von %d
 %d von %d einstellen, je %s
 %d für %s einstellen
 Alle %d für %s einstellen
+Preis um 10%
+Vorgeschlagener Preis
+Verkauft
+das Geld kommt per Post
+unterboten: %s
+deine sind am günstigsten
+überboten
+dein Gebot
+Sofortkauf gesamt
+Höchstgebot
+Günstigster anderer Verkäufer
+Dein Gebot
+Höchstbietender
+du
+jemand anderes
+Verkauft. Das Geld kommt in deinen Briefkasten, abzüglich des Anteils des Auktionshauses; hier ist nichts zu tun.
+Ein anderer Verkäufer verlangt %s, weniger als deine %s, und Käufer nehmen zuerst das Günstigste. Brich ab und stelle es unter seinem Preis neu ein, wenn das den verlorenen Einsatz wert ist; oder warte, dann verkaufen sich deine, sobald seine weg sind.
+Deine sind die günstigsten, Käufer sehen sie zuerst: Lass sie drin.
+Noch kein Preis anderer Verkäufer gelesen: Lies alle Preise (LB), um zu sehen, ob jemand weniger verlangt.
+Du bietest am meisten: Bietet bis zum Ende niemand mehr, kommt es per Post zu dir.
+Jemand hat mehr geboten, dein Geld kommt per Post zurück. Biete nur erneut, wenn es dir das noch wert ist.
+Dein Gebot gilt, bis jemand mehr bietet oder die Auktion endet.
+Das Auktionshaus dieses Clients kann deine Auktionen hier nicht auflisten.
+Lese deine Auktionen...
+Deine Auktionen: %d laufen, %d verkauft. Deine Gebote: %d.
+Von anderen unterboten: %d.
+Drin lassen
+Abbrechen kostet %s.
+Deine Auktion von %s abbrechen?
+Es kommt per Post zu dir zurück; der Einsatz wird nicht erstattet.
+Abgebrochen: Es kommt per Post zurück.
+Dein Preis
+Insgesamt
+Dauer
+Einsatz
+Anteil des Auktionshauses
+Du bekommst bei Verkauf
+Ein Händler zahlt
+Verkaufschance
+Unter dem günstigsten anderen Verkäufer (%s): Käufer sehen deine zuerst.
+Gleich wie der günstigste andere Verkäufer: Käufer nehmen das eine oder andere.
+Über dem günstigsten anderen Verkäufer (%s): Deine verkaufen sich, wenn seine weg sind, falls Käufer so lange warten.
+Nur deine sind im Angebot: Niemand verkauft es billiger, aber wenige Käufer suchen danach.
+Noch kein Preis anderer Verkäufer gelesen: Lies zuerst alle Preise, bei deinen Taschen.
+Nach dem Anteil des Auktionshauses bekommst du nicht mehr, als ein Händler zahlt (%s pro Stück): Der Händler ist der bessere Käufer.
+Ein Händler verkauft es für %s: Hier zahlen wenige mehr.
+Der Einsatz von %s kommt zurück, wenn es sich verkauft, und ist sonst verloren.
+Vorschlag: %s (%s).
+Auktionen ansehen
+%d für %s kaufen
+Sofort kaufen für %s
+%s bieten
+%s: nicht mehr fürs Auktionshaus markiert
+%s: zum Verkauf im Auktionshaus markiert
 In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.
 %d für %s eingestellt.
 Markt im Auktionshaus: öffnen / schließen
@@ -1719,6 +1908,8 @@ Gruß des Auktionators im Markt
 ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn der Markt öffnet; aus: er öffnet still
 Markt: zeigen, was du behältst
 der Markt listet auch, was du behältst: woraus deine Berufe noch lernen oder etwas Wertvolleres herstellen, und was du zum Behalten markiert hast; aus: nur, was du verkaufen würdest
+Markt öffnet mit dem Auktionshaus
+der Markt öffnet sich über dem Fenster des Auktionshauses, das darunter offen bleibt (seine Reiter führen weiter dorthin zurück); aus: das Auktionshaus öffnet sich wie im Spiel, mit dem Markt als Reiter
 Markt: Preisverlauf als Kerzen
 der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage
 Markt: Kursband
@@ -1818,11 +2009,12 @@ oder
 Sammle %s
 bis zu x%d
 bis zu %d
-Ausblenden
+Klicke auf einen Eintrag, um ihn zu farmen.
+Alles farmen
 Der Plan
 Das farmen
-Alles farmen
 Mit der Bank
+Ausblenden
 Plan bedienen
 zweimal zum Ausblenden
 Hier gibt es nichts anzuprobieren.
@@ -1839,6 +2031,7 @@ Farmliste: %s, %d gewünscht.
 Farmen
 %d weitere
 Noch nichts zu farmen.
+Klicke auf einen Eintrag, um ihn zu wählen.
 Einen Stapel mehr
 Entfernen
 Leeren
@@ -2307,8 +2500,10 @@ Wähle zuerst deine Belohnung.
 Derzeit angelegt
 Pause
 Vor
-Questziele
 %d Erfahrung
+Questziele
+Mehr darunter: rechter Stick
+Mehr darunter: Mausrad
 Fortsetzen
 Drücke %s erneut, um die Quest abzuschließen.
 Klicke erneut, um die Quest abzuschließen.
@@ -2333,9 +2528,9 @@ Alle %d Teile
 %d von %d Teilen
 Fehlt: %s
 Noch keine vollständigen Sets. %s zeigt alle deine Sets.
+Alle Sets zeigen
 Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.
 Rückgängig
-Alle Sets zeigen
 Nur vollständige Sets
 Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.
 Löschen

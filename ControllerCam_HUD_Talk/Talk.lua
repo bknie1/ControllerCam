@@ -2,14 +2,17 @@
 --   * you stand on the left, with your party behind you (those near enough to be seen), and the NPC stands on
 --     the right: the game's own 3D models of you all, turned to face each other. The NPC's lips move while
 --     they speak, and yours move as you answer;
---   * between you, what they say, a few sentences at a time, each held as long as it takes to read. With
---     Spoken voicing them, the words follow the voice instead. What the quest asks of you and what it pays
---     show once they have said their piece; a choice of rewards is picked with the controller's cursor or a
+--   * between you, all they say at once, as the game's own window has it. Words too long for the screen
+--     scroll (the right stick or the mouse wheel), with a sign that more is below. With Spoken voicing them,
+--     the words not yet spoken are dimmed a little and the scroll follows the voice. What the quest asks of you
+--     and what it pays are under the words; a choice of rewards is picked with the controller's cursor or a
 --     click;
 --   * under that, your answers, as your own thoughts, trailing back to you. The one the controller's cursor
---     is on is lit, with the A button beside it;
---   * Back, Pause, Next and Show all, to read at your own pace. While Spoken speaks the NPC's words they
---     drive Spoken's voice: Back plays the line before, Pause pauses it, Next skips it.
+--     (or the mouse) is on stands out by more than its colour: a lit band behind it in the game's own quest
+--     highlight, a bright edge and a pointer that slide to it, its words brighter and set in a little, the
+--     others a little dimmer, and the A button beside it. Rewards and buttons light the same way;
+--   * Back, Pause and Next, only while Spoken speaks the NPC's words: they drive Spoken's voice (Back plays
+--     the line before, Pause pauses it, Next skips it), as the d-pad's left, down and right do then.
 -- For the game's quest window (greeting, offer, progress, reward) and its gossip window. Spoken's own words on
 -- screen are Spoken's to show or not: with its "Voice only" style it draws nothing, and the scene is ours.
 --
@@ -39,8 +42,8 @@ local T = { running = false, rows = {}, items = {}, seen = {}, seenCount = 0, re
             events = 0, held = {}, log = {} }
 ns.Talk = T
 
-T.COL = 560                    -- the conversation's width, between you and the NPC
-T.THINK = 470                  -- your answers' width (under the NPC's words, nearer you)
+T.COL = 600                    -- the conversation's width, between you and the NPC
+T.THINK = 500                  -- your answers' width (under the NPC's words, nearer you)
 T.PAD = 16                     -- room inside a panel's edges
 T.BOTTOM = 120                 -- the conversation's foot, this high over the bottom of the screen
 T.GAP = 30                     -- between the NPC's words and your answers (the reading buttons sit there)
@@ -53,16 +56,25 @@ T.FACING = 0.55                -- how far you and the NPC turn to each other (ra
 T.SHADE = 0.62                 -- the dark under the scene: this much of the screen's height
 T.ENTER = 0.3                  -- the scene fading in
 T.YOU_SAY = 1.4                -- your lips move this long when you answer
-T.NAME, T.WORDS, T.SMALL = 17, 15, 12   -- text sizes
-T.ROW = 24                     -- an answer's height
-T.ITEM = 30                    -- a reward's side
+-- text sizes, before the HUD's text size setting (ns.FontString scales them by it: 1.5 on a TV by default)
+T.NAME, T.WORDS, T.SMALL, T.TASK, T.ANSWER = 15, 13, 11, 12, 13
+T.ROW_ROOM = 12                -- an answer's height: its words' height and this much (T.RowH)
+T.ROW_GAP = 3                  -- between two answers
+T.ITEM = 32                    -- a reward's side
 T.PER_ROW = 2                  -- rewards in a row, as the game's window has them (T.Grid reads its own)
 T.TIP_ROOM = 300               -- the room a reward's preview needs beside the panel
-T.BUTTON_W, T.BUTTON_H = 64, 20
-T.BEAT = 220                   -- a few sentences at a time: at most this many letters
-T.PACE, T.BREATH = 17, 1.8     -- reading: letters a second, and this long besides,
-T.MIN, T.MAX = 3, 14           -- within these (times your reading time: ns.ReadingTime)
+T.BUTTON_W, T.BUTTON_H = 76, 22
+T.TOP = 48                     -- room kept over the NPC's panel, at the top of the screen
+T.MIN_LINES = 4                -- the words get at least this many lines' room before they scroll
+T.SCROLL = 520                 -- the right stick's scroll at full push, a second
+T.WHEEL = 3                    -- the mouse wheel's scroll, in lines a notch
+T.STICK = 0.25                 -- the right stick counts as pushed past this
+T.FOLLOW = 4                   -- after you scroll, the voice leaves the scroll to you this long
 T.FADE = 0.35                  -- the words fading in
+T.LIPS = 2.4                   -- the NPC's lips move this long on a new page (with no voice to follow)
+T.GLIDE = 18                   -- the selection's move to another answer: this quick (a share a second)
+T.DIM = 0.68                   -- the answers and rewards not chosen, while one is
+T.UNSPOKEN = 0.55              -- the words Spoken has not reached yet: this bright
 T.LOOK = 0.1                   -- where the game's cursor is: looked at this often
 T.TALK_ANIM, T.REST_ANIM = 60, 0
 T.SEEN = 12                    -- buttons the game's cursor was seen on, kept for the debug report
@@ -76,11 +88,18 @@ T.SAYS = { 0.93, 0.89, 0.78 }  -- what the NPC says: warm parchment, as the narr
 T.THINKS = { 0.84, 0.89, 0.96 }-- what you might say: cool, your own thoughts
 T.YOURS = { 0.55, 0.7, 0.9 }   -- your panel's edge and your name
 T.GREY = { 0.66, 0.66, 0.66 }
-T.LIT = { 0.55, 0.82, 1 }      -- the answer the game's cursor (or the mouse) is on
+T.LIT = { 0.55, 0.82, 1 }      -- the answer the game's cursor (or the mouse) is on: its band and edge
+T.CHOSEN = { 1, 0.98, 0.92 }   -- its words: near white, brighter than any other text of the panel
 T.OFF = { 0.45, 0.45, 0.45 }   -- an answer that cannot be given yet
 T.SAY_FILL = { 0.08, 0.06, 0.04, 0.9 }
 T.THINK_FILL = { 0.04, 0.05, 0.08, 0.88 }
 T.DISC = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+-- the game's own art for a chosen line: the quest and gossip windows' title highlight, the menus' arrow, the
+-- ready check's tick (a reward picked), the chat's scroll-down arrow (more words below)
+T.BAND = "Interface\\QuestFrame\\UI-QuestTitleHighlight"
+T.ARROW = "Interface\\ChatFrame\\ChatFrameExpandArrow"
+T.TICK = "Interface\\RaidFrame\\ReadyCheck-Ready"
+T.MORE = "Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up"
 T.ICON = {
     available = "Interface\\GossipFrame\\AvailableQuestIcon",
     active = "Interface\\GossipFrame\\ActiveQuestIcon",
@@ -122,10 +141,11 @@ local function Letters(text)
 end
 
 ---------------------------------------------------------------------------
--- The words, a few sentences at a time ("beats"), each held as long as it takes to read
+-- The words: all of them at once, in their paragraphs. Split into sentences only so that, while Spoken voices
+-- them, the ones it has not reached yet can be dimmed a little.
 ---------------------------------------------------------------------------
 -- The text's sentences: after . ! ? (and a closing quote) and a space, or after a full stop of Chinese or
--- Korean punctuation; a paragraph always ends one
+-- Korean punctuation
 local function Sentences(para)
     para = para:gsub("([%.!%?]+[\"')]*)[ \t\r\n]+", "%1\001")
     para = para:gsub("(\227\128\130)", "%1\001"):gsub("(\239\188\129)", "%1\001"):gsub("(\239\188\159)", "%1\001")
@@ -137,50 +157,57 @@ local function Sentences(para)
     return out
 end
 
--- A sentence too long for one beat, cut at a space before the limit (or, with no space, where a letter ends)
-local function Cut(s, max)
-    local out = {}
-    while #s > max do
-        local at = s:sub(1, max):match("^.*() ")
-        if not at or at < max / 3 then
-            at = max
-            while at > 1 and s:byte(at + 1) and s:byte(at + 1) >= 128 and s:byte(at + 1) < 192 do at = at - 1 end
-        end
-        out[#out + 1] = s:sub(1, at):gsub("[ \t\r\n]+$", "")
-        s = s:sub(at + 1):gsub("^[ \t\r\n]+", "")
-    end
-    if s ~= "" then out[#out + 1] = s end
-    return out
-end
-
-function T.Beats(text, max)
-    max = max or T.BEAT
+-- The text's paragraphs, each a list of its sentences: { { "You there!", "The wolves..." }, { "Bring me..." } }
+function T.Parts(text)
     text = Str(text)
     if not text then return {} end
     text = text:gsub("\r", "")
-    local beats = {}
+    local parts = {}
     for para in (text .. "\n\n"):gmatch("(.-)\n[ \t\r\n]*\n") do
         para = para:gsub("[ \t\r\n]+", " "):gsub("^ ", ""):gsub(" $", "")
-        if para ~= "" then
-            local cur = nil
-            for _, sentence in ipairs(Sentences(para)) do
-                for _, piece in ipairs(Cut(sentence, max)) do
-                    if cur and #cur + 1 + #piece <= max then
-                        cur = cur .. " " .. piece
-                    else
-                        if cur then beats[#beats + 1] = cur end
-                        cur = piece
-                    end
-                end
-            end
-            if cur then beats[#beats + 1] = cur end
-        end
+        if para ~= "" then parts[#parts + 1] = Sentences(para) end
     end
-    return beats
+    return parts
 end
 
-function T.Hold(beat)
-    return ns.Clamp(T.BREATH + Letters(beat) / T.PACE, T.MIN, T.MAX) * (ns.ReadingTime and ns.ReadingTime() or 1)
+-- How many sentences the parts have, and how many letters
+function T.Count(parts)
+    local n, letters = 0, 0
+    for _, para in ipairs(parts or {}) do
+        for _, s in ipairs(para) do n, letters = n + 1, letters + Letters(s) end
+    end
+    return n, letters
+end
+
+-- The sentence a voice is in, by how far through the words it is (0 to 1)
+function T.SentenceAt(parts, progress)
+    local n, total = T.Count(parts)
+    if n == 0 then return 0 end
+    local want, at, i = (progress or 0) * total, 0, 0
+    for _, para in ipairs(parts) do
+        for _, s in ipairs(para) do
+            i, at = i + 1, at + Letters(s)
+            if want < at then return i end
+        end
+    end
+    return n
+end
+
+-- The words to show: every paragraph, a blank line between. With `upto`, the sentences after that one (those
+-- a voice has not reached yet) are dimmed: a colour code of the words' own colour, less bright.
+function T.Prose(parts, upto)
+    local dim = upto and ("|cff%02x%02x%02x"):format(T.SAYS[1] * T.UNSPOKEN * 255, T.SAYS[2] * T.UNSPOKEN * 255,
+                                                     T.SAYS[3] * T.UNSPOKEN * 255)
+    local out, i = {}, 0
+    for _, para in ipairs(parts or {}) do
+        local line = {}
+        for _, s in ipairs(para) do
+            i = i + 1
+            line[#line + 1] = (dim and i > upto) and (dim .. s .. "|r") or s
+        end
+        out[#out + 1] = table.concat(line, " ")
+    end
+    return table.concat(out, "\n\n")
 end
 
 ---------------------------------------------------------------------------
@@ -484,15 +511,31 @@ local measure                                        -- a hidden font string, to
 
 local function Paint(t, r, g, b, a) t:SetColorTexture(r, g, b, a); return t end
 
+-- The HUD's text size setting: every size here is multiplied by it (ns.FontString does so for the fonts)
+local function K() return Num(ns.db and ns.db.textScale) or 1 end
+T.K = K
+
+-- A text's height in a font string of `size` (before the text size setting), as the game measures it, else
+-- guessed from its letters
 local function Height(fs, size, width, text)
     if text ~= nil then fs:SetText(text) end
     local h = Num(Try(fs.GetStringHeight, fs))
     if h and h > 0 then return math.ceil(h) end
-    local plain = Clean(Try(fs.GetText, fs)) or ""
-    local per = math.max(10, math.floor((width or 300) / (size * 0.55)))
-    return math.max(1, math.ceil(Letters(plain) / per)) * (size + 4)
+    local px = size * K()
+    local plain = tostring(Str(Try(fs.GetText, fs)) or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+    local lines = 0
+    for para in (plain .. "\n"):gmatch("(.-)\n") do
+        local per = math.max(10, math.floor((width or 300) / (px * 0.5)))
+        lines = lines + math.max(1, math.ceil(Letters(para) / per))
+    end
+    return math.max(1, lines) * (px + 4)
 end
 T.Height = Height
+
+-- One line of words of `size`, with its spacing: how tall
+function T.Line(size) return math.ceil(size * K() + 4) end
+-- An answer's height
+function T.RowH() return math.ceil(T.ANSWER * K() + T.ROW_ROOM) end
 
 -- Dark at the foot of the screen, clear at the top of the scene
 local function Fade(t, a)
@@ -584,6 +627,46 @@ function T.Lips(talking)
     Talking(stage and stage.npc, talking)
 end
 
+-- The light of the one chosen (an answer, a reward, a button), the same wherever it is: a faint fill of the
+-- light's colour, and over it the game's own quest highlight, tinted. Drawn on `f` itself, under its words.
+-- Returns the band (shown or hidden with the fill: Lit below).
+local function LightBand(f)
+    local fill = Paint(f:CreateTexture(nil, "BACKGROUND", nil, 1), T.LIT[1], T.LIT[2], T.LIT[3], 0.13)
+    fill:SetAllPoints(f)
+    local band = f:CreateTexture(nil, "BACKGROUND", nil, 2)
+    band:SetTexture(T.BAND)
+    Try(band.SetBlendMode, band, "ADD")
+    band:SetVertexColor(T.LIT[1], T.LIT[2], T.LIT[3], 0.85)
+    band:SetAllPoints(f)
+    band.with = { fill }
+    band:Hide()
+    fill:Hide()
+    return band
+end
+
+-- Show or hide a light and what goes with it
+local function Lit(t, on)
+    on = on and true or false
+    Shown(t, on)
+    for _, other in ipairs(t.with or {}) do Shown(other, on) end
+end
+T.Lit = Lit
+
+-- A bright line along one side of `f` (the chosen one's edge)
+local function Edge(f, side, thick, layer)
+    local t = Paint(f:CreateTexture(nil, layer or "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 1)
+    if side == "LEFT" or side == "RIGHT" then
+        t:SetPoint("TOP" .. side, f, "TOP" .. side, 0, 0)
+        t:SetPoint("BOTTOM" .. side, f, "BOTTOM" .. side, 0, 0)
+        t:SetWidth(thick)
+    else
+        t:SetPoint(side .. "LEFT", f, side .. "LEFT", 0, 0)
+        t:SetPoint(side .. "RIGHT", f, side .. "RIGHT", 0, 0)
+        t:SetHeight(thick)
+    end
+    return t
+end
+
 local function MakeButton(parent, text, onClick)
     local b = CreateFrame("Button", nil, parent)
     b:SetSize(T.BUTTON_W, T.BUTTON_H)
@@ -592,31 +675,42 @@ local function MakeButton(parent, text, onClick)
     line:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
     line:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 0, 0)
     line:SetHeight(1)
-    Paint(b:CreateTexture(nil, "HIGHLIGHT"), 1, 0.85, 0.5, 0.18):SetAllPoints(b)
-    b.label = ns.FontString(b, 10, "CENTER")
+    -- lit while the game's cursor or the mouse is on it: the band, and a bright line under it (T.Mirror)
+    b.lit = LightBand(b)
+    b.lit.with[#b.lit.with + 1] = Edge(b, "BOTTOM", 2)
+    Lit(b.lit, false)
+    b.label = ns.FontString(b, T.SMALL, "CENTER")
     b.label:SetPoint("CENTER", b, "CENTER", 0, 0)
     b.label:SetText(text)
     b:SetScript("OnClick", ns.Protect(onClick))
+    b:SetScript("OnEnter", ns.Protect(function(self) T.mouseButton = self; T.Mirror(true) end))
+    b:SetScript("OnLeave", ns.Protect(function(self)
+        if rawequal(T.mouseButton, self) then T.mouseButton = nil end
+        T.Mirror(true)
+    end))
     return b
 end
 
--- An answer: its icon and words, lit while the game's cursor (or the mouse) is on it; a click gives it
+-- An answer: its icon and words, lit while the game's cursor (or the mouse) is on it; a click gives it. The lit
+-- one: its band (r.lit), its words brighter and set in a little (r.k, eased: T.Glide); the edge and pointer
+-- beside it slide from the one lit before (think.sel)
 local function Row(i)
     local r = T.rows[i]
     if r then return r end
     r = CreateFrame("Frame", nil, think)
-    r:SetSize(10, T.ROW)
+    r:SetSize(10, T.RowH())
+    r:SetFrameLevel((Num(Try(think.GetFrameLevel, think)) or 20) + 2)
     r:EnableMouse(true)
-    r.lit = Paint(r:CreateTexture(nil, "BACKGROUND"), T.LIT[1], T.LIT[2], T.LIT[3], 0.14)
-    r.lit:SetAllPoints(r)
-    r.lit:Hide()
+    r.lit = LightBand(r)
+    r.k = 0
     r.icon = r:CreateTexture(nil, "ARTWORK")
     r.icon:SetSize(16, 16)
-    r.icon:SetPoint("LEFT", r, "LEFT", 6, 0)
-    r.text = ns.FontString(r, 14, "LEFT")
-    r.text:SetPoint("LEFT", r, "LEFT", 28, 0)
-    r.key = ns.FontString(r, 14, "RIGHT")
-    r.key:SetPoint("RIGHT", r, "RIGHT", -6, 0)
+    r.icon:SetPoint("LEFT", r, "LEFT", 10, 0)
+    r.text = ns.FontString(r, T.ANSWER, "LEFT")
+    r.text:SetPoint("LEFT", r, "LEFT", 32, 0)
+    if r.text.SetWordWrap then r.text:SetWordWrap(true) end
+    r.key = ns.FontString(r, T.ANSWER, "RIGHT")
+    r.key:SetPoint("RIGHT", r, "RIGHT", -8, 0)
     r:SetScript("OnEnter", ns.Protect(function() T.hover = i; T.Mirror(true) end))
     r:SetScript("OnLeave", ns.Protect(function() if T.hover == i then T.hover = nil end; T.Mirror(true) end))
     r:SetScript("OnMouseUp", ns.Protect(function(_, button)
@@ -641,10 +735,20 @@ local function Item(i)
     it.icon:SetPoint("TOPLEFT", it.box, "TOPLEFT", 1, -1)
     it.icon:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", -1, 1)
     it.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-    it.lit = Paint(it:CreateTexture(nil, "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 0.25)
-    it.lit:SetAllPoints(it)
-    it.lit:Hide()
-    -- picked: a gold ring round the icon and a gold wash over the cell (the cursor's light is blue: both can show)
+    -- the cursor (or the mouse) on it: the band behind the cell, as an answer's, and a bright frame round the
+    -- icon, a step out from the picked one's ring (both can show)
+    it.lit = LightBand(it)
+    local frame = it.lit.with
+    for _, side in ipairs({ { "TOPLEFT", -4, 4, "TOPRIGHT", 4, 2 }, { "BOTTOMLEFT", -4, -2, "BOTTOMRIGHT", 4, -4 },
+                            { "TOPLEFT", -4, 4, "BOTTOMLEFT", -2, -4 }, { "TOPRIGHT", 2, 4, "BOTTOMRIGHT", 4, -4 } }) do
+        local t = Paint(it:CreateTexture(nil, "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 1)
+        t:SetPoint("TOPLEFT", it.box, side[1], side[2], side[3])
+        t:SetPoint("BOTTOMRIGHT", it.box, side[4], side[5], side[6])
+        frame[#frame + 1] = t
+    end
+    Lit(it.lit, false)
+    -- picked: a gold ring round the icon, a gold wash over the cell and the game's tick on the icon's corner (a
+    -- shape as well as a colour: the cursor's light is blue, and both can show)
     it.ring = Paint(it:CreateTexture(nil, "BACKGROUND", nil, -1), T.GOLD[1], T.GOLD[2], T.GOLD[3], 1)
     it.ring:SetPoint("TOPLEFT", it.box, "TOPLEFT", -2, 2)
     it.ring:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", 2, -2)
@@ -652,11 +756,16 @@ local function Item(i)
     it.pick = Paint(it:CreateTexture(nil, "BORDER"), T.GOLD[1], T.GOLD[2], T.GOLD[3], 0.18)
     it.pick:SetAllPoints(it)
     it.pick:Hide()
+    it.tick = it:CreateTexture(nil, "OVERLAY", nil, 2)
+    it.tick:SetTexture(T.TICK)
+    it.tick:SetSize(16, 16)
+    it.tick:SetPoint("CENTER", it.box, "TOPRIGHT", -2, -2)
+    it.tick:Hide()
     it.count = ns.FontString(it, 10, "RIGHT")
     it.count:SetPoint("BOTTOMRIGHT", it.box, "BOTTOMRIGHT", -2, 2)
     it.name = ns.FontString(it, T.SMALL, "LEFT")
-    it.name:SetPoint("LEFT", it.box, "RIGHT", 6, 0)
-    it.name:SetPoint("RIGHT", it, "RIGHT", -2, 0)
+    it.name:SetPoint("LEFT", it.box, "RIGHT", 8, 0)
+    it.name:SetPoint("RIGHT", it, "RIGHT", -4, 0)
     it.name:SetHeight(T.ITEM)
     if it.name.SetWordWrap then it.name:SetWordWrap(true) end
     it:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 4)      -- (over everything else of the panel)
@@ -866,15 +975,44 @@ local function Build()
     say.name:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
     say.title = ns.FontString(say, T.SMALL, "LEFT")
     say.title:SetTextColor(T.GREY[1], T.GREY[2], T.GREY[3])
-    say.words = ns.FontString(say, T.WORDS, "LEFT")
+    -- the words, all of them, in a view that shows as many as the screen has room for; more scroll (T.Scroll),
+    -- with a sign at the view's foot while more is below
+    say.view = CreateFrame("Frame", nil, say)
+    Try(say.view.SetClipsChildren, say.view, true)
+    say.page = CreateFrame("Frame", nil, say.view)       -- (the words' page, moved up and down in the view)
+    say.words = ns.FontString(say.page, T.WORDS, "LEFT")
+    say.words:SetPoint("TOPLEFT", say.page, "TOPLEFT", 0, 0)
     say.words:SetTextColor(T.SAYS[1], T.SAYS[2], T.SAYS[3])
     if say.words.SetWordWrap then say.words:SetWordWrap(true) end
     if say.words.SetSpacing then say.words:SetSpacing(3) end
     if say.words.SetJustifyV then say.words:SetJustifyV("TOP") end
-    say.dots = ns.FontString(say, 10, "LEFT")
+    say.more = CreateFrame("Frame", nil, say)
+    say.more:SetHeight(30)
+    say.more:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 3)
+    say.more:SetPoint("BOTTOMLEFT", say.view, "BOTTOMLEFT", 0, 0)
+    say.more:SetPoint("BOTTOMRIGHT", say.view, "BOTTOMRIGHT", 0, 0)
+    say.more.shade = say.more:CreateTexture(nil, "BACKGROUND")   -- (the last line fades into the panel)
+    say.more.shade:SetAllPoints(say.more)
+    say.more.shade:SetColorTexture(1, 1, 1, 1)
+    local Color = rawget(_G, "CreateColor")
+    local f = T.SAY_FILL
+    if not (Color and say.more.shade.SetGradient and pcall(say.more.shade.SetGradient, say.more.shade, "VERTICAL",
+            Color(f[1], f[2], f[3], 1), Color(f[1], f[2], f[3], 0))) then
+        say.more.shade:SetColorTexture(f[1], f[2], f[3], 0.6)
+    end
+    say.more.arrow = say.more:CreateTexture(nil, "ARTWORK")
+    say.more.arrow:SetTexture(T.MORE)
+    say.more.arrow:SetSize(22, 22)
+    say.more.arrow:SetPoint("BOTTOMRIGHT", say.more, "BOTTOMRIGHT", 0, -4)
+    say.more.text = ns.FontString(say.more, T.SMALL, "RIGHT")
+    say.more.text:SetPoint("RIGHT", say.more.arrow, "LEFT", -2, 2)
+    say.more.text:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
+    say.more:Hide()
+    if say.EnableMouseWheel then say:EnableMouseWheel(true) end
+    say:SetScript("OnMouseWheel", ns.Protect(function(_, delta) T.Wheel(delta) end))
     say.taskHead = ns.FontString(say, T.SMALL, "LEFT")
     say.taskHead:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
-    say.task = ns.FontString(say, 13, "LEFT")
+    say.task = ns.FontString(say, T.TASK, "LEFT")
     if say.task.SetWordWrap then say.task:SetWordWrap(true) end
     say.rewardsHead = ns.FontString(say, T.SMALL, "LEFT")
     say.rewardsHead:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
@@ -886,7 +1024,7 @@ local function Build()
     end))
     say.coinHit:SetScript("OnLeave", ns.Protect(function() T.Preview(nil, nil, "mouse") end))
     say.coinHit:Hide()
-    measure = ns.FontString(say, T.WORDS, "LEFT")
+    measure = ns.FontString(say.view, T.WORDS, "LEFT")
     if measure.SetWordWrap then measure:SetWordWrap(true) end
     if measure.SetSpacing then measure:SetSpacing(3) end
     measure:SetAlpha(0)
@@ -904,6 +1042,18 @@ local function Build()
         t:SetPoint("CENTER", think, "BOTTOMLEFT", d[2], d[3])
         think.trail[i] = t
     end
+    -- the chosen answer's edge and the pointer at it, over the rows: they slide from one answer to the next
+    think.sel = CreateFrame("Frame", nil, think)
+    think.sel:SetFrameLevel((Num(Try(think.GetFrameLevel, think)) or 20) + 6)
+    think.sel:SetSize(3, T.RowH())
+    think.sel.edge = Paint(think.sel:CreateTexture(nil, "OVERLAY"), T.LIT[1], T.LIT[2], T.LIT[3], 1)
+    think.sel.edge:SetAllPoints(think.sel)
+    think.sel.arrow = think.sel:CreateTexture(nil, "OVERLAY")
+    think.sel.arrow:SetTexture(T.ARROW)
+    think.sel.arrow:SetVertexColor(T.LIT[1], T.LIT[2], T.LIT[3])
+    think.sel.arrow:SetSize(16, 16)
+    think.sel.arrow:SetPoint("RIGHT", think.sel, "LEFT", -1, 0)
+    think.sel:Hide()
     think.who = ns.FontString(think, T.SMALL, "LEFT")
     think.who:SetTextColor(T.YOURS[1], T.YOURS[2], T.YOURS[3])
     think.warn = ns.FontString(think, T.SMALL, "LEFT")
@@ -915,16 +1065,15 @@ local function Build()
     if cover.EnableMouseWheel then cover:EnableMouseWheel(true) end
     cover:Hide()
 
-    -- the reading buttons. Inside the game's window while it is open, so its cursor reaches them; they ignore
-    -- the window's fading. While Spoken voices the NPC they drive its voice (TalkSpoken.lua).
+    -- the voice's buttons, shown only while Spoken voices the NPC (they drive its voice: TalkSpoken.lua). Inside
+    -- the game's window while it is open, so its cursor reaches them; they ignore the window's fading.
     dock = CreateFrame("Frame", nil, holder)
-    dock:SetSize(4 * T.BUTTON_W + 3 * 4, T.BUTTON_H)
+    dock:SetSize(3 * T.BUTTON_W + 2 * 4, T.BUTTON_H)
     Try(dock.SetIgnoreParentAlpha, dock, true)
     dock.ours = {
         MakeButton(dock, L["Back"], function() T.Back() end),
         MakeButton(dock, L["Pause"], function() T.Pause() end),
         MakeButton(dock, L["Next"], function() T.Next() end),
-        MakeButton(dock, L["Show all"], function() T.All() end),
     }
     for i, b in ipairs(dock.ours) do
         b:SetPoint("LEFT", dock, "LEFT", (i - 1) * (T.BUTTON_W + 4), 0)
@@ -933,9 +1082,9 @@ local function Build()
 end
 
 ---------------------------------------------------------------------------
--- Laying the page out. The NPC's panel, top to bottom: their name and the quest's title, the words (as tall
--- as the longest beat, so nothing moves as they change), what the quest asks, the rewards. Yours: your name
--- and your answers. Then where everything stands on the screen.
+-- Laying the page out. Yours: your name and your answers. The NPC's panel over it, top to bottom: their name
+-- and the quest's title, the words (all of them, or as many as the screen has room for, the rest a scroll
+-- away), what the quest asks, the rewards. Then where everything stands on the screen.
 ---------------------------------------------------------------------------
 local function Glyph(key) return ns.KeyText and ns.KeyText(key, 14) or "" end
 
@@ -971,53 +1120,104 @@ function T.Place()
     end
 end
 
+-- An answer's words: as wide as the row leaves them (room for the pointer's set-in and the A beside them)
+local function AnswerWidth(rowW) return rowW - 32 - 40 end
+
 function T.Layout()
     local page = T.page
     local left = T.PAD
     local wide = T.COL - 2 * T.PAD
-    local y = -T.PAD
+    local _, screenH = Screen()
 
+    -- your answers first (the NPC's panel stands on them), under your name. An answer too long for one line
+    -- takes two, and its row grows with it.
+    local rowH = T.RowH()
+    local rowW = T.THINK - 2 * T.PAD + 16
+    local ty = -T.PAD + 4
+    think.who:ClearAllPoints()
+    think.who:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD, ty)
+    think.who:SetText(Str(Try(UnitName, "player")) or "")
+    ty = ty - (T.Line(T.SMALL) + 6)
+    for i, a in ipairs(page.answers) do
+        local r = Row(i)
+        r.answer = a
+        r.text:SetWidth(AnswerWidth(rowW))
+        local h = math.max(rowH, Height(r.text, T.ANSWER, AnswerWidth(rowW), a.text) + T.ROW_ROOM)
+        r.top, r.h = ty, h
+        r:ClearAllPoints()
+        r:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD - 8, ty)
+        r:SetSize(rowW, h)
+        r.icon:SetTexture(a.icon or nil)
+        Shown(r.icon, a.icon ~= nil)
+        r:Show()
+        ty = ty - h - T.ROW_GAP
+    end
+    for i = #page.answers + 1, #T.rows do T.rows[i]:Hide(); T.rows[i].answer = nil end
+    think.warn:ClearAllPoints()
+    think.warn:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD, ty - 2)
+    think.warn:SetText("")
+    ty = ty - T.Line(T.SMALL)
+    T.thinkH = -ty + T.PAD - 8
+    think:SetHeight(T.thinkH)
+
+    -- the NPC's panel: their name and the quest's title
+    local y = -T.PAD
     say.title:ClearAllPoints()
     say.title:SetPoint("TOPLEFT", say, "TOPLEFT", left, y - 3)
     say.title:SetText(page.title or "")
     say.name:ClearAllPoints()
     say.name:SetPoint("TOPRIGHT", say, "TOPRIGHT", -T.PAD, y)
     say.name:SetText(page.name or "")
-    y = y - (T.NAME + 10)
+    y = y - (T.Line(T.NAME) + 6)
 
-    -- the words: as tall as the tallest beat (all of it once Show all is pressed)
-    say.words:ClearAllPoints()
-    say.words:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
-    say.words:SetWidth(wide)
-    measure:SetWidth(wide)
-    local tall = 0
-    if T.all then
-        tall = Height(measure, T.WORDS, wide, table.concat(T.beats, "\n\n"))
-    else
-        for _, beat in ipairs(T.beats) do tall = math.max(tall, Height(measure, T.WORDS, wide, beat)) end
-    end
-    tall = math.max(tall, T.WORDS + 4)
-    say.words:SetHeight(tall)
-    y = y - tall - 6
-    say.dots:ClearAllPoints()
-    say.dots:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
-    y = y - 14
-
-    -- what the quest asks of you (kept room for, shown once the NPC has said their piece)
+    -- what goes under the words (what the quest asks, the rewards): how tall, so the words know their room
+    local taskH, at, cols, lines, coin = 0, nil, 1, 0, {}
     if page.objectives then
-        y = y - 6
+        say.task:SetWidth(wide)
+        T.taskTall = Height(say.task, T.TASK, wide, page.objectives)
+        taskH = 8 + T.Line(T.SMALL) + 2 + T.taskTall + 4
+    end
+    local rewards = page.rewardsHead and (#page.rewards > 0 or page.money or page.xp) and true or false
+    local rewardsH = 0
+    if rewards then
+        at, cols = T.Places(page.rewards)          -- (as the game's own buttons stand: its cursor goes where it looks to)
+        for i = 1, #page.rewards do lines = math.max(lines, at[i][2] + 1) end
+        if page.money and ns.Money then coin[#coin + 1] = ns.Money(page.money) end
+        if page.xp then coin[#coin + 1] = L["%d experience"]:format(page.xp) end
+        rewardsH = 10 + T.Line(T.SMALL) + 4 + lines * (T.ITEM + 6) + (#coin > 0 and (T.Line(T.SMALL) + 4) or 0)
+    end
+
+    -- the words: all of them; where they are taller than the screen has room for, a view of them that scrolls
+    local prose = T.Prose(T.parts)
+    measure:SetWidth(wide)
+    local full = math.max(Height(measure, T.WORDS, wide, prose ~= "" and prose or " "), T.Line(T.WORDS))
+    local below = -y + 6 + taskH + rewardsH + T.PAD - 6
+    local room = screenH - T.TOP - (T.BOTTOM + T.thinkH + T.GAP) - below
+    local viewH = math.min(full, math.max(T.MIN_LINES * T.Line(T.WORDS), room))
+    T.wordsTall, T.viewTall = full, viewH
+    T.scrollMax = math.max(0, full - viewH)
+    say.view:ClearAllPoints()
+    say.view:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
+    say.view:SetSize(wide, viewH)
+    say.page:SetSize(wide, full)
+    say.words:SetWidth(wide)
+    say.words:SetHeight(full)
+    T.ScrollTo(T.scroll or 0)
+    y = y - viewH - 6
+
+    -- what the quest asks of you
+    if page.objectives then
+        y = y - 8
         say.taskHead:ClearAllPoints()
         say.taskHead:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
         say.taskHead:SetText(Word("QUEST_OBJECTIVES", L["Quest Objectives"]))
         say.taskHead:Show()
-        y = y - (T.SMALL + 6)
+        y = y - (T.Line(T.SMALL) + 2)
         say.task:ClearAllPoints()
         say.task:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
-        say.task:SetWidth(wide)
-        local h = Height(say.task, 13, wide, page.objectives)
-        say.task:SetHeight(h)
+        say.task:SetHeight(T.taskTall)
         say.task:Show()
-        y = y - h - 4
+        y = y - T.taskTall - 4
     else
         say.taskHead:Hide()
         say.task:Hide()
@@ -1025,22 +1225,18 @@ function T.Layout()
 
     -- the rewards (or what the NPC wants handed over)
     local shown = 0
-    if page.rewardsHead and (#page.rewards > 0 or page.money or page.xp) then
-        y = y - 8
+    if rewards then
+        y = y - 10
         say.rewardsHead:ClearAllPoints()
         say.rewardsHead:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
         say.rewardsHead:SetText(page.rewardsHead)
         say.rewardsHead:Show()
-        y = y - (T.SMALL + 6)
-        -- laid out as the game's own buttons are, so its cursor's up, down, left and right go where they look to
-        local at, cols = T.Places(page.rewards)
+        y = y - (T.Line(T.SMALL) + 4)
         local cell = math.floor((wide - (cols - 1) * 6) / cols)
-        local lines = 0
         for i, r in ipairs(page.rewards) do
             local it = Item(i)
             it.reward = r
             local col, line = at[i][1], at[i][2]
-            lines = math.max(lines, line + 1)
             it:ClearAllPoints()
             it:SetPoint("TOPLEFT", say, "TOPLEFT", left + col * (cell + 6), y - line * (T.ITEM + 6))
             it:SetWidth(cell)
@@ -1055,9 +1251,6 @@ function T.Layout()
             shown = i
         end
         y = y - lines * (T.ITEM + 6)
-        local coin = {}
-        if page.money and ns.Money then coin[#coin + 1] = ns.Money(page.money) end
-        if page.xp then coin[#coin + 1] = L["%d experience"]:format(page.xp) end
         if #coin > 0 then
             say.coin:ClearAllPoints()
             say.coin:SetPoint("TOPLEFT", say, "TOPLEFT", left, y)
@@ -1065,11 +1258,11 @@ function T.Layout()
             say.coin:Show()
             say.coinHit:ClearAllPoints()
             say.coinHit:SetPoint("TOPLEFT", say.coin, "TOPLEFT", -2, 2)
-            say.coinHit:SetSize(math.max(40, Num(Try(say.coin.GetStringWidth, say.coin)) or 120) + 4, T.SMALL + 6)
+            say.coinHit:SetSize(math.max(40, Num(Try(say.coin.GetStringWidth, say.coin)) or 120) + 4, T.Line(T.SMALL) + 2)
             say.coinHit:SetFrameLevel((Num(Try(say.GetFrameLevel, say)) or 20) + 4)
             say.coinHit.reward = { key = "money and experience", name = page.rewardsHead, lines = coin }
             say.coinHit:Show()
-            y = y - (T.SMALL + 6)
+            y = y - (T.Line(T.SMALL) + 4)
         else
             say.coin:Hide()
             say.coinHit:Hide()
@@ -1081,33 +1274,6 @@ function T.Layout()
     end
     for i = shown + 1, #T.items do T.items[i]:Hide(); T.items[i].reward = nil end
     say:SetHeight(-y + T.PAD - 6)
-
-    -- your answers, under your name
-    local tw = T.THINK - 2 * T.PAD
-    local ty = -T.PAD + 4
-    think.who:ClearAllPoints()
-    think.who:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD, ty)
-    think.who:SetText(Str(Try(UnitName, "player")) or "")
-    ty = ty - (T.SMALL + 8)
-    for i, a in ipairs(page.answers) do
-        local r = Row(i)
-        r.answer = a
-        r:ClearAllPoints()
-        r:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD - 6, ty)
-        r:SetWidth(tw + 12)
-        r.icon:SetTexture(a.icon or nil)
-        if a.icon then r.icon:Show() else r.icon:Hide() end
-        r.text:SetText(a.text)
-        r:Show()
-        ty = ty - T.ROW
-    end
-    for i = #page.answers + 1, #T.rows do T.rows[i]:Hide(); T.rows[i].answer = nil end
-    think.warn:ClearAllPoints()
-    think.warn:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD, ty - 2)
-    think.warn:SetText("")
-    ty = ty - (T.SMALL + 4)
-    T.thinkH = -ty + T.PAD - 8
-    think:SetHeight(T.thinkH)
     T.Place()
     T.Mirror(true)
 end
@@ -1118,106 +1284,149 @@ function T.Warn(text)
 end
 
 ---------------------------------------------------------------------------
--- Pacing: a beat fades in, is held as long as it takes to read, and the next follows. With Spoken voicing the
--- NPC (TalkSpoken.lua) the beat is where the voice is.
+-- The words: all at once, fading in with a new page. With Spoken voicing them, those it has not reached yet are
+-- dimmed a little, and where they scroll the scroll follows the voice (unless you scrolled a moment ago).
 ---------------------------------------------------------------------------
-local function Dots()
-    local n = #T.beats
-    if n <= 1 or T.all then return "" end
-    local out = {}
-    for i = 1, n do out[i] = i == T.beat and "|cffffd152o|r" or (i < T.beat and "|cff9a8f78o|r" or "|cff555555o|r") end
-    return table.concat(out, " ")
-end
-
-function T.ShowBeat(fade)
+function T.ShowWords(fade)
     if not say then return end
-    local text = T.all and table.concat(T.beats, "\n\n") or (T.beats[T.beat] or "")
-    say.words:SetText(text)
+    say.words:SetText(T.Prose(T.parts, T.upto))
     say.words:SetAlpha(fade and not ns.Calm() and 0 or 1)
-    say.dots:SetText(Dots())
     T.fading = fade and not ns.Calm() and 0 or nil
-    -- what the quest asks shows once the NPC has said their piece
-    local said = T.all or T.beat >= #T.beats
-    if T.page and T.page.objectives then
-        say.taskHead:SetAlpha(said and 1 or 0)
-        say.task:SetAlpha(said and 1 or 0)
-    end
     if fade then T.Lips(true) end
 end
 
-function T.Go(beat)
-    beat = ns.Clamp(beat, 1, math.max(1, #T.beats))
-    local changed = beat ~= T.beat
-    T.beat, T.t = beat, 0
-    T.ShowBeat(changed)
+-- Scroll the words to `v` (from their top); `by` says who did ("mouse", "stick"): the voice leaves it to them
+function T.ScrollTo(v, by)
+    v = ns.Clamp(v or 0, 0, T.scrollMax or 0)
+    T.scroll = v
+    if by then
+        T.scrolledAt = Num(Try(GetTime)) or 0
+        T.scrolled = T.scrolled or {}
+        T.scrolled[by] = (T.scrolled[by] or 0) + 1
+    end
+    if not say then return end
+    say.page:ClearAllPoints()
+    say.page:SetPoint("TOPLEFT", say.view, "TOPLEFT", 0, math.floor(v + 0.5))
+    T.MoreSign()
 end
 
--- The reading buttons: ours to page the words, or Spoken's voice while it speaks them
+-- The mouse wheel over the NPC's panel: a few lines a notch
+function T.Wheel(delta)
+    if (T.scrollMax or 0) <= 0 then return end
+    T.ScrollTo((T.scroll or 0) - (Num(delta) or 0) * T.WHEEL * T.Line(T.WORDS), "mouse")
+end
+
+-- The sign at the foot of the words while more of them is below: the last line fading, an arrow, and how to
+-- read on (the right stick, or the mouse wheel)
+function T.MoreSign()
+    local more = (T.scrollMax or 0) > 0 and (T.scroll or 0) < T.scrollMax - 2
+    Shown(say.more, more)
+    if more then
+        local pad = ns.IsGamepadUI and ns.IsGamepadUI()
+        say.more.text:SetText(pad and L["More below: right stick"] or L["More below: mouse wheel"])
+    end
+end
+
+-- The right stick, read (never bound): up and down scroll the words while they do not all fit
+function T.Stick(dt)
+    if (T.scrollMax or 0) <= 0 then return end
+    local G = Game("C_GamePad")
+    if type(G) ~= "table" or type(G.GetDeviceMappedState) ~= "function" then return end
+    local state = Try(G.GetDeviceMappedState, Try(G.GetActiveDeviceID))
+    local stick = type(state) == "table" and type(state.sticks) == "table" and state.sticks[2]
+    local y = type(stick) == "table" and Num(stick.y)
+    if not y or math.abs(y) <= T.STICK then
+        T.stickScrolling = nil
+        return
+    end
+    if not T.stickScrolling then
+        T.stickScrolling = true
+        T.Log(("the right stick scrolls the words (%s)"):format(y > 0 and "up" or "down"))
+    end
+    T.ScrollTo((T.scroll or 0) - y * T.SCROLL * dt, "stick")
+end
+
+-- The voice's place: the words it has not reached dimmed, and the scroll after it
+local function FollowVoice(progress, dt)
+    local upto = progress and T.SentenceAt(T.parts, progress) or nil
+    if upto ~= T.upto then
+        T.upto = upto
+        T.ShowWords(false)
+    end
+    local now = Num(Try(GetTime)) or 0
+    if progress and (T.scrollMax or 0) > 0 and now - (T.scrolledAt or -100) > T.FOLLOW then
+        local goal = progress * T.scrollMax
+        T.ScrollTo((T.scroll or 0) + (goal - (T.scroll or 0)) * math.min(1, dt * 3))
+    end
+end
+
+-- The voice's buttons: shown only while Spoken voices the NPC, as they drive its voice
 function T.Back()
     local S = ns.TalkSpoken
-    if T.voiced and S then return S.Previous() end
-    if T.all then T.all = false; T.Layout() end
-    T.Go(T.beat - 1)
+    if T.voiced and S then S.Previous() end
 end
 
 function T.Next()
     local S = ns.TalkSpoken
-    if T.voiced and S then return S.Skip() end
-    if T.beat < #T.beats then T.Go(T.beat + 1) else T.All() end
+    if T.voiced and S then S.Skip() end
 end
 
 function T.Pause()
     local S = ns.TalkSpoken
-    if T.voiced and S then S.Pause(); return T.Buttons() end
-    T.paused = not T.paused
+    if T.voiced and S then S.Pause() end
     T.Buttons()
 end
 
-function T.All()
-    if T.all then return end
-    T.all, T.paused = true, false
-    T.Layout()
-    T.ShowBeat(false)
-    T.Buttons()
-end
-
-local function Able(b, on)
-    b:SetEnabled(on and true or false)
-    b:SetAlpha(on and 1 or 0.45)
-end
-
--- Each greyed while it can do nothing; Pause says Resume while paused (ours, or Spoken's voice)
+-- Shown while the voice speaks; Pause says Resume while it is paused. The d-pad's key beside each while the
+-- d-pad is theirs (with the controller); only their names otherwise.
 function T.Buttons()
-    if not dock or not T.beats then return end
+    if not dock then return end
     local S = ns.TalkSpoken
-    local back, pause, nextB, all = unpack(dock.ours)
-    -- the d-pad's key beside each while the d-pad is theirs (with the controller); only their names otherwise
+    local voiced = (T.voiced and S and T.page) and true or false
+    Shown(dock, voiced)
+    if not voiced then return end
+    local back, pause, nextB = unpack(dock.ours)
     local keyed = T.dpadOwner == "ours"
     local function Label(b, key, text)
         local glyph = keyed and Glyph(key) or ""
         b.label:SetText(glyph ~= "" and (glyph .. " " .. text) or text)
     end
-    local paused
-    if T.voiced and S then paused = S.Paused() else paused = T.paused end
     Label(back, "PADDLEFT", L["Back"])
-    Label(pause, "PADDDOWN", paused and L["Resume"] or L["Pause"])
+    Label(pause, "PADDDOWN", S.Paused() and L["Resume"] or L["Pause"])
     Label(nextB, "PADDRIGHT", L["Next"])
-    Label(all, "PADDUP", L["Show all"])
-    if T.voiced and S then
-        Able(back, true)
-        Able(pause, true)
-        Able(nextB, true)
-        Able(all, not T.all and #T.beats > 1)
-        return
-    end
-    Able(back, T.beat > 1 or T.all)
-    Able(pause, not T.all and #T.beats > 1)
-    Able(nextB, not T.all)
-    Able(all, not T.all and #T.beats > 1)
 end
 
--- Each frame while a window is open: the scene fading in, the words' pace (or the voice's), your lips after
--- you answer, and where the game's cursor is
+-- The chosen answer's light, eased: its edge and pointer slide to it from the one before, its band fades in and
+-- its words are set in; with reduced motion, all at once
+function T.Glide(dt)
+    if not think then return end
+    local k = ns.Calm() and 1 or math.min(1, dt * T.GLIDE)
+    local sel, goal = think.sel, T.selGoal
+    if goal then
+        if not sel.y or not sel:IsShown() then sel.y = goal.y end            -- (from nothing: straight there)
+        sel.y = sel.y + (goal.y - sel.y) * k
+        if math.abs(goal.y - sel.y) < 0.5 then sel.y = goal.y end
+        sel:ClearAllPoints()
+        sel:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD - 8, sel.y)
+        sel:SetHeight(goal.h)
+        sel:Show()
+    else
+        sel:Hide()
+    end
+    for _, r in ipairs(T.rows) do
+        local want = (r.on and r.answer) and 1 or 0
+        if r.k ~= want then
+            r.k = r.k + (want - r.k) * k
+            if math.abs(want - r.k) < 0.03 then r.k = want end
+            r.text:SetPoint("LEFT", r, "LEFT", 32 + 6 * r.k, 0)
+            r.lit:SetAlpha(r.k)
+            for _, t in ipairs(r.lit.with or {}) do t:SetAlpha(r.k) end
+        end
+    end
+end
+
+-- Each frame while a window is open: the scene fading in, the words fading in, the voice, the lips, the
+-- selection's glide, the right stick's scroll, and where the game's cursor is
 function T.Tick(dt)
     if not T.page then return end
     if T.entering then
@@ -1237,6 +1446,7 @@ function T.Tick(dt)
         if T.youSay <= 0 then T.youSay = nil end
         Talking(stage.you, T.youSay ~= nil)
     end
+    T.t = (T.t or 0) + dt
     local S = ns.TalkSpoken
     local clip, progress = nil, nil
     if S and S.Voice then clip, progress = S.Voice() end
@@ -1247,33 +1457,17 @@ function T.Tick(dt)
     end
     if voiced then
         T.heard = true
-        if progress and not T.all and #T.beats > 1 then
-            -- the beat the voice is in: by how far through the words it is
-            local total, at = 0, 0
-            for _, b in ipairs(T.beats) do total = total + Letters(b) end
-            local want = progress * total
-            local beat = #T.beats
-            for i, b in ipairs(T.beats) do
-                at = at + Letters(b)
-                if want < at then beat = i; break end
-            end
-            if beat ~= T.beat then T.Go(beat) end
-        end
+        FollowVoice(progress, dt)
         T.Lips(Try(S.Speaking) and true or false)
-    elseif not T.all then
-        T.t = (T.t or 0) + dt
-        local hold = T.Hold(T.beats[T.beat] or "")
-        T.Lips(T.t < math.min(hold, 2.4))
-        if T.heard then
-            -- the voice is done: everything it said stays to be read
-            T.heard = false
-            if T.beat < #T.beats then T.Go(#T.beats) end
-        elseif not T.paused and T.t >= hold and T.beat < #T.beats then
-            T.Go(T.beat + 1)
-        end
     else
-        T.Lips(false)
+        if T.heard then
+            T.heard = false                     -- the voice is done: everything it said stays, all bright
+            FollowVoice(nil, dt)
+        end
+        T.Lips(T.t < T.LIPS)
     end
+    T.Glide(dt)
+    T.Stick(dt)
     T.Watch(dt)
     T.since = (T.since or 0) + dt
     if T.since >= T.LOOK then
@@ -1585,7 +1779,12 @@ function T.Match(cursor)
     local f = cursor
     for _ = 1, 4 do
         if type(f) ~= "table" then break end
-        if dock and rawequal(f, dock) then return "dock" end
+        if dock and rawequal(f, dock) then
+            for _, b in ipairs(dock.ours) do
+                if rawequal(b, cursor) then return "dock", b end
+            end
+            return "dock"
+        end
         f = Try(f.GetParent, f)
     end
     local key, key2 = KeyOf(cursor)
@@ -1655,27 +1854,50 @@ function T.Mirror(now)
     HidePointer(what == "answer" or what == "reward" or what == "other")
     T.ShowOther(what == "other" and which or nil)
     local pad = ns.IsGamepadUI and ns.IsGamepadUI()
+    -- the answer chosen (the game's cursor's, or the mouse's): lit, its words near white; the others a little
+    -- dimmer while one is
+    local chosen = T.hover or (what == "answer" and which) or nil
+    if chosen and not (T.rows[chosen] and T.rows[chosen].answer) then chosen = nil end
+    T.selGoal = nil
     for i, r in ipairs(T.rows) do
         local a = r.answer
+        r.on = (a and i == chosen) and true or false
         if a then
-            local on = T.hover == i or (what == "answer" and which == i)
-            local color = a.off and T.OFF or (on and T.LIT or (a.leave and T.GREY or T.THINKS))
-            r.text:SetTextColor(color[1], color[2], color[3])
-            Shown(r.lit, on and true or false)
-            r.key:SetText(pad and (on and Glyph("PAD1") or (a.leave and Glyph("PAD2")) or "") or "")
+            local color = a.off and T.OFF or (r.on and T.CHOSEN or (a.leave and T.GREY or T.THINKS))
+            r.text:SetTextColor(color[1], color[2], color[3], (chosen and not r.on) and T.DIM or 1)
+            r.icon:SetAlpha((chosen and not r.on) and T.DIM or 1)
+            Lit(r.lit, r.on)
+            if r.on then T.selGoal = { y = r.top or 0, h = r.h or T.RowH() } end
+            r.key:SetText(pad and (r.on and Glyph("PAD1") or (a.leave and Glyph("PAD2")) or "") or "")
         end
+    end
+    if now then T.Glide(0) end
+    -- the voice's buttons: lit the same way while the game's cursor or the mouse is on one
+    for _, b in ipairs(dock and dock.ours or {}) do
+        local on = (what == "dock" and rawequal(which, b)) or rawequal(T.mouseButton, b)
+        Lit(b.lit, on)
+        local c = on and T.CHOSEN or T.SAYS
+        b.label:SetTextColor(c[1], c[2], c[3])
     end
     local picked, complete = T.Picked(), T.CompleteAt()
     local under, hint
+    local anyOn = false
+    for _, it in ipairs(T.items) do
+        local rw = it.reward
+        it.on = rw and ((what == "reward" and rawequal(which, rw)) or (rawequal(T.mouseItem, it) and it:IsShown())) or false
+        if it.on then anyOn = true end
+    end
     for _, it in ipairs(T.items) do
         local rw = it.reward
         if rw then
             local cursorOn = what == "reward" and rawequal(which, rw)
-            local on = cursorOn or (rawequal(T.mouseItem, it) and it:IsShown())
+            local on = it.on
             local mine = (rw.choice and picked == rw.index) and true or false
-            Shown(it.lit, on and true or false)
+            Lit(it.lit, on)
             Shown(it.ring, mine)
             Shown(it.pick, mine)
+            Shown(it.tick, mine)
+            it:SetAlpha((anyOn and not on and not mine) and T.DIM or 1)
             if cursorOn then under = it end
             -- where a reward is chosen: what this press does, the first time and the second
             if on and rw.choice and complete then
@@ -1822,30 +2044,44 @@ end
 
 -- Give the game's window back as it was, and put ours away
 ---------------------------------------------------------------------------
--- The d-pad while the NPC is still speaking: left Back, right Next, up Show all, down Pause (Resume); with
--- Spoken voicing them, its voice (as our buttons). Once the words are all there (and Spoken is quiet) the d-pad
--- is the game's cursor's again, over the answers; a fight, the window closing, or mouse and keyboard give it
--- back at once.
+-- The d-pad while Spoken voices the NPC: left Back (the line before), right Next (skip it), down Pause (Resume),
+-- as the voice's buttons. With no voice it is the game's cursor's all through, over the answers: the words are
+-- all there at once, so there is nothing to page. A fight, a menu or pop-up of the game's (or a question of
+-- ours) opening, the window closing, or mouse and keyboard give it back at once; up is never taken.
 -- Taken by key bindings of our own while it is ours (ns.PadKeys), and watched besides (ns.KeyHeld): the game's
 -- own window navigation may come before an addon's bindings, and the debug report says which of the two heard
 -- each press. The left stick is watched too, to learn whether it moves the game's cursor over the answers on
--- this client (then the d-pad could stay ours all through).
+-- this client.
 ---------------------------------------------------------------------------
-T.DPAD = { PADDLEFT = "back", PADDRIGHT = "next", PADDUP = "all", PADDDOWN = "pause" }
-T.DPAD_KEYS = { "PADDLEFT", "PADDRIGHT", "PADDUP", "PADDDOWN" }
+T.DPAD = { PADDLEFT = "back", PADDRIGHT = "next", PADDDOWN = "pause" }
+T.DPAD_KEYS = { "PADDLEFT", "PADDRIGHT", "PADDDOWN" }
 T.DPAD_ECHO = 0.25             -- a press the binding took is not taken again as seen held this soon after
+T.GAME_POPUPS = { "DropDownList1", "DropDownList2", "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4",
+                  "GameMenuFrame" }
 
--- Whether the NPC is still speaking: words still to come (paused or not), the last ones still being read (their
--- reading time not yet over), or Spoken's voice still on them
+-- Whether Spoken's voice is on the NPC's words (speaking them, or paused in them)
 function T.Speaking()
     if not T.page then return false end
     local S = ns.TalkSpoken
     if T.voiced and S then
         if Try(S.Speaking) or Try(S.Paused) then return true end
     end
-    if T.all or not T.beats or #T.beats == 0 then return false end
-    if (T.beat or 1) < #T.beats then return true end
-    return (T.t or 0) < T.Hold(T.beats[#T.beats] or "")
+    return false
+end
+
+-- A menu or pop-up of the game's open (or a question of ours): what it is, or nil. While one is, the d-pad is
+-- left to the game: its menus come first.
+function T.GameBusy()
+    local menu = Game("Menu")
+    local man = type(menu) == "table" and type(menu.GetManager) == "function" and Try(menu.GetManager) or nil
+    if type(man) == "table" then
+        if ns.Yes(Try(man.IsAnyMenuOpen, man)) or type(Try(man.GetOpenMenu, man)) == "table" then return "a menu" end
+    end
+    for _, name in ipairs(T.GAME_POPUPS) do
+        if ns.ShownPlain(Game(name)) then return name end
+    end
+    if ns.Dialog and ns.Dialog.visible then return "a question of ours" end
+    return nil
 end
 
 -- Who has the d-pad: "ours" (the voice controls) or "the game's" (its cursor, over the answers)
@@ -1853,6 +2089,13 @@ function T.DPadOwner()
     if not T.page or not (ns.IsGamepadUI and ns.IsGamepadUI()) or ns.Yes(Call("InCombatLockdown")) then
         return "the game's"
     end
+    local busy = T.GameBusy()
+    if busy then
+        if busy ~= T.busy then T.Log("the d-pad left to the game: " .. busy .. " is open") end
+        T.busy = busy
+        return "the game's"
+    end
+    T.busy = nil
     return T.Speaking() and "ours" or "the game's"
 end
 
@@ -1868,7 +2111,6 @@ function T.DPad(key, how)
     T.Log(("d-pad %s (%s): %s"):format(key, how == "binding" and "by our binding" or "seen held", what))
     if what == "back" then T.Back()
     elseif what == "next" then T.Next()
-    elseif what == "all" then T.All()
     else T.Pause() end
     T.Buttons()
 end
@@ -1878,7 +2120,7 @@ function T.DPadLook(off)
     local owner = off and "the game's" or T.DPadOwner()
     if owner ~= T.dpadOwner then
         T.dpadOwner = owner
-        T.Log(owner == "ours" and "the d-pad: ours (Back, Next, Show all, Pause) while the NPC speaks"
+        T.Log(owner == "ours" and "the d-pad: ours (Back, Next, Pause) while Spoken voices the NPC"
               or "the d-pad: the game's cursor's, over the answers")
         T.Buttons()
     end
@@ -1929,7 +2171,7 @@ function T.DescribeDPad()
     local stick = (T.stickPushed or 0) == 0 and "not pushed yet"
         or ("pushed %d times, the game's cursor moved with it %d"):format(T.stickPushed, T.stickMoved or 0)
     return ("the d-pad: %s; its presses heard %d by our binding, %d seen held; left stick %s"):format(
-        T.dpadOwner == "ours" and "ours (Back, Next, Show all, Pause) while the NPC speaks"
+        T.dpadOwner == "ours" and "ours (Back, Next, Pause) while Spoken voices the NPC"
             or "the game's cursor's, over the answers", h.binding or 0, h.held or 0, stick)
 end
 
@@ -1947,7 +2189,9 @@ function T.GiveBack()
     T.HidePointer(false)
     T.Preview(nil)
     T.ShowOther(nil)
-    T.mouseItem = nil
+    T.mouseItem, T.mouseButton, T.selGoal = nil, nil, nil
+    if think then think.sel:Hide() end
+    if say then say.more:Hide() end
     T.DPadLook(true)
     T.press, T.cursor, T.onWhat, T.onWhich = nil, nil, nil, nil
     T.held = {}
@@ -1985,9 +2229,8 @@ function T.Open(kind, window)
     T.Preview(nil)                                      -- (the rewards are read anew: a preview shown is of the old)
     T.page, T.window = page, window
     if not same then
-        T.beats = T.Beats(page.text)
-        if #T.beats == 0 then T.beats = { "" } end
-        T.beat, T.t, T.all, T.paused, T.choice, T.heard = 1, 0, false, false, nil, false
+        T.parts = T.Parts(page.text)
+        T.t, T.choice, T.heard, T.upto, T.scroll, T.scrolledAt = 0, nil, false, nil, 0, nil
         T.opened = T.opened + 1
     end
     -- the game's window: invisible, the mouse kept off it; ours over it
@@ -2011,8 +2254,7 @@ function T.Open(kind, window)
     dock:SetFrameLevel(40)
     dock:ClearAllPoints()
     dock:SetPoint("TOPRIGHT", say, "BOTTOMRIGHT", 0, -5)
-    dock:Show()
-    T.ShowBeat(not same)
+    T.ShowWords(not same)
     T.Buttons()
     T.Warn("")
     return true
@@ -2063,16 +2305,26 @@ local function OnEvent(_, event)
     driver:Show()
 end
 
+-- The words, for the debug report: how many sentences, whether they all fit, and who scrolled them
+function T.WordsReport()
+    if not T.page then return "no words" end
+    local n = T.Count(T.parts)
+    local sc = T.scrolled or {}
+    if (T.scrollMax or 0) <= 0 then return ("%d sentences, all in sight"):format(n) end
+    return ("%d sentences, %d tall in a view of %d, scrolled %d (by the mouse %d, the right stick %d)"):format(
+        n, T.wordsTall or 0, T.viewTall or 0, T.scroll or 0, sc.mouse or 0, sc.stick or 0)
+end
+
 function T.Describe()
     local seen = {}
     for k in pairs(T.seen) do seen[#seen + 1] = k end
     table.sort(seen)
     local S = ns.TalkSpoken
     local cast = T.cast or {}
-    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), beat %s of %s%s; figures: you %s, NPC %s, party %d; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
+    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), %s%s; figures: you %s, NPC %s, party %d; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
         tostring(T.running), T.opened, T.answered or 0, T.broken or 0, T.page and T.page.kind or "no",
-        T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", tostring(T.beat or "-"),
-        tostring(T.beats and #T.beats or "-"), T.voiced and ", voiced" or "",
+        T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
+        T.voiced and ", voiced" or "",
         cast.you or "none", cast.npc or "none", cast.party or 0,
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")

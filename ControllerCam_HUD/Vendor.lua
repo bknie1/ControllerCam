@@ -1522,8 +1522,8 @@ local function MaterialsList(anchor)
         b:Show()
     end
     for i = #rows + 1, #list.rows do list.rows[i]:Hide(); list.rows[i].run = nil end
-    local function Key(key) return ns.KeyText and ns.KeyText(key) or key end
-    list.keysHint:SetText(("%s %s     %s %s"):format(Key("PAD1"), L["Choose"], Key("PAD2"), L["Close"]))
+    ns.Hints(list.keysHint, { { "PAD1", L["Choose"], mouse = false }, { "PAD2", L["Close"] } },  -- (a row is clicked)
+        function(key) V:MaterialsPad(key) end, "     ")
     list.count = #rows
     Pick(list, nil)
     Walk(list, 1)                                          -- on the first that does something

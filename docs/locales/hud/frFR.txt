@@ -3,6 +3,7 @@ activé
 désactivé
 utilisation:
 Les changements s'appliquent à la fin du combat.
+L'interface a changé en combat : le HUD suivra dès qu'il sera terminé.
 %s n'est pas installé : le dossier %s n'est pas dans votre dossier AddOns.
 %s est désactivé dans la liste des AddOns du jeu : cochez %s pour l'utiliser.
 %s n'a pas pu être chargé : le jeu l'a refusé (%s).
@@ -56,7 +57,7 @@ chaque fenêtre que le HUD améliore a quelqu'un pour vous aider, avec son portr
 Les histoires dont votre personnage se souvient
 votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée lui revient, traverse l'écran et laisse une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Un combat écarte l'histoire, qui reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée
 Temps de lecture
-combien de temps ce que ton personnage dit et pense, les histoires et la conversation de quête restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
+combien de temps ce que ton personnage dit et pense et les histoires restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
 Dégager l'écran pour les histoires
 pendant qu'une histoire est racontée, hors combat, la liste de quêtes, les cadres de ton groupe et le tien s'effacent pour laisser à l'histoire toute la largeur de l'écran. Tout revient d'un coup quand l'histoire se termine ou qu'un combat commence. Ta cible, un sort en cours et les barres restent
 Entendu en chemin
@@ -78,7 +79,7 @@ le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur u
 Entrées de donjon
 une icône sur la carte de la zone à l'entrée de chaque donjon ; un clic dessus montre la carte du donjon. Une entrée est connue une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu lui-même dit où elle se trouve
 Dialogue de quête (expérimental)
-parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous ses paroles quelques phrases à la fois, ce que demande la quête, ses récompenses et vos réponses. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles et les boutons de lecture la pilotent ; réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
+parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et ses boutons et la croix directionnelle la pilotent ; réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
@@ -282,6 +283,8 @@ ce qu'il donne fait encore monter une compétence
 transformé en %s
 %d%% de chances de vente
 Coût
+un marchand le vend %s
+il n'y a que les vôtres
 vieux prix
 sous le plus bas
 au-dessus du plus bas
@@ -293,9 +296,10 @@ presque rien en vente
 prix en hausse
 prix en baisse
 prix qui sautent
+tenu par le prix du marchand
 les tiens se sont déjà vendus ici
 les tiens sont restés invendus
-tenu par le prix du marchand
+%d enchères vendues sur %d
 Hôtel des ventes
 cette spécialisation
 %s (autre spécialisation)
@@ -311,6 +315,7 @@ dans l'un de vos ensembles d'équipement
 vaut %s à l'hôtel des ventes
 plus que ce qu'il vaut à porter
 vous avez choisi de le garder
+marqué par vous pour l'hôtel des ventes
 votre seul outil de ce type
 une amélioration pour une autre de vos spécialisations
 vous le portez
@@ -322,12 +327,14 @@ Amélioration pour %s
 le meilleur de son type que vous portez
 gardé: rien ne dit que c'est de la camelote
 pourrait rapporter %s à l'hôtel des ventes
+il n'y a que les vôtres: au prix des vôtres, jamais en dessous
 5% en dessous du plus bas, pour une vente rapide
 le marché est exceptionnellement bas aujourd'hui : prix proche de l'habituel, pour attendre les acheteurs
 juste en dessous du plus bas : peu sont en vente, cela devrait se vendre
 un peu en dessous du plus bas : beaucoup sont en vente
 pas de prix récents : à partir du prix habituel (lisez l'hôtel des ventes pour ceux du jour)
 maintenu au-dessus de ce que paie un marchand
+un marchand le vend %s: un peu en dessous
 Hôtel des ventes lu : %d prix notés.
 L'hôtel des ventes pourra être relu dans %d minutes.
 L'hôtel des ventes ne peut pas être lu d'un coup pour le moment.
@@ -445,6 +452,8 @@ montrer chaque animation de barre d'incantation une fois, sur votre barre
 montre une fois les animations d'incantation propres aux techniques principales, sur votre barre
 Interrompu
 Probable :
+Votre barre d'incantation suit celle du jeu, qui est attachée au cadre du joueur dans cette disposition : sélectionnez-la ici, décochez Verrouiller sur le cadre du joueur, puis faites-la glisser. La nôtre la suit.
+Votre barre d'incantation suit celle du jeu : faites glisser celle-ci ici et la nôtre la suit.
 Montée du lancement
 votre barre de lancement brille plus fort à mesure que le sort se charge et éclate à l'impact
 Compteur de sorts enchaînés
@@ -454,7 +463,7 @@ pendant que vous incantez, jusqu'à trois icônes au-dessus de l'extrémité dro
 Flotteur de pêche
 pendant la pêche, un flotteur ondule sur votre barre de lancement et indique ce qui risque de mordre ici
 Barre d'incantation
-notre barre d'incantation à la place de celle du jeu (elle reste là où le mode Édition place celle du jeu)
+notre barre d'incantation à la place de celle du jeu. Pour la déplacer, ouvrez le mode Édition (Menu du jeu > Mode Édition) et faites glisser la barre d'incantation du jeu : la nôtre se place là où elle est, à la manette comme à la souris et au clavier
 Taille de la barre d'incantation
 la taille à laquelle votre barre d'incantation est dessinée, avec le bouchon de pêche et tout ce qui s'y joue
 Barre d'incantation à côté des barres verticales
@@ -604,6 +613,28 @@ Membre du groupe
 Tout le groupe
 Montrer les quêtes partagées par votre groupe
 en groupe, une quête que quelqu'un d'autre suit aussi est signalée : les noms à côté dans la liste des quêtes, aux couleurs de classe, et dans le journal de quêtes un carré de la couleur de chacun devant son nom
+Aucun emplacement libre sur vos barres de manette. La macro « Quest Item » est dans vos macros : placez-la où vous voulez.
+Ce jeu n'a pas de barres de manette ici. Cliquez sur l'objet de quête, ou attribuez-lui une touche dans les raccourcis clavier du jeu.
+Plus de place pour une autre macro : l'objet de quête n'a pas de bouton sur votre barre.
+Vos barres ne peuvent pas être modifiées en combat. Réessayez après.
+Posez d'abord ce que vous tenez.
+Le jeu n'a pas voulu placer la macro « Quest Item » sur votre barre.
+L'objet de quête est sur votre barre, page %d : %s.
+L'objet de quête est déjà sur votre barre, page %d : %s.
+Clic droit : l'objet de quête suivant
+Objet de quête : %s utilise %s, sur votre cible quand il en faut une. C'est un bouton de votre barre de manette, il marche donc aussi en combat.
+Objet de quête : cliquez sur %s au-dessus de vos barres pour l'utiliser, sur votre cible quand il en faut une. Ou attribuez-lui une touche dans les raccourcis clavier du jeu.
+Pour passer de l'un à l'autre : clic droit dessus, ou attribuez une touche à Objet de quête suivant dans les raccourcis clavier du jeu.
+L'objet de quête changera après le combat : le jeu ne laisse pas un bouton changer pendant un combat.
+Aucun objet de quête dans vos sacs pour l'instant.
+Objet de quête actuel : %s (%s).
+Objet de quête suivant
+Utiliser l'objet de quête affiché au-dessus de vos barres
+Bouton d'objet de quête
+l'objet qu'une de vos quêtes vous demande d'utiliser (sur des sangliers, par exemple) se place au-dessus de vos barres avec la touche qui l'utilise ; s'il y en a plusieurs, la quête suivie ou celle qui nomme votre cible passe en premier
+Objet de quête sur votre barre de manette
+une fois par personnage, une macro « Quest Item » va dans le premier emplacement libre de vos barres de manette, pour que l'objet marche d'une pression, en combat aussi ; rien n'est déplacé ni écrasé, et si vous la retirez, elle ne revient pas (/cchud questitem bar la remet)
+l'objet de quête au-dessus de vos barres : passer au suivant, ou mettre son bouton sur votre barre de manette
 Pas en combat.
 Ce client n'a pas de barres de manette.
 Ce client ne permet pas aux addons de le modifier ; utilisez le mode Édition.
@@ -704,7 +735,7 @@ Rappel d'eau au début d'un vol
 un vol est une pause naturelle : le rappel pour boire de l'eau vient quand un vol commence, sauf si le dernier date de peu
 montrer le rappel pour boire de l'eau
 Restyler les cadres du jeu
-infobulles, bonus, suivi de quêtes, minicarte, barre d'expérience, onglets du chat et barres de manette dans le style du HUD (l'interface à la souris garde celle du jeu)
+infobulles, bonus, suivi de quêtes, minicarte, barre d'expérience, onglets du chat et barres de manette dans le style du HUD (les barres d'action de l'interface souris et clavier gardent celui du jeu)
 Taille de la barre d'expérience
 la taille des barres d'expérience et de réputation lorsqu'elles sont restylées, en pourcentage
 Infobulles
@@ -785,9 +816,12 @@ La disposition du jeu est maintenant '%s'.
 La disposition du jeu est restée telle quelle.
 vos réglages sous forme d'une ligne de texte, à garder ou partager
 reprend les réglages d'une ligne de texte créée par /cchud export
-Le HUD est actif tant que l'interface manette est utilisée. Ses options : Options > AddOns > ControllerCam > HUD, ou /cchud.
+Le HUD est actif, à la manette comme à la souris et au clavier. Ses options : Options > AddOns > ControllerCam > HUD, ou /cchud.
 Caméra seule : le HUD reste au repos et l'interface du jeu est comme avant. /cchud on l'active.
 Le jeu n'a plus de place pour une autre de vos dispositions, donc '%s' n'a pas été ajoutée. Vos dispositions sont conservées : supprimez-en une dans le mode Édition, puis /cchud setup.
+'%s' a aussi été ajoutée, pour l'interface manette. Le jeu garde une disposition pour chaque interface et passe de l'une à l'autre tout seul : choisissez-la une fois dans le mode Édition pendant que vous jouez à la manette.
+'%s' a aussi été ajoutée, pour la souris et le clavier. Le jeu garde une disposition pour chaque interface et passe de l'une à l'autre tout seul : choisissez-la une fois dans le mode Édition pendant que vous jouez à la souris et au clavier.
+Avec cette interface, le jeu utilise sa propre disposition. '%s' est dans la liste ici : Menu du jeu > Mode Édition > Disposition. Le jeu retient une disposition pour la manette et une pour la souris et le clavier.
 Préparer aussi l'écran pour la manette ? Cela ajoute une disposition nommée CCHUD au mode Édition du jeu, à choisir là-bas : elle place les rangées de temps de recharge sous la cible, à l'écart des boutons de la manette. Vos propres dispositions sont conservées (/cchud setup le propose de nouveau).
 Préparer
 Pas maintenant
@@ -824,7 +858,7 @@ Le panneau d'options n'est pas disponible dans ce client.
 Activé
 tout le HUD; désactivé rend ses propres cadres au jeu
 Aussi dans l'interface souris et clavier
-normalement, le HUD ne fonctionne que lorsque l'interface manette est utilisée
+à la souris et au clavier, les cadres, barres de noms, alertes et fenêtres du HUD sont les mêmes qu'à la manette ; seules les barres d'action sont celles du jeu. Désactivé : le HUD s'efface tant que l'interface manette est désactivée
 Mettre de côté les cadres du jeu
 masquer les cadres du joueur, de la cible et de la focalisation du jeu tant que les nôtres sont affichés
 Fenêtre de discussion en haut à gauche
@@ -934,6 +968,7 @@ Canaux
 Filtres
 Messages d'erreur
 Liste de quêtes
+Objets de quête
 Progression des quêtes
 Liste à farmer
 Dialogues
@@ -1444,6 +1479,12 @@ Boss
 Donjon
 Champ de bataille
 Arène
+De l'encre renversée a effacé ce passage.
+Quelqu'un a gribouillé sur ce passage et dessiné un murloc dans la marge.
+Ce passage est trop taché pour être lu, comme s'il avait été écrit sous la pluie.
+Une trace de tasse de thé recouvre ce passage.
+Ce passage est scellé à la cire, pour être ouvert plus tard.
+Les pages sont collées ici. Mieux vaut ne pas demander avec quoi.
 Niveau ??
 Niveau %d
 Niveau %d à %d
@@ -1469,6 +1510,7 @@ Portait, sur %d que vous avez fouillées : %s
 Pris sur son corps : %s
 Vue pour la dernière fois
 Où elle vit
+%s lit la suite de leur histoire.
 Connues : %d, dont %d entièrement
 Affiché : %s
 tout
@@ -1527,11 +1569,14 @@ pris par vous
 D'après ce qu'on dit : ce que les récolteurs racontent du vieux monde. Ce que vous prenez vous-même le corrige.
 Où
 Page
+Clique sur la page pour la tourner, clic droit pour revenir
 Ce que vous avez croisé : %d
 Rien à montrer ici pour l'instant.
 Plus loin
 Lettre
 Afficher : %s
+Portrait
+Détails
 Par prix
 Activez d'abord la liste de récolte dans les options du HUD.
 Le guide de terrain n'a rien à ce nom.
@@ -1541,15 +1586,13 @@ le guide de terrain s'ouvre sur tout l'écran, dessiné en plus grand ; désacti
 Texte du guide de terrain en plein écran
 de combien le texte, les lignes et les icônes du guide de terrain sont agrandis quand il remplit l'écran, en pourcentage de leur taille en fenêtre
 Apparence du guide de terrain
-un livre : le parchemin du grimoire du jeu à l'encre sombre, comme son journal et son grimoire ; ou la page sombre du HUD
+un livre : le parchemin du grimoire du jeu autour d'un panneau brun foncé, comme ses fenêtres de maître ; ou la page sombre du HUD
 Taille du guide de terrain
 la taille à laquelle le guide de terrain est dessiné, en pourcentage de l'échelle d'interface du jeu (100 est la taille des fenêtres du jeu)
 ouvrir ou fermer le guide de terrain : les créatures rencontrées, les lieux parcourus, chaque poisson, herbe, minerai et cuir, où le trouver et ce qu'il rapporte, et ce qui vaut votre temps ; avec un morceau de nom, il s'ouvre sur cet objet, cette créature ou ce lieu
 Aucun emplacement libre sur vos barres de manette. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
 Ce jeu n'a pas de barres de manette pour le Guide de terrain. Sa macro ou son raccourci l'ouvre.
 Plus de place pour une autre macro : le Guide de terrain n'a pas encore de bouton.
-Vos barres ne peuvent pas être modifiées en combat. Réessayez après.
-Posez d'abord ce que vous tenez.
 Le jeu n'a pas voulu placer le Guide de terrain sur votre barre.
 Le Guide de terrain est sur votre barre, page %d : %s.
 Le Guide de terrain est déjà sur votre barre, page %d : %s.
@@ -1585,6 +1628,10 @@ Profondeurs de Brassenoire
 Gnomeregan
 Kraal de Tranchebauge
 Monastère Écarlate
+Cimetière
+Bibliothèque
+Armurerie
+Cathédrale
 Souilles de Tranchebauge
 Uldaman
 Zul'Farrak
@@ -1601,21 +1648,104 @@ Stratholme
 Repaire d'Onyxia
 Ailleurs
 Étage %d
-Carte de %s, %s
 La carte du jeu lui-même
 Carte du monde
 Donjons
 Dans le guide de l'aventurier du jeu
 Vu tomber %d fois
 Pas encore vu tomber
-Quête %d
+Quêtes
+Aucune connue pour l'instant. Les quêtes que vous prenez pour ce donjon s'affichent ici.
+Dans votre journal de quêtes
+Prête à rendre
+À rendre à %s
+Pas encore prise
+Après %s
+À partir du niveau %d
+Terminées : %d
 Boss
 Rien vu tomber pour l'instant
-Quêtes
 Tous les donjons
+Ce continent
+Cette zone
+Aucun donjon dans cette zone.
+Aucun donjon ici.
+Aucune quête connue pour l'instant.
+Quêtes : %d dans votre journal, %d pas encore acceptées
+Masquer le journal
+Journal du donjon
+Aile
+Niveau
+Marquer la quête suivante
 Cliquez pour voir sa carte
 Donjons dans la liste de cartes du jeu (expérimental)
 expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste qu'ouvre chaque étape du chemin de la carte du monde, sous ses zones (celle de Kalimdor montre alors aussi ses donjons). Attend que vous ayez ouvert une de ces listes une fois avec le HUD chargé. Si le jeu se met à refuser des choses après usage, désactivez-le et signalez-le
+Quête %d
+Commence par un objet : %s
+De %s, %s
+De %s
+Commence à %s
+On ne sait pas encore où elle commence
+Tout : %s
+sous le prix d'un marchand (%s)
+pas encore de prix habituel
+%d%% sous son prix habituel
+%d%% au-dessus de son prix habituel
+environ son prix habituel
+%d sortes
+dès
+%d en vente
+les vôtres aussi
+la vôtre
+pièce
+encore %s
+offre %s
+vous êtes le meilleur enchérisseur
+offre seule
+Quantité
+Achat immédiat à l'unité
+Jusqu'à ce prix
+Achat immédiat
+Offre suivante minimale
+Temps restant
+Celle-ci est à vous : l'hôtel ne vous vend pas les vôtres.
+Un marchand le vend %s, pas plus qu'ici : achetez-le là-bas.
+Un marchand en donne %s, plus qu'il ne coûte ici : acheté ici et revendu à un marchand, il rapporte la différence.
+Il coûte %d%% de moins que ses %s habituels : bon moment pour acheter, si vous en avez besoin.
+Il coûte %d%% de plus que ses %s habituels : n'achetez que si vous en avez besoin maintenant ; il est d'habitude moins cher.
+Environ ses %s habituels : un prix correct.
+Pas encore de prix habituel : le Marché l'apprend chaque jour où vous lisez les prix de l'hôtel.
+A montre toutes ses enchères, la moins chère d'abord.
+L'hôtel vous vend d'abord les moins chers : choisissez combien avec la croix ; il annonce le prix avant que vous payiez.
+A l'achète tout de suite. X enchérit à la place : il est à vous si personne ne surenchérit avant la fin.
+Offres seulement : il est à vous si personne ne surenchérit avant la fin.
+L'hôtel des ventes de ce client ne peut pas être parcouru d'ici.
+Choisissez un type de marchandise, ou appuyez sur Y pour chercher par nom.
+%s : choisissez un type, ou la première ligne pour tout.
+Interrogation de l'hôtel...
+Rien de cela n'est en vente.
+%d trouvés, les moins chers d'abord.
+D'autres en descendant.
+Il n'y en a plus en vente.
+%s : %d en vente, les moins chers d'abord.
+Chercher
+Demande du prix à l'hôtel...
+Ne pas acheter
+Vous avez %s : pas assez.
+Le prix a monté depuis la lecture de la liste : il était de %s.
+Acheter %d %s pour %s ?
+%s l'unité. Il vous arrive par courrier.
+Acheter
+Acheter %s pour %s ?
+Il vous arrive par courrier.
+Enchérir
+Ne pas enchérir
+Enchérir %s sur %s ?
+Si personne ne surenchérit avant la fin, il vous arrive par courrier ; sinon, votre argent revient par courrier.
+L'achat n'a pas abouti : la liste est relue.
+Ils sont partis ou le prix a changé : la liste est relue.
+Acheté : il vous arrive par courrier.
+Votre offre est placée : si personne ne surenchérit, il vous arrive par courrier.
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)
@@ -1627,13 +1757,15 @@ Un peu un pari (%d%%)
 Pourrait traîner un moment (%d%%)
 Je ne compterais pas dessus (%d%%)
 Mal parti, l'ami (%d%%)
+un marchand paie autant
+un marchand paie %s; ici %s après la commission
 +%s de plus qu'un marchand
 pas encore de prix connu
-un marchand paie autant
 mettez en vente les %d que vous portez
 aucun sur vous : fabriquez-en, %s pièce après les matériaux
 aucun sur vous : récoltez-en d'autres
-%d enchères vendues sur %d
+Trop tôt pour le dire
+aucune n'est encore terminée
 environ %s gagnés
 À vendre encore
 Se vend lentement
@@ -1641,7 +1773,6 @@ demandez moins, ou mettez-en moins à la fois
 À ne plus mettre en vente
 les dépôts coûtent plus que ce que ça rapporte
 le reste est peut-être encore en vente
-Trop tôt pour le dire
 Le Courtier
 Marché
 chaque pièce comptée, l'ami
@@ -1659,7 +1790,6 @@ lu %s
 Habituel
 7 jours : de %s à %s
 En vente : %d enchères, %d objets
-pièce
 %s pièce, %s pour les %d
 Vous avez mis %d en vente ici, %d enchères vendues
 Aucun prix connu : lisez d'abord l'hôtel des ventes.
@@ -1696,22 +1826,81 @@ Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le M
 Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.
 Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.
 Environ %s gagnés en tout.
+Mise en vente de %s : choisissez le prix, la quantité et la durée ; A la met en vente.
 Rien mis en vente d'ici pour l'instant.
+Aucune de vos enchères n'est en vente, et vous n'avez aucune offre.
 aucune donnée
 Vente rapide
 Patient
 Lire tous les prix
 Masquer le gardé
 Montrer le gardé
-Vos sacs
-Vos ventes
+Pages
 Ligne
 Bougies
+Démarquer
+Marquer à vendre
+Annuler l'enchère
+Relire
 Poster
 %d sur %d
 Poster %d sur %d à %s l'unité
 Poster %d pour %s
 Mettre les %d en vente pour %s
+Prix par 10%
+Prix suggéré
+Vendue
+l'argent arrive par courrier
+sous-cotée : %s
+les vôtres sont les moins chères
+surenchérie
+votre offre
+Achat immédiat au total
+Offre la plus haute
+Autre vendeur le moins cher
+Votre offre
+Meilleur enchérisseur
+vous
+quelqu'un d'autre
+Vendu. L'argent arrive dans votre boîte aux lettres, moins la part de l'hôtel ; rien à faire ici.
+Un autre vendeur demande %s, moins que vos %s, et les acheteurs prennent d'abord le moins cher. Annulez et remettez-la en vente sous son prix si cela vaut la caution perdue ; ou attendez, et la vôtre partira une fois les siennes vendues.
+Les vôtres sont les moins chères, les acheteurs les voient en premier : laissez-les.
+Aucun prix d'un autre vendeur lu : lisez tous les prix (LB) pour voir si quelqu'un demande moins.
+Vous êtes le meilleur enchérisseur : si personne ne surenchérit avant la fin, l'objet vous arrive par courrier.
+Quelqu'un a offert plus, votre argent revient par courrier. N'enchérissez à nouveau que si cela en vaut encore la peine.
+Votre offre tient jusqu'à une surenchère ou la fin de l'enchère.
+L'hôtel des ventes de ce client ne peut pas lister vos enchères ici.
+Lecture de vos enchères...
+Vos enchères : %d en vente, %d vendues. Vos offres : %d.
+Sous-cotées par un autre vendeur : %d.
+La garder
+Annuler coûte %s.
+Annuler votre enchère de %s ?
+L'objet vous revient par courrier ; la caution n'est pas rendue.
+Annulée : l'objet revient par courrier.
+Votre prix
+Au total
+Durée
+Caution
+Part de l'hôtel
+Vous touchez si elle se vend
+Un marchand paie
+Chance de vente
+Sous l'autre vendeur le moins cher (%s) : les acheteurs voient la vôtre d'abord.
+Le même que l'autre vendeur le moins cher : les acheteurs prennent l'un ou l'autre.
+Au-dessus de l'autre vendeur le moins cher (%s) : la vôtre partira après les siennes, si les acheteurs attendent jusque-là.
+Seules les vôtres sont en vente : personne ne le vend moins cher, mais peu d'acheteurs le cherchent.
+Aucun prix d'un autre vendeur lu : lisez d'abord tous les prix, dans vos sacs.
+Après la part de l'hôtel, vous ne touchez pas plus qu'un marchand ne paie (%s l'unité) : le marchand est le meilleur acheteur.
+Un marchand le vend %s : peu paient plus ici.
+La caution, %s, revient si elle se vend et est perdue sinon.
+Suggéré : %s (%s).
+Voir ses enchères
+Acheter %d pour %s
+Acheter pour %s
+Enchérir %s
+%s: n'est plus marqué pour l'hôtel des ventes
+%s: marqué à vendre à l'hôtel des ventes
 Ce client ne permet pas de poster à l'hôtel des ventes depuis ici.
 %d posté pour %s.
 Marché à l'hôtel des ventes : ouvrir / fermer
@@ -1719,6 +1908,8 @@ Salut du commissaire-priseur au Marché
 un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, à l'ouverture du Marché ; désactivé : il s'ouvre en silence
 Marché : montrer ce que vous gardez
 le Marché liste aussi ce que vous gardez : ce dont vos métiers apprennent encore ou qu'ils transforment en quelque chose de plus cher, et ce que vous avez marqué à garder ; désactivé : seulement ce que vous vendriez
+Le Marché s'ouvre avec l'hôtel des ventes
+le Marché s'ouvre par-dessus la fenêtre de l'hôtel des ventes, qui reste ouverte dessous (ses onglets vous y ramènent) ; désactivé : l'hôtel s'ouvre comme dans le jeu, avec le Marché en onglet
 Marché : graphique des prix en bougies
 le graphique des prix du Marché est une bougie pour chaque jour où vous êtes passé à l'hôtel des ventes, les 14 derniers (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours
 Marché : bandeau des cours
@@ -1818,11 +2009,12 @@ ou
 Récolter %s
 jusqu'à x%d
 jusqu'à %d
-Masquer
+Clique sur une entrée pour la farmer.
+Tout farmer
 Le plan
 Farmer ceci
-Tout farmer
 Avec la banque
+Masquer
 Utiliser le plan
 deux fois pour masquer
 Rien à essayer ici.
@@ -1839,6 +2031,7 @@ Liste à farmer : %s, %d voulu(s).
 À farmer
 %d de plus
 Rien à farmer pour l'instant.
+Clique sur une entrée pour la choisir.
 Une pile de plus
 Retirer
 Vider
@@ -2307,8 +2500,10 @@ Choisissez d'abord votre récompense.
 Actuellement équipé
 Pause
 Suivant
-Objectifs de la quête
 %d points d'expérience
+Objectifs de la quête
+Suite plus bas : stick droit
+Suite plus bas : molette de la souris
 Reprendre
 Appuie de nouveau sur %s pour terminer la quête.
 Clique de nouveau pour terminer la quête.
@@ -2333,9 +2528,9 @@ Les %d pièces
 %d pièces sur %d
 Manque : %s
 Pas encore d'ensemble complet. %s affiche tous vos ensembles.
+Tous les ensembles
 Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.
 Annuler
-Tous les ensembles
 Ensembles complets
 Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.
 Supprimer

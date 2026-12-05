@@ -128,12 +128,6 @@ end
 local frame
 local WIDTH, ROW = 210, 18
 
-local function KeyName(key)
-    if ns.KeyText then return ns.KeyText(key) end                  -- (your controller's own icons: PadIcons.lua)
-    local text = GetBindingText and GetBindingText(key) or key
-    return (type(text) == "string" and text ~= "") and text or key
-end
-
 local function Icon(id)
     if C_Item and C_Item.GetItemIconByID then
         local ok, found = pcall(C_Item.GetItemIconByID, id)
@@ -172,6 +166,10 @@ local function Build()
         r.name:SetPoint("RIGHT", r, "RIGHT", -52, 0)
         r.have = ns.FontString(r, 9, "RIGHT")
         r.have:SetPoint("RIGHT", r, "RIGHT", -3, 0)
+        -- with the mouse, while the list is managed, a click chooses the entry (it lets clicks through otherwise)
+        r:SetScript("OnMouseUp", ns.Protect(function(self)
+            if F.managing and self.at then F.index = self.at; F:Refresh() end
+        end))
         F.rows[i] = r
     end
     frame.more = ns.FontString(frame, 8, "LEFT")
@@ -266,6 +264,8 @@ function F:Refresh()
             r.have:SetText(("%d/%d"):format(math.min(e.have, 9999), e.need))
             if e.done then r.have:SetTextColor(0.49, 0.84, 0.56) else r.have:SetTextColor(unpack(C.text)) end
             if self.managing and top + i - 1 == self.index then r.hl:Show() else r.hl:Hide() end
+            r.at = top + i - 1
+            r:EnableMouse(self.managing and not ns.IsGamepadUI())
             r:Show()
         else
             r:Hide()
@@ -281,11 +281,12 @@ function F:Refresh()
     frame.hint:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, y - 4)
     frame.hint:SetWidth(WIDTH - 16)
     if self.managing then
-        frame.hint:SetText(("%s %s  %s %s  %s %s  %s %s"):format(KeyName("PAD1"), L["A stack more"], KeyName("PAD3"),
-            L["Take off"], KeyName("PAD4"), L["Clear"], KeyName("PAD2"), L["Done"]))
+        ns.Hints(frame.hint, { { nil, L["Click an entry to choose it."], pad = false }, { "PAD1", L["A stack more"] },
+            { "PAD3", L["Take off"] }, { "PAD4", L["Clear"] }, { "PAD2", L["Done"] } }, F.Press, "  ")
         frame.hint:Show()
         y = y - 30
     else
+        ns.Hints(frame.hint, {}, F.Press)                     -- (the words to click go with it)
         frame.hint:Hide()
     end
     frame:SetHeight(-y + 6)
@@ -313,6 +314,9 @@ ns.Dialog.Define("CCHUD_FARM_CLEAR", {
     OnAccept = function() F.Clear(); if F.managing and F.keys then F.keys:Set(true) end end,
     OnCancel = function() if F.managing and F.keys then F.keys:Set(true) end end,
 })
+
+-- A hint clicked with the mouse: what its button does (ns.Hints, PadIcons.lua)
+function F.Press(key) F:Pad(key) end
 
 function F:Pad(key)
     if not self.managing then return false end

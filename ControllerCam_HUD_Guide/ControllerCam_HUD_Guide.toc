@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: ControllerCam HUD: Field guide
+## Title: ControllerCam HUD: Field Guide
 ## Notes: The field guide: a journal of what you learn by playing. The creatures you fight, the places you walk, fish, herbs, ore and hides, where each is found, what each pays, and what is worth your time. Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
 ## Version: 1.6.12

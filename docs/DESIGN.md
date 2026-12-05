@@ -41,14 +41,19 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
    something, that setting is the only one. A switch of ours flips the game's setting (so its menus always
    agree), and we never force on something the player turned off there. Our frames move in Edit Mode like
    the game's own.
-9. **Follows the Gamepad UI switch.** Our elements show while `InputDeviceInterfaceStyle` is 1 and the game's
-   own show otherwise, so both look right when InputSwap flips between them. InputSwap stays a separate
-   addon; this design only reads the setting it controls. One answer says which interface is in use
-   (`ns.InputMode()`, the game's `C_InputInterfaceStyle` first), and a switch made in the game's own settings,
-   with no reload, is followed at once (Core.lua). Where the HUD runs with mouse and keyboard too ("always"),
-   nothing waits on a controller's button: the controller's games are not offered, the gamepad bars and wheels
-   are the game's, prompts name keys and are clicked (one-button fishing), and the screen layout offered is
-   CCHUD (Mouse/Keyboard), the game's own Modern layout with CCHUD's cooldown rows.
+9. **The same HUD with a controller and with mouse and keyboard.** Only the bars change hands: the gamepad
+   bars (and what dresses or fills them: slim bars, wheels, the stance bar, the guide's macro) in the Gamepad
+   UI, the game's own action bars with mouse and keyboard. Unit and party frames, nameplates, the cast bar,
+   alerts, cooldown callouts, stories and every window are the same in both ("Also in the mouse & keyboard
+   UI", on to begin with since save version 19; off, the HUD steps aside while the Gamepad UI is off).
+   InputSwap stays a separate addon; this design only reads the setting it controls. One answer says which
+   interface is in use (`ns.InputMode()`, the game's `C_InputInterfaceStyle` first), and a switch made in the
+   game's own settings, with no reload, is followed at once (Core.lua); in a fight the parts wait for its end,
+   which is said once. With mouse and keyboard nothing waits on a controller's button: the controller's games
+   are not offered, prompts name keys and are clicked (one-button fishing), a window's line of pad hints
+   becomes words to click that do the same (`ns.Hints`, PadIcons.lua; no key of the keyboard is taken), party
+   frames name the game's own targeting keys, and the screen layout offered is CCHUD (Mouse/Keyboard), the
+   game's own Modern layout with CCHUD's cooldown rows.
 10. **Proven end to end.** Every module has mock tests, a grid over every combination of its switches,
     an in-game self-check (`/cchud check`) and a demo (`/cchud demo`).
 11. **The game's tooltips are only looked at.** Nothing is added to one (`AddLine`, `AddDoubleLine`) and none
@@ -343,10 +348,20 @@ DynamicCam (camera), Improved Forever (controller quality of life), GatherMate2 
 No code or data is copied from any of them.
 
 The maps of the dungeons new in WoW: Forever are Santiago Reyes's (sreyesmaps.com), used with his permission on his
-terms: credited under each map and in `ControllerCam_HUD_Maps/CREDITS.md`, his watermark and credits left on them
+terms: credited in `ControllerCam_HUD_Maps/CREDITS.md` and the README, his watermark and credits left on them
 (`docs/make_dungeon_maps.py` only scales), never sold. They are not under the HUD's licence. The classic dungeon maps
 are the game's own pictures, named by their file numbers; the dungeons are known by the game's own instance numbers.
 Both lists were read from Beester's Dungeon Maps (a GPL addon) as facts of the game only, with the user's leave: none
 of its code, art, boss places, loot or quest data is in the HUD. Which zone each new dungeon lies in comes from Santiago
-Reyes's own map pages. Boss loot and dungeon quests wait for a source the user allows; the "dungeon maps" debug
-section says what this client's Adventure Guide API offers, as a possible one.
+Reyes's own map pages. Bosses and loot come from the game's Adventure Guide (read only) and from play. Dungeon quests
+come from the game's quest log (its dungeon headings), its quest lines (the rest of each chain, and the quests its zone
+maps offer), what the player was offered in play, and a table gathered by hand (`DungeonQuestData.lua`: facts only,
+no quest text, its source credited in CREDITS.md; the game and play win over it). The Dungeons window is ours, over
+the world map's picture (rule: drive a complex game window from a pad-first window of our own and leave the game's
+working underneath). It has two levels, a list and a dungeon, and B backs out one at a time. LB opens it while the
+map is open (the user, 2026-12-04: the map and quest log leave LB and RB free, and Y is the game's quest menu); its
+buttons (the d-pad, LB, RB, B, the right stick) are bound only while it is open; A, X and Y are never ours, and while any menu, drop-down or pop-up of the game's is open it takes no button at
+all (checked every frame and as each press comes in). Outside a dungeon it never opens by itself, and its list stands
+over the left of the game's map with the map still usable beside it; a dungeon's map shows only once you choose it.
+Inside a dungeon the game keeps whose body a loot window is a secret, so a boss's drops are noted from the first body
+looted (uncommon or better) within 90 seconds of it falling.

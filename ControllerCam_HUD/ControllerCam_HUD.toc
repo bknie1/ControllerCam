@@ -49,6 +49,7 @@ AmmoAlert.lua
 QuestItemData.lua
 Quests.lua
 QuestShared.lua
+QuestItems.lua
 Bars.lua
 Rest.lua
 PadButtons.lua
@@ -63,6 +64,7 @@ Hydrate.lua
 Tooltip.lua
 Skin.lua
 SkinAreas.lua
+MenuBacks.lua
 Notices.lua
 Probe.lua
 Check.lua

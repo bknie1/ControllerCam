@@ -401,7 +401,8 @@ local function KeyParts(key, size)
     return table.concat(out, "")
 end
 function G.Binds(size)
-    local out, bar = {}, _G[G.TARGET_BAR]
+    -- (with mouse and keyboard the gamepad's bar is not in use, though the game keeps it: the keys there)
+    local out, bar = {}, ns.IsGamepadUI() and _G[G.TARGET_BAR] or nil
     if type(bar) == "table" then
         local byIndex = {}
         for i, field in ipairs(G.TARGET_BY_INDEX) do byIndex[field] = _G[G.TARGET_BAR .. "ActionButton" .. i] end

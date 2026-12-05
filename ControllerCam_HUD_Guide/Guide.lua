@@ -33,12 +33,16 @@ local CUT = 0.95             -- what the auction house leaves you of a sale
 
 local GREY, RED = "|cff9aa3b5", "|cffff6060"
 
--- The inks of the guide's words: pale on the dark look, dark on parchment (GuideWindow.lua says which). Coins
--- are in the game's colours on the dark look and in plain ink on parchment, where silver would not show.
-function G.Ink(parchment)
-    G.parchment = parchment and true or false
-    if G.parchment then GREY, RED = "|cff5c4a32", "|cff8c1a10" else GREY, RED = "|cff9aa3b5", "|cffff6060" end
+-- The inks of the guide's words: pale on the dark look, dark on parchment, warm on the book's brown panel
+-- (GuideWindow.lua says which). Coins are in the game's colours on a dark ground and in plain ink on parchment,
+-- where silver would not show.
+function G.Ink(parchment, brown)
+    G.parchment, G.brown = parchment and true or false, brown and true or false
+    if G.parchment then GREY, RED = "|cff5c4a32", "|cff8c1a10"
+    elseif G.brown then GREY, RED = "|cffbfa984", "|cffff7a5c"
+    else GREY, RED = "|cff9aa3b5", "|cffff6060" end
 end
+function G.Grey() return GREY end
 function G.Coin(v)
     if G.parchment then return ns.Money(v) end
     return ns.MoneyColored(v)
@@ -1036,7 +1040,8 @@ function G.Describe()
         table.concat(skills, ", "), W and W.full and "full screen" or "windowed",
         tostring(ns.db and ns.db.guideScale), tostring(W and W.shown))
         .. (", bar macro: %s"):format(tostring(ns.GuideMacro and ns.GuideMacro.last or "not tried since reload"))
-        .. (", look: %s (%s)"):format(G.parchment and "book" or "dark", tostring(W and W.art or "-"))
+        .. (", look: %s (%s)"):format(G.parchment and "book" or (G.brown and "book, brown panel" or "dark"),
+            tostring(W and W.art or "-"))
         .. (", top: %s"):format(W and W.TopReport and W.TopReport() or "-")
         .. "; " .. (ns.Bestiary and ns.Bestiary.Describe() or "no bestiary")
         .. "; " .. (ns.GuidePlaces and ns.GuidePlaces.Describe() or "no places")

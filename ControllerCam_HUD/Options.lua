@@ -37,7 +37,7 @@ View({ section = "General", kind = "boolean", key = "enabled", label = "Enabled"
        tip = "the whole HUD; off brings the game's own frames back",
        share = false, onChange = function() ns.db.asked = true; ns.Apply() end })
 View({ section = "General", kind = "boolean", key = "always", label = "Also in the mouse & keyboard UI",
-       tip = "normally the HUD only runs while the Gamepad UI is in use" })
+       tip = "with mouse and keyboard the HUD's frames, nameplates, alerts and windows are the same as with a controller; only the action bars are the game's own there. Off: the HUD steps aside while the Gamepad UI is off" })
 View({ section = "General", kind = "boolean", key = "hideBlizzard", label = "Put the game's frames aside",
        tip = "hide the game's player, target and focus frames while ours are shown" })
 View({ section = "General", kind = "boolean", key = "chat", label = "Chat window at the top left",
@@ -213,6 +213,7 @@ local LAYOUT = {
         { head = "Quest list", "questzone", "questSolo", "questNear", "questNearest", "questPlan", "questFocusNear",
           "questShort", "questShared" },
         { head = "Quest compass", "compass", "compassPlace" },
+        { head = "Quest items", "questButton", "questButtonBar" },
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
         { head = "Conversations", "questTalk" },
@@ -233,7 +234,7 @@ local LAYOUT = {
     { page = "Items and auction house", groups = {
         { head = "Item advice", "auctionVerdict", "adviceUnsure", "upgradeSpecs", "statValues", "questItems", "skillKeep" },
         { head = "Tooltips", "invTotals", "vendorPrice", "auctionPrice", "craftCost" },
-        { head = "Auction house", "ahPanel", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker" },
+        { head = "Auction house", "ahPanel", "ahFirst", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker" },
         { head = "Appearances", "transmogSets", "tipAppearance" },
     } },
     { page = "Fishing and professions", groups = {

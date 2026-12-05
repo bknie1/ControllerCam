@@ -746,6 +746,15 @@ function TS:Bound(key, act)
 end
 
 local PAGE_KEYS = { "PAD3", "PAD4" }
+-- A button's words: with the controller its button first; with the mouse the button is clicked, so only its words.
+-- Pressed: how a line of text names it (the button, or its words in quotes)
+local function Label(key, words)
+    return ns.IsGamepadUI() and (ns.KeyText(key, 16) .. " " .. words) or words
+end
+local function Pressed(key, words)
+    return ns.IsGamepadUI() and ns.KeyText(key, 16) or ("\226\128\156%s\226\128\157"):format(words)
+end
+
 local function PagePress(key)
     if key == "PAD3" then TS:Undo() else TS:ToggleComplete() end
 end
@@ -1011,7 +1020,7 @@ function TS:Refresh()
     end
     for i = #sets + 1, #self.rows do self.rows[i].at = nil; self.rows[i]:Hide() end
     if ns.db.transmogCompleteOnly and self.sets and #self.sets > 0 then
-        panel.empty:SetText(L["No complete sets yet. %s shows all your sets."]:format(ns.KeyText("PAD4", 16)))
+        panel.empty:SetText(L["No complete sets yet. %s shows all your sets."]:format(Pressed("PAD4", L["Show all sets"])))
     else
         panel.empty:SetText(L["No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them."])
     end
@@ -1020,11 +1029,10 @@ function TS:Refresh()
     if not self.ready then self:ShowProgress() end
     if self.focus > #sets then self.focus = 1 end
     self:ShowPieces()
-    panel.undo:SetText(ns.KeyText("PAD3", 16) .. " " .. L["Undo"])
+    panel.undo:SetText(Label("PAD3", L["Undo"]))
     panel.undo:SetEnabled(can)
     panel.undo:SetAlpha(can and 1 or 0.5)
-    panel.complete:SetText(ns.KeyText("PAD4", 16) .. " "
-        .. (ns.db.transmogCompleteOnly and L["Show all sets"] or L["Complete sets only"]))
+    panel.complete:SetText(Label("PAD4", ns.db.transmogCompleteOnly and L["Show all sets"] or L["Complete sets only"]))
 end
 
 function TS:ToggleComplete()
@@ -1267,6 +1275,8 @@ function TS:CustomHint()
     self.hint:ClearAllPoints()
     self.hint:SetPoint("TOPLEFT", win, "BOTTOMLEFT", 4, -4)
     self.hint.text:SetText(L["%s  Delete custom set"]:format(ns.KeyText("PAD4", 14)))
+    -- (with the mouse the game's own right-click menu deletes a set: nothing of ours is needed there)
+    show = show and ns.IsGamepadUI()
     self.hint:SetShown(show)
     self.custom:Set(show)
 end

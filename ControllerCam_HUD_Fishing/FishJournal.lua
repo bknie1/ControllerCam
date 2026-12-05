@@ -20,11 +20,8 @@ local WIDTH, HEIGHT, LIST = 640, 420, 300
 
 local frame
 
-local function KeyName(key)
-    if ns.KeyText then return ns.KeyText(key) end                  -- (your controller's own icons: PadIcons.lua)
-    local text = GetBindingText and GetBindingText(key) or key
-    return (type(text) == "string" and text ~= "") and text or key
-end
+-- A hint clicked with the mouse: what its button does (ns.Hints, PadIcons.lua; a row is clicked itself)
+function W.Press(key) W:Pad(key) end
 
 local function Icon(id, icon)
     if icon then return icon end
@@ -247,8 +244,8 @@ function W:Refresh()
         frame.lore:SetText("")
         frame.empty:Show()
     end
-    frame.hint:SetText(("%s %s    %s %s    %s %s"):format(KeyName("PADDUP"), L["Choose"], KeyName("PADRSHOULDER"),
-        self.page == "fish" and L["Waters"] or L["Fish"], KeyName("PAD2"), L["Close"]))
+    ns.Hints(frame.hint, { { "PADDUP", L["Choose"], mouse = false },
+        { "PADRSHOULDER", self.page == "fish" and L["Waters"] or L["Fish"] }, { "PAD2", L["Close"] } }, W.Press)
     if ns.Narrative then ns.Narrative.Journal() end               -- (you, leafing through it)
 end
 

@@ -19,8 +19,8 @@ J.HOLD = 3                   -- seconds the chat line waits for more news to tel
 
 ns.RegisterSetting({
     key = "guideNews", kind = "boolean", default = true, command = "guidenews", section = "Fishing",
-    label = "Field guide news",
-    tip = "a line in chat when your field guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over",
+    label = "Field Guide news",
+    tip = "a line in chat when your Field Guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over",
 })
 
 ---------------------------------------------------------------------------

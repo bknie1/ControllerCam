@@ -27,7 +27,7 @@ local MOVABLE = { player = true, target = true, tot = true, focus = true, vertic
 
 local DEFAULTS = {
     enabled = true,
-    always = false,          -- also run in the mouse & keyboard UI
+    always = true,           -- also run in the mouse & keyboard UI (everything but the gamepad bars: the game's there)
     hideBlizzard = true,     -- put the game's own player / target frames aside
     chat = false,            -- move the chat window to the top left (off: everything stays where WoW puts it)
     classColors = true,      -- colour your own bar, and other players' bars, by class
@@ -391,7 +391,11 @@ local function InitDB()
     -- before version 18 the field guide was a dark page to begin with; it is a book now (the game's spellbook
     -- parchment). The book once for everyone (yours to turn back: "Field guide look")
     if (tonumber(old.v) or 0) < 18 then old.guideLook = nil end
-    local db = { v = 18, units = {}, pos = {}, saved = {} }
+    -- before version 19 the HUD stepped aside in the mouse and keyboard UI unless asked to run there. It runs there
+    -- too now, with everything but the gamepad bars (the game's action bars there). On once for everyone (yours to
+    -- switch off: Options > "Also in the mouse & keyboard UI")
+    if (tonumber(old.v) or 0) < 19 then old.always = nil end
+    local db = { v = 19, units = {}, pos = {}, saved = {} }
     -- game settings we changed, with the value they had (put back when the HUD stops)
     if type(old.saved) == "table" then
         for name, value in pairs(old.saved) do
@@ -458,6 +462,8 @@ local function InitDB()
     if not had then db.enabled = false end
     db.screenAsked = old.screenAsked == true           -- the screen layout was offered (Welcome.lua)
     db.screenAskedMouse = old.screenAskedMouse == true -- ... and the one for mouse and keyboard
+    db.screenPointed = old.screenPointed == true       -- where to choose it was said, with the controller ...
+    db.screenPointedMouse = old.screenPointedMouse == true   -- ... and with mouse and keyboard
     db.sizedFor = (old.sizedFor == "tv" or old.sizedFor == "monitor") and old.sizedFor or nil
     ControllerCamHUDDB = db
     ns.db = db
@@ -804,14 +810,50 @@ function ns.Apply()
     if not ns.db then return end
     if InCombatLockdown() then pending = true; return false end
     pending = false
+    local was = ns.modeApplied
     ns.modeApplied = ns.InputMode()                     -- (what the parts were last told: the watcher below)
+    ns.modeWaiting = nil
     if ns.LoadWanted then ns.LoadWanted() end          -- a module switched on: its addon now (Modules.lua)
     local run = ns.ShouldRun()
     for _, module in ipairs(ns.modules) do
         local ok, err = pcall(module.Apply, module, run)
         if not ok then ns.Error(module.name .. ": " .. tostring(err)) end
     end
+    if was ~= ns.modeApplied then                       -- the first time, or the interface switched: what each did
+        ns.modeParts = ("%s, running %s: %s"):format(ns.modeApplied, tostring(run and true or false), ns.PartsState())
+        -- (InputSwap's switch reloads the interface: the mode before it is in the saved settings)
+        local before = was or (type(ns.db.lastMode) == "string" and ns.db.lastMode ~= ns.modeApplied and ns.db.lastMode)
+        if before then
+            if not was then
+                local list = ns.modeChanges
+                list[#list + 1] = ("%s -> %s (with a reload)"):format(before, ns.modeApplied)
+            end
+            ns.Note("input mode %s -> %s, applied: %s", before, ns.modeApplied, ns.modeParts)
+        end
+        -- (the game uses this interface's own layout now: ours offered, or where it is said; Welcome.lua)
+        if was and ns.Welcome and ns.Welcome.Switched then ns.Welcome.Switched() end
+        ns.db.lastMode = ns.modeApplied
+    end
     return true
+end
+
+-- Each part as it stands, in a line (the debug report, after a switch of interface): "on" / "off" where the part
+-- says (its active flag; the unit frames by your own frame; the gamepad wheels by whether they are in front)
+function ns.PartsState()
+    local out = {}
+    for _, module in ipairs(ns.modules) do
+        local state = module.active
+        if module.State then
+            local ok, s = pcall(module.State, module)
+            state = ok and s or "?"
+        elseif state == nil then
+            state = module.front
+        end
+        if state ~= nil then
+            out[#out + 1] = module.name .. " " .. (state == true and "on" or state == false and "off" or tostring(state))
+        end
+    end
+    return #out > 0 and table.concat(out, ", ") or "none"
 end
 
 function ns.IsPending() return pending end
@@ -839,19 +881,27 @@ f:SetScript("OnEvent", function(_, event, arg1)
     end
 end)
 
--- The input mode changed in play: InputSwap reloads the interface, the game's own settings do not. Every part is
--- told again (ns.Apply): the HUD steps aside in the mouse and keyboard UI (unless it runs there too, Options >
--- "always"), and what it set aside of the game's comes back. Looked at once a second as well, since the game
--- does not always say (and the game's own answer can come a moment after its setting).
+-- The input mode changed in play (the game reloads the interface for InputSwap's switch; a switch in the game's
+-- own settings may not). Every part is told again (ns.Apply): the HUD runs in both, and only what is the
+-- controller's own changes hands: the gamepad bars and their wheels are ours to dress in the Gamepad UI, the
+-- game's action bars are the game's with mouse and keyboard ("Also in the mouse & keyboard UI" off: the HUD
+-- steps aside there, and what it set aside of the game's comes back). In a fight the parts cannot be moved:
+-- that is said once, and they follow when it ends. Looked at once a second as well, since the game does not
+-- always say (and the game's own answer can come a moment after its setting).
 ns.modeChanges = {}
 function ns.ModeChanged()
     local now = ns.InputMode()
     if not ns.db or not ns.modeApplied or now == ns.modeApplied then return end     -- (before login: applied then)
+    if ns.modeWaiting == now then return end                                         -- (said already: after the fight)
     local list = ns.modeChanges
     list[#list + 1] = ("%s -> %s"):format(tostring(ns.modeApplied), now)
     if #list > 10 then table.remove(list, 1) end
-    if ns.Note then ns.Note("input mode: %s, the HUD applied again", now) end
-    ns.Apply()
+    if ns.Note then ns.Note("input mode: %s, the HUD applies again", now) end
+    if not ns.Apply() then
+        ns.modeWaiting = now
+        list[#list] = list[#list] .. " (after the fight)"
+        if ns.db.enabled then ns.Say(L["The interface changed in a fight: the HUD follows as soon as it ends."]) end
+    end
 end
 
 local modeWatch = CreateFrame("Frame")
@@ -860,7 +910,7 @@ modeWatch:SetScript("OnUpdate", function(_, dt)
     modeSince = modeSince + (dt or 0)
     if modeSince < 1 then return end
     modeSince = 0
-    if not ns.modeApplied or InCombatLockdown() then return end     -- (before login; a fight: applied after it)
+    if not ns.modeApplied then return end              -- (before login; in a fight it waits, and says so once)
     local ok, err = pcall(ns.ModeChanged)
     if not ok and ns.Error then ns.Error("input mode: " .. tostring(err)) end
 end)

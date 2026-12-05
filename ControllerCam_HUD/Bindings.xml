@@ -59,4 +59,9 @@
 	<Binding name="CCHUD_STORYLATER" category="ADDONS">
 		ControllerCamHUD_StoryLater()
 	</Binding>
+	<Binding name="CLICK ControllerCamHUD_QuestItem:LeftButton" category="ADDONS">
+	</Binding>
+	<Binding name="CCHUD_QUESTITEMNEXT" category="ADDONS">
+		ControllerCamHUD_QuestItemNext()
+	</Binding>
 </Bindings>

@@ -1245,12 +1245,6 @@ local WIDTH, ROW = 320, 20
 LV.MODE_W = 96
 LV.mode = "plan"
 
-local function KeyName(key)
-    if ns.KeyText then return ns.KeyText(key) end                  -- (your controller's own icons: PadIcons.lua)
-    local text = GetBindingText and GetBindingText(key) or key
-    return (type(text) == "string" and text ~= "") and text or key
-end
-
 local function ItemName(id)
     return ns.Professions and ns.Professions.ItemName(id) or ("item " .. tostring(id))
 end
@@ -1459,7 +1453,7 @@ local function Build()
         if r.text.SetWordWrap then r.text:SetWordWrap(true) end
         r.right = ns.FontString(r, 9, "RIGHT")
         r.right:SetPoint("RIGHT", r, "RIGHT", -4, 0)
-        r:SetScript("OnEnter", ns.Protect(function(self) if self.at then LV:Choose(self.at) end end))
+        r:SetScript("OnEnter", ns.Protect(function(self) if self.at then LV.pointed = true; LV:Choose(self.at) end end))
         r:SetScript("OnClick", ns.Protect(function(self) if self.at then LV:Choose(self.at); LV:Farm(false) end end))
         LV.rows[i] = r
     end
@@ -1776,10 +1770,16 @@ function LV.Fit(r, inset)
     return tall, room
 end
 
+-- A hint clicked with the mouse: what its button does (ns.Hints, PadIcons.lua)
+function LV.Press(key) LV:Pad(key) end
+
 function LV:Refresh()
     if not (frame and frame:IsShown()) then return end
     local plan = self.plan
     local bank = self.mode == "bank"
+    -- an entry is chosen (lit, its detail shown): with the controller while the plan has its buttons, with the
+    -- mouse once a row has been pointed at
+    local picking = self.focus or (self.pointed and not ns.IsGamepadUI()) or false
     self.entries = bank and BankEntries(self.read) or Entries(plan, self.read)
     local n = #self.entries
     while self.entries[self.index] and self.entries[self.index].head do self.index = self.index + 1 end
@@ -1876,7 +1876,7 @@ function LV:Refresh()
                 r.text:SetText(ItemName(e.id) .. (e.route and "\n" or "  ") .. "|cff9d9d9d(" .. LV.HowWords(e) .. ")|r")
                 r.right:SetText(L["up to %d"]:format(e.more))
             end
-            if self.focus and at == self.index then r.hl:Show() else r.hl:Hide() end
+            if picking and at == self.index then r.hl:Show() else r.hl:Hide() end
             r:Show()
             down = down + LV.Fit(r, e.alt and 18 or 2)
         else
@@ -1888,19 +1888,30 @@ function LV:Refresh()
     frame.detail:ClearAllPoints()
     frame.detail:SetPoint("TOPLEFT", frame, "TOPLEFT", 10, -y)
     frame.detail:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -10, -y)
-    local detail = frame.detail:Set(self.focus and Detail(plan, self.entries[self.index]) or {}, WIDTH - 20)
+    local detail = frame.detail:Set(picking and Detail(plan, self.entries[self.index]) or {}, WIDTH - 20)
     if detail > 0 then y = y + detail + 6 end
-    local wear = self.focus and LV.Wearable() and ("   %s %s"):format(KeyName("PADRSHOULDER"), L["Try on"]) or ""
-    local away = ("   %s %s"):format(KeyName(LV.KEY), L["Hide"])
-    if self.focus and bank then
-        frame.hint:SetText(("%s %s%s   %s %s%s"):format(KeyName("PAD4"), L["The plan"], wear, KeyName("PAD2"), L["Back"],
-            away))
+    -- the buttons' line (ns.Hints: with the mouse a row is clicked to farm it, the corner button switches to the
+    -- bank and x puts the plan away; the rest are words to click)
+    local hint = {}
+    local function Add(item) hint[#hint + 1] = item end
+    if not ns.IsGamepadUI() then
+        if not bank then
+            Add({ nil, L["Click an entry to farm it."] })
+            Add({ "PAD3", L["Farm all"] })
+        end
+        if picking and LV.Wearable() then Add({ "PADRSHOULDER", L["Try on"] }) end
     elseif self.focus then
-        frame.hint:SetText(("%s %s   %s %s   %s %s%s   %s %s%s"):format(KeyName("PAD1"), L["Farm this"], KeyName("PAD3"),
-            L["Farm all"], KeyName("PAD4"), L["With the bank"], wear, KeyName("PAD2"), L["Back"], away))
+        if bank then
+            Add({ "PAD4", L["The plan"] })
+        else
+            Add({ "PAD1", L["Farm this"] }); Add({ "PAD3", L["Farm all"] }); Add({ "PAD4", L["With the bank"] })
+        end
+        if LV.Wearable() then Add({ "PADRSHOULDER", L["Try on"] }) end
+        Add({ "PAD2", L["Back"] }); Add({ LV.KEY, L["Hide"] })
     else
-        frame.hint:SetText(("%s %s, %s"):format(KeyName(LV.KEY), L["Use the plan"], L["twice to hide"]))
+        Add({ LV.KEY, ("%s, %s"):format(L["Use the plan"], L["twice to hide"]) })
     end
+    ns.Hints(frame.hint, hint, LV.Press, "   ")
     frame.mode.text:SetText(bank and L["The plan"] or L["With the bank"])
     local foot = math.max(18, TextHeight(frame.hint, 8))           -- then the buttons' line, at the bottom
     frame:SetHeight(math.floor(y + 6 + foot + 6 + 0.5))
@@ -1997,7 +2008,7 @@ function LV:Show()
         frame:Hide()
         self.focus = false
         self.keys:Set(false)
-        LV.tab.text:SetText(("%s %s"):format(KeyName(LV.KEY), L["The Mentor"]))
+        LV.tab.text:SetText(ns.IsGamepadUI() and ("%s %s"):format(ns.KeyText(LV.KEY), L["The Mentor"]) or L["The Mentor"])
         LV.tab:Show()
         self.key:Set(true)
         return

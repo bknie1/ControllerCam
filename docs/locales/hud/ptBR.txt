@@ -3,6 +3,7 @@ ativado
 desativado
 uso:
 As alterações são aplicadas quando o combate termina.
+A interface mudou em combate: o HUD acompanha assim que ele terminar.
 %s não está instalado: a pasta %s não está na sua pasta AddOns.
 %s está desligado na lista de AddOns do jogo: marque %s lá para usá-lo.
 Não foi possível carregar %s: o jogo recusou (%s).
@@ -56,7 +57,7 @@ cada janela que o HUD melhora tem alguém que ajuda você, com o retrato e uma f
 Histórias que seu personagem recorda
 seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram volta à lembrança, atravessa a tela e deixa uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Um combate guarda a história, que continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da narrativa ligada
 Tempo de leitura
-quanto tempo o que seu personagem diz e pensa, as histórias e a conversa de missão ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
+quanto tempo o que seu personagem diz e pensa e as histórias ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
 Liberar a tela para as histórias
 enquanto uma história é contada, fora de combate, a lista de missões, os quadros do seu grupo e o seu esmaecem para que a história tenha toda a largura da tela. Tudo volta de uma vez quando a história termina ou um combate começa. Seu alvo, uma conjuração e as barras ficam
 Ouvido no caminho
@@ -78,7 +79,7 @@ o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, list
 Entradas de masmorras
 um ícone no mapa da zona na entrada de cada masmorra; clicar nele mostra o mapa da masmorra. Uma entrada é conhecida depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o próprio jogo diz onde ela fica
 Conversa de missão (experimental)
-falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, as palavras dele algumas frases por vez, o que a missão pede, suas recompensas e suas respostas. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras e os botões de leitura a controlam; deixe o Spoken em Voice only para manter os textos dele fora da tela
+falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e os botões dele e o direcional a controlam; deixe o Spoken em Voice only para manter os textos dele fora da tela
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
@@ -282,6 +283,8 @@ o que dá ainda sobe perícia
 transformado em %s
 %d%% de chance de venda
 Custo
+um mercador vende por %s
+só os seus estão à venda
 preços velhos
 abaixo do menor
 acima do menor
@@ -293,9 +296,10 @@ quase nada à venda
 preços subindo
 preços caindo
 preços pulando
+segurado pelo preço do vendedor
 os seus já venderam aqui
 os seus não venderam
-segurado pelo preço do vendedor
+%d de %d leilões vendidos
 Casa de Leilões
 esta especialização
 %s (outra especialização)
@@ -311,6 +315,7 @@ em um dos seus conjuntos de equipamentos
 vale %s no leilão
 mais do que vale usá-lo
 você escolheu guardar
+você marcou para a casa de leilões
 sua única ferramenta deste tipo
 uma melhoria para outra especialização sua
 você o está usando
@@ -322,12 +327,14 @@ Melhoria para %s
 o melhor do tipo que você carrega
 mantido: nada diz que é lixo
 poderia render %s na casa de leilões
+só os seus estão à venda: pelo preço dos seus, nunca abaixo
 5% abaixo do menor, para uma venda rápida
 o mercado está incomumente baixo hoje: preço perto do usual, para esperar compradores
 logo abaixo do menor: poucos à venda, deve vender
 um pouco abaixo do menor: muitos à venda
 sem preços recentes: a partir do preço usual (leia a Casa de Leilões para ver os de hoje)
 mantido acima do que um vendedor paga
+um mercador vende por %s: um pouco abaixo disso
 Casa de Leilões lida: %d preços anotados.
 A Casa de Leilões poderá ser lida de novo em %d minutos.
 Agora não dá para ler a Casa de Leilões de uma vez.
@@ -445,6 +452,8 @@ mostrar cada animação da barra de lançamento uma vez, na sua barra
 mostra as animações de lançamento próprias das habilidades principais uma vez, na sua barra
 Interrompido
 Provável:
+Sua barra de lançamento segue a barra de lançamento do jogo, que neste layout está presa ao quadro do jogador: selecione-a aqui, desmarque Travar no quadro do jogador e depois arraste-a. A nossa vai junto.
+Sua barra de lançamento segue a barra de lançamento do jogo: arraste aquela aqui e a nossa vai junto.
 Preparo do lançamento
 sua barra de lançamento brilha mais conforme o lançamento se enche e explode quando acerta
 Contador de lançamentos em sequência
@@ -454,7 +463,7 @@ enquanto você conjura, até três ícones sobre a ponta direita da sua barra de
 Boia de pesca
 ao pescar, uma boia balança na sua barra de lançamento e mostra o que provavelmente vai morder aqui
 Barra de lançamento
-nossa barra de lançamento no lugar da do jogo (ela fica onde o Modo de Edição coloca a do jogo)
+nossa barra de lançamento no lugar da do jogo. Para movê-la, abra o Modo de Edição (Menu do Jogo > Modo de Edição) e arraste a barra de lançamento do jogo: a nossa fica onde ela estiver, com o controle e com mouse e teclado
 Tamanho da barra de lançamento
 o tamanho com que sua barra de lançamento é desenhada, com a boia de pesca e tudo o mais que acontece nela
 Barra de lançamento ao lado das barras verticais
@@ -604,6 +613,28 @@ Membro do grupo
 Grupo inteiro
 Mostrar quais missões o grupo compartilha
 em grupo, uma missão que outra pessoa também tem é marcada: os nomes ao lado dela na lista de missões, nas cores de classe, e no registro de missões um quadrado da cor de cada um antes do nome
+Não há espaço vazio nas suas barras de controle. A macro “Quest Item” está nas suas macros: coloque onde quiser.
+Este jogo não tem barras de controle aqui. Clique no item de missão, ou defina uma tecla para ele nas teclas de atalho do jogo.
+Não há espaço para outra macro, então o item de missão não tem botão na sua barra.
+Suas barras não podem ser mudadas em combate. Tente de novo depois.
+Primeiro solte o que você está segurando.
+O jogo não quis colocar a macro “Quest Item” na sua barra.
+O item de missão está na sua barra, página %d: %s.
+O item de missão já está na sua barra, página %d: %s.
+Clique direito: o próximo item de missão
+Item de missão: %s usa %s, no seu alvo quando precisa de um. É um botão da sua barra de controle, então funciona em combate também.
+Item de missão: clique em %s acima das suas barras para usá-lo, no seu alvo quando precisa de um. Ou defina uma tecla para ele nas teclas de atalho do jogo.
+Para alternar entre eles: clique com o botão direito nele, ou defina uma tecla para Próximo item de missão nas teclas de atalho do jogo.
+O item de missão muda depois do combate: o jogo não deixa um botão mudar durante um.
+Nenhum item de missão nas suas bolsas agora.
+Item de missão agora: %s (%s).
+Próximo item de missão
+Usar o item de missão mostrado acima das suas barras
+Botão do item de missão
+o item que uma missão sua pede para usar (em javalis, por exemplo) fica acima das suas barras com o botão que o usa; com vários, vem primeiro a missão que você segue ou a que nomeia seu alvo
+Item de missão na sua barra de controle
+uma vez por personagem, uma macro “Quest Item” vai para o primeiro espaço vazio das suas barras de controle, para o item funcionar com um toque, em combate também; nada é movido nem sobrescrito, e se você a tirar ela não volta (/cchud questitem bar a coloca de novo)
+o item de missão acima das suas barras: passar para o próximo, ou colocar o botão dele na sua barra de controle
 Fora de combate.
 Este cliente não tem barras de controle.
 Este cliente não permite que addons o alterem; use o Modo de Edição.
@@ -704,7 +735,7 @@ Lembrete de água no início de um voo
 um voo é uma pausa natural: o lembrete para beber água vem quando um começa, a menos que o último tenha sido há pouco
 mostrar o lembrete para beber água
 Redesenhar os quadros do próprio jogo
-dicas, buffs, o rastreador de missões, o minimapa, a barra de experiência, as abas do chat e as barras de controle no visual do HUD (a interface do mouse mantém a do jogo)
+dicas, buffs, o rastreador de missões, o minimapa, a barra de experiência, as abas do chat e as barras de controle no visual do HUD (as barras de ação da interface de mouse e teclado mantêm a do jogo)
 Tamanho da barra de experiência
 o tamanho das barras de experiência e reputação enquanto estão redesenhadas, em porcentagem
 Dicas
@@ -785,9 +816,12 @@ O layout do jogo agora é '%s'.
 O layout do jogo ficou como estava.
 suas configurações como uma linha de texto, para guardar ou compartilhar
 pega configurações de uma linha de texto feita com /cchud export
-O HUD fica ativo enquanto a interface de controle está em uso. Suas opções: Opções > AddOns > ControllerCam > HUD, ou /cchud.
+O HUD está ativo, com controle e com mouse e teclado. Suas opções: Opções > AddOns > ControllerCam > HUD, ou /cchud.
 Só a câmera: o HUD descansa e a interface do jogo fica como estava. /cchud on o ativa.
 O jogo não tem espaço para outro layout seu, então '%s' não foi adicionado. Seus layouts são mantidos: apague um no Modo de Edição e depois /cchud setup.
+'%s' também foi adicionado, para a interface de controle. O jogo guarda um layout para cada interface e troca entre eles sozinho: escolha-o uma vez no Modo de Edição enquanto joga com o controle.
+'%s' também foi adicionado, para mouse e teclado. O jogo guarda um layout para cada interface e troca entre eles sozinho: escolha-o uma vez no Modo de Edição enquanto joga com mouse e teclado.
+Com esta interface o jogo usa o próprio layout. '%s' está na lista aqui: Menu do Jogo > Modo de Edição > Layout. O jogo lembra um layout para o controle e outro para mouse e teclado.
 Preparar também a tela para o controle? Isso adiciona um layout chamado CCHUD ao Modo de Edição do jogo, para você escolher lá: ele põe as fileiras de recarga sob o alvo, longe dos botões do controle. Seus próprios layouts são mantidos (/cchud setup oferece isso de novo).
 Preparar
 Agora não
@@ -824,7 +858,7 @@ O painel de opções não está disponível neste cliente.
 Ativado
 todo o HUD; desativado, os quadros do próprio jogo voltam
 Também na interface de mouse e teclado
-normalmente o HUD só funciona enquanto a interface de controle está em uso
+com mouse e teclado, os quadros, placas de nome, alertas e janelas do HUD são os mesmos que com controle; só as barras de ação são as do jogo. Desligado: o HUD se afasta enquanto a interface de controle estiver desligada
 Pôr de lado os quadros do jogo
 esconde os quadros de jogador, alvo e foco do jogo enquanto os nossos são exibidos
 Janela de bate-papo no canto superior esquerdo
@@ -934,6 +968,7 @@ Canais
 Filtros
 Mensagens de erro
 Lista de missões
+Itens de missão
 Progresso das missões
 Lista de farm
 Conversas
@@ -1444,6 +1479,12 @@ Chefe
 Masmorra
 Campo de batalha
 Arena
+Tinta derramada apagou esta parte.
+Alguém rabiscou por cima desta parte e desenhou um murloc na margem.
+Esta parte está borrada demais para ler, como se tivesse sido escrita na chuva.
+A marca de uma caneca de chá cobre esta parte.
+Esta parte está selada com cera, para ser aberta mais tarde.
+As páginas aqui estão grudadas. Melhor não perguntar com o quê.
 Nível ??
 Nível %d
 Nível %d a %d
@@ -1469,6 +1510,7 @@ Carregava, de %d que você saqueou: %s
 Tirado do seu corpo: %s
 Vista pela última vez
 Onde vive
+%s lê o resto da história deles.
 Conhecidas: %d, %d por completo
 Mostrando: %s
 tudo
@@ -1527,11 +1569,14 @@ coletado por você
 Pelo que se diz: o que os coletores contam do velho mundo. O que você mesmo coleta corrige isso.
 Onde
 Página
+Clique na página para virá-la, clique direito para voltar
 O que você já encontrou: %d
 Ainda não há nada para mostrar aqui.
 Mais adiante
 Letra
 Mostrar: %s
+Retrato
+Detalhes
 Por preço
 Ative primeiro a lista de coleta nas opções do HUD.
 O guia de campo não tem nada com esse nome.
@@ -1541,15 +1586,13 @@ o guia de campo abre na tela inteira, desenhado maior; desligado, é uma janela 
 Texto do guia de campo em tela cheia
 quão maiores o texto, as linhas e os ícones do guia de campo são desenhados quando ele ocupa a tela, em porcentagem do tamanho que têm em janela
 Aparência do guia de campo
-um livro: o pergaminho do grimório do jogo com tinta escura, como o seu diário e o grimório; ou a página escura do HUD
+um livro: o pergaminho do grimório do jogo em volta de um painel marrom-escuro, como as janelas dos instrutores; ou a página escura do HUD
 Tamanho do guia de campo
 o tamanho em que o guia de campo é desenhado, em porcentagem da escala de interface do jogo (100 é o tamanho das janelas do jogo)
 abrir ou fechar o guia de campo: as criaturas que você encontrou, os lugares por onde passou, cada peixe, erva, minério e couro, onde é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, ele abre nesse item, criatura ou lugar
 Não há espaço vazio nas suas barras de controle. A macro do Guia de campo está nas suas macros: coloque onde quiser.
 Este jogo não tem barras de controle para o Guia de campo. A macro ou a tecla de atalho dele o abre.
 Não há espaço para outra macro, então o Guia de campo ainda não tem botão.
-Suas barras não podem ser mudadas em combate. Tente de novo depois.
-Primeiro solte o que você está segurando.
 O jogo não quis colocar o Guia de campo na sua barra.
 O Guia de campo está na sua barra, página %d: %s.
 O Guia de campo já está na sua barra, página %d: %s.
@@ -1585,6 +1628,10 @@ Profundezas Negras
 Gnomeregan
 Urzal dos Navalhas
 Monastério Escarlate
+Cemitério
+Biblioteca
+Armaria
+Catedral
 Colinas dos Navalhas
 Uldaman
 Zul'Farrak
@@ -1601,21 +1648,104 @@ Stratholme
 Covil da Onyxia
 Em outro lugar
 Andar %d
-Mapa de %s, %s
 O mapa do próprio jogo
 Mapa-múndi
 Masmorras
 No guia de aventura do jogo
 Visto cair %d vezes
 Ainda não visto cair
-Missão %d
+Missões
+Nenhuma conhecida ainda. As missões que você pegar para esta masmorra aparecem aqui.
+No seu registro de missões
+Pronta para entregar
+Entregar a %s
+Ainda não aceita
+Depois de %s
+A partir do nível %d
+Concluídas: %d
 Chefes
 Nada visto cair ainda
-Missões
 Todas as masmorras
+Este continente
+Esta zona
+Nenhuma masmorra nesta zona.
+Nenhuma masmorra aqui.
+Nenhuma missão conhecida ainda.
+Missões: %d no seu registro, %d ainda não aceitas
+Ocultar o registro
+Registro da masmorra
+Ala
+Andar
+Marcar a próxima missão
 Clique para ver o mapa
 Masmorras na lista de mapas do jogo (experimental)
 experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise
+Missão %d
+Começa com um item: %s
+De %s, %s
+De %s
+Começa em %s
+Ainda não se sabe onde começa
+Tudo: %s
+abaixo do que um vendedor paga (%s)
+ainda sem preço habitual
+%d%% abaixo do preço habitual
+%d%% acima do preço habitual
+mais ou menos o preço habitual
+%d tipos
+a partir de
+%d à venda
+os seus também
+seu
+cada
+faltam %s
+lance %s
+você é o maior lance
+só lance
+Quantidade
+Arremate por unidade
+Até este preço
+Arremate
+Próximo lance mínimo
+Tempo restante
+Este é seu: a casa não vende o seu para você.
+Um mercador vende por %s, não mais que aqui: compre lá.
+Um vendedor paga %s por ele, mais do que custa aqui: comprado aqui e vendido a um vendedor, rende a diferença.
+Custa %d%% menos que os %s de costume: boa hora para comprar, se precisar.
+Custa %d%% mais que os %s de costume: compre só se precisar agora; costuma ser mais barato.
+Mais ou menos os %s de costume: um preço justo.
+Ainda sem preço habitual: o Mercado aprende um a cada dia em que você lê os preços da casa.
+A mostra todos os leilões dele, o mais barato primeiro.
+A casa vende primeiro os mais baratos: escolha quantos com o direcional; ela diz o preço antes de você pagar.
+A arremata agora. X dá um lance: é seu se ninguém der mais antes do fim.
+Só lances: é seu se ninguém der mais antes do fim.
+A casa de leilões deste cliente não pode ser navegada daqui.
+Escolha um tipo de mercadoria ou aperte Y para buscar pelo nome.
+%s: escolha um tipo, ou a primeira linha para tudo.
+Perguntando à casa...
+Nada disso está à venda.
+%d encontrados, os mais baratos primeiro.
+Mais conforme você desce.
+Não há mais nada à venda.
+%s: %d à venda, os mais baratos primeiro.
+Buscar
+Perguntando o preço à casa...
+Não comprar
+Você tem %s: não é suficiente.
+O preço subiu desde que a lista foi lida: era %s.
+Comprar %d %s por %s?
+%s cada. Chega pelo correio.
+Arrematar
+Arrematar %s por %s?
+Chega pelo correio.
+Dar lance
+Não dar lance
+Dar lance de %s em %s?
+Se ninguém der mais antes do fim, chega pelo correio; se alguém der, seu dinheiro volta pelo correio.
+A compra não foi concluída: a lista é lida de novo.
+Acabaram ou o preço mudou: a lista é lida de novo.
+Comprado: chega pelo correio.
+Seu lance foi dado: se ninguém der mais, chega pelo correio.
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -1627,13 +1757,15 @@ Meio que uma aposta (%d%%)
 Pode ficar parado um tempo (%d%%)
 Eu não contaria com isso (%d%%)
 Chance pequena, amigo (%d%%)
+um vendedor paga o mesmo
+um mercador paga %s; aqui %s após a taxa
 +%s a mais que um vendedor
 nenhum preço conhecido ainda
-um vendedor paga o mesmo
 anuncie os %d que você carrega
 nenhum com você: faça mais, %s cada depois dos materiais
 nenhum com você: colete mais
-%d de %d leilões vendidos
+Cedo demais para dizer
+nenhum terminou ainda
 cerca de %s ganhos
 Continue vendendo
 Vende devagar
@@ -1641,7 +1773,6 @@ peça menos, ou anuncie menos de cada vez
 Pare de anunciar
 os depósitos custam mais do que rende
 o resto ainda pode estar à venda
-Cedo demais para dizer
 O Corretor
 Mercado
 cada moeda contada, amigo
@@ -1659,7 +1790,6 @@ lido %s
 Usual
 7 dias: de %s a %s
 À venda: %d leilões, %d itens
-cada
 %s cada, %s por todos os %d
 Você anunciou %d aqui, %d leilões vendidos
 Nenhum preço conhecido: leia a Casa de Leilões primeiro.
@@ -1696,22 +1826,81 @@ Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que
 Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
 Suas vendas, o melhor primeiro: %d de %d vendem bem.
 Cerca de %s ganhos ao todo.
+Anunciar %s: escolha preço, quantidade e duração; A anuncia.
 Nada anunciado daqui ainda.
+Nenhum leilão seu está ativo, e você não tem lances.
 sem dados
 Venda rápida
 Paciente
 Ler todos os preços
 Ocultar guardados
 Mostrar guardados
-Suas bolsas
-Suas vendas
+Páginas
 Linha
 Velas
+Desmarcar
+Marcar para vender
+Cancelar leilão
+Ler de novo
 Postar
 %d de %d
 Postar %d de %d a %s cada
 Postar %d por %s
 Anunciar todos os %d por %s
+Preço em 10%
+Preço sugerido
+Vendido
+o dinheiro chega pelo correio
+superado: %s
+os seus são os mais baratos
+superado
+seu lance
+Arremate no total
+Maior lance
+Outro vendedor mais barato
+Seu lance
+Maior lance de
+você
+outra pessoa
+Vendeu. O dinheiro chega à sua caixa de correio, menos a taxa da casa; nada a fazer aqui.
+Outro vendedor pede %s, menos que seus %s, e os compradores levam primeiro o mais barato. Cancele e anuncie de novo abaixo do preço dele se valer perder o depósito; ou espere, e o seu vende quando os dele acabarem.
+Os seus são os mais baratos, então os compradores os veem primeiro: deixe-os.
+Nenhum preço de outro vendedor lido ainda: leia todos os preços (LB) para ver se alguém pede menos.
+Você tem o maior lance: se ninguém der mais antes do fim, o item chega pelo correio.
+Alguém deu um lance maior, e seu dinheiro volta pelo correio. Dê outro lance só se ainda valer a pena.
+Seu lance vale até alguém dar mais ou o leilão acabar.
+A casa de leilões deste cliente não pode listar seus leilões aqui.
+Lendo seus leilões...
+Seus leilões: %d ativos, %d vendidos. Seus lances: %d.
+Superados por outro vendedor: %d.
+Manter
+Cancelar custa %s.
+Cancelar seu leilão de %s?
+Ele volta para você pelo correio; o depósito não é devolvido.
+Cancelado: volta pelo correio.
+Seu preço
+No total
+Duração
+Depósito
+Taxa da casa
+Você recebe se vender
+Um vendedor paga
+Chance de venda
+Abaixo do outro vendedor mais barato (%s): os compradores veem o seu primeiro.
+Igual ao outro vendedor mais barato: os compradores levam qualquer um.
+Acima do outro vendedor mais barato (%s): o seu vende quando os dele acabarem, se os compradores esperarem tanto.
+Só os seus estão à venda: ninguém vende mais barato, mas poucos compradores procuram.
+Nenhum preço de outro vendedor lido ainda: leia todos os preços antes, nas suas bolsas.
+Depois da taxa da casa você não recebe mais do que um vendedor paga (%s cada): o vendedor é o melhor comprador.
+Um mercador vende por %s: poucos pagam mais aqui.
+O depósito, %s, volta se vender e é perdido se não vender.
+Sugerido: %s (%s).
+Ver os leilões
+Comprar %d por %s
+Arrematar por %s
+Lance de %s
+%s: não está mais marcado para a casa de leilões
+%s: marcado para vender na casa de leilões
 Não é possível postar na Casa de Leilões deste cliente a partir daqui.
 Postado %d por %s.
 Mercado na casa de leilões: abrir / fechar
@@ -1719,6 +1908,8 @@ Saudação do leiloeiro no Mercado
 um leiloeiro goblin diz uma frase curta, dos sons do próprio jogo, quando o Mercado abre; desligado: abre em silêncio
 Mercado: mostrar o que você guarda
 o Mercado também lista o que você guarda: o que suas profissões ainda aprendem ou transformam em algo que vale mais, e o que você marcou para guardar; desligado: só o que você venderia
+O Mercado abre com a casa de leilões
+o Mercado abre sobre a janela da casa de leilões, que fica aberta embaixo (as abas dela levam de volta); desligado: a casa abre como no jogo, com o Mercado como aba
 Mercado: gráfico de preços em velas
 o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias
 Mercado: fita de preços
@@ -1818,11 +2009,12 @@ ou
 Colete %s
 até x%d
 até %d
-Ocultar
+Clique em uma entrada para farmá-la.
+Farmar tudo
 O plano
 Farmar isto
-Farmar tudo
 Com o banco
+Ocultar
 Usar o plano
 duas vezes para ocultar
 Nada aqui para experimentar.
@@ -1839,6 +2031,7 @@ Lista de farm: %s, %d desejados.
 Farm
 mais %d
 Nada para farmar ainda.
+Clique em uma entrada para escolhê-la.
 Uma pilha a mais
 Tirar
 Limpar
@@ -2307,8 +2500,10 @@ Escolha sua recompensa primeiro.
 Equipado no momento
 Pausar
 Próximo
-Objetivos da missão
 %d de experiência
+Objetivos da missão
+Mais abaixo: analógico direito
+Mais abaixo: roda do mouse
 Retomar
 Pressione %s de novo para concluir a missão.
 Clique de novo para concluir a missão.
@@ -2333,9 +2528,9 @@ Todas as %d peças
 %d de %d peças
 Faltando: %s
 Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.
+Ver todos os conjuntos
 Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.
 Desfazer
-Ver todos os conjuntos
 Só conjuntos completos
 Excluir o conjunto personalizado %s? Não dá para recuperá-lo.
 Excluir

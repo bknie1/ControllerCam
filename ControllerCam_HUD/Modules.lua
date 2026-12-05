@@ -39,8 +39,8 @@ local MODULES = {
       commands = { "momentplace", "momenttest" } },
     { addon = "ControllerCam_HUD_Bags", switches = { "bagWindow" }, keys = { bagOrder = 1 }, commands = { "bagorder" } },
     { addon = "ControllerCam_HUD_Market", switches = { "ahPanel" },
-      keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true },
-      commands = { "ahcandles", "ahinfo", "ahkept", "ahticker", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
+      keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true, ahFirst = true },
+      commands = { "ahcandles", "ahfirst", "ahinfo", "ahkept", "ahticker", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
     { addon = "ControllerCam_HUD_Mentor", switches = { "skillPlan", "skillBank", "farmList" },
       keys = { farmSide = 1 },
       commands = { "farm", "levelplan" },
@@ -64,7 +64,7 @@ local MODULES = {
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
-    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 2, guideMacro = true, guideNews = true },
+    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true, guideNews = true },
       commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidenews", "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
@@ -205,7 +205,7 @@ ns.RegisterSetting({
 
 ns.RegisterSetting({
     key = "fieldGuide", kind = "boolean", default = true, command = "fieldguide", section = "Fishing",
-    label = "Field guide",
+    label = "Field Guide",
     tip = "a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
 })
 
@@ -227,12 +227,12 @@ ns.RegisterSetting({
     tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on",
 })
 
--- How long what is said and thought stays on screen (the stage, the commentary's card, quest talk), as a share of
+-- How long what is said and thought stays on screen (the stage, the commentary's card), as a share of
 -- the usual: their own timings are by length, this stretches or shortens them all alike
 ns.RegisterSetting({
     key = "readingTime", kind = "number", default = 1, min = 0.5, max = 2, percent = true, command = "readingtime",
     section = "General", label = "Reading time",
-    tip = "how long what your character says and thinks, the stories and quest talk stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly",
+    tip = "how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly",
     onChange = function() end,                           -- (read as each line comes up: nothing to redo)
 })
 function ns.ReadingTime()
@@ -307,7 +307,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "questTalk", kind = "boolean", default = false, command = "questtalk", section = "Quests, chat and map",
     label = "Quest talk (experimental)",
-    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you their words a few sentences at a time, what the quest asks, its rewards and your answers. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words and the reading buttons drive it; set Spoken to Voice only to keep its own words off the screen",
+    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and its buttons and the d-pad drive it; set Spoken to Voice only to keep its own words off the screen",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is

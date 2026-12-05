@@ -3,6 +3,7 @@ attivo
 disattivo
 uso:
 Le modifiche vengono applicate al termine del combattimento.
+L'interfaccia è cambiata durante il combattimento: l'HUD si adeguerà appena finisce.
 %s non è installato: la cartella %s non è nella tua cartella AddOns.
 %s è disattivato nell'elenco AddOns del gioco: spunta %s lì per usarlo.
 Impossibile caricare %s: il gioco l'ha rifiutato (%s).
@@ -56,7 +57,7 @@ ogni finestra che l'HUD migliora ha qualcuno che ti aiuta, con il suo ritratto e
 Storie che il tuo personaggio ricorda
 il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, gli torna in mente una storia che gli hanno raccontato, attraversa lo schermo e lascia una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Un combattimento mette via la storia, che poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la narrazione attiva
 Tempo di lettura
-quanto restano sullo schermo ciò che il tuo personaggio dice e pensa, le storie e il dialogo delle missioni, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
+quanto restano sullo schermo ciò che il tuo personaggio dice e pensa e le storie, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
 Liberare lo schermo per le storie
 mentre si racconta una storia, fuori dal combattimento, l'elenco delle missioni, i riquadri del gruppo e il tuo svaniscono, così la storia ha tutta la larghezza dello schermo. Tutto torna subito quando la storia finisce o inizia un combattimento. Il bersaglio, un lancio e le barre restano
 Sentito per strada
@@ -78,7 +79,7 @@ il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una
 Ingressi delle spedizioni
 un'icona sulla mappa della zona all'ingresso di ogni spedizione; cliccandola si vede la mappa della spedizione. Un ingresso è noto quando ci sei entrato tu stesso (con uno qualsiasi dei tuoi personaggi), o quando il gioco stesso dice dov'è
 Dialogo delle missioni (sperimentale)
-parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, le sue parole poche frasi alla volta, ciò che chiede la missione, le ricompense e le tue risposte. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole e i pulsanti di lettura la comandano; imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo
+parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e i suoi pulsanti e la croce direzionale la comandano; imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
@@ -282,6 +283,8 @@ ciò che dà fa ancora salire di abilità
 trasformato in %s
 %d%% di probabilità di vendita
 Costo
+un mercante lo vende a %s
+ci sono solo le tue
 prezzi vecchi
 sotto il più basso
 sopra il più basso
@@ -293,9 +296,10 @@ quasi niente in vendita
 prezzi in salita
 prezzi in calo
 prezzi che saltano
+sostenuto dal prezzo del mercante
 i tuoi qui si sono venduti
 i tuoi sono rimasti invenduti
-sostenuto dal prezzo del mercante
+%d aste vendute su %d
 Casa d'aste
 questa specializzazione
 %s (altra specializzazione)
@@ -311,6 +315,7 @@ in uno dei tuoi set di equipaggiamento
 vale %s all'asta
 più di quanto valga indossarlo
 hai scelto di tenerlo
+l'hai segnato per la casa d'aste
 il tuo unico attrezzo di questo tipo
 un miglioramento per un'altra tua specializzazione
 lo indossi
@@ -322,12 +327,14 @@ Miglioramento per %s
 il migliore del suo tipo che porti
 tenuto: niente dice che sia robaccia
 potrebbe fruttare %s alla casa d'aste
+ci sono solo le tue: al prezzo delle tue, mai sotto
 5% in meno del più basso, per una vendita rapida
 il mercato oggi è insolitamente basso: prezzo vicino al solito, per aspettare i compratori
 appena sotto il più basso: ce ne sono pochi, dovrebbe vendersi
 poco sotto il più basso: ce ne sono molti
 nessun prezzo recente: dal prezzo solito (leggi la casa d'aste per quelli di oggi)
 tenuto sopra quello che paga un venditore
+un mercante lo vende a %s: chiesto un po' meno
 Casa d'aste letta: %d prezzi annotati.
 La casa d'aste potrà essere letta di nuovo tra %d minuti.
 Ora la casa d'aste non si può leggere tutta insieme.
@@ -445,6 +452,8 @@ mostra ogni animazione della barra di lancio una volta, sulla tua barra
 mostra una volta le animazioni di lancio proprie delle abilità principali, sulla tua barra
 Interrotto
 Probabile:
+La tua barra di lancio segue quella del gioco, che in questo layout è agganciata al riquadro del giocatore: selezionala qui, togli la spunta da Blocca al riquadro del giocatore, poi trascinala. La nostra la segue.
+La tua barra di lancio segue quella del gioco: trascina quella qui e la nostra la segue.
 Carica dell'incantesimo
 la tua barra di lancio brilla di più mentre l'incantesimo si carica ed esplode quando va a segno
 Contatore di lanci a catena
@@ -454,7 +463,7 @@ mentre lanci, fino a tre icone sopra l'estremità destra della tua barra di lanc
 Galleggiante da pesca
 mentre peschi, un galleggiante ondeggia sulla tua barra di lancio e mostra cosa è probabile che abbocchi qui
 Barra di lancio
-la nostra barra di lancio al posto di quella del gioco (resta dove la Modalità Modifica mette quella del gioco)
+la nostra barra di lancio al posto di quella del gioco. Per spostarla, apri la Modalità modifica (Menu di gioco > Modalità modifica) e trascina la barra di lancio del gioco: la nostra sta dove sta quella, con il controller e con mouse e tastiera
 Dimensione della barra di lancio
 quanto è grande la tua barra di lancio, con il galleggiante da pesca e tutto ciò che vi accade sopra
 Barra di lancio accanto alle barre verticali
@@ -604,6 +613,28 @@ Membro del gruppo
 Tutto il gruppo
 Mostra quali missioni condivide il gruppo
 in gruppo, viene segnata una missione che ha anche qualcun altro: i nomi accanto nella lista delle missioni, nei colori di classe, e nel registro delle missioni un quadrato del colore di ognuno davanti al nome
+Nessun posto libero sulle barre del controller. La macro «Quest Item» è tra le tue macro: mettila dove vuoi.
+Questo gioco qui non ha barre del controller. Clicca l'oggetto della missione, o assegnagli un tasto nelle assegnazioni dei tasti del gioco.
+Non c'è posto per un'altra macro, quindi l'oggetto della missione non ha un pulsante sulla tua barra.
+Le barre non si possono cambiare in combattimento. Riprova dopo.
+Posa prima ciò che hai in mano.
+Il gioco non ha voluto mettere la macro «Quest Item» sulla tua barra.
+L'oggetto della missione è sulla tua barra, pagina %d: %s.
+L'oggetto della missione è già sulla tua barra, pagina %d: %s.
+Clic destro: l'oggetto della missione successivo
+Oggetto della missione: %s usa %s, sul tuo bersaglio quando ne serve uno. È un pulsante della tua barra del controller, quindi funziona anche in combattimento.
+Oggetto della missione: clicca %s sopra le barre per usarlo, sul tuo bersaglio quando ne serve uno. Oppure assegnagli un tasto nelle assegnazioni dei tasti del gioco.
+Per passare dall'uno all'altro: clic destro su di esso, o assegna un tasto a Oggetto della missione successivo nelle assegnazioni dei tasti del gioco.
+L'oggetto della missione cambia dopo il combattimento: il gioco non lascia cambiare un pulsante durante uno.
+Nessun oggetto della missione nelle tue borse in questo momento.
+Oggetto della missione ora: %s (%s).
+Oggetto della missione successivo
+Usa l'oggetto della missione mostrato sopra le barre
+Pulsante dell'oggetto della missione
+l'oggetto che una tua missione ti chiede di usare (sui cinghiali, per esempio) sta sopra le barre con il tasto che lo usa; se sono più d'uno, viene prima la missione che segui o quella che nomina il tuo bersaglio
+Oggetto della missione sulla barra del controller
+una volta per personaggio, una macro «Quest Item» va nel primo posto libero delle barre del controller, così l'oggetto funziona con una pressione, anche in combattimento; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud questitem bar la rimette)
+l'oggetto della missione sopra le barre: passare al successivo, o mettere il suo pulsante sulla barra del controller
 Non in combattimento.
 Questo client non ha barre del gamepad.
 Questo client non permette agli addon di modificarlo; usa la Modalità Modifica.
@@ -704,7 +735,7 @@ Promemoria dell'acqua all'inizio di un volo
 un volo è una pausa naturale: il promemoria per bere acqua arriva quando ne inizia uno, a meno che l'ultimo sia stato da poco
 mostra il promemoria per bere acqua
 Ridisegna i riquadri del gioco
-tooltip, bonus, tracciamento missioni, minimappa, barra dell'esperienza, schede della chat e barre del gamepad con l'aspetto dell'HUD (l'interfaccia del mouse mantiene quella del gioco)
+tooltip, bonus, tracciamento missioni, minimappa, barra dell'esperienza, schede della chat e barre del gamepad con l'aspetto dell'HUD (le barre delle azioni dell'interfaccia mouse e tastiera mantengono quello del gioco)
 Dimensione della barra dell'esperienza
 la dimensione delle barre di esperienza e reputazione mentre sono ridisegnate, in percentuale
 Tooltip
@@ -785,9 +816,12 @@ Il layout del gioco ora è '%s'.
 Il layout del gioco è rimasto com'era.
 le tue impostazioni come una riga di testo, da tenere o condividere
 prende le impostazioni da una riga di testo creata con /cchud export
-L'HUD è attivo mentre è in uso l'interfaccia gamepad. Le sue opzioni: Opzioni > AddOns > ControllerCam > HUD, oppure /cchud.
+L'HUD è attivo, con il controller e con mouse e tastiera. Le sue opzioni: Opzioni > AddOns > ControllerCam > HUD, oppure /cchud.
 Solo telecamera: l'HUD riposa e l'interfaccia del gioco resta com'era. /cchud on lo attiva.
 Il gioco non ha spazio per un altro tuo layout, quindi '%s' non è stato aggiunto. I tuoi layout restano: eliminane uno nella Modalità modifica, poi /cchud setup.
+È stato aggiunto anche '%s', per l'interfaccia gamepad. Il gioco tiene un layout per ogni interfaccia e passa dall'uno all'altro da solo: sceglilo una volta nella Modalità modifica mentre giochi con il controller.
+È stato aggiunto anche '%s', per mouse e tastiera. Il gioco tiene un layout per ogni interfaccia e passa dall'uno all'altro da solo: sceglilo una volta nella Modalità modifica mentre giochi con mouse e tastiera.
+Con questa interfaccia il gioco usa il proprio layout. '%s' è nell'elenco qui: Menu di gioco > Modalità modifica > Layout. Il gioco ricorda un layout per il controller e uno per mouse e tastiera.
 Preparare anche lo schermo per il controller? Aggiunge un layout chiamato CCHUD alla Modalità modifica del gioco, da scegliere lì: mette le righe dei recuperi sotto il bersaglio, lontano dai pulsanti del gamepad. I tuoi layout restano (/cchud setup lo propone di nuovo).
 Prepara
 Non ora
@@ -824,7 +858,7 @@ Il pannello delle opzioni non è disponibile in questo client.
 Attivo
 l'intero HUD; disattivo restituisce i riquadri del gioco
 Anche nell'interfaccia mouse e tastiera
-normalmente l'HUD funziona solo mentre è in uso l'interfaccia gamepad
+con mouse e tastiera i riquadri, le targhette, gli avvisi e le finestre dell'HUD sono gli stessi che con il controller; solo le barre delle azioni sono quelle del gioco. Disattivato: l'HUD si fa da parte mentre l'interfaccia gamepad è disattivata
 Metti da parte i riquadri del gioco
 nascondi i riquadri di giocatore, bersaglio e focus del gioco mentre sono mostrati i nostri
 Finestra di chat in alto a sinistra
@@ -934,6 +968,7 @@ Canali
 Filtri
 Messaggi di errore
 Elenco missioni
+Oggetti della missione
 Progressi delle missioni
 Lista da farmare
 Conversazioni
@@ -1444,6 +1479,12 @@ Boss
 Spedizione
 Campo di battaglia
 Arena
+L'inchiostro versato ha cancellato questa parte.
+Qualcuno ha scarabocchiato su questa parte e ha disegnato un murloc a margine.
+Questa parte è troppo sbavata per leggerla, come se fosse stata scritta sotto la pioggia.
+L'alone di una tazza di tè copre questa parte.
+Questa parte è sigillata con la ceralacca, da aprire più avanti.
+Qui le pagine sono incollate tra loro. Meglio non chiedere con cosa.
 Livello ??
 Livello %d
 Livello da %d a %d
@@ -1469,6 +1510,7 @@ Portava, su %d che hai saccheggiato: %s
 Preso dal suo corpo: %s
 Vista l'ultima volta
 Dove vive
+%s legge il resto della loro storia.
 Conosciute: %d, %d del tutto
 In mostra: %s
 tutto
@@ -1527,11 +1569,14 @@ raccolto da te
 Per sentito dire: ciò che i raccoglitori raccontano del vecchio mondo. Ciò che raccogli tu lo corregge.
 Dove
 Pagina
+Fai clic sulla pagina per voltarla, clic destro per tornare indietro
 Ciò che hai incontrato: %d
 Qui non c'è ancora niente da mostrare.
 Più avanti
 Lettera
 Mostra: %s
+Ritratto
+Dettagli
 Per prezzo
 Attiva prima la lista di raccolta nelle opzioni dell'HUD.
 La guida da campo non ha niente con quel nome.
@@ -1541,15 +1586,13 @@ la guida da campo si apre su tutto lo schermo, disegnata più grande; disattivat
 Testo della guida da campo a schermo intero
 quanto più grandi vengono disegnati testo, righe e icone della guida da campo quando riempie lo schermo, in percentuale della loro dimensione in finestra
 Aspetto della guida da campo
-un libro: la pergamena del libro degli incantesimi del gioco con inchiostro scuro, come il suo diario e il suo libro degli incantesimi; oppure la pagina scura dell'HUD
+un libro: la pergamena del libro degli incantesimi del gioco attorno a un pannello marrone scuro, come le sue finestre degli istruttori; oppure la pagina scura dell'HUD
 Dimensione della guida da campo
 quanto grande viene disegnata la guida da campo, in percentuale della scala dell'interfaccia del gioco (100 è la dimensione delle finestre del gioco)
 aprire o chiudere la guida da campo: le creature incontrate, i luoghi percorsi, ogni pesce, erba, minerale e pelle, dove si trova e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto, creatura o luogo
 Nessun posto libero sulle barre del controller. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
 Questo gioco non ha barre del controller per la Guida da campo. La aprono la sua macro o il suo tasto assegnato.
 Non c'è posto per un'altra macro, quindi la Guida da campo non ha ancora un pulsante.
-Le barre non si possono cambiare in combattimento. Riprova dopo.
-Posa prima ciò che hai in mano.
 Il gioco non ha voluto mettere la Guida da campo sulla tua barra.
 La Guida da campo è sulla tua barra, pagina %d: %s.
 La Guida da campo è già sulla tua barra, pagina %d: %s.
@@ -1585,6 +1628,10 @@ Abissi Oscuri
 Gnomeregan
 Kraal di Lamaspina
 Monastero Scarlatto
+Cimitero
+Biblioteca
+Armeria
+Cattedrale
 Tumuli di Lamaspina
 Uldaman
 Zul'Farrak
@@ -1601,21 +1648,104 @@ Stratholme
 Antro di Onyxia
 Altrove
 Piano %d
-Mappa di %s, %s
 La mappa del gioco stesso
 Mappa del mondo
 Spedizioni
 Nella guida all'avventura del gioco
 Visto cadere %d volte
 Non ancora visto cadere
-Missione %d
+Missioni
+Nessuna ancora nota. Le missioni che prendi per questo dungeon compaiono qui.
+Nel tuo registro missioni
+Pronta da consegnare
+Da consegnare a %s
+Non ancora presa
+Dopo %s
+Dal livello %d
+Completate: %d
 Boss
 Ancora nulla visto cadere
-Missioni
 Tutte le spedizioni
+Questo continente
+Questa zona
+Nessun dungeon in questa zona.
+Nessun dungeon qui.
+Nessuna missione nota per ora.
+Missioni: %d nel tuo registro, %d non ancora accettate
+Nascondi il registro
+Registro del dungeon
+Ala
+Piano
+Segna la prossima missione
 Clicca per la sua mappa
 Spedizioni nell'elenco delle mappe del gioco (sperimentale)
 sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo
+Missione %d
+Inizia da un oggetto: %s
+Da %s, %s
+Da %s
+Inizia a %s
+Non si sa ancora dove inizia
+Tutto: %s
+meno di quanto paga un mercante (%s)
+prezzo abituale non ancora noto
+%d%% sotto il prezzo abituale
+%d%% sopra il prezzo abituale
+circa il prezzo abituale
+%d tipi
+da
+%d in vendita
+anche le tue
+tua
+l'uno
+ancora %s
+offerta %s
+sei il miglior offerente
+solo offerta
+Quantità
+Compralo subito cadauno
+Fino a questo prezzo
+Compralo subito
+Prossima offerta minima
+Tempo rimasto
+Questa è tua: la casa d'aste non ti vende le tue.
+Un mercante lo vende a %s, non più che qui: compralo lì.
+Un mercante lo paga %s, più di quanto costa qui: comprato qui e rivenduto a un mercante, rende la differenza.
+Costa il %d%% in meno dei soliti %s: buon momento per comprare, se ti serve.
+Costa il %d%% in più dei soliti %s: compra solo se ti serve ora; di solito costa meno.
+Circa i soliti %s: un prezzo giusto.
+Prezzo abituale non ancora noto: il Mercato lo impara ogni giorno in cui leggi i prezzi della casa d'aste.
+A mostra tutte le sue aste, la più economica per prima.
+La casa d'aste ti vende prima i più economici: scegli quanti con la croce direzionale; ti dice il prezzo prima che paghi.
+A lo compra subito. X fa un'offerta: è tuo se nessuno offre di più prima della fine.
+Solo offerte: è tuo se nessuno offre di più prima della fine.
+La casa d'aste di questo client non si può sfogliare da qui.
+Scegli un tipo di merce, o premi Y per cercare per nome.
+%s: scegli un tipo, o la prima riga per tutto.
+Chiedo alla casa d'aste...
+Niente di questo è in vendita.
+%d trovati, i più economici per primi.
+Altri scendendo.
+Non ce n'è più in vendita.
+%s: %d in vendita, i più economici per primi.
+Cerca
+Chiedo il prezzo alla casa d'aste...
+Non comprare
+Hai %s: non basta.
+Il prezzo è salito da quando è stato letto l'elenco: era %s.
+Comprare %d %s per %s?
+%s cadauno. Ti arriva per posta.
+Compralo subito
+Comprare subito %s per %s?
+Ti arriva per posta.
+Offri
+Non offrire
+Offrire %s per %s?
+Se nessuno offre di più prima della fine, ti arriva per posta; se qualcuno lo fa, il denaro torna per posta.
+L'acquisto non è riuscito: l'elenco viene riletto.
+Sono spariti o il prezzo è cambiato: l'elenco viene riletto.
+Comprato: ti arriva per posta.
+La tua offerta è registrata: se nessuno offre di più, ti arriva per posta.
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
@@ -1627,13 +1757,15 @@ Un po' un azzardo (%d%%)
 Potrebbe restare lì un po' (%d%%)
 Non ci conterei (%d%%)
 Brutte probabilità, amico (%d%%)
+un mercante paga altrettanto
+un mercante paga %s; qui %s dopo la commissione
 +%s rispetto a un mercante
 nessun prezzo ancora noto
-un mercante paga altrettanto
 metti in vendita i %d che porti
 nessuno con te: creane altri, %s l'uno dopo i materiali
 nessuno con te: raccogline altri
-%d aste vendute su %d
+Troppo presto per dirlo
+nessuna è ancora finita
 circa %s guadagnati
 Continua a venderlo
 Si vende lentamente
@@ -1641,7 +1773,6 @@ chiedi meno, o mettine meno alla volta
 Smetti di metterlo in vendita
 i depositi costano più di quanto rende
 il resto potrebbe essere ancora in vendita
-Troppo presto per dirlo
 Il Mediatore
 Mercato
 ogni moneta contata, amico
@@ -1659,7 +1790,6 @@ letto %s
 Solito
 7 giorni: da %s a %s
 In vendita: %d aste, %d oggetti
-l'uno
 %s l'uno, %s per tutti i %d
 Hai messo in vendita %d qui, %d aste vendute
 Nessun prezzo noto: leggi prima la casa d'aste.
@@ -1696,22 +1826,81 @@ Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato vie
 Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
 Le tue vendite, il meglio per primo: %d su %d si vendono bene.
 Circa %s guadagnati in tutto.
+Metti all'asta %s: scegli prezzo, quantità e durata; A la pubblica.
 Ancora niente messo in vendita da qui.
+Nessuna tua asta è attiva e non hai offerte.
 nessun dato
 Vendita rapida
 Paziente
 Leggi tutti i prezzi
 Nascondi i tenuti
 Mostra i tenuti
-Le tue borse
-Le tue vendite
+Pagine
 Linea
 Candele
+Togli segno
+Segna da vendere
+Annulla asta
+Rileggi
 Metti
 %d di %d
 Metti %d di %d a %s l'uno
 Metti %d a %s
 Metti in vendita tutti i %d per %s
+Prezzo del 10%
+Prezzo suggerito
+Venduta
+il denaro arriva per posta
+battuta: %s
+le tue sono le più economiche
+superata
+la tua offerta
+Compralo subito in tutto
+Offerta più alta
+Altro venditore più economico
+La tua offerta
+Miglior offerente
+tu
+qualcun altro
+Venduta. Il denaro arriva nella tua cassetta, meno la quota della casa d'aste; qui non c'è niente da fare.
+Un altro venditore chiede %s, meno dei tuoi %s, e i compratori prendono prima il più economico. Annulla e rimettila sotto il suo prezzo se vale la cauzione persa; oppure aspetta, e la tua si venderà quando le sue saranno vendute.
+Le tue sono le più economiche, i compratori le vedono per prime: lasciale.
+Nessun prezzo di altri venditori ancora letto: leggi tutti i prezzi (LB) per vedere se qualcuno chiede meno.
+Sei il miglior offerente: se nessuno offre di più prima della fine, ti arriva per posta.
+Qualcuno ha offerto di più e il tuo denaro torna per posta. Rilancia solo se ne vale ancora la pena.
+La tua offerta resta valida finché qualcuno non offre di più o l'asta finisce.
+La casa d'aste di questo client non può elencare qui le tue aste.
+Lettura delle tue aste...
+Le tue aste: %d attive, %d vendute. Le tue offerte: %d.
+Battute da un altro venditore: %d.
+Lasciala
+Annullare costa %s.
+Annullare la tua asta di %s?
+Ti torna per posta; la cauzione non viene restituita.
+Annullata: ti torna per posta.
+Il tuo prezzo
+In tutto
+Durata
+Cauzione
+Quota della casa d'aste
+Ricevi se si vende
+Un mercante paga
+Probabilità di vendita
+Sotto l'altro venditore più economico (%s): i compratori vedono la tua per prima.
+Uguale all'altro venditore più economico: i compratori prendono l'uno o l'altro.
+Sopra l'altro venditore più economico (%s): la tua si vende dopo le sue, se i compratori aspettano tanto.
+Ci sono solo le tue: nessuno lo vende a meno, ma pochi compratori lo cercano.
+Nessun prezzo di altri venditori ancora letto: leggi prima tutti i prezzi, nelle tue borse.
+Dopo la quota della casa d'aste non ricevi più di quanto paga un mercante (%s cadauno): il mercante è il compratore migliore.
+Un mercante lo vende a %s: pochi pagano di più qui.
+La cauzione, %s, torna se si vende ed è persa se no.
+Suggerito: %s (%s).
+Vedi le sue aste
+Compra %d per %s
+Compralo subito per %s
+Offri %s
+%s: non più segnato per la casa d'aste
+%s: segnato da vendere alla casa d'aste
 Da qui non si può mettere in vendita alla casa d'aste di questo client.
 Messo %d a %s.
 Mercato alla casa d'aste: apri / chiudi
@@ -1719,6 +1908,8 @@ Saluto del banditore al Mercato
 un banditore goblin dice una breve battuta, dai suoni del gioco, quando si apre il Mercato; disattivato: si apre in silenzio
 Mercato: mostra ciò che tieni
 il Mercato elenca anche ciò che tieni: ciò da cui le tue professioni imparano ancora o che trasformano in qualcosa di più prezioso, e ciò che hai segnato da tenere; disattivato: solo ciò che venderesti
+Il Mercato si apre con la casa d'aste
+il Mercato si apre sopra la finestra della casa d'aste, che resta aperta sotto (le sue schede riportano lì); disattivato: la casa d'aste si apre come nel gioco, con il Mercato come scheda
 Mercato: grafico dei prezzi a candele
 il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni
 Mercato: nastro dei prezzi
@@ -1818,11 +2009,12 @@ o
 Raccogli %s
 fino a x%d
 fino a %d
-Nascondi
+Fai clic su una voce per farmarla.
+Farma tutto
 Il piano
 Farma questo
-Farma tutto
 Con la banca
+Nascondi
 Usa il piano
 due volte per nascondere
 Niente da provare qui.
@@ -1839,6 +2031,7 @@ Lista da farmare: %s, %d voluti.
 Da farmare
 altri %d
 Ancora niente da farmare.
+Fai clic su una voce per sceglierla.
 Una pila in più
 Togli
 Svuota
@@ -2307,8 +2500,10 @@ Scegli prima la tua ricompensa.
 Attualmente equipaggiato
 Pausa
 Avanti
-Obiettivi della missione
 %d esperienza
+Obiettivi della missione
+Altro sotto: levetta destra
+Altro sotto: rotella del mouse
 Riprendi
 Premi di nuovo %s per completare la missione.
 Fai di nuovo clic per completare la missione.
@@ -2333,9 +2528,9 @@ Tutti i %d pezzi
 %d pezzi su %d
 Manca: %s
 Ancora nessun set completo. %s mostra tutti i tuoi set.
+Mostra tutti i set
 Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.
 Annulla
-Mostra tutti i set
 Solo set completi
 Eliminare il set personalizzato %s? Non può essere recuperato.
 Elimina

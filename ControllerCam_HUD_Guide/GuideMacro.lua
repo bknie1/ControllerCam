@@ -1,4 +1,4 @@
--- ControllerCam HUD: the field guide (its macro).
+-- ControllerCam HUD: the Field Guide (its macro).
 -- With a controller the way into the guide is a button on your bar. So the guide makes one macro ("/cchud guide")
 -- and puts it on the first empty place of the gamepad bars, once on each character. /cchud guidebar does it again.
 --   * Only an empty place is filled. Nothing is moved or written over: a place is looked at before and after,
@@ -16,7 +16,8 @@ local L = ns.L
 local M = {}
 ns.GuideMacro = M
 
-M.NAME = "Field guide"                    -- (the macro's name: the game takes sixteen letters)
+M.NAME = "Field Guide"                    -- (the macro's name: the game takes sixteen letters)
+M.OLD_NAMES = { "Field guide" }          -- (what it was called before: renamed where found, staying on your bar)
 M.BODY = "/cchud guide"
 M.ICON = 133741                           -- a book
 M.WAIT = 12                               -- seconds after you arrive: the bars are filled in by then
@@ -26,8 +27,8 @@ local PRESS = { "PADDLEFT", "PADDUP", "PADDRIGHT", "PADDDOWN", "PAD3", "PAD4", "
 
 ns.RegisterSetting({
     key = "guideMacro", kind = "boolean", default = true, command = "guidemacro", section = "Fishing",
-    label = "Field guide button on your bar",
-    tip = "once on each character, a Field guide macro goes into the first empty place on your gamepad bars; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)",
+    label = "Field Guide button on your bar",
+    tip = "once on each character, a Field Guide macro goes into the first empty place on your gamepad bars; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)",
 })
 ns.RegisterSaved("guideMacroDone", function(old)
     local out = {}
@@ -66,10 +67,15 @@ function M.Places()
 end
 
 -- Is this slot's action our macro?
+local function Named(name)
+    if name == M.NAME then return true end
+    for _, old in ipairs(M.OLD_NAMES) do if name == old then return true end end
+    return false
+end
 local function Ours(slot)
-    if Call(G("GetActionText"), slot) == M.NAME then return true end
+    if Named(Call(G("GetActionText"), slot)) then return true end
     local kind, id = Call(G("GetActionInfo"), slot)
-    return kind == "macro" and Call(G("GetMacroInfo"), id) == M.NAME
+    return kind == "macro" and Named(Call(G("GetMacroInfo"), id))
 end
 
 local function Empty(slot)
@@ -93,7 +99,18 @@ end
 -- The macro, made when it is not there (for all your characters; among this one's own when those are full)
 function M.Macro()
     local index = Call(G("GetMacroIndexByName"), M.NAME)
-    if type(index) == "number" and index > 0 then return index end
+    if type(index) == "number" and index > 0 then
+        local name = Call(G("GetMacroInfo"), index)
+        if name and name ~= M.NAME then Call(G("EditMacro"), index, M.NAME, M.ICON, M.BODY) end
+        return index
+    end
+    for _, old in ipairs(M.OLD_NAMES) do                           -- (made under its old name: renamed in place,
+        index = Call(G("GetMacroIndexByName"), old)                --  so a bar that holds it keeps it)
+        if type(index) == "number" and index > 0 then
+            Call(G("EditMacro"), index, M.NAME, M.ICON, M.BODY)
+            return index
+        end
+    end
     local all, own = Call(G("GetNumMacros"))
     local perCharacter
     if (tonumber(all) or 0) >= (G("MAX_ACCOUNT_MACROS") or 120) then
@@ -136,12 +153,12 @@ function M.Put()
 end
 
 local SAID = {
-    full = L["No empty place on your gamepad bars. The Field guide macro is in your macros: put it where you like."],
-    nobars = L["This game has no gamepad bars to put the Field guide on. Its macro or key binding opens it."],
-    nomacro = L["No room for another macro, so the Field guide has no button yet."],
+    full = L["No empty place on your gamepad bars. The Field Guide macro is in your macros: put it where you like."],
+    nobars = L["This game has no gamepad bars to put the Field Guide on. Its macro or key binding opens it."],
+    nomacro = L["No room for another macro, so the Field Guide has no button yet."],
     combat = L["Your bars can't be changed in a fight. Try again after it."],
     cursor = L["Put down what you're holding first."],
-    refused = L["The game would not put the Field guide on your bar."],
+    refused = L["The game would not put the Field Guide on your bar."],
 }
 
 -- Done and said. asked: you asked for it (every answer is said); by itself only what you should know is said
@@ -150,10 +167,10 @@ function M.Do(asked)
     ns.Note("guide macro: %s%s", what, place and (" (page %d, place %d)"):format(place.page, place.id) or "")
     M.last = what .. (place and (" page %d place %d"):format(place.page, place.id) or "")
     if what == "placed" then
-        ns.Say(L["The Field guide is on your bar, page %d: %s."]:format(place.page, M.Words(place)))
+        ns.Say(L["The Field Guide is on your bar, page %d: %s."]:format(place.page, M.Words(place)))
     elseif asked then
         if what == "there" then
-            ns.Say(L["The Field guide is already on your bar, page %d: %s."]:format(place.page, M.Words(place)))
+            ns.Say(L["The Field Guide is already on your bar, page %d: %s."]:format(place.page, M.Words(place)))
         else
             ns.Say(SAID[what])
         end
@@ -165,9 +182,24 @@ function M.Do(asked)
     return what, place
 end
 
--- Once on each character
+-- A macro made under its old name ("Field guide") takes the new one, where it stands: once, out of a fight
+function M.Rename()
+    if M.renamed or InCombatLockdown() then return end
+    M.renamed = true
+    local names = { M.NAME, unpack(M.OLD_NAMES) }
+    for _, name in ipairs(names) do
+        local index = Call(G("GetMacroIndexByName"), name)
+        if type(index) == "number" and index > 0 then
+            if Call(G("GetMacroInfo"), index) ~= M.NAME then Call(G("EditMacro"), index, M.NAME, M.ICON, M.BODY) end
+            return
+        end
+    end
+end
+
+-- Once on each character, with the controller (the gamepad bars are not in use with mouse and keyboard: it waits)
 function M.First()
-    if not (ns.Guide and ns.Guide.active and ns.db.guideMacro) then return end
+    if ns.Guide and ns.Guide.active then M.Rename() end
+    if not (ns.Guide and ns.Guide.active and ns.db.guideMacro and ns.IsGamepadUI()) then return end
     if ns.db.guideMacroDone[Who()] or InCombatLockdown() then return end
     if #M.Places() == 0 then return end
     M.Do(false)
@@ -181,11 +213,11 @@ watch:SetScript("OnUpdate", ns.Protect(function(_, dt)
     since = 0
     if tries >= 5 or not ns.db then return end
     if InCombatLockdown() or Call(G("GetCursorInfo")) ~= nil then return end
-    if ns.Guide and ns.Guide.active and ns.db.guideMacro and not ns.db.guideMacroDone[Who()] then
+    if ns.Guide and ns.Guide.active and ns.db.guideMacro and ns.IsGamepadUI() and not ns.db.guideMacroDone[Who()] then
         tries = tries + 1
         M.First()
     end
 end))
 
 ns.RegisterCommand("guidebar", function() M.Do(true) end, "/cchud guidebar",
-    "put the Field guide's button on the first empty place of your gamepad bars (nothing on them is moved or written over)")
+    "put the Field Guide's button on the first empty place of your gamepad bars (nothing on them is moved or written over)")

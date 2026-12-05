@@ -96,8 +96,10 @@ ns.RegisterSaved("stanceChosen", function(v)
     end
     return out
 end)
+-- The gamepad bar's own: with mouse and keyboard the game's action bars are in use, so its stance bar is chosen
+-- and filled the next time you play in the Gamepad UI
 function S:Apply(run)
-    if not (run and S.Available()) or InCombatLockdown() then return end
+    if not (run and ns.IsGamepadUI() and S.Available()) or InCombatLockdown() then return end
     local me = S.Character()
     if ns.db.stanceChosen[me] then return end
     ns.db.stanceChosen[me] = true
@@ -320,7 +322,7 @@ end
 
 -- A form shifted into: its bar filled, once (in a fight: after it, if you are still in the form)
 function S.Shifted()
-    if not (ns.db and ns.db.formFill and ns.ShouldRun() and S.Available()) then return end
+    if not (ns.db and ns.db.formFill and ns.ShouldRun() and ns.IsGamepadUI() and S.Available()) then return end
     local f = S.Current()
     if not f then return end
     local key = Character() .. ":" .. f.spell

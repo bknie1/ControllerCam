@@ -26,10 +26,9 @@ local S = { voices = {}, shelves = {} }
 ns.Stories = S
 
 S.WAIT = { flight = 20, camp = 4, ride = 90, water = 150 }   -- into a moment this long before a tale may begin
-S.OPENING = 6                -- into a flight this long, a word about taking off (S.OPEN: how often)
-S.OPEN = 0.5
-S.TALE_EVERY = 600           -- tales this far apart on the road and at the water,
-S.FLIGHT_EVERY = 150         -- and this far apart on flights and by the fire
+S.GAP = { 900, 1800 }        -- a story on the stage (a tale, or a word and a thought) at most this often: a new gap
+                             -- each time, somewhere between these (seconds), so they never come like a clock
+S.CALM_FOR = 300             -- and none (nor a passing thought) until a fight is this long behind you
 S.THOUGHT_EVERY = { ride = 240, water = 300 }               -- thoughts of the road, of the water: this far apart
 S.SETTLE = 45                -- in the saddle this long before a thought of the road
 S.PLACE = 0.6                -- how often a thought of the road is about the place you ride through
@@ -342,6 +341,12 @@ end
 -- Tell it on the stage. Once begun it is told to the end, whatever the moment it began in does (the flight lands,
 -- the line comes in, the camp scene ends): only a fight puts it away, and it picks up after (Stage.lua). A tale
 -- counts as told once every passage has come up; stopped before that, it will be told again another time.
+-- A story over: the next one waits a while (S.GAP)
+function S.Told()
+    S.lastStory = GetTime()
+    S.gap = S.GAP[1] + (S.GAP[2] - S.GAP[1]) * (S.paceRandom or math.random)()
+end
+
 function S.Tell(t, why)
     local G = ns.Stage
     if not (G and t) then return false end
@@ -349,6 +354,7 @@ function S.Tell(t, why)
     script.onDone = function(_, reached)
         S.telling = nil
         S.lastTale = GetTime()
+        S.Told()
         if reached >= #t then
             local mine = S.Mine()
             if not mine.told[t.key] then mine.heard = (mine.heard or 0) + 1 end
@@ -370,7 +376,7 @@ function S.Exchange(occasion)
     if said then lines[#lines + 1] = { kind = "said", text = said } end
     if thought then lines[#lines + 1] = { kind = "thought", text = thought } end
     if #lines == 0 or not G then return false end
-    return G.Play({ lines = lines })
+    return G.Play({ lines = lines, onDone = function() S.Told() end })
 end
 
 -- A passing thought on the commentary's card: of the place you ride through, or of the moment
@@ -432,9 +438,16 @@ end
 
 local function Since(at) return at and (GetTime() - at) or math.huge end
 
+-- A fight far enough behind you for anything to be said or told
+function S.Calm() return Since(S.fightAt) >= S.CALM_FOR end
+
+-- Time for a story: calm, and long enough since the last (the first of a session: as soon as it is calm)
+function S.Due() return S.Calm() and Since(S.lastStory) >= (S.gap or 0) end
+
 function S.Step()
     if not S.On() then return end
     local now = GetTime()
+    if Fighting() then S.fightAt = now end
     local moment = S.Moment()
     if moment ~= S.moment then S.moment, S.since, S.did = moment, now, {} end
     if not moment then return end
@@ -442,35 +455,32 @@ function S.Step()
     local G, C = ns.Stage, ns.Commentary
     if not G or G.Playing() or (C and C.Current()) then return end
     if Fighting() or InInstance() or ns.Yes(Try(UnitIsDeadOrGhost, "player")) then return end
+    if not S.Calm() then return end
     local t, did = now - S.since, S.did
     if moment == "flight" then
         local game = ns.FlightGame
         if game and game.started then return end                   -- (the flight game has your eyes)
-        if not did.opening and t >= S.OPENING then
-            did.opening = true
-            if Roll() < S.OPEN and S.Exchange("flight") then return end
-        end
-        if (not did.tale or S.rehearsing) and t >= S.WAIT.flight and Since(S.lastTale) >= S.FLIGHT_EVERY
+        if (not did.tale or S.rehearsing) and t >= S.WAIT.flight and S.Due()
                 and Since(did.tried) >= 10 then                    -- (rehearsing: as many as the flight has time for)
             did.tried = now
             did.tale = true
             local left = S.FlightLeft()
             local tale = S.PickTale(left and (left - S.LANDING) or S.FLIGHT_MOST, nil, true)
-            if tale then S.Tell(tale, "flight") end
+            if not (tale and S.Tell(tale, "flight")) then S.Exchange("flight") end   -- (no tale fits: a word)
         end
     elseif moment == "camp" then
         local CF = ns.Campfire
         local scene = CF.scene
         local into = now - (tonumber(scene.at) or now)
-        if not did.camp and into >= S.WAIT.camp then
+        if not did.camp and into >= S.WAIT.camp and S.Due() then
             did.camp = true
             local room = (tonumber(CF.BUFFS_AT) or 48) - 2 - into    -- (done before the camp's gifts come up)
-            local tale = Roll() < S.CAMP_TALE and Since(S.lastTale) >= S.FLIGHT_EVERY and S.PickTale(room) or nil
+            local tale = Roll() < S.CAMP_TALE and S.PickTale(room) or nil
             if not (tale and S.Tell(tale, "camp")) then S.Exchange("rest") end
         end
     elseif moment == "water" or moment == "ride" then
         if moment == "ride" and not Moving() then return end
-        if t >= S.WAIT[moment] and Since(S.lastTale) >= S.TALE_EVERY and Since(did.tried) >= 60 then
+        if t >= S.WAIT[moment] and S.Due() and Since(did.tried) >= 60 then
             did.tried = now
             local tale = S.PickTale(nil, S.SHORT)
             if tale and S.Tell(tale, moment) then return end
@@ -534,8 +544,8 @@ ns.RegisterCommand("storylater", function() S.Later() end, "/cchud storylater",
 -- the last one. Kept until it is switched off, with a reminder at each login.
 ---------------------------------------------------------------------------
 S.REHEARSAL = {
-    stories = { WAIT = { flight = 8, camp = 4, ride = 20, water = 30 }, TALE_EVERY = 90, FLIGHT_EVERY = 20,
-                THOUGHT_EVERY = { ride = 40, water = 60 }, SETTLE = 10, OPEN = 1, CAMP_TALE = 1, PLACE = 0.8 },
+    stories = { WAIT = { flight = 8, camp = 4, ride = 20, water = 30 }, GAP = { 60, 90 }, CALM_FOR = 10,
+                THOUGHT_EVERY = { ride = 40, water = 60 }, SETTLE = 10, CAMP_TALE = 1, PLACE = 0.8 },
     commentary = { AMBIENT = 40, RETURN = 1, ARRIVE_ALOUD = 0.5, SUB_CHANCE = 1, SUB_EVERY = 30 },
     overheard = { ABOARD = 8, WAIT = 15 },                 -- (Overheard.lua: passengers talk sooner)
 }
@@ -694,6 +704,9 @@ function S.Describe()
         tostring(S.moment), S.telling and ("telling " .. S.telling.tale.key) or "none being told",
         (S.quietUntil and GetTime() < S.quietUntil) and "; put off" or "")
         .. (S.rehearsing and ("; rehearsing, %d written down"):format(#(ns.db and ns.db.storyLog or {})) or "")
+        .. ("; next story %s"):format(not S.Calm() and ("when calm (a fight %.0f s ago)"):format(GetTime() - S.fightAt)
+            or S.Due() and "when a moment comes"
+            or ("in %.0f s"):format((S.gap or 0) - (GetTime() - (S.lastStory or GetTime()))))
         .. (S.Overheard and ("; " .. S.Overheard.Describe()) or "")
         .. (S.ClassMoments and ("; " .. S.ClassMoments.Describe()) or "")
 end

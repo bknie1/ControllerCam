@@ -214,6 +214,7 @@ local function SetAll(a)
     for f, base in pairs(R.frames) do
         if not R.muted[f] then                           -- (put away altogether just now: not ours to fade)
             local v = base * a
+            if ns.StoryFades and ns.StoryFades(f) then v = v * ns.StoryShade() end   -- (a story told: Stage.lua)
             if math.abs((ns.AlphaOf(f) or 1) - v) > 0.004 then f:SetAlpha(v) end
         end
     end

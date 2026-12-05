@@ -49,7 +49,8 @@ ns.RegisterSetting({
 })
 ns.RegisterSetting({
     key = "castbar", kind = "boolean", default = true, command = "castbar", section = "Frames",
-    label = "Cast bar", tip = "our cast bar in place of the game's (it stays where Edit Mode puts the game's)",
+    label = "Cast bar",
+    tip = "our cast bar in place of the game's. To move it, open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar: ours sits where that one is, with the controller and with mouse and keyboard",
 })
 
 ns.RegisterSetting({
@@ -1167,8 +1168,43 @@ local OnEvent = ns.Protect(function(_, event, unit, target)
     CB:Refresh(event)
 end)
 
+-- Moving it: ours is drawn where the game's own Cast Bar sits, and Edit Mode moves that one, in either interface
+-- (no mover of our own, and nothing of ours in Edit Mode, which would taint it). While Edit Mode is open the game's
+-- bar is given back to be dragged. Whether the game holds it to its player frame (Edit Mode's "Lock to Player
+-- Frame"): true, false, or nil (it can't be told).
+CB.CAST_SYSTEM, CB.LOCK_SETTING = 1, 1          -- the game's numbers, where it has no names for them
+function CB.NativeLocked()
+    local layout = ns.Share and ns.Share.ActiveInfo and ns.Share.ActiveInfo()
+    local system = Enum and Enum.EditModeSystem and Enum.EditModeSystem.CastBar or CB.CAST_SYSTEM
+    local lock = Enum and Enum.EditModeCastBarSetting and Enum.EditModeCastBarSetting.LockToPlayerFrame
+        or CB.LOCK_SETTING
+    for _, sys in ipairs(type(layout) == "table" and type(layout.systems) == "table" and layout.systems or {}) do
+        if type(sys) == "table" and sys.system == system then
+            for _, set in ipairs(type(sys.settings) == "table" and sys.settings or {}) do
+                if type(set) == "table" and set.setting == lock then return set.value == 1 end
+            end
+            return false
+        end
+    end
+    return nil
+end
+
+-- Said once, the first time Edit Mode opens with our cast bar on (again if the game's is held to its frame)
+local function TellMove()
+    local db = ns.db
+    local locked = CB.NativeLocked()
+    if locked and not db.castMoveLockTold then
+        db.castMoveLockTold, db.castMoveTold = true, true
+        ns.Say(L["Your cast bar follows the game's Cast Bar, which is held to the player frame in this layout: select it here, untick Lock to Player Frame, then drag it. Ours goes with it."])
+    elseif not locked and not db.castMoveTold then
+        db.castMoveTold = true
+        ns.Say(L["Your cast bar follows the game's Cast Bar: drag that one here and ours goes with it."])
+    end
+end
+
 function CB:Apply(run)
     local want = run and ns.db.castbar and not ns.arranging and true or false
+    if run and ns.db.castbar and ns.arranging then TellMove() end
     ns.SetBlizzardHidden(NATIVE, want)
     if want and not frame then Build() end
     if frame then Place() end
@@ -1195,6 +1231,12 @@ ns.RegisterCheck(function(row, run, db)
     row(want and "the cast bar is ours" or "the cast bar is the game's", CB.active == want)
     if _G[NATIVE] then
         row(("the game's cast bar is %s"):format(want and "put aside" or "left alone"), ns.IsBlizzardHidden(NATIVE) == want)
+        -- (where Edit Mode keeps it, which is where ours sits: "held to the player frame" can't be dragged)
+        local p, rel, rp, x, y = _G[NATIVE]:GetPoint(1)
+        local locked = CB.NativeLocked()
+        row(("the game's cast bar sits at %s of %s (%s %s, %s); in Edit Mode held to the player frame: %s"):format(
+            tostring(p), tostring(type(rel) == "table" and rel.GetName and rel:GetName() or rel), tostring(rp),
+            tostring(x), tostring(y), locked == nil and "can't be told" or tostring(locked)), true)
     end
 end)
 

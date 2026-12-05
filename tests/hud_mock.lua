@@ -898,7 +898,7 @@ function GetNumAuctionItems(kind) return #mock.auctions end
 function GetAuctionItemInfo(kind, i)
     local a = mock.auctions[i]
     if not a then return nil end
-    return "name", 1, a.count, 1, true, 1, "", 0, 0, a.buyout, 0, false, nil, "owner", nil, 0, a.id, true
+    return "name", 1, a.count, 1, true, 1, "", 0, 0, a.buyout, 0, false, nil, a.owner or "owner", nil, 0, a.id, true
 end
 
 -- Flights: the flight master's map (its places, which one you are at), its buttons, and being on a flight

@@ -1,6 +1,6 @@
 -- ControllerCam HUD: the game's own frames in the HUD's look.
 -- The tooltips, buffs, quest tracker, minimap, experience bar, chat tabs and gamepad bars stay the game's: they
--- keep working, keep their options and positions, and the mouse UI keeps its look. While the HUD runs, they are
+-- keep working, keep their options and positions, and the mouse UI's action bars keep their look. While the HUD runs, they are
 -- dressed like the HUD: dark glass panels with a thin edge, round buttons with a slim ring, outlined text.
 --
 -- How, so nothing of the game's is broken:
@@ -20,7 +20,7 @@ ns.Skin = S
 ns.RegisterSetting({
     key = "skin", kind = "boolean", default = true, command = "skin", section = "Look",
     label = "Restyle the game's own frames",
-    tip = "tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the mouse UI keeps the game's)",
+    tip = "tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the action bars of the mouse and keyboard UI keep the game's)",
 })
 
 -- The palette of the dressing

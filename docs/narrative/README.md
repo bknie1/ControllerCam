@@ -26,6 +26,10 @@ same thing twice for a long time.
 
 ### When things are said
 
+Stories on the stage, tales and exchanges alike, come at most once every 15 to 30 minutes (a new random
+gap each time), and none, nor any passing thought, until a fight is 5 minutes behind you (S.GAP,
+S.CALM_FOR). The table's own pacing applies within that.
+
 | Moment | What happens | How often |
 |---|---|---|
 | Walking into a zone | A thought about the place from your people's point of view, sometimes with a word out loud. A zone you know may get another on a later visit until its lines are used up; then thoughts that fit anywhere. | At least 3 minutes apart; half of return visits |

@@ -515,7 +515,8 @@ local function Layouts()
         if ok and type(all) == "table" then
             local names = {}
             for i, layout in ipairs(type(all.layouts) == "table" and all.layouts or {}) do
-                names[i] = ("%s (kind %s)"):format(tostring(layout.layoutName), tostring(layout.layoutType))
+                names[i] = ("%s (kind %s, for %s)"):format(tostring(layout.layoutName), tostring(layout.layoutType),
+                    tostring(ns.Share.LayoutKind(layout) or "?"))
             end
             out[#out + 1] = ("active number %s of %d built in + %d yours: %s"):format(tostring(all.activeLayout),
                 ns.Share.BuiltinLayouts(), #names, table.concat(names, ", "))
@@ -531,7 +532,20 @@ local function Layouts()
         out[#out + 1] = layout.text
     end
     out[#out + 1] = "screen offered: " .. tostring(ns.db.screenAsked) .. ", for mouse and keyboard: "
-        .. tostring(ns.db.screenAskedMouse)
+        .. tostring(ns.db.screenAskedMouse) .. "; where to choose it said: " .. tostring(ns.db.screenPointed)
+        .. ", for mouse and keyboard: " .. tostring(ns.db.screenPointedMouse)
+    -- (what marks a layout for the Gamepad UI or for mouse and keyboard: the fields the game's own differ in)
+    out[#out + 1] = "the interfaces' layouts told apart by: " .. ns.Share.KindText()
+    local active = ns.Share.ActiveInfo()
+    if active then
+        local fields = {}
+        for k, v in pairs(active) do
+            if type(v) ~= "table" and type(v) ~= "function" then fields[#fields + 1] = k .. "=" .. tostring(v) end
+        end
+        table.sort(fields)
+        out[#out + 1] = ("the active layout is for %s; its fields: %s"):format(
+            tostring(ns.Share.LayoutKind(active) or "?"), table.concat(fields, ", "))
+    end
     -- the input mode, and what the mouse and keyboard layout is made from (SetActiveLayout is never called: the
     -- game refused it from a click; whether it has the function is listed above)
     out[#out + 1] = ("input mode %s (the game says %s, its setting %s), the HUD applied for %s; changes seen: %s"):format(
@@ -539,12 +553,15 @@ local function Layouts()
             and select(2, pcall(_G.C_InputInterfaceStyle.GetCurrentStyle))),
         Text((GetCVar(ns.STYLE_CVAR))), tostring(ns.modeApplied),
         #ns.modeChanges > 0 and table.concat(ns.modeChanges, ", ") or "none")
+    out[#out + 1] = ("runs with mouse and keyboard too: %s; waiting for a fight to end: %s; the parts as last applied: %s"):format(
+        tostring(ns.db.always), tostring(ns.modeWaiting or false), tostring(ns.modeParts or "not yet"))
     local M = _G.EditModePresetLayoutManager
     out[#out + 1] = ("the game's preset layouts can be copied: %s; CCHUD (Mouse/Keyboard) can be made: %s; ours "
         .. "there: CCHUD %s, CCHUD (Mouse/Keyboard) %s"):format(
         tostring(type(M) == "table" and type(M.GetCopyOfPresetLayouts) == "function"),
         tostring(ns.Presets and ns.Presets.MouseLayout() ~= nil),
-        tostring(ns.Share.HasLayout(ns.Presets.SCREEN.name)), tostring(ns.Share.HasLayout(ns.Presets.SCREEN_MOUSE.name)))
+        tostring(ns.Share.HasLayout(ns.Presets.SCREEN.name, "pad")),
+        tostring(ns.Share.HasLayout(ns.Presets.SCREEN_MOUSE.name, "mouse")))
     return out
 end
 
@@ -688,6 +705,7 @@ D.SECTIONS = {
     { "battleground", function() return D.Battleground() end },
     { "open when refused", function() return D.windows end },
     { "sizes", function() return ns.Sizes and ns.Sizes.Describe() or {} end },
+    { "menus", function() return ns.MenuBacks and ns.MenuBacks.Describe() or {} end },
     { "screen", Screen },
     { "bindings", Bindings },
     { "pad", function() return ns.PadButtons and ns.PadButtons.Report() or {} end },

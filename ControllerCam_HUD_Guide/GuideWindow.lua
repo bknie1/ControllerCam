@@ -1,4 +1,4 @@
--- ControllerCam HUD: the field guide (the window).
+-- ControllerCam HUD: the Field Guide (the window).
 -- /cchud guide, or its key binding. The journal of everything you learn by playing, its pages down the left edge as
 -- the game's own controller windows keep their tabs:
 --   Journal (what it learned lately), Bestiary and Fauna (the creatures you came across, telling more the more you
@@ -9,9 +9,9 @@
 -- right to the next letter (the letters run along the top), Y orders by name or the other way (price, most
 -- defeated, latest visit), X shows everything or a part of it, A puts the chosen thing on your farm list (on the
 -- Journal: opens what it learned), B closes. With the mouse: point at a row, click a page.
--- It is a book: the game's own spellbook parchment with dark ink (or the HUD's dark page: "Field guide look"). It
--- fills the screen, or is a window in the middle of it (the option "Field guide fills the screen"), at the game's
--- own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field guide button
+-- It is a book: the game's own spellbook parchment with dark ink (or the HUD's dark page: "Field Guide look"). It
+-- fills the screen, or is a window in the middle of it (the option "Field Guide fills the screen"), at the game's
+-- own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field Guide button
 -- under the game's menu (ours, hung under the menu as the Reload button is: nothing is added to it). Those buttons
 -- are bound to the window while it is open (ns.PadKeys); every other button stays the game's, and so does a fight.
 -- /cchud guide <a piece of a name> opens it at that item, creature or place.
@@ -39,31 +39,45 @@ W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interfac
             cloth = "Interface\\Icons\\INV_Fabric_Linen_01", item = "Interface\\Icons\\INV_Misc_Bag_08",
             money = "Interface\\Icons\\INV_Misc_Coin_01" }
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD1", "PAD3", "PAD4",
-           "PAD2", "ESCAPE" }
+           "PAD2", "PADRTRIGGER", "ESCAPE" }
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
 local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above the rows and below them
-local WIDTH, HEIGHT = 860, 480                 -- as a window, at least (tall enough for the longest entry)
+local WIDTH, HEIGHT = 960, 540                 -- as a window, at least (tall enough for the longest entry)
 W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 16, 128, 66   -- the pages' tabs, down the left edge, from under the rule
 W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 16, 8 -- a tab's height (less on a short page), and between the parts
-W.PART_WIDE, W.PART_TALL = 0.65, 0.7           -- as a window: this much of the screen, each way
+W.PART_WIDE, W.PART_TALL = 0.74, 0.8           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
 W.MARGIN = 22                                  -- room between the words and the page's edges
 W.RULE_Y = 52                                  -- the rule under the title, this far down the page
 W.LIKENESS_EVERY, W.LIKENESS_FADE = 6, 0.5     -- a kin's likenesses in turn: seconds each is shown, and to fade
+W.SNIPPET_LINES = 3                            -- under a creature's portrait: the first lines of its entry
 
 -- The two looks: the HUD's dark page, and a book: the game's own spellbook parchment (where this client has it,
--- else its quest parchment, else a plain parchment colour) with dark ink. On the book every word is ink: the
--- quieter words a lighter brown, never grey, so they read on the paper; the chosen page's tab in red ink.
+-- else its quest parchment, else a plain parchment colour) round a dark brown panel, as the game's trainer windows
+-- are (2026-12-03: dark ink on the paper read too faintly at these sizes). Only the title and the line under it are
+-- on the paper, in dark ink with a pale emboss under them (paperText, paperMuted, emboss) and a soft wash of light
+-- behind (wash). Everything else is on the panel (inset): cream words, quieter ones a warm tan, names and heads in
+-- the game's gold, each word with a black shadow and no outline, as the game writes on its own dark panels. The
+-- panel is a deep brown, with the game's stone grain over it (tinted warm, faint) and a gilt edge.
 W.LOOKS = {
     { text = C.text, muted = C.muted, head = { 0.98, 0.82, 0.3 }, hl = { 1, 1, 1, 0.09 },
       tab = C.muted, tabOn = C.text,
       back = { 0.05, 0.05, 0.04, 0.96 }, line = { 0.98, 0.82, 0.3, 0.6 }, spine = { 0, 0, 0, 0.35 },
-      red = "|cffff6060", gold = "|cfffad14d", lit = "|cffffffff", dim = "|cff5a6070" },
-    { text = { 0.14, 0.09, 0.03 }, muted = { 0.31, 0.22, 0.12 }, head = { 0.47, 0.09, 0.03 },
-      hl = { 0.42, 0.25, 0.08, 0.2 }, tab = { 0.22, 0.15, 0.07 }, tabOn = { 0.47, 0.09, 0.03 },
-      back = { 0.87, 0.79, 0.62, 1 }, line = { 0.35, 0.22, 0.1, 0.8 }, spine = { 0.3, 0.18, 0.06, 0.28 },
-      red = "|cff8c1a10", gold = "|cff8c1a10", lit = "|cff24170a", dim = "|cffa08a66", parchment = true },
+      red = "|cffff6060", gold = "|cfffad14d", lit = "|cffffffff", dim = "|cff5a6070", blot = { 78, 84, 98 },
+      tag = { 0.8, 0.8, 0.8 } },
+    { text = { 0.96, 0.91, 0.8 }, muted = { 0.8, 0.7, 0.54 }, head = { 1, 0.82, 0.3 },
+      hl = { 1, 0.84, 0.5, 0.13 }, tab = { 0.86, 0.78, 0.63 }, tabOn = { 1, 0.82, 0.3 },
+      back = { 0.87, 0.79, 0.62, 1 }, line = { 0.35, 0.22, 0.1, 0.8 }, spine = { 0, 0, 0, 0.3 },
+      paperText = { 0.16, 0.09, 0.03 }, paperMuted = { 0.24, 0.15, 0.06 },
+      emboss = { 1, 0.96, 0.84, 0.3 }, wash = { 1, 0.95, 0.82 }, mark = { 1, 0.82, 0.3, 0.24 },
+      inset = { back = { 0.15, 0.095, 0.05, 0.96 }, grain = { 0.62, 0.44, 0.26, 0.3 },
+                edge = { 0.62, 0.46, 0.2, 0.9 }, inner = { 0.6, 0.47, 0.3, 0.35 } },
+      red = "|cffff7a5c", gold = "|cffffd24d", lit = "|cfff5e8cc", dim = "|cff7d6a50", blot = { 112, 86, 54 },
+      tag = { 0.9, 0.84, 0.71 },
+      parchment = true },
 }
+W.GRAIN = "Interface\\FrameGeneral\\UI-Background-Rock"   -- (the game's own stone, tiled; tinted brown on the panel)
+W.INSET_IN = 10                                            -- the panel's edge, this far in from the page's sides
 W.PARCHMENT = { "spellbook-Page-Right-C60", "QuestBG-Parchment", "QuestDetailsBackgrounds", "UI-Frame-Parchment" }
 -- The spellbook's page has a near-black band across its top, where the spellbook puts its tabs (about a tenth of
 -- the page), and a shadow under it that fades into the paper. The guide's title sits there, so that part of the
@@ -71,38 +85,42 @@ W.PARCHMENT = { "spellbook-Page-Right-C60", "QuestBG-Parchment", "QuestDetailsBa
 -- the band ends at 9% of the art's height, the shadow is faint by 14%)
 W.ART_TOP = { ["spellbook-Page-Right-C60"] = 0.14 }
 W.DIVIDER = "spellbook-divider"                -- the spellbook's rule, under the title
-W.ink = W.LOOKS[2]
+W.ink = W.LOOKS[1]
 
 ns.RegisterSetting({
     key = "guideFills", kind = "boolean", default = false, command = "guidefull", section = "Fishing",
-    label = "Field guide fills the screen",
-    tip = "the field guide opens over the whole screen, drawn larger; off, it is a window over about two thirds of the screen",
+    label = "Field Guide fills the screen",
+    tip = "the Field Guide opens over the whole screen, drawn larger; off, it is a window over about two thirds of the screen",
 })
 ns.RegisterSetting({
     key = "guideFullText", kind = "number", default = 1.6, min = 1, max = 2.4, percent = true,
-    command = "guidetext", section = "Fishing", label = "Field guide text, filling the screen",
-    tip = "how much larger the field guide's text, rows and icons are drawn when it fills the screen, in percent of their size as a window",
+    command = "guidetext", section = "Fishing", label = "Field Guide text, filling the screen",
+    tip = "how much larger the Field Guide's text, rows and icons are drawn when it fills the screen, in percent of their size as a window",
 })
 ns.RegisterSetting({
-    key = "guideLook", kind = "number", default = 2, min = 1, max = 2, command = "guidelook", section = "Fishing",
+    key = "guideLook", kind = "number", default = 1, min = 1, max = 2, command = "guidelook", section = "Fishing",
     choices = { "Dark", "Book" },
-    label = "Field guide look",
-    tip = "a book: the game's own spellbook parchment with dark ink, as its journal and spellbook are; or the HUD's dark page",
+    label = "Field Guide look",
+    tip = "a book: the game's spellbook parchment round a dark brown panel, as its trainer windows are; or the HUD's dark page",
 })
+-- The dark page is the look to begin with again (2026-12-03: on the parchment the ink read too faintly; the book
+-- waits for its polish). A book chosen before is turned to the dark page once; choose the book again and it stays.
+ns.RegisterSaved("guideDarkOnce", function(old) return old and true or false end)
+function W.DarkOnce()
+    local db = ns.db
+    if db and not db.guideDarkOnce then db.guideLook, db.guideDarkOnce = 1, true end
+end
+W.DarkOnce()
 ns.RegisterSetting({
     key = "guideScale", kind = "number", default = 1, min = 0.8, max = 2, percent = true,
-    command = "guidesize", section = "Fishing", label = "Field guide size",
-    tip = "how large the field guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)",
+    command = "guidesize", section = "Fishing", label = "Field Guide size",
+    tip = "how large the Field Guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)",
 })
 ns.RegisterSaved("guideTold", function(old) return old and true or false end)
+-- a creature's entry as words only (true), or its portrait with the first lines under it (RT turns it)
+ns.RegisterSaved("guideDetails", function(old) return old and true or false end)
 
 local frame
-
-local function KeyName(key)
-    if ns.KeyText then return ns.KeyText(key) end                  -- (your controller's own icons: PadIcons.lua)
-    local text = GetBindingText and GetBindingText(key) or key
-    return (type(text) == "string" and text ~= "") and text or key
-end
 
 local function Icon(id)
     if id and C_Item and C_Item.GetItemIconByID then
@@ -207,28 +225,51 @@ local function Build()
     frame.edge:SetWidth(1)
     frame.rule = page:CreateTexture(nil, "ARTWORK")                -- under the title
     frame.rule:SetHeight(2)
-    frame.title = ns.FontString(page, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN, -14)
-    frame.title:SetText(L["Field guide"])
-    frame.summary = ns.FontString(page, 9, "LEFT")
+    -- a soft wash of light behind the title, fading to the right, so it reads where the paper is darkest
+    frame.wash = page:CreateTexture(nil, "BACKGROUND")
+    frame.wash:SetPoint("TOPLEFT", page, "TOPLEFT", 0, 0)
+    frame.title = ns.FontString(page, 19, "LEFT")
+    frame.title:SetPoint("TOPLEFT", page, "TOPLEFT", W.MARGIN, -12)
+    frame.title:SetText(L["Field Guide"])
+    frame.summary = ns.FontString(page, 10, "LEFT")
     frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -5)
     frame.summary:SetTextColor(unpack(C.muted))
     for _, p in ipairs(W.PAGES) do W.tabs[p] = Tab(p) end
 
-    -- On parchment the words are plain ink: no outline, no shadow (and the HUD's outline again on the dark look)
+    frame.title.onPaper, frame.summary.onPaper = true, true
+    -- the book's dark panel, under everything but the title (W:Layout places it; on the dark look it is hidden)
+    frame.inset = page:CreateTexture(nil, "BACKGROUND", nil, -8)
+    frame.grain = page:CreateTexture(nil, "BACKGROUND", nil, -7)
+    frame.grain:SetAllPoints(frame.inset)
+    frame.insetEdges = {}
+    for i = 1, 8 do frame.insetEdges[i] = page:CreateTexture(nil, "BORDER") end   -- (four gilt, four faint inside)
+
+    -- On the paper the words are ink: no outline, and a pale emboss under each (where the paper is dark it lifts
+    -- them off it, where it is light it hardly shows). On the book's dark panel: no outline, a black shadow, as
+    -- the game writes on its own panels. The HUD's outline and dark shadow again on the dark look.
     function W.Plain(fs)
         local file, size = fs:GetFont()
         if not file then return end
         fs.plainInk = W.ink.parchment and true or nil              -- (kept so when the HUD sets its text size)
-        if W.ink.parchment then
+        if W.ink.parchment and (fs.onPaper or not W.ink.inset) then
             fs:SetFont(file, size, "")
-            fs:SetShadowOffset(0, 0)
+            if fs.SetShadowColor then fs:SetShadowColor(unpack(W.ink.emboss)) end
+            fs:SetShadowOffset(1, -1)
+        elseif W.ink.parchment then
+            fs:SetFont(file, size, "")
+            if fs.SetShadowColor then fs:SetShadowColor(0, 0, 0, 1) end
+            fs:SetShadowOffset(1, -1)
         else
             fs:SetFont(file, size, "OUTLINE")
+            if fs.SetShadowColor then fs:SetShadowColor(0, 0, 0, 0.9) end
             fs:SetShadowOffset(1, -1)
         end
     end
+    frame.letterBand = page:CreateTexture(nil, "BACKGROUND")       -- a quiet band under the letters,
+    frame.letterMark = page:CreateTexture(nil, "ARTWORK")          -- and a plate under the chosen one
     frame.letters = ns.FontString(page, 10, "LEFT")                -- the letters of this page's names
+    frame.measure = ns.FontString(page, 10, "LEFT")                -- (how wide the letters before the chosen one are)
+    frame.measure:Hide()
     function W.Row(i)
         if W.rows[i] then return W.rows[i] end
         local r = CreateFrame("Button", nil, page)
@@ -237,13 +278,19 @@ local function Build()
         r.hl:SetAllPoints(r)
         r.hl:SetColorTexture(unpack(W.ink.hl))
         r.hl:Hide()
+        r.bar = r:CreateTexture(nil, "ARTWORK")                   -- the chosen row's mark, along its edge
+        r.bar:SetPoint("TOPLEFT", r, "TOPLEFT", 0, 0)
+        r.bar:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
+        r.bar:SetWidth(3)
+        r.bar:SetColorTexture(unpack(W.ink.tabOn))
+        r.bar:Hide()
         r.icon = r:CreateTexture(nil, "ARTWORK")
         r.icon:SetSize(28, 28)
         r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
         r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         r.name = ns.FontString(r, 10, "LEFT")
         r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 10, -1)
-        r.sub = ns.FontString(r, 8, "LEFT")
+        r.sub = ns.FontString(r, 9, "LEFT")
         r.sub:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 10, 1)
         r.sub:SetTextColor(unpack(W.ink.muted))
         for _, fs in ipairs({ r.name, r.sub }) do
@@ -268,6 +315,10 @@ local function Build()
     if frame.model then frame.model:Hide() end
     frame.name = ns.FontString(page, 13, "LEFT")
     frame.name:SetPoint("TOPLEFT", frame.bigIcon, "TOPRIGHT", 10, -4)
+    -- its kin under its name, as the game writes a guild or a title under a name ("<Twilight's Hammer>")
+    frame.tag = ns.FontString(page, 10, "LEFT")
+    frame.tag:SetPoint("TOPLEFT", frame.name, "BOTTOMLEFT", 0, -2)
+    if frame.tag.SetWordWrap then frame.tag:SetWordWrap(false) end
     frame.facts = ns.FontString(page, 10, "LEFT")
     frame.facts:SetPoint("TOPLEFT", frame.bigIcon, "BOTTOMLEFT", 0, -12)
     frame.whereHead = ns.FontString(page, 10, "LEFT")
@@ -275,10 +326,19 @@ local function Build()
     frame.whereHead:SetTextColor(0.98, 0.82, 0.3)
     frame.where = ns.FontString(page, 10, "LEFT")
     frame.where:SetPoint("TOPLEFT", frame.whereHead, "BOTTOMLEFT", 0, -4)
-    frame.lore = ns.FontString(page, 9, "LEFT")
+    frame.lore = ns.FontString(page, 10, "LEFT")
     frame.lore:SetPoint("TOPLEFT", frame.where, "BOTTOMLEFT", 0, -12)
     frame.lore:SetTextColor(unpack(C.muted))
-    for _, fs in ipairs({ frame.name, frame.facts, frame.where, frame.lore }) do
+    -- a creature's portrait view: its likeness large, and the first lines of its entry under it (the whole entry,
+    -- words only, the other way: RT, or a click on the likeness)
+    frame.snippet = ns.FontString(page, 10, "LEFT")
+    frame.snippet:SetPoint("TOPLEFT", frame.model or frame.bigIcon, "BOTTOMLEFT", 0, -10)
+    frame.snippet:Hide()
+    if frame.model then
+        frame.model:SetScript("OnMouseUp", ns.Protect(function() W:Pad("PADRTRIGGER") end))
+        if frame.model.EnableMouse then frame.model:EnableMouse(true) end
+    end
+    for _, fs in ipairs({ frame.name, frame.facts, frame.where, frame.lore, frame.snippet }) do
         if fs.SetWordWrap then fs:SetWordWrap(true) end
         if fs.SetJustifyV then fs:SetJustifyV("TOP") end
         if fs.SetSpacing then fs:SetSpacing(3) end
@@ -292,8 +352,10 @@ local function Build()
 
     -- reading a creature's story (A on its entry): a part to a page, where the list and the entry were
     frame.readTitle = ns.FontString(page, 13, "LEFT")
+    frame.readTag = ns.FontString(page, 10, "LEFT")
+    frame.readTag:SetPoint("TOPLEFT", frame.readTitle, "BOTTOMLEFT", 0, -2)
     frame.read = ns.FontString(page, 11, "LEFT")
-    frame.read:SetPoint("TOPLEFT", frame.readTitle, "BOTTOMLEFT", 0, -12)
+    frame.read:SetPoint("TOPLEFT", frame.readTag, "BOTTOMLEFT", 0, -10)
     frame.readFoot = ns.FontString(page, 9, "LEFT")
     frame.readFoot:SetPoint("TOPLEFT", frame.read, "BOTTOMLEFT", 0, -14)
     for _, fs in ipairs({ frame.read, frame.readFoot }) do
@@ -305,7 +367,7 @@ local function Build()
     frame.readClick:SetAllPoints(frame.read)
     if frame.readClick.RegisterForClicks then frame.readClick:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
     frame.readClick:SetScript("OnClick", ns.Protect(function(_, mouse) W:TurnStory(mouse == "RightButton" and -1 or 1) end))
-    for _, x in ipairs({ frame.readTitle, frame.read, frame.readFoot, frame.readClick }) do x:Hide() end
+    for _, x in ipairs({ frame.readTitle, frame.readTag, frame.read, frame.readFoot, frame.readClick }) do x:Hide() end
     frame:SetScript("OnUpdate", ns.Protect(function(_, elapsed) W:Turnover(elapsed) end))
 
     W.keys = ns.PadKeys("Guide", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
@@ -320,9 +382,10 @@ end
 -- The look: the page's colour and art, and the ink of every word on it
 function W:Ink()
     local db = ns.db or {}
-    local ink = W.LOOKS[tonumber(db.guideLook) or 2] or W.LOOKS[2]
+    W.DarkOnce()
+    local ink = W.LOOKS[tonumber(db.guideLook) or 1] or W.LOOKS[1]
     W.ink = ink
-    if ns.Guide and ns.Guide.Ink then ns.Guide.Ink(ink.parchment) end
+    if ns.Guide and ns.Guide.Ink then ns.Guide.Ink(ink.parchment and not ink.inset, ink.inset and true) end
     if not frame then return end
     frame.back:SetColorTexture(unpack(ink.back))
     local art
@@ -355,10 +418,46 @@ function W:Ink()
     for _, fs in ipairs({ frame.summary, frame.count, frame.lore, frame.empty, frame.hint, frame.readFoot }) do
         fs:SetTextColor(unpack(ink.muted))
     end
+    frame.snippet:SetTextColor(unpack(ink.text))
     frame.whereHead:SetTextColor(unpack(ink.head))
+    frame.name:SetTextColor(unpack(ink.inset and ink.head or ink.text))   -- (on the panel, a name in gold)
+    frame.readTitle:SetTextColor(unpack(ink.inset and ink.head or ink.text))
+    frame.tag:SetTextColor(unpack(ink.tag))
+    frame.readTag:SetTextColor(unpack(ink.tag))
+    frame.title:SetTextColor(unpack(ink.paperText or ink.text))
+    frame.summary:SetTextColor(unpack(ink.paperMuted or ink.muted))
+    -- the book's dark panel: its colour, the game's stone grain over it, and its edges
+    local inset = ink.inset
+    if inset then
+        frame.inset:SetColorTexture(unpack(inset.back))
+        frame.grain:SetTexture(W.GRAIN, "REPEAT", "REPEAT")
+        if frame.grain.SetHorizTile then frame.grain:SetHorizTile(true) end
+        if frame.grain.SetVertTile then frame.grain:SetVertTile(true) end
+        frame.grain:SetVertexColor(unpack(inset.grain))
+        for i, t in ipairs(frame.insetEdges) do t:SetColorTexture(unpack(i <= 4 and inset.edge or inset.inner)) end
+    end
+    for _, t in ipairs({ frame.inset, frame.grain, unpack(frame.insetEdges) }) do
+        if inset then t:Show() else t:Hide() end
+    end
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.summary, frame.count, frame.lore,
-                          frame.empty, frame.hint, frame.whereHead, frame.letters, frame.readTitle, frame.read,
-                          frame.readFoot }) do W.Plain(fs) end
+                          frame.empty, frame.hint, frame.whereHead, frame.letters, frame.measure, frame.readTitle,
+                          frame.read, frame.readFoot, frame.snippet, frame.tag, frame.readTag }) do W.Plain(fs) end
+    -- the wash behind the title (on the book only), the band under the letters and the plate under the chosen one
+    if ink.wash then
+        local a = ink.wash
+        frame.wash:SetColorTexture(1, 1, 1, 1)
+        local done = CreateColor and pcall(frame.wash.SetGradient, frame.wash, "HORIZONTAL",
+            CreateColor(a[1], a[2], a[3], 0.55), CreateColor(a[1], a[2], a[3], 0))
+        if not done and frame.wash.SetGradientAlpha then
+            done = pcall(frame.wash.SetGradientAlpha, frame.wash, "HORIZONTAL", a[1], a[2], a[3], 0.55, a[1], a[2], a[3], 0)
+        end
+        if not done then frame.wash:SetColorTexture(a[1], a[2], a[3], 0.22) end
+        frame.wash:Show()
+    else
+        frame.wash:Hide()
+    end
+    frame.letterBand:SetColorTexture(ink.hl[1], ink.hl[2], ink.hl[3], (ink.parchment and not ink.inset) and 0.1 or 0.05)
+    frame.letterMark:SetColorTexture(unpack(ink.mark or { 1, 1, 1, 0.14 }))
     for _, tab in pairs(W.tabs) do
         W.Plain(tab.name)
         tab.sel:SetColorTexture(unpack(ink.hl))
@@ -366,6 +465,7 @@ function W:Ink()
     end
     for _, r in ipairs(W.rows) do
         r.hl:SetColorTexture(unpack(ink.hl))
+        r.bar:SetColorTexture(unpack(ink.tabOn))
         r.sub:SetTextColor(unpack(ink.muted))
         W.Plain(r.name)
         W.Plain(r.sub)
@@ -432,9 +532,33 @@ function W:Layout()
     -- the title and the line under it: as tall as the words are drawn (a larger text size takes more room), and
     -- everything under the rule moved down by as much
     local ts = (ns.db and tonumber(ns.db.textScale)) or 1
-    local ruleY = math.max(W.RULE_Y, math.ceil(14 + Tall(frame.title, 15 * ts) + 5 + Tall(frame.summary, 9 * ts) + 10))
+    local ruleY = math.max(W.RULE_Y, math.ceil(12 + Tall(frame.title, 19 * ts) + 5 + Tall(frame.summary, 10 * ts) + 10))
     local top, tabsTop = TOP + ruleY - W.RULE_Y, W.TABS_TOP + ruleY - W.RULE_Y
-    self.ruleY = ruleY
+    self.ruleY, self.topY = ruleY, top
+    frame.wash:SetSize(math.floor(pw * 0.6), ruleY)
+    -- the book's dark panel: from just under the rule to near the foot, a little in from each side; a gilt line
+    -- round it and a faint one a pixel inside, as the game edges its own panels
+    local inX = W.INSET_IN
+    frame.inset:ClearAllPoints()
+    frame.inset:SetPoint("TOPLEFT", page, "TOPLEFT", inX, -ruleY - 3)
+    frame.inset:SetPoint("BOTTOMRIGHT", page, "BOTTOMRIGHT", -inX, inX)
+    local e = frame.insetEdges
+    for i = 0, 1 do                                                -- (0: the gilt edge, 1: the faint one inside)
+        local top, bottom, left, right = e[1 + 4 * i], e[2 + 4 * i], e[3 + 4 * i], e[4 + 4 * i]
+        for _, t in ipairs({ top, bottom, left, right }) do t:ClearAllPoints() end
+        top:SetPoint("TOPLEFT", frame.inset, "TOPLEFT", i, -i)
+        top:SetPoint("TOPRIGHT", frame.inset, "TOPRIGHT", -i, -i)
+        top:SetHeight(1)
+        bottom:SetPoint("BOTTOMLEFT", frame.inset, "BOTTOMLEFT", i, i)
+        bottom:SetPoint("BOTTOMRIGHT", frame.inset, "BOTTOMRIGHT", -i, i)
+        bottom:SetHeight(1)
+        left:SetPoint("TOPLEFT", frame.inset, "TOPLEFT", i, -i)
+        left:SetPoint("BOTTOMLEFT", frame.inset, "BOTTOMLEFT", i, i)
+        left:SetWidth(1)
+        right:SetPoint("TOPRIGHT", frame.inset, "TOPRIGHT", -i, -i)
+        right:SetPoint("BOTTOMRIGHT", frame.inset, "BOTTOMRIGHT", -i, i)
+        right:SetWidth(1)
+    end
     -- the tabs: as tall as there is room for
     local gaps = 0
     for _, p in ipairs(W.PAGES) do if W.GAP_BEFORE[p] then gaps = gaps + 1 end end
@@ -469,6 +593,9 @@ function W:Layout()
     for i = self.shown + 1, #self.rows do self.rows[i]:Hide() end
     frame.letters:ClearAllPoints()
     frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -ruleY - 7)
+    frame.letterBand:ClearAllPoints()
+    frame.letterBand:SetPoint("TOPLEFT", page, "TOPLEFT", left, -ruleY - 3)
+    frame.letterBand:SetSize(list, Tall(frame.letters, 10 * ts) + 8)
     frame.count:ClearAllPoints()
     frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -top - self.shown * ROW - 2)
     local x = left + list + 28
@@ -483,18 +610,17 @@ function W:Layout()
     frame.bigIcon:ClearAllPoints()
     frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -top)
     frame.name:SetWidth(wide - 58)
-    self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)
-    if frame.model then
-        frame.model:ClearAllPoints()
-        frame.model:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.MARGIN, -top - 56)
-        frame.model:SetSize(self.modelSize, self.modelSize)
-    end
+    frame.tag:SetWidth(wide - 58)
+    self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)  -- (beside a story being read)
+    -- a portrait: the whole width of the entry, as tall as leaves room for its first lines under it
+    self.portraitTall = ns.Clamp(math.floor(math.min(wide * 0.8, ph - top - FOOT - 60 - 90)), 110, 360)
+    frame.snippet:SetWidth(wide)
     frame.empty:ClearAllPoints()
     frame.empty:SetPoint("CENTER", page, "TOPLEFT", left + (pw - left) / 2, -ph / 2)
     frame.readTitle:ClearAllPoints()
     frame.readTitle:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -top)
     local readWide = math.max(200, pw - left - 6 - W.MARGIN - (self.modelSize + 24))
-    for _, fs in ipairs({ frame.readTitle, frame.read, frame.readFoot }) do fs:SetWidth(readWide) end
+    for _, fs in ipairs({ frame.readTitle, frame.readTag, frame.read, frame.readFoot }) do fs:SetWidth(readWide) end
     frame.summary:SetWidth(pw - 2 * W.MARGIN)
     frame.empty:SetWidth(pw - left - 60)
     self:Refresh()
@@ -503,13 +629,31 @@ end
 ---------------------------------------------------------------------------
 -- Showing
 ---------------------------------------------------------------------------
+-- A creature's story on its entry: as many of its parts as there is room for under the facts and places, from the
+-- first, each whole (never cut off mid-way); the reading view (A) goes on from the first part left out
+W.STORY_FOOT = 46                              -- room kept clear under the entry, for the hints
+function W:FitStory(d)
+    local S = ns.GuidePages                    -- (the journal's pages: StoryText puts an entry's words together)
+    local story = type(d) == "table" and d.story
+    if not (frame and S and S.StoryText and type(story) == "table" and #story > 0) then return end
+    local room = (self.tall or HEIGHT) - (self.topY or TOP) - 48 - 12 - Tall(frame.facts, 0) - 12
+        - Tall(frame.whereHead, 0) - 4 - Tall(frame.where, 0) - 12 - W.STORY_FOOT
+    local shown = #story
+    while shown > 0 do
+        frame.lore:SetText(S.StoryText(story, shown, d.habits) or "")
+        if Tall(frame.lore, 0) <= room then break end
+        shown = shown - 1
+    end
+    if shown == 0 then frame.lore:SetText(S.StoryText(story, 0, d.habits) or "") end
+    self.storyShown = shown
+end
 -- The chosen row beside the list: icon, name, its facts, where it is found, and a few lines about it
 local function Detail(item)
     local S = Source()
     if S then
         local d = S.Detail(item)
         if not d then return nil end
-        return d.facts or "", d.where, d.lore, d.head, d.icon, d.name, d.npc, d.cycle
+        return d.facts or "", d.where, d.lore, d.head, d.icon, d.name, d.npc, d.cycle, d
     end
     local G = ns.Guide
     local facts, where, hearsay
@@ -569,6 +713,30 @@ local function Likeness(npc, cycle)
     return true
 end
 
+-- Where the likeness is drawn: the entry's portrait, as wide as the entry, or beside a story being read
+local function PlaceModel(kind)
+    local m = frame.model
+    if not m then return end
+    m:ClearAllPoints()
+    if kind == "portrait" then
+        m:SetPoint("TOPLEFT", frame.page, "TOPLEFT", W.x, -W.topY - 60)
+        m:SetSize(W.detailWide, W.portraitTall)
+    else
+        m:SetPoint("TOPRIGHT", frame.page, "TOPRIGHT", -W.MARGIN, -W.topY - 56)
+        m:SetSize(W.modelSize, W.modelSize)
+    end
+end
+
+-- The first lines of an entry, under its portrait
+local function Snippet(facts)
+    local out = {}
+    for line in (facts or ""):gmatch("[^\n]+") do
+        out[#out + 1] = line
+        if #out >= W.SNIPPET_LINES then break end
+    end
+    return table.concat(out, "\n")
+end
+
 -- The next of a kin's likenesses, every few seconds: fading out, the next one drawn, fading in. Never in a fight
 -- (the game has better things to draw then), and only while the book is open
 function W:Turnover(elapsed)
@@ -603,9 +771,12 @@ end
 
 -- Reading a story: its title, its pages (a part each), a word under the last, its likenesses, and how many parts it
 -- has in all (those not learned yet too)
-function W:Read(title, pages, foot, npcs, total)
+function W:Read(title, pages, foot, npcs, total, from, tag)
     if not (frame and type(pages) == "table" and #pages > 0) then return end
-    self.reading = { title = title, pages = pages, foot = foot, npcs = npcs, at = #pages, total = total or #pages }   -- (the newest part first)
+    -- (the newest part first, or the first one the entry had no room for)
+    local at = (tonumber(from) and from >= 1 and from <= #pages) and math.floor(from) or #pages
+    self.reading = { title = title, pages = pages, foot = foot, npcs = npcs, at = at, total = total or #pages,
+                     tag = tag }
     self:Refresh()
 end
 
@@ -622,7 +793,7 @@ function W:TurnStory(by)
 end
 
 local function Reading(show)
-    for _, x in ipairs({ frame.readTitle, frame.read, frame.readFoot, frame.readClick }) do
+    for _, x in ipairs({ frame.readTitle, frame.readTag, frame.read, frame.readFoot, frame.readClick }) do
         if show then x:Show() else x:Hide() end
     end
 end
@@ -631,16 +802,22 @@ function W:DrawReading()
     local r = self.reading
     for _, row in ipairs(self.rows) do row:Hide() end
     frame.bigIcon:Hide()
-    for _, fs in ipairs({ frame.name, frame.facts, frame.whereHead, frame.where, frame.lore, frame.letters, frame.count }) do
+    for _, fs in ipairs({ frame.name, frame.tag, frame.facts, frame.whereHead, frame.where, frame.lore, frame.letters,
+                          frame.count, frame.snippet }) do
         fs:SetText("")
     end
     frame.empty:Hide()
+    frame.letterBand:Hide()
+    frame.letterMark:Hide()
+    PlaceModel("side")
     Likeness(r.npcs and r.npcs[1], r.npcs)
     frame.readTitle:SetText(r.title or "")
+    frame.readTag:SetText(r.tag or "")                             -- (its kin, under its name; else an empty line)
     frame.read:SetText(W.ink.dim .. L["Part %d of %d of their story"]:format(r.at, r.total) .. "|r\n\n" .. r.pages[r.at])
     frame.readFoot:SetText(r.at == #r.pages and r.foot or "")
     Reading(true)
-    frame.hint:SetText(("%s %s    %s %s"):format(KeyName("PADDUP"), L["Page"], KeyName("PAD2"), L["Back"]))
+    ns.Hints(frame.hint, { { "PADDUP", L["Page"], mouse = false },
+        { nil, L["Click the page to turn it, right-click to go back"], pad = false }, { "PAD2", L["Back"] } }, W.Press)
 end
 
 -- Does this page's list go by name (the letters along the top mean something)?
@@ -700,7 +877,7 @@ function W:Refresh()
             r.name:SetText(item.name)
             r.name:SetTextColor(unpack(item.out and W.ink.muted or W.ink.text))
             r.sub:SetText(RowWords(item))
-            if at == self.index then r.hl:Show() else r.hl:Hide() end
+            if at == self.index then r.hl:Show(); r.bar:Show() else r.hl:Hide(); r.bar:Hide() end
             r:Show()
         else
             r.at = nil
@@ -709,24 +886,45 @@ function W:Refresh()
     end
     frame.count:SetText(n > ROWS and ("%d - %d / %d"):format(self.top, math.min(n, self.top + ROWS - 1), n) or "")
     local chosen = self.list[self.index]
-    local facts, where, lore, head, icon, name, npc, cycle
-    if chosen then facts, where, lore, head, icon, name, npc, cycle = Detail(chosen) end
+    local facts, where, lore, head, icon, name, npc, cycle, detail
+    if chosen then facts, where, lore, head, icon, name, npc, cycle, detail = Detail(chosen) end
+    self.storyShown = nil
+    -- a creature's entry: its portrait with the first lines under it, or the whole entry in words (RT turns it);
+    -- anything else: the whole entry
+    local body = { frame.facts, frame.whereHead, frame.where, frame.lore }
+    self.hasLikeness = false
     if facts then
         frame.bigIcon:SetTexture(icon)
         frame.bigIcon:Show()
         frame.name:SetText(name or chosen.name)
-        local drawn = Likeness(npc, cycle)
-        local wide = self.detailWide - (drawn and (self.modelSize + 12) or 0)
-        for _, fs in ipairs({ frame.facts, frame.where, frame.lore }) do fs:SetWidth(math.max(120, wide)) end
+        local tag = type(detail) == "table" and detail.tag or nil
+        if tag == "<" .. tostring(name or chosen.name) .. ">" then tag = nil end   -- (a kin's own entry)
+        frame.tag:SetText(tag or "")
+        if tag then frame.tag:Show() else frame.tag:Hide() end
+        self.hasLikeness = frame.model and (npc ~= nil or (type(cycle) == "table" and #cycle > 0)) or false
+        local portrait = false
+        if self.hasLikeness and not ns.db.guideDetails then
+            PlaceModel("portrait")
+            portrait = Likeness(npc, cycle)
+        else
+            Likeness(nil)
+        end
+        for _, fs in ipairs({ frame.facts, frame.where, frame.lore }) do fs:SetWidth(math.max(120, self.detailWide)) end
         frame.facts:SetText(facts)
         frame.whereHead:SetText(head or "")
         frame.where:SetText(where or "")
         frame.lore:SetText(lore or "")
+        if not portrait then self:FitStory(detail) end
+        for _, fs in ipairs(body) do if portrait then fs:Hide() else fs:Show() end end
+        frame.snippet:SetText(portrait and Snippet(facts) or "")
+        if portrait then frame.snippet:Show() else frame.snippet:Hide() end
         frame.empty:Hide()
     else
         frame.bigIcon:Hide()
         Likeness(nil)
-        for _, fs in ipairs({ frame.name, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
+        frame.snippet:SetText("")
+        frame.snippet:Hide()
+        for _, fs in ipairs({ frame.name, frame.tag, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
         local empty = L["Nothing to show here yet."]
         if self.page == "money" then empty = G.MoneyWords(unpriced)
         elseif S and S.empty and self.filter == 1 then empty = S.empty end
@@ -747,30 +945,61 @@ function W:Refresh()
         strip = table.concat(parts, " ")
     end
     frame.letters:SetText(strip)
-    frame.hint:SetText(self:Hint())
+    if strip ~= "" then frame.letterBand:Show() else frame.letterBand:Hide() end
+    self:MarkLetter(strip ~= "" and chosen and (chosen.name or ""):sub(1, 1):upper() or nil)
+    ns.Hints(frame.hint, self:Hint(), W.Press)
 end
 
--- The buttons and what they do here, along the foot
+-- A plate under the chosen letter along the top: placed by how wide the letters up to it are drawn
+function W:MarkLetter(at)
+    local mark = frame.letterMark
+    mark:Hide()
+    local b = at and at:byte()
+    if not (b and b >= 65 and b <= 90) then return end
+    local upto = {}
+    for c = 65, b do upto[#upto + 1] = string.char(c) end
+    local function Wide(text)
+        frame.measure:SetText(text)
+        local ok, v = pcall(frame.measure.GetStringWidth, frame.measure)
+        v = ok and ns.Plain(v)
+        return type(v) == "number" and v or nil
+    end
+    local through, one = Wide(table.concat(upto, " ")), Wide(at)
+    if not (through and one and through > 0) then return end
+    mark:ClearAllPoints()
+    mark:SetPoint("CENTER", frame.letters, "LEFT", through - one / 2, 0)
+    mark:SetSize(one + 8, Tall(frame.letters, 12) + 4)
+    mark:Show()
+end
+
+-- A hint clicked with the mouse: what its button does (ns.Hints, PadIcons.lua)
+function W.Press(key) W:Pad(key) end
+
+-- The buttons and what they do here, along the foot. With the mouse a row and a page's tab are clicked, and
+-- the rest are words to click (ns.Hints)
 function W:Hint()
     local S = Source()
-    local hint = ("%s %s    %s %s"):format(KeyName("PADDUP"), L["Choose"], KeyName("PADRSHOULDER"), L["Page"])
+    local hint = { { "PADDUP", L["Choose"], mouse = false }, { "PADRSHOULDER", L["Page"], mouse = false } }
+    local function Add(key, words) hint[#hint + 1] = { key, words } end
     if S then
         if S.orders then
-            hint = hint .. ("    %s %s    %s %s"):format(KeyName("PADDRIGHT"), self.byPrice and L["Further"] or L["Letter"],
-                KeyName("PAD4"), self.byPrice and S.orders[1] or S.orders[2])
+            Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
+            Add("PAD4", self.byPrice and S.orders[1] or S.orders[2])
         end
-        if S.filters then
-            hint = hint .. ("    %s %s"):format(KeyName("PAD3"), L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)]))
-        end
-        if S.Activate and self.list[self.index] then hint = hint .. ("    %s %s"):format(KeyName("PAD1"), S.verb) end
-        return hint .. ("    %s %s"):format(KeyName("PAD2"), L["Close"])
+        if S.filters then Add("PAD3", L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)])) end
+        if S.Activate and self.list[self.index] then Add("PAD1", S.verb) end
+        if self.hasLikeness then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
+        Add("PAD2", L["Close"])
+        return hint
     end
     if self.page ~= "money" then
-        hint = hint .. ("    %s %s    %s %s    %s %s"):format(KeyName("PADDRIGHT"),
-            self.byPrice and L["Further"] or L["Letter"], KeyName("PAD4"), self.byPrice and L["By name"] or L["By price"],
-            KeyName("PAD3"), L["Show: %s"]:format(W.FILTERS[W.NextFilter(self.page, self.filter)]))
+        Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
+        Add("PAD4", self.byPrice and L["By name"] or L["By price"])
+        Add("PAD3", L["Show: %s"]:format(W.FILTERS[W.NextFilter(self.page, self.filter)]))
     end
-    return hint .. ("    %s %s    %s %s"):format(KeyName("PAD1"), L["Farm list"], KeyName("PAD2"), L["Close"])
+    Add("PAD1", L["Farm list"])
+    Add("PAD2", L["Close"])
+    return hint
 end
 
 function W:Choose(at)
@@ -888,6 +1117,11 @@ function W:Pad(button)
             self.byPrice, self.index, self.top = not self.byPrice, 1, 1
             self:Refresh()
         end
+    elseif button == "PADRTRIGGER" then                            -- a creature's portrait, or its whole entry
+        if self.hasLikeness then
+            ns.db.guideDetails = not ns.db.guideDetails
+            self:Refresh()
+        end
     elseif button == "PAD2" or button == "ESCAPE" then self:Close()
     else return false end
     return true
@@ -935,7 +1169,7 @@ local function FindInJournal(piece)
 end
 
 function ControllerCamHUD_FieldGuide() ns.Protect(function() W:Toggle() end)() end
-BINDING_NAME_CCHUD_FIELDGUIDE = L["Field guide"]
+BINDING_NAME_CCHUD_FIELDGUIDE = L["Field Guide"]
 ns.RegisterCommand("guide", function(arg)
     if type(arg) == "string" and arg:match("%S") then
         local what = arg:match("^%s*(.-)%s*$")
@@ -952,14 +1186,14 @@ ns.RegisterCommand("guide", function(arg)
             W:Show(page, key)
             return
         end
-        ns.Say(L["The field guide has nothing by that name."])
+        ns.Say(L["The Field Guide has nothing by that name."])
         return
     end
     W:Toggle()
-end, "/cchud guide", "open or close the field guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place")
+end, "/cchud guide", "open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place")
 
 ---------------------------------------------------------------------------
--- The way in: a Field guide button under the game's menu. Our own button, hung under the menu while it is up, as
+-- The way in: a Field Guide button under the game's menu. Our own button, hung under the menu while it is up, as
 -- the Reload button is (World.lua): nothing is added to the menu and nothing of it is hooked or closed. The
 -- guide opens over the menu; closing the guide leaves you at the menu.
 ---------------------------------------------------------------------------
@@ -970,7 +1204,7 @@ local function MenuButton()
     local b = CreateFrame("Button", "ControllerCamHUD_GuideButton", UIParent, "UIPanelButtonTemplate")
     b:SetSize(160, 26)
     b:SetFrameStrata("FULLSCREEN_DIALOG")
-    b:SetText(L["Field guide"])
+    b:SetText(L["Field Guide"])
     b:SetScript("OnClick", ns.Protect(function() W:Open() end))
     b:Hide()
     menuButton, W.menuButton = b, b
@@ -1009,9 +1243,9 @@ end))
 function W:Tell()
     if ns.db.guideTold then return end
     ns.db.guideTold = true
-    ns.Say(L["The Field guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings."])
+    ns.Say(L["The Field Guide is under the game's menu: fish, herbs, ore and hides, where each is found and what pays. Or give it a button of its own in the game's key bindings."])
 end
 
 ns.RegisterCheck(function(row, run, db)
-    if not (run and db.fieldGuide) then row("the field guide is closed while it is off", not (frame and frame:IsShown())) end
+    if not (run and db.fieldGuide) then row("the Field Guide is closed while it is off", not (frame and frame:IsShown())) end
 end)

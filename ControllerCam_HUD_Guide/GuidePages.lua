@@ -30,8 +30,37 @@ S.RANKS = { elite = L["Elite"], rare = L["Rare"], rareelite = L["Rare elite"], w
 S.KINDS = { party = L["Dungeon"], raid = L["Raid"], pvp = L["Battleground"], arena = L["Arena"] }
 
 local function Ink() return ns.GuideWindow and ns.GuideWindow.ink or {} end
-local function Muted(text) return (Ink().parchment and "|cff5c4a32" or "|cff9aa3b5") .. text .. "|r" end
+local function Muted(text)
+    local G = ns.Guide
+    return ((G and G.Grey and G.Grey()) or (Ink().parchment and "|cff5c4a32" or "|cff9aa3b5")) .. text .. "|r"
+end
 local function Count(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
+
+-- A part of a story not yet learned: the shape of its words, each one a smudge of ink as long as the word, and a
+-- line in the book's own voice on why it can't be read yet. The words themselves are never in it.
+S.BLOT = "Interface\\Buttons\\WHITE8x8"
+S.BLOT_TALL, S.BLOT_PER = 7, 5   -- a smudge's height, and its width for each letter of the word under it
+S.BLOT_WORDS = 22                -- on the entry, only the first words' shapes (all of them on the reading page)
+S.SMUDGES = {
+    L["Spilt ink has blotted out this part."],
+    L["Someone has scribbled over this part and drawn a murloc in the margin."],
+    L["This part is smudged past reading, as if it was written in the rain."],
+    L["A ring from a mug of tea sits over this part."],
+    L["This part is sealed with wax, to be opened later."],
+    L["The pages here are stuck together. Best not to ask with what."],
+}
+function S.Blot(text, most)
+    local ink = Ink().blot or { 78, 84, 98 }
+    local out = {}
+    for word in tostring(text or ""):gmatch("%S+") do
+        if most and #out >= most then break end
+        local letters = word:gsub("[%p\128-\191]", "")             -- (letters only, one for each character)
+        local wide = math.max(2, #letters) * S.BLOT_PER
+        out[#out + 1] = ("|T%s:%d:%d:0:0:8:8:0:8:0:8:%d:%d:%d|t"):format(S.BLOT, S.BLOT_TALL, wide, ink[1], ink[2], ink[3])
+    end
+    return table.concat(out, " ")
+end
+function S.Smudge(at) return S.SMUDGES[((at or 1) - 1) % #S.SMUDGES + 1] end
 local function Join(lines)
     local out = {}
     for i = 1, table.maxn(lines) do if lines[i] then out[#out + 1] = lines[i] end end
@@ -68,6 +97,14 @@ local function Levels(e)
     return L["Level %d to %d"]:format(e.lo, e.hi)
 end
 
+-- The kin a creature belongs to, as the game writes a guild or a title under a name: "<Twilight's Hammer>". Only
+-- once you have fought one (before that the guide does not know), and never under the kin's own name
+function S.KinTag(key, name)
+    local kin = B.Step(key) >= 1 and B.KinOf(key)
+    if not (kin and kin.name and kin.name ~= name) then return nil end
+    return "<" .. kin.name .. ">"
+end
+
 local function CreatureRow(key, e, step)
     local sub
     if step == 0 then
@@ -77,6 +114,8 @@ local function CreatureRow(key, e, step)
         local levels = Levels(e)
         if levels then sub = sub .. "     " .. levels end
         if step >= 2 and S.RANKS[e.class or ""] then sub = sub .. "     " .. S.RANKS[e.class] end
+        local tag = S.KinTag(key, e.name)                          -- (first: the row cuts off its end, not this)
+        if tag then sub = tag .. "   " .. sub end
     end
     return { key = key, name = e.name, icon = S.CreatureIcon(e, step), sub = sub, out = step == 0, kills = e.kills,
              step = step }
@@ -145,13 +184,21 @@ function S.CreatureDetail(row)
         if m.k == here then line = line .. "  " .. Muted(L["here"]) end
         where[#where + 1] = line
     end
-    -- the part of its story the last milestone opened (A reads all of it), then its habits, and what it carried
-    local parts = step >= 1 and B.LoreOf(key)
+    -- its story: every part the milestones opened, from the first, each under its own small heading, then the next
+    -- one smudged out (before you fight one, only the smudged shape of its first part). Then its habits, and what it
+    -- carried. The window shows as much of the story as it has room for, and A reads the rest (GuideWindow.lua).
+    local story = {}
+    local parts = B.LoreOf(key)
     if parts then
-        local at = math.min(step, #parts)
-        local part = parts[at]
-        lore[#lore + 1] = part.text .. (part.ask and ("\n" .. part.ask) or "")
-        lore[#lore + 1] = Muted(L["Part %d of %d of their story"]:format(at, #parts)) .. "\n"
+        for at = 1, math.min(step, #parts) do
+            local part = parts[at]
+            story[#story + 1] = Muted(L["Part %d of %d of their story"]:format(at, #parts)) .. "\n" .. part.text
+                .. (part.ask and ("\n" .. part.ask) or "") .. "\n"
+        end
+        local locked = parts[step + 1]
+        if locked then
+            story.locked = S.Blot(locked.text, S.BLOT_WORDS) .. "\n" .. Muted(S.Smudge(step + 1)) .. "\n"
+        end
     end
     if step >= 2 then
         local casts = {}
@@ -178,7 +225,22 @@ function S.CreatureDetail(row)
     end
     return { name = e.name, icon = S.CreatureIcon(e, step), npc = step >= 1 and e.npc or nil, facts = Join(facts),
              head = #where > 0 and (step == 0 and L["Last seen"] or L["Where it lives"]) or nil, where = Join(where),
-             lore = Join(lore), kinNpcs = kin and S.Likenesses(key, kin) or nil }
+             lore = S.StoryText(story, #story, lore), story = story, habits = lore, tag = S.KinTag(key, e.name),
+             kinNpcs = kin and S.Likenesses(key, kin) or nil }
+end
+
+-- An entry's words under "Where it lives": the first `shown` parts of its story, then (when parts were left out)
+-- a line saying A reads the rest, else the next part smudged out; then its habits
+function S.StoryText(story, shown, habits)
+    local out = {}
+    for i = 1, math.min(shown, #story) do out[#out + 1] = story[i] end
+    if shown < #story then
+        out[#out + 1] = Muted(L["%s reads the rest of their story."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")) .. "\n"
+    elseif story.locked then
+        out[#out + 1] = story.locked
+    end
+    for _, line in ipairs(habits or {}) do out[#out + 1] = line end
+    return Join(out)
 end
 
 -- A kin's likenesses: the one chosen first, then every other of its kin you came across, the most defeated first
@@ -214,10 +276,15 @@ function S.ReadStory(row, W)
         pages[i] = parts[i].text .. (parts[i].ask and ("\n\n" .. parts[i].ask) or "")
     end
     local _, _, more = B.Step(key)
-    local foot = more and #parts > #pages and Muted(L["Defeat %d more to learn %s."]:format(more, L["more of their story"]))
-        or nil
+    local locked = parts[#pages + 1]                               -- (the next part, smudged, under the last)
+    local foot = more and locked and (S.Blot(locked.text) .. "\n" .. Muted(S.Smudge(#pages + 1)) .. "\n\n"
+        .. Muted(L["Defeat %d more to learn %s."]:format(more, L["more of their story"]))) or nil
     local kin = B.KinOf(key)
-    W:Read(kin and kin.name or e.name, pages, foot, kin and S.Likenesses(key, kin) or { e.npc }, #parts)
+    local shown = W.storyShown
+    local from = (type(shown) == "number" and shown < #pages) and shown + 1 or nil   -- (where the entry left off)
+    -- titled with the creature's name and its kin under it, as on its entry (a kin's own row: the kin's name)
+    local title = (kin and row.name == kin.name) and kin.name or e.name
+    W:Read(title, pages, foot, kin and S.Likenesses(key, kin) or { e.npc }, #parts, from, S.KinTag(key, title))
     return true
 end
 

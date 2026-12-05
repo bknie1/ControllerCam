@@ -25,13 +25,13 @@ Install it and you get an **over-the-shoulder Action camera**: a close third-per
 
 ## ControllerCam: HUD
 
-A controller interface that takes over while the Gamepad UI is in use and gives everything back in the mouse and keyboard UI. Switching it off, or removing it, leaves the game as it was.
+A controller interface for the Gamepad UI that works the same with mouse and keyboard: there only the action bars are the game's own. Switching it off, or removing it, leaves the game as it was.
 
 **On screen**
 
 - **Your frames.** Slim player, pet, target, target-of-target and focus frames with class colours, a damage trail and hit flashes. Or two upright bars beside your character that follow the camera as you zoom. Party and raid frames in the same look. Everything moves in the game's own Edit Mode.
 - **Nameplates.** Names, levels coloured by difficulty, rank art for elites, rares and bosses, threat as a shield and a glow, your debuffs with countdowns, crowd control, quest progress, and enemy casts that get louder until they land. In dungeons and raids, where the game keeps friendly nameplates to itself, its own options are set to show your party as class-coloured names without bars, like ours, with their bars back for a fight.
-- **A cast bar that shows the spell.** Picks chip at it while you mine, lightning runs along it for nature, a vine flowers for a heal, light sears wounds shut for a holy heal, fire kindles and leaps, ice freezes on and shatters, runes take shape for arcane. Fishing turns the bar into a line with a float on it.
+- **A cast bar that shows the spell.** Picks chip at it while you mine, lightning runs along it for nature, a vine flowers for a heal, light sears wounds shut for a holy heal, fire kindles and leaps, ice freezes on and shatters, runes take shape for arcane. Fishing turns the bar into a line with a float on it. It moves in the game's Edit Mode: drag the game's Cast Bar and ours follows.
 - **Shields you can see.** A shield has no cast to show, so it flares as a ward round the health bar of whoever has it: gold for Power Word: Shield and Divine Shield, pale blue for Ice Barrier, violet for Mana Shield.
 - **A screen that rests.** Out of combat the gamepad bars, minimap, quest list, damage meter, experience bar and cooldown rows fade together. A fight, a target or a pull of a trigger brings them back.
 - **Eleven presets.** Action, Classic, Minimal, Open world, Adventure, Soulslike, Shooter, Crossbar, ARPG, Compass and Raid set the whole HUD at once. Pick a camera profile in ControllerCam and the matching HUD preset follows.
@@ -64,7 +64,7 @@ A controller interface that takes over while the Gamepad UI is in use and gives 
 
 - **Sized for where you sit.** `/cchud sizefor tv` or `/cchud sizefor monitor`.
 - **One line holds your whole setup.** `/cchud export` puts the HUD, the camera setup and the game's Edit Mode layout into one line of text to keep or share; `/cchud import` reads one back. `/cchud reset all` puts everything back to how it started.
-- **A layout for the game's own frames.** Setup offers an Edit Mode layout named CCHUD that keeps the game's cooldown rows clear of the gamepad buttons. You choose it in Edit Mode.
+- **A layout for the game's own frames.** Setup offers an Edit Mode layout named CCHUD that keeps the game's cooldown rows clear of the gamepad buttons, and CCHUD (Mouse/Keyboard) for mouse and keyboard. The game keeps a layout for each interface and switches between them by itself, so you choose each one once in Edit Mode, while you play that way.
 - **The game's options stay in charge.** Where the game has a setting for something, the HUD's switch flips that setting, and it never forces on what you turned off.
 
 ## Quick start
@@ -93,9 +93,10 @@ Options are under **Options > AddOns > ControllerCam**, with the HUD's pages ben
 ## Good to know
 
 - **The HUD is new.** It is large, covered by automated tests and has been played with, but expect rough edges, and please report what you find on GitHub.
-- **The HUD needs the Gamepad UI.** It runs while the game's Gamepad UI is in use and stays out of the way otherwise.
+- **The HUD runs with a controller and with mouse and keyboard.** Only the action bars differ: with mouse and keyboard they are the game's own. `/cchud always off` keeps the HUD to the Gamepad UI.
+- **Moving the cast bar.** Open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar: ours sits where it is, in either interface. If it won't move, it is held to the player frame: select it and untick Lock to Player Frame.
 - **Turn off other camera and nameplate addons.** Two addons changing the same camera settings fight each other; ControllerCam warns you if it finds DynamicCam loaded. The HUD's nameplates step aside when another nameplate addon is loaded.
-- **The game does not let addons choose an Edit Mode layout.** The CCHUD layout is added to your list, and you pick it there.
+- **The game does not let addons choose an Edit Mode layout.** The CCHUD layout is added to your list, and you pick it there, once with the controller and once with mouse and keyboard.
 - **Fish weights are made up.** The game has none; the journal invents them for fun.
 - The shoulder offset assumes a positive value is the right shoulder. If yours looks like the left, run `/ccam flip`.
 

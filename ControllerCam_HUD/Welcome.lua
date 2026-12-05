@@ -8,8 +8,11 @@
 -- A second question follows a yes, and comes once to anyone using the HUD on one of the game's built-in
 -- layouts: shall the screen be set up for it (Presets.SCREEN, a layout added to the game's Edit Mode)?
 -- Someone who arranged a layout of their own is not asked. /cchud setup asks again.
--- With mouse and keyboard the layout offered is CCHUD (Mouse/Keyboard), and only while the HUD runs there too
--- (Options: "always"): the game keeps the layouts of the two interfaces apart. Each is asked about once.
+-- With mouse and keyboard the layout offered is CCHUD (Mouse/Keyboard), while the HUD runs there too (Options:
+-- "always", on to begin with): the game keeps the layouts of the two interfaces apart. Each is asked about once.
+-- A yes makes the other interface's layout too where the game shows how its layouts are marked (Share.KindFields),
+-- so CCHUD is there with the controller however you set up. The game remembers a layout for each interface and
+-- switches to it by itself; on a switch to an interface still on the game's own layout, where ours is is said once.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -33,7 +36,7 @@ function W.Answer(hud)
     ns.Apply()
     if ns.RefreshOptions then ns.RefreshOptions() end
     if hud then
-        ns.Say(L["The HUD is on while the Gamepad UI is in use. Its options: Options > AddOns > ControllerCam > HUD, or /cchud."])
+        ns.Say(L["The HUD is on, with a controller and with mouse and keyboard. Its options: Options > AddOns > ControllerCam > HUD, or /cchud."])
         if ns.IsPending() then ns.Say(L["Changes are applied when combat ends."]) end
         W.Later(0.5, function() if W.CanOfferScreen() then W.AskScreen() end end)
     else
@@ -81,6 +84,45 @@ function W.Screen(yes, kind)
     else
         ns.Say(L["The game's layout was left as it is."])
     end
+    if not ok then return end
+    -- the other interface's too, where the game shows how to mark it: you then find ours in either
+    local other, otherMine, otherKind = ns.Presets:OtherScreen(kind)
+    if other then
+        Asked(otherKind, true)
+        local where = otherKind == "pad"
+            and L["'%s' was added too, for the Gamepad UI. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with the controller."]
+            or L["'%s' was added too, for mouse and keyboard. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with mouse and keyboard."]
+        ns.Say(where:format(other))
+        if otherMine then ns.Note("layout: '%s' kept for this character only", other) end
+    end
+end
+
+-- Ours is there for the interface in use, but the game still uses its own built-in layout with it: say once for
+-- each interface where to choose it (the game remembers the choice and switches to it by itself). Addons can't
+-- choose a layout.
+function W.Point()
+    local db = ns.db
+    if not (db and db.enabled and db.asked ~= false) or InCombatLockdown() then return false end
+    local kind = ns.Presets.ScreenKind()
+    local flag = kind == "mouse" and "screenPointedMouse" or "screenPointed"
+    if db[flag] or (kind == "mouse" and not ns.ShouldRun()) then return false end
+    local layout = ns.Share and ns.Share.Layout()
+    local name = ns.Presets.ScreenName(kind)
+    if not (layout and layout.builtin) or not ns.Share.HasLayout(name, kind) then return false end
+    db[flag] = true
+    ns.Say(L["With this interface the game uses its own layout. '%s' is in the list here: Game Menu > Edit Mode > Layout. The game remembers one layout for the controller and one for mouse and keyboard."]:format(name))
+    return true
+end
+
+-- What is due for the screen with the interface now in use: the question, or where ours is
+local function ScreenDue()
+    if InCombatLockdown() then return end
+    if W.CanOfferScreen() then W.AskScreen() else W.Point() end
+end
+
+-- The interface switched without a reload (Core.lua): what is due for its layout
+function W.Switched()
+    W.Later(1, ScreenDue)
 end
 
 -- (asked in a window of our own, Core.lua: never in the game's dialog box)
@@ -143,9 +185,7 @@ function W.Login()
             return
         end
     end
-    W.Later(W.DELAY, function()
-        if not InCombatLockdown() and W.CanOfferScreen() then W.AskScreen() end
-    end)
+    W.Later(W.DELAY, ScreenDue)
 end
 
 ns.RegisterCommand("welcome", function() W.Ask() end, "/cchud welcome",

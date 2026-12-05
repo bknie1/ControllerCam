@@ -201,9 +201,11 @@ end
 -- text: the game's share text of a layout, or a layout the game gave us (Presets.MouseLayout).
 -- spare: when your account's layouts are full, the layout is kept for this character instead (the game keeps as
 -- many of those again).
+-- kind: "pad" or "mouse": the interface it is for (marked so, where the game shows how; a layout of the same
+-- name for the other interface is left as it is).
 -- Choosing a layout is the player's to do, in Edit Mode: the game refuses that to addons (seen in the game:
 -- "blocked from an action only available to the Blizzard UI"), so it is never tried here.
-function SH.SetLayout(name, text, spare)
+function SH.SetLayout(name, text, spare, kind)
     if InCombatLockdown() then return false end
     local E = EditMode("GetLayouts", "SaveLayouts", "ConvertStringToLayoutInfo")
     if not E or (type(text) ~= "table" and (type(text) ~= "string" or text == "" or #text > MAX_LAYOUT
@@ -219,8 +221,10 @@ function SH.SetLayout(name, text, spare)
             tostring(ok2 and type(all) or all))
         return false
     end
+    local marked = kind and SH.Mark(info, kind)
     name = type(name) == "string" and name:gsub("[|%c]", "") or ""
     if name == "" or #name > 60 then name = "ControllerCam" end
+    local interface = kind
     local kinds = Enum and Enum.EditModeLayoutType
     local account = kinds and kinds.Account or 1
     local character = kinds and kinds.Character or 2
@@ -230,7 +234,7 @@ function SH.SetLayout(name, text, spare)
         for i, layout in ipairs(all.layouts) do
             if type(layout) == "table" and layout.layoutType == kind then
                 count, last = count + 1, i
-                if layout.layoutName == name then at = i end
+                if layout.layoutName == name and (not marked or SH.KindFits(layout, interface)) then at = i end
             end
         end
         return at, count, last
@@ -270,22 +274,124 @@ function SH.SetLayout(name, text, spare)
     for _, layout in ipairs(okNow and type(now) == "table" and type(now.layouts) == "table" and now.layouts or {}) do
         if type(layout) == "table" and layout.layoutName == name then kept = true end
     end
-    ns.Note("layout: '%s' as number %d: the game %s it, active is now %s", name, index, kept and "has" or "does not have",
+    ns.Note("layout: '%s' as number %d for %s (%s): the game %s it, active is now %s", name, index,
+        tostring(interface or "the interface in use"), marked and "marked so" or "not marked", kept and "has" or "does not have",
         tostring(active))
     if not kept then return false end
     if spare then return true, name, active == index, kind == character end   -- (asked of it: kept for this character)
     return true, name, active == index
 end
 
--- Is a layout of this name among yours in the game's Edit Mode?
-function SH.HasLayout(name)
+-- Is a layout of this name among yours in the game's Edit Mode? With kind ("pad" or "mouse"): one the game shows
+-- with that interface (one it can't tell counts).
+function SH.HasLayout(name, kind)
     local E = EditMode("GetLayouts")
     if not E then return false end
     local ok, all = pcall(E.GetLayouts)
     for _, layout in ipairs(ok and type(all) == "table" and type(all.layouts) == "table" and all.layouts or {}) do
-        if type(layout) == "table" and layout.layoutName == name then return true end
+        if type(layout) == "table" and layout.layoutName == name and SH.KindFits(layout, kind) then return true end
     end
     return false
+end
+
+---------------------------------------------------------------------------
+-- The two interfaces' layouts. The game keeps the Gamepad UI's layouts and those of mouse and keyboard apart:
+-- each interface shows only its own in Edit Mode, and remembers which of them it uses (for each character
+-- and specialization), switching to it by itself when the interface changes. A layout made while one is in
+-- use can't be chosen with the other. What marks a layout as one or the other is a field the game keeps in
+-- the layout; it is not documented, so it is read the way the game shows it: the fields in which its own
+-- Gamepad layout differs from its own Modern one. Where none differ (or the game won't give us its built-in
+-- layouts) the HUD makes only the layout of the interface in use, as before.
+---------------------------------------------------------------------------
+local KIND_PRESET = { pad = "gamepad", mouse = "modern" }
+local NOT_KIND = { layoutName = true, layoutType = true, systems = true }
+
+-- A copy of one of the game's built-in layouts ("modern", "classic", "gamepad"), or nil
+function SH.PresetLayout(key)
+    local M = _G.EditModePresetLayoutManager
+    if type(M) ~= "table" or type(M.GetCopyOfPresetLayouts) ~= "function" then return nil end
+    local ok, presets = pcall(M.GetCopyOfPresetLayouts, M)           -- (a copy: the game's own stay as they are)
+    if not ok or type(presets) ~= "table" then return nil end
+    local at = ({ modern = 1, classic = 2, gamepad = 3 })[key]
+    for name, value in pairs(Enum and Enum.EditModePresetLayouts or {}) do
+        if type(name) == "string" and name:lower() == key and type(value) == "number" then at = value + 1 end
+    end
+    local layout = at and presets[at]
+    return type(layout) == "table" and layout or nil
+end
+
+local function Plain(k, v)
+    return type(k) == "string" and not NOT_KIND[k] and not k:find("[Nn]ame") and not k:find("[Ii]ndex")
+        and (v == nil or type(v) == "boolean" or type(v) == "number" or type(v) == "string")
+end
+
+-- The fields that tell the interfaces' layouts apart: { field = { pad = value, mouse = value } }, or nil
+function SH.KindFields()
+    local pad, mouse = SH.PresetLayout(KIND_PRESET.pad), SH.PresetLayout(KIND_PRESET.mouse)
+    if not (pad and mouse) then return nil end
+    local fields, any = {}, false
+    for _, pair in ipairs({ { pad, mouse }, { mouse, pad } }) do
+        for k, v in pairs(pair[1]) do
+            if Plain(k, v) and Plain(k, pair[2][k]) and pair[2][k] ~= v then
+                fields[k] = { pad = pad[k], mouse = mouse[k] }
+                any = true
+            end
+        end
+    end
+    return any and fields or nil
+end
+
+-- Which interface a layout is for, as the game marks it: "pad", "mouse", or nil (it can't be told)
+function SH.LayoutKind(layout, fields)
+    fields = fields or SH.KindFields()
+    if type(layout) ~= "table" or not fields then return nil end
+    local kind
+    for k, f in pairs(fields) do
+        local this = layout[k] == f.pad and "pad" or layout[k] == f.mouse and "mouse" or nil
+        if not this or (kind and kind ~= this) then return nil end
+        kind = this
+    end
+    return kind
+end
+
+function SH.KindFits(layout, kind)
+    if not kind then return true end
+    local is = SH.LayoutKind(layout)
+    return is == nil or is == kind
+end
+
+-- Marks a layout for one interface, as the game's own built-in layout for it is marked. Returns whether the
+-- game showed us how.
+function SH.Mark(info, kind)
+    local fields = SH.KindFields()
+    if not (fields and KIND_PRESET[kind]) then return false end
+    for k, f in pairs(fields) do info[k] = f[kind] end
+    return true
+end
+
+-- The fields as a line (the debug report): "field pad/mouse", or why there are none
+function SH.KindText()
+    local fields = SH.KindFields()
+    if not fields then
+        return SH.PresetLayout("gamepad") and "no field of the game's Gamepad and Modern layouts differs"
+            or "the game's built-in layouts can't be had"
+    end
+    local out = {}
+    for k, f in pairs(fields) do out[#out + 1] = ("%s %s/%s"):format(k, tostring(f.pad), tostring(f.mouse)) end
+    table.sort(out)
+    return table.concat(out, ", ")
+end
+
+-- The active layout as the game keeps it (a copy of a built-in one), or nil
+function SH.ActiveInfo()
+    local E = EditMode("GetLayouts")
+    if not E then return nil end
+    local ok, all = pcall(E.GetLayouts)
+    if not ok or type(all) ~= "table" or type(all.activeLayout) ~= "number" then return nil end
+    local own = all.activeLayout - SH.BuiltinLayouts()
+    if own < 1 then return SH.PresetLayout(SH.BuiltinName(all.activeLayout)) end
+    local info = type(all.layouts) == "table" and all.layouts[own]
+    return type(info) == "table" and info or nil
 end
 
 function SH.ExportAll()

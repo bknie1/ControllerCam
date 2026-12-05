@@ -1,10 +1,11 @@
 -- ControllerCam HUD: the stage. A few lines told across the screen like a dialogue, for a story your character
 -- recalls or an exchange between what they say and what they think (Stories.lua tells them).
---   * Where a line stands: inside a margin at the sides, under a band kept clear at the top and over one at the
---     bottom (G.TOP, G.BOTTOM), which rises over the game's action bars and the cast bar where they stand
---     higher (G.FLOOR). In three rows (top, middle, bottom) and five places across: far left, left, centre,
---     right, far right. A line at the top or the bottom keeps its edge to the band, one far left or far right its
---     side, so a long line grows inwards and never off the screen.
+--   * Where a line stands: in the room left when a story starts. First a safe margin all round (G.SIDE, G.TOP,
+--     G.BOTTOM); then every frame on screen that would be in the way (G.AVOID: the quest list, chat, the minimap
+--     and buffs, the damage meter, the bars, the target's card...) is cut off, on whichever side costs the least
+--     room. In three rows (top, middle, bottom) and five places across: far left, left, centre, right, far right.
+--     A line at the top or the bottom keeps its edge to the room's, one far left or far right its side, so a long
+--     line grows inwards. Where two columns do not fit side by side, one column down the middle (G.NARROW).
 --   * Every story is told like a conversation (G.PATTERNS.dialogue): far left, then far right, back and forth
 --     between the two columns, stepping down from the top to the bottom. The newest line is bright, the one
 --     before it dimmed, the one before that gone: never more than two to read.
@@ -29,19 +30,24 @@ local N = ns.Narrative
 local G = { slots = {} }
 ns.Stage = G
 
-G.MARGIN = 0.11                  -- the margin at the sides: this share of the screen's height (a film's black bar)
-G.TOP, G.BOTTOM = 0.14, 0.24     -- the bands kept clear at the top and the bottom: these shares of the height,
--- and the bottom band higher still where one of these stands higher (the game's action bars, the cast bar)
-G.FLOOR = { "GamepadMainActionBarFramePageUnit", "MainMenuBar", "MainActionBar", "MultiBarBottomLeft",
-            "MultiBarBottomRight", "PlayerCastingBarFrame", "ControllerCamHUD_CastBar" }
+G.SIDE = 0.18                    -- the safe margin at each side: this share of the screen's width,
+G.TOP, G.BOTTOM = 0.15, 0.15     -- and at the top and the bottom, of its height
+-- the frames a line keeps clear of, measured as a story starts (shown, and not faded out of sight)
+G.AVOID = { "ObjectiveTrackerFrame", "QuestWatchFrame", "WatchFrame", "ChatFrame1", "GeneralDockManager",
+            "ChatFrame1EditBox", "MinimapCluster", "BuffFrame", "DebuffFrame", "DamageMeter", "DamageMeterFrame",
+            "GamepadMainActionBarFramePageUnit", "MainMenuBar", "MainActionBar", "MultiBarBottomLeft",
+            "MultiBarBottomRight", "MultiBarRight", "MultiBarLeft", "PlayerCastingBarFrame",
+            "ControllerCamHUD_CastBar", "TargetFrame", "FocusFrame", "ControllerCamHUD_target",
+            "ControllerCamHUD_focus", "ControllerCamHUD_FarmList", "ControllerCamHUD_Compass" }
+G.NARROW = 240                   -- a line narrower than this: one column, not two
 -- what fades while a story is told: the quest list, your frame and your party's (the HUD's party frames fade
 -- themselves, by ns.StoryShade: they set their own alpha as they go)
 G.FADE = { "ObjectiveTrackerFrame", "QuestWatchFrame", "WatchFrame", "ControllerCamHUD_FarmList",
            "ControllerCamHUD_Compass", "PlayerFrame", "PetFrame", "ControllerCamHUD_player", "ControllerCamHUD_pet",
            "ControllerCamHUD_vertical", "ControllerCamHUD_vpet", "PartyFrame", "CompactPartyFrame" }
 G.FADING = 0.6                   -- seconds to fade them away
-G.WIDE = 400                     -- a line is at most this wide
-G.SIZE = 14
+G.WIDE = 360                     -- a line is at most this wide
+G.SIZE = 12
 G.FACE = 36                      -- your portrait, beside what is said out loud
 G.IN, G.OUT = 0.7, 0.9           -- a line's fading in, and out
 G.RISE = 12                      -- it comes up this far as it fades in
@@ -68,6 +74,7 @@ G.ACROSS = { [0] = "far left", "left", "centre", "right", "far right" }
 G.DOWN = { "top", "middle", "bottom" }
 G.PATTERNS = {
     dialogue = { { 0, 1 }, { 4, 2 }, { 0, 3 }, { 4, 1 }, { 0, 2 }, { 4, 3 } },
+    single = { { 2, 1 }, { 2, 3 } },              -- (no room for two columns: down the middle, top then bottom)
 }
 G.COLORS = { tale = N.SAYS, thought = { 0.68, 0.75, 0.84 }, said = { 1, 0.95, 0.82 },
              overheard = { 0.80, 0.86, 0.74 } }   -- (other people's words: a passenger's, a stranger's)
@@ -142,32 +149,52 @@ function G.Layout()
     local h = Num(Try(UIParent.GetHeight, UIParent)) or 768
     local scale = Num(Try(UIParent.GetEffectiveScale, UIParent))
     stage:SetScale((scale and scale > 0) and scale or 1)
-    local margin = h * G.MARGIN
     G.w, G.h = w, h
-    G.hx = (w - 2 * margin) / 2
-    G.top = h / 2 - h * G.TOP                                         -- (from the middle of the screen, up)
-    local floor = -(h / 2 - h * G.BOTTOM)                              -- (and down: below the middle)
-    for _, name in ipairs(G.FLOOR) do
+    -- the room, from the middle of the screen: left and bottom below zero
+    local left, right = -w / 2 + w * G.SIDE, w / 2 - w * G.SIDE
+    local top, bottom = h / 2 - h * G.TOP, -(h / 2 - h * G.BOTTOM)
+    G.avoided = {}
+    for _, name in ipairs(G.AVOID) do
         local f = rawget(_G, name)
-        if ns.ShownPlain(f) then
-            local _, _, t = G.Taken(f)
-            if t and t < 0 and t + G.GAP > floor then floor = t + G.GAP end   -- (in the lower half only)
+        local seen = f and ns.ShownPlain(f) and (Num(Try(f.GetEffectiveAlpha, f)) or 1) > 0.05
+        local l, r, t, b
+        if seen then l, r, t, b = G.Taken(f) end
+        if l and l < right + G.GAP and r > left - G.GAP and b < top + G.GAP and t > bottom - G.GAP then
+            -- in the way: cut it off on the side that leaves the most room
+            local best, cut
+            local function Try1(nl, nr, nt, nb, side)
+                if nr - nl < 60 or nt - nb < 60 then return end
+                local area = (nr - nl) * (nt - nb)
+                if not best or area > best then best, cut = area, { nl, nr, nt, nb, side } end
+            end
+            Try1(left, right, top, t + G.GAP, "under it")             -- (the room starts above it)
+            Try1(left, right, b - G.GAP, bottom, "over it")
+            Try1(r + G.GAP, right, top, bottom, "beside it")
+            Try1(left, l - G.GAP, top, bottom, "beside it")
+            if cut then
+                left, right, top, bottom = cut[1], cut[2], cut[3], cut[4]
+                G.avoided[#G.avoided + 1] = name
+            end
         end
     end
-    G.bottom = -floor
-    G.hy = (G.top + G.bottom) / 2                                     -- (half the room, top to bottom)
-    G.wide = math.max(220, math.min(G.WIDE, (2 * G.hx - G.FACE - 10) / 3 - 20))
+    G.left, G.right, G.top, G.bottom = left, right, top, -bottom      -- (bottom: how far down, as a distance)
+    G.hx = (right - left) / 2
+    G.hy = (top - bottom) / 2                                         -- (half the room, top to bottom)
+    G.wide = math.min(G.WIDE, (right - left - G.FACE - 10) / 2 - 10)
+    G.single = G.wide < G.NARROW                                      -- two columns do not fit: one
+    if G.single then G.wide = math.max(160, math.min(G.WIDE, right - left - 20)) end
 end
 
 -- A place on the stage: the point of the line that stands there (its edge to the margin), and where that is
 G.TITLE = 22                     -- room above a line at the top for a tale's name
 function G.Spot(across, down)
-    local hx, top, bottom = G.hx or 500, G.top or 300, G.bottom or 300
-    local h, x = "", 0
-    if across == 0 then h, x = "LEFT", -hx + G.FACE + 10
-    elseif across == 4 then h, x = "RIGHT", hx
-    elseif across == 1 then x = -hx / 2
-    elseif across == 3 then x = hx / 2 end
+    local left, right, top, bottom = G.left or -500, G.right or 500, G.top or 300, G.bottom or 300
+    local mid = (left + right) / 2
+    local h, x = "", mid
+    if across == 0 then h, x = "LEFT", left + G.FACE + 10
+    elseif across == 4 then h, x = "RIGHT", right
+    elseif across == 1 then x = mid - (right - left) / 4
+    elseif across == 3 then x = mid + (right - left) / 4 end
     local v, y = "", (top - bottom) / 2
     if down == 1 then v, y = "TOP", top - G.TITLE
     elseif down == 3 then v, y = "BOTTOM", -bottom end
@@ -187,7 +214,7 @@ end
 -- The way a script is told: its own where it names one, else as a conversation
 function G.PatternOf(script)
     if script.pattern and G.PATTERNS[script.pattern] then return script.pattern end
-    return "dialogue"
+    return G.single and "single" or "dialogue"
 end
 
 ---------------------------------------------------------------------------
@@ -200,15 +227,22 @@ local function Clearing()
 end
 
 -- How much of what fades for a story is still to be seen: 1 all of it, 0 none (for frames that set their own
--- alpha, the HUD's party frames: they multiply theirs by it)
+-- alpha, the HUD's party frames and the screen fade's: they multiply theirs by it)
 function ns.StoryShade() return 1 - (G.shade or 0) end
+-- Whether a frame is one of those that fade for a story
+function ns.StoryFades(f)
+    for _, name in ipairs(G.FADE) do if rawget(_G, name) == f then return true end end
+    return false
+end
 
 local function Fade(dt)
     if not Clearing() then return end
     G.shade = math.min(1, (G.shade or 0) + (dt or 0) / G.FADING)
+    local rest = ns.Rest and ns.Rest.frames or {}
     for _, name in ipairs(G.FADE) do
         local f = rawget(_G, name)
-        if f and f.SetAlpha and (G.faded[f] or ns.ShownPlain(f)) then
+        if f and f.SetAlpha and rest[f] == nil and (G.faded[f] or ns.ShownPlain(f)) then   -- (the screen fade's
+            -- own frames it fades itself, by ns.StoryShade: it puts its alpha back on them as it goes)
             if G.faded[f] == nil then G.faded[f] = Num(Try(f.GetAlpha, f)) or 1 end
             f:SetAlpha(G.faded[f] * (1 - G.shade))
         end
@@ -219,6 +253,14 @@ end
 function G.Unfade()
     for f, a in pairs(G.faded) do pcall(f.SetAlpha, f, a) end
     G.faded, G.shade = {}, 0
+    local R = ns.Rest                                    -- (the screen fade's own frames: back at once, as it has them)
+    if R and R.frames then
+        for f, base in pairs(R.frames) do
+            if ns.StoryFades(f) and not (R.muted and R.muted[f]) then
+                pcall(f.SetAlpha, f, base * (R.active and R.alpha or 1))
+            end
+        end
+    end
 end
 
 -- Where a frame is on screen, from the centre, in the stage's measure: the frame and what it draws around it
@@ -252,8 +294,14 @@ function G.Clear(s)
             local fl, fr, ft, fb = G.Taken(f)
             local l, r, t, b = G.Bounds(s)
             if fl and l < fr + G.GAP and r > fl - G.GAP and b < ft + G.GAP and t > fb - G.GAP then
-                if (ft + fb) / 2 < (t + b) / 2 then s.y = s.y + (ft + G.GAP - b)      -- under the line: up
-                else s.y = s.y - (t - fb + G.GAP) end                                  -- over it: down
+                -- up over it, or down under it: whichever keeps the line in the stage's room, the shorter
+                -- way where both do
+                local up, down = ft + G.GAP - b, t - fb + G.GAP
+                local upFits = t + up <= (G.top or math.huge) + 0.5
+                local downFits = b - down >= -(G.bottom or math.huge) - 0.5
+                if upFits and (not downFits or up <= down) then s.y = s.y + up
+                elseif downFits then s.y = s.y - down
+                elseif up <= down then s.y = s.y + up else s.y = s.y - down end
                 s.cleared = name
             end
         end
@@ -472,8 +520,11 @@ end
 function G.Describe()
     local now = G.now
     if not now then return "stage: quiet" end
-    return ("stage: line %d of %d, as a %s%s"):format(now.i, #now.script.lines, tostring(now.pattern),
-        now.paused and (" (put away: " .. now.paused .. ")") or "")
+    return ("stage: line %d of %d, as a %s%s; room %.0f to %.0f across, %.0f to %.0f down (of %.0f by %.0f), "
+        .. "lines %.0f wide; kept clear of: %s"):format(now.i, #now.script.lines, tostring(now.pattern),
+        now.paused and (" (put away: " .. now.paused .. ")") or "", G.left or 0, G.right or 0, G.top or 0,
+        -(G.bottom or 0), G.w or 0, G.h or 0, G.wide or 0,
+        (G.avoided and #G.avoided > 0) and table.concat(G.avoided, ", ") or "nothing in the way")
 end
 
 function G:Apply(run)

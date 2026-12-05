@@ -223,14 +223,6 @@ end
 ---------------------------------------------------------------------------
 P.GAME = { { key = "modern", label = "Modern" }, { key = "classic", label = "Classic" } }
 
--- The index the game's Edit Mode uses for its built-in layout (the built-in ones come first)
-function P.GameLayoutIndex(key)
-    local presets = Enum and Enum.EditModePresetLayouts
-    local value = presets and presets[key == "modern" and "Modern" or "Classic"]
-    if type(value) == "number" then return value + 1 end
-    return key == "modern" and 1 or 2
-end
-
 function P:GameLayout(key)
     if InCombatLockdown() then return false, L["Not in combat."] end
     ns.db.pos = {}                                   -- our frames back where they start
@@ -263,7 +255,7 @@ function P:EnsureScreen()
     local S = ns.Share
     local layout = S and S.Layout()
     local kind = P.ScreenKind()
-    if not (layout and layout.builtin) or InCombatLockdown() or S.HasLayout(P.ScreenName(kind)) then return nil end
+    if not (layout and layout.builtin) or InCombatLockdown() or S.HasLayout(P.ScreenName(kind), kind) then return nil end
     local ok, name, _, mine = self:Screen(kind)
     return ok and name or nil, mine
 end
@@ -308,13 +300,12 @@ end
 
 -- The layout itself, as the game's Edit Mode keeps one (nil when this client can't give us its Modern layout)
 function P.MouseLayout()
-    local M, E = _G.EditModePresetLayoutManager, _G.C_EditMode
-    if type(M) ~= "table" or type(M.GetCopyOfPresetLayouts) ~= "function" or type(E) ~= "table"
+    local E = _G.C_EditMode
+    if not (ns.Share and ns.Share.PresetLayout) or type(E) ~= "table"
             or type(E.ConvertStringToLayoutInfo) ~= "function" then
         return nil
     end
-    local ok, presets = pcall(M.GetCopyOfPresetLayouts, M)           -- (a copy: the game's own stay as they are)
-    local modern = ok and type(presets) == "table" and presets[P.GameLayoutIndex("modern")]
+    local modern = ns.Share.PresetLayout("modern")                   -- (a copy: the game's own stays as it is)
     if type(modern) ~= "table" or type(modern.systems) ~= "table" then return nil end
     local ok2, ours = pcall(E.ConvertStringToLayoutInfo, P.SCREEN.text)
     if not ok2 or type(ours) ~= "table" or type(ours.systems) ~= "table" then return nil end
@@ -334,19 +325,35 @@ function P.MouseLayout()
     return modern
 end
 
--- Adds the screen layout for the interface in use (kind: "pad" or "mouse", else the one in use). Returns as
--- Share.SetLayout does.
+-- Adds the screen layout for an interface (kind: "pad" or "mouse", else the one in use), marked for it as the
+-- game marks its own. Returns as Share.SetLayout does.
 function P:Screen(kind)
     if not (ns.Share and ns.Share.SetLayout) then return false end
-    if (kind or P.ScreenKind()) == "mouse" then
+    kind = kind or P.ScreenKind()
+    if kind == "mouse" then
         local info = P.MouseLayout()
         if not info then
             ns.Note("layout: the game's Modern layout could not be had")
             return false
         end
-        return ns.Share.SetLayout(self.SCREEN_MOUSE.name, info, true)
+        return ns.Share.SetLayout(self.SCREEN_MOUSE.name, info, true, "mouse")
     end
-    return ns.Share.SetLayout(self.SCREEN.name, self.SCREEN.text)
+    return ns.Share.SetLayout(self.SCREEN.name, self.SCREEN.text, nil, "pad")
+end
+
+-- The other interface's screen layout, made beside the one just made (so CCHUD is there in the Gamepad UI however
+-- you set up, and the mouse one there while the HUD runs with mouse and keyboard). Only where the game shows how
+-- its layouts are marked for an interface (Share.KindFields), and never over one of yours. Returns its name when
+-- it was added, and whether it went to this character only.
+function P:OtherScreen(kind)
+    local S = ns.Share
+    local other = (kind or P.ScreenKind()) == "mouse" and "pad" or "mouse"
+    if not (S and S.KindFields and S.KindFields()) or InCombatLockdown() then return nil end
+    if other == "mouse" and not (ns.db and ns.db.always) then return nil end         -- (the HUD rests there)
+    if S.HasLayout(P.ScreenName(other), other) then return nil end
+    local ok, name, _, mine = self:Screen(other)
+    if not ok then return nil end
+    return name, mine, other
 end
 
 ns.RegisterCommand("preset", function(arg)

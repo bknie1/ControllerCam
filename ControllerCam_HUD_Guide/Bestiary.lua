@@ -70,7 +70,7 @@ for word in ("the of and young elder old greater lesser great dire large small b
 end
 
 -- The peoples the classic world's creatures belong to, by the word their names share: what a kin is called
--- ("New entry for Kolkar Tribe!"). Written from memory of the game, not taken from a wiki. English names, used on
+-- ("New entry for Kolkar Tribe!"). The names the game gives them, checked against the Warcraft Wiki. English names, used on
 -- an English client (elsewhere the names' words differ, and a kin goes by its word).
 B.KIN_NAMES = {
     -- Eastern Kingdoms
@@ -79,18 +79,20 @@ B.KIN_NAMES = {
     blackrock = "Blackrock Clan", dragonmaw = "Dragonmaw Clan", rockjaw = "Rockjaw Troggs",
     stonesplinter = "Stonesplinter Troggs", frostmane = "Frostmane Trolls", leper = "Leper Gnomes",
     scarlet = "Scarlet Crusade", syndicate = "The Syndicate", crushridge = "Crushridge Ogres",
-    mudsnout = "Mudsnout Gnolls", moonrage = "Moonrage Gnolls", daggerspine = "Daggerspine Naga",
+    mudsnout = "Mudsnout Gnolls", moonrage = "Moonrage Worgen", daggerspine = "Daggerspine Naga",
     witherbark = "Witherbark Trolls", boulderfist = "Boulderfist Ogres", vilebranch = "Vilebranch Trolls",
     bloodscalp = "Bloodscalp Tribe", skullsplitter = "Skullsplitter Tribe", venture = "Venture Company",
     bloodsail = "Bloodsail Buccaneers", dustbelcher = "Dustbelcher Ogres", firegut = "Firegut Ogres",
     dreadmaul = "Dreadmaul Ogres", smolderthorn = "Smolderthorn Trolls", iron = "Dark Iron Dwarves",
     shadowforge = "Dark Iron Dwarves", twilight = "Twilight's Hammer",
+    -- the Riverglades (WoW: Forever's own land)
+    ["krol'dok"] = "Krol'dok Ogres", sunnyglade = "Sunnyglade", riverglades = "Riverglades",
     -- Kalimdor
     kolkar = "Kolkar Tribe", galak = "Galak Tribe", maraudine = "Maraudine Tribe", magram = "Magram Clan",
     gelkis = "Gelkis Clan", razormane = "Razormane Tribe", bristleback = "Bristleback Tribe",
     burning = "Burning Blade", grimtotem = "Grimtotem Clan", palemane = "Palemane Gnolls",
     bloodfeather = "Bloodfeather Harpies", windfury = "Windfury Harpies", witchwing = "Witchwing Harpies",
-    southsea = "Southsea Pirates", thistlefur = "Thistlefur Furbolgs", foulweald = "Foulweald Furbolgs",
+    southsea = "Southsea Freebooters", thistlefur = "Thistlefur Furbolgs", foulweald = "Foulweald Furbolgs",
     gnarlpine = "Gnarlpine Furbolgs", blackwood = "Blackwood Furbolgs", deadwood = "Deadwood Furbolgs",
     hatecrest = "Hatecrest Naga", slitherblade = "Slitherblade Naga", spitelash = "Spitelash Naga",
     dunemaul = "Dunemaul Ogres", gordunni = "Gordunni Ogres", woodpaw = "Woodpaw Gnolls",

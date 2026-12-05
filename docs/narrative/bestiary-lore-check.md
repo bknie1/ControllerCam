@@ -1,73 +1,112 @@
-# Field guide lore: facts to check
+# Field Guide lore: facts to check
 
-The bestiary's lore (`ControllerCam_HUD_Guide/BestiaryLore.lua`) is written from memory of the old world, with
-no wiki and no game text. These are the facts a lore check should look at, by kin. Everything not listed is
-either well established or told as one person's hearsay. A fact that turns out wrong comes out, or becomes
-hearsay. It is never "corrected" from a wiki's wording.
+The bestiary's lore (`ControllerCam_HUD_Guide/BestiaryLore.lua`) tells the old world before the Cataclysm. On
+2026-12-02 the user asked for it to draw hard on the wikis and the game's own lore. Every kin was then checked
+page by page against the Warcraft Wiki (warcraft.wiki.gg), including the quests it records. The lore takes facts
+only, told in its own words, and copies no wiki or game text. Anything the wiki dates to Cataclysm or later is left
+out.
 
-## Batch 1 (2026-12-02): what a Horde character meets by about the 20th season of their travels
+The wiki's robots rules bar AI crawlers and AI training, but allow other agents to read pages for reference. So
+the guide reads one page at a time for a fact check, and never runs a bulk or scripted crawl. Wowhead's rules are
+the same.
+
+## Corrected after the wiki check (2026-12-02)
+
+| Kin | Was | Now |
+|---|---|---|
+| moonrage | Gnolls of Silverpine | Worgen: the cursed people of Pyrewood Village. A new people, worgen (Arugal, Shadowfang Keep, the bite, Duskwood's Nightbane). KIN_NAMES says "Moonrage Worgen". |
+| centaur | Cairne drove them out of Mulgore | Thrall's orcs and Cairne drove them out of the Barrens, so the tauren could settle Mulgore. |
+| razormane | The tribe holds the Kraul and the Downs; a matriarch speaks to thorns | The Kraul is the Razorfen tribe's (Charlga Razorflank) and the Downs the Death's Head's. These moved to the quilboar part. The Razormane hold the Razormane Grounds, Thorn Hill and Blackthorn Ridge. |
+| windfury | Also in the canyons of Thousand Needles | Windfury Ridge in Mulgore only. The Needles' harpies are the Screeching. |
+| burning | "Drunk on demon fire" | Given over to the demons' corruption. Ragefire Chasm belongs to the Searing Blade, a separate cult. |
+| twilight | Ogres and orcs in the clan | A clan of orcs led by the ogre Cho'gall. Silithus has windstones, not standing stones. |
+| thistlefur | North Ashenvale; scouts lost from Astranaar | West Ashenvale. The sentinel scouts watched the tribe, and none are said to be lost. |
+| foulweald | East Ashenvale by the lumber camps; a totem mound | Greenpaw Village under Chief Murgut. The mound is not found, so it came out. |
+| redridge, shadowhide | Armed and fed by the Blackrock; carry Blackrock messages | The Blackrock tie is Cataclysm-only and came out. The Shadowhide serve the mage Morganth. |
+| riverpaw | Only the People's Militia | Defias ties added. The Militia stays (Gryan Stoutmantle, Sentinel Hill). |
+| mosshide, mudsnout, palemane | The Menethil road; the Alterac foothills; a cave | Mosshide Fen below Dun Algaz; Nethander Stead; Palemane Rock. |
+| ogre, gordunni | Some clans were here before the Portal | Not so: the clans came through the Portal and scattered after the Second War. When the Gordunni came is unknown. |
+| dunemaul | Raid the Gadgetzan caravans | Not found. The Dunemaul Compound, Gor'marok the Ravager. |
+| dreadmaul | By the Portal, watched by Nethergarde | They serve the demon Razelikh under Grol the Destroyer. |
+| naga | Murlocs serve them | Not so in the old world; they are allies in Blackfathom Deeps. The tie to the Highborne stays as the night elves' belief. |
+| slitherblade | An island temple | Ranazjar Isle with its serpent statue. |
+| satyr | The Highborne gave themselves to the Legion | Sargeras cursed Xavius for failing the Legion, and Xavius spread the curse. |
+| tunnel | Near the dam | Dens west of Thelsamar and the Silver Stream Mine. |
+| southsea | "Southsea Pirates", north of Ratchet | Southsea Freebooters (KIN_NAMES too), on the Merchant Coast around Ratchet. |
+| galak | Freewind's tauren at war with them, drums at night | The Splithoof flame, put out only by moonwell water, and Camp E'thok. The drums story came out. |
+
+## The Riverglades and the longer parts (2026-12-04)
+
+The player asked for more lore, so every part is now a paragraph of five to eight sentences (`check_voice.py`:
+300 to 900 characters). New tables for WoW: Forever's own land, south-east of Khaz Modan: `riverglades`,
+`sunnyglade` and `krol'dok` (ogres), and a Riverglades part for the Twilight's Hammer. Facts from single-page reads
+of warcraft.wiki.gg (its pages for World of Warcraft: Forever): Riverglades, Krol'dok Stronghold, Sunnyglade,
+Bolder'ok, Twilight's Hammer, Twilight Commander Zarmok, Overlord Mugg.
+
+| Fact | Source | Note |
+|---|---|---|
+| Sunnyglade: a rich Stormwind town, sacked in the First War; one mage tower spared; survivors enslaved | Sunnyglade | |
+| Windstead founded by escaped families; Meadowsbrook and Farholde by freed captives; the town never rebuilt | Sunnyglade | Forever's version, not Warcraft I's |
+| Roderick the Unbroken held a bridge, lost an arm; Demar Brant and Sir Howard Armstrong reached the ruins | Sunnyglade | |
+| The Hammer holds Sunnyglade and digs in the caves under it; the Brotherhood of the Horse fights on | Sunnyglade, Riverglades | what they dig for: unknown |
+| Hammer ogres and Stormreaver orcs fled to the Riverglades after the Tomb of Sargeras; Cho'gall there is only a whisper | Riverglades | |
+| Siege of Farholde ended when Fern Crimsonleaf killed the Horde's leaders; the Horde fled to Krol'dok Stronghold | Riverglades | |
+| Krol'dok: Overlord Mugg (two centurions), Slavecrusher Grox, War Handler Ashka, Bossman Toof, Nar'gurk, Kroog (rare) | Krol'dok Stronghold, Overlord Mugg | |
+| Twilight Commander Zarmok: an orc of the Hammer, enrages; ears and bangles asked for | Twilight Commander Zarmok, Krol'dok Stronghold | the quest-givers are not on the wiki |
+| Bolder'ok's ogres left the Hammer and stand with the Horde | Riverglades | Bolder'ok's own page is a stub |
+| Alliance: Demar Brant (Farholde Keep); Horde: Krom'rosh (Rog'mar); goblins: Melbin Powderfuse (Powderfuse Port) | Riverglades | Krom'rosh and Rog'mar have no pages yet |
+| Blackfathom: Kelris's head wanted in Darnassus and Thunder Bluff; the Earthen Ring at Zoram'gar | classic quests | from memory of the classic quests: check |
+
+The wiki's "Twilight Brute" page is a later Grim Batol creature, not the Riverglades one: not used.
+
+### Written from memory in the long parts (check these first)
+
+Every part is now a paragraph, written in six batches; each batch's facts and their pages are in
+`bestiary-lore-sources.md`. These came from memory, not a page read this time:
+
+- Scarlet Crusade: Fairbanks put to death for telling how Renault killed Alexandros Mograine.
+- Blackfathom: Kelris's head wanted in Darnassus and Thunder Bluff; the Earthen Ring at Zoram'gar.
+- Firegut: Oralius's jobs at Morgan's Vigil. Dreadmaul: the amulet pieces held by Grol, Allistarj and Sevine.
+- Ogres: Sandfury trolls and pirates as Gadgetzan's other neighbours.
+- Thistlefur: Ruul Snowhoof held at Thistlefur Village. Southsea: Andre Firebeard wanted in Gadgetzan.
+- Windfury: "wind witches". Naga: Goldtooth's Maclure necklace, Rackmore's chest keys.
+- Removed as Cataclysm-era: Jango Spothide (Riverpaw), Yorla Darksnare and the Ironforge gold (Mosshide).
+- Forever's own, kept on purpose: the Shadowhide at Krol'dok Stronghold, Spitelash on Durotar's Deadeye Shore,
+  the Brotherhood of the Horse and the siege of Farholde (riverglades parts 5 and 6).
+
+## Still to check (the wiki did not settle these)
 
 | Kin | Fact | Doubt |
 |---|---|---|
-| centaur | Zaetar (a son of Cenarius) and Theradras are the centaur's parents, and the centaur killed Zaetar in Maraudon | Told as "the story goes". Check that it sits right for the classic world. |
-| centaur | Cairne drove the centaur out of Mulgore with the orcs' help | Should be safe (Warcraft III). |
-| kolkar | Kolkar camps in Desolace as well as the Barrens | Kolkar Village in Desolace? |
-| kolkar | Barak Kodobane leads Kolkar raids on the Barrens road | Name and role. |
-| galak | The Galak hold Thousand Needles; Freewind Post's tauren fight them | Place. |
-| quilboar | Agamaggan fell in the War of the Ancients; the Razorfen grew from his body; the mystics are geomancers | Should be safe. |
-| razormane | Razormane from Durotar's cliffs to the Razorfen; the Kraul and the Downs; a matriarch who speaks to thorns; "something cold" in the Downs | The Downs are Scourge-held in classic (left unnamed). The Razor Hill camp anecdote is invented. |
-| bristleback | Bristleback in south Mulgore and the Barrens border; crept in while the tauren fought the centaur | The second half is invented hearsay from "tauren elders". |
-| witchwing | Roost in the Barrens' rocky hills, between the Crossroads and the coast | Where exactly they roost. |
-| windfury | Mulgore's ridges and the canyons of Thousand Needles | Are the Needles' harpies Windfury? |
-| goblin | An island home across the sea (left unnamed); Steamwheedle holds Ratchet, Booty Bay, Gadgetzan and Everlook | Should be safe. |
-| venture | Windshear Crag in Stonetalon; Boulder Lode Mine and the Sludge Fen in the Barrens; no part of Steamwheedle | Places. |
-| burning | A clan of the old Horde, drunk on demon fire; a cult in caves near Orgrimmar and a ruined fortress in Desolace; friends inside Orgrimmar | The last is told as what the Warchief's people believe. |
-| grimtotem | Stonetalon and Thousand Needles (Darkcloud Pinnacle); Magatha lives on Elder Rise in Thunder Bluff | Should be safe. |
-| twilight | Cho'gall, a two-headed ogre mage, led the clan in the wars; the cult in Blackfathom Deeps serves "something huge" (left unnamed); camps around standing stones in Silithus, watched from Cenarion Hold; Cho'gall not seen for a long time | Cho'gall's fate in the classic world. |
-| furbolg | The Legion's corruption in Ashenvale and Felwood; the Timbermaw kept their minds | Should be safe. |
-| thistlefur | North Ashenvale: a village by the river and tunnels behind it; scouts lost from Astranaar | Places. The healer anecdote is invented. |
-| foulweald | East Ashenvale near the orcs' lumber camps and Splintertree Post; a great totem mound | Places. |
-
-## Batch 2 (2026-12-02)
-
-| Kin | Fact | Doubt |
-|---|---|---|
-| magram, gelkis | The two tribes feud; the Gelkis honour the earth (Theradras's side) | The feud is safe; which parent each tribe favours is told loosely. |
-| maraudine | Guard Maraudon, where Zaetar lies; poisoned water and crystal inside | Should be safe. |
-| bloodfury | The burned valleys of Stonetalon | Where exactly (the Charred Vale?). The silent-drop habit is invented. |
-| pirate | The warm seas between Kalimdor and the south of the Eastern Kingdoms; the sandbar is invented colour | Should be safe. |
-| southsea | From the Merchant Coast north of Ratchet to a cove in Tanaris | Places. |
-| bloodsail | Stranglethorn's coves; at war with Booty Bay; warlocks and mages among the crews | Should be safe. |
-| dwarf | Magni rules Ironforge; Explorers' League; Dark Irons in the Searing Gorge and Blackrock; Wildhammers in the Hinterlands | Should be safe. |
-| bael | Digs in the south of the Barrens and the edge of Mulgore; at odds with the tauren | What they dig for is left open on purpose. |
-| human | Stormwind's boy king and regent; Lordaeron fallen | Safe (WRITING.md rule 4). |
-| syndicate | Alterac's nobles after Perenolde's betrayal (left unnamed); Alterac, Hillsbrad, Arathi; Ravenholdt hunts them | Should be safe. |
-| scarlet | Scarlet Monastery in Tirisfal; towns and keeps in the Plaguelands; inquisitors | Should be safe. |
-| gnoll | Gnolls serve stronger masters | Should be safe. |
-| riverpaw | Hogger in Elwynn; Westfall's farms; the People's Militia | Should be safe. |
-| mosshide | Wetlands marsh, by the Menethil road | Place. |
-| redridge | Around Lakeshire; armed and fed by the Blackrock | Should be safe. |
-| shadowhide | The darker valleys of Redridge; carry Blackrock messages | Where they live, and the messages (invented, told as the hunters' belief). |
-| mudsnout | Hillsbrad and the Alterac foothills | Place. |
-| moonrage | Silverpine; whitescalps and glowpelts; the Sepulcher's patrols | Names of their kinds. |
-| palemane | A cave in Mulgore's hills | Should be safe. |
-| woodpaw | Feralas; near Camp Mojache | Place. |
-| ogre | Many came through the Portal and some were here before (Feralas) | Check the "here before" part for the classic world. |
-| crushridge, boulderfist, dustbelcher | Alterac Mountains; a hall in the Arathi hills; the Badlands | Places. |
-| gordunni | Feralas, around Dire Maul | Told as "may be one of the clans that were here before". |
-| dunemaul, firegut, dreadmaul | Tanaris; the Burning Steppes (working for the Blackrock now and then); the Blasted Lands by the Portal, watched by Nethergarde | The Firegut and Blackrock link. |
-| naga | Highborne drowned at the Well and changed; Azshara rules them (told as the night elves' belief); murlocs serve them | Check for the classic world. |
-| daggerspine | The shores of Hillsbrad and Arathi | Place. |
-| hatecrest, slitherblade, spitelash | Islands off Feralas; the Desolace shore and its island temple; the coast of Azshara | Places. |
-| satyr | Xavius the first satyr; Highborne who gave themselves to the Legion | Should be safe. |
-| jadefire | Felwood's glens | Should be safe. |
-| fallenroot | Western Ashenvale near Blackfathom Deeps; keeping company with the cult there (told as suspicion) | Where they live. |
-| murloc, kobold | Nothing specific beyond the ranks (tidehunters, oracles, geomancers, tunnelers) | Safe. |
-| tunnel | Tunnel Rat kobolds in Loch Modan near the dam and Thelsamar | Should be safe. |
+| kolkar | The Horde in the Barrens wants Barak Kodobane, Hezrul Bloodmark and Verog dead | Their roles are from quest names only. |
+| razormane | Kreenig Snarlsnout leads the raids from Thorn Hill; blood shards are traded for the boar's blessings | From memory of the Crossroads quests. The wiki read gave his name only. |
+| bristleback | Red Rocks trespass; Agama'gor in the Barrens | The quest's era. Is Agama'gor from the old world? |
+| witchwing, windfury, bloodfury | Serena Bloodfeather, Sister Hatelash, the Bloodfury Ripper; Sun Rock Retreat sends travellers | The leaders are on the wiki. Sun Rock is from memory. |
+| venture | Gerenzo Wrenchwhistle, Boss Copperplug, Sputtervalve, the Mulgore mine | All on the wiki. Check that Gerenzo belongs to the old world. |
+| burning | Dreadmist Peak's demon seed; Thrall suspects friends in Orgrimmar | Quest memory. |
+| grimtotem | Arnak Grimtotem at Darkcloud; Freewind's spies; Magatha on Elder Rise | The wiki gives Elder Rise only in its RPG section. Magatha does stand there in the old game. |
+| twilight | Cenarion Hold collects signets and crests | Cenarion Hold is not named on the wiki page that was read. |
+| gelkis | Uthek the Wise sends the bold after Khan Jehn | The quest names fit. The quest giver is from memory. |
+| bloodsail | Warlocks and mages in the crews | From the mobs' names, not the wiki. |
+| syndicate | Perenolde's mistress wears Taretha's necklace | The wiki cites it. Check that the quest is the Horde's. |
+| mosshide | Yorla Darksnare and Ironforge's gold | The wiki read gives it, but whether Yorla is a gnoll is unclear. |
+| redridge | Yowler; the Everstill bridge supplies; the Gnoll War under Garfang | Yowler and Garfang are on the wiki. The quest's era is not checked. |
+| shadowhide | Morganth's pendants, Magistrate Solomon | The wiki gives the pendants. Solomon as the one paying is from memory. |
+| boulderfist | Krol led the clan into the Horde and is missing | From the wiki's summary text only. |
+| dustbelcher | Tho'grun and the Sign of the Earth | Read on the wiki. |
+| firegut | Morgan's Vigil wants them gone | The quest's faction and place. |
+| dreadmaul | Grol holds a piece of Razelikh's amulet | From memory of the quest. |
+| hatecrest | Feathermoon drove out Lord Shalzaru | The wiki says Shalzaru is "removed". The quest is Alliance. |
+| spitelash | Warlord Krellian at Eldarath | On the wiki. |
+| jadefire | Prince Xavalis | The wiki does not date him. |
+| murloc | Oracles as a rank; the Vile Fin, Greymist, Bluegill and Mirefin tribes | The wiki read has no oracle rank. The game has Murloc Minor Oracles in Redridge. |
+| kobold | Kobold tunnelers | A mob name (Fargodeep). The wiki has no such rank. |
+| worgen | Duskwood's Nightbane; Arugal "keeps them as his children" | Nightbane is from memory. The phrase is a paraphrase of Arugal's own words. |
 
 ## What is not written yet (next batches)
 
-The Blackrock, Dragonmaw and Dark Iron (orcs and dwarves of the Eastern Kingdoms), the trolls (Frostmane,
-Bloodscalp, Skullsplitter, Witherbark, Vilebranch, Smolderthorn, Sandfury), the troggs (Rockjaw, Stonesplinter),
-the Defias Brotherhood, the leper gnomes, the silithid, the Grimtotem's cousins elsewhere if any, and the beasts
-by family (wolves, boars, spiders and the rest).
+The Blackrock, Dragonmaw and Dark Iron (orcs and dwarves of the Eastern Kingdoms); the trolls (Frostmane,
+Bloodscalp, Skullsplitter, Witherbark, Vilebranch, Smolderthorn, Sandfury); the troggs (Rockjaw, Stonesplinter);
+the Defias Brotherhood; the leper gnomes; the silithid; the Bloodfeather, Gnarlpine, Blackwood and Deadwood, which
+are already in KIN_NAMES; the Razorfen and Death's Head quilboar, which have no kin name yet; and the beasts by
+family. Each batch starts with the wiki pages for its kins, read one at a time, and then the writing.

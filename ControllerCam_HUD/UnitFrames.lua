@@ -1217,6 +1217,13 @@ function UF:Apply(run)
     end
 end
 
+-- (the debug report, after a switch of interface: whether your own frame is up, and the game's put aside)
+function UF:State()
+    local f = self.frames.player
+    return ("%s, the game's %s"):format(f and f.on and "on" or "off",
+        ns.IsBlizzardFaded("PlayerFrame") and "faded" or "shown")
+end
+
 -- Text size and the shade behind the target's text. The bars move down as the name grows.
 function UF:ApplyLook()
     ns.ApplyFonts()
