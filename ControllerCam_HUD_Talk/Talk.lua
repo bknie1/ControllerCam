@@ -456,11 +456,29 @@ function READ.reward(page)
                                         run = function() T.Complete() end }
 end
 
+-- The party member the game says shared a quest (as the one giving it, or by name), else nil
+function T.Sharer(name)
+    local mine = Str(Try(UnitName, "player"))
+    for i = 1, T.PARTY do
+        local unit = "party" .. i
+        if ns.Yes(Try(UnitIsUnit, "npc", unit)) then return unit end
+        if name and name ~= mine and Str(Try(UnitName, unit)) == name then return unit end
+    end
+end
+
 function T.Read(kind, window)
     local fill = READ[kind]
     if not fill then return nil end
     local page = { kind = kind, window = window, answers = {}, rewards = {} }
     page.name = Str(Try(UnitName, "npc"))
+    -- a quest shared by your party, or one an item of yours starts: the game names you as the one giving it.
+    -- Then the one who shared it stands across from you (the game rarely says who: your party does), or no one
+    page.shared = ns.Yes(Try(UnitIsUnit, "npc", "player")) and (T.itemStart and "item" or "party") or nil
+    if page.shared then
+        page.sharer = page.shared == "party" and T.Sharer(page.name) or nil
+        page.name = page.sharer and Str(Try(UnitName, page.sharer))
+            or (page.shared == "party" and Word("PARTY", "Party")) or nil
+    end
     fill(page)
     -- an answer the game gave no words for is left out (it could not be told from the others)
     local kept = {}
@@ -688,7 +706,7 @@ end
 
 -- Put a unit in a figure, turned by `facing`; returns how it was drawn ("model", or nil for nothing)
 local function Cast(f, unit, facing)
-    f.facing, f.talking, f.from = facing, false, nil
+    f.facing, f.talking, f.from, f.unit = facing, false, nil, unit
     f.zoom, f.depth, f.middle, f.measured = 0, nil, nil, nil   -- someone new: seen full length first
     f.loads, f.still = 0, nil
     local here = ns.Yes(Try(UnitExists, unit))
@@ -1264,10 +1282,17 @@ function T.Place()
     T.Frame(you)
     T.Frame(npc)
     local right = -col / 2 + T.OVERLAP - side * 0.45
+    local left = col / 2 - T.OVERLAP + side * 0.45
+    local across = T.page and T.page.shared == "party"     -- (a quest your party shares: they stand across)
     for i, f in ipairs(stage.party) do
         f:ClearAllPoints()
-        f:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOM", right - (i - 1) * T.PARTY_STEP, T.FEET + 30)
-        f.room = right - (i - 1) * T.PARTY_STEP - T.PARTY_W * 0.7 >= -half
+        if across then
+            f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOM", left + (i - 1) * T.PARTY_STEP, T.FEET + 30)
+            f.room = left + (i - 1) * T.PARTY_STEP + T.PARTY_W * 0.7 <= half
+        else
+            f:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOM", right - (i - 1) * T.PARTY_STEP, T.FEET + 30)
+            f.room = right - (i - 1) * T.PARTY_STEP - T.PARTY_W * 0.7 >= -half
+        end
     end
 end
 
@@ -2514,6 +2539,36 @@ end
 
 -- Who is in the scene: you, the NPC, and your party where they are near enough to be seen
 local function Gather()
+    local page = T.page or {}
+    if page.shared then
+        -- you across from your party: the one who shared it in front (else the first of them in sight), the
+        -- rest behind them; a quest from an item has no one across
+        T.cast = { you = Cast(stage.you, "player", T.FACING), party = 0, shared = page.shared }
+        local units, lead, rest = {}, nil, {}
+        if page.shared == "party" then
+            if page.sharer then units[1] = page.sharer end
+            for i = 1, T.PARTY do
+                if "party" .. i ~= page.sharer then units[#units + 1] = "party" .. i end
+            end
+        end
+        for _, unit in ipairs(units) do
+            if ns.Yes(Try(UnitExists, unit)) and ns.Yes(Try(UnitIsVisible, unit)) then
+                if lead then rest[#rest + 1] = unit else lead = unit end
+            end
+        end
+        T.cast.npc = lead and Cast(stage.npc, lead, -T.FACING) or nil
+        if not T.cast.npc then Unload(stage.npc) end
+        T.cast.by = lead and (lead .. (rawequal(lead, page.sharer) and ", who shared it" or ", the first in sight"))
+            or "no one"
+        for i, f in ipairs(stage.party) do
+            if rest[i] and f.room and Cast(f, rest[i], -T.FACING * 0.7) then
+                T.cast.party = T.cast.party + 1
+            else
+                Unload(f)
+            end
+        end
+        return
+    end
     T.cast = { you = Cast(stage.you, "player", T.FACING), npc = Cast(stage.npc, "npc", -T.FACING), party = 0 }
     for i, f in ipairs(stage.party) do
         local unit = "party" .. i
@@ -2603,9 +2658,10 @@ local function OnUpdate(_, dt)
     end
 end
 
-local function OnEvent(_, event)
+local function OnEvent(_, event, arg)
     if not T.running then return end
     T.events = T.events + 1                      -- (the game answered something: Watch leaves the press to it)
+    if event == "QUEST_DETAIL" then T.itemStart = (Num(arg) or 0) ~= 0 or nil end   -- (a quest an item starts)
     if event == "QUEST_ACCEPTED" then return end
     if event == "QUEST_FINISHED" or event == "GOSSIP_CLOSED" then
         driver:Show()                            -- (it gives the window back once the game's is gone)
@@ -2635,7 +2691,7 @@ function T.Describe()
         tostring(T.running), T.opened, T.answered or 0, T.broken or 0, T.page and T.page.kind or "no",
         T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
         T.voiced and ", voiced" or "",
-        cast.you or "none", cast.npc or "none", cast.party or 0,
+        cast.you or "none", (cast.npc or "none") .. (cast.shared and (" (a quest " .. (cast.shared == "item" and "an item starts" or "your party shares") .. ": across from you " .. tostring(cast.by) .. ")") or ""), cast.party or 0,
         stage and (" (pushed in: you %.2f, NPC %.2f; NPC's camera %.1f away, its middle %.1f high%s; models loaded: you %d, NPC %d)"):format(
             stage.you.zoom or 0, stage.npc.zoom or 0, stage.npc.depth or T.DEPTH, stage.npc.middle or T.MIDDLE,
             stage.npc.measured and "" or ", not told: guessed", stage.you.loads or 0, stage.npc.loads or 0) or "",

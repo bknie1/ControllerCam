@@ -32011,6 +32011,49 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(plain(T.think.warn.text), "")
         self.assertEqual(e.errors(), [])
 
+    def test_a_quest_your_party_shares_has_them_across_from_you_not_yourself(self):
+        e = self.env()
+        e.mock.setUnit("party1", e.lua.table(name="Spicy Johnson", health=100, healthMax=100, level=44))
+        e.mock.setUnit("party2", e.lua.table(name="Sel Bridalveil", health=100, healthMax=100, level=44))
+        e.mock.setUnit("party3", e.lua.table(name="Far Away", health=100, healthMax=100, level=44))
+        e.TQ.visible["party1"] = True
+        e.TQ.visible["party2"] = True
+        e.mock.units.npc = e.mock.units.player                                    # the game names you as the giver
+        self.open(e)
+        T, st = e.T, e.T.stage
+        self.assertEqual(T.page.shared, "party")
+        self.assertEqual(T.page.name, "Party")                                    # the game's word, not your name
+        self.assertEqual(st.you.unit, "player")
+        self.assertEqual(st.npc.unit, "party1")                                   # the first of them in sight,
+        self.assertLess(st.npc.facing, 0)                                         # facing you
+        self.assertEqual(st.party[1].unit, "party2")                              # the rest behind them,
+        self.assertLess(st.party[1].facing, 0)
+        self.assertEqual(st.party[1].points[1][1], "BOTTOMLEFT")                 # on their side
+        self.assertGreater(st.party[1].points[1][4], 0)
+        self.assertFalse(st.party[2].shown)                                       # (one out of sight: not there)
+        self.assertEqual(T.cast.party, 1)
+        self.assertIn("NPC model (a quest your party shares: across from you party1, the first in sight)", T.Describe())
+        e.g.QuestFrame.Hide(e.g.QuestFrame)
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        e.mock.units.party3 = None                                                # the game says who shared it
+        e.lua.execute("local f = UnitName; UnitName = function(u) if u == 'npc' then return 'Sel Bridalveil' end return f(u) end")
+        self.open(e)
+        self.assertEqual(st.npc.unit, "party2")
+        self.assertEqual(T.page.name, "Sel Bridalveil")
+        self.assertEqual(st.party[1].unit, "party1")
+        e.g.QuestFrame.Hide(e.g.QuestFrame)
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        e.mock.setUnit("npc", e.lua.table(name="Marshal Dughan", health=100, healthMax=100, level=25))
+        e.lua.execute("UnitName = function(u) local d = mock.units[u]; return d and d.name end")
+        self.open(e)                                                              # an NPC again: the party with you
+        self.assertIsNone(T.page.shared)
+        self.assertEqual(st.npc.unit, "npc")
+        self.assertEqual(st.party[1].points[1][1], "BOTTOMRIGHT")
+        self.assertGreater(st.party[1].facing, 0)
+        self.assertEqual(e.errors(), [])
+
 class Overheard(unittest.TestCase):
     """On a zeppelin, a boat or the tram, other passengers of your side talk now and then, and you overhear them."""
 
