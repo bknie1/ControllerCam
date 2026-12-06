@@ -2589,6 +2589,7 @@ Altro sotto: levetta destra
 Altro sotto: rotella del mouse
 Riprendi
 Tieni premuto %s per saltare
+Il controller è su un'altra finestra, quindi la croce direzionale non raggiunge le tue risposte. Premi %s per riportarlo qui.
 Premi di nuovo %s per completare la missione.
 Fai di nuovo clic per completare la missione.
 Premi %s per scegliere questa ricompensa.

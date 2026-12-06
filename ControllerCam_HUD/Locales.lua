@@ -2598,37 +2598,38 @@ local ENGLISH = {
     "More below: mouse wheel",  -- 2589
     "Resume",  -- 2590
     "Hold %s to skip",  -- 2591
-    "Press %s again to complete the quest.",  -- 2592
-    "Click again to complete the quest.",  -- 2593
-    "Press %s to choose this reward.",  -- 2594
-    "Click to choose this reward.",  -- 2595
-    "collected",  -- 2596
-    "collected from another item",  -- 2597
-    "not collected yet",  -- 2598
-    "Appearance",  -- 2599
-    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2600
-    "Looking through your collection...",  -- 2601
-    "Your outfit is back as it was.",  -- 2602
-    "%s: %d of %d pieces put on.",  -- 2603
-    "%d would not go on this outfit.",  -- 2604
-    "One complete set",  -- 2605
-    "One set you have pieces of",  -- 2606
-    "%d complete sets",  -- 2607
-    "%d sets you have pieces of",  -- 2608
-    "you can't wear this",  -- 2609
-    "missing",  -- 2610
-    "All %d pieces",  -- 2611
-    "%d of %d pieces",  -- 2612
-    "Missing: %s",  -- 2613
-    "No complete sets yet. %s shows all your sets.",  -- 2614
-    "Show all sets",  -- 2615
-    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2616
-    "Undo",  -- 2617
-    "Complete sets only",  -- 2618
-    "Delete the custom set %s? It can't be brought back.",  -- 2619
-    "Delete",  -- 2620
-    "Point at a custom set first.",  -- 2621
-    "%s  Delete custom set",  -- 2622
+    "The controller is on another window, so the d-pad can't reach your answers. Press %s to bring it here.",  -- 2592
+    "Press %s again to complete the quest.",  -- 2593
+    "Click again to complete the quest.",  -- 2594
+    "Press %s to choose this reward.",  -- 2595
+    "Click to choose this reward.",  -- 2596
+    "collected",  -- 2597
+    "collected from another item",  -- 2598
+    "not collected yet",  -- 2599
+    "Appearance",  -- 2600
+    "Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.",  -- 2601
+    "Looking through your collection...",  -- 2602
+    "Your outfit is back as it was.",  -- 2603
+    "%s: %d of %d pieces put on.",  -- 2604
+    "%d would not go on this outfit.",  -- 2605
+    "One complete set",  -- 2606
+    "One set you have pieces of",  -- 2607
+    "%d complete sets",  -- 2608
+    "%d sets you have pieces of",  -- 2609
+    "you can't wear this",  -- 2610
+    "missing",  -- 2611
+    "All %d pieces",  -- 2612
+    "%d of %d pieces",  -- 2613
+    "Missing: %s",  -- 2614
+    "No complete sets yet. %s shows all your sets.",  -- 2615
+    "Show all sets",  -- 2616
+    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 2617
+    "Undo",  -- 2618
+    "Complete sets only",  -- 2619
+    "Delete the custom set %s? It can't be brought back.",  -- 2620
+    "Delete",  -- 2621
+    "Point at a custom set first.",  -- 2622
+    "%s  Delete custom set",  -- 2623
 }
 
 local TRANSLATIONS = {
@@ -5224,37 +5225,38 @@ local TRANSLATIONS = {
         "Mehr darunter: Mausrad",  -- 2589
         "Fortsetzen",  -- 2590
         "%s halten zum Überspringen",  -- 2591
-        "Drücke %s erneut, um die Quest abzuschließen.",  -- 2592
-        "Klicke erneut, um die Quest abzuschließen.",  -- 2593
-        "Drücke %s, um diese Belohnung zu wählen.",  -- 2594
-        "Klicke, um diese Belohnung zu wählen.",  -- 2595
-        "gesammelt",  -- 2596
-        "über einen anderen Gegenstand gesammelt",  -- 2597
-        "noch nicht gesammelt",  -- 2598
-        "Vorlage",  -- 2599
-        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2600
-        "Deine Sammlung wird durchgesehen...",  -- 2601
-        "Dein Outfit ist wieder wie vorher.",  -- 2602
-        "%s: %d von %d Teilen angelegt.",  -- 2603
-        "%d passten nicht auf dieses Outfit.",  -- 2604
-        "Ein vollständiges Set",  -- 2605
-        "Ein Set, von dem du Teile hast",  -- 2606
-        "%d vollständige Sets",  -- 2607
-        "%d Sets, von denen du Teile hast",  -- 2608
-        "kannst du nicht tragen",  -- 2609
-        "fehlt",  -- 2610
-        "Alle %d Teile",  -- 2611
-        "%d von %d Teilen",  -- 2612
-        "Fehlt: %s",  -- 2613
-        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2614
-        "Alle Sets zeigen",  -- 2615
-        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2616
-        "Rückgängig",  -- 2617
-        "Nur vollständige Sets",  -- 2618
-        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2619
-        "Löschen",  -- 2620
-        "Zeigt zuerst auf ein eigenes Set.",  -- 2621
-        "%s  Eigenes Set löschen",  -- 2622
+        "Der Controller ist bei einem anderen Fenster, darum erreicht das Steuerkreuz deine Antworten nicht. Drücke %s, um ihn hierher zu holen.",  -- 2592
+        "Drücke %s erneut, um die Quest abzuschließen.",  -- 2593
+        "Klicke erneut, um die Quest abzuschließen.",  -- 2594
+        "Drücke %s, um diese Belohnung zu wählen.",  -- 2595
+        "Klicke, um diese Belohnung zu wählen.",  -- 2596
+        "gesammelt",  -- 2597
+        "über einen anderen Gegenstand gesammelt",  -- 2598
+        "noch nicht gesammelt",  -- 2599
+        "Vorlage",  -- 2600
+        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.",  -- 2601
+        "Deine Sammlung wird durchgesehen...",  -- 2602
+        "Dein Outfit ist wieder wie vorher.",  -- 2603
+        "%s: %d von %d Teilen angelegt.",  -- 2604
+        "%d passten nicht auf dieses Outfit.",  -- 2605
+        "Ein vollständiges Set",  -- 2606
+        "Ein Set, von dem du Teile hast",  -- 2607
+        "%d vollständige Sets",  -- 2608
+        "%d Sets, von denen du Teile hast",  -- 2609
+        "kannst du nicht tragen",  -- 2610
+        "fehlt",  -- 2611
+        "Alle %d Teile",  -- 2612
+        "%d von %d Teilen",  -- 2613
+        "Fehlt: %s",  -- 2614
+        "Noch keine vollständigen Sets. %s zeigt alle deine Sets.",  -- 2615
+        "Alle Sets zeigen",  -- 2616
+        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 2617
+        "Rückgängig",  -- 2618
+        "Nur vollständige Sets",  -- 2619
+        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 2620
+        "Löschen",  -- 2621
+        "Zeigt zuerst auf ein eigenes Set.",  -- 2622
+        "%s  Eigenes Set löschen",  -- 2623
     },
     esES = {
         "error:",  -- 1
@@ -7848,37 +7850,38 @@ local TRANSLATIONS = {
         "Hay más abajo: rueda del ratón",  -- 2589
         "Reanudar",  -- 2590
         "Mantén %s para saltar",  -- 2591
-        "Pulsa %s otra vez para completar la misión.",  -- 2592
-        "Haz clic otra vez para completar la misión.",  -- 2593
-        "Pulsa %s para elegir esta recompensa.",  -- 2594
-        "Haz clic para elegir esta recompensa.",  -- 2595
-        "conseguida",  -- 2596
-        "conseguida con otro objeto",  -- 2597
-        "aún no conseguida",  -- 2598
-        "Apariencia",  -- 2599
-        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2600
-        "Revisando tu colección...",  -- 2601
-        "Tu atuendo vuelve a estar como antes.",  -- 2602
-        "%s: %d de %d piezas puestas.",  -- 2603
-        "%d no se pudieron poner en este atuendo.",  -- 2604
-        "Un conjunto completo",  -- 2605
-        "Un conjunto del que tienes piezas",  -- 2606
-        "%d conjuntos completos",  -- 2607
-        "%d conjuntos de los que tienes piezas",  -- 2608
-        "no puedes llevarlo",  -- 2609
-        "falta",  -- 2610
-        "Las %d piezas",  -- 2611
-        "%d de %d piezas",  -- 2612
-        "Falta: %s",  -- 2613
-        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2614
-        "Ver todos los conjuntos",  -- 2615
-        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2616
-        "Deshacer",  -- 2617
-        "Solo conjuntos completos",  -- 2618
-        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2619
-        "Borrar",  -- 2620
-        "Apunta primero a un conjunto personalizado.",  -- 2621
-        "%s  Borrar conjunto personalizado",  -- 2622
+        "El mando está en otra ventana, así que la cruceta no llega a tus respuestas. Pulsa %s para traerlo aquí.",  -- 2592
+        "Pulsa %s otra vez para completar la misión.",  -- 2593
+        "Haz clic otra vez para completar la misión.",  -- 2594
+        "Pulsa %s para elegir esta recompensa.",  -- 2595
+        "Haz clic para elegir esta recompensa.",  -- 2596
+        "conseguida",  -- 2597
+        "conseguida con otro objeto",  -- 2598
+        "aún no conseguida",  -- 2599
+        "Apariencia",  -- 2600
+        "Elige un conjunto para poner sus piezas en tu atuendo. %s lo guarda; no se paga nada antes.",  -- 2601
+        "Revisando tu colección...",  -- 2602
+        "Tu atuendo vuelve a estar como antes.",  -- 2603
+        "%s: %d de %d piezas puestas.",  -- 2604
+        "%d no se pudieron poner en este atuendo.",  -- 2605
+        "Un conjunto completo",  -- 2606
+        "Un conjunto del que tienes piezas",  -- 2607
+        "%d conjuntos completos",  -- 2608
+        "%d conjuntos de los que tienes piezas",  -- 2609
+        "no puedes llevarlo",  -- 2610
+        "falta",  -- 2611
+        "Las %d piezas",  -- 2612
+        "%d de %d piezas",  -- 2613
+        "Falta: %s",  -- 2614
+        "Aún no hay conjuntos completos. %s muestra todos tus conjuntos.",  -- 2615
+        "Ver todos los conjuntos",  -- 2616
+        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 2617
+        "Deshacer",  -- 2618
+        "Solo conjuntos completos",  -- 2619
+        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 2620
+        "Borrar",  -- 2621
+        "Apunta primero a un conjunto personalizado.",  -- 2622
+        "%s  Borrar conjunto personalizado",  -- 2623
     },
     frFR = {
         "erreur:",  -- 1
@@ -10472,37 +10475,38 @@ local TRANSLATIONS = {
         "Suite plus bas : molette de la souris",  -- 2589
         "Reprendre",  -- 2590
         "Maintenir %s pour passer",  -- 2591
-        "Appuie de nouveau sur %s pour terminer la quête.",  -- 2592
-        "Clique de nouveau pour terminer la quête.",  -- 2593
-        "Appuie sur %s pour choisir cette récompense.",  -- 2594
-        "Clique pour choisir cette récompense.",  -- 2595
-        "collectée",  -- 2596
-        "collectée via un autre objet",  -- 2597
-        "pas encore collectée",  -- 2598
-        "Apparence",  -- 2599
-        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2600
-        "Examen de votre collection...",  -- 2601
-        "Votre tenue est revenue telle qu'elle était.",  -- 2602
-        "%s : %d pièces sur %d mises en place.",  -- 2603
-        "%d n'ont pas pu aller sur cette tenue.",  -- 2604
-        "Un ensemble complet",  -- 2605
-        "Un ensemble dont vous avez des pièces",  -- 2606
-        "%d ensembles complets",  -- 2607
-        "%d ensembles dont vous avez des pièces",  -- 2608
-        "vous ne pouvez pas le porter",  -- 2609
-        "manquant",  -- 2610
-        "Les %d pièces",  -- 2611
-        "%d pièces sur %d",  -- 2612
-        "Manque : %s",  -- 2613
-        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2614
-        "Tous les ensembles",  -- 2615
-        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2616
-        "Annuler",  -- 2617
-        "Ensembles complets",  -- 2618
-        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2619
-        "Supprimer",  -- 2620
-        "Visez d'abord un ensemble personnalisé.",  -- 2621
-        "%s  Supprimer l'ensemble personnalisé",  -- 2622
+        "La manette est sur une autre fenêtre, donc la croix directionnelle n'atteint pas vos réponses. Appuyez sur %s pour la ramener ici.",  -- 2592
+        "Appuie de nouveau sur %s pour terminer la quête.",  -- 2593
+        "Clique de nouveau pour terminer la quête.",  -- 2594
+        "Appuie sur %s pour choisir cette récompense.",  -- 2595
+        "Clique pour choisir cette récompense.",  -- 2596
+        "collectée",  -- 2597
+        "collectée via un autre objet",  -- 2598
+        "pas encore collectée",  -- 2599
+        "Apparence",  -- 2600
+        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.",  -- 2601
+        "Examen de votre collection...",  -- 2602
+        "Votre tenue est revenue telle qu'elle était.",  -- 2603
+        "%s : %d pièces sur %d mises en place.",  -- 2604
+        "%d n'ont pas pu aller sur cette tenue.",  -- 2605
+        "Un ensemble complet",  -- 2606
+        "Un ensemble dont vous avez des pièces",  -- 2607
+        "%d ensembles complets",  -- 2608
+        "%d ensembles dont vous avez des pièces",  -- 2609
+        "vous ne pouvez pas le porter",  -- 2610
+        "manquant",  -- 2611
+        "Les %d pièces",  -- 2612
+        "%d pièces sur %d",  -- 2613
+        "Manque : %s",  -- 2614
+        "Pas encore d'ensemble complet. %s affiche tous vos ensembles.",  -- 2615
+        "Tous les ensembles",  -- 2616
+        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 2617
+        "Annuler",  -- 2618
+        "Ensembles complets",  -- 2619
+        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 2620
+        "Supprimer",  -- 2621
+        "Visez d'abord un ensemble personnalisé.",  -- 2622
+        "%s  Supprimer l'ensemble personnalisé",  -- 2623
     },
     itIT = {
         "errore:",  -- 1
@@ -13096,37 +13100,38 @@ local TRANSLATIONS = {
         "Altro sotto: rotella del mouse",  -- 2589
         "Riprendi",  -- 2590
         "Tieni premuto %s per saltare",  -- 2591
-        "Premi di nuovo %s per completare la missione.",  -- 2592
-        "Fai di nuovo clic per completare la missione.",  -- 2593
-        "Premi %s per scegliere questa ricompensa.",  -- 2594
-        "Fai clic per scegliere questa ricompensa.",  -- 2595
-        "ottenuto",  -- 2596
-        "ottenuto da un altro oggetto",  -- 2597
-        "non ancora ottenuto",  -- 2598
-        "Aspetto",  -- 2599
-        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2600
-        "Sto guardando la tua collezione...",  -- 2601
-        "Il tuo completo è tornato com'era.",  -- 2602
-        "%s: %d pezzi su %d indossati.",  -- 2603
-        "%d non si potevano mettere su questo completo.",  -- 2604
-        "Un set completo",  -- 2605
-        "Un set di cui hai dei pezzi",  -- 2606
-        "%d set completi",  -- 2607
-        "%d set di cui hai dei pezzi",  -- 2608
-        "non puoi indossarlo",  -- 2609
-        "mancante",  -- 2610
-        "Tutti i %d pezzi",  -- 2611
-        "%d pezzi su %d",  -- 2612
-        "Manca: %s",  -- 2613
-        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2614
-        "Mostra tutti i set",  -- 2615
-        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2616
-        "Annulla",  -- 2617
-        "Solo set completi",  -- 2618
-        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2619
-        "Elimina",  -- 2620
-        "Punta prima un set personalizzato.",  -- 2621
-        "%s  Elimina set personalizzato",  -- 2622
+        "Il controller è su un'altra finestra, quindi la croce direzionale non raggiunge le tue risposte. Premi %s per riportarlo qui.",  -- 2592
+        "Premi di nuovo %s per completare la missione.",  -- 2593
+        "Fai di nuovo clic per completare la missione.",  -- 2594
+        "Premi %s per scegliere questa ricompensa.",  -- 2595
+        "Fai clic per scegliere questa ricompensa.",  -- 2596
+        "ottenuto",  -- 2597
+        "ottenuto da un altro oggetto",  -- 2598
+        "non ancora ottenuto",  -- 2599
+        "Aspetto",  -- 2600
+        "Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.",  -- 2601
+        "Sto guardando la tua collezione...",  -- 2602
+        "Il tuo completo è tornato com'era.",  -- 2603
+        "%s: %d pezzi su %d indossati.",  -- 2604
+        "%d non si potevano mettere su questo completo.",  -- 2605
+        "Un set completo",  -- 2606
+        "Un set di cui hai dei pezzi",  -- 2607
+        "%d set completi",  -- 2608
+        "%d set di cui hai dei pezzi",  -- 2609
+        "non puoi indossarlo",  -- 2610
+        "mancante",  -- 2611
+        "Tutti i %d pezzi",  -- 2612
+        "%d pezzi su %d",  -- 2613
+        "Manca: %s",  -- 2614
+        "Ancora nessun set completo. %s mostra tutti i tuoi set.",  -- 2615
+        "Mostra tutti i set",  -- 2616
+        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 2617
+        "Annulla",  -- 2618
+        "Solo set completi",  -- 2619
+        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 2620
+        "Elimina",  -- 2621
+        "Punta prima un set personalizzato.",  -- 2622
+        "%s  Elimina set personalizzato",  -- 2623
     },
     koKR = {
         "오류:",  -- 1
@@ -15720,37 +15725,38 @@ local TRANSLATIONS = {
         "아래에 더 있음: 마우스 휠",  -- 2589
         "재개",  -- 2590
         "%s 길게 눌러 건너뛰기",  -- 2591
-        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 2592
-        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 2593
-        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 2594
-        "클릭하여 이 보상을 선택하세요.",  -- 2595
-        "수집함",  -- 2596
-        "다른 아이템으로 수집함",  -- 2597
-        "아직 수집하지 않음",  -- 2598
-        "외형",  -- 2599
-        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2600
-        "수집품을 살펴보는 중...",  -- 2601
-        "의상이 원래대로 돌아왔습니다.",  -- 2602
-        "%s: %d/%d개 조각 적용.",  -- 2603
-        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2604
-        "완성한 세트 1개",  -- 2605
-        "조각을 가진 세트 1개",  -- 2606
-        "완성한 세트 %d개",  -- 2607
-        "조각을 가진 세트 %d개",  -- 2608
-        "착용할 수 없음",  -- 2609
-        "없음",  -- 2610
-        "조각 %d개 모두",  -- 2611
-        "%d/%d개 조각",  -- 2612
-        "없음: %s",  -- 2613
-        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2614
-        "모든 세트 보기",  -- 2615
-        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2616
-        "되돌리기",  -- 2617
-        "완성한 세트만",  -- 2618
-        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2619
-        "삭제",  -- 2620
-        "먼저 사용자 세트에 커서를 올리세요.",  -- 2621
-        "%s  사용자 세트 삭제",  -- 2622
+        "컨트롤러가 다른 창에 있어서 방향 패드로 대답을 고를 수 없습니다. %s 버튼을 눌러 이쪽으로 가져오세요.",  -- 2592
+        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 2593
+        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 2594
+        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 2595
+        "클릭하여 이 보상을 선택하세요.",  -- 2596
+        "수집함",  -- 2597
+        "다른 아이템으로 수집함",  -- 2598
+        "아직 수집하지 않음",  -- 2599
+        "외형",  -- 2600
+        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러야 유지되며, 그 전에는 비용이 들지 않습니다.",  -- 2601
+        "수집품을 살펴보는 중...",  -- 2602
+        "의상이 원래대로 돌아왔습니다.",  -- 2603
+        "%s: %d/%d개 조각 적용.",  -- 2604
+        "%d개는 이 의상에 적용되지 않았습니다.",  -- 2605
+        "완성한 세트 1개",  -- 2606
+        "조각을 가진 세트 1개",  -- 2607
+        "완성한 세트 %d개",  -- 2608
+        "조각을 가진 세트 %d개",  -- 2609
+        "착용할 수 없음",  -- 2610
+        "없음",  -- 2611
+        "조각 %d개 모두",  -- 2612
+        "%d/%d개 조각",  -- 2613
+        "없음: %s",  -- 2614
+        "아직 완성한 세트가 없습니다. %s 버튼으로 모든 세트를 볼 수 있습니다.",  -- 2615
+        "모든 세트 보기",  -- 2616
+        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 2617
+        "되돌리기",  -- 2618
+        "완성한 세트만",  -- 2619
+        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 2620
+        "삭제",  -- 2621
+        "먼저 사용자 세트에 커서를 올리세요.",  -- 2622
+        "%s  사용자 세트 삭제",  -- 2623
     },
     ptBR = {
         "erro:",  -- 1
@@ -18344,37 +18350,38 @@ local TRANSLATIONS = {
         "Mais abaixo: roda do mouse",  -- 2589
         "Retomar",  -- 2590
         "Segure %s para pular",  -- 2591
-        "Pressione %s de novo para concluir a missão.",  -- 2592
-        "Clique de novo para concluir a missão.",  -- 2593
-        "Pressione %s para escolher esta recompensa.",  -- 2594
-        "Clique para escolher esta recompensa.",  -- 2595
-        "coletada",  -- 2596
-        "coletada por outro item",  -- 2597
-        "ainda não coletada",  -- 2598
-        "Aparência",  -- 2599
-        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2600
-        "Examinando sua coleção...",  -- 2601
-        "Seu traje voltou a ser como era.",  -- 2602
-        "%s: %d de %d peças colocadas.",  -- 2603
-        "%d não puderam ir para este traje.",  -- 2604
-        "Um conjunto completo",  -- 2605
-        "Um conjunto do qual você tem peças",  -- 2606
-        "%d conjuntos completos",  -- 2607
-        "%d conjuntos dos quais você tem peças",  -- 2608
-        "você não pode usar isto",  -- 2609
-        "faltando",  -- 2610
-        "Todas as %d peças",  -- 2611
-        "%d de %d peças",  -- 2612
-        "Faltando: %s",  -- 2613
-        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2614
-        "Ver todos os conjuntos",  -- 2615
-        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2616
-        "Desfazer",  -- 2617
-        "Só conjuntos completos",  -- 2618
-        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2619
-        "Excluir",  -- 2620
-        "Aponte primeiro para um conjunto personalizado.",  -- 2621
-        "%s  Excluir conjunto personalizado",  -- 2622
+        "O controle está em outra janela, então o direcional não alcança suas respostas. Pressione %s para trazê-lo para cá.",  -- 2592
+        "Pressione %s de novo para concluir a missão.",  -- 2593
+        "Clique de novo para concluir a missão.",  -- 2594
+        "Pressione %s para escolher esta recompensa.",  -- 2595
+        "Clique para escolher esta recompensa.",  -- 2596
+        "coletada",  -- 2597
+        "coletada por outro item",  -- 2598
+        "ainda não coletada",  -- 2599
+        "Aparência",  -- 2600
+        "Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.",  -- 2601
+        "Examinando sua coleção...",  -- 2602
+        "Seu traje voltou a ser como era.",  -- 2603
+        "%s: %d de %d peças colocadas.",  -- 2604
+        "%d não puderam ir para este traje.",  -- 2605
+        "Um conjunto completo",  -- 2606
+        "Um conjunto do qual você tem peças",  -- 2607
+        "%d conjuntos completos",  -- 2608
+        "%d conjuntos dos quais você tem peças",  -- 2609
+        "você não pode usar isto",  -- 2610
+        "faltando",  -- 2611
+        "Todas as %d peças",  -- 2612
+        "%d de %d peças",  -- 2613
+        "Faltando: %s",  -- 2614
+        "Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.",  -- 2615
+        "Ver todos os conjuntos",  -- 2616
+        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 2617
+        "Desfazer",  -- 2618
+        "Só conjuntos completos",  -- 2619
+        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 2620
+        "Excluir",  -- 2621
+        "Aponte primeiro para um conjunto personalizado.",  -- 2622
+        "%s  Excluir conjunto personalizado",  -- 2623
     },
     ruRU = {
         "ошибка:",  -- 1
@@ -20968,37 +20975,38 @@ local TRANSLATIONS = {
         "Дальше ниже: колесо мыши",  -- 2589
         "Возобновить",  -- 2590
         "Удерживайте %s, чтобы пропустить",  -- 2591
-        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 2592
-        "Щелкните ещё раз, чтобы завершить задание.",  -- 2593
-        "Нажмите %s, чтобы выбрать эту награду.",  -- 2594
-        "Щелкните, чтобы выбрать эту награду.",  -- 2595
-        "собрана",  -- 2596
-        "собрана через другой предмет",  -- 2597
-        "еще не собрана",  -- 2598
-        "Модель",  -- 2599
-        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2600
-        "Просматриваем вашу коллекцию...",  -- 2601
-        "Образ снова такой, каким был.",  -- 2602
-        "%s: надето %d из %d предметов.",  -- 2603
-        "Не подошло к этому образу: %d.",  -- 2604
-        "Один полный комплект",  -- 2605
-        "Один комплект, от которого у вас есть предметы",  -- 2606
-        "Полных комплектов: %d",  -- 2607
-        "Комплектов, от которых у вас есть предметы: %d",  -- 2608
-        "вы не можете это носить",  -- 2609
-        "нет",  -- 2610
-        "Все предметы: %d",  -- 2611
-        "%d из %d предметов",  -- 2612
-        "Нет: %s",  -- 2613
-        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2614
-        "Все комплекты",  -- 2615
-        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2616
-        "Отменить",  -- 2617
-        "Только полные",  -- 2618
-        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2619
-        "Удалить",  -- 2620
-        "Сначала наведите курсор на собственный комплект.",  -- 2621
-        "%s  Удалить собственный комплект",  -- 2622
+        "Контроллер сейчас в другом окне, поэтому крестовина не достаёт до ваших ответов. Нажмите %s, чтобы вернуть его сюда.",  -- 2592
+        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 2593
+        "Щелкните ещё раз, чтобы завершить задание.",  -- 2594
+        "Нажмите %s, чтобы выбрать эту награду.",  -- 2595
+        "Щелкните, чтобы выбрать эту награду.",  -- 2596
+        "собрана",  -- 2597
+        "собрана через другой предмет",  -- 2598
+        "еще не собрана",  -- 2599
+        "Модель",  -- 2600
+        "Выберите комплект, чтобы надеть его предметы на образ. %s сохраняет его; до этого ничего не оплачивается.",  -- 2601
+        "Просматриваем вашу коллекцию...",  -- 2602
+        "Образ снова такой, каким был.",  -- 2603
+        "%s: надето %d из %d предметов.",  -- 2604
+        "Не подошло к этому образу: %d.",  -- 2605
+        "Один полный комплект",  -- 2606
+        "Один комплект, от которого у вас есть предметы",  -- 2607
+        "Полных комплектов: %d",  -- 2608
+        "Комплектов, от которых у вас есть предметы: %d",  -- 2609
+        "вы не можете это носить",  -- 2610
+        "нет",  -- 2611
+        "Все предметы: %d",  -- 2612
+        "%d из %d предметов",  -- 2613
+        "Нет: %s",  -- 2614
+        "Полных комплектов пока нет. %s показывает все ваши комплекты.",  -- 2615
+        "Все комплекты",  -- 2616
+        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 2617
+        "Отменить",  -- 2618
+        "Только полные",  -- 2619
+        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 2620
+        "Удалить",  -- 2621
+        "Сначала наведите курсор на собственный комплект.",  -- 2622
+        "%s  Удалить собственный комплект",  -- 2623
     },
     zhCN = {
         "错误：",  -- 1
@@ -23592,37 +23600,38 @@ local TRANSLATIONS = {
         "下面还有：鼠标滚轮",  -- 2589
         "恢复",  -- 2590
         "按住%s跳过",  -- 2591
-        "再按一次%s完成任务。",  -- 2592
-        "再点击一次完成任务。",  -- 2593
-        "按%s选择这个奖励。",  -- 2594
-        "点击选择这个奖励。",  -- 2595
-        "已收藏",  -- 2596
-        "已通过其他物品收藏",  -- 2597
-        "尚未收藏",  -- 2598
-        "外观",  -- 2599
-        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2600
-        "正在查看你的收藏...",  -- 2601
-        "你的外观方案已恢复原样。",  -- 2602
-        "%s：已穿上 %d/%d 件。",  -- 2603
-        "有 %d 件无法用于此外观方案。",  -- 2604
-        "1 个完整套装",  -- 2605
-        "你拥有部件的套装：1 个",  -- 2606
-        "%d 个完整套装",  -- 2607
-        "你拥有部件的套装：%d 个",  -- 2608
-        "你无法穿戴",  -- 2609
-        "缺少",  -- 2610
-        "全部 %d 件",  -- 2611
-        "%d/%d 件",  -- 2612
-        "缺少：%s",  -- 2613
-        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2614
-        "显示全部套装",  -- 2615
-        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2616
-        "撤销",  -- 2617
-        "只看完整套装",  -- 2618
-        "删除自定义套装%s？删除后无法恢复。",  -- 2619
-        "删除",  -- 2620
-        "请先指向一个自定义套装。",  -- 2621
-        "%s  删除自定义套装",  -- 2622
+        "手柄正在操作另一个窗口，所以方向键选不到你的回答。按%s把它切换回来。",  -- 2592
+        "再按一次%s完成任务。",  -- 2593
+        "再点击一次完成任务。",  -- 2594
+        "按%s选择这个奖励。",  -- 2595
+        "点击选择这个奖励。",  -- 2596
+        "已收藏",  -- 2597
+        "已通过其他物品收藏",  -- 2598
+        "尚未收藏",  -- 2599
+        "外观",  -- 2600
+        "选择一个套装，把它的部件放到你的外观方案上。%s 才会保留；在那之前不花任何钱。",  -- 2601
+        "正在查看你的收藏...",  -- 2602
+        "你的外观方案已恢复原样。",  -- 2603
+        "%s：已穿上 %d/%d 件。",  -- 2604
+        "有 %d 件无法用于此外观方案。",  -- 2605
+        "1 个完整套装",  -- 2606
+        "你拥有部件的套装：1 个",  -- 2607
+        "%d 个完整套装",  -- 2608
+        "你拥有部件的套装：%d 个",  -- 2609
+        "你无法穿戴",  -- 2610
+        "缺少",  -- 2611
+        "全部 %d 件",  -- 2612
+        "%d/%d 件",  -- 2613
+        "缺少：%s",  -- 2614
+        "还没有完整套装。按 %s 显示你的全部套装。",  -- 2615
+        "显示全部套装",  -- 2616
+        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 2617
+        "撤销",  -- 2618
+        "只看完整套装",  -- 2619
+        "删除自定义套装%s？删除后无法恢复。",  -- 2620
+        "删除",  -- 2621
+        "请先指向一个自定义套装。",  -- 2622
+        "%s  删除自定义套装",  -- 2623
     },
     zhTW = {
         "錯誤：",  -- 1
@@ -26216,37 +26225,38 @@ local TRANSLATIONS = {
         "下面還有：滑鼠滾輪",  -- 2589
         "恢復",  -- 2590
         "按住%s跳過",  -- 2591
-        "再按一次%s完成任務。",  -- 2592
-        "再點擊一次完成任務。",  -- 2593
-        "按%s選擇這個獎勵。",  -- 2594
-        "點擊選擇這個獎勵。",  -- 2595
-        "已收藏",  -- 2596
-        "已透過其他物品收藏",  -- 2597
-        "尚未收藏",  -- 2598
-        "外觀",  -- 2599
-        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2600
-        "正在查看你的收藏...",  -- 2601
-        "你的外觀方案已恢復原樣。",  -- 2602
-        "%s：已穿上 %d/%d 件。",  -- 2603
-        "有 %d 件無法用於此外觀方案。",  -- 2604
-        "1 個完整套裝",  -- 2605
-        "你擁有部件的套裝：1 個",  -- 2606
-        "%d 個完整套裝",  -- 2607
-        "你擁有部件的套裝：%d 個",  -- 2608
-        "你無法穿戴",  -- 2609
-        "缺少",  -- 2610
-        "全部 %d 件",  -- 2611
-        "%d/%d 件",  -- 2612
-        "缺少：%s",  -- 2613
-        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2614
-        "顯示全部套裝",  -- 2615
-        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2616
-        "復原",  -- 2617
-        "只看完整套裝",  -- 2618
-        "刪除自訂套裝%s？刪除後無法復原。",  -- 2619
-        "刪除",  -- 2620
-        "請先指向一個自訂套裝。",  -- 2621
-        "%s  刪除自訂套裝",  -- 2622
+        "手把正在操作另一個視窗，所以方向鍵選不到你的回答。按%s把它切換回來。",  -- 2592
+        "再按一次%s完成任務。",  -- 2593
+        "再點擊一次完成任務。",  -- 2594
+        "按%s選擇這個獎勵。",  -- 2595
+        "點擊選擇這個獎勵。",  -- 2596
+        "已收藏",  -- 2597
+        "已透過其他物品收藏",  -- 2598
+        "尚未收藏",  -- 2599
+        "外觀",  -- 2600
+        "選擇一個套裝，把它的部件放到你的外觀方案上。%s 才會保留；在那之前不花任何錢。",  -- 2601
+        "正在查看你的收藏...",  -- 2602
+        "你的外觀方案已恢復原樣。",  -- 2603
+        "%s：已穿上 %d/%d 件。",  -- 2604
+        "有 %d 件無法用於此外觀方案。",  -- 2605
+        "1 個完整套裝",  -- 2606
+        "你擁有部件的套裝：1 個",  -- 2607
+        "%d 個完整套裝",  -- 2608
+        "你擁有部件的套裝：%d 個",  -- 2609
+        "你無法穿戴",  -- 2610
+        "缺少",  -- 2611
+        "全部 %d 件",  -- 2612
+        "%d/%d 件",  -- 2613
+        "缺少：%s",  -- 2614
+        "還沒有完整套裝。按 %s 顯示你的全部套裝。",  -- 2615
+        "顯示全部套裝",  -- 2616
+        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 2617
+        "復原",  -- 2618
+        "只看完整套裝",  -- 2619
+        "刪除自訂套裝%s？刪除後無法復原。",  -- 2620
+        "刪除",  -- 2621
+        "請先指向一個自訂套裝。",  -- 2622
+        "%s  刪除自訂套裝",  -- 2623
     },
 }
 TRANSLATIONS.esMX = TRANSLATIONS.esES      -- Latin American Spanish uses the same text

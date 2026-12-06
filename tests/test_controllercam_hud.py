@@ -31917,6 +31917,100 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(dict(e.mock.overrides), {})
         self.assertEqual(e.errors(), [])
 
+    def test_the_dpad_beats_a_resting_mouse_and_a_cursor_walked_out_is_sent_back(self):
+        e = self.env()
+        T, TQ = e.T, e.TQ
+        e.ns.IsGamepadUI = e.lua.eval("function() return true end")
+        e.lua.execute("""
+            TQ.nav = {}
+            SmartNavigation.SetTargetButtonForFrame = function(_, frame, button)
+                TQ.nav[#TQ.nav + 1] = { frame = frame, button = button }
+            end
+            for i, words in ipairs({ "Wolves on the Ridge", "I want to browse your goods." }) do
+                local b = CreateFrame("Button", "GossipTitleButton" .. i, GossipFrame)
+                b:SetText(words)
+            end""")
+        self.open(e, "gossip")
+        quest = TQ.Button(None, e.lua.table(availableQuestButton=True, info=e.lua.table(questID=33)))
+        shop = TQ.Button(None, e.lua.table(titleOptionButton=True, info=e.lua.table(orderIndex=1, gossipOptionID=501)))
+        first = T.rows[1]
+        first.scripts["OnEnter"](first)                                           # the hidden pointer rests on one
+        e.update(0.2)
+        self.assertTrue(T.rows[1].lit.shown)
+        TQ.cursor = shop                                                          # the d-pad moves the game's
+        e.update(0.2)                                                             # cursor: what it is on is lit,
+        self.assertTrue(T.rows[2].lit.shown)                                      # not what the pointer rests on
+        self.assertFalse(T.rows[1].lit.shown)
+        TQ.cursor = quest
+        e.update(0.2)
+        TQ.cursor = shop
+        e.update(0.2)
+        self.assertTrue(T.rows[2].lit.shown)
+        first.scripts["OnLeave"](first)                                           # the mouse moved after it:
+        e.update(0.1)
+        first.scripts["OnEnter"](first)                                           # the mouse leads
+        e.update(0.2)
+        self.assertTrue(T.rows[1].lit.shown)
+        sent = len(TQ.nav)
+        tab = e.lua.eval('CreateFrame("Button", "CompactRaidFrameManagerToggleButton", UIParent)')
+        TQ.cursor = tab                                                           # walked out of the window,
+        e.update(0.2)                                                             # onto the party's raid tab:
+        nav = list(TQ.nav.values())
+        self.assertEqual(len(nav), sent + 1)                                      # back onto the answer it left
+        self.assertEqual(plain(nav[-1].button.GetText(nav[-1].button)), "I want to browse your goods.")
+        self.assertIn("sent back to the answer it left", " ".join(T.log.values()))
+        e.update(0.5)
+        self.assertEqual(len(TQ.nav), sent + 1)                                   # once for each walk out
+        self.assertIn("walked out of the window and sent back 1 times", T.Describe())
+        e.lua.execute('StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent)')
+        TQ.cursor = shop                                                          # a pop-up of the game's open:
+        e.update(0.2)
+        TQ.cursor = e.g.StaticPopup1                                              # its cursor is left there
+        e.update(0.2)
+        self.assertEqual(len(TQ.nav), sent + 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_quest_ready_to_hand_in_has_the_gold_mark_and_the_controller_elsewhere_is_said(self):
+        e = self.env()
+        T, TQ = e.T, e.TQ
+        e.ns.IsGamepadUI = e.lua.eval("function() return true end")
+        TQ.available = e.lua.table()
+        TQ.active = e.lua.table(e.lua.table(title="The Lost Fragments", questID=41),       # the list says nothing,
+                                e.lua.table(title="Solution to Doom", questID=40))
+        e.lua.execute("C_QuestLog.ReadyForTurnIn = function(id) return id == 41 end")  # the quest log does
+        self.open(e, "gossip")
+        rows = {plain(r.text.text): r for r in T.rows.values() if r.answer and r.shown}
+        self.assertEqual(rows["The Lost Fragments"].icon.texture, T.ICON.active)       # gold: ready to hand in
+        self.assertEqual(rows["Solution to Doom"].icon.texture, T.ICON.incomplete)     # grey: not yet
+        self.assertIn("The Lost Fragments ready to hand in (the list said nil)", T.Describe())
+        e.lua.execute("""                                                                -- the game's own hand
+            QuestUtil = { ApplyQuestIconActiveToTextureForQuestID = function(texture, id, done)
+                texture:SetTexture(done and "game:turnin" or "game:active") end }""")
+        e.g.GossipFrame.Hide(e.g.GossipFrame)
+        e.mock.fire("GOSSIP_CLOSED")
+        e.update(0.1)
+        self.open(e, "gossip")
+        rows = {plain(r.text.text): r for r in T.rows.values() if r.answer and r.shown}
+        self.assertEqual(rows["The Lost Fragments"].icon.texture, "game:turnin")
+        self.assertEqual(rows["Solution to Doom"].icon.texture, "game:active")
+        self.assertEqual(plain(T.think.warn.text), "")
+        e.lua.execute("""                                                                -- the chat has the pad
+            ChatFrame1 = CreateFrame("Frame", "ChatFrame1", UIParent)
+            GamepadMode = { FrameControlsManager = { isUIFocused = true, focusedFrame = ChatFrame1,
+                                                     shownFrames = { GossipFrame, ChatFrame1 } } }""")
+        e.update(0.2)
+        warn = plain(T.think.warn.text)
+        self.assertIn("The controller is on another window", warn)                    # the trigger that brings
+        self.assertIn("LT", warn)                                                      # it back: the one before
+        self.assertNotIn("RT", warn)
+        self.assertIn("the controller is on ChatFrame1, not the game's window: PADLTRIGGER brings it back",
+                      " ".join(T.log.values()))
+        self.assertIn("its windows left to right: GossipFrame, ChatFrame1; away from ours 1 times", T.Describe())
+        e.g.GamepadMode.FrameControlsManager.focusedFrame = e.g.GossipFrame            # back: the hint goes
+        e.update(0.2)
+        self.assertEqual(plain(T.think.warn.text), "")
+        self.assertEqual(e.errors(), [])
+
 class Overheard(unittest.TestCase):
     """On a zeppelin, a boat or the tram, other passengers of your side talk now and then, and you overhear them."""
 

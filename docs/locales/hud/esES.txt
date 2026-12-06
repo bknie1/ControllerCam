@@ -2589,6 +2589,7 @@ Hay más abajo: stick derecho
 Hay más abajo: rueda del ratón
 Reanudar
 Mantén %s para saltar
+El mando está en otra ventana, así que la cruceta no llega a tus respuestas. Pulsa %s para traerlo aquí.
 Pulsa %s otra vez para completar la misión.
 Haz clic otra vez para completar la misión.
 Pulsa %s para elegir esta recompensa.

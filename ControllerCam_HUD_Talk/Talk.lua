@@ -25,7 +25,10 @@
 --   * the controller stays the game's: its cursor moves over the game's own buttons as always, and A, B and
 --     the d-pad do what they always do there; no key of the controller is ever bound. Ours shows which answer
 --     that cursor is on (read from SmartNavigation; set only once a page, onto the first answer, when it is on
---     nothing of ours), so you see what A will do, and the game's arrow fades while ours shows it.
+--     nothing of ours, and back onto the answer it left should the d-pad walk it out of the game's window, as
+--     onto the party's raid tab at the screen's edge), so you see what A will do, and the game's arrow fades
+--     while ours shows it. With the controller the mouse lights an answer only while it moved last: a pointer
+--     left resting on an answer never pins it.
 --     Should the game let an A or B on one of our answers fall (nothing happens at all), that answer is given
 --     through the game's API, as a click would give it; the buttons are only watched, never bound.
 --   * mouse and keyboard: a click on an answer or a reward works as on the game's window; the keyboard is the
@@ -337,6 +340,28 @@ end
 
 local READ = {}
 
+-- Whether a quest of yours is ready to hand in (the gold question mark, as the game's window has it; the grey one
+-- while it is not): as the game's list says, else as your quest log has it (this client's list may not say)
+function T.Done(said, id)
+    if ns.Yes(said) and said ~= 0 then return true end
+    id = Num(id)
+    local QL = Game("C_QuestLog")
+    if not id or type(QL) ~= "table" then return false end
+    return Try(QL.ReadyForTurnIn, id) == true or Try(QL.IsComplete, id) == true
+end
+
+-- A quest of yours marked by the game's own hand, as its gossip window marks it (gold or grey, a daily's blue,
+-- an important quest's): true when the game drew it, else ours draws the plain mark
+function T.Mark(texture, mark)
+    local QU = Game("QuestUtil")
+    if not (mark and mark.id and type(QU) == "table" and type(QU.ApplyQuestIconActiveToTextureForQuestID) == "function") then
+        return false
+    end
+    local q = mark.q or {}
+    return pcall(QU.ApplyQuestIconActiveToTextureForQuestID, texture, mark.id, mark.done, q.isLegendary, q.frequency,
+        q.isRepeatable, q.isImportant, q.isMeta) and true or false
+end
+
 function READ.gossip(page)
     local GI = GossipInfo()
     page.text = GI and Str(Try(GI.GetText))
@@ -347,7 +372,11 @@ function READ.gossip(page)
     end
     for _, q in ipairs(GI and Try(GI.GetActiveQuests) or {}) do
         local id = q.questID
-        page.answers[#page.answers + 1] = { text = Str(q.title), icon = q.isComplete and T.ICON.active or T.ICON.incomplete,
+        local done = T.Done(q.isComplete, id)
+        page.marks = (page.marks and (page.marks .. ", ") or "") .. ("%s %s (the list said %s)"):format(
+            tostring(Str(q.title)), done and "ready to hand in" or "not done", tostring(ns.Plain(q.isComplete)))
+        page.answers[#page.answers + 1] = { text = Str(q.title), icon = done and T.ICON.active or T.ICON.incomplete,
+                                            mark = { id = Num(id), done = done, q = q },
                                             key = "active:" .. tostring(id),
                                             run = function() Try(GI.SelectActiveQuest, id) end }
     end
@@ -378,7 +407,8 @@ end
 function READ.greeting(page)
     page.text = Str(Call("GetGreetingText"))
     for i = 1, Num(Call("GetNumActiveQuests")) or 0 do
-        page.answers[#page.answers + 1] = { text = Str(Call("GetActiveTitle", i)), icon = T.ICON.incomplete,
+        local title, done = Call("GetActiveTitle", i)
+        page.answers[#page.answers + 1] = { text = Str(title), icon = T.Done(done, Call("GetActiveQuestID", i)) and T.ICON.active or T.ICON.incomplete,
                                             key = "qactive:" .. i, run = function() Call("SelectActiveQuest", i) end }
     end
     for i = 1, Num(Call("GetNumAvailableQuests")) or 0 do
@@ -477,6 +507,7 @@ function T.InGameOrder(page, kind, window)
         page.sent and (" (the options as the API sent them: " .. page.sent .. ")") or "",
         before ~= after and (" (before the game's list put them in order: " .. before .. ")") or "",
         from, #game > 0 and table.concat(shown, " ") or "none read")
+        .. (page.marks and ("; quests marked: " .. page.marks) or "")
 end
 
 -- The reward you take: yours (a click), else the one the game's cursor picked in its window, else the only one
@@ -827,7 +858,7 @@ local function Row(i)
     if r.text.SetWordWrap then r.text:SetWordWrap(true) end
     r.key = ns.FontString(r, T.ANSWER, "RIGHT")
     r.key:SetPoint("RIGHT", r, "RIGHT", -8, 0)
-    r:SetScript("OnEnter", ns.Protect(function() T.hover = i; T.Mirror(true) end))
+    r:SetScript("OnEnter", ns.Protect(function() T.hover, T.hoverAt = i, Num(Try(GetTime)) or 0; T.Mirror(true) end))
     r:SetScript("OnLeave", ns.Protect(function() if T.hover == i then T.hover = nil end; T.Mirror(true) end))
     r:SetScript("OnMouseUp", ns.Protect(function(_, button)
         if button == "RightButton" then return end
@@ -1267,7 +1298,7 @@ function T.Layout()
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", think, "TOPLEFT", T.PAD - 8, ty)
         r:SetSize(rowW, h)
-        r.icon:SetTexture(a.icon or nil)
+        if not T.Mark(r.icon, a.mark) then r.icon:SetTexture(a.icon or nil) end
         Shown(r.icon, a.icon ~= nil)
         r:Show()
         ty = ty - h - T.ROW_GAP
@@ -2008,13 +2039,13 @@ end
 
 -- The game's cursor onto the starting answer's button (T.Start), with its own call made for addons, when the
 -- cursor is on nothing we show (where it starts on a new page, or a button of the window we don't draw): so what
--- A does is what ours lights. Once a page; never in a fight.
-function T.Aim()
+-- A does is what ours lights. Once a page; never in a fight. Given an answer (the one the cursor left), onto it.
+function T.Aim(back)
     local page, window = T.page, T.window
     if not (page and window) or ns.Yes(Call("InCombatLockdown")) then return false end
     local nav = Nav()
     if not nav or type(nav.SetTargetButtonForFrame) ~= "function" then return false end
-    local at = T.Start() or 1
+    local at = (back and page.answers[back]) and back or T.Start() or 1
     local first = page.answers[at]
     if not first then return false end
     local target = type(first.frame) == "table" and first.frame or nil
@@ -2031,7 +2062,8 @@ function T.Aim()
         return false
     end
     local ok = pcall(nav.SetTargetButtonForFrame, nav, window, target)
-    Log("the game's cursor sent to the first answer (" .. tostring(first.text) .. "): " .. tostring(ok))
+    Log("the game's cursor sent " .. (back and "back to the answer it left" or "to the first answer")
+        .. " (" .. tostring(first.text) .. "): " .. tostring(ok))
     return ok
 end
 
@@ -2048,6 +2080,53 @@ local function Said(what, which)
     return what or "none of ours"
 end
 
+-- The game's controller on another of its windows (the chat, say): the d-pad and A act there, not on the answers.
+-- The game's focus is never handed over by an addon (its Focus calls taint the window's closing), so the trigger
+-- that brings it back is said: the game passes it along its row of windows, LT the one before, RT the one after.
+-- Nil while it is on the game's window, out in the world, or on a menu or pop-up of the game's.
+function T.FocusAway()
+    local window = T.window
+    local mode = Game("GamepadMode")
+    local m = type(mode) == "table" and mode.FrameControlsManager
+    if not window or type(m) ~= "table" or not ns.Yes(m.isUIFocused) then return nil end
+    local f = m.focusedFrame
+    if type(f) ~= "table" or rawequal(f, window) or InWindow(f) then return nil end
+    local up = window
+    for _ = 1, 8 do                                    -- (focused on something holding the window: here too)
+        up = Try(up.GetParent, up)
+        if not up then break end
+        if rawequal(up, f) then return nil end
+    end
+    if T.GameBusy() then return nil end
+    local at, here
+    for i, g in ipairs(type(m.shownFrames) == "table" and m.shownFrames or {}) do
+        if rawequal(g, f) then at = i end
+        if rawequal(g, window) then here = i end
+    end
+    return f, (at and here) and (here < at and "PADLTRIGGER" or "PADRTRIGGER") or nil
+end
+
+-- What the answers' warning line says while the controller is away: which trigger brings it back
+function T.AwayHint()
+    local f, key = T.FocusAway()
+    local name = f and (Str(Try(f.GetName, f)) or "(unnamed)") or nil
+    if name ~= T.awayFrom then
+        T.awayFrom = name
+        if name then
+            T.aways = (T.aways or 0) + 1
+            Log("the controller is on " .. name .. ", not the game's window: "
+                .. (key and (key .. " brings it back") or "which trigger brings it back is not known"))
+        end
+    end
+    if not f then return nil end
+    local function G(k)
+        local g = Glyph(k)
+        return g ~= "" and g or (k == "PADLTRIGGER" and "LT" or "RT")
+    end
+    return L["The controller is on another window, so the d-pad can't reach your answers. Press %s to bring it here."]
+        :format(key and G(key) or (G("PADLTRIGGER") .. " " .. G("PADRTRIGGER")))
+end
+
 function T.Mirror(now)
     local page = T.page
     if not (page and think) then return end
@@ -2057,12 +2136,17 @@ function T.Mirror(now)
     if cursor and not what and InWindow(cursor) and Try(cursor.IsVisible, cursor) ~= false then
         what, which = "other", cursor
     end
+    local t = Num(Try(GetTime)) or 0
     if cursor and not rawequal(cursor, T.cursor) then
+        T.cursorAt = t
         Note(cursor)
         local ok, line = pcall(About, cursor)
         Log("cursor on " .. (ok and line or "?") .. ": " .. Said(what, which))
     end
-    T.cursor, T.onWhat, T.onWhich = cursor, what, which
+    local wasOurs = T.onWhat ~= nil and rawequal(T.onPage, page)
+    T.cursor, T.onWhat, T.onWhich, T.onPage = cursor, what, which, page
+    if not rawequal(T.lastPage, page) then T.lastPage, T.lastAnswer = page, nil end
+    if what == "answer" then T.lastAnswer = which end
     if what == "dock" then T.reached = true end
     -- the game's arrow never shows over our scene: ours lights what it is on (an answer, a reward, a voice
     -- button, another button of the window); on nothing of ours it is sent to the first answer
@@ -2072,6 +2156,11 @@ function T.Mirror(now)
     if pad and not what and not rawequal(T.aimedPage, page) then
         T.aimedPage = page
         T.Aim()
+    elseif pad and cursor and not what and wasOurs and not InWindow(cursor) and not T.GameBusy() then
+        -- walked out of the game's window by the d-pad (onto the party's raid tab, say), where up and down reach
+        -- no answer and nothing of it shows over our scene: back onto the answer it left
+        T.strays = (T.strays or 0) + 1
+        T.Aim(T.lastAnswer)
     end
     T.ShowOther(what == "other" and which or nil)
     -- the answer chosen (the game's cursor's, or the mouse's): lit, its words near white; the others a little
@@ -2079,8 +2168,12 @@ function T.Mirror(now)
     -- with the game's cursor on nothing (hidden until the d-pad first moves it, as on a new page), the answer it
     -- was sent to is lit as where it stands, A beside it: never a window that looks as if it waits. An A pressed
     -- then that the game lets fall gives that answer (T.Watch).
-    T.started = (pad and not cursor and not T.hover) and T.Start() or nil
-    local chosen = T.hover or (what == "answer" and which) or T.started
+    -- with the controller, the mouse over an answer counts only while it moved after the game's cursor did: a
+    -- pointer left resting on one would hold it lit, whatever the d-pad chose
+    local hover = T.hover
+    if hover and pad and (T.cursorAt or -1) > (T.hoverAt or -1) then hover = nil end
+    T.started = (pad and not cursor and not hover) and T.Start() or nil
+    local chosen = hover or (what == "answer" and which) or T.started
     if chosen and not (T.rows[chosen] and T.rows[chosen].answer) then chosen = nil end
     T.selGoal = nil
     for i, r in ipairs(T.rows) do
@@ -2136,7 +2229,7 @@ function T.Mirror(now)
         end
     end
     if picked and T.warnText == L["Choose your reward first."] then T.warnText = nil end
-    think.warn:SetText(hint or T.warnText or "")
+    think.warn:SetText((pad and T.AwayHint()) or hint or T.warnText or "")
     -- the reward under the game's cursor: its preview beside it, as the mouse's
     if under then T.Preview(under, which, "cursor") else T.Preview(nil, nil, "cursor") end
 end
@@ -2384,8 +2477,8 @@ end
 function T.DescribeDPad()
     local stick = (T.stickPushed or 0) == 0 and "not pushed yet"
         or ("pushed %d times, the game's cursor moved with it %d"):format(T.stickPushed, T.stickMoved or 0)
-    return ("the d-pad: the game's cursor's, never bound; right held to skip the voice %d times; left stick %s")
-        :format(T.skips or 0, stick)
+    return ("the d-pad: the game's cursor's, never bound; right held to skip the voice %d times; the cursor walked out of the window and sent back %d times; left stick %s")
+        :format(T.skips or 0, T.strays or 0, stick)
 end
 
 function T.GiveBack()
@@ -2416,6 +2509,7 @@ function T.GiveBack()
     end
     T.talking, T.youSay, T.entering = nil, nil, nil
     T.page, T.window, T.hover, T.voiced = nil, nil, nil, false
+    T.hoverAt, T.cursorAt, T.lastAnswer, T.lastPage, T.onPage, T.awayFrom = nil, nil, nil, nil, nil, nil
 end
 
 -- Who is in the scene: you, the NPC, and your party where they are near enough to be seen
@@ -2562,7 +2656,12 @@ function T.Focus()
     if type(m) ~= "table" then return "no frame manager" end
     local f = m.focusedFrame
     local name = type(f) == "table" and (Str(Try(f.GetName, f)) or "(unnamed)") or "none"
-    return ("focused %s, on the interface %s"):format(name, tostring(ns.Plain(m.isUIFocused)))
+    local row = {}
+    for _, g in ipairs(type(m.shownFrames) == "table" and m.shownFrames or {}) do
+        row[#row + 1] = type(g) == "table" and (Str(Try(g.GetName, g)) or "(unnamed)") or "?"
+    end
+    return ("focused %s, on the interface %s, its windows left to right: %s; away from ours %d times"):format(name,
+        tostring(ns.Plain(m.isUIFocused)), #row > 0 and table.concat(row, ", ") or "none", T.aways or 0)
 end
 
 function T:Apply(run)

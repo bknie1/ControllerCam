@@ -2589,6 +2589,7 @@ Suite plus bas : stick droit
 Suite plus bas : molette de la souris
 Reprendre
 Maintenir %s pour passer
+La manette est sur une autre fenêtre, donc la croix directionnelle n'atteint pas vos réponses. Appuyez sur %s pour la ramener ici.
 Appuie de nouveau sur %s pour terminer la quête.
 Clique de nouveau pour terminer la quête.
 Appuie sur %s pour choisir cette récompense.

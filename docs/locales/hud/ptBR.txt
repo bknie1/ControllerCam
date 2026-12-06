@@ -2589,6 +2589,7 @@ Mais abaixo: analógico direito
 Mais abaixo: roda do mouse
 Retomar
 Segure %s para pular
+O controle está em outra janela, então o direcional não alcança suas respostas. Pressione %s para trazê-lo para cá.
 Pressione %s de novo para concluir a missão.
 Clique de novo para concluir a missão.
 Pressione %s para escolher esta recompensa.

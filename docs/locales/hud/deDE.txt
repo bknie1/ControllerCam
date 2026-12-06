@@ -2589,6 +2589,7 @@ Mehr darunter: rechter Stick
 Mehr darunter: Mausrad
 Fortsetzen
 %s halten zum Überspringen
+Der Controller ist bei einem anderen Fenster, darum erreicht das Steuerkreuz deine Antworten nicht. Drücke %s, um ihn hierher zu holen.
 Drücke %s erneut, um die Quest abzuschließen.
 Klicke erneut, um die Quest abzuschließen.
 Drücke %s, um diese Belohnung zu wählen.

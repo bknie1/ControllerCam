@@ -2589,6 +2589,7 @@ More below: right stick
 More below: mouse wheel
 Resume
 Hold %s to skip
+The controller is on another window, so the d-pad can't reach your answers. Press %s to bring it here.
 Press %s again to complete the quest.
 Click again to complete the quest.
 Press %s to choose this reward.
