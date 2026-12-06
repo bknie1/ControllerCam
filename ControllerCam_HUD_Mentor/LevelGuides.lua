@@ -19,35 +19,34 @@ ns.LevelGuides = {
         { 265, 285, p = 13443, s = 17553, n = 20, at = 260, r = { 8838, 2, 8839, 2, 8925, 1 }, name = "Superior Mana Potion" },
     },
     blacksmithing = {
-        { 1, 30, p = 2862, s = 2660, n = 40, at = 1, r = { 2835, 1 }, name = "Rough Sharpening Stone" },
-        { 30, 65, p = 3470, s = 3320, n = 60, r = { 2835, 2 }, name = "Rough Grinding Stone" },
-        { 65, 75, p = 2863, s = 2665, n = 25, r = { 2836, 1 }, name = "Coarse Sharpening Stone" },
-        { 75, 90, p = 3478, s = 3326, n = 35, r = { 2836, 2 }, name = "Coarse Grinding Stone" },
-        { 90, 100, p = 2857, s = 2666, n = 10, r = { 2840, 10 }, name = "Runed Copper Belt" },
-        { 100, 105, p = 6338, s = 7818, n = 5, r = { 2842, 1, 3470, 2 }, name = "Silver Rod" },
-        { 105, 110, p = 2857, s = 2666, n = 5, r = { 2840, 10 }, name = "Runed Copper Belt" },
-        { 110, 125, p = 2865, s = 2668, n = 15, r = { 2841, 6 }, name = "Rough Bronze Leggings" },
-        { 125, 140, p = 3486, s = 3337, n = 35, r = { 2838, 3 }, name = "Heavy Grinding Stone" },
-        { 140, 150, p = 2868, s = 2672, n = 10, r = { 2841, 5, 3478, 2 }, name = "Patterned Bronze Bracers" },
-        { 150, 155, p = 11128, s = 14379, n = 5, r = { 3577, 1, 3478, 2 }, name = "Golden Rod" },
-        { 155, 165, p = 3842, s = 3506, n = 10, r = { 3575, 8, 3486, 1, 2605, 1 }, name = "Green Iron Leggings" },
-        { 165, 190, p = 3835, s = 3501, n = 25, r = { 3575, 6, 2605, 1 }, name = "Green Iron Bracers" },
-        { 190, 200, p = 6040, s = 7223, n = 10, r = { 3859, 5, 3486, 2 }, name = "Golden Scale Bracers" },
-        { 200, 210, p = 7966, s = 9920, n = 30, r = { 7912, 4 }, name = "Solid Grinding Stone" },
-        { 210, 225, p = 7919, s = 9928, n = 15, r = { 3860, 6, 4338, 4 }, name = "Heavy Mithril Gauntlet" },
-        { 225, 235, p = 7922, s = 9935, n = 10, r = { 3859, 14, 7966, 1 }, name = "Steel Plate Helm" },
-        { 235, 250, p = 7931, s = 9961, n = 15, r = { 3860, 10, 4338, 6 }, name = "Mithril Coif", alts = {
-            { p = 7969, s = 9964, learn = "drop", r = { 3860, 4 }, name = "Mithril Spurs", why = { "recipe" } } } },
-        { 250, 260, p = 12404, s = 16641, n = 20, r = { 12365, 1 }, name = "Dense Sharpening Stone" },
-        { 260, 270, p = 12406, s = 16643, n = 10, learn = "drop", r = { 12359, 12, 11186, 4 }, name = "Thorium Belt", alts = {
-            { p = 7933, s = 9968, n = 7, r = { 3860, 14, 4304, 4 }, name = "Heavy Mithril Boots", lo = 260, hi = 265, why = { "other" } },
-            { p = 12424, s = 16647, n = 5, learn = "quest", r = { 12359, 22, 8170, 6, 7909, 1 }, name = "Imperial Plate Belt", lo = 265, hi = 270, why = { "recipe" } } } },
-        { 270, 275, p = 12408, s = 16644, n = 5, learn = "drop", r = { 12359, 12, 11184, 4 }, name = "Thorium Bracers", alts = {
-            { p = 12425, s = 16649, n = 27, learn = "quest", r = { 12359, 20, 7910, 1 }, name = "Imperial Plate Bracers", lo = 270, hi = 295, why = { "recipe" } } } },
-        { 275, 290, p = 12425, s = 16649, n = 15, learn = "quest", r = { 12359, 20, 7910, 1 }, name = "Imperial Plate Bracers" },
-        { 290, 300, p = 12409, s = 16652, n = 10, learn = "drop", r = { 12359, 20, 8170, 8, 11185, 4 }, name = "Thorium Boots", alts = {
-            { p = 12426, s = 16657, n = 5, learn = "quest", r = { 12359, 34, 7910, 1, 7909, 1 }, name = "Imperial Plate Boots", lo = 295, hi = 300, why = { "recipe" } },
-            { p = 12419, s = 16656, n = 10, learn = "drop", r = { 12359, 14, 7077, 4 }, name = "Radiant Boots", lo = 290, hi = 300, why = { "recipe" } } } },
+        { 1, 25, p = 2862, s = 2660, n = 30, at = 1, r = { 2835, 1 }, name = "Rough Sharpening Stone" },
+        { 25, 45, p = 3470, s = 3320, n = 22, at = 25, r = { 2835, 2 }, name = "Rough Grinding Stone" },
+        { 45, 50, p = 2863, s = 2665, n = 8, at = 40, r = { 2836, 1 }, name = "Coarse Sharpening Stone", alts = {
+            { p = 2857, s = 2666, n = 5, at = 45, r = { 2840, 10 }, name = "Runed Copper Belt", why = { "other" } } } },
+        { 50, 65, p = 3478, s = 3326, n = 25, at = 50, r = { 2836, 2 }, name = "Coarse Grinding Stone" },
+        { 65, 80, p = 2854, n = 15, at = 65, r = { 2840, 10, 3470, 3 }, name = "Runed Copper Bracers", alts = {
+            { p = 6338, s = 7818, n = 5, at = 75, r = { 2842, 1, 3470, 2 }, name = "Silver Rod", lo = 75, hi = 80, why = { "cheap" } } } },
+        { 80, 95, p = 2865, s = 2668, n = 15, at = 80, r = { 2841, 6 }, name = "Rough Bronze Leggings" },
+        { 95, 100, p = 2868, s = 2672, n = 5, at = 95, r = { 2841, 5, 3478, 2 }, name = "Patterned Bronze Bracers" },
+        { 100, 115, p = 3486, s = 3337, n = 22, at = 100, r = { 2838, 3 }, name = "Heavy Grinding Stone" },
+        { 115, 125, p = 2868, s = 2672, n = 14, at = 95, r = { 2841, 5, 3478, 2 }, name = "Patterned Bronze Bracers" },
+        { 125, 130, p = 11128, s = 14379, n = 5, at = 125, r = { 3577, 1, 3478, 2 }, name = "Golden Rod" },
+        { 130, 140, p = 3842, s = 3506, n = 10, at = 130, r = { 3575, 8, 3486, 1, 2605, 1 }, name = "Green Iron Leggings" },
+        { 140, 160, p = 3835, s = 3501, n = 22, at = 140, r = { 3575, 6, 2605, 1 }, name = "Green Iron Bracers" },
+        { 160, 175, p = 6040, s = 7223, n = 16, at = 160, r = { 3859, 5, 3486, 2 }, name = "Golden Scale Bracers" },
+        { 175, 180, p = 7966, s = 9920, n = 8, at = 175, r = { 7912, 4 }, name = "Solid Grinding Stone" },
+        { 180, 190, p = 7919, s = 9928, n = 10, at = 180, r = { 3860, 6, 4338, 4 }, name = "Heavy Mithril Gauntlet" },
+        { 190, 205, p = 7922, s = 9935, n = 15, at = 190, r = { 3859, 14, 3864, 1, 7966, 1 }, name = "Steel Plate Helm", alts = {
+            { p = 7919, s = 9928, n = 18, at = 180, r = { 3860, 6, 4338, 4 }, name = "Heavy Mithril Gauntlet", why = { "other" } } } },
+        { 205, 225, p = 7931, s = 9961, n = 22, at = 205, r = { 3860, 10, 4338, 6 }, name = "Mithril Coif" },
+        { 225, 250, p = 12644, n = 35, at = 225, r = { 12365, 4 }, name = "Dense Grinding Stone", alts = {
+            { p = 12404, s = 16641, n = 9, at = 225, r = { 12365, 1 }, name = "Dense Sharpening Stone", lo = 225, hi = 232, why = { "cheap" } } } },
+        { 250, 270, p = 12406, s = 16643, n = 20, at = 250, learn = "drop", r = { 12359, 12, 11186, 4 }, name = "Thorium Belt", alts = {
+            { p = 12408, s = 16644, n = 15, at = 255, learn = "drop", r = { 12359, 12, 11184, 4 }, name = "Thorium Bracers", lo = 255, hi = 270, why = { "recipe" } } } },
+        { 270, 290, p = 12425, s = 16649, n = 22, at = 270, learn = "quest", r = { 12359, 12 }, name = "Imperial Plate Bracers", alts = {
+            { p = 12408, s = 16644, n = 18, at = 255, learn = "drop", r = { 12359, 12, 11184, 4 }, name = "Thorium Bracers", lo = 270, hi = 285, why = { "recipe" } } } },
+        { 290, 300, p = 12409, s = 16652, n = 12, at = 280, learn = "drop", r = { 12359, 20, 8170, 8, 11185, 4 }, name = "Thorium Boots", alts = {
+            { p = 12425, s = 16649, n = 20, at = 270, learn = "quest", r = { 12359, 12 }, name = "Imperial Plate Bracers", lo = 290, hi = 300, why = { "recipe" } } } },
     },
     enchanting = {
         { 1, 2, p = 6218, s = 7421, n = 1, at = 1, r = { 6217, 1, 10940, 1, 10938, 1 }, name = "Runed Copper Rod" },

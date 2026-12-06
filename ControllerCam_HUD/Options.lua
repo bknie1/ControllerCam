@@ -165,7 +165,7 @@ local LAYOUT = {
     } },
     { page = "Nameplates", groups = {
         { head = "Which nameplates", "nameplates", "plateFriendsGame", "plateHoverNPC", "plateObjects", "plateMini",
-          "plateFriendsInside", "plateFriendsHide" },
+          "plateCrowd", "plateFriendsInside", "plateFriendsHide" },
         { head = "Look", "plateLook", "plateSize", "plateCompact", "plateName", "plateMotion" },
         { head = "Names", "plateLevels", "plateClassIcons", "plateTitles", "plateSubtitles", "plateServiceIcons",
           "plateTargetName", "plateQuest" },

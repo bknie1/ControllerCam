@@ -61,6 +61,12 @@ G.CALM = 2                       -- a fight this long over, and it picks up agai
 G.AGAIN = 3                      -- with the rest of the line it was on, and this long of it at least
 G.STALE = 180                    -- put away for longer than this, it is dropped (yours to pause: G.YOURS)
 G.YOURS = 900
+-- Held this long while a story is on screen, it is skipped: right on the d-pad, the hold that skips a quest's voice
+-- in quest talk. Only watched, never bound, so a tap is still the game's. A hold begun before the story is let go
+-- of first. Not while a menu or pop-up of the game's is open, where right moves its cursor (G.BUSY).
+G.HOLD_KEY = "PADDRIGHT"
+G.HOLD = 1
+G.BUSY = { "GameMenuFrame", "StaticPopup1", "StaticPopup2", "DropDownList1", "DropDownList2" }
 G.SLOTS = 4                      -- lines on screen at once, at most (the newest, the one before, one fading out)
 G.SHADE = 0.9                    -- the soft dark ground under a line, so it reads over a bright sky or leaves
 G.SHADE_X, G.SHADE_Y = 70, 48    -- how far it reaches past the line each way (its edges fade: past the words)
@@ -139,6 +145,12 @@ local function Build()
         s:Hide()
         G.slots[i] = s
     end
+    -- the hold that skips: a thin bar under the newest line, filling as right is held
+    G.bar = stage:CreateTexture(nil, "OVERLAY")
+    G.bar:SetTexture(ns.media.bar)
+    G.bar:SetVertexColor(N.GOLD[1], N.GOLD[2], N.GOLD[3], 0.8)
+    G.bar:SetHeight(2)
+    G.bar:Hide()
 end
 
 -- The room inside the margin on this screen (half of it each way from the centre), and how wide a line may be:
@@ -358,6 +370,7 @@ local function Finish(finished)
     G.Unfade()
     if stage then
         for _, s in ipairs(G.slots) do s:Hide(); s.face:Hide(); s.line = nil end
+        if G.bar then G.bar:Hide() end
         stage:Hide()
     end
     local script = now.script
@@ -417,6 +430,7 @@ local Tick = ns.Protect(function(_, dt)
         return
     end
     if Fighting() then return G.Pause("combat") end
+    if G.HoldWatch(dt) then return end
     stage:SetAlpha(ns.ShownPlain(UIParent) and 1 or 0)                 -- (the whole interface hidden: this too)
     Fade(dt)
     if now.ending then
@@ -443,6 +457,7 @@ function G.Play(script)
     if G.now or Fighting() then return false end
     G.Layout()
     G.now = { script = script, i = 0, pattern = G.PatternOf(script) }
+    G.now.letGo = ns.KeyHeld(G.HOLD_KEY)                   -- (held already: not a hold to skip this one)
     since = 0
     Next()
     Paint(0)
@@ -492,6 +507,46 @@ function G.Toggle()
     return G.Pause("you") and "paused" or nil
 end
 
+-- A menu or pop-up of the game's open (or a question of ours), where right on the d-pad moves its cursor: its name
+function G.Busy()
+    for _, name in ipairs(G.BUSY) do
+        if ns.ShownPlain(rawget(_G, name)) then return name end
+    end
+    if ns.Dialog and ns.Dialog.visible then return "a question of ours" end
+    return nil
+end
+
+-- The bar under the newest line: k of it filled, 0 hidden
+function G.HoldShow(k)
+    local bar, now = G.bar, G.now
+    if not bar then return end
+    if not (k and k > 0 and now) then bar:Hide(); return end
+    local s = SlotOf(now.i)
+    local w = Num(Try(s.GetWidth, s)) or G.WIDE
+    bar:ClearAllPoints()
+    bar:SetPoint("TOPLEFT", s, "BOTTOMLEFT", 0, -6)
+    bar:SetWidth(math.max(1, w * math.min(1, k)))
+    bar:Show()
+end
+
+-- Each frame: right held fills the bar, then the story is skipped. True when it was.
+function G.HoldWatch(dt)
+    local now = G.now
+    local down = ns.KeyHeld(G.HOLD_KEY)
+    if now.letGo then now.letGo = down or nil end         -- (a hold from before the story: let go of first)
+    if not down or now.letGo or now.ending or G.Busy() then
+        if now.holding then G.HoldShow(0) end
+        now.holding = nil
+        return false
+    end
+    now.holding = (now.holding or 0) + (dt or 0)
+    if now.holding < G.HOLD then G.HoldShow(now.holding / G.HOLD); return false end
+    G.HoldShow(0)
+    G.skipped = (G.skipped or 0) + 1
+    G.Stop("skipped")
+    return true
+end
+
 function G.Stop(why)
     if not G.now then return false end
     G.now.why = why or "stopped"
@@ -525,6 +580,7 @@ function G.Describe()
         now.paused and (" (put away: " .. now.paused .. ")") or "", G.left or 0, G.right or 0, G.top or 0,
         -(G.bottom or 0), G.w or 0, G.h or 0, G.wide or 0,
         (G.avoided and #G.avoided > 0) and table.concat(G.avoided, ", ") or "nothing in the way")
+        .. ("; skipped with a hold %d times"):format(G.skipped or 0)
 end
 
 function G:Apply(run)

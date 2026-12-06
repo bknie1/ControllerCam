@@ -760,6 +760,13 @@ function P.AheadWords(w)
     return text
 end
 
+-- The same for the tooltip, short, when it is another character's: "Sol's Blacksmithing (210, now 180)"; nil
+-- when it is yours (yours is said in full)
+function P.AheadShort(w)
+    if type(w) ~= "table" or w.mine or not w.who then return nil end
+    return L["%s's %s (%d, now %d)"]:format(P.Short(w.who), tostring(w.name or w.kind), w.from, w.rank)
+end
+
 ---------------------------------------------------------------------------
 -- Disenchanting. What green, blue and purple weapons and armor give (as in Classic), by item level, and the
 -- Enchanting skill it takes. Each row: up to this item level, the dust { id, fewest, most }, the essence, the

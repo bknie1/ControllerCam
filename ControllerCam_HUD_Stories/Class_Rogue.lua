@@ -121,7 +121,7 @@ S.ClassVoice("ROGUE", {
                 form = { "A cutpurse in the Trade District hides like this, and so does an agent of the crown. Only the purse at the end tells them apart." },
                 level = { "In the villages a quick-fingered youngster ends up in the stocks or in the king's service. Which road is this one on?" },
                 rest = { "Farmers in Elwynn bar their doors at night now, for fear of the Defias. Every rogue on the road pays for that in hard looks." },
-                ride = { "Carters along here swear every bandit wears a red mask. Most of the ones they meet wear a scarf." },
+                ride = { { "Carters along here swear every bandit wears a red mask. Most of the ones they meet wear a scarf.", lands = "Stormwind" } },
                 hard = { "Light, that was close. The Watch would have found a body in a ditch and not asked a single question." },
             },
         },

@@ -164,7 +164,7 @@ S.ClassVoice("PRIEST", {
                 learned = { "The Light still answers. It warms the hands and leaves the rest of me cold. Is that a welcome, or a reminder?" },
                 hard = { "The living fill up again with food and sleep. What fills one of us after a fight like that? Spite, mostly, and a little water." },
                 rest = { "Lordaeron's priests prayed right up to the end, and it came anyway. Still, the old words are hard to give up." },
-                ride = { "Scarlet riders on these roads would call my prayers blasphemy. They pray to the same Light. One of us has it wrong." },
+                ride = { { "Scarlet riders on these roads would call my prayers blasphemy. They pray to the same Light. One of us has it wrong.", lands = "Lordaeron" } },
             },
         },
     },

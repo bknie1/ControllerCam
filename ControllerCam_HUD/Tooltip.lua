@@ -1,6 +1,8 @@
 -- ControllerCam HUD: what the HUD adds to tooltips, beside them.
 -- Tooltips are the game's: where it puts them and how they look (with the HUD's look on, the dark glass of
--- the rest of the HUD). Tooltips followed your cursor once, with a see-through background; that is gone.
+-- the rest of the HUD). Tooltips followed your cursor once, with a see-through background; that is gone. One
+-- exception to where: an item's tooltip in a vendor's, bag's, bank's or auction house's window is moved beside
+-- the window, so it never hides the list's prices (T.Beside).
 --
 -- The game's tooltips are only looked at here, never filled and never added to. A line an addon adds to one of
 -- the game's tooltips is a piece of that tooltip made by the addon, and so is everything the tooltip's own
@@ -21,7 +23,11 @@ ns.Tooltip = T
 ---------------------------------------------------------------------------
 T.annex = setmetatable({}, { __mode = "k" })
 T.ROW, T.FONT = 15, 11         -- a line, and its text: a little larger than it was (it was hard to read)
+T.SMALL_ROW, T.SMALL_FONT = 13, 10   -- a line marked small (your other characters' counts): a little smaller
 T.GAP = 6                      -- a line with nothing in it: a small gap between the parts, not a whole line
+-- A set width (2026-12-06: "put a strict width on the tooltip so long sentences wrap"), or the tooltip's own
+-- where that is wider: a line of its own wraps inside it instead of making the panel wider
+T.WIDTH = 300
 
 local function Title(tooltip)
     local ok, text = pcall(function()
@@ -189,11 +195,12 @@ local function Piece(a, i)
     end
     return l or nil
 end
--- Draws `values` from `left`, in the row whose top is `top` under the panel's; `from` the pieces used so far
-local function Graph(a, values, left, top, from)
+-- Draws `values` from `left`, `wide` across (T.GRAPH_W when not given), in the row whose top is `top` under the
+-- panel's; `from` the pieces used so far
+local function Graph(a, values, left, top, from, wide)
     local lo, hi = math.huge, -math.huge
     for _, v in ipairs(values) do lo, hi = math.min(lo, v), math.max(hi, v) end
-    local step = T.GRAPH_W / (#values - 1)
+    local step = (wide or T.GRAPH_W) / (#values - 1)
     local pad = (T.GRAPH_ROW - T.GRAPH_H) / 2
     local function Y(v)                                         -- (a price that never moved: a level line)
         local share = hi > lo and (v - lo) / (hi - lo) or 0.5
@@ -257,15 +264,11 @@ function T.Annex(tooltip, lines)
     local C = ns.colors
     a.painted = nil
     Paint(a, tooltip)
-    -- a line with a graph is a little taller (where this game draws lines at all); an empty one, a small gap
-    local tops, y = {}, 5
+    -- its width: the set width, or the tooltip's where that is wider, or what a line in two parts needs
+    local okW, tipW = pcall(function() return tooltip:GetWidth() end)
+    tipW = (okW and type(tipW) == "number" and not ns.IsSecret(tipW)) and tipW or 0
+    local wide = math.max(T.WIDTH, tipW)
     for _, p in ipairs(a.pieces or {}) do if p then p:Hide() end end
-    for i, l in ipairs(lines) do
-        local graph = type(l.graph) == "table" and #l.graph >= 2 and Piece(a, 1) ~= nil
-        local gap = not graph and (l[1] == nil or l[1] == "") and l[2] == nil
-        tops[i] = { y = y, graph = graph, h = graph and T.GRAPH_ROW or gap and T.GAP or T.ROW }
-        y = y + tops[i].h
-    end
     for i, l in ipairs(lines) do
         local r = a.rows[i]
         if not r then
@@ -273,33 +276,71 @@ function T.Annex(tooltip, lines)
             r.left:SetTextColor(unpack(C.muted))
             a.rows[i] = r
         end
-        local at = -(tops[i].y + (tops[i].h - T.ROW) / 2)                   -- (its text in the middle of its row)
-        r.left:ClearAllPoints()
-        r.left:SetPoint("TOPLEFT", f, "TOPLEFT", 10, at)
-        r.right:ClearAllPoints()
-        r.right:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, at)
-        r.left:SetText(l[1] or "")
-        r.right:SetText(l[2] or "")
-        r.left:SetTextColor(unpack(l[2] == nil and C.text or C.muted))      -- a line of its own colours itself
-        r.left:Show()
-        r.right:Show()
+        if l.small and not r.small then r.small = ns.FontString(f, T.SMALL_FONT, "LEFT") end
+        if l.small and l[2] ~= nil and not r.smallRight then r.smallRight = ns.FontString(f, T.SMALL_FONT, "RIGHT") end
+        r.text = l.small and r.small or r.left                 -- (a small line: the row's smaller text)
+        r.rt = (l.small and l[2] ~= nil) and r.smallRight or r.right
+        r.text:SetText(l[1] or "")
+        r.rt:SetText(l[2] or "")
+        if l[2] ~= nil then wide = math.max(wide, Width(r.text) + Width(r.rt) + 34) end
+    end
+    -- the rows, top to bottom. A line with a graph and no text (the price's last visits): the panel's whole
+    -- width, at the bottom; a graph after a line's text, beside it. An empty line: a small gap. A line of its
+    -- own wraps inside the panel, as tall as its text needs.
+    local drawGraphs = Piece(a, 1) ~= nil
+    local tops, y = {}, 5
+    for i, l in ipairs(lines) do
+        local r = a.rows[i]
+        local graph = drawGraphs and type(l.graph) == "table" and #l.graph >= 2
+        local full = graph and (l[1] == nil or l[1] == "") and l[2] == nil
+        local gap = not graph and (l[1] == nil or l[1] == "") and l[2] == nil
+        local row = l.small and T.SMALL_ROW or T.ROW
+        local h = graph and T.GRAPH_ROW or gap and T.GAP or row
+        if l[2] == nil and not gap and not full then
+            local room = wide - 20 - (graph and (8 + T.GRAPH_W) or 0)
+            pcall(function() r.text:SetWidth(room); r.text:SetWordWrap(true) end)
+            local okH, th = pcall(function() return r.text:GetStringHeight() end)
+            if okH and type(th) == "number" and not ns.IsSecret(th) and th + 2 > h then h = math.ceil(th + 2) end
+        else
+            pcall(function() r.text:SetWidth(0); r.text:SetWordWrap(false) end)
+        end
+        tops[i] = { y = y, graph = graph, full = full, h = h, row = row }
+        y = y + h
+    end
+    local used = 0
+    for i, l in ipairs(lines) do
+        local r, t = a.rows[i], tops[i]
+        local at = -t.y                                                      -- (a wrapped line: from its top)
+        if t.graph and not t.full then at = -(t.y + (t.h - t.row) / 2) end   -- (beside a graph: in the middle)
+        r.text:ClearAllPoints()
+        r.text:SetPoint("TOPLEFT", f, "TOPLEFT", 10, at)
+        r.rt:ClearAllPoints()
+        r.rt:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, at)
+        r.text:SetTextColor(unpack(l[2] == nil and C.text or C.muted))      -- a line of its own colours itself
+        r.text:Show()
+        r.rt:Show()
+        -- (the row's other texts put away: the small ones under a plain line, the plain ones under a small line)
+        if r.text == r.left then
+            if r.small then r.small:Hide() end
+        else
+            r.left:Hide()
+        end
+        if r.rt == r.right then
+            if r.smallRight then r.smallRight:Hide() end
+        else
+            r.right:Hide()
+        end
+        if t.full then
+            used = Graph(a, l.graph, 10, t.y, used, wide - 20)
+        elseif t.graph then                                    -- its graph, after its text
+            used = Graph(a, l.graph, 10 + Width(r.text) + 8, t.y, used)
+        end
     end
     for i = #lines + 1, #a.rows do
         a.rows[i].left:Hide()
         a.rows[i].right:Hide()
-    end
-    -- as wide as its longest line needs (each side apart from the other), and no wider: it hangs beside what the
-    -- tooltip is about (a merchant's price, the item itself) and should cover as little of it as it can
-    local wide, used = 0, 0
-    for i, l in ipairs(lines) do
-        local room = 0
-        if tops[i].graph then                                     -- its graph, after its text
-            local left = 10 + Width(a.rows[i].left) + 8
-            used = Graph(a, l.graph, left, tops[i].y, used)
-            room = 8 + T.GRAPH_W
-        end
-        if l[2] == nil then wide = math.max(wide, Width(a.rows[i].left) + 20 + room)
-        else wide = math.max(wide, Width(a.rows[i].left) + Width(a.rows[i].right) + 34 + room) end
+        if a.rows[i].small then a.rows[i].small:Hide() end
+        if a.rows[i].smallRight then a.rows[i].smallRight:Hide() end
     end
     a.drawn = used
     f:SetWidth(wide)
@@ -316,6 +357,151 @@ function T.Annex(tooltip, lines)
         end
     end
     f:Show()
+end
+
+---------------------------------------------------------------------------
+-- An item's tooltip beside the window its item is in, never over the window's list
+---------------------------------------------------------------------------
+-- The game puts an item's tooltip beside the item itself: at a vendor that is over the next column of the
+-- vendor's page, and with our panel under it the prices there were hidden. So while the item is in one of these
+-- windows the game's own tooltip is moved (nothing drawn, nothing added to it) to beside the window, on the side
+-- of the screen with more room, level with the item. Only its place changes: the game's next tooltip is placed
+-- by the game again.
+-- Windows that stand together count as one: the bags (each open bag, or the one bag with them all) and the
+-- auction house with the Market's pane beside it. The tooltip goes beside the outermost of them.
+T.FAMILIES = {
+    { "MerchantFrame" },
+    { "BankFrame" },
+    { "GuildBankFrame" },
+    { "AuctionHouseFrame", "AuctionFrame", "ControllerCamHUD_MarketPane" },
+    { "ContainerFrameCombinedBags" },
+}
+for i = 1, 13 do table.insert(T.FAMILIES[5], "ContainerFrame" .. i) end
+T.BESIDE_GAP = 4
+T.beside = setmetatable({}, { __mode = "k" })   -- the tooltip -> where we put it: { owner, side } (ours, not the game's)
+
+local function Num(frame, what)
+    if type(frame) ~= "table" or type(frame[what]) ~= "function" then return nil end
+    local ok, v = pcall(frame[what], frame)
+    if ok and type(v) == "number" and not ns.IsSecret(v) then return v end
+end
+local function Scale(frame) return Num(frame, "GetEffectiveScale") or 1 end
+local function Shown(frame)
+    local ok, v = pcall(function() return frame:IsShown() end)
+    return ok and v == true
+end
+
+-- The family of windows an item's button is in (its windows that are open now), or nil
+function T.FamilyOf(owner)
+    local frame = owner
+    for _ = 1, 20 do
+        if type(frame) ~= "table" then return nil end
+        for _, names in ipairs(T.FAMILIES) do
+            for _, name in ipairs(names) do
+                if rawget(_G, name) == frame then
+                    local open = {}
+                    for _, n in ipairs(names) do
+                        local f = rawget(_G, n)
+                        if type(f) == "table" and (f == frame or Shown(f)) then open[#open + 1] = f end
+                    end
+                    return open
+                end
+            end
+        end
+        local ok, parent = pcall(function() return frame:GetParent() end)
+        frame = ok and parent or nil
+    end
+end
+
+-- Moves the game's item tooltip beside the window its item is in. Where the window's place is not known it is
+-- left as the game put it.
+function T.Beside(tooltip)
+    if type(tooltip) ~= "table" or tooltip ~= rawget(_G, "GameTooltip") then return end
+    T.HookCompare()
+    T.beside[tooltip] = nil
+    local okO, owner = pcall(function() return tooltip:GetOwner() end)
+    local family = okO and T.FamilyOf(owner)
+    if not family then return end
+    -- the family's outer edges, on the screen
+    local lo, hi, leftF, rightF
+    for _, f in ipairs(family) do
+        local l, r, s = Num(f, "GetLeft"), Num(f, "GetRight"), Scale(f)
+        if l and r then
+            if not lo or l * s < lo then lo, leftF = l * s, f end
+            if not hi or r * s > hi then hi, rightF = r * s, f end
+        end
+    end
+    local w = UIParent and Num(UIParent, "GetWidth")
+    if not (lo and hi and w) then return end
+    w = w * Scale(UIParent)
+    local side = (w - hi) >= lo and "RIGHT" or "LEFT"
+    local to = side == "RIGHT" and rightF or leftF
+    -- level with the item (the game keeps the tooltip on the screen)
+    local top, itemTop = Num(to, "GetTop"), Num(owner, "GetTop")
+    local tipScale = Scale(tooltip)
+    local y = (top and itemTop) and (itemTop * Scale(owner) - top * Scale(to)) / tipScale or 0
+    local okP = pcall(function()
+        if tooltip.SetAnchorType then tooltip:SetAnchorType("ANCHOR_NONE") end   -- (the game's own anchor let go)
+        tooltip:ClearAllPoints()
+        if side == "RIGHT" then tooltip:SetPoint("TOPLEFT", to, "TOPRIGHT", T.BESIDE_GAP, y)
+        else tooltip:SetPoint("TOPRIGHT", to, "TOPLEFT", -T.BESIDE_GAP, y) end
+    end)
+    if not okP then return end
+    T.beside[tooltip] = { owner = owner, side = side }
+    T.PlaceCompare()
+end
+
+-- The game's comparison tooltips (what you wear in that slot) for a tooltip we moved: further out from it, side
+-- by side, never back over the window. With no room that way they stay where the game put them.
+T.COMPARE = { "ShoppingTooltip1", "ShoppingTooltip2" }
+function T.PlaceCompare()
+    local tip = rawget(_G, "GameTooltip")
+    local b = tip and T.beside[tip]
+    if not b then return end
+    local okO, owner = pcall(function() return tip:GetOwner() end)
+    if not okO or owner ~= b.owner then T.beside[tip] = nil; return end
+    local tips, need = {}, 0
+    for _, name in ipairs(T.COMPARE) do
+        local t = rawget(_G, name)
+        if type(t) == "table" and Shown(t) then
+            tips[#tips + 1] = t
+            need = need + (Num(t, "GetWidth") or 0) * Scale(t) + 4
+        end
+    end
+    if #tips == 0 then return end
+    local w = UIParent and Num(UIParent, "GetWidth")
+    local l, r, s = Num(tip, "GetLeft"), Num(tip, "GetRight"), Scale(tip)
+    if b.side == "RIGHT" then
+        if not (r and w) or r * s + need > w * Scale(UIParent) then return end
+    elseif not l or l * s - need < 0 then
+        return
+    end
+    local prev = tip
+    for _, t in ipairs(tips) do
+        pcall(function()
+            t:ClearAllPoints()
+            if b.side == "RIGHT" then t:SetPoint("TOPLEFT", prev, "TOPRIGHT", 4, 0)
+            else t:SetPoint("TOPRIGHT", prev, "TOPLEFT", -4, 0) end
+        end)
+        prev = t
+    end
+end
+
+-- After the game places its comparison tooltips (its own placing runs first; ours only moves them)
+do
+    local hooked = false
+    function T.HookCompare()
+        if hooked or type(hooksecurefunc) ~= "function" then return end
+        hooked = true
+        local place = ns.Protect(T.PlaceCompare)
+        local M = rawget(_G, "TooltipComparisonManager")
+        if type(M) == "table" and type(M.AnchorShoppingTooltips) == "function" then
+            hooksecurefunc(M, "AnchorShoppingTooltips", place)
+        end
+        for _, name in ipairs({ "GameTooltip_ShowCompareItem", "GameTooltip_AnchorComparisonTooltips" }) do
+            if type(rawget(_G, name)) == "function" then hooksecurefunc(name, place) end
+        end
+    end
 end
 
 -- What hangs under a tooltip right now (for the tests and the reports)

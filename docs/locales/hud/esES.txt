@@ -57,7 +57,7 @@ con una caña de pescar en las manos: los peces del agua en la que estás (los q
 Narrativa: personajes en las ventanas
 cada ventana que mejora el HUD tiene a alguien que te ayuda, con su retrato y una frase corta sobre lo que tienes delante y por qué: tú con tus bolsas y junto al agua, el vendedor, el banquero, el jefe de correos, el maestro de vuelo, el Corredor en la casa de subastas y el Mentor en tu profesión; desactivado: las ventanas quedan sencillas y en silencio
 Historias que recuerda tu personaje
-tu personaje es un aventurero corriente de su pueblo y ha oído cosas: en un vuelo, junto a una hoguera, en una cabalgada larga o mientras el sedal está echado, le vuelve una historia que le contaron, cruza la pantalla y deja una pregunta. También tiene mucho más que decir en voz alta, y pensamientos sobre cada lugar tal como lo vería alguien de su pueblo. Nada se repite hasta que se ha contado lo demás. Un combate aparta la historia y después sigue; /cchud story la pausa o cuenta una ahora, /cchud storylater aplaza las historias media hora. Por ahora solo están escritas en inglés. Necesita la narración activada
+tu personaje es un aventurero corriente de su pueblo y ha oído cosas: en un vuelo, junto a una hoguera, en una cabalgada larga o mientras el sedal está echado, le vuelve una historia que le contaron, cruza la pantalla y deja una pregunta. También tiene mucho más que decir en voz alta, y pensamientos sobre cada lugar tal como lo vería alguien de su pueblo. Nada se repite hasta que se ha contado lo demás. Un combate aparta la historia y después sigue; /cchud story la pausa o cuenta una ahora, /cchud storylater aplaza las historias media hora. Por ahora solo están escritas en inglés. Necesita la narración activada. Mantén pulsada la derecha de la cruceta para saltarte una
 Tiempo de lectura
 cuánto tiempo permanecen en pantalla lo que tu personaje dice y piensa y las historias, en porcentaje: 100 es un ritmo pausado, con unos segundos más para una línea que aparece sin esperarla. Más si las líneas se van antes de que las leas, menos si lees rápido
 Despejar la pantalla para las historias
@@ -237,6 +237,9 @@ Bolsa
 Banco
 Tú
 ninguno
+Inventario
+y %d más
+Total
 El banco de este cliente no se puede ordenar desde aquí.
 Este cliente no tiene ordenación de bolsas.
 Banco ordenado.
@@ -272,6 +275,8 @@ Guardar
 justo ahora
 hace %d horas
 hace %d días
+%s en %d días
+mínimo %s, máximo %s
 Vendedor
 Recetas
 Subasta
@@ -289,11 +294,16 @@ Fabricar %s no compensa: %s cada uno frente a %s tal cual
 %s se vende por %s en la casa de subastas; los demás materiales cuestan %s
 %s se vende por %s en la casa de subastas
 estos precios tienen %d días
-Recomendación
+lo marcaste como basura
+los objetos grises rara vez se venden en la subasta
+la casa de subastas daría poco más
+no se conoce un uso mejor
 Equipar
+Desencantar
+Fabricar
+Recomendación
 Misión
 mejor que lo que llevas
-Desencantar
 %s por %s
 lo que da aún sube habilidad
 convertido en %s
@@ -350,10 +360,8 @@ podría valer %s en la casa de subastas
 Vender en subasta
 aún no se ha leído un precio
 Vender a un vendedor
-Fabricar
 un coleccionable: quédatelo si lo quieres
 nada indica que lo necesites
-lo marcaste como basura
 solo están las tuyas: al precio de las tuyas, nunca por debajo
 5% por debajo del más bajo, para una venta rápida
 el mercado está hoy inusualmente bajo: precio cercano al habitual, para esperar compradores
@@ -389,6 +397,7 @@ Pesca
 %s lo necesita ya (%s va por %d), para %s
 %s lo necesita desde %d (vas por %d), para %s
 %s lo necesita desde %d (%s va por %d), para %s
+%s: %s (%d, ahora %d)
 %s cada uno
 Fabrica: %s
 Guardar lo que tus profesiones aún necesitan
@@ -1629,7 +1638,6 @@ Este personaje aún no ha estado aquí. Lo que aparece lo encontraron tus otros 
 Criaturas aquí: nivel %d
 Criaturas aquí: nivel %d a %d
 Trabajos hechos aquí: %d
-y %d más
 Vive aquí: %s
 Recogido aquí: %s
 Peces pescados aquí: %d
@@ -2031,6 +2039,8 @@ Aún por comprar
 Necesita %s, que tendrías que comprar en la subasta: para subir con dinero de sobra.
 Farmeo lento: %s. Pocos desuellos dan un pellejo.
 Unos %s en materiales que comprar.
+Guarda cada %s que hagas y haz %d más: %s a %d los usa.
+Guarda cada %s que hagas: %s a %d los usa.
 Abre la ventana de una profesión y echaré un vistazo a tus recetas.
 Ese es el tope, %d. Un instructor tiene el siguiente rango para ti.
 Nada más que aprender en %d. Ve a ver a un instructor por el siguiente rango.
@@ -2092,6 +2102,7 @@ Cómpralo en la casa de subastas (%s cada uno la última vez).
 Cómpralo en la casa de subastas.
 Cada fabricación lleva:
 Cada
+Todavía da un punto de vez en cuando, así que hazlo ahora: %s lo usa.
 Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.
 Las guías suben este tramo recolectando %s.
 %s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.
@@ -2109,6 +2120,8 @@ fabricar para %s
 o
 Recolecta %s
 hasta x%d
+guárdalos, y %d más, para %s (%d)
+guárdalos para %s (%d)
 hasta %d
 Haz clic en una entrada para farmearla.
 Farmear todo
@@ -2206,6 +2219,8 @@ PNJ amistosos solo al apuntarlos
 las placas de los PNJ amistosos (vendedores, dadores de misiones, habitantes) solo se muestran mientras los apuntas, como su descripción
 Nombres sobre las cosas con las que puedes interactuar
 un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: quedan sin nombre, el aviso del propio juego ya dice qué son)
+Placas de jugadores compactas en multitudes
+en una capital, o donde se reúnen muchos jugadores en el mundo, las placas de otros jugadores muestran solo nivel, icono de clase y nombre de pila, con una barra fina mientras luchan, para que una plaza llena siga siendo legible; a quien tengas como objetivo o señales se muestra completo (en mazmorras y bandas el juego dibuja él mismo las placas amistosas)
 Minipanel de nombre
 esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; la opción del juego decide si tienen placa)
 Placas de nombre del grupo en mazmorras: solo nombres

@@ -57,7 +57,7 @@ mit einer Angelrute in den Händen: die Fische des Gewässers, an dem du stehst 
 Erzählung: Figuren in den Fenstern
 jedes Fenster, das das HUD verbessert, hat jemanden, der dir hilft, mit Porträt und einem kurzen Satz dazu, was vor dir liegt und warum: du selbst über deinen Taschen und am Wasser, der Händler, der Bankier, der Postmeister, der Flugmeister, der Makler im Auktionshaus und der Mentor bei deinem Beruf; aus: die Fenster sind schlicht und still
 Geschichten, an die sich dein Charakter erinnert
-dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein
+dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein. Halte das Steuerkreuz nach rechts gedrückt, um eine zu überspringen
 Lesezeit
 wie lange das, was deine Figur sagt und denkt und die Geschichten auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
 Bildschirm für Geschichten freiräumen
@@ -237,6 +237,9 @@ Tasche
 Bank
 Du
 keine
+Inventar
+und %d weitere
+Gesamt
 Die Bank dieses Clients lässt sich von hier nicht sortieren.
 Dieser Client hat keine Taschensortierung.
 Bank sortiert.
@@ -272,6 +275,8 @@ Behalten
 gerade eben
 vor %d Stunden
 vor %d Tagen
+%s in %d Tagen
+Tief %s, Hoch %s
 Händler
 Rezepte
 Auktion
@@ -289,11 +294,16 @@ Zu %s verarbeiten lohnt sich nicht: %s pro Stück, so wie es ist %s
 %s bringt im Auktionshaus %s; die übrigen Materialien kosten %s
 %s bringt im Auktionshaus %s
 diese Preise sind %d Tage alt
-Empfehlung
+du hast es als Plunder markiert
+graue Gegenstände verkaufen sich im Auktionshaus selten
+das Auktionshaus brächte kaum mehr
+keine bessere Verwendung bekannt
 Anlegen
+Entzaubern
+Herstellen
+Empfehlung
 Quest
 besser als das, was du trägst
-Entzaubern
 %s für %s
 was es ergibt, bringt noch einen Fertigkeitspunkt
 verarbeitet zu %s
@@ -350,10 +360,8 @@ könnte %s im Auktionshaus bringen
 Im Auktionshaus verkaufen
 noch kein Preis gelesen
 An einen Händler verkaufen
-Herstellen
 ein Sammlerstück: behalte es, wenn du es willst
 nichts deutet darauf hin, dass du es brauchst
-du hast es als Plunder markiert
 nur deine sind eingestellt: so viel wie deine, nie darunter
 5% unter dem niedrigsten Preis, für einen schnellen Verkauf
 der Markt ist heute ungewöhnlich niedrig: nahe am üblichen Preis angesetzt, um auf Käufer zu warten
@@ -389,6 +397,7 @@ Angeln
 %s braucht es jetzt (%s ist bei %d), für %s
 %s braucht es ab %d (du bist bei %d), für %s
 %s braucht es ab %d (%s ist bei %d), für %s
+%s: %s (%d, jetzt %d)
 %s pro Stück
 Stellt her: %s
 Behalten, was deine Berufe noch brauchen
@@ -1629,7 +1638,6 @@ Dieser Charakter war noch nicht hier. Deine anderen Charaktere haben gefunden, w
 Kreaturen hier: Stufe %d
 Kreaturen hier: Stufe %d bis %d
 Hier erledigte Aufträge: %d
-und %d weitere
 Lebt hier: %s
 Hier gesammelt: %s
 Hier gefangene Fische: %d
@@ -2031,6 +2039,8 @@ Noch zu kaufen
 Braucht %s, das du im Auktionshaus kaufen müsstest: fürs Hochleveln mit Geld in der Tasche.
 Mühsam zu farmen: %s. Nur wenige Häute geben einen Balg.
 Etwa %s an Materialien zu kaufen.
+Behalte alle hergestellten %s und stell %d weitere her: %s bei %d braucht sie.
+Behalte alle hergestellten %s: %s bei %d braucht sie.
 Öffne das Fenster eines Berufs, und ich sehe mir deine Rezepte an.
 Das ist die Grenze, %d. Ein Lehrer hat den nächsten Rang für dich.
 Bei %d gibt es nichts mehr zu lernen. Sprich mit einem Lehrer über den nächsten Rang.
@@ -2092,6 +2102,7 @@ Im Auktionshaus kaufen (zuletzt %s pro Stück).
 Im Auktionshaus kaufen.
 Eine Herstellung braucht:
 Je
+Es gibt noch ab und zu einen Punkt, also stell es jetzt her: %s braucht es.
 Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.
 Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.
 %s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.
@@ -2109,6 +2120,8 @@ herstellen für %s
 oder
 Sammle %s
 bis zu x%d
+behalten, dazu %d weitere, für %s (%d)
+behalten für %s (%d)
 bis zu %d
 Klicke auf einen Eintrag, um ihn zu farmen.
 Alles farmen
@@ -2206,6 +2219,8 @@ Freundliche NPCs nur beim Zeigen
 die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip
 Namen über Dingen, mit denen du interagieren kannst
 ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: sie bleiben ohne Namen, die Anzeige des Spiels sagt bereits, was sie sind)
+Kompakte Spieler-Namensplaketten in Menschenmengen
+in einer Hauptstadt oder wo sich draußen in der Welt viele Spieler sammeln, zeigen die Plaketten anderer Spieler nur Stufe, Klassensymbol und Vornamen, mit einer schmalen Leiste, während sie kämpfen, damit ein voller Platz lesbar bleibt; wen du anvisierst oder auf wen du zeigst, erscheint vollständig (in Dungeons und Schlachtzügen zeichnet das Spiel freundliche Plaketten selbst)
 Mini-Namensplaketten
 Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, entscheidet die Option des Spiels)
 Gruppen-Namensplaketten in Dungeons: nur Namen

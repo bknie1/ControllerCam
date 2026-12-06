@@ -158,7 +158,7 @@ S.Voice("Orc", {
         ride = {
             "The mount picks its own footing and is usually right. How much of riding is only agreeing with the animal?",
             "The old Horde marched on foot across half this world, by the tellings. What did they talk about, on roads as long as this?",
-            "Roads here were built by other peoples for their own carts. Does a road care who is on it?",
+            { "Roads here were built by other peoples for their own carts. Does a road care who is on it?", lands = "Eastern" },
             "Wolf riders say a mount reads its rider's mood through the knees. What is this one learning today?",
             "Every ridge might hide friends, enemies or nothing. Mostly it is nothing. Why does the eye go there every time?",
             "Durotar teaches its people to carry water and waste none. Do other lands teach theirs anything so simple?",
@@ -166,7 +166,7 @@ S.Voice("Orc", {
             "Nobody is still boasting at the end of a long road. What is left when the boasting is gone?",
             "Orcs name places for their dead. How many names does one road pass through before it ends?",
             "The Horde is a great many people on a great many roads, most of whom will never meet. What holds a thing like that together?",
-            "Kodo pass the other way with tauren walking beside them, in no hurry at all. Is late a word the tauren even have, or did the orcs bring it?",
+            { "Kodo pass the other way with tauren walking beside them, in no hurry at all. Is late a word the tauren even have, or did the orcs bring it?", lands = "Kalimdor" },
             "The old Horde's marching songs were made for feet. At a mount's pace they fall apart. Nobody ever made one for riding. Why not?",
             "The road dips through a dry wash. Any child of Durotar knows never to camp in one, because the rain that fills it can fall a day's ride away.",
             "Every post along the way asks for news. A rider carries more than a pack, it seems, whether or not anyone gave them a message.",

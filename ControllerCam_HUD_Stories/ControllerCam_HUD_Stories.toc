@@ -12,6 +12,7 @@
 Stories.lua
 Overheard.lua
 Classes.lua
+Flyover.lua
 Tales_World.lua
 Tales_Horde.lua
 Tales_Alliance.lua
@@ -48,3 +49,5 @@ Class_Shaman.lua
 Class_Mage.lua
 Class_Warlock.lua
 Class_Druid.lua
+Flyover_Eastern.lua
+Flyover_Kalimdor.lua

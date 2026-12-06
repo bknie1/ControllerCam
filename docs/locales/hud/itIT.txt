@@ -57,7 +57,7 @@ con una canna da pesca tra le mani: i pesci dell'acqua in cui ti trovi (quelli c
 Narrazione: personaggi nelle finestre
 ogni finestra che l'HUD migliora ha qualcuno che ti aiuta, con il suo ritratto e una breve frase su ciò che hai davanti e perché: tu stesso davanti alle borse e in riva all'acqua, il mercante, il banchiere, il mastro postale, il maestro di volo, il Mediatore alla casa d'aste e il Mentore alla tua professione; disattivato: le finestre restano semplici e silenziose
 Storie che il tuo personaggio ricorda
-il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, gli torna in mente una storia che gli hanno raccontato, attraversa lo schermo e lascia una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Un combattimento mette via la storia, che poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la narrazione attiva
+il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, gli torna in mente una storia che gli hanno raccontato, attraversa lo schermo e lascia una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Un combattimento mette via la storia, che poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la narrazione attiva. Tieni premuto a destra sulla croce direzionale per saltarne una
 Tempo di lettura
 quanto restano sullo schermo ciò che il tuo personaggio dice e pensa e le storie, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
 Liberare lo schermo per le storie
@@ -237,6 +237,9 @@ Borsa
 Banca
 Tu
 nessuno
+Inventario
+e altri %d
+Totale
 La banca di questo client non si può riordinare da qui.
 Questo client non ha l'ordinamento delle borse.
 Banca riordinata.
@@ -272,6 +275,8 @@ Tieni
 adesso
 %d ore fa
 %d giorni fa
+%s in %d giorni
+minimo %s, massimo %s
 Venditore
 Ricette
 Asta
@@ -289,11 +294,16 @@ Trasformarlo in %s non vale la pena: %s l'uno contro %s così com'è
 %s si vende a %s alla casa d'aste; gli altri materiali costano %s
 %s si vende a %s alla casa d'aste
 questi prezzi hanno %d giorni
-Consiglio
+l'hai segnato come cianfrusaglia
+gli oggetti grigi si vendono raramente all'asta
+la casa d'aste renderebbe poco di più
+nessun uso migliore noto
 Equipaggia
+Disincanta
+Crea
+Consiglio
 Missione
 migliore di ciò che indossi
-Disincanta
 %s per %s
 ciò che dà fa ancora salire di abilità
 trasformato in %s
@@ -350,10 +360,8 @@ potrebbe fruttare %s alla casa d'aste
 Vendi all'asta
 nessun prezzo ancora letto
 Vendi a un mercante
-Crea
 un oggetto da collezione: tienilo se lo vuoi
 niente indica che ti serva
-l'hai segnato come cianfrusaglia
 ci sono solo le tue: al prezzo delle tue, mai sotto
 5% in meno del più basso, per una vendita rapida
 il mercato oggi è insolitamente basso: prezzo vicino al solito, per aspettare i compratori
@@ -389,6 +397,7 @@ Pesca
 %s ne ha bisogno ora (%s è a %d), per %s
 %s ne ha bisogno da %d (sei a %d), per %s
 %s ne ha bisogno da %d (%s è a %d), per %s
+%s: %s (%d, ora %d)
 %s l'uno
 Crea: %s
 Tieni ciò che serve ancora alle tue professioni
@@ -1629,7 +1638,6 @@ Questo personaggio non è ancora stato qui. Ciò che è elencato l'hanno trovato
 Creature qui: livello %d
 Creature qui: livello da %d a %d
 Lavori svolti qui: %d
-e altri %d
 Vive qui: %s
 Raccolto qui: %s
 Pesci pescati qui: %d
@@ -2031,6 +2039,8 @@ Ancora da comprare
 Richiede %s, da comprare all'asta: per salire con soldi da spendere.
 Farm lento: %s. Poche scuoiature danno una pelle.
 Circa %s di materiali da comprare.
+Tieni ogni %s che crei e creane altri %d: %s a %d li usa.
+Tieni ogni %s che crei: %s a %d li usa.
 Apri la finestra di una professione e darò un'occhiata alle tue ricette.
 È il tetto, %d. Un istruttore ha il grado successivo per te.
 Niente più da imparare a %d. Va' da un istruttore per il grado successivo.
@@ -2092,6 +2102,7 @@ Compralo alla casa d'aste (%s l'uno l'ultima volta).
 Compralo alla casa d'aste.
 Ogni creazione richiede:
 Per uno
+Dà ancora un punto ogni tanto, quindi crealo ora: %s lo usa.
 Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.
 Le guide salgono questo tratto raccogliendo %s.
 %s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.
@@ -2109,6 +2120,8 @@ da creare per %s
 o
 Raccogli %s
 fino a x%d
+tienili, più altri %d, per %s (%d)
+tienili per %s (%d)
 fino a %d
 Fai clic su una voce per farmarla.
 Farma tutto
@@ -2206,6 +2219,8 @@ PNG amichevoli solo se puntati
 le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip
 Nomi sulle cose con cui puoi interagire
 un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: restano senza nome, il messaggio del gioco dice già cosa sono)
+Targhette dei giocatori compatte nella folla
+in una capitale, o dove molti giocatori si radunano nel mondo, le targhette degli altri giocatori mostrano solo livello, icona della classe e nome, con una barra sottile mentre combattono, così una piazza affollata resta leggibile; chi hai come bersaglio o indichi appare per intero (nelle spedizioni e nelle incursioni il gioco disegna da sé le targhette amichevoli)
 Mini targhette
 servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; l'opzione del gioco decide se hanno targhette)
 Barre del nome del gruppo nelle spedizioni: solo nomi

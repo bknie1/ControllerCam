@@ -1,6 +1,7 @@
 """Checks the lines written for the player's character (docs/narrative/WRITING.md).
 
-    python docs/narrative/check_voice.py                 every Voice_*.lua, Tales_*.lua, Chatter_*.lua and Class_*.lua
+    python docs/narrative/check_voice.py                 every Voice_*.lua, Tales_*.lua, Chatter_*.lua, Class_*.lua
+                                                         and Flyover_*.lua
     python docs/narrative/check_voice.py FILE [FILE...]  only these
     add --tells to list each line that reads as written by a machine (WRITING.md rule 12; counted, never a failure)
 
@@ -38,6 +39,13 @@ LORE_LEN, LORE_PARTS = (250, 900), 6          # (a bestiary part: a real paragra
 # class voices: the moments a class has (said and thought), besides the occasions every voice has
 CLASS_OCC = ("trainer", "learned", "hard", "pet", "form", "totem", "seal")
 CLASSES = ("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID")
+# thoughts of the zone below on a flight (Flyover_*.lua): by map number, four kinds, a line or { line, conditions }
+FLY_KINDS = ("seen", "heard", "news", "memory")
+FLY_LEN = (20, 175)
+FLY_KEYS = ("side", "before", "after", "quest", "jobs", "been")
+# a thought of the road or the air kept to the lands it describes: { line, lands = name or map number }; the
+# names are S.LANDS in Stories.lua
+STORIES_FILE = os.path.join(ROOT, "ControllerCam_HUD_Stories", "Stories.lua")
 PEOPLES = ("Human", "Dwarf", "Gnome", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "HighOrder", "Windshaper")
 SIDES = {"Horde": ("Orc", "Troll", "Tauren", "Scourge", "Windshaper"),
          "Alliance": ("Human", "Dwarf", "Gnome", "NightElf", "HighOrder")}
@@ -48,7 +56,7 @@ GAME_WORDS = ("level", "levels", "quest", "quests", "xp", "experience points", "
 HERO_WORDS = ("hero", "champion", "chosen one", "destiny", "legendary")
 
 STUB = """
-local got = { voices = {}, shelves = {}, chatter = {}, classes = {}, lore = {} }
+local got = { voices = {}, shelves = {}, chatter = {}, classes = {}, lore = {}, flyover = {} }
 ControllerCamHUD = { ns = { Bestiary = {
     Lore = function(kind, key, t) got.lore[#got.lore + 1] = { kind = kind, key = key, data = t } end,
 }, Stories = {
@@ -58,6 +66,7 @@ ControllerCamHUD = { ns = { Bestiary = {
     Chatter = function(tag, t) got.chatter[#got.chatter + 1] = { tag = tag, talks = t } end,
     WantsClass = function() return true end,
     ClassVoice = function(class, t) got.classes[#got.classes + 1] = { class = class, data = t } end,
+    Flyover = function(tag, t) got.flyover[#got.flyover + 1] = { tag = tag, zones = t } end,
 } } }
 return got
 """
@@ -72,6 +81,31 @@ def lua_list(t):
         out.append(t[i])
         i += 1
     return out
+
+
+def land_names():
+    src = open(STORIES_FILE, encoding="utf-8").read()
+    block = re.search(r"\nS\.LANDS = \{\n(.*?)\n\}", src.replace("\r\n", "\n"), re.S)
+    return set(re.findall(r"^    (\w+) = \{", block.group(1), re.M)) if block else set()
+
+
+LANDS = land_names()
+
+
+def unwrap(problems, where, line, part):
+    """A thought may be kept to some lands: { line, lands = name or map number }. Its text (a plain line as is)."""
+    if isinstance(line, str) or line is None or not hasattr(line, "keys"):
+        return line
+    if part != "thought":
+        problems.append("%s: only thoughts are kept to lands; a line said out loud stays plain" % where)
+    for k in list(line.keys()):
+        if k not in (1, "lands"):
+            problems.append("%s: unknown key '%s'" % (where, k))
+    lands = line["lands"]
+    if not ((isinstance(lands, str) and lands in LANDS) or
+            (isinstance(lands, (int, float)) and not isinstance(lands, bool) and int(lands) in MAPS)):
+        problems.append("%s: lands '%s' is not one of %s, nor a map number" % (where, lands, ", ".join(sorted(LANDS))))
+    return line[1]
 
 
 def check_line(problems, where, text, limits):
@@ -167,6 +201,7 @@ def check_file(path):
                 counts["%s.%s" % (part, name)] = len(lines)
                 for i, text in enumerate(lines, 1):
                     where = "%s.%s.%s[%d]" % (race, part, name, i)
+                    text = unwrap(problems, where, text, part)
                     check_line(problems, where, text, limits)
                     once(where, text)
                     tell(where, text)
@@ -319,6 +354,7 @@ def check_file(path):
                     counts["%s.%s.%s" % (where, part, key)] = len(lines)
                     for i, text in enumerate(lines, 1):
                         w = "%s.%s.%s[%d]" % (where, part, key, i)
+                        text = unwrap(problems, w, text, part)
                         check_line(problems, w, text, limits)
                         once(w, text)
                         tell(w, text)
@@ -392,8 +428,58 @@ def check_file(path):
     if lore:
         counts["lore (peoples, kins)"] = "%d, %d" % (len(kinds["race"]), len(kinds["kin"]))
 
-    if not (lua_list(got.voices) or lua_list(got.shelves) or lua_list(got.chatter) or lua_list(got.classes) or lore):
-        problems.append("registers nothing (no S.Voice, S.Shelf, S.Chatter, S.ClassVoice or B.Lore)")
+    # thoughts of the zone below: S.Flyover(tag, { [map] = { seen =, heard =, news =, memory = } })
+    flyover = lua_list(got.flyover) or []
+    fly_zones, fly_lines = 0, 0
+    for entry in flyover:
+        zones = entry.zones
+        for m in (list(zones.keys()) if zones is not None else []):
+            where = "flyover %s" % m
+            fly_zones += 1
+            if m not in MAPS:
+                problems.append("%s: not a zone's map number" % where)
+            z = zones[m]
+            plain_seen = 0
+            for kind in list(z.keys()):
+                if kind not in FLY_KINDS:
+                    problems.append("%s: unknown kind '%s'" % (where, kind))
+                    continue
+                for i, line in enumerate(lua_list(z[kind]) or [], 1):
+                    w = "%s %s [%d]" % (where, kind, i)
+                    fly_lines += 1
+                    text = line if isinstance(line, str) else line[1]
+                    check_line(problems, w, text, FLY_LEN)
+                    once(w, text)
+                    tell(w, text)
+                    if isinstance(text, str):
+                        look_again(warnings, w, text)
+                    if isinstance(line, str):
+                        if kind == "memory":
+                            problems.append("%s: a memory wants quest, jobs or been (only of what you did)" % w)
+                        if kind == "seen":
+                            plain_seen += 1
+                        continue
+                    for k in list(line.keys()):
+                        if k != 1 and k not in FLY_KEYS:
+                            problems.append("%s: unknown field '%s'" % (w, k))
+                    if line.side is not None and line.side not in SIDES:
+                        problems.append("%s: side wants Alliance or Horde" % w)
+                    if line.jobs is not None and not (isinstance(line.jobs, int) and 1 <= line.jobs <= 30):
+                        problems.append("%s: jobs wants a number" % w)
+                    for k in ("before", "after", "quest"):
+                        v = line[k]
+                        if v is not None and not (isinstance(v, str) and 3 <= len(v) <= 60):
+                            problems.append("%s: %s wants a quest's title" % (w, k))
+                    if kind == "memory" and not (line.quest or line.jobs or line.been):
+                        problems.append("%s: a memory wants quest, jobs or been (only of what you did)" % w)
+            if not plain_seen:
+                problems.append("%s: no seen line for everyone" % where)
+    if flyover:
+        counts["flyover (zones, lines)"] = "%d, %d" % (fly_zones, fly_lines)
+
+    if not (lua_list(got.voices) or lua_list(got.shelves) or lua_list(got.chatter) or lua_list(got.classes) or lore
+            or flyover):
+        problems.append("registers nothing (no S.Voice, S.Shelf, S.Chatter, S.ClassVoice, S.Flyover or B.Lore)")
     if lines_seen[0]:
         summary = ", ".join("%s %d" % (k, v) for k, v in tells.items())
         if asks[0]:
@@ -409,6 +495,7 @@ def main(argv):
     files = argv or sorted(glob.glob(os.path.join(FOLDER, "Voice_*.lua")) + glob.glob(os.path.join(FOLDER, "Tales_*.lua"))
                            + glob.glob(os.path.join(FOLDER, "Chatter_*.lua"))
                            + glob.glob(os.path.join(FOLDER, "Class_*.lua"))
+                           + glob.glob(os.path.join(FOLDER, "Flyover_*.lua"))
                            + glob.glob(LORE_FILE))
     bad = 0
     for path in files:

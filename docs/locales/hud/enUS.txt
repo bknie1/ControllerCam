@@ -57,7 +57,7 @@ with a fishing pole in your hands: the fish of the water you stand at (the ones 
 Narrative: characters in the windows
 every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet
 Stories your character recalls
-your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on
+your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on. Hold right on the d-pad to skip one
 Reading time
 how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly
 Clear the screen for stories
@@ -237,6 +237,9 @@ Bag
 Bank
 You
 none
+Inventory
+and %d more
+Total
 This client's bank cannot be sorted from here.
 This client has no bag sorting.
 Bank sorted.
@@ -272,6 +275,8 @@ Keep
 just now
 %d hours ago
 %d days ago
+%s in %d days
+low %s, high %s
 Vendor
 Recipes
 Auction
@@ -289,11 +294,16 @@ Crafting into %s isn't worth the effort: %s each vs %s as it is
 %s sells for %s at auction; the other materials cost %s
 %s sells for %s at auction
 these prices are %d days old
-Recommendation
+you marked it as junk
+grey items seldom sell at auction
+the auction house would bring little more
+no better use known
 Equip
+Disenchant
+Craft
+Recommendation
 Quest
 better than what you wear
-Disenchant
 %s for %s
 what it gives still gives a skill-up
 made into %s
@@ -350,10 +360,8 @@ could fetch %s at the auction house
 Sell at auction
 no price read yet
 Sell to a vendor
-Craft
 a collectible: keep it if you want it
 nothing says you need it
-you marked it as junk
 only yours are up: asked as yours ask, never under them
 5% under the lowest, for a quick sale
 the market is unusually low today: priced near its usual, to wait for buyers
@@ -389,6 +397,7 @@ Fishing
 %s needs it now (%s is at %d), for %s
 %s needs it from %d (you're at %d), for %s
 %s needs it from %d (%s is at %d), for %s
+%s's %s (%d, now %d)
 %s each
 Crafts: %s
 Keep what your professions still need
@@ -1629,7 +1638,6 @@ This character has not been here yet. Your other characters found what is listed
 Creatures here: level %d
 Creatures here: level %d to %d
 Jobs done here: %d
-and %d more
 Lives here: %s
 Gathered here: %s
 Fish caught here: %d
@@ -2031,6 +2039,8 @@ Still to buy
 Needs %s, which you'd buy at the auction house: for levelling with money to spend.
 A slow farm: %s. Few skins give a hide.
 About %s of materials to buy.
+Keep every %s you make, and make %d more: %s at %d uses them.
+Keep every %s you make: %s at %d uses them.
 Open a profession's window and I'll look over your recipes.
 That's the cap, %d. A trainer has the next rank for you.
 Nothing more to learn at %d. Go and see a trainer about the next rank.
@@ -2092,6 +2102,7 @@ Buy it at the auction house (%s each when last seen).
 Buy it at the auction house.
 Each craft takes:
 Each
+It still gives a point now and then, so make it now: %s uses it.
 Grey for you now, so it gives no skill points. Make it for %s.
 The guides level this stretch by gathering %s.
 %s: at most %d to reach %d. You have %d, so %d more at most.
@@ -2109,6 +2120,8 @@ make for %s
 or
 Gather %s
 up to x%d
+keep them, and %d more, for %s (%d)
+keep them for %s (%d)
 up to %d
 Click an entry to farm it.
 Farm all
@@ -2206,6 +2219,8 @@ Friendly NPCs only when pointed at
 the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip
 Names on things you can interact with
 a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)
+Compact player plates in crowds
+in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)
 Mini plates
 minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)
 Party nameplates in dungeons: names only

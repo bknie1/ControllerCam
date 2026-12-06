@@ -152,7 +152,7 @@ S.ClassVoice("HUNTER", {
                 learned = { "The old orcs remember Draenor's beasts as big as hills. Something learned here might have kept a few of its hunters alive." },
                 pet = { "Orcs rode wolves on Draenor, long before this world. A beast that follows by choice is something the old clans understood." },
                 hard = { "A long, ugly hunt and a long way from the Valley of Honor. The beast is already sniffing about for the next one." },
-                ride = { "Durotar's red rock and thorn go by fast from a wolf's back. The bow bumps along behind, ready." },
+                ride = { { "Durotar's red rock and thorn go by fast from a wolf's back. The bow bumps along behind, ready.", lands = 1411 } },
             },
         },
         Troll = {
@@ -181,7 +181,7 @@ S.ClassVoice("HUNTER", {
                 learned = { "Tauren hunted kodo and plainstrider across Mulgore long before there was a Thunder Bluff. A new skill joins a very long line." },
                 pet = { "A beast that walks beside a tauren is treated as family. It eats when the family eats." },
                 hard = { "The hands are shaking and the strength has gone out of them. A while on the grass, and the Earth Mother gives some back." },
-                ride = { "A kodo's slow pace suits a hunter. There is time to read every track that crosses the road." },
+                ride = { { "A kodo's slow pace suits a hunter. There is time to read every track that crosses the road.", lands = "Kalimdor" } },
             },
         },
     },

@@ -57,7 +57,7 @@ com uma vara de pescar nas mãos: os peixes da água onde você está (os que vo
 Narrativa: personagens nas janelas
 cada janela que o HUD melhora tem alguém que ajuda você, com o retrato e uma frase curta sobre o que está à sua frente e por quê: você mesmo diante das bolsas e à beira d'água, o vendedor, o banqueiro, o chefe dos correios, o mestre de voo, o Corretor na casa de leilões e o Mentor na sua profissão; desligado: as janelas ficam simples e quietas
 Histórias que seu personagem recorda
-seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram volta à lembrança, atravessa a tela e deixa uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Um combate guarda a história, que continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da narrativa ligada
+seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram volta à lembrança, atravessa a tela e deixa uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Um combate guarda a história, que continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da narrativa ligada. Segure o direcional para a direita para pular uma
 Tempo de leitura
 quanto tempo o que seu personagem diz e pensa e as histórias ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
 Liberar a tela para as histórias
@@ -237,6 +237,9 @@ Bolsa
 Banco
 Você
 nenhum
+Inventário
+e mais %d
+Total
 O banco deste cliente não pode ser organizado daqui.
 Este cliente não tem organização de bolsas.
 Banco organizado.
@@ -272,6 +275,8 @@ Guardar
 agora mesmo
 há %d horas
 há %d dias
+%s em %d dias
+mínimo %s, máximo %s
 Vendedor
 Receitas
 Leilão
@@ -289,11 +294,16 @@ Fabricar %s não compensa: %s cada contra %s como está
 %s vende por %s na casa de leilões; os outros materiais custam %s
 %s vende por %s na casa de leilões
 estes preços têm %d dias
-Recomendação
+você marcou como lixo
+itens cinzas raramente vendem no leilão
+a casa de leilões renderia pouco mais
+nenhum uso melhor conhecido
 Equipar
+Desencantar
+Criar
+Recomendação
 Missão
 melhor do que o que você usa
-Desencantar
 %s por %s
 o que dá ainda sobe perícia
 transformado em %s
@@ -350,10 +360,8 @@ poderia render %s na casa de leilões
 Vender em leilão
 nenhum preço lido ainda
 Vender a um vendedor
-Criar
 um colecionável: fique com ele se quiser
 nada indica que você precise dele
-você marcou como lixo
 só os seus estão à venda: pelo preço dos seus, nunca abaixo
 5% abaixo do menor, para uma venda rápida
 o mercado está incomumente baixo hoje: preço perto do usual, para esperar compradores
@@ -389,6 +397,7 @@ Pesca
 %s precisa disso agora (%s está em %d), para %s
 %s precisa disso a partir de %d (você está em %d), para %s
 %s precisa disso a partir de %d (%s está em %d), para %s
+%s: %s (%d, agora %d)
 %s cada
 Fabrica: %s
 Guardar o que suas profissões ainda precisam
@@ -1629,7 +1638,6 @@ Este personagem ainda não esteve aqui. Seus outros personagens encontraram o qu
 Criaturas aqui: nível %d
 Criaturas aqui: nível %d a %d
 Trabalhos feitos aqui: %d
-e mais %d
 Vive aqui: %s
 Coletado aqui: %s
 Peixes pescados aqui: %d
@@ -2031,6 +2039,8 @@ Ainda a comprar
 Precisa de %s, que você teria de comprar no leilão: para evoluir com dinheiro sobrando.
 Coleta lenta: %s. Poucos esfolamentos dão uma pele crua.
 Cerca de %s em materiais para comprar.
+Guarde cada %s que fizer e faça mais %d: %s em %d usa.
+Guarde cada %s que fizer: %s em %d usa.
 Abra a janela de uma profissão e eu dou uma olhada nas suas receitas.
 Esse é o teto, %d. Um instrutor tem a próxima categoria para você.
 Nada mais a aprender em %d. Vá ver um instrutor sobre a próxima categoria.
@@ -2092,6 +2102,7 @@ Compre na casa de leilões (%s cada na última vez).
 Compre na casa de leilões.
 Cada criação leva:
 Cada
+Ainda dá um ponto de vez em quando, então faça agora: %s usa.
 Agora está cinza para você, então não dá perícia. Fabrique para %s.
 Os guias sobem este trecho coletando %s.
 %s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.
@@ -2109,6 +2120,8 @@ fabricar para %s
 ou
 Colete %s
 até x%d
+guarde, e mais %d, para %s (%d)
+guarde para %s (%d)
 até %d
 Clique em uma entrada para farmá-la.
 Farmar tudo
@@ -2206,6 +2219,8 @@ NPCs amigos só ao apontar
 as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles
 Nomes nas coisas com que você pode interagir
 um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: ficam sem nome, o aviso do próprio jogo já diz o que são)
+Placas de jogadores compactas em multidões
+numa capital, ou onde muitos jogadores se reúnem pelo mundo, as placas de outros jogadores mostram só nível, ícone de classe e primeiro nome, com uma barra fina enquanto lutam, para que uma praça cheia continue legível; quem você tem como alvo ou aponta aparece completo (em masmorras e raides o jogo desenha as placas amigas por conta própria)
 Mini placas
 lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; a opção do jogo decide se eles têm placas)
 Placas de nome do grupo em masmorras: só nomes

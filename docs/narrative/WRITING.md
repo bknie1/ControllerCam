@@ -174,6 +174,15 @@ S.Voice("Scourge", {
 })
 ```
 
+A thought of the road or the air comes up wherever the character rides or flies, in every land and both
+continents (never in a city, a town or indoors, where only the place's own lines come). A thought that describes
+one sort of land must say so, or it will turn up where it is false: abandoned roads in Orgrimmar's new ones, sheep
+over Tanaris, kodo in Elwynn. Write it as `{ "...", lands = "Lordaeron" }`. The lands are `S.LANDS` in Stories.lua:
+`Lordaeron` (the fallen kingdom, Alterac to the Plaguelands: roads nobody mends), `Stormwind` (Elwynn, Westfall,
+Redridge, Duskwood: the kingdom's patrols and milestones), `Farms` (farms still worked, with hedges, gates, sheep,
+children), `Eastern` and `Kalimdor` (a continent); or one map number. Thoughts only: a line said out loud stays
+plain. Before writing a road line, ask where it would be false. If the answer is "Durotar", it needs a `lands`.
+
 ```lua
 -- Tales_Scourge.lua
 local ns = ControllerCamHUD.ns
@@ -272,6 +281,34 @@ S.ClassVoice("PRIEST", {
         Scourge = { said = { trainer = { ... } }, thought = { learned = { ... }, low = { ... } } },
     },
 })
+```
+
+## The land below (Flyover_*.lua)
+
+On a flight, now and then a thought about the zone passing under you, on the commentary's card (Flyover.lua):
+crossing into a zone, after a few seconds over it, half the time; at most two a flight, two and a half minutes
+apart, and never over a tale. By map number, four kinds:
+
+| Kind | What | How many a zone |
+|---|---|---|
+| `seen` | what you see from the air: landmarks really there | 3, at least one for everyone |
+| `heard` | what rises from below: a forge, a bell, gnolls | 2 |
+| `news` | what people say goes on there now, as hearsay with a speaker ("a runner at Splintertree swore...") | 4 |
+| `memory` | your own time there, only of what you did | 3 |
+
+News follows the zone's story as you play it: a line with `before = "Quest Title"` while you have not handed that
+quest in, another with `after =` once you have. A memory always says what it rests on: `quest = "Quest Title"`
+(that quest handed in), `jobs = n` (so many jobs done in the zone) or `been = true` (you walked there). The
+commentary remembers quests by their English titles as you hand them in, from the day this came in; a title is
+matched exactly, so spell it as the game does. A line only one side would see or know carries `side =`; a
+`before` line for one side's quest carries it too, or the other side would see it forever.
+
+```lua
+[1436] = {                                            -- Westfall
+    seen = { "...", },
+    news = { { "...", before = "The Defias Brotherhood" }, { "...", after = "The Defias Brotherhood" } },
+    memory = { { "...", quest = "..." }, { "...", jobs = 4 }, { "...", been = true } },
+},
 ```
 
 ## How much (the first full set for a voice)

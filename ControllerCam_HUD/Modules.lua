@@ -16,7 +16,7 @@ local L = ns.L
 -- game loads by itself), its commands besides the switches', and the key bindings (Bindings.xml) it answers
 local MODULES = {
     { addon = "ControllerCam_HUD_Nameplates", switches = { "nameplates" },
-      keys = { plateValue = false, plateDebuffs = true, plateAllDebuffs = false, plateBuffs = true,
+      keys = { plateValue = false, plateCrowd = true, plateDebuffs = true, plateAllDebuffs = false, plateBuffs = true,
                plateCC = true, plateThreat = true, threatPercent = false, plateQuest = true, plateMotion = true,
                plateTitles = true, plateSubtitles = true, plateFriendBars = true, plateFriendsGame = false,
                platePower = true, plateCastTarget = true, platePercent = true, plateTargetName = true,
@@ -25,7 +25,7 @@ local MODULES = {
                plateName = 1, plateLook = 1, plateMini = true, plateFriendsInside = true,
                plateFriendsHide = false },
       commands = { "names", "platealldebuffs", "platebuffs", "platecastalert", "platecasttarget", "platecc",
-                   "plateclassicons", "platecompact", "platedebuffs", "platefriendbars", "platefriendsgame",
+                   "plateclassicons", "platecompact", "platecrowd", "platedebuffs", "platefriendbars", "platefriendsgame",
                    "platefriendshide", "platefriendsinside", "platehovernpc", "platelevels", "platelook", "platemini",
                    "platemotion", "platename", "plateobjects", "platepercent", "platepower", "platequest", "plates",
                    "plateserviceicons", "platesize", "platesubtitles", "platetargetname", "platethreat",
@@ -230,7 +230,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "stories", kind = "boolean", default = true, command = "stories", section = "General",
     label = "Stories your character recalls",
-    tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on",
+    tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on. Hold right on the d-pad to skip one",
 })
 
 -- How long what is said and thought stays on screen (the stage, the commentary's card), as a share of

@@ -292,7 +292,9 @@ function R.Keep(id)
     if not best.known then lines[#lines + 1] = R.Where(best.source, best.name) end
     local also = Also(options, best)
     if also then lines[#lines + 1] = also end
-    return { why = Why(best), lines = lines, recipe = best }
+    -- (short: for the tooltip on your other characters, "Hetkani's Cooking (150, now 74)")
+    local short = not best.mine and L["%s's %s (%d, now %d)"]:format(Short(best.who), best.name, best.rec.at, best.rank)
+    return { why = Why(best), lines = lines, recipe = best, short = short or nil }
 end
 
 -- A recipe too far off to keep for: two lines to go under whatever else is advised, or nil

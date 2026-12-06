@@ -153,7 +153,7 @@ S.Voice("Troll", {
         },
         ride = {
             "The beast knows the road better than I do. Does it wonder where we're going, or only when we'll stop?",
-            "Every milestone was put there by someone. Did they ever travel the whole road themselves?",
+            { "Every milestone was put there by someone. Did they ever travel the whole road themselves?", lands = "Eastern" },
             "Long roads make the mind wander home. Is the cook fire lit in Sen'jin about now?",
             "The tribe once had only islands to walk around. Now a road can run for days and still not reach the sea.",
             "The beast's feet beat the road like a drum. Is there a rhythm in it the old drummers never thought of?",

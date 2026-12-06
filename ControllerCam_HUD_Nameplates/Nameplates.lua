@@ -3,8 +3,8 @@
 -- which ones exist. We make its drawing invisible and put ours on the same plate:
 --   name (with the player's title), a subtitle (guild, or the NPC's job), level and an elite mark,
 --   a health bar and a power bar, a cast bar with the spell and who it is aimed at, and a clear mark on your
---   target. Friends show only their name until they are in a fight. Stands down when another nameplate
---   addon is loaded.
+--   target. Friends show only their name until they are in a fight; in a crowd of players (a capital, a world
+--   gathering), other players' plates go compact. Stands down when another nameplate addon is loaded.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -34,6 +34,7 @@ Setting("plateClassIcons", "Class icons on nameplates", "a player's class icon i
 Setting("plateServiceIcons", "What NPCs do, as icons", "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's own icons; they show even while the plate itself waits to be pointed at)", true)
 Setting("plateHoverNPC", "Friendly NPCs only when pointed at", "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip", false)
 Setting("plateObjects", "Names on things you can interact with", "a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)", false)
+Setting("plateCrowd", "Compact player plates in crowds", "in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)", true)
 -- How big the bars are, and how much of a name: your call. And a whole look in one press (Full, Minimal, Minimal
 -- mini), which sets the switches above and below at once; each can still be changed afterwards.
 NP.SIZE_W, NP.SIZE_H = { 0.6, 1, 1.25 }, { 0.7, 1, 1.45 }
@@ -107,11 +108,16 @@ NP.PVP_KINDS = { pvp = true, arena = true }
 function NP.InPvP() return ns.InPvP() end                              -- (Theme.lua's)
 NP.ALLY_GREEN = { 0.30, 0.82, 0.34 }
 
--- A minor unit: a minion, a critter, or an enemy so far below you it gives nothing (grey, "trivial")
-function NP.IsMinor(unit, kind)
-    if kind == "minus" or kind == "trivial" then return true end
+-- A minor unit: a minion, a critter, or an enemy so far below you it gives nothing (grey, "trivial").
+-- Grey is about experience, so it counts only for what you can attack: a friendly NPC below your level (a
+-- level 31 blacksmith in Orgrimmar, to a level 60) keeps a full plate, with the line that says what they do.
+-- (hostile: whether you can attack it; nil is taken for yes)
+function NP.IsMinor(unit, kind, hostile)
+    if kind == "minus" then return true end
     local ok, ctype = pcall(UnitCreatureType, unit)
     if ok and not ns.IsSecret(ctype) and CRITTER[ctype or ""] then return true end
+    if hostile == false then return false end
+    if kind == "trivial" then return true end
     if UnitIsTrivial then
         local okT, trivial = pcall(UnitIsTrivial, unit)
         if okT and trivial and not ns.IsSecret(trivial) then return true end
@@ -439,7 +445,7 @@ local function UpdatePower(o, instant)
     -- there is some in the bar (monsters that never build it show an empty track otherwise)
     local has = not ns.IsSecret(max) and not ns.IsSecret(cur) and type(max) == "number" and max > 0
         and (token == "MANA" or (type(cur) == "number" and cur > 0))
-    local show = o.bars and not o.mini and (ns.db.platePower or o.pvpEnemy) and has   -- (PvP: always, need to know)
+    local show = o.bars and not o.mini and not o.compact and (ns.db.platePower or o.pvpEnemy) and has   -- (PvP: always, need to know)
     if show then
         o.power:SetColor(unpack(C.power[token or ""] or C.power.MANA))
         o.power:SetValues(cur, max, instant)
@@ -506,12 +512,14 @@ local function UpdateInfo(o)
     local pvp = NP.InPvP() and ns.Yes(isPlayer)
     o.pvpAlly = pvp and not o.hostile or false                          -- (PvP: your side, a slim green bar)
     o.pvpEnemy = pvp and o.hostile or false                             -- (and the other, the need-to-know)
+    o.player = ns.Yes(isPlayer)
+    o.compact = NP.Compact(o)                                           -- (a crowd: level, class, first name)
     -- the name first: if anything below fails, the plate still says who it is (never an empty or stale name)
-    local name = FullName(unit, pvp)
+    local name = o.compact and NP.FirstName(unit) or FullName(unit, pvp)
     SetName(o.name, name)
-    o.mini = (ns.db.plateMini and not isPlayer and NP.IsMinor(unit, kind) and true) or o.pvpAlly or false
+    o.mini = (ns.db.plateMini and not isPlayer and NP.IsMinor(unit, kind, o.hostile) and true) or o.pvpAlly or false
     local size = NP.Size()
-    local width = W * NP.SIZE_W[size] * (o.mini and MINI_BAR or 1)
+    local width = W * NP.SIZE_W[size] * ((o.mini or o.compact) and MINI_BAR or 1)
     o.health:SetBarWidth(width)
     -- (the compact style narrows a plate, its height stays: only the size chosen sets that)
     local height = math.max(3, math.floor(H * NP.SIZE_H[tonumber(ns.db.plateSize) or 2] + 0.5))
@@ -547,7 +555,7 @@ local function UpdateInfo(o)
     ns.SecretClassIcon(o, o.name, unit, ns.db.plateClassIcons and ns.Yes(isPlayer) and not o.mini,
         o.bars and o.health or nil)
     ns.FactionEdge(o.health, fcolor)                                    -- (the name keeps its colours)
-    local sub = ns.db.plateSubtitles and not o.mini and not pvp and Subtitle(unit) or nil   -- (PvP: no guilds)
+    local sub = ns.db.plateSubtitles and not o.mini and not o.compact and not pvp and Subtitle(unit) or nil   -- (PvP, crowds: no guilds)
     if sub then
         o.sub:SetText(isPlayer and ("<" .. sub .. ">") or sub)
         o.sub:Show()
@@ -1065,10 +1073,74 @@ function NP.Waits(o)
     return not Pointed(o.unit)
 end
 
+---------------------------------------------------------------------------
+-- Crowds. In a capital city, or where many players gather out in the world (a world boss, a summoning stone, a
+-- busy town), plates of every player in full (level, class, title, full name, guild) heap up into a wall of text.
+-- There the other players' plates go compact, as raid frames do: level, class icon and first name, the other
+-- faction's badge, and a slim bar while they fight. The one you target or point at shows in full.
+-- Dungeons, raids and battlegrounds are left out: inside, the game draws friendly plates itself, and a
+-- battleground has its own crowd look (above). Nothing of the game's own settings is changed for this: the
+-- plates are smaller and say less, which is what clears the heap (the game's stacking would only spread it up
+-- the screen).
+---------------------------------------------------------------------------
+-- The capitals, by the game's map: Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus, the Undercity
+NP.CAPITALS = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457] = true, [1458] = true }
+NP.CROWD_FROM, NP.CROWD_UNTIL = 10, 6       -- players' plates on screen: a crowd from this many, until below that
+local COMPACT_SCALE, COMPACT_ALPHA = 0.85, 0.85
+
+-- In a capital: resting (the whole city is a rest area), on its map or one of its own
+function NP.InCapital()
+    if not (IsResting and ns.Yes(IsResting())) then return false end
+    if not (C_Map and C_Map.GetBestMapForUnit) then return false end
+    local ok, map = pcall(C_Map.GetBestMapForUnit, "player")
+    map = ok and tonumber(ns.Plain(map)) or nil
+    for _ = 1, 3 do
+        if not map then return false end
+        if NP.CAPITALS[map] then return true end
+        local okI, info = pcall(C_Map.GetMapInfo or function() end, map)
+        map = okI and type(info) == "table" and tonumber(ns.Plain(info.parentMapID)) or nil
+    end
+    return false
+end
+
+-- Other players' plates we draw (friends: an enemy player is never made compact)
+function NP.Players()
+    local n = 0
+    for _, o in pairs(NP.plates) do
+        if o.player and not o.hostile then n = n + 1 end
+    end
+    return n
+end
+
+-- Is this a crowd? was: it was one a moment ago (it stays one until clearly thinner, so plates do not flicker
+-- between the two looks as people come and go)
+function NP.CrowdNow(db, was)
+    if not db.plateCrowd or NP.InPvP() or NP.Inside() then return false end
+    if NP.InCapital() then return true end
+    return NP.Players() >= (was and NP.CROWD_UNTIL or NP.CROWD_FROM)
+end
+
+-- Compact, this plate? A friendly player's, in a crowd, unless it is the one you target or point at
+function NP.Compact(o)
+    if not (NP.crowd and o.player and not o.hostile and not o.pvpAlly and o.unit) then return false end
+    return not (ns.IsTarget(o.unit) or Pointed(o.unit))
+end
+
+-- The first name alone: no title, last name or realm (a name the game keeps secret is shown as it is)
+function NP.FirstName(unit)
+    local ok, first = pcall(UnitName, unit)
+    if not ok or ns.IsSecret(first) or not Text(first) then return FullName(unit, true) end
+    return first:match("^([^%-]+)%-") or first
+end
+
 function UpdateTarget(o)
+    if NP.Compact(o) ~= (o.compact or false) then        -- pointed at, or no longer: the other look
+        UpdateInfo(o)                                     -- (which comes back here, settled)
+        return
+    end
     local isTarget = ns.IsTarget(o.unit)
     local any = UnitExists("target")
-    o:SetScale((o.mini and MINI_SCALE or 1) * (isTarget and TARGET_SCALE or 1))
+    o:SetScale((o.mini and MINI_SCALE or o.compact and COMPACT_SCALE or 1) * (isTarget and TARGET_SCALE or 1))
     -- your target's name is on the target frame already: its plate may leave it out
     if not o.spawn then
         local a = NP.NameAlpha(o)
@@ -1076,7 +1148,9 @@ function UpdateTarget(o)
         o.sub:SetAlpha(a)
     end
     o.waiting = NP.Waits(o)
-    if o.waiting then o:SetAlpha(0) else o:SetAlpha((isTarget or not any) and 1 or OTHER_ALPHA) end
+    if o.waiting then o:SetAlpha(0)
+    elseif o.compact then o:SetAlpha(COMPACT_ALPHA)                -- (a step back: the one pointed at stands out)
+    else o:SetAlpha((isTarget or not any) and 1 or OTHER_ALPHA) end
     if o.service then o.service:SetAlpha(1) end    -- (steady too, and still saying what it is while the plate waits)
     if isTarget and o.bars then o.edge:Show() else o.edge:Hide() end
 end
@@ -1088,6 +1162,16 @@ local function Full(o)
     ns.PlateStates:Quest(o)
 end
 NP.Full = Full
+
+-- A crowd begun or over: every plate in its new look (true when it changed)
+function NP:Crowd()
+    local now = NP.CrowdNow(ns.db, self.crowd) and true or false
+    if now == (self.crowd or false) then return false end
+    self.crowd = now
+    ns.Note("plates: %s", now and "a crowd here, other players' plates compact" or "no crowd, plates in full")
+    for _, o in pairs(self.plates) do Full(o) end
+    return true
+end
 
 -- Do we style this unit's plate? Enemies always; friends unless they are left to the game (the option)
 function NP.Ours(unit)
@@ -1176,6 +1260,7 @@ end
 
 function NP:Refresh()
     self:Resync()                                -- friends handed to the game, or taken back
+    self.crowd = NP.CrowdNow(ns.db, self.crowd) and true or false     -- (the switch for crowds may have changed)
     for _, o in pairs(self.plates) do Full(o) end
 end
 
@@ -1193,6 +1278,7 @@ function NP.Report()
         yes(NP.Inside()), yes(NP.kept), yes(NP.fighting), tostring(cvar), tostring(cvar and GetCVar(cvar)),
         #changed > 0 and table.concat(changed, ", ") or "nothing")
     local settings = NP.Settings()
+    rows[#rows + 1] = ("a crowd: %s (in a capital: %s, players' plates: %d)"):format(yes(NP.crowd), yes(NP.InCapital()), NP.Players())
     rows[#rows + 1] = "the game's nameplate settings: " .. (#settings > 0 and table.concat(settings, ", ") or "not listed by this client")
     -- plates the game keeps to itself (friends in a dungeon) are only listed when asked for by name
     local hidden, total = 0, 0
@@ -1265,10 +1351,10 @@ local OnUpdate = ns.Protect(function(_, dt)
     since, sinceSync = since + dt, sinceSync + dt
     if since < LOOK_EVERY then return end
     since = 0
-    if sinceSync >= 1 then sinceSync = 0; NP:Resync() end
+    if sinceSync >= 1 then sinceSync = 0; NP:Resync(); NP:Crowd() end   -- (a city, a crowd: by the second)
     for _, o in pairs(NP.plates) do
         if WantsBars(o) ~= o.bars then Full(o) else UpdateAuras(o) end
-        if ns.db.plateHoverNPC and not o.hostile then UpdateTarget(o) end   -- pointing away has no event
+        if (ns.db.plateHoverNPC or NP.crowd) and not o.hostile then UpdateTarget(o) end   -- pointing away has no event
     end
 end)
 
@@ -1299,6 +1385,7 @@ function NP:Apply(run)
         events:UnregisterAllEvents()
         events:SetScript("OnEvent", nil)
         events:SetScript("OnUpdate", nil)
+        self.crowd = false
         local units = {}
         for unit in pairs(self.plates) do units[#units + 1] = unit end
         for _, unit in ipairs(units) do self:Remove(unit) end
@@ -1452,13 +1539,18 @@ function NP.VeilApply()
     ns.db.plateVeilWas = ns.db.plateVeilWas or {}
     local was = ns.db.plateVeilWas
     if next(NP.veils) then
+        -- all read first, then all set: some of these switches carry others with them (on this client
+        -- nameplateShowFriends turns friendly NPCs' plates off too), and one read after another was set would
+        -- be taken for off already, and never set back
+        local set = {}
         for _, cvar in ipairs(NP.VEIL) do
             local now = GetCVar(cvar)
             if now ~= nil and not was[cvar] and now ~= "0" then
                 was[cvar] = { was = now, set = "0" }
-                SetCVar(cvar, "0")
+                set[#set + 1] = cvar
             end
         end
+        for _, cvar in ipairs(set) do SetCVar(cvar, "0") end
     else
         for cvar, rec in pairs(was) do
             if GetCVar(cvar) == rec.set then SetCVar(cvar, rec.was) end      -- (changed by hand meanwhile: left)
@@ -1466,6 +1558,19 @@ function NP.VeilApply()
         end
     end
 end
+-- Once: friendly NPCs' plates given back where the veil above left them off (it read them after a switch that
+-- carries them had been set, and so never set them back). Only while nothing is veiled, never in a fight.
+NP.NPC_PLATES = "nameplateShowFriendlyNPCs"
+function NP.MendNpcPlates()
+    if not (ns.db and GetCVar and SetCVar) or ns.db.plateNpcsMended then return false end
+    if InCombatLockdown() or next(NP.veils) or next(ns.db.plateVeilWas or {}) then return false end
+    ns.db.plateNpcsMended = true
+    if GetCVar(NP.NPC_PLATES) ~= "0" then return false end
+    SetCVar(NP.NPC_PLATES, "1")
+    ns.Note("plates: friendly NPCs' plates were left off by a flight or camp fire scene; switched back on, once")
+    return true
+end
+
 function ns.Veil(who, on)
     local before = NP.veils[who] and true or false
     NP.veils[who] = on and true or nil
@@ -1492,6 +1597,7 @@ inside:SetScript("OnEvent", ns.Protect(function(_, event, unit)
     if event == "PLAYER_ENTERING_WORLD" or (event == "PLAYER_REGEN_ENABLED" and NP.veilLater) then
         NP.VeilApply()                                   -- (as they were, if the game went away mid-film)
     end
+    if event == "PLAYER_ENTERING_WORLD" then NP.MendNpcPlates() end
     if event == "PLAYER_ENTERING_WORLD" then
         NP.kept = false                                 -- somewhere new: not known yet
     elseif event == "FORBIDDEN_NAME_PLATE_UNIT_ADDED" then

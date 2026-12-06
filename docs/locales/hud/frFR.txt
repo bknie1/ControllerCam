@@ -57,7 +57,7 @@ avec une canne à pêche en main: les poissons de l'eau où vous vous tenez (ceu
 Récit : des personnages dans les fenêtres
 chaque fenêtre que le HUD améliore a quelqu'un pour vous aider, avec son portrait et une courte phrase sur ce que vous avez sous les yeux et pourquoi : vous-même devant vos sacs et au bord de l'eau, le marchand, le banquier, le maître de poste, le maître de vol, le Courtier à l'hôtel des ventes et le Mentor à votre métier ; désactivé : les fenêtres restent sobres et silencieuses
 Les histoires dont votre personnage se souvient
-votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée lui revient, traverse l'écran et laisse une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Un combat écarte l'histoire, qui reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée
+votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée lui revient, traverse l'écran et laisse une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Un combat écarte l'histoire, qui reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée. Maintenez la croix directionnelle vers la droite pour en passer une
 Temps de lecture
 combien de temps ce que ton personnage dit et pense et les histoires restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
 Dégager l'écran pour les histoires
@@ -237,6 +237,9 @@ Sac
 Banque
 Vous
 aucune
+Inventaire
+et %d de plus
+Total
 La banque de ce client ne peut pas être triée d'ici.
 Ce client n'a pas de tri des sacs.
 Banque triée.
@@ -272,6 +275,8 @@ Garder
 à l'instant
 il y a %d heures
 il y a %d jours
+%s en %d jours
+bas %s, haut %s
 Marchand
 Recettes
 Vente
@@ -289,11 +294,16 @@ Fabriquer %s n'en vaut pas la peine : %s l'unité contre %s tel quel
 %s se vend %s à l'hôtel des ventes ; les autres matériaux coûtent %s
 %s se vend %s à l'hôtel des ventes
 ces prix datent de %d jours
-Recommandation
+vous l'avez marqué comme camelote
+les objets gris se vendent rarement aux enchères
+l'hôtel des ventes rapporterait à peine plus
+aucun meilleur usage connu
 Équiper
+Désenchanter
+Fabriquer
+Recommandation
 Quête
 mieux que ce que vous portez
-Désenchanter
 %s pour %s
 ce qu'il donne fait encore monter une compétence
 transformé en %s
@@ -350,10 +360,8 @@ pourrait rapporter %s à l'hôtel des ventes
 Vendre aux enchères
 aucun prix lu pour l'instant
 Vendre à un marchand
-Fabriquer
 un objet de collection : gardez-le si vous le voulez
 rien n'indique que vous en ayez besoin
-vous l'avez marqué comme camelote
 il n'y a que les vôtres: au prix des vôtres, jamais en dessous
 5% en dessous du plus bas, pour une vente rapide
 le marché est exceptionnellement bas aujourd'hui : prix proche de l'habituel, pour attendre les acheteurs
@@ -389,6 +397,7 @@ Pêche
 %s en a besoin maintenant (%s est à %d), pour %s
 %s en a besoin à partir de %d (vous êtes à %d), pour %s
 %s en a besoin à partir de %d (%s est à %d), pour %s
+%s : %s (%d, maintenant %d)
 %s pièce
 Fabrique: %s
 Garder ce dont vos métiers ont encore besoin
@@ -1629,7 +1638,6 @@ Ce personnage n'est pas encore venu ici. Vos autres personnages ont trouvé ce q
 Créatures ici : niveau %d
 Créatures ici : niveau %d à %d
 Tâches accomplies ici : %d
-et %d de plus
 Vit ici : %s
 Récolté ici : %s
 Poissons pêchés ici : %d
@@ -2031,6 +2039,8 @@ Encore à acheter
 Demande %s, à acheter à l’hôtel des ventes : pour monter avec de l’argent à dépenser.
 Long à farmer : %s. Peu de dépeçages donnent une peau.
 Environ %s de composants à acheter.
+Garde chaque %s que tu fabriques, et fabriques-en %d de plus : %s à %d en a besoin.
+Garde chaque %s que tu fabriques : %s à %d en a besoin.
 Ouvrez la fenêtre d'un métier et je jetterai un œil à vos recettes.
 C'est le plafond, %d. Un maître a le rang suivant pour vous.
 Plus rien à apprendre à %d. Allez voir un maître pour le rang suivant.
@@ -2092,6 +2102,7 @@ Achetez-le à l'hôtel des ventes (%s pièce la dernière fois).
 Achetez-le à l'hôtel des ventes.
 Chaque fabrication demande :
 Chacun
+Ça donne encore un point de temps en temps, alors fabrique-le maintenant : %s en a besoin.
 Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.
 Les guides montent cette étape en récoltant %s.
 %s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.
@@ -2109,6 +2120,8 @@ Plan de progression
 ou
 Récolter %s
 jusqu'à x%d
+à garder, plus %d, pour %s (%d)
+à garder pour %s (%d)
 jusqu'à %d
 Clique sur une entrée pour la farmer.
 Tout farmer
@@ -2206,6 +2219,8 @@ PNJ amicaux seulement quand pointés
 les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle
 Noms sur les objets avec lesquels vous pouvez interagir
 un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : ils restent sans nom, l'invite du jeu dit déjà ce qu'ils sont)
+Plaques de joueurs compactes dans la foule
+dans une capitale, ou là où beaucoup de joueurs se rassemblent dans le monde, les plaques des autres joueurs n'affichent que le niveau, l'icône de classe et le prénom, avec une barre fine pendant qu'ils combattent, pour qu'une place bondée reste lisible ; celui que vous ciblez ou pointez s'affiche en entier (en donjon et en raid, le jeu dessine lui-même les plaques amicales)
 Mini-plaques
 les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre: une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom; l'option du jeu décide s'ils ont une barre)
 Barres de nom du groupe en donjon: noms seuls

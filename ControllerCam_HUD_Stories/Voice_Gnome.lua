@@ -161,7 +161,7 @@ S.Voice("Gnome", {
             "The tram would cover this distance in the time it takes to eat an apple. Is the long way better for seeing things, or only longer?",
             "Ruts show where every cart before has gone. A road keeps its own records, for anyone who can read them.",
             "A beast needs feeding and a machine needs oiling. Which is really less trouble on a long road?",
-            "Milestones, bridges, drains. Somebody maintains all this, or once did. Do they ever get thanked?",
+            { "Milestones, bridges, drains. Somebody maintains all this, or once did. Do they ever get thanked?", lands = "Eastern" },
             "It takes about a mile for the mind to stop making lists. What does it do after that?",
             "A road is built once and mended for ever. Which stage is this one in, and who is doing the mending?",
             "The hills change faster than the road does. What would this journey look like drawn on a single sheet?",

@@ -302,38 +302,49 @@ function I.Lines(id)
     return lines
 end
 
--- The same, in one line for the panel under a tooltip: "You: Bag x26  Bank x40  ·  Sol x10, Ana x4" (your
--- other characters by name, the most first, two of them and how many more); nil when none of yours hold any
+-- The same, for the panel under a tooltip, in the user's own layout (2026-12-06):
+--   Inventory: 26 (Bank: 40) [66]
+--    - Hetkani 14            (your other characters, the most first, a little smaller)
+--   Total: 80
+-- Nil when none of yours hold any. Your other characters: five at most, then how many more.
 local GREY = "|cff9aa3b5"
+I.MOST_OTHERS = 5
 function I.Short(id)
     local all = ns.db and ns.db.inventory
     if not all or not id then return nil end
     local me = Me()
     local mine = me and all[me]
     local bags, bank = mine and mine.bags[id] or 0, mine and mine.bank[id] or 0
-    local others = {}
+    local others, total = {}, bags + bank
     for who, rec in pairs(all) do
         local n = who ~= me and ((rec.bags[id] or 0) + (rec.bank[id] or 0)) or 0
-        if n > 0 then others[#others + 1] = { who = who, rec = rec, n = n } end
+        if n > 0 then others[#others + 1] = { who = who, rec = rec, n = n }; total = total + n end
     end
-    if bags + bank == 0 and #others == 0 then return nil end
+    if total == 0 then return nil end
     table.sort(others, function(a, b) if a.n ~= b.n then return a.n > b.n end return a.who < b.who end)
-    local names = {}
-    for i = 1, math.min(2, #others) do
-        names[i] = ClassName(others[i].who, others[i].rec.class) .. " x" .. others[i].n
+    local text
+    if bags + bank == 0 then text = GREY .. L["none"] .. "|r"
+    elseif bank == 0 then text = BAG .. bags .. "|r"
+    else
+        text = BAG .. bags .. "|r " .. GREY .. "(" .. L["Bank"] .. ":|r " .. BANK .. bank .. "|r" .. GREY .. ")|r"
+            .. " " .. GREY .. "[|r" .. (bags + bank) .. GREY .. "]|r"
     end
-    local text = bags + bank > 0 and Where(bags, bank) or (GREY .. L["none"] .. "|r")
-    if #others > 2 then
-        text = text .. GREY .. "  ·  |r" .. L["%s and %d more"]:format(table.concat(names, ", "), #others - 2)
-    elseif #others > 0 then
-        text = text .. GREY .. "  ·  |r" .. table.concat(names, ", ")
+    local lines = { { GREY .. L["Inventory"] .. ":|r " .. text } }
+    for i = 1, math.min(I.MOST_OTHERS, #others) do
+        local o = others[i]
+        lines[#lines + 1] = { GREY .. " - |r" .. ClassName(o.who, o.rec.class) .. " " .. o.n, small = true }
     end
-    return { GREY .. L["You"] .. ":|r " .. text }
+    if #others > I.MOST_OTHERS then
+        lines[#lines + 1] = { GREY .. " - " .. L["and %d more"]:format(#others - I.MOST_OTHERS) .. "|r", small = true }
+    end
+    if #others > 0 then lines[#lines + 1] = { GREY .. L["Total"] .. ":|r " .. SUM .. total .. "|r" } end
+    return lines
 end
 
 -- (they hang under the tooltip on a panel of ours, Tooltip.lua: nothing is added to the game's tooltip). In this
--- order: the advice, its word first (what to do with it, at a glance); then the facts, a line each (the prices,
--- its look, how many you hold); then what its stats are worth to you, where they did not fit beside its lines.
+-- order: the advice, its word first (what to do with it, at a glance), with the auction line; then the facts, a
+-- line each (what a merchant asks, its look); how many you and your other characters hold; what its stats are
+-- worth to you, where they did not fit beside its lines; and the price's last visits, a graph across the bottom.
 local function OnItem(tooltip, data)
     if not tooltip or not (ns.Tooltip and ns.Tooltip.Annex) then return end
     local id = data and data.id
@@ -342,9 +353,10 @@ local function OnItem(tooltip, data)
     local okN, name = pcall(tooltip.GetName, tooltip)
     name = okN and ns.Plain(name)
     local comparing = type(name) == "string" and name:find("ShoppingTooltip", 1, true) ~= nil
+    local graph
     if I.active and id and not ns.IsSecret(id) and not comparing then
         local prices, advice = {}, {}
-        if ns.Market then prices, advice = ns.Market.TipLines(id, tooltip) end      -- what it costs, what it is worth
+        if ns.Market then prices, advice, graph = ns.Market.TipLines(id, tooltip) end   -- what it costs, is worth
         local function part(list)                                                  -- (a small gap between parts)
             if #list == 0 then return end
             if #lines > 0 then lines[#lines + 1] = { "" } end
@@ -356,11 +368,17 @@ local function OnItem(tooltip, data)
         if ns.TransmogSets then                                                    -- its look: in your collection yet?
             for _, l in ipairs(ns.TransmogSets.TipLines(data)) do facts[#facts + 1] = l end
         end
-        local held = ns.db.invTotals and I.Short(id)                               -- how many you have, and where
-        if held then facts[#facts + 1] = held end
         part(facts)
+        part(ns.db.invTotals and I.Short(id) or {})                                -- how many you have, and where
         part(ns.Stats and ns.Stats.Lines(tooltip) or {})                           -- what its stats are worth to you
+        if graph then                                                              -- the price's last visits, last,
+            lines[#lines + 1] = { graph = graph }
+            local change, range = ns.Market.GraphWords(id, #graph)                 -- with its figures, small, under it
+            if change then lines[#lines + 1] = { change, range, small = true } end
+        end
     end
+    -- an item in a vendor's, bag's, bank's or auction house's window: its tooltip beside the window, not over it
+    if I.active and not comparing and ns.Tooltip.Beside then ns.Tooltip.Beside(tooltip) end
     ns.Tooltip.Annex(tooltip, lines)
 end
 

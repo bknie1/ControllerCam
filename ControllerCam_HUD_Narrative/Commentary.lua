@@ -80,6 +80,7 @@ local function Clean(old)
                              bosses = type(c.bosses) == "table" and c.bosses or {},
                              quests = type(c.quests) == "table" and c.quests or {},
                              visits = type(c.visits) == "table" and c.visits or {},
+                             titles = type(c.titles) == "table" and c.titles or {},
                              finds = tonumber(c.finds) }
         end
     end
@@ -103,6 +104,7 @@ function M.Mine()
     local key = name .. "-" .. realm
     if not chars[key] then chars[key] = { zones = {}, bosses = {}, quests = {}, visits = {} } end
     chars[key].visits = chars[key].visits or {}
+    chars[key].titles = chars[key].titles or {}            -- (quests handed in, by title: the zone they were in)
     return chars[key]
 end
 
@@ -707,6 +709,7 @@ function M.Quest(id)
     local title = (was and was.title) or (id and QuestTitle(id))
     local hard = (was and was.hard) or (id and IsHard(id))
     M.turning = nil
+    if title then M.Mine().titles[title] = zone end         -- (remembered for the thoughts on a flight: Flyover.lua)
     if not Ambient() then return false end
     if hard and title then return Road(M.Pick("hard", R.hard):format(title), M.Aloud("quest")) end
     if done % M.EVERY == 0 then

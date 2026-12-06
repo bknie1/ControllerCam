@@ -15,7 +15,9 @@
 -- do not know yet marked to learn. Without one, each point is taken from the recipe that costs least per point
 -- (auction prices where they are known). The game's own colour for a recipe you know wins over the guide: one it
 -- rates grey never teaches in the plan. Its stretch goes to your recipes that still do, and where a later step
--- needs what it makes, it is listed to make for that, without points.
+-- needs what it makes, it is listed to make for that, without points. And where a step's recipe makes what a
+-- later step uses (Coarse Grinding Stones, for the Patterned Bronze Bracers), it says to keep them and make the
+-- rest now, while they still give points, less what you hold (LV.Early).
 -- What it takes is broken down through what your characters can make: a Bronze Bar the plan needs, less the
 -- ones you hold, becomes Copper Bars and Tin Bars, and those Copper Ore and Tin Ore, less what you hold of each.
 -- What is still missing can be put on the farm list (Farm.lua) with one button. Each material says in a word how
@@ -1182,7 +1184,7 @@ function LV.GuideSteps(read, target)
     return steps, reach, gap, greys
 end
 
--- The grey recipes a later step needs something from: { rec, crafts, count, wants = what it is for, before = the
+-- The recipes a later step needs something from (LV.Helpers): { rec, crafts, count, wants = what it is for, before = the
 -- step that needs it first (nil when it is for something made on the way) }
 function LV.Makes(plan, greys)
     local out, seen = {}, {}
@@ -1199,6 +1201,84 @@ function LV.Makes(plan, greys)
             if not m.wants and plan.via[rec.p] then m.wants = ItemNameFor(plan.via[rec.p]) end
             if m.wants then out[#out + 1] = m end
         end
+    end
+    return out
+end
+
+-- A step whose recipe makes what a later step uses (grinding stones now, the bracers that take them later):
+-- what it makes for points is kept for that, and the rest is made now, while the recipe still gives points,
+-- less what you hold. step.early = { wants = the later recipe's name, at = the rank it starts, later = how many
+-- the later steps use, supply = how many this step makes anyway, more = how many more to make, crafts = the crafts
+-- for those }. Only the first step to make a thing gets it.
+function LV.Early(plan)
+    local seen = {}
+    for i, step in ipairs(plan.steps) do
+        local p = step.rec and step.rec.p
+        if p and not seen[p] then
+            seen[p] = true
+            local later, first = 0, nil
+            for j = i + 1, #plan.steps do
+                local after = plan.steps[j]
+                if after.rec and after.rec.p ~= p then
+                    for _, x in ipairs(after.rec.r or {}) do
+                        if x.id == p then
+                            later = later + x.n * (after.crafts or 0)
+                            first = first or after
+                        end
+                    end
+                end
+            end
+            if first and later > 0 then
+                local m = math.max(1, step.rec.m or 1)
+                local supply = (step.crafts or 0) * m
+                local more = math.max(0, later - supply - LV.Have(p))
+                local crafts = math.ceil(more / m - 1e-6)
+                step.early = { wants = first.rec.n, at = first.from, later = later, supply = supply,
+                               more = crafts * m, crafts = crafts }
+            end
+        end
+    end
+end
+
+-- The early stones in what the plan needs: their crafts' materials are added, and the stones the later steps
+-- ask for are taken off, as far as this step makes them (what is left is what you hold)
+local function EarlyNeeds(plan)
+    for _, step in ipairs(plan.steps) do
+        local e = step.early
+        if e then
+            local p = step.rec.p
+            for _, x in ipairs(step.rec.r or {}) do
+                plan.need[x.id] = (plan.need[x.id] or 0) + e.crafts * x.n
+            end
+            local made = math.min(e.later, e.supply + e.more)
+            plan.need[p] = math.max(0, (plan.need[p] or 0) - made)
+            if plan.need[p] == 0 then plan.need[p] = nil end
+        end
+    end
+end
+
+-- The early stones of a step, in a sentence that says why (nil: none)
+function LV.EarlyWords(step)
+    local e = step and step.early
+    if not e then return nil end
+    local name = ItemNameFor(step.rec.p)
+    if e.more > 0 then
+        return L["Keep every %s you make, and make %d more: %s at %d uses them."]:format(name, e.more, e.wants, e.at)
+    end
+    return L["Keep every %s you make: %s at %d uses them."]:format(name, e.wants, e.at)
+end
+
+-- What may be made for a later step (LV.Makes): the guide's recipes gone grey, and your recipes that still teach
+-- (a grinding stone gone green) whose product no step of the plan makes: made now, they may still give a point.
+-- Your other grey ones are left to the list of what is still needed ("made from Heavy Stone")
+function LV.Helpers(read, plan, greys)
+    local out, stepped = {}, {}
+    for _, rec in ipairs(greys or {}) do out[#out + 1] = rec end
+    for _, step in ipairs(plan.steps) do
+        if step.rec and step.rec.p then stepped[step.rec.p] = true end
+    end
+    for _, rec in ipairs(read and read.list or {}) do
+        if (rec.c or 0) >= 1 and rec.p and not stepped[rec.p] then out[#out + 1] = rec end
     end
     return out
 end
@@ -1231,8 +1311,10 @@ function LV.Plan(read, target)
             plan.need[x.id] = (plan.need[x.id] or 0) + step.crafts * x.n
         end
     end
+    LV.Early(plan)
+    EarlyNeeds(plan)
     plan.raw, plan.total, plan.made, plan.via = LV.Breakdown(plan.need)
-    plan.makes = LV.Makes(plan, greys)
+    plan.makes = LV.Makes(plan, LV.Helpers(read, plan, greys))
     plan.next, plan.nextAt = LV.NextRecipe(read)
     return plan
 end
@@ -1402,7 +1484,11 @@ function LV.Words(plan)
         kind = "alt"                  -- (one that needs buying at auction is not put forward as a choice here)
     else kind = "go" end
     if kind == "short" and not plan.short then return Say("capped", plan) end
-    return Say(kind, plan, first)
+    local text = Say(kind, plan, first)
+    -- what the first step makes, a later one uses: said now, while the stones still give points
+    local early = (kind == "go" or kind == "alt" or kind == "learn" or kind == "green") and LV.EarlyWords(first)
+    if early then text = text .. " " .. early end
+    return text
 end
 
 local function Build()
@@ -1522,15 +1608,19 @@ end
 local function Entries(plan, read)
     local out = {}
     if not plan then return out end
+    local function Now(m) return (m.rec.c or 0) >= 1 end              -- (it still teaches: made now, first)
+    for _, m in ipairs(plan.makes or {}) do
+        if Now(m) then out[#out + 1] = { mat = m } end
+    end
     for _, step in ipairs(plan.steps) do
         for _, m in ipairs(plan.makes or {}) do                       -- (a grey recipe this step needs first)
-            if m.before == step then out[#out + 1] = { mat = m } end
+            if m.before == step and not Now(m) then out[#out + 1] = { mat = m } end
         end
         out[#out + 1] = { step = step }
         for _, alt in ipairs(step.alts or {}) do out[#out + 1] = { alt = alt, step = step } end    -- the guides' others
     end
     for _, m in ipairs(plan.makes or {}) do
-        if not m.before then out[#out + 1] = { mat = m } end
+        if not m.before and not Now(m) then out[#out + 1] = { mat = m } end
     end
     local wanted = LV.Wanted(plan)
     if #wanted > 0 then out[#out + 1] = { head = L["Still needed to reach %d, at most:"]:format(plan.target) } end
@@ -1687,6 +1777,9 @@ local function Detail(plan, e)
     end
     if e.mat then
         local lead, materials = Reagents(e.mat.rec, e.mat.crafts)
+        if (e.mat.rec.c or 0) >= 1 then
+            return { lead, materials, L["It still gives a point now and then, so make it now: %s uses it."]:format(e.mat.wants) }
+        end
         return { lead, materials, L["Grey for you now, so it gives no skill points. Make it for %s."]:format(e.mat.wants) }
     end
     if e.alt and e.alt.gather then
@@ -1700,7 +1793,9 @@ local function Detail(plan, e)
         return { L["The guides level this stretch by gathering %s."]:format(ItemName(e.step.gather)) }
     end
     if e.step then
-        return Craft(e.step.rec, e.step.crafts, e.step.cost, e.step.learn)
+        local early = e.step.early
+        return Craft(e.step.rec, e.step.crafts + (early and early.crafts or 0), e.step.cost, e.step.learn,
+            LV.EarlyWords(e.step))
     end
     if e.id then
         local have = LV.Have(e.id)
@@ -1866,6 +1961,12 @@ function LV:Refresh()
                 if e.step.learn then
                     text = LV.Unowned(plan, e.step.rec, e.step.learn) .. " " .. text
                         .. WhereLine(plan, e.step.rec, e.step.learn)
+                end
+                local early = e.step.early
+                if early then                             -- (kept for a later step, and how many more to make)
+                    text = text .. "\n|cff8fd0ff" .. (early.more > 0
+                        and L["keep them, and %d more, for %s (%d)"]:format(early.more, early.wants, early.at)
+                        or L["keep them for %s (%d)"]:format(early.wants, early.at)) .. "|r"
                 end
                 r.text:SetText(text)
                 r.right:SetText(("%d-%d"):format(e.step.from, e.step.to))

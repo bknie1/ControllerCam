@@ -387,6 +387,31 @@ def quest_talk():
     return c.save("quest-talk")
 
 
+def market():
+    """The Market tab at the auction house: the bag list with the broker's advice, one item's prices beside it, the
+    tooltip over the scene. The callouts sit in the empty parts of the window and the room to its right."""
+    src = shot("market-broker.webp")
+    base = grade(src, vig=0.45, title=(1000, 150, 0.85), foot=1000, foot_k=0.8)
+    base = hide(base, [(36, 884, 612, 1046),             # the chat: another player's name and guild talk
+                       (40, 857, 74, 890), (368, 860, 398, 890),   # its first line, seen between the tabs
+                       (506, 858, 612, 890),
+                       (0, 372, 40, 402),                # part of a name at the left edge
+                       (1092, 654, 1272, 670)],          # a nameplate under the price window
+                feather=8)
+    base = dim(base, [(1640, 466, 1990, 540)], k=0.4)  # the quest list, not the point here
+    c = Canvas(base)
+    small = font("segoeuib.ttf", 22)
+    c.callout((1872, 428), (1560, 570), "PRICES IN EVERY TOOLTIP", "top", small)
+    c.callout((1495, 345), (1560, 660), "30 DAYS OF PRICES", "left", small)
+    c.callout((1478, 566), (1560, 750), "HOW LIKELY IT SELLS, AND WHY", "left", small)
+    c.callout((386, 737), (520, 662), "KEEPS WHAT YOUR SKILLS NEED", "left", small)
+    c.callout((520, 870), (60, 912), "ITS OWN TAB IN THE AUCTION HOUSE", "right", small)
+    c.callout((806, 826), (300, 976), "EVERY ACTION ON A BUTTON", "right", small)
+    c.title("Market", "What to sell, where it pays, and why", compact=True)
+    c.footer(["Reads every price in one visit", "Profit after the house's cut"])
+    return c.save("market")
+
+
 def flight_game():
     """The game on a long flight: the lane over the scene, a rider just netted."""
     src = shot("flight-game.webp")
@@ -465,7 +490,7 @@ def field_guide():
     return c.save("field-guide")
 
 
-IMAGES = [camera, hud, stories, quest_talk, flight_game, mentor, field_guide]
+IMAGES = [camera, hud, stories, quest_talk, market, flight_game, mentor, field_guide]
 NUMBER = 0
 
 

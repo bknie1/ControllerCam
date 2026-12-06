@@ -175,38 +175,93 @@ end
 ---------------------------------------------------------------------------
 -- Lines: out loud, thoughts, and thoughts about a place
 ---------------------------------------------------------------------------
--- Your lines for an occasion, or nil: part = "said" or "thought". Your people's, then your class's (for anyone
--- of it, and for your people as it), together: worked out once, the same table after
+-- A thought of the road or the air can be kept to the lands it describes: { "line", lands = name or map number }.
+-- A Forsaken's old kingdom has roads nobody mends; Stormwind's are patrolled and milestoned; living farm country has
+-- hedges, gates and sheep; kodo walk only Kalimdor. Ridden or flown anywhere else, such a line is not thought.
+-- (Thoughts only: the lines said out loud are the commentary's too, and stay plain.)
+S.LANDS = {
+    Lordaeron = { 1416, 1417, 1420, 1421, 1422, 1423, 1424 },     -- the fallen kingdom: Alterac to the Plaguelands
+    Stormwind = { 1429, 1431, 1433, 1436 },                       -- Elwynn, Duskwood, Redridge, Westfall
+    Farms = { 1417, 1424, 1429, 1432, 1433, 1436 },               -- farms still worked: Arathi, Hillsbrad, Elwynn,
+                                                                  -- Loch Modan, Redridge, Westfall
+    Eastern = { 1416, 1417, 1418, 1419, 1420, 1421, 1422, 1423, 1424, 1425, 1426, 1427, 1428, 1429, 1430, 1431,
+                1432, 1433, 1434, 1435, 1436, 1437, 1453, 1455, 1458 },
+    Kalimdor = { 1411, 1412, 1413, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450,
+                 1451, 1452, 1454, 1456, 1457 },
+}
+local landSets = {}
+local function InLands(lands, map)
+    if type(lands) == "number" then return lands == map end
+    local set = landSets[lands]
+    if not set then
+        set = {}
+        for _, m in ipairs(type(S.LANDS[lands]) == "table" and S.LANDS[lands] or {}) do set[m] = true end
+        landSets[lands] = set
+    end
+    return map ~= nil and set[map] == true
+end
+
+-- A line as written, where you are (map number): its text when it may be thought there, or nil
+function S.Fits(line, map)
+    if type(line) == "string" then return line end
+    if type(line) ~= "table" or type(line[1]) ~= "string" then return nil end
+    if line.lands ~= nil and not InLands(line.lands, map) then return nil end
+    return line[1]
+end
+
+-- Your lines for an occasion, and the key they are chosen by: part = "said" or "thought". Your people's, then
+-- your class's (for anyone of it, and for your people as it), together, less any kept to other lands: worked out
+-- once for each set of lands, the same table after
 S.pools = {}
-function S.Pool(part, occasion)
+local function PoolAndKey(part, occasion)
     if not S.On() then return nil end
     local race = N.Race()
     if not race then return nil end
     local key = part .. ":" .. occasion
+    local raw = S.pools["raw:" .. key]
+    if raw == nil then
+        raw = {}
+        local function Add(t)
+            local pool = type(t) == "table" and type(t[part]) == "table" and t[part][occasion]
+            if type(pool) == "table" then for _, line in ipairs(pool) do raw[#raw + 1] = line end end
+        end
+        Add(S.Own())
+        local class = S.classes[S.Class() or ""]
+        if class then
+            Add(class)
+            Add(type(class.races) == "table" and class.races[race] or nil)
+        end
+        S.pools["raw:" .. key] = raw
+    end
+    local map, fit = nil, {}                      -- (which of the lines kept to some lands fit here)
+    for i, line in ipairs(raw) do
+        if type(line) == "table" and line.lands ~= nil then
+            if map == nil then map = S.Where() or false end
+            if S.Fits(line, map or nil) then fit[#fit + 1] = i end
+        end
+    end
+    if #fit > 0 then key = key .. ":" .. table.concat(fit, ",") end
     local got = S.pools[key]
-    if got ~= nil then return got or nil end
-    local out = {}
-    local function Add(t)
-        local pool = type(t) == "table" and type(t[part]) == "table" and t[part][occasion]
-        if type(pool) == "table" then for _, line in ipairs(pool) do out[#out + 1] = line end end
+    if got == nil then
+        local out = {}
+        for _, line in ipairs(raw) do
+            local text = S.Fits(line, map or nil)
+            if text then out[#out + 1] = text end
+        end
+        got = #out > 0 and out or false
+        S.pools[key] = got
     end
-    Add(S.Own())
-    local class = S.classes[S.Class() or ""]
-    if class then
-        Add(class)
-        Add(type(class.races) == "table" and class.races[race] or nil)
-    end
-    S.pools[key] = #out > 0 and out or false
-    return S.pools[key] or nil
+    return got or nil, key
 end
+function S.Pool(part, occasion) return (PoolAndKey(part, occasion)) end
 function S.Said(occasion) return S.Pool("said", occasion) end
 
 -- One of them: none again until the others have had their turn (the commentary's own way of choosing)
 function S.Line(part, occasion)
-    local pool = S.Pool(part, occasion)
+    local pool, key = PoolAndKey(part, occasion)
     local C = ns.Commentary
     if not (pool and C) then return nil end
-    return C.Pick("stories:" .. part .. ":" .. occasion, pool)
+    return C.Pick("stories:" .. key, pool)
 end
 
 -- Where you are: the map's number, the zone's name and the smaller place's
@@ -379,12 +434,17 @@ function S.Exchange(occasion)
     return G.Play({ lines = lines, onDone = function() S.Told() end })
 end
 
+-- In a city or a town (rested there), or under a roof: the road's own lines (carts, milestones, travellers, rain)
+-- are out of place there; the place's own lines still fit
+local function InTown() return ns.Yes(Try(IsResting)) or ns.Yes(Try(IsIndoors)) end
+
 -- A passing thought on the commentary's card: of the place you ride through, or of the moment
 function S.Think(occasion)
     local C = ns.Commentary
     if not (C and C.On()) then return false end
     local thought, heard
-    local afoot = occasion == "ride" and not ns.Yes(Try(IsMounted))       -- (rehearsing: the road's lines are a rider's)
+    local afoot = occasion == "ride" and (not ns.Yes(Try(IsMounted))     -- (rehearsing: the road's lines are a rider's)
+        or InTown())                                                     -- (and the open road's, not a town's)
     if occasion == "ride" and (afoot or Roll() < S.PLACE) then thought, heard = S.PlaceLine() end
     if not afoot then thought = thought or S.Line("thought", occasion) end
     if not thought then return false end
@@ -468,6 +528,7 @@ function S.Step()
             local tale = S.PickTale(left and (left - S.LANDING) or S.FLIGHT_MOST, nil, true)
             if not (tale and S.Tell(tale, "flight")) then S.Exchange("flight") end   -- (no tale fits: a word)
         end
+        if S.Over and not G.Playing() then S.Over.Step(now, did) end   -- (now and then, the land below: Flyover.lua)
     elseif moment == "camp" then
         local CF = ns.Campfire
         local scene = CF.scene
@@ -548,6 +609,7 @@ S.REHEARSAL = {
                 THOUGHT_EVERY = { ride = 40, water = 60 }, SETTLE = 10, CAMP_TALE = 1, PLACE = 0.8 },
     commentary = { AMBIENT = 40, RETURN = 1, ARRIVE_ALOUD = 0.5, SUB_CHANCE = 1, SUB_EVERY = 30 },
     overheard = { ABOARD = 8, WAIT = 15 },                 -- (Overheard.lua: passengers talk sooner)
+    flyover = { CHANCE = 1, APART = 20, MOST = 8, SETTLE = 4, SETTLE_FROM = 10 },   -- (Flyover.lua: every zone)
 }
 S.LOG_MOST = 300
 
@@ -628,9 +690,11 @@ function S.Rehearse(on)
         Swap(S, S.REHEARSAL.stories, S.kept.stories)
         if C then Swap(C, S.REHEARSAL.commentary, S.kept.commentary) end
         if S.Overheard then S.kept.overheard = {}; Swap(S.Overheard, S.REHEARSAL.overheard, S.kept.overheard) end
+        if S.Over then S.kept.flyover = {}; Swap(S.Over, S.REHEARSAL.flyover, S.kept.flyover) end
     else
         for k, v in pairs(S.kept.stories) do S[k] = v end
         if S.Overheard and S.kept.overheard then for k, v in pairs(S.kept.overheard) do S.Overheard[k] = v end end
+        if S.Over and S.kept.flyover then for k, v in pairs(S.kept.flyover) do S.Over[k] = v end end
         if C then for k, v in pairs(S.kept.commentary) do C[k] = v end end
         S.kept = nil
     end
@@ -653,6 +717,7 @@ function S.Test(arg, msg)
         local C = ns.Commentary
         local line, heard = S.PlaceLine()
         if not (line and C and C.Say({ thought = line, rank = C.RANK.ROAD })) then
+            if S.Over and S.Over.Say(S.Where()) then return end  -- (none left: one of the land below, as from the air)
             ns.Say(L["Nothing more to think about this place for now."])
             return
         end
@@ -709,6 +774,7 @@ function S.Describe()
             or ("in %.0f s"):format((S.gap or 0) - (GetTime() - (S.lastStory or GetTime()))))
         .. (S.Overheard and ("; " .. S.Overheard.Describe()) or "")
         .. (S.ClassMoments and ("; " .. S.ClassMoments.Describe()) or "")
+        .. (S.Over and ("; " .. S.Over.Describe()) or "")
 end
 
 ns.RegisterModule("stories", S)

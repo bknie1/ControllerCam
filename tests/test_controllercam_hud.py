@@ -2267,7 +2267,7 @@ class Junk(unittest.TestCase):
         self.assertTrue(V.Upgrade(902, "INVTYPE_HAND"))         # item level 30 over the 20 you wear
         self.assertEqual(M.Verdict(902), "equip")
         lines = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(902).values()]
-        self.assertEqual(lines[0], "Equip")                     # the advice first, its word in gold
+        self.assertEqual(lines[0], "Equip: better than what you wear")   # the advice first, its word in gold
         self.assertFalse(V.Upgrade(901, "INVTYPE_FEET"))        # worse than yours: not worth wearing
         e.mock["items"][953] = T(id=953, name="Ring", quality=2, ilvl=20, price=100, loc="INVTYPE_FINGER",
                                  **{"class": 4})
@@ -2345,6 +2345,36 @@ class Campfire(unittest.TestCase):
         self.assertEqual(e2.mock.cvars.UnitNameNPC, "1")              # back at the next login
         self.assertEqual(e.errors(), [])
         self.assertEqual(e2.errors(), [])
+
+    def test_a_switch_that_carries_another_is_given_back_with_it(self):
+        e = self.env()
+        for name in ("nameplateShowFriends", "nameplateShowFriendlyNPCs"):
+            e.mock.cvars[name], e.mock.knownCVars[name] = "1", True
+        e.lua.execute("""
+            local set = SetCVar                  -- as this client: the friends' switch turns NPCs' plates off too
+            SetCVar = function(name, value)
+                set(name, value)
+                if name == "nameplateShowFriends" and value == "0" then set("nameplateShowFriendlyNPCs", "0") end
+            end""")
+        CF = e.ns.Campfire
+        self.assertTrue(CF.Start(True))
+        self.assertEqual(e.mock.cvars.nameplateShowFriendlyNPCs, "0")
+        CF.Finish("test")
+        self.assertEqual(e.mock.cvars.nameplateShowFriends, "1")
+        self.assertEqual(e.mock.cvars.nameplateShowFriendlyNPCs, "1")        # back as well, not left off
+        self.assertEqual(e.errors(), [])
+
+    def test_friendly_npc_plates_left_off_before_are_given_back_once(self):
+        e = Env(db=None)
+        e.mock.cvars.nameplateShowFriendlyNPCs, e.mock.knownCVars.nameplateShowFriendlyNPCs = "0", True
+        e.db.plateNpcsMended = None                                            # (as before this version)
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        self.assertEqual(e.mock.cvars.nameplateShowFriendlyNPCs, "1")
+        self.assertTrue(e.db.plateNpcsMended)
+        e.mock.cvars.nameplateShowFriendlyNPCs = "0"                            # switched off by you since: kept
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        self.assertEqual(e.mock.cvars.nameplateShowFriendlyNPCs, "0")
+        self.assertEqual(e.errors(), [])
 
     def test_it_begins_after_sitting_still_at_a_camp_and_gives_everything_back(self):
         e = self.env()
@@ -2770,7 +2800,7 @@ class Professions(SellWhenUnsure, unittest.TestCase):
         alchemy = self.me(e).prof.alchemy
         self.assertEqual((alchemy.uses[2447], alchemy.uses[2449]), (3, 3))   # added to, nothing taken away
         lines = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2447).values()]
-        self.assertIn(["Keep", "Skill-up: Alchemy 50/150"], lines)
+        self.assertIn(["Keep: Skill-up: Alchemy 50/150"], lines)
         self.assertIn("alchemy 50/150, recipes 3 (tradeskill)", "\n".join(P.Describe().values()))
         self.assertEqual(e.errors(), [])
 
@@ -11364,6 +11394,28 @@ class MinorPlates(unittest.TestCase):
         e.mock.fire("UNIT_HEALTH", "nameplate3")
         self.assertTrue(o3.percent.shown)                            # hurt: its health text
 
+    def test_a_friendly_npc_below_your_level_keeps_its_title(self):
+        # Snarl <Expert Blacksmith>, level 31, to a level 60 in Orgrimmar: grey, but no enemy, so no mini plate;
+        # his title under his name like the Weaponsmith's beside him, targeted or not
+        e = Env()
+        e.mock.units.player.level = 60
+        snarl = e.lua.table(name="Snarl", level=31, health=1400, healthMax=1400, attackable=False, reaction=5,
+                            job="Expert Blacksmith")
+        o = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate1", snarl)]
+        self.assertFalse(o.mini)
+        self.assertTrue(o.sub.shown)
+        self.assertEqual(o.sub.text, "Expert Blacksmith")
+        self.assertTrue(o.hasService)                                  # (and the icon above, as before)
+        e.mock.units.target = snarl                                    # selected: the line stays
+        e.mock.fire("PLAYER_TARGET_CHANGED")
+        e.update(0.4)
+        self.assertTrue(o.sub.shown)
+        self.assertNotEqual(o.sub.alpha, 0)                            # (not faded out on your target)
+        grey = e.lua.table(name="Kobold", level=10, health=5, healthMax=5, attackable=True, reaction=2)
+        g = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate2", grey)]
+        self.assertTrue(g.mini)                                        # a grey enemy: still a mini plate
+        self.assertEqual(e.errors(), [])
+
     def test_full_size_again_once(self):
         e = Env(db="{ v = 7, plateCompact = true, targetCompact = true }")
         self.assertFalse(e.db.plateCompact)
@@ -11532,6 +11584,169 @@ class TooltipsAreTheGames(unittest.TestCase):
         g.AnnexTipTextLeft1.text = "Wool Cloth"                      # moved on for good
         e.update(0.6)
         self.assertFalse(panel.shown)
+        self.assertEqual(e.errors(), [])
+
+
+class TooltipBeside(unittest.TestCase):
+    """An item's tooltip in a vendor's, bag's, bank's or auction house's window goes beside the window."""
+
+    def env(self):
+        e = Env()
+        e.mock.put(0, 1, e.lua.table(id=2589, name="Linen Cloth", quality=1, price=13, count=20))
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.5)
+        e.lua.execute("""
+            UIParent.GetWidth = function() return 2000 end
+            function Window(name, left, right, top, shown)
+                local f = CreateFrame("Frame", name, UIParent)
+                _G[name] = f
+                f.GetLeft = function() return left end
+                f.GetRight = function() return right end
+                f.GetTop = function() return top end
+                f.shown = shown ~= false
+                return f
+            end
+            function Item(window, top)                         -- a button in a row of the window's list
+                local row = CreateFrame("Frame", nil, window)
+                local b = CreateFrame("Button", nil, row)
+                b.GetTop = function() return top end
+                return b
+            end
+            TITLE = "Linen Cloth"
+            GameTooltip.points = {}                            -- (where it is put, remembered)
+            GameTooltip.SetPoint = function(self, ...) self.points[#self.points + 1] = { ... } end
+            GameTooltip.ClearAllPoints = function(self) self.points = {} end
+            GameTooltip.GetName = function() return "GameTooltip" end
+            GameTooltip.NumLines = function() return 1 end
+            GameTooltip.GetWidth = function() return 300 end
+            GameTooltipTextLeft1 = { GetText = function() return TITLE end }
+            function Point(owner, anchor)                      -- the game's tooltip for an item, as the game puts it
+                GameTooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT")
+                GameTooltip:ClearAllPoints()
+                GameTooltip:SetPoint("BOTTOMLEFT", owner, "TOPRIGHT", 0, 0)
+                for _, fn in ipairs(mock_tip_calls[Enum.TooltipDataType.Item] or {}) do
+                    fn(GameTooltip, { type = Enum.TooltipDataType.Item, id = 2589 })
+                end
+            end""")
+        e.g.mock_tip_calls = e.mock.tipCalls
+        return e
+
+    def where(self, e):
+        p = e.g.GameTooltip.points[1]
+        return (p[1], p[2], p[3], p[4], p[5])
+
+    def test_at_a_vendor_the_tooltip_goes_beside_the_window_level_with_the_item(self):
+        e = self.env()
+        g = e.g
+        e.lua.execute('MERCHANT = Window("MerchantFrame", 20, 460, 900); BUTTON = Item(MERCHANT, 780)')
+        g.Point(g.BUTTON)
+        self.assertEqual(len(list(g.GameTooltip.points.values())), 1)
+        self.assertTrue(e.same(g.GameTooltip.points[1][2], g.MERCHANT))
+        self.assertEqual(self.where(e)[:1] + self.where(e)[2:], ("TOPLEFT", "TOPRIGHT", 4, -120))   # right of it
+        self.assertEqual(g.GameTooltip.anchor, "ANCHOR_NONE")          # the game's own anchor let go
+        a = e.ns.Tooltip.annex[g.GameTooltip]
+        self.assertTrue(a.frame.shown)                                 # our lines still hang under it
+        self.assertEqual((a.frame.points[1][1], a.frame.points[1][3]), ("TOPLEFT", "BOTTOMLEFT"))
+        self.assertEqual(len(list(g.GameTooltip.lines.values())) if g.GameTooltip.lines else 0, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_an_item_outside_those_windows_keeps_the_games_place(self):
+        e = self.env()
+        g = e.g
+        e.lua.execute('OTHER = CreateFrame("Button", nil, UIParent)')
+        g.Point(g.OTHER)
+        self.assertEqual(self.where(e)[0], "BOTTOMLEFT")               # where the game put it
+        self.assertEqual(g.GameTooltip.anchor, "ANCHOR_RIGHT")
+        e.lua.execute('MERCHANT = Window("MerchantFrame", 20, 460, 900); MERCHANT.GetLeft = nil')
+        g.Point(e.lua.eval('Item(MERCHANT, 700)'))                     # a window whose place is not known: as it was
+        self.assertEqual(self.where(e)[0], "BOTTOMLEFT")
+        self.assertEqual(e.errors(), [])
+
+    def test_in_the_bags_it_goes_beside_the_outermost_open_bag(self):
+        e = self.env()
+        g = e.g
+        e.lua.execute("""BAGS = Window("ContainerFrameCombinedBags", 1415, 1970, 500)
+            SECOND = Window("ContainerFrame2", 1200, 1400, 900)
+            SHUT = Window("ContainerFrame3", 900, 1100, 900, false)""")
+        g.Point(e.lua.eval('Item(BAGS, 450)'))
+        self.assertTrue(e.same(g.GameTooltip.points[1][2], g.SECOND))   # left of all the open bags, not over them
+        self.assertEqual(self.where(e)[:1] + self.where(e)[2:], ("TOPRIGHT", "TOPLEFT", -4, -450))
+        self.assertEqual(e.errors(), [])
+
+    def test_at_the_auction_house_it_goes_past_the_markets_pane(self):
+        e = self.env()
+        g = e.g
+        e.lua.execute("""HOUSE = Window("AuctionFrame", 10, 840, 880)
+            PANE = Window("ControllerCamHUD_MarketPane", 846, 1166, 880)""")
+        g.Point(e.lua.eval('Item(HOUSE, 700)'))
+        self.assertTrue(e.same(g.GameTooltip.points[1][2], g.PANE))
+        self.assertEqual(self.where(e)[0], "TOPLEFT")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_comparisons_go_further_out_never_back_over_the_window(self):
+        e = self.env()
+        g = e.g
+        e.lua.execute("""
+            TooltipComparisonManager = { AnchorShoppingTooltips = function()
+                ShoppingTooltip1:ClearAllPoints()
+                ShoppingTooltip1:SetPoint("TOPRIGHT", GameTooltip, "TOPLEFT", 0, 0)   -- the game: on the window
+            end }
+            ShoppingTooltip1 = CreateFrame("GameTooltip", "ShoppingTooltip1", UIParent)
+            ShoppingTooltip1.GetWidth = function() return 280 end
+            ShoppingTooltip1.NumLines = function() return 1 end
+            BAGS = Window("ContainerFrameCombinedBags", 1415, 1970, 900)
+            GameTooltip.GetLeft = function() return 1100 end
+            GameTooltip.GetRight = function() return 1411 end""")
+        g.Point(e.lua.eval('Item(BAGS, 700)'))
+        e.lua.execute("ShoppingTooltip1.shown = true; TooltipComparisonManager.AnchorShoppingTooltips()")
+        p = g.ShoppingTooltip1.points[1]
+        self.assertEqual((p[1], p[3]), ("TOPRIGHT", "TOPLEFT"))
+        self.assertTrue(e.same(p[2], g.GameTooltip))                  # left of the tooltip, away from the bags
+        self.assertEqual(len(list(e.ns.Tooltip.AnnexLines(g.ShoppingTooltip1).values())), 0)
+        e.lua.execute("GameTooltip.GetLeft = function() return 100 end")   # no room further out: as the game put it
+        e.lua.execute("TooltipComparisonManager.AnchorShoppingTooltips()")
+        self.assertEqual(g.ShoppingTooltip1.points[1][4], 0)
+        self.assertEqual(e.errors(), [])
+
+
+class TooltipPanelLayout(unittest.TestCase):
+    """The panel under an item's tooltip: a set width, long lines wrapped in it, small lines smaller, and the
+    price's graph across the bottom (2026-12-06: the user's own layout)."""
+
+    def test_lines_wrap_inside_a_set_width_and_small_lines_are_smaller(self):
+        e = Env()
+        e.lua.execute("""
+            WrapTip = CreateFrame("GameTooltip", "WrapTip", UIParent)
+            WrapTip.GetWidth = function() return 120 end
+            WrapTipTextLeft1 = { GetText = function() return "Tender Crocolisk Meat" end }""")
+        g, T = e.g, e.ns.Tooltip
+        long = "The recipe is sold by Ogg'marr in Brackenwall Village, Dustwallow Marsh, far from here"
+        lines = e.lua.table_from([e.lua.table_from([long]), e.lua.table(" - Sol 3", small=True),
+                                  e.lua.table(graph=e.lua.table_from([100, 140, 120]))])
+        T.Annex(g.WrapTip, lines)
+        a = T.annex[g.WrapTip]
+        self.assertEqual(a.wide, T.WIDTH)                            # the set width (the tooltip is narrower)
+        self.assertEqual(a.frame.width, T.WIDTH)
+        first = a.rows[1].text
+        self.assertTrue(e.same(first, a.rows[1].left))
+        self.assertTrue(first.shown)                                 # (shown: a plain line, under no small one)
+        self.assertEqual(first.width, T.WIDTH - 20)                  # a line of its own wraps inside it
+        self.assertTrue(first.wordWrap)
+        small = a.rows[2]
+        self.assertTrue(e.same(small.text, small.small))             # a small line: the smaller text
+        self.assertEqual(small.small.baseSize, T.SMALL_FONT)
+        self.assertFalse(small.left.shown)
+        pieces = [p for p in a.pieces.values() if p.shown]
+        self.assertEqual(len(pieces), 2)                             # the graph, across the bottom
+        self.assertEqual(pieces[-1].to[3], T.WIDTH - 10)
+        self.assertEqual(a.frame.height, T.ROW + T.SMALL_ROW + T.GRAPH_ROW + 10)
+        e.lua.execute("WrapTip.GetWidth = function() return 360 end")   # a wider tooltip: as wide as it
+        T.Annex(g.WrapTip, e.lua.table_from([e.lua.table_from(["Keep: something else"]),
+                                             e.lua.table_from(["Inventory: 4"])]))
+        self.assertEqual(a.wide, 360)
+        self.assertTrue(a.rows[1].left.shown)
+        self.assertTrue(a.rows[2].left.shown)                        # the row that was small: plain again, shown
+        self.assertFalse(a.rows[2].small.shown)
         self.assertEqual(e.errors(), [])
 
 
@@ -13396,7 +13611,7 @@ class Inventory(unittest.TestCase):
         rec = e.db.inventory["Ghostlight-Forever"]
         self.assertEqual(rec.bags[2589], 26)
         self.assertEqual(rec.money, 12345)
-        self.assertIn(["You: Bag x26"], self.tip(e, 2589))                # one line under the tooltip
+        self.assertIn(["Inventory: 26"], self.tip(e, 2589))               # one line under the tooltip
 
     def tip(self, e, id):
         return [[plain(v) for v in l.values()] for l in e.mock.itemTooltip(id).values()]
@@ -13410,7 +13625,9 @@ class Inventory(unittest.TestCase):
         self.assertEqual(sorted(e.db.inventory.keys()), ["Ghostlight-Forever", "Other-Forever"])
         self.assertEqual(e.db.inventory["Ghostlight-Forever"].bank[2589], 40)      # what only the other one knew
         tip = self.tip(e, 2589)
-        self.assertIn(["You: Bag x26  Bank x40  ·  Other x3"], tip)
+        self.assertIn(["Inventory: 26 (Bank: 40) [66]"], tip)
+        self.assertIn([" - Other 3", "True"], tip)                                  # (a small line)
+        self.assertIn(["Total: 69"], tip)
         self.assertFalse(any("Ghostlight" in l[0] for l in tip))
         lines = [[plain(x) for x in l.values()] for l in e.ns.Inventory.Lines(2589).values()]   # (Item details)
         self.assertIn(["You", "Bag x26  Bank x40  (x69)"], lines)
@@ -13428,7 +13645,7 @@ class Inventory(unittest.TestCase):
         e.update(0.5)
         self.assertEqual(list(e.db.inventory.keys()), ["Ghostlight-"])
         tip = self.tip(e, 2589)
-        self.assertIn(["You: Bag x20  Bank x7"], tip)
+        self.assertIn(["Inventory: 20 (Bank: 7) [27]"], tip)
         self.assertFalse(any("Ghostlight" in l[0] for l in tip))                   # no second line for yourself
         self.assertEqual(e.errors(), [])
 
@@ -13457,10 +13674,10 @@ class Inventory(unittest.TestCase):
         self.assertTrue(a.frame.shown)                               # ours is on a panel of its own,
         self.assertTrue(e.same(a.frame.parent, tip))
         self.assertEqual((a.frame.points[1][1], a.frame.points[1][3]), ("TOPLEFT", "BOTTOMLEFT"))   # under it
-        said = [(plain(r.left.text), plain(r.right.text)) for r in list(a.rows.values())[:4]]
-        self.assertEqual(said, [("Keep", "nothing says you need it"), ("Sell to a vendor", "13c"),   # the advice first,
-                                ("", ""), ("You: Bag x26", "")])                                     # then the facts
-        self.assertEqual(a.frame.height, 3 * T.ROW + T.GAP + 10)     # (between the parts, a small gap)
+        said = [(plain(r.left.text), plain(r.right.text)) for r in list(a.rows.values())[:3]]
+        self.assertEqual(said, [("Keep: nothing says you need it", ""),     # the advice first (no vendor line:
+                                ("", ""), ("Inventory: 26", "")])           # the game's Sell Price), then the facts
+        self.assertEqual(a.frame.height, 2 * T.ROW + T.GAP + 10)     # (between the parts, a small gap)
         joined = [(p[1], p[3], p[5]) for p in a.frame.points.values()]
         self.assertEqual(joined, [("TOPLEFT", "BOTTOMLEFT", 1), ("TOPRIGHT", "BOTTOMRIGHT", 1)])   # joined to it:
         self.assertEqual(len(list(a.frame.edges.values())), 4)       # one edge between them, as wide as it is
@@ -13536,13 +13753,14 @@ class Inventory(unittest.TestCase):
         e.mock.fire("BAG_UPDATE_DELAYED")
         e.update(0.5)
         self.assertEqual(e.db.inventory["Ghostlight-Forever"].bank[2589], 40)   # still remembered
-        self.assertIn(["You: Bag x26  Bank x40"], self.tip(e, 2589))
+        self.assertIn(["Inventory: 26 (Bank: 40) [66]"], self.tip(e, 2589))
 
     def test_other_characters_and_the_total(self):
         e = self.env(db='{ v = 5, inventory = { ["Thrall-Forever"] = { class = "SHAMAN", money = 500, '
                         'bags = { [2589] = 4 }, bank = { [2589] = 10 } }, ["Empty-Forever"] = { bags = {}, bank = {} } } }')
         tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
-        self.assertIn("You: Bag x26  ·  Thrall x14", tip)          # one line: yours, then theirs by name
+        at = tip.index("Inventory: 26")                              # yours, then theirs by name, then the total
+        self.assertEqual(tip[at:at + 3], ["Inventory: 26", " - Thrall 14", "Total: 40"])
         lines = [[plain(x) for x in l.values()] for l in e.ns.Inventory.Lines(2589).values()]   # (Item details)
         self.assertEqual(lines[0], ["You", "Bag x26  (x40)"])         # the total across your characters
         self.assertIn("Thrall", lines[1][0])
@@ -13552,7 +13770,13 @@ class Inventory(unittest.TestCase):
         for who, n in (("Jaina", 5), ("Varian", 2), ("Anduin", 2)):  # more than two others: the most, and a count
             e.db.inventory[who + "-Forever"] = e.lua.table(bags=e.lua.table_from({2589: n}), bank=e.lua.table(), money=0)
         tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
-        self.assertIn("You: Bag x26  ·  Thrall x14, Jaina x5 and 2 more", tip)
+        at = tip.index("Inventory: 26")
+        self.assertEqual(tip[at:at + 6], ["Inventory: 26", " - Thrall 14", " - Jaina 5", " - Anduin 2", " - Varian 2",
+                                          "Total: 49"])
+        for who, n in (("Arthas", 1), ("Uther", 1)):                 # more than five others: how many more
+            e.db.inventory[who + "-Forever"] = e.lua.table(bags=e.lua.table_from({2589: n}), bank=e.lua.table(), money=0)
+        tip = [plain(list(l.values())[0]) for l in e.mock.itemTooltip(2589).values()]
+        self.assertIn(" - and 1 more", tip)
         out = e.cmd("gold")
         self.assertIn("Thrall", out)
         self.assertIn("1g 23s 45c".split()[0], out)                  # yours, and the total
@@ -13736,9 +13960,8 @@ class AuctionHouse(SellWhenUnsure, unittest.TestCase):
             self.assertEqual(M.Verdict(iid)[0], "auction", name)
         rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2589).values()]
         # first, over the prices: the auction house, what it is expected to bring, and its chance
-        self.assertEqual(rows[0][0], "Sell at auction")
-        self.assertTrue(rows[0][1].endswith("70% likely to sell"), rows[0])
-        self.assertEqual(rows[1], ["Sell to a vendor", "13c"])
+        self.assertEqual(rows[0], ["Auction: 1s 50c  70%  just now"])      # the price, the chance one sells
+        self.assertFalse(any("vendor" in r[0].lower() for r in rows))        # (the game's Sell Price says it)
         advice = full_advice(e, 2589)                                 # (the whole advice: a line each)
         self.assertEqual(advice[1:3], ["Auction for +%s" % e.ns.Money(more), "70% chance of sale"])
 
@@ -14069,7 +14292,7 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         self.assertIn("Copper Chain Belt", plain(P.panel.why.text))          # the recipes it is for
         self.assertIn("Rough Bronze Boots", plain(P.panel.why.text))
         rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2770).values()]
-        self.assertEqual(rows[0], ["Keep", "Skill-up: Blacksmithing 140/225"])   # and in the tooltip, first,
+        self.assertEqual(rows[0], ["Keep: Skill-up: Blacksmithing 140/225"])   # and in the tooltip, first,
         lines = [r[0] for r in rows]
         at = next(i for i, l in enumerate(lines) if l.endswith("Copper Chain Belt"))   # under the scorecard,
         self.assertIn("Professions-Icon-Skill-High", lines[at])               # with the window's arrows and colours
@@ -14094,7 +14317,7 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         verdict, _, want = e.ns.Market.Verdict(2772)
         self.assertEqual((verdict, want.via), ("skill", 3575))
         rows = [[plain(x) for x in l.values()] for l in e.mock.itemTooltip(2772).values()]
-        self.assertEqual(rows[0], ["Keep", "Skill-up: Blacksmithing 160/225"])
+        self.assertEqual(rows[0], ["Keep: Skill-up: Blacksmithing 160/225"])
         lines = [r[0] for r in rows]
         at = lines.index("made into Iron Bar")                                 # why: what it is made into
         self.assertTrue(lines[at + 1].endswith("Iron Shield Spike"))
@@ -15392,7 +15615,7 @@ class MarketAndItems(unittest.TestCase):
     def test_vendor_price_each_and_for_a_stack(self):
         e = self.env()
         lines = [[plain(x) for x in l] for l in self.lines(e, 2589)]
-        self.assertIn(["Sell to a vendor", "13c"], lines)              # each, in the scorecard
+        self.assertFalse(any("vendor" in l[0].lower() for l in lines))   # with advice: the game's Sell Price says it
         e.cmd("auctionverdict off")                                    # no advice: a line of its own
         self.assertIn(["Vendor: 13c"], [[plain(x) for x in l] for l in self.lines(e, 2589)])
         rows = [[plain(x) for x in l.values()] for l in e.ns.Market.Lines(2589).values()]
@@ -15408,26 +15631,37 @@ class MarketAndItems(unittest.TestCase):
         def tip(days):
             e.db.auctionHistory[2589] = e.lua.table_from([T(d=today - back, p=p) for back, p in days])
             lines = e.mock.itemTooltip(2589)
-            return [plain(l[1]) for l in lines.values()], e.ns.Tooltip.annex[e.mock.lastTip]
+            return ([re.sub(r"\|T.*?\|t ", "", plain(l[1])) for l in lines.values()],   # (the arrow: apart)
+                    e.ns.Tooltip.annex[e.mock.lastTip])
 
         said, a = tip([(0, 150)])                                      # one visit: nothing to compare with
-        self.assertIn("Auction: 1s 50c (just now)", said)
+        self.assertIn("Auction: 1s 50c  70%  just now", said)
         self.assertEqual(a.drawn, 0)
         said, a = tip([(5, 100), (3, 140), (1, 120), (0, 150)])
-        at = said.index("Auction: 1s 50c (just now)  +25%")            # on the auction price's own line
-        self.assertTrue(e.mock.itemTooltip(2589)[at + 1][1].endswith("|cff6fe06a+25%|r"))   # up: green
-        self.assertEqual(a.drawn, 3)                                   # the line: a piece from visit to visit
+        raw = [l[1] for l in e.mock.itemTooltip(2589).values()]
+        at = [x.startswith("Auction: 1s 50c") for x in said].index(True)   # an arrow on the auction line:
+        self.assertIn("arrow_up:11:11:0:0:16:16:0:16:0:16:111:224:106|t", raw[at])   # up: green
+        self.assertEqual(said[-2], "None")                             # the graph: a line of its own, at the end,
+        self.assertEqual(said[-1], "+50% in 5 days")                   # and its figures, small, under it
+        last = list(e.mock.itemTooltip(2589).values())[-1]
+        self.assertEqual(plain(last[2]), "low 1s, high 1s 50c")
+        self.assertTrue(last.small)
+        self.assertIn("|cff6fe06a+50%|r", last[1])                     # (up: green)
+        self.assertEqual(a.drawn, 3)                                   # a piece from visit to visit
         pieces = [p for p in a.pieces.values() if p.shown]
         self.assertEqual([p.way for p in pieces], ["up", "down", "up"])
-        self.assertEqual(pieces[0]["from"][3], pieces[0].to[3] - e.ns.Tooltip.GRAPH_W / 3)   # left to right
+        TT = e.ns.Tooltip
+        self.assertEqual(pieces[0]["from"][3], 10)                     # across the panel's whole width
+        self.assertEqual(pieces[-1].to[3], a.wide - 10)
         self.assertGreater(pieces[0].to[4], pieces[0]["from"][4])      # a higher price, higher up
-        # the row with the line is the taller one, and the panel is wide enough for the line after the text
-        TT, gaps = e.ns.Tooltip, said.count("")
-        self.assertEqual(a.frame.height, (len(said) - 1 - gaps) * TT.ROW + gaps * TT.GAP + TT.GRAPH_ROW + 10)
+        self.assertEqual(a.wide, max(TT.WIDTH, 100))                   # the set width (the tooltip: 100)
+        gaps = said.count("")
+        self.assertEqual(a.frame.height,
+                         (len(said) - 2 - gaps) * TT.ROW + gaps * TT.GAP + TT.GRAPH_ROW + TT.SMALL_ROW + 10)
         said, a = tip([(1, 150), (0, 120)])
-        self.assertIn("Auction: 1s 50c (just now)  -20%", said)
-        self.assertIn("ffff6060", [l[1] for l in e.mock.itemTooltip(2589).values()][said.index(
-            "Auction: 1s 50c (just now)  -20%")])                      # down: red
+        raw = [l[1] for l in e.mock.itemTooltip(2589).values()]
+        self.assertIn("arrow_down:11:11:0:0:16:16:0:16:0:16:255:96:96|t", raw[[x.startswith(
+            "Auction: 1s 50c") for x in said].index(True)])           # down: red
         self.assertEqual([p.way for p in a.pieces.values() if p.shown], ["down"])
         self.assertFalse(any(x.startswith("Since your last visit") for x in said))   # (no line of its own)
         e.cmd("auctionprice off")                                      # no auction price asked for: no change either
@@ -15449,26 +15683,28 @@ class MarketAndItems(unittest.TestCase):
             return [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 2589, at_vendor).values()]
         keep = T(why="your only tool of its kind")
         self.assertEqual(advice("keep", None, keep, False),                  # its way first, with its reason
-                         [["Keep", "your only tool of its kind"], ["Sell to a vendor", "13c"]])
+                         [["Keep: your only tool of its kind"]])               # (no vendor: the game's Sell Price)
         e.db.auction[2589] = T(p=150, t=e.g.time())
         sale = T(chance=0.7, why="lighter armor than you wear", plain=True)
-        self.assertEqual(advice("auction", 100, sale, False),       # and why it is not kept
-                         [["Sell at auction", "~1s 2c  70% likely to sell"], ["Sell to a vendor", "13c"],
-                          ["Keep", "lighter armor than you wear"]])
+        self.assertEqual(advice("auction", 100, sale, False),       # the price, the chance, when; why sold
+                         [["Auction: 1s 50c  70%  just now"], ["lighter armor than you wear"]])
+        self.assertEqual(advice("vendor", None, None, False),       # a vendor, where it is best: why
+                         [["Vendor: 13c  the auction house would bring little more"],
+                          ["Auction: 1s 50c  70%  just now"]])
         spec = T(specs=e.lua.table_from([T(rel="current", name="Retribution")]))
-        self.assertEqual(advice("equip", None, spec, True)[0], ["Equip", "Upgrade: Retribution"])
+        self.assertEqual(advice("equip", None, spec, True)[0], ["Equip: Upgrade: Retribution"])
         # the auction line: its change on it; at a vendor, its graph only where the price moved
         e.db.auction[2589] = T(p=150, t=e.g.time())
         e.db.auctionHistory[2589] = e.lua.table_from([T(d=today - 1, p=150), T(d=today, p=150)])
-        prices, _ = M.TipLines(2589, None)
-        self.assertIsNotNone(prices[1].graph)
+        _, _, graph = M.TipLines(2589, None)
+        self.assertIsNotNone(graph)
         e.ns.Vendor.merchantOpen = True
-        prices, _ = M.TipLines(2589, None)
-        self.assertEqual(plain(list(prices[1].values())[0]), "Auction: 1s 50c (just now)  0%")
-        self.assertIsNone(prices[1].graph)                          # flat: no graph at a vendor
+        _, advice_, graph = M.TipLines(2589, None)
+        self.assertIn("Auction: 1s 50c  75%  just now", [plain(l[1]) for l in advice_.values()])   # held: no arrow
+        self.assertIsNone(graph)                                    # flat: no graph at a vendor
         e.db.auctionHistory[2589] = e.lua.table_from([T(d=today - 1, p=120), T(d=today, p=150)])
-        prices, _ = M.TipLines(2589, None)
-        self.assertIsNotNone(prices[1].graph)
+        _, _, graph = M.TipLines(2589, None)
+        self.assertIsNotNone(graph)
         self.assertEqual(e.errors(), [])
 
     def test_a_pet_from_a_merchant_goes_to_auction_and_its_scorecard_says_why(self):
@@ -15483,12 +15719,11 @@ class MarketAndItems(unittest.TestCase):
         verdict, more, want = M.Verdict(11023)
         self.assertEqual(verdict, "auction")                                    # not "Keep" for want of a reason
         self.assertTrue(want.novelty)
-        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
-        self.assertEqual(rows[0][0], "Sell at auction")                         # its way first, then the others
-        self.assertTrue(rows[0][1].startswith("~"))
-        self.assertEqual(rows[1], ["Sell to a vendor", "25c"])
-        self.assertEqual(rows[2], ["Keep", "a collectible: keep it if you want it"])
-        self.assertEqual(rows[3], ["a merchant sells it for 1g"])               # what caps what buyers pay
+        rows = [plain(l[1]) for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
+        self.assertEqual(rows, ["Auction: 95s  50%  just now",                 # its way first, with why,
+                                "collectors look for these at the auction house",
+                                "Keep: a collectible: keep it if you want it",  # then why it is not kept
+                                "a merchant sells it for 1g"])                  # what caps what buyers pay
         raw = list(M.TipAdvice(verdict, more, want, 11023, False)[1].values())[0]
         self.assertTrue(raw.startswith("|cffffd100"))                           # the best way's name in gold
         e.db.adviceUnsure = 1                                                   # ("when unsure: Keep" or not)
@@ -15496,9 +15731,9 @@ class MarketAndItems(unittest.TestCase):
         e.db.auction[11023] = None                                              # no price read: kept, unsure,
         verdict, more, want = M.Verdict(11023)
         self.assertEqual(verdict, "keep")
-        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
-        self.assertEqual(rows[0], ["Keep", "a collectible: keep it if you want it"])
-        self.assertIn(["Sell at auction", "no price read yet"], rows)           # and worth a look there
+        rows = [plain(l[1]) for l in M.TipAdvice(verdict, more, want, 11023, False).values()]
+        self.assertEqual(rows[0], "Keep: a collectible: keep it if you want it")
+        self.assertIn("Auction: no price read yet", rows)                       # and worth a look there
         details = [[plain(x) for x in l.values()] for l in M.Lines(11023).values()]   # (Item details: the same)
         self.assertEqual(details[0], ["Keep", "a collectible: keep it if you want it"])
         self.assertEqual(e.errors(), [])
@@ -15514,17 +15749,18 @@ class MarketAndItems(unittest.TestCase):
         self.assertEqual(verdict, "auction")                                    # not kept unsure: crafters buy it
         self.assertTrue(want.library)
         self.assertEqual(want.why, "crafters buy these at the auction house")
-        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
-        self.assertEqual(rows[0][0], "Sell at auction")
-        self.assertIn(["Keep", "used in Enchanting, Engineering  ·  scarce"], rows)
+        rows = [plain(l[1]) for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
+        self.assertEqual(rows[0], "Auction: 40s  70%  just now")
+        self.assertEqual(rows[1], "crafters buy these at the auction house")
+        self.assertIn("Keep: used in Enchanting, Engineering  ·  scarce", rows)
         details = [[plain(x) for x in l.values()] for l in M.Lines(249425).values()]   # Item details: who, from where
         self.assertIn(["Used in", "Enchanting, Engineering"], details)
         self.assertIn(["Comes from", "mined  ·  scarce"], details)
         e.db.auction[249425] = None                                             # no price read: kept, with why
         verdict, more, want = M.Verdict(249425)
-        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
-        self.assertEqual(rows[0], ["Keep", "used in Enchanting, Engineering  ·  scarce"])
-        self.assertIn(["Sell at auction", "no price read yet"], rows)
+        rows = [plain(l[1]) for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
+        self.assertEqual(rows[0], "Keep: used in Enchanting, Engineering  ·  scarce")
+        self.assertIn("Auction: no price read yet", rows)
         me = e.ns.Inventory.Me()                                                # an enchanter of yours: kept for them
         e.db.inventory[me].prof = T(enchanting=T(rank=150, cap=225))
         verdict, _, want = M.Verdict(249425)
@@ -15559,9 +15795,10 @@ class MarketAndItems(unittest.TestCase):
             function GetMerchantItemInfo(i) if i == 3 then return "Linen Cloth", 1, 4500, 5 end end
             function GetBuybackItemInfo(i) if i == 3 then return "Linen Cloth", 1, 260, 20 end end
             TIP = { GetOwner = function() return button end }""")
-        prices, advice = e.ns.Market.TipLines(2589, e.g.TIP)
+        prices, advice, _ = e.ns.Market.TipLines(2589, e.g.TIP)
         self.assertEqual(plain(list(prices[1].values())[0]), "Cost: 45s x5")      # what the merchant asks
-        self.assertIn(["Sell to a vendor", "13c"], [[plain(x) for x in l.values()] for l in advice.values()])
+        said = [plain(l[1]) for l in advice.values()]
+        self.assertFalse(any("Vendor" in x or "vendor" in x for x in said))    # (the game's Sell Price says it)
         e.g.MerchantFrame.selectedTab = 2                                       # the buyback tab
         self.assertEqual(plain(list(e.ns.Market.TipLines(2589, e.g.TIP)[0][1].values())[0]), "Cost: 2s 60c x20")
         self.assertIsNone(e.ns.Market.MerchantCost(e.lua.table()))             # an item anywhere else: no cost
@@ -15575,7 +15812,7 @@ class MarketAndItems(unittest.TestCase):
         e.mock.fire("AUCTION_ITEM_LIST_UPDATE")
         self.assertEqual(e.db.auction[2589].p, 150)                              # the lowest each: 1s 50c
         line = [plain(l[0]) for l in self.lines(e, 2589) if plain(l[0]).startswith("Auction:")][0]
-        self.assertEqual(line, "Auction: 1s 50c (just now)")
+        self.assertEqual(line, "Auction: 1s 50c  70%  just now")
         e2 = Env(db=e.mock.serialize(e.g.ControllerCamHUDDB))                    # remembered
         self.assertEqual(e2.db.auction[2589].p, 150)
 
@@ -17357,6 +17594,111 @@ class MentorGuides(unittest.TestCase):
         self.assertGreaterEqual(LV.layout.top, 8 + title + 4 + LV.TextHeight(panel.sub, 9) + 8)
         self.assertGreater(LV.layout.top, small)
         self.assertEqual(LV.rows[1].points[1][5], -LV.layout.top)
+        self.assertEqual(e.errors(), [])
+
+
+class MentorEarlyStones(unittest.TestCase):
+    """Blacksmithing by the shipped guide (WoW: Forever's skills, from the wiki): grinding stones made while they
+    give points are kept for the later recipe that uses them, and the rest made then, less what you hold."""
+
+    NAMES = {2835: "Rough Stone", 2836: "Coarse Stone", 2838: "Heavy Stone", 7912: "Solid Stone",
+             2862: "Rough Sharpening Stone", 3470: "Rough Grinding Stone", 3478: "Coarse Grinding Stone",
+             3486: "Heavy Grinding Stone", 7966: "Solid Grinding Stone", 2868: "Patterned Bronze Bracers",
+             2854: "Runed Copper Bracers", 3842: "Green Iron Leggings", 7922: "Steel Plate Helm"}
+
+    def env(self, rank, cap, known):
+        recipes = ", ".join('{ name = "%s", kind = "%s", reagents = { %d }, need = { %d }, product = %d }'
+                            % (name, kind, r, n, p) for name, kind, r, n, p in known)
+        window = Levelling.WINDOW.replace('{ name = "Alchemy" },', '{ name = "Blacksmithing" }, ' + recipes + ",") \
+            .replace('TRADE = { "Alchemy", 50, 60 }', 'TRADE = { "Blacksmithing", %d, %d }' % (rank, cap))
+        window = window[:window.index('{ name = "Minor Healing Potion"')] + window[window.index("        }\n        TRADE"):]
+        e = Env(setup=lambda env: env.lua.execute(window))
+        T = e.lua.table
+        e.mock.skills = e.lua.table_from([T(name="Blacksmithing", rank=rank, cap=cap)])
+        for id, name in self.NAMES.items():
+            e.mock["items"][id] = T(name=name, stack=20, **{"class": 7})
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        e.update(0.5)
+        Levelling().open(e)
+        return e
+
+    def steps(self, e):
+        return list(e.ns.Levelling.plan.steps.values())
+
+    def test_the_guide_has_forevers_skills(self):
+        e = self.env(1, 300, [("Rough Sharpening Stone", "optimal", 2835, 1, 2862)])
+        at = {g.name: g.at for g in e.ns.LevelGuides.blacksmithing.values()}
+        self.assertEqual((at["Coarse Grinding Stone"], at["Heavy Grinding Stone"], at["Solid Grinding Stone"],
+                          at["Mithril Coif"]), (50, 100, 175, 205))      # Classic's 75, 125, 200, 230, less 25
+        self.assertEqual(e.errors(), [])
+
+    def test_each_grinding_stone_is_made_early_for_what_uses_it(self):
+        e = self.env(1, 300, [("Rough Sharpening Stone", "optimal", 2835, 1, 2862)])
+        early = {s.rec.n: (s.early.wants, s.early.at) for s in self.steps(e) if s.early}
+        self.assertEqual(early, {"Rough Grinding Stone": ("Runed Copper Bracers", 65),
+                                 "Coarse Grinding Stone": ("Patterned Bronze Bracers", 95),
+                                 "Heavy Grinding Stone": ("Green Iron Leggings", 130),
+                                 "Solid Grinding Stone": ("Steel Plate Helm", 190)})
+        self.assertEqual(e.errors(), [])
+
+    def test_at_50_keep_the_coarse_stones_and_make_the_rest_now(self):
+        e = self.env(50, 150, [("Coarse Grinding Stone", "optimal", 2836, 2, 3478)])
+        LV = e.ns.Levelling
+        first = self.steps(e)[0]
+        self.assertEqual((first.rec.n, first["from"], first.to), ("Coarse Grinding Stone", 50, 65))
+        made = first.crafts
+        self.assertEqual(first.early.later, 5 * 2 + 14 * 2 + 5 * 2)  # the bracers twice, the Golden Rod
+        self.assertEqual(first.early.more, 48 - made)
+        self.assertNotIn(3478, dict(LV.plan.need.items()))           # all of them made, none bought
+        LV.voice = 0
+        self.assertIn("Keep every Coarse Grinding Stone you make, and make %d more: Patterned Bronze Bracers at 95 "
+                      "uses them." % (48 - made), LV.Words(LV.plan))
+        LV.Refresh(LV)
+        self.assertIn("keep them, and %d more, for Patterned Bronze Bracers (95)" % (48 - made),
+                      plain(LV.rows[1].text.text))
+        LV.Focus(LV, True)
+        LV.Choose(LV, 1)
+        parts = list(e.g.ControllerCamHUD_SkillPlanPanel.detail.parts.values())
+        self.assertEqual(parts[0], "At most 48 crafts.")             # the points' crafts and the early ones
+        self.assertEqual(e.errors(), [])
+
+    def test_what_you_hold_comes_off(self):
+        e = self.env(50, 150, [("Coarse Grinding Stone", "optimal", 2836, 2, 3478)])
+        e.mock.put(0, 1, e.lua.table(id=3478, name="Coarse Grinding Stone", count=20))
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.5)
+        LV = e.ns.Levelling
+        LV.plan = LV.Plan(LV.read)
+        first = self.steps(e)[0]
+        self.assertEqual(first.early.more, max(0, 48 - first.crafts - 20))
+        self.assertEqual(LV.plan.need[3478], 20)                     # the ones you hold, and no more
+        e.mock.put(0, 2, e.lua.table(id=3478, name="Coarse Grinding Stone", count=40))
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.5)
+        LV.plan = LV.Plan(LV.read)
+        self.assertEqual(self.steps(e)[0].early.more, 0)
+        LV.voice = 0
+        self.assertIn("Keep every Coarse Grinding Stone you make: Patterned Bronze Bracers at 95 uses them.",
+                      LV.Words(LV.plan))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_stone_you_know_is_made_for_the_step_that_needs_it(self):
+        # 125: the Heavy Grinding Stone step is behind you, but Green Iron Leggings and Golden Scale Bracers need them
+        e = self.env(125, 225, [("Heavy Grinding Stone", "easy", 2838, 3, 3486)])
+        LV = e.ns.Levelling
+        mats = [m for m in LV.plan.makes.values()]
+        self.assertEqual([(m.rec.n, m.count, m.wants) for m in mats],
+                         [("Heavy Grinding Stone", 10 * 1 + 16 * 2, "Green Iron Leggings")])
+        LV.Refresh(LV)
+        self.assertEqual(plain(LV.rows[1].text.text), "Heavy Grinding Stone  x42  make for Green Iron Leggings")
+        LV.Focus(LV, True)
+        LV.Choose(LV, 1)                                             # green: made now, first, as it may still teach
+        parts = list(e.g.ControllerCamHUD_SkillPlanPanel.detail.parts.values())
+        self.assertEqual(parts[-1], "It still gives a point now and then, so make it now: Green Iron Leggings uses it.")
+        e = self.env(150, 225, [("Heavy Grinding Stone", "trivial", 2838, 3, 3486)])
+        LV = e.ns.Levelling                                          # grey: no row, it's in what is still needed,
+        self.assertEqual(len(LV.plan.makes), 0)                      # made from Heavy Stone
+        self.assertEqual((LV.plan.made[3486], LV.plan.raw[2838]), (32, 96))
         self.assertEqual(e.errors(), [])
 
 
@@ -20712,7 +21054,7 @@ class SpecUpgrades(unittest.TestCase):
         self.assertEqual(plain(M.AgainstWords(986)), "against yours: -28% Holy")   # 9 against 12.5; a higher level
         verdict, more, want = M.Verdict(986)
         rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 986, False).values()]
-        self.assertIn(["Keep", "against yours: -28% Holy"], rows)
+        self.assertIn(["Keep: against yours: -28% Holy"], rows)
         self.assertIsNone(M.AgainstWords(981))                           # an upgrade: said as one
         self.assertIsNone(M.AgainstWords(2589))                          # not gear
         self.assertFalse(any("level" in x.lower() for r in rows for x in r))   # no item level anywhere
@@ -23741,6 +24083,125 @@ class PvPPlates(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class CrowdPlates(unittest.TestCase):
+    """In a capital, or a crowd of players out in the world, other players' plates go compact, like raid plates:
+    level, class icon and first name (no title, last name or guild), a slim bar in a fight. The one you target or
+    point at shows in full. Never in a dungeon, raid or battleground."""
+
+    def player(self, e, unit, name="Dungus", **kw):
+        data = e.lua.table(name=name, realm="Aurelius", isPlayer=True, attackable=False, reaction=5, level=60,
+                           health=1000, healthMax=1000, guild="Ouro Boros", title="Sergeant " + name)
+        data["class"] = "MAGE"                                         # (one the mock has an icon for)
+        for k, v in kw.items():
+            data[k] = v
+        plate = e.mock.addPlate(unit, data)
+        return e.ns.Nameplates.byPlate[plate], data
+
+    def capital(self, e, map_id=1454):
+        e.mock.state.resting = True
+        e.g.C_Map.GetBestMapForUnit = e.lua.eval("function() return %d end" % map_id)
+
+    def test_in_a_capital_other_players_show_level_class_and_first_name(self):
+        e = Env()
+        self.assertTrue(e.db.plateCrowd)                               # on to begin with
+        self.capital(e)
+        o, data = self.player(e, "nameplate1")
+        e.update(1.2)                                                  # (looked at by the second)
+        self.assertTrue(e.ns.Nameplates.crowd)
+        self.assertTrue(o.compact)
+        text = plain(o.name.text)
+        self.assertIn("60", text)
+        self.assertIn("Dungus", text)
+        self.assertNotIn("Aurelius", text)                             # no last name
+        self.assertNotIn("Sergeant", text)                             # no title
+        self.assertFalse(o.sub.shown)                                  # no guild
+        self.assertIn("|T", o.name.text)                               # the class icon
+        self.assertFalse(o.health.shown)                               # no bar at peace
+        # pointed at (the cursor, or the controller's soft target): in full
+        e.mock.units.mouseover = data
+        e.mock.fire("UPDATE_MOUSEOVER_UNIT")
+        self.assertFalse(o.compact)
+        self.assertIn("Aurelius", plain(o.name.text))
+        self.assertTrue(o.sub.shown)
+        e.mock.units.mouseover = None                                  # pointing away has no event: by the tick
+        e.update(0.4)
+        self.assertTrue(o.compact)
+        self.assertNotIn("Aurelius", plain(o.name.text))
+        e.mock.units.target = data                                     # your target: in full
+        e.mock.fire("PLAYER_TARGET_CHANGED")
+        self.assertFalse(o.compact)
+        self.assertEqual(e.errors(), [])
+
+    def test_resting_somewhere_that_is_no_capital_is_no_crowd_by_itself(self):
+        e = Env()
+        self.capital(e, 1413)                                          # an inn in the Barrens
+        o, _ = self.player(e, "nameplate1")
+        e.update(1.2)
+        self.assertFalse(e.ns.Nameplates.crowd)
+        self.assertFalse(o.compact)
+        self.assertIn("Aurelius", plain(o.name.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_crowd_out_in_the_world_comes_and_goes_without_flicker(self):
+        e = Env()
+        NP = e.ns.Nameplates
+        plates = [self.player(e, "nameplate%d" % i, name="Name%d" % i)[0] for i in range(1, 10)]
+        e.update(1.2)
+        self.assertFalse(NP.crowd)                                     # nine: not yet
+        self.player(e, "nameplate10", name="Name10")
+        e.update(1.2)
+        self.assertTrue(NP.crowd)                                      # ten: a crowd
+        self.assertTrue(all(o.compact for o in plates))
+        for i in range(1, 5):
+            e.mock.removePlate("nameplate%d" % i)
+        e.update(1.2)
+        self.assertTrue(NP.crowd)                                      # six left: still one
+        e.mock.removePlate("nameplate5")
+        e.update(1.2)
+        self.assertFalse(NP.crowd)                                     # five: gone, the plates in full again
+        self.assertFalse(plates[9 - 1].compact)
+        self.assertIn("Aurelius", plain(plates[9 - 1].name.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_enemies_are_never_compact_and_a_fight_gives_a_slim_bar(self):
+        e = Env()
+        self.capital(e)
+        friend, data = self.player(e, "nameplate1")
+        enemy, _ = self.player(e, "nameplate2", name="Foxidin", attackable=True, reaction=2)
+        e.update(1.2)
+        self.assertTrue(friend.compact)
+        self.assertFalse(enemy.compact)
+        full_width = enemy.health.barWidth or 120
+        data.combat = True                                             # a friend in a fight: a slim bar, name kept
+        e.update(0.4)
+        self.assertTrue(friend.bars and friend.compact)
+        self.assertTrue(friend.health.shown)
+        self.assertLess(friend.health.barWidth or 0, full_width)
+        self.assertFalse(friend.power.shown)
+        self.assertEqual(e.ns.Nameplates.NameAlpha(friend), 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_never_in_a_dungeon_or_battleground_and_the_switch_turns_it_off(self):
+        e = Env()
+        self.capital(e)
+        o, _ = self.player(e, "nameplate1")
+        e.update(1.2)
+        self.assertTrue(o.compact)
+        e.cmd("platecrowd off")                                        # the switch: in full at once
+        self.assertFalse(e.db.plateCrowd)
+        self.assertFalse(o.compact)
+        self.assertTrue(o.sub.shown)
+        e.cmd("platecrowd on")
+        self.assertTrue(o.compact)
+        for kind in ("party", "pvp"):
+            e.mock.state.instance = kind
+            e.update(1.2)
+            self.assertFalse(e.ns.Nameplates.crowd, kind)
+        e.mock.state.instance = None
+        self.assertIn("a crowd:", e.cmd("plates"))                     # said in the troubleshooting list
+        self.assertEqual(e.errors(), [])
+
+
 class CompassCamera(unittest.TestCase):
     """The compass shows the way the camera looks, which the analog stick can leave apart from the character."""
 
@@ -25197,39 +25658,40 @@ class CraftValue(unittest.TestCase):
         return verdict, want and want.why
 
     def test_a_bar_the_next_steps_use_is_kept_and_says_when(self):
-        e = self.env(blacksmithing=180)
+        # (WoW: Forever teaches Heavy Mithril Gauntlet at 180 and Mithril Coif at 205: Classic's 205 and 230, less 25)
+        e = self.env(blacksmithing=150)
         M = e.ns.Market
         self.assertEqual(self.why(e, 3860),
-                         ("keep", "Blacksmithing needs it from 210 (you're at 180), for Heavy Mithril Gauntlet"))
+                         ("keep", "Blacksmithing needs it from 180 (you're at 150), for Heavy Mithril Gauntlet"))
         self.assertKept(M, 3860)
         advice = self.advice(e, 3860)
-        self.assertEqual(advice[1:3], ["Keep", "Blacksmithing needs it from 210 (you're at 180), for Heavy Mithril Gauntlet"])
-        self.skills(e, blacksmithing=225)                               # the user's case: 225, the coif ahead
-        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it from 235 (you're at 225), for Mithril Coif")
-        self.skills(e, blacksmithing=240)                               # in the middle of its stretch: now
-        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it now (you're at 240), for Mithril Coif")
-        self.skills(e, blacksmithing=250)                               # an alternative of a later step
-        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it from 260 (you're at 250), for Heavy Mithril Boots")
-        self.skills(e, blacksmithing=265)                               # past every step that uses it
+        self.assertEqual(advice[1:3], ["Keep", "Blacksmithing needs it from 180 (you're at 150), for Heavy Mithril Gauntlet"])
+        self.skills(e, blacksmithing=180)                               # in the middle of its stretch: now
+        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it now (you're at 180), for Heavy Mithril Gauntlet")
+        self.skills(e, blacksmithing=195)                               # an alternative of this step (the helm's)
+        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it now (you're at 195), for Heavy Mithril Gauntlet")
+        self.skills(e, blacksmithing=205)                               # the coif's stretch
+        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it now (you're at 205), for Mithril Coif")
+        self.skills(e, blacksmithing=225)                               # past every step that uses it
         self.assertEqual(self.why(e, 3860), ("keep", "kept: nothing says it's junk"))
-        self.skills(e, blacksmithing=100)                               # Thorium is 160 points away: not soon
+        self.skills(e, blacksmithing=100)                               # Thorium is 150 points away: not soon
         verdict, _, want = M.Verdict(12359)
         self.assertIsNone(want.ahead)
         self.assertEqual(e.errors(), [])
 
     def test_ore_counts_through_the_bar_a_miner_of_yours_smelts(self):
-        e = self.env(blacksmithing=180, mining=150)
-        self.assertEqual(self.why(e, 3858)[1], "made into Mithril Bar: Blacksmithing needs it from 210 (you're at 180), "
+        e = self.env(blacksmithing=150, mining=150)
+        self.assertEqual(self.why(e, 3858)[1], "made into Mithril Bar: Blacksmithing needs it from 180 (you're at 150), "
                                                "for Heavy Mithril Gauntlet")
-        self.skills(e, blacksmithing=180, mining=90)                    # Mithril smelting is a long way off
+        self.skills(e, blacksmithing=150, mining=90)                    # Mithril smelting is a long way off
         self.assertIsNone(e.ns.Market.Verdict(3858)[2].ahead)
-        self.skills(e, blacksmithing=180)                               # nobody of yours smelts it
+        self.skills(e, blacksmithing=150)                               # nobody of yours smelts it
         self.assertIsNone(e.ns.Professions.Ahead(3858))
         self.assertEqual(e.errors(), [])
 
     def test_another_character_of_yours_and_the_setting(self):
-        e = self.env(who="Sol-Forever", blacksmithing=180)
-        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it from 210 (Sol is at 180), for Heavy Mithril Gauntlet")
+        e = self.env(who="Sol-Forever", blacksmithing=150)
+        self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it from 180 (Sol is at 150), for Heavy Mithril Gauntlet")
         e.db.inventory["Far-Elsewhere"] = e.db.inventory["Sol-Forever"]
         e.db.inventory["Sol-Forever"] = None                            # another realm: cannot be mailed there
         self.assertIsNone(e.ns.Professions.Ahead(3860))
@@ -25473,6 +25935,13 @@ class CookingRecipes(unittest.TestCase):
                                           prof=T(cooking=T(name="Cooking", rank=190, cap=225)))
         self.assertEqual(self.advice(e, 12037)[1], "Sol's Cooking: makes Carrion Surprise (needs 175, now at 190)")
         self.assertEqual(self.advice(e, 12232)[1], "teaches Carrion Surprise (Cooking 175, for Sol, now at 190)")
+        # under the tooltip, on this character: short, who and why, and no more (2026-12-06: "Current character
+        # doesn't need it anymore, it just needs that it needs to go to Hetkani with the brief details why")
+        M = e.ns.Market
+        v = M.Verdict(12037)
+        tip = [plain(l[1]) for l in M.TipAdvice(v[0], v[1], v[2], 12037, False).values()]
+        self.assertEqual(tip[0], "Keep: Sol's Cooking (175, now 190)")
+        self.assertFalse(any("Ogg'marr" in x or "makes" in x for x in tip))
         e.cmd("skillkeep off")
         self.assertIsNone(e.ns.Recipes.Keep(12037))
         self.assertIsNone(e.ns.Recipes.Book(12232))
@@ -28545,6 +29014,35 @@ class Stories(unittest.TestCase):
         self.assertGreater(e.g.ObjectiveTrackerFrame.alpha, 0.05)     # back after
         self.assertEqual(e.errors(), [])
 
+    def test_holding_right_on_the_dpad_skips_a_story_a_tap_does_not(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        tale = next(t for t in S.shelves.Scourge.values() if len(self.passages(t)) >= 4)
+        self.assertTrue(S.Tell(tale, "test"))
+        e.update(1)
+        e.mock.keysDown.PADDRIGHT = True                              # a tap: the game's, the story goes on
+        e.update(0.3)
+        e.mock.keysDown.PADDRIGHT = False
+        e.update(0.1)
+        self.assertTrue(G.Playing())
+        self.assertFalse(e.g.ControllerCamHUD_Stage and G.bar.IsShown(G.bar))
+        e.mock.keysDown.PADDRIGHT = True                              # held: the bar fills, then it is skipped
+        for _ in range(5):
+            e.update(0.1)
+        self.assertTrue(G.bar.IsShown(G.bar))
+        for _ in range(7):
+            e.update(0.1)
+        self.assertFalse(G.Playing())
+        self.assertEqual(G.skipped, 1)
+        self.assertFalse(S.Mine().told[tale.key] or False)            # not heard to the end: it may come again
+        self.assertIsNone(S.telling)
+        S.Tell(tale, "again")                                         # still held as the next begins: let go first
+        for _ in range(15):
+            e.update(0.1)
+        self.assertTrue(G.Playing())
+        e.mock.keysDown.PADDRIGHT = False
+        self.assertEqual(e.errors(), [])
+
     def test_a_tale_goes_back_and_forth_between_two_columns_and_is_remembered(self):
         e = self.env()
         S, G = e.ns.Stories, e.ns.Stage
@@ -28976,6 +29474,46 @@ class Stories(unittest.TestCase):
         e.mock.state.mounted = False                                  # out of the saddle: it goes on
         e.update(1.5)
         self.assertTrue(G.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_riding_through_a_town_the_road_keeps_its_own_lines(self):
+        for where in ("resting", "indoors"):
+            e = self.env()
+            S = e.ns.Stories
+            e.mock.state.mounted = True
+            e.mock.state[where] = True                                # a city or a town, or under a roof
+            e.g.SPEED = 7
+            S.random = lambda: 0.9                                    # (the draw that gives the road's own line)
+            S.Told()
+            e.update(S.SETTLE + 3)
+            said = self.words(e)
+            self.assertNotIn(said, self.lines(S.Pool("thought", "ride")), where)   # no carts or milestones in town
+            self.assertIn(said, self.lines(S.voices.Scourge.places[1420]), where)  # the place's own line
+            self.assertEqual(e.errors(), [])
+
+    def test_a_thought_of_the_road_keeps_to_the_lands_it_describes(self):
+        e = self.env()
+        S = e.ns.Stories
+        old = "Roads were the old kingdom's pride: paved, patrolled and taxed. Who mends them now?"
+        cart = "A child on a passing cart stared the whole way by. Fair enough. Lordaeron's children stared at every stranger too."
+        anywhere = "Hoofbeats, wind and my own thoughts. Is too much time to think a gift or a hazard?"
+        e.g.MAP = 1420                                                # Tirisfal: the old kingdom's own roads
+        home = self.lines(S.Pool("thought", "ride"))
+        self.assertIn(old, home)
+        self.assertNotIn(cart, home)                                  # (no farm still worked there)
+        self.assertIn(anywhere, home)
+        e.g.MAP = 1411                                                # Durotar: the Horde's new roads
+        durotar = self.lines(S.Pool("thought", "ride"))
+        self.assertNotIn(old, durotar)
+        self.assertNotIn(cart, durotar)
+        self.assertIn(anywhere, durotar)
+        e.g.MAP = 1424                                                # Hillsbrad: both
+        self.assertIn(old, self.lines(S.Pool("thought", "ride")))
+        self.assertIn(cart, self.lines(S.Pool("thought", "ride")))
+        e.g.MAP = 1411
+        S.random = lambda: 0.0
+        for _ in range(len(durotar) * 2):                             # chosen in Durotar: never one kept elsewhere
+            self.assertIn(S.Line("thought", "ride"), durotar)
         self.assertEqual(e.errors(), [])
 
     def test_by_the_camp_fire_a_word_on_the_day_or_a_short_tale(self):
@@ -32557,6 +33095,120 @@ class Overheard(unittest.TestCase):
         tram = [t for t in a.ns.Overheard.pools.Alliance.values() if t.at == "tram"]
         self.assertTrue(tram)                                         # (the tram is the Alliance's)
         self.assertEqual(e.errors() + a.errors(), [])
+
+
+class Flyover(unittest.TestCase):
+    """On a flight, now and then a thought about the zone below: seen, heard, news, or your own time there."""
+
+    env = Stories.env
+
+    DATA = """S.Flyover("Test", { [1436] = {
+        seen = { "Fields all the way to the sea." },
+        news = { { "The Defias are bolder every week, they say.", before = "The Defias Brotherhood" },
+                 { "The farms are quieter since the Deadmines, they say.", after = "The Defias Brotherhood" },
+                 { "Stormwind sends soldiers again.", side = "Alliance" } },
+        memory = { { "I chased the Defias through these fields.", quest = "The Defias Brotherhood" },
+                   { "I know these farms well by now.", jobs = 3 },
+                   { "I walked the coast road once.", been = true } },
+    } })"""
+
+    def westfall(self, **kw):
+        e = self.env(**kw)
+        e.lua.execute("local S = ControllerCamHUD.ns.Stories\n" + self.DATA)
+        return e, e.ns.Stories.Over
+
+    def all_lines(self, e, F):
+        """Every line the zone has for you now, each once."""
+        out = []
+        while True:
+            got = F.Line(1436, "Westfall")
+            if not got or got[0] is None:
+                return sorted(out)
+            out.append(got[0])
+            got[1]()
+
+    def test_news_and_memories_follow_what_you_did_there(self):
+        e, F = self.westfall()
+        C = e.ns.Commentary
+        self.assertEqual(self.all_lines(e, F), ["Fields all the way to the sea.",
+                                                 "The Defias are bolder every week, they say."])   # (a Horde stranger)
+        e.ns.Stories.Mine().seen = e.lua.table()                      # (heard none of them again)
+        mine = C.Mine()
+        mine.titles["The Defias Brotherhood"] = "Westfall"             # handed in, three jobs there, walked it
+        mine.quests["Westfall"] = 3
+        mine.visits["Westfall"] = e.lua.table_from({"at": 1, "seen": 1})
+        self.assertEqual(self.all_lines(e, F), ["Fields all the way to the sea.",
+                                                 "I chased the Defias through these fields.",
+                                                 "I know these farms well by now.",
+                                                 "I walked the coast road once.",
+                                                 "The farms are quieter since the Deadmines, they say."])
+        self.assertIsNone(F.Line(1453, "Stormwind City"))             # (a city: none)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_quest_handed_in_is_remembered_by_its_title(self):
+        e, F = self.westfall()
+        e.mock.zone = "Westfall"
+        e.ns.Commentary.Quest(166)
+        e.ns.Commentary.turning = None
+        e.lua.execute("""local M = ControllerCamHUD.ns.Commentary
+            M.turning = { id = 167, title = "The Defias Brotherhood" }
+            M.Quest(167)""")
+        self.assertEqual(e.ns.Commentary.Mine().titles["The Defias Brotherhood"], "Westfall")
+        self.assertTrue(F.Did("The Defias Brotherhood"))
+        self.assertEqual(e.errors(), [])
+
+    def test_on_a_flight_a_thought_of_the_zone_below_now_and_then(self):
+        e, F = self.westfall()
+        S, C = e.ns.Stories, e.ns.Commentary
+        S.random = lambda: 0.0                                        # (every roll comes up)
+        S.gap, S.lastStory = 99999, e.lua.eval("GetTime()")           # (no tale due: the land below only)
+        e.lua.execute("MAP = 1453")
+        e.mock.zone = "Stormwind City"
+        e.mock.taxi.onTaxi = True                                     # taking off over Stormwind (none here)
+        e.update(F.SETTLE_FROM + 2)
+        self.assertIsNone(C.Current())
+        e.lua.execute("MAP = 1436")                                   # over Westfall
+        e.mock.zone = "Westfall"
+        e.update(F.SETTLE - 2)
+        self.assertIsNone(C.Current())                                # (not at once: a border clipped is not a zone)
+        e.update(4)
+        r = C.Current()
+        self.assertIsNotNone(r)
+        self.assertIn(r.thought, ["Fields all the way to the sea.", "The Defias are bolder every week, they say."])
+        self.assertIn("Westfall", F.Describe())
+        self.assertEqual(F.said, 1)
+        e.update(C.HOLD + 2)                                          # one roll a zone: no more over Westfall
+        self.assertIsNone(C.Current())
+        self.assertEqual(F.said, 1)
+        e.mock.taxi.onTaxi = False
+        self.assertEqual(e.errors(), [])
+
+    def test_the_written_lines_are_well_formed(self):
+        for side, race in (("Horde", "Scourge"), ("Alliance", "Human")):
+            e = self.env(race=race, side=side)
+            zones = e.ns.Stories.Over.zones
+            self.assertGreater(len(list(zones.keys())), 0)
+            for map_id, z in zones.items():
+                for kind in z.keys():
+                    self.assertIn(kind, ("seen", "heard", "news", "memory"), map_id)
+                plain_seen = 0
+                for kind, pool in z.items():
+                    for line in pool.values():
+                        text = line if isinstance(line, str) else line[1]
+                        self.assertIsInstance(text, str, (map_id, kind))
+                        self.assertLessEqual(len(text), 200, text)
+                        if not isinstance(line, str):
+                            keys = set(str(k) for k in line.keys()) - {"1"}
+                            self.assertTrue(keys <= {"side", "before", "after", "quest", "jobs", "been"}, (text, keys))
+                            if line["side"] is not None:
+                                self.assertIn(line["side"], ("Alliance", "Horde"), text)
+                        if kind == "memory":                          # a memory only of what you did
+                            self.assertFalse(isinstance(line, str), text)
+                            self.assertTrue(line["quest"] or line["jobs"] or line["been"], text)
+                        if kind == "seen" and isinstance(line, str):
+                            plain_seen += 1
+                self.assertGreater(plain_seen, 0, map_id)            # anyone flying over sees something
+            self.assertEqual(e.errors(), [])
 
 
 class ClassVoices(unittest.TestCase):

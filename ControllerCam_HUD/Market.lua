@@ -306,6 +306,27 @@ function M.Closes(id, count)
     return out
 end
 
+-- The light figures under the graph (2026-12-06: "the line graphs could benefit from some light text data too
+-- to show % or value trends"): how far the price went over the days the graph covers, green up, red down, and its
+-- lowest and highest on those days. -> left, right; nil with fewer than two days.
+function M.GraphWords(id, count)
+    local h = M.History(id)
+    local from = math.max(1, #h - (count or 14) + 1)
+    local first, last = h[from], h[#h]
+    if not (first and last) or first == last then return nil end
+    local was, now = first.c or first.p, last.c or last.p
+    if not (was and was > 0 and now) then return nil end
+    local lo, hi = math.huge, 0
+    for i = from, #h do
+        local v = h[i].c or h[i].p
+        if v then lo, hi = math.min(lo, v), math.max(hi, v) end
+    end
+    local days = math.max(1, (last.d or 0) - (first.d or 0))
+    local left = L["%s in %d days"]:format(M.ShareText(now - was, (now - was) / was), days)
+    local right = GREY .. L["low %s, high %s"]:format(ns.Money(lo), ns.Money(hi)) .. "|r"
+    return left, right
+end
+
 function M.Lines(id)
     local lines = {}
     local verdict, more, want
@@ -490,23 +511,63 @@ function M.Advice(verdict, more, want, id)
     return AdviceTail(M.AdviceOnly(verdict, more, want, id), verdict, want, id)
 end
 
--- The advice under an item's tooltip: its scorecard (M.Scorecard), the best way first in gold, with no
--- "Recommendation:" over it; under it one line more: what a merchant sells it for (it caps what buyers pay),
--- else, away from a vendor, the first of the advice's details (where a recipe is learned, the crafted
--- comparison). The vendor's price is left out with "Vendor price in tooltips" off, unless it is the best way.
+-- The advice under an item's tooltip, in the user's own layout (2026-12-06):
+--   Keep: Hetkani's Cooking (150, now 74)
+--   Auction: [arrow] 1s 53c  75%  11 hours ago
+-- The best way first, its word in gold; then the auction line (the lowest price, which way it went since your
+-- visit before last, the chance one sells, when the house was read); then why it is not kept, where that says
+-- something (gear: how it compares with yours). No vendor line: the game's own "Sell Price" says it, unless a
+-- vendor is the best way. What a material is kept for on another character is said short ("Hetkani's Cooking
+-- (150, now 74)"); its recipe and where it is sold show on that character. Under it, one line more: what a
+-- merchant sells it for (it caps what buyers pay), else, away from a vendor, the first of the advice's details.
 -- All of it is in the Item details window (ItemInfo.lua).
+local NOTHING = "nothing says you need it"
 function M.TipAdvice(verdict, more, want, id, atVendor)
-    local lines, note = {}, nil
+    local lines, rest = {}, {}
+    local w = type(want) == "table" and want or {}
+    local function Line(label, text, best) return { (best and GOLD or GREY) .. label .. ":|r " .. (text or "") } end
+    local chance = (verdict == "auction" and w.chance) or M.SellChance(id) or M.CHANCE
+    local auction = M.AuctionText(id, chance)
+    -- another character's use, short; yours in full
+    local short = (w.recipe and not w.recipe.mine and w.short)
+        or (w.ahead and not w.ahead.mine and ns.Professions.AheadShort and ns.Professions.AheadShort(w.ahead))
+    local note
     for _, r in ipairs(M.Scorecard(id, verdict, more, want)) do
-        if r.kind ~= "vendor" or r.best or ns.db.vendorPrice then
-            lines[#lines + 1] = { r[1], r[2] }
+        local line
+        if r.kind == "auction" then
             note = note or r.note
+            -- (auction prices asked off: the line only where it is the advice)
+            if r.best or ns.db.auctionPrice then line = Line(L["Auction"], auction or r[2], r.best) end
+        elseif r.kind == "vendor" then
+            if r.best then
+                local why = (w.plain and w.why) or (ns.db.sell and ns.db.sell.junk[id] and L["you marked it as junk"])
+                    or (M.Quality(id) == 0 and L["grey items seldom sell at auction"])
+                    or (M.Auction(id) and L["the auction house would bring little more"]) or L["no better use known"]
+                local each = ns.db.vendorPrice and M.Vendor(id)
+                line = Line(L["Vendor"], (each and (ns.MoneyColored(each) .. "  ") or "") .. GREY .. why .. "|r", true)
+            end
+        elseif r.kind == "keep" then
+            local text = (r.best and short) or r[2]
+            local said = verdict == "auction" and w.plain and w.why and text:find(w.why, 1, true)   -- (said under it)
+            if r.best or not (said or text:find(L[NOTHING], 1, true)) then
+                line = Line(verdict == "equip" and L["Equip"] or L["Keep"], text, r.best)
+            end
+        else                                                    -- Disenchant, Craft
+            line = Line(r.kind == "disenchant" and L["Disenchant"] or L["Craft"], r[2], r.best)
+        end
+        if line and r.best then
+            table.insert(lines, 1, line)
+            -- sold: why, in a line under it ("crafters buy these at the auction house")
+            if r.kind == "auction" and w.plain and w.why then rest[#rest + 1] = { GREY .. w.why .. "|r" } end
+        elseif line then
+            table.insert(rest, r.kind == "auction" and 1 or #rest + 1, line)
         end
     end
+    for _, l in ipairs(rest) do lines[#lines + 1] = l end
     if note then
         lines[#lines + 1] = { GREY .. note .. "|r" }
-    elseif not atVendor then
-        local w, more_, most = type(want) == "table" and want or {}, {}, 1
+    elseif not atVendor and not short then
+        local more_, most = {}, 1
         if verdict == "skill" then                  -- what it is made into, the recipes with the window's arrows
             local all = M.AdviceOnly(verdict, more, want, id)
             for i = 3, #all do more_[#more_ + 1] = all[i] end
@@ -573,13 +634,30 @@ function M.AdviceOnly(verdict, more, want, id)
     return lines
 end
 
--- The tooltip panel's two parts: the prices, and the advice. Short, one line each (2026-12-05: the panel was
--- "often very crowded, hard to read", most of all at a vendor): the change since your last visit goes on the
--- auction line, and its graph beside it; what making it costs, on one line. At a vendor, only what a sale or a
--- purchase there turns on (what it costs, a vendor's and the auction house's price, the graph where the price
--- moved).
+-- The auction line's words: an arrow for which way the price went since your visit before last (green up, red
+-- down; none when it held), the lowest price, the chance one sells, and when the house was read. Nil with no
+-- price read. The arrows are the HUD's own (Media), coloured here: the game's fonts have none.
+local ARROW = "|TInterface\\AddOns\\ControllerCam_HUD\\Media\\arrow_%s:11:11:0:0:16:16:0:16:0:16:%d:%d:%d|t "
+function M.Marker(id)
+    local by = M.Change(id)
+    if not by or by == 0 then return "" end
+    if by > 0 then return ARROW:format("up", 111, 224, 106) end
+    return ARROW:format("down", 255, 96, 96)
+end
+function M.AuctionText(id, chance)
+    local each, t = M.Auction(id)
+    if not each then return nil end
+    local text = M.Marker(id) .. ns.MoneyColored(each)
+    if chance then text = text .. "  " .. ("%d%%"):format(math.floor(chance * 100 + 0.5)) end
+    return text .. GREY .. "  " .. Ago(t) .. "|r"
+end
+
+-- The tooltip panel's parts: the facts (what a merchant asks, what making it costs), the advice (with the
+-- auction line), and the price's last visits, for a graph at the bottom of the panel, as wide as it is. Short,
+-- a line each (2026-12-05: "often very crowded, hard to read"; 2026-12-06: tighter still, the user's layout).
+-- At a vendor the graph shows only where the price moved.
 function M.TipLines(id, tooltip)
-    local prices, advice = {}, {}
+    local prices, advice, graph = {}, {}, nil
     local atVendor = (ns.Vendor and ns.Vendor.merchantOpen) and true or false
     local cost, count = M.MerchantCost(tooltip)
     if cost then
@@ -587,21 +665,14 @@ function M.TipLines(id, tooltip)
     end
     local verdict, more, want
     if ns.db.auctionVerdict then verdict, more, want = M.Verdict(id) end
-    if ns.db.vendorPrice and not verdict then                 -- (with advice: its scorecard says it)
+    if ns.db.vendorPrice and not verdict then                 -- (with advice: a vendor's line only where it is best)
         local each = M.Vendor(id)
         if each then prices[#prices + 1] = Labelled(L["Vendor"], ns.MoneyColored(each)) end
     end
-    if ns.db.auctionPrice then
-        local each, t = M.Auction(id)
-        if each then
-            -- where it went from your visit before last to your last, and the line of its last visits beside it
-            local text = ns.MoneyColored(each) .. GREY .. " (" .. Ago(t) .. ")|r"
-            local by, share = M.Change(id)
-            if by then text = text .. "  " .. M.ShareText(by, share) end
-            local line = Labelled(L["Auction"], text)
-            if by and not (atVendor and by == 0) then line.graph = M.Closes(id, 14) end
-            prices[#prices + 1] = line
-        end
+    if ns.db.auctionPrice and M.Auction(id) then
+        if not verdict then prices[#prices + 1] = Labelled(L["Auction"], M.AuctionText(id, M.SellChance(id))) end
+        local by = M.Change(id)
+        if by and not (atVendor and by == 0) then graph = M.Closes(id, 14) end
     end
     if not atVendor then
         local parts = {}
@@ -609,7 +680,7 @@ function M.TipLines(id, tooltip)
         if #parts > 0 then prices[#prices + 1] = { table.concat(parts, "   ") } end
     end
     if verdict then advice = M.TipAdvice(verdict, more, want, id, atVendor) end
-    return prices, advice
+    return prices, advice, graph
 end
 
 ---------------------------------------------------------------------------
