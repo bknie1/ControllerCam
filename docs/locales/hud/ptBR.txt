@@ -433,6 +433,8 @@ esquiva
 vida
 mana
 crít. de feitiço
+mana/5 s
+vida/5 s
 O que os atributos valem para você
 ao lado de cada linha de atributo na dica de um item, quanto ela vale para o seu personagem: poder de ataque, poder de ataque de longo alcance, crítico, esquiva, vida, mana. O que não couber na dica fica no painel abaixo
 Nível do item
@@ -1261,6 +1263,7 @@ Bússola de missões: segue a câmera
 a bússola mostra para onde a câmera olha, não para onde seu personagem olha (eles diferem quando o analógico gira o personagem sem a câmera); desligado: para onde seu personagem olha
 algumas marcas na bússola de missões, ao seu redor, por vinte segundos
 Modo de pesca: desligado.
+Os gatilhos não podem ser o seu botão de pesca: eles escolhem qual barra do controle fica na frente, e pescar com um faz o jogo recusar os próprios botões. Você pesca com %s.
 Pesca: %s para lançar
 Pesca: %s ou clique aqui para lançar
 Pesca: clique aqui para lançar
@@ -1284,7 +1287,7 @@ aperte seu botão de pesca duas vezes rápido: o segundo toque coloca a melhor i
 Barras do controle ocultas ao pescar
 com uma vara de pesca nas mãos as barras do controle ficam ocultas, para ver bem a água; o aviso de pesca mostra o botão para lançar. Elas voltam assim que um combate começa ou a vara é guardada
 pesca com um botão desligada por ora, ou ligada de novo (com uma vara nas mãos ela liga sozinha)
-o botão que pesca: no início seu botão de interagir (Quadrado ou X), ou qualquer outro, um gatilho por exemplo (rt)
+o botão que pesca: no começo o seu botão de interagir (Quadrado ou X), ou qualquer outro menos os gatilhos, que são do jogo para as barras dele
 O litoral de Durotar é rocha vermelha e água rasa e morna. Os trolls das Ilhas do Eco dizem que a cavala passa em maior número quando a maré traz o cheiro das fogueiras de cozinha das ilhas.
 Os lagos de Mulgore são pequenos, límpidos e pacientes. Os tauren pescam neles como fazem todo o resto: devagar e com gratidão.
 Todo oásis dos Sertões é um ponto de encontro. Seja lá o que beba ali de dia, alguma coisa nada por baixo à noite.
@@ -1782,6 +1785,8 @@ Ocultar o registro
 Registro da masmorra
 Marcar a próxima missão
 Andar
+%s está por aqui
+Ainda não se sabe onde %s está
 Clique para ver o mapa
 Masmorras na lista de mapas do jogo (experimental)
 experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise
@@ -1854,6 +1859,153 @@ A compra não foi concluída: a lista é lida de novo.
 Acabaram ou o preço mudou: a lista é lida de novo.
 Comprado: chega pelo correio.
 Seu lance foi dado: se ninguém der mais, chega pelo correio.
+Fundo dos Recém-Chegados Skyborne
+um recém-chegado Skyborne
+Skyborne
+um pouco de tudo
+%s subiu. Temos um pouco de tudo, então subimos um pouco também.
+%s caiu. Temos um pouco de tudo, então caímos um pouco também.
+Pouca coisa se mexeu. Somos novos aqui e ainda estamos observando.
+Ferro e Armas de Durotar
+Grukka Mandíbula de Ferro
+orc
+minério, barras e pedra
+%s está em alta, e todo bando de guerra quer mais. Cavamos mais rápido e pegamos emprestado para a próxima mina.
+%s está em baixa esta semana. Ótimo. Compramos enquanto o preço está baixo e construímos assim mesmo.
+%s se mantém firme. Firmeza não constrói um império.
+Couro e Casco de Mulgore
+Hoka Capim-Alto
+tauren
+couro e peles
+%s rende mais. Os caçadores vão gostar, mas só tiramos o que as planícies podem dar.
+%s rende menos. Os rebanhos voltam toda primavera, e os preços também.
+Calmaria em %s, como a relva antes da chuva.
+Pescados das Ilhas do Eco
+Zan'jiri
+troll
+peixe, carne e comida
+Todo mundo tá querendo %s agora. As redes voltam cheias e o preço ainda sobe.
+%s tá em baixa hoje. O mar dá, o mar tira.
+%s não se mexe. Bom tempo pra pescar.
+Casa de Reagentes de Brill
+Merrow Vane
+Renegado
+ervas e poções
+%s encareceu. Os vivos adoram seus remédios.
+%s perdeu valor. Vai durar. Quase tudo dura, aqui embaixo.
+%s nem sobe nem desce. Um pouco como eu.
+Fundo de Reconstrução de Ventobravo
+Aldous Penhallow
+humano
+tecido e ataduras
+%s subiu. Os pedreiros estão pagos, os telhados vão subindo, e guardamos um pouco para o inverno.
+%s escorregou. Planejamos para isso, e o fundo aguenta.
+%s se mantém firme. Trabalho lento, mas a cidade está de pé.
+Guilda de Mineração Rocha Funda
+Brenna Sobrancelha de Carvão
+anão
+%s subiu! Mas não pegamos emprestado nem um cobre por isso, veja bem. Paga-se enquanto se cava.
+%s caiu. Altaforja já viu pior, e a guilda ainda paga o que deve.
+%s não se mexeu. Como uma boa montanha.
+Obras de Recuperação de Gnomeregan
+Fizzle Engrenalto
+gnomo
+peças, explosivos e dispositivos
+%s subiu, então todo dispositivo custa mais. Medimos duas vezes e compramos uma.
+%s caiu! Peças mais baratas, mais dispositivos. Esplêndido.
+%s não mudou, uma engrenagem a mais ou a menos.
+Remédios do Poço Lunar
+Ilyara Folha-da-Aurora
+elfo noturno
+ervas, essências e pós
+Todos procuram %s. A floresta dá, mas não colhemos mais do que ela pode dar.
+%s caiu. Paciência: as estações mudam.
+%s descansa, como a floresta descansa.
+Mrglcoin
+Gurgle, o Promotor
+murloc
+nada de nada
+Mrglcoin só sobe, amigo. Sobe feito bolha do fundo do mar!
+Uma quedinha! Segura firme. Murloc de verdade nunca vende.
+Mrglcoin está descansando. A próxima grande onda vem aí, mrgl.
+O lago inteiro quer Mrglcoin! Mrglglgl!
+Gurgle saiu da lagoa, e as fichas foram com ele.
+Horda
+Aliança
+uma moeda
+O quadro
+um índice de mercado
+O preço de cada casa segue seus produtos: o valor central de como os preços deles se moveram em cada dia em que você leu a casa de leilões. Um preço pode mentir; o valor central de muitos raramente mente.
+Mesmo minério, duas casas
+risco e retorno
+Durotar e Rocha Funda negociam o mesmo minério. A casa da Horda pega emprestado para crescer, então oscila uma vez e meia o que seus produtos oscilam; a casa da Aliança joga seguro, oscila menos e paga um pouco a cada dia em que você visita. Mais oscilação significa mais a ganhar e mais a perder.
+Espalhar
+diversificação
+Mais da metade do seu valor está em uma só casa. Uma casa pode perder um quinto em um dia, mas nove raramente caem juntas, então espalhar faz um dia ruim custar menos.
+A comissão se acumula
+custos de negociação
+Cinco negócios hoje, e cada um me pagou uma ficha em cem. É pouco uma vez e muito numa temporada, então quem fica parado muitas vezes guarda mais.
+Correr atrás da alta
+comprar caro
+Você comprou logo depois de uma grande alta. Um preço que disparou pode já conter todas as boas notícias, e altas muitas vezes recuam um pouco.
+Um mercado raso
+liquidez
+Esta casa se moveu com pouquíssimos produtos. Com poucos leilões, um só vendedor pode mexer um preço, então um grande movimento com pouco comércio diz menos que um pequeno com comércio movimentado.
+Pagamentos que crescem
+juros compostos
+Uma casa da Aliança acabou de pagar você. Ponha as fichas de volta nas ações dela e o próximo pagamento será um pouco maior: crescimento sobre crescimento, lento no começo e grande com o tempo.
+Vencer o quadro
+investir em índices
+Trinta dias. Ter um pouco de tudo, como faz o fundo Skyborne, é a marca a vencer; muitos negociantes que escolhem a dedo ficam para trás depois de pagar os custos.
+Nada por trás
+especulação
+O preço de uma casa segue produtos que as pessoas usam. Mrglcoin não segue nada: vale o que o próximo comprador pagar, e nada mais. Quando os compradores param de vir, o preço vai embora com eles.
+O promotor sumiu
+um rug pull
+Quem vendeu a moeda para todo mundo vendeu a sua e foi embora. Sem nada por trás de um preço, nada impede que ele caia. Só ponha o que você pode perder.
+Perdas sem teto
+venda a descoberto
+Você vendeu ações emprestadas para recomprá-las mais baratas. Se o preço cai, você fica com a diferença. Se sobe, você perde, e um preço pode subir sem fim, então uma venda a descoberto pode perder mais do que jamais poderia ganhar.
+A chamada de margem
+uma chamada de margem
+Sua venda a descoberto perdeu tanto que o que você reservou mal a cobria, então recomprei as ações para você pelo preço de hoje. Quem empresta sempre protege o empréstimo primeiro.
+Um short squeeze
+um short squeeze
+Uma casa em que você está vendido disparou. Todo vendedor a descoberto precisa recomprar cedo ou tarde, e as compras deles empurram o preço ainda mais para cima. As altas doem mais quando muitos estão vendidos.
+Seguro
+hedge
+Você comprou uma opção de venda (put) de uma casa da qual tem ações. Se ela cair, a put paga o que as ações perdem abaixo do preço dela. Você pagou um pouco para limitar um dia ruim, como um agricultor faz seguro da colheita.
+O tempo acaba
+decaimento temporal
+Sua put venceu com o preço acima do dela, então não pagou nada. Uma put vale menos a cada dia que passa, porque sobra menos tempo para o preço cair.
+Segunda-feira negra
+a quebra de 1987
+O quadro inteiro caiu um décimo em um dia. Em 19 de outubro de 1987, a bolsa de Nova York caiu mais de um quinto em um só dia. Depois disso, as bolsas criaram pausas que param os negócios quando os preços caem rápido demais.
+Uma bolha
+a bolha de Tóquio
+Um preço mais que dobrou em poucos dias. A bolsa de Tóquio mais ou menos triplicou no fim dos anos 1980, chegou ao pico no fim de 1989 e levou 34 anos para voltar a ele. Preços que sobem rápido assim muitas vezes caem rápido também.
+%d fichas
+Ainda não há preços: leia a casa de leilões primeiro.
+Você não tem ações dela.
+Ninguém empresta Mrglcoin. Ninguém nunca ia receber de volta.
+Você não está vendido nela.
+Ninguém vende puts de Mrglcoin.
+O Corretor empresta ações e vende puts quando você conhece o básico: %d de %d lições.
+Fichas insuficientes: custa %s.
+O preço está acima do preço da put: agora ela não pagaria nada.
+No seu quadro: %d de %d grandes altas recuaram em até cinco dias de preços.
+No mundo lá fora: %s.
+%s x%d: %d%% acima do preço de costume, uma boa hora para vender um pouco.
+Horda: pega emprestado para crescer, então se move %s vezes o que seus produtos se movem.
+Aliança: joga seguro, então se move %s vezes o que seus produtos se movem, e paga %s do valor das suas ações a cada dia em que você lê a casa de leilões.
+Nada por trás: a cada dia oscila conforme o humor do lago.
+O mercado todo: se move como seus produtos.
+Chamada de margem: sua venda a descoberto de %s foi recomprada.
+Nova lição: %s, em Lições.
+O sino de abertura: dia %d do seu quadro.
+Ainda não há preços: leia todos os preços e o quadro se abre.
+Valor %s: você %s, o mercado todo %s desde o começo.
+%s para gastar
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -1886,6 +2038,7 @@ Mercado
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
 Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
+30 dias, cada dia em que você lê a casa de leilões: verde em alta, vermelho em baixa
 Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 30 dias, o menor do dia: verde sobe, vermelho desce
 Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.
@@ -1903,6 +2056,54 @@ Você anunciou %d aqui, %d leilões vendidos
 Melhor
 Nenhum preço conhecido: leia a Casa de Leilões primeiro.
 %d voltaram sem vender
+Vender a descoberto
+Recomprar
+Put ao preço de hoje
+Put um décimo abaixo
+Cada put custa
+Pode vender a
+Comissão
+Reservado
+Custa
+Você recebe
+Ganho ou perda
+Fichas depois
+Perda máxima
+sem limite
+A partir de agora são suas: o valor delas segue o preço.
+Você recebe o preço de hoje, menos a comissão.
+Você vende agora ações emprestadas e precisa recomprá-las depois. Se o preço subir, não há limite para o que você pode perder; o Corretor as recompra para você se a perda chegar perto do que você reservou.
+Você recompra as ações que deve. O que você reservou volta para você.
+Por %d dias de preços você pode vender %d ações a %s cada, seja qual for o preço então. O máximo que você pode perder é o que paga agora.
+Sua conta
+%s (%s) desde seu último dia de preços
+Seu valor dia a dia começa hoje.
+Para gastar
+Em ações e moedas
+A descoberto
+Em puts, se usadas agora
+Desde o começo: você %s, o mercado todo %s
+Venda a descoberto e puts estão liberadas para você.
+Venda a descoberto e puts se abrem quando você conhece o básico: %d de %d lições.
+Preço
+em %d produtos
+Você tem %d, pagou %s, valem %s agora.
+Você está vendido em %d, reservou %s; recomprar agora: %s.
+O Corretor: pergunte o que há por trás. Aqui, nada além de um murloc.
+Seu valor, a cada dia em que você lê a casa de leilões: verde em alta, vermelho em baixa
+%d ações, pagas %s
+A descoberto: %s
+%d ações devidas, %s reservados
+Put: %s
+%d ações a %s, restam %d dias de preços
+sem dados
+Confirmar: %s
+Quantas
+Tipo de operação
+Negociando %s: escolha o tipo de operação e quantas, depois confirme.
+Usar a put
+Casas
+Lições
 Nada nas suas bolsas para vender aqui.
 Hoje nada vende melhor aqui que num vendedor; %d talvez, com paciência.
 O melhor primeiro: %d vendem melhor aqui que num vendedor, mais %d com paciência.
@@ -1936,9 +2137,10 @@ Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
 Suas vendas, o melhor primeiro: %d de %d vendem bem.
 Cerca de %s ganhos ao todo.
 Anunciar %s: escolha preço, quantidade e duração; A anuncia.
+Só dinheiro de brincadeira: fichas não compram nada fora deste quadro.
+Ainda sem lições: elas vêm conforme você negocia.
 Nada anunciado daqui ainda.
 Nenhum leilão seu está ativo, e você não tem lances.
-sem dados
 Venda rápida
 Paciente
 Ler todos os preços
@@ -2023,6 +2225,8 @@ Mercado: gráfico de preços em velas
 o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias
 Mercado: fita de preços
 uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita
+Mercado: a Bolsa
+uma página do Mercado com um jogo de bolsa jogado com fichas, nunca ouro: ações de nove casas comerciais cujos preços seguem os produtos que você lê na casa de leilões, a moeda de um murloc, venda a descoberto e puts, e as lições do Corretor sobre negócios; desligado: nenhuma página assim
 abrir ou fechar o Mercado (uma aba da casa de leilões)
 qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar
@@ -2221,6 +2425,8 @@ Nomes nas coisas com que você pode interagir
 um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: ficam sem nome, o aviso do próprio jogo já diz o que são)
 Placas de jogadores compactas em multidões
 numa capital, ou onde muitos jogadores se reúnem pelo mundo, as placas de outros jogadores mostram só nível, ícone de classe e primeiro nome, com uma barra fina enquanto lutam, para que uma praça cheia continue legível; quem você tem como alvo ou aponta aparece completo (em masmorras e raides o jogo desenha as placas amigas por conta própria)
+Destacar seu grupo e guilda
+um brilho suave atrás do nome de um jogador do seu grupo ou guilda, na cor do seu bate-papo de grupo (ou de raide) e de guilda, para reconhecê-los de passagem; a linha de guilda de um colega de guilda também ganha essa cor, e numa multidão seu grupo mantém as placas completas
 Mini placas
 lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; a opção do jogo decide se eles têm placas)
 Placas de nome do grupo em masmorras: só nomes

@@ -433,6 +433,8 @@ Ausweichen
 Gesundheit
 Mana
 Zauberkrit.
+Mana/5 Sek.
+Gesundheit/5 Sek.
 Was Werte dir bringen
 neben jeder Wertezeile im Tooltip eines Gegenstands, was sie deinem Charakter bringt: Angriffskraft, Distanzangriffskraft, kritische Treffer, Ausweichen, Gesundheit, Mana. Was nicht in den Tooltip passt, steht auf der Tafel darunter
 Gegenstandsstufe
@@ -1261,6 +1263,7 @@ Questkompass: folgt der Kamera
 der Kompass zeigt, wohin die Kamera blickt, nicht, wohin Eure Figur schaut (das ist verschieden, wenn der Stick die Figur ohne die Kamera dreht); aus: die Blickrichtung Eurer Figur
 ein paar Markierungen auf dem Questkompass, um dich herum, für zwanzig Sekunden
 Angelmodus: aus.
+Die Trigger können nicht deine Angeltaste sein: Mit ihnen wählt das Spiel, welche Gamepad-Leiste vorne ist, und Angeln darauf bringt das Spiel dazu, seine eigenen Tasten zu verweigern. Du angelst mit %s.
 Angeln: %s zum Auswerfen
 Angeln: %s oder hier klicken zum Auswerfen
 Angeln: hier klicken zum Auswerfen
@@ -1284,7 +1287,7 @@ drücke deine Angeltaste zweimal schnell: der zweite Druck bringt den besten Kö
 Gamepad-Leisten beim Angeln ausblenden
 mit einer Angel in der Hand sind die Gamepad-Leisten ausgeblendet, damit das Wasser frei zu sehen ist; die Angelanzeige zeigt die Taste zum Auswerfen. Sie sind zurück, sobald ein Kampf beginnt oder die Angel weggesteckt wird
 Ein-Tasten-Angeln vorerst aus oder wieder an (mit einer Angel in der Hand ist es von selbst an)
-die Taste, die angelt: anfangs deine Interaktionstaste (Quadrat oder X) oder jede andere, zum Beispiel ein Trigger (rt)
+die Taste, mit der du angelst: zu Beginn deine Interaktionstaste (Quadrat oder X), oder jede andere außer den Triggern, die gehören dem Spiel für seine Leisten
 Durotars Küste ist roter Fels und warmes Flachwasser. Die Trolle der Echoinseln sagen, die Makrelen ziehen am dichtesten, wenn die Flut den Duft der Kochfeuer von den Inseln herüberträgt.
 Die Seen von Mulgore sind klein, klar und geduldig. Die Tauren angeln dort so, wie sie alles andere tun: langsam und mit Dank.
 Jede Oase im Brachland ist ein Treffpunkt. Was auch immer dort bei Tag trinkt, bei Nacht schwimmt etwas darunter.
@@ -1782,6 +1785,8 @@ Log ausblenden
 Dungeon-Log
 Nächste Quest markieren
 Ebene
+%s ist hier in der Nähe
+Wo %s steht, ist noch nicht bekannt
 Klicken für seine Karte
 Dungeons in der Kartenliste des Spiels (experimentell)
 experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid
@@ -1854,6 +1859,153 @@ Der Kauf ist nicht durchgegangen: Die Liste wird neu gelesen.
 Die sind weg oder der Preis hat sich geändert: Die Liste wird neu gelesen.
 Gekauft: Es kommt per Post.
 Dein Gebot steht: Bietet niemand mehr, kommt es per Post.
+Neuankömmlingsfonds der Skyborne
+ein Neuankömmling der Skyborne
+Skyborne
+ein wenig von allem
+%s ist gestiegen. Wir halten ein wenig von allem, also sind wir auch ein wenig gestiegen.
+%s ist gefallen. Wir halten ein wenig von allem, also sind wir auch ein wenig gefallen.
+Kaum etwas hat sich bewegt. Wir sind neu hier und schauen noch zu.
+Durotar Eisen & Waffen
+Grukka Eisenkiefer
+Orc
+Erz, Barren und Stein
+%s ist teuer, und jede Kriegsschar will mehr. Wir graben schneller und leihen uns Geld für die nächste Mine.
+%s ist diese Woche billig. Gut. Wir kaufen, solange der Preis niedrig ist, und bauen trotzdem.
+%s bleibt stabil. Mit Stabilität baut man kein Imperium.
+Mulgore Fell & Huf
+Hoka Hochgras
+Tauren
+Leder und Häute
+%s bringt mehr ein. Die Jäger wird es freuen, aber wir nehmen nur, was die Ebenen entbehren können.
+%s bringt weniger ein. Die Herden kommen jeden Frühling zurück, und die Preise auch.
+%s ist ruhig wie das Gras vor dem Regen.
+Fang der Echoinseln
+Zan'jiri
+Troll
+Fisch, Fleisch und Essen
+Jeder will jetzt %s haben, ja. Die Netze kommen voll rein, und der Preis klettert trotzdem.
+%s ist heute billig. Das Meer gibt, das Meer nimmt.
+%s liegt still. Gutes Angelwetter.
+Reagenzienhaus Brill
+Merrow Vane
+Verlassene
+Kräuter und Tränke
+%s ist teuer geworden. Die Lebenden lieben ihre Heilmittel eben.
+%s hat an Wert verloren. Das hält sich. Das meiste hält sich, hier unten.
+%s steigt nicht und fällt nicht. Ganz wie ich.
+Wiederaufbaufonds Sturmwind
+Aldous Penhallow
+Mensch
+Stoff und Verbände
+%s ist gestiegen. Die Maurer sind bezahlt, die Dächer kommen drauf, und wir legen etwas für den Winter zurück.
+%s ist abgerutscht. Wir haben damit gerechnet, und der Fonds hält.
+%s ist stabil. Langsame Arbeit, aber die Stadt steht.
+Bergbaugilde Tiefenfels
+Brenna Kohlenbraue
+Zwerg
+%s ist gestiegen! Darauf leihen wir uns trotzdem kein Kupfer, wohlgemerkt. Bezahlt wird beim Graben.
+%s ist gefallen. Eisenschmiede hat Schlimmeres gesehen, und die Gilde zahlt weiter aus.
+%s hat sich nicht bewegt. Wie ein guter Berg.
+Gnomeregan-Rückgewinnungswerke
+Fizzle Zahnradstube
+Gnom
+Teile, Sprengstoffe und Geräte
+%s ist gestiegen, also kostet jedes Gerät mehr. Wir messen zweimal und kaufen einmal.
+%s ist gefallen! Billigere Teile, mehr Geräte. Großartig.
+%s ist unverändert, auf ein Zahnrad mehr oder weniger.
+Mondbrunnen-Heilmittel
+Ilyara Morgenblatt
+Nachtelf
+Kräuter, Essenzen und Staub
+%s ist gefragt. Der Wald gibt, aber wir sammeln nicht mehr, als er entbehren kann.
+%s ist gefallen. Geduld: Die Jahreszeiten wechseln.
+%s ruht, wie der Wald ruht.
+Mrglcoin
+Gurgel der Anpreiser
+Murloc
+gar nichts
+Mrglcoin steigt nur, Freund. Hoch wie eine Blase aus der Tiefe!
+Ein kleiner Knick! Durchhalten. Echte Murlocs verkaufen nie.
+Mrglcoin ruht. Die nächste große Welle kommt, mrgl.
+Jeder im See will Mrglcoin! Mrglglgl!
+Gurgel hat den Teich verlassen, und die Marken sind mit ihm gegangen.
+Horde
+Allianz
+eine Münze
+Die Tafel
+ein Marktindex
+Der Preis jedes Hauses folgt seinen Waren: die Mitte dessen, wie sich ihre Preise an jedem Tag bewegt haben, an dem du das Auktionshaus gelesen hast. Ein Preis kann lügen; die Mitte vieler lügt selten.
+Dasselbe Erz, zwei Häuser
+Risiko und Ertrag
+Durotar und Tiefenfels handeln mit demselben Erz. Das Haus der Horde leiht sich Geld, um zu wachsen, und schwankt daher anderthalbmal so weit wie seine Waren; das Haus der Allianz spielt auf Nummer sicher, schwankt weniger und zahlt an jedem Tag deines Besuchs ein wenig aus. Mehr Schwankung heißt mehr zu gewinnen und mehr zu verlieren.
+Breit streuen
+Streuung
+Mehr als die Hälfte deines Werts steckt in einem Haus. Ein Haus kann an einem Tag ein Fünftel verlieren, aber neun fallen selten zusammen; breit gestreut kostet dich ein schlechter Tag weniger.
+Die Gebühr läppert sich
+Handelskosten
+Heute fünf Geschäfte, und jedes hat mir eine Marke von hundert gezahlt. Einmal ist das wenig, über eine Saison viel, und so behält ein Händler, der stillhält, oft mehr.
+Einem Anstieg hinterherjagen
+teuer kaufen
+Du hast direkt nach einem großen Anstieg gekauft. Ein Preis, der gesprungen ist, enthält vielleicht schon alle guten Nachrichten, und Anstiege fallen oft ein Stück zurück.
+Ein dünner Markt
+Liquidität
+Dieses Haus hat sich auf sehr wenigen Waren bewegt. Bei wenigen Auktionen kann ein einzelner Verkäufer einen Preis bewegen, also sagt dir ein großer Sprung bei dünnem Handel weniger als ein kleiner bei regem Handel.
+Zahlungen, die wachsen
+Zinseszins
+Ein Haus der Allianz hat dir gerade etwas gezahlt. Steck die Marken zurück in seine Anteile, dann fällt die nächste Zahlung etwas größer aus: Wachstum auf Wachstum, erst langsam, mit der Zeit groß.
+Die Tafel schlagen
+Indexanlage
+Dreißig Tage sind um. Ein wenig von allem zu halten, wie es der Skyborne-Fonds tut, ist das Ergebnis, das es zu schlagen gilt; viele Händler, die gezielt auswählen, liegen am Ende dahinter, sobald ihre Kosten bezahlt sind.
+Nichts dahinter
+Spekulation
+Der Preis eines Hauses folgt Waren, die Leute benutzen. Mrglcoin folgt nichts: Er ist wert, was der nächste Käufer zahlt, und nicht mehr. Bleiben die Käufer aus, bleibt auch der Preis aus.
+Der Anpreiser ist weg
+ein Rug Pull
+Der, der allen die Münze verkauft hat, hat seine eigene verkauft und ist gegangen. Steht nichts hinter einem Preis, hält ihn nichts auf, wenn er fällt. Setz nur ein, was du verlieren kannst.
+Verluste ohne Obergrenze
+Leerverkauf
+Du hast geliehene Anteile verkauft, um sie billiger zurückzukaufen. Fällt der Preis, behältst du die Differenz. Steigt er, verlierst du, und ein Preis kann ohne Ende steigen; ein Leerverkauf kann also mehr verlieren, als er je gewinnen könnte.
+Die Nachschussforderung
+eine Nachschussforderung (Margin Call)
+Dein Leerverkauf hat so viel verloren, dass das Hinterlegte ihn kaum noch deckte, also habe ich die Anteile für dich zum heutigen Preis zurückgekauft. Ein Verleiher schützt immer zuerst das Geliehene.
+Ein Short Squeeze
+ein Short Squeeze
+Ein Haus, das du leer verkauft hast, ist hochgesprungen. Jeder Leerverkäufer muss früher oder später zurückkaufen, und diese Käufe treiben den Preis noch höher. Anstiege tun am meisten weh, wenn viele leer verkauft haben.
+Versicherung
+Absicherung (Hedging)
+Du hast einen Put auf ein Haus gekauft, an dem du Anteile hältst. Fällt es, zahlt der Put, was die Anteile unter seinem Preis verlieren. Du hast ein wenig gezahlt, um einen schlechten Tag zu begrenzen, wie ein Bauer seine Ernte versichert.
+Die Zeit läuft ab
+Zeitwertverfall
+Dein Put ist abgelaufen, während der Preis darüber lag, also hat er nichts gezahlt. Ein Put ist mit jedem Tag weniger wert, weil weniger Zeit bleibt, in der der Preis fallen kann.
+Schwarzer Montag
+der Börsenkrach von 1987
+Die ganze Tafel ist an einem Tag um ein Zehntel gefallen. Am 19. Oktober 1987 fiel der New Yorker Markt an einem Tag um mehr als ein Fünftel. Danach führten Börsen Pausen ein, die den Handel anhalten, wenn Preise zu schnell fallen.
+Eine Blase
+die Tokioter Blase
+Ein Preis hat sich in wenigen Tagen mehr als verdoppelt. Tokios Markt hat sich Ende der 1980er etwa verdreifacht, erreichte Ende 1989 seinen Höchststand und brauchte 34 Jahre, um wieder dorthin zu klettern. Preise, die so schnell steigen, fallen oft ebenso schnell.
+%d Marken
+Noch keine Preise: lies zuerst das Auktionshaus.
+Du hältst keine Anteile daran.
+Niemand verleiht Mrglcoin. Niemand bekäme ihn je zurück.
+Du hast davon nichts leer verkauft.
+Niemand verkauft Puts auf Mrglcoin.
+Der Makler verleiht Anteile und verkauft Puts, sobald du die Grundlagen kennst: %d von %d Lektionen.
+Nicht genug Marken: es kostet %s.
+Der Preis liegt über dem Preis des Puts: Er würde jetzt nichts zahlen.
+Auf deiner Tafel: %d von %d großen Anstiegen fielen binnen fünf Preistagen wieder zurück.
+In der weiten Welt: %s.
+%s x%d: %d%% über dem üblichen Preis, eine gute Zeit, etwas zu verkaufen.
+Horde: leiht sich Geld, um zu wachsen, und bewegt sich daher %s-mal so weit wie seine Waren.
+Allianz: spielt auf Nummer sicher, bewegt sich daher %s-mal so weit wie seine Waren und zahlt %s vom Wert deiner Anteile an jedem Tag, an dem du das Auktionshaus liest.
+Nichts dahinter: Jeden Tag schwankt er, wie die Laune des Sees es will.
+Der ganze Markt: bewegt sich wie seine Waren.
+Nachschussforderung: Dein Leerverkauf von %s wurde zurückgekauft.
+Neue Lektion: %s, unter Lektionen.
+Die Eröffnungsglocke: Tag %d deiner Tafel.
+Noch keine Preise: lies alle Preise, und die Tafel öffnet sich.
+Wert %s: du %s, der ganze Markt %s, seit du angefangen hast.
+%s zum Ausgeben
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -1886,6 +2038,7 @@ Markt
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
+30 Tage, an denen du das Auktionshaus gelesen hast: grün hoch, rot runter
 Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 30 Tage, der niedrigste des Tages: grün hoch, rot runter
 Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.
@@ -1903,6 +2056,54 @@ Du hast hier %d eingestellt, %d Auktionen verkauft
 Am besten
 Kein Preis bekannt: lies zuerst das Auktionshaus.
 %d kamen unverkauft zurück
+Leer verkaufen
+Zurückkaufen
+Put zum heutigen Preis
+Put ein Zehntel darunter
+Ein Put kostet
+Verkaufen zu
+Gebühr
+Hinterlegt
+Kosten
+Du erhältst
+Gewinn oder Verlust
+Marken danach
+Höchster Verlust
+unbegrenzt
+Sie gehören ab jetzt dir: Ihr Wert folgt dem Preis.
+Du erhältst den heutigen Preis, abzüglich der Gebühr.
+Du verkaufst jetzt geliehene Anteile und musst sie später zurückkaufen. Steigt der Preis, ist dein möglicher Verlust unbegrenzt; der Makler kauft sie für dich zurück, wenn dein Verlust an das Hinterlegte heranreicht.
+Du kaufst die Anteile zurück, die du schuldest. Das Hinterlegte bekommst du zurück.
+%d Preistage lang darfst du %d Anteile zu je %s verkaufen, egal wie der Preis dann steht. Du kannst höchstens verlieren, was du jetzt zahlst.
+Dein Konto
+%s (%s) seit deinem letzten Preistag
+Dein Wert Tag für Tag beginnt heute.
+Zum Ausgeben
+In Anteilen und Münzen
+In Leerverkäufen
+In Puts, jetzt eingelöst
+Seit du angefangen hast: du %s, der ganze Markt %s
+Leerverkäufe und Puts stehen dir offen.
+Leerverkäufe und Puts öffnen sich, sobald du die Grundlagen kennst: %d von %d Lektionen.
+Preis
+über %d Waren
+Du hältst %d, gezahlt %s, jetzt %s wert.
+Du hast %d leer verkauft, %s hinterlegt; Rückkauf jetzt: %s.
+Der Makler: Frag, was dahintersteht. Hier nichts als ein Murloc.
+Dein Wert an jedem Tag, an dem du das Auktionshaus liest: grün hoch, rot runter
+%d Anteile, gezahlt %s
+Leerverkauf: %s
+%d Anteile geschuldet, %s hinterlegt
+Put: %s
+%d Anteile zu %s, noch %d Preistage
+keine Daten
+Bestätigen: %s
+Wie viele
+Art des Geschäfts
+%s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
+Put einlösen
+Häuser
+Lektionen
 Nichts in deinen Taschen, das sich hier verkaufen lässt.
 Heute bringt hier nichts mehr als beim Händler; %d vielleicht, mit Geduld.
 Das Beste zuerst: %d bringen hier mehr als beim Händler, %d weitere mit Geduld.
@@ -1936,9 +2137,10 @@ Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
 Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
 Insgesamt etwa %s verdient.
 %s einstellen: Wähle Preis, Menge und Dauer; A stellt es ein.
+Nur Spielgeld: Marken kaufen nichts außerhalb dieser Tafel.
+Noch keine Lektionen: Sie kommen, während du handelst.
 Von hier wurde noch nichts eingestellt.
 Keine deiner Auktionen läuft, und du hast keine Gebote.
-keine Daten
 Schnellverkauf
 Geduldig
 Alle Preise lesen
@@ -2023,6 +2225,8 @@ Markt: Preisverlauf als Kerzen
 der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage
 Markt: Kursband
 ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band
+Markt: die Börse
+eine Seite des Markts mit einem Handelsspiel, gespielt mit Marken, nie mit Gold: Anteile an neun Handelshäusern, deren Preise den Waren folgen, die du im Auktionshaus liest, die Münze eines Murlocs, Leerverkäufe und Put-Optionen und die Lektionen des Maklers zum Handeln; aus: keine solche Seite
 den Markt öffnen oder schließen (ein Reiter des Auktionshauses)
 welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln
@@ -2221,6 +2425,8 @@ Namen über Dingen, mit denen du interagieren kannst
 ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: sie bleiben ohne Namen, die Anzeige des Spiels sagt bereits, was sie sind)
 Kompakte Spieler-Namensplaketten in Menschenmengen
 in einer Hauptstadt oder wo sich draußen in der Welt viele Spieler sammeln, zeigen die Plaketten anderer Spieler nur Stufe, Klassensymbol und Vornamen, mit einer schmalen Leiste, während sie kämpfen, damit ein voller Platz lesbar bleibt; wen du anvisierst oder auf wen du zeigst, erscheint vollständig (in Dungeons und Schlachtzügen zeichnet das Spiel freundliche Plaketten selbst)
+Gruppe und Gilde hervorheben
+ein sanftes Leuchten hinter dem Namen eines Spielers aus deiner Gruppe oder Gilde, in der Farbe deines Gruppen- (oder Schlachtzugs-) und Gildenchats, damit du sie im Vorbeigehen erkennst; die Gildenzeile eines Gildenmitglieds nimmt diese Farbe ebenfalls an, und im Gedränge behält deine Gruppe volle Namensplaketten
 Mini-Namensplaketten
 Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, entscheidet die Option des Spiels)
 Gruppen-Namensplaketten in Dungeons: nur Namen

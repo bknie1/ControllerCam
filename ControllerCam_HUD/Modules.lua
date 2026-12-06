@@ -16,7 +16,7 @@ local L = ns.L
 -- game loads by itself), its commands besides the switches', and the key bindings (Bindings.xml) it answers
 local MODULES = {
     { addon = "ControllerCam_HUD_Nameplates", switches = { "nameplates" },
-      keys = { plateValue = false, plateCrowd = true, plateDebuffs = true, plateAllDebuffs = false, plateBuffs = true,
+      keys = { plateValue = false, plateCrowd = true, plateKin = true, plateDebuffs = true, plateAllDebuffs = false, plateBuffs = true,
                plateCC = true, plateThreat = true, threatPercent = false, plateQuest = true, plateMotion = true,
                plateTitles = true, plateSubtitles = true, plateFriendBars = true, plateFriendsGame = false,
                platePower = true, plateCastTarget = true, platePercent = true, plateTargetName = true,
@@ -26,7 +26,7 @@ local MODULES = {
                plateFriendsHide = false },
       commands = { "names", "platealldebuffs", "platebuffs", "platecastalert", "platecasttarget", "platecc",
                    "plateclassicons", "platecompact", "platecrowd", "platedebuffs", "platefriendbars", "platefriendsgame",
-                   "platefriendshide", "platefriendsinside", "platehovernpc", "platelevels", "platelook", "platemini",
+                   "platefriendshide", "platefriendsinside", "platehovernpc", "platekin", "platelevels", "platelook", "platemini",
                    "platemotion", "platename", "plateobjects", "platepercent", "platepower", "platequest", "plates",
                    "plateserviceicons", "platesize", "platesubtitles", "platetargetname", "platethreat",
                    "platetitles", "platevalue", "threatpercent" } },
@@ -39,8 +39,8 @@ local MODULES = {
       commands = { "momentplace", "momenttest" } },
     { addon = "ControllerCam_HUD_Bags", switches = { "bagWindow" }, keys = { bagOrder = 1 }, commands = { "bagorder" } },
     { addon = "ControllerCam_HUD_Market", switches = { "ahPanel" },
-      keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true, ahFirst = true },
-      commands = { "ahcandles", "ahfirst", "ahinfo", "ahkept", "ahticker", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
+      keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true, ahFirst = true, ahExchange = true },
+      commands = { "ahcandles", "ahexchange", "ahfirst", "ahinfo", "ahkept", "ahticker", "ahvoice", "market" }, bindings = { "ControllerCamHUD_Market" } },
     { addon = "ControllerCam_HUD_Mentor", switches = { "skillPlan", "skillBank", "farmList" },
       keys = { farmSide = 1 },
       commands = { "farm", "levelplan" },

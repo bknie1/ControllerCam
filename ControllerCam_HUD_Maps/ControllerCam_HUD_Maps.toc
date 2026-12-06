@@ -2,7 +2,7 @@
 ## Title: ControllerCam HUD: Dungeon maps
 ## Notes: Dungeon maps on the game's world map: the dungeons new in WoW: Forever, drawn by Santiago Reyes (sreyesmaps.com, his maps are his own: CREDITS.md), and the game's own classic maps. Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
-## Version: 1.6.14
+## Version: 1.6.15
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\ControllerCam\Media\icon
 ## Dependencies: ControllerCam_HUD

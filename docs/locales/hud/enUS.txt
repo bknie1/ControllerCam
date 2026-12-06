@@ -433,6 +433,8 @@ dodge
 health
 mana
 spell crit
+MP5
+HP5
 What stats are worth to you
 beside each stat line of an item's tooltip, what it is worth to your character: attack power, ranged attack power, crit, dodge, health, mana. What does not fit inside the tooltip is on the panel under it
 Item level
@@ -1261,6 +1263,7 @@ Quest compass: follows the camera
 the compass shows the way the camera looks, not the way your character faces (they differ when the stick turns your character without the camera); off: the way your character faces
 a few marks on the quest compass, around you, for twenty seconds
 Fishing mode: off.
+The triggers can't be your fishing button: they choose which gamepad bar is in front, and fishing on one leaves the game refusing its own buttons. Fishing is on %s.
 Fishing: %s to cast
 Fishing: %s or click here to cast
 Fishing: click here to cast
@@ -1284,7 +1287,7 @@ press your fishing button twice quickly: the second press puts the best bait in 
 Gamepad bars put away while fishing
 with a fishing pole in your hands the gamepad bars are hidden, so the water is clear to look at; the fishing prompt shows the button to cast. They are back the moment a fight starts or the pole is put away
 one-button fishing off for now, or on again (with a pole in your hands it is on by itself)
-the button that fishes: your interact button to begin with (Square or X), or any other, a trigger for one (rt)
+the button that fishes: your interact button to begin with (Square or X), or any other but the triggers, which are the game's own for its bars
 Durotar's coast is red rock and warm shallows. Trolls of the Echo Isles say the mackerel run thickest when the tide carries the smell of the islands' cooking fires.
 The lakes of Mulgore are small, clear and patient. The tauren fish them the way they do everything else: slowly, and with thanks.
 Every oasis in the Barrens is a meeting place. Whatever drinks there by day, something swims under it by night.
@@ -1782,6 +1785,8 @@ Hide the log
 Dungeon log
 Mark the next quest
 Floor
+%s is around here
+Where %s stands is not known yet
 Click for its map
 Dungeons in the map's own list (experimental)
 experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so
@@ -1854,6 +1859,153 @@ The purchase did not go through: the list is read again.
 Those are gone or the price moved: the list is read again.
 Bought: it comes to you by mail.
 Your bid is in: if no one bids more, it comes to you by mail.
+Skyborne Newcomers' Fund
+a Skyborne newcomer
+Skyborne
+a little of everything
+%s rose. We hold a little of everything, so we rose a little too.
+%s fell. We hold a little of everything, so we fell a little too.
+Not much moved. We are new here and still watching.
+Durotar Iron & Arms
+Grukka Ironjaw
+orc
+ore, bars and stone
+%s is dear, and every warband wants more. We dig faster and borrow for the next mine.
+%s is cheap this week. Good. We buy while it is low and build anyway.
+%s holds steady. Steady does not build an empire.
+Mulgore Hide & Hoof
+Hoka Tallgrass
+tauren
+leather and hides
+%s fetches more. The hunters will be glad, but we take only what the plains can spare.
+%s fetches less. The herds come back each spring, and so do prices.
+%s is calm, like the grass before rain.
+Echo Isles Catch
+Zan'jiri
+troll
+fish, meat and food
+Everybody be wanting %s now. The nets come in full and the price still climbs.
+%s be cheap today. The sea gives, the sea takes.
+%s sits quiet. Good fishing weather.
+Brill Reagent House
+Merrow Vane
+Forsaken
+herbs and potions
+%s has grown dear. The living do love their remedies.
+%s lost value. It will keep. Most things do, down here.
+%s neither rises nor falls. Rather like me.
+Stormwind Rebuilding Fund
+Aldous Penhallow
+human
+cloth and bandages
+%s is up. The masons are paid, the roofs go on, and we keep a little back for winter.
+%s slipped. We planned for it, and the fund holds.
+%s is steady. Slow work, but the city stands.
+Deeprock Mining Guild
+Brenna Coalbrow
+dwarf
+%s is up! We will not borrow a copper on it, mind. Pay as you dig.
+%s dropped. Ironforge has seen worse, and the guild still pays its due.
+%s has not moved. Like a good mountain.
+Gnomeregan Reclamation Works
+Fizzle Gearloft
+gnome
+parts, explosives and devices
+%s is up, so every gadget costs more. We measure twice and buy once.
+%s is down! Cheaper parts, more gadgets. Splendid.
+%s is unchanged, give or take a gear.
+Moonwell Remedies
+Ilyara Dawnleaf
+night elf
+herbs, essences and dust
+%s is sought after. The forest gives, but we gather no more than it can spare.
+%s has fallen. Patience: the seasons turn.
+%s rests, as the forest rests.
+Mrglcoin
+Gurgle the Promoter
+murloc
+nothing at all
+Mrglcoin only goes up, friend. Up like a bubble from the deep!
+A small dip! Hold on. Real murlocs never sell.
+Mrglcoin rests. The next big wave is coming, mrgl.
+Everyone in the lake wants Mrglcoin! Mrglglgl!
+Gurgle has left the pond, and the chits went with him.
+Horde
+Alliance
+a coin
+The board
+a market index
+Each house's price follows its goods: the middle of how their prices moved on each day you read the auction house. One price can lie; the middle of many seldom does.
+Same ore, two houses
+risk and reward
+Durotar and Deeprock trade the same ore. The Horde house borrows to grow, so it swings half again as far as its goods; the Alliance house plays safe, swings less and pays a little each day you visit. More swing means more to win and more to lose.
+Spreading out
+diversification
+More than half your worth sits in one house. One house can lose a fifth in a day, but nine seldom fall together, so spreading out makes a bad day cost you less.
+The cut adds up
+trading costs
+Five trades today, and each paid me one chit in a hundred. That is small once and large over a season, so a trader who sits still often keeps more.
+Chasing a rise
+buying high
+You bought just after a big rise. A price that has jumped may already hold all the good news, and rises often fall back some.
+A thin market
+liquidity
+This house moved on very few goods. With few auctions, one seller can swing a price, so a big move on thin trade tells you less than a small one on busy trade.
+Payments that grow
+compounding
+An Alliance house just paid you. Put the chits back into its shares and the next payment is a little bigger: growth on growth, slow at first and large over time.
+Beating the board
+index investing
+Thirty days in. Holding a little of everything, as the Skyborne fund does, is the score to beat; many traders who pick and choose end up behind it once their costs are paid.
+Nothing behind it
+speculation
+A house's price follows goods people use. Mrglcoin follows nothing: it is worth what the next buyer pays, and no more. When the buyers stop coming, so does the price.
+The promoter left
+a rug pull
+The one who sold everyone the coin sold his own and left. With nothing behind a price, nothing stops it falling. Only put in what you can lose.
+Losses with no ceiling
+short selling
+You sold shares you borrowed, to buy them back cheaper. If the price falls, you keep the difference. If it rises, you lose, and a price can rise without end, so a short can lose more than it ever could win.
+The margin call
+a margin call
+Your short lost so much that what you set aside barely covered it, so I bought the shares back for you at today's price. A lender always protects the loan first.
+A short squeeze
+a short squeeze
+A house you are short of jumped. Every short seller must buy back sooner or later, and their buying pushes the price higher still. Rises hurt most when many are short.
+Insurance
+hedging
+You bought a put on a house you hold. If it falls, the put pays what the shares lose under its price. You paid a little to cap a bad day, as a farmer insures a harvest.
+Time runs out
+time decay
+Your put ran out with the price above it, so it paid nothing. A put is worth less with each day that passes, because there is less time for the price to fall.
+Black Monday
+the crash of 1987
+The whole board fell a tenth in one day. On 19 October 1987 the New York market fell by more than a fifth in one day. Exchanges then added pauses that stop trading when prices fall too fast.
+A bubble
+the Tokyo bubble
+A price has more than doubled in a few days. Tokyo's market roughly tripled in the late 1980s, peaked at the end of 1989, and took 34 years to climb back to that peak. Prices that climb this fast often fall as fast.
+%d chits
+No prices yet: read the auction house first.
+You hold no shares of it.
+Nobody lends Mrglcoin. Nobody would ever get it back.
+You are not short of it.
+Nobody sells puts on Mrglcoin.
+The Broker lends shares and sells puts once you know the basics: %d of %d lessons.
+Not enough chits: it costs %s.
+The price is above the put's price: it would pay nothing now.
+On your board: %d of %d big rises fell back within five days of prices.
+In the wider world: %s.
+%s x%d: %d%% above its usual price, a good time to sell some.
+Horde: borrows to grow, so it moves %s times as far as its goods.
+Alliance: plays safe, so it moves %s times as far as its goods, and pays %s of your shares' worth each day you read the house.
+Nothing behind it: each day it swings as the lake's mood takes it.
+The whole market: it moves as its goods do.
+Margin call: your short of %s was bought back.
+New lesson: %s, under Lessons.
+The opening bell: day %d of your board.
+No prices yet: read all prices and the board opens.
+Worth %s: you %s, the whole market %s since you started.
+%s to spend
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)
@@ -1886,6 +2038,7 @@ Market
 every coin counted, friend
 Nothing in your bags can be sold here.
 One day of prices so far: a candle comes each day you visit the auction house.
+30 days, each day you read the house: green up, red down
 Each visit a candle: green closed higher, red lower
 30 days, the day's lowest: green up, red down
 No price history yet: read the auction house on a few days.
@@ -1903,6 +2056,54 @@ You posted %d here, %d auctions sold
 Best
 No price known: read the auction house first.
 %d came back unsold
+Sell short
+Buy back
+Put at today's price
+Put a tenth under
+Each put costs
+You may sell at
+The cut
+Set aside
+It costs
+You get
+Gain or loss
+Chits after
+The most you can lose
+no limit
+You own them from now on: their worth follows the price.
+You get today's price, less the cut.
+You sell borrowed shares now and must buy them back later. If the price rises, there is no limit to what you can lose; the Broker buys them back for you if your loss nears what you set aside.
+You buy back the shares you owe. What you set aside comes back to you.
+For %d days of prices you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now.
+Your account
+%s (%s) since your last day of prices
+Your worth by day starts today.
+To spend
+In shares and coins
+In shorts
+In puts, if used now
+Since you started: you %s, the whole market %s
+Short selling and puts are open to you.
+Short selling and puts open once you know the basics: %d of %d lessons.
+Price
+on %d goods
+You hold %d, paid %s, worth %s now.
+You are short %d, set aside %s; buying back now: %s.
+The Broker: ask what stands behind it. Here, nothing but a murloc.
+Your worth, each day you read the house: green up, red down
+%d shares, paid %s
+Short: %s
+%d shares owed, %s set aside
+Put: %s
+%d shares at %s, %d days of prices left
+no data
+Confirm: %s
+How many
+Kind of trade
+Trading %s: choose the kind of trade and how many, then confirm.
+Use the put
+Houses
+Lessons
 Nothing in your bags to sell here.
 Nothing sells better here than at a vendor today; %d might, with patience.
 Best first: %d sell better here than at a vendor, %d more with patience.
@@ -1936,9 +2137,10 @@ Your book, friend, best first: %d of %d sell well.
 Your sales, best first: %d of %d sell well.
 About %s earned in all.
 Posting %s: set your price, how many and how long; A posts it.
+Play money only: chits buy nothing outside this board.
+No lessons yet: they come as you trade.
 Nothing posted from here yet.
 None of yours are up, and you have no bids.
-no data
 Quick sale
 Patient
 Read all prices
@@ -2023,6 +2225,8 @@ Market: price chart as candles
 the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days
 Market: price tape
 a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape
+Market: the Exchange
+a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, a murloc's coin, short selling and puts, and the Broker's lessons on trading; off: no such page
 open or close the Market (a tab of the auction house)
 which auction house this client has (for troubleshooting)
 farm
@@ -2221,6 +2425,8 @@ Names on things you can interact with
 a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)
 Compact player plates in crowds
 in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)
+Mark your group and guild
+a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates
 Mini plates
 minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)
 Party nameplates in dungeons: names only

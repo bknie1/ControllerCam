@@ -167,7 +167,7 @@ local LAYOUT = {
         { head = "Which nameplates", "nameplates", "plateFriendsGame", "plateHoverNPC", "plateObjects", "plateMini",
           "plateCrowd", "plateFriendsInside", "plateFriendsHide" },
         { head = "Look", "plateLook", "plateSize", "plateCompact", "plateName", "plateMotion" },
-        { head = "Names", "plateLevels", "plateClassIcons", "plateTitles", "plateSubtitles", "plateServiceIcons",
+        { head = "Names", "plateLevels", "plateClassIcons", "plateTitles", "plateSubtitles", "plateKin", "plateServiceIcons",
           "plateTargetName", "plateQuest" },
         { head = "Health and power", "plateValue", "platePercent", "platePower", "plateFriendBars" },
         { head = "In a fight", "plateThreat", "plateCastAlert", "plateCastTarget", "plateDebuffs", "plateAllDebuffs",
@@ -234,7 +234,7 @@ local LAYOUT = {
     { page = "Items and auction house", groups = {
         { head = "Item advice", "auctionVerdict", "adviceUnsure", "upgradeSpecs", "statValues", "questItems", "skillKeep" },
         { head = "Tooltips", "invTotals", "vendorPrice", "auctionPrice", "craftCost" },
-        { head = "Auction house", "ahPanel", "ahFirst", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker" },
+        { head = "Auction house", "ahPanel", "ahFirst", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker", "ahExchange" },
         { head = "Appearances", "transmogSets", "tipAppearance" },
     } },
     { page = "Fishing and professions", groups = {

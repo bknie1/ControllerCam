@@ -433,6 +433,8 @@ schivata
 salute
 mana
 crit. magico
+mana/5 s
+salute/5 s
 Quanto valgono le statistiche per te
 accanto a ogni riga di statistica nel tooltip di un oggetto, quanto vale per il tuo personaggio: potenza d'attacco, potenza d'attacco a distanza, critico, schivata, salute, mana. Ciò che non entra nel tooltip è nel pannello sotto
 Livello oggetto
@@ -1261,6 +1263,7 @@ Bussola delle missioni: segue la visuale
 la bussola mostra dove guarda la visuale, non dove guarda il tuo personaggio (sono diversi quando lo stick gira il personaggio senza la visuale); disattivato: dove guarda il tuo personaggio
 alcuni segni sulla bussola delle missioni, intorno a te, per venti secondi
 Modalità pesca: disattivata.
+I grilletti non possono essere il tuo tasto per pescare: scelgono quale barra del controller sta davanti, e pescare con uno fa rifiutare al gioco i suoi stessi tasti. Peschi con %s.
 Pesca: %s per lanciare
 Pesca: %s o clicca qui per lanciare
 Pesca: clicca qui per lanciare
@@ -1284,7 +1287,7 @@ premi due volte rapidamente il pulsante di pesca: la seconda pressione mette la 
 Barre del controller nascoste durante la pesca
 con una canna da pesca in mano le barre del controller sono nascoste, per vedere bene l'acqua; l'avviso di pesca mostra il tasto per lanciare. Tornano appena inizia un combattimento o la canna viene riposta
 pesca con un pulsante disattivata per ora, o di nuovo attiva (con una canna in mano si attiva da sola)
-il pulsante che pesca: all'inizio il tuo pulsante di interazione (Quadrato o X), o qualsiasi altro, per esempio un grilletto (rt)
+il tasto con cui peschi: all'inizio il tuo tasto di interazione (Quadrato o X), o qualsiasi altro tranne i grilletti, che servono al gioco per le sue barre
 La costa di Durotar è roccia rossa e bassi fondali tiepidi. I troll delle Isole dell'Eco dicono che gli sgombri passano più fitti quando la marea porta l'odore dei fuochi di cucina delle isole.
 I laghi di Mulgore sono piccoli, limpidi e pazienti. I tauren ci pescano come fanno tutto il resto: con calma, e ringraziando.
 Ogni oasi delle Savane è un luogo d'incontro. Qualunque cosa ci beva di giorno, di notte lì sotto nuota qualcos'altro.
@@ -1782,6 +1785,8 @@ Nascondi il registro
 Registro del dungeon
 Segna la prossima missione
 Piano
+%s è da queste parti
+Non si sa ancora dove si trovi %s
 Clicca per la sua mappa
 Spedizioni nell'elenco delle mappe del gioco (sperimentale)
 sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo
@@ -1854,6 +1859,153 @@ L'acquisto non è riuscito: l'elenco viene riletto.
 Sono spariti o il prezzo è cambiato: l'elenco viene riletto.
 Comprato: ti arriva per posta.
 La tua offerta è registrata: se nessuno offre di più, ti arriva per posta.
+Fondo dei Nuovi Arrivati Skyborne
+un nuovo arrivato Skyborne
+Skyborne
+un po' di tutto
+%s sale. Abbiamo un po' di tutto, quindi saliamo un po' anche noi.
+%s scende. Abbiamo un po' di tutto, quindi scendiamo un po' anche noi.
+Poco si è mosso. Siamo nuovi qui e stiamo ancora a guardare.
+Ferro e Armi di Durotar
+Grukka Mascellaferrea
+orco
+minerale, barre e pietra
+%s rincara, e ogni banda da guerra ne vuole di più. Scaviamo più in fretta e prendiamo in prestito per la prossima miniera.
+%s costa poco questa settimana. Bene. Compriamo finché il prezzo è basso e costruiamo comunque.
+%s resta stabile. La stabilità non costruisce un impero.
+Pelli e Zoccoli di Mulgore
+Hoka Erbalta
+tauren
+cuoio e pelli
+%s rende di più. I cacciatori ne saranno lieti, ma prendiamo solo ciò che le pianure possono dare.
+%s rende di meno. Le mandrie tornano ogni primavera, e così i prezzi.
+Calma su %s, come l'erba prima della pioggia.
+Pescato delle Isole dell'Eco
+Zan'jiri
+troll
+pesce, carne e cibo
+Tutti vogliono %s adesso, eh. Le reti tornano piene e il prezzo sale ancora.
+%s costa poco oggi. Il mare dà, il mare prende.
+%s non si muove. Bel tempo per pescare.
+Casa dei Reagenti di Brill
+Merrow Vane
+Reietto
+erbe e pozioni
+%s rincara. I vivi amano proprio i loro rimedi.
+%s ha perso valore. Si conserva. Quaggiù quasi tutto si conserva.
+%s né sale né scende. Un po' come me.
+Fondo per la Ricostruzione di Roccavento
+Aldous Penhallow
+umano
+stoffa e bende
+%s sale. I muratori sono pagati, i tetti vanno su, e teniamo un po' da parte per l'inverno.
+%s ha perso un po'. Lo avevamo previsto, e il fondo regge.
+%s resta stabile. Lavoro lento, ma la città è in piedi.
+Gilda Mineraria di Roccafonda
+Brenna Ciglio di Carbone
+nano
+%s sale! Ma bada, non prendiamo in prestito nemmeno un rame. Si paga mentre si scava.
+%s ha perso terreno. Forgiardente ha visto di peggio, e la gilda paga ancora il dovuto.
+%s non si muove. Come una buona montagna.
+Officine di Riconquista di Gnomeregan
+Fizzle Altingranaggio
+gnomo
+componenti, esplosivi e congegni
+%s sale, quindi ogni congegno costa di più. Misuriamo due volte e compriamo una.
+%s scende! Componenti più economici, più congegni. Splendido.
+%s non cambia, ingranaggio più ingranaggio meno.
+Rimedi del Pozzo Lunare
+Ilyara Fogliadaurora
+elfo della notte
+erbe, essenze e polveri
+Tutti cercano %s. La foresta dà, ma non raccogliamo più di quanto possa dare.
+%s ha perso valore. Pazienza: le stagioni girano.
+%s riposa, come riposa la foresta.
+Mrglcoin
+Gurgle il Promotore
+murloc
+proprio niente
+Mrglcoin sale e basta, amico. Sale come una bolla dagli abissi!
+Un piccolo calo! Tieni duro. I veri murloc non vendono mai.
+Mrglcoin riposa. La prossima grande onda sta arrivando, mrgl.
+Tutto il lago vuole Mrglcoin! Mrglglgl!
+Gurgle ha lasciato lo stagno, e i gettoni sono andati con lui.
+Orda
+Alleanza
+una moneta
+Il tabellone
+un indice di mercato
+Il prezzo di ogni casa segue le sue merci: il valore centrale di come si sono mossi i loro prezzi in ogni giorno in cui hai letto la casa d'aste. Un prezzo può mentire; il valore centrale di molti raramente lo fa.
+Stesso minerale, due case
+rischio e rendimento
+Durotar e Roccafonda commerciano lo stesso minerale. La casa dell'Orda prende in prestito per crescere, quindi oscilla una volta e mezza quanto le sue merci; la casa dell'Alleanza va sul sicuro, oscilla meno e paga un po' ogni giorno in cui passi. Più oscillazione significa più da vincere e più da perdere.
+Diversificare
+diversificazione
+Più di metà del tuo valore sta in una sola casa. Una casa può perdere un quinto in un giorno, ma nove raramente cadono insieme, quindi diversificare rende meno costosa una brutta giornata.
+La commissione si somma
+costi di negoziazione
+Cinque scambi oggi, e ognuno mi ha pagato un gettone su cento. È poco una volta e tanto in una stagione, quindi chi sta fermo spesso tiene di più.
+Inseguire un rialzo
+comprare caro
+Hai comprato subito dopo un forte rialzo. Un prezzo che è balzato in alto può già contenere tutte le buone notizie, e i rialzi spesso ricadono un po'.
+Un mercato sottile
+liquidità
+Questa casa si è mossa su pochissime merci. Con poche aste, un solo venditore può spostare un prezzo, quindi un grande movimento su scambi scarsi dice meno di uno piccolo su scambi vivaci.
+Pagamenti che crescono
+interesse composto
+Una casa dell'Alleanza ti ha appena pagato. Rimetti i gettoni nelle sue azioni e il prossimo pagamento sarà un po' più grande: crescita sulla crescita, lenta all'inizio e grande col tempo.
+Battere il tabellone
+investire in indici
+Trenta giorni. Tenere un po' di tutto, come fa il fondo Skyborne, è il risultato da battere; molti trader che scelgono caso per caso finiscono dietro, una volta pagati i costi.
+Niente dietro
+speculazione
+Il prezzo di una casa segue merci che la gente usa. Mrglcoin non segue niente: vale quanto paga il prossimo compratore, e non di più. Quando i compratori smettono di arrivare, il prezzo se ne va con loro.
+Il promotore se n'è andato
+un rug pull
+Chi ha venduto la moneta a tutti ha venduto la sua e se n'è andato. Se dietro un prezzo non c'è niente, niente ne ferma la caduta. Metti solo ciò che puoi permetterti di perdere.
+Perdite senza limite
+vendita allo scoperto
+Hai venduto azioni prese in prestito, per ricomprarle a meno. Se il prezzo scende, ti tieni la differenza. Se sale, perdi, e un prezzo può salire senza fine, quindi una vendita allo scoperto può perdere più di quanto potrebbe mai vincere.
+La margin call
+una margin call
+Il tuo scoperto ha perso così tanto che ciò che avevi accantonato bastava appena a coprirlo, quindi ho ricomprato io le azioni per te al prezzo di oggi. Chi presta protegge sempre prima il prestito.
+Uno short squeeze
+uno short squeeze
+Una casa su cui sei allo scoperto è balzata in alto. Chi vende allo scoperto prima o poi deve ricomprare, e i suoi acquisti spingono il prezzo ancora più su. I rialzi fanno più male quando molti sono allo scoperto.
+Assicurazione
+copertura
+Hai comprato un'opzione put su una casa di cui hai azioni. Se scende, la put paga ciò che le azioni perdono sotto il suo prezzo. Hai pagato poco per limitare una brutta giornata, come un contadino assicura il raccolto.
+Il tempo scade
+decadimento temporale
+La tua put è scaduta con il prezzo sopra il suo, quindi non ha pagato nulla. Una put vale meno a ogni giorno che passa, perché resta meno tempo per la discesa del prezzo.
+Lunedì nero
+il crollo del 1987
+L'intero tabellone è sceso di un decimo in un giorno. Il 19 ottobre 1987 la borsa di New York perse più di un quinto in un solo giorno. Le borse aggiunsero poi delle pause che fermano le contrattazioni quando i prezzi scendono troppo in fretta.
+Una bolla
+la bolla di Tokyo
+Un prezzo è più che raddoppiato in pochi giorni. La borsa di Tokyo triplicò all'incirca alla fine degli anni '80, toccò il picco alla fine del 1989 e impiegò 34 anni per tornarci. I prezzi che salgono così in fretta spesso scendono altrettanto in fretta.
+%d gettoni
+Ancora nessun prezzo: leggi prima la casa d'aste.
+Non ne possiedi azioni.
+Nessuno presta Mrglcoin. Nessuno li riavrebbe mai indietro.
+Non sei allo scoperto su questo titolo.
+Nessuno vende put su Mrglcoin.
+Il Mediatore presta azioni e vende put quando conosci le basi: %d lezioni su %d.
+Gettoni insufficienti: costa %s.
+Il prezzo è sopra quello della put: ora non pagherebbe nulla.
+Sul tuo tabellone: %d rialzi forti su %d sono ricaduti entro cinque giorni di prezzi.
+Nel resto del mondo: %s.
+%s x%d: %d%% sopra il suo prezzo abituale, un buon momento per venderne un po'.
+Orda: prende in prestito per crescere, quindi si muove %s volte quanto le sue merci.
+Alleanza: va sul sicuro, quindi si muove %s volte quanto le sue merci, e paga il %s del valore delle tue azioni ogni giorno in cui leggi la casa d'aste.
+Niente dietro: ogni giorno oscilla secondo l'umore del lago.
+L'intero mercato: si muove come le sue merci.
+Margin call: il tuo scoperto su %s è stato ricomprato.
+Nuova lezione: %s, in Lezioni.
+La campanella d'apertura: giorno %d del tuo tabellone.
+Ancora nessun prezzo: leggi tutti i prezzi e il tabellone si apre.
+Valore %s: tu %s, l'intero mercato %s da quando hai iniziato.
+%s da spendere
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
@@ -1886,6 +2038,7 @@ Mercato
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
+30 giorni, ogni giorno in cui leggi la casa d'aste: verde in salita, rosso in discesa
 Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 30 giorni, il più basso del giorno: verde su, rosso giù
 Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.
@@ -1903,6 +2056,54 @@ Hai messo in vendita %d qui, %d aste vendute
 Meglio
 Nessun prezzo noto: leggi prima la casa d'aste.
 %d tornati invenduti
+Vendi allo scoperto
+Ricompra
+Put al prezzo di oggi
+Put un decimo sotto
+Ogni put costa
+Puoi vendere a
+Commissione
+Accantonato
+Costa
+Ricevi
+Utile o perdita
+Gettoni dopo
+Perdita massima
+nessun limite
+Da ora sono tue: il loro valore segue il prezzo.
+Ricevi il prezzo di oggi, meno la commissione.
+Vendi ora azioni prese in prestito e dovrai ricomprarle più avanti. Se il prezzo sale, non c'è limite a quanto puoi perdere; il Mediatore le ricompra per te se la perdita si avvicina a ciò che hai accantonato.
+Ricompri le azioni che devi. Ciò che hai accantonato ti torna indietro.
+Per %d giorni di prezzi puoi vendere %d azioni a %s l'una, qualunque sia il prezzo allora. Il massimo che puoi perdere è ciò che paghi ora.
+Il tuo conto
+%s (%s) dal tuo ultimo giorno di prezzi
+Il tuo valore giorno per giorno parte da oggi.
+Da spendere
+In azioni e monete
+Allo scoperto
+In put, se usate ora
+Da quando hai iniziato: tu %s, l'intero mercato %s
+Vendita allo scoperto e put sono a tua disposizione.
+Vendita allo scoperto e put si sbloccano quando conosci le basi: %d lezioni su %d.
+Prezzo
+su %d merci
+Ne hai %d, pagate %s, ora valgono %s.
+Sei allo scoperto di %d, accantonati %s; ricomprare ora: %s.
+Il Mediatore: chiedi cosa c'è dietro. Qui, nient'altro che un murloc.
+Il tuo valore, ogni giorno in cui leggi la casa d'aste: verde in salita, rosso in discesa
+%d azioni, pagate %s
+Allo scoperto: %s
+%d azioni dovute, %s accantonati
+Put: %s
+%d azioni a %s, restano %d giorni di prezzi
+nessun dato
+Conferma: %s
+Quante
+Tipo di operazione
+Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
+Usa la put
+Case
+Lezioni
 Niente nelle tue borse da vendere qui.
 Oggi niente rende più qui che da un mercante; %d forse, con pazienza.
 Prima i migliori: %d rendono più qui che da un mercante, altri %d con pazienza.
@@ -1936,9 +2137,10 @@ Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
 Le tue vendite, il meglio per primo: %d su %d si vendono bene.
 Circa %s guadagnati in tutto.
 Metti all'asta %s: scegli prezzo, quantità e durata; A la pubblica.
+Solo soldi per gioco: i gettoni non comprano nulla fuori da questo tabellone.
+Ancora nessuna lezione: arrivano mentre commerci.
 Ancora niente messo in vendita da qui.
 Nessuna tua asta è attiva e non hai offerte.
-nessun dato
 Vendita rapida
 Paziente
 Leggi tutti i prezzi
@@ -2023,6 +2225,8 @@ Mercato: grafico dei prezzi a candele
 il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni
 Mercato: nastro dei prezzi
 un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro
+Mercato: la Borsa
+una pagina del Mercato con un gioco di borsa giocato con gettoni, mai oro: azioni di nove case commerciali i cui prezzi seguono le merci che leggi alla casa d'aste, la moneta di un murloc, vendita allo scoperto e put, e le lezioni del Mediatore sul commercio; disattivato: nessuna pagina del genere
 apri o chiudi il Mercato (una scheda della casa d'aste)
 quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli
@@ -2221,6 +2425,8 @@ Nomi sulle cose con cui puoi interagire
 un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: restano senza nome, il messaggio del gioco dice già cosa sono)
 Targhette dei giocatori compatte nella folla
 in una capitale, o dove molti giocatori si radunano nel mondo, le targhette degli altri giocatori mostrano solo livello, icona della classe e nome, con una barra sottile mentre combattono, così una piazza affollata resta leggibile; chi hai come bersaglio o indichi appare per intero (nelle spedizioni e nelle incursioni il gioco disegna da sé le targhette amichevoli)
+Evidenzia gruppo e gilda
+un tenue bagliore dietro il nome di un giocatore del tuo gruppo o della tua gilda, nel colore della chat di gruppo (o di incursione) e di gilda, così li riconosci di passaggio; anche la riga della gilda di un compagno di gilda prende quel colore, e nella folla il tuo gruppo mantiene le barre complete
 Mini targhette
 servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; l'opzione del gioco decide se hanno targhette)
 Barre del nome del gruppo nelle spedizioni: solo nomi

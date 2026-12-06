@@ -163,7 +163,7 @@ class TocAndFiles(unittest.TestCase):
     def test_no_forbidden_words_anywhere(self):
         bad = re.compile("claude|anthropic|co-authored|generated with", re.I)
         for base, dirs, files in os.walk(ROOT):
-            dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+            dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".claude")]  # (.claude: local tools, never shipped)
             for f in files:
                 if f.endswith((".lua", ".md", ".toc", ".yml", ".py", ".txt", ".pkgmeta")) or f in ("LICENSE", ".pkgmeta"):
                     p = os.path.join(base, f)

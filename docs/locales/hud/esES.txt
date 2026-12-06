@@ -433,6 +433,8 @@ esquiva
 salud
 maná
 crít. de hechizo
+maná/5 s
+salud/5 s
 Lo que valen los atributos para ti
 junto a cada línea de atributo en la descripción de un objeto, lo que vale para tu personaje: poder de ataque, poder de ataque a distancia, crítico, esquivar, salud, maná. Lo que no cabe en la descripción aparece en el panel de debajo
 Nivel de objeto
@@ -1261,6 +1263,7 @@ Brújula de misiones: sigue la cámara
 la brújula muestra hacia dónde mira la cámara, no hacia dónde mira tu personaje (difieren cuando el stick gira al personaje sin la cámara); desactivado: hacia donde mira tu personaje
 unas marcas en la brújula de misiones, a tu alrededor, durante veinte segundos
 Modo de pesca: desactivado.
+Los gatillos no pueden ser tu botón de pesca: eligen qué barra del mando está delante, y pescar con uno hace que el juego rechace sus propios botones. Pescas con %s.
 Pesca: %s para lanzar
 Pesca: %s o haz clic aquí para lanzar
 Pesca: haz clic aquí para lanzar
@@ -1284,7 +1287,7 @@ pulsa tu botón de pesca dos veces rápido: la segunda pulsación pone el mejor 
 Barras del mando ocultas al pescar
 con una caña en las manos las barras del mando se ocultan para ver bien el agua; el aviso de pesca muestra el botón para lanzar. Vuelven en cuanto empieza un combate o guardas la caña
 pesca con un botón desactivada por ahora, o activada de nuevo (con una caña en las manos se activa sola)
-el botón que pesca: al principio tu botón de interactuar (Cuadrado o X), o cualquier otro, por ejemplo un gatillo (rt)
+el botón con el que pescas: al principio tu botón de interactuar (Cuadrado o X), o cualquier otro salvo los gatillos, que son del juego para sus barras
 La costa de Durotar es roca roja y aguas cálidas y poco profundas. Los trols de las Islas del Eco dicen que la caballa pasa más apretada cuando la marea arrastra el olor de los fuegos de cocina de las islas.
 Los lagos de Mulgore son pequeños, claros y pacientes. Los tauren pescan en ellos como lo hacen todo: despacio y dando las gracias.
 Cada oasis de Los Baldíos es un lugar de encuentro. Beba allí lo que beba de día, algo nada por debajo de noche.
@@ -1782,6 +1785,8 @@ Ocultar el registro
 Registro de mazmorra
 Marcar la siguiente misión
 Planta
+%s está por aquí
+Aún no se sabe dónde está %s
 Pulsa para ver su mapa
 Mazmorras en la lista de mapas del juego (experimental)
 experimental: añade las mazmorras al menú de mapas del propio juego, la lista que abre cada paso de la ruta del mapa del mundo, bajo sus zonas (la de Kalimdor muestra entonces también sus mazmorras). Espera hasta que hayas abierto una de esas listas una vez con el HUD cargado. Si el juego empieza a rechazar cosas después de usarlo, desactívalo y avisa
@@ -1854,6 +1859,153 @@ La compra no se realizó: se vuelve a leer la lista.
 Ya no están o el precio cambió: se vuelve a leer la lista.
 Comprado: te llega por correo.
 Tu puja está hecha: si nadie puja más, te llega por correo.
+Fondo de Recién Llegados Skyborne
+un recién llegado Skyborne
+Skyborne
+un poco de todo
+%s ha subido. Tenemos un poco de todo, así que nosotros también subimos un poco.
+%s ha bajado. Tenemos un poco de todo, así que nosotros también bajamos un poco.
+Poca cosa se ha movido. Somos nuevos aquí y seguimos observando.
+Hierro y Armas de Durotar
+Grukka Quijadaférrea
+orco
+mineral, barras y piedra
+%s se paga caro, y cada partida de guerra quiere más. Cavamos más rápido y pedimos prestado para la próxima mina.
+%s cuesta poco esta semana. Bien. Compramos mientras el precio está bajo y seguimos construyendo.
+%s se mantiene estable. La estabilidad no construye imperios.
+Pieles y Pezuñas de Mulgore
+Hoka Hierbalta
+tauren
+cuero y pieles
+%s se paga más. Los cazadores estarán contentos, pero solo tomamos lo que las llanuras pueden dar.
+%s se paga menos. Las manadas vuelven cada primavera, y los precios también.
+%s está en calma, como la hierba antes de la lluvia.
+Pesca de las Islas del Eco
+Zan'jiri
+trol
+pescado, carne y comida
+Todo el mundo quiere %s ahora, sí. Las redes llegan llenas y el precio sigue subiendo.
+%s cuesta poco hoy. El mar da, el mar quita.
+%s no se mueve. Buen tiempo para pescar.
+Casa de Componentes de Rémol
+Merrow Vane
+Renegado
+hierbas y pociones
+%s se ha encarecido. A los vivos les encantan sus remedios.
+%s ha perdido valor. Ya aguantará. Casi todo aguanta, aquí abajo.
+%s ni sube ni baja. Un poco como yo.
+Fondo de Reconstrucción de Ventormenta
+Aldous Penhallow
+humano
+tela y vendas
+%s sube. Los albañiles cobran, los tejados se ponen, y guardamos un poco para el invierno.
+%s ha bajado un poco. Lo teníamos previsto, y el fondo aguanta.
+%s se mantiene estable. Trabajo lento, pero la ciudad sigue en pie.
+Gremio Minero de Rocahonda
+Brenna Cejacarbón
+enano
+¡%s sube! Pero no pediremos prestado ni un cobre por ello, ojo. Se paga según se cava.
+%s ha bajado. Forjaz ha visto cosas peores, y el gremio sigue pagando lo que debe.
+%s no se ha movido. Como una buena montaña.
+Obras de Recuperación de Gnomeregan
+Fizzle Altoengranaje
+gnomo
+piezas, explosivos y artefactos
+%s sube, así que cada artilugio cuesta más. Medimos dos veces y compramos una.
+¡%s baja! Piezas más baratas, más artilugios. Espléndido.
+%s no cambia, engranaje arriba, engranaje abajo.
+Remedios del Pozo de la Luna
+Ilyara Hojalba
+elfo de la noche
+hierbas, esencias y polvos
+Todos buscan %s. El bosque da, pero no recogemos más de lo que puede ceder.
+%s ha bajado. Paciencia: las estaciones cambian.
+%s descansa, como descansa el bosque.
+Mrglcoin
+Gárgaras el Promotor
+múrloc
+nada de nada
+Mrglcoin solo sube, amigo. ¡Sube como una burbuja desde el fondo!
+¡Una pequeña bajada! Aguanta. Los múrlocs de verdad nunca venden.
+Mrglcoin descansa. La próxima gran ola ya viene, mrgl.
+¡Todo el lago quiere Mrglcoin! ¡Mrglglgl!
+Gárgaras se ha ido del estanque, y las fichas se fueron con él.
+Horda
+Alianza
+una moneda
+El tablero
+un índice de mercado
+El precio de cada casa sigue a sus mercancías: el punto medio de cómo se movieron sus precios cada día que leíste la casa de subastas. Un precio puede mentir; el punto medio de muchos rara vez miente.
+El mismo mineral, dos casas
+riesgo y recompensa
+Durotar y Rocahonda comercian con el mismo mineral. La casa de la Horda pide prestado para crecer, así que oscila una vez y media lo que sus mercancías; la casa de la Alianza juega sobre seguro, oscila menos y paga un poco cada día que vienes. Más oscilación significa más que ganar y más que perder.
+Repartir
+diversificación
+Más de la mitad de tu valor está en una sola casa. Una casa puede perder una quinta parte en un día, pero nueve rara vez caen juntas, así que repartir hace que un mal día te cueste menos.
+La comisión se acumula
+costes de transacción
+Cinco operaciones hoy, y cada una me pagó una ficha de cada cien. Es poco una vez y mucho en una temporada, así que quien se queda quieto suele conservar más.
+Perseguir una subida
+comprar caro
+Compraste justo después de una gran subida. Un precio que ha saltado puede que ya recoja todas las buenas noticias, y las subidas suelen retroceder algo.
+Un mercado escaso
+liquidez
+Esta casa se movió con muy pocas mercancías. Con pocas subastas, un solo vendedor puede mover un precio, así que un gran movimiento con poco comercio te dice menos que uno pequeño con mucho comercio.
+Pagos que crecen
+interés compuesto
+Una casa de la Alianza acaba de pagarte. Vuelve a meter las fichas en sus acciones y el próximo pago será un poco mayor: crecimiento sobre crecimiento, lento al principio y grande con el tiempo.
+Batir al tablero
+inversión indexada
+Treinta días ya. Tener un poco de todo, como hace el fondo Skyborne, es la marca a batir; muchos comerciantes que eligen a dedo acaban por detrás una vez pagados sus costes.
+Nada detrás
+especulación
+El precio de una casa sigue a mercancías que la gente usa. Mrglcoin no sigue a nada: vale lo que pague el próximo comprador, y nada más. Cuando dejan de llegar compradores, el precio se va con ellos.
+El promotor se fue
+un rug pull
+El que vendió la moneda a todos vendió la suya y se fue. Sin nada detrás de un precio, nada impide que caiga. Pon solo lo que puedas perder.
+Pérdidas sin techo
+venta en corto
+Vendiste acciones prestadas para recomprarlas más baratas. Si el precio baja, te quedas con la diferencia. Si sube, pierdes, y un precio puede subir sin fin, así que una venta en corto puede perder más de lo que jamás podría ganar.
+La llamada de margen
+una llamada de margen
+Tu venta en corto perdió tanto que lo que reservaste apenas la cubría, así que recompré las acciones por ti al precio de hoy. Un prestamista siempre protege primero el préstamo.
+Un short squeeze
+un short squeeze
+Una casa que vendiste en corto ha saltado. Todo vendedor en corto debe recomprar tarde o temprano, y sus compras empujan el precio aún más arriba. Las subidas duelen más cuando muchos están en corto.
+Seguro
+cobertura
+Compraste un put sobre una casa de la que tienes acciones. Si cae, el put paga lo que las acciones pierden por debajo de su precio. Pagaste un poco para poner tope a un mal día, como un granjero asegura su cosecha.
+Se acaba el tiempo
+decaimiento temporal
+Tu put venció con el precio por encima del suyo, así que no pagó nada. Un put vale menos con cada día que pasa, porque queda menos tiempo para que el precio caiga.
+Lunes negro
+el crac de 1987
+Todo el tablero cayó una décima parte en un día. El 19 de octubre de 1987, el mercado de Nueva York cayó más de una quinta parte en un solo día. Las bolsas añadieron entonces pausas que detienen la negociación cuando los precios caen demasiado rápido.
+Una burbuja
+la burbuja de Tokio
+Un precio se ha más que duplicado en pocos días. El mercado de Tokio casi se triplicó a finales de los años 80, tocó techo a finales de 1989 y tardó 34 años en volver a esa cima. Los precios que suben tan rápido suelen caer igual de rápido.
+%d fichas
+Aún no hay precios: lee primero la casa de subastas.
+No tienes acciones de esta casa.
+Nadie presta Mrglcoin. Nadie lo recuperaría jamás.
+No estás en corto aquí.
+Nadie vende puts sobre Mrglcoin.
+El Corredor presta acciones y vende puts cuando conozcas lo básico: %d de %d lecciones.
+No tienes fichas suficientes: cuesta %s.
+El precio está por encima del precio del put: ahora no pagaría nada.
+En tu tablero: %d de %d grandes subidas retrocedieron en cinco días de precios.
+En el ancho mundo: %s.
+%s x%d: %d%% por encima de su precio habitual, buen momento para vender algo.
+Horda: pide prestado para crecer, así que se mueve %s veces lo que sus mercancías.
+Alianza: juega sobre seguro, así que se mueve %s veces lo que sus mercancías, y paga %s del valor de tus acciones cada día que lees la casa de subastas.
+Nada detrás: cada día oscila según el humor del lago.
+Todo el mercado: se mueve como sus mercancías.
+Llamada de margen: tu venta en corto de %s fue recomprada.
+Lección nueva: %s, en Lecciones.
+La campana de apertura: día %d de tu tablero.
+Aún no hay precios: lee todos los precios y el tablero se abre.
+Valor %s: tú %s, todo el mercado %s desde que empezaste.
+%s para gastar
 %d%% de venderse
 Se va seguro (%d%%)
 Eso se vende solo (%d%%)
@@ -1886,6 +2038,7 @@ Mercado
 cada moneda contada, amigo
 No hay nada en tus bolsas que se pueda vender aquí.
 Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.
+30 días, cada día que lees la casa de subastas: verde sube, rojo baja
 Cada visita una vela: verde cerró más alto, rojo más bajo
 30 días, el más bajo del día: verde sube, rojo baja
 Aún no hay historial de precios: lee la casa de subastas durante unos días.
@@ -1903,6 +2056,54 @@ Pusiste %d aquí, %d subastas vendidas
 Mejor
 No se conoce ningún precio: lee primero la casa de subastas.
 %d volvieron sin venderse
+Vender en corto
+Recomprar
+Put al precio de hoy
+Put un décimo por debajo
+Cada put cuesta
+Puedes vender a
+Comisión
+Reservado
+Cuesta
+Recibes
+Ganancia o pérdida
+Fichas después
+Pérdida máxima
+sin límite
+Desde ahora son tuyas: su valor sigue al precio.
+Recibes el precio de hoy, menos la comisión.
+Vendes ahora acciones prestadas y debes recomprarlas más tarde. Si el precio sube, lo que puedes perder no tiene límite; el Corredor las recompra por ti si tu pérdida se acerca a lo que reservaste.
+Recompras las acciones que debes. Lo que reservaste vuelve a ti.
+Durante %d días de precios puedes vender %d acciones a %s cada una, sea cual sea entonces el precio. Lo máximo que puedes perder es lo que pagas ahora.
+Tu cuenta
+%s (%s) desde tu último día de precios
+Tu valor día a día empieza hoy.
+Para gastar
+En acciones y monedas
+En ventas en corto
+En puts, si se usan ahora
+Desde que empezaste: tú %s, todo el mercado %s
+La venta en corto y los puts están a tu alcance.
+La venta en corto y los puts se abren cuando conozcas lo básico: %d de %d lecciones.
+Precio
+sobre %d mercancías
+Tienes %d, pagaste %s, ahora valen %s.
+Estás en corto en %d, con %s reservado; recomprar ahora: %s.
+El Corredor: pregunta qué hay detrás. Aquí, nada más que un múrloc.
+Tu valor, cada día que lees la casa de subastas: verde sube, rojo baja
+%d acciones, pagaste %s
+En corto: %s
+%d acciones debidas, %s reservado
+Put: %s
+%d acciones a %s, quedan %d días de precios
+sin datos
+Confirmar: %s
+Cuántas
+Tipo de operación
+Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
+Ejercer el put
+Casas
+Lecciones
 Nada en tus bolsas que vender aquí.
 Hoy nada se vende mejor aquí que en un vendedor; %d quizá, con paciencia.
 Lo mejor primero: %d se venden mejor aquí que en un vendedor, %d más con paciencia.
@@ -1936,9 +2137,10 @@ Tu libro, amigo, lo mejor primero: %d de %d se venden bien.
 Tus ventas, lo mejor primero: %d de %d se venden bien.
 Unos %s ganados en total.
 Publicar %s: elige precio, cantidad y duración; A lo publica.
+Solo dinero de juego: las fichas no compran nada fuera de este tablero.
+Aún no hay lecciones: llegan a medida que comercias.
 Aún no has puesto nada desde aquí.
 No tienes subastas activas ni pujas.
-sin datos
 Venta rápida
 Paciente
 Leer todos los precios
@@ -2023,6 +2225,8 @@ Mercado: gráfico de precios en velas
 el gráfico de precios del Mercado es una vela por cada día que visitaste la casa de subastas, los últimos 14 (dónde abrió el precio, su máximo y su mínimo, y dónde cerró: verde si cerró más alto, rojo si más bajo); desactivado: una línea del precio más bajo de cada día durante 30 días
 Mercado: cinta de precios
 una cinta en la parte inferior del Mercado: adónde fueron los precios desde tu penúltima visita, verde al alza y rojo a la baja, para lo que llevas y vendiste y para los mercados concurridos que más se movieron; desactivado: sin cinta
+Mercado: la Bolsa
+una página del Mercado con un juego de bolsa que se juega con fichas, nunca con oro: acciones de nueve casas comerciales cuyos precios siguen a las mercancías que lees en la casa de subastas, la moneda de un múrloc, la venta en corto y las opciones de venta (puts), y las lecciones del Corredor sobre el comercio; desactivado: no hay tal página
 abrir o cerrar el Mercado (una pestaña de la casa de subastas)
 qué casa de subastas tiene este cliente (para solucionar problemas)
 recolectar
@@ -2221,6 +2425,8 @@ Nombres sobre las cosas con las que puedes interactuar
 un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: quedan sin nombre, el aviso del propio juego ya dice qué son)
 Placas de jugadores compactas en multitudes
 en una capital, o donde se reúnen muchos jugadores en el mundo, las placas de otros jugadores muestran solo nivel, icono de clase y nombre de pila, con una barra fina mientras luchan, para que una plaza llena siga siendo legible; a quien tengas como objetivo o señales se muestra completo (en mazmorras y bandas el juego dibuja él mismo las placas amistosas)
+Destacar tu grupo y hermandad
+un brillo suave tras el nombre de un jugador de tu grupo o hermandad, del color de tu chat de grupo (o de banda) y de hermandad, para reconocerlos al pasar; la línea de hermandad de un compañero de hermandad también toma ese color, y en una multitud tu grupo conserva las placas completas
 Minipanel de nombre
 esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; la opción del juego decide si tienen placa)
 Placas de nombre del grupo en mazmorras: solo nombres
