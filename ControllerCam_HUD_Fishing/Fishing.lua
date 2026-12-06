@@ -279,26 +279,56 @@ local function BackButton()
     return backButton
 end
 
+-- Never a trigger: in the Gamepad UI they are the game's Shift and Ctrl, which pick the gamepad bar in front, and
+-- a binding of ours on one left the game refusing its own buttons until a /reload (see ns.PadKeys in Core.lua).
+-- A trigger can't only be watched here either: a cast takes a press of a bound button.
+function F.IsTrigger(key)
+    if ns.IsPadModifier then return ns.IsPadModifier(key) end
+    return key == "PADLTRIGGER" or key == "PADRTRIGGER"
+end
+
 -- The buttons that fish: your interact keys, or (the Gamepad UI has none) the one named for it
 function F.Keys()
     local keys = {}
     if GetBindingKey then
         for _, key in ipairs({ GetBindingKey("INTERACTTARGET") }) do
-            if type(key) == "string" then keys[#keys + 1] = key end
+            if type(key) == "string" and not F.IsTrigger(key) then keys[#keys + 1] = key end
         end
     end
-    if #keys == 0 and F.Pad() then keys[1] = (ns.db and ns.db.fishKey) or F.KEY end   -- (none: the prompt is clicked)
+    if #keys == 0 and F.Pad() then                            -- (none: the prompt is clicked)
+        local chosen = ns.db and ns.db.fishKey
+        keys[1] = (chosen and not F.IsTrigger(chosen)) and chosen or F.KEY
+    end
     return keys
+end
+
+-- (why a trigger is not taken, and the button that fishes now)
+function F.SayTriggers()
+    ns.Say(L["The triggers can't be your fishing button: they choose which gamepad bar is in front, and fishing on one leaves the game refusing its own buttons. Fishing is on %s."]:format(F.KeyName(F.Keys()[1] or F.KEY)))
+end
+
+-- A trigger kept as the fishing button from before: your interact button again, and said why, once
+function F.LeaveTriggers()
+    local chosen = ns.db and ns.db.fishKey
+    if not (chosen and F.IsTrigger(chosen)) then return false end
+    ns.db.fishKey = nil
+    ns.Note("fishing: %s was the fishing button; the triggers stay the game's", chosen)
+    F.SayTriggers()
+    return true
 end
 
 -- Is this button the game's own interact button? (the hook is then the game's to do, with no binding of ours)
 function F.IsInteract(key)
+    local bound = false
     if GetBindingKey then
         for _, k in ipairs({ GetBindingKey("INTERACTTARGET") }) do
             if k == key then return true end
+            bound = bound or type(k) == "string"
         end
     end
-    return key ~= nil and key == F.KEY and F.Pad()
+    -- (the Gamepad UI's own interact button, while no key binding of yours says otherwise: one on a trigger, left
+    -- to the game, leaves X to be bound to Interact like any other button)
+    return key ~= nil and key == F.KEY and F.Pad() and not bound
 end
 
 ---------------------------------------------------------------------------
@@ -530,6 +560,7 @@ function F:Buttons()
     self:Bars()
     if InCombatLockdown() then return end
     local pad = F.Pad()
+    if pad then F.LeaveTriggers() end
     if pad ~= self.padMode then                                  -- (the input mode changed: everything bound anew)
         self.padMode, self.state = pad, false
     end
@@ -782,12 +813,16 @@ F.NAMES = { a = "PAD1", b = "PAD2", x = "PAD3", y = "PAD4", cross = "PAD1", circ
 
 ns.RegisterCommand("fishkey", function(arg)
     local key = F.NAMES[(arg or ""):lower()] or (arg or ""):upper()
-    if not key:match("^PAD%w+$") then ns.Say(L["usage:"] .. " /cchud fishkey x | rt | lt | rb | lb | a | b | y"); return end
+    if not key:match("^PAD%w+$") then ns.Say(L["usage:"] .. " /cchud fishkey x | rb | lb | a | b | y"); return end
+    if F.IsTrigger(key) then
+        F.SayTriggers()
+        return
+    end
     if InCombatLockdown() then ns.Say(L["Not in combat."]); return end
     ns.db.fishKey = key
     Release()
     F:Bind()
     ns.Say(L["Fishing button: %s"]:format(KeyName(key)))
-end, "/cchud fishkey <button>", "the button that fishes: your interact button to begin with (Square or X), or any other, a trigger for one (rt)")
+end, "/cchud fishkey <button>", "the button that fishes: your interact button to begin with (Square or X), or any other but the triggers, which are the game's own for its bars")
 
 ns.RegisterModule("fishing", F)

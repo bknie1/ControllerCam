@@ -594,23 +594,61 @@ function ns.IsBlizzardFaded(name) return faded[name] ~= nil end
 -- what follows. Buttons the window has no use for are not touched at all: they stay the game's.
 -- Bindings change out of combat only: a fight clears them at once (onLost is told, to close the window), and a
 -- change asked for in a fight is made when it ends.
+-- The triggers are never bound. In the Gamepad UI they are the game's Shift and Ctrl (GAMEPADLEFTMOD and
+-- GAMEPADRIGHTMOD): its gamepad bar picks the bar in front by them. Seen in the game on 2026-12-06: after the
+-- Market had bound LT and RT, that choice (the page unit's activeBar, the top bar's style) was written in our
+-- name, and the game refused its own SetPreferredGamepadInteractTarget each time a window closed or chat opened,
+-- until a /reload. So a trigger a window wants is only watched (pressed is pressed, as Bags reads them), and the
+-- game keeps it.
+local PAD_MODIFIERS = { GAMEPADLEFTMOD = "PADLTRIGGER", GAMEPADRIGHTMOD = "PADRTRIGGER" }
+function ns.IsPadModifier(key)
+    for action, default in pairs(PAD_MODIFIERS) do
+        if key == default then return true end
+        if GetBindingKey then
+            local found = { pcall(GetBindingKey, action) }
+            for i = 2, #found do
+                if found[i] == key then return true end
+            end
+        end
+    end
+    return false
+end
+
 function ns.PadKeys(tag, keys, handler, onLost)
-    local K = { on = false, want = false, buttons = {} }
+    local K = { on = false, want = false, buttons = {}, watched = {} }
     local owner = CreateFrame("Frame")
     for _, key in ipairs(keys) do
         local b = CreateFrame("Button", "ControllerCamHUD_Key_" .. tag .. "_" .. key, UIParent)
         b:SetScript("OnClick", ns.Protect(function() handler(key) end))
         K.buttons[key] = b
     end
+    -- (a watched key: a press is when it goes down; one already held as the window opens is not a press)
+    local function Down(key)
+        local ok, down = pcall(IsKeyDown, key)
+        return ok and down == true
+    end
+    local Watch = ns.Protect(function()
+        for key, was in pairs(K.watched) do
+            local now = Down(key)
+            K.watched[key] = now
+            if now and not was and K.on then handler(key) end
+        end
+    end)
     local function Put()
         if K.want == K.on or InCombatLockdown() then return end
         ClearOverrideBindings(owner)
+        K.watched = {}
         if K.want and SetOverrideBindingClick then
             for _, key in ipairs(keys) do
-                SetOverrideBindingClick(owner, true, key, "ControllerCamHUD_Key_" .. tag .. "_" .. key, "LeftButton")
+                if ns.IsPadModifier(key) then
+                    K.watched[key] = Down(key)
+                else
+                    SetOverrideBindingClick(owner, true, key, "ControllerCamHUD_Key_" .. tag .. "_" .. key, "LeftButton")
+                end
             end
         end
         K.on = K.want
+        owner:SetScript("OnUpdate", (K.on and next(K.watched) and IsKeyDown) and Watch or nil)
     end
     function K:Set(on)
         self.want = on and true or false
@@ -622,7 +660,8 @@ function ns.PadKeys(tag, keys, handler, onLost)
         if event == "PLAYER_REGEN_DISABLED" then
             if K.on then                                  -- (bindings can still be cleared at this moment)
                 ClearOverrideBindings(owner)
-                K.on, K.want = false, false
+                K.on, K.want, K.watched = false, false, {}
+                owner:SetScript("OnUpdate", nil)
                 if onLost then onLost() end
             end
         else
