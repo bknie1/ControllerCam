@@ -196,6 +196,7 @@ function QI.Here(e, map, names)
         if continent ~= false and sq <= yards * yards then return "near" end
         return nil
     end
+    if type(map) == "function" then map = map() end              -- (asked only when an item needs the zone)
     if map and map[e.quest] then return "zone" end
     return nil
 end
@@ -582,9 +583,13 @@ end
 ---------------------------------------------------------------------------
 -- The ones wanted here (each marked with why: e.here), and which quests you are near now
 function QI.Wanted(all)
-    local map, names, out, near = OnThisMap(), Aimed(), {}, {}
+    local names, out, near, map = Aimed(), {}, {}, nil
+    local function Zone()                                         -- the zone's quest list, once, and only if wanted
+        if map == nil then map = OnThisMap() end
+        return map
+    end
     for _, e in ipairs(all) do
-        e.here, e.aimed = QI.Here(e, map, names)
+        e.here, e.aimed = QI.Here(e, Zone, names)
         if e.here then out[#out + 1] = e end
         if e.here == "near" then near[e.quest] = true end
     end
