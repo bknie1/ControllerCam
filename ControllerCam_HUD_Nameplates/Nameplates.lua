@@ -4,7 +4,7 @@
 --   name (with the player's title), a subtitle (guild, or the NPC's job), level and an elite mark,
 --   a health bar and a power bar, a cast bar with the spell and who it is aimed at, and a clear mark on your
 --   target. Friends show only their name until they are in a fight; in a crowd of players (a capital, a world
---   gathering), other players' plates go compact. Stands down when another nameplate addon is loaded.
+--   gathering), other players' plates go compact; your group and guild glow in their chat colours. Stands down when another nameplate addon is loaded.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -35,6 +35,7 @@ Setting("plateServiceIcons", "What NPCs do, as icons", "an icon over friendly NP
 Setting("plateHoverNPC", "Friendly NPCs only when pointed at", "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip", false)
 Setting("plateObjects", "Names on things you can interact with", "a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)", false)
 Setting("plateCrowd", "Compact player plates in crowds", "in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)", true)
+Setting("plateKin", "Mark your group and guild", "a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates", true)
 -- How big the bars are, and how much of a name: your call. And a whole look in one press (Full, Minimal, Minimal
 -- mini), which sets the switches above and below at once; each can still be changed afterwards.
 NP.SIZE_W, NP.SIZE_H = { 0.6, 1, 1.25 }, { 0.7, 1, 1.45 }
@@ -376,6 +377,12 @@ local function New(plate)
     o.nameGlow:SetTexture(ns.media.soft)
     o.nameGlow:SetBlendMode("ADD")
     o.nameGlow:SetAlpha(0)
+    o.kinGlow = o:CreateTexture(nil, "BACKGROUND")        -- your group's or guild's: a soft glow in its chat colour
+    o.kinGlow:SetTexture(ns.media.soft)
+    o.kinGlow:SetBlendMode("ADD")
+    o.kinGlow:SetPoint("TOPLEFT", o.name, "TOPLEFT", -10, 5)
+    o.kinGlow:SetPoint("BOTTOMRIGHT", o.name, "BOTTOMRIGHT", 10, -5)
+    o.kinGlow:Hide()
     o.rankGlow = o:CreateTexture(nil, "BACKGROUND")
     o.rankGlow:SetTexture(ns.media.soft)
     o.rankGlow:SetPoint("TOPLEFT", o.health, "TOPLEFT", -10, 7)
@@ -513,7 +520,8 @@ local function UpdateInfo(o)
     o.pvpAlly = pvp and not o.hostile or false                          -- (PvP: your side, a slim green bar)
     o.pvpEnemy = pvp and o.hostile or false                             -- (and the other, the need-to-know)
     o.player = ns.Yes(isPlayer)
-    o.compact = NP.Compact(o)                                           -- (a crowd: level, class, first name)
+    o.kin, o.guildmate = NP.Kin(o)                                      -- (your group, your guild)
+    o.compact = NP.Compact(o)                                          -- (a crowd: level, class, first name)
     -- the name first: if anything below fails, the plate still says who it is (never an empty or stale name)
     local name = o.compact and NP.FirstName(unit) or FullName(unit, pvp)
     SetName(o.name, name)
@@ -562,6 +570,7 @@ local function UpdateInfo(o)
     else
         o.sub:Hide()
     end
+    NP.ShowKin(o)
     NP.ShowRank(o, kind, level)
     NP.Mark(o)
     UpdateHealth(o, true)
@@ -1123,6 +1132,7 @@ end
 -- Compact, this plate? A friendly player's, in a crowd, unless it is the one you target or point at
 function NP.Compact(o)
     if not (NP.crowd and o.player and not o.hostile and not o.pvpAlly and o.unit) then return false end
+    if o.kin == "group" then return false end            -- (your group: the people you are with, in full)
     return not (ns.IsTarget(o.unit) or Pointed(o.unit))
 end
 
@@ -1131,6 +1141,58 @@ function NP.FirstName(unit)
     local ok, first = pcall(UnitName, unit)
     if not ok or ns.IsSecret(first) or not Text(first) then return FullName(unit, true) end
     return first:match("^([^%-]+)%-") or first
+end
+
+---------------------------------------------------------------------------
+-- Your own people. A player in your group or your guild has a soft glow behind their name, in the colour the
+-- game gives your party (or raid) and guild chat, the player's own choice in the chat options; a guildmate's
+-- guild line takes the guild's colour too. So in a city square or on the road you see who is yours at a glance,
+-- full plate or compact. Not in a battleground, where your side is everyone and has its own look.
+---------------------------------------------------------------------------
+NP.KIN_COLORS = { PARTY = { 0.67, 0.67, 1 }, RAID = { 1, 0.5, 0 }, GUILD = { 0.25, 1, 0.25 } }   -- (the game's own)
+local KIN_ALPHA = 0.4
+
+local function Asked(fn, ...)
+    if type(fn) ~= "function" then return false end
+    local ok, v = pcall(fn, ...)
+    return ok and v and not ns.IsSecret(v) and true or false
+end
+
+-- "group" or "guild" (or nil), and whether they are in your guild
+function NP.Kin(o)
+    if not (ns.db.plateKin and o.player and not o.hostile and o.unit) or NP.InPvP() then return nil, false end
+    local unit = o.unit
+    local guild
+    if type(UnitIsInMyGuild) == "function" then
+        guild = Asked(UnitIsInMyGuild, unit)
+    else                                                 -- (an older client: by the guild's name)
+        local okM, mine = pcall(GetGuildInfo, "player")
+        local okT, theirs = pcall(GetGuildInfo, unit)
+        mine, theirs = okM and Text(mine), okT and Text(theirs)
+        guild = (mine and theirs and mine == theirs) and true or false
+    end
+    if Asked(UnitInParty, unit) or Asked(UnitInRaid, unit) then return "group", guild end
+    return guild and "guild" or nil, guild
+end
+
+-- The chat colour for it, as the player has it
+function NP.KinColor(kin)
+    local key = kin == "guild" and "GUILD" or (Asked(IsInRaid) and "RAID" or "PARTY")
+    local info = ChatTypeInfo and ChatTypeInfo[key]
+    if type(info) == "table" and type(info.r) == "number" then return info.r, info.g, info.b end
+    local c = NP.KIN_COLORS[key]
+    return c[1], c[2], c[3]
+end
+
+function NP.ShowKin(o)
+    if o.kin then
+        local r, g, b = NP.KinColor(o.kin)
+        o.kinGlow:SetVertexColor(r, g, b, 1)
+        o.kinGlow:Show()
+    else
+        o.kinGlow:Hide()
+    end
+    if o.guildmate then o.sub:SetTextColor(NP.KinColor("guild")) else o.sub:SetTextColor(unpack(C.muted)) end
 end
 
 function UpdateTarget(o)
@@ -1146,6 +1208,7 @@ function UpdateTarget(o)
         local a = NP.NameAlpha(o)
         o.name:SetAlpha(a)
         o.sub:SetAlpha(a)
+        o.kinGlow:SetAlpha(KIN_ALPHA * a)                 -- (no name shown: no glow around nothing)
     end
     o.waiting = NP.Waits(o)
     if o.waiting then o:SetAlpha(0)
@@ -1339,6 +1402,10 @@ local OnEvent = ns.Protect(function(_, event, unit)
         for _, o in pairs(NP.plates) do ns.PlateStates:Quest(o) end
     elseif event == "RAID_TARGET_UPDATE" then
         for _, o in pairs(NP.plates) do NP.Mark(o) end
+    elseif event == "GROUP_ROSTER_UPDATE" or event == "PLAYER_GUILD_UPDATE" then    -- joined, left: who is yours
+        for _, o in pairs(NP.plates) do
+            if o.player and not o.hostile then Full(o) end
+        end
     else
         local o = unit and NP.plates[unit]
         if o then UNIT_EVENTS[event](o) end
@@ -1370,7 +1437,7 @@ function NP:Apply(run)
         for _, e in ipairs({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "PLAYER_TARGET_CHANGED",
                              "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "UPDATE_MOUSEOVER_UNIT",
                              "PLAYER_SOFT_INTERACT_CHANGED", "PLAYER_SOFT_FRIEND_CHANGED", "PLAYER_ENTERING_WORLD",
-                             "RAID_TARGET_UPDATE" }) do
+                             "RAID_TARGET_UPDATE", "GROUP_ROSTER_UPDATE", "PLAYER_GUILD_UPDATE" }) do
             pcall(events.RegisterEvent, events, e)
         end
         events:SetScript("OnEvent", OnEvent)

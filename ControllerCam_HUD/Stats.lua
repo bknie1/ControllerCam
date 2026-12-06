@@ -6,7 +6,8 @@
 --   +10 Agility   (+20 RAP, +10 AP, +0.19% crit, +0.5% dodge)
 --   +10 Intellect (+150 mana, +0.17% spell crit)
 -- By your class: Strength and Agility into attack power and ranged attack power, Agility into crit and dodge,
--- Stamina into health, Intellect into mana and spell crit (for classes with mana). Crit and dodge per point are
+-- Stamina into health, Intellect into mana and spell crit (for classes with mana), Spirit into mana and health
+-- regained every five seconds (the mana while not casting; health for every class). Crit and dodge per point are
 -- read from the game for your level where it says them, otherwise the usual values at level 60, scaled to yours.
 -- The stat lines are recognised from the game's own wording, so this works in every language.
 
@@ -23,18 +24,20 @@ ns.RegisterSetting({
 })
 
 -- Per class: attack power per Strength and per Agility, ranged attack power per Agility, points of Agility per
--- 1% crit and per 1% dodge at level 60, points of Intellect per 1% spell crit at 60 (nil: no mana)
+-- 1% crit and per 1% dodge at level 60, points of Intellect per 1% spell crit at 60 (nil: no mana), and per
+-- point of Spirit the mana (while not casting) and health regained every two seconds
 ST.CLASS = {
-    WARRIOR = { str = 2, agi = 0, ranged = 1, crit = 20, dodge = 20 },
-    PALADIN = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 29.5 },
-    HUNTER = { str = 1, agi = 1, ranged = 2, crit = 53, dodge = 26.5, spell = 60 },
-    ROGUE = { str = 1, agi = 1, ranged = 1, crit = 29, dodge = 14.5 },
-    PRIEST = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5 },
-    SHAMAN = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5 },
-    MAGE = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5 },
-    WARLOCK = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 60.6 },
-    DRUID = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 60 },
+    WARRIOR = { str = 2, agi = 0, ranged = 1, crit = 20, dodge = 20, hpRegen = 0.8 },
+    PALADIN = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 29.5, mpRegen = 0.2, hpRegen = 0.25 },
+    HUNTER = { str = 1, agi = 1, ranged = 2, crit = 53, dodge = 26.5, spell = 60, mpRegen = 0.2, hpRegen = 0.25 },
+    ROGUE = { str = 1, agi = 1, ranged = 1, crit = 29, dodge = 14.5, hpRegen = 0.5 },
+    PRIEST = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5, mpRegen = 0.25, hpRegen = 0.1 },
+    SHAMAN = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5, mpRegen = 0.2, hpRegen = 0.11 },
+    MAGE = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 59.5, mpRegen = 0.25, hpRegen = 0.1 },
+    WARLOCK = { str = 1, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 60.6, mpRegen = 0.25, hpRegen = 0.07 },
+    DRUID = { str = 2, agi = 0, ranged = 0, crit = 20, dodge = 20, spell = 60, mpRegen = 0.2, hpRegen = 0.09 },
 }
+ST.TICKS = 2.5                -- regen ticks every two seconds: two and a half of them in five seconds
 local HP, MANA = 10, 15
 
 -- The game's wording of a stat line ("%c%s Agility") as a pattern catching the sign and the number
@@ -60,6 +63,7 @@ local function Patterns()
     add("agi", "ITEM_MOD_AGILITY", "%c%s Agility")
     add("sta", "ITEM_MOD_STAMINA", "%c%s Stamina")
     add("int", "ITEM_MOD_INTELLECT", "%c%s Intellect")
+    add("spi", "ITEM_MOD_SPIRIT", "%c%s Spirit")
     return patterns
 end
 ST.Patterns = Patterns
@@ -89,6 +93,12 @@ local function Pct(v) return ("%.2f%%"):format(v):gsub("%.?0+%%$", "%%") end
 -- A colour per kind of value, so they read at a glance; the brackets grey
 ST.COLOR = { ap = "ff9a4d", rap = "8fdc5a", crit = "ffd24a", dodge = "6fd6c0", health = "5fe06a", mana = "6fa8ff",
              spell = "c99bff" }
+
+-- A regen figure: whole when it is, otherwise to one place ("+1", "+0.6")
+local function Tenths(v)
+    local s = ("%.1f"):format(v)
+    return (s:gsub("%.0$", ""))
+end
 local GREY = "|cff9aa3b5"
 
 -- What n points of a stat are worth to you: the values, the ones that matter most first (maybe none), or nil
@@ -99,9 +109,10 @@ function ST.Parts(stat, n)
     local sign = n > 0 and "+" or "-"
     n = math.abs(n)
     local parts = {}
-    local function add(v, label, kind, pct)
+    local function add(v, label, kind, pct, tenths)
         if v and v > 0 then
-            local value = pct and (sign .. Pct(v)) or ("%s%d"):format(sign, math.floor(v + 0.5))
+            local value = pct and (sign .. Pct(v)) or tenths and (sign .. Tenths(v))
+                or ("%s%d"):format(sign, math.floor(v + 0.5))
             parts[#parts + 1] = "|cff" .. ST.COLOR[kind] .. value .. " " .. label .. "|r"
         end
     end
@@ -126,6 +137,9 @@ function ST.Parts(stat, n)
             local crit = PerPoint(GetSpellCritChanceFromIntellect, 4, c.spell)
             add(crit and n * crit, L["spell crit"], "spell", true)
         end
+    elseif stat == "spi" then
+        add(c.mpRegen and n * c.mpRegen * ST.TICKS, L["MP5"], "mana", false, true)
+        add(c.hpRegen and n * c.hpRegen * ST.TICKS, L["HP5"], "health", false, true)
     end
     if #parts == 0 then return nil end
     return parts
