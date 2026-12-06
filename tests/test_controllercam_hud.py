@@ -22208,6 +22208,251 @@ class HealerFrames(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+
+class PartyCures(unittest.TestCase):
+    """A debuff you can cure, plain on the party list in any spec: its icon edged in its kind's colour and the
+    member edged in that colour too. Only the kinds you know a cure for, whatever your class."""
+
+    def env(self, cls="PALADIN", healer=False, container=False, **kw):
+        def setup(env):
+            env.mock.auraContainer = container
+        e = Env(setup=setup, **kw)
+        e.mock.units.player["class"], e.mock.units.player.level = cls, 45
+        e.lua.eval(SpecUpgrades.TALENTS)(e.mock, True)
+        # a paladin heals in the first tree, a druid in the third: the other end is not a healer's
+        heals_first = cls != "DRUID"
+        e.lua.execute("TALENTS.groups = { { %s } }" % ("31, 5, 0" if healer == heals_first else "0, 5, 31"))
+        e.mock.fire("ACTIVE_TALENT_GROUP_CHANGED")
+        return e
+
+    def member(self, e, *kinds):
+        T = e.lua.table
+        auras = T(*[T(icon=10 + i, dispelName=k) for i, k in enumerate(kinds)])
+        e.mock.setUnit("party1", T(name="Friend1", health=800, healthMax=1000, power=50, powerMax=100,
+                                   powerToken="RAGE", isPlayer=True, auras=auras, **{"class": "MAGE"}))
+        e.update(0.3)
+        return e.ns.Group.overlays[e.g.PartyFrame.MemberFrame1]
+
+    def colour(self, tex):
+        return tuple(round(v, 2) for v in list(tex.vcolor.values())[:3])
+
+    def test_in_any_spec_the_party_list_shows_a_debuff_you_can_cure(self):
+        e = self.env()                                                   # a retribution paladin: not a healer
+        self.assertFalse(e.ns.Group.Wanted())
+        o = self.member(e, "Poison")
+        self.assertTrue(o.shown and not o.heal)                          # the plain look
+        b = o.cureButton
+        self.assertTrue(b.shown)
+        self.assertEqual(b.icon.texture, 10)
+        self.assertEqual(b.kind, "Poison")
+        self.assertEqual(list(b.points[1].values())[0], "BOTTOMLEFT")    # just past the frame's end
+        self.assertEqual(list(b.points[1].values())[2], "BOTTOMRIGHT")
+        self.assertTrue(o.mark.shown)                                    # and the frame in poison's green:
+        self.assertEqual(self.colour(o.mark), (0, 0.6, 0))               # a glow round it,
+        self.assertTrue(o.markWash.shown)                                # the frame washed in it,
+        self.assertEqual(self.colour(o.markWash), (0, 0.6, 0))
+        self.assertEqual(o.markWash.vcolor[4], 0.22)
+        self.assertTrue(e.same(o.markWash.points[1][2], o))
+        self.assertEqual(len(o.markEdges), 4)                           # and a solid edge all round
+        for t in o.markEdges.values():
+            self.assertTrue(t.shown)
+            self.assertEqual(self.colour(t), (0, 0.6, 0))
+            self.assertEqual(t.vcolor[4], 1)
+        e.mock.units.party1.auras = e.lua.table(e.lua.table(icon=7, dispelName="Curse"))
+        e.mock.fire("UNIT_AURA", "party1")
+        self.assertFalse(b.shown)                                        # a paladin cures no curse
+        self.assertFalse(o.mark.shown or o.markWash.shown)
+        self.assertFalse(any(t.shown for t in o.markEdges.values()))
+        e.mock.units.party1.auras = e.lua.table(e.lua.table(icon=9, dispelName="Magic"))
+        e.mock.fire("UNIT_AURA", "party1")
+        self.assertEqual((b.shown, b.kind, self.colour(o.mark)), (True, "Magic", (0.2, 0.6, 1)))
+        self.assertEqual(self.colour(o.markEdges[1]), (0.2, 0.6, 1))    # the whole highlight turns magic's blue
+        self.assertEqual(self.colour(o.markWash), (0.2, 0.6, 1))
+        e.cmd("partycures off")                                          # the setting: none on the plain look
+        e.update(0.3)
+        self.assertFalse(b.shown)
+        self.assertFalse(o.mark.shown)
+        e.cmd("partycures on")
+        e.update(0.3)
+        self.assertTrue(b.shown and o.mark.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_what_you_can_cure_is_what_you_know_whatever_your_class(self):
+        e = self.env(cls="WARRIOR")
+        self.assertEqual(dict(e.ns.Group.Cures()), {})                  # (the client cannot say: your class's)
+        o = self.member(e, "Poison")
+        self.assertFalse(o.cureButton.shown)
+        self.assertFalse(o.mark.shown)
+        e.lua.execute("IsPlayerSpell = function(id) return id == 8946 end")   # a warrior here who knows Cure Poison
+        e.mock.fire("SPELLS_CHANGED")
+        self.assertEqual(sorted(e.ns.Group.Cures().keys()), ["Poison"])
+        self.assertTrue(o.cureButton.shown)
+        self.assertTrue(o.mark.shown)
+        e = self.env(cls="DRUID")                                        # a druid who has learnt only Remove Curse
+        e.lua.execute("IsPlayerSpell = function(id) return id == 2782 end")
+        e.mock.fire("SPELLS_CHANGED")
+        self.assertEqual(sorted(e.ns.Group.Cures().keys()), ["Curse"])
+        o = self.member(e, "Poison")
+        self.assertFalse(o.cureButton.shown)                             # no poison cure learnt yet
+        e.lua.execute("IsPlayerSpell = function(id) return id == 2782 or id == 8946 end")
+        e.mock.fire("SPELLS_CHANGED")
+        self.assertEqual(sorted(e.ns.Group.Cures().keys()), ["Curse", "Poison"])
+        self.assertTrue(o.cureButton.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_own_icon_on_the_party_list(self):
+        e = self.env(container=True)
+        o = self.member(e, "Disease")
+        row = o.cureRow
+        g = row.groups["1"]
+        self.assertEqual(g.filter, "HARMFUL|RAID")                       # what you can dispel,
+        self.assertEqual(sorted(g.candidates.includeDispelTypes.keys()), ["Disease", "Magic", "Poison"])
+        self.assertTrue(g.enabled and row.enabled and row.shown)          # of the kinds you know a cure for
+        self.assertEqual(row.unit, "party1")
+        self.assertIsNotNone(g.icon.dispelTex)                           # edged in its kind's colour
+        self.assertEqual(row.point, "BOTTOMLEFT")                        # past the frame's end
+        p = list(row.points[1].values())
+        self.assertEqual((p[0], p[2], p[3]), ("BOTTOMLEFT", "BOTTOMRIGHT", 4))
+        self.assertTrue(o.mark.shown)
+        self.assertEqual(self.colour(o.mark), (0.6, 0.4, 0))
+        e.mock.units.party1.auras[1].dispelName = e.mock.secret()        # the kind kept secret: a plain mark
+        e.mock.fire("UNIT_AURA", "party1")
+        self.assertEqual(self.colour(o.mark), (1, 0.82, 0.25))
+        self.assertEqual(o.markKind, "any")
+        # where the game colours by a kind it keeps secret, its own colour is used (the game's numbers: 3 disease)
+        e.lua.execute("""
+            C_CurveUtil = { CreateColorCurve = function()
+                local c = { points = {} }
+                function c:AddPoint(x, color) self.points[#self.points + 1] = { x, color } end
+                return c
+            end }
+            C_UnitAuras.GetAuraDispelTypeColor = function(unit, id, curve)
+                local pick
+                local best = -1
+                for _, p in ipairs(curve.points) do
+                    if p[1] <= 3 and p[1] > best then best, pick = p[1], p[2] end
+                end
+                return { GetRGB = function() return pick.r, pick.g, pick.b end }
+            end""")
+        e.mock.fire("UNIT_AURA", "party1")
+        self.assertEqual(o.markKind, "secret")
+        self.assertEqual(self.colour(o.markEdges[1]), (0.6, 0.4, 0))
+        self.assertEqual(self.colour(o.markWash), (0.6, 0.4, 0))
+        # a client that refuses the condition still shows what you can dispel, rather than nothing
+        e.lua.eval("""function(row)
+            row.SetAuraGroupCandidateFilters = function(self, key, c)
+                if c.includeDispelTypes then error("unknown condition") end
+                self.groups[key].candidates = c
+            end
+        end""")(row)
+        e.mock.fire("SPELLS_CHANGED")
+        self.assertTrue(row.groups["1"].enabled)
+        self.assertEqual(len(row.groups["1"].candidates), 0)
+        e.cmd("partycures off")
+        e.update(0.3)
+        self.assertFalse(row.shown)
+        self.assertFalse(o.mark.shown or o.markWash.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_healers_look_marks_the_member_too(self):
+        e = self.env(healer=True)
+        self.member(e, "Magic")
+        h = e.ns.Group.party[1].h
+        self.assertTrue(h.cureButton.shown)
+        self.assertTrue(h.mark.shown and h.markWash.shown)
+        self.assertEqual(self.colour(h.mark), (0.2, 0.6, 1))
+        self.assertEqual(self.colour(h.markEdges[2]), (0.2, 0.6, 1))
+        e.cmd("partycures off")                                          # (the healer's look always shows it)
+        e.update(0.3)
+        self.assertTrue(h.cureButton.shown and h.mark.shown)
+        e.mock.units.party1.auras = e.lua.table()
+        e.mock.fire("UNIT_AURA", "party1")
+        self.assertFalse(h.mark.shown or h.markWash.shown)
+        self.assertFalse(any(t.shown for t in h.markEdges.values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_raid_tile_keeps_its_cure_inside(self):
+        e = self.env()
+        native = e.mock.raidFrame(1, "raid1")
+        e.mock.setUnit("raid1", e.lua.table(name="Raider", health=600, healthMax=1000,
+                                            auras=e.lua.table(e.lua.table(icon=5, dispelName="Magic"))))
+        e.update(0.3)
+        o = e.ns.Group.overlays[native]
+        self.assertTrue(o.raidTile)
+        b = o.cureButton
+        self.assertTrue(b.shown)
+        self.assertEqual(b.width, 12)
+        self.assertEqual(list(b.points[1].values())[0], "BOTTOMRIGHT")   # inside: another tile lies beside it
+        self.assertTrue(o.mark.shown)
+        self.assertEqual(e.errors(), [])
+
+
+class TargetAuraRoom(unittest.TestCase):
+    """The rows under the target bar never run into each other: yours from the left, an enemy's buffs or a
+    friend's debuffs from the right, and the right one a line lower when the two would meet."""
+
+    def auras(self, e, n, **kw):
+        T = e.lua.table
+        return T(*[T(icon=20 + i, name="Effect%d" % i, mine=True, duration=600, expirationTime=e.mock.time + 600,
+                     **kw) for i in range(n)])
+
+    def y(self, frame):
+        p = list(frame.points[1].values())
+        return p[4]
+
+    def test_a_friends_debuffs_go_down_a_line_when_its_buffs_fill_the_row(self):
+        e = Env(setup=lambda env: setattr(env.mock, "auraContainer", True))
+        A = e.ns.Auras
+        e.target(attackable=False, reaction=5, auras=self.auras(e, 1))
+        self.assertEqual(A.Room(), 300 - 16)
+        self.assertEqual(A.wMine.max, 7)                                 # never past the bar's end
+        self.assertTrue(A.wMine.shown and A.wHelp.shown)
+        self.assertEqual(self.y(A.wHelp), -26)                           # a few: side by side on one line
+        e.target(attackable=False, reaction=5, auras=self.auras(e, 8))   # eight buffs and a poison on them
+        e.mock.fire("UNIT_AURA", "target")
+        self.assertEqual(self.y(A.wHelp), -26 - (22 + 16))               # the debuffs a line lower
+        self.assertEqual(list(A.wHelp.points[1].values())[0], "TOPRIGHT")
+        self.assertEqual(len(A.wHelp.points), 1)                         # (moved, not anchored twice)
+        e.target(attackable=False, reaction=5, auras=self.auras(e, 1))
+        e.mock.fire("UNIT_AURA", "target")
+        self.assertEqual(self.y(A.wHelp), -26)                           # and back when there is room
+        e.target(auras=self.auras(e, 8, cc=True))                        # an enemy: its buffs the same way
+        e.mock.fire("UNIT_AURA", "target")                              # (cc: the mock reads !CROWD_CONTROL as
+                                                                         # CROWD_CONTROL, so yours count only so)
+        self.assertTrue(A.wBuffs.shown)
+        self.assertEqual(self.y(A.wBuffs), -26 - (22 + 16))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_compact_target_frame_holds_fewer(self):
+        e = Env(setup=lambda env: setattr(env.mock, "auraContainer", True))
+        e.cmd("targetcompact on")
+        e.update(0.3)
+        e.target(attackable=False, reaction=5, auras=self.auras(e, 1))
+        A = e.ns.Auras
+        self.assertEqual(A.Room(), 180 - 16)
+        self.assertEqual(A.wMine.max, 4)
+        self.assertEqual([A.wMine.groups["1"].max], [4])
+        self.assertEqual(e.errors(), [])
+
+    def test_our_own_icons_keep_apart_too(self):
+        e = Env()                                                        # no game display: our own icons
+        A = e.ns.Auras
+        e.target(auras=self.auras(e, 8))
+        e.mock.fire("UNIT_AURA", "target")
+        self.assertEqual(A.shownAuras, 8)
+        self.assertGreater(A.shownBuffs, 0)
+        self.assertEqual(self.y(A.buffIcons[1]), -26 - (22 + 16))        # the buffs a line lower
+        e.target(auras=self.auras(e, 1))
+        e.mock.fire("UNIT_AURA", "target")
+        self.assertEqual(self.y(A.buffIcons[1]), -26)
+        e.cmd("targetcompact on")
+        e.update(0.3)
+        e.target(auras=self.auras(e, 8))
+        e.mock.fire("UNIT_AURA", "target")
+        self.assertEqual(A.shownAuras, 5)                                # what fits a compact bar
+        self.assertFalse(A.icons[6].shown)
+        self.assertEqual(e.errors(), [])
+
 class SpecGearKept(unittest.TestCase):
     """Gear for another spec of yours is never junk: a Holy paladin's Protection sword and shield stay."""
 
@@ -32616,7 +32861,8 @@ class QuestItemButton(unittest.TestCase):
         self.assertEqual(e.g.ControllerCamHUD_QuestItem.attrs["item"], "item:5001")
         self.assertEqual(e.lua.eval("MACROS[1].body"), "#showtooltip\n/use item:5001")
         e.mock.setUnit("target", None)
-        e.lua.execute("FAR = {}")
+        e.lua.execute("FAR = {}")                                     # no distances: the zone's map says
+        e.lua.eval("function(mock) mock.onMap = { { questID = 101 }, { questID = 102 } } end")(e.mock)
         e.lua.eval("function(mock) mock.tracked[102] = true end")(e.mock)
         QI = self.look(e)
         self.assertEqual((QI.shown.item, QI.why), (5002, "tracked"))
@@ -32708,10 +32954,72 @@ class QuestItemButton(unittest.TestCase):
         self.assertIn("already on your bar", e.cmd("questitem bar"))
         report = e.ns.Debug.Collect("test")
         rows = "\n".join(report["quest items"].values())
-        self.assertIn("found 2: 5001 x1 for Boar Trouble (quest 101, log 2); 5002 x3 for Raptor Ritual", rows)
+        self.assertIn("found 2, 2 wanted here: 5001 x1 for Boar Trouble (quest 101, log 2): here, near, 20 yards; "
+                      "5002 x3 for Raptor Ritual", rows)
         self.assertIn("shown: 5002, because nearest", rows)
         self.assertIn("bar macro: #1; on the bar page 1 place 21", rows)
         self.assertIn("keys: use none, next none", rows)
+        self.assertEqual(e.errors(), [])
+
+    def test_only_where_it_is_wanted(self):
+        """An item for a quest somewhere else (a dungeon's, say) stays in your bags: it shows where its quest is,
+        or when your target is what its quest names."""
+        e = self.env()
+        self.only(e, 5001)
+        e.lua.execute("FAR = { [101] = 2000 * 2000 }")               # Boar Trouble is far away
+        QI = self.look(e)
+        b = e.g.ControllerCamHUD_QuestItem
+        self.assertIsNone(QI.shown)
+        self.assertFalse(b and b.shown)
+        self.assertIn("for other places", e.cmd("questitem"))
+        self.assertIn("for other places", e.cmd("questitem next"))
+        e.target(name="Mottled Boar")                                 # what Boar Trouble names
+        QI = self.look(e)
+        self.assertEqual((QI.shown.item, QI.why), (5001, "target"))
+        b = e.g.ControllerCamHUD_QuestItem
+        self.assertTrue(b.shown)
+        rows = "\n".join(e.ns.QuestItems.Describe().values())
+        self.assertIn("here, target (Mottled Boar), 2000 yards", rows)
+        self.assertIn("because target (Mottled Boar)", rows)
+        e.mock.setUnit("target", None)
+        QI = self.look(e)
+        self.assertFalse(b.shown)
+        self.assertEqual(e.lua.eval("MACROS[1].body"), "#showtooltip\n/cchud questitem")   # the bar's press: nothing
+        e.mock.setUnit("softenemy", e.lua.table(name="Mottled Boar"))    # the controller's soft target counts too
+        e.mock.fire("PLAYER_SOFT_ENEMY_CHANGED")
+        QI = self.look(e)
+        self.assertTrue(b.shown)
+        e.mock.setUnit("softenemy", None)
+        e.lua.eval("function(mock) mock.onMap = { { questID = 101 } } end")(e.mock)   # in its zone
+        QI = self.look(e)
+        self.assertEqual((QI.shown.item, QI.why), (5001, "nearest"))
+        self.assertEqual(QI.list[1].here, "zone")
+        e.lua.eval("function(mock) mock.onMap = {} end")(e.mock)
+        e.lua.execute("FAR = { [101] = 190 * 190 }")                  # close to its place (over a zone's edge)
+        QI = self.look(e)
+        self.assertEqual(QI.list[1].here, "near")
+        e.lua.execute("FAR = { [101] = 240 * 240 }")                  # a step back: still near (no flicker)
+        self.assertTrue(self.look(e, 3.5).shown)
+        e.lua.execute("FAR = { [101] = 280 * 280 }")
+        self.assertIsNone(self.look(e, 3.5).shown)
+        e.lua.execute("""FAR = { [101] = 50 * 50 }
+            C_QuestLog.GetDistanceSqToQuest = function(id) return FAR[id], false end""")   # another continent
+        self.assertIsNone(self.look(e).shown)
+        self.assertIn("50 yards, other continent", "\n".join(e.ns.QuestItems.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_your_choice_is_kept_while_you_are_away_from_it(self):
+        e = self.env()
+        QI = self.look(e)
+        self.assertIn("Taming Rod", e.cmd("questitem next"))
+        self.assertEqual((QI.shown.item, QI.why), (5001, "chosen"))
+        e.lua.execute("FAR = { [101] = 2000 * 2000, [102] = 100 }")  # you walk away from Boar Trouble
+        QI = self.look(e, 3.5)
+        self.assertEqual((QI.shown.item, QI.why), (5002, "nearest"))
+        self.assertEqual(QI.mine, 5001)
+        e.lua.execute("FAR = { [101] = 400, [102] = 100 }")           # and back
+        QI = self.look(e, 3.5)
+        self.assertEqual((QI.shown.item, QI.why), (5001, "chosen"))
         self.assertEqual(e.errors(), [])
 
     def test_no_button_of_the_controller_is_taken(self):

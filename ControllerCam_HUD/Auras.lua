@@ -34,6 +34,13 @@ ns.RegisterSetting({
 local MAX_ICONS, ICON, GAP = 8, 22, 10        -- room between icons for each one's time ("12m") under it
 local MAX_BUFFS = 4
 local MAX_PIPS = 5
+-- The rows under the target bar: yours from its left end, the other one (an enemy's buffs, a friend's debuffs)
+-- from its right end, on one line while they have room. When they would meet, the right one goes down a line,
+-- so no icon and no time lies over another.
+A.TOP = -26                   -- the first line, this far under the bar
+A.LINE = ICON + 16            -- a second line this much lower: an icon and its time under it
+A.APART = 10                  -- the least room left between the two rows
+A.INSET = 8                   -- each row starts this far inside the bar's end
 
 -- One effect: { icon, applications, duration, expirationTime, auraInstanceID } or nil
 -- Reading effects. This client lets addons take a unit's whole list of effects (C_UnitAuras.GetUnitAuras) and
@@ -333,13 +340,14 @@ local function Build(target)
     A.ccIcon:SetPoint("LEFT", target.health, "RIGHT", 8, 0)
     A.ccIcon.back:SetColorTexture(0.35, 0.6, 1, 0.95)
     A.ccIcon:Hide()
+    A.bar = target.health
     A.buffIcons = {}
     for i = 1, MAX_BUFFS do
         local b = ns.AuraButton(visual, ICON - 2, 10, true)
-        b:SetPoint("TOPRIGHT", target.health, "BOTTOMRIGHT", -8 - (i - 1) * (ICON + GAP - 2), -26)
         b.back:SetColorTexture(0.25, 0.05, 0.05, 0.95)          -- an enemy's buff: a red edge
         A.buffIcons[i] = b
     end
+    A.PlaceBuffIcons(false)
     -- the game's own rows, where this client has them (AuraWidgets.lua): your effects, the enemy's buffs, and
     -- crowd control on it from anyone, large, at the end of the bar
     local W = ns.AuraWidgets
@@ -352,11 +360,10 @@ local function Build(target)
         A.wBuffs = W.Row(visual, { filter = W.ENEMY_BUFFS, max = MAX_BUFFS, size = ICON - 2, text = 10,
                                    edge = { 0.25, 0.05, 0.05, 0.95 }, grow = "LEFT", spacing = GAP + 6,
                                    below = true, typed = true, down = true })
-        A.wBuffs:SetPoint(A.wBuffs.point, target.health, "BOTTOMRIGHT", -8, -26)
         -- a friend's debuffs worth acting on, in the same place
         A.wHelp = W.Row(visual, { filter = W.FRIEND_DEBUFFS, max = MAX_BUFFS, size = ICON, text = 10,
                                   grow = "LEFT", spacing = GAP + 8, below = true, typed = true, down = true })
-        A.wHelp:SetPoint(A.wHelp.point, target.health, "BOTTOMRIGHT", -8, -26)
+        A.PlaceRight(false)
         A.wCC = ns.AuraWidgets.Row(visual, { filter = "HARMFUL|CROWD_CONTROL", max = 1, size = ICON + 6, text = 12,
                                             edge = { 0.35, 0.6, 1, 0.95 }, down = true })
         A.wCC:SetPoint(A.wCC.point, target.health, "RIGHT", 8, (ICON + 6) / 2)
@@ -374,6 +381,43 @@ local function Build(target)
     A.pipRow:Hide()
 end
 
+-- The room the rows have under the bar, from one inset end to the other
+function A.Room()
+    local bar, w = A.bar, nil
+    if bar and bar.GetWidth then
+        local ok, v = pcall(bar.GetWidth, bar)
+        if ok and type(v) == "number" and not ns.IsSecret(v) and v > 0 then w = v end
+    end
+    return (w or 300) - 2 * A.INSET
+end
+-- How many icons of this size fit side by side in the room
+function A.Fit(room, size, gap)
+    return math.max(1, math.min(MAX_ICONS, math.floor((room + gap) / (size + gap))))
+end
+-- Would rows this wide, one from each end, meet?
+function A.Meet(room, left, right)
+    return left > 0 and right > 0 and left + A.APART + right > room
+end
+-- The rows on the right: on the first line, or the second (down)
+function A.PlaceRight(down)
+    local y = A.TOP - (down and A.LINE or 0)
+    for _, row in ipairs({ A.wBuffs or false, A.wHelp or false }) do
+        if row then
+            row:ClearAllPoints()
+            row:SetPoint(row.point, A.bar, "BOTTOMRIGHT", -A.INSET, y)
+        end
+    end
+    A.rowsDown = down
+end
+function A.PlaceBuffIcons(down)
+    local y = A.TOP - (down and A.LINE or 0)
+    for i, b in ipairs(A.buffIcons) do
+        b:ClearAllPoints()
+        b:SetPoint("TOPRIGHT", A.bar, "BOTTOMRIGHT", -A.INSET - (i - 1) * (ICON + GAP - 2), y)
+    end
+    A.iconsDown = down
+end
+
 -- The game draws them (a real target, on a client that can): our rows stay hidden
 local function GameRows(self, unit)
     for i = 1, MAX_ICONS do self.icons[i]:Hide() end
@@ -385,11 +429,25 @@ local function GameRows(self, unit)
     local W = ns.AuraWidgets
     local smart = ns.db.smartAuras
     -- an enemy: your debuffs on it. A friend (a party member you tab to): the buffs they have, whoever cast them
-    W.Show(self.wMine, unit, attackable and (smart and W.ENEMY_DEBUFFS or "HARMFUL|!CROWD_CONTROL|PLAYER")
-                             or "HELPFUL", exists, fresh)
-    W.Show(self.wBuffs, unit, smart and W.ENEMY_BUFFS or "HELPFUL|!PLAYER", exists and ns.db.targetBuffs and attackable, fresh)
-    W.Show(self.wHelp, unit, smart and W.FRIEND_DEBUFFS or "HARMFUL",
-           exists and ns.db.friendDebuffs and not attackable, fresh)
+    local room = A.Room()
+    W.SetMax(self.wMine, A.Fit(room, self.wMine.size, self.wMine.gap))      -- (never past the bar's end)
+    local mine = attackable and (smart and W.ENEMY_DEBUFFS or "HARMFUL|!CROWD_CONTROL|PLAYER") or "HELPFUL"
+    local buffs, helps = smart and W.ENEMY_BUFFS or "HELPFUL|!PLAYER", smart and W.FRIEND_DEBUFFS or "HARMFUL"
+    local buffsOn = exists and ns.db.targetBuffs and attackable
+    local helpOn = exists and ns.db.friendDebuffs and not attackable
+    -- the one on the right goes down a line when it would meet yours (the game counts how many each will hold;
+    -- a count it cannot give is taken as a full row)
+    local right, what = (buffsOn and self.wBuffs) or (helpOn and self.wHelp) or nil, buffsOn and buffs or helps
+    local down = false
+    if exists and right then
+        local left = W.Count(unit, mine, self.wMine.max) or self.wMine.max
+        local n = W.Count(unit, what, right.max) or right.max
+        down = A.Meet(room, W.Width(self.wMine, left), W.Width(right, n))
+    end
+    if down ~= self.rowsDown then A.PlaceRight(down) end
+    W.Show(self.wMine, unit, mine, exists, fresh)
+    W.Show(self.wBuffs, unit, buffs, buffsOn, fresh)
+    W.Show(self.wHelp, unit, helps, helpOn, fresh)
     W.Show(self.wCC, unit, nil, exists and attackable, fresh)
     self.shownAuras, self.shownBuffs = 0, 0
 end
@@ -408,11 +466,14 @@ function A:UpdateAuras()
     if self.wMine then W.Show(self.wMine); W.Show(self.wBuffs); W.Show(self.wHelp); W.Show(self.wCC) end
     DemoCC(self, unit)
     local shown = 0
+    local room = A.Room()
+    local fit = A.Fit(room, ICON, GAP)                       -- (never past the bar's end)
     if self.aurasOn and U.Exists(unit) then
         local _, _, _, attackable = U.Standing(unit)
-        local list = attackable and U.MyAuras(unit, true, MAX_ICONS)
-            or U.Filtered(unit, "HELPFUL", "HELPFUL", MAX_ICONS) or U.MyAuras(unit, false, MAX_ICONS)
+        local list = attackable and U.MyAuras(unit, true, fit)
+            or U.Filtered(unit, "HELPFUL", "HELPFUL", fit) or U.MyAuras(unit, false, fit)
         for i, aura in ipairs(list) do
+            if i > fit then break end
             shown = i
             ns.ShowAura(self.icons[i], unit, aura)
         end
@@ -431,6 +492,9 @@ function A:UpdateAuras()
     end
     for i = buffs + 1, MAX_BUFFS do self.buffIcons[i]:Hide() end
     self.shownBuffs = buffs
+    -- the buffs go down a line when they would meet yours
+    local down = A.Meet(room, shown * (ICON + GAP) - GAP, buffs * (ICON + GAP - 2) - GAP)
+    if down ~= self.iconsDown then A.PlaceBuffIcons(down) end
 end
 
 function A:UpdateCombo()

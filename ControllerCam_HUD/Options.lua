@@ -161,7 +161,7 @@ local LAYOUT = {
           "targetHealthText", "targetThreat", "threatPercent", "executeGlow" },
         { head = "Names and classes", "classIcons", "classNames", "lastNames", "repColors", "factionMarks", "factionStyle" },
         { head = "Effects on the target", "auras", "targetBuffs", "smartAuras", "friendDebuffs", "combo" },
-        { head = "Party and raid", "group", "healerFrames" },
+        { head = "Party and raid", "group", "healerFrames", "partyCures" },
     } },
     { page = "Nameplates", groups = {
         { head = "Which nameplates", "nameplates", "plateFriendsGame", "plateHoverNPC", "plateObjects", "plateMini",

@@ -634,13 +634,14 @@ Right-click: the next quest item
 Quest item: %s uses %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too.
 Quest item: click %s above your bars to use it, on your target when it needs one. Or set a key for it in the game's key bindings.
 To switch between them: right-click it, or set a key for Next quest item in the game's key bindings.
+Your quest items are for other places: each shows where its quest is, or when your target is what its quest names.
 The quest item switches after the fight: the game doesn't let a button change during one.
 No quest item in your bags right now.
 Quest item now: %s (%s).
 Next quest item
 Use the quest item shown above your bars
 Quest item button
-the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it; with several, the quest you focus or the one that names your target comes first
+the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it, while you are where that quest is or your target is what it names; with several, the quest you focus or the one that names your target comes first
 Quest item on your gamepad bar
 once on each character, a Quest Item macro goes into the first empty place of your gamepad bars, so the item works with a press, in a fight too; nothing is moved or written over, and if you take it off it stays off (/cchud questitem bar puts it back)
 the quest item shown above your bars: switch to the next, or put its button on your gamepad bar
@@ -1487,6 +1488,8 @@ Always
 Too far
 Healer's party and raid
 in a party: your party beside your character, each with the button that targets them; in a raid: slimmer frames. Each shows only how much healing they need, a debuff you can cure, and whether they are in range
+Debuffs you can cure
+on the party and raid frames, in any spec: a debuff you can cure, its icon edged in its kind's colour (magic, curse, poison, disease), and the member edged in that colour too, so you see who needs it
 the open sea, along the shore
 lakes and rivers
 a school of them in the water gives nothing else

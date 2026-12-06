@@ -634,13 +634,14 @@ Clic derecho: el siguiente objeto de misión
 Objeto de misión: %s usa %s, sobre tu objetivo cuando lo necesita. Es un botón de tu barra del mando, así que también funciona en combate.
 Objeto de misión: haz clic en %s sobre tus barras para usarlo, sobre tu objetivo cuando lo necesita. O asígnale una tecla en las asignaciones de teclas del juego.
 Para cambiar entre ellos: haz clic derecho en él, o asigna una tecla a Siguiente objeto de misión en las asignaciones de teclas del juego.
+Tus objetos de misión son para otros lugares: cada uno aparece donde está su misión, o cuando tu objetivo es lo que nombra su misión.
 El objeto de misión cambia después del combate: el juego no deja cambiar un botón durante uno.
 Ahora mismo no hay ningún objeto de misión en tus bolsas.
 Objeto de misión ahora: %s (%s).
 Siguiente objeto de misión
 Usar el objeto de misión mostrado sobre tus barras
 Botón del objeto de misión
-el objeto que una de tus misiones te pide usar (en jabalíes, por ejemplo) aparece sobre tus barras con la pulsación que lo usa; si hay varios, va primero la misión que sigues o la que nombra a tu objetivo
+el objeto que una de tus misiones te pide usar (en jabalíes, por ejemplo) aparece sobre tus barras con la pulsación que lo usa, mientras estás donde transcurre esa misión o tu objetivo es lo que nombra; si hay varios, va primero la misión que sigues o la que nombra a tu objetivo
 Objeto de misión en tu barra del mando
 una vez por personaje, una macro «Quest Item» va al primer hueco libre de tus barras del mando, para que el objeto funcione con una pulsación, también en combate; nada se mueve ni se sobrescribe, y si la quitas, no vuelve (/cchud questitem bar la pone de nuevo)
 el objeto de misión sobre tus barras: pasar al siguiente, o poner su botón en tu barra del mando
@@ -1487,6 +1488,8 @@ Siempre
 Demasiado lejos
 Grupo y banda del sanador
 en un grupo: tu grupo junto a tu personaje, cada uno con el botón que lo selecciona; en una banda: marcos más finos. Cada uno muestra solo cuánta sanación necesita, un perjuicio que puedes curar y si está a tu alcance
+Perjuicios que puedes curar
+en los marcos de grupo y banda, con cualquier especialización: un perjuicio que puedes curar, su icono con borde del color de su tipo (magia, maldición, veneno, enfermedad), y el miembro también con borde de ese color, para que veas quién lo necesita
 mar abierto, a lo largo de la costa
 lagos y ríos
 un banco de ellos en el agua no da otra cosa

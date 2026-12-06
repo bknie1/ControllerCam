@@ -634,13 +634,14 @@ Clic destro: l'oggetto della missione successivo
 Oggetto della missione: %s usa %s, sul tuo bersaglio quando ne serve uno. È un pulsante della tua barra del controller, quindi funziona anche in combattimento.
 Oggetto della missione: clicca %s sopra le barre per usarlo, sul tuo bersaglio quando ne serve uno. Oppure assegnagli un tasto nelle assegnazioni dei tasti del gioco.
 Per passare dall'uno all'altro: clic destro su di esso, o assegna un tasto a Oggetto della missione successivo nelle assegnazioni dei tasti del gioco.
+I tuoi oggetti di missione servono altrove: ognuno compare dove si svolge la sua missione, o quando il tuo bersaglio è ciò che la sua missione nomina.
 L'oggetto della missione cambia dopo il combattimento: il gioco non lascia cambiare un pulsante durante uno.
 Nessun oggetto della missione nelle tue borse in questo momento.
 Oggetto della missione ora: %s (%s).
 Oggetto della missione successivo
 Usa l'oggetto della missione mostrato sopra le barre
 Pulsante dell'oggetto della missione
-l'oggetto che una tua missione ti chiede di usare (sui cinghiali, per esempio) sta sopra le barre con il tasto che lo usa; se sono più d'uno, viene prima la missione che segui o quella che nomina il tuo bersaglio
+l'oggetto che una tua missione ti chiede di usare (sui cinghiali, per esempio) sta sopra le barre con il tasto che lo usa, finché sei dove si svolge quella missione o il tuo bersaglio è ciò che nomina; se sono più d'uno, viene prima la missione che segui o quella che nomina il tuo bersaglio
 Oggetto della missione sulla barra del controller
 una volta per personaggio, una macro «Quest Item» va nel primo posto libero delle barre del controller, così l'oggetto funziona con una pressione, anche in combattimento; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud questitem bar la rimette)
 l'oggetto della missione sopra le barre: passare al successivo, o mettere il suo pulsante sulla barra del controller
@@ -1487,6 +1488,8 @@ Sempre
 Troppo lontano
 Gruppo e incursione del guaritore
 in gruppo: il tuo gruppo accanto al tuo personaggio, ognuno con il tasto che lo seleziona; in incursione: riquadri più sottili. Ognuno mostra solo quante cure gli servono, una penalità che puoi curare e se è a portata
+Penalità che puoi curare
+sui riquadri di gruppo e incursione, in qualsiasi specializzazione: una penalità che puoi curare, la sua icona bordata del colore del suo tipo (magia, maledizione, veleno, malattia), e anche il membro bordato di quel colore, così vedi chi ne ha bisogno
 il mare aperto, lungo la costa
 laghi e fiumi
 un banco in acqua non dà nient'altro

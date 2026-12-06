@@ -634,13 +634,14 @@ Clic droit : l'objet de quête suivant
 Objet de quête : %s utilise %s, sur votre cible quand il en faut une. C'est un bouton de votre barre de manette, il marche donc aussi en combat.
 Objet de quête : cliquez sur %s au-dessus de vos barres pour l'utiliser, sur votre cible quand il en faut une. Ou attribuez-lui une touche dans les raccourcis clavier du jeu.
 Pour passer de l'un à l'autre : clic droit dessus, ou attribuez une touche à Objet de quête suivant dans les raccourcis clavier du jeu.
+Vos objets de quête servent ailleurs : chacun apparaît là où se passe sa quête, ou quand votre cible est ce que sa quête nomme.
 L'objet de quête changera après le combat : le jeu ne laisse pas un bouton changer pendant un combat.
 Aucun objet de quête dans vos sacs pour l'instant.
 Objet de quête actuel : %s (%s).
 Objet de quête suivant
 Utiliser l'objet de quête affiché au-dessus de vos barres
 Bouton d'objet de quête
-l'objet qu'une de vos quêtes vous demande d'utiliser (sur des sangliers, par exemple) se place au-dessus de vos barres avec la touche qui l'utilise ; s'il y en a plusieurs, la quête suivie ou celle qui nomme votre cible passe en premier
+l'objet qu'une de vos quêtes vous demande d'utiliser (sur des sangliers, par exemple) se place au-dessus de vos barres avec la touche qui l'utilise, tant que vous êtes là où se passe la quête ou que votre cible est ce qu'elle nomme ; s'il y en a plusieurs, la quête suivie ou celle qui nomme votre cible passe en premier
 Objet de quête sur votre barre de manette
 une fois par personnage, une macro « Quest Item » va dans le premier emplacement libre de vos barres de manette, pour que l'objet marche d'une pression, en combat aussi ; rien n'est déplacé ni écrasé, et si vous la retirez, elle ne revient pas (/cchud questitem bar la remet)
 l'objet de quête au-dessus de vos barres : passer au suivant, ou mettre son bouton sur votre barre de manette
@@ -1487,6 +1488,8 @@ Toujours
 Trop loin
 Groupe et raid du soigneur
 en groupe: votre groupe à côté de votre personnage, chacun avec le bouton qui le cible; en raid: des cadres plus fins. Chacun ne montre que les soins dont il a besoin, un effet néfaste que vous pouvez dissiper et s'il est à portée
+Affaiblissements que vous pouvez guérir
+sur les cadres de groupe et de raid, quelle que soit la spécialisation : un affaiblissement que vous pouvez guérir, son icône bordée de la couleur de son type (magie, malédiction, poison, maladie), et le membre bordé de cette couleur aussi, pour voir qui en a besoin
 la haute mer, le long du rivage
 lacs et rivières
 un banc dans l'eau ne donne rien d'autre

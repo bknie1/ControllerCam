@@ -127,6 +127,14 @@ local function NewOverlayFor(native, width)
     o.health:SetPoint("BOTTOMLEFT", o, "BOTTOMLEFT", 3, 7)
     o.power = ns.CreateBar(o, o.width - 6, 3, { square = true })
     o.power:SetPoint("BOTTOMLEFT", o, "BOTTOMLEFT", 3, 2)
+    -- a debuff you can cure (Cure, below): its icon just past the frame's end, level with the bars (on a raid
+    -- tile, inside its corner: another tile lies beside it), and the member edged in its kind's colour
+    if o.raidTile then
+        G.NewCure(o, G.CURE_ICON.tile, "LEFT", 0, 1)
+    else
+        G.NewCure(o, G.CURE_ICON.party, "RIGHT", 4, 1)
+    end
+    G.NewMark(o, 10, 8)
     o:Hide()
     return o
 end
@@ -281,19 +289,31 @@ ns.RegisterSetting({
     tip = "in a party: your party beside your character, each with the button that targets them; in a raid: slimmer frames. Each shows only how much healing they need, a debuff you can cure, and whether they are in range",
 })
 G.HEALER_NAMES = { L["Off"], L["In a healing spec"], L["Always"] }
+-- The same on the plain party and raid frames, in any spec (the healer's look always shows it)
+ns.RegisterSetting({
+    key = "partyCures", kind = "boolean", default = true, command = "partycures", section = "Frames",
+    label = "Debuffs you can cure",
+    tip = "on the party and raid frames, in any spec: a debuff you can cure, its icon edged in its kind's colour (magic, curse, poison, disease), and the member edged in that colour too, so you see who needs it",
+})
 
 -- The talent trees that heal, by their place in the talent window
 G.HEALER_TREES = { PALADIN = { [1] = true }, PRIEST = { [1] = true, [2] = true }, SHAMAN = { [3] = true },
                    DRUID = { [3] = true } }
--- What each class can cure, by the spell that does it
+-- The spells that cure, by the class that has them in Classic. In WoW Forever a class may learn otherwise, so
+-- every one of them is asked about, whatever your class: what you can cure is what you know. (Only a client that
+-- cannot say which spells you know falls back on your class's own.) Later ones are listed too, in case the
+-- game teaches them: Remove Corruption, Nature's Cure, Cleanse Spirit, Purify Spirit, Cleanse Toxins.
 G.CURE_SPELLS = {
-    PALADIN = { { 4987, "Magic", "Poison", "Disease" }, { 1152, "Poison", "Disease" } },     -- Cleanse, Purify
+    PALADIN = { { 4987, "Magic", "Poison", "Disease" }, { 1152, "Poison", "Disease" },      -- Cleanse, Purify
+                { 213644, "Poison", "Disease" } },
     PRIEST = { { 527, "Magic" }, { 988, "Magic" }, { 528, "Disease" }, { 552, "Disease" } },
-    DRUID = { { 2782, "Curse" }, { 8946, "Poison" }, { 2893, "Poison" } },
-    SHAMAN = { { 526, "Poison" }, { 2870, "Disease" } },
+    DRUID = { { 2782, "Curse" }, { 8946, "Poison" }, { 2893, "Poison" }, { 88423, "Magic", "Curse", "Poison" } },
+    SHAMAN = { { 526, "Poison" }, { 2870, "Disease" }, { 51886, "Curse" }, { 77130, "Magic", "Curse" } },
     MAGE = { { 475, "Curse" } },
 }
 G.CURE_COLORS = { Magic = { 0.2, 0.6, 1 }, Curse = { 0.6, 0, 1 }, Disease = { 0.6, 0.4, 0 }, Poison = { 0, 0.6, 0 } }
+G.CURE_ANY = { 1, 0.82, 0.25 }      -- the mark when the game keeps the debuff's kind to itself (its icon says it)
+G.CURE_ICON = { party = 18, tile = 12 }
 -- The Gamepad UI's friendly targeting: hold LB, and each D-pad direction (and face button) is a unit
 G.TARGET_BAR = "GamepadMainActionBarFramePageUnitFriendlyTargetingActionBar"
 G.TARGET_KEYS = { dpadTopButton = "PADDUP", dpadRightButton = "PADDRIGHT", dpadBottomButton = "PADDDOWN",
@@ -342,6 +362,7 @@ function G.Wanted()
     return (G.HealingSpec())
 end
 
+-- Do you know this spell? true / false, or nil when the client cannot say
 local function Known(id)
     local asked = false
     for _, fn in ipairs({ IsPlayerSpell or false, IsSpellKnown or false }) do
@@ -351,7 +372,7 @@ local function Known(id)
             if yes == true then return true end
         end
     end
-    return not asked                      -- a client that cannot say: as if known
+    if asked then return false end
 end
 
 -- The kinds of debuff you can cure now: { Magic = true, ... }
@@ -359,16 +380,30 @@ function G.Cures()
     if G.cures then return G.cures end
     local _, class = UnitClass("player")
     local out = {}
-    for _, spell in ipairs(G.CURE_SPELLS[class or ""] or {}) do
-        if Known(spell[1]) then
-            for i = 2, #spell do out[spell[i]] = true end
+    for owner, spells in pairs(G.CURE_SPELLS) do
+        for _, spell in ipairs(spells) do
+            local known = Known(spell[1])
+            if known == nil then known = owner == class end           -- (a client that cannot say: your class's)
+            if known then
+                for i = 2, #spell do out[spell[i]] = true end
+            end
         end
     end
     G.cures = out
+    G.cureGroups = nil
     return out
 end
 
 local function CureFilter() return "HARMFUL|" .. ((ns.AuraWidgets and ns.AuraWidgets.DISPEL) or "RAID") end
+-- What the game draws in a cure's place: what you can dispel, and of those only the kinds you know a cure for
+-- (a client that does not take that condition still shows what you can dispel)
+function G.CureGroups()
+    local cures = G.Cures()
+    if not G.cureGroups then
+        G.cureGroups = { { CureFilter(), { includeDispelTypes = cures }, loose = true } }
+    end
+    return G.cureGroups
+end
 
 -- A debuff on the unit you can cure (where the game draws none for us), or nil. The game picks the ones you can
 -- dispel; one whose kind it tells must be a kind your class cures.
@@ -439,20 +474,53 @@ function G.Beside()
     return math.floor(x - G.HEAL.beside + 0.5), math.floor(y + 0.5)
 end
 
--- The cure: the game's own icon of a debuff you can dispel, edged in its kind's colour, or ours
-local function NewCure(o, size, y)
+-- The cure: the game's own icon of a debuff you can dispel, edged in its kind's colour, or ours. At the frame's
+-- bottom right corner, x and y from it: grow "LEFT" keeps it inside the frame, "RIGHT" puts it past the end.
+function G.NewCure(o, size, grow, x, y)
     local W = ns.AuraWidgets
-    local row = W and W.Row(o, { filter = CureFilter(), max = 1, size = size, text = 8, typed = true,
-                                 grow = "LEFT", spacing = 0, bare = true })
+    local row = W and W.Row(o, { filter = G.CureGroups(), max = 1, size = size, text = 8, typed = true,
+                                 grow = grow, spacing = 0, bare = true })
     if row then
-        row:SetPoint(row.point, o, "BOTTOMRIGHT", 0, y)
+        row:SetPoint(row.point, o, "BOTTOMRIGHT", x, y)
         o.cureRow = row
     else
         local b = ns.AuraButton(o, size, 8)
-        b:SetPoint("BOTTOMRIGHT", o, "BOTTOMRIGHT", 0, y)
+        b:SetPoint(grow == "RIGHT" and "BOTTOMLEFT" or "BOTTOMRIGHT", o, "BOTTOMRIGHT", x, y)
         b.time:Hide()
         b.count:Hide()
         o.cureButton = b
+    end
+end
+
+-- The mark on a member who has a debuff you can cure: the whole frame highlighted in the debuff's colour. A
+-- solid edge round it, the frame washed in the colour, and a glow outside it (under the one that says it is
+-- your target).
+G.MARK = { edge = 2, wash = 0.22, glow = 0.85 }
+function G.NewMark(o, dx, dy)
+    o.mark = o:CreateTexture(nil, "BACKGROUND", nil, -1)
+    o.mark:SetTexture(ns.media.soft)
+    o.mark:SetPoint("TOPLEFT", o, "TOPLEFT", -dx, dy)
+    o.mark:SetPoint("BOTTOMRIGHT", o, "BOTTOMRIGHT", dx, -dy)
+    o.mark:Hide()
+    o.markWash = o:CreateTexture(nil, "BACKGROUND", nil, 1)       -- (over the frame, under its bars and text)
+    o.markWash:SetAllPoints(o)
+    o.markWash:SetColorTexture(1, 1, 1, 1)
+    o.markWash:Hide()
+    -- the edge: four strips just outside the frame, the top and bottom ones reaching over the corners
+    local e = G.MARK.edge
+    o.markEdges = {}
+    for _, side in ipairs({
+        { "BOTTOMLEFT", "TOPLEFT", -e, 0, "TOPRIGHT", "TOPRIGHT", e, e },              -- top
+        { "TOPLEFT", "BOTTOMLEFT", -e, 0, "BOTTOMRIGHT", "BOTTOMRIGHT", e, -e },       -- bottom
+        { "TOPRIGHT", "TOPLEFT", 0, 0, "BOTTOMLEFT", "BOTTOMLEFT", -e, 0 },             -- left
+        { "TOPLEFT", "TOPRIGHT", 0, 0, "BOTTOMRIGHT", "BOTTOMRIGHT", e, 0 },            -- right
+    }) do
+        local t = o:CreateTexture(nil, "OVERLAY", nil, 7)
+        t:SetColorTexture(1, 1, 1, 1)
+        t:SetPoint(side[1], o, side[2], side[3], side[4])
+        t:SetPoint(side[5], o, side[6], side[7], side[8])
+        t:Hide()
+        o.markEdges[#o.markEdges + 1] = t
     end
 end
 
@@ -488,7 +556,8 @@ local function NewHealLook(o, w, h, opts)
     o.left, o.right, o.top = left, right, top
     o.line = w - left - 1 - top                        -- the name line: the name, then the need at its end
     o.name:SetWidth(math.max(10, o.line))
-    NewCure(o, opts.cure, opts.tile and 1 or math.floor((h - opts.cure) / 2 + 0.5))
+    G.NewCure(o, opts.cure, "LEFT", 0, opts.tile and 1 or math.floor((h - opts.cure) / 2 + 0.5))
+    G.NewMark(o, opts.tile and 3 or 9, opts.tile and 3 or 7)
     o:Hide()
     return o
 end
@@ -548,14 +617,81 @@ local function HealColor(unit, frac, gone)
     return unpack(C.health)
 end
 
--- The cure shown (or not) for whoever the look is on now. fresh: the same token, another person
+-- Is a cure shown on this look? The healer's always; the plain one with Debuffs you can cure on. Never when
+-- you know no cure.
+local function CureOn(o)
+    if not o.unit or not (o.heal or (ns.db and ns.db.partyCures)) then return false end
+    return next(G.Cures()) ~= nil
+end
+
+-- Where the game keeps a debuff's kind to itself it may still colour by it: asked on a colour curve of the
+-- kinds (the game's numbers for them: 1 magic, 2 curse, 3 disease, 4 poison), its answer handed on as it is.
+-- nil when it cannot.
+G.KIND_NUMBERS = { Magic = 1, Curse = 2, Disease = 3, Poison = 4 }
+local kindCurve
+function G.SecretKindColor(unit, a)
+    local get = C_UnitAuras and C_UnitAuras.GetAuraDispelTypeColor
+    if not (get and C_CurveUtil and C_CurveUtil.CreateColorCurve and CreateColor and a and a.auraInstanceID) then
+        return nil
+    end
+    local ok, color = pcall(function()
+        if not kindCurve then
+            kindCurve = C_CurveUtil.CreateColorCurve()
+            if kindCurve.SetType and Enum and Enum.LuaCurveType then kindCurve:SetType(Enum.LuaCurveType.Step) end
+            kindCurve:AddPoint(0, CreateColor(G.CURE_ANY[1], G.CURE_ANY[2], G.CURE_ANY[3], 1))
+            for kind, n in pairs(G.KIND_NUMBERS) do
+                local c = G.CURE_COLORS[kind]
+                kindCurve:AddPoint(n, CreateColor(c[1], c[2], c[3], 1))
+            end
+        end
+        return get(unit, a.auraInstanceID, kindCurve)
+    end)
+    if ok and type(color) == "table" and color.GetRGB then return color end
+end
+
+-- Every piece of the mark in one colour (r, g, b may be the game's own, kept secret: handed on as they are)
+local function Paint(o, r, g, b)
+    o.mark:SetVertexColor(r, g, b, G.MARK.glow)
+    o.markWash:SetVertexColor(r, g, b, G.MARK.wash)
+    for _, t in ipairs(o.markEdges) do t:SetVertexColor(r, g, b, 1) end
+end
+
+-- The mark for what the look shows: in the debuff's colour; where the game keeps the kind secret, in the colour
+-- the game gives for it, or a plain one
+local function Mark(o, a)
+    if not o.mark then return end
+    local on = a and true or false
+    for _, t in ipairs({ o.mark, o.markWash, unpack(o.markEdges) }) do
+        if on then t:Show() else t:Hide() end
+    end
+    if not on then o.markKind = nil; return end
+    local kind = ns.Plain(a.dispelName)
+    local c = G.CURE_COLORS[kind or ""]
+    local secret = kind == nil and a.dispelName ~= nil and G.SecretKindColor(o.unit, a) or nil
+    if c then
+        Paint(o, c[1], c[2], c[3])
+    elseif not (secret and pcall(function() Paint(o, secret:GetRGB()) end)) then
+        c = G.CURE_ANY
+        Paint(o, c[1], c[2], c[3])
+    end
+    o.markKind = kind or (secret and "secret") or "any"
+end
+
+-- The cure shown (or not) for whoever the look is on now, and the mark on them. fresh: the same token, another
+-- person
 local function Cure(o, fresh)
+    local on = CureOn(o)
+    local a = on and G.Curable(o.unit) or nil
+    if on and not a and o.cureRow and ns.AuraWidgets.Has(o.unit, CureFilter()) then
+        a = {}                                  -- (the game counts one it will not let us read: a plain mark)
+    end
+    Mark(o, a)
+    o.cured = a and true or false
     if o.cureRow then
-        ns.AuraWidgets.Show(o.cureRow, o.unit, CureFilter(), o.unit ~= nil, fresh)
+        ns.AuraWidgets.Show(o.cureRow, o.unit, G.CureGroups(), on, fresh)
         return
     end
     local b = o.cureButton
-    local a = o.unit and G.Curable(o.unit)
     if a then
         ns.ShowAura(b, o.unit, a)
         if b.cooldown and b.cooldown.SetHideCountdownNumbers then b.cooldown:SetHideCountdownNumbers(true) end
@@ -567,8 +703,8 @@ local function Cure(o, fresh)
     else
         b:Hide()
     end
-    o.cured = a and true or false
 end
+G.Cure = Cure
 
 local function UpdateHeal(o, instant)
     local unit = o.unit
@@ -689,10 +825,10 @@ local function Fresh(o, unit, force)
         if o.heal then
             o.unseen = nil
             UpdateHeal(o, true)
-            Cure(o, true)
         else
             Update(o, true)
         end
+        Cure(o, true)
     end
 end
 local function Hide(o)
@@ -700,10 +836,16 @@ local function Hide(o)
     o.unit = nil
     o:Hide()
     if o.cureRow then ns.AuraWidgets.Show(o.cureRow, nil, nil, false) end
+    if o.mark then Mark(o, nil) end
 end
 
 function G:Refresh(force)
     local drawn, found = 0, {}
+    local cures = (ns.db and ns.db.partyCures) and true or false
+    if cures ~= self.curesOn then                   -- (Debuffs you can cure switched: every look drawn again)
+        self.curesOn = cures
+        force = true
+    end
     -- whether the game shows any party frame at all; when it does not, ours take their place
     local inRaid = IsInRaid and IsInRaid() or false
     local partyShown = false
@@ -807,9 +949,11 @@ local OnEvent = ns.Protect(function(_, event, unit)
         local aura = event == "UNIT_AURA"
         local function redraw(o)
             if not (o and o.unit == unit and o:IsShown()) then return end
-            if o.heal then
-                if aura then Cure(o) else UpdateHeal(o, false) end
-            elseif not aura then
+            if aura then
+                Cure(o)
+            elseif o.heal then
+                UpdateHeal(o, false)
+            else
                 Update(o, false)
             end
         end

@@ -634,13 +634,14 @@ Rechtsklick: der nächste Questgegenstand
 Questgegenstand: %s benutzt %s, an Eurem Ziel, wenn er eins braucht. Er ist eine Taste auf Eurer Gamepad-Leiste und geht darum auch im Kampf.
 Questgegenstand: Klickt %s über Euren Leisten an, um ihn zu benutzen, an Eurem Ziel, wenn er eins braucht. Oder legt in den Tastaturbelegungen des Spiels eine Taste dafür fest.
 Zum Wechseln zwischen ihnen: Rechtsklick darauf, oder legt in den Tastaturbelegungen des Spiels eine Taste für Nächster Questgegenstand fest.
+Eure Questgegenstände gehören an andere Orte: Jeder zeigt sich dort, wo seine Quest spielt, oder wenn Euer Ziel das ist, was seine Quest nennt.
 Der Questgegenstand wechselt nach dem Kampf: Das Spiel lässt eine Taste währenddessen nicht ändern.
 Gerade kein Questgegenstand in Euren Taschen.
 Questgegenstand jetzt: %s (%s).
 Nächster Questgegenstand
 Den Questgegenstand über Euren Leisten benutzen
 Questgegenstand-Taste
-der Gegenstand, den eine Eurer Quests Euch benutzen lässt (an Ebern etwa), sitzt über Euren Leisten, mit dem Druck, der ihn benutzt; bei mehreren kommt zuerst die Quest, die Ihr verfolgt, oder die, die Euer Ziel nennt
+der Gegenstand, den eine Eurer Quests Euch benutzen lässt (an Ebern etwa), sitzt über Euren Leisten, mit dem Druck, der ihn benutzt, solange Ihr dort seid, wo die Quest spielt, oder Euer Ziel das ist, was sie nennt; bei mehreren kommt zuerst die Quest, die Ihr verfolgt, oder die, die Euer Ziel nennt
 Questgegenstand auf Eurer Gamepad-Leiste
 einmal je Charakter kommt ein Makro „Quest Item“ auf den ersten freien Platz Eurer Gamepad-Leisten, damit der Gegenstand mit einem Druck geht, auch im Kampf; nichts wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es weg (/cchud questitem bar legt es wieder hin)
 der Questgegenstand über Euren Leisten: zum nächsten wechseln oder seine Taste auf Eure Gamepad-Leiste legen
@@ -1487,6 +1488,8 @@ Immer
 Zu weit
 Heiler-Gruppe und -Schlachtzug
 in einer Gruppe: deine Gruppe neben deinem Charakter, jedes Mitglied mit der Taste, die es anvisiert; im Schlachtzug: schlankere Rahmen. Jeder zeigt nur, wie viel Heilung nötig ist, einen Schwächungszauber, den du entfernen kannst, und ob er in Reichweite ist
+Schwächungen, die du heilen kannst
+an den Gruppen- und Schlachtzugsrahmen, in jeder Spezialisierung: eine Schwächung, die du heilen kannst, ihr Symbol in der Farbe ihrer Art umrandet (Magie, Fluch, Gift, Krankheit), und das Mitglied ebenfalls in dieser Farbe umrandet, damit du siehst, wer es braucht
 das offene Meer, entlang der Küste
 Seen und Flüsse
 ein Schwarm davon im Wasser gibt nichts anderes her

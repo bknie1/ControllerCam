@@ -9,9 +9,12 @@
 --   * No button of the controller is taken: in play every one of them is the game's (the face buttons, the d-pad,
 --     the shoulders and triggers through its own bindings; L3 is auto-run, R3 the ping). The two key bindings
 --     (the game's key bindings, under AddOns) are yours to set, on whatever you have free.
--- Which item, when there are several: the one you chose (right-click, the Next key, /cchud questitem next) while
--- it is still there; else the quest you focus; else the quest that names your target; else the nearest quest;
--- else one you track; else the one you got last.
+-- Only where it is wanted: an item shows while you are where its quest is (the game puts the quest on the map of
+-- the zone you are in, or you are close to its place) or while your target is what its quest names. An item for
+-- a quest elsewhere (a dungeon's, say) stays in your bags until you get there.
+-- Which item, when there are several of those: the one you chose (right-click, the Next key, /cchud questitem
+-- next) while it is still there; else the quest you focus; else the quest that names your target; else the
+-- nearest quest; else one you track; else the one you got last.
 -- In a fight nothing of it can change: the macro and the button are the game's protected kind, which only change
 -- out of combat. The item that was shown when the fight began stays (its count and cooldown keep up); a switch
 -- asked for in a fight is made the moment it ends.
@@ -32,11 +35,13 @@ QI.UP = 50                             -- above the middle of the gamepad bars (
 QI.EVERY = 3                           -- seconds between looks while nothing happens (distances change as you go)
 QI.SOON = 0.2                          -- an event's look waits this long, so a burst of them is looked at once
 QI.KEEP_SEEN = 60                      -- quests remembered for "the one you got last"
+QI.NEAR = 200                          -- yards from a quest's place on the map that count as "here"
+QI.LEAVE = 260                         -- and once here, how far before it is not (no flicker on the edge)
 
 ns.RegisterSetting({
     key = "questButton", kind = "boolean", default = true, command = "questbutton", section = "Quests",
     label = "Quest item button",
-    tip = "the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it; with several, the quest you focus or the one that names your target comes first",
+    tip = "the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it, while you are where that quest is or your target is what it names; with several, the quest you focus or the one that names your target comes first",
 })
 ns.RegisterSetting({
     key = "questButtonBar", kind = "boolean", default = true, command = "questbuttonbar", section = "Quests",
@@ -124,12 +129,24 @@ function QI.Find()
     return out
 end
 
--- The target's name, if it is something you could use an item on (not you)
-local function TargetName()
-    if not (UnitExists and ns.Yes(UnitExists("target"))) then return nil end
-    if UnitIsUnit and ns.Yes(UnitIsUnit("target", "player")) then return nil end
-    local name = ns.Plain(UnitName("target"))
+-- A unit's name, if it is something you could use an item on (not you)
+local function NameOf(unit)
+    local ok, there = pcall(UnitExists or function() return false end, unit)
+    if not (ok and ns.Yes(there)) then return nil end
+    if UnitIsUnit and ns.Yes(Call(UnitIsUnit, unit, "player")) then return nil end
+    local name = ns.Plain(Call(UnitName, unit))
     return type(name) == "string" and name ~= "" and name or nil
+end
+
+-- What you are aimed at: your target, and what the controller's soft targeting has picked out
+QI.AIMED = { "target", "softenemy", "softinteract" }
+local function Aimed()
+    local out, have = {}, {}
+    for _, unit in ipairs(QI.AIMED) do
+        local name = NameOf(unit)
+        if name and not have[name] then have[name] = true; out[#out + 1] = name end
+    end
+    return out
 end
 
 -- Does a quest's objective name this? ("Mottled Boar slain", "Use the meat on a Mottled Boar")
@@ -146,24 +163,53 @@ local function Names(quest, name)
     return false
 end
 
+-- How far a quest's place is (squared yards), and whether it is on this continent (false: the number means little)
 local function Far(quest)
-    local sq = Ask("GetDistanceSqToQuest", quest)
-    return (type(sq) == "number" and sq >= 0) and sq or nil
+    local sq, continent = Ask("GetDistanceSqToQuest", quest)
+    return (type(sq) == "number" and sq >= 0) and sq or nil, continent
 end
 
--- Which of them, and why
-function QI.Choose(list)
-    if #list == 0 then return nil, nil end
+-- The quests the game puts on the map of the zone you are in
+local function OnThisMap()
+    local set = {}
+    local map = C_Map and C_Map.GetBestMapForUnit and Call(C_Map.GetBestMapForUnit, "player")
+    local list = map and Ask("GetQuestsOnMap", map)
+    if type(list) ~= "table" then return set end
+    for _, q in ipairs(list) do
+        if type(q) == "table" and type(q.questID) == "number" then set[q.questID] = true end
+    end
+    return set
+end
+
+-- Is this item wanted here? "target" (your target is what its quest names), "zone" (its quest is on this zone's
+-- map), "near" (you are close to its quest's place), or nil: its quest is somewhere else
+QI.near = {}
+function QI.Here(e, map, names)
+    for _, name in ipairs(names or {}) do
+        if Names(e.quest, name) then return "target", name end
+    end
+    if map and map[e.quest] then return "zone" end
+    local sq, continent = Far(e.quest)
+    if sq and continent ~= false then
+        local yards = QI.near[e.quest] and QI.LEAVE or QI.NEAR
+        if sq <= yards * yards then return "near" end
+    end
+    return nil
+end
+
+-- Which of them, and why (list: the ones wanted here; all: every one you hold, so a choice of yours is kept
+-- while you are away from its quest)
+function QI.Choose(list, all)
     if QI.mine then
         for _, e in ipairs(list) do if e.item == QI.mine then return e, "chosen" end end
-        QI.mine = nil                                            -- (gone: its quest done, or the item used up)
+        local held = false
+        for _, e in ipairs(all or list) do if e.item == QI.mine then held = true end end
+        if not held then QI.mine = nil end                       -- (gone: its quest done, or the item used up)
     end
+    if #list == 0 then return nil, nil end
     local focus = ns.Quests and ns.Quests.Focused and ns.Quests.Focused()
     for _, e in ipairs(list) do if e.quest == focus then return e, "focused" end end
-    local name = TargetName()
-    if name then
-        for _, e in ipairs(list) do if Names(e.quest, name) then return e, "target" end end
-    end
+    for _, e in ipairs(list) do if e.here == "target" then return e, "target" end end
     local best, bestFar
     for _, e in ipairs(list) do
         local d = Far(e.quest)
@@ -531,15 +577,30 @@ end
 ---------------------------------------------------------------------------
 -- Looking: on the game's events (a little later, all at once) and every few seconds
 ---------------------------------------------------------------------------
+-- The ones wanted here (each marked with why: e.here), and which quests you are near now
+function QI.Wanted(all)
+    local map, names, out, near = OnThisMap(), Aimed(), {}, {}
+    for _, e in ipairs(all) do
+        e.here, e.aimed = QI.Here(e, map, names)
+        if e.here then out[#out + 1] = e end
+        if e.here == "near" then near[e.quest] = true end
+    end
+    QI.near = near
+    return out
+end
+
+local ELSEWHERE = L["Your quest items are for other places: each shows where its quest is, or when your target is what its quest names."]
+
 function QI:Refresh()
     if not self.active then
-        self.list, self.best, self.why = {}, nil, nil
+        self.all, self.list, self.best, self.why = {}, {}, nil, nil
         self:Settle()
         return
     end
-    self.list = QI.Find()
-    Remember(self.list)
-    self.best, self.why = QI.Choose(self.list)
+    self.all = QI.Find()
+    Remember(self.all)
+    self.list = QI.Wanted(self.all)
+    self.best, self.why = QI.Choose(self.list, self.all)
     self.at = nil
     for i, e in ipairs(self.list) do if self.best and e.item == self.best.item then self.at = i end end
     if InCombatLockdown() then
@@ -558,8 +619,10 @@ function QI:Next()
         ns.Say(L["The quest item switches after the fight: the game doesn't let a button change during one."])
         return false
     end
-    self.list = QI.Find()
-    if #self.list == 0 then ns.Say(L["No quest item in your bags right now."]); return false end
+    self.all = QI.Find()
+    self.list = QI.Wanted(self.all)
+    if #self.all == 0 then ns.Say(L["No quest item in your bags right now."]); return false end
+    if #self.list == 0 then ns.Say(ELSEWHERE); return false end
     local cur = self.shown and self.shown.item
     local at = 0
     for i, e in ipairs(self.list) do if e.item == cur then at = i end end
@@ -590,7 +653,8 @@ end))
 QI.EVENTS = { "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_WATCH_LIST_CHANGED",
               "SUPER_TRACKING_CHANGED", "BAG_UPDATE_DELAYED", "BAG_UPDATE_COOLDOWN", "PLAYER_TARGET_CHANGED",
               "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "UPDATE_BINDINGS", "ACTIONBAR_SLOT_CHANGED",
-              "UPDATE_MACROS", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD" }
+              "UPDATE_MACROS", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "PLAYER_ENTERING_WORLD",
+              "PLAYER_SOFT_ENEMY_CHANGED", "PLAYER_SOFT_INTERACT_CHANGED" }
 for _, event in ipairs(QI.EVENTS) do pcall(watcher.RegisterEvent, watcher, event) end
 watcher:SetScript("OnEvent", ns.Protect(function(_, event)
     if not QI.active then return end
@@ -631,7 +695,7 @@ ns.RegisterCommand("questitem", function(arg)
     if not QI.active then ns.Say(("%s: %s"):format(L["Quest item button"], ns.OnOff(false))); return end
     QI:Refresh()
     local e = QI.shown or QI.best
-    if not e then ns.Say(L["No quest item in your bags right now."]); return end
+    if not e then ns.Say(#(QI.all or {}) > 0 and ELSEWHERE or L["No quest item in your bags right now."]); return end
     ns.Say(L["Quest item now: %s (%s)."]:format(
         (C_Item and C_Item.GetItemInfo and Call(C_Item.GetItemInfo, e.item)) or tostring(e.item), e.title))
 end, "/cchud questitem [next | bar]", "the quest item shown above your bars: switch to the next, or put its button on your gamepad bar")
@@ -641,14 +705,19 @@ function QI.Describe()
     out[#out + 1] = ("on %s, interface %s, in a fight %s, waiting for it to end %s"):format(tostring(QI.active),
         ns.IsGamepadUI() and "gamepad" or "mouse", tostring(InCombatLockdown() and true or false),
         tostring(QI.waiting or false))
-    local found = {}
-    for _, e in ipairs(QI.list) do
-        found[#found + 1] = ("%d x%d for %s (quest %d, log %d)"):format(e.item, e.count, tostring(e.title), e.quest, e.index)
+    local found, all = {}, QI.all or {}
+    for _, e in ipairs(all) do
+        local sq, continent = Far(e.quest)
+        found[#found + 1] = ("%d x%d for %s (quest %d, log %d): %s%s, %s"):format(e.item, e.count, tostring(e.title),
+            e.quest, e.index, e.here and ("here, " .. e.here) or "elsewhere", e.aimed and (" (" .. e.aimed .. ")") or "",
+            sq and ("%d yards%s"):format(math.floor(math.sqrt(sq) + 0.5), continent == false and ", other continent" or "")
+            or "no distance")
     end
-    out[#out + 1] = ("found %d: %s"):format(#QI.list, #found > 0 and table.concat(found, "; ") or "none")
+    out[#out + 1] = ("found %d, %d wanted here: %s"):format(#all, #QI.list,
+        #found > 0 and table.concat(found, "; ") or "none")
     local e = QI.shown
     out[#out + 1] = ("shown: %s, because %s%s; button %s at %s%s"):format(e and tostring(e.item) or "none",
-        tostring(QI.why), QI.why == "target" and (" (" .. tostring(TargetName()) .. ")") or "",
+        tostring(QI.why), (QI.why == "target" and e and e.aimed) and (" (" .. e.aimed .. ")") or "",
         button and (button:IsShown() and "shown" or "hidden") or "not made", tostring(QI.where),
         QI.hidden and (", hidden: " .. QI.hidden) or "")
     local place = QI.Place()

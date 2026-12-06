@@ -46,7 +46,8 @@ W.Formatter = Formatter
 -- What is worth showing. A row can hold several groups, each a filter the game understands ("HELPFUL",
 -- "IMPORTANT": marked by the game as worth watching, boss mechanics among them; "RAID" on a harmful effect: one
 -- you can dispel; "!X": not X) and extra conditions on the effect (its dispel type, whether you can dispel or
--- steal it). The game draws each group in turn; no effect is in two of them.
+-- steal it). The game draws each group in turn; no effect is in two of them. A group marked loose has conditions
+-- that only narrow it: a client that refuses them shows the group without them, rather than not at all.
 ---------------------------------------------------------------------------
 local ENRAGE = { Enrage = true }
 local DISPEL = (AuraUtil and AuraUtil.AuraFilters and AuraUtil.AuraFilters.RaidPlayerDispellable) or "RAID"
@@ -146,8 +147,11 @@ local function Apply(row, what)
         elseif g.fallback and pcall(row.SetAuraGroupFilterString, row, key, g.fallback) then
             used = g.fallback
         end
-        local ok = used and pcall(row.SetAuraGroupCandidateFilters, row, key, g[2] or {})
-            and pcall(row.SetAuraGroupMaxFrameCount, row, key, math.min(g.max or row.max, row.max))
+        local picked = used and pcall(row.SetAuraGroupCandidateFilters, row, key, g[2] or {})
+        if used and not picked and g.loose then                   -- (conditions that only narrow it: dropped)
+            picked = pcall(row.SetAuraGroupCandidateFilters, row, key, {})
+        end
+        local ok = picked and pcall(row.SetAuraGroupMaxFrameCount, row, key, math.min(g.max or row.max, row.max))
         row:SetAuraGroupEnabled(key, ok and true or false)
         row.filters[i] = ok and used or nil                  -- (what this group shows, for the count below)
     end
@@ -260,6 +264,7 @@ function W.Row(parent, opts)
     row.layout = { elementSpacing = gap, lineSpacing = 3, groupSpacing = gap, groupLineSpacing = 3,
                    forceNewLine = false, elementWidth = opts.size, elementHeight = opts.size }
     row.count, row.max, row.filters = 0, opts.max, {}
+    row.size, row.gap = opts.size, gap
     row.point = (opts.down and "TOP" or "BOTTOM") .. (opts.grow == "LEFT" and "RIGHT" or "LEFT")
     local flow = AnchorUtil and AnchorUtil.FlowDirection
     if flow and row.SetFlowLayoutGrowthDirection then
@@ -303,6 +308,38 @@ function W.Show(row, unit, filter, on, fresh)
         row:SetEnabled(false)
         row:Hide()
     end
+end
+
+-- At most this many icons in the row from now on (a narrower frame has room for fewer)
+function W.SetMax(row, n)
+    if not row or row.max == n then return end
+    row.max = n
+    row:SetSize(math.max(1, n * (row.size + row.gap) - row.gap), row.size)
+    if row.filter ~= nil then Apply(row, row.filter) end
+end
+
+-- How wide a row of n icons is
+function W.Width(row, n)
+    if not row or n <= 0 then return 0 end
+    return n * row.size + (n - 1) * row.gap
+end
+
+-- How many icons a row would show for these effects on the unit: each group's count, up to its limit and the
+-- row's. The game counts; we do not read the effects. A group with extra conditions is counted without them,
+-- so the answer may be more than the game draws, never less. nil when this client cannot count.
+function W.Count(unit, what, max)
+    if not (C_UnitAuras and C_UnitAuras.GetUnitAuraInstanceIDs) then return nil end
+    local groups = type(what) == "table" and what or { { what } }
+    local n = 0
+    for _, g in ipairs(groups) do
+        local ok, ids = pcall(C_UnitAuras.GetUnitAuraInstanceIDs, unit, g[1])
+        if not (ok and type(ids) == "table") and g.fallback then
+            ok, ids = pcall(C_UnitAuras.GetUnitAuraInstanceIDs, unit, g.fallback)
+        end
+        if not (ok and type(ids) == "table") then return nil end
+        n = n + math.min(#ids, g.max or max)
+    end
+    return math.min(n, max)
 end
 
 -- Is anything under this filter on the unit? (The game counts; we do not read the effects.)

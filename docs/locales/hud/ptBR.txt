@@ -634,13 +634,14 @@ Clique direito: o próximo item de missão
 Item de missão: %s usa %s, no seu alvo quando precisa de um. É um botão da sua barra de controle, então funciona em combate também.
 Item de missão: clique em %s acima das suas barras para usá-lo, no seu alvo quando precisa de um. Ou defina uma tecla para ele nas teclas de atalho do jogo.
 Para alternar entre eles: clique com o botão direito nele, ou defina uma tecla para Próximo item de missão nas teclas de atalho do jogo.
+Seus itens de missão são para outros lugares: cada um aparece onde a missão dele acontece, ou quando seu alvo é o que a missão nomeia.
 O item de missão muda depois do combate: o jogo não deixa um botão mudar durante um.
 Nenhum item de missão nas suas bolsas agora.
 Item de missão agora: %s (%s).
 Próximo item de missão
 Usar o item de missão mostrado acima das suas barras
 Botão do item de missão
-o item que uma missão sua pede para usar (em javalis, por exemplo) fica acima das suas barras com o botão que o usa; com vários, vem primeiro a missão que você segue ou a que nomeia seu alvo
+o item que uma missão sua pede para usar (em javalis, por exemplo) fica acima das suas barras com o botão que o usa, enquanto você está onde a missão acontece ou seu alvo é o que ela nomeia; com vários, vem primeiro a missão que você segue ou a que nomeia seu alvo
 Item de missão na sua barra de controle
 uma vez por personagem, uma macro “Quest Item” vai para o primeiro espaço vazio das suas barras de controle, para o item funcionar com um toque, em combate também; nada é movido nem sobrescrito, e se você a tirar ela não volta (/cchud questitem bar a coloca de novo)
 o item de missão acima das suas barras: passar para o próximo, ou colocar o botão dele na sua barra de controle
@@ -1487,6 +1488,8 @@ Sempre
 Longe demais
 Grupo e raide do curador
 em grupo: seu grupo ao lado do seu personagem, cada um com o botão que o seleciona; em raide: quadros mais finos. Cada um mostra só quanta cura precisa, uma penalidade que você pode curar e se está ao alcance
+Penalidades que você pode curar
+nos quadros de grupo e raide, em qualquer especialização: uma penalidade que você pode curar, com o ícone com borda na cor do tipo (magia, maldição, veneno, doença), e o membro também com borda nessa cor, para você ver quem precisa
 o mar aberto, ao longo da costa
 lagos e rios
 um cardume deles na água não dá outra coisa
