@@ -108,6 +108,8 @@ M.SCROLL = 3                   -- rows the bosses' column moves a turn of the wh
 M.SEEN = "Interface\\RaidFrame\\ReadyCheck-Ready"   -- the tick on a drop you have seen
 M.FLAG = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\flag"   -- where a quest giver stands (docs/make_map_flag.py)
 M.FLAG_SIZE = 32               -- the flag on a zone's map
+M.AREA = "Interface\AddOns\ControllerCam_HUD_Maps\Media\area"   -- the part of a zone a giver is in (make_map_flag.py)
+M.AREA_SHARE = 0.14            -- that ring's width, a share of the map's
 M.DIM = 0.62                   -- in the list: how far the game's map window around it is dimmed (no dungeon open yet)
 M.DIM_REACH = 4000             -- how far the dim's outer pieces run past ours (cut to the map window's edges)
 
@@ -720,10 +722,18 @@ local function Build()
     view.flag:SetSize(M.FLAG_SIZE, M.FLAG_SIZE)
     view.flag:SetTexture(M.FLAG)
     view.flag:Hide()
+    -- the part of the zone a giver is in, when only that is known: a ring around it
+    view.area = view.art:CreateTexture(nil, "OVERLAY")
+    view.area:SetTexture(M.AREA)
+    view.area:Hide()
     view.flagName = ns.FontString(view.art, 10, "LEFT")
-    view.flagName:SetPoint("LEFT", view.flag, "RIGHT", -6, 4)
     view.flagName:SetTextColor(1, 0.9, 0.75)
     view.flagName:Hide()
+    -- no spot known at all: said in words over the map
+    view.where = ns.FontString(view.art, 11, "CENTER")
+    view.where:SetPoint("BOTTOM", view.art, "BOTTOM", 0, 14)
+    view.where:SetTextColor(1, 0.9, 0.75)
+    view.where:Hide()
 
     view.title = ns.FontString(view, 11, "CENTER")
     view.prev = MakeButton(view, 24, 20, "<", function() M.Step(-1) end)
@@ -1586,7 +1596,7 @@ function M.Draw()
     ShowIf(view.pickHow, listing)
     view:EnableMouse(not listing)                                   -- (in the list the map beside it is the game's)
     view.back.label:SetText(listing and L["World map"] or M.mode == "giver" and d and M.Name(d) or L["Dungeons"])
-    if M.mode ~= "giver" then view.flag:Hide(); view.flagName:Hide() end
+    if M.mode ~= "giver" then view.flag:Hide(); view.area:Hide(); view.flagName:Hide(); view.where:Hide() end
     if listing then                                                 -- the list alone: no map until one is chosen
         view.pick:SetText(d and M.Name(d) or "")
         local pad = ns.IsGamepadUI and ns.IsGamepadUI()
@@ -1683,10 +1693,18 @@ function M.ZoneArt(map)
     return { tiles = art, cols = math.ceil(w / tile), w = w, tile = tile }
 end
 
--- Where a quest's giver stands: the zone's map, a red flag on the giver (when the spot is known), the giver's name
--- beside it; over the map, who and where in words
+-- Where a quest's giver stands: the zone's map, a red flag on the giver (when the spot is known: the game's map
+-- shows it, you were offered it there, or the table has it), the giver's name beside it; a ring around the part of
+-- the zone the giver is in when only that is known; over the map, who and where in words
 function M.DrawGiver(fw, fh)
     local q = M.giver
+    local d = M.key and D.byKey[M.key]
+    if q and d and M.Q then                                         -- as the log has it now (the game's map answers
+        local list = M.LogOn() and M.quests or M.Q.For(d)           -- a moment after its zone is asked for)
+        for _, o in ipairs(list and list.open or {}) do
+            if o.id == q.id then q = o; M.giver = o; break end
+        end
+    end
     local map = q and (q.map or q.zone)
     local zone = M.ZoneArt(map)
     for _, t in ipairs(view.halves) do t:Hide() end
@@ -1706,14 +1724,28 @@ function M.DrawGiver(fw, fh)
             t:Show()
         end
     end
-    local spot = q and q.map and q.x and q.y
-    ShowIf(view.flag, spot)
+    local spot = q and q.map and q.x and q.y and true or false
+    local exact = spot and not q.near
+    ShowIf(view.flag, exact)
+    ShowIf(view.area, spot and q.near)
     ShowIf(view.flagName, spot and q.npc)
-    if spot then
+    view.flagName:ClearAllPoints()
+    if exact then
         view.flag:ClearAllPoints()                                  -- (the foot of its pole on the giver)
         view.flag:SetPoint("BOTTOM", view.art, "TOPLEFT", q.x * fw, -q.y * fh)
+        view.flagName:SetPoint("LEFT", view.flag, "RIGHT", -6, 4)
         view.flagName:SetText(q.npc or "")
+    elseif spot then
+        local size = math.max(fw * M.AREA_SHARE, M.FLAG_SIZE)
+        view.area:ClearAllPoints()
+        view.area:SetPoint("CENTER", view.art, "TOPLEFT", q.x * fw, -q.y * fh)
+        view.area:SetSize(size, size)
+        view.flagName:SetPoint("TOP", view.area, "BOTTOM", 0, 2)
+        view.flagName:SetText(q.npc and L["%s is around here"]:format(q.npc) or "")
     end
+    local lost = q and not spot and q.npc and not q.item
+    ShowIf(view.where, lost)
+    view.where:SetText(lost and L["Where %s stands is not known yet"]:format(q.npc) or "")
     view.title:SetText(q and M.Q.Where(q, q.chain and q.chain.step == 1) or "")
     view.credit:SetText("")
 end

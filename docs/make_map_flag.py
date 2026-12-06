@@ -1,9 +1,11 @@
-"""Draws the red flag the Dungeons window puts where a quest giver stands (32-bit TGA, 64 x 64) with Pillow.
+"""Draws the red flag the Dungeons window puts where a quest giver stands, and the ring it puts around the part of a
+zone a giver is in when only that is known (32-bit TGAs, 64 x 64 and 128 x 128) with Pillow.
 
     python docs/make_map_flag.py ControllerCam_HUD_Maps/Media
 
 A pole with a red pennant, like the flag a town guard puts on your map when you ask the way. The foot of the pole is
-the bottom middle of the picture: that is the point placed on the giver.
+the bottom middle of the picture: that is the point placed on the giver. The ring: a faint red wash inside a dashed red
+ring with a dark edge, its middle on the middle of that part of the zone.
 """
 import os
 import sys
@@ -34,3 +36,18 @@ foot = foot.filter(ImageFilter.GaussianBlur(2 * S))
 out = Image.alpha_composite(foot, img).resize((64, 64), Image.LANCZOS)
 out.save(os.path.join(OUT, "flag.tga"))
 print("flag", out.size)
+
+# the ring around a part of a zone
+R = 128 * S
+ring = Image.new("RGBA", (R, R), (0, 0, 0, 0))
+g = ImageDraw.Draw(ring)
+g.ellipse([(6 * S, 6 * S), (R - 6 * S, R - 6 * S)], fill=(196, 28, 22, 46))
+g.ellipse([(6 * S, 6 * S), (R - 6 * S, R - 6 * S)], outline=(20, 12, 6, 230), width=7 * S)
+dashes = 16
+for i in range(dashes):
+    start = i * 360 / dashes
+    g.arc([(7 * S, 7 * S), (R - 7 * S, R - 7 * S)], start, start + 360 / dashes * 0.62, fill=(222, 52, 40, 255),
+          width=4 * S)
+ring = ring.filter(ImageFilter.GaussianBlur(S / 2)).resize((128, 128), Image.LANCZOS)
+ring.save(os.path.join(OUT, "area.tga"))
+print("area", ring.size)

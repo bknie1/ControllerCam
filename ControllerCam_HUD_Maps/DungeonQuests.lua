@@ -21,7 +21,7 @@ local L = ns.L
 local D = ns.DungeonMapData
 local M = ns.DungeonMaps
 
-local Q = { offers = {}, asked = {}, loading = {}, heard = {} }
+local Q = { offers = {}, asked = {}, loading = {}, heard = {}, found = {} }
 M.Q = Q
 
 Q.KEPT = 60                    -- quests kept, at most, per dungeon
@@ -348,8 +348,9 @@ function Q.Offered(d, known, lines)
 end
 
 -- The quests of the hand-gathered table for a dungeon, for your side and class: { [id] = { t, npc (who gives it, or
--- the item it starts from), map, x, y, zone (the giver's zone when no spot is known), inside, item, to (who takes it
--- back), min (the level it needs), after (a quest of the table before it), needs (one that is not), level } }
+-- the item it starts from), map, x, y, near (that spot is the giver's part of the zone, not the giver), zone (the
+-- giver's zone when no spot is known), inside, item, to (who takes it back), min (the level it needs), after (a quest
+-- of the table before it), needs (one that is not), level } }
 function Q.Registry(d)
     local out = {}
     local list = D.QUESTS and D.QUESTS[d.key]
@@ -364,7 +365,7 @@ function Q.Registry(d)
             local x, y = Share(r.x), Share(r.y)
             local map = x and y and Num(r.map) or nil
             out[id] = { t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil, y = map and y or nil,
-                        zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
+                        near = map and r.near == true or nil, zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
                         item = r.item == true or nil, to = Text(r.to), min = Num(r.min), after = Num(r.after),
                         needs = Text(r.needs), level = Num(r.level) }
         end
@@ -407,7 +408,8 @@ function Q.For(d)
         else
             local placed = rec.map ~= nil
             known[id] = { t = rec.t or r.t, npc = rec.npc or r.npc, map = placed and rec.map or r.map,
-                          x = placed and rec.x or r.x, y = placed and rec.y or r.y, line = rec.line, after = r.after }
+                          x = placed and rec.x or r.x, y = placed and rec.y or r.y, near = not placed and r.near or nil,
+                          line = rec.line, after = r.after }
         end
     end
     local offered = {}
@@ -451,14 +453,56 @@ function Q.For(d)
                 end
                 local map = o.map or rec.map
                 open[#open + 1] = { id = id, title = title, npc = rec.npc, map = map, x = o.x or rec.x,
-                                    y = o.y or rec.y, after = after, zone = not map and reg.zone or nil,
+                                    y = o.y or rec.y, near = not o.map and rec.near or nil, after = after,
+                                    zone = not map and reg.zone or nil,
                                     inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil,
                                     min = reg.min, level = reg.level }
             end
         end
     end
+    Q.Found(open)
     Q.heard.asked = (Q.heard.asked or 0) + 1
     return { mine = mine, open = Q.Chains(open, mine, registry), done = done }
+end
+
+-- Where the game's map shows a quest to take (its "!") in a zone: x, y; nil when it shows none there (not yours to
+-- take yet, or not a quest the game puts on its map). Each zone's offers are asked for once, read once per drawing.
+function Q.Spot(id, zone, seen)
+    local C = _G.C_QuestLine
+    zone = Num(zone)
+    if not (id and zone and type(C) == "table") then return nil end
+    local list = seen and seen[zone]
+    if list == nil then
+        if not Q.asked[zone] then
+            Q.asked[zone] = true
+            Call(C.RequestQuestLinesForMap, zone)
+        end
+        local ok, got = Call(C.GetAvailableQuestLines, zone)
+        list = ok and type(got) == "table" and got or false
+        if seen then seen[zone] = list end
+    end
+    for _, o in ipairs(list or {}) do
+        if type(o) == "table" and Num(o.questID) == id then
+            local x, y = Share(o.x), Share(o.y)
+            if x and y then return x, y end
+        end
+    end
+end
+
+-- The quests to take whose giver stands somewhere not known: placed where the game's map shows them, when it does
+-- (the giver's own "!" wins over the table's part of the zone)
+function Q.Found(open)
+    local seen = {}
+    for _, q in ipairs(open) do
+        if not (q.item or q.inside) and (q.near or not (q.map and q.x and q.y)) then
+            local zone = q.zone or q.map
+            local x, y = Q.Spot(q.id, zone, seen)
+            if x then
+                q.map, q.x, q.y, q.zone, q.near, q.game = Num(zone), x, y, nil, nil, true
+                Q.found[q.id] = true
+            end
+        end
+    end
 end
 
 -- The table's chains: a quest that ends a chain of the table (no quest of it comes after it) and is not reached yet
@@ -594,7 +638,7 @@ events:SetScript("OnEvent", ns.Protect(function(_, event)
     elseif event == "QUEST_ACCEPTED" or event == "QUEST_LOG_UPDATE" or event == "QUEST_DATA_LOAD_RESULT"
             or event == "QUESTLINE_UPDATE" then
         if event == "QUEST_ACCEPTED" then Q.Learn() end
-        if M.Shown() and M.LogShown() then M.Later() end
+        if M.Shown() and (M.LogShown() or M.mode == "giver") then M.Later() end
     end
 end))
 
@@ -623,8 +667,11 @@ function Q.Report()
         parts[#parts + 1] = ("%s %d (chains %d, places %d)"):format(key, n, nl, placed)
     end
     table.sort(parts)
-    return ("dungeon quests kept: %s; offers seen %d, logs drawn %d, marked %s"):format(
-        #parts > 0 and table.concat(parts, ", ") or "none", Q.heard.offers or 0, Q.heard.asked or 0, tostring(Q.marked))
+    local found = 0
+    for _ in pairs(Q.found) do found = found + 1 end
+    return ("dungeon quests kept: %s; offers seen %d, logs drawn %d, givers found on the game's map %d, marked %s"):format(
+        #parts > 0 and table.concat(parts, ", ") or "none", Q.heard.offers or 0, Q.heard.asked or 0, found,
+        tostring(Q.marked))
 end
 
 if M.running then Q.Listen(true) end                    -- (the module already running when this file loaded)

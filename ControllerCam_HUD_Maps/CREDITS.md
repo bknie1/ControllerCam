@@ -25,7 +25,9 @@ is in this addon.
 
 The table of dungeon quests in `DungeonQuestData.lua` holds facts gathered by hand from the **Warcraft Wiki**
 (<https://warcraft.wiki.gg>), whose text is under CC BY-SA 4.0: each quest's number, name, side, level and the
-level it needs, who gives it and where, who takes it back, and which quest comes before it. No quest text is copied.
+level it needs, who gives it and where, who takes it back, and which quest comes before it. Where a quest's page gives
+no spot for its giver, the spot comes from the giver's own page, and only for a city whose map is still the classic
+one. No quest text is copied.
 Each entry names its source (`src`). Forever's own quests come from the wiki's pages for World of Warcraft: Forever;
 the classic dungeons' quests come from its classic pages.
 

@@ -14,6 +14,7 @@
 --   always one in the same dungeon's list.
 --   Also, where the source has them:
 --   min: the level the quest needs; zone: the giver's map number when the source gives no spot on it;
+--   near = true: the spot is the part of the zone the giver is in (a town, a camp), not the giver;
 --   to: who takes it back; item = true: it starts from an item, and from is that item's name;
 --   inside = true: the giver is in the dungeon; lead = true: a step out in the world on the way to the dungeon;
 --   class: the one class it is for ("PALADIN"); needs: the name of a quest before it that is not in this list;
@@ -46,7 +47,7 @@ D.QUESTS = {
         { id = 92415, name = "Remember That I Love You", side = "Alliance", level = 22, min = 15, from = "Crumpled Paper", to = "Orphan Matron Nightingale", item = true, src = "warcraft.wiki.gg" },
         { id = 95161, name = "Remember That I Love You", side = "Alliance", level = 22, min = 15, from = "Orphan Matron Nightingale", map = 1453, x = 0.472, y = 0.384, to = "Avette Fellwood", after = 92415, src = "warcraft.wiki.gg" },
         { id = 447, name = "A Recipe For Death", side = "Horde", level = 12, min = 9, from = "Apothecary Renferrel", zone = 1421, to = "Master Apothecary Faranell", lead = true, src = "warcraft.wiki.gg" },
-        { id = 450, name = "A Recipe For Death", side = "Horde", level = 15, min = 9, from = "Master Apothecary Faranell", zone = 1458, to = "Apothecary Renferrel", after = 447, lead = true, src = "warcraft.wiki.gg" },
+        { id = 450, name = "A Recipe For Death", side = "Horde", level = 15, min = 9, from = "Master Apothecary Faranell", map = 1458, x = 0.484, y = 0.694, to = "Apothecary Renferrel", after = 447, lead = true, src = "warcraft.wiki.gg" },
         { id = 451, name = "A Recipe For Death", side = "Horde", level = 18, min = 9, from = "Apothecary Renferrel", zone = 1421, to = "Master Apothecary Faranell", after = 450, lead = true, src = "warcraft.wiki.gg" },
         { id = 95216, name = "The New Plague", side = "Horde", level = 22, min = 16, from = "Theodore Griffs", map = 1458, x = 0.466, y = 0.718, to = "Theodore Griffs", after = 451, src = "warcraft.wiki.gg" },
         { id = 356, name = "Rear Guard Patrol", side = "Horde", level = 11, min = 6, from = "Deathguard Linnea", zone = 1420, to = "Deathguard Linnea", lead = true, src = "warcraft.wiki.gg" },
@@ -197,14 +198,14 @@ D.QUESTS = {
     },
     gnomer = {
         { id = 2923, name = "Tinkmaster Overspark", side = "Alliance", level = 26, min = 20, from = "Brother Sarno", zone = 1453, to = "Tinkmaster Overspark", lead = true, src = "warcraft.wiki.gg" },
-        { id = 2922, name = "Save Techbot's Brain!", side = "Alliance", level = 26, min = 20, from = "Tinkmaster Overspark", zone = 1455, to = "Tinkmaster Overspark", after = 2923, src = "warcraft.wiki.gg" },
+        { id = 2922, name = "Save Techbot's Brain!", side = "Alliance", level = 26, min = 20, from = "Tinkmaster Overspark", map = 1455, x = 0.706, y = 0.5, to = "Tinkmaster Overspark", after = 2923, src = "warcraft.wiki.gg" },
         { id = 2927, name = "The Day After", side = "Alliance", level = 27, min = 20, from = "Gnoarn", zone = 1455, to = "Ozzie Togglevolt", lead = true, src = "warcraft.wiki.gg" },
         { id = 2926, name = "Gnogaine", side = "Alliance", level = 27, min = 20, from = "Ozzie Togglevolt", zone = 1426, to = "Ozzie Togglevolt", after = 2927, src = "warcraft.wiki.gg" },
         { id = 2962, name = "The Only Cure is More Green Glow", side = "Alliance", level = 30, min = 20, from = "Ozzie Togglevolt", zone = 1426, to = "Ozzie Togglevolt", after = 2926, src = "warcraft.wiki.gg" },
         { id = 2931, name = "Castpipe's Task", side = "Alliance", level = 28, min = 25, from = "Gaxim Rustfizzle", zone = 1442, to = "Master Mechanic Castpipe", lead = true, src = "warcraft.wiki.gg" },
         { id = 2930, name = "Data Rescue", side = "Alliance", level = 30, min = 25, from = "Master Mechanic Castpipe", zone = 1455, to = "Master Mechanic Castpipe", after = 2931, src = "warcraft.wiki.gg" },
         { id = 2925, name = "Klockmort's Essentials", side = "Alliance", level = 30, min = 24, from = "Mathiel", zone = 1457, to = "Klockmort Spannerspan", lead = true, src = "warcraft.wiki.gg" },
-        { id = 2924, name = "Essential Artificials", side = "Alliance", level = 30, min = 24, from = "Klockmort Spannerspan", zone = 1455, to = "Klockmort Spannerspan", after = 2925, src = "warcraft.wiki.gg" },
+        { id = 2924, name = "Essential Artificials", side = "Alliance", level = 30, min = 24, from = "Klockmort Spannerspan", map = 1455, x = 0.67, y = 0.46, to = "Klockmort Spannerspan", after = 2925, src = "warcraft.wiki.gg" },
         { id = 2928, name = "Gyrodrillmatic Excavationators", side = "Alliance", level = 30, min = 20, from = "Shoni the Shilent", map = 1453, x = 0.556, y = 0.126, to = "Shoni the Shilent", src = "warcraft.wiki.gg" },
         { id = 2929, name = "The Grand Betrayal", side = "Alliance", level = 35, min = 25, from = "High Tinker Mekkatorque", zone = 1455, to = "High Tinker Mekkatorque", src = "warcraft.wiki.gg" },
         { id = 2842, name = "Chief Engineer Scooty", side = "Horde", level = 35, min = 20, from = "Sovik", zone = 1454, to = "Scooty", lead = true, src = "warcraft.wiki.gg" },
@@ -256,7 +257,7 @@ D.QUESTS = {
         { id = 2240, name = "The Hidden Chamber", side = "Alliance", level = 40, min = 35, from = "Baelog", to = "Prospector Stormpike", after = 2398, inside = true, src = "warcraft.wiki.gg" },
         { id = 17, name = "Uldaman Reagent Run", side = "Alliance", level = 42, min = 38, from = "Ghak Healtouch", zone = 1432, to = "Ghak Healtouch", needs = "Badlands Reagent Run", src = "warcraft.wiki.gg" },
         { id = 704, name = "Agmond's Fate", side = "Alliance", level = 38, min = 35, from = "Prospector Ironband", zone = 1432, to = "Prospector Ironband", needs = "Murdaloc", src = "warcraft.wiki.gg" },
-        { id = 1139, name = "The Lost Tablets of Will", side = "Alliance", level = 45, min = 38, from = "Advisor Belgrum", zone = 1455, to = "Advisor Belgrum", needs = "An Ambassador of Evil", src = "warcraft.wiki.gg" },
+        { id = 1139, name = "The Lost Tablets of Will", side = "Alliance", level = 45, min = 38, from = "Advisor Belgrum", map = 1455, x = 0.34, y = 0.492, to = "Advisor Belgrum", needs = "An Ambassador of Evil", src = "warcraft.wiki.gg" },
         { id = 2198, name = "The Shattered Necklace", side = "Alliance", level = 41, min = 37, from = "Shattered Necklace", to = "Talvash del Kissel", item = true, src = "warcraft.wiki.gg" },
         { id = 2199, name = "Lore for a Price", side = "Alliance", level = 41, min = 37, from = "Talvash del Kissel", map = 1455, x = 0.36, y = 0.04, to = "Talvash del Kissel", after = 2198, src = "warcraft.wiki.gg" },
         { id = 2200, name = "Back to Uldaman", side = "Alliance", level = 42, min = 37, from = "Talvash del Kissel", map = 1455, x = 0.36, y = 0.04, to = "Remains of a Paladin", after = 2199, src = "warcraft.wiki.gg" },
