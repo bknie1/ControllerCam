@@ -9,9 +9,9 @@
 --   * No button of the controller is taken: in play every one of them is the game's (the face buttons, the d-pad,
 --     the shoulders and triggers through its own bindings; L3 is auto-run, R3 the ping). The two key bindings
 --     (the game's key bindings, under AddOns) are yours to set, on whatever you have free.
--- Only where it is wanted: an item shows while you are where its quest is (the game puts the quest on the map of
--- the zone you are in, or you are close to its place) or while your target is what its quest names. An item for
--- a quest elsewhere (a dungeon's, say) stays in your bags until you get there.
+-- Only where it is wanted: an item shows while you are close to its quest's place (within QI.NEAR yards; only when
+-- the game has no place for the quest, anywhere in the zone whose map shows it) or while your target is what its
+-- quest names. An item for a quest elsewhere (a dungeon's, or across the zone) stays in your bags until you get there.
 -- Which item, when there are several of those: the one you chose (right-click, the Next key, /cchud questitem
 -- next) while it is still there; else the quest you focus; else the quest that names your target; else the
 -- nearest quest; else one you track; else the one you got last.
@@ -163,10 +163,11 @@ local function Names(quest, name)
     return false
 end
 
--- How far a quest's place is (squared yards), and whether it is on this continent (false: the number means little)
+-- How far a quest's place is (squared yards), and whether it is on this continent (false: the number means little).
+-- 0 is the game not knowing (as Quests.lua reads it), not "right here".
 local function Far(quest)
     local sq, continent = Ask("GetDistanceSqToQuest", quest)
-    return (type(sq) == "number" and sq >= 0) and sq or nil, continent
+    return (type(sq) == "number" and sq > 0) and sq or nil, continent
 end
 
 -- The quests the game puts on the map of the zone you are in
@@ -181,19 +182,21 @@ local function OnThisMap()
     return set
 end
 
--- Is this item wanted here? "target" (your target is what its quest names), "zone" (its quest is on this zone's
--- map), "near" (you are close to its quest's place), or nil: its quest is somewhere else
+-- Is this item wanted here? "target" (your target is what its quest names), "near" (you are close to its quest's
+-- place), "zone" (the game has no place for it, but puts it on this zone's map), or nil: somewhere else. When the
+-- game knows the place, only that counts: the rest of the zone (its flight point, say) is not where the item goes.
 QI.near = {}
 function QI.Here(e, map, names)
     for _, name in ipairs(names or {}) do
         if Names(e.quest, name) then return "target", name end
     end
-    if map and map[e.quest] then return "zone" end
     local sq, continent = Far(e.quest)
-    if sq and continent ~= false then
+    if sq then
         local yards = QI.near[e.quest] and QI.LEAVE or QI.NEAR
-        if sq <= yards * yards then return "near" end
+        if continent ~= false and sq <= yards * yards then return "near" end
+        return nil
     end
+    if map and map[e.quest] then return "zone" end
     return nil
 end
 

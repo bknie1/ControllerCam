@@ -254,6 +254,20 @@ R3 moves the item you point at (bank, vendor, trade, mailbox)
 while one of those is open, the right stick button moves the item you point at: into or out of the bank, sold, into the trade, or onto the letter. Pointing at nothing, it sorts
 sort your bags, and the bank while it is open
 list the gold on each of your characters, and the total
+mined
+mined in Mount Hyjal
+gathered by herbalists
+gathered by herbalists in Mount Hyjal
+skinned from beasts
+smelted by miners
+an alchemist's transmute
+made by engineers
+dropped by a dungeon boss
+found while gathering herbs; grown while camping
+used in %s
+scarce
+Used in
+Comes from
 Keep
 just now
 %d hours ago
@@ -303,12 +317,13 @@ yours sold here before
 yours went unsold before
 %d of %d auctions sold
 Auction house
-this spec
 %s (other spec)
 your other spec
 %s (not your spec)
 talent tree %d
+this spec
 Upgrade: %s
+against yours: %s
 Skill-up: %s
 Quest: %s
 %d%% likely to sell
@@ -327,7 +342,9 @@ you use it
 unique, and yours
 Upgrade for %s
 your best of its kind
+one of your characters uses it: %s
 collectors look for these at the auction house
+crafters buy these at the auction house
 kept: nothing says it's junk
 could fetch %s at the auction house
 Sell at auction
@@ -1727,7 +1744,6 @@ Stratholme
 Onyxia's Lair
 Elsewhere
 Floor %d
-The game's own map
 World map
 Dungeons
 In the game's Adventure Guide
@@ -1757,7 +1773,6 @@ Quests: %d in your log, %d not taken yet
 Hide the log
 Dungeon log
 Mark the next quest
-Wing
 Floor
 Click for its map
 Dungeons in the map's own list (experimental)

@@ -254,6 +254,20 @@ R3 déplace l'objet que vous visez (banque, marchand, échange, boîte aux lettr
 tant que l'un d'eux est ouvert, le bouton du stick droit déplace l'objet que vous visez: vers la banque ou hors de celle-ci, vendu, dans l'échange ou sur la lettre. Si vous ne visez rien, il trie
 trie vos sacs, et la banque tant qu'elle est ouverte
 liste l'or de chacun de vos personnages, et le total
+extrait par minage
+extrait au mont Hyjal
+récolté par les herboristes
+récolté par les herboristes au mont Hyjal
+dépecé sur des bêtes
+fondu par les mineurs
+une transmutation d'alchimiste
+fabriqué par les ingénieurs
+lâché par un boss de donjon
+trouvé en cueillant des herbes ; cultivé en campant
+utilisé en %s
+rare
+Utilisé en
+Provenance
 Garder
 à l'instant
 il y a %d heures
@@ -303,12 +317,13 @@ les tiens se sont déjà vendus ici
 les tiens sont restés invendus
 %d enchères vendues sur %d
 Hôtel des ventes
-cette spécialisation
 %s (autre spécialisation)
 votre autre spécialisation
 %s (pas votre spécialisation)
 arbre de talents %d
+cette spécialisation
 Amélioration : %s
+par rapport au vôtre : %s
 Monte une compétence: %s
 Quête : %s
 %d%% de chances de se vendre
@@ -327,7 +342,9 @@ vous l'utilisez
 unique, et à vous
 Amélioration pour %s
 le meilleur de son type que vous portez
+un de vos personnages l'utilise : %s
 les collectionneurs cherchent ce genre d'objet à l'hôtel des ventes
+les artisans achètent cela à l'hôtel des ventes
 gardé: rien ne dit que c'est de la camelote
 pourrait rapporter %s à l'hôtel des ventes
 Vendre aux enchères
@@ -1727,7 +1744,6 @@ Stratholme
 Repaire d'Onyxia
 Ailleurs
 Étage %d
-La carte du jeu lui-même
 Carte du monde
 Donjons
 Dans le guide de l'aventurier du jeu
@@ -1757,7 +1773,6 @@ Quêtes : %d dans votre journal, %d pas encore acceptées
 Masquer le journal
 Journal du donjon
 Marquer la quête suivante
-Aile
 Niveau
 Cliquez pour voir sa carte
 Donjons dans la liste de cartes du jeu (expérimental)

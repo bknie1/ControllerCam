@@ -254,6 +254,20 @@ R3 move o item para o qual você aponta (banco, vendedor, troca, caixa de correi
 enquanto um deles está aberto, o botão do direcional direito move o item para o qual você aponta: para dentro ou fora do banco, vendido, para a troca ou para a carta. Sem apontar para nada, ele organiza
 organiza suas bolsas, e o banco enquanto estiver aberto
 lista o ouro de cada um dos seus personagens, e o total
+minerado
+minerado no Monte Hyjal
+colhido por herbalistas
+colhido por herbalistas no Monte Hyjal
+esfolado de feras
+fundido por mineradores
+uma transmutação de alquimista
+feito por engenheiros
+derrubado por um chefe de masmorra
+encontrado ao colher ervas; cultivado ao acampar
+usado em %s
+escasso
+Usado em
+Origem
 Guardar
 agora mesmo
 há %d horas
@@ -303,12 +317,13 @@ os seus já venderam aqui
 os seus não venderam
 %d de %d leilões vendidos
 Casa de Leilões
-esta especialização
 %s (outra especialização)
 sua outra especialização
 %s (não é sua especialização)
 árvore de talentos %d
+esta especialização
 Melhoria: %s
+comparado ao seu: %s
 Sobe perícia: %s
 Missão: %s
 %d%% de chance de vender
@@ -327,7 +342,9 @@ você usa
 único, e seu
 Melhoria para %s
 o melhor do tipo que você carrega
+um dos seus personagens usa: %s
 colecionadores procuram isso na casa de leilões
+artesãos compram isso na casa de leilões
 mantido: nada diz que é lixo
 poderia render %s na casa de leilões
 Vender em leilão
@@ -1727,7 +1744,6 @@ Stratholme
 Covil da Onyxia
 Em outro lugar
 Andar %d
-O mapa do próprio jogo
 Mapa-múndi
 Masmorras
 No guia de aventura do jogo
@@ -1757,7 +1773,6 @@ Missões: %d no seu registro, %d ainda não aceitas
 Ocultar o registro
 Registro da masmorra
 Marcar a próxima missão
-Ala
 Andar
 Clique para ver o mapa
 Masmorras na lista de mapas do jogo (experimental)

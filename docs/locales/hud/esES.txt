@@ -254,6 +254,20 @@ R3 mueve el objeto al que apuntas (banco, vendedor, intercambio, buzón)
 mientras uno de ellos está abierto, el botón del stick derecho mueve el objeto al que apuntas: al banco o fuera de él, vendido, al intercambio o a la carta. Si no apuntas a nada, ordena
 ordena tus bolsas, y el banco mientras esté abierto
 lista el oro de cada uno de tus personajes y el total
+se extrae con minería
+se extrae en el Monte Hyjal
+lo recogen los herboristas
+lo recogen los herboristas en el Monte Hyjal
+se despelleja de bestias
+lo funden los mineros
+una transmutación de alquimista
+lo fabrican los ingenieros
+lo suelta un jefe de mazmorra
+se encuentra al recoger hierbas; se cultiva al acampar
+se usa en %s
+escaso
+Se usa en
+Procede de
 Guardar
 justo ahora
 hace %d horas
@@ -303,12 +317,13 @@ los tuyos ya se vendieron aquí
 los tuyos no se vendieron
 %d de %d subastas vendidas
 Casa de subastas
-esta especialización
 %s (otra especialización)
 tu otra especialización
 %s (no es tu especialización)
 árbol de talentos %d
+esta especialización
 Mejora: %s
+frente al tuyo: %s
 Sube habilidad: %s
 Misión: %s
 %d%% de probabilidad de venta
@@ -327,7 +342,9 @@ lo usas
 único, y tuyo
 Mejora para %s
 lo mejor de su tipo que llevas
+uno de tus personajes lo usa: %s
 los coleccionistas buscan esto en la casa de subastas
+los artesanos compran esto en la casa de subastas
 conservado: nada dice que sea basura
 podría valer %s en la casa de subastas
 Vender en subasta
@@ -1727,7 +1744,6 @@ Stratholme
 Guarida de Onyxia
 En otra parte
 Piso %d
-El mapa del propio juego
 Mapa del mundo
 Mazmorras
 En la guía de aventuras del juego
@@ -1757,7 +1773,6 @@ Misiones: %d en tu registro, %d sin aceptar aún
 Ocultar el registro
 Registro de mazmorra
 Marcar la siguiente misión
-Ala
 Planta
 Pulsa para ver su mapa
 Mazmorras en la lista de mapas del juego (experimental)

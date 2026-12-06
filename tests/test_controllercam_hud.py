@@ -15503,6 +15503,52 @@ class MarketAndItems(unittest.TestCase):
         self.assertEqual(details[0], ["Keep", "a collectible: keep it if you want it"])
         self.assertEqual(e.errors(), [])
 
+    def test_a_forever_material_says_who_uses_it_and_goes_to_crafters(self):
+        # (2026-12-05: the item library, Forever's own materials from the wiki: ItemLibrary.lua)
+        e = self.env()
+        M, T, IL = e.ns.Market, e.lua.table, e.ns.ItemLibrary
+        e.mock["items"][249425] = T(name="Bauxite", quality=2, price=250, stack=20, **{"class": 7})
+        e.mock.put(0, 3, T(id=249425, name="Bauxite", quality=2, price=250, count=4, stack=20, **{"class": 7}))
+        e.db.auction[249425] = T(p=4000, t=e.g.time(), q=10, n=10)
+        verdict, more, want = M.Verdict(249425)
+        self.assertEqual(verdict, "auction")                                    # not kept unsure: crafters buy it
+        self.assertTrue(want.library)
+        self.assertEqual(want.why, "crafters buy these at the auction house")
+        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
+        self.assertEqual(rows[0][0], "Sell at auction")
+        self.assertIn(["Keep", "used in Enchanting, Engineering  ·  scarce"], rows)
+        details = [[plain(x) for x in l.values()] for l in M.Lines(249425).values()]   # Item details: who, from where
+        self.assertIn(["Used in", "Enchanting, Engineering"], details)
+        self.assertIn(["Comes from", "mined  ·  scarce"], details)
+        e.db.auction[249425] = None                                             # no price read: kept, with why
+        verdict, more, want = M.Verdict(249425)
+        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 249425, False).values()]
+        self.assertEqual(rows[0], ["Keep", "used in Enchanting, Engineering  ·  scarce"])
+        self.assertIn(["Sell at auction", "no price read yet"], rows)
+        me = e.ns.Inventory.Me()                                                # an enchanter of yours: kept for them
+        e.db.inventory[me].prof = T(enchanting=T(rank=150, cap=225))
+        verdict, _, want = M.Verdict(249425)
+        self.assertEqual(verdict, "keep")
+        self.assertEqual(want.why, "one of your characters uses it: %s (Enchanting)" % e.ns.Professions.Short(me))
+        self.assertIsNone(IL.Get(2589))                                         # classic goods: not in the library
+        self.assertEqual(e.errors(), [])
+
+    def test_the_item_library_holds_facts_the_market_can_use(self):
+        e = self.env()
+        IL = e.ns.ItemLibrary
+        kinds = {p[1] for p in e.ns.Professions.LIST.values()}
+        n = 0
+        for iid, rec in IL.ITEMS.items():
+            n += 1
+            self.assertGreater(iid, 240000)                                     # Forever's own item numbers
+            self.assertIn(rec["from"], IL.FROM)                                 # a known source, in words
+            for kind in rec.uses.values():
+                self.assertIn(kind, kinds)                                      # a profession the HUD knows
+        self.assertEqual(n, 21)
+        self.assertIsNone(IL.UsesText(268415))                                  # seeds: in no recipe
+        self.assertEqual(IL.FromText(268415), "found while gathering herbs; grown while camping")
+        self.assertEqual(e.errors(), [])
+
     def test_at_a_merchant_its_price_comes_first(self):
         e = self.env()
         e.lua.execute("""
@@ -16178,6 +16224,13 @@ class ChatAndMap(unittest.TestCase):
         self.assertFalse(coords.shown)
         self.assertIsNone(coords.scripts.OnUpdate)
         self.assertEqual(e.ns.RunCheck(False)[0], 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_map_coordinates_sit_at_the_end_of_the_maps_path_clear_of_the_controllers_buttons(self):
+        e = Env(setup=lambda env: env.lua.execute("WorldMapFrame.NavBar = CreateFrame('Frame', nil, WorldMapFrame)"))
+        point = e.ns.World.coords.points[1]
+        self.assertEqual((point[1], point[3], point[4]), ("RIGHT", "RIGHT", -10))
+        self.assertTrue(e.same(point[2], e.g.WorldMapFrame.NavBar))
         self.assertEqual(e.errors(), [])
 
 
@@ -20587,8 +20640,8 @@ class SpecUpgrades(unittest.TestCase):
 
     def test_current_spec_only(self):
         e = self.env(mode=1)
-        self.assertEqual(self.words(e, 981), ("equip", "Upgrade: Holy"))
-        self.assertIn("Upgrade: Holy", self.advice(e, 981))
+        self.assertEqual(self.words(e, 981), ("equip", "Upgrade: +52% Holy"))
+        self.assertIn("Upgrade: +52% Holy", self.advice(e, 981))
         self.assertEqual(len(e.ns.Vendor.UpgradeSpecs(982, "INVTYPE_CHEST")), 0)   # strength: not for holy
         self.assertFalse(any("Retribution (other spec)" in l for l in self.advice(e, 982)))   # no upgrade said
         # but the best you own for your other talent group is never sold, whatever the setting
@@ -20599,21 +20652,23 @@ class SpecUpgrades(unittest.TestCase):
     def test_primary_and_secondary(self):
         e = self.env()                                                   # (the default)
         self.assertEqual(e.db.upgradeSpecs, 2)
-        self.assertEqual(self.words(e, 981), ("equip", "Upgrade: Holy"))
-        self.assertEqual(self.words(e, 982), ("keep", "Upgrade: Retribution (other spec)"))
-        self.assertEqual(self.advice(e, 982), ["Keep", "Upgrade: Retribution (other spec)"])
+        self.assertEqual(self.words(e, 981), ("equip", "Upgrade: +52% Holy"))
+        self.assertEqual(self.words(e, 982), ("keep", "Upgrade: +23% Retribution (other spec)"))
+        self.assertEqual(self.advice(e, 982), ["Keep", "Upgrade: +23% Retribution (other spec)"])
         self.assertNotIn(982, self.sold(e))                              # kept for your other spec
         self.assertNotIn("Protection", str(self.words(e, 983)))          # a tree you have no group in
         best = plain(e.ns.Market.BestText(*e.ns.Market.Verdict(982)))
-        self.assertIn("Upgrade: Retribution (other spec)", best)
+        self.assertIn("Upgrade: +23% Retribution (other spec)", best)
         e.g.TALENTS.active = 2                                           # now retribution is on
-        self.assertEqual(self.words(e, 982), ("equip", "Upgrade: Retribution"))
-        self.assertEqual(self.words(e, 981)[1], "Upgrade: Holy (other spec)")
+        self.assertEqual(self.words(e, 982), ("equip", "Upgrade: +292% Retribution"))   # against a Holy chest
+        self.assertEqual(self.words(e, 981)[1], "Upgrade: +52% Holy (other spec)")
         self.assertEqual(e.errors(), [])
 
     def test_any_spec(self):
         e = self.env(mode=3)
-        self.assertEqual(self.words(e, 983), ("keep", "Upgrade: Protection (not your spec)"))
+        # better for one, worse for another: both said (stamina 20 and strength 4 against the Plate of Might)
+        self.assertEqual(self.words(e, 983),
+                         ("keep", "Upgrade: +33% Protection (not your spec), -18% Retribution (other spec)"))
         self.assertNotIn(983, self.sold(e))
         e.cmd("upgradespecs 2")
         self.assertEqual(e.db.upgradeSpecs, 2)
@@ -20631,8 +20686,8 @@ class SpecUpgrades(unittest.TestCase):
 
     def test_unnamed_specs_are_said_plainly_and_nothing_is_said_without_stats(self):
         e = self.env(named=False)
-        self.assertEqual(self.words(e, 982), ("keep", "Upgrade: your other spec"))
-        self.assertEqual(self.words(e, 981), ("equip", None))            # the spec you have on, unnamed: as before
+        self.assertEqual(self.words(e, 982), ("keep", "Upgrade: +23% your other spec"))
+        self.assertEqual(self.words(e, 981), ("equip", "Upgrade: +52%"))   # the spec you have on, unnamed: how much
         e.lua.execute("C_Item.GetItemStats = nil")                       # no stats from the game
         self.assertEqual(len(e.ns.Vendor.UpgradeSpecs(982, "INVTYPE_CHEST")), 0)
         self.assertEqual(e.errors(), [])
@@ -20644,7 +20699,46 @@ class SpecUpgrades(unittest.TestCase):
         self.assertEqual(list(defs[0].choices.values()), ["Current spec only", "Primary and secondary", "Any spec"])
         _, _, want = e.ns.Market.Verdict(982)
         reason = e.ns.AuctionPanel.Reason(e.lua.table(verdict="keep", price=100, want=want))
-        self.assertIn("Upgrade: Retribution (other spec)", plain(reason))
+        self.assertIn("Upgrade: +23% Retribution (other spec)", plain(reason))
+        self.assertEqual(e.errors(), [])
+
+    def test_gear_that_is_no_upgrade_says_how_it_compares_with_yours(self):
+        # (2026-12-05: "tell you if something is an upgrade for you straight up", by spec, never the item level)
+        e = self.env()
+        T = e.lua.table
+        e.mock.put(0, 4, T(id=986, name="Thin Plate of Wisdom", quality=1, ilvl=50, price=50, loc="INVTYPE_CHEST",
+                           sub=4, stats=T(ITEM_MOD_INTELLECT_SHORT=8, ITEM_MOD_STAMINA_SHORT=2), **{"class": 4}))
+        M = e.ns.Market
+        self.assertEqual(plain(M.AgainstWords(986)), "against yours: -28% Holy")   # 9 against 12.5; a higher level
+        verdict, more, want = M.Verdict(986)
+        rows = [[plain(x) for x in l.values()] for l in M.TipAdvice(verdict, more, want, 986, False).values()]
+        self.assertIn(["Keep", "against yours: -28% Holy"], rows)
+        self.assertIsNone(M.AgainstWords(981))                           # an upgrade: said as one
+        self.assertIsNone(M.AgainstWords(2589))                          # not gear
+        self.assertFalse(any("level" in x.lower() for r in rows for x in r))   # no item level anywhere
+        self.assertEqual(e.errors(), [])
+
+    def test_the_weights_know_the_classic_stats(self):
+        e = self.env()
+        V, T = e.ns.Vendor, e.lua.table
+        put = lambda iid, loc, **st: e.mock["items"].__setitem__(iid, T(id=iid, name="x", quality=2, ilvl=30, loc=loc,
+                                                                         stats=T(**st), **{"class": 4}))
+        w = T(HIT_PCT=14, CRIT_RATING=0.8, SPELL_POWER=1, HEALING=0.55, SPELL_DAMAGE=0, RANGED_DPS=0.5, DPS=4, MP5=2)
+        put(1001, "INVTYPE_FINGER", ITEM_MOD_HIT_RATING_SHORT=1)            # "Equip: +1% to hit": a percent
+        self.assertEqual(V.Score(1001, "INVTYPE_FINGER", w), 14)
+        put(1002, "INVTYPE_FINGER", ITEM_MOD_CRIT_RATING_SHORT=10)          # a rating of the later games
+        self.assertEqual(V.Score(1002, "INVTYPE_FINGER", w), 8)
+        put(1003, "INVTYPE_FINGER", ITEM_MOD_SPELL_DAMAGE_DONE_SHORT=12, ITEM_MOD_SPELL_HEALING_DONE_SHORT=12)
+        self.assertEqual(V.Score(1003, "INVTYPE_FINGER", w), 12)            # damage and healing: spell power, once
+        put(1004, "INVTYPE_FINGER", ITEM_MOD_SPELL_HEALING_DONE_SHORT=22, ITEM_MOD_MANA_REGENERATION_SHORT=4)
+        self.assertAlmostEqual(V.Score(1004, "INVTYPE_FINGER", w), 22 * 0.55 + 8)   # healing alone, and mana
+        put(1005, "INVTYPE_RANGED", ITEM_MOD_DAMAGE_PER_SECOND_SHORT=10)
+        self.assertEqual(V.Score(1005, "INVTYPE_RANGED", w), 5)             # a bow: not a melee weapon's worth
+        put(1006, "INVTYPE_FINGER", ITEM_MOD_SHINY_NEW_THING_SHORT=3)
+        V.Score(1006, "INVTYPE_FINGER", w)
+        report = "\n".join(V.DescribeSpecs().values())
+        self.assertIn("SHINY_NEW_THING", report)                            # a stat we do not know: reported
+        self.assertIn("slot 5 item 980: INTELLECT=10>INTELLECT, STAMINA=5>STAMINA", report)   # what you wear
         self.assertEqual(e.errors(), [])
 
 
@@ -22984,7 +23078,9 @@ class AdviceRule(SellWhenUnsure, unittest.TestCase):
         T = e.lua.table
         e.mock.put(0, 2, T(id=985, name="Fine Plate", quality=2, ilvl=40, req=38, price=900, loc="INVTYPE_CHEST",
                            sub=4, bind=2, stats=T(ITEM_MOD_STRENGTH_SHORT=20), **{"class": 4}))
-        self.assertIsNone(self.verdict(e, 985)[2])                   # no price yet: just the upgrade
+        want = self.verdict(e, 985)[2]                               # no price yet: just the upgrade
+        self.assertIsNone(want.worth)
+        self.assertTrue(plain(e.ns.Market.SpecWords(want)).startswith("Upgrade: +"))
         e.db.auction[985] = T(p=24000, t=e.g.time(), q=5, n=5)
         verdict, _, want = self.verdict(e, 985)
         self.assertEqual((verdict, want.worth, want.rich), ("equip", 24000, False))
@@ -22995,11 +23091,11 @@ class AdviceRule(SellWhenUnsure, unittest.TestCase):
         self.assertIn("worth 15g at auction: more than it is worth to wear", self.advice(e, 985))
         reason = plain(e.ns.AuctionPanel.Reason(e.lua.table(verdict="equip", price=1, want=self.verdict(e, 985)[2])))
         self.assertIn("worth 15g at auction", reason)
-        self.assertIsNone(self.verdict(e, 985, True)[2])             # bound to you already: nothing to sell
+        self.assertIsNone(self.verdict(e, 985, True)[2].worth)       # bound to you already: nothing to sell
         e.mock.bags[0][2].bound = True                               # (as your bags say)
-        self.assertIsNone(self.verdict(e, 985)[2])
+        self.assertIsNone(self.verdict(e, 985)[2].worth)
         e.mock.bags[0][2].bound, e.mock["items"][985].bind = False, 1   # binds when picked up: never for sale
-        self.assertIsNone(self.verdict(e, 985)[2])
+        self.assertIsNone(self.verdict(e, 985)[2].worth)
         self.mail(e)                                                 # an upgrade for Sol that binds when equipped
         e.mock["items"][990].bind = 2
         e.db.auction[990] = T(p=5000, t=e.g.time(), q=5, n=5)
@@ -28850,8 +28946,8 @@ class Stories(unittest.TestCase):
         e.mock.fire("PLAYER_LEVEL_UP", 11)                            # stronger: a word and a thought
         e.update(C.AFTER + 1)
         said, thought = self.words(e).split("\n")
-        self.assertIn(said.strip("“”"), self.lines(S.voices.Scourge.said.level))
-        self.assertIn(thought, self.lines(S.voices.Scourge.thought.level))
+        self.assertIn(said.strip("“”"), self.lines(S.Pool("said", "level")))       # (your people's or your class's)
+        self.assertIn(thought, self.lines(S.Pool("thought", "level")))
         e.cmd("stories off")                                          # off: the commentary keeps to its own lines
         self.assertFalse(S.On())
         self.assertIn(C.Aloud("boss"), old)
@@ -29623,7 +29719,7 @@ class DungeonMaps(unittest.TestCase):
             self.assertIn(words, credits)
         self.assertIn("Santiago Reyes", module_toc("ControllerCam_HUD_Maps")[1]["Notes"])
         self.assertEqual(M.Credit(D.byKey.blackmaw), "")                          # his watermark is on the art
-        self.assertEqual(M.Credit(D.byKey.dm), "The game's own map")
+        self.assertEqual(M.Credit(D.byKey.dm), "")                                # (the game's own: no credit)
 
     def test_inside_a_dungeon_the_world_map_shows_its_map(self):
         e = self.env()
@@ -29670,7 +29766,8 @@ class DungeonMaps(unittest.TestCase):
         e.g.WorldMapFrame.mapID = 7001                                             # the game's map of the dungeon
         e.mock.openMap(True)
         self.assertEqual(M.mode, "dungeon")
-        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMaps_PAD2:LeftButton")   # B is ours while open
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")   # B is ours
+        self.assertIsNone(ov.PADDDOWN)                                            # the d-pad: the game's cursor's
         M.view.scripts.OnMouseUp(M.view, "RightButton")                          # right-click: back a level
         self.assertEqual(M.mode, "list")
         self.key(e, "PAD2")                                                       # B: back to the world map
@@ -29838,7 +29935,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual((M.mode, M.key), ("dungeon", "dm"))                      # on the one you are in
         self.assertEqual([t.texture for t in M.view.tiles.values()][:2], [449591, 449595])   # the game's own tiles
         self.assertFalse(M.view.halves[1].shown)
-        self.assertEqual(M.view.credit.text, "The game's own map")
+        self.assertEqual(M.view.credit.text, "")
         M.view.scripts.OnMouseUp(M.view, "RightButton")                          # back: its zone's list
         self.assertEqual(self.menu(e), [("dungeon", "dm")])
         self.assertEqual(M.list.head.text, "Westfall")
@@ -29998,6 +30095,41 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.view.side.shown)
         self.assertGreater(M.view.art.width, art_beside)
         self.assertIn("bosses remembered: wc 2; ENCOUNTER_END heard 5, remembered 3", M.BossReport())
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_cursor_walks_the_drops_and_shows_their_tooltips(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            NAV = {}
+            SmartNavigation = { GetCurrentButton = function() return NAV.b end,
+                                SetTargetButtonForFrame = function(_, frame, b) NAV.frame, NAV.target = frame, b end }
+            SmartNavigation_MarkFrameIgnored = function(f) NAV.ignored = f end
+            SmartNavigation_ClearIgnoreStatus = function(f) NAV.cleared = f end
+            ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
+                if name == "Lady Anacondra" then return { { id = 5404, count = 3 }, { 6446, 1 } }, 4 end
+            end }""")
+        nav = e.lua.globals().NAV
+        canvas = e.g.WorldMapFrame.ScrollContainer.Child
+        e.mock.openMap(True)
+        self.enter(e, 43, "Wailing Caverns")
+        e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+        self.leave(e)
+        M.Show("wc", 1, "test")
+        self.assertTrue(e.same(nav.ignored, canvas))                              # the game's map under ours: out
+        self.assertTrue(M.Aim())                                                  # of reach; the cursor put on ours
+        icons = [i for i in M.view.side.loot.values() if i.shown]
+        self.assertTrue(e.same(nav.target, icons[0]))                             # (no quests: the first drop)
+        self.assertTrue(e.same(nav.frame, e.g.WorldMapFrame))
+        nav.b = icons[1]                                                          # the d-pad moved it (the game's)
+        e.update(0.1)
+        self.assertTrue(e.same(M.tipped, icons[1]))                               # its tooltip, as the mouse's
+        self.assertIn("last seen on our drop", M.KeysReport())
+        nav.b = None
+        e.update(0.1)
+        self.assertIsNone(M.tipped)
+        M.Close("test")
+        self.assertTrue(e.same(nav.cleared, canvas))                              # given back as ours closes
         self.assertEqual(e.errors(), [])
 
     def test_the_games_adventure_guide_gives_bosses_and_drops_before_any_kill(self):
@@ -30235,14 +30367,18 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.floor, 1)
         for k in list(e.mock.overrides.keys()):                                   # (the game's window kept it)
             e.mock.overrides[k] = None
-        down.PADDDOWN = True
+        down.PADRSTICKRIGHT = True
         e.update(0.2)
         self.assertEqual(M.floor, 2)                                              # seen held: one press, one floor
-        down.PADDDOWN = False
+        down.PADRSTICKRIGHT = False
         e.update(0.3)                                                             # (let go a while: a new press)
-        down.PADDDOWN = True                                                      # by the binding, and held besides:
-        self.key(e, "PADDDOWN")                                                   # the same press, taken once
+        down.PADRSTICKRIGHT = True                                                      # by the binding, and held besides:
+        self.key(e, "PADRSTICKRIGHT")                                                   # the same press, taken once
         e.update(0.1)
+        self.assertEqual(M.floor, 3)
+        down.PADRSTICKRIGHT = False
+        down.PADDDOWN = True                                                      # the d-pad in a dungeon: the
+        e.update(0.1)                                                             # game's cursor's, never ours
         self.assertEqual(M.floor, 3)
         down.PADDDOWN = False
         e.update(0.3)
@@ -30264,7 +30400,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertIn("seen held 4", M.KeysReport())
         self.assertEqual(e.errors(), [])
 
-    def test_up_and_down_change_the_floor_left_and_right_the_wing(self):
+    def test_the_right_stick_changes_the_floor_and_the_d_pad_is_the_games_cursor(self):
         e = self.env()
         M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
         e.mock.openMap(True)
@@ -30272,31 +30408,21 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.view.title.text, "Scarlet Monastery  -  Graveyard  (1/4)")
         self.assertEqual([w.name for w in M.Wings(D.byKey.sm).values()], ["Graveyard", "Library", "Armory",
                                                                            "Cathedral"])
-        M.Pad("PADDRIGHT", "binding")                                             # the next wing
+        M.Pad("PADRSTICKRIGHT", "binding")                                        # the next floor (here a wing)
         self.assertEqual(M.view.title.text, "Scarlet Monastery  -  Library  (2/4)")
-        M.Pad("PADDDOWN", "binding")                                              # a wing of one floor: on through them
-        self.assertEqual(M.floor, 3)
-        self.assertIn("Wing", M.view.hint.text)
-        M.Show("diremaul", 1, "test")                                             # East 1, East 2, North, West 1-3
-        M.Pad("PADDRIGHT", "binding")
-        self.assertEqual(M.view.title.text, "Dire Maul  -  North  (3/6)")
-        M.Pad("PADDRIGHT", "binding")
-        self.assertEqual(M.floor, 4)                                              # West, its first floor
-        M.Pad("PADDDOWN", "binding")
-        M.Pad("PADDDOWN", "binding")
-        M.Pad("PADDDOWN", "binding")                                              # (not past West's last)
-        self.assertEqual(M.floor, 6)
-        M.Pad("PADDLEFT", "binding")
-        M.Pad("PADDUP", "binding")                                                # North has one floor: up goes on
-        self.assertEqual(M.floor, 2)                                              # to East 2
-        M.Pad("PADDRIGHT", "binding")                                             # East 2 -> North
-        M.Pad("PADDRIGHT", "binding")                                             # -> West, where you left it
-        self.assertEqual(M.floor, 6)
-        M.Show("dal", 1, "test")                                                  # one wing: left and right are floors
+        M.Pad("PADDDOWN", "binding")                                              # the d-pad: not ours in a dungeon
         M.Pad("PADDRIGHT", "binding")
         self.assertEqual(M.floor, 2)
-        self.assertNotIn("Wing", M.view.hint.text)
         self.assertIn("Floor", M.view.hint.text)
+        M.Show("diremaul", 1, "test")                                             # East 1, East 2, North, West 1-3
+        for _ in range(7):
+            M.Pad("PADRSTICKRIGHT", "binding")                                    # (not past the last)
+        self.assertEqual(M.floor, 6)
+        M.Pad("PADRSTICKLEFT", "binding")
+        self.assertEqual(M.floor, 5)
+        one = next(d.key for d in D.list.values() if len(d.floors) == 1)
+        M.Show(one, 1, "test")                                                    # one floor: no hint for it
+        self.assertNotIn("Floor", M.view.hint.text)
         self.assertEqual(e.errors(), [])
 
     def test_with_the_mouse_its_hints_are_words_to_click(self):
@@ -30573,7 +30699,7 @@ class DungeonMaps(unittest.TestCase):
         mark = next(b for b in M.view.side.marks.values() if b.shown and b.quest.id == 450)
         mark.scripts.OnClick(mark)                                                # clicked: its giver again
         self.assertEqual(M.mode, "giver")
-        self.key(e, "PADDDOWN")                                                   # the d-pad: the dungeon's map
+        self.key(e, "PADRSTICKRIGHT")                                             # the floor: the dungeon's map
         self.assertEqual(M.mode, "dungeon")
         rats = next(b for b in M.view.side.marks.values() if b.shown and b.quest.id == 95600)
         rats.scripts.OnClick(rats)                                                # the map's own offer: no table row
@@ -32990,10 +33116,14 @@ class QuestItemButton(unittest.TestCase):
         QI = self.look(e)
         self.assertTrue(b.shown)
         e.mock.setUnit("softenemy", None)
-        e.lua.eval("function(mock) mock.onMap = { { questID = 101 } } end")(e.mock)   # in its zone
-        QI = self.look(e)
-        self.assertEqual((QI.shown.item, QI.why), (5001, "nearest"))
-        self.assertEqual(QI.list[1].here, "zone")
+        e.lua.eval("function(mock) mock.onMap = { { questID = 101 } } end")(e.mock)   # in its zone, far from its place
+        e.lua.execute("FAR = { [101] = 670 * 670 }")                  # (landed at the zone's flight point, say)
+        self.assertIsNone(self.look(e, 3.5).shown)
+        e.lua.execute("FAR = { [101] = 0 }")                          # 0: the game has no place for it
+        QI = self.look(e, 3.5)
+        self.assertEqual((QI.shown.item, QI.why), (5001, "recent"))   # (no distance to be nearest by)
+        self.assertEqual(QI.list[1].here, "zone")                     # then the zone's map is all there is
+        self.assertIn("here, zone, no distance", "\n".join(e.ns.QuestItems.Describe().values()))
         e.lua.eval("function(mock) mock.onMap = {} end")(e.mock)
         e.lua.execute("FAR = { [101] = 190 * 190 }")                  # close to its place (over a zone's edge)
         QI = self.look(e)

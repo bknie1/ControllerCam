@@ -1,17 +1,16 @@
 """Builds the ControllerCam gallery (docs/gallery/NN-name.jpg) from the screenshots in docs/gallery/shots, in the look
 of main-image.png and hud-image.png: graded, the logo and a short title top left, the feature lifted out and enlarged
 where it is small, one or two callouts, chips of what it does along the bottom. Other players' names and the chat are
-painted out. The last one is a joke on purpose.
+painted out.
 
     python docs/make_gallery.py                 every image
     python docs/make_gallery.py 02 05           only these, by number
     python docs/make_gallery.py --sheet out.jpg every image, then a contact sheet of them all
 
-Needs Pillow and numpy, and the Windows fonts (Bahnschrift, Segoe UI, Segoe UI Emoji, Impact, Comic Sans).
+Needs Pillow and numpy, and the Windows fonts (Bahnschrift, Segoe UI).
 """
 import math
 import os
-import random
 import sys
 
 import numpy as np
@@ -96,6 +95,22 @@ def lift(img, boxes, letter=172, depth=170):
     letters = img.convert("L").point(lambda v: 255 if v > letter else 0).filter(ImageFilter.MaxFilter(3))
     bed = ImageChops.subtract(bed, letters)
     return Image.composite(ImageEnhance.Brightness(img).enhance(0.42), img, bed)
+
+
+def hide_around(img, box, blur=14, k=0.45, feather=10, opening=9):
+    """Chat drawn behind figures: what is thin (text) blurred and darkened, what is solid (bodies) kept."""
+    reg = img.crop(box)
+    a = np.asarray(reg).astype(np.int16)
+    solid = ((a.mean(axis=2) > 60) | ((a.max(axis=2) - a.min(axis=2)) > 50)).astype(np.uint8) * 255
+    keep = Image.fromarray(solid, "L").filter(ImageFilter.MinFilter(opening)).filter(ImageFilter.MaxFilter(opening))
+    keep = keep.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
+    edge = Image.new("L", reg.size, 0)
+    g = int(feather * 1.6)
+    ImageDraw.Draw(edge).rounded_rectangle((g, g, reg.width - g, reg.height - g), radius=18, fill=255)
+    cover = ImageChops.subtract(edge.filter(ImageFilter.GaussianBlur(feather)), keep)
+    hidden = ImageEnhance.Brightness(reg.filter(ImageFilter.GaussianBlur(blur))).enhance(k)
+    img.paste(Image.composite(hidden, reg, cover), box[:2])
+    return img
 
 
 def pop(img, boxes):
@@ -251,6 +266,7 @@ class Canvas:
             self.pill(BW - 44 - w, y + 2, tag, tf, h=44, bg=NAVY + (180,), edge=(255, 255, 255, 90))
 
     def save(self, name):
+        name = f"{NUMBER:02d}-{name}"                   # numbered by its place in IMAGES
         out = self.base.convert("RGBA")
         out.alpha_composite(self.ov.resize((BW, BH), Image.LANCZOS))
         path = os.path.join(OUT, name + ".jpg")
@@ -293,7 +309,7 @@ def camera():
     c.callout((700, 905), (812, 840), "OVER THE SHOULDER IN TOWN", "left")
     c.title("Action camera", "Every zoom has its own view")
     c.footer(["Town stroll in cities", "Action out in the world", "Every view tuned on its own"])
-    return c.save("01-action-camera")
+    return c.save("action-camera")
 
 
 def hud():
@@ -320,7 +336,7 @@ def hud():
     c.callout((1226, 830), (1290, 868), "ROOTS GROW ALONG IT", "left")
     c.title("The HUD", "Nameplates and cast bars that show the fight")
     c.footer(["Crowd control always shows", "Lightning for nature, flames for fire", "Low health throbs red"])
-    return c.save("02-hud")
+    return c.save("hud")
 
 
 def stories():
@@ -342,7 +358,48 @@ def stories():
     c.card(lor, (60, 762, 60 + int(590 * g), 762 + int(151 * g)), radius=8)
     c.title("Stories", "Your character talks about the world as you go", compact=True)
     c.footer(["Over a thousand tales", "Ten peoples, ten voices", "Passengers talk on rides"])
-    return c.save("03-stories")
+    return c.save("stories")
+
+
+def quest_talk():
+    """Quest talk as a scene: the party on the left, the NPC on the right, the words and answers between."""
+    src = shot("quest-talk-party.webp")
+    # a nameplate seen faintly through the words: its dim letters flattened into the panel, the bright words kept
+    x0, y0, x1, y1 = 1068, 606, 1266, 650
+    a = np.asarray(src).copy()
+    reg = a[y0:y1, x0:x1].astype(np.int16)
+    faint = reg.mean(axis=2) < 105
+    reg[faint] = np.median(reg[faint].reshape(-1, 3), axis=0)
+    a[y0:y1, x0:x1] = reg.astype(np.uint8)
+    src = Image.fromarray(a)
+    base = grade(src, vig=0.45, title=(1100, 260, 0.85))
+    base = hide(base, [(0, 0, 345, 70),                 # damage meter: a party member's name
+                       (66, 466, 250, 612),             # the other party members' names
+                       (1604, 462, 1642, 536)],         # their marks in the quest list
+                feather=10)
+    base = hide_around(base, (20, 800, 670, 1070))     # the chat, behind the party
+    c = Canvas(base)
+    c.callout((560, 690), (280, 300), "YOU AND YOUR PARTY", "bottom")
+    c.callout((1470, 700), (1556, 790), "WHOEVER SPEAKS STEPS CLOSER", "left", font("segoeuib.ttf", 22))
+    c.callout((1226, 906), (1372, 960), "WHAT A WILL ANSWER", "left")
+    c.title("Quest talk", "Talking to someone plays as a scene")
+    c.footer(["All they say at once", "Rewards picked with the pad", "Experimental, switched on in Settings"])
+    return c.save("quest-talk")
+
+
+def flight_game():
+    """The game on a long flight: the lane over the scene, a rider just netted."""
+    src = shot("flight-game.webp")
+    base = grade(src, contrast=1.14, color=1.12, bright=1.02, vig=0.5)
+    base = hide(base, [(36, 812, 470, 1052)])          # the chat, short of the game's "LB next"
+    base = dim(base, [(1645, 370, 2000, 975)], k=0.4)
+    c = Canvas(base)
+    c.callout((598, 700), (70, 560), "YOU, ON YOUR OWN MOUNT", "right")
+    c.callout((1356, 772), (1560, 748), "A NET GROUNDS A RIDER", "left")
+    c.callout((1534, 462), (1580, 360), "GOLD FOR UPGRADES", "left")
+    c.title("Flight game", "Something to play on a long flight")
+    c.footer(["One button to flap", "Riders float down, never slain", "Your side's zeppelins help"])
+    return c.save("flight-game")
 
 
 def mentor():
@@ -359,7 +416,7 @@ def mentor():
         c.side_label((card[2], row), 1530, label, font("segoeuib.ttf", 22))
     c.title("The Mentor", "A plan for your profession, from what you hold", compact=True)
     c.footer(["Steps from the well-known guides", "Counts what you already hold"])
-    return c.save("04-mentor")
+    return c.save("mentor")
 
 
 def first_shot(stem):
@@ -405,317 +462,11 @@ def field_guide():
         c.tab(110, 560, "AND WHAT IT LOOKS LIKE")
     c.title("Field Guide", "A bestiary and a wiki, written as you play")
     c.footer(["Lore at 1, 5, 10, 25, 50 and 100 defeats", "Counts what you defeat", "Prices for what you gather"])
-    return c.save("05-field-guide")
+    return c.save("field-guide")
 
 
-# ---------------------------------------------------------------------------------------------------- the joke
-
-def ai_slop():
-    """Everything a machine-made banner overdoes, all at once. It says so in the corner."""
-    rnd = random.Random(7)
-    src = shot("hearthstone-cast.jpg")
-    img = src.resize((BW, BH), Image.LANCZOS)
-    img = hide(img, [CHAT, (100, 180, 620, 350), (1320, 360, 2000, 600)], blur=24, k=1.0)
-    hsv = np.array(img.convert("HSV")).astype(np.int16)
-    hsv[..., 0] = (hsv[..., 0] + 18) % 256
-    img = Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB")
-    img = ImageEnhance.Color(img).enhance(2.1)
-    img = ImageEnhance.Contrast(img).enhance(1.35)
-    img = img.filter(ImageFilter.UnsharpMask(radius=8, percent=220, threshold=0))     # the "HDR" halo
-    a = np.asarray(img).astype(np.float32) / 255
-
-    def screen(a, layer):
-        return 1 - (1 - a) * (1 - np.clip(layer, 0, 1))
-
-    # bloom
-    hi = np.clip((a - 0.55) * 2.2, 0, 1)
-    bloom = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(28))) / 255
-    a = screen(a, bloom * 0.9)
-    # god rays from the top right
-    rays = Image.new("L", (BW, BH), 0)
-    rd = ImageDraw.Draw(rays)
-    ox, oy = 1640, -120
-    for i in range(16):
-        ang = math.radians(95 + i * 4.2 + rnd.uniform(-1, 1))
-        spread = math.radians(rnd.uniform(0.8, 2.0))
-        L = 2600
-        p1 = (ox + L * math.cos(ang - spread), oy + L * math.sin(ang - spread))
-        p2 = (ox + L * math.cos(ang + spread), oy + L * math.sin(ang + spread))
-        rd.polygon([(ox, oy), p1, p2], fill=rnd.randint(40, 90))
-    rays = np.asarray(rays.filter(ImageFilter.GaussianBlur(18))) / 255
-    a = screen(a, rays[..., None] * np.array([1.0, 0.85, 0.55]))
-    # lens flares, plural
-    yy, xx = np.mgrid[0:BH, 0:BW].astype(np.float32)
-
-    def glow(cx, cy, r, color, k=1.0):
-        g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r)) * k
-        return g[..., None] * np.array(color)
-
-    for fx, fy in ((1600, 150), (520, 420)):
-        a = screen(a, glow(fx, fy, 90, (1, 0.95, 0.8), 1.2) + glow(fx, fy, 260, (1, 0.6, 0.3), 0.55))
-        star = Image.new("L", (BW, BH), 0)
-        sd = ImageDraw.Draw(star)
-        for i in range(12):
-            t = math.radians(i * 15 + 7)
-            L = 520 if i % 2 == 0 else 260
-            sd.line([(fx - L * math.cos(t), fy - L * math.sin(t)), (fx + L * math.cos(t), fy + L * math.sin(t))],
-                    fill=200, width=3)
-        a = screen(a, (np.asarray(star.filter(ImageFilter.GaussianBlur(2))) / 255)[..., None] * 0.8)
-        for t, r, col in ((0.35, 50, (0.4, 1, 0.6)), (0.6, 90, (0.6, 0.5, 1)), (1.25, 140, (1, 0.4, 0.8)),
-                          (1.55, 40, (0.3, 0.9, 1)), (1.8, 70, (1, 0.9, 0.3))):
-            gx, gy = fx + (BW / 2 - fx) * t * 2, fy + (BH / 2 - fy) * t * 2
-            ring = np.clip(1 - np.abs(np.sqrt((xx - gx) ** 2 + (yy - gy) ** 2) - r) / 8, 0, 1) * 0.35
-            disc = (np.sqrt((xx - gx) ** 2 + (yy - gy) ** 2) < r) * 0.12
-            a = screen(a, (ring + disc)[..., None] * np.array(col))
-    # bokeh
-    bok = Image.new("RGB", (BW, BH), (0, 0, 0))
-    bd = ImageDraw.Draw(bok)
-    for _ in range(60):
-        x, y, r = rnd.randint(0, BW), rnd.randint(0, BH), rnd.randint(10, 46)
-        col = rnd.choice([(255, 120, 220), (120, 220, 255), (255, 220, 120), (180, 140, 255)])
-        bd.ellipse((x - r, y - r, x + r, y + r), fill=tuple(int(v * rnd.uniform(0.25, 0.55)) for v in col))
-    a = screen(a, np.asarray(bok.filter(ImageFilter.GaussianBlur(3))) / 255)
-    base = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
-    c = Canvas(base)
-
-    # the mount: six legs, two tails, three eyes, a horn per eye-ish
-    c.ov.alpha_composite(draw_mount(), (1090 * S, 430 * S))
-    c.pill(1150, 925, "EPIC MOUNT  (6 LEGS = 50% FASTER)", font("impact.ttf", 28), h=52,
-           bg=(120, 20, 140, 235), fg=(255, 240, 120, 255), edge=(255, 140, 255, 255))
-    # the hand, waving with what it has
-    c.ov.alpha_composite(draw_hand(), (90 * S, 500 * S))
-    c.pill(110, 930, "Ergonomic Grip™", font("comicbd.ttf", 26), h=50, bg=(255, 90, 180, 235),
-           edge=(255, 255, 255, 255))
-    # sparkles, too many
-    sp = Image.new("RGBA", (BW * S, BH * S), (0, 0, 0, 0))
-    spd = ImageDraw.Draw(sp)
-    for _ in range(150):
-        x, y = rnd.randint(0, BW) * S, rnd.randint(0, BH) * S
-        L = rnd.randint(8, 34) * S
-        w = max(2, L // 6)
-        col = rnd.choice([(255, 255, 255), (255, 240, 150), (255, 170, 240), (170, 240, 255)])
-        spd.polygon([(x, y - L), (x + w, y - w), (x + L, y), (x + w, y + w), (x, y + L), (x - w, y + w),
-                     (x - L, y), (x - w, y - w)], fill=col + (255,))
-    halo = sp.filter(ImageFilter.GaussianBlur(6 * S))
-    c.ov.alpha_composite(halo)
-    c.ov.alpha_composite(halo)
-    c.ov.alpha_composite(sp)
-
-    # the title: a rainbow, glowing, ultra
-    rainbow_text(c, (70, 30), "ControllerCam", font("bahnschrift.ttf", 120))
-    chrome_text(c, (78, 172), "ULTRA HD 8K AI EDITION", font("impact.ttf", 72))
-    c.text((82, 268), "The Revolutionery Contorller Experiance for Gamerz", font("comicbd.ttf", 34),
-           fill=(255, 255, 140, 255), glow=(200, 0, 160, 255))
-    c.text((84, 318), "★★★★★★  6/5  “Literally immersive” — Gamers", font("seguisym.ttf", 28),
-           fill=(255, 220, 90, 255), glow=(90, 0, 80, 255))
-    logo = Image.open(LOGO).convert("RGBA").resize((150 * S, 150 * S), Image.LANCZOS).rotate(-12, expand=True,
-                                                                                               resample=Image.BICUBIC)
-    lg = Image.new("RGBA", logo.size, (255, 80, 255, 0))
-    lg.putalpha(logo.getchannel("A").filter(ImageFilter.GaussianBlur(16 * S)))
-    for _ in range(3):
-        c.ov.alpha_composite(lg, (1000 * S, 40 * S))
-    c.ov.alpha_composite(logo, (1000 * S, 40 * S))
-    starburst(c, (1770, 205), "NEW!!", "AI-POWERED")
-
-    # buzzwords
-    x = 44
-    for label in ("🚀 Revolutionary", "🤝 Synergy", "🔥 Immersive x10", "🧠 AI-Powered", "💯 Next-Gen",
-                  "⚡ Paradigm-Shifting"):
-        x += gradient_chip(c, x, 1040, label) + 10
-    note = "A joke. Yes, this addon was made with AI help. The other pictures are real screenshots."
-    c.pill(44, 994, note, font("segoeui.ttf", 22), h=38, bg=(10, 12, 28, 220), edge=(255, 255, 255, 80))
-    return c.save("06-ai-slop")
-
-
-def rainbow_text(c, xy, s, fnt):
-    x, y = xy[0] * S, xy[1] * S
-    mask = Image.new("L", c.ov.size, 0)
-    ImageDraw.Draw(mask).text((x, y), s, font=fnt, stroke_width=3 * S, stroke_fill=255, fill=255)
-    l, t, r, b = mask.getbbox()
-    hue = np.linspace(0, 255, r - l).astype(np.uint8)
-    band = np.zeros((b - t, r - l, 3), np.uint8)
-    band[..., 0] = hue[None, :]
-    band[..., 1] = 210
-    band[..., 2] = 255
-    grad = Image.fromarray(band, "HSV").convert("RGBA")
-    for blur, col in ((30, (255, 0, 200)), (12, (255, 255, 255))):
-        g = Image.new("RGBA", c.ov.size, col + (0,))
-        g.putalpha(mask.filter(ImageFilter.GaussianBlur(blur)))
-        c.ov.alpha_composite(g)
-    layer = Image.new("RGBA", c.ov.size, (0, 0, 0, 0))
-    layer.paste(grad, (l, t))
-    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), mask))
-    c.ov.alpha_composite(layer)
-
-
-def chrome_text(c, xy, s, fnt):
-    x, y = xy[0] * S, xy[1] * S
-    mask = Image.new("L", c.ov.size, 0)
-    ImageDraw.Draw(mask).text((x, y), s, font=fnt, fill=255)
-    l, t, r, b = mask.getbbox()
-    rows = np.linspace(0, 1, b - t)
-    v = (0.78 + 0.22 * np.cos(rows * 9)) * 255
-    band = np.repeat(np.repeat(v[:, None, None], r - l, 1), 3, 2).astype(np.uint8)
-    band[..., 2] = np.clip(band[..., 2].astype(int) + 40, 0, 255)
-    g = Image.new("RGBA", c.ov.size, (40, 255, 255, 0))
-    g.putalpha(mask.filter(ImageFilter.GaussianBlur(14)))
-    c.ov.alpha_composite(g)
-    c.d.text((x + 6 * S, y + 6 * S), s, font=fnt, fill=(120, 0, 120, 255))
-    layer = Image.new("RGBA", c.ov.size, (0, 0, 0, 0))
-    layer.paste(Image.fromarray(band, "RGB").convert("RGBA"), (l, t))
-    layer.putalpha(mask)
-    c.ov.alpha_composite(layer)
-
-
-def starburst(c, center, big, small):
-    cx, cy = center[0] * S, center[1] * S
-    pts = []
-    for i in range(48):
-        r = (150 if i % 2 == 0 else 112) * S
-        t = math.radians(i * 7.5)
-        pts.append((cx + r * math.cos(t), cy + r * math.sin(t)))
-    glow_l = Image.new("RGBA", c.ov.size, (255, 230, 0, 0))
-    m = Image.new("L", c.ov.size, 0)
-    ImageDraw.Draw(m).polygon(pts, fill=255)
-    glow_l.putalpha(m.filter(ImageFilter.GaussianBlur(20 * S)))
-    c.ov.alpha_composite(glow_l)
-    d = c.d
-    d.polygon(pts, fill=(255, 40, 60, 255), outline=(255, 240, 120, 255), width=4 * S)
-    tl = Image.new("RGBA", (360 * S, 220 * S), (0, 0, 0, 0))
-    td = ImageDraw.Draw(tl)
-    td.text((180 * S, 85 * S), big, font=font("impact.ttf", 76), fill=(255, 255, 120, 255), anchor="mm",
-            stroke_width=3 * S, stroke_fill=(120, 0, 40, 255))
-    td.text((180 * S, 150 * S), small, font=font("impact.ttf", 30), fill=WHITE + (255,), anchor="mm",
-            stroke_width=2 * S, stroke_fill=(120, 0, 40, 255))
-    tl = tl.rotate(14, resample=Image.BICUBIC)
-    c.ov.alpha_composite(tl, (int(cx - 180 * S), int(cy - 110 * S)))
-
-
-def gradient_chip(c, x, y, label):
-    fe = font("seguiemj.ttf", 24)
-    ft = font("segoeuib.ttf", 26)
-    emoji, word = label.split(" ", 1)
-    d = c.d
-    ew = d.textlength(emoji, font=fe) / S
-    w = ew + 10 + d.textlength(word, font=ft) / S + 40
-    h = 50
-    W_, H_ = int(w * S), int(h * S)
-    band = np.zeros((H_, W_, 3), np.uint8)
-    band[..., 0] = np.linspace(200, 330, W_).astype(np.int32)[None, :] % 256
-    band[..., 1] = 200
-    band[..., 2] = 240
-    grad = Image.fromarray(band, "HSV").convert("RGBA")
-    m = Image.new("L", (W_, H_), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, W_ - 1, H_ - 1), radius=H_ // 2, fill=255)
-    gl = Image.new("RGBA", (W_ + 60 * S, H_ + 60 * S), (255, 120, 255, 0))
-    gm = Image.new("L", gl.size, 0)
-    gm.paste(m, (30 * S, 30 * S))
-    gl.putalpha(gm.filter(ImageFilter.GaussianBlur(10 * S)))
-    c.ov.alpha_composite(gl, (int((x - 30) * S), int((y - 30) * S)))
-    grad.putalpha(m)
-    c.ov.alpha_composite(grad, (int(x * S), int(y * S)))
-    d = c.d
-    d.rounded_rectangle([x * S, y * S, (x + w) * S, (y + h) * S], radius=(h / 2) * S, outline=WHITE + (255,),
-                        width=2 * S)
-    d.text(((x + 18) * S, (y + h / 2) * S), emoji, font=fe, anchor="lm", embedded_color=True)
-    d.text(((x + 18 + ew + 10) * S, (y + h / 2) * S), word, font=ft, fill=WHITE + (255,), anchor="lm",
-           stroke_width=2 * S, stroke_fill=(90, 0, 110, 255))
-    return w
-
-
-def draw_mount():
-    """A glossy horse-ish thing with six legs, two tails, three eyes and two horns, drawn at 2x."""
-    W_, H_ = 640 * S, 520 * S
-    lay = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    m = Image.new("L", (W_, H_), 0)
-    md = ImageDraw.Draw(m)
-
-    def P(*pts):
-        return [(px * S, py * S) for px, py in pts]
-
-    # legs first (under the body), six of them, not quite agreeing on where the ground is
-    legs = [(150, 250, 120, 450), (205, 262, 196, 462), (262, 268, 280, 455), (330, 268, 318, 470),
-            (392, 262, 420, 452), (446, 250, 470, 440)]
-    ld = ImageDraw.Draw(lay)
-    for x0, y0, x1, y1 in legs:
-        ld.line(P((x0, y0), (x1, y1)), fill=(70, 10, 90, 255), width=34 * S)
-        ld.line(P((x0, y0), (x1, y1)), fill=(210, 90, 230, 255), width=26 * S)
-        ld.ellipse(P((x1 - 22, y1 - 10), (x1 + 22, y1 + 14)), fill=(255, 210, 60, 255), outline=(90, 40, 0, 255),
-                   width=3 * S)
-    # tails, two
-    for off, col in ((0, (120, 240, 255, 255)), (40, (255, 160, 230, 255))):
-        pts = [(110 - i * 9, 190 + off + 30 * math.sin(i * 0.8)) for i in range(12)]
-        ld.line(P(*pts), fill=col, width=16 * S, joint="curve")
-    # body, neck, head as one gradient-filled silhouette
-    md.ellipse(P((95, 140), (505, 300)), fill=255)
-    md.polygon(P((430, 170), (505, 60), (565, 80), (500, 250)), fill=255)
-    md.ellipse(P((480, 20), (610, 115)), fill=255)
-    md.ellipse(P((560, 55), (640, 120)), fill=255)
-    yy = np.linspace(0, 1, H_)[:, None]
-    xx = np.linspace(0, 1, W_)[None, :]
-    hue = ((0.82 + 0.35 * xx + 0.1 * yy) % 1.0) * 255
-    hsv = np.stack([hue * np.ones_like(yy), np.full((H_, W_), 170.0), (235 - 60 * yy) * np.ones_like(xx)], -1)
-    body = Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGBA")
-    edge = m.filter(ImageFilter.MaxFilter(9))
-    outline = Image.new("RGBA", (W_, H_), (70, 10, 90, 255))
-    outline.putalpha(edge)
-    lay.alpha_composite(outline)
-    body.putalpha(m)
-    lay.alpha_composite(body)
-    ld = ImageDraw.Draw(lay)
-    ld.ellipse(P((170, 160), (330, 185)), fill=(255, 255, 255, 90))                     # the gloss
-    # mane spikes
-    for i in range(7):
-        bx = 430 + i * 14
-        by = 175 - i * 17
-        ld.polygon(P((bx, by), (bx - 40, by - 30 + i * 3), (bx + 8, by - 22)), fill=(255, 230, 80, 255),
-                   outline=(120, 60, 0, 255))
-    # horns, two
-    ld.polygon(P((520, 35), (500, -0 + 2), (540, 28)), fill=(255, 250, 200, 255), outline=(120, 90, 0, 255))
-    ld.polygon(P((570, 30), (585, 2), (590, 36)), fill=(255, 250, 200, 255), outline=(120, 90, 0, 255))
-    # eyes, three
-    for ex, ey in ((530, 55), (558, 48), (585, 62)):
-        ld.ellipse(P((ex - 11, ey - 11), (ex + 11, ey + 11)), fill=WHITE + (255,), outline=(40, 0, 40, 255),
-                   width=2 * S)
-        ld.ellipse(P((ex - 4, ey - 2), (ex + 5, ey + 7)), fill=(20, 0, 30, 255))
-    ld.arc(P((585, 80), (630, 110)), 20, 160, fill=(60, 0, 40, 255), width=3 * S)            # the smile
-    return lay
-
-
-def draw_hand():
-    """A friendly wave with seven fingers and no thumb to speak of, drawn at 2x."""
-    W_, H_ = 420 * S, 420 * S
-    lay = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    skin, line = (255, 200, 165, 255), (150, 80, 60, 255)
-    cx, cy = 210, 300
-
-    def P(x, y):
-        return x * S, y * S
-
-    fingers = []
-    for i in range(7):
-        t = math.radians(-150 + i * 20)
-        L = 150 + (25 if i in (2, 3, 4) else 0) - (20 if i in (0, 6) else 0) + (12 if i == 5 else 0)
-        fingers.append((t, L))
-    for width, col in ((50, line), (42, skin)):
-        for t, L in fingers:
-            x1, y1 = cx + L * math.cos(t), cy + L * math.sin(t)
-            d.line([P(cx, cy), P(x1, y1)], fill=col, width=width * S)
-            r = width / 2
-            d.ellipse([P(x1 - r, y1 - r), P(x1 + r, y1 + r)], fill=col)
-        r = 105 + (4 if col == line else 0)
-        d.ellipse([P(cx - r, cy - r + 20), P(cx + r, cy + r)], fill=col)
-    for t, L in fingers:                                                                    # nails and knuckles
-        x1, y1 = cx + (L - 6) * math.cos(t), cy + (L - 6) * math.sin(t)
-        d.ellipse([P(x1 - 12, y1 - 12), P(x1 + 12, y1 + 12)], fill=(255, 140, 200, 255), outline=line)
-        kx, ky = cx + (L * 0.55) * math.cos(t), cy + (L * 0.55) * math.sin(t)
-        d.arc([P(kx - 12, ky - 8), P(kx + 12, ky + 8)], 200, 340, fill=line, width=2 * S)
-    d.ellipse([P(cx - 50, cy + 10), P(cx - 10, cy + 34)], fill=(255, 255, 255, 60))
-    return lay
-
-
-IMAGES = [camera, hud, stories, mentor, field_guide, ai_slop]
+IMAGES = [camera, hud, stories, quest_talk, flight_game, mentor, field_guide]
+NUMBER = 0
 
 
 def contact_sheet(paths, out):
@@ -741,6 +492,7 @@ if __name__ == "__main__":
     made = []
     for n, fn in enumerate(IMAGES, 1):
         if not only or f"{n:02d}" in only:
+            NUMBER = n
             p = fn()
             if p:
                 made.append(p)

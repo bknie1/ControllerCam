@@ -335,6 +335,7 @@ function M.Lines(id)
             end
         end
     end
+    for _, l in ipairs(ns.ItemLibrary and ns.ItemLibrary.Lines(id) or {}) do lines[#lines + 1] = l end
     if ns.db.auctionPrice then
         local each, t = M.Auction(id)
         if each then
@@ -728,28 +729,63 @@ M.ICON = {
 M.WORDS = { auction = L["Auction house"], vendor = L["Vendor"], keep = L["Keep"], equip = L["Equip"], quest = L["Quest"],
             disenchant = L["Disenchant"] }
 
--- Which of your specs an upgrade is for, in words (want.specs: Vendor.Specs' entries), or nil when there is no
--- name to give: "Upgrade: Holy, Retribution (other spec)". A spec the game gives no name for is said plainly
--- ("your other spec", "talent tree 2"); the one you have on, unnamed, is "this spec" (beside others) or left out.
+-- How much better or worse, as a whole percent: "+12%", "-3%" (gain: Vendor.Gains' share)
+function M.Pct(gain)
+    local n = math.min(999, math.floor(math.abs(gain) * 100 + 0.5))
+    return ((gain < 0 and n > 0) and "-" or "+") .. n .. "%"
+end
+
+-- A spec of yours in words: its name, "Retribution (other spec)"; one the game gives no name for is said
+-- plainly ("your other spec", "talent tree 2"; the one you have on: "this spec", or nil)
+local function SpecLabel(s)
+    if s.rel == "current" then return s.name end
+    if s.rel == "other" then return s.name and L["%s (other spec)"]:format(s.name) or L["your other spec"] end
+    return s.name and L["%s (not your spec)"]:format(s.name) or L["talent tree %d"]:format(s.tree or 0)
+end
+
+-- Which of your specs an upgrade is for and by how much, in words (want.specs: Vendor.Gains' entries it is better
+-- for; want.also: the others it is gear for, with how much it would change), or nil when there is nothing to say:
+-- "Upgrade: +12% Retribution, -3% Holy (other spec)". How much is by the stats, against what it would take the
+-- place of (2026-12-05: "tell you if something is an upgrade for you straight up"); never by an item level.
+-- The spec you have on, unnamed, is "this spec" beside others, or left out (its percent alone where there is one).
 function M.SpecWords(want)
     local specs = type(want) == "table" and want.specs
     if type(specs) ~= "table" or #specs == 0 then return nil end
+    local also = type(want.also) == "table" and want.also or {}
     local parts, named = {}, false
-    for _, s in ipairs(specs) do
-        if s.rel == "current" then
-            parts[#parts + 1] = s.name or L["this spec"]
-            named = named or s.name ~= nil
-        elseif s.rel == "other" then
-            parts[#parts + 1] = s.name and L["%s (other spec)"]:format(s.name) or L["your other spec"]
-            named = true
-        else
-            parts[#parts + 1] = s.name and L["%s (not your spec)"]:format(s.name)
-                or L["talent tree %d"]:format(s.tree or 0)
-            named = true
-        end
+    local alone = #specs + #also == 1
+    local function add(s)
+        local label = SpecLabel(s)
+        named = named or label ~= nil or s.gain ~= nil
+        if not label and not (alone and s.gain) then label = L["this spec"] end
+        if s.gain then label = label and (M.Pct(s.gain) .. " " .. label) or M.Pct(s.gain) end
+        parts[#parts + 1] = label
     end
+    for _, s in ipairs(specs) do add(s) end
+    for _, s in ipairs(also) do if s.gain then add(s) end end
     if not named then return nil end
     return L["Upgrade: %s"]:format(table.concat(parts, ", "))
+end
+
+-- Gear for you that is no upgrade: how it compares with yours for each spec of yours, "against yours: -8%
+-- Retribution, -3% Holy (other spec)"; nil for anything else, or where the game gives no stats to go by
+function M.AgainstWords(id)
+    local V = ns.Vendor
+    local get = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not (V and V.Gains and get) then return nil end
+    local ok, _, _, _, equipLoc, _, classID = pcall(get, id)
+    if not (ok and (classID == 2 or classID == 4)) then return nil end
+    local parts = {}
+    local gains = V.Gains(id, equipLoc)
+    for _, e in ipairs(gains) do
+        if e.better then return nil end
+        if e.gain then
+            local label = SpecLabel(e) or (#gains > 1 and L["this spec"]) or nil
+            parts[#parts + 1] = label and (M.Pct(e.gain) .. " " .. label) or M.Pct(e.gain)
+        end
+    end
+    if #parts == 0 then return nil end
+    return L["against yours: %s"]:format(table.concat(parts, ", "))
 end
 
 -- The best use in words, with its icon: "Auction house +22c  80% likely to sell", "Skill-up: Alchemy 50/150"
@@ -924,12 +960,16 @@ function M.Verdict(id, bound)
             return Kept(L["your only tool of its kind"])
         end
         local V = ns.Vendor
-        if ok and V and V.UpgradeSpecs and (classID == 2 or classID == 4) then
-            local specs = V.UpgradeSpecs(id, equipLoc)
+        if ok and V and V.Gains and (classID == 2 or classID == 4) then
+            local specs, also = {}, {}
+            for _, e in ipairs(V.Gains(id, equipLoc)) do
+                if e.better then specs[#specs + 1] = e elseif e.gain then also[#also + 1] = e end
+            end
             if #specs > 0 then
                 -- better than what you wear: put it on. Better only for another spec of yours: kept for it.
-                -- (which specs, when there is a name to give: M.SpecWords)
-                local want = M.SpecWords({ specs = specs }) and { specs = specs } or nil
+                -- (which specs and by how much, when there is something to say: M.SpecWords)
+                local want = { specs = specs, also = also }
+                if not M.SpecWords(want) then want = nil end
                 want = M.BoeWorth(id, bound, want)                         -- (what it would fetch instead)
                 for _, spec in ipairs(specs) do
                     if spec.rel == "current" then
@@ -1030,6 +1070,12 @@ function M.Verdict(id, bound)
     -- what one of your professions will use soon (the levelling guides' next steps, the recipes ahead)
     local ahead = ns.Professions and ns.Professions.Ahead and ns.Professions.Ahead(id)
     if ahead then return Kept(ns.Professions.AheadWords(ahead), { ahead = ahead }) end
+    -- one of Forever's own materials (ItemLibrary.lua) a profession of one of your characters uses: kept for it
+    local IL = ns.ItemLibrary
+    local yours = IL and IL.YoursUse(id)
+    if yours then
+        return Kept(L["one of your characters uses it: %s"]:format(yours), M.WithFetch(id, bound, { library = true }))
+    end
     local vendor = M.Vendor(id)
     local auction = not bound and M.Auction(id)
     local own = math.max((auction or 0) * CUT, vendor or 0)
@@ -1040,6 +1086,11 @@ function M.Verdict(id, bound)
         if M.Novelty(id) then                       -- a pet, a mount, a toy, a holiday thing: sold, not kept unsure
             how = how or {}
             how.why, how.plain, how.novelty = L["collectors look for these at the auction house"], true, true
+            return "auction", more, how
+        end
+        if IL and IL.Get(id) then                   -- a Forever material: crafters buy it, sold, not kept unsure
+            how = how or {}
+            how.why, how.plain, how.library = L["crafters buy these at the auction house"], true, true
             return "auction", more, how
         end
         if M.KeepWhenUnsure() then return M.Unsure(id, more, how) end
@@ -1151,8 +1202,10 @@ function M.Scorecard(id, verdict, more, want, bound, stack)
             add("auction", L["Sell at auction"], "~" .. money(expect) .. GREY .. "  "
                 .. L["%d%% likely to sell"]:format(math.floor(chance * 100 + 0.5)) .. "|r",
                 shop and L["a merchant sells it for %s"]:format(ns.Money(math.floor(shop + 0.5))) or nil)
-        elseif verdict ~= "quest" and not M.ReadLately() and (M.Novelty(id) or (M.Quality(id) or 0) >= 2) then
-            -- (a collectible, or gear: worth a look. Read lately and none up: the house doesn't sell it)
+        elseif verdict ~= "quest" and not M.ReadLately() and (M.Novelty(id) or (M.Quality(id) or 0) >= 2
+            or (ns.ItemLibrary and ns.ItemLibrary.Get(id))) then
+            -- (a collectible, gear, or a Forever material: worth a look. Read lately and none up: the house
+            -- doesn't sell it)
             add("auction", L["Sell at auction"], GREY .. L["no price read yet"] .. "|r")
         end
     end
@@ -1168,16 +1221,22 @@ function M.Scorecard(id, verdict, more, want, bound, stack)
     local keeps = verdict == "keep" or verdict == "quest" or verdict == "equip" or verdict == "skill"
     if keeps or not grey then
         local label, text = L["Keep"], nil
+        -- gear that is no upgrade: how it compares with yours ("against yours: -8% Retribution")
+        local against = (not keeps or (verdict == "keep" and w.unsure)) and M.AgainstWords(id) or nil
+        -- a Forever material: the professions that use it (ItemLibrary.lua)
+        local uses = ns.ItemLibrary and ns.ItemLibrary.UsesText(id, true)
         if verdict == "quest" then text = L["Quest: %s"]:format(ns.Quests.WantText(want))
         elseif verdict == "equip" then label, text = L["Equip"], M.SpecWords(want) or L["better than what you wear"]
         elseif verdict == "skill" then text = L["Skill-up: %s"]:format(ns.Professions.Words(want))
         elseif verdict == "keep" and w.unsure then
-            text = M.Novelty(id) and L["a collectible: keep it if you want it"] or L["nothing says you need it"]
+            text = M.Novelty(id) and L["a collectible: keep it if you want it"] or uses or against
+                or L["nothing says you need it"]
         elseif verdict == "keep" then text = M.SpecWords(want) or w.why or L["you use it"]
         elseif w.novelty then text = L["a collectible: keep it if you want it"]
+        elseif w.library and uses then text = uses
         elseif ns.db.sell and ns.db.sell.junk[id] then text = L["you marked it as junk"]
-        elseif w.plain and w.why then text = w.why
-        else text = L["nothing says you need it"] end
+        elseif w.plain and w.why then text = (not w.marked and against) or w.why
+        else text = against or L["nothing says you need it"] end
         add("keep", label, keeps and text or (GREY .. text .. "|r"))
     end
     local best = (verdict == "auction" or verdict == "vendor" or verdict == "disenchant" or verdict == "craft")

@@ -200,10 +200,19 @@ function W:ApplyMap(want)
     if want and type(map) == "table" and not coords then
         coords = CreateFrame("Frame", "ControllerCamHUD_MapCoords", map)
         coords:SetSize(160, 20)
-        coords:SetPoint("BOTTOM", map, "BOTTOM", 0, 6)
+        -- at the right end of the map's own path (World > Kalimdor > ...), which is empty there; along the bottom
+        -- the controller's line of buttons (A Select, B Back) covered it
+        local nav = map.NavBar
         coords:SetFrameStrata("HIGH")
-        coords.text = ns.FontString(coords, 13, "CENTER")
-        coords.text:SetPoint("CENTER", coords, "CENTER", 0, 0)
+        if type(nav) == "table" then
+            coords:SetPoint("RIGHT", nav, "RIGHT", -10, 0)
+            coords.text = ns.FontString(coords, 13, "RIGHT")
+            coords.text:SetPoint("RIGHT", coords, "RIGHT", 0, 0)
+        else
+            coords:SetPoint("BOTTOM", map, "BOTTOM", 0, 6)
+            coords.text = ns.FontString(coords, 13, "CENTER")
+            coords.text:SetPoint("CENTER", coords, "CENTER", 0, 0)
+        end
         W.coords = coords
     end
     if not coords then self.mapActive = false; return end

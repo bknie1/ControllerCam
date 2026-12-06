@@ -151,27 +151,57 @@ V.Instant, V.Fits = Instant, Fits
 -- on) and "could be as good" (never sold by a rule). An item level says little in itself: a green robe of
 -- intellect is worthless to a warrior, whatever its level.
 ---------------------------------------------------------------------------
--- What a point of each stat is worth to each class (roughly; the main stat is 1)
+-- What a point of each stat is worth to each class (roughly; the main stat is 1). Besides the game's own names:
+--   SPELL_POWER    damage and healing done by spells; SPELL_DAMAGE damage only; HEALING healing only (an item
+--                  of healing shows a number about twice as big for the same worth, so a point is worth about half)
+--   MP5, HP5       mana or health every 5 seconds; DEFENSE the defense skill; BLOCK_VALUE what a block stops
+--   HIT_PCT, CRIT_PCT, SPELL_HIT_PCT, SPELL_CRIT_PCT, AVOID_PCT (dodge, parry or block)   a whole percent
+--   DPS            a melee weapon's damage per second; RANGED_DPS a bow's, gun's, crossbow's, thrown's or wand's
 V.WEIGHTS = {
-    WARRIOR = { STRENGTH = 1, AGILITY = 0.7, STAMINA = 0.6, SPIRIT = 0.05, ATTACK_POWER = 0.5, ARMOR = 0.02, DPS = 4 },
+    WARRIOR = { STRENGTH = 1, AGILITY = 0.7, STAMINA = 0.6, SPIRIT = 0.05, ATTACK_POWER = 0.5, ARMOR = 0.02, DPS = 4,
+                RANGED_DPS = 0.5, HIT_PCT = 14, CRIT_PCT = 14, DEFENSE = 0.3, AVOID_PCT = 4, HP5 = 0.5 },
     PALADIN = { STRENGTH = 1, AGILITY = 0.5, STAMINA = 0.6, INTELLECT = 0.4, SPIRIT = 0.2, ATTACK_POWER = 0.5,
-                SPELL_POWER = 0.6, ARMOR = 0.02, DPS = 3 },
+                SPELL_POWER = 0.6, SPELL_DAMAGE = 0.3, HEALING = 0.25, MP5 = 0.6, ARMOR = 0.02, DPS = 3,
+                HIT_PCT = 12, CRIT_PCT = 12, SPELL_CRIT_PCT = 4 },
     HUNTER = { AGILITY = 1, STRENGTH = 0.1, STAMINA = 0.5, INTELLECT = 0.35, SPIRIT = 0.1, ATTACK_POWER = 0.5,
-               RANGED_ATTACK_POWER = 0.45, ARMOR = 0.01, DPS = 0.8, RANGED_DPS = 4 },
-    ROGUE = { AGILITY = 1, STRENGTH = 0.6, STAMINA = 0.5, ATTACK_POWER = 0.5, ARMOR = 0.01, DPS = 4 },
+               RANGED_ATTACK_POWER = 0.45, ARMOR = 0.01, DPS = 0.8, RANGED_DPS = 4, MP5 = 0.6, HIT_PCT = 12,
+               CRIT_PCT = 12 },
+    ROGUE = { AGILITY = 1, STRENGTH = 0.6, STAMINA = 0.5, ATTACK_POWER = 0.5, ARMOR = 0.01, DPS = 4, RANGED_DPS = 0.5,
+              HIT_PCT = 14, CRIT_PCT = 14, HP5 = 0.3 },
     SHAMAN = { STRENGTH = 0.6, AGILITY = 0.4, INTELLECT = 0.8, STAMINA = 0.5, SPIRIT = 0.3, ATTACK_POWER = 0.3,
-               SPELL_POWER = 0.8, ARMOR = 0.015, DPS = 2 },
+               SPELL_POWER = 0.8, SPELL_DAMAGE = 0.5, HEALING = 0.35, MP5 = 1, ARMOR = 0.015, DPS = 2,
+               HIT_PCT = 6, CRIT_PCT = 6, SPELL_CRIT_PCT = 6 },
     DRUID = { STRENGTH = 0.6, AGILITY = 0.6, INTELLECT = 0.8, STAMINA = 0.5, SPIRIT = 0.4, ATTACK_POWER = 0.3,
-              SPELL_POWER = 0.8, ARMOR = 0.01, DPS = 1 },
-    MAGE = { INTELLECT = 1, SPIRIT = 0.5, STAMINA = 0.6, SPELL_POWER = 1, ARMOR = 0.005, DPS = 0.2 },
-    PRIEST = { INTELLECT = 1, SPIRIT = 0.6, STAMINA = 0.6, SPELL_POWER = 1, ARMOR = 0.005, DPS = 0.2 },
-    WARLOCK = { INTELLECT = 1, SPIRIT = 0.3, STAMINA = 0.7, SPELL_POWER = 1, ARMOR = 0.005, DPS = 0.2 },
+              FERAL_ATTACK_POWER = 0.3, SPELL_POWER = 0.8, SPELL_DAMAGE = 0.5, HEALING = 0.35, MP5 = 1,
+              ARMOR = 0.01, DPS = 1, CRIT_PCT = 6, SPELL_CRIT_PCT = 6 },
+    MAGE = { INTELLECT = 1, SPIRIT = 0.5, STAMINA = 0.6, SPELL_POWER = 1, SPELL_DAMAGE = 1, MP5 = 1.2, ARMOR = 0.005,
+             DPS = 0.2, RANGED_DPS = 1.5, SPELL_HIT_PCT = 10, SPELL_CRIT_PCT = 10 },
+    PRIEST = { INTELLECT = 1, SPIRIT = 0.6, STAMINA = 0.6, SPELL_POWER = 1, SPELL_DAMAGE = 0.6, HEALING = 0.4,
+               MP5 = 1.5, ARMOR = 0.005, DPS = 0.2, RANGED_DPS = 1.5, SPELL_HIT_PCT = 6, SPELL_CRIT_PCT = 8 },
+    WARLOCK = { INTELLECT = 1, SPIRIT = 0.3, STAMINA = 0.7, SPELL_POWER = 1, SPELL_DAMAGE = 1, MP5 = 0.8,
+                ARMOR = 0.005, DPS = 0.2, RANGED_DPS = 1.5, SPELL_HIT_PCT = 10, SPELL_CRIT_PCT = 8 },
 }
 V.WEIGHTS.DEATHKNIGHT, V.WEIGHTS.MONK = V.WEIGHTS.WARRIOR, V.WEIGHTS.ROGUE
 V.WEIGHTS.DEMONHUNTER, V.WEIGHTS.EVOKER = V.WEIGHTS.ROGUE, V.WEIGHTS.MAGE
 -- ratings of every kind, the same for everyone
 local RATINGS = { CRIT_RATING = 0.8, HIT_RATING = 0.8, HASTE_RATING = 0.6, MASTERY_RATING = 0.6, VERSATILITY = 0.6,
                   CRIT_SPELL_RATING = 0.6, HIT_SPELL_RATING = 0.6 }
+-- The game's names for an item's stats (GetItemStats: ITEM_MOD_..._SHORT), as the weights call them
+V.STAT_NAMES = { RESISTANCE0_NAME = "ARMOR", SPELL_HEALING_DONE = "HEALING", SPELL_DAMAGE_DONE = "SPELL_DAMAGE",
+                 MANA_REGENERATION = "MP5", HEALTH_REGEN = "HP5", HEALTH_REGENERATION = "HP5",
+                 DEFENSE_SKILL_RATING = "DEFENSE", POWER_REGEN0 = "MP5" }
+-- Hit, crit, dodge, parry and block: a client of the classic game gives them as whole percents ("Equip: Improves
+-- your chance to hit by 1%"), 1 to 3 on an item; a rating of the later games is ten or more. Up to V.PCT_MOST,
+-- a percent (HIT_PCT...), else a rating (RATINGS above).
+V.PCT_STATS = { HIT_RATING = "HIT_PCT", CRIT_RATING = "CRIT_PCT", HIT_SPELL_RATING = "SPELL_HIT_PCT",
+                CRIT_SPELL_RATING = "SPELL_CRIT_PCT", DODGE_RATING = "AVOID_PCT", PARRY_RATING = "AVOID_PCT",
+                BLOCK_RATING = "AVOID_PCT" }
+V.PCT_MOST = 3
+-- The stats no weight asks for on purpose (resistances); any other the game names and we do not know is noted
+-- for the debug report (V.unknownStats), so a stat this client adds shows up there
+V.IGNORED_STATS = { RESISTANCE1_NAME = true, RESISTANCE2_NAME = true, RESISTANCE3_NAME = true,
+                    RESISTANCE4_NAME = true, RESISTANCE5_NAME = true, RESISTANCE6_NAME = true }
+V.unknownStats = {}
 V.BETTER = 1.05                -- clearly better: this much over what you wear
 V.ABOUT = 0.95                 -- could be as good: this close to it
 
@@ -208,20 +238,47 @@ end
 
 -- An item's score for you (weights: a spec's, the class's when not given), or nil when the game says nothing of
 -- its stats
+-- A stat's name as the weights call it (key: the game's ITEM_MOD_..._SHORT)
+local RANGED = { INVTYPE_RANGED = true, INVTYPE_RANGEDRIGHT = true, INVTYPE_THROWN = true }
+function V.StatName(key, value, equipLoc)
+    if type(key) ~= "string" then return nil end
+    local name = key:gsub("^ITEM_MOD_", ""):gsub("_SHORT$", "")
+    name = V.STAT_NAMES[name] or name
+    if V.PCT_STATS[name] and type(value) == "number" and value <= V.PCT_MOST then return V.PCT_STATS[name] end
+    if name == "DAMAGE_PER_SECOND" then return RANGED[equipLoc or ""] and "RANGED_DPS" or "DPS" end
+    return name
+end
+
+local KNOWN
+local function Known(name)
+    if not KNOWN then
+        KNOWN = {}
+        for _, t in pairs(V.WEIGHTS) do for k in pairs(t) do KNOWN[k] = true end end
+        for _, c in pairs(V.TREE_WEIGHTS) do for _, t in pairs(c) do for k in pairs(t) do KNOWN[k] = true end end end
+        for k in pairs(RATINGS) do KNOWN[k] = true end
+        for _, k in pairs(V.PCT_STATS) do KNOWN[k] = true end
+        for k in pairs(V.PCT_STATS) do KNOWN[k] = true end
+    end
+    return KNOWN[name] or V.IGNORED_STATS[name]
+end
+
 function V.Score(item, equipLoc, weights)
     local w = weights or V.WEIGHTS[Class() or ""]
     if not (w and item) then return nil end
     local stats = Stats(item)
     if not stats then return nil end
+    -- damage and healing given as two stats of the same size: one stat, spell power, counted once
+    local dmg, heal = stats.ITEM_MOD_SPELL_DAMAGE_DONE_SHORT, stats.ITEM_MOD_SPELL_HEALING_DONE_SHORT
+    local both = type(dmg) == "number" and dmg == heal and not ns.IsSecret(dmg)
     local score, any = 0, false
     for key, value in pairs(stats) do
-        local name = type(key) == "string" and key:gsub("^ITEM_MOD_", ""):gsub("_SHORT$", "")
-        if name == "RESISTANCE0_NAME" then name = "ARMOR" end
-        if name == "DAMAGE_PER_SECOND" then
-            local ranged = equipLoc == "INVTYPE_RANGED" or equipLoc == "INVTYPE_RANGEDRIGHT" or equipLoc == "INVTYPE_THROWN"
-            name = (ranged and w.RANGED_DPS) and "RANGED_DPS" or "DPS"
-        end
+        local name = V.StatName(key, value, equipLoc)
+        if both and name == "SPELL_DAMAGE" then name = "SPELL_POWER" elseif both and name == "HEALING" then name = nil end
         local weight = name and (w[name] or RATINGS[name])
+        if name and not weight and not Known(name) and #V.unknownStats < 20 then
+            V.unknownStats[#V.unknownStats + 1] = name .. " " .. tostring(item):sub(1, 60)
+            Known(name); KNOWN[name] = true                      -- (once each)
+        end
         if weight and type(value) == "number" and not ns.IsSecret(value) then
             score, any = score + value * weight, true
         end
@@ -293,26 +350,39 @@ V.SPEC_NAMES = { L["Current spec only"], L["Primary and secondary"], L["Any spec
 
 -- The trees that want other gear than their class's weights above (by the tree's place in the game's talent
 -- window). main: the one main stat the tree lives on; gear with another main stat and not this one is not for it.
+-- Healers live on healing and mana (HEALING, MP5, spirit), not spell damage; tanks on stamina, defense and
+-- avoidance; casters on spell damage, spell hit and crit.
 V.TREE_WEIGHTS = {
     WARRIOR = { [3] = { STAMINA = 1, STRENGTH = 0.8, AGILITY = 0.6, SPIRIT = 0.05, ATTACK_POWER = 0.3,
-                        ARMOR = 0.03, DPS = 2 } },
-    PALADIN = { [1] = { INTELLECT = 1, SPELL_POWER = 0.9, SPIRIT = 0.4, STAMINA = 0.5, STRENGTH = 0.1, ARMOR = 0.01,
-                        DPS = 0.2, main = "INTELLECT" },
-                [2] = { STAMINA = 1, STRENGTH = 0.7, AGILITY = 0.4, INTELLECT = 0.3, SPELL_POWER = 0.4, ARMOR = 0.03,
-                        DPS = 1.5 },
+                        ARMOR = 0.03, DPS = 2, RANGED_DPS = 0.3, DEFENSE = 1.2, AVOID_PCT = 15, BLOCK_VALUE = 0.15,
+                        HIT_PCT = 8, CRIT_PCT = 4, HP5 = 0.6 } },
+    PALADIN = { [1] = { INTELLECT = 1, SPELL_POWER = 0.9, HEALING = 0.55, MP5 = 2, SPIRIT = 0.4, STAMINA = 0.5,
+                        STRENGTH = 0.1, ARMOR = 0.01, DPS = 0.2, SPELL_CRIT_PCT = 8, main = "INTELLECT" },
+                [2] = { STAMINA = 1, STRENGTH = 0.7, AGILITY = 0.4, INTELLECT = 0.3, SPELL_POWER = 0.4,
+                        SPELL_DAMAGE = 0.4, MP5 = 0.6, ARMOR = 0.03, DPS = 1.5, DEFENSE = 1.2, AVOID_PCT = 15,
+                        BLOCK_VALUE = 0.15, HIT_PCT = 6 },
                 [3] = { STRENGTH = 1, AGILITY = 0.5, STAMINA = 0.6, INTELLECT = 0.2, ATTACK_POWER = 0.5, ARMOR = 0.02,
-                        DPS = 4, main = "STRENGTH" } },
-    SHAMAN = { [1] = { INTELLECT = 1, SPELL_POWER = 1, SPIRIT = 0.3, STAMINA = 0.5, ARMOR = 0.01, DPS = 0.2,
-                       main = "INTELLECT" },
+                        DPS = 4, SPELL_POWER = 0.2, SPELL_DAMAGE = 0.2, HIT_PCT = 14, CRIT_PCT = 14,
+                        main = "STRENGTH" } },
+    SHAMAN = { [1] = { INTELLECT = 1, SPELL_POWER = 1, SPELL_DAMAGE = 1, MP5 = 1.2, SPIRIT = 0.3, STAMINA = 0.5,
+                       ARMOR = 0.01, DPS = 0.2, SPELL_HIT_PCT = 10, SPELL_CRIT_PCT = 10, main = "INTELLECT" },
                [2] = { STRENGTH = 1, AGILITY = 0.8, STAMINA = 0.5, INTELLECT = 0.2, ATTACK_POWER = 0.5, ARMOR = 0.015,
-                       DPS = 4 },
-               [3] = { INTELLECT = 1, SPELL_POWER = 0.9, SPIRIT = 0.4, STAMINA = 0.5, ARMOR = 0.01, DPS = 0.2,
+                       DPS = 4, MP5 = 0.3, HIT_PCT = 14, CRIT_PCT = 14 },
+               [3] = { INTELLECT = 1, SPELL_POWER = 0.9, HEALING = 0.55, MP5 = 2, SPIRIT = 0.4, STAMINA = 0.5,
+                       ARMOR = 0.01, DPS = 0.2, SPELL_CRIT_PCT = 8, main = "INTELLECT" } },
+    DRUID = { [1] = { INTELLECT = 1, SPELL_POWER = 1, SPELL_DAMAGE = 1, MP5 = 1, SPIRIT = 0.4, STAMINA = 0.5,
+                      ARMOR = 0.005, DPS = 0.2, SPELL_HIT_PCT = 10, SPELL_CRIT_PCT = 10, main = "INTELLECT" },
+              [2] = { AGILITY = 1, STRENGTH = 0.9, STAMINA = 0.7, ATTACK_POWER = 0.45, FERAL_ATTACK_POWER = 0.45,
+                      ARMOR = 0.03, DPS = 0.1, HIT_PCT = 14, CRIT_PCT = 14, DEFENSE = 0.5, AVOID_PCT = 8 },
+              [3] = { INTELLECT = 1, SPELL_POWER = 0.9, HEALING = 0.55, MP5 = 2, SPIRIT = 0.6, STAMINA = 0.4,
+                      ARMOR = 0.005, DPS = 0.2, SPELL_CRIT_PCT = 6, main = "INTELLECT" } },
+    PRIEST = { [1] = { INTELLECT = 1, SPELL_POWER = 0.9, HEALING = 0.55, MP5 = 2, SPIRIT = 0.7, STAMINA = 0.5,
+                       ARMOR = 0.005, DPS = 0.2, RANGED_DPS = 1, SPELL_CRIT_PCT = 8, main = "INTELLECT" },
+               [2] = { INTELLECT = 1, SPELL_POWER = 0.9, HEALING = 0.55, MP5 = 2, SPIRIT = 0.7, STAMINA = 0.5,
+                       ARMOR = 0.005, DPS = 0.2, RANGED_DPS = 1, SPELL_CRIT_PCT = 8, main = "INTELLECT" },
+               [3] = { INTELLECT = 1, SPELL_POWER = 1, SPELL_DAMAGE = 1, MP5 = 1.2, SPIRIT = 0.5, STAMINA = 0.6,
+                       ARMOR = 0.005, DPS = 0.2, RANGED_DPS = 1.5, SPELL_HIT_PCT = 10, SPELL_CRIT_PCT = 6,
                        main = "INTELLECT" } },
-    DRUID = { [1] = { INTELLECT = 1, SPELL_POWER = 1, SPIRIT = 0.4, STAMINA = 0.5, ARMOR = 0.005, DPS = 0.2,
-                      main = "INTELLECT" },
-              [2] = { AGILITY = 1, STRENGTH = 0.9, STAMINA = 0.7, ATTACK_POWER = 0.45, ARMOR = 0.03, DPS = 0.1 },
-              [3] = { INTELLECT = 1, SPELL_POWER = 0.9, SPIRIT = 0.6, STAMINA = 0.4, ARMOR = 0.005, DPS = 0.2,
-                      main = "INTELLECT" } },
 }
 
 -- While a whole bag is gone through (V:Collect, V:Recommend): your specs and your gear are read once, not once an
@@ -550,40 +620,53 @@ local function Against(owned, weights, slots, equipLoc, skip, mine, wornFirst)
     return mine, scores[#slots]                                       -- the weakest of what it would wear
 end
 
--- Is it better for this spec (about: could it be as good)? The spec you have on goes by what you wear (or by
--- item level where the game says nothing of the stats); another goes by the best you own for it, and only by
--- the stats: where the game gives none, nothing is said for another spec.
-local function Judge(spec, item, equipLoc, slots, id, about)
+-- What it is worth to this spec, against what it would take the place of: value, base, how.
+--   how "score": by the stats, value and base the scores (value with the other hand, for a weapon)
+--   how "empty": nothing of yours goes there (the spec you have on: nothing worn there)
+--   how "level": by item level, where the game says nothing of the stats (the spec you have on only; value and
+--                base the levels, either nil where the game does not say). Never shown: only judged by.
+--   nil: nothing can be said (another class's main stat, or no stats for another spec)
+-- The spec you have on goes by what you wear; another by the best you own for it, and only by the stats.
+local function Measure(spec, item, equipLoc, slots, id)
     local w = spec.weights
-    if spec.main and OtherMain(item, spec.main) then return false end
+    if spec.main and OtherMain(item, spec.main) then return nil end
+    local mine = V.Score(item, equipLoc, w)
     if spec.rel == "current" then
         local wornScore, wornLevel, empty = Worn(equipLoc, slots, w)
-        if empty then return true end
-        local mine = V.Score(item, equipLoc, w)
-        if mine and wornScore then
-            if about then return mine >= wornScore * V.ABOUT end
-            return mine > wornScore * V.BETTER + 0.5
-        end
-        local lvl = ItemLevel(item)
-        if about then
-            if not lvl or not wornLevel then return true end          -- cannot tell: kept
-            return lvl >= wornLevel
-        end
-        return (lvl and wornLevel and lvl > wornLevel) and true or false
+        if empty then return mine, nil, "empty" end
+        if mine and wornScore then return mine, wornScore, "score" end
+        return ItemLevel(item), wornLevel, "level"
     end
-    local mine = V.Score(item, equipLoc, w)
-    if not mine then return false end
+    if not mine then return nil end
     local value, base, unknown = Against(Owned(), w, slots, equipLoc, id, mine)
-    if unknown then return false end
-    if not base then return true end
+    if unknown then return nil end
+    if not base then return value, nil, "empty" end
+    return value, base, "score"
+end
+
+-- Is that better (about: could it be as good)? By item level, where it cannot tell, "could be" says yes.
+local function Decide(value, base, how, about)
+    if how == "empty" then return true end
+    if how == "level" then
+        if about then
+            if not value or not base then return true end             -- cannot tell: kept
+            return value >= base
+        end
+        return (value and base and value > base) and true or false
+    end
+    if how ~= "score" then return false end
     if about then return value >= base * V.ABOUT end
     return value > base * V.BETTER + 0.5
 end
 
--- The specs of yours (the setting says which count; V.Specs) it is better for: { spec, ... }. about: those it
--- could be as good for instead. Only gear for you counts; gear you cannot use, of another class's main stat or
--- another kind of armor is for none of them.
-local function For(item, equipLoc, mode, about)
+-- Each spec of yours (the setting says which count; V.Specs) the item is gear for, measured: a copy of the
+-- spec's entry with
+--   better   an upgrade for it (about: could be as good)
+--   gain     how much better or worse, a share of what it would take the place of (0.12: 12% better), by the
+--            stats only; nil where that cannot be said (nothing there, no stats from the game, nothing of worth)
+-- Only gear for you counts; gear you cannot use, of another class's main stat or another kind of armor is for
+-- none of them. What you wear yourself is no upgrade (but is as good, for "about").
+local function Measured(item, equipLoc, mode, about)
     local list = {}
     local slots = SLOTS[equipLoc or ""]
     if not slots then return list end
@@ -597,10 +680,29 @@ local function For(item, equipLoc, mode, about)
         end
     end
     for _, spec in ipairs(specs) do
-        if Judge(spec, item, equipLoc, slots, id, about) then list[#list + 1] = spec end
+        local value, base, how = Measure(spec, item, equipLoc, slots, id)
+        if how then
+            local e = {}
+            for k, v in pairs(spec) do e[k] = v end
+            e.better = Decide(value, base, how, about)
+            if how == "score" and value and base and base > 0 then e.gain = value / base - 1 end
+            list[#list + 1] = e
+        end
     end
     return list
 end
+
+local function For(item, equipLoc, mode, about)
+    local list = {}
+    for _, e in ipairs(Measured(item, equipLoc, mode, about)) do
+        if e.better then list[#list + 1] = e end
+    end
+    return list
+end
+
+-- Every spec of yours it is gear for, better or not, each with its gain where there is one (Market.SpecWords:
+-- "Upgrade: +12% Retribution, -3% Holy (other spec)")
+function V.Gains(item, equipLoc, mode) return Measured(item, equipLoc, mode, false) end
 
 -- Clearly better than what you wear: worth putting on (gear for you, scoring a good bit above what you wear
 -- there, or by item level where the game says nothing of the stats). For another spec of yours: better than the
@@ -838,6 +940,25 @@ function V.DescribeSpecs()
         out[#out + 1] = ("group %d: %d trees, main %s: %s"):format(g, count or 0, tostring(V.MainTree(points)),
             table.concat(parts, ", "))
     end
+    -- what GetItemStats says of each thing you wear, as the game names it and as we weigh it (no item levels)
+    for slot = 1, 18 do
+        local link = GetInventoryItemLink and GetInventoryItemLink("player", slot)
+        local stats = link and Stats(link)
+        if stats then
+            local parts = {}
+            local _, _, _, loc = Instant(link)
+            for key, value in pairs(stats) do
+                local short = tostring(key):gsub("^ITEM_MOD_", ""):gsub("_SHORT$", "")
+                parts[#parts + 1] = ("%s=%s>%s"):format(short, tostring(ns.Plain(value)),
+                    tostring(V.StatName(key, ns.Plain(value), loc)))
+            end
+            table.sort(parts)
+            out[#out + 1] = ("slot %d item %s: %s"):format(slot, tostring(Instant(link)), table.concat(parts, ", "))
+        elseif link then
+            out[#out + 1] = ("slot %d item %s: no stats from the game"):format(slot, tostring(Instant(link)))
+        end
+    end
+    if #V.unknownStats > 0 then out[#out + 1] = "stats we do not weigh: " .. table.concat(V.unknownStats, "; ") end
     return out
 end
 

@@ -254,6 +254,20 @@ R3 sposta l'oggetto che stai puntando (banca, venditore, scambio, cassetta della
 mentre uno di questi è aperto, il pulsante dello stick destro sposta l'oggetto che stai puntando: dentro o fuori dalla banca, venduto, nello scambio o sulla lettera. Se non punti nulla, ordina
 ordina le tue borse, e la banca finché è aperta
 elenca l'oro di ciascuno dei tuoi personaggi, e il totale
+estratto con l'estrazione
+estratto sul Monte Hyjal
+raccolto dagli erboristi
+raccolto dagli erboristi sul Monte Hyjal
+scuoiato dalle bestie
+fuso dai minatori
+una trasmutazione da alchimista
+creato dagli ingegneri
+rilasciato da un boss di spedizione
+trovato raccogliendo erbe; coltivato in campeggio
+usato in %s
+scarso
+Usato in
+Proviene da
 Tieni
 adesso
 %d ore fa
@@ -303,12 +317,13 @@ i tuoi qui si sono venduti
 i tuoi sono rimasti invenduti
 %d aste vendute su %d
 Casa d'aste
-questa specializzazione
 %s (altra specializzazione)
 la tua altra specializzazione
 %s (non è la tua specializzazione)
 albero di talenti %d
+questa specializzazione
 Miglioramento: %s
+rispetto al tuo: %s
 Sale di abilità: %s
 Missione: %s
 %d%% di probabilità di vendita
@@ -327,7 +342,9 @@ lo usi
 unico, e tuo
 Miglioramento per %s
 il migliore del suo tipo che porti
+uno dei tuoi personaggi lo usa: %s
 i collezionisti cercano questi oggetti alla casa d'aste
+gli artigiani lo comprano alla casa d'aste
 tenuto: niente dice che sia robaccia
 potrebbe fruttare %s alla casa d'aste
 Vendi all'asta
@@ -1727,7 +1744,6 @@ Stratholme
 Antro di Onyxia
 Altrove
 Piano %d
-La mappa del gioco stesso
 Mappa del mondo
 Spedizioni
 Nella guida all'avventura del gioco
@@ -1757,7 +1773,6 @@ Missioni: %d nel tuo registro, %d non ancora accettate
 Nascondi il registro
 Registro del dungeon
 Segna la prossima missione
-Ala
 Piano
 Clicca per la sua mappa
 Spedizioni nell'elenco delle mappe del gioco (sperimentale)

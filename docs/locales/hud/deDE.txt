@@ -254,6 +254,20 @@ R3 verschiebt den Gegenstand, auf den du zeigst (Bank, Händler, Handel, Briefka
 solange eines davon offen ist, verschiebt der rechte Stick-Knopf den Gegenstand, auf den du zeigst: in die Bank oder heraus, verkauft, in den Handel oder in den Brief. Zeigst du auf nichts, sortiert er
 sortiert deine Taschen und die Bank, solange sie offen ist
 listet das Gold jedes deiner Charaktere und die Summe auf
+abgebaut
+abgebaut am Berg Hyjal
+von Kräuterkundigen gesammelt
+von Kräuterkundigen am Berg Hyjal gesammelt
+von Tieren gehäutet
+von Bergleuten geschmolzen
+eine Transmutation der Alchemisten
+von Ingenieuren hergestellt
+Beute eines Dungeonbosses
+beim Kräutersammeln gefunden; beim Zelten angebaut
+verwendet für %s
+selten
+Verwendet für
+Herkunft
 Behalten
 gerade eben
 vor %d Stunden
@@ -303,12 +317,13 @@ deine gingen hier schon weg
 deine blieben schon liegen
 %d von %d Auktionen verkauft
 Auktionshaus
-diese Spezialisierung
 %s (andere Spezialisierung)
 deine andere Spezialisierung
 %s (nicht deine Spezialisierung)
 Talentbaum %d
+diese Spezialisierung
 Verbesserung: %s
+im Vergleich zu deinem: %s
 Fertigkeitspunkt: %s
 Quest: %s
 verkauft sich zu %d%%
@@ -327,7 +342,9 @@ du benutzt es
 einzigartig, und deins
 Verbesserung für %s
 das Beste seiner Art, das Ihr habt
+einer deiner Charaktere nutzt es: %s
 Sammler suchen so etwas im Auktionshaus
+Handwerker kaufen so etwas im Auktionshaus
 behalten: nichts spricht für Plunder
 könnte %s im Auktionshaus bringen
 Im Auktionshaus verkaufen
@@ -1727,7 +1744,6 @@ Stratholme
 Onyxias Hort
 Anderswo
 Ebene %d
-Die Karte des Spiels selbst
 Weltkarte
 Dungeons
 Im Abenteuerführer des Spiels
@@ -1757,7 +1773,6 @@ Quests: %d in deinem Log, %d noch nicht angenommen
 Log ausblenden
 Dungeon-Log
 Nächste Quest markieren
-Flügel
 Ebene
 Klicken für seine Karte
 Dungeons in der Kartenliste des Spiels (experimentell)
