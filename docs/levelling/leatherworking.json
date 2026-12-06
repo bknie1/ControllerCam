@@ -1,58 +1,40 @@
 {
   "kind": "leatherworking",
   "sources": [
-    "https://www.wowhead.com/classic/guide/leatherworking-leveling-1-300-wow-classic",
-    "https://www.wowhead.com/classic/skill=165/leatherworking"
+    "https://warcraft.wiki.gg/wiki/Forever_leatherworking_patterns (each pattern's skill and source in WoW: Forever), read 2026-12-06",
+    "https://warcraft.wiki.gg/wiki/<item> pages, read 2026-12-06: Light Leather, Light Armor Kit, Cured Light Hide, Embossed Leather Gloves, Fine Leather Belt, Cured Medium Hide, Medium Armor Kit, Dark Leather Belt, Heavy Leather, Cured Heavy Hide, Heavy Armor Kit, Barbaric Shoulders, Guardian Gloves, Thick Armor Kit, Nightscape Headband, Nightscape Pants, Rugged Armor Kit, Wicked Leather Gauntlets, Wicked Leather Bracers, Wicked Leather Headband, Wicked Leather Belt (reagents, colour ranks where the page gives them, and which recipes use each hide)"
   ],
   "steps": [
-    { "from": 1, "to": 30, "item": 2318, "spell": null, "name": "Light Leather", "crafts": 30,
-      "made": 1, "learn": "trainer", "learnAt": 1, "reagents": [[2934, 3]], "alts": [] },
-    { "from": 31, "to": 45, "item": 2304, "spell": null, "name": "Light Armor Kit", "crafts": 18,
-      "made": 1, "learn": "trainer", "learnAt": 1, "reagents": [[2318, 1]], "alts": [] },
-    { "from": 46, "to": 55, "item": 4231, "spell": null, "name": "Cured Light Hide", "crafts": 10,
-      "made": 1, "learn": "trainer", "learnAt": 35, "reagents": [[783, 1], [4289, 1]], "alts": [] },
-    { "from": 56, "to": 85, "item": 4239, "spell": null, "name": "Embossed Leather Gloves", "crafts": 30,
-      "made": 1, "learn": "trainer", "learnAt": 55, "reagents": [[2318, 3], [2320, 2]], "alts": [] },
-    { "from": 86, "to": 100, "item": 4246, "spell": null, "name": "Fine Leather Belt", "crafts": 15,
-      "made": 1, "learn": "trainer", "learnAt": 80, "reagents": [[2318, 6], [2320, 2]], "alts": [] },
-    { "from": 101, "to": 115, "item": 4233, "spell": null, "name": "Cured Medium Hide", "crafts": 15,
-      "made": 1, "learn": "trainer", "learnAt": 100, "reagents": [[4232, 1], [4289, 1]], "alts": [] },
-    { "from": 116, "to": 125, "item": 2315, "spell": null, "name": "Dark Leather Boots", "crafts": 10,
-      "made": 1, "learn": "trainer", "learnAt": 100, "reagents": [[2319, 4], [2321, 2], [4340, 1]], "alts": [] },
-    { "from": 126, "to": 135, "item": 2315, "spell": null, "name": "Dark Leather Boots", "crafts": 12,
-      "made": 1, "learn": "trainer", "learnAt": 100, "reagents": [[2319, 4], [2321, 2], [4340, 1]], "alts": [] },
-    { "from": 136, "to": 150, "item": 4249, "spell": null, "name": "Dark Leather Belt", "crafts": 15,
-      "made": 1, "learn": "trainer", "learnAt": 125, "reagents": [[4246, 1], [4233, 1], [2321, 2], [4340, 1]], "alts": [] },
-    { "from": 151, "to": 155, "item": 4234, "spell": null, "name": "Heavy Leather", "crafts": 5,
-      "made": 1, "learn": "trainer", "learnAt": 150, "reagents": [[2319, 5]], "alts": [] },
-    { "from": 156, "to": 160, "item": 4236, "spell": null, "name": "Cured Heavy Hide", "crafts": 5,
-      "made": 1, "learn": "trainer", "learnAt": 150, "reagents": [[4235, 1], [4289, 3]], "alts": [] },
-    { "from": 161, "to": 180, "item": 4265, "spell": null, "name": "Heavy Armor Kit", "crafts": 22,
-      "made": 1, "learn": "trainer", "learnAt": 150, "reagents": [[4234, 5], [2321, 1]], "alts": [] },
-    { "from": 181, "to": 190, "item": 5964, "spell": null, "name": "Barbaric Shoulders", "crafts": 10,
-      "made": 1, "learn": "trainer", "learnAt": 175, "reagents": [[4234, 8], [4236, 1], [2321, 2]], "alts": [] },
-    { "from": 191, "to": 200, "item": 5966, "spell": null, "name": "Guardian Gloves", "crafts": 10,
-      "made": 1, "learn": "trainer", "learnAt": 190, "reagents": [[4234, 4], [4236, 1], [4291, 1]], "alts": [] },
-    { "from": 201, "to": 220, "item": 8173, "spell": null, "name": "Thick Armor Kit", "crafts": 20,
-      "made": 1, "learn": "trainer", "learnAt": 200, "reagents": [[4304, 5], [4291, 1]], "alts": [] },
-    { "from": 221, "to": 230, "item": 8176, "spell": null, "name": "Nightscape Headband", "crafts": 11,
-      "made": 1, "learn": "trainer", "learnAt": 205, "reagents": [[4304, 5], [4291, 2]], "alts": [] },
-    { "from": 231, "to": 250, "item": 8193, "spell": null, "name": "Nightscape Pants", "crafts": 20,
-      "made": 1, "learn": "trainer", "learnAt": 230, "reagents": [[4304, 14], [4291, 4]], "alts": [] },
-    { "from": 251, "to": 260, "item": 15564, "spell": null, "name": "Rugged Armor Kit", "crafts": 12,
-      "made": 1, "learn": "trainer", "learnAt": 250, "reagents": [[8170, 5]], "alts": [] },
-    { "from": 261, "to": 290, "item": 15083, "spell": null, "name": "Wicked Leather Gauntlets", "crafts": 32,
-      "made": 1, "learn": "vendor", "learnAt": 260, "reagents": [[8170, 8], [2325, 1], [14341, 1]], "alts": [] },
-    { "from": 291, "to": 300, "item": 15086, "spell": null, "name": "Wicked Leather Headband", "crafts": 10,
-      "made": 1, "learn": "drop", "learnAt": 280, "reagents": [[8170, 12], [2325, 1], [14341, 1]],
+    {"from": 1, "to": 40, "item": 2304, "spell": null, "name": "Light Armor Kit", "crafts": 41, "made": null, "learn": "trainer", "learnAt": 1, "reagents": [[2318, 1]],
       "alts": [
-        { "item": 15084, "spell": null, "name": "Wicked Leather Bracers", "crafts": null, "made": 1,
-          "learn": "drop", "learnAt": 265, "reagents": [[8170, 8], [2325, 1], [14341, 1]], "why": ["recipe", "cheap"] },
-        { "item": 15087, "spell": null, "name": "Wicked Leather Pants", "crafts": null, "made": 1,
-          "learn": "drop", "learnAt": 290, "reagents": [[8170, 16], [15407, 1], [2325, 3], [14341, 1]], "why": ["recipe", "other"] },
-        { "item": 15083, "spell": null, "name": "Wicked Leather Gauntlets", "crafts": null, "made": 1,
-          "learn": "vendor", "learnAt": 260, "reagents": [[8170, 8], [2325, 1], [14341, 1]], "why": ["cheap"] }
+        {"from": 1, "to": 20, "item": 2318, "spell": null, "name": "Light Leather", "crafts": 19, "made": null, "learn": "trainer", "learnAt": 1, "reagents": [[2934, 3]], "why": ["cheap"]}
+      ] },
+    {"from": 40, "to": 55, "item": 4239, "spell": null, "name": "Embossed Leather Gloves", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 40, "reagents": [[2318, 3], [2320, 2]], "alts": [] },
+    {"from": 55, "to": 75, "item": 4246, "spell": null, "name": "Fine Leather Belt", "crafts": 25, "made": null, "learn": "trainer", "learnAt": 55, "reagents": [[2318, 6], [2320, 2]], "alts": [] },
+    {"from": 75, "to": 85, "item": 4233, "spell": null, "name": "Cured Medium Hide", "crafts": 25, "made": null, "learn": "trainer", "learnAt": 75, "reagents": [[4232, 1], [4289, 1]], "alts": [] },
+    {"from": 85, "to": 100, "item": 2313, "spell": null, "name": "Medium Armor Kit", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 75, "reagents": [[2319, 4], [2320, 1]], "alts": [] },
+    {"from": 100, "to": 125, "item": 4249, "spell": null, "name": "Dark Leather Belt", "crafts": 25, "made": null, "learn": "trainer", "learnAt": 100, "reagents": [[4246, 1], [4233, 1], [2321, 2], [4340, 1]], "alts": [] },
+    {"from": 125, "to": 135, "item": 4236, "spell": null, "name": "Cured Heavy Hide", "crafts": 22, "made": null, "learn": "trainer", "learnAt": 125, "reagents": [[4235, 1], [4289, 3]], "alts": [] },
+    {"from": 135, "to": 150, "item": 4265, "spell": null, "name": "Heavy Armor Kit", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 125, "reagents": [[4234, 5], [2321, 1]], "alts": [] },
+    {"from": 150, "to": 165, "item": 5964, "spell": null, "name": "Barbaric Shoulders", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 150, "reagents": [[4234, 8], [4236, 1], [2321, 2]], "alts": [] },
+    {"from": 165, "to": 175, "item": 5966, "spell": null, "name": "Guardian Gloves", "crafts": 10, "made": null, "learn": "trainer", "learnAt": 165, "reagents": [[4234, 4], [4236, 1], [4291, 1]], "alts": [] },
+    {"from": 175, "to": 190, "item": 8173, "spell": null, "name": "Thick Armor Kit", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 175, "reagents": [[4304, 5], [4291, 1]], "alts": [] },
+    {"from": 190, "to": 205, "item": 8176, "spell": null, "name": "Nightscape Headband", "crafts": 16, "made": null, "learn": "trainer", "learnAt": 180, "reagents": [[4304, 5], [4291, 2]], "alts": [] },
+    {"from": 205, "to": 225, "item": 8193, "spell": null, "name": "Nightscape Pants", "crafts": 20, "made": null, "learn": "trainer", "learnAt": 205, "reagents": [[4304, 12], [4291, 4]], "alts": [] },
+    {"from": 225, "to": 235, "item": 15564, "spell": null, "name": "Rugged Armor Kit", "crafts": 10, "made": null, "learn": "trainer", "learnAt": 225, "reagents": [[8170, 5]], "alts": [] },
+    {"from": 235, "to": 255, "item": 15083, "spell": null, "name": "Wicked Leather Gauntlets", "crafts": 20, "made": null, "learn": "vendor", "learnAt": 235, "reagents": [[8170, 8], [2325, 1], [14341, 1]],
+      "alts": [
+        {"from": 235, "to": 250, "item": 15564, "spell": null, "name": "Rugged Armor Kit", "crafts": 15, "made": null, "learn": "trainer", "learnAt": 225, "reagents": [[8170, 5]], "why": ["recipe", "cheap"]}
+      ] },
+    {"from": 255, "to": 275, "item": 15086, "spell": null, "name": "Wicked Leather Headband", "crafts": 20, "made": null, "learn": "drop", "learnAt": 255, "reagents": [[8170, 12], [2325, 1], [14341, 1]],
+      "alts": [
+        {"from": 255, "to": 270, "item": 15084, "spell": null, "name": "Wicked Leather Bracers", "crafts": 19, "made": null, "learn": "drop", "learnAt": 240, "reagents": [[8170, 8], [2325, 1], [14341, 1]], "why": ["recipe", "cheap"]},
+        {"from": 255, "to": 265, "item": 15083, "spell": null, "name": "Wicked Leather Gauntlets", "crafts": 14, "made": null, "learn": "vendor", "learnAt": 235, "reagents": [[8170, 8], [2325, 1], [14341, 1]], "why": ["recipe"]}
+      ] },
+    {"from": 275, "to": 300, "item": 15088, "spell": null, "name": "Wicked Leather Belt", "crafts": 25, "made": null, "learn": "drop", "learnAt": 275, "reagents": [[8170, 14], [2325, 2], [14341, 2]],
+      "alts": [
+        {"from": 275, "to": 290, "item": 15086, "spell": null, "name": "Wicked Leather Headband", "crafts": 27, "made": null, "learn": "drop", "learnAt": 255, "reagents": [[8170, 12], [2325, 1], [14341, 1]], "why": ["recipe", "cheap"]}
       ] }
   ],
-  "notes": "Icy Veins (https://icy-veins.com/wow-classic/classic-leatherworking-profession-guide) returned HTTP 403 to automated fetches, so no Icy Veins comparison was made. Wowhead writes ranges with shared endpoints (1-30, 30-45, 45-55 ...); each step here starts one above the previous step's end. Wowhead marks the counts for Light Armor Kit (18), Dark Leather Boots 125-135 (12), Heavy Armor Kit (22), Nightscape Headband (11), Rugged Armor Kit (12) and Wicked Leather Gauntlets (32) as approximate (~). Wowhead offers no alternatives except at 290-300, where it names Wicked Leather Bracers, Pants or Gauntlets and says they need patterns and/or are not guaranteed skill-ups; their crafts are null because the guide gives no count. Created items, reagent counts and learnAt come from the recipe list on Wowhead's Leatherworking skill page; Light Leather and Light Armor Kit have no source listed there and are recorded as trainer/learnAt 1 (they come with Apprentice). Patterns: Wicked Leather Gauntlets = Pattern item 15725, vendor Leonard Porter (npc 12942, Alliance) / Werg Thickblade (npc 12943, Horde); Wicked Leather Headband = Pattern item 15744, drop from Jadefire Trickster (npc 7107); Wicked Leather Bracers = Pattern item 15728 (drop, e.g. Legashi Rogue); Wicked Leather Pants = Pattern item 15757 (drop). The Bracers/Pants pattern IDs were matched by name in the skill page's pattern list, not from a direct recipe link. Intermediates the guide says to save: Fine Leather Belts (85-100) and Cured Medium Hides (100-115) feed Dark Leather Belt; Cured Heavy Hides (155-160) feed Barbaric Shoulders and Guardian Gloves, and 20 are needed in total, so 15 more must be made (until grey at 170) or bought; Heavy Leather made at 150-155 is also used later. Rank-ups: Journeyman before 75 (level 10), Expert before 150 (level 20), Artisan before 225 (level 35), all from trainers. Wowhead's total shopping list: 90 Ruined Leather Scraps, 198 Light Leather, 10 Light Hide, 15 Medium Hide, 113 Medium Leather, 5 (40) Heavy Hide, 230 Heavy Leather, 435 Thick Leather, 436 Rugged Leather, 40 (135) Salt, 90 Coarse Thread, 116 Fine Thread, 37 Gray Dye, 122 Silken Thread, 42 Rune Thread, 42 Black Dye."
+  "notes": "Rebuilt 2026-12-06 from warcraft.wiki.gg alone (facts only, CC BY-SA 4.0, credited in ControllerCam_HUD/CREDITS.md); the earlier route came from a Wowhead guide and is gone. WoW: Forever teaches most Leatherworking patterns 25 skill earlier than the item pages give (Fine Leather Belt 55 not 80, Cured Medium Hide 75 not 100, Dark Leather Belt 100 not 125, Cured Heavy Hide and Heavy Armor Kit 125 not 150, Barbaric Shoulders 150 not 175, Guardian Gloves 165 not 190, Thick Armor Kit 175 not 200, Nightscape Headband 180 not 205, Nightscape Pants 205 not 230, Rugged Armor Kit 225 not 250, Wicked Leather Gauntlets 235 not 260, Bracers 240 not 265, Headband 255 not 280, Belt 275 not 300), Embossed Leather Gloves 15 earlier (40) and Cured Light Hide 5 (30). learnAt is the Forever skill from Forever_leatherworking_patterns; learn is its source column: Wicked Leather Gauntlets is a vendor pattern there, and the Wicked Leather Bracers, Headband and Belt are drops (retail teaches them at trainers; the pages say Classic taught them by pattern). Light Leather and Light Armor Kit come with the profession. Reagents are the item pages' lists. The route is ours, from those facts: Fine Leather Belts and Cured Medium Hides are made while they still give points, 25 of each, because every Dark Leather Belt takes one of each (page: 1 Fine Leather Belt, 1 Cured Medium Hide, 2 Fine Thread, 1 Gray Dye); Cured Heavy Hides likewise, about 22, for the Barbaric Shoulders and Guardian Gloves. From 255 the patterns are drops in Forever, so the route names the Wicked Leather Headband and Belt with the vendor Gauntlets as the fallback. Heavy Leather (5 Medium Leather) is yellow from 125 only to 130 on its page, so it is bought or skinned rather than levelled on. Craft counts are estimates: each craft is taken to give a point while the recipe is orange, and (grey - skill) / (grey - yellow) of one as it fades, using the colour ranks an item page gives ('Skill: orange yellow green grey'), moved down by Forever's change to the learn skill. Those ranks are the wiki's current ones, which are often tighter than Classic's, so the counts lean high; the game's own colours replace them as soon as a profession window is read. Where a page gives no ranks, the count assumes orange to 25 above the learn skill, yellow to 37 and grey at 50. Counts are raised where a later step needs that many of the item (marked below). Item and spell IDs are kept from the earlier table where it had them (they only help match a recipe); new items' IDs come from the wiki pages' own external links. "
 }

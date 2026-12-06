@@ -1,32 +1,34 @@
 {
   "kind": "mining",
-  "sources": ["https://www.wowhead.com/classic/guide/mining-leveling-1-300-wow-classic"],
+  "sources": [
+    "https://warcraft.wiki.gg/wiki/Forever_mining_techniques (ore nodes with their skill colours, smelting with its colours, ranks), read 2026-12-06"
+  ],
   "steps": [
-    { "from": 1, "to": 65, "gather": 2770, "object": 1731, "name": "Copper Vein", "crafts": null,
+    {"gather": 2770, "name": "Copper Vein", "from": 1, "to": 65, "crafts": null,
       "alts": [
-        { "item": 2840, "spell": 2657, "name": "Smelt Copper", "crafts": null, "made": 1, "learn": "trainer", "learnAt": 1, "reagents": [[2770, 1]], "why": ["gathered"] }
+        {"item": 2840, "spell": 2657, "name": "Smelt Copper", "crafts": null, "made": null, "learn": "trainer", "learnAt": 1, "reagents": [[2770, 1]], "why": ["gathered"]}
       ] },
-    { "from": 65, "to": 125, "gather": 2771, "object": 1732, "name": "Tin Vein", "crafts": null,
+    {"gather": 2771, "name": "Tin Vein", "from": 65, "to": 125, "crafts": null,
       "alts": [
-        { "gather": 2775, "object": 1733, "name": "Silver Vein", "why": ["other"] },
-        { "item": 3576, "spell": 3304, "name": "Smelt Tin", "crafts": null, "made": 1, "learn": "trainer", "learnAt": 65, "reagents": [[2771, 1]], "why": ["gathered"] },
-        { "item": 2841, "spell": 2659, "name": "Smelt Bronze", "crafts": null, "made": 2, "learn": "trainer", "learnAt": 65, "reagents": [[2840, 1], [3576, 1]], "why": ["gathered"] },
-        { "item": 2842, "spell": 2658, "name": "Smelt Silver", "crafts": null, "made": 1, "learn": "trainer", "learnAt": 75, "reagents": [[2775, 1]], "why": ["gathered"] }
+        {"gather": 2775, "name": "Silver Vein", "why": ["other"]},
+        {"item": 3576, "spell": 3304, "name": "Smelt Tin", "crafts": null, "made": null, "learn": "trainer", "learnAt": 65, "reagents": [[2771, 1]], "why": ["gathered"]},
+        {"item": 2841, "spell": 2659, "name": "Smelt Bronze", "crafts": null, "made": 2, "learn": "trainer", "learnAt": 65, "reagents": [[2840, 1], [3576, 1]], "why": ["gathered"]},
+        {"item": 2842, "spell": 2658, "name": "Smelt Silver", "crafts": null, "made": null, "learn": "trainer", "learnAt": 75, "reagents": [[2775, 1]], "why": ["gathered"]}
       ] },
-    { "from": 125, "to": 175, "gather": 2772, "object": 1735, "name": "Iron Deposit", "crafts": null,
+    {"gather": 2772, "name": "Iron Deposit", "from": 125, "to": 175, "crafts": null,
       "alts": [
-        { "gather": 2776, "object": 1734, "name": "Gold Vein", "why": ["other"] },
-        { "item": 3575, "spell": 3307, "name": "Smelt Iron", "crafts": null, "made": 1, "learn": "trainer", "learnAt": 125, "reagents": [[2772, 1]], "why": ["gathered"] },
-        { "item": 3577, "spell": 3308, "name": "Smelt Gold", "crafts": null, "made": 1, "learn": "trainer", "learnAt": 155, "reagents": [[2776, 1]], "why": ["gathered"] }
+        {"gather": 2776, "name": "Gold Vein", "why": ["other"]},
+        {"item": 3575, "spell": 3307, "name": "Smelt Iron", "crafts": null, "made": null, "learn": "trainer", "learnAt": 125, "reagents": [[2772, 1]], "why": ["gathered"]},
+        {"item": 3577, "spell": 3308, "name": "Smelt Gold", "crafts": null, "made": null, "learn": "trainer", "learnAt": 155, "reagents": [[2776, 1]], "why": ["gathered"]}
       ] },
-    { "from": 175, "to": 245, "gather": 3858, "object": 2040, "name": "Mithril Deposit", "crafts": null,
+    {"gather": 3858, "name": "Mithril Deposit", "from": 175, "to": 245, "crafts": null,
       "alts": [
-        { "gather": 7911, "object": 2047, "name": "Truesilver Deposit", "why": ["other"] }
+        {"gather": 7911, "name": "Truesilver Deposit", "why": ["other"]}
       ] },
-    { "from": 245, "to": 300, "gather": 10620, "object": 324, "name": "Small Thorium Vein", "crafts": null,
+    {"gather": 10620, "name": "Small Thorium Vein", "from": 245, "to": 300, "crafts": null,
       "alts": [
-        { "gather": 10620, "object": 175404, "name": "Rich Thorium Vein", "why": ["other"] }
+        {"gather": 10620, "name": "Rich Thorium Vein", "why": ["other"]}
       ] }
   ],
-  "notes": "Icy Veins could not be read: icy-veins.com/wow-classic/classic-mining-profession-and-leveling-guide returns HTTP 403 to WebFetch and a Cloudflare bot check in the browser. A search snippet says Icy Veins recommends mixing gathering and smelting, but its ranges could not be read, so there are no Icy Veins alts. Wowhead levels Mining by mining veins: each step's 'gather' is the ore item, and 'object' is the Wowhead object ID of the vein from the guide. Wowhead names two veins per range, so the second is an alt. Rich Thorium Vein (275+) gives the same ore. Wowhead gives no node counts (crafts null). The smelting alts come from Wowhead's smelting table: the guide calls smelting 'another route', effective with rare ores like Silver and 'no longer effective after skill level 185'. So only the smelts whose difficulty is not already grey when learned are listed, with no craft counts. Smelting difficulty from the table (orange yellow green grey): Copper 1/25/47/70, Tin -/-/65/75, Bronze -/65/90/115, Silver 75/100/112/125, Iron 125/130/135/140, Gold 155/170/177/185, Steel -/-/-/165, Mithril -/-/-/175, Truesilver -/-/-/230, Thorium -/-/-/250. learnAt is the first number given. Steel 3859 (spell 3569: Iron Bar + Coal 3857), Mithril 3860 (10097), Truesilver 6037 (10098), Dark Iron 11371 (14891: 8 Dark Iron Ore, Black Forge in BRD) and Thorium 12359 (16153) are grey when learned, so they give no skill. made comes from the table (Bronze x2, the rest x1). Vein skill (orange/yellow/green/grey): Copper 1/25/50/100, Tin 65/90/115/165, Silver 75/100/125/175, Iron 125/150/175/225, Gold 155/180/205/255, Mithril 175/200/225/275, Truesilver 230/255/280/330, Small Thorium 245/270/295/345, Rich Thorium 275/300/325/375. Ranks: Journeyman at 50-75, Expert at 125-150, Artisan at 200-225, from any Mining trainer. A Mining Pick 2901 is required."
+  "notes": "Rebuilt 2026-12-06 from warcraft.wiki.gg alone (facts only, CC BY-SA 4.0, credited in ControllerCam_HUD/CREDITS.md); the earlier route came from a Wowhead guide and is gone. Mining levels by gathering: each step's 'gather' is the ore item. Forever_mining_techniques gives the node colours (orange yellow green grey): Copper 1 25 50 100, Tin 65 90 115 165, Silver 75 100 125 175, Iron 125 150 175 225, Mithril 175 200 225 275, Truesilver 230 255 280 330, Dark Iron 230 255 280 330, Small Thorium 245 270 295 345, Rich Thorium 275 300 325 375, Heavy Thorium 300 (Mount Hyjal); Gold Vein is listed at 155 among the gem tables. The route mines each ore while it is orange or yellow and moves on when the next one opens: Copper 1-65, Tin 65-125 (Silver alongside), Iron 125-175 (Gold alongside), Mithril 175-245 (Truesilver from 230), Small Thorium 245-300 (Rich Thorium from 275). The page also says smelting raises Mining; its smelting colours: Copper 1 25 47 70, Tin 65 65 65 75, Bronze (makes 2) 65 65 90 115, Silver 75 100 112 125, Iron 125 130 135 140, Gold 155 170 177 185, Steel 165, Mithril 175, Truesilver 230, Dark Iron 230 (8 ore), Thorium 250, Azerothium 275 (2 Pitchblende and Coal), Heavy Thorium 300 300 307 315. Only the smelts that are not grey when learned are listed as alts (Copper, Tin, Bronze, Silver, Iron, Gold), with no counts. Ore nodes also give Forever's scarce materials (Pyrite, Bauxite, Pitchblende). Ranks: all four are taught by trainers. A Mining Pick is needed. Item and spell IDs are kept from the earlier table where it had them (they only help match a recipe); new items' IDs come from the wiki pages' own external links. "
 }
