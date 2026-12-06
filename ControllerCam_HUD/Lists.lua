@@ -180,7 +180,8 @@ end
 
 -- One line of a table: the label left (cut short with "..." if it must be), each value right-aligned in its column
 function Block:Line(label, cells, tones, y, width, cell, labelTone)
-    local line = self.size + 4
+    local scale = (ns.db and tonumber(ns.db.textScale)) or 1
+    local line = math.max(self.size + 4, math.ceil(self.size * scale * 1.25) + 1)   -- (the text's own height at large sizes)
     local right, valueW = 0, 0
     local n = #cells
     for i = n, 1, -1 do

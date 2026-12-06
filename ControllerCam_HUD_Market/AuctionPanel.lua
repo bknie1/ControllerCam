@@ -24,6 +24,11 @@
 --     less, or stop posting it.
 --   * a tape along the bottom, as on a stock exchange: where prices went since your visit before last, green
 --     for up and red for down; what you carry and what you sold first, then the busy markets that moved most.
+--   * the Exchange (switch: ahExchange): a trading game on a page of its own, with play money (chits), nine
+--     trading houses whose prices follow real goods, and a murloc's coin with nothing behind it (Exchange.lua).
+--     Your account first, then what you hold, then the board. A opens the trade sheet (buy, sell, and once you
+--     know the basics short and puts; Y the kind of trade, the d-pad how many, A again to trade, B to close it);
+--     on a put, A uses it. Y opens the Broker's lessons. Nothing in it is gold or an auction.
 --   * the Broker: a goblin auctioneer's counter (the auctioneer you talk to as its portrait), who greets you
 --     with one of the game's own goblin lines when the Market opens (a switch turns it off).
 -- From the controller: up and down choose (the pane follows), A opens the post sheet, X switches patient and quick, Y how
@@ -64,6 +69,11 @@ ns.RegisterSetting({
     label = "Market: price tape",
     tip = "a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape",
 })
+ns.RegisterSetting({
+    key = "ahExchange", kind = "boolean", default = true, command = "ahexchange", section = "Bags, bank and vendor",
+    label = "Market: the Exchange",
+    tip = "a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, a murloc's coin, short selling and puts, and the Broker's lessons on trading; off: no such page",
+})
 -- How long an auction runs: 1, 2 or 3, the house's own three lengths (this client: 12, 24 and 48 hours; the
 -- chip says the game's own names for them). 48 hours by default: an auction that runs longer meets more buyers,
 -- and its deposit, lost only when it does not sell, is small beside what it fetches.
@@ -96,10 +106,16 @@ ns.RegisterSaved("ahLedger", function(old)
     return out
 end)
 
-local PANE_W, PANE_H = 320, 360
-local ROW, FOOT, MAX_ROWS = 38, 46, 10
+local PANE_W, PANE_H = 340, 380
+local SIDE = PANE_W + 20                                -- the pane's column, inside the Market at its right
+-- How much of the screen the Market takes, as the Field Guide does (2026-12-06: over the house, it was the house's
+-- size with the pane hanging out beside it; the user: "you can use more of the screen like the field guide").
+-- It covers the house and its tabs too: the Market's own pages say where you are, and B or the Back chip goes back.
+AP.WIDE, AP.TALL = 0.86, 0.84
+AP.LEAST_W, AP.LEAST_H = 1000, 560
+local ROW, FOOT, MAX_ROWS = 40, 25, 10                  -- (FOOT: room round the actions, over their own height)
 local TOP = 70                                          -- where the rows begin (Layout makes it fit the header)
-local TAPE_H = 16                                       -- the tape, between the rows and the actions
+local TAPE_H = 18                                       -- the tape, between the rows and the actions
 AP.TAPE_SPEED, AP.TAPE_MAX = 28, 20                     -- how fast it runs (a second), how many prices it carries
 local GREY, GREEN, GOLD, RED = "|cff9aa3b5", "|cff6fe06a", "|cffffd25a", "|cffff6060"
 -- The three lengths by the game's own names for them (its auction house says those), else in hours
@@ -518,26 +534,78 @@ local function OneLine(fs) if fs.SetWordWrap then fs:SetWordWrap(false) end end
 
 -- The header's lines as wide as the Market (cut short rather than running out of it), and the rows under
 -- them, wherever the HUD's text size puts their last line
+local barWidth = 720                                         -- (the action row's width, from the last layout)
+-- How many rows fit between the header and the actions (on one line or two), with the tape over them
+local function FitRows()
+    if not AP.viewHeight then return end
+    local foot = FOOT + (AP.barH or 24) + (ns.db.ahTicker and (TAPE_H + 2) or 0)
+    AP.perPage = math.max(3, math.min(MAX_ROWS, math.floor((AP.viewHeight - TOP - foot) / ROW)))
+end
+
+-- A row's name cut short where the price begins (a long name ran under it)
+local function NameRoom(r)
+    local function Wide(fs)
+        local v = fs.GetStringWidth and fs:GetStringWidth()
+        return type(v) == "number" and v or 0
+    end
+    local row, icon = barWidth - 20, math.min(40, ROW - 10)  -- (as Layout made them)
+    r.name:SetWidth(math.max(40, row - (8 + icon + 8) - Wide(r.price) - 16))
+    r.why:ClearAllPoints()
+    r.why:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 8 + icon + 8, 3)
+    r.why:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -math.max(70, 8 + Wide(r.trend) + 12), 3)
+end
+
 local function Layout(width)
-    barWidth = width or 720
-    local w = math.max(200, (width or 720) - 64 - 14)
+    width = math.max(400, (width or 720) - SIDE + 10)        -- (the list's share: the pane has the rest)
+    barWidth = width
+    local w = math.max(200, width - 64 - 14)
     view.status:SetWidth(w - 60)                             -- (the page number sits at its right)
     view.order:SetWidth(w)
     view.keptNote:SetWidth(w)
+    AP.noteWide = w
     TOP = math.max(60, math.floor(10 + LineH(view.title) + 3 + LineH(view.status) + 2 + LineH(view.order) + 2
-        + LineH(view.keptNote) + 6 + 0.5))
+        + math.max(LineH(view.keptNote), 24) + 6 + 0.5))        -- (24: the Buy page's search box on that line)
+    -- each row as tall as its name over its reason at the HUD's text size (2026-12-06: at 1.5 the two lines
+    -- were taller than the row and ran into each other), its icon as tall as the row allows
+    local first = AP.rows[1]
+    if first then ROW = math.max(40, math.floor(LineH(first.name) + LineH(first.why) + 8 + 0.5)) end
+    local icon = math.min(40, ROW - 10)
     for i, r in ipairs(AP.rows) do
+        r:SetHeight(ROW - 2)
+        r.icon:SetSize(icon, icon)
+        r.name:ClearAllPoints()
+        r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 8 + icon + 8, -3)
+        r.why:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 8 + icon + 8, 3)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", view, "TOPLEFT", 10, -TOP - (i - 1) * ROW)
-        r:SetPoint("TOPRIGHT", view, "TOPRIGHT", -10, -TOP - (i - 1) * ROW)
+        r:SetPoint("TOPRIGHT", view, "TOPRIGHT", -SIDE, -TOP - (i - 1) * ROW)
     end
 end
+
+-- The Broker's motto between his name and the pages, cut short to the room left (2026-12-06: it ran under the
+-- pages' names), and left out where too little is left to read
+local function FitMotto()
+    local motto = view and view.motto
+    if not motto then return end
+    local function Wide(fs)
+        local v = fs.GetStringWidth and fs:GetStringWidth()
+        return type(v) == "number" and v or 0
+    end
+    local tabs = view.tabsWide or Wide(view.tabs)
+    local most = barWidth - 64 - Wide(view.title) - 36       -- (the pages' room, with no motto)
+    view.tabs:SetWidth(tabs > most and most or 0)            -- (0: as wide as its words)
+    local room = barWidth - 64 - Wide(view.title) - 8 - math.min(tabs, most) - 20
+    if room < 80 then motto:SetAlpha(0); motto:SetWidth(1); return end
+    local full = view.mottoWide or 0                         -- (its whole width, measured before any was set)
+    motto:SetWidth(full > 0 and math.min(room, full) or room)
+    motto:SetAlpha(1)
+end
+AP.FitMotto = FitMotto
 
 -- The actions, one row along the bottom: a chip each, its controller button (a white letter on a black disc,
 -- as the pad in use prints it; the game's own icon for a pad without letters) and what it does. The button,
 -- or a click on the chip, does it.
 local DISC = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
-local barWidth = 720
 local function Chip(parent, key, onClick)
     local b = CreateFrame("Button", nil, parent)
     b.key, b.on = key, true
@@ -561,10 +629,10 @@ local function Chip(parent, key, onClick)
     b.disc:SetTexture(DISC)
     b.disc:SetVertexColor(0, 0, 0, 1)
     b.disc:SetPoint("CENTER", b.rim, "CENTER", 0, 0)
-    b.letter = ns.FontString(b, 8, "CENTER")
+    b.letter = ns.FontString(b, 10, "CENTER")
     b.letter:SetPoint("CENTER", b.rim, "CENTER", 0, 0)
     b.letter:SetTextColor(1, 1, 1)
-    b.label = ns.FontString(b, 9, "LEFT")
+    b.label = ns.FontString(b, 11, "LEFT")
     b.label:SetPoint("LEFT", b.rim, "RIGHT", 6, 0)
     OneLine(b.label)
     b:SetScript("OnClick", ns.Protect(function(self) if self.on then onClick() end end))
@@ -599,6 +667,9 @@ local function LayoutBar(bar, chips)
         if not letter and not icons then                     -- the mouse's only: no button to name
             w = 0
             b.letter:SetText("")
+            -- (a sliver: a texture never sized is as big as its file, 64 across, and that pushed the chip's
+            -- words under the next chip: the chart's Candles chip read as an empty one)
+            b.rim:SetSize(1, d)
             b.rim:SetAlpha(0); b.disc:Hide()
         elseif letter then
             if #letter > 2 then w = d + 4 * #letter elseif #letter > 1 then w = d + 8 end
@@ -613,18 +684,42 @@ local function LayoutBar(bar, chips)
             b.rim:SetAlpha(0); b.disc:Hide()
         end
         if letter then b.rim:SetAlpha(1) end
+        b.label:ClearAllPoints()                             -- (from the chip's edge: a picture's size never moves them)
+        b.label:SetPoint("LEFT", b, "LEFT", 4 + w + 6, 0)
         local text = b.label.GetStringWidth and b.label:GetStringWidth()
         local width = math.floor(4 + w + 6 + (type(text) == "number" and text or 60) + 10 + 0.5)
         local h = d + 6
         b:SetSize(width, h)
-        b:ClearAllPoints()
-        b:SetPoint("BOTTOMLEFT", bar, "BOTTOMLEFT", x, 0)
+        b.wide = width
         x = x + width + 6
         if h > tall then tall = h end
     end
+    -- one line where they fit; else as many as they need, each as full as it goes (2026-12-06: shrunk to fit on
+    -- one line, the actions were too small to read). Only a chip wider than the room by itself makes them smaller.
     x = math.max(1, x - 6)
     local room = math.max(200, barWidth - 24)
+    local lines = { {} }
+    local used = 0
+    for _, b in ipairs(chips) do
+        local line = lines[#lines]
+        if #line > 0 and used + 6 + b.wide > room then line = {}; lines[#lines + 1] = line; used = 0 end
+        used = used + (#line > 0 and 6 or 0) + b.wide
+        line[#line + 1] = b
+    end
+    local widest = 0
+    for n, line in ipairs(lines) do
+        local at = 0
+        for _, b in ipairs(line) do
+            b:ClearAllPoints()
+            b:SetPoint("BOTTOMLEFT", bar, "BOTTOMLEFT", at, (#lines - n) * (tall + 4))
+            at = at + b.wide + 6
+        end
+        widest = math.max(widest, at - 6)
+    end
+    x = math.max(1, widest)
     local k = x > room and room / x or 1
+    tall = #lines * tall + (#lines - 1) * 4
+    AP.barH = tall * k                                       -- (how many rows fit over it: FitRows)
     bar:SetScale(k)
     bar:SetSize(x, tall)
     bar:ClearAllPoints()
@@ -692,6 +787,92 @@ function AP.Portrait()
     return p.from
 end
 
+-- The face buttons and the shoulders, watched while the Market is up as well as bound (2026-12-06: Y did nothing on
+-- the Exchange, and the debug report heard the d-pad and the triggers but not one face button: over the auction
+-- house the game's own pad navigation takes them before an addon's bindings, as at the Transmogrify window). A press
+-- is taken once per hold, from whichever hears it first: the watch as it goes down, the binding (a button's click)
+-- perhaps only as it comes up, so a binding told within AP.ECHO of a let-go is that press again. While a question
+-- of ours, a menu of the game's or one of its pop-ups is up, the pad is theirs: the watch takes nothing. That is
+-- judged as things stood the frame before the press: a menu the game opens on that same press (Y over the house's
+-- window may be its context menu) is the game answering it too, not a reason to let it go. Each watched press is
+-- noted for the debug report, with what was up.
+AP.WATCH = { "PAD1", "PAD2", "PAD3", "PAD4", "PADLSHOULDER", "PADRSHOULDER", "PADRSTICK" }
+AP.WATCHED = {}
+for _, key in ipairs(AP.WATCH) do AP.WATCHED[key] = true end
+AP.ECHO = 0.35
+AP.heard = { binding = 0, held = 0, again = 0, left = 0 }
+AP.press = { held = {}, taken = {}, letGo = {} }
+AP.POPUPS = { "StaticPopup1", "StaticPopup2", "DropDownList1", "GameMenuFrame" }
+
+local function Now() return GetTime and GetTime() or 0 end
+
+-- What has the pad instead of the Market (its name), or nil
+function AP.Busy()
+    if ns.Dialog and ns.Dialog.visible then return "a question of ours" end
+    local Menu = rawget(_G, "Menu")
+    if type(Menu) == "table" and type(Menu.GetManager) == "function" then
+        local ok, man = pcall(Menu.GetManager)
+        if ok and type(man) == "table" and type(man.IsAnyMenuOpen) == "function" then
+            local okA, any = pcall(man.IsAnyMenuOpen, man)
+            if okA and any == true then return "a menu of the game's" end
+        end
+    end
+    for _, name in ipairs(AP.POPUPS) do
+        local f = rawget(_G, name)
+        if type(f) == "table" and f.IsShown and f:IsShown() then return name end
+    end
+    return nil
+end
+
+-- A watched button pressed: by the binding, or seen held
+function AP:Key(key, how)
+    local press = AP.press
+    if press.taken[key] then AP.heard.again = AP.heard.again + 1; return end
+    local up = press.letGo[key]
+    if how == "binding" and up and Now() - up < AP.ECHO then AP.heard.again = AP.heard.again + 1; return end
+    if how == "held" or ns.KeyHeld(key) then press.taken[key] = true end   -- (let go of: the watch clears it)
+    AP.heard[how] = (AP.heard[how] or 0) + 1
+    self:Pad(key)
+end
+
+function AP.WatchKeys()
+    local press, before = AP.press, AP.press.busy          -- (what was up the frame before)
+    for _, key in ipairs(AP.WATCH) do
+        local down = ns.KeyHeld(key)
+        if down and not press.held[key] and not press.taken[key] then
+            local now = AP.Busy()
+            ns.Note("market: %s seen held (before: %s, now: %s, bound: %s)", key, tostring(before or "nothing"),
+                tostring(now or "nothing"), tostring(AP.keys and AP.keys.on or false))
+            if before or not (AP.keys and AP.keys.on) then AP.heard.left = AP.heard.left + 1 else AP:Key(key, "held") end
+        end
+        if not down and press.taken[key] then press.taken[key], press.letGo[key] = nil, Now() end
+        press.held[key] = down
+    end
+    press.busy = AP.Busy()
+end
+
+-- The game opens your bags with the auction house; over the Market they covered it, and the Market lists your
+-- bags itself (the user: "we don't need the bag to open"). Shut as the Market opens over the house, and once more
+-- if the game opens them a moment later. Never in a fight; you can open them again yourself.
+AP.BAGS = { "ContainerFrameCombinedBags", "ContainerFrame1" }
+function AP.BagsOpen()
+    for _, name in ipairs(AP.BAGS) do
+        local f = rawget(_G, name)
+        if type(f) == "table" and f.IsShown and f:IsShown() then return true end
+    end
+    return false
+end
+function AP.BagsAway(first)
+    if first then AP.bagsUntil = Now() + 1 end
+    if not AP.bagsUntil then return end
+    if Now() > AP.bagsUntil then AP.bagsUntil = nil; return end
+    if AP.BagsOpen() and not InCombatLockdown() and type(rawget(_G, "CloseAllBags")) == "function" then
+        pcall(CloseAllBags)
+        AP.bagsShut = (AP.bagsShut or 0) + 1
+        ns.Note("market: the game's bags shut under it")
+    end
+end
+
 -- The list, inside the auction house
 local function BuildView()
     view = CreateFrame("Frame", "ControllerCamHUD_MarketView", UIParent)
@@ -699,30 +880,32 @@ local function BuildView()
     view:EnableMouse(true)
     Felt(view, 1)
     view.portrait = BuildPortrait(view)
-    view.title = ns.FontString(view, 14, "LEFT")
+    view.title = ns.FontString(view, 16, "LEFT")
     view.title:SetPoint("TOPLEFT", view, "TOPLEFT", 64, -10)
     view.title:SetText(L["The Broker"])
     view.title:SetTextColor(1, 0.82, 0.32)
-    view.motto = ns.FontString(view, 9, "LEFT")
+    view.motto = ns.FontString(view, 11, "LEFT")
     view.motto:SetPoint("LEFT", view.title, "RIGHT", 8, -1)
+    OneLine(view.motto)
     view.motto:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
     view.motto:SetText(L["Market"] .. "  -  " .. L["every coin counted, friend"])
-    view.status = ns.FontString(view, 9, "LEFT")
+    view.mottoWide = view.motto.GetStringWidth and tonumber(view.motto:GetStringWidth()) or nil
+    view.status = ns.FontString(view, 11, "LEFT")
     view.status:SetPoint("TOPLEFT", view.title, "BOTTOMLEFT", 0, -3)
     view.status:SetTextColor(unpack(C.text))                 -- the Broker talking
     OneLine(view.status)
-    view.order = ns.FontString(view, 8, "LEFT")              -- how fresh his prices are
+    view.order = ns.FontString(view, 10, "LEFT")              -- how fresh his prices are
     view.order:SetPoint("TOPLEFT", view.status, "BOTTOMLEFT", 0, -2)
     view.order:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
     OneLine(view.order)
-    view.keptNote = ns.FontString(view, 8, "LEFT")           -- what is left out of the list, on a line of its own
+    view.keptNote = ns.FontString(view, 10, "LEFT")           -- what is left out of the list, on a line of its own
     view.keptNote:SetPoint("TOPLEFT", view.order, "BOTTOMLEFT", 0, -2)
     view.keptNote:SetTextColor(unpack(C.muted))
     OneLine(view.keptNote)
-    view.tabs = ns.FontString(view, 10, "RIGHT")              -- the pages, the one shown in gold
-    view.tabs:SetPoint("TOPRIGHT", view, "TOPRIGHT", -14, -12)
+    view.tabs = ns.FontString(view, 12, "RIGHT")              -- the pages, the one shown in gold
+    view.tabs:SetPoint("TOPRIGHT", view, "TOPRIGHT", -(SIDE + 4), -12)
     OneLine(view.tabs)
-    view.pageText = ns.FontString(view, 9, "RIGHT")
+    view.pageText = ns.FontString(view, 11, "RIGHT")
     view.pageText:SetPoint("TOPRIGHT", view.tabs, "BOTTOMRIGHT", 0, -4)
     view.pageText:SetTextColor(unpack(C.muted))
 
@@ -739,24 +922,24 @@ local function BuildView()
         r.mark:SetWidth(3)
         r.mark:SetColorTexture(0.44, 0.88, 0.42, 0.95)
         r.icon = r:CreateTexture(nil, "ARTWORK")
-        r.icon:SetSize(28, 28)
+        r.icon:SetSize(32, 32)
         r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
         r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-        r.name = ns.FontString(r, 10, "LEFT")
-        r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 8, 0)
-        r.why = ns.FontString(r, 8, "LEFT")
-        r.why:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 8, 0)
-        r.why:SetPoint("RIGHT", r, "RIGHT", -70, 0)
+        r.name = ns.FontString(r, 12, "LEFT")                 -- (its place and the row's height: Layout)
+        OneLine(r.name)
+        r.why = ns.FontString(r, 10, "LEFT")
+        r.why:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -70, 3)   -- (on the bottom line: "RIGHT" pulled it to the middle)
         if r.why.SetWordWrap then r.why:SetWordWrap(false) end
-        r.price = ns.FontString(r, 10, "RIGHT")
+        r.price = ns.FontString(r, 12, "RIGHT")
         r.price:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -3)
-        r.trend = ns.FontString(r, 8, "RIGHT")
+        r.trend = ns.FontString(r, 10, "RIGHT")
         r.trend:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -8, 3)
         -- point at a row to choose it (the pane follows); press it to post it
         r:SetScript("OnEnter", ns.Protect(function(self) if self.at then AP:Choose(self.at) end end))
         r:SetScript("OnClick", ns.Protect(function(self)
             if not self.at then return end
             if AP.index ~= self.at then AP:Choose(self.at)
+            elseif AP.mode == "exchange" then return              -- (the Exchange: its chips trade)
             elseif AP.mode == "mine" then AP:AskCancel()           -- (your auctions: it asks first)
             elseif AP.mode == "buy" then AP:Pad("PAD1")             -- (to buy: it asks first)
             elseif AP.sheet then AP:Post()                         -- (the post sheet open: it posts)
@@ -791,6 +974,16 @@ local function BuildView()
     view.buyAmount.glyph = "<>"
     view.bid = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)
     view.find = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)
+    view.xBuy = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)       -- the Exchange: buy a share,
+    view.xSell = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)      -- sell one,
+    view.xBook = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)      -- the lessons, or the houses again
+    view.xAmount = Chip(view.bar, "PADDRIGHT", function() AP:Pad("PADDRIGHT") end)   -- the trade sheet: how many,
+    view.xAmount.glyph = "<>"                                 -- (a right-click: one fewer, as the d-pad's left)
+    if view.xAmount.RegisterForClicks then view.xAmount:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
+    view.xAmount:SetScript("OnClick", ns.Protect(function(self, button)
+        if self.on then AP:Pad(button == "RightButton" and "PADDLEFT" or "PADDRIGHT") end
+    end))
+    view.xKind = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)      -- and which kind of trade
     view.amount = Chip(view.bar, "PADDRIGHT", function() AP:Amounts(1) end)   -- (d-pad left: one fewer)
     view.amount.glyph = "<>"                                  -- the d-pad, left and right, on every controller
     -- each page's actions, in their order along the bottom
@@ -801,37 +994,48 @@ local function BuildView()
         buy = { view.open, view.buyAmount, view.bid, view.find, view.pages, view.leave },
         sheet = { view.post, view.price, view.priceBig, view.sheetAmount, view.advised, view.duration, view.leave },
         book = { view.post, view.pages, view.leave },
+        exchange = { view.xBuy, view.xBook, view.scan, view.pages, view.leave },
+        xsheet = { view.xBuy, view.xAmount, view.xKind, view.leave },
     }
     view.allChips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
                       view.chartKind, view.pages, view.cancel, view.reread, view.leave, view.open, view.buyAmount,
-                      view.bid, view.find, view.price, view.priceBig, view.sheetAmount, view.advised }
+                      view.bid, view.find, view.price, view.priceBig, view.sheetAmount, view.advised, view.xBuy,
+                      view.xSell, view.xBook, view.xAmount, view.xKind }
     view.chips = AP.CHIPS.sell
     -- the tape, over the actions: what it shows at its left, the prices running by beside it
-    view.tapeLabel = ns.FontString(view, 8, "LEFT")
+    view.tapeLabel = ns.FontString(view, 10, "LEFT")
     view.tapeLabel:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
     view.tapeLabel:SetText(L["Since your last visit"])
     OneLine(view.tapeLabel)
     view.tape = CreateFrame("Frame", nil, view)
     view.tape:SetHeight(TAPE_H)
     if view.tape.SetClipsChildren and pcall(view.tape.SetClipsChildren, view.tape, true) then view.tape.clips = true end
-    view.tape.text = ns.FontString(view.tape, 9, "LEFT")
+    view.tape.text = ns.FontString(view.tape, 11, "LEFT")
     view.tape.text:SetPoint("LEFT", view.tape, "LEFT", 0, 0)
     view.tape.text:SetTextColor(unpack(C.text))
     OneLine(view.tape.text)
-    view.tape.one = ns.FontString(view.tape, 9, "LEFT")       -- never seen: measures one round of the tape
+    view.tape.one = ns.FontString(view.tape, 11, "LEFT")       -- never seen: measures one round of the tape
     view.tape.one:SetPoint("LEFT", view.tape, "LEFT", 0, 0)
     view.tape.one:SetAlpha(0)
     OneLine(view.tape.one)
     view.tapeLabel:Hide(); view.tape:Hide()
-    view.empty = ns.FontString(view, 10, "CENTER")
+    view.empty = ns.FontString(view, 12, "CENTER")
     view.empty:SetPoint("CENTER", view, "CENTER", 0, 10)
     view.empty:SetTextColor(unpack(C.muted))
     view.empty:SetText(L["Nothing in your bags can be sold here."])
     view.empty:Hide()
-    if Shop then Shop.Build(view, view.keptNote) end           -- the Buy page's search box, over its own line
+    if Shop then                                             -- the Buy page's search box, on the note's line
+        view.searchAt = CreateFrame("Frame", nil, view)
+        view.searchAt:SetSize(1, 1)
+        view.searchAt:SetPoint("TOPLEFT", view.order, "BOTTOMLEFT", 0, -3)
+        Shop.Build(view, view.searchAt)
+    end
 
     -- the controller: its buttons are bound to the Market while it is up (ns.PadKeys); the rest stay the game's
-    AP.keys = ns.PadKeys("Market", AP.KEYS, function(key) AP:Pad(key) end, function() AP:HideView() end)
+    AP.keys = ns.PadKeys("Market", AP.KEYS, function(key)
+        if AP.WATCHED[key] then AP:Key(key, "binding") else AP:Pad(key) end
+    end, function() AP:HideView() end)
+    view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway() end))
     view:SetScript("OnHide", ns.Protect(function()
         AP.keys:Set(false)
         AP.Tip(nil)                                          -- (its tooltip goes with it)
@@ -842,7 +1046,7 @@ end
 
 -- The pane beside the house: the chosen item's prices. It only shows; nothing in it takes a press.
 local function BuildPane()
-    pane = CreateFrame("Frame", "ControllerCamHUD_MarketPane", UIParent)
+    pane = CreateFrame("Frame", "ControllerCamHUD_MarketPane", view or UIParent)   -- (in the Market, over it)
     pane:SetSize(PANE_W, PANE_H)
     pane:SetFrameStrata("DIALOG")
     pane:EnableMouse(false)
@@ -851,11 +1055,11 @@ local function BuildPane()
     pane.icon:SetSize(30, 30)
     pane.icon:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -12)
     pane.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-    pane.title = ns.FontString(pane, 12, "LEFT")
+    pane.title = ns.FontString(pane, 14, "LEFT")
     pane.title:SetPoint("TOPLEFT", pane.icon, "TOPRIGHT", 8, -1)
     pane.title:SetWidth(PANE_W - 62)
     if pane.title.SetWordWrap then pane.title:SetWordWrap(false) end
-    pane.best = ns.FontString(pane, 9, "LEFT")               -- under the name, two lines at most
+    pane.best = ns.FontString(pane, 11, "LEFT")               -- under the name, two lines at most
     pane.best:SetPoint("TOPLEFT", pane.title, "BOTTOMLEFT", 0, -2)
     pane.best:SetWidth(PANE_W - 62)
     pane.best:SetJustifyH("LEFT")
@@ -883,11 +1087,11 @@ local function BuildPane()
     pane.chart.vendor:SetHeight(1)
     pane.chart.vendor:SetColorTexture(0.98, 0.62, 0.22, 0.9)
     pane.chart.vendor:Hide()
-    pane.chart.vendorTag = ns.FontString(pane.chart, 7, "LEFT")
+    pane.chart.vendorTag = ns.FontString(pane.chart, 9, "LEFT")
     pane.chart.vendorTag:SetTextColor(0.98, 0.62, 0.22)
     OneLine(pane.chart.vendorTag)
     pane.chart.vendorTag:Hide()
-    pane.chart.empty = ns.FontString(pane.chart, 8, "CENTER")
+    pane.chart.empty = ns.FontString(pane.chart, 10, "CENTER")
     pane.chart.empty:SetPoint("TOP", pane.chart, "TOP", 0, -4)
     pane.chart.empty:SetWidth(cw - 20)
     pane.chart.empty:SetTextColor(unpack(C.muted))
@@ -900,28 +1104,28 @@ local function BuildPane()
         g:SetColorTexture(1, 1, 1, 0.09)
         g:Hide()
         pane.chart.grid[i] = g
-        local fs = ns.FontString(pane.chart, 7, "RIGHT")
+        local fs = ns.FontString(pane.chart, 9, "RIGHT")
         fs:SetTextColor(unpack(C.muted))
         OneLine(fs)
         fs:Hide()
         pane.chart[name] = fs
     end
-    pane.chart.tag = ns.FontString(pane.chart, 8, "RIGHT")
+    pane.chart.tag = ns.FontString(pane.chart, 10, "RIGHT")
     OneLine(pane.chart.tag)
     pane.chart.tag:Hide()
-    pane.caption =ns.FontString(pane, 8, "LEFT")            -- what the chart shows
+    pane.caption = ns.FontString(pane, 10, "LEFT")            -- what the chart shows
     pane.caption:SetPoint("TOPLEFT", pane.chart, "BOTTOMLEFT", 0, -3)
     pane.caption:SetWidth(cw)
     pane.caption:SetTextColor(unpack(C.muted))
     OneLine(pane.caption)
-    pane.facts = ns.FontString(pane, 9, "LEFT")
+    pane.facts = ns.FontString(pane, 11, "LEFT")
     pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
     pane.facts:SetWidth(cw)
     pane.facts:SetJustifyH("LEFT")
-    pane.table = ns.Block(pane, { size = 9 })               -- an auction's or a bid's facts, a row each
+    pane.table = ns.Block(pane, { size = 11 })               -- an auction's or a bid's facts, a row each
     pane.table:SetPoint("TOPLEFT", pane.facts, "BOTTOMLEFT", 0, -8)
     pane.table:Hide()
-    pane.why = ns.FontString(pane, 9, "LEFT")
+    pane.why = ns.FontString(pane, 11, "LEFT")
     pane.why:SetPoint("TOPLEFT", pane.facts, "BOTTOMLEFT", 0, -8)
     pane.why:SetWidth(cw)
     pane.why:SetJustifyH("LEFT")
@@ -952,7 +1156,7 @@ local function BuildTab(house)
     tab.edge:SetPoint("BOTTOMLEFT", tab, "BOTTOMLEFT", 0, 0)
     tab.edge:SetPoint("BOTTOMRIGHT", tab, "BOTTOMRIGHT", 0, 0)
     tab.edge:SetHeight(2)
-    tab.label = ns.FontString(tab, 10, "CENTER")
+    tab.label = ns.FontString(tab, 12, "CENTER")
     tab.label:SetPoint("CENTER", tab, "CENTER", 0, 0)
     tab:SetScript("OnClick", ns.Protect(function() AP:Toggle() end))
     local last = LastTab(house)
@@ -1093,7 +1297,8 @@ AP.Short = Short
 
 -- Down the right side: the highest and the lowest price shown, each level with a faint line across, and the
 -- last price at its own height in the colour of its last move. A label the last price would sit on gives way.
-local function Axis(chart, Y, lo, hi, last, colour)
+local function Axis(chart, Y, lo, hi, last, colour, fmt)
+    fmt = fmt or Short
     local yl = Y(last)
     for i, at in ipairs({ { "hi", hi }, { "lo", lo } }) do
         local fs, g, y = chart[at[1]], chart.grid[i], Y(at[2])
@@ -1103,12 +1308,12 @@ local function Axis(chart, Y, lo, hi, last, colour)
         g:Show()
         fs:ClearAllPoints()
         fs:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, y)
-        fs:SetText(Short(at[2]))
+        fs:SetText(fmt(at[2]))
         if math.abs(y - yl) < 10 then fs:Hide() else fs:Show() end
     end
     chart.tag:ClearAllPoints()
     chart.tag:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, yl)
-    chart.tag:SetText(Short(last))
+    chart.tag:SetText(fmt(last))
     chart.tag:SetTextColor(colour[1], colour[2], colour[3])
     chart.tag:Show()
 end
@@ -1157,9 +1362,11 @@ local function Candles(chart, id, usual)
     Axis(chart, Y, lo, hi, last, lastColour)
 end
 
-local function Chart(id)
+-- series (the Exchange): a house's prices, { { d, p } }, drawn as a line in their own numbers, with no usual
+-- price and no vendor
+local function Chart(id, series)
     local chart = pane.chart
-    local h = ns.Market.History(id)
+    local h = series or ns.Market.History(id)
     local today = ns.Market.Today()
     local top = 0
     for _, e in ipairs(h) do if e.p > top then top = e.p end end
@@ -1171,12 +1378,13 @@ local function Chart(id)
     chart.hi:Hide(); chart.lo:Hide(); chart.tag:Hide()
     chart.usual:Hide()
     chart.vendor:Hide(); chart.vendorTag:Hide()
-    pane.caption:SetText(ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"]
+    pane.caption:SetText((series and L["30 days, each day you read the house: green up, red down"])
+        or (ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"])
         or L["30 days, the day's lowest: green up, red down"])
     if top == 0 then chart.empty:SetText(L["No price history yet: read the auction house on a few days."]); chart.empty:Show(); return end
     chart.empty:Hide()
-    local usual = ns.Market.Usual(id, 7)
-    if ns.db.ahCandles then Candles(chart, id, usual); return end
+    local usual = not series and ns.Market.Usual(id, 7) or nil
+    if ns.db.ahCandles and not series then Candles(chart, id, usual); return end
     if LinePiece(chart, 1) then                               -- a line, where this game draws lines
         local w = PlotWidth(chart)
         local points, lo, hi = {}, math.huge, 0
@@ -1192,7 +1400,7 @@ local function Chart(id)
             chart.empty:Show()
             return
         end
-        local vendor = NearVendor(id, lo)
+        local vendor = not series and NearVendor(id, lo) or nil
         local low, high = Span(lo, hi, usual, vendor)
         local function Y(v) return chart.height * (v - low) / (high - low) end
         table.sort(points, function(a, b) return a.x < b.x end)
@@ -1218,13 +1426,13 @@ local function Chart(id)
                 end
             end
         end
-        if #points == 1 then
+        if #points == 1 and not series then
             chart.empty:SetText(L["One day of prices so far: the line grows each day you visit the auction house."])
             chart.empty:Show()
         end
         if usual then Level(chart, Y(usual)) end
         VendorLine(chart, Y(vendor or 0), vendor)
-        Axis(chart, Y, lo, hi, points[#points].p, lastColour)
+        Axis(chart, Y, lo, hi, points[#points].p, lastColour, series and ns.Exchange.Fmt)
         return
     end
     local last                                                -- bars, where it does not
@@ -1328,7 +1536,7 @@ local function ShowPane(e)
     if not (e and view and view:IsShown()) then pane:Hide(); return end
     local M = ns.Market
     pane:ClearAllPoints()
-    pane:SetPoint("TOPLEFT", view, "TOPRIGHT", 6, 0)
+    pane:SetPoint("TOPRIGHT", view, "TOPRIGHT", -10, -10)
     local name, q = ItemName(e)
     pane.icon:SetTexture(Icon(e))
     pane.title:SetText(name)
@@ -1339,6 +1547,12 @@ local function ShowPane(e)
     local head = 12 + math.max(30, TextH(pane.title) + 2 + TextH(pane.best, 1))
     pane.chart:ClearAllPoints()
     pane.chart:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+    pane.chart:Show(); pane.caption:Show(); pane.facts:Show()   -- (a lesson of the Exchange hides them)
+    pane.best:ClearAllPoints()
+    pane.best:SetPoint("TOPLEFT", pane.title, "BOTTOMLEFT", 0, -2)
+    pane.facts:ClearAllPoints()
+    pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
+    if pane.big then pane.big:Hide() end
     Chart(e.id)
     local facts = AP.Facts(e)
     pane.facts:SetText(table.concat(facts, "\n"))
@@ -1383,6 +1597,263 @@ local function ShowPane(e)
     pane:SetHeight(math.floor(head + 8 + pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6 + TextH(pane.facts, #facts) + 8
         + (rows and (table_ + 8) or 0) + TextH(pane.why, Lines(why)) + 14 + 0.5))
     pane:Show()
+end
+
+-- The Exchange's pane, beside its list:
+--   your account: what you are worth, large, and today's change; a line of your worth by day; what is in chits,
+--   shares, shorts and puts; how you do against the whole market; whether shorts and puts are open to you.
+--   a house or the coin: its trader, its prices, its numbers, what the trader says and what you carry of its goods
+--   that sells well now. With the trade sheet open, the trade in a table (what it costs, the cut, your chits after,
+--   the most it can lose) and what the trade means, in words.
+--   a lesson from the Broker's book: its words only.
+local BOOK, PURSE = "Interface\\Icons\\INV_Misc_Book_09", "Interface\\Icons\\INV_Misc_Coin_01"
+local AMBER = "|cffffb84d"                                  -- the board's prices, as an old quote screen showed them
+local function HowName(how)
+    local names = { buy = L["Buy"], sell = L["Sell"], short = L["Sell short"], cover = L["Buy back"],
+                    put = L["Put at today's price"], putlow = L["Put a tenth under"] }
+    return names[how] or how
+end
+AP.HowName = HowName
+
+-- The trade sheet's table: { { label, value, kind } }, and what the trade means
+function AP.TradeRows(t)
+    local X = ns.Exchange
+    local q = X.Quote(t.how, t.key, t.n)
+    local rows = { { L["Trade"], HowName(t.how) .. "  x" .. (q.n or t.n) } }   -- (the price each: on the line above)
+    if q.price then
+        if q.strike then
+            rows[#rows + 1] = { L["Each put costs"], X.Fmt(q.each) }
+            rows[#rows + 1] = { L["You may sell at"], X.Fmt(q.strike) }   -- (how long, and the most it loses: in words)
+        end
+        rows[#rows + 1] = { L["The cut"], X.Chits(q.cut), "muted" }
+        if q.set then rows[#rows + 1] = { L["Set aside"], X.Chits(q.set) } end
+        if q.cost >= 0 then rows[#rows + 1] = { L["It costs"], X.Chits(q.cost) }
+        else rows[#rows + 1] = { L["You get"], X.Chits(-q.cost), "good" } end
+        if q.gain then rows[#rows + 1] = { L["Gain or loss"], X.GainText(q.gain) } end
+        rows[#rows + 1] = { L["Chits after"], X.Chits(q.after), q.after < 0 and "bad" or nil }
+        if t.how == "short" then rows[#rows + 1] = { L["The most you can lose"], L["no limit"], "bad" }
+        elseif q.worst and not q.strike then rows[#rows + 1] = { L["The most you can lose"], X.Chits(q.worst), "warn" } end
+    end
+    local words = {
+        buy = L["You own them from now on: their worth follows the price."],
+        sell = L["You get today's price, less the cut."],
+        short = L["You sell borrowed shares now and must buy them back later. If the price rises, there is no limit to what you can lose; the Broker buys them back for you if your loss nears what you set aside."],
+        cover = L["You buy back the shares you owe. What you set aside comes back to you."],
+    }
+    local why = words[t.how]
+    if q.strike then
+        why = L["For %d days of prices you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now."]:format(X.PUT_DAYS, q.n, X.Fmt(q.strike))
+    end
+    if q.why then why = RED .. q.why .. "|r\n" .. GREY .. why .. "|r" end
+    return ns.Rows(rows), why
+end
+
+local function Big()
+    if not pane.big then
+        pane.big = ns.FontString(pane, 22, "LEFT")
+        pane.big:SetTextColor(1, 1, 1)
+        OneLine(pane.big)
+    end
+    return pane.big
+end
+
+local function ShowHousePane(e)
+    if not pane then BuildPane() end
+    if not (e and view and view:IsShown()) then pane:Hide(); return end
+    local X = ns.Exchange
+    pane:ClearAllPoints()
+    pane:SetPoint("TOPRIGHT", view, "TOPRIGHT", -10, -10)
+    pane.table:Set({}, pane.chart:GetWidth())
+    pane.title:SetTextColor(1, 0.82, 0.32)
+    local big = Big()
+    big:Hide()
+    if e.lesson then
+        pane.icon:SetTexture(BOOK)
+        pane.title:SetText(e.lesson.title)
+        pane.best:SetText("")
+        pane.chart:Hide(); pane.caption:Hide(); pane.facts:Hide()
+        local head = 12 + math.max(30, TextH(pane.title) + 2)
+        local why = X.LessonText(e.lesson)
+        pane.why:SetText(why)
+        pane.why:ClearAllPoints()
+        pane.why:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+        pane:SetHeight(math.floor(head + 8 + TextH(pane.why, Lines(why)) + 14 + 0.5))
+        pane:Show()
+        return
+    end
+    local facts, said, rows, series = {}, {}, nil, {}
+    local bigH = 0
+    if e.account then                                        -- your account
+        pane.icon:SetTexture(PURSE)
+        pane.title:SetText(L["Your account"])
+        big:ClearAllPoints()
+        big:SetPoint("TOPLEFT", pane.title, "BOTTOMLEFT", 0, -4)
+        big:SetText(X.Chits(X.Worth()))
+        big:Show()
+        bigH = TextH(big) + 4
+        local share, gain = X.WorthChange()
+        pane.best:ClearAllPoints()
+        pane.best:SetPoint("TOPLEFT", big, "BOTTOMLEFT", 0, -2)
+        pane.best:SetText(share and L["%s (%s) since your last day of prices"]:format(X.GainText(gain), X.ShareText(share))
+            or (GREY .. L["Your worth by day starts today."] .. "|r"))
+        for i, w in ipairs(X.DB().worth) do series[i] = { d = w.d, p = w.v } end
+        local db = X.DB()
+        local inShares, inShorts, inPuts = 0, 0, 0
+        for key, held in pairs(db.held) do inShares = inShares + held.n * (X.Price(key) or 0) end
+        for key in pairs(db.shorts) do inShorts = inShorts + X.ShortWorth(key) end
+        for _, p in ipairs(db.puts) do inPuts = inPuts + X.PutWorth(p) end
+        facts[#facts + 1] = L["To spend"] .. " " .. X.Chits(db.chits)
+        facts[#facts + 1] = L["In shares and coins"] .. " " .. X.Chits(inShares)
+        if next(db.shorts) then facts[#facts + 1] = L["In shorts"] .. " " .. X.Chits(inShorts) end
+        if #db.puts > 0 then facts[#facts + 1] = L["In puts, if used now"] .. " " .. X.Chits(inPuts) end
+        local you, market = X.Score()
+        if you then facts[#facts + 1] = L["Since you started: you %s, the whole market %s"]:format(X.ShareText(you), X.ShareText(market)) end
+        facts[#facts + 1] = X.Unlocked() and (GREEN .. L["Short selling and puts are open to you."] .. "|r")
+            or (GREY .. L["Short selling and puts open once you know the basics: %d of %d lessons."]:format(X.Basics(), X.UNLOCK) .. "|r")
+    else                                                     -- a house or the coin
+        local h = e.x
+        pane.icon:SetTexture(Icon({ id = h.icon }))
+        pane.title:SetText(h.name)
+        pane.best:ClearAllPoints()
+        pane.best:SetPoint("TOPLEFT", pane.title, "BOTTOMLEFT", 0, -2)
+        pane.best:SetText(GREY .. h.trader .. ", " .. h.race .. "  ·  " .. X.SIDES[h.side] .. "  ·  " .. h.goods .. "|r")
+        for i, c in ipairs(X.Closes(h.key)) do series[i] = { d = c.d, p = c.v } end
+        local v = X.Price(h.key)
+        local t = AP.xsheet and AP.xsheet.key == h.key and AP.xsheet or nil
+        local share, goods = X.Change(h.key)
+        if v then
+            facts[#facts + 1] = L["Price"] .. " " .. AMBER .. X.Fmt(v) .. "|r   " .. X.ShareText(share)
+                .. ((share and not h.coin) and (GREY .. "   " .. L["on %d goods"]:format(goods) .. "|r") or "")
+        end
+        if t then                                            -- the trade sheet
+            local why
+            rows, why = AP.TradeRows(t)
+            said[#said + 1] = why
+        else
+            facts[#facts + 1] = GREY .. X.Temper(h) .. "|r"
+            local n, paid = X.Held(h.key)
+            if n > 0 then
+                facts[#facts + 1] = L["You hold %d, paid %s, worth %s now."]:format(n, X.Chits(paid), X.Chits(n * (v or 0)))
+            end
+            local s = X.Short(h.key)
+            if s then
+                facts[#facts + 1] = L["You are short %d, set aside %s; buying back now: %s."]:format(s.n, X.Chits(s.set),
+                    X.GainText(s.at - s.n * (v or 0)))
+            end
+            local line = X.Headline(h.key)
+            if line then said[#said + 1] = line .. GREY .. "  - " .. h.trader .. "|r" end
+            if h.coin then said[#said + 1] = GREY .. L["The Broker: ask what stands behind it. Here, nothing but a murloc."] .. "|r" end
+            for _, hot in ipairs(X.Hot(h.key)) do said[#said + 1] = hot end
+        end
+    end
+    local head = 12 + math.max(30, TextH(pane.title) + 2 + bigH + TextH(pane.best, 1))
+    pane.chart:ClearAllPoints()
+    pane.chart:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+    pane.facts:ClearAllPoints()
+    local chartH = 0
+    if rows then                                             -- the trade sheet takes the chart's place
+        pane.chart:Hide(); pane.caption:Hide()
+        pane.facts:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+    else
+        pane.chart:Show(); pane.caption:Show()
+        pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
+        Chart(nil, series)
+        if e.account then pane.caption:SetText(L["Your worth, each day you read the house: green up, red down"]) end
+        chartH = pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6
+    end
+    pane.facts:SetText(table.concat(facts, "\n"))
+    if #facts > 0 then pane.facts:Show() else pane.facts:Hide() end
+    local table_ = pane.table:Set(rows and { rows } or {}, pane.chart:GetWidth())
+    local why = table.concat(said, "\n")
+    pane.why:SetText(why)
+    pane.why:ClearAllPoints()
+    pane.why:SetPoint("TOPLEFT", rows and pane.table or pane.facts, "BOTTOMLEFT", 0, -8)
+    pane:SetHeight(math.floor(head + 8 + chartH
+        + TextH(pane.facts, math.max(1, #facts)) + 8 + (rows and (table_ + 8) or 0)
+        + (#said > 0 and TextH(pane.why, Lines(why)) or 0) + 14 + 0.5))
+    pane:Show()
+end
+
+-- A row of the Exchange: your account (what you are worth, today's change); something you hold (shares, a short,
+-- a put: what it is worth now and what it gained or lost); a house or the coin on the board (its trader and goods,
+-- its price in amber and its last move); or a lesson (and what the wider world calls it). The green bar: yours.
+local function HouseRow(r, e)
+    local X = ns.Exchange
+    r.icon:SetAlpha(1)
+    r.name:SetTextColor(unpack(C.text))
+    r.mark:Hide()
+    if e.lesson then
+        r.icon:SetTexture(BOOK)
+        r.name:SetText(e.lesson.title)
+        r.name:SetTextColor(1, 0.82, 0.32)
+        r.why:SetText(GREY .. L["In the wider world: %s."]:format(e.lesson.world) .. "|r")
+        r.price:SetText("")
+        r.trend:SetText("")
+        return
+    end
+    if e.account then
+        local share, gain = X.WorthChange()
+        r.icon:SetTexture(PURSE)
+        r.name:SetText(L["Your account"])
+        r.name:SetTextColor(1, 0.82, 0.32)
+        r.why:SetText(GREY .. L["%s to spend"]:format(X.Chits(X.DB().chits)) .. "|r")
+        r.price:SetText("|cffffffff" .. X.Chits(X.Worth()) .. "|r")
+        r.trend:SetText(share and (X.GainText(gain) .. " " .. X.ShareText(share)) or "")
+        return
+    end
+    local h = e.x
+    local v = X.Price(h.key) or 0
+    r.icon:SetTexture(Icon({ id = h.icon }))
+    if e.holding then
+        r.mark:Show()
+        if e.holding == "shares" then
+            local n, paid = X.Held(h.key)
+            r.name:SetText(h.name)
+            r.why:SetText(GREY .. L["%d shares, paid %s"]:format(n, X.Chits(paid)) .. "|r")
+            r.price:SetText(X.Chits(n * v))
+            r.trend:SetText(X.GainText(n * v - paid))
+        elseif e.holding == "short" then
+            local s = X.Short(h.key)
+            r.name:SetText(L["Short: %s"]:format(h.name))
+            r.why:SetText(GREY .. L["%d shares owed, %s set aside"]:format(s.n, X.Chits(s.set)) .. "|r")
+            r.price:SetText(X.Chits(X.ShortWorth(h.key)))
+            r.trend:SetText(X.GainText(s.at - s.n * v))
+        else
+            local p = e.put
+            r.name:SetText(L["Put: %s"]:format(h.name))
+            r.why:SetText(GREY .. L["%d shares at %s, %d days of prices left"]:format(p.n, X.Fmt(p.strike), p.left) .. "|r")
+            r.price:SetText(X.Chits(X.PutWorth(p)))
+            r.trend:SetText(X.GainText(X.PutWorth(p) - p.paid))
+        end
+        return
+    end
+    r.name:SetText(h.name)
+    r.why:SetText(GREY .. h.trader .. ", " .. h.race .. "  ·  " .. X.SIDES[h.side] .. "  ·  " .. h.goods .. "|r")
+    local price = X.Price(h.key)
+    r.price:SetText(price and (AMBER .. X.Fmt(price) .. "|r") or (GREY .. L["no data"] .. "|r"))
+    r.trend:SetText(price and X.ShareText((X.Change(h.key))) or "")
+end
+
+-- The Exchange's actions along the bottom: on the page, trade (or use a put) and the lessons; in the trade sheet,
+-- the trade itself with what it costs, how many, the kind of trade, and back
+function AP.ExchangeChips(chosen)
+    local X, t = ns.Exchange, AP.xsheet
+    if t then
+        view.chips = AP.CHIPS.xsheet
+        local q = X.Quote(t.how, t.key, t.n)
+        ChipSays(view.xBuy, L["Confirm: %s"]:format(X.Chits(math.abs(q.cost or 0))), not q.why)
+        ChipSays(view.xAmount, L["How many"])
+        ChipSays(view.xKind, L["Kind of trade"])
+        view.status:SetText(L["Trading %s: choose the kind of trade and how many, then confirm."]:format(X.BY[t.key].name))
+        return
+    end
+    view.chips = AP.CHIPS.exchange
+    if chosen and chosen.put then
+        ChipSays(view.xBuy, L["Use the put"], X.PutWorth(chosen.put) > 0)
+    else
+        ChipSays(view.xBuy, L["Trade"], chosen ~= nil and chosen.x ~= nil and X.Price(chosen.x.key) ~= nil)
+    end
+    ChipSays(view.xBook, AP.lessons and L["Houses"] or L["Lessons"])
 end
 
 -- The Broker's header, in his own words: what is worth selling here (best on top), how fresh his prices are,
@@ -1455,19 +1926,18 @@ local function Measure(frame, what, else_)
     return else_
 end
 
--- Where the item's tooltip goes, with the pane (its chart) beside the Market: right of the pane, or under it;
--- with room for neither, left of the Market. Never over the pane. -> point, frame, its point, x, y
+-- Where the item's tooltip goes, with the pane (its chart) in the Market's right column: right of the Market or
+-- left of it where the screen has room; else in the column, under the pane. Never over the pane or the list.
+-- -> point, frame, its point, x, y
 AP.TIP_W, AP.TIP_H = 300, 200
 function AP.TipPlace(wide, tall)
     local w = Measure(UIParent, "GetWidth", 0)
-    local right, left, top = Measure(view, "GetRight"), Measure(view, "GetLeft"), Measure(view, "GetTop")
+    local right, left = Measure(view, "GetRight"), Measure(view, "GetLeft")
     local beside = (pane and pane:IsShown()) and pane or nil
-    local edge = right and (right + (beside and (6 + PANE_W) or 0))
-    local under = beside and top and (top - Measure(beside, "GetHeight", PANE_H))
-    if edge and w - edge >= wide + 8 then return "TOPLEFT", beside or view, "TOPRIGHT", 8, 0 end
-    if under and under >= tall + 6 then return "TOPLEFT", beside, "BOTTOMLEFT", 0, -6 end
+    if right and w - right >= wide + 8 then return "TOPLEFT", view, "TOPRIGHT", 8, 0 end
     if left and left >= wide + 8 then return "TOPRIGHT", view, "TOPLEFT", -8, 0 end
-    return "TOPLEFT", beside or view, "BOTTOMLEFT", 0, -6
+    if beside then return "TOPLEFT", beside, "BOTTOMLEFT", 0, -6 end
+    return "TOPRIGHT", view, "TOPRIGHT", -10, -10              -- (where the pane would be)
 end
 
 -- The chosen item's own tooltip, beside the Market: what the game says of it (stats, use, vendor price...), on a
@@ -1530,7 +2000,7 @@ local function RunTape(text, foot)
     label:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", 12, foot + 3)
     t:ClearAllPoints()
     t:SetPoint("BOTTOMLEFT", label, "BOTTOMRIGHT", 10, -3)
-    t:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -12, foot)
+    t:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -(SIDE + 2), foot)
     label:Show(); t:Show()
     local calm = ns.Calm and ns.Calm()
     if t.said == text and t.calm == calm then return end      -- the same prices: it runs on from where it was
@@ -1559,13 +2029,23 @@ local function RunTape(text, foot)
     end
 end
 
+-- Drawn again once where the actions came out on more lines (or fewer) than the rows were fitted to
 function AP:Refresh()
+    local per = self.perPage
+    self:Draw()
+    FitRows()
+    if self.perPage ~= per and view and view:IsShown() then self:Draw() end
+end
+
+function AP:Draw()
     if not view or not view:IsShown() then return end
     local M = ns.Market
     local list, hidden
     local mode = AP.mode or "sell"
+    if mode == "exchange" and not (ns.db.ahExchange and ns.Exchange) then mode = "sell"; AP.mode = mode end
     AP.book = mode == "book" or nil
-    if mode == "book" then list, hidden = AP.Book(), 0
+    if mode == "exchange" then list, hidden = AP.lessons and ns.Exchange.Book() or ns.Exchange.List(), 0
+    elseif mode == "book" then list, hidden = AP.Book(), 0
     elseif mode == "mine" then list, hidden = AP.Mine(), 0
     elseif mode == "buy" then list, hidden = ns.AuctionShop.List(), 0
     else list, hidden = AP.Sellable() end
@@ -1577,6 +2057,7 @@ function AP:Refresh()
     AP.index = math.max(1, math.min(AP.index, math.max(1, #list)))
     local chosen = list[AP.index]
     AP.chosen, AP.selected = chosen, chosen and (chosen.key or chosen.id) or nil
+    if chosen and chosen.x then ns.Exchange.Chose(chosen.x.key) end     -- (a thin day: its lesson)
     if AP.sheet and not (chosen and chosen.id == AP.sheet.id and chosen.count > 0 and (mode == "sell" or mode == "book")) then
         AP.sheet = nil                                       -- (what it was for is gone, or another page is shown)
     end
@@ -1586,7 +2067,11 @@ function AP:Refresh()
         chosen.chance, chosen.odds = M.SellChance(chosen.id, chosen.price)
     end
     view.chips = AP.sheet and AP.CHIPS.sheet or AP.CHIPS[mode]
+    view.tabs:SetWidth(0)
     view.tabs:SetText(AP.TabsText(mode))
+    view.tabsWide = view.tabs.GetStringWidth and tonumber(view.tabs:GetStringWidth()) or nil
+    FitMotto()
+    FitRows()                                                -- (the actions as last laid out)
     local per = AP.perPage
     local pages = math.max(1, math.ceil(#list / per))
     AP.page = math.ceil(AP.index / per)
@@ -1596,11 +2081,24 @@ function AP:Refresh()
     local read = ns.db.auctionReadAt or 0
     local Shop = ns.AuctionShop
     view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long; A posts it."]:format(ItemName(chosen)))
+        or (mode == "exchange" and ns.Exchange.Says())
         or (mode == "book" and AP.BookSays(list)) or (mode == "mine" and AP.MineSays(list))
         or (mode == "buy" and Shop.Says(list)) or AP.Sales(worth, #list - worth, #list))
     view.order:SetText(AP.Board(seen, read))
-    view.keptNote:SetText((mode == "sell" and AP.Kept(hidden)) or (mode == "buy" and Shop.Where()) or "")
-    view.empty:SetText((mode == "book" and L["Nothing posted from here yet."])
+    -- the Buy page's search box on the note's line, where you are beside it
+    local search = Shop and Shop.Bar and Shop.Bar(mode == "buy")
+    view.keptNote:ClearAllPoints()
+    if search then
+        view.keptNote:SetPoint("LEFT", search, "RIGHT", 10, 0)
+        view.keptNote:SetWidth(math.max(80, (AP.noteWide or 400) - Shop.BOX_W - 10))
+    else
+        view.keptNote:SetPoint("TOPLEFT", view.order, "BOTTOMLEFT", 0, -2)
+        view.keptNote:SetWidth(AP.noteWide or 400)
+    end
+    view.keptNote:SetText((mode == "sell" and AP.Kept(hidden)) or (mode == "buy" and Shop.Where())
+        or (mode == "exchange" and (GREY .. L["Play money only: chits buy nothing outside this board."] .. "|r")) or "")
+    view.empty:SetText((mode == "exchange" and L["No lessons yet: they come as you trade."])
+        or (mode == "book" and L["Nothing posted from here yet."])
         or (mode == "mine" and L["None of yours are up, and you have no bids."]) or (mode == "buy" and "")
         or L["Nothing in your bags can be sold here."])
     if mode == "buy" then Shop.More(AP.index) end           -- (near the end of what was found: more of it)
@@ -1609,17 +2107,25 @@ function AP:Refresh()
         AP.bagIds = {}
         if mode == "sell" then for i, e in ipairs(list) do AP.bagIds[i] = e.id end end
     end
-    local tapeKey = table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
+    local exchange = mode == "exchange"                       -- (the Exchange: its houses run by instead)
+    local tapeKey = (exchange and "x|" or "") .. table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
     if tapeKey ~= AP.tapeKey then
         AP.tapeKey = tapeKey
-        AP.tapeText = ns.db.ahTicker and AP.TapeText(AP.Tape(AP.bagIds)) or ""
+        AP.tapeText = ns.db.ahTicker and (exchange and ns.Exchange.TapeText() or AP.TapeText(AP.Tape(AP.bagIds))) or ""
     end
     view.pageText:SetText(pages > 1 and ("%d / %d"):format(AP.page, pages) or "")
+    local pageW = view.pageText.GetStringWidth and tonumber(view.pageText:GetStringWidth()) or 0
+    view.status:SetWidth(math.max(100, (AP.noteWide or 400) - math.max(60, pageW + 12)))
     for i, r in ipairs(AP.rows) do
         local at = (AP.page - 1) * per + i
         local e = i <= per and list[at] or nil
         r.entry, r.at = e, e and at or nil
-        if e then
+        if e and (e.x or e.lesson or e.account) then           -- the Exchange: your account, a house, a lesson
+            HouseRow(r, e)
+            NameRoom(r)
+            if at == AP.index then r.hl:Show() else r.hl:Hide() end
+            r:Show()
+        elseif e then
             local name, q = ItemName(e)
             r.icon:SetTexture(Icon(e))
             r.name:SetText(name .. (e.count > 0 and (GREY .. " x" .. e.count .. "|r") or ""))
@@ -1645,6 +2151,7 @@ function AP:Refresh()
                     or (GREY .. L["no data"] .. "|r"))
                 r.trend:SetText(TrendText(e.trend))
             end
+            NameRoom(r)
             if good then r.mark:Show() else r.mark:Hide() end
             r.icon:SetAlpha(good and 1 or 0.6)
             if at == AP.index then r.hl:Show() else r.hl:Hide() end
@@ -1666,6 +2173,15 @@ function AP:Refresh()
     ChipSays(view.cancel, L["Cancel auction"], chosen ~= nil and AP.CanCancel(chosen))
     ChipSays(view.reread, L["Read again"])
     if mode == "buy" then AP.ShopChips(chosen) end
+    if exchange then                                         -- the Exchange: trade, the lessons; or the trade sheet
+        AP.ExchangeChips(chosen)
+        if AP.said then view.status:SetText(RED .. AP.said .. "|r"); AP.said = nil end
+        if chosen then view.empty:Hide() else view.empty:Show() end
+        RunTape(AP.tapeText or "", 8 + LayoutBar(view.bar, view.chips) + 5)
+        ShowHousePane(chosen)
+        AP.Tip(nil)
+        return
+    end
     if not chosen then
         view.empty:Show()
         ChipSays(view.post, L["Post"], false)
@@ -2099,20 +2615,57 @@ function AP:Amounts(way)
     self:Refresh()
 end
 
--- The pages: the one `way` (1 or -1) from `mode`, round from the last to the first
-function AP.Next(mode, way)
-    local at = 1
-    for i, m in ipairs(AP.MODES) do if m == mode then at = i end end
-    return AP.MODES[(at - 1 + way) % #AP.MODES + 1]
+-- The pages there are: the Exchange's too, while it is switched on
+function AP.Modes()
+    if ns.db.ahExchange and ns.Exchange then return { "buy", "sell", "mine", "book", "exchange" } end
+    return AP.MODES
 end
 
-AP.PAGE_NAMES = { buy = "Buy", sell = "Your bags", mine = "Your auctions", book = "Your sales" }
+-- The pages: the one `way` (1 or -1) from `mode`, round from the last to the first
+function AP.Next(mode, way)
+    local at, modes = 1, AP.Modes()
+    for i, m in ipairs(modes) do if m == mode then at = i end end
+    return modes[(at - 1 + way) % #modes + 1]
+end
+
+-- A trade on the Exchange ("Buy" or "Sell" a share of a house): what stops it is said along the top
+-- The trade sheet of the Exchange: the trade the sheet holds (asked of Exchange.lua; what stops it is said along
+-- the top), the next kind of trade, how many; and using a put
+function AP:Trade()
+    local t = AP.xsheet
+    if not t then return end
+    local ok, why = ns.Exchange.Trade(t.how, t.key, t.n)
+    if ok then AP.xsheet = nil else AP.said = why end
+    self:Refresh()
+end
+
+function AP:TradeKind()
+    local t, X = AP.xsheet, ns.Exchange
+    if not t then return end
+    local h, at = X.BY[t.key], 1
+    for i, how in ipairs(X.HOWS) do if how == t.how then at = i end end
+    for step = 1, #X.HOWS do
+        local how = X.HOWS[(at - 1 + step) % #X.HOWS + 1]
+        local shown = (how == "buy") or (how == "sell" and X.Held(t.key) > 0) or (how == "cover" and X.Short(t.key) ~= nil)
+            or (not h.coin and (how == "short" or how == "put" or how == "putlow"))
+        if shown then t.how = how; break end
+    end
+    self:Refresh()
+end
+
+function AP:UsePut(at)
+    local ok, why = ns.Exchange.UsePut(at)
+    if not ok then AP.said = why end
+    self:Refresh()
+end
+
+AP.PAGE_NAMES = { buy = "Buy", sell = "Your bags", mine = "Your auctions", book = "Your sales", exchange = "Exchange" }
 function AP.PageName(mode) return L[AP.PAGE_NAMES[mode] or "Your bags"] end
 
 -- Along the top: every page by name, the one shown in gold
 function AP.TabsText(mode)
     local parts = {}
-    for i, m in ipairs(AP.MODES) do
+    for i, m in ipairs(AP.Modes()) do
         parts[i] = (m == mode and GOLD or GREY) .. AP.PageName(m) .. "|r"
     end
     return table.concat(parts, GREY .. "  ·  |r")
@@ -2123,6 +2676,7 @@ end
 function AP:Page(way, to)
     AP.mode = to or AP.Next(AP.mode or "sell", way or 1)
     AP.book = AP.mode == "book" or nil
+    AP.lessons, AP.xsheet = nil, nil                         -- (the Exchange opens on its houses)
     self.index, self.selected = 1, nil
     if AP.mode == "mine" then self:Reread() return end
     self:Refresh()
@@ -2144,6 +2698,20 @@ function AP:Pad(button)
     if not (view and view:IsShown()) then return false end
     ns.Note("market: button %s", tostring(button))
     local mode = AP.mode or "sell"
+    if AP.xsheet and mode == "exchange" then                 -- the Exchange's trade sheet
+        local t = AP.xsheet
+        if button == "PAD1" then self:Trade()
+        elseif button == "PAD4" then self:TradeKind()
+        elseif button == "PADDLEFT" or button == "PADDRIGHT" then
+            t.n = ns.Exchange.Step(t.n, button == "PADDRIGHT" and 1 or -1)
+            self:Refresh()
+        elseif button == "PAD2" then AP.xsheet = nil; self:Refresh()
+        elseif button == "PADLTRIGGER" then AP.xsheet = nil; self:Page(-1)
+        elseif button == "PADRTRIGGER" then AP.xsheet = nil; self:Page(1)
+        elseif button == "PADDUP" or button == "PADDDOWN" then return true   -- (the sheet holds its house)
+        else return false end
+        return true
+    end
     if AP.sheet then                                         -- the post sheet
         if button == "PADDLEFT" then self:Price(-1)
         elseif button == "PADDRIGHT" then self:Price(1)
@@ -2176,6 +2744,20 @@ function AP:Pad(button)
         elseif button == "PAD4" then Shop.Type()
         elseif button == "PADDLEFT" then if Shop.Amount(-1) then self:Refresh() end
         elseif button == "PADDRIGHT" then if Shop.Amount(1) then self:Refresh() end
+        else return false end
+    elseif mode == "exchange" then                           -- the Exchange: A trades (or uses a put), Y the lessons
+        local e = self.chosen
+        if button == "PAD1" then
+            if e and e.put then self:UsePut(e.at)
+            elseif e and e.x then
+                AP.xsheet = { key = e.x.key, n = 1,
+                              how = (e.holding == "shares" and "sell") or (e.holding == "short" and "cover") or "buy" }
+                self:Refresh()
+            end
+        elseif button == "PAD4" then
+            AP.lessons = not AP.lessons or nil
+            self.index, self.selected = 1, nil
+            self:Refresh()
         else return false end
     elseif mode == "mine" then                               -- your auctions: A cancels (asked first), X reads again
         if button == "PAD1" then self:AskCancel()
@@ -2315,31 +2897,52 @@ end
 ---------------------------------------------------------------------------
 -- With the auction house
 ---------------------------------------------------------------------------
+-- Where the Market goes: AP.WIDE by AP.TALL of the screen (at least LEAST_W by LEAST_H, never more than the
+-- screen) in its middle; over the house, grown to cover the house and its tabs wherever they would show round it.
+-- -> left, bottom, right, top, in UIParent's units
+function AP.Place(house)
+    local sw, sh = Measure(UIParent, "GetWidth", 1024), Measure(UIParent, "GetHeight", 768)
+    if sw < 320 or sh < 240 then sw, sh = 1024, 768 end      -- (no screen worth the name: as the Field Guide does)
+    local w = math.min(sw - 16, math.max(AP.LEAST_W, math.floor(sw * AP.WIDE)))
+    local h = math.min(sh - 16, math.max(AP.LEAST_H, math.floor(sh * AP.TALL)))
+    local l, b = math.floor((sw - w) / 2), math.floor((sh - h) / 2)
+    local r, t = l + w, b + h
+    if house then
+        local k = Measure(house, "GetEffectiveScale", 1) / Measure(UIParent, "GetEffectiveScale", 1)
+        local hl, hr = Measure(house, "GetLeft"), Measure(house, "GetRight")
+        local hb, ht = Measure(house, "GetBottom"), Measure(house, "GetTop")
+        if hl and hr and hb and ht then
+            l, r = math.max(0, math.min(l, hl * k - 4)), math.min(sw, math.max(r, hr * k + 4))
+            b, t = math.max(0, math.min(b, hb * k - 40)), math.min(sh, math.max(t, ht * k + 4))   -- (tabs under it)
+        end
+    end
+    return l, b, r, t
+end
+
 -- The Market over the house (or by itself in the middle of the screen, away from one)
 function AP:ShowView()
     if not ns.db.ahPanel then return end
     if not view then BuildView() end
     local house = HouseFrame()
+    if not (house and house.IsShown and house:IsShown()) then house = nil end
     view:ClearAllPoints()
-    local height, width
-    if house and house.IsShown and house:IsShown() then
-        view:SetParent(house)
-        view:SetFrameStrata("DIALOG")
-        view:SetPoint("TOPLEFT", house, "TOPLEFT", 4, -24)
-        view:SetPoint("BOTTOMRIGHT", house, "BOTTOMRIGHT", -4, 4)
-        height = (house:GetHeight() or 480) - 28
-        width = (house:GetWidth() or 728) - 8
-    else
-        view:SetParent(UIParent)
-        view:SetSize(720, 480)
-        view:SetPoint("CENTER", UIParent, "CENTER", -PANE_W / 2, 0)
-        height, width = 480, 720
-    end
+    view:SetParent(house or UIParent)                        -- (it closes with the house)
+    view:SetFrameStrata("DIALOG")
+    local l, b, r, t = AP.Place(house)
+    local k = Measure(view, "GetEffectiveScale", 1) / Measure(UIParent, "GetEffectiveScale", 1)
+    view:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l / k, t / k)
+    view:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMLEFT", r / k, b / k)
+    local width, height = (r - l) / k, (t - b) / k
     Layout(width)
-    local foot = FOOT + (ns.db.ahTicker and (TAPE_H + 2) or 0)   -- (the tape, over the actions)
-    self.perPage = math.max(3, math.min(MAX_ROWS, math.floor((height - TOP - foot) / ROW)))
+    AP.viewHeight = height
+    FitRows()
     local opening = not view:IsShown()
     if opening then self.voice = math.random(0, 59) end      -- the Broker's way of saying things, this visit
+    if opening then                                          -- (a button already held is not a press)
+        AP.press.taken, AP.press.letGo, AP.press.busy = {}, {}, AP.Busy()
+        for _, key in ipairs(AP.WATCH) do AP.press.held[key] = ns.KeyHeld(key) end
+        if house then AP.BagsAway(true) end
+    end
     view:Show()
     self.keys:Set(true)
     TabLook()
@@ -2368,6 +2971,7 @@ function AP:Open()
     if house and house.CreateTexture and self.tabHouse ~= house then pcall(BuildTab, house) end
     if self.tab then self.tab:Show() end
     TabLook()
+    if ns.Exchange then ns.Exchange.NoteHouse() end          -- (whose house you read today)
     -- the Market in front, the house's own window open under it (once the game has shown it)
     if ns.db.ahFirst then C_Timer.After(0, function() if HouseFrame() and HouseFrame():IsShown() then AP:ShowView() end end) end
 end
@@ -2441,6 +3045,8 @@ function AP.Describe()
     rows[#rows + 1] = "its tabs: " .. (#tabs > 0 and table.concat(tabs, " ") or "none found")
     rows[#rows + 1] = ("our tab: %s, its buttons bound: %s, view shown: %s, rows per page: %s"):format(tostring(AP.tab ~= nil),
         tostring(AP.keys and AP.keys.on or false), tostring(view ~= nil and view:IsShown() and true or false), tostring(AP.perPage))
+    rows[#rows + 1] = ("presses: %d by the key binding, %d seen held, %d heard again and let be, %d left to the game's menus; bags shut under it %d times"):format(
+        AP.heard.binding or 0, AP.heard.held or 0, AP.heard.again or 0, AP.heard.left or 0, AP.bagsShut or 0)
     rows[#rows + 1] = ("portrait: %s, greeting: %s (kits %s), kept left out: %s"):format(
         tostring(view and view.portrait and view.portrait.from or "none"), tostring(ns.db.ahVoice),
         table.concat(AP.VOICE, " "), tostring(AP.hidden or 0))

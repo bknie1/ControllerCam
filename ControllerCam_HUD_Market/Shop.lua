@@ -525,30 +525,96 @@ function B.Bought(kind)
 end
 
 ---------------------------------------------------------------------------
--- The search box: shown while you type in it (Y, or a click on its chip); Enter searches, Escape leaves it
+-- The search box: always on the Buy page, under the Broker's lines, looking like a place to type (2026-12-06: a
+-- black strip shown only while typing; the user: "needs to be more obviously styled"): a brass edge, a magnifier,
+-- "Search" in grey while empty, the edge lit while you type, what you searched for kept in it. Y or a click types
+-- in it; Enter searches, Escape leaves it as it was.
 ---------------------------------------------------------------------------
+B.BOX_W, B.BOX_H = 260, 24
+local SEARCH_ICON = "Interface\\Common\\UI-Searchbox-Icon"
+local EDGE, LIT = { 0.86, 0.69, 0.28, 0.75 }, { 1, 0.85, 0.35, 1 }
+
+local function Edge(box, c)
+    for _, t in ipairs(box.edges) do t:SetColorTexture(c[1], c[2], c[3], c[4]) end
+end
+
+local function Typing(box)
+    if not box.HasFocus then return false end
+    local ok, v = pcall(box.HasFocus, box)
+    return ok and v == true
+end
+
+local function Placeholder(box)
+    local typing = Typing(box)
+    local empty = (box:GetText() or "") == ""
+    if empty and not typing then box.hint:Show() else box.hint:Hide() end
+    Edge(box, typing and LIT or EDGE)
+end
+
 function B.Build(view, under)
     local box = CreateFrame("EditBox", nil, view)
-    box:SetPoint("TOPLEFT", under, "TOPLEFT", -4, 4)
-    box:SetSize(300, 18)
+    box:SetPoint("TOPLEFT", under, "TOPLEFT", 0, 0)
+    box:SetSize(B.BOX_W, B.BOX_H)
     if box.SetAutoFocus then box:SetAutoFocus(false) end
     if box.SetMaxLetters then box:SetMaxLetters(60) end
     if ChatFontNormal and box.SetFontObject then box:SetFontObject(ChatFontNormal) end
-    if box.SetTextInsets then box:SetTextInsets(6, 6, 0, 0) end
+    local probe = ns.FontString(view, 12, "LEFT")           -- (the HUD's own face, at its text size)
+    local face, size, flags = probe:GetFont()
+    probe:Hide()
+    if face and box.SetFont then pcall(box.SetFont, box, face, size, flags) end
+    if box.SetTextInsets then box:SetTextInsets(24, 8, 0, 0) end
+    if box.EnableMouse then box:EnableMouse(true) end
     box.back = box:CreateTexture(nil, "BACKGROUND")
     box.back:SetAllPoints(box)
-    box.back:SetColorTexture(0, 0, 0, 0.8)
+    box.back:SetColorTexture(0.01, 0.02, 0.015, 0.95)
+    box.edges = {}
+    for i, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" },
+                            { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }) do
+        local t = box:CreateTexture(nil, "BORDER")
+        t:SetPoint(side[1], box, side[1], 0, 0)
+        t:SetPoint(side[2], box, side[2], 0, 0)
+        if i <= 2 then t:SetHeight(1) else t:SetWidth(1) end
+        box.edges[i] = t
+    end
+    box.icon = box:CreateTexture(nil, "ARTWORK")
+    box.icon:SetTexture(SEARCH_ICON)
+    box.icon:SetSize(14, 14)
+    box.icon:SetPoint("LEFT", box, "LEFT", 6, 0)
+    box.icon:SetVertexColor(0.86, 0.69, 0.28, 1)
+    box.hint = ns.FontString(box, 11, "LEFT")
+    box.hint:SetPoint("LEFT", box, "LEFT", 24, 0)
+    box.hint:SetTextColor(0.6, 0.64, 0.71)
+    box.hint:SetText(L["Search"])
     box:SetScript("OnEnterPressed", ns.Protect(function(self)
         local text = self:GetText()
         self:ClearFocus()
-        self:Hide()
         if B.Search(text) then ns.AuctionPanel.index, ns.AuctionPanel.selected = 1, nil end
         Refresh()
     end))
-    box:SetScript("OnEscapePressed", ns.Protect(function(self) self:ClearFocus(); self:Hide() end))
-    box:SetScript("OnEditFocusLost", ns.Protect(function(self) self:Hide() end))
+    box:SetScript("OnEscapePressed", ns.Protect(function(self) self:ClearFocus() end))
+    box:SetScript("OnEditFocusGained", ns.Protect(function(self) Placeholder(self) end))
+    box:SetScript("OnEditFocusLost", ns.Protect(function(self)
+        self:SetText(B.text or "")                           -- (left without Enter: as it was)
+        Placeholder(self)
+    end))
+    box:SetScript("OnTextChanged", ns.Protect(function(self) Placeholder(self) end))
     box:Hide()
     B.box = box
+    return box
+end
+
+-- On the Buy page, or not: shown with what was searched for in it
+function B.Bar(on)
+    local box = B.box
+    if not box then return nil end
+    if not on then
+        if Typing(box) then box:ClearFocus() end
+        box:Hide()
+        return nil
+    end
+    if not Typing(box) then box:SetText(B.text or "") end
+    box:Show()
+    Placeholder(box)
     return box
 end
 
@@ -559,6 +625,7 @@ function B.Type()
     box:Show()
     box:SetFocus()
     if box.HighlightText then box:HighlightText() end
+    Placeholder(box)
     return true
 end
 
