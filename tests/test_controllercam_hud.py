@@ -30341,6 +30341,20 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(M.view.dim.shown)
         self.assertEqual(M.view.pick.text, name)
         self.assertFalse(M.view.flag.shown)
+        dim = M.view.dim                                                          # the whole map window, quest log
+        self.assertEqual(dim.points[1][1], "ALL")                                 # and bars too, all but the list
+        self.assertTrue(e.same(dim.points[1][2], e.lua.globals().WorldMapFrame))
+        self.assertEqual(dim.level, M.LEVELS - 1)
+        beside = dim.pieces[3].points
+        self.assertEqual(beside[1][1], "TOPLEFT")
+        self.assertEqual(beside[1][4], M.LIST + 2 * M.EDGE + M.clear.left)       # starts where the list ends
+        self.assertEqual(beside[2][4], M.DIM_REACH)                               # past ours, cut at the window
+        self.assertTrue(dim.pieces[4].shown)
+        dim.clips = False                                                         # a client that can't cut:
+        M.clear = None                                                            # kept to the map's box
+        M.Draw()
+        self.assertEqual(dim.pieces[3].points[2][4], 0)
+        self.assertFalse(dim.pieces[4].shown)
         self.key(e, "PADDRIGHT")
         self.assertFalse(M.view.dim.shown)
         self.assertEqual(e.errors(), [])

@@ -101,7 +101,8 @@ M.SCROLL = 3                   -- rows the bosses' column moves a turn of the wh
 M.SEEN = "Interface\\RaidFrame\\ReadyCheck-Ready"   -- the tick on a drop you have seen
 M.FLAG = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\flag"   -- where a quest giver stands (docs/make_map_flag.py)
 M.FLAG_SIZE = 32               -- the flag on a zone's map
-M.DIM = 0.62                   -- in the list: how far the game's map beside it is dimmed (no dungeon open yet)
+M.DIM = 0.62                   -- in the list: how far the game's map window around it is dimmed (no dungeon open yet)
+M.DIM_REACH = 4000             -- how far the dim's outer pieces run past ours (cut to the map window's edges)
 
 ns.RegisterSetting({
     key = "dungeonMapsInline", kind = "boolean", default = false, command = "dungeonmenu", section = "Quests, chat and map",
@@ -446,6 +447,10 @@ local function Raise()
     M.pinLevel = math.min(top + 1, M.LEVELS)
     view:SetFrameLevel(math.min(top + 2, M.LEVELS))
     crumb:SetFrameLevel(math.min(top + 20, M.LEVELS))
+    for i, f in ipairs({ view.dim, view.dim.fill }) do
+        if ok and type(strata) == "string" then f:SetFrameStrata(strata) end
+        f:SetFrameLevel(M.LEVELS - 2 + i)                  -- (over the game's quest log, bars and buttons alike)
+    end
 end
 
 local function Paint(t, r, g, b, a)
@@ -594,6 +599,33 @@ function M.ClearReport()
         .. failed
 end
 
+-- The dim in the list: over the whole of the game's map window (its map, its quest log, its bars and buttons), all
+-- but the list's column and our line of buttons. Five pieces around those two; the outer edges of each run far past
+-- ours and are cut where the map window ends. Without cutting (an old client) they stop at the map's box instead.
+local function PlaceDim(c)
+    local dim = view.dim
+    local far = dim.clips and M.DIM_REACH or 0
+    local left = M.EDGE + c.left                                    -- the list's column starts here...
+    local right = M.LIST + M.EDGE + left                            -- ...and ends here
+    local foot = M.HINT + M.EDGE + c.bottom                         -- our line of buttons' top
+    local p = dim.pieces
+    for _, t in ipairs(p) do t:ClearAllPoints() end
+    p[1]:SetPoint("BOTTOMLEFT", view, "TOPLEFT", -far, -c.top)                    -- above: title, zone bar
+    p[1]:SetPoint("TOPRIGHT", view, "TOPRIGHT", far, far)
+    p[2]:SetPoint("TOPRIGHT", view, "TOPLEFT", left, -c.top)                      -- left of the list: round buttons
+    p[2]:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", -far, -far)
+    p[3]:SetPoint("TOPLEFT", view, "TOPLEFT", right, -c.top)                      -- beside the list: map, quest log
+    p[3]:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", far, foot)
+    p[4]:SetPoint("TOPLEFT", view, "BOTTOMRIGHT", 0, foot)                        -- right of our buttons
+    p[4]:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", far, c.bottom)
+    p[5]:SetPoint("TOPLEFT", view, "BOTTOMLEFT", left, c.bottom)                  -- under our buttons
+    p[5]:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", far, -far)
+    ShowIf(p[4], far > 0)
+    -- the chosen dungeon named in the middle of the map's picture beside the list
+    view.pick:ClearAllPoints()
+    view.pick:SetPoint("CENTER", view, "CENTER", right / 2, (foot - c.top) / 2 + 14)
+end
+
 -- Ours laid out around what M.Clear found
 local function Fit(c)
     local top, left, bottom = M.BAR + M.EDGE + c.top, M.EDGE + c.left, M.EDGE + M.HINT + c.bottom
@@ -606,9 +638,7 @@ local function Fit(c)
     view.side:ClearAllPoints()
     view.side:SetPoint("TOPRIGHT", view, "TOPRIGHT", -M.EDGE, -top)
     view.side:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, bottom)
-    view.dim:ClearAllPoints()
-    view.dim:SetPoint("TOPLEFT", view, "TOPLEFT", M.LIST + M.EDGE + left, -c.top)
-    view.dim:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", 0, M.HINT + M.EDGE + c.bottom)
+    PlaceDim(c)
     view.hint:ClearAllPoints()                                      -- (right of the game's round buttons, as the list)
     view.hint:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", left, M.EDGE - 2 + c.bottom)
     view.credit:ClearAllPoints()
@@ -653,15 +683,24 @@ local function Build()
     view.foot:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", 0, 0)
     view.foot:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", 0, 0)
     view.foot:SetHeight(M.HINT + M.EDGE)
-    -- In the list the game's map beside it is dimmed: no dungeon is open until one is chosen with right. The chosen
-    -- one is named over it, with the button that opens it.
-    view.dim = Paint(view:CreateTexture(nil, "BACKGROUND"), 0.02, 0.018, 0.015, M.DIM)
-    view.dim:SetPoint("TOPLEFT", view, "TOPLEFT", M.LIST + 2 * M.EDGE, 0)
-    view.dim:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", 0, M.HINT + M.EDGE)
-    view.pick = ns.FontString(view, 16, "CENTER")
-    view.pick:SetPoint("CENTER", view.dim, "CENTER", 0, 14)
+    -- In the list the game's map window around it is dimmed: no dungeon is open until one is chosen with right. The
+    -- chosen one is named over it, with the button that opens it. The dim is ours, laid over the game's window above
+    -- everything of the game's in it; it takes no clicks, so the game's map and log under it still answer the mouse.
+    local dim = CreateFrame("Frame", nil, view)
+    dim:SetAllPoints(_G.WorldMapFrame or box)
+    if dim.SetClipsChildren then
+        dim:SetClipsChildren(true)
+        dim.clips = true
+    end
+    local fill = CreateFrame("Frame", nil, dim)                    -- (a frame under the cutting one: cut for certain)
+    fill:SetAllPoints(dim)
+    dim.fill = fill
+    dim.pieces = {}
+    for i = 1, 5 do dim.pieces[i] = Paint(fill:CreateTexture(nil, "BACKGROUND"), 0.02, 0.018, 0.015, M.DIM) end
+    view.dim = dim
+    view.pick = ns.FontString(fill, 16, "CENTER")
     view.pick:SetTextColor(1, 0.82, 0.3)
-    view.pickHow = ns.FontString(view, 10, "CENTER")
+    view.pickHow = ns.FontString(fill, 10, "CENTER")
     view.pickHow:SetPoint("TOP", view.pick, "BOTTOM", 0, -8)
     view.pickHow:SetTextColor(0.75, 0.72, 0.65)
 
@@ -731,6 +770,7 @@ local function Build()
     view.side:SetScript("OnMouseWheel", ns.Protect(function(_, delta) M.ScrollSide(delta) end))
     view.side.rows, view.side.loot, view.side.marks = {}, {}, {}
     view.side:Hide()
+    PlaceDim({ top = 0, left = 0, bottom = 0 })
     view:Hide()
 
     -- "Dungeons" on the world map: what opens ours with the mouse, and names the controller's button for it
