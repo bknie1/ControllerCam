@@ -948,6 +948,23 @@ function M.Wearing(id)
     return false
 end
 
+-- How many of these are in your bags
+function M.InBags(id)
+    if not (C_Container and C_Container.GetContainerItemInfo) then return 0 end
+    local n = 0
+    for bag = 0, (NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4) do
+        local okN, slots = pcall(C_Container.GetContainerNumSlots, bag)
+        for slot = 1, (okN and tonumber(slots)) or 0 do
+            local ok, info = pcall(C_Container.GetContainerItemInfo, bag, slot)
+            if ok and type(info) == "table" and Plain(info.itemID) == id then
+                local count = Plain(info.stackCount)
+                n = n + (type(count) == "number" and count or 1)
+            end
+        end
+    end
+    return n
+end
+
 -- Is every one of these in your bags bound to you? (nil when none is there to look at)
 function M.BoundInBags(id)
     if not (C_Container and C_Container.GetContainerItemInfo) then return nil end
@@ -1057,16 +1074,21 @@ function M.Verdict(id, bound)
         if ok and V and V.KeepConsumable and classID == 0 and V.KeepConsumable(id, nil, classID) then
             soft = true                                                    -- the best of its kind you carry
         end
-        if ok and (classID == 2 or classID == 4) and M.Wearing(id) then
+        -- one you wear is kept; another of it in your bags is a spare, yours to sell (unless it is an upgrade
+        -- somewhere, said above, or for another character of yours, below)
+        local gear = ok and (classID == 2 or classID == 4)
+        local worn = gear and M.Wearing(id)
+        local spare = worn and M.InBags(id) > 0
+        if worn and not spare then
             return Kept(L["you wear it"])
         end
         -- in one of the game's equipment sets: always yours to keep
-        local set = ok and (classID == 2 or classID == 4) and V and V.EquipmentSetOf and V.EquipmentSetOf(id)
+        local set = gear and not spare and V and V.EquipmentSetOf and V.EquipmentSetOf(id)
         if set then
             return Kept(M.SetWords(set))
         end
         -- the best you own for one of your specs (your Protection sword and shield while you play Holy)
-        if ok and V and V.BestFor and (classID == 2 or classID == 4) then
+        if gear and not spare and V and V.BestFor then
             local best = V.BestFor(id, equipLoc)
             if #best > 0 then
                 local names = {}
@@ -1341,6 +1363,28 @@ end
 -- Both go by the cheapest OTHER seller: your own auctions are never undercut (that only lowered your own price,
 -- day after day, with nobody else selling). With only yours up, it asks what yours ask. And never as much as a
 -- merchant sells it for: nobody pays that here.
+-- What one of an item is worth by its materials, for an item the house has no price for yet:
+--   "made": what a recipe of yours makes it from costs (Professions.MakeCost), asked with the house's cut on top
+--            so a sale gives back what the materials cost;
+--   "disenchant": what disenchanting it gives sells for at the house (each material by its chance).
+-- The price and how, or nil when a material that matters has no price either.
+function M.MaterialValue(id)
+    local P = ns.Professions
+    if not P or type(id) ~= "number" then return nil end
+    local made = P.MakeCost and P.MakeCost(id)
+    if made and made.cost and made.cost > 0 then return made.cost / 0.95, "made" end
+    local mats = P.DisenchantMats and P.DisenchantMats(id)
+    if not mats then return nil end
+    local value = 0
+    for _, m in ipairs(mats) do
+        local price = M.Auction(m.id)
+        if price then value = value + price * m.n * m.chance
+        elseif m.chance >= 0.2 then return nil end                 -- (a shard that seldom comes matters little)
+    end
+    if value <= 0 then return nil end
+    return value, "disenchant"
+end
+
 function M.Suggest(id, quick)
     if quick == nil then quick = ns.db.ahStrategy end
     local now = time and time() or 0
@@ -1349,9 +1393,14 @@ function M.Suggest(id, quick)
     local low = fresh and not rec.own and rec.p or nil
     local usual = M.Usual(id, 7)
     local base = low or usual or (rec and rec.p)
-    if not base then return nil end
     local price, why
-    if fresh and rec.own then
+    if not base then                                                -- no price yet: what its materials are worth
+        local value, how = M.MaterialValue(id)
+        if not value then return nil end
+        price = value
+        why = how == "made" and L["no auction price yet: asked what its materials cost, with the house's cut on top"]
+            or L["no auction price yet: asked what its disenchanted materials sell for"]
+    elseif fresh and rec.own then
         price, why = rec.p, L["only yours are up: asked as yours ask, never under them"]
     elseif quick then
         price, why = base * 0.95, L["5% under the lowest, for a quick sale"]
@@ -1362,7 +1411,7 @@ function M.Suggest(id, quick)
     else
         price, why = base * 0.99, L["a touch under the lowest: many are up"]
     end
-    if not low and not (fresh and rec.own) then why = L["no fresh prices: from the usual price (read the house for today's)"] end
+    if base and not low and not (fresh and rec.own) then why = L["no fresh prices: from the usual price (read the house for today's)"] end
     local vendor = M.Vendor(id)
     if vendor and price * 0.95 < vendor * 1.05 then
         price, why = vendor * 1.05 / 0.95, L["held above what a vendor pays"]
