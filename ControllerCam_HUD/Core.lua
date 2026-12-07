@@ -87,6 +87,30 @@ function ns.Note(fmt, ...)
     local notes = ns.notes
     notes[#notes + 1] = ("%.1f %s"):format(GetTime and GetTime() or 0, text)
     if #notes > 120 then table.remove(notes, 1) end
+    ns.CheckBar(text)
+end
+
+-- Who last wrote the gamepad bar's choice of the bar in front: nil while it is the game's own. Twice on 2026-12-06
+-- the game refused its own SetPreferredGamepadInteractTarget as a window closed, and the bar's state was found
+-- written in our name (the page unit's activeBar, its top bar's style), but only after the first refusal, too late
+-- to say which step of ours wrote it. Read only (issecurevariable), at each note of the debug report: the first
+-- note that finds it ours is noted, with the step just before it in the notes as the likely one.
+ns.BAR_STATE = { "GamepadMainActionBarFramePageUnit", "activeBar" }
+function ns.BarWriter()
+    if type(issecurevariable) ~= "function" then return nil end
+    local t = rawget(_G, ns.BAR_STATE[1])
+    if type(t) ~= "table" then return nil end
+    local ok, secure, by = pcall(issecurevariable, t, ns.BAR_STATE[2])
+    if not ok or secure ~= false then return nil end
+    return tostring(by or "an addon")
+end
+function ns.CheckBar(step)
+    if ns.barWrittenBy or not (ns.db and ns.db.debug) then return end
+    local by = ns.BarWriter()
+    if not by then return end
+    ns.barWrittenBy = by                                 -- (once: what follows is the game reading what was written)
+    ns.Note("the gamepad bar's state is written by %s now; first seen at: %s (the note before this one: the likely step)",
+        by, tostring(step))
 end
 
 -- Every handler of the HUD runs through this: an error is kept instead of breaking the rest, and the time it
@@ -614,8 +638,13 @@ function ns.IsPadModifier(key)
     return false
 end
 
+-- Nor is a binding changed on a key that is held (ns.KeyHeld): the change waits until every key it would touch is
+-- let go. A change under a held key hands the press over half done (the game's action for it got the press and not
+-- the release, or the other way round), and the game's own code for that key then runs inside ours, in our name.
+-- 2026-12-06 at the auction house: the Market and its questions changed their bindings as A and B went down, and
+-- the gamepad bar's state was then found written by ControllerCam_HUD_Market.
 function ns.PadKeys(tag, keys, handler, onLost)
-    local K = { on = false, want = false, buttons = {}, watched = {} }
+    local K = { on = false, want = false, later = false, buttons = {}, watched = {} }
     local owner = CreateFrame("Frame")
     for _, key in ipairs(keys) do
         local b = CreateFrame("Button", "ControllerCamHUD_Key_" .. tag .. "_" .. key, UIParent)
@@ -627,15 +656,38 @@ function ns.PadKeys(tag, keys, handler, onLost)
         local ok, down = pcall(IsKeyDown, key)
         return ok and down == true
     end
-    local Watch = ns.Protect(function()
+    -- (a key of ours that is held right now: the binding change waits for it)
+    function K.Held()
+        for _, key in ipairs(keys) do
+            if not ns.IsPadModifier(key) and ns.KeyHeld(key) then return key end
+        end
+        return nil
+    end
+    local Put
+    local function Watch()
         for key, was in pairs(K.watched) do
             local now = Down(key)
             K.watched[key] = now
             if now and not was and K.on then handler(key) end
         end
+    end
+    local Step = ns.Protect(function()
+        if K.later then Put() end
+        if K.on and next(K.watched) and IsKeyDown then Watch() end
     end)
-    local function Put()
-        if K.want == K.on or InCombatLockdown() then return end
+    local function Tick()
+        owner:SetScript("OnUpdate", (K.later or (K.on and next(K.watched) and IsKeyDown)) and Step or nil)
+    end
+    Put = function()
+        if K.want == K.on or InCombatLockdown() then K.later = false; Tick(); return end
+        local held = K.Held()
+        if held then                                     -- (once it is let go)
+            if not K.later then ns.Note("keys of %s wait: %s is held", tag, held) end
+            K.later = true
+            Tick()
+            return
+        end
+        K.later = false
         ClearOverrideBindings(owner)
         K.watched = {}
         if K.want and SetOverrideBindingClick then
@@ -648,7 +700,8 @@ function ns.PadKeys(tag, keys, handler, onLost)
             end
         end
         K.on = K.want
-        owner:SetScript("OnUpdate", (K.on and next(K.watched) and IsKeyDown) and Watch or nil)
+        Tick()
+        ns.CheckBar(("keys of %s %s"):format(tag, K.on and "bound" or "given back"))
     end
     function K:Set(on)
         self.want = on and true or false
@@ -658,11 +711,14 @@ function ns.PadKeys(tag, keys, handler, onLost)
     pcall(owner.RegisterEvent, owner, "PLAYER_REGEN_ENABLED")
     owner:SetScript("OnEvent", ns.Protect(function(_, event)
         if event == "PLAYER_REGEN_DISABLED" then
-            if K.on then                                  -- (bindings can still be cleared at this moment)
-                ClearOverrideBindings(owner)
-                K.on, K.want, K.watched = false, false, {}
+            if K.on then                                  -- (bindings can still be cleared at this moment, held or not:
+                ClearOverrideBindings(owner)              --  a fight does not wait)
+                K.on, K.want, K.later, K.watched = false, false, false, {}
                 owner:SetScript("OnUpdate", nil)
                 if onLost then onLost() end
+            elseif K.later then                           -- (waiting to bind: not in a fight; after it, as asked)
+                K.later = false
+                owner:SetScript("OnUpdate", nil)
             end
         else
             Put()
@@ -793,6 +849,7 @@ function Dialog.Show(which, ...)
     Dialog.visible = { which = which, text = text, dialog = spec }
     Dialog.log[#Dialog.log + 1] = Dialog.visible
     Dialog.keys:Set(true)
+    ns.CheckBar("question " .. tostring(which) .. " asked")
     return true
 end
 
@@ -818,6 +875,7 @@ function Dialog.Click(index)
     elseif spec.OnCancel then
         spec.OnCancel(nil, nil, "clicked")
     end
+    ns.CheckBar(("question %s answered (%d)"):format(tostring(v.which), index))
 end
 
 -- Taken off the screen without an answer
