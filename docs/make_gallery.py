@@ -412,6 +412,40 @@ def market():
     return c.save("market")
 
 
+def tale():
+    """A tale in three parts, riding through Orgrimmar: each part lifted from its own shot and set where it showed,
+    over the last shot of the three, numbered in the order they came."""
+    parts = [shot(f"tale-part-{n}.webp") for n in (1, 2, 3)]
+    back = ImageEnhance.Brightness(parts[2]).enhance(0.82)
+    back = hide(back, [(40, 812, 625, 1078),           # the chat: another player's yell
+                       (165, 610, 290, 636)],          # another player's nameplate
+                blur=30, k=0.85, feather=10)
+    base = grade(back, vig=0.6, title=(1000, 150, 0.85), foot=1000, foot_k=0.8)
+    base = dim(base, [(830, 940, 1165, 1095)], k=0.55)  # the action bar, under the chips
+    c = Canvas(base)
+    g = 1.08
+    spots = [(0, (396, 324, 908, 544)), (1, (1136, 470, 1640, 656)), (2, (396, 586, 904, 798))]
+    cards = []
+    for n, (x0, y0, x1, y1) in spots:
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        w, h = (x1 - x0) * g, (y1 - y0) * g
+        box = tuple(int(round(v)) for v in (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
+        c.card(parts[n].crop((x0, y0, x1, y1)), box, radius=12)
+        cards.append(box)
+    d = c.d
+    nf = font("bahnschrift.ttf", 30)
+    for n, (x0, y0, x1, y1) in enumerate(cards, 1):
+        bx, by = x0 - 34, y0 + 26                      # beside the card, off its words
+        d.ellipse([(bx - 22) * S, (by - 22) * S, (bx + 22) * S, (by + 22) * S], fill=GOLD + (250,),
+                  outline=(255, 240, 200, 230), width=int(2.5 * S))
+        d.text((bx * S, (by + 1) * S), str(n), font=nf, fill=NAVY + (255,), anchor="mm")
+    c.callout((702, 340), (770, 214), "A TALE OF THE PLACE YOU ARE IN", "left", font("segoeuib.ttf", 22))
+    c.callout((1088, 800), (1180, 850), "TOLD AS YOU RIDE", "left", font("segoeuib.ttf", 22))
+    c.title("Tales", "Something you were told, recalled as you ride", compact=True)
+    c.footer(["On rides, flights and by the fire", "Each ends with a question"])
+    return c.save("tale")
+
+
 def flight_game():
     """The game on a long flight: the lane over the scene, a rider just netted."""
     src = shot("flight-game.webp")
@@ -490,7 +524,7 @@ def field_guide():
     return c.save("field-guide")
 
 
-IMAGES = [camera, hud, stories, quest_talk, market, flight_game, mentor, field_guide]
+IMAGES = [camera, hud, stories, quest_talk, market, tale, flight_game, mentor, field_guide]
 NUMBER = 0
 
 
