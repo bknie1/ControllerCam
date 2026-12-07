@@ -25,7 +25,8 @@
 --   * a tape along the bottom, as on a stock exchange: where prices went since your visit before last, green
 --     for up and red for down; what you carry and what you sold first, then the busy markets that moved most.
 --   * the Exchange (switch: ahExchange): a trading game on a page of its own, with play money (chits), nine
---     trading houses whose prices follow real goods, and a murloc's coin with nothing behind it (Exchange.lua).
+--     trading houses whose prices follow real goods, the Goblin back room's four shells that hold them, and a
+--     murloc's coin with nothing behind it (Exchange.lua). The board moves at a bell, at most every two hours.
 --     Your account first, then what you hold, then the board. A opens the trade sheet (buy, sell, and once you
 --     know the basics short and puts; Y the kind of trade, the d-pad how many, A again to trade, B to close it);
 --     on a put, A uses it. Y opens the Broker's lessons. Nothing in it is gold or an auction.
@@ -72,7 +73,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "ahExchange", kind = "boolean", default = true, command = "ahexchange", section = "Bags, bank and vendor",
     label = "Market: the Exchange",
-    tip = "a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, a murloc's coin, short selling and puts, and the Broker's lessons on trading; off: no such page",
+    tip = "a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, the Goblin back room's shells (traded at Booty Bay, Gadgetzan and Everlook), a murloc's coin, short selling and puts, and the Broker's lessons on trading. The board moves at most every two hours, when you read the auction house; off: no such page",
 })
 -- How long an auction runs: 1, 2 or 3, the house's own three lengths (this client: 12, 24 and 48 hours; the
 -- chip says the game's own names for them). 48 hours by default: an auction that runs longer meets more buyers,
@@ -649,11 +650,8 @@ local function ChipSays(b, text, on)
 end
 
 -- Each chip as wide as what it says, side by side; the whole row smaller when it would not fit
-local function LayoutBar(bar, chips)
-    local x, tall = 0, 0
-    for _, b in ipairs(view.allChips or {}) do b:Hide() end
-    for _, b in ipairs(chips) do
-        b:Show()
+-- A chip sized to its button and its words: (width, height)
+local function FitChip(b)
         local letter, icons
         if b.pair then                                       -- two buttons, one chip: "LT RT"
             local one, two = Letter(b.pair[1]), Letter(b.pair[2])
@@ -691,6 +689,15 @@ local function LayoutBar(bar, chips)
         local h = d + 6
         b:SetSize(width, h)
         b.wide = width
+        return width, h
+end
+
+local function LayoutBar(bar, chips)
+    local x, tall = 0, 0
+    for _, b in ipairs(view.allChips or {}) do b:Hide() end
+    for _, b in ipairs(chips) do
+        b:Show()
+        local width, h = FitChip(b)
         x = x + width + 6
         if h > tall then tall = h end
     end
@@ -789,10 +796,13 @@ end
 
 -- The face buttons and the shoulders, watched while the Market is up as well as bound (2026-12-06: Y did nothing on
 -- the Exchange, and the debug report heard the d-pad and the triggers but not one face button: over the auction
--- house the game's own pad navigation takes them before an addon's bindings, as at the Transmogrify window). A press
--- is taken once per hold, from whichever hears it first: the watch as it goes down, the binding (a button's click)
--- perhaps only as it comes up, so a binding told within AP.ECHO of a let-go is that press again. While a question
--- of ours, a menu of the game's or one of its pop-ups is up, the pad is theirs: the watch takes nothing. That is
+-- house the game's own pad navigation takes them before an addon's bindings, as at the Transmogrify window). The
+-- binding comes first: its click is a real press, and buying, bidding and posting are refused without one (2026-12-06:
+-- A on a stack of Heavy Leather did nothing; the watch had acted as the button went down, the binding's click came as
+-- it came up and was let be as the same press, and the purchase, asked outside a press, was refused). The watch acts
+-- only for a press the binding never told: AP.ECHO after it is let go. A binding told while the button is held claims
+-- that press, so the watch leaves it be. While a question of ours, a menu of the game's or one of its pop-ups is up,
+-- the pad is theirs: the watch takes nothing. That is
 -- judged as things stood the frame before the press: a menu the game opens on that same press (Y over the house's
 -- window may be its context menu) is the game answering it too, not a reason to let it go. Each watched press is
 -- noted for the debug report, with what was up.
@@ -801,7 +811,7 @@ AP.WATCHED = {}
 for _, key in ipairs(AP.WATCH) do AP.WATCHED[key] = true end
 AP.ECHO = 0.35
 AP.heard = { binding = 0, held = 0, again = 0, left = 0 }
-AP.press = { held = {}, taken = {}, letGo = {} }
+AP.press = { held = {}, claimed = {}, pending = {}, acted = {} }
 AP.POPUPS = { "StaticPopup1", "StaticPopup2", "DropDownList1", "GameMenuFrame" }
 
 local function Now() return GetTime and GetTime() or 0 end
@@ -824,13 +834,14 @@ function AP.Busy()
     return nil
 end
 
--- A watched button pressed: by the binding, or seen held
+-- A watched button's binding told (a click: a real press)
 function AP:Key(key, how)
     local press = AP.press
-    if press.taken[key] then AP.heard.again = AP.heard.again + 1; return end
-    local up = press.letGo[key]
-    if how == "binding" and up and Now() - up < AP.ECHO then AP.heard.again = AP.heard.again + 1; return end
-    if how == "held" or ns.KeyHeld(key) then press.taken[key] = true end   -- (let go of: the watch clears it)
+    if press.pending[key] then press.pending[key] = nil                     -- the press the watch saw: the binding's
+    elseif press.claimed[key] then AP.heard.again = AP.heard.again + 1; return
+    elseif press.acted[key] and Now() - press.acted[key] < AP.ECHO then AP.heard.again = AP.heard.again + 1; return
+    end
+    if ns.KeyHeld(key) then press.claimed[key] = true end                  -- (let go of: the watch clears it)
     AP.heard[how] = (AP.heard[how] or 0) + 1
     self:Pad(key)
 end
@@ -839,21 +850,35 @@ function AP.WatchKeys()
     local press, before = AP.press, AP.press.busy          -- (what was up the frame before)
     for _, key in ipairs(AP.WATCH) do
         local down = ns.KeyHeld(key)
-        if down and not press.held[key] and not press.taken[key] then
+        if down and not press.held[key] and not press.claimed[key] then
             local now = AP.Busy()
             ns.Note("market: %s seen held (before: %s, now: %s, bound: %s)", key, tostring(before or "nothing"),
                 tostring(now or "nothing"), tostring(AP.keys and AP.keys.on or false))
-            if before or not (AP.keys and AP.keys.on) then AP.heard.left = AP.heard.left + 1 else AP:Key(key, "held") end
+            if before or not (AP.keys and AP.keys.on) then AP.heard.left = AP.heard.left + 1
+            else press.pending[key] = { up = nil } end                       -- the binding's, if it tells it
         end
-        if not down and press.taken[key] then press.taken[key], press.letGo[key] = nil, Now() end
+        local wait = press.pending[key]
+        if not down then
+            press.claimed[key] = nil
+            if wait and not wait.up then wait.up = Now() end
+        end
+        if wait and wait.up and Now() - wait.up >= AP.ECHO then            -- never told: the game had it
+            press.pending[key], press.acted[key] = nil, Now()
+            ns.Note("market: %s heard only held", key)
+            AP.heard.held = AP.heard.held + 1
+            AP:Pad(key)
+        end
         press.held[key] = down
     end
     press.busy = AP.Busy()
 end
 
--- The game opens your bags with the auction house; over the Market they covered it, and the Market lists your
--- bags itself (the user: "we don't need the bag to open"). Shut as the Market opens over the house, and once more
--- if the game opens them a moment later. Never in a fight; you can open them again yourself.
+-- The game opens your bags with the auction house, and the Market lists your bags itself (the user: "we don't need
+-- the bag to open"). They are left to the game all the same: the Market only notes them for the debug report. It
+-- used to shut them (CloseAllBags), and that ran the game's own closing of a window inside the Market's code, the
+-- gamepad bar's check of whose buttons are live with it, in the Market's name: 2026-12-06, after a cancel, the game
+-- then refused its own SetPreferredGamepadInteractTarget as the house closed, and the bar's state was found written
+-- by ControllerCam_HUD_Market. Only the game opens and shuts its windows (see the Dialog in Core.lua).
 AP.BAGS = { "ContainerFrameCombinedBags", "ContainerFrame1" }
 function AP.BagsOpen()
     for _, name in ipairs(AP.BAGS) do
@@ -866,11 +891,42 @@ function AP.BagsAway(first)
     if first then AP.bagsUntil = Now() + 1 end
     if not AP.bagsUntil then return end
     if Now() > AP.bagsUntil then AP.bagsUntil = nil; return end
-    if AP.BagsOpen() and not InCombatLockdown() and type(rawget(_G, "CloseAllBags")) == "function" then
-        pcall(CloseAllBags)
-        AP.bagsShut = (AP.bagsShut or 0) + 1
-        ns.Note("market: the game's bags shut under it")
+    if AP.BagsOpen() then
+        AP.bagsUntil = nil                                   -- (once a visit)
+        AP.bagsUnder = (AP.bagsUnder or 0) + 1
+        ns.Note("market: the game's bags are open under it (left to the game)")
     end
+end
+
+-- The post sheet (2026-12-06, the user: "it also isn't immediately obvious I have selected something to sell. I think
+-- it would be good to have a selling interface"; LB and RB were shown along the bottom and the bags covered the
+-- pane's figures): a step of its own in the list's place, under the header and clear of the pane, where the game's
+-- bags open. The item at its top, every control of it on it, each with its button; what it costs and brings beside
+-- them, and why the price; A to post and B to leave it along its foot. Nothing is posted until A.
+function AP.BuildSale()
+    local sale = CreateFrame("Frame", nil, view)
+    sale.back = sale:CreateTexture(nil, "BACKGROUND")
+    sale.back:SetAllPoints(sale)
+    sale.back:SetColorTexture(0.015, 0.025, 0.02, 0.94)
+    Edge(sale)
+    sale.icon = sale:CreateTexture(nil, "ARTWORK")
+    sale.icon:SetPoint("TOPLEFT", sale, "TOPLEFT", 14, -14)
+    sale.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    sale.kicker = ns.FontString(sale, 11, "LEFT")
+    sale.kicker:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+    OneLine(sale.kicker)
+    sale.name = ns.FontString(sale, 16, "LEFT")
+    OneLine(sale.name)
+    sale.facts = ns.Block(sale, { size = 11 })
+    sale.why = ns.FontString(sale, 11, "LEFT")
+    sale.why:SetTextColor(unpack(C.text))
+    if sale.why.SetJustifyV then sale.why:SetJustifyV("TOP") end
+    sale.note = ns.FontString(sale, 10, "LEFT")
+    sale.note:SetTextColor(unpack(C.muted))
+    OneLine(sale.note)
+    sale:Hide()
+    view.sale = sale
+    return sale
 end
 
 -- The list, inside the auction house
@@ -950,13 +1006,27 @@ local function BuildView()
 
     view.bar = CreateFrame("Frame", nil, view)
     view.post = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)   -- (opens the post sheet; in it, posts)
-    view.price = Chip(view.bar, "PADDRIGHT", function() AP:Price(1) end)  -- the post sheet: the price, a little
+    local sale = AP.BuildSale()                                -- the post sheet: in the list's place, its own controls
+    view.price = Chip(sale, "PADDRIGHT", function() AP:Price(1) end)      -- the price, a little
     view.price.glyph = "<>"
-    view.priceBig = Chip(view.bar, "PADRSHOULDER", function() AP:Price(1, true) end)   -- and a lot
+    view.priceBig = Chip(sale, "PADRSHOULDER", function() AP:Price(1, true) end)       -- and a lot
     view.priceBig.pair = { "PADLSHOULDER", "PADRSHOULDER" }
-    view.sheetAmount = Chip(view.bar, "PADDUP", function() AP:Amounts(1) end)
+    view.sheetAmount = Chip(sale, "PADDUP", function() AP:Amounts(1) end)
     view.sheetAmount.glyph = "^v"                             -- the d-pad, up and down
-    view.advised = Chip(view.bar, "PAD3", function() AP:Advised() end)
+    view.advised = Chip(sale, "PAD3", function() AP:Advised() end)
+    view.saleDuration = Chip(sale, "PAD4", function() AP:Duration() end)
+    view.salePost = Chip(sale, "PAD1", function() AP:Post() end)
+    view.saleCancel = Chip(sale, "PAD2", function() AP:CloseSheet() end)
+    -- (a right-click: the other way, as the d-pad's left and down and LB)
+    for _, pair in ipairs({ { view.price, function(up) AP:Price(up and 1 or -1) end },
+                            { view.priceBig, function(up) AP:Price(up and 1 or -1, true) end },
+                            { view.sheetAmount, function(up) AP:Amounts(up and 1 or -1) end } }) do
+        local b, act = pair[1], pair[2]
+        if b.RegisterForClicks then b:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
+        b:SetScript("OnClick", ns.Protect(function(self, button) if self.on then act(button ~= "RightButton") end end))
+    end
+    sale.chips = { view.price, view.priceBig, view.sheetAmount, view.saleDuration, view.advised, view.salePost,
+                   view.saleCancel }
     view.strategy = Chip(view.bar, "PAD3", function() AP:Strategy() end)
     view.duration = Chip(view.bar, "PAD4", function() AP:Duration() end)
     view.scan = Chip(view.bar, "PADLSHOULDER", function() ns.Market:Scan() end)
@@ -974,6 +1044,7 @@ local function BuildView()
     view.buyAmount.glyph = "<>"
     view.bid = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)
     view.find = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)
+    view.fav = Chip(view.bar, "PADRSHOULDER", function() AP:Pad("PADRSHOULDER") end)   -- a favourite, or not
     view.xBuy = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)       -- the Exchange: buy a share,
     view.xSell = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)      -- sell one,
     view.xBook = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)      -- the lessons, or the houses again
@@ -991,16 +1062,16 @@ local function BuildView()
         sell = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
                  view.chartKind, view.pages, view.leave },
         mine = { view.cancel, view.reread, view.pages, view.leave },
-        buy = { view.open, view.buyAmount, view.bid, view.find, view.pages, view.leave },
-        sheet = { view.post, view.price, view.priceBig, view.sheetAmount, view.advised, view.duration, view.leave },
+        buy = { view.open, view.buyAmount, view.bid, view.find, view.fav, view.pages, view.leave },
+        sheet = {},                                           -- (the sheet's own, on it: AP.DrawSale)
         book = { view.post, view.pages, view.leave },
         exchange = { view.xBuy, view.xBook, view.scan, view.pages, view.leave },
         xsheet = { view.xBuy, view.xAmount, view.xKind, view.leave },
     }
     view.allChips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
                       view.chartKind, view.pages, view.cancel, view.reread, view.leave, view.open, view.buyAmount,
-                      view.bid, view.find, view.price, view.priceBig, view.sheetAmount, view.advised, view.xBuy,
-                      view.xSell, view.xBook, view.xAmount, view.xKind }
+                      view.bid, view.find, view.xBuy,
+                      view.xSell, view.xBook, view.xAmount, view.xKind, view.fav }
     view.chips = AP.CHIPS.sell
     -- the tape, over the actions: what it shows at its left, the prices running by beside it
     view.tapeLabel = ns.FontString(view, 10, "LEFT")
@@ -1309,7 +1380,10 @@ local function Axis(chart, Y, lo, hi, last, colour, fmt)
         fs:ClearAllPoints()
         fs:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, y)
         fs:SetText(fmt(at[2]))
-        if math.abs(y - yl) < 10 then fs:Hide() else fs:Show() end
+        -- (a label is hidden where it would sit on the price's own tag: as near as a line of its text, at least 10;
+        -- a narrow range at a large text size put the Exchange's shells' labels over each other)
+        local room = math.max(10, LineH(fs))
+        if math.abs(y - yl) < room or (i == 2 and math.abs(y - Y(hi)) < room) then fs:Hide() else fs:Show() end
     end
     chart.tag:ClearAllPoints()
     chart.tag:SetPoint("RIGHT", chart, "BOTTOMRIGHT", -2, yl)
@@ -1378,7 +1452,7 @@ local function Chart(id, series)
     chart.hi:Hide(); chart.lo:Hide(); chart.tag:Hide()
     chart.usual:Hide()
     chart.vendor:Hide(); chart.vendorTag:Hide()
-    pane.caption:SetText((series and L["30 days, each day you read the house: green up, red down"])
+    pane.caption:SetText((series and L["A price at each bell: green up, red down"])
         or (ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"])
         or L["30 days, the day's lowest: green up, red down"])
     if top == 0 then chart.empty:SetText(L["No price history yet: read the auction house on a few days."]); chart.empty:Show(); return end
@@ -1466,6 +1540,133 @@ end
 local function Icon(e)
     return e.icon or (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(e.id)) or 134400
 end
+
+-- The sheet for `e`, `foot` above the Market's bottom edge: the whole width (the pane steps aside; the game's bags
+-- open over where it is). The controls down the left; what it costs and brings beside them, then why the price,
+-- under them or in a column of its own, whichever fits (at a large text size, its first reason only).
+function AP.DrawSale(e, foot)
+    local sale = view.sale
+    sale:ClearAllPoints()
+    sale:SetPoint("TOPLEFT", view, "TOPLEFT", 10, -TOP)
+    sale:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -10, foot)
+    local W = math.max(300, barWidth + SIDE - 30)              -- (the Market's width, as Layout split it)
+    local H = math.max(200, (AP.viewHeight or 600) - TOP - foot)
+    local pad = 14
+    local name, q = ItemName(e)
+    sale.icon:SetTexture(Icon(e))
+    sale.kicker:SetText(L["Selling"])
+    sale.name:SetText(name .. GREY .. " x" .. e.count .. "|r")
+    if q then sale.name:SetTextColor(q.r, q.g, q.b) else sale.name:SetTextColor(unpack(C.text)) end
+    local head = math.floor(LineH(sale.kicker) + 3 + LineH(sale.name) + 0.5)
+    local icon = math.max(32, math.min(48, head))
+    sale.icon:SetSize(icon, icon)
+    sale.kicker:ClearAllPoints()
+    sale.kicker:SetPoint("TOPLEFT", sale.icon, "TOPRIGHT", 12, 0)
+    sale.name:ClearAllPoints()
+    sale.name:SetPoint("TOPLEFT", sale.kicker, "BOTTOMLEFT", 0, -3)
+    sale.name:SetWidth(W - pad * 2 - icon - 12)
+    local top = pad + math.max(icon, head) + 14
+    -- its foot: A posts, B leaves it, and the reminder over them
+    local by = pad - 4
+    view.salePost:Show(); view.saleCancel:Show()
+    local _, ph = FitChip(view.salePost)
+    FitChip(view.saleCancel)
+    view.salePost:ClearAllPoints()
+    view.salePost:SetPoint("BOTTOMLEFT", sale, "BOTTOMLEFT", pad, by)
+    view.saleCancel:ClearAllPoints()
+    view.saleCancel:SetPoint("LEFT", view.salePost, "RIGHT", 10, 0)
+    sale.note:ClearAllPoints()
+    sale.note:SetPoint("BOTTOMLEFT", sale, "BOTTOMLEFT", pad, by + ph + 6)
+    sale.note:SetWidth(W - pad * 2)
+    sale.note:SetText(L["Nothing is posted until you press A."])
+    local bottom = H - (by + ph + 6 + LineH(sale.note) + 10)     -- (how far down the rest may go)
+    -- the controls, a line each, LB RB beside the d-pad's price where it fits
+    local cw = 0
+    for _, b in ipairs({ view.price, view.priceBig, view.sheetAmount, view.saleDuration, view.advised }) do
+        b:Show()
+        FitChip(b)
+    end
+    local beside = view.price.wide + 8 + view.priceBig.wide <= math.max(320, (W - pad * 3) * 0.45)
+    cw = math.max(beside and (view.price.wide + 8 + view.priceBig.wide) or math.max(view.price.wide, view.priceBig.wide),
+        view.sheetAmount.wide, view.saleDuration.wide, view.advised.wide)
+    local y = top
+    for _, b in ipairs({ view.price, view.sheetAmount, view.saleDuration, view.advised }) do
+        local h = b:GetHeight()
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", sale, "TOPLEFT", pad, -y)
+        if b == view.price then
+            view.priceBig:ClearAllPoints()
+            if beside then
+                view.priceBig:SetPoint("LEFT", b, "RIGHT", 8, 0)
+            else
+                y = y + h + 6
+                view.priceBig:SetPoint("TOPLEFT", sale, "TOPLEFT", pad, -y)
+            end
+        end
+        y = y + h + 6
+    end
+    local controlsEnd = y
+    -- what it costs and brings beside them; why the price where it fits
+    local x = pad * 2 + cw
+    local rest = W - x - pad
+    local stacked = rest < 240                                   -- (too narrow beside them: under them)
+    local fx, fy, fw = x, top, rest
+    if stacked then fx, fy, fw = pad, controlsEnd + 6, W - pad * 2 end
+    sale.facts:ClearAllPoints()
+    sale.facts:SetPoint("TOPLEFT", sale, "TOPLEFT", fx, -fy)
+    local fh = sale.facts:Set({ AP.SheetRows(e) }, fw)
+    local why = AP.SheetWhy(e)
+    local function Tall(text, width)                             -- (wrapped: the game measures it, or a guess)
+        sale.why:SetWidth(width)
+        sale.why:SetText(text)
+        local okH, h = pcall(sale.why.GetStringHeight, sale.why)
+        if okH and type(h) == "number" and h > 0 then return h end
+        local _, size = sale.why:GetFont()
+        size = tonumber(size) or 11
+        local per, lines = math.max(10, math.floor(width / (size * 0.55))), 0
+        for line in (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. "\n"):gmatch("(.-)\n") do
+            lines = lines + math.max(1, math.ceil(#line / per))
+        end
+        return lines * size * 1.25
+    end
+    local function Put(text, wx, wy, width)
+        sale.why:ClearAllPoints()
+        sale.why:SetPoint("TOPLEFT", sale, "TOPLEFT", wx, -wy)
+        sale.why:SetWidth(width)
+        sale.why:SetText(text)
+        sale.why:Show()
+    end
+    local first = why:match("^[^\n]*") or why
+    local placed = false
+    for _, text in ipairs({ why, first }) do
+        local spots = {
+            { fx, fy + fh + 10, fw },                                -- under its figures
+            { pad, (stacked and (fy + fh + 10) or controlsEnd + 8), stacked and fw or cw },   -- under the controls
+        }
+        if not stacked and rest >= 2 * 240 + pad then                -- a column of its own
+            local half = math.floor((rest - pad) / 2)
+            sale.facts:ClearAllPoints()
+            sale.facts:SetPoint("TOPLEFT", sale, "TOPLEFT", fx, -fy)
+            spots[#spots + 1] = { fx + half + pad, top, rest - half - pad, half }
+        end
+        for _, at in ipairs(spots) do
+            if at[4] then                                            -- (the figures in the first half)
+                local h2 = sale.facts:Set({ AP.SheetRows(e) }, at[4])
+                if fy + h2 <= bottom then fh = h2 else sale.facts:Set({ AP.SheetRows(e) }, fw) end
+                if fy + h2 > bottom then at = nil end
+            end
+            if at and at[2] + Tall(text, at[3]) <= bottom then
+                Put(text, at[1], at[2], at[3])
+                placed = true
+                break
+            end
+        end
+        if placed then break end
+    end
+    if not placed then sale.why:SetText(""); sale.why:Hide() end
+    sale:Show()
+end
+
 AP.ItemName, AP.Icon = ItemName, Icon
 
 -- The lowest and highest of the days' lowest prices in the last `days` days (today among them), or nil
@@ -1586,11 +1787,9 @@ local function ShowPane(e)
     end
     if e.auction or e.bid then why = AP.MineWhy(e) end              -- your auctions and bids: what to do and why
     if e.shop then why = ns.AuctionShop.Why(e) end                  -- the house's goods: how the price stands
-    local sheet = AP.sheet and AP.sheet.id == e.id and e.count > 0
-    if sheet then why = AP.SheetWhy(e) end                          -- the post sheet: your price, and why
     pane.why:SetText(why)
-    local rows = ((e.auction or e.bid) and AP.MineRows(e)) or (e.shop and ns.AuctionShop.Rows(e))
-        or (sheet and AP.SheetRows(e)) or nil
+    local rows = ((e.auction or e.bid) and AP.MineRows(e)) or (e.shop and ns.AuctionShop.Rows(e)) or nil   -- (the post
+                                                                     -- sheet's figures are on it: AP.DrawSale)
     local table_ = pane.table:Set(rows and { rows } or {}, pane.chart:GetWidth())
     pane.why:ClearAllPoints()
     pane.why:SetPoint("TOPLEFT", rows and pane.table or pane.facts, "BOTTOMLEFT", 0, -8)
@@ -1600,8 +1799,9 @@ local function ShowPane(e)
 end
 
 -- The Exchange's pane, beside its list:
---   your account: what you are worth, large, and today's change; a line of your worth by day; what is in chits,
---   shares, shorts and puts; how you do against the whole market; whether shorts and puts are open to you.
+--   your account: what you are worth, large, and the change since the bell before; a line of your worth by bell;
+--   what is in chits, shares, shorts and puts; how you do against the whole market; whether shorts and puts are
+--   open to you; when the next bell can ring.
 --   a house or the coin: its trader, its prices, its numbers, what the trader says and what you carry of its goods
 --   that sells well now. With the trade sheet open, the trade in a table (what it costs, the cut, your chits after,
 --   the most it can lose) and what the trade means, in words.
@@ -1642,7 +1842,7 @@ function AP.TradeRows(t)
     }
     local why = words[t.how]
     if q.strike then
-        why = L["For %d days of prices you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now."]:format(X.PUT_DAYS, q.n, X.Fmt(q.strike))
+        why = L["For %d bells you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now."]:format(X.PUT_BELLS, q.n, X.Fmt(q.strike))
     end
     if q.why then why = RED .. q.why .. "|r\n" .. GREY .. why .. "|r" end
     return ns.Rows(rows), why
@@ -1694,8 +1894,8 @@ local function ShowHousePane(e)
         local share, gain = X.WorthChange()
         pane.best:ClearAllPoints()
         pane.best:SetPoint("TOPLEFT", big, "BOTTOMLEFT", 0, -2)
-        pane.best:SetText(share and L["%s (%s) since your last day of prices"]:format(X.GainText(gain), X.ShareText(share))
-            or (GREY .. L["Your worth by day starts today."] .. "|r"))
+        pane.best:SetText(share and L["%s (%s) since the bell before"]:format(X.GainText(gain), X.ShareText(share))
+            or (GREY .. L["Your worth by bell starts with this one."] .. "|r"))
         for i, w in ipairs(X.DB().worth) do series[i] = { d = w.d, p = w.v } end
         local db = X.DB()
         local inShares, inShorts, inPuts = 0, 0, 0
@@ -1710,6 +1910,9 @@ local function ShowHousePane(e)
         if you then facts[#facts + 1] = L["Since you started: you %s, the whole market %s"]:format(X.ShareText(you), X.ShareText(market)) end
         facts[#facts + 1] = X.Unlocked() and (GREEN .. L["Short selling and puts are open to you."] .. "|r")
             or (GREY .. L["Short selling and puts open once you know the basics: %d of %d lessons."]:format(X.Basics(), X.UNLOCK) .. "|r")
+        local wait = not X.Stale() and X.NextBell()           -- the bell: when the board can move again
+        facts[#facts + 1] = GREY .. (wait and L["The next bell can ring in %d min, when you read the auction house."]:format(math.ceil(wait / 60))
+            or L["The next bell rings when you read the auction house."]) .. "|r"
     else                                                     -- a house or the coin
         local h = e.x
         pane.icon:SetTexture(Icon({ id = h.icon }))
@@ -1723,14 +1926,14 @@ local function ShowHousePane(e)
         local share, goods = X.Change(h.key)
         if v then
             facts[#facts + 1] = L["Price"] .. " " .. AMBER .. X.Fmt(v) .. "|r   " .. X.ShareText(share)
-                .. ((share and not h.coin) and (GREY .. "   " .. L["on %d goods"]:format(goods) .. "|r") or "")
+                .. ((share and not h.coin and not h.inside) and (GREY .. "   " .. L["on %d goods"]:format(goods) .. "|r") or "")
         end
         if t then                                            -- the trade sheet
             local why
             rows, why = AP.TradeRows(t)
             said[#said + 1] = why
         else
-            facts[#facts + 1] = GREY .. X.Temper(h) .. "|r"
+            facts[#facts + 1] = GREY .. X.Temper(h) .. "|r"   -- (a shell's: what it holds, its worth and its gap)
             local n, paid = X.Held(h.key)
             if n > 0 then
                 facts[#facts + 1] = L["You hold %d, paid %s, worth %s now."]:format(n, X.Chits(paid), X.Chits(n * (v or 0)))
@@ -1747,30 +1950,36 @@ local function ShowHousePane(e)
         end
     end
     local head = 12 + math.max(30, TextH(pane.title) + 2 + bigH + TextH(pane.best, 1))
-    pane.chart:ClearAllPoints()
-    pane.chart:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
-    pane.facts:ClearAllPoints()
-    local chartH = 0
-    if rows then                                             -- the trade sheet takes the chart's place
-        pane.chart:Hide(); pane.caption:Hide()
-        pane.facts:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
-    else
-        pane.chart:Show(); pane.caption:Show()
-        pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
-        Chart(nil, series)
-        if e.account then pane.caption:SetText(L["Your worth, each day you read the house: green up, red down"]) end
-        chartH = pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6
-    end
     pane.facts:SetText(table.concat(facts, "\n"))
     if #facts > 0 then pane.facts:Show() else pane.facts:Hide() end
     local table_ = pane.table:Set(rows and { rows } or {}, pane.chart:GetWidth())
     local why = table.concat(said, "\n")
     pane.why:SetText(why)
+    local words = TextH(pane.facts, math.max(1, #facts)) + 8 + (rows and (table_ + 8) or 0)
+        + (#said > 0 and TextH(pane.why, Lines(why)) or 0) + 14
+    pane.chart:ClearAllPoints()
+    pane.chart:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+    pane.facts:ClearAllPoints()
+    local chartH = 0
+    if not rows then
+        pane.chart:Show(); pane.caption:Show()
+        Chart(nil, series)
+        if e.account then pane.caption:SetText(L["Your worth at each bell: green up, red down"]) end
+        chartH = pane.chart:GetHeight() + 3 + LineH(pane.caption) + 6
+    end
+    -- the trade sheet takes the chart's place; so do words that need the room down to the Market's foot (a long
+    -- house at a large text size on a small screen). (The actions sit left of the pane, under the list.)
+    local room = AP.viewHeight and (AP.viewHeight - 10 - FOOT - 12)
+    if rows or (room and head + 8 + chartH + words > room) then
+        pane.chart:Hide(); pane.caption:Hide()
+        chartH = 0
+        pane.facts:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
+    else
+        pane.facts:SetPoint("TOPLEFT", pane.caption, "BOTTOMLEFT", 0, -6)
+    end
     pane.why:ClearAllPoints()
     pane.why:SetPoint("TOPLEFT", rows and pane.table or pane.facts, "BOTTOMLEFT", 0, -8)
-    pane:SetHeight(math.floor(head + 8 + chartH
-        + TextH(pane.facts, math.max(1, #facts)) + 8 + (rows and (table_ + 8) or 0)
-        + (#said > 0 and TextH(pane.why, Lines(why)) or 0) + 14 + 0.5))
+    pane:SetHeight(math.floor(head + 8 + chartH + words + 0.5))
     pane:Show()
 end
 
@@ -1821,7 +2030,7 @@ local function HouseRow(r, e)
         else
             local p = e.put
             r.name:SetText(L["Put: %s"]:format(h.name))
-            r.why:SetText(GREY .. L["%d shares at %s, %d days of prices left"]:format(p.n, X.Fmt(p.strike), p.left) .. "|r")
+            r.why:SetText(GREY .. L["%d shares at %s, %d bells left"]:format(p.n, X.Fmt(p.strike), p.left) .. "|r")
             r.price:SetText(X.Chits(X.PutWorth(p)))
             r.trend:SetText(X.GainText(X.PutWorth(p) - p.paid))
         end
@@ -2066,6 +2275,7 @@ function AP:Draw()
         chosen.price = AP.sheet.price
         chosen.chance, chosen.odds = M.SellChance(chosen.id, chosen.price)
     end
+    if not AP.sheet and view.sale then view.sale:Hide() end
     view.chips = AP.sheet and AP.CHIPS.sheet or AP.CHIPS[mode]
     view.tabs:SetWidth(0)
     view.tabs:SetText(AP.TabsText(mode))
@@ -2206,15 +2416,25 @@ function AP:Draw()
     else
         ChipSays(view.post, L["Post"], false)
     end
-    if AP.sheet then
-        ChipSays(view.price, ns.MoneyColored(chosen.price) .. " " .. L["each"])
+    local foot = 8 + LayoutBar(view.bar, view.chips) + 5
+    RunTape(AP.tapeText or "", foot)
+    if AP.sheet then                                         -- the post sheet, in the list's place
+        for _, r in ipairs(AP.rows) do r:Hide() end
+        view.keptNote:SetText("")
+        ChipSays(view.price, L["Your price"] .. ": " .. ns.MoneyColored(chosen.price) .. " " .. L["each"])
         ChipSays(view.priceBig, L["Price by 10%"])
-        ChipSays(view.sheetAmount, L["%d of %d"]:format(amount, chosen.count), chosen.count > 1)
-        ChipSays(view.advised, L["Suggested price"], chosen.price ~= chosen.advised)
+        ChipSays(view.sheetAmount, L["How many"] .. ": " .. L["%d of %d"]:format(amount, chosen.count), chosen.count > 1)
+        ChipSays(view.saleDuration, L["How long"] .. ": " .. AP.DurationName(ns.db.ahDuration or AP.DURATION))
+        ChipSays(view.advised, L["Suggested price"] .. (chosen.advised and (": " .. ns.MoneyColored(chosen.advised)) or ""),
+            chosen.advised ~= nil and chosen.price ~= chosen.advised)
+        ChipSays(view.salePost, view.post.label:GetText(), view.post.on)
+        ChipSays(view.saleCancel, L["Cancel"])
+        AP.DrawSale(chosen, foot + ((ns.db.ahTicker and (AP.tapeText or "") ~= "") and (TAPE_H + 4) or 0))
+    elseif view.sale then
+        view.sale:Hide()
     end
-    RunTape(AP.tapeText or "", 8 + LayoutBar(view.bar, view.chips) + 5)
     local item = not chosen.cat and chosen or nil            -- (a kind of goods: no item to show)
-    ShowPane(item)
+    ShowPane((not AP.sheet) and item or nil)                 -- (the post sheet takes its place)
     AP.Tip(item)                                             -- after the pane: placed clear of its chart
 end
 
@@ -2413,7 +2633,12 @@ end
 ---------------------------------------------------------------------------
 function AP:Sheet()
     local e = self.chosen
-    if not (e and e.price and e.count > 0 and e.bag) then return false end
+    if not (e and e.price and e.count > 0 and e.bag) then                 -- (said in the debug report: why not)
+        ns.Note("market: no post sheet for %s (price %s, count %s, bag %s)", tostring(e and (e.name or e.id)),
+            tostring(e and e.price), tostring(e and e.count), tostring(e and e.bag))
+        return false
+    end
+    ns.Note("market: post sheet for %s", tostring(e.name or e.id))
     AP.sheet = { id = e.id, price = math.max(1, math.floor(e.price + 0.5)) }
     self:Refresh()
     return true
@@ -2551,6 +2776,7 @@ function AP.ShopChips(e)
         Shop.level == "item" and Shop.commodity and most > 1)
     ChipSays(view.bid, (e and e.min) and L["Bid %s"]:format(money(e.min)) or L["Bid"], Shop.CanBid(e))
     ChipSays(view.find, L["Search"])
+    ChipSays(view.fav, Shop.IsFavourite(e) and L["Remove favourite"] or L["Add favourite"], Shop.ItemOf(e) ~= nil)
 end
 
 -- The list changed under the cursor (a step in or out on the Buy page): it starts at the top
@@ -2742,6 +2968,7 @@ function AP:Pad(button)
             if Shop.Act(e) and into then self:Fresh() end
         elseif button == "PAD3" then Shop.AskBid(e)
         elseif button == "PAD4" then Shop.Type()
+        elseif button == "PADRSHOULDER" then if Shop.Favourite(e) then self:Refresh() end
         elseif button == "PADDLEFT" then if Shop.Amount(-1) then self:Refresh() end
         elseif button == "PADDRIGHT" then if Shop.Amount(1) then self:Refresh() end
         else return false end
@@ -2939,7 +3166,7 @@ function AP:ShowView()
     local opening = not view:IsShown()
     if opening then self.voice = math.random(0, 59) end      -- the Broker's way of saying things, this visit
     if opening then                                          -- (a button already held is not a press)
-        AP.press.taken, AP.press.letGo, AP.press.busy = {}, {}, AP.Busy()
+        AP.press.claimed, AP.press.pending, AP.press.acted, AP.press.busy = {}, {}, {}, AP.Busy()
         for _, key in ipairs(AP.WATCH) do AP.press.held[key] = ns.KeyHeld(key) end
         if house then AP.BagsAway(true) end
     end
@@ -3045,8 +3272,8 @@ function AP.Describe()
     rows[#rows + 1] = "its tabs: " .. (#tabs > 0 and table.concat(tabs, " ") or "none found")
     rows[#rows + 1] = ("our tab: %s, its buttons bound: %s, view shown: %s, rows per page: %s"):format(tostring(AP.tab ~= nil),
         tostring(AP.keys and AP.keys.on or false), tostring(view ~= nil and view:IsShown() and true or false), tostring(AP.perPage))
-    rows[#rows + 1] = ("presses: %d by the key binding, %d seen held, %d heard again and let be, %d left to the game's menus; bags shut under it %d times"):format(
-        AP.heard.binding or 0, AP.heard.held or 0, AP.heard.again or 0, AP.heard.left or 0, AP.bagsShut or 0)
+    rows[#rows + 1] = ("presses: %d by the key binding, %d seen held, %d heard again and let be, %d left to the game's menus; the game's bags open under it %d times"):format(
+        AP.heard.binding or 0, AP.heard.held or 0, AP.heard.again or 0, AP.heard.left or 0, AP.bagsUnder or 0)
     rows[#rows + 1] = ("portrait: %s, greeting: %s (kits %s), kept left out: %s"):format(
         tostring(view and view.portrait and view.portrait.from or "none"), tostring(ns.db.ahVoice),
         table.concat(AP.VOICE, " "), tostring(AP.hidden or 0))

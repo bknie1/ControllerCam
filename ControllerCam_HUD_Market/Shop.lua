@@ -84,7 +84,7 @@ function B.Browse(cat, text)
     if not (A and A.SendBrowseQuery) then return false end
     B.level, B.results, B.full, B.asked = "results", nil, false, nil
     B.cat, B.text = cat, text
-    B.item = nil
+    B.item, B.mine = nil, nil
     local query = { searchString = text or "", sorts = SORTS(), filters = {},
                     itemClassFilters = cat and cat.filters or {} }
     Log("browse %s%s", cat and tostring(cat.name) or "-", text and (" \"" .. text .. "\"") or "")
@@ -136,6 +136,7 @@ function B.ReadBrowse()
     end
     local okF, full = pcall(A.HasFullBrowseResults or function() return true end)
     B.results, B.full = out, not okF or full ~= false
+    if B.mine then B.full = true; B.MergeMine() end
     Log("browse found %d%s", #out, B.full and "" or " (more to come)")
 end
 
@@ -196,6 +197,7 @@ function B.List()
     if B.level == "item" then return B.lots or {} end
     if B.level == "results" then return B.results or {} end
     local out, at = {}, B.path[#B.path]
+    if not at then out = B.Mine() end
     if at then
         out[1] = { shop = "cat", key = "c:all", cat = at, all = true, known = L["All of %s"]:format(at.name), count = 0,
                    icon = B.ICON }
@@ -251,14 +253,21 @@ B.Each = Each
 -- A row: its name, what it is doing, its price, one more word, and whether it is a good buy
 function B.Row(e, name)
     local money = ns.MoneyColored
+    if e.mine then return name, GREY .. (e.names or "") .. "|r", "", "", false end
     if e.shop == "cat" then
         local subs = type(e.cat.subCategories) == "table" and #e.cat.subCategories or 0
         return name, subs > 0 and (GREY .. L["%d kinds"]:format(subs) .. "|r") or "", "", "", false
     end
     local deal, good = B.Deal(e.id, Each(e))
     if e.shop == "result" then
+        if e.paid and e.boughtN and e.boughtN > 0 then
+            local paid = GREY .. L["you paid %s each"]:format(money(math.floor(e.paid / e.boughtN + 0.5)) .. GREY) .. "|r"
+            deal = deal ~= "" and (deal .. GREY .. "  ·  |r" .. paid) or paid
+        end
+        local up = (e.n or 0) > 0 and (GREY .. L["%d up"]:format(e.n) .. "|r") or (GREY .. L["none up now"] .. "|r")
+        local fav = B.IsFavourite(e) and (GOLD .. "  " .. L["favourite"] .. "|r") or ""
         return name, deal, e.low and (GREY .. L["from"] .. "|r " .. money(e.low)) or "",
-            GREY .. L["%d up"]:format(e.n or 0) .. "|r" .. (e.own and (GOLD .. "  " .. L["yours too"] .. "|r") or ""), good
+            up .. (e.own and (GOLD .. "  " .. L["yours too"] .. "|r") or "") .. fav, good
     end
     local count = (e.n or 1) > 1 and (GREY .. " x" .. e.n .. "|r") or ""
     if e.own then return name .. count, GOLD .. L["yours"] .. "|r", money(Each(e) or 0) .. GREY .. " " .. L["each"] .. "|r", "", false end
@@ -327,6 +336,10 @@ function B.Why(e)
     elseif e.shop == "lot" then
         lines[#lines + 1] = L["Bids only: it is yours if no one bids more before it ends."]
     end
+    if B.ItemOf(e) then
+        lines[#lines + 1] = B.IsFavourite(e) and L["RB takes it off your favourites."]
+            or L["RB adds it to your favourites: they are the first line of the Buy page, to buy again quickly."]
+    end
     return table.concat(lines, "\n")
 end
 
@@ -339,6 +352,8 @@ function B.Says(list)
     end
     if B.level == "results" then
         if not B.results then return L["Asking the house..."] end
+        if B.mine == "ahFavs" then return L["Your favourites, with what the house asks now."] end
+        if B.mine == "ahBought" then return L["What you bought here before, the latest first."] end
         if #list == 0 then return L["Nothing of that is up."] end
         return L["%d found, cheapest first."]:format(#list) .. (B.full and "" or (" " .. L["More as you go down."]))
     end
@@ -353,6 +368,7 @@ end
 function B.Where()
     local parts = {}
     for _, c in ipairs(B.path) do parts[#parts + 1] = c.name end
+    if B.mine then parts[#parts + 1] = B.mine == "ahFavs" and L["Favourites"] or L["Bought before"] end
     if B.text and B.text ~= "" then parts[#parts + 1] = L["Search"] .. ": \"" .. B.text .. "\"" end
     if B.level == "item" and B.item then parts[#parts + 1] = tostring(B.item.known or "") end
     return #parts > 0 and (GREY .. table.concat(parts, "  >  ") .. "|r") or ""
@@ -364,6 +380,7 @@ end
 -- A on the chosen line: into a kind, what is up of it, or buy it
 function B.Act(e)
     if not e then return false end
+    if e.mine then return B.OpenMine(e.mine) end
     if e.shop == "cat" then
         local subs = type(e.cat.subCategories) == "table" and #e.cat.subCategories or 0
         if e.all or subs == 0 then return B.Browse(e.cat) end
@@ -379,7 +396,7 @@ end
 -- B: one step back (false at the top: the Market goes back to the house)
 function B.Up()
     if B.level == "item" then B.level, B.item, B.lots = "results", nil, nil; return true end
-    if B.level == "results" then B.level, B.results, B.text, B.cat = "cats", nil, nil, nil; return true end
+    if B.level == "results" then B.level, B.results, B.text, B.cat, B.mine = "cats", nil, nil, nil, nil; return true end
     if #B.path > 0 then B.path[#B.path] = nil; return true end
     return false
 end
@@ -433,7 +450,7 @@ function B.AskBuy()
     if not (e and A and A.StartCommoditiesPurchase) then return false end
     local cost, n = B.Cost(B.amount or 1)
     if n <= 0 then return false end
-    B.buying = { id = e.id, n = n, cost = cost, name = e.known }
+    B.buying = { id = e.id, n = n, cost = cost, name = e.known, item = e }
     local ok, err = pcall(A.StartCommoditiesPurchase, e.id, n)
     Log("buy %s x%d: about %s, asked the house%s", tostring(e.known), n, ns.Money(cost), ok and "" or (": " .. tostring(err)))
     if ok then ns.Say(L["Asking the house for the price..."]) else B.buying = nil end
@@ -482,7 +499,11 @@ function B.AskBuyout(e)
             local deal = B.Deal(e.id, Each(e))
             return deal ~= "" and deal or nil
         end,
-        OnAccept = function() B.Place(e, e.buyout, "buy out") end,
+        OnAccept = function()
+            if B.Place(e, e.buyout, "buy out") then
+                B.buying = { id = e.id, n = e.n or 1, cost = e.buyout, total = e.buyout, name = e.known, item = B.item }
+            end
+        end,
     })
     return ns.Dialog.Show("CCHUD_AH_BUYOUT", L["Buy out %s for %s?"]:format(tostring(e.known) ..
         ((e.n or 1) > 1 and (" x" .. e.n) or ""), ns.MoneyColored(e.buyout)), L["It comes to you by mail."])
@@ -519,9 +540,182 @@ function B.Bought(kind)
     Log("purchase: %s", kind)
     if kind == "failed" then ns.Say(L["The purchase did not go through: the list is read again."])
     elseif kind == "gone" then ns.Say(L["Those are gone or the price moved: the list is read again."])
-    else ns.Say(L["Bought: it comes to you by mail."]) end
+    else ns.Say(L["Bought: it comes to you by mail."]); B.Remember(B.buying) end
     B.buying = nil
     if B.item then C_Timer.After(0.3, function() if B.item then B.Look(B.item); Refresh() end end) end
+end
+
+---------------------------------------------------------------------------
+-- Favourites, and what you bought before (2026-12-06, the user: "let the user add/remove favorite auction items so
+-- they can quick buy later. Buy history would be good to quick access those items"): two lines at the top of the
+-- Buy page, each read from the house with what it asks now. RB on an item adds it or takes it off; a favourite is
+-- starred in the house's own window too where the game has that (C_AuctionHouse.SetFavoriteItem). Every purchase
+-- the house confirms is kept, the latest first. The Market keeps both lists itself, so they work on any client;
+-- where the house cannot search for a list of items (SearchForItemKeys), they are shown without prices.
+---------------------------------------------------------------------------
+B.MAX_FAVS, B.MAX_BOUGHT = 100, 40
+B.FAV_ICON = "Interface\\Icons\\INV_Misc_Note_01"
+B.BOUGHT_ICON = "Interface\\Icons\\INV_Misc_Coin_02"
+
+local function Saved(max)
+    return function(old)
+        local out, list = {}, {}
+        if type(old) ~= "table" then return out end
+        for k, r in pairs(old) do
+            if type(k) == "string" and type(r) == "table" and type(r.id) == "number" then
+                list[#list + 1] = { k = k, r = r }
+            end
+        end
+        table.sort(list, function(a, b) return (tonumber(a.r.t) or 0) > (tonumber(b.r.t) or 0) end)
+        for i = 1, math.min(#list, max) do
+            local k, r = list[i].k, list[i].r
+            out[k] = { id = r.id, lv = tonumber(r.lv) or 0, sfx = tonumber(r.sfx) or 0, pet = tonumber(r.pet) or 0,
+                       name = type(r.name) == "string" and r.name or nil,
+                       icon = (type(r.icon) == "number" or type(r.icon) == "string") and r.icon or nil, c = r.c == true or nil,
+                       t = tonumber(r.t) or 0, n = tonumber(r.n), paid = tonumber(r.paid), times = tonumber(r.times) }
+        end
+        return out
+    end
+end
+ns.RegisterSaved("ahFavs", Saved(B.MAX_FAVS))
+ns.RegisterSaved("ahBought", Saved(B.MAX_BOUGHT))
+
+local function Store(which) ns.db[which] = ns.db[which] or {}; return ns.db[which] end
+local function Count(t) local n = 0; for _ in pairs(t or {}) do n = n + 1 end; return n end
+local function Stamp() return (time and time()) or 0 end
+
+local function ItemKey(r)
+    return { itemID = r.id, itemLevel = r.lv or 0, itemSuffix = r.sfx or 0, battlePetSpeciesID = r.pet or 0 }
+end
+
+-- The item a line is of: a line of what was found, or the item whose auctions are listed
+function B.ItemOf(e)
+    if not e then return nil end
+    if e.shop == "result" and e.itemKey then return e end
+    if (e.shop == "tier" or e.shop == "lot") and B.item and B.item.itemKey then return B.item end
+    return nil
+end
+
+local function Record(it, old)
+    local key = it.itemKey
+    local r = old or {}
+    r.id, r.lv, r.sfx, r.pet = it.id, tonumber(key.itemLevel) or 0, tonumber(key.itemSuffix) or 0,
+        tonumber(key.battlePetSpeciesID) or 0
+    r.name, r.icon, r.c, r.t = it.known or r.name, it.icon or r.icon, it.commodity and true or nil, Stamp()
+    return r
+end
+
+local function Trim(t, max)
+    while Count(t) > max do
+        local oldest, at
+        for k, r in pairs(t) do if not at or (r.t or 0) < at then oldest, at = k, r.t or 0 end end
+        t[oldest] = nil
+    end
+end
+
+function B.IsFavourite(e)
+    local it = B.ItemOf(e)
+    return it and ns.db.ahFavs and ns.db.ahFavs[KeyOf(it.itemKey)] ~= nil or false
+end
+
+-- RB: added to your favourites, or taken off
+function B.Favourite(e)
+    local it = B.ItemOf(e)
+    if not it then return false end
+    local favs, k = Store("ahFavs"), KeyOf(it.itemKey)
+    local on = favs[k] == nil
+    if on then favs[k] = Record(it); Trim(favs, B.MAX_FAVS) else favs[k] = nil end
+    local A = AH()
+    if A and A.SetFavoriteItem then pcall(A.SetFavoriteItem, it.itemKey, on) end      -- (its window's star)
+    local name = tostring(it.known or "")
+    ns.Say(on and L["%s added to your favourites: the first line of the Buy page."]:format(name)
+        or L["%s taken off your favourites."]:format(name))
+    Log("favourite %s: %s", name, on and "on" or "off")
+    return true
+end
+
+-- A purchase the house confirmed: kept, the latest first
+function B.Remember(b)
+    local it = b and b.item
+    if not (it and it.itemKey) then return end
+    local bought, k = Store("ahBought"), KeyOf(it.itemKey)
+    local r = Record(it, bought[k])
+    r.n, r.paid, r.times = b.n, b.total or b.cost, (r.times or 0) + 1
+    bought[k] = r
+    Trim(bought, B.MAX_BOUGHT)
+end
+
+-- What is in one, the latest first: its first few names
+local function Names(which)
+    local list = {}
+    for _, r in pairs(ns.db[which] or {}) do list[#list + 1] = r end
+    table.sort(list, function(a, b) return (a.t or 0) > (b.t or 0) end)
+    local out = {}
+    for i = 1, math.min(#list, 3) do out[i] = tostring(list[i].name or "?") end
+    return table.concat(out, ", ") .. (#list > 3 and ", ..." or "")
+end
+
+-- The two lines at the top of the Buy page (each only once it has something in it)
+function B.Mine()
+    local out = {}
+    if Count(ns.db.ahFavs) > 0 then
+        out[#out + 1] = { shop = "cat", key = "c:favs", mine = "ahFavs", known = L["Favourites"], names = Names("ahFavs"),
+                          count = 0, icon = B.FAV_ICON }
+    end
+    if Count(ns.db.ahBought) > 0 then
+        out[#out + 1] = { shop = "cat", key = "c:bought", mine = "ahBought", known = L["Bought before"],
+                          names = Names("ahBought"), count = 0, icon = B.BOUGHT_ICON }
+    end
+    return out
+end
+
+-- A line of one you kept, as the house had not said what it asks for it
+local function Kept(k, r)
+    return { shop = "result", key = "r:" .. k, id = r.id, itemKey = ItemKey(r), count = 0, n = 0, low = nil,
+             known = r.name, icon = r.icon, commodity = r.c, kept = true }
+end
+
+-- Into one of them: the house asked what it asks for each now
+function B.OpenMine(which)
+    B.level, B.results, B.full, B.asked = "results", nil, true, nil
+    B.cat, B.text, B.item, B.mine = nil, nil, nil, which
+    local A, keys = AH(), {}
+    for _, r in pairs(ns.db[which] or {}) do keys[#keys + 1] = ItemKey(r) end
+    Log("open %s: %d", which, #keys)
+    if A and A.SearchForItemKeys and #keys > 0 then
+        return Ask(function() return pcall(A.SearchForItemKeys, keys, SORTS()) end)
+    end
+    B.results = {}
+    B.MergeMine()
+    return true
+end
+
+-- What the house said, with the ones it did not (none up now), in the list's own order
+function B.MergeMine()
+    local which = B.mine
+    if not (which and B.results) then return end
+    local saved, seen = ns.db[which] or {}, {}
+    for _, e in ipairs(B.results) do
+        local k = KeyOf(e.itemKey)
+        seen[k] = true
+        local r = saved[k]
+        if r then e.paid, e.boughtN, e.t = r.paid, r.n, r.t; e.known = e.known or r.name; e.icon = e.icon or r.icon end
+    end
+    for k, r in pairs(saved) do
+        if not seen[k] then
+            local e = Kept(k, r)
+            e.paid, e.boughtN, e.t = r.paid, r.n, r.t
+            B.results[#B.results + 1] = e
+        end
+    end
+    if which == "ahBought" then
+        table.sort(B.results, function(a, b) return (a.t or 0) > (b.t or 0) end)
+    else
+        table.sort(B.results, function(a, b)
+            if (a.n > 0) ~= (b.n > 0) then return a.n > 0 end
+            return tostring(a.known or "") < tostring(b.known or "")
+        end)
+    end
 end
 
 ---------------------------------------------------------------------------
@@ -659,6 +853,7 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, a1, a2)
         return
     elseif event == "AUCTION_HOUSE_CLOSED" then
         B.level, B.path, B.results, B.lots, B.item, B.text, B.cat, B.waiting, B.buying = "cats", {}, nil, nil, nil, nil, nil, nil, nil
+        B.mine = nil
         return
     end
     local P = ns.AuctionPanel
@@ -681,8 +876,10 @@ function B:Apply(run)
 end
 
 function B.Describe()
-    return { ("buy page: at %s, %d kinds deep, %s results, %s auctions, buying %s"):format(tostring(B.level), #B.path,
-        tostring(B.results and #B.results), tostring(B.lots and #B.lots), tostring(B.buying and B.buying.name)) }
+    return { ("buy page: at %s, %d kinds deep, %s results, %s auctions, buying %s; %d favourites, %d bought before (%s)"):format(
+        tostring(B.level), #B.path, tostring(B.results and #B.results), tostring(B.lots and #B.lots),
+        tostring(B.buying and B.buying.name), Count(ns.db.ahFavs), Count(ns.db.ahBought),
+        (AH() and AH().SearchForItemKeys) and "with prices" or "without prices") }
 end
 
 ns.RegisterModule("auctionshop", B)
