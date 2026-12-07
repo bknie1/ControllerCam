@@ -97,19 +97,20 @@ def lift(img, boxes, letter=172, depth=170):
     return Image.composite(ImageEnhance.Brightness(img).enhance(0.42), img, bed)
 
 
-def hide_around(img, box, blur=14, k=0.45, feather=10, opening=9):
-    """Chat drawn behind figures: what is thin (text) blurred and darkened, what is solid (bodies) kept."""
+def erase_green(img, box, grow=7):
+    """Green chat lines seen between figures: each letter filled with the ground around it, the figures untouched."""
     reg = img.crop(box)
-    a = np.asarray(reg).astype(np.int16)
-    solid = ((a.mean(axis=2) > 60) | ((a.max(axis=2) - a.min(axis=2)) > 50)).astype(np.uint8) * 255
-    keep = Image.fromarray(solid, "L").filter(ImageFilter.MinFilter(opening)).filter(ImageFilter.MaxFilter(opening))
-    keep = keep.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
-    edge = Image.new("L", reg.size, 0)
-    g = int(feather * 1.6)
-    ImageDraw.Draw(edge).rounded_rectangle((g, g, reg.width - g, reg.height - g), radius=18, fill=255)
-    cover = ImageChops.subtract(edge.filter(ImageFilter.GaussianBlur(feather)), keep)
-    hidden = ImageEnhance.Brightness(reg.filter(ImageFilter.GaussianBlur(blur))).enhance(k)
-    img.paste(Image.composite(hidden, reg, cover), box[:2])
+    a = np.asarray(reg).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    text = ((g > 40) & (g > r * 1.3) & (g > b * 1.35)).astype(np.uint8) * 255
+    m = Image.fromarray(text, "L").filter(ImageFilter.MaxFilter(grow))
+    keep = 1 - np.asarray(m, np.float32) / 255
+    # the ground: a wide blur of what is not text, weighted so the letters leave no trace in it
+    num = np.stack([np.asarray(Image.fromarray((a[..., i] * keep).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)),
+                               np.float32) for i in range(3)], axis=2)
+    den = np.asarray(Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), np.float32)
+    ground = np.clip(num / np.maximum(den[..., None] / 255, 0.02), 0, 255).astype(np.uint8)
+    img.paste(Image.composite(Image.fromarray(ground), reg, m.filter(ImageFilter.GaussianBlur(1.5))), box[:2])
     return img
 
 
@@ -363,24 +364,20 @@ def stories():
 
 def quest_talk():
     """Quest talk as a scene: the party on the left, the NPC on the right, the words and answers between."""
-    src = shot("quest-talk-party.webp")
-    # a nameplate seen faintly through the words: its dim letters flattened into the panel, the bright words kept
-    x0, y0, x1, y1 = 1068, 606, 1266, 650
-    a = np.asarray(src).copy()
-    reg = a[y0:y1, x0:x1].astype(np.int16)
-    faint = reg.mean(axis=2) < 105
-    reg[faint] = np.median(reg[faint].reshape(-1, 3), axis=0)
-    a[y0:y1, x0:x1] = reg.astype(np.uint8)
-    src = Image.fromarray(a)
+    src = erase_green(shot("quest-talk-uldaman.webp"), (20, 826, 650, 1060))   # the chat, behind the party
     base = grade(src, vig=0.45, title=(1100, 260, 0.85))
-    base = hide(base, [(0, 0, 345, 70),                 # damage meter: a party member's name
-                       (66, 466, 250, 612),             # the other party members' names
-                       (1604, 462, 1642, 536)],         # their marks in the quest list
-                feather=10)
-    base = hide_around(base, (20, 800, 670, 1070))     # the chat, behind the party
+    base = hide(base, [(0, 0, 345, 120),                # damage meter: the party's names
+                       (1626, 204, 1712, 230),          # a party member's name at the map's edge
+                       (1166, 424, 1272, 446),          # a nameplate
+                       (1604, 465, 1640, 488),          # names beside quests in the list ("Whole party" kept)
+                       (1554, 546, 1640, 568), (1554, 645, 1640, 668)],
+                feather=6)
+    base = hide(base, [(70, 470, 232, 493), (70, 517, 232, 540), (70, 564, 232, 586)],
+                feather=4)                              # the other party members' names, their bars kept
     c = Canvas(base)
-    c.callout((560, 690), (280, 300), "YOU AND YOUR PARTY", "bottom")
-    c.callout((1470, 700), (1556, 790), "WHOEVER SPEAKS STEPS CLOSER", "left", font("segoeuib.ttf", 22))
+    small = font("segoeuib.ttf", 22)
+    c.callout((420, 790), (290, 286), "YOUR WHOLE PARTY, BEHIND YOU", "bottom", small)
+    c.callout((1532, 606), (1104, 540), "WHICH OF YOU HAS EACH QUEST", "right", small)
     c.callout((1226, 906), (1372, 960), "WHAT A WILL ANSWER", "left")
     c.title("Quest talk", "Talking to someone plays as a scene")
     c.footer(["All they say at once", "Rewards picked with the pad", "Experimental, switched on in Settings"])
