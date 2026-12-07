@@ -2156,7 +2156,10 @@ end
 -- Is a menu or a window of the game's open, wanting the pad (its name), or nil? Looked at as each key comes in
 -- and every frame while the world map is open: the game's menus (a quest's Untrack / Focus / Share / Abandon, the
 -- path's lists), its drop-down lists and pop-ups, our own questions, and the game's cursor on anything that is
--- neither the world map nor ours. While one is, ours takes no button at all.
+-- neither the world map nor ours. While one is, ours takes no button at all. The game's cursor counts only while the
+-- d-pad is ours (the list, or ours shut): then only a menu of the game's can have moved it. In a dungeon the d-pad
+-- moves it, and it may walk off ours onto the game's own bars: that is no menu, and ours keeps B, LB, RB and the
+-- right stick (taking them away left the window deaf, with no way out but the mouse).
 M.GAME_POPUPS = { "DropDownList1", "DropDownList2", "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4",
                   "GameMenuFrame" }
 M.MENU_STRATA = { DIALOG = true, FULLSCREEN = true, FULLSCREEN_DIALOG = true, TOOLTIP = true }   -- (menus, pop-ups)
@@ -2184,7 +2187,7 @@ function M.GameBusy()
     end
     if ns.Dialog and ns.Dialog.visible then return "a question of ours" end
     local nav = rawget(_G, "SmartNavigation")
-    if type(nav) == "table" then
+    if type(nav) == "table" and not (M.Shown() and M.mode ~= "list") then
         local ok, b = Call(nav.GetCurrentButton, nav)
         if ok and type(b) == "table" then
             local okV, visible = Call(b.IsVisible, b)
@@ -2261,8 +2264,32 @@ end
 
 -- Each frame in a dungeon: a drop under the cursor shows its tooltip (as the mouse's does), and the log moves to
 -- keep what the cursor is on in view
+-- A frame in words for the report: its name, else its parents' ("UIParent > Bar > ?"), and its layer
+function M.FrameWords(f)
+    local parts = {}
+    for _ = 1, 4 do
+        if type(f) ~= "table" then break end
+        local okN, name = Call(f.GetName, f)
+        name = okN and ns.Plain(name)
+        table.insert(parts, 1, type(name) == "string" and name or "?")
+        if type(name) == "string" then break end
+        local okP, parent = Call(f.GetParent, f)
+        f = okP and parent or nil
+    end
+    return table.concat(parts, " > ")
+end
+
 function M.Cursor()
     local b, kind = M.CursorOn()
+    if not b then                                                   -- (off ours: where, for the report)
+        local nav = Nav()
+        local ok, at = Call(nav and nav.GetCurrentButton, nav)
+        if ok and type(at) == "table" and at ~= M.awayAt then
+            M.awayAt = at
+            local okS, strata = Call(at.GetFrameStrata, at)
+            M.cursorAway = ("%s (%s)"):format(M.FrameWords(at), okS and tostring(strata) or "?")
+        end
+    end
     if b ~= M.cursorAt then
         if M.tipped then Untip(); M.tipped = nil end
         M.cursorAt = b
@@ -2793,10 +2820,10 @@ function M.KeysReport()
     for why, n in pairs(M.opens) do opens[#opens + 1] = tostring(why) .. " " .. n end
     table.sort(opens)
     local h = M.heardKeys
-    return ("the controller: LB on the world map %s, ours %s (in a dungeon %s); presses heard by our binding %d, seen held %d, clicked %d, heard again and let be %d; window opened: %s; given to the game's menus %d times (now: %s), presses left to it %d; the game's cursor: put on ours %d times, last seen on our %s, the map under ours %s"):format(
+    return ("the controller: LB on the world map %s, ours %s (in a dungeon %s); presses heard by our binding %d, seen held %d, clicked %d, heard again and let be %d; window opened: %s; given to the game's menus %d times (now: %s), presses left to it %d; the game's cursor: put on ours %d times, last seen on our %s, off ours last on %s, the map under ours %s"):format(
         Set(M.openKeys), Set(M.keys), Set(M.insideKeys), h.binding or 0, h.held or 0, h.mouse or 0, M.repeats or 0,
         #opens > 0 and table.concat(opens, ", ") or "not yet", M.busyTimes or 0, tostring(M.busy or "none"),
-        M.yields or 0, M.aimed or 0, M.cursorSeen or "nothing yet",
+        M.yields or 0, M.aimed or 0, M.cursorSeen or "nothing yet", M.cursorAway or "nothing yet",
         M.covered and "kept out of its reach" or "within its reach")
 end
 
