@@ -140,6 +140,9 @@ local function PlaceAnnex(a, tooltip)
         end
     end
     Paint(a, tooltip)
+    if f:IsShown() and tooltip == rawget(_G, "GameTooltip") and T.PlaceCompare then   -- (the comparisons clear of it)
+        pcall(T.PlaceCompare)
+    end
 end
 
 local function BuildAnnex(a, tooltip)
@@ -357,6 +360,7 @@ function T.Annex(tooltip, lines)
         end
     end
     f:Show()
+    if tooltip == rawget(_G, "GameTooltip") and T.PlaceCompare then pcall(T.PlaceCompare) end   -- (clear of it)
 end
 
 ---------------------------------------------------------------------------
@@ -454,10 +458,46 @@ end
 -- The game's comparison tooltips (what you wear in that slot) for a tooltip we moved: further out from it, side
 -- by side, never back over the window. With no room that way they stay where the game put them.
 T.COMPARE = { "ShoppingTooltip1", "ShoppingTooltip2" }
+
+-- How far our panel under the tooltip reaches past its side ("LEFT" or "RIGHT"): wider than the tooltip, it
+-- grows away from the item, which is where the game puts the comparisons; 0 when it does not
+local function Overflow(tip)
+    local a = T.annex[tip]
+    if not (a and a.frame and a.frame:IsShown() and a.spot == "below" and a.fits == false) then return 0 end
+    local tw = Num(tip, "GetWidth")
+    if not (tw and a.wide and a.wide > tw) then return 0 end
+    return a.wide - tw, a.side
+end
+
+-- The game's comparisons, where it put them, moved out past our panel when the panel reaches under them
+local function ClearOfPanel(tip)
+    local over, side = Overflow(tip)
+    if over <= 0 then return end
+    local t = rawget(_G, T.COMPARE[1])
+    if not (type(t) == "table" and Shown(t)) then return end
+    local tl, tr, tt = Num(tip, "GetLeft"), Num(tip, "GetRight"), Num(tip, "GetTop")
+    local cl, cr, ct = Num(t, "GetLeft"), Num(t, "GetRight"), Num(t, "GetTop")
+    if not (tl and tr and tt and cl and cr and ct) then return end
+    local y = ct - tt                                           -- (level with the tooltip, as the game had it)
+    pcall(function()
+        if side == "RIGHT" and cl >= tr - 8 then
+            t:ClearAllPoints()
+            t:SetPoint("TOPLEFT", tip, "TOPRIGHT", over + 4, y)
+        elseif side == "LEFT" and cr <= tl + 8 then
+            t:ClearAllPoints()
+            t:SetPoint("TOPRIGHT", tip, "TOPLEFT", -(over + 4), y)
+        end
+    end)
+end
+T.ClearOfPanel = ClearOfPanel
+
 function T.PlaceCompare()
     local tip = rawget(_G, "GameTooltip")
     local b = tip and T.beside[tip]
-    if not b then return end
+    if not b then
+        if tip then ClearOfPanel(tip) end
+        return
+    end
     local okO, owner = pcall(function() return tip:GetOwner() end)
     if not okO or owner ~= b.owner then T.beside[tip] = nil; return end
     local tips, need = {}, 0
@@ -469,6 +509,9 @@ function T.PlaceCompare()
         end
     end
     if #tips == 0 then return end
+    local over, growing = Overflow(tip)
+    local past = (growing == b.side) and over or 0             -- (our panel reaches out under them: past it)
+    need = need + past
     local w = UIParent and Num(UIParent, "GetWidth")
     local l, r, s = Num(tip, "GetLeft"), Num(tip, "GetRight"), Scale(tip)
     if b.side == "RIGHT" then
@@ -477,11 +520,12 @@ function T.PlaceCompare()
         return
     end
     local prev = tip
-    for _, t in ipairs(tips) do
+    for i, t in ipairs(tips) do
+        local gap = 4 + (i == 1 and past or 0)
         pcall(function()
             t:ClearAllPoints()
-            if b.side == "RIGHT" then t:SetPoint("TOPLEFT", prev, "TOPRIGHT", 4, 0)
-            else t:SetPoint("TOPRIGHT", prev, "TOPLEFT", -4, 0) end
+            if b.side == "RIGHT" then t:SetPoint("TOPLEFT", prev, "TOPRIGHT", gap, 0)
+            else t:SetPoint("TOPRIGHT", prev, "TOPLEFT", -gap, 0) end
         end)
         prev = t
     end

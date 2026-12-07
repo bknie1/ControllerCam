@@ -377,6 +377,9 @@ local function OnItem(tooltip, data)
             if change then lines[#lines + 1] = { change, range, small = true } end
         end
     end
+    -- what you wear, beside it: its stats' worth too, beside its lines (and the changes' lines under them), as
+    -- much as fits inside it; no panel under it, so what does not fit is left out
+    if I.active and comparing and ns.Stats then ns.Stats.Lines(tooltip) end
     -- an item in a vendor's, bag's, bank's or auction house's window: its tooltip beside the window, not over it
     if I.active and not comparing and ns.Tooltip.Beside then ns.Tooltip.Beside(tooltip) end
     ns.Tooltip.Annex(tooltip, lines)

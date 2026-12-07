@@ -25,6 +25,7 @@ ns.RegisterSetting({
 
 -- The palette of the dressing
 S.GLASS = { 0.03, 0.04, 0.07, 0.82 }
+S.TIP_GLASS = 0.96                -- (a tooltip's glass: nearly solid, so a busy window under it does not show through)
 S.EDGE = { 0.55, 0.62, 0.75, 0.55 }
 S.SHINE = { 1, 1, 1, 0.06 }
 
@@ -187,7 +188,7 @@ end
 function S.PanelAlpha(p, k)
     if not p then return end
     p.k = k
-    p.back:SetColorTexture(S.GLASS[1], S.GLASS[2], S.GLASS[3], S.GLASS[4] * k)
+    p.back:SetColorTexture(S.GLASS[1], S.GLASS[2], S.GLASS[3], (p.glass or S.GLASS[4]) * k)
     p.shine:SetColorTexture(S.SHINE[1], S.SHINE[2], S.SHINE[3], S.SHINE[4] * k)
     S.EdgeColor(p, p.edge or S.EDGE)
 end

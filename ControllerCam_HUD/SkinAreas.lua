@@ -51,7 +51,8 @@ Area("tooltips", "Tooltips", "tooltips in dark glass, edged in the colour of a p
         local tip = _G[name]
         if tip and tip.CreateTexture then
             S.KeepHidden(rawget(tip, "NineSlice"))
-            S.Panel(tip, 0)
+            local p = S.Panel(tip, 0)
+            if p then p.glass = S.TIP_GLASS; S.PanelAlpha(p, p.k or 1) end
             n = n + 1
         end
     end
