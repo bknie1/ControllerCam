@@ -282,16 +282,53 @@ function TS.GameSets()
     return out
 end
 
+-- The kind of armour this character's sets are made of: the heaviest it wears now (cloth 1, leather 2, mail 3,
+-- plate 4), no heavier than its class can wear; with nothing worn, its class's. The game says a leather look is
+-- usable by a plate wearer here, so a leather set showed for a paladin (the user: "only show sets the character
+-- could feasibly equip"). Nil for a class we do not know: then nothing is left out.
+TS.ARMOR_MAX = { WARRIOR = 4, PALADIN = 4, DEATHKNIGHT = 4, HUNTER = 3, SHAMAN = 3, EVOKER = 3, ROGUE = 2, DRUID = 2,
+                 MONK = 2, DEMONHUNTER = 2, PRIEST = 1, MAGE = 1, WARLOCK = 1 }
+TS.WORN = { 1, 3, 5, 6, 7, 8, 9, 10 }                    -- head, shoulders, chest, waist, legs, feet, wrists, hands
+local function ArmorOf(itemID)
+    if not (itemID and C_Item and C_Item.GetItemInfoInstant) then return nil end
+    local ok, _, _, _, _, _, class, sub = pcall(C_Item.GetItemInfoInstant, itemID)
+    class, sub = ok and Num(class), ok and Num(sub)
+    if class == 4 and sub and sub >= 1 and sub <= 4 then return sub end
+end
+function TS.ArmorType()
+    local okC, _, class = pcall(UnitClass, "player")
+    local most = okC and TS.ARMOR_MAX[class or ""]
+    if not most then return nil end
+    local worn
+    for _, slot in ipairs(TS.WORN) do
+        local ok, id = pcall(GetInventoryItemID, "player", slot)
+        local a = ok and ArmorOf(Num(id))
+        if a and (not worn or a > worn) then worn = a end
+    end
+    return worn and math.min(worn, most) or most
+end
+
+-- Whether this character could wear a piece: armour of its kind, or anything that is not armour of a kind
+-- (cloaks, shirts, tabards: any class wears them)
+function TS.Wearable(itemID, cat)
+    if cat == 3 or not TS.armor then return true end          -- (a cloak is cloth for every class)
+    local a = ArmorOf(itemID)
+    return a == nil or a == TS.armor
+end
+
 -- A set as the list shows it: its pieces in slot order, how many you have, which are missing
 function TS.Summary(set)
     local bySlot = {}
     for _, s in pairs(TS.SlotMap()) do bySlot[s.slot] = s end
+    if TS.armor == nil then TS.armor = TS.ArmorType() or false end
     local list = {}
     for slot, it in pairs(set.pieces) do
         local s = bySlot[slot]
+        local fits = TS.Wearable(it.itemID, it.cat or (s and s.cat))
         list[#list + 1] = { slot = slot, slotName = s and s.name or tostring(slot), order = s and s.order or 99,
-                            name = it.name, use = it.use, have = it.have, cant = it.cant, quality = it.quality,
-                            source = it.source, itemID = it.itemID }
+                            name = it.name, use = fits and it.use or nil, have = it.have and fits or false,
+                            cant = it.cant or (not fits and (it.have or it.use ~= nil)) or false,
+                            quality = it.quality, source = it.source, itemID = it.itemID }
     end
     table.sort(list, function(a, b) return a.order < b.order end)
     local have, missing = 0, {}
@@ -309,6 +346,7 @@ end
 function TS.Collect(items)
     local seen, out = {}, {}
     TS.cantWear = {}                            -- sets you have pieces of, none of which this character can wear
+    TS.armor = TS.ArmorType() or false          -- (what it wears now: read again each time the list is made)
     local function add(set)
         TS.Summary(set)
         local id = set.name:lower()
