@@ -362,6 +362,8 @@ aún no se ha leído un precio
 Vender a un vendedor
 un coleccionable: quédatelo si lo quieres
 nada indica que lo necesites
+aún sin precio de subasta: se pide lo que cuestan sus materiales, más la comisión de la casa
+aún sin precio de subasta: se pide lo que valen sus materiales al desencantarlo
 solo están las tuyas: al precio de las tuyas, nunca por debajo
 5% por debajo del más bajo, para una venta rápida
 el mercado está hoy inusualmente bajo: precio cercano al habitual, para esperar compradores
@@ -1806,8 +1808,11 @@ aún sin precio habitual
 %d%% por encima de su precio habitual
 más o menos su precio habitual
 %d tipos
-desde
+pagaste %s cada uno
 %d a la venta
+nada a la venta ahora
+favorito
+desde
 también tuyas
 tuya
 cada uno
@@ -1832,15 +1837,21 @@ A muestra todas sus subastas, la más barata primero.
 La casa te vende primero lo más barato: elige cuántos con la cruceta; te dice el precio antes de pagar.
 A lo compra ya. X puja en su lugar: será tuyo si nadie puja más antes de que acabe.
 Solo pujas: será tuyo si nadie puja más antes de que acabe.
+RB lo quita de tus favoritos.
+RB lo añade a tus favoritos: son la primera línea de la página Comprar, para volver a comprar rápido.
 La casa de subastas de este cliente no se puede explorar desde aquí.
 Elige un tipo de mercancía o pulsa Y para buscar por nombre.
 %s: elige un tipo, o la primera línea para todo.
 Preguntando a la casa...
+Tus favoritos, con lo que pide la casa ahora.
+Lo que compraste aquí antes, lo último primero.
 No hay nada de eso a la venta.
 %d encontrados, los más baratos primero.
 Más a medida que bajas.
 Ya no queda nada a la venta.
 %s: %d a la venta, los más baratos primero.
+Favoritos
+Comprado antes
 Buscar
 Preguntando el precio a la casa...
 No comprar
@@ -1858,6 +1869,8 @@ Si nadie puja más antes de que acabe, te llega por correo; si alguien lo hace, 
 La compra no se realizó: se vuelve a leer la lista.
 Ya no están o el precio cambió: se vuelve a leer la lista.
 Comprado: te llega por correo.
+%s añadido a tus favoritos: la primera línea de la página Comprar.
+%s quitado de tus favoritos.
 Tu puja está hecha: si nadie puja más, te llega por correo.
 Fondo de Recién Llegados Skyborne
 un recién llegado Skyborne
@@ -1921,6 +1934,25 @@ hierbas, esencias y polvos
 Todos buscan %s. El bosque da, pero no recogemos más de lo que puede ceder.
 %s ha bajado. Paciencia: las estaciones cambian.
 %s descansa, como descansa el bosque.
+Inversiones Escorial
+Vix Mechapronta
+goblin
+mineral de ambos bandos
+Fideicomiso Rollo y Piel
+Mogs Librocuentas
+pieles y tela de ambos bandos
+Socios Ruedamarea
+Nix Valesentina
+pesca y piezas de ambos bandos
+Inversiones Vial Verde n.º 7
+Sprocka Silbachispa
+hierbas de ambos bandos
+Anoche pasaron los guardias. El precio cayó; lo de dentro, no. Saca tus propias conclusiones.
+Alguien compró el lote por su valor completo. Sin preguntas, y sin respuestas.
+Barato hoy: pagas bastante menos de lo que hay dentro. No me preguntes por qué.
+El descuento de siempre. Precios de trastienda para género de trastienda.
+Casi al precio de lo que hay dentro. Justo, por una vez. No te acostumbres.
+Tras la caída recompramos nuestras propias acciones. Cuidamos de lo nuestro.
 Mrglcoin
 Gárgaras el Promotor
 múrloc
@@ -1933,12 +1965,13 @@ Gárgaras se ha ido del estanque, y las fichas se fueron con él.
 Horda
 Alianza
 una moneda
+la trastienda
 El tablero
 un índice de mercado
-El precio de cada casa sigue a sus mercancías: el punto medio de cómo se movieron sus precios cada día que leíste la casa de subastas. Un precio puede mentir; el punto medio de muchos rara vez miente.
+El precio de cada casa sigue a sus mercancías: el punto medio de cómo se movieron sus precios desde la última campana. Un precio puede mentir; el punto medio de muchos rara vez miente.
 El mismo mineral, dos casas
 riesgo y recompensa
-Durotar y Rocahonda comercian con el mismo mineral. La casa de la Horda pide prestado para crecer, así que oscila una vez y media lo que sus mercancías; la casa de la Alianza juega sobre seguro, oscila menos y paga un poco cada día que vienes. Más oscilación significa más que ganar y más que perder.
+Durotar y Rocahonda comercian con el mismo mineral. La casa de la Horda pide prestado para crecer, así que oscila una vez y media lo que sus mercancías; la casa de la Alianza juega sobre seguro, oscila menos y paga un poco por cada día que la tienes. Más oscilación significa más que ganar y más que perder.
 Repartir
 diversificación
 Más de la mitad de tu valor está en una sola casa. Una casa puede perder una quinta parte en un día, pero nueve rara vez caen juntas, así que repartir hace que un mal día te cueste menos.
@@ -1977,32 +2010,58 @@ cobertura
 Compraste un put sobre una casa de la que tienes acciones. Si cae, el put paga lo que las acciones pierden por debajo de su precio. Pagaste un poco para poner tope a un mal día, como un granjero asegura su cosecha.
 Se acaba el tiempo
 decaimiento temporal
-Tu put venció con el precio por encima del suyo, así que no pagó nada. Un put vale menos con cada día que pasa, porque queda menos tiempo para que el precio caiga.
+Tu put venció con el precio por encima del suyo, así que no pagó nada. Un put vale menos con cada campana que pasa, porque queda menos tiempo para que el precio caiga.
 Lunes negro
 el crac de 1987
-Todo el tablero cayó una décima parte en un día. El 19 de octubre de 1987, el mercado de Nueva York cayó más de una quinta parte en un solo día. Las bolsas añadieron entonces pausas que detienen la negociación cuando los precios caen demasiado rápido.
+Todo el tablero cayó una décima parte en una campana. El 19 de octubre de 1987, el mercado de Nueva York cayó más de una quinta parte en un solo día. Las bolsas añadieron entonces pausas que detienen la negociación cuando los precios caen demasiado rápido.
 Una burbuja
 la burbuja de Tokio
-Un precio se ha más que duplicado en pocos días. El mercado de Tokio casi se triplicó a finales de los años 80, tocó techo a finales de 1989 y tardó 34 años en volver a esa cima. Los precios que suben tan rápido suelen caer igual de rápido.
+Un precio se ha más que duplicado en cinco campanas. El mercado de Tokio casi se triplicó a finales de los años 80, tocó techo a finales de 1989 y tardó 34 años en volver a esa cima. Los precios que suben tan rápido suelen caer igual de rápido.
+La campana
+sesiones bursátiles
+El tablero se mueve como mucho una vez cada dos horas, en la primera campana después de que leas la casa de subastas. ¿Una semana fuera? Se mueve una vez cuando vuelves, por todo lo que hicieron sus mercancías mientras tanto, y los pagos cuentan cada día que tuviste. Mirar todo el día no rinde más que una visita cada pocas horas. La bolsa de Tokio aún negocia en una sesión de mañana y otra de tarde.
+Crecimiento o pago
+crecimiento e ingresos
+Una casa de la Horda no te paga nada: se queda lo que gana y crece, así que su precio sube un poco con el tiempo. Una casa de la Alianza, en cambio, reparte. Un pago y una subida pueden ser las mismas fichas: uno cae en tu bolsa y la otra en el precio.
+La recompra
+una recompra de acciones
+Una casa de la Alianza cayó con fuerza en una campana y recompró sus propias acciones en la siguiente, recuperando la mitad de la caída. Las casas firmes suelen defender su precio. Eso convierte una caída fuerte en una ocasión de compra, no en una promesa.
+Menos de lo que hay dentro
+un descuento sobre el valor liquidativo
+Una sociedad pantalla tiene acciones de una casa de la Horda y otra de la Alianza, y aun así se vende por menos de lo que valen juntas. Si compras con un gran descuento puedes ganar dos veces: cuando sube lo de dentro y cuando se cierra la brecha. Algunas brechas siguen abiertas mucho tiempo.
+Una redada en la trastienda
+una venta por pánico
+El rumor de una redada hundió una sociedad pantalla muy por debajo de lo que tiene dentro, aunque nada cambió. Los precios que pone el miedo suelen volver cuando el miedo pasa. El riesgo es el día en que algo de dentro de verdad ha desaparecido.
+Comprada entera
+una adquisición
+Alguien compró lo que tenía una sociedad pantalla por su valor completo, y la brecha se cerró en una campana. A sus accionistas se les pagó a ese precio, y quienes compraron con descuento ganaron toda la brecha de una vez.
 %d fichas
 Aún no hay precios: lee primero la casa de subastas.
 No tienes acciones de esta casa.
 Nadie presta Mrglcoin. Nadie lo recuperaría jamás.
 No estás en corto aquí.
 Nadie vende puts sobre Mrglcoin.
+La trastienda solo negocia en Bahía del Botín, Gadgetzan y Vista Eterna.
+El tablero espera la próxima campana: lee la casa de subastas y sonará.
 El Corredor presta acciones y vende puts cuando conozcas lo básico: %d de %d lecciones.
 No tienes fichas suficientes: cuesta %s.
 El precio está por encima del precio del put: ahora no pagaría nada.
-En tu tablero: %d de %d grandes subidas retrocedieron en cinco días de precios.
+En tu tablero: %d de %d grandes subidas retrocedieron en cinco campanas.
 En el ancho mundo: %s.
 %s x%d: %d%% por encima de su precio habitual, buen momento para vender algo.
-Horda: pide prestado para crecer, así que se mueve %s veces lo que sus mercancías.
-Alianza: juega sobre seguro, así que se mueve %s veces lo que sus mercancías, y paga %s del valor de tus acciones cada día que lees la casa de subastas.
-Nada detrás: cada día oscila según el humor del lago.
-Todo el mercado: se mueve como sus mercancías.
+Horda: pide prestado para crecer, así que se mueve %s veces lo que sus mercancías y crece un %s al día.
+Alianza: juega sobre seguro y se mueve %s veces lo que sus mercancías. Paga un %s al día de lo que tienes; tras una caída del %s en una campana, recompra la mitad.
+Solo se negocia en Bahía del Botín, Gadgetzan y Vista Eterna, con una comisión del %s.
+Una sociedad pantalla con acciones de %s y %s.
+un %s por debajo de
+un %s por encima de
+Una sociedad pantalla con acciones de %s y %s, que valen %s; su precio está %s eso.
+Nada detrás: en cada campana oscila según el humor del lago.
+Todo el mercado: se mueve como sus mercancías y crece un %s al día.
 Llamada de margen: tu venta en corto de %s fue recomprada.
+Comprada entera: lo que tenías en %s se liquidó por su valor completo.
 Lección nueva: %s, en Lecciones.
-La campana de apertura: día %d de tu tablero.
+La campana: precios nuevos en el tablero.
 Aún no hay precios: lee todos los precios y el tablero se abre.
 Valor %s: tú %s, todo el mercado %s desde que empezaste.
 %s para gastar
@@ -2038,11 +2097,13 @@ Mercado
 cada moneda contada, amigo
 No hay nada en tus bolsas que se pueda vender aquí.
 Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.
-30 días, cada día que lees la casa de subastas: verde sube, rojo baja
+Un precio en cada campana: verde sube, rojo baja
 Cada visita una vela: verde cerró más alto, rojo más bajo
 30 días, el más bajo del día: verde sube, rojo baja
 Aún no hay historial de precios: lee la casa de subastas durante unos días.
 Solo un día de precios: la línea crece cada día que visitas la casa de subastas.
+Vendiendo
+No se publica nada hasta que pulses A.
 Pediría %s cada uno
 Pido %s cada uno, %s por los %d que sueltas; %d se quedan contigo
 Pide %s cada uno, %s por los %d
@@ -2074,10 +2135,10 @@ Desde ahora son tuyas: su valor sigue al precio.
 Recibes el precio de hoy, menos la comisión.
 Vendes ahora acciones prestadas y debes recomprarlas más tarde. Si el precio sube, lo que puedes perder no tiene límite; el Corredor las recompra por ti si tu pérdida se acerca a lo que reservaste.
 Recompras las acciones que debes. Lo que reservaste vuelve a ti.
-Durante %d días de precios puedes vender %d acciones a %s cada una, sea cual sea entonces el precio. Lo máximo que puedes perder es lo que pagas ahora.
+Durante %d campanas puedes vender %d acciones a %s cada una, sea cual sea entonces el precio. Lo máximo que puedes perder es lo que pagas ahora.
 Tu cuenta
-%s (%s) desde tu último día de precios
-Tu valor día a día empieza hoy.
+%s (%s) desde la campana anterior
+Tu valor campana a campana empieza con esta.
 Para gastar
 En acciones y monedas
 En ventas en corto
@@ -2085,17 +2146,19 @@ En puts, si se usan ahora
 Desde que empezaste: tú %s, todo el mercado %s
 La venta en corto y los puts están a tu alcance.
 La venta en corto y los puts se abren cuando conozcas lo básico: %d de %d lecciones.
+La próxima campana puede sonar en %d min, cuando leas la casa de subastas.
+La próxima campana suena cuando lees la casa de subastas.
 Precio
 sobre %d mercancías
 Tienes %d, pagaste %s, ahora valen %s.
 Estás en corto en %d, con %s reservado; recomprar ahora: %s.
 El Corredor: pregunta qué hay detrás. Aquí, nada más que un múrloc.
-Tu valor, cada día que lees la casa de subastas: verde sube, rojo baja
+Tu valor en cada campana: verde sube, rojo baja
 %d acciones, pagaste %s
 En corto: %s
 %d acciones debidas, %s reservado
 Put: %s
-%d acciones a %s, quedan %d días de precios
+%d acciones a %s, quedan %d campanas
 sin datos
 Confirmar: %s
 Cuántas
@@ -2158,8 +2221,11 @@ Publicar
 Publicar %d de %d a %s cada uno
 Publicar %d por %s
 Poner los %d por %s
+Tu precio
 Precio en 10%
+Duración
 Precio sugerido
+Cancelar
 Vendida
 el dinero llega por correo
 rebajada: %s
@@ -2189,9 +2255,7 @@ Cancelar cuesta %s.
 ¿Cancelar tu subasta de %s?
 Te vuelve por correo; el depósito no se devuelve.
 Cancelada: te vuelve por correo.
-Tu precio
 En total
-Duración
 Depósito
 Comisión de la casa
 Recibes si se vende
@@ -2210,6 +2274,8 @@ Ver sus subastas
 Comprar %d por %s
 Comprar ya por %s
 Pujar %s
+Quitar favorito
+Añadir favorito
 %s: ya no está marcado para la casa de subastas
 %s: marcado para vender en la casa de subastas
 Este cliente no permite publicar en la casa de subastas desde aquí.
@@ -2226,7 +2292,7 @@ el gráfico de precios del Mercado es una vela por cada día que visitaste la ca
 Mercado: cinta de precios
 una cinta en la parte inferior del Mercado: adónde fueron los precios desde tu penúltima visita, verde al alza y rojo a la baja, para lo que llevas y vendiste y para los mercados concurridos que más se movieron; desactivado: sin cinta
 Mercado: la Bolsa
-una página del Mercado con un juego de bolsa que se juega con fichas, nunca con oro: acciones de nueve casas comerciales cuyos precios siguen a las mercancías que lees en la casa de subastas, la moneda de un múrloc, la venta en corto y las opciones de venta (puts), y las lecciones del Corredor sobre el comercio; desactivado: no hay tal página
+una página del Mercado con un juego de bolsa que se juega con fichas, nunca con oro: acciones de nueve casas comerciales cuyos precios siguen a las mercancías que lees en la casa de subastas, las sociedades pantalla de la trastienda goblin (negociadas en Bahía del Botín, Gadgetzan y Vista Eterna), la moneda de un múrloc, la venta en corto y las opciones de venta (puts), y las lecciones del Corredor sobre el comercio. El tablero se mueve como mucho cada dos horas, cuando lees la casa de subastas; desactivado: no hay tal página
 abrir o cerrar el Mercado (una pestaña de la casa de subastas)
 qué casa de subastas tiene este cliente (para solucionar problemas)
 recolectar

@@ -3568,6 +3568,154 @@ class PadKeysLeaveTheTriggers(unittest.TestCase):
         self.assertIsNone(e.mock.overrides.PADRTRIGGER)
 
 
+class PadKeysWaitForLetGo(unittest.TestCase):
+    """A window's bindings never change on a key that is held: the change waits until it is let go. On 2026-12-06 the
+    Market and its questions changed bindings as A and B went down, and the gamepad bar's state was then found
+    written by ControllerCam_HUD_Market (the game refused its own SetPreferredGamepadInteractTarget at the house)."""
+
+    keys = PadKeysLeaveTheTriggers.keys
+
+    def test_bound_once_the_key_is_let_go(self):
+        e = Env()
+        K = self.keys(e, "WaitTest", ["PAD1", "PAD2"])
+        e.mock.keysDown.PAD1 = True                                  # A still down from the press that opened it
+        K.Set(K, True)
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertIsNone(e.mock.overrides.PAD2)                     # (none of its keys: all wait together)
+        e.update(0.1)
+        self.assertIsNone(e.mock.overrides.PAD1)                     # still held
+        e.mock.keysDown.PAD1 = False
+        e.update(0.1)
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_Key_WaitTest_PAD1:LeftButton")
+        self.assertEqual(e.mock.overrides.PAD2, "CLICK ControllerCamHUD_Key_WaitTest_PAD2:LeftButton")
+        self.assertTrue(K.on)
+        self.assertEqual(e.errors(), [])
+
+    def test_given_back_once_the_key_is_let_go(self):
+        e = Env()
+        K = self.keys(e, "BackTest", ["PAD1", "PAD2"])
+        K.Set(K, True)
+        e.mock.keysDown.PAD2 = True                                  # B closes it, and is still down
+        K.Set(K, False)
+        self.assertEqual(e.mock.overrides.PAD2, "CLICK ControllerCamHUD_Key_BackTest_PAD2:LeftButton")
+        e.mock.keysDown.PAD2 = False
+        e.update(0.1)
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertIsNone(e.mock.overrides.PAD2)
+        self.assertFalse(K.on)
+
+    def test_opened_and_closed_while_held_changes_nothing(self):
+        e = Env()
+        K = self.keys(e, "BothTest", ["PAD1"])
+        e.mock.keysDown.PAD1 = True
+        K.Set(K, True)
+        K.Set(K, False)
+        e.mock.keysDown.PAD1 = False
+        e.update(0.1)
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertFalse(K.on)
+
+    def test_a_key_it_does_not_bind_does_not_hold_it_up(self):
+        e = Env()
+        K = self.keys(e, "OtherTest", ["PAD1", "PADLTRIGGER"])
+        e.mock.keysDown.PAD4 = True                                  # not one of its keys
+        e.mock.keysDown.PADLTRIGGER = True                           # watched, never bound: no binding to wait for
+        K.Set(K, True)
+        self.assertIsNotNone(e.mock.overrides.PAD1)
+
+    def test_a_fight_gives_them_back_held_or_not(self):
+        e = Env()
+        K = self.keys(e, "FightTest", ["PAD1"])
+        K.Set(K, True)
+        e.mock.keysDown.PAD1 = True
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertFalse(K.on)
+
+    def test_waiting_to_bind_when_a_fight_starts_binds_after_it(self):
+        e = Env()
+        K = self.keys(e, "AfterTest", ["PAD1"])
+        e.mock.keysDown.PAD1 = True
+        K.Set(K, True)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        e.mock.keysDown.PAD1 = False
+        e.update(0.1)
+        self.assertIsNone(e.mock.overrides.PAD1)                     # (no bindings change in a fight)
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        self.assertIsNotNone(e.mock.overrides.PAD1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_question_asked_with_a_held_takes_its_keys_once_a_is_let_go(self):
+        e = Env()
+        answered = []
+        e.ns.Dialog.Define("WAIT_TEST", e.lua.table(text="Cancel it?", button1="Yes", button2="No",
+                                                    OnAccept=lambda *a: answered.append("yes")))
+        e.mock.keysDown.PAD1 = True                                  # A, the press that asked it, still down
+        e.ns.Dialog.Show("WAIT_TEST")
+        self.assertTrue(e.g.ControllerCamHUD_Dialog.shown)
+        self.assertIsNone(e.mock.overrides.PAD1)
+        e.mock.keysDown.PAD1 = False
+        e.update(0.1)
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_Key_Ask_PAD1:LeftButton")
+        b = e.g.ControllerCamHUD_Key_Ask_PAD1                        # A again: the answer
+        b.scripts.OnClick(b)
+        self.assertEqual(answered, ["yes"])
+        self.assertIsNone(e.mock.overrides.PAD1)                     # (the click comes as it is let go)
+        self.assertEqual(e.errors(), [])
+
+
+class BarStateWatch(unittest.TestCase):
+    """The debug report says which step of ours the gamepad bar's state was first found written after (read only)."""
+
+    def env(self, debug="true"):
+        e = Env(db="{ v = 14, debug = %s }" % debug)
+        e.lua.execute("""
+            GamepadMainActionBarFramePageUnit = { activeBar = {} }
+            BAR_WRITER = nil
+            function issecurevariable(t, k)
+                if t == GamepadMainActionBarFramePageUnit and k == "activeBar" and BAR_WRITER then
+                    return false, BAR_WRITER
+                end
+                return true, nil
+            end
+        """)
+        return e
+
+    def found(self, e):
+        return [n for n in e.ns.notes.values() if "gamepad bar's state" in n]
+
+    def test_the_first_step_after_it_is_noted_once(self):
+        e = self.env()
+        e.ns.Note("market: button PAD1")
+        self.assertEqual(self.found(e), [])                          # the game's own: nothing said
+        e.g.BAR_WRITER = "ControllerCam_HUD_Market"
+        e.ns.Note("market: button PAD2")
+        e.ns.Note("market: shown")
+        notes = self.found(e)
+        self.assertEqual(len(notes), 1)
+        self.assertIn("written by ControllerCam_HUD_Market", notes[0])
+        self.assertIn("market: button PAD2", notes[0])
+
+    def test_a_binding_change_and_a_question_are_checked_too(self):
+        e = self.env()
+        e.g.BAR_WRITER = "ControllerCam_HUD"
+        K = PadKeysLeaveTheTriggers.keys(self, e, "BarTest", ["PAD1"])
+        K.Set(K, True)
+        notes = self.found(e)
+        self.assertEqual(len(notes), 1)
+        self.assertIn("keys of BarTest bound", notes[0])
+
+    def test_quiet_without_the_debug_report(self):
+        e = self.env(debug="false")
+        e.g.BAR_WRITER = "ControllerCam_HUD"
+        e.ns.CheckBar("anything")
+        self.assertIsNone(e.ns.barWrittenBy)
+        self.assertEqual(e.errors(), [])
+
+
 class GroupFrames(unittest.TestCase):
     def member(self, e, i=1, **kw):
         data = e.lua.table(name="Friend%d" % i, health=800, healthMax=1000, power=50, powerMax=100,
@@ -11804,6 +11952,35 @@ class TooltipPanelLayout(unittest.TestCase):
     """The panel under an item's tooltip: a set width, long lines wrapped in it, small lines smaller, and the
     price's graph across the bottom (2026-12-06: the user's own layout)."""
 
+    def test_the_comparison_moves_out_past_a_panel_wider_than_its_tooltip(self):
+        e = Env()
+        e.lua.execute("""
+            OWNER = CreateFrame("Button", nil, UIParent)
+            OWNER.GetCenter = function() return 300, 700 end            -- the item: left of the tooltip
+            GameTooltip.GetOwner = function() return OWNER end
+            GameTooltip.GetWidth = function() return 200 end           -- narrower than the panel (300)
+            GameTooltip.GetLeft = function() return 500 end
+            GameTooltip.GetRight = function() return 700 end
+            GameTooltip.GetTop = function() return 800 end
+            GameTooltip.GetBottom = function() return 600 end
+            GameTooltip.GetCenter = function() return 600, 700 end
+            GameTooltipTextLeft1 = { GetText = function() return "Heavy Mithril Pants" end }
+            SHOP1 = CreateFrame("GameTooltip", "ShoppingTooltip1", UIParent)
+            SHOP1.shown = true
+            SHOP1.GetLeft = function() return 704 end                  -- where the game put it: beside the tooltip
+            SHOP1.GetRight = function() return 984 end
+            SHOP1.GetTop = function() return 790 end
+            SHOP1.points = {}
+            SHOP1.SetPoint = function(self, ...) self.points[#self.points + 1] = { ... } end
+            SHOP1.ClearAllPoints = function(self) self.points = {} end""")
+        g, T = e.g, e.ns.Tooltip
+        T.Annex(g.GameTooltip, e.lua.table_from([e.lua.table_from(["Keep: against yours, -20% this spec"])]))
+        p = g.SHOP1.points[1]
+        self.assertEqual((p[1], p[3]), ("TOPLEFT", "TOPRIGHT"))
+        self.assertTrue(e.same(p[2], g.GameTooltip))
+        self.assertEqual((p[4], p[5]), (104, -10))                     # past the panel's extra 100, level as it was
+        self.assertEqual(e.errors(), [])
+
     def test_lines_wrap_inside_a_set_width_and_small_lines_are_smaller(self):
         e = Env()
         e.lua.execute("""
@@ -13634,6 +13811,34 @@ class StatValues(unittest.TestCase):
         self.assertEqual(len(list(e.ns.Stats.Marks(tip).values())), 0)
         self.assertEqual(e.errors(), [])
 
+    def test_what_you_wear_beside_it_has_its_worth_too(self):
+        e = self.env("HUNTER")
+        e.lua.execute("""
+            function Measured(fs)       -- five wide a letter, colour codes not counted
+                fs.GetStringWidth = function(self)
+                    return #((self.text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) * 5
+                end
+                return fs
+            end
+            local made = ControllerCamHUD.ns.FontString
+            ControllerCamHUD.ns.FontString = function(...) return Measured(made(...)) end
+            local tip = CreateFrame("GameTooltip", "ShoppingTooltip1", UIParent)
+            tip.NumLines = function() return 4 end
+            for i = 1, 4 do _G["ShoppingTooltip1TextLeft" .. i] = Measured(tip:CreateFontString()) end
+            ShoppingTooltip1TextLeft1:SetText(string.rep("x", 60))          -- 300 wide
+            ShoppingTooltip1TextLeft2:SetText("+10 Stamina")
+            ShoppingTooltip1TextLeft3:SetText("If you replace this item, the following stat changes will occur:")
+            ShoppingTooltip1TextLeft4:SetText("-8 Stamina")
+            WORN_TIP = tip
+        """)
+        tip = e.g.WORN_TIP
+        for fn in e.mock.tipCalls[e.g.Enum.TooltipDataType.Item].values():
+            fn(tip, e.lua.table(id=1))
+        marks = [plain(m.text) for m in e.ns.Stats.Marks(tip).values()]
+        self.assertEqual(marks, ["(+100 health)", "(-80 health)"])     # its own lines, and what a change would do
+        self.assertEqual(len(list(e.ns.Tooltip.AnnexLines(tip).values())), 0)   # still no panel under it
+        self.assertEqual(e.errors(), [])
+
     def test_the_worth_hangs_under_the_tooltip_which_stays_the_games(self):
         e = self.env("PALADIN")
         e.lua.execute("""
@@ -14307,6 +14512,45 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         self.assertTrue(P.Pad(P, "PAD2"))                            # B: back to the house
         self.assertFalse(P.view.shown)
         self.assertFalse(P.Pad(P, "PAD1"))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_opens_the_post_sheet_with_the_controllers_own_timing(self):
+        # 2026-12-06: "The sell confirmation window isn't popping up anymore". A held as the house opens (A on the
+        # auctioneer), the bindings set once it is let go; then A on an item: down, its click as it comes up.
+        e = self.env()
+        P = self.house(e)
+        keys = e.mock.keysDown
+        keys.PAD1 = True
+        e.g.ControllerCamHUD_Market()
+        v = P.view
+
+        def frame(dt=0.05):
+            e.mock.time = e.mock.time + dt
+            v.scripts.OnUpdate(v, dt)
+            e.update(dt)
+
+        self.assertFalse(P["keys"].on)                               # (held: the bindings wait)
+        keys.PAD1 = False
+        frame()
+        self.assertTrue(P["keys"].on)
+        a = e.g.ControllerCamHUD_Key_Market_PAD1
+        keys.PAD1 = True
+        frame()
+        self.assertIsNone(P.sheet)                                   # not as it goes down
+        keys.PAD1 = False
+        a.scripts.OnClick(a)
+        frame()
+        frame(0.5)
+        self.assertEqual(P.sheet.id, P.chosen.id)                    # its click: the sheet, once
+        self.assertEqual((P.heard.binding, P.heard.held), (1, 0))
+        P.CloseSheet(P)
+        keys.PAD1 = True                                             # the game kept the press: the watch opens it
+        frame()
+        keys.PAD1 = False
+        frame()
+        frame(0.5)
+        self.assertEqual(P.sheet.id, P.chosen.id)
+        self.assertEqual(P.heard.held, 1)
         self.assertEqual(e.errors(), [])
 
     def test_pointing_at_a_row_chooses_it_and_pressing_it_posts(self):
@@ -15317,7 +15561,11 @@ class MarketLayout(unittest.TestCase):
                 for k in ["index", "risk", "spread", "fees"]:
                     e.ns.Exchange.Learn(k)
             P.Page(P, None, "exchange")                              # your account chosen: its worth, large
-            if sheet:
+            if sheet == "shell":                                     # a shell: what it holds and its gap, the
+                keys = [x.key for x in P.list.values()]              # longest words the board has
+                P.Choose(P, keys.index("vial") + 1)
+                self.assertIn("A shell holding", plain(P.panel.facts.text))
+            elif sheet:
                 P.Choose(P, 3)
                 P.Pad(P, "PAD1")                                     # the trade sheet's table in the chart's place
                 self.assertIsNotNone(P.xsheet)
@@ -15325,8 +15573,38 @@ class MarketLayout(unittest.TestCase):
                     P.Pad(P, "PAD4")                                 # the longest sheet: a put
                 self.assertFalse(P.panel.chart.shown)
         for screen, text in (((1024, 768), 2.2), ((1366, 768), 1.5)):
-            for sheet in (None, "buy", "put"):
+            for sheet in (None, "buy", "put", "shell"):
                 self.check(screen, text, then=lambda e: exchange(e, sheet))
+
+    def test_the_post_sheet_sits_clear(self):
+        # 2026-12-06: the post sheet is a step of its own in the list's place, clear of the pane (the game's bags
+        # open over the pane), every control on it and nothing written over anything else
+        for screen, text in (((1366, 768), 1.5), ((1024, 768), 2.2), ((1920, 1080), 1.5)):
+            e = self.market(screen, text)
+            P = e.ns.AuctionPanel
+            P.Choose(P, 1)
+            P.Pad(P, "PAD1")
+            self.assertIsNotNone(P.sheet)
+            view, sale = P.view, P.view.sale
+            said = self.words(e, view)
+            crossed = [(a[0], b[0]) for i, a in enumerate(said) for b in said[i + 1:] if self.cross(a[1], b[1])]
+            self.assertEqual(crossed, [], (screen, text))
+            v, s = self.rect(e, view), self.rect(e, sale)
+            self.assertTrue(v[0] <= s[0] and v[1] <= s[1] and s[2] <= v[2] and s[3] <= v[3], (screen, s, v))
+            self.assertFalse(P.panel.shown)                          # the pane steps aside: the sheet has its figures
+            self.assertTrue(sale.why.shown, (screen, text))         # and why the price, wherever it fits
+            inside = [w for w in self.words(e, sale)]
+            self.assertGreater(len(inside), 8)
+            for name, box in inside:                                 # its words on it
+                self.assertTrue(s[0] - 0.5 <= box[0] and box[2] <= s[2] + 0.5 and s[1] - 0.5 <= box[1]
+                                and box[3] <= s[3] + 0.5, (screen, text, name, box, s))
+            chips = [self.rect(e, c) for c in sale.chips.values()]
+            for c in chips:
+                self.assertTrue(s[0] <= c[0] and c[2] <= s[2] + 0.5 and s[1] <= c[1] and c[3] <= s[3], (screen, c, s))
+            for i, a in enumerate(chips):
+                for b in chips[i + 1:]:
+                    self.assertFalse(self.cross(a, b), (screen, text))
+            self.assertEqual(e.errors(), [])
 
     def test_the_buy_pages_search_box_sits_clear(self):
         for screen, text in (((1366, 768), 1.5), ((1024, 768), 2.2)):
@@ -15364,6 +15642,7 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
     def test_each_house_follows_the_middle_of_its_goods(self):
         e = self.env()
         X = e.ns.Exchange
+        X.GROW.Horde, X.GROW.Skyborne = 0, 0                         # (growth: its own test)
         X.Update()
         # metal: up a tenth on each of the last two days; the Horde's house half again as far, the Alliance's less
         self.assertAlmostEqual(X.Price("durotar"), 100 * 1.15 * 1.15)
@@ -15373,13 +15652,13 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         share, goods = X.Change("durotar")[:2]
         self.assertAlmostEqual(share, 0.15)
         self.assertEqual(goods, 2)
-        self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # a price for each day you read the house
+        self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # a price for each day before, then the bell
         e.db.auctionHistory[2840][3].p = 2000                         # today: more prices came in (lone silly ones)
         e.db.auctionHistory[3575][3].p = 2000
         e.ns.Market.noted = (e.ns.Market.noted or 0) + 1
         X.Update()
         self.assertAlmostEqual(X.Price("durotar"), 100 * 1.15)        # over four times their price: left out,
-        self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # (today's price again, not a day more)
+        self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # (the bell's price again, not a bell more)
         self.assertEqual(X.Change("durotar")[1], 0)                    # so today it moved on nothing
         e.db.auctionHistory[3575][3].p = 300
         e.ns.Market.noted = e.ns.Market.noted + 1
@@ -15545,22 +15824,38 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         y = e.g.ControllerCamHUD_Key_Market_PAD4
         keys.PAD4 = True                                              # held, and the binding never told
         frame()
-        self.assertTrue(lessons())
-        y.scripts.OnClick(y)                                          # told late, as it comes up: the same press
+        self.assertFalse(lessons())                                   # (the binding may yet tell it)
         keys.PAD4 = False
         frame()
-        y.scripts.OnClick(y)
-        self.assertTrue(lessons())
-        self.assertEqual((P.heard.held, P.heard.again), (1, 2))
-        frame(1)
-        y.scripts.OnClick(y)                                          # a press heard only by the binding, later
         self.assertFalse(lessons())
-        self.assertEqual(P.heard.binding, 1)
+        frame(0.4)                                                    # never told: the watch's press
+        self.assertTrue(lessons())
+        self.assertEqual(P.heard.held, 1)
+        frame(1)
+        keys.PAD4 = True                                              # told as it comes up: the binding's press
+        frame()
+        keys.PAD4 = False
+        y.scripts.OnClick(y)
+        frame()
+        frame(1)
+        self.assertFalse(lessons())                                   # once, not twice
+        self.assertEqual((P.heard.binding, P.heard.held), (1, 1))
+        keys.PAD4 = True                                              # told as it goes down: the binding's too
+        y.scripts.OnClick(y)
+        frame()
+        keys.PAD4 = False
+        frame()
+        frame(1)
+        self.assertTrue(lessons())
+        self.assertEqual((P.heard.binding, P.heard.held), (2, 1))
         e.ns.Dialog.visible = True                                   # a question of ours up: the pad is its
         frame()
         keys.PAD4 = True
         frame()
-        self.assertFalse(lessons())
+        keys.PAD4 = False
+        frame()
+        frame(1)
+        self.assertTrue(lessons())                                    # left alone: still on
         self.assertEqual(P.heard.left, 1)
         keys.PAD4 = False
         frame()
@@ -15568,28 +15863,30 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         keys.PADDDOWN = True                                          # the d-pad is the binding's only
         frame()
         self.assertEqual(P.index, 1)
-        self.assertIn("presses: 1 by the key binding, 1 seen held", " ".join(str(x) for x in P.Describe().values()))
+        self.assertIn("presses: 2 by the key binding, 1 seen held", " ".join(str(x) for x in P.Describe().values()))
         self.assertEqual(e.errors(), [])
 
-    def test_the_games_bags_are_shut_under_the_market(self):
+    def test_the_games_bags_are_left_to_the_game(self):
+        # 2026-12-06: shutting them from the Market (CloseAllBags) ran the game's closing of a window in the Market's
+        # name, and the game refused its own gamepad bar as the house closed. Only noted now.
         e = self.env()
         e.lua.execute("""
             shut = 0
             ContainerFrame1 = CreateFrame("Frame", "ContainerFrame1", UIParent)
             function CloseAllBags() shut = shut + 1; ContainerFrame1:Hide() end
         """)
+        e.db.debug = True
         P = MarketPanel.house(self, e)
         e.g.ControllerCamHUD_Market()
-        self.assertEqual(e.g.shut, 1)                                 # open with the house: shut as the Market opens
-        e.g.ContainerFrame1.Show(e.g.ContainerFrame1)                 # the game opens them a moment later
+        e.g.ContainerFrame1.Show(e.g.ContainerFrame1)                 # the game opens them with the house
         e.mock.time = e.mock.time + 0.2
         P.view.scripts.OnUpdate(P.view, 0.2)
-        self.assertEqual(e.g.shut, 2)
-        e.g.ContainerFrame1.Show(e.g.ContainerFrame1)                 # you open them yourself, later: left open
-        e.mock.time = e.mock.time + 2
-        P.view.scripts.OnUpdate(P.view, 2)
         P.view.scripts.OnUpdate(P.view, 0.1)
-        self.assertEqual(e.g.shut, 2)
+        self.assertEqual(e.g.shut, 0)                                 # never shut by us
+        self.assertTrue(e.g.ContainerFrame1.shown)
+        said = [n for n in e.ns.notes.values() if "bags are open under it" in n]
+        self.assertEqual(len(said), 1)                                # (noted once a visit)
+        self.assertIn("the game's bags open under it 1 times", " ".join(str(x) for x in P.Describe().values()))
         self.assertEqual(e.errors(), [])
 
     def test_what_is_kept_is_cleaned(self):
@@ -15598,11 +15895,20 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIsNone(clean("junk"))
         out = clean(e.lua.eval("""{ chits = 900, held = { durotar = { n = 2, paid = 200 }, nowhere = { n = 1 } },
             closes = { sky = { { d = 1, v = 100 }, { d = "x" }, { d = 2, v = -1 } } }, lessons = { risk = 3, made = 1 },
-            read = { [5] = "Horde", [6] = "Elsewhere" } }"""))
+            read = { [5] = "Horde", [6] = "Elsewhere" }, clock = 2, bell = 30, from = 100, at = 200,
+            marks = { [2840] = 110, [2841] = "x" } }"""))
         self.assertEqual(out.chits, 900)
         self.assertEqual(out.held.durotar.n, 2)
         self.assertIsNone(out.held.nowhere)
         self.assertEqual(len(list(out.closes.sky.values())), 1)
+        self.assertEqual((out.bell, out.marks[2840], out.marks[2841]), (30, 110, None))
+        # before 1.6.16 a price a day: each day kept for good becomes the bell at its midnight, the open day goes
+        old = clean(e.lua.eval("""{ final = 20, closes = { sky = { { d = 19, v = 100 }, { d = 20, v = 105 },
+            { d = 21, v = 110 } } }, worth = { { d = 20, v = 1000 }, { d = 21, v = 1010 } } }"""))
+        self.assertEqual([(c.d, c.v) for c in old.closes.sky.values()], [(228, 100), (240, 105)])
+        self.assertEqual([w.d for w in old.worth.values()], [240])
+        self.assertEqual(old.clock, 2)
+        self.assertIsNone(old.bell)                                   # (the bell starts again from the Market's days)
         self.assertEqual(out.lessons.risk, 3)
         self.assertIsNone(out.lessons.made)
         self.assertEqual(out.read[5], "Horde")
@@ -15700,11 +16006,11 @@ class ExchangeTrades(SellWhenUnsure, unittest.TestCase):
         self.assertTrue(X.Trade("put", "stormwind", 3))
         self.assertIsNotNone(e.db.exchange.lessons.insurance)       # a put on a house you hold
         put = e.db.exchange.puts[1]
-        self.assertEqual((put.n, put.left), (3, 5))
+        self.assertEqual((put.n, put.left), (3, 6))
         ok, why = X.UsePut(1)
         self.assertFalse(ok)                                          # the price has not fallen: it pays nothing
         chits = e.db.exchange.chits
-        for _ in range(5):                                            # five days, cloth unchanged: it lapses
+        for _ in range(6):                                            # six bells, cloth unchanged: it lapses
             self.next_day(e, 2589, 120)
         self.assertEqual(len(list(e.db.exchange.puts.values())), 0)
         self.assertIsNotNone(e.db.exchange.lessons.decay)
@@ -15726,6 +16032,197 @@ class ExchangeTrades(SellWhenUnsure, unittest.TestCase):
         self.assertEqual([X.Step(n, 1) for n in (1, 9, 10, 20)], [2, 10, 20, 30])
         self.assertEqual([X.Step(n, -1) for n in (1, 2, 10, 20)], [1, 1, 9, 10])
         self.assertEqual(plain(X.GainText(-3.2)), "-3 chits")
+        self.assertEqual(e.errors(), [])
+
+
+class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
+    """The Exchange's pace and its three markets: the bell, the Horde's growth, the Alliance's payments and buyback,
+    and the Goblin back room's shells."""
+
+    HOUSE = MarketPanel.HOUSE
+
+    def env(self):
+        return MarketExchange.env(self)
+
+    def next_bell(self, e, bells=1):                                 # to a minute past a later bell
+        t = e.g.time()
+        e.mock.advance(7200 * bells - t % 7200 + 60)
+
+    def read(self, e, copper=121, iron=242):                         # the house read again: metal's prices
+        e.ns.Market.Note(2840, copper)
+        e.ns.Market.Note(3575, iron)
+        e.ns.Exchange.Update()
+
+    def count(self, X, key="sky"):
+        return len(list(X.Closes(key).values()))
+
+    def test_the_board_moves_at_most_once_a_bell_and_trading_waits_for_it(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        self.assertFalse(X.Stale())                                   # today's prices: the first bell
+        self.next_bell(e)
+        X.Update()
+        self.assertTrue(X.Stale())                                    # a new bell's hours, nothing read yet
+        ok, why = X.Trade("buy", "sky", 1)
+        self.assertFalse(ok)
+        self.assertIn("next bell", why)                               # what you buy is priced by what you read
+        X.Book()                                                      # (the lessons read: the Broker says the rest)
+        self.assertIn("next bell", plain(X.Says()))
+        n = self.count(X)
+        self.read(e, copper=133)                                      # read: the bell rings
+        self.assertFalse(X.Stale())
+        self.assertEqual(self.count(X), n + 1)
+        self.assertIsNotNone(e.db.exchange.lessons.pace)             # (its second bell: the lesson on the pace)
+        X.Book()
+        self.assertIn("The bell", plain(X.Says()))
+        for _ in range(11):                                           # read every ten minutes for the rest of it
+            e.mock.advance(600)
+            self.read(e, copper=140)
+        self.assertEqual(self.count(X), n + 1)                        # one bell, its price again as prices came in
+        self.assertGreater(X.Change("durotar")[0], 0.1)               # (copper 121 to 140, half again as far)
+        self.assertTrue(X.Trade("buy", "sky", 1))
+        self.assertIsNotNone(X.NextBell())
+        self.assertEqual(e.errors(), [])
+
+    def test_checking_every_bell_earns_no_more_than_a_visit_a_day(self):
+        got = []
+        for visits in (12, 1):
+            e = self.env()
+            X = e.ns.Exchange
+            X.Update()
+            self.assertTrue(X.Trade("buy", "deeprock", 5))
+            chits = e.db.exchange.chits
+            for _ in range(visits):
+                e.mock.advance(86400 // visits)
+                self.read(e)
+            got.append((e.db.exchange.chits - chits, X.Price("durotar"), X.Price("sky")))
+            self.assertEqual(e.errors(), [])
+        hawk, visitor = got
+        self.assertGreater(hawk[0], 0)
+        self.assertAlmostEqual(hawk[0], visitor[0], places=6)        # the Alliance paid for the day, not the looks
+        self.assertAlmostEqual(hawk[1], visitor[1], places=6)        # the Horde grew by the day
+        self.assertAlmostEqual(hawk[2], visitor[2], places=6)
+
+    def test_coming_back_after_a_week_moves_the_board_once_and_costs_nothing(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        for k in ["index", "risk", "spread", "fees"]:
+            X.Learn(k)
+        X.Trade("buy", "durotar", 1)
+        X.Trade("put", "stormwind", 1)
+        n, p = self.count(X), X.Price("durotar")
+        e.mock.advance(7 * 86400)
+        X.Update()
+        self.assertEqual(self.count(X), n)                            # nothing read: nothing moved,
+        self.assertEqual(e.db.exchange.puts[1].left, 6)               # and the put did not run down
+        self.read(e)
+        self.assertEqual(self.count(X), n + 1)                        # read: one bell for the whole week
+        self.assertEqual(e.db.exchange.puts[1].left, 5)
+        self.assertAlmostEqual(X.Price("durotar"), p * 1.003 ** 7)    # metal unchanged; the Horde grew a week
+        self.assertIsNotNone(e.db.exchange.lessons.growth)
+        self.assertIn("0.3% a day", plain(X.Temper(X.BY.durotar)))
+        self.assertEqual(e.errors(), [])
+
+    def test_an_alliance_house_buys_back_half_a_hard_fall(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        self.next_bell(e)
+        self.read(e, copper=60, iron=120)                             # metal halves: Deeprock falls three tenths
+        list_ = list(X.Closes("deeprock").values())
+        before, fallen = list_[-2].v, list_[-1].v
+        self.assertAlmostEqual(fallen / before, 1 - 0.6 * (1 - 60 / 121), places=3)
+        self.assertNotEqual(X.Headline("deeprock"), X.BOUGHT_BACK)
+        self.next_bell(e)
+        self.read(e, copper=60, iron=120)                             # metal unchanged: half the fall comes back
+        self.assertAlmostEqual(X.Price("deeprock"), fallen + (before - fallen) / 2)
+        self.assertEqual(X.Headline("deeprock"), X.BOUGHT_BACK)
+        self.assertIsNotNone(e.db.exchange.lessons.buyback)
+        self.next_bell(e)
+        self.read(e, copper=60, iron=120)
+        self.assertAlmostEqual(X.Price("deeprock"), fallen + (before - fallen) / 2)   # once, not again
+        self.assertEqual(e.errors(), [])
+
+    def test_the_back_room_sells_shells_under_what_they_hold_and_only_at_its_own_houses(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        worth, gap = X.Inside("slag")
+        self.assertAlmostEqual(worth, (X.Price("durotar") + X.Price("deeprock")) / 2)
+        self.assertAlmostEqual(X.Price("slag"), worth * (1 + gap))
+        self.assertTrue(-0.5 <= gap <= 0.15)
+        self.assertIn("SLAG", plain(X.TapeText()))
+        ok, why = X.Trade("buy", "slag", 1)
+        self.assertFalse(ok)
+        self.assertIn("Booty Bay, Gadgetzan and Everlook", why)       # not here: an Alliance house's town
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1446 end")   # Tanaris: Gadgetzan
+        chits, p = e.db.exchange.chits, X.Price("slag")
+        self.assertTrue(X.Trade("buy", "slag", 2))
+        self.assertAlmostEqual(chits - e.db.exchange.chits, 2 * p * 1.03)   # the back room's cut: three in a hundred
+        self.assertIsNotNone(e.db.exchange.lessons.discount)
+        self.assertIn("Booty Bay", plain(X.Temper(X.BY.slag)))
+        self.assertTrue(X.Headline("slag"))
+        keys = [x.key for x in X.List().values()]
+        self.assertEqual(keys[1:3], ["h:slag", "sky"])                # at the back room: its shells after the market
+        self.assertEqual(keys[3:7], ["slag", "bolt", "tide", "vial"])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_gap_rolls_the_same_for_a_bell_and_comes_back_to_its_usual(self):
+        e = self.env()
+        X = e.ns.Exchange
+        self.assertEqual(tuple(X.GapAt(500, 10, -0.2)), tuple(X.GapAt(500, 10, -0.2)))   # reloading rolls nothing
+        self.assertEqual(X.GapAt(500, 10, None)[0], -0.08)            # a shell's first bell: the usual gap
+        events = [X.GapAt(b, 10, -0.08)[1] for b in range(4000)]
+        self.assertTrue(0 < events.count("raid") < 150)               # seldom, but it happens
+        self.assertTrue(0 < events.count("buyout") < 120)
+        g, gaps = -0.4, []                                            # after a raid the gap closes toward the usual
+        for b in range(1, 400):
+            g = X.GapAt(b, 11, g)[0]
+            gaps.append(g)
+        self.assertGreater(sum(gaps[:5]) / 5, -0.4)
+        self.assertTrue(-0.14 < sum(gaps[20:]) / len(gaps[20:]) < -0.04)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_buyout_pays_the_shells_holders_at_its_full_worth(self):
+        e = self.env()
+        X = e.ns.Exchange
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1434 end")   # Stranglethorn: Booty Bay
+        X.Update()
+        self.assertTrue(X.Trade("buy", "slag", 3))
+        i = [h.key for h in X.HOUSES.values()].index("slag") + 1
+        b = X.Bell() + 1
+        while X.GapAt(b, i, -0.08)[1] != "buyout":                    # the next bell the back room buys it out
+            b += 1
+        e.mock.advance(b * 7200 + 60 - e.g.time())
+        chits = e.db.exchange.chits
+        self.read(e)
+        last = list(X.Closes("slag").values())[-1]
+        self.assertEqual(last.e, "buyout")
+        self.assertIsNone(e.db.exchange.held.slag)                    # settled: paid at its full worth and a little
+        self.assertAlmostEqual(e.db.exchange.chits - chits, 3 * last.v)
+        self.assertAlmostEqual(last.g, 0.03)
+        self.assertIsNotNone(e.db.exchange.lessons.takeover)
+        self.assertIn("Bought out", plain(X.Says()))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_pane_shows_a_shells_worth_and_gap_and_the_account_its_next_bell(self):
+        e = self.env()
+        e.lua.execute('UnitFactionGroup = function() return "Horde", "Horde" end')
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        self.assertIn("next bell", plain(P.panel.facts.text))         # your account: when the board can move again
+        keys = [x.key for x in P.list.values()]
+        self.assertEqual(keys[2:6], ["durotar", "mulgore", "echo", "brill"])   # your side's first,
+        self.assertEqual(keys[10:14], ["slag", "bolt", "tide", "vial"])        # the back room after both
+        P.Choose(P, keys.index("vial") + 1)
+        self.assertIn("Sprocka Fizzwhistle", plain(P.panel.best.text))
+        facts = plain(P.panel.facts.text)
+        self.assertIn("under that", facts)
+        self.assertIn("Brill Reagent House", facts)
+        self.assertIn("Booty Bay", facts)
         self.assertEqual(e.errors(), [])
 
 
@@ -15797,6 +16294,36 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(p, 0.05)                                    # over a merchant's price: hardly a chance
         self.assertIn("a merchant sells it for", w[1].text)
         self.assertGreater(M.SellChance(11023, 9500)[0], 0.05)
+        self.assertEqual(e.errors(), [])
+
+    def test_no_price_yet_goes_by_what_it_is_made_of(self):
+        e = self.env()
+        T, M, now = e.lua.table, e.ns.Market, e.g.time()
+        self.assertIsNone(M.Suggest(1251, False))                    # nothing to go by: no price
+        e.db.skillMakes[1251] = T(m=2, k="firstaid", r=e.lua.table_from({2589: 1}))   # 2 bandages from 1 cloth
+        self.assertIsNone(M.Suggest(1251, False))                    # the cloth has no price either
+        e.db.auction[2589] = T(p=190, t=now, n=3, q=3)
+        price, why = M.Suggest(1251, False)
+        self.assertEqual(price, 100)                                 # 95c of cloth each, and the house's cut on top
+        self.assertIn("what its materials cost", why)
+        e.db.auction[1251] = T(p=300, t=now, n=3, q=3)               # once the house has a price, that one counts
+        self.assertNotIn("materials", M.Suggest(1251, False)[1])
+        self.assertEqual(e.errors(), [])
+
+    def test_no_price_yet_goes_by_what_it_disenchants_into(self):
+        e = self.env()
+        T, M, now = e.lua.table, e.ns.Market, e.g.time()
+        e.mock["items"][4100] = T(id=4100, name="Green Belt", quality=2, ilvl=20, price=0, loc="INVTYPE_WAIST",
+                                  sub=2, **{"class": 4})
+        mats = e.ns.Professions.DisenchantMats(4100)[0]
+        self.assertIsNone(M.Suggest(4100, False))                    # the materials have no price yet
+        value = 0
+        for m in mats.values():
+            e.db.auction[m.id] = T(p=1000, t=now, n=3, q=3)
+            value += 1000 * m.n * m.chance
+        price, why = M.Suggest(4100, False)
+        self.assertEqual(price, int(value))
+        self.assertIn("disenchanted materials", why)
         self.assertEqual(e.errors(), [])
 
     def test_a_pet_is_for_sale_and_anything_can_be_marked_for_it(self):
@@ -16063,7 +16590,7 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(plain(P.rows[1].why.text), "2 kinds")
         self.assertFalse(P.panel.shown)                              # a kind of goods: no item to chart
         self.assertEqual([plain(c.label.text) for c in P.view.chips.values()],
-                         ["Open", "0 of 0", "Bid", "Search", "Pages", "Back"])
+                         ["Open", "0 of 0", "Bid", "Search", "Add favourite", "Pages", "Back"])
         self.press(e, "PAD1")                                        # A: into Weapons
         self.assertEqual(self.names(P), ["All of Weapons", "Swords", "Axes"])
         self.assertEqual(plain(P.view.keptNote.text), "Weapons")
@@ -16139,6 +16666,125 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         e.mock.fire("COMMODITY_PRICE_UPDATED", 128, 4500)
         self.assertIn("not enough", plain(D.visible.text))
         self.assertIsNone(D.visible.dialog.button1)                  # no button to buy what you cannot pay
+        self.assertEqual(e.errors(), [])
+
+    def test_favourites_and_what_you_bought_come_first(self):
+        # 2026-12-06, the user: "let the user add/remove favorite auction items so they can quick buy later. Buy
+        # history would be good to quick access those items"
+        e = self.env()
+        T = e.lua.table
+        P = self.shop(e)
+        S, D = e.ns.AuctionShop, e.ns.Dialog
+        e.lua.execute("""
+            C_AuctionHouse.SetFavoriteItem = function(key, on) STARRED = { key.itemID, on } end
+            C_AuctionHouse.SearchForItemKeys = function(keys, sorts) KEYS = keys end
+        """)
+        self.assertEqual(self.names(P), ["Weapons", "Trade Goods"])  # nothing kept yet: no lines for it
+        e.g.BROWSE = T(T(itemKey=T(itemID=2589), totalQuantity=60, minPrice=100))
+        S.Browse(None, "linen")
+        e.mock.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+        self.assertEqual(plain(P.view.fav.label.text), "Add favourite")
+        self.assertIn("RB adds it to your favourites", plain(P.panel.why.text))
+        self.press(e, "PADRSHOULDER")                                # RB: a favourite
+        self.assertEqual(list(e.g.STARRED.values()), [2589, True])   # starred in the house's own window too
+        self.assertEqual(plain(P.view.fav.label.text), "Remove favourite")
+        self.assertIn("favourite", plain(P.rows[1].trend.text))
+        self.press(e, "PAD1")                                        # its auctions; ten bought
+        e.g.COMMODITY = T(T(itemID=2589, quantity=10, unitPrice=100, numOwnerItems=0))
+        e.mock.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2589)
+        self.assertEqual(plain(P.view.fav.label.text), "Remove favourite")   # (the same item, by its auctions)
+        P.Choose(P, 1)
+        self.press(e, "PAD1")
+        e.mock.fire("COMMODITY_PRICE_UPDATED", 100, 1000)
+        D.Click(1)
+        e.mock.fire("COMMODITY_PURCHASE_SUCCEEDED")
+        self.press(e, "PAD2")
+        self.press(e, "PAD2")
+        self.assertEqual(self.names(P), ["Favourites", "Bought before", "Weapons", "Trade Goods"])
+        self.assertEqual(plain(P.rows[1].why.text), "Linen Cloth")
+        self.press(e, "PAD1")                                        # the favourites, at what the house asks now
+        self.assertEqual(e.g.KEYS[1].itemID, 2589)
+        self.assertEqual(plain(P.view.status.text), "Asking the house...")
+        e.mock.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+        self.assertEqual(plain(P.view.status.text), "Your favourites, with what the house asks now.")
+        self.assertEqual(self.names(P), ["Linen Cloth"])
+        self.assertEqual(plain(P.rows[1].price.text), "from 1s")
+        self.assertIn("Favourites", plain(P.view.keptNote.text))
+        self.press(e, "PAD2")
+        self.press(e, "PADDDOWN")
+        self.press(e, "PAD1")                                        # what you bought: none of it up now
+        e.g.BROWSE = T()
+        e.mock.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+        self.assertEqual(self.names(P), ["Linen Cloth"])
+        self.assertIn("none up now", plain(P.rows[1].trend.text))
+        self.assertIn("you paid 1s each", plain(P.rows[1].why.text))
+        self.press(e, "PADRSHOULDER")                                # taken off the favourites
+        self.assertEqual(list(e.g.STARRED.values()), [2589, False])
+        self.press(e, "PAD2")
+        self.assertEqual(self.names(P), ["Bought before", "Weapons", "Trade Goods"])
+        self.assertIn("0 favourites, 1 bought before (with prices)", " ".join(str(x) for x in S.Describe().values()))
+        kept = e.ns.saved.ahBought(e.ns.db.ahBought)                 # kept as saved, cleaned
+        self.assertEqual(kept["2589:0:0:0"].n, 10)
+        self.assertEqual(kept["2589:0:0:0"].paid, 1000)
+        self.assertEqual(e.errors(), [])
+
+    def test_favourites_show_without_prices_where_the_house_cannot_search_for_them(self):
+        e = self.env()
+        T = e.lua.table
+        P = self.shop(e)
+        S = e.ns.AuctionShop
+        e.g.BROWSE = T(T(itemKey=T(itemID=2589), totalQuantity=60, minPrice=100))
+        S.Browse(None, "linen")
+        e.mock.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+        self.press(e, "PADRSHOULDER")                                # (no star in the house's window: no error)
+        self.press(e, "PAD2")
+        self.press(e, "PAD1")                                        # Favourites: from what the Market kept
+        self.assertEqual(self.names(P), ["Linen Cloth"])
+        self.assertIn("none up now", plain(P.rows[1].trend.text))
+        self.press(e, "PAD1")                                        # A still shows its auctions
+        self.assertEqual(e.g.SEARCHED.itemID, 2589)
+        self.assertIn("(without prices)", " ".join(str(x) for x in S.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_buys_inside_the_bindings_press(self):
+        # 2026-12-06: A on a stack of Heavy Leather did nothing. The watch acted as the button went down, outside a
+        # press; the house refuses a purchase asked that way, and the binding's click, as it came up, was let be.
+        e = self.env()
+        T = e.lua.table
+        P = self.shop(e)
+        S = e.ns.AuctionShop
+        e.g.BROWSE = T(T(itemKey=T(itemID=2589), totalQuantity=60, minPrice=100))
+        S.Browse(None, "linen")
+        e.mock.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+        self.press(e, "PAD1")
+        e.g.COMMODITY = T(T(itemID=2589, quantity=10, unitPrice=100, numOwnerItems=0))
+        e.mock.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2589)
+        e.lua.execute('''
+            IN_PRESS = false
+            local start = C_AuctionHouse.StartCommoditiesPurchase
+            C_AuctionHouse.StartCommoditiesPurchase = function(id, n) STARTED_IN_PRESS = IN_PRESS; start(id, n) end
+            local a = ControllerCamHUD_Key_Market_PAD1
+            local click = a.scripts.OnClick
+            a.scripts.OnClick = function(...) IN_PRESS = true; click(...); IN_PRESS = false end
+        ''')
+        v, keys = P.view, e.mock.keysDown
+
+        def frame(dt=0.05):
+            e.mock.time = e.mock.time + dt
+            v.scripts.OnUpdate(v, dt)
+
+        keys.PAD1 = True
+        frame()
+        self.assertIsNone(e.g.STARTED)                               # not as it goes down
+        keys.PAD1 = False
+        self.press(e, "PAD1")                                        # the binding's click, as it comes up
+        frame()
+        frame(1)
+        self.assertEqual(list(e.g.STARTED.values()), [2589, 1])
+        self.assertTrue(e.g.STARTED_IN_PRESS)
+        e.g.STARTED = None
+        frame(1)
+        self.assertIsNone(e.g.STARTED)                               # once
         self.assertEqual(e.errors(), [])
 
     def test_other_goods_are_bought_out_or_bid_on(self):
@@ -16238,26 +16884,38 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(P.sheet.price, advised)
         self.assertEqual(plain(P.view.status.text),
                          "Posting Linen Cloth: set your price, how many and how long; A posts it.")
-        self.assertEqual([c.letter.text for c in P.view.chips.values()], ["A", "<>", "LB RB", "^v", "X", "Y", "B"])
+        sale = P.view.sale                                           # a step of its own, in the list's place
+        self.assertTrue(sale.shown)
+        self.assertEqual([r for r in P.rows.values() if r.shown], [])
+        self.assertEqual(plain(sale.kicker.text), "Selling")
+        self.assertEqual(plain(sale.name.text), "Linen Cloth x20")
+        self.assertEqual(len(list(P.view.chips.values())), 0)        # every control on the sheet, not the bar
+        self.assertEqual([c.letter.text for c in sale.chips.values()], ["<>", "LB RB", "^v", "Y", "X", "A", "B"])
+        self.assertTrue(all(c.shown for c in sale.chips.values()))
+        self.assertEqual(plain(P.view.saleCancel.label.text), "Cancel")
+        self.assertIn("Post all 20 for", plain(P.view.salePost.label.text))
+        self.assertEqual(plain(sale.note.text), "Nothing is posted until you press A.")
         self.assertFalse(P.view.advised.on)                          # (already at the suggested price)
-        table = plain(P.panel.table.text)
+        table = plain(sale.facts.text)
         self.assertIn("Deposit: 1s 80c", table)                      # the house's own reckoning: 20 for 48 h
         self.assertIn("Cheapest other seller: 1s 50c", table)
-        self.assertIn("Under the cheapest other seller (1s 50c): buyers see yours first.", plain(P.panel.why.text))
-        self.assertIn("comes back if it sells", plain(P.panel.why.text))
+        self.assertIn("Under the cheapest other seller (1s 50c): buyers see yours first.", plain(sale.why.text))
+        self.assertIn("comes back if it sells", plain(sale.why.text))
+        self.assertEqual(plain(P.view.keptNote.text), "")             # (the sell page's RB line is not for here)
         self.press(e, "PADRSHOULDER")                                # RB: a tenth more, on a round coin
         self.assertEqual(P.sheet.price, 150)                         # (149 + 10, onto the tens: 150)
         self.press(e, "PADDRIGHT")                                   # right: a little more (1c at this price)
         self.assertEqual(P.sheet.price, 151)
-        self.assertIn("Over the cheapest other seller (1s 50c)", plain(P.panel.why.text))
-        self.assertIn("Suggested: %s" % plain(e.ns.MoneyColored(advised)), plain(P.panel.why.text))
+        self.assertIn("Over the cheapest other seller (1s 50c)", plain(P.view.sale.why.text))
+        self.assertIn("Suggested: %s" % plain(e.ns.MoneyColored(advised)), plain(P.view.sale.why.text))
+        self.assertIn("Your price: 1s 51c each", plain(P.view.price.label.text))
         self.assertTrue(P.view.advised.on)
         chance = P.chosen.chance
         self.press(e, "PADDLEFT"); self.press(e, "PADDLEFT"); self.press(e, "PADDLEFT")
         self.assertEqual(P.sheet.price, 148)
         self.assertGreater(P.chosen.chance, chance)                  # cheaper: likelier to sell
         self.press(e, "PADDDOWN")                                    # down: one fewer
-        self.assertEqual(plain(P.view.sheetAmount.label.text), "19 of 20")
+        self.assertEqual(plain(P.view.sheetAmount.label.text), "How many: 19 of 20")
         self.press(e, "PAD4")                                        # Y: how long
         self.assertEqual(e.db.ahDuration, 1)
         self.press(e, "PAD3")                                        # X: back to the suggested price
@@ -16273,11 +16931,21 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         self.press(e, "PAD2")
         self.assertIsNone(P.sheet)
         self.assertTrue(P.view.shown)
+        self.assertFalse(P.view.sale.shown)                          # the list again
+        self.assertGreater(len([r for r in P.rows.values() if r.shown]), 0)
+        self.press(e, "PAD1")                                        # with the mouse: a right-click lowers the price
+        price = P.sheet.price
+        b = P.view.price
+        b.scripts.OnClick(b, "RightButton")
+        self.assertLess(P.sheet.price, price)
+        c = P.view.saleCancel
+        c.scripts.OnClick(c, "LeftButton")
+        self.assertIsNone(P.sheet)
         e.db.auction[2589].p = 10                                    # a vendor pays 13c: the sheet says so
         self.press(e, "PAD1")
         while P.sheet.price > 13:
             self.press(e, "PADLSHOULDER")
-        self.assertIn("the vendor is the better buyer", plain(P.panel.why.text))
+        self.assertIn("the vendor is the better buyer", plain(P.view.sale.why.text))
         self.assertEqual(e.errors(), [])
 
 
@@ -24057,6 +24725,16 @@ class AdviceRule(SellWhenUnsure, unittest.TestCase):
         self.justified(e, 980)
         self.assertEqual(e.errors(), [])
 
+    def test_a_spare_of_what_you_wear_is_yours_to_sell(self):
+        e = self.env()
+        T = e.lua.table
+        e.mock.put(0, 2, T(id=980, name="Worn Plate", quality=2, ilvl=38, req=35, price=400, loc="INVTYPE_CHEST",
+                           sub=4, stats=T(ITEM_MOD_STRENGTH_SHORT=10), **{"class": 4}))
+        self.assertEqual(self.verdict(e, 980)[0], "vendor")          # you wear one: the other is a spare
+        e.db.auction[980] = T(p=5000, t=e.g.time(), q=40, n=40)
+        self.assertEqual(self.verdict(e, 980)[0], "auction")
+        self.assertEqual(e.errors(), [])
+
     def test_an_upgrade_for_another_character_of_yours(self):
         e = self.env()
         self.mail(e)
@@ -25558,6 +26236,28 @@ class TransmogSets(unittest.TestCase):
         e.mock.advance(TS.AGAIN + 0.1)
         TS.ScanAll(TS)
         self.assertEqual(list(e.g.ASKED.values()), [s.itemID])
+        self.assertEqual(e.errors(), [])
+
+    def test_only_sets_of_the_armour_this_character_wears_are_listed(self):
+        def paladin(env):
+            env.mock.units.player["class"] = "PALADIN"
+        e = self.env(have=7, setup=paladin)
+        self.bear(e)
+        T = e.lua.table
+        for i in range(7):                                           # Green Iron: mail
+            e.mock["items"][50200 + i] = T(name="Green Iron", **{"class": 4, "sub": 3})
+        for i in range(3):                                           # of the Bear: plate
+            e.mock["items"][50400 + i] = T(name="Bear", **{"class": 4, "sub": 4})
+        TS = self.open_sets(e)
+        names = [s.name for s in TS.sets.values()]
+        self.assertEqual(names, ["... of the Bear"])                 # a paladin with nothing on: plate
+        self.assertIn("Green Iron", list(TS.cantWear.values()))      # (said in the report, not listed)
+        e.mock["items"][9001] = T(name="Mail Leggings", **{"class": 4, "sub": 3})
+        e.lua.execute("GetInventoryItemID = function(unit, slot) if slot == 7 then return 9001 end end")
+        self.assertEqual(e.ns.TransmogSets.ArmorType(), 3)           # wearing mail: mail sets
+        e.mock["items"][9002] = T(name="Leather Cap", **{"class": 4, "sub": 2})
+        e.lua.execute("GetInventoryItemID = function(unit, slot) if slot == 1 then return 9002 end end")
+        self.assertEqual(e.ns.TransmogSets.ArmorType(), 2)           # the heaviest it wears, no lighter
         self.assertEqual(e.errors(), [])
 
     def test_sets_come_from_the_item_names_and_say_what_is_missing(self):
@@ -31452,6 +32152,34 @@ class DungeonMaps(unittest.TestCase):
         self.assertIsNone(M.tipped)
         M.Close("test")
         self.assertTrue(e.same(nav.cleared, canvas))                              # given back as ours closes
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_cursor_walking_off_ours_in_a_dungeon_leaves_our_buttons_ours(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            NAV = {}
+            SmartNavigation = { GetCurrentButton = function() return NAV.b end,
+                                SetTargetButtonForFrame = function(_, frame, b) NAV.target = b end }
+            GamepadBar = CreateFrame("Frame", "GamepadBar", UIParent)
+            NAV.away = CreateFrame("Button", nil, GamepadBar)
+            NAV.away.GetFrameStrata = function() return "DIALOG" end""")
+        nav, ov = e.lua.globals().NAV, e.mock.overrides
+        e.mock.openMap(True)
+        M.Show("wc", 1, "test")
+        e.update(0.1)
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")
+        nav.b = nav.away                                                          # the d-pad took it onto the
+        e.update(0.1)                                                             # game's own bar, outside the map
+        self.assertIsNone(M.GameBusy())                                           # no menu: ours keeps its buttons
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")
+        self.assertEqual(ov.PADRSHOULDER, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PADRSHOULDER:LeftButton")
+        self.assertIn("off ours last on GamepadBar > ? (DIALOG)", M.KeysReport())
+        self.key(e, "PAD2", "DungeonMapsInside")                                  # and B still backs out
+        self.assertEqual(M.mode, "list")
+        e.update(0.1)                                                             # in the list the d-pad is ours:
+        self.assertEqual(M.GameBusy(), "the game's cursor on a window of its own")   # only a menu moves it there
+        self.assertIsNone(ov.PAD2)
         self.assertEqual(e.errors(), [])
 
     def test_the_games_adventure_guide_gives_bosses_and_drops_before_any_kill(self):

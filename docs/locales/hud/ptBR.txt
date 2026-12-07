@@ -362,6 +362,8 @@ nenhum preço lido ainda
 Vender a um vendedor
 um colecionável: fique com ele se quiser
 nada indica que você precise dele
+ainda sem preço de leilão: pedido o custo dos materiais, mais a taxa da casa
+ainda sem preço de leilão: pedido o valor dos materiais do desencantamento
 só os seus estão à venda: pelo preço dos seus, nunca abaixo
 5% abaixo do menor, para uma venda rápida
 o mercado está incomumente baixo hoje: preço perto do usual, para esperar compradores
@@ -1806,8 +1808,11 @@ ainda sem preço habitual
 %d%% acima do preço habitual
 mais ou menos o preço habitual
 %d tipos
-a partir de
+você pagou %s cada
 %d à venda
+nada à venda agora
+favorito
+a partir de
 os seus também
 seu
 cada
@@ -1832,15 +1837,21 @@ A mostra todos os leilões dele, o mais barato primeiro.
 A casa vende primeiro os mais baratos: escolha quantos com o direcional; ela diz o preço antes de você pagar.
 A arremata agora. X dá um lance: é seu se ninguém der mais antes do fim.
 Só lances: é seu se ninguém der mais antes do fim.
+RB o tira dos seus favoritos.
+RB o põe nos seus favoritos: eles são a primeira linha da página Comprar, para comprar de novo depressa.
 A casa de leilões deste cliente não pode ser navegada daqui.
 Escolha um tipo de mercadoria ou aperte Y para buscar pelo nome.
 %s: escolha um tipo, ou a primeira linha para tudo.
 Perguntando à casa...
+Seus favoritos, com o que a casa pede agora.
+O que você comprou aqui antes, o mais recente primeiro.
 Nada disso está à venda.
 %d encontrados, os mais baratos primeiro.
 Mais conforme você desce.
 Não há mais nada à venda.
 %s: %d à venda, os mais baratos primeiro.
+Favoritos
+Comprado antes
 Buscar
 Perguntando o preço à casa...
 Não comprar
@@ -1858,6 +1869,8 @@ Se ninguém der mais antes do fim, chega pelo correio; se alguém der, seu dinhe
 A compra não foi concluída: a lista é lida de novo.
 Acabaram ou o preço mudou: a lista é lida de novo.
 Comprado: chega pelo correio.
+%s posto nos seus favoritos: a primeira linha da página Comprar.
+%s tirado dos seus favoritos.
 Seu lance foi dado: se ninguém der mais, chega pelo correio.
 Fundo dos Recém-Chegados Skyborne
 um recém-chegado Skyborne
@@ -1921,6 +1934,25 @@ ervas, essências e pós
 Todos procuram %s. A floresta dá, mas não colhemos mais do que ela pode dar.
 %s caiu. Paciência: as estações mudam.
 %s descansa, como a floresta descansa.
+Holding Monte de Escória
+Vix Pavio-Rápido
+goblin
+minério dos dois lados
+Fundo Fardo & Couro
+Mogs Livro-Caixa
+couro e tecido dos dois lados
+Sócios Roda-Maré
+Nix Porão-Fundo
+pesca e peças dos dois lados
+Holding Frasco Verde nº 7
+Sprocka Apito-Chiante
+ervas dos dois lados
+Os guardas passaram aqui ontem à noite. O preço caiu; o que tem dentro, não. Tire suas próprias conclusões.
+Alguém comprou o lote pelo valor cheio. Sem perguntas, e sem respostas.
+Barato hoje: você paga bem menos do que tem dentro. Não me pergunte por quê.
+O desconto de sempre. Preço de sala dos fundos para mercadoria de sala dos fundos.
+Preço perto do que tem dentro. Justo, para variar. Não se acostume.
+Depois da queda, recompramos nossas próprias ações. Cuidamos do que é nosso.
 Mrglcoin
 Gurgle, o Promotor
 murloc
@@ -1933,12 +1965,13 @@ Gurgle saiu da lagoa, e as fichas foram com ele.
 Horda
 Aliança
 uma moeda
+a sala dos fundos
 O quadro
 um índice de mercado
-O preço de cada casa segue seus produtos: o valor central de como os preços deles se moveram em cada dia em que você leu a casa de leilões. Um preço pode mentir; o valor central de muitos raramente mente.
+O preço de cada casa segue seus produtos: o valor central de como os preços deles se moveram desde o último sino. Um preço pode mentir; o valor central de muitos raramente mente.
 Mesmo minério, duas casas
 risco e retorno
-Durotar e Rocha Funda negociam o mesmo minério. A casa da Horda pega emprestado para crescer, então oscila uma vez e meia o que seus produtos oscilam; a casa da Aliança joga seguro, oscila menos e paga um pouco a cada dia em que você visita. Mais oscilação significa mais a ganhar e mais a perder.
+Durotar e Rocha Funda negociam o mesmo minério. A casa da Horda pega emprestado para crescer, então oscila uma vez e meia o que seus produtos oscilam; a casa da Aliança joga seguro, oscila menos e paga um pouco por cada dia em que você a mantém. Mais oscilação significa mais a ganhar e mais a perder.
 Espalhar
 diversificação
 Mais da metade do seu valor está em uma só casa. Uma casa pode perder um quinto em um dia, mas nove raramente caem juntas, então espalhar faz um dia ruim custar menos.
@@ -1977,32 +2010,58 @@ hedge
 Você comprou uma opção de venda (put) de uma casa da qual tem ações. Se ela cair, a put paga o que as ações perdem abaixo do preço dela. Você pagou um pouco para limitar um dia ruim, como um agricultor faz seguro da colheita.
 O tempo acaba
 decaimento temporal
-Sua put venceu com o preço acima do dela, então não pagou nada. Uma put vale menos a cada dia que passa, porque sobra menos tempo para o preço cair.
+Sua put venceu com o preço acima do dela, então não pagou nada. Uma put vale menos a cada sino que passa, porque sobra menos tempo para o preço cair.
 Segunda-feira negra
 a quebra de 1987
-O quadro inteiro caiu um décimo em um dia. Em 19 de outubro de 1987, a bolsa de Nova York caiu mais de um quinto em um só dia. Depois disso, as bolsas criaram pausas que param os negócios quando os preços caem rápido demais.
+O quadro inteiro caiu um décimo em um sino. Em 19 de outubro de 1987, a bolsa de Nova York caiu mais de um quinto em um só dia. Depois disso, as bolsas criaram pausas que param os negócios quando os preços caem rápido demais.
 Uma bolha
 a bolha de Tóquio
-Um preço mais que dobrou em poucos dias. A bolsa de Tóquio mais ou menos triplicou no fim dos anos 1980, chegou ao pico no fim de 1989 e levou 34 anos para voltar a ele. Preços que sobem rápido assim muitas vezes caem rápido também.
+Um preço mais que dobrou em cinco sinos. A bolsa de Tóquio mais ou menos triplicou no fim dos anos 1980, chegou ao pico no fim de 1989 e levou 34 anos para voltar a ele. Preços que sobem rápido assim muitas vezes caem rápido também.
+O sino
+pregões
+O quadro se move no máximo uma vez a cada duas horas, no primeiro sino depois que você lê a casa de leilões. Uma semana fora? Ele se move uma vez quando você volta, por tudo o que seus produtos fizeram nesse meio-tempo, e os pagamentos contam cada dia em que você manteve. Olhar o dia todo não rende mais do que uma visita a cada poucas horas. A bolsa de Tóquio ainda negocia em um pregão de manhã e outro à tarde.
+Crescimento ou pagamento
+crescimento e renda
+Uma casa da Horda não paga nada: guarda o que ganha e cresce, então seu preço sobe um pouco com o tempo. Uma casa da Aliança, em vez disso, distribui. Um pagamento e uma alta podem ser as mesmas fichas: um cai na sua bolsa, a outra no preço.
+Recompra
+uma recompra de ações
+Uma casa da Aliança caiu forte em um sino e recomprou as próprias ações no seguinte, recuperando metade da queda. Casas sólidas costumam defender seu preço. Isso faz de uma queda forte uma chance de comprar, não uma promessa.
+Menos do que tem dentro
+um desconto sobre o valor patrimonial
+Uma empresa de fachada tem ações de uma casa da Horda e de uma da Aliança, e ainda assim é vendida por menos do que elas valem juntas. Compre com um desconto grande e você pode ganhar duas vezes: quando o que tem dentro sobe e quando a diferença se fecha. Algumas diferenças ficam abertas por muito tempo.
+Uma batida na sala dos fundos
+uma venda em pânico
+O boato de uma batida derrubou uma empresa de fachada para muito abaixo do que ela tem dentro, embora nada tenha mudado. Preços definidos pelo medo costumam voltar quando o medo passa. O risco é o dia em que algo lá dentro realmente sumiu.
+Comprada
+uma aquisição
+Alguém comprou o que uma empresa de fachada tinha pelo valor cheio, e a diferença se fechou em um sino. Seus acionistas receberam a esse preço, e quem comprou com desconto ganhou a diferença inteira de uma vez.
 %d fichas
 Ainda não há preços: leia a casa de leilões primeiro.
 Você não tem ações dela.
 Ninguém empresta Mrglcoin. Ninguém nunca ia receber de volta.
 Você não está vendido nela.
 Ninguém vende puts de Mrglcoin.
+A sala dos fundos só negocia em Angra do Butim, Geringontzan e Visteterna.
+O quadro espera o próximo sino: leia a casa de leilões e ele toca.
 O Corretor empresta ações e vende puts quando você conhece o básico: %d de %d lições.
 Fichas insuficientes: custa %s.
 O preço está acima do preço da put: agora ela não pagaria nada.
-No seu quadro: %d de %d grandes altas recuaram em até cinco dias de preços.
+No seu quadro: %d de %d grandes altas recuaram em até cinco sinos.
 No mundo lá fora: %s.
 %s x%d: %d%% acima do preço de costume, uma boa hora para vender um pouco.
-Horda: pega emprestado para crescer, então se move %s vezes o que seus produtos se movem.
-Aliança: joga seguro, então se move %s vezes o que seus produtos se movem, e paga %s do valor das suas ações a cada dia em que você lê a casa de leilões.
-Nada por trás: a cada dia oscila conforme o humor do lago.
-O mercado todo: se move como seus produtos.
+Horda: pega emprestado para crescer, então se move %s vezes o que seus produtos se movem e cresce %s por dia.
+Aliança: joga seguro e se move %s vezes o que seus produtos se movem. Paga %s ao dia do que você tem; após uma queda de %s em um sino, recompra metade.
+Só se negocia em Angra do Butim, Geringontzan e Visteterna, com uma comissão de %s.
+Uma empresa de fachada com ações de %s e %s.
+%s abaixo d
+%s acima d
+Uma empresa de fachada com ações de %s e %s, que valem %s; o preço está %sisso.
+Nada por trás: a cada sino oscila conforme o humor do lago.
+O mercado todo: se move como seus produtos e cresce %s por dia.
 Chamada de margem: sua venda a descoberto de %s foi recomprada.
+Comprada: o que você tinha em %s foi liquidado pelo valor cheio.
 Nova lição: %s, em Lições.
-O sino de abertura: dia %d do seu quadro.
+O sino: preços novos no quadro.
 Ainda não há preços: leia todos os preços e o quadro se abre.
 Valor %s: você %s, o mercado todo %s desde o começo.
 %s para gastar
@@ -2038,11 +2097,13 @@ Mercado
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
 Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
-30 dias, cada dia em que você lê a casa de leilões: verde em alta, vermelho em baixa
+Um preço a cada sino: verde em alta, vermelho em baixa
 Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 30 dias, o menor do dia: verde sobe, vermelho desce
 Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.
 Só um dia de preços até agora: a linha cresce a cada dia que você visita a casa de leilões.
+Vendendo
+Nada é anunciado até você apertar A.
 Pediria %s cada
 Peço %s cada, %s pelos %d que você solta; %d ficam com você
 Pede %s cada, %s por todos os %d
@@ -2074,10 +2135,10 @@ A partir de agora são suas: o valor delas segue o preço.
 Você recebe o preço de hoje, menos a comissão.
 Você vende agora ações emprestadas e precisa recomprá-las depois. Se o preço subir, não há limite para o que você pode perder; o Corretor as recompra para você se a perda chegar perto do que você reservou.
 Você recompra as ações que deve. O que você reservou volta para você.
-Por %d dias de preços você pode vender %d ações a %s cada, seja qual for o preço então. O máximo que você pode perder é o que paga agora.
+Por %d sinos você pode vender %d ações a %s cada, seja qual for o preço então. O máximo que você pode perder é o que paga agora.
 Sua conta
-%s (%s) desde seu último dia de preços
-Seu valor dia a dia começa hoje.
+%s (%s) desde o sino anterior
+Seu valor sino a sino começa com este.
 Para gastar
 Em ações e moedas
 A descoberto
@@ -2085,17 +2146,19 @@ Em puts, se usadas agora
 Desde o começo: você %s, o mercado todo %s
 Venda a descoberto e puts estão liberadas para você.
 Venda a descoberto e puts se abrem quando você conhece o básico: %d de %d lições.
+O próximo sino pode tocar em %d min, quando você ler a casa de leilões.
+O próximo sino toca quando você lê a casa de leilões.
 Preço
 em %d produtos
 Você tem %d, pagou %s, valem %s agora.
 Você está vendido em %d, reservou %s; recomprar agora: %s.
 O Corretor: pergunte o que há por trás. Aqui, nada além de um murloc.
-Seu valor, a cada dia em que você lê a casa de leilões: verde em alta, vermelho em baixa
+Seu valor a cada sino: verde em alta, vermelho em baixa
 %d ações, pagas %s
 A descoberto: %s
 %d ações devidas, %s reservados
 Put: %s
-%d ações a %s, restam %d dias de preços
+%d ações a %s, restam %d sinos
 sem dados
 Confirmar: %s
 Quantas
@@ -2158,8 +2221,11 @@ Postar
 Postar %d de %d a %s cada
 Postar %d por %s
 Anunciar todos os %d por %s
+Seu preço
 Preço em 10%
+Duração
 Preço sugerido
+Cancelar
 Vendido
 o dinheiro chega pelo correio
 superado: %s
@@ -2189,9 +2255,7 @@ Cancelar custa %s.
 Cancelar seu leilão de %s?
 Ele volta para você pelo correio; o depósito não é devolvido.
 Cancelado: volta pelo correio.
-Seu preço
 No total
-Duração
 Depósito
 Taxa da casa
 Você recebe se vender
@@ -2210,6 +2274,8 @@ Ver os leilões
 Comprar %d por %s
 Arrematar por %s
 Lance de %s
+Tirar favorito
+Pôr nos favoritos
 %s: não está mais marcado para a casa de leilões
 %s: marcado para vender na casa de leilões
 Não é possível postar na Casa de Leilões deste cliente a partir daqui.
@@ -2226,7 +2292,7 @@ o gráfico de preços do Mercado é uma vela para cada dia em que você visitou 
 Mercado: fita de preços
 uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita
 Mercado: a Bolsa
-uma página do Mercado com um jogo de bolsa jogado com fichas, nunca ouro: ações de nove casas comerciais cujos preços seguem os produtos que você lê na casa de leilões, a moeda de um murloc, venda a descoberto e puts, e as lições do Corretor sobre negócios; desligado: nenhuma página assim
+uma página do Mercado com um jogo de bolsa jogado com fichas, nunca ouro: ações de nove casas comerciais cujos preços seguem os produtos que você lê na casa de leilões, as empresas de fachada da sala dos fundos goblin (negociadas em Angra do Butim, Geringontzan e Visteterna), a moeda de um murloc, venda a descoberto e puts, e as lições do Corretor sobre negócios. O quadro se move no máximo a cada duas horas, quando você lê a casa de leilões; desligado: nenhuma página assim
 abrir ou fechar o Mercado (uma aba da casa de leilões)
 qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar

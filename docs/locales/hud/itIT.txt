@@ -362,6 +362,8 @@ nessun prezzo ancora letto
 Vendi a un mercante
 un oggetto da collezione: tienilo se lo vuoi
 niente indica che ti serva
+ancora nessun prezzo d'asta: chiesto quanto costano i materiali, più la quota della casa
+ancora nessun prezzo d'asta: chiesto quanto valgono i materiali del disincanto
 ci sono solo le tue: al prezzo delle tue, mai sotto
 5% in meno del più basso, per una vendita rapida
 il mercato oggi è insolitamente basso: prezzo vicino al solito, per aspettare i compratori
@@ -1806,8 +1808,11 @@ prezzo abituale non ancora noto
 %d%% sopra il prezzo abituale
 circa il prezzo abituale
 %d tipi
-da
+hai pagato %s l'uno
 %d in vendita
+niente in vendita ora
+preferito
+da
 anche le tue
 tua
 l'uno
@@ -1832,15 +1837,21 @@ A mostra tutte le sue aste, la più economica per prima.
 La casa d'aste ti vende prima i più economici: scegli quanti con la croce direzionale; ti dice il prezzo prima che paghi.
 A lo compra subito. X fa un'offerta: è tuo se nessuno offre di più prima della fine.
 Solo offerte: è tuo se nessuno offre di più prima della fine.
+RB lo toglie dai tuoi preferiti.
+RB lo aggiunge ai tuoi preferiti: sono la prima riga della pagina Compra, per ricomprare in fretta.
 La casa d'aste di questo client non si può sfogliare da qui.
 Scegli un tipo di merce, o premi Y per cercare per nome.
 %s: scegli un tipo, o la prima riga per tutto.
 Chiedo alla casa d'aste...
+I tuoi preferiti, con quanto chiede ora la casa d'aste.
+Quello che hai comprato qui, il più recente per primo.
 Niente di questo è in vendita.
 %d trovati, i più economici per primi.
 Altri scendendo.
 Non ce n'è più in vendita.
 %s: %d in vendita, i più economici per primi.
+Preferiti
+Già comprati
 Cerca
 Chiedo il prezzo alla casa d'aste...
 Non comprare
@@ -1858,6 +1869,8 @@ Se nessuno offre di più prima della fine, ti arriva per posta; se qualcuno lo f
 L'acquisto non è riuscito: l'elenco viene riletto.
 Sono spariti o il prezzo è cambiato: l'elenco viene riletto.
 Comprato: ti arriva per posta.
+%s aggiunto ai tuoi preferiti: la prima riga della pagina Compra.
+%s tolto dai tuoi preferiti.
 La tua offerta è registrata: se nessuno offre di più, ti arriva per posta.
 Fondo dei Nuovi Arrivati Skyborne
 un nuovo arrivato Skyborne
@@ -1921,6 +1934,25 @@ erbe, essenze e polveri
 Tutti cercano %s. La foresta dà, ma non raccogliamo più di quanto possa dare.
 %s ha perso valore. Pazienza: le stagioni girano.
 %s riposa, come riposa la foresta.
+Holding Scoriaio
+Vix Miccialesta
+goblin
+minerale di entrambe le fazioni
+Fiduciaria Pezza e Pelle
+Mogs Libromastro
+pelli e stoffa di entrambe le fazioni
+Soci Ruotamarea
+Nix Valsentina
+pescato e componenti di entrambe le fazioni
+Holding Fialaverde n. 7
+Sprocka Fischiafrizzi
+erbe di entrambe le fazioni
+Stanotte sono passate le guardie. Il prezzo è sceso; quello che c'è dentro no. Trai le tue conclusioni.
+Qualcuno ha comprato il lotto al valore pieno. Nessuna domanda, nessuna risposta.
+Conveniente oggi: paghi ben meno di quello che c'è dentro. Non chiedermi perché.
+Il solito sconto. Prezzi da retrobottega per merce da retrobottega.
+Prezzo vicino a quello che c'è dentro. Onesto, per una volta. Non abituarti.
+Dopo il crollo abbiamo ricomprato le nostre azioni. Badiamo a ciò che è nostro.
 Mrglcoin
 Gurgle il Promotore
 murloc
@@ -1933,12 +1965,13 @@ Gurgle ha lasciato lo stagno, e i gettoni sono andati con lui.
 Orda
 Alleanza
 una moneta
+il retrobottega
 Il tabellone
 un indice di mercato
-Il prezzo di ogni casa segue le sue merci: il valore centrale di come si sono mossi i loro prezzi in ogni giorno in cui hai letto la casa d'aste. Un prezzo può mentire; il valore centrale di molti raramente lo fa.
+Il prezzo di ogni casa segue le sue merci: il valore centrale di come si sono mossi i loro prezzi dall'ultima campanella. Un prezzo può mentire; il valore centrale di molti raramente lo fa.
 Stesso minerale, due case
 rischio e rendimento
-Durotar e Roccafonda commerciano lo stesso minerale. La casa dell'Orda prende in prestito per crescere, quindi oscilla una volta e mezza quanto le sue merci; la casa dell'Alleanza va sul sicuro, oscilla meno e paga un po' ogni giorno in cui passi. Più oscillazione significa più da vincere e più da perdere.
+Durotar e Roccafonda commerciano lo stesso minerale. La casa dell'Orda prende in prestito per crescere, quindi oscilla una volta e mezza quanto le sue merci; la casa dell'Alleanza va sul sicuro, oscilla meno e paga un po' per ogni giorno in cui la possiedi. Più oscillazione significa più da vincere e più da perdere.
 Diversificare
 diversificazione
 Più di metà del tuo valore sta in una sola casa. Una casa può perdere un quinto in un giorno, ma nove raramente cadono insieme, quindi diversificare rende meno costosa una brutta giornata.
@@ -1977,32 +2010,58 @@ copertura
 Hai comprato un'opzione put su una casa di cui hai azioni. Se scende, la put paga ciò che le azioni perdono sotto il suo prezzo. Hai pagato poco per limitare una brutta giornata, come un contadino assicura il raccolto.
 Il tempo scade
 decadimento temporale
-La tua put è scaduta con il prezzo sopra il suo, quindi non ha pagato nulla. Una put vale meno a ogni giorno che passa, perché resta meno tempo per la discesa del prezzo.
+La tua put è scaduta con il prezzo sopra il suo, quindi non ha pagato nulla. Una put vale meno a ogni campanella che passa, perché resta meno tempo per la discesa del prezzo.
 Lunedì nero
 il crollo del 1987
-L'intero tabellone è sceso di un decimo in un giorno. Il 19 ottobre 1987 la borsa di New York perse più di un quinto in un solo giorno. Le borse aggiunsero poi delle pause che fermano le contrattazioni quando i prezzi scendono troppo in fretta.
+L'intero tabellone è sceso di un decimo in una campanella. Il 19 ottobre 1987 la borsa di New York perse più di un quinto in un solo giorno. Le borse aggiunsero poi delle pause che fermano le contrattazioni quando i prezzi scendono troppo in fretta.
 Una bolla
 la bolla di Tokyo
-Un prezzo è più che raddoppiato in pochi giorni. La borsa di Tokyo triplicò all'incirca alla fine degli anni '80, toccò il picco alla fine del 1989 e impiegò 34 anni per tornarci. I prezzi che salgono così in fretta spesso scendono altrettanto in fretta.
+Un prezzo è più che raddoppiato in cinque campanelle. La borsa di Tokyo triplicò all'incirca alla fine degli anni '80, toccò il picco alla fine del 1989 e impiegò 34 anni per tornarci. I prezzi che salgono così in fretta spesso scendono altrettanto in fretta.
+La campanella
+le sedute di borsa
+Il tabellone si muove al massimo una volta ogni due ore, alla prima campanella dopo che hai letto la casa d'aste. Via per una settimana? Si muove una volta al tuo ritorno, di tutto ciò che le sue merci hanno fatto nel frattempo, e i pagamenti contano ogni giorno in cui hai tenuto. Guardare tutto il giorno non rende più di una visita ogni qualche ora. La borsa di Tokyo tratta ancora in una seduta di mattina e una di pomeriggio.
+Crescita o pagamento
+crescita e reddito
+Una casa dell'Orda non ti paga nulla: tiene ciò che guadagna e cresce, quindi il suo prezzo sale un po' col tempo. Una casa dell'Alleanza invece distribuisce. Un pagamento e un rialzo possono essere gli stessi gettoni: uno finisce nella tua borsa, l'altro nel prezzo.
+Il riacquisto
+un riacquisto di azioni proprie
+Una casa dell'Alleanza è crollata in una campanella e alla successiva ha ricomprato le proprie azioni, recuperando metà della caduta. Le case solide spesso difendono il loro prezzo. Questo rende un forte calo un'occasione per comprare, non una promessa.
+Meno di quello che c'è dentro
+uno sconto sul valore netto degli attivi
+Una società di comodo possiede azioni di una casa dell'Orda e di una dell'Alleanza, eppure costa meno di quanto valgono insieme. Compra con uno sconto profondo e puoi guadagnare due volte: quando sale ciò che c'è dentro e quando il divario si chiude. Alcuni divari restano aperti a lungo.
+Una retata nel retrobottega
+una vendita dettata dal panico
+La voce di una retata ha spinto una società di comodo molto sotto ciò che contiene, anche se dentro non è cambiato nulla. I prezzi fissati dalla paura spesso tornano quando la paura passa. Il rischio è il giorno in cui qualcosa dentro è davvero sparito.
+Rilevata
+un'acquisizione
+Qualcuno ha comprato ciò che una società di comodo possiede al valore pieno, e il divario si è chiuso in una campanella. I suoi azionisti sono stati pagati a quel prezzo, e chi aveva comprato con lo sconto ha guadagnato tutto il divario in una volta.
 %d gettoni
 Ancora nessun prezzo: leggi prima la casa d'aste.
 Non ne possiedi azioni.
 Nessuno presta Mrglcoin. Nessuno li riavrebbe mai indietro.
 Non sei allo scoperto su questo titolo.
 Nessuno vende put su Mrglcoin.
+Il retrobottega tratta solo a Baia del Bottino, Gadgetzan e Lungavista.
+Il tabellone aspetta la prossima campanella: leggi la casa d'aste e suonerà.
 Il Mediatore presta azioni e vende put quando conosci le basi: %d lezioni su %d.
 Gettoni insufficienti: costa %s.
 Il prezzo è sopra quello della put: ora non pagherebbe nulla.
-Sul tuo tabellone: %d rialzi forti su %d sono ricaduti entro cinque giorni di prezzi.
+Sul tuo tabellone: %d rialzi forti su %d sono ricaduti entro cinque campanelle.
 Nel resto del mondo: %s.
 %s x%d: %d%% sopra il suo prezzo abituale, un buon momento per venderne un po'.
-Orda: prende in prestito per crescere, quindi si muove %s volte quanto le sue merci.
-Alleanza: va sul sicuro, quindi si muove %s volte quanto le sue merci, e paga il %s del valore delle tue azioni ogni giorno in cui leggi la casa d'aste.
-Niente dietro: ogni giorno oscilla secondo l'umore del lago.
-L'intero mercato: si muove come le sue merci.
+Orda: prende in prestito per crescere, quindi si muove %s volte quanto le sue merci e cresce del %s al giorno.
+Alleanza: va sul sicuro e si muove %s volte quanto le sue merci. Paga il %s al giorno di ciò che possiedi; dopo un calo del %s in una campanella, ne ricompra metà.
+Si tratta solo a Baia del Bottino, Gadgetzan e Lungavista, con una commissione del %s.
+Una società di comodo che possiede %s e %s.
+il %s sotto
+il %s sopra
+Una società di comodo che possiede %s e %s, del valore di %s; il prezzo è %s quello.
+Niente dietro: a ogni campanella oscilla secondo l'umore del lago.
+L'intero mercato: si muove come le sue merci e cresce del %s al giorno.
 Margin call: il tuo scoperto su %s è stato ricomprato.
+Rilevata: ciò che avevi in %s è stato liquidato al valore pieno.
 Nuova lezione: %s, in Lezioni.
-La campanella d'apertura: giorno %d del tuo tabellone.
+La campanella: nuovi prezzi sul tabellone.
 Ancora nessun prezzo: leggi tutti i prezzi e il tabellone si apre.
 Valore %s: tu %s, l'intero mercato %s da quando hai iniziato.
 %s da spendere
@@ -2038,11 +2097,13 @@ Mercato
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
-30 giorni, ogni giorno in cui leggi la casa d'aste: verde in salita, rosso in discesa
+Un prezzo a ogni campanella: verde in salita, rosso in discesa
 Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 30 giorni, il più basso del giorno: verde su, rosso giù
 Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.
 Un solo giorno di prezzi finora: la linea cresce ogni giorno in cui visiti la casa d'aste.
+In vendita
+Non si mette in vendita niente finché non premi A.
 Chiederebbe %s l'uno
 Chiedo %s l'uno, %s per i %d che lasci andare; %d restano a te
 Chiede %s l'uno, %s per tutti i %d
@@ -2074,10 +2135,10 @@ Da ora sono tue: il loro valore segue il prezzo.
 Ricevi il prezzo di oggi, meno la commissione.
 Vendi ora azioni prese in prestito e dovrai ricomprarle più avanti. Se il prezzo sale, non c'è limite a quanto puoi perdere; il Mediatore le ricompra per te se la perdita si avvicina a ciò che hai accantonato.
 Ricompri le azioni che devi. Ciò che hai accantonato ti torna indietro.
-Per %d giorni di prezzi puoi vendere %d azioni a %s l'una, qualunque sia il prezzo allora. Il massimo che puoi perdere è ciò che paghi ora.
+Per %d campanelle puoi vendere %d azioni a %s l'una, qualunque sia il prezzo allora. Il massimo che puoi perdere è ciò che paghi ora.
 Il tuo conto
-%s (%s) dal tuo ultimo giorno di prezzi
-Il tuo valore giorno per giorno parte da oggi.
+%s (%s) dalla campanella precedente
+Il tuo valore campanella per campanella parte da questa.
 Da spendere
 In azioni e monete
 Allo scoperto
@@ -2085,17 +2146,19 @@ In put, se usate ora
 Da quando hai iniziato: tu %s, l'intero mercato %s
 Vendita allo scoperto e put sono a tua disposizione.
 Vendita allo scoperto e put si sbloccano quando conosci le basi: %d lezioni su %d.
+La prossima campanella può suonare tra %d min, quando leggi la casa d'aste.
+La prossima campanella suona quando leggi la casa d'aste.
 Prezzo
 su %d merci
 Ne hai %d, pagate %s, ora valgono %s.
 Sei allo scoperto di %d, accantonati %s; ricomprare ora: %s.
 Il Mediatore: chiedi cosa c'è dietro. Qui, nient'altro che un murloc.
-Il tuo valore, ogni giorno in cui leggi la casa d'aste: verde in salita, rosso in discesa
+Il tuo valore a ogni campanella: verde in salita, rosso in discesa
 %d azioni, pagate %s
 Allo scoperto: %s
 %d azioni dovute, %s accantonati
 Put: %s
-%d azioni a %s, restano %d giorni di prezzi
+%d azioni a %s, restano %d campanelle
 nessun dato
 Conferma: %s
 Quante
@@ -2158,8 +2221,11 @@ Metti
 Metti %d di %d a %s l'uno
 Metti %d a %s
 Metti in vendita tutti i %d per %s
+Il tuo prezzo
 Prezzo del 10%
+Durata
 Prezzo suggerito
+Annulla
 Venduta
 il denaro arriva per posta
 battuta: %s
@@ -2189,9 +2255,7 @@ Annullare costa %s.
 Annullare la tua asta di %s?
 Ti torna per posta; la cauzione non viene restituita.
 Annullata: ti torna per posta.
-Il tuo prezzo
 In tutto
-Durata
 Cauzione
 Quota della casa d'aste
 Ricevi se si vende
@@ -2210,6 +2274,8 @@ Vedi le sue aste
 Compra %d per %s
 Compralo subito per %s
 Offri %s
+Togli preferito
+Aggiungi preferito
 %s: non più segnato per la casa d'aste
 %s: segnato da vendere alla casa d'aste
 Da qui non si può mettere in vendita alla casa d'aste di questo client.
@@ -2226,7 +2292,7 @@ il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visi
 Mercato: nastro dei prezzi
 un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro
 Mercato: la Borsa
-una pagina del Mercato con un gioco di borsa giocato con gettoni, mai oro: azioni di nove case commerciali i cui prezzi seguono le merci che leggi alla casa d'aste, la moneta di un murloc, vendita allo scoperto e put, e le lezioni del Mediatore sul commercio; disattivato: nessuna pagina del genere
+una pagina del Mercato con un gioco di borsa giocato con gettoni, mai oro: azioni di nove case commerciali i cui prezzi seguono le merci che leggi alla casa d'aste, le società di comodo del retrobottega goblin (trattate a Baia del Bottino, Gadgetzan e Lungavista), la moneta di un murloc, vendita allo scoperto e put, e le lezioni del Mediatore sul commercio. Il tabellone si muove al massimo ogni due ore, quando leggi la casa d'aste; disattivato: nessuna pagina del genere
 apri o chiudi il Mercato (una scheda della casa d'aste)
 quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli

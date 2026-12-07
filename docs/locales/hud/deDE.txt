@@ -362,6 +362,8 @@ noch kein Preis gelesen
 An einen Händler verkaufen
 ein Sammlerstück: behalte es, wenn du es willst
 nichts deutet darauf hin, dass du es brauchst
+noch kein Auktionspreis: verlangt, was die Materialien kosten, plus den Anteil des Auktionshauses
+noch kein Auktionspreis: verlangt, was die entzauberten Materialien einbringen
 nur deine sind eingestellt: so viel wie deine, nie darunter
 5% unter dem niedrigsten Preis, für einen schnellen Verkauf
 der Markt ist heute ungewöhnlich niedrig: nahe am üblichen Preis angesetzt, um auf Käufer zu warten
@@ -1806,8 +1808,11 @@ noch kein üblicher Preis bekannt
 %d%% über dem üblichen Preis
 etwa der übliche Preis
 %d Arten
-ab
+du hast %s pro Stück bezahlt
 %d im Angebot
+gerade nichts im Angebot
+Favorit
+ab
 auch deine
 deine
 pro Stück
@@ -1832,15 +1837,21 @@ A zeigt jede Auktion davon, die günstigste zuerst.
 Das Auktionshaus verkauft dir die günstigsten zuerst: Wähle die Menge mit dem Steuerkreuz; es nennt den Preis, bevor du zahlst.
 A kauft es sofort. X bietet stattdessen: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
 Nur Gebote: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
+RB entfernt es aus deinen Favoriten.
+RB fügt es deinen Favoriten hinzu: Sie stehen in der ersten Zeile der Kaufen-Seite, um schnell wieder zu kaufen.
 Das Auktionshaus dieses Clients lässt sich von hier aus nicht durchsuchen.
 Wähle eine Warenart oder drücke Y, um nach Namen zu suchen.
 %s: Wähle eine Art oder die erste Zeile für alles.
 Frage das Auktionshaus...
+Deine Favoriten, mit dem, was das Auktionshaus jetzt verlangt.
+Was du hier schon gekauft hast, das Neueste zuerst.
 Davon ist nichts im Angebot.
 %d gefunden, die günstigsten zuerst.
 Mehr, wenn du nach unten gehst.
 Davon ist nichts mehr im Angebot.
 %s: %d zu verkaufen, die günstigsten zuerst.
+Favoriten
+Schon gekauft
 Suchen
 Frage das Auktionshaus nach dem Preis...
 Nicht kaufen
@@ -1858,6 +1869,8 @@ Bietet bis zum Ende niemand mehr, kommt es per Post zu dir; bietet jemand mehr, 
 Der Kauf ist nicht durchgegangen: Die Liste wird neu gelesen.
 Die sind weg oder der Preis hat sich geändert: Die Liste wird neu gelesen.
 Gekauft: Es kommt per Post.
+%s zu deinen Favoriten hinzugefügt: die erste Zeile der Kaufen-Seite.
+%s aus deinen Favoriten entfernt.
 Dein Gebot steht: Bietet niemand mehr, kommt es per Post.
 Neuankömmlingsfonds der Skyborne
 ein Neuankömmling der Skyborne
@@ -1921,6 +1934,25 @@ Kräuter, Essenzen und Staub
 %s ist gefragt. Der Wald gibt, aber wir sammeln nicht mehr, als er entbehren kann.
 %s ist gefallen. Geduld: Die Jahreszeiten wechseln.
 %s ruht, wie der Wald ruht.
+Schlackenhaufen Holding
+Vix Schnellzünder
+Goblin
+Erz beider Seiten
+Ballen & Fell Treuhand
+Mogs Hauptbuch
+Häute und Stoff beider Seiten
+Gezeitenrad Partner
+Nix Bilgenwert
+Fang und Bauteile beider Seiten
+Grünphiole Holding Nr. 7
+Sprocka Zischpfeife
+Kräuter beider Seiten
+Letzte Nacht kamen die Wachen vorbei. Der Preis ist gefallen, der Inhalt nicht. Zieh deine eigenen Schlüsse.
+Jemand hat alles zum vollen Wert gekauft. Keine Fragen gestellt, keine beantwortet.
+Billig heute: Du zahlst deutlich weniger, als drin steckt. Frag mich nicht, warum.
+Der übliche Abschlag. Hinterzimmerpreise für Hinterzimmerware.
+Fast zum Preis dessen, was drin steckt. Ausnahmsweise fair. Gewöhn dich nicht dran.
+Nach dem Fall haben wir unsere eigenen Anteile zurückgekauft. Was uns gehört, halten wir zusammen.
 Mrglcoin
 Gurgel der Anpreiser
 Murloc
@@ -1933,12 +1965,13 @@ Gurgel hat den Teich verlassen, und die Marken sind mit ihm gegangen.
 Horde
 Allianz
 eine Münze
+das Hinterzimmer
 Die Tafel
 ein Marktindex
-Der Preis jedes Hauses folgt seinen Waren: die Mitte dessen, wie sich ihre Preise an jedem Tag bewegt haben, an dem du das Auktionshaus gelesen hast. Ein Preis kann lügen; die Mitte vieler lügt selten.
+Der Preis jedes Hauses folgt seinen Waren: die Mitte dessen, wie sich ihre Preise seit der letzten Glocke bewegt haben. Ein Preis kann lügen; die Mitte vieler lügt selten.
 Dasselbe Erz, zwei Häuser
 Risiko und Ertrag
-Durotar und Tiefenfels handeln mit demselben Erz. Das Haus der Horde leiht sich Geld, um zu wachsen, und schwankt daher anderthalbmal so weit wie seine Waren; das Haus der Allianz spielt auf Nummer sicher, schwankt weniger und zahlt an jedem Tag deines Besuchs ein wenig aus. Mehr Schwankung heißt mehr zu gewinnen und mehr zu verlieren.
+Durotar und Tiefenfels handeln mit demselben Erz. Das Haus der Horde leiht sich Geld, um zu wachsen, und schwankt daher anderthalbmal so weit wie seine Waren; das Haus der Allianz spielt auf Nummer sicher, schwankt weniger und zahlt für jeden Tag, an dem du es hältst, ein wenig aus. Mehr Schwankung heißt mehr zu gewinnen und mehr zu verlieren.
 Breit streuen
 Streuung
 Mehr als die Hälfte deines Werts steckt in einem Haus. Ein Haus kann an einem Tag ein Fünftel verlieren, aber neun fallen selten zusammen; breit gestreut kostet dich ein schlechter Tag weniger.
@@ -1977,32 +2010,58 @@ Absicherung (Hedging)
 Du hast einen Put auf ein Haus gekauft, an dem du Anteile hältst. Fällt es, zahlt der Put, was die Anteile unter seinem Preis verlieren. Du hast ein wenig gezahlt, um einen schlechten Tag zu begrenzen, wie ein Bauer seine Ernte versichert.
 Die Zeit läuft ab
 Zeitwertverfall
-Dein Put ist abgelaufen, während der Preis darüber lag, also hat er nichts gezahlt. Ein Put ist mit jedem Tag weniger wert, weil weniger Zeit bleibt, in der der Preis fallen kann.
+Dein Put ist abgelaufen, während der Preis darüber lag, also hat er nichts gezahlt. Ein Put ist mit jeder Glocke weniger wert, weil weniger Zeit bleibt, in der der Preis fallen kann.
 Schwarzer Montag
 der Börsenkrach von 1987
-Die ganze Tafel ist an einem Tag um ein Zehntel gefallen. Am 19. Oktober 1987 fiel der New Yorker Markt an einem Tag um mehr als ein Fünftel. Danach führten Börsen Pausen ein, die den Handel anhalten, wenn Preise zu schnell fallen.
+Die ganze Tafel ist bei einer Glocke um ein Zehntel gefallen. Am 19. Oktober 1987 fiel der New Yorker Markt an einem Tag um mehr als ein Fünftel. Danach führten Börsen Pausen ein, die den Handel anhalten, wenn Preise zu schnell fallen.
 Eine Blase
 die Tokioter Blase
-Ein Preis hat sich in wenigen Tagen mehr als verdoppelt. Tokios Markt hat sich Ende der 1980er etwa verdreifacht, erreichte Ende 1989 seinen Höchststand und brauchte 34 Jahre, um wieder dorthin zu klettern. Preise, die so schnell steigen, fallen oft ebenso schnell.
+Ein Preis hat sich in fünf Glocken mehr als verdoppelt. Tokios Markt hat sich Ende der 1980er etwa verdreifacht, erreichte Ende 1989 seinen Höchststand und brauchte 34 Jahre, um wieder dorthin zu klettern. Preise, die so schnell steigen, fallen oft ebenso schnell.
+Die Glocke
+Handelssitzungen
+Die Tafel bewegt sich höchstens alle zwei Stunden, bei der ersten Glocke, nachdem du das Auktionshaus gelesen hast. Eine Woche weg? Bei deiner Rückkehr bewegt sie sich einmal, um alles, was ihre Waren inzwischen taten, und Auszahlungen zählen jeden Tag, an dem du gehalten hast. Den ganzen Tag zuzuschauen bringt nicht mehr als ein Besuch alle paar Stunden. Tokios Börse handelt bis heute in einer Vormittags- und einer Nachmittagssitzung.
+Wachstum oder Auszahlung
+Wachstum und Ertrag
+Ein Haus der Horde zahlt dir nichts: Es behält, was es verdient, und wächst, also steigt sein Preis mit der Zeit ein wenig. Ein Haus der Allianz zahlt stattdessen aus. Eine Auszahlung und ein Anstieg können dieselben Marken sein: Die eine landet in deinem Beutel, der andere im Preis.
+Rückkauf
+ein Aktienrückkauf
+Ein Haus der Allianz ist bei einer Glocke hart gefallen und hat bei der nächsten seine eigenen Anteile zurückgekauft, was die Hälfte des Falls zurückholte. Solide Häuser verteidigen oft ihren Preis. Das macht einen harten Fall zu einer Gelegenheit, nicht zu einem Versprechen.
+Weniger als der Inhalt
+ein Abschlag auf den Nettoinventarwert
+Eine Mantelfirma hält Anteile an einem Haus der Horde und einem der Allianz und wird doch billiger verkauft, als beide zusammen wert sind. Kaufst du mit tiefem Abschlag, kannst du doppelt gewinnen: wenn der Inhalt steigt und wenn sich die Lücke schließt. Manche Lücken bleiben lange offen.
+Eine Razzia im Hinterzimmer
+ein Panikverkauf
+Das Gerücht einer Razzia drückte eine Mantelfirma weit unter ihren Inhalt, obwohl sich darin nichts geändert hat. Preise, die die Angst setzt, kommen oft zurück, wenn die Angst nachlässt. Das Risiko ist der Tag, an dem drinnen wirklich etwas fehlt.
+Aufgekauft
+eine Übernahme
+Jemand hat den Inhalt einer Mantelfirma zum vollen Wert gekauft, und die Lücke schloss sich mit einer Glocke. Ihre Anteilseigner wurden zu diesem Preis ausgezahlt, und wer mit Abschlag gekauft hatte, gewann die ganze Lücke auf einmal.
 %d Marken
 Noch keine Preise: lies zuerst das Auktionshaus.
 Du hältst keine Anteile daran.
 Niemand verleiht Mrglcoin. Niemand bekäme ihn je zurück.
 Du hast davon nichts leer verkauft.
 Niemand verkauft Puts auf Mrglcoin.
+Das Hinterzimmer handelt nur in Beutebucht, Gadgetzan und Ewige Warte.
+Die Tafel wartet auf die nächste Glocke: Lies das Auktionshaus, dann läutet sie.
 Der Makler verleiht Anteile und verkauft Puts, sobald du die Grundlagen kennst: %d von %d Lektionen.
 Nicht genug Marken: es kostet %s.
 Der Preis liegt über dem Preis des Puts: Er würde jetzt nichts zahlen.
-Auf deiner Tafel: %d von %d großen Anstiegen fielen binnen fünf Preistagen wieder zurück.
+Auf deiner Tafel: %d von %d großen Anstiegen fielen binnen fünf Glocken wieder zurück.
 In der weiten Welt: %s.
 %s x%d: %d%% über dem üblichen Preis, eine gute Zeit, etwas zu verkaufen.
-Horde: leiht sich Geld, um zu wachsen, und bewegt sich daher %s-mal so weit wie seine Waren.
-Allianz: spielt auf Nummer sicher, bewegt sich daher %s-mal so weit wie seine Waren und zahlt %s vom Wert deiner Anteile an jedem Tag, an dem du das Auktionshaus liest.
-Nichts dahinter: Jeden Tag schwankt er, wie die Laune des Sees es will.
-Der ganze Markt: bewegt sich wie seine Waren.
+Horde: leiht sich Geld, um zu wachsen, bewegt sich daher %s-mal so weit wie seine Waren und wächst %s am Tag.
+Allianz: spielt auf Nummer sicher und bewegt sich %s-mal so weit wie seine Waren. Zahlt %s am Tag von dem, was du hältst; nach einem Fall von %s bei einer Glocke kauft es die Hälfte zurück.
+Handel nur in Beutebucht, Gadgetzan und Ewige Warte, gegen %s Anteil.
+Eine Mantelfirma mit Anteilen an %s und %s.
+%s darunter
+%s darüber
+Eine Mantelfirma mit Anteilen an %s und %s, wert %s; ihr Preis liegt %s.
+Nichts dahinter: Bei jeder Glocke schwankt er, wie die Laune des Sees es will.
+Der ganze Markt: bewegt sich wie seine Waren und wächst %s am Tag.
 Nachschussforderung: Dein Leerverkauf von %s wurde zurückgekauft.
+Aufgekauft: Was du an %s hattest, wurde zum vollen Wert ausgezahlt.
 Neue Lektion: %s, unter Lektionen.
-Die Eröffnungsglocke: Tag %d deiner Tafel.
+Die Glocke: neue Preise auf der Tafel.
 Noch keine Preise: lies alle Preise, und die Tafel öffnet sich.
 Wert %s: du %s, der ganze Markt %s, seit du angefangen hast.
 %s zum Ausgeben
@@ -2038,11 +2097,13 @@ Markt
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
-30 Tage, an denen du das Auktionshaus gelesen hast: grün hoch, rot runter
+Ein Preis bei jeder Glocke: grün hoch, rot runter
 Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 30 Tage, der niedrigste des Tages: grün hoch, rot runter
 Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.
 Erst ein Tag Preise: Die Linie wächst mit jedem Tag, an dem du das Auktionshaus besuchst.
+Verkaufen
+Nichts wird eingestellt, bis du A drückst.
 Würde %s pro Stück verlangen
 Verlange %s pro Stück, %s für die %d, die du abgibst; %d bleiben bei dir
 Verlangt %s pro Stück, %s für alle %d
@@ -2074,10 +2135,10 @@ Sie gehören ab jetzt dir: Ihr Wert folgt dem Preis.
 Du erhältst den heutigen Preis, abzüglich der Gebühr.
 Du verkaufst jetzt geliehene Anteile und musst sie später zurückkaufen. Steigt der Preis, ist dein möglicher Verlust unbegrenzt; der Makler kauft sie für dich zurück, wenn dein Verlust an das Hinterlegte heranreicht.
 Du kaufst die Anteile zurück, die du schuldest. Das Hinterlegte bekommst du zurück.
-%d Preistage lang darfst du %d Anteile zu je %s verkaufen, egal wie der Preis dann steht. Du kannst höchstens verlieren, was du jetzt zahlst.
+%d Glocken lang darfst du %d Anteile zu je %s verkaufen, egal wie der Preis dann steht. Du kannst höchstens verlieren, was du jetzt zahlst.
 Dein Konto
-%s (%s) seit deinem letzten Preistag
-Dein Wert Tag für Tag beginnt heute.
+%s (%s) seit der Glocke davor
+Dein Wert Glocke für Glocke beginnt mit dieser.
 Zum Ausgeben
 In Anteilen und Münzen
 In Leerverkäufen
@@ -2085,17 +2146,19 @@ In Puts, jetzt eingelöst
 Seit du angefangen hast: du %s, der ganze Markt %s
 Leerverkäufe und Puts stehen dir offen.
 Leerverkäufe und Puts öffnen sich, sobald du die Grundlagen kennst: %d von %d Lektionen.
+Die nächste Glocke kann in %d Min. läuten, wenn du das Auktionshaus liest.
+Die nächste Glocke läutet, wenn du das Auktionshaus liest.
 Preis
 über %d Waren
 Du hältst %d, gezahlt %s, jetzt %s wert.
 Du hast %d leer verkauft, %s hinterlegt; Rückkauf jetzt: %s.
 Der Makler: Frag, was dahintersteht. Hier nichts als ein Murloc.
-Dein Wert an jedem Tag, an dem du das Auktionshaus liest: grün hoch, rot runter
+Dein Wert bei jeder Glocke: grün hoch, rot runter
 %d Anteile, gezahlt %s
 Leerverkauf: %s
 %d Anteile geschuldet, %s hinterlegt
 Put: %s
-%d Anteile zu %s, noch %d Preistage
+%d Anteile zu %s, noch %d Glocken
 keine Daten
 Bestätigen: %s
 Wie viele
@@ -2158,8 +2221,11 @@ Einstellen
 %d von %d einstellen, je %s
 %d für %s einstellen
 Alle %d für %s einstellen
+Dein Preis
 Preis um 10%
+Dauer
 Vorgeschlagener Preis
+Abbrechen
 Verkauft
 das Geld kommt per Post
 unterboten: %s
@@ -2189,9 +2255,7 @@ Abbrechen kostet %s.
 Deine Auktion von %s abbrechen?
 Es kommt per Post zu dir zurück; der Einsatz wird nicht erstattet.
 Abgebrochen: Es kommt per Post zurück.
-Dein Preis
 Insgesamt
-Dauer
 Einsatz
 Anteil des Auktionshauses
 Du bekommst bei Verkauf
@@ -2210,6 +2274,8 @@ Auktionen ansehen
 %d für %s kaufen
 Sofort kaufen für %s
 %s bieten
+Favorit entfernen
+Favorit hinzufügen
 %s: nicht mehr fürs Auktionshaus markiert
 %s: zum Verkauf im Auktionshaus markiert
 In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.
@@ -2226,7 +2292,7 @@ der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionsh
 Markt: Kursband
 ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band
 Markt: die Börse
-eine Seite des Markts mit einem Handelsspiel, gespielt mit Marken, nie mit Gold: Anteile an neun Handelshäusern, deren Preise den Waren folgen, die du im Auktionshaus liest, die Münze eines Murlocs, Leerverkäufe und Put-Optionen und die Lektionen des Maklers zum Handeln; aus: keine solche Seite
+eine Seite des Markts mit einem Handelsspiel, gespielt mit Marken, nie mit Gold: Anteile an neun Handelshäusern, deren Preise den Waren folgen, die du im Auktionshaus liest, die Mantelfirmen des Goblin-Hinterzimmers (gehandelt in Beutebucht, Gadgetzan und Ewige Warte), die Münze eines Murlocs, Leerverkäufe und Put-Optionen und die Lektionen des Maklers zum Handeln. Die Tafel bewegt sich höchstens alle zwei Stunden, wenn du das Auktionshaus liest; aus: keine solche Seite
 den Markt öffnen oder schließen (ein Reiter des Auktionshauses)
 welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln

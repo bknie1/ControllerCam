@@ -362,6 +362,8 @@ no price read yet
 Sell to a vendor
 a collectible: keep it if you want it
 nothing says you need it
+no auction price yet: asked what its materials cost, with the house's cut on top
+no auction price yet: asked what its disenchanted materials sell for
 only yours are up: asked as yours ask, never under them
 5% under the lowest, for a quick sale
 the market is unusually low today: priced near its usual, to wait for buyers
@@ -1806,8 +1808,11 @@ no usual price known yet
 %d%% over its usual price
 about its usual price
 %d kinds
-from
+you paid %s each
 %d up
+none up now
+favourite
+from
 yours too
 yours
 each
@@ -1832,15 +1837,21 @@ A shows every auction of it, cheapest first.
 The house sells you the cheapest first: choose how many with the d-pad; it tells the price before you pay.
 A buys it out now. X bids instead: it is yours if no one bids more before it ends.
 Bids only: it is yours if no one bids more before it ends.
+RB takes it off your favourites.
+RB adds it to your favourites: they are the first line of the Buy page, to buy again quickly.
 This client's auction house cannot be browsed from here.
 Choose a kind of goods, or press Y to search by name.
 %s: choose a kind, or the first line for all of it.
 Asking the house...
+Your favourites, with what the house asks now.
+What you bought here before, the latest first.
 Nothing of that is up.
 %d found, cheapest first.
 More as you go down.
 None of it is up any more.
 %s: %d for sale, cheapest first.
+Favourites
+Bought before
 Search
 Asking the house for the price...
 Don't buy
@@ -1858,6 +1869,8 @@ If no one bids more before it ends, it comes to you by mail; if someone does, yo
 The purchase did not go through: the list is read again.
 Those are gone or the price moved: the list is read again.
 Bought: it comes to you by mail.
+%s added to your favourites: the first line of the Buy page.
+%s taken off your favourites.
 Your bid is in: if no one bids more, it comes to you by mail.
 Skyborne Newcomers' Fund
 a Skyborne newcomer
@@ -1921,6 +1934,25 @@ herbs, essences and dust
 %s is sought after. The forest gives, but we gather no more than it can spare.
 %s has fallen. Patience: the seasons turn.
 %s rests, as the forest rests.
+Slagheap Holdings
+Vix Quickfuse
+goblin
+both sides' ore
+Bolt & Hide Trust
+Mogs Ledgerly
+both sides' hides and cloth
+Tidewheel Partners
+Nix Bilgeworth
+both sides' catch and parts
+Greenvial Holdings No. 7
+Sprocka Fizzwhistle
+both sides' herbs
+The guards came through last night. The price fell; what's inside did not. Draw your own conclusions.
+Somebody bought the lot at full worth. No questions asked, none answered.
+Cheap today: you pay well under what's inside. Don't ask me why.
+The usual discount. Back room prices for back room goods.
+Priced close to what's inside. Fair, for once. Don't get used to it.
+We bought back our own shares after the fall. We look after what is ours.
 Mrglcoin
 Gurgle the Promoter
 murloc
@@ -1933,12 +1965,13 @@ Gurgle has left the pond, and the chits went with him.
 Horde
 Alliance
 a coin
+the back room
 The board
 a market index
-Each house's price follows its goods: the middle of how their prices moved on each day you read the auction house. One price can lie; the middle of many seldom does.
+Each house's price follows its goods: the middle of how their prices moved since the last bell. One price can lie; the middle of many seldom does.
 Same ore, two houses
 risk and reward
-Durotar and Deeprock trade the same ore. The Horde house borrows to grow, so it swings half again as far as its goods; the Alliance house plays safe, swings less and pays a little each day you visit. More swing means more to win and more to lose.
+Durotar and Deeprock trade the same ore. The Horde house borrows to grow, so it swings half again as far as its goods; the Alliance house plays safe, swings less and pays a little for each day you hold it. More swing means more to win and more to lose.
 Spreading out
 diversification
 More than half your worth sits in one house. One house can lose a fifth in a day, but nine seldom fall together, so spreading out makes a bad day cost you less.
@@ -1977,32 +2010,58 @@ hedging
 You bought a put on a house you hold. If it falls, the put pays what the shares lose under its price. You paid a little to cap a bad day, as a farmer insures a harvest.
 Time runs out
 time decay
-Your put ran out with the price above it, so it paid nothing. A put is worth less with each day that passes, because there is less time for the price to fall.
+Your put ran out with the price above it, so it paid nothing. A put is worth less with each bell that passes, because there is less time for the price to fall.
 Black Monday
 the crash of 1987
-The whole board fell a tenth in one day. On 19 October 1987 the New York market fell by more than a fifth in one day. Exchanges then added pauses that stop trading when prices fall too fast.
+The whole board fell a tenth at one bell. On 19 October 1987 the New York market fell by more than a fifth in one day. Exchanges then added pauses that stop trading when prices fall too fast.
 A bubble
 the Tokyo bubble
-A price has more than doubled in a few days. Tokyo's market roughly tripled in the late 1980s, peaked at the end of 1989, and took 34 years to climb back to that peak. Prices that climb this fast often fall as fast.
+A price has more than doubled in five bells. Tokyo's market roughly tripled in the late 1980s, peaked at the end of 1989, and took 34 years to climb back to that peak. Prices that climb this fast often fall as fast.
+The bell
+trading sessions
+The board moves at most once every two hours, at the first bell after you read the auction house. Away for a week? It moves once when you come back, by all its goods did meanwhile, and payments count every day you held. Watching all day earns no more than a visit every few hours. Tokyo's exchange still trades in a morning and an afternoon session.
+Growth or a payment
+growth and income
+A Horde house pays you nothing: it keeps what it earns and grows, so its price climbs a little with time. An Alliance house pays out instead. A payment and a rise can be the same chits: one lands in your purse, the other in the price.
+Buying back
+a share buyback
+An Alliance house fell hard at one bell and bought back its own shares at the next, winning back half the fall. Steady houses often defend their price. That makes a hard fall a chance to buy, not a promise.
+Less than what's inside
+a discount to net asset value
+A shell holds shares of a Horde house and an Alliance house, yet sells for less than they are worth together. Buy at a deep discount and you can gain twice: when what is inside rises, and when the gap closes. Some gaps stay open a long time.
+A raid on the back room
+a panic sale
+Word of a raid sent a shell far under what it holds, though nothing inside changed. Prices set by fear often come back as the fear fades. The risk is the day something inside really is gone.
+Bought out
+a takeover
+Someone bought a shell's holdings at their full worth, and the gap closed in one bell. Its holders were paid at that price, and those who bought at a discount gained the whole gap at once.
 %d chits
 No prices yet: read the auction house first.
 You hold no shares of it.
 Nobody lends Mrglcoin. Nobody would ever get it back.
 You are not short of it.
 Nobody sells puts on Mrglcoin.
+The back room trades only at Booty Bay, Gadgetzan and Everlook.
+The board waits for the next bell: read the auction house and it rings.
 The Broker lends shares and sells puts once you know the basics: %d of %d lessons.
 Not enough chits: it costs %s.
 The price is above the put's price: it would pay nothing now.
-On your board: %d of %d big rises fell back within five days of prices.
+On your board: %d of %d big rises fell back within five bells.
 In the wider world: %s.
 %s x%d: %d%% above its usual price, a good time to sell some.
-Horde: borrows to grow, so it moves %s times as far as its goods.
-Alliance: plays safe, so it moves %s times as far as its goods, and pays %s of your shares' worth each day you read the house.
-Nothing behind it: each day it swings as the lake's mood takes it.
-The whole market: it moves as its goods do.
+Horde: borrows to grow, so it moves %s times as far as its goods and grows %s a day.
+Alliance: plays safe, moving %s times as far as its goods. Pays %s a day of what you hold; after a fall of %s at a bell, buys back half.
+Trades only at Booty Bay, Gadgetzan and Everlook, for a %s cut.
+A shell holding %s and %s.
+%s under
+%s over
+A shell holding %s and %s, worth %s; priced %s that.
+Nothing behind it: at each bell it swings as the lake's mood takes it.
+The whole market: it moves as its goods do and grows %s a day.
 Margin call: your short of %s was bought back.
+Bought out: what you had in %s was settled at its full worth.
 New lesson: %s, under Lessons.
-The opening bell: day %d of your board.
+The bell: new prices on the board.
 No prices yet: read all prices and the board opens.
 Worth %s: you %s, the whole market %s since you started.
 %s to spend
@@ -2038,11 +2097,13 @@ Market
 every coin counted, friend
 Nothing in your bags can be sold here.
 One day of prices so far: a candle comes each day you visit the auction house.
-30 days, each day you read the house: green up, red down
+A price at each bell: green up, red down
 Each visit a candle: green closed higher, red lower
 30 days, the day's lowest: green up, red down
 No price history yet: read the auction house on a few days.
 One day of prices so far: the line grows each day you visit the auction house.
+Selling
+Nothing is posted until you press A.
 Would ask %s each
 Asking %s each, %s for the %d you let go; %d stay with you
 Asking %s each, %s for all %d
@@ -2074,10 +2135,10 @@ You own them from now on: their worth follows the price.
 You get today's price, less the cut.
 You sell borrowed shares now and must buy them back later. If the price rises, there is no limit to what you can lose; the Broker buys them back for you if your loss nears what you set aside.
 You buy back the shares you owe. What you set aside comes back to you.
-For %d days of prices you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now.
+For %d bells you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now.
 Your account
-%s (%s) since your last day of prices
-Your worth by day starts today.
+%s (%s) since the bell before
+Your worth by bell starts with this one.
 To spend
 In shares and coins
 In shorts
@@ -2085,17 +2146,19 @@ In puts, if used now
 Since you started: you %s, the whole market %s
 Short selling and puts are open to you.
 Short selling and puts open once you know the basics: %d of %d lessons.
+The next bell can ring in %d min, when you read the auction house.
+The next bell rings when you read the auction house.
 Price
 on %d goods
 You hold %d, paid %s, worth %s now.
 You are short %d, set aside %s; buying back now: %s.
 The Broker: ask what stands behind it. Here, nothing but a murloc.
-Your worth, each day you read the house: green up, red down
+Your worth at each bell: green up, red down
 %d shares, paid %s
 Short: %s
 %d shares owed, %s set aside
 Put: %s
-%d shares at %s, %d days of prices left
+%d shares at %s, %d bells left
 no data
 Confirm: %s
 How many
@@ -2158,8 +2221,11 @@ Post
 Post %d of %d for %s each
 Post %d for %s
 Post all %d for %s
+Your price
 Price by 10%
+How long
 Suggested price
+Cancel
 Sold
 the money comes by mail
 undercut: %s
@@ -2189,9 +2255,7 @@ Cancelling costs %s.
 Cancel your auction of %s?
 It comes back to you by mail; the deposit is not given back.
 Cancelled: it comes back to you by mail.
-Your price
 In all
-How long
 Deposit
 The house's cut
 You get if it sells
@@ -2210,6 +2274,8 @@ See its auctions
 Buy %d for %s
 Buy out for %s
 Bid %s
+Remove favourite
+Add favourite
 %s: no longer marked for the auction house
 %s: marked to sell at the auction house
 This client's auction house cannot be posted to from here.
@@ -2226,7 +2292,7 @@ the Market's price chart is a candle for each day you visited the auction house,
 Market: price tape
 a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape
 Market: the Exchange
-a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, a murloc's coin, short selling and puts, and the Broker's lessons on trading; off: no such page
+a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, the Goblin back room's shells (traded at Booty Bay, Gadgetzan and Everlook), a murloc's coin, short selling and puts, and the Broker's lessons on trading. The board moves at most every two hours, when you read the auction house; off: no such page
 open or close the Market (a tab of the auction house)
 which auction house this client has (for troubleshooting)
 farm
