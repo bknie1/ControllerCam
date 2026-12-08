@@ -260,6 +260,13 @@ S.Shelf("Eastern", {
       "She did not use the cudgel. Now a basket of ends and seconds goes out by the mine road at each new moon, and the good candles stay on the shelf. Neighbours call it paying tribute to vermin. She calls it the cheapest lock she ever fitted.",
       ask = "How far down the mine do her candle ends end up?" },
 
+    { id = "elwynn_stream", title = "Across the Stream", at = 1429,
+      "An egg seller in Goldshire told me how the Stonefield boy and the Maclure girl began. They were small, sent down with tin buckets to the stream between the farms, one from each side, and told never once to speak across it.",
+      "So they did not speak. They skipped flat stones over the brown water instead, turn and turn about, and cut the count into the fence posts with a kitchen knife, his on one bank and hers on the other. Both families thought the marks were for buckets.",
+      "They grew up and kept meeting there, in reeds that smell of mint and cow. Her father caught them and set her to the far rows, where he could watch her from the porch. Gramma Stonefield, who had watched them for years, wrote to Goldshire.",
+      "The alchemist wanted kelp from the Westfall coast for what she asked, and a stranger fetched it. One evening Maybell drank the flask among the vines, the grapes heavy and warm around her, and the Maclures looked up from supper at an empty chair.",
+      "The egg seller passed the next dusk. Maybell's mother was walking the rows with a lamp, calling her name into the dark. Down by the stream sat Tommy Joe Stonefield, alone to look at, holding tightly to a hand that nobody could see.",
+      ask = "Did Maybell answer her mother, in the end?" },
     -- 1430 Deadwind Pass
     { id = "deadwind_night", title = "The Night the Pass Died", at = 1430,
       "How Deadwind Pass got its name depends on which of two stories you buy, and a lamp seller in Darkshire gives both for one coin. In the first, the land died in a single night, the night the wizard of Karazhan was killed in his tower.",
@@ -390,6 +397,23 @@ S.Shelf("Eastern", {
       "The husband mends harness on the step and says the land has had bad years before. A pedlar asked what he would do if the thieves came up the lane. He thought about it and supposed his wife would feed them too, and then he would have words with her.",
       ask = "What goes into the stew pot these days?" },
 
+    { id = "westfall_blanchy", title = "Old Blanchy and the Girl", at = 1436,
+      "Verna Furlbrow will tell anyone who stops at her cart that Old Blanchy raised her daughter, and she means it. The mare was a gangly yearling when the baby came, and from the first she would not keep out of the yard where the cradle stood.",
+      "The girl learned to stand with a fist in that white mane, all hay and warm horse. When she toddled towards the well, Blanchy stepped across her path and stood there like a wall until somebody came. Old Furlbrow says the horse taught her no.",
+      "On hot afternoons the child slept in the shade of the haycocks, and the mare grazed in a slow circle round her, tail swishing the flies off them both. Verna never once worried, those summers. She has worried about everything since." },
+
+    { id = "westfall_gate", title = "What Old Blanchy Saw at the Gate", at = 1436,
+      "The Furlbrows like to say Old Blanchy has seen more of Westfall than any militiaman, and there is one night they wish she had not. Their daughter grew up strong and restless, and the farm in the bad years was all dust and debts.",
+      "The masons had come out of the city by then with a real grievance, and talked in the Moonbrook inn of nobles who never paid. She went to listen and came home lit up like a lamp. She said she would rather fight for something than wait for rain.",
+      "She packed a bag before light, and only Old Blanchy was awake. The mare walked her down the moonlit lane, stopped at the gatepost where she always stopped, and would not go a step further. The girl stood a long while with her face in that neck.",
+      "Then she went on alone, and Verna found the mare still at the gate at milking time, wet with dew. The Brotherhood took the Furlbrows' farm the next year. Nobody has asked Verna whether her daughter rode with the ones who took it.",
+      ask = "Did the girl know whose farm it was, the night they took it?" },
+
+    { id = "westfall_oats", title = "Old Blanchy and the Oats", at = 1436,
+      "Anyone who stops at the Furlbrows' cart is asked to bring oats from the empty fields for Old Blanchy, who has too few teeth now for what Westfall grows. Why there are no oats in the cart is a story the old man tells only once.",
+      "Red masks stopped the cart on the road one evening, as they stop everyone. The Furlbrows had nothing left worth taking but a sack of feed. One of the thieves was slight and kept to the back, and the mare lifted her head at the sound of that step.",
+      "Blanchy walked straight to that one, pushed her whiskered nose into the thief's chest the way she used to at the gate, and blew. The thief stood very still. The others heaved the oats over a saddle, and the slight one went with them without a word.",
+      "The Brotherhood says it robs the nobles who robbed Westfall. There were no nobles on that road, only two old farmers and a horse. Old Furlbrow leaves the tailboard down at night now, in case. So far only travellers have brought any oats." },
     -- 1437 Wetlands
     { id = "wetlands_queen", title = "The Chained Queen", at = 1437,
       "East of these marshes the ground climbs to a dwarf-built fortress called Grim Batol, and no eel catcher here will go near it. The dwarves held it once. In the Second War an orc clan, the Dragonmaw, took it and found another use for it.",

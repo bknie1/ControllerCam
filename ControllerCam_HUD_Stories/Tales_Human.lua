@@ -421,4 +421,11 @@ S.Shelf("Human", {
       "He was found out before the end. The other kings sent their armies into Alterac and put an end to his kingdom, and the old soldiers still argue over whether he got what he deserved or a good deal less than that.",
       "Alterac has had no king since. Its capital lies in ruins up in the mountains, and the hills round it belong to the Syndicate, cutthroats in good boots who work, by most accounts, for what is left of the Perenolde family.",
       "So the old soldiers wince to hear the name thrown about over a card game. A card cheat, one of them told me, at least sits where you can watch his hands. He would not say what that made a king who had sat beside the other kings through the whole war." },
+
+    { id = "grey_kitten", title = "The Grey Kitten", at = 1453,
+      "A maid in one of the tall houses above the canals told me about the merchant's only son, who had never once heard the word no. For his eighth birthday he was given a grey kitten with a blue ribbon round its neck.",
+      "He carried it everywhere by its middle, legs dangling. He dressed it in doll's lace and shut it in a hatbox when it cried. When it scratched him he pinched its ear till it screamed, and the maid, scrubbing the stairs, was told to mind her place.",
+      "One wet evening it clawed his cheek, and he flung it. It hit the banister and fled on three legs out into the rain. Next morning the maid found the blue ribbon caught on a canal grate, and the boy said good. Then he stopped eating.",
+      "On the third night he went out in his good coat, down to the Old Town canals that stink of fish and wet stone, calling. A barefoot girl who fed strays on fish heads took him under a bridge. The kitten was there, soaked, one leg held up, hissing.",
+      "She told him to sit in the wet with his hand open and wait. He waited till his teeth chattered, and it came. It limps still. He holds every door for it, and every week he takes fish heads to the canal and tells his father he is at his lessons." },
 })

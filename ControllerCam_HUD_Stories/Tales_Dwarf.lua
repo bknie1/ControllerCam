@@ -414,4 +414,12 @@ S.Shelf("Dwarf", {
       "Anglers at Thelsamar keep a beast in the loch for the benefit of strangers. It is long and dark, it only surfaces when nobody has a pipe lit, and it once took a whole boat from its mooring by the Stonewrought Dam, oars and all.",
       "The League sent a prospector to look into it. He sat on the shore a week, drew a crocolisk, a big one, and wrote under it that the matter was settled. The anglers bought him a drink and listed what a crocolisk could not explain, the boat first.",
       "The boat belonged to a brewer from Thelsamar. It went on a still night with its oars shipped, and the brewer still walks the shore some evenings, looking out over the water as though he expected an apology." },
+
+    { id = "last_hike", title = "One Last Hike", at = 1432,
+      "Hunters at the Farstrider Lodge tell of one of their own who found a bear cub on Grizzlepaw Ridge and carried him home inside his coat, squalling. He called the bear his cub long after he outweighed a pony. Lately he had been calling him his old man.",
+      "That autumn the bear was slow on the hill paths, his muzzle gone grey and his breath steaming. The hunter knew what the first snow would mean. A bear that old goes into his den for the winter, and not every old bear comes out again.",
+      "So before the snow he took the bear round the loch one last time. Along the dam, where the cub had once tried to fish over the edge. Out to the islands, where he learned to swim. Past the lodge, where he learned the fish are kept in the back room.",
+      "They went slowly through the pines, the bear stopping at every stump and the hunter letting him. At the lodge the others set out a whole salmon, still dripping from the loch, and said nothing. The bear ate it as if somebody might take it off him.",
+      "The den on the ridge smelled of old leaves and of him. He went in, turned round twice and lay down with his head on his paws, watching the hunter. He sat in the mouth of it till dark, said what he had come to say, and walked home to wait for spring.",
+      ask = "What did the hunter say to the bear, at the mouth of the den?" },
 })

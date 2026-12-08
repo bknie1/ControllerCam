@@ -421,4 +421,19 @@ S.Shelf("Alliance", {
     { id = "yew_bow", title = "A Yew Bow in Dolanaar", at = 1438,
       "A human hunter from Elwynn came to Dolanaar with a yew bow his grandfather had cut and shaped. The Sentinels there gathered round it, ran their hands along the grain, and asked him which tree it came from and where that tree had stood.",
       "He did not know. A yew from the woods by the Eastvale camp, he supposed. They looked at one another and handed the bow back very gently, as if he had said he did not know his grandmother's name, and one of them gave him a bowstring of her own." },
+
+    { id = "armour_gallery", title = "Armour on the Walls", at = 1455,
+      "King Magni came home from Stormwind full of a crafts fair he saw there, painted shields and tooled harness, children poking at it all. The League had dug up the same thing for years, he said. Our forebears made everything they took to war beautiful.",
+      "So he gave a hall off the Great Forge to armour as art. Enamel and inlay, mail like knitted silver, barding painted as fine as any canvas. It smelled of oil and beeswax. It was for the war, he said, and for remembering to love the work.",
+      "An attendant there told me it was also meant to reach the king's daughter, wherever she is now, who always loved fine work. “Dwarves can be sensitive, too,” he said, and looked at me as if I might care to argue.",
+      "He remembers two visitors best, a dwarf and a gnome, an armourer and an enchanter in some order he never sorted out. They had nodded to each other on the way to work for months. What started them talking was a set of purple leather stitched in gold.",
+      "“Light enough to cast in, tough enough to turn an arrow,” said the gnome, nose an inch from a seam. “What filament is that?” “And who sends a body into battle dressed like that?” said the dwarf. “Och, I've seen that leather before. The snake, too.”",
+      ask = "Was the purple leather on the gallery wall the original, or a copy?" },
+
+    { id = "dam_sunset", title = "Sunset on the Dam", at = 1432,
+      "A mountaineer who walks the Stonewrought Dam saw them come up at dusk with a basket and a jug of moonberry juice, a dwarf and a gnome, both scrubbed and trying not to look it. He walked his round and pretended not to listen. He is bad at it.",
+      "They were laughing about how nearly they had not come. “I asked if sunset at the dam was too much,” said the gnome. “Aye,” said the dwarf. “That's a lot.” “People get funny about the outdoors these days.” “You never know.” “Yeah. You never know.”",
+      "So they had tried the League's hall in Ironforge first, being people who look at made things for a living, and argued happily over whether anything soft had come up out of Uldaman. A glove. A strap. Somebody's boot.",
+      "The sun went down red over the Wetlands. Both reached for the jug at once, bumped hands and laughed too hard. “We should get back,” said one. “But did... I can't stop thinking about that damned leather jacket. Filigree gold as this sunset.”",
+      "On the road down to Thelsamar he heard one say, very quickly, “How about tomorrow?” and the other say, “Sure. Tomorrow,” as if it were the easiest thing in the world. They looked nothing alike, he says, and talked like old friends." },
 })

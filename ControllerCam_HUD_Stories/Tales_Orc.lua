@@ -421,4 +421,12 @@ S.Shelf("Orc", {
       "The machines were small and noisy and carried nothing worth fearing. They buzzed round and round over a camp and flew off again. The grunts threw axes at them and hit nothing, and next morning a human army arrived knowing where everything was.",
       "So the Horde came to hate the buzzing more than it hated cannon. An old grunt in Razor Hill still ducks at the sound of a big beetle, and then makes a show of reaching for his cup.",
       "The goblins sold the Horde airships of its own, great bags of air with baskets slung under them. Grunts who went up in them could look down on the gnomes' machines from there, buzzing about below like flies over a midden." },
+
+    { id = "biting_pup", title = "The Pup That Bit", at = 1411,
+      "In Razor Hill they tell of a boy whose first wolf pup bit. It bit his hands, his ankles and the hem of his tunic, needle teeth in the red dust, and when he pulled away it bit harder, as if pulling away were part of the game.",
+      "He asked his father, who grew up behind the fences of the human camps and never had a wolf of his own. “Give him the stick,” the father said. “He's a beast. Beasts don't talk like we do.” The boy cut a thorn stick and could not make himself use it.",
+      "So he asked his mother. She was Frostwolf, raised in the snow among wolves. When a pup bites, she said, the pack does not beat it. The pack gets up and walks away, and the pup is left alone, and a pup cannot bear to be alone.",
+      "Every time the pup bit, the boy stood up, turned his back and walked off. The pup yelped and scrambled after him. It took most of a season. By the end it would take his whole hand in its mouth and close its jaws so gently he could feel it thinking.",
+      "The father watched all of it from the doorway and said nothing. One evening the stick was gone from the woodpile. The mother says he burned it himself, and stood by the fire a long while after, rubbing an old scar on his wrist.",
+      ask = "What was the father thinking of, by the fire?" },
 })
