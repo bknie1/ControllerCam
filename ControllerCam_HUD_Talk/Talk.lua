@@ -1,8 +1,10 @@
 -- ControllerCam HUD: quest talk. Talking to an NPC becomes a scene, as in a film:
 --   * you stand on the left, with your party behind you (those near enough to be seen), and the NPC stands on
---     the right: the game's own 3D models of you all, turned to face each other. The NPC's lips move while
---     they speak, and yours move as you answer; whoever speaks steps slowly toward the camera, and back to full
---     length when they are quiet;
+--     the right: the game's own 3D models of you all, turned to face each other. The NPC acts out a few of the
+--     game's own gestures as a page begins (a wave or a bow the first time, then talk, a shrug now and then, a
+--     cheer at the end sometimes), standing still a moment between two, and then rests; you talk as you
+--     answer. Whoever speaks steps slowly toward the camera; once the NPC is done the camera turns to you and
+--     your party;
 --   * between you, all they say at once, as the game's own window has it. Words too long for the screen
 --     scroll (the right stick or the mouse wheel), with a sign that more is below. With Spoken voicing them,
 --     the words not yet spoken are dimmed a little and the scroll follows the voice. What the quest asks of you
@@ -80,11 +82,25 @@ T.WHEEL = 3                    -- the mouse wheel's scroll, in lines a notch
 T.STICK = 0.25                 -- the right stick counts as pushed past this
 T.FOLLOW = 4                   -- after you scroll, the voice leaves the scroll to you this long
 T.FADE = 0.35                  -- the words fading in
-T.LIPS = 2.4                   -- the NPC's lips move at least this long on a new page (with no voice to follow),
+T.LIPS = 2.4                   -- a page's words take at least this long to say,
 T.LIPS_MAX = 12                -- ...and at most this long,
-T.SPEAK_RATE = 15              -- ...as long as their words take to say, at this many letters a second
-T.TALK_LOOP = 2.2              -- the talk animation started again this often while they talk, where the game
+T.SPEAK_RATE = 15              -- ...at this many letters a second: the NPC's gestures are as many as fit in it
+T.TALK_LOOP = 2.2              -- your talk animation started again this often while you answer, where the game
                                -- does not say when it ends (OnAnimFinished)
+-- The NPC's gestures, the game's own emote animations (AnimationData) as /wave, /bow, /talk, /talkex, /talkq (its
+-- palms-up shrug) and /cheer play them: a few as a page begins, never the whole of a long voice
+T.ANIMS = { greet = 67, bow = 66, talk = 60, exclaim = 64, shrug = 65, cheer = 68 }
+T.BEAT_TIME = { greet = 2.4, bow = 2.4, talk = 2.2, exclaim = 2.2, shrug = 2.2, cheer = 3.0 }
+                               -- a gesture lasts this long, where the game does not say when it ends
+T.BEAT_MIN = 0.3               -- (an end the game reports sooner than this is the last gesture's, not this one's)
+T.BEAT_GAP = 0.5               -- standing still this long between two gestures
+T.BEATS = 3                    -- talk gestures in a page at most
+T.BOW = 0.3                    -- the first greeting is a bow this often, else a wave
+T.SHRUG = 0.25                 -- a talk gesture after the first is a shrug this often,
+T.EXCLAIM = 0.35               -- ...else, with a "!" in their words, an exclamation this often
+T.CHEER = 0.2                  -- a cheer to end the page this often,
+T.CHEER_DONE = 0.6             -- ...and this often as you hand a quest in
+T.LISTEN = 0.15                -- once the NPC is done: the camera on you and your party, stepped in this far
 T.GLIDE = 18                   -- the selection's move to another answer: this quick (a share a second)
 T.DIM = 0.68                   -- the answers and rewards not chosen, while one is
 T.UNSPOKEN = 0.55              -- the words Spoken has not reached yet: this bright
@@ -648,10 +664,13 @@ local function Figure(parent, w, h)
         model:Hide()
         f.model = model
         -- the game sets a model's pose afresh once it has loaded it: ours is put back then
-        -- the talk animation plays once: started again as it ends, for as long as they talk
+        -- an animation plays once: the NPC's gesture is over as it ends, your talk started again
         pcall(model.SetScript, model, "OnAnimFinished", function()
             f.ends = (f.ends or 0) + 1
-            if f.talking and f.from == "model" then
+            local a = T.act
+            if stage and rawequal(f, stage.npc) and a and not a.done then
+                if a.phase == "beat" and a.t >= T.BEAT_MIN then a.ended = true end
+            elseif f.talking and f.from == "model" then
                 f.talkFor = 0
                 Try(model.SetAnimation, model, T.TALK_ANIM)
             end
@@ -675,7 +694,7 @@ function T.Pose(f)
     Try(m.SetPortraitZoom, m, 0)
     Try(m.SetCamDistanceScale, m, 1)
     Try(m.SetFacing, m, f.facing or 0)
-    Try(m.SetAnimation, m, f.talking and T.TALK_ANIM or T.REST_ANIM)
+    Try(m.SetAnimation, m, T.Gesture(f) or (f.talking and T.TALK_ANIM) or T.REST_ANIM)
     T.Measure(f)
     T.Step(f)
 end
@@ -734,10 +753,10 @@ local function Talking(f, on)
     Try(f.model.SetAnimation, f.model, on and T.TALK_ANIM or T.REST_ANIM)
 end
 
--- Each frame: one talking whose model never says its animation ended (OnAnimFinished) has it started again
--- every T.TALK_LOOP, so their lips keep moving for as long as they talk
+-- Each frame: you, answering, with a model that never says its animation ended (OnAnimFinished), have it
+-- started again every T.TALK_LOOP, so your lips keep moving for as long as you talk
 function T.KeepTalking(dt)
-    for _, f in ipairs(stage and { stage.you, stage.npc } or {}) do
+    for _, f in ipairs(stage and { stage.you } or {}) do
         if f.talking and f.from == "model" and (f.ends or 0) == 0 then
             f.talkFor = (f.talkFor or 0) + (dt or 0)
             if f.talkFor >= T.TALK_LOOP then
@@ -749,15 +768,91 @@ function T.KeepTalking(dt)
     end
 end
 
--- The NPC's lips move while their words come, and they stand at rest after
-function T.Lips(talking)
-    T.talking = talking
-    Talking(stage and stage.npc, talking)
+-- The NPC acting out a page: a few gestures, each followed by a moment standing still, then at rest. Which ones
+-- vary: a wave or a bow to greet you the first time, talk, now and then a shrug (or, with a "!" in the words, an
+-- exclamation), and sometimes a cheer to end on, more often as you hand a quest in.
+T.Roll = function() return math.random() end
+
+function T.ActScript(page, first)
+    local Roll = T.Roll
+    local beats = {}
+    if first then beats[1] = Roll() < T.BOW and "bow" or "greet" end
+    local loud = tostring(page and page.text or ""):find("!", 1, true) ~= nil
+    local each = (T.BEAT_TIME.talk or 2.2) + T.BEAT_GAP
+    local n = math.max(1, math.min(T.BEATS, math.floor((T.lipsFor or T.LIPS) / each + 0.5)))
+    local last
+    for i = 1, n do
+        local b = "talk"
+        if i > 1 and last == "talk" then                -- (never two shrugs in a row)
+            if Roll() < T.SHRUG then
+                b = "shrug"
+            elseif loud and Roll() < T.EXCLAIM then
+                b = "exclaim"
+            end
+        end
+        beats[#beats + 1], last = b, b
+    end
+    if Roll() < ((page and page.kind == "reward") and T.CHEER_DONE or T.CHEER) then beats[#beats + 1] = "cheer" end
+    return beats
+end
+
+-- A new page: the NPC acts it out from the start (greeting you first when `first`)
+function T.Act(first)
+    T.act = { beats = T.ActScript(T.page, first), i = 0, phase = "gap", t = T.BEAT_GAP }
+end
+
+-- Whether the NPC is still acting
+function T.Acting()
+    return T.act ~= nil and not T.act.done
+end
+
+-- The animation of the gesture a figure is in, or nil (only the NPC, mid-gesture)
+function T.Gesture(f)
+    local a = T.act
+    if not (a and not a.done and a.phase == "beat" and stage and rawequal(f, stage.npc)) then return nil end
+    return T.ANIMS[a.beats[a.i]]
+end
+
+-- Each frame: the NPC's next gesture, or the moment's stillness between two. They wait while you speak.
+function T.Perform(dt)
+    local a = T.act
+    if not a or a.done or T.youSay then return end
+    local f = stage and stage.npc
+    local model = f and f.from == "model" and f.model or nil
+    a.t = a.t + (dt or 0)
+    for _ = 1, #a.beats * 2 + 2 do
+        if a.phase == "beat" then
+            local long = T.BEAT_TIME[a.beats[a.i]] or T.TALK_LOOP
+            if not a.ended and a.t < long then return end
+            a.t = a.ended and 0 or (a.t - long)
+            a.phase, a.ended = "gap", nil
+            if model then Try(model.SetAnimation, model, T.REST_ANIM) end
+        else
+            if a.t < T.BEAT_GAP then return end
+            a.t = a.t - T.BEAT_GAP
+            a.i = a.i + 1
+            local beat = a.beats[a.i]
+            if not beat then
+                a.done = true                           -- at rest: the camera turns to you
+                return
+            end
+            a.phase = "beat"
+            if model then Try(model.SetAnimation, model, T.ANIMS[beat] or T.TALK_ANIM) end
+        end
+    end
+end
+
+function T.DescribeAct()
+    local a = T.act
+    if not a then return "" end
+    return ("; the NPC's gestures: %s (%s)"):format(table.concat(a.beats, ", "),
+        a.done and "done, the camera on you" or ("on %d of %d"):format(math.max(a.i, 0), #a.beats))
 end
 
 -- The camera on the one speaking, as a film cuts between two people talking: it pushes in slowly from full
--- length toward their chest while they talk (the NPC while its lips move or Spoken voices it, you while you
--- answer), and eases back out to full length once they are quiet. The one listening stays full length. Done by
+-- length toward their chest while they talk (the NPC while it acts, you while you answer), and eases back out
+-- to full length once they are quiet. Once the NPC is done it turns to you and your party (the side across from
+-- the NPC: you alone with a quest your party shares), stepped in a little (T.LISTEN). Done by
 -- stepping the model toward its camera (T.Step): its frame and camera never change, as the game redraws a model
 -- afresh when they do (both flashed, eased each frame). None with the game's reduced motion.
 
@@ -772,11 +867,17 @@ end
 
 function T.Camera(dt)
     if not stage or (T.PUSH or 0) <= 0 then return end
-    local speaker = (T.youSay and stage.you) or (T.talking and stage.npc) or nil
+    local speaker = (T.youSay and stage.you) or (T.Acting() and stage.npc) or nil
+    local listen = not speaker and T.act ~= nil and T.act.done
+    local shared = T.page and T.page.shared
     local calm = ns.Calm()
-    for _, f in ipairs({ stage.you, stage.npc }) do
+    local figures = { stage.you, stage.npc }
+    for _, f in ipairs(stage.party) do figures[#figures + 1] = f end
+    for _, f in ipairs(figures) do
         if f.from == "model" and f.model then
-            local goal = (not calm and not f.still and rawequal(f, speaker)) and T.PUSH or 0
+            local ours = rawequal(f, stage.you) or (not shared and not rawequal(f, stage.npc))
+            local goal = (not calm and not f.still)
+                and ((rawequal(f, speaker) and T.PUSH) or (listen and ours and T.LISTEN)) or 0
             local z = f.zoom or 0
             if calm then
                 z = 0
@@ -1470,7 +1571,6 @@ function T.ShowWords(fade)
     say.words:SetAlpha(fade and not ns.Calm() and 0 or 1)
     T.fading = fade and not ns.Calm() and 0 or nil
     for _, r in ipairs(T.rows) do r:SetAlpha(T.fading and 0 or 1) end
-    if fade then T.Lips(true) end
 end
 
 -- Scroll the words to `v` (from their top); `by` says who did ("mouse", "stick"): the voice leaves it to them
@@ -1640,15 +1740,12 @@ function T.Tick(dt)
     if voiced then
         T.heard = true
         FollowVoice(progress, dt)
-        T.Lips(Try(S.Speaking) and true or false)
-    else
-        if T.heard then
-            T.heard = false                     -- the voice is done: everything it said stays, all bright
-            FollowVoice(nil, dt)
-        end
-        T.Lips(T.t < (T.lipsFor or T.LIPS))
+    elseif T.heard then
+        T.heard = false                         -- the voice is done: everything it said stays, all bright
+        FollowVoice(nil, dt)
     end
     T.KeepTalking(dt)
+    T.Perform(dt)
     T.Camera(dt)
     T.Glide(dt)
     T.Stick(dt)
@@ -2543,7 +2640,7 @@ function T.GiveBack(soft)
         dock:ClearAllPoints()
         dock:Hide()
     end
-    T.talking, T.youSay, T.entering = nil, nil, nil
+    T.act, T.youSay, T.entering = nil, nil, nil
     T.page, T.window, T.hover, T.voiced = nil, nil, nil, false
     T.hoverAt, T.cursorAt, T.lastAnswer, T.lastPage, T.onPage, T.awayFrom = nil, nil, nil, nil, nil, nil
 end
@@ -2624,11 +2721,13 @@ function T.Open(kind, window)
     end
     stage:Show()
     T.Layout()                                     -- (places the figures too)
-    if not before or before.name ~= page.name then
+    local first = not before or before.name ~= page.name
+    if first then
         Gather()
     elseif not same and before.name == page.name then
         T.youSay = T.youSay or T.YOU_SAY             -- the talk goes on: you said something to get here
     end
+    if not same then T.Act(first) end                -- (the NPC acts it out once you are done)
     dock:SetParent(window)
     dock:SetFrameStrata(Str(Try(stage.GetFrameStrata, stage)) or "DIALOG")   -- (as ours is: T.Cover)
     dock:SetFrameLevel(40)
@@ -2702,7 +2801,7 @@ function T.Describe()
     table.sort(seen)
     local S = ns.TalkSpoken
     local cast = T.cast or {}
-    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), %s%s; figures: you %s, NPC %s, party %d%s; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
+    return ("on %s; talked %d times, %d answers clicked, %d failures; open %s (%s), %s%s; figures: you %s, NPC %s, party %d%s%s; reading buttons %s, the game's cursor reached them %s; cursor seen on: %s; spoken: %s"):format(
         tostring(T.running), T.opened, T.answered or 0, T.broken or 0, T.page and T.page.kind or "no",
         T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
         T.voiced and ", voiced" or "",
@@ -2710,6 +2809,7 @@ function T.Describe()
         stage and (" (pushed in: you %.2f, NPC %.2f; NPC's camera %.1f away, its middle %.1f high%s; models loaded: you %d, NPC %d)"):format(
             stage.you.zoom or 0, stage.npc.zoom or 0, stage.npc.depth or T.DEPTH, stage.npc.middle or T.MIDDLE,
             stage.npc.measured and "" or ", not told: guessed", stage.you.loads or 0, stage.npc.loads or 0) or "",
+        T.DescribeAct(),
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
         .. ("; controller: %s; A/B heard %d, the game answered %d, given for it %d; its arrow %s; reward previews asked %d, shown %d%s"):format(

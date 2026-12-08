@@ -35594,28 +35594,78 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(st.you.model.anim, T.REST_ANIM)
         self.assertEqual(e.errors(), [])
 
-    def test_the_npc_keeps_talking_for_as_long_as_their_words_take(self):
+    def test_the_npc_greets_you_acts_a_few_gestures_and_then_the_camera_turns_to_you(self):
+        e = self.env()
+        e.mock.setUnit("party1", e.lua.table(name="Brother Anton", health=100, healthMax=100, level=24))
+        e.TQ.visible["party1"] = True
+        e.lua.execute("""
+            local T = ControllerCamHUD.ns.Talk
+            T.Roll = function() return 0.99 end           -- (no chance taken: a wave, talk, no cheer)
+            """)
+        self.open(e)
+        T = e.T
+        st = T.stage
+        npc = st.npc
+        e.lua.execute("""
+            local st = ControllerCamHUD.ns.Talk.stage
+            st.npc.model.SetAnimation = function(self, a)
+                self.anim = a
+                self.played = self.played or {}
+                self.played[#self.played + 1] = a
+            end""")
+        T.Act(True)                                                               # (from the start, watched)
+        beats = list(T.act.beats.values())
+        self.assertEqual(beats[0], "greet")                                       # the first time: a wave,
+        self.assertTrue(1 < len(beats) <= T.BEATS + 1)                            # a few talk gestures, no more
+        self.assertTrue(all(b == "talk" for b in beats[1:]))
+        e.update(0.1)
+        self.assertEqual(npc.model.anim, T.ANIMS.greet)
+        e.update(T.BEAT_TIME.greet)                                               # the wave done: still a moment
+        self.assertEqual(npc.model.anim, T.REST_ANIM)
+        e.update(T.BEAT_GAP)
+        self.assertEqual(npc.model.anim, T.ANIMS.talk)                            # then talking
+        e.update(0.4)
+        npc.model.scripts.OnAnimFinished()                                        # the game says it ended:
+        e.update(0.1)
+        self.assertEqual(npc.model.anim, T.REST_ANIM)                             # over at once
+        self.assertTrue(T.Acting())
+        self.assertIn("the NPC's gestures: greet, talk", T.Describe())
+        e.update(30)                                                              # however long the words:
+        self.assertFalse(T.Acting())                                              # done, at rest
+        self.assertEqual(npc.model.anim, T.REST_ANIM)
+        played = list(npc.model.played.values())
+        self.assertEqual([a for a in played if a != T.REST_ANIM],
+                         [T.ANIMS[b] for b in beats])                             # each gesture once,
+        for a, b in zip(played, played[1:]):
+            self.assertFalse(a != T.REST_ANIM and b != T.REST_ANIM)              # a stillness between two
+        self.assertIn("done, the camera on you", T.Describe())
+        self.assertEqual(npc.zoom, 0)                                             # the camera turned to you
+        self.assertAlmostEqual(st.you.zoom, T.LISTEN)                             # and your party
+        self.assertAlmostEqual(st.party[1].zoom, T.LISTEN)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_npc_gestures_vary(self):
         e = self.env()
         self.open(e)
         T = e.T
-        npc = T.stage.npc
-        npc.model.SetAnimation = e.lua.eval("function(self, a) self.anim = a; self.starts = (self.starts or 0) + 1 end")
-        n, letters = T.Count(T.parts)
-        self.assertAlmostEqual(T.lipsFor, max(T.LIPS, min(T.LIPS_MAX, letters / T.SPEAK_RATE)))
-        self.assertGreater(T.lipsFor, T.LIPS)                                     # a long page: longer than the least
-        e.update(T.TALK_LOOP * 2 + 0.1)                                           # the game never says it ended:
-        self.assertEqual(npc.model.anim, T.TALK_ANIM)                             # started again, still talking
-        self.assertGreaterEqual(npc.again, 2)
-        npc.model.scripts.OnAnimFinished()                                        # it says so: started again then,
-        self.assertEqual(npc.ends, 1)
-        again = npc.again
-        e.update(T.TALK_LOOP * 2)
-        self.assertEqual(npc.again, again)                                        # and no longer by the clock
-        e.update(T.lipsFor)                                                       # done: at rest
-        self.assertEqual(npc.model.anim, T.REST_ANIM)
-        starts = npc.model.starts
-        npc.model.scripts.OnAnimFinished()
-        self.assertEqual(npc.model.starts, starts)                                # (not started again at rest)
+        rolls = e.lua.eval("""function(list)
+            local i = 0
+            ControllerCamHUD.ns.Talk.Roll = function() i = i + 1; return list[i] or 0.99 end
+        end""")
+        T.lipsFor = T.LIPS_MAX
+        T.page.text = "Hurry!"
+        rolls(e.lua.table_from([0.1, 0.9, 0.1, 0.1]))                            # a bow, an exclamation, a cheer
+        self.assertEqual(list(T.ActScript(T.page, True).values()), ["bow", "talk", "exclaim", "talk", "cheer"])
+        rolls(e.lua.table_from([0.9, 0.1, 0.9]))                                  # no "!": a shrug, no exclamation
+        T.page.text = "Well met."
+        self.assertEqual(list(T.ActScript(T.page, False).values()), ["talk", "talk", "shrug"])
+        rolls(e.lua.table_from([0.5]))                                            # handing in: a cheer more often
+        T.page.kind = "reward"
+        T.lipsFor = T.LIPS
+        self.assertEqual(list(T.ActScript(T.page, False).values()), ["talk", "cheer"])
+        T.page.kind = "detail"
+        rolls(e.lua.table_from([0.5]))
+        self.assertEqual(list(T.ActScript(T.page, False).values()), ["talk"])
         self.assertEqual(e.errors(), [])
 
     def test_the_camera_pushes_in_on_whoever_speaks(self):
@@ -35645,9 +35695,10 @@ class QuestTalk(unittest.TestCase):
         self.assertAlmostEqual(z, -st.npc.zoom * 1.2, places=1)                   # and down: its head in sight
         self.assertEqual(st.npc.sizes or 0, sizes)                                # its frame never changed
         self.assertEqual(st.you.zoom, 0)                                          # the one listening: full length
-        e.update(T.lipsFor + 4)                                                   # quiet: back out, all the way
+        e.update(30)                                                              # done: back out, all the way,
         self.assertEqual(st.npc.zoom, 0)
         self.assertEqual(list(st.npc.model.pos.values())[0], 0)
+        self.assertAlmostEqual(st.you.zoom, T.LISTEN)                             # and on you
         moves = st.npc.model.moves
         e.update(1.0)
         self.assertEqual(st.npc.model.moves, moves)                               # (still: nothing sent)
