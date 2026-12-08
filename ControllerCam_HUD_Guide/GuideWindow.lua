@@ -664,7 +664,16 @@ local function Detail(item)
         facts = G.Facts(item.id)
         where, hearsay = G.WhereLines(item.id)
     end
-    local lore = ns.FishLore and ns.FishLore.fish[item.id] or nil
+    -- a fish: all the fish journal has learned of it, and how the rest is learned (FishLore.lua); a dish: how
+    -- Azeroth cooks it (CookLore.lua)
+    local lore
+    if ns.FishLore and ns.FishLore.Story then
+        local log = ns.FishLog and ns.FishLog.Log()
+        lore = ns.FishLore.Story(item.id, log and log.fish[item.id], W.ink.gold, G.Grey())
+    elseif ns.FishLore then
+        lore = ns.FishLore.fish[item.id]
+    end
+    lore = lore or (ns.CookLore and ns.CookLore.For(item.id)) or nil
     if hearsay then
         local said = L["By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself."]
         lore = lore and (lore .. "\n\n" .. said) or said

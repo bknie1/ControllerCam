@@ -18,7 +18,14 @@ end
 
 function decorate(f)
     f.points, f.attrs, f.alpha, f.scale, f.level = {}, {}, 1, 1, 1
-    f.SetPoint = function(self, ...) self.points[#self.points + 1] = { ... } end
+    -- (as in the game: a point set again replaces the one of that name)
+    f.SetPoint = function(self, ...)
+        local point = ...
+        for i, p in ipairs(self.points) do
+            if p[1] == point then self.points[i] = { ... }; return end
+        end
+        self.points[#self.points + 1] = { ... }
+    end
     f.ClearAllPoints = function(self) self.points = {} end
     f.SetAllPoints = function(self, other) self.points = { { "ALL", other } } end
     f.GetNumPoints = function(self) return #self.points end

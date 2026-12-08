@@ -478,7 +478,7 @@ end
 function C.Draw(facing, dt)
     local half = C.width / 2
     local here = C.here
-    local step = Calm() and 1 or Clamp01(dt / C.FADE)
+    local step = Clamp01(dt / C.FADE)                  -- (a fade, so with Reduce animations too: nothing moves)
     C.busy = false
     for _, t in ipairs(C.ticks) do
         local x = X(t.angle - facing, half)
@@ -690,7 +690,7 @@ local function Tick(_, dt)
     -- the whole strip: in, out, and back a little in a fight
     local aim = C.want and (C.fight and C.FIGHT or 1) or 0
     if C.alpha ~= aim then
-        local k = Calm() and 1 or Clamp01(step / C.FADE)
+        local k = Clamp01(step / C.FADE)
         C.alpha = C.alpha + (aim > C.alpha and math.min(k, aim - C.alpha) or -math.min(k, C.alpha - aim))
         frame:SetAlpha(C.alpha)
         if C.alpha <= 0 and not C.want then frame:Hide() end

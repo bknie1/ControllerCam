@@ -230,7 +230,11 @@ function M.Show()
     else
         M.at = "own"
         local card = N.Speak("remark", Spot(), M.Speaker(r), M.Words(r))
-        if card then card:SetAlpha(ns.Clamp((r.till - GetTime()) / M.FADE, 0, 1)) end
+        if card and r.till - GetTime() < M.FADE then          -- (shown again while it goes: as faint as it was)
+            ns.FadeStop(card)
+            card:SetAlpha(ns.Clamp((r.till - GetTime()) / M.FADE, 0, 1))
+            card:OnFade(card:GetAlpha())
+        end
     end
 end
 
@@ -246,7 +250,10 @@ local Tick = ns.Protect(function(_, dt)
     end
     since = since + (dt or 0)
     if M.at == "own" and r.till - GetTime() < M.FADE and N.cards.remark then
-        N.cards.remark:SetAlpha(ns.Clamp((r.till - GetTime()) / M.FADE, 0, 1))
+        local card, a = N.cards.remark, ns.Clamp((r.till - GetTime()) / M.FADE, 0, 1)
+        ns.FadeStop(card)
+        card:SetAlpha(a)
+        card:OnFade(a)                                     -- (its portrait goes with it, not after it)
     end
     if since < 0.25 then return end
     since = 0

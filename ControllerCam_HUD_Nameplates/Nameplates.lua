@@ -826,8 +826,9 @@ local function CastOnUpdate(bar)
     bar.fill:SetValue(bar.channel and (1 - p) or p)
     if bar.art then bar.art:Update(bar.channel and (1 - p) or p, p, now) end
     if not bar.estimated then bar.time:SetText(("%.1f"):format(bar.stop - now)) end
-    -- about to land: the bar brightens, so an interrupt can be timed
-    bar.fill:SetAlpha(p > 0.8 and (0.75 + 0.25 * math.sin(now * 30)) or 1)
+    -- about to land: the bar flickers, so an interrupt can be timed (with Reduce animations the glow below says
+    -- it, steady)
+    bar.fill:SetAlpha((p > 0.8 and not ns.Calm()) and (0.75 + 0.25 * math.sin(now * 30)) or 1)
     NP.CastAlert(bar, now, p)
 end
 
@@ -841,10 +842,15 @@ function NP.CastAlert(bar, now, p)
         bar:SetScale(1)
         return
     end
+    local near = (p or 0) > 0.7
+    if ns.Calm() then                                  -- Reduce animations: lit, and brighter near the end
+        bar:SetScale(1)
+        glow:SetAlpha(near and 0.9 or 0.6)
+        return
+    end
     local since = now - (bar.alertStart or now)
     bar:SetScale(since < 0.25 and (1 + 0.5 * (1 - since / 0.25)) or 1)
-    local speed = (p or 0) > 0.7 and 16 or 7
-    glow:SetAlpha(0.45 + 0.35 * math.abs(math.sin(now * speed)) + ((p or 0) > 0.7 and 0.2 or 0))
+    glow:SetAlpha(0.45 + 0.35 * math.abs(math.sin(now * (near and 16 or 7))) + (near and 0.2 or 0))
 end
 
 -- A cast ended in front of you: interrupted (it shatters, red) or landed (a burst in its own colours). The

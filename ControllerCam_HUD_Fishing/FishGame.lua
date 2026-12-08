@@ -25,9 +25,19 @@
 --     what the next catch is worth at its right, each only when there is something to say; and a word for a
 --     moment when a curious fish is landed.
 --
+--   * The lure counts (G.LURE): four of them, chosen on the fish journal's Tackle page and earned by fishing. The
+--     plain hook is the game as described here. The bright spinner reaches further and fills the meter faster,
+--     for half the weight and better odds of fine markings; the lead sinker is heavy and reaches less far, for
+--     more weight; the feathered fly makes the fish quicker, and its Fight stars count for more. A lure is the
+--     game's own: it has nothing to do with the bait on your pole, which is the game's and decides what you can
+--     catch at all (the game does not say which bait is on a pole, only for how long).
+--   * Each line is remembered for the journal's stars (FishLog.lua): how long it was played and how long your
+--     lure was beside the fish (the catch's Fight), and the catches in a row (its Condition).
+--
 -- It cannot touch your fishing: the trigger is only looked at (the way the screen at rest looks at it), your cast
 -- and your hook are the same presses as ever, and with the game put away or off every catch is exactly what it
--- would have been. The one button it binds (ns.PadKeys) is never one your fishing uses.
+-- would have been. The one button it binds (ns.PadKeys) is never one your fishing uses. That button is the game's
+-- while your line is out; between casts it opens the fish journal (G:Press), so no second button is taken.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -56,6 +66,7 @@ G.BONUS = 0.6                 -- a full meter makes the next catch this much hea
 G.UNDER = -24                 -- the meter and the words: this far under the line (under what bites, said there)
 local PAD = 10                -- the lure and the fish keep this far from the ends of the line
 G.STARTS = { "PAD4", "PADRSHOULDER", "PADLSHOULDER" }   -- the button that starts it: the first your fishing leaves free
+G.SPINNER_AT, G.FLY_AT = 20, 5   -- fish landed for the bright spinner; catches in a row for the feathered fly
 
 ns.RegisterSetting({
     key = "fishGame", kind = "boolean", default = true, command = "fishgame", section = "Fishing",
@@ -70,7 +81,101 @@ local function OfferOnce()
 end
 OfferOnce()
 
+ns.RegisterSetting({
+    key = "fishJournalKey", kind = "boolean", default = true, command = "fishjournalkey", section = "Fishing",
+    label = "Fish journal on the game's button",
+    tip = "with a fishing pole in your hands and no line out, the fishing game's button (Y) opens your fish journal, where the lures are chosen; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did",
+})
+
 local frame
+
+---------------------------------------------------------------------------
+-- The lures: a choice of the game's own, made in the journal (FishJournal.lua, its Tackle page)
+---------------------------------------------------------------------------
+-- reach: how far your lure reaches (x G.NEAR); fill: how fast the meter fills; bonus: what a curious fish adds to
+-- the weight (x G.BONUS); pull, slack: its weight (how fast it gathers speed held, and loses it let go); swim,
+-- wait: the fish's speed and how long it keeps a heading; fight: what the time beside the fish counts for in the
+-- catch's Fight stars; marks: the odds of fine markings. icon: an item of the game's whose picture it borrows.
+G.LURES = { "hook", "spinner", "sinker", "fly" }
+G.LURE = {
+    hook = { icon = 6256, name = L["Plain hook"],
+             does = L["This is the game as it comes, with an even reach, an even fish and the full weight for a curious one."] },
+    spinner = { icon = 6529, name = L["Bright spinner"], reach = 1.35, fill = 1.3, bonus = 0.5, fight = 0.8, marks = 2,
+                does = L["Its flash carries, so your lure reaches a third further and the meter fills faster. It draws the showy fish, so fine Markings turn up about twice as often, but a curious fish adds only half the weight."] },
+    sinker = { icon = 6533, name = L["Lead sinker"], reach = 0.8, pull = 0.7, slack = 0.7, bonus = 1.5,
+               does = L["It is heavy, so your lure gathers speed slowly, slides further when you let go and reaches less far. It fishes deep, where the big ones lie, so a curious fish adds half as much weight again. Use it to win Size stars."] },
+    fly = { icon = 17056, name = L["Feathered fly"], swim = 1.25, wait = 0.7, fight = 1.35,
+            does = L["It dances on the water and the fish chases it, quicker and turning sooner. A fish worked this hard counts for a third more towards its Fight stars."] },
+}
+for _, lure in pairs(G.LURE) do
+    for _, k in ipairs({ "reach", "fill", "bonus", "pull", "slack", "swim", "wait", "fight", "marks" }) do
+        lure[k] = lure[k] or 1
+    end
+end
+
+-- Is this lure yours yet? The plain hook always; the others by what your journal holds.
+function G.Unlocked(key)
+    if key == "hook" then return true end
+    local log = ns.FishLog.Log()
+    if key == "spinner" then return (tonumber(log.total) or 0) >= G.SPINNER_AT end
+    if key == "fly" then return (tonumber(log.streak) or 0) >= G.FLY_AT end
+    if key == "sinker" then
+        for _, e in pairs(log.fish) do
+            if e.q and (e.q.size or 0) >= 2 then return true end
+        end
+    end
+    return false
+end
+
+-- How a lure is earned, with how far along you are
+function G.Earned(key)
+    local log = ns.FishLog.Log()
+    if key == "spinner" then
+        return L["Yours after %d fish landed (so far: %d)."]:format(G.SPINNER_AT, math.min(G.SPINNER_AT, tonumber(log.total) or 0))
+    elseif key == "fly" then
+        return L["Yours after %d catches in a row in the game, with none getting away (your best: %d)."]:format(G.FLY_AT, tonumber(log.streak) or 0)
+    elseif key == "sinker" then
+        return L["Yours after you land a fish of two-star Size."]
+    end
+    return nil
+end
+
+-- The lure in use: its key and what it does (the plain hook until another is chosen, and yours)
+function G.Lure()
+    local key = ns.FishLog.Log().lure
+    if not (key and G.LURE[key] and G.Unlocked(key)) then key = "hook" end
+    return key, G.LURE[key]
+end
+
+-- Chosen in the journal: true when it is yours and now in use
+function G.Choose(key)
+    if not (G.LURE[key] and G.Unlocked(key)) then return false end
+    ns.FishLog.Log().lure = key
+    G.rig, G.rigKey = G.LURE[key], key
+    return true
+end
+
+-- (the lure in use, looked up now and then, not every frame: the driver below keeps it)
+local function Rig()
+    if not G.rig then G.rigKey, G.rig = G.Lure() end
+    return G.rig
+end
+
+-- What a fully curious fish adds to the weight of the catch, with the lure in use
+function G.Bonus() return G.BONUS * Rig().bonus end
+
+-- A lure that has become yours is said once (asked after every catch: FishLog.lua)
+function G.Tackle()
+    if not (ns.db and ns.db.fishGame) then return end
+    local log = ns.FishLog.Log()
+    log.lures = type(log.lures) == "table" and log.lures or {}
+    for _, key in ipairs(G.LURES) do
+        if key ~= "hook" and not log.lures[key] and G.Unlocked(key) then
+            log.lures[key] = true
+            ns.Say(L["A new lure for the fishing game: %s. Choose it on the Tackle page of your fish journal."]:format(G.LURE[key].name))
+        end
+    end
+end
 
 ---------------------------------------------------------------------------
 -- The water: what kind it is where you stand, and what that does
@@ -139,15 +244,23 @@ local function Random() return (G.random or math.random)() end
 ---------------------------------------------------------------------------
 -- What the fishing tells it
 ---------------------------------------------------------------------------
--- A catch is being weighed: how curious was the fish? (0-1; the meter starts again)
+-- A catch is being weighed: how curious was the fish? (0-1; the meter starts again) And, for its stars, how this
+-- line was played: only while the game is being played, so with it put away a catch is plain.
 function G:Take()
     if not self.active then return 0 end
     local m = self.m
     self.m = 0
     if m > 0.05 then
-        self.said, self.saidUntil = L["A curious one: +%d%%"]:format(math.floor(m * G.BONUS * 100 + 0.5)), GetTime() + 4
+        self.said, self.saidUntil = L["A curious one: +%d%%"]:format(math.floor(m * G.Bonus() * 100 + 0.5)), GetTime() + 4
     end
-    return m
+    local play
+    if self.state == "playing" then
+        local rig = Rig()
+        play = { out = self.out or 0, beside = self.beside or 0, fight = rig.fight, marks = rig.marks,
+                 row = self.streak + 1, lure = self.rigKey }
+    end
+    self.out, self.beside = 0, 0
+    return m, play
 end
 
 function G:Landed()
@@ -388,13 +501,14 @@ function G:Draw(now, dt)
     local heading = self.goal >= self.s                    -- (which way the fish is swimming just now)
     if (self.sv or 0) ~= 0 then heading = self.sv > 0 end
     -- the fish's shadow: larger and darker the bolder it is, weaving a little as it swims
+    local rig = Rig()
     local big = (water.small and 18 or 22) + 6 * bold
     frame.fish:SetSize(big * (calm and 1 or (1 + 0.06 * math.sin(now * 9))), big)
     frame.fish:ClearAllPoints()
     frame.fish:SetPoint("CENTER", frame, "TOPLEFT", fx, calm and 0 or math.sin(now * 3) * 1.5)
     frame.fish:SetVertexColor(water.shadow[1], water.shadow[2], water.shadow[3], 0.7 + 0.25 * bold)
     if heading then frame.fish:SetTexCoord(0, 1, 0, 1) else frame.fish:SetTexCoord(1, 0, 0, 1) end
-    local near = math.abs(self.y - self.s) < G.NEAR
+    local near = math.abs(self.y - self.s) < G.NEAR * rig.reach
     self.near = near
     -- the band warms to gold while the fish is in it and cools again (it does not flick), and beats in the
     -- line's last seconds
@@ -407,6 +521,7 @@ function G:Draw(now, dt)
     local tint = water.tint
     frame.band:ClearAllPoints()
     frame.band:SetPoint("CENTER", frame, "TOPLEFT", x, 0)
+    frame.band:SetWidth(2 * G.NEAR * rig.reach * (G.W - 2 * PAD))       -- (the lure in use reaches this far)
     frame.band:SetHeight(G.BAND + 4 * w + 3 * beat)
     frame.band:SetVertexColor(tint[1] + (1 - tint[1]) * w, tint[2] + (0.84 - tint[2]) * w, tint[3] + (0.35 - tint[3]) * w,
         0.22 + 0.33 * w + 0.12 * beat)
@@ -430,7 +545,7 @@ function G:Draw(now, dt)
     local key = G.Key()
     if self.introKey ~= key then self.introKey, self.intro = key, G.INTRO end
     self.intro = math.max(0, (self.intro or 0) - dt)
-    local worth = math.floor(self.m * G.BONUS * 100 + 0.5)
+    local worth = math.floor(self.m * G.Bonus() * 100 + 0.5)
     local right = worth >= 1 and L["Next catch +%d%%"]:format(worth) or nil
     local left = self.streak > 1 and L["%d in a row"]:format(self.streak) or nil
     local under
@@ -450,6 +565,9 @@ end
 function G:Step(dt)
     local held = G.Held()
     self.held = held
+    local rig = Rig()
+    local cast = ns.FishLog.cast
+    if cast ~= self.castOf then self.castOf, self.out, self.beside = cast, 0, 0 end    -- (a fresh line)
     local _, water = G.Water()
     local left = G.Left()
     local bold = left and (1 - left) or 0
@@ -459,9 +577,9 @@ function G:Step(dt)
     -- your lure has weight: held, it gathers speed; let go, it runs on, slows, and only then drifts back
     local v = self.v or 0
     if held then
-        v = math.min(G.SINK, v + G.PULL * dt)
+        v = math.min(G.SINK, v + G.PULL * rig.pull * dt)
     else
-        v = math.max(-G.RISE, v - G.SLACK * (v > 0 and water.slide or 1) * dt)
+        v = math.max(-G.RISE, v - G.SLACK * (v > 0 and water.slide * rig.slack or 1) * dt)
     end
     local y = self.y + (v + swell) * dt
     if y <= 0 then                                          -- the near end: a small bounce, then it lies there
@@ -476,10 +594,10 @@ function G:Step(dt)
     local there = math.abs(self.s - self.goal) < 0.02
     if self.turn <= 0 or (there and not water.dart) then
         self.goal = 0.1 + 0.8 * Random()
-        self.turn = (1.2 + 1.4 * Random()) * water.wait
+        self.turn = (1.2 + 1.4 * Random()) * water.wait * rig.wait
     end
     -- quick on a fresh line, tired as it runs out; quicker for every catch in a row
-    local speed = math.min(G.FASTEST, G.SWIM + G.QUICKER * self.streak) * water.swim * (water.dart or 1)
+    local speed = math.min(G.FASTEST, G.SWIM + G.QUICKER * self.streak) * water.swim * rig.swim * (water.dart or 1)
         * (left and (1 + G.TIRES * (2 * left - 1)) or 1)
     local d = self.goal - self.s
     local want = math.abs(d) < 0.005 and 0 or (d > 0 and speed or -speed)
@@ -488,8 +606,10 @@ function G:Step(dt)
     if d * sv > 0 and math.abs(d) < math.abs(sv) * dt then sv = d / dt end      -- (it stops there, not past it)
     self.sv = sv
     self.s = ns.Clamp(self.s + (sv + swell) * dt, 0.04, 0.96)
-    local near = math.abs(self.y - self.s) < G.NEAR
-    self.m = ns.Clamp(self.m + (near and G.FILL * (1 + G.BOLD * bold) or -G.DRAIN) * dt, 0, 1)
+    local near = math.abs(self.y - self.s) < G.NEAR * rig.reach
+    self.m = ns.Clamp(self.m + (near and G.FILL * rig.fill * (1 + G.BOLD * bold) or -G.DRAIN) * dt, 0, 1)
+    self.out = (self.out or 0) + dt                         -- (for the catch's Fight stars)
+    if near then self.beside = (self.beside or 0) + dt end
 end
 
 function G:Refresh() end
@@ -515,16 +635,27 @@ function G:Follow()
     end
 end
 
--- The one button: bound while it is offered, played or put away, never in a fight or in Edit Mode
+-- The one button: bound while it is offered, played or put away, never in a fight or in Edit Mode. With the game
+-- off it is still bound while you hold a pole, for the journal (unless that is off too).
 local starts = {}
 local function StartKeys(key)
-    if not starts[key] then starts[key] = ns.PadKeys("FishStart", { key }, function() G:Toggle() end) end
+    if not starts[key] then starts[key] = ns.PadKeys("FishStart", { key }, function() G:Press() end) end
     return starts[key]
 end
 G.bound = nil
+
+-- Does the button open the journal between casts?
+function G:Opens()
+    return self.book and ns.db.fishJournalKey and ns.FishJournal ~= nil
+        and ns.Fishing.HasPole() and not ns.Fishing.paused and true or false
+end
+
 function G:Bind()
     local want = nil
-    if self.active and self.state ~= "off" and not InCombatLockdown() and not ns.arranging then want = G.StartKey() end
+    if not InCombatLockdown() and not ns.arranging
+            and ((self.active and self.state ~= "off") or self:Opens()) then
+        want = G.StartKey()
+    end
     if want == self.bound then return end
     if self.bound then StartKeys(self.bound):Set(false) end
     if want then StartKeys(want):Set(true) end
@@ -534,10 +665,11 @@ end
 local driver = CreateFrame("Frame")
 local since = 1
 driver:SetScript("OnUpdate", ns.Protect(function(_, dt)
-    if not G.active then return end
+    if not (G.active or G.book) then return end
     since = since + dt
     if since >= 0.25 then
         since = 0
+        G.rigKey, G.rig = G.Lure()                              -- (the lure in use)
         G:Follow()
         G:Bind()
         local want = G:Want()
@@ -561,7 +693,15 @@ driver:SetScript("OnUpdate", ns.Protect(function(_, dt)
     G:Draw(GetTime(), math.min(dt, 0.1))
 end))
 
--- The button: offered or put away -> played; played -> put away
+-- The button, pressed. While your line is out it is the game's. Between casts it opens the fish journal (and
+-- closes it), where the lures are chosen: the float is what the game is played on, so nothing of it is lost.
+function G:Press()
+    local out = ns.FishLog.cast ~= nil and self.active and self.state ~= "off"
+    if not out and self:Opens() then return ns.FishJournal:Toggle() end
+    return self:Toggle()
+end
+
+-- The game itself: offered or put away -> played; played -> put away
 function G:Toggle()
     if self.state == "playing" then
         self.state = "away"
@@ -594,6 +734,8 @@ function G:Apply(run)
     OfferOnce()                                               -- (the settings are read by now)
     -- (played on a controller's trigger and buttons: with mouse and keyboard it is not offered)
     self.active = run and ns.db.fishGame and ns.db.fishJournal and ns.IsGamepadUI() and true or false
+    self.book = run and ns.db.fishJournal and ns.IsGamepadUI() and true or false    -- (its button, for the journal)
+    self.rig = nil
     if not self.active then
         self.m, self.streak, self.state = 0, 0, "off"
         if frame then frame:Hide() end
@@ -604,10 +746,15 @@ end
 
 function G.Describe()
     local left = G.Left()
-    return ("on %s, %s, button %s, shown %s (%s), trigger %s (held %s), lure %.2f at speed %.2f, meter %.2f, in a row %d, "
-        .. "water %s, line left %s"):format(
-        tostring(G.active), G.state, tostring(G.bound), tostring(frame and frame:IsShown() or false), tostring(G.where),
-        G.Key(), tostring(G.Held()), G.y, G.v or 0, G.m, G.streak, (G.Water()), left and ("%.2f"):format(left) or "not said")
+    local yours = {}
+    for _, key in ipairs(G.LURES) do
+        if G.Unlocked(key) then yours[#yours + 1] = key end
+    end
+    return ("on %s, %s, button %s (opens the journal between casts: %s), shown %s (%s), trigger %s (held %s), lure %.2f at speed %.2f, meter %.2f, in a row %d, "
+        .. "water %s, line left %s; lure in use %s, yours %s; this line played %.1f s, beside the fish %.1f s"):format(
+        tostring(G.active), G.state, tostring(G.bound), tostring(G:Opens()), tostring(frame and frame:IsShown() or false),
+        tostring(G.where), G.Key(), tostring(G.Held()), G.y, G.v or 0, G.m, G.streak, (G.Water()),
+        left and ("%.2f"):format(left) or "not said", (G.Lure()), table.concat(yours, " "), G.out or 0, G.beside or 0)
 end
 
 ns.RegisterModule("fishgame", G)

@@ -19,6 +19,7 @@ ns.RegisterSetting({
 })
 
 B.TIMER = "BREATH"
+B.FADE = 0.25                    -- the bar's fading in as you go under, and out as you come up
 B.COLOR = { 0.45, 0.78, 1.00 }
 B.LOW = 0.2                     -- under this share of breath the bar turns red
 B.UP_W, B.UP_GAP = 4, 9         -- upright beside the vertical bars: its width, how far from them
@@ -190,7 +191,7 @@ function B.Start(max)
     B.running = true
     B.starts = (B.starts or 0) + 1
     since = 1
-    frame:Show()
+    ns.FadeIn(frame, B.FADE)
     frame:SetScript("OnUpdate", Tick)
     HideNatives(true)
 end
@@ -199,8 +200,9 @@ function B.Stop()
     B.running = false
     if frame then
         frame:SetScript("OnUpdate", nil)
-        frame:Hide()
-        for _, b in ipairs(B.bubbles) do b.born = nil; b.tex:Hide() end
+        ns.FadeOut(frame, B.FADE, function()            -- (you surfaced: it goes as it stands, bubbles and all)
+            for _, b in ipairs(B.bubbles) do b.born = nil; b.tex:Hide() end
+        end)
     end
     HideNatives(false)
 end

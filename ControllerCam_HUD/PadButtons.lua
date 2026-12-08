@@ -80,9 +80,8 @@ local function Anchor(f, i)
     end
     local ok, point, rel, relPoint, x, y = pcall(f.GetPoint, f, i or 1)
     if not ok then return false end
-    for _, v in ipairs({ point, rel, relPoint, x, y }) do
-        if ns.IsSecret(v) then return false end
-    end
+    local S = ns.IsSecret                                   -- (asked every frame out of a fight: no table made for it)
+    if S(point) or S(rel) or S(relPoint) or S(x) or S(y) then return false end
     return point, rel, relPoint, x, y
 end
 

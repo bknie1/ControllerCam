@@ -1361,7 +1361,27 @@ It feeds by day, the nightfin's opposite in nearly everything, and shares its wa
 Not strictly a fish. It disagrees with being caught and will make that known.
 Pale as river ice, from the cold clear lakes of the north.
 You will want both hands, and perhaps a friend.
+Where it lives
+How it is caught
+What it is for
+How it is cooked
+What people say
+where it lives
+how it is caught
+what it is for
+how it is cooked
+what people say of it
+Land one of two-star Size to learn where it lives. A full-grown fish shows what water it keeps to.
+Land one with a two-star Fight to learn how it is caught. You learn a fish's ways by staying beside it.
+Land one in two-star Condition to learn what it is for. Buyers talk over a fish that comes in clean.
+Land one in two-star Condition to learn how it is cooked. Cooks talk over a fish that comes in clean.
+Land one with two-star Markings to learn what people say of it. A handsome fish gets people talking.
 %.1f lb
+Size
+Fight
+Condition
+Markings
+Fish journal, %s: you learned %s.
 New in your fish journal: %s, %s.
 New in your fish journal: %s.
 Your heaviest %s yet: %s (it was %s).
@@ -1369,6 +1389,18 @@ Got away
 Bait %s
 No bait
 Caught %d
+Plain hook
+This is the game as it comes, with an even reach, an even fish and the full weight for a curious one.
+Bright spinner
+Its flash carries, so your lure reaches a third further and the meter fills faster. It draws the showy fish, so fine Markings turn up about twice as often, but a curious fish adds only half the weight.
+Lead sinker
+It is heavy, so your lure gathers speed slowly, slides further when you let go and reaches less far. It fishes deep, where the big ones lie, so a curious fish adds half as much weight again. Use it to win Size stars.
+Feathered fly
+It dances on the water and the fish chases it, quicker and turning sooner. A fish worked this hard counts for a third more towards its Fight stars.
+Yours after %d fish landed (so far: %d).
+Yours after %d catches in a row in the game, with none getting away (your best: %d).
+Yours after you land a fish of two-star Size.
+A new lure for the fishing game: %s. Choose it on the Tackle page of your fish journal.
 A curious one: +%d%%
 %s: back to the game
 %s: a game while the float is out
@@ -1382,18 +1414,34 @@ The fishing game is off: /cchud fishgame on
 The fishing game is played with a fishing pole in your hands.
 A game while the float is out
 with a fishing pole in your hands a small game is offered on the cast bar, and one button starts it (only that button is taken, never one your fishing uses): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. The same button puts it away. It never touches your cast or your catch
+Fish journal on the game's button
+with a fishing pole in your hands and no line out, the fishing game's button (Y) opens your fish journal, where the lures are chosen; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did
 with a fishing pole in your hands: start the fishing game, or put it away and bring it back
-%d landed, %d kinds, %d got away
-Heaviest: %s, %s
 Fish
 Waters
+Tackle
+%d landed, %d kinds, %d got away
+Heaviest: %s, %s
 Nothing landed yet. Take a pole to the water.
+How a catch earns its stars
+Size is the weight against the usual for its kind. A curious fish weighs more, so keep the meter full.
+Fight is how much of the line's time your lure stayed beside the fish.
+Condition is your catches in a row with none getting away. Three in a row earn two stars, six earn three.
+Markings are luck. A curious fish betters the odds.
+Fight and Condition are earned in the fishing game. Without it a catch has one star in each.
+In use
+Yours. %s puts it to use.
+The lures are for the fishing game, which is off (/cchud fishgame on).
 Landed: %d
 Heaviest: %s, at %s
 First landed: %s
+You know this fish fully, with three stars in all four.
 Landed here: %d
 Kinds found here: %d
-open or close your fish journal: every kind you have landed, your heaviest of each, and the waters you have fished
+Yours
+Not yours yet
+Use this lure
+open or close your fish journal: every kind you have landed, your heaviest of each and its best stars, what you have learned of it, the waters you have fished, and the lures of the fishing game
 Flight
 landing early
 landing at the next flight point
@@ -1619,7 +1667,6 @@ Defeating them changed your standing: %s
 Carried, of %d you looted: %s
 Taken from its body: %s
 Last seen
-Where it lives
 %s Next Page
 Known: %d, %d of them fully
 Showing: %s
@@ -1962,6 +2009,23 @@ A small dip! Hold on. Real murlocs never sell.
 Mrglcoin rests. The next big wave is coming, mrgl.
 Everyone in the lake wants Mrglcoin! Mrglglgl!
 Gurgle has left the pond, and the chits went with him.
+New coin, same lake! Mrglcoin starts again at ten, and this time it only goes up.
+A warband is mustering at Razor Hill, and every axe in Durotar is spoken for.
+Kolkar raiders hit the ore wagons on the road through the Barrens.
+Thunder Bluff's tanners have a large order from Orgrimmar for saddle leather.
+The Venture Company is digging through the kodo grounds in Mulgore, and the herds have scattered.
+The boats off Sen'jin came home low in the water, holds full.
+Murlocs cut the nets off the Echo Isles again.
+The Royal Apothecary Society has placed a large order, and nobody is asking what for.
+Scarlet Crusaders burned a herb cart on the road to Brill.
+Stormwind's nobles have voted coin for new walls, and the Fund holds the contract.
+The Defias waylaid a cloth caravan in Westfall.
+Diggers out of Ironforge struck a fresh vein under Loch Modan.
+Troggs broke into the lower diggings, and the miners are out until they are cleared.
+A tinker in Tinker Town built an engine that runs a whole day without catching fire.
+A workshop in Tinker Town blew out its own wall. Nobody is hurt, but the parts are gone.
+The Sentinels have asked Moonwell for remedies enough for every outpost in Ashenvale.
+Warsong axes are felling the groves in Ashenvale where Moonwell gathers.
 Horde
 Alliance
 a coin
@@ -2035,7 +2099,28 @@ Word of a raid sent a shell far under what it holds, though nothing inside chang
 Bought out
 a takeover
 Someone bought a shell's holdings at their full worth, and the gap closed in one bell. Its holders were paid at that price, and those who bought at a discount gained the whole gap at once.
+Word from the road
+buy the rumour, sell the news
+Word about a house reached the pit a bell before the news did. Such word is right more often than wrong, and the price moves when it comes true. When it fails, the price slips back, and my cut is the same either way. Traders say: buy the rumour, sell the news.
+A name in the pit
+a track record
+The Steamwheedle Cartel counts you a friend now, so I lend you shares, sell you puts and take a smaller cut. Your standing grows with each lesson, each day you come to the board holding something, and each week you close ahead of the Skyborne fund. Lenders everywhere give better terms to a trader with a record.
+Wiped out
+the risk of ruin
+You were down to almost nothing, so I staked you a thousand chits again, and your score starts over. A trader who loses half must double what is left just to get back. The ones who last never put everything on one price.
+Alliance houses paid you %s.
+Your put on %s ran out and paid %s.
+Your put on %s ran out unused.
+Gurgle started Mrglcoin again at %s: your %d coins were counted over into %d.
+Bought out: what you had in %s was settled at its full worth.
+Margin call: your short of %s was bought back.
+The Broker staked you again: %s, and your score starts over.
+The week closed: you %s, the Skyborne fund %s.
+The word about %s was true.
+The word about %s came to nothing.
 %d chits
+The Steamwheedle Cartel now counts you %s: the Broker's cut is %s.
+The Broker lends shares and sells puts once the Steamwheedle Cartel counts you %s.
 No prices yet: read the auction house first.
 You hold no shares of it.
 Nobody lends Mrglcoin. Nobody would ever get it back.
@@ -2043,7 +2128,6 @@ You are not short of it.
 Nobody sells puts on Mrglcoin.
 The back room trades only at Booty Bay, Gadgetzan and Everlook.
 The board waits for the next bell: read the auction house and it rings.
-The Broker lends shares and sells puts once you know the basics: %d of %d lessons.
 Not enough chits: it costs %s.
 The price is above the put's price: it would pay nothing now.
 On your board: %d of %d big rises fell back within five bells.
@@ -2058,10 +2142,8 @@ A shell holding %s and %s.
 A shell holding %s and %s, worth %s; priced %s that.
 Nothing behind it: at each bell it swings as the lake's mood takes it.
 The whole market: it moves as its goods do and grows %s a day.
-Margin call: your short of %s was bought back.
-Bought out: what you had in %s was settled at its full worth.
-New lesson: %s, under Lessons.
 The bell: new prices on the board.
+New lesson: %s, under Lessons.
 No prices yet: read all prices and the board opens.
 Worth %s: you %s, the whole market %s since you started.
 %s to spend
@@ -2144,10 +2226,12 @@ In shares and coins
 In shorts
 In puts, if used now
 Since you started: you %s, the whole market %s
+Weeks closed ahead of the Skyborne fund: %d of %d
+Steamwheedle Cartel
 Short selling and puts are open to you.
-Short selling and puts open once you know the basics: %d of %d lessons.
 The next bell can ring in %d min, when you read the auction house.
 The next bell rings when you read the auction house.
+To begin, choose a house on the board below and press A to trade a share of it.
 Price
 on %d goods
 You hold %d, paid %s, worth %s now.
@@ -2158,6 +2242,7 @@ Your worth at each bell: green up, red down
 Short: %s
 %d shares owed, %s set aside
 Put: %s
+%d shares at %s, runs out at the next bell
 %d shares at %s, %d bells left
 no data
 Confirm: %s

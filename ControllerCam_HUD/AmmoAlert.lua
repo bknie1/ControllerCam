@@ -32,6 +32,7 @@ AA.AWAY = 60                  -- seconds away from every seller before the next 
 AA.ASK = 5                    -- seconds an answer about a nameplate is good for
 AA.GAP = 300                  -- and at least this long between two
 AA.IN, AA.HOLD, AA.OUT = 0.5, 7, 1.2
+AA.GONE = 0.25                   -- put away before its time (a fight, the shop): this quick a fade
 AA.Y = -132                   -- (under the pet's hunger cue)
 AA.ICON = { arrow = "Interface\\Icons\\INV_Ammo_Arrow_02", bullet = "Interface\\Icons\\INV_Ammo_Bullet_02" }
 AA.SOUND = 3081               -- the soft chime of a whisper
@@ -177,10 +178,10 @@ end
 local function Clamp01(k) return math.max(0, math.min(1, k)) end
 
 local driver = CreateFrame("Frame")
-function AA.Hide()
+function AA.Hide()                                       -- (put away early, by a fight or a shop: a short fade)
     AA.live = nil
     driver:SetScript("OnUpdate", nil)
-    if frame then frame:Hide() end
+    if frame then ns.FadeOut(frame, AA.GONE) end
 end
 
 function AA.Draw(now)
@@ -223,6 +224,7 @@ function AA.Show(kind, count, name, yards)
     frame.icon:SetPoint("LEFT", frame, "LEFT", 0, 0)
     AA.live = { at = GetTime(), calm = ns.Calm and ns.Calm() and true or false }
     AA.shown = AA.shown + 1
+    ns.FadeStop(frame)
     frame:Show()
     AA.Draw(GetTime())
     driver:SetScript("OnUpdate", Tick)

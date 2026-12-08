@@ -1361,7 +1361,27 @@ Er frisst am Tag, in fast allem das Gegenteil des Nachtflossenschnappers, und te
 Streng genommen kein Fisch. Er hält nichts davon, gefangen zu werden, und lässt dich das spüren.
 Bleich wie Flusseis, aus den kalten, klaren Seen des Nordens.
 Du wirst beide Hände brauchen, und vielleicht einen Freund.
+Wo es lebt
+Wie man ihn fängt
+Wofür er gut ist
+Wie man ihn zubereitet
+Was man über ihn sagt
+wo er lebt
+wie man ihn fängt
+wofür er gut ist
+wie man ihn zubereitet
+was man über ihn sagt
+Lande einen mit zwei Sternen Größe, um zu erfahren, wo er lebt. Ein ausgewachsener Fisch zeigt, an welches Wasser er sich hält.
+Lande einen mit zwei Sternen Kampf, um zu erfahren, wie man ihn fängt. Die Eigenarten eines Fisches lernst du, indem du neben ihm bleibst.
+Lande einen mit zwei Sternen Zustand, um zu erfahren, wofür er gut ist. Käufer reden über einen Fisch, der sauber hereinkommt.
+Lande einen mit zwei Sternen Zustand, um zu erfahren, wie man ihn zubereitet. Köche reden über einen Fisch, der sauber hereinkommt.
+Lande einen mit zwei Sternen Zeichnung, um zu erfahren, was man über ihn sagt. Ein schöner Fisch bringt die Leute zum Reden.
 %.1f Pfd.
+Größe
+Kampf
+Zustand
+Zeichnung
+Angeltagebuch, %s: Du hast erfahren, %s.
 Neu in deinem Angeltagebuch: %s, %s.
 Neu in deinem Angeltagebuch: %s.
 Dein bisher schwerster Fang – %s: %s (vorher %s).
@@ -1369,6 +1389,18 @@ Entkommen
 Köder %s
 Kein Köder
 Gefangen %d
+Einfacher Haken
+Das ist das Spiel, wie es kommt, mit gleichmäßiger Reichweite, einem gleichmäßigen Fisch und dem vollen Gewicht für einen neugierigen.
+Glänzender Spinner
+Sein Blitzen trägt weit, also reicht dein Köder ein Drittel weiter und die Anzeige füllt sich schneller. Er lockt die auffälligen Fische an, darum kommt eine feine Zeichnung etwa doppelt so oft vor, aber ein neugieriger Fisch bringt nur das halbe Gewicht.
+Bleigewicht
+Es ist schwer, also nimmt dein Köder langsam Fahrt auf, gleitet weiter, wenn du loslässt, und reicht weniger weit. Es fischt tief, wo die Großen liegen, darum bringt ein neugieriger Fisch noch einmal halb so viel Gewicht. Nimm es für Sterne bei der Größe.
+Federfliege
+Sie tanzt auf dem Wasser und der Fisch jagt ihr nach, schneller und mit früheren Wendungen. Ein Fisch, der so hart gearbeitet wird, zählt ein Drittel mehr für seine Sterne beim Kampf.
+Gehört dir nach %d gelandeten Fischen (bisher: %d).
+Gehört dir nach %d Fängen in Folge im Spiel, ohne dass einer entkommt (dein Bestwert: %d).
+Gehört dir, sobald du einen Fisch mit zwei Sternen Größe landest.
+Ein neuer Köder für das Angelspiel: %s. Wähle ihn auf der Seite Angelzeug deines Angeltagebuchs.
 Ein Neugieriger: +%d%%
 %s: zurück zum Spiel
 %s: ein Spiel, während der Schwimmer draußen ist
@@ -1382,18 +1414,34 @@ Das Angelspiel ist aus: /cchud fishgame on
 Das Angelspiel spielst du mit einer Angelrute in der Hand.
 Ein Spiel, während der Schwimmer draußen ist
 mit einer Angelrute in der Hand wird auf der Zauberleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, nie eine, die dein Angeln braucht): halte einen Abzug und dein Köder läuft die Schnur entlang, lass los und er treibt zurück; halte ihn beim Schatten des Fisches. Je besser du spielst, desto schwerer das erfundene Gewicht deines nächsten Fangs. Dieselbe Taste legt es weg. Es berührt weder Auswurf noch Fang
+Angeltagebuch auf der Taste des Spiels
+mit einer Angel in der Hand und ohne ausgeworfene Schnur öffnet die Taste des Angelspiels (Y) dein Angeltagebuch, wo die Köder gewählt werden; solange der Schwimmer draußen ist, gehört sie wie bisher dem Spiel. Keine weitere Taste wird belegt. Aus: zwischen den Würfen tut die Taste, was sie vorher tat
 mit einer Angelrute in der Hand: das Angelspiel starten, oder es weglegen und zurückholen
-%d gefangen, %d Arten, %d entkommen
-Schwerster: %s, %s
 Fische
 Gewässer
+Angelzeug
+%d gefangen, %d Arten, %d entkommen
+Schwerster: %s, %s
 Noch nichts gefangen. Nimm eine Angel mit ans Wasser.
+Wie ein Fang seine Sterne verdient
+Größe ist das Gewicht, gemessen am Üblichen seiner Art. Ein neugieriger Fisch wiegt mehr, also halte die Anzeige voll.
+Kampf ist, wie viel von der Zeit der Schnur dein Köder neben dem Fisch blieb.
+Zustand sind deine Fänge in Folge, ohne dass einer entkommt. Drei in Folge bringen zwei Sterne, sechs bringen drei.
+Zeichnung ist Glück. Ein neugieriger Fisch verbessert die Chancen.
+Kampf und Zustand werden im Angelspiel verdient. Ohne es hat ein Fang in beiden einen Stern.
+In Gebrauch
+Gehört dir. %s nimmt ihn in Gebrauch.
+Die Köder sind für das Angelspiel, und das ist aus (/cchud fishgame on).
 Gefangen: %d
 Schwerster: %s, in %s
 Zuerst gefangen: %s
+Du kennst diesen Fisch ganz, mit drei Sternen in allen vier.
 Hier gefangen: %d
 Hier gefundene Arten: %d
-dein Angeltagebuch öffnen oder schließen: jede Art, die du gefangen hast, dein schwerster Fang von jeder, und die Gewässer, in denen du geangelt hast
+Gehört dir
+Noch nicht deiner
+Diesen Köder nehmen
+dein Angeltagebuch öffnen oder schließen: jede Art, die du gefangen hast, dein schwerster Fang von jeder und seine besten Sterne, was du über sie erfahren hast, die Gewässer, in denen du geangelt hast, und die Köder des Angelspiels
 Flug
 Landung vorzeitig
 Landung am nächsten Flugpunkt
@@ -1619,7 +1667,6 @@ Sie zu besiegen änderte Euren Ruf: %s
 Bei sich, von %d, die Ihr geplündert habt: %s
 Von seinem Körper genommen: %s
 Zuletzt gesehen
-Wo es lebt
 %s Nächste Seite
 Bekannt: %d, davon %d ganz
 Angezeigt: %s
@@ -1962,6 +2009,23 @@ Ein kleiner Knick! Durchhalten. Echte Murlocs verkaufen nie.
 Mrglcoin ruht. Die nächste große Welle kommt, mrgl.
 Jeder im See will Mrglcoin! Mrglglgl!
 Gurgel hat den Teich verlassen, und die Marken sind mit ihm gegangen.
+Neue Münze, derselbe See! Mrglcoin fängt wieder bei zehn an, und diesmal geht es nur nach oben.
+Am Klingenhügel sammelt sich ein Kriegstrupp, und jede Axt in Durotar ist schon vergeben.
+Kolkarräuber haben die Erzwagen auf der Straße durchs Brachland überfallen.
+Die Gerber von Donnerfels haben aus Orgrimmar einen großen Auftrag für Sattelleder.
+Die Venture Company gräbt sich durch die Kodoweiden in Mulgore, und die Herden sind auseinandergelaufen.
+Die Boote vor Sen'jin kamen tief im Wasser heim, die Laderäume voll.
+Murlocs haben vor den Echoinseln wieder die Netze zerschnitten.
+Die Königliche Apothekervereinigung hat eine große Bestellung aufgegeben, und niemand fragt, wofür.
+Scharlachrote Kreuzzügler haben auf der Straße nach Brill einen Kräuterkarren verbrannt.
+Sturmwinds Adel hat Geld für neue Mauern bewilligt, und der Fonds hat den Auftrag.
+Die Defias haben in Westfall eine Stoffkarawane überfallen.
+Bergleute aus Eisenschmiede sind unter Loch Modan auf eine frische Ader gestoßen.
+Troggs sind in die unteren Stollen eingebrochen, und die Bergleute bleiben draußen, bis sie vertrieben sind.
+Ein Tüftler in Tüftlerstadt hat eine Maschine gebaut, die einen ganzen Tag läuft, ohne Feuer zu fangen.
+Eine Werkstatt in Tüftlerstadt hat ihre eigene Wand weggesprengt. Verletzt ist niemand, aber die Teile sind hin.
+Die Schildwachen haben bei Mondbrunnen Heilmittel für jeden Außenposten im Eschental bestellt.
+Äxte des Kriegshymnenklans fällen im Eschental die Haine, in denen Mondbrunnen sammelt.
 Horde
 Allianz
 eine Münze
@@ -2035,7 +2099,28 @@ Das Gerücht einer Razzia drückte eine Mantelfirma weit unter ihren Inhalt, obw
 Aufgekauft
 eine Übernahme
 Jemand hat den Inhalt einer Mantelfirma zum vollen Wert gekauft, und die Lücke schloss sich mit einer Glocke. Ihre Anteilseigner wurden zu diesem Preis ausgezahlt, und wer mit Abschlag gekauft hatte, gewann die ganze Lücke auf einmal.
+Kunde von der Straße
+kaufe das Gerücht, verkaufe die Nachricht
+Die Kunde über ein Haus war eine Glocke vor der Nachricht auf dem Parkett. Solche Kunde stimmt öfter, als sie trügt, und der Preis bewegt sich, wenn sie wahr wird. Trifft sie nicht ein, rutscht der Preis zurück, und meine Gebühr bleibt so oder so dieselbe. Händler sagen: Kaufe das Gerücht, verkaufe die Nachricht.
+Ein Name auf dem Parkett
+eine Erfolgsbilanz
+Das Dampfdruckkartell zählt dich jetzt zu seinen Freunden, also leihe ich dir Anteile, verkaufe dir Puts und nehme eine kleinere Gebühr. Dein Ruf wächst mit jeder Lektion, mit jedem Tag, an dem du an die Tafel kommst und etwas hältst, und mit jeder Woche, die du vor dem Skyborne-Fonds abschließt. Geldgeber geben überall bessere Bedingungen, wenn ein Händler etwas vorzuweisen hat.
+Ruiniert
+das Ruinrisiko
+Du hattest fast nichts mehr, also habe ich dir wieder tausend Marken vorgestreckt, und dein Ergebnis beginnt von vorn. Wer die Hälfte verliert, muss den Rest verdoppeln, nur um wieder dort zu stehen. Wer lange dabeibleibt, setzt nie alles auf einen Preis.
+Die Häuser der Allianz haben dir %s gezahlt.
+Dein Put auf %s ist ausgelaufen und hat %s gezahlt.
+Dein Put auf %s ist ungenutzt ausgelaufen.
+Gurgel hat Mrglcoin bei %s neu gestartet: Deine %d Münzen wurden in %d umgerechnet.
+Aufgekauft: Was du an %s hattest, wurde zum vollen Wert ausgezahlt.
+Nachschussforderung: Dein Leerverkauf von %s wurde zurückgekauft.
+Der Makler hat dir wieder vorgestreckt: %s, und dein Ergebnis beginnt von vorn.
+Die Woche ist abgeschlossen: du %s, der Skyborne-Fonds %s.
+Die Kunde über %s war wahr.
+Aus der Kunde über %s ist nichts geworden.
 %d Marken
+Dein Ruf beim Dampfdruckkartell ist jetzt %s: Die Gebühr des Maklers beträgt %s.
+Der Makler verleiht Anteile und verkauft Puts, sobald dein Ruf beim Dampfdruckkartell %s ist.
 Noch keine Preise: lies zuerst das Auktionshaus.
 Du hältst keine Anteile daran.
 Niemand verleiht Mrglcoin. Niemand bekäme ihn je zurück.
@@ -2043,7 +2128,6 @@ Du hast davon nichts leer verkauft.
 Niemand verkauft Puts auf Mrglcoin.
 Das Hinterzimmer handelt nur in Beutebucht, Gadgetzan und Ewige Warte.
 Die Tafel wartet auf die nächste Glocke: Lies das Auktionshaus, dann läutet sie.
-Der Makler verleiht Anteile und verkauft Puts, sobald du die Grundlagen kennst: %d von %d Lektionen.
 Nicht genug Marken: es kostet %s.
 Der Preis liegt über dem Preis des Puts: Er würde jetzt nichts zahlen.
 Auf deiner Tafel: %d von %d großen Anstiegen fielen binnen fünf Glocken wieder zurück.
@@ -2058,10 +2142,8 @@ Eine Mantelfirma mit Anteilen an %s und %s.
 Eine Mantelfirma mit Anteilen an %s und %s, wert %s; ihr Preis liegt %s.
 Nichts dahinter: Bei jeder Glocke schwankt er, wie die Laune des Sees es will.
 Der ganze Markt: bewegt sich wie seine Waren und wächst %s am Tag.
-Nachschussforderung: Dein Leerverkauf von %s wurde zurückgekauft.
-Aufgekauft: Was du an %s hattest, wurde zum vollen Wert ausgezahlt.
-Neue Lektion: %s, unter Lektionen.
 Die Glocke: neue Preise auf der Tafel.
+Neue Lektion: %s, unter Lektionen.
 Noch keine Preise: lies alle Preise, und die Tafel öffnet sich.
 Wert %s: du %s, der ganze Markt %s, seit du angefangen hast.
 %s zum Ausgeben
@@ -2144,10 +2226,12 @@ In Anteilen und Münzen
 In Leerverkäufen
 In Puts, jetzt eingelöst
 Seit du angefangen hast: du %s, der ganze Markt %s
+Wochen vor dem Skyborne-Fonds abgeschlossen: %d von %d
+Dampfdruckkartell
 Leerverkäufe und Puts stehen dir offen.
-Leerverkäufe und Puts öffnen sich, sobald du die Grundlagen kennst: %d von %d Lektionen.
 Die nächste Glocke kann in %d Min. läuten, wenn du das Auktionshaus liest.
 Die nächste Glocke läutet, wenn du das Auktionshaus liest.
+Wähle zum Anfang unten auf der Tafel ein Haus und drücke A, um einen Anteil daran zu handeln.
 Preis
 über %d Waren
 Du hältst %d, gezahlt %s, jetzt %s wert.
@@ -2158,6 +2242,7 @@ Dein Wert bei jeder Glocke: grün hoch, rot runter
 Leerverkauf: %s
 %d Anteile geschuldet, %s hinterlegt
 Put: %s
+%d Anteile zu %s, läuft mit der nächsten Glocke aus
 %d Anteile zu %s, noch %d Glocken
 keine Daten
 Bestätigen: %s

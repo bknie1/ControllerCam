@@ -2132,6 +2132,27 @@ class PresetsAndCamera(unittest.TestCase):
         e.cmd("skin off")
         self.assertAlmostEqual(mgr.scale, 1)
 
+    def test_bars_that_have_settled_ask_only_the_camera(self):
+        # where the bars belong is worked out again only when the camera distance changes (and twice a second,
+        # for what else it goes by); a change of distance moves them the very next frame
+        e = Env(db="{ v = 5, units = { vertical = true }, followZoom = true, followRef = 10 }")
+        f = e.frames.vertical
+        f.mover.cx, f.mover.cy = 512 - 300, 384
+        e.mock.state.zoom = 10
+        e.update(2)
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        asked = count(f.mover, "GetCenter")
+        e.update(2)                                                  # 40 frames
+        self.assertLessEqual(asked[1], 5)
+        self.assertGreaterEqual(asked[1], 3)
+        e.mock.state.zoom = 5
+        e.update(0.05)
+        self.assertLess(f.visual.baseX, -5)                          # on its way at once
+        before = asked[1]
+        e.update(0.5)
+        self.assertGreaterEqual(asked[1] - before, 9)                # gliding: every frame again
+        self.assertEqual(e.errors(), [])
+
 
 class SellWhenUnsure:
     """1.4.9's item advice: what nothing says to keep is sold (setting "Item advice: when unsure", Sell)."""
@@ -2404,7 +2425,11 @@ class Campfire(unittest.TestCase):
         e.update(0.1)
         self.assertIsNone(CF.scene)
         self.assertEqual(CF.last, "moving")
+        self.assertLess(g.UIParent.alpha, 1)                         # the screen comes back quickly, not in one frame
+        self.assertTrue(CF.frame.shown)
+        e.update(CF.LEAVE + 0.1)
         self.assertEqual(g.UIParent.alpha, 1)
+        self.assertFalse(CF.frame.shown)
         self.assertTrue(g.Minimap.shown)                             # back at once
         self.assertTrue(g.MinimapCluster.shown)
         self.assertEqual(e.mock.state.zoom, 6)
@@ -2625,6 +2650,31 @@ class Campfire(unittest.TestCase):
         names = [rows[0].names[j].text for j in (1, 2, 3) if rows[0].names[j].shown]
         self.assertEqual(names, ["Cozy Fire", "Campfire Warmth", "Sharpening Wheel"])   # not the time remaining
         self.assertIn("campfire", e.ns.Debug.Collect("asked"))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fight_gives_the_screen_back_at_once_and_a_step_eases_it(self):
+        e = self.env()
+        CF, g = e.ns.Campfire, e.g
+        self.assertTrue(CF.Start(True))
+        e.update(3)
+        self.assertLess(g.UIParent.alpha, 0.1)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")                         # a fight: all of it back in that frame
+        self.assertIsNone(CF.scene)
+        self.assertEqual(g.UIParent.alpha, 1)
+        self.assertFalse(CF.frame.shown)
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        self.assertTrue(CF.Start(True))
+        e.update(3)
+        g.SPEED = 7                                                  # a step: eased back,
+        e.update(0.1)
+        self.assertIsNone(CF.scene)
+        self.assertTrue(0 < g.UIParent.alpha < 1)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")                         # unless a fight starts meanwhile
+        self.assertEqual(g.UIParent.alpha, 1)
+        self.assertFalse(CF.frame.shown)
         self.assertEqual(e.errors(), [])
 
 
@@ -3997,8 +4047,9 @@ class CastBars(unittest.TestCase):
         self.assertEqual(b.alpha, 1)
         e.mock.units.player.cast = None
         e.mock.fire("UNIT_SPELLCAST_STOP", "player")
-        self.assertEqual(self.boosts(cb), [])                        # the cast is over: so is the row
+        self.assertEqual(len(self.boosts(cb)), 1)                    # the cast is over: the row goes with the bar,
         e.update(1)
+        self.assertEqual(self.boosts(cb), [])                        # not a moment before it
         cb = self.cast(e, name="Holy Light", spellId=635)            # the heal the proc is for: it, with its count
         self.assertEqual(self.boosts(cb), [(22, "x3"), (33, "")])
         self.assertLess(cb.boost.icons[2].points[1][4], 0)           # the next one to its left
@@ -4222,8 +4273,11 @@ class CastBars(unittest.TestCase):
         self.assertEqual(list(combo.tcolor.values())[:3], list(cb.color.values())[:3])   # in the cast's colour
         e.mock.units.player.cast = None
         e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")          # interrupted: the chain is over
-        self.assertFalse(combo.shown)
+        self.assertTrue(combo.shown)                                 # (its count goes with the bar, as that fades)
         e.update(0.3)
+        self.assertLess(cb.frame.alpha, 1)
+        e.update(0.3)
+        self.assertFalse(combo.shown)
         cb = self.land(e)
         self.assertFalse(combo.shown)
         e.update(1)                                                  # a pause: the next one starts anew
@@ -4335,9 +4389,10 @@ class CastBars(unittest.TestCase):
         e.mock.fire("UNIT_COMBAT", "target", "WOUND", "", 150, 1)    # (the game's hit event tells the same swing
         self.assertEqual(total.text, "1.6k")                         # again: the log has it already)
         e.mock.units.player.cast = None
-        e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")          # the chain is over: so is its total
-        self.assertFalse(total.shown)
+        e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")          # the chain is over: so is its total,
+        self.assertTrue(total.shown)                                 # which goes with the bar, not before it
         e.update(1)
+        self.assertFalse(total.shown)
         self.land(e)
         cb = self.cast(e)
         self.assertEqual((combo.text, total.shown), ("x2", False))   # a new chain starts from nothing
@@ -4507,6 +4562,38 @@ class CastBars(unittest.TestCase):
         self.assertEqual(e.parent("PlayerCastingBarFrame"), "UIParent")
         e.mock.editMode(False)
         self.assertEqual(e.parent("PlayerCastingBarFrame"), "ControllerCamHUDHidden")
+
+    def test_with_reduce_animations_the_float_on_the_bar_is_still(self):
+        e = Env()
+        e.cmd("reducemotion on")
+        cb = self.cast(e, 20, channel=True, spellId=7620)
+        self.assertTrue(cb.fishing)
+        ys = {round(cb.bar.bobber.points[1][5], 2) for _ in range(6) if e.update(0.1) is None}
+        self.assertEqual(ys, {3})
+        self.assertEqual(e.errors(), [])
+
+    def test_the_bar_fades_out_at_the_end_of_its_result(self):
+        e = Env()
+        cb = self.cast(e, 1)
+        e.update(1.02, 0.02)                                         # it lands: the result shows,
+        self.assertTrue(cb.frame.shown)
+        self.assertEqual(cb.frame.alpha, 1)
+        seen = []
+        for _ in range(30):
+            e.update(0.02, 0.02)
+            if cb.frame.shown:
+                seen.append(cb.frame.alpha)
+        self.assertFalse(cb.frame.shown)
+        self.assertLess(min(seen), 0.3)                              # and fades out, not cut in one frame
+        self.assertEqual(seen, sorted(seen, reverse=True))
+        cb = self.cast(e, 1)                                         # the next cast: whole from its first frame
+        self.assertTrue(cb.frame.shown)
+        self.assertEqual(cb.frame.alpha, 1)
+        e.update(1.3, 0.02)                                          # landed, and fading,
+        self.assertLess(cb.frame.alpha, 1)
+        cb = self.cast(e, 1)                                         # when the next one begins: whole again
+        self.assertEqual(cb.frame.alpha, 1)
+        self.assertEqual(e.errors(), [])
 
 
 class Effects(unittest.TestCase):
@@ -5675,6 +5762,33 @@ class MainAbilities(unittest.TestCase):
         self.assertFalse(cb.frame.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_a_cast_begun_while_the_bar_still_jolts_is_not_left_off_its_place(self):
+        e, art, K, A = self.env()
+        cb = e.ns.CastBar
+
+        def cast():
+            now = e.mock.time
+            e.mock.units.player.cast = e.lua.table(name="Fireball", spellId=133, start=now * 1000,
+                                                   stop=(now + 1) * 1000)
+            e.mock.fire("UNIT_SPELLCAST_START", "player")
+
+        cast()
+        e.update(1.04, 0.02)                                         # it lands: the bolt fires and the bar jolts
+        self.assertIsNotNone(cb.kick)
+        cast()                                                       # the next one at once, as the spell queue does
+        off = set()
+        for _ in range(8):
+            e.update(0.02, 0.02)
+            off.add(bool(cb.jolt))
+        self.assertIn(True, off)                                     # the jolt plays out over the new cast,
+        e.update(0.3, 0.02)
+        p = cb.bar.points[1]
+        self.assertEqual((p[4], p[5]), (0, 0))                       # and the bar is back on its place for it
+        self.assertFalse(cb.jolt)
+        self.assertIsNone(cb.kick)
+        self.assertTrue(cb.casting)
+        self.assertEqual(e.errors(), [])
+
 
 class PetSpells(unittest.TestCase):
     def test_revive_pet_brings_back_life_and_mend_pet_is_a_nature_heal(self):
@@ -6166,6 +6280,27 @@ class LoudCasts(unittest.TestCase):
         e.update(0.3)
         self.assertEqual(o.castGlow.alpha, 0)
 
+    def test_with_reduce_animations_the_alert_is_a_steady_light(self):
+        e = Env()
+        e.cmd("reducemotion on")
+        data, o = self.plate(e)
+        self.cast(e, data)
+        e.update(0.05)
+        self.assertEqual(o.cast.scale, 1)                            # no swell,
+        early = {round(o.castGlow.alpha, 2) for _ in range(6) if e.update(0.05) is None}
+        self.assertEqual(early, {0.6})                               # a light that does not pulse,
+        e.update(1.35)
+        late, fill = set(), set()
+        for _ in range(6):
+            e.update(0.02)
+            late.add(round(o.castGlow.alpha, 2))
+            fill.add(round(o.cast.fill.alpha, 2))
+        self.assertEqual(late, {0.9})                                # brighter near the end: time your interrupt by it
+        self.assertEqual(fill, {1})                                  # and the bar does not flicker
+        e.update(1)
+        self.assertEqual(o.castGlow.alpha, 0)
+        self.assertEqual(e.errors(), [])
+
 
 class Threat(unittest.TestCase):
     def plate(self, e, **kw):
@@ -6241,6 +6376,17 @@ class Threat(unittest.TestCase):
         e.mock.units["nameplate1target"] = e.mock.units.player
         e.update(0.4)
         self.assertEqual(o.threat, "tank")
+
+    def test_with_reduce_animations_each_threat_state_keeps_one_colour(self):
+        e = Env()
+        look = lambda state, t: tuple(round(v, 3) for v in e.ns.ThreatLook(state, t))
+        for state in ("max", "gaining", "losing"):
+            self.assertNotEqual(look(state, 0.1), look(state, 0.4), state)     # it pulses, or turns between two
+        e.cmd("reducemotion on")
+        for state in ("max", "gaining", "losing"):
+            self.assertEqual(look(state, 0.1), look(state, 0.4), state)        # held still,
+        self.assertEqual(len({look(s, 0)[:3] for s in ("max", "gaining", "losing", "calm")}), 4)   # still told apart
+        self.assertEqual(e.errors(), [])
 
 
 class Compact(unittest.TestCase):
@@ -7550,6 +7696,19 @@ class PlateLife(unittest.TestCase):
         data2, plate2, o2 = self.plate(e, "nameplate2")
         self.assertEqual(o2.name.alpha, 1)
 
+    def test_with_reduce_animations_aggro_glows_steadily(self):
+        e = Env()
+        e.cmd("reducemotion on")
+        data, plate, o = self.plate(e, threat=3, combat=True)
+        e.update(0.3)
+        seen = set()
+        for _ in range(6):
+            e.update(0.05)
+            seen.add(round(o.glow.alpha, 2))
+        self.assertEqual(seen, {0.7})                               # lit round the bar, not breathing
+        self.assertTrue(o.threatIcon.shown)
+        self.assertEqual(e.errors(), [])
+
 
 class QuestZone(unittest.TestCase):
     def log(self, e):
@@ -8857,7 +9016,7 @@ class FishingMode(unittest.TestCase):
         e.mock.state.mainHand = 6256
         e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
         self.assertEqual(e.mock.overrides.PAD2, "CLICK ControllerCamHUD_FishingBack:LeftButton")
-        self.assertEqual(plain(e.ns.Fishing.hint.back.text), "PAD2 to put the pole away")
+        self.assertEqual(plain(e.ns.Fishing.hint.back.text), "PAD2 to put the pole away     PAD4 Fish journal")
         e.g.ControllerCamHUD_FishingBack.scripts.OnClick(e.g.ControllerCamHUD_FishingBack)
         self.assertEqual(list(e.g.EQUIPPED[1].values()), [25, 16])   # the sword you held before
         e.g.ContainerFrame1.Show(e.g.ContainerFrame1)                # a window open: B closes it, as always
@@ -9731,8 +9890,9 @@ class FishJournal(unittest.TestCase):
         self.land(e, 6291)
         self.assertGreater(fish.best, first)
         self.assertEqual(fish.n, 2)
-        said = list(e.mock.printed.values())[-1]
+        said = "\n".join(list(e.mock.printed.values())[-2:])
         self.assertIn("heaviest Raw Brilliant Smallfish", said)
+        self.assertIn("A new lure for the fishing game: Lead sinker", said)   # (a big one earns the sinker)
         count = len(e.mock.printed)
         J.random = lambda: 0.0                                       # a small one: nothing to say
         self.land(e, 6291)
@@ -10216,6 +10376,8 @@ class FishJournal(unittest.TestCase):
         key = e.g.ControllerCamHUD_Key_Journal_PADLSHOULDER          # the buttons it does use are bound to it
         key.scripts.OnClick(key)
         self.assertEqual(W.page, "fish")
+        key.scripts.OnClick(key)                                     # (round and round: Fish, Waters, Tackle)
+        self.assertEqual(W.page, "tackle")
         key.scripts.OnClick(key)
         self.assertEqual(W.page, "waters")
         self.assertTrue(W.Pad(W, "PAD2"))
@@ -10320,6 +10482,189 @@ class FishJournal(unittest.TestCase):
         F = e.ns.Fishing
         self.assertTrue(F.hint.shown)
         self.assertEqual((F.hint.icon.width, F.hint.icon.height), (40, 40))
+
+    def test_the_float_on_the_hint_bobs_and_holds_still_when_asked(self):
+        e = self.env()
+        F = e.ns.Fishing
+        self.assertTrue(F.hint.shown)
+        ys = {round(F.hint.icon.points[1][5], 2) for _ in range(6) if e.update(0.1) is None}
+        self.assertGreater(len(ys), 2)
+        e.cmd("reducemotion on")
+        ys = {round(F.hint.icon.points[1][5], 2) for _ in range(6) if e.update(0.1) is None}
+        self.assertEqual(ys, {0})
+        self.assertEqual(e.errors(), [])
+
+
+    def test_a_catch_is_rated_on_four_things_and_the_best_of_each_is_kept(self):
+        e = self.env()
+        J = e.ns.FishLog
+        T = e.lua.table
+        J.random = lambda: 0.5
+        self.land(e, 6291)
+        q = e.db.fishLog.fish[6291].q
+        self.assertEqual((q.size, q.fight, q.cond, q.marks), (1, 1, 1, 1))    # a plain one, without the game
+        self.assertEqual(J.StarWords(J.feed[1].stars), "")                    # nothing to say of it
+        J.random = lambda: 1.0                                       # a big one, and lucky in its markings
+        self.land(e, 6291)
+        self.assertEqual((q.size, q.fight, q.cond, q.marks), (3, 1, 1, 3))
+        words = J.StarWords(J.feed[1].stars)
+        self.assertIn("Size ", words)
+        self.assertIn("Markings ", words)
+        self.assertNotIn("Fight", words)
+        self.assertEqual(words.count("UI-RaidTargetingIcon_1"), 6)            # the game's own star, three each
+        J.random = lambda: 0.0                                       # a small one after it: the best is kept
+        self.land(e, 6291)
+        self.assertEqual((q.size, q.marks), (3, 3))
+        # each of the four, by its own rule
+        base = J.Base(6291, "Raw Brilliant Smallfish")
+        J.random = lambda: 0.5
+        r = J.Rate(6291, "Raw Brilliant Smallfish", base * 1.2, 0, T(out=10, beside=4, fight=1, row=3, marks=1))
+        self.assertEqual((r.size, r.fight, r.cond, r.marks), (2, 2, 2, 1))
+        r = J.Rate(6291, "Raw Brilliant Smallfish", base * 1.7, 0, T(out=10, beside=7, fight=1, row=6, marks=1))
+        self.assertEqual((r.size, r.fight, r.cond), (3, 3, 3))
+        r = J.Rate(6291, "Raw Brilliant Smallfish", base, 0, T(out=2, beside=2, fight=1, row=1))
+        self.assertEqual((r.size, r.fight, r.cond), (1, 1, 1))       # a line played for a moment says nothing
+        r = J.Rate(6291, "Raw Brilliant Smallfish", base, 0, T(out=10, beside=4.5, fight=1.35, row=1))
+        self.assertEqual(r.fight, 3)                                 # the feathered fly: the same fight counts for more
+        self.assertEqual(J.Rate(6291, "x", base, 0, None).fight, 1)  # without the game: one star
+        self.assertEqual([J.SizeStars(6309, "17 Pound Catfish", w) for w in (17.2, 17.5, 17.9)], [1, 2, 3])
+        J.random = lambda: 0.85                                      # markings are luck,
+        self.assertEqual(J.Rate(6291, "x", base, 0, None).marks, 2)
+        J.random = lambda: 0.7
+        self.assertEqual(J.Rate(6291, "x", base, 0, None).marks, 1)
+        self.assertEqual(J.Rate(6291, "x", base, 1, None).marks, 2)  # a curious fish betters the odds,
+        self.assertEqual(J.Rate(6291, "x", base, 0, T(marks=2)).marks, 2)    # and so does the bright spinner
+        J.random = lambda: 0.95
+        self.assertEqual(J.Rate(6291, "x", base, 1, None).marks, 3)
+        # no stars for what is no fish
+        self.land(e, 6297)
+        self.assertIsNone(e.db.fishLog.fish[6297].q)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_book_from_before_the_stars_has_its_size_by_its_heaviest(self):
+        e = self.env(db="""{ v = 10, asked = true, enabled = true, fishLog = { total = 9, away = 0, zones = {},
+            lure = "fly", lures = { spinner = true, [3] = true },
+            fish = { [6308] = { n = 4, best = 99, bestAt = "Durotar", name = "Raw Bristle Whisker Catfish", fish = true },
+                     [6291] = { n = 4, best = 0.1, name = "Raw Brilliant Smallfish", fish = true,
+                                q = { size = 2, fight = 9, cond = "x", marks = -4 } },
+                     [6297] = { n = 1, name = "Old Skull" } } } }""")
+        log = e.db.fishLog
+        self.assertEqual((log.fish[6308].q.size, log.fish[6308].q.fight), (3, 0))    # heavy: three stars of Size
+        q = log.fish[6291].q
+        self.assertEqual((q.size, q.fight, q.cond, q.marks), (2, 3, 0, 0))    # saved stars are read carefully
+        self.assertIsNone(log.fish[6297].q)
+        self.assertEqual(dict(log.lures.items()), {"spinner": True})
+        self.assertEqual(e.ns.FishGame.Lure()[0], "hook")            # a lure saved that is not yours: the plain hook
+        self.assertTrue(e.ns.FishGame.Unlocked("sinker"))            # (the big one earned the sinker)
+        self.assertEqual(e.errors(), [])
+
+    def test_two_stars_open_a_fishs_further_lines(self):
+        e = self.env()
+        J, F, W = e.ns.FishLog, e.ns.FishLore, e.ns.FishJournal
+        F.more[6291] = e.lua.table(where="It keeps to shallow lakes.", caught="Any hook will do.",
+                                   cooked="Fried whole in Goldshire.", said="Children name them.")
+        F.more[6303] = None
+        J.random = lambda: 0.5
+        self.land(e, 6291, 6303)
+        e.cmd("journal")
+        f = W.frame
+        lore = plain(f.lore.text)
+        self.assertIn("first fish most anglers", lore)               # its first lines came with the first catch
+        self.assertNotIn("shallow lakes", lore)
+        self.assertIn("Land one of two-star Size to learn where it lives. A full-grown fish shows", lore)   # how, and why
+        self.assertEqual(lore.count("Land one"), 4)
+        self.assertIn("Size ", f.stars.text)
+        self.assertIn("4 / 12", W.rows[1].sub.text)                  # its stars so far, on its row
+        J.random = lambda: 1.0                                       # a big, handsome one
+        self.land(e, 6291)
+        said = "\n".join(list(e.mock.printed.values())[-3:])
+        self.assertIn("Fish journal, Raw Brilliant Smallfish: you learned where it lives, what people say of it.", said)
+        lore = plain(f.lore.text)
+        self.assertIn("Where it lives  It keeps to shallow lakes.", lore)
+        self.assertIn("What people say  Children name them.", lore)
+        self.assertNotIn("Fried whole", lore)
+        self.assertIn("Land one in two-star Condition to learn how it is cooked. Cooks talk over", lore)
+        self.assertLess(lore.index("Children name them"), lore.index("Land one with a two-star Fight"))   # open ones first
+        self.assertIn("8 / 12", W.rows[1].sub.text)
+        self.assertEqual(F.Story(6291, e.db.fishLog.fish[6291])[1:], (2, 4))    # two of its four are open
+        count = len(e.mock.printed)
+        self.land(e, 6291)                                           # learned once: not said again
+        self.assertFalse(any("you learned" in p for p in list(e.mock.printed.values())[count:]))
+        for k in ("fight", "cond"):
+            e.db.fishLog.fish[6291].q[k] = 3
+        W.Refresh(W)
+        self.assertIn("How it is cooked  Fried whole in Goldshire.", plain(f.lore.text))
+        self.assertNotIn("Land one", plain(f.lore.text))
+        self.assertIn("You know this fish fully", plain(f.facts.text))
+        W.Pad(W, "PADDDOWN")                                         # a fish without further lines asks for nothing
+        self.assertEqual(f.name.text, "Raw Slitherskin Mackerel")
+        self.assertNotIn("Land one", plain(f.lore.text))
+        self.assertIn("Slick, quick", plain(f.lore.text))
+        self.assertEqual((F.Head(6358, "cond"), F.Head(6291, "cond")), ("What it is for", "How it is cooked"))   # an oil fish
+        self.assertIn("what it is for", F.Hint(6358, "cond"))
+        e.mock.locale = "deDE"                                       # the further lines are English: none elsewhere,
+        self.assertIsNone(F.More(6291))                              # and nothing is asked for them
+        self.assertNotIn("Land one", F.Story(6291, None)[0])
+        self.assertEqual(e.errors(), [])
+
+    def test_every_fish_with_a_line_has_its_four_further_lines(self):
+        e = self.env()
+        F = e.ns.FishLore
+        ids = sorted(F.fish.keys())
+        self.assertEqual(sorted(F.more.keys()), ids)
+        for i in ids:
+            for key in ("where", "caught", "cooked", "said"):
+                line = F.more[i][key]
+                self.assertTrue(isinstance(line, str) and 60 <= len(line) <= 175, "%s %s: %s" % (i, key, line))
+                self.assertFalse(any(c in line for c in '|%\"'), "%s %s" % (i, key))
+                self.assertEqual(line, line.strip())
+                self.assertIn(line[-1], ".!?", "%s %s" % (i, key))
+
+    def test_the_tackle_page_and_a_puts_a_lure_to_use(self):
+        e = self.env()
+        W, G, ov = e.ns.FishJournal, e.ns.FishGame, e.mock.overrides
+        e.cmd("journal")
+        f = W.frame
+        self.assertIsNone(ov.PAD1)                                   # A has no use on the Fish page: the game's
+        W.Page(W, "tackle")
+        rows = [r for r in W.rows.values() if r.shown]
+        self.assertEqual([r.name.text for r in rows], ["Plain hook", "Bright spinner", "Lead sinker", "Feathered fly"])
+        self.assertEqual([r.sub.text for r in rows], ["In use", "Not yours yet", "Not yours yet", "Not yours yet"])
+        self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_JournalPick_PAD1:LeftButton")   # here it has one
+        self.assertEqual(f.name.text, "Plain hook")
+        self.assertIn("In use", plain(f.facts.text))
+        self.assertIn("How a catch earns its stars", plain(f.lore.text))
+        self.assertIn("Three in a row earn two stars, six earn three", plain(f.lore.text))
+        self.assertEqual(f.stars.text, "")
+        W.Pad(W, "PADDDOWN")
+        self.assertEqual(f.name.text, "Bright spinner")
+        self.assertIn("reaches a third further", plain(f.facts.text))            # what it changes, and why
+        self.assertIn("Yours after 20 fish landed (so far: 0).", plain(f.facts.text))
+        self.assertNotIn("Use this lure", plain(f.hint.text))
+        self.assertFalse(W.Pad(W, "PAD1"))                           # not yours yet: A does nothing
+        self.assertEqual(G.Lure()[0], "hook")
+        e.db.fishLog.total = 20
+        W.Refresh(W)
+        self.assertEqual(W.rows[2].sub.text, "Yours")
+        self.assertIn("PAD1 puts it to use", plain(f.facts.text))
+        self.assertIn("Use this lure", plain(f.hint.text))
+        e.g.ControllerCamHUD_Key_JournalPick_PAD1.scripts.OnClick()
+        self.assertEqual((G.Lure()[0], e.db.fishLog.lure), ("spinner", "spinner"))
+        self.assertEqual(W.rows[2].sub.text, "In use")
+        self.assertEqual(W.rows[1].sub.text, "Yours")
+        self.assertNotIn("Use this lure", plain(f.hint.text))
+        self.assertIn("Fish", plain(f.hint.text))                    # (the next page, by its name)
+        W.Pad(W, "PADRSHOULDER")
+        self.assertEqual(W.page, "fish")
+        self.assertIsNone(ov.PAD1)                                   # A is the game's again
+        W.Pad(W, "PADLSHOULDER")
+        self.assertEqual((W.page, f.name.text), ("tackle", "Bright spinner"))   # it opens at the lure in use
+        W.Pad(W, "PAD2")
+        self.assertIsNone(ov.PAD1)
+        e.cmd("fishgame off")                                        # the game off: the page says so
+        e.cmd("journal")
+        self.assertIn("which is off (/cchud fishgame on)", plain(f.facts.text))
+        self.assertEqual(e.errors(), [])
 
 
 class WhoWroteIt(unittest.TestCase):
@@ -10502,7 +10847,13 @@ class FishingGame(unittest.TestCase):
         return e
 
     def start(self, e, key="PAD4"):
+        """The game's button, pressed while the float is out (between casts it opens the fish journal)."""
+        out = e.ns.FishLog.cast is not None
+        if not out:
+            self.line(e, True)
         e.g["ControllerCamHUD_Key_FishStart_" + key].scripts.OnClick()
+        if not out:
+            self.line(e, False)
 
     def line(self, e, out, seconds=30):
         now = e.mock.time
@@ -10584,7 +10935,11 @@ class FishingGame(unittest.TestCase):
         e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
         e.update(0.3)
         self.assertEqual(G.state, "offered")
-        e.cmd("fishgame off")                                        # off: nothing at all
+        e.cmd("fishgame off")                                        # off: no game; the button is the journal's
+        e.update(0.3)
+        self.assertEqual(G.state, "off")
+        self.assertEqual(ov.PAD4, "CLICK ControllerCamHUD_Key_FishStart_PAD4:LeftButton")
+        e.cmd("fishjournalkey off")                                  # and with that off too: nothing at all
         e.update(0.3)
         self.assertIsNone(ov.PAD4)
         self.assertIn("off", e.cmd("fishplay"))
@@ -10598,7 +10953,11 @@ class FishingGame(unittest.TestCase):
         e = self.env(db="{ fishGame = false, fishGameOffered = true }", play=False)   # off since: stays off
         self.assertFalse(e.db.fishGame)
         e.update(0.5)
-        self.assertIsNone(e.mock.overrides.PAD4)
+        self.assertFalse(e.ns.FishGame.active)
+        self.line(e, True)
+        e.g.ControllerCamHUD_Key_FishStart_PAD4.scripts.OnClick()    # its button starts no game, float or no float:
+        self.assertEqual(e.ns.FishGame.state, "off")                 # it opens the fish journal
+        self.assertTrue(e.ns.FishJournal.frame.shown)
 
     def test_its_button_is_never_one_your_fishing_uses(self):
         e = self.env(play=False)
@@ -10897,6 +11256,125 @@ class FishingGame(unittest.TestCase):
         e.cmd("fishgame off")
         e.update(0.5)
         self.assertFalse(G.frame.shown)
+        self.assertEqual(e.errors(), [])
+
+
+    def test_between_casts_its_button_opens_the_fish_journal(self):
+        e = self.env(play=False)
+        G, F, W, ov = e.ns.FishGame, e.ns.Fishing, e.ns.FishJournal, e.mock.overrides
+        e.update(0.4)
+        key = e.g.ControllerCamHUD_Key_FishStart_PAD4
+        self.assertTrue(F.hint.back.shown)
+        self.assertEqual(plain(F.hint.back.text), "PAD4 Fish journal")    # the prompt says so, under "X to cast"
+        key.scripts.OnClick()                                        # Y, no line out: the journal
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(G.state, "offered")                         # (no game was started)
+        self.assertIsNone(ov.PAD3)                                   # while it is open X casts nothing,
+        self.assertIsNone(ov.PADLTRIGGER)                            # and no trigger is ever bound
+        self.assertIsNone(ov.PADRTRIGGER)
+        e.update(0.4)
+        self.assertIsNone(ov.PAD3)
+        key.scripts.OnClick()                                        # Y again closes it
+        self.assertFalse(W.frame.shown)
+        self.assertEqual(ov.PAD3, "SPELL Fishing")                   # and X fishes again at once
+        self.line(e, True)                                           # the float is out: the button is the game's
+        e.update(0.4)
+        key.scripts.OnClick()
+        self.assertEqual(G.state, "playing")
+        self.assertFalse(W.frame.shown)
+        self.line(e, False)
+        e.update(0.4)
+        key.scripts.OnClick()                                        # between casts again: the journal, the game kept
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(G.state, "playing")
+        key.scripts.OnClick()
+        e.cmd("fishjournalkey off")                                  # not wanted: between casts the button is the game's
+        e.update(0.4)
+        self.assertFalse(F.hint.back.shown)
+        key.scripts.OnClick()
+        self.assertFalse(W.frame.shown)
+        self.assertEqual(G.state, "away")
+        self.assertEqual(e.errors(), [])
+
+    def test_lures_are_earned_by_fishing_and_change_the_game(self):
+        e = self.env()
+        G, J = e.ns.FishGame, e.ns.FishLog
+        log = e.db.fishLog
+        yours = lambda: [k for k in G.LURES.values() if G.Unlocked(k)]
+        self.assertEqual(yours(), ["hook"])
+        self.assertFalse(G.Choose("spinner"))                        # not yours: not chosen
+        self.assertAlmostEqual(G.Bonus(), 0.6)
+        log.total = 20                                               # 20 fish landed: the bright spinner
+        self.assertEqual(yours(), ["hook", "spinner"])
+        log.fish[6291] = e.lua.table(n=1, fish=True, name="Raw Brilliant Smallfish", q=e.lua.table(size=2))
+        self.assertEqual(yours(), ["hook", "spinner", "sinker"])     # a fish of two-star Size: the lead sinker
+        log.streak = 5                                               # five in a row: the feathered fly
+        self.assertEqual(yours(), ["hook", "spinner", "sinker", "fly"])
+        count = len(e.mock.printed)
+        G.Tackle()                                                   # each is said once
+        said = list(e.mock.printed.values())[count:]
+        self.assertEqual(len(said), 3)
+        self.assertIn("A new lure for the fishing game: Bright spinner. Choose it on the Tackle page", said[0])
+        G.Tackle()
+        self.assertEqual(len(e.mock.printed), count + 3)
+        self.line(e, True)
+        e.update(0.5)
+        band = G.frame.band
+        self.assertAlmostEqual(band.width, 2 * 0.16 * 240)           # the plain hook: the game as it was
+        self.assertTrue(G.Choose("spinner"))                         # the spinner reaches further and pays less
+        self.assertAlmostEqual(G.Bonus(), 0.3)
+        G.y, G.s, G.goal, G.sv, G.v = 0.2, 0.4, 0.4, 0, 0
+        G.Draw(G, e.mock.time, 0)
+        self.assertAlmostEqual(band.width, 2 * 0.16 * 1.35 * 240)
+        self.assertTrue(G.near)                                      # a fish that far off is beside it,
+        self.assertTrue(G.Choose("hook"))
+        G.Draw(G, e.mock.time, 0)
+        self.assertFalse(G.near)                                     # and not beside a plain hook
+        self.assertTrue(G.Choose("sinker"))                          # the sinker: less reach, more weight, a slow start
+        self.assertAlmostEqual(G.Bonus(), 0.9)
+        G.Draw(G, e.mock.time, 0)
+        self.assertAlmostEqual(band.width, 2 * 0.16 * 0.8 * 240)
+        e.mock.keysDown.PADLTRIGGER = True
+        G.y, G.v = 0.2, 0
+        G.Step(G, 0.1)
+        heavy = G.v
+        G.Choose("hook")
+        G.y, G.v = 0.2, 0
+        G.Step(G, 0.1)
+        self.assertAlmostEqual(heavy, G.v * 0.7)
+        G.Choose("fly")                                              # the fly: a quicker fish, a fight that counts for more
+        m, play = G.Take(G)
+        self.assertEqual((play.fight, play.marks, play.lure), (1.35, 1, "fly"))
+        G.Choose("spinner")
+        self.assertEqual(G.Take(G)[1].marks, 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_line_is_remembered_for_the_catchs_stars(self):
+        e = self.env()
+        G, J = e.ns.FishGame, e.ns.FishLog
+        J.random = lambda: 0.5
+        self.line(e, True)
+        e.mock.keysDown.PADLTRIGGER = False
+        G.y, G.s, G.goal = 0, 0.9, 0.9                               # the lure lies at the near end, the fish far off
+        e.update(4)
+        self.assertGreater(G.out, 3.5)
+        self.assertLess(G.beside, 1.5)
+        G.out, G.beside = 10, 8                                      # (say it was played well)
+        self.land(e)
+        q = e.db.fishLog.fish[6291].q
+        self.assertEqual((q.fight, q.cond), (3, 1))                  # beside it most of the time; the first in a row
+        self.assertEqual((G.out, G.beside), (0, 0))                  # the next line starts afresh
+        for _ in range(2):
+            self.line(e, True)
+            e.update(1)
+            self.land(e)
+        self.assertEqual(q.cond, 2)                                  # three in a row: two stars of Condition
+        self.assertEqual(q.fight, 3)                                 # (the best is kept)
+        self.start(e)                                                # put away: a catch is plain again
+        self.assertEqual(G.state, "away")
+        self.line(e, True)
+        e.update(1)
+        self.assertIsNone(G.Take(G)[1])
         self.assertEqual(e.errors(), [])
 
 
@@ -11590,6 +12068,155 @@ class Family(unittest.TestCase):
         self.assertIn("## OptionalDeps: ControllerCam", toc)
 
 
+class Motion(unittest.TestCase):
+    """The curves and the one fade the HUD's animations share (Motion.lua)."""
+
+    def frame(self, e, shown=True):
+        f = e.g.CreateFrame("Frame")
+        if not shown:
+            f.Hide(f)
+        return f
+
+    def test_the_curves(self):
+        e = Env()
+        ns = e.ns
+        for name in ("Out2", "Out3", "Smooth"):
+            ease = ns.Ease[name]
+            self.assertEqual((ease(0), ease(1), ease(-1), ease(2)), (0, 1, 0, 1), name)   # held at the ends
+            self.assertLess(ease(0.25), ease(0.5), name)
+        self.assertGreater(ns.Ease.Out2(0.5), 0.5)                   # quick, then settling
+        self.assertAlmostEqual(ns.Ease.Smooth(0.5), 0.5)
+        self.assertEqual((ns.Clamp01(-0.2), ns.Clamp01(0.3), ns.Clamp01(7)), (0, 0.3, 1))
+        one = ns.Approach(0, 10, 0.1, 6)                             # the same way there at any frame rate
+        two = ns.Approach(ns.Approach(0, 10, 0.05, 6), 10, 0.05, 6)
+        self.assertAlmostEqual(one, two, 6)
+        self.assertEqual(ns.Approach(9.9995, 10, 0.01, 6), 10)       # and there, once it is as good as there
+        env = lambda t: ns.Envelope(t, 0.2, 1, 0.4)
+        self.assertEqual((env(-0.1), env(0), env(0.1), env(0.6)), (None, 0, 0.5, 1))
+        self.assertAlmostEqual(env(1.4), 0.5)
+        self.assertIsNone(env(1.6))
+        self.assertEqual(e.errors(), [])
+
+    def test_pulses_and_shakes_hold_still_with_reduce_animations(self):
+        e = Env()
+        ns = e.ns
+        beat = {round(ns.Pulse(t / 10, 7, 0.2, 0.8), 3) for t in range(10)}
+        self.assertGreater(len(beat), 5)
+        self.assertTrue(all(0.2 <= v <= 0.8 for v in beat))
+        self.assertNotEqual(ns.Shake(0.02, 4, 70, 0.25), 0)
+        self.assertEqual(ns.Shake(0.3, 4, 70, 0.25), 0)              # over
+        e.cmd("reducemotion on")
+        self.assertEqual({ns.Pulse(t / 10, 7, 0.2, 0.8) for t in range(10)}, {0.5})
+        self.assertEqual(ns.Shake(0.02, 4, 70, 0.25), 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_frame_fades_in_and_out_and_is_hidden_whole(self):
+        e = Env()
+        ns, M = e.ns, e.ns.Motion
+        f = self.frame(e, shown=False)
+        ns.FadeIn(f, 0.2)
+        self.assertTrue(f.shown)
+        self.assertEqual(f.alpha, 0)                                 # from nothing,
+        self.assertEqual(ns.Fading(f), "in")
+        e.update(0.1)
+        self.assertGreater(f.alpha, 0.5)                             # quick at first,
+        self.assertLess(f.alpha, 1)
+        e.update(0.15)
+        self.assertEqual(f.alpha, 1)                                 # and there
+        self.assertIsNone(ns.Fading(f))
+        self.assertIsNone(M.driver.scripts.OnUpdate)                 # nothing fading: nothing runs
+        told = []
+        ns.FadeOut(f, 0.2, lambda frame: told.append(e.same(frame, f)))
+        self.assertTrue(f.shown)
+        e.update(0.1)
+        self.assertLess(f.alpha, 0.5)
+        self.assertEqual(told, [])
+        e.update(0.15)
+        self.assertFalse(f.shown)                                    # out, then hidden,
+        self.assertEqual(f.alpha, 1)                                 # at the strength it rests at
+        self.assertEqual(told, [True])
+        f.Show(f)                                                    # so a plain Show finds it whole
+        self.assertEqual(f.alpha, 1)
+        ns.FadeOut(self.frame(e, shown=False), 0.2, lambda frame: told.append("hidden already"))
+        self.assertEqual(told[-1], "hidden already")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_second_fade_takes_over_where_the_first_had_got_to(self):
+        e = Env()
+        ns = e.ns
+        f = self.frame(e)
+        ns.FadeOut(f, 0.4)
+        e.update(0.1)
+        partway = f.alpha
+        self.assertLess(partway, 1)
+        ns.FadeIn(f, 0.4)                                            # opened again while it was closing:
+        self.assertAlmostEqual(f.alpha, partway)                     # no snap,
+        self.assertEqual(ns.Fading(f), "in")
+        e.update(0.25)                                               # and the less time for the less way
+        self.assertEqual(f.alpha, 1)
+        self.assertTrue(f.shown)
+        ns.FadeIn(f, 0.4)                                            # there already: nothing to do
+        self.assertIsNone(ns.Fading(f))
+        ns.FadeTo(f, 0.5, 0.2)                                       # to a strength between, and it stays shown
+        e.update(0.3)
+        self.assertEqual(f.alpha, 0.5)
+        self.assertTrue(f.shown)
+        ns.FadeOut(f, 0.2)
+        e.update(0.3)
+        self.assertEqual(f.alpha, 0.5)                               # hidden at the strength it had
+        ns.FadeOut(f, 0.2)
+        f.Show(f)
+        ns.FadeOut(f, 0.2)
+        ns.FadeStop(f)                                               # left where it is
+        e.update(0.3)
+        self.assertTrue(f.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_fades_run_with_reduce_animations_and_carry_a_frames_model(self):
+        e = Env()
+        ns = e.ns
+        e.cmd("reducemotion on")
+        f = self.frame(e, shown=False)
+        seen = []
+        f.OnFade = lambda frame, a: seen.append(a)                   # (a 3D model keeps its own alpha)
+        ns.FadeIn(f, 0.2)
+        e.update(0.1)
+        self.assertGreater(f.alpha, 0)
+        self.assertLess(f.alpha, 1)                                  # a fade moves nothing: it still runs
+        e.update(0.2)
+        self.assertEqual(seen[-1], 1)
+        self.assertGreater(len(seen), 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tween(self):
+        e = Env()
+        ns = e.ns
+        got, ended = [], []
+        w = ns.Tween(0.2, lambda k: got.append(k), lambda: ended.append(True))
+        self.assertEqual(got, [0])
+        e.update(0.1)
+        self.assertTrue(0 < got[-1] < 1)
+        self.assertTrue(w.Running(w))
+        e.update(0.15)
+        self.assertEqual(got[-1], 1)
+        self.assertEqual(ended, [True])
+        self.assertFalse(w.Running(w))
+        self.assertIsNone(ns.Motion.driver.scripts.OnUpdate)
+        got2 = []
+        w = ns.Tween(1, lambda k: got2.append(k))
+        e.update(0.1)
+        w.Finish(w)                                                  # taken to its end now,
+        self.assertEqual(got2[-1], 1)
+        n = len(got2)
+        e.update(0.2)
+        self.assertEqual(len(got2), n)                               # and done with
+        w = ns.Tween(1, lambda k: got2.append(k))
+        w.Cancel(w)                                                  # or left where it is
+        e.update(0.2)
+        self.assertEqual(len(got2), n + 1)
+        self.assertEqual(e.errors(), [])
+
+
 class ServiceIcons(unittest.TestCase):
     def test_vendors_and_smiths_wear_their_icon(self):
         e = Env()
@@ -11866,6 +12493,20 @@ class Bloom(unittest.TestCase):
         e.update(1)
         v = e.ns.Bloom.frames[e.frames.target]
         self.assertTrue(v is None or not v.top.shown)
+
+    def test_with_reduce_animations_the_vines_do_not_sway(self):
+        e = Env()
+        self.friend(e)
+        e.mock.spellNames = e.lua.table_from({774: "Rejuvenation"})
+        e.mock.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 774)
+        e.update(1.5)
+        v = e.ns.Bloom.frames[e.frames.target]
+        sway = {round(v.top.alpha, 3) for _ in range(6) if e.update(0.1) is None}
+        self.assertGreater(len(sway), 2)
+        e.cmd("reducemotion on")
+        still = {round(v.top.alpha, 3) for _ in range(6) if e.update(0.1) is None}
+        self.assertEqual(still, {0.8})
+        self.assertEqual(e.errors(), [])
 
 
 class OneFont(unittest.TestCase):
@@ -12572,6 +13213,24 @@ class Wards(unittest.TestCase):
         self.assertFalse(v.glow.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_with_reduce_animations_the_ward_only_fades(self):
+        e = Env()
+        e.cmd("reducemotion on")
+        self.friend(e)
+        e.mock.spellNames = e.lua.table_from({17: "Power Word: Shield"})
+        e.mock.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 17)
+        e.update(0.1)
+        v = e.ns.Ward.frames[e.frames.target]
+        self.assertGreater(v.flare, 0.5)                             # it lands with its light,
+        self.assertEqual(v.glow.points[1][4], -10)                   # which does not reach out
+        e.update(1.5)
+        seen = set()
+        for _ in range(8):
+            e.update(0.1)
+            seen.add(round(v.glow.alpha, 3))
+        self.assertEqual(len(seen), 1)                               # and settled, it does not breathe
+        self.assertEqual(e.errors(), [])
+
 
 class PartySecrets(unittest.TestCase):
     def test_secret_range_and_status_do_not_break_the_party_frames(self):
@@ -12733,7 +13392,10 @@ class Moments(unittest.TestCase):
         e.update(1.4)
         M.Show(M, 300, "Judgement + Melee", "holy", None, 2)
         e.update(0.05)
-        self.assertEqual(len(M.entries), 1)
+        self.assertEqual(len(M.entries), 2)                         # (the one before fades out under it,
+        self.assertLess(M.entries[2].f.alpha, 1)
+        e.update(0.3)
+        self.assertEqual(len(M.entries), 1)                         # quickly)
         self.assertEqual(M.entries[1].f.points[1][1], "TOP")
         self.assertEqual(M.entries[1].f.points[1][4], 0)
         self.assertEqual(e.errors(), [])
@@ -12893,6 +13555,75 @@ class Moments(unittest.TestCase):
         e = self.env()
         e.cmd("momenttest")
         self.assertIsNotNone(e.ns.Moments.live)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_effects_level_sets_how_hard_a_moment_lands(self):
+        e = self.env()
+        M = e.ns.Moments
+        size = lambda: M.entries[1].f.number.fontSize
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        full = size()                                               # Full: it slams in from far,
+        e.update(0.5)
+        rest = size()
+        breath = {size() for _ in range(10) if e.update(0.05) is None}
+        self.assertGreater(len(breath), 1)                          # and breathes while it holds
+        e.update(4)
+        e.cmd("effects 2")                                          # Subtle: from nearer,
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        self.assertLess(size(), full)
+        self.assertGreater(size(), rest * 1.3)
+        e.update(0.5)
+        held = {size() for _ in range(10) if e.update(0.05) is None}
+        glow = {round(M.entries[1].f.glow.alpha, 3) for _ in range(4) if e.update(0.05) is None}
+        self.assertEqual(len(held), 1)                              # and still once it is there
+        self.assertEqual(glow, {0.3})
+        e.update(4)
+        e.cmd("effects 4")                                          # None: simply there, and it fades
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        there = size()
+        x = M.entries[1].f.points[1][4]
+        e.update(1.5)
+        self.assertEqual(size(), there)
+        self.assertEqual(M.entries[1].f.points[1][4], x)
+        self.assertLess(M.entries[1].f.alpha, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_a_moments_glow_does_not_beat(self):
+        e = self.env()
+        M = e.ns.Moments
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        e.update(0.3)
+        beat = {round(M.entries[1].f.glow.alpha, 3) for _ in range(8) if e.update(0.05) is None}
+        self.assertGreater(len(beat), 2)
+        e.update(4)
+        e.cmd("reducemotion on")
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        e.update(0.3)
+        still = {round(M.entries[1].f.glow.alpha, 3) for _ in range(8) if e.update(0.05) is None}
+        self.assertEqual(still, {0.3})
+        self.assertEqual(e.errors(), [])
+
+    def test_another_crit_joining_a_held_moment_makes_it_jump(self):
+        e = self.env()
+        M = e.ns.Moments
+        size = lambda: M.entries[1].f.number.fontSize
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        e.update(0.5)
+        rest = max(size() for _ in range(6) if e.update(0.05) is None)
+        M.Show(M, 900, "Exorcism + Melee", "holy", None, 3)         # the burst grows while it is held:
+        self.assertEqual(len(M.entries), 1)                         # the same entry,
+        e.update(0.05)
+        self.assertGreater(size(), rest)                            # with a small jump,
+        e.update(0.4)
+        self.assertLessEqual(size(), rest)                          # settled again
+        e.update(4)
+        e.cmd("reducemotion on")
+        M.Show(M, 512, "Exorcism + Melee", "holy", None, 2)
+        e.update(0.5)
+        still = size()
+        M.Show(M, 900, "Exorcism + Melee", "holy", None, 3)
+        e.update(0.05)
+        self.assertEqual(size(), still)                             # not with Reduce animations
         self.assertEqual(e.errors(), [])
 
 
@@ -13848,14 +14579,17 @@ class CooldownCallouts(unittest.TestCase):
         v = e.frames.vertical.visual
         v.cx, v.cy = 300, 380                                        # the bars, left of the middle (512, 384)
         e.update(0.1)
+        RC.Place()                                                   # (placed while a row is up, or when asked)
         self.assertAlmostEqual(RC.x, 212 * RC.MIRROR)                # across from them, a little nearer
         self.assertLess(RC.x, 212)
         self.assertLess(RC.y, 0)                                     # their lower half
         v.cx = 250                                                   # the bars move (following the camera)
         e.update(0.1)
+        RC.Place()
         self.assertAlmostEqual(RC.x, 262 * RC.MIRROR)
         e.cmd("vertical off")
         e.update(0.1)
+        RC.Place()
         self.assertEqual((RC.x, RC.y), (150, -40))                   # without them: right of your character
         self.assertEqual(e.errors(), [])
 
@@ -13865,6 +14599,7 @@ class CooldownCallouts(unittest.TestCase):
         v = e.frames.vertical.visual
         v.cx, v.cy = 300, 380
         e.update(0.1)
+        RC.Place()                                                   # (placed while a row is up, or when asked)
         x0, y0 = RC.x, RC.y
         e.cmd("unlock")
         g = RC.grip
@@ -13899,6 +14634,95 @@ class CooldownCallouts(unittest.TestCase):
         self.cool(e, "Holy Strike", 6)
         e.update(6)
         self.assertEqual(RC.shown, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_nothing_is_placed_while_nothing_is_called_out(self):
+        # the holder follows the bars only while a row is up, and the game's queue setting is asked once a
+        # frame at most, however many abilities are cooling down
+        e = self.env()
+        RC = e.ns.Numbers.Soon
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        placed = count(RC.holder, "SetPoint")
+        e.update(1)
+        self.assertEqual(placed[1], 0)
+        asked = e.lua.eval("""function()
+            local n, was = { 0 }, GetCVar
+            GetCVar = function(name, ...)
+                if name == "SpellQueueWindow" then n[1] = n[1] + 1 end
+                if was then return was(name, ...) end
+            end
+            return n
+        end""")()
+        self.cool(e, "Judgement", 8)
+        self.cool(e, "Holy Strike", 8)
+        e.update(1)                                                  # 20 frames, both still far off
+        self.assertLessEqual(asked[1], 21)
+        self.assertEqual(placed[1], 0)
+        e.update(6)                                                  # their rows are up: placed with the bars
+        self.assertEqual(len(RC.live), 2)
+        self.assertGreater(placed[1], 5)
+        self.assertEqual(e.errors(), [])
+
+    def test_hidden_rows_are_dressed_once_and_their_flames_take_three_calls(self):
+        # in a fight every hidden buff has a row the game sorts out; what a row says and where it stands is set
+        # when it becomes another spell's row, not ten times a second
+        e = self.env()
+        S = e.ns.Stacks
+        e.mock.state.combat = True
+        e.g.C_Spell.GetSpellTexture = lambda id: 135000 if id == 1311703 else None
+        e.lua.execute("""
+            local b = CreateFrame("Frame", nil, UIParent)
+            b.Icon = b:CreateTexture()
+            b.buttonInfo = { texture = 1, count = 3 }
+            b:Show()
+            BuffFrame = BuffFrame or CreateFrame("Frame", "BuffFrame", UIParent)
+            BuffFrame.auraFrames = { b }
+        """)
+        info = e.g.BuffFrame.auraFrames[1].buttonInfo
+        info.texture, info.count = e.mock.secret(), e.mock.secret()
+        e.update(0.5)
+        r = [x for x in S.sieve.values() if x.shown][0]
+        self.assertEqual(r.text.text, "Echo of Command")
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        said, moved, handed = count(r.text, "SetText"), count(r, "SetPoint"), count(r.count, "SetValue")
+        e.update(1)
+        self.assertEqual((said[1], moved[1]), (0, 0))                # dressed once,
+        self.assertGreaterEqual(handed[1], 9)                        # the hidden numbers handed over every time
+        self.assertTrue(r.fire.burning)                              # (it burns, seen or not)
+        flame = r.fire.live[1]
+        self.assertEqual(len(flame.points), 1)                       # a flame: one point, moved,
+        self.assertEqual(flame.alpha, 1)                             # its strength in its colour
+        self.assertTrue(0 <= flame.vcolor[4] <= 0.75)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fire_that_is_out_does_nothing_and_measures_its_words_now_and_then(self):
+        e = self.env()
+        S = e.ns.Stacks
+        host = e.g.CreateFrame("Frame")
+        text = e.ns.FontString(host, 12, "LEFT")
+        e.lua.execute("MEASURED = 0")
+        text.GetStringWidth = e.lua.eval("function() MEASURED = MEASURED + 1; return 90 end")
+        fire = S.Fire(host, host, text, 0, 0)
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        lit = count(fire.glow, "SetAlpha")
+        for _ in range(10):
+            e.mock.advance(0.05)
+            S.FireTick(fire, 0.05, e.mock.time, False)
+        self.assertEqual((e.g.MEASURED, lit[1]), (0, 0))             # out: nothing asked, nothing set
+        placed = count(fire.glow, "SetPoint")
+        for _ in range(10):
+            e.mock.advance(0.05)
+            S.FireTick(fire, 0.05, e.mock.time, True)
+        self.assertEqual(e.g.MEASURED, 1)                            # burning: its words measured once,
+        self.assertEqual(placed[1], 1)                               # its glow placed once,
+        self.assertEqual(lit[1], 10)                                 # and only its strength set each frame
+        S.FireWords(fire)                                            # other words: measured again
+        S.FireTick(fire, 0.05, e.mock.time, True)
+        self.assertEqual(e.g.MEASURED, 2)
+        for _ in range(int(S.FIRE_WIDE / 0.05) + 2):                 # and again now and then (the text size)
+            e.mock.advance(0.05)
+            S.FireTick(fire, 0.05, e.mock.time, True)
+        self.assertEqual(e.g.MEASURED, 3)
         self.assertEqual(e.errors(), [])
 
 
@@ -15402,6 +16226,37 @@ class MarketPanel(SellWhenUnsure, unittest.TestCase):
         self.assertFalse(v.tapeLabel.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_new_prices_do_not_send_a_running_tape_back_to_its_start(self):
+        e = self.env()
+        T, now, today = e.lua.table, e.g.time(), e.ns.Market.Today()
+
+        def price(p):                                                # Mageweave Cloth, a busy market, at p today
+            e.mock["items"][4338] = T(id=4338, name="Mageweave Cloth", quality=1, price=1, stack=20)
+            e.db.auctionHistory[4338] = e.lua.table_from([T(d=today - 1, p=1000), T(d=today, p=p)])
+            e.db.auction[4338] = T(p=p, t=now, n=25, q=25)
+            P.tapeKey = None
+            P.Refresh(P)
+
+        P = self.house(e)
+        e.g.ControllerCamHUD_Market()
+        tape = P.view.tape
+        e.lua.eval("""function(tape)                                -- (more prices than the tape has room for)
+            tape.one.GetStringWidth = function() return 900 end
+            tape.GetWidth = function() return 300 end
+        end""")(tape)
+        price(1500)
+        self.assertTrue(tape.running)
+        self.assertEqual(tape.text.points[1][4], 0)                  # from its start, the first time
+        e.update(2)
+        x = tape.text.points[1][4]
+        self.assertAlmostEqual(x, -2 * P.TAPE_SPEED, delta=3)        # it has run on,
+        price(1700)                                                  # the prices are read again:
+        self.assertIn("17s", plain(tape.text.text))
+        self.assertAlmostEqual(tape.text.points[1][4], x, 3)         # the new ones run on from the same place
+        e.update(1)
+        self.assertLess(tape.text.points[1][4], x)
+        self.assertEqual(e.errors(), [])
+
     def test_the_broker_says_it_in_his_own_words(self):
         e = self.env()
         e.db.sell.keep[2592] = True
@@ -15816,29 +16671,30 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         for iid, name, prices in [(2840, "Copper Bar", [100, 110, 121]), (3575, "Iron Bar", [200, 220, 242])]:
             e.mock["items"][iid] = T(id=iid, name=name, quality=1, price=10, stack=20, sub=7, **{"class": 7})
             e.db.auctionHistory[iid] = e.lua.table_from([T(d=today - 2 + i, p=p) for i, p in enumerate(prices)])
+        e.ns.Exchange.RUMOUR.odds = 0                                # (word from the road: its own tests)
+        e.ns.Exchange.STEADY = 0                                     # (and a small house's steadier step)
         return e
 
-    def test_each_house_follows_the_middle_of_its_goods(self):
+    def test_each_house_follows_the_level_of_its_goods(self):
         e = self.env()
         X = e.ns.Exchange
         X.GROW.Horde, X.GROW.Skyborne = 0, 0                         # (growth: its own test)
         X.Update()
         # metal: up a tenth on each of the last two days; the Horde's house half again as far, the Alliance's less
-        self.assertAlmostEqual(X.Price("durotar"), 100 * 1.15 * 1.15)
-        self.assertAlmostEqual(X.Price("deeprock"), 100 * 1.06 * 1.06)
+        self.assertAlmostEqual(X.Price("durotar"), 100 * 1.21 ** 1.5)
+        self.assertAlmostEqual(X.Price("deeprock"), 100 * 1.21 ** 0.6)
         self.assertAlmostEqual(X.Price("stormwind"), 100)             # cloth stood still
         self.assertAlmostEqual(X.Price("sky"), 100 * 1.1 * 1.1)       # all goods: the middle of them
         share, goods = X.Change("durotar")[:2]
-        self.assertAlmostEqual(share, 0.15)
+        self.assertAlmostEqual(share, 1.1 ** 1.5 - 1)
         self.assertEqual(goods, 2)
         self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # a price for each day before, then the bell
-        e.db.auctionHistory[2840][3].p = 2000                         # today: more prices came in (lone silly ones)
-        e.db.auctionHistory[3575][3].p = 2000
+        e.db.auctionHistory[2840][3].p = 2000                         # today: a lone silly auction of copper
         e.ns.Market.noted = (e.ns.Market.noted or 0) + 1
         X.Update()
-        self.assertAlmostEqual(X.Price("durotar"), 100 * 1.15)        # over four times their price: left out,
+        self.assertAlmostEqual(X.Price("sky"), 100 * 1.1 * 1.1)       # the middle of three goods: where it was,
         self.assertEqual(len(list(X.Closes("durotar").values())), 8)  # (the bell's price again, not a bell more)
-        self.assertEqual(X.Change("durotar")[1], 0)                    # so today it moved on nothing
+        self.assertEqual(X.Change("sky")[1], 3)                       # (cloth, copper and iron were read today)
         e.db.auctionHistory[3575][3].p = 300
         e.ns.Market.noted = e.ns.Market.noted + 1
         X.Update()
@@ -15846,6 +16702,35 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(plain(X.ShareText(0.031)), "+3.1%")
         self.assertIn("ff6fe06a", X.ShareText(0.031))                # up: green
         self.assertIn("ffff6060", X.ShareText(-0.02))                # down: red
+        self.assertEqual(e.errors(), [])
+
+    def test_a_house_cannot_sink_by_undercuts_alone(self):
+        # 2026-12-08, from the first real board: auction prices creep down by undercuts and jump back seldom, so
+        # the middle of the goods' moves was nearly always a small fall: the whole market lost three tenths in two
+        # weeks and Echo Isles six, with nothing the matter. A level comes back when its goods do.
+        e = self.env()
+        X, T, M = e.ns.Exchange, e.lua.table, e.ns.Market
+        X.GROW.Horde, X.GROW.Skyborne = 0, 0
+        goods = list(range(5001, 5010))                              # nine kinds of leather
+        for iid in goods:
+            e.mock["items"][iid] = T(id=iid, name="Hide %d" % iid, quality=1, price=10, stack=20, sub=6, **{"class": 7})
+            M.Note(iid, 1000)
+        X.Update()
+        start = X.Price("mulgore")
+        self.assertEqual(start, 100)
+        for bell in range(1, 34):                                    # each good: ten undercuts of 2%, then back up
+            e.mock.advance(7200)
+            for k, iid in enumerate(goods):
+                M.Note(iid, 1000 * 0.98 ** ((bell + k) % 11))
+            X.Update()
+        low = min(c.v for c in X.Closes("mulgore").values())
+        self.assertGreater(X.Price("mulgore"), 80)                    # (most goods fell 2% at every bell: the
+        self.assertGreater(low, 78)                                   # middle of their moves took it to 36)
+        e.mock.advance(7200)
+        for iid in goods:
+            M.Note(iid, 1000)                                        # every good back where it began:
+        X.Update()
+        self.assertAlmostEqual(X.Price("mulgore"), start)            # so is the house
         self.assertEqual(e.errors(), [])
 
     def test_trading_is_with_chits_and_the_broker_teaches(self):
@@ -15895,10 +16780,10 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         e.db.auctionHistory[2840][4] = T(d=today, p=121)
         X.Update()
         v = X.Price("deeprock")
-        self.assertAlmostEqual(e.db.exchange.chits, chits + 2 * v * 0.002)
+        self.assertAlmostEqual(e.db.exchange.chits, chits + 2 * v * X.DIVIDEND)
         self.assertIsNotNone(e.db.exchange.lessons.compound)
         X.Update(True)                                               # reckoned again: paid once a day
-        self.assertAlmostEqual(e.db.exchange.chits, chits + 2 * v * 0.002)
+        self.assertAlmostEqual(e.db.exchange.chits, chits + 2 * v * X.DIVIDEND)
         self.assertEqual(e.errors(), [])
 
     def test_hot_goods_are_only_ever_to_sell(self):
@@ -15933,7 +16818,10 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIn("DRTR", plain(v.tape.text.text))
         self.assertIn("Your account", plain(P.rows[1].name.text))
         self.assertIn("1000 chits", plain(P.panel.big.text))
-        self.assertIn("once you know the basics", plain(P.panel.facts.text))
+        facts = plain(P.panel.facts.text)
+        self.assertIn("once the Steamwheedle Cartel counts you Friendly", facts)
+        self.assertIn("Steamwheedle Cartel: Neutral  250 / 1000", facts)   # (the board's first lesson earned it)
+        self.assertIn("To begin, choose a house", plain(P.panel.why.text))   # nothing held, nothing traded yet
         a = e.g.ControllerCamHUD_Key_Market_PAD1
         y = e.g.ControllerCamHUD_Key_Market_PAD4
         b = e.g.ControllerCamHUD_Key_Market_PAD2
@@ -15941,6 +16829,7 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIn("Aldous Penhallow", plain(P.panel.best.text))
         a.scripts.OnClick(a)                                          # A: the trade sheet, buying
         self.assertEqual((P.xsheet.key, P.xsheet.how, P.xsheet.n), ("stormwind", "buy", 1))
+        self.assertEqual(plain(v.xBuy.label.text), "Confirm: 101 chits")
         self.assertIn("Trading", plain(v.status.text))
         self.assertIn("Confirm", plain(v.xBuy.label.text))
         P.Pad(P, "PADDRIGHT")                                         # the d-pad: how many
@@ -15960,11 +16849,16 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         P.Choose(P, 2)
         a.scripts.OnClick(a)                                          # on a holding the sheet sells
         self.assertEqual(P.xsheet.how, "sell")
+        self.assertIn("Gain or loss", plain(P.panel.table.text))      # what selling would win or lose you
+        for _ in range(5):                                            # never more than you hold
+            P.Pad(P, "PADDRIGHT")
+        self.assertEqual(P.xsheet.n, 2)
+        P.Pad(P, "PADDLEFT")
         y.scripts.OnClick(y)                                          # Y: the kind of trade, short before the basics
         self.assertEqual(P.xsheet.how, "short")
         self.assertFalse(v.xBuy.on)
         a.scripts.OnClick(a)
-        self.assertIn("basics", plain(v.status.text))                 # what stops it, said along the top
+        self.assertIn("counts you Friendly", plain(v.status.text))    # what stops it, said along the top
         self.assertEqual(X.Held("stormwind")[0], 2)
         b.scripts.OnClick(b)                                          # B closes the sheet
         self.assertIsNone(P.xsheet)
@@ -16092,6 +16986,16 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIsNone(out.lessons.made)
         self.assertEqual(out.read[5], "Horde")
         self.assertIsNone(out.read[6])
+        # the game around the prices: standing, the rumour, the week, what the last bell said
+        game = clean(e.lua.eval("""{ clock = 2, bell = 30, from = 100, rep = 1250, stakes = 1, wordDay = 9,
+            rumour = { key = "durotar", up = true, comes = true, bell = 30 }, ref = { [2840] = 100, x = 1 },
+            settled = { key = "nowhere", bell = 29, move = 0.06 }, week = { d = 3, worth = 900, market = 101, won = 1, n = 2 },
+            news = { bell = 30, lines = { "one", 2, "three" } } }"""))
+        self.assertEqual((game.rep, game.stakes, game.wordDay, game.ref[2840]), (1250, 1, 9, 100))
+        self.assertEqual((game.rumour.key, game.rumour.up, game.rumour.bell), ("durotar", True, 30))
+        self.assertIsNone(game.settled)
+        self.assertEqual((game.week.won, game.week.n), (1, 2))
+        self.assertEqual(list(game.news.lines.values()), ["one", "three"])   # (its words only)
 
 
 class ExchangeTrades(SellWhenUnsure, unittest.TestCase):
@@ -16135,7 +17039,7 @@ class ExchangeTrades(SellWhenUnsure, unittest.TestCase):
         X.Update()
         ok, why = X.Trade("short", "durotar", 1)
         self.assertFalse(ok)
-        self.assertIn("once you know the basics", why)
+        self.assertIn("once the Steamwheedle Cartel counts you Friendly", plain(why))
         self.unlock(e)
         self.assertTrue(X.Unlocked())
         self.assertTrue(X.Trade("short", "durotar", 2))
@@ -16149,11 +17053,13 @@ class ExchangeTrades(SellWhenUnsure, unittest.TestCase):
         self.unlock(e)
         p = X.Price("deeprock")
         chits = e.db.exchange.chits
+        cut = X.Fee("deeprock")
+        self.assertAlmostEqual(cut, 0.0095)                           # (Friendly: a twentieth off the cut)
         X.Trade("short", "deeprock", 2)
-        self.assertAlmostEqual(e.db.exchange.chits, chits - 2 * p * 0.5 - 2 * p * 0.01)   # half its worth set aside
+        self.assertAlmostEqual(e.db.exchange.chits, chits - 2 * p * 0.5 - 2 * p * cut)   # half its worth set aside
         self.assertAlmostEqual(X.ShortWorth("deeprock"), 2 * p * 0.5)
         q = X.Quote("cover", "deeprock", 2)
-        self.assertAlmostEqual(q.gain, -2 * p * 0.01)                # bought back at once: only the cut lost
+        self.assertAlmostEqual(q.gain, -2 * p * cut)                 # bought back at once: only the cut lost
         self.next_day(e, 2840, 60)                                    # metal falls by half
         self.next_day(e, 3575, 121)
         self.assertLess(X.Price("deeprock"), p)
@@ -16299,9 +17205,9 @@ class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
         self.read(e)
         self.assertEqual(self.count(X), n + 1)                        # read: one bell for the whole week
         self.assertEqual(e.db.exchange.puts[1].left, 5)
-        self.assertAlmostEqual(X.Price("durotar"), p * 1.003 ** 7)    # metal unchanged; the Horde grew a week
+        self.assertAlmostEqual(X.Price("durotar"), p * 1.0035 ** 7)    # metal unchanged; the Horde grew a week
         self.assertIsNotNone(e.db.exchange.lessons.growth)
-        self.assertIn("0.3% a day", plain(X.Temper(X.BY.durotar)))
+        self.assertIn("0.35% a day", plain(X.Temper(X.BY.durotar)))
         self.assertEqual(e.errors(), [])
 
     def test_an_alliance_house_buys_back_half_a_hard_fall(self):
@@ -16312,7 +17218,7 @@ class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
         self.read(e, copper=60, iron=120)                             # metal halves: Deeprock falls three tenths
         list_ = list(X.Closes("deeprock").values())
         before, fallen = list_[-2].v, list_[-1].v
-        self.assertAlmostEqual(fallen / before, 1 - 0.6 * (1 - 60 / 121), places=3)
+        self.assertAlmostEqual(fallen / before, (60 / 121) ** 0.6, places=3)
         self.assertNotEqual(X.Headline("deeprock"), X.BOUGHT_BACK)
         self.next_bell(e)
         self.read(e, copper=60, iron=120)                             # metal unchanged: half the fall comes back
@@ -16353,15 +17259,24 @@ class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
         X = e.ns.Exchange
         self.assertEqual(tuple(X.GapAt(500, 10, -0.2)), tuple(X.GapAt(500, 10, -0.2)))   # reloading rolls nothing
         self.assertEqual(X.GapAt(500, 10, None)[0], -0.08)            # a shell's first bell: the usual gap
-        events = [X.GapAt(b, 10, -0.08)[1] for b in range(4000)]
-        self.assertTrue(0 < events.count("raid") < 150)               # seldom, but it happens
-        self.assertTrue(0 < events.count("buyout") < 120)
-        g, gaps = -0.4, []                                            # after a raid the gap closes toward the usual
-        for b in range(1, 400):
-            g = X.GapAt(b, 11, g)[0]
-            gaps.append(g)
-        self.assertGreater(sum(gaps[:5]) / 5, -0.4)
-        self.assertTrue(-0.14 < sum(gaps[20:]) / len(gaps[20:]) < -0.04)
+        # raids and buyouts come by the day, not by the bell: ringing every bell meets no more of them
+        daily = [X.GapAt(b, 10, -0.08, 1)[1] for b in range(4000)]
+        hawk = [X.GapAt(b, 10, -0.08, 1 / 12)[1] for b in range(48000)]
+        self.assertTrue(40 < daily.count("raid") < 130)               # about 2 days in 100
+        self.assertTrue(30 < daily.count("buyout") < 100)             # about 3 in 200
+        self.assertTrue(40 < hawk.count("raid") < 130)                # the same over twelve times the bells
+        self.assertTrue(30 < hawk.count("buyout") < 100)
+        self.assertEqual(X.GapAt(daily.index("raid"), 10, -0.08, 1)[0], X.SHELL.raid)
+        for step in (1, 1 / 12):                                      # after a raid the gap closes over some days,
+            g, gaps, b = X.SHELL.raid, [], 1                                 # at the same pace however often you look
+            while b * step < 40:
+                g = X.GapAt(b, 11, g, step)[0]
+                gaps.append(g if X.GapAt(b, 11, -0.08, step)[1] is None else -0.08)
+                b += 1
+            day = round(1 / step)
+            self.assertLess(sum(gaps[:day]) / day, -0.11)             # the first day: still deep
+            late = gaps[10 * day:]
+            self.assertTrue(-0.14 < sum(late) / len(late) < -0.03, (step, sum(late) / len(late)))
         self.assertEqual(e.errors(), [])
 
     def test_a_buyout_pays_the_shells_holders_at_its_full_worth(self):
@@ -16371,8 +17286,8 @@ class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
         X.Update()
         self.assertTrue(X.Trade("buy", "slag", 3))
         i = [h.key for h in X.HOUSES.values()].index("slag") + 1
-        b = X.Bell() + 1
-        while X.GapAt(b, i, -0.08)[1] != "buyout":                    # the next bell the back room buys it out
+        b = X.Bell() + 12
+        while X.GapAt(b, i, -0.08, (b - X.Bell()) / 12)[1] != "buyout":   # the next bell the back room buys it out
             b += 1
         e.mock.advance(b * 7200 + 60 - e.g.time())
         chits = e.db.exchange.chits
@@ -16402,6 +17317,245 @@ class ExchangeMarkets(SellWhenUnsure, unittest.TestCase):
         self.assertIn("under that", facts)
         self.assertIn("Brill Reagent House", facts)
         self.assertIn("Booty Bay", facts)
+        self.assertEqual(e.errors(), [])
+
+
+class ExchangeGame(SellWhenUnsure, unittest.TestCase):
+    """1.6.18, the game around the Exchange's prices: word from the road, standing with the Steamwheedle Cartel, the
+    week's close against the Skyborne fund, a new stake for a trader wiped out, and what was wrong underneath (the
+    dice, a put's last bell, the coin worn to nothing, a back room's house with nothing to read)."""
+
+    HOUSE = MarketPanel.HOUSE
+
+    def env(self):
+        return MarketExchange.env(self)
+
+    next_bell = ExchangeMarkets.next_bell
+    read = ExchangeMarkets.read
+
+    def unlock(self, e):
+        for k in ["index", "risk", "spread", "fees"]:
+            e.ns.Exchange.Learn(k)
+
+    def news(self, X):
+        return " | ".join(plain(line) for line in X.News().values())
+
+    def test_the_dice_give_each_draw_its_own_number(self):
+        # 2026-12-08: two draws of one bell were the same number a fixed step apart, so good word always came
+        # true and bad word never did, and a pump's size followed from the roll that made it a pump
+        e = self.env()
+        X = e.ns.Exchange
+        X.RUMOUR.odds = 0.7
+        self.assertEqual(X.Roll(77, 4), X.Roll(77, 4))                # reloading rolls nothing new
+        a = [X.Roll(b, 4) for b in range(3000)]
+        b = [X.Roll(b, 5) for b in range(3000)]
+        for rolls in (a, b):
+            self.assertAlmostEqual(sum(rolls) / 3000, 0.5, delta=0.03)
+            self.assertAlmostEqual(sum(r < 0.1 for r in rolls) / 3000, 0.1, delta=0.03)
+        ma, mb = sum(a) / 3000, sum(b) / 3000
+        cov = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / 3000
+        self.assertLess(abs(cov) * 12, 0.08)                          # (a draw's own spread is 1/12)
+        told = [w for w in (X.WordOf(d) for d in range(4000)) if w]
+        self.assertAlmostEqual(len(told) / 4000, 0.7, delta=0.05)     # word on most days
+        good, bad = [w for w in told if w[1]], [w for w in told if not w[1]]
+        self.assertAlmostEqual(len(good) / len(told), 0.5, delta=0.05)
+        self.assertAlmostEqual(sum(w[2] for w in good) / len(good), 0.62, delta=0.06)   # true more often than not,
+        self.assertAlmostEqual(sum(w[2] for w in bad) / len(bad), 0.62, delta=0.06)     # good word and bad alike
+        houses = {w[0] for w in told}
+        self.assertEqual(len(houses), 8)                              # about the eight houses; never a shell or the coin
+        moves = [X.CoinMove(b)[0] for b in range(6000)]
+        self.assertLess(sum(moves) / 6000, 0.004)                     # the coin's rolls come to nothing or less
+        self.assertEqual(e.errors(), [])
+
+    def test_word_from_the_road_is_told_once_a_day_and_settles_at_the_next_bell(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.RUMOUR.odds = 1                                             # (word every day)
+        X.GROW.Horde, X.GROW.Skyborne = 0, 0
+        X.Update()
+        db = e.db.exchange
+        r = db.rumour
+        self.assertEqual(r.bell, db.bell)                             # told at the day's first bell
+        self.assertIn(r.key, list(X.WORD_KEYS.values()))
+        self.assertIn("Word from the road", self.news(X))
+        self.assertIn("Word from the road", plain(X.Headline(r.key)))   # its trader passes it on
+        X.Book()
+        self.assertIn("The bell", plain(X.Says()))                    # along the top: the bell, then the word
+        e.mock.advance(6)
+        self.assertIn("Word from the road", plain(X.Says()))
+        key, up, comes, p = r.key, r.up, r.comes, X.Price(r.key)
+        self.read(e)                                                  # the same bell: nothing settles
+        self.assertEqual(db.rumour.key, key)
+        self.next_bell(e)
+        self.read(e)                                                  # the next bell: true, or nothing
+        self.assertIsNone(db.rumour)                                  # (one word a day)
+        move = (0.07 if comes else -0.03) * (1 if up else -1)
+        self.assertAlmostEqual(X.Price(key) / p, 1 + move)
+        self.assertIn("was true" if comes else "came to nothing", self.news(X))
+        self.assertIn("was true" if comes else "came to nothing", plain(X.Headline(key)))
+        self.assertIsNotNone(db.lessons.rumour)
+        self.assertIn("buy the rumour", plain(X.LessonText(X.LESSON.rumour)))
+        e.mock.advance(86400)
+        self.read(e)                                                  # a new day: new word
+        self.assertEqual(db.rumour.bell, db.bell)
+        self.assertEqual(e.errors(), [])
+
+    def test_standing_with_the_cartel_opens_the_advanced_trades_and_lowers_the_cut(self):
+        e = self.env()
+        X = e.ns.Exchange
+        e.lua.execute('FACTION_STANDING_LABEL5 = "Freundlich"')     # (the game's own name for the rank)
+        X.Update()
+        db = e.db.exchange
+        self.assertEqual((X.Standing()[0], db.rep), (1, 0))
+        self.assertAlmostEqual(X.Fee("sky"), 0.01)
+        self.assertFalse(X.Unlocked())
+        self.unlock(e)                                                # four lessons: 1,000 points
+        self.assertEqual(X.Standing()[0], 2)
+        self.assertTrue(X.Unlocked())
+        self.assertAlmostEqual(X.Fee("sky"), 0.0095)                  # a twentieth off, as a merchant's prices fall
+        self.assertAlmostEqual(X.Fee("slag"), 0.0285)
+        self.assertIsNotNone(db.lessons.credit)
+        self.assertIn("counts you Freundlich", plain(X.Says()))
+        self.assertIn("0.95%", plain(X.Says()))
+        self.assertEqual(db.rep, 5 * 250)                             # (its own lesson counts too)
+        X.Trade("buy", "sky", 1)
+
+        def lessons():
+            return len(list(db.lessons.keys()))
+
+        e.mock.advance(86400)
+        self.read(e)                                                  # a new day's bell, something held
+        self.assertEqual(db.rep, lessons() * 250 + 75)                # (every lesson, and the day)
+        self.next_bell(e)
+        self.read(e)
+        self.assertEqual(db.rep, lessons() * 250 + 75)                # once a day, however many bells
+        db.rep = 12000
+        self.assertEqual(X.Standing()[0], 5)
+        self.assertAlmostEqual(X.Fee("sky"), 0.008)
+        # kept before 1.6.18: standing as its lessons would have earned
+        e.db.exchange = e.lua.eval('{ chits = 500, held = {}, closes = {}, lessons = { risk = 1, index = 1, growth = 2 }, read = {}, clock = 2 }')
+        self.assertEqual(X.DB().rep, 750)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_week_closes_you_against_the_skyborne_fund(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        self.assertEqual((db.week.won, db.week.n), (0, 0))
+        X.Trade("buy", "durotar", 5)
+        rep = db.rep
+        e.mock.advance(6 * 86400)
+        self.read(e)
+        self.assertEqual(db.week.n, 0)                                # six days: not yet
+        e.mock.advance(86400)
+        self.read(e, copper=242, iron=484)                            # metal doubled: Durotar far ahead of the fund
+        self.assertEqual((db.week.won, db.week.n), (1, 1))
+        self.assertIn("The week closed: you +", self.news(X))
+        self.assertGreaterEqual(db.rep, rep + 500)
+        X.Trade("sell", "durotar", 5)                                 # into the fund itself, but for the cuts
+        X.Trade("buy", "sky", 3)
+        e.mock.advance(7 * 86400)
+        self.read(e, copper=266, iron=532)                            # the market up a tenth: behind it
+        self.assertEqual((db.week.won, db.week.n), (1, 2))
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        self.assertIn("Weeks closed ahead of the Skyborne fund: 1 of 2", plain(P.panel.facts.text))
+        self.assertIn("The week closed", plain(P.panel.why.text))     # what the last bell brought, on your account
+        self.assertEqual(e.errors(), [])
+
+    def test_a_trader_wiped_out_is_staked_again(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        X.Trade("buy", "mrgl", 2)
+        db.chits = 3                                                  # all but gone
+        X.Update(True)
+        self.assertEqual(db.chits, 1000)
+        self.assertIsNone(db.held.mrgl)
+        self.assertEqual(db.stakes, 1)
+        self.assertIsNotNone(db.lessons.ruin)
+        self.assertIn("staked you again", plain(X.Says()))
+        self.assertEqual(X.Score()[0], 0)                             # the score starts over
+        X.Update(True)
+        self.assertEqual(db.stakes, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_put_runs_out_at_its_last_bells_own_prices(self):
+        # (until 1.6.18 it ran out at the prices of the bell before: its sixth bell never counted)
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        self.unlock(e)
+        strike = X.Price("durotar")
+        self.assertTrue(X.Trade("put", "durotar", 2))
+        for _ in range(5):
+            self.next_bell(e)
+            self.read(e)
+        self.assertEqual(e.db.exchange.puts[1].left, 1)
+        chits = e.db.exchange.chits
+        self.next_bell(e)
+        self.read(e, copper=60, iron=120)                             # its last bell: metal halves
+        self.assertEqual(len(list(e.db.exchange.puts.values())), 0)
+        self.assertAlmostEqual(e.db.exchange.chits - chits, 2 * (strike - X.Price("durotar")), delta=1.5)
+        self.assertGreater(e.db.exchange.chits - chits, 50)
+        self.assertIn("ran out and paid", self.news(X))
+        self.assertIsNone(e.db.exchange.lessons.decay)
+        self.assertEqual(X.Sounds()[2], 120)                          # the bell, and coins
+        self.assertEqual(len(list(X.Sounds().values())), 0)           # once
+        self.assertEqual(e.errors(), [])
+
+    def test_mrglcoin_worn_to_nothing_is_started_again(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        X.Trade("buy", "mrgl", 40)
+        coin = list(db.closes.mrgl.values())
+        coin[-1].v = 0.5                                              # a rug or two later
+        worth = X.Worth()
+        self.next_bell(e)
+        self.read(e)
+        last = list(db.closes.mrgl.values())[-1]
+        self.assertEqual((last.e, last.v), ("relaunch", 10))
+        self.assertEqual(db.held.mrgl.n, 2)                           # 40 at a half: 2 at ten, the same worth
+        self.assertAlmostEqual(X.Worth(), worth, delta=1)
+        self.assertIn("counted over into 2", self.news(X))
+        self.assertIn("starts again", plain(X.Headline("mrgl")))
+        self.assertEqual(e.errors(), [])
+
+    def test_at_a_back_rooms_house_being_there_rings_the_bell(self):
+        # (a neutral auction house may have nothing up to read: the shells could never be traded there)
+        e = self.env()
+        X = e.ns.Exchange
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1446 end")   # Tanaris: Gadgetzan
+        X.Update()
+        n = len(list(X.Closes("sky").values()))
+        self.next_bell(e)
+        X.Update()
+        self.assertTrue(X.Stale())
+        X.NoteHouse()                                                 # the house opened, nothing read
+        X.Update()
+        self.assertFalse(X.Stale())
+        self.assertEqual(len(list(X.Closes("sky").values())), n + 1)
+        self.assertTrue(X.Trade("buy", "slag", 1))
+        e.lua.execute("C_Map.GetBestMapForUnit = function() return 1411 end")   # Durotar: the house must be read
+        self.next_bell(e)
+        X.NoteHouse()
+        X.Update()
+        self.assertTrue(X.Stale())
+        self.assertEqual(e.errors(), [])
+
+    def test_a_house_of_few_goods_takes_a_smaller_step(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.STEADY = 60
+        X.GROW.Horde, X.GROW.Skyborne = 0, 0
+        X.Update()
+        self.assertAlmostEqual(X.Price("durotar"), 100 * 1.21 ** (1.5 * 2 / 62))   # two goods of sixty-two
+        self.assertAlmostEqual(X.Price("sky"), 100 * 1.21 ** (3 / 63))
         self.assertEqual(e.errors(), [])
 
 
@@ -18241,6 +19395,23 @@ class Reactions(unittest.TestCase):
         e.update(2)
         self.assertEqual(f.combatGlow.alpha, 0)
 
+    def test_with_reduce_animations_low_health_and_combat_glow_steadily(self):
+        e = Env()
+        e.cmd("reducemotion on")
+        self.hit(e, 200)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        e.update(1.5)
+        f = e.frames.player
+        low, warm = set(), set()
+        for _ in range(12):
+            e.update(0.05)
+            low.add(round(f.glow.alpha, 2))
+            warm.add(round(f.combatGlow.alpha, 2))
+        self.assertEqual(low, {0.8})                                 # lit: you are low, and it does not beat
+        self.assertEqual(warm, {0.5})
+        self.assertEqual(e.errors(), [])
+
 
 class Demo(unittest.TestCase):
     def test_demo_plays_a_fight_and_gives_the_frames_back(self):
@@ -19828,6 +20999,20 @@ class LongFrames(unittest.TestCase):
         self.assertEqual(R.redraws, n + 1)                                   # done once it is closed
         self.assertEqual(e.errors(), [])
 
+    def test_the_report_says_which_handlers_took_the_time(self):
+        e = Env()
+        slow = e.lua.eval("function(mock, ns) return ns.Protect(function() mock.clockMs = mock.clockMs + 60 end) end")(e.mock, e.ns)
+        for _ in range(3):
+            slow()
+        lines, total = e.ns.SpentMost(5)
+        lines = list(lines.values())
+        self.assertEqual(total, 180)
+        self.assertIn("180 ms in", lines[0])                         # (handlers asked for on one line count together)
+        self.assertIn("60.0 ms at most", lines[0])
+        self.assertIn("100% of the HUD's time", lines[0])
+        self.assertTrue(any(r.startswith("time ") for r in e.ns.Debug.Slow().values()))
+        self.assertEqual(e.errors(), [])
+
 
 class OtherFaction(unittest.TestCase):
     """A player of the other faction is plain to see: the faction's badge, and the name blue or red."""
@@ -19971,13 +21156,34 @@ class BreathBar(unittest.TestCase):
         self.assertGreater(c[1], c[3])                               # red now
         self.assertTrue(any(b.born for b in B.bubbles.values()))     # bubbles rising
         e.mock.fire("MIRROR_TIMER_STOP", "BREATH")
-        self.assertFalse(B.frame.shown)
         self.assertEqual(g.MirrorTimer1.alpha, 1)                    # the game's own as it was
+        self.assertTrue(B.frame.shown)                               # ours fades out
+        e.update(B.FADE + 0.1)
+        self.assertFalse(B.frame.shown)
+        self.assertFalse(any(b.born for b in B.bubbles.values()))
         e.cmd("vertical off")
         e.mock.fire("MIRROR_TIMER_START", "BREATH", 60000, 60000, -1, 0, "Breath")
         self.assertIn(B.where, ("player", "top"))
         e.cmd("breath off")
         self.assertFalse(B.frame.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_bar_fades_in_as_you_go_under(self):
+        e = Env()
+        B = e.ns.Breath
+        e.mock.fire("MIRROR_TIMER_START", "BREATH", 60000, 60000, -1, 0, "Breath")
+        self.assertTrue(B.frame.shown)
+        self.assertEqual(B.frame.alpha, 0)
+        e.update(0.1)
+        self.assertTrue(0 < B.frame.alpha < 1)
+        e.update(B.FADE)
+        self.assertEqual(B.frame.alpha, 1)
+        e.mock.fire("MIRROR_TIMER_STOP", "BREATH")                   # up for air and under again at once:
+        e.update(0.1)
+        e.mock.fire("MIRROR_TIMER_START", "BREATH", 60000, 60000, -1, 0, "Breath")
+        e.update(B.FADE + 0.1)
+        self.assertTrue(B.frame.shown)                               # it stays, whole
+        self.assertEqual(B.frame.alpha, 1)
         self.assertEqual(e.errors(), [])
 
 
@@ -20044,7 +21250,11 @@ class SwingTimer(unittest.TestCase):
         self.assertTrue(up.main.shown)
         e.mock.fire("PLAYER_LEAVE_COMBAT")
         e.update(0.1)
+        self.assertTrue(up.main.shown)                               # the fight is over: it fades out
+        self.assertLess(up.main.alpha, 1)
+        e.update(SW.FADE)
         self.assertFalse(up.main.shown)
+        self.assertEqual(up.main.alpha, 1)                           # (whole again for the next fight)
         self.assertEqual(e.errors(), [])
 
     def test_the_blow_going_out_flares(self):
@@ -20085,7 +21295,7 @@ class SwingTimer(unittest.TestCase):
         self.assertGreater(up.main.fill.value, 0.7)
         e.g.SWING.off = None                                         # the second weapon put away
         e.mock.fire("UNIT_INVENTORY_CHANGED", "player")
-        e.update(0.1)
+        e.update(0.1 + SW.FADE)
         self.assertFalse(up.off.shown)
         self.assertEqual(e.errors(), [])
 
@@ -20152,7 +21362,7 @@ class SwingTimer(unittest.TestCase):
         self.assertTrue(flat.main.shown)                             # the demo swings both hands
         self.assertTrue(flat.off.shown)
         e.cmd("demo")
-        e.update(0.2)
+        e.update(0.2 + SW.FADE)
         self.assertFalse(flat.main.shown)
         self.assertIn("swings taken", SW.Describe())
         self.assertEqual(e.errors(), [])
@@ -20315,6 +21525,28 @@ class SwingTimer(unittest.TestCase):
         self.hit(e)
         e.update(1.0)
         self.assertAlmostEqual(SW.bars.vertical.main.fill.value, 0.5, places=1)
+        self.assertEqual(e.errors(), [])
+
+    def test_out_of_a_fight_the_bars_are_looked_at_only_now_and_then(self):
+        e = self.env()
+        SW = e.ns.Swing
+        e.update(0.5)
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        looked = count(SW, "ReadBars")
+        e.update(2)                                                  # 40 frames, nothing going on
+        self.assertLessEqual(looked[1], 2 / SW.IDLE + 1)
+        self.assertGreaterEqual(looked[1], 2 / SW.IDLE - 2)
+        before = looked[1]
+        e.mock.fire("PLAYER_ENTER_COMBAT")                           # a swing is on: every frame from the next
+        e.update(0.5)
+        self.assertGreaterEqual(looked[1] - before, 10)
+        self.assertTrue(SW.bars.vertical.main.shown)
+        e.mock.fire("PLAYER_LEAVE_COMBAT")
+        e.update(3)                                                  # the bar has faded: idle again
+        self.assertFalse(SW.bars.vertical.main.shown)
+        before = looked[1]
+        e.update(2)
+        self.assertLessEqual(looked[1] - before, 2 / SW.IDLE + 1)
         self.assertEqual(e.errors(), [])
 
 
@@ -20875,6 +22107,28 @@ class Hydrate(unittest.TestCase):
         self.remind(mouse, 61)
         self.assertEqual(mouse.ns.Hydrate.shown, 0)
         self.assertEqual(e.errors() + off.errors() + mouse.errors(), [])
+
+    def test_a_fight_fades_the_reminder_out(self):
+        e = Env()
+        H = e.ns.Hydrate
+        self.assertTrue(H.Show("test"))
+        e.update(1.5)
+        f = e.g.ControllerCamHUD_Water
+        self.assertEqual(f.alpha, 1)
+        e.mock.state.combat = True
+        e.mock.fire("PLAYER_REGEN_DISABLED")                                  # a fight starts:
+        self.assertIsNone(H.live)
+        self.assertTrue(f.shown)                                              # not cut, a quick fade
+        e.update(0.1)
+        self.assertTrue(0 < f.alpha < 1)
+        e.update(H.GONE)
+        self.assertFalse(f.shown)
+        e.mock.state.combat = False
+        H.Show("test")                                                        # and the next one comes in whole
+        e.update(1.5)
+        self.assertTrue(f.shown)
+        self.assertEqual(f.alpha, 1)
+        self.assertEqual(e.errors(), [])
 
 
 class Recruitment(unittest.TestCase):
@@ -25464,6 +26718,28 @@ class Compass(unittest.TestCase):
         self.assertEqual(C.width, C.W)
         self.assertEqual(e.errors(), [])
 
+    def test_with_reduce_animations_marks_and_the_strip_still_fade(self):
+        def setup(e):
+            e.lua.execute(COMPASS_WORLD, e.mock)
+            e.mock.onMap[1] = e.lua.table(questID=101, x=0.5, y=0.44)
+        e = Env(setup=setup)
+        e.cmd("reducemotion on")
+        e.update(0.1)
+        early = self.mark(e, "q101").a
+        self.assertGreater(early, 0)
+        self.assertLess(early, 1)                           # coming in, not blinking in: a fade moves nothing
+        e.update(0.6)
+        C = e.ns.Compass
+        self.assertAlmostEqual(self.mark(e, "q101").a, 1, 3)
+        self.assertAlmostEqual(C.frame.alpha, 1, 3)
+        e.mock.fire("PLAYER_REGEN_DISABLED")                # a fight: the strip steps back, by a fade too
+        e.update(0.1)
+        self.assertLess(C.frame.alpha, 1)
+        self.assertGreater(C.frame.alpha, C.FIGHT)
+        e.update(0.6)
+        self.assertAlmostEqual(C.frame.alpha, C.FIGHT, 3)
+        self.assertEqual(e.errors(), [])
+
 
 class ClassShown(unittest.TestCase):
     """A player's class colour on the name, and their class icon, also where the game keeps the class secret."""
@@ -25590,10 +26866,17 @@ class PvPPlates(unittest.TestCase):
         self.assertTrue(f.shown)
         self.assertEqual(plain(f.text.text).splitlines(),
                          ["Resurrection in 15 s", "Talk to the spirit healer to be resurrected with the next wave"])
-        e.mock.fire("AREA_SPIRIT_HEALER_IN_RANGE")                    # talking to the healer: its window says it
+        e.mock.fire("AREA_SPIRIT_HEALER_IN_RANGE")                    # talking to the healer: its window says it,
+        self.assertTrue(f.shown)                                      # and ours fades out
+        e.update(0.1)
+        self.assertTrue(0 < f.alpha < 1)
+        e.update(0.3)
         self.assertFalse(f.shown)
-        e.mock.fire("AREA_SPIRIT_HEALER_OUT_OF_RANGE")                # its window closed: ours again
+        e.mock.fire("AREA_SPIRIT_HEALER_OUT_OF_RANGE")                # its window closed: ours again, fading in
         self.assertTrue(f.shown)
+        self.assertEqual(f.alpha, 0)
+        e.update(0.4)
+        self.assertEqual(f.alpha, 1)
         e.g.LEFT = 0                                                   # (cancelled)
         e.update(0.5)
         self.assertEqual(plain(f.text.text), "Talk to the spirit healer to be resurrected with the next wave")
@@ -27267,6 +28550,65 @@ class Narrative(unittest.TestCase):
         self.assertEqual(lv.ns.Mail.Words("nothing"), "No mail.")
         self.assertEqual(e.errors(), [])
         self.assertEqual(lv.errors(), [])
+
+    def test_a_card_fades_in_and_out_and_new_words_come_in_softly(self):
+        e = Env()
+        N = e.ns.Narrative
+        e.lua.execute("""
+            HOST = CreateFrame("Frame", "HOST", UIParent); HOST:Show(); HOST:SetSize(300, 200)
+            HOST.GetTop = function() return 500 end
+            UIParent.GetTop = function() return 768 end""")
+        who = e.lua.table(name="Someone")
+        card = N.Speak("test", e.g.HOST, who, "A word.")
+        self.assertTrue(card.shown)
+        self.assertEqual(card.alpha, 0)                               # it fades in,
+        e.update(0.1)
+        self.assertTrue(0 < card.alpha < 1)
+        e.update(0.2)
+        self.assertEqual(card.alpha, 1)
+        N.Speak("test", e.g.HOST, who, "A word.")                     # the same words: nothing stirs
+        self.assertEqual((card.alpha, card.words.alpha), (1, 1))
+        N.Speak("test", e.g.HOST, who, "Another word.")               # other words: the card stays,
+        self.assertEqual(card.alpha, 1)
+        self.assertEqual(card.words.alpha, N.DIP)                     # they come in softly
+        e.update(0.3)
+        self.assertEqual(card.words.alpha, 1)
+        N.Hush("test")
+        self.assertIsNone(N.Said("test"))                             # quiet at once,
+        self.assertTrue(card.shown)                                   # and its card fades out
+        e.update(0.1)
+        self.assertTrue(0 < card.alpha < 1)
+        N.Speak("test", e.g.HOST, who, "Back.")                       # spoken to again meanwhile: on from there
+        e.update(0.3)
+        self.assertTrue(card.shown)
+        self.assertEqual(card.alpha, 1)
+        N.Hush("test")
+        e.update(0.3)
+        self.assertFalse(card.shown)
+        N.Speak("test", e.g.HOST, who, "Once more.")
+        e.update(0.3)
+        e.mock.state.combat = True                                    # in a fight it is out of the way at once
+        N.Hush("test")
+        self.assertFalse(card.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_cards_portrait_fades_with_it_where_a_model_can(self):
+        e = BagWindow().env()
+        N = e.ns.Narrative
+        e.g.ToggleAllBags()
+        card = e.g.ControllerCamHUD_Speaker_bags
+        self.assertEqual(card.portrait["from"], "model")
+        seen = []
+        card.portrait.model.SetModelAlpha = lambda model, a: seen.append(a)
+        self.assertTrue(N.ModelAlpha(card.portrait, 0.5))
+        e.update(0.5)
+        del seen[:]
+        N.Hush("bags")
+        e.update(0.3)
+        self.assertGreater(len(seen), 2)                              # told each step of the way out
+        self.assertTrue(all(0 <= a <= 1 for a in seen))
+        self.assertLess(min(seen), 0.5)
+        self.assertEqual(e.errors(), [])
 
 
 class CraftValue(unittest.TestCase):
@@ -29237,6 +30579,21 @@ class AmmoSellers(unittest.TestCase):
             self.assertEqual(e.ns.AmmoAlert.shown, told, title)
             self.assertEqual(e.errors(), [])
 
+    def test_put_away_early_the_alert_fades_out(self):
+        e = self.env()
+        AA = e.ns.AmmoAlert
+        self.stand(e, 0.5, 0.5)
+        self.assertEqual(AA.shown, 1)
+        e.update(1)
+        self.assertEqual(AA.frame.alpha, 1)
+        AA.Hide()
+        self.assertTrue(AA.frame.shown)                               # not cut: a quick fade
+        e.update(0.1)
+        self.assertTrue(0 < AA.frame.alpha < 1)
+        e.update(AA.GONE)
+        self.assertFalse(AA.frame.shown)
+        self.assertEqual(e.errors(), [])
+
 
 class SoulShards(unittest.TestCase):
     """A warlock's spare Soul Shards destroyed: over the number kept, or with the soul bag full."""
@@ -30008,6 +31365,56 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(len(old.db.guideSeen.spots), 0)             # saved before there were spots
         self.assertEqual(old.db.guideSeen["items"][2772][1441], 14)
         self.assertEqual(e.errors() + old.errors(), [])
+
+
+    def test_a_dish_says_how_azeroth_cooks_it_under_its_tooltip_and_in_the_guide(self):
+        e = self.env()
+        K = e.ns.CookLore
+        T = e.lua.table
+        e.mock["items"][733] = T(id=733, name="Westfall Stew", quality=1, price=4, **{"class": 0})
+        e.mock["items"][728] = T(id=728, name="Recipe: Westfall Stew", quality=1, price=4, **{"class": 9})
+        text = K.lore[733]
+        self.assertTrue(text)
+        self.assertEqual(K.For(733), (text, 733))
+        self.assertEqual(K.For(728), (text, 733))                    # its recipe tells the same
+        self.assertIsNone(K.For(2589))                               # linen cloth: nothing
+        tip = [[plain(v) for v in l.values()] for l in e.mock.itemTooltip(733).values()]
+        self.assertIn([text], tip)                                   # a line of its own on the HUD's panel under the tooltip
+        self.assertTrue(K.TipLines(733)[1][1].startswith(K.TONE))
+        e.cmd("fieldguide off")                                      # the Field Guide off: its lines are too
+        self.assertEqual(len(K.TipLines(733)), 0)
+        e.cmd("fieldguide on")
+        e.mock.locale = "deDE"                                       # in English only
+        self.assertIsNone(K.For(733))
+        self.assertEqual(len(K.TipLines(733)), 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_every_cooking_recipe_has_its_lines(self):
+        e = self.env()
+        K = e.ns.CookLore
+        dishes = sorted(rec.p for rec in e.ns.RecipeData.cooking.values())
+        self.assertEqual(sorted(K.lore.keys()), dishes)
+        for i in dishes:
+            line = K.lore[i]
+            self.assertTrue(isinstance(line, str) and 80 <= len(line) <= 235, "%s: %s" % (i, line))
+            self.assertFalse(any(c in line for c in '|%\"'), i)
+            self.assertEqual(line, line.strip())
+            self.assertIn(line[-1], ".!?", i)
+
+    def test_the_guides_fish_page_tells_what_the_fish_journal_learned(self):
+        e = self.env()
+        F, W = e.ns.FishLore, e.ns.GuideWindow
+        F.more[6358] = e.lua.table(where="It schools off the Wetlands coast.", caught="Cast into the oily water.",
+                                   cooked="Alchemists render it for its oil.", said="Menethil smells of it.")
+        e.lua.execute("""ControllerCamHUD.ns.db.fishLog.fish[6358] = { n = 3, fish = true, name = "Oily Blackmouth",
+            q = { size = 2, fight = 1, cond = 2, marks = 1 } }""")
+        e.cmd("guide Oily Blackmouth")
+        lore = plain(W.frame.lore.text)
+        self.assertIn("Where it lives  It schools off the Wetlands coast.", lore)
+        self.assertIn("What it is for  Alchemists render it for its oil.", lore)
+        self.assertNotIn("Menethil smells of it", lore)
+        self.assertIn("Land one with two-star Markings to learn what people say of it", lore)
+        self.assertEqual(e.errors(), [])
 
 
 class FieldJournal(unittest.TestCase):
@@ -30801,8 +32208,13 @@ class Stories(unittest.TestCase):
         e.mock.state.combat = False
         e.update(G.CALM + G.FADING + 0.5)
         self.assertEqual(g.ControllerCamHUD_player.alpha, 0)           # the story back: so is the clearing
-        G.Stop("test")                                                # the story over: all back
+        G.Stop("test")                                                # the story over: all back, the way it went
+        e.update(G.BACK / 2)
+        self.assertTrue(0 < g.ObjectiveTrackerFrame.alpha < 1)
+        self.assertTrue(0 < g.ControllerCamHUD_player.alpha < 0.8)
+        e.update(G.BACK)
         self.assertEqual((g.ObjectiveTrackerFrame.alpha, g.ControllerCamHUD_player.alpha), (1, 0.8))
+        e.cmd("hudfade off")                                          # (the screen at rest is not what is asked here)
         e.cmd("storyclear off")                                       # yours to switch off
         self.assertTrue(S.Tell(tale, "again"))
         e.update(G.FADING + 0.3)
@@ -31264,6 +32676,53 @@ class Stories(unittest.TestCase):
         self.assertIn("stage: quiet", text)
         self.assertIn("voice Scourge", text)
         self.assertIn("heard 0 of ", text)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_story_taken_up_again_fades_and_rises_in(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        e.cmd("story")
+        e.update(2)
+        e.g.ControllerCamHUD_Story()                                  # put away,
+        e.update(5)
+        e.cmd("story")                                                # and taken up again:
+        self.assertIsNone(G.Paused())
+        slot = G.slots[(G.now.i - 1) % G.SLOTS + 1]
+        self.assertEqual(G.frame.alpha, 0)                            # not all there in one frame
+        e.update(0.2)
+        self.assertGreater(G.frame.alpha, 0)
+        self.assertLess(G.frame.alpha, 1)                             # it fades in,
+        self.assertLess(slot.points[1][5], slot.y)                    # its line coming up into place again
+        e.update(1)
+        self.assertEqual(G.frame.alpha, 1)
+        self.assertEqual(slot.points[1][5], slot.y)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fight_brings_the_screen_back_at_once_while_it_was_coming_back(self):
+        e = self.env()
+        S, G, g = e.ns.Stories, e.ns.Stage, e.g
+        tale = next(iter(S.shelves.World.values()))
+        self.assertTrue(S.Tell(tale, "test"))
+        e.update(G.FADING + 0.3)
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 0)
+        G.Stop("test")
+        e.update(G.BACK / 2)
+        self.assertTrue(0 < g.ObjectiveTrackerFrame.alpha < 1)        # coming back,
+        e.mock.state.combat = True
+        e.update(0.05)
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 1)            # a fight: there
+        self.assertEqual(e.ns.StoryShade(), 1)
+        e.mock.state.combat = False
+        self.assertTrue(S.Tell(tale, "test"))                         # told again, stopped, and told again at once:
+        e.update(G.FADING + 0.3)
+        G.Stop("test")
+        e.update(G.BACK / 2)
+        self.assertTrue(S.Tell(tale, "test"))
+        e.update(G.FADING + 0.3)
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 0)            # the clearing goes on from where it was
+        G.Stop("test")
+        e.update(G.BACK + 0.1)
+        self.assertEqual(g.ObjectiveTrackerFrame.alpha, 1)            # and all of it comes back whole
         self.assertEqual(e.errors(), [])
 
 
@@ -33919,6 +35378,9 @@ class QuestTalk(unittest.TestCase):
         g.QuestFrame.Hide(g.QuestFrame)
         e.mock.fire("QUEST_FINISHED")
         e.update(0.1)
+        self.assertTrue(T.stage.shown)                                            # our panels fade out,
+        self.assertLess(T.stage.alpha, 1)
+        e.update(0.2)
         self.assertFalse(T.stage.shown)
         self.assertFalse(T.cover.shown)
         self.assertFalse(T.stage.npc.shown)                                       # the models let go
@@ -34256,7 +35718,7 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(plain(T.dock.ours[2].label.text), "Skip")                # the buttons by their names
         g.QuestFrame.Hide(g.QuestFrame)                                          # Escape: the game closes its window
         e.mock.fire("QUEST_FINISHED")
-        e.update(0.1)
+        e.update(0.3)
         self.assertFalse(T.stage.shown)
         self.assertEqual(e.errors(), [])
 
@@ -34753,6 +36215,44 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(st.npc.unit, "npc")
         self.assertEqual(st.party[1].points[1][1], "BOTTOMRIGHT")
         self.assertGreater(st.party[1].facing, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_next_talk_takes_over_from_panels_still_fading_out(self):
+        e = self.env()
+        self.open(e)
+        g, T = e.g, e.T
+        e.update(1)
+        self.assertEqual(T.stage.alpha, 1)
+        g.QuestFrame.Hide(g.QuestFrame)
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.1)
+        partway = T.stage.alpha
+        self.assertTrue(0 < partway < 1)                                          # fading out,
+        self.open(e)                                                              # and the next quest's talk opens:
+        self.assertTrue(T.stage.shown)
+        self.assertGreaterEqual(T.stage.alpha, partway - 0.01)                    # on from there, never back to nothing
+        e.update(0.5)
+        self.assertTrue(T.stage.shown)
+        self.assertEqual(T.stage.alpha, 1)
+        e.cmd("reducemotion on")                                                  # Reduce animations: as the way in,
+        g.QuestFrame.Hide(g.QuestFrame)
+        e.mock.fire("QUEST_FINISHED")
+        e.update(0.05)
+        self.assertFalse(T.stage.shown)                                           # at once
+        self.assertEqual(e.errors(), [])
+
+    def test_your_answers_fade_in_with_the_words(self):
+        e = self.env()
+        self.open(e)
+        T = e.T
+        rows = [r for r in T.rows.values() if r.shown]
+        self.assertGreater(len(rows), 0)
+        self.assertLess(T.say.words.alpha, 1)                                     # a new page: the words fade in,
+        for r in rows:
+            self.assertEqual(r.alpha, T.say.words.alpha)                          # and your answers with them
+        e.update(T.FADE + 0.1)
+        self.assertEqual(T.say.words.alpha, 1)
+        self.assertTrue(all(r.alpha == 1 for r in rows))
         self.assertEqual(e.errors(), [])
 
 class Overheard(unittest.TestCase):
@@ -35816,6 +37316,41 @@ class TrackedBuffs(unittest.TestCase):
         self.assertIn("Hot Streak", self.names(e))
         self.assertEqual(E.box.text, "")
         self.assertTrue(page is not None)
+        self.assertEqual(e.errors(), [])
+
+
+    def test_a_full_stacks_fire_comes_up_and_burns_out(self):
+        e = Env()
+        S = e.ns.Stacks
+        host = e.g.CreateFrame("Frame")
+        text = e.ns.FontString(host, 12, "LEFT")
+        fire = S.Fire(host, host, text, 0, 0)
+        tick = lambda on: S.FireTick(fire, 0.05, e.mock.time, on)
+        tick(True)
+        first = fire.glow.alpha
+        for _ in range(12):
+            e.mock.advance(0.05)
+            tick(True)
+        self.assertGreater(fire.heat, 0.9)                           # the glow comes up, it does not jump in,
+        self.assertLess(first, 0.15)
+        self.assertGreater(len(fire.live), 0)
+        up = len(fire.live)
+        tick(False)                                                  # the stack is spent:
+        self.assertTrue(0 < len(fire.live) <= up)                    # the flames that are up finish their rise,
+        for _ in range(6):
+            e.mock.advance(0.05)
+            tick(False)
+        self.assertLess(fire.heat, 0.5)                              # the glow dies down,
+        self.assertTrue(fire.burning)
+        for _ in range(30):
+            e.mock.advance(0.05)
+            tick(False)
+        self.assertEqual(len(fire.live), 0)                          # and then it is out
+        self.assertFalse(fire.burning)
+        self.assertEqual(fire.glow.alpha, 0)
+        e.cmd("reducemotion on")                                     # Reduce animations: no fire at all
+        tick(True)
+        self.assertFalse(fire.burning)
         self.assertEqual(e.errors(), [])
 
 

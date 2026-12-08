@@ -1361,7 +1361,27 @@ Come de dia, o oposto do primo noturno em quase tudo, e mesmo assim divide a ág
 Não é bem um peixe. Discorda de ter ido parar no anzol e faz questão de deixar isso claro.
 Tem a palidez do gelo de rio e vem dos lagos frios e límpidos do norte.
 Você vai precisar das duas mãos, e talvez de um amigo.
+Onde vive
+Como se pesca
+Para que serve
+Como se cozinha
+O que dizem dele
+onde vive
+como se pesca
+para que serve
+como se cozinha
+o que dizem dele
+Pegue um com duas estrelas de Tamanho para saber onde vive. Um peixe bem crescido mostra em que águas ele fica.
+Pegue um com duas estrelas de Luta para saber como se pesca. Você aprende as manhas de um peixe ficando ao lado dele.
+Pegue um com duas estrelas de Estado para saber para que serve. Os compradores comentam um peixe que chega limpo.
+Pegue um com duas estrelas de Estado para saber como se cozinha. Os cozinheiros comentam um peixe que chega limpo.
+Pegue um com duas estrelas de Marcas para saber o que dizem dele. Um peixe vistoso dá o que falar.
 %.1f lb
+Tamanho
+Luta
+Estado
+Marcas
+Diário de pesca, %s: você aprendeu %s.
 Novo no seu diário de pesca: %s, %s.
 Novo no seu diário de pesca: %s.
 Seu %s mais pesado até agora: %s (era %s).
@@ -1369,6 +1389,18 @@ Escaparam
 Isca %s
 Sem isca
 Pegos %d
+Anzol simples
+Este é o jogo como ele vem, com um alcance regular, um peixe regular e o peso inteiro por um curioso.
+Colher brilhante
+O brilho dela vai longe, então sua isca alcança um terço a mais e o medidor enche mais rápido. Ela atrai os peixes vistosos, por isso Marcas finas aparecem cerca de duas vezes mais, mas um peixe curioso acrescenta só metade do peso.
+Chumbada
+Ela é pesada, então sua isca ganha velocidade devagar, desliza mais longe quando você solta e alcança menos. Ela pesca no fundo, onde ficam os grandes, por isso um peixe curioso acrescenta mais metade do peso. Use-a para ganhar estrelas de Tamanho.
+Mosca de penas
+Ela dança na água e o peixe a persegue, mais rápido e virando mais cedo. Um peixe trabalhado assim conta um terço a mais para as estrelas de Luta.
+Sua depois de %d peixes pegos (até agora: %d).
+Sua depois de %d pescas seguidas no jogo, sem nenhuma escapar (seu melhor: %d).
+Sua quando você pegar um peixe com duas estrelas de Tamanho.
+Uma isca nova para o jogo de pesca: %s. Escolha-a na página Apetrechos do seu diário de pesca.
 Um curioso: +%d%%
 %s: voltar ao jogo
 %s: um jogo enquanto a boia está na água
@@ -1382,18 +1414,34 @@ O jogo de pesca está desligado: /cchud fishgame on
 O jogo de pesca é jogado com uma vara de pesca nas mãos.
 Um jogo enquanto a boia está na água
 com uma vara de pesca nas mãos, um pequeno jogo é oferecido na barra de lançamento, e um botão o inicia (só esse botão é ocupado, nunca um que a sua pesca use): segure um gatilho e sua isca corre pela linha, solte e ela volta à deriva; mantenha-a junto à sombra do peixe. Quanto melhor você jogar, mais pesado o peso inventado da próxima captura. O mesmo botão o guarda. Nunca mexe no seu lançamento nem na captura
+Diário de pesca no botão do jogo
+com uma vara de pesca nas mãos e sem linha na água, o botão do jogo de pesca (Y) abre o seu diário de pesca, onde as iscas são escolhidas; enquanto a boia está na água ele é do jogo, como antes. Nenhum outro botão é tomado. Desligado: entre os lances esse botão faz o que fazia
 com uma vara de pesca nas mãos: iniciar o jogo de pesca, ou guardá-lo e trazê-lo de volta
-%d pegos, %d tipos, %d escaparam
-Mais pesado: %s, %s
 Peixes
 Águas
+Apetrechos
+%d pegos, %d tipos, %d escaparam
+Mais pesado: %s, %s
 Nada pego ainda. Leve uma vara até a água.
+Como uma pesca ganha suas estrelas
+O Tamanho é o peso comparado ao comum para o tipo. Um peixe curioso pesa mais, então mantenha o medidor cheio.
+A Luta é quanto do tempo da linha a sua isca ficou ao lado do peixe.
+O Estado são suas pescas seguidas sem nenhuma escapar. Três seguidas dão duas estrelas, seis dão três.
+As Marcas são sorte. Um peixe curioso melhora as chances.
+Luta e Estado são ganhos no jogo de pesca. Sem ele, uma pesca tem uma estrela em cada.
+Em uso
+Sua. %s a coloca em uso.
+As iscas são para o jogo de pesca, que está desligado (/cchud fishgame on).
 Pegos: %d
 Mais pesado: %s, em %s
 Primeira captura: %s
+Você conhece este peixe por inteiro, com três estrelas nas quatro.
 Pegos aqui: %d
 Tipos encontrados aqui: %d
-abrir ou fechar seu diário de pesca: cada tipo que você pegou, o mais pesado de cada um, e as águas onde você pescou
+Sua
+Ainda não é sua
+Usar esta isca
+abrir ou fechar seu diário de pesca: cada tipo que você pegou, o mais pesado de cada um e suas melhores estrelas, o que você aprendeu sobre ele, as águas onde você pescou e as iscas do jogo de pesca
 Voo
 pouso antecipado
 pouso no próximo ponto de voo
@@ -1619,7 +1667,6 @@ Derrotá-las mudou sua reputação: %s
 Carregava, de %d que você saqueou: %s
 Tirado do seu corpo: %s
 Vista pela última vez
-Onde vive
 %s Próxima página
 Conhecidas: %d, %d por completo
 Mostrando: %s
@@ -1962,6 +2009,23 @@ Uma quedinha! Segura firme. Murloc de verdade nunca vende.
 Mrglcoin está descansando. A próxima grande onda vem aí, mrgl.
 O lago inteiro quer Mrglcoin! Mrglglgl!
 Gurgle saiu da lagoa, e as fichas foram com ele.
+Moeda nova, mesmo lago! Mrglcoin começa de novo em dez, e desta vez só sobe.
+Um bando de guerra está se reunindo em Monte Navalha, e todo machado de Durotar já tem dono.
+Saqueadores Kolkar atacaram as carroças de minério na estrada que corta os Sertões.
+Os curtidores de Penhasco do Trovão têm uma encomenda grande de Orgrimmar de couro para selas.
+A Empreendimentos S.A. está cavando nos pastos dos kodos em Mulgore, e as manadas se espalharam.
+Os barcos de Sen'jin voltaram para casa fundos na água, com os porões cheios.
+Os murlocs cortaram de novo as redes ao largo das Ilhas do Eco.
+A Real Sociedade dos Boticários fez uma encomenda grande, e ninguém pergunta para quê.
+Cruzados Escarlates queimaram uma carroça de ervas na estrada para Brill.
+Os nobres de Ventobravo aprovaram dinheiro para muralhas novas, e o Fundo ficou com o contrato.
+Os Défias assaltaram uma caravana de tecidos em Cerro Oeste.
+Mineradores de Altaforja acharam um veio novo debaixo de Loch Modan.
+Troggs invadiram as galerias de baixo, e os mineradores ficam de fora até eles serem expulsos.
+Um engenhoqueiro do Beco da Gambiarra construiu um motor que roda um dia inteiro sem pegar fogo.
+Uma oficina do Beco da Gambiarra explodiu a própria parede. Ninguém se feriu, mas as peças se perderam.
+As Sentinelas pediram à Poço Lunar remédios para todos os postos avançados do Vale Gris.
+Os machados do Brado Guerreiro estão derrubando os bosques do Vale Gris onde a Poço Lunar colhe.
 Horda
 Aliança
 uma moeda
@@ -2035,7 +2099,28 @@ O boato de uma batida derrubou uma empresa de fachada para muito abaixo do que e
 Comprada
 uma aquisição
 Alguém comprou o que uma empresa de fachada tinha pelo valor cheio, e a diferença se fechou em um sino. Seus acionistas receberam a esse preço, e quem comprou com desconto ganhou a diferença inteira de uma vez.
+Notícia da estrada
+compre no boato, venda no fato
+O boato sobre uma casa chegou ao pregão um sino antes da notícia. Boatos assim acertam mais do que erram, e o preço se mexe quando se confirmam. Quando não se confirmam, o preço recua, e a minha comissão é a mesma nos dois casos. Os negociantes dizem: compre no boato, venda no fato.
+Um nome no pregão
+um histórico
+O Cartel Bondebico agora conta você entre os amigos, então eu empresto ações, vendo puts e cobro uma comissão menor. A sua reputação cresce com cada lição, com cada dia em que você vem ao quadro tendo alguma coisa e com cada semana que você fecha à frente do fundo Skyborne. Em todo lugar, quem empresta dá condições melhores a um negociante com histórico.
+Quebrado
+o risco de ruína
+Você estava com quase nada, então eu adiantei de novo mil fichas, e a sua marca começa outra vez. Quem perde a metade precisa dobrar o que sobrou só para voltar ao ponto de partida. Os que duram nunca põem tudo em um preço só.
+As casas da Aliança pagaram %s a você.
+O seu put de %s venceu e pagou %s.
+O seu put de %s venceu sem ser usado.
+Gurgle relançou Mrglcoin a %s: as suas %d moedas foram convertidas em %d.
+Comprada: o que você tinha em %s foi liquidado pelo valor cheio.
+Chamada de margem: sua venda a descoberto de %s foi recomprada.
+O Corretor adiantou fichas de novo: %s, e a sua marca começa outra vez.
+A semana fechou: você %s, o fundo Skyborne %s.
+O boato sobre %s era verdade.
+O boato sobre %s deu em nada.
 %d fichas
+A sua reputação com o Cartel Bondebico agora é %s: a comissão do Corretor é de %s.
+O Corretor empresta ações e vende puts quando a sua reputação com o Cartel Bondebico for %s.
 Ainda não há preços: leia a casa de leilões primeiro.
 Você não tem ações dela.
 Ninguém empresta Mrglcoin. Ninguém nunca ia receber de volta.
@@ -2043,7 +2128,6 @@ Você não está vendido nela.
 Ninguém vende puts de Mrglcoin.
 A sala dos fundos só negocia em Angra do Butim, Geringontzan e Visteterna.
 O quadro espera o próximo sino: leia a casa de leilões e ele toca.
-O Corretor empresta ações e vende puts quando você conhece o básico: %d de %d lições.
 Fichas insuficientes: custa %s.
 O preço está acima do preço da put: agora ela não pagaria nada.
 No seu quadro: %d de %d grandes altas recuaram em até cinco sinos.
@@ -2058,10 +2142,8 @@ Uma empresa de fachada com ações de %s e %s.
 Uma empresa de fachada com ações de %s e %s, que valem %s; o preço está %sisso.
 Nada por trás: a cada sino oscila conforme o humor do lago.
 O mercado todo: se move como seus produtos e cresce %s por dia.
-Chamada de margem: sua venda a descoberto de %s foi recomprada.
-Comprada: o que você tinha em %s foi liquidado pelo valor cheio.
-Nova lição: %s, em Lições.
 O sino: preços novos no quadro.
+Nova lição: %s, em Lições.
 Ainda não há preços: leia todos os preços e o quadro se abre.
 Valor %s: você %s, o mercado todo %s desde o começo.
 %s para gastar
@@ -2144,10 +2226,12 @@ Em ações e moedas
 A descoberto
 Em puts, se usadas agora
 Desde o começo: você %s, o mercado todo %s
+Semanas fechadas à frente do fundo Skyborne: %d de %d
+Cartel Bondebico
 Venda a descoberto e puts estão liberadas para você.
-Venda a descoberto e puts se abrem quando você conhece o básico: %d de %d lições.
 O próximo sino pode tocar em %d min, quando você ler a casa de leilões.
 O próximo sino toca quando você lê a casa de leilões.
+Para começar, escolha uma casa no quadro abaixo e aperte A para negociar uma ação dela.
 Preço
 em %d produtos
 Você tem %d, pagou %s, valem %s agora.
@@ -2158,6 +2242,7 @@ Seu valor a cada sino: verde em alta, vermelho em baixa
 A descoberto: %s
 %d ações devidas, %s reservados
 Put: %s
+%d ações a %s, vence no próximo sino
 %d ações a %s, restam %d sinos
 sem dados
 Confirmar: %s

@@ -838,7 +838,7 @@ local function Offset(f, dx, dy)
     return ns.Impact.Pin(f.visual, f.button, dx, dy)
 end
 
-local function Animate(f, dt, now, combat)
+local function Animate(f, dt, now, combat, still)
     if f.flashA > 0 then
         f.flashA = math.max(0, f.flashA - dt * 3.5)
         f.flash:SetAlpha(f.flashA)
@@ -848,10 +848,10 @@ local function Animate(f, dt, now, combat)
         f.visual:SetScale(1 + 0.06 * f.pop / POP_TIME)
     end
     if f.glow and f.glow:IsShown() then
-        f.glow:SetAlpha(0.6 + 0.35 * math.sin(now * 7))
+        f.glow:SetAlpha(still and 0.8 or 0.6 + 0.35 * math.sin(now * 7))     -- (Reduce animations: lit, not beating)
     end
     if f.combatGlow then
-        local want = combat and (0.5 + 0.15 * math.sin(now * 3)) or 0
+        local want = combat and (0.5 + (still and 0 or 0.15 * math.sin(now * 3))) or 0
         local a = f.combatA
         if a ~= want then
             a = a + (want - a) * math.min(1, dt * 6)
@@ -953,12 +953,22 @@ local function PartyRects()
     return partyRects
 end
 
+-- (settled: the bars are where they belong for this camera distance. Until the distance changes there is
+-- nothing to work out, so a frame costs one question to the camera. Their own place, the screen and the party's
+-- frames can change too: all of it is looked at again every FOLLOW.look seconds, and always while unlocked.)
+local settled = { age = 0 }
 function UF:Follow(dt)
     local f = self.frames.vertical
-    if not (f and f.on) then return end
+    if not (f and f.on) then settled.on = false; return end
     local tx, ty = 0, 0
     local z, first
     if ns.db.followZoom and not ns.arranging then z, first = FollowDistance() end
+    if settled.on and settled.z == z and settled.first == first and settled.ref == ns.db.followRef
+       and not self.unlocked then
+        settled.age = settled.age + (dt or 0.05)
+        if settled.age < FOLLOW.look then return end
+    end
+    settled.on = false
     if z then
         if not ns.db.followRef then ns.db.followRef = z end
         local grow = math.max(first and 0 or FOLLOW.inward,
@@ -981,7 +991,10 @@ function UF:Follow(dt)
     end
     local v = f.visual
     local bx, by = v.baseX or 0, v.baseY or 0
-    if math.abs(tx - bx) < 0.3 and math.abs(ty - by) < 0.3 then return end
+    if math.abs(tx - bx) < 0.3 and math.abs(ty - by) < 0.3 then
+        settled.on, settled.z, settled.first, settled.ref, settled.age = true, z, first, ns.db.followRef, 0
+        return
+    end
     local rate = math.min(1, (dt or 0.05) * FOLLOW.rate)             -- glide, do not jump
     v.baseX, v.baseY = bx + (tx - bx) * rate, by + (ty - by) * rate
     if not ns.Impact.shaking[v] and not Offset(f, 0, 0) then
@@ -1024,16 +1037,16 @@ local function OnUpdate(_, dt)
         end
     end
     if calm then calmFor = calmFor + dt end
+    local still = ns.Calm()
     for _, key in ipairs(ORDER) do
         local f = UF.frames[key]
-        if f.on then Animate(f, dt, now, inCombat) end
+        if f.on then Animate(f, dt, now, inCombat, still) end
     end
     local quiet = calm and calmFor >= FADE_DELAY and not UF.unlocked
     -- how visible your bars are when quiet: the idle level out of combat, the combat level in a fight
-    local function Rest(idle) if inCombat then return ns.db.combatAlpha end return idle end
     local vertical = UF.frames.vertical
     if vertical.on then                                   -- the vertical bars fade on their own setting
-        local vwant = quiet and Rest(ns.db.verticalIdle) or 1
+        local vwant = quiet and (inCombat and ns.db.combatAlpha or ns.db.verticalIdle) or 1
         local va = UF.valpha
         if va ~= vwant then
             local step = FADE_SPEED * dt
@@ -1056,7 +1069,7 @@ local function OnUpdate(_, dt)
         end
     end
     if not player.on then return end
-    local want = quiet and Rest(ns.db.idle) or 1
+    local want = quiet and (inCombat and ns.db.combatAlpha or ns.db.idle) or 1
     local a = UF.alpha
     if a ~= want then
         local step = FADE_SPEED * dt

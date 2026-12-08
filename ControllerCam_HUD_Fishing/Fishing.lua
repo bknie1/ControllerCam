@@ -254,6 +254,9 @@ end
 -- Is a window of the game's open? (B is the game's then: it closes it)
 local PANELS = { "left", "center", "right", "doublewide", "fullscreen" }
 function F.WindowOpen()
+    -- (the fish journal is a window too: while it is open X casts nothing and B closes it, not the pole away)
+    local journal = ns.FishJournal and ns.FishJournal.frame
+    if journal and journal:IsShown() then return true end
     if GetUIPanel then
         for _, where in ipairs(PANELS) do
             local ok, panel = pcall(GetUIPanel, where)
@@ -374,8 +377,8 @@ local function Hint()
     hint:Hide()
     hint:SetScript("OnUpdate", function(self)
         F.PlaceHint()                                            -- (the game's words come and go)
-        self.icon:ClearAllPoints()                              -- the float bobs while it waits
-        self.icon:SetPoint("RIGHT", self.text, "LEFT", -6, math.sin(GetTime() * 3) * 3)
+        self.icon:ClearAllPoints()                              -- the float bobs while it waits (still, when asked)
+        self.icon:SetPoint("RIGHT", self.text, "LEFT", -6, ns.Calm() and 0 or math.sin(GetTime() * 3) * 3)
     end)
     F.hint = hint
     return hint
@@ -429,9 +432,18 @@ function F:Prompt()
         h.sub:SetText("")
         h.sub:Hide()
     end
+    -- the last line: B puts the pole away; and, with a controller, the fishing game's button opens the fish
+    -- journal between casts (FishGame.lua, G:Press)
+    local last = {}
     if self.back then
-        h.back:SetText(F.Pad() and L["%s to put the pole away"]:format(KeyName(F.BACK))
-            or L["Click here to put the pole away"])
+        last[1] = F.Pad() and L["%s to put the pole away"]:format(KeyName(F.BACK)) or L["Click here to put the pole away"]
+    end
+    local G = ns.FishGame
+    if F.Pad() and G and G.Opens and G:Opens() then
+        last[#last + 1] = KeyName(G.StartKey()) .. " " .. L["Fish journal"]
+    end
+    if #last > 0 then
+        h.back:SetText(table.concat(last, "     "))
         h.back:Show()
     else
         h.back:Hide()

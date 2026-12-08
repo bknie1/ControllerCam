@@ -371,6 +371,7 @@ local function OnItem(tooltip, data)
         part(facts)
         part(ns.db.invTotals and I.Short(id) or {})                                -- how many you have, and where
         part(ns.Stats and ns.Stats.Lines(tooltip) or {})                           -- what its stats are worth to you
+        part(ns.CookLore and ns.CookLore.TipLines(id) or {})                       -- a dish: how Azeroth cooks it
         if graph then                                                              -- the price's last visits, last,
             lines[#lines + 1] = { graph = graph }
             local change, range = ns.Market.GraphWords(id, #graph)                 -- with its figures, small, under it

@@ -239,7 +239,7 @@ local LAYOUT = {
     } },
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
-          "fishPanel", "fishGame" },
+          "fishPanel", "fishGame", "fishJournalKey" },
         { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {

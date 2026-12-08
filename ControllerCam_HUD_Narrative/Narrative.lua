@@ -27,6 +27,7 @@ ns.Narrative = N
 N.PORTRAIT = 44              -- the portrait's side
 N.MIN_W, N.MAX_W = 260, 420  -- how wide a card may be (as wide as its window, between these)
 N.GAP = 4                    -- between a card and its window
+N.FADE, N.DIP = 0.18, 0.3    -- a card's fading in and out (seconds); how faint new words on it start
 N.MINE = { fish = true, remark = true }  -- your monologue, about no window: it hangs under your unit frame
 N.MINE_W = 450               -- how wide that card is (wider than a window's: room for a thought)
 N.MINE_GAP = 24              -- below your frame: clears the pet and breath bars that hang under the player bar
@@ -107,6 +108,14 @@ function N.Draw(p, speaker)
     return p.from
 end
 
+-- A 3D model keeps an alpha of its own and does not fade with its frame: it is told its frame's, where this
+-- game has the call for it. True when it could be told (false: whoever fades the frame hides the portrait).
+function N.ModelAlpha(p, a)
+    local model = p and p.from == "model" and p.model
+    if not (model and model.SetModelAlpha) then return false end
+    return pcall(model.SetModelAlpha, model, a) and true or false
+end
+
 -- A new line: the model's lips move for a moment (the game's talk animation), then it stands at rest
 function N.Talk(p)
     if not (p and p.from == "model" and p.model) then return end
@@ -165,6 +174,7 @@ function N.Card(id)
     if card.words.SetWordWrap then card.words:SetWordWrap(true) end
     card:Hide()
     card.id = id
+    card.OnFade = function(self, a) N.ModelAlpha(self.portrait, a) end        -- (its portrait fades with it)
     N.cards[id] = card
     return card
 end
@@ -246,19 +256,30 @@ function N.Speak(id, host, speaker, words)
     end
     card.name:SetText(name)
     if words ~= card.said then
+        -- other words on a card that stands there already: they come in softly, the card stays
+        local again = card.said and card:IsShown() and not ns.Fading(card)
         card.words:SetText(words)
         card.said = words
+        if again then
+            card.words:SetAlpha(N.DIP)
+            ns.FadeTo(card.words, 1, N.FADE)
+        end
         if not speaker.still then N.Talk(card.portrait) end
     end
     N.Place(card, host)
-    card:Show()
+    ns.FadeIn(card, N.FADE)
     return card
 end
 
 function N.Hush(id)
     local card = N.cards[id]
     if card then
-        card:Hide()
+        if ns.Yes(Try(InCombatLockdown)) or ns.Yes(Try(UnitAffectingCombat, "player")) then
+            ns.FadeStop(card, true)                      -- (a fight: out of the way at once)
+            card:Hide()
+        else
+            ns.FadeOut(card, N.FADE)
+        end
         card.said, card.who = nil, nil
     end
     return nil

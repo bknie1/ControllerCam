@@ -307,6 +307,7 @@ end
 function R.Start(now)
     if R.scene then return false end
     Build()
+    if ns.Campfire and ns.Campfire.Settle then ns.Campfire.Settle() end   -- (a camp scene's screen still coming back)
     local okA, alpha = pcall(UIParent.GetAlpha, UIParent)
     local okS, scale = pcall(UIParent.GetEffectiveScale, UIParent)
     film:SetScale((okS and type(scale) == "number" and scale > 0) and scale or 1)

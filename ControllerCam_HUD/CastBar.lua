@@ -19,6 +19,7 @@ CB.GROW, CB.GROWTH, CB.BURST, CB.POP = 1, 0.7, 0.8, 0.3
 -- A chain of casts: the next one counts if it starts this soon after the last one landed. A cast landed if it
 -- ran to within CHAIN_SLACK of its end (a channel: at least half of it). The count jumps for BUMP seconds.
 CB.CHAIN_GAP, CB.CHAIN_SLACK, CB.BUMP = 0.75, 0.35, 0.25
+CB.FADE = 0.2                   -- the bar fades out over the last of its result's moment (not cut in one frame)
 -- A long chain's count grows, a little with every cast: this much each, up to this many casts (x50: half as large again)
 CB.CHAIN_GROW, CB.CHAIN_CAP = 0.01, 50
 -- Behind the count the spell's own effect plays: a glow that beats and drops of it raining through the count,
@@ -807,6 +808,7 @@ local function Stop()
     TimeRest()
     CB.bump = nil
     ComboScale(ComboBase())                           -- (the count itself outlives the bar: a chain goes on)
+    if (CB.combo or 0) < 2 then frame.combo:Hide(); frame.comboSum:Hide() end   -- (unless it was broken)
     RainClear()
     BoostHide()
     CB.casting, CB.until_, CB.fishing, CB.look, CB.nextFx = false, nil, false, nil, nil
@@ -833,8 +835,15 @@ local function OnUpdate()
     ComboTick(now)
     RainTick(now)
     BoostTick(now)
-    if CB.until_ then                         -- showing a result for a moment
-        if now >= CB.until_ then Stop() else CB.art:Update(nil, nil, now); Jolt(now); Pop(now) end
+    Jolt(now)                                 -- (played out into the next cast too: the bar never stays off its place)
+    if CB.until_ then                         -- showing a result for a moment, and fading out at the end of it
+        if now >= CB.until_ then
+            Stop()
+        else
+            CB.art:Update(nil, nil, now)
+            Pop(now)
+            if not CB.up then frame:SetAlpha(ns.Clamp((CB.until_ - now) / CB.FADE, 0, 1)) end
+        end
         return
     end
     if not CB.timed then return end
@@ -858,7 +867,7 @@ local function OnUpdate()
         -- the float bobs on the water at the end of the line
         local fill = bar.fill:GetStatusBarTexture()
         bar.bobber:ClearAllPoints()
-        local bob = 3 + math.sin(now * 5) * 3
+        local bob = 3 + (ns.Calm() and 0 or math.sin(now * 5) * 3)     -- (Reduce animations: it floats still)
         bar.bobber:SetPoint("CENTER", fill, "RIGHT", 0, bob)
         DrawLine(W * share, bob + 10, now)
         bar.charge:SetAlpha(0)
@@ -900,12 +909,14 @@ function CB:Result(failed)
     end
     if landed and (self.combo or 0) >= 1 then
         self.comboAt = GetTime()
+        ComboDraw()
     else
+        -- the chain is over. Its count is not drawn again: what stands there goes with the bar, as the bar
+        -- fades, and so do the effects that helped the cast (Stop puts both away)
         self.combo, self.comboAt = 0, nil
+        self.bump = nil
     end
-    ComboDraw()
     self.casting, self.timed = false, false
-    BoostHide()                                         -- (what helped the cast is spent, or the cast is off)
     self.art:Finish(not failed, GetTime())
     if ns.Rumble and not self.demo then ns.Rumble:BuildEnd(not failed) end
     if self.up then

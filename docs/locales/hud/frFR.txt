@@ -1361,7 +1361,27 @@ Il se nourrit de jour, tout le contraire du lutjan nocturne ou presque, et parta
 Pas un poisson à proprement parler. Il n'est pas d'accord pour se faire prendre et vous le fera savoir.
 Pâle comme la glace des rivières, venu des lacs froids et limpides du nord.
 Il vous faudra les deux mains, et peut-être un ami.
+Où elle vit
+Comment on le prend
+À quoi il sert
+Comment on le cuisine
+Ce que les gens en disent
+où il vit
+comment on le prend
+à quoi il sert
+comment on le cuisine
+ce que les gens en disent
+Prenez-en un avec deux étoiles de Taille pour apprendre où il vit. Un poisson bien grandi montre à quelles eaux il se tient.
+Prenez-en un avec deux étoiles de Combat pour apprendre comment on le prend. On apprend les façons d'un poisson en restant près de lui.
+Prenez-en un avec deux étoiles d'État pour apprendre à quoi il sert. Les acheteurs parlent d'un poisson qui arrive propre.
+Prenez-en un avec deux étoiles d'État pour apprendre comment on le cuisine. Les cuisiniers parlent d'un poisson qui arrive propre.
+Prenez-en un avec deux étoiles de Marques pour apprendre ce que les gens en disent. Un beau poisson fait parler.
 %.1f lb
+Taille
+Combat
+État
+Marques
+Journal de pêche, %s : vous avez appris %s.
 Nouveau dans votre journal de pêche : %s, %s.
 Nouveau dans votre journal de pêche : %s.
 Votre plus gros %s à ce jour : %s (avant : %s).
@@ -1369,6 +1389,18 @@ Votre plus gros %s à ce jour : %s (avant : %s).
 Appât %s
 Pas d'appât
 Pris %d
+Hameçon simple
+C'est le jeu tel qu'il vient, avec une portée égale, un poisson égal et tout le poids pour un curieux.
+Cuillère brillante
+Son éclat porte loin, donc votre leurre atteint un tiers plus loin et la jauge se remplit plus vite. Elle attire les poissons voyants, si bien que les belles Marques sortent environ deux fois plus souvent, mais un poisson curieux n'ajoute que la moitié du poids.
+Plomb
+Il est lourd, donc votre leurre prend de la vitesse lentement, glisse plus loin quand vous relâchez et atteint moins loin. Il pêche au fond, là où se tiennent les gros, si bien qu'un poisson curieux ajoute encore la moitié du poids. Utilisez-le pour gagner des étoiles de Taille.
+Mouche à plumes
+Elle danse sur l'eau et le poisson la poursuit, plus vite et en tournant plus tôt. Un poisson travaillé aussi dur compte un tiers de plus pour ses étoiles de Combat.
+À vous après %d poissons pris (jusqu'ici : %d).
+À vous après %d prises d'affilée dans le jeu, sans qu'aucune ne s'échappe (votre record : %d).
+À vous dès que vous prenez un poisson avec deux étoiles de Taille.
+Un nouveau leurre pour le jeu de pêche : %s. Choisissez-le à la page Attirail de votre journal de pêche.
 Un curieux : +%d%%
 %s : retour au jeu
 %s : un jeu pendant que le bouchon est à l'eau
@@ -1382,18 +1414,34 @@ Le jeu de pêche est désactivé : /cchud fishgame on
 Le jeu de pêche se joue avec une canne à pêche en main.
 Un jeu pendant que le bouchon est à l'eau
 avec une canne à pêche en main, un petit jeu est proposé sur la barre d’incantation, et un bouton le lance (seul ce bouton est pris, jamais un de ceux de votre pêche) : maintenez une gâchette et votre leurre court le long de la ligne, relâchez et il dérive en arrière ; gardez-le près de l’ombre du poisson. Mieux vous jouez, plus le poids inventé de votre prochaine prise est lourd. Le même bouton le range. Ni votre lancer ni votre prise ne sont touchés
+Journal de pêche sur le bouton du jeu
+avec une canne à pêche en main et sans ligne à l'eau, le bouton du jeu de pêche (Y) ouvre votre journal de pêche, où l'on choisit les leurres ; tant que le bouchon est à l'eau il reste au jeu, comme avant. Aucun autre bouton n'est pris. Désactivé : entre deux lancers ce bouton fait ce qu'il faisait
 avec une canne à pêche en main : lancer le jeu de pêche, ou le ranger et le reprendre
-%d pris, %d espèces, %d échappés
-Le plus lourd : %s, %s
 Poissons
 Eaux
+Attirail
+%d pris, %d espèces, %d échappés
+Le plus lourd : %s, %s
 Rien de pris pour l'instant. Emportez une canne au bord de l'eau.
+Comment une prise gagne ses étoiles
+La Taille est le poids comparé à l'habituel pour son espèce. Un poisson curieux pèse plus, alors gardez la jauge pleine.
+Le Combat est la part du temps de la ligne où votre leurre est resté près du poisson.
+L'État, ce sont vos prises d'affilée sans qu'aucune ne s'échappe. Trois d'affilée donnent deux étoiles, six en donnent trois.
+Les Marques sont une affaire de chance. Un poisson curieux améliore les chances.
+Le Combat et l'État se gagnent dans le jeu de pêche. Sans lui, une prise a une étoile dans chacun.
+En service
+À vous. %s le met en service.
+Les leurres sont pour le jeu de pêche, qui est désactivé (/cchud fishgame on).
 Pris : %d
 Le plus lourd : %s, à %s
 Première prise : %s
+Vous connaissez ce poisson entièrement, avec trois étoiles dans les quatre.
 Pris ici : %d
 Espèces trouvées ici : %d
-ouvrir ou fermer votre journal de pêche: chaque espèce que vous avez prise, la plus lourde de chacune, et les eaux où vous avez pêché
+À vous
+Pas encore à vous
+Utiliser ce leurre
+ouvrir ou fermer votre journal de pêche : chaque espèce que vous avez prise, la plus lourde de chacune et ses meilleures étoiles, ce que vous en avez appris, les eaux où vous avez pêché et les leurres du jeu de pêche
 Vol
 atterrissage anticipé
 atterrissage au prochain point de vol
@@ -1619,7 +1667,6 @@ Les vaincre a changé votre réputation : %s
 Portait, sur %d que vous avez fouillées : %s
 Pris sur son corps : %s
 Vue pour la dernière fois
-Où elle vit
 %s Page suivante
 Connues : %d, dont %d entièrement
 Affiché : %s
@@ -1962,6 +2009,23 @@ Une petite baisse ! Tenez bon. Les vrais murlocs ne vendent jamais.
 Mrglcoin se repose. La prochaine grande vague arrive, mrgl.
 Tout le lac veut du Mrglcoin ! Mrglglgl !
 Glouglou a quitté l'étang, et les jetons sont partis avec lui.
+Nouvelle pièce, même lac ! Mrglcoin repart de dix, et cette fois il ne fait que monter.
+Une bande de guerre se rassemble à Tranchecolline, et toutes les haches de Durotar sont déjà retenues.
+Des pillards kolkars ont attaqué les chariots de minerai sur la route des Tarides.
+Les tanneurs des Pitons-du-Tonnerre ont une grosse commande d'Orgrimmar pour du cuir de selle.
+La KapitalRisk creuse dans les pâturages des kodos en Mulgore, et les troupeaux se sont dispersés.
+Les barques de Sen'jin sont rentrées basses sur l'eau, les cales pleines.
+Les murlocs ont encore coupé les filets au large des îles de l'Écho.
+La Société royale des apothicaires a passé une grosse commande, et personne ne demande pourquoi.
+Des croisés écarlates ont brûlé une charrette d'herbes sur la route de Brill.
+Les nobles de Hurlevent ont voté des fonds pour de nouveaux remparts, et le Fonds tient le contrat.
+Les Défias ont attaqué une caravane d'étoffes dans la Marche de l'Ouest.
+Des mineurs de Forgefer ont trouvé un filon neuf sous le Loch Modan.
+Des troggs ont envahi les galeries du bas, et les mineurs restent dehors tant qu'ils n'en sont pas chassés.
+Un bricoleur de Brikabrok a construit un moteur qui tourne une journée entière sans prendre feu.
+Un atelier de Brikabrok a fait sauter son propre mur. Personne n'est blessé, mais les pièces sont perdues.
+Les Sentinelles ont demandé à Puits de lune des remèdes pour tous les avant-postes d'Orneval.
+Les haches des Chanteguerres abattent en Orneval les bosquets où Puits de lune cueille.
 Horde
 Alliance
 une pièce
@@ -2035,7 +2099,28 @@ La rumeur d'une descente a fait plonger une société écran bien en dessous de 
 Rachetée
 une OPA
 Quelqu'un a racheté le contenu d'une société écran à sa pleine valeur, et l'écart s'est refermé en une cloche. Ses porteurs ont été payés à ce prix, et ceux qui avaient acheté avec une décote ont gagné tout l'écart d'un coup.
+Bruit de la route
+acheter la rumeur, vendre la nouvelle
+Un bruit sur une maison est arrivé à la corbeille une cloche avant la nouvelle. Ces bruits sont justes plus souvent que faux, et le prix bouge quand ils se confirment. Quand ils ne se confirment pas, le prix recule, et ma commission reste la même dans les deux cas. Les marchands disent : acheter la rumeur, vendre la nouvelle.
+Un nom à la corbeille
+des antécédents
+Le cartel Gentepression vous compte désormais parmi ses amis, alors je vous prête des parts, je vous vends des puts et je prends une commission plus faible. Votre réputation grandit avec chaque leçon, chaque jour où vous venez au tableau en détenant quelque chose, et chaque semaine que vous terminez devant le fonds Skyborne. Partout, les prêteurs font de meilleures conditions au marchand qui a fait ses preuves.
+Ruiné
+le risque de ruine
+Il ne vous restait presque rien, alors je vous ai avancé de nouveau mille jetons, et votre score repart de zéro. Qui perd la moitié doit doubler ce qui reste, rien que pour revenir au point de départ. Ceux qui durent ne misent jamais tout sur un seul prix.
+Les maisons de l'Alliance vous ont versé %s.
+Votre put sur %s a expiré et a payé %s.
+Votre put sur %s a expiré sans servir.
+Glouglou a relancé Mrglcoin à %s : vos %d pièces ont été converties en %d.
+Rachetée : ce que vous aviez dans %s a été réglé à sa pleine valeur.
+Appel de marge : votre vente à découvert de %s a été rachetée.
+Le Courtier vous a de nouveau avancé des jetons : %s, et votre score repart de zéro.
+La semaine est close : vous %s, le fonds Skyborne %s.
+Le bruit sur %s était vrai.
+Le bruit sur %s n'a rien donné.
 %d jetons
+Votre réputation auprès du cartel Gentepression est maintenant %s : la commission du Courtier est de %s.
+Le Courtier prête des parts et vend des puts une fois que votre réputation auprès du cartel Gentepression est %s.
 Pas encore de prix : lisez d'abord l'hôtel des ventes.
 Vous n'en détenez aucune part.
 Personne ne prête de Mrglcoin. Personne ne le reverrait jamais.
@@ -2043,7 +2128,6 @@ Vous n'êtes pas à découvert dessus.
 Personne ne vend de puts sur Mrglcoin.
 L'arrière-boutique ne traite qu'à Baie-du-Butin, Gadgetzan et Long-Guet.
 Le tableau attend la prochaine cloche : lisez l'hôtel des ventes et elle sonnera.
-Le Courtier prête des parts et vend des puts une fois que vous connaissez les bases : %d leçons sur %d.
 Pas assez de jetons : cela coûte %s.
 Le prix est au-dessus de celui du put : il ne paierait rien maintenant.
 Sur votre tableau : %d fortes hausses sur %d sont retombées en cinq cloches.
@@ -2058,10 +2142,8 @@ Une société écran qui détient %s et %s.
 Une société écran qui détient %s et %s, d'une valeur de %s ; son prix est %s cela.
 Rien derrière : à chaque cloche, il oscille au gré de l'humeur du lac.
 Tout le marché : il bouge comme ses marchandises et grandit de %s par jour.
-Appel de marge : votre vente à découvert de %s a été rachetée.
-Rachetée : ce que vous aviez dans %s a été réglé à sa pleine valeur.
-Nouvelle leçon : %s, dans Leçons.
 La cloche : de nouveaux prix au tableau.
+Nouvelle leçon : %s, dans Leçons.
 Pas encore de prix : lisez tous les prix et le tableau s'ouvre.
 Valeur %s : vous %s, tout le marché %s depuis vos débuts.
 %s à dépenser
@@ -2144,10 +2226,12 @@ En parts et pièces
 En ventes à découvert
 En puts, si utilisés maintenant
 Depuis vos débuts : vous %s, tout le marché %s
+Semaines terminées devant le fonds Skyborne : %d sur %d
+Cartel Gentepression
 La vente à découvert et les puts vous sont ouverts.
-La vente à découvert et les puts s'ouvrent une fois les bases acquises : %d leçons sur %d.
 La prochaine cloche peut sonner dans %d min, quand vous lirez l'hôtel des ventes.
 La prochaine cloche sonne quand vous lisez l'hôtel des ventes.
+Pour commencer, choisissez une maison sur le tableau ci-dessous et appuyez sur A pour en négocier une part.
 Prix
 sur %d marchandises
 Vous en détenez %d, payées %s, valant %s maintenant.
@@ -2158,6 +2242,7 @@ Votre valeur à chaque cloche : vert en hausse, rouge en baisse
 À découvert : %s
 %d parts dues, %s mis de côté
 Put : %s
+%d parts à %s, expire à la prochaine cloche
 %d parts à %s, encore %d cloches
 aucune donnée
 Confirmer : %s

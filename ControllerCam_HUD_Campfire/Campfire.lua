@@ -815,9 +815,23 @@ local function Orbit(s, k)
     if k > 0 then Call(MoveViewRightStart, s.speed * k) else Call(MoveViewRightStop) end
 end
 
+-- A scene cut short out of a fight (you moved, pressed something, opened a window): the camera is yours at
+-- once, and the screen comes back over CF.LEAVE instead of in one frame. Anything that cannot wait (a fight,
+-- a loading screen, the next scene, a flight's film) settles it first: the screen as it was, now.
+CF.LEAVE = 0.35
+CF.SOFT = { moving = true, casting = true, travelling = true, ["a button"] = true, ["a window"] = true }
+local leaving
+function CF.Settle()
+    local l = leaving
+    leaving = nil
+    if l then l.tween:Finish() end
+    if cine then ns.FadeStop(cine, true) end
+end
+
 function CF.Start(asked)
     if CF.scene then return false end
     if Yes(InCombatLockdown()) or Yes(UnitAffectingCombat("player")) then return false end
+    CF.Settle()
     Build()
     local okA, alpha = pcall(UIParent.GetAlpha, UIParent)
     local s = {
@@ -855,7 +869,10 @@ end
 
 function CF.Finish(why)
     local s = CF.scene
-    if not s then return end
+    if not s then
+        if leaving and not CF.SOFT[why or ""] then CF.Settle() end    -- (a fight while the screen came back)
+        return
+    end
     CF.scene = nil
     Call(MoveViewRightStop)
     if s.out then                                      -- the distance it had
@@ -864,10 +881,22 @@ function CF.Finish(why)
         if cur and s.zoom and GetTime() - s.at > 1.5 then back = cur - s.zoom end   -- (settled by now: what it moved)
         if back > 0.05 then Call(CameraZoomIn, back) elseif back < -0.05 then Call(CameraZoomOut, -back) end
     end
-    SetUIAlpha(s.alpha)
+    CF.Settle()
+    if CF.SOFT[why or ""] and cine and not Yes(InCombatLockdown()) then
+        local okA, from = pcall(UIParent.GetAlpha, UIParent)
+        from = (okA and type(Plain(from)) == "number") and from or s.alpha
+        if cine.face then cine.face:Hide() end          -- (a 3D model would stand there alone as the rest fades)
+        ns.FadeOut(cine, CF.LEAVE)
+        local l = {}
+        leaving = l
+        l.tween = ns.Tween(CF.LEAVE, function(k) SetUIAlpha(from + (s.alpha - from) * k) end,
+            function() if leaving == l then leaving = nil end end)
+    else
+        SetUIAlpha(s.alpha)
+        if cine then cine:Hide() end
+    end
     CF.Minimap(s, false)
     if ns.Veil then ns.Veil("camp", false) end
-    if cine then cine:Hide() end
     Hold(false)
     CF.playedAt, CF.last, CF.stillSince = GetTime(), why, GetTime()
     ns.Note("campfire: the scene ends (%s) after %.0f s", tostring(why), GetTime() - s.at)

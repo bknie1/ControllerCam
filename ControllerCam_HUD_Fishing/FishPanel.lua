@@ -217,6 +217,8 @@ function P:Refresh()
         if c.weight then text = text .. "  " .. J.Pounds(c.weight) end
         if c.new then text = text .. "  |cffffd24a" .. L["new!"] .. "|r"
         elseif c.best then text = text .. "  |cffffd24a" .. L["best!"] .. "|r" end
+        local stars = c.stars and J.StarWords(c.stars) or ""           -- (what it earned more than one star in)
+        if stars ~= "" then text = text .. "\n" .. stars end
         frame.latest:SetText(text)
     else
         frame.latest:SetText("")

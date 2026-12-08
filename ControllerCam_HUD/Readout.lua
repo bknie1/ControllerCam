@@ -273,13 +273,15 @@ end
 ---------------------------------------------------------------------------
 -- A catch (FishLog.lua tells it)
 ---------------------------------------------------------------------------
-function R.Catch(name, icon, quality, count, weight, new, best)
+function R.Catch(name, icon, quality, count, weight, new, best, stars)
     local q = quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
     local title = tostring(name or "")
     if count and count > 1 then title = ("%s  x%d"):format(title, count) end
     local sub = weight and ns.FishLog.Pounds(weight) or ""
     if new then sub = sub .. "   |cffffd24a" .. L["new!"] .. "|r"
     elseif best then sub = sub .. "   |cffffd24a" .. L["best!"] .. "|r" end
+    -- (its stars, where it earned more than one in something: the fish journal's, FishLog.lua)
+    if type(stars) == "string" and stars ~= "" then sub = (sub ~= "" and (sub .. "   ") or "") .. stars end
     return R.Show({ kind = "fish", title = title, sub = sub, icon = icon,
                     titleColor = q and { q.r, q.g, q.b } or nil })
 end

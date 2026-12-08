@@ -166,19 +166,22 @@ local function Draw(f, v, now)
         return
     end
     local c = W.COLOR[v.school or "holy"] or W.COLOR.holy
-    local breath = math.sin(now * 3)
-    local out = 10 + 14 * v.flare                       -- the flare reaches out, then settles on the bar
+    local still = ns.Calm()                             -- (Reduce animations: it fades in and out, and that is all)
+    local breath = still and 0 or math.sin(now * 3)
+    local out = 10 + (still and 0 or 14 * v.flare)      -- the flare reaches out, then settles on the bar
     v.glow:ClearAllPoints()
     v.glow:SetPoint("TOPLEFT", f.health, "TOPLEFT", -out, out * 0.8)
     v.glow:SetPoint("BOTTOMRIGHT", f.health, "BOTTOMRIGHT", out, -out * 0.8)
     v.glow:SetVertexColor(c[1], c[2], c[3], 1)
     v.glow:SetAlpha(ns.Clamp((0.3 + 0.1 * breath) * v.a + 0.6 * v.flare, 0, 1))
     v.glow:Show()
-    for _, edge in ipairs({ v.top, v.bottom }) do
-        edge:SetVertexColor(c[1], c[2], c[3], 1)
-        edge:SetAlpha(ns.Clamp((0.6 + 0.15 * breath) * v.a + 0.4 * v.flare, 0, 1))
-        edge:Show()
-    end
+    local edgeA = ns.Clamp((0.6 + 0.15 * breath) * v.a + 0.4 * v.flare, 0, 1)
+    v.top:SetVertexColor(c[1], c[2], c[3], 1)
+    v.top:SetAlpha(edgeA)
+    v.top:Show()
+    v.bottom:SetVertexColor(c[1], c[2], c[3], 1)
+    v.bottom:SetAlpha(edgeA)
+    v.bottom:Show()
 end
 
 local KEYS = { "target", "focus", "player" }

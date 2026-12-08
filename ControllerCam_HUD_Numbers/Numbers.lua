@@ -1116,12 +1116,14 @@ place:SetScript("OnUpdate", ns.Protect(function(_, dt)
         Read(now)
         if ns.db.soonBuffs then ReadBuffs(now) end
     end
-    RC.Place()
-    for _, t in ipairs(ns.db.soonCallouts and RC.track or {}) do
-        local r = t.readyAt
-        if r and t.dur and t.dur >= RC.MIN and r - RC.Early() - now <= RC.LEAD and r > now - READ * 2
-           and t.calledGen ~= t.gen then
-            Start(t)
+    local early                                             -- (the game's setting: asked once a frame, if at all)
+    if ns.db.soonCallouts then
+        for _, t in ipairs(RC.track) do
+            local r = t.readyAt
+            if r and t.dur and t.dur >= RC.MIN and t.calledGen ~= t.gen and r > now - READ * 2 then
+                early = early or RC.Early()
+                if r - early - now <= RC.LEAD then Start(t) end
+            end
         end
     end
     if ns.db.soonBuffs then
@@ -1130,11 +1132,21 @@ place:SetScript("OnUpdate", ns.Protect(function(_, dt)
             if r and r - now <= RC.LEAD and r > now - READ * 2 and b.calledGen ~= b.gen then Start(b) end
         end
     end
+    -- nothing called out and nothing to drag: the rest is for the rows (where they stand follows the bars)
+    if #RC.live == 0 then
+        if grip and grip:IsShown() then RC.Place() end
+        return
+    end
+    RC.Place()
     local calm = ns.Calm and ns.Calm()
     for i = #RC.live, 1, -1 do
         local c = RC.live[i]
         if c.gen == c.t.gen and not c.ready and c.t.readyAt then        -- its time put right: it moves with it
-            c.readyAt = c.t.readyAt - (c.kind == "fade" and 0 or RC.Early())
+            if c.kind == "fade" then c.readyAt = c.t.readyAt
+            else
+                early = early or RC.Early()
+                c.readyAt = c.t.readyAt - early
+            end
         end
         local stale = c.gen ~= c.t.gen and (not c.ready or c.kind == "now")   -- refreshed or cast again: not news
         if stale or not Look(c, now, calm) then
@@ -1209,6 +1221,8 @@ end
 
 -- For the debug report
 function RC.Describe()
+    if RC.active then RC.Place() end                        -- (where they would stand now: not kept up to date
+                                                            -- while nothing is called out)
     local out = { ("on: %s, at %s, %s"):format(tostring(RC.active), tostring(RC.x), tostring(RC.y)),
                   ("rows live: %d, called out: %d, pops %.2f s early"):format(#RC.live, RC.shown or 0, RC.Early()) }
     local now = GetTime()

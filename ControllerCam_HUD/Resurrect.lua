@@ -12,6 +12,7 @@ local L = ns.L
 local RS = {}
 ns.Resurrect = RS
 RS.TICK = 0.2
+RS.FADE = 0.3                    -- it fades in and out
 RS.LOW, RS.TALL = 34, 58     -- one line, or the countdown with the reminder under it
 
 local frame
@@ -53,13 +54,13 @@ end
 function RS.Update()
     local words = RS.Words()
     if not words then
-        if frame then frame:Hide() end
+        if frame then ns.FadeOut(frame, RS.FADE) end
         return
     end
     Build()
     frame.text:SetText(words)
     frame:SetHeight(words:find("\n", 1, true) and RS.TALL or RS.LOW)
-    frame:Show()
+    ns.FadeIn(frame, RS.FADE)
 end
 
 local acc = 0

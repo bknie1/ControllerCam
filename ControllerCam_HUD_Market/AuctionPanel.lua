@@ -27,8 +27,8 @@
 --   * the Exchange (switch: ahExchange): a trading game on a page of its own, with play money (chits), nine
 --     trading houses whose prices follow real goods, the Goblin back room's four shells that hold them, and a
 --     murloc's coin with nothing behind it (Exchange.lua). The board moves at a bell, at most every two hours.
---     Your account first, then what you hold, then the board. A opens the trade sheet (buy, sell, and once you
---     know the basics short and puts; Y the kind of trade, the d-pad how many, A again to trade, B to close it);
+--     Your account first, then what you hold, then the board. A opens the trade sheet (buy, sell, and once the
+--     Cartel counts you Friendly short and puts; Y the kind of trade, the d-pad how many, A again to trade, B to close it);
 --     on a put, A uses it. Y opens the Broker's lessons. Nothing in it is gold or an auction.
 --   * the Broker: a goblin auctioneer's counter (the auctioneer you talk to as its portrait), who greets you
 --     with one of the game's own goblin lines when the Market opens (a switch turns it off).
@@ -1908,11 +1908,23 @@ local function ShowHousePane(e)
         if #db.puts > 0 then facts[#facts + 1] = L["In puts, if used now"] .. " " .. X.Chits(inPuts) end
         local you, market = X.Score()
         if you then facts[#facts + 1] = L["Since you started: you %s, the whole market %s"]:format(X.ShareText(you), X.ShareText(market)) end
+        local week = db.week                                 -- the weeks closed, you against the fund
+        if week and week.n > 0 then
+            facts[#facts + 1] = L["Weeks closed ahead of the Skyborne fund: %d of %d"]:format(week.won, week.n)
+        end
+        -- your standing with the cartel, as the game shows a reputation: the rank, and the points to the next
+        local _, rank, rep, after = X.Standing()
+        facts[#facts + 1] = L["Steamwheedle Cartel"] .. ": " .. X.StandingName(rank)
+            .. (after and (GREY .. ("  %d / %d"):format(rep - rank.at, after.at - rank.at) .. "|r") or "")
         facts[#facts + 1] = X.Unlocked() and (GREEN .. L["Short selling and puts are open to you."] .. "|r")
-            or (GREY .. L["Short selling and puts open once you know the basics: %d of %d lessons."]:format(X.Basics(), X.UNLOCK) .. "|r")
+            or (GREY .. X.LockedText() .. "|r")
         local wait = not X.Stale() and X.NextBell()           -- the bell: when the board can move again
         facts[#facts + 1] = GREY .. (wait and L["The next bell can ring in %d min, when you read the auction house."]:format(math.ceil(wait / 60))
             or L["The next bell rings when you read the auction house."]) .. "|r"
+        if not (next(db.held) or next(db.shorts) or #db.puts > 0 or db.trades) and X.Price("sky") then
+            said[#said + 1] = GOLD .. L["To begin, choose a house on the board below and press A to trade a share of it."] .. "|r"
+        end
+        for _, line in ipairs(X.News()) do said[#said + 1] = line end   -- what happened at the last bell
     else                                                     -- a house or the coin
         local h = e.x
         pane.icon:SetTexture(Icon({ id = h.icon }))
@@ -2030,14 +2042,16 @@ local function HouseRow(r, e)
         else
             local p = e.put
             r.name:SetText(L["Put: %s"]:format(h.name))
-            r.why:SetText(GREY .. L["%d shares at %s, %d bells left"]:format(p.n, X.Fmt(p.strike), p.left) .. "|r")
+            r.why:SetText(GREY .. (p.left <= 1 and L["%d shares at %s, runs out at the next bell"]:format(p.n, X.Fmt(p.strike))
+                or L["%d shares at %s, %d bells left"]:format(p.n, X.Fmt(p.strike), p.left)) .. "|r")
             r.price:SetText(X.Chits(X.PutWorth(p)))
             r.trend:SetText(X.GainText(X.PutWorth(p) - p.paid))
         end
         return
     end
     r.name:SetText(h.name)
-    r.why:SetText(GREY .. h.trader .. ", " .. h.race .. "  ·  " .. X.SIDES[h.side] .. "  ·  " .. h.goods .. "|r")
+    r.why:SetText((X.Word(h.key) and (GOLD .. L["Word from the road"] .. "|r" .. GREY .. "  ·  |r") or "")
+        .. GREY .. h.trader .. ", " .. h.race .. "  ·  " .. X.SIDES[h.side] .. "  ·  " .. h.goods .. "|r")
     local price = X.Price(h.key)
     r.price:SetText(price and (AMBER .. X.Fmt(price) .. "|r") or (GREY .. L["no data"] .. "|r"))
     r.trend:SetText(price and X.ShareText((X.Change(h.key))) or "")
@@ -2047,6 +2061,9 @@ end
 -- the trade itself with what it costs, how many, the kind of trade, and back
 function AP.ExchangeChips(chosen)
     local X, t = ns.Exchange, AP.xsheet
+    for _, kit in ipairs(X.Sounds()) do                      -- the bell that just rang, coins paid at it
+        if PlaySound then pcall(PlaySound, kit, "SFX") end
+    end
     if t then
         view.chips = AP.CHIPS.xsheet
         local q = X.Quote(t.how, t.key, t.n)
@@ -2223,7 +2240,10 @@ local function RunTape(text, foot)
     if t.clips and not calm and type(round) == "number" and round > 0 and room > 0 and round > room then
         t.text:SetWidth(round * 2 + 4)
         t.text:SetText(text .. gap .. text .. gap)
-        t.round, t.x, t.running = round, 0, true
+        -- (new prices on a tape that was running: it runs on from where it had got to, not from its start again)
+        t.round, t.x, t.running = round, t.running and -((-(t.x or 0)) % round) or 0, true
+        t.text:ClearAllPoints()
+        t.text:SetPoint("LEFT", t, "LEFT", t.x, 0)
         t:SetScript("OnUpdate", ns.Protect(function(self, dt)
             self.x = self.x - (tonumber(dt) or 0) * AP.TAPE_SPEED
             if -self.x >= self.round then self.x = self.x + self.round end
@@ -2876,6 +2896,7 @@ function AP:TradeKind()
             or (not h.coin and (how == "short" or how == "put" or how == "putlow"))
         if shown then t.how = how; break end
     end
+    t.n = math.min(t.n, X.Most(t.how, t.key) or t.n)
     self:Refresh()
 end
 
@@ -2930,6 +2951,7 @@ function AP:Pad(button)
         elseif button == "PAD4" then self:TradeKind()
         elseif button == "PADDLEFT" or button == "PADDRIGHT" then
             t.n = ns.Exchange.Step(t.n, button == "PADDRIGHT" and 1 or -1)
+            t.n = math.min(t.n, ns.Exchange.Most(t.how, t.key) or t.n)   -- (never more than you hold or owe)
             self:Refresh()
         elseif button == "PAD2" then AP.xsheet = nil; self:Refresh()
         elseif button == "PADLTRIGGER" then AP.xsheet = nil; self:Page(-1)

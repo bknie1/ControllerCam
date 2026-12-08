@@ -33,6 +33,7 @@ ns.RegisterSetting({
 
 H.FLIGHT_GAP = 20 * 60        -- a flight brings the reminder when the last one was at least this long ago
 H.IN, H.HOLD, H.OUT = 0.9, 6, 1.4
+H.GONE = 0.25                    -- put away before its time (a fight): this quick a fade
 H.Y = 250
 H.ICON = "Interface\\Icons\\INV_Drink_07"
 local RINGS = 3
@@ -138,10 +139,10 @@ local driver = CreateFrame("Frame")
 local function Tick() H.Draw(GetTime()) end
 Tick = ns.Protect(Tick)
 
-function H.Hide()
+function H.Hide()                                        -- (put away early, by a fight: a short fade)
     H.live = nil
     driver:SetScript("OnUpdate", nil)
-    if frame then frame:Hide() end
+    if frame then ns.FadeOut(frame, H.GONE) end
 end
 
 -- How long you have played since you logged in, in words
@@ -161,6 +162,7 @@ function H.Show(why)
     frame.title:SetText(L["Time for a sip of water"])
     frame.sub:SetText(sub)
     H.live = { at = now, calm = ns.Calm() and true or false, why = why }
+    ns.FadeStop(frame)
     frame:Show()
     H.Draw(now)
     driver:SetScript("OnUpdate", Tick)

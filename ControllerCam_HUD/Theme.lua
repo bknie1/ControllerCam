@@ -1320,16 +1320,18 @@ local YELLOW = { 1, 0.86, 0.25 }
 local function Mix(a, b, k)
     return a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k
 end
--- r, g, b, alpha of the glow at this moment (now: GetTime())
+-- r, g, b, alpha of the glow at this moment (now: GetTime()). With Reduce animations each state keeps to one
+-- colour, the middle of its two, and does not pulse.
 function ns.ThreatLook(state, now)
     local C = ns.colors
+    local still = ns.Calm()
     if state == "max" then
-        return C.angry[1], C.angry[2], C.angry[3], 0.85 + 0.15 * math.sin(now * 4)
+        return C.angry[1], C.angry[2], C.angry[3], 0.85 + (still and 0 or 0.15 * math.sin(now * 4))
     elseif state == "gaining" then
-        local r, g, b = Mix(C.angry, YELLOW, 0.5 + 0.5 * math.sin(now * 7))
+        local r, g, b = Mix(C.angry, YELLOW, 0.5 + (still and 0 or 0.5 * math.sin(now * 7)))
         return r, g, b, 0.75
     elseif state == "losing" then
-        local r, g, b = Mix(YELLOW, C.calm, 0.5 + 0.5 * math.sin(now * 4))
+        local r, g, b = Mix(YELLOW, C.calm, 0.5 + (still and 0 or 0.5 * math.sin(now * 4)))
         return r, g, b, 0.7
     elseif state == "calm" then
         return C.calm[1], C.calm[2], C.calm[3], 0.4

@@ -1361,7 +1361,27 @@ Se alimenta de día, lo contrario del pargo nocturno en casi todo, y aun así co
 No es exactamente un pez. No está de acuerdo con acabar en tu anzuelo, y te lo hará saber.
 Pálido como el hielo de río, de los lagos fríos y claros del norte.
 Vas a necesitar las dos manos, y quizá un amigo.
+Dónde vive
+Cómo se pesca
+Para qué sirve
+Cómo se cocina
+Lo que dice la gente
+dónde vive
+cómo se pesca
+para qué sirve
+cómo se cocina
+lo que la gente dice de él
+Saca uno con dos estrellas de Tamaño para saber dónde vive. Un pez bien crecido muestra a qué aguas se atiene.
+Saca uno con dos estrellas de Lucha para saber cómo se pesca. Las mañas de un pez se aprenden quedándose a su lado.
+Saca uno con dos estrellas de Estado para saber para qué sirve. Los compradores comentan un pez que llega limpio.
+Saca uno con dos estrellas de Estado para saber cómo se cocina. Los cocineros comentan un pez que llega limpio.
+Saca uno con dos estrellas de Marcas para saber lo que la gente dice de él. Un pez vistoso da que hablar.
 %.1f lb
+Tamaño
+Lucha
+Estado
+Marcas
+Diario de pesca, %s: has aprendido %s.
 Nuevo en tu diario de pesca: %s, %s.
 Nuevo en tu diario de pesca: %s.
 Tu %s más pesado hasta ahora: %s (antes %s).
@@ -1369,6 +1389,18 @@ Escapados
 Cebo %s
 Sin cebo
 Capturados %d
+Anzuelo simple
+Este es el juego tal como viene, con un alcance parejo, un pez parejo y todo el peso por uno curioso.
+Cucharilla brillante
+Su destello llega lejos, así que tu señuelo alcanza un tercio más y el medidor se llena más rápido. Atrae a los peces vistosos, por eso las Marcas finas salen cerca del doble de veces, pero un pez curioso añade solo la mitad del peso.
+Plomo
+Es pesado, así que tu señuelo gana velocidad despacio, se desliza más lejos cuando sueltas y alcanza menos. Pesca en lo hondo, donde están los grandes, por eso un pez curioso añade la mitad más de peso. Úsalo para ganar estrellas de Tamaño.
+Mosca de plumas
+Baila sobre el agua y el pez la persigue, más rápido y girando antes. Un pez trabajado así cuenta un tercio más para sus estrellas de Lucha.
+Tuyo tras sacar %d peces (hasta ahora: %d).
+Tuyo tras %d capturas seguidas en el juego, sin que se escape ninguna (tu mejor racha: %d).
+Tuyo cuando saques un pez con dos estrellas de Tamaño.
+Un señuelo nuevo para el juego de pesca: %s. Elígelo en la página Aparejos de tu diario de pesca.
 Uno curioso: +%d%%
 %s: volver al juego
 %s: un juego mientras el flotador está fuera
@@ -1382,18 +1414,34 @@ El juego de pesca está desactivado: /cchud fishgame on
 El juego de pesca se juega con una caña en las manos.
 Un juego mientras el flotador está fuera
 con una caña en las manos se ofrece un pequeño juego en la barra de lanzamiento, y un botón lo inicia (solo se ocupa ese botón, nunca uno que use tu pesca): mantén un gatillo y tu señuelo corre por el sedal, suéltalo y vuelve a la deriva; mantenlo junto a la sombra del pez. Cuanto mejor lo hagas, más pesará el peso inventado de tu próxima captura. El mismo botón lo guarda. Nunca toca tu lanzamiento ni tu captura
+Diario de pesca en el botón del juego
+con una caña de pescar en las manos y sin sedal en el agua, el botón del juego de pesca (Y) abre tu diario de pesca, donde se eligen los señuelos; mientras el flotador está fuera es del juego, como antes. No se toma ningún otro botón. Desactivado: entre lances ese botón hace lo que hacía
 con una caña en las manos: iniciar el juego de pesca, o guardarlo y recuperarlo
-%d capturados, %d tipos, %d escapados
-El más pesado: %s, %s
 Peces
 Aguas
+Aparejos
+%d capturados, %d tipos, %d escapados
+El más pesado: %s, %s
 Aún no has sacado nada. Lleva una caña al agua.
+Cómo gana sus estrellas una captura
+El Tamaño es el peso comparado con lo habitual en su tipo. Un pez curioso pesa más, así que mantén lleno el medidor.
+La Lucha es cuánto del tiempo del sedal estuvo tu señuelo junto al pez.
+El Estado son tus capturas seguidas sin que se escape ninguna. Tres seguidas dan dos estrellas, seis dan tres.
+Las Marcas son suerte. Un pez curioso mejora las probabilidades.
+La Lucha y el Estado se ganan en el juego de pesca. Sin él, una captura tiene una estrella en cada uno.
+En uso
+Tuyo. %s lo pone en uso.
+Los señuelos son para el juego de pesca, que está desactivado (/cchud fishgame on).
 Capturados: %d
 El más pesado: %s, en %s
 Primera captura: %s
+Conoces este pez del todo, con tres estrellas en las cuatro.
 Capturados aquí: %d
 Tipos encontrados aquí: %d
-abrir o cerrar tu diario de pesca: cada tipo que has sacado, el más pesado de cada uno, y las aguas en las que has pescado
+Tuyo
+Aún no es tuyo
+Usar este señuelo
+abrir o cerrar tu diario de pesca: cada tipo que has sacado, el más pesado de cada uno y sus mejores estrellas, lo que has aprendido de él, las aguas en las que has pescado y los señuelos del juego de pesca
 Vuelo
 aterrizaje anticipado
 aterrizaje en el siguiente punto de vuelo
@@ -1619,7 +1667,6 @@ Derrotarlas cambió tu reputación: %s
 Llevaba, de %d que despojaste: %s
 Tomado de su cuerpo: %s
 Vista por última vez
-Dónde vive
 %s Página siguiente
 Conocidas: %d, %d de ellas del todo
 Mostrando: %s
@@ -1962,6 +2009,23 @@ Mrglcoin solo sube, amigo. ¡Sube como una burbuja desde el fondo!
 Mrglcoin descansa. La próxima gran ola ya viene, mrgl.
 ¡Todo el lago quiere Mrglcoin! ¡Mrglglgl!
 Gárgaras se ha ido del estanque, y las fichas se fueron con él.
+¡Moneda nueva, el mismo lago! Mrglcoin empieza otra vez en diez, y esta vez solo sube.
+Una partida de guerra se reúne en Cerrotajo, y todas las hachas de Durotar tienen dueño.
+Asaltantes Kolkar atacaron los carros de mineral en el camino que cruza Los Baldíos.
+Los curtidores de Cima del Trueno tienen un gran pedido de Orgrimmar de cuero para sillas de montar.
+Ventura y Cía. está excavando en los pastos de los kodos en Mulgore, y las manadas se han dispersado.
+Las barcas de Sen'jin volvieron a casa muy hundidas en el agua, con las bodegas llenas.
+Los múrlocs han vuelto a cortar las redes frente a las Islas del Eco.
+La Real Sociedad de Boticarios ha hecho un gran pedido, y nadie pregunta para qué.
+Cruzados Escarlata quemaron un carro de hierbas en el camino a Rémol.
+Los nobles de Ventormenta han aprobado dinero para murallas nuevas, y el Fondo tiene el contrato.
+Los Defias asaltaron una caravana de telas en los Páramos de Poniente.
+Mineros de Forjaz dieron con una veta nueva bajo Loch Modan.
+Los troggs irrumpieron en las galerías inferiores, y los mineros no bajan hasta que los echen.
+Un manitas de Ciudad Manitas ha construido un motor que funciona un día entero sin prenderse fuego.
+Un taller de Ciudad Manitas reventó su propia pared. No hay heridos, pero las piezas se han perdido.
+Las Centinelas han pedido a Pozo de la Luna remedios para todos los puestos de Vallefresno.
+Las hachas Grito de Guerra talan las arboledas de Vallefresno donde recolecta Pozo de la Luna.
 Horda
 Alianza
 una moneda
@@ -2035,7 +2099,28 @@ El rumor de una redada hundió una sociedad pantalla muy por debajo de lo que ti
 Comprada entera
 una adquisición
 Alguien compró lo que tenía una sociedad pantalla por su valor completo, y la brecha se cerró en una campana. A sus accionistas se les pagó a ese precio, y quienes compraron con descuento ganaron toda la brecha de una vez.
+Rumor del camino
+compra con el rumor, vende con la noticia
+El rumor sobre una casa llegó al parqué una campana antes que la noticia. Un rumor así acierta más veces de las que falla, y el precio se mueve cuando se cumple. Cuando no se cumple, el precio retrocede, y mi comisión es la misma en los dos casos. Los comerciantes dicen: compra con el rumor, vende con la noticia.
+Un nombre en el parqué
+un historial
+El Cártel Bonvapor ya te cuenta entre sus amigos, así que te presto acciones, te vendo puts y cobro una comisión menor. Tu reputación crece con cada lección, con cada día que vienes al tablero teniendo algo y con cada semana que cierras por delante del fondo Skyborne. En todas partes los prestamistas dan mejores condiciones a un comerciante con historial.
+Arruinado
+el riesgo de ruina
+Te quedaba casi nada, así que te he adelantado otra vez mil fichas, y tu marca empieza de nuevo. Quien pierde la mitad tiene que doblar lo que le queda solo para volver a donde estaba. Los que duran nunca lo ponen todo en un solo precio.
+Las casas de la Alianza te pagaron %s.
+Tu put sobre %s venció y pagó %s.
+Tu put sobre %s venció sin usarse.
+Gárgaras volvió a lanzar Mrglcoin a %s: tus %d monedas se convirtieron en %d.
+Comprada entera: lo que tenías en %s se liquidó por su valor completo.
+Llamada de margen: tu venta en corto de %s fue recomprada.
+El Corredor te ha adelantado fichas otra vez: %s, y tu marca empieza de nuevo.
+La semana ha cerrado: tú %s, el fondo Skyborne %s.
+El rumor sobre %s era cierto.
+El rumor sobre %s quedó en nada.
 %d fichas
+Tu reputación con el Cártel Bonvapor es ahora %s: la comisión del Corredor es del %s.
+El Corredor presta acciones y vende puts cuando tu reputación con el Cártel Bonvapor sea %s.
 Aún no hay precios: lee primero la casa de subastas.
 No tienes acciones de esta casa.
 Nadie presta Mrglcoin. Nadie lo recuperaría jamás.
@@ -2043,7 +2128,6 @@ No estás en corto aquí.
 Nadie vende puts sobre Mrglcoin.
 La trastienda solo negocia en Bahía del Botín, Gadgetzan y Vista Eterna.
 El tablero espera la próxima campana: lee la casa de subastas y sonará.
-El Corredor presta acciones y vende puts cuando conozcas lo básico: %d de %d lecciones.
 No tienes fichas suficientes: cuesta %s.
 El precio está por encima del precio del put: ahora no pagaría nada.
 En tu tablero: %d de %d grandes subidas retrocedieron en cinco campanas.
@@ -2058,10 +2142,8 @@ un %s por encima de
 Una sociedad pantalla con acciones de %s y %s, que valen %s; su precio está %s eso.
 Nada detrás: en cada campana oscila según el humor del lago.
 Todo el mercado: se mueve como sus mercancías y crece un %s al día.
-Llamada de margen: tu venta en corto de %s fue recomprada.
-Comprada entera: lo que tenías en %s se liquidó por su valor completo.
-Lección nueva: %s, en Lecciones.
 La campana: precios nuevos en el tablero.
+Lección nueva: %s, en Lecciones.
 Aún no hay precios: lee todos los precios y el tablero se abre.
 Valor %s: tú %s, todo el mercado %s desde que empezaste.
 %s para gastar
@@ -2144,10 +2226,12 @@ En acciones y monedas
 En ventas en corto
 En puts, si se usan ahora
 Desde que empezaste: tú %s, todo el mercado %s
+Semanas cerradas por delante del fondo Skyborne: %d de %d
+Cártel Bonvapor
 La venta en corto y los puts están a tu alcance.
-La venta en corto y los puts se abren cuando conozcas lo básico: %d de %d lecciones.
 La próxima campana puede sonar en %d min, cuando leas la casa de subastas.
 La próxima campana suena cuando lees la casa de subastas.
+Para empezar, elige una casa en el tablero de abajo y pulsa A para negociar una acción.
 Precio
 sobre %d mercancías
 Tienes %d, pagaste %s, ahora valen %s.
@@ -2158,6 +2242,7 @@ Tu valor en cada campana: verde sube, rojo baja
 En corto: %s
 %d acciones debidas, %s reservado
 Put: %s
+%d acciones a %s, vence con la próxima campana
 %d acciones a %s, quedan %d campanas
 sin datos
 Confirmar: %s

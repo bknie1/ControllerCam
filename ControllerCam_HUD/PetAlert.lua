@@ -23,6 +23,7 @@ ns.RegisterSetting({
 })
 
 PA.TICK = 0.25
+PA.GONE = 0.3                    -- how long it takes to fade away once the pet is content
 PA.Y = -92
 PA.COLORS = { [2] = { 1, 0.82, 0.25 }, [1] = { 1, 0.3, 0.22 } }     -- content, unhappy
 PA.SOUND = 8959                                                      -- the raid warning's
@@ -98,7 +99,7 @@ function PA.Update()
         end
     end
     if not mood then
-        if frame then frame:Hide() end
+        if frame then ns.FadeOut(frame, PA.GONE) end       -- (fed, or put away: it fades)
         PA.shape = nil
         return
     end
@@ -122,6 +123,7 @@ function PA.Update()
     else
         a = 0.9
     end
+    ns.FadeStop(f)                                         -- (hungry again while it was fading away)
     f:SetAlpha(a)
     f.glow:SetAlpha(resting and 0.35 or 0.55)
     if not f:IsShown() then f:Show(); PA.shown = PA.shown + 1 end

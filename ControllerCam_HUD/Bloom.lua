@@ -203,7 +203,7 @@ local function Draw(f, v)
     if g <= 0.001 then v.top:Hide(); v.bottom:Hide(); return end
     local look = B.LOOK[v.school or "nature"] or B.LOOK.nature
     local c = look.color
-    local sway = 0.8 + 0.12 * math.sin(GetTime() * 2.2)
+    local sway = 0.8 + (ns.Calm() and 0 or 0.12 * math.sin(GetTime() * 2.2))     -- (Reduce animations: steady)
     for i, t in ipairs({ v.top, v.bottom }) do
         t:SetWidth(math.max(1, w * g))
         if i == 1 then t:SetTexCoord(0, g, 0, 1) else t:SetTexCoord(0, g, 1, 0) end      -- the lower one mirrored

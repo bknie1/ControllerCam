@@ -367,7 +367,7 @@ local function Tick(_, dt)
             if o.threat then                                     -- around the bar too, while it matters
                 local r, g, b = ns.ThreatLook(o.threatState, now)
                 o.glow:SetVertexColor(r, g, b, 1)
-                o.glow:SetAlpha(0.55 + 0.35 * math.sin(now * (o.threat == "tank" and 5 or 12)))
+                o.glow:SetAlpha(0.55 + (ns.Calm() and 0.15 or 0.35 * math.sin(now * (o.threat == "tank" and 5 or 12))))
             elseif o.low and PS.Motion() then
                 o.glow:SetVertexColor(C.danger[1], C.danger[2], C.danger[3], 1)
                 o.glow:SetAlpha(0.25 + 0.25 * math.sin(now * 6))

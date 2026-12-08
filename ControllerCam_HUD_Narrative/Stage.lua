@@ -46,6 +46,7 @@ G.FADE = { "ObjectiveTrackerFrame", "QuestWatchFrame", "WatchFrame", "Controller
            "ControllerCamHUD_Compass", "PlayerFrame", "PetFrame", "ControllerCamHUD_player", "ControllerCamHUD_pet",
            "ControllerCamHUD_vertical", "ControllerCamHUD_vpet", "PartyFrame", "CompactPartyFrame" }
 G.FADING = 0.6                   -- seconds to fade them away
+G.BACK = 0.4                     -- and to bring them back once the story is over (a fight: at once)
 G.WIDE = 360                     -- a line is at most this wide
 G.SIZE = 12
 G.FACE = 36                      -- your portrait, beside what is said out loud
@@ -230,7 +231,7 @@ function G.PatternOf(script)
 end
 
 ---------------------------------------------------------------------------
--- The screen cleared for a story: what is not needed then fades (G.FADE), and comes back at once
+-- The screen cleared for a story: what is not needed then fades (G.FADE), and comes back when it is over
 ---------------------------------------------------------------------------
 G.faded, G.shade = {}, 0
 
@@ -261,19 +262,41 @@ local function Fade(dt)
     end
 end
 
--- All of it back as it was, at once
-function G.Unfade()
-    for f, a in pairs(G.faded) do pcall(f.SetAlpha, f, a) end
-    G.faded, G.shade = {}, 0
-    local R = ns.Rest                                    -- (the screen fade's own frames: back at once, as it has them)
+-- All of it as it is to be seen now: by how much of the story's shade is left
+local function Shaded()
+    local k = 1 - (G.shade or 0)
+    for f, a in pairs(G.faded) do pcall(f.SetAlpha, f, a * k) end
+    local R = ns.Rest                                    -- (the screen fade's own frames, as it has them)
     if R and R.frames then
         for f, base in pairs(R.frames) do
             if ns.StoryFades(f) and not (R.muted and R.muted[f]) then
-                pcall(f.SetAlpha, f, base * (R.active and R.alpha or 1))
+                pcall(f.SetAlpha, f, base * (R.active and R.alpha or 1) * k)
             end
         end
     end
 end
+
+-- All of it back as it was: at once, or (soft: the story is over, nothing presses) over G.BACK, the way it
+-- went. A fight meanwhile brings the rest back at once.
+local back = CreateFrame("Frame")
+local Return
+function G.Unfade(soft)
+    back:SetScript("OnUpdate", nil)
+    if soft and (G.shade or 0) > 0 and not Fighting() then
+        back:SetScript("OnUpdate", Return)
+        return
+    end
+    G.shade = 0
+    Shaded()
+    G.faded = {}
+end
+Return = ns.Protect(function(_, dt)
+    G.shade = math.max(0, (G.shade or 0) - (dt or 0) / G.BACK)
+    if G.shade <= 0 or Fighting() then return G.Unfade() end
+    Shaded()
+end)
+-- (a story begun or taken up while the last one's screen was still coming back: it fades on from there)
+function G.Refade() back:SetScript("OnUpdate", nil) end
 
 -- Where a frame is on screen, from the centre, in the stage's measure: the frame and what it draws around it
 -- (its words, its shades), as left, right, top, bottom. Nil where the game cannot say.
@@ -355,6 +378,7 @@ local function Place(s, alpha, rise)
     s:ClearAllPoints()
     s:SetPoint(s.point or "CENTER", stage, "CENTER", s.x, s.y - (rise or 0))
     s:SetAlpha(alpha)
+    if s.face:IsShown() then N.ModelAlpha(s.face, alpha) end      -- (a 3D portrait does not fade with its line)
 end
 
 ---------------------------------------------------------------------------
@@ -367,7 +391,7 @@ local function Finish(finished)
     if not now then return end
     G.now = nil
     driver:SetScript("OnUpdate", nil)
-    G.Unfade()
+    G.Unfade(true)
     if stage then
         for _, s in ipairs(G.slots) do s:Hide(); s.face:Hide(); s.line = nil end
         if G.bar then G.bar:Hide() end
@@ -394,12 +418,22 @@ local function Next()
     if now.i > 1 then SlotOf(now.i - 1).face:Hide() end
 end
 
+-- Back from being put away: how far in again, 0-1 (1 the rest of the time). The line it was on is well into its
+-- hold by then, so without this everything stood there at full strength in one frame.
+local function Back()
+    local now = G.now
+    if not (now and now.back) then return 1 end
+    local k = Clamp01((GetTime() - now.back) / G.IN)
+    if k >= 1 then now.back = nil end
+    return k
+end
+
 local function Paint(t)
     local now = G.now
     local calm = ns.Calm and ns.Calm()
     local k = Clamp01(t / G.IN)
     local newest = SlotOf(now.i)
-    Place(newest, k, calm and 0 or G.RISE * (1 - Ease(k)))
+    Place(newest, k, calm and 0 or G.RISE * (1 - Ease(math.min(k, Back()))))
     if now.i > 1 then Place(SlotOf(now.i - 1), 1 - (1 - G.OLDER) * k) end
     if now.i > 2 then
         local gone = SlotOf(now.i - 2)
@@ -431,13 +465,18 @@ local Tick = ns.Protect(function(_, dt)
     end
     if Fighting() then return G.Pause("combat") end
     if G.HoldWatch(dt) then return end
-    stage:SetAlpha(ns.ShownPlain(UIParent) and 1 or 0)                 -- (the whole interface hidden: this too)
+    stage:SetAlpha(ns.ShownPlain(UIParent) and Back() or 0)            -- (the whole interface hidden: this too)
     Fade(dt)
     if now.ending then
         local a = 1 - (t - now.ending) / G.OUT
         if a <= 0 then return Finish(true) end
         for _, s in ipairs(G.slots) do
-            if s:IsShown() then s:SetAlpha(math.min(s:GetAlpha(), a)); s.face:Hide() end
+            if s:IsShown() then
+                local v = math.min(s:GetAlpha(), a)
+                s:SetAlpha(v)
+                -- its portrait goes with it where a model can be faded; where not, it is put away first
+                if s.face:IsShown() and not N.ModelAlpha(s.face, v) then s.face:Hide() end
+            end
         end
         return
     end
@@ -458,6 +497,7 @@ function G.Play(script)
     G.Layout()
     G.now = { script = script, i = 0, pattern = G.PatternOf(script) }
     G.now.letGo = ns.KeyHeld(G.HOLD_KEY)                   -- (held already: not a hold to skip this one)
+    G.Refade()
     since = 0
     Next()
     Paint(0)
@@ -489,8 +529,11 @@ function G.Resume()
     now.paused, now.pausedAt, now.calmAt, now.ending = nil, nil, nil, nil
     -- the line you were on, for what was left of it (G.AGAIN at least: it has been out of sight a while)
     now.at = GetTime() - math.max(0, (now.hold or 0) - math.max(now.left or 0, G.AGAIN))
+    now.back = GetTime()                                  -- (it fades and rises in again: Back, above)
+    G.Refade()
     local s = SlotOf(now.i)
     if s.line and s.line.kind == "said" then s.face:Show() end
+    stage:SetAlpha(0)
     stage:Show()
     Paint(0)
     return true

@@ -3,6 +3,11 @@
 -- weights for fish, so the weight is made up for fun: each kind has its own usual size, a catch falls
 -- somewhere around it, and a big one is rare. A fish that names its own weight ("22 Pound Catfish") weighs
 -- from that to just under the next pound, to the tenth (22.0 to 22.9). Also counted: the fish that got away (the game said so, or the line ran out with nothing landed).
+-- A fish is also rated, one to three stars on each of four things, made up like the weights (J.Rate): its Size
+-- (the weight against the usual for its kind), its Fight (how long your lure stayed beside it in the game while
+-- the float was out: FishGame.lua), its Condition (catches in a row with none getting away) and its Markings
+-- (luck). The journal keeps the best of each for every kind; two stars in one opens that quality's lines about
+-- the fish (FishLore.lua). The game has no word for when the float dips, so nothing is rated on how fast you hook.
 -- Kept with the HUD's settings, for the account; nothing is read from or sent anywhere else.
 
 local ADDON = ...
@@ -16,6 +21,17 @@ J.FEED = 4                    -- recent catches kept for the fishing interface
 J.JUST = 3                    -- seconds after the line came in: what the game says then is about that line
 J.QUICK = 1                   -- a line out no longer than this was cast again to find a better spot: nothing got away
 J.SLOTS = 18                  -- places for a water's fish: three rows of them
+J.QUALITIES = { "size", "fight", "cond", "marks" }    -- what a fish is rated on, one to three stars each
+J.SIZE = { 1.15, 1.6 }        -- Size: the weight against the usual for its kind, for two stars and for three
+J.TENTHS = { 5, 9 }           -- (a fish that names its own weight: the tenths over it)
+J.FIGHT = { 0.35, 0.6 }       -- Fight: the share of the line's time your lure was beside the fish
+J.FIGHT_LEAST = 3             -- (a line played for fewer seconds than this says nothing of the fight)
+J.ROW = { 3, 6 }              -- Condition: catches in a row with none getting away
+J.MARKS = { 0.18, 0.04 }      -- Markings: the odds of two stars or better, and of three,
+J.MARKS_CURIOUS = { 0.15, 0.06 }   -- and what a fully curious fish adds to each
+J.LEARN = 2                   -- stars in a quality that open its lines about the fish
+J.FULL = 3                    -- the most stars
+J.STAR = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1"    -- the game's own star mark
 
 
 local function Text(v) return (type(v) == "string" and not ns.IsSecret(v)) and v or nil end
@@ -24,34 +40,6 @@ local function Text(v) return (type(v) == "string" and not ns.IsSecret(v)) and v
 -- Stranglekelp (a herb) and the Rumsey Rums (drinks)
 J.NOT_FISH = { [3820] = true, [20709] = true, [21114] = true, [21151] = true }
 local HERB = 9                -- the trade goods' sort for herbs: none of them is a fish
-
-ns.RegisterSaved("fishLog", function(old)
-    local log = { fish = {}, zones = {}, total = 0, away = 0 }
-    if type(old) ~= "table" then return log end
-    log.total, log.away = math.max(0, tonumber(old.total) or 0), math.max(0, tonumber(old.away) or 0)
-    log.streak = tonumber(old.streak)                   -- the most catches in a row (FishGame.lua)
-    for id, e in pairs(type(old.fish) == "table" and old.fish or {}) do
-        if type(id) == "number" and type(e) == "table" then
-            log.fish[id] = { n = math.max(0, tonumber(e.n) or 0), best = tonumber(e.best), bestAt = Text(e.bestAt),
-                             first = Text(e.first), firstAt = Text(e.firstAt), name = Text(e.name),
-                             icon = (type(e.icon) == "number" or type(e.icon) == "string") and e.icon or nil,
-                             fish = e.fish == true }
-            if J.NOT_FISH[id] then                  -- written down as a fish once: no weight to its name
-                log.fish[id].fish, log.fish[id].best, log.fish[id].bestAt = false, nil, nil
-            end
-        end
-    end
-    for name, z in pairs(type(old.zones) == "table" and old.zones or {}) do
-        if type(name) == "string" and type(z) == "table" then
-            local zone = { n = math.max(0, tonumber(z.n) or 0), map = tonumber(z.map), fish = {} }
-            for id, n in pairs(type(z.fish) == "table" and z.fish or {}) do
-                if type(id) == "number" and tonumber(n) then zone.fish[id] = tonumber(n) end
-            end
-            log.zones[name] = zone
-        end
-    end
-    return log
-end)
 
 function J.Log()
     local db = ns.db
@@ -104,11 +92,117 @@ function J.Weigh(id, name, curious)
         local tenths = math.floor(ns.Clamp(r + 0.3 * curious, 0, 0.999) * 10)
         return (base * 10 + tenths) / 10
     end
-    local more = 1 + (ns.FishGame and ns.FishGame.BONUS or 0) * curious
+    local more = 1 + (ns.FishGame and ns.FishGame.Bonus() or 0) * curious       -- (the lure in use has a say)
     return math.max(0.1, math.floor(base * (0.55 + 1.25 * r ^ 2.4) * more * 10 + 0.5) / 10)
 end
 
 function J.Pounds(w) return L["%.1f lb"]:format(w) end
+
+---------------------------------------------------------------------------
+-- The stars of a catch
+---------------------------------------------------------------------------
+local function Steps(v, steps) return 1 + (v >= steps[1] and 1 or 0) + (v >= steps[2] and 1 or 0) end
+
+-- Size: the weight against the usual for its kind (a fish that names its weight: by the tenths over it)
+function J.SizeStars(id, name, weight)
+    local base, said = J.Base(id, name)
+    if said then return Steps(math.floor((weight - base) * 10 + 0.5), J.TENTHS) end
+    return Steps(weight / base, J.SIZE)
+end
+
+-- One catch, rated. play is what the game beside the fishing interface says of this line (FishGame.lua, G:Take):
+-- { out = seconds played, beside = seconds your lure was beside the fish, fight = what the lure makes of that,
+-- row = catches in a row with this one, marks = what the lure does for the odds }. Without the game a catch has
+-- its Size and its Markings, and one star for the other two.
+function J.Rate(id, name, weight, curious, play)
+    play = type(play) == "table" and play or {}
+    curious = ns.Clamp(tonumber(curious) or 0, 0, 1)
+    local out = tonumber(play.out) or 0
+    local fight = 1
+    if out >= J.FIGHT_LEAST then
+        fight = Steps((tonumber(play.beside) or 0) / out * (tonumber(play.fight) or 1), J.FIGHT)
+    end
+    local luck = tonumber(play.marks) or 1
+    local r = (J.random or math.random)()
+    local marks = 1
+    if r > 1 - (J.MARKS[2] + J.MARKS_CURIOUS[2] * curious) * luck then marks = 3
+    elseif r > 1 - (J.MARKS[1] + J.MARKS_CURIOUS[1] * curious) * luck then marks = 2 end
+    return { size = J.SizeStars(id, name, weight), fight = fight, cond = Steps(tonumber(play.row) or 0, J.ROW),
+             marks = marks }
+end
+
+-- So many stars of three, as the game's own star mark: the ones earned bright, the rest dim
+function J.Stars(n)
+    n = ns.Clamp(tonumber(n) or 0, 0, J.FULL)
+    return ("|T%s:0|t"):format(J.STAR):rep(n) .. ("|T%s:0:1:0:0:64:64:0:64:0:64:70:74:84|t"):format(J.STAR):rep(J.FULL - n)
+end
+
+function J.QualityName(k)
+    return (k == "size" and L["Size"]) or (k == "fight" and L["Fight"]) or (k == "cond" and L["Condition"])
+        or L["Markings"]
+end
+
+-- A catch's stars in a line: only what is better than plain, so most catches say little ("Size 2  Fight 3")
+function J.StarWords(stars)
+    local out = {}
+    for _, k in ipairs(J.QUALITIES) do
+        local n = stars and stars[k] or 0
+        if n > 1 then out[#out + 1] = J.QualityName(k) .. " " .. ("|T%s:0|t"):format(J.STAR):rep(n) end
+    end
+    return table.concat(out, "   ")
+end
+
+-- Is everything known of this kind: three stars in all four?
+function J.Mastered(e)
+    if not (e and e.q) then return false end
+    for _, k in ipairs(J.QUALITIES) do
+        if (e.q[k] or 0) < J.FULL then return false end
+    end
+    return true
+end
+
+-- The book as it was saved, cleaned (after the weights and the stars above: an old book's Size is worked out here)
+ns.RegisterSaved("fishLog", function(old)
+    local log = { fish = {}, zones = {}, total = 0, away = 0 }
+    if type(old) ~= "table" then return log end
+    log.total, log.away = math.max(0, tonumber(old.total) or 0), math.max(0, tonumber(old.away) or 0)
+    log.streak = tonumber(old.streak)                   -- the most catches in a row (FishGame.lua)
+    log.lure = Text(old.lure)                           -- the lure in use, and the ones said to be yours
+    log.lures = {}
+    for key, yes in pairs(type(old.lures) == "table" and old.lures or {}) do
+        if type(key) == "string" and yes then log.lures[key] = true end
+    end
+    for id, e in pairs(type(old.fish) == "table" and old.fish or {}) do
+        if type(id) == "number" and type(e) == "table" then
+            log.fish[id] = { n = math.max(0, tonumber(e.n) or 0), best = tonumber(e.best), bestAt = Text(e.bestAt),
+                             first = Text(e.first), firstAt = Text(e.firstAt), name = Text(e.name),
+                             icon = (type(e.icon) == "number" or type(e.icon) == "string") and e.icon or nil,
+                             fish = e.fish == true }
+            local kept = log.fish[id]
+            if J.NOT_FISH[id] then                  -- written down as a fish once: no weight to its name
+                kept.fish, kept.best, kept.bestAt = false, nil, nil
+            end
+            if kept.fish then                       -- its best stars; a book from before the stars: its Size
+                kept.q = {}                         -- by its heaviest
+                for _, k in ipairs(J.QUALITIES) do
+                    local n = type(e.q) == "table" and tonumber(e.q[k]) or 0
+                    kept.q[k] = math.max(0, math.min(J.FULL, math.floor(n)))
+                end
+                if type(e.q) ~= "table" and kept.best then kept.q.size = J.SizeStars(id, kept.name, kept.best) end
+            end
+        end
+    end
+    for name, z in pairs(type(old.zones) == "table" and old.zones or {}) do
+        if type(name) == "string" and type(z) == "table" then
+            local zone = { n = math.max(0, tonumber(z.n) or 0), map = tonumber(z.map), fish = {} }
+            for id, n in pairs(type(z.fish) == "table" and z.fish or {}) do
+                if type(id) == "number" and tonumber(n) then zone.fish[id] = tonumber(n) end
+            end
+            log.zones[name] = zone
+        end
+    end
+    return log
+end)
 
 ---------------------------------------------------------------------------
 -- Writing a catch down
@@ -140,7 +234,7 @@ function J.Tally()
     return out
 end
 
-function J:Catch(id, name, icon, quality, count, curious)
+function J:Catch(id, name, icon, quality, count, curious, play)
     local log = J.Log()
     self:Water()
     local where, map = J.Where()
@@ -153,12 +247,25 @@ function J:Catch(id, name, icon, quality, count, curious)
     end
     e.n = e.n + count
     e.name, e.icon = Text(name) or e.name, icon or e.icon
-    local weight, best, was
+    local weight, best, was, stars
+    local learned = {}
     if e.fish then
         weight = J.Weigh(id, e.name, curious)
         if not e.best or weight > e.best then
             best, was = not new, e.best
             e.best, e.bestAt = weight, where
+        end
+        -- its stars: the best of each is kept, and two in one opens that quality's lines about the fish
+        stars = J.Rate(id, e.name, weight, curious, play)
+        e.q = e.q or {}
+        for _, k in ipairs(J.QUALITIES) do
+            local had = e.q[k] or 0
+            if stars[k] > had then
+                e.q[k] = stars[k]
+                if had < J.LEARN and stars[k] >= J.LEARN and ns.FishLore.Line(id, k) then
+                    learned[#learned + 1] = ns.FishLore.About(k, id)
+                end
+            end
         end
     end
     local zone = log.zones[where]
@@ -173,23 +280,28 @@ function J:Catch(id, name, icon, quality, count, curious)
     self.session.caught = self.session.caught + count
     self.tally[id] = (self.tally[id] or 0) + count
     table.insert(self.feed, 1, { id = id, name = e.name, icon = e.icon, weight = weight, best = best, new = new,
-                                 at = GetTime() })
+                                 stars = stars, at = GetTime() })
     while #self.feed > J.FEED do table.remove(self.feed) end
     local shown = e.name or ("item:" .. id)
+    if #learned > 0 then
+        ns.Say(L["Fish journal, %s: you learned %s."]:format(shown, table.concat(learned, ", ")))
+    end
     if new then
         if weight then ns.Say(L["New in your fish journal: %s, %s."]:format(shown, J.Pounds(weight)))
         else ns.Say(L["New in your fish journal: %s."]:format(shown)) end
     elseif best and was then
         ns.Say(L["Your heaviest %s yet: %s (it was %s)."]:format(shown, J.Pounds(weight), J.Pounds(was)))
     end
-    if ns.Readout then ns.Readout.Catch(shown, e.icon or icon, quality, count, weight, new, best) end   -- across the screen
+    if ns.Readout then                                     -- across the screen, with its stars where it has some
+        ns.Readout.Catch(shown, e.icon or icon, quality, count, weight, new, best, stars and J.StarWords(stars))
+    end
     if ns.Commentary then                                  -- (you may have something to say about it)
         local ok, err = pcall(ns.Commentary.Catch, { id = id, name = shown, weight = weight, fish = e.fish, new = new,
             best = best, was = was, entry = e, where = where, map = map, count = self.tally[id],
             away = self.session.away, total = log.total })
         if not ok then ns.Error(err) end
     end
-    return e, weight, new, best
+    return e, weight, new, best, stars
 end
 
 function J:Away()
@@ -221,7 +333,8 @@ function J:Read()
     local cast = self.cast or self.last
     if cast then cast.caught = true end
     local any = false
-    local curious = ns.FishGame and ns.FishGame:Take() or 0
+    local curious, play = 0, nil
+    if ns.FishGame then curious, play = ns.FishGame:Take() end
     for i = 1, GetNumLootItems() do
         local okL, link = pcall(GetLootSlotLink, i)
         local id = okL and Text(link) and tonumber(link:match("item:(%d+)"))
@@ -233,12 +346,15 @@ function J:Read()
             end
             name = name or link:match("%[(.-)%]")
             self:Catch(id, name, (type(icon) == "number" or type(icon) == "string") and icon or nil, quality, count,
-                curious)
+                curious, play)
             any = true
         end
     end
     if any then
-        if ns.FishGame then ns.FishGame:Landed() end
+        if ns.FishGame then
+            ns.FishGame:Landed()
+            ns.FishGame.Tackle()                               -- (a lure may be yours now)
+        end
         Changed()
     end
 end

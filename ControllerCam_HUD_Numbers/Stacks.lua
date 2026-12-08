@@ -481,26 +481,55 @@ local function FireOut(f)
     end
     f.owe = 0
     f.glow:SetAlpha(0)
-    f.burning = false
+    f.burning, f.heat = false, 0
 end
 
-local function FireTick(f, dt, now, on)
-    local level = ns.Effects and ns.Effects() or "full"
-    if not on or ns.Calm() or not (level == "full" or level == "subtle") then
+-- on: the stack is full now. The glow comes up and dies down (f.heat, S.FIRE_HEAT), and a fire that is no
+-- longer fed burns out: the flames that are up finish their rise, none follow. Switched off (the effects
+-- level, Reduce animations), it is simply out.
+--
+-- In a fight every row of the sieve burns, seen or not (which of them the game shows can't be known here), so
+-- a frame's work for one fire is kept small: nothing at all for a fire that is out; the words' width asked
+-- again only now and then (S.FIRE_WIDE: it changes with the words, FireWords, and the text size); the glow's
+-- place and colour set only when they change; and each flame three calls, its strength in its colour.
+S.FIRE_HEAT = 8
+S.FIRE_WIDE = 1                    -- the words are measured again this often (seconds)
+local function FireWide(f, now)
+    if f.wide and now - f.wideAt < S.FIRE_WIDE and now >= f.wideAt then return f.wide end
+    local wide = f.text.GetStringWidth and f.text:GetStringWidth() or 0
+    if ns.IsSecret(wide) or type(wide) ~= "number" or wide < 20 then wide = 120 end
+    f.wide, f.wideAt = wide, now
+    return wide
+end
+-- Other words on a fire's text: measured again at its next frame
+local function FireWords(f) f.wide = nil end
+
+local function FireTick(f, dt, now, on, level, calm)
+    if not on and not f.burning then return end                      -- (out, and to stay out)
+    level = level or (ns.Effects and ns.Effects() or "full")
+    if calm == nil then calm = ns.Calm() end
+    if calm or not (level == "full" or level == "subtle") then
         if f.burning then FireOut(f) end
         return
     end
-    f.burning = true
     dt = math.max(0, math.min(0.1, dt))
-    local wide = f.text.GetStringWidth and f.text:GetStringWidth() or 0
-    if ns.IsSecret(wide) or type(wide) ~= "number" or wide < 20 then wide = 120 end
+    f.heat = ns.Approach(f.heat or 0, on and 1 or 0, dt, S.FIRE_HEAT, 0.02)
+    if not on and f.heat <= 0 and #f.live == 0 then
+        FireOut(f)
+        return
+    end
+    f.burning = true
+    local wide = FireWide(f, now)
     local gold, red = f.colors[1], f.colors[2]
-    f.glow:SetVertexColor(red[1], red[2], red[3], 1)
-    f.glow:SetSize(wide + 64, 50)
-    f.glow:ClearAllPoints()
-    f.glow:SetPoint("CENTER", f.at, "BOTTOMLEFT", f.x0 + wide / 2, f.y0 + 10)
-    f.glow:SetAlpha(0.3 * (0.75 + 0.25 * math.sin(now * 7)))
-    if level == "full" then
+    if f.glowWide ~= wide or f.glowRed ~= red then                   -- (where and what it is: only when it changes)
+        f.glowWide, f.glowRed = wide, red
+        f.glow:SetVertexColor(red[1], red[2], red[3], 1)
+        f.glow:SetSize(wide + 64, 50)
+        f.glow:ClearAllPoints()
+        f.glow:SetPoint("CENTER", f.at, "BOTTOMLEFT", f.x0 + wide / 2, f.y0 + 10)
+    end
+    f.glow:SetAlpha(0.3 * f.heat * (0.75 + 0.25 * math.sin(now * 7)))
+    if level == "full" and on then
         f.owe = f.owe + dt * S.FIRE_RATE
         while f.owe >= 1 do
             f.owe = f.owe - 1
@@ -509,12 +538,13 @@ local function FireTick(f, dt, now, on)
                 t = f.host:CreateTexture(nil, "BACKGROUND")           -- (behind the letters)
                 t:SetBlendMode("ADD")
                 t:SetTexture(ns.media.flame)
+                t:SetAlpha(1)                                         -- (its strength is in its colour, below)
             end
             t.size = 14 + 10 * math.random()
             t.x, t.drift = f.x0 - 6 + math.random() * (wide + 12), (math.random() - 0.5) * 10
             t.rise = S.FIRE_RISE * (0.6 + 0.4 * math.random())
             t.age, t.life = 0, S.FIRE_LIFE * (0.7 + 0.6 * math.random())
-            t:SetAlpha(0)
+            t:SetVertexColor(gold[1], gold[2], gold[3], 0)
             t:Show()
             f.live[#f.live + 1] = t
         end
@@ -531,13 +561,13 @@ local function FireTick(f, dt, now, on)
             local size = t.size * (1 - 0.45 * k)
             t:SetSize(size, size * 1.3)
             t:SetVertexColor(gold[1] + (red[1] - gold[1]) * k, gold[2] + (red[2] - gold[2]) * k,
-                             gold[3] + (red[3] - gold[3]) * k, 1)
-            t:ClearAllPoints()
-            t:SetPoint("CENTER", f.at, "BOTTOMLEFT", t.x + t.drift * k, f.y0 + 3 + t.rise * k)
-            t:SetAlpha(0.75 * math.sin(math.pi * math.min(1, k * 1.15)))
+                             gold[3] + (red[3] - gold[3]) * k, 0.75 * math.sin(math.pi * math.min(1, k * 1.15)))
+            t:SetPoint("CENTER", f.at, "BOTTOMLEFT", t.x + t.drift * k, f.y0 + 3 + t.rise * k)   -- (its one point: moved)
         end
     end
 end
+
+S.Fire, S.FireTick, S.FireWords = Fire, FireTick, FireWords     -- (for the tests)
 
 -- One buff the game shows for us: a bar the game fills from the count (never seen itself), and a window as wide
 -- as what is filled, with the icon and the words in it
@@ -634,7 +664,11 @@ local function Draw()
         elseif r then
             r.w = w
             r.icon:SetTexture(w.icon or 134400)
-            r.text:SetText(w.name)
+            if r.said ~= w.name then                                 -- (other words: its fire measures them again)
+                r.said = w.name
+                r.text:SetText(w.name)
+                FireWords(r.fire)
+            end
             r.fire.colors = S.Flame(w.id, w.name)
             Fill(r.gate, w.top - 1, w.top, w.aura)
             r:Show()
@@ -711,24 +745,32 @@ local function Sieve()
     for _, k in ipairs(S.KNOWN) do
         if k[1] and not S.found[k[2]] and (not class or not k[4] or k[4] == class) then
             if not slotOf[k[2]] then slotOf[k[2]] = slots; slots = slots + 1 end
+            local slot = math.min(slotOf[k[2]], 3)
+            local icon, name, asked                                  -- (the spell's own, asked once a read)
             for _, a in ipairs(S.cands) do
                 if n < S.SIEVE then
+                    if not asked then asked, icon, name = true, SpellIcon(k[1]), SpellName(k[1]) end
                     local r = SieveRow(n + 1)
                     -- (one of the game's buttons has no spell: it is told by its picture)
                     local is, v = k[1], a.spellId
-                    if a.byIcon then is, v = Num(SpellIcon(k[1])), a.iconId end
+                    if a.byIcon then is, v = Num(icon), a.iconId end
                     local count = a.applications
                     if k[5] then count = 1 end                       -- (kept in sight: full while it is on you)
                     local ok = is and Hand(r.lo, is - 1, is, v) and Hand(r.hi, is, is + 1, v)
                         and Hand(r.count, k[3] - 1, k[3], count)
                     if ok then
                         n = n + 1
-                        r:ClearAllPoints()
-                        r:SetPoint("BOTTOMLEFT", holder, "CENTER", 0, math.min(slotOf[k[2]], 3) * S.ROW - S.ICON / 2)
-                        r.k = k
-                        r.icon:SetTexture(SpellIcon(k[1]) or 134400)
-                        r.text:SetText(SpellName(k[1]) or k[2])
-                        r.fire.colors = S.FLAMES[k[4]] or S.FLAMES.PALADIN
+                        -- what the row says and where it stands: set when it becomes another spell's row, not
+                        -- ten times a second (the hidden numbers above are handed over every time)
+                        if r.k ~= k or r.slot ~= slot or r.icon_ ~= icon or r.name_ ~= name then
+                            r.k, r.slot, r.icon_, r.name_ = k, slot, icon, name
+                            r:ClearAllPoints()
+                            r:SetPoint("BOTTOMLEFT", holder, "CENTER", 0, slot * S.ROW - S.ICON / 2)
+                            r.icon:SetTexture(icon or 134400)
+                            r.text:SetText(name or k[2])
+                            FireWords(r.fire)
+                            r.fire.colors = S.FLAMES[k[4]] or S.FLAMES.PALADIN
+                        end
                         r:Show()
                         T.sieved = T.sieved + 1
                     else
@@ -773,14 +815,19 @@ holder:SetScript("OnUpdate", ns.Protect(function(_, dt)
                 f = Fire(c.w, c.w.text, c.w.text, 0, 0)
                 c.w.stackFire = f
             end
+            if f.of ~= c or f.said ~= c.label then                   -- (another's row now, or its words changed)
+                f.of, f.said = c, c.label
+                FireWords(f)
+            end
             f.colors = S.Flame(c.t and c.t.id, c.t and c.t.name)
             f.lit = now
         end
     end
+    local level, calm = ns.Effects and ns.Effects() or "full", ns.Calm()
     for _, f in ipairs(S.fires) do
         local on
         if f.row then on = f.row:IsShown() and true or false else on = f.lit == now end
-        FireTick(f, dt, now, on)
+        if on or f.burning then FireTick(f, dt, now, on, level, calm) end
     end
 end))
 

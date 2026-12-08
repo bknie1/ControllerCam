@@ -37,6 +37,7 @@ SW.COLORS = {
 SW.TOLERANCE = 0.3              -- a blow this close before a hand is due is that hand's swing
 SW.LOG_QUIET = 5                -- the log said nothing of you for this long: the hit event counts instead
 SW.FLARE = 0.3                  -- how long the light at the bar's end lasts
+SW.FADE = 0.2                   -- a bar's fading in as you start to swing, and out once the fight is over
 SW.UP = { main = 3, off = 2, gap = 2, from = 3, cast = 6 }     -- upright: widths, and how far from the power bar
 SW.FLAT = { h = 2, gap = 2, above = 3 }                         -- over the player frame
 -- Auto Shot, a wand's Shoot, Shoot Bow / Gun / Crossbow, Throw
@@ -181,6 +182,7 @@ local EVENTS = { "PLAYER_ENTER_COMBAT", "PLAYER_LEAVE_COMBAT", "START_AUTOREPEAT
                  "UNIT_SPELLCAST_SUCCEEDED", "UNIT_COMBAT", "PLAYER_ENTERING_WORLD", "PLAYER_DEAD" }
 events:SetScript("OnEvent", ns.Protect(function(_, event, unit, a, b, c, d)
     SW.heard = SW.heard + 1
+    SW.Wake()                                           -- (something of a swing: looked at every frame again)
     if event == "COMBAT_LOG_EVENT_UNFILTERED" then FromLog()
     elseif event == "UNIT_COMBAT" then FromUnit(unit, a, b, c, d)
     elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
@@ -265,14 +267,14 @@ end
 
 local function Draw(bar, which, part, waiting, now, calm)
     if not part then
-        if bar:IsShown() then bar:Hide() end
+        if bar:IsShown() then ns.FadeOut(bar, SW.FADE) end              -- (the fight is over: it fades)
         return
     end
     local c = SW.COLORS[which]
     if bar.hand ~= which then bar.hand = which; bar:SetColor(c[1], c[2], c[3]) end
     bar.fill:SetValue(part)
     bar.fill:SetAlpha(waiting and 0.45 or (0.55 + 0.45 * part))     -- brighter as the swing comes up
-    if not bar:IsShown() then bar:Show() end
+    if not bar:IsShown() or ns.Fading(bar) == "out" then ns.FadeIn(bar, SW.FADE) end
     local since = hands[which].landed and (now - hands[which].landed)
     if since and since < SW.FLARE and not calm then
         local k = since / SW.FLARE
@@ -292,11 +294,36 @@ local function Demo(now)                                -- /cchud demo: both han
     end
 end
 
+-- Nothing to draw (no swing running, no auto-attack or shot, no bar up, no demo): the bars are looked at only
+-- every SW.IDLE seconds. Anything the game says of a swing (the events above) ends that at once.
+SW.IDLE = 0.25
+local idleFor, idle = 0, false
+local function Busy(now, demo)
+    if demo or SW.demo or SW.melee or SW.shooting then return true end
+    for _, h in pairs(hands) do
+        if (h.stop and now < h.stop) or (h.landed and now - h.landed < SW.FLARE) then return true end
+    end
+    for _, b in pairs(gameBars) do
+        if b.liveAt and now - b.liveAt < 1 then return true end        -- (one of the game's bars is moving)
+    end
+    for _, set in pairs(SW.bars) do
+        if set.main:IsShown() or set.off:IsShown() then return true end
+    end
+    return false
+end
+
+function SW.Wake() idle = false end
+
 local driver = CreateFrame("Frame")
 local Tick
-function SW.Tick() Tick() end
-Tick = ns.Protect(function()
+function SW.Tick() idle = false; Tick() end
+Tick = ns.Protect(function(_, dt)
     if not SW.bars then return end
+    if idle then
+        idleFor = idleFor + (dt or 0)
+        if idleFor < SW.IDLE then return end
+    end
+    idleFor = 0
     local UF = ns.UnitFrames
     local now = GetTime()
     local demo = UF.fake ~= nil
@@ -339,6 +366,7 @@ Tick = ns.Protect(function()
             Draw(set.off, "off", op, ow, now, calm)
         end
     end
+    idle = not Busy(now, demo)
 end)
 
 function SW:Apply(run)

@@ -63,6 +63,7 @@ T.OVERLAP = 60                 -- how far the figures stand in behind the conver
 T.FACING = 0.55                -- how far you and the NPC turn to each other (radians)
 T.SHADE = 0.62                 -- the dark under the scene: this much of the screen's height
 T.ENTER = 0.3                  -- the scene fading in
+T.LEAVE = 0.18                 -- and its panels fading out once the talk is over
 T.YOU_SAY = 1.4                -- your lips move this long when you answer
 -- text sizes, before the HUD's text size setting (ns.FontString scales them by it: 1.5 on a TV by default)
 T.NAME, T.WORDS, T.SMALL, T.TASK, T.ANSWER = 15, 13, 11, 12, 13
@@ -1468,6 +1469,7 @@ function T.ShowWords(fade)
     say.words:SetText(T.Prose(T.parts, T.upto))
     say.words:SetAlpha(fade and not ns.Calm() and 0 or 1)
     T.fading = fade and not ns.Calm() and 0 or nil
+    for _, r in ipairs(T.rows) do r:SetAlpha(T.fading and 0 or 1) end
     if fade then T.Lips(true) end
 end
 
@@ -1618,6 +1620,7 @@ function T.Tick(dt)
         T.fading = T.fading + dt
         local k = math.min(1, T.fading / T.FADE)
         say.words:SetAlpha(k)
+        for _, r in ipairs(T.rows) do r:SetAlpha(k) end              -- (your answers with them, not before them)
         if k >= 1 then T.fading = nil end
     end
     if T.youSay then
@@ -2506,12 +2509,20 @@ function T.DescribeDPad()
         :format(T.skips or 0, T.strays or 0, stick)
 end
 
-function T.GiveBack()
+-- soft: the game's window has closed and nothing takes its place, so our panels fade out (T.LEAVE) instead of
+-- vanishing in one frame. Everything else is given back at once all the same: the game's windows, the buttons,
+-- the figures (a 3D model does not fade with its frame). Not with Reduce animations, as the way in is not.
+function T.GiveBack(soft)
     for _, name in pairs(T.WINDOWS) do
         if ns.IsBlizzardFaded(name) then ns.SetBlizzardFaded(name, false) end
     end
     if stage then
-        stage:Hide()
+        if soft and T.page and not ns.Calm() and stage:IsShown() then
+            ns.FadeOut(stage, T.LEAVE)
+        else
+            ns.FadeStop(stage, true)
+            stage:Hide()
+        end
         Unload(stage.you)
         Unload(stage.npc)
         for _, f in ipairs(stage.party) do Unload(f) end
@@ -2603,7 +2614,11 @@ function T.Open(kind, window)
         ns.SetBlizzardFaded(name, rawequal(Game(name), window))
     end
     T.Cover(window)
-    if not stage:IsShown() then
+    if ns.Fading(stage) == "out" then                   -- (the next talk as the last one's panels fade: on from there)
+        ns.FadeStop(stage)
+        T.entering = not ns.Calm() and (ns.AlphaOf(stage) or 0) * T.ENTER or nil
+        if not T.entering then stage:SetAlpha(1) end
+    elseif not stage:IsShown() then
         stage:SetAlpha(ns.Calm() and 1 or 0)
         T.entering = not ns.Calm() and 0 or nil
     end
@@ -2629,7 +2644,7 @@ end
 local function Follow(dt)
     local kind, window = T.Which()
     if not T.running or not kind then
-        if T.page then T.GiveBack() end
+        if T.page then T.GiveBack(T.running and true or false) end   -- (the talk is over: our panels fade out)
         if not kind then T.left = nil end
         driver:Hide()
         return

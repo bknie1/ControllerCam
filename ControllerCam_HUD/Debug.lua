@@ -961,6 +961,8 @@ function D.Slow()
     for _, line in ipairs(D.hitches) do out[#out + 1] = line end
     for _, line in ipairs(ns.spent and ns.spent.calls or {}) do out[#out + 1] = "slow call " .. line end
     for _, line in ipairs(D.Profiler()) do out[#out + 1] = "profiler " .. line end
+    -- where the HUD's own time went since login, handler by handler
+    for _, line in ipairs(ns.SpentMost and ns.SpentMost(25) or {}) do out[#out + 1] = "time " .. line end
     return out
 end
 

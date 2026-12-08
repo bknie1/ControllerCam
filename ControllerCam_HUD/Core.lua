@@ -116,7 +116,9 @@ end
 -- Every handler of the HUD runs through this: an error is kept instead of breaking the rest, and the time it
 -- took is counted by the game's own clock (Debug.lua's long frames, /cchud slow). A call that took long is kept
 -- with the place it was made ("Rest.lua:251").
-ns.spent = { now = 0, top = 0, topWhere = nil, calls = {}, depth = 0 }
+ns.spent = { now = 0, top = 0, topWhere = nil, calls = {}, depth = 0, by = {} }
+-- (by: one record for each handler, { where, ms, n, top }: all the time it took since login, how often it ran,
+-- its longest run. For the debug report, which says where the HUD's time goes: ns.SpentMost)
 ns.SLOW_MS = 20
 local function Where()
     if type(debugstack) ~= "function" then return "?" end
@@ -174,6 +176,8 @@ function ns.Protect(fn)
         end
     end
     local S = ns.spent
+    local mine = { where = where, ms = 0, n = 0, top = 0 }
+    S.by[#S.by + 1] = mine
     return function(...)
         if breaker.Skip() then return end
         S.depth = S.depth + 1
@@ -181,6 +185,8 @@ function ns.Protect(fn)
         local ok, err = pcall(fn, ...)
         local ms = clock() - t0
         S.depth = S.depth - 1
+        mine.ms, mine.n = mine.ms + ms, mine.n + 1
+        if ms > mine.top then mine.top = ms end
         if S.depth <= 0 then                                    -- (a handler inside another counts once)
             S.depth = 0
             S.now = S.now + ms
@@ -189,6 +195,36 @@ function ns.Protect(fn)
         if ms >= ns.SLOW_MS then ns.Slow(where, ms) end
         if not ok then ns.Error(err); breaker.Failed() end
     end
+end
+
+-- The handlers the HUD has spent the most time in since login, most first (at most `max` lines): those that
+-- asked from the same line are counted together. A handler that runs inside another is counted in both.
+function ns.SpentMost(max)
+    local sum, order = {}, {}
+    for _, r in ipairs(ns.spent.by) do
+        if r.n > 0 then
+            local s = sum[r.where]
+            if not s then
+                s = { where = r.where, ms = 0, n = 0, top = 0 }
+                sum[r.where] = s
+                order[#order + 1] = s
+            end
+            s.ms, s.n = s.ms + r.ms, s.n + r.n
+            if r.top > s.top then s.top = r.top end
+        end
+    end
+    table.sort(order, function(a, b)
+        if a.ms ~= b.ms then return a.ms > b.ms end
+        return a.where < b.where
+    end)
+    local out, all = {}, 0
+    for _, s in ipairs(order) do all = all + s.ms end
+    for i = 1, math.min(max or 20, #order) do
+        local s = order[i]
+        out[#out + 1] = ("%s: %.0f ms in %d runs (%.3f ms a run, %.1f ms at most), %.0f%% of the HUD's time")
+            :format(s.where, s.ms, s.n, s.ms / s.n, s.top, all > 0 and s.ms / all * 100 or 0)
+    end
+    return out, all
 end
 
 -- A frame's alpha, plainly: nil where the game keeps it secret (in a battleground the game may keep a plate's, and

@@ -81,3 +81,12 @@ is ours.
 
 As with Blacksmithing, what the game says always wins over these routes: the colours in your own profession window
 decide what still gives points, and the reagents it lists are the ones counted.
+
+## What the fish journal and the Field Guide tell of fish and cooking
+
+The lines the fish journal opens for each fish (`ControllerCam_HUD_Fishing/FishLore.lua`) and the lines for each
+Cooking recipe (`ControllerCam_HUD_Guide/CookLore.lua`) rest on facts gathered by hand from single pages of the
+**Warcraft Wiki** (<https://warcraft.wiki.gg>), under CC BY-SA 4.0: where a fish is caught and what is made of it,
+who teaches or sells a recipe, what goes into a dish, and the errands a cook sends travellers on. No wiki text is
+copied. The lines are written in our own words, and the small liberties in them (what a cook, an angler or an
+innkeeper might tell you) are ours and are not the game's lore.

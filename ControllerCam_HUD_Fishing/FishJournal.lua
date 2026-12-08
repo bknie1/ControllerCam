@@ -1,9 +1,17 @@
 -- ControllerCam HUD: the fish journal (the window).
--- /cchud journal, or its key binding. Two pages: Fish (every kind you have landed: how many, your heaviest,
--- where and when first, and a few lines about it) and Waters (every place you have fished: how many, which
--- kinds, and a few lines about the place). With the controller: the d-pad chooses, the shoulder buttons (or
--- left and right) turn the page, B closes. With the mouse: point at a row. Those buttons are bound to the
--- window while it is open (ns.PadKeys); every other button stays the game's, and so does a fight.
+-- /cchud journal, its key binding, or, with a fishing pole in your hands and no line out, the fishing game's
+-- button (Y: FishGame.lua). Three pages:
+--   * Fish: every kind you have landed: how many, your heaviest, where and when first, its best stars (Size,
+--     Fight, Condition, Markings: FishLog.lua) and what you have learned of it. A fish's first lines come with
+--     the first catch; two stars in a quality open that quality's lines (where it lives, how it is caught, how it
+--     is cooked, what people say), and a line still closed says how it is opened.
+--   * Waters: every place you have fished: how many, which kinds, and a few lines about the place.
+--   * Tackle: the lures of the fishing game: what each changes, how it is earned, and A puts one to use. Under
+--     them, how a catch earns its stars.
+-- With the controller: the d-pad chooses, the shoulder buttons (or left and right) turn the page, B closes. With
+-- the mouse: point at a row, click a page's name. Those buttons are bound to the window while it is open
+-- (ns.PadKeys), and A only on the Tackle page, where it has a use; every other button stays the game's, and so
+-- does a fight.
 -- The book itself is kept by FishLog.lua; the lines about fish and waters are in FishLore.lua.
 
 local ADDON = ...
@@ -15,8 +23,11 @@ local W = { page = "fish", index = 1, top = 1, rows = {}, list = {} }
 ns.FishJournal = W
 
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD2", "ESCAPE" }
+W.PAGES = { "fish", "waters", "tackle" }
+W.TITLES = { fish = L["Fish"], waters = L["Waters"], tackle = L["Tackle"] }
 local ROWS, ROW, TOP = 8, 36, 74
-local WIDTH, HEIGHT, LIST = 640, 420, 300
+local WIDTH, HEIGHT, LIST = 760, 480, 300
+local GOLD, GREY = "|cffffd24d", "|cff9aa3b5"
 
 local frame
 
@@ -57,6 +68,30 @@ function W.Waters()
     end
     table.sort(out, function(a, b) return a.name < b.name end)
     return out
+end
+
+-- The lures of the fishing game, in their order (none without the game's file)
+function W.Tackle()
+    local out, G = {}, ns.FishGame
+    if not (G and G.LURES) then return out end
+    local using = G.Lure()
+    for _, key in ipairs(G.LURES) do
+        local lure = G.LURE[key]
+        out[#out + 1] = { key = key, lure = lure, name = lure.name, yours = G.Unlocked(key), using = key == using }
+    end
+    return out
+end
+
+-- A kind's best stars, all four in a line; and how many it has of the twelve
+local function StarLine(e)
+    local J, out = ns.FishLog, {}
+    for _, k in ipairs(J.QUALITIES) do out[#out + 1] = J.QualityName(k) .. " " .. J.Stars(e.q and e.q[k] or 0) end
+    return table.concat(out, "    ")
+end
+local function StarCount(e)
+    local n = 0
+    for _, k in ipairs(ns.FishLog.QUALITIES) do n = n + (e.q and e.q[k] or 0) end
+    return n
 end
 
 -- The whole book in a line: how many landed, how many kinds, how many got away, and the heaviest
@@ -101,12 +136,23 @@ local function Build()
     frame.summary = ns.FontString(frame, 9, "LEFT")
     frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -3)
     frame.summary:SetTextColor(unpack(C.muted))
-    frame.tabFish = ns.FontString(frame, 11, "RIGHT")
-    frame.tabWaters = ns.FontString(frame, 11, "RIGHT")
-    frame.tabWaters:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -16, -14)
-    frame.tabFish:SetPoint("RIGHT", frame.tabWaters, "LEFT", -16, 0)
-    frame.tabFish:SetText(L["Fish"])
-    frame.tabWaters:SetText(L["Waters"])
+    -- the pages' names, top right; clicked with the mouse
+    frame.tabs = {}
+    local function Tab(page, text, anchor)
+        local b = CreateFrame("Button", nil, frame)
+        b.text = ns.FontString(b, 11, "RIGHT")
+        b.text:SetPoint("RIGHT", b, "RIGHT", 0, 0)
+        b.text:SetText(text)
+        b:SetSize(80, 18)
+        if anchor then b:SetPoint("RIGHT", anchor, "LEFT", -12, 0)
+        else b:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -16, -10) end
+        b:SetScript("OnClick", ns.Protect(function() W:Page(page) end))
+        frame.tabs[page] = b
+        return b
+    end
+    frame.tabTackle = Tab("tackle", W.TITLES.tackle)
+    frame.tabWaters = Tab("waters", W.TITLES.waters, frame.tabTackle)
+    frame.tabFish = Tab("fish", W.TITLES.fish, frame.tabWaters)
 
     for i = 1, ROWS do
         local r = CreateFrame("Button", nil, frame)
@@ -146,12 +192,15 @@ local function Build()
     frame.facts:SetPoint("TOPLEFT", frame.bigIcon, "BOTTOMLEFT", 0, -12)
     frame.facts:SetWidth(WIDTH - x - 18)
     if frame.facts.SetSpacing then frame.facts:SetSpacing(4) end
+    frame.stars = ns.FontString(frame, 10, "LEFT")              -- a fish's best stars, between facts and lines
+    frame.stars:SetPoint("TOPLEFT", frame.facts, "BOTTOMLEFT", 0, -8)
+    frame.stars:SetWidth(WIDTH - x - 18)
+    frame.stars:SetTextColor(unpack(C.muted))
     frame.lore = ns.FontString(frame, 10, "LEFT")
-    frame.lore:SetPoint("TOPLEFT", frame.facts, "BOTTOMLEFT", 0, -14)
     frame.lore:SetWidth(WIDTH - x - 18)
     frame.lore:SetTextColor(0.78, 0.88, 1)
-    if frame.lore.SetSpacing then frame.lore:SetSpacing(3) end
-    for _, fs in ipairs({ frame.name, frame.facts, frame.lore }) do
+    if frame.lore.SetSpacing then frame.lore:SetSpacing(4) end
+    for _, fs in ipairs({ frame.name, frame.facts, frame.stars, frame.lore }) do
         if fs.SetWordWrap then fs:SetWordWrap(true) end
         if fs.SetJustifyV then fs:SetJustifyV("TOP") end
     end
@@ -164,7 +213,13 @@ local function Build()
     frame.hint:SetTextColor(unpack(C.muted))
 
     W.keys = ns.PadKeys("Journal", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
-    frame:SetScript("OnHide", ns.Protect(function() W.keys:Set(false) end))
+    -- (A is taken only where it has a use: on the Tackle page, to put a lure to use)
+    W.pick = ns.PadKeys("JournalPick", { "PAD1" }, function(key) W:Pad(key) end)
+    frame:SetScript("OnHide", ns.Protect(function()
+        W.keys:Set(false)
+        W.pick:Set(false)
+        if ns.Fishing and ns.Fishing.active then ns.Fishing:Bind() end      -- (its buttons are fishing's again)
+    end))
     -- (Escape is one of its keys while it is open. It is not put on the game's list of windows that Escape
     -- closes: the game goes through that list with its own code, and an entry of ours spoils the run.)
     frame:Hide()
@@ -174,8 +229,29 @@ end
 ---------------------------------------------------------------------------
 -- Showing
 ---------------------------------------------------------------------------
+-- How a catch earns its stars, under the lures: each in a line, with what helps
+function W.Rules()
+    return GOLD .. L["How a catch earns its stars"] .. "|r\n"
+        .. L["Size is the weight against the usual for its kind. A curious fish weighs more, so keep the meter full."] .. "\n"
+        .. L["Fight is how much of the line's time your lure stayed beside the fish."] .. "\n"
+        .. L["Condition is your catches in a row with none getting away. Three in a row earn two stars, six earn three."] .. "\n"
+        .. L["Markings are luck. A curious fish betters the odds."] .. "\n"
+        .. GREY .. L["Fight and Condition are earned in the fishing game. Without it a catch has one star in each."] .. "|r"
+end
+
 local function Detail(item)
     local J = ns.FishLog
+    if W.page == "tackle" then
+        local G, lure = ns.FishGame, item.lure
+        local state
+        if item.using then state = GOLD .. L["In use"] .. "|r"
+        elseif item.yours then state = L["Yours. %s puts it to use."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")
+        else state = GREY .. (G.Earned(item.key) or "") .. "|r" end
+        if not ns.db.fishGame then
+            state = state .. "\n" .. GREY .. L["The lures are for the fishing game, which is off (/cchud fishgame on)."] .. "|r"
+        end
+        return Icon(lure.icon), lure.name, lure.does .. "\n" .. state, W.Rules()
+    end
     if W.page == "fish" then
         local e = item.e
         local facts = { L["Landed: %d"]:format(e.n) }
@@ -183,7 +259,9 @@ local function Detail(item)
         if e.firstAt then
             facts[#facts + 1] = L["First landed: %s"]:format(e.firstAt) .. (e.first and ("  (" .. e.first .. ")") or "")
         end
-        return Icon(item.id, e.icon), item.name, table.concat(facts, "\n"), ns.FishLore.fish[item.id]
+        if J.Mastered(e) then facts[#facts + 1] = GOLD .. L["You know this fish fully, with three stars in all four."] .. "|r" end
+        return Icon(item.id, e.icon), item.name, table.concat(facts, "\n"), (ns.FishLore.Story(item.id, e, GOLD, GREY)),
+            e.fish and StarLine(e) or nil
     end
     local z = item.z
     local facts = { L["Landed here: %d"]:format(z.n), L["Kinds found here: %d"]:format(item.kinds) }
@@ -198,15 +276,17 @@ end
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
     local J = ns.FishLog
-    self.list = (self.page == "fish") and W.Fish() or W.Waters()
+    self.list = (self.page == "fish" and W.Fish()) or (self.page == "tackle" and W.Tackle()) or W.Waters()
     local n = #self.list
     self.index = ns.Clamp(self.index, 1, math.max(1, n))
     if self.index < self.top then self.top = self.index end
     if self.index > self.top + ROWS - 1 then self.top = self.index - ROWS + 1 end
     self.top = ns.Clamp(self.top, 1, math.max(1, n - ROWS + 1))
     frame.summary:SetText(W.Summary())
-    frame.tabFish:SetTextColor(unpack(self.page == "fish" and C.text or C.muted))
-    frame.tabWaters:SetTextColor(unpack(self.page == "waters" and C.text or C.muted))
+    for page, tab in pairs(frame.tabs) do
+        tab.text:SetTextColor(unpack(self.page == page and C.text or C.muted))
+    end
+    W.pick:Set(self.page == "tackle")                      -- (A: only where it puts a lure to use)
     for i, r in ipairs(self.rows) do
         local at = self.top + i - 1
         local item = self.list[at]
@@ -215,7 +295,14 @@ function W:Refresh()
             r.name:SetText(item.name)
             if self.page == "fish" then
                 r.icon:SetTexture(Icon(item.id, item.e.icon))
-                r.sub:SetText(item.e.best and ("x%d     %s"):format(item.e.n, J.Pounds(item.e.best)) or ("x%d"):format(item.e.n))
+                local sub = item.e.best and ("x%d     %s"):format(item.e.n, J.Pounds(item.e.best)) or ("x%d"):format(item.e.n)
+                if item.e.fish then                          -- (its stars so far, of the twelve)
+                    sub = sub .. ("     |T%s:0|t %d / %d"):format(J.STAR, StarCount(item.e), #J.QUALITIES * J.FULL)
+                end
+                r.sub:SetText(sub)
+            elseif self.page == "tackle" then
+                r.icon:SetTexture(Icon(item.lure.icon))
+                r.sub:SetText((item.using and L["In use"]) or (item.yours and L["Yours"]) or L["Not yours yet"])
             else
                 r.icon:SetTexture(ns.media.bobber)
                 r.sub:SetText(("x%d"):format(item.z.n))
@@ -230,22 +317,31 @@ function W:Refresh()
     frame.count:SetText(n > ROWS and ("%d - %d / %d"):format(self.top, math.min(n, self.top + ROWS - 1), n) or "")
     local chosen = self.list[self.index]
     if chosen then
-        local icon, name, facts, lore = Detail(chosen)
+        local icon, name, facts, lore, stars = Detail(chosen)
         frame.bigIcon:SetTexture(icon)
         frame.bigIcon:Show()
         frame.name:SetText(name)
         frame.facts:SetText(facts)
+        frame.stars:SetText(stars or "")
+        frame.lore:ClearAllPoints()                          -- (under the stars where there are some)
+        frame.lore:SetPoint("TOPLEFT", stars and frame.stars or frame.facts, "BOTTOMLEFT", 0, -12)
         frame.lore:SetText(lore or "")
         frame.empty:Hide()
     else
         frame.bigIcon:Hide()
         frame.name:SetText("")
         frame.facts:SetText("")
+        frame.stars:SetText("")
         frame.lore:SetText("")
         frame.empty:Show()
     end
-    ns.Hints(frame.hint, { { "PADDUP", L["Choose"], mouse = false },
-        { "PADRSHOULDER", self.page == "fish" and L["Waters"] or L["Fish"] }, { "PAD2", L["Close"] } }, W.Press)
+    local hints = { { "PADDUP", L["Choose"], mouse = false } }
+    if self.page == "tackle" and chosen and chosen.yours and not chosen.using then
+        hints[#hints + 1] = { "PAD1", L["Use this lure"] }
+    end
+    hints[#hints + 1] = { "PADRSHOULDER", W.TITLES[W.Next(self.page, 1)] }
+    hints[#hints + 1] = { "PAD2", L["Close"] }
+    ns.Hints(frame.hint, hints, W.Press)
     if ns.Narrative then ns.Narrative.Journal() end               -- (you, leafing through it)
 end
 
@@ -254,18 +350,40 @@ function W:Choose(at)
     self:Refresh()
 end
 
+-- The page after this one (by: 1) or before it (-1), round and round
+function W.Next(page, by)
+    local at = 1
+    for i, p in ipairs(W.PAGES) do if p == page then at = i end end
+    return W.PAGES[(at - 1 + by) % #W.PAGES + 1]
+end
+
 function W:Page(page)
     if page == self.page then return end
     self.page, self.index, self.top = page, 1, 1
+    if page == "tackle" then                                -- (it opens at the lure in use)
+        for i, item in ipairs(W.Tackle()) do
+            if item.using then self.index = i end
+        end
+    end
     self:Refresh()
+end
+
+-- A on the Tackle page: the chosen lure, if it is yours, is the one in use from now on
+function W:Use()
+    local item = self.page == "tackle" and self.list[self.index]
+    if not (item and ns.FishGame and ns.FishGame.Choose(item.key)) then return false end
+    ns.Note("fish journal: the lure in use is %s", item.key)
+    self:Refresh()
+    return true
 end
 
 function W:Pad(button)
     if not (frame and frame:IsShown()) then return false end
     if button == "PADDUP" then self:Choose(self.index - 1)
     elseif button == "PADDDOWN" then self:Choose(self.index + 1)
-    elseif button == "PADDLEFT" or button == "PADDRIGHT" or button == "PADLSHOULDER" or button == "PADRSHOULDER" then
-        self:Page(self.page == "fish" and "waters" or "fish")
+    elseif button == "PADDLEFT" or button == "PADLSHOULDER" then self:Page(W.Next(self.page, -1))
+    elseif button == "PADDRIGHT" or button == "PADRSHOULDER" then self:Page(W.Next(self.page, 1))
+    elseif button == "PAD1" then return self:Use()
     elseif button == "PAD2" or button == "ESCAPE" then self:Close()
     else return false end
     return true
@@ -274,6 +392,8 @@ end
 function W:Close()
     if frame then frame:Hide() end
     if self.keys then self.keys:Set(false) end
+    if self.pick then self.pick:Set(false) end
+    if ns.Fishing and ns.Fishing.active then ns.Fishing:Bind() end   -- (X and B are fishing's again at once)
 end
 
 function W:Toggle()
@@ -281,6 +401,7 @@ function W:Toggle()
     if frame:IsShown() then self:Close(); return false end
     frame:Show()
     self.keys:Set(true)
+    if ns.Fishing and ns.Fishing.active then ns.Fishing:Bind() end   -- (X and B are the window's while it is open)
     self:Refresh()
     return true
 end
@@ -288,4 +409,4 @@ end
 function ControllerCamHUD_FishJournal() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_FISHJOURNAL = L["Fish journal"]
 ns.RegisterCommand("journal", function() W:Toggle() end, "/cchud journal",
-    "open or close your fish journal: every kind you have landed, your heaviest of each, and the waters you have fished")
+    "open or close your fish journal: every kind you have landed, your heaviest of each and its best stars, what you have learned of it, the waters you have fished, and the lures of the fishing game")

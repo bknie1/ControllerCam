@@ -1361,7 +1361,27 @@ Mangia di giorno, in quasi tutto il contrario del cugino notturno, eppure ne con
 Non è proprio un pesce. Non è d'accordo con l'idea di finire all'amo, e te lo farà sapere.
 Ha il pallore del ghiaccio di fiume e viene dai laghi freddi e limpidi del nord.
 Ti serviranno tutte e due le mani, e magari un amico.
+Dove vive
+Come si pesca
+A cosa serve
+Come si cucina
+Cosa dice la gente
+dove vive
+come si pesca
+a cosa serve
+come si cucina
+cosa ne dice la gente
+Prendine uno con due stelle di Taglia per sapere dove vive. Un pesce ben cresciuto mostra a quali acque si attiene.
+Prendine uno con due stelle di Lotta per sapere come si pesca. Le abitudini di un pesce si imparano restandogli accanto.
+Prendine uno con due stelle di Condizione per sapere a cosa serve. I compratori parlano di un pesce che arriva pulito.
+Prendine uno con due stelle di Condizione per sapere come si cucina. I cuochi parlano di un pesce che arriva pulito.
+Prendine uno con due stelle di Livrea per sapere cosa ne dice la gente. Un bel pesce fa parlare.
 %.1f lb
+Taglia
+Lotta
+Condizione
+Livrea
+Diario di pesca, %s: hai imparato %s.
 Nuovo nel tuo diario di pesca: %s, %s.
 Nuovo nel tuo diario di pesca: %s.
 Il tuo %s più pesante finora: %s (prima %s).
@@ -1369,6 +1389,18 @@ Scappati
 Esca %s
 Nessuna esca
 Presi %d
+Amo semplice
+Questo è il gioco così com'è, con una portata regolare, un pesce regolare e tutto il peso per uno curioso.
+Cucchiaino lucente
+Il suo lampo arriva lontano, quindi la tua esca raggiunge un terzo più in là e l'indicatore si riempie più in fretta. Attira i pesci vistosi, perciò una bella Livrea esce circa il doppio delle volte, ma un pesce curioso aggiunge solo metà del peso.
+Piombo
+È pesante, quindi la tua esca prende velocità lentamente, scivola più lontano quando lasci e raggiunge meno lontano. Pesca in profondità, dove stanno i grossi, perciò un pesce curioso aggiunge ancora metà del peso. Usalo per guadagnare stelle di Taglia.
+Mosca piumata
+Danza sull'acqua e il pesce la insegue, più veloce e girando prima. Un pesce lavorato così conta un terzo in più per le sue stelle di Lotta.
+Tua dopo %d pesci presi (finora: %d).
+Tua dopo %d catture di fila nel gioco, senza che ne scappi una (il tuo meglio: %d).
+Tua quando prendi un pesce con due stelle di Taglia.
+Una nuova esca per il gioco di pesca: %s. Sceglila nella pagina Attrezzatura del tuo diario di pesca.
 Un curioso: +%d%%
 %s: torna al gioco
 %s: un gioco mentre il galleggiante è in acqua
@@ -1382,18 +1414,34 @@ Il gioco di pesca è disattivato: /cchud fishgame on
 Il gioco di pesca si gioca con una canna da pesca in mano.
 Un gioco mentre il galleggiante è in acqua
 con una canna da pesca in mano viene proposto un piccolo gioco sulla barra di lancio, e un pulsante lo avvia (solo quel pulsante è occupato, mai uno della tua pesca): tieni premuto un grilletto e l’esca corre lungo la lenza, rilascialo e torna indietro alla deriva; tienila accanto all’ombra del pesce. Meglio giochi, più pesa il peso inventato della prossima cattura. Lo stesso pulsante lo mette via. Non tocca mai il lancio né la cattura
+Diario di pesca sul tasto del gioco
+con una canna da pesca in mano e senza lenza in acqua, il tasto del gioco di pesca (Y) apre il tuo diario di pesca, dove si scelgono le esche; finché il galleggiante è in acqua resta del gioco, come prima. Nessun altro tasto viene preso. Disattivato: tra un lancio e l'altro quel tasto fa ciò che faceva
 con una canna da pesca in mano: avvia il gioco di pesca, o mettilo via e riprendilo
-%d presi, %d tipi, %d scappati
-Il più pesante: %s, %s
 Pesci
 Acque
+Attrezzatura
+%d presi, %d tipi, %d scappati
+Il più pesante: %s, %s
 Ancora niente. Porta una canna all'acqua.
+Come una cattura guadagna le sue stelle
+La Taglia è il peso rispetto al solito per il suo tipo. Un pesce curioso pesa di più, quindi tieni pieno l'indicatore.
+La Lotta è quanta parte del tempo della lenza la tua esca è rimasta accanto al pesce.
+La Condizione sono le tue catture di fila senza che ne scappi una. Tre di fila danno due stelle, sei ne danno tre.
+La Livrea è fortuna. Un pesce curioso migliora le probabilità.
+Lotta e Condizione si guadagnano nel gioco di pesca. Senza, una cattura ha una stella in ciascuna.
+In uso
+Tua. %s la mette in uso.
+Le esche sono per il gioco di pesca, che è disattivato (/cchud fishgame on).
 Presi: %d
 Il più pesante: %s, a %s
 Prima cattura: %s
+Conosci questo pesce fino in fondo, con tre stelle in tutte e quattro.
 Presi qui: %d
 Tipi trovati qui: %d
-apri o chiudi il tuo diario di pesca: ogni tipo che hai preso, il più pesante di ciascuno, e le acque in cui hai pescato
+Tua
+Non ancora tua
+Usa questa esca
+apri o chiudi il tuo diario di pesca: ogni tipo che hai preso, il più pesante di ciascuno e le sue stelle migliori, ciò che ne hai imparato, le acque in cui hai pescato e le esche del gioco di pesca
 Volo
 atterraggio anticipato
 atterraggio al prossimo punto di volo
@@ -1619,7 +1667,6 @@ Sconfiggerle ha cambiato la tua reputazione: %s
 Portava, su %d che hai saccheggiato: %s
 Preso dal suo corpo: %s
 Vista l'ultima volta
-Dove vive
 %s Pagina successiva
 Conosciute: %d, %d del tutto
 In mostra: %s
@@ -1962,6 +2009,23 @@ Un piccolo calo! Tieni duro. I veri murloc non vendono mai.
 Mrglcoin riposa. La prossima grande onda sta arrivando, mrgl.
 Tutto il lago vuole Mrglcoin! Mrglglgl!
 Gurgle ha lasciato lo stagno, e i gettoni sono andati con lui.
+Moneta nuova, stesso lago! Mrglcoin riparte da dieci, e stavolta può solo salire.
+Una banda di guerra si raduna a Tranciacolle, e ogni ascia di Durotar è già impegnata.
+Predoni Kolkar hanno assalito i carri di minerale sulla strada che attraversa le Savane.
+I conciatori di Picco del Tuono hanno un grosso ordine da Orgrimmar per cuoio da sella.
+La Compagnia di Ventura sta scavando nei pascoli dei kodo a Mulgore, e le mandrie si sono disperse.
+Le barche di Sen'jin sono tornate basse sull'acqua, con le stive piene.
+I murloc hanno tagliato di nuovo le reti al largo delle Isole dell'Eco.
+La Reale Società degli Speziali ha fatto un grosso ordine, e nessuno chiede a cosa serva.
+Crociati Scarlatti hanno bruciato un carro di erbe sulla strada per Brill.
+I nobili di Roccavento hanno stanziato denaro per mura nuove, e il Fondo ha il contratto.
+I Defias hanno assalito una carovana di stoffe nelle Marche Occidentali.
+Minatori di Forgiardente hanno trovato una vena nuova sotto Loch Modan.
+I trogg hanno fatto irruzione nelle gallerie basse, e i minatori restano fuori finché non vengono cacciati.
+Un inventore di Rabberciopoli ha costruito un motore che gira un giorno intero senza prendere fuoco.
+Un'officina di Rabberciopoli ha fatto saltare la propria parete. Nessun ferito, ma i pezzi sono persi.
+Le Sentinelle hanno chiesto a Pozzo Lunare rimedi per ogni avamposto di Valtetra.
+Le asce dei Cantaguerra abbattono a Valtetra i boschetti dove raccoglie Pozzo Lunare.
 Orda
 Alleanza
 una moneta
@@ -2035,7 +2099,28 @@ La voce di una retata ha spinto una società di comodo molto sotto ciò che cont
 Rilevata
 un'acquisizione
 Qualcuno ha comprato ciò che una società di comodo possiede al valore pieno, e il divario si è chiuso in una campanella. I suoi azionisti sono stati pagati a quel prezzo, e chi aveva comprato con lo sconto ha guadagnato tutto il divario in una volta.
+Voce dalla strada
+compra sulla voce, vendi sulla notizia
+La voce su una casa è arrivata in sala una campanella prima della notizia. Voci così sono giuste più spesso che sbagliate, e il prezzo si muove quando si avverano. Quando non si avverano il prezzo torna indietro, e la mia commissione è la stessa in ogni caso. I trader dicono: compra sulla voce, vendi sulla notizia.
+Un nome in sala
+uno storico
+Il Cartello degli Spargifumo ora ti conta tra gli amici, quindi ti presto azioni, ti vendo put e prendo una commissione più bassa. La tua reputazione cresce con ogni lezione, con ogni giorno in cui vieni al tabellone tenendo qualcosa e con ogni settimana che chiudi davanti al fondo Skyborne. Ovunque chi presta fa condizioni migliori a un trader con uno storico.
+Rovinato
+il rischio di rovina
+Ti era rimasto quasi niente, quindi ti ho anticipato di nuovo mille gettoni, e il tuo risultato riparte da capo. Chi perde la metà deve raddoppiare quello che resta solo per tornare dov'era. Quelli che durano non mettono mai tutto su un solo prezzo.
+Le case dell'Alleanza ti hanno pagato %s.
+Il tuo put su %s è scaduto e ha pagato %s.
+Il tuo put su %s è scaduto senza essere usato.
+Gurgle ha fatto ripartire Mrglcoin da %s: le tue %d monete sono state convertite in %d.
+Rilevata: ciò che avevi in %s è stato liquidato al valore pieno.
+Margin call: il tuo scoperto su %s è stato ricomprato.
+Il Mediatore ti ha anticipato di nuovo dei gettoni: %s, e il tuo risultato riparte da capo.
+La settimana si è chiusa: tu %s, il fondo Skyborne %s.
+La voce su %s era vera.
+La voce su %s è finita in niente.
 %d gettoni
+La tua reputazione presso il Cartello degli Spargifumo ora è %s: la commissione del Mediatore è del %s.
+Il Mediatore presta azioni e vende put quando la tua reputazione presso il Cartello degli Spargifumo è %s.
 Ancora nessun prezzo: leggi prima la casa d'aste.
 Non ne possiedi azioni.
 Nessuno presta Mrglcoin. Nessuno li riavrebbe mai indietro.
@@ -2043,7 +2128,6 @@ Non sei allo scoperto su questo titolo.
 Nessuno vende put su Mrglcoin.
 Il retrobottega tratta solo a Baia del Bottino, Gadgetzan e Lungavista.
 Il tabellone aspetta la prossima campanella: leggi la casa d'aste e suonerà.
-Il Mediatore presta azioni e vende put quando conosci le basi: %d lezioni su %d.
 Gettoni insufficienti: costa %s.
 Il prezzo è sopra quello della put: ora non pagherebbe nulla.
 Sul tuo tabellone: %d rialzi forti su %d sono ricaduti entro cinque campanelle.
@@ -2058,10 +2142,8 @@ il %s sopra
 Una società di comodo che possiede %s e %s, del valore di %s; il prezzo è %s quello.
 Niente dietro: a ogni campanella oscilla secondo l'umore del lago.
 L'intero mercato: si muove come le sue merci e cresce del %s al giorno.
-Margin call: il tuo scoperto su %s è stato ricomprato.
-Rilevata: ciò che avevi in %s è stato liquidato al valore pieno.
-Nuova lezione: %s, in Lezioni.
 La campanella: nuovi prezzi sul tabellone.
+Nuova lezione: %s, in Lezioni.
 Ancora nessun prezzo: leggi tutti i prezzi e il tabellone si apre.
 Valore %s: tu %s, l'intero mercato %s da quando hai iniziato.
 %s da spendere
@@ -2144,10 +2226,12 @@ In azioni e monete
 Allo scoperto
 In put, se usate ora
 Da quando hai iniziato: tu %s, l'intero mercato %s
+Settimane chiuse davanti al fondo Skyborne: %d su %d
+Cartello degli Spargifumo
 Vendita allo scoperto e put sono a tua disposizione.
-Vendita allo scoperto e put si sbloccano quando conosci le basi: %d lezioni su %d.
 La prossima campanella può suonare tra %d min, quando leggi la casa d'aste.
 La prossima campanella suona quando leggi la casa d'aste.
+Per cominciare, scegli una casa sul tabellone qui sotto e premi A per trattarne un'azione.
 Prezzo
 su %d merci
 Ne hai %d, pagate %s, ora valgono %s.
@@ -2158,6 +2242,7 @@ Il tuo valore a ogni campanella: verde in salita, rosso in discesa
 Allo scoperto: %s
 %d azioni dovute, %s accantonati
 Put: %s
+%d azioni a %s, scade alla prossima campanella
 %d azioni a %s, restano %d campanelle
 nessun dato
 Conferma: %s

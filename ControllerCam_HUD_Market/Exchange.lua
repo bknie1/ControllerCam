@@ -1,6 +1,11 @@
 -- ControllerCam HUD: the Exchange, a trading game on the Market (switch: ahExchange).
 -- The clock is the bell: the board moves at most once in two hours, at the first bell after you read the
 -- auction house, by everything its goods did since the bell before (the prices the Market keeps, Market.lua).
+-- A house follows the level of its goods: where the middle one of them stands against the first price counted
+-- for it, at this bell against the bell before. (Until 1.6.18 it followed the middle of their moves from bell to
+-- bell. Auction prices creep down by undercuts and jump back up seldom, so the middle move was nearly always a
+-- small fall: on the first real board the whole market lost three tenths in two weeks, with nothing the matter.
+-- A level cannot sink that way: when the goods are back where they were, so is the house.)
 -- So coming back after a week moves it once, by the whole week, and checking every few minutes moves it no more
 -- often than a visit every two hours. What runs with time (growth, payments, the borrowing fee) is counted in
 -- days, so it pays the same however often you look; puts run for a number of bells, so they never run out while
@@ -20,11 +25,17 @@
 -- coin, is the one price with nothing behind it: it moves by a fixed roll for each bell (the same bell always
 -- rolls the same, so reloading changes nothing), swings hard, and now and then its promoter leaves with the money.
 -- You trade with chits, play money that buys nothing outside this board: never gold, never an auction. Each
--- trade costs one chit in a hundred, as a broker's cut does (three in the back room). Once you know the basics
--- (four lessons), the Broker also lends shares to sell short and sells puts: the right to sell a house at a set
+-- trade costs one chit in a hundred, as a broker's cut does (three in the back room). Once the Steamwheedle Cartel
+-- counts you Friendly, the Broker also lends shares to sell short and sells puts: the right to sell a house at a set
 -- price for six bells. The goblin Broker teaches a lesson as things happen, each named as the wider world names
 -- it, some with real history (the crash of 1987, Tokyo's bubble). What you carry of a house's goods that sells
 -- above its usual price is said as a hint to sell; buying goods to sell again is never suggested.
+-- The game around the prices: once a day word comes from the road about one house (a rumour: true more often
+-- than not, settled at the next bell); the Steamwheedle Cartel, whose exchange this is, counts your standing as
+-- the game counts any reputation (it grows with lessons, with days you come to the board holding something, and
+-- with weeks closed ahead of the Skyborne fund; Friendly opens short selling and puts, and each rank takes a
+-- twentieth off the Broker's cut, as a merchant's prices fall); every seven days the week closes, you against
+-- the fund; and a trader down to almost nothing is staked again, the score starting over.
 -- This file only reckons; the Market's Exchange page (AuctionPanel.lua) shows it.
 
 local ns = ControllerCamHUD.ns
@@ -38,14 +49,18 @@ X.FEE = 0.01                  -- each trade's cut
 X.GOBLIN_FEE = 0.03           -- and the back room's
 X.BELL = 7200                 -- the board moves at most once in this many seconds (two hours)
 X.PER_DAY = 86400 / X.BELL    -- bells in a day (12); a day kept before the bell is the bell at its midnight
-X.DIVIDEND = 0.002            -- an Alliance house pays this share of what you hold of it, for each day you hold it
-X.GROW = { Horde = 0.003, Skyborne = 0.0025 }   -- a house's price grows this much a day (the Skyborne: the average)
+X.DIVIDEND = 0.0025           -- an Alliance house pays this share of what you hold of it, for each day you hold it
+X.GROW = { Horde = 0.0035, Skyborne = 0.003 }   -- a house's price grows this much a day
 X.BUYBACK = 0.05              -- an Alliance house that fell this much at a bell wins back half of it at the next
 X.BASE = 100                  -- where every house starts
 X.MIN_PRICE = 20              -- goods under 20 copper are left out (a few coppers' change is a big share of nothing)
 X.MAX_MOVE = 4                -- and a good that moved more than four times its price (a lone silly auction)
-X.GAP = 7                     -- (the days before the bell) a good's move counts when its last price is a week old
 X.THIN = 4                    -- a move on fewer goods than this is a thin market
+-- A house standing on few goods moves by less of what their middle did: by goods / (goods + STEADY) of it. The
+-- middle of thirty auction prices jumps about by itself (on the first real board about 7% a day, most of it back
+-- the next day), which made buying whatever fell and selling it a bell later the one way to play; the middle of
+-- four hundred is steady. With this, one bell's noise is about as large for a small house as for the fund.
+X.STEADY = 60
 X.CHASE = 0.10                -- a rise of a tenth or more at a bell is a big one
 X.TEMPER = { Horde = 1.5, Alliance = 0.6, Skyborne = 1 }
 X.KEEP = 400                  -- prices each house keeps
@@ -53,13 +68,31 @@ X.BORROW = 0.001              -- a short pays this share of the shares' worth fo
 X.MARGIN = 0.5                -- and puts this much of their worth aside from your chits, with what the sale brought
 X.CALL = 0.2                  -- what is set aside, less the shares' worth, under this share of it: the Broker buys back
 X.PUT_BELLS = 6               -- a put runs for this many bells
-X.UNLOCK = 4                  -- basic lessons learned before the Broker lends shares and sells puts
+X.BUST = 50                   -- worth under this: the Broker stakes you again, and the score starts over
+X.HOLD = 5                    -- seconds a thing said once along the top stays there
+-- Your standing with the Steamwheedle Cartel, as the game counts a reputation: the points each rank starts at and
+-- the game's own name for it (FACTION_STANDING_LABEL4 to 8). Friendly opens short selling and puts; each rank
+-- over Neutral takes a twentieth off the cut. What earns it: a lesson, a day you rang a bell holding something,
+-- a week closed ahead of the Skyborne fund, a shell of yours bought out.
+X.STANDINGS = { { at = 0, id = 4, name = "Neutral", colour = "|cffffd25a" },
+                { at = 1000, id = 5, name = "Friendly", colour = "|cff6fe06a" },
+                { at = 3000, id = 6, name = "Honored", colour = "|cff6fe06a" },
+                { at = 6000, id = 7, name = "Revered", colour = "|cff6fe06a" },
+                { at = 12000, id = 8, name = "Exalted", colour = "|cff66d9d9" } }
+X.REP = { lesson = 250, day = 75, week = 500, buyout = 200 }
+X.DISCOUNT = 0.05
+X.WEEK = 7                    -- days in the week that closes, you against the Skyborne fund
+-- Word from the road: on most days (odds) the first bell brings word about one house, good or bad; at the next
+-- bell it has come true (comes: the house moves by `move`) or come to nothing (it moves back by `miss`)
+X.RUMOUR = { odds = 0.7, comes = 0.62, move = 0.07, miss = 0.03 }
 X.LOT = 10                    -- the amounts go one at a time to ten, then by round lots of ten
--- The back room's gap: a shell's price against what it holds (-0.08: 8% under). Each bell it keeps `keep` of how
--- far it is from the usual and swings by up to `swing` either way; a raid (odds per bell) sends it to `raid`; a
--- buyout pays holders at `buyout` (a little over its worth), and the shell goes on from there.
-X.SHELL = { usual = -0.08, keep = 0.8, swing = 0.1, raid = -0.4, buyout = 0.03, low = -0.5, high = 0.15,
-            raids = 0.015, buyouts = 0.01 }
+-- The back room's gap: a shell's price against what it holds (-0.08: 8% under). All of it runs by the day, so
+-- that a trader who rings every bell meets no more raids and buyouts than one who comes by once: over a day it
+-- keeps `keep` of how far it is from the usual and swings by about `swing`; a raid (odds a day) sends it to
+-- `raid`; a buyout (odds a day) pays holders at `buyout` (a little over its worth), and the shell goes on from
+-- there.
+X.SHELL = { usual = -0.08, keep = 0.65, swing = 0.03, raid = -0.17, buyout = 0.03, low = -0.3, high = 0.15,
+            raids = 0.02, buyouts = 0.015 }
 
 -- The houses. kinds: the goods' item class and subclass (Trade Goods: 5 cloth, 6 leather, 7 metal and stone,
 -- 8 meat, 9 herbs, 10 elemental, 12 enchanting, 1 to 3 parts, explosives and devices; Consumables: 1 potions,
@@ -145,8 +178,29 @@ X.COIN = { key = "mrgl", tick = "MRGL", side = "Coin", icon = 1468, coin = true,
            down = L["A small dip! Hold on. Real murlocs never sell."],
            still = L["Mrglcoin rests. The next big wave is coming, mrgl."],
            pump = L["Everyone in the lake wants Mrglcoin! Mrglglgl!"],
-           rug = L["Gurgle has left the pond, and the chits went with him."] }
+           rug = L["Gurgle has left the pond, and the chits went with him."],
+           relaunch = L["New coin, same lake! Mrglcoin starts again at ten, and this time it only goes up."] }
 X.COIN_START = 10
+-- Word from the road, for each house: what is said when the word is good (up) and when it is bad (down)
+X.WORD = {
+    durotar = { up = L["A warband is mustering at Razor Hill, and every axe in Durotar is spoken for."],
+                down = L["Kolkar raiders hit the ore wagons on the road through the Barrens."] },
+    mulgore = { up = L["Thunder Bluff's tanners have a large order from Orgrimmar for saddle leather."],
+                down = L["The Venture Company is digging through the kodo grounds in Mulgore, and the herds have scattered."] },
+    echo = { up = L["The boats off Sen'jin came home low in the water, holds full."],
+             down = L["Murlocs cut the nets off the Echo Isles again."] },
+    brill = { up = L["The Royal Apothecary Society has placed a large order, and nobody is asking what for."],
+              down = L["Scarlet Crusaders burned a herb cart on the road to Brill."] },
+    stormwind = { up = L["Stormwind's nobles have voted coin for new walls, and the Fund holds the contract."],
+                  down = L["The Defias waylaid a cloth caravan in Westfall."] },
+    deeprock = { up = L["Diggers out of Ironforge struck a fresh vein under Loch Modan."],
+                 down = L["Troggs broke into the lower diggings, and the miners are out until they are cleared."] },
+    gnomeregan = { up = L["A tinker in Tinker Town built an engine that runs a whole day without catching fire."],
+                   down = L["A workshop in Tinker Town blew out its own wall. Nobody is hurt, but the parts are gone."] },
+    moonwell = { up = L["The Sentinels have asked Moonwell for remedies enough for every outpost in Ashenvale."],
+                 down = L["Warsong axes are felling the groves in Ashenvale where Moonwell gathers."] },
+}
+X.WORD_KEYS = { "durotar", "mulgore", "echo", "brill", "stormwind", "deeprock", "gnomeregan", "moonwell" }
 X.BY = {}
 for _, h in ipairs(X.HOUSES) do X.BY[h.key] = h end
 X.BY.mrgl = X.COIN
@@ -154,7 +208,7 @@ X.SIDES = { Horde = L["Horde"], Alliance = L["Alliance"], Skyborne = L["Skyborne
             Goblin = L["the back room"] }
 
 -- The Broker's lessons, in the order the book lists them: what it is called, what he says (with why), and what
--- the wider world calls it. The first eight are the basics; four of them open the advanced trades.
+-- the wider world calls it. The first eight are the basics.
 X.LESSONS = {
     { key = "index", title = L["The board"], world = L["a market index"],
       text = L["Each house's price follows its goods: the middle of how their prices moved since the last bell. One price can lie; the middle of many seldom does."] },
@@ -203,10 +257,16 @@ X.LESSONS = {
       text = L["Word of a raid sent a shell far under what it holds, though nothing inside changed. Prices set by fear often come back as the fear fades. The risk is the day something inside really is gone."] },
     { key = "takeover", title = L["Bought out"], world = L["a takeover"],
       text = L["Someone bought a shell's holdings at their full worth, and the gap closed in one bell. Its holders were paid at that price, and those who bought at a discount gained the whole gap at once."] },
+    -- (the game around the prices: word from the road, the cartel, going broke)
+    { key = "rumour", title = L["Word from the road"], world = L["buy the rumour, sell the news"],
+      text = L["Word about a house reached the pit a bell before the news did. Such word is right more often than wrong, and the price moves when it comes true. When it fails, the price slips back, and my cut is the same either way. Traders say: buy the rumour, sell the news."] },
+    { key = "credit", title = L["A name in the pit"], world = L["a track record"],
+      text = L["The Steamwheedle Cartel counts you a friend now, so I lend you shares, sell you puts and take a smaller cut. Your standing grows with each lesson, each day you come to the board holding something, and each week you close ahead of the Skyborne fund. Lenders everywhere give better terms to a trader with a record."] },
+    { key = "ruin", title = L["Wiped out"], world = L["the risk of ruin"],
+      text = L["You were down to almost nothing, so I staked you a thousand chits again, and your score starts over. A trader who loses half must double what is left just to get back. The ones who last never put everything on one price."] },
 }
 X.LESSON = {}
 for _, l in ipairs(X.LESSONS) do X.LESSON[l.key] = l end
-X.BASICS = 8                  -- the first eight lessons are the basics
 
 -- What is kept: chits = free play money; held = { [house or "mrgl"] = { n = shares, paid = chits paid } };
 -- shorts = { [house] = { n = shares owed, at = what they sold for, set = chits set aside } }; puts = { { key,
@@ -218,9 +278,14 @@ X.BASICS = 8                  -- the first eight lessons are the basics
 -- "Horde", "Alliance" or "Neutral": whose auction house you read that day (for trading with others later) }.
 -- The bell: clock = 2 (bells, not days, since 1.6.16); bell = the last bell rung (nil: none yet); from = reads
 -- after this time count for it; at = when it was last reckoned; marks = { [good] = its price at the bell before };
--- now = { [good] = its price counted at this bell }; rung = bells rung
+-- now = { [good] = its price counted at this bell }; rung = bells rung; ref = { [good] = the first price counted
+-- for it: a house's level is its goods against these }; knock = when you last stood at a back room's house.
+-- The game around it: rep = your standing's points; repDay = the last day that earned some; rumour = { key, up,
+-- comes, bell = the bell it was told at }; settled = { bell, key, up, came, move }: the rumour that ended at that
+-- bell; wordDay = the last day word was asked for; week = { d = the day it began, worth, market, won, n = weeks
+-- closed }; stakes = times the Broker staked you again; news = { bell, lines = what happened at it, in words }
 local function Num(v) return tonumber(v) end
-local EVENTS = { rug = true, pump = true, raid = true, buyout = true, buyback = true }
+local EVENTS = { rug = true, pump = true, raid = true, buyout = true, buyback = true, relaunch = true }
 -- A list of prices, clean; `scale` turns days into bells (12 to a day) and drops what came after `final`, the
 -- last day kept for good (the day you were in is reckoned again, by bells)
 local function Series(list, scale, final)
@@ -270,7 +335,27 @@ ns.RegisterSaved("exchange", function(old)
     out.clock = 2
     if bells and Num(old.from) then
         out.bell, out.from, out.at, out.rung = Num(old.bell), Num(old.from), Num(old.at), Num(old.rung) or 0
-        out.marks, out.now = Prices(old.marks), Prices(old.now)
+        out.marks, out.now, out.ref = Prices(old.marks), Prices(old.now), Prices(old.ref)
+        out.knock = Num(old.knock)
+    end
+    out.rep, out.repDay, out.wordDay, out.stakes = Num(old.rep), Num(old.repDay), Num(old.wordDay), Num(old.stakes)
+    local r = old.rumour
+    if type(r) == "table" and X.WORD[r.key] and Num(r.bell) then
+        out.rumour = { key = r.key, up = r.up == true, comes = r.comes == true, bell = Num(r.bell) }
+    end
+    r = old.settled
+    if type(r) == "table" and X.WORD[r.key] and Num(r.bell) and Num(r.move) then
+        out.settled = { key = r.key, up = r.up == true, came = r.came == true, bell = Num(r.bell), move = Num(r.move) }
+    end
+    local w = old.week
+    if type(w) == "table" and Num(w.d) and Num(w.worth) and Num(w.market) then
+        out.week = { d = Num(w.d), worth = Num(w.worth), market = Num(w.market), won = Num(w.won) or 0, n = Num(w.n) or 0 }
+    end
+    if type(old.news) == "table" and Num(old.news.bell) and type(old.news.lines) == "table" then
+        out.news = { bell = Num(old.news.bell), lines = {} }
+        for _, line in ipairs(old.news.lines) do
+            if type(line) == "string" and #out.news.lines < 12 then out.news.lines[#out.news.lines + 1] = line end
+        end
     end
     if type(old.start) == "table" and Num(old.start.d) then
         out.start = { d = Num(old.start.d), market = Num(old.start.market) }
@@ -291,6 +376,7 @@ ns.RegisterSaved("exchange", function(old)
 end)
 
 local function Today() return ns.Market.Today() end
+local GREY, GREEN, RED, GOLD = "|cff9aa3b5", "|cff6fe06a", "|cffff6060", "|cffffd25a"
 
 local function DB()
     local db = ns.db.exchange
@@ -299,7 +385,12 @@ local function DB()
         ns.db.exchange = db
     end
     db.shorts, db.puts, db.worth = db.shorts or {}, db.puts or {}, db.worth or {}
-    db.marks, db.now = db.marks or {}, db.now or {}
+    db.marks, db.now, db.ref = db.marks or {}, db.now or {}, db.ref or {}
+    if not db.rep then                                       -- (kept before 1.6.18: what its lessons would have earned)
+        local n = 0
+        for _ in pairs(db.lessons) do n = n + 1 end
+        db.rep = n * X.REP.lesson
+    end
     return db
 end
 X.DB = DB
@@ -328,40 +419,7 @@ function X.Houses(id)
     return out
 end
 
--- How each house's goods moved on each day: { [house] = { [day] = { share, ... } } }, and the good that moved
--- most for each house on each day: { [house] = { [day] = { id, share } } }
-local function Moves()
-    local moves, most = {}, {}
-    for id, h in pairs(ns.db.auctionHistory or {}) do
-        local houses = X.Houses(id)
-        if houses then
-            for i = 2, #h do
-                local e, prev = h[i], h[i - 1]
-                local now, was = e.c or e.p, prev.c or prev.p
-                if e.d - prev.d <= X.GAP and was and was >= X.MIN_PRICE and now then
-                    local share = (now - was) / was
-                    if math.abs(share) <= X.MAX_MOVE then
-                        for key in pairs(houses) do
-                            moves[key] = moves[key] or {}
-                            local day = moves[key][e.d]
-                            if not day then day = {}; moves[key][e.d] = day end
-                            day[#day + 1] = share
-                            most[key] = most[key] or {}
-                            local m = most[key][e.d]
-                            if not m or math.abs(share) > math.abs(m.share)
-                                or (math.abs(share) == math.abs(m.share) and id < m.id) then
-                                most[key][e.d] = { id = id, share = share }
-                            end
-                        end
-                    end
-                end
-            end
-        end
-    end
-    return moves, most
-end
-
--- The middle of a list of moves (the mean of the two middle ones for an even count), and how many
+-- The middle of a list of numbers (the mean of the two middle ones for an even count), and how many
 function X.Middle(list)
     if not list or #list == 0 then return 0, 0 end
     local s = {}
@@ -370,6 +428,63 @@ function X.Middle(list)
     local n = #s
     if n % 2 == 1 then return s[(n + 1) / 2], n end
     return (s[n / 2] + s[n / 2 + 1]) / 2, n
+end
+
+-- How each house's goods stand against the bell before. marks = { [good] = its price then }, refs = { [good] =
+-- the first price counted for it }, reads = { [good] = its price now, where it was read since }. A house's level
+-- is the middle of its goods' prices against their first; a good not read since stands where it stood, so a
+-- bell rung on two prices barely moves a house of thirty. A lone silly auction sits at the far end of the row and
+-- moves the middle no further than any other good would. A house of few goods moves by less of it (X.STEADY).
+-- -> { [house] = { move = the level's change as a share,
+-- n = goods read } }, and the good that moved most for each: { [house] = { id, share } }
+local function LevelMoves(marks, refs, reads)
+    local before, after, count, most = {}, {}, {}, {}
+    for id, was in pairs(marks) do
+        local houses = X.Houses(id)
+        local ref = refs[id]
+        if houses and ref and ref >= X.MIN_PRICE and was >= X.MIN_PRICE then
+            local now = reads[id]
+            local share = now and (now - was) / was
+            for key in pairs(houses) do
+                local b = before[key]
+                if not b then b = {}; before[key], after[key], count[key] = b, {}, 0 end
+                b[#b + 1] = was / ref
+                local a = after[key]
+                a[#a + 1] = (now or was) / ref
+                if now then
+                    count[key] = count[key] + 1
+                    local m = most[key]
+                    if math.abs(share) <= X.MAX_MOVE and (not m or math.abs(share) > math.abs(m.share)
+                        or (math.abs(share) == math.abs(m.share) and id < m.id)) then
+                        most[key] = { id = id, share = share }
+                    end
+                end
+            end
+        end
+    end
+    local moves = {}
+    for key, b in pairs(before) do
+        local was, now = X.Middle(b), X.Middle(after[key])
+        moves[key] = { move = was > 0 and (now / was) ^ (#b / (#b + X.STEADY)) - 1 or 0, n = count[key] }
+    end
+    return moves, most
+end
+
+-- The prices read on each day: { [day] = { [good] = its last price that day } }, for the goods of a house
+local function DayPrices()
+    local days = {}
+    for id, h in pairs(ns.db.auctionHistory or {}) do
+        if X.Houses(id) then
+            for _, e in ipairs(h) do
+                local p = e.c or e.p
+                if p and p > 0 then
+                    days[e.d] = days[e.d] or {}
+                    days[e.d][id] = p
+                end
+            end
+        end
+    end
+    return days
 end
 
 -- Every day you read the house on, oldest first
@@ -384,32 +499,58 @@ local function ReadDays()
     return days
 end
 
--- A fixed number from 0 to 1 for a day and a draw: the same day always gives the same numbers
+-- A fixed number from 0 to 1 for a day (or a bell) and a draw: the same day always gives the same numbers.
+-- The day and the draw make one number; its two halves are then stirred into each other six times, a way of
+-- shuffling that gives every number once, so each draw is as likely to land anywhere. (Until 1.6.18 it only
+-- multiplied, and two draws of one bell were the same number a fixed step apart: a pump's size followed from
+-- the roll that made it a pump, and the four shells' raids came in a set order.)
 function X.Roll(day, k)
-    local x = (math.floor(day) * 7919 + k * 104729 + 1) % 2147483647
-    for _ = 1, 3 do x = (x * 48271) % 2147483647 end
-    return x / 2147483647
+    local x = (math.floor(day) * 7919 + k * 104729 + 1) % 1073741824
+    local hi, lo = math.floor(x / 32768), x % 32768
+    for round = 1, 6 do
+        local v = lo + round * 977 + 1
+        local stir = (((v * v + v * 12345) % 65521) * 40503) % 32768
+        hi, lo = lo, (hi + stir) % 32768
+    end
+    return (hi * 32768 + lo) / 1073741824
 end
 
--- Mrglcoin's move at a bell: mostly a wide swing either way; now and then a pump, and seldom its promoter leaving
-X.RUG, X.PUMP = 0.02, 0.97
+-- Mrglcoin's move at a bell: mostly a wide swing either way; now and then a pump, and as often its promoter
+-- leaving. A gamble that loses on the whole: a bell's rolls come to a little under nothing (2 in 100 lose 85%, 2
+-- in 100 gain 70% or so), so a coin held long wears away, and no way of holding a little of it always comes out
+-- ahead. (Until 1.6.18 the pumps outweighed the rugs: a small stake topped up at every bell grew of itself.)
+-- Under a tenth of where it starts, its promoter starts it again (X.COIN_START): what you held is counted over
+-- into the new coin at the same worth.
+X.RUG, X.PUMP = 0.02, 0.98
 function X.CoinMove(bell)
     local r = X.Roll(bell, 4)
     if r < X.RUG then return -0.85, "rug" end
-    if r > X.PUMP then return 0.6 + X.Roll(bell, 5) * 0.6, "pump" end
+    if r > X.PUMP then return 0.4 + X.Roll(bell, 5) * 0.6, "pump" end
     return (X.Roll(bell, 1) + X.Roll(bell, 2) + X.Roll(bell, 3) - 1.5) * 0.25, nil
 end
 
--- A shell's gap at a bell (the i-th house), from its gap at the bell before (nil: its first bell): the gap, and
--- what happened ("raid", "buyout" or nil). The same bell always gives the same.
-function X.GapAt(bell, i, before)
+-- A shell's gap at a bell (the i-th house), from its gap at the bell before (nil: its first bell) and the days
+-- since then (a bell's two hours where none are given): the gap, and what happened ("raid", "buyout" or nil).
+-- The same bell always gives the same.
+function X.GapAt(bell, i, before, days)
     local S = X.SHELL
     if not before then return S.usual, nil end
+    days = math.max(1 / X.PER_DAY, math.min(X.WEEK, days or 0))
     local r = X.Roll(bell, 30 + i)
-    if r < S.raids then return S.raid, "raid" end
-    if r > 1 - S.buyouts then return S.buyout, "buyout" end
-    local swing = (X.Roll(bell, 40 + i) + X.Roll(bell, 50 + i) + X.Roll(bell, 60 + i) - 1.5) * S.swing
-    return math.max(S.low, math.min(S.high, S.usual + (before - S.usual) * S.keep + swing)), nil
+    if r < 1 - (1 - S.raids) ^ days then return S.raid, "raid" end
+    if r > (1 - S.buyouts) ^ days then return S.buyout, "buyout" end
+    local swing = (X.Roll(bell, 40 + i) + X.Roll(bell, 50 + i) + X.Roll(bell, 60 + i) - 1.5) * 2 * S.swing
+        * math.sqrt(math.min(1, days))
+    return math.max(S.low, math.min(S.high, S.usual + (before - S.usual) * S.keep ^ days + swing)), nil
+end
+
+-- The day's word from the road: nil on a quiet day, else the house, whether it is good, and whether it will
+-- come true. The same day always gives the same.
+function X.WordOf(day)
+    local R = X.RUMOUR
+    if X.Roll(day, 70) >= R.odds then return nil end
+    local key = X.WORD_KEYS[math.min(#X.WORD_KEYS, math.floor(X.Roll(day, 71) * #X.WORD_KEYS) + 1)]
+    return key, X.Roll(day, 72) < 0.5, X.Roll(day, 73) < R.comes
 end
 
 ---------------------------------------------------------------------------
@@ -454,17 +595,40 @@ local function Buyback(list, d)
     return (-fall / 2) / (1 + fall)
 end
 
--- Every house's price at bell d: moves = { [house] = { share, ... } }, the middle of which moves it; most =
--- { [house] = { id, share } }; days since the bell before, for growth. Then the shells, from what they hold and
--- their gap, and the coin. True when it is a new bell.
+-- What happened at the last bell, in words, for your account's pane (kept until the next bell rings). Nothing is
+-- noted of the days before the first bell.
+local function News(db, line)
+    local news = db.news
+    if not (news and news.bell == db.bell and line) then return end
+    if #news.lines < 12 then news.lines[#news.lines + 1] = line end
+end
+function X.News()
+    local db = DB()
+    return db.news and db.news.bell == db.bell and db.news.lines or {}
+end
+
+-- A thing said once along the top (X.Says): it stays for X.HOLD seconds from when it was first shown
+local function Tell(slot, v)
+    X[slot] = v
+    if X.shown then X.shown[slot] = nil end
+end
+
+-- Every house's price at bell d: moves = { [house] = { move, n } } (LevelMoves), raised to the house's temper, so
+-- the Horde's go half again as far and the Alliance's a little over half, and a rise and the fall back after it
+-- end where they began; most = { [house] = { id, share } }; days since the bell before, for growth. A rumour
+-- that ended at this bell moves its house. Then the shells, from what they hold and their gap, and the coin.
+-- True when it is a new bell.
 local function Reckon(db, d, moves, most, days)
     local new = false
+    local word = db.settled and db.settled.bell == d and db.settled or nil
     for _, h in ipairs(X.HOUSES) do
         if not h.inside then
             local list = db.closes[h.key] or {}
             db.closes[h.key] = list
-            local mid, n = X.Middle(moves[h.key])
-            local move, event = math.max(-0.6, math.min(1.5, mid * X.TEMPER[h.side])), nil
+            local mv = moves[h.key]
+            local mid, n = mv and mv.move or 0, mv and mv.n or 0
+            local move, event = math.max(-0.6, math.min(1.5, (1 + mid) ^ X.TEMPER[h.side] - 1)), nil
+            if word and word.key == h.key then move = (1 + move) * (1 + word.move) - 1 end
             if h.side == "Alliance" then
                 local back = Buyback(list, d)
                 if back then move, event = (1 + move) * (1 + back) - 1, "buyback" end
@@ -479,59 +643,98 @@ local function Reckon(db, d, moves, most, days)
             local list = db.closes[h.key] or {}
             db.closes[h.key] = list
             local prev = Before(list, d)
-            local gap, event = X.GapAt(d, i, prev and (prev.g or X.SHELL.usual))
+            local gap, event = X.GapAt(d, i, prev and (prev.g or X.SHELL.usual), days)
             local inside = ((X.Price(h.inside[1]) or X.BASE) + (X.Price(h.inside[2]) or X.BASE)) / 2
             Put(list, d, 0, { g = gap, e = event }, inside * (1 + gap))
         end
     end
     db.closes.mrgl = db.closes.mrgl or {}
     local coin = db.closes.mrgl                          -- (its first bell starts it, unmoved)
-    local first = Before(coin, d) == nil
+    local before = Before(coin, d)
     local move, event = X.CoinMove(d)
-    Put(coin, d, first and 0 or move, { e = not first and event or nil, base = X.COIN_START })
+    if before and before.v < X.COIN_START / 10 then      -- worn to a tenth: its promoter starts it again
+        Put(coin, d, 0, { e = "relaunch" }, X.COIN_START)
+    else
+        Put(coin, d, before and move or 0, { e = before and event or nil, base = X.COIN_START })
+    end
     return new
 end
 
 -- What the time since the bell before does to what you hold (`days` of it): the Alliance pays, a Horde house
--- has grown (its lesson), shorts pay their borrowing. And at each bell puts run down.
+-- has grown (its lesson), shorts pay their borrowing.
 local function Ring(db, days)
+    local paid = 0
     for key, held in pairs(db.held) do
         local h = X.BY[key]
         if held.n > 0 and days > 0 and h.side == "Alliance" then
-            db.chits = db.chits + held.n * X.Price(key) * X.DIVIDEND * days
+            paid = paid + held.n * X.Price(key) * X.DIVIDEND * days
             X.Learn("compound")
         elseif held.n > 0 and days > 0 and h.side == "Horde" then X.Learn("growth") end
+    end
+    db.chits = db.chits + paid
+    if paid >= 0.5 then
+        News(db, L["Alliance houses paid you %s."]:format(X.Chits(paid)))
+        Tell("coins", true)
     end
     for key, s in pairs(db.shorts) do
         local fee = s.n * X.Price(key) * X.BORROW * days
         if db.chits >= fee then db.chits = db.chits - fee else s.set = s.set - fee end
     end
+end
+
+-- At each bell puts run down, at the bell's own prices: one that runs out is used if it pays, else it lapses.
+-- (Until 1.6.18 a put ran out at the prices of the bell before: its last bell never counted.)
+local function Lapse(db)
     for i = #db.puts, 1, -1 do
         local p = db.puts[i]
         p.left = p.left - 1
-        if p.left <= 0 then                                    -- it runs out: used if it pays, else it lapses
+        if p.left <= 0 then
             local pays = math.max(0, p.strike - X.Price(p.key)) * p.n
             db.chits = db.chits + pays
-            if pays == 0 then X.Learn("decay") end
+            if pays > 0 then
+                News(db, L["Your put on %s ran out and paid %s."]:format(X.BY[p.key].name, X.Chits(pays)))
+                Tell("coins", true)
+            else
+                News(db, L["Your put on %s ran out unused."]:format(X.BY[p.key].name))
+                X.Learn("decay")
+            end
             table.remove(db.puts, i)
         end
     end
 end
 
--- What happened at bell d, once, as it rang: the coin's promoter left; a shell raided, or bought out (its
--- holders paid at that price, its shorts bought back at it); an Alliance house bought back its shares
+-- What happened at bell d, once, as it rang: the coin's promoter left, or started it again (what you held is
+-- counted over at the same worth); a shell raided, or bought out (its holders paid at that price, its shorts
+-- bought back at it); an Alliance house bought back its shares
 local function Happened(db, d)
     for key, list in pairs(db.closes) do
         local e, h = list[#list], X.BY[key]
         if h and e and e.d == d and e.e then
-            if e.e == "rug" then if db.held[key] then X.Learn("rug") end
-            elseif e.e == "raid" then X.Learn("panic")
-            elseif e.e == "buyback" then X.Learn("buyback")
+            if e.e == "rug" then
+                if db.held[key] then X.Learn("rug"); News(db, RED .. h.rug .. "|r") end
+            elseif e.e == "relaunch" then
+                local held, was = db.held[key], list[#list - 1]
+                if held and was then
+                    local n = math.floor(held.n * was.v / e.v)
+                    News(db, L["Gurgle started Mrglcoin again at %s: your %d coins were counted over into %d."]:format(X.Fmt(e.v), held.n, n))
+                    if n > 0 then held.n = n else db.held[key] = nil end
+                end
+            elseif e.e == "raid" then
+                X.Learn("panic")
+                News(db, h.name .. ": " .. X.BACK_ROOM.raid)
+            elseif e.e == "buyback" then
+                X.Learn("buyback")
+                if db.held[key] then News(db, h.name .. ": " .. X.BOUGHT_BACK) end
             elseif e.e == "buyout" then
                 X.Learn("takeover")
                 local held, s = db.held[key], db.shorts[key]
-                if held then db.chits = db.chits + held.n * e.v; db.held[key] = nil; X.boughtOut = key end
-                if s then db.chits = db.chits + s.set - s.n * e.v; db.shorts[key] = nil; X.boughtOut = key end
+                if held then db.chits = db.chits + held.n * e.v; db.held[key] = nil end
+                if s then db.chits = db.chits + s.set - s.n * e.v; db.shorts[key] = nil end
+                if held or s then
+                    Tell("boughtOut", key)
+                    News(db, GOLD .. L["Bought out: what you had in %s was settled at its full worth."]:format(h.name) .. "|r")
+                    if held then X.Rep(X.REP.buyout); Tell("coins", true) end
+                end
             end
         end
     end
@@ -548,32 +751,14 @@ local function ReadAfter(id, h, from)
     return nil
 end
 
--- How each house's goods moved from their marks (their prices at the bell before), counting the goods read after
--- `from`: { [house] = { share, ... } }, the good that moved most for each { [house] = { id, share } }, and the
--- prices read { [good] = price }
-local function BellMoves(db, from)
-    local moves, most, seen = {}, {}, {}
+-- The prices read after `from`, for the goods of a house: { [good] = price }
+local function Reads(from)
+    local seen = {}
     for id, h in pairs(ns.db.auctionHistory or {}) do
-        local houses = X.Houses(id)
-        local now = houses and ReadAfter(id, h, from)
-        if now then
-            seen[id] = now
-            local was = db.marks[id]
-            local share = was and was >= X.MIN_PRICE and (now - was) / was
-            if share and math.abs(share) <= X.MAX_MOVE then
-                for key in pairs(houses) do
-                    moves[key] = moves[key] or {}
-                    table.insert(moves[key], share)
-                    local m = most[key]
-                    if not m or math.abs(share) > math.abs(m.share)
-                        or (math.abs(share) == math.abs(m.share) and id < m.id) then
-                        most[key] = { id = id, share = share }
-                    end
-                end
-            end
-        end
+        local now = X.Houses(id) and ReadAfter(id, h, from)
+        if now then seen[id] = now end
     end
-    return moves, most, seen
+    return seen
 end
 
 -- A short that lost nearly all that was set aside for it is bought back by the Broker at the bell's price
@@ -584,9 +769,69 @@ local function Calls(db)
             db.chits = db.chits + s.set - owed * (1 + X.Fee(key))
             db.shorts[key] = nil
             X.Learn("margin")
-            X.called = key
+            Tell("called", key)
+            News(db, RED .. L["Margin call: your short of %s was bought back."]:format(X.BY[key].name) .. "|r")
         end
     end
+end
+
+-- Down to almost nothing: the Broker stakes you again, and the score starts over (its lesson)
+local function Bust(db, today)
+    if not db.bell or X.Worth() >= X.BUST then return end
+    db.chits, db.held, db.shorts, db.puts = X.START, {}, {}, {}
+    db.stakes = (db.stakes or 0) + 1
+    local sky = X.Price("sky")
+    db.start = { d = today, market = sky }
+    if db.week then db.week.d, db.week.worth, db.week.market = today, X.START, sky or db.week.market end
+    Tell("staked", true)
+    News(db, GOLD .. L["The Broker staked you again: %s, and your score starts over."]:format(X.Chits(X.START)) .. "|r")
+    X.Learn("ruin")
+end
+
+-- What a new day brings, at its first bell (N): standing for coming to the board with something held; the
+-- week's close, you against the Skyborne fund, every seven days; and word from the road, told now and settled at
+-- the next bell
+local function Daily(db, today, N)
+    if db.repDay ~= today then
+        db.repDay = today
+        if next(db.held) or next(db.shorts) or #db.puts > 0 then X.Rep(X.REP.day) end
+    end
+    local sky, worth = X.Price("sky"), X.Worth()
+    local w = db.week
+    if not w then
+        if sky then db.week = { d = today, worth = worth, market = sky, won = 0, n = 0 } end
+    elseif sky and today - w.d >= X.WEEK then
+        local you = w.worth > 0 and worth / w.worth - 1 or 0
+        local market = w.market > 0 and sky / w.market - 1 or 0
+        w.n = w.n + 1
+        News(db, L["The week closed: you %s, the Skyborne fund %s."]:format(X.ShareText(you), X.ShareText(market)))
+        if you > market then w.won = w.won + 1; X.Rep(X.REP.week) end
+        w.d, w.worth, w.market = today, worth, sky
+    end
+    if db.wordDay ~= today then
+        db.wordDay = today
+        local key, up, comes = X.WordOf(today)
+        if key and not db.rumour then
+            db.rumour = { key = key, up = up, comes = comes, bell = N }
+            News(db, X.WordText(db.rumour))
+            Tell("word", key)
+        end
+    end
+end
+
+-- A rumour in words: "Word from the road: ..." (gold), and how one ended
+function X.WordText(r)
+    return GOLD .. L["Word from the road"] .. ":|r " .. X.WORD[r.key][r.up and "up" or "down"]
+end
+function X.SettledText(r)
+    return (r.came and L["The word about %s was true."] or L["The word about %s came to nothing."]):format(X.BY[r.key].name)
+end
+-- The rumour told about a house and not yet settled, and the one that ended at the last bell
+function X.Word(key)
+    local db = DB()
+    local live = db.rumour and db.rumour.key == key and db.rumour or nil
+    local done = db.settled and db.settled.bell == db.bell and db.settled.key == key and db.settled or nil
+    return live, done
 end
 
 -- The board waits for a bell of the two hours you are in (none yet, or an older one): trading waits with it
@@ -603,67 +848,85 @@ end
 
 function X.Update(force)
     local N = X.Bell()
-    local key = (ns.Market.noted or 0) .. "|" .. N
+    local db, today, now = DB(), Today(), Now()
+    local key = (ns.Market.noted or 0) .. "|" .. N .. "|" .. (db.knock or 0)
     if key == X.done and not force then return end
     X.done = key
-    local db, today, now = DB(), Today(), Now()
     if not db.from then
         -- Before the bell: a price for each day you read the house before today, from the Market's days (each day
-        -- the bell at its midnight); then each good is marked at its last price before today, and the day you are
-        -- in rings the first bell
-        local moves, most = Moves()
+        -- the bell at its midnight); each good is left marked at its last price before today, and the day you are
+        -- in rings the first bell. (What happened on those days is history: no lessons, no buyouts, no word.)
+        local byDay = DayPrices()
+        local marks, refs = {}, db.ref
         for _, day in ipairs(ReadDays()) do
-            if day < today and (not db.final or day > db.final) then
-                local d, mv, ms = day * X.PER_DAY, {}, {}
-                for k, byDay in pairs(moves) do mv[k] = byDay[day] end
-                for k, byDay in pairs(most) do ms[k] = byDay[day] end
-                local sky = db.closes.sky
-                local prev = sky and sky[#sky]
-                local days = prev and math.max(0, (d - prev.d) / X.PER_DAY) or 0
-                if prev then Ring(db, days) end
-                Reckon(db, d, mv, ms, days)              -- (what happened on those days is history: no lessons,
-                db.final = day                           -- no buyouts; those come with the bells you see)
-            end
-        end
-        db.marks = {}
-        for id, h in pairs(ns.db.auctionHistory or {}) do
-            if X.Houses(id) then
-                for i = #h, 1, -1 do
-                    if h[i].d < today then db.marks[id] = h[i].c or h[i].p; break end
+            local reads = byDay[day] or {}
+            if day < today then
+                if not db.final or day > db.final then
+                    local d = day * X.PER_DAY
+                    local moves, most = LevelMoves(marks, refs, reads)
+                    local sky = db.closes.sky
+                    local prev = sky and sky[#sky]
+                    local days = prev and math.max(0, (d - prev.d) / X.PER_DAY) or 0
+                    if prev then Ring(db, days) end
+                    Reckon(db, d, moves, most, days)
+                    Lapse(db)
+                    db.final = day
+                end
+                for id, p in pairs(reads) do
+                    marks[id] = p
+                    refs[id] = refs[id] or p
                 end
             end
         end
+        db.marks = marks
         db.from, db.now, db.rung = today * 86400 - 1, {}, db.rung or 0
     end
-    local _, _, fresh = BellMoves(db, db.at or db.from)
-    if next(fresh) and (not db.bell or N > db.bell) then      -- the bell rings: what the last one counted is marked
-        if db.bell then
+    local since = db.at or db.from
+    local fresh = Reads(since)
+    local knocked = db.knock and db.knock > since             -- (at a back room's house: being there rings it)
+    if (next(fresh) or knocked) and (not db.bell or N > db.bell) then   -- the bell rings
+        if db.bell then                                       -- what the last one counted is marked
             for id, v in pairs(db.now) do db.marks[id] = v end
-            db.from = db.at or db.from
+            db.from = since
             local kept = ns.db.auctionHistory or {}
-            for id in pairs(db.marks) do if not kept[id] then db.marks[id] = nil end end
+            for id in pairs(db.marks) do if not kept[id] then db.marks[id], db.ref[id] = nil, nil end end
         end
-        local moves, most, seen = BellMoves(db, db.from)
+        for id, v in pairs(db.marks) do db.ref[id] = db.ref[id] or v end
+        local reads = Reads(db.from)
+        local moves, most = LevelMoves(db.marks, db.ref, reads)
         local sky = db.closes.sky
         local prev = sky and sky[#sky]
         local days = prev and math.max(0, (N - prev.d) / X.PER_DAY) or 0
-        if prev then Ring(db, days) end
         db.since, db.bell, db.rung = days, N, (db.rung or 0) + 1
-        X.bell = N
+        db.news = { bell = N, lines = {} }
+        Tell("bell", N)
+        if db.rumour and db.rumour.bell < N then              -- the word told at the bell before: true, or nothing
+            local r = db.rumour
+            local move = (r.comes and X.RUMOUR.move or -X.RUMOUR.miss) * (r.up and 1 or -1)
+            db.settled = { bell = N, key = r.key, up = r.up, came = r.comes, move = move }
+            db.rumour = nil
+            News(db, X.SettledText(db.settled))
+            X.Learn("rumour")
+        end
+        if prev then Ring(db, days) end
         if db.rung >= 2 then X.Learn("pace") end
         Reckon(db, N, moves, most, days)
+        Lapse(db)
         Happened(db, N)
-        db.now, db.at = seen, now
+        Daily(db, today, N)
+        db.now, db.at = reads, now
     elseif db.bell == N then                                  -- the same bell, as more prices come in
-        local moves, most, seen = BellMoves(db, db.from)
+        local reads = Reads(db.from)
+        local moves, most = LevelMoves(db.marks, db.ref, reads)
         Reckon(db, N, moves, most, db.since or 0)
-        db.now, db.at = seen, now
+        db.now, db.at = reads, now
     end
     Calls(db)
     if not db.start and X.Price("sky") then
         db.start = { d = today, market = X.Price("sky") }
     end
     if db.start then
+        Bust(db, today)
         if today - db.start.d >= 30 then X.Learn("market") end
         local share = X.Change("sky")
         if share and share <= -0.10 then X.Learn("crash") end
@@ -731,7 +994,6 @@ end
 function X.Chits(v) return L["%d chits"]:format(math.floor((v or 0) + 0.5)) end
 
 -- A change as a share, in its colour: "+3.1%" green, "-2.0%" red, "0%" grey
-local GREY, GREEN, RED, GOLD = "|cff9aa3b5", "|cff6fe06a", "|cffff6060", "|cffffd25a"
 function X.ShareText(share)
     if not share or math.abs(share) < 0.0005 then return GREY .. "0%|r" end
     return (share > 0 and (GREEN .. "+") or (RED .. "-")) .. ("%.1f"):format(math.abs(share) * 100) .. "%|r"
@@ -746,10 +1008,38 @@ end
 ---------------------------------------------------------------------------
 -- Your chits and what you hold
 ---------------------------------------------------------------------------
--- The cut on a house: one in a hundred, three in the back room
+-- Your standing with the Steamwheedle Cartel: which rank (1 Neutral to 5 Exalted), the rank, your points, and
+-- the rank after it (nil at the top)
+function X.Standing(rep)
+    rep = rep or DB().rep or 0
+    local at = 1
+    for i, s in ipairs(X.STANDINGS) do if rep >= s.at then at = i end end
+    return at, X.STANDINGS[at], rep, X.STANDINGS[at + 1]
+end
+
+-- A rank's name, as the game names it for any reputation (in the game's own language), in its colour
+function X.StandingName(s)
+    local name = _G and _G["FACTION_STANDING_LABEL" .. s.id]
+    return s.colour .. ((type(name) == "string" and name ~= "") and name or s.name) .. "|r"
+end
+
+-- Standing earned: a rank reached is said along the top; Friendly brings its lesson
+function X.Rep(n)
+    local db = DB()
+    local was = X.Standing(db.rep)
+    db.rep = (db.rep or 0) + n
+    local now, s = X.Standing(db.rep)
+    if now > was then
+        Tell("rose", now)
+        News(db, GOLD .. L["The Steamwheedle Cartel now counts you %s: the Broker's cut is %s."]:format(X.StandingName(s) .. GOLD, X.Pct(X.Fee("sky"))) .. "|r")
+        X.Learn("credit")
+    end
+end
+
+-- The cut on a house: one in a hundred, three in the back room; a twentieth less for each rank of your standing
 function X.Fee(key)
     local h = X.BY[key]
-    return h and h.inside and X.GOBLIN_FEE or X.FEE
+    return (h and h.inside and X.GOBLIN_FEE or X.FEE) * (1 - X.DISCOUNT * (X.Standing() - 1))
 end
 
 -- A shell: what it holds is worth (the middle of its two houses' prices), and its gap against that
@@ -812,13 +1102,19 @@ end
 
 function X.Short(key) return DB().shorts[key] end
 
--- The basics learned, and whether the Broker lends shares and sells puts yet
-function X.Basics()
-    local n, db = 0, DB()
-    for i = 1, X.BASICS do if db.lessons[X.LESSONS[i].key] then n = n + 1 end end
-    return n
+-- Whether the Broker lends shares and sells puts yet: once the cartel counts you Friendly
+function X.Unlocked() return (X.Standing()) >= 2 end
+function X.LockedText()
+    return L["The Broker lends shares and sells puts once the Steamwheedle Cartel counts you %s."]:format(X.StandingName(X.STANDINGS[2]))
 end
-function X.Unlocked() return X.Basics() >= X.UNLOCK end
+
+-- The most of it a trade can be for: what you hold to sell, what you owe to buy back (nil: as many as you like)
+function X.Most(how, key)
+    if how == "sell" then return math.max(1, (X.Held(key))) end
+    local s = DB().shorts[key]
+    if how == "cover" then return math.max(1, s and s.n or 1) end
+    return nil
+end
 
 local function Traded()
     local db, today = DB(), Today()
@@ -857,10 +1153,11 @@ function X.Quote(how, key, n)
         q.cost = n * p + q.cut
         q.worst = q.cost
     elseif how == "sell" then
-        local held = X.Held(key)
+        local held, paid = X.Held(key)
         if held < n then q.why = L["You hold no shares of it."] end
         q.cut = n * p * fee
         q.cost = -(n * p - q.cut)
+        q.gain = held >= n and (n * p - q.cut - paid * n / held) or nil
     elseif how == "short" then
         if h.coin then q.why = L["Nobody lends Mrglcoin. Nobody would ever get it back."] end
         q.cut = n * p * fee
@@ -889,7 +1186,7 @@ function X.Quote(how, key, n)
         q.why = L["The board waits for the next bell: read the auction house and it rings."]
     end
     if not q.why and (how == "short" or how == "put" or how == "putlow") and not X.Unlocked() then
-        q.why = L["The Broker lends shares and sells puts once you know the basics: %d of %d lessons."]:format(X.Basics(), X.UNLOCK)
+        q.why = X.LockedText()
     end
     if not q.why and q.cost > 0 and db.chits < q.cost then
         q.why = L["Not enough chits: it costs %s."]:format(X.Chits(q.cost))
@@ -973,6 +1270,7 @@ function X.Learn(key)
     if not X.LESSON[key] or db.lessons[key] then return false end
     db.lessons[key] = Today()
     X.fresh = key
+    X.Rep(X.REP.lesson)
     return true
 end
 
@@ -1046,6 +1344,9 @@ function X.Headline(key)
         local g = last.g or X.SHELL.usual
         return g <= -0.15 and X.BACK_ROOM.deep or g >= -0.03 and X.BACK_ROOM.close or X.BACK_ROOM.usual
     end
+    local live, done = X.Word(key)
+    if live then return X.WordText(live) end
+    if done then return X.SettledText(done) end
     if last and last.e == "buyback" then return X.BOUGHT_BACK end
     local m = last and last.m and { id = last.m, share = last.s or 0 }
     local name = m and GoodName(m.id)
@@ -1093,7 +1394,7 @@ function X.Temper(h)
     if h.inside then
         local a, b = X.BY[h.inside[1]].name, X.BY[h.inside[2]].name
         local worth, gap = X.Inside(h.key)
-        local where = L["Trades only at Booty Bay, Gadgetzan and Everlook, for a %s cut."]:format(Pct(X.GOBLIN_FEE))
+        local where = L["Trades only at Booty Bay, Gadgetzan and Everlook, for a %s cut."]:format(Pct(X.Fee(h.key)))
         if not worth then return L["A shell holding %s and %s."]:format(a, b) .. " " .. where end
         local pct = ("%d%%"):format(math.floor(math.abs(gap) * 100 + 0.5))
         local priced = gap < 0 and L["%s under"]:format(pct) or L["%s over"]:format(pct)
@@ -1158,32 +1459,67 @@ function X.TapeText()
     return table.concat(parts, "      ")
 end
 
--- The Broker, along the top: a margin call first, then a new lesson, the opening bell, else your worth and how
--- you do against the market
+-- A thing said once along the top: it stays X.HOLD seconds from when it was first shown, then makes room
+local function Once(slot)
+    local v = X[slot]
+    if not v then return nil end
+    local now = GetTime and GetTime() or 0
+    X.shown = X.shown or {}
+    if not X.shown[slot] then X.shown[slot] = now
+    elseif now - X.shown[slot] >= X.HOLD then
+        X[slot], X.shown[slot] = nil, nil
+        return nil
+    end
+    return v
+end
+
+-- The Broker, along the top: a margin call first, a new stake, a buyout, a rank reached, the bell, word from the
+-- road (each for a few seconds); then a new lesson until you open the book; else your worth and how you do
+-- against the market
 function X.Says()
     local db = DB()
-    if X.called then
-        local h = X.BY[X.called]
-        X.called = nil
-        return RED .. L["Margin call: your short of %s was bought back."]:format(h.name) .. "|r"
+    local called = Once("called")
+    if called then return RED .. L["Margin call: your short of %s was bought back."]:format(X.BY[called].name) .. "|r" end
+    if Once("staked") then
+        return GOLD .. L["The Broker staked you again: %s, and your score starts over."]:format(X.Chits(X.START)) .. "|r"
     end
-    if X.boughtOut then
-        local h = X.BY[X.boughtOut]
-        X.boughtOut = nil
-        return GOLD .. L["Bought out: what you had in %s was settled at its full worth."]:format(h.name) .. "|r"
+    local bought = Once("boughtOut")
+    if bought then
+        return GOLD .. L["Bought out: what you had in %s was settled at its full worth."]:format(X.BY[bought].name) .. "|r"
     end
+    local rose = Once("rose")
+    if rose and X.STANDINGS[rose] then
+        return GOLD .. L["The Steamwheedle Cartel now counts you %s: the Broker's cut is %s."]:format(X.StandingName(X.STANDINGS[rose]) .. GOLD, X.Pct(X.Fee("sky"))) .. "|r"
+    end
+    if X.bell and X.bell ~= X.Bell() then X.bell = nil end
+    if Once("bell") then return GOLD .. L["The bell: new prices on the board."] .. "|r" end
+    local word = Once("word")
+    if word and db.rumour and db.rumour.key == word then return X.WordText(db.rumour) end
     if X.fresh and X.LESSON[X.fresh] then
         return GOLD .. L["New lesson: %s, under Lessons."]:format(X.LESSON[X.fresh].title) .. "|r"
-    end
-    if X.bell and X.bell == X.Bell() then
-        X.bell = nil
-        return GOLD .. L["The bell: new prices on the board."] .. "|r"
     end
     local you, market = X.Score()
     if not you then return L["No prices yet: read all prices and the board opens."] end
     if X.Stale() then return L["The board waits for the next bell: read the auction house and it rings."] end
     return L["Worth %s: you %s, the whole market %s since you started."]:format(X.Chits(X.Worth()),
         X.ShareText(you), X.ShareText(market)) .. GREY .. "  ·  " .. L["%s to spend"]:format(X.Chits(db.chits)) .. "|r"
+end
+
+-- The sounds of the last bell, once: the bell itself (your side's, as its towns ring it) and coins paid to you.
+-- The game's own sound kits; nothing is shipped.
+X.SOUNDS = { Alliance = 6594, Horde = 6595, coins = 120 }
+function X.Sounds()
+    local out = {}
+    if X.tolled ~= X.bell and X.bell then
+        X.tolled = X.bell
+        local ok, side = pcall(UnitFactionGroup or function() end, "player")
+        out[#out + 1] = X.SOUNDS[ok and ns.Plain(side) or ""] or X.SOUNDS.Alliance
+    end
+    if X.coins then
+        X.coins = nil
+        out[#out + 1] = X.SOUNDS.coins
+    end
+    return out
 end
 
 -- The house you read today, kept for trading with others later: the Horde's, the Alliance's, or a neutral one
@@ -1198,6 +1534,7 @@ function X.NoteHouse()
         side = (f == "Horde" or f == "Alliance") and f or nil
     end
     if not side then return end
+    if side == "Neutral" then DB().knock = Now() end        -- (a back room's house may have nothing up to read)
     local read, today = DB().read, Today()
     read[today] = side
     for d in pairs(read) do if d < today - 60 then read[d] = nil end end

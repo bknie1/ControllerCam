@@ -281,12 +281,28 @@ local SLAM, HOLD, FADE, SIZE = 0.14, 0.9, 0.4, 46
 M.PER_CRIT = 0.25              -- a little longer for each further crit of the burst ...
 M.HOLD_MAX = 1.6               -- ... never longer than this
 M.SLIDE = 12                   -- how quickly an entry slides to its place in the feed
+-- How big it slams in from, by "Hit and cast effects": Full and Classic from far, Subtle from nearer and without
+-- the breathing after; at None (and with Reduce animations) it is simply there, and fades
+M.FROM, M.FROM_SUBTLE, M.REST = 2.6, 1.9, 1.2
+M.BUMP, M.BUMP_BY = 0.2, 0.12  -- another crit joins a moment that is held: its number jumps this long, by this much
 local function Font() return DAMAGE_TEXT_FONT or STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF" end
 
 local function Drop(i)
     local old = table.remove(M.entries, i)
     old.f:Hide()
     pool[#pool + 1] = old.f
+end
+
+-- An entry that has to make room before its time: it fades out quickly (M.QUICK) where it stands, not cut
+M.QUICK = 0.2
+local function Leave(e)
+    local m = e.m
+    if m.leaving then return end
+    m.leaving = true
+    m.left = math.max(0, 1 - math.max(0, m.t - SLAM - m.hold) / FADE)      -- (how much of it was still there)
+    m.fade = M.QUICK * m.left
+    m.t = math.max(m.t, SLAM + m.hold)
+    m.gone = m.t
 end
 
 -- The feed's place: a block just above the cooldown callouts (Numbers.lua's stack, on the right of your
@@ -310,7 +326,9 @@ local function Animate(_, dt)
     for i = #M.entries, 1, -1 do                                     -- (gone ones out first)
         local m = M.entries[i].m
         m.t = m.t + dt
-        if m.t - SLAM - m.hold >= FADE then Drop(i) end
+        if m.leaving then
+            if m.t - m.gone >= m.fade then Drop(i) end
+        elseif m.t - SLAM - m.hold >= FADE then Drop(i) end
     end
     local feed = Feed()
     local baseX, at, up = M.FEED_X, M.MIDDLE_Y, false
@@ -319,10 +337,15 @@ local function Animate(_, dt)
         local f, m = e.f, e.m
         local t = m.t
         local scale
-        if m.calm then scale = 1.2                                                     -- (Reduce animations: still)
-        elseif t < SLAM then scale = 2.6 - 1.4 * (t / SLAM)                              -- slams in from big
-        elseif t < SLAM + m.hold then scale = 1.2 + 0.05 * math.sin((t - SLAM) * 6)    -- holds, breathing
-        else scale = 1.2 end
+        if m.calm then scale = M.REST                                                  -- (asked to be still)
+        elseif t < SLAM then scale = m.from - (m.from - M.REST) * (t / SLAM)            -- slams in from big
+        elseif t < SLAM + m.hold and not m.soft then scale = M.REST + 0.05 * math.sin((t - SLAM) * 6)  -- holds, breathing
+        else scale = M.REST end
+        if m.bump then                                                 -- one more crit joined it: a small jump
+            m.bump = m.bump + dt
+            local k = m.bump / M.BUMP
+            if k >= 1 then m.bump = nil else scale = scale * (1 + M.BUMP_BY * (1 - k) * (1 - k)) end
+        end
         local size = math.floor((m.base or SIZE) * scale + 0.5)
         if size ~= m.drawn then
             m.drawn = size
@@ -331,8 +354,10 @@ local function Animate(_, dt)
         end
         local tall = (f.tall or 60) + 6
         local top = up and (at + tall) or at                           -- (its top edge: up, over the newer ones)
+        if m.leaving and e.y then top = e.y end                        -- (making room: it takes none itself)
         e.y = e.y and (m.calm and top or e.y + (top - e.y) * math.min(1, dt * M.SLIDE)) or top
         local out = math.max(0, t - SLAM - m.hold)
+        if m.leaving then out = 0 end                                  -- (making room: it goes where it stands)
         f:ClearAllPoints()
         if feed then                                                   -- drifts on to the right as it fades
             f:SetPoint("TOPLEFT", UIParent, "CENTER", baseX + (m.calm and 0 or 24 * out), e.y)
@@ -340,9 +365,12 @@ local function Animate(_, dt)
             f:SetPoint("TOP", UIParent, "CENTER", 0, e.y + (m.calm and 0 or 40 * out))
         end
         local a = 1 - out / FADE
+        if m.leaving then a = (m.left or 1) * (1 - (t - m.gone) / math.max(0.001, m.fade)) end
         f:SetAlpha(math.max(0, a))
-        f.glow:SetAlpha(math.max(0, a) * (0.3 + 0.12 * math.sin(t * 5)))
-        if up then at = at + tall + M.FEED_GAP else at = at - tall - M.FEED_GAP end
+        f.glow:SetAlpha(math.max(0, a) * (0.3 + ((m.calm or m.soft) and 0 or 0.12 * math.sin(t * 5))))
+        if not m.leaving then
+            if up then at = at + tall + M.FEED_GAP else at = at - tall - M.FEED_GAP end
+        end
     end
     local newest = M.entries[1]
     if newest then frame = newest.f end
@@ -358,7 +386,9 @@ function M:Show(amount, name, school, heal, count)
     local p = ns.Impact and ns.Impact.PROFILES[school or ""]
     local c = (p and school ~= "physical") and p.color or { 1, 0.82, 0.3 }
     if heal then c = M.HEAL_COLOR end
-    local calm = ns.Calm() and true or false
+    local level = ns.Effects()
+    local calm = (ns.Calm() or level == "none") and true or false
+    local from = calm and M.REST or level == "subtle" and M.FROM_SUBTLE or M.FROM
     local one = heal and "+%d" or "%d"
     local fmt, args, base = one, { amount }, SIZE
     if type(amount) == "table" and not ns.IsSecret(amount) and amount.side then   -- amounts that cannot be added:
@@ -374,18 +404,25 @@ function M:Show(amount, name, school, heal, count)
     -- anything else is a new entry at the top (in the middle: in place of the one there)
     local feed = Feed()
     local newest = M.entries[1]
-    local again = newest and newest.m.t < SLAM + newest.m.hold
+    local again = newest and not newest.m.leaving and newest.m.t < SLAM + newest.m.hold
     local e = again and newest or nil
     if not e then
         e = { f = Build() }
         table.insert(M.entries, 1, e)
-        while #M.entries > (feed and M.FEED or 1) do Drop(#M.entries) end      -- (the oldest makes room)
+        local staying = 0                                                       -- (the oldest make room)
+        for i = 1, #M.entries do
+            local old = M.entries[i]
+            if not (old.m and old.m.leaving) then
+                staying = staying + 1
+                if staying > (feed and M.FEED or 1) then Leave(old) end
+            end
+        end
     end
     local f = e.f
     Align(f, feed)
     frame = f
     M.frame = f
-    f.number:SetFont(Font(), base * (calm and 1.2 or 2.6), "THICKOUTLINE")
+    f.number:SetFont(Font(), base * from, "THICKOUTLINE")
     if heal then f.number:SetTextColor(c[1], c[2], c[3]) else f.number:SetTextColor(1, 0.86, 0.35) end
     local ok = pcall(f.number.SetFormattedText, f.number, fmt, unpack(args))
     if not ok then f.number:SetText("!") end
@@ -397,7 +434,8 @@ function M:Show(amount, name, school, heal, count)
     f.glow:SetVertexColor(c[1], c[2], c[3], 1)
     f:SetAlpha(1)
     f:Show()
-    e.m = { t = again and SLAM or 0, calm = calm, base = base,
+    e.m = { t = again and SLAM or 0, calm = calm, soft = level == "subtle", from = from, base = base,
+            bump = again and not calm and level ~= "subtle" and 0 or nil,
             hold = math.min(M.HOLD_MAX, HOLD + M.PER_CRIT * math.max(0, (count or 1) - 1)) }
     self.live = e.m
     self.shown = (self.shown or 0) + 1
