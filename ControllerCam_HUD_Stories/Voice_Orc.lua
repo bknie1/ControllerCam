@@ -156,6 +156,7 @@ S.Voice("Orc", {
             "Tomorrow the same road, one day's walk shorter. Is that how every long thing gets done?",
         },
         ride = {
+            { "Red dust in my teeth, / the wolf's breath, the road, the sun. / Strength. Honour. Water.", lands = 1411 },
             "The mount picks its own footing and is usually right. How much of riding is only agreeing with the animal?",
             "The old Horde marched on foot across half this world, by the tellings. What did they talk about, on roads as long as this?",
             { "Roads here were built by other peoples for their own carts. Does a road care who is on it?", lands = "Eastern" },

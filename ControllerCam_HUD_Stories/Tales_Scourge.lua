@@ -407,4 +407,9 @@ S.Shelf("Scourge", {
       "He was from a village near Andorhal, and he was sure the left arm of an abomination he passed every day had been his brother's. He knew the scar across the knuckles. He had given it to him with a chisel when they were boys.",
       "He went to the apothecaries about it. They told him the abomination had a good deal more use for the arm than his brother had now. He went to the Deathguard, who told him the same thing more slowly.",
       "So he took to stopping by it on his way to work to tell the arm the news from home, such as there is. The abomination stands very still while he talks, and the Deathguard swear it does that for nobody else." },
+
+    { id = "song_harvest", title = "The Harvest Hymn", at = 1420,
+      "Every chapel in Lordaeron sang the same hymn at harvest, thanking the Light for bread. The dead of Brill still know every word. Some of them sing it in the inn on the old feast day, hands round cups they do not drink.",
+      "Light that ripens the barley, / Light on the miller's wheel, / bless the bread on the table / and every hand at the meal.",
+      "They stop before the second verse, every year, at the same place. The second verse is about the grain itself, and where it came from, and how good it was. Nobody has ever had to tell them to stop." },
 })

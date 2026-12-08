@@ -156,6 +156,7 @@ S.Voice("HighOrder", {
             "A fire draws strangers together without anyone deciding it. Who first noticed that?",
         },
         ride = {
+            { "Three stones on a wall. / No spirit set them in place. / Somebody did, though.", lands = "Farms" },
             "Roads are a record of where people wanted to go. Who wanted to go here, and what for?",
             { "The milestones are worn smooth. How many hands have touched them in passing?", lands = "Eastern" },
             "The animal knows the way better than I do. It has no map and no doubts.",

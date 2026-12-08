@@ -156,6 +156,7 @@ S.Voice("Human", {
             "Wood smoke clings to a cloak for days. Is that how innkeepers always know who has been sleeping rough?",
         },
         ride = {
+            { "Fields gone gold with wheat, / a farm dog runs the hedge line, / barking me along.", lands = "Farms" },
             { "Milestones count down to Stormwind on every road in the kingdom. Who set them, and did they walk every mile?", lands = "Stormwind" },
             { "Hedgerows mean somebody is still farming. What does it say when they stop?", lands = "Farms" },
             "Carters wave. Riders nod. People on foot look at the ground. Who decided on those rules?",

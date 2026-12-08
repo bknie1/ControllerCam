@@ -429,4 +429,9 @@ S.Shelf("Orc", {
       "Every time the pup bit, the boy stood up, turned his back and walked off. The pup yelped and scrambled after him. It took most of a season. By the end it would take his whole hand in its mouth and close its jaws so gently he could feel it thinking.",
       "The father watched all of it from the doorway and said nothing. One evening the stick was gone from the woodpile. The mother says he burned it himself, and stood by the fire a long while after, rubbing an old scar on his wrist.",
       ask = "What was the father thinking of, by the fire?" },
+
+    { id = "song_lullaby", title = "A Lullaby from the Camps", at = 1424,
+      "Orc mothers in Durotar sing a lullaby that was made behind the fences of the human camps, when there was nothing to give a child but a song. It is short and low, and it never once mentions the camps.",
+      "Sleep, little hunter, the wolves are awake. / They run on the hills for your sake. / The sky is too wide for a fence to hold. / Sleep, and grow tall, and grow old.",
+      "Mothers who were never in a camp sing it too. A few of the old ones stop at the line about the fence, and their daughters finish it for them, and nobody at the fire says anything about that." },
 })

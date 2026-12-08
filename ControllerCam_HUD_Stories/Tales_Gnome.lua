@@ -403,4 +403,11 @@ S.Shelf("Gnome", {
     { id = "dragonling", title = "The Little Copper Dragon", at = 1426,
       "Now and then a tinker builds a little mechanical dragon, copper and gears, with wings that beat and a small flame in its throat. The first, by the account in Tinker Town, was meant to scare crows off a dwarven barley field near Kharanos.",
       "It scared the crows away. It also set the barley alight, and the farmer ran the whole way to Kharanos for help. When the fire was out the tinker found the crows back already, perched in a row along the dragon's wings, and wrote that down too." },
+
+    { id = "song_lift", title = "The Lift Song", at = 1426,
+      "Gnomes do not sing much about Gnomeregan. There is one song, short and slow, made up on the great lift on the day they left the city, while it climbed and everyone packed into it counted the floors going by.",
+      "First floor, the foundry, the fires banked low. / Second, the schoolroom where small ones would go. / Third, the long market, its awnings let down. / Fourth, the glass gallery, lamps of the town.",
+      "Fifth was the station, the trams standing still. / Sixth was the gate, and the cold of the hill. / Count them again, every floor, every stair, / so somebody knows them the day we go there.",
+      "Gnome children learn it before they can read. The grown-ups correct the numbers when a child gets one wrong, every time and very gently, as if it mattered a great deal which floor the school was on.",
+      ask = "Which floor would the grown-ups count twice, if they could?" },
 })

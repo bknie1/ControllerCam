@@ -422,4 +422,11 @@ S.Shelf("Dwarf", {
       "They went slowly through the pines, the bear stopping at every stump and the hunter letting him. At the lodge the others set out a whole salmon, still dripping from the loch, and said nothing. The bear ate it as if somebody might take it off him.",
       "The den on the ridge smelled of old leaves and of him. He went in, turned round twice and lay down with his head on his paws, watching the hunter. He sat in the mouth of it till dark, said what he had come to say, and walked home to wait for spring.",
       ask = "What did the hunter say to the bear, at the mouth of the den?" },
+
+    { id = "song_ram", title = "The Ram Who Drank the Stout", at = 1426,
+      "Every taproom in Dun Morogh sings this one once the night gets loud, and every taproom adds a verse. The Thunderbrew lot in Kharanos claim they wrote it, and that the ram was real, and theirs.",
+      "Old Grimble's ram got into the shed / where the Thunderbrews keep the stout. / He drank one keg and he raised his head, / and the whole of Kharanos came out.",
+      "He butted the smith and he butted the priest / and he butted the mayor's cart. / He chased a trogg up the hill at least / three miles, and broke its heart.",
+      "So raise a jar to the ram, my friends, / who fought for the mountain true. / He never paid for a drop, my friends, / and neither, I see, will you.",
+      "Somebody always shouts a new verse after that, usually about whoever is still sober, and the song goes back to the shed. Nobody in Kharanos claims to have heard the end of it." },
 })

@@ -423,4 +423,10 @@ S.Shelf("Horde", {
       "They said the quillboar there had stopped raiding. They stood guard over the mound, still and silent, and some did not seem to be breathing. Bones lay under the thorns, and something cold sat deep in the warren that the quillboar served.",
       "The elders of Thunder Bluff did not know what to make of it. A Forsaken did. Across the sea, he said, he had seen the same frost on the fields of Lordaeron and the same stillness in its people, and he called it by its name, the Scourge.",
       "It was hard news in Thunder Bluff. The plague had been a sorrow of the east, the Forsaken's to carry. Now somebody had brought it across the sea into the Barrens, a few days from Mulgore, and the tauren began to listen to the Forsaken differently." },
+
+    { id = "song_samophlange", title = "The Samophlange", at = 1413,
+      "Goblins in Ratchet sell a part they call a samophlange, and no orc has ever learned what it does. The word has gone round the Horde since. Anything useless is a samophlange now, and grunts at the Crossroads march to a song about it.",
+      "My axe is sharp, my wolf is fed, / my boots were bought in Ratchet. / I asked the goblin what they're for. / He sold me a samophlange to match it.",
+      "My purse is light, my pack is full / of things that clank and twang. / A samophlange, a samophlange, / and a box of samophlange.",
+      "Sergeants hate the song and cannot stop it. One of them took a real samophlange off a grunt and keeps it on his table at the Crossroads, and he has been seen late at night turning it over in his hands, frowning, as if it might be about to make sense." },
 })

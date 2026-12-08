@@ -410,4 +410,9 @@ S.Shelf("NightElf", {
       "In Auberdine I was told of a contest on the beach between a dwarf from the digs and a young sentinel, to settle an argument about bow and rifle. They set up a row of driftwood along the sand, and half the village came down to watch.",
       "The dwarf hit every mark from further off than the sentinel could have managed, and every bird for a mile went up screaming. The sentinel hit every mark too, closer in, and the gulls on the next post along never so much as looked round.",
       "The village was split over who had won. The fishers backed the sentinel, since they had to live with the gulls. The dwarf went home to Ironforge with one of her arrow feathers in his hat, and when he tells the story there, she wins it." },
+
+    { id = "song_dryads", title = "What the Dryads Sing", at = 1440,
+      "Sentinels on watch in Ashenvale tell newcomers to listen for laughter in the glades after dark. The dryads skip there when they think nobody is looking, and sing a rhyme to the deer that every Sentinel pretends not to know.",
+      "Hop on the moss and hop on the root, / the elf on the watch has a hole in her boot. / Hop on the stone and hop on the stream, / the elf on the watch has a terrible dream.",
+      "The verses are made up fresh about whoever is on guard, and they are rarely kind. A Sentinel who stepped out to hush them was sung about all season. Most now stand very still and wait to hear what they have done wrong." },
 })

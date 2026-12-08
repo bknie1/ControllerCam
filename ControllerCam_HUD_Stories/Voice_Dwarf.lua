@@ -144,6 +144,7 @@ S.Voice("Dwarf", {
             "If the one who set out from home sat down at this table, what would the two of us find to talk about?",
         },
         rest = {
+            "Boots off by the fire. / The ale's warm, and so am I. / Tomorrow, the hills.",
             "Dwarves say a fire should be fed like a guest, little and often. Who taught the first of us that?",
             "No roof but sky. People back home would call that a hardship. Why does it not feel like one tonight?",
             "In the mountain the forge never goes out, so nobody thinks about fire. Out here it is the whole evening.",

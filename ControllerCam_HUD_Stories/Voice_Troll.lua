@@ -188,6 +188,7 @@ S.Voice("Troll", {
             "Trolls mend almost anything except a long fall. A good grip is the cheapest charm there is.",
         },
         water = {
+            "Loa of the sea, / I give you this one small fish. / Send a bigger back.",
             "The tribe lived off the sea on the islands. Is patience with a line something the blood remembers?",
             "Still water shows a face back. Darkspear grandmothers warn against looking too long, in case it is not yours.",
             "A fish does not know what a hook is until it is too late. What hooks am I swimming past without knowing?",

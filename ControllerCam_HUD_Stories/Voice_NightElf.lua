@@ -174,6 +174,7 @@ S.Voice("NightElf", {
             "At home the sentinels will be changing the watch about now, as they always have. Does the forest notice who is missing from the boughs?",
         },
         flight = {
+            "Moonlight on the leaves, / the whole forest holding still / for one owl to pass.",
             "From above, a forest is one thing and not many trees. Is that how the druids are taught to see it?",
             "The druids who take a bird's shape see this whenever they please. Do they ever grow used to it?",
             "A logging camp shows from the air as a pale patch. How long before a patch like that closes over?",
@@ -192,6 +193,7 @@ S.Voice("NightElf", {
             "The wind up here is cold and takes no notice of anyone. Why is it so restful to be ignored by something that large?",
         },
         water = {
+            "The line in the pool, / the moon floating next to it. / Which of them will bite?",
             "Waiting is the one thing our people were always good at. Is it still a virtue when the fish is just as patient?",
             "The moon moves the sea and the sea moves the fish. Does that make every catch a little bit hers?",
             "Still water shows the sky better than it shows what is under it. What else is like that?",

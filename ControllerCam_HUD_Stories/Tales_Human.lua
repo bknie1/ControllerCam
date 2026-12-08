@@ -428,4 +428,11 @@ S.Shelf("Human", {
       "One wet evening it clawed his cheek, and he flung it. It hit the banister and fled on three legs out into the rain. Next morning the maid found the blue ribbon caught on a canal grate, and the boy said good. Then he stopped eating.",
       "On the third night he went out in his good coat, down to the Old Town canals that stink of fish and wet stone, calling. A barefoot girl who fed strays on fish heads took him under a bridge. The kitten was there, soaked, one leg held up, hissing.",
       "She told him to sit in the wet with his hand open and wait. He waited till his teeth chattered, and it came. It limps still. He holds every door for it, and every week he takes fish heads to the canal and tells his father he is at his lessons." },
+
+    { id = "song_masons", title = "The Hammer Song", at = 1453,
+      "The masons who rebuilt Stormwind kept time with a work song, one line to every blow of the hammer, and the city heard it from the scaffolds for years. Nobody sings it inside the walls now. Out in Westfall they have learned it from the red masks.",
+      "Lift it and set it, the stone wants a home. / Lift it and set it, we'll raise up the dome. / Lift it and set it, the nobles will pay. / Lift it and set it, they promised the day.",
+      "The red masks sing it on the Westfall roads with the end changed. A farmer at Sentinel Hill sang me their version and spat after. “Lift it and take it, the nobles won't pay. Lift it and take it, there's no other way.”",
+      "The trouble, she said, is that it is a good tune. Her children hum it at the churn without knowing what it is, and she cannot bring herself to stop them. Their grandfather sang it first, on the cathedral scaffold.",
+      ask = "Which version will her children sing, once they are grown?" },
 })

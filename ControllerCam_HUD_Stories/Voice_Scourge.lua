@@ -173,6 +173,7 @@ S.Voice("Scourge", {
             { "A child on a passing cart stared the whole way by. Fair enough. Lordaeron's children stared at every stranger too.", lands = "Farms" },
         },
         flight = {
+            { "Over the dead fields / a bat carries a dead man. / Lordaeron, look up.", lands = "Lordaeron" },
             "From up here the borders do not show. Who decided where they went?",
             { "Fields look tidy from the air, even the ones nobody has ploughed in a long time.", lands = "Eastern" },
             "The beast knows the way without a map. What else knows more than it lets on?",
@@ -191,6 +192,7 @@ S.Voice("Scourge", {
             "Cloud below, which is wrong, and sky above the same grey as at home. Is it one sky the whole way round?",
         },
         water = {
+            "No bite for an hour. / The fish know what I am too. / Fine. I can wait. Long.",
             "Fish do not know what is holding the rod. To them, are we all the same shadow on the water?",
             "Patience comes easily when time has stopped pressing. Is it still patience, then?",
             "Still water gives back a face. Is it rude to watch the float instead?",

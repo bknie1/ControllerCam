@@ -416,4 +416,9 @@ S.Shelf("Troll", {
     { id = "cold_sea", title = "The Cold Sea off Durotar", at = 1411,
       "The first Darkspear to wade into the sea off Durotar came out faster than they went in. The water at the far islands had been warm as a bath. This sea bit at the ankles, and the tribe's oldest fisher took it as an insult.",
       "Children born at Sen'jin swim in it all day and think nothing of it. Their grandparents still stand in it of a morning up to the knee, muttering the island words for cold until their legs stop aching." },
+
+    { id = "song_nets", title = "The Net-Hauling Song", at = 1411,
+      "Darkspear fishers on the Echo Isles have a song for hauling nets, and the old ones swear it keeps the murlocs off. The young ones swear it only makes the murlocs sing back, which is worse.",
+      "Pull, pull, the tide's turning sour. / Pull, pull, the loa want their hour. / One for the pot and one for the shrine, / and none for the murloc, none of them mine.",
+      "Halfway through the second verse, if the singing is loud enough, a gargle comes back off the reef in very nearly the same tune. The fishers pretend not to hear. The ones who laugh end up wading out for the nets." },
 })

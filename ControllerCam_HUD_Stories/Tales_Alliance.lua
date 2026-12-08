@@ -436,4 +436,9 @@ S.Shelf("Alliance", {
       "So they had tried the League's hall in Ironforge first, being people who look at made things for a living, and argued happily over whether anything soft had come up out of Uldaman. A glove. A strap. Somebody's boot.",
       "The sun went down red over the Wetlands. Both reached for the jug at once, bumped hands and laughed too hard. “We should get back,” said one. “But did... I can't stop thinking about that damned leather jacket. Filigree gold as this sunset.”",
       "On the road down to Thelsamar he heard one say, very quickly, “How about tomorrow?” and the other say, “Sure. Tomorrow,” as if it were the easiest thing in the world. They looked nothing alike, he says, and talked like old friends." },
+
+    { id = "song_capstan", title = "The Capstan Shanty", at = 1437,
+      "Kul Tiran sailors loading at Menethil Harbor sing a shanty at the capstan that every dockhand on the quay has learned by now. It has a verse for every port in the world, and the sailors insist on singing all of them.",
+      "Oh, the wind's in the west and the tide's running free, / and the old folk in Boralus wait up for me. / Heave on the bar, lads, and heave on the line. / The sea takes her share, and she leaves us the brine.",
+      "The last verse is always the same, and they sing it slower. It names no port. It is for the ships that sailed west with the Admiral and never came home, and the dockhands take their caps off for it without being told." },
 })

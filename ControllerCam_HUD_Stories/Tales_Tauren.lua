@@ -411,4 +411,9 @@ S.Shelf("Tauren", {
       "The young of the camp had heard her so often that one of them picked up the stag where she had stopped. The next night another took the walk. She listened and nodded, and now and then told them that was not how it went.",
       "By the end of that winter they were telling her every story she had ever told them, and she was correcting them less. On her last night she stopped a calf in the middle of the stag to say the antlers were white, and then let the calf go on.",
       ask = "Who told her the stories, when she was the calf?" },
+
+    { id = "song_kodo", title = "The Herd's Song", at = 1412,
+      "Kodo herders in Mulgore sing to their herds at dusk, so low the song is felt as much as heard. A kodo will not settle for a tune it does not know, so every herd has its own, handed down with the animals.",
+      "Walk slow, old mother, the grass will keep. / The Earth Mother holds the plain while you sleep. / The stars come out on the bluffs one by one, / and the long walk waits for the morning sun.",
+      "When a herder dies, the herd is shared out, and the song goes with it. Buyers ask for the tune before they ask the price. A herd that has lost its song walks all night, looking for the voice that knew it." },
 })

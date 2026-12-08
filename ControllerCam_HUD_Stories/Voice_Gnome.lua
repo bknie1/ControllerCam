@@ -155,6 +155,7 @@ S.Voice("Gnome", {
             "The stars turn like something geared. Has anyone ever worked out what drives them?",
         },
         ride = {
+            "Six legs on this road. / No, four. The mount has four legs. / I counted my own.",
             "How many paces to a mile, and how many of mine? Roads were plainly measured by somebody taller.",
             "The wheel was the first good idea anyone had. Who was it, and did they get the credit?",
             "Every road is a decision somebody made about where people ought to go. Who decided this one?",
@@ -191,6 +192,7 @@ S.Voice("Gnome", {
             "If the straps gave way, how long would the fall take? The sum is easy. It is not a comfortable sum to do just now.",
         },
         water = {
+            "Water, line and hook. / Fish, please bite the hook now, fish. / That was seven. Good.",
             "A float is the simplest instrument there is. It reports one thing, and it has never lied about it yet.",
             "How deep is it here? A line, a weight and a few knots would answer that. Would knowing spoil it?",
             "Fish breathe water and drown in air. From their side, are we the ones doing something impossible?",

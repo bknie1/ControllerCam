@@ -171,6 +171,7 @@ S.Voice("Windshaper", {
             "Nobody here walks into a headwind for fun. At home the children do it to see who can lean the furthest. What do children here do instead?",
         },
         flight = {
+            "Wind under the wings. / Is it the same wind as home? / It will not tell me.",
             "The wind crosses every border down there and pays no toll. What do the lines mean to anything that flies?",
             "The beast leans on the wind without a thought. Was it taught that, or does it simply trust?",
             "Rivers, roads, smoke from chimneys. Everything down there is going somewhere.",

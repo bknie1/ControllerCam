@@ -143,6 +143,7 @@ S.Voice("Tauren", {
             "Would the ancestors notice the difference, if they are watching? It is small enough yet.",
         },
         rest = {
+            "Smoke from the camp fire / climbs to the Earth Mother's sky / and comes back as rain.",
             "The same fire has burned at every camp my people ever made. Only the wood changes.",
             "How many camps like this did the tribes make in the wandering years, with one eye on the dark?",
             "Peacebloom and woodsmoke. Is there a better smell at the end of a day?",
