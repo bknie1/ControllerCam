@@ -4560,6 +4560,64 @@ class Effects(unittest.TestCase):
         e.cmd("combo off")
         self.assertFalse(A.pipRow.shown)
 
+    def points(self, e, n):
+        e.mock.combo = n
+        e.mock.fire("UNIT_POWER_UPDATE", "player")
+
+    def test_combo_points_land_ripple_and_go_when_spent(self):
+        e = Env()
+        e.target()
+        A = e.ns.Auras
+        rest = A.PIP
+        self.points(e, 2)
+        e.update(0.03, 0.03)
+        self.assertGreater(A.pips[1].width, rest)                   # the first lands from big,
+        self.assertGreater(A.pips[1].flare.alpha, 0)                # with a flare
+        self.assertEqual(A.pips[2].width, rest)                     # the second a beat after it
+        e.update(0.05)
+        self.assertGreater(A.pips[2].width, A.pips[1].width)
+        e.update(0.5)
+        self.assertEqual([A.pips[i].width for i in (1, 2)], [rest, rest])
+        self.assertEqual(A.pips[1].flare.alpha, 0)
+        self.points(e, 4)
+        e.update(0.5)
+        self.points(e, 5)                                           # full: the row ripples once
+        self.assertEqual(A.pipFx[1].kind, "ripple")
+        self.assertEqual(A.pipFx[5].kind, "pop")
+        e.update(0.6)
+        self.assertEqual(len(A.pipFx), 0)
+        self.assertEqual(A.pips[1].width, rest)
+        self.points(e, 0)                                           # spent: they flare and fade where they were
+        self.assertTrue(A.pipRow.shown)
+        e.update(0.1)
+        self.assertGreater(A.pips[3].width, rest)
+        self.assertLess(A.pips[3].vcolor[4], 1)
+        e.update(0.5)
+        self.assertFalse(A.pipRow.shown)                            # gone, and the row with them
+        self.assertEqual(e.errors(), [])
+
+    def test_combo_points_hold_still_when_asked_and_on_a_new_target(self):
+        e = Env()
+        e.target()
+        A = e.ns.Auras
+        e.cmd("reducemotion on")
+        self.points(e, 3)
+        self.assertEqual(len(A.pipFx), 0)                           # only the colours change
+        self.assertEqual(A.pips[1].width, A.PIP)
+        self.points(e, 0)
+        self.assertFalse(A.pipRow.shown)                            # spent: gone at once
+        e.cmd("reducemotion off")
+        e.cmd("effects 4")                                          # None: colour only
+        self.points(e, 2)
+        self.assertEqual(len(A.pipFx), 0)
+        e.cmd("effects 1")
+        e.mock.combo = 3
+        e.target(name="Other")                                      # a new target's points just are
+        e.mock.fire("PLAYER_TARGET_CHANGED")
+        self.assertEqual(len(A.pipFx), 0)
+        self.assertTrue(A.pipRow.shown)
+        self.assertEqual(e.errors(), [])
+
     def test_switches(self):
         e = Env()
         e.target(auras=e.lua.table(self.aura(e)))
@@ -4987,6 +5045,7 @@ class Plates(unittest.TestCase):
         data2, plate2, o2 = self.enemy(e, "nameplate2", name="Other")
         self.assertEqual((o.scale, o.alpha), (1, 1))
         e.mock.setUnit("target", data)
+        e.update(0.5)                                               # (it glides to its size)
         self.assertEqual((o.scale, o.alpha), (1.15, 1))
         self.assertTrue(o.edge.shown)
         self.assertEqual((o2.scale, o2.alpha), (1, 0.85))
@@ -7175,6 +7234,42 @@ class Numbers(unittest.TestCase):
         self.assertEqual(len(self.live(e)), 1)
         self.assertEqual(e.errors(), [])
 
+    def test_a_heavy_hit_lands_bigger(self):
+        e = self.env()
+        e.mock.units.player.healthMax = 1000
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "", 40, 1)       # a scratch
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "", 250, 1)      # a quarter of your health
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "", 500, 1)      # half of it
+        small, big, bigger = self.live(e)
+        self.assertEqual(small.heavy, 1)
+        self.assertGreater(big.heavy, 1)
+        self.assertGreater(big.size, small.size)
+        self.assertEqual(bigger.heavy, e.ns.Numbers.HEAVY_MAX)          # no bigger than this
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "", e.mock.secret(), 1)
+        self.assertEqual(self.live(e)[-1].heavy, 1)                     # a secret amount: its usual size
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_numbers_stay_where_they_land(self):
+        e = self.env()
+        e.cmd("reducemotion on")
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "", 120, 1)
+        e.mock.fire("UNIT_COMBAT", "player", "WOUND", "CRITICAL", 300, 1)
+        hit, crit = self.live(e)
+        def spot():
+            p = hit.fs.points[1]
+            return (round(p[4], 2), round(p[5], 2))
+        sizes, spots = {hit.fs.fontSize}, {spot()}
+        for _ in range(8):
+            e.update(0.1)
+            sizes.add(hit.fs.fontSize)
+            spots.add(spot())
+        self.assertEqual(len(sizes), 1)                                 # no pop,
+        self.assertEqual(len(spots), 1)                                 # no fall
+        self.assertTrue(crit.calm)
+        e.update(2)
+        self.assertEqual(len(self.live(e)), 0)                          # and gone in the usual time
+        self.assertEqual(e.errors(), [])
+
     def test_what_a_shield_takes_shows(self):
         e = self.env()
         e.mock.fire("UNIT_COMBAT", "player", "WOUND", "ABSORB", 0, 1)   # a hit swallowed whole, no log
@@ -7292,8 +7387,10 @@ class PlateLife(unittest.TestCase):
         self.assertFalse(minor.sub.shown)
         self.assertTrue(normal.power.shown)
         e.mock.setUnit("target", e.mock.units.nameplate2)
+        e.update(0.5)
         self.assertAlmostEqual(minor.scale, 0.8 * 1.15)           # targeted: still stands out
         e.cmd("platemini off")
+        e.update(0.5)
         self.assertEqual(critter.scale, 1)
 
     def test_health_text_options(self):
@@ -7398,6 +7495,57 @@ class PlateLife(unittest.TestCase):
         self.assertLess(o.name.alpha, 0.5)
         e.update(0.4)
         self.assertEqual(o.name.alpha, 1)
+
+    def test_the_target_glides_to_its_size_and_back(self):
+        e = Env()
+        data, plate, o = self.plate(e)
+        e.update(0.5)
+        self.assertEqual(o.scale, 1)
+        e.mock.setUnit("target", data)
+        e.update(0.05)
+        self.assertGreater(o.scale, 1)                              # on its way up,
+        self.assertLess(o.scale, 1.15)                              # not jumped there
+        e.update(0.5)
+        self.assertEqual(o.scale, 1.15)
+        e.mock.setUnit("target", None)
+        e.update(0.05)
+        self.assertGreater(o.scale, 1)                              # let go: back down the same way
+        e.update(0.5)
+        self.assertEqual(o.scale, 1)
+        e.cmd("reducemotion on")                                    # Reduce animations: it is simply its size
+        e.mock.setUnit("target", data)
+        self.assertEqual(o.scale, 1.15)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_new_plate_starts_at_its_size(self):
+        e = Env()
+        e.target(name="Raptor")
+        data, plate, o = self.plate(e)
+        e.mock.setUnit("target", data)
+        e.update(0.5)
+        e.mock.removePlate("nameplate1")
+        data2, plate2, o2 = self.plate(e)                           # the plate comes back for another unit
+        self.assertIsNone(o2.scaleTo)                               # (nothing gliding over from the last one)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_crowd_control_shimmer_waits_on_the_animations(self):
+        e = Env()
+        data, plate, o = self.plate(e)
+        e.update(0.5)
+        data.auras = e.lua.table(e.lua.table(icon=1, spellId=118, duration=0, expirationTime=0, cc=True))
+        for switch in ("platemotion off", "reducemotion on"):
+            e.cmd("platemotion on")
+            e.cmd("reducemotion off")
+            e.cmd(switch)
+            e.mock.fire("UNIT_AURA", "nameplate1")
+            e.update(0.1)
+            self.assertFalse(o.shimmer.shown, switch)
+            self.assertTrue(o.cc)                                   # (the crowd control is still known)
+        e.cmd("reducemotion off")
+        e.mock.fire("UNIT_AURA", "nameplate1")
+        e.update(0.1)
+        self.assertTrue(o.shimmer.shown)
+        self.assertEqual(e.errors(), [])
         e.cmd("platemotion off")
         data2, plate2, o2 = self.plate(e, "nameplate2")
         self.assertEqual(o2.name.alpha, 1)
@@ -12795,6 +12943,37 @@ class CooldownCallouts(unittest.TestCase):
         self.assertEqual(len(RC.live), 0)                            # held a beat, gone
         e.update(3)
         self.assertEqual(RC.shown, 1)                                # once per cooldown
+        self.assertEqual(e.errors(), [])
+
+    def test_a_flash_round_the_icon_when_ready_and_a_drift_as_it_goes(self):
+        e = self.env()
+        RC = e.ns.Numbers.Soon
+        self.cool(e, "Judgement", 8)
+        e.update(6.1)
+        c = RC.live[1]
+        self.assertEqual(c.w.shine.alpha, 0)                        # not yet
+        e.update(1.95)
+        self.assertTrue(c.ready)
+        self.assertGreater(c.w.shine.alpha, 0.2)                    # ready: light round its icon
+        x = c.w.points[1][4]
+        e.update(0.5)
+        self.assertEqual(c.w.shine.alpha, 0)                        # (a flash: gone again)
+        e.update(0.6)
+        self.assertGreater(c.w.points[1][4], x)                     # fading, it drifts outward
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_no_flash_and_no_drift(self):
+        e = self.env()
+        e.cmd("reducemotion on")
+        RC = e.ns.Numbers.Soon
+        self.cool(e, "Judgement", 8)
+        e.update(8.1)
+        c = RC.live[1]
+        self.assertTrue(c.ready)
+        self.assertEqual(c.w.shine.alpha, 0)
+        x = c.w.points[1][4]
+        e.update(1.0)
+        self.assertEqual(c.w.points[1][4], x)
         self.assertEqual(e.errors(), [])
 
     def test_the_global_cooldown_and_short_ones_are_not_news(self):

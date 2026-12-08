@@ -1,6 +1,8 @@
 -- ControllerCam HUD: what you put on your target, and your combo points.
 --   * A row of your own effects under the target bar (your debuffs on an enemy, your buffs on a friend).
---   * Combo points as a row of pips above the target's name.
+--   * Combo points as a row of pips above the target's name. A point that lands pops in with a flare; the row
+--     ripples once, left to right, when it fills; points you spend flare and fade out where they were. Only the
+--     colours change with Reduce animations on, or with effects at None.
 
 local ADDON, ns = ...
 local L, C, U = ns.L, ns.colors, ns.Unit
@@ -374,8 +376,14 @@ local function Build(target)
     for i = 1, MAX_PIPS do
         local pip = A.pipRow:CreateTexture(nil, "OVERLAY")
         pip:SetTexture(ns.media.mark)
-        pip:SetSize(11, 11)
-        pip:SetPoint("LEFT", A.pipRow, "LEFT", (i - 1) * 14, 0)
+        pip:SetSize(A.PIP, A.PIP)
+        pip:SetPoint("CENTER", A.pipRow, "LEFT", (i - 1) * 14 + A.PIP / 2, 0)   -- (by its middle: it grows evenly)
+        pip.flare = A.pipRow:CreateTexture(nil, "ARTWORK")                     -- the light behind it as it moves
+        pip.flare:SetTexture(ns.media.soft)
+        pip.flare:SetBlendMode("ADD")
+        pip.flare:SetSize(A.PIP * 2.6, A.PIP * 2.6)
+        pip.flare:SetPoint("CENTER", pip, "CENTER", 0, 0)
+        pip.flare:SetAlpha(0)
         A.pips[i] = pip
     end
     A.pipRow:Hide()
@@ -497,20 +505,107 @@ function A:UpdateAuras()
     if down ~= self.iconsDown then A.PlaceBuffIcons(down) end
 end
 
-function A:UpdateCombo()
-    if not self.pipRow then return end
-    local n = (self.comboOn and U.Exists("target")) and U.ComboPoints() or 0
-    if n <= 0 then self.pipRow:Hide(); self.points = 0; return end
-    for i = 1, MAX_PIPS do
-        local lit = i <= n
-        local color = (n >= MAX_PIPS) and C.danger or C.caution
-        if lit then
-            self.pips[i]:SetVertexColor(color[1], color[2], color[3], 1)
+---------------------------------------------------------------------------
+-- The pips in motion: one driver, running only while a pip moves
+---------------------------------------------------------------------------
+A.PIP = 11                         -- a pip's size at rest
+A.PIP_POP, A.PIP_SPEND = 0.22, 0.32  -- how long a point takes to land; to go when spent
+A.PIP_STAGGER = 0.05               -- between one pip and the next, landing together or rippling
+A.pipFx = {}                       -- [i] = { kind = "pop" / "ripple" / "spent", t (below 0: waiting), color }
+
+local function PipsMove()
+    if ns.Calm() then return false end
+    return not ns.Effects or ns.Effects() ~= "none"
+end
+
+local function PipRest(i)
+    local pip = A.pips[i]
+    pip:SetSize(A.PIP, A.PIP)
+    pip.flare:SetAlpha(0)
+    local c = A.pipColor
+    if i <= (A.points or 0) and c then pip:SetVertexColor(c[1], c[2], c[3], 1)
+    else pip:SetVertexColor(1, 1, 1, 0.18) end
+end
+
+local pipDriver = CreateFrame("Frame")
+local function PipTick(_, dt)
+    local any = false
+    for i, fx in pairs(A.pipFx) do
+        fx.t = fx.t + dt
+        local pip = A.pips[i]
+        local life = fx.kind == "spent" and A.PIP_SPEND or A.PIP_POP
+        if fx.t >= life then
+            A.pipFx[i] = nil
+            PipRest(i)
+        elseif fx.t >= 0 then
+            any = true
+            local k = fx.t / life
+            local out = 1 - (1 - k) * (1 - k)                      -- (eased: quick at first, settling)
+            local c = fx.color
+            pip.flare:SetVertexColor(c[1], c[2], c[3], 1)
+            if fx.kind == "spent" then                             -- it flares and goes, where it was
+                local s = A.PIP * (1 + 0.8 * out)
+                pip:SetSize(s, s)
+                pip:SetVertexColor(c[1], c[2], c[3], 1 - k)
+                pip.flare:SetAlpha(0.8 * (1 - k))
+            else                                                   -- it lands from big (a ripple: a smaller beat)
+                local s = A.PIP * (1 + (fx.kind == "pop" and 0.7 or 0.35) * (1 - out))
+                pip:SetSize(s, s)
+                pip.flare:SetAlpha((fx.kind == "pop" and 0.9 or 0.7) * (1 - k))
+            end
         else
-            self.pips[i]:SetVertexColor(1, 1, 1, 0.18)
+            any = true
         end
     end
+    if not any and next(A.pipFx) == nil then
+        pipDriver:SetScript("OnUpdate", nil)
+        if (A.points or 0) <= 0 then A.pipRow:Hide() end            -- (the last spent point is gone: so is the row)
+    end
+end
+PipTick = ns.Protect(PipTick)
+
+local function PipPlay(i, kind, delay, color)
+    A.pipFx[i] = { kind = kind, t = -(delay or 0), color = color }
+    pipDriver:SetScript("OnUpdate", PipTick)
+end
+
+local function PipsStill()
+    for i in pairs(A.pipFx) do A.pipFx[i] = nil end
+    pipDriver:SetScript("OnUpdate", nil)
+    for i = 1, MAX_PIPS do A.pips[i]:SetSize(A.PIP, A.PIP); A.pips[i].flare:SetAlpha(0) end
+end
+
+function A:UpdateCombo()
+    if not self.pipRow then return end
+    local on = self.comboOn and U.Exists("target")
+    local n = on and U.ComboPoints() or 0
+    local was, fresh = self.points or 0, self.comboFresh
+    self.comboFresh = nil
+    local move = on and not fresh and PipsMove()                    -- (a new target's points just are)
+    local color = (n >= MAX_PIPS) and C.danger or C.caution
+    local before = self.pipColor
     self.points = n
+    if n <= 0 then self.pipColor = nil end
+    if not move then PipsStill() end
+    if n <= 0 and not (move and was > 0) then self.pipRow:Hide(); return end
+    if n > 0 then self.pipColor = color end
+    for i = 1, MAX_PIPS do
+        local going = self.pipFx[i] and self.pipFx[i].kind == "spent"     -- still fading from the last time,
+        local spent = move and i > n and i <= was                         -- or spent just now: lit until it goes
+        if i <= n then self.pips[i]:SetVertexColor(color[1], color[2], color[3], 1)
+        elseif not going and not spent then self.pips[i]:SetVertexColor(1, 1, 1, 0.18) end
+    end
+    if move then
+        if n > was then
+            for i = was + 1, n do PipPlay(i, "pop", (i - was - 1) * A.PIP_STAGGER, color) end
+            if n >= MAX_PIPS and was < MAX_PIPS then           -- full: the row ripples once, after the last lands
+                local after = (n - was - 1) * A.PIP_STAGGER + A.PIP_POP * 0.6
+                for i = 1, was do PipPlay(i, "ripple", after + (i - 1) * A.PIP_STAGGER, color) end
+            end
+        elseif n < was then
+            for i = n + 1, was do PipPlay(i, "spent", 0, before or color) end
+        end
+    end
     self.pipRow:Show()
 end
 
@@ -526,6 +621,7 @@ local OnEvent = ns.Protect(function(_, event, unit)
         if unit == "target" then A:UpdateAuras() end
     elseif event == "PLAYER_TARGET_CHANGED" then
         A.fresh = true                                   -- "target" is another unit now: the game's rows look again
+        A.comboFresh = true                              -- (and its points are its own: nothing spent, nothing landed)
         A:Refresh()
     elseif event == "UNIT_POWER_UPDATE" or event == "UNIT_POWER_FREQUENT" then
         if unit == "player" then A:UpdateCombo() end

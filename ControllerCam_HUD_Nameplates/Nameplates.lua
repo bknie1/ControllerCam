@@ -1202,7 +1202,7 @@ function UpdateTarget(o)
     end
     local isTarget = ns.IsTarget(o.unit)
     local any = UnitExists("target")
-    o:SetScale((o.mini and MINI_SCALE or o.compact and COMPACT_SCALE or 1) * (isTarget and TARGET_SCALE or 1))
+    ns.PlateStates:Scale(o, (o.mini and MINI_SCALE or o.compact and COMPACT_SCALE or 1) * (isTarget and TARGET_SCALE or 1))
     -- your target's name is on the target frame already: its plate may leave it out
     if not o.spawn then
         local a = NP.NameAlpha(o)

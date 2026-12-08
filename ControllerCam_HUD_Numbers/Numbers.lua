@@ -4,6 +4,10 @@
 -- and falling away beside your character, coloured by the damage school; heals rise in mint green; crits are
 -- bigger and hold longer; a dodge, parry or miss says so. What a shield takes off a hit rises in silver-blue,
 -- "120 absorbed" (how much, where the combat log can be read; a hit swallowed whole says "Absorb" otherwise).
+-- A hit that takes a large share of your health lands bigger (from a tenth of it on, up to half again as big at
+-- a third), so the blow that matters stands out from the chip damage around it; where the game keeps the amount
+-- or your health to itself, a hit is its usual size. With Reduce animations on a number neither pops nor moves:
+-- it fades in where it lands, holds, and fades out.
 -- Tightly coupled to the game's own option ("combat text for you"): when that is off, nothing shows here
 -- either. When on, our numbers stand in for the game's scrolling text, which is made invisible meanwhile.
 
@@ -21,6 +25,9 @@ local POP, LIFE = 0.14, 1.1
 local SLAM, HOLD, FADE = 0.12, 0.85, 0.5
 local SIZE = 26
 local SCATTER = 1.4                -- how far apart a burst spreads
+N.HEAVY_FROM, N.HEAVY_AT, N.HEAVY_MAX = 0.1, 1 / 3, 1.5   -- a hit this share of your health starts to grow; is
+                                   -- at its largest at HEAVY_AT; that largest
+N.CALM_IN = 0.15                   -- with Reduce animations: how long a number takes to fade in
 -- what missed you: the game's own words for it (DODGE, PARRY... are its texts in your language)
 local AVOID = { DODGE = "Dodge", PARRY = "Parry", MISS = "Miss", BLOCK = "Block", RESIST = "Resist",
                 IMMUNE = "Immune", EVADE = "Evade", ABSORB = "Absorb", DEFLECT = "Deflect", REFLECT = "Reflect" }
@@ -86,7 +93,13 @@ local function Tick(_, dt)
             table.remove(N.live, i)
             N.free[#N.free + 1] = fs
         else
-            if n.sticky then
+            if n.calm then
+                -- still: it fades in where it landed, holds, and fades out where it is
+                local fade = n.life - 0.35
+                local a = n.t < N.CALM_IN and n.t / N.CALM_IN or 1
+                if n.t > fade then a = math.max(0, 1 - (n.t - fade) / 0.35) end
+                fs:SetAlpha(a)
+            elseif n.sticky then
                 -- slam in huge, overshoot a little, then stay put and swell faintly; at the end rise and fade
                 local scale
                 if n.t < SLAM then
@@ -130,12 +143,32 @@ end
 Tick = ns.Protect(Tick)
 
 -- One number. kind: "hit" / "heal" / "word". value: a number (may be secret) or a word. color {r,g,b}.
+-- How much bigger a hit of this amount lands: 1 for the usual, up to N.HEAVY_MAX for one that takes a third
+-- of your health. (1 too where the amount or your health is the game's secret.)
+function N.Heavy(value)
+    local amount = ns.Plain(value)
+    if type(amount) ~= "number" or amount <= 0 or not UnitHealthMax then return 1 end
+    local ok, most = pcall(UnitHealthMax, "player")
+    most = ok and ns.Plain(most)
+    if type(most) ~= "number" or most <= 0 then return 1 end
+    local share = amount / most
+    if share <= N.HEAVY_FROM then return 1 end
+    local k = math.min(1, (share - N.HEAVY_FROM) / (N.HEAVY_AT - N.HEAVY_FROM))
+    return 1 + (N.HEAVY_MAX - 1) * k
+end
+
 function N:Show(kind, value, color, crit)
     local fs = Take()
     local n = { fs = fs, t = 0, kind = kind, crit = crit and true or false }
     n.sticky = crit or kind == "word"
+    n.calm = ns.Calm and ns.Calm() and true or false
     n.size = (crit and SIZE * 1.4 or SIZE) * ((kind == "word") and 0.9 or 1)
+    if kind == "hit" then
+        n.heavy = N.Heavy(value)
+        n.size = math.min(n.size * n.heavy, SIZE * N.HEAVY_MAX)    -- (a crit is big already: no bigger than this)
+    end
     n.big = n.sticky and 2.4 or 1.6
+    if n.calm then n.big = 1 end
     n.life = n.sticky and (SLAM + 0.08 + HOLD + FADE) or LIFE
     -- each new one starts apart from the last (a lane, and a little chance), so a burst stays readable
     self.lane = ((self.lane or 0) % 3) + 1
@@ -149,6 +182,7 @@ function N:Show(kind, value, color, crit)
         n.x, n.y, n.dx, n.dy, n.fall = 10 + lane * 14 * SCATTER + jx, 20 + lane * 12 * SCATTER + jy, 40 * SCATTER, 20, true
     end
     n.x, n.dx = n.x * side, (n.dx or 0) * side            -- on the left of you: mirrored, falling outward
+    if n.calm then n.dx, n.dy, n.fall = 0, 0, false end
     fs:SetFont(Font(), math.floor(n.size * n.big + 0.5), "THICKOUTLINE")
     n.drawn = math.floor(n.size * n.big + 0.5)
     fs:SetTextColor(color[1], color[2], color[3], 1)
@@ -161,7 +195,7 @@ function N:Show(kind, value, color, crit)
     if not ok then N.free[#N.free + 1] = fs; return end
     fs:ClearAllPoints()
     fs:SetPoint("CENTER", holder, "CENTER", n.x, n.y)
-    fs:SetAlpha(1)
+    fs:SetAlpha(n.calm and 0 or 1)
     fs:Show()
     self.live[#self.live + 1] = n
     self.shown = (self.shown or 0) + 1
@@ -413,7 +447,8 @@ ns.RegisterModule("ready", RA)
 -- Two seconds before one is ready its icon and name appear on the right of your character (the mirror of the
 -- vertical bars, a little nearer, moving with them; unlock the frames to drag them somewhere else: they still
 -- move with the bars, by as much as you moved them), small and faint, and rise and grow as the time runs down; the moment it is
--- ready it pops, turns gold, holds a beat and fades. Several at once never overlap: the one nearest ready
+-- ready it pops, turns gold with a flash of light round its icon, holds a beat and fades, drifting a little
+-- outward as it goes (with Reduce animations on: no flash, no drift, nothing rising or growing). Several at once never overlap: the one nearest ready
 -- is on top and the others shift below it, a little indented, sliding as the stack changes. The global
 -- cooldown and anything shorter than a few seconds never call out; the abilities only a moment allows are
 -- left to Abilities ready. Read from the game's cooldowns; where those are kept secret (in combat), from your
@@ -446,6 +481,8 @@ RC.GAP = 4                         -- room between two, beyond their size
 RC.STAGGER = 14                    -- each one lower in the stack sits this much further in
 RC.SLIDE = 14                      -- how quickly one slides to its new place in the stack
 RC.POP, RC.HOLD, RC.FADE = 0.15, 0.8, 0.4
+RC.SHINE, RC.SHINE_A = 0.45, 0.85  -- the flash round the icon the moment it is ready: how long, how bright
+RC.DRIFT = 16                      -- how far one drifts outward while it fades
 RC.SIZE = 18
 RC.GOLD = { 1, 0.82, 0.3 }
 RC.QUEUE = 0.4                     -- at most this early (the game's spell queue window, when it says)
@@ -741,6 +778,12 @@ local function Widget()
     w.icon:SetSize(RC.SIZE + 4, RC.SIZE + 4)
     w.icon:SetPoint("LEFT", w, "LEFT", 0, 0)
     w.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    w.shine = w:CreateTexture(nil, "OVERLAY")                    -- the light round it the moment it is ready
+    w.shine:SetTexture(ns.media.soft)
+    w.shine:SetBlendMode("ADD")
+    w.shine:SetSize((RC.SIZE + 4) * 2.2, (RC.SIZE + 4) * 2.2)
+    w.shine:SetPoint("CENTER", w.icon, "CENTER", 0, 0)
+    w.shine:SetAlpha(0)
     w.text = w:CreateFontString(nil, "OVERLAY")
     w.text:SetPoint("LEFT", w.icon, "RIGHT", 5, 0)
     w.text:SetShadowColor(0, 0, 0, 0.9)
@@ -783,16 +826,18 @@ local function Look(c, now, calm)
         elseif not c.letGo then c.letGo = math.max(now, c.readyAt + RC.POP + RC.HOLD) end
         want, color, alpha = RC.RISE, c.t.color or RC.GOLD, 1
         scale = since < RC.POP and (1.15 + 0.2 * math.sin(math.pi * since / RC.POP)) or 1.15
+        c.drift = 0
         if c.letGo then
             local out = now - c.letGo
             if out >= RC.FADE then return false end
-            if out > 0 then alpha = 1 - out / RC.FADE end
+            if out > 0 then alpha, c.drift = 1 - out / RC.FADE, out / RC.FADE end
         end
+        c.shine = since
         c.ready = true
     elseif left > 0 then
         local k = math.max(0, math.min(1, 1 - left / RC.LEAD))
         want, scale, alpha, color = RC.RISE * k, 0.6 + 0.4 * k, 0.35 + 0.65 * k, C.text
-        c.ready = false
+        c.ready, c.shine, c.drift = false, nil, 0
     else
         local since = -left
         if since >= RC.POP + RC.HOLD + RC.FADE then return false end
@@ -800,10 +845,12 @@ local function Look(c, now, calm)
         if c.kind == "fade" and not c.ready and c.w.icon.SetDesaturated then c.w.icon:SetDesaturated(true) end
         scale = since < RC.POP and (1.15 + 0.2 * math.sin(math.pi * since / RC.POP)) or 1.15
         local out = since - RC.POP - RC.HOLD
-        if out > 0 then alpha = 1 - out / RC.FADE end
+        c.drift = 0
+        if out > 0 then alpha, c.drift = 1 - out / RC.FADE, out / RC.FADE end
+        c.shine = since
         c.ready = true
     end
-    if calm then want, scale = 0, 1 end
+    if calm then want, scale, c.drift, c.shine = 0, 1, 0, nil end
     c.want, c.scale, c.alpha, c.color = want, scale, alpha, color
     return true
 end
@@ -840,9 +887,19 @@ local function Stack(dt, calm)
         local w = c.w
         w:SetScale(c.scale)
         w:ClearAllPoints()
-        w:SetPoint("LEFT", place, "CENTER", c.x / c.scale, c.y / c.scale)
+        local d = c.drift or 0
+        w:SetPoint("LEFT", place, "CENTER", (c.x + RC.DRIFT * d * (2 - d)) / c.scale, c.y / c.scale)   -- (eased)
         w:SetAlpha(c.alpha)
         w.text:SetTextColor(c.color[1], c.color[2], c.color[3], 1)
+        local shine = c.shine and c.shine < RC.SHINE and (1 - c.shine / RC.SHINE) or 0
+        if shine > 0 then
+            w.shine:SetVertexColor(c.color[1], c.color[2], c.color[3], 1)
+            w.shine:SetAlpha(RC.SHINE_A * shine * shine)
+            w.shine.lit = true
+        elseif w.shine.lit then
+            w.shine:SetAlpha(0)
+            w.shine.lit = nil
+        end
         above = c
     end
 end

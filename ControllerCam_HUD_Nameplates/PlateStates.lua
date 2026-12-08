@@ -4,7 +4,10 @@
 --   * Aggro: a glow that pulses red while the unit is attacking you, orange when you are about to pull it.
 --   * Low health: the bar breathes red under 20%.
 --   * Crowd control: a cool shimmer while the unit is stunned, rooted, feared, polymorphed...
---   * A short fade and rise when a plate appears.
+--   * A short fade in when a plate appears; the plate of the unit you target glides up to its larger size (and
+--     back down when you let go of it), where the game jumped it.
+-- The movements (the fade, the breathing, the shimmer, the glide) wait on Nameplate animations and stop with
+-- Reduce animations; what says something (the aggro glow, the crowd control icon) stays either way.
 -- Works on the plates of Nameplates.lua; secret values are left to the game's own widgets.
 
 local ADDON = ...
@@ -35,6 +38,7 @@ function PS.Motion() return ns.db.plateMotion and not ns.Calm() end      -- (and
 local MAX_DEBUFFS, ICON = 4, 18
 local LOW = 0.2
 local SPAWN = 0.25
+PS.GLIDE = 16                      -- how fast a plate eases to its size when targeted or let go (per second)
 -- Classic crowd control by spell id, for clients where the aura filter below is not known
 PS.CC = {}
 for _, id in ipairs({ 118, 12824, 12825, 12826, 28271, 28272, 6770, 2070, 11297, 1776, 1777, 8629, 11285, 11286,
@@ -298,7 +302,7 @@ local moving = {}
 local driver = CreateFrame("Frame")
 
 local function Busy(o)
-    return o.spawn or o.threatState or o.threatPop or o.cc or (o.low and PS.Motion())
+    return o.spawn or o.threatState or o.threatPop or o.scaleTo or ((o.cc or o.low) and PS.Motion())
 end
 
 local function Tick(_, dt)
@@ -311,6 +315,7 @@ local function Tick(_, dt)
             o.shimmer:Hide()
             o.health.fill:SetAlpha(1)
             o.spawn = nil
+            if o.scaleTo then o:SetScale(o.scaleTo); o.scaleNow, o.scaleTo = o.scaleTo, nil end
             o.name:SetAlpha(ns.Nameplates.NameAlpha(o))
             o.health:SetAlpha(1)
             CalmName(o)
@@ -326,6 +331,13 @@ local function Tick(_, dt)
                     o.name:SetAlpha(ns.Nameplates.NameAlpha(o))
                     o.health:SetAlpha(1)
                 end
+            end
+            if o.scaleTo then                                 -- targeted or let go: it eases to its size
+                local s = o.scaleNow or o.scaleTo
+                s = s + (o.scaleTo - s) * math.min(1, dt * PS.GLIDE)
+                if math.abs(o.scaleTo - s) < 0.004 then s, o.scaleTo = o.scaleTo, nil end
+                o.scaleNow = s
+                o:SetScale(s)
             end
             -- threat lives in the coloured glow behind the name and in the shield; the name itself stays white,
             -- at its usual size, bolder while the unit is on you. Taking aggro flares the glow.
@@ -367,7 +379,7 @@ local function Tick(_, dt)
             else
                 o.health.fill:SetAlpha(1)
             end
-            if o.cc then                                      -- a glint that runs along the bar
+            if o.cc and PS.Motion() then                      -- a glint that runs along the bar
                 local w = o.health:GetWidth()
                 local x = (now * 90) % (w + 30) - 15
                 o.shimmer:ClearAllPoints()
@@ -477,8 +489,23 @@ function PS:Spawn(o)
     end
 end
 
+-- The plate's size: the one it should have. Targeted or let go while it is on screen, it glides there (with the
+-- animations on); new on screen, or with them off, it is set at once.
+function PS:Scale(o, want)
+    if o.scaleNow and want ~= (o.scaleTo or o.scaleNow) and PS.Motion() and o:IsShown() then
+        self:Build(o)
+        o.scaleTo = want
+        self:Animate(o)
+        return
+    end
+    if o.scaleTo == want then return end                  -- (gliding there already)
+    o.scaleNow, o.scaleTo = want, nil
+    o:SetScale(want)
+end
+
 function PS:Stop(o)
     moving[o] = nil
+    o.scaleNow, o.scaleTo = nil, nil                     -- (the next unit on this plate starts at its own size)
     if o.wDebuffs then W.Show(o.wDebuffs); W.Show(o.wBuffs); W.Show(o.wCC) end
     if o.states then
         o.glow:SetAlpha(0)
