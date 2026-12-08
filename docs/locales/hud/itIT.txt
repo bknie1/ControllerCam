@@ -1618,6 +1618,9 @@ Creato con la tua abilità %s.
 Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
 Cosa rende, secondo i prezzi visti l'ultima volta alla casa d'aste.
 %d cose che potresti raccogliere non hanno ancora un prezzo.
+%d min fa
+%d h fa
+ieri
 [Guida da campo] Nuove voci: %s!
 [Guida da campo] Nuova voce: %s!
 [Guida da campo] %s: voce completa (%d sconfitti)
@@ -1699,18 +1702,23 @@ visitati da te
 Per ultima visita
 Conosciuti: %d, %d visitati da te
 Ancora nessun luogo. Ogni zona in cui entri finisce qui, con i luoghi che vi trovi.
+Dove
+conosciuta del tutto
+parte %d della loro storia
+ora sai: %s
+%d sconfitte: %s
+trovato: %s e altri %d
 trovato: %s
 un luogo nuovo
+una nuova scoperta
+%d presi
 una nuova voce
-conosciuta del tutto
-ne sai di più
-(%d sconfitti)
-ora sai: %s
 Imparato il %s da %s.
+Prima: %s
 Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
 Apri
-Niente ancora. Il diario si riempie man mano che combatti, raccogli e viaggi.
-Diario
+Ancora niente. Ogni creatura, luogo e scoperta che la Guida da campo registra comparirà qui, dalla più recente, e così ogni cosa nuova che impara su di loro.
+Novità
 Bestiario
 Fauna
 Flora
@@ -1723,7 +1731,6 @@ Denaro
 alla portata della tua abilità
 raccolto da te
 Per sentito dire indica ciò che i raccoglitori raccontano del vecchio mondo. La guida lo corregge in base a ciò che raccogli tu.
-Dove
 Pagina
 Fai clic sulla pagina per voltarla, clic destro per tornare indietro
 Ciò che hai incontrato: %d
@@ -2915,7 +2922,6 @@ E fanno %d ritrovamenti così da quando tengo il conto.
 Di nuovo %s. E fanno %d volte.
 Questo scontro lo conosco. E fanno %d volte.
 oggi stesso, poco fa
-ieri
 qualche giorno fa
 circa una settimana fa
 qualche settimana fa

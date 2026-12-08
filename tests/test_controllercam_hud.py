@@ -31870,6 +31870,110 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(e.db.journal.news[1].key, 1429)             # on the journal's page all the same
         self.assertEqual(e.errors(), [])
 
+    def test_the_recent_page_shows_what_is_new(self):
+        """The Field Guide opens on Recent: what it recorded and learned lately, newest first, each entry once."""
+        e = self.env(db=""", guideSeen = { items = { [785] = { [1436] = 60 } }, zones = { herbalism = { [1436] = 60 } },
+            names = {}, found = { [785] = true } }""")
+        J, S, T, W = e.ns.GuideJournal, e.ns.GuidePages, e.lua.table, e.ns.GuideWindow
+        e.lua.execute("""local Q = { [0] = "9d9d9d", [1] = "ffffff", [2] = "1eff00", [3] = "0070dd" }
+            function GetLootSlotLink(i)                                  -- (the link in the colour of its quality)
+                local it = MOCK.loot[i]
+                return it and ("|cff" .. Q[it.quality or 1] .. "|Hitem:" .. it.id .. ":0:0|h[" .. it.name .. "]|h|r") or nil
+            end""")
+        e.g.MOCK = e.mock
+        for iid, name, q in ((2447, "Peacebloom", 1), (785, "Mageroyal", 1), (2589, "Linen Cloth", 1),
+                             (4865, "Ruined Pelt", 0), (2211, "Bandit Buckler", 2)):
+            e.mock["items"][iid] = T(id=iid, name=name, quality=q, price=4, **{"class": 7 if iid in (2589,) else 15})
+
+        def loot(*items):
+            e.mock.loot = e.lua.table_from([T(id=i, name=n, count=c, quality=q) for i, n, c, q in items])
+            e.mock.fishingLoot = False
+            e.mock.fire("LOOT_OPENED")
+            e.mock.fire("LOOT_CLOSED")
+
+        def rows():
+            return [(r.name.text, r.sub.text) for r in W.rows.values() if r.shown]
+
+        # a new character: a line on what will show here
+        e.lua.execute("ControllerCamHUD.ns.db.journal.news = {}")
+        e.lua.execute("UISpecialFrames = {}")
+        e.cmd("guide")
+        f = W.frame
+        self.assertEqual(W.page, "journal")
+        self.assertEqual(W.tabs["journal"].name.text, "Recent")      # the first tab
+        self.assertEqual(rows(), [])
+        self.assertTrue(f.empty.shown)
+        self.assertIn("Nothing here yet.", f.empty.text)
+        self.assertIn("newest first", f.empty.text)
+        W.Pad(W, "PAD2")
+        # a creature: new, then a milestone; the kills between are not news
+        for n in range(1, 6):
+            self.defeat(e, n)
+        self.assertEqual([n.step for n in e.db.journal.news.values()], [2, 1])
+        # loot: a grey or white thing found is not news, a green one is; a herb is, and its tenth taken is a mark
+        loot((4865, "Ruined Pelt", 1, 0), (2211, "Bandit Buckler", 1, 2))
+        loot((2447, "Peacebloom", 10, 1))
+        loot((785, "Mageroyal", 1, 1))                               # (its 50th was taken before: not news now)
+        self.assertEqual(e.db.guideSeen.marks[785], 2)
+        news = [(n.page, n.key, n.step) for n in e.db.journal.news.values()]
+        self.assertEqual(news[:3], [("item", 2447, 2), ("item", 2447, 1), ("item", 2211, 1)])
+        self.assertNotIn(("item", 4865, 1), news)
+        self.assertNotIn(785, [k for _, k, _ in news])
+        # places found within a zone are one piece of news, the latest named
+        e.mock.subzone = "Moonbrook"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(1.5)
+        e.mock.subzone = "Sentinel Hill"
+        e.mock.fire("ZONE_CHANGED")
+        e.update(1.5)
+        finds = [n for n in e.db.journal.news.values() if n.page == "places" and n.step == 2]
+        self.assertEqual([(n.note, n.more) for n in finds], [("Sentinel Hill", 1)])
+        e.mock.advance(2 * 3600 + 30)
+        e.cmd("guide")
+        self.assertEqual(W.page, "journal")                          # it opens on Recent, at the newest
+        got = rows()
+        self.assertEqual([name for name, _ in got], ["Westfall", "Peacebloom", "Bandit Buckler", "Defias Thug"])
+        self.assertEqual(got[0][1], "found: Sentinel Hill and 1 more     2 h ago")
+        self.assertEqual(got[1][1], "10 taken     2 h ago")           # each entry once, at its latest
+        self.assertEqual(got[2][1], "a new find     2 h ago")
+        self.assertTrue(got[3][1].startswith("5 kills: "), got[3][1])
+        self.assertTrue(got[3][1].endswith("     2 h ago"))
+        # the d-pad walks the list; the entry says what else it learned of it lately
+        W.Pad(W, "PADDDOWN")
+        self.assertEqual(f.name.text, "Peacebloom")
+        self.assertIn("Earlier: a new find (2 h ago)", plain(f.facts.text))
+        self.assertIn("Learned", f.facts.text)
+        W.Pad(W, "PADDDOWN")
+        self.assertIn("Open", f.hint.text)
+        self.assertTrue(W.Pad(W, "PAD1"))                            # A: straight to its entry, on its own page
+        self.assertEqual((W.page, f.name.text), ("item", "Bandit Buckler"))
+        W.Pad(W, "PAD2")
+        e.cmd("guide")                                               # and back on Recent when it opens again
+        self.assertEqual((W.page, W.index), ("journal", 1))
+        for _ in range(3):
+            W.Pad(W, "PADDDOWN")
+        self.assertEqual(f.name.text, "Defias Thug")
+        self.assertTrue(W.hasLikeness)                              # (a likeness RT would turn, on its own page)
+        details = e.db.guideDetails
+        W.Pad(W, "PADRTRIGGER")                                      # RT is left alone here,
+        self.assertEqual(e.db.guideDetails, details)
+        self.assertNotIn("Portrait", f.hint.text)                    # and not offered
+        self.assertNotIn("Details", f.hint.text)
+        W.Pad(W, "PAD1")
+        self.assertEqual((W.page, f.name.text), ("bestiary", "Defias Thug"))
+        W.Pad(W, "PAD2")
+        # how long ago, in a few words
+        now = e.lua.eval("time()")
+        self.assertEqual([J.Ago(now - s) for s in (5, 600, 3 * 3600, 30 * 3600, 3 * 86400)],
+                         ["just now", "10 min ago", "3 h ago", "yesterday", "3 days ago"])
+        self.assertEqual(J.Ago(now - 30 * 86400), J.Day(now - 30 * 86400))
+        # the history is bounded: the oldest go first
+        for n in range(1, J.NEWS_MOST + 10):
+            J.News("places", 9000 + n, 1, True)
+        self.assertEqual(len(e.db.journal.news), J.NEWS_MOST)
+        self.assertEqual(e.db.journal.news[1].key, 9000 + J.NEWS_MOST + 9)
+        self.assertEqual(e.errors(), [])
+
     def test_what_was_saved_is_read_carefully(self):
         e = self.env(db=""", journal = { beasts = { ["n:38"] = { name = "Defias Thug", kills = "7", seen = 2,
                 maps = { [1436] = 3, x = "no" }, said = { "Hi", 4 }, rep = {} }, bad = 4, [7] = { kills = 2 } },

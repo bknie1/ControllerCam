@@ -1618,6 +1618,9 @@ Criado com a sua perícia %s.
 Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
 O que dá dinheiro, pelos preços que você viu por último na casa de leilões.
 %d coisas que você poderia coletar ainda não têm preço.
+há %d min
+há %d h
+ontem
 [Guia de campo] Novas entradas: %s!
 [Guia de campo] Nova entrada: %s!
 [Guia de campo] %s: entrada completa (%d derrotados)
@@ -1699,18 +1702,23 @@ visitados por você
 Por última visita
 Conhecidos: %d, %d deles visitados por você
 Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
+Onde
+conhecida por completo
+parte %d da história deles
+agora conhecido: %s
+%d derrotadas: %s
+encontrado: %s e mais %d
 encontrado: %s
 um lugar novo
+um achado novo
+%d coletados
 uma nova entrada
-conhecida por completo
-você sabe mais
-(%d derrotados)
-agora conhecido: %s
 Aprendido em %s por %s.
+Antes: %s
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
-Nada aprendido ainda. O diário vai se preenchendo enquanto você luta, coleta e viaja.
-Diário
+Nada aqui ainda. Cada criatura, lugar e achado que o Guia de campo registrar aparecerá aqui, o mais novo primeiro, e também cada coisa nova que ele aprender sobre eles.
+Recentes
 Bestiário
 Fauna
 Flora
@@ -1723,7 +1731,6 @@ Dinheiro
 ao alcance da sua perícia
 coletado por você
 Por ouvir dizer é o que os coletores contam do velho mundo. O guia corrige isso com o que você mesmo coleta.
-Onde
 Página
 Clique na página para virá-la, clique direito para voltar
 O que você já encontrou: %d
@@ -2915,7 +2922,6 @@ Já são %d achados assim desde que comecei a contar.
 %s outra vez. Com esta são %d vezes.
 Essa luta eu conheço. Com esta são %d vezes.
 hoje mais cedo
-ontem
 há alguns dias
 há coisa de uma semana
 há algumas semanas

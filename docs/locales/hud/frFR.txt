@@ -1618,6 +1618,9 @@ Fabriqué avec votre %s.
 Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
 Ce qui rapporte, d'après les prix vus la dernière fois à l'hôtel des ventes.
 %d choses que vous pourriez récolter n'ont pas encore de prix.
+il y a %d min
+il y a %d h
+hier
 [Guide de terrain] Nouvelles entrées : %s !
 [Guide de terrain] Nouvelle entrée : %s !
 [Guide de terrain] %s : entrée complète (%d vaincus)
@@ -1699,18 +1702,23 @@ visités par vous
 Par dernière visite
 Connus : %d, dont %d visités par vous
 Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
+Où
+entièrement connue
+partie %d de leur histoire
+désormais connu : %s
+%d vaincues : %s
+trouvé : %s et %d de plus
 trouvé : %s
 un nouveau lieu
+une nouvelle trouvaille
+%d pris
 une nouvelle entrée
-entièrement connue
-vous en savez plus
-(%d vaincus)
-désormais connu : %s
 Appris le %s par %s.
+Avant : %s
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
-Rien d'appris pour l'instant. Le journal se remplit à mesure que vous combattez, récoltez et voyagez.
-Journal
+Rien pour l'instant. Chaque créature, lieu et trouvaille que le Guide de terrain consigne s'affichera ici, le plus récent en premier, ainsi que chaque nouvelle chose qu'il apprend à leur sujet.
+Récent
 Bestiaire
 Faune
 Flore
@@ -1723,7 +1731,6 @@ Argent
 à la portée de votre compétence
 pris par vous
 Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
-Où
 Page
 Clique sur la page pour la tourner, clic droit pour revenir
 Ce que vous avez croisé : %d
@@ -2915,7 +2922,6 @@ Mon meilleur jusqu'ici : %s.
 Encore %s. Ça fait %d fois.
 Ce combat, je le connais. Ça fait %d fois.
 plus tôt aujourd'hui
-hier
 il y a quelques jours
 il y a une semaine environ
 il y a quelques semaines

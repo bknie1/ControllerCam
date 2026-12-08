@@ -29,6 +29,8 @@ G.WORTH = 100                -- a pick brings at least a silver
 G.SPOT_YARDS = 30            -- two takings this near each other are one spot
 G.SPOTS_MOST = 300           -- spots remembered of a kind on one map
 G.MAP_YARDS = 4000           -- a map's width, where the game does not give it
+G.MARKS = { 10, 50, 100, 250, 500, 1000 }   -- how many of a herb, ore, hide or fish taken: each mark is news
+G.NOTABLE = 2                -- a first find of anything else is news from this quality up (green: uncommon)
 local CUT = 0.95             -- what the auction house leaves you of a sale
 
 local GREY, RED = "|cff9aa3b5", "|cffff6060"
@@ -93,7 +95,7 @@ local function Counts(old)
     return out
 end
 ns.RegisterSaved("guideSeen", function(old)
-    local seen = { items = {}, zones = {}, names = {}, spots = {}, found = {}, from = {} }
+    local seen = { items = {}, zones = {}, names = {}, spots = {}, found = {}, from = {}, marks = {} }
     if type(old) ~= "table" then return seen end
     for id, places in pairs(type(old.items) == "table" and old.items or {}) do
         if type(id) == "number" and type(places) == "table" then seen.items[id] = Counts(places) end
@@ -137,13 +139,16 @@ ns.RegisterSaved("guideSeen", function(old)
             if next(out) then seen.from[id] = out end
         end
     end
+    for id, n in pairs(type(old.marks) == "table" and old.marks or {}) do
+        if type(id) == "number" and tonumber(n) then seen.marks[id] = math.max(0, math.floor(tonumber(n))) end
+    end
     return seen
 end)
 
 local function Seen()
     local db = ns.db
     if type(db.guideSeen) ~= "table" then db.guideSeen = { items = {}, zones = {}, names = {}, spots = {} } end
-    for _, part in ipairs({ "spots", "found", "from" }) do
+    for _, part in ipairs({ "spots", "found", "from", "marks" }) do
         if type(db.guideSeen[part]) ~= "table" then db.guideSeen[part] = {} end
     end
     return db.guideSeen
@@ -277,11 +282,11 @@ function G.Note(id, count)
     return true
 end
 
--- Something you came across: it has an entry from now on
+-- Something you came across: it has an entry from now on (true: it is new)
 local foundCount
 function G.Find1(id)
     local found = Seen().found
-    if found[id] then return end
+    if found[id] then return false end
     if not foundCount then
         foundCount = 0
         for _ in pairs(found) do foundCount = foundCount + 1 end
@@ -289,7 +294,42 @@ function G.Find1(id)
     if foundCount < G.FOUND_MOST then
         found[id] = true
         foundCount = foundCount + 1
+        return true
     end
+    return false
+end
+
+-- Is a first find worth a line on the Recent page? A herb, ore, hide, fish or cloth always (each has a page of its
+-- own); anything else when it is green or better, by the colour of its link (or the game's word). Grey and white
+-- loot is found by the dozen and would push everything else off the page.
+G.QUALITY = { ["9d9d9d"] = 0, ffffff = 1, ["1eff00"] = 2, ["0070dd"] = 3, a335ee = 4, ff8000 = 5, e6cc80 = 6 }
+function G.Notable(id, link, kind)
+    if kind and kind ~= "item" then return true end
+    local hex = type(link) == "string" and link:match("^|c%x%x(%x%x%x%x%x%x)")
+    local q = hex and G.QUALITY[hex:lower()]
+    if not q and C_Item and C_Item.GetItemQualityByID then
+        local ok, v = pcall(C_Item.GetItemQualityByID, id)
+        q = ok and tonumber(Plain(v)) or nil
+    end
+    return (q or 0) >= G.NOTABLE
+end
+
+-- How many of a herb, ore, hide or fish you have taken, everywhere; a mark passed (G.MARKS) is news. took: how many
+-- this time, so that marks passed before the guide counted them are not told as new.
+function G.Tally(id, took)
+    local total = 0
+    for _, t in pairs(G.Taken(id)) do total = total + t.n end
+    local function Reached(n)
+        local at = 0
+        for i, m in ipairs(G.MARKS) do if n >= m then at = i end end
+        return at
+    end
+    local marks = Seen().marks
+    local told = marks[id] or Reached(total - (tonumber(took) or 0))
+    local now = Reached(total)
+    if now > told and ns.GuideJournal then ns.GuideJournal.News("item", id, now + 1, true, nil, G.MARKS[now]) end
+    marks[id] = math.max(told, now)
+    return total
 end
 
 -- What is already in your bags and banks counts as found
@@ -349,7 +389,9 @@ function G:Read()
         link = okL and Plain(link)
         local id = type(link) == "string" and tonumber(link:match("item:(%d+)"))
         local kind = id and G.Kind(id)
-        if id then G.Find1(id) end
+        if id and G.Find1(id) and G.Notable(id, link, kind) and ns.GuideJournal then
+            ns.GuideJournal.News("item", id, 1, true)               -- (on the Recent page, not in chat)
+        end
         if kind and (not fishing or kind == "fishing" or not G.Gathered(kind)) and (fishing or kind ~= "fishing") then
             local count
             if GetLootSlotInfo then
@@ -371,6 +413,7 @@ function G:Read()
     end
     for kind, items in pairs(taken) do
         any = (G.Mark(kind, items) and true) or any
+        for id, n in pairs(items) do G.Tally(id, n) end
     end
     if any and ns.GuideWindow then ns.GuideWindow:Refresh() end
 end

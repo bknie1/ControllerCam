@@ -1,14 +1,14 @@
 -- ControllerCam HUD: the Field Guide (the window).
 -- /cchud guide, or its key binding. The journal of everything you learn by playing, its pages down the left edge as
 -- the game's own controller windows keep their tabs:
---   Journal (what it learned lately), Bestiary and Fauna (the creatures you came across, telling more the more you
+--   Recent (what it recorded and learned lately, newest first: where it always opens), Bestiary and Fauna (the creatures you came across, telling more the more you
 --   defeat), Flora, Fish and Ore (every herb, fish and ore, where each is found and what it pays), Places (the
 --   zones you walked), then Hides, Cloth, Items and Money (what is worth your time: what to sell of what you hold,
 --   what to gather with your skills, what to make with your recipes, each with its reasons).
 -- With the controller: the shoulder buttons go up and down the pages, the D-pad up and down the list, left and
 -- right to the next letter (the letters run along the top), Y orders by name or the other way (price, most
 -- defeated, latest visit), X shows everything or a part of it, A puts the chosen thing on your farm list (on the
--- Journal: opens what it learned), B closes. With the mouse: point at a row, click a page.
+-- Recent page: opens the entry), B closes. The Recent page never takes RT (nor does any page take LT). With the mouse: point at a row, click a page.
 -- It is a book: the game's own spellbook parchment with dark ink (or the HUD's dark page: "Field Guide look"). It
 -- fills the screen, or is a window in the middle of it (the option "Field Guide fills the screen"), at the game's
 -- own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field Guide button
@@ -29,7 +29,7 @@ ns.GuideWindow = W
 
 W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "places", "skinning", "cloth", "item", "money" }
 W.GAP_BEFORE = { bestiary = true, skinning = true }  -- the pages come in three parts: the news, the world, the goods
-W.TITLES = { journal = L["Journal"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
+W.TITLES = { journal = L["Recent"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
              fishing = L["Fish"], mining = L["Ore"], places = L["Places"], skinning = L["Hides"], cloth = L["Cloth"],
              item = L["Items"], money = L["Money"] }
 W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interface\\Icons\\Ability_DualWield",
@@ -997,7 +997,7 @@ function W:Hint()
         end
         if S.filters then Add("PAD3", L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)])) end
         if S.Activate and self.list[self.index] then Add("PAD1", S.verb) end
-        if self.hasLikeness then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
+        if self:Turns() then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
         Add("PAD2", L["Close"])
         return hint
     end
@@ -1028,15 +1028,21 @@ function W:Page(page, index)
     self:Refresh()
 end
 
--- To a page at the entry with this key (the Journal's A, and /cchud guide <a name>)
+-- To a page at the entry with this key, or an item's number (the Recent page's A, and /cchud guide <a name>)
 function W:Show(page, key)
     self:Open()
     self.filter, self.byPrice = 1, false
     self:Page(page, 1)
     for i, row in ipairs(self.list) do
-        if row.key == key then self:Choose(i); return true end
+        if row.key == key or (row.key == nil and row.id == key) then self:Choose(i); return true end
     end
     return false
+end
+
+-- Does RT turn this entry between its portrait and its words? On the creature pages only: the Recent page, the one
+-- the Field Guide opens on, leaves RT alone
+function W:Turns()
+    return self.hasLikeness and self.page ~= "journal" or false
 end
 
 -- The page before or after this one, round and round
@@ -1127,7 +1133,7 @@ function W:Pad(button)
             self:Refresh()
         end
     elseif button == "PADRTRIGGER" then                            -- a creature's portrait, or its whole entry
-        if self.hasLikeness then
+        if self:Turns() then
             ns.db.guideDetails = not ns.db.guideDetails
             self:Refresh()
         end
@@ -1145,6 +1151,8 @@ end
 function W:Open()
     if not frame then Build() end
     if frame:IsShown() then return end
+    -- it always opens on the Recent page, at the newest (W:Show then turns to an entry it was asked for)
+    self.page, self.index, self.top, self.filter, self.byPrice, self.reading = "journal", 1, 1, 1, false, nil
     frame:Show()
     self.keys:Set(true)
     ns.db.guideTold = true

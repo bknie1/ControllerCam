@@ -3,8 +3,10 @@
 --   * what the world is, shared by all your characters: a creature's kind, where it lives, what it carries; a
 --     place's name and the places within it. What one character learned, the others can read.
 --   * what each character did: its own kills, the places it walked and the level it was then.
---   * the news: the last things the journal learned, for its first page, and a line in chat as it learns them
---     (the option "Field guide news"; held until a fight is over).
+--   * the news: the last things the journal learned, for the Field Guide's first page (Recent), and a line in chat
+--     as it learns them (the option "Field guide news"; held until a fight is over). A creature or a place, an item
+--     found for the first time, and each milestone after: never each kill, only the counts the bestiary and the
+--     gathering marks (Guide.lua) say are worth telling.
 -- Everything here comes from what you saw and did: nothing is looked up.
 
 local ADDON = ...
@@ -14,7 +16,7 @@ local L = ns.L
 local J = { pending = {} }
 ns.GuideJournal = J
 
-J.NEWS_MOST = 60             -- things learned, kept for the journal's first page
+J.NEWS_MOST = 60             -- things learned, kept for the Field Guide's first page (the oldest go first)
 J.HOLD = 3                   -- seconds the chat line waits for more news to tell with it
 
 ns.RegisterSetting({
@@ -109,7 +111,8 @@ function J.Clean(old)
     for _, n in ipairs(type(old.news) == "table" and old.news or {}) do
         if type(n) == "table" and Str(n.page) and Key(n.key) and tonumber(n.at) and #out.news < J.NEWS_MOST then
             out.news[#out.news + 1] = { at = tonumber(n.at), page = n.page, key = n.key, step = Num(n.step) or 1,
-                                        who = Str(n.who), note = Str(n.note), count = Num(n.count) }
+                                        who = Str(n.who), note = Str(n.note), count = Num(n.count),
+                                        more = Num(n.more) }
         end
     end
     -- how far each kin has been told: the milestone reached (a record from before the six milestones told four
@@ -157,19 +160,45 @@ function J.Day(at)
     return ok and type(text) == "string" and text:gsub("^0", "") or "?"
 end
 
+-- How long ago, in a few words: "just now", "12 min ago", "3 h ago", "yesterday", "4 days ago", then the day
+function J.Ago(at)
+    at = tonumber(at)
+    if not at then return "?" end
+    local s = math.max(0, J.Now() - at)
+    if s < 60 then return L["just now"] end
+    if s < 3600 then return L["%d min ago"]:format(math.floor(s / 60)) end
+    if s < 86400 then return L["%d h ago"]:format(math.floor(s / 3600)) end
+    if s < 2 * 86400 then return L["yesterday"] end
+    if s < 7 * 86400 then return L["%d days ago"]:format(math.floor(s / 86400)) end
+    return J.Day(at)
+end
+
 ---------------------------------------------------------------------------
 -- The news: what was learned, newest first
 ---------------------------------------------------------------------------
--- page: "bestiary", "fauna" or "places"; key: the creature's or place's; step: what was learned (the page says in
--- words); quiet: on the journal's page only, not in chat; note: a name to go with it (a place found within a zone,
--- or "kin:Defias" for a creature's kin as a whole); count: the defeats that taught it
+-- page: "bestiary", "fauna", "places" or "item"; key: the creature's or place's, or the item's number; step: what
+-- was learned (the page says in words: 1 is a new entry); quiet: on the Recent page only, not in chat; note: a name
+-- to go with it (a place found within a zone, or "kin:Defias" for a creature's kin as a whole); count: the defeats
+-- that taught it, or the mark an item's count passed
 function J.News(page, key, step, quiet, note, count)
     local news = J.Data().news
     for _, n in ipairs(news) do
         if n.page == page and n.key == key and n.step == step and n.note == note then return false end
     end
+    -- the places found within one zone are one piece of news, the latest named and the rest counted (walking through
+    -- a zone finds a dozen, and they would push everything else off the page)
+    local more
+    if page == "places" and step == 2 then
+        for i = #news, 1, -1 do
+            local n = news[i]
+            if n.page == page and n.key == key and n.step == step then
+                more = (more or 0) + (n.more or 0) + 1
+                table.remove(news, i)
+            end
+        end
+    end
     table.insert(news, 1, { at = J.Now(), page = page, key = key, step = step, who = J.Me(), note = note,
-                            count = count })
+                            count = count, more = more })
     while #news > J.NEWS_MOST do table.remove(news) end
     if not quiet and ns.db.guideNews ~= false then
         J.pending[#J.pending + 1] = { page = page, key = key, step = step, note = note, count = count }
