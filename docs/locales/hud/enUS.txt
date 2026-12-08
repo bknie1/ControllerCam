@@ -1570,6 +1570,9 @@ Made with your %s.
 Few prices to go by yet. Visit an auction house, and this page fills in.
 What pays, by the prices you last saw at the auction house.
 %d things you could gather have no price yet.
+%d min ago
+%d h ago
+yesterday
 [Field Guide] New entries for %s!
 [Field Guide] New entry for %s!
 [Field Guide] %s: entry complete (%d kills)
@@ -1652,18 +1655,23 @@ visited by you
 By latest visit
 Known: %d, %d of them visited by you
 No place yet. Every zone you walk into goes in here, with the places you find within it.
+Where
+known fully
+part %d of their story
+now known: %s
+%d kills: %s
+found: %s and %d more
 found: %s
 a new place
+a new find
+%d taken
 a new entry
-known fully
-more learned
-(%d kills)
-now known: %s
 Learned %s by %s.
+Earlier: %s
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
-Nothing learned yet. As you fight, gather and travel, the journal fills in.
-Journal
+Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them.
+Recent
 Bestiary
 Fauna
 Flora
@@ -1676,7 +1684,6 @@ Money
 within your skill
 taken by you
 By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
-Where
 Page
 Click the page to turn it, right-click to go back
 What you have come across: %d
@@ -2830,7 +2837,6 @@ My best before was %s.
 %s again. That makes %d times.
 I know this fight. That makes %d times.
 earlier today
-yesterday
 a few days ago
 about a week ago
 a few weeks ago

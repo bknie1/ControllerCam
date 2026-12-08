@@ -1570,6 +1570,9 @@ Fabricado con tu %s.
 Aún hay pocos precios. Visita una casa de subastas y esta página se llenará.
 Lo que da dinero, según los precios que viste por última vez en la casa de subastas.
 %d cosas que podrías recolectar aún no tienen precio.
+hace %d min
+hace %d h
+ayer
 [Guía de campo] ¡Nuevas entradas: %s!
 [Guía de campo] ¡Nueva entrada: %s!
 [Guía de campo] %s: entrada completa (%d derrotados)
@@ -1652,18 +1655,23 @@ visitados por ti
 Por última visita
 Conocidos: %d, %d de ellos visitados por ti
 Aún no hay ningún lugar. Cada zona en la que entres se anota aquí, con los lugares que encuentres dentro.
+Dónde
+conocida del todo
+parte %d de su historia
+ahora sabes: %s
+%d derrotadas: %s
+encontrado: %s y %d más
 encontrado: %s
 un lugar nuevo
+un hallazgo nuevo
+%d recogidos
 una nueva entrada
-conocida del todo
-sabes más
-(%d derrotados)
-ahora sabes: %s
 Aprendido el %s por %s.
+Antes: %s
 Criaturas conocidas: %d (%d del todo).  Lugares: %d.  Compartido por todos tus personajes.
 Abrir
-Aún no has aprendido nada. El diario se va llenando mientras luchas, recolectas y viajas.
-Diario
+Aún no hay nada. Cada criatura, lugar y hallazgo que la Guía de campo anote aparecerá aquí, lo más nuevo primero, y también cada cosa nueva que aprenda de ellos.
+Novedades
 Bestiario
 Fauna
 Flora
@@ -1676,7 +1684,6 @@ Dinero
 al alcance de tu habilidad
 recogido por ti
 De oídas significa lo que cuentan los recolectores del viejo mundo. La guía lo corrige con lo que recoges tú.
-Dónde
 Página
 Haz clic en la página para pasarla; clic derecho para volver
 Lo que has encontrado: %d
@@ -2830,7 +2837,6 @@ Ya van %d hallazgos así desde que llevo la cuenta.
 %s otra vez. Con esta van %d veces.
 Este combate me lo conozco. Con esta van %d veces.
 hoy mismo, más temprano
-ayer
 hace unos días
 hace cosa de una semana
 hace unas semanas

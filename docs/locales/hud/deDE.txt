@@ -1570,6 +1570,9 @@ Hergestellt mit Eurem Beruf %s.
 Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
 Was sich lohnt, nach den Preisen, die Ihr zuletzt im Auktionshaus gesehen habt.
 %d Dinge, die Ihr sammeln könntet, haben noch keinen Preis.
+vor %d Min.
+vor %d Std.
+gestern
 [Feldführer] Neue Einträge: %s!
 [Feldführer] Neuer Eintrag: %s!
 [Feldführer] %s: Eintrag vollständig (%d besiegt)
@@ -1652,18 +1655,23 @@ von Euch besucht
 Nach letztem Besuch
 Bekannt: %d, davon %d von Euch besucht
 Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
+Wo
+ganz bekannt
+Teil %d ihrer Geschichte
+jetzt bekannt: %s
+%d besiegt: %s
+gefunden: %s und %d weitere
 gefunden: %s
 ein neuer Ort
+ein neuer Fund
+%d geholt
 ein neuer Eintrag
-ganz bekannt
-mehr erfahren
-(%d besiegt)
-jetzt bekannt: %s
 Gelernt am %s von %s.
+Davor: %s
 Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
 Öffnen
-Noch nichts gelernt. Wenn du kämpfst, sammelst und reist, füllt sich das Tagebuch.
-Tagebuch
+Noch nichts hier. Jedes Wesen, jeder Ort und jeder Fund, den der Feldführer festhält, erscheint hier, das Neueste zuerst, und ebenso alles, was er neu über sie erfährt.
+Neues
 Bestiarium
 Fauna
 Flora
@@ -1676,7 +1684,6 @@ Geld
 in Reichweite Eurer Fertigkeit
 von Euch geholt
 Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
-Wo
 Seite
 Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück
 Was Euch begegnet ist: %d
@@ -2830,7 +2837,6 @@ Mein bisher bester war %s.
 Wieder %s. Das macht %d Mal.
 Diesen Kampf kenne ich. Das macht %d Mal.
 heute schon einmal
-gestern
 vor ein paar Tagen
 vor etwa einer Woche
 vor ein paar Wochen

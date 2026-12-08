@@ -1,6 +1,7 @@
 -- ControllerCam HUD: the field guide's journal pages (what the window shows of the journal).
 -- Four pages, each a list and an entry beside it, as the item pages are (GuideWindow.lua draws them all):
---   * Journal: what the guide learned lately, newest first, and the entry it learned it of (A opens that page).
+--   * Recent (the journal's news, the Field Guide's first page): what the guide recorded or learned lately, newest
+--     first and each entry once, with how long ago; A opens the entry on its own page.
 --   * Bestiary and Fauna: the creatures you came across (Fauna: beasts and critters; the Bestiary: the rest),
 --     each entry telling as much as you know of it (Bestiary.lua's steps), and what the next step takes.
 --   * Places: the zones you walked, the places found within them, what lives there, what you gathered and
@@ -454,62 +455,119 @@ S.places = {
 }
 
 ---------------------------------------------------------------------------
--- The journal: what was learned lately
+-- Recent: what was recorded and learned lately (the Field Guide's first page)
 ---------------------------------------------------------------------------
+-- An item's icon, by its number
+function S.ItemIcon(id)
+    if type(id) == "number" and C_Item and C_Item.GetItemIconByID then
+        local ok, found = pcall(C_Item.GetItemIconByID, id)
+        if ok and (type(found) == "number" or type(found) == "string") then return found end
+    end
+    return 134400
+end
+
+-- An item's entry, as its own page shows it (Guide.lua): its facts and where it is found
+function S.ItemDetail(row)
+    local G, id = ns.Guide, row.key
+    if not (G and type(id) == "number") then return nil end
+    local where = G.WhereLines(id)
+    return { name = G.Name(id), icon = S.ItemIcon(id), facts = Join(G.Facts(id)),
+             head = #where > 0 and L["Where"] or nil, where = Join(where),
+             lore = ns.FishLore and ns.FishLore.fish and ns.FishLore.fish[id] or nil }
+end
+
+-- What a milestone taught, in a few words: the part of their story it opened (where the lore is written), else the
+-- facts it brought; with the defeats that taught it
+local function Milestone(n, key)
+    local what
+    if n.step >= B.FULL then
+        what = L["known fully"]
+    else
+        local parts = B.LoreOf(key)
+        what = (parts and parts[n.step]) and L["part %d of their story"]:format(n.step)
+            or L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
+    end
+    if n.count then return L["%d kills: %s"]:format(n.count, what) end
+    return what
+end
+
 -- A piece of news in words: the name of what it is about, and what was learned
 function S.NewsWords(n)
     if n.page == "places" then
         local p = J.Data().places[n.key]
         if not p then return nil end
-        if n.step == 2 and n.note then return p.name, L["found: %s"]:format(n.note) end
+        if n.step == 2 and n.note then
+            if (n.more or 0) > 0 then return p.name, L["found: %s and %d more"]:format(n.note, n.more) end
+            return p.name, L["found: %s"]:format(n.note)
+        end
         return p.name, L["a new place"]
+    end
+    if n.page == "item" then
+        if type(n.key) ~= "number" or not ns.Guide then return nil end
+        if n.step <= 1 then return ns.Guide.Name(n.key), L["a new find"] end
+        return ns.Guide.Name(n.key), L["%d taken"]:format(n.count or 0)
     end
     local e = B.Get(n.key)
     if not e then return nil end
     local kin = type(n.note) == "string" and n.note:match("^kin:(.+)$")
-    if kin then                                              -- (its kin as a whole: Defias)
-        if n.step <= 1 then return kin, L["a new entry"] end
-        local what = n.step >= B.FULL and L["known fully"] or L["more learned"]
-        if n.count then what = what .. "  " .. L["(%d kills)"]:format(n.count) end
-        return kin, what
-    end
-    if n.step >= B.FULL then return e.name, L["known fully"] end
-    return e.name, L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
+    if n.step <= 1 then return kin or e.name, L["a new entry"] end    -- (its kin as a whole: Defias)
+    return kin or e.name, Milestone(n, n.key)
 end
+
+-- Which entry a piece of news is about (the page's rows: each entry once), or nil for a creature that has kin and no
+-- news of its own kind (its kin's rows tell it)
+function S.NewsEntry(n, name)
+    if not name then return nil end
+    if n.page == "places" then return "p:" .. name end
+    if n.page == "item" then return "i:" .. tostring(n.key) end
+    if not n.note and B.KinOf(n.key) then return nil end
+    return "c:" .. name
+end
+S.EARLIER = 3                    -- earlier news of the same entry, said on its page
 
 S.journal = {
     List = function()
-        -- each entry once, at the latest it learned (newest first); a creature with kin goes under its kin's name
-        -- (the kin's own rows), and who learned it is said on its page, not here
+        -- each entry once, at the latest it learned (newest first), with how long ago; a creature with kin goes
+        -- under its kin's name (the kin's own rows), and who learned it is said on its page, not here
         local out, had = {}, {}
         for i, n in ipairs(J.Data().news) do
             local name, what = S.NewsWords(n)
-            local own = n.page ~= "places" and not n.note and B.KinOf(n.key)
-            local id = name and (n.page == "places" and "p:" or "c:") .. name
-            if name and not own and not had[id] then
+            local id = S.NewsEntry(n, name)
+            if id and not had[id] then
                 had[id] = true
-                local sub = what .. "     " .. J.Day(n.at)
                 local icon = S.PLACE_ICON
-                if n.page ~= "places" then
-                    local e = B.Get(n.key)
-                    icon = S.CreatureIcon(e, n.step)
-                end
-                out[#out + 1] = { key = i, news = n, name = name, icon = icon, sub = sub }
+                if n.page == "item" then icon = S.ItemIcon(n.key)
+                elseif n.page ~= "places" then icon = S.CreatureIcon(B.Get(n.key), n.step) end
+                out[#out + 1] = { key = i, news = n, entry = id, name = name, icon = icon,
+                                  sub = what .. "     " .. J.Ago(n.at) }
             end
         end
         return out
     end,
     Detail = function(row)
         local n = row.news
-        local page = S[n.page]
-        local d = page and page.Detail({ key = n.key, icon = row.icon })
+        local d
+        if n.page == "item" then d = S.ItemDetail({ key = n.key })
+        else
+            local page = S[n.page]
+            d = page and page.Detail({ key = n.key, icon = row.icon })
+        end
         if not d then return nil end
         if type(n.note) == "string" and n.note:find("^kin:") then             -- (a kin: by its name, and every
             d.name = row.name                                                    -- one of it you met in turn)
             d.cycle = d.kinNpcs
         end
-        local said = L["Learned %s by %s."]:format(J.Day(n.at), J.Short(n.who))
-        d.facts = Muted(said) .. (d.facts and ("\n" .. d.facts) or "")
+        -- when, and by whom; then what else it learned of this entry lately, newest first
+        local lines = { Muted(L["Learned %s by %s."]:format(J.Day(n.at), J.Short(n.who))) }
+        local earlier = {}
+        for _, x in ipairs(J.Data().news) do
+            if x ~= n and #earlier < S.EARLIER then
+                local name, what = S.NewsWords(x)
+                if S.NewsEntry(x, name) == row.entry then earlier[#earlier + 1] = ("%s (%s)"):format(what, J.Ago(x.at)) end
+            end
+        end
+        if #earlier > 0 then lines[2] = Muted(L["Earlier: %s"]:format(table.concat(earlier, "; "))) end
+        d.facts = table.concat(lines, "\n") .. (d.facts and ("\n" .. d.facts) or "")
         return d
     end,
     Summary = function()
@@ -525,7 +583,10 @@ S.journal = {
         local n = row.news
         if not (n and W) then return false end
         local page = n.page
-        if page ~= "places" then                                     -- (a creature's page is the one it is on now)
+        if page == "item" then                                       -- (an item's page is its kind's)
+            page = ns.Guide and ns.Guide.Kind(n.key)
+            if not page then return false end
+        elseif page ~= "places" then                                 -- (a creature's page is the one it is on now)
             local e = B.Get(n.key)
             page = (e and B.FAUNA[e.tid or 0]) and "fauna" or "bestiary"
         end
@@ -533,5 +594,5 @@ S.journal = {
         return true
     end,
     verb = L["Open"],
-    empty = L["Nothing learned yet. As you fight, gather and travel, the journal fills in."],
+    empty = L["Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them."],
 }
