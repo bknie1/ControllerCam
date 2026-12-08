@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.17
+
+ControllerCam: HUD
+- **Combo points move.** A point that lands pops in with a flare, the row ripples once when it fills, and the points you spend flare and fade where they were. Before, the pips only changed colour. A new target's points simply show. With Reduce animations on, or effects at None, only the colours change. Not yet seen in the game.
+- **Cooldowns that come back flash.** The moment a callout turns gold, a flash of its colour lights round its icon, and as it fades it drifts a little outward. Not with Reduce animations. Not yet seen in the game.
+- **A hard hit on you lands bigger.** A hit that takes a tenth of your health or more lands larger, up to half again as big at a third, so the blow that matters stands out from the small ones. Where the game keeps the amount or your health secret, a hit keeps its usual size. Not yet seen in the game.
+- **Reduce animations holds the numbers on you still.** The numbers for what you take still popped and fell with Reduce animations on. Now they fade in where they land, hold and fade out, with nothing moving.
+- **Your target's plate glides.** The plate of the unit you target grew to its larger size in one jump, and dropped back the same way. Now it eases there and back. Not yet seen in the game.
+- **The crowd control shimmer obeys its switch.** The glint that runs along a stunned or feared unit's plate kept running with **Nameplate animations** off or Reduce animations on. Now it stops; the crowd control icon still shows.
+
 ## 1.6.16
 
 ControllerCam: HUD
