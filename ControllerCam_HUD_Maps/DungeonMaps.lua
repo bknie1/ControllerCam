@@ -4,10 +4,13 @@
 -- over the map's picture. It has two levels:
 --   the list: the dungeons of a scope you choose with RB (this zone, the default, so nothing further on is given
 --     away; this continent, by zone; all of them), up and down to pick, right to go in;
---   a dungeon: its map in the middle, its log down the right (its quests, then its bosses). The d-pad is the game's
---     cursor's there: it walks the quests, the drops (their tooltips show) and the floor arrows, and A clicks them.
---     The right stick's left and right change the floor (and the wing: Scarlet Monastery's, Dire Maul's), its up and
---     down move the log, its click shows or hides it; RB marks the next quest of it on your map.
+--   a dungeon: its map over the whole screen, as large as the screen allows (its shape kept and never cut, so
+--     Santiago Reyes's watermark and credits stay whole), and its log in one panel laid over the map's right side
+--     (its quests, then its bosses and their drops). The right stick's click shows or hides the panel. The d-pad is
+--     the game's cursor's there: it walks the quests, the drops (their tooltips show) and the floor arrows, and A
+--     clicks them; with the panel hidden the cursor goes to the floor arrows. The right stick's left and right change
+--     the floor (and the wing: Scarlet Monastery's, Dire Maul's), its up and down move the log; RB marks the next
+--     quest of it on your map.
 -- B backs out a level (dungeon, list, world map); LB closes it. A, X and Y stay the game's (Y is its quests' menu,
 -- on the quest log beside ours). With the mouse: click a dungeon, the arrows or the wheel for the floor, right-click
 -- to back out.
@@ -91,7 +94,12 @@ M.WALK_IN = 120                -- seconds from leaving a zone to arriving in a d
 M.WAYS = 4                     -- ways in kept per dungeon (Dire Maul has several)
 M.SAME_WAY = 0.02              -- ways in nearer than this (a share of the zone map) are one
 M.PIN = 20                     -- an icon at a way in
-M.SIDE, M.LOOT = 260, 24       -- the dungeon log beside a map (quests, bosses), and a loot icon in it
+M.SIDE, M.LOOT = 260, 24       -- the dungeon log over a map (quests, bosses): at least this wide; a loot icon in it
+M.SIDE_MAX = 440               -- the log at most this wide...
+M.SIDE_SHARE = 0.34            -- ...and otherwise this share of the map's width
+M.PANEL = 0.86                 -- how dark the log's panel is over the map (the map shows faintly through it)
+M.OVER = 8800                  -- in a dungeon: ours over the whole of the game's map window (its quest log, its bars),
+                               -- still under its menus and pop-ups (a higher strata) and under our own dim's levels
 M.BOSSES = 20                  -- bosses remembered, at most, per dungeon
 M.LOOT_SHOWN = 40              -- drops shown, at most, per boss (most seen first; as many as the bestiary keeps)
 M.BOSS_LOOT = 90               -- seconds after a boss falls in which the next body you loot is taken to be its
@@ -407,8 +415,9 @@ function M.Credit()
 end
 
 ---------------------------------------------------------------------------
--- The Dungeons window, over the world map's picture: the list of dungeons down its left, the map in the middle,
--- the bosses and quests down its right, the controller's buttons along its bottom
+-- The Dungeons window: in the list, over the world map's picture, the list of dungeons down its left; in a dungeon,
+-- over the whole screen, its map as large as fits, the quests and bosses in a panel over the map's right side; the
+-- controller's buttons along its bottom
 ---------------------------------------------------------------------------
 local function Box()
     local m = _G.WorldMapFrame
@@ -453,12 +462,26 @@ local function Raise()
     end
     local top = TopLevel(box)
     M.pinLevel = math.min(top + 1, M.LEVELS)
-    view:SetFrameLevel(math.min(top + 2, M.LEVELS))
+    view:SetFrameLevel(view.full and M.OVER or math.min(top + 2, M.LEVELS))
     crumb:SetFrameLevel(math.min(top + 20, M.LEVELS))
     for i, f in ipairs({ view.dim, view.dim.fill }) do
         if ok and type(strata) == "string" then f:SetFrameStrata(strata) end
         f:SetFrameLevel(M.LEVELS - 2 + i)                  -- (over the game's quest log, bars and buttons alike)
     end
+end
+
+-- Where ours reaches: in the list, the map's picture (the game's map and quest log beside it, still usable); in a
+-- dungeon or a giver's zone, the whole screen, over the game's whole map window, so the map is as large as the
+-- screen allows even with the game's map in a window. Ours is the world map's child either way, so it closes with
+-- it, and the game's map under it is left as it is.
+local function Spread(full)
+    full = full and true or false
+    if view.full == full then return false end
+    view.full = full
+    view:ClearAllPoints()
+    view:SetAllPoints(full and _G.UIParent or Box())
+    Raise()
+    return true
 end
 
 local function Paint(t, r, g, b, a)
@@ -541,8 +564,20 @@ function M.Clear()
     local box, map = Box(), _G.WorldMapFrame
     local okM, mapStrata = Call(map and map.GetFrameStrata, map)
     local rank = okM and STRATA[mapStrata] or 0
+    -- Over the whole screen (a dungeon), ours is above the game's map window: only what is drawn over ours is in
+    -- the way (a higher strata, or a higher level in ours)
+    local full = view.full
+    local okO, ownStrata = Call(view.GetFrameStrata, view)
+    local ownRank, ownLevel = okO and STRATA[ownStrata] or 0, Level(view)
+    local function Over(f)
+        local okS, s = Call(f.GetFrameStrata, f)
+        local r = okS and STRATA[s] or 0
+        if r ~= ownRank then return r > ownRank end
+        return Level(f) > ownLevel
+    end
     local looked = 0
     local function Take(f)
+        if full and not Over(f) then return end
         local l, b, r, t = Rect(f, scale)
         if not l then return end
         if r - l < 4 or t - b < 4 or r <= vl + 1 or l >= vr - 1 or t <= vb + 1 or b >= vt - 1 then return end
@@ -586,10 +621,13 @@ function M.Clear()
             local k = got[i]
             looked = looked + 1
             if looked >= M.CLEAR_FRAMES then break end
-            if type(k) == "table" and k ~= map and Shown(k) then
+            if type(k) == "table" and k ~= map and Shown(k) and not M.Popup(k) then
                 local okK, strata = Call(k.GetFrameStrata, k)
                 local okT, kind = Call(k.GetObjectType, k)
-                if okK and STRATA[strata] == rank and rank > 0 and not (okT and kind == "GameTooltip") then Take(k) end
+                local at = okK and STRATA[strata] or 0                  -- (over the whole screen: any bar above ours)
+                if rank > 0 and (at == rank or full and at > rank) and not (okT and kind == "GameTooltip") then
+                    Take(k)
+                end
             end
         end
     end
@@ -643,9 +681,6 @@ local function Fit(c)
     view.list:SetPoint("TOPLEFT", view, "TOPLEFT", left, -top)
     view.list:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", left, bottom)
     view.listBack:SetWidth(M.LIST + M.EDGE + left)
-    view.side:ClearAllPoints()
-    view.side:SetPoint("TOPRIGHT", view, "TOPRIGHT", -M.EDGE, -top)
-    view.side:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, bottom)
     PlaceDim(c)
     view.hint:ClearAllPoints()                                      -- (right of the game's round buttons, as the list)
     view.hint:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", left, M.EDGE - 2 + c.bottom)
@@ -668,8 +703,9 @@ end
 local function Build()
     local box = Box()
     if not box then return false end
-    view = CreateFrame("Frame", nil, box)
-    view:SetAllPoints(box)
+    view = CreateFrame("Frame", nil, _G.WorldMapFrame or box)     -- (not the picture's box: that may cut what is
+    view:SetAllPoints(box)                                         -- beyond it, and in a dungeon ours goes past it)
+    view.full = false
     view:EnableMouse(true)
     if view.EnableMouseWheel then view:EnableMouseWheel(true) end
     view:SetScript("OnMouseWheel", ns.Protect(function(_, delta) M.Step(delta < 0 and 1 or -1) end))
@@ -774,10 +810,30 @@ local function Build()
     list.rows = {}
     view.list = list
 
-    view.side = CreateFrame("Frame", nil, view)
-    view.side:SetPoint("TOPRIGHT", view, "TOPRIGHT", -M.EDGE, -(M.BAR + M.EDGE))
-    view.side:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, M.EDGE + M.HINT)
-    view.side:SetWidth(M.SIDE)
+    -- the dungeon log: one panel laid over the map (placed in M.Draw), dark enough to read, the map faint under it
+    local panel = CreateFrame("Frame", nil, view)
+    panel:SetPoint("TOPRIGHT", view, "TOPRIGHT", -M.EDGE, -(M.BAR + M.EDGE))
+    panel:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, M.EDGE + M.HINT)
+    panel:SetWidth(M.SIDE + 16)
+    panel:EnableMouse(true)                                        -- (a click on it is not a click on the map;
+    panel:SetScript("OnMouseUp", ns.Protect(function(_, which)     -- a right-click backs out, as on the map)
+        if which == "RightButton" then M.Pad("PAD2", "mouse") end
+    end))
+    panel.back = Paint(panel:CreateTexture(nil, "BACKGROUND"), 0.035, 0.03, 0.025, M.PANEL)
+    panel.back:SetAllPoints(panel)
+    for i, at in ipairs({ "LEFT", "RIGHT" }) do                    -- a thin gold edge down each side
+        local line = Paint(panel:CreateTexture(nil, "BORDER"), 0.86, 0.7, 0.42, 0.55)
+        line:SetPoint("TOP" .. at, panel, "TOP" .. at, 0, 0)
+        line:SetPoint("BOTTOM" .. at, panel, "BOTTOM" .. at, 0, 0)
+        line:SetWidth(1)
+        panel["edge" .. i] = line
+    end
+    panel:Hide()
+    view.panel = panel
+    view.side = CreateFrame("Frame", nil, panel)
+    view.side:SetPoint("TOPLEFT", panel, "TOPLEFT", 10, -8)
+    view.side:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -6, 8)
+    view.side.w = M.SIDE
     if view.side.SetClipsChildren then view.side:SetClipsChildren(true) end
     view.side.content = CreateFrame("Frame", nil, view.side)       -- (moved up and down by the wheel when long)
     view.side.content:SetPoint("TOPLEFT", view.side, "TOPLEFT", 0, 0)
@@ -845,7 +901,7 @@ local function SideRow(i, indent, text, r, g, b)
         if row.SetJustifyV then row:SetJustifyV("TOP") end
         side.rows[i] = row
     end
-    local width = M.SIDE - indent - 4
+    local width = side.w - indent - 4
     row:ClearAllPoints()
     row:SetPoint("TOPLEFT", side.content, "TOPLEFT", indent, -side.y)
     row:SetWidth(width)
@@ -873,7 +929,7 @@ local function MarkButton(i, row, q)
     b.quest, b.at = q, side.y
     b:ClearAllPoints()
     b:SetPoint("TOPLEFT", row, "TOPLEFT", -2, 2)
-    b:SetSize(M.SIDE - 8, 16)
+    b:SetSize(side.w - 8, 16)
     b:Show()
 end
 
@@ -1281,13 +1337,18 @@ function M.SideTo(at, h)
 end
 
 -- The dungeon log: its quests (yours, with what is left to do; the ones not taken yet, with where they start; how
--- many are done), then its bosses and what they drop. Shown or hidden with X (kept); false when hidden.
+-- many are done), then its bosses and what they drop. One panel over the map (M.PlacePanel), shown or hidden with
+-- the right stick's click (kept); false when hidden.
 function M.DrawSide(d)
     local side = view.side
     for _, row in pairs(side.rows) do row:Hide() end
     for _, icon in pairs(side.loot) do icon:Hide() end
     for _, b in pairs(side.marks) do b:Hide() end
-    if not (d and M.LogOn()) then side:Hide(); return false end
+    if not (d and M.LogOn()) then
+        side:Hide()
+        view.panel:Hide()
+        return false
+    end
     if side.key ~= d.key then side.key, side.offset = d.key, 0 end
     side.y = 0
     local r, n, m = 0, 0, 0
@@ -1349,7 +1410,7 @@ function M.DrawSide(d)
     end
     side.y = side.y + 8
     local bosses = M.SideBosses(d)
-    local per = math.max(math.floor(M.SIDE / M.LOOT), 1)
+    local per = math.max(math.floor((side.w - 6) / M.LOOT), 1)
     if #bosses > 0 then
         Line(0, L["Bosses"], 1, 0.82, 0.3)
         for _, boss in ipairs(bosses) do
@@ -1364,6 +1425,7 @@ function M.DrawSide(d)
         end
     end
     side:Show()
+    view.panel:Show()
     side.content:SetHeight(math.max(side.y, 1))
     if side.EnableMouseWheel then side:EnableMouseWheel(side.y > (side:GetHeight() or 0)) end
     M.ScrollSide(0)
@@ -1572,12 +1634,30 @@ function M.DrawHints(d)
     return ns.Hints(view.hint, items, M.Press)
 end
 
--- The window: in the list, the list alone down the left, over the game's map; in a dungeon, its map, with the
--- dungeon log down the right while it is on.
+-- The log's panel over a map fw x fh placed at the art: down its right side (its left, over a giver's zone whose
+-- flag is on the right), a third of its width or so
+function M.PlacePanel(fw, fh, onLeft)
+    local panel, side = view.panel, view.side
+    local w = math.floor(math.max(M.SIDE, math.min(M.SIDE_MAX, fw * M.SIDE_SHARE, fw - 2 * M.EDGE)))
+    side.w = w
+    side.content:SetWidth(w)
+    panel:ClearAllPoints()
+    local at = onLeft and "LEFT" or "RIGHT"
+    local dx = onLeft and M.EDGE or -M.EDGE
+    panel:SetPoint("TOP" .. at, view.art, "TOP" .. at, dx, -M.EDGE)
+    panel:SetPoint("BOTTOM" .. at, view.art, "BOTTOM" .. at, dx, M.EDGE)
+    panel:SetWidth(w + 16)
+    panel.onLeft = onLeft or nil
+    return w
+end
+
+-- The window: in the list, the list alone down the left, over the game's map; in a dungeon, over the whole screen,
+-- its map as large as fits, with the dungeon log in a panel over it while it is on.
 function M.Draw()
     if not (view and view:IsShown() and M.open) then return end
     local d = M.key and D.byKey[M.key]
     local listing = M.mode == "list"
+    Spread(not listing)                                             -- (the whole screen in a dungeon)
     M.Cover(not listing)                                            -- (the game's map under ours: out of the cursor's way)
     if listing and M.tipped then Untip(); M.tipped, M.cursorAt = nil, nil end
     M.Keys()                                                        -- (the d-pad: the list's, or the game's cursor's)
@@ -1611,17 +1691,17 @@ function M.Draw()
         M.DrawHints(d)
         return
     end
-    local beside = M.DrawSide(d) and (M.SIDE + M.EDGE) or 0
-    local left = 0
+    -- the map as large as fits, its shape kept (never cut: the artist's watermark and credits stay whole); the log
+    -- over it, not beside it
     local w, h = view:GetWidth() or 0, view:GetHeight() or 0
-    local roomW = math.max(w - 2 * M.EDGE - left - beside, 1)
+    local roomW = math.max(w - 2 * M.EDGE, 1)
     local roomH = math.max(h - M.BAR - 3 * M.EDGE - M.HINT - c.top - c.bottom, 1)   -- (clear of our buttons' icons)
     local fw = math.min(roomW, roomH * M.RATIO)
     local fh = fw / M.RATIO
-    local middle = (left - beside) / 2
     view.title:ClearAllPoints()
-    view.title:SetPoint("TOP", view, "TOP", middle, -8 - c.top)
+    view.title:SetPoint("TOP", view, "TOP", 0, -8 - c.top)
     if not d then
+        M.DrawSide(nil)
         view.art:Hide()
         view.prev:Hide()
         view.next:Hide()
@@ -1634,7 +1714,10 @@ function M.Draw()
     view.art:Show()
     view.art:ClearAllPoints()
     view.art:SetSize(fw, fh)
-    view.art:SetPoint("TOP", view, "TOP", middle, -(M.BAR + M.EDGE + c.top + (roomH - fh) / 2))
+    view.art:SetPoint("TOP", view, "TOP", 0, -(M.BAR + M.EDGE + c.top + (roomH - fh) / 2))
+    local q = M.mode == "giver" and M.giver
+    M.PlacePanel(fw, fh, q and type(q.x) == "number" and q.x > 0.55)   -- (not over a giver's flag)
+    M.DrawSide(d)
     if M.mode == "giver" then
         M.DrawGiver(fw, fh)
         view.prev:Hide()
@@ -2022,11 +2105,14 @@ function M.NextScope()
 end
 
 -- X: the dungeon log shown or hidden (kept)
+-- The right stick's click in a dungeon: the log's panel over the map shown or hidden (kept). The game's cursor
+-- follows: onto the log's first quest as it shows, onto the floor arrows as it hides (none: left where it is)
 function M.ToggleLog()
     if not (M.Shown() and (M.mode == "dungeon" or M.mode == "giver")) then return false end
     local v = M.View()
     v.log = not M.LogOn()
     M.Draw()
+    M.Aim()
     return true
 end
 
@@ -2173,6 +2259,13 @@ local function Within(f, root)
     return false
 end
 
+function M.Popup(f)
+    for _, name in ipairs(M.GAME_POPUPS) do
+        if f == _G[name] then return true end
+    end
+    return false
+end
+
 function M.GameBusy()
     local man = MenuManager()
     if man then
@@ -2231,14 +2324,44 @@ function M.CursorOn()
     return nil
 end
 
--- The map's picture under ours kept out of the cursor's reach while ours covers it (a dungeon, a giver's zone)
+-- What of the game's map window ours covers in a dungeon (the whole screen): its picture, its path, its round
+-- buttons and its quest log. Frames only, and only the map window's own.
+function M.Under()
+    local map, out = _G.WorldMapFrame, {}
+    local function Add(f)
+        if type(f) == "table" and type(f.GetObjectType) == "function" and f ~= view and Within(f, map) then
+            out[#out + 1] = f
+        end
+    end
+    if type(map) == "table" then
+        Add(map.NavBar)
+        for _, f in ipairs(type(map.overlayFrames) == "table" and map.overlayFrames or {}) do Add(f) end
+    end
+    Add(rawget(_G, "QuestMapFrame"))
+    local canvas = Canvas()                                         -- (the picture last)
+    if canvas then out[#out + 1] = canvas end
+    return out
+end
+
+-- The game's map window under ours kept out of the cursor's reach while ours covers it (a dungeon, a giver's
+-- zone), so the d-pad cannot walk under ours; given back as ours goes. Not in a fight (then given back after it).
 function M.Cover(on)
     on = on and true or false
-    if on == (M.covered or false) or InCombatLockdown() then return end
-    local canvas = Canvas()
+    if on == (M.covered or false) then return end
+    if InCombatLockdown() then
+        if not on then M.uncoverLater = true end
+        return
+    end
     local mark = rawget(_G, on and "SmartNavigation_MarkFrameIgnored" or "SmartNavigation_ClearIgnoreStatus")
-    if not (canvas and type(mark) == "function") then return end
-    if pcall(mark, canvas) then M.covered = on end
+    if type(mark) ~= "function" then return end
+    local list = on and M.Under() or (M.coveredFrames or {})
+    if #list == 0 then return end
+    local done = 0
+    for _, f in ipairs(list) do
+        if pcall(mark, f) then done = done + 1 end
+    end
+    if done == 0 then return end
+    M.covered, M.coveredFrames, M.uncoverLater = on, on and list or nil, nil
 end
 
 -- The cursor onto the first quest of the log, else the first drop, else the next floor (as a dungeon opens)
@@ -2357,13 +2480,106 @@ function M.Learn()
     return true
 end
 
+---------------------------------------------------------------------------
+-- What this client tells an addon inside a dungeon (the debug report only, nothing drawn): whether you, your party
+-- and the places bosses fell could ever be marked on ours honestly. Only on a floor that is the game's own picture
+-- (the classic maps: Santiago Reyes's have no known space to put a position on), and only with plain positions.
+---------------------------------------------------------------------------
+M.INSIDE_LOOKS = 4             -- looks kept, the last ones
+M.INSIDE_WAIT = 3              -- seconds after arriving before the first look (the game places you first)
+M.PARTY = { "party1", "party2", "party3", "party4" }
+
+local function Said(v)
+    if ns.IsSecret(v) then return "secret" end
+    return v == nil and "nothing" or "plain"
+end
+
+-- Where a unit is on a map, in words ("0.412, 0.630", "secret", "nothing", "refused")
+local function OnMap(map, unit)
+    local ok, pos = Call(C_Map and C_Map.GetPlayerMapPosition, map, unit)
+    if not ok then return "refused" end
+    if ns.IsSecret(pos) then return "secret" end
+    if type(pos) ~= "table" then return "nothing" end
+    local okXY, x, y = Call(pos.GetXY, pos)
+    if not okXY then return "refused" end
+    if ns.IsSecret(x) or ns.IsSecret(y) then return "secret" end
+    if type(x) ~= "number" or type(y) ~= "number" then return "nothing" end
+    return ("%.3f, %.3f"):format(x, y)
+end
+
+-- Which floor of a dungeon of ours is the game's own picture of a map (the same first tile), else nil and why
+function M.SamePicture(d, map)
+    local ok, art = Call(C_Map and C_Map.GetMapArtLayerTextures, map, 1)
+    if not ok or ns.IsSecret(art) or type(art) ~= "table" then return nil, "no picture" end
+    local first = ns.Plain(art[1])
+    if first == nil then return nil, "no picture" end
+    for i, f in ipairs(d and d.floors or {}) do
+        if type(f.tiles) == "table" and f.tiles[1] == first then return i end
+    end
+    return nil, "a picture not ours (" .. tostring(first) .. ")"
+end
+
+function M.InsideLook(why)
+    local ok, inside = Call(IsInInstance)
+    if not (ok and ns.Yes(inside)) then return nil end
+    local d = M.Here()
+    local okI, name, _, _, _, _, _, _, id = Call(GetInstanceInfo)
+    local parts = { ("%s: %s (instance %s, ours %s)"):format(why, tostring(okI and ns.Plain(name)),
+        tostring(okI and ns.Plain(id)), d and d.key or "none") }
+    local okB, map = Call(C_Map and C_Map.GetBestMapForUnit, "player")
+    local at = okB and ns.Plain(map)
+    if type(at) ~= "number" then
+        parts[#parts + 1] = "its map " .. (okB and Said(map) or "refused")
+    else
+        local floor, other = M.SamePicture(d, at)
+        parts[#parts + 1] = ("its map %d (%s)"):format(at, floor and ("our floor " .. floor .. ", the same picture") or other)
+        parts[#parts + 1] = "you " .. OnMap(at, "player")
+        local party = {}
+        for _, unit in ipairs(M.PARTY) do
+            local okE, there = Call(UnitExists, unit)
+            if okE and ns.Yes(there) then party[#party + 1] = unit .. " " .. OnMap(at, unit) end
+        end
+        parts[#parts + 1] = "party " .. (#party > 0 and table.concat(party, ", ") or "none with you")
+        local EJ = rawget(_G, "C_EncounterJournal")
+        local okE, list = Call(EJ and EJ.GetEncountersOnMap, at)
+        local bosses = not okE and "not on this client" or ns.IsSecret(list) and "secret"
+            or type(list) == "table" and tostring(#list) or "nothing"
+        parts[#parts + 1] = "bosses on its map " .. bosses
+    end
+    local where = rawget(_G, "UnitPosition")
+    local okP, wy = Call(where, "player")
+    parts[#parts + 1] = "world position " .. (type(where) ~= "function" and "not on this client"
+        or okP and Said(wy) or "refused")
+    local look = table.concat(parts, "; ")
+    M.insideLooks = M.insideLooks or {}
+    if #M.insideLooks >= M.INSIDE_LOOKS then table.remove(M.insideLooks, 1) end
+    M.insideLooks[#M.insideLooks + 1] = look
+    return look
+end
+
+function M.InsideReport()
+    local looks = M.insideLooks or {}
+    return "inside a dungeon (marks need plain positions on a floor that is the game's own picture): "
+        .. (#looks > 0 and table.concat(looks, " | ") or "not looked yet (no dungeon since the reload)")
+end
+
 events:SetScript("OnEvent", ns.Protect(function(_, event, a, b, _, _, e)
     if event == "PLAYER_LEAVING_WORLD" then
         local map, x, y = M.Spot()
         M.left = map and { map = map, x = x, y = y, at = Now() } or nil
     elseif event == "PLAYER_ENTERING_WORLD" then
         M.Learn()
+        local okI, inside = Call(IsInInstance)
+        if okI and ns.Yes(inside) and C_Timer and C_Timer.After then
+            C_Timer.After(M.INSIDE_WAIT, ns.Protect(function() M.InsideLook("arrived") end))
+        end
+    elseif event == "PLAYER_REGEN_ENABLED" then                     -- (a fight over: the game's map given back)
+        if M.uncoverLater then
+            M.uncoverLater = nil
+            if not (M.Shown() and M.mode ~= "list") then M.Cover(false) end
+        end
     elseif event == "ENCOUNTER_END" then
+        M.InsideLook("a boss fight ended")
         M.Boss(a, b, e)
     elseif event == "LOOT_OPENED" then
         M.TakeLoot()
@@ -2717,6 +2933,7 @@ function M.MapShown()
     for _, key in ipairs(M.WATCH) do M.held[key] = ns.KeyHeld(key) end   -- (a button already held is not a press)
     local here = M.Here()
     M.gameMap = here and M.GameMap() or false
+    if here then M.InsideLook("the world map opened") end
     if here and not M.gameMap then
         M.Show(here.key, M.FloorFor(here, true), "inside")
     end
@@ -2752,7 +2969,7 @@ function M:Apply(run)
         self.running = true
         if not was then
             for _, e in ipairs({ "PLAYER_LEAVING_WORLD", "PLAYER_ENTERING_WORLD", "ENCOUNTER_END", "LOOT_OPENED",
-                                  "EJ_LOOT_DATA_RECIEVED" }) do
+                                  "EJ_LOOT_DATA_RECIEVED", "PLAYER_REGEN_ENABLED" }) do
                 pcall(events.RegisterEvent, events, e)
             end
             if M.Q then M.Q.Listen(true) end                        -- (DungeonQuests.lua: offers, your log)
@@ -2774,7 +2991,8 @@ function M:Apply(run)
         table.insert(ns.Debug.SECTIONS, { "dungeon maps", function()
             return { M.Describe(), M.KeysReport(), M.ShoulderReport(), M.QuestProbe(), M.Q and M.Q.Report() or "quests: not loaded",
                      M.Q and M.Q.LogReport() or "",
-                     M.Journal(), M.GuideReport(), M.BossReport(), M.MenuReport(), M.ClearReport(), M.MapTaint() }
+                     M.Journal(), M.GuideReport(), M.BossReport(), M.InsideReport(), M.MenuReport(), M.ClearReport(),
+                     M.MapTaint() }
         end })
     end
 end
