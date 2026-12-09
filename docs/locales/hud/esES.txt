@@ -182,10 +182,6 @@ Poco común
 Vender
 El movimiento rápido funciona con un vendedor (vender), un banquero (depositar, retirar), en un intercambio o en el buzón.
 Apunta primero a un objeto.
-%s: conservado, nunca se vende
-%s: banco, se deposita cuando lo pidas (nunca se vende)
-%s: sin marca
-%s: basura, se vende con el resto
 Movimiento rápido: vender, depositar, intercambiar o enviar por correo el objeto al que apuntas
 Marcar el objeto: basura / conservado / banco / sin marca
 Depositar: guardar en el banco lo que ya tiene y lo que marcaste para él
@@ -241,6 +237,9 @@ Inventario
 y %d más
 Total
 El banco de este cliente no se puede ordenar desde aquí.
+tu mochila
+la bolsa %d
+El juego deja %s fuera de la ordenación, así que sus huecos se quedan. Para ordenarla también: señala su icono en tus bolsas, pulsa Y y desmarca Ignorar esta bolsa: Limpiar.
 Este cliente no tiene ordenación de bolsas.
 Banco ordenado.
 Banco ordenado. Pulsa de nuevo para ordenar tus bolsas.
@@ -341,6 +340,7 @@ en tu equipamiento %s
 en uno de tus equipamientos
 vale %s en la casa de subastas
 más de lo que vale llevarlo puesto
+lo marcaste como favorito
 elegiste conservarlo
 lo marcaste para la casa de subastas
 tu única herramienta de este tipo
@@ -444,13 +444,9 @@ Requiere nivel
 Se apila hasta
 ID de objeto
 aún no visto
-basura
-conservado
-banco
-Tu marca
+Tu regla
 Detalles del objeto: todo sobre el objeto al que apuntas
 muestra todo sobre el objeto al que apuntas (o el indicado): precios, quién lo tiene, tu marca
-sin marca
 Ese objeto ha cambiado: vuelve a señalarlo.
 El juego conservó %s: destrúyelo desde sus propias bolsas.
 %s destruido.
@@ -459,16 +455,33 @@ Este objeto inicia una misión.
 Es un objeto de misión.
 ¿Destruir %s?
 No se puede deshacer.
-Detalles del objeto
+Quitar favorito
+Favorito
+Quitar nunca basura
+Nunca basura
+Quitar siempre basura
+Siempre basura
 Atrás
+Favorito: se guarda y lleva estrella. Nunca basura: nunca se vende. Siempre basura: se vende en el próximo mercader.
+Detalles del objeto
+Quitar para el banco
+Para el banco
 Probar
-Cambiar marca
+Reglas
 Más
 No en combate.
 Acciones de objeto: probar, marcar, ver detalles o destruir el objeto que señalas
 Mantén R3 sobre un objeto para ver sus acciones
 con las bolsas o el banco abiertos, mantener pulsado el stick derecho sobre un objeto pregunta qué hacer con él: probarlo, marcarlo, ver sus detalles o destruirlo. Una pulsación corta sigue ordenando o moviendo, y las bolsas y el menú de objetos del juego quedan como están
 pregunta qué hacer con el objeto que señalas: probar, marcar, detalles, destruir
+sin regla
+%s: favorito, se guarda y lleva estrella en su casilla
+%s: conservado, nunca se vende
+%s: basura, se vende con el resto
+%s: banco, se deposita cuando lo pidas (nunca se vende)
+%s: sin marca
+Marcas de tipo en las casillas de tus bolsas
+una pequeña esquina en cada objeto de las bolsas y el banco del juego, del color de su tipo: equipo azul, consumibles verde, objetos comerciables ámbar, objetos de misión dorado, basura gris. Un favorito tuyo lleva una estrella dorada, y un objeto que marcaste como siempre basura una moneda, para ver de un vistazo qué se queda y qué se va
 El juego conservó tus fragmentos de alma: destrúyelos desde sus propias bolsas.
 El juego solo destruye un fragmento de alma si pulsas tú: asigna una tecla a Destruir fragmentos de alma sobrantes en los atajos de teclado del juego.
 Fragmentos de alma sobrantes destruidos: %d
@@ -1198,7 +1211,10 @@ Ordenar
 %d libres
 Hueco libre
 En combate, cierra tus bolsas con B.
+basura
+conservado
 para el banco
+sin marca
 No hay hueco libre.
 %s está en el cursor: ponlo en un botón de tu barra del mando.
 ¿Comprar una ranura de bolsa del banco por %s?
@@ -2133,6 +2149,7 @@ No tienes acciones de esta casa.
 Nadie presta Mrglcoin. Nadie lo recuperaría jamás.
 No estás en corto aquí.
 Nadie vende puts sobre Mrglcoin.
+La lección ha terminado: juégala otra vez o vuelve a las lecciones.
 La trastienda solo negocia en Bahía del Botín, Gadgetzan y Vista Eterna.
 El tablero espera la próxima campana: lee la casa de subastas y sonará.
 No tienes fichas suficientes: cuesta %s.
@@ -2154,6 +2171,41 @@ Lección nueva: %s, en Lecciones.
 Aún no hay precios: lee todos los precios y el tablero se abre.
 Valor %s: tú %s, todo el mercado %s desde que empezaste.
 %s para gastar
+Elige %s y compra una acción. Luego toca la campana tres veces y mira cómo cada casa se mueve con sus mercancías.
+%s y %s comercian con el mismo mineral. Compra 4 acciones de cada una, toca la campana cuatro veces y mira cuál de las dos oscila más.
+Reparte tus mil fichas entre al menos tres de estas casas y toca la campana tres veces. Una casa tiene un día muy malo: termina con un valor de al menos 930 fichas.
+Compra 5 acciones de %s y consérvalas mientras la campana suena cuatro veces. Cada operación paga su comisión al Corredor, así que no hagas más de dos operaciones y termina con un valor de más de 1000 fichas.
+%s acaba de saltar un 15%% en una campana. Un precio que ha saltado suele retroceder algo. Déjala estar, compra %s o nada, y toca la campana tres veces.
+%s subió un 12%% con 2 mercancías; %s subió un 3%% con 30. Un movimiento con pocas mercancías te dice menos. Compra la que te inspire confianza, toca la campana tres veces y termina con un valor de más de 1000 fichas.
+Compra 9 acciones de %s. Aquí cada campana vale por dos semanas, y la casa te paga en cada una. Compra otra acción cada vez que los pagos sumen su precio, y ten al menos 11 tras seis campanas.
+Seis campanas. %s tiene un poco de todo y sube despacio, mientras las casas dan saltos. Tenerlo es la marca a batir: termina con un valor de al menos 1030 fichas.
+Mrglcoin no sigue ninguna mercancía: vale lo que pague el siguiente comprador. Compra 9 monedas y ni una más, toca la campana cinco veces y mira cuánto valen al final.
+Mrglcoin está subiendo. Compra 10 monedas y véndelas antes de que su promotor se vaya con el dinero: ninguna campana te avisa. Termina con un valor de al menos 1000 fichas.
+%s está cayendo. Vende 4 acciones en corto: abre la operación y cambia su tipo a %s. Toca la campana tres veces, luego recómpralas con %s y quédate con la diferencia.
+Vender en corto
+Recomprar
+Vende 4 acciones de %s en corto (%s) y toca la campana tres veces. El precio sube contra ti: recompra pronto, o mira qué hace el Corredor cuando lo reservado se queda corto.
+Estás en corto con 4 acciones de %s, y el rumor del camino dice que subirá. Todo el que vende en corto tiene que recomprar, y esas compras suben aún más el precio. Recompra las tuyas antes de que se dispare: termina con un valor de al menos 940 fichas.
+Tienes 5 acciones de %s, y corre el rumor de que habrá problemas. Asegúralas: abre la operación, cambia su tipo a %s y toma 5. Toca la campana tres veces y mira cuánto vale entonces el put.
+Put al precio de hoy
+Compra un put sobre 5 acciones de %s antes de la primera campana: abre la operación y cambia su tipo a %s. Toca la campana seis veces. El precio nunca cae por debajo: cuenta cómo se le acaban las campanas.
+Tienes 3 acciones de cada una de tres casas. Toca la campana cuatro veces y no vendas nada, haga lo que haga el tablero: una caída solo es una pérdida cuando vendes en ella.
+%s se ha duplicado en cinco campanas, y tienes 4 acciones compradas a 100. Nadie toca una campana en la cima. Véndelas mientras otros aún compran: termina con un valor de al menos 950 fichas.
+Tienes 5 acciones de %s. Toca la campana tres veces y no hagas ninguna operación. En el tablero de verdad una campana suena como mucho una vez cada dos horas, cuando lees la casa de subastas, así que mirar una vez al día rinde lo mismo que mirar todo el día.
+Compra 4 acciones de %s y 4 de %s, y toca la campana cuatro veces; cada una vale por cuatro días. Una casa te paga fichas, la otra crece en precio. Suma las dos cosas al final.
+%s cayó un 8%% en la última campana. Una casa de la Alianza suele recomprar sus propias acciones tras una caída fuerte. Compra 5 acciones y toca la campana dos veces.
+%s tiene acciones de %s y %s, y aun así se vende un 15%% por debajo de lo que valen. Compra 5 acciones y toca la campana tres veces: mira cómo se cierra la brecha.
+Los guardias registraron %s, y su precio cayó una cuarta parte aunque lo que tiene dentro no cambió. El miedo se pasa. Compra 5 acciones y toca la campana tres veces.
+%s se vende una décima parte por debajo de lo que tiene dentro. Compra 5 acciones y toca la campana dos veces: alguien está a punto de comprar toda la sociedad pantalla por su valor completo.
+El rumor del camino dice que %s subirá. Compra 5 acciones con el rumor, toca la campana, véndelas cuando salga la noticia y tócala una vez más.
+Aquí tu reputación con el Cártel Bonvapor es %s, así que la comisión del Corredor es una quinta parte menor. Compra 9 acciones de %s y lee la comisión antes de confirmar: sin esa reputación serían 9 fichas. Luego toca la campana.
+Mrglcoin puede duplicarse, o su promotor puede irse esta noche. Compra algo, pero deja fuera al menos la mitad de tus fichas, y toca la campana tres veces. Termina con un valor de al menos 500 fichas: quien pierde la mitad tiene que duplicar lo que le queda para volver.
+Lecciones: %d de %d superadas. Elige una y juégala.
+Superada: %s.
+El Cártel Bonvapor toma nota: +%d de reputación.
+Esta vez no: vuelve a leer la tarea e inténtalo de nuevo.
+Han sonado todas las campanas: haz tus últimas operaciones y cierra la lección.
+%d de %d campanas tocadas
 %d%% de venderse
 Se va seguro (%d%%)
 Eso se vende solo (%d%%)
@@ -2183,9 +2235,13 @@ los depósitos cuestan más de lo que da
 el resto puede seguir a la venta
 El Corredor
 Mercado
+Tus bolsas tienen el mando. Pulsa la cruceta: las guarda y el Mercado vuelve a oír tus botones.
+Tus bolsas están abiertas sobre el Mercado. La cruceta las guarda.
+Tus bolsas tienen el mando. B las cierra, y el Mercado vuelve a oír tus botones.
 cada moneda contada, amigo
 No hay nada en tus bolsas que se pueda vender aquí.
 Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.
+Tenue: los libros de la casa antes de que llegaras. Después, un precio en cada campana.
 Un precio en cada campana: verde sube, rojo baja
 Cada visita una vela: verde cerró más alto, rojo más bajo
 30 días, el más bajo del día: verde sube, rojo baja
@@ -2206,9 +2262,6 @@ Pusiste %d aquí, %d subastas vendidas
 Mejor
 No se conoce ningún precio: lee primero la casa de subastas.
 %d volvieron sin venderse
-Vender en corto
-Recomprar
-Put al precio de hoy
 Put un décimo por debajo
 Cada put cuesta
 Puedes vender a
@@ -2225,6 +2278,8 @@ Recibes el precio de hoy, menos la comisión.
 Vendes ahora acciones prestadas y debes recomprarlas más tarde. Si el precio sube, lo que puedes perder no tiene límite; el Corredor las recompra por ti si tu pérdida se acerca a lo que reservaste.
 Recompras las acciones que debes. Lo que reservaste vuelve a ti.
 Durante %d campanas puedes vender %d acciones a %s cada una, sea cual sea entonces el precio. Lo máximo que puedes perder es lo que pagas ahora.
+Juégala, o encuéntrala en el tablero de verdad, y el Corredor dirá qué enseña.
+La tarea: %s
 Tu cuenta
 %s (%s) desde la campana anterior
 Tu valor campana a campana empieza con esta.
@@ -2234,6 +2289,7 @@ En ventas en corto
 En puts, si se usan ahora
 Desde que empezaste: tú %s, todo el mercado %s
 Semanas cerradas por delante del fondo Skyborne: %d de %d
+Terminaste con un valor de %s.
 Cártel Bonvapor
 La venta en corto y los puts están a tu alcance.
 La próxima campana puede sonar en %d min, cuando leas la casa de subastas.
@@ -2245,6 +2301,8 @@ Tienes %d, pagaste %s, ahora valen %s.
 Estás en corto en %d, con %s reservado; recomprar ahora: %s.
 El Corredor: pregunta qué hay detrás. Aquí, nada más que un múrloc.
 Tu valor en cada campana: verde sube, rojo baja
+Superada
+Sin jugar
 %d acciones, pagaste %s
 En corto: %s
 %d acciones debidas, %s reservado
@@ -2256,8 +2314,12 @@ Confirmar: %s
 Cuántas
 Tipo de operación
 Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
-Ejercer el put
+Jugar
 Casas
+Jugar otra vez
+Ejercer el put
+Cerrar la lección
+Tocar la campana
 Lecciones
 Nada en tus bolsas que vender aquí.
 Hoy nada se vende mejor aquí que en un vendedor; %d quizá, con paciencia.
@@ -2292,8 +2354,8 @@ Tu libro, amigo, lo mejor primero: %d de %d se venden bien.
 Tus ventas, lo mejor primero: %d de %d se venden bien.
 Unos %s ganados en total.
 Publicar %s: elige precio, cantidad y duración; A lo publica.
+Un tablero de práctica: nada de aquí toca tu cuenta de verdad.
 Solo dinero de juego: las fichas no compran nada fuera de este tablero.
-Aún no hay lecciones: llegan a medida que comercias.
 Aún no has puesto nada desde aquí.
 No tienes subastas activas ni pujas.
 Venta rápida
@@ -2370,6 +2432,7 @@ Quitar favorito
 Añadir favorito
 %s: ya no está marcado para la casa de subastas
 %s: marcado para vender en la casa de subastas
+Aquí solo se puede comprar.
 Este cliente no permite publicar en la casa de subastas desde aquí.
 Publicado %d por %s.
 Mercado en la casa de subastas: abrir / cerrar
@@ -2385,6 +2448,8 @@ Mercado: cinta de precios
 una cinta en la parte inferior del Mercado: adónde fueron los precios desde tu penúltima visita, verde al alza y rojo a la baja, para lo que llevas y vendiste y para los mercados concurridos que más se movieron; desactivado: sin cinta
 Mercado: la Bolsa
 una página del Mercado con un juego de bolsa que se juega con fichas, nunca con oro: acciones de nueve casas comerciales cuyos precios siguen a las mercancías que lees en la casa de subastas, las sociedades pantalla de la trastienda goblin (negociadas en Bahía del Botín, Gadgetzan y Vista Eterna), la moneda de un múrloc, la venta en corto y las opciones de venta (puts), y las lecciones del Corredor sobre el comercio. El tablero se mueve como mucho cada dos horas, cuando lees la casa de subastas; desactivado: no hay tal página
+Mercado: la cruceta guarda tus bolsas
+el juego abre tus bolsas con la casa de subastas, encima del Mercado, y mientras están abiertas se quedan con algunos de tus botones; con esto activado, tu primera pulsación de la cruceta en el Mercado las cierra, con el propio botón de cerrar de las bolsas; desactivado: se quedan hasta que las cierres
 abrir o cerrar el Mercado (una pestaña de la casa de subastas)
 qué casa de subastas tiene este cliente (para solucionar problemas)
 recolectar

@@ -182,10 +182,6 @@ Vender %d itens?\n\n%s
 Vender
 O movimento rápido funciona com um vendedor (vender), um banqueiro (depositar, sacar), em uma troca ou na caixa de correio.
 Aponte para um item primeiro.
-%s: mantido, nunca vendido
-%s: banco, depositado quando você pedir (nunca vendido)
-%s: sem marca
-%s: lixo, vendido junto com o resto
 Movimento rápido: vender, depositar, trocar ou enviar por correio o item para o qual você aponta
 Marcar o item: lixo / mantido / banco / sem marca
 Depositar: guardar no banco o que ele já tem e o que você marcou para ele
@@ -241,6 +237,9 @@ Inventário
 e mais %d
 Total
 O banco deste cliente não pode ser organizado daqui.
+sua mochila
+a bolsa %d
+O jogo deixa %s fora da organização, então os vãos ficam. Para organizar também: aponte o ícone dela nas suas bolsas, aperte Y e desmarque Ignorar esta bolsa: Limpeza.
 Este cliente não tem organização de bolsas.
 Banco organizado.
 Banco organizado. Pressione de novo para organizar suas bolsas.
@@ -341,6 +340,7 @@ no seu conjunto de equipamentos %s
 em um dos seus conjuntos de equipamentos
 vale %s no leilão
 mais do que vale usá-lo
+você marcou como favorito
 você escolheu guardar
 você marcou para a casa de leilões
 sua única ferramenta deste tipo
@@ -444,13 +444,9 @@ Requer nível
 Empilha até
 ID do item
 ainda não visto
-lixo
-mantido
-banco
-Sua marca
+Sua regra
 Detalhes do item: tudo sobre o item para o qual você aponta
 mostra tudo sobre o item para o qual você aponta (ou o indicado): preços, quem o tem, sua marca
-sem marca
 Esse item mudou: aponte para ele de novo.
 O jogo manteve %s: destrua pelas bolsas do próprio jogo.
 %s destruído.
@@ -459,16 +455,33 @@ Este item inicia uma missão.
 É um item de missão.
 Destruir %s?
 Não dá para desfazer.
-Detalhes do item
+Tirar favorito
+Favorito
+Tirar nunca lixo
+Nunca lixo
+Tirar sempre lixo
+Sempre lixo
 Voltar
+Favorito: mantido e com estrela. Nunca lixo: nunca vendido. Sempre lixo: vendido no próximo mercador.
+Detalhes do item
+Tirar para o banco
+Para o banco
 Provar
-Mudar marca
+Regras
 Mais
 Não em combate.
 Ações do item: experimentar, marcar, ver detalhes ou destruir o item apontado
 Segure R3 sobre um item para ver as ações
 com as bolsas ou o banco abertos, segurar o botão do analógico direito sobre um item pergunta o que fazer com ele: experimentar, marcar, ver detalhes ou destruir. Um toque continua organizando ou movendo, e as bolsas e o menu de item do jogo ficam como estão
 pergunta o que fazer com o item apontado: experimentar, marcar, detalhes, destruir
+sem regra
+%s: favorito, mantido e com estrela no seu espaço
+%s: mantido, nunca vendido
+%s: lixo, vendido junto com o resto
+%s: banco, depositado quando você pedir (nunca vendido)
+%s: sem marca
+Marcas de tipo nos espaços das bolsas
+um pequeno canto em cada item das bolsas e do banco do jogo, na cor do seu tipo: equipamento azul, consumíveis verde, mercadorias âmbar, itens de missão dourado, lixo cinza. Um favorito seu ganha uma estrela dourada, e um item que você marcou como sempre lixo uma moeda, para ver de relance o que fica e o que vai
 O jogo manteve seus Fragmentos de Alma: destrua-os pelas bolsas dele.
 O jogo só destrói um Fragmento de Alma quando você mesmo pressiona: defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
 Fragmentos de Alma sobrando destruídos: %d
@@ -1198,7 +1211,10 @@ Organizar
 %d livres
 Espaço vazio
 Em combate, feche suas bolsas com B.
+lixo
+mantido
 para o banco
+sem marca
 Nenhum espaço livre.
 %s está no cursor: coloque-o em um botão da sua barra do controle.
 Comprar um espaço de bolsa do banco por %s?
@@ -2133,6 +2149,7 @@ Você não tem ações dela.
 Ninguém empresta Mrglcoin. Ninguém nunca ia receber de volta.
 Você não está vendido nela.
 Ninguém vende puts de Mrglcoin.
+A lição acabou: jogue de novo ou volte às lições.
 A sala dos fundos só negocia em Angra do Butim, Geringontzan e Visteterna.
 O quadro espera o próximo sino: leia a casa de leilões e ele toca.
 Fichas insuficientes: custa %s.
@@ -2154,6 +2171,41 @@ Nova lição: %s, em Lições.
 Ainda não há preços: leia todos os preços e o quadro se abre.
 Valor %s: você %s, o mercado todo %s desde o começo.
 %s para gastar
+Escolha %s e compre uma ação. Depois toque o sino três vezes e veja cada casa se mover como as mercadorias dela.
+%s e %s negociam o mesmo minério. Compre 4 ações de cada uma, toque o sino quatro vezes e veja qual das duas oscila mais.
+Espalhe suas mil fichas por pelo menos três destas casas e toque o sino três vezes. Uma casa tem um dia muito ruim: termine valendo pelo menos 930 fichas.
+Compre 5 ações de %s e segure enquanto o sino toca quatro vezes. Toda operação paga a comissão do Corretor, então faça no máximo duas operações e termine valendo mais de 1000 fichas.
+%s acabou de saltar 15%% em um sino. Um preço que saltou costuma recuar um pouco. Deixe quieta, compre %s ou nada, e toque o sino três vezes.
+%s subiu 12%% com 2 mercadorias; %s subiu 3%% com 30. Um movimento com poucas mercadorias diz menos. Compre a que você confia, toque o sino três vezes e termine valendo mais de 1000 fichas.
+Compre 9 ações de %s. Aqui cada sino vale duas semanas, e a casa paga você em cada um. Compre mais uma ação sempre que os pagamentos somarem o preço dela, e tenha pelo menos 11 depois de seis sinos.
+Seis sinos. %s tem um pouco de tudo e sobe devagar, enquanto as casas pulam de um lado para o outro. Segurar esse fundo é a marca a vencer: termine valendo pelo menos 1030 fichas.
+Mrglcoin não segue mercadoria nenhuma: vale o que o próximo comprador pagar. Compre 9 moedas e nem uma a mais, toque o sino cinco vezes e veja quanto valem no fim.
+Mrglcoin está subindo. Compre 10 moedas e venda antes que o promotor suma com o dinheiro: nenhum sino avisa. Termine valendo pelo menos 1000 fichas.
+%s está caindo. Venda 4 ações a descoberto: abra a operação e mude o tipo para %s. Toque o sino três vezes, depois recompre com %s e fique com a diferença.
+Vender a descoberto
+Recomprar
+Venda 4 ações de %s a descoberto (%s) e toque o sino três vezes. O preço sobe contra você: recompre cedo, ou veja o que o Corretor faz quando o reservado fica curto.
+Você está vendido em 4 ações de %s, e a notícia da estrada diz que ela vai subir. Todo vendedor a descoberto precisa recomprar, e essas compras empurram o preço mais para cima. Recompre as suas antes que ele dispare: termine valendo pelo menos 940 fichas.
+Você tem 5 ações de %s, e há notícia de problemas. Faça o seguro delas: abra a operação, mude o tipo para %s e pegue 5. Toque o sino três vezes e veja quanto a put vale então.
+Put ao preço de hoje
+Compre uma put de 5 ações de %s antes do primeiro sino: abra a operação e mude o tipo para %s. Toque o sino seis vezes. O preço nunca cai abaixo dela: conte os sinos dela acabando.
+Você tem 3 ações de cada uma de três casas. Toque o sino quatro vezes e não venda nada, faça o quadro o que fizer: uma queda só vira prejuízo quando você vende no meio dela.
+%s dobrou em cinco sinos, e você tem 4 ações compradas a 100. Ninguém toca sino no topo. Venda enquanto outros ainda compram: termine valendo pelo menos 950 fichas.
+Você tem 5 ações de %s. Toque o sino três vezes e não faça nenhuma operação. No quadro de verdade um sino toca no máximo uma vez a cada duas horas, quando você lê a casa de leilões, então olhar uma vez por dia rende o mesmo que olhar o dia inteiro.
+Compre 4 ações de %s e 4 de %s, depois toque o sino quatro vezes; cada um vale quatro dias. Uma casa paga fichas a você, a outra cresce no preço. Some as duas coisas no fim.
+%s caiu 8%% no último sino. Uma casa da Aliança costuma recomprar as próprias ações depois de uma queda forte. Compre 5 ações e toque o sino duas vezes.
+%s tem ações de %s e %s, e mesmo assim é vendida 15%% abaixo do que elas valem. Compre 5 ações e toque o sino três vezes: veja a diferença se fechar.
+Os guardas deram uma batida em %s, e o preço caiu um quarto embora o que tem dentro não tenha mudado. O medo passa. Compre 5 ações e toque o sino três vezes.
+%s é vendida um décimo abaixo do que tem dentro. Compre 5 ações e toque o sino duas vezes: alguém está prestes a comprar a empresa de fachada inteira pelo valor cheio.
+A notícia da estrada diz que %s vai subir. Compre 5 ações no boato, toque o sino, venda quando a notícia sair e toque mais uma vez.
+Aqui a sua reputação com o Cartel Bondebico é %s, então a comissão do Corretor é um quinto menor. Compre 9 ações de %s e leia a comissão antes de confirmar: sem essa reputação seriam 9 fichas. Depois toque o sino.
+Mrglcoin pode dobrar, ou o promotor pode sumir hoje à noite. Compre um pouco, mas deixe pelo menos metade das suas fichas de fora, e toque o sino três vezes. Termine valendo pelo menos 500 fichas: quem perde metade precisa dobrar o que sobrou para voltar.
+Lições: %d de %d concluídas. Escolha uma e jogue.
+Concluída: %s.
+O Cartel Bondebico toma nota: +%d de reputação.
+Desta vez não: leia a tarefa de novo e tente outra vez.
+Todos os sinos tocaram: faça suas últimas operações e feche a lição.
+%d de %d sinos tocados
 %d%% de vender
 Vende com certeza (%d%%)
 Isso se vende sozinho (%d%%)
@@ -2183,9 +2235,13 @@ os depósitos custam mais do que rende
 o resto ainda pode estar à venda
 O Corretor
 Mercado
+Suas bolsas estão com o controle. Aperte o direcional: ele guarda as bolsas e o Mercado volta a ouvir seus botões.
+Suas bolsas estão abertas por cima do Mercado. O direcional guarda as bolsas.
+Suas bolsas estão com o controle. B fecha as bolsas, e o Mercado volta a ouvir seus botões.
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
 Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
+Esmaecido: os livros da casa antes de você chegar. Depois, um preço a cada sino.
 Um preço a cada sino: verde em alta, vermelho em baixa
 Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 30 dias, o menor do dia: verde sobe, vermelho desce
@@ -2206,9 +2262,6 @@ Você anunciou %d aqui, %d leilões vendidos
 Melhor
 Nenhum preço conhecido: leia a Casa de Leilões primeiro.
 %d voltaram sem vender
-Vender a descoberto
-Recomprar
-Put ao preço de hoje
 Put um décimo abaixo
 Cada put custa
 Pode vender a
@@ -2225,6 +2278,8 @@ Você recebe o preço de hoje, menos a comissão.
 Você vende agora ações emprestadas e precisa recomprá-las depois. Se o preço subir, não há limite para o que você pode perder; o Corretor as recompra para você se a perda chegar perto do que você reservou.
 Você recompra as ações que deve. O que você reservou volta para você.
 Por %d sinos você pode vender %d ações a %s cada, seja qual for o preço então. O máximo que você pode perder é o que paga agora.
+Jogue, ou encontre no quadro de verdade, e o Corretor diz o que ela ensina.
+A tarefa: %s
 Sua conta
 %s (%s) desde o sino anterior
 Seu valor sino a sino começa com este.
@@ -2234,6 +2289,7 @@ A descoberto
 Em puts, se usadas agora
 Desde o começo: você %s, o mercado todo %s
 Semanas fechadas à frente do fundo Skyborne: %d de %d
+Você terminou valendo %s.
 Cartel Bondebico
 Venda a descoberto e puts estão liberadas para você.
 O próximo sino pode tocar em %d min, quando você ler a casa de leilões.
@@ -2245,6 +2301,8 @@ Você tem %d, pagou %s, valem %s agora.
 Você está vendido em %d, reservou %s; recomprar agora: %s.
 O Corretor: pergunte o que há por trás. Aqui, nada além de um murloc.
 Seu valor a cada sino: verde em alta, vermelho em baixa
+Concluída
+Não jogada
 %d ações, pagas %s
 A descoberto: %s
 %d ações devidas, %s reservados
@@ -2256,8 +2314,12 @@ Confirmar: %s
 Quantas
 Tipo de operação
 Negociando %s: escolha o tipo de operação e quantas, depois confirme.
-Usar a put
+Jogar
 Casas
+Jogar de novo
+Usar a put
+Fechar a lição
+Tocar o sino
 Lições
 Nada nas suas bolsas para vender aqui.
 Hoje nada vende melhor aqui que num vendedor; %d talvez, com paciência.
@@ -2292,8 +2354,8 @@ Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
 Suas vendas, o melhor primeiro: %d de %d vendem bem.
 Cerca de %s ganhos ao todo.
 Anunciar %s: escolha preço, quantidade e duração; A anuncia.
+Um quadro de treino: nada aqui mexe na sua conta de verdade.
 Só dinheiro de brincadeira: fichas não compram nada fora deste quadro.
-Ainda sem lições: elas vêm conforme você negocia.
 Nada anunciado daqui ainda.
 Nenhum leilão seu está ativo, e você não tem lances.
 Venda rápida
@@ -2370,6 +2432,7 @@ Tirar favorito
 Pôr nos favoritos
 %s: não está mais marcado para a casa de leilões
 %s: marcado para vender na casa de leilões
+Aqui só dá para comprar.
 Não é possível postar na Casa de Leilões deste cliente a partir daqui.
 Postado %d por %s.
 Mercado na casa de leilões: abrir / fechar
@@ -2385,6 +2448,8 @@ Mercado: fita de preços
 uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita
 Mercado: a Bolsa
 uma página do Mercado com um jogo de bolsa jogado com fichas, nunca ouro: ações de nove casas comerciais cujos preços seguem os produtos que você lê na casa de leilões, as empresas de fachada da sala dos fundos goblin (negociadas em Angra do Butim, Geringontzan e Visteterna), a moeda de um murloc, venda a descoberto e puts, e as lições do Corretor sobre negócios. O quadro se move no máximo a cada duas horas, quando você lê a casa de leilões; desligado: nenhuma página assim
+Mercado: o direcional guarda suas bolsas
+o jogo abre suas bolsas junto com a casa de leilões, por cima do Mercado, e enquanto estão abertas elas ficam com alguns dos seus botões; ligado: seu primeiro toque no direcional dentro do Mercado fecha as bolsas, pelo botão de fechar das próprias bolsas; desligado: elas ficam até você fechar
 abrir ou fechar o Mercado (uma aba da casa de leilões)
 qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar

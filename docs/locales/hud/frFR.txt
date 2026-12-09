@@ -182,10 +182,6 @@ Vendre %d objets ?\n\n%s
 Vendre
 Le déplacement rapide fonctionne chez un marchand (vente), un banquier (dépôt, retrait), lors d'un échange ou à la boîte aux lettres.
 Pointez d'abord un objet.
-%s: conservé, jamais vendu
-%s: banque, déposé sur demande (jamais vendu)
-%s: sans marque
-%s: camelote, vendu avec le reste
 Déplacement rapide: vendre, déposer, échanger ou envoyer par courrier l'objet que vous visez
 Marquer l'objet: camelote / conservé / banque / sans marque
 Déposer : mettre en banque ce qu'elle contient déjà, et ce que vous avez marqué pour elle
@@ -241,6 +237,9 @@ Inventaire
 et %d de plus
 Total
 La banque de ce client ne peut pas être triée d'ici.
+votre sac à dos
+le sac %d
+Le jeu laisse %s hors du tri, ses trous restent donc. Pour le trier aussi : pointez son icône dans vos sacs, appuyez sur Y et décochez Ignorer ce sac : Nettoyage.
 Ce client n'a pas de tri des sacs.
 Banque triée.
 Banque triée. Appuyez à nouveau pour trier vos sacs.
@@ -341,6 +340,7 @@ dans votre ensemble d'équipement %s
 dans l'un de vos ensembles d'équipement
 vaut %s à l'hôtel des ventes
 plus que ce qu'il vaut à porter
+vous l'avez marqué comme favori
 vous avez choisi de le garder
 marqué par vous pour l'hôtel des ventes
 votre seul outil de ce type
@@ -444,13 +444,9 @@ Niveau requis
 Pile jusqu'à
 ID de l'objet
 pas encore vu
-camelote
-conservé
-banque
-Votre marque
+Votre règle
 Détails de l'objet: tout sur l'objet que vous visez
 affiche tout sur l'objet que vous visez (ou celui indiqué): prix, qui le possède, votre marque
-sans marque
 Cet objet a changé : pointez-le à nouveau.
 Le jeu a gardé %s: détruisez-le depuis ses propres sacs.
 %s détruit.
@@ -459,16 +455,33 @@ Cet objet permet de commencer une quête.
 C'est un objet de quête.
 Détruire %s ?
 C'est irréversible.
-Détails de l'objet
+Retirer le favori
+Favori
+Retirer jamais camelote
+Jamais camelote
+Retirer toujours camelote
+Toujours camelote
 Retour
+Favori : conservé et étoilé. Jamais camelote : jamais vendu. Toujours camelote : vendu chez le prochain marchand.
+Détails de l'objet
+Retirer pour la banque
+Pour la banque
 Essayer
-Changer la marque
+Règles
 Plus
 Pas en combat.
 Actions d'objet : essayer, marquer, voir les détails ou détruire l'objet pointé
 Maintenir R3 sur un objet pour ses actions
 quand vos sacs ou la banque sont ouverts, maintenir le stick droit sur un objet demande quoi en faire : l'essayer, le marquer, voir ses détails ou le détruire. Une brève pression trie ou déplace toujours, et les sacs et le menu d'objet du jeu restent tels quels
 demande quoi faire de l'objet pointé : essayer, marquer, détails, détruire
+aucune règle
+%s : favori, conservé et étoilé sur son emplacement
+%s: conservé, jamais vendu
+%s: camelote, vendu avec le reste
+%s: banque, déposé sur demande (jamais vendu)
+%s: sans marque
+Marques de type sur vos emplacements de sac
+un petit coin sur chaque objet des sacs et de la banque du jeu, coloré selon son type : équipement bleu, consommables vert, artisanat ambre, objets de quête or, camelote gris. Un de vos favoris reçoit une étoile dorée, et un objet que vous avez mis en toujours camelote une pièce, pour voir d'un coup d'œil ce qui reste et ce qui part
 Le jeu a gardé vos fragments d'âme : détruisez-les depuis ses propres sacs.
 Le jeu ne détruit un fragment d'âme que si vous appuyez vous-même : attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
 Fragments d'âme en trop détruits : %d
@@ -1198,7 +1211,10 @@ Trier
 %d libres
 Emplacement libre
 En combat, fermez vos sacs avec B.
+camelote
+conservé
 pour la banque
+sans marque
 Aucun emplacement libre.
 %s est sur le curseur : placez-le sur un bouton de votre barre manette.
 Acheter un emplacement de sac de banque pour %s ?
@@ -2133,6 +2149,7 @@ Vous n'en détenez aucune part.
 Personne ne prête de Mrglcoin. Personne ne le reverrait jamais.
 Vous n'êtes pas à découvert dessus.
 Personne ne vend de puts sur Mrglcoin.
+La leçon est terminée : rejouez-la ou revenez aux leçons.
 L'arrière-boutique ne traite qu'à Baie-du-Butin, Gadgetzan et Long-Guet.
 Le tableau attend la prochaine cloche : lisez l'hôtel des ventes et elle sonnera.
 Pas assez de jetons : cela coûte %s.
@@ -2154,6 +2171,41 @@ Nouvelle leçon : %s, dans Leçons.
 Pas encore de prix : lisez tous les prix et le tableau s'ouvre.
 Valeur %s : vous %s, tout le marché %s depuis vos débuts.
 %s à dépenser
+Choisissez %s et achetez-en une part. Sonnez ensuite la cloche trois fois et regardez chaque maison bouger comme ses marchandises.
+%s et %s négocient le même minerai. Achetez 4 parts de chacune, sonnez la cloche quatre fois et voyez laquelle des deux oscille le plus.
+Répartissez vos mille jetons sur au moins trois de ces maisons, puis sonnez la cloche trois fois. Une maison passe une très mauvaise journée : terminez avec une valeur d'au moins 930 jetons.
+Achetez 5 parts de %s et gardez-les pendant que la cloche sonne quatre fois. Chaque opération paie sa commission au Courtier : ne faites donc pas plus de deux opérations et terminez avec une valeur de plus de 1000 jetons.
+%s vient de bondir de 15 %% en une cloche. Un prix qui a bondi retombe souvent un peu. Laissez-la, achetez %s ou rien, et sonnez la cloche trois fois.
+%s a pris 12 %% sur 2 marchandises ; %s a pris 3 %% sur 30. Un mouvement sur peu de marchandises vous en dit moins. Achetez celle qui vous inspire confiance, sonnez la cloche trois fois et terminez avec une valeur de plus de 1000 jetons.
+Achetez 9 parts de %s. Ici, chaque cloche vaut deux semaines, et la maison vous paie à chacune. Achetez une part de plus chaque fois que les versements atteignent son prix, et détenez-en au moins 11 après six cloches.
+Six cloches. %s détient un peu de tout et monte lentement, tandis que les maisons font des bonds. Le détenir, c'est le score à battre : terminez avec une valeur d'au moins 1030 jetons.
+Le Mrglcoin ne suit aucune marchandise : il vaut ce que paie le prochain acheteur. Achetez 9 pièces, pas une de plus, sonnez la cloche cinq fois et voyez ce qu'elles valent à la fin.
+Le Mrglcoin grimpe. Achetez 10 pièces et vendez-les avant que son promoteur ne parte avec l'argent : aucune cloche ne vous prévient. Terminez avec une valeur d'au moins 1000 jetons.
+%s baisse. Vendez 4 parts à découvert : ouvrez l'opération et changez son type en %s. Sonnez la cloche trois fois, puis rachetez-les avec %s et gardez la différence.
+Vendre à découvert
+Racheter
+Vendez 4 parts de %s à découvert (%s), puis sonnez la cloche trois fois. Le prix monte contre vous : rachetez tôt, ou regardez ce que fait le Courtier quand ce que vous avez mis de côté ne suffit plus.
+Vous êtes à découvert de 4 parts de %s, et un bruit de la route annonce une hausse. Tout vendeur à découvert doit racheter, et ces rachats font encore monter le prix. Rachetez les vôtres avant qu'il ne s'envole : terminez avec une valeur d'au moins 940 jetons.
+Vous détenez 5 parts de %s, et un bruit de la route annonce des ennuis. Assurez-les : ouvrez l'opération, changez son type en %s et prenez-en 5. Sonnez la cloche trois fois et voyez ce que vaut alors le put.
+Put au prix du jour
+Achetez un put sur 5 parts de %s avant la première cloche : ouvrez l'opération et changez son type en %s. Sonnez la cloche six fois. Le prix ne passe jamais dessous : comptez ses cloches qui s'épuisent.
+Vous détenez 3 parts de chacune de trois maisons. Sonnez la cloche quatre fois et ne vendez rien, quoi que fasse le tableau : une chute ne devient une perte que si vous vendez dedans.
+%s a doublé en cinq cloches, et vous détenez 4 parts achetées à 100. Personne ne sonne de cloche au sommet. Vendez-les tant que d'autres achètent encore : terminez avec une valeur d'au moins 950 jetons.
+Vous détenez 5 parts de %s. Sonnez la cloche trois fois et ne faites aucune opération. Sur le vrai tableau, une cloche sonne au plus une fois toutes les deux heures, quand vous lisez l'hôtel des ventes : un coup d'œil par jour rapporte donc autant que regarder toute la journée.
+Achetez 4 parts de %s et 4 de %s, puis sonnez la cloche quatre fois ; chacune vaut quatre jours. Une maison vous verse des jetons, l'autre prend de la valeur. Additionnez les deux à la fin.
+%s a perdu 8 %% à la dernière cloche. Une maison de l'Alliance rachète souvent ses propres parts après une forte chute. Achetez 5 parts et sonnez la cloche deux fois.
+%s détient des parts de %s et de %s, et se vend pourtant 15 %% sous leur valeur. Achetez 5 parts et sonnez la cloche trois fois : regardez l'écart se refermer.
+Les gardes ont fait une descente chez %s, et son prix a chuté d'un quart alors que son contenu n'a pas changé. La peur passe. Achetez 5 parts et sonnez la cloche trois fois.
+%s se vend un dixième sous ce qu'elle détient. Achetez 5 parts et sonnez la cloche deux fois : quelqu'un s'apprête à racheter toute la société écran à sa pleine valeur.
+Un bruit de la route annonce que %s va monter. Achetez 5 parts sur la rumeur, sonnez la cloche, vendez-les quand la nouvelle est sortie, et sonnez-la encore une fois.
+Ici, votre réputation auprès du cartel Gentepression est %s : la commission du Courtier est donc réduite d'un cinquième. Achetez 9 parts de %s et lisez la commission avant de confirmer : sans cette réputation, elle serait de 9 jetons. Sonnez ensuite la cloche.
+Le Mrglcoin peut doubler, ou son promoteur peut partir cette nuit. Achetez-en, mais gardez au moins la moitié de vos jetons en dehors, et sonnez la cloche trois fois. Terminez avec une valeur d'au moins 500 jetons : qui perd la moitié doit doubler ce qui reste pour revenir.
+Leçons : %d sur %d réussies. Choisissez-en une et jouez-la.
+Réussie : %s.
+Le cartel Gentepression en prend note : +%d de réputation.
+Pas cette fois : relisez la tâche et réessayez.
+Toutes les cloches ont sonné : faites vos dernières opérations, puis clôturez la leçon.
+%d cloches sonnées sur %d
 %d%% de chances de vendre
 Ça part à coup sûr (%d%%)
 Ça se vend tout seul (%d%%)
@@ -2183,9 +2235,13 @@ les dépôts coûtent plus que ce que ça rapporte
 le reste est peut-être encore en vente
 Le Courtier
 Marché
+Vos sacs ont la manette. Appuyez sur la croix : elle les range et le Marché entend de nouveau vos boutons.
+Vos sacs sont ouverts par-dessus le Marché. La croix les range.
+Vos sacs ont la manette. B les ferme, et le Marché entend de nouveau vos boutons.
 chaque pièce comptée, l'ami
 Rien dans vos sacs ne peut être vendu ici.
 Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.
+En pâle : les livres de la maison avant votre arrivée. Ensuite, un prix à chaque cloche.
 Un prix à chaque cloche : vert en hausse, rouge en baisse
 Une bougie par visite : vert clôturé plus haut, rouge plus bas
 30 jours, le plus bas du jour : vert en hausse, rouge en baisse
@@ -2206,9 +2262,6 @@ Vous avez mis %d en vente ici, %d enchères vendues
 Idéal
 Aucun prix connu : lisez d'abord l'hôtel des ventes.
 %d revenus invendus
-Vendre à découvert
-Racheter
-Put au prix du jour
 Put un dixième en dessous
 Chaque put coûte
 Vendre à
@@ -2225,6 +2278,8 @@ Vous recevez le prix du jour, moins la commission.
 Vous vendez maintenant des parts empruntées et devez les racheter plus tard. Si le prix monte, vos pertes n'ont pas de limite ; le Courtier les rachète pour vous si votre perte approche ce que vous avez mis de côté.
 Vous rachetez les parts que vous devez. Ce que vous avez mis de côté vous revient.
 Pendant %d cloches, vous pouvez vendre %d parts à %s l'unité, quel que soit alors le prix. Vous ne pouvez pas perdre plus que ce que vous payez maintenant.
+Jouez-la, ou rencontrez-la sur le vrai tableau, et le Courtier dira ce qu'elle enseigne.
+La tâche : %s
 Votre compte
 %s (%s) depuis la cloche précédente
 Votre valeur cloche après cloche commence avec celle-ci.
@@ -2234,6 +2289,7 @@ En ventes à découvert
 En puts, si utilisés maintenant
 Depuis vos débuts : vous %s, tout le marché %s
 Semaines terminées devant le fonds Skyborne : %d sur %d
+Vous avez terminé avec une valeur de %s.
 Cartel Gentepression
 La vente à découvert et les puts vous sont ouverts.
 La prochaine cloche peut sonner dans %d min, quand vous lirez l'hôtel des ventes.
@@ -2245,6 +2301,8 @@ Vous en détenez %d, payées %s, valant %s maintenant.
 Vous êtes à découvert de %d, %s mis de côté ; rachat maintenant : %s.
 Le Courtier : demandez ce qu'il y a derrière. Ici, rien qu'un murloc.
 Votre valeur à chaque cloche : vert en hausse, rouge en baisse
+Réussie
+Pas encore jouée
 %d parts, payées %s
 À découvert : %s
 %d parts dues, %s mis de côté
@@ -2256,8 +2314,12 @@ Confirmer : %s
 Combien
 Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
-Exercer le put
+Jouer
 Maisons
+Rejouer
+Exercer le put
+Clôturer la leçon
+Sonner la cloche
 Leçons
 Rien dans vos sacs à vendre ici.
 Rien ne se vend mieux ici que chez un marchand aujourd'hui ; %d peut-être, avec de la patience.
@@ -2292,8 +2354,8 @@ Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.
 Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.
 Environ %s gagnés en tout.
 Mise en vente de %s : choisissez le prix, la quantité et la durée ; A la met en vente.
+Un tableau d'entraînement : rien ici ne touche à votre vrai compte.
 Argent fictif uniquement : les jetons n'achètent rien hors de ce tableau.
-Pas encore de leçons : elles viennent à mesure que vous échangez.
 Rien mis en vente d'ici pour l'instant.
 Aucune de vos enchères n'est en vente, et vous n'avez aucune offre.
 Vente rapide
@@ -2370,6 +2432,7 @@ Retirer des favoris
 Ajouter aux favoris
 %s: n'est plus marqué pour l'hôtel des ventes
 %s: marqué à vendre à l'hôtel des ventes
+Seul l'achat est possible ici.
 Ce client ne permet pas de poster à l'hôtel des ventes depuis ici.
 %d posté pour %s.
 Marché à l'hôtel des ventes : ouvrir / fermer
@@ -2385,6 +2448,8 @@ Marché : bandeau des cours
 un bandeau en bas du Marché : où sont allés les prix depuis votre avant-dernière visite, vert en hausse et rouge en baisse, pour ce que vous portez et avez vendu et pour les marchés animés qui ont le plus bougé ; désactivé : pas de bandeau
 Marché : la Bourse
 une page du Marché avec un jeu de bourse joué avec des jetons, jamais de l'or : des parts de neuf maisons de commerce dont les prix suivent les marchandises que vous lisez à l'hôtel des ventes, les sociétés écrans de l'arrière-boutique gobeline (négociées à Baie-du-Butin, Gadgetzan et Long-Guet), la pièce d'un murloc, la vente à découvert et les options de vente (puts), et les leçons du Courtier sur le commerce. Le tableau bouge au plus toutes les deux heures, quand vous lisez l'hôtel des ventes ; désactivé : pas de page de ce genre
+Marché : la croix range vos sacs
+le jeu ouvre vos sacs avec l'hôtel des ventes, par-dessus le Marché, et tant qu'ils sont ouverts ils prennent certains de vos boutons ; activé : votre premier appui sur la croix dans le Marché les ferme, par le bouton de fermeture des sacs eux-mêmes ; désactivé : ils restent jusqu'à ce que vous les fermiez
 ouvrir ou fermer le Marché (un onglet de l'hôtel des ventes)
 quel hôtel des ventes a ce client (pour le dépannage)
 récolter

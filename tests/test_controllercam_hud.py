@@ -3318,13 +3318,20 @@ class Vendor(SellWhenUnsure, unittest.TestCase):
         e.g.ControllerCamHUD_MarkItem()
         self.assertTrue(e.db.sell.keep[4])
         self.assertIsNone(e.db.sell.junk[4])
+        e.g.ControllerCamHUD_MarkItem()                              # a favourite: kept as well
+        self.assertTrue(e.db.sell.fav[4])
+        self.assertTrue(e.db.sell.keep[4])
+        self.assertIn("Linen Cloth: favourite", self.said(e))
+        faved = e.mock.serialize(e.g.ControllerCamHUDDB)
         e.g.ControllerCamHUD_MarkItem()
         self.assertTrue(e.db.sell.bank[4])
         self.assertIsNone(e.db.sell.keep[4])
+        self.assertIsNone(e.db.sell.fav[4])
         e.g.ControllerCamHUD_MarkItem()
         self.assertIsNone(e.db.sell.bank[4])
         e2 = Env(db=saved)
         self.assertTrue(e2.db.sell.junk[4])
+        self.assertTrue(Env(db=faved).db.sell.fav[4])                # (kept by the account across a reload)
         e3 = Env(db="{ v = 2, sell = { auto = 'yes', junk = { [5] = 'x', bad = true, [6] = true }, keep = 3 } }")
         self.assertFalse(e3.db.sell.auto)
         self.assertEqual(sorted(e3.db.sell.junk.keys()), [6])
@@ -4593,6 +4600,142 @@ class CastBars(unittest.TestCase):
         self.assertLess(cb.frame.alpha, 1)
         cb = self.cast(e, 1)                                         # when the next one begins: whole again
         self.assertEqual(cb.frame.alpha, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_game_plays_the_drops_behind_the_count(self):
+        e = Env()
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        cb = self.chain(e, 25)
+        rain = cb.rain
+        e.update(2, 0.05)
+        self.assertTrue(rain.native)
+        self.assertEqual(len(list(rain.live.values())), 0)           # none of the HUD's own:
+        drops = list(rain.ring.values())
+        self.assertGreater(len(drops), 5)                            # the game's, used again and again
+        self.assertLessEqual(len(drops), e.ns.FX.MOST)
+        drop = drops[0]
+        self.assertTrue(e.same(drop.parent, cb.frame.comboBox))      # the count's own pieces
+        self.assertEqual((drop.alpha, drop.drawn), (0, 0))           # unseen at rest
+        self.assertEqual(list(drop.vcolor.values())[:3], list(cb.color.values())[:3])    # in the spell's colour
+        go = [a for a in drop.groups[1].anims.values() if a.kind == "Translation"][0]
+        self.assertGreater(abs(go.dy), 20)                           # through the count
+        up, down = drop.groups[2].anims[1], drop.groups[2].anims[2]
+        self.assertAlmostEqual(up.duration * 4, down.duration)       # up over a fifth of its way, then down
+        self.assertGreater(drop.groups[1].plays, 1)
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        calls = [count(drop, name) for name in ("SetAlpha", "SetVertexColor", "Hide", "ClearAllPoints")]
+        e.update(1, 0.05)
+        self.assertEqual([c[1] for c in calls], [0, 0, 0, 0])
+        e.mock.units.player.cast = None
+        e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")          # the chain is over: so is the show
+        plays = sum(t.groups[1].plays for t in rain.ring.values())
+        e.update(1.5, 0.05)
+        self.assertEqual(sum(t.groups[1].plays for t in rain.ring.values()), plays)
+        self.assertFalse(rain.Up(rain, e.mock.time))
+        self.assertEqual(e.errors(), [])
+
+    def lose(self, e, kind="SCHOOL_INTERRUPT"):
+        e.g.C_LossOfControl = e.lua.table(GetActiveLossOfControlData=lambda i: e.lua.table(locType=kind))
+        e.mock.fire("LOSS_OF_CONTROL_ADDED", 1)
+
+    def drop(self, e):
+        e.mock.units.player.cast = None
+        e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")
+
+    def test_a_cast_you_drop_only_turns_red(self):
+        e = Env()
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        cb = self.cast(e)
+        self.drop(e)                                                 # you moved: nobody did this to you
+        self.assertEqual(cb.frame.label.text, "Interrupted")
+        self.assertEqual(e.color(cb.bar), e.theme("danger"))
+        self.assertEqual((cb.hits.n, cb.bar.struck.alpha), (0, 0))
+        self.assertIsNone(cb.bar.groups)                             # not shoved,
+        self.assertIsNone(cb.kick)
+        e.update(0.6)                                                # and a stun long after is not about that cast
+        self.lose(e, "STUN")
+        self.assertEqual(cb.hits.n, 0)
+        cb = self.cast(e)
+        self.lose(e, "ROOT")                                         # a root takes no cast from anyone
+        self.drop(e)
+        self.assertEqual(cb.hits.n, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_cast_taken_from_you_strikes_the_bar(self):
+        # a kick, a stun, a silence: the game lists what took your control a moment before or after the cast
+        # fails, and then the bar is struck
+        e = Env()
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        cb = self.cast(e)
+        bar = cb.bar
+        self.lose(e)
+        self.assertEqual(cb.hits.n, 0)                               # (nothing yet: the cast still stands)
+        self.drop(e)
+        self.assertEqual(cb.hits.n, 1)
+        self.assertEqual(cb.frame.label.text, "Interrupted")
+        shove = bar.groups[1]                                        # shoved hard to one side and let back,
+        out, back = shove.anims[1], shove.anims[2]
+        self.assertEqual((abs(out.dx), out.dy, out.duration), (cb.SHOVE, -3, cb.SHOVE_OUT))
+        self.assertEqual((back.dx, back.dy), (-out.dx, 3))
+        self.assertAlmostEqual(out.duration + back.duration, cb.SHOVE_TIME)
+        self.assertEqual(shove.plays, 1)
+        self.assertEqual(cb.kick.amp, 3)                             # shuddering on its way,
+        flare = bar.struck.groups[1]                                 # under a hard red flare,
+        self.assertEqual((flare.plays, flare.anims[1].to), (1, 0.9))
+        self.assertEqual(list(bar.struck.vcolor.values())[:3], list(e.theme("danger"))[:3])
+        ring = {a.kind: a for a in bar.shock.groups[1].anims.values()}       # a ring bursting from it,
+        self.assertEqual((ring["Scale"]["from"], ring["Scale"].to, bar.shock.groups[1].plays), (0.4, 1.6, 1))
+        slam = cb.frame.label.groups[1].anims[1]                     # and the word slammed down on it
+        self.assertEqual((slam.kind, slam["from"], slam.to), ("Scale", 1.6, 1))
+        self.assertEqual(list(bar.points[1].values())[3:] != [0, 0], bool(cb.jolt))
+        e.update(0.3)
+        self.assertEqual(list(bar.points[1].values())[3:], [0, 0])   # it ends on its place
+        e.update(0.5)
+        self.assertFalse(cb.frame.shown)
+        cb = self.cast(e)                                            # the other way round: failed, then listed
+        self.drop(e)
+        e.update(0.1)
+        self.assertEqual(cb.hits.n, 1)
+        self.lose(e, "STUN")
+        self.assertEqual((cb.hits.n, shove.plays), (2, 2))
+        e.update(1)
+        e.db.effects = 2                                             # Subtle: the flare only
+        cb = self.cast(e)
+        self.lose(e, "SILENCE")
+        self.drop(e)
+        self.assertEqual((cb.hits.n, flare.plays, shove.plays), (3, 3, 2))
+        e.update(1)
+        e.db.effects = 1
+        e.db.reduceMotion = True                                     # Reduce animations: the flare, nothing moves
+        e.update(0.05)
+        cb = self.cast(e)
+        self.lose(e)
+        self.drop(e)
+        self.assertEqual((cb.hits.n, flare.plays, shove.plays), (4, 4, 2))
+        self.assertIsNone(cb.kick)
+        line = list(cb.Describe().values())[0]
+        self.assertIn("a cast taken from you: 4 times", line)
+        self.assertIn("SCHOOL_INTERRUPT 2", line)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_struck_bar_without_the_games_animations_still_shudders(self):
+        e = Env()
+        cb = self.cast(e)
+        self.lose(e, e.mock.secret())                                # (what kind it was is kept secret: struck all the same)
+        self.drop(e)
+        self.assertEqual(cb.hits.n, 1)
+        self.assertIsNone(cb.bar.groups)
+        self.assertEqual(cb.kick.amp, cb.SHOVE * 0.6)                # all of it a shudder
+        e.update(0.1)
+        self.assertNotEqual(list(cb.bar.points[1].values())[3:], [0, 0])
+        self.assertGreater(cb.bar.struck.alpha, 0)                   # and the flare is the HUD's own
+        e.update(0.4)
+        self.assertEqual(list(cb.bar.points[1].values())[3:], [0, 0])
+        self.assertEqual(cb.bar.struck.alpha, 0)
+        self.assertIn("kept secret 1", list(cb.Describe().values())[0])
         self.assertEqual(e.errors(), [])
 
 
@@ -12217,6 +12360,277 @@ class Motion(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class GameAnimations(unittest.TestCase):
+    """Effects the game animates for us (Effects.lua): particles and the one-shots, on the game's animation
+    groups where the client has them, from Lua where it has not."""
+
+    def native(self, e, kinds=True):
+        e.mock.animations = kinds
+        e.ns.FX.Forget()
+        return e.ns.FX
+
+    def emitter(self, e, turns=True):
+        host = e.g.CreateFrame("Frame")
+        em = e.ns.FX.Emitter(host, "BACKGROUND", "ADD")
+        s = em.shot
+        s.tex, s.anchor, s.w, s.h = "flame", host, 10, 13
+        s.x, s.y, s.dx, s.dy, s.life = 5, 2, 3, 30, 0.5
+        s.shrink, s.peak, s.swell, s.gone, s.soft = 0.5, 0.8, 0.4, 0.9, True
+        s.c1 = e.lua.table_from([1, 0.8, 0.4])
+        s.c2 = e.lua.table_from([1, 0.3, 0.1]) if turns else None
+        return em, host
+
+    def emit(self, e, em):
+        t = em.Piece(em, e.mock.time)
+        em.Emit(em, t, e.mock.time)
+        return t
+
+    def by_kind(self, group):
+        return {a.kind: a for a in group.anims.values()}
+
+    def test_a_particle_is_handed_to_the_game_and_then_costs_nothing(self):
+        e = Env()
+        self.native(e)
+        em, host = self.emitter(e)
+        t = self.emit(e, em)
+        self.assertTrue(em.native)
+        self.assertTrue(e.same(t.parent, host))
+        self.assertEqual((t.texture, t.width, t.height, t.alpha), ("flame", 10, 13, 0))      # it rests unseen
+        self.assertEqual(t.points[1][1], "CENTER")
+        self.assertEqual(list(t.points[1].values())[2:], ["BOTTOMLEFT", 5, 2])
+        move, fade = t.groups[1], t.groups[2]
+        a = self.by_kind(move)
+        self.assertEqual(sorted(a), ["Scale", "Translation"])
+        self.assertEqual((a["Translation"].dx, a["Translation"].dy, a["Translation"].duration), (3, 30, 0.5))
+        self.assertEqual((a["Scale"]["from"], a["Scale"].to, a["Scale"].origin, a["Scale"].duration), (1, 0.5, "CENTER", 0.5))
+        self.assertEqual((t.drawn, list(t.vcolor.values())[:3]), (0, [1, 0.8, 0.4]))    # coloured, and still unseen:
+        # the game keeps one strength for a texture, and a colour set on it would make it seen again
+        up, down = fade.anims[1], fade.anims[2]                      # in, then out: in order
+        turn, turned = fade.anims[3], fade.anims[4]                  # gold turning red alongside, and carrying
+        self.assertEqual((turn.kind, turn.order, turned.kind, turned.order), ("VertexColor", 1, "VertexColor", 2))
+        self.assertEqual((turn["from"].g, turn["from"].a, turn.to.a), (0.8, 0, 0.8))     # the same strength as the fade,
+        self.assertAlmostEqual(turn.to.g, 0.8 - 0.5 * 0.4 / 0.9)
+        self.assertEqual((turned["from"].a, turned.to.g, turned.to.a), (0.8, 0.3, 0))    # so either may have the last word
+        self.assertEqual((turn.duration, turned.duration, turn.smoothing, turned.smoothing),
+                         (up.duration, down.duration, "OUT", "IN"))
+        self.assertEqual((up.kind, up.order, up["from"], up.to, up.smoothing), ("Alpha", 1, 0, 0.8, "OUT"))
+        self.assertEqual((down.kind, down.order, down["from"], down.to, down.smoothing), ("Alpha", 2, 0.8, 0, "IN"))
+        self.assertAlmostEqual(up.duration, 0.2)
+        self.assertAlmostEqual(down.duration, 0.25)
+        self.assertEqual((move.plays, fade.plays), (1, 1))
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        calls = [count(t, name) for name in ("SetPoint", "SetSize", "SetVertexColor", "SetAlpha", "SetTexture", "Hide")]
+        for _ in range(8):                                           # while it plays: nothing of ours runs for it
+            e.mock.advance(0.05)
+            em.Tick(em, 0.05, e.mock.time)
+        self.assertEqual([c[1] for c in calls], [0, 0, 0, 0, 0, 0])
+        self.assertTrue(em.Up(em, e.mock.time))
+        e.mock.advance(0.2)
+        self.assertFalse(em.Up(em, e.mock.time))                     # played out
+        self.assertEqual(t.drawn, 0)                                 # and at rest it is not seen
+        setters = [count(a["Translation"], "SetOffset"), count(a["Translation"], "SetDuration"), count(up, "SetToAlpha")]
+        em.shot.x = 40
+        again = self.emit(e, em)                                     # lit again as it was: placed and played,
+        self.assertTrue(e.same(again, t))                            # the same piece,
+        self.assertEqual([c[1] for c in calls], [1, 0, 0, 0, 0, 0])  # one call to place it,
+        self.assertEqual((move.plays, fade.plays), (2, 2))           # two to play it,
+        self.assertEqual([c[1] for c in setters], [0, 0, 0])         # nothing told twice
+        self.assertEqual(move.stops, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_pieces_stand_in_a_ring_that_grows_only_while_it_must(self):
+        e = Env()
+        FX = self.native(e)
+        em, host = self.emitter(e)
+        first = self.emit(e, em)
+        second = self.emit(e, em)                                    # the first is still up: another piece
+        self.assertFalse(e.same(first, second))
+        self.assertEqual(em.Count(em), 2)
+        for _ in range(40):                                          # ten a second, each half a second long
+            e.mock.advance(0.1)
+            self.emit(e, em)
+        self.assertLessEqual(em.Count(em), 8)                        # used again and again
+        self.assertEqual(len(list(em.live.values())), 0)
+        was = em.Count(em)
+        for _ in range(200):                                         # far too many at once: never more than the most
+            self.emit(e, em)
+        self.assertEqual(em.Count(em), FX.MOST)
+        self.assertGreater(first.groups[1].stops, 0)                 # (one still playing is stopped and played anew)
+        em.Clear(em)                                                 # gone at once: what plays is stopped
+        self.assertFalse(em.Up(em, e.mock.time))
+        self.assertFalse(any(t.groups[1].playing or t.groups[2].playing for t in em.ring.values()))
+        self.assertFalse(any(t.shown for t in em.ring.values()))     # and every piece is put away
+        self.assertGreater(was, 0)
+        again = self.emit(e, em)                                     # lit again: out it comes
+        self.assertTrue(again.shown)
+        self.assertEqual(sum(1 for t in em.ring.values() if t.shown), 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_where_the_game_cannot_turn_a_colour_the_hud_does_only_that(self):
+        e = Env()
+        FX = self.native(e, e.lua.table(Alpha=True, Translation=True, Scale=True))
+        em, host = self.emitter(e)
+        t = self.emit(e, em)
+        self.assertTrue(em.native)
+        self.assertEqual((FX.Ask().groups, FX.Ask().color), (True, False))
+        self.assertEqual(sorted(self.by_kind(t.groups[1])), ["Scale", "Translation"])
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        placed = count(t, "SetPoint")
+        e.mock.advance(0.25)
+        em.Tick(em, 0.05, e.mock.time)                               # halfway: halfway from gold to red
+        self.assertAlmostEqual(t.vcolor[2], 0.55)
+        self.assertEqual((t.vcolor[4], placed[1]), (1, 0))
+        self.assertEqual(t.drawn, 0)                                 # (the colour never leaves it seen at rest)
+        self.assertIn("colour", FX.Says())
+        plain, _ = self.emitter(e, turns=False)                      # one colour: nothing for the HUD to do
+        self.emit(e, plain)
+        self.assertFalse(plain.tints)
+        self.assertEqual(e.errors(), [])
+
+    def test_without_animation_groups_the_hud_plays_the_particles_itself(self):
+        e = Env()
+        FX = e.ns.FX
+        em, host = self.emitter(e)
+        t = self.emit(e, em)
+        self.assertFalse(em.native)
+        self.assertIn("plays them itself", FX.Says())
+        self.assertEqual(len(list(em.live.values())), 1)
+        self.assertEqual((t.alpha, t.vcolor[4], t.shown), (1, 0, True))      # (its strength in its colour)
+        e.mock.advance(0.1)
+        em.Tick(em, 0.1, e.mock.time)                                # a fifth of its life
+        self.assertEqual(len(list(t.points.values())), 1)
+        self.assertAlmostEqual(t.points[1][4], 5 + 3 * 0.2)          # on its way,
+        self.assertAlmostEqual(t.points[1][5], 2 + 30 * 0.2)
+        self.assertAlmostEqual(t.width, 10 * 0.9)                    # shrinking,
+        self.assertAlmostEqual(t.vcolor[2], 0.8 - 0.5 * 0.2)         # turning,
+        self.assertTrue(0 < t.vcolor[4] <= 0.8)                      # and up
+        for _ in range(5):
+            e.mock.advance(0.1)
+            em.Tick(em, 0.1, e.mock.time)
+        self.assertFalse(t.shown)                                    # over: put away for the next
+        self.assertEqual((len(list(em.live.values())), len(list(em.pool.values()))), (0, 1))
+        self.assertTrue(e.same(self.emit(e, em), t))
+        e.mock.animations = True                                     # the switch: the game's are left alone
+        FX.NATIVE = False
+        FX.Forget()
+        off, _ = self.emitter(e)
+        self.emit(e, off)
+        self.assertFalse(off.native)
+        self.assertIn("switched off", FX.Says())
+        self.assertEqual(e.errors(), [])
+
+    def test_animations_that_fail_later_fall_back_without_an_error(self):
+        e = Env()
+        FX = self.native(e)
+        em, host = self.emitter(e)
+        first = self.emit(e, em)
+        self.assertTrue(em.native)
+        e.mock.animations = e.lua.table(Alpha=True)                  # the next piece cannot be made
+        t = self.emit(e, em)
+        self.assertFalse(em.native)
+        self.assertFalse(FX.Ask().groups)
+        self.assertEqual(len(list(em.ring.values())), 0)
+        self.assertFalse(first.groups[1].playing)
+        self.assertEqual(len(list(em.live.values())), 1)             # and this one is the HUD's own
+        other, _ = self.emitter(e)
+        self.emit(e, other)
+        self.assertFalse(other.native)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_one_shots_are_the_games_to_play(self):
+        e = Env()
+        FX = self.native(e)
+        host = e.g.CreateFrame("Frame")
+        light = host.CreateTexture(host)
+        FX.Flash(light, 0.9, 0.05, 0.3)                              # a light that comes up and dies
+        g = light.groups[1]
+        up, down = g.anims[1], g.anims[2]
+        self.assertEqual((up.order, up["from"], up.to, up.duration), (1, 0, 0.9, 0.05))
+        self.assertEqual((down.order, down["from"], down.to, down.duration), (2, 0.9, 0, 0.3))
+        self.assertEqual((g.plays, light.alpha, light.shown), (1, 0, True))
+        FX.Flash(light, 0.5)
+        self.assertEqual((len(list(light.groups.values())), g.plays, up.to), (1, 2, 0.5))    # built once
+        ring = host.CreateTexture(host)
+        FX.Ring(ring, 0.5, 2, 0.4, 0.8)                              # a ring opening out
+        a = self.by_kind(ring.groups[1])
+        self.assertEqual((a["Scale"]["from"], a["Scale"].to, a["Scale"].duration), (0.5, 2, 0.4))
+        self.assertEqual((a["Alpha"]["from"], a["Alpha"].to, ring.groups[1].plays), (0.8, 0, 1))
+        bar = e.g.CreateFrame("StatusBar")
+        bar.SetPoint(bar, "BOTTOM", host, "BOTTOM", 0, 0)
+        self.assertTrue(FX.Jolt(bar, 6, -2, 0.2))                    # a kick, and back
+        out, back = bar.groups[1].anims[1], bar.groups[1].anims[2]
+        self.assertEqual((out.kind, out.order, out.dx, out.dy), ("Translation", 1, 6, -2))
+        self.assertEqual((back.order, back.dx, back.dy), (2, -6, 2))
+        self.assertAlmostEqual(out.duration + back.duration, 0.2)
+        self.assertEqual(list(bar.points[1].values())[3:], [0, 0])   # where it stands is never touched
+        self.assertTrue(FX.Pop(bar, 1.4, 0.2))                       # landing
+        size = bar.groups[2].anims[1]
+        self.assertEqual((size.kind, size["from"], size.to, size.duration), ("Scale", 1.4, 1, 0.2))
+        glow = host.CreateTexture(host)
+        self.assertTrue(FX.Beat(glow, 0.3, 0.9, 1.2))                # a glow that beats until told to stop
+        beat = glow.groups[1]
+        self.assertEqual((beat.looping, beat.anims[1]["from"], beat.anims[1].to), ("BOUNCE", 0.3, 0.9))
+        self.assertAlmostEqual(beat.anims[1].duration, 0.6)
+        FX.Beat(glow, 0.3, 0.9, 1.2)
+        self.assertEqual((beat.plays, beat.playing), (1, True))      # (beating so already: left to it)
+        FX.Beat(glow, 0.3, 0.9, 0.6)                                 # quicker now
+        self.assertEqual(beat.plays, 2)
+        FX.Still(glow)
+        self.assertEqual((beat.playing, glow.alpha), (False, 0))
+        FX.Jolt(bar, 4, 0)
+        FX.Stop(bar)
+        self.assertFalse(bar.groups[1].playing)
+        self.assertEqual(e.errors(), [])
+
+    def test_reduce_animations_holds_the_one_shots_still(self):
+        e = Env()
+        FX = self.native(e)
+        e.ns.db.reduceMotion = True
+        e.update(0.05)
+        host = e.g.CreateFrame("Frame")
+        bar, glow, ring, light = e.g.CreateFrame("Frame"), host.CreateTexture(host), host.CreateTexture(host), host.CreateTexture(host)
+        self.assertFalse(FX.Jolt(bar, 6, 0))                         # nothing is kicked,
+        self.assertFalse(FX.Pop(bar, 1.4))                           # nothing bounces,
+        self.assertIsNone(bar.groups)
+        self.assertFalse(FX.Beat(glow, 0.3, 0.9))                    # a glow holds steady,
+        self.assertAlmostEqual(glow.alpha, 0.6)
+        FX.Ring(ring, 0.5, 2, 0.4, 0.8)                              # a ring does not reach out: it fades
+        self.assertIsNone(ring.groups)
+        self.assertAlmostEqual(ring.alpha, 0.8)
+        e.update(0.2)
+        self.assertTrue(0 < ring.alpha < 0.8)
+        e.update(0.3)
+        self.assertEqual(ring.alpha, 0)
+        FX.Flash(light, 1)                                           # and a flash still flashes (it moves nothing)
+        self.assertEqual(light.groups[1].plays, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_without_animation_groups_the_one_shots_are_plainer(self):
+        e = Env()
+        FX = e.ns.FX
+        host = e.g.CreateFrame("Frame")
+        light, glow, bar = host.CreateTexture(host), host.CreateTexture(host), e.g.CreateFrame("Frame")
+        FX.Flash(light, 0.8, 0.1, 0.3)
+        e.update(0.1)
+        self.assertGreater(light.alpha, 0.5)                         # up,
+        e.update(0.2)
+        self.assertTrue(0 < light.alpha < 0.8)                       # dying,
+        e.update(0.3)
+        self.assertEqual(light.alpha, 0)                             # gone
+        FX.Flash(light, 0.8, 0.1, 0.3)
+        e.update(0.1)
+        FX.Flash(light, 0.8, 0.1, 0.3)                               # again meanwhile: from the start
+        e.update(0.45)
+        self.assertEqual(light.alpha, 0)
+        self.assertFalse(FX.Jolt(bar, 6, 0))
+        self.assertFalse(FX.Pop(bar, 1.4))
+        self.assertFalse(FX.Beat(glow, 0.2, 0.6))
+        self.assertAlmostEqual(glow.alpha, 0.4)
+        FX.Still(glow)
+        self.assertEqual(glow.alpha, 0)
+        self.assertEqual(e.errors(), [])
+
+
 class ServiceIcons(unittest.TestCase):
     def test_vendors_and_smiths_wear_their_icon(self):
         e = Env()
@@ -14725,6 +15139,59 @@ class CooldownCallouts(unittest.TestCase):
         self.assertEqual(e.g.MEASURED, 3)
         self.assertEqual(e.errors(), [])
 
+    def test_in_a_fight_the_game_plays_the_flames_of_every_hidden_row(self):
+        # every hidden buff has a row that burns, seen or not: where the game animates the flames, a frame of
+        # ours does nothing for them
+        e = self.env()
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        S = e.ns.Stacks
+        e.mock.state.combat = True
+        e.g.C_Spell.GetSpellTexture = lambda id: 135000 if id == 1311703 else None
+        e.lua.execute("""
+            local b = CreateFrame("Frame", nil, UIParent)
+            b.Icon = b:CreateTexture()
+            b.buttonInfo = { texture = 1, count = 3 }
+            b:Show()
+            BuffFrame = BuffFrame or CreateFrame("Frame", "BuffFrame", UIParent)
+            BuffFrame.auraFrames = { b }
+        """)
+        info = e.g.BuffFrame.auraFrames[1].buttonInfo
+        info.texture, info.count = e.mock.secret(), e.mock.secret()
+        e.update(1.5)
+        r = [x for x in S.sieve.values() if x.shown][0]
+        fire = r.fire
+        self.assertTrue(fire.burning and fire.em.native)
+        self.assertEqual(len(list(fire.live.values())), 0)           # none of the HUD's own,
+        flames = list(fire.em.ring.values())
+        self.assertGreater(len(flames), 8)                           # the game's, standing in their ring
+        self.assertLessEqual(len(flames), 24)
+        flame = flames[0]
+        self.assertEqual((flame.texture, flame.alpha), (e.ns.media.flame, 0))
+        self.assertTrue(e.same(flame.parent, r.w3))                  # (in the window the game opens on the row)
+        go = [a for a in flame.groups[1].anims.values() if a.kind == "Translation"][0]
+        self.assertTrue(0 < go.dy <= S.FIRE_RISE)                    # rising,
+        turn = [a for a in flame.groups[2].anims.values() if a.kind == "VertexColor"]
+        self.assertEqual((turn[0]["from"].g, turn[1].to.g), (0.86, 0.3))     # gold at the foot, red at the tip
+        self.assertEqual(flame.drawn, 0)
+        count = e.lua.eval("function(t, name) local n, was = { 0 }, t[name]; t[name] = function(...) n[1] = n[1] + 1; if was then return was(...) end end; return n end")
+        calls = [count(flame, name) for name in ("SetSize", "SetVertexColor", "SetAlpha", "Hide", "Show")]
+        told = [count(go, "SetOffset"), count(go, "SetDuration")]
+        placed, plays = count(flame, "SetPoint"), flame.groups[1].plays
+        e.update(2)                                                  # two seconds of the fight
+        self.assertEqual([c[1] for c in calls], [0, 0, 0, 0, 0])
+        self.assertEqual([c[1] for c in told], [0, 0])               # it keeps the rise and the life it was given
+        self.assertEqual(placed[1], flame.groups[1].plays - plays)   # lit: placed, and played
+        self.assertTrue(1 <= placed[1] <= 4)
+        self.assertLessEqual(len(list(fire.em.ring.values())), len(flames) + 1)      # and no more of them
+        self.assertTrue(any("the game's own animations play them" in line for line in S.Describe().values()))
+        self.assertTrue(any(t.groups[1].IsPlaying(t.groups[1]) for t in fire.em.ring.values()))
+        S.Apply(S, False)                                            # switched off: out at once
+        self.assertFalse(fire.burning)
+        self.assertFalse(any(t.groups[1].IsPlaying(t.groups[1]) for t in fire.em.ring.values()))
+        self.assertFalse(any(t.shown for t in fire.em.ring.values()))
+        self.assertEqual(e.errors(), [])
+
 
 class StatValues(unittest.TestCase):
     def env(self, cls, level=60):
@@ -14736,15 +15203,15 @@ class StatValues(unittest.TestCase):
     def test_what_stats_are_worth_by_class(self):
         e = self.env("HUNTER")
         A = e.ns.Stats.Annotate
-        self.assertEqual(plain(A("+10 Agility")), "+10 Agility (+20 RAP, +10 AP, +0.19% crit, +0.38% dodge)")
+        self.assertEqual(plain(A("+10 Agility")), "+10 Agility (+20 RAP, +10 AP, +0.2% crit, +0.4% dodge)")
         self.assertIn("|cffff9a4d+10 AP|r", A("+10 Agility"))           # each value in its own colour
         self.assertIn("|cff8fdc5a+20 RAP|r", A("+10 Agility"))
         self.assertEqual(plain(A("+10 Stamina")), "+10 Stamina (+100 health)")
-        self.assertEqual(plain(A("+10 Intellect")), "+10 Intellect (+150 mana, +0.17% spell crit)")
+        self.assertEqual(plain(A("+10 Intellect")), "+10 Intellect (+150 mana, +0.2% spell crit)")
         self.assertIsNone(A("Equip: Increases your chance to hit by 1%."))
         p = self.env("PALADIN")
         self.assertEqual(plain(p.ns.Stats.Annotate("+10 Strength")), "+10 Strength (+20 AP)")
-        self.assertIn("+0.34% spell crit", p.ns.Stats.Annotate("+10 Intellect"))
+        self.assertIn("+0.3% spell crit", p.ns.Stats.Annotate("+10 Intellect"))
         self.assertIn("+0.5% crit", p.ns.Stats.Annotate("+10 Agility"))
         w = self.env("WARRIOR")
         self.assertIsNone(w.ns.Stats.Annotate("+10 Intellect"))             # no mana: nothing to say
@@ -14764,8 +15231,82 @@ class StatValues(unittest.TestCase):
         e = self.env("PALADIN", level=30)
         self.assertIn("+1% crit", e.ns.Stats.Annotate("+10 Agility"))        # twice the share at level 30
 
+    def inline_tip(self, e):
+        e.lua.execute("""
+            local tip = CreateFrame("GameTooltip", "WornTip", UIParent)
+            local lines = 4
+            tip.NumLines = function() return lines end
+            tip.shows = 0
+            tip.Show = function(self) self.shows = self.shows + 1 end     -- not ours to call
+            tip.AddLine = function() lines = lines + 1 end               -- nor these
+            tip.AddDoubleLine = tip.AddLine
+            for i = 1, 4 do _G["WornTipTextLeft" .. i] = tip:CreateFontString() end
+            WornTipTextLeft1:SetText("Staff of Testing")
+            WornTipTextLeft2:SetText("+20 Intellect")
+            WornTipTextLeft3:SetText("+10 Spirit")
+            WornTipTextLeft4:SetText("Equip: Improves your chance to hit by 1%.")
+            WORN_INLINE = tip
+        """)
+        tip = e.g.WORN_INLINE
+
+        def fill():
+            for fn in e.mock.tipCalls[e.g.Enum.TooltipDataType.Item].values():
+                fn(tip, e.lua.table(id=1))
+            return [plain(list(l.values())[0]) for l in e.ns.Tooltip.AnnexLines(tip).values()]
+        return tip, fill
+
+    def test_the_worth_is_written_into_the_games_own_lines(self):
+        e = self.env("MAGE")
+        tip, fill = self.inline_tip(e)
+        panel = fill()
+        self.assertEqual(plain(e.g.WornTipTextLeft2.text), "+20 Intellect (+300 mana, +0.3% spell crit)")
+        self.assertEqual(plain(e.g.WornTipTextLeft3.text), "+10 Spirit (+6.2 MP5, +2.5 HP5)")
+        self.assertIn("|cff6fa8ff+300 mana|r", e.g.WornTipTextLeft2.text)        # in its colours
+        self.assertEqual(e.g.WornTipTextLeft4.text, "Equip: Improves your chance to hit by 1%.")   # not a stat line
+        self.assertEqual([l for l in panel if "Intellect" in l or "Spirit" in l], [])   # nothing said twice
+        self.assertEqual(list(e.ns.Stats.Marks(tip).values()), [])               # nothing of ours beside it
+        # only the lines the game made: none added, the tooltip not shown again, no new line of the game's
+        self.assertEqual(tip.NumLines(), 4)
+        self.assertEqual(tip.shows, 0)
+        self.assertIsNone(e.g.WornTipTextLeft5)
+        fill()                                                      # the game runs its post-calls again: once only
+        self.assertEqual(plain(e.g.WornTipTextLeft2.text), "+20 Intellect (+300 mana, +0.3% spell crit)")
+        e.g.WornTipTextLeft2.SetText(e.g.WornTipTextLeft2, "+20 Intellect")    # filled again by the game
+        e.cmd("statvalues off")
+        fill()
+        self.assertEqual(e.g.WornTipTextLeft2.text, "+20 Intellect")           # off: the game's line as it wrote it
+        e.update(0.1)
+        self.assertTrue(e.ns.Stats.inline)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tooltip_the_game_did_not_widen_gets_the_worth_beside_its_lines(self):
+        e = self.env("MAGE")
+        tip, fill = self.inline_tip(e)
+        e.lua.execute("""
+            WORN_INLINE.GetRight = function() return 200 end                 -- laid out before we wrote
+            for i = 1, 4 do
+                local line = _G["WornTipTextLeft" .. i]
+                line.GetStringWidth = function(self)
+                    return #((self.text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) * 5
+                end
+                line.GetRight = function(self) return 10 + self:GetStringWidth() end
+            end
+        """)
+        fill()
+        self.assertIn("(+300 mana", plain(e.g.WornTipTextLeft2.text))
+        e.update(0.1)                                               # the next frame: it runs past the edge,
+        self.assertFalse(e.ns.Stats.inline)
+        self.assertEqual(e.g.WornTipTextLeft2.text, "+20 Intellect")           # so the game's words go back
+        marks = [plain(m.text) for m in e.ns.Stats.Marks(tip).values()]
+        self.assertTrue(marks)                                      # and the worth stands beside them
+        self.assertTrue(all(m.startswith("(+") for m in marks))
+        fill()
+        self.assertEqual(e.g.WornTipTextLeft2.text, "+20 Intellect")           # from then on, beside
+        self.assertEqual(e.errors(), [])
+
     def test_the_worth_stands_beside_the_line_as_far_as_it_fits(self):
         e = self.env("HUNTER")
+        e.ns.Stats.inline = False                  # the fallback: beside the game's lines
         e.lua.execute("""
             function Measured(fs)       -- five wide a letter, colour codes not counted
                 fs.GetStringWidth = function(self)
@@ -14793,17 +15334,17 @@ class StatValues(unittest.TestCase):
             return marks, panel
 
         marks, panel = show()
-        self.assertEqual(marks, ["(+100 health)", "(+20 RAP, +10 AP, +0.19% crit, +0.38% dodge)"])
+        self.assertEqual(marks, ["(+100 health)", "(+20 RAP, +10 AP, +0.2% crit, +0.4% dodge)"])
         self.assertEqual([l for l in panel if "Agility" in l or "Stamina" in l], [])    # nothing said twice
         self.assertEqual(e.g.InlineTipTextLeft3.text, "+10 Agility")    # the game's line as the game wrote it
         e.g.InlineTipTextLeft1.SetText(e.g.InlineTipTextLeft1, "x" * 33)   # narrower: 165
         marks, panel = show()
         self.assertEqual(marks, ["(+100 health)", "(+20 RAP, +10 AP)"])   # what matters most, as far as it fits
-        self.assertIn("+10 Agility ... (+0.19% crit, +0.38% dodge)", panel)
+        self.assertIn("+10 Agility ... (+0.2% crit, +0.4% dodge)", panel)
         e.g.InlineTipTextLeft1.SetText(e.g.InlineTipTextLeft1, "x" * 5)    # no room: all of it under the tooltip
         marks, panel = show()
         self.assertEqual(marks, [])
-        self.assertIn("+10 Agility (+20 RAP, +10 AP, +0.19% crit, +0.38% dodge)", panel)
+        self.assertIn("+10 Agility (+20 RAP, +10 AP, +0.2% crit, +0.4% dodge)", panel)
         e.g.InlineTipTextLeft1.SetText(e.g.InlineTipTextLeft1, "x" * 60)
         show()
         e.g.InlineTipTextLeft2.SetText(e.g.InlineTipTextLeft2, "Level 12 Beast")   # the tooltip moved on
@@ -14814,8 +15355,54 @@ class StatValues(unittest.TestCase):
         self.assertEqual(len(list(e.ns.Stats.Marks(tip).values())), 0)
         self.assertEqual(e.errors(), [])
 
+    def test_the_worth_takes_the_lines_font_and_stays_inside_a_wrapped_tooltip(self):
+        e = self.env("HUNTER")
+        e.ns.Stats.inline = False                  # the fallback: beside the game's lines
+        e.ns.db.textScale = 1.6                   # the HUD's text is large; the tooltip's is not
+        e.lua.execute("""
+            function Sized(fs, scale)  -- half the font's size wide a letter, colour codes not counted
+                fs.GetStringWidth = function(self)
+                    local letters = #((self.text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+                    return letters * select(2, self:GetFont()) / 2
+                end
+                fs.GetEffectiveScale = function() return scale end
+                return fs
+            end
+            local made = ControllerCamHUD.ns.FontString
+            ControllerCamHUD.ns.FontString = function(...) return Sized(made(...), 1) end
+            local tip = CreateFrame("GameTooltip", "SmallTip", UIParent)
+            tip.NumLines = function() return 3 end
+            for i = 1, 3 do
+                local line = Sized(tip:CreateFontString(), 0.8)          -- the tooltip drawn smaller than the HUD
+                line:SetFont("Fonts/TOOLTIP.TTF", 10, "")
+                _G["SmallTipTextLeft" .. i] = line
+            end
+            SmallTipTextLeft1:SetText("Staff of Testing")
+            SmallTipTextLeft2:SetText("+10 Agility")
+            SmallTipTextLeft3:SetText(string.rep("x", 140))           -- an Equip line, 700 long unwrapped,
+            SmallTipTextLeft3.GetNumLines = function() return 4 end    -- wrapped by the game into 200
+            SmallTipTextLeft3.GetWidth = function() return 200 end
+            SMALL_TIP = tip
+        """)
+        tip = e.g.SMALL_TIP
+        for fn in e.mock.tipCalls[e.g.Enum.TooltipDataType.Item].values():
+            fn(tip, e.lua.table(id=1))
+        marks = [plain(m.text) for m in e.ns.Stats.Marks(tip).values()]
+        panel = [plain(list(l.values())[0]) for l in e.ns.Tooltip.AnnexLines(tip).values()]
+        self.assertEqual(marks, ["(+20 RAP, +10 AP)"])            # as far as the wrapped tooltip goes, no further
+        self.assertIn("+10 Agility ... (+0.2% crit, +0.4% dodge)", panel)
+        fs = e.ns.Stats.over[tip].marks[1].fs
+        self.assertEqual(fs.fontFile, "Fonts/TOOLTIP.TTF")         # the line's font,
+        self.assertEqual(fs.fontSize, 8)                           # its size at the tooltip's scale: 10 * 0.8 / 1
+        self.assertEqual(fs.fontFlags, "")
+        x = fs.GetPoint(fs, 1)[3]
+        right = (x + fs.GetStringWidth(fs)) * 1.25                 # our right edge, in the tooltip's units
+        self.assertLessEqual(right, 200)
+        self.assertEqual(e.errors(), [])
+
     def test_what_you_wear_beside_it_has_its_worth_too(self):
         e = self.env("HUNTER")
+        e.ns.Stats.inline = False                  # the fallback: beside the game's lines
         e.lua.execute("""
             function Measured(fs)       -- five wide a letter, colour codes not counted
                 fs.GetStringWidth = function(self)
@@ -14844,6 +15431,7 @@ class StatValues(unittest.TestCase):
 
     def test_the_worth_hangs_under_the_tooltip_which_stays_the_games(self):
         e = self.env("PALADIN")
+        e.ns.Stats.inline = False                  # the fallback: beside the game's lines
         e.lua.execute("""
             local tip = CreateFrame("GameTooltip", "StatTip", UIParent)
             tip.NumLines = function() return 3 end
@@ -15175,6 +15763,47 @@ class Inventory(unittest.TestCase):
         e.lua.execute("C_Container.SortBags = nil")
         self.assertIn("no bag sorting", e.cmd("sort"))
 
+    def test_a_sort_notes_what_the_games_sort_follows(self):
+        e = self.env()
+        e.ns.db.debug = True
+        e.lua.execute("""
+            Enum.BagSlotFlags.ClassProfessionGoods = 8
+            C_Container.GetBagSlotFlag = function(bag, flag) return bag == 1 and flag == 8 end
+            C_Container.GetSortBagsRightToLeft = function() return false end
+        """)
+        e.mock.put(2, 3, e.lua.table(id=2589, quality=1, price=13, name="Linen Cloth"))
+        e.cmd("sort")
+        notes = [n for n in e.ns.notes.values() if "sort: before:" in n]
+        self.assertEqual(len(notes), 1)
+        self.assertIn("right to left false", notes[0])
+        self.assertIn("bag 2: 1/16 filled, 2 empty before its last item", notes[0])   # (slot 3 filled, 1 and 2 not)
+        self.assertIn("bag 1 (ClassProfessionGoods)", notes[0])           # the bag the game keeps for trade goods
+        e.mock.advance(3)
+        self.assertTrue(any("sort: after:" in n for n in e.ns.notes.values()))
+
+    def test_a_sort_says_which_bags_the_game_leaves_out(self):
+        e = self.env()
+        e.cmd("sort")
+        self.assertNotIn("out of sorting", " | ".join(e.mock.printed.values()))   # none left out: nothing said
+        e.lua.execute("""
+            Enum.BagSlotFlags.DisableAutoSort = 1
+            C_Container.GetBackpackAutosortDisabled = function() return true end
+            C_Container.GetBagSlotFlag = function(bag, flag) return bag == 2 and flag == 1 end
+        """)
+        e.mock.printed = e.lua.table()
+        e.cmd("sort")
+        said = " | ".join(e.mock.printed.values())
+        self.assertIn("Bags sorted.", said)
+        self.assertIn("The game leaves your backpack, bag 2 out of sorting, so its gaps stay.", said)
+        self.assertIn("untick Ignore this bag: Cleanup", said)                  # and how to change it
+        e.mock.printed = e.lua.table()
+        e.cmd("sort")                                                           # the same bags again: said once
+        self.assertNotIn("out of sorting", " | ".join(e.mock.printed.values()))
+        e.lua.execute("C_Container.GetBackpackAutosortDisabled = function() return false end")
+        e.cmd("sort")                                                           # other bags now: said again
+        self.assertIn("leaves bag 2 out of sorting", " | ".join(e.mock.printed.values()))
+        self.assertEqual(e.errors(), [])
+
     def test_the_bank_sorts_the_current_way(self):
         e = self.env()
         e.lua.execute("""
@@ -15238,6 +15867,13 @@ class AuctionHouse(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(M.Verdict(4306)[0], "auction")               # vendor; plenty up: the auction house
         e.db.sell.keep[2592] = True
         self.assertKept(M, 2592)
+        self.assertEqual(M.Verdict(2592)[2].why, "you chose to keep it")
+        e.ns.ItemRules.Set(2592, "fav")                               # a favourite: kept, and it says so
+        self.assertKept(M, 2592)
+        self.assertEqual(M.Verdict(2592)[2].why, "you marked it as a favourite")
+        e.ns.ItemRules.Set(2592, "junk")                              # always junk: to a vendor
+        self.assertEqual(M.Verdict(2592), "vendor")
+        e.ns.ItemRules.Set(2592, None)
         # a quest item no quest of yours needs (pages of a quest done) is never kept: nothing to say while no
         # one buys it; the best drink you carry is kept (and says so) unless the auction house pays for it
         e.mock["items"][2725] = e.lua.table(name="Green Hills of Stranglethorn - Page 1", quality=1, price=0,
@@ -16962,6 +17598,144 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIn("the game's bags open under it 1 times", " ".join(str(x) for x in P.Describe().values()))
         self.assertEqual(e.errors(), [])
 
+    BAGS = """
+        shut, clicked = 0, 0
+        ContainerFrameCombinedBags = CreateFrame("Frame", "ContainerFrameCombinedBags", UIParent)
+        ContainerFrameCombinedBags.CloseButton = CreateFrame("Button", nil, ContainerFrameCombinedBags)
+        ContainerFrameCombinedBags.CloseButton.Click = function()
+            clicked = clicked + 1
+            ContainerFrameCombinedBags:Hide()
+        end
+        ContainerFrameCombinedBags:Hide()
+        function CloseAllBags() shut = shut + 1; ContainerFrameCombinedBags:Hide() end
+    """
+
+    def test_the_dpad_puts_the_games_bags_away_by_their_own_close_button(self):
+        # 2026-12-08, from a screenshot: the bags the game opens with the house lay over the trade sheet. The Market
+        # may not shut them (that taints the house's closing), so the d-pad's keys are secure buttons, aimed at the
+        # bags' own close button while they are open: the press clicks it in the game's code.
+        e = self.env()
+        e.lua.execute(self.BAGS)
+        e.db.debug = True
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        v, bags = P.view, e.g.ContainerFrameCombinedBags
+        down = e.g.ControllerCamHUD_Key_Market_PADDDOWN
+        same = e.lua.eval("function(a, b) return rawequal(a, b) end")
+        self.assertTrue(P["keys"].secure.PADDDOWN)                      # a secure button, plain while nothing is aimed
+        self.assertIsNone(down.attrs.type)
+        bags.Show(bags)                                               # the game opens them with the house
+        e.mock.time = e.mock.time + 0.1
+        v.scripts.OnUpdate(v, 0.1)
+        for key in ("PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT"):
+            b = e.g["ControllerCamHUD_Key_Market_" + key]
+            self.assertEqual(b.attrs.type, "click")
+            self.assertTrue(same(b.attrs.clickbutton, bags.CloseButton))
+        self.assertIsNone(e.g.ControllerCamHUD_Key_Market_PAD1.attrs.type)   # (only the d-pad)
+        self.assertIn("Your bags are open over the Market. The d-pad puts them away.", plain(v.status.text))
+        was = P.index
+        bags.CloseButton.Click(bags.CloseButton)                      # the press: the game's own click first,
+        down.scripts.OnClick(down, "LeftButton", True)                # (as the button goes down: not yet)
+        self.assertEqual(P.index, was)
+        down.scripts.OnClick(down, "LeftButton", False)               # then the Market is told, on the release
+        self.assertEqual(P.index, was + 1)
+        e.mock.time = e.mock.time + 0.1
+        v.scripts.OnUpdate(v, 0.1)
+        self.assertFalse(bags.shown)
+        self.assertIsNone(down.attrs.type)                            # aimed at nothing again
+        self.assertIsNone(down.attrs.clickbutton)
+        self.assertNotIn("Your bags", plain(v.status.text))
+        self.assertEqual((e.g.shut, e.g.clicked), (0, 1))             # never shut by us
+        self.assertIn("put away by the d-pad 1 times", " ".join(str(x) for x in P.Describe().values()))
+        bags.Show(bags)                                               # leaving the Market: the aim goes with it
+        v.scripts.OnUpdate(v, 0.1)
+        self.assertEqual(down.attrs.type, "click")
+        P.HideView(P)
+        self.assertIsNone(down.attrs.type)
+        e.g.ControllerCamHUD_Market()                                 # switched off: they stay until you close them
+        e.db.ahBagsAway = False
+        v.scripts.OnUpdate(v, 0.1)
+        self.assertIsNone(down.attrs.type)
+        self.assertNotIn("Your bags", plain(v.status.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_press_the_bags_had_is_not_the_markets_too(self):
+        # 2026-12-08, the user: Y on the trade sheet opened the bags' own menu, A in the lessons used what the game's
+        # cursor was on in the bags, and B closed the bags and then left the Market. The Gamepad UI steers one window
+        # at a time; while that is the bags, a face button is theirs and a trigger hands the pad on.
+        e = self.env()
+        e.lua.execute(self.BAGS)
+        e.lua.execute('UnitFactionGroup = function() return "Alliance", "Alliance" end')
+        e.db.debug = True
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v, keys, bags = P.view, e.mock.keysDown, e.g.ContainerFrameCombinedBags
+        e.lua.execute("""GamepadMode = { FrameControlsManager = { focusedFrame = ContainerFrameCombinedBags,
+                                                                   isUIFocused = true } }""")
+        focus = e.g.GamepadMode.FrameControlsManager
+        bags.Show(bags)
+
+        def frame(dt=0.05):
+            e.mock.time = e.mock.time + dt
+            e.update(dt)
+
+        def press(key, during=None):
+            keys[key] = True
+            if during: during()
+            frame()
+            keys[key] = False
+            frame()
+            frame(0.5)
+
+        frame()
+        self.assertTrue(P.BagsHavePad())
+        self.assertIn("Your bags have the controller. Press the d-pad", plain(v.status.text))
+        press("PAD4")                                                 # Y: the bags' menu, not the lessons too
+        self.assertFalse(P.lessons)
+        y = e.g.ControllerCamHUD_Key_Market_PAD4
+        keys.PAD4 = True                                              # (nor if the binding tells it as well)
+        frame()
+        y.scripts.OnClick(y)
+        keys.PAD4 = False
+        frame()
+        frame(0.5)
+        self.assertFalse(P.lessons)
+        page = P.mode
+        press("PADRTRIGGER")                                          # a trigger: the game hands the pad on, no page
+        self.assertEqual(P.mode, page)
+
+        def closes():                                                 # B: the game closes the bags on that press
+            bags.Hide(bags)
+            focus.focusedFrame = e.g.AuctionHouseFrame
+        press("PAD2", closes)
+        self.assertTrue(v.shown)                                      # and the Market stays
+        self.assertEqual(P.heard.bags, 4)
+        self.assertNotIn("Your bags", plain(v.status.text))
+        self.assertFalse(P.BagsHavePad())
+        press("PAD4")                                                 # the pad is the Market's again: the lessons
+        self.assertTrue(P.lessons)
+        press("PAD2")                                                 # B there: back to the board, not out of the Market
+        self.assertFalse(P.lessons)
+        self.assertTrue(v.shown)
+        press("PAD2")                                                 # B on the board: back to the house
+        self.assertFalse(v.shown)
+        e.g.ControllerCamHUD_Market()                                 # the bags open but the pad on the house: ours
+        P.Page(P, None, "exchange")
+        bags.Show(bags)
+        frame()
+        self.assertFalse(P.BagsHavePad())
+        self.assertIn("Your bags are open over the Market", plain(v.status.text))
+        press("PAD4")
+        self.assertTrue(P.lessons)
+        e.db.ahBagsAway = False                                       # switched off, the bags with the pad: B is said
+        focus.focusedFrame = bags.CloseButton                         # (on something inside them)
+        frame()
+        frame()
+        self.assertIn("Your bags have the controller. B closes them", plain(v.status.text))
+        self.assertIn("presses left to them 4", " ".join(str(x) for x in P.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
     def test_what_is_kept_is_cleaned(self):
         e = self.env()
         clean = e.ns.saved.exchange
@@ -16984,6 +17758,8 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertIsNone(old.bell)                                   # (the bell starts again from the Market's days)
         self.assertEqual(out.lessons.risk, 3)
         self.assertIsNone(out.lessons.made)
+        kept = clean(e.lua.eval('{ passed = { spread = 9, made = 1, risk = "x" } }'))   # the levels passed
+        self.assertEqual((kept.passed.spread, kept.passed.made, kept.passed.risk), (9, None, None))
         self.assertEqual(out.read[5], "Horde")
         self.assertIsNone(out.read[6])
         # the game around the prices: standing, the rumour, the week, what the last bell said
@@ -17557,6 +18333,459 @@ class ExchangeGame(SellWhenUnsure, unittest.TestCase):
         self.assertAlmostEqual(X.Price("durotar"), 100 * 1.21 ** (1.5 * 2 / 62))   # two goods of sixty-two
         self.assertAlmostEqual(X.Price("sky"), 100 * 1.21 ** (3 / 63))
         self.assertEqual(e.errors(), [])
+
+
+class ExchangeLessons(SellWhenUnsure, unittest.TestCase):
+    """2026-12-08, the user: "I thought the lessons would be like levels you could select and play a tutorial of.
+    Not just explanations." Every lesson is a level: a practice board with a few houses, its prices written out
+    bell by bell, traded by the real rules; you ring each bell, then close the lesson. Nothing touches your account."""
+
+    HOUSE = MarketPanel.HOUSE
+    R, C = "ring", "close"
+
+    def env(self):
+        return MarketExchange.env(self)
+
+    # what each task asks for, done as it says: trades (how, house, how many), bells rung, the lesson closed
+    PLAYS = {
+        "index": [("buy", "sky", 1), R, R, R, C],
+        "risk": [("buy", "durotar", 4), ("buy", "deeprock", 4), R, R, R, R, C],
+        "spread": [("buy", "durotar", 3), ("buy", "mulgore", 3), ("buy", "stormwind", 3), R, R, R, C],
+        "fees": [("buy", "sky", 5), R, R, R, R, C],
+        "chase": [("buy", "stormwind", 5), R, R, R, C],
+        "thin": [("buy", "mulgore", 9), R, R, R, C],
+        "compound": [("buy", "stormwind", 9), R, ("buy", "stormwind", 1), R, R, R, ("buy", "stormwind", 1), R, R, C],
+        "market": [("buy", "sky", 9), R, R, R, R, R, R, C],
+        "nothing": [("buy", "mrgl", 9), R, R, R, R, R, C],
+        "rug": [("buy", "mrgl", 10), R, ("sell", "mrgl", 10), R, R, R, C],
+        "short": [("short", "durotar", 4), R, R, R, ("cover", "durotar", 4), C],
+        "margin": [("short", "durotar", 4), R, R, R, C],
+        "squeeze": [("cover", "durotar", 4), R, R, R, C],
+        "insurance": [("put", "durotar", 5), R, R, R, C],
+        "decay": [("put", "stormwind", 5), R, R, R, R, R, R, C],
+        "crash": [R, R, R, R, C],
+        "bubble": [("sell", "mulgore", 4), R, R, R, R, C],
+        "pace": [R, R, R, C],
+        "growth": [("buy", "durotar", 4), ("buy", "stormwind", 4), R, R, R, R, C],
+        "buyback": [("buy", "stormwind", 5), R, R, C],
+        "discount": [("buy", "slag", 5), R, R, R, C],
+        "panic": [("buy", "bolt", 5), R, R, R, C],
+        "takeover": [("buy", "tide", 5), R, R, C],
+        "rumour": [("buy", "durotar", 5), R, ("sell", "durotar", 5), R, C],
+        "credit": [("buy", "sky", 9), R, C],
+        "ruin": [("buy", "mrgl", 40), R, R, R, C],
+    }
+    # and done wrong: the plain mistake each of these is about
+    FAILS = {
+        "spread": [("buy", "durotar", 9), R, R, R, C],                # everything in the house that falls
+        "fees": [("buy", "sky", 2), ("buy", "sky", 2), ("buy", "sky", 1), R, R, R, R, C],   # three trades
+        "chase": [("buy", "durotar", 5), R, R, R, C],                 # bought the jump
+        "thin": [("buy", "durotar", 8), R, R, R, C],                  # trusted a move on two goods
+        "compound": [("buy", "stormwind", 9), R, R, R, R, R, R, C],  # the payments left lying
+        "market": [("buy", "durotar", 9), R, R, R, R, R, R, C],
+        "nothing": [("buy", "mrgl", 99), R, R, R, R, R, C],           # all of it in the coin
+        "rug": [("buy", "mrgl", 10), R, R, R, R, C],                  # held through the rug pull
+        "short": [("short", "durotar", 4), R, R, R, C],              # never bought back
+        "squeeze": [R, R, R, ("cover", "durotar", 4), C],            # bought back at the top
+        "insurance": [R, R, R, C],                                    # no put
+        "decay": [R, ("put", "stormwind", 5), R, R, R, R, R, C],     # bought late: it has a bell left
+        "crash": [R, R, ("sell", "durotar", 3), R, R, C],            # sold at the bottom
+        "bubble": [R, R, R, R, C],                                    # held past the top
+        "pace": [("buy", "sky", 1), R, R, R, C],
+        "rumour": [("buy", "durotar", 5), R, R, C],                   # never sold the news
+        "ruin": [("buy", "mrgl", 99), R, R, R, C],
+    }
+
+    def play(self, X, key, steps):
+        self.assertTrue(X.Play(key), key)
+        self.assertAlmostEqual(X.Worth(), 1000, msg=key)              # every level starts worth a thousand
+        for step in steps:
+            if step in (self.R, self.C):
+                last = X.Level().last
+                self.assertEqual(bool(last), step == self.C, (key, step))
+                self.assertTrue(X.RingLevel(), (key, step))
+            else:
+                ok = X.Trade(*step)
+                self.assertTrue(ok if not isinstance(ok, tuple) else ok[0], (key, step, ok))
+        return X.Level().done
+
+    def test_every_lesson_is_a_level_and_doing_its_task_passes_it(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        keys = [l.key for l in X.LESSONS.values()]
+        self.assertEqual(sorted(keys), sorted(self.PLAYS))            # a level for every lesson, none left over
+        self.assertEqual(sorted(k for k in X.LEVELS), sorted(keys))
+        chits, rep, lessons = db.chits, db.rep, sorted(k for k in db.lessons)
+        price, closes = X.Price("durotar"), len(list(X.Closes("durotar").values()))
+        for n, key in enumerate(keys):
+            done = self.play(X, key, self.PLAYS[key])
+            self.assertTrue(done.won, (key, done.worth))
+            self.assertTrue(done.first, key)
+            self.assertEqual(X.Playing(), key)
+            said = plain(X.Says())
+            for _ in range(3):                                        # (a margin call, a buyout or a rank reached
+                if "Passed" in said:                                  #  is said first, for a few seconds)
+                    break
+                if "counts you" in said:
+                    self.assertIn("counts you Friendly: the Broker's cut is 0.95%", said)
+                e.mock.advance(6)
+                said = plain(X.Says())
+            self.assertIn("Passed: " + X.LESSON[key].title, said)
+            self.assertIn("+100 standing", said)
+            self.assertFalse(X.RingLevel()[0])                        # over: no more bells, no more trades
+            self.assertIn("lesson is over", X.Quote("buy", X.LEVELS[key].houses[1], 1).why)
+            self.assertTrue(X.Leave())
+            earned = rep + 100 * (n + 1)                              # standing for it, on your own account
+            self.assertEqual(db.rep, earned + (250 if earned >= 1000 else 0), key)   # (Friendly: its own lesson)
+            self.assertIsNotNone(db.passed[key])
+        self.assertEqual(X.Passed(), (len(keys), len(keys)))
+        # your own board and account are as you left them: nothing learned, bought or moved by the practice
+        self.assertEqual((db.chits, sorted(k for k in db.lessons)), (chits, lessons + ["credit"]))   # (Friendly now:
+        self.assertEqual(sorted(k for k in db.held), [])                                             #  its own lesson)
+        self.assertEqual((X.Price("durotar"), len(list(X.Closes("durotar").values()))), (price, closes))
+        self.assertIsNone(db.did)
+        # a level passed before: no standing the second time
+        was = db.rep
+        done = self.play(X, "index", self.PLAYS["index"])
+        self.assertTrue(done.won)
+        self.assertFalse(done.first)
+        self.assertNotIn("standing", plain(X.Says()))
+        X.Leave()
+        self.assertEqual(db.rep, was)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_plain_mistake_does_not_pass(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        rep = db.rep
+        for key, steps in self.FAILS.items():
+            done = self.play(X, key, steps)
+            self.assertFalse(done.won, (key, done.worth))
+            self.assertIn("Not this time", plain(X.Says()))
+            X.Leave()
+            self.assertIsNone(db.passed[key])
+        self.assertEqual(db.rep, rep)
+        self.assertEqual(X.Passed()[0], 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_practice_board_plays_by_the_real_rules(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        db = e.db.exchange
+        self.assertFalse(X.Unlocked())                                # Neutral with the Cartel: no shorts on your board,
+        self.assertTrue(X.Play("margin"))
+        self.assertTrue(X.Unlocked())                                 # but a level lends: it is where to try them
+        self.assertFalse(X.Stale())
+        self.assertEqual([x.key for x in X.List().values()], ["account", "durotar"])   # its own houses only
+        q = X.Quote("short", "durotar", 4)
+        self.assertIsNone(q.why)
+        self.assertAlmostEqual(q.cut, 4)                              # the plain cut, one in a hundred
+        self.assertTrue(X.Trade("short", "durotar", 4))
+        self.assertEqual([x.key for x in X.List().values()], ["account", "s:durotar", "durotar"])
+        X.RingLevel(); X.RingLevel()
+        self.assertIsNotNone(X.Short("durotar"))                      # 121: what was set aside still covers it
+        X.RingLevel()                                                 # 135: the Broker buys them back
+        self.assertIsNone(X.Short("durotar"))
+        self.assertIn("Margin call", " ".join(plain(x) for x in X.News().values()))
+        self.assertIn("Margin call", plain(X.Says()))
+        self.assertIsNone(db.lessons.margin)                          # nothing is learned for your book by practice
+        self.assertIsNone(db.lessons.short)
+        X.Leave()
+        # payments by the days a bell stands for; a shell trades anywhere; a buyout pays its holders
+        X.Play("compound")
+        X.Trade("buy", "stormwind", 9)
+        spent = X.DB().chits
+        X.RingLevel()
+        self.assertAlmostEqual(X.DB().chits - spent, 9 * 100 * X.DIVIDEND * 14)
+        self.assertIn("Alliance houses paid you", " ".join(plain(x) for x in X.News().values()))
+        X.Play("takeover")                                            # (another level: the one before is dropped)
+        self.assertFalse(X.AtGoblins())
+        self.assertTrue(X.Trade("buy", "tide", 5))
+        self.assertAlmostEqual(X.Quote("buy", "tide", 1).cut, 0.9 * 3)   # the back room's cut
+        self.assertIn("priced 10% under", plain(X.Temper(X.BY.tide)))
+        X.RingLevel(); X.RingLevel()
+        self.assertEqual(X.Held("tide")[0], 0)
+        self.assertIn("Bought out", " ".join(plain(x) for x in X.News().values()))
+        # word from the road is told at the start and settles at the next bell
+        X.Play("rumour")
+        self.assertIn("Word from the road", plain(X.Headline("durotar")))
+        self.assertIn("Word from the road", " ".join(plain(x) for x in X.News().values()))
+        X.RingLevel()
+        self.assertIn("was true", plain(X.Headline("durotar")))
+        # a put runs down with the bells you ring and is counted at what it would pay
+        X.Play("insurance")
+        self.assertEqual((X.Held("durotar")[0], X.DB().chits), (5, 500))
+        X.Trade("put", "durotar", 5)
+        X.RingLevel(); X.RingLevel()
+        self.assertEqual(X.DB().puts[1].left, 4)
+        self.assertAlmostEqual(X.PutWorth(X.DB().puts[1]), 5 * 16)
+        # the Cartel's standing on a level is the level's own
+        X.Play("credit")
+        self.assertAlmostEqual(X.Quote("buy", "sky", 9).cut, 9 * 0.8)
+        X.Leave()
+        self.assertAlmostEqual(X.Fee("sky"), 0.01)
+        self.assertFalse(X.Leave())                                   # (none to leave)
+        self.assertIsNone(X.Level())
+        # your own board waited: it moves again once you are back
+        self.assertEqual(sorted(k for k in db.held), [])
+        self.assertEqual(db.chits, 1000)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_lessons_page_lists_them_all_and_the_buttons_play_one(self):
+        e = self.env()
+        e.lua.execute('UnitFactionGroup = function() return "Alliance", "Alliance" end')
+        e.db.debug = True
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v, X = P.view, e.ns.Exchange
+        P.Pad(P, "PAD4")                                              # Y: the lessons, every one of them
+        self.assertTrue(P.lessons)
+        self.assertEqual(len(list(P.list.values())), len(list(X.LESSONS.values())))
+        self.assertIn("Lessons: 0 of 26 passed", plain(v.status.text))
+        self.assertEqual(plain(v.xBuy.label.text), "Play")
+        self.assertTrue(v.xBuy.on)
+        self.assertEqual(plain(P.rows[1].price.text), "Not played")
+        why = plain(P.panel.why.text)
+        self.assertIn("The task: Choose Skyborne Newcomers' Fund and buy a share of it.", why)
+        self.assertIn("One price can lie", why)                       # the board's first lesson is learned on sight
+        P.Choose(P, 3)                                                # one not yet met: its task, not its teaching
+        why = plain(P.panel.why.text)
+        self.assertIn("The task: Spread your thousand chits", why)
+        self.assertIn("Play it, or meet it on the real board", why)
+        self.assertNotIn("nine seldom fall together", why)
+        P.Pad(P, "PAD3")                                              # (X is nothing here)
+        self.assertIsNone(X.Level())
+        P.Pad(P, "PAD1")                                              # A: play it
+        self.assertEqual(X.Playing(), "spread")
+        self.assertFalse(P.lessons)
+        self.assertEqual([x.key for x in P.list.values()], ["account", "durotar", "mulgore", "stormwind", "moonwell"])
+        self.assertIn("Spreading out  ·  0 of 3 bells rung", plain(v.status.text))
+        self.assertIn("A practice board", plain(v.keptNote.text))
+        self.assertEqual([plain(c.label.text) for c in v.chips.values()], ["Trade", "Ring the bell", "Lessons", "Back"])
+        self.assertIn("The task: Spread your thousand chits", plain(P.panel.why.text))
+        facts = plain(P.panel.facts.text)
+        self.assertIn("To spend 1000 chits", facts)
+        self.assertNotIn("Steamwheedle", facts)                       # (no score or standing on a practice board)
+        tape = plain(v.tape.text.text)
+        self.assertIn("DRTR", tape)
+        self.assertNotIn("SKYB", tape)                                # its own houses run by, not your board's
+        for row in (2, 3, 4):                                         # three shares of each of three houses
+            P.Choose(P, row + (row - 2))                              # (each holding adds a row above)
+            self.assertIn("The task:", plain(P.panel.why.text))       # the task stays in sight on a house
+            P.Pad(P, "PAD1")
+            self.assertEqual(P.xsheet.how, "buy")
+            P.Pad(P, "PADDRIGHT"); P.Pad(P, "PADDRIGHT")
+            P.Pad(P, "PAD1")
+            self.assertIsNone(P.xsheet)
+        self.assertEqual((X.Held("durotar")[0], X.Held("mulgore")[0], X.Held("stormwind")[0]), (3, 3, 3))
+        P.Choose(P, 1)
+        for n in (1, 2, 3):
+            P.Pad(P, "PAD3")                                          # X: the bell
+            self.assertEqual(X.Level().rings, n)
+        self.assertIn("DRTR 82.0", plain(v.tape.text.text))           # the tape follows the practice board
+        self.assertIn("Every bell has rung", plain(v.status.text))
+        self.assertEqual(plain(v.xSell.label.text), "Close the lesson")
+        self.assertIsNone(X.Level().done)
+        P.Pad(P, "PAD3")                                              # X once more: closed, and passed
+        self.assertTrue(X.Level().done.won)
+        self.assertIn("Passed: Spreading out.", plain(v.status.text))
+        self.assertIn("+100 standing", plain(v.status.text))
+        why = plain(P.panel.why.text)
+        self.assertIn("Passed: Spreading out. You ended worth", why)
+        self.assertIn("nine seldom fall together", why)               # now the Broker says what it teaches
+        self.assertIn("In the wider world: diversification", why)
+        self.assertEqual(plain(v.xBuy.label.text), "Play again")
+        self.assertFalse(v.xSell.on)
+        P.Pad(P, "PAD3")
+        self.assertIn("lesson is over", plain(v.status.text))
+        self.assertIn("a lesson played: spread, 3 of 3 bells rung, passed", " ".join(str(x) for x in P.Describe().values()))
+        P.Pad(P, "PAD1")                                              # A: once more from its start
+        self.assertEqual((X.Level().rings, X.Held("durotar")[0]), (0, 0))
+        P.Pad(P, "PAD2")                                              # B: back to the lessons, on the one played
+        self.assertIsNone(X.Level())
+        self.assertTrue(P.lessons)
+        self.assertEqual(P.chosen.lesson.key, "spread")
+        self.assertEqual(plain(P.rows[3].price.text), "Passed")
+        self.assertTrue(P.rows[3].mark.shown)
+        self.assertIn("nine seldom fall together", plain(P.panel.why.text))
+        self.assertIn("Lessons: 1 of 26 passed", plain(v.status.text))
+        P.Pad(P, "PAD1")                                              # again, then Y: the lessons too
+        self.assertEqual(X.Playing(), "spread")
+        P.Pad(P, "PAD4")
+        self.assertIsNone(X.Level())
+        self.assertTrue(P.lessons)
+        P.Pad(P, "PAD2")                                              # B in the lessons: the board, as you left it
+        self.assertFalse(P.lessons)
+        self.assertEqual(P.list[1].key, "account")
+        self.assertIn("SKYB", plain(v.tape.text.text))
+        self.assertEqual(X.Held("durotar")[0], 0)
+        self.assertIn("Steamwheedle Cartel: Neutral  350 / 1000", plain(P.panel.facts.text))
+        P.Pad(P, "PAD4"); P.Pad(P, "PAD1")                            # a level left by another page, or by leaving
+        self.assertEqual(X.Playing(), "index")
+        P.Pad(P, "PADRTRIGGER")
+        self.assertIsNone(X.Level())
+        P.Page(P, None, "exchange")
+        P.Pad(P, "PAD4"); P.Pad(P, "PAD1")
+        self.assertEqual(X.Playing(), "index")
+        P.HideView(P)
+        self.assertIsNone(X.Level())
+        self.assertEqual(e.errors(), [])
+
+    def test_the_one_kind_of_trade_says_so(self):
+        # 2026-12-08, the user: "The Y/Triangle change trade type does not work." With the bags' pad out of the
+        # way Y changes the kind; on the coin with none held there is one kind only, and now it says so.
+        e = self.env()
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v = P.view
+        keys = [x.key for x in P.list.values()]
+        P.Choose(P, keys.index("mrgl") + 1)
+        P.Pad(P, "PAD1")
+        P.Pad(P, "PAD4")
+        self.assertEqual(P.xsheet.how, "buy")
+        self.assertIn("Buying is the only trade open here.", plain(v.status.text))
+        P.Pad(P, "PAD2")
+        P.Choose(P, keys.index("stormwind") + 1)
+        P.Pad(P, "PAD1")
+        P.Pad(P, "PAD4")                                              # a house: the next kind, as before
+        self.assertEqual(P.xsheet.how, "short")
+        self.assertNotIn("only trade", plain(v.status.text))
+        self.assertEqual(e.errors(), [])
+
+
+class ExchangeBooks(SellWhenUnsure, unittest.TestCase):
+    """2026-12-08, the user: "I liked that the market had some starter price history. It can be randomly generated
+    according to each Exchange's vibe but we need to offer something. Don't reset my progress." The chart had stood
+    empty since 1.6.18 (it counted a bell's number as a day). It draws the newest thirty prices by their order, and
+    what a house is short of thirty are its books from before you came: worked out when drawn, never kept."""
+
+    HOUSE = MarketPanel.HOUSE
+
+    def env(self):
+        return MarketExchange.env(self)
+
+    def books(self, X, key, first=100, n=30, salt=0):
+        b = X.Before(key, first, n, salt)
+        return [b[i].v for i in range(1, n + 1)], {i: b[i].e for i in range(1, n + 1) if b[i].e}
+
+    def test_each_house_has_books_in_its_own_manner(self):
+        e = self.env()
+        X = e.ns.Exchange
+        steps = {}
+        for h in list(X.HOUSES.values()) + [X.COIN]:
+            first = 10 if h.key == "mrgl" else 100
+            vs, events = self.books(X, h.key, first)
+            self.assertEqual(len(vs), 30)
+            self.assertEqual(vs, self.books(X, h.key, first)[0])      # the same house, the same books
+            self.assertTrue(all(v > 0 for v in vs))
+            self.assertLess(abs(first / vs[-1] - 1), 0.4 if h.key == "mrgl" else 0.1)   # they lead up to your first price
+            twice = self.books(X, h.key, first * 2)[0]
+            self.assertAlmostEqual(twice[0], vs[0] * 2)               # the same shape at any price
+            self.assertNotEqual(self.books(X, h.key, first, salt=7)[0], vs)   # a lesson's board: books of its own
+            steps[h.key] = [b / a - 1 for a, b in zip(vs, vs[1:] + [first])]
+            if h.side == "Alliance":                                  # a hard fall, then half of it won back
+                for i, what in events.items():
+                    self.assertEqual(what, "buyback")
+                    self.assertLessEqual(steps[h.key][i - 3], -X.BUYBACK)
+                    self.assertGreater(steps[h.key][i - 2], 0.015)
+            elif h.inside:
+                self.assertTrue(all(what == "raid" for what in events.values()))
+        wide = lambda k: sum(abs(s) for s in steps[k]) / len(steps[k])
+        self.assertLess(max(abs(s) for s in steps["sky"]), 0.03)      # the fund creeps,
+        self.assertGreater(self.books(X, "sky")[0][-1], self.books(X, "sky")[0][0] * 1.05)   # upwards
+        horde = sum(wide(k) for k in ("durotar", "mulgore", "echo", "brill")) / 4
+        quiet = sum(wide(k) for k in ("stormwind", "deeprock")) / 2
+        self.assertGreater(horde, quiet * 1.5)                        # the Horde's houses swing wider
+        self.assertGreater(wide("mrgl"), horde * 2)                   # and the coin wider than any
+        self.assertGreater(min(steps["mrgl"][10:]), -0.5)             # (no rug pull near enough to flatten your bells)
+        self.assertEqual(len(list(X.Before("nowhere", 100, 30, 0).values())), 0)
+
+    def test_the_chart_draws_the_exchange_and_books_fill_what_it_is_short_of(self):
+        e = self.env()
+        e.db.debug = True
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        X, chart = e.ns.Exchange, P.panel.chart
+        keys = [x.key for x in P.list.values()]
+        P.Choose(P, keys.index("echo") + 1)
+        own = len(list(X.Closes("echo").values()))
+        self.assertGreater(own, 0)
+        dots = [d for d in chart.dots.values() if d.shown]
+        self.assertEqual(len(dots), 30)                               # thirty prices from the first,
+        self.assertEqual(sum(1 for d in dots if d.past), 30 - own)    # the house's books before your own,
+        self.assertFalse(dots[-1].past)                               # your last bell at the end
+        self.assertEqual(sum(1 for l in chart.lines.values() if l and l.shown), 29)
+        self.assertFalse(chart.empty.shown)
+        self.assertIn("the house's books before you came", plain(P.panel.caption.text))
+        self.assertIn("the Exchange's chart: %d of a house's books drawn last" % (30 - own),
+                      " ".join(str(x) for x in P.Describe().values()))
+        self.assertEqual(plain(chart.tag.text), X.Fmt(X.Price("echo")))   # the price down the side: your own
+        P.Choose(P, 1)                                                # your account: your worth, no books
+        self.assertTrue(any(d.shown for d in chart.dots.values()))
+        self.assertFalse(any(d.shown and d.past for d in chart.dots.values()))
+        self.assertFalse(chart.empty.shown)
+        self.assertIn("Your worth at each bell", plain(P.panel.caption.text))
+        lua = e.lua.eval("function(list, n) for i = 1, n do list[#list + 1] = { d = list[#list].d + 1, v = 100 + i, n = 0 } end end")
+        lua(e.db.exchange.closes.echo, 40)                            # a house with thirty prices of its own: no books
+        P.Choose(P, keys.index("echo") + 1)
+        self.assertEqual(len(list(X.Books("echo").values())), 0)
+        dots = [d for d in chart.dots.values() if d.shown]
+        self.assertEqual((len(dots), sum(1 for d in dots if d.past)), (30, 0))   # the newest thirty of them
+        self.assertEqual(plain(chart.tag.text), "140.0")
+        self.assertIn("A price at each bell", plain(P.panel.caption.text))
+
+    def test_the_books_are_drawn_and_nothing_of_yours_is_touched(self):
+        e = self.env()
+        X = e.ns.Exchange
+        X.Update()
+        self.assertTrue(X.Trade("buy", "echo", 3))                    # ("I'm bullish on Echo Isles Catch")
+        db = e.db.exchange
+        dump = e.lua.eval("""function(t)
+            local function D(v, seen)
+                if type(v) ~= "table" then return tostring(v) end
+                local keys, out = {}, {}
+                for k in pairs(v) do keys[#keys + 1] = tostring(k) end
+                table.sort(keys)
+                for _, k in ipairs(keys) do
+                    local x = v[k]; if x == nil then x = v[tonumber(k)] end
+                    out[#out + 1] = k .. "=" .. D(x)
+                end
+                return "{" .. table.concat(out, ",") .. "}"
+            end
+            return D({ t.closes, t.held, t.chits, t.worth, t.shorts, t.puts, t.passed, t.bell, t.start })
+        end""")
+        before = dump(db)                                             # your prices, holdings, chits and worth
+        own = len(list(X.Closes("echo").values()))
+        first = X.Closes("echo")[1].v
+        b = X.Books("echo")
+        books = [b[i].v for i in range(1, len(list(b.values())) + 1)]
+        self.assertEqual(len(books), 30 - own)
+        self.assertLess(abs(first / books[-1] - 1), 0.1)              # they lead up to the first price you have
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        for i in range(1, len(list(P.list.values())) + 1):            # every house looked at
+            P.Choose(P, i)
+        self.assertEqual(dump(db), before)                            # your account as it was, to the last price
+        self.assertEqual(X.Held("echo")[0], 3)
+        lua = e.lua.eval("function(list) list[#list + 1] = { d = list[#list].d + 1, v = list[#list].v * 1.1, n = 0 } end")
+        lua(db.closes.echo)                                           # a bell more: one book fewer, the same books
+        b = X.Books("echo")
+        self.assertEqual([b[i].v for i in range(1, len(list(b.values())) + 1)], books[1:])
+        self.assertTrue(X.Play("chase"))                              # a lesson's board: its own houses' books,
+        b = X.Books("durotar")
+        self.assertEqual(len(list(b.values())), 30 - len(list(X.Closes("durotar").values())))
+        self.assertEqual(dump(db), dump(e.db.exchange))
+        X.Leave()
+        self.assertEqual(X.Held("echo")[0], 3)                        # and your own board as you left it
 
 
 class MarketAuctions(SellWhenUnsure, unittest.TestCase):
@@ -18512,7 +19741,7 @@ class MarketAndItems(unittest.TestCase):
         self.assertIn(("Stacks to", "20"), rows)
         self.assertIn(("You", "Bag x20"), [(plain(a), plain(b)) for a, b in rows])
         self.assertIn(("Auction", "not seen yet"), rows)
-        self.assertIn(("Your mark", "none"), rows)
+        self.assertIn(("Your rule", "none"), rows)
         e.g.ControllerCamHUD_ItemInfo()                                           # again: closes
         self.assertFalse(IN.frame.shown)
         e.cmd("item 2589")
@@ -27202,7 +28431,7 @@ class ItemActions(unittest.TestCase):
         self.stick(e, 0.8)                                           # a hold: asked about the item
         self.assertEqual(self.asked(e), "CCHUD_ITEM")
         self.assertIn("Linen Cloth", e.ns.Dialog.visible.text)
-        self.assertEqual(self.buttons(e), ["Item details", "Close", "Change mark", "More"])
+        self.assertEqual(self.buttons(e), ["Item details", "Close", "Rules", "More"])
         self.assertEqual(e.errors(), [])
 
     def test_a_hold_on_nothing_does_what_a_tap_does(self):
@@ -27245,15 +28474,46 @@ class ItemActions(unittest.TestCase):
         self.assertEqual(len([m for m in e.mock.printed.values() if "Hold R3 on an item" in m]), 1)
         self.assertTrue(e.db.actionsTold)
 
-    def test_try_on_and_the_mark(self):
+    def test_try_on_and_the_rules(self):
         e = self.env()
         e.mock.pointAt(0, 2)
         e.g.ControllerCamHUD_ItemActions()                           # the key binding
-        self.assertEqual(self.buttons(e), ["Try on", "Close", "Change mark", "More"])
-        self.key(e, "PAD3")                                          # the mark: junk, and asked again
+        self.assertEqual(self.buttons(e), ["Try on", "Close", "Rules", "More"])
+        self.assertIn("Your rule: no rule", e.ns.Dialog.visible.text)
+        self.key(e, "PAD3")                                          # X: the rules, a page of their own
+        self.assertEqual(self.asked(e), "CCHUD_ITEM_RULES")
+        self.assertEqual(self.buttons(e), ["Favourite", "Back", "Never junk", "Always junk"])
+        self.assertIn("Always junk: sold at the next merchant", e.ns.Dialog.visible.text)   # (each says why)
+        self.key(e, "PAD4")                                          # Y: always junk, and the menu closes
         self.assertTrue(e.db.sell.junk[2000])
+        self.assertIsNone(self.asked(e))
+        self.assertTrue(any("junk, sold with the rest" in m for m in e.mock.printed.values()))
+        e.cmd("itemmenu")
+        self.assertIn("Your rule: Always junk", e.ns.Dialog.visible.text)
+        self.key(e, "PAD3")
+        self.assertEqual(self.buttons(e), ["Favourite", "Back", "Never junk", "Clear always junk"])
+        self.key(e, "PAD1")                                          # A: a favourite instead (one rule an item)
+        self.assertTrue(e.db.sell.fav[2000])
+        self.assertTrue(e.db.sell.keep[2000])                        # (kept as well: never sold)
+        self.assertIsNone(e.db.sell.junk[2000])
+        e.cmd("itemmenu")
+        self.key(e, "PAD3")
+        self.assertEqual(self.buttons(e)[0], "Clear favourite")
+        self.key(e, "PAD2")                                          # B: back to the first page, nothing changed
+        e.update(0.1)
         self.assertEqual(self.asked(e), "CCHUD_ITEM")
-        self.assertIn("Your mark: junk", e.ns.Dialog.visible.text)
+        self.assertTrue(e.db.sell.fav[2000])
+        self.key(e, "PAD3")
+        self.key(e, "PAD1")                                          # the same rule again: cleared
+        self.assertIsNone(e.db.sell.fav[2000])
+        self.assertIsNone(e.db.sell.keep[2000])
+        e.cmd("itemmenu")
+        self.key(e, "PAD4")                                          # More: For the bank, on its Y
+        self.assertEqual(self.asked(e), "CCHUD_ITEM_MORE")
+        self.assertEqual(self.buttons(e)[3], "For the bank")
+        self.key(e, "PAD4")
+        self.assertTrue(e.db.sell.bank[2000])
+        e.cmd("itemmenu")
         self.key(e, "PAD1")
         self.assertEqual(len(list(e.mock.tried.values())), 1)
         self.assertIn("item:2000", e.mock.tried[1])
@@ -27297,7 +28557,11 @@ class ItemActions(unittest.TestCase):
         self.assertFalse(A.CanDestroy(A.Entry(0, 2)))
         e.mock.pointAt(0, 3)
         e.cmd("itemmenu")
-        self.assertEqual(self.buttons(e), ["Item details", "Close", "Change mark", None])
+        self.assertEqual(self.buttons(e), ["Item details", "Close", "Rules", "More"])
+        self.key(e, "PAD4")                                          # More: only For the bank (nothing to destroy)
+        self.assertEqual(self.buttons(e), [None, "Back", None, "For the bank"])
+        e.ns.ItemRules.Set(2589, "fav")                              # a favourite: kept, so never destroyed
+        self.assertFalse(A.CanDestroy(A.Entry(0, 1)))
         self.assertEqual(e.errors(), [])
 
     def test_a_slot_that_changed_or_a_game_that_refuses_destroys_nothing(self):
@@ -27350,6 +28614,135 @@ class ItemActions(unittest.TestCase):
         e.cmd("off")
         self.assertIsNone(self.asked(e))
         self.assertEqual(e.errors(), [])
+
+
+class SlotMarks(unittest.TestCase):
+    """A small mark on each slot of the game's own bags: a corner by the item's kind, a star on a favourite, a coin
+    on what you set as always junk (SlotMarks.lua, ItemRules.lua)."""
+
+    def env(self):
+        e = Env()
+        put, T = e.mock.put, e.lua.table
+        put(0, 1, T(id=2589, name="Linen Cloth", quality=1, price=13, count=20, stack=20, **{"class": 7}))
+        put(0, 2, T(id=2000, name="Bronze Axe", quality=2, price=500, **{"class": 2}))
+        put(0, 3, T(id=3001, name="Broken Fang", quality=0, price=5, **{"class": 15}))
+        put(0, 4, T(id=118, name="Minor Healing Potion", quality=1, price=5, **{"class": 0}))
+        put(0, 5, T(id=4496, name="Small Brown Pouch", quality=1, price=25, **{"class": 1}))
+        e.lua.execute("""
+            ContainerFrameCombinedBags = CreateFrame("Frame", "ContainerFrameCombinedBags", UIParent)
+            local w = ContainerFrameCombinedBags
+            w.slots, w.redrawn = {}, 0
+            for slot = 1, 6 do
+                local b = CreateFrame("Button", nil, w)
+                b.GetBagID = function() return 0 end
+                b.GetID = function() return slot end
+                w.slots[slot] = b
+            end
+            w.EnumerateValidItems = function(self) return ipairs(self.slots) end
+            w.UpdateItems = function(self) self.redrawn = self.redrawn + 1 end
+            w:Show()
+        """)
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        return e
+
+    def mark(self, e, slot):
+        return e.ns.SlotMarks.marks[e.g.ContainerFrameCombinedBags.slots[slot]]
+
+    def test_a_corner_by_kind(self):
+        e = self.env()
+        S = e.ns.SlotMarks
+        self.assertTrue(e.db.slotMarks)                              # on by default
+        kinds = {slot: (self.mark(e, slot).kind, self.mark(e, slot).corner.shown) for slot in range(1, 6)}
+        self.assertEqual(kinds, {1: ("trade", True), 2: ("gear", True), 3: ("junk", True), 4: ("consumable", True),
+                                 5: (None, False)})                  # (a bag: no corner)
+        self.assertIsNone(self.mark(e, 6))                           # an empty slot: no mark made
+        self.assertEqual(list(self.mark(e, 2).corner.vcolor.values())[:3], list(S.COLOURS.gear.values()))
+        self.assertFalse(self.mark(e, 1).badge.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_redraw_is_followed_once_a_frame(self):
+        e = self.env()
+        S = e.ns.SlotMarks
+        w = e.g.ContainerFrameCombinedBags
+        before = S.passes
+        for _ in range(5):
+            w.UpdateItems(w)                                         # the game redraws, again and again
+        self.assertEqual(w.redrawn, 5)                               # (its own redraw runs as before)
+        e.update(0.1)
+        self.assertEqual(S.passes, before + 1)                       # ours: once
+        w.Hide(w)
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        self.assertEqual(S.last, 0)                                  # closed: no button looked at
+        self.assertEqual(e.errors(), [])
+
+    def test_a_star_on_a_favourite_and_a_coin_on_always_junk(self):
+        e = self.env()
+        S, R = e.ns.SlotMarks, e.ns.ItemRules
+        R.Set(2589, "fav")
+        R.Set(2000, "junk")
+        R.Set(3001, "junk")                                          # grey: the game's own coin is enough
+        e.update(0.1)
+        star, coin = self.mark(e, 1).badge, self.mark(e, 2).badge
+        self.assertTrue(star.shown)
+        self.assertIn(S.STAR, (star.atlas, star.texture)) if star.atlas else self.assertEqual(star.texture, S.STAR_FILE)
+        self.assertTrue(coin.shown)
+        self.assertFalse(self.mark(e, 3).badge.shown)
+        R.Set(2589, "fav")                                           # set again: cleared, and the star goes
+        e.update(0.1)
+        self.assertFalse(self.mark(e, 1).badge.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_off_leaves_the_games_buttons_as_they_were(self):
+        e = Env()
+        e.mock.put(0, 1, e.lua.table(id=2589, name="Linen Cloth", quality=1, price=13, **{"class": 7}))
+        e.lua.execute("""
+            ContainerFrameCombinedBags = CreateFrame("Frame", "ContainerFrameCombinedBags", UIParent)
+            local b = CreateFrame("Button", nil, ContainerFrameCombinedBags)
+            b.GetBagID = function() return 0 end
+            b.GetID = function() return 1 end
+            ContainerFrameCombinedBags.slots = { b }
+            ContainerFrameCombinedBags.EnumerateValidItems = function(self) return ipairs(self.slots) end
+            KEYS = {}
+            for k in pairs(b) do KEYS[k] = true end
+        """)
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        button = e.g.ContainerFrameCombinedBags.slots[1]
+        self.assertTrue(self.mark(e, 1).shown)
+        self.assertEqual([k for k in button.keys() if not e.g.KEYS[k]], [])   # nothing written into the game's button
+        e.cmd("slotmarks off")
+        self.assertFalse(e.ns.SlotMarks.active)
+        self.assertFalse(self.mark(e, 1).shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_no_mark_is_made_in_a_fight(self):
+        e = Env()
+        e.mock.put(0, 1, e.lua.table(id=2589, name="Linen Cloth", quality=1, price=13, **{"class": 7}))
+        e.lua.execute("""
+            ContainerFrameCombinedBags = CreateFrame("Frame", "ContainerFrameCombinedBags", UIParent)
+            local b = CreateFrame("Button", nil, ContainerFrameCombinedBags)
+            b.GetBagID = function() return 0 end
+            b.GetID = function() return 1 end
+            ContainerFrameCombinedBags.slots = { b }
+            ContainerFrameCombinedBags.EnumerateValidItems = function(self) return ipairs(self.slots) end
+        """)
+        e.mock.state.combat = True
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        self.assertIsNone(self.mark(e, 1))
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        e.update(0.1)
+        self.assertTrue(self.mark(e, 1).shown)                       # made once the fight is over
+        self.assertEqual(e.errors(), [])
+
+    def test_in_the_debug_report(self):
+        e = self.env()
+        rows = " | ".join(e.ns.Debug.Collect("asked")["slot marks"].values())
+        self.assertIn("slot marks true", rows)
+        self.assertIn("ContainerFrameCombinedBags.UpdateItems", rows)
 
 
 class BagProbe(unittest.TestCase):
@@ -33501,8 +34894,9 @@ class DungeonMaps(unittest.TestCase):
         texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]  # its log: no quests known yet
         self.assertEqual(texts, ["Quests", "None known yet. The quests you take for this dungeon show here."])
         box = e.g.WorldMapFrame.ScrollContainer
-        self.assertTrue(e.same(M.view.parent, box))
-        self.assertGreater(M.view.level, 40)                                     # above the map's pins
+        self.assertTrue(e.same(M.view.parent, e.g.WorldMapFrame))                # the world map's: it closes with it
+        self.assertTrue(e.same(M.view.points[1][2], e.g.UIParent))               # in a dungeon: the whole screen,
+        self.assertEqual(M.view.level, M.OVER)                                   # over the game's map window
         self.assertFalse(M.crumb.shown)                                           # (ours is open: its button waits)
         # the game's map is never touched: its picture stays shown, its map never switched
         self.assertTrue(box.Child.shown)
@@ -33510,6 +34904,9 @@ class DungeonMaps(unittest.TestCase):
         M.view.back.scripts.OnClick(M.view.back)                                  # back a level: the list
         self.assertTrue(M.Shown())
         self.assertEqual(M.mode, "list")
+        self.assertTrue(e.same(M.view.points[1][2], box))                        # over the map's picture again,
+        self.assertGreater(M.view.level, 40)                                     # above its pins
+        self.assertLess(M.view.level, M.OVER)
         self.assertTrue(M.view.list.shown)
         self.assertEqual(M.view.back.label.text, "World map")
         self.assertEqual(M.list.head.text, "Azshara")                             # the zone of the one you are in
@@ -33854,10 +35251,11 @@ class DungeonMaps(unittest.TestCase):
         icons = [i for i in M.view.side.loot.values() if i.shown]
         self.assertEqual([(i.item, i.count) for i in icons], [(5404, 3), (6446, 1)])   # most seen first, as given
         self.assertEqual(icons[0].art.texture, 1000 + 5404)
-        art_beside = M.view.art.width
-        M.ToggleLog()                                                             # the log hidden: the map takes its room
-        self.assertFalse(M.view.side.shown)
-        self.assertGreater(M.view.art.width, art_beside)
+        art_under = M.view.art.width
+        M.ToggleLog()                                                             # the log hidden: it lay over the
+        self.assertFalse(M.view.side.shown)                                       # map, so the map keeps its size
+        self.assertFalse(M.view.panel.shown)
+        self.assertEqual(M.view.art.width, art_under)
         self.assertIn("bosses remembered: wc 2; ENCOUNTER_END heard 5, remembered 3", M.BossReport())
         self.assertEqual(e.errors(), [])
 
@@ -34672,6 +36070,124 @@ class DungeonMaps(unittest.TestCase):
         """A frame's last anchor (point, to, its point, x, y)."""
         return f.points[len(f.points)]
 
+    def test_in_a_dungeon_the_map_fills_the_screen_and_the_log_lies_over_it_shown_or_hidden_with_r3(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            NAV = {}
+            SmartNavigation = { GetCurrentButton = function() return NAV.b end,
+                                SetTargetButtonForFrame = function(_, frame, b) NAV.target = b end }
+            UnitFactionGroup = function() return "Horde" end
+            ControllerCamHUD.ns.DungeonMapData.QUESTS.sm = {
+                { id = 95900, name = "Into the Monastery", side = "Horde", from = "A Scout", map = 1420,
+                  x = 0.6, y = 0.5 },
+            }""")
+        nav = e.lua.globals().NAV
+        e.mock.openMap(True)
+        M.Show("sm", 1, "test")
+        e.lua.execute("""                                                         -- (the screen 1365 x 768; the map's
+            local v = ControllerCamHUD.ns.DungeonMaps.view                        -- picture, windowed, 800 x 500)
+            v.GetWidth = function(self) return self.full and 1365 or 800 end
+            v.GetHeight = function(self) return self.full and 768 or 500 end""")
+        M.Draw()
+        self.assertTrue(e.same(M.view.points[1][2], e.g.UIParent))
+        self.assertEqual((M.view.art.width, M.view.art.height), (1041, 694))     # as tall as the screen allows,
+        panel = M.view.panel                                                      # its shape kept
+        self.assertTrue(panel.shown)
+        self.assertIn("Into the Monastery", self.side(e))
+        self.assertEqual(M.view.side.w, 353)                                      # a third of the map or so,
+        self.assertEqual(panel.width, 353 + 16)
+        self.assertTrue(e.same(self.last(panel)[2], M.view.art))                  # laid over it, down its right
+        self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
+        self.assertTrue(M.Aim())
+        self.assertTrue(e.same(nav.target, M.view.side.marks[1]))                 # the cursor on its first quest
+        self.assertIn("Hide the log", M.view.hint.text)
+        self.key(e, "PADRSTICK", "DungeonMapsInside")                             # R3: the log hidden
+        self.assertFalse(panel.shown)
+        self.assertFalse(M.view.side.marks[1].shown)
+        self.assertEqual(M.view.art.width, 1041)                                  # (the map was under it all along)
+        self.assertTrue(e.same(nav.target, M.view.next))                          # the cursor: the floor arrows
+        self.assertTrue(M.view.next.shown)
+        self.assertFalse(e.db.dungeonMapView.log)                                 # kept
+        self.assertIn("Dungeon log", M.view.hint.text)
+        self.key(e, "PADRSTICK", "DungeonMapsInside")                             # and shown again
+        self.assertTrue(panel.shown)
+        self.assertTrue(e.same(nav.target, M.view.side.marks[1]))
+        M.ShowQuest(M.quests.open[1])                                             # a giver's zone, its flag on the
+        self.assertEqual(M.mode, "giver")                                         # right: the log on the left
+        self.assertEqual(self.last(panel)[1], "BOTTOMLEFT")
+        self.key(e, "PAD2", "DungeonMapsInside")
+        self.assertEqual(M.mode, "dungeon")
+        self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
+        self.key(e, "PAD2", "DungeonMapsInside")                                  # the list: over the map's
+        self.assertEqual(M.mode, "list")                                          # picture again
+        self.assertTrue(e.same(M.view.points[1][2], e.g.WorldMapFrame.ScrollContainer))
+        self.assertLess(M.view.level, M.OVER)
+        self.assertFalse(panel.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_over_the_screen_the_games_map_window_is_out_of_the_cursors_reach_until_ours_goes(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            NAV = { ignored = {}, cleared = {} }
+            SmartNavigation = { GetCurrentButton = function() return nil end, SetTargetButtonForFrame = function() end }
+            SmartNavigation_MarkFrameIgnored = function(f) NAV.ignored[#NAV.ignored + 1] = f end
+            SmartNavigation_ClearIgnoreStatus = function(f) NAV.cleared[#NAV.cleared + 1] = f end
+            QuestMapFrame = CreateFrame("Frame", "QuestMapFrame", WorldMapFrame)  -- its quest log
+            NAV.round = CreateFrame("Button", nil, WorldMapFrame)                 -- a round button
+            NAV.elsewhere = CreateFrame("Frame", "Elsewhere", UIParent)           -- not the map window's
+            WorldMapFrame.overlayFrames = { NAV.round, NAV.elsewhere }""")
+        nav = e.lua.globals().NAV
+        canvas = e.g.WorldMapFrame.ScrollContainer.Child
+        e.mock.openMap(True)
+        M.Show("wc", 1, "test")
+        ignored = list(nav.ignored.values())
+        self.assertEqual(len(ignored), 3)
+        self.assertTrue(e.same(ignored[0], nav.round))
+        self.assertTrue(e.same(ignored[1], e.g.QuestMapFrame))
+        self.assertTrue(e.same(ignored[2], canvas))                               # (the picture last)
+        e.mock.state.combat = True                                                # backed out in a fight: the game's
+        self.key(e, "PAD2", "DungeonMapsInside")                                  # navigation is not touched in one
+        self.assertEqual(M.mode, "list")
+        self.assertEqual(len(nav.cleared), 0)
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")                                       # given back once it is over
+        self.assertEqual(len(nav.cleared), 3)
+        self.assertTrue(e.same(nav.cleared[3], canvas))
+        self.assertFalse(M.covered)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_says_what_the_client_gives_inside_a_dungeon_for_marks_on_the_map(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.assertIn("not looked yet", M.InsideReport())
+        self.assertIsNone(M.InsideLook("test"))                                   # outside one: no look
+        self.enter(e, 43, "Wailing Caverns")
+        e.mock.bestMap = 7003
+        e.mock.maps[7003] = e.lua.table(mapType=4, name="Wailing Caverns")
+        e.mock.mapArt[7003] = e.lua.table(448454, 448458)                         # the game's own picture of it
+        e.mock.pos = e.lua.table(0.4, 0.6)
+        e.mock.units.party1 = e.lua.table(name="Friend")
+        e.mock.openMap(True)
+        report = M.InsideReport()
+        self.assertIn("the world map opened: Wailing Caverns (instance 43, ours wc); its map 7003 (our floor 1, the "
+                      "same picture); you 0.400, 0.600; party party1 0.400, 0.600; bosses on its map not on this "
+                      "client; world position not on this client", report)
+        e.mock.pos = e.lua.table(e.mock.secret(), e.mock.secret())               # kept secret: said so
+        e.mock.mapArt[7003] = e.lua.table(999)
+        e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+        self.assertIn("a boss fight ended: Wailing Caverns (instance 43, ours wc); its map 7003 (a picture not ours "
+                      "(999)); you secret; party party1 secret", M.InsideReport())
+        e.mock.bestMap = e.mock.secret()
+        for _ in range(M.INSIDE_LOOKS):
+            M.InsideLook("test")
+        self.assertNotIn("the world map opened", M.InsideReport())               # the last few kept
+        self.assertIn("test: Wailing Caverns (instance 43, ours wc); its map secret", M.InsideReport())
+        section = [s for s in e.ns.Debug.SECTIONS.values() if s[1] == "dungeon maps"][0]
+        self.assertIn(M.InsideReport(), list(section[2]().values()))              # (in the debug report)
+        self.assertEqual(e.errors(), [])
+
     def test_ours_keeps_clear_of_the_games_hint_bar_search_box_and_round_buttons(self):
         e = self.env()
         M = e.ns.DungeonMaps
@@ -34682,10 +36198,11 @@ class DungeonMaps(unittest.TestCase):
         e.lua.execute("""
             local M = ControllerCamHUD.ns.DungeonMaps
             M.view.GetRect = function() return 0, 0, 1000, 600 end
-            local function Put(parent, name, l, b, w, h, strata)
+            local function Put(parent, name, l, b, w, h, strata, level)
                 local f = CreateFrame("Frame", name, parent)
                 f.GetRect = function() return l, b, w, h end
                 if strata then f:SetFrameStrata(strata) end
+                f:SetFrameLevel(level or 9000)                            -- (drawn over ours, unless said)
                 f:Show()
                 return f
             end
@@ -34694,6 +36211,7 @@ class DungeonMaps(unittest.TestCase):
             Put(WorldMapFrame, "MockPin", 0, 500, 34, 34)                 -- a round button down the left
             Put(WorldMapFrame, "MockPane", 100, 100, 950, 500)            -- a pane of its own: not a bar
             Put(WorldMapFrame, "MockHidden", 300, 60, 400, 50):Hide()     -- not shown: not in the way
+            Put(WorldMapFrame, "MockUnder", 300, 0, 400, 80, nil, 5)      -- a bar of the map window ours covers
             Put(UIParent, "MockPopup", 300, 400, 400, 100, "DIALOG")      -- a pop-up over everything: not a bar
             Put(UIParent, "MockOuter", 0, 0, 200, 30)                     -- a bar at the map's strata, from outside
             local unplaced = CreateFrame("Frame", "MockUnplaced", WorldMapFrame)   -- not placed: no rect at all
@@ -34709,8 +36227,8 @@ class DungeonMaps(unittest.TestCase):
         report = M.ClearReport()
         for name in ("MockHintBar bottom 54", "MockSearch top 29", "MockPin left 38", "MockOuter bottom 34"):
             self.assertIn(name, report)
-        for name in ("MockPane", "MockHidden", "MockPopup"):
-            self.assertNotIn(name, report)
+        for name in ("MockPane", "MockHidden", "MockPopup", "MockUnder"):     # (under ours in a dungeon: covered,
+            self.assertNotIn(name, report)                                        # nothing to keep clear of)
         self.assertEqual(self.last(M.view.hint)[5], M.EDGE - 2 + 54)           # our buttons above the game's
         self.assertEqual(self.last(M.view.hint)[4], M.EDGE + 38)               # and right of its round buttons
         self.assertEqual(self.last(M.view.title)[5], -8 - 29)                  # the title below its search box
@@ -37506,6 +39024,45 @@ class TrackedBuffs(unittest.TestCase):
         e.cmd("reducemotion on")                                     # Reduce animations: no fire at all
         tick(True)
         self.assertFalse(fire.burning)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_fire_the_game_plays_comes_up_and_burns_out_too(self):
+        e = Env()
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        S = e.ns.Stacks
+        host = e.g.CreateFrame("Frame")
+        text = e.ns.FontString(host, 12, "LEFT")
+        fire = S.Fire(host, host, text, 0, 0)
+        tick = lambda on: S.FireTick(fire, 0.05, e.mock.time, on)
+        for _ in range(13):
+            e.mock.advance(0.05)
+            tick(True)
+        self.assertTrue(fire.em.native)
+        self.assertGreater(fire.heat, 0.9)
+        up = len(list(fire.em.ring.values()))
+        self.assertGreater(up, 5)
+        for _ in range(6):                                           # the stack is spent: no flame follows,
+            e.mock.advance(0.05)
+            tick(False)
+        self.assertEqual(len(list(fire.em.ring.values())), up)
+        self.assertTrue(fire.burning)                                # those that are up finish their rise,
+        self.assertLess(fire.heat, 0.5)
+        for _ in range(30):
+            e.mock.advance(0.05)
+            tick(False)
+        self.assertFalse(fire.burning)                               # and then it is out
+        self.assertEqual(fire.glow.alpha, 0)
+        # nothing of it is left to be seen: a callout's row is used again for the next cooldown, and spent
+        # flames once stood on it at full strength (seen in the game, 2026-12-08)
+        self.assertFalse(any(t.shown or t.drawn != 0 for t in fire.em.ring.values()))
+        e.ns.db.effects = 2                                          # Subtle: the glow, no flames
+        plays = sum(t.groups[1].plays for t in fire.em.ring.values())
+        for _ in range(10):
+            e.mock.advance(0.05)
+            tick(True)
+        self.assertGreater(fire.glow.alpha, 0)
+        self.assertEqual(sum(t.groups[1].plays for t in fire.em.ring.values()), plays)
         self.assertEqual(e.errors(), [])
 
 

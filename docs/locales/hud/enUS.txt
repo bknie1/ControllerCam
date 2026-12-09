@@ -182,10 +182,6 @@ Sell %d items?\n\n%s
 Sell
 Quick move works at a vendor (sell), a banker (deposit, withdraw), in a trade or at the mailbox.
 Point at an item first.
-%s: kept, never sold
-%s: bank, deposited when you ask (never sold)
-%s: no mark
-%s: junk, sold with the rest
 Quick move: sell, bank, trade or mail the item you point at
 Mark the item: junk / kept / bank / no mark
 Deposit: put in the bank what it already holds, and what you marked for it
@@ -241,6 +237,9 @@ Inventory
 and %d more
 Total
 This client's bank cannot be sorted from here.
+your backpack
+bag %d
+The game leaves %s out of sorting, so its gaps stay. To sort it too: point at its icon in your bags, press Y and untick Ignore this bag: Cleanup.
 This client has no bag sorting.
 Bank sorted.
 Bank sorted. Press again to sort your bags.
@@ -341,6 +340,7 @@ in your equipment set %s
 in one of your equipment sets
 worth %s at auction
 more than it is worth to wear
+you marked it as a favourite
 you chose to keep it
 you marked it for the auction house
 your only tool of its kind
@@ -444,13 +444,9 @@ Requires level
 Stacks to
 Item ID
 not seen yet
-junk
-kept
-bank
-Your mark
+Your rule
 Item details: everything about the item you point at
 show everything about the item you point at (or the one given): prices, who holds it, your mark
-no mark
 That item has changed: point at it again.
 The game kept %s: destroy it from its own bags.
 Destroyed %s.
@@ -459,16 +455,33 @@ This item begins a quest.
 This is a quest item.
 Destroy %s?
 It can't be undone.
-Item details
+Clear favourite
+Favourite
+Clear never junk
+Never junk
+Clear always junk
+Always junk
 Back
+Favourite: kept and starred. Never junk: never sold. Always junk: sold at the next merchant.
+Item details
+Clear for the bank
+For the bank
 Try on
-Change mark
+Rules
 More
 Not in a fight.
 Item actions: try on, mark, details or destroy the item you point at
 Hold R3 on an item for its actions
 while your bags or the bank are open, holding the right stick button on an item asks what to do with it: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's own bags and item menu stay as they are
 ask what to do with the item you point at: try on, mark, details, destroy
+no rule
+%s: favourite, kept and starred on its slot
+%s: kept, never sold
+%s: junk, sold with the rest
+%s: bank, deposited when you ask (never sold)
+%s: no mark
+Kind marks on your bag slots
+a small corner on each item in the game's own bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. A favourite of yours gets a gold star, and an item you set as always junk a coin, so you can tell at a glance what stays and what goes
 The game kept your Soul Shards: destroy them from its own bags.
 The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings.
 Spare Soul Shards destroyed: %d
@@ -1198,7 +1211,10 @@ Sort
 %d free
 Empty slot
 In a fight, close your bags with B.
+junk
+kept
 for the bank
+no mark
 No empty slot.
 %s is on your cursor: put it on a button of your gamepad bar.
 Buy a bank bag slot for %s?
@@ -2133,6 +2149,7 @@ You hold no shares of it.
 Nobody lends Mrglcoin. Nobody would ever get it back.
 You are not short of it.
 Nobody sells puts on Mrglcoin.
+The lesson is over: play it again, or go back to the lessons.
 The back room trades only at Booty Bay, Gadgetzan and Everlook.
 The board waits for the next bell: read the auction house and it rings.
 Not enough chits: it costs %s.
@@ -2154,6 +2171,41 @@ New lesson: %s, under Lessons.
 No prices yet: read all prices and the board opens.
 Worth %s: you %s, the whole market %s since you started.
 %s to spend
+Choose %s and buy a share of it. Then ring the bell three times and watch each house move as its goods did.
+%s and %s trade the same ore. Buy 4 shares of each, ring the bell four times, and see which of the two swings further.
+Spread your thousand chits over at least three of these houses, then ring the bell three times. One house has a very bad day: end worth at least 930 chits.
+Buy 5 shares of %s and hold them while the bell rings four times. Every trade pays the Broker his cut, so make no more than two trades and end worth more than 1000 chits.
+%s just jumped 15%% at one bell. A price that has jumped often falls back some. Leave it alone, buy %s or nothing, and ring the bell three times.
+%s rose 12%% on 2 goods; %s rose 3%% on 30. A move on few goods tells you less. Buy the one you trust, ring the bell three times, and end worth more than 1000 chits.
+Buy 9 shares of %s. Each bell here stands for two weeks, and the house pays you at every one. Buy another share whenever the payments add up to its price, and hold at least 11 after six bells.
+Six bells. %s holds a little of everything and climbs slowly, while the houses jump about. Holding it is the score to beat: end worth at least 1030 chits.
+Mrglcoin follows no goods: it is worth what the next buyer pays. Buy 9 coins and no more, ring the bell five times, and see what they are worth at the end.
+Mrglcoin is climbing. Buy 10 coins and sell them before its promoter leaves with the money: no bell warns you. End worth at least 1000 chits.
+%s is falling. Sell 4 shares short: open the trade and change its kind to %s. Ring the bell three times, then buy them back with %s, and keep the difference.
+Sell short
+Buy back
+Sell 4 shares of %s short (%s), then ring the bell three times. The price rises against you: buy back early, or watch what the Broker does when what you set aside runs low.
+You are short 4 shares of %s, and word from the road says it will rise. Every short seller must buy back, and their buying lifts the price further. Buy yours back before it runs away: end worth at least 940 chits.
+You hold 5 shares of %s, and there is word of trouble. Insure them: open the trade, change its kind to %s, and take 5. Ring the bell three times and see what the put is worth then.
+Put at today's price
+Buy a put on 5 shares of %s before the first bell: open the trade and change its kind to %s. Ring the bell six times. The price never falls under it: count its bells running out.
+You hold 3 shares each of three houses. Ring the bell four times and sell nothing, whatever the board does: a fall is only a loss once you sell into it.
+%s has doubled in five bells, and you hold 4 shares bought at 100. Nobody rings a bell at the top. Sell them while others still buy: end worth at least 950 chits.
+You hold 5 shares of %s. Ring the bell three times and make no trade. On the real board a bell rings at most once in two hours, when you read the auction house, so one look a day earns the same as watching all day.
+Buy 4 shares of %s and 4 of %s, then ring the bell four times; each stands for four days. One house pays you chits, the other grows in price. Add up both at the end.
+%s fell 8%% at the last bell. An Alliance house often buys back its own shares after a hard fall. Buy 5 shares and ring the bell twice.
+%s holds shares of %s and %s, yet sells 15%% under what they are worth. Buy 5 shares and ring the bell three times: watch the gap close.
+Guards raided %s, and its price fell by a quarter though what it holds did not change. Fear fades. Buy 5 shares and ring the bell three times.
+%s sells a tenth under what it holds. Buy 5 shares and ring the bell twice: someone is about to buy the whole shell at its full worth.
+Word from the road says %s will rise. Buy 5 shares on the rumour, ring the bell, sell them when the news is out, and ring it once more.
+Here the Steamwheedle Cartel counts you %s, so the Broker's cut is a fifth smaller. Buy 9 shares of %s and read the cut on the trade sheet before you confirm: without that standing it would be 9 chits. Then ring the bell.
+Mrglcoin may double, or its promoter may leave tonight. Buy some, but keep at least half your chits out of it, and ring the bell three times. End worth at least 500 chits: a trader who loses half must double what is left to get back.
+Lessons: %d of %d passed. Choose one and play it.
+Passed: %s.
+The Steamwheedle Cartel takes note: +%d standing.
+Not this time: read the task again and have another go.
+Every bell has rung: make your last trades, then close the lesson.
+%d of %d bells rung
 %d%% to sell
 Sure to go (%d%%)
 That one sells itself (%d%%)
@@ -2183,9 +2235,13 @@ the deposits cost more than it brings
 the rest may still be up
 The Broker
 Market
+Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again.
+Your bags are open over the Market. The d-pad puts them away.
+Your bags have the controller. B closes them, and the Market hears your buttons again.
 every coin counted, friend
 Nothing in your bags can be sold here.
 One day of prices so far: a candle comes each day you visit the auction house.
+Faint: the house's books before you came. Then a price at each bell.
 A price at each bell: green up, red down
 Each visit a candle: green closed higher, red lower
 30 days, the day's lowest: green up, red down
@@ -2206,9 +2262,6 @@ You posted %d here, %d auctions sold
 Best
 No price known: read the auction house first.
 %d came back unsold
-Sell short
-Buy back
-Put at today's price
 Put a tenth under
 Each put costs
 You may sell at
@@ -2225,6 +2278,8 @@ You get today's price, less the cut.
 You sell borrowed shares now and must buy them back later. If the price rises, there is no limit to what you can lose; the Broker buys them back for you if your loss nears what you set aside.
 You buy back the shares you owe. What you set aside comes back to you.
 For %d bells you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now.
+Play it, or meet it on the real board, and the Broker says what it teaches.
+The task: %s
 Your account
 %s (%s) since the bell before
 Your worth by bell starts with this one.
@@ -2234,6 +2289,7 @@ In shorts
 In puts, if used now
 Since you started: you %s, the whole market %s
 Weeks closed ahead of the Skyborne fund: %d of %d
+You ended worth %s.
 Steamwheedle Cartel
 Short selling and puts are open to you.
 The next bell can ring in %d min, when you read the auction house.
@@ -2245,6 +2301,8 @@ You hold %d, paid %s, worth %s now.
 You are short %d, set aside %s; buying back now: %s.
 The Broker: ask what stands behind it. Here, nothing but a murloc.
 Your worth at each bell: green up, red down
+Passed
+Not played
 %d shares, paid %s
 Short: %s
 %d shares owed, %s set aside
@@ -2256,8 +2314,12 @@ Confirm: %s
 How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
-Use the put
+Play
 Houses
+Play again
+Use the put
+Close the lesson
+Ring the bell
 Lessons
 Nothing in your bags to sell here.
 Nothing sells better here than at a vendor today; %d might, with patience.
@@ -2292,8 +2354,8 @@ Your book, friend, best first: %d of %d sell well.
 Your sales, best first: %d of %d sell well.
 About %s earned in all.
 Posting %s: set your price, how many and how long; A posts it.
+A practice board: nothing here touches your real account.
 Play money only: chits buy nothing outside this board.
-No lessons yet: they come as you trade.
 Nothing posted from here yet.
 None of yours are up, and you have no bids.
 Quick sale
@@ -2370,6 +2432,7 @@ Remove favourite
 Add favourite
 %s: no longer marked for the auction house
 %s: marked to sell at the auction house
+Buying is the only trade open here.
 This client's auction house cannot be posted to from here.
 Posted %d for %s.
 Market at the auction house: open / close
@@ -2385,6 +2448,8 @@ Market: price tape
 a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape
 Market: the Exchange
 a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, the Goblin back room's shells (traded at Booty Bay, Gadgetzan and Everlook), a murloc's coin, short selling and puts, and the Broker's lessons on trading. The board moves at most every two hours, when you read the auction house; off: no such page
+Market: the d-pad puts your bags away
+the game opens your bags with the auction house, over the Market, and while they are open they take some of your buttons; with this on, your first press of the d-pad in the Market closes them, by the bags' own close button; off: they stay until you close them
 open or close the Market (a tab of the auction house)
 which auction house this client has (for troubleshooting)
 farm

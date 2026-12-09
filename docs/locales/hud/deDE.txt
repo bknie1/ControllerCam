@@ -182,10 +182,6 @@ Ungewöhnlich
 Verkaufen
 Schnelles Verschieben funktioniert bei einem Händler (verkaufen), einem Bankier (einzahlen, abheben), im Handel oder am Briefkasten.
 Zeige zuerst auf einen Gegenstand.
-%s: behalten, nie verkauft
-%s: Bank, wird auf Wunsch eingezahlt (nie verkauft)
-%s: keine Markierung
-%s: Plunder, wird mit dem Rest verkauft
 Schnelles Verschieben: Gegenstand, auf den du zeigst, verkaufen, einzahlen, handeln oder verschicken
 Gegenstand markieren: Plunder / behalten / Bank / keine Markierung
 Einlagern: in die Bank, was sie schon hat, und was du für sie markiert hast
@@ -241,6 +237,9 @@ Inventar
 und %d weitere
 Gesamt
 Die Bank dieses Clients lässt sich von hier nicht sortieren.
+deinen Rucksack
+Tasche %d
+Das Spiel lässt %s beim Sortieren aus, darum bleiben dort Lücken. Damit auch sie sortiert wird: zeig in deinen Taschen auf ihr Symbol, drück Y und nimm den Haken bei Diese Tasche ignorieren: Aufräumen heraus.
 Dieser Client hat keine Taschensortierung.
 Bank sortiert.
 Bank sortiert. Erneut drücken, um deine Taschen zu sortieren.
@@ -341,6 +340,7 @@ in Eurem Ausrüstungsset %s
 in einem Eurer Ausrüstungssets
 im Auktionshaus %s wert
 mehr, als es Euch zum Tragen wert ist
+du hast es als Favorit markiert
 Ihr habt es zum Behalten markiert
 von dir fürs Auktionshaus markiert
 Euer einziges Werkzeug dieser Art
@@ -444,13 +444,9 @@ Benötigte Stufe
 Stapelt bis
 Gegenstands-ID
 noch nicht gesehen
-Plunder
-behalten
-Bank
-Deine Markierung
+Deine Regel
 Gegenstandsdetails: alles über den Gegenstand, auf den du zeigst
 zeigt alles über den Gegenstand, auf den du zeigst (oder den angegebenen): Preise, wer ihn besitzt, deine Markierung
-keine Markierung
 Dieser Gegenstand hat sich geändert: Zeige erneut darauf.
 Das Spiel hat %s behalten: zerstöre es in seinen eigenen Taschen.
 %s zerstört.
@@ -459,16 +455,33 @@ Dieser Gegenstand startet eine Quest.
 Das ist ein Questgegenstand.
 %s zerstören?
 Das kann nicht rückgängig gemacht werden.
-Gegenstandsdetails
+Favorit entfernen
+Favorit
+Nie Plunder entfernen
+Nie Plunder
+Immer Plunder entfernen
+Immer Plunder
 Zurück
+Favorit: behalten und mit Stern. Nie Plunder: nie verkauft. Immer Plunder: beim nächsten Händler verkauft.
+Gegenstandsdetails
+Für die Bank entfernen
+Für die Bank
 Anprobieren
-Markierung ändern
+Regeln
 Mehr
 Nicht im Kampf.
 Gegenstandsaktionen: den Gegenstand unter dem Zeiger anprobieren, markieren, Details ansehen oder zerstören
 R3 auf einem Gegenstand halten für seine Aktionen
 Während deine Taschen oder die Bank offen sind, fragt das Halten der rechten Sticktaste auf einem Gegenstand, was damit geschehen soll: anprobieren, markieren, Details ansehen oder zerstören. Ein kurzer Druck sortiert oder verschiebt weiterhin, und die Taschen und das Gegenstandsmenü des Spiels bleiben, wie sie sind
 fragt, was mit dem Gegenstand unter dem Zeiger geschehen soll: anprobieren, markieren, Details, zerstören
+keine Regel
+%s: Favorit, behalten und auf seinem Platz mit Stern
+%s: behalten, nie verkauft
+%s: Plunder, wird mit dem Rest verkauft
+%s: Bank, wird auf Wunsch eingezahlt (nie verkauft)
+%s: keine Markierung
+Art-Markierungen auf deinen Taschenplätzen
+eine kleine Ecke an jedem Gegenstand in den Taschen und der Bank des Spiels, gefärbt nach seiner Art: Ausrüstung blau, Verbrauchbares grün, Handwerkswaren bernsteinfarben, Questgegenstände gold, Plunder grau. Ein Favorit bekommt einen goldenen Stern, und ein Gegenstand, den du auf Immer Plunder gesetzt hast, eine Münze, damit du auf einen Blick siehst, was bleibt und was geht
 Das Spiel hat deine Seelensplitter behalten: zerstöre sie in seinen eigenen Taschen.
 Das Spiel zerstört einen Seelensplitter nur auf deinen eigenen Tastendruck: lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
 Überzählige Seelensplitter zerstört: %d
@@ -1198,7 +1211,10 @@ Sortieren
 %d frei
 Freier Platz
 Im Kampf schließt B deine Taschen.
+Plunder
+behalten
 für die Bank
+keine Markierung
 Kein freier Platz.
 %s hängt am Mauszeiger: legt es auf eine Taste Eurer Gamepad-Leiste.
 Einen Bankfach-Taschenplatz für %s kaufen?
@@ -2133,6 +2149,7 @@ Du hältst keine Anteile daran.
 Niemand verleiht Mrglcoin. Niemand bekäme ihn je zurück.
 Du hast davon nichts leer verkauft.
 Niemand verkauft Puts auf Mrglcoin.
+Die Lektion ist vorbei: Spiele sie noch einmal oder geh zurück zu den Lektionen.
 Das Hinterzimmer handelt nur in Beutebucht, Gadgetzan und Ewige Warte.
 Die Tafel wartet auf die nächste Glocke: Lies das Auktionshaus, dann läutet sie.
 Nicht genug Marken: es kostet %s.
@@ -2154,6 +2171,41 @@ Neue Lektion: %s, unter Lektionen.
 Noch keine Preise: lies alle Preise, und die Tafel öffnet sich.
 Wert %s: du %s, der ganze Markt %s, seit du angefangen hast.
 %s zum Ausgeben
+Wähle %s und kaufe einen Anteil daran. Läute dann dreimal die Glocke und sieh zu, wie sich jedes Haus mit seinen Waren bewegt.
+%s und %s handeln mit demselben Erz. Kaufe je 4 Anteile, läute viermal die Glocke und sieh, welches der beiden weiter ausschlägt.
+Verteile deine tausend Marken auf mindestens drei dieser Häuser und läute dann dreimal die Glocke. Ein Haus hat einen sehr schlechten Tag: Sei am Ende mindestens 930 Marken wert.
+Kaufe 5 Anteile an %s und halte sie, während die Glocke viermal läutet. Jedes Geschäft zahlt dem Makler seine Gebühr, also mach höchstens zwei Geschäfte und sei am Ende mehr als 1000 Marken wert.
+%s ist gerade bei einer Glocke um 15%% gesprungen. Ein Preis, der gesprungen ist, fällt oft ein Stück zurück. Lass es liegen, kaufe %s oder nichts und läute dreimal die Glocke.
+%s stieg um 12%% bei 2 Waren; %s stieg um 3%% bei 30. Eine Bewegung bei wenigen Waren sagt dir weniger. Kaufe das Haus, dem du traust, läute dreimal die Glocke und sei am Ende mehr als 1000 Marken wert.
+Kaufe 9 Anteile an %s. Jede Glocke steht hier für zwei Wochen, und das Haus zahlt dir bei jeder. Kaufe einen weiteren Anteil, sobald die Zahlungen seinen Preis ergeben, und halte nach sechs Glocken mindestens 11.
+Sechs Glocken. %s hält ein wenig von allem und steigt langsam, während die Häuser hin und her springen. Ihn zu halten ist das Ergebnis, das es zu schlagen gilt: Sei am Ende mindestens 1030 Marken wert.
+Mrglcoin folgt keinen Waren: Er ist wert, was der nächste Käufer zahlt. Kaufe 9 Münzen und nicht mehr, läute fünfmal die Glocke und sieh, was sie am Ende wert sind.
+Mrglcoin steigt. Kaufe 10 Münzen und verkaufe sie, bevor sein Anpreiser mit dem Geld verschwindet: Keine Glocke warnt dich. Sei am Ende mindestens 1000 Marken wert.
+%s fällt. Verkaufe 4 Anteile leer: Öffne das Geschäft und stelle seine Art auf %s. Läute dreimal die Glocke, kaufe sie dann mit %s zurück und behalte den Unterschied.
+Leer verkaufen
+Zurückkaufen
+Verkaufe 4 Anteile an %s leer (%s) und läute dann dreimal die Glocke. Der Preis steigt gegen dich: Kaufe früh zurück oder sieh zu, was der Makler tut, wenn das Hinterlegte knapp wird.
+Du hast 4 Anteile an %s leer verkauft, und Kunde von der Straße sagt, dass der Preis steigen wird. Jeder Leerverkäufer muss zurückkaufen, und diese Käufe treiben den Preis weiter hoch. Kaufe deine zurück, bevor er davonläuft: Sei am Ende mindestens 940 Marken wert.
+Du hältst 5 Anteile an %s, und es gibt Kunde von Ärger. Versichere sie: Öffne das Geschäft, stelle seine Art auf %s und nimm 5. Läute dreimal die Glocke und sieh, was der Put dann wert ist.
+Put zum heutigen Preis
+Kaufe vor der ersten Glocke einen Put auf 5 Anteile an %s: Öffne das Geschäft und stelle seine Art auf %s. Läute sechsmal die Glocke. Der Preis fällt nie darunter: Zähle mit, wie seine Glocken ablaufen.
+Du hältst je 3 Anteile an drei Häusern. Läute viermal die Glocke und verkaufe nichts, was die Tafel auch tut: Ein Sturz wird erst zum Verlust, wenn du in ihn hinein verkaufst.
+%s hat sich in fünf Glocken verdoppelt, und du hältst 4 Anteile, gekauft zu 100. Am Gipfel läutet niemand eine Glocke. Verkaufe sie, solange andere noch kaufen: Sei am Ende mindestens 950 Marken wert.
+Du hältst 5 Anteile an %s. Läute dreimal die Glocke und mach kein Geschäft. Auf der echten Tafel läutet eine Glocke höchstens einmal in zwei Stunden, wenn du das Auktionshaus liest; ein Blick am Tag bringt also dasselbe wie Zusehen den ganzen Tag.
+Kaufe 4 Anteile an %s und 4 an %s, dann läute viermal die Glocke; jede steht für vier Tage. Ein Haus zahlt dir Marken, das andere wächst im Preis. Zähle am Ende beides zusammen.
+%s ist bei der letzten Glocke um 8%% gefallen. Ein Haus der Allianz kauft nach einem harten Sturz oft eigene Anteile zurück. Kaufe 5 Anteile und läute zweimal die Glocke.
+%s hält Anteile an %s und %s und verkauft sich doch 15%% unter ihrem Wert. Kaufe 5 Anteile und läute dreimal die Glocke: Sieh zu, wie sich die Lücke schließt.
+Wachen haben %s durchsucht, und der Preis fiel um ein Viertel, obwohl sich der Inhalt nicht geändert hat. Angst vergeht. Kaufe 5 Anteile und läute dreimal die Glocke.
+%s verkauft sich ein Zehntel unter seinem Inhalt. Kaufe 5 Anteile und läute zweimal die Glocke: Jemand ist dabei, die ganze Mantelfirma zum vollen Wert zu kaufen.
+Kunde von der Straße sagt, dass %s steigen wird. Kaufe 5 Anteile auf das Gerücht hin, läute die Glocke, verkaufe sie, wenn die Nachricht heraus ist, und läute noch einmal.
+Hier ist dein Ruf beim Dampfdruckkartell %s, also ist die Gebühr des Maklers ein Fünftel kleiner. Kaufe 9 Anteile an %s und lies die Gebühr ab, bevor du bestätigst: Ohne diesen Ruf wären es 9 Marken. Läute dann die Glocke.
+Mrglcoin kann sich verdoppeln, oder sein Anpreiser verschwindet heute Nacht. Kaufe etwas, aber halte mindestens die Hälfte deiner Marken heraus, und läute dreimal die Glocke. Sei am Ende mindestens 500 Marken wert: Wer die Hälfte verliert, muss den Rest verdoppeln, um wieder dort zu sein.
+Lektionen: %d von %d bestanden. Wähle eine und spiele sie.
+Bestanden: %s.
+Das Dampfdruckkartell merkt es sich: +%d Ruf.
+Diesmal nicht: Lies die Aufgabe noch einmal und versuch es wieder.
+Jede Glocke hat geläutet: Mach deine letzten Geschäfte und schließe dann die Lektion ab.
+%d von %d Glocken geläutet
 %d%% Verkaufschance
 Geht sicher weg (%d%%)
 Das verkauft sich von selbst (%d%%)
@@ -2183,9 +2235,13 @@ die Einlagen kosten mehr, als es einbringt
 der Rest läuft vielleicht noch
 Der Makler
 Markt
+Deine Taschen haben den Controller. Drücke das Steuerkreuz: Es räumt sie weg, und der Markt hört deine Tasten wieder.
+Deine Taschen liegen offen über dem Markt. Das Steuerkreuz räumt sie weg.
+Deine Taschen haben den Controller. B schließt sie, und der Markt hört deine Tasten wieder.
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
+Blass: die Bücher des Hauses, bevor du kamst. Danach ein Preis bei jeder Glocke.
 Ein Preis bei jeder Glocke: grün hoch, rot runter
 Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 30 Tage, der niedrigste des Tages: grün hoch, rot runter
@@ -2206,9 +2262,6 @@ Du hast hier %d eingestellt, %d Auktionen verkauft
 Am besten
 Kein Preis bekannt: lies zuerst das Auktionshaus.
 %d kamen unverkauft zurück
-Leer verkaufen
-Zurückkaufen
-Put zum heutigen Preis
 Put ein Zehntel darunter
 Ein Put kostet
 Verkaufen zu
@@ -2225,6 +2278,8 @@ Du erhältst den heutigen Preis, abzüglich der Gebühr.
 Du verkaufst jetzt geliehene Anteile und musst sie später zurückkaufen. Steigt der Preis, ist dein möglicher Verlust unbegrenzt; der Makler kauft sie für dich zurück, wenn dein Verlust an das Hinterlegte heranreicht.
 Du kaufst die Anteile zurück, die du schuldest. Das Hinterlegte bekommst du zurück.
 %d Glocken lang darfst du %d Anteile zu je %s verkaufen, egal wie der Preis dann steht. Du kannst höchstens verlieren, was du jetzt zahlst.
+Spiele sie oder begegne ihr auf der echten Tafel, dann sagt der Makler, was sie lehrt.
+Die Aufgabe: %s
 Dein Konto
 %s (%s) seit der Glocke davor
 Dein Wert Glocke für Glocke beginnt mit dieser.
@@ -2234,6 +2289,7 @@ In Leerverkäufen
 In Puts, jetzt eingelöst
 Seit du angefangen hast: du %s, der ganze Markt %s
 Wochen vor dem Skyborne-Fonds abgeschlossen: %d von %d
+Am Ende warst du %s wert.
 Dampfdruckkartell
 Leerverkäufe und Puts stehen dir offen.
 Die nächste Glocke kann in %d Min. läuten, wenn du das Auktionshaus liest.
@@ -2245,6 +2301,8 @@ Du hältst %d, gezahlt %s, jetzt %s wert.
 Du hast %d leer verkauft, %s hinterlegt; Rückkauf jetzt: %s.
 Der Makler: Frag, was dahintersteht. Hier nichts als ein Murloc.
 Dein Wert bei jeder Glocke: grün hoch, rot runter
+Bestanden
+Nicht gespielt
 %d Anteile, gezahlt %s
 Leerverkauf: %s
 %d Anteile geschuldet, %s hinterlegt
@@ -2256,8 +2314,12 @@ Bestätigen: %s
 Wie viele
 Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
-Put einlösen
+Spielen
 Häuser
+Noch einmal
+Put einlösen
+Lektion abschließen
+Glocke läuten
 Lektionen
 Nichts in deinen Taschen, das sich hier verkaufen lässt.
 Heute bringt hier nichts mehr als beim Händler; %d vielleicht, mit Geduld.
@@ -2292,8 +2354,8 @@ Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
 Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
 Insgesamt etwa %s verdient.
 %s einstellen: Wähle Preis, Menge und Dauer; A stellt es ein.
+Eine Übungstafel: Nichts hier berührt dein echtes Konto.
 Nur Spielgeld: Marken kaufen nichts außerhalb dieser Tafel.
-Noch keine Lektionen: Sie kommen, während du handelst.
 Von hier wurde noch nichts eingestellt.
 Keine deiner Auktionen läuft, und du hast keine Gebote.
 Schnellverkauf
@@ -2370,6 +2432,7 @@ Favorit entfernen
 Favorit hinzufügen
 %s: nicht mehr fürs Auktionshaus markiert
 %s: zum Verkauf im Auktionshaus markiert
+Hier steht nur Kaufen offen.
 In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.
 %d für %s eingestellt.
 Markt im Auktionshaus: öffnen / schließen
@@ -2385,6 +2448,8 @@ Markt: Kursband
 ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band
 Markt: die Börse
 eine Seite des Markts mit einem Handelsspiel, gespielt mit Marken, nie mit Gold: Anteile an neun Handelshäusern, deren Preise den Waren folgen, die du im Auktionshaus liest, die Mantelfirmen des Goblin-Hinterzimmers (gehandelt in Beutebucht, Gadgetzan und Ewige Warte), die Münze eines Murlocs, Leerverkäufe und Put-Optionen und die Lektionen des Maklers zum Handeln. Die Tafel bewegt sich höchstens alle zwei Stunden, wenn du das Auktionshaus liest; aus: keine solche Seite
+Markt: das Steuerkreuz räumt deine Taschen weg
+das Spiel öffnet deine Taschen mit dem Auktionshaus, über dem Markt, und solange sie offen sind, nehmen sie einige deiner Tasten; ist dies an, schließt dein erster Druck auf das Steuerkreuz im Markt sie, mit dem eigenen Schließen-Knopf der Taschen; aus: sie bleiben, bis du sie schließt
 den Markt öffnen oder schließen (ein Reiter des Auktionshauses)
 welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln

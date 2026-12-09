@@ -182,10 +182,6 @@ Vendere %d oggetti?\n\n%s
 Vendi
 Lo spostamento rapido funziona presso un venditore (vendita), un banchiere (deposito, prelievo), in uno scambio o alla cassetta della posta.
 Punta prima un oggetto.
-%s: conservato, mai venduto
-%s: banca, depositato su richiesta (mai venduto)
-%s: nessun segno
-%s: robaccia, venduto con il resto
 Spostamento rapido: vendi, deposita, scambia o spedisci l'oggetto che stai puntando
 Segna l'oggetto: robaccia / conservato / banca / nessun segno
 Deposita: metti in banca ciò che contiene già e ciò che hai segnato per lei
@@ -241,6 +237,9 @@ Inventario
 e altri %d
 Totale
 La banca di questo client non si può riordinare da qui.
+il tuo zaino
+la borsa %d
+Il gioco lascia %s fuori dal riordino, quindi i suoi vuoti restano. Per riordinarla: punta la sua icona nelle borse, premi Y e togli la spunta da Ignora questa borsa: Riordino.
 Questo client non ha l'ordinamento delle borse.
 Banca riordinata.
 Banca riordinata. Premi di nuovo per riordinare le borse.
@@ -341,6 +340,7 @@ nel tuo set di equipaggiamento %s
 in uno dei tuoi set di equipaggiamento
 vale %s all'asta
 più di quanto valga indossarlo
+l'hai segnato come preferito
 hai scelto di tenerlo
 l'hai segnato per la casa d'aste
 il tuo unico attrezzo di questo tipo
@@ -444,13 +444,9 @@ Richiede livello
 Si impila fino a
 ID oggetto
 non ancora visto
-robaccia
-conservato
-banca
-Il tuo segno
+La tua regola
 Dettagli oggetto: tutto sull'oggetto che stai puntando
 mostra tutto sull'oggetto che stai puntando (o su quello indicato): prezzi, chi lo possiede, il tuo segno
-nessun segno
 L'oggetto è cambiato: puntalo di nuovo.
 Il gioco ha tenuto %s: distruggilo dalle sue borse.
 %s distrutto.
@@ -459,16 +455,33 @@ Questo oggetto avvia una missione.
 È un oggetto di una missione.
 Distruggere %s?
 Non si può annullare.
-Dettagli dell'oggetto
+Togli preferito
+Preferito
+Togli mai robaccia
+Mai robaccia
+Togli sempre robaccia
+Sempre robaccia
 Indietro
+Preferito: conservato e con la stella. Mai robaccia: mai venduto. Sempre robaccia: venduto al prossimo mercante.
+Dettagli dell'oggetto
+Togli per la banca
+Per la banca
 Prova
-Cambia contrassegno
+Regole
 Altro
 Non in combattimento.
 Azioni oggetto: prova, contrassegna, vedi i dettagli o distruggi l'oggetto che punti
 Tieni premuto R3 su un oggetto per le sue azioni
 con le borse o la banca aperte, tenere premuto lo stick destro su un oggetto chiede cosa farne: provarlo, contrassegnarlo, vederne i dettagli o distruggerlo. Un tocco continua a ordinare o spostare, e le borse e il menu oggetto del gioco restano come sono
 chiede cosa fare dell'oggetto che punti: provare, contrassegnare, dettagli, distruggere
+nessuna regola
+%s: preferito, conservato e con la stella sul suo spazio
+%s: conservato, mai venduto
+%s: robaccia, venduto con il resto
+%s: banca, depositato su richiesta (mai venduto)
+%s: nessun segno
+Segni di tipo sugli spazi delle borse
+un piccolo angolo su ogni oggetto nelle borse e nella banca del gioco, colorato secondo il tipo: equipaggiamento blu, consumabili verde, materiali ambra, oggetti delle missioni oro, robaccia grigio. Un tuo preferito ha una stella dorata, e un oggetto che hai segnato come sempre robaccia una moneta, così vedi a colpo d'occhio cosa resta e cosa va
 Il gioco ha tenuto i tuoi frammenti d'anima: distruggili dalle sue borse.
 Il gioco distrugge un frammento d'anima solo se premi tu: assegna un tasto a Distruggi i frammenti d'anima in più nelle assegnazioni dei tasti del gioco.
 Frammenti d'anima in più distrutti: %d
@@ -1198,7 +1211,10 @@ Ordina
 %d liberi
 Posto vuoto
 In combattimento, chiudi le borse con B.
+robaccia
+conservato
 per la banca
+nessun segno
 Nessun posto libero.
 %s è sul cursore: mettilo su un pulsante della tua barra del gamepad.
 Comprare uno slot borsa della banca per %s?
@@ -2133,6 +2149,7 @@ Non ne possiedi azioni.
 Nessuno presta Mrglcoin. Nessuno li riavrebbe mai indietro.
 Non sei allo scoperto su questo titolo.
 Nessuno vende put su Mrglcoin.
+La lezione è finita: giocala di nuovo o torna alle lezioni.
 Il retrobottega tratta solo a Baia del Bottino, Gadgetzan e Lungavista.
 Il tabellone aspetta la prossima campanella: leggi la casa d'aste e suonerà.
 Gettoni insufficienti: costa %s.
@@ -2154,6 +2171,41 @@ Nuova lezione: %s, in Lezioni.
 Ancora nessun prezzo: leggi tutti i prezzi e il tabellone si apre.
 Valore %s: tu %s, l'intero mercato %s da quando hai iniziato.
 %s da spendere
+Scegli %s e comprane un'azione. Poi suona la campanella tre volte e guarda ogni casa muoversi come le sue merci.
+%s e %s trattano lo stesso minerale. Compra 4 azioni di ciascuna, suona la campanella quattro volte e guarda quale delle due oscilla di più.
+Distribuisci i tuoi mille gettoni su almeno tre di queste case, poi suona la campanella tre volte. Una casa ha una giornata pessima: chiudi con un valore di almeno 930 gettoni.
+Compra 5 azioni di %s e tienile mentre la campanella suona quattro volte. Ogni operazione paga al Mediatore la sua commissione, quindi non fare più di due operazioni e chiudi con un valore superiore a 1000 gettoni.
+%s è appena balzata del 15%% in una campanella. Un prezzo che è balzato spesso torna un po' indietro. Lasciala stare, compra %s o niente, e suona la campanella tre volte.
+%s è salita del 12%% su 2 merci; %s è salita del 3%% su 30. Un movimento su poche merci ti dice meno. Compra quella di cui ti fidi, suona la campanella tre volte e chiudi con un valore superiore a 1000 gettoni.
+Compra 9 azioni di %s. Qui ogni campanella vale due settimane, e la casa ti paga a ognuna. Compra un'altra azione ogni volta che i pagamenti arrivano al suo prezzo, e possiedine almeno 11 dopo sei campanelle.
+Sei campanelle. %s possiede un po' di tutto e sale piano, mentre le case saltano qua e là. Tenerlo è il risultato da battere: chiudi con un valore di almeno 1030 gettoni.
+Mrglcoin non segue nessuna merce: vale quanto paga il prossimo compratore. Compra 9 monete e non di più, suona la campanella cinque volte e guarda quanto valgono alla fine.
+Mrglcoin sta salendo. Compra 10 monete e vendile prima che il suo promotore se ne vada con i soldi: nessuna campanella ti avvisa. Chiudi con un valore di almeno 1000 gettoni.
+%s sta scendendo. Vendi 4 azioni allo scoperto: apri l'operazione e cambiane il tipo in %s. Suona la campanella tre volte, poi ricomprale con %s e tieniti la differenza.
+Vendi allo scoperto
+Ricompra
+Vendi 4 azioni di %s allo scoperto (%s), poi suona la campanella tre volte. Il prezzo sale contro di te: ricompra presto, oppure guarda cosa fa il Mediatore quando l'accantonato non basta più.
+Sei allo scoperto di 4 azioni di %s, e una voce dalla strada dice che salirà. Chi vende allo scoperto deve ricomprare, e quegli acquisti spingono il prezzo ancora più su. Ricompra le tue prima che scappi: chiudi con un valore di almeno 940 gettoni.
+Possiedi 5 azioni di %s, e una voce dalla strada parla di guai. Assicurale: apri l'operazione, cambiane il tipo in %s e prendine 5. Suona la campanella tre volte e guarda quanto vale allora il put.
+Put al prezzo di oggi
+Compra un put su 5 azioni di %s prima della prima campanella: apri l'operazione e cambiane il tipo in %s. Suona la campanella sei volte. Il prezzo non scende mai sotto: conta le sue campanelle che si esauriscono.
+Possiedi 3 azioni di ciascuna di tre case. Suona la campanella quattro volte e non vendere nulla, qualunque cosa faccia il tabellone: un calo diventa una perdita solo quando ci vendi dentro.
+%s è raddoppiata in cinque campanelle, e possiedi 4 azioni comprate a 100. Nessuno suona una campanella in cima. Vendile finché altri comprano ancora: chiudi con un valore di almeno 950 gettoni.
+Possiedi 5 azioni di %s. Suona la campanella tre volte e non fare nessuna operazione. Sul tabellone vero una campanella suona al massimo una volta ogni due ore, quando leggi la casa d'aste, quindi un'occhiata al giorno rende quanto guardare tutto il giorno.
+Compra 4 azioni di %s e 4 di %s, poi suona la campanella quattro volte; ognuna vale quattro giorni. Una casa ti paga gettoni, l'altra cresce di prezzo. Somma le due cose alla fine.
+%s è scesa dell'8%% all'ultima campanella. Una casa dell'Alleanza spesso ricompra le proprie azioni dopo un calo forte. Compra 5 azioni e suona la campanella due volte.
+%s possiede azioni di %s e %s, eppure si vende il 15%% sotto il loro valore. Compra 5 azioni e suona la campanella tre volte: guarda il divario chiudersi.
+Le guardie hanno perquisito %s, e il suo prezzo è sceso di un quarto anche se quello che c'è dentro non è cambiato. La paura passa. Compra 5 azioni e suona la campanella tre volte.
+%s si vende un decimo sotto quello che possiede. Compra 5 azioni e suona la campanella due volte: qualcuno sta per comprare l'intera società di comodo al valore pieno.
+Una voce dalla strada dice che %s salirà. Compra 5 azioni sulla voce, suona la campanella, vendile quando la notizia è uscita e suonala ancora una volta.
+Qui la tua reputazione presso il Cartello degli Spargifumo è %s, quindi la commissione del Mediatore è più bassa di un quinto. Compra 9 azioni di %s e leggi la commissione prima di confermare: senza quella reputazione sarebbe di 9 gettoni. Poi suona la campanella.
+Mrglcoin può raddoppiare, oppure il suo promotore può andarsene stanotte. Comprane un po', ma tieni fuori almeno metà dei tuoi gettoni, e suona la campanella tre volte. Chiudi con un valore di almeno 500 gettoni: chi perde metà deve raddoppiare ciò che resta per tornare dov'era.
+Lezioni: %d di %d superate. Scegline una e giocala.
+Superata: %s.
+Il Cartello degli Spargifumo ne prende nota: +%d di reputazione.
+Non questa volta: rileggi il compito e riprova.
+Tutte le campanelle hanno suonato: fai le ultime operazioni, poi chiudi la lezione.
+%d campanelle suonate su %d
 %d%% di vendita
 Va via di sicuro (%d%%)
 Si vende da solo (%d%%)
@@ -2183,9 +2235,13 @@ i depositi costano più di quanto rende
 il resto potrebbe essere ancora in vendita
 Il Mediatore
 Mercato
+Le tue borse hanno il controller. Premi la croce direzionale: le mette via e il Mercato sente di nuovo i tuoi tasti.
+Le tue borse sono aperte sopra il Mercato. La croce direzionale le mette via.
+Le tue borse hanno il controller. B le chiude, e il Mercato sente di nuovo i tuoi tasti.
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
+Tenue: i libri della casa prima del tuo arrivo. Poi un prezzo a ogni campanella.
 Un prezzo a ogni campanella: verde in salita, rosso in discesa
 Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 30 giorni, il più basso del giorno: verde su, rosso giù
@@ -2206,9 +2262,6 @@ Hai messo in vendita %d qui, %d aste vendute
 Meglio
 Nessun prezzo noto: leggi prima la casa d'aste.
 %d tornati invenduti
-Vendi allo scoperto
-Ricompra
-Put al prezzo di oggi
 Put un decimo sotto
 Ogni put costa
 Puoi vendere a
@@ -2225,6 +2278,8 @@ Ricevi il prezzo di oggi, meno la commissione.
 Vendi ora azioni prese in prestito e dovrai ricomprarle più avanti. Se il prezzo sale, non c'è limite a quanto puoi perdere; il Mediatore le ricompra per te se la perdita si avvicina a ciò che hai accantonato.
 Ricompri le azioni che devi. Ciò che hai accantonato ti torna indietro.
 Per %d campanelle puoi vendere %d azioni a %s l'una, qualunque sia il prezzo allora. Il massimo che puoi perdere è ciò che paghi ora.
+Giocala, o incontrala sul tabellone vero, e il Mediatore dirà cosa insegna.
+Il compito: %s
 Il tuo conto
 %s (%s) dalla campanella precedente
 Il tuo valore campanella per campanella parte da questa.
@@ -2234,6 +2289,7 @@ Allo scoperto
 In put, se usate ora
 Da quando hai iniziato: tu %s, l'intero mercato %s
 Settimane chiuse davanti al fondo Skyborne: %d su %d
+Hai chiuso con un valore di %s.
 Cartello degli Spargifumo
 Vendita allo scoperto e put sono a tua disposizione.
 La prossima campanella può suonare tra %d min, quando leggi la casa d'aste.
@@ -2245,6 +2301,8 @@ Ne hai %d, pagate %s, ora valgono %s.
 Sei allo scoperto di %d, accantonati %s; ricomprare ora: %s.
 Il Mediatore: chiedi cosa c'è dietro. Qui, nient'altro che un murloc.
 Il tuo valore a ogni campanella: verde in salita, rosso in discesa
+Superata
+Non giocata
 %d azioni, pagate %s
 Allo scoperto: %s
 %d azioni dovute, %s accantonati
@@ -2256,8 +2314,12 @@ Conferma: %s
 Quante
 Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
-Usa la put
+Gioca
 Case
+Gioca di nuovo
+Usa la put
+Chiudi la lezione
+Suona la campanella
 Lezioni
 Niente nelle tue borse da vendere qui.
 Oggi niente rende più qui che da un mercante; %d forse, con pazienza.
@@ -2292,8 +2354,8 @@ Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
 Le tue vendite, il meglio per primo: %d su %d si vendono bene.
 Circa %s guadagnati in tutto.
 Metti all'asta %s: scegli prezzo, quantità e durata; A la pubblica.
+Un tabellone di prova: qui niente tocca il tuo conto vero.
 Solo soldi per gioco: i gettoni non comprano nulla fuori da questo tabellone.
-Ancora nessuna lezione: arrivano mentre commerci.
 Ancora niente messo in vendita da qui.
 Nessuna tua asta è attiva e non hai offerte.
 Vendita rapida
@@ -2370,6 +2432,7 @@ Togli preferito
 Aggiungi preferito
 %s: non più segnato per la casa d'aste
 %s: segnato da vendere alla casa d'aste
+Qui si può solo comprare.
 Da qui non si può mettere in vendita alla casa d'aste di questo client.
 Messo %d a %s.
 Mercato alla casa d'aste: apri / chiudi
@@ -2385,6 +2448,8 @@ Mercato: nastro dei prezzi
 un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro
 Mercato: la Borsa
 una pagina del Mercato con un gioco di borsa giocato con gettoni, mai oro: azioni di nove case commerciali i cui prezzi seguono le merci che leggi alla casa d'aste, le società di comodo del retrobottega goblin (trattate a Baia del Bottino, Gadgetzan e Lungavista), la moneta di un murloc, vendita allo scoperto e put, e le lezioni del Mediatore sul commercio. Il tabellone si muove al massimo ogni due ore, quando leggi la casa d'aste; disattivato: nessuna pagina del genere
+Mercato: la croce direzionale mette via le borse
+il gioco apre le tue borse insieme alla casa d'aste, sopra il Mercato, e finché sono aperte si prendono alcuni dei tuoi tasti; se attivo, la tua prima pressione della croce direzionale nel Mercato le chiude, con il pulsante di chiusura delle borse stesse; disattivato: restano finché non le chiudi
 apri o chiudi il Mercato (una scheda della casa d'aste)
 quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli
