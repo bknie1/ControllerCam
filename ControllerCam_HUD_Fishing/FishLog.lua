@@ -292,6 +292,10 @@ function J:Catch(id, name, icon, quality, count, curious, play)
     elseif best and was then
         ns.Say(L["Your heaviest %s yet: %s (it was %s)."]:format(shown, J.Pounds(weight), J.Pounds(was)))
     end
+    if ns.FishShare and weight then                        -- your guild's fishing board (FishShare.lua), when joined
+        local ok, err = pcall(ns.FishShare.Landed, id, shown, weight, stars, map, where)
+        if not ok then ns.Error(err) end
+    end
     if ns.Readout then                                     -- across the screen, with its stars where it has some
         ns.Readout.Catch(shown, e.icon or icon, quality, count, weight, new, best, stars and J.StarWords(stars))
     end

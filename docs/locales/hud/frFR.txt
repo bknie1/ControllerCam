@@ -630,6 +630,8 @@ personne à qui demander
 Parler aux HUD des autres joueurs
 votre HUD et le leur s'échangent des messages discrets pour les jeux et les nouvelles de quêtes (jamais visibles dans la discussion) ; désactivé, rien n'est envoyé ni lu
 les messages discrets entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
+Te montrer à ta guilde sur la carte
+activé, les membres de ta guilde qui l'ont activé aussi te voient sur leur carte du monde sous la forme d'un petit triangle, et tu les vois ; jamais dans un donjon, un raid ou un champ de bataille, et plus rien n'est envoyé une fois désactivé
 fait
 %s terminée
 Je termine %s.
@@ -1441,6 +1443,7 @@ avec une canne à pêche en main : lancer le jeu de pêche, ou le ranger et le r
 Poissons
 Eaux
 Attirail
+Guilde
 %d pris, %d espèces, %d échappés
 Le plus lourd : %s, %s
 Rien de pris pour l'instant. Emportez une canne au bord de l'eau.
@@ -1462,7 +1465,20 @@ Espèces trouvées ici : %d
 À vous
 Pas encore à vous
 Utiliser ce leurre
+Rejoindre le classement de ta guilde
 ouvrir ou fermer votre journal de pêche : chaque espèce que vous avez prise, la plus lourde de chacune et ses meilleures étoiles, ce que vous en avez appris, les eaux où vous avez pêché et les leurres du jeu de pêche
+Le %s le plus lourd dont ta guilde a entendu parler à %s est désormais le tien : %s (celui de %s pesait %s).
+%s a pêché %s, %s : le plus lourd dont ta guilde a entendu parler ici.
+Cette semaine
+%d pêcheurs, %d espèces
+Là où tu es
+vous
+Tu n'es dans aucune guilde. Le classement est fait pour les pêcheurs d'une guilde.
+Rejoins-le pour partager tes meilleures prises avec ta guilde et voir les leurs. Seule ta guilde les entend, et rien n'est envoyé avant que tu le rejoignes.
+Rien n'a encore été entendu de ta guilde. Tes meilleures prises vont à ta guilde, et les leurs arrivent ici.
+Entendu de %d pêcheurs de ta guilde. Chaque prise est telle que leur propre HUD l'annonce.
+Le classement de pêche de ta guilde
+rejoint, tes meilleures prises partent discrètement vers ta guilde, et celles de tes compagnons arrivent sur la page Guilde de ton journal de pêche, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
 Vol
 atterrissage anticipé
 atterrissage au prochain point de vol
@@ -1590,6 +1606,8 @@ Harnais épais
 une vie de plus à chaque partie
 pendant un vol : lancer le jeu de vol, ou le mettre en haute altitude et l'en ramener
 le jeu de vol : le classement de toutes les parties, votre or de vol et vos améliorations
+Jeu de vol : le classement de ta guilde
+rejoint, une partie qui entre dans ton classement part discrètement vers ta guilde, et les parties de tes compagnons rejoignent le classement à la fin d'un vol, rangées par manches franchies, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
 Vols cinématiques : la caméra tourne autour de vous
 pendant le film, la caméra tourne lentement autour de vous et de votre monture, un tour complet en une minute et demie environ, et revient derrière vous avant l'atterrissage. Désactivé : un plan fixe
 Hors ligne
@@ -2416,7 +2434,6 @@ Offre la plus haute
 Autre vendeur le moins cher
 Votre offre
 Meilleur enchérisseur
-vous
 quelqu'un d'autre
 Vendu. L'argent arrive dans votre boîte aux lettres, moins la part de l'hôtel ; rien à faire ici.
 Un autre vendeur demande %s, moins que vos %s, et les acheteurs prennent d'abord le moins cher. Annulez et remettez-la en vente sous son prix si cela vaut la caution perdue ; ou attendez, et la vôtre partira une fois les siennes vendues.

@@ -10519,10 +10519,10 @@ class FishJournal(unittest.TestCase):
         key = e.g.ControllerCamHUD_Key_Journal_PADLSHOULDER          # the buttons it does use are bound to it
         key.scripts.OnClick(key)
         self.assertEqual(W.page, "fish")
-        key.scripts.OnClick(key)                                     # (round and round: Fish, Waters, Tackle)
-        self.assertEqual(W.page, "tackle")
+        key.scripts.OnClick(key)                                     # (round and round: Fish, Waters, Tackle, Guild)
+        self.assertEqual(W.page, "guild")
         key.scripts.OnClick(key)
-        self.assertEqual(W.page, "waters")
+        self.assertEqual(W.page, "tackle")
         self.assertTrue(W.Pad(W, "PAD2"))
         self.assertFalse(f.shown)
         self.assertIsNone(e.mock.overrides.PADDUP)                   # closed: every button is the game's
@@ -10537,7 +10537,7 @@ class FishJournal(unittest.TestCase):
         self.assertIsNone(e.mock.overrides.PADDUP)
         e.g.ControllerCamHUD_FishJournal()                           # its key binding
         self.assertTrue(f.shown)
-        self.assertEqual(W.page, "waters")
+        self.assertEqual(W.page, "tackle")
         self.assertEqual(len(list(e.g.UISpecialFrames.values())), 0)   # not on the game's list of windows:
         self.assertEqual(e.mock.overrides.ESCAPE, "CLICK ControllerCamHUD_Key_Journal_ESCAPE:LeftButton")
         e.g.ControllerCamHUD_Key_Journal_ESCAPE.scripts.OnClick()    # Escape is a key of its own while it is open
@@ -10796,10 +10796,13 @@ class FishJournal(unittest.TestCase):
         self.assertEqual(W.rows[2].sub.text, "In use")
         self.assertEqual(W.rows[1].sub.text, "Yours")
         self.assertNotIn("Use this lure", plain(f.hint.text))
-        self.assertIn("Fish", plain(f.hint.text))                    # (the next page, by its name)
+        self.assertIn("Guild", plain(f.hint.text))                   # (the next page, by its name)
+        W.Pad(W, "PADRSHOULDER")
+        self.assertEqual(W.page, "guild")
         W.Pad(W, "PADRSHOULDER")
         self.assertEqual(W.page, "fish")
         self.assertIsNone(ov.PAD1)                                   # A is the game's again
+        W.Pad(W, "PADLSHOULDER")
         W.Pad(W, "PADLSHOULDER")
         self.assertEqual((W.page, f.name.text), ("tackle", "Bright spinner"))   # it opens at the lure in use
         W.Pad(W, "PAD2")
@@ -39777,6 +39780,247 @@ class Comm(unittest.TestCase):
         e.db.debug = True
         report = e.ns.Debug.Collect("asked")
         self.assertTrue(any("SendAddonMessage yes" in l for l in report["messages"].values()))
+
+
+class GuildPlay(unittest.TestCase):
+    """Games with the guild, each off until joined: the fishing board, the flight game's board and places on the
+    world map. Only the guild hears them, nothing is sent or read before joining, and a guildmate's score is what
+    their HUD says."""
+
+    WIRE = """function(mock)
+        mock.addonSent, mock.inGuild = {}, true
+        C_ChatInfo = C_ChatInfo or {}
+        C_ChatInfo.RegisterAddonMessagePrefix = function() return 0 end
+        C_ChatInfo.SendAddonMessage = function(prefix, text, kind, target)
+            mock.addonSent[#mock.addonSent + 1] = { text = text, kind = kind, target = target }
+            return 0
+        end
+        IsInGuild = function() return mock.inGuild end
+    end"""
+
+    NODES = FlightGame.NODES
+    fish_env, line, fish_land = FishJournal.env, FishJournal.line, FishJournal.land
+    flight_env, fly, press, play, flight_land = FlightGame.env, FlightGame.fly, FlightGame.press, FlightGame.play, FlightGame.land
+
+    def wire(self, e):
+        e.lua.eval(self.WIRE)(e.mock)
+        e.mock.units.player.guild = "Ouro Boros"
+        e.ns.Comm.tokens, e.ns.Comm.guildTokens, e.ns.Comm.at = 6, 3, e.mock.time
+        return e
+
+    def sent(self, e, topic):
+        return [(m.kind, m.text) for m in e.mock.addonSent.values() if m.text.startswith("1^%s^" % topic)]
+
+    def hear(self, e, text, who="Remy", channel="GUILD"):
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", text, channel, who + "-Forever")
+
+    # ---- fishing --------------------------------------------------------------------------------------------
+    def test_the_fishing_board_sends_and_reads_nothing_until_you_join_with_a(self):
+        e = self.wire(self.fish_env())
+        S = e.ns.FishShare
+        e.ns.FishLog.random = lambda: 0.5
+        self.fish_land(e, 6291)
+        e.mock.advance(300)
+        self.assertEqual(self.sent(e, "fish"), [])
+        self.assertEqual(len(list(e.db.fishShare.recs.keys())), 2)           # your own bests are kept all the same
+        self.hear(e, "1^fish^cw6291,20,2131,1411,%d" % S.Today())
+        self.assertEqual(len(list(e.db.fishShare.recs.keys())), 2)           # and a guildmate's is not read
+        W = e.ns.FishJournal
+        e.cmd("journal")
+        W.Page(W, "guild")
+        f = W.frame
+        self.assertEqual(W.rows[1].name.text, "This week")
+        self.assertIn("nothing is sent until you join", f.facts.text)
+        self.assertIn("Join your guild's board", plain(f.hint.text))
+        e.g.ControllerCamHUD_Key_JournalPick_PAD1.scripts.OnClick()         # A: joined
+        self.assertTrue(e.db.guildFish)
+        e.mock.advance(1)
+        asks = [t for _, t in self.sent(e, "fish")]
+        self.assertIn("1^fish^aw%d" % S.Week(S.Today()), asks)              # what does the guild know?
+        self.assertIn("1^fish^az1411", asks)
+        self.assertNotIn("Join", plain(f.hint.text))
+        self.assertIsNone(e.mock.overrides.PAD1)                             # A is the game's again
+        self.assertEqual(e.errors(), [])
+
+    def test_your_best_catches_go_to_the_guild_gathered_in_one_message(self):
+        e = self.wire(self.fish_env())
+        e.ns.FishLog.random = lambda: 0.5
+        e.cmd("guildfish on")
+        e.mock.advance(1)
+        n = len(self.sent(e, "fish"))
+        self.fish_land(e, 6291)
+        self.fish_land(e, 6303)
+        e.mock.advance(25)
+        out = self.sent(e, "fish")[n:]
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0][0], "GUILD")                                 # the guild only
+        pieces = out[0][1][len("1^fish^c"):].split("`")
+        self.assertEqual(len(pieces), 4)                                     # each kind's heaviest and best rated
+        for piece in pieces:
+            self.assertRegex(piece, r"^[wr]\d+,\d+,[123]{4},1411,\d+$")      # yours: no name passed on
+        self.assertEqual(e.errors(), [])
+
+    def test_guildmates_catches_make_the_board_and_impossible_ones_are_not_taken(self):
+        e = self.wire(self.fish_env())
+        S, J = e.ns.FishShare, e.ns.FishLog
+        e.cmd("guildfish on")
+        base = J.Base(6291, "Raw Brilliant Smallfish")
+        base = base[0] if isinstance(base, tuple) else base
+        good, bad, today = round(base * 12), round(base * 50), S.Today()
+        self.hear(e, "1^fish^cw6291,%d,2312,1411,%d`w6291,%d,2111,1411,%d`r6291,%d,4444,1411,%d"
+                  % (good, today, bad, today, good, today))
+        self.assertEqual(S.rejected, 2)                                      # too heavy for its kind; four stars
+        self.hear(e, "1^fish^cw6291,%d,2312,1411,%d" % (good + 9, today), channel="PARTY")   # not the guild: not read
+        other = round(e.lua.eval("function(J, S) return J.Base(6303, S.FishName(6303)) end")(J, S) * 12)
+        self.hear(e, "1^fish^cw6303,%d,1111,1411,%d,Remy" % (other, today), who="Kel")      # passed on by Kel
+        W = e.ns.FishJournal
+        e.cmd("journal")
+        W.Page(W, "guild")
+        self.assertIn("Heard from 1 of your guild's anglers", W.frame.facts.text)
+        self.assertIn("as their own HUD says", W.frame.facts.text)
+        self.assertIn("Remy", W.frame.lore.text)
+        self.assertIn(J.Pounds(good / 10), W.frame.lore.text)
+        self.assertNotIn(J.Pounds((good + 9) / 10), W.frame.lore.text)
+        copy = [r for r in e.db.fishShare.recs.values() if r.id == 6303][0]
+        self.assertEqual((copy.who, copy.via), ("Remy", "Kel"))
+        self.hear(e, "1^fish^cw6303,%d,1111,1411,%d" % (other, today))        # then from Remy: first-hand
+        self.assertIsNone(copy.via)
+        J.random = lambda: 1.0                                               # yours, heavier than Remy's
+        self.fish_land(e, 6291)
+        self.assertIn("is yours now", "\n".join(e.mock.printed.values()))
+        e.cmd("guildfish off")
+        self.hear(e, "1^fish^cw6297,10,1111,1411,%d" % today)                # left: nothing read
+        self.assertEqual([r for r in e.db.fishShare.recs.values() if r.id == 6297], [])
+        self.assertEqual(e.errors(), [])
+
+    def test_an_answer_leaves_out_what_someone_else_said_first(self):
+        e = self.wire(self.fish_env())
+        S, C = e.ns.FishShare, e.ns.Comm
+        e.ns.FishLog.random = lambda: 0.5
+        e.cmd("guildfish on")
+        self.fish_land(e, 6291)
+        e.mock.advance(30)
+        C.random = lambda: 1.0                                               # (the longest wait)
+        n = len(self.sent(e, "fish"))
+        self.hear(e, "1^fish^aw%d" % S.Week(S.Today()), who="Kel")
+        e.mock.advance(C.ANSWER_WAIT[2] + 1)
+        answer = self.sent(e, "fish")[n:]
+        self.assertEqual(len(answer), 1)
+        self.assertEqual(len(answer[0][1].split("`")), 2)                    # your heaviest and your best rated
+        mine = [r for r in e.db.fishShare.recs.values() if r.kind == "w"][0]
+        me = e.g.UnitName("player")[0]
+        self.hear(e, "1^fish^aw%d" % S.Week(S.Today()), who="Kel")
+        self.hear(e, "1^fish^c" + S.Encode(mine, True), who="Remy")         # Remy said your heaviest first
+        e.mock.advance(C.ANSWER_WAIT[2] + 1)
+        answer = self.sent(e, "fish")[n + 1:]
+        self.assertEqual(len(answer), 1)
+        self.assertTrue(answer[0][1].startswith("1^fish^cr"))                 # so only the best rated is left
+        self.assertNotIn("," + me, answer[0][1])
+        self.assertEqual(e.errors(), [])
+
+    # ---- the flight game ---------------------------------------------------------------------------------------
+    def test_the_flight_board_goes_to_the_guild_once_joined(self):
+        e = self.wire(self.flight_env())
+        F = e.ns.FlightShare
+        G = self.play(e)
+        self.flight_land(e, G, 3, 40)
+        e.mock.advance(200)
+        self.assertEqual(self.sent(e, "flight"), [])                         # not joined: nothing goes
+        e.cmd("guildflight on")
+        self.assertIn(("GUILD", "1^flight^a"), self.sent(e, "flight"))      # joined: the guild is asked
+        G = self.play(e)
+        self.flight_land(e, G, 4, 50)
+        e.mock.advance(F.GUILD_EVERY + 1)
+        runs = [t for k, t in self.sent(e, "flight") if t.startswith("1^flight^c")]
+        self.assertEqual(len(runs), 1)
+        fields = runs[0][len("1^flight^c"):].split("~")
+        self.assertEqual(fields[2:5], ["4", "50", "0"])                      # rounds, gold, deaths
+        self.assertEqual(fields[6], "Stormwind, Elwynn > Booty Bay, Stranglethorn")
+        now = e.g.time()
+        self.hear(e, "1^flight^cRexxar~HUNTER~7~120~2~%d~Orgrimmar > Crossroads`Cheat~MAGE~999~5~0~%d~X > Y" % (now, now))
+        self.assertEqual(F.rejected, 1)                                      # more rounds than a run can have
+        board = {r.character: r["from"] for r in G.Board().values()}
+        self.assertEqual(board.get("Rexxar"), "Remy")                       # theirs, as Remy's HUD says
+        self.assertNotIn("Cheat", board)
+        self.hear(e, "1^flight^cZul~~1~5~0~%d~A > B" % now, channel="PARTY")  # not the guild: not read
+        self.assertNotIn("Zul", {r.character for r in G.Board().values()})
+        e.ns.Comm.random = lambda: 0.0
+        n = len(self.sent(e, "flight"))
+        self.hear(e, "1^flight^a", who="Kel")                                # asked: your own best runs
+        e.mock.advance(e.ns.Comm.ANSWER_WAIT[2] + 1)
+        answer = self.sent(e, "flight")[n:]
+        self.assertEqual(len(answer), 1)
+        self.assertNotIn("Rexxar", answer[0][1])                             # never a guildmate's run
+        self.assertEqual(e.errors(), [])
+
+    # ---- places on the world map -------------------------------------------------------------------------------
+    def test_your_place_goes_to_the_guild_only_while_it_is_on_and_never_from_inside(self):
+        e = self.wire(Env())
+        P = e.ns.GuildPins
+        e.mock.playerPos = e.lua.table_from([0.412, 0.630])
+        e.mock.advance(30)
+        self.assertEqual(self.sent(e, "at"), [])                             # off by default: nothing goes
+        e.cmd("guildmap on")
+        e.mock.advance(P.TICK + 0.5)
+        self.assertEqual(self.sent(e, "at"), [("GUILD", "1^at^p1~4120~6300~HUNTER")])
+        e.mock.advance(20)
+        self.assertEqual(len(self.sent(e, "at")), 1)                         # standing still: not again so soon
+        e.mock.playerPos = e.lua.table_from([0.5, 0.630])
+        e.mock.advance(P.MOVED_EVERY)
+        self.assertEqual(self.sent(e, "at")[-1], ("GUILD", "1^at^p1~5000~6300~HUNTER"))
+        e.mock.state.instance = "party"                                      # in a dungeon: gone, said once
+        e.mock.advance(P.TICK + 0.5)
+        self.assertEqual(self.sent(e, "at")[-1], ("GUILD", "1^at^g"))
+        n = len(self.sent(e, "at"))
+        e.mock.advance(120)
+        self.assertEqual(len(self.sent(e, "at")), n)                         # and nothing more from inside
+        e.mock.state.instance = None
+        e.mock.advance(P.TICK + 0.5)
+        self.assertEqual(len(self.sent(e, "at")), n + 1)
+        e.cmd("guildmap off")                                                # off: gone at once, then nothing
+        e.mock.advance(0.1)
+        self.assertEqual(self.sent(e, "at")[-1], ("GUILD", "1^at^g"))
+        n = len(self.sent(e, "at"))
+        e.mock.advance(200)
+        self.assertEqual(len(self.sent(e, "at")), n)
+        self.assertIn("plain", P.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_guildmates_who_share_are_triangles_on_the_world_map(self):
+        e = self.wire(Env())
+        P = e.ns.GuildPins
+        e.lua.execute("""
+            WorldMapFrame.ScrollContainer = CreateFrame("Frame", nil, WorldMapFrame)
+            WorldMapFrame.ScrollContainer.Child = CreateFrame("Frame", nil, WorldMapFrame.ScrollContainer)
+            WorldMapFrame.ScrollContainer.Child:SetSize(1000, 600)
+            WorldMapFrame.GetMapID = function() return 1 end
+        """)
+        self.hear(e, "1^at^p1~5000~2500~MAGE")
+        self.assertEqual(len(list(P.pins.keys())), 0)                         # not sharing: not shown others
+        e.cmd("guildmap on")
+        self.hear(e, "1^at^p1~5000~2500~MAGE")
+        self.hear(e, "1^at^p2~5000~2500~HUNTER", who="Kel")                  # another map: not on this one
+        self.hear(e, "1^at^p1~5000~2500~HUNTER", who="Zed", channel="PARTY")  # not the guild: not read
+        P.Draw()
+        self.assertEqual(P.drawn, 1)
+        pin = P.frames[1]
+        self.assertEqual(pin.name.text, "Remy")
+        self.assertEqual(pin.who, "Remy")
+        e.mock.units.party1 = e.lua.table(name="Remy", health=500, healthMax=500, level=25)
+        P.Draw()
+        self.assertEqual(P.drawn, 0)                                         # in your group: the game's own mark
+        e.mock.units.party1 = None
+        self.hear(e, "1^at^g")                                               # gone
+        P.Draw()
+        self.assertEqual(P.drawn, 0)
+        self.hear(e, "1^at^p1~5000~2500~MAGE")
+        e.mock.advance(P.FADE + 1)                                           # not heard from: off the map
+        P.Draw()
+        self.assertEqual(P.drawn, 0)
+        e.lua.execute("C_Map.GetPlayerMapPosition = function() return { secret = true } end")
+        self.assertEqual(P.Where()[1], "secret")                             # counted for the debug report
+        self.assertIn("secret 1", P.Describe())
+        self.assertEqual(e.errors(), [])
 
 
 if __name__ == "__main__":

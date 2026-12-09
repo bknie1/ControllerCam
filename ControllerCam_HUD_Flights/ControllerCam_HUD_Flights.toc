@@ -11,4 +11,5 @@
 
 Flights.lua
 FlightGame.lua
+FlightShare.lua
 Ride.lua

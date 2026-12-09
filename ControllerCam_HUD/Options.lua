@@ -217,10 +217,11 @@ local LAYOUT = {
         { head = "Quest progress", "questProgress", "questParty", "questPartyAll" },
         { head = "Farm list", "farmList", "farmSide" },
         { head = "Conversations", "questTalk" },
-        { head = "Map", "mapCoords", "dungeonMaps", "dungeonMapIcons", "dungeonMapsInline" },
+        { head = "Map", "mapCoords", "dungeonMaps", "dungeonMapIcons", "dungeonMapsInline", "guildMap" },
     } },
     { page = "Flights", groups = {
-        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy" },
+        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy",
+          "guildFlight" },
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },
     { page = "Bags, bank and vendor", groups = {
@@ -240,7 +241,7 @@ local LAYOUT = {
     } },
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
-          "fishPanel", "fishGame", "fishJournalKey" },
+          "fishPanel", "fishGame", "fishJournalKey", "guildFish" },
         { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {

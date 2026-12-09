@@ -630,6 +630,8 @@ nobody to ask
 Talk to other players' HUDs
 your HUD and theirs pass quiet messages for games and quest news (never seen in chat); off, nothing is sent or read
 the quiet messages between HUDs: what was sent and heard, and a test with another player
+Show yourself to your guild on the map
+on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off
 done
 %s completed
 Finishing up %s.
@@ -1441,6 +1443,7 @@ with a fishing pole in your hands: start the fishing game, or put it away and br
 Fish
 Waters
 Tackle
+Guild
 %d landed, %d kinds, %d got away
 Heaviest: %s, %s
 Nothing landed yet. Take a pole to the water.
@@ -1462,7 +1465,20 @@ Kinds found here: %d
 Yours
 Not yours yet
 Use this lure
+Join your guild's board
 open or close your fish journal: every kind you have landed, your heaviest of each and its best stars, what you have learned of it, the waters you have fished, and the lures of the fishing game
+The heaviest %s your guild has heard of in %s is yours now: %s (%s's was %s).
+%s landed %s, %s: the heaviest your guild has heard of here.
+This week
+%d anglers, %d kinds
+Where you are
+you
+You are not in a guild. The board is for a guild's anglers.
+Join to share your best catches with your guild and see theirs. Only your guild hears them, and nothing is sent until you join.
+Nothing heard from your guild yet. Your best catches go to your guild, and theirs come here.
+Heard from %d of your guild's anglers. Each catch is as their own HUD says.
+Your guild's fishing board
+joined, your best catches go quietly to your guild, and your guildmates' come to your fish journal's Guild page, each as their own HUD says; off, nothing is sent or read
 Flight
 landing early
 landing at the next flight point
@@ -1590,6 +1606,8 @@ Thick harness
 one more life each run
 on a flight: start the flight game, or take it to high altitude and back
 the flight game: the board of every run, your flight gold and your upgrades
+Flight game: your guild's board
+joined, a run that makes your board goes quietly to your guild, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, each as their own HUD says; off, nothing is sent or read
 Cinematic flights: the camera circles you
 on film, the camera circles slowly round you and your mount, a whole turn in about a minute and a half, and comes round behind you again before you land. Off: a still shot
 Offline
@@ -2416,7 +2434,6 @@ Highest bid
 Cheapest other seller
 Your bid
 Highest bidder
-you
 someone else
 It sold. The money comes to your mailbox, less the house's cut; nothing to do here.
 Another seller asks %s, under your %s, and buyers take the cheapest first. Cancel and post it again under theirs if that is worth losing the deposit; or wait, and yours sell once theirs have.

@@ -1,6 +1,6 @@
 -- ControllerCam HUD: the fish journal (the window).
 -- /cchud journal, its key binding, or, with a fishing pole in your hands and no line out, the fishing game's
--- button (Y: FishGame.lua). Three pages:
+-- button (Y: FishGame.lua). Four pages:
 --   * Fish: every kind you have landed: how many, your heaviest, where and when first, its best stars (Size,
 --     Fight, Condition, Markings: FishLog.lua) and what you have learned of it. A fish's first lines come with
 --     the first catch; two stars in a quality open that quality's lines (where it lives, how it is caught, how it
@@ -8,9 +8,11 @@
 --   * Waters: every place you have fished: how many, which kinds, and a few lines about the place.
 --   * Tackle: the lures of the fishing game: what each changes, how it is earned, and A puts one to use. Under
 --     them, how a catch earns its stars.
+--   * Guild: your guild's fishing board (FishShare.lua): this week's, then each water's. Off until you join it,
+--     with A on this page; the page says what joining sends.
 -- With the controller: the d-pad chooses, the shoulder buttons (or left and right) turn the page, B closes. With
 -- the mouse: point at a row, click a page's name. Those buttons are bound to the window while it is open
--- (ns.PadKeys), and A only on the Tackle page, where it has a use; every other button stays the game's, and so
+-- (ns.PadKeys), and A only on the Tackle page and on the Guild page before you join, where it has a use; every other button stays the game's, and so
 -- does a fight.
 -- The book itself is kept by FishLog.lua; the lines about fish and waters are in FishLore.lua.
 
@@ -23,8 +25,8 @@ local W = { page = "fish", index = 1, top = 1, rows = {}, list = {} }
 ns.FishJournal = W
 
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD2", "ESCAPE" }
-W.PAGES = { "fish", "waters", "tackle" }
-W.TITLES = { fish = L["Fish"], waters = L["Waters"], tackle = L["Tackle"] }
+W.PAGES = { "fish", "waters", "tackle", "guild" }
+W.TITLES = { fish = L["Fish"], waters = L["Waters"], tackle = L["Tackle"], guild = L["Guild"] }
 local ROWS, ROW, TOP = 8, 36, 74
 local WIDTH, HEIGHT, LIST = 760, 480, 300
 local GOLD, GREY = "|cffffd24d", "|cff9aa3b5"
@@ -150,7 +152,8 @@ local function Build()
         frame.tabs[page] = b
         return b
     end
-    frame.tabTackle = Tab("tackle", W.TITLES.tackle)
+    frame.tabGuild = Tab("guild", W.TITLES.guild)
+    frame.tabTackle = Tab("tackle", W.TITLES.tackle, frame.tabGuild)
     frame.tabWaters = Tab("waters", W.TITLES.waters, frame.tabTackle)
     frame.tabFish = Tab("fish", W.TITLES.fish, frame.tabWaters)
 
@@ -241,6 +244,7 @@ end
 
 local function Detail(item)
     local J = ns.FishLog
+    if W.page == "guild" then return ns.FishShare.Detail(item) end
     if W.page == "tackle" then
         local G, lure = ns.FishGame, item.lure
         local state
@@ -276,7 +280,8 @@ end
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
     local J = ns.FishLog
-    self.list = (self.page == "fish" and W.Fish()) or (self.page == "tackle" and W.Tackle()) or W.Waters()
+    self.list = (self.page == "fish" and W.Fish()) or (self.page == "tackle" and W.Tackle())
+        or (self.page == "guild" and ns.FishShare.Rows()) or W.Waters()
     local n = #self.list
     self.index = ns.Clamp(self.index, 1, math.max(1, n))
     if self.index < self.top then self.top = self.index end
@@ -286,7 +291,8 @@ function W:Refresh()
     for page, tab in pairs(frame.tabs) do
         tab.text:SetTextColor(unpack(self.page == page and C.text or C.muted))
     end
-    W.pick:Set(self.page == "tackle")                      -- (A: only where it puts a lure to use)
+    local joining = self.page == "guild" and ns.FishShare.CanJoin()
+    W.pick:Set(self.page == "tackle" or joining)           -- (A: only where it puts a lure to use, or joins)
     for i, r in ipairs(self.rows) do
         local at = self.top + i - 1
         local item = self.list[at]
@@ -300,6 +306,9 @@ function W:Refresh()
                     sub = sub .. ("     |T%s:0|t %d / %d"):format(J.STAR, StarCount(item.e), #J.QUALITIES * J.FULL)
                 end
                 r.sub:SetText(sub)
+            elseif self.page == "guild" then
+                r.icon:SetTexture(ns.media.bobber)
+                r.sub:SetText(item.sub or "")
             elseif self.page == "tackle" then
                 r.icon:SetTexture(Icon(item.lure.icon))
                 r.sub:SetText((item.using and L["In use"]) or (item.yours and L["Yours"]) or L["Not yours yet"])
@@ -338,6 +347,8 @@ function W:Refresh()
     local hints = { { "PADDUP", L["Choose"], mouse = false } }
     if self.page == "tackle" and chosen and chosen.yours and not chosen.using then
         hints[#hints + 1] = { "PAD1", L["Use this lure"] }
+    elseif joining then
+        hints[#hints + 1] = { "PAD1", L["Join your guild's board"] }
     end
     hints[#hints + 1] = { "PADRSHOULDER", W.TITLES[W.Next(self.page, 1)] }
     hints[#hints + 1] = { "PAD2", L["Close"] }
@@ -360,6 +371,7 @@ end
 function W:Page(page)
     if page == self.page then return end
     self.page, self.index, self.top = page, 1, 1
+    if page == "guild" then ns.FishShare.Opened() end       -- (what does the guild know? now and then)
     if page == "tackle" then                                -- (it opens at the lure in use)
         for i, item in ipairs(W.Tackle()) do
             if item.using then self.index = i end
@@ -368,8 +380,15 @@ function W:Page(page)
     self:Refresh()
 end
 
--- A on the Tackle page: the chosen lure, if it is yours, is the one in use from now on
+-- A on the Tackle page: the chosen lure, if it is yours, is the one in use from now on. On the Guild page, before
+-- you have joined: join your guild's fishing board.
 function W:Use()
+    if self.page == "guild" then
+        if not ns.FishShare.CanJoin() then return false end
+        ns.FishShare.Join(true)
+        ns.Note("fish journal: joined the guild's fishing board")
+        return true
+    end
     local item = self.page == "tackle" and self.list[self.index]
     if not (item and ns.FishGame and ns.FishGame.Choose(item.key)) then return false end
     ns.Note("fish journal: the lure in use is %s", item.key)
