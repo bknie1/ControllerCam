@@ -166,6 +166,18 @@ D.ZONES = {
     scholo = { 1422 }, strat = { 1423 }, ony = { 1445 },
 }
 
+-- The levels each dungeon is for, as the party finder's brackets have them (brought by the user, 2026-12-09): what
+-- the Dungeons list shows to begin with. A dungeon of several wings takes its lowest and highest. Onyxia's Lair, a
+-- raid, has none.
+D.LEVELS = {
+    rfc = { 13, 18 }, hot = { 13, 20 }, rol = { 15, 22 }, wc = { 15, 24 }, dm = { 17, 26 }, sfk = { 20, 30 },
+    bfd = { 24, 32 }, stocks = { 24, 32 }, exc = { 26, 33 }, dal = { 28, 35 }, gnomer = { 29, 38 }, rfk = { 29, 38 },
+    sm = { 30, 46 }, drowned = { 35, 40 }, rfd = { 37, 46 }, kroldok = { 40, 45 }, ulda = { 41, 51 },
+    zf = { 44, 54 }, mara = { 46, 55 }, alcaz = { 48, 53 }, st = { 50, 60 }, brd = { 52, 60 },
+    blackmaw = { 55, 60 }, diremaul = { 55, 60 }, brs = { 55, 60 }, scholo = { 58, 60 }, strat = { 58, 60 },
+    shaper = { 58, 60 },
+}
+
 -- Bosses and quests are not listed here: the bosses you defeat are remembered (DungeonMaps.lua), with what the field
 -- guide saw them drop; the quests come from the game's quest log and quest lines, and the offers you saw in play
 -- (DungeonQuests.lua). The Ruins of Lordaeron lie under the Undercity (1458) as much as in Tirisfal Glades.
@@ -175,6 +187,7 @@ for _, d in ipairs(D.list) do
     D.byKey[d.key] = d
     D.byInstance[d.instance] = d
     d.zones = D.ZONES[d.key] or {}
+    d.levels = D.LEVELS[d.key]
     for _, zone in ipairs(d.zones) do
         D.byZone[zone] = D.byZone[zone] or {}
         table.insert(D.byZone[zone], d)

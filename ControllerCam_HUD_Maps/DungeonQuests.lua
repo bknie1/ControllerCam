@@ -376,8 +376,10 @@ end
 ---------------------------------------------------------------------------
 -- A dungeon's quests, as the log beside its map shows them
 ---------------------------------------------------------------------------
--- { mine = { { id, title, goals, ready, next, to } }, open = { { id, title, npc, map, x, y, after, zone, inside, item,
--- min } }, done = { titles } }
+-- { mine = { { id, title, goals, ready, next, to, npc, map, x, y, zone, inside, item } }, open = { { id, title, npc,
+-- map, x, y, after, zone, inside, item, min, chain, final } }, done = { { id, title, done, to, npc, map, x, y, ... } },
+-- registry = the table's rows for you, d = the dungeon }. Every quest carries who gives it and where, as far as
+-- known; the ones done too, for a friend in your party who still needs them.
 function Q.For(d)
     Q.Learn()
     local mine, open, done = {}, {}, {}
@@ -435,9 +437,14 @@ function Q.For(d)
                 rec = { npc = offer.npc or rec.npc, map = offer.map or rec.map, x = offer.x or rec.x,
                         y = offer.y or rec.y, t = rec.t }
             end
-            local title = Q.Title(id) or rec.t or o.title or L["Quest %d"]:format(id)
+            local title = Q.Title(id) or rec.t or o.title or (registry[id] and registry[id].t) or L["Quest %d"]:format(id)
             if Q.Done(id) then
-                done[#done + 1] = title
+                local reg = registry[id] or {}
+                local map = o.map or rec.map
+                done[#done + 1] = { id = id, title = title, done = true, level = reg.level, to = reg.to,
+                                    npc = rec.npc, map = map, x = o.x or rec.x, y = o.y or rec.y,
+                                    near = not o.map and rec.near or nil, zone = not map and reg.zone or nil,
+                                    inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil }
             elseif Q.InLog(id) then                         -- (of its chain, filed under another heading)
                 local goals, ready, nextStep = Q.Progress(id)
                 mine[#mine + 1] = { id = id, title = title, goals = goals, ready = ready, next = nextStep, mine = true,
@@ -460,9 +467,77 @@ function Q.For(d)
             end
         end
     end
+    for _, q in ipairs(mine) do                             -- (yours: who gave it, and where)
+        local rec, reg = known[q.id] or {}, registry[q.id] or {}
+        q.npc, q.map, q.x, q.y = rec.npc or reg.npc, rec.map or reg.map, rec.x or reg.x, rec.y or reg.y
+        q.near = rec.near
+        q.zone = not q.map and reg.zone or nil
+        q.inside = reg.inside and d or nil
+        q.item = reg.item and q.npc == reg.npc or nil
+    end
     Q.Found(open)
     Q.heard.asked = (Q.heard.asked or 0) + 1
-    return { mine = mine, open = Q.Chains(open, mine, registry), done = done }
+    return { mine = mine, open = Q.Chains(open, mine, registry), done = done, registry = registry, d = d }
+end
+
+-- A quest of the table by its name, in any dungeon's list, for your side (an earlier step known only by name)
+function Q.Named(name)
+    local ok, side = Call(UnitFactionGroup, "player")
+    side = ok and Text(side)
+    for _, d in ipairs(D.list) do
+        for _, r in ipairs(D.QUESTS and D.QUESTS[d.key] or {}) do
+            if r.name == name and (not r.side or not side or r.side == side) then return r, d end
+        end
+    end
+end
+
+-- The steps to a quest, the first one first: { { id, title, npc, map, zone, inside, item, done, here, inLog } }. The
+-- table's chain behind it, and before that the quest it needs, when only its name is known (then who gives it is
+-- found by that name, else unknown). A step before one you did or are on is done.
+function Q.Steps(q, list)
+    local registry = list and list.registry or {}
+    local ids, id = {}, q.final or q.id
+    while id and registry[id] and #ids < Q.CHAIN do
+        table.insert(ids, 1, id)
+        id = registry[id].after
+    end
+    if #ids == 0 then ids = { q.final or q.id } end
+    local steps = {}
+    local first = registry[ids[1]]
+    if first and first.needs and not first.after then
+        local r, d = Q.Named(first.needs)
+        if r then
+            local x, y = Share(r.x), Share(r.y)
+            local map = x and y and Num(r.map) or nil
+            steps[1] = { id = Num(r.id), title = r.name, npc = Text(r.from), map = map, x = map and x, y = map and y,
+                         zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside and d or nil,
+                         item = r.item == true or nil }
+        else
+            steps[1] = { title = first.needs }
+        end
+    end
+    for _, sid in ipairs(ids) do
+        local r = registry[sid] or {}
+        steps[#steps + 1] = { id = sid, title = Q.Title(sid) or r.t or (sid == q.id and q.title)
+                                  or L["Quest %d"]:format(sid),
+                              npc = r.npc, map = r.map, x = r.x, y = r.y, zone = r.zone,
+                              inside = r.inside and list.d or nil, item = r.item }
+    end
+    if #steps == 1 and not first then                        -- (not in the table: what the quest itself says)
+        local s = steps[1]
+        s.title, s.npc, s.map, s.zone, s.inside, s.item = q.title, q.npc, q.map, q.zone, q.inside, q.item
+    end
+    local past = false
+    for i = #steps, 1, -1 do
+        local s = steps[i]
+        s.inLog = s.id and Q.InLog(s.id) and true or nil
+        s.done = past or (s.id and Q.Done(s.id)) or nil
+        if s.done or s.inLog then past = true end
+    end
+    for _, s in ipairs(steps) do
+        if not s.done then s.here = true; break end
+    end
+    return steps
 end
 
 -- Where the game's map shows a quest to take (its "!") in a zone: x, y; nil when it shows none there (not yours to
@@ -533,7 +608,8 @@ function Q.Chains(open, mine, registry)
             if at and at < #steps then
                 local sid = steps[at]
                 local step = byId[sid]
-                local entry = { id = sid, title = q.title, level = q.level, chain = { step = at, of = #steps } }
+                local entry = { id = sid, final = q.id, title = q.title, level = q.level,
+                                chain = { step = at, of = #steps } }
                 if inLog[sid] then
                     entry.chain.title, entry.chain.inLog = Q.Title(sid) or registry[sid].t, true
                 elseif step then

@@ -2,15 +2,16 @@
 --
 -- On the world map, LB (or our "Dungeons" button beside the map's own path, with the mouse) opens the Dungeons window
 -- over the map's picture. It has two levels:
---   the list: the dungeons of a scope you choose with RB (this zone, the default, so nothing further on is given
---     away; this continent, by zone; all of them), up and down to pick, right to go in;
---   a dungeon: its map over the whole screen, as large as the screen allows (its shape kept and never cut, so
---     Santiago Reyes's watermark and credits stay whole), and its log in one panel laid over the map's right side
---     (its quests, then its bosses and their drops). The right stick's click shows or hides the panel. The d-pad is
---     the game's cursor's there: it walks the quests, the drops (their tooltips show) and the floor arrows, and A
---     clicks them; with the panel hidden the cursor goes to the floor arrows. The right stick's left and right change
---     the floor (and the wing: Scarlet Monastery's, Dire Maul's), its up and down move the log; RB marks the next
---     quest of it on your map.
+--   the list: the dungeons of a scope you choose with RB (the ones for your level, the default, so nothing further
+--     on is given away; this zone; this continent, by zone; all of them), each with its levels (MapData.lua's
+--     D.LEVELS, the party finder's), up and down to pick, right to go in;
+--   a dungeon: its map in the game's own map picture, edge to edge as the game's maps fill it (over the screen when
+--     the map is a small window), its shape kept and never cut, so Santiago Reyes's watermark and credits stay
+--     whole. The title, a small bar of the buttons at its foot and the quest panel down one side lie over it. The
+--     right stick's click shows or hides the panel. The d-pad is the game's cursor's there: it walks the quests,
+--     the drops (their tooltips show) and the floor arrows, and A clicks them; with the panel hidden the cursor goes
+--     to the floor arrows. The right stick's left and right change the floor (and the wing: Scarlet Monastery's,
+--     Dire Maul's), its up and down move the list; RB marks the next quest of it on your map.
 -- B backs out a level (dungeon, list, world map); LB closes it. A, X and Y stay the game's (Y is its quests' menu,
 -- on the quest log beside ours). With the mouse: click a dungeon, the arrows or the wheel for the floor, right-click
 -- to back out.
@@ -27,10 +28,13 @@
 -- Quests (DungeonQuests.lua): the quests in your log under the dungeon's heading, with their goals; the rest of their
 -- chains (the game's quest lines) as not taken yet or done; quest lines the game offers in the dungeon's zones; where
 -- each starts, as you were offered it in play; and the table gathered by hand (DungeonQuestData.lua), facts only.
+-- The panel lists them a line each: in your log, not taken yet, done (kept in sight for a friend who still needs
+-- one). The one under the cursor is told in full below: how far along you are, and each step of its chain with who
+-- gives it and where (Q.Steps).
 --
 -- Bosses: a boss you defeat in a dungeon (the game's ENCOUNTER_END, won) is remembered for that dungeon, on any of
--- your characters, and listed beside its map with what the field guide's bestiary saw it drop (ns.Bestiary.LootOf:
--- only drops seen in play, nothing shipped). Nothing defeated yet: no list.
+-- your characters, and listed under the quests with what the field guide's bestiary saw it drop (ns.Bestiary.LootOf:
+-- only drops seen in play, nothing shipped). Nothing defeated yet: the panel says so.
 --
 -- Experimental, off by default: the dungeons also in the game's own list of maps, the menu each step of the map's
 -- path opens (Kalimdor's lists its zones, and then its dungeons). Added through the game's own way for addons to add
@@ -68,7 +72,8 @@ M.TILE, M.TILE_W = 256, 1002   -- the game's classic maps: tiles of 256, of whic
 M.BAR = 30                     -- the bar along the top of our map
 M.EDGE = 8                     -- room around the map
 M.ROW = 20                     -- a row of the lists
-M.LIST = 200                   -- the list of dungeons, down the window's left
+M.LIST = 232                   -- the list of dungeons, down the window's left (each with its levels)
+M.RANGE = 40                   -- room for a dungeon's levels at the end of its row
 M.HINT = 20                    -- the line of the controller's buttons, along its bottom
 M.INDENT = 14                  -- a dungeon under its zone
 M.OPEN_KEY = "PADLSHOULDER"    -- LB, on the world map: opens ours, and closes it again (the user: the game's map
@@ -95,8 +100,17 @@ M.WAYS = 4                     -- ways in kept per dungeon (Dire Maul has severa
 M.SAME_WAY = 0.02              -- ways in nearer than this (a share of the zone map) are one
 M.PIN = 20                     -- an icon at a way in
 M.SIDE, M.LOOT = 260, 24       -- the dungeon log over a map (quests, bosses): at least this wide; a loot icon in it
-M.SIDE_MAX = 440               -- the log at most this wide...
-M.SIDE_SHARE = 0.34            -- ...and otherwise this share of the map's width
+M.SIDE_MAX = 460               -- the log at most this wide...
+M.SIDE_SHARE = 0.38            -- ...and otherwise this share of the map's width
+M.DETAIL = 0.5                 -- of the panel's height: the quest under the cursor, in full, below the list
+M.NOTE = 70                    -- room for the short word at the end of a quest's row ("0/20", "turn it in")
+M.STEPS = 6                    -- a chain longer than this has its done steps folded into one line
+M.BIG = 0.8                    -- the game's map this tall (a share of the screen) or taller: ours fills just that
+M.MARK = { avail = "Interface\\GossipFrame\\AvailableQuestIcon",   -- the game's own quest marks: to take,
+           going = "Interface\\GossipFrame\\IncompleteQuestIcon",  -- under way,
+           ready = "Interface\\GossipFrame\\ActiveQuestIcon",      -- ready to turn in,
+           done = "Interface\\RaidFrame\\ReadyCheck-Ready" }       -- and done
+M.TICK = "|TInterface\\RaidFrame\\ReadyCheck-Ready:11|t "
 M.PANEL = 0.86                 -- how dark the log's panel is over the map (the map shows faintly through it)
 M.OVER = 8800                  -- in a dungeon: ours over the whole of the game's map window (its quest log, its bars),
                                -- still under its menus and pop-ups (a higher strata) and under our own dim's levels
@@ -354,8 +368,33 @@ end
 -- The rows of the list (M.Scope says how far it reaches): { head = continent name }, { zone = zone name },
 -- { dungeon = d }; for one zone only its dungeons (the list's heading names the zone). None for a zone with none of
 -- ours. Sorted by the game's names.
+function M.PlayerLevel()
+    local ok, level = Call(UnitLevel, "player")
+    return ok and tonumber(ns.Plain(level)) or 0
+end
+
+-- Is a dungeon for this level (by the party finder's brackets, D.LEVELS)?
+function M.Fits(d, level)
+    local r = d and d.levels
+    return r ~= nil and level >= r[1] and level <= r[2]
+end
+
 function M.Rows(id)
     local kind, at = M.Scope(id)
+    if kind == "level" then                                         -- (one list, the lowest first; the one you are
+        local here, list, out = M.Here(), {}, {}                    -- in is on it whatever its levels)
+        for _, d in ipairs(D.list) do
+            if M.Fits(d, at) or d == here then list[#list + 1] = d end
+        end
+        table.sort(list, function(a, b)
+            local x, y = a.levels or { 99, 99 }, b.levels or { 99, 99 }
+            if x[1] ~= y[1] then return x[1] < y[1] end
+            if x[2] ~= y[2] then return x[2] < y[2] end
+            return M.Name(a) < M.Name(b)
+        end)
+        for _, d in ipairs(list) do out[#out + 1] = { dungeon = d } end
+        return out
+    end
     local groups = {}
     local function Add(d, zone)
         local continent = M.Continent(zone) or 0
@@ -462,7 +501,13 @@ local function Raise()
     end
     local top = TopLevel(box)
     M.pinLevel = math.min(top + 1, M.LEVELS)
-    view:SetFrameLevel(view.full and M.OVER or math.min(top + 2, M.LEVELS))
+    local at = view.full and M.OVER or math.min(top + 2, M.LEVELS)
+    view:SetFrameLevel(at)
+    -- (inside ours: the picture, then the words over it, then our buttons, then the log's panel)
+    for f, up in pairs({ [view.art] = 1, [view.over] = 4, [view.back] = 6, [view.prev] = 6, [view.next] = 6,
+                         [view.panel] = 8 }) do
+        f:SetFrameLevel(at + up)
+    end
     crumb:SetFrameLevel(math.min(top + 20, M.LEVELS))
     for i, f in ipairs({ view.dim, view.dim.fill }) do
         if ok and type(strata) == "string" then f:SetFrameStrata(strata) end
@@ -470,16 +515,27 @@ local function Raise()
     end
 end
 
--- Where ours reaches: in the list, the map's picture (the game's map and quest log beside it, still usable); in a
--- dungeon or a giver's zone, the whole screen, over the game's whole map window, so the map is as large as the
--- screen allows even with the game's map in a window. Ours is the world map's child either way, so it closes with
--- it, and the game's map under it is left as it is.
+-- Where ours reaches: in the list, the map's picture (the game's map and quest log beside it, still usable). In a
+-- dungeon or a giver's zone, the same picture, edge to edge as the game's own map fills it, when the game's map is
+-- big; when it is a window, the whole screen. Ours is the world map's child either way, so it closes with it, and
+-- the game's map under it is left as it is.
+local function Tall(f)
+    local okH, h = Call(f and f.GetHeight, f)
+    local okS, k = Call(f and f.GetEffectiveScale, f)
+    h = okH and type(h) == "number" and not ns.IsSecret(h) and h or 0
+    k = okS and type(k) == "number" and not ns.IsSecret(k) and k > 0 and k or 1
+    return h * k
+end
+
 local function Spread(full)
     full = full and true or false
-    if view.full == full then return false end
-    view.full = full
+    local box, to = Box(), nil
+    to = box
+    if full and Tall(box) < Tall(_G.UIParent) * M.BIG then to = _G.UIParent end
+    if view.full == full and view.to == to then return false end
+    view.full, view.to = full, to
     view:ClearAllPoints()
-    view:SetAllPoints(full and _G.UIParent or Box())
+    view:SetAllPoints(to)
     Raise()
     return true
 end
@@ -578,6 +634,10 @@ function M.Clear()
     local looked = 0
     local function Take(f)
         if full and not Over(f) then return end
+        local okN, name = Call(f.GetName, f)                      -- (our own HUD's frames are not the game's)
+        if okN and type(name) == "string" and not ns.IsSecret(name) and name:find("^ControllerCamHUD") then return end
+        local okA, a = Call(f.GetEffectiveAlpha, f)               -- (nor is one that cannot be seen)
+        if okA and type(a) == "number" and not ns.IsSecret(a) and a < 0.05 then return end
         local l, b, r, t = Rect(f, scale)
         if not l then return end
         if r - l < 4 or t - b < 4 or r <= vl + 1 or l >= vr - 1 or t <= vb + 1 or b >= vt - 1 then return end
@@ -704,8 +764,8 @@ local function Build()
     local box = Box()
     if not box then return false end
     view = CreateFrame("Frame", nil, _G.WorldMapFrame or box)     -- (not the picture's box: that may cut what is
-    view:SetAllPoints(box)                                         -- beyond it, and in a dungeon ours goes past it)
-    view.full = false
+    view:SetAllPoints(box)                                         -- beyond it, and in a dungeon ours may go past)
+    view.full, view.to = false, box
     view:EnableMouse(true)
     if view.EnableMouseWheel then view:EnableMouseWheel(true) end
     view:SetScript("OnMouseWheel", ns.Protect(function(_, delta) M.Step(delta < 0 and 1 or -1) end))
@@ -771,14 +831,21 @@ local function Build()
     view.where:SetTextColor(1, 0.9, 0.75)
     view.where:Hide()
 
-    view.title = ns.FontString(view, 11, "CENTER")
+    -- the words laid over the map in a dungeon (its title, our buttons), each on a dark strip so they read on it
+    view.over = CreateFrame("Frame", nil, view)
+    view.over:SetAllPoints(view)
+    view.titleBack = Paint(view.over:CreateTexture(nil, "BACKGROUND"), 0.035, 0.03, 0.025, 0.8)
+    view.hintBack = Paint(view.over:CreateTexture(nil, "BACKGROUND"), 0.035, 0.03, 0.025, 0.8)
+    view.title = ns.FontString(view.over, 11, "CENTER")
+    view.titleBack:SetPoint("TOPLEFT", view.title, "TOPLEFT", -12, 5)
+    view.titleBack:SetPoint("BOTTOMRIGHT", view.title, "BOTTOMRIGHT", 12, -5)
     view.prev = MakeButton(view, 24, 20, "<", function() M.Step(-1) end)
     view.next = MakeButton(view, 24, 20, ">", function() M.Step(1) end)
     view.back = MakeButton(view, 96, 20, L["World map"], function() M.BackOut("button") end)
     view.back:SetPoint("TOPLEFT", view, "TOPLEFT", M.EDGE, -5)
     view.credit = ns.FontString(view, 8, "RIGHT")
     view.credit:SetPoint("BOTTOMRIGHT", view, "BOTTOMRIGHT", -M.EDGE, M.EDGE - 2)
-    view.hint = ns.FontString(view, 9, "LEFT")
+    view.hint = ns.FontString(view.over, 9, "LEFT")
     view.hint:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", M.EDGE, M.EDGE - 2)
     view.hint:SetTextColor(0.62, 0.58, 0.5)
 
@@ -842,6 +909,25 @@ local function Build()
     view.side:SetScript("OnMouseWheel", ns.Protect(function(_, delta) M.ScrollSide(delta) end))
     view.side.rows, view.side.loot, view.side.marks = {}, {}, {}
     view.side:Hide()
+    -- the quest under the cursor, in full, below the list
+    local detail = CreateFrame("Frame", nil, panel)
+    detail:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 10, 8)
+    detail:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -6, 8)
+    detail:SetHeight(200)
+    if detail.SetClipsChildren then detail:SetClipsChildren(true) end
+    local rule = Paint(detail:CreateTexture(nil, "BORDER"), 0.86, 0.7, 0.42, 0.55)
+    rule:SetPoint("TOPLEFT", detail, "TOPLEFT", 0, 0)
+    rule:SetPoint("TOPRIGHT", detail, "TOPRIGHT", 0, 0)
+    rule:SetHeight(1)
+    detail.title = ns.FontString(detail, 11, "LEFT")
+    detail.title:SetTextColor(1, 0.82, 0.3)
+    if detail.title.SetWordWrap then detail.title:SetWordWrap(true) end
+    detail.act = ns.FontString(detail, 9, "LEFT")
+    detail.act:SetPoint("BOTTOMLEFT", detail, "BOTTOMLEFT", 0, 2)
+    detail.act:SetTextColor(0.86, 0.7, 0.42)
+    detail.rows = {}
+    detail:Hide()
+    view.detail = detail
     PlaceDim({ top = 0, left = 0, bottom = 0 })
     view:Hide()
 
@@ -892,7 +978,7 @@ function M.PlaceCrumb()
 end
 
 -- The dungeon log beside a map: a line of it, wrapped to the column's width (a long objective takes two lines)
-local function SideRow(i, indent, text, r, g, b)
+local function SideRow(i, indent, text, r, g, b, room)
     local side = view.side
     local row = side.rows[i]
     if not row then
@@ -901,7 +987,7 @@ local function SideRow(i, indent, text, r, g, b)
         if row.SetJustifyV then row:SetJustifyV("TOP") end
         side.rows[i] = row
     end
-    local width = side.w - indent - 4
+    local width = side.w - indent - 4 - (room or 0)
     row:ClearAllPoints()
     row:SetPoint("TOPLEFT", side.content, "TOPLEFT", indent, -side.y)
     row:SetWidth(width)
@@ -913,23 +999,35 @@ local function SideRow(i, indent, text, r, g, b)
     return row
 end
 
--- A quest of the log, clicked (the mouse, or A on the game's cursor): yours marked with the game's quest tracking;
--- one to take shown where its giver stands, on its zone's map, and marked there (RB does the same, one by one)
-local function MarkButton(i, row, q)
+-- A quest's row of the log: the game's mark for where it stands, its name, a short word at the end. Under the
+-- cursor (or the mouse) it is shown in full below; clicked (A): yours marked with the game's quest tracking, one to
+-- take shown where its giver stands, on its zone's map, and marked there (RB does the same, one by one)
+local function MarkButton(i, q, state, note, at)
     local side = view.side
     local b = side.marks[i]
     if not b then
         b = CreateFrame("Button", nil, side.content)
+        b.sel = Paint(b:CreateTexture(nil, "BACKGROUND"), 1, 0.82, 0.3, 0.14)
+        b.sel:SetAllPoints(b)
         Paint(b:CreateTexture(nil, "HIGHLIGHT"), 1, 0.85, 0.5, 0.12):SetAllPoints(b)
+        b.icon = b:CreateTexture(nil, "ARTWORK")
+        b.icon:SetSize(12, 12)
+        b.icon:SetPoint("TOPLEFT", b, "TOPLEFT", 5, -2)
+        b.note = ns.FontString(b, 8, "RIGHT")
+        b.note:SetPoint("TOPRIGHT", b, "TOPRIGHT", -4, -3)
+        b.note:SetTextColor(0.86, 0.7, 0.42)
         b:SetScript("OnClick", ns.Protect(function(self)
             if self.quest then M.ShowQuest(self.quest) end
         end))
+        b:SetScript("OnEnter", ns.Protect(function(self) M.Focus(self.quest) end))
         side.marks[i] = b
     end
-    b.quest, b.at = q, side.y
+    b.quest, b.at, b.key = q, at, q.final or q.id
     b:ClearAllPoints()
-    b:SetPoint("TOPLEFT", row, "TOPLEFT", -2, 2)
-    b:SetSize(side.w - 8, 16)
+    b:SetPoint("TOPLEFT", side.content, "TOPLEFT", 0, -(at - 2))
+    b:SetSize(side.w - 2, math.max(side.y - at, 16))
+    b.icon:SetTexture(M.MARK[state])
+    b.note:SetText(note or "")
     b:Show()
 end
 
@@ -1336,8 +1434,125 @@ function M.SideTo(at, h)
     side.content:SetPoint("TOPLEFT", side, "TOPLEFT", 0, side.offset)
 end
 
--- The dungeon log: its quests (yours, with what is left to do; the ones not taken yet, with where they start; how
--- many are done), then its bosses and what they drop. One panel over the map (M.PlacePanel), shown or hidden with
+-- The short word at the end of a quest's row
+function M.Note(q, level)
+    if q.done then return "" end
+    if q.mine then
+        if q.ready then return L["turn it in"] end
+        local left, first = 0, nil
+        for _, g in ipairs(q.goals or {}) do
+            if not g.done then left, first = left + 1, first or g end
+        end
+        local count = first and first.text:match("(%d+/%d+)")
+        if left == 1 and count then return count end
+        if left > 0 then return L["%d to do"]:format(left) end
+        return ""
+    end
+    if q.min and q.min > level then return L["From level %d"]:format(q.min) end
+    if q.chain then return L["step %d of %d"]:format(q.chain.step, q.chain.of) end
+    if q.after then return L["1 step first"] end
+    return ""
+end
+
+-- The quest the lower half shows: the one last under the cursor, else the one marked, else the first listed
+function M.Focused()
+    local marked, first
+    for _, list in ipairs({ M.quests and M.quests.mine, M.quests and M.quests.open, M.quests and M.quests.done }) do
+        for _, q in ipairs(list or {}) do
+            if (q.final or q.id) == M.focusKey then return q end
+            if M.Q and q.id == M.Q.marked and not marked then marked = q end
+            first = first or q
+        end
+    end
+    return marked or first
+end
+
+function M.Focus(q)
+    if not (q and view and M.Shown()) then return end
+    M.focusKey = q.final or q.id
+    M.DrawDetail(q)
+end
+
+-- A quest in full: where it stands, what is left, and how to get to it: who to talk to, where, and every step of its
+-- chain from the first (the done ones ticked). One you have done too, for a friend who still needs it.
+function M.DrawDetail(q)
+    local box = view.detail
+    for _, row in pairs(box.rows) do row:Hide() end
+    for _, b in pairs(view.side.marks) do ShowIf(b.sel, q ~= nil and b.key == (q.final or q.id)) end
+    if not (q and M.Q and M.LogOn()) then box:Hide(); return end
+    local width = view.side.w - 4
+    box:Show()
+    box.title:ClearAllPoints()
+    box.title:SetPoint("TOPLEFT", box, "TOPLEFT", 0, -8)
+    box.title:SetWidth(width)
+    box.title:SetText(M.Q.Label(q))
+    local th = ns.TextHeight and ns.TextHeight(box.title, 11, width) or 0
+    local y, n = 8 + math.max(th + 6, 20), 0
+    local function Line(indent, text, r, g, b)
+        n = n + 1
+        local row = box.rows[n]
+        if not row then
+            row = ns.FontString(box, 9, "LEFT")
+            if row.SetWordWrap then row:SetWordWrap(true) end
+            if row.SetJustifyV then row:SetJustifyV("TOP") end
+            box.rows[n] = row
+        end
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", box, "TOPLEFT", indent, -y)
+        row:SetWidth(width - indent)
+        row:SetText(text)
+        row:SetTextColor(r, g, b)
+        row:Show()
+        local h = ns.TextHeight and ns.TextHeight(row, 9, width - indent) or 0
+        y = y + math.max(h + 4, 15)
+    end
+    if q.done then Line(0, L["You have done this one."], 0.5, 0.85, 0.45)
+    elseif q.ready then Line(0, L["Ready to turn in"], 0.5, 0.85, 0.45)
+    elseif q.mine then Line(0, L["In your quest log"], 0.95, 0.9, 0.8)
+    else Line(0, L["Not taken yet"], 0.62, 0.58, 0.5) end
+    for _, goal in ipairs(q.goals or {}) do
+        if goal.done then Line(6, "- " .. goal.text, 0.5, 0.7, 0.45)
+        else Line(6, "- " .. goal.text, 0.95, 0.9, 0.8) end
+    end
+    if q.next then Line(6, q.next, 0.86, 0.7, 0.42) end
+    if not (q.mine or q.done) and q.min and q.min > M.PlayerLevel() then
+        Line(0, L["From level %d"]:format(q.min), 0.85, 0.45, 0.4)
+    end
+    local steps = M.Q.Steps(q, M.quests)
+    if #steps > 1 then
+        Line(0, (q.mine or q.done) and L["The chain"] or L["How to get it"], 1, 0.82, 0.3)
+        local fold, folded = #steps > M.STEPS, 0
+        if fold then
+            for _, s in ipairs(steps) do
+                if s.done then folded = folded + 1 end
+            end
+            if folded > 0 then Line(6, M.TICK .. L["Done: %d"]:format(folded), 0.5, 0.7, 0.45) end
+        end
+        for i, s in ipairs(steps) do
+            local text = ("%d. %s"):format(i, s.title)
+            if s.done then
+                if not fold then Line(6, M.TICK .. text, 0.5, 0.7, 0.45) end
+                if q.done then Line(18, M.Q.Where(s), 0.62, 0.58, 0.5) end   -- (a friend needs to know who)
+            else
+                if s.here then Line(6, text, 1, 1, 1) else Line(6, text, 0.75, 0.72, 0.65) end
+                if s.inLog then Line(18, L["In your quest log"], 0.5, 0.85, 0.45)
+                else Line(18, M.Q.Where(s), 0.86, 0.7, 0.42) end
+            end
+        end
+    else
+        if not q.mine then Line(0, L["How to get it"], 1, 0.82, 0.3) end
+        Line(6, M.Q.Where(q), 0.86, 0.7, 0.42)
+        if q.after then Line(6, L["After %s"]:format(q.after), 0.75, 0.72, 0.65) end
+    end
+    if q.to then Line(0, L["Turn in to %s"]:format(q.to), 0.75, 0.72, 0.65) end
+    local act = q.mine and L["Track this quest"]
+        or not q.inside and not (q.chain and q.chain.inLog) and (q.map or q.zone) and L["Show on the map"] or nil
+    if act and ns.IsGamepadUI and ns.IsGamepadUI() then act = ns.KeyText("PAD1") .. " " .. act end
+    box.act:SetText(act or "")
+end
+
+-- The dungeon log, in the panel over the map: its quests, a line each (yours, the ones not taken yet, the ones you
+-- have done), then its bosses and what they drop; below, the quest under the cursor in full. Shown or hidden with
 -- the right stick's click (kept); false when hidden.
 function M.DrawSide(d)
     local side = view.side
@@ -1346,98 +1561,86 @@ function M.DrawSide(d)
     for _, b in pairs(side.marks) do b:Hide() end
     if not (d and M.LogOn()) then
         side:Hide()
+        view.detail:Hide()
         view.panel:Hide()
         return false
     end
-    if side.key ~= d.key then side.key, side.offset = d.key, 0 end
+    if side.key ~= d.key then side.key, side.offset, M.focusKey = d.key, 0, nil end
     side.y = 0
     local r, n, m = 0, 0, 0
-    local function Line(indent, text, cr, cg, cb)
+    local function Line(indent, text, cr, cg, cb, room)
         r = r + 1
-        return SideRow(r, indent, text, cr, cg, cb)
+        return SideRow(r, indent, text, cr, cg, cb, room)
     end
     local quests = M.Q and M.Q.For(d) or { mine = {}, open = {}, done = {} }
     M.quests = quests
     local marked = M.Q and M.Q.marked
-    local okL, level = Call(UnitLevel, "player")
-    level = okL and tonumber(ns.Plain(level)) or 0
+    local level = M.PlayerLevel()
     Line(0, L["Quests"], 1, 0.82, 0.3)
     if #quests.mine + #quests.open + #quests.done == 0 then
         Line(6, L["None known yet. The quests you take for this dungeon show here."], 0.55, 0.52, 0.46)
     end
-    local function Title(q, cr, cg, cb)
-        local row = Line(6, (q.id == marked and "> " or "") .. M.Q.Label(q), cr, cg, cb)
+    local function Quest(q, state, cr, cg, cb)
+        local at = side.y
+        Line(22, (q.id == marked and "> " or "") .. M.Q.Label(q), cr, cg, cb, M.NOTE)
         m = m + 1
-        MarkButton(m, row, q)
+        MarkButton(m, q, state, M.Note(q, level), at)
     end
     if #quests.mine > 0 then
         Line(4, L["In your quest log"], 0.62, 0.58, 0.5)
         for _, q in ipairs(quests.mine) do
-            if q.ready then Title(q, 0.5, 0.85, 0.45) else Title(q, 0.95, 0.9, 0.8) end
-            if q.ready then Line(14, L["Ready to turn in"], 0.5, 0.85, 0.45) end
-            if q.ready and q.to then Line(14, L["Turn in to %s"]:format(q.to), 0.5, 0.85, 0.45) end
-            for _, goal in ipairs(q.goals) do
-                if goal.done then Line(14, "- " .. goal.text, 0.5, 0.7, 0.45)
-                else Line(14, "- " .. goal.text, 0.75, 0.72, 0.65) end
-            end
-            if q.next then Line(14, q.next, 0.86, 0.7, 0.42) end
+            if q.ready then Quest(q, "ready", 0.5, 0.85, 0.45) else Quest(q, "going", 0.95, 0.9, 0.8) end
         end
     end
     if #quests.open > 0 then
         Line(4, L["Not taken yet"], 0.62, 0.58, 0.5)
         for _, q in ipairs(quests.open) do
-            Title(q, 0.95, 0.9, 0.8)
-            local c = q.chain
-            if c and c.inLog then
-                Line(14, L["Under way: %s (%d of %d) is in your quest log"]:format(c.title, c.step, c.of),
-                    0.5, 0.85, 0.45)
-            elseif c then
-                if c.step == 1 then
-                    Line(14, L["Starts with %s (1 of %d)"]:format(c.title, c.of), 0.86, 0.7, 0.42)
-                else
-                    Line(14, L["Next: %s (%d of %d)"]:format(c.title, c.step, c.of), 0.86, 0.7, 0.42)
-                end
-                Line(14, M.Q.Where(q, c.step == 1), 0.75, 0.72, 0.65)
-            else
-                Line(14, M.Q.Where(q), 0.75, 0.72, 0.65)
-            end
-            if q.after then Line(14, L["After %s"]:format(q.after), 0.62, 0.58, 0.5) end
-            if q.min and q.min > level then Line(14, L["From level %d"]:format(q.min), 0.85, 0.45, 0.4) end
+            if q.min and q.min > level then Quest(q, "avail", 0.62, 0.58, 0.5)
+            else Quest(q, "avail", 0.95, 0.9, 0.8) end
         end
     end
     if #quests.done > 0 then
         Line(4, L["Done: %d"]:format(#quests.done), 0.5, 0.7, 0.45)
+        for _, q in ipairs(quests.done) do Quest(q, "done", 0.6, 0.72, 0.55) end
     end
     side.y = side.y + 8
     local bosses = M.SideBosses(d)
     local per = math.max(math.floor((side.w - 6) / M.LOOT), 1)
-    if #bosses > 0 then
-        Line(0, L["Bosses"], 1, 0.82, 0.3)
-        for _, boss in ipairs(bosses) do
-            Line(6, boss.name, 0.9, 0.86, 0.78)
-            local loot = boss.loot
-            if #loot == 0 then Line(14, L["Nothing seen to drop yet"], 0.55, 0.52, 0.46) end
-            for i, e in ipairs(loot) do
-                n = n + 1
-                LootIcon(n, e.id, 6 + ((i - 1) % per) * M.LOOT, e.count, e.guide)
-                if i % per == 0 or i == #loot then side.y = side.y + M.LOOT end
-            end
+    Line(0, L["Bosses"], 1, 0.82, 0.3)
+    if #bosses == 0 then
+        Line(6, L["None beaten here yet. Each boss you beat here is listed, with what you loot from it."],
+            0.55, 0.52, 0.46)
+    end
+    for _, boss in ipairs(bosses) do
+        Line(6, boss.name, 0.9, 0.86, 0.78)
+        local loot = boss.loot
+        if #loot == 0 then Line(14, L["Nothing seen to drop yet"], 0.55, 0.52, 0.46) end
+        for i, e in ipairs(loot) do
+            n = n + 1
+            LootIcon(n, e.id, 6 + ((i - 1) % per) * M.LOOT, e.count, e.guide)
+            if i % per == 0 or i == #loot then side.y = side.y + M.LOOT end
         end
     end
+    local focus = M.Focused()
+    side:ClearAllPoints()                                           -- (the list above, the quest in full below)
+    side:SetPoint("TOPLEFT", view.panel, "TOPLEFT", 10, -8)
+    side:SetPoint("BOTTOMRIGHT", view.panel, "BOTTOMRIGHT", -6, focus and (view.detail:GetHeight() + 12) or 8)
     side:Show()
     view.panel:Show()
     side.content:SetHeight(math.max(side.y, 1))
     if side.EnableMouseWheel then side:EnableMouseWheel(side.y > (side:GetHeight() or 0)) end
     M.ScrollSide(0)
+    M.DrawDetail(focus)
     return true
 end
 
--- What the window shows is kept per account (dungeonMapView): the list's reach (this zone, this continent or all
--- of them; a zone to begin with, so the list does not give away what lies ahead) and whether the dungeon log shows
+-- What the window shows is kept per account (dungeonMapView): the list's reach (your level, this zone, this
+-- continent or all of them; your level to begin with) and whether the dungeon log shows. A reach kept from before
+-- there was a level to pick (no v) starts again on your level.
 ns.RegisterSaved("dungeonMapView", function(v)
-    local out = { scope = "zone", log = true }
+    local out = { scope = "level", log = true, v = 2 }
     if type(v) ~= "table" then return out end
-    if v.scope == "continent" or v.scope == "all" then out.scope = v.scope end
+    if v.v == 2 and (v.scope == "zone" or v.scope == "continent" or v.scope == "all") then out.scope = v.scope end
     if v.log == false then out.log = false end
     return out
 end)
@@ -1445,7 +1648,7 @@ end)
 function M.View()
     local v = ns.db and ns.db.dungeonMapView
     if type(v) ~= "table" then
-        v = { scope = "zone", log = true }
+        v = { scope = "level", log = true, v = 2 }
         if ns.db then ns.db.dungeonMapView = v end
     end
     return v
@@ -1480,6 +1683,11 @@ end
 function M.Scope(id)
     local scope = M.View().scope
     if scope == "all" then return nil end
+    if scope == "level" then
+        local level = M.PlayerLevel()
+        if level > 0 then return "level", level end
+        return nil
+    end
     local here = M.Here()
     if scope == "zone" then
         if here then return "zone", here.zones[1] end
@@ -1496,14 +1704,16 @@ end
 
 function M.ScopeName(kind, at)
     if not kind then return L["All dungeons"] end
+    if kind == "level" then return L["For level %d"]:format(at) end
     return (at and M.MapName(at)) or L["Elsewhere"]
 end
 
 -- The scope RB goes to next, and its name on the hint: a zone, then its continent, then all of them, then a zone
-M.NEXT_SCOPE = { zone = "continent", continent = "all", all = "zone" }
+M.NEXT_SCOPE = { level = "zone", zone = "continent", continent = "all", all = "level" }
 function M.NextScopeName()
-    local to = M.NEXT_SCOPE[M.View().scope] or "zone"
-    return to == "continent" and L["This continent"] or to == "all" and L["All dungeons"] or L["This zone"]
+    local to = M.NEXT_SCOPE[M.View().scope] or "level"
+    return to == "continent" and L["This continent"] or to == "all" and L["All dungeons"]
+        or to == "zone" and L["This zone"] or L["For your level"]
 end
 
 -- The list down the window's left (in the list only): the dungeons of the place, the one chosen lit, the one you
@@ -1519,6 +1729,9 @@ local function ListRow(i)
     row.light = Paint(row:CreateTexture(nil, "HIGHLIGHT"), 1, 0.85, 0.5, 0.12)
     row.light:SetAllPoints(row)
     row.label = ns.FontString(row, 9, "LEFT")
+    row.range = ns.FontString(row, 9, "RIGHT")
+    row.range:SetPoint("RIGHT", row, "RIGHT", -4, 0)
+    row.range:SetTextColor(0.62, 0.58, 0.5)
     row:SetScript("OnClick", ns.Protect(function(self)
         if self.dungeon then M.Choose(self.at, true) end
     end))
@@ -1554,7 +1767,8 @@ function M.DrawList()
     M.listTop, M.listRoom = top, room
     list.head:SetText(M.ScopeName(kind, at))
     if #rows == 0 then
-        list.empty:SetText(kind == "zone" and L["No dungeons in this zone."] or L["No dungeons here."])
+        list.empty:SetText(kind == "zone" and L["No dungeons in this zone."]
+            or kind == "level" and L["No dungeons for your level yet."] or L["No dungeons here."])
         list.empty:Show()
     else
         list.empty:Hide()
@@ -1572,7 +1786,9 @@ function M.DrawList()
         row:SetPoint("TOPLEFT", list, "TOPLEFT", 4, -(M.ROW + 6 + (i - 1) * M.ROW))
         row.label:ClearAllPoints()
         row.label:SetPoint("LEFT", row, "LEFT", r.dungeon and (4 + M.INDENT) or 4, 0)
-        row.label:SetWidth(M.LIST - 16 - (r.dungeon and M.INDENT or 0))
+        row.label:SetWidth(M.LIST - 16 - (r.dungeon and (M.INDENT + M.RANGE) or 0))
+        local range = r.dungeon and r.dungeon.levels
+        row.range:SetText(range and ("%d-%d"):format(range[1], range[2]) or "")
         ShowIf(row.sel, row.at == chosen)
         if r.head then
             row.label:SetText(r.head)
@@ -1609,34 +1825,44 @@ end
 -- The controller's buttons along the bottom (with the mouse: the ones it has no other way to, as words to click)
 function M.DrawHints(d)
     local items = {}
-    local log = M.LogOn() and L["Hide the log"] or L["Dungeon log"]
     local showable = M.LogOn() and M.quests and M.Q and #M.Q.Showable(M.quests) > 0
-    if M.mode == "giver" then
-        if showable then items[#items + 1] = { "PADRSHOULDER", L["Mark the next quest"] } end
-        items[#items + 1] = { "PADRSTICK", log }
-        items[#items + 1] = { "PAD2", M.Name(d) }
-    elseif M.mode == "dungeon" then
-        if #d.floors > 1 then                                       -- (the mouse: the arrows beside the title)
+    local inside = M.mode == "giver" or M.mode == "dungeon"
+    if inside then                                                  -- (a word or two each, as the game's own bar)
+        if M.mode == "dungeon" and #d.floors > 1 then               -- (the mouse: the arrows beside the title)
             items[#items + 1] = { "PADRSTICKLEFT", ns.KeyText("PADRSTICKRIGHT") .. " " .. L["Floor"], mouse = false }
         end
-        if showable then items[#items + 1] = { "PADRSHOULDER", L["Mark the next quest"] } end
-        items[#items + 1] = { "PADRSTICK", log }
-        items[#items + 1] = { "PAD2", L["Dungeons"] }
+        if showable then items[#items + 1] = { "PADRSHOULDER", L["Next quest"] } end
+        items[#items + 1] = { "PADRSTICK", L["Quests"] }
+        items[#items + 1] = { "PAD2", L["Back"] }
     else
         items[#items + 1] = { "PADDUP", ns.KeyText("PADDDOWN") .. " " .. L["Choose"], mouse = false }
         if d then items[#items + 1] = { "PADDRIGHT", L["Open"], mouse = false } end
         items[#items + 1] = { "PADRSHOULDER", M.NextScopeName() }
         items[#items + 1] = { "PAD2", L["World map"] }
     end
-    local w = view:GetWidth() or 0
-    local left = M.clear and M.clear.left or 0
-    view.hint:SetWidth(math.max(w - 2 * M.EDGE - left - 230, 120))
-    return ns.Hints(view.hint, items, M.Press)
+    if not inside then
+        local w = view:GetWidth() or 0
+        local left = M.clear and M.clear.left or 0
+        view.hint:SetWidth(math.max(w - 2 * M.EDGE - left - 230, 120))
+        return ns.Hints(view.hint, items, M.Press)
+    end
+    -- in a dungeon the line is a small bar in the middle: as wide as its words, whichever way they are drawn
+    local pad = ns.IsGamepadUI and ns.IsGamepadUI()
+    view.hint:SetWidth(pad and 0 or 600)
+    local line = ns.Hints(view.hint, items, M.Press)
+    if not pad then
+        local wide = 0
+        for _, chip in ipairs(view.hint.hintChips or {}) do
+            if chip:IsShown() then wide = wide + (chip:GetWidth() or 0) + 14 end
+        end
+        view.hint:SetWidth(math.max(wide - 14, 1))
+    end
+    return line
 end
 
 -- The log's panel over a map fw x fh placed at the art: down its right side (its left, over a giver's zone whose
--- flag is on the right), a third of its width or so
-function M.PlacePanel(fw, fh, onLeft)
+-- flag is on the right), under the title; its lower half for the quest under the cursor
+function M.PlacePanel(fw, fh, onLeft, top, bottom)
     local panel, side = view.panel, view.side
     local w = math.floor(math.max(M.SIDE, math.min(M.SIDE_MAX, fw * M.SIDE_SHARE, fw - 2 * M.EDGE)))
     side.w = w
@@ -1644,11 +1870,34 @@ function M.PlacePanel(fw, fh, onLeft)
     panel:ClearAllPoints()
     local at = onLeft and "LEFT" or "RIGHT"
     local dx = onLeft and M.EDGE or -M.EDGE
-    panel:SetPoint("TOP" .. at, view.art, "TOP" .. at, dx, -M.EDGE)
-    panel:SetPoint("BOTTOM" .. at, view.art, "BOTTOM" .. at, dx, M.EDGE)
+    panel:SetPoint("TOP" .. at, view.art, "TOP" .. at, dx, -top)
+    panel:SetPoint("BOTTOM" .. at, view.art, "BOTTOM" .. at, dx, bottom)
     panel:SetWidth(w + 16)
     panel.onLeft = onLeft or nil
+    view.detail:SetHeight(math.floor(math.max(fh - top - bottom, 200) * M.DETAIL))
     return w
+end
+
+-- Our "back" button and our line of buttons. The button is for the mouse (with the controller B backs out, and the
+-- line says so). The line: in the list, at the window's bottom left, clear of the game's own; in a dungeon, a small
+-- bar in the middle of the map's foot, just above the game's own, as the game lays its own over its map.
+function M.PlaceBar(c, listing)
+    view.back:ClearAllPoints()
+    view.hint:ClearAllPoints()
+    view.hintBack:ClearAllPoints()
+    if view.hint.SetJustifyH then view.hint:SetJustifyH(listing and "LEFT" or "CENTER") end
+    if listing then
+        view.back:SetPoint("TOPLEFT", view, "TOPLEFT", M.EDGE + c.left, -5 - c.top)
+        view.hint:SetPoint("BOTTOMLEFT", view, "BOTTOMLEFT", M.EDGE + c.left, M.EDGE - 2 + c.bottom)
+    else
+        view.back:SetPoint("TOPLEFT", view.art, "TOPLEFT", M.EDGE + c.left, -M.EDGE - c.top)
+        view.hint:SetPoint("BOTTOM", view.art, "BOTTOM", 0, M.EDGE + 6 + c.bottom)
+        view.hintBack:SetPoint("TOPLEFT", view.hint, "TOPLEFT", -12, 6)
+        view.hintBack:SetPoint("BOTTOMRIGHT", view.hint, "BOTTOMRIGHT", 12, -6)
+    end
+    ShowIf(view.hintBack, not listing)
+    ShowIf(view.titleBack, not listing)
+    ShowIf(view.back, not (ns.IsGamepadUI and ns.IsGamepadUI()))
 end
 
 -- The window: in the list, the list alone down the left, over the game's map; in a dungeon, over the whole screen,
@@ -1681,6 +1930,7 @@ function M.Draw()
         view.pick:SetText(d and M.Name(d) or "")
         local pad = ns.IsGamepadUI and ns.IsGamepadUI()
         view.pickHow:SetText(d and pad and (ns.KeyText("PADDRIGHT") .. " " .. L["Open"]) or "")
+        M.PlaceBar(c, true)
         M.DrawList()
         M.DrawSide(nil)
         view.art:Hide()
@@ -1691,32 +1941,33 @@ function M.Draw()
         M.DrawHints(d)
         return
     end
-    -- the map as large as fits, its shape kept (never cut: the artist's watermark and credits stay whole); the log
-    -- over it, not beside it
+    -- the map as large as fits, its shape kept (never cut: the artist's watermark and credits stay whole);
+    -- everything else laid over it: the title, our buttons, the log
     local w, h = view:GetWidth() or 0, view:GetHeight() or 0
-    local roomW = math.max(w - 2 * M.EDGE, 1)
-    local roomH = math.max(h - M.BAR - 3 * M.EDGE - M.HINT - c.top - c.bottom, 1)   -- (clear of our buttons' icons)
-    local fw = math.min(roomW, roomH * M.RATIO)
+    local fw = math.max(math.min(w, h * M.RATIO), 1)
     local fh = fw / M.RATIO
+    view.art:ClearAllPoints()
+    view.art:SetSize(fw, fh)
+    view.art:SetPoint("CENTER", view, "CENTER", 0, 0)
     view.title:ClearAllPoints()
-    view.title:SetPoint("TOP", view, "TOP", 0, -8 - c.top)
+    view.title:SetPoint("TOP", view.art, "TOP", 0, -M.EDGE - 4 - c.top)
+    M.PlaceBar(c, false)
     if not d then
         M.DrawSide(nil)
         view.art:Hide()
         view.prev:Hide()
         view.next:Hide()
         view.title:SetText("")
+        view.titleBack:Hide()
         view.credit:SetText("")
         M.DrawHints(nil)
         return
     end
     local floor = d.floors[M.floor] or d.floors[1]
     view.art:Show()
-    view.art:ClearAllPoints()
-    view.art:SetSize(fw, fh)
-    view.art:SetPoint("TOP", view, "TOP", 0, -(M.BAR + M.EDGE + c.top + (roomH - fh) / 2))
     local q = M.mode == "giver" and M.giver
-    M.PlacePanel(fw, fh, q and type(q.x) == "number" and q.x > 0.55)   -- (not over a giver's flag)
+    M.PlacePanel(fw, fh, q and type(q.x) == "number" and q.x > 0.55,   -- (not over a giver's flag)
+        M.BAR + M.EDGE + c.top, M.EDGE + M.HINT + 14 + c.bottom)       -- (above the bar of buttons)
     M.DrawSide(d)
     if M.mode == "giver" then
         M.DrawGiver(fw, fh)
@@ -1829,6 +2080,10 @@ function M.DrawGiver(fw, fh)
     local lost = q and not spot and q.npc and not q.item
     ShowIf(view.where, lost)
     view.where:SetText(lost and L["Where %s stands is not known yet"]:format(q.npc) or "")
+    local half = M.LogOn() and (view.side.w + 16) / 2 or 0            -- (in the part of the map the log leaves)
+    view.where:ClearAllPoints()
+    view.where:SetPoint("BOTTOM", view.art, "BOTTOM", view.panel.onLeft and half or -half,
+        M.EDGE + M.HINT + 20 + (M.clear and M.clear.bottom or 0))
     view.title:SetText(q and M.Q.Where(q, q.chain and q.chain.step == 1) or "")
     view.credit:SetText("")
 end
@@ -2085,7 +2340,7 @@ end
 function M.NextScope()
     if not (M.Shown() and M.mode == "list") then return false end
     local v = M.View()
-    v.scope = M.NEXT_SCOPE[v.scope] or "zone"
+    v.scope = M.NEXT_SCOPE[v.scope] or "level"
     M.listAt, M.listTop, M.follow = nil, 1, true
     local rows = M.Rows(M.mapID)
     local still = false
@@ -2421,6 +2676,7 @@ function M.Cursor()
             local enter = b:GetScript("OnEnter")
             if enter then enter(b); M.tipped = b end
         end
+        if kind == "quest" then M.Focus(b.quest) end                -- (the quest under it, in full below)
         if kind == "quest" or kind == "drop" then M.SideTo(b.at or 0, b:GetHeight() or 16) end
     end
 end
