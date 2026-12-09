@@ -412,4 +412,18 @@ S.Shelf("Scourge", {
       "Every chapel in Lordaeron sang the same hymn at harvest, thanking the Light for bread. The dead of Brill still know every word. Some of them sing it in the inn on the old feast day, hands round cups they do not drink.",
       "Light that ripens the barley, / Light on the miller's wheel, / bless the bread on the table / and every hand at the meal.",
       "They stop before the second verse, every year, at the same place. The second verse is about the grain itself, and where it came from, and how good it was. Nobody has ever had to tell them to stop." },
+
+    { id = "gutterspeak", title = "Where Gutterspeak Came From", at = 1420,
+      "Ask in Brill where Gutterspeak came from and you get sent to an old man by the inn fire who sold stolen silver under Lordaeron's streets when he was alive. In his day it was the talk of the sewers and the back rooms.",
+      "Common worn down to the bone, he calls it, with a few dwarf and elf words picked up off sailors and smugglers, so that a thief could talk business with the watch at his elbow and the watch none the wiser.",
+      "When the Dark Lady's people went down into the undercroft of the old capital to live, they found the cant still chalked on the walls, marks for safe doors and bad debts. The ones who had been thieves read them out. The rest learned.",
+      "It caught on for plainer reasons, he says. A dead throat cannot manage the round vowels of the court, and the gutter talk has none. And a people the living want burned have good cause to speak in a way the living cannot follow.",
+      "He still finds it funny. All his life the nobles of Lordaeron held their noses at gutter talk, and now the whole kingdom speaks it, what is left of the kingdom. He is the only one, he says, who learned it properly." },
+
+    { id = "knell", title = "The Bell at Deathknell", at = 1420,
+      "Deathknell had another name once. It was a village on the south road out of Tirisfal, with a chapel and a graveyard behind it, and nobody in Brill can remember what it was called, or will say. The bell is still in the chapel tower.",
+      "In life the village rang it for funerals, one slow stroke after another while the coffin went in. Now the Dark Lady's people ring it when somebody in the graveyard sits up, and the caretakers go out with a lamp and a blanket.",
+      "The newly woken seldom know where they are. The caretakers have learned to say the first thing slowly, and to stand where the waking one sees their face before they see their own hands.",
+      "Some get up angry and some get up praying, one caretaker told me, and nearly all of them get up asking what day it is. She tells them. It is never the answer they were expecting.",
+      ask = "What day did the last one think it was, climbing out?" },
 })

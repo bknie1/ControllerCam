@@ -435,4 +435,16 @@ S.Shelf("Human", {
       "The red masks sing it on the Westfall roads with the end changed. A farmer at Sentinel Hill sang me their version and spat after. “Lift it and take it, the nobles won't pay. Lift it and take it, there's no other way.”",
       "The trouble, she said, is that it is a good tune. Her children hum it at the churn without knowing what it is, and she cannot bring herself to stop them. Their grandfather sang it first, on the cathedral scaffold.",
       ask = "Which version will her children sing, once they are grown?" },
+
+    { id = "medivh_cell", title = "The Boy Who Slept", at = 1429,
+      "The brothers of Northshire show their novices a narrow cell at the back of the abbey and tell them who slept in it. Medivh, the wizard of the tower, fell asleep as a boy and could not be woken, and the brothers nursed him.",
+      "They spooned broth into him and turned him and read aloud to him for a long, long while, not knowing what he dreamed. When he woke he thanked them. Nobody had any reason, then, to wish he had slept a little longer.",
+      "When the orcs came through the forest, the abbey fed the wounded to the last day and then burned like everything else. The brothers went out with their arms full of books, the one thing they could carry that could not be made again.",
+      "Archbishop Faol had the abbey rebuilt after the Second War on its old stones. The novices are told the narrow cell was found standing in the ashes, and the brothers have never decided whether that is a comfort.",
+      ask = "What did the boy dream, all that time in the narrow cell?" },
+
+    { id = "common_tongue", title = "Everyone Speaks Common", at = 1429,
+      "The schoolmaster in Goldshire tells his pupils they speak the oldest thing in the kingdom. Common came down from Arathor, the first kingdom of men, and the families who walked south to Elwynn brought it with them like seed corn.",
+      "Then the Alliance needed one tongue at one table, and Common was the one everybody had some of. Dwarves speak it now with a burr, gnomes at a gallop, elves as if each word had cost them something. The schoolmaster collects the accents.",
+      "His favourite came from a farmer's boy who learned his letters from an orc. The orc had learned Common in the camps from the guards, all orders and curses. The boy got the cane for it, and kept the orc's way of saying please." },
 })

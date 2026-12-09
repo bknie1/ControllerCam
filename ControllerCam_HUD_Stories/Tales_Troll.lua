@@ -421,4 +421,9 @@ S.Shelf("Troll", {
       "Darkspear fishers on the Echo Isles have a song for hauling nets, and the old ones swear it keeps the murlocs off. The young ones swear it only makes the murlocs sing back, which is worse.",
       "Pull, pull, the tide's turning sour. / Pull, pull, the loa want their hour. / One for the pot and one for the shrine, / and none for the murloc, none of them mine.",
       "Halfway through the second verse, if the singing is loud enough, a gargle comes back off the reef in very nearly the same tune. The fishers pretend not to hear. The ones who laugh end up wading out for the nets." },
+
+    { id = "zandali", title = "The Old Tongue", at = 1411,
+      "Every troll alive speaks the same old tongue, Zandali, whatever jungle or snowfield they grew up in. The Gurubashi speak it, the forest tribes of the north, the ice trolls, and us. Two tribes at war can curse each other perfectly.",
+      "Darkspear young learn it first, then Orcish, and Common last, to know what the humans are planning. Each island and each jungle has its own lilt, and a troll can tell where another grew up before the second word.",
+      "The priests of the blood god called Zandali the old tongue and would not use it, which tells you something about them. A Darkspear grandmother put it more simply. The day a troll stops speaking Zandali, she said, the loa stop listening." },
 })

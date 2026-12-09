@@ -416,4 +416,14 @@ S.Shelf("Tauren", {
       "Kodo herders in Mulgore sing to their herds at dusk, so low the song is felt as much as heard. A kodo will not settle for a tune it does not know, so every herd has its own, handed down with the animals.",
       "Walk slow, old mother, the grass will keep. / The Earth Mother holds the plain while you sleep. / The stars come out on the bluffs one by one, / and the long walk waits for the morning sun.",
       "When a herder dies, the herd is shared out, and the song goes with it. Buyers ask for the tune before they ask the price. A herd that has lost its song walks all night, looking for the voice that knew it." },
+
+    { id = "hide_words", title = "Words Painted on Hide", at = 1412,
+      "Taur-ahe is spoken, but much of it is also drawn. A word can be painted on a hide or carved on a totem as a shape, so the totem itself says it to anyone who walks past. A tauren reads a camp's totems the way a human reads the signs over shops.",
+      "Every tribe draws and speaks a little differently, as people do who lived far apart on the plains for a long time. A Bloodhoof can usually read a Hawkwind totem. Whether it meant what the Bloodhoof read is another matter.",
+      "When the tribes came together at Thunder Bluff, the elders had the oldest totems carried up the lifts and stood together, so the young could learn every tribe's hand. Calves get lessons there in the evenings, and are allowed to touch." },
+
+    { id = "narache", title = "The Circle at Narache", at = 1412,
+      "Camp Narache belongs to the Hawkwind tribe, and its teachers stand in a ring around the middle of the camp, facing in. Strangers think it is for the warmth of the fire. It is for Greatmother Hawkwind, who led the tribe until she fell.",
+      "The young who come to Narache to begin are taught with their backs to the plains and their faces to the place where she is remembered. Every lesson in the camp is given in her sight, the Hawkwinds say, and every lesson is a little gentler for it.",
+      ask = "What was the first thing Greatmother Hawkwind taught, when she was a teacher in that ring?" },
 })
