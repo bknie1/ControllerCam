@@ -1862,12 +1862,13 @@ Comment l'obtenir
 Terminées : %d
 Après %s
 À rendre à %s
-Suivre cette quête
 Voir sur la carte
+Suivre cette quête
+%s est dans le donjon
 Quêtes
 Aucune connue pour l'instant. Les quêtes que vous prenez pour ce donjon s'affichent ici.
 Boss
-Aucun boss vaincu ici pour l'instant. Chaque boss vaincu ici s'ajoute à la liste, avec le butin que vous y prenez.
+Rien pour l'instant
 Rien vu tomber pour l'instant
 Tous les donjons
 Pour le niveau %d
@@ -1880,8 +1881,8 @@ Aucun donjon ici.
 Aucune quête connue pour l'instant.
 Quêtes : %d dans votre journal, %d pas encore acceptées
 Niveau
-Quête suivante
 %s se trouve par ici
+Cherchez %s ici : %s
 On ne sait pas encore où se trouve %s
 Cliquez pour voir sa carte
 Donjons dans la liste de cartes du jeu (expérimental)

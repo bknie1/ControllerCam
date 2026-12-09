@@ -1862,12 +1862,13 @@ Come ottenerla
 Completate: %d
 Dopo %s
 Da consegnare a %s
-Segui questa missione
 Mostra sulla mappa
+Segui questa missione
+%s è dentro il dungeon
 Missioni
 Nessuna ancora nota. Le missioni che prendi per questo dungeon compaiono qui.
 Boss
-Qui non ne hai ancora battuto nessuno. Ogni boss che batti qui compare nell'elenco, con il bottino che gli prendi.
+Ancora niente
 Ancora nulla visto cadere
 Tutte le spedizioni
 Per il livello %d
@@ -1880,8 +1881,8 @@ Nessun dungeon qui.
 Nessuna missione nota per ora.
 Missioni: %d nel tuo registro, %d non ancora accettate
 Piano
-Prossima missione
 %s è da queste parti
+Cerca %s qui: %s
 Non si sa ancora dove si trovi %s
 Clicca per la sua mappa
 Spedizioni nell'elenco delle mappe del gioco (sperimentale)

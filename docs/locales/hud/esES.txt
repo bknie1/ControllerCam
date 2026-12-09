@@ -1862,12 +1862,13 @@ Cómo conseguirla
 Completadas: %d
 Después de %s
 Entregar a %s
-Seguir esta misión
 Ver en el mapa
+Seguir esta misión
+%s está dentro de la mazmorra
 Misiones
 Aún no se conoce ninguna. Las misiones que aceptes para esta mazmorra aparecen aquí.
 Jefes
-Aún no has vencido a ninguno aquí. Cada jefe que venzas aquí aparecerá, con lo que le saques de botín.
+Nada todavía
 Aún no se ha visto caer nada
 Todas las mazmorras
 Para nivel %d
@@ -1880,8 +1881,8 @@ Aquí no hay mazmorras.
 Aún no se conocen misiones para ella.
 Misiones: %d en tu registro, %d sin aceptar aún
 Planta
-Siguiente misión
 %s está por aquí
+Busca a %s en %s
 Aún no se sabe dónde está %s
 Pulsa para ver su mapa
 Mazmorras en la lista de mapas del juego (experimental)

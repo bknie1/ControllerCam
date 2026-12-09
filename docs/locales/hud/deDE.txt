@@ -1862,12 +1862,13 @@ So bekommst du sie
 Erledigt: %d
 Nach %s
 Abgeben bei %s
-Quest verfolgen
 Auf der Karte zeigen
+Quest verfolgen
+%s ist im Dungeon
 Quests
 Noch keine bekannt. Die Quests, die du für diesen Dungeon annimmst, erscheinen hier.
 Bosse
-Hier noch keinen besiegt. Jeder Boss, den du hier besiegst, steht dann hier, mit dem, was du bei ihm erbeutest.
+Noch nichts
 Noch nichts fallen gesehen
 Alle Dungeons
 Für Stufe %d
@@ -1880,8 +1881,8 @@ Hier gibt es keine Dungeons.
 Noch keine Quests dafür bekannt.
 Quests: %d in deinem Log, %d noch nicht angenommen
 Ebene
-Nächste Quest
 %s ist hier in der Nähe
+Suche %s hier: %s
 Wo %s steht, ist noch nicht bekannt
 Klicken für seine Karte
 Dungeons in der Kartenliste des Spiels (experimentell)

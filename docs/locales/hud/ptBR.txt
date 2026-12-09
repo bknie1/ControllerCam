@@ -1862,12 +1862,13 @@ Como conseguir
 Concluídas: %d
 Depois de %s
 Entregar a %s
-Rastrear esta missão
 Mostrar no mapa
+Rastrear esta missão
+%s está dentro da masmorra
 Missões
 Nenhuma conhecida ainda. As missões que você pegar para esta masmorra aparecem aqui.
 Chefes
-Nenhum chefe derrotado aqui ainda. Cada chefe que você vencer aqui aparece na lista, com o que você saquear dele.
+Nada ainda
 Nada visto cair ainda
 Todas as masmorras
 Para o nível %d
@@ -1880,8 +1881,8 @@ Nenhuma masmorra aqui.
 Nenhuma missão conhecida ainda.
 Missões: %d no seu registro, %d ainda não aceitas
 Andar
-Próxima missão
 %s está por aqui
+Procure %s em %s
 Ainda não se sabe onde %s está
 Clique para ver o mapa
 Masmorras na lista de mapas do jogo (experimental)

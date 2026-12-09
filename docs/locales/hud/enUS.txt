@@ -1862,12 +1862,13 @@ How to get it
 Done: %d
 After %s
 Turn in to %s
-Track this quest
 Show on the map
+Track this quest
+%s is inside the dungeon
 Quests
 None known yet. The quests you take for this dungeon show here.
 Bosses
-None beaten here yet. Each boss you beat here is listed, with what you loot from it.
+Nothing yet
 Nothing seen to drop yet
 All dungeons
 For level %d
@@ -1880,8 +1881,8 @@ No dungeons here.
 No quests known for it yet.
 Quests: %d in your log, %d not taken yet
 Floor
-Next quest
 %s is around here
+Look for %s in %s
 Where %s stands is not known yet
 Click for its map
 Dungeons in the map's own list (experimental)

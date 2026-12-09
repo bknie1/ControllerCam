@@ -24799,13 +24799,16 @@ class FlightGame(unittest.TestCase):
         runs = e.lua.eval("""{
             { name = 'Rexxar', character = 'Rexxar', class = 'HUNTER', rounds = 7, score = 120, deaths = 2,
               date = 50, route = 'Orgrimmar > Crossroads', from = 'you' },
-            { name = 'Zul', character = 'Zul', rounds = 1, score = 5, date = 51 },
-            'junk' }""")
-        self.assertEqual(G.TakeRuns("Rexxar", runs), 0)                      # out of a guild: nowhere to keep them
+            { character = 'Zul', class = 'TROLL', rounds = 1, score = 5, deaths = 0, date = 51,
+              route = 'Orgrimmar > Crossroads' },
+            'junk' }""")                                                     # (as the guild's messages bring them)
+        self.assertEqual(G.TakeRuns("Rexxar", runs), 2)                      # heard before the game says your guild:
+        self.assertEqual([r.character for r in G.Board().values()], ["Jaina", "Thrall"])   # kept, not shown yet
+        self.assertEqual(G.TakeRuns("Rexxar", runs), 0)                      # (kept once, however often they come)
         e.mock.units.player.guild = "Ouro Boros"
-        self.assertEqual(G.TakeRuns("Rexxar", runs), 2)                      # in one: kept,
-        self.assertEqual(G.TakeRuns("Rexxar", runs), 0)                      # once, however often they come
         kept = e.db.flightGameGuild
+        self.assertEqual(len(G.Board()), 4)                                  # it says: they are that guild's
+        self.assertEqual(kept[2].name, "Zul")                                # (a name: the character's)
         self.assertEqual([r["from"] for r in kept.values()], ["Rexxar", "Rexxar"])   # theirs, whatever they say
         self.assertEqual([r.guild for r in kept.values()], ["Ouro Boros", "Ouro Boros"])
         self.assertEqual(len(G.Mine()), 2)                                   # (not yours: your best is your own)
@@ -24822,6 +24825,11 @@ class FlightGame(unittest.TestCase):
         self.assertIn("1. Rexxar", plain(e.cmd("flightscores")))
         e.mock.units.player.guild = "Other Guild"                            # another guild: only its own runs
         self.assertEqual([r.character for r in G.Board().values()], ["Ghostlight", "Jaina", "Thrall"])
+        many = e.lua.eval("(function() local t = {} for i = 1, 70 do t[i] = { character = 'M' .. i, rounds = 20, "
+                          "score = i, date = 100 + i } end return t end)()")
+        self.assertEqual(G.TakeRuns("Moira", many), G.GUILD_SIZE)            # how many were kept: the best 60
+        self.assertEqual(len(kept), G.GUILD_SIZE)
+        self.assertEqual(G.TakeRuns("Zul", runs), 0)                         # (none of these make the best 60)
         self.assertEqual(e.errors(), [])
 
     def test_shot_down_you_fly_the_round_again_for_a_share_of_your_gold(self):
@@ -35254,8 +35262,8 @@ class DungeonMaps(unittest.TestCase):
         e.g.WorldMapFrame.mapID = 7001                                             # the game's map of the dungeon
         e.mock.openMap(True)
         self.assertEqual(M.mode, "dungeon")
-        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")   # B is ours
-        self.assertIsNone(ov.PADDDOWN)                                            # the d-pad: the game's cursor's
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMaps_PAD2:LeftButton")   # B is ours
+        self.assertEqual(ov.PADDDOWN, "CLICK ControllerCamHUD_Key_DungeonMaps_PADDDOWN:LeftButton")   # the d-pad too
         M.view.scripts.OnMouseUp(M.view, "RightButton")                          # right-click: back a level
         self.assertEqual(M.mode, "list")
         self.key(e, "PAD2")                                                       # B: back to the world map
@@ -35421,6 +35429,50 @@ class DungeonMaps(unittest.TestCase):
         M.Open("test")
         M.BackOut("test")
         self.assertEqual([k for _, k in self.menu(e)], ["wc"])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_d_pad_walks_the_log_with_the_games_cursor_on_the_row_and_a_shows_the_giver(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute("""
+            NAV = {}
+            SmartNavigation = { GetCurrentButton = function() return NAV.b end,
+                                SetTargetButtonForFrame = function(_, frame, b) NAV.b = b end }
+            UnitFactionGroup = function() return "Horde" end
+            ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
+                { id = 95501, name = "A Frightened Request", from = "Gorm", at = "Brill", zone = 1420 },
+                { id = 95900, name = "Into the Monastery", from = "A Scout", map = 1420, x = 0.6, y = 0.5 },
+                { id = 95901, name = "Down Below", from = "Ghost of Vael", inside = true },
+            }""")
+        nav = e.lua.globals().NAV
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        e.update(0.5)
+        self.assertEqual(nav.b.quest.title, "A Frightened Request")               # the cursor on the first
+        self.key(e, "PADDDOWN")
+        self.assertEqual(nav.b.quest.title, "Light's Justice")                    # moved with our d-pad,
+        self.assertEqual(M.view.detail.title.text, "Light's Justice")             # told in full below
+        first = M.view.side.marks[1]
+        nav.b = first                                                             # something else of the game's
+        e.update(0.05)                                                            # moving it at once: held there
+        self.assertEqual(nav.b.quest.title, "Light's Justice")
+        e.update(0.5)
+        self.key(e, "PADDUP")
+        self.key(e, "PADDUP")                                                     # (not past the first)
+        self.assertEqual(M.view.detail.title.text, "A Frightened Request")
+        self.assertIn("From Gorm, Brill, Tirisfal Glades", self.detail(e))        # the part of the zone
+        self.assertIn("Show on the map", M.view.detail.act.text)                  # yours too
+        e.update(0.5)
+        nav.b.scripts.OnClick(nav.b)                                              # A: the game presses it
+        self.assertEqual((M.mode, e.mock.tracked), ("giver", 95501))
+        self.assertEqual(M.view.where.text, "Look for Gorm in Brill")             # no spot: where to look
+        self.assertEqual(nav.b.quest.title, "A Frightened Request")               # the cursor stays on it
+        self.key(e, "PAD2")
+        self.assertEqual(M.mode, "dungeon")
+        inside = self.row(e, "Down Below")
+        inside.scripts.OnEnter(inside)
+        self.assertEqual(M.view.detail.act.text, "Ghost of Vael is inside the dungeon")
         self.assertEqual(e.errors(), [])
 
     def test_what_the_window_shows_is_kept_and_cleaned(self):
@@ -35666,14 +35718,14 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(True)
         M.Show("wc", 1, "test")
         e.update(0.1)
-        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMaps_PAD2:LeftButton")
         nav.b = nav.away                                                          # the d-pad took it onto the
         e.update(0.1)                                                             # game's own bar, outside the map
         self.assertIsNone(M.GameBusy())                                           # no menu: ours keeps its buttons
-        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PAD2:LeftButton")
-        self.assertEqual(ov.PADRSHOULDER, "CLICK ControllerCamHUD_Key_DungeonMapsInside_PADRSHOULDER:LeftButton")
+        self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMaps_PAD2:LeftButton")
+        self.assertEqual(ov.PADRSHOULDER, "CLICK ControllerCamHUD_Key_DungeonMaps_PADRSHOULDER:LeftButton")
         self.assertIn("off ours last on GamepadBar > ? (DIALOG)", M.KeysReport())
-        self.key(e, "PAD2", "DungeonMapsInside")                                  # and B still backs out
+        self.key(e, "PAD2")                                  # and B still backs out
         self.assertEqual(M.mode, "list")
         e.update(0.1)                                                             # in the list the d-pad is ours:
         self.assertEqual(M.GameBusy(), "the game's cursor on a window of its own")   # only a menu moves it there
@@ -35925,10 +35977,10 @@ class DungeonMaps(unittest.TestCase):
         e.update(0.1)
         self.assertEqual(M.floor, 3)
         down.PADRSTICKRIGHT = False
-        down.PADDDOWN = True                                                      # the d-pad in a dungeon: the
-        e.update(0.1)                                                             # game's cursor's, never ours
-        self.assertEqual(M.floor, 3)
-        down.PADDDOWN = False
+        down.PADDLEFT = True                                                      # the d-pad: a floor back
+        e.update(0.1)
+        self.assertEqual(M.floor, 2)
+        down.PADDLEFT = False
         e.update(0.3)
         down.PAD2 = True                                                          # B: back a level, not two
         e.update(0.1)
@@ -35945,10 +35997,33 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(M.Shown())
         e.update(0.5)
         self.assertTrue(M.Shown())                                                # (still held: not a second press)
-        self.assertIn("seen held 4", M.KeysReport())
+        self.assertIn("seen held 5", M.KeysReport())
+        self.assertIn("by button: PAD2 2, PADDLEFT 1", M.KeysReport())             # which buttons ever arrive
         self.assertEqual(e.errors(), [])
 
-    def test_the_right_stick_changes_the_floor_and_the_d_pad_is_the_games_cursor(self):
+    def test_a_press_only_the_device_tells_of_is_taken(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            PAD = {}
+            C_GamePad = C_GamePad or {}
+            C_GamePad.ButtonBindingToIndex = function(key) if key == "PADRSTICK" then return 3 end end
+            C_GamePad.GetDeviceMappedState = function() return { buttons = PAD } end""")
+        e.mock.openMap(True)
+        M.Show("wc", 1, "test")
+        self.assertTrue(M.view.side.shown)
+        e.lua.execute("PAD[4] = true")                                            # R3, neither bound nor "held"
+        e.update(0.1)
+        e.update(0.1)
+        self.assertFalse(M.view.side.shown)                                       # once
+        e.lua.execute("PAD[4] = false")
+        e.update(0.3)
+        e.lua.execute("PAD[4] = true")
+        e.update(0.1)
+        self.assertTrue(M.view.side.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_d_pads_left_and_right_change_the_floor(self):
         e = self.env()
         M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
         e.mock.openMap(True)
@@ -35956,11 +36031,12 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.view.title.text, "Scarlet Monastery  -  Graveyard  (1/4)")
         self.assertEqual([w.name for w in M.Wings(D.byKey.sm).values()], ["Graveyard", "Library", "Armory",
                                                                            "Cathedral"])
-        M.Pad("PADRSTICKRIGHT", "binding")                                        # the next floor (here a wing)
+        M.Pad("PADDRIGHT", "binding")                                             # the next floor (here a wing)
         self.assertEqual(M.view.title.text, "Scarlet Monastery  -  Library  (2/4)")
-        M.Pad("PADDDOWN", "binding")                                              # the d-pad: not ours in a dungeon
-        M.Pad("PADDRIGHT", "binding")
-        self.assertEqual(M.floor, 2)
+        M.Pad("PADDLEFT", "binding")
+        self.assertEqual(M.floor, 1)
+        M.Pad("PADRSTICKRIGHT", "binding")                                        # the right stick too, where
+        self.assertEqual(M.floor, 2)                                              # the game tells of it
         self.assertIn("Floor", M.view.hint.text)
         M.Show("diremaul", 1, "test")                                             # East 1, East 2, North, West 1-3
         for _ in range(7):
@@ -36051,7 +36127,7 @@ class DungeonMaps(unittest.TestCase):
         function GetQuestID() return mock.offered end
     """
 
-    NO_BOSS = "None beaten here yet. Each boss you beat here is listed, with what you loot from it."
+    NO_BOSS = "Nothing yet"
     TICK = "|TInterface\\RaidFrame\\ReadyCheck-Ready:11|t "
 
     def row(self, e, title):
@@ -36090,7 +36166,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(self.look(e, "A Frightened Request"),                    # the one under the cursor, in full
                          ["In your quest log", "- Ghoul ribs: 3/5", "Where it starts is not known yet"])
         self.assertEqual(M.view.detail.title.text, "A Frightened Request")
-        self.assertIn("Track this quest", M.view.detail.act.text)
+        self.assertIn("Track this quest", M.view.detail.act.text)                 # (no giver known: tracked only)
         self.assertEqual(self.look(e, "Light's Justice"),
                          ["Ready to turn in", "Back to the Apothecarium", "Where it starts is not known yet"])
         self.assertEqual(self.look(e, "Rats in the Ruins"),
@@ -36109,7 +36185,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertIn("From Deathstalker Rane, Undercity", self.look(e, "Into the Ruins"))
         self.assertEqual((kept[95503].npc, kept[95503].map, kept[95503].x), ("Deathstalker Rane", 1458, 0.52))
         # Y marks the next: yours with the game's quest tracking, one to take with its waypoint where it starts
-        self.assertIn("Next quest", M.view.hint.text)
+        self.assertIn("Choose", M.view.hint.text)
         self.key(e, "PADRSHOULDER")
         self.assertEqual(e.mock.tracked, 95501)
         self.assertIn("> A Frightened Request", self.side(e))
@@ -36285,7 +36361,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.view.flag.shown)
         self.assertFalse(M.view.flagName.shown)
         self.assertTrue(M.view.where.shown)
-        self.assertEqual(M.view.where.text, "Where Theldurin the Lost stands is not known yet")
+        self.assertEqual(M.view.where.text, "Look for Theldurin the Lost in Badlands")
         self.assertEqual(M.view.title.text, "From Theldurin the Lost, Badlands")
         self.key(e, "PAD2")                                                       # the dungeon's map: none of it
         self.assertFalse(M.view.where.shown)
@@ -36343,7 +36419,7 @@ class DungeonMaps(unittest.TestCase):
         M.Show("rol", 1, "test")
         self.sized(e)
         M.Draw()
-        self.assertIn("Next quest", M.view.hint.text)
+        self.assertIn("Choose", M.view.hint.text)
         self.key(e, "PADRSHOULDER")                                               # RB: the first quest to take
         self.assertEqual(M.mode, "giver")
         self.assertEqual((e.mock.waypoint.map, e.mock.waypoint.x, e.mock.waypoint.y), (1458, 0.5, 0.7))
@@ -36489,17 +36565,17 @@ class DungeonMaps(unittest.TestCase):
         panel = M.view.panel                                                      # its shape kept
         self.assertTrue(panel.shown)
         self.assertIn("Into the Monastery", self.side(e))
-        self.assertEqual(M.view.side.w, 437)                                      # a third of the map or so,
-        self.assertEqual(panel.width, 437 + 16)
+        self.assertEqual(M.view.side.w, 334)                                      # under a third of the map,
+        self.assertEqual(panel.width, 334 + 16)
         self.assertTrue(e.same(self.last(panel)[2], M.view.art))                  # laid over it, down its right
         self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
         self.assertTrue(M.Aim())
         self.assertTrue(e.same(nav.target, M.view.side.marks[1]))                 # the cursor on its first quest
-        for word in ("Floor", "Next quest", "Quests", "Back"):                    # a word or two each,
+        for word in ("Floor", "Quests", "Back"):                                  # a word or two each,
             self.assertIn(word, M.view.hint.text)
         self.assertEqual(self.last(M.view.hint)[1], "BOTTOM")                     # in the middle of the map's foot
         self.assertFalse(M.view.back.shown)                                       # (B backs out: no button for it)
-        self.key(e, "PADRSTICK", "DungeonMapsInside")                             # R3: the log hidden
+        self.key(e, "PADRSTICK")                             # R3: the log hidden
         self.assertFalse(panel.shown)
         self.assertFalse(M.view.side.marks[1].shown)
         self.assertEqual(M.view.art.width, 1152)                                  # (the map was under it all along)
@@ -36507,20 +36583,20 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(M.view.next.shown)
         self.assertFalse(e.db.dungeonMapView.log)                                 # kept
         self.assertIn("Quests", M.view.hint.text)
-        self.key(e, "PADRSTICK", "DungeonMapsInside")                             # and shown again
+        self.key(e, "PADRSTICK")                             # and shown again
         self.assertTrue(panel.shown)
         self.assertTrue(e.same(nav.target, M.view.side.marks[1]))
         M.ShowQuest(M.quests.open[1])                                             # a giver's zone, its flag on the
         self.assertEqual(M.mode, "giver")                                         # right: the log on the left
         self.assertEqual(self.last(panel)[1], "BOTTOMLEFT")
-        self.key(e, "PAD2", "DungeonMapsInside")
+        self.key(e, "PAD2")
         self.assertEqual(M.mode, "dungeon")
         self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
         e.g.WorldMapFrame.ScrollContainer.height = 700                            # the game's map big: ours fills
         M.Draw()                                                                  # its picture, as it does
         self.assertTrue(e.same(M.view.points[1][2], e.g.WorldMapFrame.ScrollContainer))
         self.assertEqual(M.view.level, M.OVER)
-        self.key(e, "PAD2", "DungeonMapsInside")                                  # the list: over the map's
+        self.key(e, "PAD2")                                  # the list: over the map's
         self.assertEqual(M.mode, "list")                                          # picture again
         self.assertTrue(e.same(M.view.points[1][2], e.g.WorldMapFrame.ScrollContainer))
         self.assertLess(M.view.level, M.OVER)
@@ -36549,7 +36625,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(e.same(ignored[1], e.g.QuestMapFrame))
         self.assertTrue(e.same(ignored[2], canvas))                               # (the picture last)
         e.mock.state.combat = True                                                # backed out in a fight: the game's
-        self.key(e, "PAD2", "DungeonMapsInside")                                  # navigation is not touched in one
+        self.key(e, "PAD2")                                  # navigation is not touched in one
         self.assertEqual(M.mode, "list")
         self.assertEqual(len(nav.cleared), 0)
         e.mock.state.combat = False
@@ -36866,7 +36942,7 @@ class DungeonMaps(unittest.TestCase):
         M.Show("wc", 1, "test")
         self.assertEqual(self.side(e), ["Quests", "None known yet. The quests you take for this dungeon show here.",
                                         "Bosses", self.NO_BOSS])
-        self.assertNotIn("Next quest", M.view.hint.text)
+        self.assertNotIn("Choose", M.view.hint.text)
         self.assertFalse(M.Pad("PADRSHOULDER", "binding"))
         self.assertEqual(e.errors(), [])
 
@@ -37036,7 +37112,7 @@ class DungeonQuestData(unittest.TestCase):
     """The quests of each dungeon gathered by hand (ControllerCam_HUD_Maps/DungeonQuestData.lua): every dungeon of
     the maps has its list, and every entry has the shape the Dungeons window reads."""
 
-    FIELDS = {"id", "name", "side", "level", "min", "from", "map", "x", "y", "near", "zone", "to", "after", "needs",
+    FIELDS = {"at", "id", "name", "side", "level", "min", "from", "map", "x", "y", "near", "zone", "to", "after", "needs",
               "item", "inside", "lead", "class", "src"}
     CLASSES = {"WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"}
 
