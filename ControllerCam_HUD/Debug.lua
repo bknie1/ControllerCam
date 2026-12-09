@@ -724,6 +724,12 @@ D.SECTIONS = {
     { "shared quests", function() return ns.QuestShared and { ns.QuestShared.Describe() } or {} end },
     { "messages", function() return ns.Comm and ns.Comm.Describe() or {} end },
     { "guild map", function() return ns.GuildPins and { ns.GuildPins.Describe() } or {} end },
+    { "table games", function()
+        local out = { ns.Table and ns.Table.Describe() or nil }
+        if ns.Poker then out[#out + 1] = ns.Poker.Describe() end
+        if ns.Duel then out[#out + 1] = ns.Duel.Describe() end
+        return out
+    end },
     { "travel", function()
         local out = {}
         for _, part in ipairs({ ns.Flights, ns.FlightGame, ns.Ride, ns.Hydrate, ns.FlightShare }) do

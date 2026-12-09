@@ -76,6 +76,8 @@ Flight game: easy
 the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
+Card games with your party
+poker (Texas Hold'em, for chips, never gold) and the card duel, at a table for your party: open one with /cchud poker or /cchud duel (or their key bindings), and your party is told; each player sits down with a press. Sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1089,6 +1091,7 @@ Which frames
 Chat window
 Names in chat
 Channels
+Games with your party
 Filters
 Error messages
 Quest list
@@ -1270,6 +1273,119 @@ Camp benefits in %d:%02d
 The campfire scene is off.
 The campfire scene waits until you are out of combat.
 play the campfire scene now
+Royal flush
+Straight flush to %s
+Four of a kind: %s
+Full house: %s over %s
+Flush to %s
+Straight to %s
+Three of a kind: %s
+Two pair: %s and %s
+Pair: %s
+High card: %s
+Your turn at the poker table.
+The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them.
+%s opened a poker table for your party. Open Poker (/cchud poker) to sit down.
+Open a table
+Sit down
+Call %d
+Check
+All in: %d
+Raise to %d
+Bet %d
+Fold
+New game
+Deal
+Leave the table
+Poker
+%s folds
+%s checks
+%s calls %d
+%s bets %d
+%s raises to %d
+%s is all in: %d
+Folded
+All in
+Out of chips
+Left the table
+Plays the next hand
+Your turn: %d to call, %d s
+Your turn: %d s
+%s to act, %d s
+Poker is played with your party. Join a party, then open a table here.
+No table is open in your party. A opens one: your party is told, and each player sits down with a press.
+%s's table: %s. A sits you down.
+Everyone sitting down plays. A deals the first hand.
+Waiting for your party to sit down.
+Waiting for %s to deal.
+Shuffling with every seat's sealed number.
+%s has every chip.
+%s's table, blinds %d and %d%s
+hand %d
+%d chips
+Dealer
+Wins %d
+Pot %d
+%s wins %d with %s
+%s wins %d
+Hand %d: the deal matched the sealed numbers
+Hand %d: the deal did not match the sealed numbers
+Amount
+Up and down: %d more or less; left and right: %d
+open or close the poker table: Texas Hold'em with your party, for chips (never gold). Open a table and your party is told; each player sits down with a press
+Strike
+Guard
+%d attack, or %d against a Stronghold at %d or less
+%d attack, through %d of their block
+%d attack; only as the first card of your turn
+%d block, and their next attack does %d less
+Stays in play: each attack card you play does %d more
+Stays in play: each block card you play gives %d more
+Stays in play: your Stronghold mends %d at the start of each of your turns
+Stays in play: %d attack at the start of each of your turns
+Your Stronghold loses %d; you gain %d energy
+The next card you play this turn gives its attack as block and its block as attack too
+%d attack
+%d block
+Once a match
+The plays of card duel %d do not match the sealed decks: a HUD played a card it did not hold.
+The plays of card duel %d break its rules: the host's HUD let a card through it should not.
+Your turn in the card duel.
+%s opened a card duel table for your party. Open the card duel (/cchud duel) to sit down.
+Play %s
+End your turn
+Play again
+Start the match
+Give up and leave
+Card duel
+Your turn: %d energy, %d s
+%s's turn, %d s
+Not enough energy for this card.
+The defender plays no attacks on the first turn.
+Only as the first card of your turn.
+Your Stronghold is too low for this card.
+Stronghold %d
+Block %d
+Energy %d of %d
+Hand %d, draw pile %d, discards %d
+In play: %s
+The card duel is played with your party. Join a party, then open a table here.
+No duel table is open in your party. A opens one: your party is told, and the first to sit down plays you.
+A starts the match.
+Waiting for %s to start the match.
+Sealing both decks.
+You defend first: no attacks on this turn.
+%s defends first: no attacks on this turn.
+The match ends even.
+%s wins: %s gave up.
+%s wins the match.
+%s's table
+match %d, turn %d
+%s plays %s
+Match %d: every play matched the sealed decks
+Match %d: the plays did not match the sealed decks
+Pick a card
+open or close the card duel: two players of your party, each with a deck of ten cards, take turns to bring down the other's Stronghold. Open a table and your party is told; the first to sit down plays you
 Top
 Bottom
 N
@@ -2362,7 +2478,6 @@ Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
 Play
 Houses
-Play again
 Use the put
 Close the lesson
 Ring the bell

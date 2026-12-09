@@ -1,0 +1,293 @@
+-- ControllerCam HUD: a deck of cards, Azeroth's, and the face every card game of the HUD draws (ns.Cards).
+-- The four suits are four factions, in two colours as red and black are elsewhere: the Horde and the Goblins red,
+-- the Alliance and the Scourge blue, each with its own mark (the Horde's and the Alliance's are the game's own
+-- emblems). The same factions, colours and card face are meant for the trading card game to come: its cards will
+-- be drawn on K.NewFace with their art and numbers, in their faction's colour; the card duel's cards are drawn on
+-- K.NewPlayCard, which is where those cards go next.
+-- A card of the deck is two letters: its rank (23456789TJQKA) and its suit (h a g s): "Ah" is the Ace of the
+-- Horde. A deck is put in order from a key (Table.lua: T.Order), so every HUD at a table can check the deal.
+
+local ADDON = ...
+local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
+local L = ns.L
+
+local K = {}
+ns.Cards = K
+
+K.RANKS = "23456789TJQKA"
+K.SUITS = { "h", "a", "g", "s" }
+K.RED, K.BLUE = { 0.82, 0.16, 0.14 }, { 0.16, 0.38, 0.86 }
+-- Each faction: its colour, and its mark (a texture, the part of it to show, its width to its height, a tint)
+local MEDIA = [[Interface\AddOns\ControllerCam_HUD\Media\]]
+K.FACTIONS = {
+    h = { key = "horde", colour = K.RED, mark = [[Interface\TargetingFrame\UI-PVP-Horde]],
+          coords = { 0.08, 0.58, 0.045, 0.545 }, wide = 1 },
+    a = { key = "alliance", colour = K.BLUE, mark = [[Interface\TargetingFrame\UI-PVP-Alliance]],
+          coords = { 0.07, 0.58, 0.06, 0.57 }, wide = 1 },
+    g = { key = "goblin", colour = K.RED, mark = MEDIA .. "zeppelin_horde", wide = 2 },
+    s = { key = "scourge", colour = K.BLUE, mark = MEDIA .. "skull", wide = 1, tint = K.BLUE },
+}
+
+function K.Card(i)
+    local r, s = (i - 1) % 13 + 1, math.floor((i - 1) / 13) + 1
+    return K.RANKS:sub(r, r) .. K.SUITS[s]
+end
+
+function K.Valid(card)
+    return type(card) == "string" and #card == 2 and K.RANKS:find(card:sub(1, 1), 1, true) ~= nil
+        and K.FACTIONS[card:sub(2, 2)] ~= nil
+end
+
+function K.Rank(card) return K.RANKS:find(card:sub(1, 1), 1, true) + 1 end   -- 2..14
+function K.Suit(card) return card:sub(2, 2) end
+
+-- A rank as it is printed on a card: 2..10, J, Q, K, A
+function K.Label(rank)
+    if type(rank) == "string" then rank = K.Rank(rank) end
+    if rank == 10 then return "10" end
+    return K.RANKS:sub(rank - 1, rank - 1)
+end
+
+-- Cards written together ("AfKl") taken apart; only real cards
+function K.Split(text)
+    local out = {}
+    for card in (text or ""):gmatch("..") do
+        if K.Valid(card) then out[#out + 1] = card end
+    end
+    return out
+end
+
+-- The 52 cards in the order the key makes
+function K.Deck(key)
+    local order, deck = ns.Table.Order(52, key), {}
+    for i, n in ipairs(order) do deck[i] = K.Card(n) end
+    return deck
+end
+
+---------------------------------------------------------------------------
+-- The card face: a light card, its rank in a corner in its faction's colour, the faction's mark in the middle;
+-- or its back. K.NewFace(parent, width, height, rank text size), then K.Paint(face, card) (or K.Paint(face, nil,
+-- true) for the back, nil for none)
+---------------------------------------------------------------------------
+function K.NewFace(parent, w, h, size)
+    local c = CreateFrame("Frame", nil, parent)
+    c:SetSize(w, h)
+    c.face = c:CreateTexture(nil, "BACKGROUND")
+    c.face:SetAllPoints(c)
+    c.rank = ns.FontString(c, size, "LEFT")
+    c.rank:SetPoint("TOPLEFT", c, "TOPLEFT", 4, -3)
+    c.corner = c:CreateTexture(nil, "ARTWORK")             -- (the mark again, small, under the rank)
+    c.corner:SetPoint("TOPLEFT", c.rank, "BOTTOMLEFT", 0, -1)
+    c.mark = c:CreateTexture(nil, "ARTWORK")
+    c.mark:SetPoint("CENTER", c, "CENTER", 0, -h * 0.1)
+    c.w, c.h, c.size = w, h, size
+    c:Hide()
+    return c
+end
+
+local function Mark(t, f, width)
+    t:SetTexture(f.mark)
+    local x = f.coords or { 0, 1, 0, 1 }
+    t:SetTexCoord(x[1], x[2], x[3], x[4])
+    t:SetSize(width, width / (f.wide or 1))
+    local tint = f.tint or { 1, 1, 1 }
+    t:SetVertexColor(tint[1], tint[2], tint[3])
+    t:Show()
+end
+
+function K.Paint(c, card, back)
+    if card and K.Valid(card) then
+        local f = K.FACTIONS[K.Suit(card)]
+        c.face:SetColorTexture(0.96, 0.93, 0.86, 1)
+        c.rank:SetText(K.Label(card))
+        c.rank:SetTextColor(f.colour[1], f.colour[2], f.colour[3])
+        Mark(c.mark, f, c.w * (f.wide > 1 and 0.78 or 0.56))
+        Mark(c.corner, f, c.size * (f.wide > 1 and 1.4 or 0.9))
+        c.card = card
+        c:Show()
+    elseif back then
+        c.face:SetColorTexture(0.28, 0.1, 0.08, 1)
+        c.rank:SetText("")
+        c.corner:Hide()
+        c.mark:SetTexture(ns.media.runes)
+        c.mark:SetTexCoord(0, 1, 0, 1)
+        c.mark:SetSize(c.w * 0.6, c.w * 0.6)
+        c.mark:SetVertexColor(0.86, 0.66, 0.3)
+        c.mark:Show()
+        c.card = nil
+        c:Show()
+    else
+        c.card = nil
+        c:Hide()
+    end
+end
+
+---------------------------------------------------------------------------
+-- The trading card face (the card duel, Duel.lua): a frame in the card's colour (its class's, or grey), its cost
+-- in the corner, its name, its art (the game's own icon) and what it does. K.NewPlayCard(parent, width, height),
+-- then K.PaintPlay(card, { name, cost, text, icon, colour }) (or K.PaintPlay(card, nil, true) for its back, nil
+-- for none)
+---------------------------------------------------------------------------
+K.GREY = { 0.55, 0.52, 0.46 }
+
+function K.NewPlayCard(parent, w, h)
+    local c = CreateFrame("Frame", nil, parent)
+    c:SetSize(w, h)
+    c.edge = c:CreateTexture(nil, "BACKGROUND")
+    c.edge:SetAllPoints(c)
+    c.face = c:CreateTexture(nil, "BORDER")
+    c.face:SetPoint("TOPLEFT", c, "TOPLEFT", 3, -3)
+    c.face:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -3, 3)
+    c.gem = c:CreateTexture(nil, "ARTWORK")
+    c.gem:SetSize(17, 17)
+    c.gem:SetPoint("TOPLEFT", c, "TOPLEFT", 4, -4)
+    c.gem:SetColorTexture(0.12, 0.28, 0.62, 1)
+    c.cost = ns.FontString(c, 12, "CENTER")
+    c.cost:SetPoint("CENTER", c.gem, "CENTER", 0, 0)
+    c.name = ns.FontString(c, 9, "LEFT")
+    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", 24, -5)
+    c.name:SetWidth(w - 28)
+    c.name:SetTextColor(0.16, 0.1, 0.05)
+    c.art = c:CreateTexture(nil, "ARTWORK")
+    c.art:SetSize(w * 0.46, w * 0.46)
+    c.art:SetPoint("TOP", c, "TOP", 0, -h * 0.2)
+    c.art:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    c.text = ns.FontString(c, 8, "CENTER")
+    c.text:SetPoint("TOP", c.art, "BOTTOM", 0, -4)
+    c.text:SetWidth(w - 10)
+    c.text:SetTextColor(0.16, 0.1, 0.05)
+    if c.text.SetWordWrap then c.text:SetWordWrap(true) end
+    c.w, c.h = w, h
+    c:Hide()
+    return c
+end
+
+function K.PaintPlay(c, info, back)
+    if info then
+        local col = info.colour or K.GREY
+        c.edge:SetColorTexture(col[1], col[2], col[3], 1)
+        c.face:SetColorTexture(0.96, 0.93, 0.86, 1)
+        c.gem:Show()
+        c.cost:SetText(tostring(info.cost or 0))
+        c.name:SetText(info.name or "")
+        c.art:SetTexture(info.icon)
+        c.art:SetVertexColor(1, 1, 1)
+        c.art:Show()
+        c.text:SetText(info.text or "")
+        c.info = info
+        c:Show()
+    elseif back then
+        c.edge:SetColorTexture(0.55, 0.4, 0.18, 1)
+        c.face:SetColorTexture(0.28, 0.1, 0.08, 1)
+        c.gem:Hide()
+        c.cost:SetText("")
+        c.name:SetText("")
+        c.text:SetText("")
+        c.art:SetTexture(ns.media.runes)
+        c.art:SetVertexColor(0.86, 0.66, 0.3)
+        c.art:Show()
+        c.info = nil
+        c:Show()
+    else
+        c.info = nil
+        c:Hide()
+    end
+end
+
+---------------------------------------------------------------------------
+-- Hands: the best five of the cards given (two in hand and up to five on the table)
+-- A hand is { kind, ranks... }: kind 9 straight flush down to 1 high card, then the ranks that decide between
+-- two of a kind, highest first. K.Score makes it one number: higher wins.
+---------------------------------------------------------------------------
+local function StraightHigh(present)
+    local p = {}
+    for r in pairs(present) do p[r] = true end
+    if p[14] then p[1] = true end                         -- (the Ace counts low too: A-2-3-4-5)
+    for hi = 14, 5, -1 do
+        local run = true
+        for r = hi - 4, hi do
+            if not p[r] then run = false; break end
+        end
+        if run then return hi end
+    end
+end
+
+function K.Best(cards)
+    local count, bySuit = {}, {}
+    for _, c in ipairs(cards) do
+        local r, s = K.Rank(c), K.Suit(c)
+        count[r] = (count[r] or 0) + 1
+        bySuit[s] = bySuit[s] or {}
+        table.insert(bySuit[s], r)
+    end
+    local flush
+    for _, ranks in pairs(bySuit) do
+        if #ranks >= 5 then flush = ranks end
+    end
+    if flush then
+        local present = {}
+        for _, r in ipairs(flush) do present[r] = true end
+        local hi = StraightHigh(present)
+        if hi then return { 9, hi } end
+    end
+    local quads, trips, pairs2 = {}, {}, {}
+    for r = 14, 2, -1 do
+        local n = count[r]
+        if n == 4 then quads[#quads + 1] = r
+        elseif n == 3 then trips[#trips + 1] = r
+        elseif n == 2 then pairs2[#pairs2 + 1] = r end
+    end
+    local function Rest(skip, n)
+        local out = {}
+        for r = 14, 2, -1 do
+            if count[r] and not skip[r] then
+                out[#out + 1] = r
+                if #out == n then break end
+            end
+        end
+        for i = #out + 1, n do out[i] = 0 end
+        return out
+    end
+    if quads[1] then return { 8, quads[1], Rest({ [quads[1]] = true }, 1)[1] } end
+    if trips[1] and (trips[2] or pairs2[1]) then return { 7, trips[1], math.max(trips[2] or 0, pairs2[1] or 0) } end
+    if flush then
+        table.sort(flush, function(a, b) return a > b end)
+        return { 6, flush[1], flush[2], flush[3], flush[4], flush[5] }
+    end
+    local hi = StraightHigh(count)
+    if hi then return { 5, hi } end
+    if trips[1] then
+        local k = Rest({ [trips[1]] = true }, 2)
+        return { 4, trips[1], k[1], k[2] }
+    end
+    if pairs2[2] then return { 3, pairs2[1], pairs2[2], Rest({ [pairs2[1]] = true, [pairs2[2]] = true }, 1)[1] } end
+    if pairs2[1] then
+        local k = Rest({ [pairs2[1]] = true }, 3)
+        return { 2, pairs2[1], k[1], k[2], k[3] }
+    end
+    local k = Rest({}, 5)
+    return { 1, k[1], k[2], k[3], k[4], k[5] }
+end
+
+function K.Score(hand)
+    local v = 0
+    for i = 1, 6 do v = v * 15 + (hand[i] or 0) end
+    return v
+end
+
+-- A hand in words: "Two pair: K and 7"
+function K.Name(hand)
+    local kind, a, b = hand[1], K.Label(hand[2] or 2), K.Label(hand[3] or 2)
+    if kind == 9 then
+        if hand[2] == 14 then return L["Royal flush"] end
+        return L["Straight flush to %s"]:format(a)
+    elseif kind == 8 then return L["Four of a kind: %s"]:format(a)
+    elseif kind == 7 then return L["Full house: %s over %s"]:format(a, b)
+    elseif kind == 6 then return L["Flush to %s"]:format(a)
+    elseif kind == 5 then return L["Straight to %s"]:format(a)
+    elseif kind == 4 then return L["Three of a kind: %s"]:format(a)
+    elseif kind == 3 then return L["Two pair: %s and %s"]:format(a, b)
+    elseif kind == 2 then return L["Pair: %s"]:format(a)
+    end
+    return L["High card: %s"]:format(a)
+end

@@ -76,6 +76,8 @@ Flugspiel: leicht
 die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber es werden keine Bestwerte festgehalten. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und dein Bestwert auf jeder Route wird festgehalten
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
+Kartenspiele mit deiner Gruppe
+Poker (Texas Hold'em, um Chips, nie um Gold) und das Kartenduell, an einem Tisch für deine Gruppe: öffne einen mit /cchud poker oder /cchud duel (oder ihren Tastenbelegungen), und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu. Versiegelte Zahlen mischen die Karten, und jedes HUD prüft sie, wenn das Spiel endet
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1089,6 +1091,7 @@ Welche Rahmen
 Chatfenster
 Namen im Chat
 Kanäle
+Spiele mit deiner Gruppe
 Filter
 Fehlermeldungen
 Questliste
@@ -1270,6 +1273,119 @@ Lagerboni in %d:%02d
 Die Lagerfeuerszene ist aus.
 Die Lagerfeuerszene wartet, bis du nicht mehr im Kampf bist.
 die Lagerfeuerszene jetzt abspielen
+Royal Flush
+Straight Flush bis %s
+Vierling: %s
+Full House: %s und %s
+Flush bis %s
+Straße bis %s
+Drilling: %s
+Zwei Paare: %s und %s
+Paar: %s
+Höchste Karte: %s
+Du bist am Pokertisch an der Reihe.
+Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+%s hat einen Pokertisch für deine Gruppe eröffnet. Öffne Poker (/cchud poker), um dich dazuzusetzen.
+Tisch eröffnen
+Hinsetzen
+Mitgehen: %d
+Checken
+All-in: %d
+Erhöhen auf %d
+Setzen: %d
+Aussteigen
+Neues Spiel
+Geben
+Tisch verlassen
+Poker
+%s steigt aus
+%s checkt
+%s geht mit: %d
+%s setzt %d
+%s erhöht auf %d
+%s geht all-in: %d
+Ausgestiegen
+All-in
+Keine Chips mehr
+Hat den Tisch verlassen
+Spielt ab der nächsten Hand
+Du bist dran: %d zum Mitgehen, %d s
+Du bist dran: %d s
+%s ist dran, %d s
+Poker wird mit deiner Gruppe gespielt. Tritt einer Gruppe bei und eröffne dann hier einen Tisch.
+In deiner Gruppe ist kein Tisch offen. A eröffnet einen: deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
+Tisch von %s: %s. A setzt dich dazu.
+Wer sitzt, spielt mit. A gibt die erste Hand.
+Warte darauf, dass sich deine Gruppe setzt.
+Warte darauf, dass %s gibt.
+Gemischt mit der versiegelten Zahl jedes Platzes.
+%s hat alle Chips.
+Tisch von %s, Blinds %d und %d%s
+Hand %d
+%d Chips
+Geber
+Gewinnt %d
+Pot %d
+%s gewinnt %d mit %s
+%s gewinnt %d
+Hand %d: das Geben passte zu den versiegelten Zahlen
+Hand %d: das Geben passte nicht zu den versiegelten Zahlen
+Betrag
+Hoch und runter: %d mehr oder weniger; links und rechts: %d
+öffnet oder schließt den Pokertisch: Texas Hold'em mit deiner Gruppe, um Chips (nie um Gold). Eröffne einen Tisch, und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu
+Schlag
+Abwehr
+%d Angriff, oder %d gegen eine Festung mit %d oder weniger
+%d Angriff, durch %d ihres Blocks hindurch
+%d Angriff; nur als erste Karte deines Zuges
+%d Block, und ihr nächster Angriff macht %d weniger
+Bleibt im Spiel: jede Angriffskarte, die du spielst, macht %d mehr
+Bleibt im Spiel: jede Blockkarte, die du spielst, gibt %d mehr
+Bleibt im Spiel: deine Festung heilt %d zu Beginn jedes deiner Züge
+Bleibt im Spiel: %d Angriff zu Beginn jedes deiner Züge
+Deine Festung verliert %d; du erhältst %d Energie
+Die nächste Karte, die du in diesem Zug spielst, gibt ihren Angriff auch als Block und ihren Block auch als Angriff
+%d Angriff
+%d Block
+Einmal pro Partie
+Die Züge von Kartenduell %d passen nicht zu den versiegelten Decks: ein HUD hat eine Karte gespielt, die es nicht hatte.
+Die Züge von Kartenduell %d brechen seine Regeln: das HUD des Gastgebers hat eine Karte durchgelassen, die es nicht hätte durchlassen dürfen.
+Du bist im Kartenduell an der Reihe.
+%s hat einen Tisch für ein Kartenduell für deine Gruppe eröffnet. Öffne das Kartenduell (/cchud duel), um dich dazuzusetzen.
+%s spielen
+Zug beenden
+Noch einmal
+Partie beginnen
+Aufgeben und gehen
+Kartenduell
+Du bist dran: %d Energie, %d s
+%s ist dran, %d s
+Nicht genug Energie für diese Karte.
+Der Verteidiger spielt im ersten Zug keine Angriffe.
+Nur als erste Karte deines Zuges.
+Deine Festung ist für diese Karte zu schwach.
+Festung %d
+Block %d
+Energie %d von %d
+Hand %d, Nachziehstapel %d, Ablage %d
+Im Spiel: %s
+Das Kartenduell wird mit deiner Gruppe gespielt. Tritt einer Gruppe bei und eröffne dann hier einen Tisch.
+In deiner Gruppe ist kein Dueltisch offen. A eröffnet einen: deine Gruppe erfährt davon, und wer sich zuerst setzt, spielt gegen dich.
+A beginnt die Partie.
+Warte darauf, dass %s die Partie beginnt.
+Beide Decks werden versiegelt.
+Du verteidigst zuerst: in diesem Zug keine Angriffe.
+%s verteidigt zuerst: in diesem Zug keine Angriffe.
+Die Partie endet unentschieden.
+%s gewinnt: %s hat aufgegeben.
+%s gewinnt die Partie.
+Tisch von %s
+Partie %d, Zug %d
+%s spielt %s
+Partie %d: jeder Zug passte zu den versiegelten Decks
+Partie %d: die Züge passten nicht zu den versiegelten Decks
+Karte wählen
+öffnet oder schließt das Kartenduell: zwei Spieler deiner Gruppe, jeder mit einem Deck aus zehn Karten, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Eröffne einen Tisch, und deine Gruppe erfährt davon; wer sich zuerst setzt, spielt gegen dich
 Oben
 Unten
 N
@@ -2362,7 +2478,6 @@ Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
 Spielen
 Häuser
-Noch einmal
 Put einlösen
 Lektion abschließen
 Glocke läuten

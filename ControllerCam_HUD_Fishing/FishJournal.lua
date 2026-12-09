@@ -8,8 +8,8 @@
 --   * Waters: every place you have fished: how many, which kinds, and a few lines about the place.
 --   * Tackle: the lures of the fishing game: what each changes, how it is earned, and A puts one to use. Under
 --     them, how a catch earns its stars.
---   * Guild: your guild's fishing board (FishShare.lua): this week's, then each water's. Off until you join it,
---     with A on this page; the page says what joining sends.
+--   * Guild: your guild's fishing board (FishShare.lua): this week's, then each water's. On unless you leave
+--     it; left, A on this page joins again, and the page says what joining sends.
 -- With the controller: the d-pad chooses, the shoulder buttons (or left and right) turn the page, B closes. With
 -- the mouse: point at a row, click a page's name. Those buttons are bound to the window while it is open
 -- (ns.PadKeys), and A only on the Tackle page and on the Guild page before you join, where it has a use; every other button stays the game's, and so

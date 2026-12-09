@@ -7,6 +7,7 @@ They run the real addon Lua files inside a Lua 5.1 interpreter against a mock of
     python tests/test_controllercam_hud.py
 """
 import os
+import random
 import re
 import struct
 import unittest
@@ -269,7 +270,7 @@ class Packaging(unittest.TestCase):
         xml = open(os.path.join(HUD, "Bindings.xml"), encoding="utf-8").read()
         e = Env()
         names = re.findall(r'name="(\w+)"', xml)
-        self.assertEqual(len(names), 21)
+        self.assertEqual(len(names), 23)
         for name in names:
             self.assertIsNotNone(e.g["BINDING_NAME_" + name], name)
         for fn in re.findall(r"(\w+)\(\)", xml):
@@ -298,7 +299,7 @@ class LoadOnDemand(unittest.TestCase):
                 seen[f] = folder
 
     def test_each_module_is_load_on_demand_and_one_of_the_family(self):
-        self.assertEqual(len(MODULES), 16)
+        self.assertEqual(len(MODULES), 17)
         core = read_toc(TOC)[1]
         for name in MODULES:
             meta = module_toc(name)[1]
@@ -39852,9 +39853,9 @@ class Comm(unittest.TestCase):
 
 
 class GuildPlay(unittest.TestCase):
-    """Games with the guild, each off until joined: the fishing board, the flight game's board and places on the
-    world map. Only the guild hears them, nothing is sent or read before joining, and a guildmate's score is what
-    their HUD says."""
+    """Games with the guild, each on by default and each with its own off switch: the fishing board, the flight
+    game's board and places on the world map. Only the guild hears them, nothing is sent or read once left, and a
+    guildmate's score is what their HUD says."""
 
     WIRE = """function(mock)
         mock.addonSent, mock.inGuild = {}, true
@@ -39884,9 +39885,11 @@ class GuildPlay(unittest.TestCase):
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", text, channel, who + "-Forever")
 
     # ---- fishing --------------------------------------------------------------------------------------------
-    def test_the_fishing_board_sends_and_reads_nothing_until_you_join_with_a(self):
+    def test_the_fishing_board_is_on_by_default_and_once_left_a_joins_again(self):
         e = self.wire(self.fish_env())
         S = e.ns.FishShare
+        self.assertTrue(S.Joined())                                          # on by default
+        e.cmd("guildfish off")                                               # left: nothing goes, nothing is read
         e.ns.FishLog.random = lambda: 0.5
         self.fish_land(e, 6291)
         e.mock.advance(300)
@@ -39991,10 +39994,12 @@ class GuildPlay(unittest.TestCase):
     def test_the_flight_board_goes_to_the_guild_once_joined(self):
         e = self.wire(self.flight_env())
         F = e.ns.FlightShare
+        self.assertTrue(F.Joined())                                          # on by default
+        e.cmd("guildflight off")
         G = self.play(e)
         self.flight_land(e, G, 3, 40)
         e.mock.advance(200)
-        self.assertEqual(self.sent(e, "flight"), [])                         # not joined: nothing goes
+        self.assertEqual(self.sent(e, "flight"), [])                         # left: nothing goes
         e.cmd("guildflight on")
         self.assertIn(("GUILD", "1^flight^a"), self.sent(e, "flight"))      # joined: the guild is asked
         G = self.play(e)
@@ -40027,8 +40032,15 @@ class GuildPlay(unittest.TestCase):
         e = self.wire(Env())
         P = e.ns.GuildPins
         e.mock.playerPos = e.lua.table_from([0.412, 0.630])
+        self.assertTrue(P.Joined())                                          # on by default,
+        e.mock.advance(P.IDLE + 0.5)                                         # (the guild known a moment after login)
+        self.assertEqual(self.sent(e, "at"), [("GUILD", "1^at^p1~4120~6300~HUNTER")])
+        e.cmd("guildmap off")                                                # invisible: gone, then nothing
+        e.mock.advance(0.1)
+        self.assertEqual(self.sent(e, "at")[-1], ("GUILD", "1^at^g"))
+        e.mock.addonSent = e.lua.table()
         e.mock.advance(30)
-        self.assertEqual(self.sent(e, "at"), [])                             # off by default: nothing goes
+        self.assertEqual(self.sent(e, "at"), [])
         e.cmd("guildmap on")
         e.mock.advance(P.TICK + 0.5)
         self.assertEqual(self.sent(e, "at"), [("GUILD", "1^at^p1~4120~6300~HUNTER")])
@@ -40064,6 +40076,7 @@ class GuildPlay(unittest.TestCase):
             WorldMapFrame.ScrollContainer.Child:SetSize(1000, 600)
             WorldMapFrame.GetMapID = function() return 1 end
         """)
+        e.cmd("guildmap off")
         self.hear(e, "1^at^p1~5000~2500~MAGE")
         self.assertEqual(len(list(P.pins.keys())), 0)                         # not sharing: not shown others
         e.cmd("guildmap on")
@@ -40090,6 +40103,748 @@ class GuildPlay(unittest.TestCase):
         self.assertEqual(P.Where()[1], "secret")                             # counted for the debug report
         self.assertIn("secret 1", P.Describe())
         self.assertEqual(e.errors(), [])
+
+
+class Party:
+    """A party of HUDs, each its own game session, whose quiet messages reach one another: what one sends to the
+    party the others hear, a whisper only its player. For games at a table (Table.lua)."""
+
+    WIRE = """function(mock)
+        mock.addonSent = {}
+        C_ChatInfo = C_ChatInfo or {}
+        C_ChatInfo.RegisterAddonMessagePrefix = function() return 0 end
+        C_ChatInfo.SendAddonMessage = function(prefix, text, kind, target)
+            mock.addonSent[#mock.addonSent + 1] = { text = text, kind = kind, target = target }
+            return 0
+        end
+        GetNumGroupMembers = function()
+            local n = 0
+            for unit in pairs(mock.units) do if unit:match("^party") then n = n + 1 end end
+            return n > 0 and n + 1 or 0
+        end
+    end"""
+
+    def __init__(self, names, seed=7):
+        self.names, self.envs = list(names), {}
+        for n, name in enumerate(self.names):
+            e = Env(modules=["ControllerCam_HUD_Cards"])
+            e.lua.eval(self.WIRE)(e.mock)
+            e.mock.units.player.name = name
+            others = [o for o in self.names if o != name]
+            for i, other in enumerate(others):
+                e.mock.units["party%d" % (i + 1)] = e.lua.table(name=other, health=500, healthMax=500, level=25)
+            e.ns.Comm.tokens = e.ns.Comm.BURST
+            rng = random.Random(seed * 100 + n)
+            e.ns.Table.random = lambda a=None, b=None, rng=rng: rng.randint(a, b) if b is not None else rng.random()
+            self.envs[name] = e
+
+    def __getitem__(self, name):
+        return self.envs[name]
+
+    def deliver(self):
+        moved = True
+        while moved:
+            moved = False
+            for name, e in self.envs.items():
+                out = list(e.mock.addonSent.values())
+                if not out:
+                    continue
+                e.mock.addonSent = e.lua.table()
+                for m in out:
+                    moved = True
+                    for other, o in self.envs.items():
+                        if other == name or name not in self.names or other not in self.names:
+                            continue
+                        if m.kind == "WHISPER" and m.target != other:
+                            continue
+                        o.mock.fire("CHAT_MSG_ADDON", "CCHUD", m.text, m.kind, name + "-Forever")
+
+    def run(self, seconds, step=0.5):
+        t = 0.0
+        while t < seconds - 1e-9:
+            for e in self.envs.values():
+                e.mock.advance(step)
+            self.deliver()
+            t += step
+
+    def leave(self, name):
+        """A player leaves the party: gone from everyone's group, and theirs is empty."""
+        for other, e in self.envs.items():
+            if other == name:
+                for unit in [k for k in e.mock.units.keys() if str(k).startswith("party")]:
+                    e.mock.units[unit] = None
+            else:
+                for unit in [k for k in e.mock.units.keys() if str(k).startswith("party")]:
+                    if e.mock.units[unit] and e.mock.units[unit].name == name:
+                        e.mock.units[unit] = None
+            e.mock.fire("GROUP_ROSTER_UPDATE")
+        self.names.remove(name)
+
+
+class TableGames(unittest.TestCase):
+    """Games at a party's table (Table.lua) and poker on it (ControllerCam_HUD_Cards): the host's HUD keeps the
+    rules, every seat adds a sealed number to each deal, each player's cards reach that player alone, and every HUD
+    checks the deal when the hand is over."""
+
+    def press(self, e, key):
+        return e.ns.PokerWindow.Pad(e.ns.PokerWindow, key)
+
+    def table(self, names=("Remy", "Kel", "Zed"), seed=7):
+        party = Party(names, seed)
+        host = party[names[0]]
+        host.cmd("poker")
+        self.assertIn("Open a table", plain(host.ns.PokerWindow.frame.hint.text))
+        self.press(host, "PAD1")                                              # A: a table for the party
+        party.run(2)
+        for name in names[1:]:
+            e = party[name]
+            self.assertIn("%s opened a poker table" % names[0], "\n".join(e.mock.printed.values()))
+            e.cmd("poker")
+            self.assertIn("Sit down", plain(e.ns.PokerWindow.frame.hint.text))
+            self.press(e, "PAD1")                                             # A: sit down
+            party.run(2)
+        self.assertEqual(list(host.ns.Table.at.seats.values()), list(names))
+        return party
+
+    def everyone(self, party):
+        return [party[n] for n in party.names]
+
+    def to_act(self, party):
+        v = party[party.names[0]].ns.Poker.view
+        return v.seats[v.toAct].name if v and v.phase == "bet" else None
+
+    def act(self, party, key="PAD1"):
+        name = self.to_act(party)
+        self.assertIsNotNone(name)
+        e = party[name]
+        if not e.ns.PokerWindow.frame.IsShown(e.ns.PokerWindow.frame):
+            e.cmd("poker")
+        self.assertTrue(self.press(e, key))
+        party.run(3)
+        return name
+
+    def chips(self, e):
+        return sum(s.chips for s in e.ns.Poker.view.seats.values())
+
+    # ---- the cards ----------------------------------------------------------------------------------------
+    def test_hands_rank_as_poker_ranks_them_and_a_key_makes_the_same_deck_everywhere(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        K = e.ns.Cards
+        best = lambda cards: K.Best(e.lua.table_from(cards.split()))
+        score = lambda cards: K.Score(best(cards))
+        name = lambda cards: K.Name(best(cards))
+        self.assertEqual(name("Ah Kh Qh Jh Th 2s 3g"), "Royal flush")
+        self.assertEqual(name("Ah 2a 3g 4s 5h 9s Ks"), "Straight to 5")                 # (the Ace low)
+        self.assertEqual(name("9h 9a 9g 4s 4h 4a Ks"), "Full house: 9 over 4")         # two threes: the higher
+        self.assertEqual(name("2h 7h 9h Jh Kh Qa Js"), "Flush to K")
+        self.assertEqual(name("Ka Kg 7s 7h 3a 3g As"), "Two pair: K and 7")
+        self.assertEqual(name("Th Ta Tg Ts 2a 3g 9s"), "Four of a kind: 10")
+        self.assertGreater(score("2h 7h 9h Jh Kh 3a 4s"), score("9a Ta Jg Qs Kh 2a 3a"))   # a flush beats a straight
+        self.assertGreater(score("Ka Kg 7s 7h 3a 3g As"), score("Ka Kg 7s 7h 3a 3g Qs"))   # the kicker decides
+        self.assertEqual(score("Ka Kg 7s 7h 2a"), score("Kh Ks 7a 7g 2g"))                 # (a tie: a split pot)
+        self.assertGreater(score("Ah 2a 3g 4s 5h"), score("Ah Kg 9s 7h 4a"))
+        T = e.ns.Table
+        self.assertEqual(T.Hash("abc"), T.Hash("abc"))
+        self.assertNotEqual(T.Hash("abc"), T.Hash("abd"))
+        self.assertRegex(T.Hash("1234"), r"^[0-9a-f]{16}$")
+        deck = list(K.Deck("11,22,33").values())
+        self.assertEqual(len(set(deck)), 52)
+        self.assertEqual(deck, list(K.Deck("11,22,33").values()))
+        self.assertNotEqual(deck, list(K.Deck("11,22,34").values()))
+        self.assertEqual({c[1] for c in deck}, {"h", "a", "g", "s"})          # Horde, Alliance, Goblins, Scourge
+        F = e.ns.Cards.FACTIONS
+        self.assertEqual(list(F.h.colour.values()), list(F.g.colour.values()))   # red and red,
+        self.assertEqual(list(F.a.colour.values()), list(F.s.colour.values()))   # blue and blue
+        self.assertNotEqual(list(F.h.colour.values()), list(F.a.colour.values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_side_pots_go_to_those_who_paid_into_them(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        P = e.ns.Poker
+        players = e.lua.eval("""{ A = { total = 50 }, B = { total = 200 }, C = { total = 200 },
+                                  D = { total = 120, folded = true } }""")
+        pots = P.Pots(players, e.lua.table_from(["A", "B", "C", "D"]))
+        got = [(p.amount, sorted(p.can.values())) for p in pots.values()]
+        self.assertEqual(got, [(200, ["A", "B", "C"]), (370, ["B", "C"])])   # D's 120 is in both, D in neither
+        won = P.Share(101, e.lua.table_from(["B", "C"]), e.lua.table())
+        self.assertEqual((won.B, won.C), (51, 50))                            # the odd chip to the first after the dealer
+        self.assertEqual(e.errors(), [])
+
+    # ---- at the table -------------------------------------------------------------------------------------
+    def test_a_party_sits_down_and_plays_a_hand_to_the_showdown_and_every_hud_checks_the_deal(self):
+        party = self.table()
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        self.assertIn("Deal", plain(remy.ns.PokerWindow.frame.hint.text))
+        self.assertNotIn("Deal", plain(kel.ns.PokerWindow.frame.hint.text))   # only the host deals
+        self.press(remy, "PAD1")
+        party.run(10)                                                         # the sealed numbers, then the cards
+        hands = {n: "".join(party[n].ns.Poker.mine.cards.values()) for n in party.names}
+        self.assertEqual(len(set(hands.values())), 3)
+        self.assertTrue(all(len(h) == 4 for h in hands.values()))
+        for n in party.names:                                                 # each sees only their own
+            v = party[n].ns.Poker.view
+            self.assertEqual(v.phase, "bet")
+            self.assertTrue(all(len(list(s.cards.values())) == 0 for s in v.seats.values()))
+        v = remy.ns.Poker.view
+        self.assertEqual(v.seats[v.button].name, "Remy")                      # the host deals the first hand,
+        self.assertEqual([v.seats[i].bet for i in (1, 2, 3)], [0, 10, 20])    # Kel the small blind, Zed the big
+        self.assertEqual(self.to_act(party), "Remy")                          # first: after the big blind
+        self.act(party)                                                       # Remy calls 20
+        self.act(party)                                                       # Kel calls 10 more
+        self.act(party)                                                       # Zed checks
+        self.assertEqual(len(list(remy.ns.Poker.view.board.values())), 3)     # the flop
+        for _ in range(9):                                                    # checked down: flop, turn, river
+            if remy.ns.Poker.view.phase != "bet":
+                break
+            self.act(party)
+        for n in party.names:
+            v = party[n].ns.Poker.view
+            self.assertEqual(v.phase, "show")
+            self.assertEqual(len(list(v.board.values())), 5)
+            self.assertEqual(v.pot, 60)
+            self.assertEqual(sum(v.results.values()), 60)
+            self.assertEqual(self.chips(party[n]), 3000)                      # nothing made, nothing lost
+            shown = {s.name: "".join(s.cards.values()) for s in v.seats.values()}
+            self.assertEqual(shown, hands)                                    # every hand shown at the end
+        self.assertIn("wins", plain(kel.ns.PokerWindow.frame.last.text))
+        for n in ("Kel", "Zed"):
+            self.assertTrue(party[n].ns.Poker.fair.ok)                        # the deal matches the sealed numbers
+            self.assertIn("matched the sealed numbers", party[n].ns.PokerWindow.frame.fair.text)
+        party.run(remy.ns.Poker.SHOWN + 2)
+        self.assertEqual(remy.ns.Poker.view.hand, 2)                          # the next hand, by itself
+        v = remy.ns.Poker.view
+        self.assertEqual(v.seats[v.button].name, "Kel")                       # the dealer moves on
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_raising_folding_and_the_blinds_when_two_play(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        self.press(remy, "PAD1")
+        party.run(10)
+        v = kel.ns.Poker.view
+        dealer = v.seats[v.button].name
+        self.assertEqual(self.to_act(party), dealer)                          # two players: the dealer is the small
+        self.assertEqual(v.seats[v.button].bet, 10)                           # blind and speaks first
+        d = party[dealer]
+        self.assertIn("Raise to 40", plain(d.ns.PokerWindow.frame.hint.text))
+        self.press(d, "PADDUP")                                               # 20 more
+        self.press(d, "PADDRIGHT")                                            # 100 more
+        self.assertIn("Raise to 160", plain(d.ns.PokerWindow.frame.hint.text))
+        self.act(party, "PAD3")
+        other = self.to_act(party)
+        self.assertNotEqual(other, dealer)
+        o = party[other]
+        self.assertIn("Call 140", plain(o.ns.PokerWindow.frame.hint.text))
+        self.assertIn("%s raises to 160" % dealer, plain(o.ns.PokerWindow.frame.last.text))
+        self.act(party, "PAD4")                                               # Y: fold
+        for e in (remy, kel):
+            v = e.ns.Poker.view
+            self.assertEqual(v.phase, "show")
+            mine = {s.name: s.chips for s in v.seats.values()}
+            self.assertEqual(mine, {dealer: 1020, other: 980})                # the blind lost, no cards shown
+            self.assertTrue(all(len(list(s.cards.values())) == 0 for s in v.seats.values()))
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_all_in_the_rest_of_the_cards_come_out_and_no_chip_is_lost(self):
+        party = self.table()
+        remy = party["Remy"]
+        self.press(remy, "PAD1")
+        party.run(10)
+        self.assertEqual(self.to_act(party), "Remy")
+        for _ in range(12):
+            self.press(remy, "PADDRIGHT")                                     # as much as there is
+        self.assertIn("All in: 1000", plain(remy.ns.PokerWindow.frame.hint.text))
+        self.act(party, "PAD3")
+        self.assertIn("Remy is all in: 1000", plain(party["Kel"].ns.PokerWindow.frame.last.text))
+        self.act(party, "PAD1")                                               # Kel calls it all
+        self.act(party, "PAD4")                                               # Zed folds
+        for n in party.names:
+            v = party[n].ns.Poker.view
+            self.assertEqual(v.phase, "show")                                 # no more betting: the board comes out
+            self.assertEqual(len(list(v.board.values())), 5)
+            self.assertEqual(v.pot, 2020)
+            self.assertEqual(self.chips(party[n]), 3000)
+        for n in ("Kel", "Zed"):
+            self.assertTrue(party[n].ns.Poker.fair.ok)
+        party.run(remy.ns.Poker.SHOWN + 2)
+        v = remy.ns.Poker.view
+        if v.phase == "over":                                                 # one player has every chip
+            self.assertIn("has every chip", remy.ns.PokerWindow.frame.status.text)
+            self.assertIn("New game", plain(remy.ns.PokerWindow.frame.hint.text))
+        else:
+            self.assertEqual(v.hand, 2)                                       # (or the next hand, without the one out)
+            self.assertIn("o", [s.flag for s in v.seats.values()])
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_a_turn_not_taken_is_a_check_where_it_is_free_else_a_fold(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        self.press(remy, "PAD1")
+        for e in (remy, kel):
+            e.ns.PokerWindow.Close(e.ns.PokerWindow)                          # windows closed: told in chat
+        party.run(10)
+        first = self.to_act(party)
+        self.assertIn("Your turn at the poker table.", "\n".join(party[first].mock.printed.values()))
+        waited = 0
+        while remy.ns.Poker.view.phase == "bet" and waited < 40:
+            party.run(1)
+            waited += 1
+        self.assertGreater(waited, remy.ns.Poker.TURN - 12)                   # (after its time)
+        v = remy.ns.Poker.view                                                # the small blind, facing 10: folded
+        self.assertEqual(v.phase, "show")
+        self.assertEqual(v.last.kind, "f")
+        self.assertEqual({s.name: s.chips for s in v.seats.values()}[first], 990)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_a_dealers_hud_that_changes_the_cards_is_caught_at_the_hands_end(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        remy.lua.execute("""
+            local K, real = ControllerCamHUD.ns.Cards, ControllerCamHUD.ns.Cards.Deck
+            K.Deck = function(key)                     -- the dealer's HUD gives itself the two red Aces
+                local deck = real(key)
+                local a, b = 1, 1
+                for i, c in ipairs(deck) do if c == "Ah" then a = i elseif c == "Ag" then b = i end end
+                deck[1], deck[a] = deck[a], deck[1]
+                deck[3], deck[b] = deck[b], deck[3]
+                return deck
+            end
+        """)
+        self.press(remy, "PAD1")
+        party.run(10)
+        for _ in range(12):
+            if remy.ns.Poker.view.phase != "bet":
+                break
+            self.act(party)
+        self.assertEqual(kel.ns.Poker.view.phase, "show")
+        self.assertFalse(kel.ns.Poker.fair.ok)
+        self.assertIn("do not match the table's sealed numbers", "\n".join(kel.mock.printed.values()))
+        self.assertIn("did not match", kel.ns.PokerWindow.frame.fair.text)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_leaving_folds_your_hand_and_the_host_leaving_closes_the_table(self):
+        party = self.table()
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        self.press(remy, "PAD1")
+        party.run(10)
+        self.assertNotIn("Leave the table", plain(kel.ns.PokerWindow.frame.hint.text))   # (not while in a hand)
+        party.leave("Zed")                                                    # Zed leaves the party: folded
+        party.run(3)
+        v = remy.ns.Poker.view
+        self.assertEqual({s.name: s.flag for s in v.seats.values()}.get("Zed"), "g")
+        while remy.ns.Poker.view.phase == "bet":
+            self.act(party)
+        party.run(remy.ns.Poker.SHOWN + 2)
+        self.assertEqual(list(remy.ns.Table.at.seats.values()), ["Remy", "Kel"])  # gone after the hand
+        self.assertEqual(list(kel.ns.Table.at.seats.values()), ["Remy", "Kel"])
+        remy.ns.Table.Leave()                                                 # the host goes: the table closes
+        party.run(2)
+        self.assertIsNone(kel.ns.Table.at)
+        self.assertIn("No table is open", kel.ns.PokerWindow.frame.status.text)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_the_window_takes_a_x_and_y_only_while_they_do_something_and_gives_every_button_back(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        ov = kel.mock.overrides
+        self.assertEqual(ov.PADDUP, "CLICK ControllerCamHUD_Key_Poker_PADDUP:LeftButton")
+        self.assertEqual(ov.PAD4, "CLICK ControllerCamHUD_Key_PokerY_PAD4:LeftButton")     # (leave the table)
+        self.assertIsNone(ov.PAD1)                                            # nothing for A while Remy deals
+        kel.mock.state.combat = True                                          # a fight: closed, every button back
+        kel.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(kel.ns.PokerWindow.frame.shown)
+        self.assertIsNone(ov.PADDUP)
+        self.assertIsNone(ov.PAD4)
+        kel.mock.state.combat = False
+        kel.mock.fire("PLAYER_REGEN_ENABLED")
+        self.assertIsNone(ov.PADDUP)
+        lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: nothing to open
+        lone.cmd("poker")
+        self.assertIn("played with your party", lone.ns.PokerWindow.frame.status.text)
+        self.assertIsNone(lone.mock.overrides.PAD1)
+        self.assertIn("tables: none", lone.ns.Table.Describe())
+        self.assertIn("poker: no table seen", lone.ns.Poker.Describe())
+        self.assertEqual(remy.errors() + kel.errors() + lone.errors(), [])
+
+
+def ok_of(result):
+    """A Lua function's answer that may come with a reason (true, or false and why): only whether it is true."""
+    return bool(result[0] if isinstance(result, tuple) else result)
+
+
+class CardDuel(unittest.TestCase):
+    """The card duel (ControllerCam_HUD_Cards: Duel.lua): two players of a party, each HUD keeping its own deck and
+    hand. The match is a public log of plays every HUD plays by the same rules, and both sealed decks are shown and
+    checked against it when it ends."""
+
+    def press(self, e, key):
+        return e.ns.DuelWindow.Pad(e.ns.DuelWindow, key)
+
+    def duel(self, names=("Remy", "Kel"), seed=7, classes=("MAGE", "WARRIOR")):
+        party = Party(names, seed)
+        for name, cls in zip(names, classes):
+            party[name].mock.units.player["class"] = cls
+        host, guest = party[names[0]], party[names[1]]
+        host.cmd("duel")
+        self.assertIn("Open a table", plain(host.ns.DuelWindow.frame.hint.text))
+        self.press(host, "PAD1")                                              # A: a table for the party
+        party.run(2)
+        self.assertIn("%s opened a card duel table" % names[0], "\n".join(guest.mock.printed.values()))
+        guest.cmd("duel")
+        self.assertIn("Sit down", plain(guest.ns.DuelWindow.frame.hint.text))
+        self.press(guest, "PAD1")                                             # A: sit down
+        party.run(2)
+        self.assertIn("Start the match", plain(host.ns.DuelWindow.frame.hint.text))
+        self.press(host, "PAD1")                                              # A: the sealed exchange, then play
+        party.run(4)
+        self.assertEqual(host.ns.Duel.view.phase, "play")
+        return party
+
+    def to_act(self, party):
+        v = party[party.names[0]].ns.Duel.view
+        if not v or v.phase != "play":
+            return None
+        return party.names[v.f.toAct - 1]
+
+    def health(self, e):
+        f = e.ns.Duel.view.f
+        return (f.sides[1].health, f.sides[2].health)
+
+    def take_turn(self, party):
+        """The player whose turn it is plays every card they can, the first that fits each time, then ends the
+        turn: all by the window's buttons."""
+        name = self.to_act(party)
+        self.assertIsNotNone(name)
+        e = party[name]
+        D, W = e.ns.Duel, e.ns.DuelWindow
+        if not W.frame.IsShown(W.frame):
+            e.cmd("duel")
+        for _ in range(8):
+            if self.to_act(party) != name:
+                return name
+            f, me = D.view.f, D.MySeat()
+            hand = list(D.Hand().values())
+            fits = [i for i, place in enumerate(hand) if ok_of(D.CanPlay(f, me, place))]
+            if not fits:
+                break
+            D.pick = fits[0] + 1
+            W.Refresh(W)
+            self.assertIn("Play %s" % D.Name(f.sides[me].deck[hand[fits[0]]]), plain(W.frame.hint.text))
+            self.assertTrue(self.press(e, "PAD1"))                            # A: play the picked card
+            party.run(2)
+        if self.to_act(party) == name:
+            self.assertTrue(self.press(e, "PAD3"))                            # X: end the turn
+            party.run(2)
+        return name
+
+    # ---- the rules ------------------------------------------------------------------------------------------
+    def test_the_rules_block_attack_energy_the_defenders_first_turn_and_hidden_hands(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        deck = list(D.Deck("MAGE").values())
+        self.assertEqual(deck, ["strike"] * 4 + ["guard"] * 4 + ["fireball", "frostnova"])
+        self.assertEqual(list(D.Deck("NOBODY").values())[8:], ["strike", "guard"])
+        pair = lua.eval("function(a, b) return { a, b } end")
+        keys = pair("11/22/1", "33/44/1")
+        view = lambda log, first=1, classes=("MAGE", "HUNTER"): lua.table(
+            classes=lua.table_from(list(classes)), first=first, log=log)
+        fold = lambda log, k=keys, **kw: D.Fold(view(log, **kw), k)
+        hand = lambda f, who: list(f.sides[who].hand.values())
+        card = lambda f, who, place: f.sides[who].deck[place]
+        f = fold("")
+        self.assertEqual((f.turn, f.toAct), (1, 1))
+        self.assertEqual(len(hand(f, 1)), 5)
+        self.assertEqual(len(hand(f, 2)), 5)
+        self.assertEqual(f.sides[1].energy, 3)
+
+        def find(f, who, keys_wanted):
+            for place in hand(f, who):
+                if card(f, who, place) in keys_wanted:
+                    return place
+            return None
+
+        def play_all(log, who, wanted, limit=3):
+            for _ in range(limit):
+                f = fold(log)
+                place = find(f, who, wanted)
+                if place is None or not ok_of(D.CanPlay(f, who, place)):
+                    break
+                log += D.Place(place)
+            return log
+
+        # the defender plays no attacks on the first turn
+        f = fold("")
+        strike = find(f, 1, ["strike", "fireball"])
+        if strike:
+            self.assertEqual(D.CanPlay(f, 1, strike), (False, "first"))
+        log = play_all("", 1, ["guard", "frostnova"])
+        f = fold(log)
+        self.assertGreater(f.sides[1].block, 0)
+        guard = f.sides[1].block
+        log += "."
+        f = fold(log)
+        self.assertEqual((f.turn, f.toAct), (2, 2))
+        self.assertEqual(len(hand(f, 2)), 6)                                  # the attacker draws to six
+        self.assertEqual(f.sides[1].block, guard)                             # block stands through their turn
+        place = find(f, 2, ["strike"])
+        self.assertIsNotNone(place)
+        log2 = log + D.Place(place)
+        f2 = fold(log2)
+        self.assertEqual(f2.sides[1].health, 40 - max(0, 5 - guard))          # block first, then the Stronghold
+        self.assertEqual(f2.sides[1].block, max(0, guard - 5))
+        self.assertEqual(f2.last.key, "strike")
+        # energy: three for a turn
+        log3 = play_all(log, 2, ["strike", "guard"], limit=6)
+        f3 = fold(log3)
+        self.assertEqual(f3.sides[2].energy, 0)
+        left = [p for p in hand(f3, 2) if card(f3, 2, p) in ("strike", "guard")]
+        if left:
+            self.assertEqual(D.CanPlay(f3, 2, left[0]), (False, "energy"))
+        # the next turn: the defender's block falls away, three energy again
+        f4 = fold(log3 + ".")
+        self.assertEqual((f4.toAct, f4.sides[1].block, f4.sides[1].energy), (1, 0, 3))
+        # without a deck's key (the other player's side): only how many, and the same numbers
+        blind = fold(log3 + ".", k=pair("11/22/1", None))
+        self.assertEqual(set(hand(blind, 2)), {0})
+        self.assertEqual(len(hand(blind, 2)), len(hand(f4, 2)))
+        self.assertEqual((blind.sides[1].health, blind.sides[2].health), (f4.sides[1].health, f4.sides[2].health))
+        self.assertTrue(blind.ok)
+        # a card not in the hand: refused where the deck is known, let through where it is not
+        unseen = next(p for p in f.sides[2].draw.values())
+        cheat = log + D.Place(unseen)
+        self.assertFalse(fold(cheat).ok)
+        self.assertTrue(fold(cheat, k=pair("11/22/1", None)).ok)
+        # the draw pile runs out: the discards are shuffled into a new one, the same count either way
+        long = ""
+        for n in range(12):
+            who = 1 if n % 2 == 0 else 2
+            long = play_all(long, who, ["guard"] if n == 0 else ["strike", "guard", "fireball", "frostnova",
+                                                                  "aimedshot", "pet"], limit=6) + "."
+        known, unknown = fold(long), fold(long, k=pair(None, None))
+        self.assertTrue(known.ok and unknown.ok)
+        self.assertGreater(known.sides[1].shuffles + known.sides[2].shuffles, 0)
+        for who in (1, 2):
+            self.assertEqual(len(hand(known, who)), len(hand(unknown, who)))
+            self.assertEqual(len(list(known.sides[who].draw.values())), len(list(unknown.sides[who].draw.values())))
+        # forty turns and nobody down: the higher Stronghold wins, even is even
+        quiet = fold("." * 40)
+        self.assertTrue(quiet.over)
+        self.assertEqual(quiet.winner, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_cards_of_each_class_do_what_they_say(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        for cls, cards in D.CLASS.items():
+            for key in cards.values():
+                self.assertTrue(D.Text(key), key)
+                self.assertTrue(D.Name(key), key)
+                self.assertTrue(D.Icon(key), key)
+        self.assertEqual(D.Text("aimedshot"), "9 attack, through 3 of their block")
+        self.assertEqual(D.Text("divineshield"), "14 block\nOnce a match")
+        self.assertEqual(D.Name("fireball"), "Fireball")                     # (the game's own name, where it has it)
+        e.lua.execute("GetSpellInfo = function(id) if id == 133 then return 'Feuerball' end end")
+        self.assertEqual(D.Name("fireball"), "Feuerball")
+        # a match laid out by hand: both sides hold every card of the list, on turn 3
+        lay = lua.eval("""function(cards)
+            local f = { sides = {}, turn = 3, ok = true }
+            for i = 1, 2 do
+                local s = { health = 40, block = 0, energy = 3, chilled = 0, played = 0, bear = false, deck = {},
+                            draw = {}, hand = {}, discard = {}, gone = {}, banners = {}, shuffles = 0, key = "k" }
+                for p, key in ipairs(cards) do s.deck[p] = key; s.hand[p] = p end
+                f.sides[i] = s
+            end
+            return f
+        end""")
+        cards = ["strike", "guard", "execute", "aimedshot", "seal", "stoneskin", "frostnova", "lifetap", "bearform",
+                 "backstab", "divineshield", "pet", "renew", "rejuv"]
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh():
+            return lay(lua.table_from(cards))
+
+        f = fresh()
+        f.sides[2].block = 4
+        self.assertTrue(D.Play(f, 1, place["aimedshot"]))                     # 9 through 3 of the 4 block
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (40 - 8, 3))
+        f = fresh()
+        f.sides[2].health = 12
+        D.Play(f, 1, place["execute"])                                        # 12 against a Stronghold at 12
+        self.assertEqual(f.sides[2].health, 0)
+        self.assertEqual(f.winner, 1)
+        f = fresh()
+        D.Play(f, 1, place["seal"])                                           # a banner: stays in play,
+        D.Play(f, 1, place["strike"])                                         # every attack card 1 more
+        self.assertEqual(f.sides[2].health, 34)
+        self.assertEqual(list(f.sides[1].banners.values()), [place["seal"]])
+        f = fresh()
+        D.Play(f, 1, place["stoneskin"])
+        D.Play(f, 1, place["guard"])                                          # every block card 2 more
+        self.assertEqual(f.sides[1].block, 6)
+        f = fresh()
+        D.Play(f, 1, place["frostnova"])                                      # 4 block, and their next attack
+        D.Play(f, 2, place["strike"])                                         # does 3 less: 2, all into block
+        self.assertEqual((f.sides[1].block, f.sides[1].health), (2, 40))
+        f = fresh()
+        D.Play(f, 1, place["lifetap"])                                        # 3 of your Stronghold for energy
+        self.assertEqual((f.sides[1].health, f.sides[1].energy), (37, 4))
+        f.sides[1].health = 3
+        self.assertEqual(D.CanPlay(f, 1, place["lifetap"]), (False, "hand"))   # (played: not in hand now)
+        f = fresh()
+        f.sides[1].health = 3
+        self.assertEqual(D.CanPlay(f, 1, place["lifetap"]), (False, "health"))
+        f = fresh()
+        D.Play(f, 1, place["bearform"])                                       # the next card: attack as block,
+        D.Play(f, 1, place["strike"])                                         # block as attack, too
+        self.assertEqual((f.sides[1].block, f.sides[2].health), (5, 35))
+        f = fresh()
+        D.Play(f, 1, place["guard"])
+        self.assertEqual(D.CanPlay(f, 1, place["backstab"]), (False, "opener"))
+        f = fresh()
+        self.assertTrue(D.Play(f, 1, place["backstab"]))                      # free, as the first card
+        self.assertEqual((f.sides[2].health, f.sides[1].energy), (36, 3))
+        D.Play(f, 1, place["divineshield"])                                   # once a match: gone, not discarded
+        self.assertEqual(list(f.sides[1].gone.values()), [place["divineshield"]])
+        f = fresh()
+        f.sides[1].energy = 9
+        f.sides[1].health = 30
+        for key in ("pet", "renew", "rejuv"):
+            D.Play(f, 1, place[key])
+        f.sides[2].block = 1
+        D.Begin(f, 1, 5)                                                      # your turn again: the banners act
+        self.assertEqual(f.sides[1].health, 35)                               # mended 2 and 3
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (39, 0))      # the pet: 2, through 1 block
+        self.assertEqual(e.errors(), [])
+
+    # ---- two HUDs ---------------------------------------------------------------------------------------------
+    def test_two_players_play_a_match_to_the_end_with_hidden_hands_and_both_huds_check_it(self):
+        party = self.duel()
+        remy, kel = party["Remy"], party["Kel"]
+        self.assertEqual(len(list(kel.ns.Duel.Hand().values())), 5)
+        self.assertEqual(len(list(remy.ns.Duel.Hand().values())), 5)
+        self.assertEqual(set(remy.ns.Duel.view.f.sides[2].hand.values()), {0})     # Remy never sees Kel's hand
+        self.assertEqual(set(kel.ns.Duel.view.f.sides[1].hand.values()), {0})      # nor Kel Remy's
+        seen_first = self.to_act(party)
+        self.assertIn(seen_first, ("Remy", "Kel"))
+        self.assertIn("defend", plain(party[seen_first].ns.DuelWindow.frame.status.text)
+                      if party[seen_first].ns.DuelWindow.frame.IsShown(party[seen_first].ns.DuelWindow.frame)
+                      else "defend")
+        turns = 0
+        while remy.ns.Duel.view.phase == "play" and turns < 60:
+            self.take_turn(party)
+            turns += 1
+            self.assertEqual(self.health(remy), self.health(kel))             # the same numbers on both HUDs
+        party.run(4)
+        for e in (remy, kel):
+            v = e.ns.Duel.view
+            self.assertEqual(v.phase, "over")
+            self.assertTrue(e.ns.Duel.fair.ok)                                # every play matched both decks
+            self.assertGreaterEqual(e.ns.Duel.checked, 1)
+        v = remy.ns.Duel.view
+        self.assertRegex(v.ended, r"^w[12]$")
+        winner = party.names[int(v.ended[1]) - 1]
+        self.assertIn("%s wins the match" % winner, kel.ns.DuelWindow.frame.status.text)
+        self.assertIn("every play matched", kel.ns.DuelWindow.frame.fair.text)
+        self.assertIn("Play again", plain(remy.ns.DuelWindow.frame.hint.text))
+        self.assertIn("card duel: match 1, over", remy.ns.Duel.Describe())
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_a_card_played_that_was_not_in_hand_is_caught_when_the_match_ends(self):
+        party = self.duel(seed=11)
+        remy, kel = party["Remy"], party["Kel"]
+        cheated = False
+        for _ in range(60):
+            if remy.ns.Duel.view.phase != "play":
+                break
+            name = self.to_act(party)
+            if name == "Kel" and not cheated and remy.ns.Duel.view.f.turn > 1:
+                f = kel.ns.Duel.view.f                                        # Kel's HUD, changed: a card off
+                place = next(iter(f.sides[2].draw.values()))                  # the top of the draw pile
+                kel.ns.Table.Move("p" + kel.ns.Duel.Place(place))
+                party.run(2)
+                cheated = True
+                kel.ns.Table.Move("e")
+                party.run(2)
+            elif name == "Kel" and cheated:
+                kel.ns.Table.Move("e")                                        # (Kel's own view is broken now)
+                party.run(2)
+            else:
+                self.take_turn(party)
+        self.assertTrue(cheated)
+        party.run(4)
+        self.assertEqual(remy.ns.Duel.view.phase, "over")
+        self.assertFalse(remy.ns.Duel.fair.ok)
+        self.assertEqual(remy.ns.Duel.caught, 1)
+        self.assertIn("did not hold", "\n".join(remy.mock.printed.values()))
+        self.assertEqual(remy.errors(), [])
+
+    def test_the_host_refuses_moves_the_rules_do_not_allow(self):
+        party = self.duel(seed=3)
+        remy, kel = party["Remy"], party["Kel"]
+        first = self.to_act(party)
+        other = "Kel" if first == "Remy" else "Remy"
+        e = party[first]
+        f, me = e.ns.Duel.view.f, e.ns.Duel.MySeat()
+        hand = list(e.ns.Duel.Hand().values())
+        attack = [p for p in hand if f.sides[me].deck[p] in ("strike", "fireball", "execute")]
+        log = remy.ns.Duel.view.log
+        if attack:
+            e.ns.Table.Move("p" + e.ns.Duel.Place(attack[0]))                 # an attack on the first turn
+            party.run(2)
+            self.assertEqual(remy.ns.Duel.view.log, log)
+        party[other].ns.Table.Move("e")                                      # not their turn
+        party.run(2)
+        self.assertEqual(remy.ns.Duel.view.log, log)
+        self.assertEqual(self.to_act(party), first)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_turns_let_run_out_end_by_themselves_and_twice_running_give_the_match_up(self):
+        party = self.duel(seed=5)
+        remy, kel = party["Remy"], party["Kel"]
+        D = remy.ns.Duel
+        first = self.to_act(party)
+        party.run(D.TURN + 1)
+        self.assertNotEqual(self.to_act(party), first)                        # the turn ended by itself
+        self.take_turn(party)                                                 # (the other plays theirs)
+        self.assertEqual(self.to_act(party), first)
+        party.run(D.TURN + 1)
+        party.run(2)
+        v = remy.ns.Duel.view
+        self.assertEqual(v.phase, "over")
+        winner = 2 if first == "Remy" else 1
+        self.assertEqual(v.ended, "f%d" % winner)
+        self.assertIn("gave up", remy.ns.DuelWindow.frame.status.text)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_leaving_gives_the_match_up_and_the_window_gives_every_button_back(self):
+        party = self.duel(seed=9)
+        remy, kel = party["Remy"], party["Kel"]
+        ov = kel.mock.overrides
+        self.assertEqual(ov.PADDLEFT, "CLICK ControllerCamHUD_Key_Duel_PADDLEFT:LeftButton")
+        self.assertEqual(ov.PAD4, "CLICK ControllerCamHUD_Key_DuelY_PAD4:LeftButton")      # (give up and leave)
+        if self.to_act(party) == "Kel":
+            self.assertEqual(ov.PAD3, "CLICK ControllerCamHUD_Key_DuelX_PAD3:LeftButton")  # (end your turn)
+        else:
+            self.assertIsNone(ov.PAD3)                                        # not Kel's turn: X is the game's
+        self.assertIn("Give up and leave", plain(kel.ns.DuelWindow.frame.hint.text))
+        self.assertTrue(self.press(kel, "PAD4"))                              # Y: leave
+        party.run(3)
+        v = remy.ns.Duel.view
+        self.assertEqual((v.phase, v.ended), ("over", "f1"))
+        self.assertIn("gave up", remy.ns.DuelWindow.frame.status.text)
+        kel.mock.state.combat = True                                          # a fight: closed, every button back
+        kel.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(kel.ns.DuelWindow.frame.shown)
+        self.assertIsNone(ov.PADDLEFT)
+        self.assertIsNone(ov.PAD4)
+        lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: nothing to open
+        lone.cmd("duel")
+        self.assertIn("played with your party", lone.ns.DuelWindow.frame.status.text)
+        self.assertIsNone(lone.mock.overrides.PAD1)
+        self.assertIn("card duel: no table seen", lone.ns.Duel.Describe())
+        self.assertEqual(remy.errors() + kel.errors() + lone.errors(), [])
 
 
 if __name__ == "__main__":

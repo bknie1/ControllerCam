@@ -1,5 +1,5 @@
 -- ControllerCam HUD: guildmates on the world map.
--- Off until you turn it on (Show yourself to your guild on the map). On, your HUD tells your guild where you are,
+-- On unless you turn it off (Show yourself to your guild on the map): off, you are invisible to your guild. On, your HUD tells your guild where you are,
 -- by the HUD's quiet messages (Comm.lua), never anyone outside the guild, and you see the guildmates who have it on
 -- too: a small triangle in their class's colour, their name under it, on the game's own world map (your group's
 -- round marks are the game's and stay as they are; a guildmate in your group is left to them). You see others only
@@ -24,6 +24,7 @@ ns.GuildPins = P
 
 P.TOPIC = "at"
 P.TICK = 2              -- seconds between looks at where you are, while it is on
+P.IDLE = 10             -- on, but not in a guild yet (or the HUD's messages are off): looked at again this often
 P.MOVED_EVERY = 10      -- moving: your place goes at most this often
 P.STILL_EVERY = 60      -- standing still: this often
 P.MOVED = 0.002         -- this share of the map's width and height counts as moving
@@ -35,7 +36,7 @@ P.TRIANGLE = "Interface\\AddOns\\ControllerCam_HUD\\Media\\arrow_up"
 local function Now() return GetTime and GetTime() or 0 end
 local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) end
 
-function P.Joined() return ns.db and ns.db.guildMap == true or false end
+function P.Joined() return ns.db ~= nil and ns.db.guildMap ~= false end
 function P.On() return P.Joined() and ns.db.comm ~= false and ns.Comm ~= nil and ns.Comm.InGuild() end
 
 ---------------------------------------------------------------------------
@@ -82,9 +83,13 @@ end
 
 function P.Tick()
     P.ticking = false
-    if not P.On() then
+    if not P.Joined() then
         if P.shown and ns.Comm and ns.Comm.InGuild() then P.Gone() end
         return
+    end
+    if not P.On() then                              -- (the guild's roster may come a little after logging in)
+        if P.shown and ns.Comm and ns.Comm.InGuild() then P.Gone() end
+        return P.Start(P.IDLE)
     end
     local map, x, y = P.Where()
     if not map then
@@ -103,10 +108,10 @@ function P.Tick()
     P.Start()
 end
 
-function P.Start()
-    if P.ticking or not P.On() then return end
+function P.Start(wait)
+    if P.ticking or not P.Joined() then return end
     P.ticking = true
-    C_Timer.After(P.TICK, function() P.Tick() end)
+    C_Timer.After(wait or P.TICK, function() P.Tick() end)
 end
 
 ---------------------------------------------------------------------------
@@ -254,7 +259,7 @@ function P.Apply(on)
 end
 
 ns.RegisterSetting({
-    key = "guildMap", kind = "boolean", default = false, command = "guildmap", section = "Quests, chat and map",
+    key = "guildMap", kind = "boolean", default = true, command = "guildmap", section = "Quests, chat and map",
     label = "Show yourself to your guild on the map",
     tip = "on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off",
     onChange = function(on) P.Apply(on) end,

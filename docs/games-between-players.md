@@ -93,8 +93,9 @@ their own HUD. So:
 
 ## Built: competing with the guild
 
-The user asked for guild play: fishing, the flight game and places on the map, each one opt-in, for the guild
-only, and joined with a press. All three are built on layer 1's guild helpers (`Comm.Gather`, `Comm.AnswerLater`,
+The user asked for guild play: fishing, the flight game and places on the map, for the guild only. They were
+first built opt-in; on 2026-12-09 the user asked for every multiplayer feature to be on by default, so each is now
+on unless the player turns it off (the map's switch is how you go invisible). All three are built on layer 1's guild helpers (`Comm.Gather`, `Comm.AnswerLater`,
 `Comm.Said`, `Comm.Pack`).
 
 - **Your guild's fishing board** (`ControllerCam_HUD_Fishing/FishShare.lua`, option `guildFish`, off).
@@ -119,6 +120,42 @@ only, and joined with a press. All three are built on layer 1's guild helpers (`
     nothing more goes.
   - The debug report counts what the game gave for your place: plain, secret, nothing or refused.
 
+## Two tiers: Friends and Global
+
+- **Friends** is your guild, your group and players near you. It is what is built, and what comes first.
+- **Global** would be boards passed from HUD to HUD past your own circle, by sync. That is less predictable, so it
+  stays apart from the Friends boards and comes later, if at all.
+
+## Built: the table (layer 3) and poker
+
+`ControllerCam_HUD/Table.lua` (`ns.Table`, topic `tb`) is a table for games played by a party. A game plugs in with
+`T.Register(game, handlers)`.
+
+- **The host.** The player who opens a table hosts it, and the host's HUD keeps the rules.
+- **Sitting down.** The group hears of the table in chat, and each player sits down with a press.
+- **State and moves.** The host's HUD sends the state to the group after every change, so anyone in the group can
+  watch. Each seat sends its moves to the host's HUD. A player's own cards go to that player by whisper.
+- **A fair deal.**
+  - Every seat adds a random number of its own to each deal. It tells the group its seal (a hash) and whispers the
+    number to the host's HUD.
+  - The deck is shuffled from all the numbers together, so no one HUD chooses the cards.
+  - At the hand's end every number is shown. Each HUD checks the numbers against their seals, and the cards it saw
+    against the deck the numbers make.
+  - The host's HUD knows the cards during the hand, as a dealer does. A dealer's HUD changed to cheat would be
+    caught when the hand ends. The hash is not strong cryptography; these games are for chips only.
+- **Leaving.** A player who leaves the group or the table is folded, and the seat goes after the hand. When the host
+  leaves, the table closes.
+
+Poker (`ControllerCam_HUD_Cards`, switch `cardTable`, on by default; `/cchud poker` or its key binding):
+- Texas Hold'em, no limit, for 2 to 6 seats, played for chips and never gold.
+- Each player starts with 1000 chips; the blinds are 10 and 20.
+- Side pots are kept. A turn not taken in 30 s is checked if it is free, otherwise folded.
+- The host can start a new game once one player has every chip.
+- One rule is simplified for now: an all-in raise smaller than a full raise still lets the others raise again.
+- The deck's suits are four factions in two colours: the Horde and the Goblins red, the Alliance and the Scourge blue.
+- `Cards.lua` holds the factions and the card face (`K.NewFace`, `K.Paint`). They are meant for the trading card game
+  to come: cards earned by fighting in the world, drawn on the same face in their faction's colour.
+
 ## Needs two players in the game
 
 - Do GUILD, WHISPER, SAY and YELL arrive? Run `/cchud comm ping <name>` both ways, then read "messages".
@@ -132,3 +169,10 @@ only, and joined with a press. All three are built on layer 1's guild helpers (`
 - Guild map: turn `guildmap` on for both, open the world map, and check that the triangle stands where the other
   player is, on their own zone and on the continent map. Walk into a dungeon and check that the triangle goes.
   Then read "guild map" in the debug report: are places ever secret outside instances?
+- Poker: open a table in a party of two or three, sit down, and play a few hands to a showdown.
+  - Do the cards whispered to each player arrive?
+  - Does each HUD say the deal matched the sealed numbers?
+  - Do the Horde and Alliance emblems sit right on the cards? Their part of the game's textures is a guess, from
+    other addons.
+  - What happens when a player goes into a dungeon or a fight mid-hand? Nothing is sent from there, so their turns
+    time out.
