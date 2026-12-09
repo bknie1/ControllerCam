@@ -8,10 +8,10 @@
 --   a dungeon: its map in the game's own map picture, edge to edge as the game's maps fill it (over the screen when
 --     the map is a small window), its shape kept and never cut, so Santiago Reyes's watermark and credits stay
 --     whole. The title, a small bar of the buttons at its foot and the quest panel down one side lie over it. The
---     right stick's click shows or hides the panel. The d-pad is the game's cursor's there: it walks the quests,
---     the drops (their tooltips show) and the floor arrows, and A clicks them; with the panel hidden the cursor goes
---     to the floor arrows. The right stick's left and right change the floor (and the wing: Scarlet Monastery's,
---     Dire Maul's), its up and down move the list; RB marks the next quest of it on your map.
+--     d-pad's up and down pick a quest (or a boss's drop), its left and right change the floor (and the wing:
+--     Scarlet Monastery's, Dire Maul's), and A, which is the game's cursor's, selects: the quest's giver, flagged on
+--     their zone's map, or the part of the zone to look in. The right stick's click shows or hides the panel; RB
+--     selects the next quest.
 -- B backs out a level (dungeon, list, world map); LB closes it. A, X and Y stay the game's (Y is its quests' menu,
 -- on the quest log beside ours). With the mouse: click a dungeon, the arrows or the wheel for the floor, right-click
 -- to back out.
@@ -63,7 +63,7 @@ local L = ns.L
 local D = ns.DungeonMapData
 
 local M = { running = false, hooked = false, key = nil, floor = 1, mapID = nil, why = nil, gameMap = false,
-            heard = {}, probe = {}, heardKeys = {}, taken = {}, letGo = {}, held = {}, wingFloor = {}, opens = {} }
+            heard = {}, probe = {}, heardKeys = {}, byKey = {}, padIndex = {}, taken = {}, letGo = {}, held = {}, wingFloor = {}, opens = {} }
 ns.DungeonMaps = M
 
 M.ART = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\Maps\\"
@@ -78,20 +78,17 @@ M.HINT = 20                    -- the line of the controller's buttons, along it
 M.INDENT = 14                  -- a dungeon under its zone
 M.OPEN_KEY = "PADLSHOULDER"    -- LB, on the world map: opens ours, and closes it again (the user: the game's map
                                -- and quest log leave LB and RB free; Y is the game's, its quests' menu)
--- Ours while ours is open (the stick's last): LB, RB, B, the right stick (click: the log; up and down move it; left
--- and right the floor) and, in the list only, the d-pad. Never A, X or Y. In a dungeon the d-pad is the game's
--- cursor's, as everywhere else in its windows: it walks our quests, drops and floor arrows, and A clicks them. B
--- backs out a level (a dungeon, the list), and only then is the game's again.
+-- Ours while ours is open: the d-pad, LB, RB, B, the right stick (its click: the log) and Escape. Never A, X or Y.
+-- In the list the d-pad picks a dungeon; in a dungeon its up and down pick a row of the log and its left and right
+-- the floor. The game's cursor is put on the row picked, so A, the game's, presses it. (Left to the game, the d-pad
+-- never moved its cursor off our first row, and this client passes no right stick direction to an addon.) B backs
+-- out a level (a dungeon, the list), and only then is the game's again.
 M.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD2", "PADLSHOULDER", "PADRSHOULDER", "PADRSTICK",
            "ESCAPE", "PADRSTICKUP", "PADRSTICKDOWN", "PADRSTICKLEFT", "PADRSTICKRIGHT" }
-M.DPAD = { PADDUP = true, PADDDOWN = true, PADDLEFT = true, PADDRIGHT = true }
-M.KEYS_INSIDE = {}                                     -- (in a dungeon: all but the d-pad)
-for _, key in ipairs(M.KEYS) do
-    if not M.DPAD[key] then M.KEYS_INSIDE[#M.KEYS_INSIDE + 1] = key end
-end
 M.WATCH = M.KEYS
 M.ECHO = 0.15                  -- our binding heard this soon after a press was let go: that press, as it came up
 M.LOOK = 0.5                   -- seconds between looks at which map the game shows, while it is open
+M.HOLD = 0.25                  -- seconds the game's cursor is held on the row just picked with the d-pad
 M.SUBZONES = 40                -- parts of a dungeon remembered, at most, per dungeon
 M.LEVELS = 9000                -- the highest frame level we go to
 M.DEPTH = 8                    -- maps looked up through, at most, from a map to its continent
@@ -99,11 +96,11 @@ M.WALK_IN = 120                -- seconds from leaving a zone to arriving in a d
 M.WAYS = 4                     -- ways in kept per dungeon (Dire Maul has several)
 M.SAME_WAY = 0.02              -- ways in nearer than this (a share of the zone map) are one
 M.PIN = 20                     -- an icon at a way in
-M.SIDE, M.LOOT = 260, 24       -- the dungeon log over a map (quests, bosses): at least this wide; a loot icon in it
-M.SIDE_MAX = 460               -- the log at most this wide...
-M.SIDE_SHARE = 0.38            -- ...and otherwise this share of the map's width
+M.SIDE, M.LOOT = 230, 22       -- the dungeon log over a map (quests, bosses): at least this wide; a loot icon in it
+M.SIDE_MAX = 360               -- the log at most this wide...
+M.SIDE_SHARE = 0.29            -- ...and otherwise this share of the map's width
 M.DETAIL = 0.5                 -- of the panel's height: the quest under the cursor, in full, below the list
-M.NOTE = 70                    -- room for the short word at the end of a quest's row ("0/20", "turn it in")
+M.NOTE = 58                    -- room for the short word at the end of a quest's row ("0/20", "turn it in")
 M.STEPS = 6                    -- a chain longer than this has its done steps folded into one line
 M.BIG = 0.8                    -- the game's map this tall (a share of the screen) or taller: ours fills just that
 M.MARK = { avail = "Interface\\GossipFrame\\AvailableQuestIcon",   -- the game's own quest marks: to take,
@@ -919,10 +916,10 @@ local function Build()
     rule:SetPoint("TOPLEFT", detail, "TOPLEFT", 0, 0)
     rule:SetPoint("TOPRIGHT", detail, "TOPRIGHT", 0, 0)
     rule:SetHeight(1)
-    detail.title = ns.FontString(detail, 11, "LEFT")
+    detail.title = ns.FontString(detail, 10, "LEFT")
     detail.title:SetTextColor(1, 0.82, 0.3)
     if detail.title.SetWordWrap then detail.title:SetWordWrap(true) end
-    detail.act = ns.FontString(detail, 9, "LEFT")
+    detail.act = ns.FontString(detail, 8, "LEFT")
     detail.act:SetPoint("BOTTOMLEFT", detail, "BOTTOMLEFT", 0, 2)
     detail.act:SetTextColor(0.86, 0.7, 0.42)
     detail.rows = {}
@@ -982,7 +979,7 @@ local function SideRow(i, indent, text, r, g, b, room)
     local side = view.side
     local row = side.rows[i]
     if not row then
-        row = ns.FontString(side.content, 9, "LEFT")
+        row = ns.FontString(side.content, 8, "LEFT")
         if row.SetWordWrap then row:SetWordWrap(true) end
         if row.SetJustifyV then row:SetJustifyV("TOP") end
         side.rows[i] = row
@@ -994,14 +991,13 @@ local function SideRow(i, indent, text, r, g, b, room)
     row:SetText(text)
     row:SetTextColor(r, g, b)
     row:Show()
-    local h = ns.TextHeight and ns.TextHeight(row, 9, width) or 0
-    side.y = side.y + math.max(h + 5, 16)
+    local h = ns.TextHeight and ns.TextHeight(row, 8, width) or 0
+    side.y = side.y + math.max(h + 4, 14)
     return row
 end
 
--- A quest's row of the log: the game's mark for where it stands, its name, a short word at the end. Under the
--- cursor (or the mouse) it is shown in full below; clicked (A): yours marked with the game's quest tracking, one to
--- take shown where its giver stands, on its zone's map, and marked there (RB does the same, one by one)
+-- A quest's row of the log: the game's mark for where it stands, its name, a short word at the end. Picked (the
+-- d-pad, or the mouse over it) it is shown in full below; clicked (A): its giver shown (M.ShowQuest)
 local function MarkButton(i, q, state, note, at)
     local side = view.side
     local b = side.marks[i]
@@ -1011,21 +1007,21 @@ local function MarkButton(i, q, state, note, at)
         b.sel:SetAllPoints(b)
         Paint(b:CreateTexture(nil, "HIGHLIGHT"), 1, 0.85, 0.5, 0.12):SetAllPoints(b)
         b.icon = b:CreateTexture(nil, "ARTWORK")
-        b.icon:SetSize(12, 12)
+        b.icon:SetSize(10, 10)
         b.icon:SetPoint("TOPLEFT", b, "TOPLEFT", 5, -2)
-        b.note = ns.FontString(b, 8, "RIGHT")
+        b.note = ns.FontString(b, 7, "RIGHT")
         b.note:SetPoint("TOPRIGHT", b, "TOPRIGHT", -4, -3)
         b.note:SetTextColor(0.86, 0.7, 0.42)
         b:SetScript("OnClick", ns.Protect(function(self)
             if self.quest then M.ShowQuest(self.quest) end
         end))
-        b:SetScript("OnEnter", ns.Protect(function(self) M.Focus(self.quest) end))
+        b:SetScript("OnEnter", ns.Protect(function(self) M.walkAt = self; M.Focus(self.quest) end))
         side.marks[i] = b
     end
     b.quest, b.at, b.key = q, at, q.final or q.id
     b:ClearAllPoints()
     b:SetPoint("TOPLEFT", side.content, "TOPLEFT", 0, -(at - 2))
-    b:SetSize(side.w - 2, math.max(side.y - at, 16))
+    b:SetSize(side.w - 2, math.max(side.y - at, 14))
     b.icon:SetTexture(M.MARK[state])
     b.note:SetText(note or "")
     b:Show()
@@ -1486,13 +1482,13 @@ function M.DrawDetail(q)
     box.title:SetPoint("TOPLEFT", box, "TOPLEFT", 0, -8)
     box.title:SetWidth(width)
     box.title:SetText(M.Q.Label(q))
-    local th = ns.TextHeight and ns.TextHeight(box.title, 11, width) or 0
-    local y, n = 8 + math.max(th + 6, 20), 0
+    local th = ns.TextHeight and ns.TextHeight(box.title, 10, width) or 0
+    local y, n = 8 + math.max(th + 5, 17), 0
     local function Line(indent, text, r, g, b)
         n = n + 1
         local row = box.rows[n]
         if not row then
-            row = ns.FontString(box, 9, "LEFT")
+            row = ns.FontString(box, 8, "LEFT")
             if row.SetWordWrap then row:SetWordWrap(true) end
             if row.SetJustifyV then row:SetJustifyV("TOP") end
             box.rows[n] = row
@@ -1503,8 +1499,8 @@ function M.DrawDetail(q)
         row:SetText(text)
         row:SetTextColor(r, g, b)
         row:Show()
-        local h = ns.TextHeight and ns.TextHeight(row, 9, width - indent) or 0
-        y = y + math.max(h + 4, 15)
+        local h = ns.TextHeight and ns.TextHeight(row, 8, width - indent) or 0
+        y = y + math.max(h + 3, 13)
     end
     if q.done then Line(0, L["You have done this one."], 0.5, 0.85, 0.45)
     elseif q.ready then Line(0, L["Ready to turn in"], 0.5, 0.85, 0.45)
@@ -1545,9 +1541,10 @@ function M.DrawDetail(q)
         if q.after then Line(6, L["After %s"]:format(q.after), 0.75, 0.72, 0.65) end
     end
     if q.to then Line(0, L["Turn in to %s"]:format(q.to), 0.75, 0.72, 0.65) end
-    local act = q.mine and L["Track this quest"]
-        or not q.inside and not (q.chain and q.chain.inLog) and (q.map or q.zone) and L["Show on the map"] or nil
+    local who = M.Q.Giver(q, M.quests)
+    local act = not who.inside and (who.map or who.zone) and L["Show on the map"] or q.mine and L["Track this quest"]
     if act and ns.IsGamepadUI and ns.IsGamepadUI() then act = ns.KeyText("PAD1") .. " " .. act end
+    if not act and who.inside and who.npc then act = L["%s is inside the dungeon"]:format(who.npc) end
     box.act:SetText(act or "")
 end
 
@@ -1565,7 +1562,7 @@ function M.DrawSide(d)
         view.panel:Hide()
         return false
     end
-    if side.key ~= d.key then side.key, side.offset, M.focusKey = d.key, 0, nil end
+    if side.key ~= d.key then side.key, side.offset, M.focusKey, M.walkAt = d.key, 0, nil, nil end
     side.y = 0
     local r, n, m = 0, 0, 0
     local function Line(indent, text, cr, cg, cb, room)
@@ -1608,8 +1605,7 @@ function M.DrawSide(d)
     local per = math.max(math.floor((side.w - 6) / M.LOOT), 1)
     Line(0, L["Bosses"], 1, 0.82, 0.3)
     if #bosses == 0 then
-        Line(6, L["None beaten here yet. Each boss you beat here is listed, with what you loot from it."],
-            0.55, 0.52, 0.46)
+        Line(6, L["Nothing yet"], 0.55, 0.52, 0.46)
     end
     for _, boss in ipairs(bosses) do
         Line(6, boss.name, 0.9, 0.86, 0.78)
@@ -1825,13 +1821,14 @@ end
 -- The controller's buttons along the bottom (with the mouse: the ones it has no other way to, as words to click)
 function M.DrawHints(d)
     local items = {}
-    local showable = M.LogOn() and M.quests and M.Q and #M.Q.Showable(M.quests) > 0
     local inside = M.mode == "giver" or M.mode == "dungeon"
     if inside then                                                  -- (a word or two each, as the game's own bar)
-        if M.mode == "dungeon" and #d.floors > 1 then               -- (the mouse: the arrows beside the title)
-            items[#items + 1] = { "PADRSTICKLEFT", ns.KeyText("PADRSTICKRIGHT") .. " " .. L["Floor"], mouse = false }
+        if #M.Stops() > 1 then
+            items[#items + 1] = { "PADDUP", ns.KeyText("PADDDOWN") .. " " .. L["Choose"], mouse = false }
         end
-        if showable then items[#items + 1] = { "PADRSHOULDER", L["Next quest"] } end
+        if M.mode == "dungeon" and #d.floors > 1 then               -- (the mouse: the arrows beside the title)
+            items[#items + 1] = { "PADDLEFT", ns.KeyText("PADDRIGHT") .. " " .. L["Floor"], mouse = false }
+        end
         items[#items + 1] = { "PADRSTICK", L["Quests"] }
         items[#items + 1] = { "PAD2", L["Back"] }
     else
@@ -2036,7 +2033,7 @@ function M.DrawGiver(fw, fh)
     if q and d and M.Q then                                         -- as the log has it now (the game's map answers
         local list = M.LogOn() and M.quests or M.Q.For(d)           -- a moment after its zone is asked for)
         for _, o in ipairs(list and list.open or {}) do
-            if o.id == q.id then q = o; M.giver = o; break end
+            if o.id == q.id and (o.map or o.zone) then q = o; M.giver = o; break end
         end
     end
     local map = q and (q.map or q.zone)
@@ -2079,7 +2076,9 @@ function M.DrawGiver(fw, fh)
     end
     local lost = q and not spot and q.npc and not q.item
     ShowIf(view.where, lost)
-    view.where:SetText(lost and L["Where %s stands is not known yet"]:format(q.npc) or "")
+    local place = lost and (q.at or M.MapName(map))
+    view.where:SetText(not lost and "" or place and L["Look for %s in %s"]:format(q.npc, place)
+        or L["Where %s stands is not known yet"]:format(q.npc))
     local half = M.LogOn() and (view.side.w + 16) / 2 or 0            -- (in the part of the map the log leaves)
     view.where:ClearAllPoints()
     view.where:SetPoint("BOTTOM", view.art, "BOTTOM", view.panel.onLeft and half or -half,
@@ -2088,19 +2087,21 @@ function M.DrawGiver(fw, fh)
     view.credit:SetText("")
 end
 
--- A quest of the dungeon's log shown: yours marked with the game's quest tracking (and the dungeon's map again); one
--- to take marked with a waypoint where it starts, and its giver's zone shown with a flag on the giver. Its giver
--- inside the dungeon, or no zone known: the dungeon's map stays.
+-- A quest of the log selected: its giver shown with a flag on the giver's zone, or the zone and the part of it to
+-- look in where the spot is not known. Yours is tracked with the game's quest tracking too; one not taken (or done:
+-- for a friend) gets a waypoint. A giver inside the dungeon: the dungeon's map stays.
 function M.ShowQuest(q)
     if not (q and M.Shown() and M.key and M.Q) then return false end
-    M.Q.Mark(q)
-    M.Q.marked = q.id
-    if not q.mine and not q.inside and (q.map or q.zone) then
-        M.mode, M.giver = "giver", q
+    local who = M.Q.Giver(q, M.quests)
+    M.Q.Mark(q.mine and q or who)
+    M.Q.marked, M.focusKey = q.id, q.final or q.id
+    if not who.inside and (who.map or who.zone) then
+        M.mode, M.giver = "giver", who
     else
         M.mode, M.giver = "dungeon", nil
     end
     M.Draw()
+    M.Aim()
     ns.Note("dungeon quests: showing %s (%d) %s", tostring(q.title), q.id, M.mode)
     return true
 end
@@ -2151,6 +2152,7 @@ function M.Show(key, floor, why)
     M.key, M.last, M.mode = key, key, "dungeon"
     M.floor = (floor and d.floors[floor]) and floor or 1
     Opened(why)
+    M.Aim()
     return true
 end
 
@@ -2191,6 +2193,7 @@ function M.BackOut(why)
     if M.mode == "giver" then                                       -- (from a giver's zone: the dungeon's map again)
         M.mode, M.giver = "dungeon", nil
         M.Draw()
+        M.Aim()
         return true
     end
     if M.mode == "dungeon" then
@@ -2208,7 +2211,7 @@ function M.Close(why)
     M.open, M.key, M.why, M.mode, M.listAt, M.listTop, M.giver = false, nil, nil, nil, nil, nil, nil
     Untip()
     M.Cover(false)
-    M.tipped, M.cursorAt = nil, nil
+    M.tipped, M.cursorAt, M.walkAt = nil, nil, nil
     if M.running and ns.MapOpen() and crumb then crumb:Show() end
     M.Pins()
     M.Keys()
@@ -2412,6 +2415,7 @@ function M.Pad(key, how)
         return false
     end
     M.heardKeys[how] = (M.heardKeys[how] or 0) + 1
+    if how ~= "mouse" then M.byKey[key] = (M.byKey[key] or 0) + 1 end
     if key == "PADLSHOULDER" or key == "PADRSHOULDER" then M.shoulderAt = Now() end
     if not M.Shown() then
         if key == M.OPEN_KEY then return M.Open(how == "mouse" and "button" or "key") end
@@ -2431,9 +2435,11 @@ function M.Pad(key, how)
         return false
     end
     if key == "PADRSHOULDER" then return M.MarkNext() end
-    if key == "PADRSTICKLEFT" then return M.Step(-1) end            -- (over a giver's zone: the dungeon's map again)
-    if key == "PADRSTICKRIGHT" then return M.Step(1) end
-    return false                                                    -- (the d-pad: the game's cursor's)
+    if key == "PADDUP" then return M.Walk(-1) end
+    if key == "PADDDOWN" then return M.Walk(1) end
+    if key == "PADDLEFT" or key == "PADRSTICKLEFT" then return M.Step(-1) end    -- (over a giver's zone: the
+    if key == "PADDRIGHT" or key == "PADRSTICKRIGHT" then return M.Step(1) end   -- dungeon's map again)
+    return false
 end
 
 function M.Press(key) return M.Pad(key, "mouse") end
@@ -2444,10 +2450,8 @@ function M.Keys()
     if not ns.PadKeys then return end
     if not M.keys then
         M.keys = ns.PadKeys("DungeonMaps", M.KEYS, function(key) M.Pad(key, "binding") end)
-        M.insideKeys = ns.PadKeys("DungeonMapsInside", M.KEYS_INSIDE, function(key) M.Pad(key, "binding") end)
         M.openKeys = ns.PadKeys("DungeonMapsOpen", { M.OPEN_KEY }, function(key) M.Pad(key, "binding") end)
     end
-    local listing = M.mode == "list"
     local open = M.running and ns.MapOpen()
     M.busy = open and M.GameBusy() or nil
     if M.busy and M.busy ~= M.lastBusy then
@@ -2458,18 +2462,36 @@ function M.Keys()
     if not M.busy then M.lastBusy = nil end
     if M.busy then                                                  -- a menu or window of the game's has the pad
         M.keys:Set(false)
-        M.insideKeys:Set(false)
         M.openKeys:Set(false)
     elseif M.Shown() and open then
         M.openKeys:Set(false)
-        M.keys:Set(false)                                           -- (one set at a time: the list's, or a dungeon's)
-        M.insideKeys:Set(false)
-        if listing then M.keys:Set(true) else M.insideKeys:Set(true) end
+        M.keys:Set(true)
     else
         M.keys:Set(false)
-        M.insideKeys:Set(false)
         M.openKeys:Set(open and ns.IsGamepadUI() and true or false)
     end
+end
+
+-- The pad's buttons as the device has them, read once a frame: a second look, for a press neither the binding nor
+-- the key's state tells of (nil where the game does not say)
+function M.Device()
+    local G = C_GamePad
+    if not (G and G.GetDeviceMappedState and G.ButtonBindingToIndex) then return nil end
+    local ok, state = pcall(G.GetDeviceMappedState)
+    local buttons = ok and type(state) == "table" and state.buttons
+    return type(buttons) == "table" and buttons or nil
+end
+
+function M.Down(key, buttons)
+    if ns.KeyHeld(key) then return true end
+    if not buttons then return false end
+    local i = M.padIndex[key]
+    if i == nil then
+        local ok, n = pcall(C_GamePad.ButtonBindingToIndex, key)
+        i = ok and type(n) == "number" and n or false                -- (a stick's direction, Escape: not a button)
+        M.padIndex[key] = i
+    end
+    return i and buttons[i + 1] == true or false
 end
 
 -- Each frame while the world map is open: a press our binding did not hear (the game's navigation kept it, or a
@@ -2483,9 +2505,10 @@ function M.WatchKeys()
     end
     if (busy and true) ~= (M.busy and true) then M.Keys() end      -- (given to the game, or back to us)
     local shown = M.Shown()
+    local buttons = M.Device()
     for _, key in ipairs(M.WATCH) do
-        local down = ns.KeyHeld(key)
-        local ours = shown and (M.mode == "list" or not M.DPAD[key]) or key == M.OPEN_KEY
+        local down = M.Down(key, buttons)
+        local ours = shown or key == M.OPEN_KEY
         if down and not M.held[key] and not M.taken[key] and not busy and ours then
             M.Pad(key, "held")
         end
@@ -2497,10 +2520,9 @@ end
 -- Is a menu or a window of the game's open, wanting the pad (its name), or nil? Looked at as each key comes in
 -- and every frame while the world map is open: the game's menus (a quest's Untrack / Focus / Share / Abandon, the
 -- path's lists), its drop-down lists and pop-ups, our own questions, and the game's cursor on anything that is
--- neither the world map nor ours. While one is, ours takes no button at all. The game's cursor counts only while the
--- d-pad is ours (the list, or ours shut): then only a menu of the game's can have moved it. In a dungeon the d-pad
--- moves it, and it may walk off ours onto the game's own bars: that is no menu, and ours keeps B, LB, RB and the
--- right stick (taking them away left the window deaf, with no way out but the mouse).
+-- neither the world map nor ours. While one is, ours takes no button at all. The game's cursor counts only in the
+-- list (or with ours shut): in a dungeon it may drift onto the game's own bars, which is no menu, and ours keeps its
+-- buttons (taking them away left the window deaf, with no way out but the mouse).
 M.GAME_POPUPS = { "DropDownList1", "DropDownList2", "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4",
                   "GameMenuFrame" }
 M.MENU_STRATA = { DIALOG = true, FULLSCREEN = true, FULLSCREEN_DIALOG = true, TOOLTIP = true }   -- (menus, pop-ups)
@@ -2552,12 +2574,11 @@ end
 ---------------------------------------------------------------------------
 -- The game's cursor over ours
 ---------------------------------------------------------------------------
--- In a dungeon the d-pad is the game's cursor's (SmartNavigation, the game's own navigation of its windows). It
--- reaches our buttons as it reaches the game's: the quests, the drops, the floor arrows. Ours only helps it along,
--- with the calls the game made for addons: the cursor put on the first quest as a dungeon opens
--- (SetTargetButtonForFrame), and the map's picture under ours, hidden while ours covers it, kept out of its reach
--- (SmartNavigation_MarkFrameIgnored; given back with SmartNavigation_ClearIgnoreStatus). The game's map is not
--- changed: those calls only tell the cursor where to go. Nothing of it in a fight.
+-- In a dungeon the d-pad is ours: it picks the rows of the log (M.Walk). The game's cursor (SmartNavigation, its
+-- own navigation of its windows) is what presses A, so it is put on the row picked, with the call the game made for
+-- addons (SetTargetButtonForFrame). The map's picture under ours, hidden while ours covers it, is kept out of its
+-- reach (SmartNavigation_MarkFrameIgnored; given back with SmartNavigation_ClearIgnoreStatus). The game's map is
+-- not changed: those calls only tell the cursor where to go. Nothing of it in a fight.
 local function Nav()
     local nav = rawget(_G, "SmartNavigation")
     return type(nav) == "table" and nav or nil
@@ -2619,13 +2640,59 @@ function M.Cover(on)
     M.covered, M.coveredFrames, M.uncoverLater = on, on and list or nil, nil
 end
 
--- The cursor onto the first quest of the log, else the first drop, else the next floor (as a dungeon opens)
-function M.Aim()
+-- The game's cursor onto a button of ours; false when it cannot be told to
+function M.Point(b)
     local nav, map = Nav(), _G.WorldMapFrame
-    if not (nav and type(nav.SetTargetButtonForFrame) == "function" and type(map) == "table" and view)
+    if not (b and nav and type(nav.SetTargetButtonForFrame) == "function" and type(map) == "table" and view)
             or InCombatLockdown() or not ns.IsGamepadUI() then
         return false
     end
+    local ok = pcall(nav.SetTargetButtonForFrame, nav, map, b)
+    M.aimed = (M.aimed or 0) + (ok and 1 or 0)
+    return ok
+end
+
+-- The log's rows the d-pad goes through, top to bottom: its quests, then its bosses' drops
+function M.Stops()
+    local out = {}
+    if not (view and M.LogOn()) then return out end
+    for kind, set in pairs({ quest = view.side.marks, drop = view.side.loot }) do
+        for i, b in pairs(set) do
+            if b:IsShown() then out[#out + 1] = { b = b, kind = kind, i = i + (kind == "drop" and 1000 or 0) } end
+        end
+    end
+    table.sort(out, function(a, c) return a.i < c.i end)
+    return out
+end
+
+-- The d-pad's up and down in a dungeon: the next row picked (a quest told in full below, a drop's tooltip shown),
+-- the list moved to keep it in view, and the game's cursor put on it
+function M.Walk(delta)
+    if not (M.Shown() and M.mode ~= "list") then return false end
+    local stops = M.Stops()
+    if #stops == 0 then return false end
+    local at
+    for n, stop in ipairs(stops) do
+        if stop.b == M.walkAt then at = n; break end
+        if not at and stop.kind == "quest" and stop.b.key == M.focusKey then at = n end
+    end
+    local stop = stops[ns.Clamp((at or (delta > 0 and 0 or 2)) + delta, 1, #stops)]
+    local b = stop.b
+    M.walkAt, M.walkUntil, M.walkAgain = b, Now() + M.HOLD, nil
+    if M.tipped then Untip(); M.tipped = nil end
+    if stop.kind == "quest" then M.Focus(b.quest) end
+    M.SideTo(b.at or 0, b:GetHeight() or 16)
+    M.Point(b)
+    if stop.kind == "drop" then
+        local enter = b:GetScript("OnEnter")
+        if enter then enter(b); M.tipped = b end
+    end
+    return true
+end
+
+-- The cursor onto the quest picked, else the first of the log, else the first drop, else the next floor
+function M.Aim()
+    if not view then return false end
     local function First(list)
         local best
         for _, b in pairs(list) do
@@ -2633,11 +2700,13 @@ function M.Aim()
         end
         return best
     end
-    local to = First(view.side.marks) or First(view.side.loot) or (view.next:IsShown() and view.next) or nil
-    if not to then return false end
-    local ok = pcall(nav.SetTargetButtonForFrame, nav, map, to)
-    M.aimed = (M.aimed or 0) + (ok and 1 or 0)
-    return ok
+    local picked
+    for _, b in pairs(view.side.marks) do
+        if b:IsShown() and M.focusKey and b.key == M.focusKey then picked = b end
+    end
+    local to = picked or First(view.side.marks) or First(view.side.loot) or (view.next:IsShown() and view.next) or nil
+    M.walkAt = to
+    return M.Point(to)
 end
 
 -- Each frame in a dungeon: a drop under the cursor shows its tooltip (as the mouse's does), and the log moves to
@@ -2659,6 +2728,10 @@ end
 
 function M.Cursor()
     local b, kind = M.CursorOn()
+    if M.walkAt and Now() < (M.walkUntil or 0) and b ~= M.walkAt then   -- (just picked with the d-pad: kept there,
+        if not M.walkAgain then M.walkAgain = true; M.Point(M.walkAt) end     -- whatever else moved the cursor)
+        return
+    end
     if not b then                                                   -- (off ours: where, for the report)
         local nav = Nav()
         local ok, at = Call(nav and nav.GetCurrentButton, nav)
@@ -2671,7 +2744,7 @@ function M.Cursor()
     if b ~= M.cursorAt then
         if M.tipped then Untip(); M.tipped = nil end
         M.cursorAt = b
-        if b then M.cursorSeen = kind end
+        if b then M.cursorSeen, M.walkAt = kind, b end
         if kind == "drop" then
             local enter = b:GetScript("OnEnter")
             if enter then enter(b); M.tipped = b end
@@ -3293,9 +3366,12 @@ function M.KeysReport()
     local opens = {}
     for why, n in pairs(M.opens) do opens[#opens + 1] = tostring(why) .. " " .. n end
     table.sort(opens)
+    local pressed = {}
+    for key, n in pairs(M.byKey) do pressed[#pressed + 1] = key .. " " .. n end
+    table.sort(pressed)
     local h = M.heardKeys
-    return ("the controller: LB on the world map %s, ours %s (in a dungeon %s); presses heard by our binding %d, seen held %d, clicked %d, heard again and let be %d; window opened: %s; given to the game's menus %d times (now: %s), presses left to it %d; the game's cursor: put on ours %d times, last seen on our %s, off ours last on %s, the map under ours %s"):format(
-        Set(M.openKeys), Set(M.keys), Set(M.insideKeys), h.binding or 0, h.held or 0, h.mouse or 0, M.repeats or 0,
+    return ("the controller: LB on the world map %s, ours %s; by button: %s; presses heard by our binding %d, seen held %d, clicked %d, heard again and let be %d; window opened: %s; given to the game's menus %d times (now: %s), presses left to it %d; the game's cursor: put on ours %d times, last seen on our %s, off ours last on %s, the map under ours %s"):format(
+        Set(M.openKeys), Set(M.keys), #pressed > 0 and table.concat(pressed, ", ") or "none", h.binding or 0, h.held or 0, h.mouse or 0, M.repeats or 0,
         #opens > 0 and table.concat(opens, ", ") or "not yet", M.busyTimes or 0, tostring(M.busy or "none"),
         M.yields or 0, M.aimed or 0, M.cursorSeen or "nothing yet", M.cursorAway or "nothing yet",
         M.covered and "kept out of its reach" or "within its reach")

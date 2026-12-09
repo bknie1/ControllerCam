@@ -367,7 +367,7 @@ function Q.Registry(d)
             out[id] = { t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil, y = map and y or nil,
                         near = map and r.near == true or nil, zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
                         item = r.item == true or nil, to = Text(r.to), min = Num(r.min), after = Num(r.after),
-                        needs = Text(r.needs), level = Num(r.level) }
+                        needs = Text(r.needs), level = Num(r.level), at = Text(r.at) }
         end
     end
     return out
@@ -444,7 +444,8 @@ function Q.For(d)
                 done[#done + 1] = { id = id, title = title, done = true, level = reg.level, to = reg.to,
                                     npc = rec.npc, map = map, x = o.x or rec.x, y = o.y or rec.y,
                                     near = not o.map and rec.near or nil, zone = not map and reg.zone or nil,
-                                    inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil }
+                                    inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil,
+                                    at = rec.npc == reg.npc and reg.at or nil }
             elseif Q.InLog(id) then                         -- (of its chain, filed under another heading)
                 local goals, ready, nextStep = Q.Progress(id)
                 mine[#mine + 1] = { id = id, title = title, goals = goals, ready = ready, next = nextStep, mine = true,
@@ -463,7 +464,7 @@ function Q.For(d)
                                     y = o.y or rec.y, near = not o.map and rec.near or nil, after = after,
                                     zone = not map and reg.zone or nil,
                                     inside = reg.inside and d or nil, item = reg.item and rec.npc == reg.npc or nil,
-                                    min = reg.min, level = reg.level }
+                                    min = reg.min, level = reg.level, at = rec.npc == reg.npc and reg.at or nil }
             end
         end
     end
@@ -474,6 +475,7 @@ function Q.For(d)
         q.zone = not q.map and reg.zone or nil
         q.inside = reg.inside and d or nil
         q.item = reg.item and q.npc == reg.npc or nil
+        q.at = q.npc == reg.npc and reg.at or nil
     end
     Q.Found(open)
     Q.heard.asked = (Q.heard.asked or 0) + 1
@@ -511,7 +513,7 @@ function Q.Steps(q, list)
             local map = x and y and Num(r.map) or nil
             steps[1] = { id = Num(r.id), title = r.name, npc = Text(r.from), map = map, x = map and x, y = map and y,
                          zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside and d or nil,
-                         item = r.item == true or nil }
+                         item = r.item == true or nil, at = Text(r.at) }
         else
             steps[1] = { title = first.needs }
         end
@@ -521,11 +523,12 @@ function Q.Steps(q, list)
         steps[#steps + 1] = { id = sid, title = Q.Title(sid) or r.t or (sid == q.id and q.title)
                                   or L["Quest %d"]:format(sid),
                               npc = r.npc, map = r.map, x = r.x, y = r.y, zone = r.zone,
-                              inside = r.inside and list.d or nil, item = r.item }
+                              inside = r.inside and list.d or nil, item = r.item, at = r.at, near = r.near }
     end
     if #steps == 1 and not first then                        -- (not in the table: what the quest itself says)
         local s = steps[1]
         s.title, s.npc, s.map, s.zone, s.inside, s.item = q.title, q.npc, q.map, q.zone, q.inside, q.item
+        s.x, s.y, s.near, s.at = q.x, q.y, q.near, q.at
     end
     local past = false
     for i = #steps, 1, -1 do
@@ -643,6 +646,19 @@ function Q.Showable(list)
     return out
 end
 
+-- Who to go to for a quest, and where: the quest's own giver; a chain whose step is in your log has none of its own,
+-- so the giver of the step you are on
+function Q.Giver(q, list)
+    if q.npc or q.map or q.zone or q.inside then return q end
+    for _, s in ipairs(Q.Steps(q, list)) do
+        if s.here then
+            return { id = s.id or q.id, title = s.title, npc = s.npc, map = s.map, x = s.x, y = s.y, near = s.near,
+                     zone = s.zone, inside = s.inside, item = s.item, at = s.at }
+        end
+    end
+    return q
+end
+
 -- A quest's title as the log shows it: its level first when the table knows it, "[22] The New Plague"
 function Q.Label(q)
     if q.level then return L["[%d] %s"]:format(q.level, q.title) end
@@ -654,6 +670,7 @@ end
 function Q.Where(q, start)
     if q.item and q.npc then return L["Starts from an item: %s"]:format(q.npc) end
     local zone = (q.map and M.MapName(q.map)) or (q.zone and M.MapName(q.zone)) or (q.inside and M.Name(q.inside))
+    if q.at then zone = zone and (q.at .. ", " .. zone) or q.at end     -- (the part of it, where known)
     if start and q.npc and zone then return L["Speak with %s in %s to start the chain"]:format(q.npc, zone) end
     if start and q.npc then return L["Speak with %s to start the chain"]:format(q.npc) end
     if q.npc and zone then return L["From %s, %s"]:format(q.npc, zone) end
