@@ -1335,29 +1335,95 @@ Hoch und runter: %d mehr oder weniger; links und rechts: %d
 öffnet oder schließt den Pokertisch: Texas Hold'em mit deiner Gruppe, um Chips (nie um Gold). Eröffne einen Tisch, und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu
 Schlag
 Abwehr
+Wolfsrudel
+Giftspinne
+Raptorenansturm
+Welpenschwarm
+Drachenschuppen
+Schwarzer Drache
+Wichtel
+Leerwandler
+Höllenbestie
+Wilder Funke
+Wassergeist
+Lebender Sturm
+Riesenstampfer
+Wucht des Berges
+Steinkoloss
+Auferstandener Ghul
+Seuchenwolke
+Seelenentzug
+Banditenklinge
+Taschendieb
+Banner des Kriegsherrn
+Murloc-Gezeitenjäger
+Murlocorakel
+Murlocanführer
+Goblinrakete
+Schredder
+Sprengladung
 %d Angriff, oder %d gegen eine Festung mit %d oder weniger
+Wirf einen Würfel: %d Angriff und die Augenzahl
+Wirf %d Würfel: ihre Summe als Angriff
 %d Angriff, durch %d ihres Blocks hindurch
+%d Angriff, der durch jeden Block geht
 %d Angriff; nur als erste Karte deines Zuges
+%d Angriff, %d mehr nach einer anderen Angriffskarte in diesem Zug
+%d Angriff, %d mehr für jeden anderen Murloc, der in diesem Zug davor gespielt wurde
+%d Angriff
 %d Block, und ihr nächster Angriff macht %d weniger
+%d Block
 Bleibt im Spiel: jede Angriffskarte, die du spielst, macht %d mehr
 Bleibt im Spiel: jede Blockkarte, die du spielst, gibt %d mehr
 Bleibt im Spiel: deine Festung heilt %d zu Beginn jedes deiner Züge
 Bleibt im Spiel: %d Angriff zu Beginn jedes deiner Züge
+Bleibt im Spiel: %d Block zu Beginn jedes deiner Züge
+Bleibt im Spiel: dein Block verfällt nicht mehr
+Bleibt im Spiel: jeder Murloc, den du spielst, macht %d mehr
 Deine Festung verliert %d; du erhältst %d Energie
+Deine Festung verliert %d
 Die nächste Karte, die du in diesem Zug spielst, gibt ihren Angriff auch als Block und ihren Block auch als Angriff
-%d Angriff
-%d Block
+Zerschlägt zuerst ihren ganzen Block
+Ihre Festung verliert %d zu Beginn jedes ihrer nächsten %d Züge
+Sie beginnen ihren nächsten Zug mit %d Energie weniger
+Du beginnst deinen nächsten Zug mit %d Energie mehr
+Dieser Block hält bis zum Beginn deines nächsten Zuges
+Ziehe %d Karte, %d mehr nach einem anderen Murloc in diesem Zug
+Ziehe %d Karte
+Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
+Deine Festung heilt, was sie anrichtet
+Spielt eine zufällige Karte ihres Decks für dich, kostenlos
 Einmal pro Partie
+Neue Karte für das Kartenduell: %s. Öffne das Kartenduell (/cchud duel), um sie zu sehen.
+Wildtiere
+Drachkin
+Dämonen
+Elementare
+Riesen
+Untote
+Humanoide
+Murlocs
+mechanische Gegner
+Verdient durch den Sieg über einen Elite, einen seltenen Gegner oder einen Boss unter den %s, oder %d von ihnen (bisher %d)
+Verdient durch den Sieg über %d %s (bisher %d)
 Die Züge von Kartenduell %d passen nicht zu den versiegelten Decks: ein HUD hat eine Karte gespielt, die es nicht hatte.
 Die Züge von Kartenduell %d brechen seine Regeln: das HUD des Gastgebers hat eine Karte durchgelassen, die es nicht hätte durchlassen dürfen.
 Du bist im Kartenduell an der Reihe.
 %s hat einen Tisch für ein Kartenduell für deine Gruppe eröffnet. Öffne das Kartenduell (/cchud duel), um dich dazuzusetzen.
+Gegen die Trainingspuppe üben
+Zu Hause lassen
+Zum Draft mitbringen
 %s spielen
 Zug beenden
+%s nehmen
 Noch einmal
 Partie beginnen
+Übung aufgeben
+Übung verlassen
 Aufgeben und gehen
 Kartenduell
+Deine Wahl, %d s
+%s wählt, %d s
 Du bist dran: %d Energie, %d s
 %s ist dran, %d s
 Nicht genug Energie für diese Karte.
@@ -1367,25 +1433,35 @@ Deine Festung ist für diese Karte zu schwach.
 Festung %d
 Block %d
 Energie %d von %d
+Vergiftet: %d für %d Züge
 Hand %d, Nachziehstapel %d, Ablage %d
 Im Spiel: %s
-Das Kartenduell wird mit deiner Gruppe gespielt. Tritt einer Gruppe bei und eröffne dann hier einen Tisch.
+gewürfelt: %s
+%s spielt %s
+Sie nahm %s aus ihrem Deck
+Übe gegen die Trainingspuppe, oder tritt einer Gruppe bei, um gegen Freunde zu spielen.
 In deiner Gruppe ist kein Dueltisch offen. A eröffnet einen: deine Gruppe erfährt davon, und wer sich zuerst setzt, spielt gegen dich.
 A beginnt die Partie.
 Warte darauf, dass %s die Partie beginnt.
 Beide Decks werden versiegelt.
+Der Draft: Wählt abwechselnd aus den Karten, die ihr beide mitgebracht habt. Nach der Partie gehen sie zurück an ihre Besitzer.
 Du verteidigst zuerst: in diesem Zug keine Angriffe.
 %s verteidigt zuerst: in diesem Zug keine Angriffe.
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
+Verdiente Karten: %d von %d. Zum Draft mitgebracht: %d von %d.
+Dein Feldführer zählt die Kreaturen, die du besiegst: schalte ihn ein, um Karten zu verdienen.
+Übung
 Tisch von %s
 Partie %d, Zug %d
-%s spielt %s
 Partie %d: jeder Zug passte zu den versiegelten Decks
 Partie %d: die Züge passten nicht zu den versiegelten Decks
+Genommen von %s
+Mitgebracht von %s
+Zum Draft mitgebracht
 Karte wählen
-öffnet oder schließt das Kartenduell: zwei Spieler deiner Gruppe, jeder mit einem Deck aus zehn Karten, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Eröffne einen Tisch, und deine Gruppe erfährt davon; wer sich zuerst setzt, spielt gegen dich
+Kartenduell öffnen oder schließen: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Übe gegen die Trainingspuppe oder eröffne einen Tisch für deine Gruppe; wer sich zuerst hinsetzt, spielt gegen dich. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N

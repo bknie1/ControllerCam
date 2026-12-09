@@ -155,11 +155,66 @@ binding). It is under the same switch as poker, now named "Card games with your 
   - clicking cards with the mouse;
   - two real players' HUDs.
 
+## Built: creature cards, the draft and practice (2026-12-09)
+
+The user's direction for this step: a bot to learn the game against and to report what is fun and what is not
+("even a shitty one"); a game that is competitive and stable at its core, with silly business here and there (dice,
+a card that plays the other player's card for you); themed cards, with Murlocs that play off other Murlocs.
+
+The files are now `DuelCards.lua` (the cards, the collection), `Duel.lua` (the rules, the draft, the table and
+practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
+
+- **27 creature cards in nine themed sets of three** (common, uncommon, rare). Each set is earned from one kind of
+  creature, as the Field Guide's bestiary counts the character's defeats:
+
+  | Set | Creatures | Common | Uncommon | Rare |
+  |---|---|---|---|---|
+  | The pack | beasts | Wolf Pack: 1, 4 attack, +3 after another attack card | Venom Spider: 1, 2 attack, poison 2 for 3 turns | Raptor Rush: 2, 7 attack, draw 1 |
+  | Dragonkin | dragonkin | Whelp Swarm: 1, 3 attack through all block | Dragon Scales: 2, 8 block that holds a turn longer | Black Drake: 3, 12 attack through all block |
+  | Demons | demons | Imp: 0, 3 attack, your Stronghold loses 1 | Voidwalker: 2, banner, 3 block each turn | Infernal: 3, 9 attack, they start next turn with 1 energy less |
+  | Elementals | elementals | Wild Spark: 1, a die + 1 | Water Spirit: 2, 5 block, they lose 1 energy | Living Storm: 1, +2 energy next turn, draw 1 |
+  | Giants | giants | Giant's Stomp: 2, smash their block, then 6 | Mountain's Bulk: 3, 15 block | Stone Colossus: 3, banner, your block no longer falls away |
+  | The Scourge | undead | Risen Ghoul: 1, 3 attack, your last discard back to hand | Plague Cloud: 1, poison 3 for 2 turns | Soul Drain: 2, 7 attack, mends what it deals |
+  | Bandits | humanoids | Bandit's Blade: 1, 4 attack through 4 block | Pickpocket: 2, a random card of their deck played for you, free | Warlord's Banner: 3, banner, every attack card +2 |
+  | Murlocs | murlocs (by name) | Murloc Tidehunter: 0, 2 attack, +1 per Murloc before it this turn | Murloc Oracle: 1, 2 block, draw 1, 2 after a Murloc | Murloc Warleader: 2, banner, every Murloc +2 |
+  | Goblin works | mechanical foes | Goblin Rocket: 2, two dice | Shredder: 2, 5 attack and 5 block | Sapper Charge: 2, 15 attack, your Stronghold loses 5 |
+
+- **Earning them.** A set's common card comes at 5 defeats, its uncommon at 25, its rare at 100 or for one elite,
+  rare or boss of the set. An elite counts 3, a rare 5, a boss 10, as the Field Guide counts. Earned cards are kept
+  for good per character (`ns.db.cardCollection`), whatever the journal forgets. The HUD looks again after each
+  fight and says a new card in chat. With the Field Guide off nothing is counted; the window says so.
+- **The draft.** Each player brings up to 5 earned cards (X in the window, between matches). The pool is all of
+  them, and the players pick in snake order (A, B, B, A, ...), the attacker first, 20 s a pick (a pick let run out
+  takes the first card left). The drafted cards join the 10-card starter deck, so a deck is 10 to 20 cards. Every
+  card goes home with its owner. With nothing brought, the draft is skipped.
+- **Practice against the training dummy.** A plays it when you are not in a party (Y when you are). It runs on your
+  HUD alone through the same moves as a guest: its own sealed deck you cannot see, its picks and plays, and its
+  number shown at the end, so a practice match is checked like any other. It takes a random class and 5 random
+  creature cards each match. It plays the card that does the most for its energy (damage, block valued higher when
+  its Stronghold is low, banners early), one move every 1.2 s so you can follow it.
+- **Dice** come from both players' salts, the turn and how many dice were rolled before, so every HUD rolls the
+  same numbers and neither player can steer them. The window shows the faces.
+- **The match record.** The last 30 matches you played are kept (`ns.db.cardDuelLog`): against whom, both classes,
+  the result, turns, both Strongholds at the end, every card you played and the ones you drafted. The debug report
+  shows the last 8, so a play-test report comes with numbers.
+- **Play-test (the dummy against a player who plays the first card that fits):** 10 matches ran 9 to 22 turns,
+  shorter than the starter decks alone (15 to 40), and the dummy won 8. A human who picks their cards should do
+  better than first-fit.
+- **Not built, and why:**
+  - **Swapping hands for a turn.** Each HUD knows only its own deck, which is what makes the hands hidden and the
+    match checkable. A swap needs one HUD to tell the other its cards in the open, and a way to check that it told
+    the truth before the end. That is a reveal step the protocol does not have yet. The Pickpocket gives the same
+    joke (their card, your benefit) from the part of the other deck that is public: its list.
+- **Not yet seen in the game:** the new card faces and set colours; the creature card icons (paths are guesses
+  from the game's icon set); a draft between two real players; the dummy's pace.
+
 ## Roadmap
 
 1. **First version (built 2026-12-09):** starter decks only (the 8 starter cards and 2 class cards). Two players at a table, turns,
    energy, attack and block, and the Stronghold. This proves the rules and the hidden-hand protocol.
-2. **Banners and exhaust,** with a first set of about 20 creature cards to draft from, before cards drop in the world.
-3. **Drops from the bestiary tiers,** a collection page, and the draft.
-4. **Dice cards,** and trading between players.
-5. **Later:** Blackjack against a goblin house, on the same card face and the poker deck.
+2. **Creature cards, the draft and practice (built 2026-12-09):** 27 cards in nine themed sets, earned from the
+   Field Guide's defeats; the draft; the training dummy; dice; the match record.
+3. **Next for the duel:** play-test reports from the record; more silly cards here and there (a hand swap needs a
+   reveal step, see above); more sets (quilboar, gnolls, trolls, the Defias by name); trading between players.
+4. **Solo table games:** poker against NPC players and Blackjack against a goblin house, on the same card face and
+   the poker deck.

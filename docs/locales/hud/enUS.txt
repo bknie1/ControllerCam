@@ -1335,29 +1335,95 @@ Up and down: %d more or less; left and right: %d
 open or close the poker table: Texas Hold'em with your party, for chips (never gold). Open a table and your party is told; each player sits down with a press
 Strike
 Guard
+Wolf Pack
+Venom Spider
+Raptor Rush
+Whelp Swarm
+Dragon Scales
+Black Drake
+Imp
+Voidwalker
+Infernal
+Wild Spark
+Water Spirit
+Living Storm
+Giant's Stomp
+Mountain's Bulk
+Stone Colossus
+Risen Ghoul
+Plague Cloud
+Soul Drain
+Bandit's Blade
+Pickpocket
+Warlord's Banner
+Murloc Tidehunter
+Murloc Oracle
+Murloc Warleader
+Goblin Rocket
+Shredder
+Sapper Charge
 %d attack, or %d against a Stronghold at %d or less
+Roll a die: %d attack and what it shows
+Roll %d dice: their total in attack
 %d attack, through %d of their block
+%d attack that goes through all block
 %d attack; only as the first card of your turn
+%d attack, %d more after another attack card this turn
+%d attack, %d more for each other Murloc played before it this turn
+%d attack
 %d block, and their next attack does %d less
+%d block
 Stays in play: each attack card you play does %d more
 Stays in play: each block card you play gives %d more
 Stays in play: your Stronghold mends %d at the start of each of your turns
 Stays in play: %d attack at the start of each of your turns
+Stays in play: %d block at the start of each of your turns
+Stays in play: your block no longer falls away
+Stays in play: each Murloc you play does %d more
 Your Stronghold loses %d; you gain %d energy
+Your Stronghold loses %d
 The next card you play this turn gives its attack as block and its block as attack too
-%d attack
-%d block
+Smashes all their block first
+Their Stronghold loses %d at the start of each of their next %d turns
+They start their next turn with %d energy less
+You start your next turn with %d energy more
+This block stays through the start of your next turn
+Draw %d card, %d more after another Murloc this turn
+Draw %d card
+Your last discarded card comes back to your hand
+Your Stronghold mends what it deals
+Plays a random card of their deck for you, free
 Once a match
+New card for the card duel: %s. Open the card duel (/cchud duel) to see it.
+beasts
+dragonkin
+demons
+elementals
+giants
+undead
+humanoids
+murlocs
+mechanical foes
+Earned by defeating an elite, a rare or a boss among the %s, or %d of them (%d so far)
+Earned by defeating %d %s (%d so far)
 The plays of card duel %d do not match the sealed decks: a HUD played a card it did not hold.
 The plays of card duel %d break its rules: the host's HUD let a card through it should not.
 Your turn in the card duel.
 %s opened a card duel table for your party. Open the card duel (/cchud duel) to sit down.
+Practise against the training dummy
+Leave it at home
+Bring it to the draft
 Play %s
 End your turn
+Take %s
 Play again
 Start the match
+Give up the practice
+Leave the practice
 Give up and leave
 Card duel
+Your pick, %d s
+%s picks, %d s
 Your turn: %d energy, %d s
 %s's turn, %d s
 Not enough energy for this card.
@@ -1367,25 +1433,35 @@ Your Stronghold is too low for this card.
 Stronghold %d
 Block %d
 Energy %d of %d
+Poisoned: %d for %d turns
 Hand %d, draw pile %d, discards %d
 In play: %s
-The card duel is played with your party. Join a party, then open a table here.
+rolled %s
+%s plays %s
+It took %s from their deck
+Practise against the training dummy, or join a party to play against a friend.
 No duel table is open in your party. A opens one: your party is told, and the first to sit down plays you.
 A starts the match.
 Waiting for %s to start the match.
 Sealing both decks.
+The draft: take turns picking from the cards both of you brought. They go home with their owners after the match.
 You defend first: no attacks on this turn.
 %s defends first: no attacks on this turn.
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
+Cards earned: %d of %d. Bringing %d of %d to the draft.
+Your Field Guide counts the creatures you defeat: switch it on to earn cards.
+Practice
 %s's table
 match %d, turn %d
-%s plays %s
 Match %d: every play matched the sealed decks
 Match %d: the plays did not match the sealed decks
+Taken by %s
+Brought by %s
+Brought to the draft
 Pick a card
-open or close the card duel: two players of your party, each with a deck of ten cards, take turns to bring down the other's Stronghold. Open a table and your party is told; the first to sit down plays you
+open or close the card duel: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Practise against the training dummy, or open a table for your party; the first to sit down plays you. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
 N

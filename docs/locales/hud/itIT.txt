@@ -1335,29 +1335,95 @@ Su e giù: %d in più o in meno; sinistra e destra: %d
 apre o chiude il tavolo da poker: Texas Hold'em con il tuo gruppo, a fiches (mai con l'oro). Apri un tavolo e il tuo gruppo viene avvisato; ognuno si siede con una pressione
 Colpo
 Guardia
+Branco di lupi
+Ragno velenoso
+Carica del raptor
+Sciame di cuccioli
+Scaglie di drago
+Draco nero
+Imp
+Ombra del Vuoto
+Infernale
+Scintilla selvaggia
+Spirito dell'acqua
+Tempesta vivente
+Pestone del gigante
+Mole della montagna
+Colosso di pietra
+Ghoul risorto
+Nube di pestilenza
+Risucchio d'anima
+Lama del bandito
+Borseggiatore
+Stendardo del signore della guerra
+Cacciamaree murloc
+Oracolo murloc
+Condottiero murloc
+Razzo goblin
+Trinciatore
+Carica del geniere
 %d di attacco, o %d contro una roccaforte a %d o meno
+Tira un dado: %d di attacco più il risultato
+Tira %d dadi: il loro totale in attacco
 %d di attacco, attraverso %d del suo blocco
+%d di attacco che passa attraverso tutto il blocco
 %d di attacco; solo come prima carta del tuo turno
+%d di attacco, %d in più dopo un'altra carta d'attacco in questo turno
+%d di attacco, %d in più per ogni altro murloc giocato prima in questo turno
+%d di attacco
 %d di blocco, e il suo prossimo attacco fa %d in meno
+%d di blocco
 Resta in gioco: ogni carta d'attacco che giochi fa %d in più
 Resta in gioco: ogni carta di blocco che giochi dà %d in più
 Resta in gioco: la tua roccaforte si ripara di %d all'inizio di ogni tuo turno
 Resta in gioco: %d di attacco all'inizio di ogni tuo turno
+Resta in gioco: %d di blocco all'inizio di ogni tuo turno
+Resta in gioco: il tuo blocco non svanisce più
+Resta in gioco: ogni murloc che giochi fa %d in più
 La tua roccaforte perde %d; ottieni %d di energia
+La tua roccaforte perde %d
 La prossima carta che giochi in questo turno dà anche il suo attacco come blocco e il suo blocco come attacco
-%d di attacco
-%d di blocco
+Frantuma prima tutto il suo blocco
+La sua roccaforte perde %d all'inizio di ognuno dei suoi prossimi %d turni
+Inizia il suo prossimo turno con %d di energia in meno
+Inizi il tuo prossimo turno con %d di energia in più
+Questo blocco resta fino all'inizio del tuo prossimo turno
+Pesca %d carta, %d in più dopo un altro murloc in questo turno
+Pesca %d carta
+L'ultima carta che hai scartato torna nella tua mano
+La tua roccaforte si ripara di quanto infligge
+Gioca per te una carta a caso del suo mazzo, gratis
 Una volta per partita
+Nuova carta per il duello di carte: %s. Apri il duello di carte (/cchud duel) per vederla.
+bestie
+draconidi
+demoni
+elementali
+giganti
+non morti
+umanoidi
+murloc
+nemici meccanici
+Si ottiene sconfiggendo un élite, un raro o un boss tra i %s, o %d di loro (%d finora)
+Si ottiene sconfiggendo %d %s (%d finora)
 Le giocate del duello di carte %d non corrispondono ai mazzi sigillati: un HUD ha giocato una carta che non aveva.
 Le giocate del duello di carte %d violano le sue regole: l'HUD di chi ospita ha lasciato passare una carta che non doveva.
 Tocca a te nel duello di carte.
 %s ha aperto un tavolo per un duello di carte per il tuo gruppo. Apri il duello di carte (/cchud duel) per sederti.
+Allenati contro il manichino da addestramento
+Lasciala a casa
+Portala al draft
 Gioca %s
 Termina il turno
+Prendi %s
 Gioca di nuovo
 Inizia la partita
+Abbandona l'allenamento
+Lascia l'allenamento
 Arrenditi ed esci
 Duello di carte
+Tocca a te scegliere, %d s
+Sceglie %s, %d s
 Tocca a te: %d di energia, %d s
 Turno di %s, %d s
 Energia insufficiente per questa carta.
@@ -1367,25 +1433,35 @@ La tua roccaforte è troppo bassa per questa carta.
 Roccaforte %d
 Blocco %d
 Energia %d su %d
+Avvelenato: %d per %d turni
 Mano %d, mazzo da pescare %d, scarti %d
 In gioco: %s
-Il duello di carte si gioca con il tuo gruppo. Unisciti a un gruppo, poi apri qui un tavolo.
+ha tirato %s
+%s gioca %s
+Ha preso %s dal suo mazzo
+Allenati contro il manichino da addestramento, o unisciti a un gruppo per giocare contro un amico.
 Nessun tavolo da duello è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e il primo che si siede gioca contro di te.
 A inizia la partita.
 In attesa che %s inizi la partita.
 Sigillo i due mazzi.
+Il draft: scegliete a turno tra le carte che avete portato entrambi. Tornano ai loro proprietari dopo la partita.
 Difendi per primo: niente attacchi in questo turno.
 %s difende per primo: niente attacchi in questo turno.
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
+Carte ottenute: %d su %d. Ne porti %d su %d al draft.
+Il tuo Guida da campo conta le creature che sconfiggi: attivalo per ottenere carte.
+Allenamento
 Tavolo di %s
 partita %d, turno %d
-%s gioca %s
 Partita %d: ogni giocata corrispondeva ai mazzi sigillati
 Partita %d: le giocate non corrispondevano ai mazzi sigillati
+Presa da %s
+Portata da %s
+Portata al draft
 Scegli una carta
-apre o chiude il duello di carte: due giocatori del tuo gruppo, ognuno con un mazzo di dieci carte, cercano a turno di abbattere la roccaforte dell'altro. Apri un tavolo e il tuo gruppo viene avvisato; il primo che si siede gioca contro di te
+apre o chiude il duello di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Allenati contro il manichino da addestramento o apri un tavolo per il tuo gruppo; il primo che si siede gioca contro di te. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
 In alto
 In basso
 N

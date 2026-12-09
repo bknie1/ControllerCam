@@ -40405,6 +40405,22 @@ def ok_of(result):
     return bool(result[0] if isinstance(result, tuple) else result)
 
 
+# A card duel laid out by hand: both sides hold every card of the list, on turn 3, with 3 energy
+LAY = """function(cards)
+    local D = ControllerCamHUD.ns.Duel
+    local f = { sides = {}, turn = 3, ok = true, dice = "1/2" }
+    for i = 1, 2 do
+        local deck = {}
+        for p, key in ipairs(cards) do deck[p] = key end
+        local s = D.NewSide(deck, "k")
+        s.draw, s.hand, s.energy = {}, {}, 3
+        for p = 1, #deck do s.hand[p] = p end
+        f.sides[i] = s
+    end
+    return f
+end"""
+
+
 class CardDuel(unittest.TestCase):
     """The card duel (ControllerCam_HUD_Cards: Duel.lua): two players of a party, each HUD keeping its own deck and
     hand. The match is a public log of plays every HUD plays by the same rules, and both sealed decks are shown and
@@ -40579,16 +40595,7 @@ class CardDuel(unittest.TestCase):
         e.lua.execute("GetSpellInfo = function(id) if id == 133 then return 'Feuerball' end end")
         self.assertEqual(D.Name("fireball"), "Feuerball")
         # a match laid out by hand: both sides hold every card of the list, on turn 3
-        lay = lua.eval("""function(cards)
-            local f = { sides = {}, turn = 3, ok = true }
-            for i = 1, 2 do
-                local s = { health = 40, block = 0, energy = 3, chilled = 0, played = 0, bear = false, deck = {},
-                            draw = {}, hand = {}, discard = {}, gone = {}, banners = {}, shuffles = 0, key = "k" }
-                for p, key in ipairs(cards) do s.deck[p] = key; s.hand[p] = p end
-                f.sides[i] = s
-            end
-            return f
-        end""")
+        lay = lua.eval(LAY)
         cards = ["strike", "guard", "execute", "aimedshot", "seal", "stoneskin", "frostnova", "lifetap", "bearform",
                  "backstab", "divineshield", "pet", "renew", "rejuv"]
         place = {k: i + 1 for i, k in enumerate(cards)}
@@ -40649,7 +40656,286 @@ class CardDuel(unittest.TestCase):
         self.assertEqual((f.sides[2].health, f.sides[2].block), (39, 0))      # the pet: 2, through 1 block
         self.assertEqual(e.errors(), [])
 
+    def test_the_creature_cards_do_what_they_say(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        creature = list(D.CREATURE.values())
+        self.assertEqual(len(creature), 27)
+        for key in creature:
+            self.assertTrue(D.Text(key), key)
+            self.assertTrue(D.Name(key), key)
+            self.assertTrue(D.Icon(key), key)
+        self.assertEqual(D.Name("tidehunter"), "Murloc Tidehunter")
+        self.assertIn("for each other Murloc", D.Text("tidehunter"))
+        lay = lua.eval(LAY)
+        place = {k: i + 1 for i, k in enumerate(creature + ["strike", "guard"])}
+        fresh = lambda: lay(lua.table_from(creature + ["strike", "guard"]))
+
+        def played(f, *keys, who=1):
+            for key in keys:
+                self.assertTrue(ok_of(D.CanPlay(f, who, place[key])), key)
+                D.Play(f, who, place[key])
+            return f
+
+        f = fresh(); f.sides[1].energy = 9
+        played(f, "wolfpack", "strike")                                       # 4 alone; after another attack, 7
+        self.assertEqual(f.sides[2].health, 40 - 4 - 5)
+        f = fresh(); f.sides[1].energy = 9
+        played(f, "strike", "wolfpack")
+        self.assertEqual(f.sides[2].health, 40 - 5 - 7)
+        f = fresh(); f.sides[1].energy = 9
+        played(f, "tidehunter")                                               # murlocs: more for each before
+        self.assertEqual(f.sides[2].health, 38)
+        f = fresh(); f.sides[1].energy = 9
+        played(f, "warleader", "oracle", "tidehunter")                        # 2, +1 for each of the two murlocs
+        self.assertEqual(f.sides[2].health, 40 - (2 + 2 + 2))                 # before it, +2 the Warleader's
+        f = fresh(); f.sides[2].block = 10
+        played(f, "whelps")                                                   # through all block
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (37, 10))
+        f = fresh(); f.sides[2].block = 10
+        played(f, "stomp")                                                    # block smashed first
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (34, 0))
+        f = fresh(); f.sides[2].block = 6
+        played(f, "blade")                                                    # 4, through 4 of 6 block: 2 of
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (38, 4))      # it soaked
+        f = fresh(); played(f, "spider")                                      # 2, and venom 2 for 3 turns
+        self.assertEqual(f.sides[2].health, 38)
+        for n, want in ((4, 36), (6, 34), (8, 32), (10, 32)):
+            D.Begin(f, 2, n)
+            self.assertEqual(f.sides[2].health, want)
+        f = fresh(); f.sides[2].health = 2; played(f, "plague")               # poison can win the match
+        D.Begin(f, 2, 4)
+        self.assertEqual(f.winner, 1)
+        f = fresh(); played(f, "imp")                                         # 3, and 1 of your own
+        self.assertEqual((f.sides[2].health, f.sides[1].health), (37, 39))
+        f = fresh(); played(f, "sapper")
+        self.assertEqual((f.sides[2].health, f.sides[1].health), (25, 35))
+        f = fresh(); f.sides[1].energy = 9; played(f, "infernal")             # they start with 1 energy less
+        D.Begin(f, 2, 4)
+        self.assertEqual(f.sides[2].energy, 2)
+        f = fresh(); played(f, "storm")                                       # you start with 2 more
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.sides[1].energy, 5)
+        f = fresh(); f.sides[1].energy = 9; played(f, "voidwalker")            # 3 block at each turn's start
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.sides[1].block, 3)
+        f = fresh(); f.sides[1].energy = 9; played(f, "scales")                # this block holds once
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.sides[1].block, 8)
+        D.Begin(f, 1, 7)
+        self.assertEqual(f.sides[1].block, 0)
+        f = fresh(); f.sides[1].energy = 9; played(f, "colossus", "bulk")      # block no longer falls away
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.sides[1].block, 15)
+        f = fresh(); f.sides[1].health = 30; played(f, "souldrain")            # mends what it deals
+        self.assertEqual((f.sides[2].health, f.sides[1].health), (33, 37))
+        f = fresh(); played(f, "strike", "ghoul")                             # the Strike back to your hand
+        self.assertIn(place["strike"], list(f.sides[1].hand.values()))
+        f = fresh(); f.sides[1].energy = 9; played(f, "warbanner", "strike")
+        self.assertEqual(f.sides[2].health, 33)
+        # dice: the same on every HUD (from both salts), and told on the card
+        rolls = []
+        for dice in ("1/2", "3/4", "5/6", "7/8"):
+            f = fresh(); f.dice = dice; played(f, "rocket")
+            r = list(f.last.rolls.values())
+            self.assertEqual(len(r), 2)
+            self.assertTrue(all(1 <= x <= 6 for x in r))
+            self.assertEqual(f.sides[2].health, 40 - sum(r))
+            again = fresh(); again.dice = dice; played(again, "rocket")
+            self.assertEqual(list(again.last.rolls.values()), r)
+            rolls.append(tuple(r))
+        self.assertGreater(len(set(rolls)), 1)
+        f = fresh(); played(f, "spark")
+        self.assertEqual(f.sides[2].health, 40 - 1 - f.last.rolls[1])
+        # the pickpocket: a card of their deck, played for you, free
+        f = fresh(); played(f, "pickpocket")
+        took = f.last.stole.key
+        self.assertNotEqual(took, "pickpocket")
+        self.assertIn(took, creature + ["strike", "guard"])
+        self.assertEqual(f.sides[1].energy, 1)
+        # the first turn: a die is an attack too
+        f = fresh(); f.turn = 1
+        self.assertEqual(D.CanPlay(f, 1, place["rocket"]), (False, "first"))
+        self.assertTrue(ok_of(D.CanPlay(f, 1, place["storm"])))
+        self.assertEqual(e.errors(), [])
+
+    def test_creature_cards_are_earned_as_the_field_guide_counts_defeats_and_kept(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        me = D.Who()
+        journal = lua.eval("""function(me)
+            ControllerCamHUD.ns.db.journal = {
+                beasts = {
+                    wolf = { name = "Timber Wolf", tid = 1, class = "normal" },
+                    murloc = { name = "Murloc Forager", tid = 7, class = "normal" },
+                    bandit = { name = "Defias Thug", tid = 7, class = "normal" },
+                    hogger = { name = "Hogger", tid = 7, class = "elite" },
+                    imp = { name = "Burning Imp", tid = 3, class = "normal" },
+                },
+                chars = { [me] = { kills = { wolf = 26, murloc = 5, bandit = 4, imp = 2 } },
+                          ["Someone-Else"] = { kills = { imp = 500 } } },
+            }
+        end""")
+        journal(me)
+        new = list(D.Collect().values())
+        self.assertEqual(set(new), {"wolfpack", "spider", "tidehunter"})      # 26 beasts; 5 murlocs, not bandits
+        self.assertIn("New card for the card duel: Wolf Pack", "\n".join(e.mock.printed.values()))
+        self.assertFalse(D.Owns("imp"))                                       # (another character's defeats)
+        self.assertFalse(ok_of(D.Earns("raptor")))
+        self.assertIn("100 of them (26 so far)", D.HowToEarn("raptor"))
+        self.assertIn("Earned by defeating 5 humanoids (4 so far)", D.HowToEarn("blade"))
+        lua.execute("ControllerCamHUD.ns.db.journal.chars[%r].kills.hogger = 1" % me)
+        self.assertEqual(set(D.Collect(True).values()), {"blade", "warbanner"})   # elite: 3, and a rare's card
+        lua.execute("ControllerCamHUD.ns.db.journal = nil")                   # the journal forgets: kept
+        self.assertEqual(list(D.Collect(True).values()), [])
+        self.assertTrue(D.Owns("wolfpack"))
+        # bring up to five to the draft
+        self.assertTrue(D.Bring("wolfpack"))
+        self.assertFalse(D.Bring("raptor"))                                   # (not yours)
+        for key in ("spider", "tidehunter", "blade", "warbanner"):
+            self.assertTrue(D.Bring(key))
+        self.assertEqual(len(list(D.Bringing().values())), 5)
+        lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.drake = 1")
+        self.assertFalse(D.Bring("drake"))                                    # five already
+        self.assertFalse(D.Bring("wolfpack"))                                 # again: left at home
+        self.assertEqual(len(list(D.Bringing().values())), 4)
+        # the window: your collection between matches, X brings the picked card
+        e.cmd("duel")
+        W = e.ns.DuelWindow
+        self.assertIn("Cards earned: 6 of 27. Bringing 4 of 5", W.frame.status.text)
+        self.assertEqual(D.Row()[0], "cards")
+        D.pick = 1
+        W.Refresh(W)
+        self.assertIn("Bring it to the draft", plain(W.frame.hint.text))
+        self.assertTrue(W.Pad(W, "PAD3"))
+        self.assertTrue(D.IsBrought("wolfpack"))
+        self.assertIn("Brought to the draft", W.row[1].tag.text)
+        D.pick = 3                                                            # (Raptor Rush: not yet earned)
+        W.Refresh(W)
+        self.assertIn("Earned by defeating", W.frame.why.text)
+        self.assertEqual(W.row[3].lit.shown, True)                            # (the picked card stands up)
+        self.assertNotIn("Bring it", plain(W.frame.hint.text))
+        kept = e.ns.saved.cardCollection(e.db.cardCollection)[me]             # (as a reload cleans it)
+        self.assertEqual(kept.owned.wolfpack is not None, True)
+        self.assertEqual(len(list(kept.bring.values())), 5)
+        self.assertIsNone(e.ns.saved.cardCollection(lua.eval("{ x = { owned = { nope = 1 }, bring = { 'nope' } } }"))
+                          .x.owned.nope)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_practice_match_against_the_training_dummy_plays_to_the_end_and_is_recorded(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "HUNTER"
+        D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
+        lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.wolfpack = 1; ControllerCamHUD.ns.Duel.Mine().owned.raptor = 1")
+        D.Bring("wolfpack"); D.Bring("raptor")
+        e.cmd("duel")
+        self.assertTrue(self.press(e, "PAD1"))                                # A: practice
+        self.assertIsNotNone(D.practice)
+        for _ in range(20):
+            e.update(1.5, 0.5)
+            if D.view.phase != "seal":
+                break
+        self.assertEqual(D.view.phase, "draft")
+        self.assertEqual(len(list(D.view.f.draft.pool.values())), 7)          # your 2 and its 5
+        self.assertEqual(D.view.classes[1], "HUNTER")
+        self.assertIn("The draft", W.frame.status.text)
+        for _ in range(40):                                                   # the draft: take what is offered
+            if D.view.phase != "draft":
+                break
+            if D.MyPick():
+                kind, row = D.Row()
+                free = [i + 1 for i, item in enumerate(row.values()) if not item.taken]
+                D.pick = free[0]
+                W.Refresh(W)
+                self.assertIn("Take", plain(W.frame.hint.text))
+                self.assertTrue(self.press(e, "PAD1"))
+            e.update(1.5, 0.5)
+        self.assertEqual(D.view.phase, "play")
+        d = D.view.f.draft
+        self.assertEqual(len(list(d.cards[1].values())) + len(list(d.cards[2].values())), 7)
+        self.assertEqual(len(list(D.view.f.sides[1].deck.values())), 10 + len(list(d.cards[1].values())))
+        self.assertEqual(set(D.view.f.sides[2].hand.values()), {0})           # its hand: hidden from you too
+        for _ in range(400):                                                  # you: every card that fits
+            if D.view.phase != "play":
+                break
+            if D.MyTurn():
+                f, hand = D.view.f, list(D.Hand().values())
+                fits = [p for p in hand if ok_of(D.CanPlay(f, 1, p))]
+                if fits:
+                    D.Send("p" + D.Place(fits[0]))
+                else:
+                    D.Send("e")
+            e.update(1.5, 0.5)
+        e.update(3, 0.5)
+        v = D.view
+        self.assertEqual(v.phase, "over")
+        self.assertRegex(v.ended, r"^(w[12]|t)$")
+        self.assertTrue(D.fair.ok)                                            # its deck checked as any other
+        log = lua.eval("ControllerCamHUD.ns.db.cardDuelLog")
+        self.assertEqual(len(list(log.values())), 1)
+        m = log[1]
+        self.assertTrue(m.bot)
+        self.assertEqual(m["class"], "HUNTER")
+        self.assertGreater(m.turns, 2)
+        self.assertTrue(list(m.used.keys()))
+        self.assertIn("the dummy", D.Record()[1])
+        self.assertIn("practice", D.Describe())
+        self.assertIn("Play again", plain(W.frame.hint.text))
+        self.assertIn("Leave the practice", plain(W.frame.hint.text))
+        self.assertTrue(self.press(e, "PAD4"))                                # Y: leave
+        self.assertIsNone(D.practice)
+        self.assertIn("Practise against the training dummy", plain(W.frame.hint.text))
+        self.assertEqual(e.errors(), [])
+
     # ---- two HUDs ---------------------------------------------------------------------------------------------
+    def test_two_players_draft_from_the_cards_both_brought_in_snake_order(self):
+        party = Party(("Remy", "Kel"), 13)
+        remy, kel = party["Remy"], party["Kel"]
+        for e, cards in ((remy, ("wolfpack", "drake", "imp")), (kel, ("tidehunter", "oracle", "warleader"))):
+            for key in cards:
+                e.lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.%s = 1" % key)
+                e.ns.Duel.Bring(key)
+        remy.cmd("duel"); self.press(remy, "PAD1"); party.run(2)
+        kel.cmd("duel"); self.press(kel, "PAD1"); party.run(2)
+        self.press(remy, "PAD1"); party.run(4)
+        v = remy.ns.Duel.view
+        self.assertEqual(v.phase, "draft")
+        self.assertEqual(list(v.f.draft.pool.values()), ["wolfpack", "drake", "imp", "tidehunter", "oracle", "warleader"])
+        self.assertIn("Brought by Kel", [c.tag.text for c in remy.ns.DuelWindow.row.values()])
+        attacker = 3 - v.first
+        order = []
+        for _ in range(6):
+            nxt = remy.ns.Duel.view.f.draft.next
+            order.append(nxt)
+            e = party[party.names[nxt - 1]]
+            self.assertTrue(e.ns.Duel.MyPick())
+            kind, row = e.ns.Duel.Row()
+            self.assertEqual(kind, "draft")
+            e.ns.Duel.pick = [i + 1 for i, it in enumerate(row.values()) if not it.taken][-1]
+            self.assertTrue(self.press(e, "PAD1"))                            # A: take it
+            party.run(2)
+        self.assertEqual(order, [attacker, 3 - attacker, 3 - attacker, attacker, attacker, 3 - attacker])
+        for e in (remy, kel):
+            v = e.ns.Duel.view
+            self.assertEqual(v.phase, "play")
+            self.assertEqual(len(list(v.f.sides[1].deck.values())), 13)
+            self.assertEqual(len(list(v.f.sides[2].deck.values())), 13)
+        self.assertEqual(list(remy.ns.Duel.view.f.draft.cards[1].values()),
+                         list(kel.ns.Duel.view.f.draft.cards[1].values()))
+        # a pick let run out is taken for them
+        party2 = Party(("Ana", "Bo"), 17)
+        ana, bo = party2["Ana"], party2["Bo"]
+        for e, key in ((ana, "spider"), (bo, "ghoul")):
+            e.lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.%s = 1" % key)
+            e.ns.Duel.Bring(key)
+        ana.cmd("duel"); self.press(ana, "PAD1"); party2.run(2)
+        bo.cmd("duel"); self.press(bo, "PAD1"); party2.run(2)
+        self.press(ana, "PAD1"); party2.run(4)
+        self.assertEqual(ana.ns.Duel.view.phase, "draft")
+        party2.run(ana.ns.Duel.PICK * 2 + 4)
+        self.assertEqual(ana.ns.Duel.view.phase, "play")
+        self.assertEqual(remy.errors() + kel.errors() + ana.errors() + bo.errors(), [])
+
     def test_two_players_play_a_match_to_the_end_with_hidden_hands_and_both_huds_check_it(self):
         party = self.duel()
         remy, kel = party["Remy"], party["Kel"]
@@ -40770,10 +41056,11 @@ class CardDuel(unittest.TestCase):
         self.assertFalse(kel.ns.DuelWindow.frame.shown)
         self.assertIsNone(ov.PADDLEFT)
         self.assertIsNone(ov.PAD4)
-        lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: nothing to open
+        lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: practice, no table
         lone.cmd("duel")
-        self.assertIn("played with your party", lone.ns.DuelWindow.frame.status.text)
-        self.assertIsNone(lone.mock.overrides.PAD1)
+        self.assertIn("join a party to play against a friend", lone.ns.DuelWindow.frame.status.text)
+        self.assertIn("Practise against the training dummy", plain(lone.ns.DuelWindow.frame.hint.text))
+        self.assertNotIn("Open a table", plain(lone.ns.DuelWindow.frame.hint.text))
         self.assertIn("card duel: no table seen", lone.ns.Duel.Describe())
         self.assertEqual(remy.errors() + kel.errors() + lone.errors(), [])
 

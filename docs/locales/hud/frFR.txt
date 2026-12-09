@@ -1335,29 +1335,95 @@ Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 ouvre ou ferme la table de poker : Texas Hold'em avec ton groupe, avec des jetons (jamais d'or). Ouvre une table et ton groupe est prévenu ; chacun s'assoit d'une pression
 Frappe
 Garde
+Meute de loups
+Araignée venimeuse
+Ruée du raptor
+Nuée de dragonnets
+Écailles de dragon
+Drake noir
+Diablotin
+Marcheur du Vide
+Infernal
+Étincelle sauvage
+Esprit de l'eau
+Tempête vivante
+Piétinement de géant
+Masse de la montagne
+Colosse de pierre
+Goule relevée
+Nuage de peste
+Drain d'âme
+Lame de bandit
+Pickpocket
+Bannière du seigneur de guerre
+Chasse-marée murloc
+Oracle murloc
+Chef de guerre murloc
+Fusée gobeline
+Déchiqueteur
+Charge de sapeur
 %d d'attaque, ou %d contre une forteresse à %d ou moins
+Lance un dé : %d d'attaque plus le résultat
+Lance %d dés : leur total en attaque
 %d d'attaque, à travers %d de son blocage
+%d d'attaque qui traverse tout le blocage
 %d d'attaque ; seulement comme première carte de ton tour
+%d d'attaque, %d de plus après une autre carte d'attaque ce tour-ci
+%d d'attaque, %d de plus pour chaque autre murloc joué avant ce tour-ci
+%d d'attaque
 %d de blocage, et sa prochaine attaque fait %d de moins
+%d de blocage
 Reste en jeu : chaque carte d'attaque que tu joues fait %d de plus
 Reste en jeu : chaque carte de blocage que tu joues donne %d de plus
 Reste en jeu : ta forteresse se répare de %d au début de chacun de tes tours
 Reste en jeu : %d d'attaque au début de chacun de tes tours
+Reste en jeu : %d de blocage au début de chacun de tes tours
+Reste en jeu : ton blocage ne disparaît plus
+Reste en jeu : chaque murloc que tu joues fait %d de plus
 Ta forteresse perd %d ; tu gagnes %d d'énergie
+Ta forteresse perd %d
 La prochaine carte que tu joues ce tour donne aussi son attaque en blocage et son blocage en attaque
-%d d'attaque
-%d de blocage
+Brise d'abord tout son blocage
+Sa forteresse perd %d au début de chacun de ses %d prochains tours
+Il commence son prochain tour avec %d d'énergie en moins
+Tu commences ton prochain tour avec %d d'énergie en plus
+Ce blocage tient jusqu'au début de ton prochain tour
+Pioche %d carte, %d de plus après un autre murloc ce tour-ci
+Pioche %d carte
+Ta dernière carte défaussée revient dans ta main
+Ta forteresse se répare de ce qu'elle inflige
+Joue pour toi une carte au hasard de son deck, gratuitement
 Une fois par partie
+Nouvelle carte pour le duel de cartes : %s. Ouvre le duel de cartes (/cchud duel) pour la voir.
+bêtes
+draconiens
+démons
+élémentaires
+géants
+morts-vivants
+humanoïdes
+murlocs
+ennemis mécaniques
+S'obtient en battant un élite, un rare ou un boss parmi les %s, ou %d d'entre eux (%d jusqu'ici)
+S'obtient en battant %d %s (%d jusqu'ici)
 Les coups du duel de cartes %d ne correspondent pas aux decks scellés : un HUD a joué une carte qu'il n'avait pas.
 Les coups du duel de cartes %d enfreignent ses règles : le HUD de l'hôte a laissé passer une carte qu'il n'aurait pas dû.
 C'est ton tour au duel de cartes.
 %s a ouvert une table de duel de cartes pour ton groupe. Ouvre le duel de cartes (/cchud duel) pour t'asseoir.
+S'entraîner contre le mannequin d'entraînement
+La laisser à la maison
+L'apporter au draft
 Jouer %s
 Finir ton tour
+Prendre %s
 Rejouer
 Commencer la partie
+Abandonner l'entraînement
+Quitter l'entraînement
 Abandonner et partir
 Duel de cartes
+Ton choix, %d s
+%s choisit, %d s
 À toi : %d d'énergie, %d s
 Au tour de %s, %d s
 Pas assez d'énergie pour cette carte.
@@ -1367,25 +1433,35 @@ Ta forteresse est trop faible pour cette carte.
 Forteresse %d
 Blocage %d
 Énergie %d sur %d
+Empoisonné : %d pendant %d tours
 Main %d, pioche %d, défausse %d
 En jeu : %s
-Le duel de cartes se joue avec ton groupe. Rejoins un groupe, puis ouvre une table ici.
+a fait %s
+%s joue %s
+Elle a pris %s dans son deck
+Entraîne-toi contre le mannequin d'entraînement, ou rejoins un groupe pour jouer contre un ami.
 Aucune table de duel n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et le premier qui s'assoit joue contre toi.
 A commence la partie.
 En attente que %s commence la partie.
 Les deux decks sont scellés.
+Le draft : choisissez à tour de rôle parmi les cartes que vous avez apportées tous les deux. Elles retournent à leurs propriétaires après la partie.
 Tu défends en premier : aucune attaque ce tour.
 %s défend en premier : aucune attaque ce tour.
 La partie se termine à égalité.
 %s gagne : %s a abandonné.
 %s gagne la partie.
+Cartes obtenues : %d sur %d. %d sur %d apportées au draft.
+Ton Guide de terrain compte les créatures que tu bats : active-le pour obtenir des cartes.
+Entraînement
 Table de %s
 partie %d, tour %d
-%s joue %s
 Partie %d : chaque coup correspondait aux decks scellés
 Partie %d : les coups ne correspondaient pas aux decks scellés
+Prise par %s
+Apportée par %s
+Apportée au draft
 Choisir une carte
-ouvre ou ferme le duel de cartes : deux joueurs de ton groupe, chacun avec un deck de dix cartes, tentent tour à tour d'abattre la forteresse de l'autre. Ouvre une table et ton groupe est prévenu ; le premier qui s'assoit joue contre toi
+ouvre ou ferme le duel de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Entraîne-toi contre le mannequin d'entraînement ou ouvre une table pour ton groupe ; le premier qui s'assied joue contre toi. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
 N

@@ -1335,29 +1335,95 @@ Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 abre ou fecha a mesa de pôquer: Texas Hold'em com o seu grupo, com fichas (nunca com ouro). Abra uma mesa e seu grupo é avisado; cada jogador se senta com um toque
 Golpe
 Guarda
+Matilha de lobos
+Aranha venenosa
+Investida de raptor
+Enxame de dragonetes
+Escamas de dragão
+Draco negro
+Diabrete
+Emissário do Caos
+Infernal
+Centelha selvagem
+Espírito da água
+Tempestade viva
+Pisão de gigante
+Massa da montanha
+Colosso de pedra
+Carniçal reerguido
+Nuvem de peste
+Drenar alma
+Lâmina de bandido
+Batedor de carteira
+Estandarte do senhor da guerra
+Caçamaré murloc
+Oráculo murloc
+Líder de guerra murloc
+Foguete goblin
+Retalhador
+Carga de sapador
 %d de ataque, ou %d contra uma fortaleza com %d ou menos
+Role um dado: %d de ataque mais o resultado
+Role %d dados: a soma vira ataque
 %d de ataque, atravessando %d do bloqueio dele
+%d de ataque que atravessa todo o bloqueio
 %d de ataque; só como primeira carta do seu turno
+%d de ataque, %d a mais depois de outra carta de ataque neste turno
+%d de ataque, %d a mais para cada outro murloc jogado antes neste turno
+%d de ataque
 %d de bloqueio, e o próximo ataque dele causa %d a menos
+%d de bloqueio
 Fica em jogo: cada carta de ataque que você jogar causa %d a mais
 Fica em jogo: cada carta de bloqueio que você jogar dá %d a mais
 Fica em jogo: sua fortaleza se recupera %d no início de cada turno seu
 Fica em jogo: %d de ataque no início de cada turno seu
+Fica em jogo: %d de bloqueio no início de cada turno seu
+Fica em jogo: seu bloqueio não some mais
+Fica em jogo: cada murloc que você jogar causa %d a mais
 Sua fortaleza perde %d; você ganha %d de energia
+Sua fortaleza perde %d
 A próxima carta que você jogar neste turno dá também o ataque como bloqueio e o bloqueio como ataque
-%d de ataque
-%d de bloqueio
+Primeiro destrói todo o bloqueio dele
+A fortaleza dele perde %d no início de cada um dos próximos %d turnos dele
+Ele começa o próximo turno com %d de energia a menos
+Você começa o próximo turno com %d de energia a mais
+Este bloqueio dura até o início do seu próximo turno
+Compre %d carta, %d a mais depois de outro murloc neste turno
+Compre %d carta
+A última carta que você descartou volta para a sua mão
+Sua fortaleza se recupera do que ela causa
+Joga uma carta aleatória do deck dele por você, de graça
 Uma vez por partida
+Nova carta para o duelo de cartas: %s. Abra o duelo de cartas (/cchud duel) para vê-la.
+feras
+dracônicos
+demônios
+elementais
+gigantes
+mortos-vivos
+humanoides
+murlocs
+inimigos mecânicos
+Ganha-se derrotando um elite, um raro ou um chefe entre os %s, ou %d deles (%d até agora)
+Ganha-se derrotando %d %s (%d até agora)
 As jogadas do duelo de cartas %d não batem com os baralhos lacrados: um HUD jogou uma carta que não tinha.
 As jogadas do duelo de cartas %d quebram as regras: o HUD do anfitrião deixou passar uma carta que não devia.
 É a sua vez no duelo de cartas.
 %s abriu uma mesa de duelo de cartas para o seu grupo. Abra o duelo de cartas (/cchud duel) para se sentar.
+Treinar contra o boneco de treino
+Deixar em casa
+Levar ao draft
 Jogar %s
 Encerrar o turno
+Pegar %s
 Jogar de novo
 Começar a partida
+Desistir do treino
+Sair do treino
 Desistir e sair
 Duelo de cartas
+Sua escolha, %d s
+%s escolhe, %d s
 Sua vez: %d de energia, %d s
 Vez de %s, %d s
 Energia insuficiente para esta carta.
@@ -1367,25 +1433,35 @@ Sua fortaleza está baixa demais para esta carta.
 Fortaleza %d
 Bloqueio %d
 Energia %d de %d
+Envenenado: %d por %d turnos
 Mão %d, monte de compra %d, descarte %d
 Em jogo: %s
-O duelo de cartas é jogado com o seu grupo. Entre em um grupo e abra uma mesa aqui.
+tirou %s
+%s joga %s
+Pegou %s do deck dele
+Treine contra o boneco de treino, ou entre num grupo para jogar contra um amigo.
 Nenhuma mesa de duelo aberta no seu grupo. A abre uma: seu grupo é avisado, e o primeiro a se sentar joga contra você.
 A começa a partida.
 Esperando %s começar a partida.
 Lacrando os dois baralhos.
+O draft: escolham alternadamente entre as cartas que os dois trouxeram. Elas voltam para os donos depois da partida.
 Você defende primeiro: sem ataques neste turno.
 %s defende primeiro: sem ataques neste turno.
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
+Cartas ganhas: %d de %d. Levando %d de %d ao draft.
+Seu Guia de campo conta as criaturas que você derrota: ative-o para ganhar cartas.
+Treino
 Mesa de %s
 partida %d, turno %d
-%s joga %s
 Partida %d: cada jogada bateu com os baralhos lacrados
 Partida %d: as jogadas não bateram com os baralhos lacrados
+Pega por %s
+Trazida por %s
+Levada ao draft
 Escolher carta
-abre ou fecha o duelo de cartas: dois jogadores do seu grupo, cada um com um baralho de dez cartas, tentam por turnos derrubar a fortaleza do outro. Abra uma mesa e seu grupo é avisado; o primeiro a se sentar joga contra você
+abre ou fecha o duelo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Treine contra o boneco de treino ou abra uma mesa para o seu grupo; o primeiro a sentar joga contra você. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N
