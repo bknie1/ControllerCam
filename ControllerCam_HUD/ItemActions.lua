@@ -1,8 +1,8 @@
 -- ControllerCam HUD: what to do with the item you point at, in the game's own bags and bank.
 -- Hold the right stick button on an item (a tap still sorts or moves, Inventory.lua), use its key binding, or
--- /cchud itemmenu: Try on (the game's dressing room), your mark (junk, kept, bank), the item's details, and
--- destroy. The bags and the bank stay the game's, and so does its item menu: nothing of ours is put into it
--- (entries added to a gamepad menu of the game's were found to leave the game refusing its own actions on this
+-- /cchud itemmenu: Try on (the game's dressing room), your rule for it (Favourite, Never junk, Always junk, on a
+-- page of their own; For the bank under More: ItemRules.lua), the item's details, and destroy. The bags and the
+-- bank stay the game's, and so does its item menu: nothing of ours is put into it (entries added to a gamepad menu of the game's were found to leave the game refusing its own actions on this
 -- client, and which menu its bags use is not known: /cchud bagprobe looks). Our question is asked in a window of
 -- our own (ns.Dialog, Core.lua).
 --
@@ -121,11 +121,7 @@ function A.Name(e)
 end
 
 function A.MarkWord(id)
-    local sell = ns.db.sell
-    if sell.junk[id] then return L["junk"] end
-    if sell.keep[id] then return L["kept"] end
-    if sell.bank[id] then return L["bank"] end
-    return L["no mark"]
+    return ns.ItemRules.Word(ns.ItemRules.Of(id))
 end
 
 ---------------------------------------------------------------------------
@@ -218,17 +214,50 @@ function A:AskDestroy(e)
     return ns.Dialog.Show("CCHUD_ITEM_DESTROY", L["Destroy %s?"]:format(A.Name(e)), L["It can't be undone."])
 end
 
+-- A rule set from the menu: said, and the menu closes (the slot's mark shows it: SlotMarks.lua)
+function A:SetRule(e, rule)
+    local now = Same(e) or e
+    ns.Say(ns.ItemRules.Told(ns.ItemRules.Set(now.id, rule)):format(A.Name(now)))
+end
+
+-- The rules page: A Favourite, X Never junk, Y Always junk, B back to the first page. The rule the item has
+-- reads "Clear ...": pressed again, it is taken off.
+function A:Rules(e)
+    local R = ns.ItemRules
+    local now = R.Of(e.id)
+    ns.Dialog.Define("CCHUD_ITEM_RULES", {
+        text = "%s\n%s",
+        button1 = now == "fav" and L["Clear favourite"] or L["Favourite"],
+        button3 = now == "keep" and L["Clear never junk"] or L["Never junk"],
+        button4 = now == "junk" and L["Clear always junk"] or L["Always junk"],
+        button2 = L["Back"],
+        Footer = function()
+            return "|cff9aa3b5" .. L["Favourite: kept and starred. Never junk: never sold. Always junk: sold at the next merchant."] .. "|r"
+        end,
+        OnAccept = function() A:SetRule(e, "fav") end,
+        OnAlt = function() A:SetRule(e, "keep") end,
+        OnExtra = function() A:SetRule(e, "junk") end,
+        OnCancel = function(_, _, reason)                    -- (B: back to the first page)
+            if reason == "clicked" then C_Timer.After(0, function() A:Show(Same(e)) end) end
+        end,
+    })
+    return ns.Dialog.Show("CCHUD_ITEM_RULES", A.Name(e), L["Your rule"] .. ": " .. R.Word(now))
+end
+
 -- The second page: what did not fit the first
 function A:More(e)
     local details = A.Dressable(e)                           -- (otherwise Item details is on the first page)
     local destroy = A.CanDestroy(e)
+    local bank = ns.ItemRules.Of(e.id) == "bank"
     ns.Dialog.Define("CCHUD_ITEM_MORE", {
         text = "%s",
         button1 = details and L["Item details"] or nil,
         button3 = destroy and L["Destroy"] or nil,
+        button4 = bank and L["Clear for the bank"] or L["For the bank"],
         button2 = L["Back"],
         OnAccept = details and function() Details(e) end or nil,
         OnAlt = destroy and function() A:AskDestroy(e) end or nil,
+        OnExtra = function() A:SetRule(e, "bank") end,
         OnCancel = function(_, _, reason)                    -- (B: back to the first page)
             if reason == "clicked" then C_Timer.After(0, function() A:Show(Same(e)) end) end
         end,
@@ -239,12 +268,11 @@ end
 function A:Show(e)
     if not e then return false end
     local dress = A.Dressable(e)
-    local more = dress or A.CanDestroy(e)
     ns.Dialog.Define("CCHUD_ITEM", {
         text = "%s\n%s",
         button1 = dress and L["Try on"] or L["Item details"],
-        button3 = L["Change mark"],
-        button4 = more and L["More"] or nil,
+        button3 = L["Rules"],
+        button4 = L["More"],                                 -- (For the bank is always there)
         button2 = L["Close"],
         OnAccept = function()
             if dress then
@@ -255,15 +283,11 @@ function A:Show(e)
                 Details(e)
             end
         end,
-        OnAlt = function()
-            local V = ns.Vendor
-            if V and V.MarkItem then V:MarkItem(e.id) end
-            A:Show(e)                                        -- (asked again: the next mark is one press away)
-        end,
-        OnExtra = more and function() A:More(e) end or nil,
+        OnAlt = function() A:Rules(e) end,
+        OnExtra = function() A:More(e) end,
     })
     self.shown = e
-    return ns.Dialog.Show("CCHUD_ITEM", A.Name(e), L["Your mark"] .. ": " .. A.MarkWord(e.id))
+    return ns.Dialog.Show("CCHUD_ITEM", A.Name(e), L["Your rule"] .. ": " .. A.MarkWord(e.id))
 end
 
 -- Asks about the item you point at. false: nothing pointed at (or not now), nothing happened

@@ -224,7 +224,7 @@ local LAYOUT = {
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },
     { page = "Bags, bank and vendor", groups = {
-        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions",
+        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks",
           "shardSpare", "shardLimit" },
         { head = "Vendor", "vendor", "Sell junk when a vendor opens", "White weapons and armor are junk", "autoRepair",
           "repairGuild" },
@@ -234,7 +234,8 @@ local LAYOUT = {
     { page = "Items and auction house", groups = {
         { head = "Item advice", "auctionVerdict", "adviceUnsure", "upgradeSpecs", "statValues", "questItems", "skillKeep" },
         { head = "Tooltips", "invTotals", "vendorPrice", "auctionPrice", "craftCost" },
-        { head = "Auction house", "ahPanel", "ahFirst", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker", "ahExchange" },
+        { head = "Auction house", "ahPanel", "ahFirst", "auctionScan", "ahStrategy", "ahVoice", "ahShowKept", "ahCandles", "ahTicker", "ahExchange",
+          "ahBagsAway" },
         { head = "Appearances", "transmogSets", "tipAppearance" },
     } },
     { page = "Fishing and professions", groups = {

@@ -157,9 +157,8 @@ SlashCmdList["CCHUD"] = function(msg)
     elseif cmd == "junk" or cmd == "keep" or cmd == "bank" then
         local id = tonumber((msg or ""):match("item:(%d+)")) or tonumber(arg)
         if not id then say(L["usage: /cchud junk <item> (shift-click the item into the chat line)"]); return end
-        local sell = db.sell
-        sell.junk[id], sell.keep[id], sell.bank[id] = nil, nil, nil
-        sell[cmd][id] = true
+        ns.ItemRules.Set(id, nil)
+        ns.ItemRules.Set(id, cmd)
         say((cmd == "junk" and L["item %d: junk, sold with the rest"] or cmd == "keep" and L["item %d: kept, never sold"]
             or L["item %d: for the bank"]):format(id))
     elseif cmd == "shade" then

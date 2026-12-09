@@ -109,8 +109,8 @@ function IN.Rows(id)
         for _, l in ipairs(held) do rows[#rows + 1] = l end
     end
     local sell = ns.db.sell
-    local mark = sell and ((sell.junk[id] and L["junk"]) or (sell.keep[id] and L["kept"]) or (sell.bank[id] and L["bank"]))
-    rows[#rows + 1] = { L["Your mark"], mark or L["none"] }
+    local rule = ns.ItemRules and ns.ItemRules.Of(id)
+    rows[#rows + 1] = { L["Your rule"], rule and ns.ItemRules.Word(rule) or L["none"] }
     return rows, ok and kind or nil, ok and subkind or nil
 end
 

@@ -2093,7 +2093,8 @@ function V:MoveOpen()
     return open
 end
 
--- Cycle the item you are pointing at: no mark -> junk (always sold) -> kept (never sold) -> bank -> no mark.
+-- Cycle the item you are pointing at: no mark -> junk (always sold) -> kept (never sold) -> favourite (kept, and
+-- starred) -> bank -> no mark (ItemRules.lua).
 function V:MarkItem(id)
     if not self.active and not id then return end
     if not id then
@@ -2102,22 +2103,13 @@ function V:MarkItem(id)
         id = C_Container.GetContainerItemID(bag, slot)
         if not id then return end
     end
-    local sell = ns.db.sell
     local _, name = SellPrice(nil, id)
     name = name or ("item " .. id)
-    if sell.junk[id] then
-        sell.junk[id], sell.keep[id] = nil, true
-        say(L["%s: kept, never sold"]:format(name))
-    elseif sell.keep[id] then
-        sell.keep[id], sell.bank[id] = nil, true
-        say(L["%s: bank, deposited when you ask (never sold)"]:format(name))
-    elseif sell.bank[id] then
-        sell.bank[id] = nil
-        say(L["%s: no mark"]:format(name))
-    else
-        sell.junk[id] = true
-        say(L["%s: junk, sold with the rest"]:format(name))
-    end
+    local R = ns.ItemRules
+    local after = ({ junk = "keep", keep = "fav", fav = "bank" })[R.Of(id) or ""]
+    if not R.Of(id) then after = "junk" end
+    R.Set(id, nil)
+    say(R.Told(R.Set(id, after)):format(name))
 end
 
 -- Key bindings (Bindings.xml)

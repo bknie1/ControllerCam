@@ -441,6 +441,76 @@ function I.BankIds(live)
     return rec and rec.bank or {}
 end
 
+-- What the game's sort follows, and the empty slots left among the filled ones, read only: "right to left false,
+-- ...; bag 1 (Trade Goods): 12/16 filled, 2 empty before its last item; ...". Written to the debug notes before
+-- each sort and a moment after, to tell the game's own grouping (a bag set to one kind of item, a bag the sort
+-- leaves alone) from a sort that stopped short.
+function I.SortFacts()
+    local CC = C_Container
+    local function Ask(name, ...)
+        local fn = CC and CC[name]
+        if type(fn) ~= "function" then return "?" end
+        local ok, v = pcall(fn, ...)
+        if not ok or ns.IsSecret(v) then return "?" end
+        return tostring(v)
+    end
+    local parts = { ("right to left %s, loot left to right %s, backpack left out %s"):format(
+        Ask("GetSortBagsRightToLeft"), Ask("GetInsertItemsLeftToRight"), Ask("GetBackpackAutosortDisabled")) }
+    local flags = Enum and Enum.BagSlotFlags
+    for bag = 0, 5 do
+        local size = tonumber(Ask("GetContainerNumSlots", bag))
+        if size and size > 0 then
+            local used, last = 0, 0
+            for slot = 1, size do
+                if Ask("GetContainerItemID", bag, slot) ~= "nil" then used, last = used + 1, slot end
+            end
+            local set = {}
+            if bag > 0 and type(flags) == "table" then
+                for name, value in pairs(flags) do
+                    if Ask("GetBagSlotFlag", bag, value) == "true" then set[#set + 1] = name end
+                end
+                table.sort(set)
+            end
+            parts[#parts + 1] = ("bag %d%s: %d/%d filled, %d empty before its last item"):format(bag,
+                #set > 0 and (" (" .. table.concat(set, ", ") .. ")") or "", used, size, last - used)
+        end
+    end
+    return table.concat(parts, "; ")
+end
+
+-- The bags the game's sort leaves alone: "Ignore this bag: Cleanup" in a bag's own menu (Y on its icon). Their
+-- items stay where they are, empty slots and all, while the rest is sorted around them. { 0, 2 } (0: the backpack)
+function I.LeftOut()
+    local CC, out = C_Container, {}
+    local ok, v = pcall(CC.GetBackpackAutosortDisabled)
+    if ok and v == true then out[#out + 1] = 0 end
+    local flag = Enum and Enum.BagSlotFlags and Enum.BagSlotFlags.DisableAutoSort
+    if flag and CC.GetBagSlotFlag then
+        for bag = 1, 5 do
+            local okSize, size = pcall(CC.GetContainerNumSlots, bag)
+            local okFlag, on = pcall(CC.GetBagSlotFlag, bag, flag)
+            if okSize and type(size) == "number" and size > 0 and okFlag and on == true then out[#out + 1] = bag end
+        end
+    end
+    return out
+end
+
+-- Said after a sort while a bag is left out of it, so the gaps it leaves have a reason (once a session for the same
+-- bags: it may be on purpose)
+function I:SayLeftOut()
+    local out = I.LeftOut()
+    local key = table.concat(out, ",")
+    if #out == 0 or key == self.leftOutTold then
+        if #out == 0 then self.leftOutTold = nil end
+        return
+    end
+    self.leftOutTold = key
+    local names = {}
+    for _, bag in ipairs(out) do names[#names + 1] = bag == 0 and L["your backpack"] or L["bag %d"]:format(bag) end
+    ns.Say(L["The game leaves %s out of sorting, so its gaps stay. To sort it too: point at its icon in your bags, press Y and untick Ignore this bag: Cleanup."]
+        :format(table.concat(names, ", ")))
+end
+
 -- Sorts what the cursor points at. With the bank open: the bank, unless the cursor is in your bags (the
 -- controller's cursor does not always tell us where it is, so the bank is the default there); pressing again
 -- within a few seconds sorts your bags too. Says what it sorted.
@@ -458,8 +528,17 @@ function I:Sort()
         return true
     end
     self.bankSortedAt = nil
+    local okFacts, facts = pcall(I.SortFacts)
+    if okFacts then ns.Note("sort: before: %s", facts) end
     sort()
+    if C_Timer and C_Timer.After then
+        C_Timer.After(2, function()
+            local ok, after = pcall(I.SortFacts)
+            if ok then ns.Note("sort: after: %s", after) end
+        end)
+    end
     ns.Say(L["Bags sorted."])
+    pcall(self.SayLeftOut, self)
     return true
 end
 function ControllerCamHUD_Sort() ns.Protect(function() I:Sort() end)() end

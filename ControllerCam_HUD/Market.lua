@@ -1020,7 +1020,9 @@ end
 -- kind, the best potion of its kind you carry, what you chose to keep). Each of those says which and why.
 function M.Verdict(id, bound)
     local sell = ns.db.sell
-    if sell and sell.keep[id] then return Kept(L["you chose to keep it"]) end
+    if sell and sell.keep[id] then
+        return Kept(sell.fav and sell.fav[id] and L["you marked it as a favourite"] or L["you chose to keep it"])
+    end
     if sell and sell.junk[id] then return "vendor" end
     -- marked in the Market to sell at the auction house: so it is, whatever else could keep it
     if ns.db.ahSell and ns.db.ahSell[id] and not bound then
