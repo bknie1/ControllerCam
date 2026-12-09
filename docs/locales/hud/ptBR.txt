@@ -630,6 +630,8 @@ ninguém para perguntar
 Falar com os HUDs de outros jogadores
 o seu HUD e o deles trocam mensagens silenciosas para jogos e notícias de missões (nunca vistas no chat); desligado, nada é enviado nem lido
 as mensagens silenciosas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
+Mostrar-se à sua guilda no mapa
+ligado, os membros da sua guilda que também o ligaram veem você no mapa-múndi como um pequeno triângulo, e você os vê; nunca dentro de uma masmorra, uma raide ou um campo de batalha, e nada mais é enviado depois de desligado
 feito
 %s concluída
 Terminando %s.
@@ -1441,6 +1443,7 @@ com uma vara de pesca nas mãos: iniciar o jogo de pesca, ou guardá-lo e trazê
 Peixes
 Águas
 Apetrechos
+Guilda
 %d pegos, %d tipos, %d escaparam
 Mais pesado: %s, %s
 Nada pego ainda. Leve uma vara até a água.
@@ -1462,7 +1465,20 @@ Tipos encontrados aqui: %d
 Sua
 Ainda não é sua
 Usar esta isca
+Entrar no placar da sua guilda
 abrir ou fechar seu diário de pesca: cada tipo que você pegou, o mais pesado de cada um e suas melhores estrelas, o que você aprendeu sobre ele, as águas onde você pescou e as iscas do jogo de pesca
+O %s mais pesado de que sua guilda ouviu falar em %s agora é seu: %s (o de %s pesava %s).
+%s pescou %s, %s: o mais pesado de que sua guilda ouviu falar aqui.
+Esta semana
+%d pescadores, %d espécies
+Onde você está
+você
+Você não está em uma guilda. O placar é para os pescadores de uma guilda.
+Entre para compartilhar suas melhores capturas com sua guilda e ver as deles. Só sua guilda as ouve, e nada é enviado até você entrar.
+Nada ouvido da sua guilda ainda. Suas melhores capturas vão para sua guilda, e as deles chegam aqui.
+Ouvido de %d pescadores da sua guilda. Cada captura é como o próprio HUD deles diz.
+O placar de pesca da sua guilda
+ao entrar, suas melhores capturas vão discretamente para sua guilda, e as dos seus companheiros chegam à página Guilda do seu diário de pesca, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
 Voo
 pouso antecipado
 pouso no próximo ponto de voo
@@ -1590,6 +1606,8 @@ Arreio grosso
 uma vida a mais em cada partida
 num voo: iniciar o jogo de voo, ou levá-lo à grande altitude e de volta
 o jogo de voo: o placar de todas as partidas, seu ouro de voo e suas melhorias
+Jogo de voo: o placar da sua guilda
+ao entrar, uma partida que entra no seu placar vai discretamente para sua guilda, e as partidas dos seus companheiros entram no placar ao fim de um voo, ordenadas por rodadas vencidas, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
 Voos cinematográficos: a câmera gira ao seu redor
 no filme, a câmera gira devagar ao redor de você e da sua montaria, uma volta inteira em cerca de um minuto e meio, e volta para trás de você antes do pouso. Desligado: uma cena parada
 Offline
@@ -2415,7 +2433,6 @@ Maior lance
 Outro vendedor mais barato
 Seu lance
 Maior lance de
-você
 outra pessoa
 Vendeu. O dinheiro chega à sua caixa de correio, menos a taxa da casa; nada a fazer aqui.
 Outro vendedor pede %s, menos que seus %s, e os compradores levam primeiro o mais barato. Cancele e anuncie de novo abaixo do preço dele se valer perder o depósito; ou espere, e o seu vende quando os dele acabarem.

@@ -91,6 +91,34 @@ their own HUD. So:
 3. Flight scores and Field Guide races then cost little, because they are records on the same boards.
 4. Campfire games last, because they need the table messages and a new game.
 
+## Built: competing with the guild
+
+The user asked for guild play: fishing, the flight game and places on the map, each one opt-in, for the guild
+only, and joined with a press. All three are built on layer 1's guild helpers (`Comm.Gather`, `Comm.AnswerLater`,
+`Comm.Said`, `Comm.Pack`).
+
+- **Your guild's fishing board** (`ControllerCam_HUD_Fishing/FishShare.lua`, option `guildFish`, off).
+  - The fish journal has a fourth page, Guild. Before you join, the page says what joining sends, and A joins.
+  - Your own bests are kept whether you join or not: each kind's heaviest and best rated, by water and week.
+  - Joined, a new best goes to the guild in one message, at most once every 3 minutes.
+  - At login, and when you join, the HUD asks the guild for this week's board and your water's. Each HUD answers
+    after a random moment and leaves out what someone else has already said.
+  - A catch heavier than its kind allows, a rating off the HUD's scale or a date in the future is not taken.
+  - Every score reads "as their own HUD says".
+- **The flight game's guild board** (`ControllerCam_HUD_Flights/FlightShare.lua`, option `guildFlight`, off).
+  - `FlightGame.lua` is not changed: the share follows `G:Record`.
+  - Joined, a run that makes your board goes to the guild. Guildmates' runs come in through `G.TakeRuns`, so
+    they show on the board at a flight's end and in `/cchud flightscores`, ranked by rounds cleared.
+  - Only your own runs are ever sent. A run with more rounds, gold or deaths than a run can have is not taken.
+- **Guildmates on the world map** (`ControllerCam_HUD/GuildPins.lua`, option `guildMap`, off).
+  - Each guildmate is a triangle in their class colour with their name under it, laid on the world map's canvas.
+    The pins take no mouse and change nothing of the map's own.
+  - Group members are left to the game's own round marks.
+  - Your map, place and class go when you move, at most every 10 s, and every 60 s when you stand still.
+  - You see others only while you share. Going into an instance or turning it off sends "gone" once, and then
+    nothing more goes.
+  - The debug report counts what the game gave for your place: plain, secret, nothing or refused.
+
 ## Needs two players in the game
 
 - Do GUILD, WHISPER, SAY and YELL arrive? Run `/cchud comm ping <name>` both ways, then read "messages".
@@ -98,3 +126,9 @@ their own HUD. So:
 - Does anything arrive as secret in a dungeon, a battleground or a fight? (We send nothing there, but others
   may.)
 - Is any send refused, and with which answer (the report names the game's code)?
+- Guild boards: join `guildfish` and `guildflight` on two characters in one guild, land a catch and finish a run,
+  and check that each turns up on the other's Guild page and flight board within 3 minutes. Then log the second
+  character out and back in, and check that the login ask brings the board back.
+- Guild map: turn `guildmap` on for both, open the world map, and check that the triangle stands where the other
+  player is, on their own zone and on the continent map. Walk into a dungeon and check that the triangle goes.
+  Then read "guild map" in the debug report: are places ever secret outside instances?

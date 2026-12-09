@@ -228,7 +228,7 @@ Pump = function()
             table.remove(M.queue, 1)
             M.stats.dropped = M.stats.dropped + 1
             Log(("given up after %ds: %s %s"):format(M.STALE, m.channel, m.topic))
-        elseif held then
+        elseif held and not (held == "instance" and m.inside) then
             Bump(M.stats.held, held)
             M.heldFor = held
             Schedule(1)
@@ -272,7 +272,8 @@ M.waiting = {}                  -- what we sent to a group or the guild, waiting
 -- Send a body under a topic. channel: "PARTY", "RAID", "GUILD", "WHISPER" (with target), or "GROUP" (your raid or
 -- party, whichever you are in). opts.legacy: as version 0 ("topic:body"), for HUDs before this one. opts.replace:
 -- a key; a message still waiting under the same key (and channel) is dropped for this one (where you are now
--- replaces where you were).
+-- replaces where you were). opts.inside: it may go from inside an instance (never in a fight or a chat lockdown):
+-- the one word that says you have left the map, as you go in.
 -- Answers true when it is on its way (queued), false and why when it cannot go at all.
 function M.Send(topic, body, channel, target, opts)
     if ns.db and ns.db.comm == false then return false, "off" end
@@ -315,7 +316,7 @@ function M.Send(topic, body, channel, target, opts)
     for i, text in ipairs(pieces) do
         M.queue[#M.queue + 1] = { text = text, channel = channel, target = target, topic = topic, at = now, replace = replace,
             part = #pieces > 1 and i or nil, parts = #pieces > 1 and #pieces or nil,
-            echo = channel ~= "WHISPER" and i == 1 }
+            echo = channel ~= "WHISPER" and i == 1, inside = opts and opts.inside }
     end
     Pump()
     return true
@@ -408,6 +409,89 @@ function M.Sweep()
             if channel then Bump(M.stats.echo, channel .. " no copy back") end
         end
     end
+end
+
+---------------------------------------------------------------------------
+-- For games played with the guild (the fishing board, the flight game's board, places on the map)
+---------------------------------------------------------------------------
+-- A body is a kind (one letter) and pieces, "`" between them; a piece is fields, "~" between them. A field never
+-- holds either mark, nor "^" or a control character (Comm.Clean takes them out).
+M.SEP, M.FIELD = "`", "~"
+function M.Clean(v)
+    if v == nil or ns.IsSecret(v) then return "" end
+    return (tostring(v):gsub("[`~%^%c|]", ""))
+end
+function M.Pack(...)
+    local out = {}
+    for i = 1, select("#", ...) do out[i] = M.Clean((select(i, ...))) end
+    return table.concat(out, M.FIELD)
+end
+function M.Unpack(piece)
+    local out = {}
+    for field in (piece .. M.FIELD):gmatch("(.-)" .. M.FIELD) do out[#out + 1] = field end
+    return out
+end
+function M.Pieces(body)
+    local out = {}
+    for piece in body:gmatch("[^" .. M.SEP .. "]+") do out[#out + 1] = piece end
+    return out
+end
+
+-- Is this player on your ignore list? (the game's own list)
+function M.Ignored(name)
+    local F = C_FriendList
+    if not (name and F and F.IsIgnored) then return false end
+    local ok, yes = pcall(F.IsIgnored, name)
+    return ok and ns.Yes(yes)
+end
+
+-- Pieces for the guild wait and go together, at most once in `every` seconds (the first a little after the
+-- first piece); a piece under the same key replaces the one waiting. kind: the body's first letter.
+M.gathered = {}
+function M.Gather(topic, kind, key, piece, every)
+    local g = M.gathered[topic .. kind]
+    if not g then
+        g = { list = {}, at = -1e9 }
+        M.gathered[topic .. kind] = g
+    end
+    for i = #g.list, 1, -1 do
+        if g.list[i].key == key then table.remove(g.list, i) end
+    end
+    g.list[#g.list + 1] = { key = key, piece = piece }
+    while #g.list > 12 do table.remove(g.list, 1) end
+    if g.soon then return end
+    g.soon = true
+    C_Timer.After(math.max(20, (every or 180) - (Now() - g.at)), function()
+        g.soon = false
+        local pieces = {}
+        for _, p in ipairs(g.list) do pieces[#pieces + 1] = p.piece end
+        g.list = {}
+        if #pieces > 0 and M.Send(topic, kind .. table.concat(pieces, M.SEP), "GUILD") then g.at = Now() end
+    end)
+end
+function M.Waiting(topic, kind)
+    local g = M.gathered[topic .. kind]
+    return g and #g.list or 0
+end
+
+-- An answer to a question asked of many: it waits a random moment (M.ANSWER_WAIT), and what someone else said
+-- in the meantime is left out, so the first answer stops the rest repeating it. items: { key =, piece = }; said:
+-- M.Said(topic, key) for every piece heard, by whoever.
+M.ANSWER_WAIT = { 1, 6 }
+M.said = {}
+function M.Said(topic, key) M.said[topic .. "|" .. key] = Now() end
+function M.AnswerLater(topic, kind, channel, target, items)
+    if #items == 0 then return end
+    local asked = Now()
+    local lo, hi = M.ANSWER_WAIT[1], M.ANSWER_WAIT[2]
+    C_Timer.After(lo + (M.random or math.random)() * (hi - lo), function()
+        local pieces = {}
+        for _, it in ipairs(items) do
+            local at = M.said[topic .. "|" .. it.key]
+            if not (at and at >= asked) then pieces[#pieces + 1] = it.piece end
+        end
+        if #pieces > 0 then M.Send(topic, kind .. table.concat(pieces, M.SEP), channel, target) end
+    end)
 end
 
 ---------------------------------------------------------------------------

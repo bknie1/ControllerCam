@@ -630,6 +630,8 @@ nessuno a cui chiedere
 Parla con gli HUD degli altri giocatori
 il tuo HUD e il loro si scambiano messaggi silenziosi per i giochi e le notizie delle missioni (mai visibili in chat); disattivato, non si invia né si legge nulla
 i messaggi silenziosi tra HUD: cosa è stato inviato e ricevuto, e una prova con un altro giocatore
+Mostrati alla tua gilda sulla mappa
+attivo, i membri della tua gilda che lo hanno attivo anche loro ti vedono sulla mappa del mondo come un piccolo triangolo, e tu vedi loro; mai dentro un dungeon, un'incursione o un campo di battaglia, e una volta spento non viene inviato più nulla
 fatto
 %s completata
 Sto finendo %s.
@@ -1441,6 +1443,7 @@ con una canna da pesca in mano: avvia il gioco di pesca, o mettilo via e riprend
 Pesci
 Acque
 Attrezzatura
+Gilda
 %d presi, %d tipi, %d scappati
 Il più pesante: %s, %s
 Ancora niente. Porta una canna all'acqua.
@@ -1462,7 +1465,20 @@ Tipi trovati qui: %d
 Tua
 Non ancora tua
 Usa questa esca
+Unisciti alla classifica della tua gilda
 apri o chiudi il tuo diario di pesca: ogni tipo che hai preso, il più pesante di ciascuno e le sue stelle migliori, ciò che ne hai imparato, le acque in cui hai pescato e le esche del gioco di pesca
+Il %s più pesante di cui la tua gilda abbia sentito parlare a %s ora è tuo: %s (quello di %s pesava %s).
+%s ha pescato %s, %s: il più pesante di cui la tua gilda abbia sentito parlare qui.
+Questa settimana
+%d pescatori, %d specie
+Dove sei
+tu
+Non sei in una gilda. La classifica è per i pescatori di una gilda.
+Unisciti per condividere le tue catture migliori con la tua gilda e vedere le loro. Solo la tua gilda le sente, e nulla viene inviato finché non ti unisci.
+Ancora nulla dalla tua gilda. Le tue catture migliori vanno alla tua gilda, e le loro arrivano qui.
+Sentito da %d pescatori della tua gilda. Ogni cattura è come la riporta il loro HUD.
+La classifica di pesca della tua gilda
+unito, le tue catture migliori vanno in silenzio alla tua gilda, e quelle dei tuoi compagni arrivano alla pagina Gilda del tuo diario di pesca, ognuna come la riporta il loro HUD; spento, nulla viene inviato o letto
 Volo
 atterraggio anticipato
 atterraggio al prossimo punto di volo
@@ -1590,6 +1606,8 @@ Imbracatura spessa
 una vita in più a ogni partita
 in volo: avvia il gioco di volo, o portalo in alta quota e ritorno
 il gioco di volo: la classifica di tutte le partite, il tuo oro di volo e i tuoi potenziamenti
+Gioco di volo: la classifica della tua gilda
+unito, una partita che entra nella tua classifica va in silenzio alla tua gilda, e le partite dei tuoi compagni si aggiungono alla classifica alla fine di un volo, ordinate per round superati, ognuna come la riporta il loro HUD; spento, nulla viene inviato o letto
 Voli cinematografici: la telecamera ti gira intorno
 durante il film la telecamera gira lentamente intorno a te e alla tua cavalcatura, un giro completo in circa un minuto e mezzo, e torna alle tue spalle prima dell'atterraggio. Disattivato: un'inquadratura fissa
 Offline
@@ -2415,7 +2433,6 @@ Offerta più alta
 Altro venditore più economico
 La tua offerta
 Miglior offerente
-tu
 qualcun altro
 Venduta. Il denaro arriva nella tua cassetta, meno la quota della casa d'aste; qui non c'è niente da fare.
 Un altro venditore chiede %s, meno dei tuoi %s, e i compratori prendono prima il più economico. Annulla e rimettila sotto il suo prezzo se vale la cauzione persa; oppure aspetta, e la tua si venderà quando le sue saranno vendute.

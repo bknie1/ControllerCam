@@ -630,6 +630,8 @@ niemand zu fragen
 Mit den HUDs anderer Spieler sprechen
 Euer HUD und ihres tauschen stille Nachrichten für Spiele und Questneuigkeiten aus (nie im Chat zu sehen); aus, wird nichts gesendet oder gelesen
 die stillen Nachrichten zwischen HUDs: was gesendet und gehört wurde, und ein Test mit einem anderen Spieler
+Zeig dich deiner Gilde auf der Karte
+an: Gildenmitglieder, die es auch anhaben, sehen dich auf ihrer Weltkarte als kleines Dreieck, und du siehst sie; nie in einem Dungeon, einem Schlachtzug oder einem Schlachtfeld, und sobald es aus ist, geht nichts mehr hinaus
 erledigt
 %s abgeschlossen
 Schließe %s ab.
@@ -1441,6 +1443,7 @@ mit einer Angelrute in der Hand: das Angelspiel starten, oder es weglegen und zu
 Fische
 Gewässer
 Angelzeug
+Gilde
 %d gefangen, %d Arten, %d entkommen
 Schwerster: %s, %s
 Noch nichts gefangen. Nimm eine Angel mit ans Wasser.
@@ -1462,7 +1465,20 @@ Hier gefundene Arten: %d
 Gehört dir
 Noch nicht deiner
 Diesen Köder nehmen
+Der Bestenliste deiner Gilde beitreten
 dein Angeltagebuch öffnen oder schließen: jede Art, die du gefangen hast, dein schwerster Fang von jeder und seine besten Sterne, was du über sie erfahren hast, die Gewässer, in denen du geangelt hast, und die Köder des Angelspiels
+Der schwerste %s, von dem deine Gilde in %s gehört hat, ist jetzt deiner: %s (der von %s wog %s).
+%s hat %s gefangen, %s: der schwerste, von dem deine Gilde hier gehört hat.
+Diese Woche
+%d Angler, %d Arten
+Wo du bist
+du
+Du bist in keiner Gilde. Die Bestenliste ist für die Angler einer Gilde.
+Tritt bei, um deine besten Fänge mit deiner Gilde zu teilen und ihre zu sehen. Nur deine Gilde hört davon, und bevor du beitrittst, geht nichts hinaus.
+Noch nichts von deiner Gilde gehört. Deine besten Fänge gehen an deine Gilde, und ihre kommen hierher.
+Von %d Anglern deiner Gilde gehört. Jeder Fang ist so, wie ihr eigenes HUD ihn meldet.
+Die Angel-Bestenliste deiner Gilde
+beigetreten: deine besten Fänge gehen still an deine Gilde, und die deiner Gildenmitglieder kommen auf die Seite Gilde in deinem Angeltagebuch, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
 Flug
 Landung vorzeitig
 Landung am nächsten Flugpunkt
@@ -1590,6 +1606,8 @@ Dickes Geschirr
 ein Leben mehr pro Durchgang
 auf einem Flug: das Flugspiel starten, oder es in große Höhe bringen und zurück
 das Flugspiel: die Bestenliste aller Läufe, dein Fluggold und deine Verbesserungen
+Flugspiel: die Bestenliste deiner Gilde
+beigetreten: ein Flug, der es auf deine Bestenliste schafft, geht still an deine Gilde, und die Flüge deiner Gildenmitglieder kommen am Ende eines Flugs mit auf die Liste, nach geschafften Runden geordnet, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
 Filmische Flüge: die Kamera kreist um dich
 im Film kreist die Kamera langsam um dich und dein Reittier, eine ganze Runde in etwa anderthalb Minuten, und kommt vor der Landung wieder hinter dich. Aus: eine ruhige Einstellung
 Offline
@@ -2415,7 +2433,6 @@ Höchstgebot
 Günstigster anderer Verkäufer
 Dein Gebot
 Höchstbietender
-du
 jemand anderes
 Verkauft. Das Geld kommt in deinen Briefkasten, abzüglich des Anteils des Auktionshauses; hier ist nichts zu tun.
 Ein anderer Verkäufer verlangt %s, weniger als deine %s, und Käufer nehmen zuerst das Günstigste. Brich ab und stelle es unter seinem Preis neu ein, wenn das den verlorenen Einsatz wert ist; oder warte, dann verkaufen sich deine, sobald seine weg sind.

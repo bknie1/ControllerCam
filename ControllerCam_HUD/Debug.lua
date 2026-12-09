@@ -715,7 +715,7 @@ D.SECTIONS = {
     { "rest", Resting },
     { "fishing", function()
         local out = {}
-        for _, part in ipairs({ ns.Fishing, ns.FishLog, ns.FishPanel, ns.FishGame }) do
+        for _, part in ipairs({ ns.Fishing, ns.FishLog, ns.FishPanel, ns.FishGame, ns.FishShare }) do
             if part and part.Describe then out[#out + 1] = part.Describe() end
         end
         return out
@@ -723,9 +723,10 @@ D.SECTIONS = {
     { "quests", function() return ns.Quests and ns.Quests.Describe and { ns.Quests.Describe() } or {} end },
     { "shared quests", function() return ns.QuestShared and { ns.QuestShared.Describe() } or {} end },
     { "messages", function() return ns.Comm and ns.Comm.Describe() or {} end },
+    { "guild map", function() return ns.GuildPins and { ns.GuildPins.Describe() } or {} end },
     { "travel", function()
         local out = {}
-        for _, part in ipairs({ ns.Flights, ns.FlightGame, ns.Ride, ns.Hydrate }) do
+        for _, part in ipairs({ ns.Flights, ns.FlightGame, ns.Ride, ns.Hydrate, ns.FlightShare }) do
             if part and part.Describe then out[#out + 1] = part.Describe() end
         end
         return out
