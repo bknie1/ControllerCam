@@ -2,7 +2,8 @@
 -- The four suits are four factions, in two colours as red and black are elsewhere: the Horde and the Goblins red,
 -- the Alliance and the Scourge blue, each with its own mark (the Horde's and the Alliance's are the game's own
 -- emblems). The same factions, colours and card face are meant for the trading card game to come: its cards will
--- be drawn on K.NewFace with their art and numbers, in their faction's colour.
+-- be drawn on K.NewFace with their art and numbers, in their faction's colour; the card duel's cards are drawn on
+-- K.NewPlayCard, which is where those cards go next.
 -- A card of the deck is two letters: its rank (23456789TJQKA) and its suit (h a g s): "Ah" is the Ace of the
 -- Horde. A deck is put in order from a key (Table.lua: T.Order), so every HUD at a table can check the deal.
 
@@ -117,6 +118,78 @@ function K.Paint(c, card, back)
         c:Show()
     else
         c.card = nil
+        c:Hide()
+    end
+end
+
+---------------------------------------------------------------------------
+-- The trading card face (the card duel, Duel.lua): a frame in the card's colour (its class's, or grey), its cost
+-- in the corner, its name, its art (the game's own icon) and what it does. K.NewPlayCard(parent, width, height),
+-- then K.PaintPlay(card, { name, cost, text, icon, colour }) (or K.PaintPlay(card, nil, true) for its back, nil
+-- for none)
+---------------------------------------------------------------------------
+K.GREY = { 0.55, 0.52, 0.46 }
+
+function K.NewPlayCard(parent, w, h)
+    local c = CreateFrame("Frame", nil, parent)
+    c:SetSize(w, h)
+    c.edge = c:CreateTexture(nil, "BACKGROUND")
+    c.edge:SetAllPoints(c)
+    c.face = c:CreateTexture(nil, "BORDER")
+    c.face:SetPoint("TOPLEFT", c, "TOPLEFT", 3, -3)
+    c.face:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -3, 3)
+    c.gem = c:CreateTexture(nil, "ARTWORK")
+    c.gem:SetSize(17, 17)
+    c.gem:SetPoint("TOPLEFT", c, "TOPLEFT", 4, -4)
+    c.gem:SetColorTexture(0.12, 0.28, 0.62, 1)
+    c.cost = ns.FontString(c, 12, "CENTER")
+    c.cost:SetPoint("CENTER", c.gem, "CENTER", 0, 0)
+    c.name = ns.FontString(c, 9, "LEFT")
+    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", 24, -5)
+    c.name:SetWidth(w - 28)
+    c.name:SetTextColor(0.16, 0.1, 0.05)
+    c.art = c:CreateTexture(nil, "ARTWORK")
+    c.art:SetSize(w * 0.46, w * 0.46)
+    c.art:SetPoint("TOP", c, "TOP", 0, -h * 0.2)
+    c.art:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    c.text = ns.FontString(c, 8, "CENTER")
+    c.text:SetPoint("TOP", c.art, "BOTTOM", 0, -4)
+    c.text:SetWidth(w - 10)
+    c.text:SetTextColor(0.16, 0.1, 0.05)
+    if c.text.SetWordWrap then c.text:SetWordWrap(true) end
+    c.w, c.h = w, h
+    c:Hide()
+    return c
+end
+
+function K.PaintPlay(c, info, back)
+    if info then
+        local col = info.colour or K.GREY
+        c.edge:SetColorTexture(col[1], col[2], col[3], 1)
+        c.face:SetColorTexture(0.96, 0.93, 0.86, 1)
+        c.gem:Show()
+        c.cost:SetText(tostring(info.cost or 0))
+        c.name:SetText(info.name or "")
+        c.art:SetTexture(info.icon)
+        c.art:SetVertexColor(1, 1, 1)
+        c.art:Show()
+        c.text:SetText(info.text or "")
+        c.info = info
+        c:Show()
+    elseif back then
+        c.edge:SetColorTexture(0.55, 0.4, 0.18, 1)
+        c.face:SetColorTexture(0.28, 0.1, 0.08, 1)
+        c.gem:Hide()
+        c.cost:SetText("")
+        c.name:SetText("")
+        c.text:SetText("")
+        c.art:SetTexture(ns.media.runes)
+        c.art:SetVertexColor(0.86, 0.66, 0.3)
+        c.art:Show()
+        c.info = nil
+        c:Show()
+    else
+        c.info = nil
         c:Hide()
     end
 end

@@ -173,7 +173,7 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 | `ControllerCam_HUD_Stories` (your character's wider voice, thoughts on each place, and the tales they recall; see docs/narrative) | Stories, and a Voice_ and a Tales_ file for each people, Tales_World, Tales_Horde, Tales_Alliance, and the tales of each zone in Tales_Kalimdor and Tales_Eastern: only the files that match your character keep their lines in memory | not measured yet | `stories` | ControllerCam_HUD, ControllerCam_HUD_Narrative (told on its stage, in the commentary's voice) |
 | `ControllerCam_HUD_Campfire` | Campfire | 105 KB | `campScene` | ControllerCam_HUD |
 | `ControllerCam_HUD_Flights` (flight bar, flight game, flight film) | Flights, FlightGame, Ride | 224 KB | `flights`, `flightScene`, `flightGame` | ControllerCam_HUD, ControllerCam_HUD_Campfire (the flight film uses the camp fire's) |
-| `ControllerCam_HUD_Cards` (card games at your party's table: poker; the table itself is core's Table.lua) | Cards, Poker, PokerWindow | not measured yet | `cardTable` | ControllerCam_HUD |
+| `ControllerCam_HUD_Cards` (card games at your party's table: poker and the card duel; the table itself is core's Table.lua) | Cards, Poker, PokerWindow, Duel, DuelWindow | not measured yet | `cardTable` | ControllerCam_HUD |
 | `ControllerCam_HUD_Maps` (dungeon maps laid over the world map's picture; Santiago Reyes's maps in `Media/Maps`, 19 MB, see its CREDITS.md) | MapData, DungeonMaps | not measured yet | `dungeonMaps` | ControllerCam_HUD |
 
 **Changes from the plan:**

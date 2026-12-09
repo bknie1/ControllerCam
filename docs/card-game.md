@@ -111,9 +111,53 @@ Two cards per class, bound to you: never lost, never traded. They are the HUD's 
 - The rules run on both HUDs, and each checks the other's moves as they come. A move the rules do not allow is
   refused, and the match says so.
 
+## Built: the first version (2026-12-09)
+
+`ControllerCam_HUD_Cards/Duel.lua` (the rules and the table game) and `DuelWindow.lua` (`/cchud duel`, or its key
+binding). It is under the same switch as poker, now named "Card games with your party".
+
+- **Decks and cards.** Each player has their starter deck: 4 Strikes, 4 Guards and the two class cards in the table
+  above. A class without its own cards gets a Strike and a Guard. Class cards show the game's own spell name and
+  icon, so the names come in the player's language.
+- **Rules as built**, with the open points decided:
+  - 40-health Strongholds, 3 energy, a hand of 5. The attacker draws to 6 on their first turn.
+  - Cards left in hand stay there, and each turn draws up to 5.
+  - Block lasts until the start of its owner's next turn.
+  - Banner costs: Seal and Renew 1, Stoneskin Totem 1, Call Pet and Rejuvenation 2.
+  - Backstab can only be played as the turn's first card.
+  - Life Tap can't be played at 3 health or less.
+  - Healing stops at 40.
+  - The druid's "Shapeshift" is Bear Form.
+- **Who defends first** is a fair roll: both players' salts decide it, and neither can steer it.
+- **Turns.** A turn not taken in 45 s ends by itself, and two in a row by the same player give the match up. Leaving
+  the table during a match also gives it up. After 40 turns the higher Stronghold wins.
+- **Hidden hands, as the table section above planned:**
+  - Each HUD keeps its own deck.
+  - Every HUD plays the same rules on the public log of plays, so the numbers are the same on both screens and no
+    HUD can change them.
+  - Both sealed decks are shown at the end, and each HUD checks every play against the hand it came from. A test has
+    a changed HUD play a card off its draw pile, and the other HUD catches it.
+- **The window:**
+  - The other player's side runs across the top and yours above your hand. The card just played and its numbers
+    are in the middle.
+  - Left and right pick a card, A plays it, X ends your turn, Y leaves, and B closes the window.
+  - With a mouse, click a card to pick it and click it again to play it.
+  - A card that can't be played is dimmed, and the reason shows above your hand.
+- **The card face** is `K.NewPlayCard` in `Cards.lua`: cost, name, the game's icon, and what the card does, framed in
+  the class's colour, or grey for a starter card. Cards earned later will use the same face.
+- **First play-test, by a bot that plays every card it can:**
+  - Matches ran 15 to 40 turns across five class pairs, and Rogue against Priest reached the 40-turn cap.
+  - Real players who press their attacks should finish sooner. If matches drag, the first things to change are a
+    lower Stronghold (30) or Guard at 3 block.
+- **Not yet seen in the game:**
+  - the window and the card faces;
+  - the spell icons;
+  - clicking cards with the mouse;
+  - two real players' HUDs.
+
 ## Roadmap
 
-1. **First version:** starter decks only (the 8 starter cards and 2 class cards). Two players at a table, turns,
+1. **First version (built 2026-12-09):** starter decks only (the 8 starter cards and 2 class cards). Two players at a table, turns,
    energy, attack and block, and the Stronghold. This proves the rules and the hidden-hand protocol.
 2. **Banners and exhaust,** with a first set of about 20 creature cards to draft from, before cards drop in the world.
 3. **Drops from the bestiary tiers,** a collection page, and the draft.

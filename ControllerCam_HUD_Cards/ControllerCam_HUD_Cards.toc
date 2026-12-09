@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: ControllerCam HUD: Cards
-## Notes: Card games at your party's table: poker (Texas Hold'em, for chips, never gold). Loaded only while it is switched on in the HUD's options.
+## Notes: Card games at your party's table: poker (Texas Hold'em, for chips, never gold) and the card duel. Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
 ## Version: 1.6.19
 ## X-License: MIT
@@ -12,3 +12,5 @@
 Cards.lua
 Poker.lua
 PokerWindow.lua
+Duel.lua
+DuelWindow.lua

@@ -727,6 +727,7 @@ D.SECTIONS = {
     { "table games", function()
         local out = { ns.Table and ns.Table.Describe() or nil }
         if ns.Poker then out[#out + 1] = ns.Poker.Describe() end
+        if ns.Duel then out[#out + 1] = ns.Duel.Describe() end
         return out
     end },
     { "travel", function()

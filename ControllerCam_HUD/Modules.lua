@@ -73,8 +73,8 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
-    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker" },
-      bindings = { "ControllerCamHUD_Poker" } },
+    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker", "duel" },
+      bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Duel" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -305,8 +305,8 @@ ns.RegisterSetting({
 
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
-    label = "Poker with your party",
-    tip = "a poker table for your party (Texas Hold'em, for chips, never gold): open it with /cchud poker or its key binding, and your party is told; each player sits down with a press. Everyone adds a sealed number to each deal, and every HUD checks the cards when the hand ends",
+    label = "Card games with your party",
+    tip = "poker (Texas Hold'em, for chips, never gold) and the card duel, at a table for your party: open one with /cchud poker or /cchud duel (or their key bindings), and your party is told; each player sits down with a press. Sealed numbers shuffle the cards, and every HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({

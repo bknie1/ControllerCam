@@ -76,8 +76,8 @@ Gioco di volo: facile
 i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
-Poker con il tuo gruppo
-un tavolo da poker per il tuo gruppo (Texas Hold'em, a fiches, mai con l'oro): aprilo con /cchud poker o la sua scorciatoia, e il tuo gruppo viene avvisato; ognuno si siede con una pressione. Tutti aggiungono un numero sigillato a ogni distribuzione, e ogni HUD controlla le carte alla fine della mano
+Giochi di carte con il tuo gruppo
+il poker (Texas Hold'em, a fiches, mai con l'oro) e il duello di carte, a un tavolo per il tuo gruppo: aprine uno con /cchud poker o /cchud duel (o le loro scorciatoie), e il tuo gruppo viene avvisato; ognuno si siede con una pressione. Numeri sigillati mescolano le carte, e ogni HUD li controlla alla fine della partita
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1333,6 +1333,59 @@ Mano %d: la distribuzione non corrispondeva ai numeri sigillati
 Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 apre o chiude il tavolo da poker: Texas Hold'em con il tuo gruppo, a fiches (mai con l'oro). Apri un tavolo e il tuo gruppo viene avvisato; ognuno si siede con una pressione
+Colpo
+Guardia
+%d di attacco, o %d contro una roccaforte a %d o meno
+%d di attacco, attraverso %d del suo blocco
+%d di attacco; solo come prima carta del tuo turno
+%d di blocco, e il suo prossimo attacco fa %d in meno
+Resta in gioco: ogni carta d'attacco che giochi fa %d in più
+Resta in gioco: ogni carta di blocco che giochi dà %d in più
+Resta in gioco: la tua roccaforte si ripara di %d all'inizio di ogni tuo turno
+Resta in gioco: %d di attacco all'inizio di ogni tuo turno
+La tua roccaforte perde %d; ottieni %d di energia
+La prossima carta che giochi in questo turno dà anche il suo attacco come blocco e il suo blocco come attacco
+%d di attacco
+%d di blocco
+Una volta per partita
+Le giocate del duello di carte %d non corrispondono ai mazzi sigillati: un HUD ha giocato una carta che non aveva.
+Le giocate del duello di carte %d violano le sue regole: l'HUD di chi ospita ha lasciato passare una carta che non doveva.
+Tocca a te nel duello di carte.
+%s ha aperto un tavolo per un duello di carte per il tuo gruppo. Apri il duello di carte (/cchud duel) per sederti.
+Gioca %s
+Termina il turno
+Gioca di nuovo
+Inizia la partita
+Arrenditi ed esci
+Duello di carte
+Tocca a te: %d di energia, %d s
+Turno di %s, %d s
+Energia insufficiente per questa carta.
+Chi difende non gioca attacchi nel primo turno.
+Solo come prima carta del tuo turno.
+La tua roccaforte è troppo bassa per questa carta.
+Roccaforte %d
+Blocco %d
+Energia %d su %d
+Mano %d, mazzo da pescare %d, scarti %d
+In gioco: %s
+Il duello di carte si gioca con il tuo gruppo. Unisciti a un gruppo, poi apri qui un tavolo.
+Nessun tavolo da duello è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e il primo che si siede gioca contro di te.
+A inizia la partita.
+In attesa che %s inizi la partita.
+Sigillo i due mazzi.
+Difendi per primo: niente attacchi in questo turno.
+%s difende per primo: niente attacchi in questo turno.
+La partita finisce in parità.
+%s vince: %s si è arreso.
+%s vince la partita.
+Tavolo di %s
+partita %d, turno %d
+%s gioca %s
+Partita %d: ogni giocata corrispondeva ai mazzi sigillati
+Partita %d: le giocate non corrispondevano ai mazzi sigillati
+Scegli una carta
+apre o chiude il duello di carte: due giocatori del tuo gruppo, ognuno con un mazzo di dieci carte, cercano a turno di abbattere la roccaforte dell'altro. Apri un tavolo e il tuo gruppo viene avvisato; il primo che si siede gioca contro di te
 In alto
 In basso
 N
@@ -2422,7 +2475,6 @@ Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
 Gioca
 Case
-Gioca di nuovo
 Usa la put
 Chiudi la lezione
 Suona la campanella

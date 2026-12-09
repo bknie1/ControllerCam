@@ -76,8 +76,8 @@ Jeu de vol : facile
 les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucun meilleur score n'est conservé. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et votre meilleur score sur chaque trajet est conservé
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
-Poker avec ton groupe
-une table de poker pour ton groupe (Texas Hold'em, avec des jetons, jamais d'or) : ouvre-la avec /cchud poker ou son raccourci, et ton groupe est prévenu ; chacun s'assoit d'une pression. Chacun ajoute un nombre scellé à chaque donne, et chaque HUD vérifie les cartes à la fin de la main
+Jeux de cartes avec ton groupe
+le poker (Texas Hold'em, avec des jetons, jamais d'or) et le duel de cartes, à une table pour ton groupe : ouvre-en une avec /cchud poker ou /cchud duel (ou leurs raccourcis), et ton groupe est prévenu ; chacun s'assoit d'une pression. Des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1333,6 +1333,59 @@ Main %d : la donne ne correspondait pas aux nombres scellés
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 ouvre ou ferme la table de poker : Texas Hold'em avec ton groupe, avec des jetons (jamais d'or). Ouvre une table et ton groupe est prévenu ; chacun s'assoit d'une pression
+Frappe
+Garde
+%d d'attaque, ou %d contre une forteresse à %d ou moins
+%d d'attaque, à travers %d de son blocage
+%d d'attaque ; seulement comme première carte de ton tour
+%d de blocage, et sa prochaine attaque fait %d de moins
+Reste en jeu : chaque carte d'attaque que tu joues fait %d de plus
+Reste en jeu : chaque carte de blocage que tu joues donne %d de plus
+Reste en jeu : ta forteresse se répare de %d au début de chacun de tes tours
+Reste en jeu : %d d'attaque au début de chacun de tes tours
+Ta forteresse perd %d ; tu gagnes %d d'énergie
+La prochaine carte que tu joues ce tour donne aussi son attaque en blocage et son blocage en attaque
+%d d'attaque
+%d de blocage
+Une fois par partie
+Les coups du duel de cartes %d ne correspondent pas aux decks scellés : un HUD a joué une carte qu'il n'avait pas.
+Les coups du duel de cartes %d enfreignent ses règles : le HUD de l'hôte a laissé passer une carte qu'il n'aurait pas dû.
+C'est ton tour au duel de cartes.
+%s a ouvert une table de duel de cartes pour ton groupe. Ouvre le duel de cartes (/cchud duel) pour t'asseoir.
+Jouer %s
+Finir ton tour
+Rejouer
+Commencer la partie
+Abandonner et partir
+Duel de cartes
+À toi : %d d'énergie, %d s
+Au tour de %s, %d s
+Pas assez d'énergie pour cette carte.
+Le défenseur ne joue aucune attaque au premier tour.
+Seulement comme première carte de ton tour.
+Ta forteresse est trop faible pour cette carte.
+Forteresse %d
+Blocage %d
+Énergie %d sur %d
+Main %d, pioche %d, défausse %d
+En jeu : %s
+Le duel de cartes se joue avec ton groupe. Rejoins un groupe, puis ouvre une table ici.
+Aucune table de duel n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et le premier qui s'assoit joue contre toi.
+A commence la partie.
+En attente que %s commence la partie.
+Les deux decks sont scellés.
+Tu défends en premier : aucune attaque ce tour.
+%s défend en premier : aucune attaque ce tour.
+La partie se termine à égalité.
+%s gagne : %s a abandonné.
+%s gagne la partie.
+Table de %s
+partie %d, tour %d
+%s joue %s
+Partie %d : chaque coup correspondait aux decks scellés
+Partie %d : les coups ne correspondaient pas aux decks scellés
+Choisir une carte
+ouvre ou ferme le duel de cartes : deux joueurs de ton groupe, chacun avec un deck de dix cartes, tentent tour à tour d'abattre la forteresse de l'autre. Ouvre une table et ton groupe est prévenu ; le premier qui s'assoit joue contre toi
 En haut
 En bas
 N
@@ -2422,7 +2475,6 @@ Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
 Jouer
 Maisons
-Rejouer
 Exercer le put
 Clôturer la leçon
 Sonner la cloche

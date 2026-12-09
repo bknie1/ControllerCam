@@ -67,4 +67,7 @@
 	<Binding name="CCHUD_POKER" category="ADDONS">
 		ControllerCamHUD_Poker()
 	</Binding>
+	<Binding name="CCHUD_DUEL" category="ADDONS">
+		ControllerCamHUD_Duel()
+	</Binding>
 </Bindings>
