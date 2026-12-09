@@ -625,6 +625,11 @@ Poche munizioni vicino a un venditore (cacciatore)
 quando ti restano poche frecce o pochi proiettili, avvicinarti a un mercante che li vende lo dice nella parte alta dello schermo: chi, a che distanza e quanti te ne restano. Impara mentre giochi: un mercante è noto una volta aperto, o dalla riga sotto il nome (arcaio, armaiolo). Mai in combattimento
 Poche munizioni sotto
 quante frecce o quanti proiettili contano come pochi: con meno di questi nelle borse, ti viene indicato un mercante vicino che li vende
+Agli HUD che possono sentirti è stato chiesto di rispondere: %s.
+nessuno a cui chiedere
+Parla con gli HUD degli altri giocatori
+il tuo HUD e il loro si scambiano messaggi silenziosi per i giochi e le notizie delle missioni (mai visibili in chat); disattivato, non si invia né si legge nulla
+i messaggi silenziosi tra HUD: cosa è stato inviato e ricevuto, e una prova con un altro giocatore
 fatto
 %s completata
 Sto finendo %s.

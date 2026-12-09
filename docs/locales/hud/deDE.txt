@@ -625,6 +625,11 @@ Wenig Munition in der Nähe eines Händlers (Jäger)
 wenn dir Pfeile oder Kugeln ausgehen und du einem Händler nahe kommst, der sie verkauft, steht es oben auf dem Bildschirm: wer, wie weit und wie viele du noch hast. Du bringst es ihm beim Spielen bei: Ein Händler ist bekannt, sobald du ihn einmal geöffnet hast, oder an der Zeile unter seinem Namen (Bogner, Büchsenmacher). Nie im Kampf
 Wenig Munition unter
 ab wann Pfeile oder Kugeln knapp sind: hast du weniger als das in den Taschen, wird auf einen Händler in deiner Nähe hingewiesen, der sie verkauft
+Die HUDs, die Euch hören können, wurden um Antwort gebeten: %s.
+niemand zu fragen
+Mit den HUDs anderer Spieler sprechen
+Euer HUD und ihres tauschen stille Nachrichten für Spiele und Questneuigkeiten aus (nie im Chat zu sehen); aus, wird nichts gesendet oder gelesen
+die stillen Nachrichten zwischen HUDs: was gesendet und gehört wurde, und ein Test mit einem anderen Spieler
 erledigt
 %s abgeschlossen
 Schließe %s ab.

@@ -625,6 +625,11 @@ Peu de munitions près d'un vendeur (chasseur)
 quand il vous reste peu de flèches ou de balles, approcher d'un marchand qui en vend l'annonce en haut de l'écran : qui, à quelle distance et combien il vous en reste. Il apprend en jouant : un marchand est connu une fois ouvert, ou par la ligne sous son nom (fabricant d'arcs, arquebusier). Jamais en combat
 Peu de munitions en dessous de
 combien de flèches ou de balles comptent comme peu : avec moins que cela dans vos sacs, un marchand proche qui en vend vous est signalé
+Les HUD qui peuvent vous entendre ont été invités à répondre : %s.
+personne à qui demander
+Parler aux HUD des autres joueurs
+votre HUD et le leur s'échangent des messages discrets pour les jeux et les nouvelles de quêtes (jamais visibles dans la discussion) ; désactivé, rien n'est envoyé ni lu
+les messages discrets entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
 fait
 %s terminée
 Je termine %s.

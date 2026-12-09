@@ -625,6 +625,11 @@ Poca munición cerca de un vendedor (cazador)
 cuando te quedan pocas flechas o balas, al acercarte a un mercader que las vende se dice en la parte alta de la pantalla: quién, a qué distancia y cuántas te quedan. Aprende mientras juegas: se conoce a un mercader cuando ya lo has abierto o por la línea bajo su nombre (arquero, armero). Nunca en combate
 Poca munición por debajo de
 cuántas flechas o balas se consideran pocas: con menos que esto en las bolsas, se señala a un mercader cercano que las venda
+Se pidió respuesta a los HUD que pueden oírte: %s.
+nadie a quien preguntar
+Hablar con los HUD de otros jugadores
+tu HUD y el suyo se pasan mensajes silenciosos para juegos y noticias de misiones (nunca se ven en el chat); desactivado, no se envía ni se lee nada
+los mensajes silenciosos entre HUD: lo que se envió y se oyó, y una prueba con otro jugador
 hecho
 %s completada
 Terminando %s.

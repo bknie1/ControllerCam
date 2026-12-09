@@ -625,6 +625,11 @@ Low on ammunition near a seller (Hunter)
 with few arrows or bullets left, coming near a merchant who sells them says so near the top of the screen: who, how far and how many you have. You teach it as you play: a merchant is known once you have opened them, or by the line under their name (Bowyer, Gunsmith). Never in a fight
 Low on ammunition below
 how many arrows or bullets count as few: with fewer than this in your bags, a merchant near you who sells them is pointed out
+Asked the HUDs that can hear you to answer: %s.
+nobody to ask
+Talk to other players' HUDs
+your HUD and theirs pass quiet messages for games and quest news (never seen in chat); off, nothing is sent or read
+the quiet messages between HUDs: what was sent and heard, and a test with another player
 done
 %s completed
 Finishing up %s.
