@@ -31,5 +31,14 @@ one. No quest text is copied.
 Each entry names its source (`src`). Forever's own quests come from the wiki's pages for World of Warcraft: Forever;
 the classic dungeons' quests come from its classic pages.
 
+Where many quest givers stand comes from **Wowhead**'s pages for World of Warcraft: Forever
+(<https://www.wowhead.com/forever>): the spot on Forever's own map where each quest starts, read one page at a time at
+the user's request, because the wiki's coordinates are retail ones and miss on the zones Cataclysm reshaped. The rest
+come from Wowhead's guide "Every Dungeon Quest in WoW Forever"
+(<https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location>), which the user opened: its zone, town
+and map spot for each giver. Only those coordinates and place names are taken, as facts; nothing else of Wowhead's is
+used. The town or part of the zone shown beside a giver (`at`) comes from those pages or from the giver's page on the
+Warcraft Wiki, where it names the place plainly (taking where the giver stood before the Cataclysm).
+
 What the game says always wins over this table: a quest you have done, have in your log or are offered is shown as the
 game has it.

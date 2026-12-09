@@ -1447,6 +1447,7 @@ function M.Note(q, level)
     if q.min and q.min > level then return L["From level %d"]:format(q.min) end
     if q.chain then return L["step %d of %d"]:format(q.chain.step, q.chain.of) end
     if q.after then return L["1 step first"] end
+    if q.inside then return L["inside"] end                          -- (its giver is in the dungeon)
     return ""
 end
 
