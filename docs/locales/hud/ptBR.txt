@@ -625,6 +625,11 @@ Pouca munição perto de um vendedor (caçador)
 com poucas flechas ou balas, chegar perto de um mercador que as vende avisa no alto da tela: quem, a que distância e quantas restam. Ele aprende enquanto você joga: um mercador é conhecido depois de aberto, ou pela linha sob o nome (arqueiro, armeiro). Nunca em combate
 Pouca munição abaixo de
 quantas flechas ou balas contam como poucas: com menos do que isso nas bolsas, um mercador próximo que as vende é apontado
+Os HUDs que podem ouvir você foram chamados a responder: %s.
+ninguém para perguntar
+Falar com os HUDs de outros jogadores
+o seu HUD e o deles trocam mensagens silenciosas para jogos e notícias de missões (nunca vistas no chat); desligado, nada é enviado nem lido
+as mensagens silenciosas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
 feito
 %s concluída
 Terminando %s.

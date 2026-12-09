@@ -39522,5 +39522,186 @@ class TrackedBuffs(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class Comm(unittest.TestCase):
+    """The quiet messages between HUDs (Comm.lua): one wire format with a version, parts for long bodies, the
+    game's limits kept, nothing sent where the game holds chat back, and a record for the two-player test."""
+
+    def make(self, guild=False, party=True, answer=0, **kw):
+        e = Env(**kw)
+        e.lua.eval("""function(mock, guild, answer)
+            mock.addonSent, mock.commAnswer, mock.guild = {}, answer, guild
+            C_ChatInfo = C_ChatInfo or {}
+            C_ChatInfo.RegisterAddonMessagePrefix = function() return 0 end
+            C_ChatInfo.SendAddonMessage = function(prefix, text, kind, target)
+                if mock.commAnswer ~= 0 then return mock.commAnswer end
+                mock.addonSent[#mock.addonSent + 1] = { prefix = prefix, text = text, kind = kind, target = target }
+                return 0
+            end
+            IsInGuild = function() return mock.guild end
+            GetNumGroupMembers = function()
+                local n = 0
+                for unit in pairs(mock.units) do if unit:match("^party") then n = n + 1 end end
+                return n > 0 and n + 1 or 0
+            end
+        end""")(e.mock, guild, answer)
+        if party:
+            e.mock.units.party1 = e.lua.table(name="Remy", health=500, healthMax=500, level=25)
+        e.C = e.ns.Comm
+        e.C.tokens, e.C.guildTokens = e.C.BURST, e.C.GUILD_BURST
+        return e
+
+    def sent(self, e):
+        return [(m.kind, m.text, m.target) for m in e.mock.addonSent.values()]
+
+    def test_one_message_or_parts_each_within_the_limit(self):
+        e = self.make()
+        self.assertEqual(list(e.C.Wire("hi", "1.6.17;").values()), ["1^hi^1.6.17;"])
+        body = "".join(chr(97 + i % 26) for i in range(700))
+        parts = list(e.C.Wire("derby", body).values())
+        self.assertEqual(len(parts), 3)
+        self.assertTrue(all(len(p.encode()) <= 255 for p in parts))
+        self.assertTrue(parts[0].startswith("1+1.1.3^derby^"))
+        self.assertIsNone(e.C.Wire("derby", "x" * 255 * 17))                 # more than 16 parts: not sent
+        self.assertEqual(list(e.C.Wire("done", "12", True).values()), ["done:12"])   # the first HUDs' words
+
+    def test_parts_come_together_in_any_order(self):
+        e = self.make()
+        heard = e.lua.eval("function(C) local got = {}; C.Listen('derby', function(b, s, ch, v) got[#got + 1] = s .. ' ' .. ch .. ' ' .. b end); return got end")(e.C)
+        body = "".join(chr(97 + i % 26) for i in range(600))
+        parts = list(e.C.Wire("derby", body).values())
+        for p in (parts[2], parts[0]):
+            e.mock.fire("CHAT_MSG_ADDON", "CCHUD", p, "GUILD", "Remy-Forever")
+        self.assertEqual(len(heard), 0)
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", parts[1], "GUILD", "Remy-Forever")
+        self.assertEqual(list(heard.values()), ["Remy GUILD " + body])
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", parts[0], "GUILD", "Kel-Forever")    # a lone piece is given up
+        e.mock.advance(45)
+        self.assertEqual(len(list(e.C.parts.keys())), 0)
+        e.mock.fire("CHAT_MSG_ADDON", "OTHER", "1^derby^x", "GUILD", "Remy-Forever")  # another addon's: not ours
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "9^derby^x", "GUILD", "Remy-Forever")  # a newer HUD's: kept aside
+        self.assertEqual(len(heard), 1)
+        self.assertEqual(e.C.newer.version, 9)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_limits_are_kept_and_nothing_is_lost(self):
+        e = self.make()
+        for i in range(10):
+            self.assertTrue(e.C.Send("t", str(i), "PARTY"))
+        self.assertEqual(len(self.sent(e)), e.C.BURST)                     # a few at once
+        e.mock.advance(e.C.EVERY * 4 + 0.1)
+        self.assertEqual([t for _, t, _ in self.sent(e)], ["1^t^%d" % i for i in range(10)])   # the rest, in order
+        e.mock.commAnswer = 3                                              # the game: too quick
+        e.C.Send("t", "late", "PARTY")
+        e.mock.advance(2)
+        e.mock.commAnswer = 0
+        e.mock.advance(e.C.RETRY + 2)
+        self.assertEqual(self.sent(e)[-1], ("PARTY", "1^t^late", None))     # tried again, not lost
+        self.assertIn("AddonMessageThrottle 1", "\n".join(e.C.Describe().values()))
+        e.mock.guild = True
+        for i in range(5):
+            e.C.Send("g", str(i), "GUILD")
+        self.assertEqual(len([k for k, _, _ in self.sent(e) if k == "GUILD"]), e.C.GUILD_BURST)   # the guild: rarely
+        e.mock.advance(e.C.GUILD_EVERY * 2 + 0.5)
+        self.assertEqual(len([k for k, _, _ in self.sent(e) if k == "GUILD"]), 5)
+        self.assertEqual(e.errors(), [])
+
+    def test_where_you_are_now_replaces_where_you_were(self):
+        e = self.make(guild=True)
+        e.C.guildTokens, e.C.at = 0, e.mock.time
+        for spot in ("a", "b", "c"):
+            e.C.Send("at", spot, "GUILD", None, e.lua.table(replace="pos"))
+        e.mock.advance(e.C.GUILD_EVERY + 0.5)
+        self.assertEqual([t for k, t, _ in self.sent(e) if k == "GUILD"], ["1^at^c"])
+
+    def test_held_back_in_a_fight_or_an_instance(self):
+        e = self.make()
+        e.mock.state.combat = True
+        e.C.Send("t", "x", "PARTY")
+        e.mock.advance(5)
+        self.assertEqual(self.sent(e), [])
+        self.assertIn("held back fight", "\n".join(e.C.Describe().values()))
+        e.mock.state.combat = False
+        e.mock.advance(1.5)
+        self.assertEqual(self.sent(e), [("PARTY", "1^t^x", None)])
+        e.mock.state.instance = "party"
+        e.C.Send("t", "y", "PARTY")
+        e.mock.advance(e.C.STALE + 5)                                     # a long stay: given up
+        e.mock.state.instance = None
+        e.mock.advance(2)
+        self.assertEqual(len(self.sent(e)), 1)
+        self.assertEqual(e.C.stats.dropped, 1)
+
+    def test_whispers_go_only_to_someone_who_can_hear(self):
+        e = self.make()
+        self.assertEqual(e.C.Send("t", "x", "WHISPER", "Stranger"), (False, "not heard"))
+        self.assertTrue(e.C.Send("t", "x", "WHISPER", "Remy"))             # in your group
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.17;derby=1", "GUILD", "Kel-Forever")
+        self.assertTrue(e.C.Send("t", "y", "WHISPER", "Kel-Forever"))      # a HUD heard
+        self.assertEqual(self.sent(e), [("WHISPER", "1^t^x", "Remy"), ("WHISPER", "1^t^y", "Kel")])
+        self.assertTrue(e.C.Plays("Kel", "derby"))
+        self.assertFalse(e.C.Plays("Kel", "derby", 2))
+        self.assertFalse(e.C.Plays("Remy", "derby"))                       # no HUD heard from Remy yet
+        self.assertEqual(e.C.Send("t", "x", "GUILD"), (False, "no guild"))
+        self.assertEqual(e.C.Send("t", "x", "CHANNEL"), (False, "channel"))
+
+    def test_hello_to_a_new_group_and_one_answer(self):
+        e = self.make(party=False)
+        e.C.Offer("derby", 1)
+        e.mock.units.party1 = e.lua.table(name="Remy", health=500, healthMax=500, level=25)
+        e.mock.fire("GROUP_ROSTER_UPDATE")
+        e.mock.advance(2.5)
+        self.assertTrue(any(k == "PARTY" and t.startswith("1^hi^") and "derby=1" in t for k, t, _ in self.sent(e)))
+        n = len(self.sent(e))
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.17;derby=1", "PARTY", "Remy-Forever")
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.17;derby=1", "PARTY", "Remy-Forever")
+        e.mock.advance(4)
+        self.assertEqual(len(self.sent(e)), n + 1)                         # answered once, so Remy knows you
+        self.assertTrue(e.C.Has("Remy"))
+
+    def test_secret_messages_are_counted_by_where_and_left_alone(self):
+        e = self.make()
+        heard = e.lua.eval("function(C) local got = {}; C.Listen('t', function(b) got[#got + 1] = b end); return got end")(e.C)
+        e.mock.state.instance = "party"
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", e.lua.table(secret=True), "PARTY", "Remy-Forever")
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^t^x", "PARTY", e.lua.table(secret=True))
+        self.assertEqual(len(heard), 0)
+        self.assertIn("party instance 2", "\n".join(e.C.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_our_copy_back_says_the_channel_carries(self):
+        e = self.make()
+        e.C.Send("t", "x", "PARTY")
+        me = e.g.UnitName("player")[0]
+        e.mock.advance(0.8)
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^t^x", "PARTY", me + "-Forever")
+        self.assertIn("PARTY 1 back (0.8s on average)", "\n".join(e.C.Describe().values()))
+
+    def test_ping_and_the_answer_for_the_two_player_test(self):
+        e = self.make(guild=True)
+        out = e.cmd("comm ping Remy")
+        self.assertIn("PARTY, GUILD, SAY, YELL, WHISPER Remy", out)
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^ping^3.0", "GUILD", "Kel-Forever")   # Kel's ping: answered
+        e.mock.advance(30)
+        self.assertIn(("WHISPER", "1^pong^3.0;GUILD;open world", "Kel"), self.sent(e))
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^pong^%s;WHISPER;open world" % e.mock.time, "WHISPER", "Remy-Forever")
+        report = e.cmd("comm")
+        self.assertIn("Remy heard your WHISPER ping", report)
+        self.assertIn("sent: GUILD", report)
+        self.assertEqual(e.errors(), [])
+
+    def test_switched_off_nothing_goes_or_is_read(self):
+        e = self.make()
+        e.cmd("commsend off")
+        self.assertEqual(e.C.Send("t", "x", "PARTY"), (False, "off"))
+        e.mock.advance(2)
+        self.assertEqual(self.sent(e), [])
+
+    def test_the_debug_report_has_a_messages_section(self):
+        e = self.make()
+        e.db.debug = True
+        report = e.ns.Debug.Collect("asked")
+        self.assertTrue(any("SendAddonMessage yes" in l for l in report["messages"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()

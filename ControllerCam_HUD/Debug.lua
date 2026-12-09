@@ -722,6 +722,7 @@ D.SECTIONS = {
     end },
     { "quests", function() return ns.Quests and ns.Quests.Describe and { ns.Quests.Describe() } or {} end },
     { "shared quests", function() return ns.QuestShared and { ns.QuestShared.Describe() } or {} end },
+    { "messages", function() return ns.Comm and ns.Comm.Describe() or {} end },
     { "travel", function()
         local out = {}
         for _, part in ipairs({ ns.Flights, ns.FlightGame, ns.Ride, ns.Hydrate }) do
