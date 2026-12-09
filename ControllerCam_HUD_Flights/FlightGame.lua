@@ -2,7 +2,7 @@
 -- flight bar at the top of the screen). The game is played in the middle of the screen, over you on your mount,
 -- so the names of the zones you fly into (the game's own, high in the middle) stay in sight above it.
 --   * On a flight it is offered, not started: one line under the flight bar says which button starts it (and
---     your best on this route, and the flight gold you have to spend), and that one button is the only one taken
+--     your best on the board, and the flight gold you have to spend), and that one button is the only one taken
 --     until you press it. An option turns it off altogether.
 --   * Playing: your mount (the same one the flight bar shows) flies a lane of open sky. A flaps it up and it
 --     sinks again on its own. Treetops rise from below and zeppelins drift past at all heights (mostly the
@@ -20,8 +20,9 @@
 --     zeppelins crossing while the other side's riders net at it; one of their zeppelins coming in, its nets
 --     thrown straight, in a fan, curving or weaving; a drake breathing a sweep of fire and curving fireballs.
 --     Getting through clears the round: its gold is banked and a life comes back. Out of lives you are shot down:
---     the round's gold is lost (what was banked stays yours), and A starts again from round one. Each round is a
---     little harder than the last.
+--     the fall costs a share of the run's banked gold (G.FALL_SHARE, at least G.FALL_LEAST) and the round's
+--     unbanked gold goes with the round; A flies the same round again from its start, every life back and the
+--     upgrades kept. Each round is a little harder than the last.
 --   * Upgrades for flight gold: LB chooses one, RB buys it, and the line under the lane says what it does in
 --     numbers (the net's reach, nets at once, lives); the nets drawn grow with their reach. They are the run's:
 --     bought with the gold of that run (banked or not), and gone when the next run starts from round one. So
@@ -31,7 +32,11 @@
 --     flight gold you ever earned and still have; in return no best is kept, of a run or of a route. A run is
 --     easy or not from its start to its end.
 --   * You ride it: your own portrait (the game's) sits on your mount, cut round.
---   * Your best on each route (from > to, as the flight bar knows it) is kept: /cchud flightscores lists them.
+--   * One board for every run, whatever the route or the character (the HUD's saved data is the account's):
+--     runs are ranked by the rounds cleared, then by their gold. Landing in the middle of a round, its gold is
+--     bonus gold: yours, but not on the board. At the flight's end a short fanfare shows the run and the board
+--     going by with its place lit, and clears itself (or at any button). /cchud flightscores lists it too.
+--     Each entry says who flew it and from where (G.Entry): ready for runs other players send one day.
 --   * How it is played shows under the lane as a run starts (and briefly when it comes back), then the buttons
 --     and the upgrade on offer stay there.
 --   * Y again is high altitude: the game is put away (the flight bar stays) and every button is the game's
@@ -125,7 +130,17 @@ G.ME_AT = { 3, 8 }
 G.WORTH = 5                        -- a catch is worth 1 flight gold, one more for each in a run, up to this
 -- Lives: a run starts with these (Thick harness: more); after a hit nothing hits you for a moment
 G.LIVES, G.GRACE = 3, 1.6
-G.DOWN_WAIT = 1.2                  -- shot down: A starts again after this long
+G.DOWN_WAIT = 1.2                  -- shot down: A flies the round again after this long
+-- A fall (shot down) costs this share of the run's banked gold, and at least this much (never more than there is).
+-- A share, not a set sum: it stings as much in round 12 as in round 2, three falls still leave more than half
+-- of a good run, and a clean run beats one with falls that cleared as many rounds.
+G.FALL_SHARE, G.FALL_LEAST = 0.15, 5
+-- The board: every run's rounds cleared and gold, the best this many kept. At the flight's end it shows this
+-- long (any button clears it sooner), this many rows in sight, going by this fast (rows a second) after a beat.
+G.BOARD_SIZE = 25
+G.GUILD_SIZE = 60                  -- guildmates' runs kept (the best of them), for the board shown at the flight's end
+G.FANFARE, G.FANFARE_FADE = 10, 0.6
+G.BOARD_ROWS, G.BOARD_SPEED, G.BOARD_BEAT = 5, 2.5, 1.2
 -- Rounds: open sky for this long (the first, then each after), then the round's event, in turn
 G.EVENT_FIRST, G.EVENT_EVERY = 30, 25
 G.EVENTS = { "escort", "boss", "drake" }
@@ -155,7 +170,7 @@ G.KEYS = { "PAD1", "PAD3", "PAD4", "PADLSHOULDER", "PADRSHOULDER" }   -- A flap,
 G.START = "PAD4"                   -- the one button bound while the game is offered or away at high altitude
 
 -- Flight gold: all you have earned, what you spent on upgrades, what was lost when shot down (what is left is
--- yours to spend), the most on one run, the best on each route ("From > To" -> gold), and the upgrades bought
+-- yours to spend), the most on one run, the board, and the upgrades bought
 local function Count(old)
     local n = tonumber(old)
     return (n and n >= 0) and math.floor(n) or 0
@@ -164,14 +179,50 @@ ns.RegisterSaved("flightGold", Count)
 ns.RegisterSaved("flightGoldSpent", Count)
 ns.RegisterSaved("flightGoldLost", Count)
 ns.RegisterSaved("flightGameBest", Count)
-ns.RegisterSaved("flightGameRoutes", function(old)
+
+-- The board ranks runs by the rounds cleared, then by their gold; of two alike, the one flown first stays above
+function G.Ranks(a, b)
+    if a.rounds ~= b.rounds then return a.rounds > b.rounds end
+    if a.score ~= b.score then return a.score > b.score end
+    return (a.date or 0) < (b.date or 0)
+end
+
+local function Text(v) return (type(v) == "string" and v ~= "") and v or nil end
+
+-- One run on the board, whole in itself (it can be sent as it is, and stands alone wherever it arrives):
+--   name       who flew it, as the board shows them (on this client: the character's name; another player's
+--              HUD may send a name of their own choosing)
+--   character  the character that flew it;  class  its class file (for its colour)
+--   rounds     rounds cleared;  score  the gold of those rounds;  deaths  times shot down
+--   date       when it ended (time());  route  "From > To"
+--   from       whose HUD it came from: "you" for a run flown on this account, else the guildmate who sent it
+--   guild      (a guildmate's run only) the guild it arrived in
+-- Anything else is left out, so what is saved stays small and plain. (Runs saved before these names: who, falls
+-- and at are read as character, deaths and date.)
+function G.Entry(r)
+    if type(r) ~= "table" or not tonumber(r.rounds) or not tonumber(r.score) then return nil end
+    local character = Text(r.character) or Text(r.who)
+    return { name = Text(r.name) or character, character = character, class = Text(r.class),
+             rounds = Count(r.rounds), score = Count(r.score), deaths = Count(r.deaths or r.falls),
+             date = tonumber(r.date or r.at), route = Text(r.route), from = Text(r.from) or "you",
+             guild = Text(r.guild) }
+end
+
+-- A list of runs, cleaned, ranked and no longer than it keeps
+local function Ranked(old, keep, guildmates)
     local out = {}
-    if type(old) ~= "table" then return out end
-    for route, n in pairs(old) do
-        if type(route) == "string" and tonumber(n) and tonumber(n) > 0 then out[route] = math.floor(tonumber(n)) end
+    for _, r in ipairs(type(old) == "table" and old or {}) do
+        local e = G.Entry(r)
+        if e and (e.from ~= "you") == (guildmates and true or false) then out[#out + 1] = e end
     end
+    table.sort(out, G.Ranks)
+    while #out > keep do table.remove(out) end
     return out
-end)
+end
+
+-- Your runs (the old best on each route is left as it was, unread), and your guildmates' as they arrive
+ns.RegisterSaved("flightGameBoard", function(old) return Ranked(old, G.BOARD_SIZE) end)
+ns.RegisterSaved("flightGameGuild", function(old) return Ranked(old, G.GUILD_SIZE, true) end)
 ns.RegisterSaved("flightGameUpgrades", function(old)
     local out = {}
     for _, u in ipairs(G.UPGRADES) do
@@ -310,27 +361,35 @@ local function Cloud(x)
     return { x = x, y = G.H * (0.45 + 0.45 * Random()), w = 70 + 50 * Random() }
 end
 
--- A new run: round one, every life, no gold yet
-function G:NewRun()
+-- The sky as a round starts: you in the middle, nothing in the lane yet, open sky until the round's event, every
+-- life (a new run's, or the same round flown again after a fall)
+local function Fresh(self)
     self.y, self.vy = G.H / 2, 0
     self.things, self.riders, self.nets, self.foes, self.fires = {}, {}, {}, {}, {}
+    self.phase, self.ship, self.boss, self.drake = "open", nil, nil, nil
+    self.nextEvent = (self.roundNo or 1) == 1 and G.EVENT_FIRST or G.EVENT_EVERY
+    self.lives, self.purse, self.streak = G.Lives(), 0, 0
+    self.cool, self.dazed, self.grace, self.downAt = 0, 0, 0, nil
+    self.nudge, self.scatter, self.giftAt = 0, 0, nil
+    self.word, self.wordUntil, self.banner, self.bannerUntil = nil, nil, nil, nil
+    self.shake, self.flash, self.flapAt, self.firedAt, self.smoke = 0, 0, nil, nil, 0
+end
+
+-- A new run: round one, every life, no gold yet
+function G:NewRun()
     self.clouds = {}
     for i = 1, G.CLOUDS do self.clouds[i] = Cloud((i - 0.5) * (G.W / G.CLOUDS) + 30 * Random()) end
-    self.nextThing, self.nextRider = G.FIRST, G.FIRST + 0.6
-    self.phase, self.nextEvent, self.ship, self.boss, self.drake = "open", G.EVENT_FIRST, nil, nil, nil
-    self.started = true
     self.easy = ns.db.flightGameEasy and true or false             -- (as the option stands now, for the whole run)
     self.ups, self.runSpent = {}, 0                                 -- this run's upgrades: none yet
-    self.roundNo, self.lives, self.purse = 1, G.Lives(), 0
-    self.cool, self.dazed, self.grace, self.clock, self.downAt = 0, 0, 0, 0, nil
-    self.nudge, self.scatter, self.giftAt = 0, 0, nil
-    self.gold, self.streak, self.grounded, self.fired, self.bumps, self.netted, self.burned = 0, 0, 0, 0, 0, 0, 0
-    self.word, self.wordUntil, self.banner, self.bannerUntil = nil, nil, nil, nil
+    self.roundNo, self.clock = 1, 0
+    Fresh(self)
+    self.nextThing, self.nextRider = G.FIRST, G.FIRST + 0.6
+    self.gold, self.grounded, self.fired, self.bumps, self.netted, self.burned = 0, 0, 0, 0, 0, 0
+    self.falls, self.fallen, self.lost, self.fee = 0, 0, 0, 0
     self.fx, self.streaks, self.far = {}, {}, {}
     for i = 1, G.FAR do self.far[i] = { x = (i - 0.5) * (G.W + 60) / G.FAR - 30, h = 16 + 18 * Fancy() } end
-    self.shake, self.flash, self.flapAt, self.firedAt, self.nextStreak, self.smoke = 0, 0, nil, nil, 0, 0
+    self.nextStreak = 0
     self.route = G.Route()
-    self.routeBest = self.route and ns.db.flightGameRoutes[self.route] or 0
     self.toldBest = false
     self.started = true
 end
@@ -370,8 +429,8 @@ function G:Hard()
     return math.min(G.HARDEST, 1 + G.HARDER * ((self.roundNo or 1) - 1))
 end
 
--- Flight gold won: this run's, this round's (banked when the round is cleared), all you have earned, the best on
--- one run and on this route
+-- Flight gold won: this run's, this round's (banked when the round is cleared), all you have earned, the most on
+-- one run
 function G:Earn(n)
     if n <= 0 then return end
     local db = ns.db
@@ -380,17 +439,6 @@ function G:Earn(n)
     db.flightGold = (db.flightGold or 0) + n
     if self.easy then return end                                    -- (the easy game keeps no best)
     if self.gold > (db.flightGameBest or 0) then db.flightGameBest = self.gold end
-    if self.route then
-        local best = db.flightGameRoutes[self.route] or 0
-        if self.gold > best then
-            db.flightGameRoutes[self.route] = self.gold
-            if best > 0 and not self.toldBest then
-                self.toldBest = true
-                self:Say(L["Your best on this route!"], 2.5)
-                return true
-            end
-        end
-    end
 end
 
 -- Where your mount flies across the lane: G.X, edged forward or back with the left stick
@@ -449,18 +497,31 @@ function G:Ground(r)
     if not self:Earn(worth) then self:Say(L["Grounded! +%d"]:format(worth)) end
 end
 
--- Shot down: the round's gold is lost (what was banked stays yours); A starts again from round one
+-- What a fall costs, of this much banked gold: a share, at least a little, never more than there is
+function G.Fee(banked)
+    banked = math.max(0, banked or 0)
+    return math.min(banked, math.max(G.FALL_LEAST, math.floor(banked * G.FALL_SHARE + 0.5)))
+end
+
+-- Shot down: the round's unbanked gold goes with the round, and the fall costs a share of what was banked (both
+-- said plainly); A flies the same round again from its start, the upgrades kept
 function G:ShotDown()
     local lost = self.purse or 0
-    ns.db.flightGoldLost = (ns.db.flightGoldLost or 0) + lost
-    self.purse, self.lost = 0, lost
+    local fee = G.Fee(self.gold - lost)
+    ns.db.flightGoldLost = (ns.db.flightGoldLost or 0) + lost + fee
+    self.gold = math.max(0, self.gold - lost - fee)
+    self.purse, self.lost, self.fee = 0, lost, fee
+    self.falls = (self.falls or 0) + 1
+    self.fallen = (self.fallen or 0) + fee
     self.phase, self.downAt = "down", self.clock
     self.ship, self.boss, self.drake = nil, nil, nil
     self.foes, self.fires, self.nets = {}, {}, {}
     self.scatter = 0
     self.word, self.wordUntil = nil, nil
-    self:Banner(lost > 0 and L["Shot down! %d unbanked gold lost"]:format(lost) or L["Shot down!"], 3)
-    ns.Note("flight game: shot down in round %d, %d gold this run, %d lost", self.roundNo, self.gold, lost)
+    self:Banner(fee > 0 and L["Shot down! The fall costs %d gold"]:format(fee) or L["Shot down!"], 3)
+    if lost > 0 then self:Say(L["The round's %d unbanked gold is lost too"]:format(lost), 3) end
+    ns.Note("flight game: shot down in round %d, the fall cost %d, %d unbanked lost, %d gold left", self.roundNo,
+        fee, lost, self.gold)
 end
 
 -- A hit: a bump, a net on you or fire. It costs a life (not while you blink after the last one) and fogs the net
@@ -510,13 +571,14 @@ function G:Gift(z)
     return "scatter"
 end
 
--- Shot down, A again: a new run from round one (on the same flight, the same route)
+-- Shot down, A again: the same round from its start, every life back; the run's gold (less the fall) and its
+-- upgrades kept
 function G:Again()
     if self.phase ~= "down" or self.clock - (self.downAt or 0) < G.DOWN_WAIT then return false end
-    self:NewRun()
+    Fresh(self)
     self.nextThing, self.nextRider = 1.5, 2
-    self:Banner(L["Round %d"]:format(1), 2)
-    ns.Note("flight game: again")
+    self:Banner(L["Round %d"]:format(self.roundNo), 2)
+    ns.Note("flight game: round %d again", self.roundNo)
     return true
 end
 
@@ -698,7 +760,122 @@ function G:EndEvent(text)
     if text then self:Say(text, 3) end
     self:Banner(L["Round %d cleared: %d gold banked"]:format(self.roundNo, banked), 3)
     ns.Note("flight game: round %d cleared, %d banked", self.roundNo, banked)
+    -- past your best on the board (said once a run; the easy game keeps no place on it)
+    local best = G.Best()
+    if not self.easy and not self.toldBest and best and self.roundNo > best.rounds then
+        self.toldBest = true
+        self:Say(L["Past your best: rounds cleared %d"]:format(self.roundNo), 3)
+    end
     self.roundNo = self.roundNo + 1
+end
+
+---------------------------------------------------------------------------
+-- The board: every run, whatever the route or the character, ranked by the rounds cleared, then by gold
+---------------------------------------------------------------------------
+-- Your best run on it (flown on this account)
+function G.Best()
+    for _, r in ipairs(ns.db and ns.db.flightGameBoard or {}) do
+        if r.from == "you" then return r end
+    end
+    return nil
+end
+
+-- Who you are, for the board: your character's name and class (where the game says)
+local function Who()
+    local name, class
+    if type(UnitName) == "function" then
+        local ok, n = pcall(UnitName, "player")
+        name = ok and Plain(n) or nil
+    end
+    if type(UnitClass) == "function" then
+        local ok, _, file = pcall(UnitClass, "player")
+        class = ok and Plain(file) or nil
+    end
+    return Text(name), Text(class)
+end
+
+-- The guild you are in now (nil out of one)
+function G.GuildName()
+    if type(GetGuildInfo) ~= "function" then return nil end
+    local ok, name = pcall(GetGuildInfo, "player")
+    return ok and Text(Plain(name)) or nil
+end
+
+-- Your runs, as they are kept: each whole in itself, ready to be sent as it is
+function G.Mine()
+    return ns.db and ns.db.flightGameBoard or {}
+end
+
+-- Runs a guildmate's HUD sent (from: who sent them; guild: the guild they came in, else yours now). Each is
+-- cleaned, marked as theirs (never as yours, whatever it says), and kept once however often it comes; the best
+-- G.GUILD_SIZE are kept. Nothing is sent from here. Returns how many were new.
+function G.TakeRuns(from, runs, guild)
+    from, guild = Text(from), Text(guild) or G.GuildName()
+    if not from or from == "you" or not guild or type(runs) ~= "table" or not ns.db then return 0 end
+    local kept, added = ns.db.flightGameGuild, 0
+    for _, r in ipairs(runs) do
+        local e = G.Entry(r)
+        if e then
+            e.from, e.guild = from, guild
+            local seen = false
+            for _, k in ipairs(kept) do
+                if k.from == from and k.character == e.character and k.date == e.date and k.rounds == e.rounds
+                        and k.score == e.score then
+                    seen = true
+                    break
+                end
+            end
+            if not seen then
+                kept[#kept + 1] = e
+                added = added + 1
+            end
+        end
+    end
+    table.sort(kept, G.Ranks)
+    while #kept > G.GUILD_SIZE do table.remove(kept) end
+    if added > 0 then ns.Note("flight game: %d runs from %s (%s)", added, from, guild) end
+    return added
+end
+
+-- The board as it is shown: your runs and your guildmates' (of the guild you are in now), ranked together
+function G.Board()
+    local list = {}
+    for _, r in ipairs(G.Mine()) do list[#list + 1] = r end
+    local guild = G.GuildName()
+    if guild then
+        for _, r in ipairs(ns.db and ns.db.flightGameGuild or {}) do
+            if r.guild == guild then list[#list + 1] = r end
+        end
+    end
+    table.sort(list, G.Ranks)
+    return list
+end
+
+-- The run as it ends, on the board: the rounds it cleared and its banked gold. The round it was in when the
+-- flight landed is not finished: its gold is bonus gold, yours but not on the board. Returns the run's entry
+-- (nil when it is not among your best kept, or not on it at all); its place on the board as shown is G.place.
+function G:Record()
+    local db = ns.db
+    local board = db.flightGameBoard
+    self.bonus = self.phase ~= "down" and (self.purse or 0) or 0
+    self.place, self.entry = nil, nil
+    local rounds, score = (self.roundNo or 1) - 1, math.max(0, (self.gold or 0) - self.bonus)
+    if self.easy or (rounds <= 0 and score <= 0) then return nil end
+    local character, class = Who()
+    local entry = G.Entry({ character = character, class = class, rounds = rounds, score = score,
+                            deaths = self.falls, date = type(time) == "function" and time() or nil,
+                            route = self.route, from = "you" })
+    board[#board + 1] = entry
+    table.sort(board, G.Ranks)
+    while #board > G.BOARD_SIZE do table.remove(board) end
+    local kept = false
+    for _, r in ipairs(board) do if r == entry then kept = true end end
+    if not kept then return nil end
+    self.entry = entry
+    for i, r in ipairs(G.Board()) do if r == entry then self.place = i end end
+    ns.Note("flight game: on the board at %s (%d rounds, %d gold, %d deaths, %d bonus)", tostring(self.place),
+        rounds, score, self.falls or 0, self.bonus)
+    return entry
 end
 
 -- The drake: comes in, draws breath (its mouth glows), then breathes a sweep of fire across where you were, or
@@ -1418,8 +1595,8 @@ function G.HowTo()
         L["%s flap  ·  dodge treetops, nets, fire and zeppelins: your side's are friends"]:format(KeyText("PAD1")),
         L["%s net riders for flight gold  ·  left stick: forward and back  ·  %s high altitude"]:format(KeyText("PAD3"),
             KeyText("PAD4")),
-        L["Clear a round to bank its gold: shot down, it is lost  ·  %s %s upgrades"]:format(
-            KeyText("PADLSHOULDER"), KeyText("PADRSHOULDER")),
+        L["Clear rounds to climb the board  ·  shot down: the round again, for %d%% of your gold  ·  %s %s upgrades"]
+            :format(math.floor(G.FALL_SHARE * 100 + 0.5), KeyText("PADLSHOULDER"), KeyText("PADRSHOULDER")),
     }
 end
 
@@ -1748,14 +1925,17 @@ function G:Draw(now)
     end
     for i = sparks + 1, #G.sparkTex do G.sparkTex[i]:Hide() end
     for i = pops + 1, #G.popText do G.popText[i]:Hide() end
-    -- this run's gold: it lights up as it grows
+    -- this run's gold: it lights up as it grows, and goes red a moment when a fall takes from it
     if frame.goldShown ~= self.gold then
-        if frame.goldShown and self.gold > frame.goldShown then frame.goldAt = now end
+        if frame.goldShown and self.gold > frame.goldShown then frame.goldAt, frame.goldLess = now, false
+        elseif frame.goldShown then frame.goldAt, frame.goldLess = now, true end
         frame.goldShown = self.gold
     end
-    local lit = (not calm and frame.goldAt) and math.max(0, 1 - (now - frame.goldAt) / 0.4) or 0
-    frame.score:SetTextColor(C.caution[1] + (1 - C.caution[1]) * lit, C.caution[2] + (1 - C.caution[2]) * lit,
-        C.caution[3] + (1 - C.caution[3]) * lit)
+    local lit = (not calm and frame.goldAt) and math.max(0, 1 - (now - frame.goldAt) / (frame.goldLess and 1.2 or 0.4))
+        or 0
+    local to = frame.goldLess and C.danger or { 1, 1, 1 }
+    frame.score:SetTextColor(C.caution[1] + (to[1] - C.caution[1]) * lit, C.caution[2] + (to[2] - C.caution[2]) * lit,
+        C.caution[3] + (to[3] - C.caution[3]) * lit)
     frame.score:SetText(L["%d flight gold"]:format(self.gold))
     if self.wordUntil and now < self.wordUntil then
         frame.word:SetText(self.word)
@@ -1776,13 +1956,13 @@ function G:Draw(now)
         frame.banner:Hide()
     end
     -- under the lane: how it is played as a run starts (fading at the end), then the buttons and the upgrade;
-    -- shot down: how far you got, and A to go again
+    -- shot down: where you are and what you have left, and A to fly the round again
     local lines = frame.lines
     local left = (self.introUntil or 0) - now
     if down then
         local ready = self.clock - (self.downAt or 0) >= G.DOWN_WAIT
         lines[1]:SetText(L["Shot down in round %d with %d flight gold"]:format(self.roundNo, self.gold))
-        lines[2]:SetText(L["%s fly again from round 1"]:format(KeyText("PAD1")))
+        lines[2]:SetText(L["%s fly round %d again, upgrades kept"]:format(KeyText("PAD1"), self.roundNo))
         lines[3]:SetText(G.Shop())
         for i = 1, 3 do
             lines[i]:SetTextColor(unpack(i == 2 and C.text or C.muted))
@@ -1810,13 +1990,12 @@ function G:Draw(now)
     end
 end
 
--- The line under the flight bar while it is offered: the button, your best on this route, gold to spend
+-- The line under the flight bar while it is offered: the button, your best on the board, gold to spend
 function G.Offer()
     local parts = { L["%s: a game on the way"]:format(KeyText(G.START)) }
-    local route = G.Route()
-    local best = route and ns.db.flightGameRoutes[route]
+    local best = G.Best()
     if G.Easy() then parts[#parts + 1] = L["Easy"]
-    elseif best and best > 0 then parts[#parts + 1] = L["best on this route: %d"]:format(best) end
+    elseif best then parts[#parts + 1] = L["your best: rounds cleared %d, %d gold"]:format(best.rounds, best.score) end
     local wallet = G.Wallet()
     if wallet > 0 then parts[#parts + 1] = L["%d flight gold to spend on upgrades"]:format(wallet) end
     return table.concat(parts, "  ·  ")
@@ -1849,6 +2028,223 @@ function G:Show()
     else
         hint:Hide()
     end
+end
+
+---------------------------------------------------------------------------
+-- The flight's end: a short fanfare, the run as it ended, and the board going by with its place lit. Never in
+-- the way: it takes no button and no mouse, clears itself, and clears at once at any button (read, never bound),
+-- a fight or the next flight. With fewer animations it stands still, the run's place in sight from the start.
+---------------------------------------------------------------------------
+local board
+local ROW_H = 13
+G.ROW_H = ROW_H
+
+local function BuildBoard()
+    board = CreateFrame("Frame", "ControllerCamHUD_FlightGameBoard", UIParent)
+    board:SetSize(G.W, 70 + ROW_H * (G.BOARD_ROWS + 1))                  -- (the title down to the last row)
+    board:SetFrameStrata("MEDIUM")
+    if board.EnableMouse then board:EnableMouse(false) end               -- (never in the way of a click)
+    local back = Tex(board, "BACKGROUND", -2, ns.media.soft)              -- a soft shade, no box
+    back:SetVertexColor(0.04, 0.06, 0.11, 0.72)
+    board.back = back
+    local glow = Tex(board, "BACKGROUND", -1, ns.media.halo)              -- the fanfare: light behind the title
+    glow:SetVertexColor(1, 0.84, 0.45, 1)
+    glow:SetBlendMode("ADD")
+    glow:Hide()
+    board.glow = glow
+    board.title = ns.FontString(board, 14, "CENTER")
+    board.title:SetTextColor(unpack(C.caution))
+    board.title:SetWidth(G.W + 40)
+    board.sum = ns.FontString(board, 9, "CENTER")                         -- the run: rounds, gold, falls; bonus
+    board.sum:SetPoint("TOP", board.title, "BOTTOM", 0, -4)
+    board.sum:SetWidth(G.W + 40)
+    board.place = ns.FontString(board, 9, "CENTER")                       -- its place on the board
+    board.place:SetPoint("TOP", board.sum, "BOTTOM", 0, -3)
+    board.place:SetWidth(G.W + 40)
+    board.place:SetTextColor(unpack(C.muted))
+    local list = CreateFrame("Frame", nil, board)                          -- the rows in sight, clipped to them
+    list:SetSize(G.W, ROW_H * G.BOARD_ROWS)
+    list:SetPoint("TOP", board.place, "BOTTOM", 0, -(ROW_H + 4))
+    if list.SetClipsChildren then pcall(list.SetClipsChildren, list, true) end
+    board.list = list
+    local function Cells(parent, row)
+        local c = {}
+        c.rank = ns.FontString(parent, 9, "RIGHT")
+        c.rank:SetWidth(24)
+        c.rank:SetPoint("RIGHT", row, "LEFT", 30, 0)
+        c.name = ns.FontString(parent, 9, "LEFT")
+        c.name:SetWidth(150)
+        c.name:SetPoint("LEFT", row, "LEFT", 38, 0)
+        c.rounds = ns.FontString(parent, 9, "RIGHT")
+        c.rounds:SetWidth(70)
+        c.rounds:SetPoint("RIGHT", row, "LEFT", 232, 0)
+        c.gold = ns.FontString(parent, 9, "RIGHT")
+        c.gold:SetWidth(60)
+        c.gold:SetPoint("RIGHT", row, "LEFT", 292, 0)
+        return c
+    end
+    local head = CreateFrame("Frame", nil, board)                          -- what each column is
+    head:SetSize(G.W, ROW_H)
+    head:SetPoint("BOTTOM", list, "TOP", 0, 2)
+    board.head = Cells(board, head)
+    board.head.rank:SetText("#")
+    board.head.rounds:SetText(L["Rounds cleared"])
+    board.head.gold:SetText(L["Gold"])
+    for _, fs in pairs(board.head) do fs:SetTextColor(unpack(C.muted)) end
+    board.rows = {}
+    for i = 1, G.BOARD_ROWS + 1 do                                         -- (one more: a row half in sight)
+        local row = CreateFrame("Frame", nil, list)
+        row:SetSize(G.W, ROW_H)
+        row.lit = Tex(row, "BACKGROUND", 0, ns.media.soft)                 -- this run's row, lit
+        row.lit:SetVertexColor(1, 0.84, 0.45, 1)
+        row.lit:SetPoint("TOPLEFT", row, "TOPLEFT", 4, 1)
+        row.lit:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -4, -1)
+        row.lit:Hide()
+        row.cells = Cells(row, row)
+        row:Hide()
+        board.rows[i] = row
+    end
+    back:SetPoint("TOPLEFT", board.title, "TOPLEFT", -40, 14)
+    back:SetPoint("BOTTOMRIGHT", list, "BOTTOMRIGHT", 60, -16)
+    board:Hide()
+    G.board = board
+end
+
+-- Where it shows: where the lane was, in the middle of the screen, at the size the lane's words have
+local function PlaceBoard()
+    local _, words, y = G.Size()
+    board:SetScale(words)
+    board:ClearAllPoints()
+    board:SetPoint("CENTER", UIParent, "CENTER", 0, y / words)
+end
+
+-- Is any of the controller's buttons down? (Read only: nothing is bound for it, so every press stays the game's)
+local function PadDown()
+    local P = C_GamePad
+    if type(P) ~= "table" or type(P.GetDeviceMappedState) ~= "function" then return false end
+    local ok, state = pcall(P.GetDeviceMappedState)
+    if not ok or type(state) ~= "table" or type(state.buttons) ~= "table" then return false end
+    for _, down in pairs(state.buttons) do if down == true then return true end end
+    return false
+end
+G.PadDown = PadDown
+
+-- How far down the board the rows in sight start (in rows): this run's place in the middle where it can be
+function G.BoardTarget(place, count)
+    local most = math.max(0, count - G.BOARD_ROWS)
+    if not place then return most end
+    return ns.Clamp(place - math.ceil(G.BOARD_ROWS / 2), 0, most)
+end
+
+-- The flight has landed with a run played: the fanfare, then the board going by (yours and your guildmates')
+function G:Fanfare()
+    if not board then BuildBoard() end
+    local list, place = G.Board(), self.place
+    local calm = ns.Calm()
+    local target = G.BoardTarget(place, #list)
+    -- (rolled in from below the rows in sight, like credits, and quicker when it has further to go)
+    local from = calm and target or -G.BOARD_ROWS
+    self.ending = { at = GetTime() or 0, place = place, list = list, from = from, target = target, offset = from,
+                    speed = math.max(G.BOARD_SPEED, (target - from) / 4), held = PadDown() }
+    local rounds, score = (self.roundNo or 1) - 1, math.max(0, (self.gold or 0) - (self.bonus or 0))
+    local sum = { L["Rounds cleared: %d"]:format(rounds), L["%d flight gold"]:format(score) }
+    if (self.falls or 0) > 0 then sum[#sum + 1] = L["Falls: %d, -%d gold"]:format(self.falls, self.fallen or 0) end
+    local text = table.concat(sum, "  ·  ")
+    if (self.bonus or 0) > 0 then
+        text = text .. "\n" .. L["+%d bonus gold: the round you landed in, not on the board"]:format(self.bonus)
+    end
+    board.sum:SetText(text)
+    board.title:SetText(place == 1 and L["First on the board!"] or L["The flight's end"])
+    if self.easy then board.place:SetText(L["The easy game keeps no place on the board"])
+    elseif place then board.place:SetText(L["Place %d of %d on the board"]:format(place, #list))
+    else board.place:SetText(L["Not on the board this time"]) end
+    PlaceBoard()
+    if ns.db.textShade ~= false then board.back:Show() else board.back:Hide() end
+    board:SetAlpha(calm and 1 or 0)
+    board:Show()
+    self:DrawBoard(GetTime() or 0)
+    ns.Note("flight game: the flight's end, place %s of %d", tostring(place), #list)
+end
+
+function G:HideBoard(why)
+    if not self.ending then return end
+    self.ending = nil
+    if board then board:Hide() end
+    ns.Note("flight game: the board cleared (%s)", tostring(why))
+end
+
+function G:DrawBoard(now)
+    local e = self.ending
+    if not (e and board) then return end
+    local calm = ns.Calm()
+    local age = now - e.at
+    local list = e.list
+    -- in, and out at the end
+    board:SetAlpha(calm and 1 or ns.Clamp(math.min(age / 0.25, (G.FANFARE - age) / G.FANFARE_FADE), 0, 1))
+    -- the fanfare: the title drops into place as a burst of light behind it grows and fades
+    local drop = calm and 0 or math.max(0, 1 - age / 0.3)
+    board.title:ClearAllPoints()
+    board.title:SetPoint("TOP", board, "TOP", 0, 14 * drop * drop)
+    local burst = calm and 1 or math.min(1, age / 0.9)
+    if burst < 1 then
+        local size = 30 + 230 * burst
+        board.glow:ClearAllPoints()
+        board.glow:SetPoint("CENTER", board.title, "CENTER", 0, 0)
+        board.glow:SetSize(size, size * 0.45)
+        board.glow:SetAlpha(0.75 * (1 - burst))
+        board.glow:Show()
+    else
+        board.glow:Hide()
+    end
+    -- the board going by: from below the rows in sight up to this run's place (still with fewer animations)
+    if calm then
+        e.offset = e.target
+    elseif age > G.BOARD_BEAT then
+        e.offset = math.min(e.target, e.from + (age - G.BOARD_BEAT) * e.speed)
+    end
+    local slot = 0
+    local first = math.max(1, math.floor(e.offset) + 1)
+    for i = first, math.min(#list, first + G.BOARD_ROWS) do
+        local p = i - 1 - e.offset                                         -- (rows from the top of those in sight)
+        if p > -1 and p < G.BOARD_ROWS and slot < #board.rows then
+            slot = slot + 1
+            local row, r = board.rows[slot], list[i]
+            row:ClearAllPoints()
+            row:SetPoint("TOP", board.list, "TOP", 0, -p * ROW_H)
+            row:SetAlpha(ns.Clamp(math.min(p + 1, G.BOARD_ROWS - p), 0, 1))
+            local cells, lit = row.cells, i == e.place
+            cells.rank:SetText(("%d."):format(i))
+            cells.name:SetText(r.name or r.character or "?")
+            cells.rounds:SetText(tostring(r.rounds))
+            cells.gold:SetText(tostring(r.score))
+            local c = r.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[r.class]
+            if c then cells.name:SetTextColor(c.r, c.g, c.b) else cells.name:SetTextColor(unpack(C.text)) end
+            for _, k in ipairs({ "rank", "rounds", "gold" }) do
+                cells[k]:SetTextColor(unpack(lit and C.caution or C.text))
+            end
+            if lit then
+                row.lit:SetAlpha(calm and 0.22 or (0.18 + 0.08 * math.sin(age * 3)))
+                row.lit:Show()
+            else
+                row.lit:Hide()
+            end
+            row:Show()
+        end
+    end
+    for i = slot + 1, #board.rows do board.rows[i]:Hide() end
+end
+
+-- Every frame while it shows: drawn, and cleared in time, at a button, in a fight
+function G:BoardTick()
+    local e = self.ending
+    if not e then return end
+    local now = GetTime() or 0
+    local down = PadDown()
+    if down and not e.held then return self:HideBoard("a button") end
+    e.held = down                                               -- (held as it came up: let go first)
+    if InCombatLockdown() then return self:HideBoard("fight") end
+    if now - e.at >= G.FANFARE then return self:HideBoard("done") end
+    self:DrawBoard(now)
 end
 
 ---------------------------------------------------------------------------
@@ -1885,8 +2281,9 @@ function G:Toggle()
     return self:Play()
 end
 
--- Off the flight (landed, the option off, the HUD stopped): everything given back, the run over. The landing
--- is not your doing: the round's gold is kept.
+-- Off the flight (landed, the option off, the HUD stopped, Edit Mode): everything given back, the run over and
+-- on the board. The landing is not your doing: the round's gold is kept, as bonus gold. Landed, the flight's
+-- end shows the run and the board.
 function G:Stop(why)
     local was = self.state
     self.state = "off"
@@ -1894,23 +2291,27 @@ function G:Stop(why)
     if frame then frame:Hide() end
     if hint then hint:Hide() end
     self.shownFor = nil                                       -- (the next flight shows its line afresh)
-    self.purse = 0
     if was ~= "off" then
-        if self.started and (self.grounded > 0 or self.gold > 0) then
+        if self.started then
+            self:Record()
+            if why == "landed" then self:Fanfare() end
             ns.Note("flight game: over (%s), round %d, %d grounded, flight gold %d, route %s", tostring(why),
                 self.roundNo, self.grounded, self.gold, tostring(self.route))
         end
         self.started = false
     end
+    self.purse = 0
 end
 
 -- Every frame: a flight begins (offered), ends (put away), a fight comes (high altitude); the game moves on
 function G:Tick(dt)
     local flying = G.Flying() and not ns.arranging
     if not flying then
-        if self.state ~= "off" then self:Stop("landed") end
+        if self.state ~= "off" then self:Stop(G.Flying() and "arranging" or "landed") end
+        if self.ending then self:BoardTick() end
         return
     end
+    if self.ending then self:HideBoard("flying") end
     if self.state == "off" then
         self.state = "offered"
         self.started = false
@@ -1945,6 +2346,7 @@ function G:Apply(run)
         driver:SetScript("OnUpdate", nil)
         events:UnregisterAllEvents()
         self:Stop("off")
+        self:HideBoard("off")
     end
     self.shownFor = nil
 end
@@ -1973,30 +2375,30 @@ BINDING_NAME_CCHUD_FLIGHTGAME = L["Flight game: play / high altitude"]
 ns.RegisterCommand("flightplay", function() G.Command() end, "/cchud flightplay",
     "on a flight: start the flight game, or take it to high altitude and back")
 
--- Your best on each route, your flight gold, and the upgrades you have
+-- The board, your flight gold, and the upgrades you have
 ns.RegisterCommand("flightscores", function()
     local db = ns.db
-    local list = {}
-    for route, n in pairs(db.flightGameRoutes or {}) do list[#list + 1] = { route, n } end
-    table.sort(list, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
     ns.Say(L["Flight game: earned %d, spent %d, lost %d, %d to spend."]:format(db.flightGold or 0,
         db.flightGoldSpent or 0, db.flightGoldLost or 0, G.Savings()))
-    for _, r in ipairs(list) do print(("  %s  %d"):format(r[1], r[2])) end
-    if #list == 0 then print("  " .. L["No routes played yet."]) end
+    local list = G.Board()
+    for i, r in ipairs(list) do
+        print(("  %d. %s  ·  %s  ·  %s"):format(i, r.name or r.character or "?", L["Rounds cleared: %d"]:format(r.rounds),
+            L["%d flight gold"]:format(r.score)))
+    end
+    if #list == 0 then print("  " .. L["No runs on the board yet."]) end
     local ups = {}
     for _, u in ipairs(G.UPGRADES) do ups[#ups + 1] = ("%s %d/%d"):format(L[u.label], G.Level(u.key), #u.cost) end
     print("  " .. table.concat(ups, ", "))
-end, "/cchud flightscores", "the flight game: your best on each route, your flight gold and your upgrades")
+end, "/cchud flightscores", "the flight game: the board of every run, your flight gold and your upgrades")
 
 function G.Describe()
     local db = ns.db or {}
-    local routes = 0
-    for _ in pairs(db.flightGameRoutes or {}) do routes = routes + 1 end
+    local routes = #G.Board()
     local ups = {}
     for _, u in ipairs(G.UPGRADES) do ups[#ups + 1] = u.key .. " " .. G.Level(u.key) end
     return ("on %s, %s, buttons %s, %s, round %d, lives %d, flight gold now %d (unbanked %d; earned %d, spent %d, "
-        .. "lost %d, best %d, routes %d), grounded %d, nets %d, bumps %d, netted %d, burned %d, upgrades %s, easy %s, "
-        .. "this run spent %d, kept upgrades " .. table.concat((function()
+        .. "lost %d, best %d, board %d), grounded %d, nets %d, bumps %d, netted %d, burned %d, upgrades %s, easy %s, "
+        .. "this run spent %d, falls %d, board place %s, kept upgrades " .. table.concat((function()
             local kept = {}
             for _, u in ipairs(G.UPGRADES) do
                 kept[#kept + 1] = u.key .. " " .. tostring(db.flightGameUpgrades and db.flightGameUpgrades[u.key] or 0)
@@ -2006,7 +2408,7 @@ function G.Describe()
         tostring(G.active), G.state, G.bound, tostring(G.phase), G.roundNo or 1, G.lives or 0, G.gold or 0,
         G.purse or 0, db.flightGold or 0, db.flightGoldSpent or 0, db.flightGoldLost or 0, db.flightGameBest or 0,
         routes, G.grounded or 0, G.fired or 0, G.bumps or 0, G.netted or 0, G.burned or 0, table.concat(ups, ", "),
-        tostring(G.Easy()), G.runSpent or 0)
+        tostring(G.Easy()), G.runSpent or 0, G.falls or 0, tostring(G.place))
 end
 
 ns.RegisterModule("flightgame", G)
