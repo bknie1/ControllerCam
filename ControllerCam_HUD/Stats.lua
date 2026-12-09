@@ -1,10 +1,13 @@
 -- ControllerCam HUD: what an item's stats are worth to you.
--- The stat lines of an item's tooltip, with their value for your character in brackets beside each line. The
--- game's tooltip is only read, never written to (docs/DESIGN.md rule 11): the brackets are text of our own, laid
--- just after the game's line. As many values as fit inside the tooltip go there, the ones that matter most first;
--- what does not fit hangs on the panel under it (Tooltip.lua).
---   +10 Agility   (+20 RAP, +10 AP, +0.19% crit, +0.5% dodge)
---   +10 Intellect (+150 mana, +0.17% spell crit)
+-- The stat lines of an item's tooltip, with their value for your character in brackets at the end of each line.
+-- Written into the game's own line (SetText on a line it already has, from the item post-call, before the game
+-- sizes the tooltip), so the tooltip widens to hold it. Nothing else of the tooltip's is touched: no line added,
+-- no Show, no field of the game's written (docs/DESIGN.md rule 11).
+-- Where a line can't be written, or the game did not widen its tooltip for one, the brackets are text of our own
+-- laid just after the line instead, in its font and size: as many values as fit inside the tooltip, the ones that
+-- matter most first, and what does not fit on the panel under it (Tooltip.lua).
+--   +10 Agility   (+20 RAP, +10 AP, +0.2% crit, +0.4% dodge)
+--   +10 Intellect (+150 mana, +0.2% spell crit)
 -- By your class: Strength and Agility into attack power and ranged attack power, Agility into crit and dodge,
 -- Stamina into health, Intellect into mana and spell crit (for classes with mana), Spirit into mana and health
 -- regained every five seconds (the mana while not casting; health for every class). Crit and dodge per point are
@@ -88,7 +91,10 @@ local function PerPoint(fromGame, statIndex, at60)
     return 60 / (at60 * Level())                                 -- fewer points per % at low level
 end
 
-local function Pct(v) return ("%.2f%%"):format(v):gsub("%.?0+%%$", "%%") end
+-- A share: to one place, or two below a tenth so a small one is not lost ("+0.9%", "+0.05%", "+1%")
+local function Pct(v)
+    return (v >= 0.1 and "%.1f%%" or "%.2f%%"):format(v):gsub("%.?0+%%$", "%%")
+end
 
 -- A colour per kind of value, so they read at a glance; the brackets grey
 ST.COLOR = { ap = "ff9a4d", rap = "8fdc5a", crit = "ffd24a", dodge = "6fd6c0", health = "5fe06a", mana = "6fa8ff",
@@ -196,6 +202,15 @@ end
 
 local function Put(o)
     for _, m in ipairs(o.marks) do m.line, m.text = nil, nil; m.fs:Hide() end
+    o.written = {}
+end
+
+ST.inline = true              -- false once the game did not widen its tooltip for a written line: beside it then
+
+-- A written line the tooltip does not hold: the game laid it out before we wrote it, so it runs past the edge
+local function Spills(tooltip, line)
+    local right, edge = Measure(line, "GetRight"), Measure(tooltip, "GetRight")
+    return right and edge and right > edge - 2
 end
 
 -- Ours for one tooltip: a frame that goes where it goes, and hides with it
@@ -209,11 +224,26 @@ local function Over(tooltip)
     if level then f:SetFrameLevel(level + 2) end
     f:SetSize(1, 1)
     f:SetPoint("TOPLEFT", tooltip, "TOPLEFT", 0, 0)
-    o = { frame = f, marks = {} }
+    o = { frame = f, marks = {}, written = {} }
     ST.over[tooltip] = o
     -- the tooltip filled with something else (a creature, a spell, another item): ours go with the old words
     f:SetScript("OnUpdate", ns.Protect(function()
         if not (ST.active and ns.db.statValues) then Put(o); return end         -- switched off
+        -- once laid out: the lines written into it inside it, or put back as the game wrote them and beside
+        local spilt
+        for _, w in ipairs(o.written) do
+            if Words(w.line) == w.text and Spills(tooltip, w.line) then
+                spilt = true
+                pcall(w.line.SetText, w.line, w.was)
+            end
+        end
+        o.written = {}
+        if spilt then
+            ST.inline = false
+            ns.Note("stat worth: the game did not widen %s for its written lines; beside them from now on",
+                tostring(ns.Plain(Measure(tooltip, "GetWidth"))))
+            ST.Lines(tooltip)
+        end
         for _, m in ipairs(o.marks) do
             if m.line then
                 local shown = m.line.IsShown == nil or ns.Yes(m.line:IsShown())
@@ -231,18 +261,48 @@ local function RightOf(name, i)
     if right and right.IsShown and ns.Yes(right:IsShown()) and (Words(right) or "") ~= "" then return right end
 end
 
+-- How wide a line of the tooltip is drawn. A line the game wraps (a long "Equip:") can give its whole length
+-- unwrapped, far wider than the tooltip; then its box is what it takes.
+local function Drawn(line)
+    local w = Measure(line, "GetStringWidth")
+    local rows = w and Measure(line, "GetNumLines")
+    if rows and rows > 1 then
+        local box = Measure(line, "GetWrappedWidth") or Measure(line, "GetWidth")
+        if box and box > 0 and box < w then w = box end
+    end
+    return w
+end
+
 -- How wide the tooltip's own words are, which is how wide the game makes it. Said by the lines themselves, so it
 -- is known as the tooltip fills; its edges are only right once it has been laid out. Nil where it does not say.
 local function Widest(name, n)
     local widest
     for i = 1, n do
         local line = _G[name .. "TextLeft" .. i]
-        local w = line and Words(line) and Measure(line, "GetStringWidth")
+        local w = line and Words(line) and Drawn(line)
         local right = w and RightOf(name, i)
         if right then w = w + (Measure(right, "GetStringWidth") or 0) + ST.BETWEEN end
         if w and (not widest or w > widest) then widest = w end
     end
     return widest
+end
+
+-- Ours drawn as the game's line is: its font, its size, its outline and shadow, at the tooltip's scale. k is how
+-- much larger one of our units is than one of the line's (1 while both go by the tooltip's scale).
+local function Like(fs, line, k)
+    local ok, file, size, flags = pcall(line.GetFont, line)
+    if ok and type(file) == "string" and type(size) == "number" and not ns.IsSecret(size) and size > 0 then
+        pcall(fs.SetFont, fs, file, size / k, type(flags) == "string" and flags or "")
+    end
+    if line.GetShadowOffset and fs.SetShadowOffset then
+        local okO, x, y = pcall(line.GetShadowOffset, line)
+        if okO and type(x) == "number" and type(y) == "number" then pcall(fs.SetShadowOffset, fs, x, y) end
+    end
+end
+
+local function Scale(region)
+    local s = Measure(region, "GetEffectiveScale")
+    if s and s > 0 then return s end
 end
 
 -- How many of a line's values fit after it, put there: 0 where there is no room, or the game does not say
@@ -257,15 +317,21 @@ local function Beside(o, name, i, widest, line, text, parts)
     end
     if not m then
         m = { fs = ns.FontString(o.frame, 10, "LEFT") }
+        for j = #ns.fonts, 1, -1 do                  -- the line's font, not the HUD's: its text size stays out
+            if ns.fonts[j] == m.fs then table.remove(ns.fonts, j); break end
+        end
         if m.fs.SetWordWrap then m.fs:SetWordWrap(false) end
         o.marks[#o.marks + 1] = m
     end
+    local ours, theirs = Scale(m.fs) or Scale(o.frame), Scale(line)
+    local k = ours and theirs and ours / theirs or 1
+    Like(m.fs, line, k)
     for n = #parts, 1, -1 do
         m.fs:SetText(Bracket(parts, 1, n))
-        local w = Measure(m.fs, "GetStringWidth")
-        if w and w <= room then
+        local w = Measure(m.fs, "GetStringWidth")              -- in our units; the room is in the line's
+        if w and w * k <= room then
             m.fs:ClearAllPoints()
-            m.fs:SetPoint("LEFT", line, "LEFT", width + ST.GAP, 0)
+            m.fs:SetPoint("LEFT", line, "LEFT", (width + ST.GAP) / k, 0)
             m.fs:Show()
             m.line, m.text = line, text
             return n
@@ -284,10 +350,18 @@ function ST.Marks(tooltip)
     return out
 end
 
--- A tooltip's stat lines with their worth. Each goes beside its line, as much of it as fits inside the tooltip;
--- what is left is returned, { { text }, ... }, for the panel under it (Inventory.lua puts it there). The
--- tooltip's lines are read, never changed: written to, they carried the HUD's name into the game's own tooltip
--- code, which the game then refused to let run.
+-- A line of the game's with its worth written at its end: true when the game's line now says it
+local function Write(line, text, parts)
+    local now = text .. " " .. Bracket(parts)
+    local ok = pcall(line.SetText, line, now)
+    return ok and Words(line) == now, now
+end
+
+-- A tooltip's stat lines with their worth, called from the game's item post-call (Inventory.lua). Written into
+-- each line; or, on the fallback, beside it as far as fits, with what is left returned, { { text }, ... }, for
+-- the panel under it. Only lines the game already made are written (SetText): adding lines made new globals
+-- of the game's in the HUD's name (GameTooltipTextLeft14 and on, on 2026-11-20), after which the game refused
+-- its own gamepad actions.
 function ST.Lines(tooltip)
     local out = {}
     if type(tooltip) == "table" and ST.over[tooltip] then Put(ST.over[tooltip]) end
@@ -305,7 +379,12 @@ function ST.Lines(tooltip)
         local fs = _G[name .. "TextLeft" .. i]
         local text = fs and Words(fs)
         local parts = text and LineParts(text)
-        if parts then
+        local wrote, now
+        if parts and ST.inline and not RightOf(name, i) then wrote, now = Write(fs, text, parts) end
+        if wrote then
+            o = o or Over(tooltip)
+            if o then o.written[#o.written + 1] = { line = fs, text = now, was = text } end
+        elseif parts then
             o = o or Over(tooltip)
             local ok, fit = pcall(Beside, o, name, i, widest, fs, text, parts)
             fit = ok and fit or 0

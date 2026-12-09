@@ -62,6 +62,9 @@ fell out of step with the game: visual sync problems, tooltips lost, controls st
     A piece of a game tooltip made by an addon taints what the game does after reading it: on 2026-11-20 that
     was the gamepad bars refusing their own actions after a vendor, until a reload. The debug report's
     `tainted` section lists every value of the game's that carries our name; it should stay empty.
+    One exception, the stat worth (`Stats.lua`): from the item post-call it writes the end of a stat line the game
+    already made (`SetText` on its `TextLeftN`). That makes no line, no global and no field of the game's, and
+    the game sizes the tooltip after the post-call; no `Show`, `AddLine` or `tooltipData` edit goes with it.
 12. **The game's dialogs, buttons and lists of windows are the game's.** No dialog of ours goes in the game's
     dialog box (`StaticPopup_Show`) and none of the game's is pressed by us (`StaticPopup_OnClick`); no script
     of a game button is replaced (`SetScript`); no window of ours is put on `UISpecialFrames`. The controller's
@@ -341,6 +344,15 @@ Ideas for later. Nothing here is built.
   fish, the most, or the most kinds in a set time). To settle first: whether this game lets addons send each
   other messages, and what it keeps secret; that both say yes before anything is sent; and what counts as fair,
   since each player's addon makes up its own weights.
+- **Wheels of your own:** radials you make yourself, that open on a press and answer the stick like the game's own.
+  The first would be Seals on a Wheel: a paladin's Seals in one wheel, as the game already does for its stacked
+  spells (the Utility Blessings open a wheel of their blessings). From there, wheels of any spells, items or macros
+  you choose. Native is the aim: look first for a way to make the game draw the wheel itself (the flyouts it uses
+  for stacked spells), and only then a wheel of our own made to match the game's look. The game's Menu wheel
+  (GamepadRadial) is closed: an entry of ours broke it in play on 2026-11-29, so nothing is ever written into it.
+  To settle first: whether a wheel can be opened, aimed and used in a fight without being blocked (casting needs
+  secure buttons, and reading the stick inside one may not be allowed), and what the press that opens it is,
+  since the triggers are never ours. Asked for as a utility other players may want (2026-12-08).
 
 ## Credits and inspiration
 
