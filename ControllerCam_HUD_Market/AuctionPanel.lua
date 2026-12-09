@@ -641,7 +641,10 @@ local function Chip(parent, key, onClick)
     b.label = ns.FontString(b, 11, "LEFT")
     b.label:SetPoint("LEFT", b.rim, "RIGHT", 6, 0)
     OneLine(b.label)
-    b:SetScript("OnClick", ns.Protect(function(self) if self.on then onClick() end end))
+    b:SetScript("OnClick", ns.Protect(function(self)
+        if key == "PAD1" and AP.PadClick() then AP:Key("PAD1", "cursor")    -- (the game's cursor pressing it: AP.Aim)
+        elseif self.on then onClick() end
+    end))
     b:SetScript("OnEnter", ns.Protect(function(self) self.lit:Show() end))
     b:SetScript("OnLeave", ns.Protect(function(self) self.lit:Hide() end))
     return b
@@ -856,6 +859,8 @@ function AP:Key(key, how)
     end
     if ns.KeyHeld(key) then press.claimed[key] = true end                  -- (let go of: the watch clears it)
     AP.heard[how] = (AP.heard[how] or 0) + 1
+    -- (a question of ours is up and the cursor's press landed on our button behind it: it is the question's A)
+    if how == "cursor" and ns.Dialog and ns.Dialog.visible then ns.Dialog.Click(1); return end
     self:Pad(key)
 end
 
@@ -865,6 +870,7 @@ function AP.WatchKeys()
     for _, key in ipairs(AP.WATCH) do
         local down = ns.KeyHeld(key)
         any = any or down
+        if down and key == "PAD1" then press.lastA = Now() end
         if down and not press.held[key] and not press.claimed[key] then
             local now = AP.Busy()
             ns.Note("market: %s seen held (before: %s, now: %s, bound: %s, the bags had the pad: %s)", key,
@@ -963,17 +969,21 @@ function AP.BagsHavePad()
     return nil
 end
 
+-- A bag window's own close button, or nil
+function AP.CloseOf(bags)
+    local close = rawget(bags, "CloseButton")
+    if type(close) ~= "table" then close = rawget(_G, tostring(bags.GetName and bags:GetName() or "") .. "CloseButton") end
+    if type(close) ~= "table" or type(close.Click) ~= "function" then return nil end
+    return close
+end
+
 -- The d-pad aimed at the bags' own close button while they are open under the Market over the house, and at
 -- nothing otherwise. Attributes change out of combat only; in a fight the keys are unbound anyway.
 function AP.AimBags()
     local open = AP.BagsOpen()
     local close = nil
     local house = HouseFrame()
-    if open and ns.db.ahBagsAway and view and view:IsShown() and Shown(house) then
-        close = rawget(open, "CloseButton")
-        if type(close) ~= "table" then close = rawget(_G, tostring(open.GetName and open:GetName() or "") .. "CloseButton") end
-        if type(close) ~= "table" or type(close.Click) ~= "function" then close = nil end
-    end
+    if open and ns.db.ahBagsAway and view and view:IsShown() and Shown(house) then close = AP.CloseOf(open) end
     if close ~= AP.bagsAim and AP.keys and not InCombatLockdown() then
         local any = false
         for key in pairs(AP.SECURE) do
@@ -1001,6 +1011,81 @@ function AP.AimBags()
     end
 end
 
+---------------------------------------------------------------------------
+-- A, over the auction house
+---------------------------------------------------------------------------
+-- The gamepad UI's cursor presses A on whatever button it is on, before any binding of ours hears it. Left alone it
+-- sat on the house's own buttons under the Market (2026-12-09, the user: "Pressing A with the exchange open just
+-- closes the exchange. Pressing A with the bag open does nothing"; the screenshot shows the cursor at the house's
+-- top corner, under the Market). So while the Market is up over the house the cursor is kept on our own button that
+-- says A, with the game's call made for addons (SmartNavigation:SetTargetButtonForFrame, as the Sets tab, the
+-- quest window and the dungeon map do): the game presses it for you, and that click is the Market's A. While the
+-- bags have the pad it goes on their own close button instead, so A puts them away. Nothing of the game's is
+-- written to or pressed by us. Not in a fight; not while a menu or pop-up of the game's is up.
+AP.AIM_EVERY = 0.2
+
+-- Whether a click on a button of ours is the game's cursor pressing it for the pad: A is down, or only just was
+function AP.PadClick()
+    if ns.KeyHeld("PAD1") then return true end
+    return AP.press.lastA ~= nil and Now() - AP.press.lastA < AP.ECHO
+end
+
+-- The button of ours that says A on what the Market shows now, or nil
+function AP.AButton()
+    if not view then return nil end
+    if AP.sheet and AP.mode ~= "exchange" then return view.salePost end
+    for _, c in ipairs(view.chips or {}) do
+        if c.key == "PAD1" and c:IsShown() then return c end
+    end
+    return nil
+end
+
+function AP.Aim()
+    local nav = rawget(_G, "SmartNavigation")
+    if type(nav) ~= "table" or type(nav.SetTargetButtonForFrame) ~= "function"
+            or type(nav.GetCurrentButton) ~= "function" then return end
+    local house = HouseFrame()
+    if InCombatLockdown() or not ns.IsGamepadUI() or ns.KeyHeld("PAD1")      -- (never under a press)
+            or not (view and view:IsShown() and Shown(house)) then return end
+    local window, button
+    local bags = AP.BagsOpen()
+    if bags and AP.BagsHavePad() then
+        if not ns.db.ahBagsAway then return end
+        window, button = bags, AP.CloseOf(bags)
+    else
+        local busy = AP.Busy()
+        if busy and busy ~= "a question of ours" then return end             -- (the cursor is the menu's)
+        window, button = house, AP.AButton()
+    end
+    if not button then return end
+    local ok, at = pcall(nav.GetCurrentButton, nav)
+    if ok and rawequal(at, button) then return end
+    if AP.aimedAt and Now() - AP.aimedAt < AP.AIM_EVERY then return end
+    AP.aimedAt = Now()
+    if pcall(nav.SetTargetButtonForFrame, nav, window, button) then
+        AP.aims = (AP.aims or 0) + 1
+        if button ~= AP.aimedOn then
+            AP.aimedOn = button
+            ns.Note("market: the game's cursor sent to %s", window == house and "our A button" or "the bags' close button")
+        end
+    end
+end
+
+-- Over the game's bags, which the gamepad UI opens with the house and draws over anything lower; under a pop-up of
+-- the game's while one is up, so it can still be read. Our own questions stay above (Core.lua).
+AP.LAYER, AP.UNDER_POPUP = "FULLSCREEN", "HIGH"
+function AP.SetLayer()
+    if not view then return end
+    local busy, layer = AP.Busy(), AP.LAYER
+    for _, name in ipairs(AP.POPUPS) do
+        if busy == name then layer = AP.UNDER_POPUP end
+    end
+    if layer == AP.layer then return end
+    AP.layer = layer
+    view:SetFrameStrata(layer)
+    if pane then pane:SetFrameStrata(layer) end
+end
+
 -- What the Broker says of the bags while they are open under the Market, or nil
 function AP.BagsSay()
     if not AP.bagsState then return nil end
@@ -1008,7 +1093,7 @@ function AP.BagsSay()
         if AP.bagsState == "pad" then
             return L["Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again."]
         end
-        return L["Your bags are open over the Market. The d-pad puts them away."]
+        return L["Your bags are open behind the Market. The d-pad puts them away."]
     end
     if AP.bagsState == "pad" then
         return L["Your bags have the controller. B closes them, and the Market hears your buttons again."]
@@ -1244,7 +1329,7 @@ local function BuildView()
         if AP.SECURE[key] and AP.bagsAim then AP.bagsPutAt = Now() end   -- (this press clicked the bags' close)
         if AP.WATCHED[key] then AP:Key(key, "binding") else AP:Pad(key) end
     end, function() AP:HideView() end, AP.SECURE)
-    view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway() end))
+    view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway(); AP.SetLayer(); AP.Aim() end))
     view:SetScript("OnHide", ns.Protect(function()
         AP.keys:Set(false)
         AP.Tip(nil)                                          -- (its tooltip goes with it)
@@ -1257,7 +1342,7 @@ end
 local function BuildPane()
     pane = CreateFrame("Frame", "ControllerCamHUD_MarketPane", view or UIParent)   -- (in the Market, over it)
     pane:SetSize(PANE_W, PANE_H)
-    pane:SetFrameStrata("DIALOG")
+    pane:SetFrameStrata(AP.layer or AP.LAYER)
     pane:EnableMouse(false)
     Felt(pane, 1)
     pane.icon = pane:CreateTexture(nil, "ARTWORK")
@@ -1598,7 +1683,7 @@ local function Chart(id, series)
         for i, e in ipairs(h) do if e.past and Back(i, e) < 30 then books = books + 1 end end
     end
     chart.books = books
-    pane.caption:SetText((books > 0 and L["Faint: the house's books before you came. Then a price at each bell."])
+    pane.caption:SetText((books > 0 and L["Faded: prices from before you joined"])
         or (series and L["A price at each bell: green up, red down"])
         or (ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"])
         or L["30 days, the day's lowest: green up, red down"])
@@ -3392,7 +3477,8 @@ function AP:ShowView()
     if not (house and house.IsShown and house:IsShown()) then house = nil end
     view:ClearAllPoints()
     view:SetParent(house or UIParent)                        -- (it closes with the house)
-    view:SetFrameStrata("DIALOG")
+    AP.layer = nil                                           -- (a new parent: its layer said again)
+    AP.SetLayer()
     local l, b, r, t = AP.Place(house)
     local k = Measure(view, "GetEffectiveScale", 1) / Measure(UIParent, "GetEffectiveScale", 1)
     view:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l / k, t / k)
@@ -3520,6 +3606,11 @@ function AP.Describe()
         AP.BagsOpen() and "open" or "closed", tostring(AP.BagsHavePad()), AP.heard.bags or 0, AP.bagsPut or 0,
         tostring(ns.db.ahBagsAway), tostring(AP.bagsAim ~= nil),
         tostring(AP.keys and AP.keys.secure and AP.keys.secure.PADDUP or false))
+    local nav = rawget(_G, "SmartNavigation")
+    local okAt, at = pcall(function() return nav and nav:GetCurrentButton() end)
+    rows[#rows + 1] = ("A over the house: the game's cursor sent %d times; it is on %s; A heard from its press %d times; layer %s"):format(
+        AP.aims or 0, (not (okAt and at) and "nothing read") or (rawequal(at, AP.AButton()) and "our A button") or "something else",
+        AP.heard.cursor or 0, tostring(AP.layer))
     local level = ns.Exchange and ns.Exchange.Level()
     rows[#rows + 1] = ("the Exchange's chart: %s of a house's books drawn last"):format(tostring(pane and pane.chart
         and pane.chart.books or "none"))
