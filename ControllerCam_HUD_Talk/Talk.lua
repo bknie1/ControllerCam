@@ -115,6 +115,10 @@ T.RELOADS = 3                  -- a model loaded more often than this while push
 T.PUSH_IN = 1.4                -- ...slowly (seconds: a time constant, most of the way in after three of them)
 T.PUSH_OUT = 0.6               -- ...and back out to full length a little quicker once they are quiet
 T.SETTLE = 0.002               -- a change smaller than this is not drawn
+T.FIT_ROOM = 1.1               -- an NPC may stand this much taller in its frame than you in yours before it is
+                               -- shrunk to fit (T.Fit: a dryad's head was lost over the scene, 2026-12-09)
+T.FIT_MIN = 0.4                -- ...to no less than this share of its size
+T.FIT_WAIT = 3                 -- seconds the game has to say how tall a model is
 T.SEEN = 12                    -- buttons the game's cursor was seen on, kept for the debug report
 T.PARTY = 4
 T.WINDOWS = { gossip = "GossipFrame", quest = "QuestFrame" }
@@ -693,6 +697,7 @@ function T.Pose(f)
     if not m or f.from ~= "model" then return end
     Try(m.SetPortraitZoom, m, 0)
     Try(m.SetCamDistanceScale, m, 1)
+    Try(m.SetModelScale, m, f.scale or 1)
     Try(m.SetFacing, m, f.facing or 0)
     Try(m.SetAnimation, m, T.Gesture(f) or (f.talking and T.TALK_ANIM) or T.REST_ANIM)
     T.Measure(f)
@@ -729,6 +734,7 @@ local function Cast(f, unit, facing)
     f.facing, f.talking, f.from, f.unit = facing, false, nil, unit
     f.zoom, f.depth, f.middle, f.measured = 0, nil, nil, nil   -- someone new: seen full length first
     f.loads, f.still = 0, nil
+    f.scale, f.top, f.tall = nil, nil, nil
     local here = ns.Yes(Try(UnitExists, unit))
     if not (here and f.model) then
         f:Hide()
@@ -743,8 +749,84 @@ local function Cast(f, unit, facing)
     end
     f.from = "model"
     T.Pose(f)
+    if stage and (rawequal(f, stage.you) or rawequal(f, stage.npc)) then T.Gauge(f, unit) end
     return f.from
 end
+
+-- How tall a figure's model is: the game's camera on a model is the model's own, and some (a dryad, a keeper of
+-- the grove) are framed closer than their height allows, their heads lost over the scene. The game says how tall
+-- a unit's model is only through an actor of its ModelScene (its bounding box): one hidden actor each for you
+-- and the NPC, read once loaded. An NPC that stands taller in its frame than you in yours is shrunk to fit as you
+-- do (T.Fit); with no ModelScene, or no height said, they stand as the game frames them.
+function T.Probe()
+    if T.probe ~= nil then return T.probe or nil end
+    T.probe = false
+    local ok, scene = pcall(CreateFrame, "ModelScene", nil, UIParent)
+    if not ok or type(scene) ~= "table" or type(scene.CreateActor) ~= "function" then return nil end
+    Try(scene.SetSize, scene, 8, 8)
+    Try(scene.SetPoint, scene, "TOPRIGHT", UIParent, "BOTTOMLEFT", 0, 0)    -- (off the screen)
+    T.probe = { scene = scene, actors = {} }
+    return T.probe
+end
+
+function T.Gauge(f, unit)
+    local probe = T.Probe()
+    if not probe then return end
+    local key = rawequal(f, stage.you) and "you" or "npc"
+    local actor = probe.actors[key]
+    if not actor then
+        actor = Try(probe.scene.CreateActor, probe.scene)
+        if type(actor) ~= "table" then return end
+        probe.actors[key] = actor
+        Try(actor.SetAlpha, actor, 0)
+    end
+    local ok, set = pcall(actor.SetModelByUnit, actor, unit)
+    if not ok or set == false then return end
+    f.tall = { actor = actor, waited = 0 }
+end
+
+-- The bottom and top of an actor's model (its bounding box: two vectors, or six numbers), once loaded
+local function Box(actor)
+    local a, b, c, d, e, g = Try(actor.GetActiveBoundingBox, actor)
+    local lo, hi
+    if type(a) == "table" then
+        lo, hi = Num(a.z), type(b) == "table" and Num(b.z) or nil
+    else
+        lo, hi = Num(c), Num(g)
+    end
+    if lo and hi and hi - lo > 0.1 then return lo, hi end
+end
+
+-- Each frame, until both are measured: how tall you and the NPC are, then the NPC shrunk to fit if need be
+function T.Fit(dt)
+    if not stage then return end
+    local npc, you = stage.npc, stage.you
+    for _, f in ipairs({ you, npc }) do
+        local t = f.tall
+        if t and not t.done then
+            t.waited = t.waited + (dt or 0)
+            local lo, hi = Box(t.actor)
+            if hi then
+                f.top, t.done = hi - lo, true
+            elseif t.waited >= T.FIT_WAIT then
+                t.done = true
+            end
+        end
+    end
+    if npc.scale or not (npc.tall and npc.tall.done and you.tall and you.tall.done) then return end
+    npc.scale = 1
+    if not (npc.top and you.top and npc.measured and you.measured) then return end
+    -- how far over its camera's aim the head stands, for its camera's distance: you as the measure
+    local room = (you.top - you.middle) / you.depth * T.FIT_ROOM
+    local reach = (npc.top - npc.middle) / npc.depth
+    if reach <= room then return end
+    local k = math.max(T.FIT_MIN, math.min(1, (room * npc.depth + npc.middle) / npc.top))
+    npc.scale = k
+    if npc.model and npc.from == "model" then Try(npc.model.SetModelScale, npc.model, k) end
+    T.Log(("a tall NPC (%s, %.1f high): shrunk to %.2f to stand in the scene"):format(
+        tostring(T.page and T.page.name or "?"), npc.top, k))
+end
+
 
 local function Talking(f, on)
     if not (f and f.from == "model") or f.talking == on then return end
@@ -840,6 +922,16 @@ function T.Perform(dt)
             if model then Try(model.SetAnimation, model, T.ANIMS[beat] or T.TALK_ANIM) end
         end
     end
+end
+
+function T.DescribeFit()
+    if not stage then return "" end
+    local you, npc = stage.you, stage.npc
+    if T.probe == false then return "heights: no ModelScene" end
+    local function H(f) return f.top and ("%.1f"):format(f.top) or (f.tall and not f.tall.done and "waiting" or "not told") end
+    local id = npc.model and Num(Try(npc.model.GetModelFileID, npc.model))
+    return ("heights: you %s, NPC %s%s, model file %s"):format(H(you), H(npc),
+        (npc.scale and npc.scale < 1) and (", shrunk to %.2f"):format(npc.scale) or "", id and tostring(id) or "?")
 end
 
 function T.DescribeAct()
@@ -1746,6 +1838,7 @@ function T.Tick(dt)
     end
     T.KeepTalking(dt)
     T.Perform(dt)
+    T.Fit(dt)
     T.Camera(dt)
     T.Glide(dt)
     T.Stick(dt)
@@ -2486,6 +2579,7 @@ local function Unload(f)
         f.model:Hide()
     end
     f.from, f.talking, f.zoom = nil, nil, 0
+    f.scale, f.top, f.tall = nil, nil, nil
     f:Hide()
 end
 
@@ -2806,9 +2900,9 @@ function T.Describe()
         T.window and (Str(Try(T.window.GetName, T.window)) or "?") or "-", T.WordsReport(),
         T.voiced and ", voiced" or "",
         cast.you or "none", (cast.npc or "none") .. (cast.shared and (" (a quest " .. (cast.shared == "item" and "an item starts" or "your party shares") .. ": across from you " .. tostring(cast.by) .. ")") or ""), cast.party or 0,
-        stage and (" (pushed in: you %.2f, NPC %.2f; NPC's camera %.1f away, its middle %.1f high%s; models loaded: you %d, NPC %d)"):format(
+        stage and (" (pushed in: you %.2f, NPC %.2f; NPC's camera %.1f away, its middle %.1f high%s; %s; models loaded: you %d, NPC %d)"):format(
             stage.you.zoom or 0, stage.npc.zoom or 0, stage.npc.depth or T.DEPTH, stage.npc.middle or T.MIDDLE,
-            stage.npc.measured and "" or ", not told: guessed", stage.you.loads or 0, stage.npc.loads or 0) or "",
+            stage.npc.measured and "" or ", not told: guessed", T.DescribeFit(), stage.you.loads or 0, stage.npc.loads or 0) or "",
         T.DescribeAct(),
         (dock and dock.SetIgnoreParentAlpha) and "inside the window" or "missing", tostring(T.reached),
         #seen > 0 and table.concat(seen, ", ") or "nothing yet", S and S.Describe and S.Describe() or "-")
