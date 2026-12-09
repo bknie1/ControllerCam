@@ -1518,10 +1518,10 @@ lister les trajets aériens dont la durée est connue
 portée du filet de %d à %d
 de %d à %d filets à la fois
 de %d à %d vies
-Votre record sur cette route !
 À terre ! +%d
-Abattu ! %d d'or non mis à l'abri perdu
+Abattu ! La chute coûte %d d'or
 Abattu !
+Les %d d'or non mis à l'abri de la manche sont perdus aussi
 Heurté ! Vies restantes : %d
 Pris au filet ! Vies restantes : %d
 Roussi ! Vies restantes : %d
@@ -1535,6 +1535,7 @@ Un zeppelin de votre camp : tenez leurs filets à l'écart !
 Leur zeppelin : abattez-le au filet avant qu'il ne vous prenne !
 Un drake ! Évitez son feu et prenez-le au filet pour le chasser
 Manche %d réussie : %d d'or mis à l'abri
+Record battu : manches réussies %d
 Le drake s'envole au loin
 Escorté sain et sauf : +%d
 Il est passé, empêtré
@@ -1544,7 +1545,7 @@ Leur zeppelin est à terre ! +%d
 Le drake s'enfuit ! +%d
 %s battre des ailes  ·  évitez cimes des arbres, filets, feu et zeppelins : ceux de votre camp sont des amis
 %s prenez des cavaliers au filet pour de l'or de vol  ·  stick gauche : avancer et reculer  ·  %s haute altitude
-Réussissez une manche pour mettre son or à l'abri : abattu, il est perdu  ·  %s %s améliorations
+Réussissez des manches pour monter au classement  ·  abattu : la manche à nouveau, pour %d%% de votre or  ·  %s %s améliorations
 %s %s %d : %s, %d d'or
 %s suivante
 %d d'or à dépenser
@@ -1552,20 +1553,30 @@ Facile
 Filets en gerbe
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
-%s revoler depuis la manche 1
+%s revoler la manche %d, améliorations gardées
 %s battre des ailes
 %s filet
 %s haute altitude
 %s : un jeu en chemin
-record sur cette route : %d
+votre record : manches réussies %d, %d d'or
 %d d'or de vol à dépenser en améliorations
 %s : retour au jeu (%d d'or de vol)
+Manches réussies
+Or
+Manches réussies : %d
+Chutes : %d, -%d d'or
++%d d'or en bonus : la manche où vous avez atterri, hors classement
+Premier au classement !
+Fin du vol
+Le jeu facile n'a pas de place au classement
+Place %d sur %d au classement
+Pas au classement cette fois
 Le jeu de vol se joue à la manette, dans l'interface manette.
 Le jeu de vol est désactivé : /cchud flightgame on
 Le jeu de vol se joue pendant un vol.
 Jeu de vol : jouer / haute altitude
 Jeu de vol : gagné %d, dépensé %d, perdu %d, %d à dépenser.
-Aucune route jouée pour l'instant.
+Aucune partie au classement pour l'instant.
 Filet plus large
 attrape les cavaliers de plus loin
 Rechargement rapide
@@ -1573,7 +1584,7 @@ tirez plus tôt, et un filet de plus en l'air
 Harnais épais
 une vie de plus à chaque partie
 pendant un vol : lancer le jeu de vol, ou le mettre en haute altitude et l'en ramener
-le jeu de vol : votre record sur chaque route, votre or de vol et vos améliorations
+le jeu de vol : le classement de toutes les parties, votre or de vol et vos améliorations
 Vols cinématiques : la caméra tourne autour de vous
 pendant le film, la caméra tourne lentement autour de vous et de votre monture, un tour complet en une minute et demie environ, et revient derrière vous avant l'atterrissage. Désactivé : un plan fixe
 Hors ligne
@@ -1832,31 +1843,39 @@ Donjons
 Dans le guide de l'aventurier du jeu
 Vu tomber %d fois
 Pas encore vu tomber
+à rendre
+encore %d
+À partir du niveau %d
+étape %d sur %d
+1 étape avant
+Celle-ci est déjà faite.
+Prête à rendre
+Dans votre journal de quêtes
+Pas encore prise
+La suite de quêtes
+Comment l'obtenir
+Terminées : %d
+Après %s
+À rendre à %s
+Suivre cette quête
+Voir sur la carte
 Quêtes
 Aucune connue pour l'instant. Les quêtes que vous prenez pour ce donjon s'affichent ici.
-Dans votre journal de quêtes
-Prête à rendre
-À rendre à %s
-Pas encore prise
-En cours : %s (%d sur %d) est dans votre journal de quêtes
-Commence par %s (1 sur %d)
-Ensuite : %s (%d sur %d)
-Après %s
-À partir du niveau %d
-Terminées : %d
 Boss
+Aucun boss vaincu ici pour l'instant. Chaque boss vaincu ici s'ajoute à la liste, avec le butin que vous y prenez.
 Rien vu tomber pour l'instant
 Tous les donjons
+Pour le niveau %d
 Ce continent
 Cette zone
+Pour votre niveau
 Aucun donjon dans cette zone.
+Aucun donjon pour votre niveau pour l'instant.
 Aucun donjon ici.
 Aucune quête connue pour l'instant.
 Quêtes : %d dans votre journal, %d pas encore acceptées
-Masquer le journal
-Journal du donjon
-Marquer la quête suivante
 Niveau
+Quête suivante
 %s se trouve par ici
 On ne sait pas encore où se trouve %s
 Cliquez pour voir sa carte
@@ -2236,12 +2255,12 @@ le reste est peut-être encore en vente
 Le Courtier
 Marché
 Vos sacs ont la manette. Appuyez sur la croix : elle les range et le Marché entend de nouveau vos boutons.
-Vos sacs sont ouverts par-dessus le Marché. La croix les range.
+Vos sacs sont ouverts derrière le Marché. La croix les range.
 Vos sacs ont la manette. B les ferme, et le Marché entend de nouveau vos boutons.
 chaque pièce comptée, l'ami
 Rien dans vos sacs ne peut être vendu ici.
 Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.
-En pâle : les livres de la maison avant votre arrivée. Ensuite, un prix à chaque cloche.
+En pâle : les prix d'avant votre arrivée
 Un prix à chaque cloche : vert en hausse, rouge en baisse
 Une bougie par visite : vert clôturé plus haut, rouge plus bas
 30 jours, le plus bas du jour : vert en hausse, rouge en baisse

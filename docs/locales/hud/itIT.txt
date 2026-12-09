@@ -1518,10 +1518,10 @@ elenca le rotte di volo di cui si conosce la durata
 portata della rete da %d a %d
 da %d a %d reti alla volta
 da %d a %d vite
-Il tuo record su questa rotta!
 A terra! +%d
-Abbattuto! Persi %d oro non messi al sicuro
+Abbattuto! La caduta costa %d oro
 Abbattuto!
+Anche i %d oro del round non messi al sicuro sono persi
 Urto! Vite rimaste: %d
 Preso nella rete! Vite rimaste: %d
 Bruciacchiato! Vite rimaste: %d
@@ -1535,6 +1535,7 @@ Uno zeppelin della tua fazione: tieni lontane le loro reti!
 Il loro zeppelin: abbattilo con la rete prima che prenda te!
 Un draco! Schiva il suo fuoco e colpiscilo con la rete per scacciarlo
 Round %d superato: %d oro messi al sicuro
+Oltre il tuo record: round superati %d
 Il draco vola via
 Scortato sano e salvo: +%d
 Ce l'ha fatta, ma impigliato
@@ -1544,7 +1545,7 @@ Il loro zeppelin è a terra! +%d
 Il draco fugge! +%d
 %s battere le ali  ·  schiva cime degli alberi, reti, fuoco e zeppelin: quelli della tua fazione sono amici
 %s cattura cavalieri con la rete per oro di volo  ·  levetta sinistra: avanti e indietro  ·  %s alta quota
-Supera un round per mettere al sicuro il suo oro: se ti abbattono, è perso  ·  %s %s potenziamenti
+Supera i round per salire in classifica  ·  se ti abbattono: di nuovo il round, per il %d%% del tuo oro  ·  %s %s potenziamenti
 %s %s %d: %s, %d oro
 %s successivo
 %d oro da spendere
@@ -1552,20 +1553,30 @@ Facile
 Reti a ventaglio
 %d oro di volo
 Abbattuto al round %d con %d oro di volo
-%s vola di nuovo dal round 1
+%s vola di nuovo il round %d, potenziamenti tenuti
 %s battere le ali
 %s rete
 %s alta quota
 %s: un gioco durante il viaggio
-record su questa rotta: %d
+il tuo record: round superati %d, %d oro
 %d oro di volo da spendere in potenziamenti
 %s: torna al gioco (%d oro di volo)
+Round superati
+Oro
+Round superati: %d
+Cadute: %d, -%d oro
++%d oro bonus: il round in cui sei atterrato, fuori classifica
+Primo in classifica!
+Fine del volo
+Il gioco facile non ha posto in classifica
+Posto %d di %d in classifica
+Questa volta non in classifica
 Il gioco di volo si gioca con il controller, nell'interfaccia gamepad.
 Il gioco di volo è disattivato: /cchud flightgame on
 Il gioco di volo si gioca durante un volo.
 Gioco di volo: gioca / alta quota
 Gioco di volo: guadagnato %d, speso %d, perso %d, %d da spendere.
-Nessuna rotta giocata finora.
+Ancora nessuna partita in classifica.
 Rete più larga
 cattura i cavalieri da più lontano
 Ricarica rapida
@@ -1573,7 +1584,7 @@ spara di nuovo prima, e una rete in più in aria
 Imbracatura spessa
 una vita in più a ogni partita
 in volo: avvia il gioco di volo, o portalo in alta quota e ritorno
-il gioco di volo: il tuo record su ogni rotta, il tuo oro di volo e i tuoi potenziamenti
+il gioco di volo: la classifica di tutte le partite, il tuo oro di volo e i tuoi potenziamenti
 Voli cinematografici: la telecamera ti gira intorno
 durante il film la telecamera gira lentamente intorno a te e alla tua cavalcatura, un giro completo in circa un minuto e mezzo, e torna alle tue spalle prima dell'atterraggio. Disattivato: un'inquadratura fissa
 Offline
@@ -1832,31 +1843,39 @@ Spedizioni
 Nella guida all'avventura del gioco
 Visto cadere %d volte
 Non ancora visto cadere
+consegnala
+ne mancano %d
+Dal livello %d
+passo %d di %d
+1 passo prima
+Questa l'hai già fatta.
+Pronta da consegnare
+Nel tuo registro missioni
+Non ancora presa
+La serie
+Come ottenerla
+Completate: %d
+Dopo %s
+Da consegnare a %s
+Segui questa missione
+Mostra sulla mappa
 Missioni
 Nessuna ancora nota. Le missioni che prendi per questo dungeon compaiono qui.
-Nel tuo registro missioni
-Pronta da consegnare
-Da consegnare a %s
-Non ancora presa
-In corso: %s (%d di %d) è nel tuo registro delle missioni
-Inizia con %s (1 di %d)
-Prossima: %s (%d di %d)
-Dopo %s
-Dal livello %d
-Completate: %d
 Boss
+Qui non ne hai ancora battuto nessuno. Ogni boss che batti qui compare nell'elenco, con il bottino che gli prendi.
 Ancora nulla visto cadere
 Tutte le spedizioni
+Per il livello %d
 Questo continente
 Questa zona
+Per il tuo livello
 Nessun dungeon in questa zona.
+Ancora nessun dungeon per il tuo livello.
 Nessun dungeon qui.
 Nessuna missione nota per ora.
 Missioni: %d nel tuo registro, %d non ancora accettate
-Nascondi il registro
-Registro del dungeon
-Segna la prossima missione
 Piano
+Prossima missione
 %s è da queste parti
 Non si sa ancora dove si trovi %s
 Clicca per la sua mappa
@@ -2236,12 +2255,12 @@ il resto potrebbe essere ancora in vendita
 Il Mediatore
 Mercato
 Le tue borse hanno il controller. Premi la croce direzionale: le mette via e il Mercato sente di nuovo i tuoi tasti.
-Le tue borse sono aperte sopra il Mercato. La croce direzionale le mette via.
+Le tue borse sono aperte dietro il Mercato. La croce direzionale le mette via.
 Le tue borse hanno il controller. B le chiude, e il Mercato sente di nuovo i tuoi tasti.
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
-Tenue: i libri della casa prima del tuo arrivo. Poi un prezzo a ogni campanella.
+Tenue: prezzi di prima del tuo arrivo
 Un prezzo a ogni campanella: verde in salita, rosso in discesa
 Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 30 giorni, il più basso del giorno: verde su, rosso giù

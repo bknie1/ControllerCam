@@ -1518,10 +1518,10 @@ listar as rotas de voo cujo tempo é conhecido
 alcance da rede de %d para %d
 de %d para %d redes de uma vez
 de %d para %d vidas
-Seu recorde nesta rota!
 Ao chão! +%d
-Abatido! %d de ouro não guardado perdido
+Abatido! A queda custa %d de ouro
 Abatido!
+Os %d de ouro não guardados da rodada também se perdem
 Bateu! Vidas restantes: %d
 Preso na rede! Vidas restantes: %d
 Chamuscado! Vidas restantes: %d
@@ -1535,6 +1535,7 @@ Um zepelim do seu lado: mantenha as redes deles longe dele!
 O zepelim deles: derrube-o com a rede antes que ele pegue você!
 Um draco! Desvie do fogo dele e use a rede para espantá-lo
 Rodada %d concluída: %d de ouro guardado
+Passou do seu recorde: rodadas concluídas %d
 O draco vai embora voando
 Escoltado em segurança: +%d
 Conseguiu passar, enroscado
@@ -1544,7 +1545,7 @@ O zepelim deles caiu! +%d
 O draco foge! +%d
 %s bater as asas  ·  desvie de copas das árvores, redes, fogo e zepelins: os do seu lado são amigos
 %s pegue cavaleiros com a rede por ouro de voo  ·  analógico esquerdo: para a frente e para trás  ·  %s grande altitude
-Conclua uma rodada para guardar o ouro dela: abatido, ele se perde  ·  %s %s melhorias
+Conclua rodadas para subir no placar  ·  abatido: a rodada de novo, por %d%% do seu ouro  ·  %s %s melhorias
 %s %s %d: %s, %d de ouro
 %s próxima
 %d de ouro para gastar
@@ -1552,20 +1553,30 @@ Fácil
 Redes espalhadas
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
-%s voar de novo desde a rodada 1
+%s voar a rodada %d de novo, melhorias mantidas
 %s bater as asas
 %s rede
 %s grande altitude
 %s: um jogo no caminho
-recorde nesta rota: %d
+seu recorde: rodadas concluídas %d, %d de ouro
 %d de ouro de voo para melhorias
 %s: voltar ao jogo (%d de ouro de voo)
+Rodadas concluídas
+Ouro
+Rodadas concluídas: %d
+Quedas: %d, -%d de ouro
++%d de ouro bônus: a rodada em que você pousou, fora do placar
+Primeiro no placar!
+Fim do voo
+O jogo fácil não tem lugar no placar
+Lugar %d de %d no placar
+Fora do placar desta vez
 O jogo de voo é jogado com controle, na interface de controle.
 O jogo de voo está desligado: /cchud flightgame on
 O jogo de voo é jogado durante um voo.
 Jogo de voo: jogar / grande altitude
 Jogo de voo: ganho %d, gasto %d, perdido %d, %d para gastar.
-Nenhuma rota jogada ainda.
+Nenhuma partida no placar ainda.
 Rede mais larga
 pega cavaleiros de mais longe
 Recarga rápida
@@ -1573,7 +1584,7 @@ dispare de novo mais cedo, e uma rede a mais no ar
 Arreio grosso
 uma vida a mais em cada partida
 num voo: iniciar o jogo de voo, ou levá-lo à grande altitude e de volta
-o jogo de voo: seu recorde em cada rota, seu ouro de voo e suas melhorias
+o jogo de voo: o placar de todas as partidas, seu ouro de voo e suas melhorias
 Voos cinematográficos: a câmera gira ao seu redor
 no filme, a câmera gira devagar ao redor de você e da sua montaria, uma volta inteira em cerca de um minuto e meio, e volta para trás de você antes do pouso. Desligado: uma cena parada
 Offline
@@ -1832,31 +1843,39 @@ Masmorras
 No guia de aventura do jogo
 Visto cair %d vezes
 Ainda não visto cair
+entregue
+faltam %d
+A partir do nível %d
+passo %d de %d
+1 passo antes
+Essa você já fez.
+Pronta para entregar
+No seu registro de missões
+Ainda não aceita
+A cadeia
+Como conseguir
+Concluídas: %d
+Depois de %s
+Entregar a %s
+Rastrear esta missão
+Mostrar no mapa
 Missões
 Nenhuma conhecida ainda. As missões que você pegar para esta masmorra aparecem aqui.
-No seu registro de missões
-Pronta para entregar
-Entregar a %s
-Ainda não aceita
-Em andamento: %s (%d de %d) está no seu registro de missões
-Começa com %s (1 de %d)
-Próxima: %s (%d de %d)
-Depois de %s
-A partir do nível %d
-Concluídas: %d
 Chefes
+Nenhum chefe derrotado aqui ainda. Cada chefe que você vencer aqui aparece na lista, com o que você saquear dele.
 Nada visto cair ainda
 Todas as masmorras
+Para o nível %d
 Este continente
 Esta zona
+Para o seu nível
 Nenhuma masmorra nesta zona.
+Ainda não há masmorras para o seu nível.
 Nenhuma masmorra aqui.
 Nenhuma missão conhecida ainda.
 Missões: %d no seu registro, %d ainda não aceitas
-Ocultar o registro
-Registro da masmorra
-Marcar a próxima missão
 Andar
+Próxima missão
 %s está por aqui
 Ainda não se sabe onde %s está
 Clique para ver o mapa
@@ -2236,12 +2255,12 @@ o resto ainda pode estar à venda
 O Corretor
 Mercado
 Suas bolsas estão com o controle. Aperte o direcional: ele guarda as bolsas e o Mercado volta a ouvir seus botões.
-Suas bolsas estão abertas por cima do Mercado. O direcional guarda as bolsas.
+Suas bolsas estão abertas por trás do Mercado. O direcional guarda as bolsas.
 Suas bolsas estão com o controle. B fecha as bolsas, e o Mercado volta a ouvir seus botões.
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
 Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
-Esmaecido: os livros da casa antes de você chegar. Depois, um preço a cada sino.
+Esmaecido: preços de antes de você
 Um preço a cada sino: verde em alta, vermelho em baixa
 Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 30 dias, o menor do dia: verde sobe, vermelho desce

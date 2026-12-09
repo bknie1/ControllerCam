@@ -1518,10 +1518,10 @@ die Flugstrecken mit bekannter Zeit auflisten
 Netzreichweite %d auf %d
 %d auf %d Netze gleichzeitig
 %d auf %d Leben
-Deine Bestleistung auf dieser Strecke!
 Gelandet! +%d
-Abgeschossen! %d nicht gesichertes Gold verloren
+Abgeschossen! Der Absturz kostet %d Gold
 Abgeschossen!
+Das ungesicherte Gold der Runde (%d) ist auch verloren
 Angestoßen! Verbleibende Leben: %d
 Im Netz! Verbleibende Leben: %d
 Versengt! Verbleibende Leben: %d
@@ -1535,6 +1535,7 @@ Ein Zeppelin deiner Seite: halte ihre Netze von ihm fern!
 Ihr Zeppelin: hol ihn mit dem Netz herunter, bevor er dich erwischt!
 Ein Drache! Weiche seinem Feuer aus und vertreibe ihn mit dem Netz
 Runde %d geschafft: %d Gold gesichert
+Über deiner Bestleistung: Runden geschafft %d
 Der Drache fliegt davon
 Sicher hinübergeleitet: +%d
 Er hat es geschafft, verheddert
@@ -1544,7 +1545,7 @@ Ihr Zeppelin ist unten! +%d
 Der Drache flieht! +%d
 %s flattern  ·  weiche Baumkronen, Netzen, Feuer und Zeppelinen aus: die deiner Seite sind Freunde
 %s fang Reiter mit dem Netz für Fluggold  ·  linker Stick: vor und zurück  ·  %s große Höhe
-Schaffe eine Runde, um ihr Gold zu sichern: abgeschossen ist es verloren  ·  %s %s Verbesserungen
+Schaffe Runden, um auf der Bestenliste zu steigen  ·  abgeschossen: die Runde noch einmal, für %d%% deines Golds  ·  %s %s Verbesserungen
 %s %s %d: %s, %d Gold
 %s nächste
 %d Gold zum Ausgeben
@@ -1552,20 +1553,30 @@ Leicht
 Streunetze
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
-%s noch einmal ab Runde 1
+%s Runde %d noch einmal, Verbesserungen bleiben
 %s flattern
 %s Netz
 %s große Höhe
 %s: ein Spiel für unterwegs
-Bestleistung auf dieser Strecke: %d
+deine Bestleistung: Runden geschafft %d, %d Gold
 %d Fluggold für Verbesserungen
 %s: zurück zum Spiel (%d Fluggold)
+Runden geschafft
+Gold
+Runden geschafft: %d
+Abstürze: %d, -%d Gold
++%d Bonusgold: die Runde, in der du gelandet bist, nicht auf der Bestenliste
+Erster auf der Bestenliste!
+Das Ende des Flugs
+Das leichte Spiel bekommt keinen Platz auf der Bestenliste
+Platz %d von %d auf der Bestenliste
+Diesmal nicht auf der Bestenliste
 Das Flugspiel wird mit einem Controller gespielt, in der Gamepad-Oberfläche.
 Das Flugspiel ist aus: /cchud flightgame on
 Das Flugspiel wird auf einem Flug gespielt.
 Flugspiel: spielen / große Höhe
 Flugspiel: verdient %d, ausgegeben %d, verloren %d, %d zum Ausgeben.
-Noch auf keiner Strecke gespielt.
+Noch keine Läufe auf der Bestenliste.
 Breiteres Netz
 fängt Reiter aus größerer Entfernung
 Schnelles Nachladen
@@ -1573,7 +1584,7 @@ schneller wieder feuern, und ein Netz mehr in der Luft
 Dickes Geschirr
 ein Leben mehr pro Durchgang
 auf einem Flug: das Flugspiel starten, oder es in große Höhe bringen und zurück
-das Flugspiel: deine Bestleistung auf jeder Strecke, dein Fluggold und deine Verbesserungen
+das Flugspiel: die Bestenliste aller Läufe, dein Fluggold und deine Verbesserungen
 Filmische Flüge: die Kamera kreist um dich
 im Film kreist die Kamera langsam um dich und dein Reittier, eine ganze Runde in etwa anderthalb Minuten, und kommt vor der Landung wieder hinter dich. Aus: eine ruhige Einstellung
 Offline
@@ -1832,31 +1843,39 @@ Dungeons
 Im Abenteuerführer des Spiels
 %d-mal fallen gesehen
 Noch nicht fallen gesehen
+abgeben
+noch %d
+Ab Stufe %d
+Schritt %d von %d
+erst 1 Schritt
+Diese hast du schon erledigt.
+Bereit zum Abgeben
+In deinem Questlog
+Noch nicht angenommen
+Die Questreihe
+So bekommst du sie
+Erledigt: %d
+Nach %s
+Abgeben bei %s
+Quest verfolgen
+Auf der Karte zeigen
 Quests
 Noch keine bekannt. Die Quests, die du für diesen Dungeon annimmst, erscheinen hier.
-In deinem Questlog
-Bereit zum Abgeben
-Abgeben bei %s
-Noch nicht angenommen
-Unterwegs: %s (%d von %d) steht in eurem Questlog
-Beginnt mit %s (1 von %d)
-Als Nächstes: %s (%d von %d)
-Nach %s
-Ab Stufe %d
-Erledigt: %d
 Bosse
+Hier noch keinen besiegt. Jeder Boss, den du hier besiegst, steht dann hier, mit dem, was du bei ihm erbeutest.
 Noch nichts fallen gesehen
 Alle Dungeons
+Für Stufe %d
 Dieser Kontinent
 Dieses Gebiet
+Für deine Stufe
 Keine Dungeons in diesem Gebiet.
+Noch keine Dungeons für deine Stufe.
 Hier gibt es keine Dungeons.
 Noch keine Quests dafür bekannt.
 Quests: %d in deinem Log, %d noch nicht angenommen
-Log ausblenden
-Dungeon-Log
-Nächste Quest markieren
 Ebene
+Nächste Quest
 %s ist hier in der Nähe
 Wo %s steht, ist noch nicht bekannt
 Klicken für seine Karte
@@ -2236,12 +2255,12 @@ der Rest läuft vielleicht noch
 Der Makler
 Markt
 Deine Taschen haben den Controller. Drücke das Steuerkreuz: Es räumt sie weg, und der Markt hört deine Tasten wieder.
-Deine Taschen liegen offen über dem Markt. Das Steuerkreuz räumt sie weg.
+Deine Taschen liegen offen hinter dem Markt. Das Steuerkreuz räumt sie weg.
 Deine Taschen haben den Controller. B schließt sie, und der Markt hört deine Tasten wieder.
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
-Blass: die Bücher des Hauses, bevor du kamst. Danach ein Preis bei jeder Glocke.
+Blass: Preise von vor deiner Zeit
 Ein Preis bei jeder Glocke: grün hoch, rot runter
 Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 30 Tage, der niedrigste des Tages: grün hoch, rot runter

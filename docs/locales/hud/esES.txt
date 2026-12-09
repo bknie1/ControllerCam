@@ -1518,10 +1518,10 @@ listar las rutas de vuelo cuyo tiempo se conoce
 alcance de la red de %d a %d
 de %d a %d redes a la vez
 de %d a %d vidas
-¡Tu mejor marca en esta ruta!
 ¡A tierra! +%d
-¡Derribado! Pierdes %d de oro sin asegurar
+¡Derribado! La caída cuesta %d de oro
 ¡Derribado!
+También se pierden los %d de oro sin asegurar de la ronda
 ¡Golpe! Vidas restantes: %d
 ¡Atrapado en la red! Vidas restantes: %d
 ¡Chamuscado! Vidas restantes: %d
@@ -1535,6 +1535,7 @@ Un zepelín de tu bando: ¡que sus redes no lo alcancen!
 Su zepelín: ¡derríbalo con la red antes de que te atrape!
 ¡Un draco! Esquiva su fuego y atrápalo con la red para ahuyentarlo
 Ronda %d superada: %d de oro asegurado
+Superas tu mejor marca: rondas superadas %d
 El draco se aleja volando
 Escoltado a salvo: +%d
 Ha llegado, enredado
@@ -1544,7 +1545,7 @@ Una red en el zepelín de tu bando
 ¡El draco huye! +%d
 %s aletear  ·  esquiva copas de árboles, redes, fuego y zepelines: los de tu bando son amigos
 %s atrapa jinetes con la red por oro de vuelo  ·  stick izquierdo: adelante y atrás  ·  %s gran altitud
-Supera una ronda para asegurar su oro: si te derriban, se pierde  ·  %s %s mejoras
+Supera rondas para subir en la clasificación  ·  si te derriban: la ronda de nuevo, por el %d%% de tu oro  ·  %s %s mejoras
 %s %s %d: %s, %d de oro
 %s siguiente
 %d de oro para gastar
@@ -1552,20 +1553,30 @@ Fácil
 Redes dispersas
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
-%s volar de nuevo desde la ronda 1
+%s volar la ronda %d de nuevo, con las mejoras
 %s aletear
 %s red
 %s gran altitud
 %s: un juego por el camino
-mejor marca en esta ruta: %d
+tu mejor marca: rondas superadas %d, %d de oro
 %d de oro de vuelo para mejoras
 %s: volver al juego (%d de oro de vuelo)
+Rondas superadas
+Oro
+Rondas superadas: %d
+Caídas: %d, -%d de oro
++%d de oro extra: la ronda en la que aterrizaste, fuera de la clasificación
+¡Primero en la clasificación!
+Fin del vuelo
+El juego fácil no tiene puesto en la clasificación
+Puesto %d de %d en la clasificación
+Esta vez no entras en la clasificación
 El juego de vuelo se juega con mando, en la interfaz de mando.
 El juego de vuelo está desactivado: /cchud flightgame on
 El juego de vuelo se juega durante un vuelo.
 Juego de vuelo: jugar / gran altitud
 Juego de vuelo: ganado %d, gastado %d, perdido %d, %d para gastar.
-Aún no has jugado en ninguna ruta.
+Aún no hay partidas en la clasificación.
 Red más ancha
 atrapa jinetes desde más lejos
 Recarga rápida
@@ -1573,7 +1584,7 @@ dispara antes, y una red más en el aire
 Arnés grueso
 una vida más en cada partida
 en un vuelo: iniciar el juego de vuelo, o llevarlo a gran altitud y de vuelta
-el juego de vuelo: tu mejor marca en cada ruta, tu oro de vuelo y tus mejoras
+el juego de vuelo: la clasificación de todas las partidas, tu oro de vuelo y tus mejoras
 Vuelos cinematográficos: la cámara gira a tu alrededor
 en la película, la cámara gira despacio a tu alrededor y de tu montura, una vuelta completa en un minuto y medio más o menos, y vuelve a quedar detrás de ti antes de aterrizar. Desactivado: un plano fijo
 Desconectado
@@ -1832,31 +1843,39 @@ Mazmorras
 En la guía de aventuras del juego
 Visto caer %d veces
 Aún no se ha visto caer
+entrégala
+faltan %d
+Desde el nivel %d
+paso %d de %d
+1 paso antes
+Esta ya la has hecho.
+Lista para entregar
+En tu registro de misiones
+Aún no aceptada
+La cadena
+Cómo conseguirla
+Completadas: %d
+Después de %s
+Entregar a %s
+Seguir esta misión
+Ver en el mapa
 Misiones
 Aún no se conoce ninguna. Las misiones que aceptes para esta mazmorra aparecen aquí.
-En tu registro de misiones
-Lista para entregar
-Entregar a %s
-Aún no aceptada
-En curso: %s (%d de %d) está en tu registro de misiones
-Empieza con %s (1 de %d)
-Siguiente: %s (%d de %d)
-Después de %s
-Desde el nivel %d
-Completadas: %d
 Jefes
+Aún no has vencido a ninguno aquí. Cada jefe que venzas aquí aparecerá, con lo que le saques de botín.
 Aún no se ha visto caer nada
 Todas las mazmorras
+Para nivel %d
 Este continente
 Esta zona
+Para tu nivel
 No hay mazmorras en esta zona.
+Aún no hay mazmorras para tu nivel.
 Aquí no hay mazmorras.
 Aún no se conocen misiones para ella.
 Misiones: %d en tu registro, %d sin aceptar aún
-Ocultar el registro
-Registro de mazmorra
-Marcar la siguiente misión
 Planta
+Siguiente misión
 %s está por aquí
 Aún no se sabe dónde está %s
 Pulsa para ver su mapa
@@ -2236,12 +2255,12 @@ el resto puede seguir a la venta
 El Corredor
 Mercado
 Tus bolsas tienen el mando. Pulsa la cruceta: las guarda y el Mercado vuelve a oír tus botones.
-Tus bolsas están abiertas sobre el Mercado. La cruceta las guarda.
+Tus bolsas están abiertas detrás del Mercado. La cruceta las guarda.
 Tus bolsas tienen el mando. B las cierra, y el Mercado vuelve a oír tus botones.
 cada moneda contada, amigo
 No hay nada en tus bolsas que se pueda vender aquí.
 Un día de precios hasta ahora: cada día que visites la casa de subastas se añade una vela.
-Tenue: los libros de la casa antes de que llegaras. Después, un precio en cada campana.
+Tenue: precios de antes de que llegaras
 Un precio en cada campana: verde sube, rojo baja
 Cada visita una vela: verde cerró más alto, rojo más bajo
 30 días, el más bajo del día: verde sube, rojo baja

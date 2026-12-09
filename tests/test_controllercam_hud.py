@@ -17632,7 +17632,7 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
             self.assertEqual(b.attrs.type, "click")
             self.assertTrue(same(b.attrs.clickbutton, bags.CloseButton))
         self.assertIsNone(e.g.ControllerCamHUD_Key_Market_PAD1.attrs.type)   # (only the d-pad)
-        self.assertIn("Your bags are open over the Market. The d-pad puts them away.", plain(v.status.text))
+        self.assertIn("Your bags are open behind the Market. The d-pad puts them away.", plain(v.status.text))
         was = P.index
         bags.CloseButton.Click(bags.CloseButton)                      # the press: the game's own click first,
         down.scripts.OnClick(down, "LeftButton", True)                # (as the button goes down: not yet)
@@ -17725,7 +17725,7 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         bags.Show(bags)
         frame()
         self.assertFalse(P.BagsHavePad())
-        self.assertIn("Your bags are open over the Market", plain(v.status.text))
+        self.assertIn("Your bags are open behind the Market", plain(v.status.text))
         press("PAD4")
         self.assertTrue(P.lessons)
         e.db.ahBagsAway = False                                       # switched off, the bags with the pad: B is said
@@ -17734,6 +17734,118 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         frame()
         self.assertIn("Your bags have the controller. B closes them", plain(v.status.text))
         self.assertIn("presses left to them 4", " ".join(str(x) for x in P.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    CURSOR = """
+        NAVAT, NAVWIN, SENT = nil, nil, 0
+        SmartNavigation = {
+            SetTargetButtonForFrame = function(self, frame, button) NAVWIN, NAVAT, SENT = frame, button, SENT + 1 end,
+            GetCurrentButton = function() return NAVAT end,
+        }
+    """
+
+    def test_the_games_cursor_sits_on_our_a_button_and_its_press_is_the_markets(self):
+        # 2026-12-09, the user: "Pressing A with the exchange open just closes the exchange." The Gamepad UI's cursor
+        # presses A on whatever button it is on, and it sat on the house's own buttons under the Market.
+        e = self.env()
+        e.lua.execute(self.BAGS)
+        e.lua.execute(self.CURSOR)
+        e.db.debug = True
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v, X, keys, g = P.view, e.ns.Exchange, e.mock.keysDown, e.g
+
+        def frame(dt=0.3):
+            e.mock.time = e.mock.time + dt
+            e.update(dt)
+
+        frame()
+        self.assertTrue(e.same(g.NAVAT, v.xBuy))                      # on "Trade", the page's A,
+        self.assertTrue(e.same(g.NAVWIN, g.AuctionHouseFrame))        # in the house's window
+        sent = g.SENT
+        frame()
+        self.assertEqual(g.SENT, sent)                                # (there already: not sent again)
+        g.NAVAT = g.AuctionHouseFrame                                 # it strays under the Market: back it comes
+        frame()
+        self.assertTrue(e.same(g.NAVAT, v.xBuy))
+
+        names = [x.key for x in P.list.values()]
+        P.Choose(P, names.index("echo") + 1)
+        frame()
+        keys.PAD1 = True                                              # A: the game presses the button as A goes down
+        frame(0.05)
+        v.xBuy.scripts.OnClick(v.xBuy)
+        self.assertEqual(P.xsheet.key, "echo")
+        keys.PAD1 = False
+        frame(0.05)
+        frame(0.6)
+        self.assertEqual(P.xsheet.key, "echo")                        # one press, once: nothing bought yet
+        self.assertEqual(X.Held("echo")[0], 0)
+        keys.PAD1 = True                                              # A again, the click told as A comes up
+        frame(0.05)
+        keys.PAD1 = False
+        v.xBuy.scripts.OnClick(v.xBuy)
+        frame(0.05)
+        frame(0.6)
+        self.assertIsNone(P.xsheet)
+        self.assertEqual(X.Held("echo")[0], 1)                        # bought, one
+        self.assertEqual(P.heard.cursor, 2)
+        self.assertIn("A heard from its press 2 times", " ".join(str(x) for x in P.Describe().values()))
+
+        e.lua.execute("""YES = 0
+            ControllerCamHUD.ns.Dialog.Define("cursortest", { text = "Sure?", button1 = "Yes", button2 = "No",
+                OnAccept = function() YES = YES + 1 end })""")
+        e.ns.Dialog.Show("cursortest")                                # a question of ours, over the Market:
+        self.assertEqual(e.ns.Dialog.frame.strata, "FULLSCREEN_DIALOG")
+        frame()
+        keys.PAD1 = True                                              # the cursor's press on our button is its Yes
+        frame(0.05)
+        v.xBuy.scripts.OnClick(v.xBuy)
+        keys.PAD1 = False
+        frame(0.6)
+        self.assertEqual(g.YES, 1)
+        self.assertIsNone(e.ns.Dialog.visible)
+        self.assertIsNone(P.xsheet)                                   # and not a trade as well
+        v.xBuy.scripts.OnClick(v.xBuy)                                # the mouse, no A down: the button's own
+        self.assertIsNotNone(P.xsheet)
+
+        bags = g.ContainerFrameCombinedBags                           # the bags have the pad: the cursor on their
+        e.lua.execute("""GamepadMode = { FrameControlsManager = { focusedFrame = ContainerFrameCombinedBags,
+                                                                   isUIFocused = true } }""")
+        bags.Show(bags)                                               # close button, so A puts them away
+        frame()
+        self.assertTrue(e.same(g.NAVAT, bags.CloseButton))
+        self.assertTrue(e.same(g.NAVWIN, bags))
+        bags.Hide(bags)
+        g.GamepadMode.FrameControlsManager.focusedFrame = g.AuctionHouseFrame
+        frame()
+        self.assertTrue(e.same(g.NAVAT, v.xBuy))                      # and back on ours
+        self.assertEqual(e.errors(), [])
+
+    def test_the_market_draws_over_the_bags_and_under_the_games_popups(self):
+        e = self.env()
+        e.lua.execute(self.CURSOR)
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v = P.view
+
+        def frame(dt=0.3):
+            e.mock.time = e.mock.time + dt
+            e.update(dt)
+
+        frame()
+        self.assertEqual((v.strata, P.panel.strata), ("FULLSCREEN", "FULLSCREEN"))
+        e.lua.execute('StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent); StaticPopup1:Show()')
+        e.g.NAVAT = None
+        frame()
+        self.assertEqual((v.strata, P.panel.strata), ("HIGH", "HIGH"))   # the game's question can be read,
+        self.assertIsNone(e.g.NAVAT)                                  # and the cursor is left to it
+        e.g.StaticPopup1.Hide(e.g.StaticPopup1)
+        frame()
+        self.assertEqual(v.strata, "FULLSCREEN")
+        self.assertTrue(e.same(e.g.NAVAT, v.xBuy))
         self.assertEqual(e.errors(), [])
 
     def test_what_is_kept_is_cleaned(self):
@@ -18724,7 +18836,7 @@ class ExchangeBooks(SellWhenUnsure, unittest.TestCase):
         self.assertFalse(dots[-1].past)                               # your last bell at the end
         self.assertEqual(sum(1 for l in chart.lines.values() if l and l.shown), 29)
         self.assertFalse(chart.empty.shown)
-        self.assertIn("the house's books before you came", plain(P.panel.caption.text))
+        self.assertIn("prices from before you joined", plain(P.panel.caption.text))
         self.assertIn("the Exchange's chart: %d of a house's books drawn last" % (30 - own),
                       " ".join(str(x) for x in P.Describe().values()))
         self.assertEqual(plain(chart.tag.text), X.Fmt(X.Price("echo")))   # the price down the side: your own
@@ -24100,7 +24212,8 @@ class FlightGame(unittest.TestCase):
         text = " ".join(plain(lines[i].text) for i in (1, 2, 3))
         for words in ("flap", "dodge treetops, nets, fire and zeppelins: your side's are friends",
                       "net riders for flight gold", "left stick: forward and back", "high altitude",
-                      "Clear a round to bank its gold", "upgrades"):
+                      "Clear rounds to climb the board", "shot down: the round again, for 15% of your gold",
+                      "upgrades"):
             self.assertIn(words, text)
         e.update(2)
         self.assertEqual(len(G.things), 0)                                   # time to read before the first one
@@ -24200,12 +24313,12 @@ class FlightGame(unittest.TestCase):
         self.press(e, "PADRSHOULDER")
         self.assertEqual((G.Lives(), G.lives), (4, lives + 1))
         self.assertIn("this run spent 35", G.Describe())
-        G.lives = 0                                                          # shot down, and again: a new run,
+        G.lives = 0                                                          # shot down, and again: the same round,
         G.ShotDown(G)
         e.update(G.DOWN_WAIT + 0.1)
         self.press(e, "PAD1")
-        self.assertEqual((G.Level("net"), G.Level("reload"), G.Lives(), G.lives), (0, 0, G.LIVES, G.LIVES))   # without them
-        self.assertEqual(G.Wallet(), 0)
+        self.assertEqual((G.Level("net"), G.Level("reload"), G.Lives(), G.lives), (1, 3, 4, 4))   # with them all
+        self.assertEqual((G.roundNo, G.gold, G.Wallet()), (1, 0, 0))         # (the round's unbanked gold went with it)
         self.assertEqual(e.db.flightGameBest, 37)                            # the run's best is kept, all of it
         self.assertEqual(e.errors(), [])
 
@@ -24224,8 +24337,7 @@ class FlightGame(unittest.TestCase):
         self.assertEqual((e.db.flightGameUpgrades.net, e.db.flightGoldSpent, G.Wallet()), (2, 20, 80))
         G.Earn(G, 30)
         self.assertEqual(G.gold, 30)
-        self.assertIsNone(e.db.flightGameRoutes[G.route])                    # no best is kept, of the route
-        self.assertEqual(e.db.flightGameBest, 0)                             # or of a run
+        self.assertEqual(e.db.flightGameBest, 0)                             # no best is kept, of a run
         self.assertEqual(e.db.flightGold, 130)                               # (earned is earned)
         e.cmd("flightgameeasy off")                                          # switched off in the air: this run stays
         self.assertTrue(G.Easy())                                            # what it was,
@@ -24233,12 +24345,19 @@ class FlightGame(unittest.TestCase):
         G.ShotDown(G)
         e.update(G.DOWN_WAIT + 0.1)
         self.press(e, "PAD1")
-        self.assertFalse(G.Easy())                                           # the next is not:
+        self.assertTrue(G.Easy())                                            # (the round again: the same run)
+        G.roundNo = 3
+        e.mock.landFlight("Booty Bay")
+        self.assertEqual(len(e.db.flightGameBoard), 0)                       # and no place on the board
+        self.assertIn("The easy game keeps no place on the board", plain(G.board.place.text))
+        self.fly(e)
+        self.press(e, "PAD4", "FlightStart")
+        self.assertFalse(G.Easy())                                           # the next run is not easy:
         self.assertEqual((G.Level("net"), G.Wallet()), (0, 0))               # nothing kept counts in it,
         self.assertEqual(e.db.flightGameUpgrades.net, 2)                     # though it is kept for the easy game
-        G.Earn(G, 4)
-        self.assertEqual(e.db.flightGameRoutes[G.route], 4)                  # and its best is written down again
         self.assertIn("easy false", G.Describe())
+        self.land(e, G, 1, 4)
+        self.assertEqual(e.db.flightGameBoard[1].score, 4)                   # and it is on the board
         self.assertEqual(e.errors(), [])
 
     def test_you_ride_your_mount_with_your_own_portrait(self):
@@ -24291,20 +24410,19 @@ class FlightGame(unittest.TestCase):
         G.things = e.lua.table_from([e.lua.table(kind="tree", x=G.X, top=90, w=40)])
         G.Step(G, 0.01)                                                      # the last life:
         self.assertEqual((G.lives, G.phase), (0, "down"))                    # shot down,
-        self.assertEqual(e.db.flightGoldLost, 9)                             # the round's gold lost,
-        self.assertEqual(e.db.flightGold, 29)                                # (earned stays earned)
+        self.assertEqual(e.db.flightGoldLost, 9)                             # the round's gold lost (nothing banked
+        self.assertEqual(e.db.flightGold, 29)                                # yet: the fall costs nothing more)
         self.assertEqual(G.Savings(), 20)                                    # what was banked stays yours
         e.update(0.1)
-        self.assertIn("Shot down! 9 unbanked gold lost", plain(G.frame.banner.text))
-        self.assertIn("Shot down in round 1 with 9 flight gold", plain(G.frame.lines[1].text))
-        self.assertIn("fly again from round 1", plain(G.frame.lines[2].text))
+        self.assertIn("Shot down!", plain(G.frame.banner.text))
+        self.assertIn("The round's 9 unbanked gold is lost too", plain(G.frame.word.text))
+        self.assertIn("Shot down in round 1 with 0 flight gold", plain(G.frame.lines[1].text))
+        self.assertIn("fly round 1 again, upgrades kept", plain(G.frame.lines[2].text))
         self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_FlightGame_PAD1:LeftButton")
-        self.assertEqual(G.routeBest, 0)
-        self.assertEqual(e.db.flightGameRoutes[G.route], 9)                  # the run's gold is its score
         self.press(e, "PAD1")
         self.assertEqual(G.phase, "down")                                    # (not at once: a moment first)
         e.update(G.DOWN_WAIT + 0.1)
-        self.press(e, "PAD1")                                                # A: again, from round one
+        self.press(e, "PAD1")                                                # A: the round again, from its start
         self.assertEqual((G.phase, G.lives, G.roundNo, G.gold), ("open", G.LIVES, 1, 0))
         self.assertIn("Round 1", plain(G.banner))
         self.assertEqual(G.state, "playing")
@@ -24329,7 +24447,8 @@ class FlightGame(unittest.TestCase):
         self.assertIn("Round 1 cleared: 14 gold banked", plain(G.banner))
         G.lives = 0
         G.ShotDown(G)
-        self.assertEqual(G.Savings(), 14)                                    # (banked: kept when shot down)
+        self.assertEqual(G.Fee(14), 5)                                       # (banked: kept when shot down, less
+        self.assertEqual(G.Savings(), 14 - 5)                                # the fall)
         G.roundNo = 1
         hard = G.Hard(G)
         G.roundNo = 4
@@ -24344,7 +24463,9 @@ class FlightGame(unittest.TestCase):
         self.assertEqual(G.boss.patterns, len(G.PATTERNS))
         G.Earn(G, 3)
         e.mock.landFlight("Booty Bay")                                       # landed mid-round: not your doing,
-        self.assertEqual(G.Savings(), 17)                                    # the round's gold is kept
+        self.assertEqual(G.Savings(), 17 - 5)                                # the round's gold is kept,
+        self.assertEqual(G.bonus, 3)                                         # as bonus gold, not on the board
+        self.assertEqual((e.db.flightGameBoard[1].rounds, e.db.flightGameBoard[1].score), (4, 9))
         self.assertEqual(e.errors(), [])
 
     def test_their_zeppelin_throws_straight_curving_in_a_fan_and_weaving(self):
@@ -24624,26 +24745,227 @@ class FlightGame(unittest.TestCase):
         self.assertEqual(G.gold, gold)                                       # and nothing is lost for it
         self.assertEqual(e.errors(), [])
 
-    def test_your_best_on_each_route_is_kept(self):
-        e = self.env()
-        G = e.ns.FlightGame
-        route = "Stormwind, Elwynn > Booty Bay, Stranglethorn"
-        self.play(e)
-        self.assertEqual(G.route, route)
-        G.Earn(G, 5)
-        self.assertEqual(e.db.flightGameRoutes[route], 5)
+    BOARD = ("{ flightGameBoard = { { rounds = 2, score = 50, who = 'Thrall', class = 'SHAMAN', at = 1 }, "
+             "{ rounds = 5, score = 10, who = 'Jaina', at = 2 }, 'junk', { score = 3 } } }")
+
+    def land(self, e, G, rounds, banked, unbanked=0):
+        G.roundNo, G.gold, G.purse = rounds + 1, banked + unbanked, unbanked
         e.mock.landFlight("Booty Bay")
+
+    def test_one_board_for_every_run_ranked_by_rounds_cleared_then_gold(self):
+        e = self.env(db=self.BOARD)
+        G = e.ns.FlightGame
+        board = e.db.flightGameBoard
+        self.assertEqual([r.character for r in board.values()], ["Jaina", "Thrall"])   # cleaned, and ranked by rounds:
+        self.assertEqual(board[1]["from"], "you")                            # five beat two, whatever the gold
+        self.assertEqual(board[2].deaths, 0)                                 # (saved before: who, at read as
+        self.assertEqual((board[2].name, board[2].date), ("Thrall", 1))      # the character, the date)
         self.fly(e)
-        self.assertIn("best on this route: 5", plain(G.hint.text.text))     # offered with your best here
+        self.assertIn("your best: rounds cleared 5, 10 gold", plain(G.hint.text.text))   # offered with your best
         self.press(e, "PAD4", "FlightStart")
-        G.Earn(G, 4)
-        self.assertEqual(e.db.flightGameRoutes[route], 5)
-        G.Earn(G, 2)
-        self.assertEqual(e.db.flightGameRoutes[route], 6)                    # a new best,
-        self.assertIn("Your best on this route", plain(G.word))              # said once
-        text = e.cmd("flightscores")
-        self.assertIn(route + "  6", plain(text))
-        self.assertIn("earned 11", plain(text))
+        self.land(e, G, 2, 80)                                               # two rounds, more gold than Thrall's:
+        self.assertEqual([r.character for r in board.values()], ["Jaina", "Ghostlight", "Thrall"])
+        self.assertEqual(G.place, 2)
+        mine = board[2]
+        self.assertEqual((mine.rounds, mine.score, mine.deaths), (2, 80, 0))
+        self.assertEqual(mine.route, "Stormwind, Elwynn > Booty Bay, Stranglethorn")   # whatever the route,
+        self.assertIsNotNone(mine.date)
+        self.assertEqual((mine.name, mine.character, mine["class"]), ("Ghostlight", "Ghostlight", "HUNTER"))
+        e.mock.advance(5)
+        self.play(e)                                                          # the same again, later: below it
+        self.land(e, G, 2, 80)
+        self.assertEqual(G.place, 3)
+        self.play(e)                                                          # a run that cleared nothing and                                                         # earned nothing: not on it
+        self.land(e, G, 0, 0)
+        self.assertIsNone(G.place)
+        self.assertEqual(len(board), 4)
+        self.assertIn("Not on the board this time", plain(G.board.place.text))
+        for _ in range(G.BOARD_SIZE + 3):                                    # it keeps the best G.BOARD_SIZE
+            self.play(e)
+            self.land(e, G, 1, 5)
+        self.assertEqual(len(board), G.BOARD_SIZE)
+        self.assertEqual(board[1].character, "Jaina")
+        text = plain(e.cmd("flightscores"))
+        self.assertIn("1. Jaina", text)
+        self.assertIn("Rounds cleared: 5", text)
+        toc = open(os.path.join(HUD, "ControllerCam_HUD.toc"), encoding="utf-8").read()
+        self.assertIn("## SavedVariables: ControllerCamHUDDB", toc)          # one board for all your characters:
+        self.assertNotIn("SavedVariablesPerCharacter", toc)                  # the HUD's saved data is the account's
+        self.assertEqual(e.errors(), [])
+
+    def test_guildmates_runs_are_kept_and_shown_on_the_board_with_yours(self):
+        e = self.env(db=self.BOARD)
+        G = e.ns.FlightGame
+        runs = e.lua.eval("""{
+            { name = 'Rexxar', character = 'Rexxar', class = 'HUNTER', rounds = 7, score = 120, deaths = 2,
+              date = 50, route = 'Orgrimmar > Crossroads', from = 'you' },
+            { name = 'Zul', character = 'Zul', rounds = 1, score = 5, date = 51 },
+            'junk' }""")
+        self.assertEqual(G.TakeRuns("Rexxar", runs), 0)                      # out of a guild: nowhere to keep them
+        e.mock.units.player.guild = "Ouro Boros"
+        self.assertEqual(G.TakeRuns("Rexxar", runs), 2)                      # in one: kept,
+        self.assertEqual(G.TakeRuns("Rexxar", runs), 0)                      # once, however often they come
+        kept = e.db.flightGameGuild
+        self.assertEqual([r["from"] for r in kept.values()], ["Rexxar", "Rexxar"])   # theirs, whatever they say
+        self.assertEqual([r.guild for r in kept.values()], ["Ouro Boros", "Ouro Boros"])
+        self.assertEqual(len(G.Mine()), 2)                                   # (not yours: your best is your own)
+        self.assertEqual(G.Best().character, "Jaina")
+        self.assertEqual([r.character for r in G.Board().values()], ["Rexxar", "Jaina", "Thrall", "Zul"])
+        self.play(e)
+        self.land(e, G, 6, 30)                                               # second: Rexxar's seven rounds lead
+        self.assertEqual(G.place, 2)
+        self.assertIn("Place 2 of 5 on the board", plain(G.board.place.text))
+        e.update(G.FANFARE - 1)
+        names = {r.cells.rank.text: r.cells.name.text for r in G.board.rows.values() if r.shown}
+        self.assertEqual(names.get("1."), "Rexxar")                          # shown alongside yours
+        self.assertEqual(names.get("2."), "Ghostlight")
+        self.assertIn("1. Rexxar", plain(e.cmd("flightscores")))
+        e.mock.units.player.guild = "Other Guild"                            # another guild: only its own runs
+        self.assertEqual([r.character for r in G.Board().values()], ["Ghostlight", "Jaina", "Thrall"])
+        self.assertEqual(e.errors(), [])
+
+    def test_shot_down_you_fly_the_round_again_for_a_share_of_your_gold(self):
+        e = self.env()
+        G = self.play(e)
+        self.assertEqual((G.Fee(0), G.Fee(3), G.Fee(10), G.Fee(100), G.Fee(1000)), (0, 3, 5, 15, 150))
+        gold = 100
+        for _ in range(3):
+            gold -= G.Fee(gold)
+        self.assertGreater(gold, 50)                                         # three falls leave more than half
+        G.roundNo, G.gold, G.purse = 3, 100, 0                               # two rounds cleared, 100 gold banked,
+        G.ups.net = 1                                                        # an upgrade bought,
+        G.Earn(G, 8)                                                         # 8 this round
+        lost = e.db.flightGoldLost or 0
+        e.update(0.05)
+        G.lives, G.grace = 1, 0
+        G.Hurt(G, "bump")                                                    # the last life: shot down
+        self.assertEqual(G.phase, "down")
+        self.assertEqual((G.fee, G.lost, G.gold, G.falls), (15, 8, 85, 1))
+        self.assertEqual(e.db.flightGoldLost, lost + 23)
+        e.update(0.05)
+        self.assertIn("Shot down! The fall costs 15 gold", plain(G.frame.banner.text))   # said plainly,
+        self.assertIn("The round's 8 unbanked gold is lost too", plain(G.frame.word.text))
+        self.assertIn("Shot down in round 3 with 85 flight gold", plain(G.frame.lines[1].text))
+        self.assertIn("fly round 3 again, upgrades kept", plain(G.frame.lines[2].text))
+        self.assertEqual(G.frame.score.tcolor[1], e.ns.colors.danger[1])     # and the score goes red a moment
+        e.update(G.DOWN_WAIT + 0.1)
+        self.press(e, "PAD1")                                                # A: round 3 again, from its start
+        self.assertEqual((G.phase, G.roundNo, G.lives, G.gold, G.Level("net")), ("open", 3, G.LIVES, 85, 1))
+        self.assertEqual(G.nextEvent, G.EVENT_EVERY)
+        self.assertEqual((len(G.things), len(G.riders), len(G.foes)), (0, 0, 0))
+        self.assertIn("Round 3", plain(G.banner))
+        self.assertIn("falls 1", G.Describe())
+        e.mock.landFlight("Booty Bay")                                       # on the board: its falls, and its gold
+        self.assertEqual((e.db.flightGameBoard[1].rounds, e.db.flightGameBoard[1].score,
+                          e.db.flightGameBoard[1].deaths), (2, 85, 1))
+        self.assertIn("Falls: 1, -15 gold", plain(G.board.sum.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_landing_mid_round_its_gold_is_bonus_not_on_the_board(self):
+        e = self.env()
+        G = self.play(e)
+        G.roundNo, G.gold = 2, 28
+        G.Earn(G, 12)                                                        # 12 in the round you are flying
+        savings = G.Savings()
+        e.mock.landFlight("Booty Bay")
+        self.assertEqual(G.bonus, 12)
+        entry = e.db.flightGameBoard[1]
+        self.assertEqual((entry.rounds, entry.score), (1, 28))               # the board: the finished rounds only
+        self.assertEqual(G.Savings(), savings + 12)                          # but the gold is yours
+        text = plain(G.board.sum.text)
+        self.assertIn("Rounds cleared: 1", text)
+        self.assertIn("28 flight gold", text)
+        self.assertIn("+12 bonus gold: the round you landed in, not on the board", text)
+        self.play(e)                                                          # landed while shot down: nothing over
+        G.roundNo, G.gold = 2, 30
+        G.Earn(G, 5)
+        G.lives = 0
+        G.ShotDown(G)
+        e.mock.landFlight("Booty Bay")
+        self.assertEqual(G.bonus, 0)
+        self.assertNotIn("bonus", plain(G.board.sum.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_flights_end_a_fanfare_and_the_board_going_by_then_it_clears(self):
+        rows = ", ".join("{ rounds = %d, score = 10, who = 'Pilot%d', at = %d }" % (20 - i, i, i) for i in range(12))
+        e = self.env(db="{ flightGameBoard = { %s } }" % rows)
+        G, ov = e.ns.FlightGame, e.mock.overrides
+        e.lua.execute("PAD = { buttons = {} }; C_GamePad = { GetDeviceMappedState = function() return PAD end }")
+        self.play(e)
+        self.land(e, G, 12, 40)                                              # ninth of thirteen
+        self.assertEqual(G.place, 9)
+        b = G.board
+        self.assertTrue(b.shown)
+        self.assertFalse(b.mouse)                                            # never in the way of a click,
+        for key in ("PAD1", "PAD2", "PAD3", "PAD4"):
+            self.assertIsNone(ov[key], key)                                  # and no button taken
+        self.assertIn("The flight's end", plain(b.title.text))
+        self.assertIn("Place 9 of 13 on the board", plain(b.place.text))
+        self.assertIn("Rounds cleared", plain(b.head.rounds.text))
+        e.update(0.1)
+        self.assertTrue(b.glow.shown)                                        # the fanfare: a burst of light
+        self.assertGreater(b.title.points[1][5], 0)                          # as the title drops in
+        self.assertLess(G.ending.offset, 0)                                  # the rows not in yet
+        e.update(G.BOARD_BEAT + 0.4)
+        moving = G.ending.offset
+        self.assertGreater(moving, -G.BOARD_ROWS)                            # they go by,
+        e.update(4)
+        self.assertEqual(G.ending.offset, G.BoardTarget(9, 13))              # up to this run's place,
+        self.assertFalse(b.glow.shown)
+        lit = [r for r in b.rows.values() if r.shown and r.lit.shown]
+        self.assertEqual(len(lit), 1)                                        # lit
+        self.assertEqual(lit[0].cells.rank.text, "9.")
+        self.assertEqual(lit[0].cells.gold.text, "40")
+        self.assertLessEqual(len([r for r in b.rows.values() if r.shown]), G.BOARD_ROWS + 1)
+        e.update(G.FANFARE)
+        self.assertFalse(b.shown)                                            # and it clears itself
+        self.assertIsNone(G.ending)
+        self.play(e)                                                          # any button clears it sooner
+        e.lua.execute("PAD.buttons = { true }")                              # (held as it comes up: let go first)
+        self.land(e, G, 1, 5)
+        e.update(0.5)
+        self.assertTrue(b.shown)
+        e.lua.execute("PAD.buttons = { false }")
+        e.update(0.1)
+        e.lua.execute("PAD.buttons = { false, true }")
+        e.update(0.05)
+        self.assertFalse(b.shown)
+        e.lua.execute("PAD.buttons = {}")
+        self.play(e)                                                          # a fight clears it
+        self.land(e, G, 1, 5)
+        e.update(0.5)
+        e.mock.state.combat = True
+        e.update(0.05)
+        self.assertFalse(b.shown)
+        e.mock.state.combat = False
+        self.play(e)                                                          # and the next flight
+        self.land(e, G, 1, 5)
+        self.assertTrue(b.shown)
+        self.fly(e)
+        self.assertFalse(b.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_flights_end_stands_still_with_fewer_animations(self):
+        rows = ", ".join("{ rounds = %d, score = 10, who = 'Pilot%d', at = %d }" % (20 - i, i, i) for i in range(12))
+        e = self.env(db="{ flightGameBoard = { %s } }" % rows)
+        G = e.ns.FlightGame
+        e.cmd("reducemotion on")
+        self.play(e)
+        self.land(e, G, 30, 99)                                              # first on the board
+        b = G.board
+        self.assertEqual(G.place, 1)
+        self.assertIn("First on the board!", plain(b.title.text))
+        e.update(0.1)
+        self.assertEqual(G.ending.offset, G.BoardTarget(1, 13))              # its place in sight from the start,
+        self.assertEqual(b.alpha, 1)                                         # no fade,
+        self.assertFalse(b.glow.shown)                                       # no burst,
+        self.assertEqual(b.title.points[1][5], 0)                            # no drop
+        lit = [r for r in b.rows.values() if r.shown and r.lit.shown]
+        self.assertEqual(lit[0].cells.rank.text, "1.")
+        e.update(2)
+        self.assertEqual(G.ending.offset, G.BoardTarget(1, 13))              # and nothing scrolls
+        e.update(G.FANFARE)
+        self.assertFalse(b.shown)                                            # (and it still clears itself)
         self.assertEqual(e.errors(), [])
 
     def test_zeppelins_of_the_goblins_the_horde_and_the_alliance(self):
@@ -34791,11 +35113,15 @@ class DungeonMaps(unittest.TestCase):
         }
     """
 
-    def env(self, db=None, table=False):
+    def env(self, db=None, table=False, level=False):
         e = Env(db=db)
         e.mock.eastern = e.lua.table_from(self.EASTERN)
         e.mock.kalimdor = e.lua.table_from(self.KALIMDOR)
         e.lua.eval("function(mock) " + self.WORLD + " end")(e.mock)
+        e.lua.execute("UIParent:SetHeight(768)")                  # (the screen; the map's picture is 500 of it)
+        if not level and db is None:
+            # The list starts on the dungeons for your level; the tests below start it on the zone's.
+            e.lua.execute("ControllerCamHUD.ns.DungeonMaps.View().scope = 'zone'")
         if not table:
             # The tests below set the rows they need; the shipped table is checked in DungeonQuestData and
             # test_the_shipped_quest_table_fills_the_log.
@@ -34892,7 +35218,8 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.view.list.shown)
         self.assertEqual(M.view.back.label.text, "Dungeons")
         texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]  # its log: no quests known yet
-        self.assertEqual(texts, ["Quests", "None known yet. The quests you take for this dungeon show here."])
+        self.assertEqual(texts, ["Quests", "None known yet. The quests you take for this dungeon show here.",
+                                 "Bosses", self.NO_BOSS])
         box = e.g.WorldMapFrame.ScrollContainer
         self.assertTrue(e.same(M.view.parent, e.g.WorldMapFrame))                # the world map's: it closes with it
         self.assertTrue(e.same(M.view.points[1][2], e.g.UIParent))               # in a dungeon: the whole screen,
@@ -35010,7 +35337,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.view.list.shown)
         self.assertTrue(M.view.bg.shown)
         self.assertTrue(M.view.mouse)
-        self.assertLess(M.view.art.points[1][5], 0)                                # the map below the bar
+        self.assertEqual(M.view.art.points[1][1], "CENTER")                        # the map as large as fits
         M.Pad("PAD2", "binding")
         self.assertEqual((M.key, M.mode), ("wc", "list"))                          # back in the list, on it
         self.assertEqual(self.shown(e)[2], ("dungeon", "wc", True))
@@ -35046,6 +35373,9 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.list.head.text, "All dungeons")
         self.assertEqual([t for k, t in rows if k == "head"], ["Eastern Kingdoms", "Kalimdor"])
         self.assertEqual(sum(1 for k, _ in rows if k == "dungeon"), 32)          # Blackrock and the Ruins twice
+        self.assertIn("For your level", M.view.hint.text)
+        M.Pad("PADRSHOULDER", "binding")                                                  # the ones for your level
+        self.assertEqual(M.list.head.text, "For level 33")
         self.assertIn("This zone", M.view.hint.text)
         M.Pad("PADRSHOULDER", "binding")                                                  # and round to this zone
         self.assertEqual(M.list.head.text, "Ashenvale")
@@ -35068,13 +35398,41 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.list.empty.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_the_list_starts_on_the_dungeons_for_your_level_with_each_ones_levels(self):
+        e = self.env(level=True)
+        M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
+        self.assertEqual([d.key for d in D.list.values() if not d.levels], ["ony"])   # a raid: no bracket
+        e.g.WorldMapFrame.mapID = 1429                                            # Elwynn: none of ours there,
+        e.mock.openMap(True)
+        M.Open("test")                                                            # but you are level 33
+        self.assertEqual(M.list.head.text, "For level 33")
+        self.assertEqual([k for _, k in self.menu(e)], ["exc", "dal", "gnomer", "rfk", "sm"])   # lowest first
+        self.assertEqual(M.list.rows[1].range.text, "26-33")
+        self.assertEqual(M.key, "exc")
+        M.Close("test")
+        e.mock.units.player.level = 5                                             # too low for any
+        M.Open("test")
+        self.assertEqual(self.menu(e), [])
+        self.assertEqual(M.list.empty.text, "No dungeons for your level yet.")
+        M.Close("test")
+        self.enter(e, 43, "Wailing Caverns")                                      # the one you are in is listed
+        e.mock.openMap(False)                                                     # whatever its levels
+        e.mock.openMap(True)
+        M.Open("test")
+        M.BackOut("test")
+        self.assertEqual([k for _, k in self.menu(e)], ["wc"])
+        self.assertEqual(e.errors(), [])
+
     def test_what_the_window_shows_is_kept_and_cleaned(self):
         e = self.env(db="{ enabled = true, asked = true, screenAsked = true,"
-                        " dungeonMapView = { scope = 'all', log = false } }")
+                        " dungeonMapView = { scope = 'all', log = false, v = 2 } }")
         self.assertEqual((e.db.dungeonMapView.scope, e.db.dungeonMapView.log), ("all", False))
         e = self.env(db="{ enabled = true, asked = true, screenAsked = true,"
-                        " dungeonMapView = { scope = 'everything', log = 'yes' } }")
-        self.assertEqual((e.db.dungeonMapView.scope, e.db.dungeonMapView.log), ("zone", True))
+                        " dungeonMapView = { scope = 'everything', log = 'yes', v = 2 } }")
+        self.assertEqual((e.db.dungeonMapView.scope, e.db.dungeonMapView.log), ("level", True))
+        e = self.env(db="{ enabled = true, asked = true, screenAsked = true,"     # kept before there was a
+                        " dungeonMapView = { scope = 'zone', log = false } }")    # level to pick: starts on it
+        self.assertEqual((e.db.dungeonMapView.scope, e.db.dungeonMapView.log), ("level", False))
         e = self.env(db="{ enabled = true, asked = true, screenAsked = true, dungeonQuests = {"
                         " rol = { [95503] = { t = 'Into the Ruins', npc = 'Someone', map = 1458, x = 0.5, y = 0.4,"
                         " line = 700 }, [95504] = { map = 1458, x = 7 }, nope = {} }, nowhere = { [1] = {} } } }")
@@ -35226,7 +35584,7 @@ class DungeonMaps(unittest.TestCase):
         self.sized(e)
         M.Draw()
         texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
-        self.assertEqual(texts[2:], [])                                           # nothing defeated: no bosses
+        self.assertEqual(texts[2:], ["Bosses", self.NO_BOSS])                     # nothing defeated: it says so
         e.mock.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)              # outside a dungeon: not one of ours
         self.assertIsNone(e.db.dungeonBosses.wc)
         self.enter(e, 43, "Wailing Caverns")
@@ -35520,13 +35878,13 @@ class DungeonMaps(unittest.TestCase):
         self.assertFalse(M.Pad("PADRSTICK", "binding"))
         self.key(e, "PADDRIGHT")                                                       # A: into it
         self.assertEqual((M.mode, M.key), ("dungeon", "rfk"))
-        self.assertIn("Dungeons", M.view.hint.text)
+        self.assertIn("Back", M.view.hint.text)
         self.assertNotIn("Floor", M.view.hint.text)                               # one floor: no floors to change
         self.assertFalse(M.Pad("PADDUP", "binding"))
         self.key(e, "PADRSTICK")                                                       # X: the log hidden, and kept so
         self.assertFalse(M.view.side.shown)
         self.assertFalse(e.db.dungeonMapView.log)
-        self.assertIn("Dungeon log", M.view.hint.text)
+        self.assertIn("Quests", M.view.hint.text)
         self.key(e, "PADRSTICK")
         self.assertTrue(M.view.side.shown)
         self.key(e, "PAD2")                                                       # B: the list
@@ -35693,6 +36051,23 @@ class DungeonMaps(unittest.TestCase):
         function GetQuestID() return mock.offered end
     """
 
+    NO_BOSS = "None beaten here yet. Each boss you beat here is listed, with what you loot from it."
+    TICK = "|TInterface\\RaidFrame\\ReadyCheck-Ready:11|t "
+
+    def row(self, e, title):
+        """The row of a quest in the log, by its name."""
+        marks = e.ns.DungeonMaps.view.side.marks.values()
+        return next(b for b in marks if b.shown and b.quest.title == title)
+
+    def look(self, e, title):
+        """The mouse (or the cursor) on a quest's row: what the lower half of the log then says."""
+        mark = self.row(e, title)
+        mark.scripts.OnEnter(mark)
+        return self.detail(e)
+
+    def detail(self, e):
+        return [r.text for i, r in sorted(e.ns.DungeonMaps.view.detail.rows.items()) if r.shown]
+
     def side(self, e):
         return [r.text for i, r in sorted(e.ns.DungeonMaps.view.side.rows.items()) if r.shown]
 
@@ -35705,14 +36080,23 @@ class DungeonMaps(unittest.TestCase):
         self.key(e, "PADLSHOULDER", "DungeonMapsOpen")
         self.assertEqual(M.key, "rol")
         self.key(e, "PADDRIGHT")
-        self.assertEqual(self.side(e), [
-            "Quests", "In your quest log",
-            "A Frightened Request", "- Ghoul ribs: 3/5",
-            "Light's Justice", "Ready to turn in", "Back to the Apothecarium",
-            "Not taken yet",
-            "Into the Ruins", "Where it starts is not known yet",               # the rest of their chain
-            "Rats in the Ruins", "Starts in Undercity",                          # the map's, of its only dungeon
-            "Done: 1"])
+        self.assertEqual(self.side(e), [                                          # a line each
+            "Quests", "In your quest log", "A Frightened Request", "Light's Justice",
+            "Not taken yet", "Into the Ruins", "Rats in the Ruins",             # the rest of their chain, and the
+            "Done: 1", "The Ruins Below",                                       # map's; and the one you have done
+            "Bosses", self.NO_BOSS])
+        self.assertEqual(self.row(e, "A Frightened Request").note.text, "3/5")
+        self.assertEqual(self.row(e, "Light's Justice").note.text, "turn it in")
+        self.assertEqual(self.look(e, "A Frightened Request"),                    # the one under the cursor, in full
+                         ["In your quest log", "- Ghoul ribs: 3/5", "Where it starts is not known yet"])
+        self.assertEqual(M.view.detail.title.text, "A Frightened Request")
+        self.assertIn("Track this quest", M.view.detail.act.text)
+        self.assertEqual(self.look(e, "Light's Justice"),
+                         ["Ready to turn in", "Back to the Apothecarium", "Where it starts is not known yet"])
+        self.assertEqual(self.look(e, "Rats in the Ruins"),
+                         ["Not taken yet", "How to get it", "Starts in Undercity"])
+        self.assertIn("Show on the map", M.view.detail.act.text)
+        self.assertEqual(self.look(e, "The Ruins Below")[0], "You have done this one.")
         kept = e.db.dungeonQuests.rol
         self.assertEqual(sorted(kept.keys()), [95501, 95502])                    # yours, kept as its own
         self.assertEqual(kept[95501].line, 700)
@@ -35722,10 +36106,10 @@ class DungeonMaps(unittest.TestCase):
         e.mock.offered = 95503
         e.mock.fire("QUEST_DETAIL")
         M.Draw()
-        self.assertIn("From Deathstalker Rane, Undercity", self.side(e))
+        self.assertIn("From Deathstalker Rane, Undercity", self.look(e, "Into the Ruins"))
         self.assertEqual((kept[95503].npc, kept[95503].map, kept[95503].x), ("Deathstalker Rane", 1458, 0.52))
         # Y marks the next: yours with the game's quest tracking, one to take with its waypoint where it starts
-        self.assertIn("Mark the next quest", M.view.hint.text)
+        self.assertIn("Next quest", M.view.hint.text)
         self.key(e, "PADRSHOULDER")
         self.assertEqual(e.mock.tracked, 95501)
         self.assertIn("> A Frightened Request", self.side(e))
@@ -35765,22 +36149,24 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(True)
         M.Show("rol", 1, "test")
         texts = self.side(e)
-        self.assertEqual(texts, [
-            "Quests", "Not taken yet",
-            "A Frightened Request", "From Wrong Giver, Tirisfal Glades",
-            "Rats in the Ruins", "Starts in Undercity",
-            # a chain of the table: shown once, by its last quest, with the step you are at (the one before it, not
-            # in the table, is done)
-            "[19] Lordaeron's Fallen", "Starts with Into the Ruins (1 of 2)",
-            "Speak with Deathstalker Rane in Undercity to start the chain"])
+        self.assertEqual(texts[:-2], [
+            "Quests", "Not taken yet", "A Frightened Request", "Rats in the Ruins",
+            # a chain of the table: shown once, by its last quest (the one before it, not in the table, is done)
+            "[19] Lordaeron's Fallen"])
         self.assertNotIn("For the Alliance", texts)                              # the other side's: not shown
+        self.assertIn("From Wrong Giver, Tirisfal Glades", self.look(e, "A Frightened Request"))
+        self.assertEqual(self.row(e, "Lordaeron's Fallen").note.text, "step 1 of 2")
+        self.assertEqual(self.look(e, "Lordaeron's Fallen"), [                    # every step, who and where
+            "Not taken yet", "How to get it",
+            "1. Into the Ruins", "From Deathstalker Rane, Undercity",
+            "2. Lordaeron's Fallen", "From Apothecary Holt, Tirisfal Glades"])
         # what you saw wins: offered it in play somewhere else
         e.mock.bestMap, e.mock.pos = 1458, e.lua.table(0.4, 0.3)
         e.mock.units.npc = e.lua.table(name="Deathguard Burgess")
         e.mock.offered = 95501
         e.mock.fire("QUEST_DETAIL")
         M.Draw()
-        self.assertIn("From Deathguard Burgess, Undercity", self.side(e))
+        self.assertIn("From Deathguard Burgess, Undercity", self.look(e, "A Frightened Request"))
         self.key(e, "PADRSHOULDER")                                                       # marked where the table says
         self.assertEqual((e.mock.waypoint.map, e.mock.waypoint.x), (1458, 0.4))
         self.assertEqual(e.errors(), [])
@@ -35799,9 +36185,11 @@ class DungeonMaps(unittest.TestCase):
                 M.Show(key, 1, "test")
                 self.assertEqual(e.errors(), [], (side, key))
             M.Show("rol", 1, "test")
-            texts = self.side(e)
             if side == "Horde":                                                 # the Forsaken's own, from the table
-                self.assertIn("Starts with Rear Guard Patrol (1 of 3)", texts)
+                mark = next(b for b in M.view.side.marks.values()
+                            if b.shown and b.quest.chain and b.quest.chain.title == "Rear Guard Patrol")
+                mark.scripts.OnEnter(mark)
+                self.assertIn("1. Rear Guard Patrol", self.detail(e))
             self.assertEqual(e.errors(), [])
 
     CHAIN = """
@@ -35825,33 +36213,39 @@ class DungeonMaps(unittest.TestCase):
         e.mock.questLog = e.lua.table()
         e.mock.openMap(True)
         M.Show("rol", 1, "test")
-        texts = self.side(e)
-        i = texts.index("[22] The New Plague")
-        self.assertEqual(texts[i + 1:i + 3], ["Starts with A Recipe For Death (1 of 4)",
-                                              "Speak with Apothecary Renferrel in Silverpine Forest to start the chain"])
-        self.assertEqual([t for t in texts if t.endswith("A Recipe For Death")], [])   # its steps: not listed besides
-        e.mock.questsDone[447] = True                                             # the first step done: the next
+        self.assertEqual([t for t in self.side(e) if t.endswith("A Recipe For Death")], [])   # its steps: not listed
+        self.assertEqual(self.row(e, "The New Plague").note.text, "step 1 of 4")
+        renferrel = "From Apothecary Renferrel, Silverpine Forest"
+        faranell = "From Master Apothecary Faranell, Undercity"
+        griffs = "From Theodore Griffs, Undercity"
+        self.assertEqual(self.look(e, "The New Plague"), [
+            "Not taken yet", "How to get it", "1. A Recipe For Death", renferrel, "2. A Recipe For Death", faranell,
+            "3. A Recipe For Death", renferrel, "4. The New Plague", griffs])
+        e.mock.questsDone[447] = True                                             # the first step done: ticked
         M.Draw()
-        texts = self.side(e)
-        i = texts.index("[22] The New Plague")
-        self.assertEqual(texts[i + 1:i + 3], ["Next: A Recipe For Death (2 of 4)",
-                                              "From Master Apothecary Faranell, Undercity"])
+        self.assertEqual(self.row(e, "The New Plague").note.text, "step 2 of 4")
+        self.assertEqual(self.look(e, "The New Plague")[2:5],
+                         [self.TICK + "1. A Recipe For Death", "2. A Recipe For Death", faranell])
+        self.assertIn("[12] A Recipe For Death", self.side(e))                    # and listed as done, for a friend
         e.mock.questsDone[450] = True                                             # the third taken: in your log
         e.mock.questLog = e.lua.eval('{ { title = "A Recipe For Death", questID = 451 } }')
         M.Draw()
-        texts = self.side(e)
-        self.assertIn("[18] A Recipe For Death", texts)
-        i = texts.index("[22] The New Plague")
-        self.assertEqual(texts[i + 1], "Under way: A Recipe For Death (3 of 4) is in your quest log")
+        self.assertIn("[18] A Recipe For Death", self.side(e))
+        self.assertEqual(self.row(e, "The New Plague").note.text, "step 3 of 4")
+        self.assertEqual(self.look(e, "The New Plague")[4:6], ["3. A Recipe For Death", "In your quest log"])
         self.assertNotIn(95216, [q.id for q in M.Q.Showable(M.quests).values()])   # (yours is marked as yours)
         e.mock.questsDone[451] = True                                             # all done but the last: itself
         e.mock.questLog = e.lua.table()
         M.Draw()
-        texts = self.side(e)
-        i = texts.index("[22] The New Plague")
-        self.assertEqual(texts[i + 1], "From Theodore Griffs, Undercity")
-        self.assertEqual(e.errors(), [])
-
+        self.assertEqual(self.look(e, "The New Plague")[-3:],
+                         [self.TICK + "3. A Recipe For Death", "4. The New Plague", griffs])
+        done = next(b for b in M.view.side.marks.values() if b.shown and b.quest.id == 450)
+        done.scripts.OnEnter(done)                                                # a done one: how your friend
+        self.assertEqual(self.detail(e)[0], "You have done this one.")            # gets it, every step's giver
+        self.assertIn(faranell, self.detail(e))
+        done.scripts.OnClick(done)                                                # and A shows where
+        self.assertEqual(M.mode, "giver")
+        self.assertEqual((e.mock.waypoint.map, e.mock.waypoint.x), (1458, 0.5))
     def test_a_giver_with_no_spot_in_the_table_is_flagged_where_the_games_map_shows_the_quest(self):
         e = self.env()
         M = e.ns.DungeonMaps
@@ -35949,7 +36343,7 @@ class DungeonMaps(unittest.TestCase):
         M.Show("rol", 1, "test")
         self.sized(e)
         M.Draw()
-        self.assertIn("Mark the next quest", M.view.hint.text)
+        self.assertIn("Next quest", M.view.hint.text)
         self.key(e, "PADRSHOULDER")                                               # RB: the first quest to take
         self.assertEqual(M.mode, "giver")
         self.assertEqual((e.mock.waypoint.map, e.mock.waypoint.x, e.mock.waypoint.y), (1458, 0.5, 0.7))
@@ -35967,7 +36361,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(M.view.title.text, "From Master Apothecary Faranell, Undercity")
         self.assertIn("> [22] The New Plague", self.side(e))                      # the log beside it, marked
         name = M.Name(D.byKey.rol)
-        self.assertIn(name, M.view.hint.text)                                     # B: back to the dungeon
+        self.assertIn("Back", M.view.hint.text)                                   # B: back to the dungeon
         self.key(e, "PAD2")
         self.assertEqual(M.mode, "dungeon")
         self.assertFalse(M.view.flag.shown)
@@ -36091,25 +36485,28 @@ class DungeonMaps(unittest.TestCase):
             v.GetHeight = function(self) return self.full and 768 or 500 end""")
         M.Draw()
         self.assertTrue(e.same(M.view.points[1][2], e.g.UIParent))
-        self.assertEqual((M.view.art.width, M.view.art.height), (1041, 694))     # as tall as the screen allows,
+        self.assertEqual((M.view.art.width, M.view.art.height), (1152, 768))     # as tall as the screen,
         panel = M.view.panel                                                      # its shape kept
         self.assertTrue(panel.shown)
         self.assertIn("Into the Monastery", self.side(e))
-        self.assertEqual(M.view.side.w, 353)                                      # a third of the map or so,
-        self.assertEqual(panel.width, 353 + 16)
+        self.assertEqual(M.view.side.w, 437)                                      # a third of the map or so,
+        self.assertEqual(panel.width, 437 + 16)
         self.assertTrue(e.same(self.last(panel)[2], M.view.art))                  # laid over it, down its right
         self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
         self.assertTrue(M.Aim())
         self.assertTrue(e.same(nav.target, M.view.side.marks[1]))                 # the cursor on its first quest
-        self.assertIn("Hide the log", M.view.hint.text)
+        for word in ("Floor", "Next quest", "Quests", "Back"):                    # a word or two each,
+            self.assertIn(word, M.view.hint.text)
+        self.assertEqual(self.last(M.view.hint)[1], "BOTTOM")                     # in the middle of the map's foot
+        self.assertFalse(M.view.back.shown)                                       # (B backs out: no button for it)
         self.key(e, "PADRSTICK", "DungeonMapsInside")                             # R3: the log hidden
         self.assertFalse(panel.shown)
         self.assertFalse(M.view.side.marks[1].shown)
-        self.assertEqual(M.view.art.width, 1041)                                  # (the map was under it all along)
+        self.assertEqual(M.view.art.width, 1152)                                  # (the map was under it all along)
         self.assertTrue(e.same(nav.target, M.view.next))                          # the cursor: the floor arrows
         self.assertTrue(M.view.next.shown)
         self.assertFalse(e.db.dungeonMapView.log)                                 # kept
-        self.assertIn("Dungeon log", M.view.hint.text)
+        self.assertIn("Quests", M.view.hint.text)
         self.key(e, "PADRSTICK", "DungeonMapsInside")                             # and shown again
         self.assertTrue(panel.shown)
         self.assertTrue(e.same(nav.target, M.view.side.marks[1]))
@@ -36119,6 +36516,10 @@ class DungeonMaps(unittest.TestCase):
         self.key(e, "PAD2", "DungeonMapsInside")
         self.assertEqual(M.mode, "dungeon")
         self.assertEqual(self.last(panel)[1], "BOTTOMRIGHT")
+        e.g.WorldMapFrame.ScrollContainer.height = 700                            # the game's map big: ours fills
+        M.Draw()                                                                  # its picture, as it does
+        self.assertTrue(e.same(M.view.points[1][2], e.g.WorldMapFrame.ScrollContainer))
+        self.assertEqual(M.view.level, M.OVER)
         self.key(e, "PAD2", "DungeonMapsInside")                                  # the list: over the map's
         self.assertEqual(M.mode, "list")                                          # picture again
         self.assertTrue(e.same(M.view.points[1][2], e.g.WorldMapFrame.ScrollContainer))
@@ -36214,6 +36615,8 @@ class DungeonMaps(unittest.TestCase):
             Put(WorldMapFrame, "MockUnder", 300, 0, 400, 80, nil, 5)      -- a bar of the map window ours covers
             Put(UIParent, "MockPopup", 300, 400, 400, 100, "DIALOG")      -- a pop-up over everything: not a bar
             Put(UIParent, "MockOuter", 0, 0, 200, 30)                     -- a bar at the map's strata, from outside
+            Put(UIParent, "ControllerCamHUD_aMover", 0, 0, 200, 90)       -- a frame of our own HUD's: not the game's
+            Put(UIParent, "MockUnseen", 0, 0, 200, 90).GetEffectiveAlpha = function() return 0 end
             local unplaced = CreateFrame("Frame", "MockUnplaced", WorldMapFrame)   -- not placed: no rect at all
             unplaced.GetRect = function() return nil end
             unplaced:Show()
@@ -36229,14 +36632,14 @@ class DungeonMaps(unittest.TestCase):
             self.assertIn(name, report)
         for name in ("MockPane", "MockHidden", "MockPopup", "MockUnder"):     # (under ours in a dungeon: covered,
             self.assertNotIn(name, report)                                        # nothing to keep clear of)
-        self.assertEqual(self.last(M.view.hint)[5], M.EDGE - 2 + 54)           # our buttons above the game's
-        self.assertEqual(self.last(M.view.hint)[4], M.EDGE + 38)               # and right of its round buttons
-        self.assertEqual(self.last(M.view.title)[5], -8 - 29)                  # the title below its search box
+        self.assertEqual(self.last(M.view.hint)[5], M.EDGE + 6 + 54)           # our bar just above the game's
+        self.assertEqual(self.last(M.view.hint)[4], 0)                         # and in the middle, as it is
+        self.assertEqual(self.last(M.view.title)[5], -M.EDGE - 4 - 29)         # the title below its search box
         self.assertEqual(self.last(M.view.back)[4], M.EDGE + 38)               # back: right of its round button
         e.lua.execute("MockHintBar:Hide()")                                      # the mouse: its bar goes
         e.update(M.LOOK + 0.1)
         self.assertEqual(M.clear.bottom, 34)
-        self.assertEqual(self.last(M.view.hint)[5], M.EDGE - 2 + 34)
+        self.assertEqual(self.last(M.view.hint)[5], M.EDGE + 6 + 34)
         self.assertEqual(e.errors(), [])
 
     def test_the_list_is_drawn_even_when_measuring_the_games_frames_fails(self):
@@ -36345,11 +36748,12 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(True)
         self.key(e, "PADLSHOULDER", "DungeonMapsOpen")
         self.key(e, "PADDRIGHT")
-        self.assertEqual(self.side(e)[:4], ["Quests", "In your quest log", "Into Krol'dok", "- Raiders slain: 0/8"])
+        self.assertEqual(self.side(e)[:3], ["Quests", "In your quest log", "Into Krol'dok"])
+        self.assertIn("- Raiders slain: 0/8", self.detail(e))
         e.mock.kroldokGoal = "Raiders slain: 3/8"                                 # progress, as the log changes
         e.mock.fire("QUEST_LOG_UPDATE")
         e.update(0.5)
-        self.assertIn("- Raiders slain: 3/8", self.side(e))
+        self.assertIn("- Raiders slain: 3/8", self.detail(e))
         section = next(s for s in e.ns.Debug.SECTIONS.values() if s[1] == "dungeon maps")
         self.assertTrue(any("dungeon quests in your log" in l for l in section[2]().values()))
         self.assertEqual(e.errors(), [])
@@ -36440,15 +36844,17 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(True)
         M.Show("rol", 1, "test")
         texts = self.side(e)
-        self.assertEqual(texts[:6], ["Quests", "In your quest log", "Light's Justice", "Ready to turn in",
-                                     "Turn in to Apothecary Holt", "Back to the Apothecarium"])
+        self.assertEqual(texts[:4], ["Quests", "In your quest log", "Light's Justice", "Not taken yet"])
         self.assertNotIn("Only Paladins", texts)                                  # another class's
-        i = texts.index("Warriors Too")
-        self.assertEqual(texts[i + 1:i + 4], ["From Gorm, Tirisfal Glades", "After The Long Road", "From level 22"])
-        i = texts.index("A Torn Page")
-        self.assertEqual(texts[i + 1], "Starts from an item: Torn Page")
-        i = texts.index("Down Below")
-        self.assertEqual(texts[i + 1], "From Ghost of Vael, Ruins of Lordaeron")
+        ready = self.look(e, "Light's Justice")
+        for line in ("Ready to turn in", "Back to the Apothecarium", "Turn in to Apothecary Holt"):
+            self.assertIn(line, ready)
+        self.assertEqual(self.row(e, "Warriors Too").note.text, "From level 22")
+        self.assertEqual(self.look(e, "Warriors Too"), [                          # the step before it, by name
+            "Not taken yet", "From level 22", "How to get it", "1. The Long Road", "Where it starts is not known yet",
+            "2. Warriors Too", "From Gorm, Tirisfal Glades"])
+        self.assertIn("Starts from an item: Torn Page", self.look(e, "A Torn Page"))
+        self.assertIn("From Ghost of Vael, Ruins of Lordaeron", self.look(e, "Down Below"))
         marks = M.Q.Markable(M.quests)                                            # no spot: nothing to mark there
         self.assertNotIn(97002, [q.id for q in marks.values()])
         self.assertEqual(e.errors(), [])
@@ -36458,8 +36864,9 @@ class DungeonMaps(unittest.TestCase):
         M = e.ns.DungeonMaps
         e.mock.openMap(True)
         M.Show("wc", 1, "test")
-        self.assertEqual(self.side(e), ["Quests", "None known yet. The quests you take for this dungeon show here."])
-        self.assertNotIn("Mark the next quest", M.view.hint.text)
+        self.assertEqual(self.side(e), ["Quests", "None known yet. The quests you take for this dungeon show here.",
+                                        "Bosses", self.NO_BOSS])
+        self.assertNotIn("Next quest", M.view.hint.text)
         self.assertFalse(M.Pad("PADRSHOULDER", "binding"))
         self.assertEqual(e.errors(), [])
 
@@ -37160,6 +37567,55 @@ class QuestTalk(unittest.TestCase):
         self.assertEqual(npc.zoom, 0)                                             # the camera turned to you
         self.assertAlmostEqual(st.you.zoom, T.LISTEN)                             # and your party
         self.assertAlmostEqual(st.party[1].zoom, T.LISTEN)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tall_npc_is_shrunk_to_stand_in_the_scene_as_you_do(self):
+        e = self.env()
+        e.lua.execute("""
+            local T = ControllerCamHUD.ns.Talk
+            TALL = { player = 2.0, npc = 5.0 }        -- a dryad: two and a half times your height
+            local scene = { CreateActor = function()
+                local a = {}
+                function a.SetModelByUnit(self, unit) self.unit = unit; return true end
+                function a.GetActiveBoundingBox(self)
+                    if not LOADED then return nil end
+                    return { x = 0, y = 0, z = 0 }, { x = 0, y = 0, z = TALL[self.unit] }
+                end
+                return a
+            end }
+            T.probe = { scene = scene, actors = {} }
+            """)
+        self.open(e)
+        T = e.T
+        st = T.stage
+        self.assertIn("heights: you waiting, NPC waiting", T.Describe())          # the game has not said yet
+        e.lua.execute("""
+            local st = ControllerCamHUD.ns.Talk.stage
+            for _, f in ipairs({ st.you, st.npc }) do
+                f.model.GetCameraPosition = function() return 4.5, 0, 1.2 end
+                f.model.GetCameraTarget = function() return 0, 0, 1.2 end
+                f.model.SetModelScale = function(self, k) self.k = k end
+                f.model.GetModelFileID = function() return 123456 end
+                f.model.scripts.OnModelLoaded()
+            end
+            LOADED = true""")
+        e.update(0.1)
+        npc = st.npc
+        self.assertAlmostEqual(npc.top, 5.0)
+        want = ((2.0 - 1.2) / 4.5 * T.FIT_ROOM * 4.5 + 1.2) / 5.0                 # its head as far over its
+        self.assertAlmostEqual(npc.scale, want, places=3)                         # camera's aim as yours is
+        self.assertAlmostEqual(npc.model.k, want, places=3)
+        self.assertEqual(st.you.model.k, 1)                                       # you as the game has you
+        npc.model.scripts.OnModelLoaded()                                         # a reload keeps it shrunk
+        self.assertAlmostEqual(npc.model.k, want, places=3)
+        self.assertIn("heights: you 2.0, NPC 5.0, shrunk to 0.4", T.Describe())
+        self.assertIn("model file 123456", T.Describe())
+        self.assertIn("a tall NPC", " ".join(T.log.values()))
+        e.lua.execute("TALL.npc = 2.0")                                           # one your height: as it is
+        npc.scale, npc.tall = None, None
+        T.Gauge(npc, "npc")
+        e.update(0.1)
+        self.assertEqual(npc.scale, 1)
         self.assertEqual(e.errors(), [])
 
     def test_the_npc_gestures_vary(self):

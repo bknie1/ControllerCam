@@ -1518,10 +1518,10 @@ list the flight routes whose times are known
 net reach %d to %d
 %d to %d nets at once
 %d to %d lives
-Your best on this route!
 Grounded! +%d
-Shot down! %d unbanked gold lost
+Shot down! The fall costs %d gold
 Shot down!
+The round's %d unbanked gold is lost too
 Bumped! Lives left: %d
 Netted! Lives left: %d
 Scorched! Lives left: %d
@@ -1535,6 +1535,7 @@ Your side's zeppelin: keep their nets off it!
 Their zeppelin: net it down before it nets you!
 A drake! Dodge its fire, and net it to drive it off
 Round %d cleared: %d gold banked
+Past your best: rounds cleared %d
 The drake flies off
 Seen safely across: +%d
 It made it across, tangled
@@ -1544,7 +1545,7 @@ Their zeppelin is down! +%d
 The drake flees! +%d
 %s flap  ·  dodge treetops, nets, fire and zeppelins: your side's are friends
 %s net riders for flight gold  ·  left stick: forward and back  ·  %s high altitude
-Clear a round to bank its gold: shot down, it is lost  ·  %s %s upgrades
+Clear rounds to climb the board  ·  shot down: the round again, for %d%% of your gold  ·  %s %s upgrades
 %s %s %d: %s, %d gold
 %s next
 %d gold to spend
@@ -1552,20 +1553,30 @@ Easy
 Scatter nets
 %d flight gold
 Shot down in round %d with %d flight gold
-%s fly again from round 1
+%s fly round %d again, upgrades kept
 %s flap
 %s net
 %s high altitude
 %s: a game on the way
-best on this route: %d
+your best: rounds cleared %d, %d gold
 %d flight gold to spend on upgrades
 %s: back to the game (%d flight gold)
+Rounds cleared
+Gold
+Rounds cleared: %d
+Falls: %d, -%d gold
++%d bonus gold: the round you landed in, not on the board
+First on the board!
+The flight's end
+The easy game keeps no place on the board
+Place %d of %d on the board
+Not on the board this time
 The flight game is played with a controller, in the Gamepad UI.
 The flight game is off: /cchud flightgame on
 The flight game is played on a flight.
 Flight game: play / high altitude
 Flight game: earned %d, spent %d, lost %d, %d to spend.
-No routes played yet.
+No runs on the board yet.
 Wider net
 catches riders from further away
 Quick reload
@@ -1573,7 +1584,7 @@ fire again sooner, and one more net in the air
 Thick harness
 one more life each run
 on a flight: start the flight game, or take it to high altitude and back
-the flight game: your best on each route, your flight gold and your upgrades
+the flight game: the board of every run, your flight gold and your upgrades
 Cinematic flights: the camera circles you
 on film, the camera circles slowly round you and your mount, a whole turn in about a minute and a half, and comes round behind you again before you land. Off: a still shot
 Offline
@@ -1832,31 +1843,39 @@ Dungeons
 In the game's Adventure Guide
 Seen to drop %d times
 Not seen to drop yet
+turn it in
+%d to do
+From level %d
+step %d of %d
+1 step first
+You have done this one.
+Ready to turn in
+In your quest log
+Not taken yet
+The chain
+How to get it
+Done: %d
+After %s
+Turn in to %s
+Track this quest
+Show on the map
 Quests
 None known yet. The quests you take for this dungeon show here.
-In your quest log
-Ready to turn in
-Turn in to %s
-Not taken yet
-Under way: %s (%d of %d) is in your quest log
-Starts with %s (1 of %d)
-Next: %s (%d of %d)
-After %s
-From level %d
-Done: %d
 Bosses
+None beaten here yet. Each boss you beat here is listed, with what you loot from it.
 Nothing seen to drop yet
 All dungeons
+For level %d
 This continent
 This zone
+For your level
 No dungeons in this zone.
+No dungeons for your level yet.
 No dungeons here.
 No quests known for it yet.
 Quests: %d in your log, %d not taken yet
-Hide the log
-Dungeon log
-Mark the next quest
 Floor
+Next quest
 %s is around here
 Where %s stands is not known yet
 Click for its map
@@ -2236,12 +2255,12 @@ the rest may still be up
 The Broker
 Market
 Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again.
-Your bags are open over the Market. The d-pad puts them away.
+Your bags are open behind the Market. The d-pad puts them away.
 Your bags have the controller. B closes them, and the Market hears your buttons again.
 every coin counted, friend
 Nothing in your bags can be sold here.
 One day of prices so far: a candle comes each day you visit the auction house.
-Faint: the house's books before you came. Then a price at each bell.
+Faded: prices from before you joined
 A price at each bell: green up, red down
 Each visit a candle: green closed higher, red lower
 30 days, the day's lowest: green up, red down
