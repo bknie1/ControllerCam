@@ -1871,6 +1871,7 @@ turn it in
 From level %d
 step %d of %d
 1 step first
+inside
 You have done this one.
 Ready to turn in
 In your quest log
@@ -1908,6 +1909,8 @@ experimental: adds the dungeons to the game's own map menu, the list each step o
 Quest %d
 [%d] %s
 Starts from an item: %s
+From %s, inside %s
+Starts inside %s
 Speak with %s in %s to start the chain
 Speak with %s to start the chain
 From %s, %s

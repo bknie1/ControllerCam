@@ -1871,6 +1871,7 @@ faltam %d
 A partir do nível %d
 passo %d de %d
 1 passo antes
+dentro
 Essa você já fez.
 Pronta para entregar
 No seu registro de missões
@@ -1908,6 +1909,8 @@ experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista q
 Missão %d
 [%d] %s
 Começa com um item: %s
+De %s, dentro de %s
+Começa dentro de %s
 Fale com %s em %s para começar a sequência
 Fale com %s para começar a sequência
 De %s, %s

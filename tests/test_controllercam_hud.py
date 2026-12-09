@@ -35476,6 +35476,74 @@ class DungeonMaps(unittest.TestCase):
         inside = self.row(e, "Down Below")
         inside.scripts.OnEnter(inside)
         self.assertEqual(M.view.detail.act.text, "Ghost of Vael is inside the dungeon")
+        self.assertIn("From Ghost of Vael, inside Ruins of Lordaeron", self.detail(e))
+        inside.quest.map, inside.quest.x, inside.quest.y = 1458, 0.5, 0.5          # even with a spot from
+        e.mock.waypoint = None                                                    # somewhere, A stays on the
+        inside.scripts.OnClick(inside)                                            # dungeon's map: nothing
+        self.assertEqual((M.mode, e.mock.waypoint), ("dungeon", None))            # to look for outside
+        self.assertEqual(e.errors(), [])
+
+    def test_meeting_a_giver_out_in_the_world_teaches_where_they_stand_over_the_tables_word(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute("""
+            UnitFactionGroup = function() return "Horde" end
+            ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
+                { id = 97001, name = "Down the Road", from = "Gorm", zone = 1420, to = "Holt" },
+                { id = 97002, name = "His Other One", from = "Gorm", map = 1420, x = 0.1, y = 0.1 },
+                { id = 97003, name = "Moved Since", from = "Old Keeper", zone = 1420 },
+            }""")
+        e.mock.questLog = e.lua.table()
+        met = lambda: sorted(str(k) for k in e.db.dungeonGivers.keys())
+
+        def talk(name, event="GOSSIP_SHOW", **unit):
+            e.mock.units.npc = e.lua.table_from(dict(name=name, **unit))
+            e.mock.fire(event)
+
+        e.mock.bestMap, e.mock.pos, e.mock.subzone = 1420, e.lua.table(0.42, 0.63), "Brill"
+        talk("Innkeeper Renee")                                                   # nobody of the table's
+        e.mock.offered = 97001
+        talk("Gorm", "QUEST_DETAIL", isPlayer=True)                               # a player sharing it
+        self.assertEqual(met(), [])
+        self.enter(e, 43, "Wailing Caverns")                                      # inside a dungeon
+        talk("Gorm")
+        self.assertEqual(met(), [])
+        self.leave(e)
+        e.mock.bestMap, e.mock.subzone = 1420, "Brill"
+        e.mock.pos = e.lua.table(e.mock.secret(), e.mock.secret())                # your position kept from us
+        talk("Gorm")
+        self.assertEqual(met(), [])
+        e.mock.pos = e.lua.table(0.42, 0.63)
+        talk("Gorm")
+        gorm = e.db.dungeonGivers.Gorm
+        self.assertEqual((gorm.map, gorm.x, gorm.y, gorm.at), (1420, 0.42, 0.63, "Brill"))
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        for title in ("Down the Road", "His Other One"):                          # every quest of theirs, over
+            self.assertIn("From Gorm, Brill, Tirisfal Glades", self.look(e, title))   # the table's own spot
+        row = self.row(e, "His Other One")
+        row.scripts.OnClick(row)                                                  # A: flagged where you met them
+        self.assertEqual(M.mode, "giver")
+        self.assertAlmostEqual(self.last(M.view.flag)[4], 0.42 * M.view.art.width)
+        M.BackOut("test")
+        e.mock.subzone = "Deathknell"                                             # met again elsewhere, with the
+        talk("Gorm", "QUEST_GREETING")                                            # window up: it says so at once
+        e.update(0.5)
+        self.assertIn("From Gorm, Deathknell, Tirisfal Glades", self.look(e, "Down the Road"))
+        talk("Holt", "QUEST_COMPLETE")                                            # who takes one back
+        e.mock.offered = 97003
+        talk("New Keeper", "QUEST_DETAIL")                                        # someone else offers it now
+        e.update(0.5)
+        self.assertEqual(met(), ["97003", "Gorm", "Holt"])
+        self.assertIn("From New Keeper, Deathknell, Tirisfal Glades", self.look(e, "Moved Since"))
+        self.assertIn("givers met 3", M.Q.Report())
+        self.assertEqual(e.errors(), [])
+        e = self.env(db="{ enabled = true, asked = true, screenAsked = true, dungeonGivers = {"
+                        " Gorm = { map = 1420, x = 0.4, y = 0.5, at = 'Brill' }, Bad = { map = 1420, x = 7, y = 0.5 },"
+                        " [97003] = { map = 1420, x = 0.1, y = 0.2, npc = 'New Keeper' }, Worse = true } }")
+        self.assertEqual(sorted(str(k) for k in e.db.dungeonGivers.keys()), ["97003", "Gorm"])
+        self.assertEqual(e.db.dungeonGivers.Gorm.at, "Brill")
         self.assertEqual(e.errors(), [])
 
     def test_what_the_window_shows_is_kept_and_cleaned(self):
@@ -36933,7 +37001,8 @@ class DungeonMaps(unittest.TestCase):
             "Not taken yet", "From level 22", "How to get it", "1. The Long Road", "Where it starts is not known yet",
             "2. Warriors Too", "From Gorm, Tirisfal Glades"])
         self.assertIn("Starts from an item: Torn Page", self.look(e, "A Torn Page"))
-        self.assertIn("From Ghost of Vael, Ruins of Lordaeron", self.look(e, "Down Below"))
+        self.assertIn("From Ghost of Vael, inside Ruins of Lordaeron", self.look(e, "Down Below"))
+        self.assertEqual(self.row(e, "Down Below").note.text, "inside")           # said on its row too
         marks = M.Q.Markable(M.quests)                                            # no spot: nothing to mark there
         self.assertNotIn(97002, [q.id for q in marks.values()])
         self.assertEqual(e.errors(), [])

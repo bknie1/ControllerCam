@@ -1871,6 +1871,7 @@ faltan %d
 Desde el nivel %d
 paso %d de %d
 1 paso antes
+dentro
 Esta ya la has hecho.
 Lista para entregar
 En tu registro de misiones
@@ -1908,6 +1909,8 @@ experimental: añade las mazmorras al menú de mapas del propio juego, la lista 
 Misión %d
 [%d] %s
 Empieza con un objeto: %s
+De %s, dentro de %s
+Empieza dentro de %s
 Habla con %s en %s para empezar la cadena
 Habla con %s para empezar la cadena
 De %s, %s

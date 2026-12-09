@@ -1871,6 +1871,7 @@ encore %d
 À partir du niveau %d
 étape %d sur %d
 1 étape avant
+dedans
 Celle-ci est déjà faite.
 Prête à rendre
 Dans votre journal de quêtes
@@ -1908,6 +1909,8 @@ expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste 
 Quête %d
 [%d] %s
 Commence par un objet : %s
+De %s, à l'intérieur : %s
+Commence à l'intérieur : %s
 Parlez à %s, %s, pour commencer la suite
 Parlez à %s pour commencer la suite
 De %s, %s
