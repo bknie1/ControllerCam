@@ -808,11 +808,12 @@ end
 
 -- Runs a guildmate's HUD sent (from: who sent them; guild: the guild they came in, else yours now). Each is
 -- cleaned, marked as theirs (never as yours, whatever it says), and kept once however often it comes; the best
--- G.GUILD_SIZE are kept. Nothing is sent from here. Returns how many were new.
+-- G.GUILD_SIZE are kept. Nothing is sent from here. Returns how many new ones were kept. (Just after logging in
+-- the game may not say your guild yet: such runs are kept without one and take it when the board is next read.)
 function G.TakeRuns(from, runs, guild)
     from, guild = Text(from), Text(guild) or G.GuildName()
-    if not from or from == "you" or not guild or type(runs) ~= "table" or not ns.db then return 0 end
-    local kept, added = ns.db.flightGameGuild, 0
+    if not from or from == "you" or type(runs) ~= "table" or not ns.db then return 0 end
+    local kept, added = ns.db.flightGameGuild, {}
     for _, r in ipairs(runs) do
         local e = G.Entry(r)
         if e then
@@ -827,14 +828,16 @@ function G.TakeRuns(from, runs, guild)
             end
             if not seen then
                 kept[#kept + 1] = e
-                added = added + 1
+                added[e] = true
             end
         end
     end
     table.sort(kept, G.Ranks)
     while #kept > G.GUILD_SIZE do table.remove(kept) end
-    if added > 0 then ns.Note("flight game: %d runs from %s (%s)", added, from, guild) end
-    return added
+    local n = 0
+    for _, r in ipairs(kept) do if added[r] then n = n + 1 end end
+    if n > 0 then ns.Note("flight game: %d runs from %s (%s)", n, from, tostring(guild)) end
+    return n
 end
 
 -- The board as it is shown: your runs and your guildmates' (of the guild you are in now), ranked together
@@ -844,6 +847,7 @@ function G.Board()
     local guild = G.GuildName()
     if guild then
         for _, r in ipairs(ns.db and ns.db.flightGameGuild or {}) do
+            r.guild = r.guild or guild                          -- (heard before the game said your guild)
             if r.guild == guild then list[#list + 1] = r end
         end
     end
