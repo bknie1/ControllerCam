@@ -52,6 +52,7 @@ PetAlert.lua
 Sellers.lua
 AmmoAlert.lua
 QuestItemData.lua
+Comm.lua
 Quests.lua
 QuestShared.lua
 QuestItems.lua

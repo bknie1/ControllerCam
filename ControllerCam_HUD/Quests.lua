@@ -729,10 +729,10 @@ Q.PREFIX = "CCHUD"                       -- the addon's short name: before every
 Q.doneLines, Q.finishing = {}, {}
 function Q.PartyLine(text) return "[" .. Q.PREFIX .. "] " .. text end
 
--- A quest of yours is finished: the party's HUDs are told (nothing shows in chat for that)
+-- A quest of yours is finished: the party's HUDs are told (nothing shows in chat for that). By ns.Comm (Comm.lua), in
+-- the first HUDs' words ("done:<quest>", version 0), so a party member with an older HUD still hears it.
 function Q.TellDone(id)
-    local send = C_ChatInfo and C_ChatInfo.SendAddonMessage
-    if send and Q.InParty() then pcall(send, Q.PREFIX, "done:" .. tostring(id), "PARTY") end
+    if Q.InParty() and ns.Comm then ns.Comm.Send("done", tostring(id), "PARTY", nil, { legacy = true }) end
 end
 
 -- Someone in the party finished a quest: if you are still on it, "Finishing up" (once a quest)
@@ -763,16 +763,14 @@ local function Tell()
     end
 end
 Tell = ns.Protect(Tell)
+if ns.Comm then
+    ns.Comm.Listen("done", function(body, sender, channel)     -- (our own never comes here: Comm.lua keeps it)
+        if not Q.chatOn or channel ~= "PARTY" then return end
+        local id = body:match("^(%d+)$")
+        if id then Q.TheyFinished(id, sender) end
+    end)
+end
 progressEvents:SetScript("OnEvent", ns.Protect(function(_, event, a, b, c, d)
-    if event == "CHAT_MSG_ADDON" then
-        if a ~= Q.PREFIX or c ~= "PARTY" or ns.IsSecret(b) or type(b) ~= "string" then return end
-        local me = UnitName and UnitName("player")
-        local who = type(d) == "string" and not ns.IsSecret(d) and d:match("^[^%-]+") or nil
-        if who and who == me then return end                       -- (our own message comes back too)
-        local id = b:match("^done:(%d+)$")
-        if id then Q.TheyFinished(id, who) end
-        return
-    end
     if event == "QUEST_REMOVED" or event == "QUEST_TURNED_IN" then
         if type(a) == "number" then Q.finishing[a] = nil end
         if type(a) == "number" then Q.progress[a] = nil end
@@ -790,11 +788,8 @@ function Q:ProgressOn(on)
         self.progress = {}
         self.Changes()                      -- the log as it is now is the start: nothing of it is news
         for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_WATCH_UPDATE", "UNIT_QUEST_LOG_CHANGED", "QUEST_REMOVED",
-                             "QUEST_TURNED_IN", "CHAT_MSG_ADDON" }) do
+                             "QUEST_TURNED_IN" }) do
             pcall(progressEvents.RegisterEvent, progressEvents, e)
-        end
-        if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
-            pcall(C_ChatInfo.RegisterAddonMessagePrefix, Q.PREFIX)
         end
     else
         progressEvents:UnregisterAllEvents()
