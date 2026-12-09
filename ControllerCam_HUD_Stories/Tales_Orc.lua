@@ -434,4 +434,17 @@ S.Shelf("Orc", {
       "Orc mothers in Durotar sing a lullaby that was made behind the fences of the human camps, when there was nothing to give a child but a song. It is short and low, and it never once mentions the camps.",
       "Sleep, little hunter, the wolves are awake. / They run on the hills for your sake. / The sky is too wide for a fence to hold. / Sleep, and grow tall, and grow old.",
       "Mothers who were never in a camp sing it too. A few of the old ones stop at the line about the fence, and their daughters finish it for them, and nobody at the fire says anything about that." },
+
+    { id = "trials", title = "Why the Valley of Trials", at = 1411,
+      "When the Horde first came to Durotar, most of its young had been born in the human camps. They could fight a little and hate a great deal. They could not hunt, or track, or make a fire without being shown, and nobody had ever shown them.",
+      "So the elders gave them a valley in the south of the new land, with boar and scorpid and good stone for a den, and sent them there to be taught what the camps had left out. The young called it the Valley of Trials, and the name stuck.",
+      "The trials were small things. Kill your own meal. Bring back your own water. Sit with a shaman until the spirits speak to you, or until you stop fidgeting. Some young orcs say the last was the hardest.",
+      "Now there are cultists in the caves at the valley's north end, whispering of the green fire. The elders call that the oldest trial of all, and the one the Horde failed the first time. They watch the young closely when the wind is from the caves.",
+      ask = "Which of the trials would the elders have failed, at that age?" },
+
+    { id = "old_words", title = "Words for Things Left Behind",
+      "Young orcs raised in the camps heard Common from the guards all day and Orcish only from grown-ups who hardly spoke at all. Some came out of the camps knowing more of the jailers' tongue than their own.",
+      "The shamans set out to give the old words back. Words for the spirits, for honour, for the bond between rider and wolf. And words for things the young have never seen, beasts and grasses and skies of the old world, that live now only in the language.",
+      "Children in Orgrimmar learn the names of beasts no orc alive will hunt again. A shaman told me a word with nothing left to point at is still a door, and she would rather show the young where the doors are than let them forget the rooms.",
+      ask = "What was the animal like, that the children only know by its name?" },
 })

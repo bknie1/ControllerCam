@@ -9,6 +9,8 @@
 --     dungeon's, one of a chain already known, or any dungeon quest there when the zone has only that dungeon.
 --   * What you saw: who offered you a quest and where you stood (QUEST_DETAIL), kept once the quest turns out to be
 --     one of a dungeon's. Kept per account (dungeonQuests).
+--   * Who you met: talking to someone who gives or takes a dungeon quest of the table, out in the world, teaches
+--     where they stand (you are next to them), for every quest of theirs. Kept per account (dungeonGivers).
 --   * The table gathered by hand (DungeonQuestData.lua, D.QUESTS): facts only, for your side; the game and your
 --     play fill in and win over it. No other addon's data.
 --
@@ -29,6 +31,7 @@ Q.LOG = 120                    -- rows of the quest log read, at most
 Q.CHAIN = 40                   -- quests of a chain read, at most
 Q.DUNGEON_TAG = 81             -- the game's tag for a dungeon quest
 Q.RAID_TAG = 62                -- and for a raid's
+Q.GIVERS = 400                 -- givers met, kept at most
 
 local function Call(fn, ...)
     if type(fn) ~= "function" then return false end
@@ -73,6 +76,37 @@ ns.RegisterSaved("dungeonQuests", function(v)
     end
     return out
 end)
+
+-- { [the giver's name, or a quest's number] = { map, x, y = where you stood, at = that part of the zone,
+-- npc = who offered that quest, when kept by its number } }
+ns.RegisterSaved("dungeonGivers", function(v)
+    local out, n = {}, 0
+    if type(v) ~= "table" then return out end
+    for key, rec in pairs(v) do
+        if (type(key) == "string" or type(key) == "number") and type(rec) == "table" and n < Q.GIVERS then
+            local x, y, map = Share(rec.x), Share(rec.y), tonumber(rec.map)
+            if x and y and map then
+                out[key] = { map = map, x = x, y = y, at = type(rec.at) == "string" and rec.at or nil,
+                             npc = type(rec.npc) == "string" and rec.npc or nil }
+                n = n + 1
+            end
+        end
+    end
+    return out
+end)
+
+-- A quest of the table with where you met its giver laid over it: what you saw wins over the table
+local function WhereMet(row, id)
+    local all = ns.db and ns.db.dungeonGivers
+    if type(all) ~= "table" or row.item or row.inside then return row end
+    local met = (id and all[id]) or (row.npc and all[row.npc])
+    if met then
+        row.npc = met.npc or row.npc
+        row.map, row.x, row.y, row.at = met.map, met.x, met.y, met.at
+        row.near, row.zone = nil, nil
+    end
+    return row
+end
 
 local function Kept(key)
     local all = ns.db and ns.db.dungeonQuests
@@ -364,10 +398,11 @@ function Q.Registry(d)
         if id and (not r.side or not side or r.side == side) and (not r.class or not class or r.class == class) then
             local x, y = Share(r.x), Share(r.y)
             local map = x and y and Num(r.map) or nil
-            out[id] = { t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil, y = map and y or nil,
-                        near = map and r.near == true or nil, zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
+            out[id] = WhereMet({ t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil,
+                        y = map and y or nil, near = map and r.near == true or nil,
+                        zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside == true or nil,
                         item = r.item == true or nil, to = Text(r.to), min = Num(r.min), after = Num(r.after),
-                        needs = Text(r.needs), level = Num(r.level), at = Text(r.at) }
+                        needs = Text(r.needs), level = Num(r.level), at = Text(r.at) }, id)
         end
     end
     return out
@@ -511,9 +546,9 @@ function Q.Steps(q, list)
         if r then
             local x, y = Share(r.x), Share(r.y)
             local map = x and y and Num(r.map) or nil
-            steps[1] = { id = Num(r.id), title = r.name, npc = Text(r.from), map = map, x = map and x, y = map and y,
-                         zone = not map and (Num(r.zone) or Num(r.map)) or nil, inside = r.inside and d or nil,
-                         item = r.item == true or nil, at = Text(r.at) }
+            steps[1] = WhereMet({ id = Num(r.id), title = r.name, npc = Text(r.from), map = map, x = map and x,
+                         y = map and y, zone = not map and (Num(r.zone) or Num(r.map)) or nil,
+                         inside = r.inside and d or nil, item = r.item == true or nil, at = Text(r.at) }, Num(r.id))
         else
             steps[1] = { title = first.needs }
         end
@@ -669,7 +704,13 @@ end
 -- "Speak with Name in Zone to start the chain"
 function Q.Where(q, start)
     if q.item and q.npc then return L["Starts from an item: %s"]:format(q.npc) end
-    local zone = (q.map and M.MapName(q.map)) or (q.zone and M.MapName(q.zone)) or (q.inside and M.Name(q.inside))
+    if q.inside then                                    -- (the giver is in the dungeon: said so, never read as a
+        local place = M.Name(q.inside)                  -- town, and no zone outside named)
+        if q.at then place = q.at .. ", " .. place end
+        if q.npc then return L["From %s, inside %s"]:format(q.npc, place) end
+        return L["Starts inside %s"]:format(place)
+    end
+    local zone = (q.map and M.MapName(q.map)) or (q.zone and M.MapName(q.zone))
     if q.at then zone = zone and (q.at .. ", " .. zone) or q.at end     -- (the part of it, where known)
     if start and q.npc and zone then return L["Speak with %s in %s to start the chain"]:format(q.npc, zone) end
     if start and q.npc then return L["Speak with %s to start the chain"]:format(q.npc) end
@@ -686,7 +727,7 @@ function Q.Mark(q)
         Q.marked = ok and q.id or Q.marked
         return ok
     end
-    if not (q.map and q.x and q.y) then return false end
+    if q.inside or not (q.map and q.x and q.y) then return false end   -- (inside: no waypoint out in the world)
     local P = _G.UiMapPoint
     local okC, can = Call(C_Map and C_Map.CanSetUserWaypointOnMap, q.map)
     if not (type(P) == "table" and type(P.CreateFromCoordinates) == "function" and okC and ns.Yes(can)) then
@@ -715,7 +756,14 @@ end
 local events = CreateFrame("Frame")
 Q.events = events
 
+-- Is the one you are talking to a player? (A quest they share with you, or one from your own bags: no giver there)
+local function FromAPlayer()
+    local ok, player = Call(UnitIsPlayer, "npc")
+    return ok and ns.Yes(player)
+end
+
 function Q.Offer()
+    if FromAPlayer() then return end
     local okI, id = Call(GetQuestID)
     id = okI and Num(id)
     if not id or id == 0 then return end
@@ -725,9 +773,61 @@ function Q.Offer()
     Q.heard.offers = (Q.heard.offers or 0) + 1
 end
 
-events:SetScript("OnEvent", ns.Protect(function(_, event)
+-- Does the table have them giving a dungeon quest, or taking one back?
+local function InTable(name)
+    for _, list in pairs(D.QUESTS or {}) do
+        for _, r in ipairs(list) do
+            if (r.from == name and not r.item) or r.to == name then return true end
+        end
+    end
+    return false
+end
+
+local function Row(id)
+    for _, list in pairs(D.QUESTS or {}) do
+        for _, r in ipairs(list) do
+            if r.id == id then return r end
+        end
+    end
+end
+
+-- Talking to someone (their quest window, or their gossip): when the table has them giving or taking a dungeon quest,
+-- where you stand is where they are. Kept by their name; a quest offered by someone the table does not name for it
+-- (the game in another language, or Forever moved it) is kept by its number. Nothing inside a dungeon, or where the
+-- game keeps your position from addons (M.Spot).
+function Q.Meet(event)
+    if FromAPlayer() then return false end
+    local okN, name = Call(UnitName, "npc")
+    name = okN and Text(name)
+    if not name then return false end
+    local keys = {}
+    if InTable(name) then keys[1] = name end
     if event == "QUEST_DETAIL" then
-        Q.Offer()
+        local okI, id = Call(GetQuestID)
+        id = okI and Num(id)
+        local r = id and Row(id)
+        if r and not (r.item or r.inside) and r.from ~= name then keys[#keys + 1] = id end
+    end
+    local all = ns.db and ns.db.dungeonGivers
+    if #keys == 0 or type(all) ~= "table" then return false end
+    local map, x, y = M.Spot()
+    if not map then return false end
+    local okP, part = Call(GetSubZoneText)
+    for _, key in ipairs(keys) do
+        all[key] = { map = map, x = x, y = y, at = okP and Text(part) or nil,
+                     npc = type(key) == "number" and name or nil }
+    end
+    Q.heard.met = (Q.heard.met or 0) + 1
+    if M.Shown() then M.Later() end
+    return true
+end
+
+Q.TALK = { QUEST_DETAIL = true, QUEST_GREETING = true, GOSSIP_SHOW = true, QUEST_COMPLETE = true }
+
+events:SetScript("OnEvent", ns.Protect(function(_, event)
+    if Q.TALK[event] then
+        if event == "QUEST_DETAIL" then Q.Offer() end
+        Q.Meet(event)
     elseif event == "QUEST_ACCEPTED" or event == "QUEST_LOG_UPDATE" or event == "QUEST_DATA_LOAD_RESULT"
             or event == "QUESTLINE_UPDATE" then
         if event == "QUEST_ACCEPTED" then Q.Learn() end
@@ -737,8 +837,8 @@ end))
 
 function Q.Listen(on)
     if on then
-        for _, e in ipairs({ "QUEST_DETAIL", "QUEST_ACCEPTED", "QUEST_LOG_UPDATE", "QUEST_DATA_LOAD_RESULT",
-                             "QUESTLINE_UPDATE" }) do
+        for _, e in ipairs({ "QUEST_DETAIL", "QUEST_GREETING", "GOSSIP_SHOW", "QUEST_COMPLETE", "QUEST_ACCEPTED",
+                             "QUEST_LOG_UPDATE", "QUEST_DATA_LOAD_RESULT", "QUESTLINE_UPDATE" }) do
             pcall(events.RegisterEvent, events, e)
         end
     else
@@ -762,9 +862,11 @@ function Q.Report()
     table.sort(parts)
     local found = 0
     for _ in pairs(Q.found) do found = found + 1 end
-    return ("dungeon quests kept: %s; offers seen %d, logs drawn %d, givers found on the game's map %d, marked %s"):format(
+    local met = 0
+    for _ in pairs(ns.db and ns.db.dungeonGivers or {}) do met = met + 1 end
+    return ("dungeon quests kept: %s; offers seen %d, logs drawn %d, givers found on the game's map %d, marked %s; givers met %d (%d this time)"):format(
         #parts > 0 and table.concat(parts, ", ") or "none", Q.heard.offers or 0, Q.heard.asked or 0, found,
-        tostring(Q.marked))
+        tostring(Q.marked), met, Q.heard.met or 0)
 end
 
 if M.running then Q.Listen(true) end                    -- (the module already running when this file loaded)

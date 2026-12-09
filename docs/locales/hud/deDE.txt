@@ -2063,6 +2063,7 @@ noch %d
 Ab Stufe %d
 Schritt %d von %d
 erst 1 Schritt
+drinnen
 Diese hast du schon erledigt.
 Bereit zum Abgeben
 In deinem Questlog
@@ -2100,6 +2101,8 @@ experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der 
 Quest %d
 [%d] %s
 Beginnt mit einem Gegenstand: %s
+Von %s, im Dungeon: %s
+Beginnt im Dungeon: %s
 Sprecht mit %s in %s, um die Reihe zu beginnen
 Sprecht mit %s, um die Reihe zu beginnen
 Von %s, %s

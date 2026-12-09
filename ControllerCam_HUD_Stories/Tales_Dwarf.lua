@@ -429,4 +429,9 @@ S.Shelf("Dwarf", {
       "He butted the smith and he butted the priest / and he butted the mayor's cart. / He chased a trogg up the hill at least / three miles, and broke its heart.",
       "So raise a jar to the ram, my friends, / who fought for the mountain true. / He never paid for a drop, my friends, / and neither, I see, will you.",
       "Somebody always shouts a new verse after that, usually about whoever is still sober, and the song goes back to the shed. Nobody in Kharanos claims to have heard the end of it." },
+
+    { id = "coldridge", title = "The Valley with One Way Out", at = 1426,
+      "Coldridge Valley sits behind the mountain with one tunnel out of it, and that is why the young are sent there to learn. Our grandmothers liked a place where a youngster could make every mistake there is and still be found by supper.",
+      "The tunnel was cut by hand, by dwarves who wanted the valley's snow-water and did not care to walk round for it. It still has their pick marks, small and even, the way you would hem a coat.",
+      "Troggs have been coming up into that tunnel lately, out of the deep places. The young are told to go round them. Most do not, and come home to Anvilmar with a bruise and a story, which their grandmothers would say is the point of the valley." },
 })

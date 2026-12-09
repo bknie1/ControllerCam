@@ -410,4 +410,10 @@ S.Shelf("Gnome", {
       "Fifth was the station, the trams standing still. / Sixth was the gate, and the cold of the hill. / Count them again, every floor, every stair, / so somebody knows them the day we go there.",
       "Gnome children learn it before they can read. The grown-ups correct the numbers when a child gets one wrong, every time and very gently, as if it mattered a great deal which floor the school was on.",
       ask = "Which floor would the grown-ups count twice, if they could?" },
+
+    { id = "family_tree", title = "Where Gnomes Come From", at = 1426,
+      "Ask a gnome where gnomes come from and you will be told about the first workshop, the first bolt, the first lift. Ask what came before the workshop, and the gnome will go quiet and fiddle with a spanner. Nobody wrote it down.",
+      "The dwarves have lately found things at Uldaman that make them think they were made of stone by the makers, long ago. A gnome in Tinker Town asked a dwarf scholar whether the old discs said anything about gnomes.",
+      "The scholar thought about it for a long moment and said, “Possibly.” The gnome has been redrawing her family tree in pencil ever since, with a great deal of space left at the top, and a small careful question mark where the root should be.",
+      ask = "What would she write at the root, if the discs gave her an answer?" },
 })

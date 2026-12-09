@@ -415,4 +415,14 @@ S.Shelf("NightElf", {
       "Sentinels on watch in Ashenvale tell newcomers to listen for laughter in the glades after dark. The dryads skip there when they think nobody is looking, and sing a rhyme to the deer that every Sentinel pretends not to know.",
       "Hop on the moss and hop on the root, / the elf on the watch has a hole in her boot. / Hop on the stone and hop on the stream, / the elf on the watch has a terrible dream.",
       "The verses are made up fresh about whoever is on guard, and they are rarely kind. A Sentinel who stepped out to hush them was sung about all season. Most now stand very still and wait to hear what they have done wrong." },
+
+    { id = "elder_tongue", title = "An Old Tongue with a New Name", at = 1438,
+      "The young call our language Darnassian now, after the city. The old smile at that. It is like naming the sea after a new pier. The tongue is older than any city we have standing, and for most of its life it needed no name at all.",
+      "Nobody else spoke anything like it, except the cousins who went east over the sea long ago. Their tongue grew out of ours, the elders say, and drifted, the way a cutting grows into its own tree and forgets the one it was taken from.",
+      "In Shadowglen the young learn the old cries first. Anu'dora, for the High Priestess. Children shout it at each other across the glade until a Sentinel tells them to stop playing with it. They are playing, a little, and the Sentinels know it." },
+
+    { id = "one_door", title = "A Glade with One Door", at = 1438,
+      "Shadowglen has one way in, a gap in the hills to the south, and the Sentinels say that is why the young are raised there. One archer on that gap can watch over the whole glade. One archer, the old jest goes, and every mother on the tree.",
+      "So the young have a freedom in Shadowglen they will not have again. They climb where they please and swim in the cold pools and get lost in Shadowthread Cave, and somebody always finds them, because there is only the one door to look past.",
+      "Lately there are spiders in that cave, and things in the woods that were not there when the tree was planted. The Sentinels have put a second archer on the gap. The children have noticed, and pretend not to, which is how you know they are growing up." },
 })
