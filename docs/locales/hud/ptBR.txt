@@ -76,6 +76,8 @@ Jogo de voo: fácil
 as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhum recorde é guardado. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e o seu recorde em cada rota é guardado
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
+Pôquer com seu grupo
+uma mesa de pôquer para o seu grupo (Texas Hold'em, com fichas, nunca com ouro): abra com /cchud poker ou o atalho dela, e seu grupo é avisado; cada jogador se senta com um toque. Todos somam um número lacrado a cada distribuição, e cada HUD confere as cartas quando a mão termina
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -1089,6 +1091,7 @@ Quais quadros
 Janela de bate-papo
 Nomes no bate-papo
 Canais
+Jogos com seu grupo
 Filtros
 Mensagens de erro
 Lista de missões
@@ -1270,6 +1273,66 @@ Benefícios do acampamento em %d:%02d
 A cena da fogueira está desligada.
 A cena da fogueira espera você sair de combate.
 reproduzir a cena da fogueira agora
+Royal flush
+Straight flush até %s
+Quadra: %s
+Full house: %s com %s
+Flush até %s
+Sequência até %s
+Trinca: %s
+Dois pares: %s e %s
+Par: %s
+Carta alta: %s
+É a sua vez na mesa de pôquer.
+As cartas da mão %d não batem com os números lacrados da mesa: o HUD de quem dá as cartas as mudou.
+%s abriu uma mesa de pôquer para o seu grupo. Abra Pôquer (/cchud poker) para se sentar.
+Abrir uma mesa
+Sentar
+Pagar %d
+Passar
+All-in: %d
+Aumentar para %d
+Apostar %d
+Desistir
+Novo jogo
+Dar as cartas
+Sair da mesa
+Pôquer
+%s desiste
+%s passa
+%s paga %d
+%s aposta %d
+%s aumenta para %d
+%s vai all-in: %d
+Desistiu
+All-in
+Sem fichas
+Saiu da mesa
+Joga a próxima mão
+Sua vez: %d para pagar, %d s
+Sua vez: %d s
+Vez de %s, %d s
+O pôquer é jogado com o seu grupo. Entre em um grupo e abra uma mesa aqui.
+Nenhuma mesa aberta no seu grupo. A abre uma: seu grupo é avisado, e cada jogador se senta com um toque.
+Mesa de %s: %s. A faz você se sentar.
+Todos que se sentam jogam. A dá a primeira mão.
+Esperando seu grupo se sentar.
+Esperando %s dar as cartas.
+Embaralhando com o número lacrado de cada lugar.
+%s tem todas as fichas.
+Mesa de %s, blinds %d e %d%s
+mão %d
+%d fichas
+Carteador
+Ganha %d
+Pote %d
+%s ganha %d com %s
+%s ganha %d
+Mão %d: a distribuição bateu com os números lacrados
+Mão %d: a distribuição não bateu com os números lacrados
+Valor
+Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
+abre ou fecha a mesa de pôquer: Texas Hold'em com o seu grupo, com fichas (nunca com ouro). Abra uma mesa e seu grupo é avisado; cada jogador se senta com um toque
 Em cima
 Embaixo
 N

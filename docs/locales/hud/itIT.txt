@@ -76,6 +76,8 @@ Gioco di volo: facile
 i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
+Poker con il tuo gruppo
+un tavolo da poker per il tuo gruppo (Texas Hold'em, a fiches, mai con l'oro): aprilo con /cchud poker o la sua scorciatoia, e il tuo gruppo viene avvisato; ognuno si siede con una pressione. Tutti aggiungono un numero sigillato a ogni distribuzione, e ogni HUD controlla le carte alla fine della mano
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1089,6 +1091,7 @@ Quali riquadri
 Finestra della chat
 Nomi in chat
 Canali
+Giochi con il tuo gruppo
 Filtri
 Messaggi di errore
 Elenco missioni
@@ -1270,6 +1273,66 @@ Benefici dell'accampamento tra %d:%02d
 La scena del falò è disattivata.
 La scena del falò aspetta che tu sia fuori dal combattimento.
 riproduci ora la scena del falò
+Scala reale
+Scala colore al %s
+Poker: %s
+Full: %s con %s
+Colore al %s
+Scala al %s
+Tris: %s
+Doppia coppia: %s e %s
+Coppia: %s
+Carta alta: %s
+Tocca a te al tavolo da poker.
+Le carte della mano %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+%s ha aperto un tavolo da poker per il tuo gruppo. Apri Poker (/cchud poker) per sederti.
+Apri un tavolo
+Siediti
+Vedi %d
+Check
+All-in: %d
+Rilancia a %d
+Punta %d
+Lascia
+Nuova partita
+Distribuisci
+Lascia il tavolo
+Poker
+%s lascia
+%s fa check
+%s vede %d
+%s punta %d
+%s rilancia a %d
+%s va all-in: %d
+Ha lasciato
+All-in
+Senza fiches
+Ha lasciato il tavolo
+Gioca dalla prossima mano
+Tocca a te: %d per vedere, %d s
+Tocca a te: %d s
+Tocca a %s, %d s
+Il poker si gioca con il tuo gruppo. Unisciti a un gruppo, poi apri qui un tavolo.
+Nessun tavolo è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
+Tavolo di %s: %s. A ti fa sedere.
+Gioca chiunque sia seduto. A distribuisce la prima mano.
+In attesa che il tuo gruppo si sieda.
+In attesa che %s distribuisca.
+Mescolo con il numero sigillato di ogni posto.
+%s ha tutte le fiches.
+Tavolo di %s, bui %d e %d%s
+mano %d
+%d fiches
+Mazziere
+Vince %d
+Piatto %d
+%s vince %d con %s
+%s vince %d
+Mano %d: la distribuzione corrispondeva ai numeri sigillati
+Mano %d: la distribuzione non corrispondeva ai numeri sigillati
+Importo
+Su e giù: %d in più o in meno; sinistra e destra: %d
+apre o chiude il tavolo da poker: Texas Hold'em con il tuo gruppo, a fiches (mai con l'oro). Apri un tavolo e il tuo gruppo viene avvisato; ognuno si siede con una pressione
 In alto
 In basso
 N

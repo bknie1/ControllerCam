@@ -51,7 +51,7 @@ local MODULES = {
       commands = { "compassdemo", "compassplace" } },
     { addon = "ControllerCam_HUD_Fishing", switches = { "fishMode", "fishJournal", "fishPanel" },
       keys = { fishRecast = true, fishBait = true, fishHideBars = true, fishGame = true, fishJournalKey = true,
-               guildFish = false },
+               guildFish = true },
       commands = { "fish", "fishbait", "fishgame", "fishhidebars", "fishjournalkey", "fishkey", "fishplay",
                    "fishrecast", "guildfish", "journal" },
       bindings = { "ControllerCamHUD_Fishing", "ControllerCamHUD_FishJournal" } },
@@ -63,7 +63,7 @@ local MODULES = {
       bindings = { "ControllerCamHUD_Story", "ControllerCamHUD_StoryLater" } },
     { addon = "ControllerCam_HUD_Campfire", switches = { "campScene" }, commands = { "campfire" } },
     { addon = "ControllerCam_HUD_Flights", switches = { "flights", "flightScene", "flightGame" },
-      keys = { flightRider = true, flightWeather = true, flightOrbit = true, guildFlight = false },
+      keys = { flightRider = true, flightWeather = true, flightOrbit = true, guildFlight = true },
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "guildflight", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
@@ -73,6 +73,8 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
+    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker" },
+      bindings = { "ControllerCamHUD_Poker" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -299,6 +301,12 @@ ns.RegisterSetting({
     key = "flightGameScale", kind = "number", default = 1, min = 0.5, max = 1.25, percent = true,
     command = "flightgamesize", section = "Quests, chat and map", label = "Flight game size",
     tip = "how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)",
+})
+
+ns.RegisterSetting({
+    key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
+    label = "Poker with your party",
+    tip = "a poker table for your party (Texas Hold'em, for chips, never gold): open it with /cchud poker or its key binding, and your party is told; each player sits down with a press. Everyone adds a sealed number to each deal, and every HUD checks the cards when the hand ends",
 })
 
 ns.RegisterSetting({

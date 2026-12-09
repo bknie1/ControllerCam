@@ -54,6 +54,7 @@ AmmoAlert.lua
 QuestItemData.lua
 Comm.lua
 GuildPins.lua
+Table.lua
 Quests.lua
 QuestShared.lua
 QuestItems.lua

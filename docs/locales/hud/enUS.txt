@@ -76,6 +76,8 @@ Flight game: easy
 the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
+Poker with your party
+a poker table for your party (Texas Hold'em, for chips, never gold): open it with /cchud poker or its key binding, and your party is told; each player sits down with a press. Everyone adds a sealed number to each deal, and every HUD checks the cards when the hand ends
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1089,6 +1091,7 @@ Which frames
 Chat window
 Names in chat
 Channels
+Games with your party
 Filters
 Error messages
 Quest list
@@ -1270,6 +1273,66 @@ Camp benefits in %d:%02d
 The campfire scene is off.
 The campfire scene waits until you are out of combat.
 play the campfire scene now
+Royal flush
+Straight flush to %s
+Four of a kind: %s
+Full house: %s over %s
+Flush to %s
+Straight to %s
+Three of a kind: %s
+Two pair: %s and %s
+Pair: %s
+High card: %s
+Your turn at the poker table.
+The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them.
+%s opened a poker table for your party. Open Poker (/cchud poker) to sit down.
+Open a table
+Sit down
+Call %d
+Check
+All in: %d
+Raise to %d
+Bet %d
+Fold
+New game
+Deal
+Leave the table
+Poker
+%s folds
+%s checks
+%s calls %d
+%s bets %d
+%s raises to %d
+%s is all in: %d
+Folded
+All in
+Out of chips
+Left the table
+Plays the next hand
+Your turn: %d to call, %d s
+Your turn: %d s
+%s to act, %d s
+Poker is played with your party. Join a party, then open a table here.
+No table is open in your party. A opens one: your party is told, and each player sits down with a press.
+%s's table: %s. A sits you down.
+Everyone sitting down plays. A deals the first hand.
+Waiting for your party to sit down.
+Waiting for %s to deal.
+Shuffling with every seat's sealed number.
+%s has every chip.
+%s's table, blinds %d and %d%s
+hand %d
+%d chips
+Dealer
+Wins %d
+Pot %d
+%s wins %d with %s
+%s wins %d
+Hand %d: the deal matched the sealed numbers
+Hand %d: the deal did not match the sealed numbers
+Amount
+Up and down: %d more or less; left and right: %d
+open or close the poker table: Texas Hold'em with your party, for chips (never gold). Open a table and your party is told; each player sits down with a press
 Top
 Bottom
 N

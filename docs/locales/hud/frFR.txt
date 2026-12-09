@@ -76,6 +76,8 @@ Jeu de vol : facile
 les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucun meilleur score n'est conservé. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et votre meilleur score sur chaque trajet est conservé
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
+Poker avec ton groupe
+une table de poker pour ton groupe (Texas Hold'em, avec des jetons, jamais d'or) : ouvre-la avec /cchud poker ou son raccourci, et ton groupe est prévenu ; chacun s'assoit d'une pression. Chacun ajoute un nombre scellé à chaque donne, et chaque HUD vérifie les cartes à la fin de la main
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1089,6 +1091,7 @@ Quels cadres
 Fenêtre de discussion
 Noms dans la discussion
 Canaux
+Jeux avec ton groupe
 Filtres
 Messages d'erreur
 Liste de quêtes
@@ -1270,6 +1273,66 @@ Bienfaits du camp dans %d:%02d
 La scène du feu de camp est désactivée.
 La scène du feu de camp attend la fin du combat.
 jouer la scène du feu de camp maintenant
+Quinte flush royale
+Quinte flush au %s
+Carré : %s
+Full : %s par %s
+Couleur au %s
+Quinte au %s
+Brelan : %s
+Double paire : %s et %s
+Paire : %s
+Hauteur : %s
+C'est ton tour à la table de poker.
+Les cartes de la main %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+%s a ouvert une table de poker pour ton groupe. Ouvre Poker (/cchud poker) pour t'asseoir.
+Ouvrir une table
+S'asseoir
+Suivre %d
+Parole
+Tapis : %d
+Relancer à %d
+Miser %d
+Se coucher
+Nouvelle partie
+Donner
+Quitter la table
+Poker
+%s se couche
+%s parle
+%s suit %d
+%s mise %d
+%s relance à %d
+%s fait tapis : %d
+Couché
+Tapis
+Plus de jetons
+A quitté la table
+Joue à la prochaine main
+À toi : %d à suivre, %d s
+À toi : %d s
+À %s de jouer, %d s
+Le poker se joue avec ton groupe. Rejoins un groupe, puis ouvre une table ici.
+Aucune table n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et chacun s'assoit d'une pression.
+Table de %s : %s. A te fait asseoir.
+Tous ceux qui sont assis jouent. A donne la première main.
+En attente que ton groupe s'assoie.
+En attente que %s donne.
+Mélange avec le nombre scellé de chaque place.
+%s a tous les jetons.
+Table de %s, blindes %d et %d%s
+main %d
+%d jetons
+Donneur
+Gagne %d
+Pot %d
+%s gagne %d avec %s
+%s gagne %d
+Main %d : la donne correspondait aux nombres scellés
+Main %d : la donne ne correspondait pas aux nombres scellés
+Montant
+Haut et bas : %d de plus ou de moins ; gauche et droite : %d
+ouvre ou ferme la table de poker : Texas Hold'em avec ton groupe, avec des jetons (jamais d'or). Ouvre une table et ton groupe est prévenu ; chacun s'assoit d'une pression
 En haut
 En bas
 N

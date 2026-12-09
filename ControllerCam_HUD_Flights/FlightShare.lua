@@ -1,6 +1,6 @@
 -- ControllerCam HUD: your guild's board in the flight game.
--- Off until you join it (its option, Flight game: your guild's board): until then nothing of your runs is sent
--- and nothing of your guildmates' is read. Joined, a run that makes your board (FlightGame.lua: G:Record) goes to
+-- On unless you leave it (its option, Flight game: your guild's board): left, nothing of your runs is sent and
+-- nothing of your guildmates' is read. Joined, a run that makes your board (FlightGame.lua: G:Record) goes to
 -- your guild, and your guildmates' runs come to the board the game shows at a flight's end and in
 -- /cchud flightscores, ranked by rounds cleared (G.TakeRuns, G.Board), by the HUD's quiet messages (Comm.lua),
 -- never to anyone outside the guild:
@@ -30,7 +30,7 @@ F.DAYS_BACK = 400
 
 local G = ns.FlightGame
 
-function F.Joined() return ns.db and ns.db.guildFlight == true or false end
+function F.Joined() return ns.db ~= nil and ns.db.guildFlight ~= false end
 function F.On() return F.Joined() and ns.db.comm ~= false and ns.Comm ~= nil and ns.Comm.InGuild() end
 
 ---------------------------------------------------------------------------
@@ -133,7 +133,7 @@ if G and G.Record then
 end
 
 ns.RegisterSetting({
-    key = "guildFlight", kind = "boolean", default = false, command = "guildflight", section = "Quests, chat and map",
+    key = "guildFlight", kind = "boolean", default = true, command = "guildflight", section = "Quests, chat and map",
     label = "Flight game: your guild's board",
     tip = "joined, a run that makes your board goes quietly to your guild, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, each as their own HUD says; off, nothing is sent or read",
     onChange = function(on) if on then F.Ask() end end,

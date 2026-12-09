@@ -1,6 +1,6 @@
 -- ControllerCam HUD: your guild's fishing board (the fish journal's Guild page).
--- Off until you join it, with A on that page (or its option): until then nothing of your catches is sent and
--- nothing of your guildmates' is read. Joined, your best catches go to your guild, and your guildmates' come to
+-- On unless you leave it (its option; once left, A on that page joins again): left, nothing of your catches is
+-- sent and nothing of your guildmates' is read. Joined, your best catches go to your guild, and your guildmates' come to
 -- you, by the HUD's quiet messages (Comm.lua), never to anyone outside the guild:
 --   * a catch is sent when it is your heaviest of its kind at that water this week, or your best rated (its
 --     stars, FishLog.lua: Size, Fight, Condition and Markings, twelve at most);
@@ -45,7 +45,7 @@ local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("play
 local GOLD, GREY = "|cffffd24d", "|cff9aa3b5"
 
 -- Joined (the option), and able to talk to the guild now
-function S.Joined() return ns.db and ns.db.guildFish == true or false end
+function S.Joined() return ns.db ~= nil and ns.db.guildFish ~= false end
 function S.On()
     return S.Joined() and ns.db.comm ~= false and ns.Comm ~= nil and ns.Comm.InGuild()
 end
@@ -363,7 +363,7 @@ end
 C_Timer.After(S.ASK_LOGIN, function() if S.On() then S.Ask(true) end end)   -- (late, so logins do not crowd it)
 
 ns.RegisterSetting({
-    key = "guildFish", kind = "boolean", default = false, command = "guildfish", section = "Fishing",
+    key = "guildFish", kind = "boolean", default = true, command = "guildfish", section = "Fishing",
     label = "Your guild's fishing board",
     tip = "joined, your best catches go quietly to your guild, and your guildmates' come to your fish journal's Guild page, each as their own HUD says; off, nothing is sent or read",
     onChange = function(on)

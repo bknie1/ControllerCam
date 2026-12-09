@@ -76,6 +76,8 @@ Flugspiel: leicht
 die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber es werden keine Bestwerte festgehalten. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und dein Bestwert auf jeder Route wird festgehalten
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
+Poker mit deiner Gruppe
+ein Pokertisch für deine Gruppe (Texas Hold'em, um Chips, nie um Gold): öffne ihn mit /cchud poker oder seiner Tastenbelegung, und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu. Jeder gibt zu jedem Geben eine versiegelte Zahl hinzu, und jedes HUD prüft die Karten, wenn die Hand vorbei ist
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1089,6 +1091,7 @@ Welche Rahmen
 Chatfenster
 Namen im Chat
 Kanäle
+Spiele mit deiner Gruppe
 Filter
 Fehlermeldungen
 Questliste
@@ -1270,6 +1273,66 @@ Lagerboni in %d:%02d
 Die Lagerfeuerszene ist aus.
 Die Lagerfeuerszene wartet, bis du nicht mehr im Kampf bist.
 die Lagerfeuerszene jetzt abspielen
+Royal Flush
+Straight Flush bis %s
+Vierling: %s
+Full House: %s und %s
+Flush bis %s
+Straße bis %s
+Drilling: %s
+Zwei Paare: %s und %s
+Paar: %s
+Höchste Karte: %s
+Du bist am Pokertisch an der Reihe.
+Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+%s hat einen Pokertisch für deine Gruppe eröffnet. Öffne Poker (/cchud poker), um dich dazuzusetzen.
+Tisch eröffnen
+Hinsetzen
+Mitgehen: %d
+Checken
+All-in: %d
+Erhöhen auf %d
+Setzen: %d
+Aussteigen
+Neues Spiel
+Geben
+Tisch verlassen
+Poker
+%s steigt aus
+%s checkt
+%s geht mit: %d
+%s setzt %d
+%s erhöht auf %d
+%s geht all-in: %d
+Ausgestiegen
+All-in
+Keine Chips mehr
+Hat den Tisch verlassen
+Spielt ab der nächsten Hand
+Du bist dran: %d zum Mitgehen, %d s
+Du bist dran: %d s
+%s ist dran, %d s
+Poker wird mit deiner Gruppe gespielt. Tritt einer Gruppe bei und eröffne dann hier einen Tisch.
+In deiner Gruppe ist kein Tisch offen. A eröffnet einen: deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
+Tisch von %s: %s. A setzt dich dazu.
+Wer sitzt, spielt mit. A gibt die erste Hand.
+Warte darauf, dass sich deine Gruppe setzt.
+Warte darauf, dass %s gibt.
+Gemischt mit der versiegelten Zahl jedes Platzes.
+%s hat alle Chips.
+Tisch von %s, Blinds %d und %d%s
+Hand %d
+%d Chips
+Geber
+Gewinnt %d
+Pot %d
+%s gewinnt %d mit %s
+%s gewinnt %d
+Hand %d: das Geben passte zu den versiegelten Zahlen
+Hand %d: das Geben passte nicht zu den versiegelten Zahlen
+Betrag
+Hoch und runter: %d mehr oder weniger; links und rechts: %d
+öffnet oder schließt den Pokertisch: Texas Hold'em mit deiner Gruppe, um Chips (nie um Gold). Eröffne einen Tisch, und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu
 Oben
 Unten
 N

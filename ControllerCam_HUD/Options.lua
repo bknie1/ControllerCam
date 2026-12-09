@@ -206,6 +206,7 @@ local LAYOUT = {
         { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime", "chatLinks" },
         { head = "Names in chat", "Class colours for names in chat" },
         { head = "Channels", "chatNotices", "comm" },
+        { head = "Games with your party", "cardTable" },
         { head = "Filters", "chatSpam", "chatAds" },
         { head = "Error messages", "quietErrors", "quietNotReady" },
     } },
