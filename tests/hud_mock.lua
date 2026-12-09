@@ -30,7 +30,9 @@ function decorate(f)
     f.SetAllPoints = function(self, other) self.points = { { "ALL", other } } end
     f.GetNumPoints = function(self) return #self.points end
     f.GetPoint = function(self, i) return unpack(self.points[i] or {}) end
-    f.SetAlpha = function(self, a) self.alpha = a end
+    -- (drawn: how strong the game would draw a texture. It keeps one strength: SetAlpha writes it, and so
+    -- does a colour set on it, whose fourth number is 1 where none is given)
+    f.SetAlpha = function(self, a) self.alpha = a; self.drawn = a end
     f.GetAlpha = function(self) return self.alpha end
     f.SetScale = function(self, s) self.scale = s end
     f.GetScale = function(self) return self.scale end
@@ -52,7 +54,7 @@ function decorate(f)
     end
     f.GetStatusBarTexture = function(self) self.barTex = self.barTex or child("Texture", self); return self.barTex end
     f.SetStatusBarColor = function(self, r, g, b, a) self.color = { r, g, b, a } end
-    f.SetVertexColor = function(self, r, g, b, a) self.vcolor = { r, g, b, a } end
+    f.SetVertexColor = function(self, r, g, b, a) self.vcolor = { r, g, b, a }; self.drawn = a or 1 end
     f.SetTextColor = function(self, r, g, b, a) self.tcolor = { r, g, b, a } end
     f.SetTexture = function(self, t) self.texture = t end
     f.GetTexture = function(self) return self.texture end
@@ -98,6 +100,57 @@ function decorate(f)
     f.SetTexCoord = function(self, ...) self.texCoord = { ... } end
     f.AddMaskTexture = function(self, m) self.mask = m end
     f.CreateTexture = function(self) return child("Texture", self) end
+    -- The game's animation groups: only where a test says this client has them (mock.animations = true, or a
+    -- table of the kinds it has: { Alpha = true, Translation = true }). Otherwise there are none, so the HUD
+    -- plays its effects itself, which is what every other test looks at.
+    f.CreateAnimationGroup = function(self)
+        local has = mock.animations
+        if not has then return nil end
+        local g = { region = self, anims = {}, plays = 0, stops = 0, playing = false }
+        g.CreateAnimation = function(s, kind)
+            if has ~= true and not has[kind] then error("Unknown animation type: " .. tostring(kind)) end
+            local a = { group = s, kind = kind, order = 1, duration = 0 }
+            a.SetDuration = function(x, d) x.duration = d end
+            a.SetOrder = function(x, n) x.order = n end
+            a.SetStartDelay = function(x, d) x.delay = d end
+            a.SetSmoothing = function(x, v) x.smoothing = v end
+            if kind == "Alpha" then
+                a.SetFromAlpha = function(x, v) x.from = v end
+                a.SetToAlpha = function(x, v) x.to = v end
+            elseif kind == "Translation" then
+                a.SetOffset = function(x, dx, dy) x.dx, x.dy = dx, dy end
+            elseif kind == "Scale" then
+                a.SetScaleFrom = function(x, sx, sy) x.from = sx end
+                a.SetScaleTo = function(x, sx, sy) x.to = sx end
+                a.SetOrigin = function(x, point) x.origin = point end
+            elseif kind == "VertexColor" then
+                a.SetStartColor = function(x, c) x.from = c end
+                a.SetEndColor = function(x, c) x.to = c end
+            end
+            s.anims[#s.anims + 1] = a
+            return a
+        end
+        g.Play = function(s) s.playing, s.plays, s.at = true, s.plays + 1, mock.time end
+        g.Stop = function(s)
+            if s.playing then s.stops = s.stops + 1 end
+            s.playing = false
+        end
+        -- (it plays out on its own: one order after another, each as long as its longest; a loop never does)
+        g.IsPlaying = function(s)
+            if not s.playing or s.looping then return s.playing end
+            local long = {}
+            for _, a in ipairs(s.anims) do
+                long[a.order] = math.max(long[a.order] or 0, a.duration + (a.delay or 0))
+            end
+            local all = 0
+            for _, d in pairs(long) do all = all + d end
+            return mock.time - s.at < all
+        end
+        g.SetLooping = function(s, way) s.looping = way end
+        self.groups = self.groups or {}
+        self.groups[#self.groups + 1] = g
+        return g
+    end
     f.CreateLine = function(self)
         local l = child("Texture", self)
         l.SetStartPoint = function(s, ...) s.from = { ... } end
@@ -827,7 +880,7 @@ C_GamePad = {
     SetLedColor = function(c) mock.led = c end,
     ClearLedColor = function() mock.led = "cleared" end,
 }
-function CreateColor(r, g, b) return { r = r, g = g, b = b } end
+function CreateColor(r, g, b, a) return { r = r, g = g, b = b, a = a or 1 } end
 
 -- The game's number formatter for countdowns: remembers its rules
 Enum.NumericRuleFormatRounding = { Down = 0, Up = 1, Nearest = 2 }

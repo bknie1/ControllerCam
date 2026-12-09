@@ -687,6 +687,7 @@ D.SECTIONS = {
     { "big moments", function() return ns.Moments and ns.Moments.Describe and ns.Moments.Describe() or {} end },
     { "cooldown callouts", function() return ns.Numbers and ns.Numbers.Soon and ns.Numbers.Soon.Describe() or {} end },
     { "stacks at full", function() return ns.Stacks and ns.Stacks.Describe() or {} end },
+    { "cast bar", function() return ns.CastBar and ns.CastBar.Describe and ns.CastBar.Describe() or {} end },
     { "campfire", function() return ns.Campfire and ns.Campfire.Describe() or {} end },
     { "stepped aside", function()                -- handlers that kept failing and were set aside for a while (Core.lua)
         local out = {}
@@ -751,6 +752,7 @@ D.SECTIONS = {
         return out
     end },
     { "item actions", function() return ns.ItemActions and ns.ItemActions.Describe() or {} end },
+    { "slot marks", function() return ns.SlotMarks and ns.SlotMarks.Describe() or {} end },
     { "slow", function() return D.Slow() end },
     { "modules", function() return ns.ModuleList and ns.ModuleList.Describe() or {} end },
     { "errors", Errors },

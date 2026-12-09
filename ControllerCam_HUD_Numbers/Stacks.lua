@@ -444,7 +444,8 @@ S.holder = holder
 -- A full stack burns. Behind the words a glow beats, and flames rise through them, gold at the foot and red at
 -- the tip for a paladin's holy fire (a shaman's is pale and blue): the way a chain's count wears its spell
 -- (CastBar.lua). Full: glow and flames; Subtle: the glow only; not at Classic or None, nor with Reduce
--- animations. The pieces are each alert's own, used again and again.
+-- animations. The pieces are each alert's own, used again and again. The flames are particles the game plays
+-- for us where it can (ns.FX.Emitter): lit, a flame costs no Lua at all.
 S.FLAMES = {
     PALADIN = { { 1, 0.86, 0.4 }, { 1, 0.3, 0.16 } },
     SHAMAN = { { 0.8, 0.93, 1 }, { 0.3, 0.55, 1 } },
@@ -462,8 +463,12 @@ end
 
 -- host: the frame the pieces belong to; at: where the words start (x0, y0 from its bottom left); text: the words
 local function Fire(host, at, text, x0, y0)
-    local f = { host = host, at = at, text = text, x0 = x0, y0 = y0, live = {}, pool = {}, owe = 0,
-                colors = S.FLAMES.PALADIN }
+    local f = { host = host, at = at, text = text, x0 = x0, y0 = y0, owe = 0, colors = S.FLAMES.PALADIN }
+    f.em = ns.FX.Emitter(host, "BACKGROUND", "ADD")                  -- (behind the letters)
+    f.live, f.pool = f.em.live, f.em.pool
+    local s = f.em.shot                                              -- what every flame of this fire is like:
+    s.tex, s.anchor, s.point, s.y = ns.media.flame, at, "BOTTOMLEFT", y0 + 3
+    s.shrink, s.peak, s.swell, s.gone, s.soft = 0.55, 0.75, 0.5 / 1.15, 1 / 1.15, true
     f.glow = host:CreateTexture(nil, "BACKGROUND")
     f.glow:SetTexture(ns.media.soft)
     f.glow:SetBlendMode("ADD")
@@ -473,12 +478,7 @@ local function Fire(host, at, text, x0, y0)
 end
 
 local function FireOut(f)
-    for i = #f.live, 1, -1 do
-        local t = f.live[i]
-        t:Hide()
-        f.pool[#f.pool + 1] = t
-        f.live[i] = nil
-    end
+    f.em:Clear()
     f.owe = 0
     f.glow:SetAlpha(0)
     f.burning, f.heat = false, 0
@@ -491,7 +491,10 @@ end
 -- In a fight every row of the sieve burns, seen or not (which of them the game shows can't be known here), so
 -- a frame's work for one fire is kept small: nothing at all for a fire that is out; the words' width asked
 -- again only now and then (S.FIRE_WIDE: it changes with the words, FireWords, and the text size); the glow's
--- place and colour set only when they change; and each flame three calls, its strength in its colour.
+-- place and colour set only when they change; and a flame is three calls when it is lit and nothing after
+-- that, where the game plays it (where the HUD has to, three calls a frame, its strength in its colour).
+-- A flame the game plays keeps the size, the drift, the rise and the life it was first given (t.own), so
+-- lighting it again changes only where it stands.
 S.FIRE_HEAT = 8
 S.FIRE_WIDE = 1                    -- the words are measured again this often (seconds)
 local function FireWide(f, now)
@@ -514,7 +517,8 @@ local function FireTick(f, dt, now, on, level, calm)
     end
     dt = math.max(0, math.min(0.1, dt))
     f.heat = ns.Approach(f.heat or 0, on and 1 or 0, dt, S.FIRE_HEAT, 0.02)
-    if not on and f.heat <= 0 and #f.live == 0 then
+    local em = f.em
+    if not on and f.heat <= 0 and not em:Up(now) then
         FireOut(f)
         return
     end
@@ -531,40 +535,26 @@ local function FireTick(f, dt, now, on, level, calm)
     f.glow:SetAlpha(0.3 * f.heat * (0.75 + 0.25 * math.sin(now * 7)))
     if level == "full" and on then
         f.owe = f.owe + dt * S.FIRE_RATE
+        local s = em.shot
+        s.c1, s.c2 = gold, red
         while f.owe >= 1 do
             f.owe = f.owe - 1
-            local t = table.remove(f.pool)
-            if not t then
-                t = f.host:CreateTexture(nil, "BACKGROUND")           -- (behind the letters)
-                t:SetBlendMode("ADD")
-                t:SetTexture(ns.media.flame)
-                t:SetAlpha(1)                                         -- (its strength is in its colour, below)
+            local t = em:Piece(now)
+            local o = t.own
+            if not o or not em.native then                           -- (the HUD's own are thrown anew each time)
+                o = o or {}
+                t.own = o
+                o.size = 14 + 10 * math.random()
+                o.drift = (math.random() - 0.5) * 10
+                o.rise = S.FIRE_RISE * (0.6 + 0.4 * math.random())
+                o.life = S.FIRE_LIFE * (0.7 + 0.6 * math.random())
             end
-            t.size = 14 + 10 * math.random()
-            t.x, t.drift = f.x0 - 6 + math.random() * (wide + 12), (math.random() - 0.5) * 10
-            t.rise = S.FIRE_RISE * (0.6 + 0.4 * math.random())
-            t.age, t.life = 0, S.FIRE_LIFE * (0.7 + 0.6 * math.random())
-            t:SetVertexColor(gold[1], gold[2], gold[3], 0)
-            t:Show()
-            f.live[#f.live + 1] = t
+            s.w, s.h, s.dx, s.dy, s.life = o.size, o.size * 1.3, o.drift, o.rise, o.life
+            s.x = f.x0 - 6 + math.random() * (wide + 12)
+            em:Emit(t, now)
         end
     end
-    for i = #f.live, 1, -1 do
-        local t = f.live[i]
-        t.age = t.age + dt
-        local k = t.age / t.life
-        if k >= 1 then
-            t:Hide()
-            table.remove(f.live, i)
-            f.pool[#f.pool + 1] = t
-        else
-            local size = t.size * (1 - 0.45 * k)
-            t:SetSize(size, size * 1.3)
-            t:SetVertexColor(gold[1] + (red[1] - gold[1]) * k, gold[2] + (red[2] - gold[2]) * k,
-                             gold[3] + (red[3] - gold[3]) * k, 0.75 * math.sin(math.pi * math.min(1, k * 1.15)))
-            t:SetPoint("CENTER", f.at, "BOTTOMLEFT", t.x + t.drift * k, f.y0 + 3 + t.rise * k)   -- (its one point: moved)
-        end
-    end
+    em:Tick(dt, now)
 end
 
 S.Fire, S.FireTick, S.FireWords = Fire, FireTick, FireWords     -- (for the tests)
@@ -901,6 +891,12 @@ end
 -- For the debug report
 function S.Describe()
     local out = { ("on: %s, called out: %d"):format(tostring(S.active), S.shown or 0) }
+    local lit, kept = 0, 0
+    for _, f in ipairs(S.fires) do
+        if f.burning then lit = lit + 1 end
+        kept = kept + f.em:Count()
+    end
+    out[#out + 1] = ("%s; fires burning now: %d of %d, flames kept: %d"):format(ns.FX.Says(), lit, #S.fires, kept)
     for _, w in ipairs(Sorted()) do
         out[#out + 1] = ("%s: %s of %d%s"):format(w.name, w.count and tostring(w.count) or "count kept secret",
             w.top, w.full and ", full" or "")

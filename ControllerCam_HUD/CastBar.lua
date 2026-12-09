@@ -104,6 +104,21 @@ local function Build()
     bar.charge:SetPoint("BOTTOMRIGHT", bar, "BOTTOMRIGHT", 18, -14)
     bar.charge:SetBlendMode("ADD")
     bar.charge:SetAlpha(0)
+    -- a cast taken from you (Struck below): a hard red flare over the bar, and a ring that bursts from it
+    bar.struck = bar.over:CreateTexture(nil, "OVERLAY")
+    bar.struck:SetTexture(ns.media.soft)
+    bar.struck:SetPoint("TOPLEFT", bar, "TOPLEFT", -22, 16)
+    bar.struck:SetPoint("BOTTOMRIGHT", bar, "BOTTOMRIGHT", 22, -16)
+    bar.struck:SetBlendMode("ADD")
+    bar.struck:SetVertexColor(C.danger[1], C.danger[2], C.danger[3], 1)
+    bar.struck:SetAlpha(0)
+    bar.shock = frame:CreateTexture(nil, "OVERLAY")
+    bar.shock:SetTexture(ns.media.ring)
+    bar.shock:SetSize(72, 72)
+    bar.shock:SetPoint("CENTER", bar, "CENTER", 0, 0)
+    bar.shock:SetBlendMode("ADD")
+    bar.shock:SetVertexColor(C.danger[1], C.danger[2], C.danger[3], 1)
+    bar.shock:SetAlpha(0)
     -- fishing: a float riding the end of the bar, and what bites here
     bar.bobber = bar.over:CreateTexture(nil, "OVERLAY")
     bar.bobber:SetTexture(ns.media.bobber)
@@ -320,10 +335,12 @@ end
 -- Behind the count: the spell being chained. A glow in its colour beats there, and drops of its effect (sparks,
 -- motes, runes: its look's own particles) rain through the count; fire and smoke rise through it instead. All of
 -- it grows with the chain, to its most at x25 (CB.RAIN_CAP). Full: glow and rain; Subtle: the glow only; not at
--- Classic or None, nor with Reduce animations. The pieces are the count's own, used again and again.
+-- Classic or None, nor with Reduce animations. The pieces are the count's own, used again and again: particles
+-- the game plays for us where it can (ns.FX.Emitter).
 ---------------------------------------------------------------------------
 local RISES = { flames = true, smoke = true }
-local rain = { live = {}, pool = {}, owe = 0 }
+local rain = ns.FX.Emitter(nil, "BACKGROUND", "ADD")                  -- (behind the count's letters; its host: Build)
+rain.owe = 0
 CB.rain = rain
 
 -- How far the chain has come, 0-1 (nil: nothing plays), and whether drops fall too
@@ -335,34 +352,26 @@ function CB.Heat()
     return (math.min(n, CB.RAIN_CAP) - 1) / (CB.RAIN_CAP - 1), level == "full"
 end
 
-local function RainDrop(heat, c, wide)
-    local t = table.remove(rain.pool)
-    if not t then
-        t = frame.comboBox:CreateTexture(nil, "BACKGROUND")           -- (behind the count's letters)
-        t:SetBlendMode("ADD")
-    end
+local function RainDrop(now, heat, c, wide)
+    rain.host = frame.comboBox
     local fx = CB.look and CB.look.fx
     local up = fx and RISES[fx.kind] or false
-    t:SetTexture(ns.media[fx and fx.tex or "soft"])
-    t:SetVertexColor(c[1], c[2], c[3], 1)
+    local t, s = rain:Piece(now), rain.shot
+    s.tex = ns.media[fx and fx.tex or "soft"]
     local size = (4 + 5 * heat) * (0.7 + 0.6 * math.random())
-    t:SetSize(size, size)
-    t.x, t.drift = -4 + math.random() * (wide + 8), (math.random() - 0.5) * 6
+    s.w, s.h = size, size
     local top, foot = 16 + 10 * heat, -1
-    t.y0, t.y1 = up and foot or top, up and top or foot
-    t.age, t.life, t.a = 0, 0.7 - 0.25 * heat, 0.5 + 0.4 * heat
-    t:SetAlpha(0)
-    t:Show()
-    rain.live[#rain.live + 1] = t
+    s.anchor, s.point = frame.combo, "BOTTOMLEFT"
+    s.x, s.dx = -4 + math.random() * (wide + 8), (math.random() - 0.5) * 6
+    s.y, s.dy = up and foot or top, up and top - foot or foot - top
+    s.life, s.peak = 0.7 - 0.25 * heat, 0.5 + 0.4 * heat
+    s.swell, s.gone, s.shrink, s.soft = 0.2, 1, 1, false              -- (up over a fifth of its way, then down)
+    s.c1, s.c2 = c, nil
+    rain:Emit(t, now)
 end
 
 local function RainClear()
-    for i = #rain.live, 1, -1 do
-        local t = rain.live[i]
-        t:Hide()
-        rain.pool[#rain.pool + 1] = t
-        rain.live[i] = nil
-    end
+    rain:Clear()
     rain.at, rain.owe = nil, 0
     frame.comboGlow:SetAlpha(0)
 end
@@ -384,24 +393,11 @@ local function RainTick(now)
             rain.owe = rain.owe + dt * (2 + 26 * heat)                -- two a second at x2, twenty-eight at x25
             while rain.owe >= 1 do
                 rain.owe = rain.owe - 1
-                RainDrop(heat, c, wide)
+                RainDrop(now, heat, c, wide)
             end
         end
     end
-    for i = #rain.live, 1, -1 do
-        local t = rain.live[i]
-        t.age = t.age + dt
-        local k = t.age / t.life
-        if k >= 1 then
-            t:Hide()
-            table.remove(rain.live, i)
-            rain.pool[#rain.pool + 1] = t
-        else
-            t:ClearAllPoints()
-            t:SetPoint("CENTER", frame.combo, "BOTTOMLEFT", t.x + t.drift * k, t.y0 + (t.y1 - t.y0) * k)
-            t:SetAlpha(t.a * (k < 0.2 and k / 0.2 or 1 - (k - 0.2) / 0.8))
-        end
-    end
+    rain:Tick(dt, now)
 end
 
 ---------------------------------------------------------------------------
@@ -800,9 +796,85 @@ local function Jolt(now)
     CB.jolt = dx ~= 0 or dy ~= 0
 end
 
+---------------------------------------------------------------------------
+-- A cast taken from you. A cast you drop yourself (you moved, you let go) only turns red, as it always did.
+-- One that somebody takes from you is another thing: a kick, a stun, a silence, a fear. It is done to you, and
+-- the bar says so: it is struck. Shoved hard to one side and let back, shuddering; a red flare over it and a
+-- ring bursting from it; "Interrupted" slammed down on it; splinters off the bar; a heavy knock in the pad.
+-- The game tells the two apart for us: what takes your control goes on its own list (LOSS_OF_CONTROL_ADDED),
+-- a moment before or after the cast fails. No combat log is needed (this client gives addons none).
+-- Full: all of it. Subtle, and with Reduce animations: the flare only. Not at Classic or None.
+---------------------------------------------------------------------------
+CB.STRUCK = 0.3                  -- the cast failing and the loss of control belong together within this (seconds)
+CB.SHOVE, CB.SHOVE_TIME, CB.SHOVE_OUT = 16, 0.3, 0.035
+local STRUCK_LOOK = { color = C.danger, fx = { kind = "splinters", tex = "mark", count = 7, size = 9, life = 0.45, speed = 150 } }
+local HARMLESS = { ROOT = true, DISARM = true }                      -- (these take no cast from anyone)
+local hits = { n = 0, told = 0, kinds = {} }                         -- (for the debug report)
+CB.hits = hits
+
+local function Struck()
+    CB.failedAt, CB.lostAt = nil, nil
+    hits.n = hits.n + 1
+    if ns.Rumble then ns.Rumble:Play("bighit") end
+    local level = ns.Effects()
+    if level ~= "full" and level ~= "subtle" then return end
+    ns.FX.Flash(bar.struck, 0.9, 0.03, 0.4)
+    if level ~= "full" or ns.Calm() then return end
+    local now = GetTime()
+    local side = math.random() < 0.5 and -1 or 1
+    if ns.FX.Jolt(bar, side * CB.SHOVE, -3, CB.SHOVE_TIME, CB.SHOVE_OUT) then
+        CB.kick = { at = now, amp = 3, freq = 60, axis = "x" }       -- and it shudders on its way back
+    else
+        CB.kick = { at = now, amp = CB.SHOVE * 0.6, freq = 60, axis = "x" }      -- (no animations here: all of it a shudder)
+    end
+    if CB.up and CB.up.upCast then ns.FX.Jolt(CB.up.upCast, side * CB.SHOVE * 0.6, 0, CB.SHOVE_TIME, CB.SHOVE_OUT) end
+    ns.FX.Pop(frame.label, 1.6, 0.16)
+    ns.FX.Ring(bar.shock, 0.4, 1.6, 0.32, 0.6)
+    if ns.Impact and ns.db.impactFx then ns.Impact:Burst(bar, STRUCK_LOOK, 1) end
+end
+CB.Struck = Struck
+
+-- What kind of loss of control the game just listed ("STUN", "SCHOOL_INTERRUPT"), where it lets us read it
+local function LostKind(index)
+    local get = C_LossOfControl and C_LossOfControl.GetActiveLossOfControlData
+    if not get or type(index) ~= "number" then return "not told" end
+    local ok, data = pcall(get, index)
+    if not ok or ns.IsSecret(data) or type(data) ~= "table" then return "not told" end
+    local kind = data.locType
+    if ns.IsSecret(kind) then return "kept secret" end
+    return type(kind) == "string" and kind or "not told"
+end
+
+local lost = CreateFrame("Frame")
+lost:SetScript("OnEvent", ns.Protect(function(_, _, a, b)
+    if not CB.active then return end
+    if ns.IsSecret(a) then a = nil end
+    if ns.IsSecret(b) then b = nil end
+    if type(a) == "string" and a ~= "player" then return end        -- (somebody else's, where the game names a unit)
+    local kind = LostKind(type(a) == "number" and a or b)
+    hits.told = hits.told + 1
+    hits.kinds[kind] = (hits.kinds[kind] or 0) + 1
+    if HARMLESS[kind] then return end
+    local now = GetTime()
+    CB.lostAt = now
+    if CB.failedAt and now - CB.failedAt <= CB.STRUCK and frame and frame:IsShown() then Struck() end
+end))
+hits.can = pcall(lost.RegisterEvent, lost, "LOSS_OF_CONTROL_ADDED") and true or false
+
+-- For the debug report
+function CB.Describe()
+    local kinds = {}
+    for kind, n in pairs(hits.kinds) do kinds[#kinds + 1] = ("%s %d"):format(kind, n) end
+    table.sort(kinds)
+    return { ("a cast taken from you: %d times; the game listed a loss of control %d times (%s); it tells us of them: %s")
+        :format(hits.n, hits.told, #kinds > 0 and table.concat(kinds, ", ") or "none yet",
+            hits.can and "yes" or "no, so a cast taken from you looks like one you dropped") }
+end
+
 local function Stop()
     frame:SetScript("OnUpdate", nil)
     frame:Hide()
+    CB.failedAt = nil
     UpHide()
     if CB.kick or CB.jolt then CB.kick = nil; Jolt(0) end
     TimeRest()
@@ -927,6 +999,8 @@ function CB:Result(failed)
     if failed then
         bar:SetColor(unpack(C.danger))
         frame.label:SetText(L["Interrupted"])
+        self.failedAt = GetTime()                       -- dropped, or taken from you? (Struck)
+        if self.lostAt and self.failedAt - self.lostAt <= CB.STRUCK then Struck() end
     else
         bar.fill:SetValue(self.channel and 0 or 1)
         bar:Flash(0.2)
@@ -965,6 +1039,7 @@ function CB:Refresh(event)
         return
     end
     self.demo = nil                                     -- a real cast ends the show of all of them
+    self.failedAt = nil
     self.casting, self.until_, self.channel = true, nil, channel and true or false
     if self.pop then TimeRest() end                     -- (the last cast's count was still fading)
     local cname, spellID, trade, icon = ns.CastLook.Casting("player")
@@ -980,6 +1055,7 @@ function CB:Refresh(event)
     self:Fishing(channel)
     if NEW[event] then                                  -- a cast begins: one more of a chain, or the first of one
         local now = GetTime()
+        self.lostAt = nil                               -- (what took your control before it began did not take it)
         -- (not fishing, and not making things: twenty bandages are not a chain of spells)
         local counts = ns.db.castChain and not self.fishing and not (not ns.IsSecret(trade) and trade)
         if counts and self.comboAt and now - self.comboAt <= CB.CHAIN_GAP then

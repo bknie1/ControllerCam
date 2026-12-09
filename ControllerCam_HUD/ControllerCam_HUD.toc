@@ -2,7 +2,7 @@
 ## Title: ControllerCam: HUD for Gamepad
 ## Notes: The controller interface for the Gamepad UI: slim unit frames, party, raid and nameplate looks, cast bar, vendor and bank help.
 ## Author: bknie1
-## Version: 1.6.18
+## Version: 1.6.19
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\ControllerCam\Media\icon
 ## OptionalDeps: ControllerCam
@@ -12,6 +12,7 @@
 Locales.lua
 Core.lua
 Motion.lua
+Effects.lua
 Modules.lua
 Theme.lua
 Lists.lua
@@ -31,6 +32,8 @@ Recipes.lua
 Stats.lua
 ItemInfo.lua
 ItemActions.lua
+ItemRules.lua
+SlotMarks.lua
 Shards.lua
 CastLook.lua
 CastArt.lua
