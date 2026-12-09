@@ -489,11 +489,12 @@ local function InitDB()
         end
     end
     -- selling: auto (sell as soon as a vendor opens), gear (white weapons and armor count as junk),
-    -- deposit (bank the marked items as soon as the bank opens), junk / keep / bank (items marked by hand)
+    -- deposit (bank the marked items as soon as the bank opens), junk / keep / bank (items marked by hand), fav
+    -- (your favourites: kept as well, and starred on their slots)
     local sell = type(old.sell) == "table" and old.sell or {}
     db.sell = { auto = sell.auto == true, gear = sell.gear == true, deposit = sell.deposit == true,
-                junk = {}, keep = {}, bank = {} }
-    for _, list in ipairs({ "junk", "keep", "bank" }) do
+                junk = {}, keep = {}, bank = {}, fav = {} }
+    for _, list in ipairs({ "junk", "keep", "bank", "fav" }) do
         if type(sell[list]) == "table" then
             for id, on in pairs(sell[list]) do
                 if type(id) == "number" and on == true then db.sell[list][id] = true end
@@ -679,12 +680,28 @@ end
 -- the release, or the other way round), and the game's own code for that key then runs inside ours, in our name.
 -- 2026-12-06 at the auction house: the Market and its questions changed their bindings as A and B went down, and
 -- the gamepad bar's state was then found written by ControllerCam_HUD_Market.
-function ns.PadKeys(tag, keys, handler, onLost)
-    local K = { on = false, want = false, later = false, buttons = {}, watched = {} }
+-- `secure` (a set of keys, optional): those keys' buttons are the game's secure action buttons, so that the
+-- window can aim one at a button of the game's ("type" = "click", "clickbutton" = that button, set out of combat):
+-- the press then clicks it in the game's own code, as the game's own cursor would, and nothing of the game's runs
+-- in our name. The window is told all the same, after it, on the release. With nothing aimed it is a plain key.
+function ns.PadKeys(tag, keys, handler, onLost, secure)
+    local K = { on = false, want = false, later = false, buttons = {}, watched = {}, secure = {} }
     local owner = CreateFrame("Frame")
     for _, key in ipairs(keys) do
-        local b = CreateFrame("Button", "ControllerCamHUD_Key_" .. tag .. "_" .. key, UIParent)
-        b:SetScript("OnClick", ns.Protect(function() handler(key) end))
+        local name = "ControllerCamHUD_Key_" .. tag .. "_" .. key
+        local b
+        if secure and secure[key] and not InCombatLockdown() then
+            b = CreateFrame("Button", name, UIParent, "SecureActionButtonTemplate")
+            -- (both registered, acting on the release, as Bags.lua's secure buttons: a press by an override
+            -- binding arrives on the side of the game's key-down setting, and only one of the two acts)
+            if b.RegisterForClicks then b:RegisterForClicks("AnyDown", "AnyUp") end
+            b:SetAttribute("useOnKeyDown", false)
+            b:HookScript("OnClick", ns.Protect(function(_, _, down) if not down then handler(key) end end))
+            K.secure[key] = true
+        else
+            b = CreateFrame("Button", name, UIParent)
+            b:SetScript("OnClick", ns.Protect(function() handler(key) end))
+        end
         K.buttons[key] = b
     end
     -- (a watched key: a press is when it goes down; one already held as the window opens is not a press)

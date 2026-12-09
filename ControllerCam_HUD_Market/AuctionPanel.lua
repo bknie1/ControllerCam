@@ -75,6 +75,11 @@ ns.RegisterSetting({
     label = "Market: the Exchange",
     tip = "a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, the Goblin back room's shells (traded at Booty Bay, Gadgetzan and Everlook), a murloc's coin, short selling and puts, and the Broker's lessons on trading. The board moves at most every two hours, when you read the auction house; off: no such page",
 })
+ns.RegisterSetting({
+    key = "ahBagsAway", kind = "boolean", default = true, command = "ahbags", section = "Bags, bank and vendor",
+    label = "Market: the d-pad puts your bags away",
+    tip = "the game opens your bags with the auction house, over the Market, and while they are open they take some of your buttons; with this on, your first press of the d-pad in the Market closes them, by the bags' own close button; off: they stay until you close them",
+})
 -- How long an auction runs: 1, 2 or 3, the house's own three lengths (this client: 12, 24 and 48 hours; the
 -- chip says the game's own names for them). 48 hours by default: an auction that runs longer meets more buyers,
 -- and its deposit, lost only when it does not sell, is small beside what it fetches.
@@ -810,8 +815,12 @@ AP.WATCH = { "PAD1", "PAD2", "PAD3", "PAD4", "PADLSHOULDER", "PADRSHOULDER", "PA
 AP.WATCHED = {}
 for _, key in ipairs(AP.WATCH) do AP.WATCHED[key] = true end
 AP.ECHO = 0.35
-AP.heard = { binding = 0, held = 0, again = 0, left = 0 }
+AP.heard = { binding = 0, held = 0, again = 0, left = 0, bags = 0 }
 AP.press = { held = {}, claimed = {}, pending = {}, acted = {} }
+-- The d-pad's buttons are secure ones (ns.PadKeys): while the game's bags are open under the Market they are aimed
+-- at the bags' own close button (AP.AimBags)
+AP.SECURE = { PADDUP = true, PADDDOWN = true, PADDLEFT = true, PADDRIGHT = true }
+AP.TRIGGERS = { PADLTRIGGER = true, PADRTRIGGER = true }
 AP.POPUPS = { "StaticPopup1", "StaticPopup2", "DropDownList1", "GameMenuFrame" }
 
 local function Now() return GetTime and GetTime() or 0 end
@@ -837,6 +846,10 @@ end
 -- A watched button's binding told (a click: a real press)
 function AP:Key(key, how)
     local press = AP.press
+    if press.bagsPad then                                   -- (the bags had the pad as it went down: their press)
+        press.pending[key] = nil
+        return
+    end
     if press.pending[key] then press.pending[key] = nil                     -- the press the watch saw: the binding's
     elseif press.claimed[key] then AP.heard.again = AP.heard.again + 1; return
     elseif press.acted[key] and Now() - press.acted[key] < AP.ECHO then AP.heard.again = AP.heard.again + 1; return
@@ -848,13 +861,17 @@ end
 
 function AP.WatchKeys()
     local press, before = AP.press, AP.press.busy          -- (what was up the frame before)
+    local any = false
     for _, key in ipairs(AP.WATCH) do
         local down = ns.KeyHeld(key)
+        any = any or down
         if down and not press.held[key] and not press.claimed[key] then
             local now = AP.Busy()
-            ns.Note("market: %s seen held (before: %s, now: %s, bound: %s)", key, tostring(before or "nothing"),
-                tostring(now or "nothing"), tostring(AP.keys and AP.keys.on or false))
+            ns.Note("market: %s seen held (before: %s, now: %s, bound: %s, the bags had the pad: %s)", key,
+                tostring(before or "nothing"), tostring(now or "nothing"), tostring(AP.keys and AP.keys.on or false),
+                tostring(press.bagsPad or false))
             if before or not (AP.keys and AP.keys.on) then AP.heard.left = AP.heard.left + 1
+            elseif press.bagsPad then AP.heard.bags = AP.heard.bags + 1       -- the bags' press, not ours as well
             else press.pending[key] = { up = nil } end                       -- the binding's, if it tells it
         end
         local wait = press.pending[key]
@@ -871,23 +888,136 @@ function AP.WatchKeys()
         press.held[key] = down
     end
     press.busy = AP.Busy()
+    -- whose the pad was before a press: judged only while no button is held, since the press itself may move it
+    -- (B closes the bags; a trigger hands the pad to the game's next window)
+    for key in pairs(AP.TRIGGERS) do any = any or ns.KeyHeld(key) end
+    if not any then press.bagsPad = (AP.BagsOpen() and AP.BagsHavePad()) and true or false end
 end
 
 -- The game opens your bags with the auction house, and the Market lists your bags itself (the user: "we don't need
--- the bag to open"). They are left to the game all the same: the Market only notes them for the debug report. It
--- used to shut them (CloseAllBags), and that ran the game's own closing of a window inside the Market's code, the
--- gamepad bar's check of whose buttons are live with it, in the Market's name: 2026-12-06, after a cancel, the game
--- then refused its own SetPreferredGamepadInteractTarget as the house closed, and the bar's state was found written
--- by ControllerCam_HUD_Market. Only the game opens and shuts its windows (see the Dialog in Core.lua).
-AP.BAGS = { "ContainerFrameCombinedBags", "ContainerFrame1" }
+-- the bag to open"). The Market never shuts them itself. It used to (CloseAllBags), and that ran the game's own
+-- closing of a window inside the Market's code, the gamepad bar's check of whose buttons are live with it, in the
+-- Market's name: 2026-12-06, after a cancel, the game then refused its own SetPreferredGamepadInteractTarget as
+-- the house closed, and the bar's state was found written by ControllerCam_HUD_Market. Only the game opens and
+-- shuts its windows (see the Dialog in Core.lua).
+-- Left open they are in the way twice over (2026-12-08, the user, from a screenshot: the bags lay over the trade
+-- sheet; Y opened the bags' own menu, A used what the game's cursor was on in them, and B closed them and, a
+-- moment later, left the Market). The Gamepad UI steers one of its windows at a time and hands the pad from one
+-- to the next on the triggers (GamepadMode.FrameControlsManager, read here and never called). While the bags have
+-- it, the face buttons are theirs before any binding of ours; the d-pad still reaches us. So:
+--   * a press made while the bags had the pad is the bags' and nothing of the Market's (AP.press.bagsPad, judged
+--     while no button is held: the press itself may move the pad). A trigger then is the game handing the pad
+--     back, not a page of ours.
+--   * the d-pad's buttons are secure ones, aimed at the bags' own close button while the bags are open under the
+--     Market (AP.AimBags): the first press of the d-pad clicks it in the game's own code, on your press, as the
+--     game's cursor would, and the Market is told after. Switch: ahBagsAway.
+--   * the Broker's line says so while they are open (AP.BagsSay).
+-- Not yet seen in the game.
+AP.BAGS = { "ContainerFrameCombinedBags", "ContainerFrame1", "ContainerFrame2", "ContainerFrame3", "ContainerFrame4",
+            "ContainerFrame5", "ContainerFrame6" }
+local function Shown(f) return type(f) == "table" and f.IsShown and f:IsShown() and true or false end
+
+-- The first of the game's bag windows that is open, or false
 function AP.BagsOpen()
     for _, name in ipairs(AP.BAGS) do
         local f = rawget(_G, name)
-        if type(f) == "table" and f.IsShown and f:IsShown() then return true end
+        if Shown(f) then return f end
     end
     return false
 end
+
+-- A frame of the game's that is a bag window or inside one
+local function InBags(f)
+    for _ = 1, 10 do
+        if type(f) ~= "table" then return false end
+        for _, name in ipairs(AP.BAGS) do
+            if rawequal(f, rawget(_G, name)) then return true end
+        end
+        local ok, up = pcall(function() return f:GetParent() end)
+        f = ok and up or nil
+    end
+    return false
+end
+
+-- Whether the game's pad is on its bags: true or false where the Gamepad UI says which window it steers (or its
+-- cursor says which button it is on), nil where neither can be read
+function AP.BagsHavePad()
+    local mode = rawget(_G, "GamepadMode")
+    local m = type(mode) == "table" and rawget(mode, "FrameControlsManager")
+    if type(m) == "table" then
+        local f = rawget(m, "focusedFrame")
+        if ns.IsSecret(f) then return nil end
+        if rawget(m, "isUIFocused") == false then return false end
+        return InBags(f)
+    end
+    local nav = rawget(_G, "SmartNavigation")
+    if type(nav) == "table" and type(nav.GetCurrentButton) == "function" then
+        if type(nav.IsCursorHidden) == "function" then
+            local okH, hidden = pcall(nav.IsCursorHidden, nav)
+            if okH and not ns.IsSecret(hidden) and hidden then return false end
+        end
+        local ok, b = pcall(nav.GetCurrentButton, nav)
+        if ok and type(b) == "table" then return InBags(b) end
+        return false
+    end
+    return nil
+end
+
+-- The d-pad aimed at the bags' own close button while they are open under the Market over the house, and at
+-- nothing otherwise. Attributes change out of combat only; in a fight the keys are unbound anyway.
+function AP.AimBags()
+    local open = AP.BagsOpen()
+    local close = nil
+    local house = HouseFrame()
+    if open and ns.db.ahBagsAway and view and view:IsShown() and Shown(house) then
+        close = rawget(open, "CloseButton")
+        if type(close) ~= "table" then close = rawget(_G, tostring(open.GetName and open:GetName() or "") .. "CloseButton") end
+        if type(close) ~= "table" or type(close.Click) ~= "function" then close = nil end
+    end
+    if close ~= AP.bagsAim and AP.keys and not InCombatLockdown() then
+        local any = false
+        for key in pairs(AP.SECURE) do
+            local b = AP.keys.secure and AP.keys.secure[key] and AP.keys.buttons[key]
+            if b then
+                b:SetAttribute("type", close and "click" or nil)
+                b:SetAttribute("clickbutton", close)
+                any = true
+            end
+        end
+        AP.bagsAim = any and close or nil
+        if any then ns.Note("market: the d-pad is aimed at %s", close and "the bags' close button" or "nothing") end
+    end
+    if not open and AP.bagsPutAt then                        -- (they went on a press of the d-pad)
+        if Now() - AP.bagsPutAt < 1 then
+            AP.bagsPut = (AP.bagsPut or 0) + 1
+            ns.Note("market: the d-pad put the game's bags away")
+        end
+        AP.bagsPutAt = nil
+    end
+    local state = open and ((AP.BagsHavePad() and "pad") or "open") or nil
+    if state ~= AP.bagsState then                            -- (the Broker's line says it)
+        AP.bagsState = state
+        if view and view:IsShown() then AP:Refresh() end
+    end
+end
+
+-- What the Broker says of the bags while they are open under the Market, or nil
+function AP.BagsSay()
+    if not AP.bagsState then return nil end
+    if AP.bagsAim then
+        if AP.bagsState == "pad" then
+            return L["Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again."]
+        end
+        return L["Your bags are open over the Market. The d-pad puts them away."]
+    end
+    if AP.bagsState == "pad" then
+        return L["Your bags have the controller. B closes them, and the Market hears your buttons again."]
+    end
+    return nil
+end
+
 function AP.BagsAway(first)
+    AP.AimBags()
     if first then AP.bagsUntil = Now() + 1 end
     if not AP.bagsUntil then return end
     if Now() > AP.bagsUntil then AP.bagsUntil = nil; return end
@@ -1046,7 +1176,7 @@ local function BuildView()
     view.find = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)
     view.fav = Chip(view.bar, "PADRSHOULDER", function() AP:Pad("PADRSHOULDER") end)   -- a favourite, or not
     view.xBuy = Chip(view.bar, "PAD1", function() AP:Pad("PAD1") end)       -- the Exchange: buy a share,
-    view.xSell = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)      -- sell one,
+    view.xSell = Chip(view.bar, "PAD3", function() AP:Pad("PAD3") end)      -- a lesson's level: ring its bell,
     view.xBook = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)      -- the lessons, or the houses again
     view.xAmount = Chip(view.bar, "PADDRIGHT", function() AP:Pad("PADDRIGHT") end)   -- the trade sheet: how many,
     view.xAmount.glyph = "<>"                                 -- (a right-click: one fewer, as the d-pad's left)
@@ -1067,6 +1197,8 @@ local function BuildView()
         book = { view.post, view.pages, view.leave },
         exchange = { view.xBuy, view.xBook, view.scan, view.pages, view.leave },
         xsheet = { view.xBuy, view.xAmount, view.xKind, view.leave },
+        xbook = { view.xBuy, view.xBook, view.pages, view.leave },       -- the lessons: play one
+        xlevel = { view.xBuy, view.xSell, view.xBook, view.leave },      -- a lesson played: trade, the bell, back
     }
     view.allChips = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
                       view.chartKind, view.pages, view.cancel, view.reread, view.leave, view.open, view.buyAmount,
@@ -1104,8 +1236,14 @@ local function BuildView()
 
     -- the controller: its buttons are bound to the Market while it is up (ns.PadKeys); the rest stay the game's
     AP.keys = ns.PadKeys("Market", AP.KEYS, function(key)
+        if AP.TRIGGERS[key] and AP.press.bagsPad then       -- (the game handing the pad back from the bags)
+            AP.heard.bags = AP.heard.bags + 1
+            ns.Note("market: %s left to the game (the bags had the pad)", key)
+            return
+        end
+        if AP.SECURE[key] and AP.bagsAim then AP.bagsPutAt = Now() end   -- (this press clicked the bags' close)
         if AP.WATCHED[key] then AP:Key(key, "binding") else AP:Pad(key) end
-    end, function() AP:HideView() end)
+    end, function() AP:HideView() end, AP.SECURE)
     view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway() end))
     view:SetScript("OnHide", ns.Protect(function()
         AP.keys:Set(false)
@@ -1437,7 +1575,9 @@ local function Candles(chart, id, usual)
 end
 
 -- series (the Exchange): a house's prices, { { d, p } }, drawn as a line in their own numbers, with no usual
--- price and no vendor
+-- price and no vendor: the newest thirty by their order (their d is a bell's number, twelve to a day; counted as
+-- days, as they were through 1.6.18, none of them fell within the thirty days and the chart stood empty). Those
+-- with past = true are the house's books from before you came (Exchange.lua, X.Books): drawn faint.
 local function Chart(id, series)
     local chart = pane.chart
     local h = series or ns.Market.History(id)
@@ -1452,7 +1592,14 @@ local function Chart(id, series)
     chart.hi:Hide(); chart.lo:Hide(); chart.tag:Hide()
     chart.usual:Hide()
     chart.vendor:Hide(); chart.vendorTag:Hide()
-    pane.caption:SetText((series and L["A price at each bell: green up, red down"])
+    local function Back(i, e) return series and (#h - i) or (today - e.d) end
+    local books = 0
+    if series then
+        for i, e in ipairs(h) do if e.past and Back(i, e) < 30 then books = books + 1 end end
+    end
+    chart.books = books
+    pane.caption:SetText((books > 0 and L["Faint: the house's books before you came. Then a price at each bell."])
+        or (series and L["A price at each bell: green up, red down"])
         or (ns.db.ahCandles and L["Each visit a candle: green closed higher, red lower"])
         or L["30 days, the day's lowest: green up, red down"])
     if top == 0 then chart.empty:SetText(L["No price history yet: read the auction house on a few days."]); chart.empty:Show(); return end
@@ -1462,10 +1609,10 @@ local function Chart(id, series)
     if LinePiece(chart, 1) then                               -- a line, where this game draws lines
         local w = PlotWidth(chart)
         local points, lo, hi = {}, math.huge, 0
-        for _, e in ipairs(h) do
-            local back = today - e.d
+        for i, e in ipairs(h) do
+            local back = Back(i, e)
             if back >= 0 and back < 30 then
-                points[#points + 1] = { x = w * (29 - back) / 29, p = e.p, today = back == 0 }
+                points[#points + 1] = { x = w * (29 - back) / 29, p = e.p, today = back == 0 and not e.past, past = e.past }
                 lo, hi = math.min(lo, e.p), math.max(hi, e.p)
             end
         end
@@ -1484,7 +1631,9 @@ local function Chart(id, series)
             local d = Dot(chart, i)
             d:ClearAllPoints()
             d:SetPoint("CENTER", chart, "BOTTOMLEFT", pt.x, pt.y)
-            if pt.today then d:SetVertexColor(1, 0.85, 0.3, 1) else d:SetVertexColor(0.85, 0.87, 0.9, 1) end
+            if pt.today then d:SetVertexColor(1, 0.85, 0.3, 1)
+            else d:SetVertexColor(0.85, 0.87, 0.9, pt.past and 0.4 or 1) end
+            d.past = pt.past
             d:Show()
             if i > 1 then
                 local q = points[i - 1]
@@ -1493,7 +1642,7 @@ local function Chart(id, series)
                 local l = LinePiece(chart, i - 1)
                 if l then
                     l.way = way
-                    l:SetColorTexture(colour[1], colour[2], colour[3], 0.95)
+                    l:SetColorTexture(colour[1], colour[2], colour[3], pt.past and 0.45 or 0.95)
                     l:SetStartPoint("BOTTOMLEFT", chart, q.x, q.y)
                     l:SetEndPoint("BOTTOMLEFT", chart, pt.x, pt.y)
                     l:Show()
@@ -1510,15 +1659,15 @@ local function Chart(id, series)
         return
     end
     local last                                                -- bars, where it does not
-    for _, e in ipairs(h) do
-        local slot = 30 - (today - e.d)
+    for i, e in ipairs(h) do
+        local slot = 30 - Back(i, e)
         if slot >= 1 and slot <= 30 then
             local b = chart.bars[slot]
             b:SetHeight(math.max(2, chart.height * e.p / top))
             local way, colour = Way(last or e.p, e.p)
             b.way = way
-            if e.d == today then b:SetColorTexture(1, 0.85, 0.3, 0.95)             -- today
-            else b:SetColorTexture(colour[1], colour[2], colour[3], 0.75) end
+            if slot == 30 and not e.past then b:SetColorTexture(1, 0.85, 0.3, 0.95)   -- today, or the last bell
+            else b:SetColorTexture(colour[1], colour[2], colour[3], e.past and 0.35 or 0.75) end
             b:Show()
         end
         last = e.p
@@ -1873,7 +2022,9 @@ local function ShowHousePane(e)
         pane.best:SetText("")
         pane.chart:Hide(); pane.caption:Hide(); pane.facts:Hide()
         local head = 12 + math.max(30, TextH(pane.title) + 2)
-        local why = X.LessonText(e.lesson)
+        local why = (e.learned or e.passed or not e.level) and X.LessonText(e.lesson)
+            or (GREY .. L["Play it, or meet it on the real board, and the Broker says what it teaches."] .. "|r")
+        if e.level then why = GOLD .. L["The task: %s"]:format(e.level.task) .. "|r\n" .. why end
         pane.why:SetText(why)
         pane.why:ClearAllPoints()
         pane.why:SetPoint("TOPLEFT", pane, "TOPLEFT", 12, -(head + 8))
@@ -1883,6 +2034,7 @@ local function ShowHousePane(e)
     end
     local facts, said, rows, series = {}, {}, nil, {}
     local bigH = 0
+    local level = X.Level()                                  -- (a lesson being played: its practice board)
     if e.account then                                        -- your account
         pane.icon:SetTexture(PURSE)
         pane.title:SetText(L["Your account"])
@@ -1907,22 +2059,33 @@ local function ShowHousePane(e)
         if next(db.shorts) then facts[#facts + 1] = L["In shorts"] .. " " .. X.Chits(inShorts) end
         if #db.puts > 0 then facts[#facts + 1] = L["In puts, if used now"] .. " " .. X.Chits(inPuts) end
         local you, market = X.Score()
+        if level then you = nil end                          -- (a practice board keeps no score, weeks or standing)
         if you then facts[#facts + 1] = L["Since you started: you %s, the whole market %s"]:format(X.ShareText(you), X.ShareText(market)) end
-        local week = db.week                                 -- the weeks closed, you against the fund
+        local week = not level and db.week                   -- the weeks closed, you against the fund
         if week and week.n > 0 then
             facts[#facts + 1] = L["Weeks closed ahead of the Skyborne fund: %d of %d"]:format(week.won, week.n)
         end
         -- your standing with the cartel, as the game shows a reputation: the rank, and the points to the next
-        local _, rank, rep, after = X.Standing()
-        facts[#facts + 1] = L["Steamwheedle Cartel"] .. ": " .. X.StandingName(rank)
-            .. (after and (GREY .. ("  %d / %d"):format(rep - rank.at, after.at - rank.at) .. "|r") or "")
-        facts[#facts + 1] = X.Unlocked() and (GREEN .. L["Short selling and puts are open to you."] .. "|r")
-            or (GREY .. X.LockedText() .. "|r")
-        local wait = not X.Stale() and X.NextBell()           -- the bell: when the board can move again
-        facts[#facts + 1] = GREY .. (wait and L["The next bell can ring in %d min, when you read the auction house."]:format(math.ceil(wait / 60))
-            or L["The next bell rings when you read the auction house."]) .. "|r"
-        if not (next(db.held) or next(db.shorts) or #db.puts > 0 or db.trades) and X.Price("sky") then
-            said[#said + 1] = GOLD .. L["To begin, choose a house on the board below and press A to trade a share of it."] .. "|r"
+        if level then
+            said[#said + 1] = GOLD .. L["The task: %s"]:format(level.task) .. "|r"
+            if level.done then                               -- how it ended, and what it teaches
+                said[#said + 1] = (level.done.won and (GREEN .. L["Passed: %s."]:format(level.lesson.title))
+                    or (RED .. L["Not this time: read the task again and have another go."])) .. "|r "
+                    .. GREY .. L["You ended worth %s."]:format(X.Chits(level.done.worth)) .. "|r"
+                said[#said + 1] = X.LessonText(level.lesson)
+            end
+        else
+            local _, rank, rep, after = X.Standing()
+            facts[#facts + 1] = L["Steamwheedle Cartel"] .. ": " .. X.StandingName(rank)
+                .. (after and (GREY .. ("  %d / %d"):format(rep - rank.at, after.at - rank.at) .. "|r") or "")
+            facts[#facts + 1] = X.Unlocked() and (GREEN .. L["Short selling and puts are open to you."] .. "|r")
+                or (GREY .. X.LockedText() .. "|r")
+            local wait = not X.Stale() and X.NextBell()       -- the bell: when the board can move again
+            facts[#facts + 1] = GREY .. (wait and L["The next bell can ring in %d min, when you read the auction house."]:format(math.ceil(wait / 60))
+                or L["The next bell rings when you read the auction house."]) .. "|r"
+            if not (next(db.held) or next(db.shorts) or #db.puts > 0 or db.trades) and X.Price("sky") then
+                said[#said + 1] = GOLD .. L["To begin, choose a house on the board below and press A to trade a share of it."] .. "|r"
+            end
         end
         for _, line in ipairs(X.News()) do said[#said + 1] = line end   -- what happened at the last bell
     else                                                     -- a house or the coin
@@ -1932,7 +2095,8 @@ local function ShowHousePane(e)
         pane.best:ClearAllPoints()
         pane.best:SetPoint("TOPLEFT", pane.title, "BOTTOMLEFT", 0, -2)
         pane.best:SetText(GREY .. h.trader .. ", " .. h.race .. "  ·  " .. X.SIDES[h.side] .. "  ·  " .. h.goods .. "|r")
-        for i, c in ipairs(X.Closes(h.key)) do series[i] = { d = c.d, p = c.v } end
+        for _, c in ipairs(X.Books(h.key)) do series[#series + 1] = { p = c.v, past = true } end
+        for _, c in ipairs(X.Closes(h.key)) do series[#series + 1] = { d = c.d, p = c.v } end
         local v = X.Price(h.key)
         local t = AP.xsheet and AP.xsheet.key == h.key and AP.xsheet or nil
         local share, goods = X.Change(h.key)
@@ -1955,6 +2119,7 @@ local function ShowHousePane(e)
                 facts[#facts + 1] = L["You are short %d, set aside %s; buying back now: %s."]:format(s.n, X.Chits(s.set),
                     X.GainText(s.at - s.n * (v or 0)))
             end
+            if level and not level.done then said[#said + 1] = GOLD .. L["The task: %s"]:format(level.task) .. "|r" end
             local line = X.Headline(h.key)
             if line then said[#said + 1] = line .. GREY .. "  - " .. h.trader .. "|r" end
             if h.coin then said[#said + 1] = GREY .. L["The Broker: ask what stands behind it. Here, nothing but a murloc."] .. "|r" end
@@ -2008,8 +2173,9 @@ local function HouseRow(r, e)
         r.name:SetText(e.lesson.title)
         r.name:SetTextColor(1, 0.82, 0.32)
         r.why:SetText(GREY .. L["In the wider world: %s."]:format(e.lesson.world) .. "|r")
-        r.price:SetText("")
+        r.price:SetText(e.passed and (GREEN .. L["Passed"] .. "|r") or (e.level and (GREY .. L["Not played"] .. "|r")) or "")
         r.trend:SetText("")
+        if e.passed then r.mark:Show() end
         return
     end
     if e.account then
@@ -2073,13 +2239,23 @@ function AP.ExchangeChips(chosen)
         view.status:SetText(L["Trading %s: choose the kind of trade and how many, then confirm."]:format(X.BY[t.key].name))
         return
     end
-    view.chips = AP.CHIPS.exchange
-    if chosen and chosen.put then
+    local level = X.Level()
+    if AP.lessons and not level then                         -- the lessons: A plays the one chosen
+        view.chips = AP.CHIPS.xbook
+        ChipSays(view.xBuy, L["Play"], chosen ~= nil and chosen.level ~= nil)
+        ChipSays(view.xBook, L["Houses"])
+        return
+    end
+    view.chips = level and AP.CHIPS.xlevel or AP.CHIPS.exchange
+    if level and level.done then
+        ChipSays(view.xBuy, L["Play again"])
+    elseif chosen and chosen.put then
         ChipSays(view.xBuy, L["Use the put"], X.PutWorth(chosen.put) > 0)
     else
         ChipSays(view.xBuy, L["Trade"], chosen ~= nil and chosen.x ~= nil and X.Price(chosen.x.key) ~= nil)
     end
-    ChipSays(view.xBook, AP.lessons and L["Houses"] or L["Lessons"])
+    if level then ChipSays(view.xSell, level.last and L["Close the lesson"] or L["Ring the bell"], not level.done) end
+    ChipSays(view.xBook, L["Lessons"])
 end
 
 -- The Broker's header, in his own words: what is worth selling here (best on top), how fresh his prices are,
@@ -2264,6 +2440,8 @@ function AP:Refresh()
     self:Draw()
     FitRows()
     if self.perPage ~= per and view and view:IsShown() then self:Draw() end
+    local bags = view and view:IsShown() and AP.BagsSay()
+    if bags then view.status:SetText(GOLD .. bags .. "|r") end
 end
 
 function AP:Draw()
@@ -2273,6 +2451,7 @@ function AP:Draw()
     local mode = AP.mode or "sell"
     if mode == "exchange" and not (ns.db.ahExchange and ns.Exchange) then mode = "sell"; AP.mode = mode end
     AP.book = mode == "book" or nil
+    if mode == "exchange" and ns.Exchange.Playing() then AP.lessons = nil end   -- (a lesson played: its board)
     if mode == "exchange" then list, hidden = AP.lessons and ns.Exchange.Book() or ns.Exchange.List(), 0
     elseif mode == "book" then list, hidden = AP.Book(), 0
     elseif mode == "mine" then list, hidden = AP.Mine(), 0
@@ -2311,7 +2490,7 @@ function AP:Draw()
     local read = ns.db.auctionReadAt or 0
     local Shop = ns.AuctionShop
     view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long; A posts it."]:format(ItemName(chosen)))
-        or (mode == "exchange" and ns.Exchange.Says())
+        or (mode == "exchange" and (AP.lessons and ns.Exchange.BookSays() or ns.Exchange.Says()))
         or (mode == "book" and AP.BookSays(list)) or (mode == "mine" and AP.MineSays(list))
         or (mode == "buy" and Shop.Says(list)) or AP.Sales(worth, #list - worth, #list))
     view.order:SetText(AP.Board(seen, read))
@@ -2326,8 +2505,9 @@ function AP:Draw()
         view.keptNote:SetWidth(AP.noteWide or 400)
     end
     view.keptNote:SetText((mode == "sell" and AP.Kept(hidden)) or (mode == "buy" and Shop.Where())
-        or (mode == "exchange" and (GREY .. L["Play money only: chits buy nothing outside this board."] .. "|r")) or "")
-    view.empty:SetText((mode == "exchange" and L["No lessons yet: they come as you trade."])
+        or (mode == "exchange" and (GREY .. (ns.Exchange.Playing() and L["A practice board: nothing here touches your real account."]
+            or L["Play money only: chits buy nothing outside this board."]) .. "|r")) or "")
+    view.empty:SetText((mode == "exchange" and "")            -- (its lists are never empty: every lesson is listed)
         or (mode == "book" and L["Nothing posted from here yet."])
         or (mode == "mine" and L["None of yours are up, and you have no bids."]) or (mode == "buy" and "")
         or L["Nothing in your bags can be sold here."])
@@ -2338,7 +2518,7 @@ function AP:Draw()
         if mode == "sell" then for i, e in ipairs(list) do AP.bagIds[i] = e.id end end
     end
     local exchange = mode == "exchange"                       -- (the Exchange: its houses run by instead)
-    local tapeKey = (exchange and "x|" or "") .. table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
+    local tapeKey = (exchange and ("x" .. ns.Exchange.Stamp() .. "|") or "") .. table.concat(AP.bagIds, ",") .. "|" .. (M.noted or 0) .. "|" .. M.Today()
     if tapeKey ~= AP.tapeKey then
         AP.tapeKey = tapeKey
         AP.tapeText = ns.db.ahTicker and (exchange and ns.Exchange.TapeText() or AP.TapeText(AP.Tape(AP.bagIds))) or ""
@@ -2896,7 +3076,18 @@ function AP:TradeKind()
             or (not h.coin and (how == "short" or how == "put" or how == "putlow"))
         if shown then t.how = how; break end
     end
+    if t.how == X.HOWS[at] then AP.said = L["Buying is the only trade open here."] end
     t.n = math.min(t.n, X.Most(t.how, t.key) or t.n)
+    self:Refresh()
+end
+
+-- Leave a lesson's level: back to the lessons, the cursor on the one you played
+function AP:LeaveLevel()
+    local X = ns.Exchange
+    local level = X.Level()
+    X.Leave()
+    AP.lessons, AP.xsheet = true, nil
+    self.index, self.selected = 1, level and ("l:" .. level.key) or nil
     self:Refresh()
 end
 
@@ -2924,6 +3115,7 @@ function AP:Page(way, to)
     AP.mode = to or AP.Next(AP.mode or "sell", way or 1)
     AP.book = AP.mode == "book" or nil
     AP.lessons, AP.xsheet = nil, nil                         -- (the Exchange opens on its houses)
+    if ns.Exchange then ns.Exchange.Leave() end              -- (and a lesson played is left)
     self.index, self.selected = 1, nil
     if AP.mode == "mine" then self:Reread() return end
     self:Refresh()
@@ -2981,7 +3173,13 @@ function AP:Pad(button)
     elseif button == "PADLTRIGGER" then self:Page(-1)
     elseif button == "PADRTRIGGER" then self:Page(1)
     elseif button == "PAD2" then
-        if mode == "buy" and ns.AuctionShop.Up() then self:Fresh() else self:HideView() end
+        if mode == "buy" and ns.AuctionShop.Up() then self:Fresh()
+        elseif mode == "exchange" and ns.Exchange.Playing() then self:LeaveLevel()   -- (a lesson played: its list)
+        elseif mode == "exchange" and AP.lessons then       -- (the lessons: back to the board)
+            AP.lessons = nil
+            self.index, self.selected = 1, nil
+            self:Refresh()
+        else self:HideView() end
     elseif button == "PADLSHOULDER" then ns.Market:Scan()
     elseif mode == "buy" then                                -- the house's goods
         local Shop, e = ns.AuctionShop, self.chosen
@@ -2994,19 +3192,37 @@ function AP:Pad(button)
         elseif button == "PADDLEFT" then if Shop.Amount(-1) then self:Refresh() end
         elseif button == "PADDRIGHT" then if Shop.Amount(1) then self:Refresh() end
         else return false end
-    elseif mode == "exchange" then                           -- the Exchange: A trades (or uses a put), Y the lessons
-        local e = self.chosen
+    elseif mode == "exchange" then                           -- the Exchange: A trades (or uses a put), Y the lessons;
+        local e, X = self.chosen, ns.Exchange                -- in the lessons A plays one; in one, X rings its bell
+        local level = X.Level()
         if button == "PAD1" then
-            if e and e.put then self:UsePut(e.at)
+            if AP.lessons then
+                if e and e.level and X.Play(e.lesson.key) then
+                    AP.lessons = nil
+                    self.index, self.selected = 1, nil
+                    self:Refresh()
+                end
+            elseif level and level.done then                 -- (over: once more from its start)
+                X.Play(level.key)
+                self.index, self.selected = 1, nil
+                self:Refresh()
+            elseif e and e.put then self:UsePut(e.at)
             elseif e and e.x then
                 AP.xsheet = { key = e.x.key, n = 1,
                               how = (e.holding == "shares" and "sell") or (e.holding == "short" and "cover") or "buy" }
                 self:Refresh()
             end
-        elseif button == "PAD4" then
-            AP.lessons = not AP.lessons or nil
-            self.index, self.selected = 1, nil
+        elseif button == "PAD3" and level then
+            local ok, why = X.RingLevel()
+            if not ok then AP.said = why end
             self:Refresh()
+        elseif button == "PAD4" then
+            if level then self:LeaveLevel()
+            else
+                AP.lessons = not AP.lessons or nil
+                self.index, self.selected = 1, nil
+                self:Refresh()
+            end
         else return false end
     elseif mode == "mine" then                               -- your auctions: A cancels (asked first), X reads again
         if button == "PAD1" then self:AskCancel()
@@ -3203,6 +3419,10 @@ end
 
 function AP:HideView()
     if view then view:Hide() end
+    if ns.Exchange then ns.Exchange.Leave() end              -- (a lesson played is left: your board is back)
+    AP.lessons, AP.xsheet = nil, nil
+    AP.AimBags()                                             -- (the d-pad aims at nothing again)
+    AP.bagsState, AP.press.bagsPad = nil, false
     if self.keys then self.keys:Set(false) end
     if pane then pane:Hide() end
     AP.book, AP.mode = nil, "sell"                           -- (it opens on your bags)
@@ -3296,6 +3516,16 @@ function AP.Describe()
         tostring(AP.keys and AP.keys.on or false), tostring(view ~= nil and view:IsShown() and true or false), tostring(AP.perPage))
     rows[#rows + 1] = ("presses: %d by the key binding, %d seen held, %d heard again and let be, %d left to the game's menus; the game's bags open under it %d times"):format(
         AP.heard.binding or 0, AP.heard.held or 0, AP.heard.again or 0, AP.heard.left or 0, AP.bagsUnder or 0)
+    rows[#rows + 1] = ("the game's bags: %s, the pad on them: %s; presses left to them %d; put away by the d-pad %d times (switch %s, aimed: %s, secure d-pad: %s)"):format(
+        AP.BagsOpen() and "open" or "closed", tostring(AP.BagsHavePad()), AP.heard.bags or 0, AP.bagsPut or 0,
+        tostring(ns.db.ahBagsAway), tostring(AP.bagsAim ~= nil),
+        tostring(AP.keys and AP.keys.secure and AP.keys.secure.PADDUP or false))
+    local level = ns.Exchange and ns.Exchange.Level()
+    rows[#rows + 1] = ("the Exchange's chart: %s of a house's books drawn last"):format(tostring(pane and pane.chart
+        and pane.chart.books or "none"))
+    rows[#rows + 1] = ("the Exchange: lessons shown: %s; a lesson played: %s"):format(tostring(AP.lessons or false),
+        level and ("%s, %d of %d bells rung%s"):format(level.key, level.rings, level.bells,
+            level.done and (level.done.won and ", passed" or ", not passed") or "") or "none")
     rows[#rows + 1] = ("portrait: %s, greeting: %s (kits %s), kept left out: %s"):format(
         tostring(view and view.portrait and view.portrait.from or "none"), tostring(ns.db.ahVoice),
         table.concat(AP.VOICE, " "), tostring(AP.hidden or 0))
