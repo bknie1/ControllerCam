@@ -78,8 +78,8 @@ Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
 Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
-Card games with your party
-poker (Texas Hold'em, for chips, never gold) and the card duel, at a table for your party: open one with /cchud poker or /cchud duel (or their key bindings), and your party is told; each player sits down with a press. Sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Card games
+poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1093,7 +1093,6 @@ Which frames
 Chat window
 Names in chat
 Channels
-Games with your party
 Filters
 Error messages
 Quest list
@@ -1288,6 +1287,8 @@ High card: %s
 Your turn at the poker table.
 The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them.
 %s opened a poker table for your party. Open Poker (/cchud poker) to sit down.
+Play against one NPC player
+Play against %d NPC players
 Open a table
 Sit down
 Call %d
@@ -1311,10 +1312,13 @@ All in
 Out of chips
 Left the table
 Plays the next hand
+Your turn: %d to call
+Your turn
+%s to act
 Your turn: %d to call, %d s
 Your turn: %d s
 %s to act, %d s
-Poker is played with your party. Join a party, then open a table here.
+Play Texas Hold'em against NPC players, for chips. Left and right choose how many sit with you. Join a party to play with your friends.
 No table is open in your party. A opens one: your party is told, and each player sits down with a press.
 %s's table: %s. A sits you down.
 Everyone sitting down plays. A deals the first hand.
@@ -1322,8 +1326,10 @@ Waiting for your party to sit down.
 Waiting for %s to deal.
 Shuffling with every seat's sealed number.
 %s has every chip.
-%s's table, blinds %d and %d%s
+You are out of chips. A starts a new game, with %d chips each.
 hand %d
+Against NPC players, blinds %d and %d%s
+%s's table, blinds %d and %d%s
 %d chips
 Dealer
 Wins %d
@@ -1334,7 +1340,31 @@ Hand %d: the deal matched the sealed numbers
 Hand %d: the deal did not match the sealed numbers
 Amount
 Up and down: %d more or less; left and right: %d
-open or close the poker table: Texas Hold'em with your party, for chips (never gold). Open a table and your party is told; each player sits down with a press
+How many NPC players
+open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+Hit
+Stand
+Double: %d more
+A new stack of %d chips
+Deal: bet %d
+Blackjack! You win %d.
+You win %d.
+The house busts. You win %d.
+A push: your bet comes back.
+Over 21: you lose %d.
+The house has blackjack. You lose %d.
+The house wins. You lose %d.
+Blackjack
+A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2.
+The house: %d
+The house: %d showing
+The house
+You: %d
+Set your bet with the d-pad, then A deals.
+The house draws to 17.
+You are out of chips. The house gives you a new stack.
+Your bet: %d
+open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
 Strike
 Guard
 Wolf Pack

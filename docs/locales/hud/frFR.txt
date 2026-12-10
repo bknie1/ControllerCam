@@ -78,8 +78,8 @@ Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
-Jeux de cartes avec ton groupe
-le poker (Texas Hold'em, avec des jetons, jamais d'or) et le duel de cartes, à une table pour ton groupe : ouvre-en une avec /cchud poker ou /cchud duel (ou leurs raccourcis), et ton groupe est prévenu ; chacun s'assoit d'une pression. Des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Jeux de cartes
+le poker (Texas Hold'em), le blackjack et le duel de cartes, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud duel (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et au duel contre le mannequin d'entraînement ; ou ouvre une table de poker ou de duel pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1093,7 +1093,6 @@ Quels cadres
 Fenêtre de discussion
 Noms dans la discussion
 Canaux
-Jeux avec ton groupe
 Filtres
 Messages d'erreur
 Liste de quêtes
@@ -1288,6 +1287,8 @@ Hauteur : %s
 C'est ton tour à la table de poker.
 Les cartes de la main %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
 %s a ouvert une table de poker pour ton groupe. Ouvre Poker (/cchud poker) pour t'asseoir.
+Jouer contre un PNJ
+Jouer contre %d PNJ
 Ouvrir une table
 S'asseoir
 Suivre %d
@@ -1311,10 +1312,13 @@ Tapis
 Plus de jetons
 A quitté la table
 Joue à la prochaine main
+À toi : %d à suivre
+À toi
+À %s de jouer
 À toi : %d à suivre, %d s
 À toi : %d s
 À %s de jouer, %d s
-Le poker se joue avec ton groupe. Rejoins un groupe, puis ouvre une table ici.
+Joue au Texas Hold'em contre des PNJ, pour des jetons. Gauche et droite choisissent combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
 Aucune table n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et chacun s'assoit d'une pression.
 Table de %s : %s. A te fait asseoir.
 Tous ceux qui sont assis jouent. A donne la première main.
@@ -1322,8 +1326,10 @@ En attente que ton groupe s'assoie.
 En attente que %s donne.
 Mélange avec le nombre scellé de chaque place.
 %s a tous les jetons.
-Table de %s, blindes %d et %d%s
+Tu n'as plus de jetons. A lance une nouvelle partie, avec %d jetons chacun.
 main %d
+Contre des PNJ, blindes %d et %d%s
+Table de %s, blindes %d et %d%s
 %d jetons
 Donneur
 Gagne %d
@@ -1334,7 +1340,31 @@ Main %d : la donne correspondait aux nombres scellés
 Main %d : la donne ne correspondait pas aux nombres scellés
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
-ouvre ou ferme la table de poker : Texas Hold'em avec ton groupe, avec des jetons (jamais d'or). Ouvre une table et ton groupe est prévenu ; chacun s'assoit d'une pression
+Combien de PNJ
+ouvre ou ferme la table de poker : Texas Hold'em pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression
+Carte
+Rester
+Doubler : %d de plus
+Une nouvelle pile de %d jetons
+Donner : mise %d
+Blackjack ! Tu gagnes %d.
+Tu gagnes %d.
+La banque saute. Tu gagnes %d.
+Égalité : ta mise te revient.
+Plus de 21 : tu perds %d.
+La banque a un blackjack. Tu perds %d.
+La banque gagne. Tu perds %d.
+Blackjack
+Un gobelin du Cartel Gentepression donne les cartes. La banque reste sur tout 17 ; le blackjack paie 3 contre 2.
+La banque : %d
+La banque : %d visible
+La banque
+Toi : %d
+Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
+La banque tire jusqu'à 17.
+Tu n'as plus de jetons. La banque te donne une nouvelle pile.
+Ta mise : %d
+ouvre ou ferme le blackjack contre la banque, pour des jetons (jamais pour de l'or) : un gobelin donne les cartes, la banque reste sur tout 17 et le blackjack paie 3 contre 2. Tu joues seul ; tes jetons sont gardés
 Frappe
 Garde
 Meute de loups

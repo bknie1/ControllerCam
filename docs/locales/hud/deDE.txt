@@ -78,8 +78,8 @@ Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
 Flugspiel: Klänge
 die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
-Kartenspiele mit deiner Gruppe
-Poker (Texas Hold'em, um Chips, nie um Gold) und das Kartenduell, an einem Tisch für deine Gruppe: öffne einen mit /cchud poker oder /cchud duel (oder ihren Tastenbelegungen), und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu. Versiegelte Zahlen mischen die Karten, und jedes HUD prüft sie, wenn das Spiel endet
+Kartenspiele
+Poker (Texas Hold'em), Blackjack und das Kartenduell, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud duel (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und das Duell gegen die Trainingspuppe; oder eröffne einen Poker- oder Dueltisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1093,7 +1093,6 @@ Welche Rahmen
 Chatfenster
 Namen im Chat
 Kanäle
-Spiele mit deiner Gruppe
 Filter
 Fehlermeldungen
 Questliste
@@ -1288,6 +1287,8 @@ Höchste Karte: %s
 Du bist am Pokertisch an der Reihe.
 Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
 %s hat einen Pokertisch für deine Gruppe eröffnet. Öffne Poker (/cchud poker), um dich dazuzusetzen.
+Gegen einen NSC-Spieler spielen
+Gegen %d NSC-Spieler spielen
 Tisch eröffnen
 Hinsetzen
 Mitgehen: %d
@@ -1311,10 +1312,13 @@ All-in
 Keine Chips mehr
 Hat den Tisch verlassen
 Spielt ab der nächsten Hand
+Du bist dran: %d zum Mitgehen
+Du bist dran
+%s ist dran
 Du bist dran: %d zum Mitgehen, %d s
 Du bist dran: %d s
 %s ist dran, %d s
-Poker wird mit deiner Gruppe gespielt. Tritt einer Gruppe bei und eröffne dann hier einen Tisch.
+Spiele Texas Hold'em gegen NSC-Spieler, um Chips. Links und rechts wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
 In deiner Gruppe ist kein Tisch offen. A eröffnet einen: deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
 Tisch von %s: %s. A setzt dich dazu.
 Wer sitzt, spielt mit. A gibt die erste Hand.
@@ -1322,8 +1326,10 @@ Warte darauf, dass sich deine Gruppe setzt.
 Warte darauf, dass %s gibt.
 Gemischt mit der versiegelten Zahl jedes Platzes.
 %s hat alle Chips.
-Tisch von %s, Blinds %d und %d%s
+Du hast keine Chips mehr. A startet ein neues Spiel, mit je %d Chips.
 Hand %d
+Gegen NSC-Spieler, Blinds %d und %d%s
+Tisch von %s, Blinds %d und %d%s
 %d Chips
 Geber
 Gewinnt %d
@@ -1334,7 +1340,31 @@ Hand %d: das Geben passte zu den versiegelten Zahlen
 Hand %d: das Geben passte nicht zu den versiegelten Zahlen
 Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
-öffnet oder schließt den Pokertisch: Texas Hold'em mit deiner Gruppe, um Chips (nie um Gold). Eröffne einen Tisch, und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu
+Wie viele NSC-Spieler
+Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Noch eine Karte
+Stehen bleiben
+Verdoppeln: %d mehr
+Ein neuer Stapel von %d Chips
+Geben: Einsatz %d
+Blackjack! Du gewinnst %d.
+Du gewinnst %d.
+Das Haus hat sich überkauft. Du gewinnst %d.
+Unentschieden: Dein Einsatz kommt zurück.
+Über 21: Du verlierst %d.
+Das Haus hat Blackjack. Du verlierst %d.
+Das Haus gewinnt. Du verlierst %d.
+Blackjack
+Ein Goblin des Dampfdruckkartells gibt. Das Haus bleibt bei jeder 17 stehen; Blackjack zahlt 3 zu 2.
+Das Haus: %d
+Das Haus: %d offen
+Das Haus
+Du: %d
+Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
+Das Haus zieht bis 17.
+Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
+Dein Einsatz: %d
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie um Gold): ein Goblin gibt, das Haus bleibt bei jeder 17 stehen, und Blackjack zahlt 3 zu 2. Du spielst allein; deine Chips bleiben erhalten
 Schlag
 Abwehr
 Wolfsrudel
