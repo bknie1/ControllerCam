@@ -294,13 +294,19 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightGameEasy", kind = "boolean", default = false, command = "flightgameeasy",
     section = "Quests, chat and map", label = "Flight game: easy",
-    tip = "the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept",
+    tip = "the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no run goes on the board. Off: every run starts without upgrades, they are bought with that run's own gold, and each run goes on the board, ranked by the rounds it cleared",
 })
 
 ns.RegisterSetting({
     key = "flightGameScale", kind = "number", default = 1, min = 0.5, max = 1.25, percent = true,
     command = "flightgamesize", section = "Quests, chat and map", label = "Flight game size",
     tip = "how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)",
+})
+
+ns.RegisterSetting({
+    key = "flightGameSound", kind = "boolean", default = true, command = "flightgamesound",
+    section = "Quests, chat and map", label = "Flight game: sounds",
+    tip = "the game's own sounds in the flight game: coins as a rider is netted, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those",
 })
 
 ns.RegisterSetting({

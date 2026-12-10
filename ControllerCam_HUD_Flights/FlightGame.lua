@@ -54,6 +54,13 @@
 --     the rider with a burst and its gold rising from it, a hit shakes the lane and flushes it red, their
 --     zeppelin and the drake flinch when netted and the zeppelin smokes on its way down. All of that is drawing
 --     only (nothing of it is ever in the way), and none of it moves with fewer animations.
+--   * It flies: your mount glides on spread wings (our own drawing, tinted for the mount), rocking and bobbing on
+--     the air, and a flap is one stroke of them; you hold a net gun (ours too) and the nets leave its mouth as it
+--     kicks back. Their riders glide on a wing of their own, bank into their weave, and a thrower draws back with
+--     the net in hand before it throws (G.WINDUP: you see it coming); their zeppelin glints where its nets will
+--     come from just before it throws.
+--   * It sounds like the game: coins as a rider is netted, a chime for a round cleared, a dull note when shot
+--     down, a flourish at the flight's end (the game's own sound kits, G.SOUNDS; an option turns them off).
 --
 -- For later, not built yet: hazards (a goblin's parachuted dynamite you can set off and must fly clear of);
 -- catching parachuting loot and goodies with your fishing line; a drake that dives across the lane.
@@ -70,14 +77,15 @@ ns.FlightGame = G
 local MEDIA = "Interface\\AddOns\\ControllerCam_HUD\\Media\\"
 G.ART = { tree = MEDIA .. "treetop", zeppelin = MEDIA .. "zeppelin", cloud = MEDIA .. "cloud",
           Horde = MEDIA .. "zeppelin_horde", Alliance = MEDIA .. "zeppelin_alliance", drake = MEDIA .. "dragon",
-          net = MEDIA .. "net" }
+          net = MEDIA .. "net", wing = MEDIA .. "flightwing", gun = MEDIA .. "netgun" }
 G.BADGE = { Alliance = "Interface\\TargetingFrame\\UI-PVP-Alliance", Horde = "Interface\\TargetingFrame\\UI-PVP-Horde" }
 
 G.W, G.H = 300, 140                -- the lane, in its own units: as wide as the flight bar, and how tall
 G.SCALE = 2.7                      -- drawn this much larger on the screen (twice what it first was), times your own
                                    -- size for it (Flight game size)
-G.TOP = 96                         -- the lane's top: this far over the middle of the screen (screen pixels), so the
-                                   -- zone names the game shows high in the middle stay clear, over you on your mount
+G.TOP = 0.145                      -- the lane's top: this share of the screen's height over its middle, just under
+                                   -- the zone names the game shows high in the middle (their foot: 0.15), over you on
+                                   -- your mount (a share, so it sits as high on any screen and at any UI scale)
 G.FLOOR = 56                       -- its foot keeps this far from the screen's (room for the lines under it): a lane
                                    -- too large for both is let up over the zone names
 G.WORDS = 1.5                      -- its words are drawn this much larger than the HUD's (not as large as the lane)
@@ -127,6 +135,21 @@ G.DROP = 34                        -- a grounded rider floats down this fast
 G.YOU, G.RIDER = 24, 18            -- sizes of your mount and a rider's
 G.ME = 13                          -- your own portrait on your mount: how large, and where from its middle
 G.ME_AT = { 3, 8 }
+-- How it flies, drawn (none of it moves with fewer animations, and none of it is ever in the way):
+G.WING, G.WING_AT = 44, { -3, 5 }  -- your mount's wings: how wide their picture is, where their root sits from its middle
+G.GLIDE = 0.32                     -- held out and up a little as it glides (radians), rocking gently,
+G.GLIDE_ROCK, G.GLIDE_BOB = 0.07, 1.2      -- and its body bobbing on the air this far
+G.BEAT = 0.34                      -- a flap: one stroke of the wings, this long: up, then hard down, then back
+G.WING_TINT = { gryphon = { 1, 0.9, 0.72 }, windrider = { 0.95, 0.72, 0.46 }, bat = { 0.52, 0.42, 0.5 } }
+-- The net gun, in your hands: where the hand holding it sits from your mount's middle, how long it is drawn, and
+-- where a net leaves it (the muzzle, from your mount's middle: the nets start there)
+G.GUN_AT, G.GUN_W = { 9, 5 }, 22
+G.MUZZLE = { 17, 6 }
+G.RECOIL = 0.18                    -- it kicks up and back this long as a net leaves
+-- Their riders bank into their weave, and a thrower draws back first, the net in hand, for this long: you see it
+-- coming
+G.WINDUP = 0.4
+G.RIDER_WING = 30
 G.WORTH = 5                        -- a catch is worth 1 flight gold, one more for each in a run, up to this
 -- Lives: a run starts with these (Thick harness: more); after a hit nothing hits you for a moment
 G.LIVES, G.GRACE = 3, 1.6
@@ -166,6 +189,17 @@ G.UPGRADES = {
     { key = "reload", label = "Quick reload", tip = "fire again sooner, and one more net in the air", cost = { 10, 20, 35 } },
     { key = "harness", label = "Thick harness", tip = "one more life each run", cost = { 15, 30, 50 } },
 }
+-- The game's own sounds (nothing shipped): for each moment the first of these sound kits the client has (by its
+-- name in SOUNDKIT, else its number), played as a sound effect, at the game's own volume for those. Moments that
+-- come often (a flap, a net fired) stay quiet, and a hit is felt in the lane rather than heard.
+G.SOUNDS = {
+    catch = { "LOOT_WINDOW_COIN_SOUND", 120 },                                  -- coins: a rider netted, gold won
+    cleared = { "IG_QUEST_LIST_COMPLETE", 878 },                                -- a round cleared
+    down = { "IG_QUEST_LOG_ABANDON_QUEST", 846 },                               -- shot down
+    landed = { "UI_SCENARIO_STAGE_END", "IG_QUEST_LIST_COMPLETE", 878 },        -- the flight's end
+    first = { "UI_CHALLENGES_NEW_RECORD", "UI_SCENARIO_STAGE_END", "IG_QUEST_LIST_COMPLETE", 878 },   -- first on it
+}
+G.SOUND_GAP = 0.12                 -- (the same sound no sooner again than this)
 G.KEYS = { "PAD1", "PAD3", "PAD4", "PADLSHOULDER", "PADRSHOULDER" }   -- A flap, X net, Y high altitude, LB, RB
 G.START = "PAD4"                   -- the one button bound while the game is offered or away at high altitude
 
@@ -394,6 +428,26 @@ function G:NewRun()
     self.started = true
 end
 
+-- One of the game's sounds for a moment of the game (Flight game: sounds). Returns the kit played, if any.
+function G.Sound(moment)
+    if not (ns.db and ns.db.flightGameSound ~= false) or type(PlaySound) ~= "function" then return nil end
+    local now = GetTime and GetTime() or 0
+    G.heard = G.heard or {}
+    if G.heard[moment] and now - G.heard[moment] < G.SOUND_GAP then return nil end
+    for _, kit in ipairs(G.SOUNDS[moment] or {}) do
+        local id = kit
+        if type(kit) == "string" then id = type(SOUNDKIT) == "table" and SOUNDKIT[kit] or nil end
+        if type(id) == "number" then
+            local ok, willPlay = pcall(PlaySound, id, "SFX")
+            if ok and willPlay ~= false then                         -- (a client without that kit says false)
+                G.heard[moment] = now
+                return id
+            end
+        end
+    end
+    return nil
+end
+
 function G:Say(text, seconds)
     self.word, self.wordUntil = text, (GetTime() or 0) + (seconds or 1.5)
 end
@@ -475,12 +529,13 @@ function G:Fire()
             or #self.nets >= G.Nets() * ((self.scatter or 0) > 0 and 3 or 1) then
         return false
     end
-    local x = self:MountX() + G.YOU / 2
-    self.nets[#self.nets + 1] = { x = x, y = self.y, spin = 0, from = x }
+    local x, y = self:MountX() + G.MUZZLE[1], self.y + G.MUZZLE[2]  -- (out of your net gun's mouth)
+    self.nets[#self.nets + 1] = { x = x, y = y, spin = 0, from = x }
     if (self.scatter or 0) > 0 then                                 -- scatter nets: two more, spreading up and down
-        self.nets[#self.nets + 1] = { x = x, y = self.y, vy = G.SCATTER_SPREAD, spin = 0, from = x }
-        self.nets[#self.nets + 1] = { x = x, y = self.y, vy = -G.SCATTER_SPREAD, spin = 0, from = x }
+        self.nets[#self.nets + 1] = { x = x, y = y, vy = G.SCATTER_SPREAD, spin = 0, from = x }
+        self.nets[#self.nets + 1] = { x = x, y = y, vy = -G.SCATTER_SPREAD, spin = 0, from = x }
     end
+    self:Burst(x + 2, y, 3, 0.9, 0.95, 1)                           -- (a puff at the muzzle)
     self.cool = G.Reload()
     self.firedAt = self.clock
     self.fired = self.fired + 1
@@ -494,6 +549,7 @@ function G:Ground(r)
     local worth = math.min(G.WORTH, self.streak)
     self:Pop(r.x, r.y + 12, ("+%d"):format(worth))
     self:Burst(r.x, r.y, 6, 1, 0.84, 0.45)
+    G.Sound("catch")
     if not self:Earn(worth) then self:Say(L["Grounded! +%d"]:format(worth)) end
 end
 
@@ -520,6 +576,7 @@ function G:ShotDown()
     self.word, self.wordUntil = nil, nil
     self:Banner(fee > 0 and L["Shot down! The fall costs %d gold"]:format(fee) or L["Shot down!"], 3)
     if lost > 0 then self:Say(L["The round's %d unbanked gold is lost too"]:format(lost), 3) end
+    G.Sound("down")
     ns.Note("flight game: shot down in round %d, the fall cost %d, %d unbanked lost, %d gold left", self.roundNo,
         fee, lost, self.gold)
 end
@@ -759,6 +816,7 @@ function G:EndEvent(text)
     self.lives = math.min(math.max(G.Lives(), self.lives), self.lives + 1)
     if text then self:Say(text, 3) end
     self:Banner(L["Round %d cleared: %d gold banked"]:format(self.roundNo, banked), 3)
+    G.Sound("cleared")
     ns.Note("flight game: round %d cleared, %d banked", self.roundNo, banked)
     -- past your best on the board (said once a run; the easy game keeps no place on it)
     local best = G.Best()
@@ -1094,14 +1152,26 @@ function G:Step(dt)
         else
             r.x = r.x - r.speed * dt
             r.y = calm and r.base or (r.base + math.sin(self.clock * 1.6 + r.phase) * 6)
-            if not r.threw and not down then        -- a net at your side's zeppelin, or at you
-                if ship and r.x > ship.x and r.x - ship.x < 120 then
-                    r.threw = true
-                    Throw(self, r.x - 8, r.y, ship.x, ship.y, "ship")
-                elseif r.shooter and r.x - me < 150 and r.x - me > 60 then
-                    r.threw = true                  -- (from the third round some of them curve)
-                    local curve = (self.roundNo >= 3 and Random() < 0.4) and Sign() * G.CURVE * 0.7 or nil
-                    Throw(self, r.x - 8, r.y, me, self.y, "you", curve)
+            -- a net at your side's zeppelin, or at you: drawn back first, the net in hand (G.WINDUP), then thrown
+            -- (the throw starts that much further off, so you have as long to get clear as before)
+            local lead = (r.speed or 0) * G.WINDUP
+            if not r.threw and not down then
+                if ship and r.x > ship.x and r.x - ship.x < 120 + lead then
+                    r.threw, r.windup, r.aim = true, G.WINDUP, "ship"
+                elseif r.shooter and r.x - me < 150 + lead and r.x - me > 60 + lead then
+                    r.threw, r.windup, r.aim = true, G.WINDUP, "you"      -- (from the third round some curve)
+                    r.curve = (self.roundNo >= 3 and Random() < 0.4) and Sign() * G.CURVE * 0.7 or nil
+                end
+            end
+            if r.windup then
+                r.windup = r.windup - dt
+                if down then
+                    r.windup = nil
+                elseif r.windup <= 0 then
+                    r.windup = nil
+                    r.thrownAt = self.clock
+                    if r.aim == "ship" and ship then Throw(self, r.x - 8, r.y, ship.x, ship.y, "ship")
+                    elseif r.aim == "you" then Throw(self, r.x - 8, r.y, me, self.y, "you", r.curve) end
                 end
             end
             if r.x < -14 then table.remove(self.riders, i) end
@@ -1171,6 +1241,7 @@ function G:Step(dt)
             if boss.hp <= 0 then
                 boss.down = true
                 self.foes = {}
+                G.Sound("catch")
                 if not self:Earn(G.BOSS_BONUS) then self:Say(L["Their zeppelin is down! +%d"]:format(G.BOSS_BONUS), 3) end
             end
         end
@@ -1180,6 +1251,7 @@ function G:Step(dt)
             self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
             if drake.hp <= 0 then
                 drake.fled, drake.inhale, drake.breath = true, nil, nil
+                G.Sound("catch")
                 if not self:Earn(G.DRAKE_BONUS) then self:Say(L["The drake flees! +%d"]:format(G.DRAKE_BONUS), 3) end
             end
         end
@@ -1253,7 +1325,7 @@ function G.Size()
     local s = G.SCALE * own
     local _, half = UIParent:GetCenter()
     half = (type(half) == "number" and half > 0) and half or 384
-    local top = math.max(G.TOP, G.H * s + G.FLOOR - half)
+    local top = math.max(G.TOP * half * 2, G.H * s + G.FLOOR - half)
     return s, G.WORDS * math.sqrt(own), top - G.H * s / 2
 end
 
@@ -1388,6 +1460,10 @@ local function Build()
         t:Hide()
         G.bossChute[i] = t
     end
+    G.bossGlint = Tex(sky, "OVERLAY", 3, ns.media.halo)                -- where its next nets come from, just before
+    G.bossGlint:SetVertexColor(1, 0.55, 0.4, 0.9)
+    G.bossGlint:SetBlendMode("ADD")
+    G.bossGlint:Hide()
     G.bossTrack = Tex(sky, "OVERLAY", 1)                               -- (what it has taken already: dark)
     G.bossTrack:SetColorTexture(0.03, 0.05, 0.09, 0.8)
     G.bossTrack:SetHeight(3)
@@ -1410,6 +1486,11 @@ local function Build()
         r.net = Tex(sky, "OVERLAY", 0, G.ART.net)                      -- and the net round it
         r.net:SetSize(G.RIDER + 6, G.RIDER + 6)
         r.net:SetVertexColor(0.85, 0.9, 1, 0.9)
+        r.wing = Tex(sky, "ARTWORK", 0, G.ART.wing)                    -- its mount's wing (swept back: to the right)
+        r.wing:SetSize(G.RIDER_WING, G.RIDER_WING / 2)
+        r.wing:SetTexCoord(1, 0, 0, 1)
+        r.held = Tex(sky, "OVERLAY", 1, G.ART.net)                     -- a net drawn back, about to be thrown
+        r.held:SetVertexColor(1, 0.55, 0.45, 0.95)
         for _, t in pairs(r) do t:Hide() end
         G.riderTex[i] = r
     end
@@ -1464,6 +1545,12 @@ local function Build()
     end
     me:Hide()
     frame.me = me
+    -- its wings, behind it (the far one dimmer), turning about their root; your net gun in your hands, over you
+    frame.wingFar = Tex(sky, "ARTWORK", 2, G.ART.wing)
+    frame.wingNear = Tex(sky, "ARTWORK", 3, G.ART.wing)
+    for _, t in ipairs({ frame.wingFar, frame.wingNear }) do t:SetSize(G.WING, G.WING / 2) end
+    frame.gun = Tex(sky, "ARTWORK", 7, G.ART.gun)
+    frame.gun:SetSize(G.GUN_W, G.GUN_W / 2)
     local ring = Tex(sky, "ARTWORK", 5, ns.media.ring)
     ring:SetVertexColor(1, 0.84, 0.45, 0.95)
     ring:SetPoint("TOPLEFT", you, "TOPLEFT", -2, 2)
@@ -1553,6 +1640,22 @@ function G.Sky()
     if h < 17 then return "day" end
     if h < 19 then return "dusk" end
     return "evening"
+end
+
+-- How far your mount's wingtips are raised (radians, over how the wing is drawn): held out and up a little as
+-- it glides, rocking gently; a flap one stroke (up, hard down, back to the glide); limp when shot down; still with
+-- fewer animations
+local function Ease(a, b, k) k = ns.Clamp(k, 0, 1) return a + (b - a) * (1 - math.cos(k * math.pi)) / 2 end
+function G.WingLift(self, calm, down)
+    if down then return -0.5 end
+    if calm then return G.GLIDE end
+    local clock = self.clock or 0
+    local glide = G.GLIDE + G.GLIDE_ROCK * math.sin(clock * 1.7)
+    local p = self.flapAt and (clock - self.flapAt) / G.BEAT or 1
+    if p < 0 or p >= 1 then return glide end
+    if p < 0.25 then return Ease(glide, 0.95, p / 0.25) end                -- up,
+    if p < 0.6 then return Ease(0.95, -0.55, (p - 0.25) / 0.35) end        -- hard down,
+    return Ease(-0.55, glide, (p - 0.6) / 0.4)                             -- and back out to the glide
 end
 
 -- A zeppelin on its picture: its side's colours, and the game's own badge of the side on the cloth
@@ -1684,17 +1787,33 @@ function G:Draw(now)
             t:Hide()
         end
     end
-    -- you: swelling with each flap, kicked back a little as a net leaves, tumbling when shot down
+    -- you: gliding on spread wings (they rock, the body bobs on the air), a flap one stroke of them, kicked back a
+    -- little as a net leaves your gun, tumbling when shot down
     local down = self.phase == "down"
     local flap = (not calm and self.flapAt) and math.max(0, 1 - (clock - self.flapAt) / 0.22) or 0
-    local kick = (not calm and self.firedAt) and math.max(0, 1 - (clock - self.firedAt) / 0.15) or 0
-    frame.you:SetSize(G.YOU * (1 + 0.16 * flap), G.YOU * (1 - 0.08 * flap))
+    local kick = (not calm and self.firedAt) and math.max(0, 1 - (clock - self.firedAt) / G.RECOIL) or 0
+    frame.you:SetSize(G.YOU * (1 + 0.1 * flap), G.YOU * (1 - 0.05 * flap))
     local mx = self:MountX()
-    At(frame.you, mx - 2.5 * kick, self.y)
+    local bob = calm and 0 or math.sin(clock * 1.3) * G.GLIDE_BOB
+    local my = self.y + bob
+    At(frame.you, mx - 1.2 * kick, my)
     local tilt = down and -0.6 - (calm and 0 or (clock - (self.downAt or clock)) * 4) or ns.Clamp(self.vy / 400, -0.35, 0.3)
     Turn(frame.you, (calm and not down) and 0 or tilt)
-    -- you on its back (the game's own portrait of you), leaning with it
     local lean = (calm and not down) and 0 or tilt
+    local cos, sin = math.cos(lean), math.sin(lean)
+    local function Off(ax, ay) return mx - 1.2 * kick + ax * cos - ay * sin, my + ax * sin + ay * cos end
+    -- the wings: their tip raised this far (radians) over how they are drawn, the far one a little higher
+    local lift = G.WingLift(self, calm, down)
+    local tint = G.WING_TINT[frame.youKind] or G.WING_TINT.gryphon
+    for i, t in ipairs({ frame.wingNear, frame.wingFar }) do
+        local far = i == 2
+        At(t, Off(G.WING_AT[1] + (far and 3 or 0), G.WING_AT[2] + (far and 2 or 0)))
+        Turn(t, lean - lift - (far and 0.14 or 0))
+        local k = far and 0.62 or 1
+        t:SetVertexColor(tint[1] * k, tint[2] * k, tint[3] * k, 1)
+        t:Show()
+    end
+    -- you on its back (the game's own portrait of you), leaning with it
     if frame.meFor ~= self.runNo then                                   -- (asked for afresh each time it is shown)
         frame.meFor = self.runNo
         frame.hasMe = false
@@ -1703,20 +1822,24 @@ function G:Draw(now)
         end
     end
     if frame.hasMe then
-        local ax, ay = G.ME_AT[1], G.ME_AT[2]
-        At(frame.me, mx - 2.5 * kick + ax * math.cos(lean) - ay * math.sin(lean),
-            self.y + ax * math.sin(lean) + ay * math.cos(lean))
-        Turn(frame.me, lean)
+        At(frame.me, Off(G.ME_AT[1] - 0.8 * kick, G.ME_AT[2]))           -- (rocked back a little as it fires)
+        Turn(frame.me, lean + 0.18 * kick)
         frame.me:Show()
     else
         frame.me:Hide()
     end
+    -- your net gun, held out ahead of you: it kicks up and back as a net leaves its mouth, and greys while fogged
+    local gx, gy = Off(G.GUN_AT[1] - 2.5 * kick, G.GUN_AT[2])
+    At(frame.gun, gx, gy)
+    Turn(frame.gun, lean + 0.4 * kick)
+    if self.dazed > 0 then frame.gun:SetVertexColor(0.55, 0.58, 0.62, 1) else frame.gun:SetVertexColor(1, 1, 1, 1) end
+    frame.gun:Show()
     local fog = self.dazed > 0 and (calm and 0.55 or (0.45 + 0.35 * math.abs(math.sin(now * 10)))) or 1
     if self.grace > 0 and not calm and math.floor(now * 8) % 2 == 0 then fog = 0.25 end   -- (blinking: safe)
     if down then fog = 0.4 end
-    frame.you:SetAlpha(fog)
-    frame.ring:SetAlpha(fog)
-    frame.me:SetAlpha(fog)
+    for _, t in ipairs({ frame.you, frame.ring, frame.me, frame.wingNear, frame.wingFar, frame.gun }) do
+        t:SetAlpha(fog)
+    end
     -- your lives, and the round
     local most = math.min(G.LIFE_SLOTS, math.max(G.Lives(), self.lives))
     for i, t in ipairs(G.lifeTex) do
@@ -1804,6 +1927,16 @@ function G:Draw(now)
     else
         Hide(G.drakeTex, G.drakeGlow)
     end
+    if boss and not boss.down and boss.time <= G.BOSS_TIME and boss.x <= G.W - 60 and boss.shot < G.WINDUP then
+        local k = 1 - boss.shot / G.WINDUP
+        local size = calm and 16 or (6 + 14 * k)
+        At(G.bossGlint, boss.x - boss.w * 0.4, boss.y)
+        G.bossGlint:SetSize(size, size)
+        G.bossGlint:SetAlpha(calm and 0.8 or (0.4 + 0.5 * k))
+        G.bossGlint:Show()
+    else
+        G.bossGlint:Hide()
+    end
     local foe = (boss and not boss.down and boss) or (d and not d.fled and not d.leaving and d) or nil
     if foe then
         -- (what it can still take runs down smoothly, over what it has taken already)
@@ -1835,15 +1968,41 @@ function G:Draw(now)
                 rt.hasFace = G.Face(rt.face, r.race, r.female)
                 rt.race, rt.female = r.race, r.female
             end
-            -- (its wings beat: a little wider, a little flatter, in time)
-            local beat = (calm or r.down) and 0 or math.sin(clock * 9 + r.phase)
-            rt.mount:SetSize(G.RIDER * (1 + 0.08 * beat), G.RIDER * (1 - 0.06 * beat))
-            At(rt.mount, r.x, r.y)
-            At(rt.face, r.x - 5, r.y + 8)
+            -- it glides, a few strokes of its wing now and then, and banks into its weave (nose up as it climbs);
+            -- a thrower draws back with the net in hand, then follows through
+            local glide, bank, back = 0.12, 0, 0
+            if not calm and not r.down then
+                local t = (clock * 0.55 + r.phase) % 1
+                glide = 0.12 + (t < 0.3 and 0.55 * math.sin(t / 0.3 * math.pi * 3) or 0) + 0.05 * math.sin(clock * 1.9 + r.phase)
+                local climb = math.cos(clock * 1.6 + r.phase) * 6 * 1.6
+                bank = -math.atan(climb / math.max(20, r.speed or 60))
+                if r.windup then back = 1 - ns.Clamp(r.windup / G.WINDUP, 0, 1)
+                elseif r.thrownAt and clock - r.thrownAt < 0.18 then back = -(1 - (clock - r.thrownAt) / 0.18) end
+            end
+            local rx = r.x + 2.5 * math.max(0, back)
+            local turn = r.down and 0 or (bank - 0.22 * back)
+            rt.mount:SetSize(G.RIDER, G.RIDER)
+            At(rt.mount, rx, r.y)
+            At(rt.face, rx - 5, r.y + 8)
+            if not r.down then Turn(rt.mount, turn) end
+            At(rt.wing, rx + 3, r.y + 4)
+            Turn(rt.wing, turn + glide)
             rt.mount:SetAlpha(a * (r.down and 0.8 or 1))
             rt.face:SetAlpha(a)
+            rt.wing:SetAlpha(a * (r.down and 0.6 or 1))
+            rt.wing:SetVertexColor(unpack(G.WING_TINT[r.mount] or G.WING_TINT.gryphon))
             rt.mount:Show()
+            rt.wing:Show()
             if rt.hasFace then rt.face:Show() else rt.face:Hide() end
+            if r.windup and not r.down then                         -- the net in hand, drawn back as it grows
+                local size = calm and 12 or (6 + 7 * math.max(0, back))
+                rt.held:SetSize(size, size)
+                At(rt.held, rx - 9, r.y + 3)
+                rt.held:SetAlpha(a)
+                rt.held:Show()
+            else
+                rt.held:Hide()
+            end
             if r.down then
                 local sway = calm and 0 or math.sin(now * 3 + r.phase) * 2
                 -- the net closes round it as it is caught, and it swings under its parachute
@@ -1858,12 +2017,11 @@ function G:Draw(now)
                 rt.chute:Show()
                 rt.net:Show()
             else
-                Turn(rt.mount, 0)
                 rt.chute:Hide()
                 rt.net:Hide()
             end
         else
-            Hide(rt.mount, rt.face, rt.chute, rt.net)
+            Hide(rt.mount, rt.face, rt.chute, rt.net, rt.wing, rt.held)
         end
     end
     -- nets: yours (as wide as they reach, opening as they leave, the air streaked behind them) and theirs; the
@@ -2166,6 +2324,7 @@ function G:Fanfare()
     if ns.db.textShade ~= false then board.back:Show() else board.back:Hide() end
     board:SetAlpha(calm and 1 or 0)
     board:Show()
+    G.Sound(place == 1 and "first" or "landed")
     self:DrawBoard(GetTime() or 0)
     ns.Note("flight game: the flight's end, place %s of %d", tostring(place), #list)
 end

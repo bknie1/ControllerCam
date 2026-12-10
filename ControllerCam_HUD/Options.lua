@@ -221,7 +221,7 @@ local LAYOUT = {
         { head = "Map", "mapCoords", "dungeonMaps", "dungeonMapIcons", "dungeonMapsInline", "guildMap" },
     } },
     { page = "Flights", groups = {
-        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy",
+        { head = "Flight bar", "flights", "flightRider", "flightWeather", "flightGame", "flightGameScale", "flightGameEasy", "flightGameSound",
           "guildFlight" },
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },

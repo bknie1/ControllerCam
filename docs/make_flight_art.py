@@ -1,10 +1,12 @@
-"""Draws the flight game's textures (FlightGame.lua): a treetop, zeppelins in three liveries, a drake, a cloud and a net (32-bit TGA, power-of-two
+"""Draws the flight game's textures (FlightGame.lua): a treetop, zeppelins in three liveries, a drake, a cloud, a net, a
+wing and a net gun (32-bit TGA, power-of-two
 sizes) with Pillow, in the flat three-tone look of the HUD's other drawings.
 
     python docs/make_flight_art.py ControllerCam_HUD/Media
 """
 import os
 import sys
+import math
 from PIL import ImageChops, Image, ImageDraw, ImageFilter
 
 OUT = sys.argv[1]
@@ -210,3 +212,49 @@ ink(net, (225, 230, 235), mesh)
 ink(net, (255, 255, 255), rim)
 ink(net, (190, 196, 205), weights)
 save(net.resize((W, H), Image.LANCZOS), "net")
+
+# flightwing: one feathered wing seen from the side, swept back (to the left: the mounts fly right) from its root at the
+# middle of the picture, so it turns about its root as it is drawn turned (gliding, beating). Pale (tinted in the
+# game for each mount). 128 x 64, the left half empty.
+FEATHER = dict(base=(232, 228, 218), dark=(176, 168, 154), light=(255, 255, 250), line=(40, 34, 30))
+W, H = 128, 64
+
+
+def feather(base, tip, width):
+    """One long pointed feather from its base to its tip (a narrow leaf: widest a third of the way along)."""
+    (bx, by), (tx, ty) = base, tip
+    dx, dy = tx - bx, ty - by
+    n = math.hypot(dx, dy) or 1
+    px, py = -dy / n * width / 2, dx / n * width / 2
+    mx, my = bx + dx * 0.35, by + dy * 0.35
+    return poly(sheet(W, H), [(bx + px * 0.6, by + py * 0.6), (mx + px, my + py), (tx, ty), (mx - px, my - py),
+                              (bx - px * 0.6, by - py * 0.6)])
+
+
+# the long flight feathers fanning out at the tip, then the shorter ones along the back edge (each its own, drawn
+# from the far one in, so their edges overlap like a folded wing's)
+quills = [((30, 17), (2, 13), 8), ((32, 19), (4, 20), 8), ((34, 21), (8, 27), 8), ((38, 23), (14, 32), 8),
+          ((44, 26), (22, 36), 8), ((50, 28), (31, 39), 7.5), ((56, 30), (40, 41), 7), ((62, 32), (49, 41), 6)]
+arm = poly(sheet(W, H), [(66, 28), (54, 20), (38, 13), (22, 9), (10, 9), (14, 15), (30, 20), (48, 27), (62, 35)])
+coverts = poly(sheet(W, H), [(64, 29), (52, 23), (38, 18), (26, 15), (24, 19), (40, 25), (56, 32), (63, 34)])
+wing = layer(W, H)
+for base, tip, width in quills:
+    wing = over(wing, paint(feather(base, tip, width), **FEATHER, edge=1.2, depth=1.4, rim=0.7))
+wing = over(wing, paint(arm, **FEATHER, edge=1.4, depth=1.8, rim=0.8),
+            paint(coverts, base=(214, 208, 196), dark=(170, 162, 148), light=(244, 240, 232), line=(40, 34, 30),
+                  edge=0.9, depth=1.2, rim=0.6))
+save(wing.resize((W, H), Image.LANCZOS), "flightwing")
+
+# net gun: a short launcher held at its grip (the middle of the picture, so it turns about the hand holding it), a
+# wooden stock behind, a steel barrel ahead flaring to a brass mouth with the folded net showing in it. Pointing
+# right. 64 x 32, the left half holding only the stock.
+W, H = 64, 32
+stock = poly(sheet(W, H), [(18, 13), (32, 13), (34, 19), (22, 21), (16, 19)])
+grip = box(sheet(W, H), (29, 16, 35, 27), 2)
+barrel = box(sheet(W, H), (31, 11, 52, 19), 2)
+mouth = poly(sheet(W, H), [(50, 10), (58, 7), (58, 23), (50, 20)])
+bundle = blob(sheet(W, H), (53, 10, 60, 20))
+gun = over(paint(stock, **WOOD, edge=1.2, depth=1.4, rim=0.7), paint(grip, **WOOD, edge=1.2, depth=1.2, rim=0.6),
+           paint(barrel, **STEEL, edge=1.2, depth=1.4, rim=0.7), paint(bundle, **FEATHER, edge=1.0, depth=1.0, rim=0.5),
+           paint(mouth, **BAND, edge=1.2, depth=1.4, rim=0.7))
+save(gun.resize((W, H), Image.LANCZOS), "netgun")
