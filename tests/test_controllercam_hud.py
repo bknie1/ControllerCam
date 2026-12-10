@@ -218,8 +218,8 @@ class Files(unittest.TestCase):
     def test_textures_are_valid_tga(self):
         names = sorted(os.listdir(os.path.join(HUD, "Media")))
         self.assertEqual(names, ["arrow_down.tga", "arrow_up.tga", "bar.tga", "bobber.tga", "bolt.tga", "cloud.tga", "crystal.tga", "disc.tga", "dragon.tga", "fish.tga", "flame.tga",
-                                 "flower.tga", "ghost.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
-                                 "mark.tga", "mask.tga", "net.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
+                                 "flightwing.tga", "flower.tga", "ghost.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
+                                 "mark.tga", "mask.tga", "net.tga", "netgun.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
                                  "pad_ps_square.tga", "pad_ps_triangle.tga", "pad_steam_a.tga", "pad_steam_b.tga",
                                  "pad_steam_x.tga", "pad_steam_y.tga", "pad_xbox_a.tga", "pad_xbox_b.tga",
                                  "pad_xbox_x.tga", "pad_xbox_y.tga", "pick.tga", "quest.tga", "ring.tga", "roots.tga",
@@ -23962,7 +23962,8 @@ class FlightGame(unittest.TestCase):
         self.assertAlmostEqual(size, 1.35)
         self.assertAlmostEqual(f.scale, 1.35)
         self.assertAlmostEqual(f.points[1][5], y / size)
-        self.assertAlmostEqual(y + G.H / 2 * size, G.TOP)                    # its top where it was
+        self.assertAlmostEqual(y + G.H / 2 * size, G.TOP * screen)           # its top where it was
+        self.assertGreater(y + G.H / 2 * size, zone_names_lowest - 6)        # (just under the zone names)
         self.assertLess(f.scale * f.words.scale, G.WORDS)                    # (its words a little smaller with it)
         self.assertGreater(f.scale * f.words.scale, 1)
         e.cmd("flightgamesize 125")                                          # the largest: let up over the zone names
@@ -24584,8 +24585,10 @@ class FlightGame(unittest.TestCase):
         G.riders = e.lua.table_from([r])
         G.nextRider = 9999
         G.Step(G, 0.01)
-        self.assertTrue(r.threw)                                             # their rider nets at it
-        self.assertEqual(len(G.foes), 1)
+        self.assertTrue(r.threw)                                             # their rider nets at it:
+        self.assertEqual(len(G.foes), 0)                                     # drawn back first,
+        G.Step(G, G.WINDUP)
+        self.assertEqual(len(G.foes), 1)                                     # then thrown
         self.assertEqual(G.foes[1].at, "ship")
         G.riders = e.lua.table()
         G.nets = e.lua.table_from([e.lua.table(x=G.foes[1].x - 1, y=G.foes[1].y, spin=0)])
@@ -24676,6 +24679,102 @@ class FlightGame(unittest.TestCase):
         self.assertEqual(G.lives, 2)
         self.assertEqual(e.errors(), [])
 
+    def test_your_mount_glides_you_fire_the_net_gun_and_their_riders_wind_up(self):
+        e = self.env()
+        G = e.ns.FlightGame
+        self.play(e)
+        f = G.frame
+        self.assertTrue(os.path.isfile(os.path.join(HUD, "Media", "flightwing.tga")))   # our own drawings
+        self.assertTrue(os.path.isfile(os.path.join(HUD, "Media", "netgun.tga")))
+        e.update(0.1)
+        self.assertTrue(f.wingNear.shown and f.wingFar.shown and f.gun.shown)
+        self.assertEqual(f.wingNear.texture, G.ART.wing)
+        glide = G.WingLift(G, False, False)
+        self.assertAlmostEqual(glide, G.GLIDE, delta=G.GLIDE_ROCK + 0.001)  # gliding: wings out, rocking a little
+        self.press(e, "PAD1")                                                # a flap: one stroke of the wings,
+        lifts = []
+        for _ in range(8):
+            e.update(0.05, 0.05)
+            lifts.append(G.WingLift(G, False, False))
+        self.assertGreater(max(lifts), 0.8)                                  # up,
+        self.assertLess(min(lifts), -0.3)                                    # then hard down,
+        e.update(0.5)
+        self.assertAlmostEqual(G.WingLift(G, False, False), G.GLIDE, delta=G.GLIDE_ROCK + 0.001)   # and back
+        self.assertEqual(G.WingLift(G, True, False), G.GLIDE)               # (still with fewer animations)
+        G.cool, G.dazed = 0, 0
+        gun = f.gun.points[1][4]
+        self.assertTrue(G.Fire(G))                                           # X: the net leaves your gun's mouth,
+        self.assertEqual((G.nets[1].x, G.nets[1].y), (G.MountX(G) + G.MUZZLE[1], G.y + G.MUZZLE[2]))
+        self.assertGreater(G.MUZZLE[1], G.GUN_AT[1])                         # (ahead of the hand holding it)
+        e.update(0.02, 0.02)
+        self.assertLess(f.gun.points[1][4], gun)                             # and it kicks back
+        e.update(0.5)
+        r = e.lua.table(x=G.X + 160, y=60, base=60, speed=60, race="Human", female=False, mount="gryphon",
+                        phase=0, shooter=True)
+        G.riders, G.nextRider = e.lua.table_from([r]), 9999
+        G.grace = 99
+        G.Step(G, 0.01)
+        self.assertTrue(r.windup)                                            # a thrower draws back first,
+        e.update(0.1, 0.05)
+        rt = G.riderTex[1]
+        self.assertTrue(rt.wing.shown)                                       # on its mount's wing,
+        self.assertTrue(rt.held.shown)                                       # the net in hand: you see it coming
+        self.assertEqual(len(G.foes), 0)
+        e.update(G.WINDUP, 0.05)
+        self.assertEqual(len(G.foes), 1)                                     # then throws it
+        self.assertFalse(rt.held.shown)
+        self.assertGreater(G.foes[1].x - G.MountX(G), 50)                    # (from as far off as it used to)
+        G.BeginEvent(G, "boss")                                              # their zeppelin glints before it throws
+        G.boss.x, G.boss.shot = G.W - 64, G.WINDUP / 2
+        e.update(0.01, 0.01)
+        self.assertTrue(G.bossGlint.shown)
+        G.boss, G.phase, G.foes = None, "open", e.lua.table()
+        e.update(3)                                                          # (sunk to the lane's foot: at rest)
+        y = f.you.points[1][5]
+        e.update(0.6, 0.05)
+        self.assertNotEqual(f.you.points[1][5], y)                           # gliding: it bobs on the air
+        e.cmd("reducemotion on")                                             # fewer animations: a still pose
+        e.update(0.1)
+        y, wing = f.you.points[1][5], f.wingNear.points[1][5]
+        e.update(1, 0.05)
+        self.assertEqual((f.you.points[1][5], f.wingNear.points[1][5]), (y, wing))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_own_sounds_at_its_moments(self):
+        e = self.env()
+        G = e.ns.FlightGame
+        e.lua.execute("""PLAYED = {}
+            SOUNDKIT = { LOOT_WINDOW_COIN_SOUND = 120, IG_QUEST_LIST_COMPLETE = 878, IG_QUEST_LOG_ABANDON_QUEST = 846,
+                         UI_CHALLENGES_NEW_RECORD = 33338 }
+            PlaySound = function(kit, channel)
+                if kit == 33338 then return false end                  -- (a client without that one)
+                PLAYED[#PLAYED + 1] = kit .. ' ' .. channel; return true
+            end""")
+        played = lambda: list(e.lua.eval("PLAYED").values())
+        self.assertTrue(e.db.flightGameSound)                                # on by default
+        self.play(e)
+        G.Ground(G, e.lua.table(x=100, y=40))
+        self.assertEqual(played(), ["120 SFX"])                              # coins: a rider netted (a sound effect)
+        G.Ground(G, e.lua.table(x=100, y=40))
+        self.assertEqual(len(played()), 1)                                   # (not twice at once)
+        G.BeginEvent(G, "boss")
+        G.EndEvent(G)
+        self.assertEqual(played()[-1], "878 SFX")                            # a chime: a round cleared
+        G.lives = 0
+        G.ShotDown(G)
+        self.assertEqual(played()[-1], "846 SFX")                            # shot down
+        G.phase = "open"
+        self.land(e, G, 3, 40)                                               # first on the board: the record kit
+        self.assertEqual(G.place, 1)                                         # is missing here, so the next one
+        self.assertEqual(played()[-1], "878 SFX")
+        e.cmd("flightgamesound off")
+        n = len(played())
+        self.play(e)
+        G.Ground(G, e.lua.table(x=100, y=40))
+        self.land(e, G, 1, 4)
+        self.assertEqual(len(played()), n)                                   # off: none of them
+        self.assertEqual(e.errors(), [])
+
     def test_nets_are_drawn_as_nets_and_the_left_stick_edges_you_forward_or_back(self):
         e = self.env()
         G = e.ns.FlightGame
@@ -24701,7 +24800,7 @@ class FlightGame(unittest.TestCase):
         self.assertEqual(G.MountX(G), G.X + G.NUDGE)                         # at rest it stays where it was left
         G.cool, G.dazed = 0, 0
         self.assertTrue(G.Fire(G))
-        self.assertEqual(G.nets[1].x, G.X + G.NUDGE + G.YOU / 2)             # and fires from there
+        self.assertEqual(G.nets[1].x, G.X + G.NUDGE + G.MUZZLE[1])           # and fires from there (your gun's mouth)
         G.nets = e.lua.table()
         G.grace = 0
         G.things = e.lua.table_from([e.lua.table(kind="tree", x=G.X + G.NUDGE, top=90, w=20)])
@@ -35547,6 +35646,93 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(e.db.dungeonGivers.Gorm.at, "Brill")
         self.assertEqual(e.errors(), [])
 
+    def test_a_second_press_on_the_quest_shown_takes_its_pin_off_the_map(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute("""
+            UnitFactionGroup = function() return "Horde" end
+            local pin
+            UiMapPoint = { CreateFromCoordinates = function(map, x, y)
+                return { uiMapID = map, position = { x = x, y = y } } end }
+            C_Map.CanSetUserWaypointOnMap = function() return true end
+            C_Map.SetUserWaypoint = function(p) pin = p end
+            C_Map.GetUserWaypoint = function() return pin end
+            C_Map.ClearUserWaypoint = function() pin = nil end
+            ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
+                { id = 97001, name = "Down the Road", from = "Gorm", map = 1420, x = 0.4, y = 0.5 },
+                { id = 97002, name = "Over the Hill", from = "Brak", map = 1420, x = 0.6, y = 0.3 },
+            }""")
+        e.mock.questLog = e.lua.table()
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        pin = lambda: e.lua.eval("C_Map.GetUserWaypoint() and C_Map.GetUserWaypoint().position.x")
+
+        def press(title):
+            row = self.row(e, title)
+            row.scripts.OnClick(row)
+
+        def says(title):
+            row = self.row(e, title)
+            row.scripts.OnEnter(row)
+            return M.view.detail.act.text
+
+        self.assertIn("Show on the map", says("Down the Road"))
+        press("Down the Road")
+        self.assertEqual((M.mode, pin()), ("giver", 0.4))
+        self.assertIn("Remove the pin", says("Down the Road"))                    # and A says so
+        self.assertIn("Show on the map", says("Over the Hill"))                   # only for the one shown
+        press("Down the Road")
+        self.assertEqual((M.mode, pin()), ("giver", None))                        # off; the flag stays in view
+        self.assertIn("Show on the map", says("Down the Road"))
+        press("Down the Road")
+        self.assertEqual(pin(), 0.4)                                              # and back on
+        press("Over the Hill")
+        self.assertEqual(pin(), 0.6)                                              # another quest: the pin moves
+        M.BackOut("test")
+        press("Over the Hill")                                                    # from the dungeon's map it is
+        self.assertEqual((M.mode, pin()), ("giver", 0.6))                         # shown first, the pin kept
+        row = self.row(e, "Over the Hill")
+        M.ShowQuest(row.quest)                                                    # RB coming round to it again
+        self.assertEqual(pin(), 0.6)                                              # never takes it off
+        self.assertEqual(e.errors(), [])
+
+    def test_a_givers_zone_shows_the_parts_you_have_explored(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute(self.CHAIN)
+        e.lua.execute("""
+            C_MapExplorationInfo = { GetExploredMapTextures = function(map)
+                if map ~= 1458 then return nil end
+                return { { textureWidth = 300, textureHeight = 200, offsetX = 100, offsetY = 50,
+                           fileDataIDs = { 501, 502 } },
+                         { textureWidth = 64, textureHeight = 64, offsetX = 0, offsetY = 0, fileDataIDs = { 600 },
+                           isShownByMouseOver = true } }
+            end }""")
+        e.mock.questLog = e.lua.table()
+        e.mock.questsDone[447] = True
+        e.mock.mapArt[1458] = e.lua.table(*range(101, 113))
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        self.sized(e)
+        M.Draw()
+        self.key(e, "PADRSHOULDER")                                               # a giver in the Undercity
+        self.assertEqual(M.mode, "giver")
+        parts = [t for t in M.view.explored.values() if t.shown]
+        self.assertEqual([t.texture for t in parts], [501, 502])                  # yours; not the mouse's glow
+        scale = M.view.art.width / 1002
+        left, right = parts
+        self.assertAlmostEqual(left.width, 256 * scale)
+        self.assertAlmostEqual(right.width, 44 * scale)                           # the last tile cut short,
+        self.assertAlmostEqual(right.texCoord[2], 44 / 64)                        # in its file of 64
+        self.assertAlmostEqual(left.texCoord[4], 200 / 256)
+        self.assertAlmostEqual(self.last(right)[4], (100 + 256) * scale)
+        self.assertAlmostEqual(self.last(right)[5], -50 * scale)
+        self.key(e, "PAD2")                                                       # back on the dungeon's map
+        self.assertEqual([t for t in M.view.explored.values() if t.shown], [])
+        self.assertEqual(e.errors(), [])
+
     def test_what_the_window_shows_is_kept_and_cleaned(self):
         e = self.env(db="{ enabled = true, asked = true, screenAsked = true,"
                         " dungeonMapView = { scope = 'all', log = false, v = 2 } }")
@@ -36470,6 +36656,14 @@ class DungeonMaps(unittest.TestCase):
         self.assertAlmostEqual(point[4], 0.5 * M.view.art.width)
         self.assertAlmostEqual(point[5], -0.8 * M.view.art.height)
         self.assertEqual(M.view.flagName.text, "Theldurin the Lost is around here")
+        for texture in (M.AREA, M.FLAG):                                          # real files: a path typed wrong
+            parts = texture.split("\\")                                           # draws nothing in the game
+            self.assertEqual(parts[:2], ["Interface", "AddOns"], repr(texture))
+            self.assertTrue(os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                        *parts[2:]) + ".tga"), repr(texture))
+        name, bar = self.last(M.view.flagName), self.last(M.view.hint)
+        self.assertEqual((name[1], name[3]), ("BOTTOM", "TOP"))                   # low on the map: named above,
+        self.assertEqual((bar[1], bar[3]), ("TOP", "BOTTOM"))                     # our buttons moved to the top
         self.assertFalse(M.view.where.shown)
         e.mock.offers1418 = e.lua.eval("{ { questID = 709, x = 0.52, y = 0.77 } }")   # the game's own "!" wins
         M.Draw()

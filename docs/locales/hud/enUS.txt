@@ -73,9 +73,11 @@ on a flight master's flight the screen turns to film: black bars, the HUD faded 
 Flights: a game on the way
 on a flight a small game is offered under the flight bar, and one button starts it (only that button is taken until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way, grounding them for flight gold. The same button again is high altitude: the game is put away and the buttons are the game's again. Never in a fight, gone on landing
 Flight game: easy
-the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no best scores are kept. Off: every run starts without upgrades, they are bought with that run's own gold, and your best on each route is kept
+the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no run goes on the board. Off: every run starts without upgrades, they are bought with that run's own gold, and each run goes on the board, ranked by the rounds it cleared
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
+Flight game: sounds
+the game's own sounds in the flight game: coins as a rider is netted, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games with your party
 poker (Texas Hold'em, for chips, never gold) and the card duel, at a table for your party: open one with /cchud poker or /cchud duel (or their key bindings), and your party is told; each player sits down with a press. Sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Dungeon maps
@@ -2075,6 +2077,7 @@ After %s
 Turn in to %s
 Show on the map
 Track this quest
+Remove the pin
 %s is inside the dungeon
 Quests
 None known yet. The quests you take for this dungeon show here.

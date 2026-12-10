@@ -73,9 +73,11 @@ auf einem Flug mit dem Flugmeister wird der Bildschirm zum Film: schwarze Balken
 Flüge: ein Spiel für unterwegs
 auf einem Flug wird unter der Flugleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, bis du sie drückst): Lass dein Reittier über die Baumkronen und an den Zeppelinen vorbei flattern und fang die entgegenkommenden Reiter mit dem Netz, damit sie für Fluggold zu Boden gehen. Dieselbe Taste noch einmal ist große Höhe: Das Spiel wird weggelegt und die Tasten gehören wieder dem Spiel. Nie im Kampf, weg bei der Landung
 Flugspiel: leicht
-die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber es werden keine Bestwerte festgehalten. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und dein Bestwert auf jeder Route wird festgehalten
+die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber kein Durchgang kommt auf die Bestenliste. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und jeder Durchgang kommt auf die Bestenliste, nach geschafften Runden gereiht
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
+Flugspiel: Klänge
+die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele mit deiner Gruppe
 Poker (Texas Hold'em, um Chips, nie um Gold) und das Kartenduell, an einem Tisch für deine Gruppe: öffne einen mit /cchud poker oder /cchud duel (oder ihren Tastenbelegungen), und deine Gruppe erfährt davon; jeder setzt sich mit einem Tastendruck dazu. Versiegelte Zahlen mischen die Karten, und jedes HUD prüft sie, wenn das Spiel endet
 Dungeonkarten
@@ -2075,6 +2077,7 @@ Nach %s
 Abgeben bei %s
 Auf der Karte zeigen
 Quest verfolgen
+Markierung entfernen
 %s ist im Dungeon
 Quests
 Noch keine bekannt. Die Quests, die du für diesen Dungeon annimmst, erscheinen hier.

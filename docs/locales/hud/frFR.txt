@@ -73,9 +73,11 @@ pendant un vol de maître de vol, l'écran devient un film : bandes noires, l'AT
 Vols : un jeu en chemin
 pendant un vol, un petit jeu est proposé sous la barre de vol, et un bouton le lance (seul ce bouton est pris tant que vous ne l'avez pas pressé) : faites battre des ailes votre monture au-dessus des cimes et entre les zeppelins, et prenez au filet les cavaliers qui arrivent en face, pour les faire atterrir contre de l'or de vol. Le même bouton à nouveau, c'est la haute altitude : le jeu est rangé et les boutons sont de nouveau ceux du jeu. Jamais en combat, disparaît à l'atterrissage
 Jeu de vol : facile
-les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucun meilleur score n'est conservé. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et votre meilleur score sur chaque trajet est conservé
+les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucune partie n'entre au classement. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et chaque partie entre au classement, rangée selon les manches réussies
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
+Jeu de vol : sons
+les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes avec ton groupe
 le poker (Texas Hold'em, avec des jetons, jamais d'or) et le duel de cartes, à une table pour ton groupe : ouvre-en une avec /cchud poker ou /cchud duel (ou leurs raccourcis), et ton groupe est prévenu ; chacun s'assoit d'une pression. Des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Cartes des donjons
@@ -2075,6 +2077,7 @@ Après %s
 À rendre à %s
 Voir sur la carte
 Suivre cette quête
+Retirer le repère
 %s est dans le donjon
 Quêtes
 Aucune connue pour l'instant. Les quêtes que vous prenez pour ce donjon s'affichent ici.

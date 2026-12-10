@@ -73,9 +73,11 @@ en un vuelo del maestro de vuelo la pantalla se convierte en película: franjas 
 Vuelos: un juego por el camino
 en un vuelo se ofrece un pequeño juego bajo la barra de vuelo, y un botón lo inicia (solo ese botón se ocupa hasta que lo pulses): haz que tu montura aletee sobre las copas de los árboles y entre los zepelines, y atrapa con la red a los jinetes que vienen de frente, bajándolos a tierra a cambio de oro de vuelo. El mismo botón otra vez es gran altitud: el juego se guarda y los botones vuelven a ser del juego. Nunca en combate, desaparece al aterrizar
 Juego de vuelo: fácil
-las mejoras que compras en el juego de vuelo siguen siendo tuyas de un vuelo a otro y se pagan con todo el oro de vuelo que hayas ganado, pero no se guardan mejores marcas. Desactivado: cada partida empieza sin mejoras, se compran con el oro de esa misma partida y se guarda tu mejor marca en cada ruta
+las mejoras que compras en el juego de vuelo siguen siendo tuyas de un vuelo a otro y se pagan con todo el oro de vuelo que hayas ganado, pero ninguna partida entra en la clasificación. Desactivado: cada partida empieza sin mejoras, se compran con el oro de esa misma partida y cada partida entra en la clasificación, ordenada por las rondas superadas
 Tamaño del juego de vuelo
 el tamaño con que se dibuja el juego de vuelo en el centro de la pantalla, en porcentaje (100 es el doble de lo que era antes)
+Juego de vuelo: sonidos
+los sonidos del propio juego en el juego de vuelo: monedas al atrapar a un jinete, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan como efectos de sonido, con el volumen que el juego tiene para ellos
 Juegos de cartas con tu grupo
 póquer (Texas Hold'em, con fichas, nunca con oro) y el duelo de cartas, en una mesa para tu grupo: abre una con /cchud poker o /cchud duel (o sus atajos de teclado), y se avisa a tu grupo; cada jugador se sienta con una pulsación. Unos números sellados barajan las cartas, y cada HUD los comprueba al acabar la partida
 Mapas de mazmorras
@@ -2075,6 +2077,7 @@ Después de %s
 Entregar a %s
 Ver en el mapa
 Seguir esta misión
+Quitar la marca
 %s está dentro de la mazmorra
 Misiones
 Aún no se conoce ninguna. Las misiones que aceptes para esta mazmorra aparecen aquí.

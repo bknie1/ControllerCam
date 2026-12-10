@@ -73,9 +73,11 @@ durante un volo del maestro di volo lo schermo diventa un film: bande nere, l'HU
 Voli: un gioco durante il viaggio
 in volo viene proposto un piccolo gioco sotto la barra di volo, e un pulsante lo avvia (solo quel pulsante è occupato finché non lo premi): fai battere le ali alla tua cavalcatura sopra le cime degli alberi e tra gli zeppelin, e cattura con la rete i cavalieri che arrivano di fronte, facendoli atterrare in cambio di oro di volo. Lo stesso pulsante di nuovo è alta quota: il gioco viene messo via e i pulsanti tornano al gioco. Mai in combattimento, sparisce all'atterraggio
 Gioco di volo: facile
-i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
+i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma nessuna partita entra in classifica. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e ogni partita entra in classifica, ordinata per round superati
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
+Gioco di volo: suoni
+i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
 Giochi di carte con il tuo gruppo
 il poker (Texas Hold'em, a fiches, mai con l'oro) e il duello di carte, a un tavolo per il tuo gruppo: aprine uno con /cchud poker o /cchud duel (o le loro scorciatoie), e il tuo gruppo viene avvisato; ognuno si siede con una pressione. Numeri sigillati mescolano le carte, e ogni HUD li controlla alla fine della partita
 Mappe delle spedizioni
@@ -2075,6 +2077,7 @@ Dopo %s
 Da consegnare a %s
 Mostra sulla mappa
 Segui questa missione
+Rimuovi il segnalino
 %s è dentro il dungeon
 Missioni
 Nessuna ancora nota. Le missioni che prendi per questo dungeon compaiono qui.

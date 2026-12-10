@@ -73,9 +73,11 @@ num voo do mestre de voo a tela vira um filme: faixas pretas, o HUD some ao fund
 Voos: um jogo no caminho
 num voo, um pequeno jogo é oferecido sob a barra de voo, e um botão o inicia (só esse botão é ocupado até você apertá-lo): faça sua montaria bater as asas sobre as copas das árvores e entre os zepelins, e pegue com a rede os cavaleiros que vêm no sentido contrário, levando-os ao chão em troca de ouro de voo. O mesmo botão de novo é grande altitude: o jogo é guardado e os botões voltam a ser do jogo. Nunca em combate, some ao pousar
 Jogo de voo: fácil
-as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhum recorde é guardado. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e o seu recorde em cada rota é guardado
+as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhuma partida entra no placar. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e cada partida entra no placar, ordenada pelas rodadas concluídas
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
+Jogo de voo: sons
+os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas com seu grupo
 pôquer (Texas Hold'em, com fichas, nunca com ouro) e o duelo de cartas, numa mesa para o seu grupo: abra uma com /cchud poker ou /cchud duel (ou os atalhos deles), e seu grupo é avisado; cada jogador se senta com um toque. Números lacrados embaralham as cartas, e cada HUD os confere quando o jogo termina
 Mapas de masmorras
@@ -2075,6 +2077,7 @@ Depois de %s
 Entregar a %s
 Mostrar no mapa
 Rastrear esta missão
+Remover o marcador
 %s está dentro da masmorra
 Missões
 Nenhuma conhecida ainda. As missões que você pegar para esta masmorra aparecem aqui.
