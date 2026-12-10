@@ -127,8 +127,9 @@ M.SCROLL = 3                   -- rows the bosses' column moves a turn of the wh
 M.SEEN = "Interface\\RaidFrame\\ReadyCheck-Ready"   -- the tick on a drop you have seen
 M.FLAG = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\flag"   -- where a quest giver stands (docs/make_map_flag.py)
 M.FLAG_SIZE = 32               -- the flag on a zone's map
-M.AREA = "Interface\AddOns\ControllerCam_HUD_Maps\Media\area"   -- the part of a zone a giver is in (make_map_flag.py)
-M.AREA_SHARE = 0.14            -- that ring's width, a share of the map's
+M.AREA = "Interface\\AddOns\\ControllerCam_HUD_Maps\\Media\\area"   -- a cloud over where a giver wanders (make_map_flag.py)
+M.AREA_SHARE = 0.2             -- that cloud's width, a share of the map's
+M.LOW = 0.7                    -- a giver this far down the map: the name goes above, our buttons to the top
 M.DIM = 0.62                   -- in the list: how far the game's map window around it is dimmed (no dungeon open yet)
 M.DIM_REACH = 4000             -- how far the dim's outer pieces run past ours (cut to the map window's edges)
 
@@ -807,7 +808,7 @@ local function Build()
 
     view.art = CreateFrame("Frame", nil, view)
     if view.art.SetClipsChildren then view.art:SetClipsChildren(true) end
-    view.tiles, view.halves = {}, {}
+    view.tiles, view.halves, view.explored = {}, {}, {}
     for i = 1, 12 do view.tiles[i] = view.art:CreateTexture(nil, "ARTWORK") end
     for i = 1, 2 do view.halves[i] = view.art:CreateTexture(nil, "ARTWORK") end
     -- a quest giver's place on its zone's map: a red flag, as a town guard's directions put on yours, and the name
@@ -1013,7 +1014,7 @@ local function MarkButton(i, q, state, note, at)
         b.note:SetPoint("TOPRIGHT", b, "TOPRIGHT", -4, -3)
         b.note:SetTextColor(0.86, 0.7, 0.42)
         b:SetScript("OnClick", ns.Protect(function(self)
-            if self.quest then M.ShowQuest(self.quest) end
+            if self.quest then M.PressQuest(self.quest) end
         end))
         b:SetScript("OnEnter", ns.Protect(function(self) M.walkAt = self; M.Focus(self.quest) end))
         side.marks[i] = b
@@ -1544,6 +1545,7 @@ function M.DrawDetail(q)
     if q.to then Line(0, L["Turn in to %s"]:format(q.to), 0.75, 0.72, 0.65) end
     local who = M.Q.Giver(q, M.quests)
     local act = not who.inside and (who.map or who.zone) and L["Show on the map"] or q.mine and L["Track this quest"]
+    if M.Lifts(q) then act = L["Remove the pin"] end
     if act and ns.IsGamepadUI and ns.IsGamepadUI() then act = ns.KeyText("PAD1") .. " " .. act end
     if not act and who.inside and who.npc then act = L["%s is inside the dungeon"]:format(who.npc) end
     box.act:SetText(act or "")
@@ -1924,6 +1926,7 @@ function M.Draw()
     view:EnableMouse(not listing)                                   -- (in the list the map beside it is the game's)
     view.back.label:SetText(listing and L["World map"] or M.mode == "giver" and d and M.Name(d) or L["Dungeons"])
     if M.mode ~= "giver" then view.flag:Hide(); view.area:Hide(); view.flagName:Hide(); view.where:Hide() end
+    for _, t in ipairs(view.explored) do t:Hide() end               -- (a giver's zone lays them again)
     if listing then                                                 -- the list alone: no map until one is chosen
         view.pick:SetText(d and M.Name(d) or "")
         local pad = ns.IsGamepadUI and ns.IsGamepadUI()
@@ -2022,7 +2025,62 @@ function M.ZoneArt(map)
     local w = layer and tonumber(ns.Plain(layer.layerWidth)) or M.TILE_W
     local tile = layer and tonumber(ns.Plain(layer.tileWidth)) or M.TILE
     if w <= 0 or tile <= 0 then w, tile = M.TILE_W, M.TILE end
-    return { tiles = art, cols = math.ceil(w / tile), w = w, tile = tile }
+    local tileH = layer and tonumber(ns.Plain(layer.tileHeight)) or tile
+    if tileH <= 0 then tileH = tile end
+    return { tiles = art, cols = math.ceil(w / tile), w = w, tile = tile, tileH = tileH }
+end
+
+-- One tile's worth of an explored part, across or down: how much of it is picture, and the size of its file (the
+-- last tile is cut short, in a file of the next power of two)
+local function Piece(total, tile, i, count)
+    if i < count then return tile, tile end
+    local picture = total % tile
+    if picture == 0 then picture = tile end
+    local file = 16
+    while file < picture do file = file * 2 end
+    return picture, file
+end
+
+-- The parts of a zone you have explored, laid over its map as the game lays them on its own: the map's tiles alone
+-- are the blank parchment of a zone never visited. The game says which parts are yours (C_MapExplorationInfo); those
+-- it only lights under the mouse are left out. scale: ours to a point of the map's picture. Returns the pieces laid.
+function M.Explored(map, zone, scale)
+    local C = _G.C_MapExplorationInfo
+    local ok, list = Call(C and C.GetExploredMapTextures, map)
+    local n = 0
+    for _, part in ipairs(ok and type(list) == "table" and list or {}) do
+        local w, h = tonumber(ns.Plain(part.textureWidth)), tonumber(ns.Plain(part.textureHeight))
+        local x, y = tonumber(ns.Plain(part.offsetX)), tonumber(ns.Plain(part.offsetY))
+        local files = part.fileDataIDs
+        if w and h and x and y and w > 0 and h > 0 and type(files) == "table" and not ns.Yes(part.isShownByMouseOver) then
+            local across, down = math.ceil(w / zone.tile), math.ceil(h / zone.tileH)
+            for row = 1, down do
+                local ph, fileH = Piece(h, zone.tileH, row, down)
+                for col = 1, across do
+                    local pw, fileW = Piece(w, zone.tile, col, across)
+                    local file = files[(row - 1) * across + col]
+                    if file then
+                        n = n + 1
+                        local t = view.explored[n]
+                        if not t then
+                            t = view.art:CreateTexture(nil, "ARTWORK")
+                            if t.SetDrawLayer then t:SetDrawLayer("ARTWORK", 2) end     -- (over the map's tiles,
+                            view.explored[n] = t                                        -- under the flag)
+                        end
+                        t:ClearAllPoints()
+                        t:SetPoint("TOPLEFT", view.art, "TOPLEFT", (x + zone.tile * (col - 1)) * scale,
+                            -(y + zone.tileH * (row - 1)) * scale)
+                        t:SetSize(pw * scale, ph * scale)
+                        t:SetTexture(file)
+                        t:SetTexCoord(0, pw / fileW, 0, ph / fileH)
+                        t:Show()
+                    end
+                end
+            end
+        end
+    end
+    M.explored = n
+    return n
 end
 
 -- Where a quest's giver stands: the zone's map, a red flag on the giver (when the spot is known: the game's map
@@ -2055,6 +2113,7 @@ function M.DrawGiver(fw, fh)
             t:SetTexture(file)
             t:Show()
         end
+        M.Explored(map, zone, fw / zone.w)
     end
     local spot = q and q.map and q.x and q.y and true or false
     local exact = spot and not q.near
@@ -2072,8 +2131,16 @@ function M.DrawGiver(fw, fh)
         view.area:ClearAllPoints()
         view.area:SetPoint("CENTER", view.art, "TOPLEFT", q.x * fw, -q.y * fh)
         view.area:SetSize(size, size)
-        view.flagName:SetPoint("TOP", view.area, "BOTTOM", 0, 2)
+        if q.y > M.LOW then                                         -- (under it the buttons would cover it)
+            view.flagName:SetPoint("BOTTOM", view.area, "TOP", 0, -2)
+        else
+            view.flagName:SetPoint("TOP", view.area, "BOTTOM", 0, 2)
+        end
         view.flagName:SetText(q.npc and L["%s is around here"]:format(q.npc) or "")
+    end
+    if spot and q.y > M.LOW and q.x > 0.25 and q.x < 0.75 then       -- our bar of buttons off the giver
+        view.hint:ClearAllPoints()
+        view.hint:SetPoint("TOP", view.title, "BOTTOM", 0, -16)
     end
     local lost = q and not spot and q.npc and not q.item
     ShowIf(view.where, lost)
@@ -2095,7 +2162,7 @@ function M.ShowQuest(q)
     if not (q and M.Shown() and M.key and M.Q) then return false end
     local who = M.Q.Giver(q, M.quests)
     M.Q.Mark(q.mine and q or who)
-    M.Q.marked, M.focusKey = q.id, q.final or q.id
+    M.Q.marked, M.focusKey, M.shownQuest = q.id, q.final or q.id, q.id
     if not who.inside and (who.map or who.zone) then
         M.mode, M.giver = "giver", who
     else
@@ -2104,6 +2171,23 @@ function M.ShowQuest(q)
     M.Draw()
     M.Aim()
     ns.Note("dungeon quests: showing %s (%d) %s", tostring(q.title), q.id, M.mode)
+    return true
+end
+
+-- Would A on this quest take its pin off the map? When it is the one shown, not yours (yours is tracked, no pin),
+-- and the game's waypoint is on its giver
+function M.Lifts(q)
+    if not (q and not q.mine and M.Q and M.mode == "giver" and M.shownQuest == q.id) then return false end
+    return M.Q.Pinned(M.Q.Giver(q, M.quests))
+end
+
+-- A (or a click) on a quest: shown, its pin set; pressed again, the pin taken off (the game's own gamepad map gives no
+-- way to clear one)
+function M.PressQuest(q)
+    if not (M.Shown() and M.Lifts(q) and M.Q.Unpin()) then return M.ShowQuest(q) end
+    M.Draw()
+    M.Aim()
+    ns.Note("dungeon quests: pin taken off %s (%d)", tostring(q.title), q.id)
     return true
 end
 
@@ -3412,7 +3496,7 @@ M.QUEST_API = {
     C_QuestLog = { "GetQuestsOnMap", "GetNextWaypoint", "GetNextWaypointText", "GetQuestObjectives",
                    "GetQuestTagInfo", "GetLogIndexForQuestID", "GetSuggestedGroupSize", "GetQuestAdditionalHighlights" },
     C_TaskQuest = { "GetQuestsForPlayerByMapID", "GetQuestsOnMap" },
-    C_Map = { "SetUserWaypoint", "CanSetUserWaypointOnMap", "GetUserWaypoint" },
+    C_Map = { "SetUserWaypoint", "CanSetUserWaypointOnMap", "GetUserWaypoint", "ClearUserWaypoint" },
     C_SuperTrack = { "SetSuperTrackedUserWaypoint", "SetSuperTrackedQuestID" },
 }
 M.QUEST_LOG = 40               -- quests in the log looked at, at most (the debug report)

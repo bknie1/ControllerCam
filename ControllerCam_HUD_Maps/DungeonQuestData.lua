@@ -301,7 +301,7 @@ D.QUESTS = {
         { id = 7029, name = "Vyletongue Corruption", side = "Horde", level = 47, min = 41, from = "Vark Battlescar", map = 1443, x = 0.232, y = 0.702, at = "Shadowprey Village", to = "Vark Battlescar", src = "warcraft.wiki.gg" },
         { id = 7064, name = "Corruption of Earth and Seed", side = "Horde", level = 51, min = 45, from = "Selendra", map = 1443, x = 0.268, y = 0.776, to = "Selendra", src = "warcraft.wiki.gg" },
         { id = 7028, name = "Twisted Evils", level = 47, min = 41, from = "Willow", map = 1443, x = 0.62, y = 0.4, to = "Willow", src = "warcraft.wiki.gg" },
-        { id = 7067, name = "The Pariah's Instructions", level = 48, min = 39, from = "Centaur Pariah", map = 1443, x = 0.504, y = 0.866, to = "Centaur Pariah", src = "warcraft.wiki.gg" },
+        { id = 7067, name = "The Pariah's Instructions", level = 48, min = 39, from = "Centaur Pariah", map = 1443, x = 0.469, y = 0.859, near = true, to = "Centaur Pariah", src = "warcraft.wiki.gg" },
         { id = 7044, name = "Legends of Maraudon", level = 49, min = 41, from = "Cavindra", to = "Celebras the Redeemed", inside = true, src = "warcraft.wiki.gg" },
         { id = 7046, name = "The Scepter of Celebras", level = 49, min = 41, from = "Celebras the Redeemed", to = "Celebras the Redeemed", after = 7044, inside = true, src = "warcraft.wiki.gg" },
         { id = 7066, name = "Seed of Life", level = 51, min = 39, from = "Zaetar's Spirit", to = "Keeper Remulos", inside = true, src = "warcraft.wiki.gg" },

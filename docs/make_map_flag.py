@@ -1,15 +1,17 @@
-"""Draws the red flag the Dungeons window puts where a quest giver stands, and the ring it puts around the part of a
+"""Draws the red flag the Dungeons window puts where a quest giver stands, and the cloud it lays over the part of a
 zone a giver is in when only that is known (32-bit TGAs, 64 x 64 and 128 x 128) with Pillow.
 
     python docs/make_map_flag.py ControllerCam_HUD_Maps/Media
 
 A pole with a red pennant, like the flag a town guard puts on your map when you ask the way. The foot of the pole is
-the bottom middle of the picture: that is the point placed on the giver. The ring: a faint red wash inside a dashed red
-ring with a dark edge, its middle on the middle of that part of the zone.
+the bottom middle of the picture: that is the point placed on the giver. The cloud: a see-through blue glow, paler
+towards its uneven edge, its middle on the middle of that part of the zone.
 """
+import math
 import os
+import random
 import sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -37,17 +39,30 @@ out = Image.alpha_composite(foot, img).resize((64, 64), Image.LANCZOS)
 out.save(os.path.join(OUT, "flag.tga"))
 print("flag", out.size)
 
-# the ring around a part of a zone
+# the cloud over the part of a zone a giver is in: a soft blue glow, as the game shades a quest's area, with an uneven
+# edge so it reads as "somewhere in here" and not as a spot
 R = 128 * S
-ring = Image.new("RGBA", (R, R), (0, 0, 0, 0))
-g = ImageDraw.Draw(ring)
-g.ellipse([(6 * S, 6 * S), (R - 6 * S, R - 6 * S)], fill=(196, 28, 22, 46))
-g.ellipse([(6 * S, 6 * S), (R - 6 * S, R - 6 * S)], outline=(20, 12, 6, 230), width=7 * S)
-dashes = 16
-for i in range(dashes):
-    start = i * 360 / dashes
-    g.arc([(7 * S, 7 * S), (R - 7 * S, R - 7 * S)], start, start + 360 / dashes * 0.62, fill=(222, 52, 40, 255),
-          width=4 * S)
-ring = ring.filter(ImageFilter.GaussianBlur(S / 2)).resize((128, 128), Image.LANCZOS)
-ring.save(os.path.join(OUT, "area.tga"))
-print("area", ring.size)
+random.seed(7)                          # the same cloud every run
+shape = Image.new("L", (R, R), 0)
+g = ImageDraw.Draw(shape)
+
+
+def puff(x, y, r):
+    g.ellipse([(x - r, y - r), (x + r, y + r)], fill=255)
+
+
+puff(R / 2, R / 2, R * 0.29)
+for i in range(7):
+    a = i * 2 * math.pi / 7 + random.uniform(-0.2, 0.2)
+    puff(R / 2 + math.cos(a) * R * 0.22, R / 2 + math.sin(a) * R * 0.22, R * random.uniform(0.12, 0.17))
+body = shape.filter(ImageFilter.GaussianBlur(R * 0.055))
+inner = shape.filter(ImageFilter.GaussianBlur(R * 0.025))
+rim = ImageChops.subtract(inner, inner.filter(ImageFilter.MinFilter(8 * S + 1)))
+rim = rim.filter(ImageFilter.GaussianBlur(R * 0.02))
+cloud = Image.new("RGBA", (R, R), (24, 96, 255, 0))
+cloud.putalpha(body.point(lambda v: v * 125 // 255))
+edge = Image.new("RGBA", (R, R), (130, 205, 255, 0))
+edge.putalpha(rim.point(lambda v: min(v, 125)))
+cloud = Image.alpha_composite(cloud, edge).resize((128, 128), Image.LANCZOS)
+cloud.save(os.path.join(OUT, "area.tga"))
+print("area", cloud.size)

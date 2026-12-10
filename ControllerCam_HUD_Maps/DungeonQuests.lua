@@ -740,6 +740,26 @@ function Q.Mark(q)
     return true
 end
 
+-- Is the game's waypoint the one on this giver? (Read back from the game, so one set before a reload counts.) False
+-- where the game gives no way to clear it.
+function Q.Pinned(q)
+    if not (q and q.map and q.x and q.y) or type(C_Map and C_Map.ClearUserWaypoint) ~= "function" then return false end
+    local ok, point = Call(C_Map.GetUserWaypoint)
+    local at = ok and type(point) == "table" and point.position
+    if type(at) ~= "table" then return false end
+    local x, y = Num(at.x), Num(at.y)
+    return (x and y and Num(point.uiMapID) == q.map and math.abs(x - q.x) < 0.002 and math.abs(y - q.y) < 0.002)
+        or false
+end
+
+-- The waypoint taken off the map again
+function Q.Unpin()
+    if not Call(C_Map and C_Map.ClearUserWaypoint) then return false end
+    Call(C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint, false)
+    Q.marked = nil
+    return true
+end
+
 -- The quests that can be marked, in the order the log shows them
 function Q.Markable(list)
     local out = {}
