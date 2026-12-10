@@ -158,7 +158,8 @@ local LAYOUT = {
     } },
     { page = "Target, party and raid", groups = {
         { head = "Target and focus", "Target frame", "Focus frame", "Target of target", "targetCompact",
-          "targetHealthText", "targetThreat", "threatPercent", "executeGlow" },
+          "targetHealthText", "targetThreat", "threatPercent", "executeGlow",
+          "executeHunt" },
         { head = "Names and classes", "classIcons", "classNames", "lastNames", "repColors", "factionMarks", "factionStyle" },
         { head = "Effects on the target", "auras", "targetBuffs", "smartAuras", "friendDebuffs", "combo" },
         { head = "Party and raid", "group", "healerFrames", "partyCures" },

@@ -109,7 +109,9 @@ le nom d'un joueur à la couleur de sa classe sur les barres d'info et le cadre 
 L'autre faction : couleurs
 la couleur du contour et de la surbrillance sur les barres de l'autre faction : celle de la faction (Alliance bleu, Horde rouge) ou le rouge d'un ennemi, quelle que soit la faction
 Zone d’exécution sur les barres ennemies
-un ennemi à un quart de sa vie ou moins : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+un ennemi assez bas pour votre exécution (la part de vie que le sort nomme lui-même : Marteau de courroux, Exécution, Tir mortel), ou à un quart de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+Dernière phase sur votre cible
+pour une classe qui a une exécution, dès que votre cible est assez basse : un bord brûlant et tremblant là où finit sa vie, et ce qui reste bat comme un cœur affolé, plus vite à mesure qu’il s’épuise. Il s’arrête dès que la cible est soignée hors de portée, meurt ou change. Les effets discrets et « Réduire les animations » le gardent immobile
 Boucliers sur les barres de vie
 ce qu'un bouclier sur une unité absorbera encore, en bande bleu argenté depuis le bout de sa barre de vie: sur vos cadres, celui de votre cible, ceux de votre groupe et les barres de nom
 Noms des soigneurs en approche

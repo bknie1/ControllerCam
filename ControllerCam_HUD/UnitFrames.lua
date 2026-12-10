@@ -517,17 +517,43 @@ end
 ns.RegisterSetting({
     key = "executeGlow", kind = "boolean", default = true, command = "execute", section = "Frames",
     label = "Execute range on enemy bars",
-    tip = "an enemy at a quarter of its health or less: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates",
+    tip = "an enemy low enough for your execute (the share of health the spell itself names: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates",
 })
 
--- In execute range, and an enemy: what the bar shows (see ns.ExecuteState), or nil
+ns.RegisterSetting({
+    key = "executeHunt", kind = "boolean", default = true, command = "lastphase", section = "Frames",
+    label = "Last phase on your target",
+    tip = "for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. Subtle effects and Reduce animations keep it still",
+})
+
+-- In execute range, and an enemy: what the bar shows (see ns.ExecuteState), or nil; and your execute's reach
+-- (nil for a class without one: the glow then keeps to a quarter)
 function UF.Execute(unit, frac)
     if not ns.db.executeGlow then return nil end
     local ok, enemy = pcall(UnitCanAttack, "player", unit)
     if not (ok and ns.Yes(enemy)) then return nil end
     local okD, dead = pcall(UnitIsDead, unit)
     if okD and ns.Yes(dead) then return nil end
-    return ns.ExecuteState(unit, frac)
+    local at = ns.ExecuteAt()
+    return ns.ExecuteState(unit, frac, at), at
+end
+
+-- The target in your execute's reach: its bar turns frantic (Theme.lua, the last phase), and the frame snaps as
+-- it comes into reach, a short hard shake (Full effects only; the health text shakes with it, and stays read)
+local SNAP = { amp = 3, freq = 80, axis = "x", time = 0.22 }
+UF.SNAP = SNAP
+local function Execute(f, unit, frac)
+    local state, at = UF.Execute(unit, frac)
+    local hunt
+    if state and at and f.key == "target" and ns.db.executeHunt then
+        hunt = f.hunt or {}
+        f.hunt = hunt
+        local guid = ns.GUID(unit)
+        hunt.frac, hunt.at, hunt.guid = frac, at, (not ns.IsSecret(guid)) and guid or nil
+    end
+    if f.health:SetExecute(state, hunt) and ns.Effects() == "full" and ns.Impact then
+        ns.Impact:Shake(f.visual, f.button, SNAP, 1)
+    end
 end
 
 ns.RegisterSetting({
@@ -567,7 +593,7 @@ local function UpdateHealth(f, instant)
     end
     f.health:SetAbsorb(UF.Absorb(unit))                            -- a shield on it, and how much it soaks
     if f.key == "target" or f.key == "focus" then
-        f.health:SetExecute(UF.Execute(unit, frac))
+        Execute(f, unit, frac)                                     -- (and the last phase, on the target)
         if ns.Impact and ns.Impact.Bleed then ns.Impact:Bleed(f.health, unit, frac) end    -- it bleeds out
     end
     if TARGETLIKE[f.key] then

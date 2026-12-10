@@ -109,7 +109,9 @@ a player's name in their class's colour on nameplates and the target frame, also
 The other faction: colours
 the colour of the outline and the highlight on the other faction's bars: the faction's own (Alliance blue, Horde red), or the red of an enemy whichever faction it is
 Execute range on enemy bars
-an enemy at a quarter of its health or less: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+an enemy low enough for your execute (the share of health the spell itself names: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+Last phase on your target
+for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. Subtle effects and Reduce animations keep it still
 Shields on health bars
 how much a shield on a unit will soak, as a silver-blue band from the far end of its health bar: on your frames, your target's, your party's and nameplates
 Names of incoming healers

@@ -1055,6 +1055,259 @@ class ExecuteRange(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class ExecutePhase(unittest.TestCase):
+    """Your execute's reach is read from the game (the spell's own words), a table only where they name none; and
+    your target inside it turns frantic, for a class that has an execute."""
+
+    HOW = ("Hurls a hammer that strikes an enemy for 304 to 336 Holy damage. "
+           "Only usable on enemies that have 20% or less health.")
+
+    def env(self, cls="PALADIN", known=(24275,), words=None, db=None, setup=None):
+        words = {24275: self.HOW} if words is None else words
+
+        def prepare(env):
+            env.mock.units.player["class"] = cls
+            env.lua.execute("""
+                KNOWN, WORDS = {}, {}
+                IsPlayerSpell = function(id) return KNOWN[id] == true end
+                C_Spell.GetSpellDescription = function(id) return WORDS[id] end""")
+            g = env.lua.globals()
+            for id in known:
+                g.KNOWN[id] = True
+            for id, text in words.items():
+                g.WORDS[id] = text
+            if setup:
+                setup(env)
+        return Env(db=db, setup=prepare)
+
+    def hunt(self, e):
+        h = e.frames.target.health.hunt
+        return h if h and h.shown and e.ns.hunting[e.frames.target.health] else None
+
+    def health(self, e, hp):
+        e.mock.units.target.health = hp
+        e.mock.fire("UNIT_HEALTH", "target")
+        e.update(0.2)
+
+    # -- the reach --------------------------------------------------------------------------------------------
+
+    def test_a_share_is_read_from_the_spells_own_words(self):
+        share = self.env().ns.ExecuteShare
+        self.assertAlmostEqual(share(self.HOW), 0.2)
+        self.assertAlmostEqual(share("You attempt to finish the wounded target off, firing a long range attack "
+                                     "dealing 200% weapon damage. Kill Shot can only be used on enemies that "
+                                     "have 20% or less health."), 0.2)          # not the 200% weapon damage
+        self.assertAlmostEqual(share("Drains the soul of the target. If the target is at or below 25% health, "
+                                     "Drain Soul causes four times the normal damage."), 0.25)
+        self.assertAlmostEqual(share("Lance un marteau. Utilisable uniquement sur les ennemis ayant 20 % "
+                                     "de vie ou moins."), 0.2)                 # a French space before the sign
+        self.assertIsNone(share("A word of dark binding that inflicts 450 to 522 Shadow damage to the target."))
+        self.assertIsNone(share("Increases attack speed by 20% and haste by 30%."))   # two, neither about health
+        self.assertIsNone(share(None))
+
+    def test_hammer_of_wrath_works_below_a_fifth_as_its_words_say(self):
+        e = self.env()
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)
+        f = e.frames.target
+        e.target(health=220, healthMax=1000)                          # 22%: a quarter or less, but out of reach
+        self.assertFalse(f.health.exec and f.health.exec.shown)
+        self.health(e, 190)                                           # 19%: in reach
+        self.assertTrue(f.health.exec.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_words_win_over_the_table(self):
+        e = self.env(words={24275: self.HOW.replace("20%", "15%")})   # Forever's own rule, whatever Classic's
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.15)
+        e.target(health=180, healthMax=1000)
+        self.assertFalse(e.frames.target.health.exec and e.frames.target.health.exec.shown)
+
+    def test_words_not_loaded_yet_the_table_until_they_come(self):
+        e = self.env(words={})
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)                 # the table's, for now
+        self.assertIn("not loaded yet", "\n".join(e.ns.ExecuteSays().values()))
+        e.g.WORDS[24275] = self.HOW.replace("20%", "15%")
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)                 # (not asked again every frame)
+        e.update(e.ns.EXECUTE_WAIT + 0.1)
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.15)                # read once the game has them
+        self.assertIn("its description says so", "\n".join(e.ns.ExecuteSays().values()))
+
+    def test_asked_again_when_your_spells_change(self):
+        e = self.env(known=())
+        self.assertIsNone(e.ns.ExecuteAt())                           # not learned yet: a quarter, no last phase
+        e.g.KNOWN[24275] = True
+        e.mock.fire("SPELLS_CHANGED")
+        self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)
+
+    def test_an_execute_only_where_the_words_make_it_one(self):
+        e = self.env(cls="PRIEST", known=(32379,), words={32379: "A word of dark binding that inflicts 450 to 522 "
+                                                                    "Shadow damage to the target."})
+        self.assertIsNone(e.ns.ExecuteAt())                           # Shadow Word: Death, no share: not one here
+        e.target(health=240, healthMax=1000)
+        self.assertTrue(e.frames.target.health.exec.shown)            # the glow keeps to a quarter
+        self.assertIsNone(self.hunt(e))                               # and no last phase
+        w = self.env(cls="WARLOCK", known=(11675,), words={11675: "If the target is at or below 25% health, Drain "
+                                                                  "Soul causes four times the normal damage."})
+        self.assertAlmostEqual(w.ns.ExecuteAt(), 0.25)
+
+    # -- the last phase ---------------------------------------------------------------------------------------
+
+    def test_the_target_in_reach_turns_frantic(self):
+        e = self.env()
+        f = e.frames.target
+        text_at = [tuple(str(v) for v in p.values()) for p in f.text.points.values()]
+        e.target(health=500, healthMax=1000, guid="wolf")
+        self.assertIsNone(self.hunt(e))                               # healthy: nothing
+        e.target(health=190, healthMax=1000, guid="wolf")             # in reach
+        h = self.hunt(e)
+        self.assertIsNotNone(h)
+        self.assertTrue(e.ns.Impact.IsShaking(e.ns.Impact, f.visual))  # it snaps as it comes into reach
+        slow = h.k
+        heart, edge = [], []
+        for _ in range(30):
+            e.update(0.03, 0.03)
+            heart.append(h.heart.alpha)
+            edge.append((h.edge.points[1][4], h.edge.points[1][5]))
+        self.assertGreater(max(heart) - min(heart), 0.3)              # the sliver throbs
+        self.assertGreater(len(set(edge)), 3)                         # the edge trembles,
+        self.assertTrue(all(abs(x) <= e.ns.HUNT.shake and abs(y) <= e.ns.HUNT.shake for x, y in edge))   # a little
+        self.assertTrue(e.same(h.edge.points[1][2], f.health.fill.GetStatusBarTexture(f.health.fill)))  # where health ends
+        self.assertTrue(e.same(h.parent, f.health.exec))              # inside the glow (the game's answer shows it)
+        self.health(e, 30)
+        self.assertGreater(h.k, slow)                                 # a racing heart on its last sliver
+        self.assertEqual([tuple(str(v) for v in p.values()) for p in f.text.points.values()], text_at)   # the number never moves
+        self.assertLess(h.level, f.textHolder.level)                  # and is drawn over all of it
+        self.assertEqual(e.errors(), [])
+
+    def test_it_stops_the_moment_the_target_is_out_of_reach_dead_or_another(self):
+        e = self.env()
+        e.target(health=150, healthMax=1000, guid="wolf")
+        self.assertIsNotNone(self.hunt(e))
+        self.health(e, 300)                                           # healed out of reach
+        self.assertIsNone(self.hunt(e))
+        self.assertFalse(e.frames.target.health.hunt.shown)
+        self.health(e, 100)
+        self.assertIsNotNone(self.hunt(e))
+        e.mock.units.target.dead = True                               # dead
+        self.health(e, 0)
+        self.assertIsNone(self.hunt(e))
+        e.target(health=100, healthMax=1000, guid="bear")             # another, in reach: its own snap
+        begun = e.ns.huntsBegun
+        e.target(health=100, healthMax=1000, guid="boar")
+        self.assertEqual(e.ns.huntsBegun, begun + 1)
+        e.target(health=100, healthMax=1000, attackable=False, reaction=5)   # a friend low on health: not this
+        self.assertIsNone(self.hunt(e))
+        self.assertEqual(len(list(e.ns.hunting.keys())), 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_only_a_class_with_an_execute(self):
+        e = self.env(cls="MAGE", known=())
+        e.target(health=100, healthMax=1000)
+        self.assertTrue(e.frames.target.health.exec.shown)            # the glow, at a quarter
+        self.assertIsNone(self.hunt(e))                               # no last phase
+        h = Env()                                                     # a hunter who has no Kill Shot (yet)
+        h.target(health=100, healthMax=1000)
+        self.assertIsNone(h.frames.target.health.hunt)
+
+    def test_quiet_with_reduce_animations_and_subtle_effects(self):
+        for db in ("{ v = 10, reduceMotion = true }", "{ v = 10, effects = 2 }"):
+            e = self.env(db=db)
+            e.target(health=150, healthMax=1000)
+            h = self.hunt(e)
+            self.assertIsNotNone(h, db)                               # still there, to read at a glance,
+            self.assertFalse(e.ns.Impact.IsShaking(e.ns.Impact, e.frames.target.visual), db)   # no snap,
+            heart, edge = set(), set()
+            for _ in range(20):
+                e.update(0.03, 0.03)
+                heart.add(round(h.heart.alpha, 3))
+                edge.add((h.edge.points[1][4], h.edge.points[1][5]))
+            self.assertEqual(len(heart), 1, db)                       # a heart that holds steady
+            self.assertEqual(edge, {(0, 0)}, db)                      # an edge that stands still
+
+    def test_classic_and_none_and_its_switches(self):
+        for db in ("{ v = 10, effects = 3 }", "{ v = 10, effects = 4 }"):
+            e = self.env(db=db)
+            e.target(health=150, healthMax=1000)
+            self.assertTrue(e.frames.target.health.exec.shown, db)    # the beat from before
+            self.assertIsNone(self.hunt(e), db)                       # and nothing more
+        e = self.env()
+        e.target(health=150, healthMax=1000)
+        self.assertIsNotNone(self.hunt(e))
+        e.cmd("lastphase off")
+        self.assertIsNone(self.hunt(e))
+        self.assertTrue(e.frames.target.health.exec.shown)            # the glow stays
+        e.cmd("lastphase on")
+        self.assertIsNotNone(self.hunt(e))
+        e.cmd("execute off")
+        self.assertIsNone(self.hunt(e))                               # nothing at all
+        self.assertFalse(e.frames.target.health.exec.shown)
+        e.db.effects = 1
+        e.cmd("execute on")
+        e.db.effects = 3                                              # switched to Classic while it runs: it goes
+        e.update(0.1)
+        self.assertIsNone(self.hunt(e))
+        self.assertEqual(e.errors(), [])
+
+    def test_not_on_the_focus_frame_nor_nameplates(self):
+        e = self.env()
+        e.mock.setUnit("focus", e.lua.table(name="Gnoll", level=33, health=100, healthMax=1000, attackable=True,
+                                            reaction=2))
+        self.assertTrue(e.frames.focus.health.exec.shown)             # the focus: the glow, as before
+        self.assertIsNone(e.frames.focus.health.hunt)                 # the last phase is the target's alone
+        plate = e.mock.addPlate("nameplate1", e.lua.table(name="Kobold", level=33, health=10, healthMax=100,
+                                                         attackable=True, reaction=2))
+        o = e.ns.Nameplates.byPlate[plate]
+        self.assertTrue(o.health.exec.shown)                          # the glow, as before
+        self.assertIsNone(o.health.hunt)
+
+    def test_cheap_each_frame(self):
+        e = self.env()
+        e.target(health=150, healthMax=1000)
+        h = self.hunt(e)
+        count = e.lua.eval("""function(t)
+            local n, old = 0, t.SetPoint
+            t.SetPoint = function(...) n = n + 1; return old(...) end
+            return function() return n end
+        end""")(h.edge)
+        e.update(1, 1 / 60)
+        self.assertLessEqual(count(), 1 / e.ns.HUNT.every + 2)        # the edge moves some 22 times a second, not 60
+
+    def test_where_the_game_keeps_health_secret(self):
+        def curve(env):
+            env.lua.execute("""
+                C_CurveUtil = C_CurveUtil or {}
+                C_CurveUtil.CreateCurve = function()
+                    local c = { points = {} }
+                    function c:AddPoint(x, y) self.points[#self.points + 1] = { x, y } end
+                    return c
+                end
+                local real = UnitHealthPercent
+                UnitHealthPercent = function(unit, predicted, curve)
+                    local p = real(unit)
+                    if curve and curve.points then return p <= curve.points[2][1] and 1 or 0 end
+                    return p
+                end""")
+        e = self.env(setup=curve)
+        e.target(health=e.mock.secret(), healthMax=e.mock.secret(), pct=0.15)
+        f = e.frames.target
+        self.assertEqual(f.health.exec.alpha, 1)                      # the game says: in reach
+        h = self.hunt(e)
+        self.assertIsNotNone(h)
+        self.assertAlmostEqual(h.k, 0.5)                              # how far in cannot be read: a middle pace
+        self.assertFalse(e.ns.Impact.IsShaking(e.ns.Impact, f.visual))   # no snap on what it cannot see
+        e.mock.units.target.pct = 0.22
+        e.mock.fire("UNIT_HEALTH", "target")
+        self.assertEqual(f.health.exec.alpha, 0)                      # out of a fifth: hidden with the glow
+        self.assertEqual(e.errors(), [])
+
+    def test_the_debug_report_says_where_the_reach_came_from(self):
+        e = self.env(db="{ v = 10, debug = true }")
+        e.update(7)
+        lines = "\n".join(e.db.debugReport.login.execute.values())
+        self.assertIn("class PALADIN: execute range below 20%", lines)
+        self.assertIn("its description says so", lines)
+        self.assertIn("Only usable on enemies that have 20% or less health.", lines)
+
+
 class Target(unittest.TestCase):
     def test_its_mana_under_its_health(self):
         e = Env()

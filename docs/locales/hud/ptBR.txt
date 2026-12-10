@@ -109,7 +109,9 @@ o nome de um jogador na cor da sua classe nas placas de nome e no quadro do alvo
 A outra facção: cores
 a cor do contorno e do destaque nas barras da outra facção: a da facção (Aliança azul, Horda vermelho) ou o vermelho de um inimigo, seja qual for a facção
 Faixa de execução nas barras inimigas
-um inimigo com um quarto da vida ou menos: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+um inimigo baixo o bastante para a sua execução (a parte da vida que o próprio feitiço indica: Martelo da Ira, Executar, Tiro Mortal), ou com um quarto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+Última fase no seu alvo
+para uma classe com execução, assim que o alvo estiver baixo o bastante: uma borda ardente e trêmula onde a vida termina, e o que resta pulsa como um coração acelerado, mais rápido conforme se esgota. Para no momento em que o alvo é curado para fora do alcance, morre ou muda. Os efeitos sutis e "Reduzir animações" o deixam parado
 Escudos nas barras de vida
 quanto um escudo numa unidade ainda vai absorver, como uma faixa azul-prateada a partir do fim da barra de vida: nos seus quadros, no do alvo, nos do grupo e nas placas de nome
 Nomes dos curandeiros a caminho

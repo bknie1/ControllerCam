@@ -109,7 +109,9 @@ der Name eines Spielers in seiner Klassenfarbe auf Namensplaketten und im Zielra
 Die andere Fraktion: Farben
 die Farbe des Rahmens und der Hervorhebung auf den Leisten der anderen Fraktion: die eigene der Fraktion (Allianz blau, Horde rot) oder das Rot eines Feindes, gleich welcher Fraktion
 Hinrichtungsbereich auf feindlichen Leisten
-ein Feind bei einem Viertel seiner Gesundheit oder weniger: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten
+ein Feind, der tief genug für deine Hinrichtung ist (der Gesundheitsanteil, den der Zauber selbst nennt: Hammer des Zorns, Hinrichten, Tödlicher Schuss), oder bei einem Viertel seiner Gesundheit für eine Klasse ohne eine: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten
+Letzte Phase auf deinem Ziel
+für eine Klasse mit Hinrichtung, sobald dein Ziel tief genug dafür ist: eine heiße, zitternde Kante, wo seine Gesundheit endet, und der Rest pocht wie ein rasendes Herz, schneller, je weniger übrig ist. Es endet in dem Moment, in dem das Ziel aus der Reichweite geheilt wird, stirbt oder wechselt. Dezente Effekte und „Animationen reduzieren“ halten es still
 Schilde auf Gesundheitsleisten
 wie viel ein Schild auf einer Einheit noch abfängt, als silberblaues Band vom fernen Ende ihrer Gesundheitsleiste: auf deinen Rahmen, dem deines Ziels, deiner Gruppe und auf Namensplaketten
 Namen eingehender Heiler

@@ -109,7 +109,9 @@ el nombre de un jugador en el color de su clase en las placas de nombre y en el 
 La otra facción: colores
 el color del contorno y del resaltado en las barras de la otra facción: el de la facción (Alianza azul, Horda rojo) o el rojo de un enemigo, sea cual sea la facción
 Rango de ejecución en barras enemigas
-un enemigo con un cuarto de su salud o menos: su barra de salud late en rojo, con un brillo alrededor que palpita como un pulso, en los marcos de objetivo y foco y en las placas de nombre
+un enemigo lo bastante bajo para tu ejecución (la parte de salud que nombra el propio hechizo: Martillo de cólera, Ejecutar, Disparo mortal), o con un cuarto de su salud para una clase sin ninguna: su barra de salud late en rojo, con un brillo alrededor que palpita como un pulso, en los marcos de objetivo y foco y en las placas de nombre
+Última fase en tu objetivo
+para una clase con ejecución, en cuanto tu objetivo está lo bastante bajo: un borde ardiente y tembloroso donde acaba su salud, y lo que queda late como un corazón desbocado, más rápido cuanto menos queda. Se detiene en el momento en que el objetivo se cura fuera de alcance, muere o cambia. Los efectos sutiles y «Reducir animaciones» lo dejan quieto
 Escudos en las barras de salud
 cuánto absorberá un escudo en una unidad, como una franja azul plateada desde el extremo de su barra de salud: en tus marcos, el de tu objetivo, los de tu grupo y las placas de nombre
 Nombres de sanadores entrantes
