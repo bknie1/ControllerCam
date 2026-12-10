@@ -636,6 +636,9 @@ o seu HUD e o deles trocam mensagens silenciosas para jogos e notícias de miss�
 as mensagens silenciosas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
 Mostrar-se à sua guilda no mapa
 ligado, os membros da sua guilda que também o ligaram veem você no mapa-múndi como um pequeno triângulo, e você os vê; nunca dentro de uma masmorra, uma raide ou um campo de batalha, e nada mais é enviado depois de desligado
+%s tem uma atualização disponível!
+Avisar quando houver uma atualização
+o jogo não dá internet aos addons, então o seu HUD só fica sabendo de uma versão mais nova pelos HUDs de outros jogadores do seu grupo ou guilda; quando isso acontece, uma linha no chat avisa, e depois uma vez a cada login até você atualizar
 feito
 %s concluída
 Terminando %s.

@@ -501,8 +501,8 @@ function M.HelloBody()
     local list = {}
     for game, v in pairs(M.games) do list[#list + 1] = game .. "=" .. v end
     table.sort(list)
-    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("ControllerCam_HUD", "Version")
-    return (type(version) == "string" and version or "?") .. ";" .. table.concat(list, ",")
+    local version = ns.Update and ns.Update.Mine()
+    return (version or "?") .. ";" .. table.concat(list, ",")
 end
 
 -- body "1.6.17;derby=1,flight=1" (and "?" for an answer wanted)
@@ -512,6 +512,7 @@ M.Listen("hi", function(body, sender, channel)
     for game, v in (games or ""):gmatch("([%w_]+)=(%d+)") do p.games[game] = tonumber(v) end
     local new = not M.peers[sender]
     M.peers[sender] = p
+    if ns.Update then ns.Update.Heard(version, sender, channel) end    -- a newer HUD than yours: one line in chat
     -- someone new in your group: they are answered, once, so both HUDs know each other (never in the guild)
     if new and (channel == "PARTY" or channel == "RAID") and not M.answered then
         M.answered = true
@@ -637,6 +638,10 @@ function M.Describe()
     end
     table.sort(peers)
     out[#out + 1] = "HUDs heard: " .. (#peers > 0 and table.concat(peers, "; ") or "none")
+    if ns.Update then
+        out[#out + 1] = ("your HUD %s; newer heard: %s%s"):format(ns.Update.Mine() or "?", tostring(ns.db and ns.db.newerHUD or "none"),
+            ns.Update.heardFrom and (" (from " .. ns.Update.heardFrom .. ")") or "")
+    end
     if M.newer then out[#out + 1] = ("a newer HUD's messages (version %d) from %s"):format(M.newer.version, M.newer.from) end
     for _, line in ipairs(M.pongs or {}) do out[#out + 1] = "ping: " .. line end
     for _, line in ipairs(M.log) do out[#out + 1] = line end

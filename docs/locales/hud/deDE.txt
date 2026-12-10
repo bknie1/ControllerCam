@@ -636,6 +636,9 @@ Euer HUD und ihres tauschen stille Nachrichten für Spiele und Questneuigkeiten 
 die stillen Nachrichten zwischen HUDs: was gesendet und gehört wurde, und ein Test mit einem anderen Spieler
 Zeig dich deiner Gilde auf der Karte
 an: Gildenmitglieder, die es auch anhaben, sehen dich auf ihrer Weltkarte als kleines Dreieck, und du siehst sie; nie in einem Dungeon, einem Schlachtzug oder einem Schlachtfeld, und sobald es aus ist, geht nichts mehr hinaus
+Für %s gibt es ein Update!
+Melden, wenn ein Update verfügbar ist
+das Spiel gibt Addons kein Internet, also erfährt Euer HUD von einer neueren Version nur durch die HUDs anderer Spieler in Eurer Gruppe oder Gilde; wenn es so weit ist, sagt eine Zeile im Chat Bescheid, danach einmal bei jedem Login, bis Ihr aktualisiert
 erledigt
 %s abgeschlossen
 Schließe %s ab.

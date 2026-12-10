@@ -636,6 +636,9 @@ votre HUD et le leur s'échangent des messages discrets pour les jeux et les nou
 les messages discrets entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
 Te montrer à ta guilde sur la carte
 activé, les membres de ta guilde qui l'ont activé aussi te voient sur leur carte du monde sous la forme d'un petit triangle, et tu les vois ; jamais dans un donjon, un raid ou un champ de bataille, et plus rien n'est envoyé une fois désactivé
+Une mise à jour de %s est disponible !
+Signaler quand une mise à jour est disponible
+le jeu ne donne pas internet aux addons, donc votre HUD n'apprend l'existence d'une version plus récente que par les HUD des autres joueurs de votre groupe ou de votre guilde ; quand c'est le cas, une ligne dans la discussion le dit, puis une fois à chaque connexion jusqu'à ce que vous mettiez à jour
 fait
 %s terminée
 Je termine %s.

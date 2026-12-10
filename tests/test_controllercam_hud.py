@@ -40046,6 +40046,107 @@ class Comm(unittest.TestCase):
         self.assertTrue(any("SendAddonMessage yes" in l for l in report["messages"].values()))
 
 
+class UpdateNotice(unittest.TestCase):
+    """Update.lua: other players' HUDs say their version in their hello; one above yours is kept, and one line in
+    chat says an update is available, once a session (at login too, until you have it). Nothing more is sent."""
+
+    LINE = "ControllerCam HUD has an update available!"
+
+    def make(self, mine="1.6.19", ignored=(), old_api=False, **kw):
+        def setup(e):
+            e.lua.eval("""function(v, ignored, old)
+                local function get(name, field)
+                    if name == "ControllerCam_HUD" and field == "Version" then return v end
+                end
+                if old then GetAddOnMetadata = get else C_AddOns = C_AddOns or {}; C_AddOns.GetAddOnMetadata = get end
+                C_FriendList = C_FriendList or {}
+                C_FriendList.IsIgnored = function(name) return ignored[name] == true end
+            end""")(mine, e.lua.table(**{n: True for n in ignored}), old_api)
+        return Comm().make(guild=True, setup=setup, **kw)
+
+    def said(self, e):
+        return [plain(t) for t in e.mock.printed.values() if "update available" in plain(t)]
+
+    def hello(self, e, version, who="Kel-Forever", channel="GUILD"):
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^%s;derby=1" % version, channel, who)
+
+    def test_versions_compare_part_by_part_as_numbers(self):
+        e = self.make()
+        U = e.ns.Update
+        self.assertEqual(U.Compare("1.6.20", "1.6.19"), 1)
+        self.assertEqual(U.Compare("1.6.9", "1.6.10"), -1)                  # numbers, not letters
+        self.assertEqual(U.Compare("2.0", "1.99.99"), 1)
+        self.assertEqual(U.Compare("1.6", "1.6.0"), 0)
+        for junk in ("", "?", "1..2", "1.6.", ".1", "1.6.19|cffff0000", "v1.6", "1.2.3.4.5.6.7", "1234567.0"):
+            self.assertIsNone(U.Parse(junk), junk)
+        self.assertIsNone(U.Compare("x", "1.0"))
+
+    def test_a_newer_hud_is_said_once_and_nothing_more_is_sent(self):
+        e = self.make()
+        self.assertTrue(e.C.HelloBody().startswith("1.6.19;"))             # the version your hello carries
+        before = len(e.mock.addonSent)
+        self.hello(e, "1.6.18")                                            # older, and the same: nothing
+        self.hello(e, "1.6.19", "Ash-Forever")
+        self.assertEqual(self.said(e), [])
+        self.hello(e, "1.6.20", "Remy-Forever")
+        self.assertEqual(self.said(e), [self.LINE])                        # no version, no name, no link
+        self.assertEqual(e.db.newerHUD, "1.6.20")
+        self.hello(e, "1.7.0", "Tam-Forever")                              # once a session, but the newest is kept
+        self.hello(e, "1.6.21", "Ula-Forever")
+        e.mock.advance(30)
+        self.assertEqual(self.said(e), [self.LINE])
+        self.assertEqual(e.db.newerHUD, "1.7.0")
+        sent = list(e.mock.addonSent.values())[before:]                    # only what went before: your hello, your
+        self.assertEqual({m.text.split("^")[1] for m in sent} - {"hi", "at"}, set())   # place on the guild map
+        self.assertFalse(any(m.kind == "WHISPER" for m in sent))
+        self.assertIn("newer heard: 1.7.0 (from Tam)", "\n".join(e.C.Describe().values()))
+        self.assertEqual(e.errors(), [])
+
+    def test_an_ignored_player_is_not_listened_to(self):
+        e = self.make(ignored=("Kel",))
+        self.hello(e, "9.9.9")
+        self.assertEqual(self.said(e), [])
+        self.assertIsNone(e.db.newerHUD)
+        self.hello(e, "1.6.20", "Remy-Forever")
+        self.assertEqual(self.said(e), [self.LINE])
+
+    def test_said_at_login_until_you_have_it(self):
+        e = self.make(db="{ newerHUD = '1.6.20' }")
+        self.assertEqual(self.said(e), [])                                 # not lost among the login lines
+        e.mock.advance(e.ns.Update.LOGIN_WAIT + 1)
+        self.assertEqual(self.said(e), [self.LINE])
+        self.hello(e, "1.6.21")
+        self.assertEqual(self.said(e), [self.LINE])
+        e = self.make(mine="1.6.20", db="{ newerHUD = '1.6.20' }")        # updated: forgotten
+        e.mock.advance(30)
+        self.assertEqual(self.said(e), [])
+        self.assertIsNone(e.db.newerHUD)
+        e = self.make(db="{ newerHUD = '|cffff0000x' }")                  # not a version: forgotten
+        e.mock.advance(30)
+        self.assertEqual(self.said(e), [])
+        self.assertIsNone(e.db.newerHUD)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_older_way_to_read_the_toc_too(self):
+        e = self.make(old_api=True)
+        self.assertEqual(e.ns.Update.Mine(), "1.6.19")
+        self.hello(e, "1.6.20")
+        self.assertEqual(self.said(e), [self.LINE])
+
+    def test_an_option_turns_it_off(self):
+        e = self.make(db="{ newerHUD = '1.6.20' }")
+        place = e.ns.OptionsLook.PlaceOf(next(d for d in e.ns.settings.values() if d.key == "updateNotice"))
+        self.assertEqual((place.page, place.group.head), ("Chat and messages", "Channels"))
+        self.assertTrue(e.db.updateNotice)
+        e.cmd("updatenotice off")
+        e.mock.advance(30)
+        self.hello(e, "1.6.21")
+        self.assertEqual(self.said(e), [])
+        e.cmd("updatenotice on")
+        self.hello(e, "1.6.22")
+        self.assertEqual(self.said(e), [self.LINE])
+
+
 class GuildPlay(unittest.TestCase):
     """Games with the guild, each on by default and each with its own off switch: the fishing board, the flight
     game's board and places on the world map. Only the guild hears them, nothing is sent or read once left, and a

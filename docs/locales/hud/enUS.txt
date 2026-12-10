@@ -636,6 +636,9 @@ your HUD and theirs pass quiet messages for games and quest news (never seen in 
 the quiet messages between HUDs: what was sent and heard, and a test with another player
 Show yourself to your guild on the map
 on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off
+%s has an update available!
+Say when an update is available
+the game gives addons no internet, so your HUD learns of a newer version only from other players' HUDs in your group or guild; when it does, one line in chat says so, then once at each login until you update
 done
 %s completed
 Finishing up %s.
