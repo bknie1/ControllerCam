@@ -86,6 +86,11 @@ S.ClassVoice("HUNTER", {
             "A long road is good for scouting. The eyes never stop counting what moves.",
             "The quiver rattles at a canter. Every hunter must hate that noise.",
             "Riding past good hunting ground without stopping is harder than it sounds.",
+            "The pet trots alongside and stops at every smell. The mount is patient about it. I am less so.",
+            "Tracks cross the road here, a deer and something following it. The something was in no hurry.",
+            "The bow rides across my back, unstrung for the road. Stringing it takes a breath. Out here that breath is worth keeping in hand.",
+            "The birds go quiet ahead. A hawk, or people. Either way my eyes go to the trees.",
+            "A good hunter can live off the land. A tired hunter buys bread at the next inn and is glad of it.",
         },
         pet = {
             "The beast comes back as if no time has passed and sniffs every pocket for food.",

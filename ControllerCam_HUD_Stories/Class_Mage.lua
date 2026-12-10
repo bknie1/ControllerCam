@@ -77,6 +77,11 @@ S.ClassVoice("MAGE", {
             "Farmers in the fields stop and stare at the robes. What do they think is in the saddlebags?",
             "The mount does not trust anyone who smells of frost. Fair enough.",
             "Hours of road and nothing to study but the clouds. The mind seems to like it.",
+            "Teleporting home is quick. Going anywhere else still takes a mount and an afternoon. The masters never mention that part.",
+            "Conjured water tastes of nothing at all. After a day on the road, nothing is exactly right.",
+            "Reading in the saddle works at a walk and is foolish at a canter. Two spoiled pages taught me that.",
+            "The wind keeps trying to throw the robes over the mount's head. Whoever cut these robes never sat on anything that moved.",
+            "A spell to warm the hands would be easy. Using it for that feels like cheating, so the hands stay cold.",
         },
         hard = {
             "The hands are still cold from the last working. They will warm up. They always do, in the end.",

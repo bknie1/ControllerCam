@@ -105,6 +105,11 @@ S.ClassVoice("SHAMAN", {
             "Somewhere under the hooves the earth is moving slowly, always. A shaman learns to feel it through boots, then saddle.",
             "Storm clouds over the hills. They are worth a greeting, at least, before they arrive.",
             "Some stretches of this road feel wrong, the spirits pulled thin. Something happened here, and the land remembers it.",
+            "The earth under the road has been tramped flat and quiet. The spirits are still down there, asleep under the ruts.",
+            "Wind on the left, sun overhead, water close by from the smell. The elements keep company on a long road for anyone who listens.",
+            "The totems clack together in the pack at every step. They were not made to travel like spoons in a drawer, and they sound it.",
+            "A storm builds over the hills and something in the chest answers it. The teachers said it would. They were vague about what to do next.",
+            "Calming the mount with a word was among the first things the teachers promised. Nobody told the mount.",
         },
     },
 

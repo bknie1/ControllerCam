@@ -172,6 +172,12 @@ S.Voice("Gnome", {
             "On foot, distance is steps. In the saddle it is hours. In Tinker Town it was stops on the tram. Which is the honest measure?",
             "The animal's ears turn towards each sound well before the rider hears it. Could anyone build an instrument half as good?",
             "Rain on the road, and every joint of the saddle creaks a different note. A tinker could tune it. A rider just gets wet.",
+            "Gnomeregan is behind us, under the snow and full of troggs. Every mile of road puts it further back. It never feels further.",
+            "Two days of riding at three meals a day comes to six. Seven have been eaten. The error is in the rider.",
+            "A mechanostrider keeps upright on any road with a gyroscope. An animal does the same with nothing but good sense, which is rather humbling.",
+            "The bigger folk on this road are friendly enough, though they do keep checking whether the gnome has fallen off.",
+            "Somewhere in the pack a gear rattles at the trot and goes quiet at the canter. Finding it means unpacking everything, so the canter it is.",
+            "Wind on the goggles, sun on the lenses. Gnomes ought to get out from underground more often. Most of us have now, rather suddenly.",
         },
         flight = {
             "From this height a town is a diagram. Roads in, roads out, a square in the middle. Does every people draw the same one?",

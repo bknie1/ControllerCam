@@ -84,6 +84,11 @@ S.ClassVoice("WARLOCK", {
             "Every village along this road would bar its doors if it knew. Wave, and ride on.",
             "The teachers can call a steed out of the dark and ride it anywhere. Would it be wise to own one? Probably not. Still.",
             "Sun on the road, dust, a lark somewhere overhead. It is easy to forget, for a mile or two.",
+            "The imp complains about the pace whether it is fast or slow. It has opinions about the saddlebags too.",
+            "The road is quiet, and in the quiet the thing at the edge of every thought is easier to hear. Riding helps, a little.",
+            "Travellers give a warlock a wide berth, which leaves more road. There are worse bargains.",
+            "The shards rattle in the bag like dice. Every one of them was somebody, or something. Better not to dwell on it at the trot.",
+            "The mount was skittish for a week, then decided that whatever follows us is none of its business. A sensible animal.",
         },
         hard = {
             "In the worst of it something offered to help. Turning it down took longer than the fight did.",

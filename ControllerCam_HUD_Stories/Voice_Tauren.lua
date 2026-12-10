@@ -172,6 +172,12 @@ S.Voice("Tauren", {
             "Peacebloom on the verge again. The Earth Mother plants it along every road, as if she expects quarrels on all of them.",
             "A traveller going the other way nodded and rode on. On the plains a nod is a whole conversation. Is it here?",
             "The plains taught patience. Hills teach something else, that there is always another one behind. What is that lesson called?",
+            "Kodo walk at the pace of a song. A faster mount leaves the song behind, and the singer has to hum to catch up.",
+            "The wind brings the smell of rain from a long way off. It will arrive when it arrives, and so will I.",
+            "Grandmother tied a feather to my saddle for the road. It has been rained on, lost in the grass and found again, and it still holds.",
+            "The stablehands always pick the broadest beast in the yard for a tauren rider. The beast never looks pleased about it.",
+            "The Earth Mother made the land and left the roads to us. We have been slow about it, and she has never hurried us.",
+            "Low clouds over the hills ahead, grey as old ash. The elders would sit down and wait for them to pass. I ride on, and get wet.",
         },
         flight = {
             "From up here no border shows. Who decided where one land stops and the next begins?",

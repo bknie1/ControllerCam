@@ -85,6 +85,11 @@ S.ClassVoice("DRUID", {
             "The mount's ears turn towards every bird. Is that what it is like to listen properly all the time?",
             "A druid on a road still counts the trees. Old habit, or the craft?",
             "Fields on one side, woods on the other. The fields were woods once, and the woods remember.",
+            "Travel form would be quicker over open ground. Riding is slower, and it lets the mount feel useful.",
+            "Rabbits sit up and crows lean down to look. Animals know a druid before a word is said. The mount, oddly, does not care.",
+            "Sitting on an animal is strange for someone who has been one. An apology now and then seems only fair.",
+            "The Dream is said to hold a road like this one, greener and quieter. It would be good to ride both side by side one day.",
+            "Grass crushed flat along the verge, and a little further on, springing back. Everything beside a road heals, given a week without wheels.",
         },
         hard = {
             "Too close. The body wanted to run and the craft wanted to stay. The craft won, this time.",

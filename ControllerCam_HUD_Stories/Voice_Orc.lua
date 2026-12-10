@@ -173,6 +173,12 @@ S.Voice("Orc", {
             "Every post along the way asks for news. A rider carries more than a pack, it seems, whether or not anyone gave them a message.",
             "Hours with the hands on the reins and the axe on the back. Is that peace, or only a long road between two fights?",
             "The old Horde measured roads in days of hunger. These days a road is measured in inns. What does that say of the people on it?",
+            "The wolf-handlers say a mount never forgets a cruel rider. This one gets the last of the jerky every night, to be safe.",
+            "The camps were all fences and guards. Out here there is no wall in any direction, and some days it still feels strange to ride without one.",
+            { "A grunt from Orgrimmar passes going the other way and raises a fist. It is a small thing to be given, out here, and it stays with me for a mile.", lands = "Kalimdor" },
+            "The saddle creaks, the axe knocks against the pack, and the mount blows through its nose. It makes a good noise to travel inside.",
+            "Thrall wants the Horde to farm as well as fight. Riding past a field this green, I can see why he thinks it worth the trouble.",
+            "Sun on my back, dust in my throat, and nobody asking anything of me until the next post. An orc could get used to this.",
         },
         flight = {
             "From up here a war would look like ants quarrelling over a crumb. Is that how the spirits of the air see all of it?",

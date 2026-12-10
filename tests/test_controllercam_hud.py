@@ -34521,6 +34521,30 @@ class Stories(unittest.TestCase):
             self.assertIn(S.Line("thought", "ride"), durotar)
         self.assertEqual(e.errors(), [])
 
+    def test_a_road_thought_waits_for_the_rest_across_reloads_and_lands(self):
+        e = self.env()
+        S = e.ns.Stories
+        S.random = lambda: 0.0
+        e.g.MAP = 1420                                                # Tirisfal
+        home = self.lines(S.Pool("thought", "ride"))
+        had = [S.Line("thought", "ride") for _ in range(3)]
+        S.pools = e.lua.table()                                       # a reload: the pools are worked out again,
+        e.ns.Commentary.bags = e.lua.table()                          # the commentary's bags are empty
+        e.g.MAP = 1411                                                # and then a ride into Durotar
+        durotar = self.lines(S.Pool("thought", "ride"))
+        fresh = [line for line in durotar if line not in had]
+        got = [S.Line("thought", "ride") for _ in range(len(fresh))]
+        self.assertEqual(sorted(got), sorted(fresh))                  # each of the rest once before any again
+        e.g.MAP = 1420
+        rest = [line for line in home if line not in had and line not in got]
+        picked = [S.Line("thought", "ride") for _ in rest]
+        self.assertEqual(sorted(picked), sorted(rest))
+        last = picked[-1] if picked else got[-1]
+        again = S.Line("thought", "ride")                             # all had in Tirisfal: round again,
+        self.assertIn(again, home)
+        self.assertNotEqual(again, last)                              # never the one just had
+        self.assertEqual(e.errors(), [])
+
     def test_by_the_camp_fire_a_word_on_the_day_or_a_short_tale(self):
         e = self.env()
         S, G, CF = e.ns.Stories, e.ns.Stage, e.ns.Campfire

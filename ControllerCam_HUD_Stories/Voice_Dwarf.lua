@@ -173,6 +173,12 @@ S.Voice("Dwarf", {
             "A ram eats anything; this beast turns its nose up at half the verge. Good breeding, or only spoiled?",
             "Tavern sign ahead. Is it honest to plan a whole afternoon's riding round one mug of ale?",
             "Wheels have worn grooves into the bare rock here. How many carts does it take for stone to give way to wood?",
+            "Ironforge's halls echo, so a dwarf grows up talking loud. Out here the voice goes off over the fields and never comes back.",
+            "Dust in the beard, and somewhere in there the remains of lunch. A dwarf on the road carries a small pantry about the face.",
+            "Mountaineers count a road by its climbs, not its miles. By that reckoning this one has hardly started.",
+            "Ram saddles have a horn to grab on steep ground. This one has none, so the hands go to the mane and the beast puts up with it.",
+            "Thunder in the hills ahead, or blasting from a dig. A dwarf likes to know which before riding into it.",
+            "The Explorers' League prints maps that stop where nobody has bothered to walk. Riding off the edge of one is the best part of any day.",
         },
         flight = {
             "From up here you can see how the ridges run. Would a prospector ever come down again, given a view like this?",

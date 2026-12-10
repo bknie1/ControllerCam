@@ -173,6 +173,12 @@ S.Voice("HighOrder", {
             { "Directions here come by landmarks. Past the old mill, left at the burnt barn. What do they tell people once the barn is rebuilt?", lands = "Eastern" },
             "Rain, and the animal plods on regardless. It does not seem to think the weather is about it. Perhaps that is the wiser view.",
             "A signpost with one arm snapped off. Everyone here knows where it pointed. Only travellers need it, and travellers do not mend signposts.",
+            "The animal stops at every patch of clover and I have stopped objecting. Some arguments are lost at the outset.",
+            { "I have begun counting the people who wave. The sample is small, but the farm country is well ahead.", lands = "Farms" },
+            "Mud to the fetlocks. Whoever planned this road did not plan for rain. That was an error, and it is still being paid for.",
+            "The saddle is serviceable. The stirrups are not. I have written the saddler a letter in my head, in three drafts.",
+            "On a map, distance is a figure. On a road it is an afternoon, a sore back and a long conversation with an animal. The figure is tidier.",
+            "A rider passed me at a gallop and was gone in a minute. I expect to pass them at the next inn, with their beast blown.",
         },
         flight = {
             "From up here the borders do not show. Who decided where one land stops and the next begins?",

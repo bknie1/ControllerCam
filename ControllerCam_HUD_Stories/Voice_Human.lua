@@ -173,6 +173,12 @@ S.Voice("Human", {
             { "Every inn sign on this road has a lion, a crown or a plough on it. Does the sign painter know any other pictures?", lands = "Stormwind" },
             { "Children sitting on a gate wave at every rider who passes. At what age do people stop doing that, and why?", lands = "Farms" },
             { "A pedlar's cart a mile behind, a patrol a mile ahead. Why does the pedlar always feel like the better company?", lands = "Eastern" },
+            { "A farmer leans on a gate to watch the road. Out here a passing rider counts as the day's news.", lands = "Farms" },
+            "Saddle-sore by noon, as usual. Grandfather swore the soreness goes after the first year. Grandfather drove a cart.",
+            "The mount slows at every water trough on the way, and I let it. We both know who would win that argument.",
+            { "Somebody is singing in a field over the rise. Only every third word carries, and it is still a song I know.", lands = "Farms" },
+            "Mother packed bread for the road the day I left, enough for a week. It went stale on the second day. I ate all of it anyway.",
+            "Riders coming the other way all wear the same look, half tired and half glad to be nearly somewhere. I must be wearing it too.",
         },
         flight = {
             { "The fields look like a patchwork quilt from up here. Does every farmer know his square is part of something that size?", lands = "Eastern" },

@@ -86,6 +86,11 @@ S.ClassVoice("PALADIN", {
             "Riding gives time to pray properly. The rhythm of the hooves keeps the count.",
             "The tabard flaps in the wind and the mount keeps glancing back at it. How long before it stops worrying?",
             "A wayside shrine, a few stones and a candle stub. Somebody keeps that candle lit.",
+            "Plate in full sun gets hot enough to fry an egg on. The Light asks a great deal, though surely not that.",
+            "A traveller asked for a blessing at the last crossroads. It took a minute. It was the best minute of the day.",
+            "The hammer knocks the saddle at every step. The mount stopped flinching at it a week ago. Faith takes many forms.",
+            "A long ride gives time to go back over the old sermons. Most of them were about patience. The road agrees with them.",
+            "Folk on the road step aside for the armour, then smile at the rider inside it. That seems the right order of things.",
         },
         seal = {
             "The blade hums faintly with the seal on it. Would anyone else hear it, standing close?",

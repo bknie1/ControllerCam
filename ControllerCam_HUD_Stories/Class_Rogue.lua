@@ -85,6 +85,11 @@ S.ClassVoice("ROGUE", {
             "Hooves announce us at every bend. Somewhere a lookout is counting them.",
             "Purses ride on belts in plain sight along these roads. Noticing them is a hard habit to lose.",
             "Travellers nod as they pass and never look twice. A plain cloak does more work than any trick.",
+            "Riding in the open feels like standing in a lit doorway. Every instinct says get off the road.",
+            "The purse jingles at the trot. It is easy to forget how many people on a road can hear a purse.",
+            "Counting the ways out of every inn on this road has become a habit. Most have two. The good ones have a third nobody mentions.",
+            "A good thief opens locked saddlebags in a moment. A tired thief walks on to easier bags, and most thieves are tired.",
+            "Somebody at the last town looked too long at the mount. It is a fine mount. It is also very easy to recognise.",
         },
         hard = {
             "The hands are shaking now that it is over. They had the sense to wait until then.",

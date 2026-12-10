@@ -168,6 +168,12 @@ S.Voice("Troll", {
             "Every stranger on the road gets the same small nod. On the islands a nod meant: I see you, and I see your hands. Does it mean that here?",
             "Orcs ride as if the road owes them something. Tauren ride as if they have the whole season. Somewhere between the two is a troll's pace.",
             "Rain coming in off the sea. On the islands the rain was warm. This rain seems to have travelled a long way to be this cold.",
+            "The old ones say a troll who rides alone ends up talking to the road. Mine has not said much back yet.",
+            "Sweat in the eyes and sun on the neck. The islands were hotter than this, and nobody there ever complained.",
+            "A trader at the last stop asked whether the tusks were for fighting. They are for looking good in the saddle. Fighting comes second.",
+            "My name came from my grandmother. She never rode anything faster than a canoe, and she would laugh to see me now.",
+            "The beast snorts at a snake on the road and steps round it. Wise beast. On the islands a snake was seldom only a snake.",
+            "Long ride, quiet head. The voodoo teachers said the spirits speak once the mind stops chattering. They have not spoken yet. Patience.",
         },
         flight = {
             "From up here the borders people die for can't be seen at all. Is that wisdom, or just height?",

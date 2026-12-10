@@ -243,25 +243,39 @@ local function PoolAndKey(part, occasion)
     if #fit > 0 then key = key .. ":" .. table.concat(fit, ",") end
     local got = S.pools[key]
     if got == nil then
-        local out = {}
-        for _, line in ipairs(raw) do
+        local out, at = {}, {}                    -- (at: where each of them stands among all your lines)
+        for i, line in ipairs(raw) do
             local text = S.Fits(line, map or nil)
-            if text then out[#out + 1] = text end
+            if text then out[#out + 1] = text; at[#at + 1] = i end
         end
         got = #out > 0 and out or false
-        S.pools[key] = got
+        S.pools[key], S.pools["at:" .. key] = got, at
     end
-    return got or nil, key
+    return got or nil, key, S.pools["at:" .. key]
 end
 function S.Pool(part, occasion) return (PoolAndKey(part, occasion)) end
 function S.Said(occasion) return S.Pool("said", occasion) end
 
--- One of them: none again until the others have had their turn (the commentary's own way of choosing)
+-- One of them: none again until the others that fit here have had their turn, and never the same one twice
+-- running. Remembered for the character, by its place among all your lines, so a reload, another day or a ride
+-- into other lands does not start the round again.
 function S.Line(part, occasion)
-    local pool, key = PoolAndKey(part, occasion)
-    local C = ns.Commentary
-    if not (pool and C) then return nil end
-    return C.Pick("stories:" .. key, pool)
+    local pool, _, at = PoolAndKey(part, occasion)
+    if not (pool and at) then return nil end
+    local mine = S.Mine()
+    if type(mine.lines) ~= "table" then mine.lines = {} end
+    local which = part .. ":" .. occasion
+    local rec = mine.lines[which]
+    if type(rec) ~= "table" or type(rec.had) ~= "table" then rec = { had = {} }; mine.lines[which] = rec end
+    local left = {}
+    for n, i in ipairs(at) do if not rec.had[i] then left[#left + 1] = n end end
+    if #left == 0 then                            -- all of these had: round again (the others stay remembered)
+        for _, i in ipairs(at) do rec.had[i] = nil end
+        for n, i in ipairs(at) do if i ~= rec.last or #at == 1 then left[#left + 1] = n end end
+    end
+    local n = left[math.min(#left, math.floor(Roll() * #left) + 1)]
+    rec.had[at[n]], rec.last = true, at[n]
+    return pool[n]
 end
 
 -- Where you are: the map's number, the zone's name and the smaller place's

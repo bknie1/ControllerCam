@@ -171,6 +171,12 @@ S.Voice("Scourge", {
             "Rain getting in at the collar. One of the very few things that feels exactly as it always did.",
             "Riding by night spares everyone the bother of looking. Why does nobody else travel then?",
             { "A child on a passing cart stared the whole way by. Fair enough. Lordaeron's children stared at every stranger too.", lands = "Farms" },
+            "The mount never needs rest and neither do I. We could ride until the road runs out. Nobody has yet given me a reason to.",
+            "A crow lands on the saddle horn and looks me over for a long moment, then decides against me. I take that as a compliment.",
+            "I used to ride about this far to visit my sister. I remember the road well. I no longer remember her face.",
+            "At a gallop the wind finds a gap in my ribs and makes a low note. At a trot it stops. Lately I choose the gallop.",
+            { "Riders from the Bulwark pass with word for the Undercity and never slow down for it. Good news is rarely carried that fast.", lands = "Lordaeron" },
+            "The reins wear a groove in the same two fingers every day. On the living it would heal. On me it is simply a groove now.",
         },
         flight = {
             { "Over the dead fields / a bat carries a dead man. / Lordaeron, look up.", lands = "Lordaeron" },

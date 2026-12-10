@@ -85,6 +85,11 @@ S.ClassVoice("WARRIOR", {
             "A long ride leaves time to go over the last fight blow by blow. Was that parry early, or lucky?",
             "The sword hilt digs into the hip at a trot. There must be a better way to wear it, and somebody must know it.",
             "Saddle-sore and armour-sore at once. At least they hurt in different places.",
+            "Riding in mail is like carrying a sleeping child for hours. Light at first, then very heavy.",
+            "The shield bangs the mount's flank at the trot. We have come to an understanding, the mount and I, and it is mostly the mount's.",
+            "Every hilltop looks like a place for an ambush. A trained eye is hard to switch off, even on a quiet road.",
+            "Old wounds know the weather before it comes. The left knee says rain by dusk.",
+            "A sword arm has nothing to do on a long ride. The hand keeps drifting to the hilt anyway, every time the road narrows.",
         },
         form = {
             "The stance settles like a coat that finally fits. When did it stop feeling borrowed?",

@@ -169,6 +169,12 @@ S.Voice("Windshaper", {
             "The grass on either side bows to the wind. The road is the one strip that cannot. Is that disrespect, or only wear?",
             "Strangers on this road wave or do not wave, and I cannot yet tell which is the friendly custom. Which did I just do?",
             "Nobody here walks into a headwind for fun. At home the children do it to see who can lean the furthest. What do children here do instead?",
+            "Rode through a cloud of midges with my mouth open. The wind could have warned me and didn't. We are not on those terms yet.",
+            "The mount's mane and my hair stream the same way. Two of us, reading the same wind.",
+            "At home every gust has a name. Here the wind comes without introduction, and I am learning to greet it anyway.",
+            "A farmer called a greeting from a field and I answered too late, past the bend. I hope the wind took it back to them.",
+            "The ground hums under the hooves on this stretch. Hollow below, perhaps, or stone that carries sound. Either way I like it.",
+            "Even the dust here moves with the wind. It gets in everywhere and I have stopped minding. It only goes where it is told.",
         },
         flight = {
             "Wind under the wings. / Is it the same wind as home? / It will not tell me.",

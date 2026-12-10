@@ -89,6 +89,11 @@ S.ClassVoice("PRIEST", {
             "Long hours in the saddle suit the old prayers, said slowly, in time with the hooves.",
             "A healer travels light. Bandages, a waterskin, and a book that is mostly thumbmarks.",
             "Farmers flag down a passing priest for a sick cow as often as a sick child. Do they ask everyone, or only the ones who look kind?",
+            "People on the road ask the robes for blessings, not the person in them. It is humbling, once I get over the slight.",
+            "The long prayers suit a long ride. Nobody interrupts at a canter.",
+            "Most of a priest's work is done kneeling or standing still. A day in the saddle feels almost like a holiday, and almost like a guilty one.",
+            "Saddle sores are one thing the Light will mend without a sermon attached.",
+            "The road has its dead, under small cairns along the verge. Each one gets a short prayer in passing. Somebody ought to say it.",
         },
     },
 

@@ -172,6 +172,12 @@ S.Voice("NightElf", {
             "The elders could name every grove between two villages. Out here nothing has been named for longer than a lifetime. Is that lighter, or poorer?",
             "A crow keeps pace from post to post, waiting for crumbs. Even the birds along these roads have learned to live off travellers.",
             "At home the sentinels will be changing the watch about now, as they always have. Does the forest notice who is missing from the boughs?",
+            "The old ones ride as if the road were a guest in their home. The young ride as if late for something. I fall somewhere between.",
+            "Moonlight on the road is enough to ride by. Elune is generous with travellers, whatever else she withholds.",
+            "Starlight along the mount's back. The priestesses say Elune walks beside every traveller. Tonight it is easy to believe.",
+            "The air out here tastes of smoke and iron. Other peoples burn a great many things to live.",
+            "At home the leaves turn silver at dusk. Out here they simply go dark, and nobody seems to mind.",
+            "A day's ride feels short to one of my people and long to the mount. It is worth remembering whose legs are doing the work.",
         },
         flight = {
             "Moonlight on the leaves, / the whole forest holding still / for one owl to pass.",
