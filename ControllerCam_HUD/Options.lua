@@ -226,7 +226,7 @@ local LAYOUT = {
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },
     { page = "Bags, bank and vendor", groups = {
-        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks",
+        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks", "upgradeArrows",
           "shardSpare", "shardLimit" },
         { head = "Vendor", "vendor", "Sell junk when a vendor opens", "White weapons and armor are junk", "autoRepair",
           "repairGuild" },

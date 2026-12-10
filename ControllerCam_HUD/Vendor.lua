@@ -292,6 +292,7 @@ local function ForYou(item, equipLoc, anySpec)
     local id, classID, subclassID = Instant(item)
     if not id then return true end
     if not Fits(id, anySpec) then return false end
+    if classID == 2 and V.WeaponBarred and V.WeaponBarred(id, subclassID) then return false end   -- (not your class's)
     if classID == 4 and equipLoc ~= "INVTYPE_CLOAK" and (subclassID or 0) >= 1 and subclassID <= 4 then
         local kind = V.ArmorKind()
         if kind and subclassID ~= kind then return false end         -- lighter (or heavier) than you wear
@@ -923,6 +924,220 @@ function V.AltUpgrades(item, equipLoc, bound)
     return out
 end
 
+---------------------------------------------------------------------------
+-- Gear bound to you that no spec of yours can use: a dungeon's bind-on-pickup mail once you wear plate, a
+-- polearm for a priest, a ring of intellect for a warrior. Bound, so the auction house can't take it; a vendor
+-- can. Better safe than sorry: anything you could feasibly use stays (V.BoundSale lists what keeps it).
+-- What you can wear and use is asked of the game first (the armour and weapon skills you know, IsPlayerSpell),
+-- not taken from the classic game's rules: WoW: Forever may differ. The class tables above only narrow it down.
+---------------------------------------------------------------------------
+-- The game's spells for the armour and weapon skills (subclass -> spell)
+V.ARMOUR_SKILL = { [1] = 9078, [2] = 9077, [3] = 8737, [4] = 750 }          -- cloth, leather, mail, plate
+V.WEAPON_SKILL = { [0] = 196, [1] = 197, [2] = 264, [3] = 266, [4] = 198, [5] = 199, [6] = 200, [7] = 201,
+                   [8] = 202, [10] = 227, [13] = 15590, [15] = 1180, [16] = 2567, [18] = 5011, [19] = 5009 }
+V.ARMOUR_WORD = { L["cloth"], L["leather"], L["mail"], L["plate"] }          -- (inside a sentence)
+V.ARMOUR_NAME = { "Cloth", "Leather", "Mail", "Plate" }                      -- (where the game names none)
+V.STAT_WORD = { STRENGTH = "Strength", AGILITY = "Agility", INTELLECT = "Intellect" }
+
+-- Does the game say you know this skill? true, false, or nil where it can't say
+local function Knows(spell)
+    local ask = rawget(_G, "IsPlayerSpell") or rawget(_G, "IsSpellKnown")
+    if type(ask) ~= "function" or not spell then return nil end
+    local ok, known = pcall(ask, spell)
+    if not ok or ns.IsSecret(known) then return nil end
+    return known == true
+end
+V.Knows = Knows
+
+-- The heaviest armour the game says you know (1 cloth ... 4 plate), or nil where it can't say
+function V.ArmourKnown()
+    local any, best = false, nil
+    for sub = 1, 4 do
+        local known = Knows(V.ARMOUR_SKILL[sub])
+        if known ~= nil then any = true end
+        if known then best = sub end
+    end
+    return any and best or nil
+end
+
+-- A weapon your class can't use: not one of the class's own (those may be learnt yet), and the game says you don't
+-- know its skill. A tool of the trade (a mining pick, a fishing pole) never is.
+function V.WeaponBarred(id, subclassID)
+    if V.IsTool(id or 0, 2, subclassID) then return false end
+    local can = CAN_WEAPON[Class() or ""]
+    local spell = V.WEAPON_SKILL[subclassID or -1]
+    return (can and spell and not can[subclassID] and Knows(spell) == false) and true or false
+end
+
+-- The game's own name for a kind of gear ("Mail", "Polearms"), in your language
+function V.SubName(classID, subclassID)
+    local get = (C_Item and C_Item.GetItemSubClassInfo) or rawget(_G, "GetItemSubClassInfo")
+    local ok, name = Try(get, classID, subclassID)
+    if ok and type(name) == "string" and name ~= "" and not ns.IsSecret(name) then return name end
+    if classID == 4 then return V.ARMOUR_NAME[subclassID or 0] or "Armour" end
+    return "Weapon"
+end
+
+-- Which main stats (strength, agility, intellect) some spec of your class lives on: a weight of V.WANTED or more
+-- in the class's weights or any of its trees'. A paladin wants all three; a warrior never intellect.
+V.WANTED = 0.3
+function V.WantedStats(class)
+    local out = {}
+    local function look(w)
+        for stat in pairs(MAIN_STAT) do
+            if type(w) == "table" and (tonumber(w[stat]) or 0) >= V.WANTED then out[stat] = true end
+            if type(w) == "table" and w.main == stat then out[stat] = true end
+        end
+    end
+    look(V.WEIGHTS[class or ""])
+    for _, w in pairs(V.TREE_WEIGHTS[class or ""] or {}) do look(w) end
+    return out
+end
+
+-- Why no spec of yours can use this piece of gear, in a few words ("Mail: you wear plate now"), or nil when one
+-- could (or when that can't be told). Only the gear itself: what else keeps it is V.BoundSale's.
+function V.Unusable(item, equipLoc, classID, subclassID)
+    if classID == nil then
+        local _; _, classID, subclassID, equipLoc = Instant(item)
+    end
+    if not GEAR[classID or -1] or not SLOTS[equipLoc or ""] then return nil end
+    local class = Class()
+    if not class or not V.WEIGHTS[class] then return nil end
+    if classID == 4 and equipLoc ~= "INVTYPE_CLOAK" and (subclassID or 0) >= 1 and subclassID <= 4 then
+        local at, now, known = ARMOR_AT[class], V.ArmorKind(), V.ArmourKnown()
+        -- lighter than you wear now: by the level's rule and by the skills the game says you have (a paladin of 35
+        -- knows no plate yet, so mail stays; one of 40 who has not learnt plate keeps mail too)
+        if now and subclassID < now and (known == nil or subclassID < known) then
+            return L["%s: you wear %s now"]:format(V.SubName(4, subclassID), V.ARMOUR_WORD[known or now] or "")
+        end
+        -- heavier than your class ever wears, and the game says you can't
+        if at and subclassID > at[2] and known ~= nil and subclassID > known then
+            return L["%s: your class can't wear it"]:format(V.SubName(4, subclassID))
+        end
+    elseif classID == 2 then
+        if V.WeaponBarred(Instant(item), subclassID) then
+            return L["%s: your class can't use it"]:format(V.SubName(2, subclassID))
+        end
+    end
+    -- a main stat, and none that any spec of your class lives on
+    local stats = Stats(item)
+    if stats then
+        local wanted, has, unwanted = V.WantedStats(class), false, nil
+        for stat, key in pairs(MAIN_STAT) do
+            local n = stats[key]
+            if type(n) == "number" and not ns.IsSecret(n) and n > 0 then
+                if wanted[stat] then has = true else unwanted = unwanted or stat end
+            end
+        end
+        if unwanted and not has then
+            local name = rawget(_G, MAIN_STAT[unwanted])
+            name = (type(name) == "string" and name ~= "") and name or V.STAT_WORD[unwanted]
+            return L["%s: no spec of yours uses it"]:format(name)
+        end
+    end
+    return nil
+end
+
+-- A look the game's collection of appearances has not got yet (true), has (false); nil where it can't say
+function V.LookToCollect(item)
+    local T = rawget(_G, "C_TransmogCollection")
+    if type(T) ~= "table" or type(T.GetItemInfo) ~= "function" then return false end   -- (no collection here)
+    local ok, look, source = pcall(T.GetItemInfo, item)
+    if not ok then return nil end
+    if not look and type(item) == "string" then                       -- (asked by its number too)
+        local id = tonumber(item:match("item:(%d+)"))
+        if id then ok, look, source = pcall(T.GetItemInfo, id) end
+        if not ok then return nil end
+    end
+    if not look or not source then return false end                   -- (a ring, a trinket: no look at all)
+    if type(T.PlayerHasTransmogItemModifiedAppearance) == "function" then
+        local okH, has = pcall(T.PlayerHasTransmogItemModifiedAppearance, source)
+        if okH and type(has) == "boolean" then return not has end
+    end
+    if type(T.GetSourceInfo) == "function" then
+        local okS, info = pcall(T.GetSourceInfo, source)
+        if okS and type(info) == "table" and type(info.isCollected) == "boolean" then return not info.isCollected end
+    end
+    return nil
+end
+
+-- Bound gear for a vendor (one of a dungeon's bind-on-pickup pieces you can't use): why, in a few words, or nil.
+-- Never, if any of these holds: not bound to you (it can go to the auction house: the market's advice covers it);
+-- marked by you; a quest of yours wants it; it is a tool, unique, has a use of its own, or is in one of your
+-- equipment sets; you wear one; it could be an upgrade for any spec of yours, or is the best you own for one; it is
+-- a cosmetic, or has a look you have not collected; or the game can't say enough to be sure.
+-- inSet: the game says that very slot is in a set (C_Container.GetContainerItemEquipmentSetInfo).
+function V.BoundSale(id, link, bound, quality, inSet)
+    if bound ~= true or not id then return nil end
+    local item = link or id
+    local _, classID, subclassID, equipLoc = Instant(item)
+    if not GEAR[classID or -1] or not SLOTS[equipLoc or ""] then return nil end
+    if quality == nil then
+        local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+        local ok, _, _, q = pcall(get or error, item)
+        quality = ok and ns.Plain(q) or nil
+    end
+    if type(quality) ~= "number" or quality < 1 then return nil end   -- (grey: junk anyway)
+    local sell = ns.db and ns.db.sell
+    if sell and (sell.keep[id] or sell.bank[id] or (sell.fav and sell.fav[id])) then return nil end
+    if ns.Quests and ns.Quests.ItemWant and ns.Quests.ItemWant(id) then return nil end
+    if inSet or V.EquipmentSetOf(id) then return nil end
+    if V.Protected(id, quality, classID, subclassID) then return nil end
+    if classID == 4 and subclassID == 5 then return nil end           -- a cosmetic
+    if ns.Market and ns.Market.Wearing and ns.Market.Wearing(id) then return nil end
+    local why = V.Unusable(item, equipLoc, classID, subclassID)
+    if not why then return nil end
+    if V.MaybeUpgrade(item, equipLoc, 3) or #V.BestFor(item, equipLoc, 3) > 0 then return nil end
+    if V.LookToCollect(item) ~= false then return nil end             -- (a look to collect, or can't tell)
+    return why
+end
+
+---------------------------------------------------------------------------
+-- The upgrade arrow on a bag slot: gear you can put on now that is clearly better than what you wear in its slot
+-- for the spec you have on (rings, trinkets and one-handers against the weaker of their two slots). Worked out once
+-- for each item while what you wear, your level and your talents stay as they are.
+---------------------------------------------------------------------------
+V.upgradeSeen = {}
+local function GearStamp()
+    local parts = { tostring(ns.Plain(UnitLevel and UnitLevel("player"))) }
+    local _, active = V.SpecGroups()
+    parts[#parts + 1] = tostring(active)
+    for slot = 1, 18 do
+        parts[#parts + 1] = tostring(GetInventoryItemLink and GetInventoryItemLink("player", slot) or "")
+    end
+    return table.concat(parts, "|")
+end
+
+function V.ForgetUpgrades() V.upgradeSeen, V.upgradeStamp = {}, nil end
+
+function V.UpgradeMark(item)
+    if not item then return false end
+    local now = GetTime and GetTime() or 0
+    if V.upgradeStampAt ~= now then                                   -- (looked at once a moment)
+        V.upgradeStampAt = now
+        local stamp = GearStamp()
+        if stamp ~= V.upgradeStamp then V.upgradeSeen, V.upgradeStamp = {}, stamp end
+    end
+    local seen = V.upgradeSeen[item]
+    if seen ~= nil then return seen end
+    local up = false
+    local id, classID, _, equipLoc = Instant(item)
+    if id and GEAR[classID or -1] and SLOTS[equipLoc or ""] then
+        local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+        local ok, _, _, _, _, req = pcall(get or error, item)
+        req = ok and ns.Plain(req)
+        local level = ns.Plain(UnitLevel and UnitLevel("player"))
+        local early = type(req) == "number" and type(level) == "number" and req > level   -- (not yet: no arrow)
+        if not early then
+            for _, spec in ipairs(For(item, equipLoc, 1, false)) do
+                if spec.rel == "current" then up = true end
+            end
+        end
+    end
+    V.upgradeSeen[item] = up
+    return up
+end
+
 -- For the debug report: what the game says of your specs
 function V.DescribeSpecs()
     local n, active = V.SpecGroups()
@@ -1127,7 +1342,9 @@ end
 -- Should this item go? mode "rules": your junk rules. mode "quality": weapons and armor up to `quality`.
 -- Your own marks come first; then tools and the like are never junk; grey is; other weapons and armor only
 -- when they cannot be an upgrade for you.
-function V:Decide(id, quality, classID, mode, upTo, subclassID, equipLoc, link)
+-- bound: it is bound to you (bound gear no spec of yours can use goes with your junk: V.BoundSale). Returns
+-- whether it goes, and why where that is worth saying.
+function V:Decide(id, quality, classID, mode, upTo, subclassID, equipLoc, link, bound)
     local sell = ns.db.sell
     if sell.keep[id] or sell.bank[id] then return false end
     if sell.junk[id] then return true end
@@ -1135,6 +1352,10 @@ function V:Decide(id, quality, classID, mode, upTo, subclassID, equipLoc, link)
     if V.Protected(id, quality, classID, subclassID) then return false end
     if quality == 0 then return true end
     if not GEAR[classID or -1] then return false end
+    if bound and mode == "rules" then
+        local why = V.BoundSale(id, link, true, quality)
+        if why then return true, why end
+    end
     if V.MaybeUpgrade(link or id, equipLoc) then return false end
     if V.EquipmentSetOf(id) then return false end                                     -- in one of your sets
     if #V.BestFor(link or id, equipLoc) > 0 then return false end                    -- the best you own for a spec
@@ -1159,11 +1380,14 @@ function V:Collect(mode, upTo)
                 if info and info.itemID and not info.isLocked and not info.hasNoValue and type(info.quality) == "number" then
                     local price, name = SellPrice(info.hyperlink, info.itemID)
                     local classID, subclassID, equipLoc = ItemKind(info.itemID)
-                    if price and price > 0 and not InSet(bag, slot)
-                        and self:Decide(info.itemID, info.quality, classID, mode, upTo, subclassID, equipLoc,
-                                        info.hyperlink) then
+                    local go, why
+                    if price and price > 0 and not InSet(bag, slot) then
+                        go, why = self:Decide(info.itemID, info.quality, classID, mode, upTo, subclassID, equipLoc,
+                                              info.hyperlink, info.isBound and true or false)
+                    end
+                    if go then
                         local worth = price * (info.stackCount or 1)
-                        list[#list + 1] = { bag = bag, slot = slot, id = info.itemID, worth = worth,
+                        list[#list + 1] = { bag = bag, slot = slot, id = info.itemID, worth = worth, why = why,
                                             quality = info.quality, name = name or info.hyperlink or ("item " .. info.itemID) }
                         total = total + worth
                     end
@@ -1231,7 +1455,9 @@ function V:Recommend()
                         local unlisted = gear and not known and M.ReadLately()
                         local plain = type(want) == "table" and want.plain      -- (V.PlainlySellable)
                         if sell.junk[id] or known or boundGear or unlisted or plain
-                            or self:Decide(id, info.quality, classID, "rules", nil, subclassID, equipLoc, info.hyperlink) then
+                            or self:Decide(id, info.quality, classID, "rules", nil, subclassID, equipLoc, info.hyperlink,
+                                           bound) then
+                            item.why = type(want) == "table" and want.unusable and want.why or nil
                             out.vendor[#out.vendor + 1] = item
                             out.total = out.total + item.worth
                         else
@@ -1894,10 +2120,46 @@ local function Section(title, list, extra)
 end
 V.Section = Section
 
+-- Why an item goes, beside it in the list, where that is worth saying ("Mail: you wear plate now")
+local function Why(item) return item.why end
+V.Why = Why
+
+-- The sale as rows of the question: one for each kind of item (its stacks together), each with why it goes where
+-- that is worth saying; X takes one off the list
+function V.SaleRows(list)
+    local rows, byId = {}, {}
+    for _, item in ipairs(list or {}) do
+        local key = item.id or item.name
+        local row = byId[key]
+        if not row then
+            row = { on = true, items = {}, id = item.id }
+            byId[key] = row
+            rows[#rows + 1] = row
+        end
+        row.items[#row.items + 1] = item
+    end
+    for _, row in ipairs(rows) do row.text = (ItemLines(row.items, 1, Why):gsub("^%s+", "")) end
+    return rows
+end
+
+-- What is still on the list: the items, and what they bring
+function V.StillOn(rows)
+    local list, total = {}, 0
+    for _, row in ipairs(rows or {}) do
+        if row.on then
+            for _, item in ipairs(row.items) do
+                list[#list + 1] = item
+                total = total + (item.worth or 0)
+            end
+        end
+    end
+    return list, total
+end
+
 function V:Confirm(list, total)
     if #list == 0 then say(L["Nothing to sell."]); return end
-    self.pending = list
-    ns.Dialog.Show("CCHUD_SELL_CONFIRM", #list, Section(L["Sell to the vendor: %s"]:format(ns.Money(total)), list))
+    self.pending, self.pendingTail = list, nil
+    ns.Dialog.Show("CCHUD_SELL_CONFIRM")
 end
 
 function V:AskQuality()
@@ -1916,16 +2178,16 @@ function V:ConfirmAdvised()
     end
     local r = self:Recommend()
     if #r.vendor == 0 then say(L["Nothing to sell."]); return end
-    -- what the vendor gets, then what stays and why, each a heading over its items
-    local text = Section(L["Sell to the vendor: %s"]:format(ns.Money(r.total)), r.vendor)
-    if #r.auction > 0 then text = text .. "\n\n" .. Section(L["Kept: worth more at the auction house"], r.auction) end
+    -- what the vendor gets (a row each, to take off the list), then what stays and why, each a heading over its items
+    local kept = {}
+    if #r.auction > 0 then kept[#kept + 1] = Section(L["Kept: worth more at the auction house"], r.auction) end
     if #r.skill > 0 then
-        text = text .. "\n\n" .. Section(L["Kept for your professions"], r.skill,
+        kept[#kept + 1] = Section(L["Kept for your professions"], r.skill,
             function(item) return item.want and ns.Professions.Words(item.want) or nil end)
     end
-    if #r.quest > 0 then text = text .. "\n\n" .. Section(L["Kept for your quests"], r.quest) end
-    self.pending = r.vendor
-    ns.Dialog.Show("CCHUD_SELL_CONFIRM", #r.vendor, text)
+    if #r.quest > 0 then kept[#kept + 1] = Section(L["Kept for your quests"], r.quest) end
+    self.pending, self.pendingTail = r.vendor, table.concat(kept, "\n\n")
+    ns.Dialog.Show("CCHUD_SELL_CONFIRM")
 end
 
 -- What to sell? Presets until the auction house has been read; then the recommended sale first
@@ -1999,8 +2261,21 @@ function DefinePopups()
     Define("CCHUD_SELL_CONFIRM", dialog({
         text = L["Sell %d items?\n\n%s"], list = true,
         button1 = L["Sell"], button2 = CANCEL or "Cancel",
-        OnAccept = function() local list = V.pending; V.pending = nil; if list then V:Sell(list) end end,
-        OnCancel = function() V.pending = nil end,
+        Rows = function() return V.SaleRows(V.pending) end,
+        Head = function(rows)
+            local list, total = V.StillOn(rows)
+            return L["Sell %d items?\n\n%s"]:format(#list, "|cffffd24a" .. L["Sell to the vendor: %s"]:format(ns.Money(total))
+                .. "|r")
+        end,
+        Tail = function() return V.pendingTail or "" end,
+        RowWord = function(row) return row and (row.on and L["Keep it"] or L["Sell it"]) or "" end,
+        OnAccept = function(rows)
+            V.pending, V.pendingTail = nil, nil
+            local list = V.StillOn(rows)
+            if #list == 0 then say(L["Nothing to sell."]); return end
+            V:Sell(list)
+        end,
+        OnCancel = function() V.pending, V.pendingTail = nil, nil end,
     }))
 end
 V.DefinePopups = DefinePopups

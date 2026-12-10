@@ -137,6 +137,14 @@ Primaria e secondaria
 Qualsiasi specializzazione
 non è il tuo tipo di armatura
 inferiore a ciò che indossi
+stoffa
+cuoio
+maglia
+piastre
+%s: ora indossi armature di %s
+%s: la tua classe non può indossarlo
+%s: la tua classe non può usarlo
+%s: nessuna tua specializzazione lo usa
 %d oggetti depositati
 presi %d oggetti dalla banca
 %d oggetti sono rimasti dov'erano: il gioco non ha voluto spostarli.
@@ -165,7 +173,6 @@ Niente da depositare: la tua banca non contiene nulla di ciò che porti e nulla 
 Nessun oggetto è segnato per la banca. Punta un oggetto e usa Segna oggetto.
 %d oggetti, %s
 ...e altri %d
-Vendi al mercante: %s
 Ancora nessun prezzo d'asta: visita la casa d'aste una volta.
 Tenuti: valgono di più alla casa d’aste
 Tenuti per le tue professioni
@@ -184,6 +191,9 @@ Comune
 Non comune
 Vendere %d oggetti?\n\n%s
 Vendi
+Vendi al mercante: %s
+Tienilo
+Vendilo
 Lo spostamento rapido funziona presso un venditore (vendita), un banchiere (deposito, prelievo), in uno scambio o alla cassetta della posta.
 Punta prima un oggetto.
 Spostamento rapido: vendi, deposita, scambia o spedisci l'oggetto che stai puntando
@@ -486,6 +496,8 @@ nessuna regola
 %s: nessun segno
 Segni di tipo sugli spazi delle borse
 un piccolo angolo su ogni oggetto nelle borse e nella banca del gioco, colorato secondo il tipo: equipaggiamento blu, consumabili verde, materiali ambra, oggetti delle missioni oro, robaccia grigio. Un tuo preferito ha una stella dorata, e un oggetto che hai segnato come sempre robaccia una moneta, così vedi a colpo d'occhio cosa resta e cosa va
+Frecce di miglioramento sugli spazi delle borse
+una piccola freccia verde sull'equipaggiamento nelle borse nettamente migliore di ciò che indossi in quello spazio, per la specializzazione attiva. Solo equipaggiamento che puoi indossare ora, del tipo di armatura del tuo livello; anelli, monili e armi a una mano sono confrontati con il più debole dei tuoi due
 Il gioco ha tenuto i tuoi frammenti d'anima: distruggili dalle sue borse.
 Il gioco distrugge un frammento d'anima solo se premi tu: assegna un tasto a Distruggi i frammenti d'anima in più nelle assegnazioni dei tasti del gioco.
 Frammenti d'anima in più distrutti: %d
@@ -1179,13 +1191,16 @@ salva una descrizione dell'interfaccia gamepad di questo client (per la risoluzi
 mostra questo elenco
 gli ultimi errori dell'HUD, anche dopo un ricaricamento (per segnalarli)
 Tutto
-Equipaggiamento
+Armatura
+Armi
 Consumabili
 Beni commerciali
 Nuovi
+Miglioramenti
 Intelligente
 Per tipo
 Come nelle borse
+Equipaggiamento
 Reagenti
 Altro
 Niente qui.
@@ -1214,6 +1229,8 @@ Scambia
 I tasti del controller tornano dopo il combattimento.
 %s o %s: torna alle borse
 Tieni premuto per distruggere
+Schede
+Agli oggetti
 Tutte le borse
 Solo questa borsa
 Metti dentro

@@ -137,6 +137,14 @@ Principal y secundaria
 Cualquier especialización
 no es tu tipo de armadura
 por debajo de lo que llevas
+tela
+cuero
+malla
+placas
+%s: ahora llevas armadura de %s
+%s: tu clase no puede llevarlo
+%s: tu clase no puede usarlo
+%s: ninguna de tus especializaciones lo usa
 %d objetos depositados
 sacaste %d objetos del banco
 %d objetos se quedaron donde estaban: el juego no quiso moverlos.
@@ -165,7 +173,6 @@ Nada que depositar: tu banco no tiene nada de lo que llevas y no hay nada marcad
 No hay nada marcado para el banco. Apunta a un objeto y usa Marcar objeto.
 %d objetos, %s
 ...y %d más
-Vender al vendedor: %s
 Aún no hay precios de subasta: visita la casa de subastas una vez.
 Se quedan: valen más en la casa de subastas
 Se quedan para tus profesiones
@@ -184,6 +191,9 @@ Común
 Poco común
 ¿Vender %d objetos?\n\n%s
 Vender
+Vender al vendedor: %s
+Guardarlo
+Venderlo
 El movimiento rápido funciona con un vendedor (vender), un banquero (depositar, retirar), en un intercambio o en el buzón.
 Apunta primero a un objeto.
 Movimiento rápido: vender, depositar, intercambiar o enviar por correo el objeto al que apuntas
@@ -486,6 +496,8 @@ sin regla
 %s: sin marca
 Marcas de tipo en las casillas de tus bolsas
 una pequeña esquina en cada objeto de las bolsas y el banco del juego, del color de su tipo: equipo azul, consumibles verde, objetos comerciables ámbar, objetos de misión dorado, basura gris. Un favorito tuyo lleva una estrella dorada, y un objeto que marcaste como siempre basura una moneda, para ver de un vistazo qué se queda y qué se va
+Flechas de mejora en las casillas de tus bolsas
+una pequeña flecha verde sobre el equipo de tus bolsas que es claramente mejor que lo que llevas en esa ranura, para la especialización que usas ahora. Solo equipo que puedes ponerte ya, del tipo de armadura que llevas a tu nivel; anillos, abalorios y armas de una mano se comparan con el más débil de los dos que llevas
 El juego conservó tus fragmentos de alma: destrúyelos desde sus propias bolsas.
 El juego solo destruye un fragmento de alma si pulsas tú: asigna una tecla a Destruir fragmentos de alma sobrantes en los atajos de teclado del juego.
 Fragmentos de alma sobrantes destruidos: %d
@@ -1179,13 +1191,16 @@ guarda una descripción de la interfaz de mando de este cliente (para solucionar
 mostrar esta lista
 los últimos errores del HUD, también tras recargar (para informar de ellos)
 Todo
-Equipo
+Armadura
+Armas
 Consumibles
 Objetos comerciables
 Nuevo
+Mejoras
 Inteligente
 Por tipo
 Como en tus bolsas
+Equipo
 Componentes
 Otros
 Nada aquí.
@@ -1214,6 +1229,8 @@ Comerciar
 Los botones del mando vuelven tras el combate.
 %s o %s: volver a las bolsas
 Mantén para destruir
+Pestañas
+A los objetos
 Todas las bolsas
 Solo esta bolsa
 Meter

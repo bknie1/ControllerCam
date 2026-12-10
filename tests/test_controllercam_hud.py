@@ -97,6 +97,11 @@ def bare(text):
     return re.sub(r"^(\|cff[0-9a-fA-F]{6}[^|]*\|r)? ?(\|T[^|]*\|t)? ?", "", str(text))
 
 
+
+def rawget_lua(e, table, key):
+    """A key of a Lua table as it is, without its metatable"""
+    return e.lua.eval("function(t, k) return rawget(t, k) end")(table, key)
+
 class Env:
     """One fresh game session with the HUD loaded. style "1" is the Gamepad UI."""
 
@@ -25630,20 +25635,25 @@ class BagWindow(unittest.TestCase):
         self.assertEqual(empty[-16:], [(4, n) for n in range(1, 17)])    # then the quiver's
         self.assertEqual(e.errors(), [])
 
-    def test_quick_filters_go_round_with_the_shoulder_buttons(self):
+    def test_tabs_by_kind_go_round_with_the_shoulder_buttons_past_empty_ones(self):
         e = self.env()
         e.lua.execute("NEWITEMS['1:2'] = true")
         e.db.sell.junk[102] = True                                   # marked junk: sold
         e.db.sell.keep[103] = True                                   # marked to keep
         e.g.ToggleAllBags()
         B = e.ns.Bags
-        seen = {}
+        seen, order = {}, []
         for _ in range(len(B.FILTERS)):
-            seen[B.FILTERS[B.filter].key] = self.ids(e)
+            key = B.FILTERS[B.filter].key
+            if key in seen:
+                break
+            seen[key] = self.ids(e)
+            order.append(key)
             self.press(e, "PADRSHOULDER")
-        self.assertEqual(B.FILTERS[B.filter].key, "all")             # all the way round
+        self.assertEqual(order, ["all", "weapons", "consumable", "trade", "quest", "junk", "new", "sell", "keep"])
+        self.assertEqual(B.FILTERS[B.filter].key, "all")             # all the way round (no armour, no upgrades)
         self.assertEqual(seen["all"], [101, 102, 103, 104, 105])
-        self.assertEqual(seen["equipment"], [101])
+        self.assertEqual(seen["weapons"], [101])
         self.assertEqual(seen["consumable"], [102])
         self.assertEqual(seen["trade"], [103])
         self.assertEqual(seen["quest"], [104])
@@ -25652,10 +25662,99 @@ class BagWindow(unittest.TestCase):
         self.assertIn(102, seen["sell"])                             # the Market's verdicts
         self.assertIn(103, seen["keep"])
         self.assertNotIn(103, seen["sell"])
-        self.assertEqual(B.counts.equipment, 1)
+        self.assertEqual(B.counts.weapons, 1)
+        self.assertEqual(B.counts.armour, 0)
         self.press(e, "PADLSHOULDER")                                # LB from All: the last one
         self.assertEqual(B.FILTERS[B.filter].key, "keep")
         self.assertIn("Keep", plain(B.frame.filters.cur.text))
+        tabs = B.frame.filters.tabs
+        armour = [i for i, f in B.FILTERS.items() if f.key == "armour"][0]
+        self.assertFalse(tabs[armour].shown)                         # nothing in it: not offered
+        self.assertTrue(tabs[B.filter].shown and tabs[B.filter].line.shown)   # the chosen one, underlined
+        self.assertEqual(B.frame.filters.shown["last"], B.filter)    # as many as fit, the chosen one among them
+        self.assertFalse(tabs[1].shown)                              # (All: off the row's start, LB's way)
+        self.press(e, "PADRSHOULDER")
+        self.assertTrue(tabs[1].shown and tabs[1].line.shown)        # All again, at the start
+        self.assertEqual(e.errors(), [])
+
+    def test_the_dpad_goes_up_onto_the_tabs_and_along_them(self):
+        e = self.env()
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        self.press(e, "PADDUP")                                      # up from the top row: the tabs
+        self.assertEqual(B.zone, "tabs")
+        self.assertTrue(e.same(B.frame.sel.points[1][2], B.frame.filters.chosenTab))   # the ring on the chosen tab
+        self.assertIn("Tabs", plain(B.frame.legend.text))
+        self.press(e, "PADDRIGHT")                                   # right: the next tab, the d-pad stays there
+        self.assertEqual((B.FILTERS[B.filter].key, B.zone), ("weapons", "tabs"))
+        self.assertEqual(self.ids(e), [101])
+        self.press(e, "PADDRIGHT")
+        self.assertEqual(B.FILTERS[B.filter].key, "consumable")
+        self.press(e, "PADDLEFT")
+        self.assertEqual(B.FILTERS[B.filter].key, "weapons")
+        self.press(e, "PAD1")                                        # A: into the items
+        self.assertEqual((B.zone, B.index), ("grid", 1))
+        self.press(e, "PADDUP")
+        self.press(e, "PADDDOWN")                                    # down from the tabs: the items too
+        self.assertEqual(B.zone, "grid")
+        self.press(e, "PADDDOWN")
+        self.assertNotEqual(B.zone, "tabs")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_cursor_is_kept_off_the_bags_and_its_popups_get_the_buttons(self):
+        e = self.env()
+        B = e.ns.Bags
+        ignored = e.mock.tm.ignored
+        e.g.ToggleAllBags()
+        self.assertTrue(ignored[e.g.ContainerFrameCombinedBags])     # the game's cursor can't go there
+        self.assertTrue(ignored[B.frame])
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")
+        e.lua.execute('StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent); StaticPopup1:Show()')
+        e.update(0.2)                                                # a pop-up of the game's: A is its
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertIsNone(e.mock.overrides.PADDDOWN)
+        e.g.StaticPopup1.Hide(e.g.StaticPopup1)
+        e.update(0.2)
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")
+        e.lua.execute('WorldMapFrame = WorldMapFrame or CreateFrame("Frame", "WorldMapFrame", UIParent); WorldMapFrame:Show()')
+        self.press(e, "PADDRIGHT")                                   # the windowed map is up: ours over it
+        self.assertEqual(B.frame.strata, "DIALOG")
+        e.g.WorldMapFrame.Hide(e.g.WorldMapFrame)
+        self.press(e, "PADDLEFT")
+        self.assertEqual(B.frame.strata, "HIGH")
+        e.g.ToggleAllBags()
+        self.assertIsNone(ignored[e.g.ContainerFrameCombinedBags])   # closed: given back
+        self.assertIsNone(ignored[B.frame])
+        self.assertEqual(e.errors(), [])
+
+    def test_armour_weapons_and_upgrades_with_the_green_arrow(self):
+        e = self.env()
+        e.mock.units.player["class"], e.mock.units.player.level = "PALADIN", 45
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        T = e.lua.table
+        e.mock["items"][110] = T(id=110, name="Worn Helm", quality=2, ilvl=30, price=1, loc="INVTYPE_HEAD", sub=4,
+                                 stats=T(ITEM_MOD_STRENGTH_SHORT=5), **{"class": 4})
+        e.mock.worn[1] = 110
+        e.mock.put(1, 5, T(id=111, name="Plate Helm", quality=2, ilvl=40, price=900, loc="INVTYPE_HEAD", sub=4,
+                           stats=T(ITEM_MOD_STRENGTH_SHORT=20), **{"class": 4}))
+        e.mock.put(1, 6, T(id=112, name="Chain Coif", quality=2, ilvl=40, price=900, loc="INVTYPE_HEAD", sub=3,
+                           stats=T(ITEM_MOD_STRENGTH_SHORT=30), **{"class": 4}))
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        armour = [i for i, f in B.FILTERS.items() if f.key == "armour"][0]
+        upgrade = [i for i, f in B.FILTERS.items() if f.key == "upgrade"][0]
+        B.ToFilter(B, armour)
+        self.assertEqual(self.ids(e), [111, 112])
+        B.ToFilter(B, upgrade)
+        self.assertEqual(self.ids(e), [111])                         # plate, better than yours; never the mail
+        B.ToFilter(B, 1)
+        up = lambda bag, slot: B.extra[e.g["ControllerCamHUD_Bag%d_%d" % (bag, slot)]].up.shown
+        self.assertTrue(up(1, 5))
+        self.assertFalse(up(1, 6))
+        self.assertFalse(up(0, 1))
+        e.cmd("upgradearrows off")                                   # the arrows off: the tab still finds them
+        B.Update(B)
+        self.assertFalse(up(1, 5))
         self.assertEqual(e.errors(), [])
 
     def test_x_uses_through_the_secure_item_button_and_a_picks_up(self):
@@ -27632,6 +27731,132 @@ class PlainSale(unittest.TestCase):
 
 
 
+class BoundSale(unittest.TestCase):
+    """Bound gear no spec of yours can use (a dungeon's mail once you wear plate) is offered to a vendor, saying why;
+    anything you could feasibly use, or that the auction house could take, stays."""
+
+    def env(self, cls="PALADIN", level=45, known=(750, 8737, 9077, 9078, 196, 197, 198, 199, 200, 201, 202)):
+        e = Env(db="{ v = 5 }")
+        e.mock.units.player["class"], e.mock.units.player.level = cls, level
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        e.lua.eval("""function(known)
+            KNOWN = {}
+            for _, id in ipairs(known) do KNOWN[id] = true end
+            IsPlayerSpell = function(id) return KNOWN[id] or false end
+            NAMES = { [2] = { [15] = "Daggers", [6] = "Polearms" }, [4] = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" } }
+            GetItemSubClassInfo = function(c, s) return NAMES[c] and NAMES[c][s] end
+            UNIQUE = {}
+            C_TooltipInfo.GetItemByID = function(id)
+                return { lines = { { leftText = UNIQUE[id] and "Unique" or "Binds when picked up" } } }
+            end
+        end""")(e.lua.table_from(list(known)))
+        T = e.lua.table
+
+        def gear(iid, name, loc, sub, slot=None, cls_=4, quality=3, bound=True, bind=1, inSet=False, **stats):
+            it = T(id=iid, name=name, quality=quality, ilvl=40, price=900, stack=1, loc=loc, sub=sub, bind=bind,
+                   bound=bound, inSet=inSet, stats=T(**stats), **{"class": cls_})
+            if slot:
+                e.mock.put(0, slot, it)
+            else:
+                e.mock["items"][iid] = it
+        self.gear = gear
+        gear(1100, "Worn Plate Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1105, "Worn Plate Legs", "INVTYPE_LEGS", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        e.mock.worn[1], e.mock.worn[7] = 1100, 1105
+        gear(1201, "Scarlet Chain Leggings", "INVTYPE_LEGS", 3, 1, ITEM_MOD_STRENGTH_SHORT=12)
+        gear(1202, "Unbound Chain Leggings", "INVTYPE_LEGS", 3, 2, bound=False, bind=2, ITEM_MOD_STRENGTH_SHORT=12)
+        gear(1203, "Bound Dagger", "INVTYPE_WEAPON", 15, 3, cls_=2, ITEM_MOD_AGILITY_SHORT=8)
+        gear(1204, "Bound Plate Legs", "INVTYPE_LEGS", 4, 4, ITEM_MOD_STRENGTH_SHORT=20)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        e.update(0.5)
+        return e
+
+    def why(self, e, iid):
+        return e.ns.Vendor.BoundSale(iid, None, True)
+
+    def test_mail_once_you_wear_plate_and_a_weapon_your_class_cannot_use(self):
+        e = self.env()
+        self.assertEqual(self.why(e, 1201), "Mail: you wear plate now")
+        self.assertEqual(self.why(e, 1203), "Daggers: your class can't use it")
+        self.assertIsNone(self.why(e, 1204))                         # plate, and better than yours: an upgrade
+        self.assertIsNone(e.ns.Vendor.BoundSale(1202, None, False))  # not bound: the auction house can take it
+        verdict, _, want = e.ns.Market.Verdict(1201, True)
+        self.assertEqual((verdict, want.why, want.unusable), ("vendor", "Mail: you wear plate now", True))
+        self.assertEqual(e.errors(), [])
+
+    def test_kept_below_forty_and_until_the_game_says_you_know_plate(self):
+        e = self.env(level=35, known=(8737, 9077, 9078))
+        self.assertIsNone(self.why(e, 1201))                         # a paladin of 35 still wears mail
+        e = self.env(level=45, known=(8737, 9077, 9078))
+        self.assertIsNone(self.why(e, 1201))                         # 45, but plate not learnt yet: mail stays
+        e = self.env(level=45, known=(750, 8737, 9077, 9078, 1180))
+        self.assertIsNone(self.why(e, 1203))                         # the game says you know daggers: kept
+        self.assertEqual(e.errors(), [])
+
+    def test_a_main_stat_no_spec_of_your_class_uses(self):
+        e = self.env(cls="WARRIOR")
+        T = e.lua.table
+        self.gear(1210, "Band A", "INVTYPE_FINGER", 0, None, ITEM_MOD_STRENGTH_SHORT=5)
+        self.gear(1211, "Band B", "INVTYPE_FINGER", 0, None, ITEM_MOD_STRENGTH_SHORT=5)
+        e.mock.worn[11], e.mock.worn[12] = 1210, 1211
+        self.gear(1212, "Band of the Magus", "INVTYPE_FINGER", 0, 5, ITEM_MOD_INTELLECT_SHORT=10)
+        self.gear(1213, "Band of Wits", "INVTYPE_FINGER", 0, 6, ITEM_MOD_INTELLECT_SHORT=4, ITEM_MOD_STAMINA_SHORT=12)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        self.assertEqual(self.why(e, 1212), "Intellect: no spec of yours uses it")
+        self.assertIsNone(self.why(e, 1213))                         # its stamina beats your rings: could be yours
+        e = self.env(cls="PALADIN")
+        self.gear(1212, "Band of the Magus", "INVTYPE_FINGER", 0, 5, ITEM_MOD_INTELLECT_SHORT=10)
+        self.assertIsNone(self.why(e, 1212))                         # a Holy paladin lives on intellect
+        self.assertEqual(e.errors(), [])
+
+    def test_never_unique_marked_in_a_set_or_a_look_not_collected(self):
+        e = self.env()
+        e.lua.execute("UNIQUE[1201] = true")
+        self.assertIsNone(self.why(e, 1201))                         # unique: yours to keep
+        e.lua.execute("UNIQUE[1201] = nil")
+        e.db.sell.keep[1201] = True
+        self.assertIsNone(self.why(e, 1201))                         # marked to keep
+        e.db.sell.keep[1201] = None
+        self.assertIsNone(e.ns.Vendor.BoundSale(1201, None, True, 3, True))   # in an equipment set
+        self.gear(51205, "Chain Boots", "INVTYPE_FEET", 3, 7, ITEM_MOD_STRENGTH_SHORT=3)
+        source = e.mock.tmItem(3, 9, 1205, "Chain Boots", False)
+        self.assertIsNone(self.why(e, 51205))                        # a look you have not collected
+        source.isCollected = True
+        self.assertEqual(self.why(e, 51205), "Mail: you wear plate now")
+        self.gear(1206, "Mail Cosmetic", "INVTYPE_CHEST", 5, None)
+        self.assertIsNone(self.why(e, 1206))                         # a cosmetic
+        self.assertEqual(e.errors(), [])
+
+    def test_the_sale_says_why_and_any_item_can_be_taken_off_the_list(self):
+        e = self.env()
+        V, D = e.ns.Vendor, e.ns.Dialog
+        e.mock.openMerchant(True)
+        items, _ = V.Collect(V, "rules")
+        self.assertEqual(sorted((i.id, i.why) for i in items.values()),
+                         [(1201, "Mail: you wear plate now"), (1203, "Daggers: your class can't use it")])
+        e.ns.Market.HasData = e.lua.eval("function() return true end")
+        V.ConfirmAdvised(V)
+        self.assertEqual(D.visible.which, "CCHUD_SELL_CONFIRM")
+        self.assertIn("Sell 2 items?", D.visible.text)
+        self.assertIn("Scarlet Chain Leggings", D.visible.text)
+        self.assertIn("Mail: you wear plate now", D.visible.text)   # each says why
+        self.assertEqual(e.mock.overrides.PADDDOWN, "CLICK ControllerCamHUD_Key_AskRows_PADDDOWN:LeftButton")
+        self.assertIn("Keep it", plain(D.frame.buttons[3].text.text))
+        e.g.ControllerCamHUD_Key_Ask_PAD3.scripts.OnClick()          # X: the first row off the list
+        self.assertFalse(D.visible.rows[1].on)
+        self.assertIn("Sell 1 items?", D.visible.text)
+        self.assertIn("Sell it", plain(D.frame.buttons[3].text.text))
+        e.g.ControllerCamHUD_Key_AskRows_PADDDOWN.scripts.OnClick()  # down: the next row
+        self.assertEqual(D.visible.at, 2)
+        first = D.visible.rows[1]["items"][1].id
+        e.g.ControllerCamHUD_Key_Ask_PAD1.scripts.OnClick()          # A: sell what is still on the list
+        e.mock.advance(2)
+        self.assertEqual(len(e.mock.sold), 1)
+        self.assertNotIn(first, list(e.mock.sold.values()))
+        self.assertIsNone(e.mock.overrides.PADDDOWN)                 # the d-pad is yours again
+        self.assertEqual(e.errors(), [])
+
+
 class QuestItems(SellWhenUnsure, unittest.TestCase):
     """The Quest verdict: what a quest of yours still needs is never sold or put up for auction."""
 
@@ -29177,6 +29402,67 @@ class SlotMarks(unittest.TestCase):
         self.assertIn("slot marks true", rows)
         self.assertIn("ContainerFrameCombinedBags.UpdateItems", rows)
 
+
+
+class UpgradeArrows(unittest.TestCase):
+    """A green arrow on gear clearly better than what you wear in its slot, for the spec you have on: on the game's
+    own bag slots (SlotMarks.lua) and in the HUD's bag window (Vendor.lua's V.UpgradeMark)."""
+
+    def env(self):
+        e = SlotMarks.env(SlotMarks())
+        e.mock.units.player["class"], e.mock.units.player.level = "PALADIN", 45
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        T = e.lua.table
+
+        def gear(iid, name, loc, sub, slot=None, req=None, **stats):
+            it = T(id=iid, name=name, quality=2, ilvl=40, price=900, loc=loc, sub=sub, req=req, stats=T(**stats),
+                   **{"class": 4})
+            if slot:
+                e.mock.put(0, slot, it)
+            else:
+                e.mock["items"][iid] = it
+        self.gear = gear
+        gear(1300, "Worn Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1301, "Strong Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1302, "Weak Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=2)
+        e.mock.worn[1], e.mock.worn[11], e.mock.worn[12] = 1300, 1301, 1302
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        return e
+
+    def test_better_than_what_you_wear_for_your_spec_and_yours_to_put_on(self):
+        e = self.env()
+        V = e.ns.Vendor
+        self.gear(1310, "Plate Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=20)
+        self.gear(1311, "Chain Coif", "INVTYPE_HEAD", 3, ITEM_MOD_STRENGTH_SHORT=40)
+        self.gear(1312, "Helm of Later", "INVTYPE_HEAD", 4, req=50, ITEM_MOD_STRENGTH_SHORT=40)
+        self.gear(1313, "Middling Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=6)
+        self.gear(1314, "Poor Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=1)
+        self.assertTrue(V.UpgradeMark(1310))
+        self.assertFalse(V.UpgradeMark(1311))                        # mail at 45: not for a paladin now
+        self.assertFalse(V.UpgradeMark(1312))                        # level 50 to wear: not yet
+        self.assertTrue(V.UpgradeMark(1313))                         # better than the weaker of your two rings
+        self.assertFalse(V.UpgradeMark(1314))
+        e.mock.worn[1] = 1310                                        # put on: what it beats changes with it
+        e.mock.advance(0.1)
+        self.assertFalse(V.UpgradeMark(1310))
+        self.assertEqual(e.errors(), [])
+
+    def test_an_arrow_on_the_games_own_slot(self):
+        e = self.env()
+        self.gear(1310, "Plate Helm", "INVTYPE_HEAD", 4, 6, ITEM_MOD_STRENGTH_SHORT=20)
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        S = e.ns.SlotMarks
+        mark = S.marks[e.g.ContainerFrameCombinedBags.slots[6]]
+        self.assertTrue(e.db.upgradeArrows)                          # on by default
+        self.assertTrue(mark.up.shown)
+        self.assertTrue(mark.upgrade)
+        self.assertFalse(S.marks[e.g.ContainerFrameCombinedBags.slots[2]].up.shown)   # the axe: no arrow
+        self.assertIsNone(rawget_lua(e, e.g.ContainerFrameCombinedBags.slots[6], "up"))   # (nothing of ours on the game's button)
+        e.cmd("upgradearrows off")
+        e.update(0.1)
+        self.assertFalse(mark.up.shown)
+        self.assertEqual(e.errors(), [])
 
 class BagProbe(unittest.TestCase):
     """/cchud bagprobe: what the game's own bags, bank and menus are here (read only), kept for the next reload."""

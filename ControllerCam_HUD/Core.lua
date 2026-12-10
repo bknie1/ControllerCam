@@ -793,7 +793,12 @@ end
 -- (OnAlt), button4 is Y (OnExtra).
 -- OnCancel(nil, nil, reason): "clicked" when you said no, "override" when it was only taken off the screen
 -- (another question, a fight), which is not an answer.
-local Dialog = { specs = {}, log = {}, KEYS = { "PAD1", "PAD2", "PAD3", "PAD4", "ESCAPE" } }
+-- A question about a list of things, each of which can be taken off it ("Sell these?"): spec.Rows() gives the rows
+-- ({ text =, on = true }), spec.Head(rows) the words over them and spec.Tail(rows) any under them, both asked again
+-- as a row is ticked or not. The d-pad's up and down pick a row, X (or a click on it) takes it off the list or puts
+-- it back (spec.RowWord(row) names that on X's button), and OnAccept(rows) is told which rows are still on.
+local Dialog = { specs = {}, log = {}, KEYS = { "PAD1", "PAD2", "PAD3", "PAD4", "ESCAPE" },
+                 ROW_KEYS = { "PADDUP", "PADDDOWN" }, ROWS = 10, ROW = 18 }
 ns.Dialog = Dialog
 local dialogFrame
 
@@ -832,6 +837,10 @@ local function BuildDialog()
     f.text:SetPoint("TOPRIGHT", f, "TOPRIGHT", -18, -16)
     if f.text.SetWordWrap then f.text:SetWordWrap(true) end
     f.buttons = { DialogButton(f, 1), DialogButton(f, 2), DialogButton(f, 3), DialogButton(f, 4) }
+    -- the rows of a list question, and the words under them
+    f.rows = {}
+    f.tail = ns.FontString(f, 12, "LEFT")
+    if f.tail.SetWordWrap then f.tail:SetWordWrap(true) end
     f:Hide()
     dialogFrame = f
     Dialog.frame = f
@@ -840,12 +849,42 @@ local function BuildDialog()
         if not v then return end
         if key == "PAD1" then Dialog.Click(1)
         elseif key == "PAD2" then Dialog.Click(2)
-        elseif key == "PAD3" then if v.dialog.button3 then Dialog.Click(3) end
+        elseif key == "PAD3" then if v.rows then Dialog.Toggle() elseif v.dialog.button3 then Dialog.Click(3) end
         elseif key == "PAD4" then if v.dialog.button4 then Dialog.Click(4) end
         elseif key == "ESCAPE" then if v.dialog.hideOnEscape ~= false then Dialog.Click(2) end
         end
     end, function() Dialog.Close("override") end)
+    Dialog.rowKeys = ns.PadKeys("AskRows", Dialog.ROW_KEYS, function(key)
+        Dialog.Pick(key == "PADDUP" and -1 or 1)
+    end)
 end
+
+-- One row of a list question: a button the width of the window (a click takes it off the list or puts it back)
+local function DialogRow(f, i)
+    local r = f.rows[i]
+    if r then return r end
+    r = CreateFrame("Button", nil, f)
+    r:SetHeight(Dialog.ROW)
+    r.lit = r:CreateTexture(nil, "BACKGROUND")
+    r.lit:SetAllPoints(r)
+    r.lit:SetColorTexture(1, 0.82, 0.3, 0.14)
+    r.tick = r:CreateTexture(nil, "ARTWORK")
+    r.tick:SetSize(14, 14)
+    r.tick:SetPoint("LEFT", r, "LEFT", 2, 0)
+    r.text = ns.FontString(r, 12, "LEFT")
+    r.text:SetPoint("LEFT", r.tick, "RIGHT", 6, 0)
+    r.text:SetPoint("RIGHT", r, "RIGHT", -2, 0)
+    if r.text.SetWordWrap then r.text:SetWordWrap(false) end
+    r:SetScript("OnClick", ns.Protect(function()
+        local v = Dialog.visible
+        if v and v.rows and r.index then v.at = r.index; Dialog.Toggle() end
+    end))
+    f.rows[i] = r
+    return r
+end
+
+Dialog.TICK_ON = "Interface\\RaidFrame\\ReadyCheck-Ready"
+Dialog.TICK_OFF = "Interface\\RaidFrame\\ReadyCheck-NotReady"
 
 local function KeyLabel(key, text, spec)
     -- with mouse and keyboard the buttons are clicked; only "no" has a key of its own, Escape (when it closes)
@@ -858,26 +897,44 @@ local function KeyLabel(key, text, spec)
     return ("%s  %s"):format(name, text)
 end
 
-function Dialog.Show(which, ...)
-    local spec = Dialog.specs[which]
-    if not spec then return false end
-    if Dialog.visible then Dialog.Close("override") end
-    if not dialogFrame then BuildDialog() end
-    local f = dialogFrame
-    local ok, text = pcall(string.format, spec.text, ...)
-    text = ok and text or spec.text
-    if spec.Footer then                                       -- a line under it that depends on the moment
-        local okF, footer = pcall(spec.Footer)
-        if okF and type(footer) == "string" and footer ~= "" then text = text .. "\n\n" .. footer end
+-- A text's height once laid out (guessed from the text where that cannot be had)
+local function TextHeight(fs, text)
+    if text == "" then return 0 end
+    local okH, h = pcall(fs.GetStringHeight, fs)
+    if okH and type(h) == "number" and h > 0 then return h end
+    local lines = 1
+    for _ in text:gmatch("\n") do lines = lines + 1 end
+    return (lines + math.floor(#text / 60)) * 15
+end
+
+local function Asked(spec, fn, ...)
+    if type(fn) ~= "function" then return "" end
+    local ok, out = pcall(fn, ...)
+    return (ok and type(out) == "string") and out or ""
+end
+
+-- Lay the window out: its words, the rows of a list (the ones in sight), the words under them, its buttons
+function Dialog.Draw()
+    local v, f = Dialog.visible, dialogFrame
+    if not (v and f) then return end
+    local spec, rows = v.dialog, v.rows
+    local text = v.head or v.text
+    if rows then
+        text = Asked(spec, spec.Head, rows)
+        v.tail = Asked(spec, spec.Tail, rows)
+        if spec.Footer then                                   -- a line under it that depends on the moment
+            local footer = Asked(spec, spec.Footer)
+            if footer ~= "" then v.tail = (v.tail ~= "" and (v.tail .. "\n\n") or "") .. footer end
+        end
     end
-    f.text:SetJustifyH(spec.list and "LEFT" or "CENTER")
+    f.text:SetJustifyH((spec.list or rows) and "LEFT" or "CENTER")
     f.text:SetText(text)
-    local order = { { 1, spec.button1, "PAD1" }, { 3, spec.button3, "PAD3" }, { 4, spec.button4, "PAD4" },
-                    { 2, spec.button2, "PAD2" } }
+    local order = { { 1, spec.button1, "PAD1" }, { 3, rows and spec.RowWord and Asked(spec, spec.RowWord, rows[v.at or 1])
+                    or spec.button3, "PAD3" }, { 4, spec.button4, "PAD4" }, { 2, spec.button2, "PAD2" } }
     local shown = {}
     for _, o in ipairs(order) do
         local b = f.buttons[o[1]]
-        if o[2] then
+        if o[2] and o[2] ~= "" then
             b.text:SetText(KeyLabel(o[3], o[2], spec))
             b:Show()
             shown[#shown + 1] = b
@@ -885,25 +942,93 @@ function Dialog.Show(which, ...)
             b:Hide()
         end
     end
-    f:SetWidth(math.max(spec.list and 520 or 440, #shown * 160 + 20))
+    local width = math.max((spec.list or rows) and 520 or 440, #shown * 160 + 20)
+    f:SetWidth(width)
     for i, b in ipairs(shown) do                              -- side by side along the bottom, centred
         b:ClearAllPoints()
         b:SetPoint("BOTTOM", f, "BOTTOM", (i - (#shown + 1) / 2) * 160, 14)
     end
-    -- as tall as its words, measured once they are laid out (guessed from the text where that cannot be had)
-    local okH, h = pcall(f.text.GetStringHeight, f.text)
-    if not (okH and type(h) == "number" and h > 0) then
-        local lines = 1
-        for _ in text:gmatch("\n") do lines = lines + 1 end
-        h = (lines + math.floor(#text / 60)) * 15
+    -- as tall as its words (and its rows), measured once they are laid out
+    local h = TextHeight(f.text, text)
+    local lines = { text }
+    local inSight = 0
+    if rows then
+        local n = #rows
+        inSight = math.min(n, Dialog.ROWS)
+        v.at = math.max(1, math.min(v.at or 1, n))
+        v.top = math.max(1, math.min(v.top or 1, v.at, n - inSight + 1))
+        if v.at > v.top + inSight - 1 then v.top = v.at - inSight + 1 end
+        for i = 1, inSight do
+            local k = v.top + i - 1
+            local row, r = rows[k], DialogRow(f, i)
+            r.index = k
+            r:ClearAllPoints()
+            r:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -(16 + h + 8 + (i - 1) * Dialog.ROW))
+            r:SetWidth(width - 36)
+            r.tick:SetTexture(row.on and Dialog.TICK_ON or Dialog.TICK_OFF)
+            r.text:SetText(row.text)
+            r.text:SetAlpha(row.on and 1 or 0.5)
+            if k == v.at then r.lit:Show() else r.lit:Hide() end
+            r:Show()
+        end
+        for _, row in ipairs(rows) do lines[#lines + 1] = (row.on and "   " or "   (off) ") .. tostring(row.text) end
     end
-    f:SetHeight(math.max(120, h + 76))
+    for i = inSight + 1, #f.rows do f.rows[i]:Hide() end
+    local rowsH = inSight > 0 and (inSight * Dialog.ROW + 8) or 0
+    local tail = rows and v.tail or ""
+    f.tail:ClearAllPoints()
+    f.tail:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -(16 + h + rowsH + 10))
+    f.tail:SetPoint("TOPRIGHT", f, "TOPRIGHT", -18, -(16 + h + rowsH + 10))
+    f.tail:SetText(tail)
+    if tail ~= "" then f.tail:Show(); lines[#lines + 1] = "\n" .. tail else f.tail:Hide() end
+    local tailH = tail ~= "" and (TextHeight(f.tail, tail) + 10) or 0
+    f:SetHeight(math.max(120, h + rowsH + tailH + 76))
+    v.text = table.concat(lines, "\n")                        -- (what was asked, as the log keeps it)
+    if not rows then v.text = text end
+end
+
+function Dialog.Show(which, ...)
+    local spec = Dialog.specs[which]
+    if not spec then return false end
+    if Dialog.visible then Dialog.Close("override") end
+    if not dialogFrame then BuildDialog() end
+    local f = dialogFrame
+    local rows
+    if spec.Rows then
+        local okR, got = pcall(spec.Rows)
+        rows = okR and type(got) == "table" and #got > 0 and got or nil
+    end
+    local ok, text = pcall(string.format, spec.text or "", ...)
+    text = ok and text or spec.text or ""
+    if spec.Footer and not rows then                          -- a line under it that depends on the moment
+        local okF, footer = pcall(spec.Footer)
+        if okF and type(footer) == "string" and footer ~= "" then text = text .. "\n\n" .. footer end
+    end
+    Dialog.visible = { which = which, text = text, head = text, dialog = spec, rows = rows, at = 1, top = 1 }
+    Dialog.Draw()
     f:Show()
-    Dialog.visible = { which = which, text = text, dialog = spec }
     Dialog.log[#Dialog.log + 1] = Dialog.visible
     Dialog.keys:Set(true)
+    if Dialog.rowKeys then Dialog.rowKeys:Set(rows ~= nil) end
     ns.CheckBar("question " .. tostring(which) .. " asked")
     return true
+end
+
+-- The d-pad in a list question: the row above or below
+function Dialog.Pick(way)
+    local v = Dialog.visible
+    if not (v and v.rows) then return end
+    v.at = math.max(1, math.min(#v.rows, (v.at or 1) + way))
+    Dialog.Draw()
+end
+
+-- X in a list question: the chosen row off the list, or back on it
+function Dialog.Toggle()
+    local v = Dialog.visible
+    local row = v and v.rows and v.rows[v.at or 1]
+    if not row then return end
+    row.on = not row.on
+    Dialog.Draw()
 end
 
 local function TakeDown()
@@ -911,6 +1036,7 @@ local function TakeDown()
     Dialog.visible = nil
     if dialogFrame then dialogFrame:Hide() end
     if Dialog.keys then Dialog.keys:Set(false) end
+    if Dialog.rowKeys then Dialog.rowKeys:Set(false) end
     return v
 end
 
@@ -920,7 +1046,15 @@ function Dialog.Click(index)
     if not v then return end
     local spec = v.dialog
     if index == 1 then
-        if spec.OnAccept then spec.OnAccept() end
+        if spec.OnAccept then spec.OnAccept(v.rows) end
+    elseif index == 3 and v.rows then
+        Dialog.visible = v                                    -- (X on a list: a row off it or back; still asked)
+        if Dialog.log[#Dialog.log] ~= v then Dialog.log[#Dialog.log + 1] = v end
+        if dialogFrame then dialogFrame:Show() end
+        if Dialog.keys then Dialog.keys:Set(true) end
+        if Dialog.rowKeys then Dialog.rowKeys:Set(true) end
+        Dialog.Toggle()
+        return
     elseif index == 3 then
         if spec.OnAlt then spec.OnAlt() end
     elseif index == 4 then

@@ -137,6 +137,14 @@ Primária e secundária
 Qualquer especialização
 não é seu tipo de armadura
 abaixo do que você usa
+tecido
+couro
+malha
+placas
+%s: agora você usa armadura de %s
+%s: sua classe não pode usar isso
+%s: sua classe não pode usá-lo
+%s: nenhuma especialização sua usa isso
 %d itens depositados
 %d itens tirados do banco
 %d itens ficaram onde estavam: o jogo não quis movê-los.
@@ -165,7 +173,6 @@ Nada para depositar: seu banco não tem nada do que você carrega, e nada está 
 Nada está marcado para o banco. Aponte para um item e use Marcar item.
 %d itens, %s
 ...e mais %d
-Vender ao vendedor: %s
 Ainda não há preços de leilão: visite a casa de leilões uma vez.
 Mantidos: valem mais na casa de leilões
 Mantidos para suas profissões
@@ -183,6 +190,9 @@ Vender armas e armaduras até qual qualidade?\n\nComum (branco): %s\nIncomum (ve
 Comum
 Incomum
 Vender %d itens?\n\n%s
+Vender
+Vender ao vendedor: %s
+Guardar
 Vender
 O movimento rápido funciona com um vendedor (vender), um banqueiro (depositar, sacar), em uma troca ou na caixa de correio.
 Aponte para um item primeiro.
@@ -486,6 +496,8 @@ sem regra
 %s: sem marca
 Marcas de tipo nos espaços das bolsas
 um pequeno canto em cada item das bolsas e do banco do jogo, na cor do seu tipo: equipamento azul, consumíveis verde, mercadorias âmbar, itens de missão dourado, lixo cinza. Um favorito seu ganha uma estrela dourada, e um item que você marcou como sempre lixo uma moeda, para ver de relance o que fica e o que vai
+Setas de melhoria nos espaços das bolsas
+uma pequena seta verde no equipamento das bolsas claramente melhor do que o que você usa naquele espaço, para a especialização ativa. Só equipamento que você pode vestir agora, do tipo de armadura do seu nível; anéis, berloques e armas de uma mão são comparados com o mais fraco dos seus dois
 O jogo manteve seus Fragmentos de Alma: destrua-os pelas bolsas dele.
 O jogo só destrói um Fragmento de Alma quando você mesmo pressiona: defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
 Fragmentos de Alma sobrando destruídos: %d
@@ -1179,13 +1191,16 @@ salva uma descrição da interface de controle deste cliente (para solução de 
 mostrar esta lista
 os últimos erros do HUD, mesmo após recarregar (para relatá-los)
 Tudo
-Equipamento
+Armadura
+Armas
 Consumíveis
 Mercadorias
 Novo
+Melhorias
 Inteligente
 Por tipo
 Como nas bolsas
+Equipamento
 Reagentes
 Outros
 Nada aqui.
@@ -1214,6 +1229,8 @@ Negociar
 Os botões do controle voltam após o combate.
 %s ou %s: de volta às bolsas
 Segure para destruir
+Abas
+Para os itens
 Todas as bolsas
 Só esta bolsa
 Colocar

@@ -137,6 +137,14 @@ Primär und sekundär
 Jede Spezialisierung
 nicht deine Rüstungsart
 schlechter als das, was du trägst
+Stoff
+Leder
+Kette
+Platte
+%s: du trägst jetzt %s
+%s: deine Klasse kann das nicht tragen
+%s: deine Klasse kann das nicht benutzen
+%s: keine deiner Spezialisierungen nutzt das
 %d Gegenstände eingezahlt
 %d Gegenstände aus der Bank genommen
 %d Gegenstände blieben, wo sie waren: Das Spiel wollte sie nicht bewegen.
@@ -165,7 +173,6 @@ Nichts einzulagern: deine Bank hat nichts von dem, was du trägst, und nichts is
 Nichts ist für die Bank markiert. Zeige auf einen Gegenstand und nutze Gegenstand markieren.
 %d Gegenstände, %s
 ...und %d weitere
-An den Händler verkaufen: %s
 Noch keine Auktionspreise: besuche einmal das Auktionshaus.
 Behalten: im Auktionshaus mehr wert
 Behalten für deine Berufe
@@ -184,6 +191,9 @@ Gewöhnlich
 Ungewöhnlich
 %d Gegenstände verkaufen?\n\n%s
 Verkaufen
+An den Händler verkaufen: %s
+Behalten
+Doch verkaufen
 Schnelles Verschieben funktioniert bei einem Händler (verkaufen), einem Bankier (einzahlen, abheben), im Handel oder am Briefkasten.
 Zeige zuerst auf einen Gegenstand.
 Schnelles Verschieben: Gegenstand, auf den du zeigst, verkaufen, einzahlen, handeln oder verschicken
@@ -486,6 +496,8 @@ keine Regel
 %s: keine Markierung
 Art-Markierungen auf deinen Taschenplätzen
 eine kleine Ecke an jedem Gegenstand in den Taschen und der Bank des Spiels, gefärbt nach seiner Art: Ausrüstung blau, Verbrauchbares grün, Handwerkswaren bernsteinfarben, Questgegenstände gold, Plunder grau. Ein Favorit bekommt einen goldenen Stern, und ein Gegenstand, den du auf Immer Plunder gesetzt hast, eine Münze, damit du auf einen Blick siehst, was bleibt und was geht
+Verbesserungspfeile auf deinen Taschenplätzen
+ein kleiner grüner Pfeil auf Ausrüstung in deinen Taschen, die deutlich besser ist als das, was du in diesem Platz trägst, für die Spezialisierung, die du gerade nutzt. Nur Ausrüstung, die du jetzt anlegen kannst, in der Rüstungsart deiner Stufe; Ringe, Schmuckstücke und Einhandwaffen werden mit dem schwächeren deiner beiden verglichen
 Das Spiel hat deine Seelensplitter behalten: zerstöre sie in seinen eigenen Taschen.
 Das Spiel zerstört einen Seelensplitter nur auf deinen eigenen Tastendruck: lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
 Überzählige Seelensplitter zerstört: %d
@@ -1179,13 +1191,16 @@ eine Beschreibung der Gamepad-Oberfläche dieses Clients speichern (zur Fehlersu
 diese Liste anzeigen
 die letzten Fehler des HUD, auch nach einem Neuladen (um sie zu melden)
 Alle
-Ausrüstung
+Rüstung
+Waffen
 Verbrauchbares
 Handwerkswaren
 Neu
+Verbesserungen
 Clever
 Nach Art
 Wie in den Taschen
+Ausrüstung
 Reagenzien
 Sonstiges
 Nichts hier.
@@ -1214,6 +1229,8 @@ Handeln
 Controller-Tasten kommen nach dem Kampf zurück.
 %s oder %s: zurück zu den Taschen
 Halten zum Zerstören
+Reiter
+Zu den Gegenständen
 Alle Taschen
 Nur diese Tasche
 Hineinlegen

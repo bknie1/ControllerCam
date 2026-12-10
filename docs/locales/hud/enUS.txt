@@ -137,6 +137,14 @@ Primary and secondary
 Any spec
 not your armour type
 below what you wear
+cloth
+leather
+mail
+plate
+%s: you wear %s now
+%s: your class can't wear it
+%s: your class can't use it
+%s: no spec of yours uses it
 deposited %d items
 took %d items out of the bank
 %d items stayed where they were: the game would not move them.
@@ -165,7 +173,6 @@ Nothing to deposit: your bank holds none of what you carry, and nothing is marke
 Nothing is marked for the bank. Point at an item and use Mark item.
 %d items, %s
 ...and %d more
-Sell to the vendor: %s
 No auction house prices yet: visit the auction house once.
 Kept: worth more at the auction house
 Kept for your professions
@@ -184,6 +191,9 @@ Common
 Uncommon
 Sell %d items?\n\n%s
 Sell
+Sell to the vendor: %s
+Keep it
+Sell it
 Quick move works at a vendor (sell), a banker (deposit, withdraw), in a trade or at the mailbox.
 Point at an item first.
 Quick move: sell, bank, trade or mail the item you point at
@@ -486,6 +496,8 @@ no rule
 %s: no mark
 Kind marks on your bag slots
 a small corner on each item in the game's own bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. A favourite of yours gets a gold star, and an item you set as always junk a coin, so you can tell at a glance what stays and what goes
+Upgrade arrows on your bag slots
+a small green arrow on gear in your bags that is clearly better than what you wear in its slot, for the spec you have on. Only gear you can put on now, of the armour you wear at your level; rings, trinkets and one-handers are weighed against the weaker of your two
 The game kept your Soul Shards: destroy them from its own bags.
 The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings.
 Spare Soul Shards destroyed: %d
@@ -1179,13 +1191,16 @@ save a description of this client's Gamepad UI (for troubleshooting)
 show this list
 the last errors the HUD met, also after a reload (to report them)
 All
-Equipment
+Armour
+Weapons
 Consumables
 Trade goods
 New
+Upgrades
 Smart
 By type
 As in your bags
+Equipment
 Reagents
 Other
 Nothing here.
@@ -1214,6 +1229,8 @@ Trade
 Controller buttons return after the fight.
 %s or %s: back to bags
 Hold to destroy
+Tabs
+To the items
 All bags
 Only this bag
 Put in

@@ -137,6 +137,14 @@ Principale et secondaire
 Toute spécialisation
 pas votre type d'armure
 inférieur à ce que vous portez
+tissu
+cuir
+mailles
+plaques
+%s : votre armure est désormais en %s
+%s : votre classe ne peut pas le porter
+%s : votre classe ne peut pas l'utiliser
+%s : aucune de vos spécialisations ne s'en sert
 %d objets déposés
 %d objets retirés de la banque
 %d objets sont restés où ils étaient : le jeu n'a pas voulu les déplacer.
@@ -165,7 +173,6 @@ Rien à déposer : votre banque ne contient rien de ce que vous portez, et rien 
 Rien n'est marqué pour la banque. Pointez un objet et utilisez Marquer l'objet.
 %d objets, %s
 ...et %d de plus
-Vendre au marchand : %s
 Pas encore de prix d'enchères: passez une fois à l'hôtel des ventes.
 Gardé : vaut plus à l’hôtel des ventes
 Gardé pour vos métiers
@@ -184,6 +191,9 @@ Commun
 Peu commun
 Vendre %d objets ?\n\n%s
 Vendre
+Vendre au marchand : %s
+Le garder
+Le vendre
 Le déplacement rapide fonctionne chez un marchand (vente), un banquier (dépôt, retrait), lors d'un échange ou à la boîte aux lettres.
 Pointez d'abord un objet.
 Déplacement rapide: vendre, déposer, échanger ou envoyer par courrier l'objet que vous visez
@@ -486,6 +496,8 @@ aucune règle
 %s: sans marque
 Marques de type sur vos emplacements de sac
 un petit coin sur chaque objet des sacs et de la banque du jeu, coloré selon son type : équipement bleu, consommables vert, artisanat ambre, objets de quête or, camelote gris. Un de vos favoris reçoit une étoile dorée, et un objet que vous avez mis en toujours camelote une pièce, pour voir d'un coup d'œil ce qui reste et ce qui part
+Flèches d'amélioration sur vos emplacements de sac
+une petite flèche verte sur l'équipement de vos sacs nettement meilleur que ce que vous portez à cet emplacement, pour la spécialisation active. Seulement l'équipement que vous pouvez porter maintenant, du type d'armure de votre niveau ; anneaux, bijoux et armes à une main sont comparés au plus faible de vos deux
 Le jeu a gardé vos fragments d'âme : détruisez-les depuis ses propres sacs.
 Le jeu ne détruit un fragment d'âme que si vous appuyez vous-même : attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
 Fragments d'âme en trop détruits : %d
@@ -1179,13 +1191,16 @@ enregistrer une description de l'interface manette de ce client (pour le dépann
 afficher cette liste
 les dernières erreurs du HUD, même après un rechargement (pour les signaler)
 Tout
-Équipement
+Armure
+Armes
 Consommables
 Artisanat
 Nouveau
+Améliorations
 Malin
 Par type
 Comme dans vos sacs
+Équipement
 Composants
 Autres
 Rien ici.
@@ -1214,6 +1229,8 @@ Joindre
 Les boutons de la manette reviennent après le combat.
 %s ou %s: retour aux sacs
 Maintenir pour détruire
+Onglets
+Vers les objets
 Tous les sacs
 Ce sac seulement
 Mettre dedans
