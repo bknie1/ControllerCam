@@ -76,8 +76,8 @@ Gioco di volo: facile
 i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma non viene tenuto alcun record. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e il tuo record su ogni rotta viene tenuto
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
-Giochi di carte con il tuo gruppo
-il poker (Texas Hold'em, a fiches, mai con l'oro) e il duello di carte, a un tavolo per il tuo gruppo: aprine uno con /cchud poker o /cchud duel (o le loro scorciatoie), e il tuo gruppo viene avvisato; ognuno si siede con una pressione. Numeri sigillati mescolano le carte, e ogni HUD li controlla alla fine della partita
+Giochi di carte
+poker (Texas Hold'em), blackjack e il duello di carte, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud duel (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e al duello contro il manichino da addestramento; oppure apri un tavolo di poker o di duello per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1091,7 +1091,6 @@ Quali riquadri
 Finestra della chat
 Nomi in chat
 Canali
-Giochi con il tuo gruppo
 Filtri
 Messaggi di errore
 Elenco missioni
@@ -1286,6 +1285,8 @@ Carta alta: %s
 Tocca a te al tavolo da poker.
 Le carte della mano %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
 %s ha aperto un tavolo da poker per il tuo gruppo. Apri Poker (/cchud poker) per sederti.
+Gioca contro un PNG
+Gioca contro %d PNG
 Apri un tavolo
 Siediti
 Vedi %d
@@ -1309,10 +1310,13 @@ All-in
 Senza fiches
 Ha lasciato il tavolo
 Gioca dalla prossima mano
+Tocca a te: %d per vedere
+Tocca a te
+Tocca a %s
 Tocca a te: %d per vedere, %d s
 Tocca a te: %d s
 Tocca a %s, %d s
-Il poker si gioca con il tuo gruppo. Unisciti a un gruppo, poi apri qui un tavolo.
+Gioca a Texas Hold'em contro PNG, per fiches. Sinistra e destra scelgono quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
 Nessun tavolo è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
 Tavolo di %s: %s. A ti fa sedere.
 Gioca chiunque sia seduto. A distribuisce la prima mano.
@@ -1320,8 +1324,10 @@ In attesa che il tuo gruppo si sieda.
 In attesa che %s distribuisca.
 Mescolo con il numero sigillato di ogni posto.
 %s ha tutte le fiches.
-Tavolo di %s, bui %d e %d%s
+Hai finito le fiches. A avvia una nuova partita, con %d fiches a testa.
 mano %d
+Contro PNG, bui %d e %d%s
+Tavolo di %s, bui %d e %d%s
 %d fiches
 Mazziere
 Vince %d
@@ -1332,7 +1338,31 @@ Mano %d: la distribuzione corrispondeva ai numeri sigillati
 Mano %d: la distribuzione non corrispondeva ai numeri sigillati
 Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
-apre o chiude il tavolo da poker: Texas Hold'em con il tuo gruppo, a fiches (mai con l'oro). Apri un tavolo e il tuo gruppo viene avvisato; ognuno si siede con una pressione
+Quanti PNG
+apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro da 1 a 4 PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
+Carta
+Stai
+Raddoppia: %d in più
+Una nuova pila di %d fiches
+Distribuisci: puntata %d
+Blackjack! Vinci %d.
+Vinci %d.
+Il banco sballa. Vinci %d.
+Pareggio: la tua puntata torna a te.
+Oltre 21: perdi %d.
+Il banco ha blackjack. Perdi %d.
+Vince il banco. Perdi %d.
+Blackjack
+Dà le carte un goblin del cartello. Il banco sta su ogni 17; il blackjack paga 3 a 2.
+Il banco: %d
+Il banco: %d scoperto
+Il banco
+Tu: %d
+Scegli la puntata con la croce direzionale, poi A distribuisce.
+Il banco pesca fino a 17.
+Hai finito le fiches. Il banco ti dà una nuova pila.
+La tua puntata: %d
+apre o chiude il blackjack contro il banco, per fiches (mai per oro): un goblin dà le carte, il banco sta su ogni 17 e il blackjack paga 3 a 2. Giochi da solo; le tue fiches restano
 Colpo
 Guardia
 Branco di lupi

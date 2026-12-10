@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: ControllerCam HUD: Cards
-## Notes: Card games at your party's table: poker (Texas Hold'em, for chips, never gold) and the card duel (practise it against the training dummy). Loaded only while it is switched on in the HUD's options.
+## Notes: Card games, for chips, never gold: poker (Texas Hold'em) against NPC players or at your party's table, Blackjack against a goblin house, and the card duel (practise it against the training dummy). Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
 ## Version: 1.6.19
 ## X-License: MIT
@@ -11,7 +11,10 @@
 
 Cards.lua
 Poker.lua
+PokerBot.lua
 PokerWindow.lua
+Blackjack.lua
+BlackjackWindow.lua
 DuelCards.lua
 Duel.lua
 DuelBot.lua

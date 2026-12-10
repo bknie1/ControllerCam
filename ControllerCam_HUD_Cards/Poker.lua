@@ -12,6 +12,10 @@
 -- At the hand's end the host's HUD shows every sealed number, and each HUD checks the cards it saw against the
 -- deck they make (P.fair): a dealer's HUD that changed a card is caught there.
 -- Rules simplified for now: an all-in raise smaller than a full raise does not stop the others raising again.
+-- Alone (or in a party, as you like): a table on your HUD alone, you against 1 to 4 NPC players (PokerBot.lua),
+-- as the card duel's practice is (Duel.lua). The same rules run it: the NPC players' moves come to the same
+-- P.OnMove a guest's would, each one's cards reach that player alone (they do not see yours), and they move about a
+-- second apart so you can follow them. Nothing waits on you there: your turn has no clock.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -30,7 +34,9 @@ P.NEXT = 6              -- seconds between hands (after a hand won by folds)
 P.SHOWN = 10            -- after a showdown: the cards stay up this long
 
 local function Now() return GetTime and GetTime() or 0 end
-local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) end
+local function Me()
+    return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player"))
+end
 
 local PHASE = { wait = "w", seal = "s", bet = "b", show = "d", over = "o" }
 local PHASE_OF = { w = "wait", s = "seal", b = "bet", d = "show", o = "over" }
@@ -44,6 +50,42 @@ local function Split(text, sep)
         out[#out + 1] = text:sub(from, a - 1)
         from = b + 1
     end
+end
+
+---------------------------------------------------------------------------
+-- Where the game is played: at a party's table, or alone against NPC players (on this HUD alone)
+---------------------------------------------------------------------------
+P.practice = nil        -- { t = the table you play at alone }
+P.BOTS_MOST = 4         -- NPC players at most (and 1 at least)
+
+function P.Table()
+    if P.practice then return P.practice.t end
+    return T.Seen(P.GAME)
+end
+
+function P.AtTable(t)
+    if P.practice then return t == P.practice.t end
+    return t ~= nil and T.at == t
+end
+
+-- The table the host's game runs on (yours: the one you host, or the one you play at alone)
+local function Here() return P.practice and P.practice.t or T.at end
+
+-- A move of yours: to the host's HUD (yours, alone)
+function P.Send(payload)
+    if P.practice then
+        P.OnMove(P.practice.t, P.practice.t.host, payload)
+        return true
+    end
+    return T.Move(payload)
+end
+
+-- For one player alone: their cards (alone, the NPC players' go to them, yours to you)
+local function Private(name, payload)
+    local t = P.practice and P.practice.t
+    if not t then return T.Private(name, payload) end
+    if name == t.host then return P.OnPrivate(t, payload) end
+    if P.Bot then P.Bot.OnPrivate(name, payload) end
 end
 
 ---------------------------------------------------------------------------
@@ -127,7 +169,7 @@ local function Pot()
 end
 
 function P.Encode()
-    local t = T.at
+    local t = Here()
     local seats, ring, results = {}, {}, {}
     for i, name in ipairs(t.seats) do
         local p, cards, flag = H.players[name], "", "w"
@@ -156,19 +198,25 @@ function P.Encode()
 end
 
 function P.Publish()
-    if H and T.at and T.at.mine then T.State(P.Encode(), true) end
+    if not H then return end
+    if P.practice then return P.OnState(P.practice.t, P.Encode()) end
+    if T.at and T.at.mine then T.State(P.Encode(), true) end
 end
 
 local function Drop(name)
     if H then H.players[name] = nil end
-    T.Unseat(name)
+    if not P.practice then T.Unseat(name) end
 end
 
 function P.Turn(i)
     H.toAct = i
     H.turnId = (H.turnId or 0) + 1
-    H.deadline = Now() + P.TURN
     local id, name = H.turnId, H.ring[i]
+    if P.practice then                                    -- (alone: no clock; the NPC players take their time)
+        H.deadline = nil
+        return P.Publish()
+    end
+    H.deadline = Now() + P.TURN
     P.Publish()
     C_Timer.After(P.TURN, function()
         if H and H.turnId == id and H.phase == "bet" then           -- (time: a free check, else a fold)
@@ -180,7 +228,7 @@ end
 
 -- Deal a hand (the host): the blinds, then the sealed deal
 function P.Deal()
-    local t = T.at
+    local t = Here()
     if not (t and t.mine and H) or H.phase == "seal" or H.phase == "bet" then return false end
     for name, p in pairs(H.players) do
         if p.gone then Drop(name) end
@@ -193,8 +241,10 @@ function P.Deal()
             if p.chips > 0 then live[#live + 1] = name end
         end
     end
-    if #live < 2 then
-        if H.started and #live == 1 then H.phase, H.winner = "over", live[1] else H.phase = "wait" end
+    local broke = P.practice and H.players[t.host] and H.players[t.host].chips <= 0
+    if #live < 2 or broke then                           -- (alone, out of chips: the game is over for you)
+        if broke then H.phase, H.winner = "over", nil
+        elseif H.started and #live == 1 then H.phase, H.winner = "over", live[1] else H.phase = "wait" end
         H.ring, H.results, H.toAct = live, nil, nil
         P.Publish()
         return false
@@ -231,7 +281,11 @@ function P.Deal()
     H.phase = "seal"
     P.Publish()
     local hand = H.hand
-    T.Seal(hand, function(key) P.Dealt(hand, key) end)
+    if P.practice then                                    -- (alone: nobody to seal a number against)
+        P.Dealt(hand, T.NewSeed() .. "," .. T.NewSeed())
+    else
+        T.Seal(hand, function(key) P.Dealt(hand, key) end)
+    end
     return true
 end
 
@@ -243,7 +297,7 @@ function P.Dealt(hand, key)
     for i, name in ipairs(H.ring) do
         local p = H.players[name]
         p.cards = { H.deck[i], H.deck[n + i] }
-        T.Private(name, "c" .. hand .. ";" .. p.cards[1] .. p.cards[2])
+        Private(name, "c" .. hand .. ";" .. p.cards[1] .. p.cards[2])
     end
     H.phase = "bet"
     local first = NextNeeding(n == 2 and 2 or (2 % n + 1))   -- (before the flop: after the big blind)
@@ -354,7 +408,7 @@ function P.Finish(won, folded)
     H.results, H.phase, H.toAct = won, "show", nil
     local hand = H.hand
     P.Publish()
-    T.Reveal(hand)
+    if not P.practice then T.Reveal(hand) end
     C_Timer.After(folded and P.NEXT or P.SHOWN, function()
         if H and H.hand == hand and H.phase == "show" then P.Deal() end
     end)
@@ -362,7 +416,8 @@ end
 
 -- A new game at the same table (the host): everyone's chips back to the start
 function P.NewGame()
-    if not (H and T.at and T.at.mine) or H.phase == "seal" or H.phase == "bet" then return false end
+    local t = Here()
+    if not (H and t and t.mine) or H.phase == "seal" or H.phase == "bet" then return false end
     for _, p in pairs(H.players) do p.chips = P.STACK end
     H.started, H.winner, H.buttonSeat = false, nil, nil
     return P.Deal()
@@ -407,10 +462,11 @@ function P.OnState(t, payload)
         if not P.said[key] then
             P.said[key] = true
             P.raise = P.MinRaiseTo()
-            if not (P.Shown and P.Shown()) then ns.Say(L["Your turn at the poker table."]) end
+            if not (P.Shown and P.Shown()) and not P.practice then ns.Say(L["Your turn at the poker table."]) end
         end
     end
     if was and was.hand ~= v.hand then P.mine = P.mine and P.mine.hand == v.hand and P.mine or nil end
+    if P.practice and P.Bot then P.Bot.Think(v) end
     if P.Refresh then P.Refresh() end
 end
 
@@ -492,7 +548,7 @@ function P.OnLeft()
 end
 
 function P.OnSat() if P.Refresh then P.Refresh() end end
-function P.CanSeat() return true end
+function P.CanSeat() return not P.practice end
 function P.Invite(host)
     return L["%s opened a poker table for your party. Open Poker (/cchud poker) to sit down."]:format(host)
 end
@@ -501,11 +557,62 @@ end
 -- You, at the table
 ---------------------------------------------------------------------------
 function P.MySeat()
+    if P.practice then return 1 end
     local t = T.at
     return t and T.Seated(t, Me()) or nil
 end
 
-function P.Hosting() return T.at ~= nil and T.at.mine == true end
+function P.Hosting()
+    if P.practice then return true end
+    return T.at ~= nil and T.at.mine == true
+end
+
+---------------------------------------------------------------------------
+-- Alone, against NPC players
+---------------------------------------------------------------------------
+-- How many NPC players sit with you (kept between sessions)
+function P.Bots()
+    local n = tonumber(ns.db and ns.db.pokerBots) or 3
+    return math.max(1, math.min(P.BOTS_MOST, math.floor(n)))
+end
+
+function P.SetBots(n)
+    if P.practice then return P.Bots() end               -- (at the table: leave it to choose again)
+    n = math.max(1, math.min(P.BOTS_MOST, math.floor(n or 3)))
+    if ns.db then ns.db.pokerBots = n end
+    return n
+end
+
+function P.Practice()
+    if T.at or P.practice or not P.Bot then return false end
+    local me = Me() or "?"
+    local seats = { me }
+    for _, name in ipairs(P.Bot.New(P.Bots(), me)) do seats[#seats + 1] = name end
+    P.practice = { t = { id = "practice", game = P.GAME, host = me, seats = seats, max = #seats, mine = true } }
+    P.OnOpened(P.practice.t)
+    for i = 2, #seats do H.players[seats[i]] = NewPlayer() end
+    P.Deal()
+    return true
+end
+
+function P.EndPractice()
+    if not P.practice then return false end
+    P.practice, H, P.view, P.mine, P.fair = nil, nil, nil, nil, nil
+    if P.Bot then P.Bot.New(0) end
+    if P.Refresh then P.Refresh() end
+    return true
+end
+
+-- An NPC player's move, as a guest's would come
+function P.BotMove(name, payload)
+    if P.practice then P.OnMove(P.practice.t, name, payload) end
+end
+
+-- Leave: the table, or the game alone
+function P.Leave()
+    if P.practice then return P.EndPractice() end
+    return T.Leave()
+end
 
 -- Your turn now?
 function P.MyTurn()
@@ -554,26 +661,35 @@ end
 -- What A, X and Y do now: { a = { text, fn }, x = ..., y = ... }
 function P.Choices()
     local out = {}
-    local t = T.Seen(P.GAME)
+    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local t = P.Table()
     local v = P.view
-    if not (ns.Comm and ns.Comm.GroupChannel()) then return out end
+    local n = P.Bots()
+    local alone = { n == 1 and L["Play against one NPC player"] or L["Play against %d NPC players"]:format(n),
+                    function() return P.Practice() end }
     if not t then
-        out.a = { L["Open a table"], function() return T.Open(P.GAME) end }
+        if grouped then
+            out.a = { L["Open a table"], function() return T.Open(P.GAME) end }
+            out.y = alone
+        else
+            out.a = alone
+        end
         return out
     end
-    if T.at ~= t then
+    if not P.AtTable(t) then
         if #t.seats < (t.max or P.SEATS) then out.a = { L["Sit down"], function() return T.Sit(t.host) end } end
+        out.y = alone
         return out
     end
     if P.MyTurn() then
         local call = P.ToCall()
-        out.a = { call > 0 and L["Call %d"]:format(call) or L["Check"], function() return T.Move("c") end }
+        out.a = { call > 0 and L["Call %d"]:format(call) or L["Check"], function() return P.Send("c") end }
         if P.CanRaise() then
             local to = P.raise > 0 and P.raise or P.MinRaiseTo()
             local word = to >= P.MostTo() and L["All in: %d"] or (v.current > 0 and L["Raise to %d"] or L["Bet %d"])
-            out.x = { word:format(to), function() return T.Move("r" .. to) end }
+            out.x = { word:format(to), function() return P.Send("r" .. to) end }
         end
-        out.y = { L["Fold"], function() return T.Move("f") end }
+        out.y = { L["Fold"], function() return P.Send("f") end }
         return out
     end
     if P.Hosting() and v and (v.phase == "wait" or v.phase == "over") then
@@ -584,8 +700,14 @@ function P.Choices()
             elseif ready >= 2 then out.a = { L["Deal"], function() return P.Deal() end } end
         end
     end
-    if not P.InHand() then out.y = { L["Leave the table"], function() return T.Leave() end } end
+    if not P.InHand() then out.y = { L["Leave the table"], function() return P.Leave() end } end
     return out
+end
+
+-- Can you choose how many NPC players sit with you now? (before you sit down with them)
+function P.ChoosingBots()
+    local t = P.Table()
+    return not P.practice and not (t and P.AtTable(t))
 end
 
 T.Register(P.GAME, P)
@@ -593,6 +715,7 @@ T.Register(P.GAME, P)
 function P.Describe()
     local v = P.view
     return ("poker: %s; your cards %s; deals checked %d, caught %d"):format(
-        v and ("hand %d, %s, %d seats"):format(v.hand, v.phase, #v.seats) or "no table seen",
+        v and ("hand %d, %s, %d seats%s"):format(v.hand, v.phase, #v.seats, P.practice and ", against NPC players" or "")
+            or "no table seen",
         P.mine and table.concat(P.mine.cards, "") or "none", P.checked, P.caught)
 end

@@ -73,8 +73,8 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
-    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker", "duel" },
-      bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Duel" } },
+    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker", "blackjack", "duel" },
+      bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Blackjack", "ControllerCamHUD_Duel" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
@@ -305,8 +305,8 @@ ns.RegisterSetting({
 
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
-    label = "Card games with your party",
-    tip = "poker (Texas Hold'em, for chips, never gold) and the card duel, at a table for your party: open one with /cchud poker or /cchud duel (or their key bindings), and your party is told; each player sits down with a press. Sealed numbers shuffle the cards, and every HUD checks them when the game ends",
+    label = "Card games",
+    tip = "poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({

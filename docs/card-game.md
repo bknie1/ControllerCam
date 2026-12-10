@@ -208,6 +208,41 @@ practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
 - **Not yet seen in the game:** the new card faces and set colours; the creature card icons (paths are guesses
   from the game's icon set); a draft between two real players; the dummy's pace.
 
+## Built: solo table games (2026-12-09)
+
+The user's direction: "even just something like Blackjack or Poker should be playable solo against NPCs or a house."
+Both are in `ControllerCam_HUD_Cards`, under the same switch, now named "Card games" (it was "Card games with your
+party").
+
+- **Poker against NPC players** (`Poker.lua`, `PokerBot.lua`; `/cchud poker`). Alone, A sits you down with them
+  (Y in a party, where A still opens a party table). Before that, left and right choose how many: 1 to 4, kept for
+  next time (`ns.db.pokerBots`).
+  - The table runs on your HUD alone, as the duel's practice does (`P.practice`, `P.Table`, `P.Send`). Nothing is
+    sent to anyone, and there is no seal: there is nobody to cheat.
+  - The rules are the party table's. Each NPC player's move goes to the same `P.OnMove` a guest's HUD would send.
+    Each gets its own two cards the way you get yours, and none of them sees yours or the deck.
+  - They move a second apart (`Bot.WAIT`). Your turn has no clock, because nobody is waiting on you.
+  - How they play, plainly: a hand strength from 0 to 1. Before the flop it comes from a pair, high cards, the same
+    faction and connected cards. After it, from the best hand with the table's cards. It is less when that hand is
+    the table's own, and more with four of a flush to draw to. A strong hand raises; a fair one calls when the price
+    is right; a weak one checks when that is free and folds when it is not.
+  - Each NPC player is a little looser or bolder than the next, and a little chance keeps the same hand from always
+    playing the same way. Their names are everyday folk of the eight peoples.
+  - Out of chips, the game is over for you, and A starts a new one with everyone back at 1,000.
+- **Blackjack against a goblin house** (`Blackjack.lua`, `BlackjackWindow.lua`; `/cchud blackjack` or its key
+  binding). A goblin of the Steamwheedle Cartel deals, and the house is always the dealer.
+  - Bets are 10 to 500 chips. The d-pad sets the bet between hands: up and down by 10, left and right by 50.
+  - The deck is the poker deck, shuffled fresh each hand.
+  - The house stands on every 17, and blackjack pays 3 to 2. The house checks its hidden card for a blackjack
+    first; you can double on your first two cards.
+  - The house's cards come a second apart, so you can follow them.
+  - A hits, X stands, Y doubles. Each is bound only while it has a use, and the triggers are never taken.
+  - Not built yet: splitting a pair, insurance and surrender. Splitting needs a second hand on the table and a
+    fourth button.
+  - Your chips are kept between sessions (`ns.db.blackjack`): chips, hands played, hands won, and the most you
+    ever held. Out of chips, the house gives you a new stack of 1,000. The debug report shows the line.
+- **Not yet seen in the game:** both windows, the NPC players' pace, and whether they feel too loose or too tight.
+
 ## Roadmap
 
 1. **First version (built 2026-12-09):** starter decks only (the 8 starter cards and 2 class cards). Two players at a table, turns,
@@ -216,5 +251,5 @@ practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
    Field Guide's defeats; the draft; the training dummy; dice; the match record.
 3. **Next for the duel:** play-test reports from the record; more silly cards here and there (a hand swap needs a
    reveal step, see above); more sets (quilboar, gnolls, trolls, the Defias by name); trading between players.
-4. **Solo table games:** poker against NPC players and Blackjack against a goblin house, on the same card face and
-   the poker deck.
+4. **Solo table games (built 2026-12-09):** poker against 1 to 4 NPC players and Blackjack against a goblin house,
+   on the same card face and the four-faction deck. See "Built: solo table games" above.

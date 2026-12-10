@@ -76,8 +76,8 @@ Jogo de voo: fácil
 as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhum recorde é guardado. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e o seu recorde em cada rota é guardado
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
-Jogos de cartas com seu grupo
-pôquer (Texas Hold'em, com fichas, nunca com ouro) e o duelo de cartas, numa mesa para o seu grupo: abra uma com /cchud poker ou /cchud duel (ou os atalhos deles), e seu grupo é avisado; cada jogador se senta com um toque. Números lacrados embaralham as cartas, e cada HUD os confere quando o jogo termina
+Jogos de cartas
+pôquer (Texas Hold'em), blackjack e o duelo de cartas, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud duel (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e o duelo contra o boneco de treino; ou abra uma mesa de pôquer ou de duelo para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -1091,7 +1091,6 @@ Quais quadros
 Janela de bate-papo
 Nomes no bate-papo
 Canais
-Jogos com seu grupo
 Filtros
 Mensagens de erro
 Lista de missões
@@ -1286,6 +1285,8 @@ Carta alta: %s
 É a sua vez na mesa de pôquer.
 As cartas da mão %d não batem com os números lacrados da mesa: o HUD de quem dá as cartas as mudou.
 %s abriu uma mesa de pôquer para o seu grupo. Abra Pôquer (/cchud poker) para se sentar.
+Jogar contra um PNJ
+Jogar contra %d PNJs
 Abrir uma mesa
 Sentar
 Pagar %d
@@ -1309,10 +1310,13 @@ All-in
 Sem fichas
 Saiu da mesa
 Joga a próxima mão
+Sua vez: %d para pagar
+Sua vez
+Vez de %s
 Sua vez: %d para pagar, %d s
 Sua vez: %d s
 Vez de %s, %d s
-O pôquer é jogado com o seu grupo. Entre em um grupo e abra uma mesa aqui.
+Jogue Texas Hold'em contra PNJs, por fichas. Esquerda e direita escolhem quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
 Nenhuma mesa aberta no seu grupo. A abre uma: seu grupo é avisado, e cada jogador se senta com um toque.
 Mesa de %s: %s. A faz você se sentar.
 Todos que se sentam jogam. A dá a primeira mão.
@@ -1320,8 +1324,10 @@ Esperando seu grupo se sentar.
 Esperando %s dar as cartas.
 Embaralhando com o número lacrado de cada lugar.
 %s tem todas as fichas.
-Mesa de %s, blinds %d e %d%s
+Você ficou sem fichas. A começa um novo jogo, com %d fichas para cada um.
 mão %d
+Contra PNJs, blinds %d e %d%s
+Mesa de %s, blinds %d e %d%s
 %d fichas
 Carteador
 Ganha %d
@@ -1332,7 +1338,31 @@ Mão %d: a distribuição bateu com os números lacrados
 Mão %d: a distribuição não bateu com os números lacrados
 Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
-abre ou fecha a mesa de pôquer: Texas Hold'em com o seu grupo, com fichas (nunca com ouro). Abra uma mesa e seu grupo é avisado; cada jogador se senta com um toque
+Quantos PNJs
+abre ou fecha a mesa de pôquer: Texas Hold'em por fichas (nunca por ouro), contra 1 a 4 PNJs ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque
+Pedir carta
+Parar
+Dobrar: mais %d
+Uma nova pilha de %d fichas
+Dar as cartas: aposta %d
+Blackjack! Você ganha %d.
+Você ganha %d.
+A banca estourou. Você ganha %d.
+Empate: sua aposta volta para você.
+Passou de 21: você perde %d.
+A banca tem blackjack. Você perde %d.
+A banca ganha. Você perde %d.
+Blackjack
+Um goblin do cartel dá as cartas. A banca para em qualquer 17; blackjack paga 3 para 2.
+A banca: %d
+A banca: %d à mostra
+A banca
+Você: %d
+Escolha sua aposta com o direcional, depois A dá as cartas.
+A banca compra até 17.
+Você ficou sem fichas. A banca lhe dá uma nova pilha.
+Sua aposta: %d
+abre ou fecha o blackjack contra a banca, por fichas (nunca por ouro): um goblin dá as cartas, a banca para em qualquer 17 e blackjack paga 3 para 2. Você joga sozinho; suas fichas ficam guardadas
 Golpe
 Guarda
 Matilha de lobos

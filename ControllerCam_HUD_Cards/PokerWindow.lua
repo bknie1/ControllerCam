@@ -3,8 +3,10 @@
 -- their cards. In the middle, the cards on the table, the pot and what just happened; under it, your two cards
 -- and the hand they make. With the controller: A, X and Y do what the line at the bottom says (check or call,
 -- raise, fold; open a table, sit down, deal), the d-pad sets how much a raise is (up and down by the big blind,
--- left and right by five), B closes the window (the game goes on: a turn you do not take is taken for you). With
--- the mouse: click the words at the bottom. The d-pad and B are bound to the window while it is open, and A, X
+-- left and right by five), B closes the window (the game goes on: a turn you do not take is taken for you). Alone,
+-- or as you like in a party: A (Y in a party) sits you down against NPC players, and before that left and right
+-- choose how many (1 to 4); that game waits for you while the window is closed. With the mouse: click the words
+-- at the bottom. The d-pad and B are bound to the window while it is open, and A, X
 -- and Y only while they have a use (ns.PadKeys); a fight closes it and gives every button back.
 
 local ADDON = ...
@@ -184,6 +186,17 @@ end
 function W:Clock()
     if not (frame and frame:IsShown()) then return end
     local v = P.view
+    if P.practice then                                    -- (alone: no clock)
+        if not (v and v.phase == "bet") then return end
+        local who = v.seats[v.toAct]
+        if P.MyTurn() then
+            local call = P.ToCall()
+            frame.turn:SetText(call > 0 and L["Your turn: %d to call"]:format(call) or L["Your turn"])
+        elseif who then
+            frame.turn:SetText(L["%s to act"]:format(who.name))
+        end
+        return
+    end
     local left = W.Left(v)
     if not left then return end
     local who = v.seats[v.toAct]
@@ -198,15 +211,15 @@ end
 
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
-    local t, v = T.Seen(P.GAME), P.view
+    local t, v = P.Table(), P.view
     local names = t and t.seats or {}
     if v and t and v.host ~= t.host then v = nil end
     local status = ""
-    if not (ns.Comm and ns.Comm.GroupChannel()) then
-        status = L["Poker is played with your party. Join a party, then open a table here."]
+    if not t and not (ns.Comm and ns.Comm.GroupChannel()) then
+        status = L["Play Texas Hold'em against NPC players, for chips. Left and right choose how many sit with you. Join a party to play with your friends."]
     elseif not t then
         status = L["No table is open in your party. A opens one: your party is told, and each player sits down with a press."]
-    elseif T.at ~= t then
+    elseif not P.AtTable(t) then
         status = L["%s's table: %s. A sits you down."]:format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if P.Hosting() then
@@ -218,11 +231,16 @@ function W:Refresh()
     elseif v.phase == "seal" then
         status = L["Shuffling with every seat's sealed number."]
     elseif v.phase == "over" then
-        status = L["%s has every chip."]:format(names[v.winner] or "?")
+        status = names[v.winner] and L["%s has every chip."]:format(names[v.winner])
+            or L["You are out of chips. A starts a new game, with %d chips each."]:format(P.STACK)
     end
     frame.status:SetText(status)
-    frame.sub:SetText(t and L["%s's table, blinds %d and %d%s"]:format(t.host, P.SMALL, P.BIG,
-        v and v.hand > 0 and (", " .. L["hand %d"]:format(v.hand)) or "") or "")
+    local hand = v and v.hand > 0 and (", " .. L["hand %d"]:format(v.hand)) or ""
+    if P.practice then
+        frame.sub:SetText(L["Against NPC players, blinds %d and %d%s"]:format(P.SMALL, P.BIG, hand))
+    else
+        frame.sub:SetText(t and L["%s's table, blinds %d and %d%s"]:format(t.host, P.SMALL, P.BIG, hand) or "")
+    end
 
     -- the seats
     local me = P.MySeat()
@@ -302,6 +320,7 @@ function W:Refresh()
         frame.amount:SetText(L["Up and down: %d more or less; left and right: %d"]:format(P.BIG, 5 * P.BIG))
     end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
+    if P.ChoosingBots() then hints[#hints + 1] = { "PADDLEFT", L["How many NPC players"], mouse = false } end
     hints[#hints + 1] = { "PAD2", L["Close"] }
     ns.Hints(frame.hint, hints, W.Press)
     for which, k in pairs(W.act) do k:Set(choices[which] ~= nil) end
@@ -316,6 +335,8 @@ function W:Pad(key)
     local pick = (key == "PAD1" and choices.a) or (key == "PAD3" and choices.x) or (key == "PAD4" and choices.y)
     if pick then
         pick[2]()
+    elseif P.ChoosingBots() and (key == "PADDLEFT" or key == "PADDRIGHT") then
+        P.SetBots(P.Bots() + (key == "PADDRIGHT" and 1 or -1))
     elseif key == "PADDUP" then P.SetRaise(P.raise + P.BIG)
     elseif key == "PADDDOWN" then P.SetRaise(P.raise - P.BIG)
     elseif key == "PADDRIGHT" then P.SetRaise(P.raise + 5 * P.BIG)
@@ -353,4 +374,4 @@ T.onChange = function() W:Refresh() end
 function ControllerCamHUD_Poker() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_POKER = L["Poker"]
 ns.RegisterCommand("poker", function() W:Toggle() end, "/cchud poker",
-    "open or close the poker table: Texas Hold'em with your party, for chips (never gold). Open a table and your party is told; each player sits down with a press")
+    "open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press")

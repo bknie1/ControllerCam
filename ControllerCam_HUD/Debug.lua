@@ -727,6 +727,7 @@ D.SECTIONS = {
     { "table games", function()
         local out = { ns.Table and ns.Table.Describe() or nil }
         if ns.Poker then out[#out + 1] = ns.Poker.Describe() end
+        if ns.Blackjack then out[#out + 1] = ns.Blackjack.Describe() end
         if ns.Duel then
             out[#out + 1] = ns.Duel.Describe()
             for _, line in ipairs(ns.Duel.Record()) do out[#out + 1] = "  " .. line end
