@@ -99,7 +99,9 @@ on unless the player turns it off (the map's switch is how you go invisible). Al
 `Comm.Said`, `Comm.Pack`).
 
 - **Your guild's fishing board** (`ControllerCam_HUD_Fishing/FishShare.lua`, option `guildFish`, off).
-  - The fish journal has a fourth page, Guild. Before you join, the page says what joining sends, and A joins.
+  - The Field Guide's Fish page has a Guild board part (X goes round the parts). Before you join, it says what
+    joining sends, and A joins. At the water, the fishing interface says how many of the water's records you
+    hold, and a catch is set against your guild's heaviest there.
   - Your own bests are kept whether you join or not: each kind's heaviest and best rated, by water and week.
   - Joined, a new best goes to the guild in one message, at most once every 3 minutes.
   - At login, and when you join, the HUD asks the guild for this week's board and your water's. Each HUD answers

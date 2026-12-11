@@ -659,7 +659,8 @@ end
 -- Fishing: you, at the water
 ---------------------------------------------------------------------------
 -- w = { caught, away, bait = seconds left or nil, unknown = fish here not landed yet, known = landed here,
--- whole = every fish of this water is known, capped = your skill is at its cap }
+-- whole = every fish of this water is known, capped = your skill is at its cap, guide = the button that opens
+-- the Field Guide's Fish page, until it has been opened once }
 N.BAIT_LOW = 60
 function N.FishWords(w)
     if (w.away or 0) >= 2 and w.away >= (w.caught or 0) then
@@ -670,6 +671,9 @@ function N.FishWords(w)
     end
     if w.bait and w.bait < N.BAIT_LOW then
         return L["Bait's nearly spent. Another on the hook keeps my skill up."]
+    end
+    if w.guide then
+        return L["Every catch goes in my Field Guide, with its weight and its stars. %s opens it between casts."]:format(w.guide)
     end
     if (w.unknown or 0) > 0 then
         return L["Fish here I haven't landed yet: %d. Keep casting."]:format(w.unknown)
@@ -689,6 +693,11 @@ function N.Fishing()
     if remark then return N.Speak("fish", host, C.Speaker(remark), C.Words(remark)) end
     local w = { caught = J.session and J.session.caught or 0, away = J.session and J.session.away or 0,
                 bait = F.BaitLeft and Num(Try(F.BaitLeft)) or nil, unknown = 0, known = 0 }
+    local G = ns.FishGame                               -- (where the catches are kept, until you have looked)
+    if G and G.Opens and not ns.db.fishGuideSeen and Try(G.Opens, G) then
+        local key = Try(G.StartKey)
+        w.guide = key and (ns.KeyText and ns.KeyText(key) or key) or nil
+    end
     local waters, whole = Try(J.Waters)
     w.whole = whole and true or false
     for _, s in ipairs(waters or {}) do
@@ -713,9 +722,10 @@ function N.JournalWords(kinds, whole)
 end
 
 function N.Journal()
-    local host = rawget(_G, "ControllerCamHUD_FishJournalWindow")
+    -- (the journal is the Field Guide's Fish page: FishJournal.lua)
     local W = ns.FishJournal
-    if not (host and W and W.Fish and ns.ShownPlain(host)) then return N.Hush("journal") end
+    local host = W and W.Shown and Try(W.Shown, W) and rawget(_G, "ControllerCamHUD_GuideWindow")
+    if not (host and W.Fish and ns.ShownPlain(host)) then return N.Hush("journal") end
     local list = Try(W.Fish)
     local _, whole = Try(ns.FishLog and ns.FishLog.Waters)
     return N.Speak("journal", host, N.Me(), N.JournalWords(type(list) == "table" and #list or 0, whole))

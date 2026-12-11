@@ -304,8 +304,9 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 
 All of it is mock-tested only until played.
 
-1. **Fish journal** (`FishLog.lua` the book, `FishLore.lua` the lines, `FishJournal.lua` the window,
-   `FishPanel.lua` the fishing interface). Weights are made up; the lore is translated with every other text. A water's list of fish
+1. **Fish journal** (`FishLog.lua` the book, `FishLore.lua` the lines, `FishJournal.lua` the Field Guide's Fish
+   page, which is where the journal is read: it has no window of its own; `FishPanel.lua` the fishing interface: the
+   water where the target frame sits, the session at the bottom). Weights are made up; the lore is translated with every other text. A water's list of fish
    comes from Improved Forever's data when that addon is loaded (read at runtime, never copied) and from what
    was landed there otherwise. To see in the game: that fished loot is told apart, that "got away" counts,
    that the interface fits between the line and the gamepad bars.

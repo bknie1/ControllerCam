@@ -290,7 +290,7 @@ function S.Heard(text, sender)
             end
         end
     end
-    if ns.FishJournal and ns.FishJournal.page == "guild" then ns.FishJournal:Refresh() end
+    if ns.FishJournal then ns.FishJournal:Refresh() end
 end
 
 -- A guildmate landed the heaviest of a kind heard of at the water you are fishing now
@@ -365,7 +365,7 @@ C_Timer.After(S.ASK_LOGIN, function() if S.On() then S.Ask(true) end end)   -- (
 ns.RegisterSetting({
     key = "guildFish", kind = "boolean", default = true, command = "guildfish", section = "Fishing",
     label = "Your guild's fishing board",
-    tip = "joined, your best catches go quietly to your guild, and your guildmates' come to your fish journal's Guild page, each as their own HUD says; off, nothing is sent or read",
+    tip = "joined, your best catches go quietly to your guild, and your guildmates' come to the Guild board on the Field Guide's Fish page, each as their own HUD says; off, nothing is sent or read",
     onChange = function(on)
         if on then S.Ask(true) end
         if ns.FishJournal then ns.FishJournal:Refresh() end
@@ -373,7 +373,8 @@ ns.RegisterSetting({
 })
 
 ---------------------------------------------------------------------------
--- The journal's Guild page (FishJournal.lua): this week, the water you are at, then every water heard of
+-- The Guild board on the Field Guide's Fish page (FishJournal.lua): this week, the water you are at, then every
+-- water heard of
 ---------------------------------------------------------------------------
 local function Count(board)
     local who, kinds = {}, 0
@@ -391,7 +392,7 @@ function S.Rows()
     local out = {}
     local week = S.Week(S.Today())
     local n, kinds = Count(S.Leaders(nil, week))
-    out[1] = { kind = "week", week = week, name = L["This week"], sub = L["%d anglers, %d kinds"]:format(n, kinds) }
+    out[1] = { kind = "week", week = week, name = L["This week"], sub = L["Anglers: %d     Kinds: %d"]:format(n, kinds) }
     local _, here = ns.FishLog.Where()
     local maps = {}
     for _, r in pairs(S.Saved().recs) do maps[r.map] = true end
@@ -400,7 +401,7 @@ function S.Rows()
     for map in pairs(maps) do
         local a, k = Count(S.Leaders(map))
         waters[#waters + 1] = { kind = "water", map = map, name = S.WaterName(map), here = map == here,
-            sub = (map == here and (L["Where you are"] .. "     ") or "") .. L["%d anglers, %d kinds"]:format(a, k) }
+            sub = (map == here and (L["Where you are"] .. "     ") or "") .. L["Anglers: %d     Kinds: %d"]:format(a, k) }
     end
     table.sort(waters, function(a, b) if a.here ~= b.here then return a.here end return a.name < b.name end)
     for _, w in ipairs(waters) do out[#out + 1] = w end
@@ -408,13 +409,17 @@ function S.Rows()
 end
 
 local function Who(name) return name == Me() and L["you"] or name end
+function S.IsMe(name) return name ~= nil and name == Me() end
 
 local function Rated(r)
     return ("|T%s:0|t %d/12 %s"):format(ns.FishLog.STAR, S.StarSum(r.s), Who(r.who))
 end
 
--- The chosen row: icon, name, facts, the board's lines
-function S.Detail(item)
+-- The chosen row: icon, name, facts, the board's lines: each kind's name, and under it its heaviest (a water's:
+-- the best few anglers) and whose catch earned the most stars. gold and grey: the colours of a name and of a
+-- quiet word, as the page shows them (a book's ink, or the dark page's)
+function S.Detail(item, gold, grey)
+    gold, grey = gold or GOLD, grey or GREY
     local board = item.kind == "week" and S.Leaders(nil, item.week) or S.Leaders(item.map)
     local kinds = {}
     for id, b in pairs(board) do kinds[#kinds + 1] = { id = id, b = b, name = S.FishName(id) or ("item:" .. id) } end
@@ -428,9 +433,9 @@ function S.Detail(item)
             heavy[#heavy + 1] = ns.FishLog.Pounds(r.w / 10) .. " " .. Who(r.who)
                 .. (item.kind == "week" and (" (" .. S.WaterName(r.map) .. ")") or "")
         end
-        local line = GOLD .. k.name .. "|r  " .. table.concat(heavy, ", ")
-        if k.b.rated then line = line .. GREY .. "     " .. Rated(k.b.rated) .. "|r" end
-        lines[#lines + 1] = line
+        local line = table.concat(heavy, ", ")
+        if k.b.rated then line = line .. grey .. (line ~= "" and "     " or "") .. Rated(k.b.rated) .. "|r" end
+        lines[#lines + 1] = gold .. k.name .. "|r\n" .. line
     end
     local facts
     if not ns.Comm.InGuild() then
@@ -443,6 +448,42 @@ function S.Detail(item)
         facts = L["Heard from %d of your guild's anglers. Each catch is as their own HUD says."]:format((Count(board)))
     end
     return ns.media.bobber, item.name, facts, table.concat(lines, "\n")
+end
+
+-- How you stand on a water's board: the kinds on it, how many of them you hold the heaviest of, and whether
+-- anyone but you is on it
+function S.Standing(map)
+    local me, board = Me(), S.Leaders(map)
+    local kinds, lead = 0, 0
+    for _, b in pairs(board) do
+        if b.heavy[1] then
+            kinds = kinds + 1
+            if b.heavy[1].who == me then lead = lead + 1 end
+        end
+    end
+    return kinds, lead, S.Others(board)
+end
+
+-- The same in a line, for the fishing interface and the Field Guide (nil: no guild, or its talk is off)
+function S.StandingWords(map)
+    if not (ns.Comm and ns.Comm.InGuild()) or ns.db.comm == false then return nil end
+    if not S.Joined() then return L["Guild board: not joined"] end
+    local kinds, lead, others = S.Standing(map)
+    if not others then return L["Guild board: no guildmate has a catch here yet"] end
+    return L["Guild board: you hold %d of %d records here"]:format(lead, kinds)
+end
+
+-- A kind you just landed against the board at this water: a guildmate's heaviest, or that the heaviest is yours
+-- (nil: nobody else has landed one here, so there is nothing to compare)
+function S.Compare(id, map)
+    if not (S.On() and id and map) then return nil end
+    local b = S.Leaders(map)[id]
+    local r = b and b.heavy[1]
+    if not r then return nil end
+    local pounds = ns.FishLog.Pounds(r.w / 10)
+    if r.who ~= Me() then return L["Your guild's heaviest here: %s, %s"]:format(pounds, r.who) end
+    if #b.heavy > 1 then return L["Your guild's heaviest here is yours: %s"]:format(pounds) end
+    return nil
 end
 
 -- Is anyone but you on this board?

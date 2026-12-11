@@ -1,11 +1,13 @@
 -- ControllerCam HUD: the Field Guide (the window).
--- /cchud guide, or its key binding. The journal of everything you learn by playing, its pages down the left edge as
--- the game's own controller windows keep their tabs:
+-- /cchud guide, or its key binding. The journal of everything you learn by playing, its pages' tabs in a row across
+-- the top (the shoulder buttons go left and right along them, as they do along the game's own tabs):
 --   Recent (what it recorded and learned lately, newest first: where it always opens), Bestiary and Fauna (the creatures you came across, telling more the more you
 --   defeat), Flora, Fish and Ore (every herb, fish and ore, where each is found and what it pays), Places (the
 --   zones you walked), then Hides, Cloth, Items and Money (what is worth your time: what to sell of what you hold,
 --   what to gather with your skills, what to make with your recipes, each with its reasons).
--- With the controller: the shoulder buttons go up and down the pages, the D-pad up and down the list, left and
+-- The Fish page is also the fish journal (FishJournal.lua): X goes round every fish, your catches, the waters,
+-- the tackle and your guild's board, and A does what the chosen row is for.
+-- With the controller: the shoulder buttons go left and right along the pages, the D-pad up and down the list, left and
 -- right to the next letter (the letters run along the top), Y orders by name or the other way (price, most
 -- defeated, latest visit), X shows everything or a part of it, A puts the chosen thing on your farm list (on the
 -- Recent page: opens the entry), B closes. The Recent page never takes RT (nor does any page take LT). With the mouse: point at a row, click a page.
@@ -43,8 +45,10 @@ W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRS
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
 local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above the rows and below them
 local WIDTH, HEIGHT = 960, 540                 -- as a window, at least (tall enough for the longest entry)
-W.TABS_X, W.TABS_WIDE, W.TABS_TOP = 16, 128, 66   -- the pages' tabs, down the left edge, from under the rule
-W.TAB_TALL, W.TAB_LEAST, W.TAB_GAP = 32, 16, 8 -- a tab's height (less on a short page), and between the parts
+W.TABS_X, W.TABS_TOP = 16, 8                   -- the pages' tabs, in a row across the top: this far in, and under the rule
+W.TAB_TALL, W.TAB_GAP = 28, 10                 -- a tab's height, and the room between the three parts
+W.TAB_PAD, W.TAB_ICON = 8, 18                  -- room each side of a tab's icon and name, and the icon's size
+W.TAB_ROW = W.TABS_TOP + W.TAB_TALL + 6        -- the room the row of tabs takes, above the letters and the list
 W.PART_WIDE, W.PART_TALL = 0.74, 0.8           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
 W.MARGIN = 22                                  -- room between the words and the page's edges
@@ -162,12 +166,22 @@ local function Loaded(tex, name)
         .. ", " .. (tex.IsShown and (tex:IsShown() and "shown" or "hidden") or "?")
 end
 
--- The journal's page shown now (GuidePages.lua), or nil on an item page
+-- The journal's page shown now (GuidePages.lua), or nil on an item page. The Fish page is the fish journal's while
+-- the fishing module is there (FishJournal.lua: your catches, waters, tackle and your guild's board)
 local function Source(page)
+    page = page or W.page
+    if page == "fishing" and ns.FishJournal and ns.FishJournal.Source then return ns.FishJournal.Source end
     local S = ns.GuidePages
-    return S and S[page or W.page] or nil
+    return S and S[page] or nil
 end
 W.Source = Source
+
+-- With a fishing pole in your hands X and B are fishing's: while the guide is open they are the guide's, and
+-- fishing's again the moment it closes (Fishing.lua: F.WindowOpen)
+local function Fishing()
+    local F = ns.Fishing
+    if F and F.active and F.Bind then F:Bind() end
+end
 
 ---------------------------------------------------------------------------
 -- Building
@@ -177,18 +191,19 @@ local function Tab(page)
     t.page = page
     t.sel = t:CreateTexture(nil, "BACKGROUND")
     t.sel:SetAllPoints(t)
-    t.bar = t:CreateTexture(nil, "ARTWORK")                        -- the chosen page's mark, along its edge
-    t.bar:SetPoint("TOPLEFT", t, "TOPLEFT", 0, 0)
+    t.bar = t:CreateTexture(nil, "ARTWORK")                        -- the chosen page's mark, along its foot
     t.bar:SetPoint("BOTTOMLEFT", t, "BOTTOMLEFT", 0, 0)
-    t.bar:SetWidth(3)
+    t.bar:SetPoint("BOTTOMRIGHT", t, "BOTTOMRIGHT", 0, 0)
+    t.bar:SetHeight(3)
     t.icon = t:CreateTexture(nil, "ARTWORK")
-    t.icon:SetSize(18, 18)
-    t.icon:SetPoint("LEFT", t, "LEFT", 9, 0)
+    t.icon:SetSize(W.TAB_ICON, W.TAB_ICON)
+    t.icon:SetPoint("LEFT", t, "LEFT", W.TAB_PAD, 0)
     t.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     t.icon:SetTexture(W.ICONS[page])
     t.name = ns.FontString(t, 10, "LEFT")
-    t.name:SetPoint("LEFT", t.icon, "RIGHT", 7, 0)
+    t.name:SetPoint("LEFT", t.icon, "RIGHT", 6, 0)
     t.name:SetText(W.TITLES[page])
+    if t.name.SetWordWrap then t.name:SetWordWrap(false) end
     t:SetScript("OnClick", ns.Protect(function(self) W:Page(self.page) end))
     return t
 end
@@ -218,11 +233,11 @@ local function Build()
         frame.lines[i] = t
     end
     local page = frame.page
-    -- the book's spine between the list and the entry, and the edge of the tabs (W:Layout places them)
+    -- the book's spine between the list and the entry, and the line under the tabs (W:Layout places them)
     frame.spine = page:CreateTexture(nil, "BORDER")
     frame.spine:SetWidth(10)
     frame.edge = page:CreateTexture(nil, "ARTWORK")
-    frame.edge:SetWidth(1)
+    frame.edge:SetHeight(1)
     frame.rule = page:CreateTexture(nil, "ARTWORK")                -- under the title
     frame.rule:SetHeight(2)
     -- a soft wash of light behind the title, fading to the right, so it reads where the paper is darkest
@@ -371,7 +386,7 @@ local function Build()
     frame:SetScript("OnUpdate", ns.Protect(function(_, elapsed) W:Turnover(elapsed) end))
 
     W.keys = ns.PadKeys("Guide", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
-    frame:SetScript("OnHide", ns.Protect(function() W.keys:Set(false) end))
+    frame:SetScript("OnHide", ns.Protect(function() W.keys:Set(false); Fishing() end))
     -- (Escape is one of its keys while it is open. It is not put on the game's list of windows that Escape
     -- closes: the game goes through that list with its own code, and an entry of ours spoils the run.)
     frame:Hide()
@@ -491,13 +506,59 @@ function W.TopReport()
 end
 
 -- The frame's size and the page's: a window over most of the screen, or the whole screen with everything on
--- the page drawn larger, at the size set. The tabs down the left, then the list (as many rows as the page is tall
+-- the page drawn larger, at the size set. The tabs across the top, then the list (as many rows as the page is tall
 -- for), the spine, and the chosen one's entry.
 -- How tall a text is drawn (at least its size at the text size set, where the game cannot say)
 local function Tall(fs, least)
     local ok, v = pcall(fs.GetStringHeight, fs)
     v = ok and ns.Plain(v)
     return math.max(type(v) == "number" and v or 0, least)
+end
+
+-- The tabs, in a row across the top: each as wide as its icon and its name. Where they do not all fit (a narrow
+-- page, a large text, a language of long words) only the chosen page keeps its name and the others are their icons.
+local function Wide(fs, text)
+    local ok, v = pcall(fs.GetStringWidth, fs)
+    v = ok and ns.Plain(v)
+    if type(v) == "number" and v > 0 then return v end
+    return #tostring(text or "") * 6                               -- (where the game cannot say)
+end
+function W:PlaceTabs()
+    if not (frame and self.tabsTop) then return end
+    local room = (self.wide or WIDTH) - 2 * W.TABS_X
+    local bare = W.TAB_ICON + 2 * W.TAB_PAD
+    local wide, total = {}, 0
+    for _, p in ipairs(W.PAGES) do
+        if W.GAP_BEFORE[p] then total = total + W.TAB_GAP end
+        wide[p] = bare + 6 + math.ceil(Wide(W.tabs[p].name, W.TITLES[p]))
+        total = total + wide[p]
+    end
+    self.tabIcons = total > room
+    local pad = W.TAB_PAD
+    if self.tabIcons then                                          -- (still too wide, at the largest text: the
+        local gaps = 0                                             -- icons close up, as near as they need to)
+        for _, p in ipairs(W.PAGES) do if W.GAP_BEFORE[p] then gaps = gaps + W.TAB_GAP end end
+        local each = math.floor((room - gaps - (wide[self.page] or bare)) / math.max(1, #W.PAGES - 1))
+        if each < bare then
+            bare = math.max(W.TAB_ICON + 2, each)
+            pad = (bare - W.TAB_ICON) / 2
+        end
+    end
+    local x = W.TABS_X
+    for _, p in ipairs(W.PAGES) do
+        if W.GAP_BEFORE[p] then x = x + W.TAB_GAP end
+        local t = W.tabs[p]
+        local named = not self.tabIcons or p == self.page
+        local w = named and wide[p] or bare
+        t:ClearAllPoints()
+        t:SetPoint("TOPLEFT", frame.page, "TOPLEFT", x, -self.tabsTop)
+        t:SetSize(w, W.TAB_TALL)
+        t.icon:ClearAllPoints()
+        t.icon:SetPoint("LEFT", t, "LEFT", named and W.TAB_PAD or pad, 0)
+        if named then t.name:Show() else t.name:Hide() end
+        x = x + w
+    end
+    self.tabsEnd = x
 end
 
 function W:Layout()
@@ -533,8 +594,8 @@ function W:Layout()
     -- everything under the rule moved down by as much
     local ts = (ns.db and tonumber(ns.db.textScale)) or 1
     local ruleY = math.max(W.RULE_Y, math.ceil(12 + Tall(frame.title, 19 * ts) + 5 + Tall(frame.summary, 10 * ts) + 10))
-    local top, tabsTop = TOP + ruleY - W.RULE_Y, W.TABS_TOP + ruleY - W.RULE_Y
-    self.ruleY, self.topY = ruleY, top
+    local top, tabsTop = TOP + ruleY - W.RULE_Y + W.TAB_ROW, ruleY + W.TABS_TOP
+    self.ruleY, self.topY, self.tabsTop = ruleY, top, tabsTop
     frame.wash:SetSize(math.floor(pw * 0.6), ruleY)
     -- the book's dark panel: from just under the rule to near the foot, a little in from each side; a gilt line
     -- round it and a faint one a pixel inside, as the game edges its own panels
@@ -559,26 +620,12 @@ function W:Layout()
         right:SetPoint("BOTTOMRIGHT", frame.inset, "BOTTOMRIGHT", -i, i)
         right:SetWidth(1)
     end
-    -- the tabs: as tall as there is room for
-    local gaps = 0
-    for _, p in ipairs(W.PAGES) do if W.GAP_BEFORE[p] then gaps = gaps + 1 end end
-    local tall = math.floor((ph - tabsTop - 40 - gaps * W.TAB_GAP) / #W.PAGES)   -- (clear of the hints at the foot)
-    tall = ns.Clamp(tall, W.TAB_LEAST, W.TAB_TALL)
-    self.tabTall = tall
-    local y = tabsTop
-    for _, p in ipairs(W.PAGES) do
-        if W.GAP_BEFORE[p] then y = y + W.TAB_GAP end
-        local t = W.tabs[p]
-        t:ClearAllPoints()
-        t:SetPoint("TOPLEFT", page, "TOPLEFT", W.TABS_X, -y)
-        t:SetSize(W.TABS_WIDE, tall - 2)
-        y = y + tall
-    end
-    local left = W.TABS_X + W.TABS_WIDE + 12                       -- where the list begins
+    -- the tabs, across the top, and a line under them from side to side
+    self:PlaceTabs()
+    local left = W.TABS_X + 4                                      -- where the list begins
     frame.edge:ClearAllPoints()
-    frame.edge:SetPoint("TOPLEFT", page, "TOPLEFT", left - 6, -tabsTop)
-    frame.edge:SetHeight(math.max(1, y - tabsTop))
-    self.tabsEnd = y
+    frame.edge:SetPoint("TOPLEFT", page, "TOPLEFT", W.TABS_X, -tabsTop - W.TAB_TALL - 1)
+    frame.edge:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.TABS_X, -tabsTop - W.TAB_TALL - 1)
     local list = ns.Clamp(math.floor((pw - left) * 0.42), 260, 400)
     self.left, self.listWide = left, list
     self.shown = math.max(3, math.floor((ph - top - FOOT) / ROW))
@@ -592,9 +639,9 @@ function W:Layout()
     end
     for i = self.shown + 1, #self.rows do self.rows[i]:Hide() end
     frame.letters:ClearAllPoints()
-    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -ruleY - 7)
+    frame.letters:SetPoint("TOPLEFT", page, "TOPLEFT", left + 8, -ruleY - 7 - W.TAB_ROW)
     frame.letterBand:ClearAllPoints()
-    frame.letterBand:SetPoint("TOPLEFT", page, "TOPLEFT", left, -ruleY - 3)
+    frame.letterBand:SetPoint("TOPLEFT", page, "TOPLEFT", left, -ruleY - 3 - W.TAB_ROW)
     frame.letterBand:SetSize(list, Tall(frame.letters, 10 * ts) + 8)
     frame.count:ClearAllPoints()
     frame.count:SetPoint("TOPLEFT", page, "TOPLEFT", left + 6, -top - self.shown * ROW - 2)
@@ -647,6 +694,44 @@ function W:FitStory(d)
     if shown == 0 then frame.lore:SetText(S.StoryText(story, 0, d.habits) or "") end
     self.storyShown = shown
 end
+-- An entry longer than its room on the page: its words are drawn a little smaller (W.FIT: the steps tried), and
+-- if it is still too long its last lines are left off, whole lines only, under a mark that there was more. An
+-- entry with a story is cut by W:FitStory instead, part by part, and read on with A.
+W.FIT = { 1, 0.92, 0.85 }
+local function Sized(fs, k)
+    local ok, file, size, flags = pcall(fs.GetFont, fs)
+    if not (ok and type(file) == "string") then return end
+    local want = (fs.baseSize or 10) * ((ns.db and tonumber(ns.db.textScale)) or 1) * k
+    if math.abs((tonumber(size) or 0) - want) > 0.01 then fs:SetFont(file, want, flags) end
+end
+function W:FitEntry(lore, story)
+    local body = { frame.facts, frame.whereHead, frame.where, frame.lore }
+    self.fit, self.cut = 1, false
+    for _, fs in ipairs(body) do Sized(fs, 1) end
+    if story then return end
+    local room = (self.tall or HEIGHT) - (self.topY or TOP) - 48 - 12 - 12 - 4 - 12 - W.STORY_FOOT
+    local function Height()
+        local h = 0
+        for _, fs in ipairs(body) do h = h + Tall(fs, 0) end
+        return h
+    end
+    for _, k in ipairs(W.FIT) do
+        if k ~= 1 then
+            for _, fs in ipairs(body) do Sized(fs, k) end
+        end
+        self.fit = k
+        if Height() <= room then return end
+    end
+    local lines = {}
+    for line in (tostring(lore or "") .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
+    while #lines > 0 do
+        table.remove(lines)
+        self.cut = true
+        frame.lore:SetText(table.concat(lines, "\n") .. (#lines > 0 and "\n" or "") .. W.ink.dim .. "...|r")
+        if Height() <= room then return end
+    end
+end
+
 -- The chosen row beside the list: icon, name, its facts, where it is found, and a few lines about it
 local function Detail(item)
     local S = Source()
@@ -832,7 +917,7 @@ end
 -- Does this page's list go by name (the letters along the top mean something)?
 local function ByName(page)
     local S = Source(page)
-    if S then return S.orders ~= nil and not W.byPrice end
+    if S then return S.orders ~= nil and not W.byPrice and not (S.Ordered and not S.Ordered(W.filter)) end
     return page ~= "money" and not W.byPrice
 end
 
@@ -868,6 +953,7 @@ function W:Refresh()
     if self.index < self.top then self.top = self.index end
     if self.index > self.top + ROWS - 1 then self.top = self.index - ROWS + 1 end
     self.top = ns.Clamp(self.top, 1, math.max(1, n - ROWS + 1))
+    if self.tabIcons then self:PlaceTabs() end                     -- (only the chosen page's tab has its name)
     for _, page in ipairs(W.PAGES) do
         local t = W.tabs[page]
         local on = page == self.page
@@ -923,6 +1009,8 @@ function W:Refresh()
         frame.whereHead:SetText(head or "")
         frame.where:SetText(where or "")
         frame.lore:SetText(lore or "")
+        local story = type(detail) == "table" and type(detail.story) == "table" and #detail.story > 0
+        self:FitEntry(lore, story or portrait)
         if not portrait then self:FitStory(detail) end
         for _, fs in ipairs(body) do if portrait then fs:Hide() else fs:Show() end end
         frame.snippet:SetText(portrait and Snippet(facts) or "")
@@ -936,6 +1024,7 @@ function W:Refresh()
         for _, fs in ipairs({ frame.name, frame.tag, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
         local empty = L["Nothing to show here yet."]
         if self.page == "money" then empty = G.MoneyWords(unpriced)
+        elseif S and S.Empty then empty = S.Empty(self.filter) or empty
         elseif S and S.empty and self.filter == 1 then empty = S.empty end
         frame.empty:SetText(empty)
         frame.empty:Show()
@@ -991,12 +1080,18 @@ function W:Hint()
     local hint = { { "PADDUP", L["Choose"], mouse = false }, { "PADRSHOULDER", L["Page"], mouse = false } }
     local function Add(key, words) hint[#hint + 1] = { key, words } end
     if S then
-        if S.orders then
+        if S.orders and not (S.Ordered and not S.Ordered(self.filter)) then
             Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
             Add("PAD4", self.byPrice and S.orders[1] or S.orders[2])
         end
         if S.filters then Add("PAD3", L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)])) end
-        if S.Activate and self.list[self.index] then Add("PAD1", S.verb) end
+        local chosen = self.list[self.index]
+        if S.Activate and chosen then
+            -- (a page whose rows differ says what A does with this one, or nothing where it has no use)
+            local verb = S.verb
+            if S.Verb then verb = S.Verb(chosen, self) end
+            if verb then Add("PAD1", verb) end
+        end
         if self:Turns() then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
         Add("PAD2", L["Close"])
         return hint
@@ -1029,10 +1124,14 @@ function W:Page(page, index)
 end
 
 -- To a page at the entry with this key, or an item's number (the Recent page's A, and /cchud guide <a name>)
-function W:Show(page, key)
+function W:Show(page, key, filter)
     self:Open()
     self.filter, self.byPrice = 1, false
     self:Page(page, 1)
+    if filter and filter ~= self.filter then                       -- (a part of the page: the Fish page's views)
+        self.filter = filter
+        self:Refresh()
+    end
     for i, row in ipairs(self.list) do
         if row.key == key or (row.key == nil and row.id == key) then self:Choose(i); return true end
     end
@@ -1124,11 +1223,13 @@ function W:Pad(button)
         end
     elseif button == "PAD3" then
         if (S and S.filters) or (not S and self.page ~= "money") then
-            self.filter, self.index, self.top = W.NextFilter(self.page, self.filter), 1, 1
+            local to = W.NextFilter(self.page, self.filter)
+            self.filter, self.index, self.top = to, (S and S.Start and S.Start(to)) or 1, 1
+            if S and S.Ordered and not S.Ordered(to) then self.byPrice = false end
             self:Refresh()
         end
     elseif button == "PAD4" then
-        if (S and S.orders) or (not S and self.page ~= "money") then
+        if (S and S.orders and not (S.Ordered and not S.Ordered(self.filter))) or (not S and self.page ~= "money") then
             self.byPrice, self.index, self.top = not self.byPrice, 1, 1
             self:Refresh()
         end
@@ -1146,6 +1247,7 @@ function W:Close()
     self.reading, self.cycle = nil, nil
     if frame then frame:Hide() end
     if self.keys then self.keys:Set(false) end
+    Fishing()
 end
 
 function W:Open()
@@ -1156,6 +1258,7 @@ function W:Open()
     frame:Show()
     self.keys:Set(true)
     ns.db.guideTold = true
+    Fishing()
     self:Layout()
 end
 

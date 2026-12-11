@@ -83,8 +83,8 @@ OfferOnce()
 
 ns.RegisterSetting({
     key = "fishJournalKey", kind = "boolean", default = true, command = "fishjournalkey", section = "Fishing",
-    label = "Fish journal on the game's button",
-    tip = "with a fishing pole in your hands and no line out, the fishing game's button (Y) opens your fish journal, where the lures are chosen; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did",
+    label = "Field Guide on the fishing game's button",
+    tip = "with a fishing pole in your hands and no line out, the fishing game's button (Y) opens the Field Guide at its Fish page, where your catches, your lures and your guild's board are; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did",
 })
 
 local frame
@@ -172,7 +172,7 @@ function G.Tackle()
     for _, key in ipairs(G.LURES) do
         if key ~= "hook" and not log.lures[key] and G.Unlocked(key) then
             log.lures[key] = true
-            ns.Say(L["A new lure for the fishing game: %s. Choose it on the Tackle page of your fish journal."]:format(G.LURE[key].name))
+            ns.Say(L["A new lure for the fishing game: %s. Choose it under Tackle on the Field Guide's Fish page."]:format(G.LURE[key].name))
         end
     end
 end
@@ -644,10 +644,12 @@ local function StartKeys(key)
 end
 G.bound = nil
 
--- Does the button open the journal between casts?
+-- Does the button open the journal between casts? (the Field Guide's Fish page; while the guide is open the
+-- button is the guide's own, as all its buttons are)
 function G:Opens()
+    local guide = ns.GuideWindow and ns.GuideWindow.frame
     return self.book and ns.db.fishJournalKey and ns.FishJournal ~= nil
-        and ns.Fishing.HasPole() and not ns.Fishing.paused and true or false
+        and ns.Fishing.HasPole() and not ns.Fishing.paused and not (guide and guide:IsShown()) and true or false
 end
 
 function G:Bind()
@@ -693,10 +695,13 @@ driver:SetScript("OnUpdate", ns.Protect(function(_, dt)
     G:Draw(GetTime(), math.min(dt, 0.1))
 end))
 
--- The button, pressed. While your line is out it is the game's. Between casts it opens the fish journal (and
--- closes it), where the lures are chosen: the float is what the game is played on, so nothing of it is lost.
+-- The button, pressed. While your line is out it is the game's. Between casts it opens the Field Guide at its
+-- Fish page (your catches, lures and guild board): the float is what the game is played on, so nothing of it is
+-- lost.
 function G:Press()
     local out = ns.FishLog.cast ~= nil and self.active and self.state ~= "off"
+    local guide = ns.GuideWindow and ns.GuideWindow.frame
+    if guide and guide:IsShown() then return false end       -- (the guide is open: the button is the guide's own)
     if not out and self:Opens() then return ns.FishJournal:Toggle() end
     return self:Toggle()
 end

@@ -210,8 +210,8 @@ ns.RegisterSetting({
 
 ns.RegisterSetting({
     key = "fishJournal", kind = "boolean", default = true, command = "fishjournal", section = "Fishing",
-    label = "Fish journal",
-    tip = "every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)",
+    label = "Catches kept in the Field Guide",
+    tip = "every catch is written onto the Field Guide's Fish page: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it there)",
 })
 
 ns.RegisterSetting({
