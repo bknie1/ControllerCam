@@ -16235,6 +16235,21 @@ class AuctionHouse(SellWhenUnsure, unittest.TestCase):
                                      **{"class": 7}))
         return e
 
+    def test_the_houses_goods_bid_price_is_never_taken_for_a_bid_of_yours(self):
+        # The house's goods carry their bid price as a number in .bid; once that read as a bid of yours and the
+        # advice for it broke ("attempt to index local 'b' (a number value)")
+        e = self.env()
+        T, AP = e.lua.table, e.ns.AuctionPanel
+        goods = T(id=2589, shop=True, bid=500, min=550)
+        self.assertFalse(AP.IsMine(goods))
+        self.assertIsNone(AP.MyBid(goods))
+        self.assertIsNone(AP.MineWhy(goods))
+        mine = T(id=2589, bid=T(id=2589, aid=7, bid=500, highest=True))
+        self.assertTrue(AP.IsMine(mine))
+        self.assertIn("highest bidder", AP.MineWhy(mine))
+        self.assertTrue(AP.IsMine(T(id=2589, auction=T(each=100))))
+        self.assertEqual(e.errors(), [])
+
     def test_reads_the_whole_house_once_in_a_while(self):
         e = self.env()
         T = e.lua.table
@@ -41648,6 +41663,16 @@ class QuestItemButton(unittest.TestCase):
 
     def only(self, e, item):
         e.lua.execute("SPECIAL = { [2] = %d }" % item if item == 5001 else "SPECIAL = { [3] = %d }" % item)
+
+    def test_the_logs_second_count_is_never_taken_for_a_number_base(self):
+        # GetNumQuestLogEntries gives two counts, entries and quests; once the second went to tonumber as its base
+        # ("base out of range" in the saved report)
+        e = self.env()
+        self.only(e, 5001)
+        e.lua.execute("C_QuestLog.GetNumQuestLogEntries = function() return 3, 40 end")
+        QI = self.look(e)
+        self.assertEqual([r.item for r in QI.Find().values()], [5001])
+        self.assertEqual(e.errors(), [])
 
     def test_the_item_sits_above_the_bars_and_a_press_on_your_bar_uses_it(self):
         e = self.env()

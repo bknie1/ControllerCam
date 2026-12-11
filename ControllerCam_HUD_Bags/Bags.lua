@@ -90,7 +90,7 @@ local function Try(fn, ...)
 end
 local function Num(v) v = ns.Plain(v); return type(v) == "number" and v or nil end
 local function Str(v) v = ns.Plain(v); return (type(v) == "string" and v ~= "") and v or nil end
-local function Shown(f) return type(f) == "table" and type(f.IsShown) == "function" and Try(f.IsShown, f) == true end
+local function Shown(f) return type(f) == "table" and type(f.IsShown) == "function" and ns.Plain(Try(f.IsShown, f)) == true end
 local function Showing(r, on) if on then r:Show() else r:Hide() end end
 
 ---------------------------------------------------------------------------
@@ -1554,7 +1554,7 @@ function B.ProbeBeside()
         local found, f, n = {}, enum(), 0
         while f and n < 20000 do
             n = n + 1
-            if f ~= GameTooltip and Try(f.IsVisible, f) == true then
+            if f ~= GameTooltip and ns.Plain(Try(f.IsVisible, f)) == true then   -- (a secret answer counts as no)
                 local w, h = Num(Try(f.GetWidth, f)), Num(Try(f.GetHeight, f))
                 local r, t = Num(Try(f.GetRight, f)), Num(Try(f.GetTop, f))
                 if w and h and r and t and w > 60 and h > 60 and r <= left + 4 and math.abs(t - top) < 40 then
