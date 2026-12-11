@@ -1739,6 +1739,12 @@ Eine Falle, verdeckt
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
+Glut schaltet deine Klassenkarten frei, eine nach der anderen.
+Die nächste in %d.
+Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
++%d Glut
+nächste Klassenkarte in %d
+Neue Karte: %s
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.
 %s öffnet einen.
@@ -1754,8 +1760,6 @@ Zug beenden: du nimmst %d
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
-+%d Glut
-Neue Karte: %s
 Übung
 Tisch von %s
 Partie %d, Zug %d
@@ -1773,7 +1777,6 @@ Im Deck x%d
 Im Deck
 Im Draft
 Glut %d
-nächste Karte in %d
 Weiter
 Karte wählen
 Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt

@@ -1739,6 +1739,12 @@ Uma armadilha, virada para baixo
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
+As brasas liberam suas cartas de classe, uma após a outra.
+A próxima em %d.
+Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
++%d brasas
+próxima carta de classe em %d
+Carta nova: %s
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.
 %s para abrir uma.
@@ -1754,8 +1760,6 @@ Fim do turno: você leva %d
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
-+%d brasas
-Carta nova: %s
 Treino
 Mesa de %s
 partida %d, turno %d
@@ -1773,7 +1777,6 @@ No baralho x%d
 No baralho
 No draft
 Brasas %d
-próxima carta em %d
 Continuar
 Escolher carta
 abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta

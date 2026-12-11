@@ -1739,6 +1739,12 @@ Una trampa, boca abajo
 el bloqueo se pierde (%d)
 veneno -%d
 cuatro tótems: +%d energía
+Las brasas desbloquean tus cartas de clase, una tras otra.
+La próxima en %d.
+Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.
++%d brasas
+próxima carta de clase en %d
+Carta nueva: %s
 Únete a un grupo para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.
 %s para abrir una.
@@ -1754,8 +1760,6 @@ Fin del turno: recibes %d
 La partida termina en empate.
 %s gana: %s se rindió.
 %s gana la partida.
-+%d brasas
-Carta nueva: %s
 Práctica
 Mesa de %s
 partida %d, turno %d
@@ -1773,7 +1777,6 @@ En el mazo x%d
 En el mazo
 En el draft
 Brasas %d
-próxima carta en %d
 Continuar
 Elegir carta
 abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez cartas y las que eligió en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo

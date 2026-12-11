@@ -1739,6 +1739,12 @@ Una trappola, coperta
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
+Le braci sbloccano le tue carte di classe, una dopo l'altra.
+La prossima tra %d.
+Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.
++%d braci
+prossima carta di classe tra %d
+Nuova carta: %s
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
 %s per aprirne uno.
@@ -1754,8 +1760,6 @@ Fine turno: subisci %d
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
-+%d braci
-Nuova carta: %s
 Allenamento
 Tavolo di %s
 partita %d, turno %d
@@ -1773,7 +1777,6 @@ Nel mazzo x%d
 Nel mazzo
 Nel draft
 Braci %d
-prossima carta tra %d
 Continua
 Scegli una carta
 apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo

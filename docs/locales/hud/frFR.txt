@@ -1739,6 +1739,12 @@ Un piège, face cachée
 le blocage disparaît (%d)
 poison -%d
 quatre totems : +%d énergie
+Les braises débloquent tes cartes de classe, l'une après l'autre.
+La prochaine dans %d.
+Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.
++%d braises
+prochaine carte de classe dans %d
+Nouvelle carte : %s
 Rejoins un groupe pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.
 %s pour en ouvrir une.
@@ -1754,8 +1760,6 @@ Fin du tour : tu prends %d
 La partie se termine à égalité.
 %s gagne : %s a abandonné.
 %s gagne la partie.
-+%d braises
-Nouvelle carte : %s
 Entraînement
 Table de %s
 partie %d, tour %d
@@ -1773,7 +1777,6 @@ Dans le deck x%d
 Dans le deck
 Au draft
 Braises %d
-prochaine carte dans %d
 Continuer
 Choisir une carte
 ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Joue contre le Mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
