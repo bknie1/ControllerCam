@@ -1416,6 +1416,15 @@ Perd
 Sauté
 Blackjack : le compte et le manuel
 à la table de Blackjack, le compte des cartes (ce qui est sorti du sabot dit ce qui reste) avec ce qu'il signifie pour ta mise, et ce que dit le manuel à ton tour
+%s a ouvert une table de Blackjack pour ton groupe. Ouvre le Blackjack (/cchud blackjack) pour t'asseoir.
+C'est ton tour à la table de Blackjack.
+Les cartes du sabot %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+Tu t'assieds…
+%s joue sa main.
+Tu n'as plus de jetons : tu regardes la fin de cette partie.
+Ta mise est posée. On attend les autres.
+Règle ta mise avec la croix directionnelle, puis A la pose.
+Tu n'as pas joué cette main.
 Blackjack
 Un gobelin du cartel Gentepression distribue et joue pour te battre. Ruine la banque de la maison pour gagner la partie ; le blackjack paie 3 contre 2.
 Éliminé
@@ -1433,7 +1442,7 @@ Tu as ruiné la maison !
 La maison gagne la partie
 Tu perds %d
 Égalité
-ouvrir ou fermer le Blackjack contre la maison, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et le blackjack paie 3 contre 2. Ruine la banque de la maison pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi. Le coach t'apprend à compter les cartes. Tes jetons sont conservés
+ouvrir ou fermer le Blackjack contre la maison, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et le blackjack paie 3 contre 2. Ruine la banque de la maison pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à compter les cartes. Seuls tes jetons en solo sont conservés
 Frappe
 Garde
 Meute de loups
@@ -2385,7 +2394,7 @@ le mannequin cible
 Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
 Jetons %d (le plus que tu as eu : %d). %d mains gagnées sur %d.
 Parties gagnées : %d sur %d.
-Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour gagner la partie.
+Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour gagner la partie. Seul, ou à la table de ton groupe.
 Hauts faits : %d sur %d
 Pas encore de parties. Le jeu de vol se joue pendant un vol.
 Les tiennes : %d manches, %s

@@ -253,7 +253,18 @@ party").
     Roller (hold 3,000; unlocks bets up to 1,000).
   - Bets are 10 to 500 chips. The d-pad sets the bet between hands: up and down by 10, left and right by 50.
   - A hits, X stands, Y doubles. Each is bound only while it has a use, and the triggers are never taken.
-  - Not built yet: splitting a pair, insurance and surrender; Blackjack at your party's table.
+  - **At your party's table** (`BlackjackParty.lua`, built 2026-12-11): X between hands opens a table for your
+    party, or sits you at one a party member opened; up to three players (the window has a place at each edge of
+    the felt for the other two). The host's HUD keeps the house, the shoe and the rules; the others send their moves
+    and see the table from their own seats. Same match: the house sits down with 1,000 for each player (one who
+    joins later brings it 1,000 more); when it can't pay, the richest at the table wins; if everyone is out of
+    chips first, the house wins. Each hand everyone sets a bet and A puts it down; the deal waits for all, or 20
+    seconds after the first bet (the rest sit that hand out). Players play in seat order, 30 seconds each, then
+    stand. The shoe is sealed by every seat's number (Table.lua's T.Seal) and checked by every HUD when it is used
+    up and the next is sealed. Every card but the house's hidden one is face up, so each HUD counts what it saw
+    and the coach works here too. Chips at a party's table are the table's: not kept, and they earn no
+    achievements. The host starts a new match when one ends.
+  - Not built yet: splitting a pair, insurance and surrender.
   - Kept between sessions (`ns.db.blackjack`): chips, bank, seats, hands, won, most, matches, matches won and
     achievements. The debug report shows the line, with the shoe and the count.
 - **Not yet seen in the game:** both windows, the NPC players' pace, and whether they feel too loose or too tight.

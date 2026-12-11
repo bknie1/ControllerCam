@@ -130,7 +130,7 @@ local function GameFacts(g)
         if b and tonumber(b.matches) and b.matches > 0 then
             lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
         end
-        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match."]
+        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table."]
         local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
         if Bj and Bj.FEATS then
             local feats = b and type(b.feats) == "table" and b.feats or {}

@@ -1416,6 +1416,15 @@ Perde
 Estourou
 Blackjack: a contagem e o manual
 na mesa de Blackjack, a contagem de cartas (o que saiu do sapato diz o que resta) com o que ela significa para sua aposta, e o que o manual diz na sua vez
+%s abriu uma mesa de Blackjack para o seu grupo. Abra o Blackjack (/cchud blackjack) para se sentar.
+Sua vez na mesa de Blackjack.
+As cartas do sapato %d não batem com os números selados da mesa: o HUD do carteador as mudou.
+Sentando…
+%s joga a própria mão.
+Suas fichas acabaram: você assiste ao resto desta partida.
+Sua aposta está na mesa. Esperando os outros.
+Ajuste a aposta com o direcional, depois A a coloca na mesa.
+Você ficou de fora desta mão.
 Blackjack
 Um goblin do cartel distribui e joga para te vencer. Quebre a banca da casa para vencer a partida; o blackjack paga 3 para 2.
 Fora
@@ -1433,7 +1442,7 @@ Você quebrou a banca!
 A casa vence a partida
 Você perde %d
 Empate
-abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você. O treinador ensina a contar cartas. Suas fichas ficam guardadas
+abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a contar cartas. Só ficam guardadas as fichas de quando você joga sozinho
 Golpe
 Guarda
 Matilha de lobos
@@ -2385,7 +2394,7 @@ o boneco-alvo
 Texas Hold'em por fichas, nunca por ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
 Fichas %d (o máximo que você teve: %d). %d mãos ganhas de %d.
 Partidas vencidas: %d de %d.
-Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida.
+Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida. Sozinho ou na mesa do seu grupo.
 Conquistas: %d de %d
 Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
 Suas: %d rodadas, %s

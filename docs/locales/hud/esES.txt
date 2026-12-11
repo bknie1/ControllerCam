@@ -1416,6 +1416,15 @@ Pierde
 Se pasa
 Blackjack: la cuenta y el libro
 en la mesa de Blackjack, la cuenta de cartas (lo repartido del sabot dice lo que queda) con lo que significa para tu apuesta, y lo que dice el libro en tu turno
+%s ha abierto una mesa de Blackjack para tu grupo. Abre el Blackjack (/cchud blackjack) para sentarte.
+Te toca en la mesa de Blackjack.
+Las cartas del sabot %d no coinciden con los números sellados de la mesa: el HUD del crupier las cambió.
+Sentándote…
+%s juega su mano.
+Te has quedado sin fichas: miras el resto de esta partida.
+Tu apuesta está puesta. Esperando a los demás.
+Ajusta tu apuesta con la cruceta y A la pone.
+No jugaste esta mano.
 Blackjack
 Un goblin del Cártel Bonvapor reparte y juega para ganarte. Rompe la banca de la casa para ganar la partida; el blackjack paga 3 a 2.
 Fuera
@@ -1433,7 +1442,7 @@ Tu apuesta: %d
 La casa gana la partida
 Pierdes %d
 Empate
-abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo. El entrenador enseña a contar cartas. Tus fichas se guardan
+abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador enseña a contar cartas. Solo se guardan tus fichas de cuando juegas solo
 Golpe
 Guardia
 Manada de lobos
@@ -2385,7 +2394,7 @@ el muñeco de tiro
 Texas Hold'em por fichas, nunca por oro: contra 1 a 4 jugadores PNJ, o en la mesa de tu grupo.
 Fichas %d (lo máximo que tuviste: %d). %d manos ganadas de %d.
 Partidas ganadas: %d de %d.
-Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida.
+Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida. Solo o en la mesa de tu grupo.
 Logros: %d de %d
 Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
 Tuya: %d rondas, %s

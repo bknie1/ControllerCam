@@ -1416,6 +1416,15 @@ Perde
 Sballato
 Blackjack: il conteggio e il manuale
 al tavolo di Blackjack, il conteggio delle carte (ciò che è uscito dal sabot dice ciò che resta) con ciò che significa per la tua puntata, e cosa dice il manuale al tuo turno
+%s ha aperto un tavolo di Blackjack per il tuo gruppo. Apri il Blackjack (/cchud blackjack) per sederti.
+Tocca a te al tavolo di Blackjack.
+Le carte del sabot %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+Ti stai sedendo…
+%s gioca la sua mano.
+Hai finito le fiche: guardi il resto di questa partita.
+La tua puntata è sul tavolo. Si aspettano gli altri.
+Imposta la puntata con la croce direzionale, poi A la mette sul tavolo.
+Hai saltato questa mano.
 Blackjack
 Un goblin del cartello distribuisce e gioca per batterti. Rompi il banco della casa per vincere la partita; il blackjack paga 3 a 2.
 Fuori
@@ -1433,7 +1442,7 @@ Hai rotto il banco!
 La casa vince la partita
 Perdi %d
 Pareggio
-apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG. L'allenatore insegna a contare le carte. Le tue fiche restano
+apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a contare le carte. Restano solo le fiche di quando giochi da solo
 Colpo
 Guardia
 Branco di lupi
@@ -2385,7 +2394,7 @@ il manichino bersaglio
 Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
 Fiche %d (il massimo che hai avuto: %d). %d mani vinte su %d.
 Partite vinte: %d su %d.
-Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita.
+Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita. Da solo o al tavolo del tuo gruppo.
 Imprese: %d su %d
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s

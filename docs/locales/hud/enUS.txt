@@ -1416,6 +1416,15 @@ Loses
 Bust
 Blackjack: the count and the book
 at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
+%s opened a Blackjack table for your party. Open Blackjack (/cchud blackjack) to sit down.
+Your turn at the Blackjack table.
+The cards of shoe %d do not match the table's sealed numbers: the dealer's HUD changed them.
+Sitting down…
+%s plays their hand.
+You are out of chips: you watch the rest of this match.
+Your bet is down. Waiting for the others.
+Set your bet with the d-pad, then A puts it down.
+You sat this hand out.
 Blackjack
 A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
 Out
@@ -1433,7 +1442,7 @@ You broke the house!
 The house wins the match
 You lose %d
 A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept
+open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept
 Strike
 Guard
 Wolf Pack
@@ -2385,7 +2394,7 @@ the Target Dummy
 Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
 Chips %d (the most you held: %d). Hands won %d of %d.
 Matches won: %d of %d.
-Against the goblin house, for chips, never gold: break its bank to win the match.
+Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table.
 Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s

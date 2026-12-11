@@ -132,6 +132,7 @@ function B.NewMatch(keepChips)
 end
 
 function B.Mine()
+    if B.party and B.party.m then return B.party.m end                -- (at a party's table: its match, BlackjackParty.lua)
     local db = ns.db
     if type(db.blackjack) ~= "table" then db.blackjack = {} end
     local m = db.blackjack
@@ -185,7 +186,10 @@ local function Earn(m, h)
 end
 
 -- The most you may bet: B.MOST, or B.HIGH with High Roller
-function B.Most() return B.Earned("high") and B.HIGH or B.MOST end
+function B.Most()
+    if B.party and B.party.Active() then return B.MOST end            -- (a party's table: the table's limit)
+    return B.Earned("high") and B.HIGH or B.MOST
+end
 
 -- The bet: kept within what you hold and the table's limits
 function B.Bet()
@@ -227,7 +231,10 @@ function B.NewShoe()
     return B.shoe
 end
 
-function B.Left() return B.shoe and (#B.shoe.cards - B.shoe.at) or B.DECKS * 52 end
+function B.Left()
+    if B.party and B.party.Active() then return B.party.Left() end
+    return B.shoe and (#B.shoe.cards - B.shoe.at) or B.DECKS * 52
+end
 
 -- Hi-Lo: what one card dealt adds to the count
 function B.HiLo(card)
@@ -239,6 +246,7 @@ end
 
 -- The running count: every card dealt from this shoe that you have seen (the house's hidden card once shown)
 function B.Count()
+    if B.party and B.party.Active() then return B.party.Count() end
     local shoe = B.shoe
     if not shoe then return 0 end
     local h = B.hand
@@ -311,6 +319,7 @@ local function Back(result, bet)
     if result == "push" then return bet end
     return 0
 end
+B.Back = Back
 
 -- The hand is over: every hand against the house's. What a hand loses goes into the bank first; then the winners
 -- are paid from it, you first, as far as it goes. Then who is out, and whether the match is over.
@@ -472,6 +481,7 @@ end
 
 -- Deal a hand: the bets go in, two cards each (round the table, the house last)
 function B.Deal()
+    if B.party and B.party.Active() then return false end
     local h = B.hand
     if h and h.phase ~= "done" then return false end
     local m = B.Mine()
@@ -513,6 +523,7 @@ function B.Again()
 end
 
 function B.CanDouble()
+    if B.party and B.party.Active() then return B.party.CanDouble() end
     local h = B.hand
     return h ~= nil and h.phase == "play" and #h.you == 2 and B.Chips() >= h.bet
 end
@@ -547,11 +558,13 @@ function B.Send(payload) return B.OnMove(payload) end
 -- What A, X and Y do now: { a = { text, fn }, x = ..., y = ... }; and whether the d-pad sets the bet
 ---------------------------------------------------------------------------
 function B.Betting()
+    if B.party and B.party.Active() then return B.party.Betting() end
     local h = B.hand
     return (not h or h.phase == "done") and not B.Over() and B.Chips() >= B.MIN
 end
 
 function B.Choices()
+    if B.party and B.party.Active() then return B.party.Choices() end
     local out = {}
     local h = B.hand
     if h and h.phase == "play" then
@@ -569,6 +582,7 @@ function B.Choices()
     end
     if not (h and h.phase ~= "done") then
         out.y = { B.Coach() and L["Hide the count"] or L["Show the count"], function() return B.ToggleCoach() end }
+        out.x = B.party and B.party.Offer()                             -- (your party: a table to open, or to sit at)
     end
     return out
 end
