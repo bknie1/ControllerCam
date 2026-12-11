@@ -21,6 +21,7 @@ LOCALES = ["deDE", "esES", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW
 KEEP_ALL = {
     "ARPG", "Skyborne", "Mrglcoin", "Soulslike", "Crossbar", "Atal'Byzal", "Gnomeregan", "Uldaman",
     "Zul'Farrak", "Maraudon", "HUD", "%d min", "Put: %s", "Scholomance", "Stratholme", "Zan'jiri", "Merrow Vane", "Aldous Penhallow", "Naxxramas",
+    "MyPlace: %s",
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
 KEEP = {

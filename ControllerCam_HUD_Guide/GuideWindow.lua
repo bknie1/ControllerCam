@@ -336,6 +336,11 @@ local function Build()
     frame.tag = ns.FontString(page, 10, "LEFT")
     frame.tag:SetPoint("TOPLEFT", frame.name, "BOTTOMLEFT", 0, -2)
     if frame.tag.SetWordWrap then frame.tag:SetWordWrap(false) end
+    -- an aside under that, small and grey (a page's detail.aside: a player's other characters, there for
+    -- convenience only)
+    frame.aside = ns.FontString(page, 8, "LEFT")
+    frame.aside:SetPoint("TOPLEFT", frame.tag, "BOTTOMLEFT", 0, -1)
+    if frame.aside.SetWordWrap then frame.aside:SetWordWrap(false) end
     frame.facts = ns.FontString(page, 10, "LEFT")
     frame.facts:SetPoint("TOPLEFT", frame.bigIcon, "BOTTOMLEFT", 0, -12)
     frame.whereHead = ns.FontString(page, 10, "LEFT")
@@ -443,6 +448,7 @@ function W:Ink()
     frame.name:SetTextColor(unpack(ink.inset and ink.head or ink.text))   -- (on the panel, a name in gold)
     frame.readTitle:SetTextColor(unpack(ink.inset and ink.head or ink.text))
     frame.tag:SetTextColor(unpack(ink.tag))
+    frame.aside:SetTextColor(unpack(ink.muted))
     frame.readTag:SetTextColor(unpack(ink.tag))
     frame.title:SetTextColor(unpack(ink.paperText or ink.text))
     frame.summary:SetTextColor(unpack(ink.paperMuted or ink.muted))
@@ -461,7 +467,7 @@ function W:Ink()
     end
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.summary, frame.count, frame.lore,
                           frame.empty, frame.hint, frame.whereHead, frame.letters, frame.measure, frame.readTitle,
-                          frame.read, frame.readFoot, frame.snippet, frame.tag, frame.readTag }) do W.Plain(fs) end
+                          frame.read, frame.readFoot, frame.snippet, frame.tag, frame.readTag, frame.aside }) do W.Plain(fs) end
     -- the wash behind the title (on the book only), the band under the letters and the plate under the chosen one
     if ink.wash then
         local a = ink.wash
@@ -663,6 +669,7 @@ function W:Layout()
     frame.bigIcon:SetPoint("TOPLEFT", page, "TOPLEFT", x, -top)
     frame.name:SetWidth(wide - 58)
     frame.tag:SetWidth(wide - 58)
+    frame.aside:SetWidth(wide - 58)
     self.modelSize = ns.Clamp(math.floor(wide * 0.36), 90, 170)  -- (beside a story being read)
     -- a portrait: the whole width of the entry, as tall as leaves room for its first lines under it
     self.portraitTall = ns.Clamp(math.floor(math.min(wide * 0.8, ph - top - FOOT - 60 - 90)), 110, 360)
@@ -911,7 +918,7 @@ function W:DrawReading()
     local r = self.reading
     for _, row in ipairs(self.rows) do row:Hide() end
     frame.bigIcon:Hide()
-    for _, fs in ipairs({ frame.name, frame.tag, frame.facts, frame.whereHead, frame.where, frame.lore, frame.letters,
+    for _, fs in ipairs({ frame.name, frame.tag, frame.aside, frame.facts, frame.whereHead, frame.where, frame.lore, frame.letters,
                           frame.count, frame.snippet }) do
         fs:SetText("")
     end
@@ -1011,6 +1018,11 @@ function W:Refresh()
         if tag == "<" .. tostring(name or chosen.name) .. ">" then tag = nil end   -- (a kin's own entry)
         frame.tag:SetText(tag or "")
         if tag then frame.tag:Show() else frame.tag:Hide() end
+        local aside = type(detail) == "table" and detail.aside or nil
+        frame.aside:ClearAllPoints()
+        frame.aside:SetPoint("TOPLEFT", tag and frame.tag or frame.name, "BOTTOMLEFT", 0, tag and -1 or -3)
+        frame.aside:SetText(aside or "")
+        if aside then frame.aside:Show() else frame.aside:Hide() end
         self.hasLikeness = frame.model and (npc ~= nil or (type(cycle) == "table" and #cycle > 0)) or false
         local portrait = false
         if self.hasLikeness and not ns.db.guideDetails then
@@ -1036,7 +1048,7 @@ function W:Refresh()
         Likeness(nil)
         frame.snippet:SetText("")
         frame.snippet:Hide()
-        for _, fs in ipairs({ frame.name, frame.tag, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
+        for _, fs in ipairs({ frame.name, frame.tag, frame.aside, frame.facts, frame.whereHead, frame.where, frame.lore }) do fs:SetText("") end
         local empty = L["Nothing to show here yet."]
         if self.page == "money" then empty = G.MoneyWords(unpriced)
         elseif S and S.Empty then empty = S.Empty(self.filter) or empty

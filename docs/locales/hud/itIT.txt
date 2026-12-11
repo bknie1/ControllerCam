@@ -2134,19 +2134,58 @@ Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arr
 La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
 HUD %s, sentito tramite %s, %s
 Nel tuo gruppo: nessun HUD sentito
+Giochi preferiti: %s.
+Nessun gioco preferito scelto.
+Duello di carte: %d vinti, %d persi.
+Carte creatura: %d.
+Blackjack: al massimo %d fiche, %d mani vinte su %d.
+Gioco di volo: miglior volo, %d round.
+Ancora nessun record.
+I tuoi altri personaggi: %s.
+I suoi altri personaggi, a suo dire: %s.
+La tua nota di gilda dice che questo è un alt di %s.
+Alt di %s, secondo la nota di gilda.
+Le note di gilda indicano questi come tuoi alt: %s.
+I suoi alt, secondo le note di gilda: %s.
 Nel tuo gruppo. Il suo HUD non è stato sentito: forse non ce l'ha, o i suoi messaggi non ti raggiungono ancora.
-Il suo HUD: versione %s.
+Il suo HUD dice di essere la versione %s.
 Sentito l'ultima volta %s, tramite %s.
 Nel tuo gruppo.
 Gioca a: %s.
 Ancora nessun gioco noto.
+Nella tua lista degli ignorati: ciò che il suo HUD dice di lui non viene mostrato.
+Nessun MyPlace ricevuto: il suo HUD è più vecchio, o non ti ha ancora salutato.
+Tiene privato il suo MyPlace.
+Il suo MyPlace, secondo il suo HUD:
 Non sentito da un po': forse si è disconnesso.
+MyPlace: %s
+Aggiungimi su MyPlace: i tuoi giochi preferiti e i tuoi record
+Non condiviso: gli altri HUD vedono solo che hai l'HUD
+Condividi il mio MyPlace
+Attivo: i tuoi giochi preferiti e i tuoi record partono con il tuo saluto
+Spento: gli altri HUD vedono solo che hai l'HUD
+Preferito: %s
+Uno dei tuoi preferiti
+Non è un preferito
+%s (questo personaggio)
+Collegato: gli altri lo vedono come uno dei tuoi personaggi
+Non collegato: per gli altri è un giocatore a sé
+Cosa sentono di %s gli HUD degli altri giocatori:
+Non condiviso: gli altri HUD sentono solo che %s ha l'HUD, la sua versione e i giochi che sa giocare. Condiviso, sentirebbero:
+Il tuo HUD: versione %s.
+Il collegamento con gli HUD degli altri giocatori è spento: ora nessuno riceve il tuo MyPlace.
+Aggiungimi su MyPlace. A apre le tue scelte sotto questa riga: condividerlo o no, i tuoi giochi preferiti e quali dei tuoi personaggi sono collegati. Il tuo gruppo riceve una modifica poco dopo; la tua gilda, al tuo prossimo accesso.
+Attivo: gli altri HUD sentono i tuoi giochi preferiti, i tuoi record e i personaggi che hai collegato. Spento: sentono solo che hai l'HUD, la sua versione e i giochi che sa giocare, che servono a una partita al tavolo.
+I tuoi giochi preferiti compaiono nel tuo MyPlace.
+I personaggi collegati compaiono nel MyPlace l'uno dell'altro come di un solo giocatore. Nient'altro collega i tuoi personaggi: solo quelli che colleghi qui e una nota di gilda come «alt di Remy».
 giochi
 giocatori
 Chiedi chi c'è
 Ogni HUD nel tuo gruppo, nella tua gilda e vicino a te viene invitato a rispondere
 Chi ci gioca
 Ancora nessuno sentito.
+Uguale su tutti i tuoi personaggi
+Condivisione, giochi preferiti e personaggi collegati. I record sono di questo account, tranne le carte creatura, che ogni personaggio ottiene da sé.
 A chiede a ogni HUD che può sentirti di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore entra in questa lista.
 Un HUD si sente anche quando saluta: quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
 A chiede al suo HUD di rispondere. La risposta compare in chat, con la via da cui è tornata.
@@ -2157,6 +2196,14 @@ un gruppo
 una gilda
 nessun gruppo né gilda
 Gioca
+Fatto
+Modifica
+Smetti di condividere
+Condividi
+Togli
+Scegli
+Scollega
+Collega
 Chiedi
 Chiama
 Niente da mostrare qui.
@@ -3023,7 +3070,6 @@ Fai clic su una voce per sceglierla.
 Una pila in più
 Togli
 Svuota
-Fatto
 Togliere tutto dalla lista da farmare?
 Lista da farmare: scegli / fatto
 Lista da farmare: aggiungi l'oggetto indicato

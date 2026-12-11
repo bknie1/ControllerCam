@@ -53,6 +53,7 @@ Sellers.lua
 AmmoAlert.lua
 QuestItemData.lua
 Comm.lua
+MyPlace.lua
 GuildPins.lua
 Update.lua
 Table.lua

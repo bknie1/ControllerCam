@@ -2134,19 +2134,58 @@ O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam 
 Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
 HUD %s, ouvido por %s, %s
 No seu grupo: nenhum HUD ouvido
+Jogos favoritos: %s.
+Nenhum jogo favorito escolhido.
+Duelo de cartas: %d vitórias, %d derrotas.
+Cartas de criatura: %d.
+Blackjack: no máximo %d fichas, %d mãos ganhas de %d.
+Jogo de voo: melhor voo, %d rodadas.
+Ainda sem recordes.
+Seus outros personagens: %s.
+Outros personagens, segundo o jogador: %s.
+Sua nota da guilda diz que este é um alt de %s.
+Alt de %s, segundo a nota da guilda.
+As notas da guilda dizem que estes são seus alts: %s.
+Os alts dele, segundo as notas da guilda: %s.
 No seu grupo. O HUD dele não foi ouvido: talvez ele não tenha, ou as mensagens dele ainda não chegam até você.
-HUD dele: versão %s.
+O HUD dele diz ser a versão %s.
 Ouvido pela última vez %s, por %s.
 No seu grupo.
 Joga: %s.
 Nenhum jogo conhecido ainda.
+Na sua lista de ignorados: o que o HUD dele diz não é mostrado.
+Nenhum MyPlace recebido: o HUD dele é mais antigo ou ainda não te cumprimentou.
+Mantém o MyPlace em privado.
+O MyPlace dele, segundo o HUD:
 Não ouvido há um tempo: talvez tenha saído do jogo.
+MyPlace: %s
+Me adiciona no MyPlace: seus jogos favoritos e recordes
+Não compartilhado: outros HUDs só veem que você tem o HUD
+Compartilhar meu MyPlace
+Ligado: seus jogos favoritos e recordes vão junto com seu cumprimento
+Desligado: outros HUDs só veem que você tem o HUD
+Favorito: %s
+Um dos seus favoritos
+Não é favorito
+%s (este personagem)
+Vinculado: os outros o veem como um dos seus personagens
+Não vinculado: para os outros é outro jogador
+O que os HUDs de outros jogadores ouvem de %s:
+Não compartilhado: outros HUDs só ouvem que %s tem o HUD, a versão dele e os jogos que ele joga. Compartilhado, ouviriam:
+Seu HUD: versão %s.
+A conexão com os HUDs de outros jogadores está desligada: ninguém recebe seu MyPlace agora.
+Me adiciona no MyPlace. A abre suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais personagens seus estão vinculados. Seu grupo recebe uma mudança logo depois; sua guilda, no seu próximo login.
+Ligado: outros HUDs ouvem seus jogos favoritos, seus recordes e os personagens que você vinculou. Desligado: só ouvem que você tem o HUD, a versão dele e os jogos que ele joga, que um jogo de mesa precisa.
+Seus jogos favoritos aparecem no seu MyPlace.
+Personagens vinculados aparecem no MyPlace uns dos outros como de um só jogador. Nada mais vincula seus personagens: só os que você vincula aqui e uma nota da guilda como “alt de Remy”.
 jogos
 jogadores
 Perguntar quem está por perto
 Cada HUD no seu grupo, na sua guilda e perto de você é chamado a responder
 Quem joga
 Ninguém ouvido ainda.
+Igual em todos os seus personagens
+Compartilhamento, jogos favoritos e personagens vinculados. Os recordes são desta conta, exceto as cartas de criatura, que cada personagem ganha.
 A pede a cada HUD que pode ouvir você que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador entra nesta lista.
 Um HUD também é ouvido quando diz olá: quando o jogador entra no seu grupo, ou entra no jogo enquanto você está online.
 A pede ao HUD dele que responda. A resposta aparece no chat, com o caminho pelo qual voltou.
@@ -2157,6 +2196,14 @@ um grupo
 uma guilda
 nenhum grupo nem guilda
 Jogar
+Pronto
+Editar
+Parar de compartilhar
+Compartilhar
+Tirar
+Escolher
+Desvincular
+Vincular
 Perguntar
 Chamar
 Nada para mostrar aqui.
@@ -3023,7 +3070,6 @@ Clique em uma entrada para escolhê-la.
 Uma pilha a mais
 Tirar
 Limpar
-Pronto
 Tirar tudo da lista de farm?
 Lista de farm: escolher / pronto
 Lista de farm: adicionar o item que você aponta

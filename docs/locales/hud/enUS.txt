@@ -2134,19 +2134,58 @@ The flight game starts on a flight. Your guildmates' best runs come in as they f
 Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
 HUD %s, heard by %s %s
 In your group: no HUD heard
+Favourite games: %s.
+No favourite games picked.
+Card duel: won %d, lost %d.
+Creature cards: %d.
+Blackjack: the most chips held %d, hands won %d of %d.
+Flight game: best run %d rounds.
+No high scores yet.
+Your other characters: %s.
+Their other characters, as they say: %s.
+Your guild note says this is %s's alt.
+Alt of %s, says the guild note.
+Guild notes name these as your alts: %s.
+Their alts, say the guild notes: %s.
 In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet.
-Their HUD: version %s.
+Their HUD says it is version %s.
 Last heard %s, by %s.
 In your group.
 Plays: %s.
 No games heard of yet.
+On your ignore list: what their HUD says of them is not shown.
+No MyPlace heard: their HUD is older, or has not said hello to you yet.
+They keep their MyPlace to themselves.
+Their MyPlace, as their HUD tells it:
 Not heard lately: they may have logged off.
+MyPlace: %s
+Add me on MyPlace: your favourite games and high scores
+Not shared: other HUDs see only that you have the HUD
+Share my MyPlace
+On: your favourite games and high scores go with your hello
+Off: other HUDs see only that you have the HUD
+Favourite: %s
+One of your favourites
+Not a favourite
+%s (this character)
+Linked: shown to others as one of your characters
+Not linked: its own player to others
+What other players' HUDs hear of %s:
+Not shared: other HUDs hear only that %s has the HUD, its version and the games it can play. Shared, they would hear:
+Your HUD: version %s.
+Talking to other players' HUDs is off: nobody hears your MyPlace now.
+Add me on MyPlace. A opens your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group hears a change a moment later; your guild, when you next log in.
+On, other HUDs hear your favourite games, your high scores and the characters you linked. Off, they hear only that you have the HUD, its version and the games it can play: a game at a table needs those.
+Your favourite games show on your MyPlace.
+Linked characters show on each other's MyPlace as one player's. Nothing else links your characters: only the ones you link here, and a guild note such as “alt of Remy”.
 games
 players
 Ask who is around
 Every HUD in your group, your guild and near you is asked to answer
 Players who play it
 None heard yet.
+The same on all your characters
+Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns.
 A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list.
 A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on.
 A asks their HUD to answer. The answer shows in chat, with how it came back.
@@ -2157,6 +2196,14 @@ a group
 a guild
 no group or guild
 Play
+Done
+Edit
+Stop sharing
+Share
+Drop
+Pick
+Unlink
+Link
 Ask
 Ping
 Nothing to show here.
@@ -3023,7 +3070,6 @@ Click an entry to choose it.
 A stack more
 Take off
 Clear
-Done
 Take everything off the farm list?
 Farm list: choose / done
 Farm list: add the item you point at
