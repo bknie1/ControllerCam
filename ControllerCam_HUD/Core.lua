@@ -243,6 +243,19 @@ function ns.ShownPlain(f)
     return ok and not ns.IsSecret(on) and on == true or false
 end
 
+-- The HUD's own windows that have your eyes: the Field Guide (every page of it) and the table games. You may sit
+-- still a long while in one, and that is not idling: while one is open nothing of the HUD's that comes when you sit
+-- idle begins (the camp fire's scene and a flight's film: Campfire.lua, Ride.lua; a tale or a thought: Stories.lua;
+-- the doze at an inn: UnitFrames.lua). The name of the one open, or nil.
+ns.ATTENTION = { "ControllerCamHUD_GuideWindow", "ControllerCamHUD_DuelWindow", "ControllerCamHUD_PokerWindow",
+                 "ControllerCamHUD_BlackjackWindow" }
+function ns.Engaged()
+    for _, name in ipairs(ns.ATTENTION) do
+        if ns.ShownPlain(rawget(_G, name)) then return name end
+    end
+    return nil
+end
+
 function ns.IsSecret(v)
     return type(issecretvalue) == "function" and issecretvalue(v) or false
 end

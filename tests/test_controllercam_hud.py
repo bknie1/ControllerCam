@@ -2783,6 +2783,27 @@ class Campfire(unittest.TestCase):
         self.assertEqual(g.UIParent.alpha, 1)
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-11, the user: idling in a game, the HUD went into its resting and story states. The Field Guide and
+    # the table games are not idling: no scene begins while one is open, and opening one ends a scene.
+    def test_the_field_guide_or_a_table_game_open_is_not_idling(self):
+        e = self.env()
+        CF = e.ns.Campfire
+        self.fire(e)
+        e.cmd("guide")
+        self.assertEqual(e.ns.Engaged(), "ControllerCamHUD_GuideWindow")
+        e.update(CF.WAIT + 30, 0.25)
+        self.assertEqual(CF.shown, 0)                                # reading the Field Guide at the fire
+        e.ns.GuideWindow.Close(e.ns.GuideWindow)
+        e.update(CF.WAIT - 3, 0.25)
+        self.assertEqual(CF.shown, 0)                                # a fresh wait once it closes
+        e.update(4, 0.25)
+        self.assertEqual(CF.shown, 1)
+        e.cmd("blackjack")                                           # a table game opened mid-scene: it ends
+        e.update(0.5)
+        self.assertIsNone(CF.scene)
+        self.assertEqual(CF.last, "a window")
+        self.assertEqual(e.errors(), [])
+
     def test_a_buff_from_the_world_makes_a_camp_and_calm_keeps_the_camera_still(self):
         e = self.env()
         CF, g, T = e.ns.Campfire, e.g, e.lua.table
@@ -23407,6 +23428,25 @@ class Sleepy(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+    def test_not_while_the_field_guide_or_a_table_game_is_open(self):
+        e = Env()
+        e.lua.execute("SPEED = 0; function GetUnitSpeed() return SPEED end")
+        UF = e.ns.UnitFrames
+        e.mock.state.resting = True
+        e.cmd("poker")
+        self.assertEqual(e.ns.Engaged(), "ControllerCamHUD_PokerWindow")
+        e.update(UF.DOZE_AFTER + 30)
+        self.assertFalse(UF.sleep.shown)                             # playing at the inn is not dozing
+        e.ns.PokerWindow.Close(e.ns.PokerWindow)
+        e.update(UF.DOZE_AFTER - 5)
+        self.assertFalse(UF.sleep.shown)                             # the minute counts from when it closed
+        e.update(6)
+        self.assertTrue(UF.sleep.shown)
+        e.cmd("guide")                                               # opening one wakes it
+        e.update(1)
+        self.assertFalse(UF.sleep.shown)
+        self.assertEqual(e.errors(), [])
+
 class RaidMarks(unittest.TestCase):
     """Raid target marks (skull, cross...) on the target frame and on nameplates, as they are set and taken off."""
 
@@ -36256,6 +36296,22 @@ class Stories(unittest.TestCase):
         e.mock.taxi.onTaxi = True                                     # the next flight is too soon after for another
         e.update(S.WAIT.flight + 5)
         self.assertFalse(G.Playing())
+        self.assertEqual(e.errors(), [])
+
+    def test_no_tale_begins_while_the_field_guide_or_a_table_game_is_open(self):
+        e = self.env()
+        S, G = e.ns.Stories, e.ns.Stage
+        S.random = lambda: 0.9
+        e.cmd("duel")
+        self.assertEqual(e.ns.Engaged(), "ControllerCamHUD_DuelWindow")
+        e.mock.taxi.onTaxi = True
+        e.update(S.WAIT.flight + 30)
+        self.assertFalse(G.Playing())                                 # a game of Tinderbox on the flight
+        e.ns.DuelWindow.Close(e.ns.DuelWindow)
+        e.update(S.AFTER_WINDOW - 3)
+        self.assertFalse(G.Playing())                                 # not the moment it closes
+        e.update(S.AFTER_WINDOW)
+        self.assertTrue(G.Playing())
         self.assertEqual(e.errors(), [])
 
     def test_stories_wait_for_a_fight_to_be_well_behind_you_and_come_a_quarter_hour_apart_or_more(self):
