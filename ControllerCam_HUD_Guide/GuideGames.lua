@@ -127,7 +127,21 @@ local function GameFacts(g)
         else
             lines[#lines + 1] = L["Not played yet."]
         end
-        lines[#lines + 1] = L["Against the goblin house, for chips, never gold."]
+        if b and tonumber(b.matches) and b.matches > 0 then
+            lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
+        end
+        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match."]
+        local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
+        if Bj and Bj.FEATS then
+            local feats = b and type(b.feats) == "table" and b.feats or {}
+            local n = 0
+            for _, f in ipairs(Bj.FEATS) do if feats[f.key] then n = n + 1 end end
+            lines[#lines + 1] = L["Achievements: %d of %d"]:format(n, #Bj.FEATS)
+            for _, f in ipairs(Bj.FEATS) do
+                local line = ("%s: %s"):format(f.name, f.says)
+                lines[#lines + 1] = feats[f.key] and ("|cffffd24d" .. line .. "|r") or Muted(line)
+            end
+        end
     elseif g.key == "flight" then
         local mine, theirs = Db("flightGameBoard") or {}, Db("flightGameGuild") or {}
         if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. The flight game plays on a flight."] end
@@ -158,7 +172,7 @@ end
 local LORE = {
     duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
     poker = L["A opens it. Play against NPC players, or open a table for your party."],
-    blackjack = L["A opens it. The house always deals."],
+    blackjack = L["A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards."],
     flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
     fish = L["Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest."],
 }
