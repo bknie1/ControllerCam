@@ -2200,6 +2200,7 @@ L'ingranaggio in cima alla guida da campo le apre, e così anche /cchud config.
 (spento)
 Spento nelle tue opzioni.
 Cosa aggiunge l'HUD al controller, e perché. Questa pagina resta nella guida da campo, come ultima scheda.
+Opzioni
 Select + Start apre la guida da campo
 tieni premuto il tasto indietro (Select) e premi Start, o premili insieme, per aprire o chiudere la guida da campo. I due tasti sono solo osservati, mai presi: premuto da solo, ognuno fa quello che il gioco gli fa fare
 apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché
@@ -2218,7 +2219,6 @@ Giochi
 Basi
 alla portata della tua abilità
 raccolto da te
-Opzioni
 Pagina
 Fai clic sulla pagina per voltarla, clic destro per tornare indietro
 Ciò che hai incontrato: %d

@@ -2200,6 +2200,7 @@ El engranaje en la parte superior de la guía de campo las abre, y también /cch
 (desactivado)
 Desactivado en tus opciones.
 Lo que el HUD añade al mando, y por qué. Esta página se queda en la guía de campo, como su última pestaña.
+Opciones
 Select + Start abre la guía de campo
 mantén el botón atrás (Select) y pulsa Start, o pulsa ambos a la vez, para abrir o cerrar la guía de campo. Los dos botones solo se vigilan, nunca se toman: pulsado solo, cada uno hace lo que el juego le manda
 abre la guía de campo en su página Lo básico: lo que el HUD añade al mando, y por qué
@@ -2218,7 +2219,6 @@ Juegos
 Lo básico
 al alcance de tu habilidad
 recogido por ti
-Opciones
 Página
 Haz clic en la página para pasarla; clic derecho para volver
 Lo que has encontrado: %d

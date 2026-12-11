@@ -2209,25 +2209,25 @@ local ENGLISH = {
     "(off)",  -- 2200
     "Switched off in your options.",  -- 2201
     "What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab.",  -- 2202
-    "Select + Start opens the Field Guide",  -- 2203
-    "hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do",  -- 2204
-    "open the Field Guide at its Basics page: what the HUD adds to the controller, and why",  -- 2205
-    "Recent",  -- 2206
-    "Bestiary",  -- 2207
-    "Fauna",  -- 2208
-    "Flora",  -- 2209
-    "Fish",  -- 2210
-    "Ore",  -- 2211
-    "Places",  -- 2212
-    "Hides",  -- 2213
-    "Cloth",  -- 2214
-    "Items",  -- 2215
-    "Money",  -- 2216
-    "Games",  -- 2217
-    "Basics",  -- 2218
-    "within your skill",  -- 2219
-    "taken by you",  -- 2220
-    "Options",  -- 2221
+    "Options",  -- 2203
+    "Select + Start opens the Field Guide",  -- 2204
+    "hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do",  -- 2205
+    "open the Field Guide at its Basics page: what the HUD adds to the controller, and why",  -- 2206
+    "Recent",  -- 2207
+    "Bestiary",  -- 2208
+    "Fauna",  -- 2209
+    "Flora",  -- 2210
+    "Fish",  -- 2211
+    "Ore",  -- 2212
+    "Places",  -- 2213
+    "Hides",  -- 2214
+    "Cloth",  -- 2215
+    "Items",  -- 2216
+    "Money",  -- 2217
+    "Games",  -- 2218
+    "Basics",  -- 2219
+    "within your skill",  -- 2220
+    "taken by you",  -- 2221
     "Page",  -- 2222
     "Click the page to turn it, right-click to go back",  -- 2223
     "What you have come across: %d",  -- 2224
@@ -5790,25 +5790,25 @@ local TRANSLATIONS = {
         "(aus)",  -- 2200
         "In deinen Optionen ausgeschaltet.",  -- 2201
         "Was das HUD dem Controller hinzufügt, und warum. Diese Seite bleibt im Feldführer, als letzter Reiter.",  -- 2202
-        "Select + Start öffnet den Feldführer",  -- 2203
-        "halte die Zurück-Taste (Select) und drücke Start, oder drücke beide zugleich, um den Feldführer zu öffnen oder zu schließen. Die beiden Tasten werden nur beobachtet, nie übernommen: einzeln gedrückt tut jede, was das Spiel vorsieht",  -- 2204
-        "öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum",  -- 2205
-        "Neues",  -- 2206
-        "Bestiarium",  -- 2207
-        "Fauna",  -- 2208
-        "Flora",  -- 2209
-        "Fische",  -- 2210
-        "Erz",  -- 2211
-        "Orte",  -- 2212
-        "Leder",  -- 2213
-        "Stoff",  -- 2214
-        "Gegenstände",  -- 2215
-        "Geld",  -- 2216
-        "Spiele",  -- 2217
-        "Grundlagen",  -- 2218
-        "in Reichweite Eurer Fertigkeit",  -- 2219
-        "von Euch geholt",  -- 2220
-        "Optionen",  -- 2221
+        "Optionen",  -- 2203
+        "Select + Start öffnet den Feldführer",  -- 2204
+        "halte die Zurück-Taste (Select) und drücke Start, oder drücke beide zugleich, um den Feldführer zu öffnen oder zu schließen. Die beiden Tasten werden nur beobachtet, nie übernommen: einzeln gedrückt tut jede, was das Spiel vorsieht",  -- 2205
+        "öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum",  -- 2206
+        "Neues",  -- 2207
+        "Bestiarium",  -- 2208
+        "Fauna",  -- 2209
+        "Flora",  -- 2210
+        "Fische",  -- 2211
+        "Erz",  -- 2212
+        "Orte",  -- 2213
+        "Leder",  -- 2214
+        "Stoff",  -- 2215
+        "Gegenstände",  -- 2216
+        "Geld",  -- 2217
+        "Spiele",  -- 2218
+        "Grundlagen",  -- 2219
+        "in Reichweite Eurer Fertigkeit",  -- 2220
+        "von Euch geholt",  -- 2221
         "Seite",  -- 2222
         "Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück",  -- 2223
         "Was Euch begegnet ist: %d",  -- 2224
@@ -9369,25 +9369,25 @@ local TRANSLATIONS = {
         "(desactivado)",  -- 2200
         "Desactivado en tus opciones.",  -- 2201
         "Lo que el HUD añade al mando, y por qué. Esta página se queda en la guía de campo, como su última pestaña.",  -- 2202
-        "Select + Start abre la guía de campo",  -- 2203
-        "mantén el botón atrás (Select) y pulsa Start, o pulsa ambos a la vez, para abrir o cerrar la guía de campo. Los dos botones solo se vigilan, nunca se toman: pulsado solo, cada uno hace lo que el juego le manda",  -- 2204
-        "abre la guía de campo en su página Lo básico: lo que el HUD añade al mando, y por qué",  -- 2205
-        "Novedades",  -- 2206
-        "Bestiario",  -- 2207
-        "Fauna",  -- 2208
-        "Flora",  -- 2209
-        "Peces",  -- 2210
-        "Mena",  -- 2211
-        "Lugares",  -- 2212
-        "Pieles",  -- 2213
-        "Tela",  -- 2214
-        "Objetos",  -- 2215
-        "Dinero",  -- 2216
-        "Juegos",  -- 2217
-        "Lo básico",  -- 2218
-        "al alcance de tu habilidad",  -- 2219
-        "recogido por ti",  -- 2220
-        "Opciones",  -- 2221
+        "Opciones",  -- 2203
+        "Select + Start abre la guía de campo",  -- 2204
+        "mantén el botón atrás (Select) y pulsa Start, o pulsa ambos a la vez, para abrir o cerrar la guía de campo. Los dos botones solo se vigilan, nunca se toman: pulsado solo, cada uno hace lo que el juego le manda",  -- 2205
+        "abre la guía de campo en su página Lo básico: lo que el HUD añade al mando, y por qué",  -- 2206
+        "Novedades",  -- 2207
+        "Bestiario",  -- 2208
+        "Fauna",  -- 2209
+        "Flora",  -- 2210
+        "Peces",  -- 2211
+        "Mena",  -- 2212
+        "Lugares",  -- 2213
+        "Pieles",  -- 2214
+        "Tela",  -- 2215
+        "Objetos",  -- 2216
+        "Dinero",  -- 2217
+        "Juegos",  -- 2218
+        "Lo básico",  -- 2219
+        "al alcance de tu habilidad",  -- 2220
+        "recogido por ti",  -- 2221
         "Página",  -- 2222
         "Haz clic en la página para pasarla; clic derecho para volver",  -- 2223
         "Lo que has encontrado: %d",  -- 2224
@@ -12948,25 +12948,25 @@ local TRANSLATIONS = {
         "(désactivé)",  -- 2200
         "Désactivé dans vos options.",  -- 2201
         "Ce que le HUD ajoute à la manette, et pourquoi. Cette page reste dans le guide de terrain, en dernier onglet.",  -- 2202
-        "Select + Start ouvre le guide de terrain",  -- 2203
-        "maintenez le bouton retour (Select) et appuyez sur Start, ou appuyez sur les deux ensemble, pour ouvrir ou fermer le guide de terrain. Les deux boutons sont seulement observés, jamais pris : pressé seul, chacun fait ce que le jeu lui fait faire",  -- 2204
-        "ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi",  -- 2205
-        "Récent",  -- 2206
-        "Bestiaire",  -- 2207
-        "Faune",  -- 2208
-        "Flore",  -- 2209
-        "Poissons",  -- 2210
-        "Minerai",  -- 2211
-        "Lieux",  -- 2212
-        "Peaux",  -- 2213
-        "Étoffe",  -- 2214
-        "Objets",  -- 2215
-        "Argent",  -- 2216
-        "Jeux",  -- 2217
-        "Bases",  -- 2218
-        "à la portée de votre compétence",  -- 2219
-        "pris par vous",  -- 2220
-        "Options",  -- 2221
+        "Options",  -- 2203
+        "Select + Start ouvre le guide de terrain",  -- 2204
+        "maintenez le bouton retour (Select) et appuyez sur Start, ou appuyez sur les deux ensemble, pour ouvrir ou fermer le guide de terrain. Les deux boutons sont seulement observés, jamais pris : pressé seul, chacun fait ce que le jeu lui fait faire",  -- 2205
+        "ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi",  -- 2206
+        "Récent",  -- 2207
+        "Bestiaire",  -- 2208
+        "Faune",  -- 2209
+        "Flore",  -- 2210
+        "Poissons",  -- 2211
+        "Minerai",  -- 2212
+        "Lieux",  -- 2213
+        "Peaux",  -- 2214
+        "Étoffe",  -- 2215
+        "Objets",  -- 2216
+        "Argent",  -- 2217
+        "Jeux",  -- 2218
+        "Bases",  -- 2219
+        "à la portée de votre compétence",  -- 2220
+        "pris par vous",  -- 2221
         "Page",  -- 2222
         "Clique sur la page pour la tourner, clic droit pour revenir",  -- 2223
         "Ce que vous avez croisé : %d",  -- 2224
@@ -16527,25 +16527,25 @@ local TRANSLATIONS = {
         "(spento)",  -- 2200
         "Spento nelle tue opzioni.",  -- 2201
         "Cosa aggiunge l'HUD al controller, e perché. Questa pagina resta nella guida da campo, come ultima scheda.",  -- 2202
-        "Select + Start apre la guida da campo",  -- 2203
-        "tieni premuto il tasto indietro (Select) e premi Start, o premili insieme, per aprire o chiudere la guida da campo. I due tasti sono solo osservati, mai presi: premuto da solo, ognuno fa quello che il gioco gli fa fare",  -- 2204
-        "apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché",  -- 2205
-        "Novità",  -- 2206
-        "Bestiario",  -- 2207
-        "Fauna",  -- 2208
-        "Flora",  -- 2209
-        "Pesci",  -- 2210
-        "Minerale",  -- 2211
-        "Luoghi",  -- 2212
-        "Pelli",  -- 2213
-        "Stoffa",  -- 2214
-        "Oggetti",  -- 2215
-        "Denaro",  -- 2216
-        "Giochi",  -- 2217
-        "Basi",  -- 2218
-        "alla portata della tua abilità",  -- 2219
-        "raccolto da te",  -- 2220
-        "Opzioni",  -- 2221
+        "Opzioni",  -- 2203
+        "Select + Start apre la guida da campo",  -- 2204
+        "tieni premuto il tasto indietro (Select) e premi Start, o premili insieme, per aprire o chiudere la guida da campo. I due tasti sono solo osservati, mai presi: premuto da solo, ognuno fa quello che il gioco gli fa fare",  -- 2205
+        "apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché",  -- 2206
+        "Novità",  -- 2207
+        "Bestiario",  -- 2208
+        "Fauna",  -- 2209
+        "Flora",  -- 2210
+        "Pesci",  -- 2211
+        "Minerale",  -- 2212
+        "Luoghi",  -- 2213
+        "Pelli",  -- 2214
+        "Stoffa",  -- 2215
+        "Oggetti",  -- 2216
+        "Denaro",  -- 2217
+        "Giochi",  -- 2218
+        "Basi",  -- 2219
+        "alla portata della tua abilità",  -- 2220
+        "raccolto da te",  -- 2221
         "Pagina",  -- 2222
         "Fai clic sulla pagina per voltarla, clic destro per tornare indietro",  -- 2223
         "Ciò che hai incontrato: %d",  -- 2224
@@ -20106,25 +20106,25 @@ local TRANSLATIONS = {
         "(꺼짐)",  -- 2200
         "옵션에서 꺼져 있습니다.",  -- 2201
         "HUD가 컨트롤러에 더하는 것과 그 이유. 이 쪽은 야외 도감의 마지막 탭으로 남아 있습니다.",  -- 2202
-        "Select + Start로 야외 도감 열기",  -- 2203
-        "뒤로 버튼(Select)을 누른 채 Start를 누르거나 둘을 함께 누르면 야외 도감이 열리고 닫힙니다. 두 버튼은 지켜보기만 할 뿐 가져가지 않으므로, 하나만 누르면 게임이 정한 동작을 합니다",  -- 2204
-        "야외 도감의 기본 쪽을 엽니다: HUD가 컨트롤러에 더하는 것과 그 이유",  -- 2205
-        "최근",  -- 2206
-        "괴물 도감",  -- 2207
-        "동물",  -- 2208
-        "식물",  -- 2209
-        "물고기",  -- 2210
-        "광석",  -- 2211
-        "장소",  -- 2212
-        "가죽",  -- 2213
-        "옷감",  -- 2214
-        "아이템",  -- 2215
-        "돈",  -- 2216
-        "게임",  -- 2217
-        "기본",  -- 2218
-        "내 숙련도로 가능한 것",  -- 2219
-        "직접 얻은 것",  -- 2220
-        "옵션",  -- 2221
+        "옵션",  -- 2203
+        "Select + Start로 야외 도감 열기",  -- 2204
+        "뒤로 버튼(Select)을 누른 채 Start를 누르거나 둘을 함께 누르면 야외 도감이 열리고 닫힙니다. 두 버튼은 지켜보기만 할 뿐 가져가지 않으므로, 하나만 누르면 게임이 정한 동작을 합니다",  -- 2205
+        "야외 도감의 기본 쪽을 엽니다: HUD가 컨트롤러에 더하는 것과 그 이유",  -- 2206
+        "최근",  -- 2207
+        "괴물 도감",  -- 2208
+        "동물",  -- 2209
+        "식물",  -- 2210
+        "물고기",  -- 2211
+        "광석",  -- 2212
+        "장소",  -- 2213
+        "가죽",  -- 2214
+        "옷감",  -- 2215
+        "아이템",  -- 2216
+        "돈",  -- 2217
+        "게임",  -- 2218
+        "기본",  -- 2219
+        "내 숙련도로 가능한 것",  -- 2220
+        "직접 얻은 것",  -- 2221
         "쪽",  -- 2222
         "페이지를 클릭하면 넘기고, 오른쪽 클릭하면 되돌아갑니다",  -- 2223
         "마주친 것: %d",  -- 2224
@@ -23685,25 +23685,25 @@ local TRANSLATIONS = {
         "(desligado)",  -- 2200
         "Desligado nas suas opções.",  -- 2201
         "O que o HUD acrescenta ao controle, e por quê. Esta página fica no guia de campo, como a última aba.",  -- 2202
-        "Select + Start abre o guia de campo",  -- 2203
-        "segure o botão voltar (Select) e aperte Start, ou aperte os dois juntos, para abrir ou fechar o guia de campo. Os dois botões são só observados, nunca tomados: apertado sozinho, cada um faz o que o jogo manda",  -- 2204
-        "abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê",  -- 2205
-        "Recentes",  -- 2206
-        "Bestiário",  -- 2207
-        "Fauna",  -- 2208
-        "Flora",  -- 2209
-        "Peixes",  -- 2210
-        "Minério",  -- 2211
-        "Lugares",  -- 2212
-        "Couros",  -- 2213
-        "Tecido",  -- 2214
-        "Itens",  -- 2215
-        "Dinheiro",  -- 2216
-        "Jogos",  -- 2217
-        "Básico",  -- 2218
-        "ao alcance da sua perícia",  -- 2219
-        "coletado por você",  -- 2220
-        "Opções",  -- 2221
+        "Opções",  -- 2203
+        "Select + Start abre o guia de campo",  -- 2204
+        "segure o botão voltar (Select) e aperte Start, ou aperte os dois juntos, para abrir ou fechar o guia de campo. Os dois botões são só observados, nunca tomados: apertado sozinho, cada um faz o que o jogo manda",  -- 2205
+        "abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê",  -- 2206
+        "Recentes",  -- 2207
+        "Bestiário",  -- 2208
+        "Fauna",  -- 2209
+        "Flora",  -- 2210
+        "Peixes",  -- 2211
+        "Minério",  -- 2212
+        "Lugares",  -- 2213
+        "Couros",  -- 2214
+        "Tecido",  -- 2215
+        "Itens",  -- 2216
+        "Dinheiro",  -- 2217
+        "Jogos",  -- 2218
+        "Básico",  -- 2219
+        "ao alcance da sua perícia",  -- 2220
+        "coletado por você",  -- 2221
         "Página",  -- 2222
         "Clique na página para virá-la, clique direito para voltar",  -- 2223
         "O que você já encontrou: %d",  -- 2224
@@ -27264,25 +27264,25 @@ local TRANSLATIONS = {
         "(выкл.)",  -- 2200
         "Выключено в ваших настройках.",  -- 2201
         "Что HUD добавляет к геймпаду и зачем. Эта страница остаётся в полевом справочнике последней вкладкой.",  -- 2202
-        "Select + Start открывает полевой справочник",  -- 2203
-        "удерживайте кнопку «назад» (Select) и нажмите Start или нажмите обе сразу, чтобы открыть или закрыть полевой справочник. За кнопками только следят и никогда их не забирают: по отдельности каждая делает то, что задано игрой",  -- 2204
-        "открывает полевой справочник на странице «Основы»: что HUD добавляет к геймпаду и зачем",  -- 2205
-        "Недавнее",  -- 2206
-        "Бестиарий",  -- 2207
-        "Фауна",  -- 2208
-        "Флора",  -- 2209
-        "Рыба",  -- 2210
-        "Руда",  -- 2211
-        "Места",  -- 2212
-        "Шкуры",  -- 2213
-        "Ткань",  -- 2214
-        "Предметы",  -- 2215
-        "Деньги",  -- 2216
-        "Игры",  -- 2217
-        "Основы",  -- 2218
-        "по вашему навыку",  -- 2219
-        "добытое вами",  -- 2220
-        "Настройки",  -- 2221
+        "Настройки",  -- 2203
+        "Select + Start открывает полевой справочник",  -- 2204
+        "удерживайте кнопку «назад» (Select) и нажмите Start или нажмите обе сразу, чтобы открыть или закрыть полевой справочник. За кнопками только следят и никогда их не забирают: по отдельности каждая делает то, что задано игрой",  -- 2205
+        "открывает полевой справочник на странице «Основы»: что HUD добавляет к геймпаду и зачем",  -- 2206
+        "Недавнее",  -- 2207
+        "Бестиарий",  -- 2208
+        "Фауна",  -- 2209
+        "Флора",  -- 2210
+        "Рыба",  -- 2211
+        "Руда",  -- 2212
+        "Места",  -- 2213
+        "Шкуры",  -- 2214
+        "Ткань",  -- 2215
+        "Предметы",  -- 2216
+        "Деньги",  -- 2217
+        "Игры",  -- 2218
+        "Основы",  -- 2219
+        "по вашему навыку",  -- 2220
+        "добытое вами",  -- 2221
         "Страница",  -- 2222
         "Щелкните по странице, чтобы перевернуть её, правый щелчок — назад",  -- 2223
         "Что вам встретилось: %d",  -- 2224
@@ -30843,25 +30843,25 @@ local TRANSLATIONS = {
         "（关闭）",  -- 2200
         "已在你的选项中关闭。",  -- 2201
         "HUD 为手柄加了什么，以及为什么。这一页会一直留在野外图鉴里，作为最后一个标签。",  -- 2202
-        "Select + Start 打开野外图鉴",  -- 2203
-        "按住返回键（Select）再按 Start，或两键同时按下，即可打开或关闭野外图鉴。这两个键只是被监听，从不被占用：单独按下时，各自照游戏的设定工作",  -- 2204
-        "打开野外图鉴的“基础”页：HUD 为手柄加了什么，以及为什么",  -- 2205
-        "最近",  -- 2206
-        "怪物图鉴",  -- 2207
-        "动物",  -- 2208
-        "植物",  -- 2209
-        "鱼",  -- 2210
-        "矿石",  -- 2211
-        "地点",  -- 2212
-        "皮革",  -- 2213
-        "布料",  -- 2214
-        "物品",  -- 2215
-        "金钱",  -- 2216
-        "游戏",  -- 2217
-        "基础",  -- 2218
-        "技能可及的",  -- 2219
-        "你亲手获得的",  -- 2220
-        "选项",  -- 2221
+        "选项",  -- 2203
+        "Select + Start 打开野外图鉴",  -- 2204
+        "按住返回键（Select）再按 Start，或两键同时按下，即可打开或关闭野外图鉴。这两个键只是被监听，从不被占用：单独按下时，各自照游戏的设定工作",  -- 2205
+        "打开野外图鉴的“基础”页：HUD 为手柄加了什么，以及为什么",  -- 2206
+        "最近",  -- 2207
+        "怪物图鉴",  -- 2208
+        "动物",  -- 2209
+        "植物",  -- 2210
+        "鱼",  -- 2211
+        "矿石",  -- 2212
+        "地点",  -- 2213
+        "皮革",  -- 2214
+        "布料",  -- 2215
+        "物品",  -- 2216
+        "金钱",  -- 2217
+        "游戏",  -- 2218
+        "基础",  -- 2219
+        "技能可及的",  -- 2220
+        "你亲手获得的",  -- 2221
         "翻页",  -- 2222
         "点击页面翻页，右键点击返回",  -- 2223
         "你遇到过的：%d",  -- 2224
@@ -34422,25 +34422,25 @@ local TRANSLATIONS = {
         "（關閉）",  -- 2200
         "已在你的選項中關閉。",  -- 2201
         "HUD 為手把加了什麼，以及為什麼。這一頁會一直留在野外圖鑑裡，作為最後一個標籤。",  -- 2202
-        "Select + Start 打開野外圖鑑",  -- 2203
-        "按住返回鍵（Select）再按 Start，或兩鍵同時按下，即可打開或關閉野外圖鑑。這兩個鍵只是被監聽，從不被佔用：單獨按下時，各自照遊戲的設定運作",  -- 2204
-        "打開野外圖鑑的「基礎」頁：HUD 為手把加了什麼，以及為什麼",  -- 2205
-        "最近",  -- 2206
-        "怪物圖鑑",  -- 2207
-        "動物",  -- 2208
-        "植物",  -- 2209
-        "魚",  -- 2210
-        "礦石",  -- 2211
-        "地點",  -- 2212
-        "皮革",  -- 2213
-        "布料",  -- 2214
-        "物品",  -- 2215
-        "金錢",  -- 2216
-        "遊戲",  -- 2217
-        "基礎",  -- 2218
-        "技能可及的",  -- 2219
-        "你親手取得的",  -- 2220
-        "選項",  -- 2221
+        "選項",  -- 2203
+        "Select + Start 打開野外圖鑑",  -- 2204
+        "按住返回鍵（Select）再按 Start，或兩鍵同時按下，即可打開或關閉野外圖鑑。這兩個鍵只是被監聽，從不被佔用：單獨按下時，各自照遊戲的設定運作",  -- 2205
+        "打開野外圖鑑的「基礎」頁：HUD 為手把加了什麼，以及為什麼",  -- 2206
+        "最近",  -- 2207
+        "怪物圖鑑",  -- 2208
+        "動物",  -- 2209
+        "植物",  -- 2210
+        "魚",  -- 2211
+        "礦石",  -- 2212
+        "地點",  -- 2213
+        "皮革",  -- 2214
+        "布料",  -- 2215
+        "物品",  -- 2216
+        "金錢",  -- 2217
+        "遊戲",  -- 2218
+        "基礎",  -- 2219
+        "技能可及的",  -- 2220
+        "你親手取得的",  -- 2221
         "翻頁",  -- 2222
         "點擊頁面翻頁，右鍵點擊返回",  -- 2223
         "你遇到過的：%d",  -- 2224

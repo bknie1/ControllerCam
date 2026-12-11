@@ -2200,6 +2200,7 @@ The gear at the top of the Field Guide opens them, and so does /cchud config.
 (off)
 Switched off in your options.
 What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab.
+Options
 Select + Start opens the Field Guide
 hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do
 open the Field Guide at its Basics page: what the HUD adds to the controller, and why
@@ -2218,7 +2219,6 @@ Games
 Basics
 within your skill
 taken by you
-Options
 Page
 Click the page to turn it, right-click to go back
 What you have come across: %d

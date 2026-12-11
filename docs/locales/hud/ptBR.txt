@@ -2200,6 +2200,7 @@ A engrenagem no topo do guia de campo as abre, e /cchud config também.
 (desligado)
 Desligado nas suas opções.
 O que o HUD acrescenta ao controle, e por quê. Esta página fica no guia de campo, como a última aba.
+Opções
 Select + Start abre o guia de campo
 segure o botão voltar (Select) e aperte Start, ou aperte os dois juntos, para abrir ou fechar o guia de campo. Os dois botões são só observados, nunca tomados: apertado sozinho, cada um faz o que o jogo manda
 abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê
@@ -2218,7 +2219,6 @@ Jogos
 Básico
 ao alcance da sua perícia
 coletado por você
-Opções
 Página
 Clique na página para virá-la, clique direito para voltar
 O que você já encontrou: %d

@@ -2200,6 +2200,7 @@ L'engrenage en haut du guide de terrain les ouvre, tout comme /cchud config.
 (désactivé)
 Désactivé dans vos options.
 Ce que le HUD ajoute à la manette, et pourquoi. Cette page reste dans le guide de terrain, en dernier onglet.
+Options
 Select + Start ouvre le guide de terrain
 maintenez le bouton retour (Select) et appuyez sur Start, ou appuyez sur les deux ensemble, pour ouvrir ou fermer le guide de terrain. Les deux boutons sont seulement observés, jamais pris : pressé seul, chacun fait ce que le jeu lui fait faire
 ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi
@@ -2218,7 +2219,6 @@ Jeux
 Bases
 à la portée de votre compétence
 pris par vous
-Options
 Page
 Clique sur la page pour la tourner, clic droit pour revenir
 Ce que vous avez croisé : %d

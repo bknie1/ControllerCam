@@ -2200,6 +2200,7 @@ Das Zahnrad oben im Feldführer öffnet sie, ebenso /cchud config.
 (aus)
 In deinen Optionen ausgeschaltet.
 Was das HUD dem Controller hinzufügt, und warum. Diese Seite bleibt im Feldführer, als letzter Reiter.
+Optionen
 Select + Start öffnet den Feldführer
 halte die Zurück-Taste (Select) und drücke Start, oder drücke beide zugleich, um den Feldführer zu öffnen oder zu schließen. Die beiden Tasten werden nur beobachtet, nie übernommen: einzeln gedrückt tut jede, was das Spiel vorsieht
 öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum
@@ -2218,7 +2219,6 @@ Spiele
 Grundlagen
 in Reichweite Eurer Fertigkeit
 von Euch geholt
-Optionen
 Seite
 Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück
 Was Euch begegnet ist: %d
