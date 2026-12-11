@@ -1,13 +1,15 @@
--- ControllerCam HUD: the card duel (ns.Duel), two players at a table of Table.lua, or you against the training
+-- ControllerCam HUD: Tinderbox, the card game (ns.Duel; it began as "the card duel"), two players at a table of Table.lua, or you against the training
 -- dummy (practice, DuelBot.lua). The trading card game of docs/card-game.md; its cards are in DuelCards.lua.
--- The rules: each player has a Stronghold of D.HEALTH; the first to bring the other's to 0 wins. A deck is ten
--- cards (four Strikes, four Guards and two of the player's class) and the cards they took in the draft. Each starts
--- with five cards in hand. Players take turns; each turn gives D.ENERGY energy to spend on cards. At the start of
--- your turn your block from last turn falls away, your banners act, and you draw until you hold five (the
--- attacker, who goes second, draws to six on their first turn). An attack takes away block first, then health. The
--- first player is the defender: they set up against the raid their watcher saw coming, and play no attacks on the
--- first turn. When the draw pile runs out, the discards are shuffled into a new one. A banner stays in play; a card
--- marked "once a match" is gone once played. After D.LAST_TURN turns the higher Stronghold wins.
+-- The rules (docs/tinderbox/rules.md): each player has a Stronghold of D.HEALTH; the first to bring the other's to
+-- 0 wins. A deck is a core of ten (D.CORE: Strikes, Guards and the player's class cards; four, four and two to
+-- start) and the cards they took in the draft. Each starts with five cards in hand. Players take turns; each turn
+-- gives D.ENERGY energy to spend on cards. At the start of your turn your block from last turn falls away, your
+-- Lasting cards act, and you draw until you hold five (the second player draws to six on their first turn). An
+-- attack card sends a swing: it waits in the open, and lands at the end of the other player's turn, after they have
+-- had that turn to meet it (dodges and counters first, then block, then the Stronghold). Defence cards played back
+-- to back give a little more. When the draw pile runs out, the discards are shuffled into a new one. A Lasting card
+-- stays in play (three at most, a Seal and an Aura besides); a card marked "once a match" is gone once played. After
+-- D.LAST_TURN turns the higher Stronghold wins.
 -- The draft: each player brings up to D.BRING of the creature cards they earned; the pool is all of them, and the
 -- two take turns picking (snake order: A, B, B, A, A, ...), the attacker first. Every card goes home with its owner
 -- after the match.
@@ -17,7 +19,7 @@
 --     salt; the guest's HUD answers with the seal of its deck's number, its salt in the open and the cards it
 --     brings; then the host's salt is shown. A deck's order comes from its owner's number with the other player's
 --     salt (T.Order), so neither player chooses their own order and neither knows the other's. The two salts
---     together decide who defends first, and every die the cards roll.
+--     together decide who goes first, and every die the cards roll.
 --   * The match is a public log of picks and plays (D.Fold reads it): every HUD runs the same rules on it, so the
 --     Strongholds, block and energy are the same everywhere and nobody's HUD can change the numbers. A HUD knows
 --     its own hand (it can work out its own draws); of the other's it knows only how many cards there are.
@@ -32,7 +34,7 @@ local L = ns.L
 local T = ns.Table
 local D = ns.Duel
 
-D.GAME, D.VERSION = "duel", 2
+D.GAME, D.VERSION = "duel", 3        -- (3: each player's own deck travels with the match)
 D.SEATS = 2
 D.HEALTH = 40           -- each Stronghold
 D.ENERGY = 3            -- each turn
@@ -43,6 +45,10 @@ D.LAST_TURN = 40        -- the match ends after this many turns: the higher Stro
 D.MISSED = 2            -- turns in a row let run out: the match is given up
 D.SEAL_WAIT = 12        -- seconds the host's HUD waits for the guest's seal
 D.LOG_MOST = 30         -- matches kept in the record
+D.LASTING = 3           -- Lasting cards in play at most, besides a Seal, an Aura (or Aspect) and a pet
+D.TRAPS = 1             -- traps set at most
+D.POINTS = 5            -- a Rogue's combo points at most
+D.FIRST_LESS = 1        -- energy less on the first player's first turn (going first: 49% of wins, was 56%)
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player")) end
@@ -78,7 +84,7 @@ function D.Key(seed, salt, match)
     return seed .. "/" .. salt .. "/" .. tostring(match)
 end
 
--- Who defends first (1 the host, 2 the guest): from both salts. The other picks first in the draft
+-- Who goes first (1 the host, 2 the guest): from both salts. The other picks first in the draft
 function D.First(salt1, salt2)
     return tonumber(T.Hash(salt1 .. "/" .. salt2):sub(1, 6), 16) % 2 + 1
 end
@@ -125,11 +131,27 @@ end
 -- The match: its rules
 ---------------------------------------------------------------------------
 -- One player's side. With its key the draw pile holds the cards themselves; without it (the other player's
--- side) only how many there are (0s)
+-- side) only how many there are (0s).
+-- swings: this side's attacks on their way to the other side, landing at the end of the other's turn.
+-- seal, aura: the key of the one in play. evade / dodge / counter: the next swings (any / melee / spell) that
+-- miss; immune: every swing misses this turn; spikes: what an attacker loses per hit this turn; soak: damage
+-- ignored this turn; saved: Divine Intervention waiting; recent: swings that hit this side last time; crusade,
+-- fury: more attack for this turn / for the next attack card; lastDef: the kind of the defence card just played;
+-- pet: the Hunter's pet in play (petUp: more on its swing); traps: the Hunter's traps set (keys, face down);
+-- rapid: attack cards still free this turn; sure: this side's swings cannot miss (Flare); focus: cards (any) still
+-- free; dullTurn: attacks on this side do that much less this turn; pierceTurn: this turn's swings go through that
+-- much block; lastSchool: the Mage's school of the card just played. A Druid's form and a Priest's Shadowform sit
+-- in the Aura's place (aura). stealth: in Stealth (Prowl, Stealth, Vanish), which an Ambush, Ravage or Pounce needs;
+-- it lasts across turns until this side plays an attack card or takes a hit. left: a Lasting card with a duration
+-- (lasts: Renew, Rejuvenation) and the turns it still works for. points: the Rogue's combo points (cp on a card adds
+-- them, up to D.POINTS; a finisher spends them all, and they stay across turns till then)
 local function NewSide(deck, key)
     local s = { health = D.HEALTH, block = 0, energy = 0, chilled = 0, played = 0, bear = false, deck = deck,
                 draw = {}, hand = {}, discard = {}, gone = {}, banners = {}, bannerKeys = {}, shuffles = 0, key = key,
-                venom = 0, venomTurns = 0, dazed = 0, surge = 0, hold = false, attacks = 0, tribes = {}, used = {} }
+                venom = 0, venomTurns = 0, dazed = 0, surge = 0, hold = false, attacks = 0, tribes = {}, used = {},
+                swings = {}, evade = 0, dodge = 0, counter = 0, immune = false, spikes = 0, soak = 0, saved = false,
+                recent = 0, crusade = 0, fury = 0, traps = {}, petUp = 0, rapid = 0, sure = false, focus = 0,
+                dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0 }
     if key then
         for i, place in ipairs(T.Order(#deck, key)) do s.draw[i] = place end
     else
@@ -171,6 +193,67 @@ local function Count(s, field, tribe)
     end
     return n
 end
+D.Count = Count
+
+-- Lasting cards in play, besides the Seal and the Aura
+local function Lasting(s)
+    local n = 0
+    for _, key in ipairs(s.bannerKeys) do
+        local c = C[key]
+        if not (c.seal or c.aura or c.pet) then n = n + 1 end
+    end
+    return n
+end
+D.Lasting = Lasting
+
+-- What a card costs now (Rapid Fire: attack cards free)
+local function Cost(s, c)
+    if s.focus > 0 then return 0 end
+    if s.rapid > 0 and ((c.attack or 0) > 0 or c.roll or c.multi or c.command) then return 0 end
+    if c.holy then return c.cost + Count(s, "holyTax") end
+    return c.cost
+end
+D.Cost = Cost
+
+-- The pet's swing: its card's, and what fed it
+local function PetSwing(s)
+    local c = s.pet and C[s.pet]
+    if not c then return 0 end
+    return (c.each or 0) + s.petUp + Count(s, "petSharpen")
+end
+D.PetSwing = PetSwing
+
+-- A card leaving play (a Seal or an Aura replaced): its key, and its place to the discards
+local function Unbanner(s, key)
+    if s.seal == key then s.seal = nil end
+    if s.aura == key then s.aura = nil end
+    if s.pet == key then s.pet = nil end
+    s.left[key] = nil
+    for i = #s.bannerKeys, 1, -1 do
+        if s.bannerKeys[i] == key then table.remove(s.bannerKeys, i); break end
+    end
+    for i = #s.banners, 1, -1 do
+        if s.deck[s.banners[i]] == key then s.discard[#s.discard + 1] = table.remove(s.banners, i); break end
+    end
+end
+
+-- The Stronghold mends (never past D.HEALTH): how much it did
+local function Mend(s, n)
+    local before = s.health
+    s.health = math.min(D.HEALTH, s.health + (n or 0))
+    return s.health - before
+end
+
+-- Has this side's Stronghold fallen? Divine Intervention keeps it at 1, once
+local function Down(f, s)
+    if s.health > 0 then return false end
+    if s.saved then
+        s.saved, s.health = false, 1
+        f.savedNow = s
+        return false
+    end
+    return true
+end
 
 -- A die of `sides`: from both salts, the turn and how many were rolled before (the same on every HUD)
 local function Roll(f, sides)
@@ -178,34 +261,126 @@ local function Roll(f, sides)
     return tonumber(T.Hash((f.dice or "") .. "/" .. f.turn .. "/" .. f.rolls):sub(1, 8), 16) % math.max(1, sides) + 1
 end
 
--- The start of a turn: block falls away (unless it holds), poison works, banners act, energy, the draw
+-- Does a swing miss? (and what made it: "immune", "counter", "dodge", "evade")
+local function Misses(s, w)
+    if s.immune then return "immune" end
+    if w.sure then return nil end
+    if w.magic and s.counter > 0 then s.counter = s.counter - 1; return "counter" end
+    if not w.magic and s.dodge > 0 then s.dodge = s.dodge - 1; return "dodge" end
+    if s.evade > 0 then s.evade = s.evade - 1; return "evade" end
+end
+
+-- The end of `who`'s turn: the other side's swings land on them, after everything they did to meet them.
+-- f.landed (and this turn's plays.landed): { who, hits = { { key, amount, missed, soaked, blocked, dealt,
+-- thorns } }, dealt, blocked, missed, thorns, mended }
+local function Land(f, who)
+    local s, o = f.sides[who], f.sides[3 - who]
+    local landed = { who = who, hits = {}, dealt = 0, blocked = 0, missed = 0, thorns = 0, mended = 0 }
+    f.landed = landed
+    if f.plays then f.plays.landed = landed end
+    local hits = 0
+    for _, w in ipairs(o.swings) do
+        local amount = w.amount
+        if w.finish and s.health <= w.finish then amount = math.max(amount, w.finish) end
+        amount = math.max(0, amount - Count(s, "dull") - s.dullTurn)
+        local r = { key = w.key, amount = amount, dealt = 0, blocked = 0 }
+        r.missed = Misses(s, w)
+        if r.missed then
+            landed.missed = landed.missed + 1
+        elseif amount > 0 then
+            if w.shatter then s.block = 0 end
+            local soak = math.min(s.soak, amount)
+            s.soak = s.soak - soak
+            r.soaked = soak > 0 and soak or nil
+            r.dealt = Hit(s, amount - soak, w.burn and 9999 or w.pierce)
+            r.blocked = amount - soak - r.dealt
+            hits = hits + 1
+            local thorns = Count(s, "thorns") + s.spikes
+            if thorns > 0 then
+                o.health = o.health - thorns
+                r.thorns = thorns
+                landed.thorns = landed.thorns + thorns
+            end
+            if w.venom then s.venom, s.venomTurns = w.venom, w.turns or 1 end
+            if r.dealt > 0 then
+                s.stealth = false                                -- (a hit taken breaks Stealth)
+                if w.leech then landed.mended = landed.mended + Mend(o, r.dealt) end
+                if Count(o, "lightMend") > 0 then landed.mended = landed.mended + Mend(o, Count(o, "lightMend")) end
+            end
+        end
+        landed.dealt, landed.blocked = landed.dealt + r.dealt, landed.blocked + r.blocked + (r.soaked or 0)
+        landed.hits[#landed.hits + 1] = r
+    end
+    o.swings = {}
+    s.recent, s.soak = hits, 0
+    if Down(f, s) then f.winner = 3 - who
+    elseif Down(f, o) then f.winner = who end
+    landed.saved = f.savedNow and (f.savedNow == s and who or 3 - who) or nil
+    f.savedNow = nil
+end
+D.Land = Land
+
+-- The start of a turn: block falls away (unless it holds), poison works, Lasting cards act, energy, the draw. What
+-- it did is kept for the window (f.begun: who, faded block, poison, heal, ward, swing)
 local function Begin(f, who, turn)
     local s, o = f.sides[who], f.sides[3 - who]
+    local begun = { who = who, faded = 0, poison = 0, heal = 0, ward = 0, swing = 0 }
+    f.begun = begun
     local keep = false
     for _, key in ipairs(s.bannerKeys) do keep = keep or C[key].keep == true end
-    if not (s.hold or keep) then s.block = 0 end
+    if not (s.hold or keep) then begun.faded = s.block; s.block = 0 end
     s.hold = false
-    s.energy = math.max(0, D.ENERGY + s.surge - s.dazed)
+    s.energy = math.max(0, D.ENERGY + s.surge - s.dazed + Count(s, "mana"))
     s.surge, s.dazed, s.played, s.bear, s.attacks, s.tribes = 0, 0, 0, false, 0, {}
+    s.immune, s.spikes, s.crusade, s.lastDef, s.rapid, s.sure = false, 0, 0, nil, 0, false
+    s.dullTurn, s.pierceTurn, s.lastSchool = 0, 0, nil
+    s.evade = s.evade + Count(s, "evadeEach")
     if s.venomTurns > 0 then
         s.health = s.health - s.venom
+        begun.poison = s.venom
         s.venomTurns = s.venomTurns - 1
-        if s.health <= 0 then f.winner = 3 - who; return end
+        if Down(f, s) then f.winner = 3 - who; return end
     end
     for _, key in ipairs(s.bannerKeys) do
         local c = C[key]
-        if c.heal then s.health = math.min(D.HEALTH, s.health + c.heal) end
-        if c.ward then s.block = s.block + c.ward end
-        if c.each and turn > 1 then Hit(o, c.each) end
+        if c.heal then begun.heal = begun.heal + Mend(s, c.heal) end
+        if c.ward then s.block = s.block + c.ward; begun.ward = begun.ward + c.ward end
+        if c.each then                                       -- (a pet: its swing, as an attack card's)
+            local amount = c.pet and PetSwing(s) or c.each
+            s.swings[#s.swings + 1] = { key = key, amount = amount, venom = c.bleed, turns = c.bleed and 2 or nil }
+            begun.swing = begun.swing + amount
+        end
     end
-    if o.health <= 0 then f.winner = who; return end
-    Draw(s, turn == 2 and D.HAND + 1 or D.HAND)
+    local gone = {}                                          -- (a card with a duration: one turn fewer; at 0, gone)
+    for _, key in ipairs(s.bannerKeys) do
+        if s.left[key] then
+            s.left[key] = s.left[key] - 1
+            if s.left[key] <= 0 then gone[#gone + 1] = key end
+        end
+    end
+    for _, key in ipairs(gone) do Unbanner(s, key) end
+    begun.gone = gone[1]
+    if turn == 1 then s.energy = math.max(0, s.energy - D.FIRST_LESS) end
+    if turn == 2 then s.energy = s.energy + 1 end           -- (the second player's first turn: 1 energy more,
+    Draw(s, turn == 2 and D.HAND + 1 or D.HAND)              -- and a card more: going first is worth that much)
 end
 
--- Does it attack? (on the defender's first turn, no card that does may be played)
-local function Attacks(c) return (c.attack or 0) > 0 or c.roll ~= nil end
+-- Does it attack?
+local function Attacks(c)
+    return (c.attack or 0) > 0 or c.roll ~= nil or c.reckon ~= nil or c.command ~= nil or c.multi ~= nil
+end
+D.Attacks = Attacks
 
--- Can this card be played now? true, or false and why ("hand", "energy", "first", "opener", "health", "over")
+-- A defence card, and its kind: "block", "dodge" (a miss: evade, dodge, Divine Shield) or "counter"
+local function Defence(c)
+    if c.counter then return "counter" end
+    if c.evade or c.dodge or c.immune then return "dodge" end
+    if (c.block or 0) > 0 or c.spikes then return "block" end
+end
+D.Defence = Defence
+
+-- Can this card be played now? true, or false and why ("hand", "energy", "opener", "health", "lasting", "pet",
+-- "traps", "over")
 function D.CanPlay(f, who, place)
     if f.winner or f.over then return false, "over" end
     local s = f.sides[who]
@@ -217,40 +392,200 @@ function D.CanPlay(f, who, place)
     elseif #s.hand == 0 or Find(s.discard, place) or Find(s.gone, place) or Find(s.banners, place) then
         return false, "hand"
     end
-    if c.cost > s.energy then return false, "energy" end
-    if f.turn == 1 and Attacks(c) then return false, "first" end
+    if Cost(s, c) > s.energy then return false, "energy" end
+    if c.command and not s.pet then return false, "pet" end
+    if c.trap and #s.traps >= D.TRAPS then return false, "traps" end
     if c.opener and s.played > 0 then return false, "opener" end
+    if c.needsStealth and not s.stealth then return false, "stealth" end
+    if c.finisher and s.points == 0 then return false, "points" end
     if c.hurt and s.health <= c.hurt then return false, "health" end
+    if c.banner and not (c.seal or c.aura or c.pet) and Lasting(s) >= D.LASTING then return false, "lasting" end
     return true
 end
 
--- What a card does, played by `who` (its cost paid, the card itself moved by Play): attack, block, dealt, rolls
+-- A swing on its way: what an attack card sends
+local function Swing(s, key, amount, c)
+    local w = { key = key, amount = amount, pierce = c.pierce, burn = c.burn, shatter = c.shatter, finish = c.finish,
+                leech = c.leech, magic = c.magic or c.holy or c.shadow or nil, sure = s.sure or nil, venom = c.sting,
+                turns = c.sting and (c.stingTurns or 3) or nil }
+    local coat = Count(s, "coat")                            -- (a Rogue's poison on the blade: its hits poison)
+    if coat > 0 and not w.magic and not w.venom and C[key] and (C[key].attack or 0) > 0 then
+        w.venom, w.turns = coat + Count(s, "poisonUp"), 2
+    end
+    if s.pierceTurn > (w.pierce or 0) then w.pierce = s.pierceTurn end
+    s.swings[#s.swings + 1] = w
+    return w
+end
+
+-- A Judgement: the Seal in play acts at full strength and stays (as in Forever). With no Seal, a plain swing
+local function Judge(f, s, o, c, out)
+    local seal = s.seal and C[s.seal]
+    local j = seal and seal.judged or { attack = c.bare or 3 }
+    out.judged = s.seal or false
+    local attack = j.attack or 0
+    if attack > 0 then
+        attack = attack + Count(s, "holyUp") + s.crusade
+        Swing(s, s.seal or "judgement", attack, { magic = true, pierce = j.pierce })
+    end
+    if j.mend then out.mended = (out.mended or 0) + Mend(s, j.mend) end
+    if j.energy then s.energy = s.energy + j.energy end
+    if j.draw then Draw(s, #s.hand + j.draw) end
+    if j.daze and Count(o, "steady") == 0 then o.dazed = math.max(o.dazed, j.daze) end
+    if j.crusade then s.crusade = s.crusade + j.crusade end
+    return attack
+end
+
+-- What a card does, played by `who` (its cost paid, the card itself moved by Play): attack (sent on its way as a
+-- swing), block, rolls
 local function Apply(f, who, key)
     local s, o = f.sides[who], f.sides[3 - who]
     local c = C[key]
+    local out = f.out or {}
+    f.out = out
     local attack, block = c.attack or 0, c.block or 0
+    if c.reckon then attack = c.reckon * math.max(1, s.recent) end
+    if c.command then attack = s.pet and (PetSwing(s) * (c.commandX or 1) + c.command) or 0 end
+    if c.combo and attack > 0 then attack = attack + c.combo * s.attacks end
+    local points                                             -- (a finisher: it spends the combo points)
+    if c.finisher then
+        points = s.points
+        attack = attack + (c.perPoint or 0) * points
+        if attack > 0 then attack = attack + Count(s, "finUp") end
+        s.points = math.min(points, Count(s, "finKeep"))
+        out.spent = points
+        if points > 0 and Count(s, "finEnergy") > 0 then s.energy = s.energy + Count(s, "finEnergy") end
+    end
+    if c.needsStealth and attack > 0 then attack = attack + Count(s, "stealthUp") end
+    local up = c.formUp and s.aura == c.formUp.form and c.formUp or nil   -- (the Druid: stronger in its form)
+    if up then attack, block = attack + (up.attack or 0), block + (up.block or 0) end
+    if Attacks(c) then s.stealth = false end                 -- (an attack breaks Stealth; Sap, Premeditation keep it)
+    if c.stealth then s.stealth = true end
+    local school = c.school and s.lastSchool == c.school and c.school or nil   -- (the Mage: the same school again)
+    s.lastSchool = c.school
     local rolls
     if c.roll then
         rolls = {}
         for i = 1, c.roll do rolls[i] = Roll(f, 6); attack = attack + rolls[i] end
     end
-    if c.finish and o.health <= c.finish then attack = c.finish end
     if c.pack and s.attacks > 0 then attack = attack + c.pack end
     if c.kin and c.tribe then attack = attack + c.kin * (s.tribes[c.tribe] or 0) end
     if s.bear and not c.both then attack, block, s.bear = attack + block, block + attack, false end
-    if f.turn == 1 then attack = 0 end
+    local steady = Count(o, "steady") > 0                    -- (they cannot be dazed or chilled)
     if attack > 0 then
         attack = attack + Count(s, "sharpen") + (c.tribe and Count(s, "kinSharpen", c.tribe) or 0)
+        if c.cost <= 1 then attack = attack + Count(s, "cheap") end
+        if c.holy then attack = attack + Count(s, "holyUp") end
+        if c.magic or c.holy or c.shadow then attack = attack + Count(s, "magicUp") end
+        if c.shadow then attack = attack + Count(s, "shadowUp") end
+        if school == "fire" then attack = attack + 1 end
+        if c.bane and o.class == c.bane then attack = attack + (c.baneUp or 0) end
+        attack = attack + s.crusade + s.fury
+        s.fury = 0
         if s.chilled > 0 then attack, s.chilled = math.max(0, attack - s.chilled), 0 end
     end
+    -- defence in a row: the same kind again, 1 more block; another kind, 1 damage ignored this turn
+    local kind = Defence(c)
+    if kind then
+        if s.lastDef == kind then block = block + 1; out.chain = "same"
+        elseif s.lastDef then s.soak = s.soak + 1; out.chain = "mixed" end
+        s.lastDef = kind
+    else
+        s.lastDef = nil
+    end
     if block > 0 then block = block + Count(s, "harden") end
+    if Attacks(c) then block = block + Count(s, "attackBlock") end   -- (Bear Form: attacks guard too)
     s.block = s.block + block
-    if c.shatter then o.block = 0 end
-    local dealt = attack > 0 and Hit(o, attack, c.burn and 9999 or c.pierce) or 0
-    if c.leech then s.health = math.min(D.HEALTH, s.health + dealt) end
-    if c.venom then o.venom, o.venomTurns = c.venom, c.turns or 1 end
-    if c.chill then o.chilled = c.chill end
-    if c.daze then o.dazed = o.dazed + c.daze end
+    -- (their trap springs on this attack; not on the card the Target Dummy is weighing, f.blind: a trap is face down
+    -- to it as to a player)
+    if Attacks(c) and #o.traps > 0 and not f.blind then
+        local trap = table.remove(o.traps, 1)
+        local t = C[trap].trap
+        out.sprung = trap
+        if t == "freeze" then attack = 0
+        elseif t == "explode" then s.health = s.health - 4
+        elseif t == "immolate" then s.venom, s.venomTurns = 3, 2
+        elseif t == "frost" then s.dazed = s.dazed + 1; attack = math.max(0, attack - 2)
+        elseif t == "snare" then s.dazed = s.dazed + 2
+        elseif t == "root" then s.dazed = math.max(s.dazed, 1); attack = math.max(0, attack - 3) end
+    end
+    if attack > 0 then
+        for _ = 1, c.multi or 1 do Swing(s, key, attack, c) end
+        if Count(s, "flurry") > 0 then                       -- (Blade Flurry: every attack card swings again)
+            Swing(s, key, Count(s, "flurry"), c)
+        end
+        if c.cost >= 2 and Count(s, "echo") > 0 then          -- (Seal of Command: it swings again)
+            Swing(s, s.seal or key, Count(s, "echo"), { magic = true })
+            out.echo = Count(s, "echo")
+        end
+        if not steady and Count(s, "chillOn") > 0 then o.chilled = o.chilled + Count(s, "chillOn") end
+        if s.attacks == 0 and Count(s, "firstDraw") > 0 then Draw(s, #s.hand + Count(s, "firstDraw")) end
+    end
+    if c.judge then attack = attack + Judge(f, s, o, c, out) end
+    if c.seal then                                           -- (one Seal at a time: the old one goes)
+        if s.seal then Unbanner(s, s.seal) end
+        s.seal = key
+    end
+    if c.aura then
+        if s.aura then Unbanner(s, s.aura) end
+        s.aura = key
+    end
+    if c.pet then
+        if s.pet then Unbanner(s, s.pet) end
+        s.pet = key
+    end
+    if c.trap then s.traps[#s.traps + 1] = key end
+    if c.petUp then s.petUp = s.petUp + c.petUp end
+    if c.mark then s.crusade = s.crusade + c.mark end
+    if c.rapid then s.rapid = s.rapid + c.rapid end
+    if c.sure then
+        s.sure = true
+        for _, w in ipairs(s.swings) do w.sure = true end
+    end
+    if c.strip and #o.bannerKeys > 0 then                    -- (their newest card in play, gone)
+        out.stripped = o.bannerKeys[#o.bannerKeys]
+        Unbanner(o, out.stripped)
+    end
+    if c.mend or (up and up.mend) then
+        out.mended = (out.mended or 0) + Mend(s, (c.mend or 0) + (up and up.mend or 0))
+    end
+    if school == "arcane" then Draw(s, #s.hand + 1) end
+    if school then out.school = school end
+    if up then out.inForm = c.formUp.form end
+    if c.focus then s.focus = s.focus + c.focus end
+    if c.dullTurn then s.dullTurn = s.dullTurn + c.dullTurn end
+    if c.pierceTurn then
+        s.pierceTurn = math.max(s.pierceTurn, c.pierceTurn)
+        for _, w in ipairs(s.swings) do w.pierce = math.max(w.pierce or 0, c.pierceTurn) end
+    end
+    if c.immune then s.immune = true end
+    if c.evade then s.evade = s.evade + c.evade end
+    if c.dodge then s.dodge = s.dodge + c.dodge end
+    if c.counter then s.counter = s.counter + c.counter end
+    if c.saves then s.saved = true end
+    if c.spikes then s.spikes = s.spikes + c.spikes end
+    if c.fury then s.fury = s.fury + c.fury end
+    if c.free then s.chilled = 0 end
+    if c.cleanse then s.venom, s.venomTurns = 0, 0 end
+    if c.redeem and #s.gone > 0 then                         -- (the last card spent for the match, back in hand)
+        local back = table.remove(s.gone)
+        s.hand[#s.hand + 1] = s.key and back or 0
+    end
+    if c.venom or (points and c.pointVenom) then
+        o.venom = (c.venom or 0) + (points and (c.pointVenom or 0) * points or 0)
+        o.venomTurns = c.turns or 1
+    end
+    if points and c.pointChill and not steady then o.chilled = math.max(o.chilled, c.pointChill * points) end
+    if points and c.pointPierce then
+        local p = c.pointPierce * points
+        s.pierceTurn = math.max(s.pierceTurn, p)
+        for _, w in ipairs(s.swings) do w.pierce = math.max(w.pierce or 0, p) end
+    end
+    if c.cp then                                             -- (combo points: Seal Fate adds to each)
+        s.points = math.min(D.POINTS, s.points + c.cp + ((c.attack or 0) > 0 and Count(s, "cpUp") or 0))
+    end
+    if c.chill and not steady then o.chilled = math.max(o.chilled, c.chill) end   -- (the most, not the sum)
+    if school == "frost" and not steady then o.chilled = o.chilled + 2 end
+    if c.daze and not steady then o.dazed = math.max(o.dazed, c.daze) end   -- (daze does not add up: the most)
     if c.surge then s.surge = s.surge + c.surge end
     if c.hold then s.hold = true end
     if c.hurt then s.health = s.health - c.hurt end
@@ -265,6 +600,8 @@ local function Apply(f, who, key)
         s.hand[#s.hand + 1] = s.key and back or 0
     end
     if c.banner then s.bannerKeys[#s.bannerKeys + 1] = key end
+    if c.lasts then s.left[key] = c.lasts end
+    if c.pointLasts then s.left[key] = (c.lasts or 0) + c.pointLasts * math.max(1, points or 0) end
     if Attacks(c) then s.attacks = s.attacks + 1 end
     if c.tribe then s.tribes[c.tribe] = (s.tribes[c.tribe] or 0) + 1 end
     if c.steal then                                          -- (a random card of their deck, for you, free)
@@ -272,13 +609,12 @@ local function Apply(f, who, key)
         for _, k in ipairs(o.deck) do if not C[k].steal then options[#options + 1] = k end end
         if #options > 0 then
             local k = options[Roll(f, #options)]
-            local a2, b2, d2 = Apply(f, who, k)
-            f.stole = { key = k, attack = a2, block = b2, dealt = d2 }
+            local a2, b2 = Apply(f, who, k)
+            f.stole = { key = k, attack = a2, block = b2 }
         end
     end
-    if o.health <= 0 then f.winner = who end
-    if s.health <= 0 and not f.winner then f.winner = 3 - who end
-    return attack, block, dealt, rolls
+    if Down(f, s) then f.winner = 3 - who end
+    return attack, block, rolls
 end
 
 local function Play(f, who, place)
@@ -287,26 +623,36 @@ local function Play(f, who, place)
     local key = s.deck[place]
     local c = C[key]
     table.remove(s.hand, s.key and Find(s.hand, place) or 1)
-    s.energy = s.energy - c.cost
+    local cost = Cost(s, c)
+    if cost < c.cost then                                    -- (a free card used: Inner Focus first, then Rapid Fire)
+        if s.focus > 0 then s.focus = s.focus - 1 else s.rapid = s.rapid - 1 end
+    end
+    s.energy = s.energy - cost
     s.played = s.played + 1
     s.used[key] = (s.used[key] or 0) + 1
-    f.stole = nil
-    local attack, block, dealt, rolls = Apply(f, who, key)
+    f.stole, f.out, f.savedNow = nil, {}, nil
+    local attack, block, rolls = Apply(f, who, key)
     if c.banner then s.banners[#s.banners + 1] = place
     elseif c.exhaust then s.gone[#s.gone + 1] = place
     else s.discard[#s.discard + 1] = place end
-    f.last = { who = who, key = key, attack = attack, dealt = dealt, block = block, rolls = rolls, stole = f.stole }
+    local out = f.out
+    f.last = { who = who, key = key, attack = attack, block = block, rolls = rolls, stole = f.stole,
+               mended = out.mended, judged = out.judged, chain = out.chain, echo = out.echo, sprung = out.sprung,
+               stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent }
+    if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end
 D.Play, D.Begin, D.Apply, D.NewSide = Play, Begin, Apply, NewSide   -- (a card played, a turn begun, on a match laid out by hand: tests)
 
--- The match, played from its log: { sides = { [1], [2] }, draft, turn, toAct, winner, over, ok, last }. keys[i]:
--- the key of a deck this HUD knows (its own; both once the numbers are shown)
+-- The match, played from its log: { sides = { [1], [2] }, draft, turn, toAct, winner, over, ok, last, plays, prev,
+-- landed }: plays, the cards played this turn (each as last is), and prev, the turn before's (with what landed at
+-- its end: landed). keys[i]: the key of a deck this HUD knows (its own; both once the numbers are shown)
 function D.Fold(v, keys)
     local f = { sides = {}, ok = true, turn = 0, dice = (v.salt1 or "") .. "/" .. (v.s2 or "") }
     f.draft = D.Draft(v)
     for i = 1, 2 do
-        f.sides[i] = NewSide(D.Deck(v.classes[i], f.draft.cards[i]), keys and keys[i])
+        f.sides[i] = NewSide(D.Deck(v.classes[i], f.draft.cards[i], v.decks and v.decks[i]), keys and keys[i])
+        f.sides[i].class = v.classes[i]
         Draw(f.sides[i], D.HAND)
     end
     local turns = Split(v.log, ".")
@@ -315,10 +661,13 @@ function D.Fold(v, keys)
         local who = n % 2 == 1 and v.first or 3 - v.first
         f.turn, f.toAct = n, who
         f.last = nil
+        if f.plays then f.prev = f.plays end                -- (the turn before stays in view: what they just did)
+        f.plays = { who = who, turn = n }
         Begin(f, who, n)
         if f.winner then break end
         for i = 1, #plays do
             local place = D.Index(plays:sub(i, i))
+            f.blind = D.blind == who and n == #turns - 1 and i == #plays   -- (DuelBot.lua: the card it weighs)
             if not (place and Play(f, who, place)) then
                 f.ok, f.bad = false, { turn = n, place = place }
                 return f
@@ -326,6 +675,10 @@ function D.Fold(v, keys)
             if f.winner then break end
         end
         if f.winner then break end
+        if n < #turns then                                   -- (the turn is over: their swings land on it)
+            Land(f, who)
+            if f.winner then break end
+        end
     end
     if f.over and not f.winner then
         local a, b = f.sides[1].health, f.sides[2].health
@@ -400,7 +753,8 @@ function D.Encode()
     end
     return table.concat({ "d", H.match, PHASE[H.phase], H.first or 0, H.log or "", left, H.classes[1] or "",
         H.classes[2] or "", H.c1 or "", H.k1 or "", H.c2 or "", H.s2 or "", H.salt1 or "", H.seed1 or "",
-        H.seed2 or "", H.ended or "", table.concat(H.pool or {}, ","), H.brought or 0, H.picks or "" }, ";")
+        H.seed2 or "", H.ended or "", table.concat(H.pool or {}, ","), H.brought or 0, H.picks or "",
+        H.decks and H.decks[1] or "", H.decks and H.decks[2] or "" }, ";")
 end
 
 function D.Publish()
@@ -411,7 +765,7 @@ end
 
 local function HostView(log, picks)
     return { classes = H.classes, first = H.first, log = log or H.log, pool = table.concat(H.pool or {}, ","),
-             brought = H.brought, picks = picks or H.picks, salt1 = H.salt1, s2 = H.s2 }
+             brought = H.brought, picks = picks or H.picks, salt1 = H.salt1, s2 = H.s2, decks = H.decks }
 end
 
 local function Fold(log)
@@ -472,6 +826,7 @@ function D.Start()
     H.match = H.match + 1
     H.phase, H.log, H.ended, H.first, H.toAct, H.picks = "seal", "", "", nil, nil, ""
     H.classes = { D.MyClass() }
+    H.decks = { D.CoreCode(H.classes[1], D.MyCore(H.classes[1])) }
     H.pool = Brought(D.Bringing())
     H.brought = #H.pool
     H.c2, H.s2, H.salt1, H.seed1, H.seed2, H.missed = nil, nil, nil, nil, nil, {}
@@ -485,16 +840,18 @@ function D.Start()
     return true
 end
 
--- A move (the host's HUD): "h<seal>,<salt>,<class>,<cards>" the guest's seal (its cards "." between); "k<place>" a
+-- A move (the host's HUD): "h<seal>,<salt>,<class>,<cards>,<core>" the guest's seal (the cards it brings "."
+-- between; its core, a character a card: D.CoreCode); "k<place>" a
 -- draft pick; "p<place>" a card; "e" the turn's end; "v<number>" the guest's number, shown at the end
 function D.OnMove(t, sender, payload)
     if not (H and type(payload) == "string") then return end
     local seat = T.Seated(t, sender)
     local kind, rest = payload:sub(1, 1), payload:sub(2)
     if kind == "h" and seat == 2 and H.phase == "seal" then
-        local seal, salt, class, cards = rest:match("^(%x+),(%d+),(%u*),?([%w%.]*)$")
+        local seal, salt, class, cards, core = rest:match("^(%x+),(%d+),(%u*),?([%w%.]*),?(%w*)$")
         if not seal then return end
         H.c2, H.s2, H.classes[2] = seal, salt, D.CLASS[class] and class or "WARRIOR"
+        H.decks[2] = core ~= "" and core or nil
         local theirs = Brought(Split(cards, "."))
         for _, key in ipairs(theirs) do
             if cards ~= "" then H.pool[#H.pool + 1] = key end
@@ -548,7 +905,7 @@ function D.Decode(payload)
              left = tonumber(f[6]) or 0, at = Now(), classes = { blank(f[7]), blank(f[8]) }, c1 = blank(f[9]),
              k1 = blank(f[10]), c2 = blank(f[11]), s2 = blank(f[12]), salt1 = blank(f[13]), seed1 = blank(f[14]),
              seed2 = blank(f[15]), ended = f[16] or "", pool = f[17] or "", brought = tonumber(f[18]) or 0,
-             picks = f[19] or "" }
+             picks = f[19] or "", decks = { blank(f[20] or ""), blank(f[21] or "") } }
 end
 
 -- The keys this HUD knows for the match in view
@@ -559,6 +916,7 @@ local function Keys(v)
     if me == 2 and s then keys[2] = D.Key(s.seed, v.salt1, v.match) end
     return keys
 end
+D.Keys = Keys
 
 -- Both numbers shown: every play checked against the hand it came from
 local function Check(v)
@@ -573,7 +931,7 @@ local function Check(v)
     D.fair = { match = v.match, ok = ok and true or false }
     if not ok then
         D.caught = D.caught + 1
-        ns.Say(L["The plays of card duel %d do not match the sealed decks: a HUD played a card it did not hold."]:format(v.match))
+        ns.Say(L["Tinderbox match %d: a HUD played a card it did not hold."]:format(v.match))
     end
 end
 
@@ -599,6 +957,8 @@ local function Record(v, t)
         used = used, drafted = f.draft.cards[me],
     })
     while #db.cardDuelLog > D.LOG_MOST do table.remove(db.cardDuelLog) end
+    local gain, new = D.Award(v.classes[me], how ~= "t" and w == me, D.practice ~= nil, how == "f" and w ~= me)
+    D.earned = { match = id, embers = gain, cards = new }
 end
 
 function D.OnState(t, payload)
@@ -609,14 +969,14 @@ function D.OnState(t, payload)
     if me == 2 and v.phase == "seal" and not (D.secret and D.secret.match == v.match) then
         D.secret = { match = v.match, seed = T.NewSeed(), salt = T.NewSeed() }
         D.Send("h" .. T.Hash(D.secret.seed) .. "," .. D.secret.salt .. "," .. D.MyClass() .. ","
-            .. table.concat(Brought(D.Bringing()), "."))
+            .. table.concat(Brought(D.Bringing()), ".") .. "," .. D.CoreCode(D.MyClass(), D.MyCore(D.MyClass())))
     end
     if (v.phase == "play" or v.phase == "over" or v.phase == "draft") and v.classes[1] and v.classes[2] then
         v.f = D.Fold(v, Keys(v))
         if not v.f.ok and not (D.fair and D.fair.match == v.match) then      -- (a play the rules do not allow)
             D.fair = { match = v.match, ok = false }
             D.caught = D.caught + 1
-            ns.Say(L["The plays of card duel %d break its rules: the host's HUD let a card through it should not."]:format(v.match))
+            ns.Say(L["Tinderbox match %d: the host's HUD let a card break the rules."]:format(v.match))
         end
     end
     if me == 2 and v.phase == "over" and not v.seed2 and D.secret and D.secret.match == v.match and not D.secret.shown then
@@ -638,7 +998,7 @@ function D.OnState(t, payload)
         if not D.said[key] then
             D.said[key] = true
             D.pick = 1
-            if not (D.Shown and D.Shown()) and not D.practice then ns.Say(L["Your turn in the card duel."]) end
+            if not (D.Shown and D.Shown()) and not D.practice then ns.Say(L["Your turn at Tinderbox."]) end
         end
     end
     if D.practice and D.Bot then D.Bot.Think(v) end
@@ -672,13 +1032,13 @@ end
 function D.OnSat() if D.Refresh then D.Refresh() end end
 function D.CanSeat() return not D.practice end
 function D.Invite(host)
-    return L["%s opened a card duel table for your party. Open the card duel (/cchud duel) to sit down."]:format(host)
+    return L["%s opened a Tinderbox table. /cchud tinderbox to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
 -- Practice against the training dummy
 ---------------------------------------------------------------------------
-function D.BotName() return L["Training dummy"] end
+function D.BotName() return L["Target Dummy"] end
 
 function D.Practice()
     if T.at or D.practice then return false end
@@ -746,8 +1106,89 @@ function D.Row()
         return "draft", out
     end
     local out = {}
+    if D.tab == "deck" then                               -- (your deck: Strike, Guard, then your class's road)
+        local class = D.MyClass()
+        local core = D.MyCore(class)
+        local count = {}
+        for _, key in ipairs(core) do count[key] = (count[key] or 0) + 1 end
+        for _, key in ipairs(D.Codes(class)) do
+            out[#out + 1] = { key = key, owned = D.OwnsClassCard(class, key), inDeck = count[key] or 0 }
+        end
+        return "deck", out, core
+    end
     for _, key in ipairs(D.CREATURE) do out[#out + 1] = { key = key, owned = D.Owns(key) } end
     return "cards", out
+end
+
+-- The lobby's two tabs: the creature cards you bring to the draft ("cards"), and your deck ("deck")
+D.tab = "cards"
+function D.Tab(step)
+    if D.Table() and D.view and D.AtTable(D.Table()) and D.view.phase ~= "wait" and D.view.phase ~= "over" then
+        return false
+    end
+    D.tab = D.tab == "deck" and "cards" or "deck"
+    D.pick = 1
+    return true
+end
+
+-- Your deck, changed a card at a time: it always holds D.CORE. A card in takes the place of a Strike or a Guard
+-- (of whichever there are more); a card out leaves one in its place (a Strike for a Guard and the other way round,
+-- else of whichever there are fewer)
+local function Spare(core, more)
+    local n = { strike = 0, guard = 0 }
+    for _, key in ipairs(core) do if n[key] then n[key] = n[key] + 1 end end
+    if more then return n.strike >= n.guard and "strike" or "guard" end
+    return n.strike <= n.guard and "strike" or "guard"
+end
+
+function D.CanAdd(key)
+    local class = D.MyClass()
+    local core = D.MyCore(class)
+    if not D.OwnsClassCard(class, key) then return false end
+    if key == "strike" or key == "guard" then
+        local other = key == "strike" and "guard" or "strike"
+        for _, k in ipairs(core) do if k == other then return true end end
+        return false
+    end
+    local c, n = D.CARDS[key], 0
+    for _, k in ipairs(core) do if k == key then n = n + 1 end end
+    if n >= D.MostCopies(key) then return false, "copies" end
+    for _, k in ipairs(core) do if k == "strike" or k == "guard" then return true end end
+    return false, "full"
+end
+
+function D.AddToDeck(key)
+    if not D.CanAdd(key) then return false end
+    local core = D.MyCore(D.MyClass())
+    local out = key == "strike" and "guard" or (key == "guard" and "strike" or Spare(core, true))
+    for i = #core, 1, -1 do
+        if core[i] == out then core[i] = key; break end
+    end
+    D.SetCore(core)
+    return true
+end
+
+function D.RemoveFromDeck(key)
+    local core = D.MyCore(D.MyClass())
+    for i = #core, 1, -1 do
+        if core[i] == key then
+            core[i] = key == "strike" and "guard" or (key == "guard" and "strike" or Spare(core, false))
+            D.SetCore(core)
+            return true
+        end
+    end
+    return false
+end
+
+-- Your turn, ended now: what would land on you (D.Land's record), or nil
+function D.Forecast()
+    local v, me = D.view, D.MySeat()
+    if not (D.MyTurn() and v.f) then return nil end
+    local v2 = {}
+    for k, x in pairs(v) do v2[k] = x end
+    v2.log = v.log .. "."
+    local f = D.Fold(v2, D.Keys(v))
+    return f.ok and f.landed and f.landed.who == me and f.landed or nil
 end
 
 function D.Picked()
@@ -778,10 +1219,20 @@ function D.Choices()
     local v = D.view
     local kind = D.Row()
     local item = D.Picked()
-    local practise = { L["Practise against the training dummy"], function() return D.Practice() end }
+    local practise = { L["Play the Target Dummy"], function() return D.Practice() end }
     if kind == "cards" and item and item.owned then
-        out.x = { Bringing(item.key) and L["Leave it at home"] or L["Bring it to the draft"],
+        out.x = { Bringing(item.key) and L["Remove from draft"] or L["Add to draft"],
                   function() return D.Bring(item.key) end }
+    end
+    if kind == "deck" then                                -- (your deck: A in, X out, Y the dummy)
+        if item and item.owned and D.CanAdd(item.key) then
+            out.a = { L["Put in deck"], function() return D.AddToDeck(item.key) end }
+        end
+        if item and (item.inDeck or 0) > 0 then
+            out.x = { L["Take out of deck"], function() return D.RemoveFromDeck(item.key) end }
+        end
+        if not (t and D.AtTable(t)) then out.y = practise end
+        return out
     end
     if not t then
         if grouped then

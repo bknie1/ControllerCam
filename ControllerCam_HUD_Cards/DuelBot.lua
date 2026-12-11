@@ -3,9 +3,10 @@
 -- It plays as a guest would, through the same moves (D.BotMove): a seal, its own deck that you cannot see, picks in
 -- the draft, cards, the end of its turn, and its number shown at the end, so a practice match is checked as any
 -- other. A class each match, chosen at random, and D.BRING creature cards at random for the draft.
--- How it plays: it tries each card it could play now (the rules played forward, D.Fold) and takes the one that
--- does the most for its energy: damage to your Stronghold, block (worth more when its own Stronghold is low),
--- banners early, mending; never a card that does it more harm than good. A card that wins the match comes first.
+-- How it plays: it tries each card it could play now and ends its turn after it (the rules played forward, D.Fold:
+-- your swings land on it then), and takes the one that leaves it best off for its energy: your swings met, its own
+-- swings sent, its Stronghold mended, Lasting cards, a Seal and an Aura early; never a card that does it more harm
+-- than good. A card that wins the match comes first. A Paladin dummy brings its Seal and Judgement.
 -- Nothing that it is sure of is worth less than a turn's end. It waits Bot.WAIT seconds between its moves, so you
 -- can follow them.
 
@@ -17,7 +18,7 @@ local C = D.CARDS
 local Bot = { busy = false }
 D.Bot = Bot
 
-Bot.WAIT = 1.2          -- seconds between its moves
+Bot.WAIT = 2            -- seconds between its moves (time to see what each card did)
 Bot.CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
 
 local function R(a, b) return (T.random or math.random)(a, b) end
@@ -26,6 +27,15 @@ local function R(a, b) return (T.random or math.random)(a, b) end
 function Bot.New()
     Bot.secret, Bot.busy, Bot.token = nil, false, (Bot.token or 0) + 1
     Bot.class = Bot.CLASSES[R(1, #Bot.CLASSES)]
+    Bot.core = nil
+    local road = D.ROAD[Bot.class]
+    if road then                                            -- (its core: 3 Strikes, 3 Guards, Seal, Judgement, 2 more)
+        local list = { "strike", "strike", "strike", "guard", "guard", "guard", road[1], road[2] }
+        local more = {}
+        for i = 3, math.min(#road, 20) do more[#more + 1] = road[i] end
+        for _ = 1, 2 do list[#list + 1] = table.remove(more, R(1, #more)) end
+        Bot.core = list
+    end
     local all = {}
     for i, key in ipairs(D.CREATURE) do all[i] = key end
     Bot.bring = {}
@@ -35,27 +45,51 @@ function Bot.New()
     end
 end
 
--- What a card is worth to it, played now (the rules played forward)
-local function Worth(v, f, place)
-    local me, you = 2, 1
-    local before, mine = f.sides[you], f.sides[me]
+-- How it stands once its turn is over: its Stronghold against yours, and its swings on their way
+local function Standing(f, me)
+    local a, b = f.sides[3 - me], f.sides[me]
+    local sent = 0
+    for _, w in ipairs(b.swings) do sent = sent + w.amount end
+    return (b.health - a.health) + 0.7 * sent
+end
+
+local function Folded(v, log, keys, me)
     local v2 = {}
     for k, x in pairs(v) do v2[k] = x end
-    v2.log = v.log .. D.Place(place)
-    local after = D.Fold(v2, { nil, Bot.Key(v) })
+    v2.log = log
+    D.blind = me                                     -- (the other side's trap is face down to it: not weighed)
+    local ok, f = pcall(D.Fold, v2, keys)
+    D.blind = nil
+    if not ok then error(f, 0) end
+    return f
+end
+
+-- What a card is worth to the side in seat `me`, played now and its turn ended after it (the rules played forward)
+local function Worth(v, f, place, base, me, keys)
+    local you = 3 - me
+    local mine = f.sides[me]
+    local after = Folded(v, v.log .. D.Place(place) .. ".", keys, me)
     if not after.ok then return -1 end
     if after.winner == me then return 1000 end
     if after.winner == you then return -1000 end
-    local a, b = after.sides[you], after.sides[me]
     local c = C[mine.deck[place]]
-    local value = (before.health - a.health) + 0.5 * (before.block - a.block)
-    value = value + (b.block - mine.block) * (mine.health <= 20 and 0.9 or 0.5)
-    value = value + 0.8 * (b.health - mine.health)                 -- (mended; or lost, Life Tap and the like)
-    if c.banner then value = value + 6 end
+    local value = Standing(after, me) - base
+    if c.seal then value = value + (mine.seal and -2 or 6)
+    elseif c.aura then value = value + (mine.aura and -2 or 4)
+    elseif c.banner then value = value + 5 end
+    if c.judge and not mine.seal then value = value - 2 end          -- (a Seal first, when it can)
+    if c.trap then value = value + 4 end
+    if c.pet and mine.pet then value = value - 4 end                 -- (a pet already out)
+    if c.stealth then value = value + (mine.stealth and -4 or 2) end
+    if c.cp then value = value + 1.5 * math.min(c.cp, D.POINTS - mine.points) end   -- (points to spend later)
+    if c.finisher then value = value + (mine.points >= 3 and 1 or -3) - 1.2 * mine.points end   -- (spent: lost)
+    if c.focus then value = value - 1 end                            -- (best before a dear card, not alone)
+    if c.rapid or c.mark or c.sure then value = value + 1 end
+    if c.saves then value = value + (mine.health <= 15 and 8 or -1) end
     if c.venom then value = value + c.venom * (c.turns or 1) * 0.8 end
     if c.daze or c.surge then value = value + 2.5 end
-    if c.draw or c.raise then value = value + 2 end
-    if c.both then value = value + 3 end
+    if c.draw or c.raise or c.redeem then value = value + 2 end
+    if c.both or c.fury then value = value + 2 end
     if c.energy then value = value + (#mine.hand > 1 and 2 or -2) end
     return value / math.max(0.6, c.cost)
 end
@@ -69,7 +103,7 @@ function Bot.Choose(v)
     if v.phase == "seal" and not (Bot.secret and Bot.secret.match == v.match) then
         Bot.secret = { match = v.match, seed = T.NewSeed(), salt = T.NewSeed() }
         return "h" .. T.Hash(Bot.secret.seed) .. "," .. Bot.secret.salt .. "," .. Bot.class .. ","
-            .. table.concat(Bot.bring or {}, ".")
+            .. table.concat(Bot.bring or {}, ".") .. "," .. (Bot.core and D.CoreCode(Bot.class, Bot.core) or "")
     end
     if v.phase == "over" and not v.seed2 and Bot.secret and Bot.secret.match == v.match and not Bot.secret.shown then
         Bot.secret.shown = true
@@ -89,17 +123,46 @@ function Bot.Choose(v)
         return best and ("k" .. D.Place(best)) or nil
     end
     if v.phase == "play" then
-        local f = D.Fold(v, { nil, Bot.Key(v) })
+        local keys = { nil, Bot.Key(v) }
+        local f = D.Fold(v, keys)
         if f.toAct ~= 2 or f.winner then return nil end
-        local best, bestValue = nil, 0.5
-        for _, place in ipairs(f.sides[2].hand) do
-            if D.CanPlay(f, 2, place) then
-                local value = Worth(v, f, place)
-                if value > bestValue then best, bestValue = place, value end
-            end
-        end
+        local best = Bot.Best(v, f, 2, keys)
         return best and ("p" .. D.Place(best)) or "e"
     end
+end
+
+-- The card the side in seat `me` would play now (its deck's key in keys[me]), or nil to end the turn. The match
+-- grid (tools/tinderbox_grid.py) plays both seats with it
+function Bot.Best(v, f, me, keys)
+    local best, bestValue = nil, 0.5
+    local base = Standing(Folded(v, v.log .. ".", keys), me)
+    for _, place in ipairs(f.sides[me].hand) do
+        if D.CanPlay(f, me, place) then
+            local value = Worth(v, f, place, base, me, keys)
+            if value > bestValue then best, bestValue = place, value end
+        end
+    end
+    return best
+end
+
+-- A match between two decks, both played as the dummy plays: { winner (1, 2, 0 even), turns, health = { a, b },
+-- used = { [seat] = { key = times } } }. decks: { class, core (a list of keys) } each; seed: the match's numbers
+function Bot.Simulate(a, b, seed)
+    seed = tostring(seed or 1)
+    local v = { classes = { a.class, b.class }, decks = { D.CoreCode(a.class, a.core), D.CoreCode(b.class, b.core) },
+                log = "", pool = "", picks = "", brought = 0, salt1 = "s" .. seed, s2 = "t" .. seed, match = 1 }
+    v.first = D.First(v.salt1, v.s2)
+    local keys = { D.Key("a" .. seed, v.s2, 1), D.Key("b" .. seed, v.salt1, 1) }
+    local f
+    for _ = 1, 600 do
+        f = D.Fold(v, keys)
+        if not f.ok or f.winner or f.over then break end
+        local place = Bot.Best(v, f, f.toAct, keys)
+        v.log = v.log .. (place and D.Place(place) or ".")
+    end
+    f = D.Fold(v, keys)
+    return { winner = f.winner or 0, turns = f.turn, health = { f.sides[1].health, f.sides[2].health },
+             used = { f.sides[1].used, f.sides[2].used }, first = v.first, ok = f.ok }
 end
 
 -- Is a move its to make? (nothing changed by asking)

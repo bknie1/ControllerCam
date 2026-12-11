@@ -1,0 +1,142 @@
+# Tinderbox: the rules
+
+Tinderbox is the HUD's card game. Two players each have a Stronghold and a deck, and take turns playing cards to
+bring the other's Stronghold down. You can play a friend in your party, or the Target Dummy on your own.
+
+The rules below are the ones the code plays (`ControllerCam_HUD_Cards/Duel.lua`). The card list is in
+`DuelCards.lua`, and the class design is in [cards.md](cards.md).
+
+## The numbers
+
+| | |
+|---|---|
+| Stronghold | 40 each |
+| Energy | 3 a turn. The first turn of the match: 2 for the player who goes first, 4 for the other on theirs (going first then wins about half the time) |
+| Hand | 5 to start, drawn back up to 5 each turn (the second player draws to 6 on their first turn) |
+| Deck | your core of 10, plus what you take in the draft (up to 5) |
+| Turn time | 45 seconds (practice has no clock) |
+| Match length | 40 turns; then the higher Stronghold wins, equal is even |
+| Lasting cards | 3 in play at most, plus one Seal and one Aura |
+
+## A turn
+
+1. **Your turn begins.** Your block from last turn falls away (unless a card holds it). Poison on you ticks.
+   Your Lasting cards act: mending, block, a pet's swing. You get your energy and draw up to five.
+2. **You see what is coming.** The other player's swings from their last turn are on their way to you, in the open:
+   each one's number, and whether it is a melee swing or a spell. The window adds them up ("Incoming 12, 2 swings")
+   and tells you what ending your turn now would cost ("End your turn now: 8 blocked, 0 missed, you take 4").
+3. **You play cards.** Each card costs energy (0 to 5). Defence cards meet the swings coming at you. Attack cards
+   send swings of your own. Lasting cards stay in play.
+4. **Your turn ends.** The swings coming at you land, against everything you put up this turn. Then it is the
+   other player's turn, with your swings on their way to them.
+
+So every attack gets an answer: the player it is aimed at always has a full turn to see it and meet it.
+
+## Attacks: swings
+
+An attack card does not hit when you play it. It sends a **swing**, and the swing lands at the end of the other
+player's next turn. When it lands:
+
+1. **Misses first.** Divine Shield makes every swing miss. A **dodge** makes the next melee swing miss, a
+   **counter** the next spell, and an **evade** the next swing of either kind.
+2. **Then ignore.** Damage ignored this turn (from a defence chain) comes off.
+3. **Then block.** Block soaks the rest, point for point. **Pierce** goes through some block, **burn** goes through
+   all of it, and **shatter** breaks all block first.
+4. **Then the Stronghold** takes what is left.
+
+A swing keeps the number it had when it was played, bonuses included. Some things are decided when it lands:
+Execute and Hammer of Wrath check the Stronghold then, thorns hurt the attacker then, and mending on a hit happens
+then.
+
+Spells are the class's spells (Fireball, Shadow Bolt, the Paladin's Holy cards, Judgement) and a few creature
+cards (whelps' fire, Soul Drain). Everything else is melee.
+
+## Defence
+
+| Kind | Cards | What it does |
+|---|---|---|
+| Block | Guard, Holy Shield, Blessing of Sacrifice | soaks damage, point for point, this turn |
+| Dodge | Divine Protection (any), Blessing of Protection (melee), Divine Shield (all) | a swing misses entirely |
+| Counter | Counterspell, Fear Ward, the wards | a spell misses |
+
+**Defence chains.** Play defence cards back to back for a small bonus:
+
+- the same kind again (block then block): **+1 block**
+- another kind (dodge then block): **ignore 1 damage** this turn
+
+Any other card in between breaks the chain.
+
+## Other effects
+
+| Word | Meaning |
+|---|---|
+| Lasting | stays in play and works every turn; 3 at most. Some run out: Renew, Rejuvenation, Tranquility (3 turns), Blessing of Light, Lightwell (4), Stoneskin Totem (5). The card says how long, and the side shows the turns left |
+| Seal | the Paladin's: one at a time; a new Seal replaces the old |
+| Aura | the Paladin's: one at a time |
+| Judgement | makes your Seal act at full strength, and the Seal stays (Forever's rule). With no Seal: 3 attack |
+| Once a match | gone after you play it (Redemption brings the last one back) |
+| Mend | your Stronghold heals, never past 40 |
+| Poison | their Stronghold loses some at the start of each of their next turns; block does not stop it |
+| Daze | they start their next turn with less energy |
+| Chill | their next attack is weaker |
+| Surge | you start your next turn with more energy |
+| Thorns | an attacker loses that much for each of their swings that hits you |
+| Draw | take cards from your draw pile; when it runs out, your discards are shuffled into a new one |
+| Divine Intervention | if your Stronghold would fall, it stays at 1, once |
+| Stealth | Prowl, Stealth or Vanish puts you in it. Ambush, Cheap Shot, Garrote, Sap, Premeditation, Ravage and Pounce can only be played from Stealth. It lasts across turns until you play an attack card or a hit gets through to you; cards that don't attack keep it |
+| Combo points | the Rogue's: builders (Sinister Strike, Backstab, Gouge, Ambush...) add them, 5 at most. They stay across turns until a finisher spends them all |
+| Finisher | the Rogue's Eviscerate, Slice and Dice, Rupture, Kidney Shot, Expose Armor: stronger for each combo point; can't be played with none |
+| Blade poison | the Rogue's Instant and Deadly Poison: Lasting; your attack cards' hits poison them for 2 turns (spells don't carry it) |
+| Pet | the Hunter's: one in play at a time; it swings at your turn's start. Kill Command-style cards (Intimidation, Bestial Wrath) make it swing now |
+| Trap | the Hunter's: set face down, one at a time. The other player sees only "a trap". It springs on their next attack card |
+| Aspect | the Hunter's Aura: one at a time |
+| Form | the Druid's Aura: Cat Form or Bear Form (or Moonkin Form). Cat cards and bear cards do more in their form |
+| Combo | Ferocious Bite: more for each attack card played before it this turn |
+| School | the Mage's cards are Fire, Frost or Arcane. The same school twice in a row: Fire +2 attack, Frost chills 2 more, Arcane draws 1 |
+| Armor | the Mage's Aura: Frost, Ice or Mage Armor |
+| Shadowform | the Priest's Aura: Shadow cards +3, Holy cards cost 1 more |
+| Free card | Inner Focus or Presence of Mind: your next card costs 0. Rapid Fire: your next 2 attack cards cost 0 |
+
+## Your deck
+
+Your **core** is 10 cards: Strikes, Guards and your class's cards. You start with four Strikes, four Guards and
+your class's two. A good first shape is **4 attack / 4 block / 2 ability**. An aggressive deck might go 5/3/2, and
+a deck that sets up big plays might go 2/5/3. The deck tab shows your current shape.
+
+- Putting a class card in takes the place of a Strike or a Guard, whichever you have more of. Taking one out puts
+  one back.
+- Copies by rarity: up to **4** of a common card (cost 0-2), **2** of a rare card (cost 3 and up), **1** of a
+  once-a-match card. A Rogue might run Sinister Strike x4 and Ambush x2.
+- On top of the core: the cards you take in the draft.
+
+## The draft
+
+Each player brings up to 5 creature cards they earned (defeating creatures, as the Field Guide counts them). Both
+players pick from the pool in snake order (A, B, B, A, A, ...), the player who goes second picks first. Every card
+goes home with its owner after the match.
+
+## Embers and the class road
+
+Every match finished gives **Embers**:
+
+| | lost | won |
+|---|---|---|
+| the Target Dummy | 1 | 2 |
+| a player | 2 | 3 |
+| the day's first win | | +2 |
+| a match you gave up | 0 | |
+
+Embers unlock your class's 40 cards in a fixed order (the class road). The first three are yours from the start,
+the next five come every 2 Embers, and the rest every 3. A card you have not earned shows only what it takes
+("Earn 12 Embers"), never what it is. Nothing is ever lost: drafted cards go home, and Embers only go up.
+
+## Fair play
+
+Each HUD keeps its own deck. A match begins with a sealed exchange: each side commits to a number for its deck's
+order, and neither side chooses its own order or knows the other's. The match is a public log that every HUD plays
+by the same rules, so the numbers are the same everywhere. When the match ends, both numbers are shown and every
+play is checked against the deck it came from.
+
+Collections are kept on each player's own computer, so a player could edit theirs. Tinderbox doesn't try hard to
+stop that, and never refuses a match over it. (Planned: a deck that plainly holds cards its player can't have gets
+marked **Wild** for the other player to see; near-misses never do.)

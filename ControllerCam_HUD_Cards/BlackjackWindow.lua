@@ -19,7 +19,7 @@ W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 W.CARDS = 8             -- cards shown in a hand at most (a ninth cannot be under 21)
 local GAP = 8
 
-local frame
+local frame, stage         -- (stage: where its things are laid out, scaled to the window: U.Stage)
 
 function W.Press(key) W:Pad(key) end
 
@@ -30,8 +30,8 @@ local function Row(list, y)
     local w = U.CARD.large[1]
     local x0 = (U.WIDTH - (W.CARDS * (w + GAP) - GAP)) / 2
     for i = 1, W.CARDS do
-        local c = U.Card(frame, "large")
-        U.Place(c, "TOPLEFT", frame, "TOPLEFT", x0 + (i - 1) * (w + GAP), y)
+        local c = U.Card(stage, "large")
+        U.Place(c, "TOPLEFT", stage, "TOPLEFT", x0 + (i - 1) * (w + GAP), y)
         list[i] = c
     end
     return x0
@@ -39,19 +39,20 @@ end
 
 local function Build()
     frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Blackjack"], W)
+    stage = U.Stage(frame, 40, 396)
     U.Felt(frame, 44, 392)
     frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2."])
 
     local x0 = Row(W.house, -82)
-    frame.houseName = U.Text(frame, "head")
-    frame.houseName:SetPoint("TOPLEFT", frame, "TOPLEFT", x0, -58)
-    frame.said = U.Text(frame, "body", "CENTER")
-    frame.said:SetPoint("TOP", frame, "TOP", 0, -186)
+    frame.houseName = U.Text(stage, "head")
+    frame.houseName:SetPoint("TOPLEFT", stage, "TOPLEFT", x0, -58)
+    frame.said = U.Text(stage, "body", "CENTER")
+    frame.said:SetPoint("TOP", stage, "TOP", 0, -186)
     frame.said:SetWidth(U.WIDTH - 60)
     if frame.said.SetWordWrap then frame.said:SetWordWrap(true) end
     Row(W.you, -272)
-    frame.youName = U.Text(frame, "head")
-    frame.youName:SetPoint("TOPLEFT", frame, "TOPLEFT", x0, -248)
+    frame.youName = U.Text(stage, "head")
+    frame.youName:SetPoint("TOPLEFT", stage, "TOPLEFT", x0, -248)
 
     frame.chips, frame.bet, frame.amount = frame.score.left, frame.score.right, frame.score.note
     U.Keys(W, "Blackjack", W.KEYS, frame)

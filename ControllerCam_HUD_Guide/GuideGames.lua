@@ -1,9 +1,9 @@
 -- ControllerCam HUD: the Field Guide's Games page (ns.GuidePages.games): the games the HUD plays, your scores in
 -- each, and the players around you whose HUD yours has heard. Until the games have a better home, this is the way
--- in with the controller: A on a game opens it (the card duel, poker, Blackjack); A on a player asks their HUD to
+-- in with the controller: A on a game opens it (Tinderbox, poker, Blackjack); A on a player asks their HUD to
 -- answer, and the answer shows in chat; A on "Ask who is around" asks every HUD that can hear you (your group,
 -- your guild, players near you). X shows everything, the games, or the players.
--- The scores are read from what is saved (the card duel's record and collection, your Blackjack chips, your flight
+-- The scores are read from what is saved (Tinderbox's record and collection, your Blackjack chips, your flight
 -- game runs and your guildmates', the guild's fishing records), so they show even with that game's module off.
 -- The players: first your own, MyPlace (MyPlace.lua): what other HUDs are told of you, and A opens its choices
 -- below it (share it or not, your favourite games, which of your characters are linked). Then every other HUD heard
@@ -21,7 +21,7 @@ local G = {}
 ns.GuideGames = G
 
 G.LIVE = 2                  -- seconds between redraws while the page is open
-G.RECENT = 5                -- card duel matches told on its entry
+G.RECENT = 5                -- Tinderbox matches told on its entry
 G.TOP = 3                   -- runs and records told on an entry
 G.ICON = "Interface\\Icons\\INV_Misc_Ticket_Tarot_Stack_01"   -- the page's tab
 G.PLAYER_ICON = "Interface\\Icons\\INV_Misc_GroupNeedMore"
@@ -31,7 +31,7 @@ G.SHARE_ICON = "Interface\\Icons\\INV_Letter_15"
 
 -- The games, in the order they are listed: their command (A opens it), icon, and the name other HUDs offer it by
 G.GAMES = {
-    { key = "duel", command = "duel", icon = "Interface\\Icons\\INV_Sword_04", name = L["Card duel"] },
+    { key = "duel", command = "duel", icon = "Interface\\Icons\\INV_Sword_04", name = L["Tinderbox"] },
     { key = "poker", command = "poker", icon = "Interface\\Icons\\INV_Misc_Coin_04", name = L["Poker"] },
     { key = "blackjack", command = "blackjack", icon = "Interface\\Icons\\INV_Misc_Coin_02", name = L["Blackjack"] },
     { key = "flight", icon = "Interface\\Icons\\Ability_Mount_Wyvern_01", name = L["Flight game"] },
@@ -108,14 +108,14 @@ local function GameFacts(g)
     if g.key == "duel" then
         local r = G.DuelRecord()
         local earned, of = G.CardsEarned()
-        lines[#lines + 1] = r.played > 0 and L["Played %d: won %d, lost %d, even %d. Against the training dummy: %d."]:format(
+        lines[#lines + 1] = r.played > 0 and L["Played %d: won %d, lost %d, even %d. Against the Target Dummy: %d."]:format(
             r.played, r.won, r.lost, r.even, r.bot) or L["Not played yet."]
         lines[#lines + 1] = of and L["Creature cards earned: %d of %d."]:format(earned, of)
             or L["Creature cards earned: %d."]:format(earned)
         for i = 1, math.min(G.RECENT, #r.log) do
             local m = r.log[i]
             lines[#lines + 1] = Muted(L["%s against %s, %d turns"]:format(RESULTS[m.result] or "?",
-                m.bot and L["the training dummy"] or tostring(m.against or "?"), tonumber(m.turns) or 0))
+                m.bot and L["the Target Dummy"] or tostring(m.against or "?"), tonumber(m.turns) or 0))
         end
     elseif g.key == "poker" then
         lines[#lines + 1] = L["Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table."]
@@ -156,7 +156,7 @@ local function GameFacts(g)
 end
 
 local LORE = {
-    duel = L["A opens it. Practise against the training dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
+    duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
     poker = L["A opens it. Play against NPC players, or open a table for your party."],
     blackjack = L["A opens it. The house always deals."],
     flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
@@ -224,7 +224,7 @@ local function ProfileLines(p, lines, mine)
     end
     lines[#lines + 1] = #fav > 0 and L["Favourite games: %s."]:format(table.concat(fav, ", ")) or L["No favourite games picked."]
     local scores = #lines
-    if p.duel then lines[#lines + 1] = L["Card duel: won %d, lost %d."]:format(p.duel.won, p.duel.lost) end
+    if p.duel then lines[#lines + 1] = L["Tinderbox: won %d, lost %d."]:format(p.duel.won, p.duel.lost) end
     if p.cards then lines[#lines + 1] = L["Creature cards: %d."]:format(p.cards) end
     if p.blackjack then
         lines[#lines + 1] = L["Blackjack: the most chips held %d, hands won %d of %d."]:format(p.blackjack.most,
