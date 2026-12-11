@@ -1614,7 +1614,7 @@ end
 function UF.Still()
     local ok, v = pcall(GetUnitSpeed or function() return 0 end, "player")
     v = ok and ns.Plain(v)
-    if type(v) == "number" and v > 0 then UF.stillSince = nil
+    if (type(v) == "number" and v > 0) or ns.Engaged() then UF.stillSince = nil   -- (in the Field Guide or a game: not idle)
     else UF.stillSince = UF.stillSince or GetTime() end
 end
 

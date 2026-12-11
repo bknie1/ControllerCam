@@ -26,7 +26,7 @@ KEEP_ALL = {
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
 KEEP = {
-    "deDE": {"Blackjack", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
+    "deDE": {"Blackjack", "Blackjack!", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
              "Modern", "Presets", "Monitor", "Vibration", "Controller", "Gold", "Offline", "Elite", "Boss",
              "Dungeon", "Arena", "Fauna", "Flora", "Details", "West", "Dungeons", "Quests", "Quest %d", "Horde",
              "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d", "Boss %d: %s",
@@ -39,10 +39,10 @@ KEEP = {
              "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs",
              "Aspect", "Aura", "Poison", "Ignore %d", "Combo %d", "poisons +%d", "+%d combo", "poison -%d",
              "Options", "Options > AddOns > ControllerCam > HUD", "totems +%d"},
-    "itIT": {"Blackjack", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
+    "itIT": {"Blackjack", "Blackjack!", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
              "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s",
              "Aura", "Combo %d", "+%d combo", "totem: +%d"},
-    "ptBR": {"Blackjack", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
+    "ptBR": {"Blackjack", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
              "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
              "Aura", "Combo %d", "totem: +%d"},
 }

@@ -230,17 +230,32 @@ party").
     playing the same way. Their names are everyday folk of the eight peoples.
   - Out of chips, the game is over for you, and A starts a new one with everyone back at 1,000.
 - **Blackjack against a goblin house** (`Blackjack.lua`, `BlackjackWindow.lua`; `/cchud blackjack` or its key
-  binding). A goblin of the Steamwheedle Cartel deals, and the house is always the dealer.
+  binding). A goblin of the Steamwheedle Cartel deals, and the house is always the dealer. Reworked 2026-12-11 on
+  the user's word: "if playing solo, the goal is to bust the house out", "They can't stand on a 17 if the player has
+  19", and the card counting they do at real tables.
+  - **Matches.** The house sits down with a bank of 1,000 for each player at the table. Losing bets go into it first;
+    winners are paid out of it, you first. When it can't cover a bet the match ends, and whoever holds the most chips
+    wins it (the user's pick of three endings). Out of chips, you lose the match. A starts a new one.
+  - **NPC players sometimes sit with you** (0, 1 or 2; the poker folk). They bet a share of their chips and play a
+    plain book: soft hands to 18, hard 11 always, against a 7 or better to 17. A player out of chips leaves.
+  - **The house plays to beat you.** It draws while under 17 or under the best hand still standing, so it never
+    stands on 17 against your 19. A tie stands (a push).
+  - **A shoe of four decks**, shuffled again when fewer than 52 cards are left, so what has been dealt tells you
+    what is left.
+  - **The coach** (setting `blackjackCoach`, on; Y between hands shows or hides it). It shows the Hi-Lo count
+    (2 to 6: +1, 7 to 9: 0, ten to Ace: -1; the house's hidden card is counted once shown), the count per deck left,
+    and what that means for your bet. On your turn it reads this house's book (`B.BOOK`). Because this house draws
+    until it beats you, the casino chart doesn't fit it, so the book was worked out for this rule: stand on 13 to 16
+    against a 2 to 6, double 11 against all but an Ace, double soft 18 against a 3 to 6.
+  - **Achievements** (`B.FEATS`, kept in `ns.db.blackjack.feats`, listed on the Field Guide's Games page): Lucky
+    Hand (hold 2,000 chips, the user's first), Broke the House, Five-Card Hand, Counted Right (win a bet of 200 or
+    more at a count of +2 or better per deck), Last at the Table (win a match with NPC players sitting) and High
+    Roller (hold 3,000; unlocks bets up to 1,000).
   - Bets are 10 to 500 chips. The d-pad sets the bet between hands: up and down by 10, left and right by 50.
-  - The deck is the poker deck, shuffled fresh each hand.
-  - The house stands on every 17, and blackjack pays 3 to 2. The house checks its hidden card for a blackjack
-    first; you can double on your first two cards.
-  - The house's cards come a second apart, so you can follow them.
   - A hits, X stands, Y doubles. Each is bound only while it has a use, and the triggers are never taken.
-  - Not built yet: splitting a pair, insurance and surrender. Splitting needs a second hand on the table and a
-    fourth button.
-  - Your chips are kept between sessions (`ns.db.blackjack`): chips, hands played, hands won, and the most you
-    ever held. Out of chips, the house gives you a new stack of 1,000. The debug report shows the line.
+  - Not built yet: splitting a pair, insurance and surrender; Blackjack at your party's table.
+  - Kept between sessions (`ns.db.blackjack`): chips, bank, seats, hands, won, most, matches, matches won and
+    achievements. The debug report shows the line, with the shoe and the count.
 - **Not yet seen in the game:** both windows, the NPC players' pace, and whether they feel too loose or too tight.
 
 ## Built: one look for every table game (2026-12-11)

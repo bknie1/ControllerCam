@@ -54,6 +54,7 @@ W.HAND = { rest = 0.8, least = 0.5, away = 0.78, lobby = 0.8, lapse = 0.8, apart
 -- the middle cards hang a little lower (arc), as a hand held up to you does
 W.BACK = { share = 0.34, away = 0.84, lapse = 0.5, arc = 5 }
 W.FIGHTER = { tall = 0.42, wide = 1.15, least = 90 }   -- a fighter: a share of the body's height, of its column's width
+W.WORDS = { U.TEXT.label, U.TEXT.line, U.TEXT.body, U.TEXT.detail }   -- the lobby's words: as large as fits
 W.BROWSE = 3            -- seconds the picked card stays large after you move along your hand on their turn
 W.OVER = 5              -- seconds a finished match stays on the table before the lobby is back
 -- a card they play, shown large over the field for a moment (seconds in, held, out; its size against your picked card)
@@ -556,16 +557,23 @@ function W:Layout()
     -- ending your turn would cost you). Between matches they are in the middle, under their hand's place
     local tx, tw, sy = S, colW, S
     if not playing then tx, tw, sy = x0, (W.rowX1 or x1) - x0, topH + 10 end
-    K.Size(frame.status, playing and U.TEXT.line or U.TEXT.label)
     frame.status:ClearAllPoints()
     frame.status:SetPoint("TOPLEFT", body, "TOPLEFT", tx, -sy)
     frame.status:SetWidth(tw)
-    local statusH = Text(frame.status, 13)
+    frame.why:SetWidth(tw)
+    local whyH = Text(frame.why, 12)
+    -- (between matches the words can be many: a result, the table, Embers. They are made smaller, a step at a
+    -- time, until they end over the line that stands over the row)
+    local statusH
+    for _, size in ipairs(playing and { U.TEXT.line } or W.WORDS) do
+        K.Size(frame.status, size)
+        statusH = Text(frame.status, size)
+        if playing or sy + statusH + 4 + whyH <= bh - bottomH - 4 then break end
+    end
     sy = sy + statusH + (statusH > 0 and 4 or 0)
     frame.why:ClearAllPoints()
     frame.why:SetPoint("TOPLEFT", body, "TOPLEFT", tx, -sy)
-    frame.why:SetWidth(tw)
-    sy = sy + Text(frame.why, 12)
+    sy = sy + whyH
     local wordsEnd = playing and sy or S
 
     -- ... and from the bottom: your frame, and over it your fighter (as tall as is left, to a least)
@@ -1116,6 +1124,32 @@ local function Lines(...)
     return table.concat(out, "\n")
 end
 
+-- Embers, said where the player meets them (the deck tab): what they are and are for, how far the next class
+-- card is, and what a match gives (left out while a match's result stands over it: that line says what it gave).
+-- The numbers are the rules' own (D.EMBERS)
+function W.EmbersText(short)
+    local e = D.EMBERS
+    local left = D.NextCard(D.MyClass())
+    local what = L["Embers unlock your class cards, one after another."]
+    if left then what = what .. " " .. L["Next one in %d."]:format(left) end
+    local how = L["Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up."]
+        :format(e.dummy, e.dummyWin, e.player, e.playerWin, e.firstWin)
+    if short then return GOLD .. what .. "|r" end
+    return GOLD .. what .. "|r\n" .. Colour(C.muted, how)
+end
+
+-- What a finished match gave: "+2 Embers, next class card in 3" (and the cards they earned)
+local function Earned(e)
+    if not (e and e.embers and e.embers > 0) then return nil end
+    local got = L["+%d Embers"]:format(e.embers)
+    local left = D.NextCard(D.MyClass())
+    if left then got = got .. ", " .. L["next class card in %d"]:format(left) end
+    local new = {}
+    for _, key in ipairs(e.cards or {}) do new[#new + 1] = D.Name(key) end
+    if #new > 0 then got = got .. "  " .. GOLD .. L["New card: %s"]:format(table.concat(new, ", ")) .. "|r" end
+    return got
+end
+
 local function Status(t, v, f, names)
     local grouped = ns.Comm and ns.Comm.GroupChannel()
     local kind = D.Row()
@@ -1158,15 +1192,7 @@ local function Status(t, v, f, names)
         if how == "t" then return L["The match ends even."] end
         if how == "f" and who then return L["%s wins: %s gave up."]:format(names[who] or "?", names[3 - who] or "?") end
         local won = who and L["%s wins the match."]:format(names[who] or "?") or nil
-        local e = D.earned
-        local got
-        if e and e.embers and e.embers > 0 then
-            got = L["+%d Embers"]:format(e.embers)
-            local new = {}
-            for _, key in ipairs(e.cards or {}) do new[#new + 1] = D.Name(key) end
-            if #new > 0 then got = got .. "  " .. GOLD .. L["New card: %s"]:format(table.concat(new, ", ")) .. "|r" end
-        end
-        if won then return Lines(won, got) end
+        if won then return Lines(won, Earned(D.earned)) end
     end
     return ""
 end
@@ -1204,6 +1230,9 @@ function W:Refresh()
     local status = held and "" or Status(t, v, f, names)
     if not playing and W.result and W.result ~= "" then
         status = Lines(GOLD .. W.result .. "|r", (not overKey) and status or nil)
+    end
+    if not playing and kind == "deck" then
+        status = Lines(status, W.EmbersText(W.result ~= nil and W.result ~= ""))
     end
     frame.status:SetText(status)
     local sub = ""
@@ -1326,7 +1355,7 @@ function W:Refresh()
     if kind == "deck" then
         local left, key = D.NextCard(D.MyClass())
         local embers = L["Embers %d"]:format(D.Embers())
-        if left and key then embers = embers .. ", " .. L["next card in %d"]:format(left) end
+        if left and key then embers = embers .. ", " .. L["next class card in %d"]:format(left) end
         more = embers .. (more ~= "" and ("    " .. more) or "")
     end
     frame.more:SetText(more)

@@ -38,6 +38,7 @@ S.SHORT = 3                  -- a tale for the road or the water has at most thi
 S.FLIGHT_MOST = 80           -- a flight of unknown length: a tale no longer than this (seconds)
 S.LANDING = 35               -- a tale is over this long before a flight lands (the weather report comes in the last half minute)
 S.SNOOZE = 1800              -- /cchud storylater: this long
+S.AFTER_WINDOW = 10          -- seconds after the Field Guide or a table game closes before a tale or thought may begin
 S.AGAIN = 30 * 86400         -- a place's thoughts, all had, rest this long before they come round again
 S.HERE = 0.7                 -- how often a tale about the place you are in goes first
 S.WEIGHT = { race = 3, side = 2, world = 2 }                -- which shelf: your people's, your side's, the world's
@@ -526,6 +527,8 @@ function S.Step()
     if moment ~= S.moment then S.moment, S.since, S.did = moment, now, {} end
     if not moment then return end
     if S.quietUntil and now < S.quietUntil then return end
+    if ns.Engaged() then S.engagedAt = now return end           -- (the Field Guide, a table game: none begins)
+    if Since(S.engagedAt) < S.AFTER_WINDOW then return end      -- (and not the moment it closes)
     local G, C = ns.Stage, ns.Commentary
     if not G or G.Playing() or (C and C.Current()) then return end
     if Fighting() or InInstance() or ns.Yes(Try(UnitIsDeadOrGhost, "player")) then return end

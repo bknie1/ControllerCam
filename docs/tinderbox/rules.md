@@ -163,6 +163,9 @@ Embers unlock your class's 40 cards in a fixed order (the class road). The first
 the next five come every 2 Embers, and the rest every 3. A card you have not earned shows only what it takes
 ("Earn 12 Embers"), never what it is. Nothing is ever lost: drafted cards go home, and Embers only go up.
 
+The window says this itself, on the **Your deck** tab: "Embers unlock your class cards, one after another. Next
+one in 2." and what a match gives. After a match the result reads "+2 Embers, next class card in 3".
+
 ## Fair play
 
 Each HUD keeps its own deck. A match begins with a sealed exchange: each side commits to a number for its deck's
