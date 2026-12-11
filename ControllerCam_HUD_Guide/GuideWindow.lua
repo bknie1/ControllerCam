@@ -334,9 +334,11 @@ local function Build()
         r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
         r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         r.name = ns.FontString(r, 10, "LEFT")
-        r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 10, -1)
+        -- the name above the icon's middle and the line under it below: each grows away from the other, so a larger
+        -- text scale or a button's icon in the line (the Basics page) never lays one over the other
+        r.name:SetPoint("BOTTOMLEFT", r.icon, "RIGHT", 10, 1)
         r.sub = ns.FontString(r, 9, "LEFT")
-        r.sub:SetPoint("BOTTOMLEFT", r.icon, "BOTTOMRIGHT", 10, 1)
+        r.sub:SetPoint("TOPLEFT", r.icon, "RIGHT", 10, -1)
         r.sub:SetTextColor(unpack(W.ink.muted))
         for _, fs in ipairs({ r.name, r.sub }) do
             if fs.SetWordWrap then fs:SetWordWrap(false) end
@@ -1017,7 +1019,15 @@ function W:Refresh()
             r.icon:SetTexture(S and item.icon or Icon(item.id))
             r.name:SetText(item.name)
             r.name:SetTextColor(unpack(item.out and W.ink.muted or W.ink.text))
-            r.sub:SetText(RowWords(item))
+            local words = RowWords(item)
+            r.sub:SetText(words)
+            local alone = words == nil or words == ""               -- (no line under it: the name on the middle)
+            if alone ~= r.alone then
+                r.alone = alone
+                r.name:ClearAllPoints()
+                if alone then r.name:SetPoint("LEFT", r.icon, "RIGHT", 10, 0)
+                else r.name:SetPoint("BOTTOMLEFT", r.icon, "RIGHT", 10, 1) end
+            end
             if at == self.index then r.hl:Show(); r.bar:Show() else r.hl:Hide(); r.bar:Hide() end
             r:Show()
         else

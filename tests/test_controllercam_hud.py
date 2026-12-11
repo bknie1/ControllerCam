@@ -34957,6 +34957,9 @@ class FieldGuide(unittest.TestCase):
         self.assertTrue(W.GAP_BEFORE["basics"])                      # a part of its own
         self.assertEqual(W.TITLES["basics"], "Basics")
         rows = [r for r in W.rows.values() if r.shown]
+        for r in rows:                                               # name and line apart, whatever their height
+            self.assertEqual((r.name.points[1][1], r.name.points[1][3]), ("BOTTOMLEFT", "RIGHT"))
+            self.assertEqual((r.sub.points[1][1], r.sub.points[1][3]), ("TOPLEFT", "RIGHT"))
         self.assertEqual([r.name.text for r in rows], ["The Field Guide", "Bags", "Vendors and Smart sell", "Quest talk",
                                                        "Dungeons on the map", "Fishing with one button",
                                                        "Options and modules"])
@@ -34993,13 +34996,15 @@ class FieldGuide(unittest.TestCase):
         W.Pad(W, "PADDDOWN")
         W.Pad(W, "PADDDOWN")
         self.assertEqual(f.name.text, "Options and modules")
-        self.assertIn("Open", f.hint.text)
-        e.mock.state.combat = True                                   # never in a fight
+        self.assertNotIn("Open", f.hint.text)                         # A teaches nothing new here: Y is the way
         W.Pad(W, "PAD1")
+        self.assertEqual(e.g.OPENED, 0)
+        e.mock.state.combat = True                                   # never in a fight
+        W.Pad(W, "PAD4")
         self.assertEqual(e.g.OPENED, 0)
         self.assertIn("Not in combat.", "\n".join(list(e.mock.printed.values())[-2:]))
         e.mock.state.combat = False
-        self.assertTrue(W.Pad(W, "PAD1"))                            # A: the HUD's options, the Field Guide closed
+        self.assertTrue(W.Pad(W, "PAD4"))                            # Y: the HUD's options, the Field Guide closed
         self.assertEqual(e.g.OPENED, 1)
         self.assertFalse(f.shown)
         e.cmd("guide")                                               # opened again, it is at the Recent page
