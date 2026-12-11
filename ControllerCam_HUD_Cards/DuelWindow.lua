@@ -1458,5 +1458,5 @@ end
 function ControllerCamHUD_Duel() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_DUEL = L["Tinderbox"]
 ns.RegisterCommand("tinderbox", function() W:Toggle() end, "/cchud tinderbox",
-    "open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
+    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
 ns.RegisterCommand("duel", function() W:Toggle() end)    -- (its first name, still understood; not in the help)

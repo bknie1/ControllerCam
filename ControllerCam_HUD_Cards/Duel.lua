@@ -1,7 +1,7 @@
 -- ControllerCam HUD: Tinderbox, the card game (ns.Duel; it began as "the card duel"), two players at a table of Table.lua, or you against the training
 -- dummy (practice, DuelBot.lua). The trading card game of docs/card-game.md; its cards are in DuelCards.lua.
 -- The rules (docs/tinderbox/rules.md): each player has a Stronghold of D.HEALTH; the first to bring the other's to
--- 0 wins. A deck is a core of ten (D.CORE: Strikes, Guards and the player's class cards; four, four and two to
+-- 0 wins. A deck is a core of ten to twenty (D.CORE_MIN, D.CORE_MAX: Strikes, Guards and the player's class cards; four, four and two to
 -- start) and the cards they took in the draft. Each starts with five cards in hand. Players take turns; each turn
 -- gives D.ENERGY energy to spend on cards. At the start of your turn your block from last turn falls away, your
 -- Lasting cards act, and you draw until you hold five (the second player draws to six on their first turn). An
@@ -796,6 +796,13 @@ local function Brought(list)
     for _, key in ipairs(list or {}) do
         if D.SET_OF[key] and not seen[key] and #out < D.BRING then out[#out + 1] = key; seen[key] = true end
     end
+    if #out < D.BRING then                  -- (short of D.BRING: random creature cards fill it, for this game only)
+        local rest = {}
+        for _, key in ipairs(D.CREATURE) do if not seen[key] then rest[#rest + 1] = key end end
+        while #out < D.BRING and #rest > 0 do
+            out[#out + 1] = table.remove(rest, math.random(#rest))
+        end
+    end
     return out
 end
 D.Brought = Brought
@@ -1185,9 +1192,10 @@ function D.Tab(step)
     return true
 end
 
--- Your deck, changed a card at a time: it always holds D.CORE. A card in takes the place of a Strike or a Guard
--- (of whichever there are more); a card out leaves one in its place (a Strike for a Guard and the other way round,
--- else of whichever there are fewer)
+-- Your deck, changed a card at a time: it holds D.CORE_MIN to D.CORE_MAX. A card in joins it while there is room;
+-- at D.CORE_MAX it takes the place of a Strike or a Guard (of whichever there are more). A card out leaves it while
+-- the deck is over D.CORE_MIN; at D.CORE_MIN it leaves a Strike or a Guard in its place (a Strike for a Guard and
+-- the other way round, else of whichever there are fewer)
 local function Spare(core, more)
     local n = { strike = 0, guard = 0 }
     for _, key in ipairs(core) do if n[key] then n[key] = n[key] + 1 end end
@@ -1200,6 +1208,9 @@ function D.CanAdd(key)
     local core = D.MyCore(class)
     if not D.OwnsClassCard(class, key) then return false end
     if key == "strike" or key == "guard" then
+        local n = 0
+        for _, k in ipairs(core) do if k == key then n = n + 1 end end
+        if #core < D.CORE_MAX and n < D.MostCopies(key) then return true end
         local other = key == "strike" and "guard" or "strike"
         for _, k in ipairs(core) do if k == other then return true end end
         return false
@@ -1207,6 +1218,7 @@ function D.CanAdd(key)
     local c, n = D.CARDS[key], 0
     for _, k in ipairs(core) do if k == key then n = n + 1 end end
     if n >= D.MostCopies(key) then return false, "copies" end
+    if #core < D.CORE_MAX then return true end
     for _, k in ipairs(core) do if k == "strike" or k == "guard" then return true end end
     return false, "full"
 end
@@ -1214,6 +1226,15 @@ end
 function D.AddToDeck(key)
     if not D.CanAdd(key) then return false end
     local core = D.MyCore(D.MyClass())
+    if #core < D.CORE_MAX then
+        local n = 0
+        for _, k in ipairs(core) do if k == key then n = n + 1 end end
+        if n < D.MostCopies(key) then
+            core[#core + 1] = key
+            D.SetCore(core)
+            return true
+        end
+    end
     local out = key == "strike" and "guard" or (key == "guard" and "strike" or Spare(core, true))
     for i = #core, 1, -1 do
         if core[i] == out then core[i] = key; break end
@@ -1226,6 +1247,11 @@ function D.RemoveFromDeck(key)
     local core = D.MyCore(D.MyClass())
     for i = #core, 1, -1 do
         if core[i] == key then
+            if #core > D.CORE_MIN then
+                table.remove(core, i)
+                D.SetCore(core)
+                return true
+            end
             core[i] = key == "strike" and "guard" or (key == "guard" and "strike" or Spare(core, false))
             D.SetCore(core)
             return true

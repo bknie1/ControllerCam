@@ -44504,6 +44504,15 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Start the match", plain(host.ns.DuelWindow.frame.hint.text))
         self.press(host, "PAD1")                                              # A: the sealed exchange, then play
         party.run(4)
+        for _ in range(40):                                                   # the draft (5 cards each, brought or filled)
+            v = host.ns.Duel.view
+            if v.phase != "draft":
+                break
+            e = party[names[v.f.draft.next - 1]]
+            kind, row = e.ns.Duel.Row()
+            e.ns.Duel.pick = [i + 1 for i, it in enumerate(row.values()) if not it.taken][-1]
+            self.press(e, "PAD1")
+            party.run(2)
         self.assertEqual(host.ns.Duel.view.phase, "play")
         return party
 
@@ -45300,10 +45309,10 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(gain, 2)                                             # (the day's first win is had)
         self.assertEqual(D.Award("PALADIN", False, False, True)[0], 0)        # given up: nothing
         self.assertEqual(D.Award("PALADIN", False, False, False)[0], 2)       # a player, lost: 2
-        # your deck: a card in takes a Strike's or a Guard's place; out, one comes back
+        # your deck: 10 to 20 cards; a card in joins it, out it leaves, and only at the ends does a Strike or Guard swap
         self.assertTrue(D.AddToDeck("divineshield"))
         core = list(D.MyCore("PALADIN").values())
-        self.assertEqual((len(core), core.count("divineshield"), core.count("strike")), (10, 1, 3))
+        self.assertEqual((len(core), core.count("divineshield"), core.count("strike")), (11, 1, 4))
         self.assertEqual(D.CanAdd("divineshield"), (False, "copies"))         # once a match: one
         for _ in range(4):
             self.assertTrue(D.AddToDeck("flash"))
@@ -45312,10 +45321,10 @@ class CardDuel(unittest.TestCase):
         self.assertFalse(ok_of(D.CanAdd("holywrath")))                        # not yours yet
         self.assertTrue(D.RemoveFromDeck("flash"))
         core = list(D.MyCore("PALADIN").values())
-        self.assertEqual((len(core), core.count("flash")), (10, 3))
+        self.assertEqual((len(core), core.count("flash")), (14, 3))
         # the deck travels as a character a card, and the match deals from it
         code = D.CoreCode("PALADIN", D.MyCore("PALADIN"))
-        self.assertEqual(len(code), 10)
+        self.assertEqual(len(code), 14)
         self.assertEqual(sorted(D.Deck("PALADIN", lua.table(), code).values()), sorted(core))
         self.assertEqual(list(D.Deck("PALADIN", lua.table(), "").values()), start)
         # the window's deck tab: LB / RB, the cards in it, a locked one a mystery
@@ -45895,7 +45904,7 @@ class CardDuel(unittest.TestCase):
             if D.view.phase != "seal":
                 break
         self.assertEqual(D.view.phase, "draft")
-        self.assertEqual(len(list(D.view.f.draft.pool.values())), 7)          # your 2 and its 5
+        self.assertEqual(len(list(D.view.f.draft.pool.values())), 10)         # your 2, filled up to 5, and its 5
         self.assertEqual(D.view.classes[1], "HUNTER")
         self.assertIn("Draft:", W.frame.status.text)
         for _ in range(40):                                                   # the draft: take what is offered
@@ -45911,7 +45920,7 @@ class CardDuel(unittest.TestCase):
             e.update(1.5, 0.5)
         self.assertEqual(D.view.phase, "play")
         d = D.view.f.draft
-        self.assertEqual(len(list(d.cards[1].values())) + len(list(d.cards[2].values())), 7)
+        self.assertEqual(len(list(d.cards[1].values())) + len(list(d.cards[2].values())), 10)
         self.assertEqual(len(list(D.view.f.sides[1].deck.values())), 10 + len(list(d.cards[1].values())))
         self.assertEqual(set(D.view.f.sides[2].hand.values()), {0})           # its hand: hidden from you too
         for _ in range(400):                                                  # you: every card that fits
@@ -45959,11 +45968,63 @@ class CardDuel(unittest.TestCase):
         self.assertNotRegex(plain(W.frame.status.text), r"wins the match")    # and the old result is gone
         self.assertEqual(e.errors(), [])
 
+    def test_a_deck_holds_ten_to_twenty_cards(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "PALADIN"
+        D = e.ns.Duel
+        e.lua.execute("ControllerCamHUD.ns.Duel.Mine().embers = 1000000")
+        self.assertEqual((D.CORE_MIN, D.CORE_MAX), (10, 20))
+        self.assertEqual(len(D.MyCore("PALADIN")), 10)
+        for _ in range(4):
+            self.assertTrue(D.AddToDeck("flash"))
+        self.assertEqual(len(D.MyCore("PALADIN")), 14)                        # a card in joins: no Strike goes
+        self.assertEqual(list(D.MyCore("PALADIN").values()).count("strike"), 4)
+        for key in ("seal", "judgement", "devotion", "divineshield"):
+            D.AddToDeck(key)
+        for _ in range(20):                                                   # Strikes and Guards fill it up to 20
+            D.AddToDeck("strike")
+            D.AddToDeck("guard")
+        core = list(D.MyCore("PALADIN").values())
+        self.assertEqual(len(core), 20)
+        self.assertEqual(len(D.CleanCore("PALADIN", e.lua.table(*(["strike"] * 30)))), 20)
+        before = core.count("flash")
+        self.assertTrue(D.AddToDeck("flash") or before == 4)                  # (at 20 it swaps, never grows)
+        self.assertEqual(len(D.MyCore("PALADIN")), 20)
+        self.assertTrue(D.RemoveFromDeck("flash"))
+        self.assertEqual(len(D.MyCore("PALADIN")), 19)                        # over 10: out for good
+        for _ in range(30):
+            core = list(D.MyCore("PALADIN").values())
+            for key in set(core) - {"strike", "guard"}:
+                D.RemoveFromDeck(key)
+        self.assertGreaterEqual(len(D.MyCore("PALADIN")), 10)
+        while len(D.MyCore("PALADIN")) > 10 and D.RemoveFromDeck("strike"):
+            pass
+        self.assertEqual(len(D.MyCore("PALADIN")), 10)
+        self.assertTrue(D.RemoveFromDeck("strike") or D.RemoveFromDeck("guard"))
+        self.assertEqual(len(D.MyCore("PALADIN")), 10)                        # at 10 a card out leaves a Strike or Guard
+        self.assertEqual(e.errors(), [])
+
+    def test_a_bring_short_of_five_is_filled_with_random_creature_cards(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D = e.ns.Duel
+        e.lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.wolfpack = 1")
+        D.Bring("wolfpack")
+        for _ in range(10):
+            got = list(D.Brought(e.lua.table("wolfpack")).values())
+            self.assertEqual(len(got), 5)
+            self.assertEqual(got[0], "wolfpack")
+            self.assertEqual(len(set(got)), 5)
+            self.assertTrue(all(D.SET_OF[k] for k in got))
+        self.assertEqual(len(list(D.Brought(e.lua.table()).values())), 5)
+        self.assertEqual(list(D.Mine().bring.values()), ["wolfpack"])         # the saved bring is as it was
+        self.assertEqual(e.errors(), [])
+
     # ---- two HUDs ---------------------------------------------------------------------------------------------
     def test_two_players_draft_from_the_cards_both_brought_in_snake_order(self):
         party = Party(("Remy", "Kel"), 13)
         remy, kel = party["Remy"], party["Kel"]
-        for e, cards in ((remy, ("wolfpack", "drake", "imp")), (kel, ("tidehunter", "oracle", "warleader"))):
+        for e, cards in ((remy, ("wolfpack", "drake", "imp", "spider", "bulk")),
+                         (kel, ("tidehunter", "oracle", "warleader", "ghoul", "plague"))):
             for key in cards:
                 e.lua.execute("ControllerCamHUD.ns.Duel.Mine().owned.%s = 1" % key)
                 e.ns.Duel.Bring(key)
@@ -45972,11 +46033,11 @@ class CardDuel(unittest.TestCase):
         self.press(remy, "PAD1"); party.run(4)
         v = remy.ns.Duel.view
         self.assertEqual(v.phase, "draft")
-        self.assertEqual(list(v.f.draft.pool.values()), ["wolfpack", "drake", "imp", "tidehunter", "oracle", "warleader"])
+        self.assertEqual(list(v.f.draft.pool.values()), ["wolfpack", "drake", "imp", "spider", "bulk", "tidehunter", "oracle", "warleader", "ghoul", "plague"])
         self.assertIn("Brought by Kel", [c.tag.text for c in remy.ns.DuelWindow.row.values()])
         attacker = 3 - v.first
         order = []
-        for _ in range(6):
+        for _ in range(10):
             nxt = remy.ns.Duel.view.f.draft.next
             order.append(nxt)
             e = party[party.names[nxt - 1]]
@@ -45986,12 +46047,13 @@ class CardDuel(unittest.TestCase):
             e.ns.Duel.pick = [i + 1 for i, it in enumerate(row.values()) if not it.taken][-1]
             self.assertTrue(self.press(e, "PAD1"))                            # A: take it
             party.run(2)
-        self.assertEqual(order, [attacker, 3 - attacker, 3 - attacker, attacker, attacker, 3 - attacker])
+        self.assertEqual(order, [attacker, 3 - attacker, 3 - attacker, attacker, attacker, 3 - attacker,
+                                 3 - attacker, attacker, attacker, 3 - attacker])
         for e in (remy, kel):
             v = e.ns.Duel.view
             self.assertEqual(v.phase, "play")
-            self.assertEqual(len(list(v.f.sides[1].deck.values())), 13)
-            self.assertEqual(len(list(v.f.sides[2].deck.values())), 13)
+            self.assertEqual(len(list(v.f.sides[1].deck.values())), 15)
+            self.assertEqual(len(list(v.f.sides[2].deck.values())), 15)
         self.assertEqual(list(remy.ns.Duel.view.f.draft.cards[1].values()),
                          list(kel.ns.Duel.view.f.draft.cards[1].values()))
         # a pick let run out is taken for them
@@ -46004,7 +46066,8 @@ class CardDuel(unittest.TestCase):
         bo.cmd("duel"); self.press(bo, "PAD1"); party2.run(2)
         self.press(ana, "PAD1"); party2.run(4)
         self.assertEqual(ana.ns.Duel.view.phase, "draft")
-        party2.run(ana.ns.Duel.PICK * 2 + 4)
+        self.assertEqual(len(list(ana.ns.Duel.view.f.draft.pool.values())), 10)   # (each is filled up to 5)
+        party2.run(ana.ns.Duel.PICK * 10 + 8)
         self.assertEqual(ana.ns.Duel.view.phase, "play")
         self.assertEqual(remy.errors() + kel.errors() + ana.errors() + bo.errors(), [])
 

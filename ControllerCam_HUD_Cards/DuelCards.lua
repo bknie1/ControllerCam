@@ -473,7 +473,9 @@ D.ROAD = {
                 "holywrath", "kings", "layonhands" },
 }
 D.FREE = 3              -- road cards yours from the start
-D.CORE = 10             -- cards in your own deck (the core of it; the draft's cards come on top)
+D.CORE_MIN = 10         -- cards in your own deck at least (the core of it; the draft's cards come on top)
+D.CORE_MAX = 20         -- and at most
+D.CORE = D.CORE_MIN     -- (the old name)
 D.COPIES = { common = 4, rare = 2, once = 1 }   -- copies of a class card in it at most: by its rarity
 
 -- How many copies of a card a deck may hold: a common card (cost 0-2) four, a rare one (cost 3 and more) two, a
@@ -481,7 +483,7 @@ D.COPIES = { common = 4, rare = 2, once = 1 }   -- copies of a class card in it 
 function D.MostCopies(key)
     local c = D.CARDS[key]
     if not c then return 0 end
-    if key == "strike" or key == "guard" then return D.CORE end
+    if key == "strike" or key == "guard" then return D.CORE_MAX end
     if c.exhaust then return D.COPIES.once end
     return c.cost >= 3 and D.COPIES.rare or D.COPIES.common
 end
@@ -530,19 +532,19 @@ function D.DecodeCore(class, text)
 end
 
 -- A core as the rules take it: cards of that class (or Strikes and Guards), no more copies than allowed, at most
--- D.CORE; short of that, Strikes and Guards fill it
+-- D.CORE_MAX; short of D.CORE_MIN, Strikes and Guards fill it
 function D.CleanCore(class, core)
     local allowed, out, n = {}, {}, {}
     for _, key in ipairs(D.Codes(class)) do allowed[key] = true end
     for _, key in ipairs(core or {}) do
         local c = D.CARDS[key]
-        if allowed[key] and c and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE then
+        if allowed[key] and c and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
             out[#out + 1] = key
             n[key] = (n[key] or 0) + 1
         end
     end
     local fill = 0
-    while #out < D.CORE do
+    while #out < D.CORE_MIN do
         out[#out + 1] = fill % 2 == 0 and "strike" or "guard"
         fill = fill + 1
     end
@@ -851,7 +853,7 @@ local function CleanCollection(old)
             if type(c.core) == "table" then
                 core = {}
                 for _, key in ipairs(c.core) do
-                    if type(key) == "string" and D.CARDS[key] and #core < D.CORE then core[#core + 1] = key end
+                    if type(key) == "string" and D.CARDS[key] and #core < D.CORE_MAX then core[#core + 1] = key end
                 end
             end
             out[who] = { owned = owned, bring = bring, embers = math.max(0, math.floor(tonumber(c.embers) or 0)),
@@ -918,7 +920,7 @@ end
 function D.SetCore(list)
     local c = D.Mine()
     c.core = {}
-    for i, key in ipairs(list or {}) do if i <= D.CORE then c.core[i] = key end end
+    for i, key in ipairs(list or {}) do if i <= D.CORE_MAX then c.core[i] = key end end
 end
 
 -- How a core splits: attack, block, ability
@@ -1035,7 +1037,7 @@ function D.Bring(key)
     for i, k in ipairs(mine.bring) do
         if k == key then table.remove(mine.bring, i); return false end
     end
-    if not mine.owned[key] or #mine.bring >= D.BRING then return false end
+    if not D.Owns(key) or #mine.bring >= D.BRING then return false end
     mine.bring[#mine.bring + 1] = key
     return true
 end
