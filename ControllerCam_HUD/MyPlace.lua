@@ -33,7 +33,7 @@ local P = {
 ns.MyPlace = P
 
 -- The games a favourite may be, in the HUD's order (their names are the Games page's)
-P.GAMES = { "duel", "poker", "blackjack", "flight", "fish" }
+P.GAMES = { "duel", "poker", "blackjack", "dice", "flight", "fish" }
 P.IS_GAME = {}
 for _, g in ipairs(P.GAMES) do P.IS_GAME[g] = true end
 

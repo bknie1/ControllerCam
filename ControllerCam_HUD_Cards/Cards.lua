@@ -14,12 +14,13 @@ local L = ns.L
 local K = {}
 ns.Cards = K
 
--- The module's own pictures (docs/make_tinderbox_art.py draws them)
+-- The module's own pictures (docs/make_tinderbox_art.py draws them; the dice and their cup, docs/make_dice_art.py)
 K.MEDIA = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\"
 K.ART = { face = K.MEDIA .. "card_face", frame = K.MEDIA .. "card_frame", back = K.MEDIA .. "card_back",
           gem = K.MEDIA .. "gem", leather = K.MEDIA .. "leather", wood = K.MEDIA .. "wood",
           slash = K.MEDIA .. "slash", burst = K.MEDIA .. "burst", hourglass = K.MEDIA .. "hourglass",
-          felt = K.MEDIA .. "felt" }
+          felt = K.MEDIA .. "felt", cup = K.MEDIA .. "cup" }
+for face = 1, 6 do K.ART["die" .. face] = K.MEDIA .. "die" .. face end
 
 K.RANKS = "23456789TJQKA"
 K.SUITS = { "h", "a", "g", "s" }

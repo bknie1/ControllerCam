@@ -1,9 +1,9 @@
 -- ControllerCam HUD: the Field Guide's Games page (ns.GuidePages.games): the games the HUD plays, your scores in
 -- each, and the players around you whose HUD yours has heard. Until the games have a better home, this is the way
--- in with the controller: A on a game opens it (Tinderbox, poker, Blackjack); A on a player asks their HUD to
+-- in with the controller: A on a game opens it (Tinderbox, poker, Blackjack, Liar's Dice); A on a player asks their HUD to
 -- answer, and the answer shows in chat; A on "Ask who is around" asks every HUD that can hear you (your group,
 -- your guild, players near you). X shows everything, the games, or the players.
--- The scores are read from what is saved (Tinderbox's record and collection, your Blackjack chips, your flight
+-- The scores are read from what is saved (Tinderbox's record and collection, your Blackjack and Liar's Dice chips, your flight
 -- game runs and your guildmates', the guild's fishing records), so they show even with that game's module off.
 -- The players: first your own, MyPlace (MyPlace.lua): what other HUDs are told of you, and A opens its choices
 -- below it (share it or not, your favourite games, which of your characters are linked). Then every other HUD heard
@@ -34,6 +34,7 @@ G.GAMES = {
     { key = "duel", command = "duel", icon = "Interface\\Icons\\INV_Sword_04", name = L["Tinderbox"] },
     { key = "poker", command = "poker", icon = "Interface\\Icons\\INV_Misc_Coin_04", name = L["Poker"] },
     { key = "blackjack", command = "blackjack", icon = "Interface\\Icons\\INV_Misc_Coin_02", name = L["Blackjack"] },
+    { key = "dice", command = "dice", icon = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\die5", name = L["Liar's Dice"] },
     { key = "flight", icon = "Interface\\Icons\\Ability_Mount_Wyvern_01", name = L["Flight game"] },
     { key = "fish", icon = "Interface\\Icons\\INV_Misc_Fish_02", name = L["Guild fishing board"] },
 }
@@ -80,6 +81,10 @@ local function Sub(g)
         local debt = ns.MyPlace.HouseDebt(b)
         if debt > 0 then return L["Chips %d, debt to the house %d"]:format(tonumber(b.chips) or 0, debt) end
         return L["Chips %d, no debt to the house"]:format(tonumber(b.chips) or 0)
+    elseif g.key == "dice" then
+        local d = Db("liarsDice")
+        if not (d and tonumber(d.games) and d.games > 0) then return L["Against goblins, or your party"] end
+        return L["Chips %d, games won %d of %d"]:format(tonumber(d.chips) or 0, tonumber(d.won) or 0, d.games)
     elseif g.key == "flight" then
         local best = (Db("flightGameBoard") or {})[1]
         if not best then return L["Not played yet"] end
@@ -139,7 +144,7 @@ local function GameFacts(g)
         if b and tonumber(b.matches) and b.matches > 0 then
             lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
         end
-        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match."]
+        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table."]
         local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
         if Bj and Bj.FEATS then
             local feats = b and type(b.feats) == "table" and b.feats or {}
@@ -151,6 +156,15 @@ local function GameFacts(g)
                 lines[#lines + 1] = feats[f.key] and ("|cffffd24d" .. line .. "|r") or Muted(line)
             end
         end
+    elseif g.key == "dice" then
+        local d = Db("liarsDice")
+        if d and tonumber(d.games) and d.games > 0 then
+            lines[#lines + 1] = L["Chips %d (the most you held: %d). Games won %d of %d."]:format(tonumber(d.chips) or 0,
+                tonumber(d.most) or 0, tonumber(d.won) or 0, d.games)
+        else
+            lines[#lines + 1] = L["Not played yet."]
+        end
+        lines[#lines + 1] = L["Five dice under a cup each, ones wild, for chips, never gold: against 1 to 4 goblins, or at your party's table."]
     elseif g.key == "flight" then
         local mine, theirs = Db("flightGameBoard") or {}, Db("flightGameGuild") or {}
         if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. The flight game plays on a flight."] end
@@ -182,6 +196,7 @@ local LORE = {
     duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
     poker = L["A opens it. Play against NPC players, or open a table for your party."],
     blackjack = L["A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards."],
+    dice = L["A opens it. Play against goblins, or open a table for your party."],
     flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
     fish = L["Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest."],
 }

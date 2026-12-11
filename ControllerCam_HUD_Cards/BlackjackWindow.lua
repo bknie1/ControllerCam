@@ -267,6 +267,9 @@ function W:Refresh()
     elseif h.phase == "done" then
         said = B.Said(h)
     end
+    local P = B.party
+    local word = P and P.Active() and P.Said()                              -- (at a party's table: whose turn, the bets)
+    if word then said = word end
     local feats = ""
     for _, f in ipairs(h and h.phase == "done" and h.feats or {}) do
         feats = feats .. "\n" .. U.GOLD .. L["Achievement: %s"]:format(f.name) .. "|r"
@@ -291,7 +294,7 @@ function W:Refresh()
 
     -- a bet down; the end of a hand across the felt
     if U.Changed(W, "bet", h) then U.Sound("chips") end                     -- (a new hand)
-    if ended then
+    if ended and not h.watching then                                        -- (a hand you sat out: nothing across the felt)
         local net = (h.paid or 0) - h.bet
         Hush()
         if h.feats or h.over == "won" then                                   -- (the gold ring of a great moment)
@@ -358,8 +361,9 @@ function W:Toggle()
 end
 
 B.Refresh = function() W:Refresh() end
+B.Shown = function() return frame ~= nil and frame:IsShown() end
 
 function ControllerCamHUD_Blackjack() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_BLACKJACK = L["Blackjack"]
 ns.RegisterCommand("blackjack", function() W:Toggle() end, "/cchud blackjack",
-    "open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept")
+    "open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept")

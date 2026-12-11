@@ -1,13 +1,15 @@
 -- ControllerCam HUD: the look every table game shares (ns.TableUI): the window and its title, the felt, the band of
 -- chips or score above the foot, the line of buttons at the foot, the cards' sizes, the way a card is dealt and
--- turned over, the banner at the end of a hand or a match, and the game's own sounds.
+-- turned over, dice and the cup they lie under, the banner at the end of a hand or a match, and the game's own
+-- sounds.
 --
--- THE RULE: Tinderbox, poker and Blackjack (and every table game to come) are drawn from here. Any change to
+-- THE RULE: Tinderbox, poker, Blackjack and Liar's Dice (and every table game to come) are drawn from here. Any change to
 -- how one table game looks, moves or sounds is made here, so it lands on all of them at once. A window file only
 -- says where its own things go and what they say; never its own colours, sizes, fonts, animations or sounds.
 --
 -- Animations are played by the window itself, every frame (no animation groups: the same on every client):
--- a card dealt drops in and fades up, a card turned over flashes, a banner fades in, holds and fades out.
+-- a card dealt drops in and fades up, a card turned over flashes, a banner fades in, holds and fades out; a cup
+-- lifted rises and fades, a die lost reddens, drops and fades.
 -- Sounds are the game's own sound kits (nothing shipped), as sound effects at the game's volume for those, and
 -- only while "Card games: sounds" is on (ns.db.cardSound).
 
@@ -53,6 +55,12 @@ U.DEAL_STEP = 0.06                       -- one card after another
 U.GLIDE = 13                             -- how fast a gliding card reaches its new place and size (ns.Approach)
 U.FLIP = 0.3                             -- the flash of a card turned over
 U.BANNER_IN, U.BANNER_HOLD, U.BANNER_OUT = 0.2, 2.2, 0.6
+U.LIFT, U.LIFT_RISE = 0.4, 0.7           -- a cup lifted: seconds, and how far up (of its own height)
+U.LOSE = 0.8                             -- seconds a die lost takes to leave
+-- When the cups lift (Liar's Dice): one cup after another, then the dice that count light one by one, then a
+-- breath before the verdict
+U.REVEAL = { cup = 0.3, count = 0.28, pause = 0.6 }
+U.UNLIT = 0.45                           -- a die that does not count, while the ones that do are lit
 
 -- The game's own sounds: for each moment the first of these kits the client has (by name in SOUNDKIT, else
 -- its number). The same sound no sooner again than U.SOUND_GAP (a deal of five cards is one rustle, not five).
@@ -64,6 +72,9 @@ U.SOUNDS = {
     turn = { "IG_CHARACTER_INFO_TAB", 841 },                -- your turn, at a party's table
     win = { "IG_QUEST_LIST_COMPLETE", 878 },
     lose = { "IG_QUEST_LOG_ABANDON_QUEST", 846 },
+    roll = { "IG_BACKPACK_OPEN", 862 },                     -- dice under a cup
+    bid = { "IG_MAINMENU_OPTION_CHECKBOX_ON", 856 },        -- a bid; a die that counts
+    call = { "MAP_PING", 3175 },                            -- "Liar!": every cup lifts
 }
 U.SOUND_GAP = 0.12
 
@@ -398,13 +409,14 @@ end
 U.LEATHER = 10          -- how far the leather reaches past the body
 U.SEAM = 16             -- its stitched seam, in from the body's edge: a game keeps its things inside it
 
--- A panel on the felt (a seat): darker, with a gold line along its foot that lights while it is that seat's turn
-function U.Panel(parent, w, h)
+-- A panel on the felt (a seat): darker, with a gold line along its foot that lights while it is that seat's turn.
+-- On a leather table (leather: true) it is a darker patch of the leather
+function U.Panel(parent, w, h, leather)
     local s = CreateFrame("Frame", nil, parent)
     s:SetSize(w, h)
     s.bg = s:CreateTexture(nil, "BACKGROUND")
     s.bg:SetAllPoints(s)
-    s.bg:SetColorTexture(0.02, 0.08, 0.05, 0.9)
+    if leather then s.bg:SetColorTexture(0.08, 0.04, 0.02, 0.5) else s.bg:SetColorTexture(0.02, 0.08, 0.05, 0.9) end
     s.turn = s:CreateTexture(nil, "BORDER")
     s.turn:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT")
     s.turn:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT")
@@ -544,7 +556,7 @@ local function Flash(c)
     c.flash:Show()
 end
 
-local function Moved(c, ident, delay)
+local function Moved(c, ident, delay, sound)
     local was = c.was
     c.was = ident
     local frame = c.table
@@ -556,7 +568,7 @@ local function Moved(c, ident, delay)
         c:SetAlpha(0)
         Apply(c, from[2], from[1])
         frame.moving[c] = true
-        U.Sound("deal")
+        U.Sound(sound or "deal")
     elseif was == "back" and ident and ident ~= "back" then
         c.move = { kind = "flip", t = 0, drop = 0 }
         Flash(c)
@@ -577,6 +589,132 @@ function U.PaintPlay(frame, c, info, back, delay)
     c.table = frame
     K.PaintPlay(c, info, back)
     Moved(c, (info and ((info.name or "?") .. "/" .. tostring(info.cost))) or (back and "back") or nil, delay)
+end
+
+---------------------------------------------------------------------------
+-- Dice, and the cup they lie under (Liar's Dice). A die is a bone die seen from above (K.ART.die1 to die6: the one
+-- is the wild face, a single red pip in a gilt ring), with a soft shadow under it. U.Die(parent, size), placed by
+-- U.Place, then U.PaintDie(frame, die, face, lit, lost): its face (nil: none); lit, with a gold light round it (a
+-- die that counts, as the cups lift); lost, it reddens, drops and fades (once, as it is first painted so).
+-- A die painted where there was none drops in, as a card dealt does.
+-- A cup hides a player's dice: U.Cup(parent, size), then U.PaintCup(frame, cup, count, lifted): how many dice are
+-- under it, written on it (nil: no cup); lifted, it rises and fades (once), and set down again it drops back in.
+---------------------------------------------------------------------------
+function U.Die(parent, size)
+    local d = CreateFrame("Frame", nil, parent)
+    d.glow = d:CreateTexture(nil, "BACKGROUND", nil, -2)
+    d.glow:SetTexture(ns.media.soft)
+    d.glow:SetVertexColor(U.COLOURS.gold[1], U.COLOURS.gold[2], U.COLOURS.gold[3], 0.95)
+    d.glow:Hide()
+    d.shade = d:CreateTexture(nil, "BACKGROUND", nil, -1)
+    d.shade:SetTexture(ns.media.soft)
+    d.shade:SetVertexColor(0, 0, 0, 0.5)
+    d.face = d:CreateTexture(nil, "ARTWORK")
+    d.face:SetAllPoints(d)
+    U.SizeDie(d, size)
+    d:Hide()
+    return d
+end
+
+function U.SizeDie(d, size)
+    size = math.floor(size)
+    d:SetSize(size, size)
+    d.w, d.h = size, size
+    local s, g = math.max(2, math.floor(size * 0.08)), math.max(4, math.floor(size * 0.3))
+    d.shade:ClearAllPoints()
+    d.shade:SetPoint("TOPLEFT", d, "TOPLEFT", -s, s * 0.5)
+    d.shade:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", s * 1.5, -s * 1.5)
+    d.glow:ClearAllPoints()
+    d.glow:SetPoint("TOPLEFT", d, "TOPLEFT", -g, g)
+    d.glow:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", g, -g)
+end
+
+-- Something leaving the table by itself (a cup lifted, a die lost): moving, or gone at once where it cannot move
+local function Leave(c, kind)
+    local frame = c.table
+    c.was = nil
+    if frame and frame:IsShown() and c:IsShown() and not ns.Calm() then
+        c.move = { kind = kind, t = 0, drop = 0 }
+        frame.moving[c] = true
+    else
+        c.move = nil
+        c:Hide()
+    end
+end
+
+function U.PaintDie(frame, d, face, lit, lost, delay)
+    d.table = frame
+    face = tonumber(face)
+    local art = face and K.ART["die" .. face]
+    if not art then
+        if d.move then d.move = nil; d:SetAlpha(d.rest or 1); Apply(d, 0, 0) end
+        d.pips, d.lost = nil, nil
+        d.glow:Hide()
+        d:Hide()
+        return Moved(d, nil)
+    end
+    if d.pips ~= face then
+        d.face:SetTexture(art)
+        d.pips = face
+    end
+    if lit then d.glow:Show() else d.glow:Hide() end
+    if lost then
+        if not d.lost then
+            d.lost = true
+            d.face:SetVertexColor(1, 0.5, 0.45)
+            Leave(d, "lose")
+        end
+        return
+    end
+    d.lost = nil
+    d.face:SetVertexColor(1, 1, 1)
+    d:Show()
+    Moved(d, "die", delay, "roll")
+end
+
+function U.Cup(parent, size)
+    local c = CreateFrame("Frame", nil, parent)
+    c.shade = c:CreateTexture(nil, "BACKGROUND", nil, -1)
+    c.shade:SetTexture(ns.media.soft)
+    c.shade:SetVertexColor(0, 0, 0, 0.55)
+    c.art = c:CreateTexture(nil, "ARTWORK")
+    c.art:SetAllPoints(c)
+    c.art:SetTexture(K.ART.cup)
+    c.count = U.Text(c, "name", "CENTER")
+    c.count:SetPoint("CENTER", c, "CENTER", 0, 0)
+    U.SizeCup(c, size)
+    c:Hide()
+    return c
+end
+
+function U.SizeCup(c, size)
+    size = math.floor(size)
+    c:SetSize(size, size)
+    c.w, c.h = size, size
+    c.shade:ClearAllPoints()
+    c.shade:SetPoint("TOPLEFT", c, "BOTTOMLEFT", size * 0.02, size * 0.22)
+    c.shade:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -size * 0.02, -size * 0.06)
+end
+
+function U.PaintCup(frame, c, count, lifted, delay)
+    c.table = frame
+    if not count then
+        if c.move then c.move = nil; c:SetAlpha(c.rest or 1); Apply(c, 0, 0) end
+        c.lifted = nil
+        c:Hide()
+        return Moved(c, nil)
+    end
+    c.count:SetText(count > 0 and tostring(count) or "")
+    if lifted then
+        if not c.lifted then
+            c.lifted = true
+            Leave(c, "lift")
+        end
+        return
+    end
+    c.lifted = nil
+    c:Show()
+    Moved(c, "cup", delay, "roll")
 end
 
 -- One frame of every card still moving, and of the banner
@@ -601,6 +739,19 @@ function U.Step(frame, dt)
                     if c.flash then c.flash:Hide() end
                     c.move = nil
                     frame.moving[c] = nil
+                end
+            elseif m.kind == "lift" or m.kind == "lose" then        -- (a cup lifted rises; a die lost drops)
+                local lift = m.kind == "lift"
+                local p = math.max(0, math.min(1, m.t / (lift and U.LIFT or U.LOSE)))
+                m.drop = lift and (U.LIFT_RISE * (c.h or 0) * (1 - (1 - p) * (1 - p))) or (-U.DEAL_DROP * p * p)
+                c:SetAlpha((c.rest or 1) * (1 - p))
+                Apply(c, m.drop, 0)
+                if p >= 1 then
+                    c.move = nil
+                    frame.moving[c] = nil
+                    c:Hide()
+                    c:SetAlpha(c.rest or 1)
+                    Apply(c, 0, 0)
                 end
             end
         end
@@ -639,6 +790,7 @@ end
 -- Everything at rest at once (the window closed while cards were moving)
 function U.Settle(frame)
     for c in pairs(frame.moving or {}) do
+        if c.move and (c.move.kind == "lift" or c.move.kind == "lose") then c:Hide() end
         c.move = nil
         if c.flash then c.flash:Hide() end
         c:SetAlpha(c.rest or 1)

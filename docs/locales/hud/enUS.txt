@@ -1419,6 +1419,15 @@ Loses
 Bust
 Blackjack: the count and the book
 at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
+%s opened a Blackjack table for your party. Open Blackjack (/cchud blackjack) to sit down.
+Your turn at the Blackjack table.
+The cards of shoe %d do not match the table's sealed numbers: the dealer's HUD changed them.
+Sitting down…
+%s plays their hand.
+You are out of chips: you watch the rest of this match.
+Your bet is down. Waiting for the others.
+Set your bet with the d-pad, then A puts it down.
+You sat this hand out.
 Blackjack
 A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
 Out
@@ -1437,7 +1446,11 @@ You broke the house!
 The house wins the match
 You lose %d
 A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept
+open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept
+Bid %s
+%s's table
+Your bid
+How many
 Strike
 Guard
 Wolf Pack
@@ -1743,6 +1756,12 @@ A trap, face down
 block fades (%d)
 poison -%d
 four totems: +%d energy
+Embers unlock your class cards, one after another.
+Next one in %d.
+Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.
++%d Embers
+next class card in %d
+New card: %s
 Join a party to play a friend.
 Press %s to play the Target Dummy.
 %s to open one.
@@ -1758,10 +1777,7 @@ End turn: you take %d
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
-+%d Embers
-New card: %s
 Practice
-%s's table
 match %d, turn %d
 Deck: %d attack, %d block, %d ability.
 %d of %d cards in collection. Drafting %d of %d:
@@ -1777,7 +1793,6 @@ In deck x%d
 In deck
 In draft
 Embers %d
-next card in %d
 Continue
 Pick a card
 open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
@@ -2384,7 +2399,7 @@ Chips %d (the most you held: %d). Debt to the house: %d.
 Your faction pays the debt off while you stay away from the table: all of it in a month.
 Chips %d (the most you held: %d). No debt to the house.
 Matches won: %d of %d.
-Against the goblin house, for chips, never gold: break its bank to win the match.
+Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table.
 Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
@@ -3121,7 +3136,6 @@ Put: %s
 %d shares at %s, %d bells left
 no data
 Confirm: %s
-How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
 Houses
@@ -3197,7 +3211,6 @@ your bid
 Buyout in all
 Highest bid
 Cheapest other seller
-Your bid
 Highest bidder
 someone else
 It sold. The money comes to your mailbox, less the house's cut; nothing to do here.
@@ -3234,7 +3247,6 @@ Suggested: %s (%s).
 See its auctions
 Buy %d for %s
 Buy out for %s
-Bid %s
 Remove favourite
 Add favourite
 %s: no longer marked for the auction house

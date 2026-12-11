@@ -1419,6 +1419,15 @@ Perde
 Estourou
 Blackjack: a contagem e o manual
 na mesa de Blackjack, a contagem de cartas (o que saiu do sapato diz o que resta) com o que ela significa para sua aposta, e o que o manual diz na sua vez
+%s abriu uma mesa de Blackjack para o seu grupo. Abra o Blackjack (/cchud blackjack) para se sentar.
+Sua vez na mesa de Blackjack.
+As cartas do sapato %d não batem com os números selados da mesa: o HUD do carteador as mudou.
+Sentando…
+%s joga a própria mão.
+Suas fichas acabaram: você assiste ao resto desta partida.
+Sua aposta está na mesa. Esperando os outros.
+Ajuste a aposta com o direcional, depois A a coloca na mesa.
+Você ficou de fora desta mão.
 Blackjack
 Um goblin do cartel distribui e joga para te vencer. Quebre a banca da casa para vencer a partida; o blackjack paga 3 para 2.
 Fora
@@ -1437,7 +1446,11 @@ Você quebrou a banca!
 A casa vence a partida
 Você perde %d
 Empate
-abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você. O treinador ensina a contar cartas. Suas fichas ficam guardadas
+abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a contar cartas. Só ficam guardadas as fichas de quando você joga sozinho
+Lance de %s
+Mesa de %s
+Seu lance
+Quantas
 Golpe
 Guarda
 Matilha de lobos
@@ -1743,6 +1756,12 @@ Uma armadilha, virada para baixo
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
+As brasas liberam suas cartas de classe, uma após a outra.
+A próxima em %d.
+Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
++%d brasas
+próxima carta de classe em %d
+Carta nova: %s
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.
 %s para abrir uma.
@@ -1758,10 +1777,7 @@ Fim do turno: você leva %d
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
-+%d brasas
-Carta nova: %s
 Treino
-Mesa de %s
 partida %d, turno %d
 Baralho: %d de ataque, %d de bloqueio, %d de habilidade.
 %d de %d cartas na coleção. No draft: %d de %d:
@@ -1777,7 +1793,6 @@ No baralho x%d
 No baralho
 No draft
 Brasas %d
-próxima carta em %d
 Continuar
 Escolher carta
 abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
@@ -2384,7 +2399,7 @@ Fichas %d (o máximo que você teve: %d). Dívida com a banca: %d.
 Sua facção paga a dívida enquanto você fica longe da mesa: tudo em um mês.
 Fichas %d (o máximo que você teve: %d). Sem dívida com a banca.
 Partidas vencidas: %d de %d.
-Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida.
+Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida. Sozinho ou na mesa do seu grupo.
 Conquistas: %d de %d
 Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
 Suas: %d rodadas, %s
@@ -3121,7 +3136,6 @@ Put: %s
 %d ações a %s, restam %d sinos
 sem dados
 Confirmar: %s
-Quantas
 Tipo de operação
 Negociando %s: escolha o tipo de operação e quantas, depois confirme.
 Casas
@@ -3197,7 +3211,6 @@ seu lance
 Arremate no total
 Maior lance
 Outro vendedor mais barato
-Seu lance
 Maior lance de
 outra pessoa
 Vendeu. O dinheiro chega à sua caixa de correio, menos a taxa da casa; nada a fazer aqui.
@@ -3234,7 +3247,6 @@ Sugerido: %s (%s).
 Ver os leilões
 Comprar %d por %s
 Arrematar por %s
-Lance de %s
 Tirar favorito
 Pôr nos favoritos
 %s: não está mais marcado para a casa de leilões

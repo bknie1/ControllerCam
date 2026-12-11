@@ -1419,6 +1419,15 @@ Perde
 Sballato
 Blackjack: il conteggio e il manuale
 al tavolo di Blackjack, il conteggio delle carte (ciò che è uscito dal sabot dice ciò che resta) con ciò che significa per la tua puntata, e cosa dice il manuale al tuo turno
+%s ha aperto un tavolo di Blackjack per il tuo gruppo. Apri il Blackjack (/cchud blackjack) per sederti.
+Tocca a te al tavolo di Blackjack.
+Le carte del sabot %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+Ti stai sedendo…
+%s gioca la sua mano.
+Hai finito le fiche: guardi il resto di questa partita.
+La tua puntata è sul tavolo. Si aspettano gli altri.
+Imposta la puntata con la croce direzionale, poi A la mette sul tavolo.
+Hai saltato questa mano.
 Blackjack
 Un goblin del cartello distribuisce e gioca per batterti. Rompi il banco della casa per vincere la partita; il blackjack paga 3 a 2.
 Fuori
@@ -1437,7 +1446,11 @@ Hai rotto il banco!
 La casa vince la partita
 Perdi %d
 Pareggio
-apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG. L'allenatore insegna a contare le carte. Le tue fiche restano
+apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a contare le carte. Restano solo le fiche di quando giochi da solo
+Offri %s
+Tavolo di %s
+La tua offerta
+Quante
 Colpo
 Guardia
 Branco di lupi
@@ -1743,6 +1756,12 @@ Una trappola, coperta
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
+Le braci sbloccano le tue carte di classe, una dopo l'altra.
+La prossima tra %d.
+Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.
++%d braci
+prossima carta di classe tra %d
+Nuova carta: %s
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
 %s per aprirne uno.
@@ -1758,10 +1777,7 @@ Fine turno: subisci %d
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
-+%d braci
-Nuova carta: %s
 Allenamento
-Tavolo di %s
 partita %d, turno %d
 Mazzo: %d di attacco, %d di blocco, %d di abilità.
 %d carte su %d nella collezione. Nel draft: %d su %d:
@@ -1777,7 +1793,6 @@ Nel mazzo x%d
 Nel mazzo
 Nel draft
 Braci %d
-prossima carta tra %d
 Continua
 Scegli una carta
 apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
@@ -2384,7 +2399,7 @@ Fiche %d (il massimo che hai avuto: %d). Debito con il banco: %d.
 La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
 Fiche %d (il massimo che hai avuto: %d). Nessun debito con il banco.
 Partite vinte: %d su %d.
-Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita.
+Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita. Da solo o al tavolo del tuo gruppo.
 Imprese: %d su %d
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s
@@ -3121,7 +3136,6 @@ Put: %s
 %d azioni a %s, restano %d campanelle
 nessun dato
 Conferma: %s
-Quante
 Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
 Case
@@ -3197,7 +3211,6 @@ la tua offerta
 Compralo subito in tutto
 Offerta più alta
 Altro venditore più economico
-La tua offerta
 Miglior offerente
 qualcun altro
 Venduta. Il denaro arriva nella tua cassetta, meno la quota della casa d'aste; qui non c'è niente da fare.
@@ -3234,7 +3247,6 @@ Suggerito: %s (%s).
 Vedi le sue aste
 Compra %d per %s
 Compralo subito per %s
-Offri %s
 Togli preferito
 Aggiungi preferito
 %s: non più segnato per la casa d'aste

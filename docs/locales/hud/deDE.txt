@@ -1419,6 +1419,15 @@ Verliert
 Über 21
 Blackjack: Zählwert und Buch
 am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
+%s hat einen Blackjack-Tisch für deine Gruppe eröffnet. Öffne Blackjack (/cchud blackjack), um dich hinzusetzen.
+Du bist am Blackjack-Tisch an der Reihe.
+Die Karten von Schlitten %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+Du setzt dich…
+%s spielt die eigene Hand.
+Du hast keine Chips mehr: Den Rest dieser Partie schaust du zu.
+Dein Einsatz liegt. Warte auf die anderen.
+Stelle deinen Einsatz mit dem Steuerkreuz ein, dann setzt A ihn.
+Diese Hand hast du ausgesetzt.
 Blackjack
 Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
 Raus
@@ -1437,7 +1446,11 @@ Du hast die Bank gesprengt!
 Das Haus gewinnt die Partie
 Du verlierst %d
 Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu. Der Trainer bringt dir das Kartenzählen bei. Deine Chips bleiben erhalten
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir das Kartenzählen bei. Nur deine Chips allein bleiben erhalten
+%s bieten
+Tisch von %s
+Dein Gebot
+Wie viele
 Schlag
 Abwehr
 Wolfsrudel
@@ -1743,6 +1756,12 @@ Eine Falle, verdeckt
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
+Glut schaltet deine Klassenkarten frei, eine nach der anderen.
+Die nächste in %d.
+Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
++%d Glut
+nächste Klassenkarte in %d
+Neue Karte: %s
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.
 %s öffnet einen.
@@ -1758,10 +1777,7 @@ Zug beenden: du nimmst %d
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
-+%d Glut
-Neue Karte: %s
 Übung
-Tisch von %s
 Partie %d, Zug %d
 Deck: %d Angriff, %d Block, %d Fähigkeit.
 %d von %d Karten in der Sammlung. Im Draft: %d von %d:
@@ -1777,7 +1793,6 @@ Im Deck x%d
 Im Deck
 Im Draft
 Glut %d
-nächste Karte in %d
 Weiter
 Karte wählen
 Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
@@ -2384,7 +2399,7 @@ Chips %d (am meisten: %d). Schulden beim Haus: %d.
 Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
 Chips %d (am meisten: %d). Keine Schulden beim Haus.
 Gewonnene Partien: %d von %d.
-Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen.
+Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
 Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
@@ -3121,7 +3136,6 @@ Put: %s
 %d Anteile zu %s, noch %d Glocken
 keine Daten
 Bestätigen: %s
-Wie viele
 Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
 Häuser
@@ -3197,7 +3211,6 @@ dein Gebot
 Sofortkauf gesamt
 Höchstgebot
 Günstigster anderer Verkäufer
-Dein Gebot
 Höchstbietender
 jemand anderes
 Verkauft. Das Geld kommt in deinen Briefkasten, abzüglich des Anteils des Auktionshauses; hier ist nichts zu tun.
@@ -3234,7 +3247,6 @@ Vorschlag: %s (%s).
 Auktionen ansehen
 %d für %s kaufen
 Sofort kaufen für %s
-%s bieten
 Favorit entfernen
 Favorit hinzufügen
 %s: nicht mehr fürs Auktionshaus markiert

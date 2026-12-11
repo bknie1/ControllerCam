@@ -1419,6 +1419,15 @@ Pierde
 Se pasa
 Blackjack: la cuenta y el libro
 en la mesa de Blackjack, la cuenta de cartas (lo repartido del sabot dice lo que queda) con lo que significa para tu apuesta, y lo que dice el libro en tu turno
+%s ha abierto una mesa de Blackjack para tu grupo. Abre el Blackjack (/cchud blackjack) para sentarte.
+Te toca en la mesa de Blackjack.
+Las cartas del sabot %d no coinciden con los números sellados de la mesa: el HUD del crupier las cambió.
+Sentándote…
+%s juega su mano.
+Te has quedado sin fichas: miras el resto de esta partida.
+Tu apuesta está puesta. Esperando a los demás.
+Ajusta tu apuesta con la cruceta y A la pone.
+No jugaste esta mano.
 Blackjack
 Un goblin del Cártel Bonvapor reparte y juega para ganarte. Rompe la banca de la casa para ganar la partida; el blackjack paga 3 a 2.
 Fuera
@@ -1437,7 +1446,11 @@ Tu apuesta: %d
 La casa gana la partida
 Pierdes %d
 Empate
-abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo. El entrenador enseña a contar cartas. Tus fichas se guardan
+abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador enseña a contar cartas. Solo se guardan tus fichas de cuando juegas solo
+Pujar %s
+Mesa de %s
+Tu puja
+Cuántas
 Golpe
 Guardia
 Manada de lobos
@@ -1743,6 +1756,12 @@ Una trampa, boca abajo
 el bloqueo se pierde (%d)
 veneno -%d
 cuatro tótems: +%d energía
+Las brasas desbloquean tus cartas de clase, una tras otra.
+La próxima en %d.
+Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.
++%d brasas
+próxima carta de clase en %d
+Carta nueva: %s
 Únete a un grupo para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.
 %s para abrir una.
@@ -1758,10 +1777,7 @@ Fin del turno: recibes %d
 La partida termina en empate.
 %s gana: %s se rindió.
 %s gana la partida.
-+%d brasas
-Carta nueva: %s
 Práctica
-Mesa de %s
 partida %d, turno %d
 Mazo: %d de ataque, %d de bloqueo, %d de habilidad.
 %d de %d cartas en la colección. En el draft: %d de %d:
@@ -1777,7 +1793,6 @@ En el mazo x%d
 En el mazo
 En el draft
 Brasas %d
-próxima carta en %d
 Continuar
 Elegir carta
 abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez cartas y las que eligió en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
@@ -2384,7 +2399,7 @@ Fichas %d (lo máximo que tuviste: %d). Deuda con la banca: %d.
 Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.
 Fichas %d (lo máximo que tuviste: %d). Sin deuda con la banca.
 Partidas ganadas: %d de %d.
-Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida.
+Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida. Solo o en la mesa de tu grupo.
 Logros: %d de %d
 Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
 Tuya: %d rondas, %s
@@ -3121,7 +3136,6 @@ Put: %s
 %d acciones a %s, quedan %d campanas
 sin datos
 Confirmar: %s
-Cuántas
 Tipo de operación
 Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
 Casas
@@ -3197,7 +3211,6 @@ tu puja
 Compra inmediata en total
 Puja más alta
 Otro vendedor más barato
-Tu puja
 Mejor postor
 otra persona
 Se vendió. El dinero llega a tu buzón, menos la comisión de la casa; aquí no hay nada que hacer.
@@ -3234,7 +3247,6 @@ Sugerido: %s (%s).
 Ver sus subastas
 Comprar %d por %s
 Comprar ya por %s
-Pujar %s
 Quitar favorito
 Añadir favorito
 %s: ya no está marcado para la casa de subastas

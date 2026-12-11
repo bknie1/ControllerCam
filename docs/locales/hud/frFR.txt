@@ -1419,6 +1419,15 @@ Perd
 Sauté
 Blackjack : le compte et le manuel
 à la table de Blackjack, le compte des cartes (ce qui est sorti du sabot dit ce qui reste) avec ce qu'il signifie pour ta mise, et ce que dit le manuel à ton tour
+%s a ouvert une table de Blackjack pour ton groupe. Ouvre le Blackjack (/cchud blackjack) pour t'asseoir.
+C'est ton tour à la table de Blackjack.
+Les cartes du sabot %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+Tu t'assieds…
+%s joue sa main.
+Tu n'as plus de jetons : tu regardes la fin de cette partie.
+Ta mise est posée. On attend les autres.
+Règle ta mise avec la croix directionnelle, puis A la pose.
+Tu n'as pas joué cette main.
 Blackjack
 Un gobelin du cartel Gentepression distribue et joue pour te battre. Ruine la banque de la maison pour gagner la partie ; le blackjack paie 3 contre 2.
 Éliminé
@@ -1437,7 +1446,11 @@ Tu as ruiné la maison !
 La maison gagne la partie
 Tu perds %d
 Égalité
-ouvrir ou fermer le Blackjack contre la maison, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et le blackjack paie 3 contre 2. Ruine la banque de la maison pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi. Le coach t'apprend à compter les cartes. Tes jetons sont conservés
+ouvrir ou fermer le Blackjack contre la maison, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et le blackjack paie 3 contre 2. Ruine la banque de la maison pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à compter les cartes. Seuls tes jetons en solo sont conservés
+Enchérir %s
+Table de %s
+Votre offre
+Combien
 Frappe
 Garde
 Meute de loups
@@ -1743,6 +1756,12 @@ Un piège, face cachée
 le blocage disparaît (%d)
 poison -%d
 quatre totems : +%d énergie
+Les braises débloquent tes cartes de classe, l'une après l'autre.
+La prochaine dans %d.
+Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.
++%d braises
+prochaine carte de classe dans %d
+Nouvelle carte : %s
 Rejoins un groupe pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.
 %s pour en ouvrir une.
@@ -1758,10 +1777,7 @@ Fin du tour : tu prends %d
 La partie se termine à égalité.
 %s gagne : %s a abandonné.
 %s gagne la partie.
-+%d braises
-Nouvelle carte : %s
 Entraînement
-Table de %s
 partie %d, tour %d
 Deck : %d d'attaque, %d de blocage, %d de capacité.
 %d cartes sur %d dans la collection. Draft : %d sur %d :
@@ -1777,7 +1793,6 @@ Dans le deck x%d
 Dans le deck
 Au draft
 Braises %d
-prochaine carte dans %d
 Continuer
 Choisir une carte
 ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Joue contre le Mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
@@ -2384,7 +2399,7 @@ Jetons %d (le plus que tu as eu : %d). Dette envers la banque : %d.
 Ta faction rembourse la dette tant que tu restes loin de la table : tout en un mois.
 Jetons %d (le plus que tu as eu : %d). Aucune dette envers la banque.
 Parties gagnées : %d sur %d.
-Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour gagner la partie.
+Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour gagner la partie. Seul, ou à la table de ton groupe.
 Hauts faits : %d sur %d
 Pas encore de parties. Le jeu de vol se joue pendant un vol.
 Les tiennes : %d manches, %s
@@ -3121,7 +3136,6 @@ Put : %s
 %d parts à %s, encore %d cloches
 aucune donnée
 Confirmer : %s
-Combien
 Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
 Maisons
@@ -3197,7 +3211,6 @@ votre offre
 Achat immédiat au total
 Offre la plus haute
 Autre vendeur le moins cher
-Votre offre
 Meilleur enchérisseur
 quelqu'un d'autre
 Vendu. L'argent arrive dans votre boîte aux lettres, moins la part de l'hôtel ; rien à faire ici.
@@ -3234,7 +3247,6 @@ Suggéré : %s (%s).
 Voir ses enchères
 Acheter %d pour %s
 Acheter pour %s
-Enchérir %s
 Retirer des favoris
 Ajouter aux favoris
 %s: n'est plus marqué pour l'hôtel des ventes
