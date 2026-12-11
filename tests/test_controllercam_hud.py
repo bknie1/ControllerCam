@@ -42808,7 +42808,18 @@ class GuideGames(unittest.TestCase):
             self.assertIn(name, names)
         subs = {r.name: r.sub for r in W.list.values()}
         self.assertEqual(subs["Tinderbox"], "Won 1, lost 1")
-        self.assertEqual(subs["Blackjack"], "Chips 140, hands won 4 of 6")
+        self.assertEqual(subs["Blackjack"], "Chips 140, debt to the house 860")  # (not hands won: what you owe)
+        self.choose(W, "Blackjack")
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("Chips 140 (the most you held: 160). Debt to the house: 860.", facts)
+        self.assertIn("Your faction pays the debt off while you stay away from the table: all of it in a month.", facts)
+        e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 1200")          # ahead of the house: nothing owed
+        W.Refresh(W)
+        self.assertEqual({r.name: r.sub for r in W.list.values()}["Blackjack"], "Chips 1200, no debt to the house")
+        self.assertIn("Chips 1200 (the most you held: 160). No debt to the house.", plain(W.frame.facts.text))
+        self.assertNotIn("Your faction pays", plain(W.frame.facts.text))
+        e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 140")
         self.assertEqual(subs["Flight game"], "Your best: 7 rounds")
         self.choose(W, "Tinderbox")
         W.Refresh(W)
@@ -42922,7 +42933,8 @@ class GuideGames(unittest.TestCase):
         facts = plain(W.frame.facts.text)
         self.assertIn("What other players' HUDs hear of Remy:", facts)
         self.assertIn("Tinderbox: won 2, lost 1.", facts)
-        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", facts)
+        self.assertIn("Blackjack: the most chips held 160, debt to the house 860.", facts)
+        self.assertNotIn("hands won", facts)
         self.assertIn("No favourite games picked.", facts)
         self.assertIn("Edit", plain(W.frame.hint.text))
         W.Pad(W, "PAD1")                                                       # A: your choices open below it
@@ -42944,8 +42956,23 @@ class GuideGames(unittest.TestCase):
         facts = plain(K.frame.facts.text)
         self.assertIn("Their MyPlace, as their HUD tells it:", facts)
         self.assertIn("Favourite games: Blackjack.", facts)
-        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", facts)
+        self.assertIn("Blackjack: the most chips held 160, debt to the house 860.", facts)   # a friend sees it
+        self.assertIn("b:160+4+6,o:860", remy.ns.MyPlace.Shared())             # (its own part on the wire)
         self.assertIn("Their HUD says it is version", facts)
+        # a HUD from before the debt was kept says none: its hands won, as before; nothing owed: said so
+        P = kel.ns.MyPlace
+        old = P.Read("b:160+4+6")
+        self.assertIsNone(old.debt)
+        self.assertEqual((P.Read("b:160+4+6,o:0").debt, P.Read("o:99999999,b:1+1+1").debt), (0, P.MAX_SCORE))
+        self.assertIsNone(P.Read("b:160+4+6,o:-5").debt)
+        kel.ns.Comm.peers["Remy"].profile = old
+        K.Refresh(K)
+        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", plain(K.frame.facts.text))
+        kel.ns.Comm.peers["Remy"].profile = P.Read("b:160+4+6,o:0")
+        K.Refresh(K)
+        self.assertIn("Blackjack: the most chips held 160, no debt to the house.", plain(K.frame.facts.text))
+        kel.ns.Comm.peers["Remy"].profile = theirs
+        K.Refresh(K)
         self.assertNotIn("MyPlace: Remy", self.names(K))                       # (Kel's own row is Kel's)
         self.assertIn("MyPlace: Kel", self.names(K))
         # sharing off: only that you have the HUD
@@ -43938,6 +43965,92 @@ class SoloTableGames(unittest.TestCase):
         self.assertFalse(B.Coin())
         self.assertEqual(e.errors(), [])
 
+    def test_blackjack_your_debt_to_the_house_is_your_record_and_your_faction_pays_it_off_while_you_are_away(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
+        e.lua.execute("""
+            NOW = 1000000
+            time = function() return NOW end
+            UnitFactionGroup = function() return "Horde", "Horde" end
+        """)
+        day = lambda n: e.lua.execute("NOW = NOW + %d * 86400" % n)
+        self.stack(e, ["Th", "9a", "8g", "Ts"])                                    # 18 against 19
+        e.cmd("blackjack")
+        B, W, P = e.ns.Blackjack, e.ns.BlackjackWindow, e.ns.MyPlace
+        db = lambda: e.lua.eval("ControllerCamHUD.ns.db.blackjack")
+        self.assertEqual(P.HOUSE_STACK, B.STACK)
+        self.assertEqual((B.Debt(), W.frame.chips.text), (0, "1000 chips"))        # the first stack: nothing owed yet
+        self.press(e, W, "PAD1")
+        self.assertEqual((B.Debt(), W.frame.chips.text), (0, "950 chips"))         # a bet on the table is not a debt
+        self.press(e, W, "PAD3")
+        e.update(3, 0.5)
+        self.assertEqual(W.frame.said.text, "The house wins. You lose 50.")
+        self.assertEqual(B.Debt(), 50)                                             # lost: owed
+        self.assertEqual(plain(W.frame.chips.text), "950 chips   Debt: 50")
+        self.assertIn("debt 50 of 1000 lent", B.Describe())
+        self.stack(e, ["Th", "9a", "Kg", "8s"])                                    # 20 against 17: won back
+        self.press(e, W, "PAD1")
+        self.assertEqual(B.Debt(), 50)                                             # (the same while the hand is on)
+        self.press(e, W, "PAD3")
+        e.update(3, 0.5)
+        self.assertEqual((B.Chips(), B.Debt(), W.frame.chips.text), (1000, 0, "1000 chips"))
+        self.stack(e, ["Th", "9a", "Kg", "8s"])                                    # ahead of the house: nothing owed
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        e.update(3, 0.5)
+        self.assertEqual((B.Chips(), B.Debt()), (1050, 0))
+        # out of chips: the new stack is the house's too
+        e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 4")
+        W.Refresh(W)
+        self.assertEqual(B.Debt(), 996)
+        self.press(e, W, "PAD1")                                                   # A: a new stack
+        self.assertEqual((B.Chips(), db().lent, B.Debt()), (1000, 1996, 996))
+        self.assertEqual(plain(W.frame.chips.text), "1000 chips   Debt: 996")
+        self.assertEqual(P.Scores().blackjack.debt, 996)
+        self.assertIn("o:996", P.Shared())
+        # a day at the table: nothing paid. Ten days away: a third of it, said once
+        self.press(e, W, "PAD2")
+        day(1)
+        self.assertEqual(P.HouseDebt(db()), 996 - 34)                              # (as the Field Guide reads it)
+        e.lua.execute("NOW = NOW - 86400 + 3600")
+        self.assertEqual(P.HouseDebt(db()), 996)                                   # an hour: nothing
+        day(10)
+        self.assertEqual(P.HouseDebt(db()), 664)                                   # worked out before it is written
+        self.assertEqual(db().lent, 1996)
+        e.cmd("blackjack")                                                         # back at the table
+        self.assertEqual((db().lent, B.Debt()), (1664, 664))
+        self.assertIn("The Horde paid 332 of your debt to the house.", W.frame.said.text)
+        self.assertEqual(plain(W.frame.chips.text), "1000 chips   Debt: 664")
+        self.press(e, W, "PAD2"); e.cmd("blackjack")                               # opened again: not paid twice
+        self.assertEqual(B.Debt(), 664)
+        self.assertIn("The Horde paid 332", W.frame.said.text)
+        self.stack(e, ["Th", "9a", "Kg", "8s"])
+        self.press(e, W, "PAD1")                                                   # a deal: said no more
+        self.press(e, W, "PAD3")
+        e.update(3, 0.5)
+        self.assertNotIn("paid", W.frame.said.text)
+        self.assertEqual(B.Debt(), 614)
+        # a month away clears it, whatever is left; the Alliance pays for its own
+        self.press(e, W, "PAD2")
+        e.lua.execute('UnitFactionGroup = function() return "Alliance", "Alliance" end')
+        day(45)
+        self.assertEqual(P.HouseDebt(db()), 0)
+        e.cmd("blackjack")
+        self.assertEqual((B.Debt(), db().lent, B.Chips()), (0, 1050, 1050))
+        self.assertIn("The Alliance paid 614 of your debt to the house.", W.frame.said.text)
+        self.assertEqual(W.frame.chips.text, "1050 chips")
+        # no debt: nothing to pay, however long away; neither faction: friends pay
+        self.press(e, W, "PAD2")
+        day(90)
+        e.cmd("blackjack")
+        self.assertEqual(B.Relief(), 0)
+        e.lua.execute('UnitFactionGroup = function() return "Neutral", "Neutral" end')
+        B.relief = 20
+        self.assertEqual(B.ReliefSaid(), "Your friends paid 20 of your debt to the house.")
+        # a record from before the debt was kept was lent one stack
+        self.assertEqual(P.HouseDebt(e.lua.eval("{ chips = 140, hands = 6, won = 4, most = 160 }")), 860)
+        self.assertEqual(P.HouseDebt(e.lua.eval("{ chips = 3000 }")), 0)
+        self.assertEqual(P.HouseDebt(None), 0)
+        self.assertEqual(e.errors(), [])
+
     def test_blackjack_chips_never_go_under_nothing_whatever_is_pressed(self):
         e, B, W = self.blackjack(seed=11)
         B.WAIT = 0.05
@@ -43974,6 +44087,9 @@ class SoloTableGames(unittest.TestCase):
                     if B.hand.phase == "play" and B.Chips() < B.hand.hands[B.hand.turn].bet:
                         self.assertFalse(B.OnMove(move))
             self.assertGreaterEqual(B.Chips(), 0)
+            m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
+            self.assertTrue(0 <= B.Debt() <= m.lent)
+            self.assertEqual(B.Debt(), max(0, m.lent - m.chips - (B.hand.bet if B.hand.phase != "done" else 0)))
         self.assertGreater(rounds, 100)
         self.assertGreater(split, 2)
         self.assertGreater(doubled, 10)

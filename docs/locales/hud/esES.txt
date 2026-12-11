@@ -1369,6 +1369,9 @@ Cantidad
 Arriba y abajo: %d más o menos; izquierda y derecha: %d
 Cuántos PNJ
 abre o cierra la mesa de póquer: Texas Hold'em por fichas (nunca por oro), contra 1 a 4 PNJ o con tu grupo. Abre una mesa y se avisa a tu grupo; cada jugador se sienta con una pulsación
+La Horda ha pagado %d de tu deuda con la banca.
+La Alianza ha pagado %d de tu deuda con la banca.
+Tus amigos han pagado %d de tu deuda con la banca.
 Pedir carta
 Plantarse
 Doblar: %d más
@@ -1407,6 +1410,7 @@ Elige tu apuesta con la cruceta y luego A reparte.
 La banca pide hasta 17.
 Te has quedado sin fichas. La banca te da un montón nuevo.
 %d fichas y la moneda de la suerte
+Deuda: %d
 Tu apuesta: %d
 Pierdes %d
 Empate
@@ -2346,7 +2350,8 @@ cerca
 Aún sin jugar
 %d ganadas, %d perdidas
 Contra jugadores PNJ o tu grupo
-Fichas %d, %d manos ganadas de %d
+Fichas %d, deuda con la banca %d
+Fichas %d, sin deuda con la banca
 Tu mejor marca: %d rondas
 Récords en la clasificación: %d
 Aún no hay récords
@@ -2360,7 +2365,9 @@ Cartas de criatura ganadas: %d.
 %s contra %s, %d turnos
 el muñeco de tiro
 Texas Hold'em por fichas, nunca por oro: contra 1 a 4 jugadores PNJ, o en la mesa de tu grupo.
-Fichas %d (lo máximo que tuviste: %d). %d manos ganadas de %d.
+Fichas %d (lo máximo que tuviste: %d). Deuda con la banca: %d.
+Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.
+Fichas %d (lo máximo que tuviste: %d). Sin deuda con la banca.
 Contra la casa goblin, por fichas, nunca por oro.
 Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
 Tuya: %d rondas, %s
@@ -2380,6 +2387,8 @@ Ningún juego favorito elegido.
 Tinderbox: %d ganados, %d perdidos.
 Cartas de criatura: %d.
 Blackjack: como máximo %d fichas, %d manos ganadas de %d.
+Blackjack: como máximo %d fichas, deuda con la banca %d.
+Blackjack: como máximo %d fichas, sin deuda con la banca.
 Juego de vuelo: mejor vuelo, %d rondas.
 Aún no hay récords.
 Tus otros personajes: %s.

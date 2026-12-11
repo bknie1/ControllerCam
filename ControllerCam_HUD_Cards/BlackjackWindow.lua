@@ -1,7 +1,7 @@
 -- ControllerCam HUD: Blackjack against the house (the window). /cchud blackjack, or its key binding.
 -- At the top, the house's cards (one face down until it plays) and its total; under them what just happened; then
 -- your cards and your total; under those the table's house rules in a line; at the bottom your chips (and the
--- Lucky Coin while you hold it) and your bet. A pair you split lies as two hands side by side, each under its own
+-- Lucky Coin while you hold it, and what you owe the house while you owe it) and your bet. A pair you split lies as two hands side by side, each under its own
 -- line (which hand, its total, its bet, then how it ended): the one you are playing is gold, the one that waits
 -- is dimmed. A hand ends at five cards (Kodo's Charge), so five fit in each. With the controller: between hands
 -- the d-pad sets the bet (up and down by B.STEP, left and right by five times that) and A deals; in a hand A hits,
@@ -146,8 +146,12 @@ function W:Refresh()
     if B.Chips() < B.MIN and not (h and h.phase ~= "done") then
         said = (said ~= "" and (said .. "\n") or "") .. L["You are out of chips. The house gives you a new stack."]
     end
+    local relief = not (h and h.phase ~= "done") and B.ReliefSaid()      -- (your faction paid while you were away)
+    if relief then said = (said ~= "" and (said .. "\n") or "") .. relief end
     frame.said:SetText(said)
-    frame.chips:SetText((B.Coin() and L["%d chips, and the Lucky Coin"] or L["%d chips"]):format(B.Chips()))
+    local debt = B.Debt()
+    frame.chips:SetText((B.Coin() and L["%d chips, and the Lucky Coin"] or L["%d chips"]):format(B.Chips())
+        .. (debt > 0 and ("   " .. U.WARN .. L["Debt: %d"]:format(debt) .. "|r") or ""))
     local betting = B.Betting()
     frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
@@ -202,6 +206,7 @@ function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
     U.Open(self)
+    B.Relief()
     self:Refresh()
     return true
 end

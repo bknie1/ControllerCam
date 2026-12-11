@@ -1369,6 +1369,9 @@ Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
 apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro da 1 a 4 PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
+L'Orda ha pagato %d del tuo debito con il banco.
+L'Alleanza ha pagato %d del tuo debito con il banco.
+I tuoi amici hanno pagato %d del tuo debito con il banco.
 Carta
 Stai
 Raddoppia: %d in più
@@ -1407,6 +1410,7 @@ Scegli la puntata con la croce direzionale, poi A distribuisce.
 Il banco pesca fino a 17.
 Hai finito le fiches. Il banco ti dà una nuova pila.
 %d fiches e la moneta fortunata
+Debito: %d
 La tua puntata: %d
 Perdi %d
 Pareggio
@@ -2346,7 +2350,8 @@ nelle vicinanze
 Non ancora giocato
 %d vinte, %d perse
 Contro giocatori PNG o il tuo gruppo
-Fiche %d, %d mani vinte su %d
+Fiche %d, debito con il banco %d
+Fiche %d, nessun debito con il banco
 Il tuo record: %d round
 Record in classifica: %d
 Ancora nessun record
@@ -2360,7 +2365,9 @@ Carte creatura ottenute: %d.
 %s contro %s, %d turni
 il manichino bersaglio
 Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
-Fiche %d (il massimo che hai avuto: %d). %d mani vinte su %d.
+Fiche %d (il massimo che hai avuto: %d). Debito con il banco: %d.
+La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
+Fiche %d (il massimo che hai avuto: %d). Nessun debito con il banco.
 Contro la casa goblin, per fiche, mai per oro.
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s
@@ -2380,6 +2387,8 @@ Nessun gioco preferito scelto.
 Tinderbox: %d vinti, %d persi.
 Carte creatura: %d.
 Blackjack: al massimo %d fiche, %d mani vinte su %d.
+Blackjack: al massimo %d fiche, debito con il banco %d.
+Blackjack: al massimo %d fiche, nessun debito con il banco.
 Gioco di volo: miglior volo, %d round.
 Ancora nessun record.
 I tuoi altri personaggi: %s.

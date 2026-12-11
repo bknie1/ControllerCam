@@ -42,6 +42,18 @@
 -- Your chips are kept between sessions (ns.db.blackjack), with how many hands you played and won (a split counts
 -- as one, won when more comes back than went in), the most chips you ever held and the Lucky Coin. Out of chips,
 -- the house gives you a new stack of B.STACK.
+--
+-- Your debt to the house is your record, in place of hands won and lost (a player that good is not in debt). The
+-- first stack and every new one are the house's chips (m.lent); what you owe is those less the chips you hold and
+-- have on the table, never under nothing. Win it back and the debt is gone; ahead of the house you owe nothing.
+-- The table shows it beside your chips, the Field Guide's Games page on Blackjack's line, and your MyPlace
+-- profile tells it to the players who see that (MyPlace.lua: P.HouseDebt works it out, so it is right while this
+-- module is not loaded).
+-- The way out without winning: your faction pays it off while you stay away from the table. For each whole day
+-- since the last hand a thirtieth of the debt, so a month away (P.DEBT_DAYS) clears it; a player who plays
+-- every day gets nothing paid. B.Relief writes down what was paid when you come back (the window says it once).
+-- (The other way thought of, not built: the faction clears all of it once a week, a season. It would be a change
+-- to P.HouseDebt alone: nothing else knows how the debt goes down.)
 -- Your moves go through B.Send to B.OnMove, as a guest's would at a table, so the house plays them by the same
 -- rules whatever sent them.
 
@@ -94,7 +106,44 @@ function B.Mine()
     m.chips = tonumber(m.chips) or B.STACK
     m.hands, m.won, m.most = tonumber(m.hands) or 0, tonumber(m.won) or 0, tonumber(m.most) or m.chips
     m.coin = m.coin == true or nil
+    m.lent = tonumber(m.lent) or ns.MyPlace.HOUSE_STACK      -- (the house's chips: the first stack, every new one)
+    m.playedAt = tonumber(m.playedAt)
+    if not (B.hand and B.hand.phase ~= "done") then m.staked = nil end   -- (chips on the table, while a round is on)
     return m
+end
+
+local function Now() return time and time() or 0 end
+
+-- What you owe the house now (MyPlace.lua: P.HouseDebt)
+function B.Debt() return ns.MyPlace.HouseDebt(B.Mine(), Now()) end
+
+-- Back at the table: what your faction paid off while you stayed away is written down. B.relief: how much, to
+-- be said once (the window does, until the next deal)
+function B.Relief()
+    local m = B.Mine()
+    if B.hand and B.hand.phase ~= "done" then return 0 end
+    local before = ns.MyPlace.HouseDebt(m, m.playedAt)
+    local paid = before - ns.MyPlace.HouseDebt(m, Now())
+    if paid > 0 then
+        m.lent = m.lent - paid
+        m.playedAt = Now()
+        B.relief = paid
+    end
+    return paid
+end
+
+-- Who paid: "Horde", "Alliance", or nil (neither)
+function B.Faction()
+    local f = UnitFactionGroup and ns.Plain((UnitFactionGroup("player")))
+    return (f == "Horde" or f == "Alliance") and f or nil
+end
+
+function B.ReliefSaid()
+    if not B.relief then return nil end
+    local f = B.Faction()
+    return (f == "Horde" and L["The Horde paid %d of your debt to the house."]
+        or f == "Alliance" and L["The Alliance paid %d of your debt to the house."]
+        or L["Your friends paid %d of your debt to the house."]):format(B.relief)
 end
 
 function B.Chips() return B.Mine().chips end
@@ -153,6 +202,7 @@ local function Finish(h)
     m.hands = m.hands + 1
     if back > bet then m.won = m.won + 1 end
     m.most = math.max(m.most, m.chips)
+    m.staked, m.playedAt = nil, Now()
     h.phase, h.bet, h.paid, h.shown = "done", bet, back, true
     h.result = #h.hands == 1 and h.hands[1].result or "split"
     h.turn, h.you = nil, h.hands[1].cards
@@ -227,8 +277,10 @@ function B.Deal()
     if h and h.phase ~= "done" then return false end
     local m = B.Mine()
     if m.chips < B.MIN then return false end
+    B.Relief()
+    B.relief = nil
     local bet = B.Bet()
-    m.chips = m.chips - bet
+    m.chips, m.staked = m.chips - bet, bet
     B.token = B.token + 1
     local hand = { cards = {}, bet = bet }
     h = { phase = "play", bet = bet, hands = { hand }, turn = 1, you = hand.cards, house = {},
@@ -257,7 +309,9 @@ end
 function B.NewStack()
     local m = B.Mine()
     if m.chips >= B.MIN or (B.hand and B.hand.phase ~= "done") then return false end
-    m.chips = B.STACK
+    B.Relief()
+    m.lent = m.lent + B.STACK - m.chips                     -- (the house's chips: owed)
+    m.chips, m.playedAt = B.STACK, Now()
     m.most = math.max(m.most, m.chips)
     Changed()
     return true
@@ -291,14 +345,14 @@ function B.OnMove(payload)
         hand.stood = true
     elseif payload == "d" and B.CanDouble() then
         local m = B.Mine()
-        m.chips = m.chips - hand.bet
+        m.chips, m.staked = m.chips - hand.bet, h.bet + hand.bet
         h.bet = h.bet + hand.bet
         hand.bet, hand.doubled, h.doubled = 2 * hand.bet, true, true
         hand.cards[#hand.cards + 1] = Draw(h)
         Drawn(h, hand)
     elseif payload == "p" and B.CanSplit() then
         local m = B.Mine()
-        m.chips = m.chips - hand.bet
+        m.chips, m.staked = m.chips - hand.bet, h.bet + hand.bet
         local aces = K.Rank(hand.cards[1]) == 14
         local second = { cards = { hand.cards[2] }, bet = hand.bet, split = true, aces = aces }
         hand.split, hand.aces = true, aces
@@ -396,8 +450,8 @@ function B.Describe()
     for i, hand in ipairs(h and h.hands or {}) do
         yours[i] = ("%d%s"):format(B.Total(hand.cards), hand.result and ("=" .. hand.result) or "")
     end
-    return ("blackjack: %d chips (most %d), hands %d, won %d%s; %s"):format(m.chips, m.most, m.hands, m.won,
-        m.coin and ", the Lucky Coin" or "",
+    return ("blackjack: %d chips (most %d), hands %d, won %d%s%s; %s"):format(m.chips, m.most, m.hands, m.won,
+        m.coin and ", the Lucky Coin" or "", m.lent and (", debt %d of %d lent"):format(ns.MyPlace.HouseDebt(m), m.lent) or "",
         h and ("hand %s, bet %d, you %s, house %d%s"):format(h.phase, h.bet, table.concat(yours, " and "),
             B.Total(h.house), h.result and (", " .. h.result) or "") or "no hand")
 end

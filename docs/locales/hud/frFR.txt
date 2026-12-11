@@ -1369,6 +1369,9 @@ Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
 ouvre ou ferme la table de poker : Texas Hold'em pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression
+La Horde a payé %d de ta dette envers la banque.
+L'Alliance a payé %d de ta dette envers la banque.
+Tes amis ont payé %d de ta dette envers la banque.
 Carte
 Rester
 Doubler : %d de plus
@@ -1407,6 +1410,7 @@ Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 La banque tire jusqu'à 17.
 Tu n'as plus de jetons. La banque te donne une nouvelle pile.
 %d jetons et la pièce porte-bonheur
+Dette : %d
 Ta mise : %d
 Tu perds %d
 Égalité
@@ -2346,7 +2350,8 @@ un chuchotement
 Pas encore joué
 %d gagnées, %d perdues
 Contre des joueurs PNJ ou ton groupe
-Jetons %d, %d mains gagnées sur %d
+Jetons %d, dette envers la banque %d
+Jetons %d, aucune dette envers la banque
 Ton record : %d manches
 Records au tableau : %d
 Pas encore de records
@@ -2360,7 +2365,9 @@ Cartes de créature obtenues : %d.
 %s contre %s, %d tours
 le mannequin cible
 Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
-Jetons %d (le plus que tu as eu : %d). %d mains gagnées sur %d.
+Jetons %d (le plus que tu as eu : %d). Dette envers la banque : %d.
+Ta faction rembourse la dette tant que tu restes loin de la table : tout en un mois.
+Jetons %d (le plus que tu as eu : %d). Aucune dette envers la banque.
 Contre la maison gobeline, pour des jetons, jamais pour de l'or.
 Pas encore de parties. Le jeu de vol se joue pendant un vol.
 Les tiennes : %d manches, %s
@@ -2380,6 +2387,8 @@ Aucun jeu préféré choisi.
 Tinderbox : %d gagnés, %d perdus.
 Cartes de créature : %d.
 Blackjack : au plus %d jetons, %d mains gagnées sur %d.
+Blackjack : au plus %d jetons, dette envers la banque %d.
+Blackjack : au plus %d jetons, aucune dette envers la banque.
 Jeu de vol : meilleur vol, %d manches.
 Pas encore de records.
 Tes autres personnages : %s.

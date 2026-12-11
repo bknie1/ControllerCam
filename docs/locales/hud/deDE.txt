@@ -1369,6 +1369,9 @@ Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
 Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Die Horde hat %d deiner Schulden beim Haus bezahlt.
+Die Allianz hat %d deiner Schulden beim Haus bezahlt.
+Deine Freunde haben %d deiner Schulden beim Haus bezahlt.
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
@@ -1407,6 +1410,7 @@ Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Das Haus zieht bis 17.
 Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
 %d Chips und die Glücksmünze
+Schulden: %d
 Dein Einsatz: %d
 Du verlierst %d
 Unentschieden
@@ -2346,7 +2350,8 @@ in der Nähe
 Noch nicht gespielt
 %d gewonnen, %d verloren
 Gegen NSC-Spieler oder deine Gruppe
-Chips %d, %d von %d Händen gewonnen
+Chips %d, Schulden beim Haus %d
+Chips %d, keine Schulden beim Haus
 Dein Bestes: %d Runden
 Einträge auf der Liste: %d
 Noch keine Einträge
@@ -2360,7 +2365,9 @@ Verdiente Kreaturenkarten: %d.
 %s gegen %s, %d Züge
 die Zielattrappe
 Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
-Chips %d (am meisten: %d). %d von %d Händen gewonnen.
+Chips %d (am meisten: %d). Schulden beim Haus: %d.
+Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
+Chips %d (am meisten: %d). Keine Schulden beim Haus.
 Gegen das Goblin-Haus, um Chips, nie um Gold.
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
@@ -2380,6 +2387,8 @@ Keine Lieblingsspiele gewählt.
 Tinderbox: %d gewonnen, %d verloren.
 Kreaturenkarten: %d.
 Blackjack: höchstens %d Chips gehalten, %d von %d Händen gewonnen.
+Blackjack: höchstens %d Chips gehalten, Schulden beim Haus %d.
+Blackjack: höchstens %d Chips gehalten, keine Schulden beim Haus.
 Flugspiel: bester Flug %d Runden.
 Noch keine Bestwerte.
 Deine anderen Charaktere: %s.

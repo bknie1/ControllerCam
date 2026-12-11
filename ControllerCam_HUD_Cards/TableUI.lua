@@ -26,6 +26,7 @@ U.HEAD = 32                              -- the title band
 U.FOOT = 26                              -- the band of buttons
 U.BAND_Y = 34                            -- the chips or score, up from the foot of the window
 U.GOLD = "|cffffd24d"
+U.WARN = "|cffff8c66"                    -- (what is owed, what is short: U.COLOURS.warn in a line of text)
 U.COLOURS = {
     back = { 0.04, 0.06, 0.08, 0.97 },
     head = { 0.08, 0.09, 0.11, 1 },

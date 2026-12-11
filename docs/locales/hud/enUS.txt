@@ -1369,6 +1369,9 @@ Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
 open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+The Horde paid %d of your debt to the house.
+The Alliance paid %d of your debt to the house.
+Your friends paid %d of your debt to the house.
 Hit
 Stand
 Double: %d more
@@ -1407,6 +1410,7 @@ Set your bet with the d-pad, then A deals.
 The house draws to 17.
 You are out of chips. The house gives you a new stack.
 %d chips, and the Lucky Coin
+Debt: %d
 Your bet: %d
 You lose %d
 A push
@@ -2346,7 +2350,8 @@ nearby
 Not played yet
 Won %d, lost %d
 Against NPC players, or your party
-Chips %d, hands won %d of %d
+Chips %d, debt to the house %d
+Chips %d, no debt to the house
 Your best: %d rounds
 Records on the board: %d
 No records yet
@@ -2360,7 +2365,9 @@ Creature cards earned: %d.
 %s against %s, %d turns
 the Target Dummy
 Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
-Chips %d (the most you held: %d). Hands won %d of %d.
+Chips %d (the most you held: %d). Debt to the house: %d.
+Your faction pays the debt off while you stay away from the table: all of it in a month.
+Chips %d (the most you held: %d). No debt to the house.
 Against the goblin house, for chips, never gold.
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
@@ -2380,6 +2387,8 @@ No favourite games picked.
 Tinderbox: won %d, lost %d.
 Creature cards: %d.
 Blackjack: the most chips held %d, hands won %d of %d.
+Blackjack: the most chips held %d, debt to the house %d.
+Blackjack: the most chips held %d, no debt to the house.
 Flight game: best run %d rounds.
 No high scores yet.
 Your other characters: %s.
