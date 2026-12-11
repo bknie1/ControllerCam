@@ -1,5 +1,5 @@
-"""Draws the red flag the Dungeons window puts where a quest giver stands, and the cloud it lays over the part of a
-zone a giver is in when only that is known (32-bit TGAs, 64 x 64 and 128 x 128) with Pillow.
+"""Draws the red flag the Dungeons window puts where a quest giver stands, the cloud it lays over the part of a
+zone a giver is in when only that is known, and a boss's numbered mark with the glow round the one picked (32-bit TGAs, 64 x 64 and 128 x 128) with Pillow.
 
     python docs/make_map_flag.py ControllerCam_HUD_Maps/Media
 
@@ -66,3 +66,32 @@ edge.putalpha(rim.point(lambda v: min(v, 125)))
 cloud = Image.alpha_composite(cloud, edge).resize((128, 128), Image.LANCZOS)
 cloud.save(os.path.join(OUT, "area.tga"))
 print("area", cloud.size)
+
+# a boss's numbered mark: a dark disc with a gold rim, the number written over it by the game (64 x 64)
+B = 64 * S
+disc = Image.new("RGBA", (B, B), (0, 0, 0, 0))
+g = ImageDraw.Draw(disc)
+g.ellipse([(2 * S, 3 * S), (B - 2 * S, B - 1 * S)], fill=(0, 0, 0, 120))                        # its shadow
+g.ellipse([(2 * S, 2 * S), (B - 2 * S, B - 2 * S)], fill=(28, 12, 8, 255))                      # the dark edge
+g.ellipse([(5 * S, 5 * S), (B - 5 * S, B - 5 * S)], fill=(214, 172, 84, 255))                   # the gold rim
+g.ellipse([(7 * S, 7 * S), (B - 7 * S, B - 7 * S)], fill=(140, 96, 40, 255))
+g.ellipse([(10 * S, 10 * S), (B - 10 * S, B - 10 * S)], fill=(52, 20, 14, 255))                 # the face,
+shine = Image.new("L", (B, B), 0)                                                                # lit from above
+ImageDraw.Draw(shine).ellipse([(14 * S, 11 * S), (B - 14 * S, B * 0.55)], fill=70)
+shine = shine.filter(ImageFilter.GaussianBlur(4 * S))
+light = Image.new("RGBA", (B, B), (255, 220, 170, 0))
+light.putalpha(ImageChops.multiply(shine, disc.getchannel("A")))
+disc = Image.alpha_composite(disc, light).resize((64, 64), Image.LANCZOS)
+disc.save(os.path.join(OUT, "boss.tga"))
+print("boss", disc.size)
+
+# the glow round the boss picked: soft gold, brightest at the rim of the mark (64 x 64, laid larger than the mark)
+G = 64 * S
+halo = Image.new("L", (G, G), 0)
+ImageDraw.Draw(halo).ellipse([(10 * S, 10 * S), (G - 10 * S, G - 10 * S)], fill=255)
+halo = halo.filter(ImageFilter.GaussianBlur(7 * S))
+glow = Image.new("RGBA", (G, G), (255, 206, 90, 0))
+glow.putalpha(halo.point(lambda v: v * 230 // 255))
+glow = glow.resize((64, 64), Image.LANCZOS)
+glow.save(os.path.join(OUT, "boss_lit.tga"))
+print("boss_lit", glow.size)

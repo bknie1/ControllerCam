@@ -18,7 +18,8 @@
 --   at: the name of that part ("Brill", "Valley of Spirits"), shown so you know where to look;
 --   to: who takes it back; item = true: it starts from an item, and from is that item's name;
 --   inside = true: the giver is in the dungeon; lead = true: a step out in the world on the way to the dungeon;
---   class: the one class it is for ("PALADIN"); needs: the name of a quest before it that is not in this list;
+--   class: the one class it is for ("PALADIN"); race: the one race it is for, as the game names it to addons
+--   ("Scourge" for the Forsaken, "Tauren"; a list { "Scourge", "Tauren" } for several); needs: the name of a quest before it that is not in this list;
 --   src: where the facts came from.
 --   Givers' spots marked in CREDITS.md as Wowhead's come from its pages for World of Warcraft: Forever (where each
 --   quest starts, on Forever's own maps); their `at` (the town or part of the zone) was named from that spot.
@@ -158,6 +159,7 @@ D.QUESTS = {
         { id = 168, name = "Collecting Memories", side = "Alliance", level = 18, min = 14, from = "Wilder Thistlenettle", map = 1453, x = 0.652, y = 0.216, to = "Wilder Thistlenettle", src = "warcraft.wiki.gg" },
         { id = 167, name = "Oh Brother. . .", side = "Alliance", level = 20, min = 15, from = "Wilder Thistlenettle", map = 1453, x = 0.652, y = 0.216, to = "Wilder Thistlenettle", src = "warcraft.wiki.gg" },
         { id = 1654, name = "The Test of Righteousness", side = "Alliance", level = 22, min = 20, from = "Jordan Stilwell", map = 1426, x = 0.526, y = 0.368, to = "Jordan Stilwell", needs = "The Test of Righteousness", class = "PALADIN", src = "warcraft.wiki.gg" },
+        { id = 95036, name = "A Moon-Kissed Blade", side = "Horde", level = 25, min = 20, from = "Lumina Windsinger", map = 1421, x = 0.432, y = 0.41, at = "the Sepulcher", to = "Trevan Rol", needs = "The Debt", class = "PALADIN", race = "Scourge", src = "warcraft.wiki.gg" },
     },
     wc = {
         { id = 914, name = "Leaders of the Fang", side = "Horde", level = 22, min = 10, from = "Nara Wildmane", map = 1456, x = 0.756, y = 0.312, at = "Elder Rise", to = "Nara Wildmane", needs = "Nara Wildmane", src = "warcraft.wiki.gg" },
@@ -176,6 +178,7 @@ D.QUESTS = {
         { id = 1014, name = "Arugal Must Die", side = "Horde", level = 27, min = 18, from = "Dalar Dawnweaver", map = 1421, x = 0.44, y = 0.4, to = "Dalar Dawnweaver", src = "warcraft.wiki.gg" },
         { id = 1740, name = "The Orb of Soran'ruk", level = 25, min = 20, from = "Doan Karhan", map = 1413, x = 0.492, y = 0.572, to = "Doan Karhan", class = "WARLOCK", src = "warcraft.wiki.gg" },
         { id = 1654, name = "The Test of Righteousness", side = "Alliance", level = 22, min = 20, from = "Jordan Stilwell", map = 1426, x = 0.526, y = 0.368, to = "Jordan Stilwell", needs = "The Test of Righteousness", class = "PALADIN", src = "warcraft.wiki.gg" },
+        { id = 95036, name = "A Moon-Kissed Blade", side = "Horde", level = 25, min = 20, from = "Lumina Windsinger", map = 1421, x = 0.432, y = 0.41, at = "the Sepulcher", to = "Trevan Rol", needs = "The Debt", class = "PALADIN", race = "Scourge", src = "warcraft.wiki.gg" },
     },
     stocks = {
         { id = 386, name = "What Comes Around...", side = "Alliance", level = 25, min = 22, from = "Guard Berton", map = 1433, x = 0.26, y = 0.46, to = "Guard Berton", src = "warcraft.wiki.gg" },
@@ -198,6 +201,7 @@ D.QUESTS = {
         { id = 6561, name = "Blackfathom Villainy", side = "Horde", level = 27, min = 18, from = "Argent Guard Thaelrid", to = "Bashana Runetotem", inside = true, src = "warcraft.wiki.gg" },
         { id = 1740, name = "The Orb of Soran'ruk", level = 25, min = 20, from = "Doan Karhan", map = 1413, x = 0.492, y = 0.572, to = "Doan Karhan", class = "WARLOCK", src = "warcraft.wiki.gg" },
         { id = 1442, name = "Seeking the Kor Gem", side = "Alliance", level = 22, min = 20, from = "Thundris Windweaver", map = 1439, x = 0.374, y = 0.402, at = "Auberdine", to = "Thundris Windweaver", class = "PALADIN", src = "warcraft.wiki.gg" },
+        { id = 95036, name = "A Moon-Kissed Blade", side = "Horde", level = 25, min = 20, from = "Lumina Windsinger", map = 1421, x = 0.432, y = 0.41, at = "the Sepulcher", to = "Trevan Rol", needs = "The Debt", class = "PALADIN", race = "Scourge", src = "warcraft.wiki.gg" },
     },
     gnomer = {
         { id = 2923, name = "Tinkmaster Overspark", side = "Alliance", level = 26, min = 20, from = "Brother Sarno", map = 1453, x = 0.512, y = 0.484, at = "Cathedral Square", to = "Tinkmaster Overspark", lead = true, src = "warcraft.wiki.gg" },
@@ -305,6 +309,10 @@ D.QUESTS = {
         { id = 7044, name = "Legends of Maraudon", level = 49, min = 41, from = "Cavindra", to = "Celebras the Redeemed", inside = true, src = "warcraft.wiki.gg" },
         { id = 7046, name = "The Scepter of Celebras", level = 49, min = 41, from = "Celebras the Redeemed", to = "Celebras the Redeemed", after = 7044, inside = true, src = "warcraft.wiki.gg" },
         { id = 7066, name = "Seed of Life", level = 51, min = 39, from = "Zaetar's Spirit", to = "Keeper Remulos", inside = true, src = "warcraft.wiki.gg" },
+        -- New in Forever, and not on the wiki yet: its number and name as the user's own quest log gave them
+        -- (2026-12-10), the giver's zone from its text ("under the open skies of Mulgore"). Giver, spot and level are
+        -- learned in play (Q.Learn).
+        { id = 96776, name = "An'she's Radiance", zone = 1412, class = "PALADIN", src = "the game's quest log" },
     },
     st = {
         { id = 1475, name = "Into The Temple of Atal'Hakkar", side = "Alliance", level = 50, min = 39, from = "Brohann Caskbelly", map = 1453, x = 0.694, y = 0.406, at = "Dwarven District", to = "Brohann Caskbelly", needs = "Rhapsody's Tale", src = "warcraft.wiki.gg" },
@@ -449,6 +457,7 @@ D.QUESTS = {
         { id = 5466, name = "The Lich, Ras Frostwhisper", level = 60, min = 57, from = "Magistrate Marduke", map = 1422, x = 0.7, y = 0.74, at = "Caer Darrow", to = "Magistrate Marduke", needs = "Soulbound Keepsake", src = "warcraft.wiki.gg" },
         { id = 4771, name = "Dawn's Gambit", level = 60, min = 57, from = "Betina Bigglezink", map = 1423, x = 0.81, y = 0.59, at = "Light's Hope Chapel", to = "Betina Bigglezink", needs = "Betina Bigglezink", src = "warcraft.wiki.gg" },
         { id = 7647, name = "Judgment and Redemption", side = "Alliance", level = 60, min = 60, from = "Lord Grayson Shadowbreaker", map = 1453, x = 0.486, y = 0.5, to = "Darkreaver's Fallen Charger", needs = "The Divination Scryer", class = "PALADIN", src = "warcraft.wiki.gg" },
+        { id = 97185, name = "Justice and Retribution", side = "Horde", level = 60, min = 60, from = "Danitha Morr", map = 1420, x = 0.221, y = 0.447, at = "Bandarion Keep", to = "Danitha Morr", needs = "The Divination Scryer", class = "PALADIN", race = "Scourge", src = "warcraft.wiki.gg" },
         { id = 7668, name = "The Darkreaver Menace", side = "Horde", level = 60, min = 58, from = "Sagorne Creststrider", map = 1454, x = 0.38, y = 0.35, at = "Valley of Wisdom", to = "Sagorne Creststrider", needs = "Material Assistance", class = "SHAMAN", src = "warcraft.wiki.gg" },
         { id = 7629, name = "Imp Delivery", level = 60, min = 60, from = "Gorzeeki Wildeyes", map = 1428, x = 0.124, y = 0.316, to = "Gorzeeki Wildeyes", needs = "Xorothian Stardust", class = "WARLOCK", src = "warcraft.wiki.gg" },
         { id = 8969, name = "The Left Piece of Lord Valthalak's Amulet", level = 60, min = 58, from = "Bodley", at = "Blackrock Mountain", to = "Bodley", needs = "Components of Importance", src = "warcraft.wiki.gg" },

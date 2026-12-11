@@ -42,3 +42,18 @@ Warcraft Wiki, where it names the place plainly (taking where the giver stood be
 
 What the game says always wins over this table: a quest you have done, have in your log or are offered is shown as the
 game has it.
+
+## The bosses of each dungeon
+
+The boss list in `DungeonBossData.lua` holds facts gathered by hand from the **Warcraft Wiki**
+(<https://warcraft.wiki.gg>, CC BY-SA 4.0), read one page at a time: each dungeon's bosses, the order they are usually
+fought in, and which are rare. The classic dungeons come from the wiki's pages on how they were before the Cataclysm,
+and Forever's own dungeons from its pages for World of Warcraft: Forever. Nothing else is copied. A boss you have
+defeated in play is shown as the game reported it.
+
+What each boss can drop (`loot`) comes from the same wiki: the names and quality of the items in its loot tables,
+read one page at a time, only where the page describes the dungeon as Forever has it (Forever's own dungeons, the
+"(Classic)" pages, and the pages of bosses that left the live game, with their Forever drops). Nothing else of the
+pages is copied. Drops seen in play come first and win over these lists.
+
+Where a boss stands (the numbered marks) comes from the game itself: the skulls drawn on WoW: Forever's own map of the dungeon, measured from screenshots of it, with the boss beside each skull as the wiki tells who is fought there (`src = "the game's map"`). The wiki gives no positions inside dungeons.
