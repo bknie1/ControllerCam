@@ -38,13 +38,13 @@ KEEP = {
              "Artisan", "Expert", "Rare", "Boss", "Page", "Portrait", "tauren", "troll", "gnome", "murloc", "orc", "Horde",
              "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs",
              "Aspect", "Aura", "Poison", "Ignore %d", "Combo %d", "poisons +%d", "+%d combo", "poison -%d",
-             "Options", "Options > AddOns > ControllerCam > HUD"},
+             "Options", "Options > AddOns > ControllerCam > HUD", "totems +%d"},
     "itIT": {"Blackjack", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
              "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s",
-             "Aura", "Combo %d", "+%d combo"},
+             "Aura", "Combo %d", "+%d combo", "totem: +%d"},
     "ptBR": {"Blackjack", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
              "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
-             "Aura", "Combo %d"},
+             "Aura", "Combo %d", "totem: +%d"},
 }
 
 

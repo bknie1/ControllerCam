@@ -44370,6 +44370,75 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(f.sides[2].health, 40 - 4 - 1)                       # (Strike 5 past 1 block; Faerie Fire's 1)
         self.assertEqual(e.errors(), [])
 
+    def test_the_shamans_forty_totems_by_element_shocks_and_recall(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        road = list(D.ROAD.SHAMAN.values())
+        self.assertEqual((len(road), len(set(road))), (40, 40))
+        self.assertEqual([[D.CARDS[k].cost for k in road].count(n) for n in range(6)], [5, 13, 11, 7, 3, 1])
+        for key in road:
+            self.assertTrue(D.Text(key) and D.Name(key) and D.Icon(key), key)
+        self.assertIn("Fire Totem", D.Text("searing"))
+        self.assertIn("With an Earth totem out: 2 more", D.Text("earthshock"))
+        cards = road + ["strike", "guard"]
+        lay = lua.eval(LAY)
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh(energy=30):
+            f = lay(lua.table_from(cards))
+            f.sides[1].energy = energy
+            f.sides[2].energy = energy
+            return f
+
+        def play(f, *keys, who=1):
+            for key in keys:
+                ok = D.CanPlay(f, who, place[key])
+                self.assertTrue(ok_of(ok), (key, ok))
+                D.Play(f, who, place[key])
+            return f
+
+        def swings(f, who=1):
+            return [(w.key, w.amount) for w in f.sides[who].swings.values()]
+
+        # one totem of each element: a new one replaces the old, and totems take none of the three Lasting places
+        f = play(fresh(), "searing", "magma")
+        self.assertEqual((f.sides[1].totems.fire, list(f.sides[1].bannerKeys.values())), ("magma", ["magma"]))
+        f = play(fresh(), "lightningshield", "searing", "stoneskin", "healingstream", "sentry")
+        self.assertEqual((D.Lasting(f.sides[1]), D.Totems(f.sides[1])), (1, 4))
+        # all four out: 1 energy more at the turn's start; the totems act (Searing swings, Healing Stream mends)
+        f.sides[1].health = 20
+        D.Begin(f, 1, 3)
+        self.assertEqual(f.sides[1].energy, D.ENERGY + D.HARMONY)
+        self.assertTrue(f.begun.harmony)
+        self.assertIn(("searing", 2), swings(f))
+        self.assertEqual(f.sides[1].health, 22)
+        # a totem's turns run out
+        for t in range(5, 5 + 2 * 5, 2):
+            D.Begin(f, 1, t)
+        self.assertEqual(D.Totems(f.sides[1]), 0)
+        # shocks: one a turn, more with their element's totem out
+        f = play(fresh(), "earthshock")
+        self.assertEqual(D.CanPlay(f, 1, place["frostshock"]), (False, "shock"))
+        self.assertEqual(swings(f)[-1], ("earthshock", 3))
+        f = play(fresh(), "stoneclaw", "earthshock")
+        self.assertEqual(swings(f)[-1], ("earthshock", 5))
+        # Chain Lightning and Chain Heal grow with every totem out; Totemic Recall cashes them in
+        f = play(fresh(), "searing", "stoneskin", "chainlightning")
+        self.assertEqual(swings(f)[-1], ("chainlightning", 3 + 2 * 2))
+        f = play(fresh(), "searing", "stoneskin", "healingstream")
+        f.sides[1].health = 10
+        energy = f.sides[1].energy
+        play(f, "totemicrecall")
+        self.assertEqual((D.Totems(f.sides[1]), f.sides[1].health, f.sides[1].energy, f.last.recalled),
+                         (0, 10 + 2 * 3, energy + 3, 3))
+        # Totemic Focus: totems cost less; Totemic Mastery: they do more
+        f = play(fresh(), "totemicfocus")
+        self.assertEqual((D.Cost(f.sides[1], D.CARDS.searing), D.Cost(f.sides[1], D.CARDS.magma)), (0, 1))
+        f = play(fresh(), "totemicmastery", "searing")
+        D.Begin(f, 1, 3)
+        self.assertIn(("searing", 3), swings(f))
+        self.assertEqual(e.errors(), [])
+
     def test_the_rogues_forty_combo_points_finishers_poisons_and_stealth(self):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         D, lua = e.ns.Duel, e.lua
@@ -44603,13 +44672,13 @@ class CardDuel(unittest.TestCase):
         self.assertIn("In draft", W.row[1].tag.text)
         D.pick = 3                                                            # (Raptor Rush: not yet earned)
         W.Refresh(W)
-        raptor = W.row[3]                                                     # a mystery: the goal, not the card
+        raptor = W.row[3 - W["from"]]                                         # a mystery: the goal, not the card
         self.assertTrue(raptor.info.mystery)
         self.assertRegex(raptor.text.text, r"^Defeat an elite, rare or boss among the beasts, or 100 of them\n\d+ / 100$")
         self.assertEqual(raptor.name.text, "")
         self.assertNotIn("Raptor", raptor.text.text)
         self.assertEqual(W.frame.why.text, "")
-        self.assertEqual(W.row[3].lit.shown, True)                            # (the picked card stands up)
+        self.assertEqual(raptor.lit.shown, True)                              # (the picked card stands up)
         self.assertNotIn("Add to draft", plain(W.frame.hint.text))
         kept = e.ns.saved.cardCollection(e.db.cardCollection)[me]             # (as a reload cleans it)
         self.assertEqual(kept.owned.wolfpack is not None, True)
@@ -44619,25 +44688,34 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
     def test_the_window_keeps_its_bands_apart_and_shows_what_the_last_turn_played(self):
-        """The window on a 1366 x 768 screen, text measured as the game would (a line per row of words): the
-        footer, the row of cards with its line over it, your side, the field and theirs stack without touching;
-        and on your turn the field still shows the cards the Target Dummy played on its turn."""
+        """The window on a 1366 x 768 screen (all of it: Tinderbox takes the whole screen), text measured as the
+        game would (a line per row of words, long rows wrapped at the width they are given): the footer, the row
+        of cards with its line over it, your side, the field and theirs stack without touching; and on your turn
+        the field still shows the cards the Target Dummy played on its turn, each name over its own cards."""
         e = Env(modules=["ControllerCam_HUD_Cards"])
         e.mock.units.player["class"] = "HUNTER"
         D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
         lua.execute("UIParent.GetWidth = function() return 1366 end; UIParent.GetHeight = function() return 768 end")
         tall = lua.eval("""function(self)
-            local t = tostring(self.text or "")
+            local t = tostring(self.text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
             if t == "" or t == " " then return 0 end
-            local n = 1
-            for _ in t:gmatch("\\n") do n = n + 1 end
-            return (self.baseSize or 12) * 1.25 * n
+            local size, n = self.baseSize or 12, 0
+            local w = (self.width and self.width > 0) and self.width or 1e9
+            for line in (t .. "\\n"):gmatch("(.-)\\n") do      -- (a row of words wraps at the width it is given)
+                n = n + math.max(1, math.ceil(#line * size * 0.55 / w))
+            end
+            return size * 1.25 * n
+        end""")
+        wide = lua.eval("""function(self)
+            local t = tostring(self.text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+            return #t * (self.baseSize or 12) * 0.55
         end""")
 
         def measure():
             for f in e.mock.frames.values():
                 if f.kind == "FontString":
                     f.GetStringHeight = tall
+                    f.GetStringWidth = wide
             W.Refresh(W)
 
         e.cmd("duel")
@@ -44658,14 +44736,17 @@ class CardDuel(unittest.TestCase):
         self.assertTrue(D.MyTurn())
         measure()
         F = W.frame
-        self.assertEqual(F.lastWho.text, "Target Dummy")                     # what it did: still in view
-        self.assertGreaterEqual(W.logShown, 1)
+        e.ns.TableUI.Settle(F)                                                # (every card at rest)
+        them, mine = W.lanes.them, W.lanes.mine
+        self.assertEqual(plain(them.who.text), "Target Dummy")               # what it did: still in view, its lane
+        self.assertGreaterEqual(them.shown, 1)
         if D.CARDS[f.prev[1].key].trap:                                        # (its trap: face down to you)
-            self.assertTrue(W.log[1].info.mystery)
+            self.assertTrue(them.cards[1].info.mystery)
         else:
-            self.assertEqual(W.log[1].info.name, D.Name(f.prev[1].key))
+            self.assertEqual(them.cards[1].info.name, D.Name(f.prev[1].key))
+        self.assertEqual(W.backsShown, len(f.sides[2].hand))                  # its hand: face down, along the top
         self.assertEqual(F.headH + F.bodyH + F.footH + 2 * e.ns.TableUI.GAP, F.h)
-        bh = F.bodyH
+        bh, bw = F.bodyH, F.bodyW
 
         def h(fs):
             return tall(fs)
@@ -44686,21 +44767,45 @@ class CardDuel(unittest.TestCase):
             tops.append(t)
         lb, lt = span(F.label, h(F.label))
         self.assertGreaterEqual(lb, max(tops))                                # the line over the row
-        mine_h = h(W.mine.name) + 4 + h(W.mine.line)
-        mb, mt = span(W.mine.name, mine_h)
-        self.assertGreaterEqual(mb, lt)                                       # your side over it
+        def corner(side):                                                     # a side's words: (bottom, top)
+            top = span(side.name, 0)[1]
+            low = span(side.guard, h(side.guard))[0] if h(side.guard) else span(side.piles, h(side.piles))[0]
+            return min(low, top - W.PORTRAIT), top
+        mb, mt = corner(W.mine)
+        self.assertGreaterEqual(mb, -0.01)                                    # your corner: at the bottom left,
+        first_x = min(c.points[1][4] for c in cards)
+        self.assertLessEqual(W.mine.name.points[1][4] + W.mine.name.width, first_x)   # clear of your hand
         fb, ft = span(F.field, F.field.height)
-        self.assertGreaterEqual(fb, mt)                                       # the field over you
-        them_h = h(W.them.name) + 4 + h(W.them.line)
-        tb, tt = span(W.them.name, them_h)
-        self.assertAlmostEqual(tt, bh)
-        self.assertGreaterEqual(tb, ft)                                       # theirs at the top
-        for c in list(W.log.values())[:W.logShown]:
-            cb, ct = span(c, c.h)
-            self.assertLessEqual(ct, ft)
-            self.assertGreaterEqual(cb - 4 - h(c.did), fb - 0.01)              # a card played, and what it did
+        self.assertGreaterEqual(fb, max(mt, lt) - 0.01)                       # the field over both
+        tb, tt = corner(W.them)
+        self.assertAlmostEqual(tt, bh)                                        # theirs: the top right
+        self.assertGreaterEqual(tb, ft - 0.01)
+        self.assertGreater(W.them.ring.points[1][4], bw / 2)
+        them_left = W.them.name.points[1][4] - W.them.name.width              # (TOPRIGHT: x is its right edge)
+        for c in list(W.backs.values())[:W.backsShown]:                       # their hand, face down: beside it
+            self.assertLessEqual(c.points[1][4] + c.width, them_left + 0.01)
+            self.assertTrue(c.back)
+        lanes = {}
+        for name, lane in (("them", them), ("mine", mine)):
+            if lane.shown == 0:
+                continue
+            wb, wt = span(lane.who, h(lane.who))
+            low = min(span(c, c.h)[0] - 4 - h(c.did) for c in list(lane.cards.values())[:lane.shown])
+            lanes[name] = (low, wt)
+            self.assertGreaterEqual(low, fb - 0.01)                           # inside the field
+            self.assertLessEqual(wt, ft + 0.01)
+        if "them" in lanes and "mine" in lanes:
+            self.assertGreaterEqual(lanes["them"][0], lanes["mine"][1] - 0.01)   # theirs over yours, apart
+        if "them" in lanes:                                                   # theirs toward their corner
+            self.assertGreater(them.cards[1].points[1][4], bw * 0.24)
         self.assertGreater(F.field.height, 150)                               # room enough to follow a turn
-        self.assertNotEqual(W.log[1].did.text, "")                            # and under each, what it did
+        self.assertEqual((F.w, F.h), (1366 - 2 * e.ns.TableUI.EDGE, 768 - 2 * e.ns.TableUI.EDGE))   # (the screen)
+        self.assertNotEqual(them.cards[1].did.text, "")                       # and under each, what it did
+        hand = f.sides[1].hand
+        if any(D.CanPlay(f, 1, place) for place in hand.values()):          # a card still playable: X asks first
+            self.assertTrue(self.press(e, "PAD3"))
+            self.assertIn("Cards left to play: press again", plain(F.hint.text))
+            self.assertTrue(D.MyTurn())
         # what a play did, in words: the swing it sent (and what more it got), the block it gave
         did = plain(W.Did(lua.eval("{ key = 'strike', who = 1, attack = 5, block = 0 }")))
         self.assertEqual(did, "swings 5")
@@ -44945,7 +45050,14 @@ class CardDuel(unittest.TestCase):
         else:
             self.assertIsNone(ov.PAD3)                                        # not Kel's turn: X is the game's
         self.assertIn("Give up and leave", plain(kel.ns.DuelWindow.frame.hint.text))
-        self.assertTrue(self.press(kel, "PAD4"))                              # Y: leave
+        self.assertTrue(self.press(kel, "PAD4"))                              # Y: it asks first
+        self.assertIn("Press again to give up", plain(kel.ns.DuelWindow.frame.hint.text))
+        party.run(5)                                                          # let run out: nothing given up
+        kel.update(1, 0.5)                                                    # (the window's clock: the button back)
+        self.assertNotEqual(remy.ns.Duel.view.phase, "over")
+        self.assertIn("Give up and leave", plain(kel.ns.DuelWindow.frame.hint.text))
+        self.assertTrue(self.press(kel, "PAD4"))                              # Y, and Y again: leave
+        self.assertTrue(self.press(kel, "PAD4"))
         party.run(3)
         v = remy.ns.Duel.view
         self.assertEqual((v.phase, v.ended), ("over", "f1"))

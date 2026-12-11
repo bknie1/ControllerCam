@@ -49,6 +49,8 @@ D.LASTING = 3           -- Lasting cards in play at most, besides a Seal, an Aur
 D.TRAPS = 1             -- traps set at most
 D.POINTS = 5            -- a Rogue's combo points at most
 D.FIRST_LESS = 1        -- energy less on the first player's first turn (going first: 49% of wins, was 56%)
+D.ELEMENTS = { "earth", "fire", "water", "air" }   -- a Shaman's totems: one of each in play
+D.HARMONY = 1           -- energy more each turn with a totem of every element in play
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player")) end
@@ -151,7 +153,7 @@ local function NewSide(deck, key)
                 venom = 0, venomTurns = 0, dazed = 0, surge = 0, hold = false, attacks = 0, tribes = {}, used = {},
                 swings = {}, evade = 0, dodge = 0, counter = 0, immune = false, spikes = 0, soak = 0, saved = false,
                 recent = 0, crusade = 0, fury = 0, traps = {}, petUp = 0, rapid = 0, sure = false, focus = 0,
-                dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0 }
+                dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0, totems = {}, shocked = false }
     if key then
         for i, place in ipairs(T.Order(#deck, key)) do s.draw[i] = place end
     else
@@ -195,22 +197,31 @@ local function Count(s, field, tribe)
 end
 D.Count = Count
 
--- Lasting cards in play, besides the Seal and the Aura
+-- Lasting cards in play, besides the Seal and the Aura (a pet, the totems)
 local function Lasting(s)
     local n = 0
     for _, key in ipairs(s.bannerKeys) do
         local c = C[key]
-        if not (c.seal or c.aura or c.pet) then n = n + 1 end
+        if not (c.seal or c.aura or c.pet or c.totem) then n = n + 1 end
     end
     return n
 end
 D.Lasting = Lasting
+
+-- A Shaman's totems in play
+local function Totems(s)
+    local n = 0
+    for _, el in ipairs(D.ELEMENTS) do if s.totems[el] then n = n + 1 end end
+    return n
+end
+D.Totems = Totems
 
 -- What a card costs now (Rapid Fire: attack cards free)
 local function Cost(s, c)
     if s.focus > 0 then return 0 end
     if s.rapid > 0 and ((c.attack or 0) > 0 or c.roll or c.multi or c.command) then return 0 end
     if c.holy then return c.cost + Count(s, "holyTax") end
+    if c.totem then return math.max(0, c.cost - Count(s, "totemCheap")) end
     return c.cost
 end
 D.Cost = Cost
@@ -228,6 +239,8 @@ local function Unbanner(s, key)
     if s.seal == key then s.seal = nil end
     if s.aura == key then s.aura = nil end
     if s.pet == key then s.pet = nil end
+    local el = C[key] and C[key].totem
+    if el and s.totems[el] == key then s.totems[el] = nil end
     s.left[key] = nil
     for i = #s.bannerKeys, 1, -1 do
         if s.bannerKeys[i] == key then table.remove(s.bannerKeys, i); break end
@@ -333,21 +346,29 @@ local function Begin(f, who, turn)
     s.energy = math.max(0, D.ENERGY + s.surge - s.dazed + Count(s, "mana"))
     s.surge, s.dazed, s.played, s.bear, s.attacks, s.tribes = 0, 0, 0, false, 0, {}
     s.immune, s.spikes, s.crusade, s.lastDef, s.rapid, s.sure = false, 0, 0, nil, 0, false
-    s.dullTurn, s.pierceTurn, s.lastSchool = 0, 0, nil
+    s.dullTurn, s.pierceTurn, s.lastSchool, s.shocked = 0, 0, nil, false
     s.evade = s.evade + Count(s, "evadeEach")
+    s.counter = s.counter + Count(s, "counterEach")
+    if Totems(s) == #D.ELEMENTS then                         -- (a totem of every element: more energy)
+        s.energy = s.energy + D.HARMONY
+        begun.harmony = true
+    end
     if s.venomTurns > 0 then
         s.health = s.health - s.venom
         begun.poison = s.venom
         s.venomTurns = s.venomTurns - 1
         if Down(f, s) then f.winner = 3 - who; return end
     end
+    local up = Count(s, "totemUp")                           -- (Totemic Mastery: every totem does more)
     for _, key in ipairs(s.bannerKeys) do
         local c = C[key]
-        if c.heal then begun.heal = begun.heal + Mend(s, c.heal) end
-        if c.ward then s.block = s.block + c.ward; begun.ward = begun.ward + c.ward end
+        local more = c.totem and up or 0
+        if c.heal then begun.heal = begun.heal + Mend(s, c.heal + more) end
+        if c.ward then s.block = s.block + c.ward + more; begun.ward = begun.ward + c.ward + more end
         if c.each then                                       -- (a pet: its swing, as an attack card's)
-            local amount = c.pet and PetSwing(s) or c.each
-            s.swings[#s.swings + 1] = { key = key, amount = amount, venom = c.bleed, turns = c.bleed and 2 or nil }
+            local amount = c.pet and PetSwing(s) or (c.each + more)
+            s.swings[#s.swings + 1] = { key = key, amount = amount, venom = c.bleed, turns = c.bleed and 2 or nil,
+                                        magic = c.magic or nil }
             begun.swing = begun.swing + amount
         end
     end
@@ -379,7 +400,7 @@ local function Defence(c)
 end
 D.Defence = Defence
 
--- Can this card be played now? true, or false and why ("hand", "energy", "opener", "health", "lasting", "pet",
+-- Can this card be played now? true, or false and why ("hand", "energy", "opener", "health", "lasting", "pet", "shock",
 -- "traps", "over")
 function D.CanPlay(f, who, place)
     if f.winner or f.over then return false, "over" end
@@ -398,8 +419,9 @@ function D.CanPlay(f, who, place)
     if c.opener and s.played > 0 then return false, "opener" end
     if c.needsStealth and not s.stealth then return false, "stealth" end
     if c.finisher and s.points == 0 then return false, "points" end
+    if c.shock and s.shocked then return false, "shock" end
     if c.hurt and s.health <= c.hurt then return false, "health" end
-    if c.banner and not (c.seal or c.aura or c.pet) and Lasting(s) >= D.LASTING then return false, "lasting" end
+    if c.banner and not (c.seal or c.aura or c.pet or c.totem) and Lasting(s) >= D.LASTING then return false, "lasting" end
     return true
 end
 
@@ -456,6 +478,9 @@ local function Apply(f, who, key)
         if points > 0 and Count(s, "finEnergy") > 0 then s.energy = s.energy + Count(s, "finEnergy") end
     end
     if c.needsStealth and attack > 0 then attack = attack + Count(s, "stealthUp") end
+    if c.perTotem and attack > 0 then attack = attack + c.perTotem * Totems(s) end   -- (the Shaman: the totems out)
+    if c.element and s.totems[c.element] and attack > 0 then attack = attack + (c.elementUp or 0); out.element = true end
+    if c.shock then s.shocked = true end
     local up = c.formUp and s.aura == c.formUp.form and c.formUp or nil   -- (the Druid: stronger in its form)
     if up then attack, block = attack + (up.attack or 0), block + (up.block or 0) end
     if Attacks(c) then s.stealth = false end                 -- (an attack breaks Stealth; Sap, Premeditation keep it)
@@ -533,6 +558,19 @@ local function Apply(f, who, key)
         if s.pet then Unbanner(s, s.pet) end
         s.pet = key
     end
+    if c.totem then                                          -- (one totem of each element: the old one goes)
+        if s.totems[c.totem] then Unbanner(s, s.totems[c.totem]) end
+        s.totems[c.totem] = key
+    end
+    if c.recall then                                         -- (Totemic Recall: every totem back, for mending and energy)
+        local n = 0
+        for _, el in ipairs(D.ELEMENTS) do
+            if s.totems[el] then Unbanner(s, s.totems[el]); n = n + 1 end
+        end
+        out.recalled = n
+        out.mended = (out.mended or 0) + Mend(s, (c.recallMend or 0) * n)
+        s.energy = s.energy + (c.recallEnergy or 0) * n
+    end
     if c.trap then s.traps[#s.traps + 1] = key end
     if c.petUp then s.petUp = s.petUp + c.petUp end
     if c.mark then s.crusade = s.crusade + c.mark end
@@ -545,8 +583,8 @@ local function Apply(f, who, key)
         out.stripped = o.bannerKeys[#o.bannerKeys]
         Unbanner(o, out.stripped)
     end
-    if c.mend or (up and up.mend) then
-        out.mended = (out.mended or 0) + Mend(s, (c.mend or 0) + (up and up.mend or 0))
+    if c.mend or (up and up.mend) or c.perTotemMend then
+        out.mended = (out.mended or 0) + Mend(s, (c.mend or 0) + (up and up.mend or 0) + (c.perTotemMend or 0) * Totems(s))
     end
     if school == "arcane" then Draw(s, #s.hand + 1) end
     if school then out.school = school end
@@ -638,7 +676,8 @@ local function Play(f, who, place)
     local out = f.out
     f.last = { who = who, key = key, attack = attack, block = block, rolls = rolls, stole = f.stole,
                mended = out.mended, judged = out.judged, chain = out.chain, echo = out.echo, sprung = out.sprung,
-               stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent }
+               stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
+               element = out.element, recalled = out.recalled }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end
@@ -1212,6 +1251,31 @@ end
 D.IsBrought = Bringing
 
 -- What A, X and Y do now: { a = { text, fn }, x = ..., y = ... }
+-- A press that would be hard to take back (giving a match up, ending a turn with a card still playable) asks first:
+-- its button says "press again", and a second press within D.CONFIRM seconds does it
+D.CONFIRM = 4
+local function Clock() return GetTime and GetTime() or 0 end
+
+function D.Asking(what)
+    local c = D.confirm
+    return c ~= nil and c.what == what and Clock() - c.at < D.CONFIRM
+end
+
+local function Confirmed(what, label, again, act)
+    if D.Asking(what) then
+        return { again, function() D.confirm = nil; return act() end }
+    end
+    return { label, function() D.confirm = { what = what, at = Clock() }; return true end }
+end
+
+-- A card in your hand you could still play this turn?
+local function Playable(f, me)
+    for _, place in ipairs(f.sides[me].hand) do
+        if D.CanPlay(f, me, place) then return true end
+    end
+    return false
+end
+
 function D.Choices()
     local out = {}
     local grouped = ns.Comm and ns.Comm.GroupChannel()
@@ -1253,7 +1317,9 @@ function D.Choices()
         if item and item.place and D.CanPlay(v.f, me, item.place) then
             out.a = { L["Play %s"]:format(D.Name(item.key)), function() return D.Send("p" .. D.Place(item.place)) end }
         end
-        out.x = { L["End your turn"], function() return D.Send("e") end }
+        local function End() return D.Send("e") end
+        out.x = Playable(v.f, me) and Confirmed("e", L["End your turn"], L["Cards left to play: press again"], End)
+            or { L["End your turn"], End }
     elseif D.MyPick() then
         if item and item.place and not item.taken then
             out.a = { L["Take %s"]:format(D.Name(item.key)), function() return D.Send("k" .. D.Place(item.place)) end }
@@ -1262,10 +1328,12 @@ function D.Choices()
         out.a = { v and v.phase == "over" and L["Play again"] or L["Start the match"], function() return D.Start() end }
     end
     local playing = v and (v.phase == "play" or v.phase == "seal" or v.phase == "draft")
-    if D.practice then
-        out.y = { playing and L["Give up the practice"] or L["Leave the practice"], function() return D.Leave() end }
+    local function Leave() return D.Leave() end
+    if playing then
+        out.y = Confirmed("y", D.practice and L["Give up the practice"] or L["Give up and leave"],
+            L["Press again to give up"], Leave)
     else
-        out.y = { playing and L["Give up and leave"] or L["Leave the table"], function() return D.Leave() end }
+        out.y = { D.practice and L["Leave the practice"] or L["Leave the table"], Leave }
     end
     return out
 end

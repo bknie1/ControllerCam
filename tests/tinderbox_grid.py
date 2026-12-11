@@ -52,6 +52,11 @@ DECKS = [
      ["sinister", "sinister", "sinister", "eviscerate", "eviscerate", G, G, "evasion", "sliceanddice", "instantpoison"]),
     ("Rogue stealth 5/3/2", "ROGUE",
      ["stealth", "stealth", "ambush", "ambush", "cheapshot", "sinister", "eviscerate", G, G, "evasion"]),
+    ("Shaman totems 3/3/4", "SHAMAN",
+     ["searing", "healingstream", "stoneskin", "sentry", "bolt", "bolt", "chainlightning", "chainlightning", G,
+      "totemicrecall"]),
+    ("Shaman shocks 5/3/2", "SHAMAN",
+     ["earthshock", "flameshock", "frostshock", "bolt", "bolt", "stormstrike", G, G, "searing", "rockbiter"]),
     ("Priest shadow 4/4/2", "PRIEST",
      ["shadowform", "mindblast", "mindblast", "swpain", "mindflay", G, G, "shield", "fade", "innerfocus"]),
 ]
