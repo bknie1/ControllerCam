@@ -12,17 +12,15 @@
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local L = ns.L
-local C = ns.colors
-local K, T, P = ns.Cards, ns.Table, ns.Poker
+local K, T, P, U = ns.Cards, ns.Table, ns.Poker, ns.TableUI   -- (the look every table game shares: TableUI.lua)
 
 local W = { seats = {}, board = {}, hand = {} }
 ns.PokerWindow = W
 
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
-local WIDTH, HEIGHT = 760, 470
-local SEAT_W, SEAT_H = 118, 92
-local GOLD = "|cffffd24d"
+local SEAT_W, SEAT_H = 140, 92
+local GOLD = U.GOLD
 
 local frame
 
@@ -33,123 +31,67 @@ function W.Press(key) W:Pad(key) end
 ---------------------------------------------------------------------------
 -- Building
 ---------------------------------------------------------------------------
-local NewCard, Paint = K.NewFace, K.Paint          -- (the card face every card game draws: Cards.lua)
-
 local function Build()
-    frame = CreateFrame("Frame", "ControllerCamHUD_PokerWindow", UIParent)
-    frame:SetSize(WIDTH, HEIGHT)
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-    frame:SetFrameStrata("DIALOG")
-    frame:EnableMouse(true)
-    frame.back = frame:CreateTexture(nil, "BACKGROUND")
-    frame.back:SetAllPoints(frame)
-    frame.back:SetColorTexture(0.04, 0.06, 0.08, 0.96)
-    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
-        local t = frame:CreateTexture(nil, "BORDER")
-        t:SetPoint(side[1], frame, side[1])
-        t:SetPoint(side[2], frame, side[2])
-        t:SetHeight(1)
-        t:SetColorTexture(0.95, 0.8, 0.4, 0.6)
-    end
-    frame.title = ns.FontString(frame, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, -10)
-    frame.title:SetText(L["Poker"])
-    frame.sub = ns.FontString(frame, 9, "LEFT")
-    frame.sub:SetPoint("LEFT", frame.title, "RIGHT", 10, -1)
-    frame.sub:SetTextColor(unpack(C.muted))
+    frame = U.Window("ControllerCamHUD_PokerWindow", L["Poker"], W, function() W:Clock() end)
+    U.Felt(frame, 40, 318)
 
-    -- the seats
+    -- the seats, on the felt
+    local across = P.SEATS * (SEAT_W + 6) - 6
     for i = 1, P.SEATS do
-        local s = CreateFrame("Frame", nil, frame)
-        s:SetSize(SEAT_W, SEAT_H)
-        s:SetPoint("TOPLEFT", frame, "TOPLEFT", 14 + (i - 1) * (SEAT_W + 6), -38)
-        s.bg = s:CreateTexture(nil, "BACKGROUND")
-        s.bg:SetAllPoints(s)
-        s.bg:SetColorTexture(0.08, 0.12, 0.1, 0.95)
-        s.turn = s:CreateTexture(nil, "BORDER")
-        s.turn:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT")
-        s.turn:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT")
-        s.turn:SetHeight(3)
-        s.turn:SetColorTexture(1, 0.82, 0.3, 1)
-        s.name = ns.FontString(s, 11, "LEFT")
+        local s = U.Panel(frame, SEAT_W, SEAT_H)
+        s:SetPoint("TOPLEFT", frame, "TOPLEFT", (U.WIDTH - across) / 2 + (i - 1) * (SEAT_W + 6), -46)
+        s.name = U.Text(s, "body")
         s.name:SetPoint("TOPLEFT", s, "TOPLEFT", 6, -5)
         s.name:SetWidth(SEAT_W - 12)
-        s.chips = ns.FontString(s, 9, "LEFT")
+        s.chips = U.Text(s, "note")
         s.chips:SetPoint("TOPLEFT", s.name, "BOTTOMLEFT", 0, -2)
-        s.chips:SetTextColor(unpack(C.muted))
-        s.state = ns.FontString(s, 9, "LEFT")
+        s.state = U.Text(s, "note")
+        s.state:SetTextColor(1, 1, 1)
         s.state:SetPoint("TOPLEFT", s.chips, "BOTTOMLEFT", 0, -2)
-        s.dealer = ns.FontString(s, 8, "RIGHT")
+        s.dealer = U.Text(s, "small", "RIGHT")
         s.dealer:SetPoint("TOPRIGHT", s, "TOPRIGHT", -5, -6)
-        s.dealer:SetTextColor(1, 0.82, 0.3)
-        s.cards = { NewCard(s, 26, 36, 9), NewCard(s, 26, 36, 9) }
-        s.cards[1]:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT", 6, 6)
-        s.cards[2]:SetPoint("LEFT", s.cards[1], "RIGHT", 3, 0)
+        s.dealer:SetTextColor(unpack(U.COLOURS.gold))
+        s.cards = { U.Card(s, "small"), U.Card(s, "small") }
+        U.Place(s.cards[1], "BOTTOMLEFT", s, "BOTTOMLEFT", 6, 6)
+        U.Place(s.cards[2], "BOTTOMLEFT", s, "BOTTOMLEFT", 6 + U.CARD.small[1] + 3, 6)
         W.seats[i] = s
     end
 
-    -- the felt, the cards on the table, the pot
-    frame.felt = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    frame.felt:SetPoint("TOPLEFT", frame, "TOPLEFT", 14, -140)
-    frame.felt:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -14, -140)
-    frame.felt:SetHeight(170)
-    frame.felt:SetColorTexture(0.05, 0.2, 0.12, 0.95)
+    -- the cards on the table, the pot, what just happened
+    local bw = U.CARD.board[1]
     for i = 1, 5 do
-        local c = NewCard(frame, 52, 74, 15)
-        c:SetPoint("TOP", frame, "TOP", (i - 3) * 58, -156)
+        local c = U.Card(frame, "board")
+        U.Place(c, "TOP", frame, "TOP", (i - 3) * (bw + 6), -152)
         W.board[i] = c
     end
-    frame.pot = ns.FontString(frame, 12, "CENTER")
-    frame.pot:SetPoint("TOP", frame, "TOP", 0, -238)
-    frame.last = ns.FontString(frame, 10, "CENTER")
+    frame.pot = U.Text(frame, "head", "CENTER")
+    frame.pot:SetPoint("TOP", frame, "TOP", 0, -236)
+    frame.last = U.Text(frame, "body", "CENTER")
     frame.last:SetPoint("TOP", frame.pot, "BOTTOM", 0, -6)
-    frame.last:SetWidth(WIDTH - 60)
-    frame.status = ns.FontString(frame, 11, "CENTER")
-    frame.status:SetPoint("CENTER", frame.felt, "CENTER", 0, 0)
-    frame.status:SetWidth(WIDTH - 120)
+    frame.last:SetWidth(U.WIDTH - 60)
+    frame.status = U.Text(frame, "body", "CENTER")
+    frame.status:SetPoint("CENTER", frame.felt, "CENTER", 0, -30)
+    frame.status:SetWidth(U.WIDTH - 120)
     if frame.status.SetWordWrap then frame.status:SetWordWrap(true) end
-    frame.fair = ns.FontString(frame, 8, "RIGHT")
+    frame.fair = U.Text(frame, "small", "RIGHT")
     frame.fair:SetPoint("BOTTOMRIGHT", frame.felt, "BOTTOMRIGHT", -8, 6)
-    frame.fair:SetTextColor(unpack(C.muted))
 
-    -- your hand
+    -- your hand, and the band: your chips, whose turn, how much a raise is
+    local hw = U.CARD.large[1]
     for i = 1, 2 do
-        local c = NewCard(frame, 60, 86, 17)
-        c:SetPoint("TOPLEFT", frame, "TOPLEFT", 18 + (i - 1) * 66, -322)
+        local c = U.Card(frame, "large")
+        U.Place(c, "TOPLEFT", frame, "TOPLEFT", 20 + (i - 1) * (hw + 6), -326)
         W.hand[i] = c
     end
-    frame.handName = ns.FontString(frame, 12, "LEFT")
-    frame.handName:SetPoint("TOPLEFT", frame, "TOPLEFT", 160, -330)
+    frame.handName = U.Text(frame, "head")
+    frame.handName:SetPoint("TOPLEFT", frame, "TOPLEFT", 20 + 2 * (hw + 6) + 10, -334)
     frame.handName:SetWidth(300)
-    frame.turn = ns.FontString(frame, 11, "RIGHT")
-    frame.turn:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, -330)
-    frame.turn:SetWidth(280)
-    frame.amount = ns.FontString(frame, 9, "RIGHT")
-    frame.amount:SetPoint("TOPRIGHT", frame.turn, "BOTTOMRIGHT", 0, -6)
-    frame.amount:SetWidth(280)
-    frame.amount:SetTextColor(unpack(C.muted))
-    frame.hint = ns.FontString(frame, 9, "LEFT")
-    frame.hint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 14, 10)
-    frame.hint:SetTextColor(unpack(C.muted))
+    frame.chips, frame.turn, frame.amount = frame.score.left, frame.score.right, frame.score.note
+    frame.chips:ClearAllPoints()
+    frame.chips:SetPoint("TOPLEFT", frame.handName, "BOTTOMLEFT", 0, -8)
 
-    W.keys = ns.PadKeys("Poker", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
-    W.act = {}                                            -- (each of A, X and Y bound only while it has a use)
-    for which, key in pairs(W.ACT) do
-        W.act[which] = ns.PadKeys("Poker" .. which:upper(), { key }, function(k) W:Pad(k) end)
-    end
-    frame:SetScript("OnHide", ns.Protect(function()
-        W.keys:Set(false)
-        for _, k in pairs(W.act) do k:Set(false) end
-    end))
-    local wait = 0
-    frame:SetScript("OnUpdate", ns.Protect(function(_, dt)        -- (the turn's seconds count down)
-        wait = wait - (dt or 0)
-        if wait > 0 then return end
-        wait = 0.5
-        W:Clock()
-    end))
+    U.Keys(W, "Poker", W.KEYS, frame)
     frame:Hide()
-    W.frame = frame
 end
 
 ---------------------------------------------------------------------------
@@ -257,7 +199,7 @@ function W:Refresh()
             for k = 1, 2 do
                 local card = seat and seat.cards[k]
                 if i == me and P.mine and v and P.mine.hand == v.hand and v.phase ~= "show" then card = nil end
-                Paint(s.cards[k], card, not card and inHand)
+                U.Paint(frame, s.cards[k], card, not card and inHand, (i - 1) * U.DEAL_STEP)
             end
             if seat and v.phase == "show" and v.results[i] then
                 s.state:SetText(GOLD .. L["Wins %d"]:format(v.results[i]) .. "|r")
@@ -270,7 +212,11 @@ function W:Refresh()
 
     -- the table
     local board = v and v.board or {}
-    for i, c in ipairs(W.board) do Paint(c, board[i], false) end
+    local dealt = 0                                       -- (the cards new on the table come down one by one)
+    for i, c in ipairs(W.board) do
+        if board[i] and not c.was then dealt = dealt + 1 end
+        U.Paint(frame, c, board[i], false, dealt * U.DEAL_STEP)
+    end
     local playing = v and (v.phase == "bet" or v.phase == "show" or v.phase == "seal")
     frame.pot:SetText(playing and v.pot > 0 and L["Pot %d"]:format(v.pot) or "")
     local line = v and Did(v.last, names) or ""
@@ -298,7 +244,7 @@ function W:Refresh()
 
     -- your hand
     local mine = P.mine and v and P.mine.hand == v.hand and P.mine.cards or nil
-    for i, c in ipairs(W.hand) do Paint(c, mine and mine[i], false) end
+    for i, c in ipairs(W.hand) do U.Paint(frame, c, mine and mine[i], false, (i - 1) * U.DEAL_STEP) end
     if mine and #mine == 2 then
         local all = { mine[1], mine[2] }
         for _, c in ipairs(board) do all[#all + 1] = c end
@@ -306,9 +252,28 @@ function W:Refresh()
     else
         frame.handName:SetText("")
     end
+    local seat = me and v and v.seats[me]
+    frame.chips:SetText(seat and L["%d chips"]:format(seat.chips) or "")
     frame.turn:SetText("")
     frame.amount:SetText("")
     W:Clock()
+
+    -- chips in the pot; your turn (at a party's table); the end of a hand, and of the game, across the felt
+    local last = v and v.last
+    if U.Changed(W, "act", last and (last.kind == "c" or last.kind == "b" or last.kind == "r" or last.kind == "A")
+        and (v.hand .. ":" .. last.seat .. ":" .. last.kind .. ":" .. (last.amount or 0))) then U.Sound("chips") end
+    if U.Changed(W, "turn", not P.practice and P.MyTurn() and (v.hand .. ":" .. #board .. ":" .. v.pot)) then
+        U.Sound("turn")
+    end
+    if U.Changed(W, "show", v and v.phase == "show" and v.hand) then
+        local mineWon = me and v.results[me]
+        local played = seat and (seat.flag == "a" or seat.flag == "A")
+        U.Banner(frame, mineWon and L["You win %d"]:format(mineWon) or (line ~= "" and line or ""),
+            mineWon and true or (played and false or nil), 290)
+    end
+    if U.Changed(W, "over", v and v.phase == "over" and (v.winner or 0)) then
+        U.Banner(frame, status, v.winner == me, 290)
+    end
 
     -- what the buttons do
     local choices = P.Choices()
@@ -321,9 +286,7 @@ function W:Refresh()
     end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
     if P.ChoosingBots() then hints[#hints + 1] = { "PADDLEFT", L["How many NPC players"], mouse = false } end
-    hints[#hints + 1] = { "PAD2", L["Close"] }
-    ns.Hints(frame.hint, hints, W.Press)
-    for which, k in pairs(W.act) do k:Set(choices[which] ~= nil) end
+    U.Hints(W, hints, choices)
 end
 
 ---------------------------------------------------------------------------
@@ -351,17 +314,12 @@ function W:Pad(key)
     return true
 end
 
-function W:Close()
-    if frame then frame:Hide() end
-    if self.keys then self.keys:Set(false) end
-    for _, k in pairs(self.act or {}) do k:Set(false) end
-end
+function W:Close() U.Close(self) end
 
 function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
-    frame:Show()
-    self.keys:Set(true)
+    U.Open(self)
     T.Ask()                                               -- (a table opened before you came)
     self:Refresh()
     return true

@@ -80,6 +80,8 @@ Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
 le poker (Texas Hold'em), le blackjack et le duel de cartes, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud duel (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et au duel contre le mannequin d'entraînement ; ou ouvre une table de poker ou de duel pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Jeux de cartes : sons
+les sons du jeu lui-même aux tables de cartes : un froissement quand des cartes sont distribuées ou jouées, des pièces quand des jetons sont misés, un clic quand c'est ton tour à la table de ton groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1338,6 +1340,7 @@ Pot %d
 %s gagne %d
 Main %d : la donne correspondait aux nombres scellés
 Main %d : la donne ne correspondait pas aux nombres scellés
+Tu gagnes %d
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
@@ -1364,6 +1367,8 @@ Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 La banque tire jusqu'à 17.
 Tu n'as plus de jetons. La banque te donne une nouvelle pile.
 Ta mise : %d
+Tu perds %d
+Égalité
 ouvre ou ferme le blackjack contre la banque, pour des jetons (jamais pour de l'or) : un gobelin donne les cartes, la banque reste sur tout 17 et le blackjack paie 3 contre 2. Tu joues seul ; tes jetons sont gardés
 Frappe
 Garde

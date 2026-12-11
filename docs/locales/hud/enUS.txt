@@ -80,6 +80,8 @@ Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
 poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Card games: sounds
+the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1338,6 +1340,7 @@ Pot %d
 %s wins %d
 Hand %d: the deal matched the sealed numbers
 Hand %d: the deal did not match the sealed numbers
+You win %d
 Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
@@ -1364,6 +1367,8 @@ Set your bet with the d-pad, then A deals.
 The house draws to 17.
 You are out of chips. The house gives you a new stack.
 Your bet: %d
+You lose %d
+A push
 open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
 Strike
 Guard

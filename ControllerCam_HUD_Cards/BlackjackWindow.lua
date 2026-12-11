@@ -9,8 +9,7 @@
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local L = ns.L
-local C = ns.colors
-local K, B = ns.Cards, ns.Blackjack
+local K, B, U = ns.Cards, ns.Blackjack, ns.TableUI   -- (the look every table game shares: TableUI.lua)
 
 local W = { house = {}, you = {} }
 ns.BlackjackWindow = W
@@ -18,9 +17,7 @@ ns.BlackjackWindow = W
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 W.CARDS = 8             -- cards shown in a hand at most (a ninth cannot be under 21)
-local WIDTH, HEIGHT = 600, 400
-local CARD_W, CARD_H = 56, 80
-local GOLD = "|cffffd24d"
+local GAP = 8
 
 local frame
 
@@ -30,75 +27,35 @@ function W.Press(key) W:Pad(key) end
 -- Building
 ---------------------------------------------------------------------------
 local function Row(list, y)
+    local w = U.CARD.large[1]
+    local x0 = (U.WIDTH - (W.CARDS * (w + GAP) - GAP)) / 2
     for i = 1, W.CARDS do
-        local c = K.NewFace(frame, CARD_W, CARD_H, 16)
-        c:SetPoint("TOPLEFT", frame, "TOPLEFT", 24 + (i - 1) * (CARD_W + 8), y)
+        local c = U.Card(frame, "large")
+        U.Place(c, "TOPLEFT", frame, "TOPLEFT", x0 + (i - 1) * (w + GAP), y)
         list[i] = c
     end
+    return x0
 end
 
 local function Build()
-    frame = CreateFrame("Frame", "ControllerCamHUD_BlackjackWindow", UIParent)
-    frame:SetSize(WIDTH, HEIGHT)
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-    frame:SetFrameStrata("DIALOG")
-    frame:EnableMouse(true)
-    frame.back = frame:CreateTexture(nil, "BACKGROUND")
-    frame.back:SetAllPoints(frame)
-    frame.back:SetColorTexture(0.04, 0.06, 0.08, 0.96)
-    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
-        local t = frame:CreateTexture(nil, "BORDER")
-        t:SetPoint(side[1], frame, side[1])
-        t:SetPoint(side[2], frame, side[2])
-        t:SetHeight(1)
-        t:SetColorTexture(0.95, 0.8, 0.4, 0.6)
-    end
-    frame.felt = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    frame.felt:SetPoint("TOPLEFT", frame, "TOPLEFT", 14, -36)
-    frame.felt:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -14, 64)
-    frame.felt:SetColorTexture(0.05, 0.2, 0.12, 0.95)
-    frame.title = ns.FontString(frame, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, -10)
-    frame.title:SetText(L["Blackjack"])
-    frame.sub = ns.FontString(frame, 9, "LEFT")
-    frame.sub:SetPoint("LEFT", frame.title, "RIGHT", 10, -1)
-    frame.sub:SetTextColor(unpack(C.muted))
+    frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Blackjack"], W)
+    U.Felt(frame, 44, 392)
     frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2."])
 
-    frame.houseName = ns.FontString(frame, 11, "LEFT")
-    frame.houseName:SetPoint("TOPLEFT", frame, "TOPLEFT", 24, -46)
-    Row(W.house, -64)
-    frame.said = ns.FontString(frame, 12, "CENTER")
-    frame.said:SetPoint("TOP", frame, "TOP", 0, -160)
-    frame.said:SetWidth(WIDTH - 60)
+    local x0 = Row(W.house, -82)
+    frame.houseName = U.Text(frame, "head")
+    frame.houseName:SetPoint("TOPLEFT", frame, "TOPLEFT", x0, -58)
+    frame.said = U.Text(frame, "body", "CENTER")
+    frame.said:SetPoint("TOP", frame, "TOP", 0, -186)
+    frame.said:SetWidth(U.WIDTH - 60)
     if frame.said.SetWordWrap then frame.said:SetWordWrap(true) end
-    frame.youName = ns.FontString(frame, 11, "LEFT")
-    frame.youName:SetPoint("TOPLEFT", frame, "TOPLEFT", 24, -198)
-    Row(W.you, -216)
+    Row(W.you, -272)
+    frame.youName = U.Text(frame, "head")
+    frame.youName:SetPoint("TOPLEFT", frame, "TOPLEFT", x0, -248)
 
-    frame.chips = ns.FontString(frame, 12, "LEFT")
-    frame.chips:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 18, 38)
-    frame.bet = ns.FontString(frame, 12, "RIGHT")
-    frame.bet:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -18, 38)
-    frame.amount = ns.FontString(frame, 9, "RIGHT")
-    frame.amount:SetPoint("BOTTOMRIGHT", frame.bet, "TOPRIGHT", 0, 4)
-    frame.amount:SetWidth(360)
-    frame.amount:SetTextColor(unpack(C.muted))
-    frame.hint = ns.FontString(frame, 9, "LEFT")
-    frame.hint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 14, 10)
-    frame.hint:SetTextColor(unpack(C.muted))
-
-    W.keys = ns.PadKeys("Blackjack", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
-    W.act = {}                                            -- (each of A, X and Y bound only while it has a use)
-    for which, key in pairs(W.ACT) do
-        W.act[which] = ns.PadKeys("Blackjack" .. which:upper(), { key }, function(k) W:Pad(k) end)
-    end
-    frame:SetScript("OnHide", ns.Protect(function()
-        W.keys:Set(false)
-        for _, k in pairs(W.act) do k:Set(false) end
-    end))
+    frame.chips, frame.bet, frame.amount = frame.score.left, frame.score.right, frame.score.note
+    U.Keys(W, "Blackjack", W.KEYS, frame)
     frame:Hide()
-    W.frame = frame
 end
 
 ---------------------------------------------------------------------------
@@ -107,10 +64,12 @@ end
 local function Paint(list, cards, hidden)
     for i, c in ipairs(list) do
         local card = cards and cards[i]
-        if hidden and i == 2 and card then K.Paint(c, nil, true)
-        else K.Paint(c, card, false) end
+        if hidden and i == 2 and card then U.Paint(frame, c, nil, true, (i - 1) * U.DEAL_STEP)
+        else U.Paint(frame, c, card, false, (i - 1) * U.DEAL_STEP) end
     end
 end
+
+local WON = { blackjack = true, win = true, houseBust = true }
 
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
@@ -125,7 +84,7 @@ function W:Refresh()
     else
         frame.houseName:SetText(L["The house"])
     end
-    frame.youName:SetText(h and (GOLD .. L["You: %d"]:format(B.Total(h.you)) .. "|r") or "")
+    frame.youName:SetText(h and (U.GOLD .. L["You: %d"]:format(B.Total(h.you)) .. "|r") or "")
     local said = ""
     if not h then
         said = B.Chips() >= B.MIN and L["Set your bet with the d-pad, then A deals."] or ""
@@ -143,15 +102,21 @@ function W:Refresh()
     frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
 
+    -- a bet down; the end of a hand across the felt
+    if U.Changed(W, "bet", h and h.deck) then U.Sound("chips") end           -- (each hand its own deck)
+    if U.Changed(W, "done", h and h.phase == "done" and h) then
+        local net = (h.paid or 0) - h.bet
+        U.Banner(frame, net > 0 and L["You win %d"]:format(net) or (net < 0 and L["You lose %d"]:format(-net) or L["A push"]),
+            WON[h.result] and true or (net < 0 and false or nil), 220)
+    end
+
     local choices = B.Choices()
     local hints = {}
     if choices.a then hints[#hints + 1] = { "PAD1", choices.a[1] } end
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
     if betting then hints[#hints + 1] = { "PADDUP", L["Amount"], mouse = false } end
-    hints[#hints + 1] = { "PAD2", L["Close"] }
-    ns.Hints(frame.hint, hints, W.Press)
-    for which, k in pairs(W.act) do k:Set(choices[which] ~= nil) end
+    U.Hints(W, hints, choices)
 end
 
 ---------------------------------------------------------------------------
@@ -178,17 +143,12 @@ function W:Pad(key)
     return true
 end
 
-function W:Close()
-    if frame then frame:Hide() end
-    if self.keys then self.keys:Set(false) end
-    for _, k in pairs(self.act or {}) do k:Set(false) end
-end
+function W:Close() U.Close(self) end
 
 function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
-    frame:Show()
-    self.keys:Set(true)
+    U.Open(self)
     self:Refresh()
     return true
 end

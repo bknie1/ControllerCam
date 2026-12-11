@@ -80,6 +80,8 @@ Flugspiel: Klänge
 die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele
 Poker (Texas Hold'em), Blackjack und das Kartenduell, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud duel (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und das Duell gegen die Trainingspuppe; oder eröffne einen Poker- oder Dueltisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
+Kartenspiele: Klänge
+die eigenen Klänge des Spiels an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Chips gesetzt werden, ein Klicken, wenn du am Tisch deiner Gruppe dran bist, ein Glockenton, wenn du gewinnst, und ein dumpfer Ton, wenn du verlierst. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1338,6 +1340,7 @@ Pot %d
 %s gewinnt %d
 Hand %d: das Geben passte zu den versiegelten Zahlen
 Hand %d: das Geben passte nicht zu den versiegelten Zahlen
+Du gewinnst %d
 Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
@@ -1364,6 +1367,8 @@ Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Das Haus zieht bis 17.
 Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
 Dein Einsatz: %d
+Du verlierst %d
+Unentschieden
 Blackjack gegen das Haus öffnen oder schließen, um Chips (nie um Gold): ein Goblin gibt, das Haus bleibt bei jeder 17 stehen, und Blackjack zahlt 3 zu 2. Du spielst allein; deine Chips bleiben erhalten
 Schlag
 Abwehr

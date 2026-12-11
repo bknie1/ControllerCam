@@ -316,6 +316,12 @@ ns.RegisterSetting({
 })
 
 ns.RegisterSetting({
+    key = "cardSound", kind = "boolean", default = true, command = "cardsound", section = "Quests, chat and map",
+    label = "Card games: sounds",
+    tip = "the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those",
+})
+
+ns.RegisterSetting({
     key = "dungeonMaps", kind = "boolean", default = true, command = "dungeonmaps", section = "Quests, chat and map",
     label = "Dungeon maps",
     tip = "the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",

@@ -243,6 +243,33 @@ party").
     ever held. Out of chips, the house gives you a new stack of 1,000. The debug report shows the line.
 - **Not yet seen in the game:** both windows, the NPC players' pace, and whether they feel too loose or too tight.
 
+## Built: one look for every table game (2026-12-11)
+
+The user asked that no table game look rough beside a polished one: "Make sure any card game UI/update work gets
+shared with the other table games, too." So the card duel, poker and Blackjack are now drawn from one file,
+`ControllerCam_HUD_Cards/TableUI.lua` (`ns.TableUI`). **The rule, written at the top of that file: any change to how
+one table game looks, moves or sounds is made there, so it lands on all of them.** A window file only places its own
+things and says what they say. `TableLook` in the tests checks that no window file builds its own frame, fonts,
+cards, button line or sounds.
+
+- **The window:** the same size (760 by 480), with a dark back, a gold edge all round, a title band at the top and a
+  darker foot with the button line.
+- **The felt:** one colour for every game, with a faint gold edge. Poker's seats are panels on the felt, with a gold
+  line along the foot for the seat whose turn it is.
+- **Text sizes by role:** title, subtitle, heading, body, note, small and banner.
+- **The score band:** just above the foot. Your chips or score go on the left; your bet or whose turn it is on the
+  right, with a muted note above (how much a raise or bet moves by).
+- **Cards:** the same sizes everywhere (large, board and small for the deck; large and small for the duel's cards).
+  - A card that lands where there was none is dealt: it drops in and fades up, one after another.
+  - A card turned from its back to its face flashes: the house's hidden card, a showdown.
+  - A picked card stands up, and a card you can't play is dimmed.
+- **The banner:** the end of a hand or a match shows across the felt, gold when it's yours, and fades after about
+  three seconds.
+- **Sounds:** the game's own sound kits, behind the switch "Card games: sounds" (`cardSound`, on by default, no
+  slider):
+  - opening and closing the window, a rustle for cards dealt or played, coins for chips going in;
+  - a tick when it is your turn at a party's table, a chime for a win, a dull note for a loss.
+
 ## Roadmap
 
 1. **First version (built 2026-12-09):** starter decks only (the 8 starter cards and 2 class cards). Two players at a table, turns,

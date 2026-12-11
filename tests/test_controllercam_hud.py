@@ -41607,6 +41607,84 @@ LAY = """function(cards)
 end"""
 
 
+class TableLook(unittest.TestCase):
+    """The look every table game shares (ControllerCam_HUD_Cards: TableUI.lua): one window, felt, band of chips or
+    score and line of buttons; cards dealt and turned over the same way; a banner and the game's sounds at a win.
+    Any UI change to one table game goes to all of them."""
+
+    blackjack = SoloTableGames.blackjack
+    stack = SoloTableGames.stack
+    press = SoloTableGames.press
+    WINDOWS = ("PokerWindow.lua", "BlackjackWindow.lua", "DuelWindow.lua")
+
+    def sounds(self, e):
+        e.lua.execute("PLAYED = {} PlaySound = function(kit, channel) PLAYED[#PLAYED + 1] = kit; return true end")
+        return lambda: list(e.lua.eval("PLAYED").values())
+
+    def test_every_table_game_is_drawn_from_the_one_shared_look(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
+        U = e.ns.TableUI
+        for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow")):
+            e.cmd(cmd)
+            f = e.ns[name].frame
+            self.assertEqual((f.width, f.height), (U.WIDTH, U.HEIGHT), name)
+            self.assertIsNotNone(f.felt, name)
+            self.assertIsNotNone(f.score, name)
+            self.assertEqual(list(f.title.tcolor.values())[:3], list(U.COLOURS.title.values()), name)
+            e.cmd(cmd)
+        root = os.path.join(ROOT, "ControllerCam_HUD_Cards")
+        rule = open(os.path.join(root, "TableUI.lua"), encoding="utf-8").read()
+        self.assertIn("Any change to\n-- how one table game looks, moves or sounds is made here", rule)
+        for file in self.WINDOWS:                                              # nothing of their own
+            text = open(os.path.join(root, file), encoding="utf-8").read()
+            for own in ("ns.FontString(", 'CreateFrame("Frame", "ControllerCamHUD_', "PlaySound", "SetFrameStrata",
+                        "ns.Hints(", "K.Paint(", "K.PaintPlay(", "K.NewFace(", "K.NewPlayCard("):
+                self.assertNotIn(own, text, file)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_card_dealt_drops_in_and_the_house_card_flashes_as_it_turns(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        U = e.ns.TableUI
+        self.press(e, W, "PAD1")                                               # A: deal
+        card = W.you[1]
+        self.assertLess(card.alpha, 1)                                         # on its way down
+        rest = card.base[5]
+        self.assertGreater(card.points[1][5], rest)
+        e.update(0.6, 0.05)
+        self.assertEqual(card.alpha, 1)
+        self.assertEqual(card.points[1][5], rest)                              # at rest
+        self.press(e, W, "PAD3")                                               # X: stand: the house turns its card
+        hidden = W.house[2]
+        self.assertEqual(hidden.card, "Ts")
+        self.assertTrue(hidden.flash.shown)
+        e.update(0.5, 0.05)
+        self.assertFalse(hidden.flash.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_win_shows_across_the_felt_with_the_games_sounds_and_they_can_be_switched_off(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        played = self.sounds(e)
+        self.press(e, W, "PAD1")                                               # A: deal (a bet down, cards dealt)
+        self.assertIn(120, played())
+        self.assertIn(836, played())
+        self.press(e, W, "PAD3")
+        e.update(3, 0.25)                                                      # the house draws and busts
+        f = W.frame
+        self.assertEqual(f.banner.text, "You win 50")
+        self.assertTrue(f.banner.shown)
+        self.assertIn(878, played())                                           # a win's chime
+        e.update(4, 0.5)
+        self.assertFalse(f.banner.shown)                                       # it fades
+        e.cmd("cardsound off")
+        before = len(played())
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
+        self.press(e, W, "PAD1")
+        self.press(e, W, "PAD3")
+        e.update(3, 0.25)
+        self.assertEqual(len(played()), before)                                # quiet
+        self.assertEqual(e.errors(), [])
+
+
 class CardDuel(unittest.TestCase):
     """The card duel (ControllerCam_HUD_Cards: Duel.lua): two players of a party, each HUD keeping its own deck and
     hand. The match is a public log of plays every HUD plays by the same rules, and both sealed decks are shown and
