@@ -25,6 +25,9 @@ If Hearthstone is the warm fire you come home to, a tinderbox is the fire you ca
 | `ControllerCam_HUD_Cards/DuelCards.lua` | the cards, the class roads, decks, copies, progress (Embers) |
 | `ControllerCam_HUD_Cards/DuelBot.lua` | the Target Dummy |
 | `ControllerCam_HUD_Cards/DuelWindow.lua` | the window |
+| `ControllerCam_HUD_Cards/DuelFighters.lua` | the two players as 3D models, and what each card makes them do |
+| `ControllerCam_HUD_Cards/Media/` | the table's own art; `docs/make_tinderbox_art.py` draws it |
+| `tests/tinderbox_preview.py` | draws the window from the test mock as pictures, to judge a layout without the game |
 | `ControllerCam_HUD/Table.lua` | tables between players: seats, messages, the sealed exchange, shuffles |
 
 ## Making the reports

@@ -1607,7 +1607,6 @@ Tinderbox
 %d s
 Sua escolha
 %s escolhe
-Sua vez: %d de energia
 Vez de %s
 Energia insuficiente para esta carta.
 Só como primeira carta do seu turno.
@@ -1620,10 +1619,8 @@ Sem mais cópias: 4 de uma carta comum, 2 de uma rara, 1 de uma carta de uma vez
 Nenhum Golpe ou Guarda para trocar.
 Nenhum mascote em jogo.
 Já há uma armadilha armada.
-Fortaleza %d
 Chegando %d
 Chegando %d (%d investidas)
-Bloqueio %d
 Todo ataque erra
 Evasão %d
 Esquiva %d
@@ -1633,10 +1630,8 @@ Salvo em 1, uma vez
 Em Furtividade
 Combo %d
 Armadilhas %d
-Energia %d de %d
 Envenenado: %d por %d turnos
-Mão %d, monte de compra %d, descarte %d
-%s, faltam %d turnos
+Monte de compra %d, descarte %d
 +%d em cada ataque
 +%d em cada bloqueio
 +%d em cada murloc
@@ -1678,7 +1673,6 @@ lança %d x%d
 lança %d
 e mais %d
 +%d de bloqueio
-corrente: +1 de bloqueio
 corrente: ignora 1
 cura %d
 %s de novo
@@ -1697,13 +1691,14 @@ fora da partida
 pegou %s
 chegando %d
 envenenado
++%d energia
+Uma armadilha, virada para baixo
 %d bloqueado
 %d errados
 -%d espinhos
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
-Uma armadilha, virada para baixo
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.
 %s para abrir uma.
@@ -1715,10 +1710,7 @@ Pronto para começar.
 Esperando %s começar a partida.
 Lacrando os dois baralhos.
 Draft: escolham em turnos. As cartas voltam com seus donos.
-Caiu sobre %s: %d bloqueado, %d errados, %d na fortaleza.
-Terminar o turno agora: %d bloqueado, %d errados, você leva %d.
-Nada vem contra você neste turno.
-Suas investidas caem quando %s terminar o turno.
+Fim do turno: você leva %d
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
@@ -1731,7 +1723,6 @@ Baralho: %d de ataque, %d de bloqueio, %d de habilidade.
 %d de %d cartas na coleção. No draft: %d de %d:
 Ative o Guia de campo para ganhar cartas.
 Cartas do draft:
-Sua mão:
 Cartas do draft
 Seu baralho
 Partida %d: cada jogada bateu com os baralhos lacrados
@@ -1743,6 +1734,7 @@ No baralho
 No draft
 Brasas %d
 próxima carta em %d
+Continuar
 Escolher carta
 abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
@@ -3802,7 +3794,6 @@ Certo
 Aceitar
 Recusar
 Itens necessários:
-Continuar
 Concluir missão
 Escolha sua recompensa primeiro.
 Equipado no momento
