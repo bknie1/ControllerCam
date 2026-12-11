@@ -78,16 +78,18 @@ local function Log(line)
     ns.Note("comm: %s", line)
 end
 
--- A name as the game gives it ("Remy-Forever"), plainly ("Remy"): nil when it is secret or not a name
+-- A name as the game gives it ("Remy-Forever"; on Forever a guild message comes from "Remy Nightbreeze", a space
+-- before what follows), plainly ("Remy"): nil when it is secret or not a name
 function M.Short(name)
     if type(name) ~= "string" or ns.IsSecret(name) then return nil end
-    return name:match("^([^%-]+)") or name
+    return name:match("^([^%-%s]+)") or nil
 end
 
+-- Your own name, plainly. Our own messages come back from the server under it, and are never another player's.
 local function Me()
-    local me = UnitName and UnitName("player")
-    return type(me) == "string" and not ns.IsSecret(me) and me or nil
+    return M.Short(UnitName and UnitName("player"))
 end
+M.Me = Me
 
 -- Where you are, in a word, for the counts of what turned secret: "open world", "party dungeon", "pvp"... and ", in
 -- a fight"
@@ -502,14 +504,18 @@ function M.HelloBody()
     for game, v in pairs(M.games) do list[#list + 1] = game .. "=" .. v end
     table.sort(list)
     local version = ns.Update and ns.Update.Mine()
-    return (version or "?") .. ";" .. table.concat(list, ",")
+    local body = (version or "?") .. ";" .. table.concat(list, ",")
+    if ns.MyPlace then body = body .. ";" .. ns.MyPlace.Body() end         -- your profile, or "x"
+    return body
 end
 
--- body "1.6.17;derby=1,flight=1" (and "?" for an answer wanted)
+-- body "1.6.17;derby=1,flight=1" and, from a HUD with MyPlace, ";" and its profile (MyPlace.lua: "x" when its
+-- player keeps it to themselves). An older HUD reads the first two and leaves the rest.
 M.Listen("hi", function(body, sender, channel)
-    local version, games = body:match("^([^;]*);?([^;]*)")
+    local version, games, rest = body:match("^([^;]*);?([^;]*)(.*)$")
     local p = { version = version, games = {}, seen = Now(), channel = channel }
     for game, v in (games or ""):gmatch("([%w_]+)=(%d+)") do p.games[game] = tonumber(v) end
+    if ns.MyPlace and rest and rest ~= "" and not M.Ignored(sender) then p.profile = ns.MyPlace.Read(rest:sub(2)) end
     local new = not M.peers[sender]
     M.peers[sender] = p
     if ns.Update then ns.Update.Heard(version, sender, channel) end    -- a newer HUD than yours: one line in chat
@@ -529,6 +535,7 @@ M.Listen("ping", function(body, sender, channel)
     M.peers[sender] = M.peers[sender] or { games = {}, version = "?" }
     M.peers[sender].seen = Now()
     M.Send("pong", ("%s;%s;%s"):format(body or "", channel, Where()), "WHISPER", sender)
+    M.Send("hi", M.HelloBody(), "WHISPER", sender)        -- and hello: the asker learns this HUD's version and games
 end)
 M.Listen("pong", function(body, sender, channel)
     M.peers[sender] = M.peers[sender] or { games = {}, version = "?" }            -- (an answer: their HUD is there)
@@ -660,6 +667,7 @@ function M.Ping(name, alone)
     for _, ch in ipairs(alone and {} or { M.GroupChannel() or false, M.InGuild() and "GUILD" or false, "SAY", "YELL" }) do
         if ch and M.Send("ping", stamp, ch) then sent[#sent + 1] = ch end
     end
+    if name and M.Short(name) == Me() then name = nil end                    -- (yourself: never one of the others)
     if name then
         M.peers[M.Short(name) or name] = M.peers[M.Short(name) or name] or { games = {}, version = "?", seen = Now() }
         if M.Send("ping", stamp, "WHISPER", name) then sent[#sent + 1] = "WHISPER " .. name end

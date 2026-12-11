@@ -2136,19 +2136,58 @@ El juego de vuelo empieza durante un vuelo. Las mejores partidas de tu hermandad
 Tu mejor captura de cada tipo va a tu hermandad, y las suyas llegan a ti. La página Peces tiene el resto.
 HUD %s, oído por %s, %s
 En tu grupo: no se ha oído ningún HUD
+Juegos favoritos: %s.
+Ningún juego favorito elegido.
+Duelo de cartas: %d ganados, %d perdidos.
+Cartas de criatura: %d.
+Blackjack: como máximo %d fichas, %d manos ganadas de %d.
+Juego de vuelo: mejor vuelo, %d rondas.
+Aún no hay récords.
+Tus otros personajes: %s.
+Sus otros personajes, según dice: %s.
+Tu nota de hermandad dice que este es un alt de %s.
+Alt de %s, según la nota de hermandad.
+Las notas de hermandad dicen que estos son tus alts: %s.
+Sus alts, según las notas de hermandad: %s.
 En tu grupo. Su HUD no se ha oído: puede que no lo tenga, o que sus mensajes aún no te lleguen.
-Su HUD: versión %s.
+Su HUD dice ser la versión %s.
 Oído por última vez %s, por %s.
 En tu grupo.
 Juega: %s.
 Aún no se conocen sus juegos.
+En tu lista de ignorados: no se muestra lo que su HUD dice de él.
+No se ha recibido su MyPlace: su HUD es más antiguo o aún no te ha saludado.
+Mantiene su MyPlace en privado.
+Su MyPlace, según su HUD:
 No se ha oído hace rato: puede que se haya desconectado.
+MyPlace: %s
+Agrégame en MyPlace: tus juegos favoritos y récords
+No compartido: los demás HUD solo ven que tienes el HUD
+Compartir mi MyPlace
+Activado: tus juegos favoritos y récords van con tu saludo
+Desactivado: los demás HUD solo ven que tienes el HUD
+Favorito: %s
+Uno de tus favoritos
+No es favorito
+%s (este personaje)
+Vinculado: los demás lo ven como uno de tus personajes
+No vinculado: para los demás es otro jugador
+Lo que los HUD de otros jugadores oyen de %s:
+No compartido: los demás HUD solo oyen que %s tiene el HUD, su versión y los juegos que puede jugar. Compartido, oirían:
+Tu HUD: versión %s.
+La conexión con los HUD de otros jugadores está desactivada: ahora nadie recibe tu MyPlace.
+Agrégame en MyPlace. A abre tus opciones debajo de esta línea: compartirlo o no, tus juegos favoritos y qué personajes tuyos están vinculados. Tu grupo recibe un cambio al momento; tu hermandad, la próxima vez que entres.
+Activado: los demás HUD oyen tus juegos favoritos, tus récords y los personajes que vinculaste. Desactivado: solo oyen que tienes el HUD, su versión y los juegos que puede jugar, que una partida en mesa necesita.
+Tus juegos favoritos aparecen en tu MyPlace.
+Los personajes vinculados aparecen en el MyPlace de los otros como de un mismo jugador. Nada más vincula tus personajes: solo los que vinculas aquí y una nota de hermandad como «alt de Remy».
 juegos
 jugadores
 Preguntar quién anda cerca
 Se pide a cada HUD de tu grupo, tu hermandad y cerca de ti que responda
 Quién lo juega
 Aún no se ha oído a nadie.
+Igual en todos tus personajes
+Compartir, juegos favoritos y personajes vinculados. Los récords son de esta cuenta, salvo las cartas de criatura, que gana cada personaje.
 A pide a cada HUD que pueda oírte que responda: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat, y el jugador se une a esta lista.
 Un HUD también se oye cuando saluda: cuando su jugador se une a tu grupo, o entra al juego mientras estás conectado.
 A pide a su HUD que responda. La respuesta aparece en el chat, con el camino por el que volvió.
@@ -2159,6 +2198,14 @@ un grupo
 una hermandad
 ningún grupo ni hermandad
 Jugar
+Hecho
+Editar
+Dejar de compartir
+Compartir
+Quitar
+Elegir
+Desvincular
+Vincular
 Preguntar
 Llamar
 Aquí no hay nada que mostrar.
@@ -3071,7 +3118,6 @@ Haz clic en una entrada para elegirla.
 Una pila más
 Quitar
 Vaciar
-Hecho
 ¿Quitar todo de la lista de farmeo?
 Lista de farmeo: elegir / hecho
 Lista de farmeo: añadir el objeto al que apuntas

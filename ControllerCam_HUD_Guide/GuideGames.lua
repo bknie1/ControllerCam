@@ -5,9 +5,11 @@
 -- your guild, players near you). X shows everything, the games, or the players.
 -- The scores are read from what is saved (the card duel's record and collection, your Blackjack chips, your flight
 -- game runs and your guildmates', the guild's fishing records), so they show even with that game's module off.
--- The players: every HUD heard this session (Comm.peers: its version, the games it plays, how and when it was last
--- heard; one not heard for Comm.HEARD seconds is greyed), and the members of your group whose HUD has not been
--- heard. A HUD is heard when it says hello (as it joins your group, or logs in while you are on), when it answers
+-- The players: first your own, MyPlace (MyPlace.lua): what other HUDs are told of you, and A opens its choices
+-- below it (share it or not, your favourite games, which of your characters are linked). Then every other HUD heard
+-- this session (Comm.peers: its version, the games it plays, how and when it was last heard, and its profile, as
+-- that HUD tells it; one not heard for Comm.HEARD seconds is greyed), and the members of your group whose HUD has
+-- not been heard. A HUD is heard when it says hello (as it joins your group, or logs in while you are on), when it answers
 -- a ping, or when it sends a game's message. The page is drawn again every G.LIVE seconds while it is open.
 
 local ADDON = ...
@@ -24,6 +26,8 @@ G.TOP = 3                   -- runs and records told on an entry
 G.ICON = "Interface\\Icons\\INV_Misc_Ticket_Tarot_Stack_01"   -- the page's tab
 G.PLAYER_ICON = "Interface\\Icons\\INV_Misc_GroupNeedMore"
 G.ASK_ICON = "Interface\\Icons\\INV_Misc_Spyglass_03"
+G.MY_ICON = "Interface\\Icons\\INV_Misc_Note_02"
+G.SHARE_ICON = "Interface\\Icons\\INV_Letter_15"
 
 -- The games, in the order they are listed: their command (A opens it), icon, and the name other HUDs offer it by
 G.GAMES = {
@@ -59,24 +63,9 @@ function G.MultiplayerOn() return ns.db ~= nil and ns.db.comm ~= false and ns.Co
 ---------------------------------------------------------------------------
 -- Your scores
 ---------------------------------------------------------------------------
-function G.DuelRecord()
-    local won, lost, even, bot = 0, 0, 0, 0
-    local log = Db("cardDuelLog") or {}
-    for _, m in ipairs(log) do
-        if m.result == "won" then won = won + 1 elseif m.result == "lost" then lost = lost + 1 else even = even + 1 end
-        if m.bot then bot = bot + 1 end
-    end
-    return { played = #log, won = won, lost = lost, even = even, bot = bot, log = log }
-end
-
-function G.CardsEarned()
-    local all = Db("cardCollection")
-    local me = ns.Inventory and ns.Inventory.Me and ns.Inventory.Me()
-    local mine = all and me and all[me]
-    local n = 0
-    for _ in pairs(type(mine) == "table" and type(mine.owned) == "table" and mine.owned or {}) do n = n + 1 end
-    return n, ns.Duel and ns.Duel.CREATURE and #ns.Duel.CREATURE or nil
-end
+-- (MyPlace keeps the scores' reading: what you share is what you see here)
+function G.DuelRecord() return ns.MyPlace.DuelRecord() end
+function G.CardsEarned() return ns.MyPlace.CardsEarned() end
 
 local function Sub(g)
     if g.key == "duel" then
@@ -207,10 +196,9 @@ local function PlayerRows()
     for name, p in pairs(M.peers) do
         if name ~= me then
             local fresh = M.Has(name) ~= nil
+            local sub = L["HUD %s, heard by %s %s"]:format(p.version or "?", CHANNELS[p.channel or ""] or "?", G.Ago(p.seen))
             out[#out + 1] = { key = "player:" .. name, kind = "player", who = name, peer = p, name = name,
-                              icon = G.PLAYER_ICON, out = not fresh, seen = p.seen or 0,
-                              sub = L["HUD %s, heard by %s %s"]:format(p.version or "?", CHANNELS[p.channel or ""] or "?",
-                                  G.Ago(p.seen)) }
+                              icon = G.PLAYER_ICON, out = not fresh, seen = p.seen or 0, sub = sub }
         end
     end
     table.sort(out, function(a, b)
@@ -227,6 +215,44 @@ local function PlayerRows()
     return out
 end
 
+-- A profile's lines: favourite games, high scores, linked characters (yours, or as another HUD tells it)
+local function ProfileLines(p, lines, mine)
+    local fav = {}
+    for _, key in ipairs(p.fav or {}) do
+        local g = G.BY_KEY[key]
+        if g then fav[#fav + 1] = g.name end
+    end
+    lines[#lines + 1] = #fav > 0 and L["Favourite games: %s."]:format(table.concat(fav, ", ")) or L["No favourite games picked."]
+    local scores = #lines
+    if p.duel then lines[#lines + 1] = L["Card duel: won %d, lost %d."]:format(p.duel.won, p.duel.lost) end
+    if p.cards then lines[#lines + 1] = L["Creature cards: %d."]:format(p.cards) end
+    if p.blackjack then
+        lines[#lines + 1] = L["Blackjack: the most chips held %d, hands won %d of %d."]:format(p.blackjack.most,
+            p.blackjack.won, p.blackjack.hands)
+    end
+    if p.flight then lines[#lines + 1] = L["Flight game: best run %d rounds."]:format(p.flight) end
+    if #lines == scores then lines[#lines + 1] = L["No high scores yet."] end
+end
+
+-- A player's other characters, small and grey under their name: there for convenience only, since they are not the
+-- one you play with. The ones they linked themselves (p.alts) and what the guild's notes say. Nil when none.
+local function Aside(name, p, mine)
+    local parts = {}
+    if p and p.alts and #p.alts > 0 then
+        parts[#parts + 1] = (mine and L["Your other characters: %s."] or L["Their other characters, as they say: %s."]):format(
+            table.concat(p.alts, ", "))
+    end
+    local main, alts = ns.MyPlace.GuildWord(name)
+    if main then
+        parts[#parts + 1] = (mine and L["Your guild note says this is %s's alt."] or L["Alt of %s, says the guild note."]):format(main)
+    end
+    if #alts > 0 then
+        parts[#parts + 1] = (mine and L["Guild notes name these as your alts: %s."] or L["Their alts, say the guild notes: %s."]):format(
+            table.concat(alts, ", "))
+    end
+    return #parts > 0 and table.concat(parts, "  ") or nil
+end
+
 local function PlayerFacts(row)
     local p, M = row.peer, ns.Comm
     local lines = {}
@@ -234,14 +260,78 @@ local function PlayerFacts(row)
         lines[1] = L["In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet."]
         return table.concat(lines, "\n")
     end
-    lines[#lines + 1] = L["Their HUD: version %s."]:format(p.version or "?")
+    lines[#lines + 1] = L["Their HUD says it is version %s."]:format(p.version or "?")
     lines[#lines + 1] = L["Last heard %s, by %s."]:format(G.Ago(p.seen), CHANNELS[p.channel or ""] or "?")
     if M.InGroup(row.who) then lines[#lines + 1] = L["In your group."] end
     local games = GameNames(p)
     lines[#lines + 1] = #games > 0 and L["Plays: %s."]:format(table.concat(games, ", ")) or L["No games heard of yet."]
+    if M.Ignored(row.who) then
+        lines[#lines + 1] = Muted(L["On your ignore list: what their HUD says of them is not shown."])
+    elseif not p.profile then
+        lines[#lines + 1] = Muted(L["No MyPlace heard: their HUD is older, or has not said hello to you yet."])
+    elseif p.profile.private then
+        lines[#lines + 1] = L["They keep their MyPlace to themselves."]
+    else
+        lines[#lines + 1] = L["Their MyPlace, as their HUD tells it:"]
+        ProfileLines(p.profile, lines)
+    end
     if not M.Has(row.who) then lines[#lines + 1] = Muted(L["Not heard lately: they may have logged off."]) end
     return table.concat(lines, "\n")
 end
+
+---------------------------------------------------------------------------
+-- MyPlace: your own row, and your choices below it while it is open
+---------------------------------------------------------------------------
+G.myOpen = false
+
+local function MyRows(out)
+    local P = ns.MyPlace
+    local me = P.Me()
+    out[#out + 1] = { key = "me", kind = "me", name = L["MyPlace: %s"]:format(me or "?"), icon = G.MY_ICON,
+                      sub = P.Sharing() and L["Add me on MyPlace: your favourite games and high scores"]
+                          or L["Not shared: other HUDs see only that you have the HUD"] }
+    if not G.myOpen then return end
+    out[#out + 1] = { key = "me:share", kind = "share", name = L["Share my MyPlace"], icon = G.SHARE_ICON,
+                      sub = P.Sharing() and L["On: your favourite games and high scores go with your hello"]
+                          or L["Off: other HUDs see only that you have the HUD"] }
+    for _, g in ipairs(G.GAMES) do
+        out[#out + 1] = { key = "me:fav:" .. g.key, kind = "fav", game = g, name = L["Favourite: %s"]:format(g.name),
+                          icon = g.icon, out = not P.Favourite(g.key),
+                          sub = P.Favourite(g.key) and L["One of your favourites"] or L["Not a favourite"] }
+    end
+    for _, name in ipairs(P.Characters()) do
+        out[#out + 1] = { key = "me:char:" .. name, kind = "char", who = name, icon = G.PLAYER_ICON,
+                          name = name == me and L["%s (this character)"]:format(name) or name, out = not P.Linked(name),
+                          sub = P.Linked(name) and L["Linked: shown to others as one of your characters"]
+                              or L["Not linked: its own player to others"] }
+    end
+end
+
+local function MyFacts()
+    local P, M = ns.MyPlace, ns.Comm
+    local me = P.Me() or "?"
+    local lines = {}
+    local mine = P.Read(P.Shared())
+    if P.Sharing() then
+        lines[#lines + 1] = L["What other players' HUDs hear of %s:"]:format(me)
+    else
+        lines[#lines + 1] = L["Not shared: other HUDs hear only that %s has the HUD, its version and the games it can play. Shared, they would hear:"]:format(me)
+    end
+    local version = ns.Update and ns.Update.Mine()
+    lines[#lines + 1] = L["Your HUD: version %s."]:format(version or "?")
+    ProfileLines(mine, lines, true)
+    if not G.MultiplayerOn() then
+        lines[#lines + 1] = Muted(L["Talking to other players' HUDs is off: nobody hears your MyPlace now."])
+    end
+    return table.concat(lines, "\n")
+end
+
+local MY_LORE = {
+    me = L["Add me on MyPlace. A opens your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group hears a change a moment later; your guild, when you next log in."],
+    share = L["On, other HUDs hear your favourite games, your high scores and the characters you linked. Off, they hear only that you have the HUD, its version and the games it can play: a game at a table needs those."],
+    fav = L["Your favourite games show on your MyPlace."],
+    char = L["Linked characters show on each other's MyPlace as one player's. Nothing else links your characters: only the ones you link here, and a guild note such as “alt of Remy”."],
+}
 
 ---------------------------------------------------------------------------
 -- The page
@@ -257,6 +347,7 @@ S.games = {
             end
         end
         if filter ~= 2 then
+            MyRows(out)
             out[#out + 1] = { key = "ask", kind = "ask", name = L["Ask who is around"], icon = G.ASK_ICON,
                               sub = L["Every HUD in your group, your guild and near you is asked to answer"] }
             for _, row in ipairs(PlayerRows()) do out[#out + 1] = row end
@@ -269,12 +360,22 @@ S.games = {
             return { name = row.name, icon = row.icon, facts = GameFacts(row.game), head = L["Players who play it"],
                      where = #who > 0 and table.concat(who, ", ") or Muted(L["None heard yet."]),
                      lore = LORE[row.game.key] }
+        elseif row.kind == "me" then
+            return { name = row.name, icon = row.icon, facts = MyFacts(), head = L["The same on all your characters"],
+                     aside = Aside(ns.MyPlace.Me(), ns.MyPlace.Read(ns.MyPlace.Shared()), true),
+                     where = L["Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns."],
+                     lore = MY_LORE.me }
+        elseif row.kind == "share" or row.kind == "fav" or row.kind == "char" then
+            return { name = row.name, icon = row.icon, facts = row.sub, head = L["The same on all your characters"],
+                     where = MY_LORE[row.kind], lore = MY_LORE.me }
         elseif row.kind == "ask" then
             return { name = row.name, icon = row.icon,
                      facts = L["A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list."],
                      lore = L["A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on."] }
         end
-        return { name = row.name, icon = row.icon, facts = PlayerFacts(row),
+        local p = row.peer
+        local shown = p and p.profile and not p.profile.private and not ns.Comm.Ignored(row.who) and p.profile or nil
+        return { name = row.name, icon = row.icon, facts = PlayerFacts(row), aside = Aside(row.who, shown),
                  lore = row.peer and L["A asks their HUD to answer. The answer shows in chat, with how it came back."] or nil }
     end,
     Summary = function(list, filter, page)
@@ -299,7 +400,12 @@ S.games = {
         return text
     end,
     verb = function(row)
+        local P = ns.MyPlace
         if row.kind == "game" then return row.game.command and L["Play"] or nil end
+        if row.kind == "me" then return G.myOpen and L["Done"] or L["Edit"] end
+        if row.kind == "share" then return P.Sharing() and L["Stop sharing"] or L["Share"] end
+        if row.kind == "fav" then return P.Favourite(row.game.key) and L["Drop"] or L["Pick"] end
+        if row.kind == "char" then return P.Linked(row.who) and L["Unlink"] or L["Link"] end
         if row.kind == "ask" then return G.MultiplayerOn() and L["Ask"] or nil end
         return (row.peer and G.MultiplayerOn()) and L["Ping"] or nil
     end,
@@ -315,6 +421,11 @@ S.games = {
             end
             return true
         end
+        local P = ns.MyPlace
+        if row.kind == "me" then G.myOpen = not G.myOpen return true end
+        if row.kind == "share" then P.SetSharing(not P.Sharing()) return true end
+        if row.kind == "fav" then P.SetFavourite(row.game.key, not P.Favourite(row.game.key)) return true end
+        if row.kind == "char" then P.SetLinked(row.who, not P.Linked(row.who)) return true end
         if not G.MultiplayerOn() then return false end
         if row.kind == "ask" then ns.Comm.Ping() return true end
         if row.peer then ns.Comm.Ping(row.who, true) return true end

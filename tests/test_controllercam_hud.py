@@ -42843,6 +42843,164 @@ class GuideGames(unittest.TestCase):
         self.assertNotIn("Ask", plain(W.frame.hint.text).replace("Ask who", ""))
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-11, the user, in game: "Ask who is around" listed their own character. On Forever the server gives
+    # our own guild message back as "Name Nightbreeze" (a space, not "-"), so it was not known as ours.
+    def test_your_own_message_back_is_you_and_your_row_is_myplace(self):
+        e = Env(modules=list(self.MODULES))
+        C = e.ns.Comm
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;fish=1;x", "GUILD", "Ghostlight Nightbreeze")
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;fish=1", "GUILD", "Kel Nightbreeze")
+        self.assertIsNone(C.peers["Ghostlight"])
+        self.assertIsNotNone(C.peers["Kel"])                                  # another's, under their plain name
+        self.assertEqual(C.Short("Kel Nightbreeze"), "Kel")
+        W = self.games(e)
+        names = self.names(W)
+        self.assertNotIn("Ghostlight", names)
+        self.assertLess(names.index("MyPlace: Ghostlight"), names.index("Ask who is around"))
+        self.assertIn("Kel", names)
+        C.Ping("Ghostlight")                                                  # (yourself: never asked as another)
+        self.assertIsNone(C.peers["Ghostlight"])
+        self.assertEqual(e.errors(), [])
+
+    def test_myplace_choices_and_what_your_group_hears(self):
+        party = Party(("Remy", "Kel"), 3, modules=self.MODULES)
+        remy, kel = party["Remy"], party["Kel"]
+        remy.lua.execute("""
+            local db = ControllerCamHUD.ns.db
+            db.cardDuelLog = { { result = "won", turns = 12, against = "Kel" }, { result = "lost", turns = 9, against = "Kel" },
+                               { result = "won", bot = true, turns = 8 } }
+            db.blackjack = { chips = 140, hands = 6, won = 4, most = 160 }
+        """)
+        for e in party.envs.values():
+            e.mock.fire("GROUP_ROSTER_UPDATE")
+        party.run(6)
+        W = self.games(remy)
+        row = self.choose(W, "MyPlace: Remy")
+        self.assertEqual(row.sub, "Add me on MyPlace: your favourite games and high scores")
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("What other players' HUDs hear of Remy:", facts)
+        self.assertIn("Card duel: won 2, lost 1.", facts)
+        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", facts)
+        self.assertIn("No favourite games picked.", facts)
+        self.assertIn("Edit", plain(W.frame.hint.text))
+        W.Pad(W, "PAD1")                                                       # A: your choices open below it
+        names = self.names(W)
+        for name in ("Share my MyPlace", "Favourite: Card duel", "Favourite: Blackjack", "Remy (this character)"):
+            self.assertIn(name, names)
+        self.assertNotIn("Kel (this character)", names)
+        self.choose(W, "Favourite: Blackjack")
+        self.assertIn("Pick", plain(W.frame.hint.text))
+        W.Pad(W, "PAD1")
+        self.assertEqual(W.list[W.index].sub, "One of your favourites")
+        self.assertTrue(remy.ns.MyPlace.Favourite("blackjack"))
+        party.run(7)                                                           # your group hears it a moment later
+        theirs = kel.ns.Comm.peers["Remy"].profile
+        self.assertEqual(list(theirs.fav.values()), ["blackjack"])
+        K = self.games(kel)
+        self.choose(K, "Remy")
+        K.Refresh(K)
+        facts = plain(K.frame.facts.text)
+        self.assertIn("Their MyPlace, as their HUD tells it:", facts)
+        self.assertIn("Favourite games: Blackjack.", facts)
+        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", facts)
+        self.assertIn("Their HUD says it is version", facts)
+        self.assertNotIn("MyPlace: Remy", self.names(K))                       # (Kel's own row is Kel's)
+        self.assertIn("MyPlace: Kel", self.names(K))
+        # sharing off: only that you have the HUD
+        self.choose(W, "Share my MyPlace")
+        W.Pad(W, "PAD1")
+        self.assertEqual(remy.ns.MyPlace.Body(), "x")
+        self.assertIn("duel=", remy.ns.Comm.HelloBody())                       # (the games a table needs, still)
+        party.run(7)
+        self.assertTrue(kel.ns.Comm.peers["Remy"].profile.private)
+        K.Refresh(K)
+        self.assertIn("They keep their MyPlace to themselves.", plain(K.frame.facts.text))
+        self.assertNotIn("Blackjack: the most", plain(K.frame.facts.text))
+        self.choose(W, "MyPlace: Remy")
+        W.Refresh(W)
+        self.assertIn("Not shared: other HUDs hear only that Remy has the HUD", plain(W.frame.facts.text))
+        W.Pad(W, "PAD1")                                                       # A again: the choices fold away
+        self.assertNotIn("Share my MyPlace", self.names(W))
+        self.assertEqual(remy.ns.db.myPlace.share, False)                      # (kept: the same on all your characters)
+        for e in party.envs.values():
+            self.assertEqual(e.errors(), [])
+
+    def test_a_ping_answer_brings_their_myplace(self):
+        party = Party(("Remy", "Kel"), 3, modules=self.MODULES)
+        remy, kel = party["Remy"], party["Kel"]
+        kel.ns.MyPlace.SetFavourite("duel", True)
+        remy.ns.Comm.Ping("Kel", True)
+        party.run(3)
+        p = remy.ns.Comm.peers["Kel"]
+        self.assertEqual(list(p.profile.fav.values()), ["duel"])                # (their hello came with the answer)
+        self.assertEqual(p.channel, "WHISPER")
+        for e in party.envs.values():
+            self.assertEqual(e.errors(), [])
+
+    def test_characters_link_only_as_you_say_or_a_guild_note_says(self):
+        e = Env(modules=list(self.MODULES))
+        e.lua.execute("""
+            local db = ControllerCamHUD.ns.db
+            db.inventory = { ["Ghostlight-"] = { bags = {} }, ["Tal-"] = { bags = {} }, ["Wren-Forever"] = { bags = {} } }
+            IsInGuild = function() return true end
+            local roster = {
+                { "Ghostlight-Forever", "" }, { "Tal-Forever", "" }, { "Kel-Forever", "" },
+                { "Bo-Forever", "Alt of Kel" }, { "Ana-Forever", "kel's alt" }, { "Jess-Forever", "alt: nobody" },
+                { "Pip-Forever", "Jess alt" },
+            }
+            GetNumGuildMembers = function() return #roster end
+            GetGuildRosterInfo = function(i) local r = roster[i]; return r[1], "Member", 1, 20, "Warrior", "Barrens", r[2] end
+        """)
+        P = e.ns.MyPlace
+        self.assertEqual(list(P.Characters().values()), ["Ghostlight", "Tal", "Wren"])
+        self.assertEqual(list(P.Alts().values()), [])
+        P.SetLinked("Tal", True)
+        self.assertNotIn("a:", P.Body())                                       # (this one is not linked: none)
+        P.SetLinked("Ghostlight", True)
+        self.assertIn("a:Tal", P.Body())
+        self.assertNotIn("Wren", P.Body())
+        main, alts = P.GuildWord("Kel")
+        self.assertIsNone(main)
+        self.assertEqual(list(alts.values()), ["Ana", "Bo"])
+        self.assertEqual(P.GuildWord("Bo")[0], "Kel")
+        self.assertEqual(P.GuildWord("Pip")[0], "Jess")                       # ("Jess alt": the roster says which)
+        self.assertIsNone(P.GuildWord("Jess")[0])                             # ("alt: nobody": no such member)
+        # what another HUD says is read with care: unknown games, huge numbers and odd names are left out
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^9.9.9;duel=1;f:duel+gold+duel,d:99999999999+2,b:5+x+1,a:Ka|cff;x+Lo,z:1",
+                    "GUILD", "Bo Nightbreeze")
+        p = e.ns.Comm.peers["Bo"].profile
+        self.assertEqual(list(p.fav.values()), ["duel"])
+        self.assertEqual(p.duel.won, P.MAX_SCORE)
+        self.assertIsNone(p.blackjack)
+        W = self.games(e)
+        row = self.choose(W, "Bo")
+        self.assertNotIn("Kel", row.sub)                                       # (the alt link kept light)
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("Their HUD says it is version 9.9.9.", facts)
+        self.assertNotIn("Kel", facts)
+        aside = W.frame.aside                                                  # small and grey, under the name
+        self.assertTrue(aside.shown)
+        self.assertIn("Alt of Kel, says the guild note.", plain(aside.text))
+        self.assertIn("Their other characters, as they say:", plain(aside.text))
+        self.assertLess(aside.fontSize, W.frame.facts.fontSize)
+        self.choose(W, "Ask who is around")
+        W.Refresh(W)
+        self.assertFalse(aside.shown)
+        e.lua.execute("C_FriendList = { IsIgnored = function(name) return name == 'Lo' end }")
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;;f:poker", "GUILD", "Lo Nightbreeze")
+        self.assertIsNone(e.ns.Comm.peers["Lo"].profile)                    # your ignore list: not kept
+        self.choose(W, "MyPlace: Ghostlight")
+        W.Refresh(W)
+        self.assertEqual(plain(W.frame.aside.text), "Your other characters: Tal.")
+        W.Pad(W, "PAD1")
+        self.choose(W, "Tal")
+        self.assertIn("Unlink", plain(W.frame.hint.text))
+        W.Pad(W, "PAD1")
+        self.assertFalse(P.Linked("Tal"))
+        self.assertEqual(e.errors(), [])
+
 
 class Party:
     """A party of HUDs, each its own game session, whose quiet messages reach one another: what one sends to the
