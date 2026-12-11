@@ -783,6 +783,8 @@ Ocultar los mensajes de error rojos del juego
 «El hechizo aún no está listo», «No hay suficiente maná» y similares en el centro de la pantalla quedan ocultos
 Ocultar los errores de «aún no está listo»
 «El hechizo aún no está listo», «La habilidad aún no está lista» y «El objeto aún no está listo» no aparecen en el centro de la pantalla; los demás mensajes rojos del juego siguen apareciendo
+Ocultar el mensaje de «nada que enfocar»
+pulsar Select sin ninguna ventana abierta solo te dice que no hay adónde ir; esa línea no aparece en el centro de la pantalla
 Oculto
 Del juego
 Una línea
@@ -2161,9 +2163,10 @@ Preguntar
 Llamar
 Aquí no hay nada que mostrar.
 La guía de campo
-%s + %s la abre
-Mantén %s y pulsa %s para abrirla o cerrarla. Los dos botones siguen siendo del juego, así que pulsados solos hacen lo de siempre.
-El botón de la guía de campo en tu barra del mando y el que hay bajo el menú del juego también la abren.
+Mantén %s para abrirla
+Mantén %s medio segundo para abrirla o cerrarla. Una pulsación corta sigue siendo del juego, así que hace lo de siempre.
+%s + %s hace lo mismo.
+Los botones de la guía de campo en el menú del juego y en tu barra del mando también la abren.
 LB y RB recorren las páginas; la cruceta sube y baja por la lista. B la cierra.
 Se va llenando mientras juegas: las criaturas con las que luchas, los lugares que recorres, lo que recolectas y lo que te da.
 %s las ordena y mueve lo que señalas
@@ -2201,8 +2204,8 @@ El engranaje en la parte superior de la guía de campo las abre, y también /cch
 Desactivado en tus opciones.
 Lo que el HUD añade al mando, y por qué. Esta página se queda en la guía de campo, como su última pestaña.
 Opciones
-Select + Start abre la guía de campo
-mantén el botón atrás (Select) y pulsa Start, o pulsa ambos a la vez, para abrir o cerrar la guía de campo. Los dos botones solo se vigilan, nunca se toman: pulsado solo, cada uno hace lo que el juego le manda
+Mantener Select abre la guía de campo
+mantén el botón atrás (Select) medio segundo, o púlsalo con Start, para abrir o cerrar la guía de campo. Los botones solo se vigilan, nunca se toman: una pulsación corta sigue haciendo lo que el juego le manda
 abre la guía de campo en su página Lo básico: lo que el HUD añade al mando, y por qué
 Novedades
 Bestiario

@@ -783,6 +783,8 @@ Masquer les messages d'erreur rouges du jeu
 « Ce sort n'est pas encore prêt », « Pas assez de mana » et autres au milieu de l'écran sont masqués
 Masquer les erreurs « pas encore prêt »
 « Le sort n'est pas encore prêt », « La technique n'est pas encore prête » et « L'objet n'est pas encore prêt » restent hors du centre de l'écran ; les autres messages rouges du jeu s'affichent toujours
+Masquer le message « rien à cibler »
+appuyer sur Select sans fenêtre ouverte indique seulement qu'il n'y a rien où aller ; cette ligne reste hors du milieu de l'écran
 Masqué
 Celles du jeu
 Une ligne
@@ -2161,9 +2163,10 @@ Demander
 Appeler
 Rien à afficher ici.
 Le guide de terrain
-%s + %s l'ouvre
-Maintenez %s et appuyez sur %s pour l'ouvrir ou le fermer. Les deux boutons restent ceux du jeu : pressés seuls, ils font ce qu'ils ont toujours fait.
-Le bouton du guide de terrain sur votre barre de manette et celui sous le menu du jeu l'ouvrent aussi.
+Maintenez %s pour l'ouvrir
+Maintenez %s une demi-seconde pour l'ouvrir ou le fermer. Une pression brève reste au jeu : elle fait ce qu'elle a toujours fait.
+%s + %s fait de même.
+Les boutons du guide de terrain dans le menu du jeu et sur votre barre de manette l'ouvrent aussi.
 LB et RB passent d'une page à l'autre, la croix directionnelle monte et descend dans la liste. B le ferme.
 Il se remplit à mesure que vous jouez : les créatures que vous combattez, les lieux que vous parcourez, ce que vous récoltez et ce que cela rapporte.
 %s les trie et déplace ce que vous pointez
@@ -2201,8 +2204,8 @@ L'engrenage en haut du guide de terrain les ouvre, tout comme /cchud config.
 Désactivé dans vos options.
 Ce que le HUD ajoute à la manette, et pourquoi. Cette page reste dans le guide de terrain, en dernier onglet.
 Options
-Select + Start ouvre le guide de terrain
-maintenez le bouton retour (Select) et appuyez sur Start, ou appuyez sur les deux ensemble, pour ouvrir ou fermer le guide de terrain. Les deux boutons sont seulement observés, jamais pris : pressé seul, chacun fait ce que le jeu lui fait faire
+Maintenir Select ouvre le guide de terrain
+maintenez le bouton retour (Select) une demi-seconde, ou appuyez dessus avec Start, pour ouvrir ou fermer le guide de terrain. Les boutons sont seulement observés, jamais pris : une pression brève fait toujours ce que le jeu lui fait faire
 ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi
 Récent
 Bestiaire

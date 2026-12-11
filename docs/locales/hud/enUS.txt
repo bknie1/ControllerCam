@@ -783,6 +783,8 @@ Hide the game's red error messages
 Spell is not ready yet, Not enough mana and the like in the middle of the screen are kept out of sight
 Hide the not-ready-yet errors
 Spell is not ready yet, Ability is not ready yet and Item is not ready yet stay out of the middle of the screen; the game's other red messages still show
+Hide the nothing-to-focus message
+pressing Select with no window open only tells you there is nothing to move to; that line stays out of the middle of the screen
 Hidden
 Game's own
 One line
@@ -2161,9 +2163,10 @@ Ask
 Ping
 Nothing to show here.
 The Field Guide
-%s + %s opens it
-Hold %s and press %s to open or close it. Both buttons stay the game's, so pressed alone they do what they always did.
-The Field Guide button on your gamepad bar and the one under the game's menu open it too.
+Hold %s to open it
+Hold %s for half a second to open or close it. A short press is still the game's, so it does what it always did.
+%s + %s does the same.
+The Field Guide buttons in the game's menu and on your gamepad bar open it too.
 LB and RB go along the pages, the d-pad up and down the list. B closes it.
 It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays.
 %s sorts them and moves what you point at
@@ -2201,8 +2204,8 @@ The gear at the top of the Field Guide opens them, and so does /cchud config.
 Switched off in your options.
 What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab.
 Options
-Select + Start opens the Field Guide
-hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do
+Holding Select opens the Field Guide
+hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The buttons are only watched, never taken: a short press still does what the game has it do
 open the Field Guide at its Basics page: what the HUD adds to the controller, and why
 Recent
 Bestiary

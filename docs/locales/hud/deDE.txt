@@ -783,6 +783,8 @@ Die roten Fehlermeldungen des Spiels ausblenden
 „Zauber ist noch nicht bereit“, „Nicht genug Mana“ und dergleichen in der Bildschirmmitte werden ausgeblendet
 Meldungen „noch nicht bereit“ ausblenden
 „Der Zauber ist noch nicht bereit“, „Die Fähigkeit ist noch nicht bereit“ und „Der Gegenstand ist noch nicht bereit“ bleiben aus der Bildschirmmitte fern; die anderen roten Meldungen des Spiels erscheinen weiterhin
+Die Meldung „nichts zu fokussieren“ ausblenden
+Select ohne offenes Fenster meldet nur, dass es nichts gibt, wohin der Fokus gehen kann; diese Zeile bleibt aus der Bildschirmmitte fern
 Versteckt
 Vom Spiel
 Eine Zeile
@@ -2161,9 +2163,10 @@ Fragen
 Anpingen
 Hier gibt es nichts zu zeigen.
 Der Feldführer
-%s + %s öffnet ihn
-Halte %s und drücke %s, um ihn zu öffnen oder zu schließen. Beide Tasten bleiben die des Spiels: einzeln gedrückt tun sie, was sie immer getan haben.
-Die Feldführer-Taste auf deiner Gamepad-Leiste und die unter dem Spielmenü öffnen ihn ebenfalls.
+Halte %s, um ihn zu öffnen
+Halte %s eine halbe Sekunde, um ihn zu öffnen oder zu schließen. Ein kurzer Druck gehört weiter dem Spiel und tut, was er immer getan hat.
+%s + %s tut dasselbe.
+Die Feldführer-Tasten im Spielmenü und auf deiner Gamepad-Leiste öffnen ihn ebenfalls.
 LB und RB blättern durch die Seiten, das Steuerkreuz geht die Liste hinauf und hinunter. B schließt ihn.
 Er füllt sich beim Spielen: die Kreaturen, die du bekämpfst, die Orte, die du durchwanderst, was du sammelst und was es einbringt.
 %s sortiert sie und bewegt, worauf du zeigst
@@ -2201,8 +2204,8 @@ Das Zahnrad oben im Feldführer öffnet sie, ebenso /cchud config.
 In deinen Optionen ausgeschaltet.
 Was das HUD dem Controller hinzufügt, und warum. Diese Seite bleibt im Feldführer, als letzter Reiter.
 Optionen
-Select + Start öffnet den Feldführer
-halte die Zurück-Taste (Select) und drücke Start, oder drücke beide zugleich, um den Feldführer zu öffnen oder zu schließen. Die beiden Tasten werden nur beobachtet, nie übernommen: einzeln gedrückt tut jede, was das Spiel vorsieht
+Select halten öffnet den Feldführer
+halte die Zurück-Taste (Select) eine halbe Sekunde oder drücke sie mit Start, um den Feldführer zu öffnen oder zu schließen. Die Tasten werden nur beobachtet, nie übernommen: ein kurzer Druck tut weiter, was das Spiel vorsieht
 öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum
 Neues
 Bestiarium

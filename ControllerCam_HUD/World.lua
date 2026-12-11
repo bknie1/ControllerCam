@@ -128,17 +128,62 @@ ns.RegisterSetting({
 })
 
 ---------------------------------------------------------------------------
--- Reload UI by the game's menu. Our own button, hung under the menu and shown while it is up: nothing is added to
--- the menu itself (an entry of an addon's in one of this client's menus has left the game refusing its own
--- actions), and nothing of the menu's is hooked: it is looked at.
+-- Our buttons in the game's menu: Reload UI here, the Field Guide's in GuideWindow.lua. They are children of the
+-- menu, so the Gamepad UI's cursor reaches them as it reaches the menu's own buttons (it reaches our rows inside the
+-- game's Transmogrify window the same way); hung under the menu's buttons, below the room the game's close prompt
+-- takes. Nothing of the menu's is written to, hooked or called: no entry in its list, no field set on it, nothing
+-- of it hidden. Should the menu be seen to grow to take ours in (a menu that sizes itself to what it holds), they
+-- hang under it from UIParent instead for the rest of the session, as they did before 2026-12-11, and the debug
+-- report says so. (Until then they hung there, out of the cursor's reach: the user, 2026-12-11.)
 ---------------------------------------------------------------------------
+W.menuInside = true
+W.menuHung = {}               -- our buttons in (or under) the menu
+W.GROWTH_LOOK = 0.3           -- seconds after ours first show in the menu: has it grown to take them in?
+
+function W.MenuParent()
+    local menu = _G.GameMenuFrame
+    if W.menuInside and type(menu) == "table" then return menu end
+    return UIParent
+end
+
+-- b into the menu (or under it): never in a fight for a button the game protects (secure: the Field Guide's)
+function W.Hang(b, secure)
+    W.menuHung[b] = secure and "secure" or true
+    local parent = W.MenuParent()
+    if b:GetParent() == parent then return true end
+    if secure and InCombatLockdown() then return false end
+    b:SetParent(parent)
+    b:SetFrameStrata(parent == UIParent and "FULLSCREEN_DIALOG" or "DIALOG")
+    if parent ~= UIParent then b:SetFrameLevel((parent:GetFrameLevel() or 0) + 10) end
+    return true
+end
+
+-- The first time ours show in the menu: its height then, and a look a moment later
+function W.LookForGrowth(menu)
+    if W.growthLooked or not W.menuInside then return end
+    W.growthLooked = true
+    local before = menu:GetHeight()
+    C_Timer.After(W.GROWTH_LOOK, ns.Protect(function()
+        local after = menu:GetHeight()
+        if type(before) == "number" and type(after) == "number" and math.abs(after - before) > 1 then
+            W.menuInside = false
+            for b, kind in pairs(W.menuHung) do
+                if kind ~= "secure" or not InCombatLockdown() then b:Hide() end    -- (shown again, under it)
+            end
+            ns.Note("the game's menu grew from %d to %d with our buttons in it: they hang under it instead",
+                before, after)
+        else
+            ns.Note("our buttons are in the game's menu, which kept its size")
+        end
+    end))
+end
+
 local reload
 W.RELOAD_GAP = 64      -- below the menu: the game's own prompt for closing it sits just under the menu, and keeps that room
 local function ReloadButton()
     if reload then return reload end
-    local b = CreateFrame("Button", "ControllerCamHUD_ReloadButton", UIParent, "UIPanelButtonTemplate")
+    local b = CreateFrame("Button", "ControllerCamHUD_ReloadButton", W.MenuParent(), "UIPanelButtonTemplate")
     b:SetSize(160, 26)
-    b:SetFrameStrata("FULLSCREEN_DIALOG")
     b:SetText(type(RELOADUI) == "string" and RELOADUI or "Reload UI")
     b:SetScript("OnClick", function()
         local go = (C_UI and C_UI.Reload) or ReloadUI
@@ -153,10 +198,12 @@ function W:MenuReload()
     local menu = _G.GameMenuFrame
     if self.menuReloadOn and menu and ns.ShownPlain(menu) then
         local b = ReloadButton()
-        if not b:IsShown() then
+        if not b:IsShown() or b:GetParent() ~= W.MenuParent() then
+            W.Hang(b)
             b:ClearAllPoints()
             b:SetPoint("TOP", menu, "BOTTOM", 0, -W.RELOAD_GAP)
             b:Show()
+            if b:GetParent() == menu then W.LookForGrowth(menu) end
         end
     elseif reload and reload:IsShown() then
         reload:Hide()
@@ -266,6 +313,26 @@ function W.NotReady(msg)
     end
     return false
 end
+-- The game's line for Select pressed with no window to move the focus to ("No interface frame to focus"): it tells
+-- you nothing, and Select held is how the Field Guide opens (GuideBasics.lua). The game gives its text no name
+-- addons can read, so it is known by when it comes: while Select is down, in the Gamepad UI. The first such line
+-- is kept (W.focusLine) and only that one is hidden after it, so a real error while Select is held still shows.
+ns.RegisterSetting({
+    key = "quietFocus", kind = "boolean", default = true, command = "quietfocus", section = "General",
+    label = "Hide the nothing-to-focus message",
+    tip = "pressing Select with no window open only tells you there is nothing to move to; that line stays out of the middle of the screen",
+})
+W.focusHidden = 0
+function W.FocusLine(msg)
+    if not W.focusOn or type(msg) ~= "string" or ns.IsSecret(msg) then return false end
+    if not (ns.IsGamepadUI() and ns.KeyHeld("PADBACK")) then return false end
+    if W.focusLine == nil then
+        W.focusLine = msg
+        ns.Note("the game's line for Select with nothing to focus: %s", msg)
+    end
+    return msg == W.focusLine
+end
+
 function W:WrapErrors()
     if self.errorsWrapped then return end
     local f = _G.UIErrorsFrame
@@ -273,14 +340,30 @@ function W:WrapErrors()
     local ok, game = pcall(f.GetScript, f, "OnEvent")
     if not ok or type(game) ~= "function" then return end
     f:SetScript("OnEvent", function(frame, event, ...)
-        if W.notReadyOn and event == "UI_ERROR_MESSAGE" then
+        if event == "UI_ERROR_MESSAGE" then
             local a, b = ...                                   -- (the message comes second, or alone on older games)
-            local okN, hide = pcall(function() return W.NotReady(b) or W.NotReady(a) end)
-            if okN and hide then W.notReadyHidden = W.notReadyHidden + 1; return end
+            if W.notReadyOn then
+                local okN, hide = pcall(function() return W.NotReady(b) or W.NotReady(a) end)
+                if okN and hide then W.notReadyHidden = W.notReadyHidden + 1; return end
+            end
+            local okF, focus = pcall(function() return W.FocusLine(type(b) == "string" and b or a) end)
+            if okF and focus then W.focusHidden = W.focusHidden + 1; return end
         end
         return game(frame, event, ...)
     end)
     self.errorsWrapped = true
+    -- (only looked at: the first line shown while Select is down. Should the game put it up itself, not by its
+    -- event, it is not hidden, since that would mean writing into the game's frame: noted, so the debug report
+    -- says whether it came that way)
+    if hooksecurefunc and f.AddMessage then
+        hooksecurefunc(f, "AddMessage", function(_, msg)
+            if W.focusOn and not W.focusSeen and type(msg) == "string" and not ns.IsSecret(msg)
+                and ns.IsGamepadUI() and ns.KeyHeld("PADBACK") then
+                W.focusSeen = true
+                ns.Note("a line shown while Select was down (the error event hid %s so far): %s", W.focusHidden, msg)
+            end
+        end)
+    end
 end
 
 function W:Apply(run)
@@ -290,7 +373,8 @@ function W:Apply(run)
     self:ApplyMap(run and ns.db.mapCoords and true or false)
     self:ApplyErrors(run and ns.db.quietErrors and true or false)
     self.notReadyOn = run and ns.db.quietNotReady and true or false
-    if self.notReadyOn then self:WrapErrors() end
+    self.focusOn = run and ns.db.quietFocus and true or false
+    if self.notReadyOn or self.focusOn then self:WrapErrors() end
 end
 
 ns.RegisterCheck(function(row, run, db)

@@ -1367,19 +1367,50 @@ ns.RegisterCommand("guide", function(arg)
 end, "/cchud guide", "open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place")
 
 ---------------------------------------------------------------------------
--- The way in: a Field Guide button under the game's menu. Our own button, hung under the menu while it is up, as
--- the Reload button is (World.lua): nothing is added to the menu and nothing of it is hooked or closed. The
--- guide opens over the menu; closing the guide leaves you at the menu.
+-- The way in: a Field Guide button in the game's menu, under its own buttons and the Reload one (World.lua's
+-- W.Hang: a child of the menu, so the Gamepad UI's cursor reaches it). The guide can't be steered with the pad while
+-- the menu holds the cursor, so the button closes the menu first the way the menu's own Return to Game button
+-- does: it presses that button, through the game's secure button (type "click"), so the menu is closed by the
+-- game's own code and none of ours runs in it. Then the guide opens (PostClick). The button is the game's to
+-- protect, so it is moved and shown only out of a fight, and at the start of one it leaves the menu (the menu
+-- never has a protected part of ours in a fight). If the Return to Game button isn't found, the guide opens over
+-- the menu, as it did before.
 ---------------------------------------------------------------------------
 W.MENU_GAP = 64               -- below the menu, as the Reload button is; under that button when it is there
 local menuButton
+
+-- The menu's own Return to Game button (read, never written): the one of its buttons that says so
+function W.ReturnButton()
+    local menu, words = _G.GameMenuFrame, rawget(_G, "RETURN_TO_GAME")
+    if type(menu) ~= "table" or type(words) ~= "string" or not menu.GetChildren then return nil end
+    local function Look(f, depth)
+        for _, c in ipairs({ f:GetChildren() }) do
+            if c ~= menuButton and c ~= rawget(_G, "ControllerCamHUD_ReloadButton") then
+                local ok, text = pcall(function() return c.GetText and c:GetText() end)
+                if ok and text == words and c.Click then return c end
+                if depth < 2 then
+                    local found = Look(c, depth + 1)
+                    if found then return found end
+                end
+            end
+        end
+    end
+    return Look(menu, 1)
+end
+
 local function MenuButton()
     if menuButton then return menuButton end
-    local b = CreateFrame("Button", "ControllerCamHUD_GuideButton", UIParent, "UIPanelButtonTemplate")
+    local b = CreateFrame("Button", "ControllerCamHUD_GuideButton", UIParent,
+        "SecureActionButtonTemplate, UIPanelButtonTemplate")
     b:SetSize(160, 26)
-    b:SetFrameStrata("FULLSCREEN_DIALOG")
     b:SetText(L["Field Guide"])
-    b:SetScript("OnClick", ns.Protect(function() W:Open() end))
+    b:RegisterForClicks("AnyUp")
+    b:SetScript("PostClick", ns.Protect(function()
+        local menu = _G.GameMenuFrame
+        W.menuClosed = not (menu and ns.ShownPlain(menu))
+        ns.Note("Field Guide from the game's menu: the menu %s", W.menuClosed and "closed first" or "still up")
+        if not InCombatLockdown() then W:Open() end
+    end))
     b:Hide()
     menuButton, W.menuButton = b, b
     return b
@@ -1387,23 +1418,42 @@ end
 
 function W:MenuButton()
     local menu = _G.GameMenuFrame
-    local want = ns.Guide and ns.Guide.active and menu and ns.ShownPlain(menu)
-        and not (frame and frame:IsShown()) and not InCombatLockdown()
-    if want then
+    if InCombatLockdown() then return end                    -- (the game's button: not touched in a fight)
+    local want = ns.Guide and ns.Guide.active and menu and ns.ShownPlain(menu) and not (frame and frame:IsShown())
+    local World = ns.World
+    if want and World and World.Hang then
         local b = MenuButton()
         local reload = _G.ControllerCamHUD_ReloadButton
         local under = reload and reload:IsShown() and reload or nil
-        if not b:IsShown() or b.under ~= under then
+        local back = W.ReturnButton()
+        if b:GetAttribute("clickbutton") ~= back then
+            b:SetAttribute("type", back and "click" or nil)
+            b:SetAttribute("clickbutton", back)
+        end
+        if not b:IsShown() or b.under ~= under or b:GetParent() ~= World.MenuParent() then
+            World.Hang(b, true)
             b:ClearAllPoints()
             if under then b:SetPoint("TOP", under, "BOTTOM", 0, -6)
             else b:SetPoint("TOP", menu, "BOTTOM", 0, -W.MENU_GAP) end
             b.under = under
             b:Show()
+            if b:GetParent() == menu then World.LookForGrowth(menu) end
         end
     elseif menuButton and menuButton:IsShown() then
         menuButton:Hide()
     end
 end
+
+-- A fight starting: the button leaves the menu while that is still allowed (PLAYER_REGEN_DISABLED comes just
+-- before the lockdown), so the menu has nothing protected of ours in it during the fight
+local fight = CreateFrame("Frame")
+fight:RegisterEvent("PLAYER_REGEN_DISABLED")
+fight:SetScript("OnEvent", ns.Protect(function()
+    if menuButton then
+        menuButton:Hide()
+        menuButton:SetParent(UIParent)
+    end
+end))
 
 local menuWatch, since = CreateFrame("Frame"), 0
 menuWatch:SetScript("OnUpdate", ns.Protect(function(_, dt)

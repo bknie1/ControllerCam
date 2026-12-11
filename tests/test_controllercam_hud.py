@@ -13620,8 +13620,8 @@ class MenuReload(unittest.TestCase):
         e.update(0.3)
         b = W.reload
         self.assertTrue(b.shown)
-        self.assertTrue(e.same(b.parent, e.g.UIParent))               # ours, not a piece of the menu
-        self.assertTrue(e.same(b.points[1][2], e.g.GameMenuFrame))    # hung under it
+        self.assertTrue(e.same(b.parent, e.g.GameMenuFrame))          # in the menu: the game's cursor reaches it
+        self.assertTrue(e.same(b.points[1][2], e.g.GameMenuFrame))    # hung under its buttons
         self.assertEqual(b.points[1][5], -W.RELOAD_GAP)               # below the room the game's close prompt takes
         self.assertGreaterEqual(W.RELOAD_GAP, 60)
         b.scripts.OnClick(b)
@@ -13633,6 +13633,23 @@ class MenuReload(unittest.TestCase):
         e.cmd("menureload off")
         e.update(0.3)
         self.assertFalse(b.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_menu_that_grows_to_take_ours_in_has_them_hung_under_it(self):
+        e = Env(setup=lambda env: env.lua.execute("""
+            GameMenuFrame = CreateFrame("Frame", "GameMenuFrame", UIParent)
+            GameMenuFrame:SetHeight(300)
+            GameMenuFrame:Hide()"""))
+        W, menu = e.ns.World, e.g.GameMenuFrame
+        menu.Show(menu)
+        e.update(0.1)
+        self.assertTrue(e.same(W.reload.parent, menu))
+        menu.SetHeight(menu, 400)                                    # it took ours in
+        e.update(W.GROWTH_LOOK + 0.3)
+        self.assertFalse(W.menuInside)
+        self.assertTrue(W.reload.shown)
+        self.assertTrue(e.same(W.reload.parent, e.g.UIParent))        # under it, as before
+        self.assertEqual(W.reload.strata, "FULLSCREEN_DIALOG")
         self.assertEqual(e.errors(), [])
 
 
@@ -22872,6 +22889,30 @@ class QuietErrors(unittest.TestCase):
         e.cmd("notready off")
         h("UI_ERROR_MESSAGE", 51, "Spell is not ready yet.")
         self.assertEqual(list(e.g.SHOWN.values()), ["Not enough mana", "Spell is not ready yet."])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_nothing_to_focus_line_is_left_out_while_select_is_down(self):
+        e = Env()
+        e.lua.execute("""
+            UIErrorsFrame = CreateFrame('Frame', 'UIErrorsFrame', UIParent)
+            SHOWN = {}
+            UIErrorsFrame:SetScript("OnEvent", function(self, event, kind, msg) SHOWN[#SHOWN + 1] = msg end)""")
+        W = e.ns.World
+        W.Apply(W, True)
+        h = e.lua.eval("function(ev, kind, msg) UIErrorsFrame:GetScript('OnEvent')(UIErrorsFrame, ev, kind, msg) end")
+        shown = lambda: list(e.g.SHOWN.values())
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")            # Select not down: the game's as ever
+        self.assertEqual(shown(), ["No interface frame to focus"])
+        e.mock.keysDown.PADBACK = True
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")            # with Select down: left out
+        self.assertEqual(len(shown()), 1)
+        self.assertEqual(W.focusLine, "No interface frame to focus")
+        h("UI_ERROR_MESSAGE", 3, "Not enough mana")                          # another line, Select or not: shown
+        self.assertEqual(shown()[-1], "Not enough mana")
+        self.assertEqual(W.focusHidden, 1)
+        e.cmd("quietfocus off")
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")
+        self.assertEqual(shown()[-1], "No interface frame to focus")
         self.assertEqual(e.errors(), [])
 
 
@@ -34737,16 +34778,27 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(len([t for t in told if "Field Guide is in the game's menu" in t]), 1)   # said once
         self.assertTrue(e.db.guideTold)
         menu = e.g.GameMenuFrame
+        e.lua.execute("""
+            RETURN_TO_GAME = "Return to Game"
+            BACK = CreateFrame("Button", nil, GameMenuFrame)
+            BACK:SetText("Return to Game")
+            BACK.Click = function() GameMenuFrame:Hide() end""")
         menu.Show(menu)
         e.update(0.3)
         b = W.menuButton
         self.assertTrue(b.shown)
         self.assertEqual(b.text, "Field Guide")
-        self.assertTrue(e.same(b.parent, e.g.UIParent))              # ours, not a piece of the menu
+        self.assertTrue(e.same(b.parent, menu))                      # in the menu: the game's cursor reaches it
+        self.assertTrue(e.same(e.ns.World.reload.parent, menu))
         self.assertTrue(e.same(b.points[1][2], e.ns.World.reload))   # under the Reload button
-        b.scripts.OnClick(b)
+        self.assertIn("SecureActionButtonTemplate", b.template)      # the game's own button kind,
+        self.assertEqual(b.attrs["type"], "click")                   # pressing the menu's Return to Game
+        self.assertTrue(e.same(b.attrs["clickbutton"], e.g.BACK))
+        e.g.BACK.Click(e.g.BACK)                                     # (what the game's secure click does)
+        b.scripts.PostClick(b)
         self.assertTrue(W.frame.shown)
-        self.assertTrue(menu.shown)                                  # the menu is left as it is
+        self.assertTrue(W.menuClosed)                                # the menu closed first, by its own button
+        menu.Show(menu)
         e.update(0.3)
         self.assertFalse(b.shown)                                    # (not over the open book)
         W.Pad(W, "PAD2")
@@ -34756,6 +34808,16 @@ class FieldGuide(unittest.TestCase):
         e.update(0.3)
         self.assertTrue(e.same(b.points[1][2], menu))                # no Reload button: under the menu itself
         self.assertEqual(b.points[1][5], -W.MENU_GAP)
+        e.mock.state.combat = True                                   # a fight: the button leaves the menu
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(b.shown)
+        self.assertTrue(e.same(b.parent, e.g.UIParent))
+        e.update(0.3)
+        self.assertFalse(b.shown)                                    # and stays out of it until the fight ends
+        e.mock.state.combat = False
+        e.update(0.3)
+        self.assertTrue(b.shown)
+        self.assertTrue(e.same(b.parent, menu))
         e.cmd("fieldguide off")
         e.update(0.3)
         self.assertFalse(b.shown)
@@ -34899,10 +34961,11 @@ class FieldGuide(unittest.TestCase):
                                                        "Dungeons on the map", "Fishing with one button",
                                                        "Options and modules"])
         back, start, r3 = e.ns.KeyText("PADBACK"), e.ns.KeyText("PADFORWARD"), e.ns.KeyText("PADRSTICK")
-        self.assertEqual(rows[0].sub.text, "%s + %s opens it" % (back, start))
+        self.assertEqual(rows[0].sub.text, "Hold %s to open it" % back)
         self.assertIn("What the HUD adds to the controller, and why", f.summary.text)
         self.assertEqual(f.name.text, "The Field Guide")
-        self.assertIn("Hold %s and press %s to open or close it. Both buttons stay the game's" % (back, start), f.facts.text)
+        self.assertIn("Hold %s for half a second to open or close it. A short press is still the game's" % back, f.facts.text)
+        self.assertIn("%s + %s does the same." % (back, start), f.facts.text)
         self.assertNotIn("Open", f.hint.text)                         # A does nothing on a row that only teaches
         self.assertIn("%s Options" % e.ns.KeyText("PAD4"), f.hint.text)   # Y: the options, from any row
         self.assertTrue(W.Pad(W, "PAD4"))
@@ -35011,7 +35074,50 @@ class FieldGuide(unittest.TestCase):
         keys.PADFORWARD = keys.PADBACK = False
         e.cmd("guidechord on")
         self.assertTrue(B.watching)
-        self.assertIn("Select + Start", e.ns.Guide.Describe())
+        self.assertIn("Select held / + Start", e.ns.Guide.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_holding_select_opens_the_field_guide(self):
+        e = self.env()
+        W, B, keys = e.ns.GuideWindow, e.ns.GuideBasics, e.mock.keysDown
+        e.update(0.2)
+        keys.PADBACK = True                                          # a short press: the game's alone
+        e.update(0.2)
+        keys.PADBACK = False
+        e.update(0.5)
+        self.assertFalse(W.frame and W.frame.shown)
+        keys.PADBACK = True                                          # held: the Field Guide, once
+        e.update(B.HOLD + 0.2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.kind, "held")
+        e.update(2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.count, 1)
+        self.assertIsNone(e.mock.overrides["PADBACK"])               # watched, never bound
+        keys.PADBACK = False
+        e.update(0.2)
+        keys.PADBACK = True                                          # held again: it closes
+        e.update(B.HOLD + 0.2)
+        self.assertFalse(W.frame.shown)
+        keys.PADBACK = False
+        e.update(0.2)
+        # the game's events: held is timed from Select's own, and its release ends it
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADBACK")
+        keys.PADBACK = True
+        e.update(0.2)
+        e.mock.fire("GAMEPAD_BUTTON_UP", "PADBACK")
+        keys.PADBACK = False
+        e.update(1)
+        self.assertFalse(W.frame.shown)                              # let go too soon: nothing
+        keys.PADBACK = True
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADBACK")
+        e.update(B.HOLD + 0.2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.route, "event")
+        keys.PADBACK = False
+        e.mock.fire("GAMEPAD_BUTTON_UP", "PADBACK")
+        e.update(0.2)
+        self.assertIsNone(B.selectAt)                                # (let go: nothing left to time)
         self.assertEqual(e.errors(), [])
 
     def test_the_game_s_event_is_heard_when_it_sends_one(self):

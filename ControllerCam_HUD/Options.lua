@@ -209,7 +209,7 @@ local LAYOUT = {
         { head = "Channels", "chatNotices", "comm", "updateNotice" },
         { head = "Card games", "cardTable", "cardSound" },
         { head = "Filters", "chatSpam", "chatAds" },
-        { head = "Error messages", "quietErrors", "quietNotReady" },
+        { head = "Error messages", "quietErrors", "quietNotReady", "quietFocus" },
     } },
     { page = "Quests and map", groups = {
         { head = "Quest list", "questzone", "questSolo", "questNear", "questNearest", "questPlan", "questFocusNear",

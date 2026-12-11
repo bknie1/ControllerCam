@@ -1,4 +1,4 @@
--- ControllerCam HUD: the Field Guide's Basics page (ns.GuidePages.basics), the first run, and Select + Start.
+-- ControllerCam HUD: the Field Guide's Basics page (ns.GuidePages.basics), the first run, and Select held.
 --   * The Basics page: what the HUD adds to the controller, one row each (the Field Guide itself, bags, vendors,
 --     quest talk, dungeons, fishing, the options), each with the buttons and why they are there. It is the Field
 --     Guide's last tab, so LB from the Recent page reaches it. Y (on any row), or A on the options row, opens the
@@ -7,9 +7,10 @@
 --     the Field Guide opens on this page. Never in a fight, never over a question of ours or one of the game's
 --     own windows (it waits, and looks again a few seconds later), and never again after that: /cchud basics
 --     opens it whenever you want it.
---   * Select + Start: holding the back button (Select) and pressing Start, or pressing them together, opens or
---     closes the Field Guide. Both buttons are only watched, never bound: the game keeps them, so pressed alone
---     each does what the game has it do (Start its menu, Select its interface focus). Watching is the game's
+--   * Select held: holding the back button (Select) for B.HOLD seconds opens or closes the Field Guide, and so does
+--     Select + Start (Select held and Start pressed, or both together). Both buttons are only watched, never
+--     bound: the game keeps them, so a short press does what the game has it do (Start its menu, Select its
+--     interface focus, whose "nothing to focus" line World.lua keeps off the screen). Watching is the game's
 --     GAMEPAD_BUTTON_DOWN event once this client has sent it for one of the two, until then a look at them every
 --     B.LOOK seconds (IsKeyDown: read only). Nothing of the game's is closed or written: if the game's menu wheel came up with
 --     Start, the Field Guide opens over it, as it opens over the game's menu from its button there, and the wheel
@@ -26,6 +27,7 @@ ns.GuideBasics = B
 B.WAIT = 8                  -- seconds after the Field Guide starts before the first-run look (the questions come first)
 B.AGAIN = 5                 -- seconds to the next look, while something is in the way
 B.LOOK = 0.05               -- seconds between looks at the two buttons, where the game sends no event for them
+B.HOLD = 0.5                -- seconds Select is held for the long press
 B.CHORD = { "PADBACK", "PADFORWARD" }
 B.ICON = "Interface\\Icons\\INV_Scroll_03"
 -- The game's own windows the first run never opens over: you are busy with one of them
@@ -35,8 +37,8 @@ B.BUSY = { "GameMenuFrame", "WorldMapFrame", "MerchantFrame", "BankFrame", "Mail
 
 ns.RegisterSetting({
     key = "guideChord", kind = "boolean", default = true, command = "guidechord", section = "Fishing",
-    label = "Select + Start opens the Field Guide",
-    tip = "hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do",
+    label = "Holding Select opens the Field Guide",
+    tip = "hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The buttons are only watched, never taken: a short press still does what the game has it do",
 })
 ns.RegisterSaved("guideBasicsShown", function(old) return old == true or nil end)
 
@@ -61,9 +63,10 @@ function B.Rows()
     local back, start, r3, lb = Key("PADBACK"), Key("PADFORWARD"), Key("PADRSTICK"), Key("PADLSHOULDER")
     return {
         { key = "guide", icon = "Interface\\Icons\\INV_Misc_Book_09", name = L["The Field Guide"],
-          sub = L["%s + %s opens it"]:format(back, start), switch = "guideChord",
-          points = { L["Hold %s and press %s to open or close it. Both buttons stay the game's, so pressed alone they do what they always did."]:format(back, start),
-                     L["The Field Guide button on your gamepad bar and the one under the game's menu open it too."],
+          sub = L["Hold %s to open it"]:format(back), switch = "guideChord",
+          points = { L["Hold %s for half a second to open or close it. A short press is still the game's, so it does what it always did."]:format(back),
+                     L["%s + %s does the same."]:format(back, start),
+                     L["The Field Guide buttons in the game's menu and on your gamepad bar open it too."],
                      L["LB and RB go along the pages, the d-pad up and down the list. B closes it."] },
           lore = L["It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays."] },
         { key = "bags", icon = "Interface\\Icons\\INV_Misc_Bag_08", name = L["Bags"],
@@ -207,7 +210,7 @@ ns.RegisterCommand("basics", function() B.Open() end, "/cchud basics",
     "open the Field Guide at its Basics page: what the HUD adds to the controller, and why")
 
 ---------------------------------------------------------------------------
--- Select + Start
+-- Select held, or Select + Start
 ---------------------------------------------------------------------------
 function B.On()
     local G, db = ns.Guide, ns.db
@@ -215,27 +218,17 @@ function B.On()
 end
 
 local function Held(key) return ns.KeyHeld(key) end
+local SELECT, START = B.CHORD[1], B.CHORD[2]
 
--- Both down now? (from an event, the button it names is down whatever IsKeyDown says yet)
-function B.Both(pressed)
-    for _, key in ipairs(B.CHORD) do
-        if key ~= pressed and not Held(key) then return false end
-    end
-    return true
-end
-
--- Both down: once for each time they are pressed together
-function B.Seen(pressed, route)
-    local both = B.Both(pressed)
-    if not both then B.down = false; return false end
-    if B.down then return false end
-    B.down = true
-    B.route = route
+-- Opens or closes the Field Guide: once for each press (B.used). Open or closed as the press began decides it:
+-- should the game take Start for Escape, the Field Guide's own Escape closes it first, and this must not open it
+-- again
+function B.Use(route, kind)
+    B.used = true
+    B.route, B.kind = route, kind
     if not B.On() then return false end
     if InCombatLockdown() then ns.Say(L["Not in combat."]); return false end
     B.count = B.count + 1
-    -- open or closed as the buttons went down decides it: should the game take Start for Escape, the Field Guide's
-    -- own Escape closes it first, and the chord must not open it again
     local W = ns.GuideWindow
     local wasOpen = W and W.frame and W.frame:IsShown() and true or false
     -- (on the next frame: the game handles its own press first)
@@ -245,50 +238,87 @@ function B.Seen(pressed, route)
         end
         local radial = rawget(_G, "GamepadRadial")             -- (only looked at: did the game's wheel come up?)
         B.wheel = type(radial) == "table" and ns.ShownPlain and ns.ShownPlain(radial) or false
-        ns.Note("Select + Start (%s): Field Guide %s, the game's wheel %s", route,
+        ns.Note("Select %s (%s): Field Guide %s, the game's wheel %s", kind, route,
             W and W.frame and W.frame:IsShown() and "open" or "closed", B.wheel and "up" or "not up")
     end
     if C_Timer and C_Timer.After then C_Timer.After(0, ns.Protect(Go)) else Go() end
     return true
 end
 
+-- A button went down (from the game's event, or seen held): Select starts the clock for the long press; the two
+-- of them down together are the chord
+function B.Press(key, route)
+    if key == SELECT then B.selectAt, B.used = GetTime(), false end
+    local selectDown = key == SELECT or B.selectAt ~= nil or Held(SELECT)
+    local startDown = key == START or Held(START)
+    -- (once for each time the two are pressed together: Start pressed again with Select still held is another)
+    if selectDown and startDown and not B.both then
+        B.both = true
+        return B.Use(route, "+ Start")
+    end
+    return false
+end
+
+function B.Release(key)
+    B.both = false
+    if key == SELECT then B.selectAt = nil end
+end
+
+-- Every B.LOOK seconds while watching: the buttons' state, where the game sends no event for them, and the long
+-- press of Select
 local watch = CreateFrame("Frame")
 local since = 0
+local was = {}
+function B.Tick()
+    if not B.heard then
+        for _, key in ipairs(B.CHORD) do
+            local down = Held(key) and true or false
+            if down and not was[key] then B.Press(key, "look")
+            elseif not down and was[key] then B.Release(key) end
+            was[key] = down
+        end
+    end
+    if B.selectAt and not B.used and GetTime() - B.selectAt >= B.HOLD then
+        if Held(START) then B.used = true else B.Use(B.heard and "event" or "look", "held") end
+    end
+    -- (the game's events heard, and Select up: nothing to time, nothing to look at)
+    if B.heard and not B.selectAt then watch:SetScript("OnUpdate", nil) end
+end
 local function Look(_, dt)
     since = since + (dt or 0)
     if since < B.LOOK then return end
     since = 0
-    if B.heard then watch:SetScript("OnUpdate", nil); return end
-    if Held(B.CHORD[1]) or Held(B.CHORD[2]) then B.Seen(nil, "look") else B.down = false end
+    B.Tick()
+end
+local function Looking()
+    if not watch:GetScript("OnUpdate") then since = 0; watch:SetScript("OnUpdate", ns.Protect(Look)) end
 end
 watch:SetScript("OnEvent", ns.Protect(function(_, event, button)
+    if button ~= SELECT and button ~= START then return end
+    -- (the game sends it for these two: the look at them every frame is no longer needed. Heard for another button
+    -- only, it is not known to come for these, which the game keeps for itself)
+    B.heard = true
     if event == "GAMEPAD_BUTTON_UP" then
-        for _, key in ipairs(B.CHORD) do if button == key then B.down = false end end
+        was[button] = false
+        B.Release(button)
         return
     end
-    for _, key in ipairs(B.CHORD) do
-        if button == key then
-            -- (the game sends it for these two: no need to look any more. Heard for another button only, it is
-            -- not known to come for these, which the game keeps for itself)
-            if not B.heard then
-                B.heard = true
-                watch:SetScript("OnUpdate", nil)
-            end
-            B.Seen(button, "event")
-        end
-    end
+    was[button] = true
+    if button == SELECT then Looking() end                       -- (the long press is timed)
+    B.Press(button, "event")
 end))
 
--- Watching while the Field Guide runs and the chord is on; nothing at all otherwise
+-- Watching while the Field Guide runs and this is on; nothing at all otherwise
 function B.Watch()
     local on = B.On()
     if on == B.watching then return end
     B.watching = on
-    B.down = false
+    B.selectAt, B.used, B.both = nil, false, false
+    for k in pairs(was) do was[k] = nil end
     if on then
         pcall(watch.RegisterEvent, watch, "GAMEPAD_BUTTON_DOWN")
         pcall(watch.RegisterEvent, watch, "GAMEPAD_BUTTON_UP")
-        if not B.heard then since = 0; watch:SetScript("OnUpdate", ns.Protect(Look)) end
+        if not B.heard then Looking() end
     else
         watch:UnregisterAllEvents()
         watch:SetScript("OnUpdate", nil)
@@ -296,8 +326,8 @@ function B.Watch()
 end
 
 function B.Describe()
-    return ("Select + Start %s, %s, heard by %s, used %d times (the game's wheel up at the last: %s); basics shown %s")
+    return ("Select held / + Start %s, %s, heard by %s, used %d times (the last: %s; the game's wheel up: %s); basics shown %s")
         :format(ns.db and ns.db.guideChord ~= false and "on" or "off", B.watching and "watched" or "not watched",
-            B.heard and "the game's event" or "looking", B.count, tostring(B.wheel),
+            B.heard and "the game's event" or "looking", B.count, tostring(B.kind), tostring(B.wheel),
             tostring(ns.db and ns.db.guideBasicsShown or false))
 end

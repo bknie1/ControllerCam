@@ -783,6 +783,8 @@ Ocultar as mensagens de erro vermelhas do jogo
 "O feitiço ainda não está pronto", "Mana insuficiente" e afins no meio da tela ficam ocultos
 Ocultar os erros de “ainda não está pronto”
 “O feitiço ainda não está pronto”, “A habilidade ainda não está pronta” e “O item ainda não está pronto” ficam fora do centro da tela; as outras mensagens vermelhas do jogo continuam aparecendo
+Ocultar a mensagem de “nada para focar”
+apertar Select sem nenhuma janela aberta só avisa que não há para onde ir; essa linha fica fora do meio da tela
 Oculto
 Do jogo
 Uma linha
@@ -2161,9 +2163,10 @@ Perguntar
 Chamar
 Nada para mostrar aqui.
 O guia de campo
-%s + %s abre o guia
-Segure %s e aperte %s para abrir ou fechar. Os dois botões continuam sendo do jogo, então apertados sozinhos fazem o que sempre fizeram.
-O botão do guia de campo na sua barra do controle e o que fica sob o menu do jogo também o abrem.
+Segure %s para abrir
+Segure %s por meio segundo para abrir ou fechar. Um toque curto continua sendo do jogo, então faz o que sempre fez.
+%s + %s faz o mesmo.
+Os botões do guia de campo no menu do jogo e na sua barra do controle também o abrem.
 LB e RB passam pelas páginas, o direcional sobe e desce pela lista. B fecha.
 Ele se preenche enquanto você joga: as criaturas que enfrenta, os lugares por onde anda, o que coleta e quanto rende.
 %s organiza e move o que você aponta
@@ -2201,8 +2204,8 @@ A engrenagem no topo do guia de campo as abre, e /cchud config também.
 Desligado nas suas opções.
 O que o HUD acrescenta ao controle, e por quê. Esta página fica no guia de campo, como a última aba.
 Opções
-Select + Start abre o guia de campo
-segure o botão voltar (Select) e aperte Start, ou aperte os dois juntos, para abrir ou fechar o guia de campo. Os dois botões são só observados, nunca tomados: apertado sozinho, cada um faz o que o jogo manda
+Segurar Select abre o guia de campo
+segure o botão voltar (Select) por meio segundo, ou aperte-o com Start, para abrir ou fechar o guia de campo. Os botões são só observados, nunca tomados: um toque curto continua fazendo o que o jogo manda
 abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê
 Recentes
 Bestiário

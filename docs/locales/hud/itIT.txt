@@ -783,6 +783,8 @@ Nascondi i messaggi di errore rossi del gioco
 «L'incantesimo non è ancora pronto», «Mana insufficiente» e simili al centro dello schermo restano nascosti
 Nascondi gli errori «non ancora pronto»
 «L'incantesimo non è ancora pronto», «L'abilità non è ancora pronta» e «L'oggetto non è ancora pronto» restano fuori dal centro dello schermo; gli altri messaggi rossi del gioco compaiono ancora
+Nascondi il messaggio «niente da mettere a fuoco»
+premere Select senza finestre aperte dice solo che non c'è nulla su cui spostarsi; quella riga resta fuori dal centro dello schermo
 Nascosto
 Del gioco
 Una riga
@@ -2161,9 +2163,10 @@ Chiedi
 Chiama
 Niente da mostrare qui.
 La guida da campo
-%s + %s la apre
-Tieni premuto %s e premi %s per aprirla o chiuderla. Entrambi i tasti restano del gioco: premuti da soli fanno quello che hanno sempre fatto.
-Anche il pulsante della guida da campo sulla barra del controller e quello sotto il menu del gioco la aprono.
+Tieni premuto %s per aprirla
+Tieni premuto %s per mezzo secondo per aprirla o chiuderla. Una pressione breve resta del gioco, quindi fa quello che ha sempre fatto.
+%s + %s fa lo stesso.
+Anche i pulsanti della guida da campo nel menu del gioco e sulla barra del controller la aprono.
 LB e RB scorrono le pagine, la croce direzionale sale e scende nell'elenco. B la chiude.
 Si riempie mentre giochi: le creature che combatti, i luoghi che percorri, ciò che raccogli e quanto rende.
 %s le ordina e sposta ciò che indichi
@@ -2201,8 +2204,8 @@ L'ingranaggio in cima alla guida da campo le apre, e così anche /cchud config.
 Spento nelle tue opzioni.
 Cosa aggiunge l'HUD al controller, e perché. Questa pagina resta nella guida da campo, come ultima scheda.
 Opzioni
-Select + Start apre la guida da campo
-tieni premuto il tasto indietro (Select) e premi Start, o premili insieme, per aprire o chiudere la guida da campo. I due tasti sono solo osservati, mai presi: premuto da solo, ognuno fa quello che il gioco gli fa fare
+Tenere premuto Select apre la guida da campo
+tieni premuto il tasto indietro (Select) per mezzo secondo, o premilo con Start, per aprire o chiudere la guida da campo. I tasti sono solo osservati, mai presi: una pressione breve fa sempre quello che il gioco gli fa fare
 apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché
 Novità
 Bestiario
