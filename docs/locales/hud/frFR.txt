@@ -2333,19 +2333,58 @@ Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arriv
 Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
 HUD %s, entendu par %s, %s
 Dans ton groupe : aucun HUD entendu
+Jeux préférés : %s.
+Aucun jeu préféré choisi.
+Tinderbox : %d gagnés, %d perdus.
+Cartes de créature : %d.
+Blackjack : au plus %d jetons, %d mains gagnées sur %d.
+Jeu de vol : meilleur vol, %d manches.
+Pas encore de records.
+Tes autres personnages : %s.
+Ses autres personnages, selon ses dires : %s.
+Ta note de guilde dit que c'est un reroll de %s.
+Reroll de %s, selon la note de guilde.
+Les notes de guilde désignent ces rerolls comme les tiens : %s.
+Ses rerolls, selon les notes de guilde : %s.
 Dans ton groupe. Son HUD n'a pas été entendu : il ne l'a peut-être pas, ou ses messages ne t'arrivent pas encore.
-Son HUD : version %s.
+Son HUD se dit en version %s.
 Entendu pour la dernière fois %s, par %s.
 Dans ton groupe.
 Joue à : %s.
 Aucun jeu connu pour l'instant.
+Dans ta liste d'ignorés : ce que son HUD dit de lui n'est pas affiché.
+Aucun MyPlace reçu : son HUD est plus ancien, ou ne t'a pas encore salué.
+Son MyPlace reste privé.
+Son MyPlace, selon son HUD :
 Pas entendu depuis un moment : il s'est peut-être déconnecté.
+MyPlace : %s
+Ajoute-moi sur MyPlace : tes jeux préférés et tes records
+Non partagé : les autres HUD voient seulement que tu as le HUD
+Partager mon MyPlace
+Activé : tes jeux préférés et tes records partent avec ton salut
+Désactivé : les autres HUD voient seulement que tu as le HUD
+Préféré : %s
+L'un de tes préférés
+Pas un préféré
+%s (ce personnage)
+Lié : montré aux autres comme l'un de tes personnages
+Non lié : un joueur à part pour les autres
+Ce que les HUD des autres joueurs apprennent de %s :
+Non partagé : les autres HUD apprennent seulement que %s a le HUD, sa version et les jeux qu'il sait jouer. Partagé, ils apprendraient :
+Ton HUD : version %s.
+La liaison avec les HUD des autres joueurs est désactivée : personne ne reçoit ton MyPlace pour l'instant.
+Ajoute-moi sur MyPlace. A ouvre tes choix sous cette ligne : le partager ou non, tes jeux préférés, et lesquels de tes personnages sont liés. Ton groupe apprend un changement peu après ; ta guilde, à ta prochaine connexion.
+Activé, les autres HUD apprennent tes jeux préférés, tes records et les personnages que tu as liés. Désactivé, ils apprennent seulement que tu as le HUD, sa version et les jeux qu'il sait jouer : une partie à table en a besoin.
+Tes jeux préférés apparaissent sur ton MyPlace.
+Les personnages liés apparaissent sur le MyPlace des autres comme ceux d'un même joueur. Rien d'autre ne lie tes personnages : seulement ceux que tu lies ici, et une note de guilde comme « reroll de Remy ».
 jeux
 joueurs
 Demander qui est là
 Chaque HUD de ton groupe, de ta guilde et à proximité est invité à répondre
 Qui y joue
 Personne d'entendu pour l'instant.
+Pareil sur tous tes personnages
+Le partage, les jeux préférés et les personnages liés. Les records sont ceux de ce compte, sauf les cartes de créature, que chaque personnage obtient.
 A demande à chaque HUD qui peut t'entendre de répondre : ton groupe, ta guilde et les joueurs à proximité. Chaque réponse s'affiche dans le chat, et le joueur rejoint cette liste.
 Un HUD est aussi entendu quand il dit bonjour : quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
 A demande à son HUD de répondre. La réponse s'affiche dans le chat, avec le chemin par lequel elle est revenue.
@@ -2356,6 +2395,14 @@ un groupe
 une guilde
 aucun groupe ni guilde
 Jouer
+Terminé
+Modifier
+Ne plus partager
+Partager
+Retirer
+Choisir
+Délier
+Lier
 Demander
 Appeler
 Rien à afficher ici.
@@ -3268,7 +3315,6 @@ Clique sur une entrée pour la choisir.
 Une pile de plus
 Retirer
 Vider
-Terminé
 Tout retirer de la liste à farmer ?
 Liste à farmer : choisir / terminé
 Liste à farmer : ajouter l'objet pointé

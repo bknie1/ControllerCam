@@ -2333,19 +2333,58 @@ Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitgl
 Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
 HUD %s, gehört über %s, %s
 In deiner Gruppe: kein HUD gehört
+Lieblingsspiele: %s.
+Keine Lieblingsspiele gewählt.
+Tinderbox: %d gewonnen, %d verloren.
+Kreaturenkarten: %d.
+Blackjack: höchstens %d Chips gehalten, %d von %d Händen gewonnen.
+Flugspiel: bester Flug %d Runden.
+Noch keine Bestwerte.
+Deine anderen Charaktere: %s.
+Ihre anderen Charaktere, nach eigener Angabe: %s.
+Deine Gildennotiz sagt, dies ist ein Twink von %s.
+Twink von %s, laut Gildennotiz.
+Gildennotizen nennen diese als deine Twinks: %s.
+Ihre Twinks, laut Gildennotizen: %s.
 In deiner Gruppe. Ihr HUD wurde nicht gehört: Vielleicht haben sie es nicht, oder ihre Nachrichten erreichen dich noch nicht.
-Ihr HUD: Version %s.
+Ihr HUD gibt Version %s an.
 Zuletzt gehört %s, über %s.
 In deiner Gruppe.
 Spielt: %s.
 Noch keine Spiele bekannt.
+Auf deiner Ignorierliste: Was ihr HUD über sie sagt, wird nicht gezeigt.
+Kein MyPlace gehört: Ihr HUD ist älter oder hat dich noch nicht gegrüßt.
+Ihr MyPlace bleibt privat.
+Ihr MyPlace, wie ihr HUD ihn angibt:
 Länger nicht gehört: Vielleicht haben sie sich abgemeldet.
+MyPlace: %s
+Add me on MyPlace: deine Lieblingsspiele und Bestwerte
+Nicht geteilt: Andere HUDs sehen nur, dass du das HUD hast
+Meinen MyPlace teilen
+An: Deine Lieblingsspiele und Bestwerte gehen mit deinem Gruß mit
+Aus: Andere HUDs sehen nur, dass du das HUD hast
+Lieblingsspiel: %s
+Eines deiner Lieblingsspiele
+Kein Lieblingsspiel
+%s (dieser Charakter)
+Verknüpft: anderen als einer deiner Charaktere gezeigt
+Nicht verknüpft: für andere ein eigener Spieler
+Was die HUDs anderer Spieler über %s hören:
+Nicht geteilt: Andere HUDs hören nur, dass %s das HUD hat, seine Version und die Spiele, die es spielen kann. Geteilt würden sie hören:
+Dein HUD: Version %s.
+Die Verbindung zu den HUDs anderer Spieler ist aus: Gerade hört niemand deinen MyPlace.
+Add me on MyPlace. A öffnet deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe hört eine Änderung kurz danach, deine Gilde bei deinem nächsten Einloggen.
+An: Andere HUDs hören deine Lieblingsspiele, deine Bestwerte und die Charaktere, die du verknüpft hast. Aus: Sie hören nur, dass du das HUD hast, seine Version und die Spiele, die es spielen kann – ein Spiel am Tisch braucht das.
+Deine Lieblingsspiele erscheinen in deinem MyPlace.
+Verknüpfte Charaktere erscheinen im MyPlace der anderen als die eines Spielers. Nichts sonst verknüpft deine Charaktere: nur die, die du hier verknüpfst, und eine Gildennotiz wie „Twink von Remy“.
 Spiele
 Spieler
 Fragen, wer in der Nähe ist
 Jedes HUD in deiner Gruppe, deiner Gilde und in deiner Nähe wird gebeten zu antworten
 Wer es spielt
 Noch niemand gehört.
+Gleich auf all deinen Charakteren
+Teilen, Lieblingsspiele und verknüpfte Charaktere. Die Bestwerte gehören zu diesem Account, außer Kreaturenkarten, die jeder Charakter selbst verdient.
 A bittet jedes HUD, das dich hören kann, zu antworten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
 Ein HUD wird auch gehört, wenn es Hallo sagt: wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
 A bittet ihr HUD zu antworten. Die Antwort erscheint im Chat, mit dem Weg, auf dem sie zurückkam.
@@ -2356,6 +2395,14 @@ einer Gruppe
 einer Gilde
 keiner Gruppe und keiner Gilde
 Spielen
+Fertig
+Bearbeiten
+Nicht mehr teilen
+Teilen
+Entfernen
+Wählen
+Lösen
+Verknüpfen
 Fragen
 Anpingen
 Hier gibt es nichts zu zeigen.
@@ -3268,7 +3315,6 @@ Klicke auf einen Eintrag, um ihn zu wählen.
 Einen Stapel mehr
 Entfernen
 Leeren
-Fertig
 Alles von der Farmliste nehmen?
 Farmliste: wählen / fertig
 Farmliste: den Gegenstand hinzufügen, auf den du zeigst

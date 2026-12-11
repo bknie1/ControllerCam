@@ -180,6 +180,41 @@ multiplayer side is working.
 - **Not yet:** guildmates who were online before you only show once they send something (a hello is never answered
   in the guild, so the guild is not flooded); "Ask who is around" is the way to fill the list.
 
+## Built: MyPlace, your own profile (2026-12-11)
+
+The user tried the Games page in the game: "Ask who is around" worked, but it listed their own character as a heard
+player. On Forever the server gives our own guild message back from "Name Nightbreeze", with a space where other
+clients put "-Realm", so `Comm.Short` did not cut it and the HUD did not know its own message. `Comm.Short` now cuts
+at a space too, and `Comm.Me()` is your own name, cut the same way.
+
+Your own character is now your profile, **MyPlace** ("Add me on MyPlace"), first in the page's players
+(`ControllerCam_HUD/MyPlace.lua`; the rows in `GuideGames.lua`).
+
+- **What it holds, and nothing more:** your favourite games (picked from the HUD's games), your high scores from
+  what the HUD already keeps (card duel won and lost, creature cards, Blackjack's most chips held and hands won, the
+  best flight run) and the characters you linked. No gear, place, gold or play time.
+- **On the wire:** the hello's third part, after its version and games: `f:duel+poker,d:12+3,c:14,b:160+4+6,r:7,a:Tal`.
+  `x` means the player keeps it to themselves; then other HUDs learn only the version and the games the HUD can
+  play, which a game at a table needs. An older HUD reads the first two parts and leaves the rest. A ping is now
+  answered with a hello too (by whisper), so the asker learns the answering HUD's version, games and profile.
+- **Your choices** (A on MyPlace opens them below it, A again folds them): share or not, a favourite on each game,
+  and a link on each of your characters. They are the same on all your characters (`ns.db.myPlace`). Your group
+  hears a change 5 seconds later. The guild hears it at your next login, because the guild is spoken to rarely.
+- **Each character is its own profile.** Characters link only two ways:
+  - you link them: "these are my characters", from the characters the HUD keeps a record of on this account. Only
+    a linked character names the others;
+  - a guild note the game shows, read from the guild roster (public notes only), such as "alt of Remy",
+    "Remy's alt", "Remys alt", "alt: Remy" or "Remy alt". The main must be a member.
+
+  The HUD never guesses an alt any other way.
+- **Alts are kept light.** The user: alts are "more just for convenience", since you aren't playing with them. A
+  player's other characters (linked, or named by a guild note) show only as one small grey line under their name in
+  the entry (`detail.aside`, `GuideWindow.lua`), never in the list or among the facts. Nothing lets one player's
+  characters interact with each other: no comparing alts, no alt boards.
+- **Other players:** their entries show what their HUD tells: its version ("says it is version"), their favourites
+  and scores, and under their name the characters they linked and an alt named by a guild note. Numbers are capped and unknown fields are
+  dropped, because another HUD can make anything up. A player on your ignore list has their profile dropped.
+
 ## Needs two players in the game
 
 - Do GUILD, WHISPER, SAY and YELL arrive? Run `/cchud comm ping <name>` both ways, then read "messages".
