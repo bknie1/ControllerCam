@@ -48,8 +48,8 @@ Brújula de misiones
 una brújula en la parte superior de la pantalla: hacia dónde miras y dónde están tus misiones, cada una con su distancia. Destaca la misión a la que te dirige el juego
 Pesca con un botón
 con una caña en las manos: tu botón de interactuar para lanzar el sedal siempre que no haya nada con lo que interactuar, y otra vez para enganchar el pez cuando el corcho se mueva; la captura se recoge por ti. B para guardar la caña y recuperar tus armas
-Diario de pesca
-cada captura se anota en tu diario de pesca: cuántas de cada tipo, dónde la sacaste por primera vez, y un peso inventado por diversión con tu mejor marca de cada una (/cchud journal lo abre)
+Capturas guardadas en la Guía de campo
+cada captura se anota en la página Peces de la Guía de campo: cuántas de cada tipo, dónde la sacaste por primera vez, y un peso inventado por diversión con tu mejor marca de cada una (/cchud journal la abre ahí)
 Guía de campo
 un diario de todo lo que aprendes jugando: las criaturas que combates (cuantas más derrotas, más aprendes de su especie), los lugares que recorres, cada pez, hierba, mineral, piel y tela, y cualquier otro objeto que despojas o llevas, con dónde lo conseguiste, para qué sirve, quién lo vende y cuánto paga. Compartido por tus personajes. Su página Dinero elige lo que vale tu tiempo: qué vender de lo que tienes, qué recoger con tus habilidades, qué fabricar con tus recetas, cada cosa con sus razones (/cchud guide la abre)
 Interfaz de pesca
@@ -137,6 +137,14 @@ Principal y secundaria
 Cualquier especialización
 no es tu tipo de armadura
 por debajo de lo que llevas
+tela
+cuero
+malla
+placas
+%s: ahora llevas armadura de %s
+%s: tu clase no puede llevarlo
+%s: tu clase no puede usarlo
+%s: ninguna de tus especializaciones lo usa
 %d objetos depositados
 sacaste %d objetos del banco
 %d objetos se quedaron donde estaban: el juego no quiso moverlos.
@@ -165,7 +173,6 @@ Nada que depositar: tu banco no tiene nada de lo que llevas y no hay nada marcad
 No hay nada marcado para el banco. Apunta a un objeto y usa Marcar objeto.
 %d objetos, %s
 ...y %d más
-Vender al vendedor: %s
 Aún no hay precios de subasta: visita la casa de subastas una vez.
 Se quedan: valen más en la casa de subastas
 Se quedan para tus profesiones
@@ -184,6 +191,9 @@ Común
 Poco común
 ¿Vender %d objetos?\n\n%s
 Vender
+Vender al vendedor: %s
+Guardarlo
+Venderlo
 El movimiento rápido funciona con un vendedor (vender), un banquero (depositar, retirar), en un intercambio o en el buzón.
 Apunta primero a un objeto.
 Movimiento rápido: vender, depositar, intercambiar o enviar por correo el objeto al que apuntas
@@ -241,13 +251,12 @@ Inventario
 y %d más
 Total
 El banco de este cliente no se puede ordenar desde aquí.
-tu mochila
-la bolsa %d
-El juego deja %s fuera de la ordenación, así que sus huecos se quedan. Para ordenarla también: señala su icono en tus bolsas, pulsa Y y desmarca Ignorar esta bolsa: Limpiar.
 Este cliente no tiene ordenación de bolsas.
 Banco ordenado.
 Banco ordenado. Pulsa de nuevo para ordenar tus bolsas.
 Bolsas ordenadas.
+Bolsas ordenadas. 1 bolsa ignorada.
+Bolsas ordenadas. %d bolsas ignoradas.
 Ordena tus bolsas (y el banco mientras esté abierto)
 Oro en esta cuenta: %s
 Mantén R3 sobre un objeto para probártelo, marcarlo, ver sus detalles o destruirlo: las bolsas del juego no tienen un botón para esto.
@@ -486,6 +495,8 @@ sin regla
 %s: sin marca
 Marcas de tipo en las casillas de tus bolsas
 una pequeña esquina en cada objeto de las bolsas y el banco del juego, del color de su tipo: equipo azul, consumibles verde, objetos comerciables ámbar, objetos de misión dorado, basura gris. Un favorito tuyo lleva una estrella dorada, y un objeto que marcaste como siempre basura una moneda, para ver de un vistazo qué se queda y qué se va
+Flechas de mejora en las casillas de tus bolsas
+una pequeña flecha verde sobre el equipo de tus bolsas que es claramente mejor que lo que llevas en esa ranura, para la especialización que usas ahora. Solo equipo que puedes ponerte ya, del tipo de armadura que llevas a tu nivel; anillos, abalorios y armas de una mano se comparan con el más débil de los dos que llevas
 El juego conservó tus fragmentos de alma: destrúyelos desde sus propias bolsas.
 El juego solo destruye un fragmento de alma si pulsas tú: asigna una tecla a Destruir fragmentos de alma sobrantes en los atajos de teclado del juego.
 Fragmentos de alma sobrantes destruidos: %d
@@ -1179,13 +1190,16 @@ guarda una descripción de la interfaz de mando de este cliente (para solucionar
 mostrar esta lista
 los últimos errores del HUD, también tras recargar (para informar de ellos)
 Todo
-Equipo
+Armadura
+Armas
 Consumibles
 Objetos comerciables
 Nuevo
+Mejoras
 Inteligente
 Por tipo
 Como en tus bolsas
+Equipo
 Componentes
 Otros
 Nada aquí.
@@ -1214,6 +1228,8 @@ Comerciar
 Los botones del mando vuelven tras el combate.
 %s o %s: volver a las bolsas
 Mantén para destruir
+Pestañas
+A los objetos
 Todas las bolsas
 Solo esta bolsa
 Meter
@@ -1234,6 +1250,7 @@ Asignar
 Dejar aquí
 Dividir montón
 Marca: %s
+Acciones en bloque
 Ordenar banco
 Ordenar bolsas
 Ver bolsas
@@ -1519,6 +1536,7 @@ Pesca: haz clic aquí para lanzar
 Sin cebo: %s dos veces para usar %s
 %s para guardar la caña
 Haz clic aquí para guardar la caña
+%s para tus capturas, señuelos y la clasificación de la hermandad
 Modo de pesca: haz clic aquí
 %s Modo de pesca
 Modo pesca: %s para lanzar el sedal, y otra vez para enganchar el pez cuando el corcho se mueva.
@@ -1628,9 +1646,9 @@ Tamaño
 Lucha
 Estado
 Marcas
-Diario de pesca, %s: has aprendido %s.
-Nuevo en tu diario de pesca: %s, %s.
-Nuevo en tu diario de pesca: %s.
+Guía de campo, %s: has aprendido %s.
+Nuevo en tu Guía de campo: %s, %s.
+Nuevo en tu Guía de campo: %s.
 Tu %s más pesado hasta ahora: %s (antes %s).
 Escapados
 Cebo %s
@@ -1647,7 +1665,7 @@ Baila sobre el agua y el pez la persigue, más rápido y girando antes. Un pez t
 Tuyo tras sacar %d peces (hasta ahora: %d).
 Tuyo tras %d capturas seguidas en el juego, sin que se escape ninguna (tu mejor racha: %d).
 Tuyo cuando saques un pez con dos estrellas de Tamaño.
-Un señuelo nuevo para el juego de pesca: %s. Elígelo en la página Aparejos de tu diario de pesca.
+Un señuelo nuevo para el juego de pesca: %s. Elígelo en Aparejos, en la página Peces de la Guía de campo.
 Uno curioso: +%d%%
 %s: volver al juego
 %s: un juego mientras el flotador está fuera
@@ -1661,48 +1679,67 @@ El juego de pesca está desactivado: /cchud fishgame on
 El juego de pesca se juega con una caña en las manos.
 Un juego mientras el flotador está fuera
 con una caña en las manos se ofrece un pequeño juego en la barra de lanzamiento, y un botón lo inicia (solo se ocupa ese botón, nunca uno que use tu pesca): mantén un gatillo y tu señuelo corre por el sedal, suéltalo y vuelve a la deriva; mantenlo junto a la sombra del pez. Cuanto mejor lo hagas, más pesará el peso inventado de tu próxima captura. El mismo botón lo guarda. Nunca toca tu lanzamiento ni tu captura
-Diario de pesca en el botón del juego
-con una caña de pescar en las manos y sin sedal en el agua, el botón del juego de pesca (Y) abre tu diario de pesca, donde se eligen los señuelos; mientras el flotador está fuera es del juego, como antes. No se toma ningún otro botón. Desactivado: entre lances ese botón hace lo que hacía
+Guía de campo en el botón del juego de pesca
+con una caña de pescar en las manos y sin sedal en el agua, el botón del juego de pesca (Y) abre la Guía de campo por la página Peces, donde están tus capturas, tus señuelos y la clasificación de tu hermandad; mientras el flotador está fuera es del juego, como antes. No se toma ningún otro botón. Desactivado: entre lances ese botón hace lo que hacía
 con una caña en las manos: iniciar el juego de pesca, o guardarlo y recuperarlo
-Peces
+Todos los peces
+Tus capturas
 Aguas
 Aparejos
-Hermandad
+Clasificación de la hermandad
+aún sin precio
+En uso
+Tuyo
+Aún no es tuyo
 %d capturados, %d tipos, %d escapados
 El más pesado: %s, %s
-Aún no has sacado nada. Lleva una caña al agua.
 Cómo gana sus estrellas una captura
 El Tamaño es el peso comparado con lo habitual en su tipo. Un pez curioso pesa más, así que mantén lleno el medidor.
 La Lucha es cuánto del tiempo del sedal estuvo tu señuelo junto al pez.
 El Estado son tus capturas seguidas sin que se escape ninguna. Tres seguidas dan dos estrellas, seis dan tres.
 Las Marcas son suerte. Un pez curioso mejora las probabilidades.
 La Lucha y el Estado se ganan en el juego de pesca. Sin él, una captura tiene una estrella en cada uno.
-En uso
-Tuyo. %s lo pone en uso.
-Los señuelos son para el juego de pesca, que está desactivado (/cchud fishgame on).
+El más pesado de tu hermandad es tuyo: %s
+El más pesado de tu hermandad: %s, %s, en %s
 Capturados: %d
 El más pesado: %s, en %s
 Primera captura: %s
 Conoces este pez del todo, con tres estrellas en las cuatro.
+Aún sin pescar
+De oídas significa lo que cuentan los recolectores del viejo mundo. La guía lo corrige con lo que recoges tú.
+Dónde
 Capturados aquí: %d
 Tipos encontrados aquí: %d
-Tuyo
-Aún no es tuyo
+Tuyo. %s lo pone en uso.
+Los señuelos son para el juego de pesca, que está desactivado (/cchud fishgame on).
+Por nombre
+Por precio
+%d de %d especies pescadas
+Aguas en las que has pescado: %d
+Señuelo en uso: %s
+Aún no has sacado nada. Lleva una caña al agua.
 Usar este señuelo
 Unirte a la clasificación de tu hermandad
-abrir o cerrar tu diario de pesca: cada tipo que has sacado, el más pesado de cada uno y sus mejores estrellas, lo que has aprendido de él, las aguas en las que has pescado y los señuelos del juego de pesca
+Tus capturas, tus señuelos y la clasificación de tu hermandad están en la página Peces de la Guía de campo. La Guía de campo está desactivada: actívala en las opciones del HUD para verlos.
+Guía de campo: página Peces
+abrir o cerrar la Guía de campo por la página Peces: cada tipo que has sacado, el más pesado de cada uno y sus mejores estrellas, lo que has aprendido de él, las aguas en las que has pescado, los señuelos del juego de pesca y la clasificación de tu hermandad
 El %s más pesado del que tu hermandad ha oído hablar en %s ahora es tuyo: %s (el de %s pesaba %s).
 %s ha pescado %s, %s: el más pesado del que tu hermandad ha oído hablar aquí.
 Esta semana
-%d pescadores, %d especies
+Pescadores: %d     Especies: %d
 Donde estás
 tú
 No estás en ninguna hermandad. La clasificación es para los pescadores de una hermandad.
 Únete para compartir tus mejores capturas con tu hermandad y ver las suyas. Solo tu hermandad las oye, y no se envía nada hasta que te unas.
 Aún no se ha oído nada de tu hermandad. Tus mejores capturas van a tu hermandad, y las suyas llegan aquí.
 Oído de %d pescadores de tu hermandad. Cada captura es tal como la cuenta su propio HUD.
+Clasificación de la hermandad: no te has unido
+Clasificación de la hermandad: ningún compañero tiene capturas aquí todavía
+Clasificación de la hermandad: tienes %d de %d récords aquí
+El más pesado de tu hermandad aquí: %s, %s
+El más pesado de tu hermandad aquí es tuyo: %s
 La clasificación de pesca de tu hermandad
-unido, tus mejores capturas van en silencio a tu hermandad, y las de tus compañeros llegan a la página Hermandad de tu diario de pesca, cada una tal como la cuenta su propio HUD; desactivado, no se envía ni se lee nada
+unido, tus mejores capturas van en silencio a tu hermandad, y las de tus compañeros llegan a la clasificación de la hermandad, en la página Peces de la Guía de campo, cada una tal como la cuenta su propio HUD; desactivado, no se envía ni se lee nada
 Vuelo
 aterrizaje anticipado
 aterrizaje en el siguiente punto de vuelo
@@ -1760,6 +1797,9 @@ un grifo, un jinete del viento o un murciélago (el que te dio el maestro de vue
 Vuelos: el tiempo donde aterrizas
 en el último medio minuto de un vuelo, tu personaje dice lo que el parte del lugar donde aterrizas dice del tiempo: el tiempo del propio juego allí una vez que estás encima, o si no cómo suele ser el lugar (caluroso y húmedo en Tuercespina, nieve bajo los pies en Dun Morogh). En pantalla con la narración activada, si no en el chat con la hora del día
 listar las rutas de vuelo cuyo tiempo se conoce
+cada red cuenta del %d%% al %d%%
+las redes vuelan del %d%% al %d%% de rápido
+un golpe nubla tu lanzador del %d%% al %d%% del tiempo
 alcance de la red de %d a %d
 de %d a %d redes a la vez
 de %d a %d vidas
@@ -1778,8 +1818,8 @@ También se pierden los %d de oro sin asegurar de la ronda
 Escudo reflectante: lo que te lanzan vuelve contra ellos durante %d segundos
 ¡Jaina responde! Su escarcha golpea a todos los enemigos del cielo
 ¡Thrall responde! Su cadena de relámpagos golpea a todos los enemigos del cielo
-Viento de cola: el cielo pasa un %d%% más rápido (ahora al %d%%)
-Aire en calma: el cielo pasa un %d%% más lento (ahora al %d%%)
+Viento de cola: el cielo algo más rápido y más lleno (ahora %d%%)
+Aire en calma: el cielo algo más lento y más vacío (ahora %d%%)
 Se te une un arquero: sus redes vuelan con las tuyas durante %d segundos
 Se te une un defensor: vuela delante de ti y recibe lo que te lanzan
 Se te une un sanador: de vez en cuando te devuelve una vida perdida
@@ -1787,8 +1827,11 @@ Un zepelín de tu bando: ¡una vida más!
 Un zepelín de tu bando: ¡redes dispersas durante %d segundos!
 Ronda %d
 %s está mejorado al máximo
+Te faltan %d de oro de vuelo ahorrado para eso
 Te faltan %d de oro de vuelo para eso
 %s %d: %s
+El armero tiene más para ti
+Se conservan en cada vuelo y se pagan con tus ahorros: búscalas entre las mejoras
 La necrópolis suelta a sus murciélagos
 Al'Akir suelta los vientos
 Su campeón compite contigo por los murciélagos de la Plaga: atrapa más que él
@@ -1808,7 +1851,12 @@ Tu aliado vuelve a casa
 Tu sanador te devuelve una vida
 ¡Los goblins sueltan su bomba!
 ¡La bomba de los goblins acierta! Pierde una cuarta parte de su fuerza
+Naxxramas
+Por su foso: el stick izquierdo te lleva de lado a lado, %s atrapa con la red a los murciélagos de la Plaga, mantente lejos de la peste
+¡Has atravesado Naxxramas! +%d
 ¡El globo de los goblins! Mantén sus redes lejos de él y bombardeará al invasor que viene
+Viento de cola arriba, aire en calma abajo: toma uno para ajustar el ritmo del cielo, o ninguno
+¡Un camino a Naxxramas! Vuela hacia él para recorrer su foso
 Has superado la emboscada: +%d
 Su cañonero: %d redes lo derriban, y devuelve los golpes
 Escoltado a salvo: +%d
@@ -1829,18 +1877,21 @@ Una red en el zepelín de tu bando
 Supera rondas para subir en la clasificación  ·  si te derriban: la ronda de nuevo, por el %d%% de tu oro  ·  %s %s mejoras
 %s %s %d: %s, %d de oro
 %s siguiente
+%d de oro ahorrado para gastar
 %d de oro para gastar
 Fácil
 Redes dispersas
 Escudo
 Tú %d, su campeón %d
 Cielo %d%%
+Naxxramas, quedan %d s
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
 %s volar la ronda %d de nuevo, con las mejoras
-%s aletear
+Stick izquierdo: de lado a lado
 %s red
 %s gran altitud
+%s aletear
 %s: un juego por el camino
 tu mejor marca: rondas superadas %d, %d de oro
 %d de oro de vuelo para mejoras
@@ -1867,6 +1918,12 @@ Recarga rápida
 dispara antes, y una red más en el aire
 Arnés grueso
 una vida más en cada partida
+Redes lastradas
+cada red cuenta más contra lo que aguanta varias
+Cañón engrasado
+tus redes vuelan más rápido
+Manos firmes
+un golpe nubla tu lanzarredes menos tiempo
 en un vuelo: iniciar el juego de vuelo, o llevarlo a gran altitud y de vuelta
 el juego de vuelo: la clasificación de todas las partidas, tu oro de vuelo y tus mejoras
 Juego de vuelo: la clasificación de tu hermandad
@@ -1919,7 +1976,6 @@ Lo vende: %s
 %s: no aprendida en este personaje
 Requiere %s %d (la tuya: %d)
 normalmente %s
-aún sin precio
 Vender: %d a mano, unos %s
 Recolectar: %s cada uno
 Fabricar: %s por encima de sus materiales
@@ -1989,7 +2045,6 @@ Mostrando: %s
 todo
 derrotadas por ti
 aún sin combatir
-Por nombre
 Por más derrotadas
 Leer
 Aún no has visto ninguna criatura. Cada una que veas se anota aquí, y cada una que derrotes te enseña más de su especie.
@@ -2015,7 +2070,6 @@ visitados por ti
 Por última visita
 Conocidos: %d, %d de ellos visitados por ti
 Aún no hay ningún lugar. Cada zona en la que entres se anota aquí, con los lugares que encuentres dentro.
-Dónde
 conocida del todo
 parte %d de su historia
 ahora sabes: %s
@@ -2035,6 +2089,7 @@ Novedades
 Bestiario
 Fauna
 Flora
+Peces
 Mena
 Lugares
 Pieles
@@ -2043,7 +2098,6 @@ Objetos
 Dinero
 al alcance de tu habilidad
 recogido por ti
-De oídas significa lo que cuentan los recolectores del viejo mundo. La guía lo corrige con lo que recoges tú.
 Página
 Haz clic en la página para pasarla; clic derecho para volver
 Lo que has encontrado: %d
@@ -2053,7 +2107,6 @@ Letra
 Mostrar: %s
 Retrato
 Detalles
-Por precio
 Activa primero la lista de farmeo en las opciones del HUD.
 La guía de campo no tiene nada con ese nombre.
 La Guía de campo está en el menú del juego. Recoge peces, hierbas, mineral y pieles, dónde se encuentra cada cosa y qué da dinero. También puedes darle un botón propio en los atajos de teclado del juego.
@@ -2129,22 +2182,34 @@ Mazmorras
 En la guía de aventuras del juego
 Visto caer %d veces
 Aún no se ha visto caer
+ocultar
+mostrar
 entrégala
 faltan %d
 Desde el nivel %d
 paso %d de %d
 1 paso antes
 dentro
+Objeto %d
+El juego no avisa cuando cae, así que nunca se marca
+Aún sin derrotar
+Un raro: no siempre está
+En %s
+Aún sin marcar en el mapa
+Aún no se ha visto caer nada
+Botín
+También suelta
+Ver en el mapa
 Esta ya la has hecho.
 Lista para entregar
 En tu registro de misiones
 Aún no aceptada
+Jefe %d: %s
 La cadena
 Cómo conseguirla
 Completadas: %d
 Después de %s
 Entregar a %s
-Ver en el mapa
 Seguir esta misión
 Quitar la marca
 %s está dentro de la mazmorra
@@ -2152,7 +2217,6 @@ Misiones
 Aún no se conoce ninguna. Las misiones que aceptes para esta mazmorra aparecen aquí.
 Jefes
 Nada todavía
-Aún no se ha visto caer nada
 Todas las mazmorras
 Para nivel %d
 Este continente
@@ -3025,6 +3089,7 @@ Tus bolsas están llenas: los objetos esperan en sus cartas.
 Se han escapado %d. Esta agua pide más habilidad de la que tengo: el cebo ayuda, y una caña mejor también.
 No hay cebo en el anzuelo. Suma a mi habilidad, y así se escapan menos.
 El cebo casi se ha acabado. Otro en el anzuelo mantiene mi habilidad.
+Cada captura va a mi Guía de campo, con su peso y sus estrellas. %s la abre entre lances.
 Peces de aquí que aún no he pescado: %d. A seguir lanzando.
 He pescado todos los peces de esta agua. A otro sitio, entonces.
 Aún no he pescado nada. El primer pez de cada agua va aquí.

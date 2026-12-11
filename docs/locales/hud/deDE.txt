@@ -48,8 +48,8 @@ Questkompass
 ein Kompass oben am Bildschirm: wohin du blickst und wo deine Quests liegen, jede mit ihrer Entfernung. Die Quest, auf die das Spiel dich hinweist, hebt sich ab
 Angeln mit einer Taste
 mit einer Angel in der Hand: deine Interaktionstaste zum Auswerfen, wann immer es nichts zum Interagieren gibt, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt; der Fang wird für dich genommen. B steckt die Angel weg und gibt dir deine Waffen zurück
-Angeltagebuch
-jeder Fang wird in dein Angeltagebuch geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet es)
+Fänge im Feldführer festhalten
+jeder Fang wird auf die Seite Fische des Feldführers geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet sie dort)
 Feldführer
 ein Tagebuch von allem, was Ihr beim Spielen lernt: die Kreaturen, die Ihr bekämpft (je mehr Ihr besiegt, desto mehr erfahrt Ihr über ihre Art), die Orte, die Ihr bereist, jeder Fisch, jedes Kraut, Erz, Leder und Stoff und jeder andere Gegenstand, den Ihr erbeutet oder tragt, mit dem Ort, an dem Ihr ihn bekommen habt, wofür er gebraucht wird, wer ihn verkauft und was er einbringt. Von all Euren Charakteren geteilt. Seine Seite Geld wählt aus, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, was Ihr mit Euren Fertigkeiten sammeln und was Ihr mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet ihn)
 Angelanzeige
@@ -137,6 +137,14 @@ Primär und sekundär
 Jede Spezialisierung
 nicht deine Rüstungsart
 schlechter als das, was du trägst
+Stoff
+Leder
+Kette
+Platte
+%s: du trägst jetzt %s
+%s: deine Klasse kann das nicht tragen
+%s: deine Klasse kann das nicht benutzen
+%s: keine deiner Spezialisierungen nutzt das
 %d Gegenstände eingezahlt
 %d Gegenstände aus der Bank genommen
 %d Gegenstände blieben, wo sie waren: Das Spiel wollte sie nicht bewegen.
@@ -165,7 +173,6 @@ Nichts einzulagern: deine Bank hat nichts von dem, was du trägst, und nichts is
 Nichts ist für die Bank markiert. Zeige auf einen Gegenstand und nutze Gegenstand markieren.
 %d Gegenstände, %s
 ...und %d weitere
-An den Händler verkaufen: %s
 Noch keine Auktionspreise: besuche einmal das Auktionshaus.
 Behalten: im Auktionshaus mehr wert
 Behalten für deine Berufe
@@ -184,6 +191,9 @@ Gewöhnlich
 Ungewöhnlich
 %d Gegenstände verkaufen?\n\n%s
 Verkaufen
+An den Händler verkaufen: %s
+Behalten
+Doch verkaufen
 Schnelles Verschieben funktioniert bei einem Händler (verkaufen), einem Bankier (einzahlen, abheben), im Handel oder am Briefkasten.
 Zeige zuerst auf einen Gegenstand.
 Schnelles Verschieben: Gegenstand, auf den du zeigst, verkaufen, einzahlen, handeln oder verschicken
@@ -241,13 +251,12 @@ Inventar
 und %d weitere
 Gesamt
 Die Bank dieses Clients lässt sich von hier nicht sortieren.
-deinen Rucksack
-Tasche %d
-Das Spiel lässt %s beim Sortieren aus, darum bleiben dort Lücken. Damit auch sie sortiert wird: zeig in deinen Taschen auf ihr Symbol, drück Y und nimm den Haken bei Diese Tasche ignorieren: Aufräumen heraus.
 Dieser Client hat keine Taschensortierung.
 Bank sortiert.
 Bank sortiert. Erneut drücken, um deine Taschen zu sortieren.
 Taschen sortiert.
+Taschen sortiert. 1 Tasche ignoriert.
+Taschen sortiert. %d Taschen ignoriert.
 Taschen sortieren (und die Bank, solange sie offen ist)
 Gold auf diesem Account: %s
 Halte R3 auf einem Gegenstand gedrückt, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören: Die Taschen des Spiels haben dafür keine Taste.
@@ -486,6 +495,8 @@ keine Regel
 %s: keine Markierung
 Art-Markierungen auf deinen Taschenplätzen
 eine kleine Ecke an jedem Gegenstand in den Taschen und der Bank des Spiels, gefärbt nach seiner Art: Ausrüstung blau, Verbrauchbares grün, Handwerkswaren bernsteinfarben, Questgegenstände gold, Plunder grau. Ein Favorit bekommt einen goldenen Stern, und ein Gegenstand, den du auf Immer Plunder gesetzt hast, eine Münze, damit du auf einen Blick siehst, was bleibt und was geht
+Verbesserungspfeile auf deinen Taschenplätzen
+ein kleiner grüner Pfeil auf Ausrüstung in deinen Taschen, die deutlich besser ist als das, was du in diesem Platz trägst, für die Spezialisierung, die du gerade nutzt. Nur Ausrüstung, die du jetzt anlegen kannst, in der Rüstungsart deiner Stufe; Ringe, Schmuckstücke und Einhandwaffen werden mit dem schwächeren deiner beiden verglichen
 Das Spiel hat deine Seelensplitter behalten: zerstöre sie in seinen eigenen Taschen.
 Das Spiel zerstört einen Seelensplitter nur auf deinen eigenen Tastendruck: lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
 Überzählige Seelensplitter zerstört: %d
@@ -1179,13 +1190,16 @@ eine Beschreibung der Gamepad-Oberfläche dieses Clients speichern (zur Fehlersu
 diese Liste anzeigen
 die letzten Fehler des HUD, auch nach einem Neuladen (um sie zu melden)
 Alle
-Ausrüstung
+Rüstung
+Waffen
 Verbrauchbares
 Handwerkswaren
 Neu
+Verbesserungen
 Clever
 Nach Art
 Wie in den Taschen
+Ausrüstung
 Reagenzien
 Sonstiges
 Nichts hier.
@@ -1214,6 +1228,8 @@ Handeln
 Controller-Tasten kommen nach dem Kampf zurück.
 %s oder %s: zurück zu den Taschen
 Halten zum Zerstören
+Reiter
+Zu den Gegenständen
 Alle Taschen
 Nur diese Tasche
 Hineinlegen
@@ -1234,6 +1250,7 @@ Belegen
 Hier ablegen
 Stapel teilen
 Markierung: %s
+Sammelaktionen
 Bank sortieren
 Taschen sortieren
 Taschen zeigen
@@ -1519,6 +1536,7 @@ Angeln: hier klicken zum Auswerfen
 Kein Köder: %s zweimal für %s
 %s, um die Angel wegzustecken
 Hier klicken, um die Angel wegzustecken
+%s für deine Fänge, Köder und die Gilden-Bestenliste
 Angelmodus: hier klicken
 %s Angelmodus
 Angelmodus: %s zum Auswerfen, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt.
@@ -1628,9 +1646,9 @@ Größe
 Kampf
 Zustand
 Zeichnung
-Angeltagebuch, %s: Du hast erfahren, %s.
-Neu in deinem Angeltagebuch: %s, %s.
-Neu in deinem Angeltagebuch: %s.
+Feldführer, %s: Du hast erfahren, %s.
+Neu in deinem Feldführer: %s, %s.
+Neu in deinem Feldführer: %s.
 Dein bisher schwerster Fang – %s: %s (vorher %s).
 Entkommen
 Köder %s
@@ -1647,7 +1665,7 @@ Sie tanzt auf dem Wasser und der Fisch jagt ihr nach, schneller und mit frühere
 Gehört dir nach %d gelandeten Fischen (bisher: %d).
 Gehört dir nach %d Fängen in Folge im Spiel, ohne dass einer entkommt (dein Bestwert: %d).
 Gehört dir, sobald du einen Fisch mit zwei Sternen Größe landest.
-Ein neuer Köder für das Angelspiel: %s. Wähle ihn auf der Seite Angelzeug deines Angeltagebuchs.
+Ein neuer Köder für das Angelspiel: %s. Wähle ihn unter Angelzeug auf der Seite Fische des Feldführers.
 Ein Neugieriger: +%d%%
 %s: zurück zum Spiel
 %s: ein Spiel, während der Schwimmer draußen ist
@@ -1661,48 +1679,67 @@ Das Angelspiel ist aus: /cchud fishgame on
 Das Angelspiel spielst du mit einer Angelrute in der Hand.
 Ein Spiel, während der Schwimmer draußen ist
 mit einer Angelrute in der Hand wird auf der Zauberleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, nie eine, die dein Angeln braucht): halte einen Abzug und dein Köder läuft die Schnur entlang, lass los und er treibt zurück; halte ihn beim Schatten des Fisches. Je besser du spielst, desto schwerer das erfundene Gewicht deines nächsten Fangs. Dieselbe Taste legt es weg. Es berührt weder Auswurf noch Fang
-Angeltagebuch auf der Taste des Spiels
-mit einer Angel in der Hand und ohne ausgeworfene Schnur öffnet die Taste des Angelspiels (Y) dein Angeltagebuch, wo die Köder gewählt werden; solange der Schwimmer draußen ist, gehört sie wie bisher dem Spiel. Keine weitere Taste wird belegt. Aus: zwischen den Würfen tut die Taste, was sie vorher tat
+Feldführer auf der Taste des Angelspiels
+mit einer Angel in der Hand und ohne ausgeworfene Schnur öffnet die Taste des Angelspiels (Y) den Feldführer auf der Seite Fische, wo deine Fänge, deine Köder und die Bestenliste deiner Gilde stehen; solange der Schwimmer draußen ist, gehört sie wie bisher dem Spiel. Keine weitere Taste wird belegt. Aus: zwischen den Würfen tut die Taste, was sie vorher tat
 mit einer Angelrute in der Hand: das Angelspiel starten, oder es weglegen und zurückholen
-Fische
+Alle Fische
+Deine Fänge
 Gewässer
 Angelzeug
-Gilde
+Gilden-Bestenliste
+noch kein Preis
+In Gebrauch
+Gehört dir
+Noch nicht deiner
 %d gefangen, %d Arten, %d entkommen
 Schwerster: %s, %s
-Noch nichts gefangen. Nimm eine Angel mit ans Wasser.
 Wie ein Fang seine Sterne verdient
 Größe ist das Gewicht, gemessen am Üblichen seiner Art. Ein neugieriger Fisch wiegt mehr, also halte die Anzeige voll.
 Kampf ist, wie viel von der Zeit der Schnur dein Köder neben dem Fisch blieb.
 Zustand sind deine Fänge in Folge, ohne dass einer entkommt. Drei in Folge bringen zwei Sterne, sechs bringen drei.
 Zeichnung ist Glück. Ein neugieriger Fisch verbessert die Chancen.
 Kampf und Zustand werden im Angelspiel verdient. Ohne es hat ein Fang in beiden einen Stern.
-In Gebrauch
-Gehört dir. %s nimmt ihn in Gebrauch.
-Die Köder sind für das Angelspiel, und das ist aus (/cchud fishgame on).
+Der schwerste deiner Gilde ist deiner: %s
+Der schwerste deiner Gilde: %s, %s, in %s
 Gefangen: %d
 Schwerster: %s, in %s
 Zuerst gefangen: %s
 Du kennst diesen Fisch ganz, mit drei Sternen in allen vier.
+Noch nicht gefangen
+Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
+Wo
 Hier gefangen: %d
 Hier gefundene Arten: %d
-Gehört dir
-Noch nicht deiner
+Gehört dir. %s nimmt ihn in Gebrauch.
+Die Köder sind für das Angelspiel, und das ist aus (/cchud fishgame on).
+Nach Name
+Nach Preis
+%d von %d Arten gefangen
+Befischte Gewässer: %d
+Köder in Gebrauch: %s
+Noch nichts gefangen. Nimm eine Angel mit ans Wasser.
 Diesen Köder nehmen
 Der Bestenliste deiner Gilde beitreten
-dein Angeltagebuch öffnen oder schließen: jede Art, die du gefangen hast, dein schwerster Fang von jeder und seine besten Sterne, was du über sie erfahren hast, die Gewässer, in denen du geangelt hast, und die Köder des Angelspiels
+Deine Fänge, deine Köder und die Bestenliste deiner Gilde stehen auf der Seite Fische des Feldführers. Der Feldführer ist aus: Schalte ihn in den Optionen des HUD ein, um sie zu sehen.
+Feldführer: Seite Fische
+den Feldführer auf der Seite Fische öffnen oder schließen: jede Art, die du gefangen hast, dein schwerster Fang von jeder und seine besten Sterne, was du über sie erfahren hast, die Gewässer, in denen du geangelt hast, die Köder des Angelspiels und die Bestenliste deiner Gilde
 Der schwerste %s, von dem deine Gilde in %s gehört hat, ist jetzt deiner: %s (der von %s wog %s).
 %s hat %s gefangen, %s: der schwerste, von dem deine Gilde hier gehört hat.
 Diese Woche
-%d Angler, %d Arten
+Angler: %d     Arten: %d
 Wo du bist
 du
 Du bist in keiner Gilde. Die Bestenliste ist für die Angler einer Gilde.
 Tritt bei, um deine besten Fänge mit deiner Gilde zu teilen und ihre zu sehen. Nur deine Gilde hört davon, und bevor du beitrittst, geht nichts hinaus.
 Noch nichts von deiner Gilde gehört. Deine besten Fänge gehen an deine Gilde, und ihre kommen hierher.
 Von %d Anglern deiner Gilde gehört. Jeder Fang ist so, wie ihr eigenes HUD ihn meldet.
+Gilden-Bestenliste: nicht beigetreten
+Gilden-Bestenliste: Hier hat noch kein Gildenmitglied einen Fang
+Gilden-Bestenliste: Du hältst hier %d von %d Rekorden
+Der schwerste deiner Gilde hier: %s, %s
+Der schwerste deiner Gilde hier ist deiner: %s
 Die Angel-Bestenliste deiner Gilde
-beigetreten: deine besten Fänge gehen still an deine Gilde, und die deiner Gildenmitglieder kommen auf die Seite Gilde in deinem Angeltagebuch, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
+beigetreten: deine besten Fänge gehen still an deine Gilde, und die deiner Gildenmitglieder kommen auf die Gilden-Bestenliste der Seite Fische im Feldführer, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
 Flug
 Landung vorzeitig
 Landung am nächsten Flugpunkt
@@ -1760,6 +1797,9 @@ ein Greif, ein Windreiter oder eine Fledermaus (was der Flugmeister dir gab) gle
 Flüge: das Wetter am Ziel
 in der letzten halben Minute eines Flugs sagt dein Charakter, was der Bericht vom Landeort über das Wetter sagt: das Wetter des Spiels dort, sobald du darüber bist, sonst wie der Ort gewöhnlich ist (heiß und schwül im Schlingendorntal, Schnee unter den Füßen in Dun Morogh). Auf dem Bildschirm, wenn die Erzählung eingeschaltet ist, sonst im Chat mit der Tageszeit
 die Flugstrecken mit bekannter Zeit auflisten
+jedes Netz zählt %d%% statt %d%%
+Netze fliegen %d%% bis %d%% so schnell
+ein Treffer vernebelt die Kanone %d%% bis %d%% so lange
 Netzreichweite %d auf %d
 %d auf %d Netze gleichzeitig
 %d auf %d Leben
@@ -1778,8 +1818,8 @@ Eine Bö wirft dich nach unten!
 Reflektierender Schild: Ihre Würfe fliegen %d Sekunden lang zu ihnen zurück
 Jaina antwortet! Ihr Frost trifft jeden Feind am Himmel
 Thrall antwortet! Seine Kettenblitze treffen jeden Feind am Himmel
-Rückenwind: Der Himmel zieht %d%% schneller vorbei (jetzt %d%%)
-Flaute: Der Himmel zieht %d%% langsamer vorbei (jetzt %d%%)
+Rückenwind: der Himmel etwas schneller und voller (jetzt %d%%)
+Flaute: der Himmel etwas langsamer und leerer (jetzt %d%%)
 Ein Bogenschütze fliegt mit: Seine Netze fliegen %d Sekunden lang mit deinen
 Ein Verteidiger fliegt mit: Er fliegt vor dir und fängt ab, was nach dir geworfen wird
 Ein Heiler fliegt mit: Er heilt ab und zu ein verlorenes Leben
@@ -1787,8 +1827,11 @@ Ein Zeppelin deiner Seite: ein Leben mehr!
 Ein Zeppelin deiner Seite: %d Sekunden lang Streunetze!
 Runde %d
 %s ist voll aufgerüstet
+Dafür fehlen noch %d gesparte Fluggold
 Dafür fehlen noch %d Fluggold
 %s %d: %s
+Der Büchsenmacher hat mehr für dich
+Für jeden weiteren Flug behalten und von deinen Ersparnissen bezahlt: du findest sie bei den Verbesserungen
 Die Nekropole schickt ihre Fledermäuse aus
 Al'Akir schickt die Winde aus
 Ihr Champion wetteifert mit dir um die Fledermäuse der Geißel: Fang mehr als er
@@ -1808,7 +1851,12 @@ Dein Verbündeter fliegt heim
 Dein Heiler heilt ein Leben
 Die Goblins werfen ihre Bombe ab!
 Die Bombe der Goblins trifft! Ein Viertel seiner Kraft ist dahin
+Naxxramas
+Durch seinen Graben: Der linke Stick bringt dich zur Seite, %s fang die Fledermäuse der Geißel mit dem Netz, halte dich von der Seuche fern
+Durch Naxxramas hindurch! +%d
 Der Ballon der Goblins! Halte ihre Netze von ihm fern, dann bombardiert er den kommenden Angreifer
+Oben Rückenwind, unten Flaute: nimm eins, um das Tempo des Himmels einzustellen, oder keins
+Ein Weg nach Naxxramas! Flieg hinein, um durch seinen Graben zu fliegen
 Du hast den Hinterhalt überstanden: +%d
 Ihr Kanonenschiff: %d Netze holen es herunter, und es wirft zurück
 Sicher hinübergeleitet: +%d
@@ -1829,18 +1877,21 @@ Der Drache flieht! +%d
 Schaffe Runden, um auf der Bestenliste zu steigen  ·  abgeschossen: die Runde noch einmal, für %d%% deines Golds  ·  %s %s Verbesserungen
 %s %s %d: %s, %d Gold
 %s nächste
+%d gespartes Gold zum Ausgeben
 %d Gold zum Ausgeben
 Leicht
 Streunetze
 Schild
 Du %d, ihr Champion %d
 Himmel %d%%
+Naxxramas, noch %d s
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s Runde %d noch einmal, Verbesserungen bleiben
-%s flattern
+Linker Stick: zur Seite
 %s Netz
 %s große Höhe
+%s flattern
 %s: ein Spiel für unterwegs
 deine Bestleistung: Runden geschafft %d, %d Gold
 %d Fluggold für Verbesserungen
@@ -1867,6 +1918,12 @@ Schnelles Nachladen
 schneller wieder feuern, und ein Netz mehr in der Luft
 Dickes Geschirr
 ein Leben mehr pro Durchgang
+Beschwerte Netze
+jedes Netz zählt mehr gegen das, was mehrere braucht
+Geölter Lauf
+deine Netze fliegen schneller
+Ruhige Hände
+ein Treffer vernebelt deine Netzkanone kürzer
 auf einem Flug: das Flugspiel starten, oder es in große Höhe bringen und zurück
 das Flugspiel: die Bestenliste aller Läufe, dein Fluggold und deine Verbesserungen
 Flugspiel: die Bestenliste deiner Gilde
@@ -1919,7 +1976,6 @@ Verkauft von: %s
 %s: auf diesem Charakter nicht erlernt
 Braucht %s %d (Eure: %d)
 sonst %s
-noch kein Preis
 Verkaufen: %d zur Hand, etwa %s
 Sammeln: %s pro Stück
 Herstellen: %s über den Materialkosten
@@ -1989,7 +2045,6 @@ Angezeigt: %s
 alles
 von Euch besiegt
 noch nicht bekämpft
-Nach Name
 Nach meisten Siegen
 Lesen
 Noch keine Kreatur getroffen. Jede, die Ihr seht, kommt hier hinein, und jede, die Ihr besiegt, lehrt Euch mehr über ihre Art.
@@ -2015,7 +2070,6 @@ von Euch besucht
 Nach letztem Besuch
 Bekannt: %d, davon %d von Euch besucht
 Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
-Wo
 ganz bekannt
 Teil %d ihrer Geschichte
 jetzt bekannt: %s
@@ -2035,6 +2089,7 @@ Neues
 Bestiarium
 Fauna
 Flora
+Fische
 Erz
 Orte
 Leder
@@ -2043,7 +2098,6 @@ Gegenstände
 Geld
 in Reichweite Eurer Fertigkeit
 von Euch geholt
-Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
 Seite
 Klicke auf die Seite, um umzublättern, Rechtsklick blättert zurück
 Was Euch begegnet ist: %d
@@ -2053,7 +2107,6 @@ Buchstabe
 Zeigen: %s
 Porträt
 Details
-Nach Preis
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
 Das Feldhandbuch findest du im Spielmenü. Es führt Fische, Kräuter, Erz und Häute auf, wo es sie gibt und was sich lohnt. Du kannst ihm auch in den Tastenbelegungen des Spiels eine eigene Taste geben.
@@ -2129,22 +2182,34 @@ Dungeons
 Im Abenteuerführer des Spiels
 %d-mal fallen gesehen
 Noch nicht fallen gesehen
+ausblenden
+zeigen
 abgeben
 noch %d
 Ab Stufe %d
 Schritt %d von %d
 erst 1 Schritt
 drinnen
+Gegenstand %d
+Das Spiel meldet nicht, wann dieser fällt, daher wird er nie abgehakt
+Noch nicht besiegt
+Ein seltener Gegner: nicht immer da
+Auf: %s
+Noch nicht auf der Karte markiert
+Noch nichts fallen gesehen
+Beute
+Lässt außerdem fallen
+Auf der Karte zeigen
 Diese hast du schon erledigt.
 Bereit zum Abgeben
 In deinem Questlog
 Noch nicht angenommen
+Boss %d: %s
 Die Questreihe
 So bekommst du sie
 Erledigt: %d
 Nach %s
 Abgeben bei %s
-Auf der Karte zeigen
 Quest verfolgen
 Markierung entfernen
 %s ist im Dungeon
@@ -2152,7 +2217,6 @@ Quests
 Noch keine bekannt. Die Quests, die du für diesen Dungeon annimmst, erscheinen hier.
 Bosse
 Noch nichts
-Noch nichts fallen gesehen
 Alle Dungeons
 Für Stufe %d
 Dieser Kontinent
@@ -3025,6 +3089,7 @@ Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.
 %d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.
 Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.
 Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.
+Jeder Fang kommt in meinen Feldführer, mit Gewicht und Sternen. %s öffnet ihn zwischen den Würfen.
 Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.
 Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.
 Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.

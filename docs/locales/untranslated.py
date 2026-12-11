@@ -27,16 +27,16 @@ KEEP = {
     "deDE": {"Blackjack", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
              "Modern", "Presets", "Monitor", "Vibration", "Controller", "Gold", "Offline", "Elite", "Boss",
              "Dungeon", "Arena", "Fauna", "Flora", "Details", "West", "Dungeons", "Quests", "Quest %d", "Horde",
-             "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d"},
+             "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d", "Boss %d: %s"},
     "esES": {"Blackjack", "error:", "Total", "Auto", "Chat", "Shooter", "Monitor", "General", "Arena", "Fauna", "Flora",
              "tauren", "goblin", "Normal", "Honor", "Infernal"},
     "frFR": {"Blackjack", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
              "Artisan", "Expert", "Rare", "Boss", "Page", "Portrait", "tauren", "troll", "gnome", "murloc", "orc", "Horde",
              "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs"},
     "itIT": {"Blackjack", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
-             "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp"},
+             "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s"},
     "ptBR": {"Blackjack", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
-             "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs"},
+             "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d"},
 }
 
 

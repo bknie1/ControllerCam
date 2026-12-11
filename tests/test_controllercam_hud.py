@@ -98,6 +98,11 @@ def bare(text):
     return re.sub(r"^(\|cff[0-9a-fA-F]{6}[^|]*\|r)? ?(\|T[^|]*\|t)? ?", "", str(text))
 
 
+
+def rawget_lua(e, table, key):
+    """A key of a Lua table as it is, without its metatable"""
+    return e.lua.eval("function(t, k) return rawget(t, k) end")(table, key)
+
 class Env:
     """One fresh game session with the HUD loaded. style "1" is the Gamepad UI."""
 
@@ -9162,7 +9167,7 @@ class FishingMode(unittest.TestCase):
         e.mock.state.mainHand = 6256
         e.mock.fire("PLAYER_EQUIPMENT_CHANGED", 16)
         self.assertEqual(e.mock.overrides.PAD2, "CLICK ControllerCamHUD_FishingBack:LeftButton")
-        self.assertEqual(plain(e.ns.Fishing.hint.back.text), "PAD2 to put the pole away     PAD4 Fish journal")
+        self.assertEqual(plain(e.ns.Fishing.hint.back.text), "PAD2 to put the pole away\nPAD4 for your catches, lures and guild board")
         e.g.ControllerCamHUD_FishingBack.scripts.OnClick(e.g.ControllerCamHUD_FishingBack)
         self.assertEqual(list(e.g.EQUIPPED[1].values()), [25, 16])   # the sword you held before
         e.g.ContainerFrame1.Show(e.g.ContainerFrame1)                # a window open: B closes it, as always
@@ -10029,7 +10034,7 @@ class FishJournal(unittest.TestCase):
         self.assertEqual(e.db.fishLog.zones["Durotar"].fish[6291], 1)
         self.assertEqual(e.db.fishLog.zones["Durotar"].map, 1411)
         said = list(e.mock.printed.values())[-1]
-        self.assertIn("New in your fish journal: Raw Brilliant Smallfish", said)
+        self.assertIn("New in your Field Guide: Raw Brilliant Smallfish", said)
         self.assertIn("lb", said)
         first = fish.best
         J.random = lambda: 1.0                                       # a big one
@@ -10255,7 +10260,7 @@ class FishJournal(unittest.TestCase):
         self.assertFalse(any(s.q.shown for s in shown))
         self.assertEqual(e.errors(), [])
 
-    def test_a_big_water_has_a_place_for_each_fish_to_the_left(self):
+    def test_a_big_water_has_a_place_for_each_fish_in_rows(self):
         rows = ", ".join('[%d] = "Fish %d|1|fish"' % (i, i) for i in range(101, 109))
         catches = ",".join("%d:10:0" % i for i in range(101, 109))
         e = self.env(setup=lambda env: env.lua.execute(
@@ -10267,9 +10272,13 @@ class FishJournal(unittest.TestCase):
         self.assertEqual(len(shown), 8)                              # one "?" for each, not cut at six
         self.assertTrue(all(s.q.shown for s in shown))
         at = [(s.back.points[1][1], s.back.points[1][3], s.back.points[1][4], s.back.points[1][5]) for s in shown]
-        self.assertTrue(all(a[:2] == ("TOPLEFT", "TOPLEFT") and a[2] < -30 for a in at), at)   # left of the middle
-        self.assertEqual(sorted({a[3] for a in at}), [-38, -4])      # six to a row, the rest under
-        self.assertTrue(P.frame.fishShade.shown)
+        self.assertTrue(all(a[:2] == ("TOP", "TOP") for a in at), at)    # under the water's name and your skill,
+        self.assertTrue(all(e.same(s.back.points[1][2], P.card) for s in shown))   # where the target frame sits
+        self.assertEqual(sorted({a[3] for a in at}), [-85, -46])     # six to a row, the rest under
+        self.assertEqual([a[2] for a in at[:6]], [-85, -51, -17, 17, 51, 85])   # each row in the middle
+        self.assertEqual([a[2] for a in at[6:]], [-17, 17])
+        self.assertTrue(P.card.shade.shown)
+        self.assertEqual(P.card.height, 46 + 2 * 39)                 # as tall as its rows (no guild: no line for it)
         self.assertEqual(e.errors(), [])
 
     def test_the_fishing_interface_shows_the_water_the_skill_and_the_catches(self):
@@ -10289,15 +10298,22 @@ class FishJournal(unittest.TestCase):
         self.assertTrue(f.shade.shown)
         self.assertTrue(e.same(e.ns.Fishing.hint.points[1][2], e.g.PlayerCastingBarFrame))
         self.assertEqual(e.ns.Fishing.hint.points[1][1], "BOTTOM")   # (the "casts" hint stays by the cast bar)
+        c = P.card                                                   # the water: where your target frame sits,
+        self.assertTrue(c.shown)                                     # which nobody needs while fishing
+        self.assertEqual((c.points[1][1], c.points[1][3]), ("TOP", "TOP"))
+        self.assertTrue(e.same(c.points[1][2], e.frames.target.mover))
+        self.assertEqual(c.name.text, "Durotar")
         self.assertEqual(sum(1 for s in P.slots.values() if s.back.shown), 3)   # our list's three for Durotar
         self.assertTrue(all(s.q.shown for s in list(P.slots.values())[:3]))
-        self.assertTrue(f.fishShade.shown)
-        self.assertIn("Fishing 150", f.skill.text)
-        self.assertIn("(+50)", f.skill.text)
-        self.assertIn("/ 225", f.skill.text)
-        self.assertAlmostEqual(f.fill.width, 180 * 150 / 225)
+        self.assertFalse(any(s.stars.shown for s in P.slots.values()))   # (no stars under a fish not landed)
+        self.assertTrue(c.shade.shown)
+        self.assertIn("Fishing 150", c.skill.text)
+        self.assertIn("(+50)", c.skill.text)
+        self.assertIn("/ 225", c.skill.text)
+        self.assertAlmostEqual(c.fill.width, 180 * 150 / 225)
+        self.assertEqual(c.guild.text, "")                           # in no guild: nothing said of a board
         self.assertEqual(f.scale, 1)
-        self.assertEqual(f.height, 120)
+        self.assertEqual(f.height, 84)
         self.assertFalse(any(r.text.shown for r in P.rows.values()))     # nothing landed yet: no tally beside it
         self.assertFalse(f.tallyShade.shown)
         self.assertIn("Caught 0", f.stats.text)
@@ -10314,6 +10330,10 @@ class FishJournal(unittest.TestCase):
         self.assertTrue(slot.icon.shown)
         self.assertFalse(slot.q.shown)
         self.assertEqual(slot.icon.texture, 1000 + 6291)
+        self.assertTrue(slot.stars.shown)                            # under it, a line as full as its stars
+        q = e.db.fishLog.fish[6291].q
+        self.assertAlmostEqual(slot.stars.width, 30 * sum(q.values()) / 12)
+        self.assertEqual(c.alpha, 1)
         self.assertIn("Raw Brilliant Smallfish", f.latest.text)      # your latest catch, spelled out for a moment
         self.assertIn("lb", f.latest.text)
         self.assertIn("new!", f.latest.text)
@@ -10324,23 +10344,27 @@ class FishJournal(unittest.TestCase):
         self.assertEqual(row.icon.texture, 1000 + 6291)
         self.assertFalse(P.rows[2].text.shown)
         self.assertEqual(row.icon.points[1][3], "TOPRIGHT")          # beside the rest, not under it:
-        self.assertEqual(f.height, 120)                              # it grows no taller
+        self.assertEqual(f.height, 84)                               # it grows no taller
         self.assertTrue(f.tallyShade.shown)
         self.land(e, 6291)                                           # no heavier than the last: just counted
         e.update(0.3)
         self.assertNotIn("new!", f.latest.text)
         self.assertEqual(P.rows[1].count.text, "x2")
-        e.target()                                                   # down here a target is not in its way
+        e.target()                                                   # down here a target is not in its way;
         e.update(0.3)
         self.assertTrue(f.shown)
-        e.cmd("fishhidebars off")                                    # the gamepad bars kept: up where the target
-        e.update(0.6)                                                # frame sits, stepping aside for a target
+        self.assertFalse(c.shown)                                    # the water gives its frame the place back
+        e.cmd("fishhidebars off")                                    # the gamepad bars kept: all of it up where
+        e.update(0.6)                                                # the target frame sits, aside for a target
         self.assertFalse(f.shown)
+        self.assertFalse(c.shown)
         e.mock.units.target = None
         e.update(0.3)
         self.assertTrue(f.shown)
-        self.assertEqual(f.points[1][1], "TOP")
-        self.assertTrue(e.same(f.points[1][2], e.frames.target.mover))
+        self.assertTrue(c.shown)
+        self.assertEqual((f.points[1][1], f.points[1][3]), ("TOP", "BOTTOM"))   # the session under the water
+        self.assertTrue(e.same(f.points[1][2], c))
+        self.assertTrue(e.same(c.points[1][2], e.frames.target.mover))
         e.cmd("fishhidebars on")
         e.update(0.6)
         self.assertEqual(f.points[1][1], "BOTTOM")
@@ -10356,7 +10380,7 @@ class FishJournal(unittest.TestCase):
         e.mock.skills[2].bonus = 0
         e.mock.enchant = None
         e.update(2.5)
-        self.assertNotIn("(+", f.skill.text)
+        self.assertNotIn("(+", c.skill.text)
         e.update(100)                                                # the latest catch fades; the tally stays
         self.assertEqual(f.latest.alpha, 0)
         self.assertEqual(P.rows[1].count.text, "x2")
@@ -10364,12 +10388,15 @@ class FishJournal(unittest.TestCase):
         e.mock.state.combat = True                                   # not in a fight
         e.update(0.3)
         self.assertFalse(f.shown)
+        self.assertFalse(c.shown)
         e.mock.state.combat = False
         e.update(0.3)
         self.assertTrue(f.shown)
+        self.assertTrue(c.shown)
         e.mock.state.mainHand = 25                                   # the pole put away
         e.update(0.3)
         self.assertFalse(f.shown)
+        self.assertFalse(c.shown)
         e.mock.state.mainHand = 6256
         e.cmd("fishpanel off")
         e.update(0.6)
@@ -10406,7 +10433,7 @@ class FishJournal(unittest.TestCase):
         self.assertFalse(any(r.text.shown for r in P.rows.values()))
         self.assertFalse(lost.text.shown)
         self.assertIn("Caught 0", P.frame.stats.text)
-        self.assertEqual(P.frame.height, 120)
+        self.assertEqual(P.frame.height, 84)
         self.assertEqual(e.db.fishLog.total, 3)                      # the book keeps everything
         self.land(e, 6291)
         self.assertEqual([(t.id, t.n) for t in J.Tally().values()], [(6291, 1)])
@@ -10415,7 +10442,7 @@ class FishJournal(unittest.TestCase):
     def test_no_skill_known_no_skill_bar(self):
         e = self.env()
         e.update(0.6)
-        f = e.ns.FishPanel.frame
+        f = e.ns.FishPanel.card
         self.assertEqual(f.skill.text, "")
         self.assertFalse(f.track.shown)
         self.assertFalse(f.fill.shown)
@@ -10477,90 +10504,116 @@ class FishJournal(unittest.TestCase):
         self.assertIsNone(e.mock.overrides.PAD4)
         self.assertEqual(e.errors(), [])
 
-    def test_the_journal_window(self):
+    def test_the_journal_is_the_field_guides_fish_page(self):
         e = self.env()
-        W, J = e.ns.FishJournal, e.ns.FishLog
+        W, J, GW = e.ns.FishJournal, e.ns.FishLog, e.ns.GuideWindow
         e.lua.execute("UISpecialFrames = {}")
         e.cmd("journal")
-        f = W.frame
-        self.assertTrue(f.shown)
+        f = GW.frame
+        self.assertTrue(f.shown)                                     # no window of its own: the Field Guide,
+        self.assertEqual((GW.page, GW.filter), ("fishing", W.LANDED))    # at its Fish page, showing your catches
+        self.assertTrue(W.Shown(W))
+        self.assertIsNone(e.g.ControllerCamHUD_FishJournalWindow)
         self.assertTrue(f.empty.shown)                               # nothing landed yet
+        self.assertIn("Take a pole to the water", f.empty.text)
         J.random = lambda: 0.5
         self.land(e, 6291, 6303, 6297)
         self.assertFalse(f.empty.shown)                              # it follows along while open
-        rows = [r for r in W.rows.values() if r.shown]
+        rows = [r for r in GW.rows.values() if r.shown]
         self.assertEqual([r.name.text for r in rows],
                          ["Raw Brilliant Smallfish", "Raw Slitherskin Mackerel", "Old Skull"])   # fish first, by name
         self.assertTrue(rows[0].hl.shown)
         self.assertIn("lb", rows[0].sub.text)
         self.assertNotIn("lb", rows[2].sub.text)
+        self.assertTrue(plain(f.summary.text).startswith("Your catches     "))   # which part of the page this is
         self.assertIn("3 landed, 3 kinds, 0 got away", f.summary.text)
         self.assertIn("Heaviest:", f.summary.text)
         self.assertEqual(f.name.text, "Raw Brilliant Smallfish")
         self.assertIn("Landed: 1", f.facts.text)
         self.assertIn("at Durotar", f.facts.text)
         self.assertIn("First landed: Durotar", f.facts.text)
+        self.assertIn("Size ", f.facts.text)                         # its best stars, with what the guide knows of
+        self.assertIn("Auction", f.facts.text)                       # it: what it pays, where it is found
         self.assertIn("first fish most anglers", f.lore.text)        # a few lines about the fish
-        self.assertTrue(W.Pad(W, "PADDDOWN"))
+        self.assertIn("Farm list", plain(f.hint.text))               # A: onto the farm list, as on the other pages
+        self.assertIn("Show: Waters", plain(f.hint.text))            # X: the next part of the page
+        self.assertTrue(GW.Pad(GW, "PADDDOWN"))
         self.assertEqual(f.name.text, "Raw Slitherskin Mackerel")
-        W.Pad(W, "PADDDOWN")
-        W.Pad(W, "PADDDOWN")                                         # the end of the list is the end
+        GW.Pad(GW, "PADDDOWN")
+        GW.Pad(GW, "PADDDOWN")                                       # the end of the list is the end
         self.assertEqual(f.name.text, "Old Skull")
-        self.assertEqual(f.lore.text, "")
-        self.assertTrue(W.Pad(W, "PADRSHOULDER"))                    # the other page: waters
-        self.assertEqual(W.page, "waters")
+        self.assertNotIn("Size ", f.facts.text)                      # no fish: no stars
+        self.assertTrue(GW.Pad(GW, "PAD3"))                          # X: the waters you have fished
+        self.assertEqual(GW.filter, W.WATERS)
         self.assertEqual(f.name.text, "Durotar")
         self.assertIn("Landed here: 3", f.facts.text)
         self.assertIn("Kinds found here: 3", f.facts.text)
         self.assertIn("Raw Brilliant Smallfish", f.facts.text)
         self.assertIn("Echo Isles", f.lore.text)
-        self.assertFalse(W.Pad(W, "PAD1"))                           # a button it has no use for
-        self.assertIsNone(e.mock.overrides.PAD1)                     # is never taken from the game
-        self.assertIsNone(e.mock.overrides.PADLSTICK)
+        self.assertNotIn("Farm list", plain(f.hint.text))            # A has no use on a water: it is not offered,
+        self.assertNotIn("By price", plain(f.hint.text))             # nor is an order for a list that has one only
+        self.assertEqual(f.letters.text, "")
+        self.assertIn("Waters fished: 1", f.summary.text)
+        GW.Pad(GW, "PAD1")
+        self.assertEqual(len(list((e.db.farm or {}).values())) if e.db.farm else 0, 0)
+        self.assertIsNone(e.mock.overrides.PADLSTICK)                # a button it has no use for is never taken
+        self.assertIsNone(e.mock.overrides.PADLTRIGGER)
         self.assertIsNone(f.scripts.OnGamePadButtonDown)             # and no press is caught and passed on
-        self.assertEqual(e.mock.overrides.PADDUP, "CLICK ControllerCamHUD_Key_Journal_PADDUP:LeftButton")
-        key = e.g.ControllerCamHUD_Key_Journal_PADLSHOULDER          # the buttons it does use are bound to it
-        key.scripts.OnClick(key)
-        self.assertEqual(W.page, "fish")
-        key.scripts.OnClick(key)                                     # (round and round: Fish, Waters, Tackle, Guild)
-        self.assertEqual(W.page, "guild")
-        key.scripts.OnClick(key)
-        self.assertEqual(W.page, "tackle")
-        self.assertTrue(W.Pad(W, "PAD2"))
+        views = []
+        for _ in range(4):                                           # X goes round: Tackle, Guild board, Every fish,
+            GW.Pad(GW, "PAD3")                                       # and your catches again
+            views.append(plain(f.summary.text).split("     ")[0])
+        self.assertEqual(views, ["Tackle", "Guild board", "Every fish", "Your catches"])
+        GW.Pad(GW, "PAD3")
+        GW.Pad(GW, "PAD3")
+        GW.Pad(GW, "PAD3")
+        GW.Pad(GW, "PAD3")                                           # every fish the guide knows, landed or not
+        self.assertEqual(GW.filter, W.EVERY)
+        names = [x.name for x in GW.list.values()]
+        self.assertGreater(len(names), 3)
+        self.assertIn("Raw Brilliant Smallfish", names)
+        self.assertNotIn("Old Skull", names)                         # (fish only)
+        self.assertRegex(f.summary.text, r"2 of \d+ kinds landed")
+        self.assertTrue(GW.Pad(GW, "PAD4"))                          # Y: the dearest first, as on the other pages
+        self.assertTrue(GW.byPrice)
+        e.cmd("journal")                                             # the command again closes it
         self.assertFalse(f.shown)
         self.assertIsNone(e.mock.overrides.PADDUP)                   # closed: every button is the game's
-        self.assertFalse(W.Pad(W, "PADDUP"))
-        e.cmd("journal")
-        e.mock.state.combat = True                                   # a fight closes it and gives the buttons back
+        e.g.ControllerCamHUD_FishJournal()                           # its key binding: your catches again, at the
+        self.assertTrue(f.shown)                                     # latest one of this session
+        self.assertEqual((GW.page, GW.filter, GW.byPrice), ("fishing", W.LANDED, False))
+        self.assertEqual(f.name.text, J.feed[1].name)
+        GW.Pad(GW, "PADRSHOULDER")                                   # on another page of the guide it is not "open":
+        self.assertFalse(W.Shown(W))
+        e.cmd("journal")                                             # the command turns back to it
+        self.assertEqual((GW.page, GW.filter), ("fishing", W.LANDED))
+        e.mock.state.combat = True                                   # a fight closes the guide, the journal with it
         e.mock.fire("PLAYER_REGEN_DISABLED")
         self.assertFalse(f.shown)
-        self.assertIsNone(e.mock.overrides.PADDUP)
         e.mock.state.combat = False
         e.mock.fire("PLAYER_REGEN_ENABLED")
-        self.assertIsNone(e.mock.overrides.PADDUP)
-        e.g.ControllerCamHUD_FishJournal()                           # its key binding
-        self.assertTrue(f.shown)
-        self.assertEqual(W.page, "tackle")
-        self.assertEqual(len(list(e.g.UISpecialFrames.values())), 0)   # not on the game's list of windows:
-        self.assertEqual(e.mock.overrides.ESCAPE, "CLICK ControllerCamHUD_Key_Journal_ESCAPE:LeftButton")
-        e.g.ControllerCamHUD_Key_Journal_ESCAPE.scripts.OnClick()    # Escape is a key of its own while it is open
+        self.assertEqual(len(list(e.g.UISpecialFrames.values())), 0)   # not on the game's list of windows
+        e.cmd("fieldguide off")                                      # the Field Guide off: nowhere to show it,
+        count = len(e.mock.printed)                                  # and the command says so
+        e.cmd("journal")
         self.assertFalse(f.shown)
-        self.assertIsNone(e.mock.overrides.ESCAPE)
+        self.assertIn("The Field Guide is off", list(e.mock.printed.values())[count])
         self.assertEqual(e.errors(), [])
 
     def test_a_long_journal_scrolls_with_the_choice(self):
         e = self.env()
-        for i in range(12):
+        for i in range(14):
             e.mock["items"][7000 + i] = e.lua.table(name="Fish %02d" % i, **{"class": 7})
-        self.land(e, *[7000 + i for i in range(12)])
-        W = e.ns.FishJournal
+        self.land(e, *[7000 + i for i in range(14)])
+        GW = e.ns.GuideWindow
         e.cmd("journal")
-        for _ in range(9):
-            W.Pad(W, "PADDDOWN")
-        self.assertEqual(W.frame.name.text, "Fish 09")
-        self.assertEqual(W.top, 3)
-        self.assertEqual(W.rows[8].name.text, "Fish 09")
-        self.assertIn("3 - 10 / 12", W.frame.count.text)
+        GW.Choose(GW, 1)
+        for _ in range(12):
+            GW.Pad(GW, "PADDDOWN")
+        self.assertEqual(GW.frame.name.text, "Fish 12")
+        self.assertEqual((GW.shown, GW.top), (10, 4))
+        self.assertEqual(GW.rows[10].name.text, "Fish 12")
+        self.assertIn("4 - 13 / 14", GW.frame.count.text)
 
     def test_a_herb_or_a_rum_on_the_line_is_no_fish(self):
         e = self.env()
@@ -10706,32 +10759,33 @@ class FishJournal(unittest.TestCase):
 
     def test_two_stars_open_a_fishs_further_lines(self):
         e = self.env()
-        J, F, W = e.ns.FishLog, e.ns.FishLore, e.ns.FishJournal
+        J, F, W, GW = e.ns.FishLog, e.ns.FishLore, e.ns.FishJournal, e.ns.GuideWindow
         F.more[6291] = e.lua.table(where="It keeps to shallow lakes.", caught="Any hook will do.",
                                    cooked="Fried whole in Goldshire.", said="Children name them.")
         F.more[6303] = None
         J.random = lambda: 0.5
         self.land(e, 6291, 6303)
         e.cmd("journal")
-        f = W.frame
+        GW.Choose(GW, 1)
+        f = GW.frame
         lore = plain(f.lore.text)
         self.assertIn("first fish most anglers", lore)               # its first lines came with the first catch
         self.assertNotIn("shallow lakes", lore)
         self.assertIn("Land one of two-star Size to learn where it lives. A full-grown fish shows", lore)   # how, and why
         self.assertEqual(lore.count("Land one"), 4)
-        self.assertIn("Size ", f.stars.text)
-        self.assertIn("4 / 12", W.rows[1].sub.text)                  # its stars so far, on its row
+        self.assertIn("Size ", f.facts.text)
+        self.assertIn("4 / 12", GW.rows[1].sub.text)                 # its stars so far, on its row
         J.random = lambda: 1.0                                       # a big, handsome one
         self.land(e, 6291)
         said = "\n".join(list(e.mock.printed.values())[-3:])
-        self.assertIn("Fish journal, Raw Brilliant Smallfish: you learned where it lives, what people say of it.", said)
+        self.assertIn("Field Guide, Raw Brilliant Smallfish: you learned where it lives, what people say of it.", said)
         lore = plain(f.lore.text)
         self.assertIn("Where it lives  It keeps to shallow lakes.", lore)
         self.assertIn("What people say  Children name them.", lore)
         self.assertNotIn("Fried whole", lore)
         self.assertIn("Land one in two-star Condition to learn how it is cooked. Cooks talk over", lore)
         self.assertLess(lore.index("Children name them"), lore.index("Land one with a two-star Fight"))   # open ones first
-        self.assertIn("8 / 12", W.rows[1].sub.text)
+        self.assertIn("8 / 12", GW.rows[1].sub.text)
         self.assertEqual(F.Story(6291, e.db.fishLog.fish[6291])[1:], (2, 4))    # two of its four are open
         count = len(e.mock.printed)
         self.land(e, 6291)                                           # learned once: not said again
@@ -10742,7 +10796,7 @@ class FishJournal(unittest.TestCase):
         self.assertIn("How it is cooked  Fried whole in Goldshire.", plain(f.lore.text))
         self.assertNotIn("Land one", plain(f.lore.text))
         self.assertIn("You know this fish fully", plain(f.facts.text))
-        W.Pad(W, "PADDDOWN")                                         # a fish without further lines asks for nothing
+        GW.Pad(GW, "PADDDOWN")                                       # a fish without further lines asks for nothing
         self.assertEqual(f.name.text, "Raw Slitherskin Mackerel")
         self.assertNotIn("Land one", plain(f.lore.text))
         self.assertIn("Slick, quick", plain(f.lore.text))
@@ -10766,52 +10820,45 @@ class FishJournal(unittest.TestCase):
                 self.assertEqual(line, line.strip())
                 self.assertIn(line[-1], ".!?", "%s %s" % (i, key))
 
-    def test_the_tackle_page_and_a_puts_a_lure_to_use(self):
+    def test_tackle_and_a_puts_a_lure_to_use(self):
         e = self.env()
-        W, G, ov = e.ns.FishJournal, e.ns.FishGame, e.mock.overrides
-        e.cmd("journal")
-        f = W.frame
-        self.assertIsNone(ov.PAD1)                                   # A has no use on the Fish page: the game's
-        W.Page(W, "tackle")
-        rows = [r for r in W.rows.values() if r.shown]
+        W, G, GW = e.ns.FishJournal, e.ns.FishGame, e.ns.GuideWindow
+        W.Open(W, W.TACKLE)                                          # the Fish page's Tackle part
+        f = GW.frame
+        self.assertEqual((GW.page, GW.filter), ("fishing", W.TACKLE))
+        rows = [r for r in GW.rows.values() if r.shown]
         self.assertEqual([r.name.text for r in rows], ["Plain hook", "Bright spinner", "Lead sinker", "Feathered fly"])
         self.assertEqual([r.sub.text for r in rows], ["In use", "Not yours yet", "Not yours yet", "Not yours yet"])
-        self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_JournalPick_PAD1:LeftButton")   # here it has one
         self.assertEqual(f.name.text, "Plain hook")
         self.assertIn("In use", plain(f.facts.text))
         self.assertIn("How a catch earns its stars", plain(f.lore.text))
         self.assertIn("Three in a row earn two stars, six earn three", plain(f.lore.text))
-        self.assertEqual(f.stars.text, "")
-        W.Pad(W, "PADDDOWN")
+        self.assertIn("Lure in use: Plain hook", f.summary.text)
+        self.assertEqual(f.letters.text, "")                         # (their own order, not by name)
+        GW.Pad(GW, "PADDDOWN")
         self.assertEqual(f.name.text, "Bright spinner")
         self.assertIn("reaches a third further", plain(f.facts.text))            # what it changes, and why
         self.assertIn("Yours after 20 fish landed (so far: 0).", plain(f.facts.text))
         self.assertNotIn("Use this lure", plain(f.hint.text))
-        self.assertFalse(W.Pad(W, "PAD1"))                           # not yours yet: A does nothing
+        GW.Pad(GW, "PAD1")                                           # not yours yet: A does nothing
         self.assertEqual(G.Lure()[0], "hook")
         e.db.fishLog.total = 20
         W.Refresh(W)
-        self.assertEqual(W.rows[2].sub.text, "Yours")
+        self.assertEqual(GW.rows[2].sub.text, "Yours")
         self.assertIn("PAD1 puts it to use", plain(f.facts.text))
         self.assertIn("Use this lure", plain(f.hint.text))
-        e.g.ControllerCamHUD_Key_JournalPick_PAD1.scripts.OnClick()
+        e.g.ControllerCamHUD_Key_Guide_PAD1.scripts.OnClick()
         self.assertEqual((G.Lure()[0], e.db.fishLog.lure), ("spinner", "spinner"))
-        self.assertEqual(W.rows[2].sub.text, "In use")
-        self.assertEqual(W.rows[1].sub.text, "Yours")
+        self.assertEqual(GW.rows[2].sub.text, "In use")
+        self.assertEqual(GW.rows[1].sub.text, "Yours")
         self.assertNotIn("Use this lure", plain(f.hint.text))
-        self.assertIn("Guild", plain(f.hint.text))                   # (the next page, by its name)
-        W.Pad(W, "PADRSHOULDER")
-        self.assertEqual(W.page, "guild")
-        W.Pad(W, "PADRSHOULDER")
-        self.assertEqual(W.page, "fish")
-        self.assertIsNone(ov.PAD1)                                   # A is the game's again
-        W.Pad(W, "PADLSHOULDER")
-        W.Pad(W, "PADLSHOULDER")
-        self.assertEqual((W.page, f.name.text), ("tackle", "Bright spinner"))   # it opens at the lure in use
-        W.Pad(W, "PAD2")
-        self.assertIsNone(ov.PAD1)
+        self.assertIn("Show: Guild board", plain(f.hint.text))       # (the next part, by its name)
+        for _ in range(5):                                           # round the parts and back
+            GW.Pad(GW, "PAD3")
+        self.assertEqual((GW.filter, f.name.text), (W.TACKLE, "Bright spinner"))   # it opens at the lure in use
+        GW.Pad(GW, "PAD2")
         e.cmd("fishgame off")                                        # the game off: the page says so
-        e.cmd("journal")
+        W.Open(W, W.TACKLE)
         self.assertIn("which is off (/cchud fishgame on)", plain(f.facts.text))
         self.assertEqual(e.errors(), [])
 
@@ -11105,8 +11152,8 @@ class FishingGame(unittest.TestCase):
         self.assertFalse(e.ns.FishGame.active)
         self.line(e, True)
         e.g.ControllerCamHUD_Key_FishStart_PAD4.scripts.OnClick()    # its button starts no game, float or no float:
-        self.assertEqual(e.ns.FishGame.state, "off")                 # it opens the fish journal
-        self.assertTrue(e.ns.FishJournal.frame.shown)
+        self.assertEqual(e.ns.FishGame.state, "off")                 # it opens the Field Guide's Fish page
+        self.assertTrue(e.ns.FishJournal.Shown(e.ns.FishJournal))
 
     def test_its_button_is_never_one_your_fishing_uses(self):
         e = self.env(play=False)
@@ -11411,37 +11458,46 @@ class FishingGame(unittest.TestCase):
     def test_between_casts_its_button_opens_the_fish_journal(self):
         e = self.env(play=False)
         G, F, W, ov = e.ns.FishGame, e.ns.Fishing, e.ns.FishJournal, e.mock.overrides
+        GW = e.ns.GuideWindow
         e.update(0.4)
         key = e.g.ControllerCamHUD_Key_FishStart_PAD4
-        self.assertTrue(F.hint.back.shown)
-        self.assertEqual(plain(F.hint.back.text), "PAD4 Fish journal")    # the prompt says so, under "X to cast"
-        key.scripts.OnClick()                                        # Y, no line out: the journal
-        self.assertTrue(W.frame.shown)
+        self.assertTrue(F.hint.back.shown)                           # the prompt says so, under "X to cast",
+        self.assertEqual(plain(F.hint.back.text), "PAD4 for your catches, lures and guild board")   # by what is there
+        key.scripts.OnClick()                                        # Y, no line out: the Field Guide's Fish page
+        self.assertTrue(W.Shown(W))
+        self.assertEqual((GW.page, GW.filter), ("fishing", W.LANDED))    # at your catches
+        self.assertTrue(e.db.fishGuideSeen)
         self.assertEqual(G.state, "offered")                         # (no game was started)
-        self.assertIsNone(ov.PAD3)                                   # while it is open X casts nothing,
-        self.assertIsNone(ov.PADLTRIGGER)                            # and no trigger is ever bound
-        self.assertIsNone(ov.PADRTRIGGER)
+        guides = "CLICK ControllerCamHUD_Key_Guide_PAD3:LeftButton"
+        self.assertEqual(ov.PAD3, guides)                            # while it is open X is the guide's and casts
+        self.assertIsNone(ov.PADLTRIGGER)                            # nothing, and no trigger is ever bound
         e.update(0.4)
-        self.assertIsNone(ov.PAD3)
-        key.scripts.OnClick()                                        # Y again closes it
-        self.assertFalse(W.frame.shown)
+        self.assertEqual(ov.PAD3, guides)
+        self.assertEqual(ov.PAD4, "CLICK ControllerCamHUD_Key_Guide_PAD4:LeftButton")   # Y too: the list's order
+        key.scripts.OnClick()                                        # (a press of fishing's own Y still in the
+        self.assertTrue(W.Shown(W))                                  # air does nothing to it, nor to the game)
+        self.assertEqual(G.state, "offered")
+        GW.Pad(GW, "PAD2")                                           # B closes it
+        self.assertFalse(W.Shown(W))
         self.assertEqual(ov.PAD3, "SPELL Fishing")                   # and X fishes again at once
+        e.update(0.4)
         self.line(e, True)                                           # the float is out: the button is the game's
         e.update(0.4)
         key.scripts.OnClick()
         self.assertEqual(G.state, "playing")
-        self.assertFalse(W.frame.shown)
+        self.assertFalse(W.Shown(W))
         self.line(e, False)
         e.update(0.4)
         key.scripts.OnClick()                                        # between casts again: the journal, the game kept
-        self.assertTrue(W.frame.shown)
+        self.assertTrue(W.Shown(W))
         self.assertEqual(G.state, "playing")
-        key.scripts.OnClick()
+        W.Close(W)
+        e.update(0.4)
         e.cmd("fishjournalkey off")                                  # not wanted: between casts the button is the game's
         e.update(0.4)
         self.assertFalse(F.hint.back.shown)
         key.scripts.OnClick()
-        self.assertFalse(W.frame.shown)
+        self.assertFalse(W.Shown(W))
         self.assertEqual(G.state, "away")
         self.assertEqual(e.errors(), [])
 
@@ -11463,7 +11519,7 @@ class FishingGame(unittest.TestCase):
         G.Tackle()                                                   # each is said once
         said = list(e.mock.printed.values())[count:]
         self.assertEqual(len(said), 3)
-        self.assertIn("A new lure for the fishing game: Bright spinner. Choose it on the Tackle page", said[0])
+        self.assertIn("A new lure for the fishing game: Bright spinner. Choose it under Tackle on the Field Guide's Fish page.", said[0])
         G.Tackle()
         self.assertEqual(len(e.mock.printed), count + 3)
         self.line(e, True)
@@ -15787,10 +15843,11 @@ class Inventory(unittest.TestCase):
         e.mock.advance(3)
         self.assertTrue(any("sort: after:" in n for n in e.ns.notes.values()))
 
-    def test_a_sort_says_which_bags_the_game_leaves_out(self):
+    def test_a_sort_says_how_many_bags_the_game_leaves_out(self):
         e = self.env()
         e.cmd("sort")
-        self.assertNotIn("out of sorting", " | ".join(e.mock.printed.values()))   # none left out: nothing said
+        self.assertIn("Bags sorted.", " | ".join(e.mock.printed.values()))
+        self.assertNotIn("ignored", " | ".join(e.mock.printed.values()))     # none left out: no count
         e.lua.execute("""
             Enum.BagSlotFlags.DisableAutoSort = 1
             C_Container.GetBackpackAutosortDisabled = function() return true end
@@ -15798,16 +15855,19 @@ class Inventory(unittest.TestCase):
         """)
         e.mock.printed = e.lua.table()
         e.cmd("sort")
-        said = " | ".join(e.mock.printed.values())
-        self.assertIn("Bags sorted.", said)
-        self.assertIn("The game leaves your backpack, bag 2 out of sorting, so its gaps stay.", said)
-        self.assertIn("untick Ignore this bag: Cleanup", said)                  # and how to change it
+        said = list(e.mock.printed.values())
+        self.assertEqual(said, ["|cff66ccffControllerCam HUD:|r Bags sorted. 2 bags ignored."])             # one short line, every time
         e.mock.printed = e.lua.table()
-        e.cmd("sort")                                                           # the same bags again: said once
-        self.assertNotIn("out of sorting", " | ".join(e.mock.printed.values()))
+        e.cmd("sort")
+        self.assertEqual(list(e.mock.printed.values()), ["|cff66ccffControllerCam HUD:|r Bags sorted. 2 bags ignored."])
         e.lua.execute("C_Container.GetBackpackAutosortDisabled = function() return false end")
-        e.cmd("sort")                                                           # other bags now: said again
-        self.assertIn("leaves bag 2 out of sorting", " | ".join(e.mock.printed.values()))
+        e.mock.printed = e.lua.table()
+        e.cmd("sort")
+        self.assertEqual(list(e.mock.printed.values()), ["|cff66ccffControllerCam HUD:|r Bags sorted. 1 bag ignored."])
+        e.mock.printed = e.lua.table()
+        e.lua.execute("C_Container.GetBagSlotFlag = function(bag, flag) return bag == 4 and flag == 1 end")
+        e.cmd("sort")                                       # only bag 4 left out, as in the user's own bags
+        self.assertEqual(list(e.mock.printed.values()), ["|cff66ccffControllerCam HUD:|r Bags sorted. 1 bag ignored."])
         self.assertEqual(e.errors(), [])
 
     def test_the_bank_sorts_the_current_way(self):
@@ -24855,11 +24915,12 @@ class FlightGame(unittest.TestCase):
         G.riders = e.lua.table_from([w])
         G.nets = e.lua.table_from([e.lua.table(x=199, y=70, spin=0)])
         G.Step(G, 0.001)
-        self.assertEqual((w.hp, bool(w.down)), (1, False))                   # two nets for a wind elemental:
+        self.assertEqual((w.hp, bool(w.down)), (2, False))                   # three nets for a wind elemental:
         self.assertEqual(played()[-1], 7000)                                 # the first, a trap shutting
-        G.nets = e.lua.table_from([e.lua.table(x=w.x - 1, y=w.y, spin=0)])
-        G.Step(G, 0.001)
-        self.assertTrue(w.down)                                              # the second blows it apart
+        for _ in range(2):
+            G.nets = e.lua.table_from([e.lua.table(x=w.x - 1, y=w.y, spin=0)])
+            G.Step(G, 0.001)
+        self.assertTrue(w.down)                                              # the third blows it apart
         self.assertEqual(played()[-1], 120)
         e.update(0.1)
         self.assertTrue(G.riderTex[1].wind.shown)
@@ -24981,21 +25042,27 @@ class FlightGame(unittest.TestCase):
         G.Step(G, G.SHIELD_TIME)
         self.assertEqual(G.shield, 0)                                        # (for so long)
         G.Take(G, "fast")
-        self.assertAlmostEqual(G.pace, 1.1)                                  # a tailwind: a step faster
+        self.assertAlmostEqual(G.pace, 1.1)                                  # a tailwind: a step faster,
         self.assertIn("Tailwind", plain(G.word))
         self.assertIn("110%", plain(G.word))
         tree = e.lua.table(kind="tree", x=250, top=20, w=12)
         G.things = e.lua.table_from([tree])
         G.nextThing = 5
         G.Step(G, 1)
-        self.assertAlmostEqual(tree.x, 250 - G.SPEED * 1.1)                 # the sky goes by faster,
-        self.assertAlmostEqual(G.nextThing, 4)                               # what comes next comes no sooner
+        self.assertAlmostEqual(tree.x, 250 - G.SPEED * 1.05)                # the sky only a little faster,
+        self.assertAlmostEqual(G.nextThing, 4)                               # what comes next comes no sooner,
+        G.nextRider, G.random = 0.01, lambda: 0.0
+        G.Step(G, 0.02)
+        G.random = None
+        self.assertAlmostEqual(G.nextRider, G.RIDER_EVERY[1] / (G.Hard(G) * 1.1))   # but riders come more often
         G.Take(G, "slow")
         G.Take(G, "slow")
         self.assertAlmostEqual(G.pace, 0.9)                                  # still air: steps slower
         self.assertIn("Still air", plain(G.word))
+        G.riders, G.nextRider = e.lua.table(), 9999
+        x = tree.x
         G.Step(G, 1)
-        self.assertAlmostEqual(tree.x, 250 - G.SPEED * (1.1 + 0.9))
+        self.assertAlmostEqual(tree.x, x - G.SPEED * 0.95)
         e.update(0.02, 0.02)
         self.assertIn("Sky 90%", plain(G.frame.roundText.text))
         G.Step(G, 60)
@@ -25009,21 +25076,342 @@ class FlightGame(unittest.TestCase):
         self.assertAlmostEqual(G.pace, G.PACE_MIN)
         G.phase = "open"
         G.pickups = e.lua.table()
-        seq = [0.99, 0.99]                                                   # (no slower on offer at its slowest)
-        G.random = lambda: seq.pop(0) if seq else 0.5
-        G.nextPickup = 0.01
-        G.Step(G, 0.02)
-        self.assertNotEqual(G.pickups[1].kind, "slow")
-        G.random = None
-        for _ in range(12):
+        for _ in range(30):                                                  # the random ones: shields only
+            G.nextPickup = 0.01
+            G.Step(G, 0.02)
+            for p in list(G.pickups.values()):
+                self.assertIn(p.kind, ("shield", "hero"))
+            G.pickups = e.lua.table()
+        for _ in range(14):
             G.Take(G, "fast")
         self.assertAlmostEqual(G.pace, G.PACE_MAX)                           # (as fast as it goes)
-        G.pickups = e.lua.table()
-        G.nextPickup = 0.01                                                  # they drift by now and then
-        G.Step(G, 0.02)
-        self.assertEqual(len(G.pickups), 1)
+        self.assertEqual(G.RiderCap(G), G.RIDER_SLOTS)                       # a full sky: twice the riders
+        G.Take(G, "slow")
+        G.Take(G, "slow")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tailwind_and_still_air_are_offered_together_once_a_round(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextThing, G.nextPickup = 9999, 9999, 9999, 9999
+        G.y, G.vy = 30, 0
+        e.lua.execute("C_GamePad = nil")
+        self.assertAlmostEqual(G.paceOffer, G.PACE_OFFER)
+        G.Step(G, G.PACE_OFFER + 0.01)
+        kinds = sorted(p.kind for p in G.pickups.values())
+        self.assertEqual(kinds, ["fast", "slow"])                            # a little way in: both, together
+        fast = [p for p in G.pickups.values() if p.kind == "fast"][0]
+        slow = [p for p in G.pickups.values() if p.kind == "slow"][0]
+        self.assertGreater(fast.y, slow.y)                                   # the tailwind above, still air below
+        self.assertIn("tailwind above", plain(G.word))
+        self.assertIsNone(G.paceOffer)
+        slow.x, G.y = G.MountX(G) + 1, slow.y
+        G.Step(G, 0.001)
+        self.assertEqual(len(G.pickups), 0)                                  # one taken: the other goes with it
+        self.assertAlmostEqual(G.pace, 0.9)
         e.update(0.05)
-        self.assertTrue(G.pickTex[1].icon.shown)
+        G.Step(G, 30)
+        self.assertEqual(len(G.pickups), 0)                                  # only once a round
+        G.EndEvent(G)
+        self.assertAlmostEqual(G.paceOffer, G.PACE_OFFER)                    # and again the next
+        G.pace = G.PACE_MIN
+        G.Step(G, G.PACE_OFFER + 0.01)
+        self.assertEqual([p.kind for p in G.pickups.values()], ["fast"])      # (none slower at its slowest)
+        self.assertEqual(e.errors(), [])
+
+    def test_naxxramas_trench_seen_from_behind_your_mount_offered_now_and_then(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        ov = e.mock.overrides
+        self.play(e)
+        G.nextPickup, G.nextAlly, G.paceOffer = 9999, 9999, None
+        G.GRAVITY = 0
+        G.y, G.vy = 70, 0
+        e.lua.execute("C_GamePad = nil")
+        G.Step(G, G.TRENCH_OFFER + 0.1)
+        self.assertEqual(len(G.pickups), 0)                                  # not in the first round
+        G.roundNo, G.trenchOffer, G.nextEvent = 2, 0.01, 20
+        G.Step(G, 0.02)
+        way = [p for p in G.pickups.values() if p.kind == "trench"]
+        self.assertEqual(len(way), 1)                                        # the first time: always
+        self.assertIn("A way into Naxxramas", plain(G.word))
+        e.update(0.02, 0.02)
+        self.assertEqual(G.pickTex[1].icon.texture, G.PICKUP_ART.trench)
+        self.assertGreater(G.pickTex[1].icon.width, 15)                       # (larger than a power-up)
+        rider = G.NewRider(G, None, 1, 220, 60)                              # the open sky as it is
+        G.riders = e.lua.table_from([rider])
+        gold, lives = G.gold, G.lives
+        way[0].x, way[0].y, G.y = G.MountX(G) + 1, G.y, way[0].y
+        G.Step(G, 0.001)
+        tr = G.trench
+        self.assertIsNotNone(tr)                                             # flown into: down the trench
+        self.assertEqual(G.banner, "Naxxramas")
+        self.assertIn("left stick takes you side to side", plain(G.word))
+        x = rider.x
+        G.Step(G, 1)
+        self.assertEqual(rider.x, x)                                         # the open sky waits
+        e.update(0.02, 0.02)
+        self.assertFalse(G.frame.sky.shown)
+        self.assertTrue(G.deep.shown)
+        d = G.trenchTex
+        for t in (d.you, d.left, d.right, d.glow, d.necro, d.floor[5], d.wall[1][5], d.wall[2][5], d.rib[1][2]):
+            self.assertTrue(t.shown)
+        self.assertEqual(d.left.texture, G.WINGS[e.ns.Flights.flight.mount])   # (the flight's mount, wings either side)
+        self.assertIn("Left stick: side to side", plain(G.frame.lines[1].text))
+        self.assertIn("Naxxramas", plain(G.frame.roundText.text))
+        self.assertIsNone(ov.PADLTRIGGER)                                    # no trigger taken, nothing new bound
+        self.assertIsNone(ov.PADRTRIGGER)
+        self.assertIsNone(ov.PAD2)
+        # the left stick, side to side, held in by its walls; A flaps nothing
+        e.lua.execute("flight_stick = 1")
+        e.lua.execute("C_GamePad = { GetDeviceMappedState = function() return { sticks = { { x = flight_stick, y = 0 } } } end }")
+        G.Step(G, 0.2)
+        self.assertAlmostEqual(tr.lx, G.TRENCH_MOVE * 0.2)
+        G.Step(G, 3)
+        self.assertEqual(tr.lx, G.TRENCH_SIDE)
+        self.assertFalse(G.Flap(G))
+        e.update(0.02, 0.02)
+        self.assertAlmostEqual(d.you.points[1][4], G.W / 2 + G.TRENCH_SIDE, delta=4)   # drawn where you are
+        e.lua.execute("C_GamePad = nil")
+        tr.lx = 0
+        tr.bats, tr.orbs, tr.clouds, tr.nets = e.lua.table(), e.lua.table(), e.lua.table(), e.lua.table()
+        tr.nextBat = tr.nextCloud = 9999
+        # out of the dark: a bat grows as it nears
+        bat = e.lua.table(kind="scourge", lx=0, base=0, ly=G.TRENCH_ME, z=8, speed=2.5, phase=0, shooter=False)
+        tr.bats = e.lua.table_from([bat])
+        e.update(0.02, 0.02)
+        far = d.bats[1].left.width
+        bat.z = 2
+        e.update(0.02, 0.02)
+        self.assertGreater(d.bats[1].left.width, far * 3)
+        # your net flies away into it, smaller as it goes, and nets the bat: it pays as any catch
+        nets = len(G.nets)
+        G.cool = G.dazed = 0
+        self.assertTrue(G.Fire(G))
+        self.assertEqual((len(tr.nets), len(G.nets)), (1, nets))             # (down the trench, not the open sky)
+        net = tr.nets[1]
+        self.assertEqual(net.z, 1)
+        G.Step(G, 0.02)
+        e.update(0.001, 0.001)
+        near = d.nets[1].width
+        for _ in range(40):
+            G.Step(G, 0.02)
+            if bat.down:
+                break
+        self.assertTrue(bat.down)
+        self.assertEqual((tr.caught, G.gold), (1, gold + 1))
+        G.cool = 0
+        G.Fire(G)
+        G.Step(G, 0.3)
+        e.update(0.001, 0.001)
+        self.assertLess(d.nets[1].width, near)                               # (smaller, deeper)
+        tr.bats, tr.nets = e.lua.table(), e.lua.table()
+        # their plague, thrown at where you are: it reaches you there, and misses if you are elsewhere
+        thrower = e.lua.table(kind="scourge", lx=60, base=60, ly=G.TRENCH_ME, z=G.TRENCH_THROW + 0.05, speed=0.5,
+                              phase=0, shooter=True)
+        tr.bats = e.lua.table_from([thrower])
+        G.Step(G, 0.1)
+        self.assertTrue(thrower.windup)                                      # drawn back first
+        e.update(0.001, 0.001)
+        self.assertTrue(d.bats[1].held.shown)
+        G.Step(G, G.WINDUP)
+        self.assertEqual(len(tr.orbs), 1)
+        orb = tr.orbs[1]
+        G.grace = 0
+        for _ in range(100):
+            G.Step(G, 0.03)
+            if len(tr.orbs) == 0:
+                break
+        self.assertEqual(G.lives, lives - 1)
+        self.assertIn("Plagued", plain(G.word))
+        tr.bats = e.lua.table()
+        G.grace = 0
+        tr.orbs = e.lua.table_from([e.lua.table(lx=0, ly=G.TRENCH_ME, z=1.05, vlx=0, vly=0, t=0, phase=0)])
+        tr.lx = 50
+        G.Step(G, 0.05)
+        self.assertEqual(G.lives, lives - 1)                                 # flown clear
+        # a plague cloud from the floor, in your way
+        G.lives = 3
+        tr.clouds = e.lua.table_from([e.lua.table(lx=tr.lx + 10, z=1.05, phase=0)])
+        G.Step(G, 0.05)
+        self.assertEqual(G.lives, 2)
+        # through: a bonus, and the open sky as it was
+        G.grace = 0
+        tr.t = G.TRENCH_TIME
+        tr.clouds = e.lua.table()
+        G.foes = e.lua.table_from([e.lua.table(x=G.MountX(G) + 2, y=G.y, vy=0, spin=0)])
+        gold = G.gold
+        for _ in range(40):
+            G.Step(G, 0.05)
+        self.assertIsNone(G.trench)
+        self.assertEqual(G.gold, gold + G.TRENCH_BONUS)
+        self.assertIn("Through Naxxramas", plain(G.banner))
+        self.assertEqual(len(G.foes), 0)                                     # what was thrown then is long past
+        self.assertGreater(G.grace, 0)
+        self.assertEqual(rider.x < x, True)                                  # the sky goes on again
+        e.update(0.02, 0.02)
+        self.assertTrue(G.frame.sky.shown)
+        self.assertFalse(G.deep.shown)
+        # shot down down there: out of it, the round again in the open sky
+        G.EnterTrench(G)
+        G.lives, G.grace, G.shield = 1, 0, 0
+        G.trench.nextBat = G.trench.nextCloud = 9999
+        G.trench.clouds = e.lua.table_from([e.lua.table(lx=0, z=1.02, phase=0)])
+        G.Step(G, 0.05)
+        self.assertEqual(G.phase, "down")
+        self.assertIsNone(G.trench)
+        # after the first time, now and then only
+        G.Step(G, G.DOWN_WAIT + 0.1)
+        self.assertTrue(G.Again(G))
+        G.pickups = e.lua.table()
+        for roll, offered in ((0.9, 0), (0.1, 1)):
+            G.random = lambda: roll
+            G.trenchOffer, G.nextEvent = 0.01, 20
+            G.Step(G, 0.02)
+            self.assertEqual(len([p for p in G.pickups.values() if p.kind == "trench"]), offered)
+        G.random = None
+        self.assertIn("trench out (2 this run)", G.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_naxxramas_trench_stands_still_with_fewer_animations(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        e.cmd("reducemotion on")
+        self.play(e)
+        e.lua.execute("C_GamePad = nil")
+        G.EnterTrench(G)
+        tr = G.trench
+        bat = e.lua.table(kind="scourge", lx=30, base=30, ly=G.TRENCH_ME, z=8, speed=1, phase=1, shooter=False)
+        tr.bats = e.lua.table_from([bat])
+        tr.nextBat = tr.nextCloud = 9999
+        G.Step(G, 0.5)
+        self.assertEqual(tr.scroll, 0)                                       # its walls stand still,
+        self.assertEqual(bat.lx, 30)                                         # the bats fly straight
+        self.assertAlmostEqual(bat.z, 7.5)                                   # (they still come)
+        e.update(0.02, 0.02)
+        self.assertTrue(G.deep.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_their_riders_come_big_and_small_from_the_second_round(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextThing, G.nextPickup = 9999, 9999, 9999, 9999
+        e.lua.execute("C_GamePad = nil")
+        G.random = lambda: 0.0
+        r = G.NewRider(G, None, 1)
+        self.assertIsNone(r.size)                                            # the first round: all alike
+        G.roundNo = 2
+        big = G.NewRider(G, None, 1)
+        self.assertEqual((big.size, big.hp, big.worth, big.shooter), (G.BIG_SIZE, G.BIG_HP, G.BIG_WORTH, True))
+        self.assertAlmostEqual(big.speed, G.RIDER_SPEED[1] * G.BIG_SPEED)    # big: slower, three nets, worth more
+        G.BIG = 0
+        small = G.NewRider(G, None, 1)
+        self.assertEqual(small.size, G.SMALL_SIZE)                           # small: quick
+        self.assertAlmostEqual(small.speed, G.RIDER_SPEED[1] * G.SMALL_SPEED)
+        self.assertIsNone(G.NewRider(G, "scourge", 1).size)                  # (the Scourge and the winds: as they are)
+        G.random = None
+        small.x, small.y, small.base, small.shooter = 200, 70, 70, False
+        G.riders = e.lua.table_from([small])
+        G.nets = e.lua.table_from([e.lua.table(x=200, y=70 + G.Hit() - 1, spin=0)])
+        G.Step(G, 0.001)
+        self.assertFalse(small.down)                                         # a small one is harder to hit
+        big.x, big.y, big.base, big.shooter = 200, 70, 70, False
+        G.riders = e.lua.table_from([big])
+        G.streak, gold = 0, G.gold
+        for i in range(3):
+            G.nets = e.lua.table_from([e.lua.table(x=big.x - 1, y=big.y + G.Hit() + 2, spin=0)])
+            G.Step(G, 0.001)
+            if i == 0:
+                e.update(0.02, 0.02)
+                self.assertAlmostEqual(G.riderTex[1].mount.width, G.RIDER * G.BIG_SIZE)   # drawn larger
+                self.assertAlmostEqual(G.riderTex[1].mount.vcolor[2], 0.7)          # (netted, still up)
+        self.assertTrue(big.down)                                            # and easier to hit; the third net
+        self.assertEqual(G.gold - gold, 1 + G.BIG_WORTH)                     # grounds it, for more
+        self.assertEqual(e.errors(), [])
+
+    def test_wind_elementals_dart_about_and_throw_two_gusts_twice(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextThing, G.nextPickup = 9999, 9999, 9999, 9999
+        e.lua.execute("C_GamePad = nil")
+        G.y, G.vy = 70, 0
+        w = G.NewRider(G, "wind", 1)
+        w.x, w.base, w.dart, w.shooter = 400, 70, 0.001, False
+        G.riders = e.lua.table_from([w])
+        G.Step(G, 0.01)
+        self.assertNotEqual(w.dartTo, 70)                                    # it darts off up or down,
+        G.Step(G, 0.1)
+        self.assertNotAlmostEqual(w.base, 70)
+        self.assertLessEqual(abs(w.base - 70), G.DART_SPEED * 0.11 * G.Speed(G) + 0.01)   # quickly, not at once
+        w.x, w.shooter, w.dart = G.MountX(G) + 140 + w.speed * G.WINDUP, True, 99
+        G.foes = e.lua.table()
+        G.Step(G, 0.01)
+        G.Step(G, G.WINDUP)
+        gusts = [f for f in G.foes.values() if f.kind == "gust"]
+        self.assertEqual(len(gusts), 2)                                      # two gusts a throw, one a little off
+        self.assertIsNotNone(w.again)
+        G.foes = e.lua.table()
+        G.Step(G, G.WIND_AGAIN + 0.01)
+        G.Step(G, G.WINDUP)
+        self.assertEqual(len([f for f in G.foes.values() if f.kind == "gust"]), 2)   # and it throws again
+        self.assertEqual(w.throws, 2)
+        self.assertIsNone(w.again)                                           # (twice, no more)
+        self.assertGreater(G.GUST_PUSH, 130)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_gunsmiths_upgrades_hidden_until_every_upgrade_is_full(self):
+        e = self.env(db="{ flightGold = 1000 }")
+        G = e.ns.FlightGame
+        self.play(e)
+        e.lua.execute("C_GamePad = nil")
+        first = G.pick
+        for _ in range(len(G.UPGRADES)):
+            G.Next(G)
+        self.assertEqual(G.pick, first)                                      # hidden: LB goes round the three
+        self.assertFalse(G.Open())
+        G.ups = e.lua.table(net=3, reload=3, harness=2)
+        G.Earn(G, 60)
+        G.pick = 3
+        self.assertTrue(G.Buy(G))                                            # the last one full:
+        self.assertTrue(G.Open())
+        self.assertTrue(e.db.flightGameMastery.open)
+        self.assertIn("gunsmith", plain(G.banner))
+        self.assertIn("savings", plain(G.word))
+        G.Next(G)
+        self.assertEqual(G.pick, 4)                                          # now LB goes on to the gunsmith's
+        e.update(G.INTRO + 0.2)
+        shop = plain(G.frame.lines[2].text)
+        self.assertIn("Weighted nets 1: each net counts 100% to 125%, 150 gold", shop)
+        self.assertIn("saved gold to spend", shop)                           # out of your savings
+        savings = G.Savings()
+        self.assertTrue(G.Buy(G))
+        self.assertEqual((G.Mastery("heavy"), G.Savings()), (1, savings - 150))
+        self.assertEqual(e.db.flightGameMastery.heavy, 1)                    # kept
+        self.assertAlmostEqual(G.Blow(), 1.25)
+        gun = e.lua.table(kind="zeppelin", gun="aimed", x=200, y=70, base=70, w=60, h=30, hp=3, full=3, shot=99,
+                          phase=0, drift=0)
+        G.things = e.lua.table_from([gun])
+        G.nets = e.lua.table_from([e.lua.table(x=199, y=70, spin=0)])
+        G.Step(G, 0.001)
+        self.assertAlmostEqual(gun.hp, 1.75)                                 # a net counts for more
+        G.pick = 5
+        self.assertTrue(G.Buy(G))
+        self.assertAlmostEqual(G.NetSpeed(), G.NET_SPEED * 1.15)             # Oiled barrel: faster nets
+        G.pick = 6
+        self.assertTrue(G.Buy(G))
+        G.Hurt(G, "net")
+        self.assertAlmostEqual(G.dazed, G.DAZED * 0.75)                      # Steady hands: fogged less long
+        e.db.flightGold = e.db.flightGoldSpent + 10
+        G.pick = 4
+        self.assertFalse(G.Buy(G))
+        self.assertIn("more saved flight gold", plain(G.word))               # dear
+        self.assertIn("gunsmith open (heavy 1, swift 1, steady 1)", G.Describe())
+        G.Stop(G, "landed")
+        e2 = self.env(db="{ flightGameMastery = { open = true, heavy = 9, swift = 'x' } }")
+        self.assertEqual((e2.db.flightGameMastery.heavy, e2.db.flightGameMastery.swift), (3, 0))   # (cleaned)
         self.assertEqual(e.errors(), [])
 
     def test_an_ambush_riders_rush_you_in_waves_some_charging(self):
@@ -26125,20 +26513,25 @@ class BagWindow(unittest.TestCase):
         self.assertEqual(empty[-16:], [(4, n) for n in range(1, 17)])    # then the quiver's
         self.assertEqual(e.errors(), [])
 
-    def test_quick_filters_go_round_with_the_shoulder_buttons(self):
+    def test_tabs_by_kind_go_round_with_the_shoulder_buttons_past_empty_ones(self):
         e = self.env()
         e.lua.execute("NEWITEMS['1:2'] = true")
         e.db.sell.junk[102] = True                                   # marked junk: sold
         e.db.sell.keep[103] = True                                   # marked to keep
         e.g.ToggleAllBags()
         B = e.ns.Bags
-        seen = {}
+        seen, order = {}, []
         for _ in range(len(B.FILTERS)):
-            seen[B.FILTERS[B.filter].key] = self.ids(e)
+            key = B.FILTERS[B.filter].key
+            if key in seen:
+                break
+            seen[key] = self.ids(e)
+            order.append(key)
             self.press(e, "PADRSHOULDER")
-        self.assertEqual(B.FILTERS[B.filter].key, "all")             # all the way round
+        self.assertEqual(order, ["all", "weapons", "consumable", "trade", "quest", "junk", "new", "sell", "keep"])
+        self.assertEqual(B.FILTERS[B.filter].key, "all")             # all the way round (no armour, no upgrades)
         self.assertEqual(seen["all"], [101, 102, 103, 104, 105])
-        self.assertEqual(seen["equipment"], [101])
+        self.assertEqual(seen["weapons"], [101])
         self.assertEqual(seen["consumable"], [102])
         self.assertEqual(seen["trade"], [103])
         self.assertEqual(seen["quest"], [104])
@@ -26147,10 +26540,129 @@ class BagWindow(unittest.TestCase):
         self.assertIn(102, seen["sell"])                             # the Market's verdicts
         self.assertIn(103, seen["keep"])
         self.assertNotIn(103, seen["sell"])
-        self.assertEqual(B.counts.equipment, 1)
+        self.assertEqual(B.counts.weapons, 1)
+        self.assertEqual(B.counts.armour, 0)
         self.press(e, "PADLSHOULDER")                                # LB from All: the last one
         self.assertEqual(B.FILTERS[B.filter].key, "keep")
         self.assertIn("Keep", plain(B.frame.filters.cur.text))
+        tabs = B.frame.filters.tabs
+        armour = [i for i, f in B.FILTERS.items() if f.key == "armour"][0]
+        self.assertFalse(tabs[armour].shown)                         # nothing in it: not offered
+        self.assertTrue(tabs[B.filter].shown and tabs[B.filter].line.shown)   # the chosen one, underlined
+        self.assertEqual(B.frame.filters.shown["last"], B.filter)    # as many as fit, the chosen one among them
+        self.assertFalse(tabs[1].shown)                              # (All: off the row's start, LB's way)
+        self.press(e, "PADRSHOULDER")
+        self.assertTrue(tabs[1].shown and tabs[1].line.shown)        # All again, at the start
+        self.assertEqual(e.errors(), [])
+
+    def test_the_dpad_goes_up_onto_the_tabs_and_along_them(self):
+        e = self.env()
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        self.press(e, "PADDUP")                                      # up from the top row: the tabs
+        self.assertEqual(B.zone, "tabs")
+        self.assertTrue(e.same(B.frame.sel.points[1][2], B.frame.filters.chosenTab))   # the ring on the chosen tab
+        self.assertIn("Tabs", plain(B.frame.legend.text))
+        self.press(e, "PADDRIGHT")                                   # right: the next tab, the d-pad stays there
+        self.assertEqual((B.FILTERS[B.filter].key, B.zone), ("weapons", "tabs"))
+        self.assertEqual(self.ids(e), [101])
+        self.press(e, "PADDRIGHT")
+        self.assertEqual(B.FILTERS[B.filter].key, "consumable")
+        self.press(e, "PADDLEFT")
+        self.assertEqual(B.FILTERS[B.filter].key, "weapons")
+        self.press(e, "PAD1")                                        # A: into the items
+        self.assertEqual((B.zone, B.index), ("grid", 1))
+        self.press(e, "PADDUP")
+        self.press(e, "PADDDOWN")                                    # down from the tabs: the items too
+        self.assertEqual(B.zone, "grid")
+        self.press(e, "PADDDOWN")
+        self.assertNotEqual(B.zone, "tabs")
+        self.assertEqual(e.errors(), [])
+
+    def test_a_bag_chosen_on_the_bag_row_lights_its_slots_and_dims_the_rest(self):
+        e = self.env()
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        for _ in range(8):                                           # down to the bag row
+            self.press(e, "PADDDOWN")
+        self.assertEqual(B.zone, "bags")
+        def alphas():
+            out = {}
+            for k, b in B.at.items():
+                out.setdefault(B.list[k].bag, set()).add(round(b.GetAlpha(b), 2))
+            return out
+        for _ in range(3):                                           # along to the fourth bag (its slots in sight)
+            self.press(e, "PADDRIGHT")
+        first = B.bagList[4].bag
+        a = alphas()
+        self.assertTrue(all(x >= B.FADED for x in a[first]))         # its slots bright (junk as faded as ever)
+        others = [bag for bag in a if bag != first]
+        self.assertTrue(others)
+        for bag in others:
+            self.assertTrue(all(x <= B.UNLIT for x in a[bag]))       # the others dim
+        self.press(e, "PADDRIGHT")                                   # the next bag: its slots lit now
+        second = B.bagList[5].bag
+        a = alphas()
+        self.assertTrue(all(x >= B.FADED for x in a[second]))
+        self.assertTrue(all(x <= B.UNLIT for x in a[first]))
+        self.press(e, "PADDUP")                                      # back to the items: all lit again
+        self.assertIsNone(B.litBag)
+        self.assertTrue(all(x >= B.FADED for v in alphas().values() for x in v))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_cursor_is_left_alone_and_its_popups_get_the_buttons(self):
+        e = self.env()
+        B = e.ns.Bags
+        ignored = e.mock.tm.ignored
+        e.g.ToggleAllBags()
+        self.assertIsNone(ignored[e.g.ContainerFrameCombinedBags])   # never told where not to go: that tainted
+        self.assertIsNone(ignored[B.frame])                          # the gamepad bar (2026-12-10)
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")
+        e.lua.execute('StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent); StaticPopup1:Show()')
+        e.update(0.2)                                                # a pop-up of the game's: A is its
+        self.assertIsNone(e.mock.overrides.PAD1)
+        self.assertIsNone(e.mock.overrides.PADDDOWN)
+        e.g.StaticPopup1.Hide(e.g.StaticPopup1)
+        e.update(0.2)
+        self.assertEqual(e.mock.overrides.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")
+        e.lua.execute('WorldMapFrame = WorldMapFrame or CreateFrame("Frame", "WorldMapFrame", UIParent); WorldMapFrame:Show()')
+        self.press(e, "PADDRIGHT")                                   # the windowed map is up: ours over it
+        self.assertEqual(B.frame.strata, "DIALOG")
+        e.g.WorldMapFrame.Hide(e.g.WorldMapFrame)
+        self.press(e, "PADDLEFT")
+        self.assertEqual(B.frame.strata, "HIGH")
+        e.g.ToggleAllBags()
+        self.assertIsNone(ignored[e.g.ContainerFrameCombinedBags])
+        self.assertEqual(e.errors(), [])
+
+    def test_armour_weapons_and_upgrades_with_the_green_arrow(self):
+        e = self.env()
+        e.mock.units.player["class"], e.mock.units.player.level = "PALADIN", 45
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        T = e.lua.table
+        e.mock["items"][110] = T(id=110, name="Worn Helm", quality=2, ilvl=30, price=1, loc="INVTYPE_HEAD", sub=4,
+                                 stats=T(ITEM_MOD_STRENGTH_SHORT=5), **{"class": 4})
+        e.mock.worn[1] = 110
+        e.mock.put(1, 5, T(id=111, name="Plate Helm", quality=2, ilvl=40, price=900, loc="INVTYPE_HEAD", sub=4,
+                           stats=T(ITEM_MOD_STRENGTH_SHORT=20), **{"class": 4}))
+        e.mock.put(1, 6, T(id=112, name="Chain Coif", quality=2, ilvl=40, price=900, loc="INVTYPE_HEAD", sub=3,
+                           stats=T(ITEM_MOD_STRENGTH_SHORT=30), **{"class": 4}))
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        armour = [i for i, f in B.FILTERS.items() if f.key == "armour"][0]
+        upgrade = [i for i, f in B.FILTERS.items() if f.key == "upgrade"][0]
+        B.ToFilter(B, armour)
+        self.assertEqual(self.ids(e), [111, 112])
+        B.ToFilter(B, upgrade)
+        self.assertEqual(self.ids(e), [111])                         # plate, better than yours; never the mail
+        B.ToFilter(B, 1)
+        up = lambda bag, slot: B.extra[e.g["ControllerCamHUD_Bag%d_%d" % (bag, slot)]].up.shown
+        self.assertTrue(up(1, 5))
+        self.assertFalse(up(1, 6))
+        self.assertFalse(up(0, 1))
+        e.cmd("upgradearrows off")                                   # the arrows off: the tab still finds them
+        B.Update(B)
+        self.assertFalse(up(1, 5))
         self.assertEqual(e.errors(), [])
 
     def test_x_uses_through_the_secure_item_button_and_a_picks_up(self):
@@ -26540,7 +27052,7 @@ class BagWindow(unittest.TestCase):
         self.assertTrue(B.open)
         self.assertEqual((B.view, B.list[1].id), ("bank", 301))      # this window is the bank,
         self.assertTrue(B.hasPad)
-        self.assertEqual(use.attrs.macrotext, "/use -1 1")           # X: into your bags
+        self.assertEqual(e.mock.overrides.PAD3, "CLICK ControllerCamHUD_BagKey_PAD3:LeftButton")   # X: into your bags
         legend = plain(B.frame.legend.text)
         self.assertIn("PAD3 To bags", legend)
         self.assertIn("PADLTRIGGER Bank   PADRTRIGGER Bags", legend)
@@ -26557,7 +27069,7 @@ class BagWindow(unittest.TestCase):
         self.assertIn("free", plain(beside.space.text))
         self.assertTrue(e.same(B.frame.legend.parent, B.frame.tab))  # the buttons' line in its own tab, below
         self.press(e, "PADDRIGHT")
-        self.game_press(e, use)
+        self.press(e, "PAD3")                                        # X: out of the bank (ours, saying which bank)
         self.assertEqual(list(e.mock.moved.values()), [302])
         e.mock.keysDown.PADRTRIGGER = True                           # RT: your bags
         e.update(0.05)
@@ -26681,7 +27193,7 @@ class BagWindow(unittest.TestCase):
         self.press(e, "PADBACK")
         self.assertEqual(B.view, "bank")
         self.assertEqual(self.ids(e), [301])
-        self.assertEqual(e.g.ControllerCamHUD_BagUse.attrs.macrotext, "/use -1 1")   # X: out of the bank
+        self.assertEqual(e.mock.overrides.PAD3, "CLICK ControllerCamHUD_BagKey_PAD3:LeftButton")   # X: out of the bank
         self.assertTrue(B.frame.title.text.startswith("Bank"))
         e.mock.openBank(False)
         e.mock.advance(0.1)
@@ -26689,7 +27201,31 @@ class BagWindow(unittest.TestCase):
         self.assertIsNone(e.mock.overrides.PADBACK)
         self.assertEqual(e.errors(), [])
 
-    def test_y_at_the_bank_deposits_and_withdraws_materials_by_kind(self):
+    def test_x_at_the_bank_moves_the_item_saying_which_bank(self):
+        e = self.env()
+        e.lua.execute("MOCK_BANK = {}; BankFrame = CreateFrame('Frame', 'BankFrame', UIParent)")
+        e.mock.bags[-1] = e.g.MOCK_BANK
+        e.lua.execute("Enum = Enum or {}; Enum.BankType = { Character = 0, Guild = 1, Account = 2 }")
+        seen = e.lua.eval("function() local t = {}; local was = C_Container.UseContainerItem; "
+                          "C_Container.UseContainerItem = function(...) t[#t + 1] = { ... }; return was(...) end; "
+                          "return t end")()
+        e.mock.openBank(True)
+        e.g.OpenAllBags()
+        B = e.ns.Bags
+        e.update(0.05)
+        if B.view == "bank":
+            self.press(e, "PADBACK")                                 # (to your bags)
+        B.index = 1
+        B.Bind(B)
+        self.assertEqual(e.mock.overrides.PAD3, "CLICK ControllerCamHUD_BagKey_PAD3:LeftButton")   # ours, not /use
+        item = B.list[1]
+        self.press(e, "PAD3")
+        self.assertIn(item.id, list(e.mock.moved.values()))
+        call = seen[len(seen)]
+        self.assertEqual((call[1], call[2], call[4]), (item.bag, item.slot, 0))   # told: your character's bank
+        self.assertEqual(e.errors(), [])
+
+    def test_y_at_the_bank_has_bulk_actions_with_quick_moves_and_materials_by_kind(self):
         e = self.env()
         e.lua.execute("MOCK_BANK = {}; BankFrame = CreateFrame('Frame', 'BankFrame', UIParent)")
         e.mock.bags[-1] = e.g.MOCK_BANK
@@ -26700,9 +27236,14 @@ class BagWindow(unittest.TestCase):
         B = e.ns.Bags
         e.update(0.05)
         self.press(e, "PAD4")
+        top = [c.text for c in B.menu.values()]
+        self.assertIn("Bulk actions  >", top)                        # one entry for all of them,
+        sort = [t for t in top if t.startswith("Sort ")][0]
+        self.assertLess(top.index("Bulk actions  >"), top.index(sort))     # before the rest of the place's
+        self.assertNotIn("Quick Deposit", top)
+        B.MenuChoose(B, top.index("Bulk actions  >") + 1)            # into it
         texts = [c.text for c in B.menu.values()]
-        self.assertIn("Quick Deposit", texts)
-        self.assertIn("Quick Withdraw", texts)
+        self.assertEqual(texts[:2], ["Quick Deposit", "Quick Withdraw"])
         self.assertIn("Withdraw materials  >", texts)
         i = texts.index("Withdraw materials  >") + 1
         B.MenuChoose(B, i)                                           # a list of its own, in the same menu
@@ -26786,8 +27327,7 @@ class BagWindow(unittest.TestCase):
         texts = [c.text for c in B.menu.values()]
         self.assertEqual(texts[:2], ["To bags", "Equip"])             # the move X does, and Equip by name
         self.assertEqual(B.menu[2].macro, "/equip Iron Helm")
-        self.assertEqual(o.PAD1, "CLICK ControllerCamHUD_BagUse:LeftButton")     # A on a secure row
-        self.assertEqual(e.g.ControllerCamHUD_BagUse.attrs.macrotext, "/use -1 1")
+        self.assertIsNone(B.menu[1].macro)                           # the move: ours, saying which bank
         self.press(e, "PADDDOWN")
         self.assertEqual(e.g.ControllerCamHUD_BagUse.attrs.macrotext, "/equip Iron Helm")
         i = [k for k, c in B.menu.items() if c.text.startswith("Buy a bank bag slot")][0]
@@ -28125,6 +28665,132 @@ class PlainSale(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+
+
+class BoundSale(unittest.TestCase):
+    """Bound gear no spec of yours can use (a dungeon's mail once you wear plate) is offered to a vendor, saying why;
+    anything you could feasibly use, or that the auction house could take, stays."""
+
+    def env(self, cls="PALADIN", level=45, known=(750, 8737, 9077, 9078, 196, 197, 198, 199, 200, 201, 202)):
+        e = Env(db="{ v = 5 }")
+        e.mock.units.player["class"], e.mock.units.player.level = cls, level
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        e.lua.eval("""function(known)
+            KNOWN = {}
+            for _, id in ipairs(known) do KNOWN[id] = true end
+            IsPlayerSpell = function(id) return KNOWN[id] or false end
+            NAMES = { [2] = { [15] = "Daggers", [6] = "Polearms" }, [4] = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" } }
+            GetItemSubClassInfo = function(c, s) return NAMES[c] and NAMES[c][s] end
+            UNIQUE = {}
+            C_TooltipInfo.GetItemByID = function(id)
+                return { lines = { { leftText = UNIQUE[id] and "Unique" or "Binds when picked up" } } }
+            end
+        end""")(e.lua.table_from(list(known)))
+        T = e.lua.table
+
+        def gear(iid, name, loc, sub, slot=None, cls_=4, quality=3, bound=True, bind=1, inSet=False, **stats):
+            it = T(id=iid, name=name, quality=quality, ilvl=40, price=900, stack=1, loc=loc, sub=sub, bind=bind,
+                   bound=bound, inSet=inSet, stats=T(**stats), **{"class": cls_})
+            if slot:
+                e.mock.put(0, slot, it)
+            else:
+                e.mock["items"][iid] = it
+        self.gear = gear
+        gear(1100, "Worn Plate Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1105, "Worn Plate Legs", "INVTYPE_LEGS", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        e.mock.worn[1], e.mock.worn[7] = 1100, 1105
+        gear(1201, "Scarlet Chain Leggings", "INVTYPE_LEGS", 3, 1, ITEM_MOD_STRENGTH_SHORT=12)
+        gear(1202, "Unbound Chain Leggings", "INVTYPE_LEGS", 3, 2, bound=False, bind=2, ITEM_MOD_STRENGTH_SHORT=12)
+        gear(1203, "Bound Dagger", "INVTYPE_WEAPON", 15, 3, cls_=2, ITEM_MOD_AGILITY_SHORT=8)
+        gear(1204, "Bound Plate Legs", "INVTYPE_LEGS", 4, 4, ITEM_MOD_STRENGTH_SHORT=20)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        e.update(0.5)
+        return e
+
+    def why(self, e, iid):
+        return e.ns.Vendor.BoundSale(iid, None, True)
+
+    def test_mail_once_you_wear_plate_and_a_weapon_your_class_cannot_use(self):
+        e = self.env()
+        self.assertEqual(self.why(e, 1201), "Mail: you wear plate now")
+        self.assertEqual(self.why(e, 1203), "Daggers: your class can't use it")
+        self.assertIsNone(self.why(e, 1204))                         # plate, and better than yours: an upgrade
+        self.assertIsNone(e.ns.Vendor.BoundSale(1202, None, False))  # not bound: the auction house can take it
+        verdict, _, want = e.ns.Market.Verdict(1201, True)
+        self.assertEqual((verdict, want.why, want.unusable), ("vendor", "Mail: you wear plate now", True))
+        self.assertEqual(e.errors(), [])
+
+    def test_kept_below_forty_and_until_the_game_says_you_know_plate(self):
+        e = self.env(level=35, known=(8737, 9077, 9078))
+        self.assertIsNone(self.why(e, 1201))                         # a paladin of 35 still wears mail
+        e = self.env(level=45, known=(8737, 9077, 9078))
+        self.assertIsNone(self.why(e, 1201))                         # 45, but plate not learnt yet: mail stays
+        e = self.env(level=45, known=(750, 8737, 9077, 9078, 1180))
+        self.assertIsNone(self.why(e, 1203))                         # the game says you know daggers: kept
+        self.assertEqual(e.errors(), [])
+
+    def test_a_main_stat_no_spec_of_your_class_uses(self):
+        e = self.env(cls="WARRIOR")
+        T = e.lua.table
+        self.gear(1210, "Band A", "INVTYPE_FINGER", 0, None, ITEM_MOD_STRENGTH_SHORT=5)
+        self.gear(1211, "Band B", "INVTYPE_FINGER", 0, None, ITEM_MOD_STRENGTH_SHORT=5)
+        e.mock.worn[11], e.mock.worn[12] = 1210, 1211
+        self.gear(1212, "Band of the Magus", "INVTYPE_FINGER", 0, 5, ITEM_MOD_INTELLECT_SHORT=10)
+        self.gear(1213, "Band of Wits", "INVTYPE_FINGER", 0, 6, ITEM_MOD_INTELLECT_SHORT=4, ITEM_MOD_STAMINA_SHORT=12)
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        self.assertEqual(self.why(e, 1212), "Intellect: no spec of yours uses it")
+        self.assertIsNone(self.why(e, 1213))                         # its stamina beats your rings: could be yours
+        e = self.env(cls="PALADIN")
+        self.gear(1212, "Band of the Magus", "INVTYPE_FINGER", 0, 5, ITEM_MOD_INTELLECT_SHORT=10)
+        self.assertIsNone(self.why(e, 1212))                         # a Holy paladin lives on intellect
+        self.assertEqual(e.errors(), [])
+
+    def test_never_unique_marked_in_a_set_or_a_look_not_collected(self):
+        e = self.env()
+        e.lua.execute("UNIQUE[1201] = true")
+        self.assertIsNone(self.why(e, 1201))                         # unique: yours to keep
+        e.lua.execute("UNIQUE[1201] = nil")
+        e.db.sell.keep[1201] = True
+        self.assertIsNone(self.why(e, 1201))                         # marked to keep
+        e.db.sell.keep[1201] = None
+        self.assertIsNone(e.ns.Vendor.BoundSale(1201, None, True, 3, True))   # in an equipment set
+        self.gear(51205, "Chain Boots", "INVTYPE_FEET", 3, 7, ITEM_MOD_STRENGTH_SHORT=3)
+        source = e.mock.tmItem(3, 9, 1205, "Chain Boots", False)
+        self.assertIsNone(self.why(e, 51205))                        # a look you have not collected
+        source.isCollected = True
+        self.assertEqual(self.why(e, 51205), "Mail: you wear plate now")
+        self.gear(1206, "Mail Cosmetic", "INVTYPE_CHEST", 5, None)
+        self.assertIsNone(self.why(e, 1206))                         # a cosmetic
+        self.assertEqual(e.errors(), [])
+
+    def test_the_sale_says_why_and_any_item_can_be_taken_off_the_list(self):
+        e = self.env()
+        V, D = e.ns.Vendor, e.ns.Dialog
+        e.mock.openMerchant(True)
+        items, _ = V.Collect(V, "rules")
+        self.assertEqual(sorted((i.id, i.why) for i in items.values()),
+                         [(1201, "Mail: you wear plate now"), (1203, "Daggers: your class can't use it")])
+        e.ns.Market.HasData = e.lua.eval("function() return true end")
+        V.ConfirmAdvised(V)
+        self.assertEqual(D.visible.which, "CCHUD_SELL_CONFIRM")
+        self.assertIn("Sell 2 items?", D.visible.text)
+        self.assertIn("Scarlet Chain Leggings", D.visible.text)
+        self.assertIn("Mail: you wear plate now", D.visible.text)   # each says why
+        self.assertEqual(e.mock.overrides.PADDDOWN, "CLICK ControllerCamHUD_Key_AskRows_PADDDOWN:LeftButton")
+        self.assertIn("Keep it", plain(D.frame.buttons[3].text.text))
+        e.g.ControllerCamHUD_Key_Ask_PAD3.scripts.OnClick()          # X: the first row off the list
+        self.assertFalse(D.visible.rows[1].on)
+        self.assertIn("Sell 1 items?", D.visible.text)
+        self.assertIn("Sell it", plain(D.frame.buttons[3].text.text))
+        e.g.ControllerCamHUD_Key_AskRows_PADDDOWN.scripts.OnClick()  # down: the next row
+        self.assertEqual(D.visible.at, 2)
+        first = D.visible.rows[1]["items"][1].id
+        e.g.ControllerCamHUD_Key_Ask_PAD1.scripts.OnClick()          # A: sell what is still on the list
+        e.mock.advance(2)
+        self.assertEqual(len(e.mock.sold), 1)
+        self.assertNotIn(first, list(e.mock.sold.values()))
+        self.assertIsNone(e.mock.overrides.PADDDOWN)                 # the d-pad is yours again
+        self.assertEqual(e.errors(), [])
 
 
 class QuestItems(SellWhenUnsure, unittest.TestCase):
@@ -29673,6 +30339,67 @@ class SlotMarks(unittest.TestCase):
         self.assertIn("ContainerFrameCombinedBags.UpdateItems", rows)
 
 
+
+class UpgradeArrows(unittest.TestCase):
+    """A green arrow on gear clearly better than what you wear in its slot, for the spec you have on: on the game's
+    own bag slots (SlotMarks.lua) and in the HUD's bag window (Vendor.lua's V.UpgradeMark)."""
+
+    def env(self):
+        e = SlotMarks.env(SlotMarks())
+        e.mock.units.player["class"], e.mock.units.player.level = "PALADIN", 45
+        e.lua.eval(AdviceRule.STATS)(e.mock)
+        T = e.lua.table
+
+        def gear(iid, name, loc, sub, slot=None, req=None, **stats):
+            it = T(id=iid, name=name, quality=2, ilvl=40, price=900, loc=loc, sub=sub, req=req, stats=T(**stats),
+                   **{"class": 4})
+            if slot:
+                e.mock.put(0, slot, it)
+            else:
+                e.mock["items"][iid] = it
+        self.gear = gear
+        gear(1300, "Worn Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1301, "Strong Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=10)
+        gear(1302, "Weak Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=2)
+        e.mock.worn[1], e.mock.worn[11], e.mock.worn[12] = 1300, 1301, 1302
+        e.mock.fire("PLAYER_EQUIPMENT_CHANGED")
+        return e
+
+    def test_better_than_what_you_wear_for_your_spec_and_yours_to_put_on(self):
+        e = self.env()
+        V = e.ns.Vendor
+        self.gear(1310, "Plate Helm", "INVTYPE_HEAD", 4, ITEM_MOD_STRENGTH_SHORT=20)
+        self.gear(1311, "Chain Coif", "INVTYPE_HEAD", 3, ITEM_MOD_STRENGTH_SHORT=40)
+        self.gear(1312, "Helm of Later", "INVTYPE_HEAD", 4, req=50, ITEM_MOD_STRENGTH_SHORT=40)
+        self.gear(1313, "Middling Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=6)
+        self.gear(1314, "Poor Band", "INVTYPE_FINGER", 0, ITEM_MOD_STRENGTH_SHORT=1)
+        self.assertTrue(V.UpgradeMark(1310))
+        self.assertFalse(V.UpgradeMark(1311))                        # mail at 45: not for a paladin now
+        self.assertFalse(V.UpgradeMark(1312))                        # level 50 to wear: not yet
+        self.assertTrue(V.UpgradeMark(1313))                         # better than the weaker of your two rings
+        self.assertFalse(V.UpgradeMark(1314))
+        e.mock.worn[1] = 1310                                        # put on: what it beats changes with it
+        e.mock.advance(0.1)
+        self.assertFalse(V.UpgradeMark(1310))
+        self.assertEqual(e.errors(), [])
+
+    def test_an_arrow_on_the_games_own_slot(self):
+        e = self.env()
+        self.gear(1310, "Plate Helm", "INVTYPE_HEAD", 4, 6, ITEM_MOD_STRENGTH_SHORT=20)
+        e.mock.fire("BAG_UPDATE_DELAYED")
+        e.update(0.1)
+        S = e.ns.SlotMarks
+        mark = S.marks[e.g.ContainerFrameCombinedBags.slots[6]]
+        self.assertTrue(e.db.upgradeArrows)                          # on by default
+        self.assertTrue(mark.up.shown)
+        self.assertTrue(mark.upgrade)
+        self.assertFalse(S.marks[e.g.ContainerFrameCombinedBags.slots[2]].up.shown)   # the axe: no arrow
+        self.assertIsNone(rawget_lua(e, e.g.ContainerFrameCombinedBags.slots[6], "up"))   # (nothing of ours on the game's button)
+        e.cmd("upgradearrows off")
+        e.update(0.1)
+        self.assertFalse(mark.up.shown)
+        self.assertEqual(e.errors(), [])
+
 class BagProbe(unittest.TestCase):
     """/cchud bagprobe: what the game's own bags, bank and menus are here (read only), kept for the next reload."""
 
@@ -30723,6 +31450,9 @@ class Narrative(unittest.TestCase):
         self.assertIn("every fish this water has", N.FishWords(T(caught=4, away=0, bait=300, known=1, whole=True)))
         self.assertEqual(N.FishWords(T(caught=4, away=0, bait=300, unknown=2, known=1)),
                          "Fish here I haven't landed yet: 2. Keep casting.")
+        self.assertEqual(N.FishWords(T(caught=4, away=0, bait=300, unknown=2, known=1, guide="PAD4")),   # until looked at:
+                         "Every catch goes in my Field Guide, with its weight and its stars. "   # where they are kept
+                         "PAD4 opens it between casts.")
         self.assertIn("Kinds landed: 7.", N.JournalWords(7))
         e.lua.execute("function GetXPExhaustion() return 4200 end; function GetMaxPlayerLevel() return 60 end")
         self.assertEqual(N.CampWords(), "Rested by the fire: the next 4200 experience from kills comes double.")
@@ -33236,7 +33966,8 @@ class FieldGuide(unittest.TestCase):
         for _ in range(5):                                           # down the tabs: Journal, Bestiary, Fauna,
             self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Flora, and Fish
         self.assertEqual(W.page, "fishing")
-        self.assertEqual(f.summary.text, "Fishing 100")
+        self.assertEqual(plain(f.summary.text).split("     ")[:2], ["Every fish", "Fishing 100"])   # (the fish
+        self.assertIn("kinds landed", f.summary.text)                # journal's page: FishJournal.lua)
         shown = [r.name.text for r in W.rows.values() if r.shown]
         self.assertEqual(shown[:3], ["Firefin Snapper", "Oily Blackmouth", "Raw Brilliant Smallfish"])
         self.assertIn("5s", plain(W.rows[2].sub.text))
@@ -33337,6 +34068,53 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(f.letters.text, "")
         self.assertEqual(e.errors(), [])
 
+    def test_a_long_entry_is_drawn_smaller_and_then_cut_by_whole_lines(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.lua.execute("""
+            local ns = ControllerCamHUD.ns
+            LINE = 1                                              -- how tall a line of the entry is drawn
+            ns.FishJournal.Source.Detail = function(row)
+                return { name = row.name, icon = row.icon, facts = "facts", lore = "l1\\nl2\\nl3\\nl4\\nl5\\nl6" }
+            end""")
+        e.cmd("guide")
+        W.Page(W, "fishing")
+        f = W.frame
+        e.lua.execute("""
+            local f = ControllerCamHUD.ns.GuideWindow.frame
+            BASE = f.lore.fontSize                                -- (its size in full, at the text size set)
+            f.facts.GetStringHeight = function(self) return 100 * self.fontSize / BASE end
+            f.lore.GetStringHeight = function(self)
+                local _, n = (self.text or ""):gsub("\\n", "")
+                return (n + 1) * LINE * self.fontSize / BASE
+            end""")
+        room = W.tall - W.topY - 134                                 # the entry's room on the page
+        tall = lambda share: e.lua.execute("LINE = %f" % ((room * share - 100) / 6))   # (six lines and the facts)
+        tall(0.9)
+        W.Refresh(W)
+        base = e.g.BASE
+        self.assertEqual((W.fit, W.cut, f.lore.fontSize), (1, False, base))  # it fits: full size, all of it
+        tall(1.05)                                                   # a little too long: drawn a little smaller
+        W.Refresh(W)
+        self.assertEqual((W.fit, W.cut), (0.92, False))
+        self.assertAlmostEqual(f.lore.fontSize, base * 0.92)
+        self.assertAlmostEqual(f.facts.fontSize, base * 0.92)        # (all of the entry, not its last part only)
+        self.assertEqual(f.lore.text.count("l"), 6)
+        tall(2)                                                      # far too long: as small as it goes, then its
+        W.Refresh(W)                                                 # last lines left off, whole lines only
+        self.assertEqual((W.fit, W.cut), (0.85, True))
+        lines = plain(f.lore.text).split("\n")
+        self.assertEqual(lines[-1], "...")                           # with a mark that there was more
+        self.assertEqual(lines[:-1], ["l1", "l2", "l3", "l4", "l5", "l6"][:len(lines) - 1])
+        self.assertTrue(2 <= len(lines) < 6)
+        line = e.g.LINE * 0.85
+        self.assertLessEqual(85 + len(lines) * line, room)           # what is left fits
+        self.assertGreater(85 + (len(lines) + 1) * line, room)       # and no more was taken than had to be
+        tall(0.9)                                                    # a short one again: back to full size
+        W.Pad(W, "PADDDOWN")
+        self.assertEqual((W.fit, W.cut, f.lore.fontSize, f.lore.text.count("l")), (1, False, base, 6))
+        self.assertEqual(e.errors(), [])
+
     def test_a_window_over_most_of_the_screen_or_all_of_it_larger(self):
         e = self.env()
         W = e.ns.GuideWindow
@@ -33346,11 +34124,27 @@ class FieldGuide(unittest.TestCase):
         self.assertFalse(W.full)
         self.assertEqual((f.width, f.height, f.scale, f.page.scale), (960, 614, 1, 1))   # 80% of the screen's height
         self.assertEqual(f.strata, "FULLSCREEN_DIALOG")
-        self.assertEqual(W.shown, 11)                                 # as many rows as the page is tall for
+        self.assertEqual(W.shown, 10)                                 # as many rows as the page is tall for
+        e.lua.execute("""                                           -- (names as wide as their letters, as drawn)
+            for _, t in pairs(ControllerCamHUD.ns.GuideWindow.tabs) do
+                t.name.GetStringWidth = function(self) return #(self.text or "") * 6 end
+            end
+            ControllerCamHUD.ns.GuideWindow:Layout()""")
+        tabs = [W.tabs[p] for p in W.PAGES.values()]                 # the pages' tabs: a row across the top,
+        self.assertEqual(len({t.points[1][5] for t in tabs}), 1)     # under the rule, each beside the last
+        self.assertEqual(tabs[0].points[1][5], -(W.ruleY + W.TABS_TOP))
+        xs = [t.points[1][4] for t in tabs]
+        self.assertEqual(xs, sorted(xs))
+        self.assertEqual(xs[0], W.TABS_X)
+        self.assertTrue(all(t.name.shown for t in tabs))             # every page named, where they fit
+        self.assertFalse(W.tabIcons)
+        self.assertLessEqual(W.tabsEnd, W.wide - W.TABS_X)
+        self.assertLessEqual(W.rows[1].points[1][5], tabs[0].points[1][5] - W.TAB_TALL)   # and the list under them
+        self.assertEqual(W.rows[1].points[1][4], W.TABS_X + 4)       # (from the page's left edge)
         e.lua.execute("UIParent.GetWidth = function() return 1600 end UIParent.GetHeight = function() return 900 end")
         e.cmd("guidesize 100")
         self.assertEqual((f.width, f.height), (1184, 720))           # about three quarters of a wide screen
-        self.assertEqual(W.rows[1].width, 400)                       # beside the tabs
+        self.assertEqual(W.rows[1].width, 400)                       # under the tabs
         e.lua.execute("UIParent.GetWidth = nil UIParent.GetHeight = function() return 768 end")
         self.assertIn("on", e.cmd("guidefull on"))
         self.assertTrue(W.full)
@@ -33358,15 +34152,22 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(f.page.scale, 1.6)                          # everything on the page drawn larger
         self.assertAlmostEqual(f.page.width, 976 / 1.6, 3)
         self.assertAlmostEqual(f.page.height, 728 / 1.6, 3)
-        self.assertEqual(W.shown, 7)
+        self.assertEqual(W.shown, 6)
         self.assertTrue(f.shown)                                     # changed while open: it stays open
+        self.assertTrue(W.tabIcons)                                  # too narrow for every name: only the chosen
+        named = [p for p in W.PAGES.values() if W.tabs[p].name.shown]   # page keeps its name, the rest are icons
+        self.assertEqual(named, [W.page])
+        W.Pad(W, "PADRSHOULDER")                                     # the shoulder buttons go along the row
+        self.assertEqual([p for p in W.PAGES.values() if W.tabs[p].name.shown], ["bestiary"])
+        self.assertLessEqual(W.tabsEnd, W.wide - W.TABS_X)
+        W.Pad(W, "PADLSHOULDER")
         e.cmd("guidetext 100")                                       # yours to set: as small as the window's
-        self.assertEqual((f.page.scale, W.shown), (1, 14))
+        self.assertEqual((f.page.scale, W.shown), (1, 13))
         self.assertGreater(W.ruleY, W.RULE_Y)                         # (the title's room, as large as its words)
         self.assertLessEqual(f.page.width, W.MOST_WIDE)              # a wide screen: the page stays a page
         e.cmd("guidetext 900")
         self.assertEqual(e.db.guideFullText, 2.4)
-        self.assertLessEqual(W.tabsEnd, W.tall - 22)                 # the last tab clear of the hints at the foot
+        self.assertLessEqual(W.tabsEnd, W.wide - W.TABS_X)           # the last tab inside the page
         e.cmd("guidefull off")
         self.assertEqual(f.page.scale, 1)                            # the window keeps its own size of text
         e.cmd("guidesize 150")
@@ -35653,7 +36454,7 @@ class DungeonMaps(unittest.TestCase):
         WorldMapFrame.mapID = 1429
         WorldMapFrame.GetMapID = function(self) return self.mapID end
         mock.setMap = 0
-        WorldMapFrame.SetMapID = function(self) mock.setMap = mock.setMap + 1 end
+        WorldMapFrame.SetMapID = function(self, id) mock.setMap = mock.setMap + 1; self.mapID = id end
         mock.maps = { [947] = { mapType = 1, name = "Azeroth" },
                       [1414] = { mapType = 2, name = "Kalimdor", parentMapID = 947 },
                       [1415] = { mapType = 2, name = "Eastern Kingdoms", parentMapID = 947 },
@@ -35756,7 +36557,8 @@ class DungeonMaps(unittest.TestCase):
             # The tests below set the rows they need; the shipped table is checked in DungeonQuestData and
             # test_the_shipped_quest_table_fills_the_log.
             e.lua.execute("for k in pairs(ControllerCamHUD.ns.DungeonMapData.QUESTS) do "
-                          "ControllerCamHUD.ns.DungeonMapData.QUESTS[k] = nil end")
+                          "ControllerCamHUD.ns.DungeonMapData.QUESTS[k] = nil end "
+                          "ControllerCamHUD.ns.DungeonMapData.BOSSES = {}")      # (and the bosses')
         return e
 
     def enter(self, e, iid, name="A dungeon", subzone=""):
@@ -35858,7 +36660,9 @@ class DungeonMaps(unittest.TestCase):
         # the game's map is never touched: its picture stays shown, its map never switched
         self.assertTrue(box.Child.shown)
         self.assertEqual(e.mock.setMap, 0)
-        M.view.back.scripts.OnClick(M.view.back)                                  # back a level: the list
+        M.view.back.scripts.OnClick(M.view.back)                                  # back a level: its zone,
+        self.assertTrue(M.ZoneShown())
+        M.view.back.scripts.OnClick(M.view.back)                                  # then the list
         self.assertTrue(M.Shown())
         self.assertEqual(M.mode, "list")
         self.assertTrue(e.same(M.view.points[1][2], box))                        # over the map's picture again,
@@ -35887,11 +36691,14 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(ov.PAD2, "CLICK ControllerCamHUD_Key_DungeonMaps_PAD2:LeftButton")   # B is ours
         self.assertEqual(ov.PADDDOWN, "CLICK ControllerCamHUD_Key_DungeonMaps_PADDDOWN:LeftButton")   # the d-pad too
         M.view.scripts.OnMouseUp(M.view, "RightButton")                          # right-click: back a level
+        self.assertTrue(M.ZoneShown())                                            # (inside: its zone first)
+        self.key(e, "PAD2")
         self.assertEqual(M.mode, "list")
-        self.key(e, "PAD2")                                                       # B: back to the world map
-        self.assertFalse(M.Shown())
+        self.key(e, "PAD2")
+        self.assertFalse(M.Shown())                                               # B: back to the world map
         self.assertIsNone(ov.PAD2)                                                # and B is the game's again
-        self.assertEqual(e.mock.setMap, 0)                                        # the map is never switched by us
+        self.assertEqual(e.mock.setMap, 0)                                        # (the game's map never moved by
+                                                                                  # us: that tainted its pad bar)
         self.key(e, "PADLSHOULDER", "DungeonMapsOpen")
         self.assertEqual(M.mode, "dungeon")
         e.g.WorldMapFrame.mapID = 1414                                            # its path took it to the continent
@@ -36049,6 +36856,7 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(False)                                                     # whatever its levels
         e.mock.openMap(True)
         M.Open("test")
+        M.BackOut("test")                                                         # (its zone, then the list)
         M.BackOut("test")
         self.assertEqual([k for _, k in self.menu(e)], ["wc"])
         self.assertEqual(e.errors(), [])
@@ -36163,6 +36971,22 @@ class DungeonMaps(unittest.TestCase):
                         " [97003] = { map = 1420, x = 0.1, y = 0.2, npc = 'New Keeper' }, Worse = true } }")
         self.assertEqual(sorted(str(k) for k in e.db.dungeonGivers.keys()), ["97003", "Gorm"])
         self.assertEqual(e.db.dungeonGivers.Gorm.at, "Brill")
+        self.assertEqual(e.errors(), [])
+
+    def test_over_a_windowed_map_ours_is_drawn_above_its_quest_log(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        box = e.g.WorldMapFrame.ScrollContainer
+        e.lua.execute("WorldMapFrame.ScrollContainer:SetFrameStrata('MEDIUM')")
+        strata = lambda: M.view.GetFrameStrata(M.view)
+        self.enter(e, 43, "Wailing Caverns")
+        e.mock.openMap(True)                                        # the Map & Quest Log, a window: its quest log is
+        self.assertTrue(M.Shown())                                  # on HIGH, and ours still opens, on HIGH too
+        self.assertEqual(strata(), "HIGH")
+        e.mock.openMap(False)
+        box.height = 700                                            # the map full: ours on its picture's own layer
+        e.mock.openMap(True)
+        self.assertEqual(strata(), "MEDIUM")
         self.assertEqual(e.errors(), [])
 
     def test_a_second_press_on_the_quest_shown_takes_its_pin_off_the_map(self):
@@ -36284,7 +37108,8 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual([t.texture for t in M.view.tiles.values()][:2], [449591, 449595])   # the game's own tiles
         self.assertFalse(M.view.halves[1].shown)
         self.assertEqual(M.view.credit.text, "")
-        M.view.scripts.OnMouseUp(M.view, "RightButton")                          # back: its zone's list
+        M.view.scripts.OnMouseUp(M.view, "RightButton")                          # back: its zone, then its
+        M.view.scripts.OnMouseUp(M.view, "RightButton")                          # zone's list
         self.assertEqual(self.menu(e), [("dungeon", "dm")])
         self.assertEqual(M.list.head.text, "Westfall")
         M.view.scripts.OnMouseUp(M.view, "RightButton")
@@ -36405,6 +37230,159 @@ class DungeonMaps(unittest.TestCase):
         self.assertIn("ways in found 1, icons true", M.Describe())
         self.assertEqual(e.errors(), [])
 
+    def test_the_bosses_are_numbered_on_the_map_and_the_one_picked_is_lit(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            UnitFactionGroup = function() return "Horde" end
+            C_Item.GetItemNameByID = function(id) if id == 5404 then return "Serpent's Shoulders" end end
+            ControllerCamHUD.ns.DungeonMapData.BOSSES = { sm = {
+                { name = "Interrogator Vishas", floor = 1, x = 0.3, y = 0.4 },
+                { name = "Bloodmage Thalnos", floor = 1, x = 0.8, y = 0.2 },
+                { name = "Houndmaster Loksey", floor = 2, x = 0.5, y = 0.5 },
+                { name = "Arcanist Doan", floor = 3 },                              -- listed, not marked
+                { name = "Only Alliance", side = "Alliance", x = 0.1, y = 0.1 },
+            } }""")
+        e.mock.openMap(True)
+        self.enter(e, 189, "Scarlet Monastery")
+        e.mock.fire("ENCOUNTER_END", 444, "Bloodmage Thalnos", 1, 5, 1)
+        e.mock.fire("ENCOUNTER_END", 999, "A Boss Not Listed", 1, 5, 1)         # yours, the table's not: after it
+        self.leave(e)
+        M.Show("sm", 1, "test")
+        self.sized(e)
+        M.Draw()
+        self.assertEqual(self.bosses(e), ["Interrogator Vishas", "Bloodmage Thalnos", "Houndmaster Loksey",
+                                          "Arcanist Doan", "A Boss Not Listed"])
+        rows = {b.key: b for b in M.view.side.bosses.values() if b.shown}
+        self.assertEqual([rows[k].num.text for k in ("Interrogator Vishas", "Arcanist Doan")], ["1", "4"])
+        self.assertTrue(rows["Bloodmage Thalnos"].tick.shown)                     # defeated: ticked
+        self.assertFalse(rows["Interrogator Vishas"].tick.shown)
+        marks = [m for m in M.view.bossMarks.values() if m.shown]                 # this floor's two, numbered
+        self.assertEqual(sorted(m.num.text for m in marks), ["1", "2"])
+        vishas = next(m for m in marks if m.num.text == "1")
+        point = self.last(vishas)
+        self.assertEqual((point[1], point[3]), ("CENTER", "TOPLEFT"))
+        gap = max(M.view.art.width * M.SKULL, 10) + M.MARK_SIZE / 2
+        self.assertAlmostEqual(point[4], 0.3 * M.view.art.width + gap)          # beside the map's skull
+        self.assertAlmostEqual(point[5], -0.4 * M.view.art.height)
+        thalnos_at = self.last(next(m for m in marks if m.num.text == "2"))
+        self.assertAlmostEqual(thalnos_at[4], 0.8 * M.view.art.width - gap)     # far right: on its left
+        rows["Interrogator Vishas"].scripts.OnEnter(rows["Interrogator Vishas"])  # picked: its mark lit, the
+        thalnos = next(m for m in marks if m.num.text == "2")                     # others dimmed, its name by it
+        self.assertEqual((vishas.width, vishas.glow.shown, vishas.alpha), (M.MARK_LIT, True, 1))
+        self.assertEqual((thalnos.width, thalnos.glow.shown, thalnos.alpha), (M.MARK_SIZE, False, M.MARK_DIM))
+        self.assertEqual(M.view.bossName.text, "Interrogator Vishas")
+        self.assertEqual(self.detail(e), ["Not defeated yet", "On " + M.FloorName(e.ns.DungeonMapData.byKey.sm, 1),
+                                          "Nothing seen to drop yet"])
+        e.lua.execute("""ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
+            if name == "Bloodmage Thalnos" then return { { id = 5404, count = 3 }, { id = 7777, count = 1 } }, 4 end
+        end }""")
+        M.Draw()
+        rows = {b.key: b for b in M.view.side.bosses.values() if b.shown}
+        rows["Bloodmage Thalnos"].scripts.OnEnter(rows["Bloodmage Thalnos"])
+        lines = self.detail(e)
+        self.assertEqual(lines[:2], ["Defeated: 1", "On " + M.FloorName(e.ns.DungeonMapData.byKey.sm, 1)])
+        self.assertIn("Drops", lines)
+        self.assertTrue(any("Serpent's Shoulders" in l and "3" in l for l in lines))   # by name, and how often
+        self.assertTrue(any("Item 7777" in l for l in lines))                     # (not known to the game yet)
+        icons = [i for i in M.view.side.loot.values() if i.shown]
+        self.assertEqual({i.at for i in icons}, {rows["Bloodmage Thalnos"].at})   # on its own line
+        loksey = rows["Houndmaster Loksey"]                                       # on another floor: A turns there
+        loksey.scripts.OnEnter(loksey)
+        self.assertIn("Show on the map", M.view.detail.act.text)
+        loksey.scripts.OnClick(loksey)
+        self.assertEqual(M.floor, 2)
+        marks = [m for m in M.view.bossMarks.values() if m.shown]
+        self.assertEqual([(m.num.text, m.glow.shown) for m in marks], [("3", True)])
+        doan = next(b for b in M.view.side.bosses.values() if b.shown and b.key == "Arcanist Doan")
+        doan.scripts.OnEnter(doan)
+        self.assertIn("Not marked on the map yet", self.detail(e))
+        self.assertEqual(e.errors(), [])
+
+    def test_bosses_of_one_spot_sit_side_by_side_and_one_fought_with_another_is_ticked_with_it(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            ControllerCamHUD.ns.DungeonMapData.BOSSES = { zf = {
+                { name = "Chief Ukorz Sandscalp", id = 600, x = 0.44, y = 0.17 },
+                { name = "Ruuzlu", with = "Chief Ukorz Sandscalp", x = 0.44, y = 0.17 },
+                { name = "Sergeant Bly", quiet = true, x = 0.42, y = 0.33 },
+            } }""")
+        e.mock.openMap(True)
+        self.enter(e, 209, "Zul'Farrak")
+        e.mock.fire("ENCOUNTER_END", 600, "Chief Ukorz Sandscalp", 1, 5, 1)
+        self.leave(e)
+        M.Show("zf", 1, "test")
+        self.sized(e)
+        M.Draw()
+        marks = {m.num.text: self.last(m) for m in M.view.bossMarks.values() if m.shown}
+        self.assertAlmostEqual(marks["2"][4] - marks["1"][4], M.MARK_SIZE + 2)   # one spot: in a row
+        self.assertEqual(marks["2"][5], marks["1"][5])
+        rows = {b.key: b for b in M.view.side.bosses.values() if b.shown}
+        self.assertTrue(rows["Ruuzlu"].tick.shown)                                # with Ukorz: ticked with him
+        bly = rows["Sergeant Bly"]
+        bly.scripts.OnEnter(bly)
+        self.assertEqual(self.detail(e)[0], "The game does not say when this one falls, so it is never ticked")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_tables_drops_are_listed_after_the_ones_you_saw(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.execute("""
+            C_Item.GetItemNameByID = function(id) if id == 5404 then return "Serpent's Shoulders" end end
+            ITEM_QUALITY_COLORS = { [2] = { hex = "|cff1eff00" }, [3] = { hex = "|cff0070dd" } }
+            ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
+                if name == "Lady Anacondra" then return { { id = 5404, count = 3 } }, 3 end
+            end }
+            ControllerCamHUD.ns.DungeonMapData.BOSSES = { wc = {
+                { name = "Lady Anacondra", loot = { { "Serpent's Shoulders", 3 }, { "Belt of the Fang", 2 },
+                                                    { "Snakeskin Bag", 3, 6446 } } },
+                { name = "Lord Cobrahn", loot = { { "Cobrahn's Grasp", 3 } } },
+            } }""")
+        e.mock.openMap(True)
+        M.Show("wc", 1, "test")
+        self.sized(e)
+        M.Draw()
+        rows = {b.key: b for b in M.view.side.bosses.values() if b.shown}
+        icons = sorted((i for i in M.view.side.loot.values() if i.shown), key=lambda i: i.x)
+        self.assertEqual([(i.item, i.alpha) for i in icons], [(5404, 1), (6446, M.UNSEEN)])   # seen, then the
+        rows["Lady Anacondra"].scripts.OnEnter(rows["Lady Anacondra"])            # table's with a number, dimmed
+        lines = self.detail(e)
+        drops, also = lines.index("Drops"), lines.index("Also drops")
+        self.assertTrue(drops < also)
+        self.assertIn("Serpent's Shoulders", lines[drops + 1])                    # seen: matched by name, once
+        self.assertEqual(sum("Serpent's Shoulders" in l for l in lines), 1)
+        self.assertEqual(lines[also + 1], "|cff1eff00Belt of the Fang|r")         # by name, its quality's colour
+        self.assertIn("Item 6446", lines[also + 2])                               # by the game's item
+        rows["Lord Cobrahn"].scripts.OnEnter(rows["Lord Cobrahn"])                # nothing seen: the table's alone
+        self.assertEqual(self.detail(e)[-2:], ["Drops", "|cff0070ddCobrahn's Grasp|r"])
+        self.assertEqual(e.errors(), [])
+
+    def test_a_quest_about_a_boss_lights_its_mark(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        e.lua.eval("function(mock) " + self.QUESTS + " end")(e.mock)
+        e.lua.execute("""
+            UnitFactionGroup = function() return "Horde" end
+            ControllerCamHUD.ns.DungeonMapData.BOSSES = { rol = {
+                { name = "Deathstalker Captain", x = 0.2, y = 0.2 },
+                { name = "Witch Doctor Zum'rah", x = 0.6, y = 0.6 },
+            } }
+            ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
+                { id = 97001, name = "Zum'rah's Head", level = 46, from = "Chief Engineer", map = 1458, x = 0.5, y = 0.5 },
+            }""")
+        e.mock.questLog = e.lua.table()
+        e.mock.openMap(True)
+        M.Show("rol", 1, "test")
+        self.sized(e)
+        M.Draw()
+        lines = self.look(e, "Zum'rah's Head")
+        self.assertIn("Boss 2: Witch Doctor Zum'rah", lines)                      # the quest says which
+        marks = {m.num.text: m for m in M.view.bossMarks.values() if m.shown}
+        self.assertTrue(marks["2"].glow.shown)                                    # and its mark is lit
+        self.assertEqual(marks["1"].alpha, M.MARK_DIM)
+        self.assertEqual(e.errors(), [])
+
     def test_bosses_you_defeat_are_listed_with_the_drops_the_field_guide_saw(self):
         e = self.env()
         M, D = e.ns.DungeonMaps, e.ns.DungeonMapData
@@ -36425,16 +37403,18 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(bosses, [("Lady Anacondra", 585, 2), ("Lord Cobrahn", 586, 1)])
         e.ns.Bestiary = None                                                      # the field guide not loaded
         M.Draw()
-        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
-        self.assertEqual(texts[2:], ["Bosses", "Lady Anacondra", "Nothing seen to drop yet", "Lord Cobrahn",
-                                     "Nothing seen to drop yet"])
+        self.assertEqual(self.bosses(e), ["Lady Anacondra", "Lord Cobrahn"])
+        lady = next(b for b in M.view.side.bosses.values() if b.shown and b.key == "Lady Anacondra")
+        lady.scripts.OnEnter(lady)                                                # picked: told in full below
+        self.assertEqual(M.view.detail.title.text, "1. Lady Anacondra")
+        self.assertEqual(self.detail(e), ["Defeated: 2", "Not marked on the map yet", "Nothing seen to drop yet"])
+        self.assertTrue(lady.tick.shown)
         e.lua.execute("""
             ControllerCamHUD.ns.Bestiary = { LootOf = function(name)
                 if name == "Lady Anacondra" then return { { id = 5404, count = 3 }, { 6446, 1 } }, 4 end
             end }""")
         M.Draw()
-        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
-        self.assertEqual(texts[2:], ["Bosses", "Lady Anacondra", "Lord Cobrahn", "Nothing seen to drop yet"])
+        self.assertEqual(self.bosses(e), ["Lady Anacondra", "Lord Cobrahn"])
         icons = [i for i in M.view.side.loot.values() if i.shown]
         self.assertEqual([(i.item, i.count) for i in icons], [(5404, 3), (6446, 1)])   # most seen first, as given
         self.assertEqual(icons[0].art.texture, 1000 + 5404)
@@ -36468,8 +37448,12 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(e.same(nav.ignored, canvas))                              # the game's map under ours: out
         self.assertTrue(M.Aim())                                                  # of reach; the cursor put on ours
         icons = [i for i in M.view.side.loot.values() if i.shown]
-        self.assertTrue(e.same(nav.target, icons[0]))                             # (no quests: the first drop)
+        lady = next(b for b in M.view.side.bosses.values() if b.shown)
+        self.assertTrue(e.same(nav.target, lady))                                 # (no quests: the first boss)
+        self.key(e, "PADDDOWN")                                                   # then its drops, on its line
+        self.assertTrue(e.same(nav.target, icons[0]))
         self.assertTrue(e.same(nav.frame, e.g.WorldMapFrame))
+        e.update(M.HOLD + 0.1)
         nav.b = icons[1]                                                          # the d-pad moved it (the game's)
         e.update(0.1)
         self.assertTrue(e.same(M.tipped, icons[1]))                               # its tooltip, as the mouse's
@@ -36519,8 +37503,7 @@ class DungeonMaps(unittest.TestCase):
             end }""")
         e.mock.openMap(True)
         M.Show("wc", 1, "test")                                                   # nothing defeated yet
-        texts = [r.text for i, r in sorted(M.view.side.rows.items()) if r.shown]
-        self.assertEqual(texts[2:], ["Bosses", "Lady Anacondra", "Lord Cobrahn"])
+        self.assertEqual(self.bosses(e), ["Lady Anacondra", "Lord Cobrahn"])
         icons = [i for i in M.view.side.loot.values() if i.shown]
         # the guide's drops, once each; the one you saw drop has its tick; one only you saw is not the guide's
         self.assertEqual([(i.item, i.count, i.guide, i.seen.shown) for i in icons],
@@ -36762,6 +37745,11 @@ class DungeonMaps(unittest.TestCase):
         down.PAD2 = True                                                          # B: back a level, not two
         e.update(0.1)
         self.key(e, "PAD2")
+        self.assertTrue(M.ZoneShown())                                            # (inside: its zone)
+        down.PAD2 = False
+        e.update(0.3)
+        down.PAD2 = True
+        e.update(0.1)
         self.assertEqual(M.mode, "list")
         down.PAD2 = False
         e.update(0.3)
@@ -36774,8 +37762,8 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(M.Shown())
         e.update(0.5)
         self.assertTrue(M.Shown())                                                # (still held: not a second press)
-        self.assertIn("seen held 5", M.KeysReport())
-        self.assertIn("by button: PAD2 2, PADDLEFT 1", M.KeysReport())             # which buttons ever arrive
+        self.assertIn("seen held 6", M.KeysReport())
+        self.assertIn("by button: PAD2 3, PADDLEFT 1", M.KeysReport())             # which buttons ever arrive
         self.assertEqual(e.errors(), [])
 
     def test_a_press_only_the_device_tells_of_is_taken(self):
@@ -36924,6 +37912,16 @@ class DungeonMaps(unittest.TestCase):
     def side(self, e):
         return [r.text for i, r in sorted(e.ns.DungeonMaps.view.side.rows.items()) if r.shown]
 
+    def bosses(self, e):
+        """The bosses' lines of the log, top to bottom: their names."""
+        rows = [b for b in e.ns.DungeonMaps.view.side.bosses.values() if b.shown]
+        return [b.name.text for b in sorted(rows, key=lambda b: b.at)]
+
+    def fold(self, e):
+        """A on the folded line of the quests you have done."""
+        b = e.ns.DungeonMaps.view.side.fold
+        b.scripts.OnClick(b)
+
     def test_the_dungeon_log_has_its_quests_from_your_log_their_chain_and_the_maps_offers(self):
         e = self.env()
         M = e.ns.DungeonMaps
@@ -36936,8 +37934,11 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(self.side(e), [                                          # a line each
             "Quests", "In your quest log", "A Frightened Request", "Light's Justice",
             "Not taken yet", "Into the Ruins", "Rats in the Ruins",             # the rest of their chain, and the
-            "Done: 1", "The Ruins Below",                                       # map's; and the one you have done
+            "Done: 1",                                                          # map's; the ones you have done folded
             "Bosses", self.NO_BOSS])
+        self.fold(e)                                                              # A on it: listed
+        self.assertEqual(self.side(e)[7:9], ["Done: 1", "The Ruins Below"])
+        self.assertEqual(M.view.side.fold.note.text, "hide")
         self.assertEqual(self.row(e, "A Frightened Request").note.text, "3/5")
         self.assertEqual(self.row(e, "Light's Justice").note.text, "turn it in")
         self.assertEqual(self.look(e, "A Frightened Request"),                    # the one under the cursor, in full
@@ -37079,6 +38080,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(self.row(e, "The New Plague").note.text, "step 2 of 4")
         self.assertEqual(self.look(e, "The New Plague")[2:5],
                          [self.TICK + "1. A Recipe For Death", "2. A Recipe For Death", faranell])
+        self.fold(e)
         self.assertIn("[12] A Recipe For Death", self.side(e))                    # and listed as done, for a friend
         e.mock.questsDone[450] = True                                             # the third taken: in your log
         e.mock.questLog = e.lua.eval('{ { title = "A Recipe For Death", questID = 451 } }')
@@ -37454,6 +38456,7 @@ class DungeonMaps(unittest.TestCase):
         e = self.env()
         M = e.ns.DungeonMaps
         self.enter(e, 2974, "Blackmaw Hold")
+        e.g.WorldMapFrame.ScrollContainer.height = 700                     # the map full, its bars over its picture
         e.mock.openMap(True)
         self.assertTrue(M.Shown())
         self.assertIn("top 0, left 0, bottom 0", M.ClearReport())          # (nothing measured in the way: as before)
@@ -37498,9 +38501,87 @@ class DungeonMaps(unittest.TestCase):
         self.assertEqual(self.last(M.view.title)[5], -M.EDGE - 4 - 29)         # the title below its search box
         self.assertEqual(self.last(M.view.back)[4], M.EDGE + 38)               # back: right of its round button
         e.lua.execute("MockHintBar:Hide()")                                      # the mouse: its bar goes
-        e.update(M.LOOK + 0.1)
+        e.update(M.SETTLE + M.LOOK + 0.1)                                        # (once the map has settled)
         self.assertEqual(M.clear.bottom, 34)
         self.assertEqual(self.last(M.view.hint)[5], M.EDGE + 6 + 34)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_room_the_games_bars_took_is_kept_so_ours_is_laid_out_once_on_opening(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2974, "Blackmaw Hold")
+        e.g.WorldMapFrame.ScrollContainer.height = 700
+        e.mock.openMap(True)
+        e.lua.execute("""
+            ControllerCamHUD.ns.DungeonMaps.view.GetRect = function() return 0, 0, 1000, 600 end
+            MockBar = CreateFrame("Frame", "MockBar", WorldMapFrame)
+            MockBar.GetRect = function() return 300, 0, 400, 50 end
+            MockBar:SetFrameLevel(9000)
+            MockBar:Show()""")
+        e.update(M.SETTLE + M.LOOK + 0.1)
+        self.assertEqual(M.clear.bottom, 54)
+        self.assertEqual(e.db.dungeonMapView.clear.bottom, 54)                   # kept for next time
+        e.mock.openMap(False)
+        e.lua.execute("MockBar:Hide()")                                          # the game's bar comes in late:
+        e.mock.openMap(True)
+        self.assertEqual(M.clear.bottom, 54)                                     # ours is laid out for it at once
+        e.lua.execute("MockBar:Show()")
+        e.update(M.LOOK + 0.1)
+        self.assertEqual(M.clear.bottom, 54)                                     # and not again when it comes
+        self.assertEqual(e.errors(), [])
+
+    def test_a_map_that_was_big_is_taken_as_big_while_it_grows_so_ours_does_not_fill_the_screen_first(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        box = e.g.WorldMapFrame.ScrollContainer
+        self.enter(e, 2974, "Blackmaw Hold")
+        box.height = 700                                                          # the game's map big
+        e.mock.openMap(True)
+        e.update(M.SETTLE + M.LOOK + 0.1)
+        self.assertTrue(e.same(M.view.points[1][2], box))                         # ours fills just it
+        e.mock.openMap(False)
+        box.height = 100                                                          # opening: not grown yet
+        e.mock.openMap(True)
+        self.assertTrue(e.same(M.view.points[1][2], box))                         # as last time: in the map
+        box.height = 700
+        e.update(M.SETTLE + M.LOOK + 0.1)
+        self.assertTrue(e.same(M.view.points[1][2], box))                         # and no snap after
+        e.mock.openMap(False)
+        box.height = 100                                                          # now a window, and it stays one:
+        e.mock.openMap(True)
+        e.update(M.SETTLE + M.LOOK + 0.1)
+        self.assertTrue(e.same(M.view.points[1][2], e.g.UIParent))                # the whole screen once settled
+        e.mock.openMap(False)
+        box.height = 700                                                          # big again; while it opens it
+        e.mock.openMap(True)                                                      # dips small for a moment
+        self.assertTrue(e.same(M.view.points[1][2], box))
+        box.height = 413
+        e.update(M.LOOK + 0.1)
+        self.assertTrue(e.same(M.view.points[1][2], box))                         # ours stays in it: no flash
+        box.height = 700
+        e.update(M.SETTLE + M.LOOK + 0.1)
+        self.assertTrue(e.same(M.view.points[1][2], box))
+        self.assertEqual(e.errors(), [])
+
+    def test_inside_left_of_the_first_floor_and_b_show_the_dungeons_zone_with_its_way_in(self):
+        e = self.env()
+        M = e.ns.DungeonMaps
+        self.enter(e, 2974, "Blackmaw Hold")
+        e.mock.openMap(True)
+        self.assertEqual((M.mode, M.floor), ("dungeon", 1))
+        self.key(e, "PADDLEFT")                                                   # left of the first floor
+        self.assertTrue(M.ZoneShown())
+        self.assertEqual(M.view.title.text, "Azshara")
+        self.assertIn(M.Name(M.giver.zoneOf), M.view.hint.text)                      # right: the dungeon again
+        self.key(e, "PADDLEFT")                                                   # (nothing further left)
+        self.assertTrue(M.ZoneShown())
+        self.key(e, "PADDRIGHT")
+        self.assertEqual(M.mode, "dungeon")
+        self.key(e, "PAD2")                                                       # B, inside: its zone first,
+        self.assertTrue(M.ZoneShown())
+        self.key(e, "PAD2")                                                       # then the list; the game's
+        self.assertEqual(M.mode, "list")                                          # map is never moved by us
+        self.assertEqual(e.mock.setMap, 0)
         self.assertEqual(e.errors(), [])
 
     def test_the_list_is_drawn_even_when_measuring_the_games_frames_fails(self):
@@ -37643,7 +38724,8 @@ class DungeonMaps(unittest.TestCase):
         e.mock.openMap(True)
         M.Show("wc", 1, "test")
         texts = self.side(e)
-        self.assertEqual(texts[2:], ["Bosses", "Lady Anacondra"])
+        self.assertEqual(texts[2:], ["Bosses"])
+        self.assertEqual(self.bosses(e), ["Lady Anacondra"])
         icons = [i for i in M.view.side.loot.values() if i.shown]
         self.assertEqual(sorted(i.item for i in icons), [5404, 6446])
         self.assertIn("boss drops kept 2; since reload bodies looted after a boss 2, drops noted 2", M.BossReport())
@@ -37691,9 +38773,12 @@ class DungeonMaps(unittest.TestCase):
         e.lua.execute("""
             UnitFactionGroup = function() return "Horde" end
             UnitClass = function() return "Warrior", "WARRIOR" end
+            UnitRace = function() return "Tauren", "Tauren" end
             UnitLevel = function() return 20 end
             ControllerCamHUD.ns.DungeonMapData.QUESTS.rol = {
                 { id = 95502, name = "Light's Justice", to = "Apothecary Holt" },
+                { id = 97005, name = "Only the Forsaken", race = "Scourge", from = "Someone", zone = 1420 },
+                { id = 97006, name = "Hooves Welcome", race = { "Scourge", "Tauren" }, from = "Someone", zone = 1420 },
                 { id = 97001, name = "Only Paladins", class = "PALADIN", from = "Someone", zone = 1420 },
                 { id = 97002, name = "Warriors Too", class = "WARRIOR", from = "Gorm", zone = 1420, min = 22,
                   needs = "The Long Road" },
@@ -37707,6 +38792,8 @@ class DungeonMaps(unittest.TestCase):
         texts = self.side(e)
         self.assertEqual(texts[:4], ["Quests", "In your quest log", "Light's Justice", "Not taken yet"])
         self.assertNotIn("Only Paladins", texts)                                  # another class's
+        self.assertNotIn("Only the Forsaken", texts)                              # another race's
+        self.assertIn("Hooves Welcome", texts)                                    # one of its races
         ready = self.look(e, "Light's Justice")
         for line in ("Ready to turn in", "Back to the Apothecarium", "Turn in to Apothecary Holt"):
             self.assertIn(line, ready)
@@ -37894,12 +38981,93 @@ function Spoken:Resume() SP.paused = false end
 """
 
 
+class DungeonBossData(unittest.TestCase):
+    """The bosses of each dungeon gathered by hand (ControllerCam_HUD_Maps/DungeonBossData.lua): every dungeon of the
+    maps has its list, and every entry has the shape the Dungeons window's numbered marks read."""
+
+    FIELDS = {"name", "floor", "x", "y", "id", "side", "rare", "with", "quiet", "loot", "src"}
+
+    @classmethod
+    def setUpClass(cls):
+        lua = LuaRuntime(unpack_returned_tuples=True)
+        lua.execute('ControllerCamHUD = { ns = { L = setmetatable({}, { __index = function(_, k) return k end }) } }')
+        maps = os.path.join(ROOT, "ControllerCam_HUD_Maps")
+        for name in ("MapData.lua", "DungeonBossData.lua"):
+            chunk = lua.eval("function(path) local f, err = loadfile(path); if not f then error(err) end; "
+                             "return f end")(os.path.join(maps, name))
+            chunk("ControllerCam_HUD_Maps")
+        D = lua.globals().ControllerCamHUD.ns.DungeonMapData
+        cls.floors = {d.key: len(list(d.floors.values())) for d in D.list.values()}
+        cls.bosses = {key: [{k: v for k, v in r.items()} for r in rows.values()] for key, rows in D.BOSSES.items()}
+
+    def test_every_dungeon_has_its_bosses_and_no_list_is_for_a_dungeon_not_there(self):
+        self.assertEqual(sorted(self.bosses), sorted(self.floors))
+        for key, rows in self.bosses.items():
+            self.assertTrue(rows, key)
+
+    def test_every_entry_has_the_shape_the_marks_read(self):
+        for key, rows in self.bosses.items():
+            names = [r.get("name") for r in rows]
+            self.assertEqual(len(names), len(set(names)), "%s: a boss twice" % key)
+            for r in rows:
+                where = "%s %s" % (key, r.get("name"))
+                self.assertEqual(set(r) - self.FIELDS, set(), where)
+                self.assertTrue(isinstance(r["name"], str) and r["name"].strip() == r["name"] and r["name"], where)
+                self.assertNotRegex(r["name"], r"\((Classic|rare|Rare|summoned|Summoned)\)", where)
+                floor = r.get("floor", 1)
+                self.assertTrue(isinstance(floor, int) and 1 <= floor <= self.floors[key], where)
+                placed = [f for f in ("x", "y") if f in r]
+                self.assertIn(len(placed), (0, 2), where)                 # a mark has both shares, or none
+                for f in placed:
+                    self.assertTrue(isinstance(r[f], (int, float)) and 0 < r[f] < 1, where + " " + f)
+                if "id" in r:
+                    self.assertTrue(isinstance(r["id"], int) and r["id"] > 0, where)
+                self.assertIn(r.get("side"), (None, "Alliance", "Horde"), where)
+                self.assertIn(r.get("rare"), (None, True), where)
+                self.assertIn(r.get("src"), ("warcraft.wiki.gg", "the game's map"), where)
+                if "with" in r:                                         # fought with one of the same list
+                    self.assertIn(r["with"], names, where)
+                self.assertIn(r.get("quiet"), (None, True), where)
+
+    def test_shipped_loot_is_a_list_of_names_with_their_quality(self):
+        # loot = { { name, quality[, itemID] }, ... }: the wiki's loot tables give names and quality, not IDs
+        shipped = 0
+        for key, rows in self.bosses.items():
+            for r in rows:
+                if "loot" not in r:
+                    continue
+                where = "%s %s" % (key, r["name"])
+                items = [list(i.values()) for i in r["loot"].values()]
+                self.assertTrue(items, where)
+                names = [i[0] for i in items]
+                self.assertEqual(len(names), len(set(names)), where + ": an item twice")
+                for i in items:
+                    self.assertIn(len(i), (2, 3), where)
+                    self.assertTrue(isinstance(i[0], str) and i[0].strip() == i[0] and i[0], where)
+                    self.assertNotRegex(i[0], r"^\[|\]$", where)
+                    self.assertIn(i[1], range(2, 6), where + " " + i[0])   # uncommon and up only
+                    if len(i) == 3:
+                        self.assertTrue(isinstance(i[2], int) and i[2] > 0, where + " " + i[0])
+                shipped += 1
+        self.assertGreater(shipped, 100)
+        loot = {r["name"]: [i[1] for i in r["loot"].values()] for r in self.bosses["dm"] if "loot" in r}
+        self.assertIn("Cruel Barb", loot["Edwin VanCleef"])
+
+    def test_the_wings_put_their_bosses_on_their_own_floors(self):
+        floor = {r["name"]: r.get("floor", 1) for r in self.bosses["sm"]}
+        self.assertEqual((floor["Bloodmage Thalnos"], floor["Arcanist Doan"], floor["Herod"],
+                          floor["High Inquisitor Whitemane"]), (1, 2, 3, 4))
+        floor = {r["name"]: r.get("floor", 1) for r in self.bosses["diremaul"]}
+        self.assertEqual((floor["Alzzin the Wildshaper"], floor["King Gordok"], floor["Prince Tortheldrin"]), (1, 3, 4))
+
+
 class DungeonQuestData(unittest.TestCase):
     """The quests of each dungeon gathered by hand (ControllerCam_HUD_Maps/DungeonQuestData.lua): every dungeon of
     the maps has its list, and every entry has the shape the Dungeons window reads."""
 
     FIELDS = {"at", "id", "name", "side", "level", "min", "from", "map", "x", "y", "near", "zone", "to", "after", "needs",
-              "item", "inside", "lead", "class", "src"}
+              "item", "inside", "lead", "class", "race", "src"}
+    RACES = {"Human", "Dwarf", "NightElf", "Gnome", "Orc", "Scourge", "Tauren", "Troll", "Skyborne"}
     CLASSES = {"WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"}
 
     @classmethod
@@ -37933,13 +39101,16 @@ class DungeonQuestData(unittest.TestCase):
                 self.assertTrue(isinstance(r["name"], str) and r["name"].strip(), where)
                 self.assertNotRegex(r["name"], r"\((Classic|Forever|quest|Alliance|Horde|\d)\)$", where)
                 self.assertIn(r.get("side"), (None, "Alliance", "Horde"), where)
-                self.assertTrue(isinstance(r.get("level"), int) and 1 <= r["level"] <= 60, where)
+                if r.get("src") == "the game's quest log":     # a quest the wiki lacks: level learned in play
+                    self.assertTrue(r.get("level") is None or isinstance(r["level"], int), where)
+                else:
+                    self.assertTrue(isinstance(r.get("level"), int) and 1 <= r["level"] <= 60, where)
                 if "min" in r:
-                    self.assertTrue(isinstance(r["min"], int) and 1 <= r["min"] <= r["level"], where)
+                    self.assertTrue(isinstance(r["min"], int) and 1 <= r["min"] <= r.get("level", 60), where)
                 for field in ("from", "to", "needs", "src"):
                     if field in r:
                         self.assertTrue(isinstance(r[field], str) and r[field].strip(), where + " " + field)
-                self.assertEqual(r.get("src"), "warcraft.wiki.gg", where)
+                self.assertIn(r.get("src"), ("warcraft.wiki.gg", "the game's quest log"), where)
                 placed = [f for f in ("map", "x", "y") if f in r]
                 self.assertIn(len(placed), (0, 3), where)              # a spot is a map with both shares, or none
                 if placed:
@@ -37962,6 +39133,10 @@ class DungeonQuestData(unittest.TestCase):
                     self.assertNotIn("map", r, where)
                 if "class" in r:
                     self.assertIn(r["class"], self.CLASSES, where)
+                if "race" in r:                                         # the game's word, one or a list
+                    races = list(r["race"].values()) if not isinstance(r["race"], str) else [r["race"]]
+                    for one in races:
+                        self.assertIn(one, self.RACES, where)
 
     def test_a_chain_never_loops_and_a_side_never_waits_on_the_other(self):
         for key, rows in self.quests.items():
@@ -40610,21 +41785,22 @@ class GuildPlay(unittest.TestCase):
         self.assertEqual(len(list(e.db.fishShare.recs.keys())), 2)           # your own bests are kept all the same
         self.hear(e, "1^fish^cw6291,20,2131,1411,%d" % S.Today())
         self.assertEqual(len(list(e.db.fishShare.recs.keys())), 2)           # and a guildmate's is not read
-        W = e.ns.FishJournal
-        e.cmd("journal")
-        W.Page(W, "guild")
-        f = W.frame
-        self.assertEqual(W.rows[1].name.text, "This week")
+        W, GW = e.ns.FishJournal, e.ns.GuideWindow
+        W.Open(W, W.GUILD)                                                   # the Fish page's Guild board
+        f = GW.frame
+        self.assertEqual(GW.rows[1].name.text, "This week")
+        self.assertEqual(GW.rows[1].sub.text, "Anglers: 1     Kinds: 1")
         self.assertIn("nothing is sent until you join", f.facts.text)
         self.assertIn("Join your guild's board", plain(f.hint.text))
-        e.g.ControllerCamHUD_Key_JournalPick_PAD1.scripts.OnClick()         # A: joined
+        self.assertIn("Guild board: not joined", f.summary.text)
+        e.g.ControllerCamHUD_Key_Guide_PAD1.scripts.OnClick()               # A: joined
         self.assertTrue(e.db.guildFish)
         e.mock.advance(1)
         asks = [t for _, t in self.sent(e, "fish")]
         self.assertIn("1^fish^aw%d" % S.Week(S.Today()), asks)              # what does the guild know?
         self.assertIn("1^fish^az1411", asks)
-        self.assertNotIn("Join", plain(f.hint.text))
-        self.assertIsNone(e.mock.overrides.PAD1)                             # A is the game's again
+        self.assertNotIn("Join", plain(f.hint.text))                        # joined: A has no more use here
+        self.assertIn("no guildmate has a catch here yet", f.summary.text)
         self.assertEqual(e.errors(), [])
 
     def test_your_best_catches_go_to_the_guild_gathered_in_one_message(self):
@@ -40658,21 +41834,39 @@ class GuildPlay(unittest.TestCase):
         self.hear(e, "1^fish^cw6291,%d,2312,1411,%d" % (good + 9, today), channel="PARTY")   # not the guild: not read
         other = round(e.lua.eval("function(J, S) return J.Base(6303, S.FishName(6303)) end")(J, S) * 12)
         self.hear(e, "1^fish^cw6303,%d,1111,1411,%d,Remy" % (other, today), who="Kel")      # passed on by Kel
-        W = e.ns.FishJournal
-        e.cmd("journal")
-        W.Page(W, "guild")
-        self.assertIn("Heard from 1 of your guild's anglers", W.frame.facts.text)
-        self.assertIn("as their own HUD says", W.frame.facts.text)
-        self.assertIn("Remy", W.frame.lore.text)
-        self.assertIn(J.Pounds(good / 10), W.frame.lore.text)
-        self.assertNotIn(J.Pounds((good + 9) / 10), W.frame.lore.text)
+        W, GW = e.ns.FishJournal, e.ns.GuideWindow
+        W.Open(W, W.GUILD)
+        f = GW.frame
+        self.assertIn("Heard from 1 of your guild's anglers", f.facts.text)
+        self.assertIn("as their own HUD says", f.facts.text)
+        lines = plain(f.lore.text).split("\n")                              # each kind's name, and under it its
+        self.assertEqual(lines[0], "Raw Brilliant Smallfish")               # heaviest (and whose earned the most
+        self.assertTrue(lines[1].startswith("%s Remy" % J.Pounds(good / 10)), lines[1])   # stars, where one is known)
+        self.assertEqual(lines[2], "Raw Slitherskin Mackerel")
+        self.assertNotIn(J.Pounds((good + 9) / 10), f.lore.text)
+        self.assertEqual(S.StandingWords(1411), "Guild board: you hold 0 of 2 records here")
+        self.assertEqual(S.Compare(6291, 1411), "Your guild's heaviest here: %s, Remy" % J.Pounds(good / 10))
+        self.assertIsNone(S.Compare(6309, 1411))                             # nobody has landed one: nothing to compare
+        GW.Close(GW)
         copy = [r for r in e.db.fishShare.recs.values() if r.id == 6303][0]
         self.assertEqual((copy.who, copy.via), ("Remy", "Kel"))
         self.hear(e, "1^fish^cw6303,%d,1111,1411,%d" % (other, today))        # then from Remy: first-hand
         self.assertIsNone(copy.via)
+        e.update(0.6)                                                        # at the water: how you stand on the
+        P = e.ns.FishPanel                                                   # board, where the target frame sits
+        self.assertEqual(P.card.guild.text, "Guild board: you hold 0 of 2 records here")
+        J.random = lambda: 0.0                                               # a small one: Remy's is still the
+        self.fish_land(e, 6291)                                              # heaviest here, and the catch says so
+        e.update(0.3)
+        self.assertIn("Your guild's heaviest here: %s, Remy" % J.Pounds(good / 10), plain(P.frame.latest.text))
         J.random = lambda: 1.0                                               # yours, heavier than Remy's
         self.fish_land(e, 6291)
         self.assertIn("is yours now", "\n".join(e.mock.printed.values()))
+        e.update(2.5)
+        self.assertEqual(P.card.guild.text, "Guild board: you hold 1 of 2 records here")
+        self.assertIn("Your guild's heaviest here is yours", plain(P.frame.latest.text))
+        self.assertIn("Your guild's heaviest is yours", plain(e.ns.FishJournal.Source.Detail(
+            e.ns.FishJournal.Fish()[1]).facts))                              # and so does the fish's own entry
         e.cmd("guildfish off")
         self.hear(e, "1^fish^cw6297,10,1111,1411,%d" % today)                # left: nothing read
         self.assertEqual([r for r in e.db.fishShare.recs.values() if r.id == 6297], [])
