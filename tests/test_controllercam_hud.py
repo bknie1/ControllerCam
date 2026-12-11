@@ -41509,7 +41509,7 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Open a table", plain(host.ns.DuelWindow.frame.hint.text))
         self.press(host, "PAD1")                                              # A: a table for the party
         party.run(2)
-        self.assertIn("%s opened a card duel table" % names[0], "\n".join(guest.mock.printed.values()))
+        self.assertIn("%s opened a Tinderbox table" % names[0], "\n".join(guest.mock.printed.values()))
         guest.cmd("duel")
         self.assertIn("Sit down", plain(guest.ns.DuelWindow.frame.hint.text))
         self.press(guest, "PAD1")                                             # A: sit down
@@ -41539,6 +41539,10 @@ class CardDuel(unittest.TestCase):
         D, W = e.ns.Duel, e.ns.DuelWindow
         if not W.frame.IsShown(W.frame):
             e.cmd("duel")
+        for _ in range(10):                                                   # (the host's word reaches them first)
+            if D.MyTurn():
+                break
+            party.run(1)
         for _ in range(8):
             if self.to_act(party) != name:
                 return name
@@ -41558,7 +41562,7 @@ class CardDuel(unittest.TestCase):
         return name
 
     # ---- the rules ------------------------------------------------------------------------------------------
-    def test_the_rules_block_attack_energy_the_defenders_first_turn_and_hidden_hands(self):
+    def test_the_rules_swings_land_at_the_end_of_the_defenders_turn_energy_and_hidden_hands(self):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         D, lua = e.ns.Duel, e.lua
         deck = list(D.Deck("MAGE").values())
@@ -41575,7 +41579,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual((f.turn, f.toAct), (1, 1))
         self.assertEqual(len(hand(f, 1)), 5)
         self.assertEqual(len(hand(f, 2)), 5)
-        self.assertEqual(f.sides[1].energy, 3)
+        self.assertEqual(f.sides[1].energy, 2)                               # (going first: 1 energy less, turn 1)
 
         def find(f, who, keys_wanted):
             for place in hand(f, who):
@@ -41592,27 +41596,29 @@ class CardDuel(unittest.TestCase):
                 log += D.Place(place)
             return log
 
-        # the defender plays no attacks on the first turn
-        f = fold("")
-        strike = find(f, 1, ["strike", "fireball"])
-        if strike:
-            self.assertEqual(D.CanPlay(f, 1, strike), (False, "first"))
-        log = play_all("", 1, ["guard", "frostnova"])
+        # an attack is a swing: it waits, in the open, and lands at the end of the other player's turn
+        log = play_all("", 1, ["strike", "fireball"], limit=2)
         f = fold(log)
-        self.assertGreater(f.sides[1].block, 0)
-        guard = f.sides[1].block
+        sent = sum(w.amount for w in f.sides[1].swings.values())
+        self.assertGreater(sent, 0)
+        self.assertEqual(f.sides[2].health, 40)                              # nothing landed yet
         log += "."
         f = fold(log)
         self.assertEqual((f.turn, f.toAct), (2, 2))
-        self.assertEqual(len(hand(f, 2)), 6)                                  # the attacker draws to six
-        self.assertEqual(f.sides[1].block, guard)                             # block stands through their turn
-        place = find(f, 2, ["strike"])
-        self.assertIsNotNone(place)
-        log2 = log + D.Place(place)
+        self.assertEqual(len(hand(f, 2)), 6)                                  # the second player draws to six
+        self.assertEqual(f.sides[2].health, 40)                              # their turn first: to meet it
+        self.assertEqual(sum(w.amount for w in f.sides[1].swings.values()), sent)
+        log2 = play_all(log, 2, ["guard"], limit=2)
         f2 = fold(log2)
-        self.assertEqual(f2.sides[1].health, 40 - max(0, 5 - guard))          # block first, then the Stronghold
-        self.assertEqual(f2.sides[1].block, max(0, guard - 5))
-        self.assertEqual(f2.last.key, "strike")
+        guard = f2.sides[2].block
+        guards = sum(1 for i in range(1, len(f2.plays) + 1) if f2.plays[i].key == "guard")
+        self.assertEqual(guard, 4 * guards + max(0, guards - 1))              # a Guard after a Guard: 1 more
+        landed = fold(log2 + ".")
+        self.assertEqual(landed.sides[2].health, 40 - max(0, sent - guard))   # block first, then the Stronghold
+        self.assertEqual((landed.landed.who, landed.landed.dealt), (2, max(0, sent - guard)))
+        self.assertEqual(list(landed.sides[1].swings.values()), [])
+        self.assertEqual((landed.toAct, landed.sides[1].energy), (1, 3))
+        self.assertEqual(fold(log2 + "..").sides[2].block, 0)                 # block falls away at their next turn
         # energy: three for a turn
         log3 = play_all(log, 2, ["strike", "guard"], limit=6)
         f3 = fold(log3)
@@ -41620,9 +41626,8 @@ class CardDuel(unittest.TestCase):
         left = [p for p in hand(f3, 2) if card(f3, 2, p) in ("strike", "guard")]
         if left:
             self.assertEqual(D.CanPlay(f3, 2, left[0]), (False, "energy"))
-        # the next turn: the defender's block falls away, three energy again
         f4 = fold(log3 + ".")
-        self.assertEqual((f4.toAct, f4.sides[1].block, f4.sides[1].energy), (1, 0, 3))
+        self.assertEqual((f4.toAct, f4.sides[1].energy), (1, 3))
         # without a deck's key (the other player's side): only how many, and the same numbers
         blind = fold(log3 + ".", k=pair("11/22/1", None))
         self.assertEqual(set(hand(blind, 2)), {0})
@@ -41660,8 +41665,8 @@ class CardDuel(unittest.TestCase):
                 self.assertTrue(D.Text(key), key)
                 self.assertTrue(D.Name(key), key)
                 self.assertTrue(D.Icon(key), key)
-        self.assertEqual(D.Text("aimedshot"), "9 attack, through 3 of their block")
-        self.assertEqual(D.Text("divineshield"), "14 block\nOnce a match")
+        self.assertEqual(D.Text("aimedshot"), "11 attack, through 3 of their block")
+        self.assertEqual(D.Text("divineshield"), "Every attack on you misses this turn\nOnce a match")
         self.assertEqual(D.Name("fireball"), "Fireball")                     # (the game's own name, where it has it)
         e.lua.execute("GetSpellInfo = function(id) if id == 133 then return 'Feuerball' end end")
         self.assertEqual(D.Name("fireball"), "Feuerball")
@@ -41674,18 +41679,23 @@ class CardDuel(unittest.TestCase):
         def fresh():
             return lay(lua.table_from(cards))
 
+        land = lambda f, on=2: D.Land(f, on)                                  # (the end of their turn)
         f = fresh()
         f.sides[2].block = 4
-        self.assertTrue(D.Play(f, 1, place["aimedshot"]))                     # 9 through 3 of the 4 block
-        self.assertEqual((f.sides[2].health, f.sides[2].block), (40 - 8, 3))
+        self.assertTrue(D.Play(f, 1, place["aimedshot"]))                     # 11 through 3 of the 4 block
+        self.assertEqual(f.sides[2].health, 40)
+        land(f)
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (40 - 10, 3))
         f = fresh()
         f.sides[2].health = 12
         D.Play(f, 1, place["execute"])                                        # 12 against a Stronghold at 12
+        land(f)
         self.assertEqual(f.sides[2].health, 0)
         self.assertEqual(f.winner, 1)
         f = fresh()
-        D.Play(f, 1, place["seal"])                                           # a banner: stays in play,
+        D.Play(f, 1, place["seal"])                                           # a Seal: stays in play,
         D.Play(f, 1, place["strike"])                                         # every attack card 1 more
+        land(f)
         self.assertEqual(f.sides[2].health, 34)
         self.assertEqual(list(f.sides[1].banners.values()), [place["seal"]])
         f = fresh()
@@ -41695,24 +41705,28 @@ class CardDuel(unittest.TestCase):
         f = fresh()
         D.Play(f, 1, place["frostnova"])                                      # 4 block, and their next attack
         D.Play(f, 2, place["strike"])                                         # does 3 less: 2, all into block
+        land(f, 1)
         self.assertEqual((f.sides[1].block, f.sides[1].health), (2, 40))
         f = fresh()
-        D.Play(f, 1, place["lifetap"])                                        # 3 of your Stronghold for energy
-        self.assertEqual((f.sides[1].health, f.sides[1].energy), (37, 4))
+        D.Play(f, 1, place["lifetap"])                                        # 2 of your Stronghold for energy
+        self.assertEqual((f.sides[1].health, f.sides[1].energy), (38, 4))
         f.sides[1].health = 3
         self.assertEqual(D.CanPlay(f, 1, place["lifetap"]), (False, "hand"))   # (played: not in hand now)
         f = fresh()
-        f.sides[1].health = 3
+        f.sides[1].health = 2
         self.assertEqual(D.CanPlay(f, 1, place["lifetap"]), (False, "health"))
         f = fresh()
-        D.Play(f, 1, place["bearform"])                                       # the next card: attack as block,
-        D.Play(f, 1, place["strike"])                                         # block as attack, too
-        self.assertEqual((f.sides[1].block, f.sides[2].health), (5, 35))
+        D.Play(f, 1, place["bearform"])                                       # Bear Form: a form that lasts;
+        D.Play(f, 1, place["strike"])                                         # attacks give 1 block, blocks 1 more
+        D.Play(f, 1, place["guard"])
+        land(f)
+        self.assertEqual((f.sides[1].block, f.sides[2].health, f.sides[1].aura), (1 + 5, 35, "bearform"))
         f = fresh()
         D.Play(f, 1, place["guard"])
         self.assertEqual(D.CanPlay(f, 1, place["backstab"]), (False, "opener"))
         f = fresh()
         self.assertTrue(D.Play(f, 1, place["backstab"]))                      # free, as the first card
+        land(f)
         self.assertEqual((f.sides[2].health, f.sides[1].energy), (36, 3))
         D.Play(f, 1, place["divineshield"])                                   # once a match: gone, not discarded
         self.assertEqual(list(f.sides[1].gone.values()), [place["divineshield"]])
@@ -41723,8 +41737,14 @@ class CardDuel(unittest.TestCase):
             D.Play(f, 1, place[key])
         f.sides[2].block = 1
         D.Begin(f, 1, 5)                                                      # your turn again: the banners act
-        self.assertEqual(f.sides[1].health, 35)                               # mended 2 and 3
-        self.assertEqual((f.sides[2].health, f.sides[2].block), (39, 0))      # the pet: 2, through 1 block
+        self.assertEqual(f.sides[1].health, 36)                               # mended 3 and 3
+        land(f)
+        self.assertEqual((f.sides[2].health, f.sides[2].block), (38, 0))      # the pet: 3, through 1 block
+        self.assertEqual((f.sides[1].left["renew"], f.sides[1].left["rejuv"]), (2, 2))   # Renew 3 turns, Rejuv 3
+        D.Begin(f, 1, 7)
+        D.Begin(f, 1, 9)                                                      # Renew's and Rejuvenation's last
+        self.assertEqual(list(f.sides[1].bannerKeys.values()), ["pet"])
+        self.assertEqual(f.begun.gone, "renew")
         self.assertEqual(e.errors(), [])
 
     def test_the_creature_cards_do_what_they_say(self):
@@ -41746,6 +41766,7 @@ class CardDuel(unittest.TestCase):
             for key in keys:
                 self.assertTrue(ok_of(D.CanPlay(f, who, place[key])), key)
                 D.Play(f, who, place[key])
+            D.Land(f, 3 - who)                                                # (their turn ends: the swings land)
             return f
 
         f = fresh(); f.sides[1].energy = 9
@@ -41824,10 +41845,444 @@ class CardDuel(unittest.TestCase):
         self.assertNotEqual(took, "pickpocket")
         self.assertIn(took, creature + ["strike", "guard"])
         self.assertEqual(f.sides[1].energy, 1)
-        # the first turn: a die is an attack too
+        # the first turn: attacks too (they land after the other player's turn)
         f = fresh(); f.turn = 1
-        self.assertEqual(D.CanPlay(f, 1, place["rocket"]), (False, "first"))
-        self.assertTrue(ok_of(D.CanPlay(f, 1, place["storm"])))
+        self.assertTrue(ok_of(D.CanPlay(f, 1, place["rocket"])))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_paladins_forty_seals_judgement_auras_blessings_and_the_divine_cards(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        road = list(D.ROAD.PALADIN.values())
+        self.assertEqual(len(road), 40)
+        self.assertEqual(len(set(road)), 40)
+        costs = [D.CARDS[k].cost for k in road]
+        self.assertEqual([costs.count(n) for n in range(6)], [5, 12, 12, 7, 3, 1])   # mostly 0-3
+        for key in road:
+            self.assertTrue(D.Text(key), key)
+            self.assertTrue(D.Name(key), key)
+            self.assertTrue(D.Icon(key), key)
+        self.assertEqual(D.Text("seal"), "Seal\nYour attacks do 1 more\nJudged: 7 attack")
+        self.assertEqual(D.Text("judgement"), "Judge your Seal: it acts, and stays\nNo Seal: 3 attack")
+        lay = lua.eval(LAY)
+        cards = road + ["strike", "guard"]
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh(energy=20):
+            f = lay(lua.table_from(cards))
+            f.sides[1].energy = energy
+            f.sides[2].energy = energy
+            return f
+
+        def play(f, *keys, who=1):
+            for key in keys:
+                ok = D.CanPlay(f, who, place[key])
+                self.assertTrue(ok_of(ok), (key, ok))
+                D.Play(f, who, place[key])
+            return f
+
+        def swings(f, who=1):
+            return [(w.key, w.amount) for w in f.sides[who].swings.values()]
+
+        # Judgement: the Seal acts at full strength and stays
+        f = play(fresh(), "seal", "judgement")
+        self.assertEqual(swings(f), [("seal", 7)])
+        self.assertEqual(f.sides[1].seal, "seal")
+        self.assertEqual(f.last.judged, "seal")
+        D.Land(f, 2)
+        self.assertEqual(f.sides[2].health, 33)
+        f = play(fresh(), "judgement")                                        # no Seal: a plain 3
+        self.assertEqual(swings(f), [("judgement", 3)])
+        f = play(fresh(), "crusader", "seal")                                 # one Seal at a time
+        self.assertEqual(list(f.sides[1].bannerKeys.values()), ["seal"])
+        self.assertIn(place["crusader"], list(f.sides[1].discard.values()))
+        f = play(fresh(), "seallight", "judgement")                           # judged: mends
+        self.assertEqual(f.last.mended, 0)                                    # (at full already)
+        f = fresh(); f.sides[1].health = 30; play(f, "seallight", "judgement")
+        self.assertEqual(f.sides[1].health, 36)
+        f = play(fresh(), "sealcommand", "exorcism")                          # 2+ cost: a second swing of 2
+        self.assertEqual(swings(f), [("exorcism", 9), ("sealcommand", 2)])
+        f = fresh(); f.sides[2]["class"] = "WARLOCK"; play(f, "exorcism")        # more against a Warlock
+        self.assertEqual(swings(f), [("exorcism", 14)])
+        f = play(fresh(), "sanctity", "holyshock")                            # an Aura: Holy cards 2 more
+        self.assertEqual(swings(f), [("holyshock", 6)])
+        f = play(fresh(), "crusader", "strike")                               # 0-1 cost attacks 1 more
+        self.assertEqual(swings(f), [("strike", 6)])
+        # meeting their swings: Divine Shield, a dodge (melee only), Divine Intervention, thorns
+        f = play(fresh(), "strike", "holyshock", who=2)
+        play(f, "divineshield")
+        D.Land(f, 1)
+        self.assertEqual((f.sides[1].health, f.landed.missed), (40, 2))
+        self.assertIn(place["divineshield"], list(f.sides[1].gone.values()))
+        f = play(fresh(), "strike", "holyshock", who=2)
+        play(f, "protection")                                                 # the Strike misses, the spell lands
+        D.Land(f, 1)
+        self.assertEqual((f.sides[1].health, f.landed.missed, f.sides[1].dodge), (36, 1, 2))
+        f = play(fresh(), "hammerwrath", who=2)
+        f.sides[1].health = 3
+        play(f, "intervention")
+        D.Land(f, 1)
+        self.assertEqual((f.sides[1].health, f.winner, f.sides[1].saved), (1, None, False))
+        self.assertEqual(f.landed.saved, 1)
+        f = play(fresh(), "strike", who=2)
+        play(f, "retribution")
+        D.Land(f, 1)
+        self.assertEqual((f.sides[1].health, f.sides[2].health), (35, 39))   # the attacker took 1 back
+        # defence in a row: the same kind, 1 more block; another kind, 1 damage ignored
+        f = play(fresh(), "guard", "sacrifice")
+        self.assertEqual((f.sides[1].block, f.last.chain), (4 + 6, "same"))
+        f = play(fresh(), "divineprot", "guard")
+        self.assertEqual((f.sides[1].soak, f.last.chain), (1, "mixed"))
+        # at most three Lasting cards (a Seal and an Aura besides)
+        f = play(fresh(), "seal", "devotion", "might", "sanctuary", "blessinglight")
+        self.assertEqual(D.CanPlay(f, 1, place["kings"]), (False, "lasting"))
+        # Reckoning, Redemption, Hammer of Wrath, Concentration Aura
+        f = fresh(); f.sides[1].recent = 2; play(f, "reckoning")
+        self.assertEqual(swings(f), [("reckoning", 6)])
+        f = play(fresh(), "divineshield", "redemption")
+        self.assertIn(place["divineshield"], list(f.sides[1].hand.values()))
+        f = play(fresh(), "hammerwrath"); f.sides[2].health = 15; D.Land(f, 2)
+        self.assertEqual(f.sides[2].health, 0)
+        f = play(fresh(), "concentration", who=2)
+        play(f, "hoj")
+        self.assertEqual(f.sides[2].dazed, 0)
+        f = play(fresh(), "wisdom")                                           # +1 energy each turn
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.sides[1].energy, 4)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_hunters_forty_pets_traps_rapid_fire_and_shots(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        road = list(D.ROAD.HUNTER.values())
+        self.assertEqual((len(road), len(set(road))), (40, 40))
+        costs = [D.CARDS[k].cost for k in road]
+        self.assertEqual([costs.count(n) for n in range(6)], [5, 12, 12, 7, 3, 1])
+        for key in road:
+            self.assertTrue(D.Text(key), key)
+            self.assertTrue(D.Name(key), key)
+            self.assertTrue(D.Icon(key), key)
+        self.assertEqual(D.Name("petwolf"), "Wolf Companion")
+        lay = lua.eval(LAY)
+        cards = road + ["strike", "guard"]
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh(energy=20):
+            f = lay(lua.table_from(cards))
+            f.sides[1].energy = energy
+            f.sides[2].energy = energy
+            return f
+
+        def play(f, *keys, who=1):
+            for key in keys:
+                ok = D.CanPlay(f, who, place[key])
+                self.assertTrue(ok_of(ok), (key, ok))
+                D.Play(f, who, place[key])
+            return f
+
+        def swings(f, who=1):
+            return [(w.key, w.amount) for w in f.sides[who].swings.values()]
+
+        # one pet at a time; it swings at your turn's start; Feed Pet and commands
+        f = play(fresh(), "pet", "petcat")
+        self.assertEqual((f.sides[1].pet, list(f.sides[1].bannerKeys.values())), ("petcat", ["petcat"]))
+        play(f, "feedpet")
+        D.Begin(f, 1, 5)
+        self.assertEqual(swings(f), [("petcat", 5)])
+        f = fresh()
+        self.assertEqual(D.CanPlay(f, 1, place["intimidation"]), (False, "pet"))
+        play(f, "petboar", "intimidation")                                    # its swing now, 2 more
+        self.assertEqual(swings(f), [("intimidation", 4)])
+        f = play(fresh(), "petwolf")                                          # the wolf's swing poisons
+        D.Begin(f, 1, 5)
+        D.Land(f, 2)
+        self.assertEqual((f.sides[2].health, f.sides[2].venom, f.sides[2].venomTurns), (38, 1, 2))
+        # traps: face down, sprung by their next attack
+        f = play(fresh(), "freezingtrap")
+        play(f, "strike", who=2)
+        self.assertEqual((swings(f, 2), f.last.sprung), ([], "freezingtrap"))
+        play(f, "raptorstrike", who=2)                                        # one trap, one attack
+        self.assertEqual(swings(f, 2), [("raptorstrike", 5)])
+        f = play(fresh(), "explosivetrap")                                   # one trap set at a time
+        self.assertEqual(D.CanPlay(f, 1, place["frosttrap"]), (False, "traps"))
+        play(f, "strike", who=2)
+        self.assertEqual(f.sides[2].health, 36)
+        play(f, "frosttrap")
+        play(f, "raptorstrike", who=2)
+        self.assertEqual((swings(f, 2)[-1], f.sides[2].dazed), (("raptorstrike", 3), 1))
+        # Rapid Fire: the next two attack cards free; Multi-Shot and Volley swing more than once
+        f = fresh(3)
+        play(f, "rapidfire", "aimedshot", "multishot")
+        self.assertEqual(f.sides[1].energy, 2)
+        self.assertEqual(swings(f), [("aimedshot", 11), ("multishot", 3), ("multishot", 3)])
+        f = play(fresh(), "volley")
+        self.assertEqual(len(swings(f)), 3)
+        # Flare: their dodges do not stop your swings; Tranquilizing Shot takes their newest card in play
+        f = play(fresh(), "raptorstrike", "flare")
+        play(f, "disengage", who=2)
+        D.Land(f, 2)
+        self.assertEqual(f.sides[2].health, 35)
+        f = play(fresh(), "aspecthawk", "trueshot", who=2)
+        play(f, "tranq")
+        self.assertEqual(list(f.sides[2].bannerKeys.values()), ["aspecthawk"])
+        f = play(fresh(), "serpentsting")                                     # 1, and poison when it hits
+        D.Land(f, 2)
+        self.assertEqual((f.sides[2].health, f.sides[2].venom), (39, 2))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_druid_mage_and_priest_forties_forms_schools_shadow_and_stealth(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        cards = []
+        for cls in ("DRUID", "MAGE", "PRIEST"):
+            road = list(D.ROAD[cls].values())
+            self.assertEqual((len(road), len(set(road))), (40, 40), cls)
+            for key in road:
+                self.assertTrue(D.Text(key) and D.Name(key) and D.Icon(key), key)
+            cards += road
+        cards += ["strike", "guard", "stealth", "ambush"]
+        lay = lua.eval(LAY)
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh(energy=20):
+            f = lay(lua.table_from(cards))
+            f.sides[1].energy = energy
+            f.sides[2].energy = energy
+            return f
+
+        def play(f, *keys, who=1):
+            for key in keys:
+                ok = D.CanPlay(f, who, place[key])
+                self.assertTrue(ok_of(ok), (key, ok))
+                D.Play(f, who, place[key])
+            return f
+
+        def swings(f, who=1):
+            return [(w.key, w.amount) for w in f.sides[who].swings.values()]
+
+        # the Druid: Cat Form makes cat cards stronger; Ferocious Bite grows with the attacks before it
+        self.assertEqual(swings(play(fresh(), "claw")), [("claw", 4)])
+        f = play(fresh(), "catform", "claw", "ferociousbite")
+        self.assertEqual(swings(f), [("claw", 4 + 2 + 1), ("ferociousbite", 3 + 2 + 2)])   # (+1: cheap, in form)
+        self.assertEqual(f.last.inForm, "catform")
+        # Stealth: Prowl lets Ravage in; an attack, or a hit taken, ends it; a card that does not attack keeps it
+        f = fresh()
+        self.assertEqual(D.CanPlay(f, 1, place["ravage"]), (False, "stealth"))
+        play(f, "prowl", "dash")
+        self.assertTrue(f.sides[1].stealth)
+        play(f, "ravage")
+        self.assertEqual((swings(f)[-1], f.sides[1].stealth), (("ravage", 9), False))
+        f = play(fresh(), "stealth")
+        play(f, "strike", who=2)
+        D.Land(f, 1)
+        self.assertEqual((f.sides[1].stealth, D.CanPlay(f, 1, place["ambush"])), (False, (False, "stealth")))
+        # Barkskin: attacks on you do 3 less this turn
+        f = play(fresh(), "barkskin")
+        play(f, "strike", who=2)
+        D.Land(f, 1)
+        self.assertEqual(f.sides[1].health, 38)
+        # the Mage: the same school twice in a row
+        f = play(fresh(), "fireblast", "scorch")
+        self.assertEqual(swings(f), [("fireblast", 5), ("scorch", 3 + 1)])
+        self.assertEqual(f.last.school, "fire")
+        f = play(fresh(), "frostbolt", "conecold")
+        self.assertEqual(f.sides[2].chilled, 3 + 2)                           # (the most chill, +2 for Frost again)
+        f = play(fresh(3), "presence", "pyroblast")                           # Presence of Mind: next card free
+        self.assertEqual((f.sides[1].energy, swings(f)), (3, [("pyroblast", 15)]))
+        f = play(fresh(), "polymorph")
+        play(f, "strike", who=2)
+        self.assertEqual(swings(f, 2), [])                                    # (Polymorph: their attack does nothing)
+        # the Priest: Shadowform makes Shadow stronger and Holy dearer
+        f = play(fresh(5), "shadowform", "mindblast")
+        self.assertEqual((swings(f), f.sides[1].energy), ([("mindblast", 10)], 0))
+        self.assertEqual(D.CanPlay(f, 1, place["smite"]), (False, "energy"))
+        f = play(fresh(0), "innerfocus", "greaterheal")                       # Inner Focus: next card free
+        self.assertEqual(f.sides[1].energy, 0)
+        # Faerie Fire: this turn's swings go through 3 block
+        f = play(fresh(), "guard", who=2)
+        play(f, "strike", "faeriefire")
+        D.Land(f, 2)
+        self.assertEqual(f.sides[2].health, 40 - 4 - 1)                       # (Strike 5 past 1 block; Faerie Fire's 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_rogues_forty_combo_points_finishers_poisons_and_stealth(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        road = list(D.ROAD.ROGUE.values())
+        self.assertEqual((len(road), len(set(road))), (40, 40))
+        self.assertEqual([[D.CARDS[k].cost for k in road].count(n) for n in range(6)], [5, 13, 11, 7, 3, 1])
+        for key in road:
+            self.assertTrue(D.Text(key) and D.Name(key) and D.Icon(key), key)
+        self.assertIn("+3 for each combo point", D.Text("eviscerate"))
+        cards = road + ["strike", "guard"]
+        lay = lua.eval(LAY)
+        place = {k: i + 1 for i, k in enumerate(cards)}
+
+        def fresh(energy=20):
+            f = lay(lua.table_from(cards))
+            f.sides[1].energy = energy
+            f.sides[2].energy = energy
+            return f
+
+        def play(f, *keys, who=1):
+            for key in keys:
+                ok = D.CanPlay(f, who, place[key])
+                self.assertTrue(ok_of(ok), (key, ok))
+                D.Play(f, who, place[key])
+            return f
+
+        def swings(f, who=1):
+            return [(w.key, w.amount) for w in f.sides[who].swings.values()]
+
+        # combo points: builders add them (5 at most), they stay across turns, a finisher spends them all
+        f = fresh()
+        self.assertEqual(D.CanPlay(f, 1, place["eviscerate"]), (False, "points"))
+        play(f, "sinister", "gouge")
+        D.Begin(f, 1, 3)
+        self.assertEqual(f.sides[1].points, 2)
+        play(f, "eviscerate")
+        self.assertEqual((swings(f)[-1], f.sides[1].points, f.last.spent), (("eviscerate", 2 + 3 * 2), 0, 2))
+        f = play(fresh(), "stealth", "premeditation", "ambush", "sinister")   # 3 + 2 + 1, kept to 5
+        self.assertEqual(f.sides[1].points, 5)
+        # Rupture: poison by the points; Kidney Shot: their next attack weaker by the points; Expose Armor: through block
+        f = play(fresh(), "sinister", "gouge", "rupture")
+        self.assertEqual((f.sides[2].venom, f.sides[2].venomTurns), (1 + 2, 3))
+        f = play(fresh(), "sinister", "gouge", "kidney")
+        self.assertEqual((f.sides[2].chilled, f.sides[2].dazed), (4, 1))
+        f = play(fresh(), "sinister", "gouge", "exposearmor")
+        self.assertTrue(all(w.pierce == 4 for w in f.sides[1].swings.values()))
+        # Slice and Dice: lasts 1 turn a point; Ruthlessness keeps one; Relentless Strikes gives energy back
+        f = play(fresh(), "sinister", "gouge", "kick", "sliceanddice")
+        self.assertEqual(f.sides[1].left["sliceanddice"], 3)
+        f = play(fresh(10), "ruthlessness", "relentless", "sinister", "gouge", "eviscerate")
+        self.assertEqual((f.sides[1].points, f.sides[1].energy), (1, 10 - 3 - 3 - 1 - 1 - 1 + 1))
+        # poison on the blade: the hits of attack cards poison; a spell does not carry it
+        f = play(fresh(), "instantpoison", "sinister")
+        D.Land(f, 2)
+        self.assertEqual((f.sides[2].venom, f.sides[2].venomTurns), (1, 2))
+        # Blade Flurry: every attack card swings again; Opportunity: Stealth attacks more; Seal Fate: more points
+        f = play(fresh(), "bladeflurry", "sinister")
+        self.assertEqual(swings(f), [("sinister", 5), ("sinister", 3)])
+        f = play(fresh(), "opportunity", "stealth", "ambush")
+        self.assertEqual(swings(f), [("ambush", 8 + 3)])
+        f = play(fresh(), "sealfate", "sinister")
+        self.assertEqual(f.sides[1].points, 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_table_window_takes_the_screen_but_leaves_the_chat_clear(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        K, lua = e.ns.Cards, e.lua
+        lua.execute("""
+            UIParent.GetWidth = function() return 1920 end
+            UIParent.GetHeight = function() return 1080 end
+            UIParent.GetEffectiveScale = function() return 1 end
+            ChatFrame1.IsShown = function() return true end
+            ChatFrame1.GetEffectiveScale = function() return 1 end
+            chatRect = { 30, 40, 460, 160 }                -- left, bottom, right, top: a short chat, lower left
+            ChatFrame1.GetLeft = function() return chatRect[1] end
+            ChatFrame1.GetBottom = function() return chatRect[2] end
+            ChatFrame1.GetRight = function() return chatRect[3] end
+            ChatFrame1.GetTop = function() return chatRect[4] end
+            DEFAULT_CHAT_FRAME = ChatFrame1
+        """)
+        frame = K.NewWindow("ControllerCamHUD_TestTable", "Test")
+
+        def box():
+            point = frame.points[1]
+            cx, cy = point[4], point[5]
+            return cx - frame.width / 2, cy - frame.height / 2, cx + frame.width / 2, cy + frame.height / 2
+
+        def clear_of_chat():
+            l, b, r, t = box()
+            cl, cb, cr, ct = K.ChatRect()
+            return r <= cl or l >= cr or t <= cb or b >= ct
+
+        # a short chat in the lower left: the window goes above it, the screen's whole width (the most room)
+        l, b, r, t = box()
+        self.assertTrue(clear_of_chat())
+        self.assertEqual((frame.width, round(l), round(r)), (1800, 60, 1860))
+        self.assertTrue(b >= 160 + 26 and t <= 1080 - K.EDGE)
+        # a tall chat on the left: the window goes beside it, the screen's whole height
+        lua.execute("chatRect = { 30, 40, 460, 900 }")
+        K.FitWindow(frame)
+        l, b, r, t = box()
+        self.assertTrue(clear_of_chat())
+        self.assertTrue(l >= 460 + K.EDGE and frame.height == 1080 - 2 * K.EDGE)
+        # no chat shown: the screen, less its edges (no more than K.MAX)
+        lua.execute("ChatFrame1.IsShown = function() return false end")
+        K.FitWindow(frame)
+        self.assertEqual((frame.width, frame.height), (1800, 1056))
+        # a small screen with no room beside the chat: over it, as before, never smaller than K.MIN
+        lua.execute("""
+            ChatFrame1.IsShown = function() return true end
+            UIParent.GetWidth = function() return 1024 end
+            UIParent.GetHeight = function() return 768 end
+            chatRect = { 30, 40, 460, 400 }
+        """)
+        K.FitWindow(frame)
+        self.assertEqual((frame.width, frame.height), (1000, 744))
+        self.assertEqual(e.errors(), [])
+
+    def test_your_deck_embers_and_the_class_road(self):
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "PALADIN"
+        D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
+        start = list(D.StartCore("PALADIN").values())
+        self.assertEqual(start, ["strike"] * 4 + ["guard"] * 4 + ["seal", "judgement"])
+        shape = D.Shape(D.StartCore("PALADIN"))
+        self.assertEqual((shape.attack, shape.block, shape.ability), (5, 4, 1))
+        self.assertEqual(D.Unlocked("PALADIN"), 3)                            # Seal, Judgement, Divine Shield
+        self.assertTrue(D.OwnsClassCard("PALADIN", "divineshield"))
+        self.assertFalse(D.OwnsClassCard("PALADIN", "flash"))
+        self.assertEqual(D.RoadGoal("PALADIN", "flash"), ("Earn 2 Embers", "0 / 2"))
+        # a match won against the dummy: 2 Embers, 2 more for the day's first win, two new cards
+        gain, new = D.Award("PALADIN", True, True, False)
+        self.assertEqual(gain, 4)
+        self.assertEqual(list(new.values()), ["flash", "devotion"])
+        self.assertIn("New Tinderbox card: Flash of Light.", "\n".join(e.mock.printed.values()))
+        gain, _ = D.Award("PALADIN", True, True, False)
+        self.assertEqual(gain, 2)                                             # (the day's first win is had)
+        self.assertEqual(D.Award("PALADIN", False, False, True)[0], 0)        # given up: nothing
+        self.assertEqual(D.Award("PALADIN", False, False, False)[0], 2)       # a player, lost: 2
+        # your deck: a card in takes a Strike's or a Guard's place; out, one comes back
+        self.assertTrue(D.AddToDeck("divineshield"))
+        core = list(D.MyCore("PALADIN").values())
+        self.assertEqual((len(core), core.count("divineshield"), core.count("strike")), (10, 1, 3))
+        self.assertEqual(D.CanAdd("divineshield"), (False, "copies"))         # once a match: one
+        for _ in range(4):
+            self.assertTrue(D.AddToDeck("flash"))
+        self.assertEqual(D.CanAdd("flash"), (False, "copies"))                # a common card: four at most
+        self.assertEqual((D.MostCopies("holywrath"), D.MostCopies("layonhands")), (2, 1))   # rare: 2; once: 1
+        self.assertFalse(ok_of(D.CanAdd("holywrath")))                        # not yours yet
+        self.assertTrue(D.RemoveFromDeck("flash"))
+        core = list(D.MyCore("PALADIN").values())
+        self.assertEqual((len(core), core.count("flash")), (10, 3))
+        # the deck travels as a character a card, and the match deals from it
+        code = D.CoreCode("PALADIN", D.MyCore("PALADIN"))
+        self.assertEqual(len(code), 10)
+        self.assertEqual(sorted(D.Deck("PALADIN", lua.table(), code).values()), sorted(core))
+        self.assertEqual(list(D.Deck("PALADIN", lua.table(), "").values()), start)
+        # the window's deck tab: LB / RB, the cards in it, a locked one a mystery
+        e.cmd("tinderbox")
+        self.assertTrue(self.press(e, "PADRSHOULDER"))
+        kind, row, _ = D.Row()
+        self.assertEqual(kind, "deck")
+        self.assertIn("Deck:", plain(W.frame.label.text))
+        self.assertIn("Your deck", plain(W.frame.tabs.text))
+        keys = [item.key for item in row.values()]
+        D.pick = keys.index("holywrath") + 1
+        W.Refresh(W)
+        slot = D.pick - W["from"]
+        self.assertTrue(W.row[slot].info.mystery)
+        self.assertIn("Embers", W.row[slot].info.goal)
+        D.pick = keys.index("flash") + 1
+        W.Refresh(W)
+        self.assertIn("Put in deck", plain(W.frame.hint.text))
+        self.assertIn("Take out of deck", plain(W.frame.hint.text))
+        self.assertTrue(self.press(e, "PAD1"))
+        self.assertEqual(list(D.MyCore("PALADIN").values()).count("flash"), 4)
+        self.assertTrue(self.press(e, "PADLSHOULDER"))
+        self.assertEqual(D.Row()[0], "cards")
         self.assertEqual(e.errors(), [])
 
     def test_creature_cards_are_earned_as_the_field_guide_counts_defeats_and_kept(self):
@@ -41850,7 +42305,7 @@ class CardDuel(unittest.TestCase):
         journal(me)
         new = list(D.Collect().values())
         self.assertEqual(set(new), {"wolfpack", "spider", "tidehunter"})      # 26 beasts; 5 murlocs, not bandits
-        self.assertIn("New card for the card duel: Wolf Pack", "\n".join(e.mock.printed.values()))
+        self.assertIn("New Tinderbox card: Wolf Pack", "\n".join(e.mock.printed.values()))
         self.assertFalse(D.Owns("imp"))                                       # (another character's defeats)
         self.assertFalse(ok_of(D.Earns("raptor")))
         self.assertIn("100 of them (26 so far)", D.HowToEarn("raptor"))
@@ -41873,24 +42328,124 @@ class CardDuel(unittest.TestCase):
         # the window: your collection between matches, X brings the picked card
         e.cmd("duel")
         W = e.ns.DuelWindow
-        self.assertIn("Cards earned: 6 of 27. Bringing 4 of 5", W.frame.status.text)
+        self.assertIn("6 of 27 cards in collection. Drafting 4 of 5", W.frame.label.text)
         self.assertEqual(D.Row()[0], "cards")
         D.pick = 1
         W.Refresh(W)
-        self.assertIn("Bring it to the draft", plain(W.frame.hint.text))
+        self.assertIn("Add to draft", plain(W.frame.hint.text))
         self.assertTrue(W.Pad(W, "PAD3"))
         self.assertTrue(D.IsBrought("wolfpack"))
-        self.assertIn("Brought to the draft", W.row[1].tag.text)
+        self.assertIn("In draft", W.row[1].tag.text)
         D.pick = 3                                                            # (Raptor Rush: not yet earned)
         W.Refresh(W)
-        self.assertIn("Earned by defeating", W.frame.why.text)
+        raptor = W.row[3]                                                     # a mystery: the goal, not the card
+        self.assertTrue(raptor.info.mystery)
+        self.assertRegex(raptor.text.text, r"^Defeat an elite, rare or boss among the beasts, or 100 of them\n\d+ / 100$")
+        self.assertEqual(raptor.name.text, "")
+        self.assertNotIn("Raptor", raptor.text.text)
+        self.assertEqual(W.frame.why.text, "")
         self.assertEqual(W.row[3].lit.shown, True)                            # (the picked card stands up)
-        self.assertNotIn("Bring it", plain(W.frame.hint.text))
+        self.assertNotIn("Add to draft", plain(W.frame.hint.text))
         kept = e.ns.saved.cardCollection(e.db.cardCollection)[me]             # (as a reload cleans it)
         self.assertEqual(kept.owned.wolfpack is not None, True)
         self.assertEqual(len(list(kept.bring.values())), 5)
         self.assertIsNone(e.ns.saved.cardCollection(lua.eval("{ x = { owned = { nope = 1 }, bring = { 'nope' } } }"))
                           .x.owned.nope)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_window_keeps_its_bands_apart_and_shows_what_the_last_turn_played(self):
+        """The window on a 1366 x 768 screen, text measured as the game would (a line per row of words): the
+        footer, the row of cards with its line over it, your side, the field and theirs stack without touching;
+        and on your turn the field still shows the cards the Target Dummy played on its turn."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "HUNTER"
+        D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
+        lua.execute("UIParent.GetWidth = function() return 1366 end; UIParent.GetHeight = function() return 768 end")
+        tall = lua.eval("""function(self)
+            local t = tostring(self.text or "")
+            if t == "" or t == " " then return 0 end
+            local n = 1
+            for _ in t:gmatch("\\n") do n = n + 1 end
+            return (self.baseSize or 12) * 1.25 * n
+        end""")
+
+        def measure():
+            for f in e.mock.frames.values():
+                if f.kind == "FontString":
+                    f.GetStringHeight = tall
+            W.Refresh(W)
+
+        e.cmd("duel")
+        self.assertTrue(self.press(e, "PAD1"))                                # A: practice (alone)
+        for _ in range(80):                                                   # on to your turn, after the dummy played
+            v = D.view
+            if v.phase == "play" and D.MyTurn() and v.f.prev and len(v.f.prev) > 0 \
+                    and v.f.prev.who == 2 and len(v.f.plays) == 0:
+                break
+            if v.phase == "draft" and D.MyPick():
+                free = [i + 1 for i, item in enumerate(D.Row()[1].values()) if not item.taken]
+                D.pick = free[0]
+                self.press(e, "PAD1")
+            elif v.phase == "play" and D.MyTurn():
+                D.Send("e")
+            e.update(1.5, 0.5)
+        f = D.view.f
+        self.assertTrue(D.MyTurn())
+        measure()
+        F = W.frame
+        self.assertEqual(F.lastWho.text, "Target Dummy")                     # what it did: still in view
+        self.assertGreaterEqual(W.logShown, 1)
+        if D.CARDS[f.prev[1].key].trap:                                        # (its trap: face down to you)
+            self.assertTrue(W.log[1].info.mystery)
+        else:
+            self.assertEqual(W.log[1].info.name, D.Name(f.prev[1].key))
+        self.assertEqual(F.headH + F.bodyH + F.footH + 2 * e.ns.Cards.GAP, F.h)
+        bh = F.bodyH
+
+        def h(fs):
+            return tall(fs)
+
+        def span(el, height):                                                 # (bottom, top) up from the body's bottom
+            p = el.points[1]
+            y = p[5]
+            if p[1].startswith("TOP"):
+                return bh + y - height, bh + y
+            return y, y + height
+
+        cards = [c for i, c in enumerate(W.row.values()) if i < W.SHOWN and c.shown]
+        self.assertTrue(cards)
+        tops = []
+        for c in cards:
+            b, t = span(c, W.cardH)
+            self.assertGreaterEqual(b - 9 - h(c.tag), -0.01)                  # the tag under it, inside the body
+            tops.append(t)
+        lb, lt = span(F.label, h(F.label))
+        self.assertGreaterEqual(lb, max(tops))                                # the line over the row
+        mine_h = h(W.mine.name) + 4 + h(W.mine.line)
+        mb, mt = span(W.mine.name, mine_h)
+        self.assertGreaterEqual(mb, lt)                                       # your side over it
+        fb, ft = span(F.field, F.field.height)
+        self.assertGreaterEqual(fb, mt)                                       # the field over you
+        them_h = h(W.them.name) + 4 + h(W.them.line)
+        tb, tt = span(W.them.name, them_h)
+        self.assertAlmostEqual(tt, bh)
+        self.assertGreaterEqual(tb, ft)                                       # theirs at the top
+        for c in list(W.log.values())[:W.logShown]:
+            cb, ct = span(c, c.h)
+            self.assertLessEqual(ct, ft)
+            self.assertGreaterEqual(cb - 4 - h(c.did), fb - 0.01)              # a card played, and what it did
+        self.assertGreater(F.field.height, 150)                               # room enough to follow a turn
+        self.assertNotEqual(W.log[1].did.text, "")                            # and under each, what it did
+        # what a play did, in words: the swing it sent (and what more it got), the block it gave
+        did = plain(W.Did(lua.eval("{ key = 'strike', who = 1, attack = 5, block = 0 }")))
+        self.assertEqual(did, "swings 5")
+        did = plain(W.Did(lua.eval("{ key = 'wolfpack', who = 1, attack = 8, block = 0 }")))
+        self.assertEqual(did, "swings 8 (+4)")                                # (3 for the pack, 1 from a Seal)
+        did = plain(W.Did(lua.eval("{ key = 'guard', who = 1, attack = 0, block = 5, chain = 'same' }")))
+        self.assertEqual(did, "+5 block\nchain: +1 block")
+        self.assertEqual(plain(W.Did(lua.eval("{ key = 'seal', who = 1, attack = 0, dealt = 0, block = 0 }"))),
+                         "stays in play")
+        self.assertEqual(W.Lasting("seal"), "+1 on each attack")
         self.assertEqual(e.errors(), [])
 
     def test_a_practice_match_against_the_training_dummy_plays_to_the_end_and_is_recorded(self):
@@ -41909,7 +42464,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(D.view.phase, "draft")
         self.assertEqual(len(list(D.view.f.draft.pool.values())), 7)          # your 2 and its 5
         self.assertEqual(D.view.classes[1], "HUNTER")
-        self.assertIn("The draft", W.frame.status.text)
+        self.assertIn("Draft:", W.frame.status.text)
         for _ in range(40):                                                   # the draft: take what is offered
             if D.view.phase != "draft":
                 break
@@ -41955,7 +42510,7 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Leave the practice", plain(W.frame.hint.text))
         self.assertTrue(self.press(e, "PAD4"))                                # Y: leave
         self.assertIsNone(D.practice)
-        self.assertIn("Practise against the training dummy", plain(W.frame.hint.text))
+        self.assertIn("Play the Target Dummy", plain(W.frame.hint.text))
         self.assertEqual(e.errors(), [])
 
     # ---- two HUDs ---------------------------------------------------------------------------------------------
@@ -42016,13 +42571,18 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(set(kel.ns.Duel.view.f.sides[1].hand.values()), {0})      # nor Kel Remy's
         seen_first = self.to_act(party)
         self.assertIn(seen_first, ("Remy", "Kel"))
-        self.assertIn("defend", plain(party[seen_first].ns.DuelWindow.frame.status.text)
+        self.assertIn("Nothing is coming", plain(party[seen_first].ns.DuelWindow.frame.status.text)
                       if party[seen_first].ns.DuelWindow.frame.IsShown(party[seen_first].ns.DuelWindow.frame)
-                      else "defend")
+                      else "Nothing is coming")
         turns = 0
         while remy.ns.Duel.view.phase == "play" and turns < 60:
             self.take_turn(party)
             turns += 1
+            for _ in range(10):                                               # (both have every play: then compare)
+                if remy.ns.Duel.view.log == kel.ns.Duel.view.log:
+                    break
+                party.run(1)
+            self.assertEqual(remy.ns.Duel.view.log, kel.ns.Duel.view.log)
             self.assertEqual(self.health(remy), self.health(kel))             # the same numbers on both HUDs
         party.run(4)
         for e in (remy, kel):
@@ -42076,12 +42636,15 @@ class CardDuel(unittest.TestCase):
         e = party[first]
         f, me = e.ns.Duel.view.f, e.ns.Duel.MySeat()
         hand = list(e.ns.Duel.Hand().values())
-        attack = [p for p in hand if f.sides[me].deck[p] in ("strike", "fireball", "execute")]
+        cheap = [p for p in hand if ok_of(e.ns.Duel.CanPlay(f, me, p))]
+        self.assertTrue(cheap)
+        e.ns.Table.Move("p" + e.ns.Duel.Place(cheap[0]))
+        party.run(2)
         log = remy.ns.Duel.view.log
-        if attack:
-            e.ns.Table.Move("p" + e.ns.Duel.Place(attack[0]))                 # an attack on the first turn
-            party.run(2)
-            self.assertEqual(remy.ns.Duel.view.log, log)
+        self.assertEqual(log, e.ns.Duel.Place(cheap[0]))
+        e.ns.Table.Move("p" + e.ns.Duel.Place(cheap[0]))                     # the same card again: discarded
+        party.run(2)
+        self.assertEqual(remy.ns.Duel.view.log, log)
         party[other].ns.Table.Move("e")                                      # not their turn
         party.run(2)
         self.assertEqual(remy.ns.Duel.view.log, log)
@@ -42129,8 +42692,8 @@ class CardDuel(unittest.TestCase):
         self.assertIsNone(ov.PAD4)
         lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: practice, no table
         lone.cmd("duel")
-        self.assertIn("join a party to play against a friend", lone.ns.DuelWindow.frame.status.text)
-        self.assertIn("Practise against the training dummy", plain(lone.ns.DuelWindow.frame.hint.text))
+        self.assertIn("Join a party to play a friend.", lone.ns.DuelWindow.frame.status.text)
+        self.assertIn("Play the Target Dummy", plain(lone.ns.DuelWindow.frame.hint.text))
         self.assertNotIn("Open a table", plain(lone.ns.DuelWindow.frame.hint.text))
         self.assertIn("card duel: no table seen", lone.ns.Duel.Describe())
         self.assertEqual(remy.errors() + kel.errors() + lone.errors(), [])

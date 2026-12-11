@@ -312,7 +312,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
-    tip = "poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
+    tip = "poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({

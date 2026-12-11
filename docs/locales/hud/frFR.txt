@@ -79,7 +79,7 @@ la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourc
 Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
-le poker (Texas Hold'em), le blackjack et le duel de cartes, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud duel (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et au duel contre le mannequin d'entraînement ; ou ouvre une table de poker ou de duel pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+le poker (Texas Hold'em), le blackjack et Tinderbox, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud tinderbox (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et à Tinderbox contre le Mannequin cible ; ou ouvre une table de poker ou de Tinderbox pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1394,24 +1394,121 @@ Chef de guerre murloc
 Fusée gobeline
 Déchiqueteur
 Charge de sapeur
+Compagnon loup
+Compagnon sanglier
+Compagnon félin
+Jugé : %d d'attaque
+Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
+Jugé : soigne %d
+Jugé : +%d d'énergie, pioche %d
+Jugé : %d d'attaque ; il perd %d d'énergie au prochain tour
+Sceau
+Aspect
+Forme
+Armure
+Aura
+Piège
+Poison
+Durable
+Coup de grâce : dépense tes points de combo
+Sacré
+Ombre
+Feu
+Givre
+Arcanes
+Sort
 %d d'attaque, ou %d contre une forteresse à %d ou moins
+%d d'attaque pour chaque coup reçu la dernière fois
+%d coups de %d
+Ton familier frappe maintenant, double
+Ton familier frappe maintenant, %d de plus
 Lance un dé : %d d'attaque plus le résultat
 Lance %d dés : leur total en attaque
 %d d'attaque, à travers %d de son blocage
 %d d'attaque qui traverse tout le blocage
 %d d'attaque ; seulement comme première carte de ton tour
+%d d'attaque, +%d par point de combo
+%d d'attaque ; seulement depuis le Camouflage
 %d d'attaque, %d de plus après une autre carte d'attaque ce tour-ci
 %d d'attaque, %d de plus pour chaque autre murloc joué avant ce tour-ci
 %d d'attaque
++1 point de combo
++%d points de combo
+Poison %d, +%d par point de combo, pendant %d tours
+Sa prochaine attaque fait %d de moins par point de combo
+Tes coups de ce tour traversent %d de blocage par point de combo
+Pendant 1 tour, +1 par point de combo
+Les coups de tes cartes d'attaque empoisonnent de %d pendant 2 tours
+Tes poisons font %d de plus
+Tes cartes d'attaque frappent encore pour %d
+Tes cartes d'attaque donnent %d point de combo de plus
+Tes coups de grâce font %d de plus
+Tes coups de grâce gardent %d point de combo
+Tes coups de grâce donnent %d d'énergie
+Tes attaques depuis le Camouflage font %d de plus
+%d de plus par carte d'attaque jouée avant ce tour-ci
+En %s : %d de plus
+En %s : soigne %d de plus
+Après une carte de Feu : %d de plus
+Après une carte de Givre : sa prochaine attaque fait %d de moins
+Après une carte d'Arcanes : pioche %d
+Chacun à travers %d de son blocage
+Empoisonne de %d pendant %d tours s'il touche
+%d de plus contre un démoniste
+Juge ton sceau : il agit et reste
+Sans sceau : %d d'attaque
+Sa prochaine attaque ne fait rien
 %d de blocage, et sa prochaine attaque fait %d de moins
 %d de blocage
-Reste en jeu : chaque carte d'attaque que tu joues fait %d de plus
-Reste en jeu : chaque carte de blocage que tu joues donne %d de plus
-Reste en jeu : ta forteresse se répare de %d au début de chacun de tes tours
-Reste en jeu : %d d'attaque au début de chacun de tes tours
-Reste en jeu : %d de blocage au début de chacun de tes tours
-Reste en jeu : ton blocage ne disparaît plus
-Reste en jeu : chaque murloc que tu joues fait %d de plus
+Sa prochaine attaque fait %d de moins
+Soigne %d
+Tes attaques font %d de plus
+Tes cartes de blocage donnent %d de plus
+Soigne %d au début de ton tour
+Pendant %d tours
+%d d'attaque au début de ton tour
+Ses coups empoisonnent de %d pendant 2 tours
+Sa prochaine attaque : il perd %d
+Sa prochaine attaque : il brûle de %d pendant %d tours
+Sa prochaine attaque : %d de moins, et %d d'énergie en moins au prochain tour
+Sa prochaine attaque : %d d'énergie en moins au prochain tour
+Tes cartes d'attaque donnent aussi %d de blocage
+Tes sorts font %d de plus
+Tes cartes d'Ombre font %d de plus
+Tes cartes sacrées coûtent %d de plus
+Ta prochaine carte coûte 0
+Les attaques contre toi font %d de moins ce tour-ci
+Tes coups de ce tour traversent %d de blocage
+Tes attaques font %d de plus ce tour-ci
+Camouflage : jusqu'à ce que tu attaques ou sois touché
+Tes coups ne peuvent pas rater ce tour-ci
+Tes %d prochaines cartes d'attaque coûtent 0 ce tour-ci
+Ton familier frappe %d plus fort
+Évasion %d au début de ton tour
+Retire sa carte en jeu la plus récente
+%d de blocage au début de ton tour
+Ton blocage ne disparaît plus
+Tes murlocs font %d de plus
+Tes attaques de coût 0-1 font %d de plus
+Tes coups te soignent de %d
+Ta première attaque du tour pioche %d
+Tes attaques affaiblissent sa prochaine attaque de %d
+Tes attaques de coût 2 ou plus frappent encore pour %d
+Les cartes sacrées et les jugements font %d de plus
+Les attaques contre toi font %d de moins
+Les attaquants subissent %d par coup
+Les attaquants subissent %d par coup ce tour
+Tu ne peux pas être étourdi ni ralenti
++%d d'énergie par tour
+La prochaine attaque contre toi rate
+Les %d prochaines attaques de mêlée contre toi ratent
+Le prochain sort contre toi rate
+Toute attaque contre toi rate ce tour
+Si ta forteresse tombe, elle reste à 1
+Ta prochaine attaque fait %d de plus
+Ta prochaine attaque retrouve toute sa force
+Met fin à ton poison
+Ta dernière carte « une fois par partie » revient dans ta main
 Ta forteresse perd %d ; tu gagnes %d d'énergie
 Ta forteresse perd %d
 La prochaine carte que tu joues ce tour donne aussi son attaque en blocage et son blocage en attaque
@@ -1426,7 +1523,8 @@ Ta dernière carte défaussée revient dans ta main
 Ta forteresse se répare de ce qu'elle inflige
 Joue pour toi une carte au hasard de son deck, gratuitement
 Une fois par partie
-Nouvelle carte pour le duel de cartes : %s. Ouvre le duel de cartes (/cchud duel) pour la voir.
+Nouvelle carte Tinderbox : %s.
+Gagne %d braises
 bêtes
 draconiens
 démons
@@ -1438,13 +1536,18 @@ murlocs
 ennemis mécaniques
 S'obtient en battant un élite, un rare ou un boss parmi les %s, ou %d d'entre eux (%d jusqu'ici)
 S'obtient en battant %d %s (%d jusqu'ici)
-Les coups du duel de cartes %d ne correspondent pas aux decks scellés : un HUD a joué une carte qu'il n'avait pas.
-Les coups du duel de cartes %d enfreignent ses règles : le HUD de l'hôte a laissé passer une carte qu'il n'aurait pas dû.
-C'est ton tour au duel de cartes.
-%s a ouvert une table de duel de cartes pour ton groupe. Ouvre le duel de cartes (/cchud duel) pour t'asseoir.
-S'entraîner contre le mannequin d'entraînement
-La laisser à la maison
-L'apporter au draft
+Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
+Vaincs %d %s
+Partie de Tinderbox %d : un HUD a joué une carte qu'il n'avait pas.
+Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contre les règles.
+À toi de jouer à Tinderbox.
+%s a ouvert une table de Tinderbox. /cchud tinderbox pour t'asseoir.
+Mannequin cible
+Jouer contre le Mannequin cible
+Retirer du draft
+Ajouter au draft
+Mettre dans le deck
+Retirer du deck
 Jouer %s
 Finir ton tour
 Prendre %s
@@ -1453,47 +1556,141 @@ Commencer la partie
 Abandonner l'entraînement
 Quitter l'entraînement
 Abandonner et partir
-Duel de cartes
-Ton choix, %d s
-%s choisit, %d s
-À toi : %d d'énergie, %d s
-Au tour de %s, %d s
+Tinderbox
+%d s
+À toi de choisir
+%s choisit
+À toi : %d d'énergie
+Tour de %s
 Pas assez d'énergie pour cette carte.
-Le défenseur ne joue aucune attaque au premier tour.
 Seulement comme première carte de ton tour.
+Seulement depuis le Camouflage.
+Aucun point de combo à dépenser.
 Ta forteresse est trop faible pour cette carte.
+Déjà trois cartes durables en jeu.
+Plus de copies : 4 d'une carte commune, 2 d'une rare, 1 d'une carte une fois par partie.
+Plus de Frappe ni de Garde à échanger.
+Aucun familier en jeu.
+Un piège est déjà posé.
 Forteresse %d
+En approche %d
+En approche %d (%d coups)
 Blocage %d
+Toute attaque rate
+Évasion %d
+Esquive %d
+Contresort %d
+Ignore %d
+Sauvé à 1, une fois
+Camouflé
+Combo %d
+Pièges %d
 Énergie %d sur %d
 Empoisonné : %d pendant %d tours
 Main %d, pioche %d, défausse %d
-En jeu : %s
+%s, encore %d tours
++%d à chaque attaque
++%d à chaque blocage
++%d à chaque murloc
+soigne %d à chaque tour
+%d d'attaque à chaque tour
+%d de blocage à chaque tour
+le blocage reste
++%d aux attaques bon marché
+les coups soignent %d
+la première attaque pioche %d
+les attaques affaiblissent les siennes de %d
+les grosses attaques frappent encore pour %d
++%d sacré
+attaques contre toi -%d
+les attaquants subissent %d
+pas d'étourdissement
+évasion %d par tour
+les coups empoisonnent de %d
+poisons +%d
+les attaques frappent encore pour %d
++%d combo
+coups de grâce +%d
+les coups de grâce gardent %d combo
+coups de grâce +%d d'énergie
+attaques camouflées +%d
+attaques +%d de blocage
+sorts +%d
+Ombre +%d
+Sacré coûte +%d
+familier +%d
+empoisonne de %d
 a fait %s
-%s joue %s
-Elle a pris %s dans son deck
-Entraîne-toi contre le mannequin d'entraînement, ou rejoins un groupe pour jouer contre un ami.
-Aucune table de duel n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et le premier qui s'assoit joue contre toi.
-A commence la partie.
+juge %s
+jugé, sans sceau
+lance %d x%d
+lance %d
+et encore %d
++%d de blocage
+chaîne : +1 de blocage
+chaîne : ignore 1
+soigne %d
+%s encore
+en %s
+a dépensé %d combo
+%s déclenché
+a retiré %s
+piège posé
+poison %d pendant %d tours
+pioche %d
+prêt à esquiver
+reste en jeu
+retirée pour la partie
+a pris %s
+en approche %d
+empoisonné
+%d bloqués
+%d raté
+-%d épines
+le blocage disparaît (%d)
+poison -%d
+Un piège, face cachée
+Rejoins un groupe pour jouer contre un ami.
+%s pour jouer contre le Mannequin cible.
+%s pour en ouvrir une.
+Aucune table ouverte.
+%s pour t'asseoir.
+Table de %s : %s.
+%s pour commencer.
+Prêt à commencer.
 En attente que %s commence la partie.
 Les deux decks sont scellés.
-Le draft : choisissez à tour de rôle parmi les cartes que vous avez apportées tous les deux. Elles retournent à leurs propriétaires après la partie.
-Tu défends en premier : aucune attaque ce tour.
-%s défend en premier : aucune attaque ce tour.
+Draft : choisissez chacun votre tour. Les cartes rentrent avec leurs propriétaires.
+Tombé sur %s : %d bloqué, %d raté, %d sur la forteresse.
+Fin du tour maintenant : %d bloqué, %d raté, tu prends %d.
+Rien ne vient sur toi ce tour.
+Tes coups tombent quand %s finit son tour.
 La partie se termine à égalité.
 %s gagne : %s a abandonné.
 %s gagne la partie.
-Cartes obtenues : %d sur %d. %d sur %d apportées au draft.
-Ton Guide de terrain compte les créatures que tu bats : active-le pour obtenir des cartes.
++%d braises
+Nouvelle carte : %s
 Entraînement
 Table de %s
 partie %d, tour %d
+Deck : %d d'attaque, %d de blocage, %d de capacité.
+%d cartes sur %d dans la collection. Draft : %d sur %d :
+Active le Guide de terrain pour obtenir des cartes.
+Cartes du draft :
+Ta main :
+Cartes du draft
+Ton deck
 Partie %d : chaque coup correspondait aux decks scellés
 Partie %d : les coups ne correspondaient pas aux decks scellés
 Prise par %s
 Apportée par %s
-Apportée au draft
+Dans le deck x%d
+Dans le deck
+Au draft
+Braises %d
+prochaine carte dans %d
 Choisir une carte
-ouvre ou ferme le duel de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Entraîne-toi contre le mannequin d'entraînement ou ouvre une table pour ton groupe ; le premier qui s'assied joue contre toi. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
+ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Joue contre le Mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
 N

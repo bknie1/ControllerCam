@@ -79,7 +79,7 @@ wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 
 Flugspiel: Klänge
 die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele
-Poker (Texas Hold'em), Blackjack und das Kartenduell, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud duel (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und das Duell gegen die Trainingspuppe; oder eröffne einen Poker- oder Dueltisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
+Poker (Texas Hold'em), Blackjack und Tinderbox, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und Tinderbox gegen die Zielattrappe; oder eröffne einen Poker- oder Tinderbox-Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1394,24 +1394,121 @@ Murlocanführer
 Goblinrakete
 Schredder
 Sprengladung
+Wolfsgefährte
+Ebergefährte
+Katzengefährte
+Gerichtet: %d Angriff
+Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
+Gerichtet: heilt %d
+Gerichtet: +%d Energie, ziehe %d
+Gerichtet: %d Angriff; sie verlieren %d Energie im nächsten Zug
+Siegel
+Aspekt
+Gestalt
+Rüstung
+Aura
+Falle
+Gift
+Dauerhaft
+Finisher: verbraucht deine Combopunkte
+Heilig
+Schatten
+Feuer
+Frost
+Arkan
+Zauber
 %d Angriff, oder %d gegen eine Festung mit %d oder weniger
+%d Angriff für jeden Treffer, den du zuletzt eingesteckt hast
+%d Hiebe zu je %d
+Dein Begleiter schlägt jetzt zu, doppelt
+Dein Begleiter schlägt jetzt zu, %d mehr
 Wirf einen Würfel: %d Angriff und die Augenzahl
 Wirf %d Würfel: ihre Summe als Angriff
 %d Angriff, durch %d ihres Blocks hindurch
 %d Angriff, der durch jeden Block geht
 %d Angriff; nur als erste Karte deines Zuges
+%d Angriff, +%d je Combopunkt
+%d Angriff; nur aus Verstohlenheit
 %d Angriff, %d mehr nach einer anderen Angriffskarte in diesem Zug
 %d Angriff, %d mehr für jeden anderen Murloc, der in diesem Zug davor gespielt wurde
 %d Angriff
++1 Combopunkt
++%d Combopunkte
+Gift %d, +%d je Combopunkt, für %d Züge
+Ihr nächster Angriff macht %d weniger je Combopunkt
+Deine Hiebe gehen diesen Zug durch %d Block je Combopunkt
+1 Zug lang, +1 je Combopunkt
+Treffer deiner Angriffskarten vergiften %d für 2 Züge
+Deine Gifte machen %d mehr
+Deine Angriffskarten holen noch einmal mit %d aus
+Deine Angriffskarten geben %d Combopunkt mehr
+Deine Finisher machen %d mehr
+Deine Finisher behalten %d Combopunkt
+Deine Finisher geben %d Energie
+Deine Angriffe aus der Verstohlenheit machen %d mehr
+%d mehr für jede Angriffskarte davor in diesem Zug
+In %s: %d mehr
+In %s: heilt %d mehr
+Nach einer Feuerkarte: %d mehr
+Nach einer Frostkarte: ihr nächster Angriff macht %d weniger
+Nach einer Arkankarte: ziehe %d
+Jeder durch %d ihres Blocks
+Vergiftet %d für %d Züge, wenn er trifft
+%d mehr gegen einen Hexenmeister
+Richte dein Siegel: Es wirkt und bleibt
+Kein Siegel: %d Angriff
+Ihr nächster Angriff bewirkt nichts
 %d Block, und ihr nächster Angriff macht %d weniger
 %d Block
-Bleibt im Spiel: jede Angriffskarte, die du spielst, macht %d mehr
-Bleibt im Spiel: jede Blockkarte, die du spielst, gibt %d mehr
-Bleibt im Spiel: deine Festung heilt %d zu Beginn jedes deiner Züge
-Bleibt im Spiel: %d Angriff zu Beginn jedes deiner Züge
-Bleibt im Spiel: %d Block zu Beginn jedes deiner Züge
-Bleibt im Spiel: dein Block verfällt nicht mehr
-Bleibt im Spiel: jeder Murloc, den du spielst, macht %d mehr
+Ihr nächster Angriff macht %d weniger
+Heilt %d
+Deine Angriffe machen %d mehr
+Deine Blockkarten geben %d mehr
+Heilt %d zu Beginn deines Zuges
+Für %d Züge
+%d Angriff zu Beginn deines Zuges
+Seine Hiebe vergiften %d für 2 Züge
+Ihr nächster Angriff: sie verlieren %d
+Ihr nächster Angriff: sie brennen %d für %d Züge
+Ihr nächster Angriff: %d weniger, und im nächsten Zug %d Energie weniger
+Ihr nächster Angriff: im nächsten Zug %d Energie weniger
+Deine Angriffskarten geben auch %d Block
+Deine Zauber machen %d mehr
+Deine Schattenkarten machen %d mehr
+Deine heiligen Karten kosten %d mehr
+Deine nächste Karte kostet 0
+Angriffe auf dich machen diesen Zug %d weniger
+Deine Hiebe gehen diesen Zug durch %d Block
+Deine Angriffe machen diesen Zug %d mehr
+Verstohlenheit: bis du angreifst oder getroffen wirst
+Deine Hiebe können diesen Zug nicht verfehlen
+Deine nächsten %d Angriffskarten kosten diesen Zug 0
+Dein Begleiter schlägt %d stärker zu
+Entgehen %d zu Beginn deines Zuges
+Entfernt ihre neueste Karte im Spiel
+%d Block zu Beginn deines Zuges
+Dein Block verfällt nicht mehr
+Deine Murlocs machen %d mehr
+Deine Angriffe mit Kosten 0-1 machen %d mehr
+Deine Treffer heilen dich um %d
+Dein erster Angriff pro Zug zieht %d
+Deine Angriffe schwächen ihren nächsten Angriff um %d
+Deine Angriffe ab Kosten 2 holen erneut für %d aus
+Heilige Karten und Richturteile machen %d mehr
+Angriffe auf dich machen %d weniger
+Angreifer erleiden %d pro Treffer
+Angreifer erleiden %d pro Treffer in diesem Zug
+Du kannst nicht benommen oder verlangsamt werden
++%d Energie pro Zug
+Der nächste Angriff auf dich verfehlt
+Die nächsten %d Nahkampfangriffe auf dich verfehlen
+Der nächste Zauber auf dich verfehlt
+Jeder Angriff auf dich verfehlt in diesem Zug
+Fällt deine Festung, bleibt sie bei 1
+Dein nächster Angriff macht %d mehr
+Dein nächster Angriff hat wieder volle Stärke
+Beendet dein Gift
+Deine letzte Einmal-pro-Partie-Karte zurück auf die Hand
 Deine Festung verliert %d; du erhältst %d Energie
 Deine Festung verliert %d
 Die nächste Karte, die du in diesem Zug spielst, gibt ihren Angriff auch als Block und ihren Block auch als Angriff
@@ -1426,7 +1523,8 @@ Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
 Deine Festung heilt, was sie anrichtet
 Spielt eine zufällige Karte ihres Decks für dich, kostenlos
 Einmal pro Partie
-Neue Karte für das Kartenduell: %s. Öffne das Kartenduell (/cchud duel), um sie zu sehen.
+Neue Tinderbox-Karte: %s.
+Verdiene %d Glut
 Wildtiere
 Drachkin
 Dämonen
@@ -1438,13 +1536,18 @@ Murlocs
 mechanische Gegner
 Verdient durch den Sieg über einen Elite, einen seltenen Gegner oder einen Boss unter den %s, oder %d von ihnen (bisher %d)
 Verdient durch den Sieg über %d %s (bisher %d)
-Die Züge von Kartenduell %d passen nicht zu den versiegelten Decks: ein HUD hat eine Karte gespielt, die es nicht hatte.
-Die Züge von Kartenduell %d brechen seine Regeln: das HUD des Gastgebers hat eine Karte durchgelassen, die es nicht hätte durchlassen dürfen.
-Du bist im Kartenduell an der Reihe.
-%s hat einen Tisch für ein Kartenduell für deine Gruppe eröffnet. Öffne das Kartenduell (/cchud duel), um dich dazuzusetzen.
-Gegen die Trainingspuppe üben
-Zu Hause lassen
-Zum Draft mitbringen
+Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
+Besiege %d %s
+Tinderbox-Partie %d: Ein HUD hat eine Karte gespielt, die es nicht hatte.
+Tinderbox-Partie %d: Das HUD des Gastgebers ließ eine Karte gegen die Regeln durch.
+Du bist dran bei Tinderbox.
+%s hat einen Tinderbox-Tisch eröffnet. /cchud tinderbox, um dich hinzusetzen.
+Zielattrappe
+Gegen die Zielattrappe spielen
+Aus dem Draft nehmen
+Zum Draft
+Ins Deck
+Aus dem Deck
 %s spielen
 Zug beenden
 %s nehmen
@@ -1453,47 +1556,141 @@ Partie beginnen
 Übung aufgeben
 Übung verlassen
 Aufgeben und gehen
-Kartenduell
-Deine Wahl, %d s
-%s wählt, %d s
-Du bist dran: %d Energie, %d s
-%s ist dran, %d s
+Tinderbox
+%d s
+Deine Wahl
+%s wählt
+Du bist dran: %d Energie
+%s ist dran
 Nicht genug Energie für diese Karte.
-Der Verteidiger spielt im ersten Zug keine Angriffe.
 Nur als erste Karte deines Zuges.
+Nur aus Verstohlenheit.
+Keine Combopunkte zum Verbrauchen.
 Deine Festung ist für diese Karte zu schwach.
+Schon drei dauerhafte Karten im Spiel.
+Keine weiteren Kopien: 4 einer gewöhnlichen Karte, 2 einer seltenen, 1 einer Karte für einmal pro Partie.
+Kein Schlag und keine Abwehr mehr zum Tauschen.
+Kein Begleiter im Spiel.
+Es ist schon eine Falle gestellt.
 Festung %d
+Eingehend %d
+Eingehend %d (%d Hiebe)
 Block %d
+Jeder Angriff verfehlt
+Entgehen %d
+Ausweichen %d
+Konter %d
+Ignoriert %d
+Bei 1 gerettet, einmal
+Verstohlen
+Combo %d
+Fallen %d
 Energie %d von %d
 Vergiftet: %d für %d Züge
 Hand %d, Nachziehstapel %d, Ablage %d
-Im Spiel: %s
+%s, noch %d Züge
++%d auf jeden Angriff
++%d auf jeden Block
++%d auf jeden Murloc
+heilt %d pro Zug
+%d Angriff pro Zug
+%d Block pro Zug
+Block bleibt
++%d auf billige Angriffe
+Treffer heilen %d
+erster Angriff zieht %d
+Angriffe schwächen ihre um %d
+große Angriffe holen erneut für %d aus
++%d heilig
+Angriffe auf dich -%d
+Angreifer erleiden %d
+nicht benommen
+Entgehen %d pro Zug
+Treffer vergiften %d
+Gifte +%d
+Angriffe holen noch einmal mit %d aus
++%d Combo
+Finisher +%d
+Finisher behalten %d Combo
+Finisher +%d Energie
+Angriffe aus der Verstohlenheit +%d
+Angriffe +%d Block
+Zauber +%d
+Schatten +%d
+Heilig kostet +%d
+Begleiter +%d
+vergiftet %d
 gewürfelt: %s
-%s spielt %s
-Sie nahm %s aus ihrem Deck
-Übe gegen die Trainingspuppe, oder tritt einer Gruppe bei, um gegen Freunde zu spielen.
-In deiner Gruppe ist kein Dueltisch offen. A eröffnet einen: deine Gruppe erfährt davon, und wer sich zuerst setzt, spielt gegen dich.
-A beginnt die Partie.
+gerichtet: %s
+gerichtet, kein Siegel
+holt aus: %d x%d
+holt aus: %d
+und nochmal %d
++%d Block
+Kette: +1 Block
+Kette: ignoriert 1
+heilt %d
+wieder %s
+in %s
+%d Combo verbraucht
+%s ausgelöst
+%s entfernt
+Falle gestellt
+Gift %d für %d Züge
+zieht %d
+weicht aus
+bleibt im Spiel
+für die Partie weg
+nahm %s
+eingehend %d
+vergiftet
+%d geblockt
+%d verfehlt
+-%d Dornen
+Block verfällt (%d)
+Gift -%d
+Eine Falle, verdeckt
+Tritt einer Gruppe bei, um gegen Freunde zu spielen.
+%s: gegen die Zielattrappe spielen.
+%s öffnet einen.
+Kein Tisch offen.
+%s: hinsetzen.
+Tisch von %s: %s.
+%s: starten.
+Bereit zum Start.
 Warte darauf, dass %s die Partie beginnt.
 Beide Decks werden versiegelt.
-Der Draft: Wählt abwechselnd aus den Karten, die ihr beide mitgebracht habt. Nach der Partie gehen sie zurück an ihre Besitzer.
-Du verteidigst zuerst: in diesem Zug keine Angriffe.
-%s verteidigt zuerst: in diesem Zug keine Angriffe.
+Draft: abwechselnd wählen. Die Karten gehen an ihre Besitzer zurück.
+Bei %s gelandet: %d geblockt, %d verfehlt, %d auf die Festung.
+Zug jetzt beenden: %d geblockt, %d verfehlt, du nimmst %d.
+In diesem Zug kommt nichts auf dich zu.
+Deine Hiebe landen, wenn %s den Zug beendet.
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
-Verdiente Karten: %d von %d. Zum Draft mitgebracht: %d von %d.
-Dein Feldführer zählt die Kreaturen, die du besiegst: schalte ihn ein, um Karten zu verdienen.
++%d Glut
+Neue Karte: %s
 Übung
 Tisch von %s
 Partie %d, Zug %d
+Deck: %d Angriff, %d Block, %d Fähigkeit.
+%d von %d Karten in der Sammlung. Im Draft: %d von %d:
+Schalte den Feldführer ein, um Karten zu verdienen.
+Draft-Pool:
+Deine Hand:
+Draft-Karten
+Dein Deck
 Partie %d: jeder Zug passte zu den versiegelten Decks
 Partie %d: die Züge passten nicht zu den versiegelten Decks
 Genommen von %s
 Mitgebracht von %s
-Zum Draft mitgebracht
+Im Deck x%d
+Im Deck
+Im Draft
+Glut %d
+nächste Karte in %d
 Karte wählen
-Kartenduell öffnen oder schließen: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Übe gegen die Trainingspuppe oder eröffne einen Tisch für deine Gruppe; wer sich zuerst hinsetzt, spielt gegen dich. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
+Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N

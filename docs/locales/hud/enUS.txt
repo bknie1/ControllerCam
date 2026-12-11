@@ -79,7 +79,7 @@ how large the flight game is drawn in the middle of the screen, in percent (100 
 Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
-poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1394,24 +1394,121 @@ Murloc Warleader
 Goblin Rocket
 Shredder
 Sapper Charge
+Wolf Companion
+Boar Companion
+Cat Companion
+Judged: %d attack
+Judged: %d attack; your attacks do %d more this turn
+Judged: mend %d
+Judged: +%d energy, draw %d
+Judged: %d attack; they lose %d energy next turn
+Seal
+Aspect
+Form
+Armor
+Aura
+Trap
+Poison
+Lasting
+Finisher: spends your combo points
+Holy
+Shadow
+Fire
+Frost
+Arcane
+Spell
 %d attack, or %d against a Stronghold at %d or less
+%d attack for each hit you took last time
+%d swings of %d
+Your pet swings now, double
+Your pet swings now, %d more
 Roll a die: %d attack and what it shows
 Roll %d dice: their total in attack
 %d attack, through %d of their block
 %d attack that goes through all block
 %d attack; only as the first card of your turn
+%d attack, +%d for each combo point
+%d attack; only from Stealth
 %d attack, %d more after another attack card this turn
 %d attack, %d more for each other Murloc played before it this turn
 %d attack
++1 combo point
++%d combo points
+Poison %d, +%d for each combo point, for %d turns
+Their next attack does %d less for each combo point
+Your swings this turn go through %d block for each combo point
+For 1 turn, +1 for each combo point
+Your attack cards' hits poison %d for 2 turns
+Your poisons do %d more
+Your attack cards swing again for %d
+Your attack cards give %d more combo point
+Your finishers do %d more
+Your finishers keep %d combo point
+Your finishers give %d energy
+Your Stealth attacks do %d more
+%d more for each attack card before it this turn
+In %s: %d more
+In %s: mend %d more
+After a Fire card: %d more
+After a Frost card: their next attack does %d less
+After an Arcane card: draw %d
+Each through %d of their block
+Poisons %d for %d turns when it hits
+%d more against a Warlock
+Judge your Seal: it acts, and stays
+No Seal: %d attack
+Their next attack does nothing
 %d block, and their next attack does %d less
 %d block
-Stays in play: each attack card you play does %d more
-Stays in play: each block card you play gives %d more
-Stays in play: your Stronghold mends %d at the start of each of your turns
-Stays in play: %d attack at the start of each of your turns
-Stays in play: %d block at the start of each of your turns
-Stays in play: your block no longer falls away
-Stays in play: each Murloc you play does %d more
+Their next attack does %d less
+Mend %d
+Your attacks do %d more
+Your block cards give %d more
+Mend %d at your turn's start
+For %d turns
+%d attack at your turn's start
+Its swings poison %d for 2 turns
+Their next attack: they lose %d
+Their next attack: they burn %d for %d turns
+Their next attack: %d less, and %d energy less next turn
+Their next attack: %d energy less next turn
+Your attack cards also give %d block
+Your spells do %d more
+Your Shadow cards do %d more
+Your Holy cards cost %d more
+Your next card costs 0
+Attacks on you do %d less this turn
+Your swings this turn go through %d block
+Your attacks do %d more this turn
+Stealth: until you attack or are hit
+Your swings can't miss this turn
+Your next %d attack cards this turn cost 0
+Your pet swings %d harder
+Evade %d at your turn's start
+Removes their newest card in play
+%d block at your turn's start
+Your block no longer falls away
+Your Murlocs do %d more
+Your 0-1 cost attacks do %d more
+Your hits mend you %d
+Your first attack each turn draws %d
+Your attacks weaken their next attack by %d
+Your 2+ cost attacks swing again for %d
+Holy cards and Judgements do %d more
+Attacks on you do %d less
+Attackers take %d per hit
+Attackers take %d per hit this turn
+You can't be dazed or chilled
++%d energy each turn
+The next attack on you misses
+The next %d melee attacks on you miss
+The next spell on you misses
+Every attack on you misses this turn
+If your Stronghold falls, it stays at 1
+Your next attack does %d more
+Your next attack is full strength again
+Ends your poison
+Your last once-a-match card back to your hand
 Your Stronghold loses %d; you gain %d energy
 Your Stronghold loses %d
 The next card you play this turn gives its attack as block and its block as attack too
@@ -1426,7 +1523,8 @@ Your last discarded card comes back to your hand
 Your Stronghold mends what it deals
 Plays a random card of their deck for you, free
 Once a match
-New card for the card duel: %s. Open the card duel (/cchud duel) to see it.
+New Tinderbox card: %s.
+Earn %d Embers
 beasts
 dragonkin
 demons
@@ -1438,13 +1536,18 @@ murlocs
 mechanical foes
 Earned by defeating an elite, a rare or a boss among the %s, or %d of them (%d so far)
 Earned by defeating %d %s (%d so far)
-The plays of card duel %d do not match the sealed decks: a HUD played a card it did not hold.
-The plays of card duel %d break its rules: the host's HUD let a card through it should not.
-Your turn in the card duel.
-%s opened a card duel table for your party. Open the card duel (/cchud duel) to sit down.
-Practise against the training dummy
-Leave it at home
-Bring it to the draft
+Defeat an elite, rare or boss among the %s, or %d of them
+Defeat %d %s
+Tinderbox match %d: a HUD played a card it did not hold.
+Tinderbox match %d: the host's HUD let a card break the rules.
+Your turn at Tinderbox.
+%s opened a Tinderbox table. /cchud tinderbox to sit down.
+Target Dummy
+Play the Target Dummy
+Remove from draft
+Add to draft
+Put in deck
+Take out of deck
 Play %s
 End your turn
 Take %s
@@ -1453,47 +1556,141 @@ Start the match
 Give up the practice
 Leave the practice
 Give up and leave
-Card duel
-Your pick, %d s
-%s picks, %d s
-Your turn: %d energy, %d s
-%s's turn, %d s
+Tinderbox
+%d s
+Your pick
+%s picks
+Your turn: %d energy
+%s's turn
 Not enough energy for this card.
-The defender plays no attacks on the first turn.
 Only as the first card of your turn.
+Only from Stealth.
+No combo points to spend.
 Your Stronghold is too low for this card.
+Three Lasting cards in play already.
+No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
+No Strike or Guard left to swap out.
+No pet in play.
+A trap is set already.
 Stronghold %d
+Incoming %d
+Incoming %d (%d swings)
 Block %d
+Every attack misses
+Evade %d
+Dodge %d
+Counter %d
+Ignore %d
+Saved at 1, once
+In Stealth
+Combo %d
+Traps %d
 Energy %d of %d
 Poisoned: %d for %d turns
 Hand %d, draw pile %d, discards %d
-In play: %s
+%s, %d turns left
++%d on each attack
++%d on each block
++%d on each Murloc
+mends %d each turn
+%d attack each turn
+%d block each turn
+block stays
++%d on cheap attacks
+hits mend %d
+first attack draws %d
+attacks weaken theirs by %d
+big attacks swing again for %d
++%d holy
+attacks on you -%d
+attackers take %d
+can't be dazed
+evade %d each turn
+hits poison %d
+poisons +%d
+attacks swing again for %d
++%d combo
+finishers +%d
+finishers keep %d combo
+finishers +%d energy
+Stealth attacks +%d
+attacks +%d block
+spells +%d
+Shadow +%d
+Holy costs +%d
+pet +%d
+poisons %d
 rolled %s
-%s plays %s
-It took %s from their deck
-Practise against the training dummy, or join a party to play against a friend.
-No duel table is open in your party. A opens one: your party is told, and the first to sit down plays you.
-A starts the match.
+judged %s
+judged, no Seal
+swings %d x%d
+swings %d
+and %d again
++%d block
+chain: +1 block
+chain: ignore 1
+mends %d
+%s again
+in %s
+spent %d combo
+sprang %s
+removed %s
+trap set
+poison %d for %d turns
+draws %d
+ready to dodge
+stays in play
+gone for the match
+took %s
+incoming %d
+poisoned
+%d blocked
+%d missed
+-%d thorns
+block fades (%d)
+poison -%d
+A trap, face down
+Join a party to play a friend.
+Press %s to play the Target Dummy.
+%s to open one.
+No table open.
+%s to sit down.
+%s's table: %s.
+%s to start.
+Ready to start.
 Waiting for %s to start the match.
 Sealing both decks.
-The draft: take turns picking from the cards both of you brought. They go home with their owners after the match.
-You defend first: no attacks on this turn.
-%s defends first: no attacks on this turn.
+Draft: take turns picking. Cards go home with their owners.
+Landed on %s: %d blocked, %d missed, %d to the Stronghold.
+End your turn now: %d blocked, %d missed, you take %d.
+Nothing is coming at you this turn.
+Your swings land when %s ends the turn.
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
-Cards earned: %d of %d. Bringing %d of %d to the draft.
-Your Field Guide counts the creatures you defeat: switch it on to earn cards.
++%d Embers
+New card: %s
 Practice
 %s's table
 match %d, turn %d
+Deck: %d attack, %d block, %d ability.
+%d of %d cards in collection. Drafting %d of %d:
+Switch on the Field Guide to earn cards.
+Draft pool:
+Your hand:
+Draft cards
+Your deck
 Match %d: every play matched the sealed decks
 Match %d: the plays did not match the sealed decks
 Taken by %s
 Brought by %s
-Brought to the draft
+In deck x%d
+In deck
+In draft
+Embers %d
+next card in %d
 Pick a card
-open or close the card duel: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Practise against the training dummy, or open a table for your party; the first to sit down plays you. You earn creature cards by defeating creatures, as your Field Guide counts them
+open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
 N

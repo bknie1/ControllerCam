@@ -79,7 +79,7 @@ o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (10
 Jogo de voo: sons
 os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas
-pôquer (Texas Hold'em), blackjack e o duelo de cartas, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud duel (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e o duelo contra o boneco de treino; ou abra uma mesa de pôquer ou de duelo para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
+pôquer (Texas Hold'em), blackjack e Tinderbox, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud tinderbox (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e Tinderbox contra o Boneco-alvo; ou abra uma mesa de pôquer ou de Tinderbox para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -1394,24 +1394,121 @@ Líder de guerra murloc
 Foguete goblin
 Retalhador
 Carga de sapador
+Companheiro lobo
+Companheiro javali
+Companheiro felino
+Julgado: %d de ataque
+Julgado: %d de ataque; seus ataques causam %d a mais neste turno
+Julgado: cura %d
+Julgado: +%d de energia, compre %d
+Julgado: %d de ataque; ele perde %d de energia no próximo turno
+Selo
+Aspecto
+Forma
+Armadura
+Aura
+Armadilha
+Veneno
+Duradoura
+Finalizador: gasta seus pontos de combo
+Sagrado
+Sombra
+Fogo
+Gélido
+Arcano
+Feitiço
 %d de ataque, ou %d contra uma fortaleza com %d ou menos
+%d de ataque por cada golpe que você levou da última vez
+%d investidas de %d
+Seu mascote ataca agora, em dobro
+Seu mascote ataca agora, %d a mais
 Role um dado: %d de ataque mais o resultado
 Role %d dados: a soma vira ataque
 %d de ataque, atravessando %d do bloqueio dele
 %d de ataque que atravessa todo o bloqueio
 %d de ataque; só como primeira carta do seu turno
+%d de ataque, +%d por ponto de combo
+%d de ataque; só em Furtividade
 %d de ataque, %d a mais depois de outra carta de ataque neste turno
 %d de ataque, %d a mais para cada outro murloc jogado antes neste turno
 %d de ataque
++1 ponto de combo
++%d pontos de combo
+Veneno %d, +%d por ponto de combo, por %d turnos
+O próximo ataque dele causa %d a menos por ponto de combo
+Suas investidas neste turno atravessam %d de bloqueio por ponto de combo
+Por 1 turno, +1 por ponto de combo
+Os acertos das suas cartas de ataque envenenam %d por 2 turnos
+Seus venenos causam %d a mais
+Suas cartas de ataque lançam outra investida de %d
+Suas cartas de ataque dão %d ponto de combo a mais
+Seus finalizadores causam %d a mais
+Seus finalizadores mantêm %d ponto de combo
+Seus finalizadores dão %d de energia
+Seus ataques em Furtividade causam %d a mais
+%d a mais para cada carta de ataque antes dela neste turno
+Em %s: %d a mais
+Em %s: cura %d a mais
+Depois de uma carta de Fogo: %d a mais
+Depois de uma carta Gélida: o próximo ataque dele causa %d a menos
+Depois de uma carta Arcana: compre %d
+Cada um atravessa %d do bloqueio dele
+Envenena %d por %d turnos se acertar
+%d a mais contra um bruxo
+Julgue seu selo: ele age e fica
+Sem selo: %d de ataque
+O próximo ataque dele não faz nada
 %d de bloqueio, e o próximo ataque dele causa %d a menos
 %d de bloqueio
-Fica em jogo: cada carta de ataque que você jogar causa %d a mais
-Fica em jogo: cada carta de bloqueio que você jogar dá %d a mais
-Fica em jogo: sua fortaleza se recupera %d no início de cada turno seu
-Fica em jogo: %d de ataque no início de cada turno seu
-Fica em jogo: %d de bloqueio no início de cada turno seu
-Fica em jogo: seu bloqueio não some mais
-Fica em jogo: cada murloc que você jogar causa %d a mais
+O próximo ataque dele causa %d a menos
+Cura %d
+Seus ataques causam %d a mais
+Suas cartas de bloqueio dão %d a mais
+Cura %d no começo do seu turno
+Por %d turnos
+%d de ataque no começo do seu turno
+Suas investidas envenenam %d por 2 turnos
+O próximo ataque dele: ele perde %d
+O próximo ataque dele: ele queima %d por %d turnos
+O próximo ataque dele: %d a menos, e %d de energia a menos no próximo turno
+O próximo ataque dele: %d de energia a menos no próximo turno
+Suas cartas de ataque também dão %d de bloqueio
+Seus feitiços causam %d a mais
+Suas cartas de Sombra causam %d a mais
+Suas cartas sagradas custam %d a mais
+Sua próxima carta custa 0
+Ataques contra você causam %d a menos neste turno
+Suas investidas neste turno atravessam %d de bloqueio
+Seus ataques causam %d a mais neste turno
+Furtividade: até você atacar ou ser atingido
+Suas investidas não podem errar neste turno
+Suas próximas %d cartas de ataque custam 0 neste turno
+Seu mascote golpeia %d mais forte
+Evasão %d no começo do seu turno
+Remove a carta em jogo mais recente dele
+%d de bloqueio no começo do seu turno
+Seu bloqueio não some mais
+Seus murlocs causam %d a mais
+Seus ataques de custo 0-1 causam %d a mais
+Seus golpes curam você em %d
+Seu primeiro ataque de cada turno compra %d
+Seus ataques enfraquecem o próximo ataque dele em %d
+Seus ataques de custo 2 ou mais golpeiam de novo por %d
+Cartas sagradas e julgamentos causam %d a mais
+Ataques contra você causam %d a menos
+Atacantes sofrem %d por golpe
+Atacantes sofrem %d por golpe neste turno
+Você não pode ser atordoado nem desacelerado
++%d de energia por turno
+O próximo ataque contra você erra
+Os próximos %d ataques corpo a corpo contra você erram
+O próximo feitiço contra você erra
+Todo ataque contra você erra neste turno
+Se sua fortaleza cair, ela fica em 1
+Seu próximo ataque causa %d a mais
+Seu próximo ataque volta à força total
+Acaba com seu veneno
+Sua última carta de uma vez por partida volta à mão
 Sua fortaleza perde %d; você ganha %d de energia
 Sua fortaleza perde %d
 A próxima carta que você jogar neste turno dá também o ataque como bloqueio e o bloqueio como ataque
@@ -1426,7 +1523,8 @@ A última carta que você descartou volta para a sua mão
 Sua fortaleza se recupera do que ela causa
 Joga uma carta aleatória do deck dele por você, de graça
 Uma vez por partida
-Nova carta para o duelo de cartas: %s. Abra o duelo de cartas (/cchud duel) para vê-la.
+Nova carta de Tinderbox: %s.
+Ganhe %d brasas
 feras
 dracônicos
 demônios
@@ -1438,13 +1536,18 @@ murlocs
 inimigos mecânicos
 Ganha-se derrotando um elite, um raro ou um chefe entre os %s, ou %d deles (%d até agora)
 Ganha-se derrotando %d %s (%d até agora)
-As jogadas do duelo de cartas %d não batem com os baralhos lacrados: um HUD jogou uma carta que não tinha.
-As jogadas do duelo de cartas %d quebram as regras: o HUD do anfitrião deixou passar uma carta que não devia.
-É a sua vez no duelo de cartas.
-%s abriu uma mesa de duelo de cartas para o seu grupo. Abra o duelo de cartas (/cchud duel) para se sentar.
-Treinar contra o boneco de treino
-Deixar em casa
-Levar ao draft
+Derrote um elite, raro ou chefe entre os %s, ou %d deles
+Derrote %d %s
+Partida de Tinderbox %d: um HUD jogou uma carta que não tinha.
+Partida de Tinderbox %d: o HUD do anfitrião deixou passar uma carta contra as regras.
+Sua vez no Tinderbox.
+%s abriu uma mesa de Tinderbox. /cchud tinderbox para sentar.
+Boneco-alvo
+Jogar contra o Boneco-alvo
+Tirar do draft
+Pôr no draft
+Pôr no baralho
+Tirar do baralho
 Jogar %s
 Encerrar o turno
 Pegar %s
@@ -1453,47 +1556,141 @@ Começar a partida
 Desistir do treino
 Sair do treino
 Desistir e sair
-Duelo de cartas
-Sua escolha, %d s
-%s escolhe, %d s
-Sua vez: %d de energia, %d s
-Vez de %s, %d s
+Tinderbox
+%d s
+Sua escolha
+%s escolhe
+Sua vez: %d de energia
+Vez de %s
 Energia insuficiente para esta carta.
-Quem defende não joga ataques no primeiro turno.
 Só como primeira carta do seu turno.
+Só em Furtividade.
+Nenhum ponto de combo para gastar.
 Sua fortaleza está baixa demais para esta carta.
+Já há três cartas duradouras em jogo.
+Sem mais cópias: 4 de uma carta comum, 2 de uma rara, 1 de uma carta de uma vez por partida.
+Nenhum Golpe ou Guarda para trocar.
+Nenhum mascote em jogo.
+Já há uma armadilha armada.
 Fortaleza %d
+Chegando %d
+Chegando %d (%d investidas)
 Bloqueio %d
+Todo ataque erra
+Evasão %d
+Esquiva %d
+Contrafeitiço %d
+Ignora %d
+Salvo em 1, uma vez
+Em Furtividade
+Combo %d
+Armadilhas %d
 Energia %d de %d
 Envenenado: %d por %d turnos
 Mão %d, monte de compra %d, descarte %d
-Em jogo: %s
+%s, faltam %d turnos
++%d em cada ataque
++%d em cada bloqueio
++%d em cada murloc
+cura %d a cada vez
+%d de ataque a cada vez
+%d de bloqueio a cada vez
+o bloqueio fica
++%d em ataques baratos
+golpes curam %d
+o primeiro ataque compra %d
+ataques enfraquecem os dele em %d
+ataques grandes golpeiam de novo por %d
++%d sagrado
+ataques contra você -%d
+atacantes sofrem %d
+não fica atordoado
+evasão %d por turno
+acertos envenenam %d
+venenos +%d
+ataques lançam outra investida de %d
++%d de combo
+finalizadores +%d
+finalizadores mantêm %d de combo
+finalizadores +%d de energia
+ataques em Furtividade +%d
+ataques +%d de bloqueio
+feitiços +%d
+Sombra +%d
+Sagrado custa +%d
+mascote +%d
+envenena %d
 tirou %s
-%s joga %s
-Pegou %s do deck dele
-Treine contra o boneco de treino, ou entre num grupo para jogar contra um amigo.
-Nenhuma mesa de duelo aberta no seu grupo. A abre uma: seu grupo é avisado, e o primeiro a se sentar joga contra você.
-A começa a partida.
+julga %s
+julgado, sem selo
+lança %d x%d
+lança %d
+e mais %d
++%d de bloqueio
+corrente: +1 de bloqueio
+corrente: ignora 1
+cura %d
+%s de novo
+em %s
+gastou %d de combo
+ativou %s
+removeu %s
+armadilha armada
+veneno %d por %d turnos
+compra %d
+pronto para esquivar
+fica em jogo
+fora da partida
+pegou %s
+chegando %d
+envenenado
+%d bloqueado
+%d errados
+-%d espinhos
+o bloqueio some (%d)
+veneno -%d
+Uma armadilha, virada para baixo
+Entre num grupo para jogar contra um amigo.
+Aperte %s para jogar contra o Boneco-alvo.
+%s para abrir uma.
+Nenhuma mesa aberta.
+%s para sentar.
+Mesa de %s: %s.
+%s para começar.
+Pronto para começar.
 Esperando %s começar a partida.
 Lacrando os dois baralhos.
-O draft: escolham alternadamente entre as cartas que os dois trouxeram. Elas voltam para os donos depois da partida.
-Você defende primeiro: sem ataques neste turno.
-%s defende primeiro: sem ataques neste turno.
+Draft: escolham em turnos. As cartas voltam com seus donos.
+Caiu sobre %s: %d bloqueado, %d errados, %d na fortaleza.
+Terminar o turno agora: %d bloqueado, %d errados, você leva %d.
+Nada vem contra você neste turno.
+Suas investidas caem quando %s terminar o turno.
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
-Cartas ganhas: %d de %d. Levando %d de %d ao draft.
-Seu Guia de campo conta as criaturas que você derrota: ative-o para ganhar cartas.
++%d brasas
+Carta nova: %s
 Treino
 Mesa de %s
 partida %d, turno %d
+Baralho: %d de ataque, %d de bloqueio, %d de habilidade.
+%d de %d cartas na coleção. No draft: %d de %d:
+Ative o Guia de campo para ganhar cartas.
+Cartas do draft:
+Sua mão:
+Cartas do draft
+Seu baralho
 Partida %d: cada jogada bateu com os baralhos lacrados
 Partida %d: as jogadas não bateram com os baralhos lacrados
 Pega por %s
 Trazida por %s
-Levada ao draft
+No baralho x%d
+No baralho
+No draft
+Brasas %d
+próxima carta em %d
 Escolher carta
-abre ou fecha o duelo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Treine contra o boneco de treino ou abra uma mesa para o seu grupo; o primeiro a sentar joga contra você. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
+abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N

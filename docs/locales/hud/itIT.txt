@@ -79,7 +79,7 @@ quanto grande viene disegnato il gioco di volo al centro dello schermo, in perce
 Gioco di volo: suoni
 i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
 Giochi di carte
-poker (Texas Hold'em), blackjack e il duello di carte, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud duel (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e al duello contro il manichino da addestramento; oppure apri un tavolo di poker o di duello per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
+poker (Texas Hold'em), blackjack e Tinderbox, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo di poker o di Tinderbox per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1394,24 +1394,121 @@ Condottiero murloc
 Razzo goblin
 Trinciatore
 Carica del geniere
+Compagno lupo
+Compagno cinghiale
+Compagno felino
+Giudicato: %d di attacco
+Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
+Giudicato: cura %d
+Giudicato: +%d di energia, pesca %d
+Giudicato: %d di attacco; perde %d di energia nel prossimo turno
+Sigillo
+Aspetto
+Forma
+Armatura
+Aura
+Trappola
+Veleno
+Duratura
+Finale: consuma i tuoi punti combo
+Sacro
+Ombra
+Fuoco
+Gelo
+Arcano
+Incantesimo
 %d di attacco, o %d contro una roccaforte a %d o meno
+%d di attacco per ogni colpo subito l'ultima volta
+%d colpi da %d
+Il tuo famiglio colpisce ora, doppio
+Il tuo famiglio colpisce ora, %d in più
 Tira un dado: %d di attacco più il risultato
 Tira %d dadi: il loro totale in attacco
 %d di attacco, attraverso %d del suo blocco
 %d di attacco che passa attraverso tutto il blocco
 %d di attacco; solo come prima carta del tuo turno
+%d di attacco, +%d per punto combo
+%d di attacco; solo da Furtività
 %d di attacco, %d in più dopo un'altra carta d'attacco in questo turno
 %d di attacco, %d in più per ogni altro murloc giocato prima in questo turno
 %d di attacco
++1 punto combo
++%d punti combo
+Veleno %d, +%d per punto combo, per %d turni
+Il suo prossimo attacco fa %d in meno per punto combo
+I tuoi colpi di questo turno attraversano %d di blocco per punto combo
+Per 1 turno, +1 per punto combo
+I colpi delle tue carte d'attacco avvelenano %d per 2 turni
+I tuoi veleni fanno %d in più
+Le tue carte d'attacco colpiscono ancora per %d
+Le tue carte d'attacco danno %d punto combo in più
+I tuoi finali fanno %d in più
+I tuoi finali conservano %d punto combo
+I tuoi finali danno %d di energia
+I tuoi attacchi da Furtività fanno %d in più
+%d in più per ogni carta d'attacco prima di essa in questo turno
+In %s: %d in più
+In %s: cura %d in più
+Dopo una carta di Fuoco: %d in più
+Dopo una carta di Gelo: il suo prossimo attacco fa %d in meno
+Dopo una carta Arcana: pesca %d
+Ognuno attraverso %d del suo blocco
+Avvelena %d per %d turni se colpisce
+%d in più contro uno stregone
+Giudica il tuo sigillo: agisce e resta
+Senza sigillo: %d di attacco
+Il suo prossimo attacco non fa nulla
 %d di blocco, e il suo prossimo attacco fa %d in meno
 %d di blocco
-Resta in gioco: ogni carta d'attacco che giochi fa %d in più
-Resta in gioco: ogni carta di blocco che giochi dà %d in più
-Resta in gioco: la tua roccaforte si ripara di %d all'inizio di ogni tuo turno
-Resta in gioco: %d di attacco all'inizio di ogni tuo turno
-Resta in gioco: %d di blocco all'inizio di ogni tuo turno
-Resta in gioco: il tuo blocco non svanisce più
-Resta in gioco: ogni murloc che giochi fa %d in più
+Il suo prossimo attacco fa %d in meno
+Cura %d
+I tuoi attacchi fanno %d in più
+Le tue carte di blocco danno %d in più
+Cura %d all'inizio del tuo turno
+Per %d turni
+%d di attacco all'inizio del tuo turno
+I suoi colpi avvelenano %d per 2 turni
+Il suo prossimo attacco: perde %d
+Il suo prossimo attacco: brucia %d per %d turni
+Il suo prossimo attacco: %d in meno, e %d di energia in meno il prossimo turno
+Il suo prossimo attacco: %d di energia in meno il prossimo turno
+Le tue carte d'attacco danno anche %d di blocco
+I tuoi incantesimi fanno %d in più
+Le tue carte d'Ombra fanno %d in più
+Le tue carte sacre costano %d in più
+La tua prossima carta costa 0
+Gli attacchi contro di te fanno %d in meno questo turno
+I tuoi colpi di questo turno attraversano %d di blocco
+I tuoi attacchi fanno %d in più questo turno
+Furtività: finché non attacchi o vieni colpito
+I tuoi colpi non possono mancare questo turno
+Le tue prossime %d carte d'attacco costano 0 questo turno
+Il tuo famiglio colpisce %d più forte
+Elusione %d all'inizio del tuo turno
+Rimuove la sua carta in gioco più recente
+%d di blocco all'inizio del tuo turno
+Il tuo blocco non svanisce più
+I tuoi murloc fanno %d in più
+I tuoi attacchi di costo 0-1 fanno %d in più
+I tuoi colpi ti curano di %d
+Il tuo primo attacco di ogni turno pesca %d
+I tuoi attacchi indeboliscono il suo prossimo attacco di %d
+I tuoi attacchi di costo 2 o più colpiscono di nuovo per %d
+Le carte sacre e i giudizi fanno %d in più
+Gli attacchi contro di te fanno %d in meno
+Chi attacca subisce %d per colpo
+Chi attacca subisce %d per colpo in questo turno
+Non puoi essere stordito né rallentato
++%d di energia ogni turno
+Il prossimo attacco contro di te manca
+I prossimi %d attacchi in mischia contro di te mancano
+Il prossimo incantesimo contro di te manca
+Ogni attacco contro di te manca in questo turno
+Se la tua roccaforte cade, resta a 1
+Il tuo prossimo attacco fa %d in più
+Il tuo prossimo attacco torna a piena forza
+Ferma il tuo veleno
+La tua ultima carta "una volta per partita" torna in mano
 La tua roccaforte perde %d; ottieni %d di energia
 La tua roccaforte perde %d
 La prossima carta che giochi in questo turno dà anche il suo attacco come blocco e il suo blocco come attacco
@@ -1426,7 +1523,8 @@ L'ultima carta che hai scartato torna nella tua mano
 La tua roccaforte si ripara di quanto infligge
 Gioca per te una carta a caso del suo mazzo, gratis
 Una volta per partita
-Nuova carta per il duello di carte: %s. Apri il duello di carte (/cchud duel) per vederla.
+Nuova carta di Tinderbox: %s.
+Guadagna %d braci
 bestie
 draconidi
 demoni
@@ -1438,13 +1536,18 @@ murloc
 nemici meccanici
 Si ottiene sconfiggendo un élite, un raro o un boss tra i %s, o %d di loro (%d finora)
 Si ottiene sconfiggendo %d %s (%d finora)
-Le giocate del duello di carte %d non corrispondono ai mazzi sigillati: un HUD ha giocato una carta che non aveva.
-Le giocate del duello di carte %d violano le sue regole: l'HUD di chi ospita ha lasciato passare una carta che non doveva.
-Tocca a te nel duello di carte.
-%s ha aperto un tavolo per un duello di carte per il tuo gruppo. Apri il duello di carte (/cchud duel) per sederti.
-Allenati contro il manichino da addestramento
-Lasciala a casa
-Portala al draft
+Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
+Sconfiggi %d %s
+Partita di Tinderbox %d: un HUD ha giocato una carta che non aveva.
+Partita di Tinderbox %d: l'HUD dell'ospite ha lasciato passare una carta contro le regole.
+Tocca a te a Tinderbox.
+%s ha aperto un tavolo di Tinderbox. /cchud tinderbox per sederti.
+Manichino bersaglio
+Gioca contro il Manichino bersaglio
+Togli dal draft
+Aggiungi al draft
+Metti nel mazzo
+Togli dal mazzo
 Gioca %s
 Termina il turno
 Prendi %s
@@ -1453,47 +1556,141 @@ Inizia la partita
 Abbandona l'allenamento
 Lascia l'allenamento
 Arrenditi ed esci
-Duello di carte
-Tocca a te scegliere, %d s
-Sceglie %s, %d s
-Tocca a te: %d di energia, %d s
-Turno di %s, %d s
+Tinderbox
+%d s
+Scegli tu
+%s sceglie
+Tocca a te: %d di energia
+Turno di %s
 Energia insufficiente per questa carta.
-Chi difende non gioca attacchi nel primo turno.
 Solo come prima carta del tuo turno.
+Solo da Furtività.
+Nessun punto combo da consumare.
 La tua roccaforte è troppo bassa per questa carta.
+Già tre carte durature in gioco.
+Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volta per partita.
+Nessun Colpo o Guardia da scambiare.
+Nessun famiglio in gioco.
+C'è già una trappola piazzata.
 Roccaforte %d
+In arrivo %d
+In arrivo %d (%d colpi)
 Blocco %d
+Ogni attacco manca
+Elusione %d
+Schivata %d
+Controincantesimo %d
+Ignora %d
+Salvato a 1, una volta
+In Furtività
+Combo %d
+Trappole %d
 Energia %d su %d
 Avvelenato: %d per %d turni
 Mano %d, mazzo da pescare %d, scarti %d
-In gioco: %s
+%s, ancora %d turni
++%d a ogni attacco
++%d a ogni blocco
++%d a ogni murloc
+cura %d ogni turno
+%d di attacco ogni turno
+%d di blocco ogni turno
+il blocco resta
++%d agli attacchi economici
+i colpi curano %d
+il primo attacco pesca %d
+gli attacchi indeboliscono i suoi di %d
+i grandi attacchi colpiscono di nuovo per %d
++%d sacro
+attacchi contro di te -%d
+chi attacca subisce %d
+non può essere stordito
+elusione %d ogni turno
+i colpi avvelenano %d
+veleni +%d
+gli attacchi colpiscono ancora per %d
++%d combo
+finali +%d
+i finali conservano %d combo
+finali +%d di energia
+attacchi da Furtività +%d
+attacchi +%d di blocco
+incantesimi +%d
+Ombra +%d
+Sacro costa +%d
+famiglio +%d
+avvelena %d
 ha tirato %s
-%s gioca %s
-Ha preso %s dal suo mazzo
-Allenati contro il manichino da addestramento, o unisciti a un gruppo per giocare contro un amico.
-Nessun tavolo da duello è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e il primo che si siede gioca contro di te.
-A inizia la partita.
+giudica %s
+giudicato, senza sigillo
+sferra %d x%d
+sferra %d
+e ancora %d
++%d di blocco
+catena: +1 di blocco
+catena: ignora 1
+cura %d
+di nuovo %s
+in %s
+ha consumato %d combo
+ha fatto scattare %s
+ha rimosso %s
+trappola piazzata
+veleno %d per %d turni
+pesca %d
+pronto a schivare
+resta in gioco
+fuori per la partita
+ha preso %s
+in arrivo %d
+avvelenato
+%d bloccati
+%d mancati
+-%d spine
+il blocco svanisce (%d)
+veleno -%d
+Una trappola, coperta
+Unisciti a un gruppo per giocare contro un amico.
+Premi %s per giocare contro il Manichino bersaglio.
+%s per aprirne uno.
+Nessun tavolo aperto.
+%s per sederti.
+Tavolo di %s: %s.
+%s per iniziare.
+Pronti a iniziare.
 In attesa che %s inizi la partita.
 Sigillo i due mazzi.
-Il draft: scegliete a turno tra le carte che avete portato entrambi. Tornano ai loro proprietari dopo la partita.
-Difendi per primo: niente attacchi in questo turno.
-%s difende per primo: niente attacchi in questo turno.
+Draft: scegliete a turno. Le carte tornano ai loro proprietari.
+Arrivato su %s: %d bloccati, %d mancati, %d alla roccaforte.
+Fine turno ora: %d bloccati, %d mancati, subisci %d.
+Questo turno non ti arriva nulla.
+I tuoi colpi arrivano quando %s finisce il turno.
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
-Carte ottenute: %d su %d. Ne porti %d su %d al draft.
-Il tuo Guida da campo conta le creature che sconfiggi: attivalo per ottenere carte.
++%d braci
+Nuova carta: %s
 Allenamento
 Tavolo di %s
 partita %d, turno %d
+Mazzo: %d di attacco, %d di blocco, %d di abilità.
+%d carte su %d nella collezione. Nel draft: %d su %d:
+Attiva la Guida da campo per ottenere carte.
+Carte del draft:
+La tua mano:
+Carte del draft
+Il tuo mazzo
 Partita %d: ogni giocata corrispondeva ai mazzi sigillati
 Partita %d: le giocate non corrispondevano ai mazzi sigillati
 Presa da %s
 Portata da %s
-Portata al draft
+Nel mazzo x%d
+Nel mazzo
+Nel draft
+Braci %d
+prossima carta tra %d
 Scegli una carta
-apre o chiude il duello di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Allenati contro il manichino da addestramento o apri un tavolo per il tuo gruppo; il primo che si siede gioca contro di te. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
+apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
 In alto
 In basso
 N

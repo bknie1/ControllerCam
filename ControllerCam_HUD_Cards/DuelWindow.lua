@@ -1,9 +1,14 @@
--- ControllerCam HUD: the card duel (the window). /cchud duel, or its key binding.
--- Across the top, the other player: their Stronghold, block, how many cards they hold, their draw pile and
--- discards, and their banners in play. In the middle, the card just played and what it did (the dice it rolled,
--- the card a Pickpocket took), whose turn it is and the seconds left. Below, your own side, and along the bottom a
--- row of cards: your hand while you play, the pool while you draft, and your collection between matches (the cards
--- you earned, and the ones still to earn, with how).
+-- ControllerCam HUD: Tinderbox, the card game (the window). /cchud tinderbox (or /cchud duel), or its key binding.
+-- It opens in the table window of Cards.lua (K.NewWindow): the game's name across the top, what the buttons do
+-- along the bottom, and the game in the body between, laid out each time it changes (W:Layout) so nothing runs
+-- into anything else, at any size of text:
+--   * at the top, the other player: their Stronghold, block, how many cards they hold, their piles, their banners;
+--   * the field fills the middle: the cards played last turn and this turn, left to right, each with what it did
+--     (the dice it rolled, the card a Pickpocket took), so the other player's turn can be followed; beside them,
+--     whose turn it is, the seconds left, and a line or two about the table;
+--   * above the row, your own side; and at the bottom of the body a row of cards with a line over it: your hand
+--     while you play, the pool while you draft, your collection between matches. A card you have not earned is a
+--     mystery: its face shows the goal that earns it, never the card.
 -- With the controller: left and right on the d-pad pick a card; A plays it, takes it in the draft, or starts what
 -- the line at the bottom says (practice against the training dummy, open a table, sit down, start the match);
 -- X ends your turn, or brings the picked card to the draft (or leaves it at home); Y leaves (during a match, that
@@ -18,20 +23,32 @@ local L = ns.L
 local C = ns.colors
 local K, T, D = ns.Cards, ns.Table, ns.Duel
 
-local W = { row = {} }
+local W = { row = {}, log = {} }
 ns.DuelWindow = W
 
-W.KEYS = { "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
+W.KEYS = { "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
-W.SHOWN = 6             -- cards in the row at once
-local WIDTH, HEIGHT = 760, 480
-local CARD_W, CARD_H = 100, 136
+W.MAX_SHOWN = 9         -- cards in the row at most (as many as the window's width takes)
+W.SHOWN = 6
+W.LOG = 8               -- cards played, shown in the field at most
+W.CARD = { min = 136, max = 230, share = 0.3, wide = 0.72 }  -- the row's cards: a share of the body's height
+W.CARD_GAP = 10
+W.LIFT = 12             -- the picked card stands up this much
 local GOLD = "|cffffd24d"
-local BAR_W = 220
+W.BLUE, W.RED, W.GREEN = { 0.55, 0.8, 1 }, { 1, 0.4, 0.35 }, { 0.45, 0.9, 0.45 }
+W.FLASH = 2.5           -- seconds a callout stays before it fades (over one more)
+local BAR_W = 240
+local FP = 12           -- room inside the field
 
 local frame
+local Pad = K.PAD
 
 local function Now() return GetTime and GetTime() or 0 end
+
+local function Colour(rgb, text)
+    local function B(x) return math.floor(x * 255 + 0.5) end
+    return ("|cff%02x%02x%02x%s|r"):format(B(rgb[1]), B(rgb[2]), B(rgb[3]), text)
+end
 
 function W.Press(key) W:Pad(key) end
 
@@ -61,109 +78,113 @@ function W.Info(key, class)
     return { name = D.Name(key), cost = c.cost, text = D.Text(key), icon = D.Icon(key), colour = colour }
 end
 
+-- A card not earned yet: the goal, never the card (a creature card's defeats; a class card's Embers)
+function W.Mystery(key, class)
+    local goal, progress
+    if D.SET_OF[key] then goal, progress = D.Goal(key) else goal, progress = D.RoadGoal(class, key) end
+    return { mystery = true, goal = goal, progress = progress }
+end
+
+-- A line with a button in it ("No table open. (A) to open one."): with a controller only. With the mouse the
+-- words to click are in the footer, and the line says nothing of buttons.
+local function Prompt(key, words)
+    if not ns.IsGamepadUI() then return nil end
+    return words:format(ns.KeyText(key))
+end
+
 ---------------------------------------------------------------------------
 -- Building
 ---------------------------------------------------------------------------
-local function Side(top)
+-- A player's side, in two lines: their name and their Stronghold's bar; then the numbers, and their piles
+local function Side(body)
     local s = {}
-    s.name = ns.FontString(frame, 12, "LEFT")
-    s.name:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, top)
-    s.barBack = frame:CreateTexture(nil, "BORDER")
+    s.name = ns.FontString(body, 14, "LEFT")
+    s.barBack = body:CreateTexture(nil, "BORDER")
     s.barBack:SetSize(BAR_W, 8)
-    s.barBack:SetPoint("TOPLEFT", s.name, "BOTTOMLEFT", 0, -5)
+    s.barBack:SetPoint("LEFT", s.name, "RIGHT", 14, 0)
     s.barBack:SetColorTexture(0.2, 0.06, 0.05, 1)
-    s.bar = frame:CreateTexture(nil, "ARTWORK")
+    s.bar = body:CreateTexture(nil, "ARTWORK")
     s.bar:SetHeight(8)
     s.bar:SetPoint("TOPLEFT", s.barBack, "TOPLEFT")
     s.bar:SetColorTexture(0.25, 0.75, 0.3, 1)
-    s.line = ns.FontString(frame, 11, "LEFT")
-    s.line:SetPoint("TOPLEFT", s.barBack, "BOTTOMLEFT", 0, -5)
-    s.piles = ns.FontString(frame, 9, "LEFT")
-    s.piles:SetPoint("TOPLEFT", s.line, "BOTTOMLEFT", 0, -3)
+    s.line = ns.FontString(body, 12, "LEFT")
+    s.line:SetPoint("TOPLEFT", s.name, "BOTTOMLEFT", 0, -4)
+    s.piles = ns.FontString(body, 10, "LEFT")
+    s.piles:SetPoint("BOTTOMLEFT", s.line, "BOTTOMRIGHT", 18, 0)
     s.piles:SetTextColor(unpack(C.muted))
-    s.banners = ns.FontString(frame, 10, "RIGHT")
-    s.banners:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, top - 2)
-    s.banners:SetWidth(360)
+    s.shield = body:CreateTexture(nil, "ARTWORK")         -- (block: a shield and its number, by the bar)
+    s.shield:SetSize(16, 16)
+    s.shield:SetPoint("LEFT", s.barBack, "RIGHT", 10, 0)
+    s.shield:SetTexture("Interface\\Icons\\INV_Shield_06")
+    s.shield:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    s.shieldText = ns.FontString(body, 13, "LEFT")
+    s.shieldText:SetPoint("LEFT", s.shield, "RIGHT", 4, 0)
+    s.shieldText:SetTextColor(unpack(W.BLUE))
+    s.callout = ns.FontString(body, 16, "LEFT")          -- (what just happened to this side: "-5", "4 blocked")
+    s.callout:SetPoint("LEFT", s.barBack, "RIGHT", 70, 0)
+    s.callout:SetAlpha(0)
+    s.guard = ns.FontString(body, 12, "LEFT")            -- (what meets the swings: dodge, counter, Divine Shield)
+    s.guard:SetPoint("LEFT", s.shieldText, "RIGHT", 12, 0)
+    s.guard:SetTextColor(unpack(W.BLUE))
+    s.banners = ns.FontString(body, 11, "RIGHT")
+    if s.banners.SetWordWrap then s.banners:SetWordWrap(true) end
     return s
 end
 
+-- A card played, in the field: a small card, and under it what it did
+local function LogCard(body)
+    local c = K.NewPlayCard(body, 80, 110)
+    c.did = ns.FontString(body, 10, "CENTER")
+    c.did:SetPoint("TOP", c, "BOTTOM", 0, -4)
+    if c.did.SetWordWrap then c.did:SetWordWrap(true) end
+    return c
+end
+
 local function Build()
-    frame = CreateFrame("Frame", "ControllerCamHUD_DuelWindow", UIParent)
-    frame:SetSize(WIDTH, HEIGHT)
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-    frame:SetFrameStrata("DIALOG")
-    frame:EnableMouse(true)
-    frame.back = frame:CreateTexture(nil, "BACKGROUND")
-    frame.back:SetAllPoints(frame)
-    frame.back:SetColorTexture(0.04, 0.06, 0.08, 0.96)
-    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
-        local t = frame:CreateTexture(nil, "BORDER")
-        t:SetPoint(side[1], frame, side[1])
-        t:SetPoint(side[2], frame, side[2])
-        t:SetHeight(1)
-        t:SetColorTexture(0.95, 0.8, 0.4, 0.6)
-    end
-    frame.title = ns.FontString(frame, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, -10)
-    frame.title:SetText(L["Card duel"])
-    frame.sub = ns.FontString(frame, 9, "LEFT")
-    frame.sub:SetPoint("LEFT", frame.title, "RIGHT", 10, -1)
-    frame.sub:SetTextColor(unpack(C.muted))
+    frame = K.NewWindow("ControllerCamHUD_DuelWindow", L["Tinderbox"])
+    local body = frame.body
 
-    W.them = Side(-38)
+    W.them = Side(body)
+    frame.tabs = ns.FontString(frame, 13, "RIGHT")            -- (the lobby's tabs, across the top: LB / RB)
+    frame.tabs:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -K.PAD, -K.PAD - 4)
 
-    -- the middle: the card just played, what it did, whose turn
-    frame.field = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    frame.field:SetPoint("TOPLEFT", frame, "TOPLEFT", 14, -112)
-    frame.field:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -14, -112)
-    frame.field:SetHeight(128)
+    -- the field: the cards of last turn and this one, whose turn, the table
+    frame.field = body:CreateTexture(nil, "BACKGROUND", nil, 1)
     frame.field:SetColorTexture(0.12, 0.09, 0.06, 0.95)
-    W.played = K.NewPlayCard(frame, 82, 112)
-    W.played:SetPoint("TOPLEFT", frame, "TOPLEFT", 30, -120)
-    frame.last = ns.FontString(frame, 12, "LEFT")
-    frame.last:SetPoint("TOPLEFT", frame, "TOPLEFT", 130, -128)
-    frame.last:SetWidth(WIDTH - 160)
-    frame.status = ns.FontString(frame, 11, "LEFT")
-    frame.status:SetPoint("TOPLEFT", frame.last, "BOTTOMLEFT", 0, -10)
-    frame.status:SetWidth(WIDTH - 160)
+    for i = 1, W.LOG do W.log[i] = LogCard(body) end
+    frame.split = body:CreateTexture(nil, "BORDER")          -- (between last turn's cards and this turn's)
+    frame.split:SetColorTexture(K.GOLD[1], K.GOLD[2], K.GOLD[3], 0.35)
+    frame.split:SetWidth(1)
+    frame.lastWho = ns.FontString(body, 11, "LEFT")         -- (whose turn the cards on the left were)
+    frame.nowWho = ns.FontString(body, 11, "LEFT")
+    frame.status = ns.FontString(body, 13, "LEFT")
     if frame.status.SetWordWrap then frame.status:SetWordWrap(true) end
-    frame.turn = ns.FontString(frame, 11, "LEFT")
-    frame.turn:SetPoint("TOPLEFT", frame.status, "BOTTOMLEFT", 0, -10)
-    frame.fair = ns.FontString(frame, 8, "RIGHT")
-    frame.fair:SetPoint("BOTTOMRIGHT", frame.field, "BOTTOMRIGHT", -8, 6)
+    frame.turn = ns.FontString(body, 14, "LEFT")
+    frame.fair = ns.FontString(body, 9, "RIGHT")
     frame.fair:SetTextColor(unpack(C.muted))
 
-    W.mine = Side(-248)
-    frame.why = ns.FontString(frame, 9, "RIGHT")
-    frame.why:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, -282)
-    frame.why:SetWidth(420)
+    W.mine = Side(body)
+    frame.why = ns.FontString(body, 12, "RIGHT")
     frame.why:SetTextColor(1, 0.55, 0.4)
 
-    -- the row of cards
-    local across = W.SHOWN * (CARD_W + 8) - 8
-    for i = 1, W.SHOWN do
-        local c = K.NewPlayCard(frame, CARD_W, CARD_H)
-        c.x = (WIDTH - across) / 2 + (i - 1) * (CARD_W + 8)
-        c:SetPoint("TOPLEFT", frame, "TOPLEFT", c.x, -310)
+    -- the row of cards, a line over it
+    frame.label = ns.FontString(body, 13, "LEFT")
+    frame.more = ns.FontString(body, 11, "RIGHT")
+    frame.more:SetTextColor(unpack(C.muted))
+    for i = 1, W.MAX_SHOWN do
+        local c = K.NewPlayCard(body, 100, 136)
         c:EnableMouse(true)
         c:SetScript("OnMouseUp", ns.Protect(function() W:Click(i) end))
         c.lit = c:CreateTexture(nil, "OVERLAY")
-        c.lit:SetPoint("TOPLEFT", c, "BOTTOMLEFT", 0, -2)
-        c.lit:SetPoint("TOPRIGHT", c, "BOTTOMRIGHT", 0, -2)
+        c.lit:SetPoint("TOPLEFT", c, "BOTTOMLEFT", 0, -3)
+        c.lit:SetPoint("TOPRIGHT", c, "BOTTOMRIGHT", 0, -3)
         c.lit:SetHeight(3)
         c.lit:SetColorTexture(1, 0.82, 0.3, 1)
         c.lit:Hide()
-        c.tag = ns.FontString(c, 8, "CENTER")              -- (whose it is, in the draft; brought, at home)
-        c.tag:SetPoint("BOTTOM", c, "BOTTOM", 0, 5)
-        c.tag:SetWidth(CARD_W - 8)
+        c.tag = ns.FontString(body, 10, "CENTER")          -- (under the card: whose it is in the draft; in draft)
+        c.tag:SetPoint("TOP", c, "BOTTOM", 0, -9)
         W.row[i] = c
     end
-    frame.more = ns.FontString(frame, 9, "CENTER")
-    frame.more:SetPoint("TOP", frame, "TOP", 0, -452)
-    frame.more:SetTextColor(unpack(C.muted))
-    frame.hint = ns.FontString(frame, 9, "LEFT")
-    frame.hint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 14, 10)
-    frame.hint:SetTextColor(unpack(C.muted))
 
     W.keys = ns.PadKeys("Duel", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
     W.act = {}                                            -- (each of A, X and Y bound only while it has a use)
@@ -176,6 +197,7 @@ local function Build()
     end))
     local wait = 0
     frame:SetScript("OnUpdate", ns.Protect(function(_, dt)        -- (the turn's seconds count down)
+        W:Fade()
         wait = wait - (dt or 0)
         if wait > 0 then return end
         wait = 0.5
@@ -183,6 +205,125 @@ local function Build()
     end))
     frame:Hide()
     W.frame = frame
+end
+
+-- The window sized to the screen, and the row's cards to the window
+function W:Fit()
+    K.FitWindow(frame)
+    local bw, bh = frame.bodyW, frame.bodyH
+    local h = math.floor(math.max(W.CARD.min, math.min(W.CARD.max, bh * W.CARD.share)))
+    local w = math.floor(h * W.CARD.wide)
+    W.cardW, W.cardH = w, h
+    W.SHOWN = math.max(3, math.min(W.MAX_SHOWN, math.floor((bw + W.CARD_GAP) / (w + W.CARD_GAP))))
+    for i, c in ipairs(W.row) do
+        K.SizePlayCard(c, w, h)
+        c.tag:SetWidth(w + W.CARD_GAP - 2)
+        if i > W.SHOWN then K.PaintPlay(c, nil); c.tag:SetText(""); c.lit:Hide() end
+    end
+end
+
+---------------------------------------------------------------------------
+-- Laying out: top down from the body's top, bottom up from its bottom; the field takes what is left
+---------------------------------------------------------------------------
+local function Text(fs, size) return (fs:GetText() or "") ~= "" and K.Height(fs, size * 1.25) or 0 end
+
+local function SideHeight(s)
+    if (s.name:GetText() or "") == "" then return 0 end
+    return math.max(Text(s.name, 14) + 4 + Text(s.line, 12), Text(s.banners, 11))
+end
+
+local function PlaceSide(s, body, y, bw)
+    s.name:ClearAllPoints()
+    s.name:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+    s.banners:ClearAllPoints()
+    s.banners:SetPoint("TOPRIGHT", body, "TOPRIGHT", 0, -y)
+    s.banners:SetWidth(bw * 0.5)
+end
+
+function W:Layout()
+    local body, bw, bh = frame.body, frame.bodyW, frame.bodyH
+    local gap = K.GAP
+    -- from the bottom: the tags under the cards, the cards, the line over them, the reason a card cannot be played
+    local tagH = K.Height(W.row[1].tag, 12)
+    local rowBottom = tagH + 12
+    local cardTop = rowBottom + W.cardH + W.LIFT
+    local n = 0
+    for i = 1, W.SHOWN do if W.row[i]:IsShown() then n = i end end
+    local across = n * (W.cardW + W.CARD_GAP) - W.CARD_GAP
+    local x0 = math.floor((bw - across) / 2)
+    for i = 1, W.SHOWN do
+        local c = W.row[i]
+        c:ClearAllPoints()
+        c:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", x0 + (i - 1) * (W.cardW + W.CARD_GAP), rowBottom + (c.up and W.LIFT or 0))
+    end
+    frame.label:ClearAllPoints()
+    frame.label:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", 0, cardTop + 8)
+    frame.label:SetWidth(bw * 0.55)
+    frame.more:ClearAllPoints()
+    frame.more:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", 0, cardTop + 8)
+    frame.why:ClearAllPoints()                            -- (why a card cannot be played: where the count is)
+    frame.why:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", 0, cardTop + 8)
+    frame.why:SetWidth(bw * 0.45)
+    local rowBlock = cardTop + 8 + math.max(Text(frame.label, 13), Text(frame.why, 12), 16)
+
+    -- from the top: the other player; above the row: you; the field between
+    local y = 0
+    local themH = SideHeight(W.them)
+    if themH > 0 then PlaceSide(W.them, body, 0, bw); y = themH + gap end
+    local mineH = SideHeight(W.mine)
+    local fieldBottom = bh - rowBlock - gap
+    if mineH > 0 then
+        PlaceSide(W.mine, body, fieldBottom - mineH, bw)
+        fieldBottom = fieldBottom - mineH - gap
+    end
+    local fieldH = math.max(80, fieldBottom - y)
+    frame.field:ClearAllPoints()
+    frame.field:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+    frame.field:SetSize(bw, fieldH)
+
+    -- in the field: the cards played (left), whose turn and the table (right)
+    local shown = W.logShown or 0
+    local right = shown > 0 and math.floor(bw * 0.3) or (bw - FP * 4)
+    local textX = bw - right - FP * 2
+    if shown == 0 then textX = FP * 2 end
+    local whoH = math.max(Text(frame.lastWho, 11), Text(frame.nowWho, 11), 14)
+    local didH = 30
+    for i = 1, shown do didH = math.max(didH, Text(W.log[i].did, 10)) end
+    local ch = math.floor(math.max(60, math.min(W.cardH, fieldH - FP * 2 - whoH - 4 - didH)))
+    local cw = math.floor(ch * W.CARD.wide)
+    local x = FP
+    for i = 1, W.LOG do
+        local c = W.log[i]
+        if i <= shown then
+            if c.w ~= cw or c.h ~= ch then K.SizePlayCard(c, cw, ch) end
+            if c.split then x = x + FP end                -- (a gap where this turn's cards begin)
+            c:ClearAllPoints()
+            c:SetPoint("TOPLEFT", body, "TOPLEFT", x, -(y + FP + whoH + 4))
+            c.did:SetWidth(cw + 8)
+            if c.split then
+                frame.split:ClearAllPoints()
+                frame.split:SetPoint("TOPLEFT", body, "TOPLEFT", x - FP, -(y + FP))
+                frame.split:SetHeight(fieldH - FP * 2)
+                frame.nowWho:ClearAllPoints()
+                frame.nowWho:SetPoint("TOPLEFT", body, "TOPLEFT", x, -(y + FP))
+            end
+            if i == 1 then
+                frame.lastWho:ClearAllPoints()
+                frame.lastWho:SetPoint("TOPLEFT", body, "TOPLEFT", x, -(y + FP))
+            end
+            x = x + cw + 10
+        end
+    end
+    local stack = Text(frame.turn, 14) + 8 + Text(frame.status, 13)
+    local top = y + math.max(FP, (fieldH - stack) / 2)
+    frame.turn:ClearAllPoints()
+    frame.turn:SetPoint("TOPLEFT", body, "TOPLEFT", textX, -top)
+    frame.turn:SetWidth(bw - textX - FP)
+    frame.status:ClearAllPoints()
+    frame.status:SetPoint("TOPLEFT", frame.turn, "BOTTOMLEFT", 0, -8)
+    frame.status:SetWidth(bw - textX - FP)
+    frame.fair:ClearAllPoints()
+    frame.fair:SetPoint("BOTTOMRIGHT", body, "TOPLEFT", bw - 8, -(y + fieldH - 6))
 end
 
 ---------------------------------------------------------------------------
@@ -197,32 +338,47 @@ function W:Clock()
     if not (frame and frame:IsShown()) then return end
     local v = D.view
     local left = W.Left(v)
-    if not (left and v.f) or D.practice then frame.turn:SetText(""); return end
+    if not (left and v.f) then frame.turn:SetText(""); return end
     local t = D.Table()
     local names = t and t.seats or {}
+    local secs = D.practice and "" or (" " .. L["%d s"]:format(left))
     if v.phase == "draft" then
-        frame.turn:SetText(D.MyPick() and (GOLD .. L["Your pick, %d s"]:format(left) .. "|r")
-            or L["%s picks, %d s"]:format(names[v.f.draft.next] or "?", left))
+        frame.turn:SetText(D.MyPick() and (GOLD .. L["Your pick"] .. secs .. "|r")
+            or (L["%s picks"]:format(names[v.f.draft.next] or "?") .. secs))
     elseif D.MyTurn() then
-        frame.turn:SetText(GOLD .. L["Your turn: %d energy, %d s"]:format(v.f.sides[D.MySeat()].energy, left) .. "|r")
+        frame.turn:SetText(GOLD .. L["Your turn: %d energy"]:format(v.f.sides[D.MySeat()].energy) .. secs .. "|r")
     else
-        frame.turn:SetText(L["%s's turn, %d s"]:format(names[v.f.toAct] or "?", left))
+        frame.turn:SetText(L["%s's turn"]:format(names[v.f.toAct] or "?") .. secs)
     end
 end
 
 local WHY = {
     energy = L["Not enough energy for this card."],
-    first = L["The defender plays no attacks on the first turn."],
     opener = L["Only as the first card of your turn."],
+    stealth = L["Only from Stealth."],
+    points = L["No combo points to spend."],
     health = L["Your Stronghold is too low for this card."],
+    lasting = L["Three Lasting cards in play already."],
+    copies = L["No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card."],
+    full = L["No Strike or Guard left to swap out."],
+    pet = L["No pet in play."],
+    traps = L["A trap is set already."],
 }
 
-local function ShowSide(s, side, name, class, mine)
+-- The swings a side has on their way to the other: their total, and how many
+local function Swings(side)
+    local total = 0
+    for _, w in ipairs(side and side.swings or {}) do total = total + w.amount end
+    return total, #(side and side.swings or {})
+end
+
+local function ShowSide(s, side, name, class, mine, other)
     s.name:SetText(name or "")
     local colour = ClassColour(class)
     if colour then s.name:SetTextColor(colour[1], colour[2], colour[3]) else s.name:SetTextColor(1, 1, 1) end
+    s.guard:SetText("")
     if not side then
-        s.barBack:Hide(); s.bar:Hide()
+        s.barBack:Hide(); s.bar:Hide(); s.shield:Hide(); s.shieldText:SetText("")
         s.line:SetText(name and class and ClassName(class) or "")
         s.piles:SetText("")
         s.banners:SetText("")
@@ -232,32 +388,244 @@ local function ShowSide(s, side, name, class, mine)
     local share = math.max(0, math.min(1, side.health / D.HEALTH))
     if share > 0 then s.bar:SetWidth(BAR_W * share); s.bar:Show() else s.bar:Hide() end
     local parts = { L["Stronghold %d"]:format(math.max(0, side.health)) }
-    if side.block > 0 then parts[#parts + 1] = L["Block %d"]:format(side.block) end
+    local incoming, count = Swings(other)
+    if incoming > 0 then
+        parts[#parts + 1] = Colour(W.RED, (count == 1 and L["Incoming %d"] or L["Incoming %d (%d swings)"])
+            :format(incoming, count))
+    end
+    if side.block > 0 then
+        parts[#parts + 1] = L["Block %d"]:format(side.block)
+        s.shield:Show()
+        s.shieldText:SetText(tostring(side.block))
+    else
+        s.shield:Hide()
+        s.shieldText:SetText("")
+    end
+    local guard = {}
+    if side.immune then guard[#guard + 1] = L["Every attack misses"] end
+    if side.evade > 0 then guard[#guard + 1] = L["Evade %d"]:format(side.evade) end
+    if side.dodge > 0 then guard[#guard + 1] = L["Dodge %d"]:format(side.dodge) end
+    if side.counter > 0 then guard[#guard + 1] = L["Counter %d"]:format(side.counter) end
+    if side.soak > 0 then guard[#guard + 1] = L["Ignore %d"]:format(side.soak) end
+    if side.saved then guard[#guard + 1] = GOLD .. L["Saved at 1, once"] .. "|r" end
+    if side.stealth then guard[#guard + 1] = GOLD .. L["In Stealth"] .. "|r" end
+    if side.points > 0 then guard[#guard + 1] = GOLD .. L["Combo %d"]:format(side.points) .. "|r" end
+    if #side.traps > 0 then guard[#guard + 1] = GOLD .. L["Traps %d"]:format(#side.traps) .. "|r" end
+    s.guard:SetText(table.concat(guard, "   "))
     if mine then parts[#parts + 1] = L["Energy %d of %d"]:format(side.energy, D.ENERGY) end
     if side.venomTurns > 0 then parts[#parts + 1] = L["Poisoned: %d for %d turns"]:format(side.venom, side.venomTurns) end
     s.line:SetText(table.concat(parts, "    "))
     s.piles:SetText(L["Hand %d, draw pile %d, discards %d"]:format(#side.hand, #side.draw, #side.discard))
     local names = {}
-    for _, key in ipairs(side.bannerKeys) do names[#names + 1] = D.Name(key) end
-    s.banners:SetText(#names > 0 and L["In play: %s"]:format(table.concat(names, ", ")) or "")
+    for _, key in ipairs(side.bannerKeys) do
+        local what = W.Lasting(key)
+        if side.left[key] then what = L["%s, %d turns left"]:format(what, side.left[key]) end
+        names[#names + 1] = GOLD .. D.Name(key) .. "|r" .. (what ~= "" and (": " .. what) or "")
+    end
+    s.banners:SetText(table.concat(names, "\n"))
 end
 
--- What the card just played did, in words
-local function Did(last, names)
+-- What a card that stays in play does, in a few words (beside the side it is in play for)
+function W.Lasting(key)
+    local c = D.CARDS[key] or {}
+    local out = {}
+    if c.sharpen then out[#out + 1] = L["+%d on each attack"]:format(c.sharpen) end
+    if c.harden then out[#out + 1] = L["+%d on each block"]:format(c.harden) end
+    if c.kinSharpen then out[#out + 1] = L["+%d on each Murloc"]:format(c.kinSharpen) end
+    if c.heal then out[#out + 1] = L["mends %d each turn"]:format(c.heal) end
+    if c.each then out[#out + 1] = L["%d attack each turn"]:format(c.each) end
+    if c.ward then out[#out + 1] = L["%d block each turn"]:format(c.ward) end
+    if c.keep then out[#out + 1] = L["block stays"] end
+    if c.cheap then out[#out + 1] = L["+%d on cheap attacks"]:format(c.cheap) end
+    if c.lightMend then out[#out + 1] = L["hits mend %d"]:format(c.lightMend) end
+    if c.firstDraw then out[#out + 1] = L["first attack draws %d"]:format(c.firstDraw) end
+    if c.chillOn then out[#out + 1] = L["attacks weaken theirs by %d"]:format(c.chillOn) end
+    if c.echo then out[#out + 1] = L["big attacks swing again for %d"]:format(c.echo) end
+    if c.holyUp then out[#out + 1] = L["+%d holy"]:format(c.holyUp) end
+    if c.dull then out[#out + 1] = L["attacks on you -%d"]:format(c.dull) end
+    if c.thorns then out[#out + 1] = L["attackers take %d"]:format(c.thorns) end
+    if c.steady then out[#out + 1] = L["can't be dazed"] end
+    if c.mana then out[#out + 1] = L["+%d energy each turn"]:format(c.mana) end
+    if c.evadeEach then out[#out + 1] = L["evade %d each turn"]:format(c.evadeEach) end
+    if c.coat then out[#out + 1] = L["hits poison %d"]:format(c.coat) end
+    if c.poisonUp then out[#out + 1] = L["poisons +%d"]:format(c.poisonUp) end
+    if c.flurry then out[#out + 1] = L["attacks swing again for %d"]:format(c.flurry) end
+    if c.cpUp then out[#out + 1] = L["+%d combo"]:format(c.cpUp) end
+    if c.finUp then out[#out + 1] = L["finishers +%d"]:format(c.finUp) end
+    if c.finKeep then out[#out + 1] = L["finishers keep %d combo"]:format(c.finKeep) end
+    if c.finEnergy then out[#out + 1] = L["finishers +%d energy"]:format(c.finEnergy) end
+    if c.stealthUp then out[#out + 1] = L["Stealth attacks +%d"]:format(c.stealthUp) end
+    if c.attackBlock then out[#out + 1] = L["attacks +%d block"]:format(c.attackBlock) end
+    if c.magicUp then out[#out + 1] = L["spells +%d"]:format(c.magicUp) end
+    if c.shadowUp then out[#out + 1] = L["Shadow +%d"]:format(c.shadowUp) end
+    if c.holyTax then out[#out + 1] = L["Holy costs +%d"]:format(c.holyTax) end
+    if c.petSharpen then out[#out + 1] = L["pet +%d"]:format(c.petSharpen) end
+    if c.bleed then out[#out + 1] = L["poisons %d"]:format(c.bleed) end
+    return table.concat(out, ", ")
+end
+
+-- What a card played did, in a few words, under it in the field: the swing it sent (and what more it got from a
+-- combo or a card in play), the block it gave (and the defence chain's bonus), and what it left behind. What its
+-- swing did when it landed is told in the field's text, at the end of the other player's turn
+function W.Did(play)
+    local c = D.CARDS[play.key] or {}
     local did = {}
-    if last.rolls then
+    local function Add(s) did[#did + 1] = s end
+    local rolled = 0
+    if play.rolls then
         local faces = {}
-        for i, r in ipairs(last.rolls) do faces[i] = tostring(r) end
-        did[#did + 1] = L["rolled %s"]:format(table.concat(faces, " + "))
+        for i, r in ipairs(play.rolls) do faces[i] = tostring(r); rolled = rolled + r end
+        Add(L["rolled %s"]:format(table.concat(faces, " + ")))
     end
-    if last.attack > 0 then did[#did + 1] = L["%d attack"]:format(last.attack) end
-    if last.block > 0 then did[#did + 1] = L["%d block"]:format(last.block) end
-    local text = L["%s plays %s"]:format(names[last.who] or "?", D.Name(last.key))
-    if #did > 0 then text = text .. ": " .. table.concat(did, ", ") end
-    if last.stole then
-        text = text .. "\n" .. L["It took %s from their deck"]:format(D.Name(last.stole.key))
+    if play.attack > 0 then
+        local more = play.attack - (c.attack or 0) - rolled
+        if play.judged ~= nil then
+            Add(play.judged and L["judged %s"]:format(D.Name(play.judged)) or L["judged, no Seal"])
+            more = 0
+        end
+        Add("|cffff6659" .. (play.multi and L["swings %d x%d"]:format(play.attack, play.multi)
+            or L["swings %d"]:format(play.attack)) .. "|r"
+            .. (more > 0 and (" " .. GOLD .. ("(+%d)"):format(more) .. "|r") or ""))
+        if play.echo then Add(L["and %d again"]:format(play.echo)) end
+    elseif play.judged ~= nil then
+        Add(play.judged and L["judged %s"]:format(D.Name(play.judged)) or L["judged, no Seal"])
     end
-    return text
+    if play.block > 0 then Add("|cff8cccff" .. L["+%d block"]:format(play.block) .. "|r") end
+    if play.chain == "same" then Add(GOLD .. L["chain: +1 block"] .. "|r")
+    elseif play.chain == "mixed" then Add(GOLD .. L["chain: ignore 1"] .. "|r") end
+    if (play.mended or 0) > 0 then Add(Colour(W.GREEN, L["mends %d"]:format(play.mended))) end
+    if play.school then Add(GOLD .. L["%s again"]:format(L[play.school == "fire" and "Fire" or play.school == "frost"
+        and "Frost" or "Arcane"]) .. "|r") end
+    if play.inForm then Add(GOLD .. L["in %s"]:format(D.Name(play.inForm)) .. "|r") end
+    if play.spent and play.spent > 0 then Add(GOLD .. L["spent %d combo"]:format(play.spent) .. "|r") end
+    if play.sprung then Add(GOLD .. L["sprang %s"]:format(D.Name(play.sprung)) .. "|r") end
+    if play.stripped then Add(L["removed %s"]:format(D.Name(play.stripped))) end
+    if c.trap then Add(GOLD .. L["trap set"] .. "|r") end
+    if c.venom then Add(L["poison %d for %d turns"]:format(c.venom, c.turns or 1)) end
+    if c.draw then Add(L["draws %d"]:format(c.draw)) end
+    if c.evade or c.dodge or c.counter or c.immune then Add("|cff8cccff" .. L["ready to dodge"] .. "|r") end
+    if c.banner then Add(GOLD .. L["stays in play"] .. "|r") end
+    if c.exhaust then Add(L["gone for the match"]) end
+    if play.stole then Add(L["took %s"]:format(D.Name(play.stole.key))) end
+    return table.concat(did, "\n")
+end
+
+---------------------------------------------------------------------------
+-- Callouts: what just happened, written large beside the side it happened to, fading after W.FLASH seconds
+---------------------------------------------------------------------------
+local function Flash(s, parts)
+    if #parts == 0 then return end
+    s.callout:SetText(table.concat(parts, "   "))
+    s.callout:SetAlpha(1)
+    s.flashAt = Now()
+end
+
+function W:Fade()
+    for _, s in ipairs({ W.them, W.mine }) do
+        if s and s.flashAt then
+            local a = 1 - math.max(0, Now() - s.flashAt - W.FLASH)
+            if a <= 0 then s.callout:SetAlpha(0); s.flashAt = nil else s.callout:SetAlpha(a) end
+        end
+    end
+end
+
+
+-- A card just played: on the side it swings at, the swing coming; on its own side, the block it gave
+function W:FlashPlay(play, sideOf)
+    local c = D.CARDS[play.key] or {}
+    local hit, own = {}, {}
+    if play.attack > 0 then hit[#hit + 1] = Colour(W.RED, L["incoming %d"]:format(play.attack)) end
+    if c.venom then hit[#hit + 1] = Colour(W.GREEN, L["poisoned"]) end
+    if play.block > 0 then own[#own + 1] = Colour(W.BLUE, L["+%d block"]:format(play.block)) end
+    if (play.mended or 0) > 0 then own[#own + 1] = Colour(W.GREEN, ("+%d"):format(play.mended)) end
+    Flash(sideOf(3 - play.who), hit)
+    Flash(sideOf(play.who), own)
+end
+
+-- Swings landed at the end of a turn: on the side they landed on, the damage, what was blocked and what missed
+function W:FlashLanded(l, sideOf)
+    if not l or #l.hits == 0 then return end
+    local on, back = {}, {}
+    if l.dealt > 0 then on[#on + 1] = Colour(W.RED, ("-%d"):format(l.dealt)) end
+    if l.blocked > 0 then on[#on + 1] = Colour(W.BLUE, L["%d blocked"]:format(l.blocked)) end
+    if l.missed > 0 then on[#on + 1] = Colour(W.BLUE, L["%d missed"]:format(l.missed)) end
+    if l.thorns > 0 then back[#back + 1] = Colour(W.RED, L["-%d thorns"]:format(l.thorns)) end
+    if l.mended > 0 then back[#back + 1] = Colour(W.GREEN, ("+%d"):format(l.mended)) end
+    Flash(sideOf(l.who), on)
+    Flash(sideOf(3 - l.who), back)
+end
+
+-- A turn begun: its block falling away, poison, what its cards in play did
+function W:FlashBegin(b, sideOf)
+    local own, other = {}, {}
+    if b.faded > 0 then own[#own + 1] = Colour(W.BLUE, L["block fades (%d)"]:format(b.faded)) end
+    if b.poison > 0 then own[#own + 1] = Colour(W.GREEN, L["poison -%d"]:format(b.poison)) end
+    if b.heal > 0 then own[#own + 1] = Colour(W.GREEN, ("+%d"):format(b.heal)) end
+    if b.ward > 0 then own[#own + 1] = Colour(W.BLUE, L["+%d block"]:format(b.ward)) end
+    if b.swing > 0 then other[#other + 1] = Colour(W.RED, L["incoming %d"]:format(b.swing)) end
+    Flash(sideOf(b.who), own)
+    Flash(sideOf(3 - b.who), other)
+end
+
+-- Something new in the match since the window last looked: its callouts (none for what was there when it opened)
+function W:Happened(v, f, mine)
+    local turnKey = v.match .. ":" .. f.turn
+    local n = #(f.plays or {})
+    local sideOf = function(seat) return seat == mine and W.mine or W.them end
+    if W.seenTurn == turnKey then
+        if n > (W.seenN or 0) and f.last then self:FlashPlay(f.last, sideOf) end
+    elseif W.seenTurn ~= nil and f.begun then
+        self:FlashBegin(f.begun, sideOf)
+        if f.prev and f.prev.landed then self:FlashLanded(f.prev.landed, sideOf) end
+        if n > 0 and f.last then self:FlashPlay(f.last, sideOf) end
+    end
+    W.seenTurn, W.seenN = turnKey, n
+end
+
+-- The cards of the turn before and this turn, in the field: oldest first, the newest W.LOG
+local function ShowLog(f, v, names, me)
+    local list = {}
+    local function Add(turn, split)
+        for i, play in ipairs(turn or {}) do list[#list + 1] = { play = play, split = split and i == 1 } end
+    end
+    if f then Add(f.prev, false); Add(f.plays, f.prev ~= nil and #(f.prev) > 0) end
+    while #list > W.LOG do table.remove(list, 1) end
+    local hasSplit = false
+    for i, c in ipairs(W.log) do
+        local e = list[i]
+        if e then
+            local secret = D.CARDS[e.play.key] and D.CARDS[e.play.key].trap and e.play.who ~= me
+            if secret then                                -- (their trap: face down, until it springs)
+                K.PaintPlay(c, { mystery = true, goal = L["A trap, face down"], progress = "" })
+                c.did:SetText(GOLD .. L["trap set"] .. "|r")
+            else
+                K.PaintPlay(c, W.Info(e.play.key, v.classes[e.play.who]))
+                c.did:SetText(W.Did(e.play))
+            end
+            c.split = e.split and i > 1
+            if c.split then hasSplit = true end
+            c:SetAlpha(i == #list and 1 or 0.8)
+        else
+            K.PaintPlay(c, nil)
+            c.did:SetText("")
+            c.split = false
+        end
+    end
+    W.logShown = #list
+    local first = list[1] and list[1].play.who
+    local now = f and f.plays and f.plays.who
+    frame.lastWho:SetText(first and (names[first] or "?") or "")
+    frame.nowWho:SetText(hasSplit and now and (names[now] or "?") or "")
+    if hasSplit then frame.split:Show() else frame.split:Hide() end
+end
+
+local function Lines(...)
+    local out = {}
+    for i = 1, select("#", ...) do
+        local line = select(i, ...)
+        if line and line ~= "" then out[#out + 1] = line end
+    end
+    return table.concat(out, "\n")
 end
 
 local function Status(t, v, f, names)
@@ -265,30 +633,58 @@ local function Status(t, v, f, names)
     local kind = D.Row()
     if not t then
         if kind == "cards" and not grouped then
-            return L["Practise against the training dummy, or join a party to play against a friend."]
+            return Lines(L["Join a party to play a friend."], Prompt("PAD1", L["Press %s to play the Target Dummy."]))
         end
-        return L["No duel table is open in your party. A opens one: your party is told, and the first to sit down plays you."]
+        local open = Prompt("PAD1", L["%s to open one."])
+        return Lines(L["No table open."] .. (open and (" " .. open) or ""), Prompt("PAD4", L["Press %s to play the Target Dummy."]))
     elseif not D.AtTable(t) then
-        return L["%s's table: %s. A sits you down."]:format(t.host, table.concat(names, ", "))
+        local sit = #t.seats < D.SEATS and Prompt("PAD1", L["%s to sit down."])
+        return Lines(L["%s's table: %s."]:format(t.host, table.concat(names, ", ")) .. (sit and (" " .. sit) or ""))
     elseif not v or v.phase == "wait" then
         if D.Hosting() then
-            return #names >= 2 and L["A starts the match."] or L["Waiting for your party to sit down."]
+            return #names >= 2 and (Prompt("PAD1", L["%s to start."]) or L["Ready to start."])
+                or L["Waiting for your party to sit down."]
         end
         return L["Waiting for %s to start the match."]:format(t.host)
     elseif v.phase == "seal" then
         return L["Sealing both decks."]
     elseif v.phase == "draft" then
-        return L["The draft: take turns picking from the cards both of you brought. They go home with their owners after the match."]
+        return L["Draft: take turns picking. Cards go home with their owners."]
     elseif v.phase == "play" and f then
-        if D.MyTurn() and f.turn == 1 then return L["You defend first: no attacks on this turn."] end
-        if f.turn == 1 then return L["%s defends first: no attacks on this turn."]:format(names[f.toAct] or "?") end
-        return ""
+        local lines = {}
+        local l = f.prev and f.prev.landed
+        if l and #l.hits > 0 then
+            lines[#lines + 1] = L["Landed on %s: %d blocked, %d missed, %d to the Stronghold."]:format(
+                names[l.who] or "?", l.blocked, l.missed, l.dealt)
+        end
+        local me = D.MySeat()
+        if D.MyTurn() then
+            local fc = D.Forecast()
+            if fc and #fc.hits > 0 then
+                lines[#lines + 1] = GOLD .. L["End your turn now: %d blocked, %d missed, you take %d."]:format(
+                    fc.blocked, fc.missed, fc.dealt) .. "|r"
+            else
+                lines[#lines + 1] = L["Nothing is coming at you this turn."]
+            end
+        elseif me and Swings(f.sides[me]) > 0 then
+            lines[#lines + 1] = L["Your swings land when %s ends the turn."]:format(names[f.toAct] or "?")
+        end
+        return Lines(unpack(lines))
     elseif v.phase == "over" then
         local how, who = v.ended:match("^(%a)(%d?)$")
         who = tonumber(who)
         if how == "t" then return L["The match ends even."] end
         if how == "f" and who then return L["%s wins: %s gave up."]:format(names[who] or "?", names[3 - who] or "?") end
-        if who then return L["%s wins the match."]:format(names[who] or "?") end
+        local won = who and L["%s wins the match."]:format(names[who] or "?") or nil
+        local e = D.earned
+        local got
+        if e and e.embers and e.embers > 0 then
+            got = L["+%d Embers"]:format(e.embers)
+            local new = {}
+            for _, key in ipairs(e.cards or {}) do new[#new + 1] = D.Name(key) end
+            if #new > 0 then got = got .. "  " .. GOLD .. L["New card: %s"]:format(table.concat(new, ", ")) .. "|r" end
+        end
+        if won then return Lines(won, got) end
     end
     return ""
 end
@@ -303,37 +699,51 @@ function W:Refresh()
     local mine, theirs = me or 2, me and (3 - me) or 1
     local kind, row = D.Row()
 
-    local status = Status(t, v, f, names)
-    if kind == "cards" then
-        local owned = 0
-        for _, item in ipairs(row) do if item.owned then owned = owned + 1 end end
-        status = status .. "\n" .. L["Cards earned: %d of %d. Bringing %d of %d to the draft."]:format(owned, #row,
-            #D.Bringing(), D.BRING)
-        if ns.db and ns.db.fieldGuide == false then
-            status = status .. "\n" .. L["Your Field Guide counts the creatures you defeat: switch it on to earn cards."]
-        end
-    end
-    frame.status:SetText(status)
+    frame.status:SetText(Status(t, v, f, names))
     local sub = ""
     if D.practice then sub = L["Practice"]
     elseif t then sub = L["%s's table"]:format(t.host) end
     if t and v and v.match > 0 and f and v.phase ~= "draft" then sub = sub .. ", " .. L["match %d, turn %d"]:format(v.match, f.turn) end
     frame.sub:SetText(sub)
 
+    -- the line over the row
+    if kind == "deck" then
+        local _, _, core = D.Row()
+        local n = D.Shape(core)
+        frame.label:SetText(L["Deck: %d attack, %d block, %d ability."]:format(n.attack, n.block, n.ability))
+    elseif kind == "cards" then
+        local owned = 0
+        for _, item in ipairs(row) do if item.owned then owned = owned + 1 end end
+        local label = L["%d of %d cards in collection. Drafting %d of %d:"]:format(owned, #row, #D.Bringing(), D.BRING)
+        if ns.db and ns.db.fieldGuide == false then label = label .. "  " .. L["Switch on the Field Guide to earn cards."] end
+        frame.label:SetText(label)
+    elseif kind == "draft" then
+        frame.label:SetText(L["Draft pool:"])
+    else
+        frame.label:SetText(me and L["Your hand:"] or "")
+    end
+
     -- the two sides (a spectator sees the host's side as its own)
     local playing = f and (v.phase == "play" or v.phase == "over")
-    ShowSide(W.them, playing and f.sides[theirs] or nil, names[theirs], v and v.classes[theirs], false)
-    ShowSide(W.mine, playing and f.sides[mine] or nil, names[mine], v and v.classes[mine], me ~= nil)
+    ShowSide(W.them, playing and f.sides[theirs] or nil, names[theirs], v and v.classes[theirs], false,
+        playing and f.sides[mine] or nil)
+    ShowSide(W.mine, playing and f.sides[mine] or nil, names[mine], v and v.classes[mine], me ~= nil,
+        playing and f.sides[theirs] or nil)
 
-    -- the card just played
-    local last = playing and f.last
-    if last then
-        K.PaintPlay(W.played, W.Info(last.key, v.classes[last.who]))
-        frame.last:SetText(Did(last, names))
+    -- the lobby's tabs
+    local lobby = kind == "cards" or kind == "deck"
+    if lobby then
+        local function Tab(on, text) return on and (GOLD .. text .. "|r") or ("|cff8c8c8c" .. text .. "|r") end
+        local tabs = Tab(kind == "cards", L["Draft cards"]) .. "    " .. Tab(kind == "deck", L["Your deck"])
+        if ns.IsGamepadUI() then tabs = ns.KeyText("PADLSHOULDER") .. "  " .. tabs .. "  " .. ns.KeyText("PADRSHOULDER") end
+        frame.tabs:SetText(tabs)
     else
-        K.PaintPlay(W.played, nil)
-        frame.last:SetText("")
+        frame.tabs:SetText("")
     end
+
+    -- the cards played last turn and this one, and what just happened
+    ShowLog(playing and f or nil, v, names, me)
+    if playing and v.phase == "play" then self:Happened(v, f, mine) else W.seenTurn, W.seenN = nil, nil end
     local fair = D.fair
     frame.fair:SetText(fair and v and fair.match == v.match and (fair.ok
         and L["Match %d: every play matched the sealed decks"]:format(fair.match)
@@ -345,12 +755,19 @@ function W:Refresh()
     W.from = from
     local why = ""
     for i, c in ipairs(W.row) do
-        local item = row[from + i]
+        local item = i <= W.SHOWN and row[from + i]
         c.tag:SetText("")
+        c.up = false
         if item then
-            K.PaintPlay(c, W.Info(item.key, v and v.classes[mine]))
             local up = from + i == D.pick
             local dim = false
+            if (kind == "cards" or kind == "deck") and not item.owned then
+                K.PaintPlay(c, W.Mystery(item.key, D.MyClass()))
+            elseif kind == "deck" then
+                K.PaintPlay(c, W.Info(item.key, D.MyClass()))
+            else
+                K.PaintPlay(c, W.Info(item.key, v and v.classes[mine]))
+            end
             if kind == "hand" then
                 local ok, reason = D.CanPlay(f, me, item.place)
                 dim = D.MyTurn() and not ok
@@ -359,14 +776,18 @@ function W:Refresh()
                 dim = item.taken ~= nil
                 if item.taken then c.tag:SetText(L["Taken by %s"]:format(names[item.taken] or "?"))
                 else c.tag:SetText(L["Brought by %s"]:format(names[item.from] or "?")) end
-            else
-                dim = not item.owned
-                if D.IsBrought(item.key) then c.tag:SetText(GOLD .. L["Brought to the draft"] .. "|r") end
-                if up then why = item.owned and "" or D.HowToEarn(item.key) end
+            elseif kind == "deck" then
+                if (item.inDeck or 0) > 1 then c.tag:SetText(GOLD .. L["In deck x%d"]:format(item.inDeck) .. "|r")
+                elseif (item.inDeck or 0) == 1 then c.tag:SetText(GOLD .. L["In deck"] .. "|r") end
+                if up and item.owned then
+                    local ok, reason = D.CanAdd(item.key)
+                    if not ok and (item.inDeck or 0) == 0 then why = WHY[reason] or "" end
+                end
+            elseif D.IsBrought(item.key) then
+                c.tag:SetText(GOLD .. L["In draft"] .. "|r")
             end
             c:SetAlpha(dim and 0.45 or 1)
-            c:ClearAllPoints()
-            c:SetPoint("TOPLEFT", frame, "TOPLEFT", c.x, up and -300 or -310)
+            c.up = up
             if up then c.lit:Show() else c.lit:Hide() end
         else
             K.PaintPlay(c, nil)
@@ -374,7 +795,14 @@ function W:Refresh()
         end
     end
     frame.why:SetText(why)
-    frame.more:SetText(#row > W.SHOWN and ("%d / %d"):format(D.pick or 1, #row) or "")
+    local more = (why == "" and #row > W.SHOWN) and ("%d / %d"):format(D.pick or 1, #row) or ""
+    if kind == "deck" and why == "" then
+        local left, key = D.NextCard(D.MyClass())
+        local embers = L["Embers %d"]:format(D.Embers())
+        if left and key then embers = embers .. ", " .. L["next card in %d"]:format(left) end
+        more = embers .. (more ~= "" and ("    " .. more) or "")
+    end
+    frame.more:SetText(more)
     frame.turn:SetText("")
     W:Clock()
 
@@ -382,12 +810,15 @@ function W:Refresh()
     local choices = D.Choices()
     local hints = {}
     if #row > 1 then hints[#hints + 1] = { "PADDLEFT", L["Pick a card"], mouse = false } end
+    if lobby then hints[#hints + 1] = { "PADRSHOULDER", kind == "deck" and L["Draft cards"] or L["Your deck"] } end
     if choices.a then hints[#hints + 1] = { "PAD1", choices.a[1] } end
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
     hints[#hints + 1] = { "PAD2", L["Close"] }
     ns.Hints(frame.hint, hints, W.Press)
     for which, k in pairs(W.act) do k:Set(choices[which] ~= nil) end
+    K.Footer(frame)
+    W:Layout()
 end
 
 ---------------------------------------------------------------------------
@@ -399,6 +830,8 @@ function W:Pad(key)
     local pick = (key == "PAD1" and choices.a) or (key == "PAD3" and choices.x) or (key == "PAD4" and choices.y)
     if pick then
         pick[2]()
+    elseif key == "PADLSHOULDER" or key == "PADRSHOULDER" then
+        if not D.Tab() then return false end
     elseif key == "PADDLEFT" then D.Move(-1)
     elseif key == "PADDRIGHT" then D.Move(1)
     elseif key == "PAD2" or key == "ESCAPE" then
@@ -434,6 +867,7 @@ end
 function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
+    self:Fit()                                            -- (the screen may have changed since: its share)
     frame:Show()
     self.keys:Set(true)
     D.Collect()                                           -- (cards earned since the last look)
@@ -451,6 +885,7 @@ T.onChange = function()
 end
 
 function ControllerCamHUD_Duel() ns.Protect(function() W:Toggle() end)() end
-BINDING_NAME_CCHUD_DUEL = L["Card duel"]
-ns.RegisterCommand("duel", function() W:Toggle() end, "/cchud duel",
-    "open or close the card duel: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Practise against the training dummy, or open a table for your party; the first to sit down plays you. You earn creature cards by defeating creatures, as your Field Guide counts them")
+BINDING_NAME_CCHUD_DUEL = L["Tinderbox"]
+ns.RegisterCommand("tinderbox", function() W:Toggle() end, "/cchud tinderbox",
+    "open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
+ns.RegisterCommand("duel", function() W:Toggle() end)    -- (its first name, still understood; not in the help)

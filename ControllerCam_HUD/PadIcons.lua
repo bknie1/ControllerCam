@@ -223,6 +223,7 @@ function ns.Hints(fs, items, press, sep)
             if wide > 0 and x > 0 and x + w > wide then x, row = 0, row + 1 end
             chip:ClearAllPoints()
             chip:SetPoint("TOPLEFT", fs, "TOPLEFT", x, -row * I.CHIP_HIGH)
+            chip.row = row                              -- (a window's footer grows by its rows: Cards.lua K.Footer)
             x = x + w + I.CHIP_GAP
             chip:Show()
         end

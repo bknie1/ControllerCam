@@ -36,50 +36,298 @@ local ICONS = [[Interface\Icons\]]
 -- your next turn's start). draw (cards drawn), kinDraw (more after a card of its tribe this turn). raise (the last
 -- card of your discards back into your hand). leech (your Stronghold mends what it dealt). roll (that many dice of
 -- six, added to its attack). steal (a random card of the other player's deck, played for you, free).
+-- Attacks are swings: they land at the end of the other player's turn, after they have had their turn to meet
+-- them. magic (a spell: a counter stops it, a dodge does not); holy (a spell; Sanctity Aura and the like add to it).
+-- The Paladin's: seal (one Seal in play at a time; judged: what a Judgement makes it do), aura (one Aura at a time),
+-- judge (Judgement; bare: its attack with no Seal), cheap (+attack on attack cards of cost 0-1), lightMend (your
+-- hits mend you), firstDraw (your first attack each turn draws), chillOn (your attacks weaken their next one), echo
+-- (your 2+ cost attacks swing again), thorns (an attacker loses that much per hit), steady (you cannot be dazed or
+-- chilled), holyUp, dull (attacks on you do less), mana (+energy each turn), dodge / counter / evade (the next melee
+-- / spell / any swings miss), immune (every swing misses this turn), saves (your Stronghold stays at 1, once), spikes
+-- (thorns this turn), mend, free (your weakened attack mended), cleanse (your poison ended), fury (your next attack
+-- does more), reckon (attack for each hit you took last time), bane / baneUp (more against that class), redeem (the
+-- last once-a-match card back in hand).
 -- Class cards take the game's own spell name and icon (spell); the name after it is for a client without it.
 D.CARDS = {
     strike       = { cost = 1, attack = 5, icon = ICONS .. "INV_Sword_04" },
     guard        = { cost = 1, block = 4, icon = ICONS .. "INV_Shield_06" },
     -- the classes'
-    shieldwall   = { cost = 2, block = 11, spell = 871, name = "Shield Wall", icon = ICONS .. "Ability_Warrior_ShieldWall" },
-    execute      = { cost = 1, attack = 4, finish = 12, spell = 5308, name = "Execute", icon = ICONS .. "INV_Sword_48" },
-    seal         = { cost = 1, banner = true, sharpen = 1, spell = 21084, name = "Seal of Righteousness",
-                     icon = ICONS .. "Ability_ThunderBolt" },
-    divineshield = { cost = 2, block = 14, exhaust = true, spell = 642, name = "Divine Shield",
-                     icon = ICONS .. "Spell_Holy_DivineIntervention" },
-    aimedshot    = { cost = 2, attack = 9, pierce = 3, spell = 19434, name = "Aimed Shot", icon = ICONS .. "INV_Spear_07" },
-    pet          = { cost = 2, banner = true, each = 2, spell = 883, name = "Call Pet",
+    shieldwall   = { cost = 2, hold = true, block = 12, spell = 871, name = "Shield Wall", icon = ICONS .. "Ability_Warrior_ShieldWall" },
+    execute      = { cost = 1, attack = 6, finish = 12, spell = 5308, name = "Execute", icon = ICONS .. "INV_Sword_48" },
+    aimedshot    = { cost = 2, attack = 11, pierce = 3, spell = 19434, name = "Aimed Shot", icon = ICONS .. "INV_Spear_07" },
+    pet          = { cost = 2, banner = true, pet = true, each = 3, spell = 883, name = "Call Pet",
                      icon = ICONS .. "Ability_Hunter_BeastCall" },
-    backstab     = { cost = 0, attack = 4, opener = true, spell = 53, name = "Backstab", icon = ICONS .. "Ability_BackStab" },
+    backstab     = { cost = 0, attack = 4, opener = true, cp = 1, spell = 53, name = "Backstab", icon = ICONS .. "Ability_BackStab" },
+    -- the Rogue's Stealth and the cards that need it (the start of the Rogue's forty)
+    stealth      = { cost = 0, stealth = true, spell = 1784, name = "Stealth", icon = ICONS .. "Ability_Stealth" },
+    ambush       = { cost = 2, attack = 8, needsStealth = true, cp = 2, spell = 8676, name = "Ambush",
+                     icon = ICONS .. "Ability_Rogue_Ambush" },
+    cheapshot    = { cost = 0, attack = 1, daze = 1, needsStealth = true, cp = 2, spell = 1833, name = "Cheap Shot",
+                     icon = ICONS .. "Ability_CheapShot" },
+    vanish       = { cost = 2, stealth = true, evade = 1, exhaust = true, spell = 1856, name = "Vanish",
+                     icon = ICONS .. "Ability_Vanish" },
     evasion      = { cost = 1, block = 6, spell = 5277, name = "Evasion", icon = ICONS .. "Spell_Shadow_ShadowWard" },
     shield       = { cost = 1, block = 7, exhaust = true, spell = 17, name = "Power Word: Shield",
                      icon = ICONS .. "Spell_Holy_PowerWordShield" },
-    renew        = { cost = 1, banner = true, heal = 2, spell = 139, name = "Renew", icon = ICONS .. "Spell_Holy_Renew" },
-    bolt         = { cost = 1, attack = 6, spell = 403, name = "Lightning Bolt", icon = ICONS .. "Spell_Nature_Lightning" },
-    stoneskin    = { cost = 1, banner = true, harden = 2, spell = 8071, name = "Stoneskin Totem",
+    renew        = { cost = 1, banner = true, lasts = 3, heal = 3, spell = 139, name = "Renew", icon = ICONS .. "Spell_Holy_Renew" },
+    bolt         = { cost = 1, attack = 6, magic = true, spell = 403, name = "Lightning Bolt", icon = ICONS .. "Spell_Nature_Lightning" },
+    stoneskin    = { cost = 1, banner = true, lasts = 5, harden = 2, spell = 8071, name = "Stoneskin Totem",
                      icon = ICONS .. "Spell_Nature_StoneSkinTotem" },
-    fireball     = { cost = 2, attack = 10, spell = 133, name = "Fireball", icon = ICONS .. "Spell_Fire_FlameBolt" },
-    frostnova    = { cost = 1, block = 4, chill = 3, spell = 122, name = "Frost Nova", icon = ICONS .. "Spell_Frost_FrostNova" },
-    lifetap      = { cost = 0, hurt = 3, energy = 1, spell = 1454, name = "Life Tap",
+    fireball     = { cost = 2, attack = 12, magic = true, school = "fire", spell = 133, name = "Fireball", icon = ICONS .. "Spell_Fire_FlameBolt" },
+    frostnova    = { cost = 1, block = 4, chill = 3, school = "frost", spell = 122, name = "Frost Nova", icon = ICONS .. "Spell_Frost_FrostNova" },
+    lifetap      = { cost = 0, draw = 1, hurt = 2, energy = 1, spell = 1454, name = "Life Tap",
                      icon = ICONS .. "Spell_Shadow_BurningSpirit" },
-    shadowbolt   = { cost = 2, attack = 10, spell = 686, name = "Shadow Bolt", icon = ICONS .. "Spell_Shadow_ShadowBolt" },
-    bearform     = { cost = 1, both = true, spell = 5487, name = "Bear Form", icon = ICONS .. "Ability_Racial_BearForm" },
-    rejuv        = { cost = 2, banner = true, heal = 3, spell = 774, name = "Rejuvenation",
+    shadowbolt   = { cost = 2, attack = 12, magic = true, spell = 686, name = "Shadow Bolt", icon = ICONS .. "Spell_Shadow_ShadowBolt" },
+    bearform     = { cost = 1, banner = true, aura = true, form = true, harden = 1, attackBlock = 1, spell = 5487, name = "Bear Form", icon = ICONS .. "Ability_Racial_BearForm" },
+    rejuv        = { cost = 2, banner = true, lasts = 3, heal = 3, spell = 774, name = "Rejuvenation",
                      icon = ICONS .. "Spell_Nature_Rejuvenation" },
+    -- the Druid's forty (Bear Form and Rejuvenation above): forms, and cards stronger in them
+    innervate        = { cost = 0, surge = 2, exhaust = true, spell = 29166, name = "Innervate", icon = ICONS .. "Spell_Nature_Lightning" },
+    tigersfury       = { cost = 0, mark = 3, spell = 5217, name = "Tiger's Fury", icon = ICONS .. "Ability_Mount_JungleTiger" },
+    prowl            = { cost = 0, stealth = true, spell = 5215, name = "Prowl", icon = ICONS .. "Ability_Ambush" },
+    dash             = { cost = 0, draw = 1, spell = 1850, name = "Dash", icon = ICONS .. "Ability_Druid_Dash" },
+    growl            = { cost = 0, chill = 2, spell = 6795, name = "Growl", icon = ICONS .. "Ability_Physical_Taunt" },
+    wrath            = { cost = 1, attack = 5, magic = true, spell = 5176, name = "Wrath", icon = ICONS .. "Spell_Nature_AbolishMagic" },
+    moonfire         = { cost = 1, attack = 3, magic = true, sting = 1, stingTurns = 2, spell = 8921, name = "Moonfire", icon = ICONS .. "Spell_Nature_StarFall" },
+    claw             = { cost = 1, attack = 4, formUp = { form = "catform", attack = 2 }, spell = 1082, name = "Claw", icon = ICONS .. "Ability_Druid_Rake" },
+    rake             = { cost = 1, attack = 2, sting = 2, stingTurns = 3, formUp = { form = "catform", attack = 1 }, spell = 1822, name = "Rake", icon = ICONS .. "Ability_Druid_Disembowel" },
+    maul             = { cost = 1, attack = 4, formUp = { form = "bearform", attack = 3 }, spell = 6807, name = "Maul", icon = ICONS .. "Ability_Druid_Maul" },
+    bash             = { cost = 1, attack = 2, daze = 1, spell = 5211, name = "Bash", icon = ICONS .. "Ability_Druid_Bash" },
+    demoroar         = { cost = 1, block = 2, chill = 3, spell = 99, name = "Demoralizing Roar", icon = ICONS .. "Ability_Druid_DemoralizingRoar" },
+    barkskin         = { cost = 1, dullTurn = 3, spell = 22812, name = "Barkskin", icon = ICONS .. "Spell_Nature_StoneClawTotem" },
+    thorns           = { cost = 1, banner = true, thorns = 2, spell = 467, name = "Thorns", icon = ICONS .. "Spell_Nature_Thorns" },
+    catform          = { cost = 1, banner = true, aura = true, form = true, cheap = 1, spell = 768, name = "Cat Form", icon = ICONS .. "Ability_Druid_CatForm" },
+    regrowth         = { cost = 1, mend = 4, spell = 8936, name = "Regrowth", icon = ICONS .. "Spell_Nature_ResistNature" },
+    feralcharge      = { cost = 1, attack = 3, daze = 1, opener = true, spell = 16979, name = "Feral Charge", icon = ICONS .. "Ability_Hunter_Pet_Bear" },
+    insectswarm      = { cost = 2, venom = 2, turns = 3, chill = 1, spell = 5570, name = "Insect Swarm", icon = ICONS .. "Spell_Nature_InsectSwarm" },
+    entangling       = { cost = 2, daze = 1, chill = 3, spell = 339, name = "Entangling Roots", icon = ICONS .. "Spell_Nature_StrangleVines" },
+    swipe            = { cost = 2, attack = 3, multi = 2, formUp = { form = "bearform", attack = 1 }, spell = 779, name = "Swipe", icon = ICONS .. "INV_Misc_MonsterClaw_03" },
+    shred            = { cost = 2, attack = 6, opener = true, formUp = { form = "catform", attack = 3 }, spell = 5221, name = "Shred", icon = ICONS .. "Spell_Shadow_VampiricAura" },
+    ferociousbite    = { cost = 2, attack = 3, combo = 2, formUp = { form = "catform", attack = 2 }, spell = 22568, name = "Ferocious Bite", icon = ICONS .. "Ability_Druid_FerociousBite" },
+    frenzied         = { cost = 2, mend = 5, formUp = { form = "bearform", mend = 4 }, spell = 22842, name = "Frenzied Regeneration", icon = ICONS .. "Ability_BullRush" },
+    markwild         = { cost = 2, banner = true, harden = 1, heal = 1, spell = 1126, name = "Mark of the Wild", icon = ICONS .. "Spell_Nature_Regeneration" },
+    swiftmend        = { cost = 2, mend = 7, spell = 18562, name = "Swiftmend", icon = ICONS .. "INV_Relics_IdolofRejuvenation" },
+    moonkin          = { cost = 2, banner = true, aura = true, form = true, magicUp = 2, dull = 1, spell = 24858, name = "Moonkin Form", icon = ICONS .. "Spell_Nature_ForceOfNature" },
+    faeriefire       = { cost = 2, attack = 1, magic = true, pierceTurn = 3, spell = 770, name = "Faerie Fire", icon = ICONS .. "Spell_Nature_FaerieFire" },
+    starfire         = { cost = 3, attack = 9, magic = true, spell = 2912, name = "Starfire", icon = ICONS .. "Spell_Arcane_StarFire" },
+    healingtouch     = { cost = 3, mend = 11, spell = 5185, name = "Healing Touch", icon = ICONS .. "Spell_Nature_HealingTouch" },
+    rip              = { cost = 3, venom = 4, turns = 3, spell = 1079, name = "Rip", icon = ICONS .. "Ability_GhoulFrenzy" },
+    ravage           = { cost = 2, attack = 9, needsStealth = true, formUp = { form = "catform", attack = 3 }, spell = 6785, name = "Ravage", icon = ICONS .. "Ability_Druid_Ravage" },
+    naturesgrasp     = { cost = 3, trap = "root", block = 4, spell = 16689, name = "Nature's Grasp", icon = ICONS .. "Spell_Nature_NaturesWrath" },
+    pounce           = { cost = 2, attack = 3, daze = 2, needsStealth = true, spell = 9005, name = "Pounce", icon = ICONS .. "Ability_Druid_SupriseAttack" },
+    hibernate        = { cost = 3, chill = 6, spell = 2637, name = "Hibernate", icon = ICONS .. "Spell_Nature_Sleep" },
+    tranquility      = { cost = 4, banner = true, lasts = 3, heal = 3, mend = 6, spell = 740, name = "Tranquility", icon = ICONS .. "Spell_Nature_Tranquility" },
+    rebirth          = { cost = 4, saves = true, exhaust = true, spell = 20484, name = "Rebirth", icon = ICONS .. "Spell_Nature_Reincarnation" },
+    giftwild         = { cost = 4, banner = true, harden = 2, heal = 1, thorns = 1, spell = 21849, name = "Gift of the Wild", icon = ICONS .. "Spell_Nature_GiftoftheWild" },
+    hurricane        = { cost = 5, attack = 4, multi = 3, magic = true, spell = 16914, name = "Hurricane", icon = ICONS .. "Spell_Nature_Cyclone" },
+    -- the Mage's forty (Fireball and Frost Nova above): schools; the same school twice in a row does more
+    presence         = { cost = 0, focus = 1, exhaust = true, spell = 12043, name = "Presence of Mind", icon = ICONS .. "Spell_Nature_EnchantArmor" },
+    evocation        = { cost = 0, surge = 3, exhaust = true, spell = 12051, name = "Evocation", icon = ICONS .. "Spell_Nature_Purge" },
+    arcaneint        = { cost = 0, draw = 1, school = "arcane", spell = 1459, name = "Arcane Intellect", icon = ICONS .. "Spell_Holy_MagicalSentry" },
+    blink            = { cost = 0, evade = 1, school = "arcane", spell = 1953, name = "Blink", icon = ICONS .. "Spell_Arcane_Blink" },
+    managem          = { cost = 0, energy = 2, exhaust = true, spell = 759, name = "Conjure Mana Agate", icon = ICONS .. "INV_Misc_Gem_Emerald_01" },
+    frostbolt        = { cost = 1, attack = 4, magic = true, chill = 1, school = "frost", spell = 116, name = "Frostbolt", icon = ICONS .. "Spell_Frost_FrostBolt02" },
+    fireblast        = { cost = 1, attack = 5, magic = true, school = "fire", spell = 2136, name = "Fire Blast", icon = ICONS .. "Spell_Fire_Fireball" },
+    scorch           = { cost = 1, attack = 3, magic = true, pierce = 2, school = "fire", spell = 2948, name = "Scorch", icon = ICONS .. "Spell_Fire_SoulBurn" },
+    slowfall         = { cost = 1, evade = 1, draw = 1, school = "arcane", spell = 130, name = "Slow Fall", icon = ICONS .. "Spell_Magic_FeatherFall" },
+    counterspell     = { cost = 1, counter = 2, school = "arcane", spell = 2139, name = "Counterspell", icon = ICONS .. "Spell_Frost_IceShock" },
+    frostarmor       = { cost = 1, banner = true, aura = true, armor = true, harden = 1, chillOn = 1, spell = 168, name = "Frost Armor", icon = ICONS .. "Spell_Frost_FrostArmor02" },
+    magearmor        = { cost = 1, banner = true, aura = true, armor = true, heal = 1, spell = 6117, name = "Mage Armor", icon = ICONS .. "Spell_MageArmor" },
+    amplify          = { cost = 1, banner = true, magicUp = 1, spell = 1008, name = "Amplify Magic", icon = ICONS .. "Spell_Holy_FlashHeal" },
+    dampen           = { cost = 1, banner = true, dull = 1, spell = 604, name = "Dampen Magic", icon = ICONS .. "Spell_Nature_AbolishMagic" },
+    manashield       = { cost = 1, block = 5, school = "arcane", spell = 1463, name = "Mana Shield", icon = ICONS .. "Spell_Shadow_DetectLesserInvisibility" },
+    fireward         = { cost = 1, counter = 1, block = 2, school = "fire", spell = 543, name = "Fire Ward", icon = ICONS .. "Spell_Fire_FireArmor" },
+    coldsnap         = { cost = 1, redeem = true, exhaust = true, school = "frost", spell = 12472, name = "Cold Snap", icon = ICONS .. "Spell_Frost_WizardMark" },
+    conecold         = { cost = 2, attack = 4, magic = true, chill = 3, school = "frost", spell = 120, name = "Cone of Cold", icon = ICONS .. "Spell_Frost_Glacier" },
+    arcaneexplosion  = { cost = 2, attack = 3, magic = true, multi = 2, school = "arcane", spell = 1449, name = "Arcane Explosion", icon = ICONS .. "Spell_Nature_WispSplode" },
+    icearmor         = { cost = 2, banner = true, aura = true, armor = true, harden = 2, dull = 1, spell = 7302, name = "Ice Armor", icon = ICONS .. "Spell_Frost_FrostArmor02" },
+    arcanepower      = { cost = 2, mark = 3, school = "arcane", spell = 12042, name = "Arcane Power", icon = ICONS .. "Spell_Nature_Lightning" },
+    removecurse      = { cost = 2, cleanse = true, draw = 1, school = "arcane", spell = 475, name = "Remove Lesser Curse", icon = ICONS .. "Spell_Nature_RemoveCurse" },
+    frostward        = { cost = 2, counter = 1, block = 3, school = "frost", spell = 6143, name = "Frost Ward", icon = ICONS .. "Spell_Frost_FrostWard" },
+    shoot            = { cost = 2, attack = 5, magic = true, spell = 5019, name = "Shoot", icon = ICONS .. "Ability_ShootWand" },
+    polymorph        = { cost = 2, chill = 99, school = "arcane", spell = 118, name = "Polymorph", icon = ICONS .. "Spell_Nature_Polymorph" },
+    detectmagic      = { cost = 2, sure = true, draw = 1, school = "arcane", spell = 2855, name = "Detect Magic", icon = ICONS .. "Spell_Holy_Dizzy" },
+    frostbite        = { cost = 2, attack = 2, magic = true, daze = 1, school = "frost", spell = 12494, name = "Frostbite", icon = ICONS .. "Spell_Frost_FrostArmor" },
+    flamestrike      = { cost = 3, attack = 5, magic = true, sting = 2, stingTurns = 2, school = "fire", spell = 2120, name = "Flamestrike", icon = ICONS .. "Spell_Fire_SelfDestruct" },
+    iceblock         = { cost = 3, immune = true, exhaust = true, school = "frost", spell = 11958, name = "Ice Block", icon = ICONS .. "Spell_Frost_Frost" },
+    winterschill     = { cost = 3, banner = true, chillOn = 2, spell = 11180, name = "Winter's Chill", icon = ICONS .. "Spell_Frost_ChillingBlast" },
+    blizzard         = { cost = 3, attack = 3, magic = true, multi = 3, school = "frost", spell = 10, name = "Blizzard", icon = ICONS .. "Spell_Frost_IceStorm" },
+    conjurefood      = { cost = 3, mend = 7, spell = 587, name = "Conjure Food", icon = ICONS .. "INV_Misc_Food_10" },
+    blastwave        = { cost = 3, attack = 6, magic = true, daze = 1, school = "fire", spell = 11113, name = "Blast Wave", icon = ICONS .. "Spell_Holy_Excorcism_02" },
+    missiles         = { cost = 3, attack = 3, magic = true, multi = 3, school = "arcane", spell = 5143, name = "Arcane Missiles", icon = ICONS .. "Spell_Nature_StarFall" },
+    arcanebrill      = { cost = 4, banner = true, firstDraw = 1, magicUp = 1, spell = 23028, name = "Arcane Brilliance", icon = ICONS .. "Spell_Holy_ArcaneIntellect" },
+    combustion       = { cost = 4, banner = true, magicUp = 2, spell = 11129, name = "Combustion", icon = ICONS .. "Spell_Fire_SealOfFire" },
+    icebarrier       = { cost = 4, block = 12, hold = true, school = "frost", spell = 11426, name = "Ice Barrier", icon = ICONS .. "Spell_Ice_Lament" },
+    pyroblast        = { cost = 5, attack = 15, magic = true, school = "fire", spell = 11366, name = "Pyroblast", icon = ICONS .. "Spell_Fire_Fireball02" },
+    -- the Priest's forty (Power Word: Shield and Renew above): Light, and Shadow (Shadowform)
+    innerfocus       = { cost = 0, focus = 1, spell = 14751, name = "Inner Focus", icon = ICONS .. "Spell_Frost_WindWalkOn" },
+    powerinfusion    = { cost = 0, surge = 2, exhaust = true, spell = 10060, name = "Power Infusion", icon = ICONS .. "Spell_Holy_PowerInfusion" },
+    fade             = { cost = 0, evade = 1, spell = 586, name = "Fade", icon = ICONS .. "Spell_Magic_LesserInvisibilty" },
+    desperateprayer  = { cost = 0, mend = 8, exhaust = true, holy = true, spell = 13908, name = "Desperate Prayer", icon = ICONS .. "Spell_Holy_Restoration" },
+    elunesgrace      = { cost = 0, dodge = 1, spell = 2651, name = "Elune's Grace", icon = ICONS .. "Spell_Holy_ElunesGrace" },
+    smite            = { cost = 1, attack = 5, holy = true, spell = 585, name = "Smite", icon = ICONS .. "Spell_Holy_HolySmite" },
+    swpain           = { cost = 1, venom = 3, turns = 3, shadow = true, spell = 589, name = "Shadow Word: Pain", icon = ICONS .. "Spell_Shadow_ShadowWordPain" },
+    mindflay         = { cost = 1, attack = 3, shadow = true, chill = 2, spell = 15407, name = "Mind Flay", icon = ICONS .. "Spell_Shadow_SiphonMana" },
+    flashheal        = { cost = 1, mend = 5, holy = true, spell = 2061, name = "Flash Heal", icon = ICONS .. "Spell_Holy_FlashHeal" },
+    fortitude        = { cost = 1, banner = true, heal = 1, harden = 1, spell = 1243, name = "Power Word: Fortitude", icon = ICONS .. "Spell_Holy_WordFortitude" },
+    curedisease      = { cost = 1, cleanse = true, mend = 2, holy = true, spell = 528, name = "Cure Disease", icon = ICONS .. "Spell_Holy_NullifyDisease" },
+    fearward         = { cost = 1, counter = 2, spell = 6346, name = "Fear Ward", icon = ICONS .. "Spell_Holy_Excorcism" },
+    touchweak        = { cost = 1, spikes = 2, chill = 1, shadow = true, spell = 2652, name = "Touch of Weakness", icon = ICONS .. "Spell_Shadow_DeadofNight" },
+    silence          = { cost = 1, counter = 1, daze = 1, shadow = true, spell = 15487, name = "Silence", icon = ICONS .. "Spell_Shadow_ImpPhaseShift" },
+    mindsoothe       = { cost = 1, chill = 3, spell = 453, name = "Mind Soothe", icon = ICONS .. "Spell_Holy_MindSooth" },
+    shadowguard      = { cost = 1, spikes = 3, shadow = true, spell = 18137, name = "Shadowguard", icon = ICONS .. "Spell_Nature_LightningShield" },
+    mindblast        = { cost = 2, attack = 7, shadow = true, spell = 8092, name = "Mind Blast", icon = ICONS .. "Spell_Shadow_UnholyFrenzy" },
+    holyfire         = { cost = 2, attack = 5, holy = true, sting = 2, stingTurns = 2, spell = 14914, name = "Holy Fire", icon = ICONS .. "Spell_Holy_SearingLight" },
+    heal             = { cost = 2, mend = 8, holy = true, spell = 2054, name = "Heal", icon = ICONS .. "Spell_Holy_Heal" },
+    innerfire        = { cost = 2, banner = true, harden = 1, sharpen = 1, spell = 588, name = "Inner Fire", icon = ICONS .. "Spell_Holy_InnerFire" },
+    dispel           = { cost = 2, strip = true, draw = 1, spell = 527, name = "Dispel Magic", icon = ICONS .. "Spell_Holy_DispelMagic" },
+    psychicscream    = { cost = 2, daze = 1, chill = 3, shadow = true, spell = 8122, name = "Psychic Scream", icon = ICONS .. "Spell_Shadow_PsychicScream" },
+    holynova         = { cost = 2, attack = 3, holy = true, mend = 3, spell = 15237, name = "Holy Nova", icon = ICONS .. "Spell_Holy_HolyNova" },
+    manaburn         = { cost = 2, daze = 2, spell = 8129, name = "Mana Burn", icon = ICONS .. "Spell_Shadow_ManaBurn" },
+    vampiric         = { cost = 2, banner = true, lightMend = 1, shadow = true, spell = 15286, name = "Vampiric Embrace", icon = ICONS .. "Spell_Shadow_UnsummonBuilding" },
+    shadowprot       = { cost = 2, banner = true, dull = 1, spell = 976, name = "Shadow Protection", icon = ICONS .. "Spell_Shadow_AntiShadow" },
+    prayerhealing    = { cost = 2, mend = 5, draw = 1, holy = true, spell = 596, name = "Prayer of Healing", icon = ICONS .. "Spell_Holy_PrayerOfHealing02" },
+    greaterheal      = { cost = 3, mend = 12, holy = true, spell = 2060, name = "Greater Heal", icon = ICONS .. "Spell_Holy_GreaterHeal" },
+    devouring        = { cost = 3, attack = 3, shadow = true, leech = true, venom = 3, turns = 3, spell = 2944, name = "Devouring Plague", icon = ICONS .. "Spell_Shadow_BlackPlague" },
+    shadowform       = { cost = 3, banner = true, aura = true, form = true, shadowUp = 3, holyTax = 1, spell = 15473, name = "Shadowform", icon = ICONS .. "Spell_Shadow_Shadowform" },
+    lightwell        = { cost = 3, banner = true, lasts = 4, heal = 3, spell = 724, name = "Lightwell", icon = ICONS .. "Spell_Holy_SummonLightwell" },
+    starshards       = { cost = 3, attack = 9, magic = true, spell = 10797, name = "Starshards", icon = ICONS .. "Spell_Arcane_StarFire" },
+    spiritredemption = { cost = 3, saves = true, exhaust = true, spell = 20711, name = "Spirit of Redemption", icon = ICONS .. "INV_Enchant_EssenceEternalLarge" },
+    hexweakness      = { cost = 3, chill = 4, dullTurn = 2, shadow = true, spell = 9035, name = "Hex of Weakness", icon = ICONS .. "Spell_Shadow_FingerOfDeath" },
+    prayerfort       = { cost = 4, banner = true, heal = 2, harden = 1, spell = 21562, name = "Prayer of Fortitude", icon = ICONS .. "Spell_Holy_PrayerOfFortitude" },
+    divinespirit     = { cost = 4, banner = true, mana = 1, spell = 14752, name = "Divine Spirit", icon = ICONS .. "Spell_Holy_DivineSpirit" },
+    shackle          = { cost = 4, chill = 99, draw = 1, spell = 9484, name = "Shackle Undead", icon = ICONS .. "Spell_Nature_Slow" },
+    mindcontrol      = { cost = 5, steal = true, daze = 1, exhaust = true, shadow = true, spell = 605, name = "Mind Control", icon = ICONS .. "Spell_Shadow_ShadowWordDominate" },
+    -- the Rogue's forty (Backstab, Evasion, Stealth, Ambush, Cheap Shot and Vanish above): combo points and
+    -- finishers, Stealth, poisons on the blade
+    coldblood        = { cost = 0, fury = 4, spell = 14177, name = "Cold Blood", icon = ICONS .. "Spell_Ice_Lament" },
+    preparation      = { cost = 0, redeem = true, exhaust = true, spell = 14185, name = "Preparation", icon = ICONS .. "Spell_Shadow_AntiShadow" },
+    sinister         = { cost = 1, attack = 5, cp = 1, spell = 1752, name = "Sinister Strike", icon = ICONS .. "Spell_Shadow_RitualOfSacrifice" },
+    gouge            = { cost = 1, attack = 2, daze = 1, cp = 1, spell = 1776, name = "Gouge", icon = ICONS .. "Ability_Gouge" },
+    kick             = { cost = 1, attack = 1, counter = 1, cp = 1, spell = 1766, name = "Kick", icon = ICONS .. "Ability_Kick" },
+    feint            = { cost = 1, evade = 1, draw = 1, spell = 1966, name = "Feint", icon = ICONS .. "Ability_Rogue_Feint" },
+    sprint           = { cost = 1, draw = 2, spell = 2983, name = "Sprint", icon = ICONS .. "Ability_Rogue_Sprint" },
+    distract         = { cost = 1, chill = 4, spell = 1725, name = "Distract", icon = ICONS .. "Ability_Rogue_Distract" },
+    instantpoison    = { cost = 1, banner = true, coat = 1, spell = 8679, name = "Instant Poison", icon = ICONS .. "Ability_Poisons" },
+    cripplingpoison  = { cost = 1, banner = true, chillOn = 1, spell = 3408, name = "Crippling Poison", icon = ICONS .. "Ability_PoisonSting" },
+    sliceanddice     = { cost = 1, banner = true, finisher = true, sharpen = 2, pointLasts = 1, spell = 5171, name = "Slice and Dice", icon = ICONS .. "Ability_Rogue_SliceDice" },
+    eviscerate       = { cost = 1, attack = 2, finisher = true, perPoint = 3, spell = 2098, name = "Eviscerate", icon = ICONS .. "Ability_Rogue_Eviscerate" },
+    garrote          = { cost = 1, attack = 1, needsStealth = true, venom = 2, turns = 3, cp = 1, spell = 703, name = "Garrote", icon = ICONS .. "Ability_Rogue_Garrote" },
+    sap              = { cost = 1, needsStealth = true, chill = 99, cp = 1, spell = 6770, name = "Sap", icon = ICONS .. "Ability_Sap" },
+    hemorrhage       = { cost = 2, attack = 5, sting = 1, stingTurns = 3, cp = 1, spell = 16511, name = "Hemorrhage", icon = ICONS .. "Spell_Shadow_LifeDrain" },
+    ghostly          = { cost = 2, attack = 4, evade = 1, cp = 1, spell = 14278, name = "Ghostly Strike", icon = ICONS .. "Spell_Shadow_Curse" },
+    riposte          = { cost = 2, attack = 4, dodge = 1, cp = 1, spell = 14251, name = "Riposte", icon = ICONS .. "Ability_Warrior_Challange" },
+    rupture          = { cost = 2, finisher = true, venom = 1, pointVenom = 1, turns = 3, spell = 1943, name = "Rupture", icon = ICONS .. "Ability_Rogue_Rupture" },
+    kidney           = { cost = 2, finisher = true, daze = 1, pointChill = 2, spell = 408, name = "Kidney Shot", icon = ICONS .. "Ability_Rogue_KidneyShot" },
+    exposearmor      = { cost = 2, finisher = true, attack = 2, pointPierce = 2, spell = 8647, name = "Expose Armor", icon = ICONS .. "Ability_Warrior_Riposte" },
+    deadlypoison     = { cost = 2, banner = true, coat = 2, spell = 2823, name = "Deadly Poison", icon = ICONS .. "Ability_Rogue_DualWeild" },
+    blind            = { cost = 2, chill = 99, draw = 1, spell = 2094, name = "Blind", icon = ICONS .. "Spell_Shadow_MindSteal" },
+    premeditation    = { cost = 2, needsStealth = true, cp = 3, spell = 14183, name = "Premeditation", icon = ICONS .. "Spell_Shadow_Possession" },
+    bladeflurry      = { cost = 3, banner = true, lasts = 2, flurry = 3, spell = 13877, name = "Blade Flurry", icon = ICONS .. "Ability_Warrior_PunishingBlow" },
+    sealfate         = { cost = 3, banner = true, cpUp = 1, spell = 14186, name = "Seal Fate", icon = ICONS .. "Spell_Shadow_ChillTouch" },
+    relentless       = { cost = 3, banner = true, finEnergy = 1, spell = 14179, name = "Relentless Strikes", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
+    adrenaline       = { cost = 3, surge = 3, energy = 1, exhaust = true, spell = 13750, name = "Adrenaline Rush", icon = ICONS .. "Spell_Shadow_ShadowWordDominate" },
+    ruthlessness     = { cost = 3, banner = true, finKeep = 1, spell = 14156, name = "Ruthlessness", icon = ICONS .. "Ability_Druid_Disembowel" },
+    opportunity      = { cost = 3, banner = true, stealthUp = 3, spell = 14057, name = "Opportunity", icon = ICONS .. "Ability_Warrior_WarriorScream" },
+    elusiveness      = { cost = 3, banner = true, evadeEach = 1, spell = 13981, name = "Elusiveness", icon = ICONS .. "Spell_Magic_LesserInvisibilty" },
+    vilepoisons      = { cost = 4, banner = true, poisonUp = 1, coat = 1, spell = 16513, name = "Vile Poisons", icon = ICONS .. "Ability_Rogue_FeignDeath" },
+    murder           = { cost = 4, banner = true, sharpen = 2, spell = 14158, name = "Murder", icon = ICONS .. "Spell_Shadow_DeathScream" },
+    lethality        = { cost = 4, banner = true, finUp = 3, spell = 14128, name = "Lethality", icon = ICONS .. "Ability_CriticalStrike" },
+    masterdeception  = { cost = 5, immune = true, stealth = true, exhaust = true, spell = 13958, name = "Master of Deception", icon = ICONS .. "Spell_Shadow_Charm" },
+    -- the Hunter's forty (Aimed Shot and Call Pet above): one pet in play, traps set face down, aspects, shots
+    huntersmark    = { cost = 0, mark = 2, spell = 1130, name = "Hunter's Mark", icon = ICONS .. "Ability_Hunter_SniperShot" },
+    disengage      = { cost = 0, evade = 1, spell = 781, name = "Disengage", icon = ICONS .. "Ability_Rogue_Feint" },
+    flare          = { cost = 0, sure = true, draw = 1, spell = 1543, name = "Flare", icon = ICONS .. "Spell_Fire_Flare" },
+    feedpet        = { cost = 0, petUp = 1, spell = 6991, name = "Feed Pet", icon = ICONS .. "Ability_Hunter_BeastTraining" },
+    scorpid        = { cost = 0, chill = 3, spell = 3043, name = "Scorpid Sting", icon = ICONS .. "Ability_Hunter_CriticalShot" },
+    arcaneshot     = { cost = 1, attack = 4, magic = true, spell = 3044, name = "Arcane Shot", icon = ICONS .. "Ability_ImpalingBolt" },
+    raptorstrike   = { cost = 1, attack = 5, spell = 2973, name = "Raptor Strike", icon = ICONS .. "Ability_MeleeDamage" },
+    serpentsting   = { cost = 1, attack = 1, sting = 2, stingTurns = 3, spell = 1978, name = "Serpent Sting", icon = ICONS .. "Ability_Hunter_Quickshot" },
+    concussive     = { cost = 1, attack = 2, daze = 1, spell = 5116, name = "Concussive Shot", icon = ICONS .. "Spell_Frost_Stun" },
+    wingclip       = { cost = 1, attack = 3, chill = 2, spell = 2974, name = "Wing Clip", icon = ICONS .. "Ability_Rogue_Trip" },
+    freezingtrap   = { cost = 1, trap = "freeze", spell = 1499, name = "Freezing Trap", icon = ICONS .. "Spell_Frost_ChainsOfIce" },
+    explosivetrap  = { cost = 2, trap = "explode", spell = 13813, name = "Explosive Trap", icon = ICONS .. "Spell_Fire_SelfDestruct" },
+    immolationtrap = { cost = 1, trap = "immolate", spell = 13795, name = "Immolation Trap", icon = ICONS .. "Spell_Fire_FlameShock" },
+    frosttrap      = { cost = 1, trap = "frost", spell = 13809, name = "Frost Trap", icon = ICONS .. "Spell_Frost_FreezingBreath" },
+    aspecthawk     = { cost = 1, banner = true, aura = true, aspect = true, sharpen = 1, spell = 13165, name = "Aspect of the Hawk", icon = ICONS .. "Spell_Nature_RavenForm" },
+    aspectmonkey   = { cost = 1, banner = true, aura = true, aspect = true, evadeEach = 1, spell = 13163, name = "Aspect of the Monkey", icon = ICONS .. "Ability_Hunter_AspectOfTheMonkey" },
+    aspectcheetah  = { cost = 1, banner = true, aura = true, aspect = true, firstDraw = 1, spell = 5118, name = "Aspect of the Cheetah", icon = ICONS .. "Ability_Mount_JungleTiger" },
+    rapidfire      = { cost = 1, rapid = 2, spell = 3045, name = "Rapid Fire", icon = ICONS .. "Ability_Hunter_RunningShot" },
+    multishot      = { cost = 2, attack = 3, multi = 2, spell = 2643, name = "Multi-Shot", icon = ICONS .. "Ability_UpgradeMoonGlaive" },
+    petwolf        = { cost = 2, banner = true, pet = true, each = 2, bleed = 1, icon = ICONS .. "Ability_Hunter_Pet_Wolf" },
+    petboar        = { cost = 2, banner = true, pet = true, each = 2, ward = 2, icon = ICONS .. "Ability_Hunter_Pet_Boar" },
+    mongoose       = { cost = 2, attack = 6, spell = 1495, name = "Mongoose Bite", icon = ICONS .. "Ability_Hunter_SwiftStrike" },
+    scattershot    = { cost = 2, daze = 1, chill = 3, spell = 19503, name = "Scatter Shot", icon = ICONS .. "Ability_GolemStormBolt" },
+    tranq          = { cost = 2, attack = 2, strip = true, spell = 19801, name = "Tranquilizing Shot", icon = ICONS .. "Spell_Nature_Drowsy" },
+    viper          = { cost = 2, attack = 1, daze = 2, spell = 3034, name = "Viper Sting", icon = ICONS .. "Ability_Hunter_AimedShot" },
+    deterrence     = { cost = 2, dodge = 2, counter = 1, spell = 19263, name = "Deterrence", icon = ICONS .. "Ability_Whirlwind" },
+    mendpet        = { cost = 2, mend = 3, petUp = 1, spell = 136, name = "Mend Pet", icon = ICONS .. "Ability_Hunter_MendPet" },
+    petcat         = { cost = 3, banner = true, pet = true, each = 4, icon = ICONS .. "Ability_Hunter_Pet_Cat" },
+    intimidation   = { cost = 3, command = 2, daze = 1, spell = 19577, name = "Intimidation", icon = ICONS .. "Ability_Devour" },
+    entrapment     = { cost = 3, trap = "snare", draw = 1, spell = 19184, name = "Entrapment", icon = ICONS .. "Spell_Nature_StrangleVines" },
+    aspectwild     = { cost = 3, banner = true, aura = true, aspect = true, dull = 2, spell = 20043, name = "Aspect of the Wild", icon = ICONS .. "Spell_Nature_ProtectionformNature" },
+    feigndeath     = { cost = 3, immune = true, exhaust = true, spell = 5384, name = "Feign Death", icon = ICONS .. "Ability_Rogue_FeignDeath" },
+    trueshot       = { cost = 3, banner = true, sharpen = 2, spell = 19506, name = "Trueshot Aura", icon = ICONS .. "Ability_TrueShot" },
+    counterattack  = { cost = 3, attack = 4, block = 4, spikes = 2, spell = 19306, name = "Counterattack", icon = ICONS .. "Ability_Warrior_Challange" },
+    wyvern         = { cost = 4, daze = 2, venom = 3, turns = 2, spell = 19386, name = "Wyvern Sting", icon = ICONS .. "INV_Spear_02" },
+    spiritbond     = { cost = 4, banner = true, heal = 2, petSharpen = 1, spell = 19578, name = "Spirit Bond", icon = ICONS .. "Ability_Druid_DemoralizingRoar" },
+    bestialwrath   = { cost = 4, command = 0, commandX = 2, exhaust = true, spell = 19574, name = "Bestial Wrath", icon = ICONS .. "Ability_Druid_FerociousBite" },
+    volley         = { cost = 5, attack = 5, multi = 3, pierce = 2, spell = 1510, name = "Volley", icon = ICONS .. "Ability_MarkedForDeath" },
+    -- the Paladin's forty (docs/tinderbox/cards.md): Seals and Judgement, Auras, Blessings, and the Divine cards
+    seal         = { cost = 1, banner = true, seal = true, sharpen = 1, judged = { attack = 7 }, spell = 21084, name = "Seal of Righteousness", icon = ICONS .. "Ability_ThunderBolt" },
+    crusader     = { cost = 1, banner = true, seal = true, cheap = 1, judged = { attack = 3, crusade = 2 }, spell = 21082, name = "Seal of the Crusader", icon = ICONS .. "Spell_Holy_HolySmite" },
+    seallight    = { cost = 1, banner = true, seal = true, lightMend = 1, judged = { mend = 6 }, spell = 20165, name = "Seal of Light", icon = ICONS .. "Spell_Holy_HealingAura" },
+    sealwisdom   = { cost = 1, banner = true, seal = true, firstDraw = 1, judged = { energy = 1, draw = 1 }, spell = 20166, name = "Seal of Wisdom", icon = ICONS .. "Spell_Holy_RighteousnessAura" },
+    sealjustice  = { cost = 2, banner = true, seal = true, chillOn = 1, judged = { attack = 3, daze = 1 }, spell = 20164, name = "Seal of Justice", icon = ICONS .. "Spell_Holy_SealOfWrath" },
+    sealcommand  = { cost = 2, banner = true, seal = true, echo = 2, judged = { attack = 9 }, spell = 20375, name = "Seal of Command", icon = ICONS .. "Ability_Warrior_InnerRage" },
+    judgement    = { cost = 1, judge = true, bare = 3, spell = 20271, name = "Judgement", icon = ICONS .. "Spell_Holy_RighteousFury" },
+    devotion     = { cost = 1, banner = true, aura = true, harden = 1, spell = 465, name = "Devotion Aura", icon = ICONS .. "Spell_Holy_DevotionAura" },
+    retribution  = { cost = 1, banner = true, aura = true, thorns = 1, spell = 7294, name = "Retribution Aura", icon = ICONS .. "Spell_Holy_AuraOfLight" },
+    concentration= { cost = 1, banner = true, aura = true, steady = 1, draw = 1, spell = 19746, name = "Concentration Aura", icon = ICONS .. "Spell_Holy_MindSooth" },
+    sanctity     = { cost = 2, banner = true, aura = true, holyUp = 2, spell = 20218, name = "Sanctity Aura", icon = ICONS .. "Spell_Holy_MindVision" },
+    might        = { cost = 2, banner = true, sharpen = 2, spell = 19740, name = "Blessing of Might", icon = ICONS .. "Spell_Holy_FistOfJustice" },
+    sanctuary    = { cost = 2, banner = true, dull = 1, thorns = 1, spell = 20911, name = "Blessing of Sanctuary", icon = ICONS .. "Spell_Nature_LightningShield" },
+    blessinglight= { cost = 2, banner = true, lasts = 4, heal = 3, spell = 19977, name = "Blessing of Light", icon = ICONS .. "Spell_Holy_PrayerOfHealing02" },
+    wisdom       = { cost = 3, banner = true, mana = 1, spell = 19742, name = "Blessing of Wisdom", icon = ICONS .. "Spell_Holy_SealOfWisdom" },
+    kings        = { cost = 4, banner = true, sharpen = 1, harden = 2, heal = 1, spell = 20217, name = "Blessing of Kings", icon = ICONS .. "Spell_Magic_MageArmor" },
+    protection   = { cost = 2, dodge = 3, spell = 1022, name = "Blessing of Protection", icon = ICONS .. "Spell_Holy_SealOfProtection" },
+    sacrifice    = { cost = 2, block = 5, spikes = 1, spell = 6940, name = "Blessing of Sacrifice", icon = ICONS .. "Spell_Holy_SealOfSacrifice" },
+    salvation    = { cost = 2, block = 5, draw = 1, spell = 1038, name = "Blessing of Salvation", icon = ICONS .. "Spell_Holy_SealOfSalvation" },
+    holyshield   = { cost = 3, block = 7, spikes = 2, spell = 20925, name = "Holy Shield", icon = ICONS .. "Spell_Holy_BlessingOfProtection" },
+    divineprot   = { cost = 1, evade = 1, spell = 498, name = "Divine Protection", icon = ICONS .. "Spell_Holy_Restoration" },
+    divineshield = { cost = 2, immune = true, exhaust = true, spell = 642, name = "Divine Shield", icon = ICONS .. "Spell_Holy_DivineIntervention" },
+    intervention = { cost = 3, saves = true, exhaust = true, spell = 19752, name = "Divine Intervention", icon = ICONS .. "Spell_Nature_TimeStop" },
+    freedom      = { cost = 0, free = true, draw = 1, spell = 1044, name = "Blessing of Freedom", icon = ICONS .. "Spell_Holy_SealOfValor" },
+    purify       = { cost = 0, cleanse = true, mend = 2, spell = 1152, name = "Purify", icon = ICONS .. "Spell_Holy_Purify" },
+    flash        = { cost = 1, mend = 4, spell = 19750, name = "Flash of Light", icon = ICONS .. "Spell_Holy_FlashHeal" },
+    holylight    = { cost = 2, mend = 8, spell = 635, name = "Holy Light", icon = ICONS .. "Spell_Holy_HolyBolt" },
+    layonhands   = { cost = 5, mend = 40, block = 10, exhaust = true, spell = 633, name = "Lay on Hands", icon = ICONS .. "Spell_Holy_LayOnHands" },
+    holyshock    = { cost = 1, attack = 4, mend = 2, holy = true, spell = 20473, name = "Holy Shock", icon = ICONS .. "Spell_Holy_SearingLight" },
+    hoj          = { cost = 2, attack = 3, daze = 1, spell = 853, name = "Hammer of Justice", icon = ICONS .. "Spell_Holy_SealOfMight" },
+    reckoning    = { cost = 1, attack = 3, reckon = 3, spell = 20177, name = "Reckoning", icon = ICONS .. "Spell_Holy_BlessingOfStrength" },
+    fury         = { cost = 0, fury = 3, spell = 25780, name = "Righteous Fury", icon = ICONS .. "Spell_Holy_SealOfFury" },
+    favor        = { cost = 0, surge = 2, exhaust = true, spell = 20216, name = "Divine Favor", icon = ICONS .. "Spell_Holy_Heal" },
+    turnundead   = { cost = 0, chill = 3, spell = 2878, name = "Turn Undead", icon = ICONS .. "Spell_Holy_TurnUndead" },
+    hammerwrath  = { cost = 3, attack = 5, finish = 15, holy = true, spell = 24275, name = "Hammer of Wrath", icon = ICONS .. "Ability_ThunderClap" },
+    consecration = { cost = 3, attack = 4, holy = true, venom = 2, turns = 2, spell = 26573, name = "Consecration", icon = ICONS .. "Spell_Holy_InnerFire" },
+    repentance   = { cost = 3, daze = 2, chill = 3, spell = 20066, name = "Repentance", icon = ICONS .. "Spell_Holy_PrayerOfHealing" },
+    exorcism     = { cost = 3, attack = 9, holy = true, bane = "WARLOCK", baneUp = 5, spell = 879, name = "Exorcism", icon = ICONS .. "Spell_Holy_Excorcism_02" },
+    redemption   = { cost = 4, redeem = true, mend = 10, exhaust = true, spell = 7328, name = "Redemption", icon = ICONS .. "Spell_Holy_Resurrection" },
+    holywrath    = { cost = 4, attack = 11, burn = true, holy = true, spell = 2812, name = "Holy Wrath", icon = ICONS .. "Spell_Holy_Excorcism" },
     -- the pack (beasts)
     wolfpack     = { cost = 1, attack = 4, pack = 3, icon = ICONS .. "Ability_Hunter_Pet_Wolf" },
     spider       = { cost = 1, attack = 2, venom = 2, turns = 3, icon = ICONS .. "Ability_Hunter_Pet_Spider" },
     raptor       = { cost = 2, attack = 7, draw = 1, icon = ICONS .. "Ability_Hunter_Pet_Raptor" },
     -- dragonkin
-    whelps       = { cost = 1, attack = 3, burn = true, icon = ICONS .. "INV_Misc_Head_Dragon_01" },
+    whelps       = { cost = 1, attack = 3, burn = true, magic = true, icon = ICONS .. "INV_Misc_Head_Dragon_01" },
     scales       = { cost = 2, block = 8, hold = true, icon = ICONS .. "INV_Shield_05" },
-    drake        = { cost = 3, attack = 12, burn = true, icon = ICONS .. "INV_Misc_Head_Dragon_Black" },
+    drake        = { cost = 3, attack = 12, burn = true, magic = true, icon = ICONS .. "INV_Misc_Head_Dragon_Black" },
     -- demons
     imp          = { cost = 0, attack = 3, hurt = 1, icon = ICONS .. "Spell_Shadow_SummonImp" },
     voidwalker   = { cost = 2, banner = true, ward = 3, icon = ICONS .. "Spell_Shadow_SummonVoidWalker" },
     infernal     = { cost = 3, attack = 9, daze = 1, icon = ICONS .. "Spell_Shadow_SummonInfernal" },
     -- elementals
-    spark        = { cost = 1, roll = 1, attack = 1, icon = ICONS .. "Spell_Fire_SealOfFire" },
+    spark        = { cost = 1, roll = 1, attack = 1, magic = true, icon = ICONS .. "Spell_Fire_SealOfFire" },
     waterspirit  = { cost = 2, block = 5, daze = 1, icon = ICONS .. "Spell_Frost_SummonWaterElemental" },
     storm        = { cost = 1, surge = 2, draw = 1, icon = ICONS .. "Spell_Nature_Cyclone" },
     -- giants
@@ -89,7 +337,7 @@ D.CARDS = {
     -- the Scourge (undead)
     ghoul        = { cost = 1, attack = 3, raise = true, tribe = "scourge", icon = ICONS .. "Spell_Shadow_RaiseDead" },
     plague       = { cost = 1, venom = 3, turns = 2, tribe = "scourge", icon = ICONS .. "Spell_Shadow_PlagueCloud" },
-    souldrain    = { cost = 2, attack = 7, leech = true, tribe = "scourge", icon = ICONS .. "Spell_Shadow_LifeDrain02" },
+    souldrain    = { cost = 2, attack = 7, leech = true, magic = true, tribe = "scourge", icon = ICONS .. "Spell_Shadow_LifeDrain02" },
     -- bandits (humanoids)
     blade        = { cost = 1, attack = 4, pierce = 4, icon = ICONS .. "INV_Misc_Bandana_03" },
     pickpocket   = { cost = 2, steal = true, icon = ICONS .. "INV_Misc_Bag_11" },
@@ -104,8 +352,9 @@ D.CARDS = {
     shredder     = { cost = 2, attack = 5, block = 5, icon = ICONS .. "INV_Misc_Gear_01" },
     sapper       = { cost = 2, attack = 15, hurt = 5, icon = ICONS .. "Spell_Fire_SelfDestruct" },
 }
+-- A class's two cards in the deck you start with (with four Strikes and four Guards: attack, block, ability)
 D.CLASS = {
-    WARRIOR = { "shieldwall", "execute" }, PALADIN = { "seal", "divineshield" }, HUNTER = { "aimedshot", "pet" },
+    WARRIOR = { "shieldwall", "execute" }, PALADIN = { "seal", "judgement" }, HUNTER = { "aimedshot", "pet" },
     ROGUE = { "backstab", "evasion" }, PRIEST = { "shield", "renew" }, SHAMAN = { "bolt", "stoneskin" },
     MAGE = { "fireball", "frostnova" }, WARLOCK = { "lifetap", "shadowbolt" }, DRUID = { "bearform", "rejuv" },
 }
@@ -136,12 +385,137 @@ end
 -- What a murloc is called, in the game's languages (a murloc is a humanoid: its name tells it from the rest)
 D.MURLOC_WORDS = { "murloc", "múrloc", "мурлок", "멀록", "鱼人", "魚人" }
 
--- A player's deck: the starter cards, the two of their class (a class without its own: a Strike and a Guard), and
--- the cards they took in the draft
-function D.Deck(class, drafted)
+---------------------------------------------------------------------------
+-- The class road: a class's forty cards, earned in this order by playing (Embers), the first ones from the start.
+-- Only the Paladin's so far; the other classes keep their two.
+---------------------------------------------------------------------------
+D.ROAD = {
+    ROGUE = { "backstab", "evasion", "sinister", "eviscerate", "stealth", "ambush", "gouge", "sliceanddice",
+              "instantpoison", "kick", "sprint", "cheapshot", "feint", "garrote", "rupture", "distract", "sap",
+              "cripplingpoison", "hemorrhage", "coldblood", "vanish", "kidney", "ghostly", "riposte", "deadlypoison",
+              "exposearmor", "blind", "premeditation", "preparation", "relentless", "elusiveness", "bladeflurry",
+              "opportunity", "sealfate", "ruthlessness", "adrenaline", "lethality", "murder", "vilepoisons",
+              "masterdeception" },
+    DRUID = { "bearform", "rejuv", "wrath", "maul", "regrowth", "catform", "claw", "moonfire", "growl", "rake",
+              "demoroar", "thorns", "dash", "bash", "insectswarm", "markwild", "ferociousbite", "barkskin", "prowl",
+              "entangling", "swipe", "faeriefire", "tigersfury", "feralcharge", "shred", "frenzied", "swiftmend",
+              "innervate", "starfire", "healingtouch", "rip", "moonkin", "pounce", "naturesgrasp", "hibernate",
+              "ravage", "tranquility", "giftwild", "rebirth", "hurricane" },
+    MAGE = { "fireball", "frostnova", "frostbolt", "fireblast", "arcaneint", "frostarmor", "counterspell", "scorch",
+             "blink", "manashield", "conecold", "arcaneexplosion", "slowfall", "magearmor", "polymorph", "fireward",
+             "frostward", "amplify", "dampen", "shoot", "removecurse", "managem", "frostbite", "icearmor",
+             "detectmagic", "flamestrike", "arcanepower", "blizzard", "coldsnap", "conjurefood", "evocation",
+             "missiles", "blastwave", "winterschill", "presence", "iceblock", "icebarrier", "arcanebrill",
+             "combustion", "pyroblast" },
+    PRIEST = { "shield", "renew", "smite", "flashheal", "swpain", "fortitude", "fade", "mindflay", "curedisease",
+               "mindblast", "heal", "innerfire", "fearward", "holyfire", "mindsoothe", "touchweak", "dispel",
+               "psychicscream", "elunesgrace", "prayerhealing", "holynova", "shadowguard", "silence", "innerfocus",
+               "manaburn", "shadowprot", "vampiric", "desperateprayer", "greaterheal", "lightwell", "starshards",
+               "devouring", "hexweakness", "powerinfusion", "shadowform", "spiritredemption", "prayerfort",
+               "divinespirit", "shackle", "mindcontrol" },
+    HUNTER = { "pet", "aimedshot", "freezingtrap", "arcaneshot", "serpentsting", "aspecthawk", "disengage",
+               "raptorstrike", "huntersmark", "concussive", "explosivetrap", "multishot", "petwolf", "feedpet",
+               "wingclip", "aspectmonkey", "mendpet", "scorpid", "immolationtrap", "petboar", "rapidfire", "flare",
+               "tranq", "frosttrap", "scattershot", "aspectcheetah", "mongoose", "deterrence", "intimidation", "viper",
+               "petcat", "counterattack", "entrapment", "aspectwild", "trueshot", "feigndeath", "bestialwrath",
+               "spiritbond", "wyvern", "volley" },
+    PALADIN = { "seal", "judgement", "divineshield", "flash", "devotion", "hoj", "divineprot", "crusader",
+                "holyshock", "purify", "retribution", "sacrifice", "seallight", "fury", "holylight", "might",
+                "turnundead", "salvation", "concentration", "reckoning", "sealwisdom", "blessinglight", "freedom",
+                "consecration", "protection", "sealjustice", "hammerwrath", "sanctuary", "favor", "exorcism",
+                "holyshield", "sanctity", "repentance", "sealcommand", "intervention", "wisdom", "redemption",
+                "holywrath", "kings", "layonhands" },
+}
+D.FREE = 3              -- road cards yours from the start
+D.CORE = 10             -- cards in your own deck (the core of it; the draft's cards come on top)
+D.COPIES = { common = 4, rare = 2, once = 1 }   -- copies of a class card in it at most: by its rarity
+
+-- How many copies of a card a deck may hold: a common card (cost 0-2) four, a rare one (cost 3 and more) two, a
+-- once-a-match card one; Strikes and Guards as many as the deck holds
+function D.MostCopies(key)
+    local c = D.CARDS[key]
+    if not c then return 0 end
+    if key == "strike" or key == "guard" then return D.CORE end
+    if c.exhaust then return D.COPIES.once end
+    return c.cost >= 3 and D.COPIES.rare or D.COPIES.common
+end
+
+-- The Embers a card of the road takes, after the free ones: the first few come quickly
+function D.RoadCost(n)
+    if n <= D.FREE then return 0 end
+    local i = n - D.FREE
+    return math.min(i, 5) * 2 + math.max(0, i - 5) * 3
+end
+
+-- A card's role in a deck: "attack", "block" (any defence) or "ability"
+function D.Role(key)
+    local c = D.CARDS[key]
+    if not c then return "ability" end
+    if (c.attack or 0) > 0 or c.roll or c.reckon or c.judge then return "attack" end
+    if (c.block or 0) > 0 or c.evade or c.dodge or c.counter or c.immune or c.spikes then return "block" end
+    return "ability"
+end
+
+-- The codes of a class's cards (a deck travels as one character a card): Strike, Guard, then the road
+local CODE = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+function D.Codes(class)
+    local list = { "strike", "guard" }
+    for _, key in ipairs(D.ROAD[class or ""] or D.CLASS[class or ""] or {}) do list[#list + 1] = key end
+    return list
+end
+
+function D.CoreCode(class, core)
+    local codes, out = D.Codes(class), {}
+    for _, key in ipairs(core or {}) do
+        for i, k in ipairs(codes) do
+            if k == key then out[#out + 1] = CODE:sub(i, i); break end
+        end
+    end
+    return table.concat(out)
+end
+
+function D.DecodeCore(class, text)
+    local codes, out = D.Codes(class), {}
+    for ch in (text or ""):gmatch("%w") do
+        local i = CODE:find(ch, 1, true)
+        if i and codes[i] then out[#out + 1] = codes[i] end
+    end
+    return out
+end
+
+-- A core as the rules take it: cards of that class (or Strikes and Guards), no more copies than allowed, at most
+-- D.CORE; short of that, Strikes and Guards fill it
+function D.CleanCore(class, core)
+    local allowed, out, n = {}, {}, {}
+    for _, key in ipairs(D.Codes(class)) do allowed[key] = true end
+    for _, key in ipairs(core or {}) do
+        local c = D.CARDS[key]
+        if allowed[key] and c and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE then
+            out[#out + 1] = key
+            n[key] = (n[key] or 0) + 1
+        end
+    end
+    local fill = 0
+    while #out < D.CORE do
+        out[#out + 1] = fill % 2 == 0 and "strike" or "guard"
+        fill = fill + 1
+    end
+    return out
+end
+
+-- The core you start with: four Strikes, four Guards and the class's two
+function D.StartCore(class)
+    local out = {}
+    for i, key in ipairs(D.STARTER) do out[i] = key end
+    for _, key in ipairs(D.CLASS[class or ""] or { "strike", "guard" }) do out[#out + 1] = key end
+    return out
+end
+
+-- A player's deck: their core (D.StartCore's without one), and the cards they took in the draft
+function D.Deck(class, drafted, core)
     local deck = {}
-    for i, key in ipairs(D.STARTER) do deck[i] = key end
-    for _, key in ipairs(D.CLASS[class or ""] or { "strike", "guard" }) do deck[#deck + 1] = key end
+    local list = (core and core ~= "") and D.CleanCore(class, D.DecodeCore(class, core)) or D.StartCore(class)
+    for i, key in ipairs(list) do deck[i] = key end
     for _, key in ipairs(drafted or {}) do
         if D.CARDS[key] then deck[#deck + 1] = key end
     end
@@ -160,6 +534,7 @@ local NAMES = {
     souldrain = "Soul Drain", blade = "Bandit's Blade", pickpocket = "Pickpocket", warbanner = "Warlord's Banner",
     tidehunter = "Murloc Tidehunter", oracle = "Murloc Oracle", warleader = "Murloc Warleader",
     rocket = "Goblin Rocket", shredder = "Shredder", sapper = "Sapper Charge",
+    petwolf = "Wolf Companion", petboar = "Boar Companion", petcat = "Cat Companion",
 }
 D.NAMES = NAMES
 -- (the names through L, so each is translated: the list in one place)
@@ -168,13 +543,15 @@ local SAID = {
     L["Black Drake"], L["Imp"], L["Voidwalker"], L["Infernal"], L["Wild Spark"], L["Water Spirit"], L["Living Storm"],
     L["Giant's Stomp"], L["Mountain's Bulk"], L["Stone Colossus"], L["Risen Ghoul"], L["Plague Cloud"], L["Soul Drain"],
     L["Bandit's Blade"], L["Pickpocket"], L["Warlord's Banner"], L["Murloc Tidehunter"], L["Murloc Oracle"],
-    L["Murloc Warleader"], L["Goblin Rocket"], L["Shredder"], L["Sapper Charge"],
+    L["Murloc Warleader"], L["Goblin Rocket"], L["Shredder"], L["Sapper Charge"], L["Wolf Companion"],
+    L["Boar Companion"], L["Cat Companion"],
 }
 local SAID_OF = {}
 do
     local order = { "strike", "guard", "wolfpack", "spider", "raptor", "whelps", "scales", "drake", "imp", "voidwalker",
         "infernal", "spark", "waterspirit", "storm", "stomp", "bulk", "colossus", "ghoul", "plague", "souldrain", "blade",
-        "pickpocket", "warbanner", "tidehunter", "oracle", "warleader", "rocket", "shredder", "sapper" }
+        "pickpocket", "warbanner", "tidehunter", "oracle", "warleader", "rocket", "shredder", "sapper", "petwolf",
+        "petboar", "petcat" }
     for i, key in ipairs(order) do SAID_OF[key] = SAID[i] end
 end
 
@@ -207,36 +584,143 @@ function D.Icon(key)
     return c.icon
 end
 
--- What a card does, in words
+-- What a card does, in words: a keyword line first (Seal, Aura, Lasting; Holy, Spell), then what it does
+local JUDGED = {
+    seal = function(j) return L["Judged: %d attack"]:format(j.attack) end,
+    crusader = function(j) return L["Judged: %d attack; your attacks do %d more this turn"]:format(j.attack, j.crusade) end,
+    seallight = function(j) return L["Judged: mend %d"]:format(j.mend) end,
+    sealwisdom = function(j) return L["Judged: +%d energy, draw %d"]:format(j.energy, j.draw) end,
+    sealjustice = function(j) return L["Judged: %d attack; they lose %d energy next turn"]:format(j.attack, j.daze) end,
+    sealcommand = function(j) return L["Judged: %d attack"]:format(j.attack) end,
+}
+
 function D.Text(key)
     local c = D.CARDS[key]
     if not c then return "" end
     local parts = {}
     local function Add(s) parts[#parts + 1] = s end
+    if c.seal then Add(L["Seal"]) elseif c.aspect then Add(L["Aspect"]) elseif c.form then Add(L["Form"])
+    elseif c.armor then Add(L["Armor"]) elseif c.aura then Add(L["Aura"])
+    elseif c.pet then Add(L["Pet"]) elseif c.trap then Add(L["Trap"]) elseif c.coat then Add(L["Poison"])
+    elseif c.banner then Add(L["Lasting"]) end
+    if c.finisher then Add(L["Finisher: spends your combo points"]) end
+    if c.holy then Add(L["Holy"]) elseif c.shadow then Add(L["Shadow"])
+    elseif c.school == "fire" then Add(L["Fire"]) elseif c.school == "frost" then Add(L["Frost"])
+    elseif c.school == "arcane" then Add(L["Arcane"]) elseif c.magic then Add(L["Spell"]) end
     if c.finish then Add(L["%d attack, or %d against a Stronghold at %d or less"]:format(c.attack, c.finish, c.finish))
+    elseif c.reckon then Add(L["%d attack for each hit you took last time"]:format(c.reckon))
+    elseif c.multi then Add(L["%d swings of %d"]:format(c.multi, c.attack))
+    elseif c.command then
+        Add(c.commandX and L["Your pet swings now, double"] or L["Your pet swings now, %d more"]:format(c.command))
     elseif c.roll then
         Add(c.roll == 1 and L["Roll a die: %d attack and what it shows"]:format(c.attack or 0)
             or L["Roll %d dice: their total in attack"]:format(c.roll))
     elseif c.pierce then Add(L["%d attack, through %d of their block"]:format(c.attack, c.pierce))
     elseif c.burn then Add(L["%d attack that goes through all block"]:format(c.attack))
     elseif c.opener then Add(L["%d attack; only as the first card of your turn"]:format(c.attack))
+    elseif c.perPoint then Add(L["%d attack, +%d for each combo point"]:format(c.attack or 0, c.perPoint))
+    elseif c.needsStealth and (c.attack or 0) > 0 then Add(L["%d attack; only from Stealth"]:format(c.attack))
     elseif c.pack then Add(L["%d attack, %d more after another attack card this turn"]:format(c.attack, c.pack))
     elseif c.kin then Add(L["%d attack, %d more for each other Murloc played before it this turn"]:format(c.attack, c.kin))
     elseif c.attack and c.attack > 0 then Add(L["%d attack"]:format(c.attack)) end
-    if c.chill then Add(L["%d block, and their next attack does %d less"]:format(c.block, c.chill))
-    elseif c.block then Add(L["%d block"]:format(c.block)) end
-    if c.sharpen then Add(L["Stays in play: each attack card you play does %d more"]:format(c.sharpen)) end
-    if c.harden then Add(L["Stays in play: each block card you play gives %d more"]:format(c.harden)) end
-    if c.heal then Add(L["Stays in play: your Stronghold mends %d at the start of each of your turns"]:format(c.heal)) end
-    if c.each then Add(L["Stays in play: %d attack at the start of each of your turns"]:format(c.each)) end
-    if c.ward then Add(L["Stays in play: %d block at the start of each of your turns"]:format(c.ward)) end
-    if c.keep then Add(L["Stays in play: your block no longer falls away"]) end
-    if c.kinSharpen then Add(L["Stays in play: each Murloc you play does %d more"]:format(c.kinSharpen)) end
+    if c.cp then Add(c.cp == 1 and L["+1 combo point"] or L["+%d combo points"]:format(c.cp)) end
+    if c.pointVenom then
+        Add(L["Poison %d, +%d for each combo point, for %d turns"]:format(c.venom or 0, c.pointVenom, c.turns or 1))
+    end
+    if c.pointChill then Add(L["Their next attack does %d less for each combo point"]:format(c.pointChill)) end
+    if c.pointPierce then Add(L["Your swings this turn go through %d block for each combo point"]:format(c.pointPierce)) end
+    if c.pointLasts then Add(L["For 1 turn, +1 for each combo point"]) end
+    if c.coat then Add(L["Your attack cards' hits poison %d for 2 turns"]:format(c.coat)) end
+    if c.poisonUp then Add(L["Your poisons do %d more"]:format(c.poisonUp)) end
+    if c.flurry then Add(L["Your attack cards swing again for %d"]:format(c.flurry)) end
+    if c.cpUp then Add(L["Your attack cards give %d more combo point"]:format(c.cpUp)) end
+    if c.finUp then Add(L["Your finishers do %d more"]:format(c.finUp)) end
+    if c.finKeep then Add(L["Your finishers keep %d combo point"]:format(c.finKeep)) end
+    if c.finEnergy then Add(L["Your finishers give %d energy"]:format(c.finEnergy)) end
+    if c.stealthUp then Add(L["Your Stealth attacks do %d more"]:format(c.stealthUp)) end
+    if c.combo then Add(L["%d more for each attack card before it this turn"]:format(c.combo)) end
+    if c.formUp then
+        local up = c.formUp
+        local form = D.Name(up.form)
+        if up.attack then Add(L["In %s: %d more"]:format(form, up.attack)) end
+        if up.mend then Add(L["In %s: mend %d more"]:format(form, up.mend)) end
+    end
+    if c.school and not c.form then
+        local again = { fire = L["After a Fire card: %d more"]:format(1),
+                        frost = L["After a Frost card: their next attack does %d less"]:format(2),
+                        arcane = L["After an Arcane card: draw %d"]:format(1) }
+        if again[c.school] then Add(again[c.school]) end
+    end
+    if c.multi and c.pierce then Add(L["Each through %d of their block"]:format(c.pierce)) end
+    if c.sting then Add(L["Poisons %d for %d turns when it hits"]:format(c.sting, c.stingTurns or 3)) end
+    if c.bane == "WARLOCK" then Add(L["%d more against a Warlock"]:format(c.baneUp)) end
+    if c.judge then
+        Add(L["Judge your Seal: it acts, and stays"])
+        Add(L["No Seal: %d attack"]:format(c.bare or 3))
+    end
+    if c.chill and c.chill >= 99 then Add(L["Their next attack does nothing"])
+    elseif c.chill and c.block then Add(L["%d block, and their next attack does %d less"]:format(c.block, c.chill))
+    elseif c.block then Add(L["%d block"]:format(c.block))
+    elseif c.chill then Add(L["Their next attack does %d less"]:format(c.chill)) end
+    if c.mend then Add(L["Mend %d"]:format(c.mend)) end
+    if c.sharpen then Add(L["Your attacks do %d more"]:format(c.sharpen)) end
+    if c.harden then Add(L["Your block cards give %d more"]:format(c.harden)) end
+    if c.heal then Add(L["Mend %d at your turn's start"]:format(c.heal)) end
+    if c.lasts then Add(L["For %d turns"]:format(c.lasts)) end
+    if c.each then Add(L["%d attack at your turn's start"]:format(c.each)) end
+    if c.bleed then Add(L["Its swings poison %d for 2 turns"]:format(c.bleed)) end
+    if c.trap == "freeze" then Add(L["Their next attack does nothing"])
+    elseif c.trap == "explode" then Add(L["Their next attack: they lose %d"]:format(4))
+    elseif c.trap == "immolate" then Add(L["Their next attack: they burn %d for %d turns"]:format(3, 2))
+    elseif c.trap == "frost" then Add(L["Their next attack: %d less, and %d energy less next turn"]:format(2, 1))
+    elseif c.trap == "snare" then Add(L["Their next attack: %d energy less next turn"]:format(2))
+    elseif c.trap == "root" then Add(L["Their next attack: %d less, and %d energy less next turn"]:format(3, 1)) end
+    if c.attackBlock then Add(L["Your attack cards also give %d block"]:format(c.attackBlock)) end
+    if c.magicUp then Add(L["Your spells do %d more"]:format(c.magicUp)) end
+    if c.shadowUp then Add(L["Your Shadow cards do %d more"]:format(c.shadowUp)) end
+    if c.holyTax then Add(L["Your Holy cards cost %d more"]:format(c.holyTax)) end
+    if c.focus then Add(L["Your next card costs 0"]) end
+    if c.dullTurn then Add(L["Attacks on you do %d less this turn"]:format(c.dullTurn)) end
+    if c.pierceTurn then Add(L["Your swings this turn go through %d block"]:format(c.pierceTurn)) end
+    if c.mark then Add(L["Your attacks do %d more this turn"]:format(c.mark)) end
+    if c.stealth then Add(L["Stealth: until you attack or are hit"]) end
+    if c.sure then Add(L["Your swings can't miss this turn"]) end
+    if c.rapid then Add(L["Your next %d attack cards this turn cost 0"]:format(c.rapid)) end
+    if c.petUp then Add(L["Your pet swings %d harder"]:format(c.petUp)) end
+    if c.petSharpen then Add(L["Your pet swings %d harder"]:format(c.petSharpen)) end
+    if c.evadeEach then Add(L["Evade %d at your turn's start"]:format(c.evadeEach)) end
+    if c.strip then Add(L["Removes their newest card in play"]) end
+    if c.ward then Add(L["%d block at your turn's start"]:format(c.ward)) end
+    if c.keep then Add(L["Your block no longer falls away"]) end
+    if c.kinSharpen then Add(L["Your Murlocs do %d more"]:format(c.kinSharpen)) end
+    if c.cheap then Add(L["Your 0-1 cost attacks do %d more"]:format(c.cheap)) end
+    if c.lightMend then Add(L["Your hits mend you %d"]:format(c.lightMend)) end
+    if c.firstDraw then Add(L["Your first attack each turn draws %d"]:format(c.firstDraw)) end
+    if c.chillOn then Add(L["Your attacks weaken their next attack by %d"]:format(c.chillOn)) end
+    if c.echo then Add(L["Your 2+ cost attacks swing again for %d"]:format(c.echo)) end
+    if c.holyUp then Add(L["Holy cards and Judgements do %d more"]:format(c.holyUp)) end
+    if c.dull then Add(L["Attacks on you do %d less"]:format(c.dull)) end
+    if c.thorns then Add(L["Attackers take %d per hit"]:format(c.thorns)) end
+    if c.spikes then Add(L["Attackers take %d per hit this turn"]:format(c.spikes)) end
+    if c.steady then Add(L["You can't be dazed or chilled"]) end
+    if c.mana then Add(L["+%d energy each turn"]:format(c.mana)) end
+    if c.seal and c.judged and JUDGED[key] then Add(JUDGED[key](c.judged)) end
+    if c.evade then Add(L["The next attack on you misses"]) end
+    if c.dodge then Add(L["The next %d melee attacks on you miss"]:format(c.dodge)) end
+    if c.counter then Add(L["The next spell on you misses"]) end
+    if c.immune then Add(L["Every attack on you misses this turn"]) end
+    if c.saves then Add(L["If your Stronghold falls, it stays at 1"]) end
+    if c.fury then Add(L["Your next attack does %d more"]:format(c.fury)) end
+    if c.free then Add(L["Your next attack is full strength again"]) end
+    if c.cleanse then Add(L["Ends your poison"]) end
+    if c.redeem then Add(L["Your last once-a-match card back to your hand"]) end
     if c.hurt and c.energy then Add(L["Your Stronghold loses %d; you gain %d energy"]:format(c.hurt, c.energy))
     elseif c.hurt then Add(L["Your Stronghold loses %d"]:format(c.hurt)) end
     if c.both then Add(L["The next card you play this turn gives its attack as block and its block as attack too"]) end
     if c.shatter then Add(L["Smashes all their block first"]) end
-    if c.venom then Add(L["Their Stronghold loses %d at the start of each of their next %d turns"]:format(c.venom, c.turns)) end
+    if c.venom and not c.pointVenom then
+        Add(L["Their Stronghold loses %d at the start of each of their next %d turns"]:format(c.venom, c.turns))
+    end
     if c.daze then Add(L["They start their next turn with %d energy less"]:format(c.daze)) end
     if c.surge then Add(L["You start your next turn with %d energy more"]:format(c.surge)) end
     if c.hold then Add(L["This block stays through the start of your next turn"]) end
@@ -286,7 +770,15 @@ local function CleanCollection(old)
             for _, key in ipairs(type(c.bring) == "table" and c.bring or {}) do
                 if owned[key] and #bring < D.BRING then bring[#bring + 1] = key end
             end
-            out[who] = { owned = owned, bring = bring }
+            local core
+            if type(c.core) == "table" then
+                core = {}
+                for _, key in ipairs(c.core) do
+                    if type(key) == "string" and D.CARDS[key] and #core < D.CORE then core[#core + 1] = key end
+                end
+            end
+            out[who] = { owned = owned, bring = bring, embers = math.max(0, math.floor(tonumber(c.embers) or 0)),
+                         core = core, day = type(c.day) == "string" and c.day or nil }
         end
     end
     return out
@@ -298,8 +790,114 @@ function D.Mine()
     if type(db.cardCollection) ~= "table" then db.cardCollection = {} end
     local me = D.Who()
     local c = db.cardCollection[me]
-    if not c then c = { owned = {}, bring = {} }; db.cardCollection[me] = c end
+    if not c then c = { owned = {}, bring = {}, embers = 0 }; db.cardCollection[me] = c end
+    c.embers = c.embers or 0
     return c
+end
+
+---------------------------------------------------------------------------
+-- Embers: what every match gives, and the class cards they earn
+---------------------------------------------------------------------------
+D.EMBERS = { dummy = 1, dummyWin = 2, player = 2, playerWin = 3, firstWin = 2 }
+
+function D.Embers() return D.Mine().embers or 0 end
+
+-- How many of the class's road cards are yours (all of a class without a road)
+function D.Unlocked(class, embers)
+    local road = D.ROAD[class or ""]
+    if not road then return #(D.CLASS[class or ""] or {}) end
+    embers = embers or D.Embers()
+    local n = 0
+    for i = 1, #road do
+        if D.RoadCost(i) <= embers then n = i end
+    end
+    return n
+end
+
+-- Is this class card yours? (Strikes and Guards always are)
+function D.OwnsClassCard(class, key)
+    if key == "strike" or key == "guard" then return true end
+    local road = D.ROAD[class or ""]
+    if not road then
+        for _, k in ipairs(D.CLASS[class or ""] or {}) do if k == key then return true end end
+        return false
+    end
+    local n = D.Unlocked(class)
+    for i = 1, n do if road[i] == key then return true end end
+    return false
+end
+
+-- Your core for this class: the one you built (cards still yours), or the one you start with
+function D.MyCore(class)
+    local saved = D.Mine().core
+    if type(saved) ~= "table" or #saved == 0 then return D.StartCore(class) end
+    local list = {}
+    for _, key in ipairs(saved) do
+        if D.OwnsClassCard(class, key) then list[#list + 1] = key end
+    end
+    return D.CleanCore(class, list)
+end
+
+function D.SetCore(list)
+    local c = D.Mine()
+    c.core = {}
+    for i, key in ipairs(list or {}) do if i <= D.CORE then c.core[i] = key end end
+end
+
+-- How a core splits: attack, block, ability
+function D.Shape(list)
+    local n = { attack = 0, block = 0, ability = 0 }
+    for _, key in ipairs(list or {}) do
+        local role = D.Role(key)
+        n[role] = n[role] + 1
+    end
+    return n
+end
+
+-- A match played to its end: the Embers it gives (none for a match given up), and the cards they earn.
+-- Returns the Embers and the new cards' keys
+function D.Award(class, won, bot, gaveUp)
+    local c = D.Mine()
+    if gaveUp then return 0, {} end
+    local gain = bot and (won and D.EMBERS.dummyWin or D.EMBERS.dummy) or (won and D.EMBERS.playerWin or D.EMBERS.player)
+    local today = date and date("%Y-%m-%d") or nil
+    if won and today and c.day ~= today then
+        c.day = today
+        gain = gain + D.EMBERS.firstWin
+    end
+    local before = D.Unlocked(class, c.embers)
+    c.embers = c.embers + gain
+    local after = D.Unlocked(class, c.embers)
+    local new = {}
+    local road = D.ROAD[class or ""]
+    if road then
+        for i = before + 1, after do
+            new[#new + 1] = road[i]
+            ns.Say(L["New Tinderbox card: %s."]:format(D.Name(road[i])))
+        end
+    end
+    return gain, new
+end
+
+-- A road card not yours yet: the goal, never the card ("Earn 12 Embers", "7 / 12")
+function D.RoadGoal(class, key)
+    local road = D.ROAD[class or ""] or {}
+    for i, k in ipairs(road) do
+        if k == key then
+            local need = D.RoadCost(i)
+            return L["Earn %d Embers"]:format(need), ("%d / %d"):format(math.min(D.Embers(), need), need)
+        end
+    end
+    return "", ""
+end
+
+-- Embers to the next road card (nil: all of them are yours)
+function D.NextCard(class)
+    local road = D.ROAD[class or ""]
+    if not road then return nil end
+    local n = D.Unlocked(class)
+    if n >= #road then return nil end
+    return D.RoadCost(n + 1) - D.Embers(), road[n + 1]
 end
 
 -- What this character did to a set's creatures: the defeats (by what each counts for), and whether an elite, a
@@ -344,7 +942,7 @@ function D.Collect(quiet)
     end
     if not quiet then
         for _, key in ipairs(new) do
-            ns.Say(L["New card for the card duel: %s. Open the card duel (/cchud duel) to see it."]:format(D.Name(key)))
+            ns.Say(L["New Tinderbox card: %s."]:format(D.Name(key)))
         end
     end
     return new
@@ -382,6 +980,21 @@ function D.HowToEarn(key)
             words, D.RARE, worth)
     end
     return L["Earned by defeating %d %s (%d so far)"]:format(c.rank == 1 and D.COMMON or D.UNCOMMON, words, worth)
+end
+
+-- A card not earned yet, as its face shows it: the goal that earns it and how far along you are ("Defeat 25
+-- beasts", "12 / 25"), and nothing of the card itself
+function D.Goal(key)
+    local set, c = D.SET_OF[key], D.CARDS[key]
+    if not set then return "", nil end
+    local worth = D.Progress(set)
+    local words = SET_WORDS[set.key] or set.key
+    if c.rank == 3 then
+        return L["Defeat an elite, rare or boss among the %s, or %d of them"]:format(words, D.RARE),
+            ("%d / %d"):format(math.min(worth, D.RARE), D.RARE)
+    end
+    local need = c.rank == 1 and D.COMMON or D.UNCOMMON
+    return L["Defeat %d %s"]:format(need, words), ("%d / %d"):format(math.min(worth, need), need)
 end
 
 -- (the defeats come in as the Field Guide counts them: look again after each fight)
