@@ -5,7 +5,8 @@
 -- What a profile holds, and nothing more: your favourite games (picked from the HUD's games), your high scores from
 -- what the HUD already keeps (the card duel's record and your creature cards, Blackjack, the flight game), and the
 -- other characters you have linked yourself. No gear, no place, no gold, no play time. It goes with your HUD's hello
--- (Comm.lua), as its third part: "f:duel+poker,d:12+3,c:14,b:540+31+40,r:23,a:Remy+Tal". With sharing off it is
+-- (Comm.lua), as its third part: "f:duel+poker,d:12+3,c:14,b:540+31+40,o:250,r:23,a:Remy+Tal" (o: what
+-- you owe Blackjack's house). With sharing off it is
 -- "x", and other HUDs learn only that you have the HUD (its version and the games it can play, which a game at a
 -- table needs to know).
 --
@@ -145,6 +146,26 @@ function P.CardsEarned()
     return n, ns.Duel and ns.Duel.CREATURE and #ns.Duel.CREATURE or nil
 end
 
+-- What a Blackjack player owes the house now (Blackjack.lua has the rule): the chips the house put on the table
+-- for them (b.lent: the first stack and every new one), less the chips they hold and have staked. Their faction
+-- pays it off while they stay away: for each whole day since they last played (b.playedAt) a thirtieth of it, so
+-- P.DEBT_DAYS away clears it. Worked out here from what is kept, so the Field Guide and the profile are right
+-- while the card games are not loaded; Blackjack writes it down as paid when the player comes back (B.Relief).
+P.DEBT_DAYS = 30
+P.HOUSE_STACK = 1000    -- (Blackjack's B.STACK: a record from before the debt was kept was lent one stack)
+function P.HouseDebt(b, now)
+    if type(b) ~= "table" then return 0 end
+    local lent = tonumber(b.lent) or P.HOUSE_STACK
+    local debt = math.max(0, lent - (tonumber(b.chips) or lent) - (tonumber(b.staked) or 0))
+    local at = tonumber(b.playedAt)
+    now = tonumber(now) or (time and time()) or 0
+    if debt > 0 and at and now > at then
+        local days = math.floor((now - at) / 86400)
+        if days > 0 then debt = math.max(0, debt - math.ceil(debt * days / P.DEBT_DAYS)) end
+    end
+    return math.floor(debt)
+end
+
 function P.Scores()
     local s = {}
     local r = P.DuelRecord()
@@ -154,7 +175,7 @@ function P.Scores()
     local b = Db("blackjack")
     if b and tonumber(b.hands) and b.hands > 0 then
         s.blackjack = { most = math.floor(tonumber(b.most) or tonumber(b.chips) or 0), won = math.floor(tonumber(b.won) or 0),
-                        hands = math.floor(b.hands) }
+                        hands = math.floor(b.hands), debt = P.HouseDebt(b) }
     end
     local best = (Db("flightGameBoard") or {})[1]
     if type(best) == "table" and tonumber(best.rounds) then s.flight = math.floor(best.rounds) end
@@ -175,7 +196,10 @@ function P.Shared()
     local s = P.Scores()
     if s.duel then parts[#parts + 1] = ("d:%d+%d"):format(s.duel.won, s.duel.lost) end
     if s.cards then parts[#parts + 1] = ("c:%d"):format(s.cards) end
-    if s.blackjack then parts[#parts + 1] = ("b:%d+%d+%d"):format(s.blackjack.most, s.blackjack.won, s.blackjack.hands) end
+    if s.blackjack then
+        parts[#parts + 1] = ("b:%d+%d+%d"):format(s.blackjack.most, s.blackjack.won, s.blackjack.hands)
+        parts[#parts + 1] = ("o:%d"):format(s.blackjack.debt)      -- (its own part: a HUD from before reads the rest)
+    end
     if s.flight then parts[#parts + 1] = ("r:%d"):format(s.flight) end
     local alts = {}
     for _, name in ipairs(P.Alts()) do alts[#alts + 1] = Word(name) end
@@ -213,6 +237,8 @@ function P.Read(text)
         elseif key == "b" then
             local m, w, h = value:match("^(%d+)%+(%d+)%+(%d+)$")
             if m then p.blackjack = { most = Number(m), won = Number(w), hands = Number(h) } end
+        elseif key == "o" then
+            p.debt = value:match("^%d+$") and Number(value) or nil
         elseif key == "r" then
             p.flight = value:match("^%d+$") and Number(value) or nil
         elseif key == "a" then

@@ -1369,6 +1369,9 @@ Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
 open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+The Horde paid %d of your debt to the house.
+The Alliance paid %d of your debt to the house.
+Your friends paid %d of your debt to the house.
 Lucky Hand
 Hold 2000 chips at the table.
 Broke the House
@@ -1436,6 +1439,7 @@ The house's bank: %d
 Set your bet with the d-pad, then A deals.
 The others play their hands.
 The house draws until it beats the best hand standing, or busts.
+Debt: %d
 Your bet: %d
 You broke the house!
 %s wins the match
@@ -1443,6 +1447,10 @@ The house wins the match
 You lose %d
 A push
 open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept
+Bid %s
+%s's table
+Your bid
+How many
 Strike
 Guard
 Wolf Pack
@@ -1770,7 +1778,6 @@ The match ends even.
 %s wins: %s gave up.
 %s wins the match.
 Practice
-%s's table
 match %d, turn %d
 Deck: %d attack, %d block, %d ability.
 %d of %d cards in collection. Drafting %d of %d:
@@ -2373,7 +2380,8 @@ nearby
 Not played yet
 Won %d, lost %d
 Against NPC players, or your party
-Chips %d, hands won %d of %d
+Chips %d, debt to the house %d
+Chips %d, no debt to the house
 Your best: %d rounds
 Records on the board: %d
 No records yet
@@ -2387,7 +2395,9 @@ Creature cards earned: %d.
 %s against %s, %d turns
 the Target Dummy
 Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
-Chips %d (the most you held: %d). Hands won %d of %d.
+Chips %d (the most you held: %d). Debt to the house: %d.
+Your faction pays the debt off while you stay away from the table: all of it in a month.
+Chips %d (the most you held: %d). No debt to the house.
 Matches won: %d of %d.
 Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table.
 Achievements: %d of %d
@@ -2409,6 +2419,8 @@ No favourite games picked.
 Tinderbox: won %d, lost %d.
 Creature cards: %d.
 Blackjack: the most chips held %d, hands won %d of %d.
+Blackjack: the most chips held %d, debt to the house %d.
+Blackjack: the most chips held %d, no debt to the house.
 Flight game: best run %d rounds.
 No high scores yet.
 Your other characters: %s.
@@ -3124,7 +3136,6 @@ Put: %s
 %d shares at %s, %d bells left
 no data
 Confirm: %s
-How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
 Houses
@@ -3200,7 +3211,6 @@ your bid
 Buyout in all
 Highest bid
 Cheapest other seller
-Your bid
 Highest bidder
 someone else
 It sold. The money comes to your mailbox, less the house's cut; nothing to do here.
@@ -3237,7 +3247,6 @@ Suggested: %s (%s).
 See its auctions
 Buy %d for %s
 Buy out for %s
-Bid %s
 Remove favourite
 Add favourite
 %s: no longer marked for the auction house

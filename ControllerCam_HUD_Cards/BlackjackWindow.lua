@@ -6,7 +6,8 @@
 -- went, one under the other. The end of a hand, and of a match, across the felt: while it is there what just
 -- happened waits, and comes up as it goes. Every text here is drawn at the HUD's text size (1.5 times the sizes
 -- of U.TEXT as it comes), so what is said and the coach are measured: neither reaches your cards or leaves the
--- felt (written smaller when there is much: W.FIT). Chips won or lost count to their new number; a bust knocks
+-- felt (written smaller when there is much: W.FIT). What you owe the house stands beside your chips while you owe
+-- it. Chips won or lost count to their new number; a bust knocks
 -- your total, a blackjack lands it, an achievement or the house's broken bank opens a gold ring. With Reduce
 -- animations on nothing moves or counts. With the controller: between hands the d-pad sets the bet (up and down
 -- by B.STEP, left and right by five times that), A deals and Y shows or hides the count; in a hand A hits, X stands,
@@ -275,6 +276,8 @@ function W:Refresh()
     end
     local match = B.MatchSaid()
     match = match and not (h and h.phase ~= "done") and ("\n" .. match) or ""
+    local relief = not (h and h.phase ~= "done") and B.ReliefSaid()         -- (your faction paid while you were away)
+    match = match .. (relief and ("\n" .. relief) or "")
     local function Lines(...) return (table.concat({ ... }):gsub("^\n", "")) end
     -- (too much to say even written small: the first achievement was across the felt, and each one is kept)
     if not Fit(frame.said, Lines(said, feats, match), W.ROOM) and feats ~= "" then
@@ -282,7 +285,9 @@ function W:Refresh()
     end
     if not (h and h.phase == "done") then Speak() end                       -- (nothing waits for a banner now)
     Fit(frame.coach, Coach(B.CoachSaid() or ""), W.COACH_ROOM)
-    Number("chips", frame.chips, L["%d chips"], B.Chips(), ended)
+    local debt = B.Debt()                                                   -- (what you owe the house, beside your chips)
+    Number("chips", frame.chips, L["%d chips"] .. (debt > 0 and ("   " .. U.WARN .. L["Debt: %d"]:format(debt) .. "|r") or ""),
+        B.Chips(), ended)
     local betting = B.Betting()
     frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
@@ -350,6 +355,7 @@ function W:Toggle()
     if frame:IsShown() then self:Close(); return false end
     Counted()
     U.Open(self)
+    B.Relief()
     self:Refresh()
     return true
 end

@@ -1369,6 +1369,9 @@ Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
 apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro da 1 a 4 PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
+L'Orda ha pagato %d del tuo debito con il banco.
+L'Alleanza ha pagato %d del tuo debito con il banco.
+I tuoi amici hanno pagato %d del tuo debito con il banco.
 Mano fortunata
 Avere 2000 fiche al tavolo.
 Banco rotto
@@ -1436,6 +1439,7 @@ Banco della casa: %d
 Scegli la puntata con la croce direzionale, poi A distribuisce.
 Gli altri giocano le loro mani.
 La casa pesca finché non batte la miglior mano rimasta, o sballa.
+Debito: %d
 La tua puntata: %d
 Hai rotto il banco!
 %s vince la partita
@@ -1443,6 +1447,10 @@ La casa vince la partita
 Perdi %d
 Pareggio
 apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a contare le carte. Restano solo le fiche di quando giochi da solo
+Offri %s
+Tavolo di %s
+La tua offerta
+Quante
 Colpo
 Guardia
 Branco di lupi
@@ -1770,7 +1778,6 @@ La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
 Allenamento
-Tavolo di %s
 partita %d, turno %d
 Mazzo: %d di attacco, %d di blocco, %d di abilità.
 %d carte su %d nella collezione. Nel draft: %d su %d:
@@ -2373,7 +2380,8 @@ nelle vicinanze
 Non ancora giocato
 %d vinte, %d perse
 Contro giocatori PNG o il tuo gruppo
-Fiche %d, %d mani vinte su %d
+Fiche %d, debito con il banco %d
+Fiche %d, nessun debito con il banco
 Il tuo record: %d round
 Record in classifica: %d
 Ancora nessun record
@@ -2387,7 +2395,9 @@ Carte creatura ottenute: %d.
 %s contro %s, %d turni
 il manichino bersaglio
 Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
-Fiche %d (il massimo che hai avuto: %d). %d mani vinte su %d.
+Fiche %d (il massimo che hai avuto: %d). Debito con il banco: %d.
+La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
+Fiche %d (il massimo che hai avuto: %d). Nessun debito con il banco.
 Partite vinte: %d su %d.
 Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita. Da solo o al tavolo del tuo gruppo.
 Imprese: %d su %d
@@ -2409,6 +2419,8 @@ Nessun gioco preferito scelto.
 Tinderbox: %d vinti, %d persi.
 Carte creatura: %d.
 Blackjack: al massimo %d fiche, %d mani vinte su %d.
+Blackjack: al massimo %d fiche, debito con il banco %d.
+Blackjack: al massimo %d fiche, nessun debito con il banco.
 Gioco di volo: miglior volo, %d round.
 Ancora nessun record.
 I tuoi altri personaggi: %s.
@@ -3124,7 +3136,6 @@ Put: %s
 %d azioni a %s, restano %d campanelle
 nessun dato
 Conferma: %s
-Quante
 Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
 Case
@@ -3200,7 +3211,6 @@ la tua offerta
 Compralo subito in tutto
 Offerta più alta
 Altro venditore più economico
-La tua offerta
 Miglior offerente
 qualcun altro
 Venduta. Il denaro arriva nella tua cassetta, meno la quota della casa d'aste; qui non c'è niente da fare.
@@ -3237,7 +3247,6 @@ Suggerito: %s (%s).
 Vedi le sue aste
 Compra %d per %s
 Compralo subito per %s
-Offri %s
 Togli preferito
 Aggiungi preferito
 %s: non più segnato per la casa d'aste

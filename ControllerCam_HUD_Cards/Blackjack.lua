@@ -34,6 +34,19 @@
 -- One unlocks something: High Roller opens the high-stakes limit, bets up to B.HIGH.
 -- Kept between sessions (ns.db.blackjack): your chips, the house's bank, who sits with you and their chips, how many
 -- hands you played and won, the most chips you ever held, and the matches you played and won.
+--
+-- Your debt to the house is your record, in place of hands won and lost (the user, 2026-12-11: "If they're that
+-- good, they won't be in debt, right?"). Every stack you sit down with is the house's (m.lent: B.STACK a match,
+-- less what you carried away from the last one); what you owe is those chips less the ones you hold and have on
+-- the table, never under nothing. So it is what you are down against the house over all your matches: a match
+-- won pays for a match lost. The table shows it beside your chips, the Field Guide's Games page on Blackjack's
+-- line, and your MyPlace profile tells it to the players who see that (MyPlace.lua: P.HouseDebt works it out, so
+-- it is right while this module is not loaded).
+-- The way out without winning: your faction pays it off while you stay away from the table. For each whole day
+-- since your last hand a thirtieth of the debt, so a month away (P.DEBT_DAYS) clears it; a player who plays every
+-- day gets nothing paid. B.Relief writes down what was paid when you come back (the window says it once).
+-- (The other way thought of, not built: the faction clears all of it once a week, a season. It would be a change
+-- to P.HouseDebt alone: nothing else knows how the debt goes down.)
 -- Your moves go through B.Send to B.OnMove, as a guest's would at a table, so the house plays them by the same
 -- rules whatever sent them.
 
@@ -112,7 +125,10 @@ end
 -- A new match: fresh stacks, who sits down, the house's bank
 function B.NewMatch(keepChips)
     local m = ns.db.blackjack
-    m.chips = keepChips and tonumber(m.chips) and m.chips >= B.MIN and m.chips or B.STACK
+    local before = tonumber(m.chips)
+    m.chips = keepChips and before and before >= B.MIN and before or B.STACK
+    -- (the house's chips: what it adds to yours for this match is owed; what you carried away over a stack pays)
+    m.lent = (tonumber(m.lent) or ns.MyPlace.HOUSE_STACK) + (before and (m.chips - before) or 0)
     local roll, n, sum = R(1, 100) / 100, 0, 0
     for i, odds in ipairs(B.SEATS) do
         sum = sum + odds
@@ -141,7 +157,43 @@ function B.Mine()
     if tonumber(m.bank) == nil or type(m.seats) ~= "table" then B.NewMatch(true) end   -- (the first, or from before matches)
     m.chips = tonumber(m.chips) or B.STACK
     m.most = tonumber(m.most) or m.chips
+    m.lent = tonumber(m.lent) or ns.MyPlace.HOUSE_STACK      -- (the house's chips: every stack you sat down with)
+    m.playedAt = tonumber(m.playedAt)
+    if not (B.hand and B.hand.phase ~= "done") then m.staked = nil end   -- (chips on the table, while a hand is on)
     return m
+end
+
+local function Now() return time and time() or 0 end
+
+-- What you owe the house now (MyPlace.lua: P.HouseDebt)
+function B.Debt() return ns.MyPlace.HouseDebt(B.Mine(), Now()) end
+
+-- Back at the table: what your faction paid off while you stayed away is written down. B.relief: how much, to
+-- be said once (the window does, until the next deal)
+function B.Relief()
+    local m = B.Mine()
+    if B.hand and B.hand.phase ~= "done" then return 0 end
+    local paid = ns.MyPlace.HouseDebt(m, m.playedAt) - ns.MyPlace.HouseDebt(m, Now())
+    if paid > 0 then
+        m.lent = m.lent - paid
+        m.playedAt = Now()
+        B.relief = paid
+    end
+    return paid
+end
+
+-- Who paid: "Horde", "Alliance", or nil (neither)
+function B.Faction()
+    local f = UnitFactionGroup and ns.Plain((UnitFactionGroup("player")))
+    return (f == "Horde" or f == "Alliance") and f or nil
+end
+
+function B.ReliefSaid()
+    if not B.relief then return nil end
+    local f = B.Faction()
+    return (f == "Horde" and L["The Horde paid %d of your debt to the house."]
+        or f == "Alliance" and L["The Alliance paid %d of your debt to the house."]
+        or L["Your friends paid %d of your debt to the house."]):format(B.relief)
 end
 
 function B.Chips() return B.Mine().chips end
@@ -346,6 +398,7 @@ local function Settle(h)
     m.hands = m.hands + 1
     if mine.back > h.bet then m.won = m.won + 1 end
     m.most = math.max(m.most, m.chips)
+    m.staked, m.playedAt = nil, Now()
     h.result, h.paid, h.short = mine.result, mine.back, mine.short
     for i = 2, #hands do
         local s, x = hands[i].who, hands[i]
@@ -486,8 +539,10 @@ function B.Deal()
     if h and h.phase ~= "done" then return false end
     local m = B.Mine()
     if m.over or m.chips < B.MIN then return false end
+    B.Relief()
+    B.relief = nil
     local bet = B.Bet()
-    m.chips = m.chips - bet
+    m.chips, m.staked = m.chips - bet, bet
     B.token = B.token + 1
     if not B.shoe or B.Left() < B.CUT then B.NewShoe(); B.shuffled = true else B.shuffled = false end
     h = { phase = "play", bet = bet, you = {}, house = {}, seats = {}, trueAt = B.TrueCount(), company = #m.seats }
@@ -516,6 +571,7 @@ end
 function B.Again()
     local m = B.Mine()
     if not m.over or (B.hand and B.hand.phase ~= "done") then return false end
+    B.Relief()
     B.NewMatch(false)
     m.most = math.max(m.most, m.chips)
     Changed()
@@ -541,7 +597,7 @@ function B.OnMove(payload)
         YoursDone(h)
     elseif payload == "d" and B.CanDouble() then
         local m = B.Mine()
-        m.chips = m.chips - h.bet
+        m.chips, m.staked = m.chips - h.bet, 2 * h.bet
         h.bet, h.doubled = 2 * h.bet, true
         h.you[#h.you + 1] = Draw(h)
         YoursDone(h)
@@ -653,7 +709,7 @@ function B.Describe()
     local h = B.hand
     local seats = {}
     for _, s in ipairs(m.seats or {}) do seats[#seats + 1] = ("%s %d"):format(s.name, s.chips) end
-    return ("blackjack: %d chips (most %d), hands %d, won %d; the house's bank %d, seats: %s; matches %d, won %d%s; shoe %d left, count %d; %s"):format(
+    return ("blackjack: %d chips (most %d), hands %d, won %d, debt " .. ns.MyPlace.HouseDebt(m) .. "; the house's bank %d, seats: %s; matches %d, won %d%s; shoe %d left, count %d; %s"):format(
         m.chips, m.most, m.hands, m.won, m.bank or 0, #seats > 0 and table.concat(seats, ", ") or "none",
         m.matches or 0, m.matchesWon or 0, m.over and (", over: " .. m.over) or "", B.Left(), B.Count(),
         h and ("hand %s, bet %d, you %d, house %d%s"):format(h.phase, h.bet, B.Total(h.you), B.Total(h.house),

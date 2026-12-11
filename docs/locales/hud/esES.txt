@@ -1369,6 +1369,9 @@ Cantidad
 Arriba y abajo: %d más o menos; izquierda y derecha: %d
 Cuántos PNJ
 abre o cierra la mesa de póquer: Texas Hold'em por fichas (nunca por oro), contra 1 a 4 PNJ o con tu grupo. Abre una mesa y se avisa a tu grupo; cada jugador se sienta con una pulsación
+La Horda ha pagado %d de tu deuda con la banca.
+La Alianza ha pagado %d de tu deuda con la banca.
+Tus amigos han pagado %d de tu deuda con la banca.
 Mano afortunada
 Ten 2000 fichas en la mesa.
 Banca rota
@@ -1436,6 +1439,7 @@ Banca de la casa: %d
 Elige tu apuesta con la cruceta y luego A reparte.
 Los demás juegan sus manos.
 La casa pide cartas hasta superar la mejor mano en pie, o pasarse.
+Deuda: %d
 Tu apuesta: %d
 ¡Has roto la banca!
 %s gana la partida
@@ -1443,6 +1447,10 @@ La casa gana la partida
 Pierdes %d
 Empate
 abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador enseña a contar cartas. Solo se guardan tus fichas de cuando juegas solo
+Pujar %s
+Mesa de %s
+Tu puja
+Cuántas
 Golpe
 Guardia
 Manada de lobos
@@ -1770,7 +1778,6 @@ La partida termina en empate.
 %s gana: %s se rindió.
 %s gana la partida.
 Práctica
-Mesa de %s
 partida %d, turno %d
 Mazo: %d de ataque, %d de bloqueo, %d de habilidad.
 %d de %d cartas en la colección. En el draft: %d de %d:
@@ -2373,7 +2380,8 @@ cerca
 Aún sin jugar
 %d ganadas, %d perdidas
 Contra jugadores PNJ o tu grupo
-Fichas %d, %d manos ganadas de %d
+Fichas %d, deuda con la banca %d
+Fichas %d, sin deuda con la banca
 Tu mejor marca: %d rondas
 Récords en la clasificación: %d
 Aún no hay récords
@@ -2387,7 +2395,9 @@ Cartas de criatura ganadas: %d.
 %s contra %s, %d turnos
 el muñeco de tiro
 Texas Hold'em por fichas, nunca por oro: contra 1 a 4 jugadores PNJ, o en la mesa de tu grupo.
-Fichas %d (lo máximo que tuviste: %d). %d manos ganadas de %d.
+Fichas %d (lo máximo que tuviste: %d). Deuda con la banca: %d.
+Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.
+Fichas %d (lo máximo que tuviste: %d). Sin deuda con la banca.
 Partidas ganadas: %d de %d.
 Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida. Solo o en la mesa de tu grupo.
 Logros: %d de %d
@@ -2409,6 +2419,8 @@ Ningún juego favorito elegido.
 Tinderbox: %d ganados, %d perdidos.
 Cartas de criatura: %d.
 Blackjack: como máximo %d fichas, %d manos ganadas de %d.
+Blackjack: como máximo %d fichas, deuda con la banca %d.
+Blackjack: como máximo %d fichas, sin deuda con la banca.
 Juego de vuelo: mejor vuelo, %d rondas.
 Aún no hay récords.
 Tus otros personajes: %s.
@@ -3124,7 +3136,6 @@ Put: %s
 %d acciones a %s, quedan %d campanas
 sin datos
 Confirmar: %s
-Cuántas
 Tipo de operación
 Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
 Casas
@@ -3200,7 +3211,6 @@ tu puja
 Compra inmediata en total
 Puja más alta
 Otro vendedor más barato
-Tu puja
 Mejor postor
 otra persona
 Se vendió. El dinero llega a tu buzón, menos la comisión de la casa; aquí no hay nada que hacer.
@@ -3237,7 +3247,6 @@ Sugerido: %s (%s).
 Ver sus subastas
 Comprar %d por %s
 Comprar ya por %s
-Pujar %s
 Quitar favorito
 Añadir favorito
 %s: ya no está marcado para la casa de subastas
