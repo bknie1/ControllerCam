@@ -67,8 +67,10 @@ local MODULES = {
       needs = { "ControllerCam_HUD_Campfire" },        -- the flight on film is the camp fire's film
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "guildflight", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
-    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true, guideNews = true },
-      commands = { "guide", "guidebar", "guidefull", "guidelook", "guidemacro", "guidenews", "guidesize", "guidetext" },
+    { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true, guideNews = true,
+                                                                       guideChord = true },
+      commands = { "basics", "guide", "guidebar", "guidechord", "guidefull", "guidelook", "guidemacro", "guidenews",
+                   "guidesize", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
       commands = { "dungeonmenu" } },

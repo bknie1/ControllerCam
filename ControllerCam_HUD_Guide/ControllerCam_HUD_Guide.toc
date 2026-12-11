@@ -18,5 +18,6 @@ CookLore.lua
 Places.lua
 GuidePages.lua
 GuideGames.lua
+GuideBasics.lua
 GuideWindow.lua
 GuideMacro.lua

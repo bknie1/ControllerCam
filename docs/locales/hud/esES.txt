@@ -783,6 +783,8 @@ Ocultar los mensajes de error rojos del juego
 «El hechizo aún no está listo», «No hay suficiente maná» y similares en el centro de la pantalla quedan ocultos
 Ocultar los errores de «aún no está listo»
 «El hechizo aún no está listo», «La habilidad aún no está lista» y «El objeto aún no está listo» no aparecen en el centro de la pantalla; los demás mensajes rojos del juego siguen apareciendo
+Ocultar el mensaje de «nada que enfocar»
+pulsar Select sin ninguna ventana abierta solo te dice que no hay adónde ir; esa línea no aparece en el centro de la pantalla
 Oculto
 Del juego
 Una línea
@@ -2357,6 +2359,51 @@ Jugar
 Preguntar
 Llamar
 Aquí no hay nada que mostrar.
+La guía de campo
+Mantén %s para abrirla
+Mantén %s medio segundo para abrirla o cerrarla. Una pulsación corta sigue siendo del juego, así que hace lo de siempre.
+%s + %s hace lo mismo.
+Los botones de la guía de campo en el menú del juego y en tu barra del mando también la abren.
+LB y RB recorren las páginas; la cruceta sube y baja por la lista. B la cierra.
+Se va llenando mientras juegas: las criaturas con las que luchas, los lugares que recorres, lo que recolectas y lo que te da.
+%s las ordena y mueve lo que señalas
+Con las bolsas abiertas, %s las ordena. Las bolsas del juego siguen como están; el HUD solo añade el botón.
+En un vendedor, el banco, un comercio o el buzón, %s mueve el objeto que señalas. Basta una pulsación, sin menú para venderlo o guardarlo en el banco.
+Mantén %s sobre un objeto para probártelo, marcarlo, ver sus detalles o destruirlo.
+Fuera de esas ventanas, %s vuelve a ser del juego.
+Vendedores y Venta inteligente
+Vende lo que mejor paga un vendedor
+Venta inteligente está junto a las pestañas del vendedor. Muestra lo que vendería y espera tu sí, para que nada se vaya por error.
+Cuando hayas mirado la casa de subastas, se queda con lo que se vende mejor allí y con lo que aún necesitan tus profesiones.
+Lo que marques para conservar nunca se vende.
+Conversación de misión
+Hablar con alguien se vuelve una escena
+Tú y el PNJ os miráis de frente, con sus palabras, lo que pide la misión y sus recompensas en una sola pantalla.
+El stick derecho desplaza los textos largos. La ventana del juego sigue funcionando debajo, así que el mando hace allí lo de siempre.
+Empieza desactivada porque aún es nueva. Actívala en las opciones del HUD.
+Mazmorras en el mapa
+%s en el mapa del mundo
+Abre el mapa del mundo y pulsa %s: las mazmorras de la zona que miras, cada una con su mapa y sus jefes.
+%s otra vez, o B, la cierra, y el mapa del juego queda como estaba.
+Dentro de una mazmorra, el mapa del mundo se abre en su mapa, en la planta donde estabas.
+Pescar con un botón
+Con una caña en las manos, interactuar lanza
+Con una caña en las manos, tu botón de interactuar lanza. Cuando el corcho se mueve, el mismo botón engancha el pez.
+Púlsalo dos veces rápido para poner cebo en la caña.
+B guarda la caña y te devuelve tus armas.
+Nunca actúa en combate, y /cchud fish lo pausa cuando quieres el botón para ti.
+Opciones y módulos
+Opciones > AddOns > ControllerCam > HUD
+Cada parte del HUD tiene allí su interruptor. Una parte que desactives no se carga tras la siguiente recarga, así que no cuesta nada.
+Donde el juego tiene un ajuste propio, el HUD usa ese, así que los menús del juego y los del HUD siempre coinciden.
+El engranaje en la parte superior de la guía de campo las abre, y también /cchud config.
+(desactivado)
+Desactivado en tus opciones.
+Lo que el HUD añade al mando, y por qué. Esta página se queda en la guía de campo, como su última pestaña.
+Opciones
+Mantener Select abre la guía de campo
+mantén el botón atrás (Select) medio segundo, o púlsalo con Start, para abrir o cerrar la guía de campo. Los botones solo se vigilan, nunca se toman: una pulsación corta sigue haciendo lo que el juego le manda
+abre la guía de campo en su página Lo básico: lo que el HUD añade al mando, y por qué
 Novedades
 Bestiario
 Fauna
@@ -2369,6 +2416,7 @@ Tela
 Objetos
 Dinero
 Juegos
+Lo básico
 al alcance de tu habilidad
 recogido por ti
 Página
