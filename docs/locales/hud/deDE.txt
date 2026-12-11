@@ -1372,24 +1372,41 @@ Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
+Teilen: %d mehr
 Ein neuer Stapel von %d Chips
 Geben: Einsatz %d
-Blackjack! Du gewinnst %d.
-Du gewinnst %d.
+Die Glücksmünze hat eine Karte zurückgenommen.
+Der Kodo des Hauses stürmt an: fünf Karten. Du verlierst %d.
 Das Haus hat sich überkauft. Du gewinnst %d.
+Du gewinnst %d.
+Du verlierst %d.
+Ausgeglichen: Deine Einsätze kommen zurück.
+Blackjack! Du gewinnst %d.
+Blackjack einer Fraktion! Du gewinnst %d und die Glücksmünze.
+Blackjack einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
+Kodoansturm! Fünf Karten: Du gewinnst %d.
 Unentschieden: Dein Einsatz kommt zurück.
 Über 21: Du verlierst %d.
 Das Haus hat Blackjack. Du verlierst %d.
 Das Haus gewinnt. Du verlierst %d.
+Du: %d
+Hand %d: %d, Einsatz %d
+Hand %d: Kodoansturm, gewinnt %d
+Hand %d: %d, gewinnt %d
+Hand %d: %d, verliert %d
+Hand %d: %d, unentschieden
 Blackjack
 Ein Goblin des Dampfdruckkartells gibt. Das Haus bleibt bei jeder 17 stehen; Blackjack zahlt 3 zu 2.
+Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand, deine oder die des Hauses. Die Glücksmünze: Ein Blackjack einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
+Das Haus: Kodoansturm
 Das Haus: %d
 Das Haus: %d offen
 Das Haus
-Du: %d
+Die Glücksmünze!
 Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Das Haus zieht bis 17.
 Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
+%d Chips und die Glücksmünze
 Dein Einsatz: %d
 Du verlierst %d
 Unentschieden

@@ -1372,24 +1372,41 @@ abre ou fecha a mesa de pôquer: Texas Hold'em por fichas (nunca por ouro), cont
 Pedir carta
 Parar
 Dobrar: mais %d
+Dividir: mais %d
 Uma nova pilha de %d fichas
 Dar as cartas: aposta %d
-Blackjack! Você ganha %d.
-Você ganha %d.
+A moeda da sorte levou uma carta de volta.
+O kodo da banca investe: cinco cartas. Você perde %d.
 A banca estourou. Você ganha %d.
+Você ganha %d.
+Você perde %d.
+Ficou no zero: suas apostas voltam para você.
+Blackjack! Você ganha %d.
+Blackjack de uma só facção! Você ganha %d e a moeda da sorte.
+Blackjack de uma só facção paga 2 para 1! Você ganha %d.
+Investida do kodo! Cinco cartas: você ganha %d.
 Empate: sua aposta volta para você.
 Passou de 21: você perde %d.
 A banca tem blackjack. Você perde %d.
 A banca ganha. Você perde %d.
+Você: %d
+Mão %d: %d, aposta %d
+Mão %d: investida do kodo, ganha %d
+Mão %d: %d, ganha %d
+Mão %d: %d, perde %d
+Mão %d: %d, empate
 Blackjack
 Um goblin do cartel dá as cartas. A banca para em qualquer 17; blackjack paga 3 para 2.
+Investida do kodo: cinco cartas sem estourar ganham a mão, a sua ou a da banca. A moeda da sorte: você a ganha com um blackjack de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
+A banca: investida do kodo
 A banca: %d
 A banca: %d à mostra
 A banca
-Você: %d
+A moeda da sorte!
 Escolha sua aposta com o direcional, depois A dá as cartas.
 A banca compra até 17.
 Você ficou sem fichas. A banca lhe dá uma nova pilha.
+%d fichas e a moeda da sorte
 Sua aposta: %d
 Você perde %d
 Empate

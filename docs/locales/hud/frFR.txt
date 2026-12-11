@@ -1372,24 +1372,41 @@ ouvre ou ferme la table de poker : Texas Hold'em pour des jetons (jamais pour de
 Carte
 Rester
 Doubler : %d de plus
+Séparer : %d de plus
 Une nouvelle pile de %d jetons
 Donner : mise %d
-Blackjack ! Tu gagnes %d.
-Tu gagnes %d.
+La pièce porte-bonheur a repris une carte.
+Le kodo de la banque charge : cinq cartes. Tu perds %d.
 La banque saute. Tu gagnes %d.
+Tu gagnes %d.
+Tu perds %d.
+Quitte : tes mises te reviennent.
+Blackjack ! Tu gagnes %d.
+Blackjack d'une seule faction ! Tu gagnes %d et la pièce porte-bonheur.
+Le blackjack d'une seule faction paie 2 contre 1 ! Tu gagnes %d.
+Charge du kodo ! Cinq cartes : tu gagnes %d.
 Égalité : ta mise te revient.
 Plus de 21 : tu perds %d.
 La banque a un blackjack. Tu perds %d.
 La banque gagne. Tu perds %d.
+Toi : %d
+Main %d : %d, mise %d
+Main %d : charge du kodo, gagne %d
+Main %d : %d, gagne %d
+Main %d : %d, perd %d
+Main %d : %d, égalité
 Blackjack
 Un gobelin du Cartel Gentepression donne les cartes. La banque reste sur tout 17 ; le blackjack paie 3 contre 2.
+Charge du kodo : cinq cartes sans sauter gagnent la main, la tienne ou celle de la banque. La pièce porte-bonheur : un blackjack d'une seule faction te la donne, et elle reprend la prochaine carte qui te fait sauter.
+La banque : charge du kodo
 La banque : %d
 La banque : %d visible
 La banque
-Toi : %d
+La pièce porte-bonheur !
 Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 La banque tire jusqu'à 17.
 Tu n'as plus de jetons. La banque te donne une nouvelle pile.
+%d jetons et la pièce porte-bonheur
 Ta mise : %d
 Tu perds %d
 Égalité

@@ -1372,24 +1372,41 @@ open or close the poker table: Texas Hold'em for chips (never gold), against 1 t
 Hit
 Stand
 Double: %d more
+Split: %d more
 A new stack of %d chips
 Deal: bet %d
-Blackjack! You win %d.
-You win %d.
+The Lucky Coin took a card back.
+The house's Kodo charges: five cards. You lose %d.
 The house busts. You win %d.
+You win %d.
+You lose %d.
+Even: your bets come back.
+Blackjack! You win %d.
+Blackjack of one faction! You win %d and the Lucky Coin.
+Blackjack of one faction pays 2 to 1! You win %d.
+Kodo's Charge! Five cards: you win %d.
 A push: your bet comes back.
 Over 21: you lose %d.
 The house has blackjack. You lose %d.
 The house wins. You lose %d.
+You: %d
+Hand %d: %d, bet %d
+Hand %d: Kodo's Charge, wins %d
+Hand %d: %d, wins %d
+Hand %d: %d, loses %d
+Hand %d: %d, a push
 Blackjack
 A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2.
+Kodo's Charge: five cards without a bust win the hand, yours or the house's. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust.
+The house: Kodo's Charge
 The house: %d
 The house: %d showing
 The house
-You: %d
+The Lucky Coin!
 Set your bet with the d-pad, then A deals.
 The house draws to 17.
 You are out of chips. The house gives you a new stack.
+%d chips, and the Lucky Coin
 Your bet: %d
 You lose %d
 A push

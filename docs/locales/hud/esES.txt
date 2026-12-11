@@ -1372,24 +1372,41 @@ abre o cierra la mesa de póquer: Texas Hold'em por fichas (nunca por oro), cont
 Pedir carta
 Plantarse
 Doblar: %d más
+Dividir: %d más
 Un montón nuevo de %d fichas
 Repartir: apuesta %d
-¡Blackjack! Ganas %d.
-Ganas %d.
+La moneda de la suerte ha retirado una carta.
+El kodo de la banca embiste: cinco cartas. Pierdes %d.
 La banca se pasa. Ganas %d.
+Ganas %d.
+Pierdes %d.
+En paz: recuperas tus apuestas.
+¡Blackjack! Ganas %d.
+¡Blackjack de una sola facción! Ganas %d y la moneda de la suerte.
+¡El blackjack de una sola facción paga 2 a 1! Ganas %d.
+¡Carga de kodo! Cinco cartas: ganas %d.
 Empate: recuperas tu apuesta.
 Más de 21: pierdes %d.
 La banca tiene blackjack. Pierdes %d.
 Gana la banca. Pierdes %d.
+Tú: %d
+Mano %d: %d, apuesta %d
+Mano %d: carga de kodo, gana %d
+Mano %d: %d, gana %d
+Mano %d: %d, pierde %d
+Mano %d: %d, empate
 Blackjack
 Reparte un goblin del Cártel Bonvapor. La banca se planta con cualquier 17; el blackjack paga 3 a 2.
+Carga de kodo: cinco cartas sin pasarse ganan la mano, la tuya o la de la banca. La moneda de la suerte: la ganas con un blackjack de una sola facción, y retira la próxima carta con la que te pases.
+La banca: carga de kodo
 La banca: %d
 La banca: %d a la vista
 La banca
-Tú: %d
+¡La moneda de la suerte!
 Elige tu apuesta con la cruceta y luego A reparte.
 La banca pide hasta 17.
 Te has quedado sin fichas. La banca te da un montón nuevo.
+%d fichas y la moneda de la suerte
 Tu apuesta: %d
 Pierdes %d
 Empate

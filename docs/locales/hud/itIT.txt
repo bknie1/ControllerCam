@@ -1372,24 +1372,41 @@ apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro
 Carta
 Stai
 Raddoppia: %d in più
+Dividi: %d in più
 Una nuova pila di %d fiches
 Distribuisci: puntata %d
-Blackjack! Vinci %d.
-Vinci %d.
+La moneta fortunata ha ripreso una carta.
+Il kodo del banco carica: cinque carte. Perdi %d.
 Il banco sballa. Vinci %d.
+Vinci %d.
+Perdi %d.
+Pari: le tue puntate tornano a te.
+Blackjack! Vinci %d.
+Blackjack di una sola fazione! Vinci %d e la moneta fortunata.
+Il blackjack di una sola fazione paga 2 a 1! Vinci %d.
+Carica del kodo! Cinque carte: vinci %d.
 Pareggio: la tua puntata torna a te.
 Oltre 21: perdi %d.
 Il banco ha blackjack. Perdi %d.
 Vince il banco. Perdi %d.
+Tu: %d
+Mano %d: %d, puntata %d
+Mano %d: carica del kodo, vince %d
+Mano %d: %d, vince %d
+Mano %d: %d, perde %d
+Mano %d: %d, pareggio
 Blackjack
 Dà le carte un goblin del cartello. Il banco sta su ogni 17; il blackjack paga 3 a 2.
+Carica del kodo: cinque carte senza sballare vincono la mano, la tua o quella del banco. La moneta fortunata: la guadagni con un blackjack di una sola fazione, e riprende la prossima carta che ti fa sballare.
+Il banco: carica del kodo
 Il banco: %d
 Il banco: %d scoperto
 Il banco
-Tu: %d
+La moneta fortunata!
 Scegli la puntata con la croce direzionale, poi A distribuisce.
 Il banco pesca fino a 17.
 Hai finito le fiches. Il banco ti dà una nuova pila.
+%d fiches e la moneta fortunata
 La tua puntata: %d
 Perdi %d
 Pareggio
