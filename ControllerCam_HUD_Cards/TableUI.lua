@@ -50,6 +50,7 @@ U.DEAL = 0.22                            -- seconds a card takes to come down
 U.DEAL_DROP = 16                         -- from how far above
 U.FLY = 0.32                             -- seconds a card played takes to fly in from its side (c.from)
 U.DEAL_STEP = 0.06                       -- one card after another
+U.GLIDE = 13                             -- how fast a gliding card reaches its new place and size (ns.Approach)
 U.FLIP = 0.3                             -- the flash of a card turned over
 U.BANNER_IN, U.BANNER_HOLD, U.BANNER_OUT = 0.2, 2.2, 0.6
 
@@ -189,6 +190,7 @@ function U.Window(name, title, W, clock)
     frame.bannerBack:Hide()
 
     frame.moving = {}                                     -- the cards dealt or turned over, still moving
+    frame.gliding = {}                                    -- the cards on their way to a new place or size (U.Glide)
     local wait = 0
     frame:SetScript("OnUpdate", ns.Protect(function(_, dt)
         dt = tonumber(dt) or 0
@@ -370,7 +372,7 @@ function U.Felt(frame, top, bottom)
     f:SetPoint("TOPLEFT", on, "TOPLEFT", U.INSET, -top)
     f:SetPoint("TOPRIGHT", on, "TOPRIGHT", -U.INSET, -top)
     f:SetHeight(bottom - top)
-    f:SetColorTexture(unpack(col.felt))
+    f:SetTexture(K.ART.felt)                                -- (baize under a lamp, a gilt line near its edge)
     Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -top }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -top },
         { h = 1 }, col.edge, 0.25)
     Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -bottom }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -bottom },
@@ -378,6 +380,23 @@ function U.Felt(frame, top, bottom)
     frame.felt = f
     return f
 end
+
+-- A leather table on a wooden window, for a game that lays itself out in the body (Tinderbox): the leather takes
+-- the whole body and a little more, so its stitched seam frames everything the game draws
+function U.Leather(frame)
+    frame.back:SetTexture(K.ART.wood)
+    frame.back:SetVertexColor(1, 1, 1, 1)
+    local t = frame.body:CreateTexture(nil, "BACKGROUND", nil, 1)
+    t:SetTexture(K.ART.leather)
+    t:SetPoint("TOPLEFT", frame.body, "TOPLEFT", -U.LEATHER, U.LEATHER)
+    t:SetPoint("BOTTOMRIGHT", frame.body, "BOTTOMRIGHT", U.LEATHER, -U.LEATHER)
+    frame.felt = t
+    frame.headRule:SetAlpha(0)                            -- (the seam is the edge now: no rules across it)
+    frame.footRule:SetAlpha(0)
+    return t
+end
+U.LEATHER = 10          -- how far the leather reaches past the body
+U.SEAM = 16             -- its stitched seam, in from the body's edge: a game keeps its things inside it
 
 -- A panel on the felt (a seat): darker, with a gold line along its foot that lights while it is that seat's turn
 function U.Panel(parent, w, h)
@@ -449,16 +468,58 @@ function U.PlayCard(parent, size)
     return K.NewPlayCard(parent, s[1], s[2])
 end
 
+-- (a scaled card's offsets are in its own units: divided by its scale, so its place is in the table's)
 local function Apply(c, drop, dx)
     local b = c.base
     if not b then return end
+    local x, y = b[4], b[5]
+    if c.at then x, y = c.at[1], c.at[2] end
+    local k = c.sc or 1
     c:ClearAllPoints()
-    c:SetPoint(b[1], b[2], b[3], b[4] + (dx or 0), b[5] + (c.lift or 0) + (drop or 0))
+    c:SetPoint(b[1], b[2], b[3], (x + (dx or 0)) / k, (y + (c.lift or 0) + (drop or 0)) / k)
+end
+
+-- Whether a card put somewhere new, or given a new size, travels there now (its table is open, it is in sight,
+-- and animations are not reduced)
+local function Travels(c)
+    local frame = c.table
+    return c.glide and frame and frame.gliding and frame:IsShown() and c:IsShown() and not ns.Calm()
 end
 
 function U.Place(c, point, rel, relPoint, x, y)
+    local was = c.base
     c.base = { point, rel, relPoint, x, y }
+    if was and was[1] == point and rawequal(was[2], rel) and was[3] == relPoint and Travels(c) then
+        c.at = c.at or { was[4], was[5] }
+        if c.at[1] ~= x or c.at[2] ~= y then c.table.gliding[c] = true else c.at = nil end
+    else
+        c.at = nil
+    end
     Apply(c, c.move and c.move.drop or 0, c.move and c.move.dx or 0)
+end
+
+-- A card that glides (a hand held as a fan): U.Place and U.Scale take it to its new place and size over a
+-- moment, where other cards jump. U.Scale(c, k): the card drawn at k times its size, from the point it is placed by
+function U.Glide(c, on) c.glide = on and true or nil end
+
+function U.Scale(c, k)
+    c.scaleGoal = k
+    c.sc = c.sc or 1
+    if c.sc == k then return end
+    if Travels(c) then
+        c.table.gliding[c] = true
+    else
+        c.sc = k
+        c:SetScale(k)
+        Apply(c, c.move and c.move.drop or 0, c.move and c.move.dx or 0)
+    end
+end
+
+-- A card over its neighbours (the picked card of a fan), or back among them: n levels over the table's cards
+function U.Raise(c, n)
+    local parent = c:GetParent()
+    local base = parent and parent.GetFrameLevel and parent:GetFrameLevel() or 1
+    c:SetFrameLevel((tonumber(base) or 1) + 1 + (n or 0))
 end
 
 function U.Lift(c, dy)
@@ -544,6 +605,21 @@ function U.Step(frame, dt)
             end
         end
     end
+    for c in pairs(frame.gliding) do
+        local b, done = c.base, true
+        if c.at and b then
+            c.at[1] = ns.Approach(c.at[1], b[4], dt, U.GLIDE, 0.5)
+            c.at[2] = ns.Approach(c.at[2], b[5], dt, U.GLIDE, 0.5)
+            if c.at[1] == b[4] and c.at[2] == b[5] then c.at = nil else done = false end
+        end
+        if c.scaleGoal and c.sc ~= c.scaleGoal then
+            c.sc = ns.Approach(c.sc, c.scaleGoal, dt, U.GLIDE, 0.004)
+            c:SetScale(c.sc)
+            if c.sc ~= c.scaleGoal then done = false end
+        end
+        Apply(c, c.move and c.move.drop or 0, c.move and c.move.dx or 0)
+        if done then frame.gliding[c] = nil end
+    end
     local b = frame.bannerAt
     if b then
         local t = Now() - b
@@ -569,6 +645,12 @@ function U.Settle(frame)
         Apply(c, 0, 0)
     end
     frame.moving = {}
+    for c in pairs(frame.gliding or {}) do
+        c.at = nil
+        if c.scaleGoal then c.sc = c.scaleGoal; c:SetScale(c.sc) end
+        Apply(c, 0, 0)
+    end
+    frame.gliding = {}
 end
 
 -- The end of a hand or a match, across the felt: gold when it is yours, with the sound of a win or a loss

@@ -489,6 +489,7 @@ local function AnyPadButton()
 end
 
 local function WindowOpen()
+    if ns.Engaged() then return true end                 -- (the Field Guide, a table game: Core.lua)
     if GetUIPanel then
         for _, where in ipairs({ "left", "center", "right", "doublewide", "fullscreen" }) do
             local ok, f = pcall(GetUIPanel, where)

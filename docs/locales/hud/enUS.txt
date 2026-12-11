@@ -1372,49 +1372,72 @@ open or close the poker table: Texas Hold'em for chips (never gold), against 1 t
 The Horde paid %d of your debt to the house.
 The Alliance paid %d of your debt to the house.
 Your friends paid %d of your debt to the house.
+Lucky Hand
+Hold 2000 chips at the table.
+Broke the House
+Win a match: break the house's bank.
+Five-Card Hand
+Win a hand holding five cards or more.
+Counted Right
+Win a bet of 200 or more while the count per deck is +2 or better.
+Last at the Table
+Win a match with NPC players sitting with you.
+High Roller
+Hold 3000 chips at the table. Unlocks bets up to 1000.
+Achievement: %s. %s
 Hit
 Stand
 Double: %d more
-Split: %d more
-A new stack of %d chips
+A new match
 Deal: bet %d
-The Lucky Coin took a card back.
-The house's Kodo charges: five cards. You lose %d.
-The house busts. You win %d.
-You win %d.
-You lose %d.
-Even: your bets come back.
+Hide the count
+Show the count
 Blackjack! You win %d.
-Blackjack of one faction! You win %d and the Lucky Coin.
-Blackjack of one faction pays 2 to 1! You win %d.
-Kodo's Charge! Five cards: you win %d.
+You win %d.
+The house busts. You win %d.
 A push: your bet comes back.
 Over 21: you lose %d.
 The house has blackjack. You lose %d.
 The house wins. You lose %d.
-You: %d
-Hand %d: %d, bet %d
-Hand %d: Kodo's Charge, wins %d
-Hand %d: %d, wins %d
-Hand %d: %d, loses %d
-Hand %d: %d, a push
+The house could not pay it all.
+You broke the house! The match is yours.
+The house is broke, but %s holds more chips than you: the match is theirs.
+You are out of chips: the house wins the match.
+hit
+stand
+double
+A fresh shoe: the count starts again at 0.
+The count: %+d, per deck %+.1f, %d cards left.
+The book says: %s.
+Tens and Aces are left over: blackjacks and good doubles come more often. A time to bet more.
+Small cards are left over: the house busts less. A time to bet small.
+About even: an ordinary bet.
+Blackjack!
+Wins
+Push
+Loses
+Bust
+Blackjack: the count and the book
+at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
 Blackjack
-A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2.
-Kodo's Charge: five cards without a bust win the hand, yours or the house's. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust.
-The house: Kodo's Charge
+A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
+Out
 The house: %d
 The house: %d showing
 The house
-The Lucky Coin!
+You: %d
+The house's bank: %d
 Set your bet with the d-pad, then A deals.
-The house draws to 17.
-You are out of chips. The house gives you a new stack.
-%d chips, and the Lucky Coin
+The others play their hands.
+The house draws until it beats the best hand standing, or busts.
 Debt: %d
 Your bet: %d
+You broke the house!
+%s wins the match
+The house wins the match
 You lose %d
 A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
+open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept
 Strike
 Guard
 Wolf Pack
@@ -1628,7 +1651,6 @@ Tinderbox
 %d s
 Your pick
 %s picks
-Your turn: %d energy
 %s's turn
 Not enough energy for this card.
 Only as the first card of your turn.
@@ -1641,10 +1663,8 @@ No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
 No Strike or Guard left to swap out.
 No pet in play.
 A trap is set already.
-Stronghold %d
 Incoming %d
 Incoming %d (%d swings)
-Block %d
 Every attack misses
 Evade %d
 Dodge %d
@@ -1654,10 +1674,8 @@ Saved at 1, once
 In Stealth
 Combo %d
 Traps %d
-Energy %d of %d
 Poisoned: %d for %d turns
-Hand %d, draw pile %d, discards %d
-%s, %d turns left
+Draw pile %d, discards %d
 +%d on each attack
 +%d on each block
 +%d on each Murloc
@@ -1699,7 +1717,6 @@ swings %d x%d
 swings %d
 and %d again
 +%d block
-chain: +1 block
 chain: ignore 1
 mends %d
 %s again
@@ -1718,13 +1735,14 @@ gone for the match
 took %s
 incoming %d
 poisoned
++%d energy
+A trap, face down
 %d blocked
 %d missed
 -%d thorns
 block fades (%d)
 poison -%d
 four totems: +%d energy
-A trap, face down
 Join a party to play a friend.
 Press %s to play the Target Dummy.
 %s to open one.
@@ -1736,10 +1754,7 @@ Ready to start.
 Waiting for %s to start the match.
 Sealing both decks.
 Draft: take turns picking. Cards go home with their owners.
-Landed on %s: %d blocked, %d missed, %d to the Stronghold.
-End your turn now: %d blocked, %d missed, you take %d.
-Nothing is coming at you this turn.
-Your swings land when %s ends the turn.
+End turn: you take %d
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
@@ -1752,7 +1767,6 @@ Deck: %d attack, %d block, %d ability.
 %d of %d cards in collection. Drafting %d of %d:
 Switch on the Field Guide to earn cards.
 Draft pool:
-Your hand:
 Draft cards
 Your deck
 Match %d: every play matched the sealed decks
@@ -1764,6 +1778,7 @@ In deck
 In draft
 Embers %d
 next card in %d
+Continue
 Pick a card
 open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
@@ -2368,7 +2383,9 @@ Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your part
 Chips %d (the most you held: %d). Debt to the house: %d.
 Your faction pays the debt off while you stay away from the table: all of it in a month.
 Chips %d (the most you held: %d). No debt to the house.
-Against the goblin house, for chips, never gold.
+Matches won: %d of %d.
+Against the goblin house, for chips, never gold: break its bank to win the match.
+Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
 %s: %d rounds, %s
@@ -2377,7 +2394,7 @@ No records yet. Your guildmates' best catches show here as they come in.
 a fish
 A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
 A opens it. Play against NPC players, or open a table for your party.
-A opens it. The house always deals.
+A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards.
 The flight game starts on a flight. Your guildmates' best runs come in as they fly.
 Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
 HUD %s, heard by %s %s
@@ -3828,7 +3845,6 @@ Okay
 Accept
 Decline
 Required items:
-Continue
 Complete quest
 Choose your reward first.
 Currently equipped

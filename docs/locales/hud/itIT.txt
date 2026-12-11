@@ -1372,49 +1372,72 @@ apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro
 L'Orda ha pagato %d del tuo debito con il banco.
 L'Alleanza ha pagato %d del tuo debito con il banco.
 I tuoi amici hanno pagato %d del tuo debito con il banco.
+Mano fortunata
+Avere 2000 fiche al tavolo.
+Banco rotto
+Vinci una partita: rompi il banco della casa.
+Mano da cinque carte
+Vinci una mano con cinque carte o più.
+Contato giusto
+Vinci una puntata di 200 o più con il conteggio per mazzo a +2 o meglio.
+L'ultimo al tavolo
+Vinci una partita con giocatori PNG seduti con te.
+Giocatore d'alto bordo
+Avere 3000 fiche al tavolo. Sblocca puntate fino a 1000.
+Impresa: %s. %s
 Carta
 Stai
 Raddoppia: %d in più
-Dividi: %d in più
-Una nuova pila di %d fiches
+Una nuova partita
 Distribuisci: puntata %d
-La moneta fortunata ha ripreso una carta.
-Il kodo del banco carica: cinque carte. Perdi %d.
-Il banco sballa. Vinci %d.
-Vinci %d.
-Perdi %d.
-Pari: le tue puntate tornano a te.
+Nascondi il conteggio
+Mostra il conteggio
 Blackjack! Vinci %d.
-Blackjack di una sola fazione! Vinci %d e la moneta fortunata.
-Il blackjack di una sola fazione paga 2 a 1! Vinci %d.
-Carica del kodo! Cinque carte: vinci %d.
+Vinci %d.
+Il banco sballa. Vinci %d.
 Pareggio: la tua puntata torna a te.
 Oltre 21: perdi %d.
 Il banco ha blackjack. Perdi %d.
 Vince il banco. Perdi %d.
-Tu: %d
-Mano %d: %d, puntata %d
-Mano %d: carica del kodo, vince %d
-Mano %d: %d, vince %d
-Mano %d: %d, perde %d
-Mano %d: %d, pareggio
+La casa non ha potuto pagare tutto.
+Hai rotto il banco! La partita è tua.
+La casa è al verde, ma %s ha più fiche di te: la partita è sua.
+Hai finito le fiche: la casa vince la partita.
+carta
+stai
+raddoppia
+Un sabot nuovo: il conteggio riparte da 0.
+Il conteggio: %+d, per mazzo %+.1f, %d carte rimaste.
+Il manuale dice: %s.
+Restano molti dieci e assi: blackjack e buoni raddoppi arrivano più spesso. È il momento di puntare di più.
+Restano molte carte basse: la casa sballa meno. È il momento di puntare poco.
+Più o meno pari: una puntata normale.
+Blackjack!
+Vince
+Pareggio
+Perde
+Sballato
+Blackjack: il conteggio e il manuale
+al tavolo di Blackjack, il conteggio delle carte (ciò che è uscito dal sabot dice ciò che resta) con ciò che significa per la tua puntata, e cosa dice il manuale al tuo turno
 Blackjack
-Dà le carte un goblin del cartello. Il banco sta su ogni 17; il blackjack paga 3 a 2.
-Carica del kodo: cinque carte senza sballare vincono la mano, la tua o quella del banco. La moneta fortunata: la guadagni con un blackjack di una sola fazione, e riprende la prossima carta che ti fa sballare.
-Il banco: carica del kodo
+Un goblin del cartello distribuisce e gioca per batterti. Rompi il banco della casa per vincere la partita; il blackjack paga 3 a 2.
+Fuori
 Il banco: %d
 Il banco: %d scoperto
 Il banco
-La moneta fortunata!
+Tu: %d
+Banco della casa: %d
 Scegli la puntata con la croce direzionale, poi A distribuisce.
-Il banco pesca fino a 17.
-Hai finito le fiches. Il banco ti dà una nuova pila.
-%d fiches e la moneta fortunata
+Gli altri giocano le loro mani.
+La casa pesca finché non batte la miglior mano rimasta, o sballa.
 Debito: %d
 La tua puntata: %d
+Hai rotto il banco!
+%s vince la partita
+La casa vince la partita
 Perdi %d
 Pareggio
-apre o chiude il blackjack contro il banco, per fiches (mai per oro): un goblin dà le carte, il banco sta su ogni 17 e il blackjack paga 3 a 2. Giochi da solo; le tue fiches restano
+apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG. L'allenatore insegna a contare le carte. Le tue fiche restano
 Colpo
 Guardia
 Branco di lupi
@@ -1628,7 +1651,6 @@ Tinderbox
 %d s
 Scegli tu
 %s sceglie
-Tocca a te: %d di energia
 Turno di %s
 Energia insufficiente per questa carta.
 Solo come prima carta del tuo turno.
@@ -1641,10 +1663,8 @@ Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volt
 Nessun Colpo o Guardia da scambiare.
 Nessun famiglio in gioco.
 C'è già una trappola piazzata.
-Roccaforte %d
 In arrivo %d
 In arrivo %d (%d colpi)
-Blocco %d
 Ogni attacco manca
 Elusione %d
 Schivata %d
@@ -1654,10 +1674,8 @@ Salvato a 1, una volta
 In Furtività
 Combo %d
 Trappole %d
-Energia %d su %d
 Avvelenato: %d per %d turni
-Mano %d, mazzo da pescare %d, scarti %d
-%s, ancora %d turni
+Mazzo da pescare %d, scarti %d
 +%d a ogni attacco
 +%d a ogni blocco
 +%d a ogni murloc
@@ -1699,7 +1717,6 @@ sferra %d x%d
 sferra %d
 e ancora %d
 +%d di blocco
-catena: +1 di blocco
 catena: ignora 1
 cura %d
 di nuovo %s
@@ -1718,13 +1735,14 @@ fuori per la partita
 ha preso %s
 in arrivo %d
 avvelenato
++%d energia
+Una trappola, coperta
 %d bloccati
 %d mancati
 -%d spine
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
-Una trappola, coperta
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
 %s per aprirne uno.
@@ -1736,10 +1754,7 @@ Pronti a iniziare.
 In attesa che %s inizi la partita.
 Sigillo i due mazzi.
 Draft: scegliete a turno. Le carte tornano ai loro proprietari.
-Arrivato su %s: %d bloccati, %d mancati, %d alla roccaforte.
-Fine turno ora: %d bloccati, %d mancati, subisci %d.
-Questo turno non ti arriva nulla.
-I tuoi colpi arrivano quando %s finisce il turno.
+Fine turno: subisci %d
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
@@ -1752,7 +1767,6 @@ Mazzo: %d di attacco, %d di blocco, %d di abilità.
 %d carte su %d nella collezione. Nel draft: %d su %d:
 Attiva la Guida da campo per ottenere carte.
 Carte del draft:
-La tua mano:
 Carte del draft
 Il tuo mazzo
 Partita %d: ogni giocata corrispondeva ai mazzi sigillati
@@ -1764,6 +1778,7 @@ Nel mazzo
 Nel draft
 Braci %d
 prossima carta tra %d
+Continua
 Scegli una carta
 apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
 In alto
@@ -2368,7 +2383,9 @@ Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del 
 Fiche %d (il massimo che hai avuto: %d). Debito con il banco: %d.
 La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
 Fiche %d (il massimo che hai avuto: %d). Nessun debito con il banco.
-Contro la casa goblin, per fiche, mai per oro.
+Partite vinte: %d su %d.
+Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita.
+Imprese: %d su %d
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s
 %s: %d round, %s
@@ -2377,7 +2394,7 @@ Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano
 un pesce
 A lo apre. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
 A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
-A lo apre. La casa distribuisce sempre.
+A lo apre. La casa distribuisce sempre e gioca per batterti. Il suo allenatore ti insegna a contare le carte.
 Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
 La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
 HUD %s, sentito tramite %s, %s
@@ -3828,7 +3845,6 @@ Va bene
 Accetta
 Rifiuta
 Oggetti richiesti:
-Continua
 Completa la missione
 Scegli prima la tua ricompensa.
 Attualmente equipaggiato

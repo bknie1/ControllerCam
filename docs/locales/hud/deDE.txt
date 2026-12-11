@@ -1372,49 +1372,72 @@ Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 
 Die Horde hat %d deiner Schulden beim Haus bezahlt.
 Die Allianz hat %d deiner Schulden beim Haus bezahlt.
 Deine Freunde haben %d deiner Schulden beim Haus bezahlt.
+Glückliche Hand
+Halte 2000 Chips am Tisch.
+Die Bank gesprengt
+Gewinne eine Partie: Sprenge die Bank des Hauses.
+Fünf-Karten-Hand
+Gewinne eine Hand mit fünf oder mehr Karten.
+Richtig gezählt
+Gewinne einen Einsatz von 200 oder mehr, während der Zählwert pro Deck +2 oder besser ist.
+Der Letzte am Tisch
+Gewinne eine Partie, während NPC-Spieler mit dir am Tisch sitzen.
+Großspieler
+Halte 3000 Chips am Tisch. Schaltet Einsätze bis 1000 frei.
+Erfolg: %s. %s
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
-Teilen: %d mehr
-Ein neuer Stapel von %d Chips
+Eine neue Partie
 Geben: Einsatz %d
-Die Glücksmünze hat eine Karte zurückgenommen.
-Der Kodo des Hauses stürmt an: fünf Karten. Du verlierst %d.
-Das Haus hat sich überkauft. Du gewinnst %d.
-Du gewinnst %d.
-Du verlierst %d.
-Ausgeglichen: Deine Einsätze kommen zurück.
+Zählwert ausblenden
+Zählwert zeigen
 Blackjack! Du gewinnst %d.
-Blackjack einer Fraktion! Du gewinnst %d und die Glücksmünze.
-Blackjack einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
-Kodoansturm! Fünf Karten: Du gewinnst %d.
+Du gewinnst %d.
+Das Haus hat sich überkauft. Du gewinnst %d.
 Unentschieden: Dein Einsatz kommt zurück.
 Über 21: Du verlierst %d.
 Das Haus hat Blackjack. Du verlierst %d.
 Das Haus gewinnt. Du verlierst %d.
-Du: %d
-Hand %d: %d, Einsatz %d
-Hand %d: Kodoansturm, gewinnt %d
-Hand %d: %d, gewinnt %d
-Hand %d: %d, verliert %d
-Hand %d: %d, unentschieden
+Das Haus konnte nicht alles auszahlen.
+Du hast die Bank gesprengt! Die Partie gehört dir.
+Das Haus ist pleite, aber %s hat mehr Chips als du: Die Partie geht an sie.
+Du hast keine Chips mehr: Das Haus gewinnt die Partie.
+noch eine Karte
+stehen bleiben
+verdoppeln
+Ein neuer Schlitten: Die Zählung beginnt wieder bei 0.
+Zählwert: %+d, pro Deck %+.1f, %d Karten übrig.
+Das Buch sagt: %s.
+Es sind viele Zehnen und Asse übrig: Blackjacks und gute Verdopplungen kommen öfter. Zeit, mehr zu setzen.
+Es sind viele kleine Karten übrig: Das Haus überkauft sich seltener. Zeit, wenig zu setzen.
+Etwa ausgeglichen: ein gewöhnlicher Einsatz.
+Blackjack!
+Gewinnt
+Unentschieden
+Verliert
+Über 21
+Blackjack: Zählwert und Buch
+am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
 Blackjack
-Ein Goblin des Dampfdruckkartells gibt. Das Haus bleibt bei jeder 17 stehen; Blackjack zahlt 3 zu 2.
-Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand, deine oder die des Hauses. Die Glücksmünze: Ein Blackjack einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
-Das Haus: Kodoansturm
+Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
+Raus
 Das Haus: %d
 Das Haus: %d offen
 Das Haus
-Die Glücksmünze!
+Du: %d
+Bank des Hauses: %d
 Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
-Das Haus zieht bis 17.
-Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
-%d Chips und die Glücksmünze
+Die anderen spielen ihre Hände.
+Das Haus zieht, bis es die beste verbliebene Hand schlägt oder sich überkauft.
 Schulden: %d
 Dein Einsatz: %d
+Du hast die Bank gesprengt!
+%s gewinnt die Partie
+Das Haus gewinnt die Partie
 Du verlierst %d
 Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie um Gold): ein Goblin gibt, das Haus bleibt bei jeder 17 stehen, und Blackjack zahlt 3 zu 2. Du spielst allein; deine Chips bleiben erhalten
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu. Der Trainer bringt dir das Kartenzählen bei. Deine Chips bleiben erhalten
 Schlag
 Abwehr
 Wolfsrudel
@@ -1628,7 +1651,6 @@ Tinderbox
 %d s
 Deine Wahl
 %s wählt
-Du bist dran: %d Energie
 %s ist dran
 Nicht genug Energie für diese Karte.
 Nur als erste Karte deines Zuges.
@@ -1641,10 +1663,8 @@ Keine weiteren Kopien: 4 einer gewöhnlichen Karte, 2 einer seltenen, 1 einer Ka
 Kein Schlag und keine Abwehr mehr zum Tauschen.
 Kein Begleiter im Spiel.
 Es ist schon eine Falle gestellt.
-Festung %d
 Eingehend %d
 Eingehend %d (%d Hiebe)
-Block %d
 Jeder Angriff verfehlt
 Entgehen %d
 Ausweichen %d
@@ -1654,10 +1674,8 @@ Bei 1 gerettet, einmal
 Verstohlen
 Combo %d
 Fallen %d
-Energie %d von %d
 Vergiftet: %d für %d Züge
-Hand %d, Nachziehstapel %d, Ablage %d
-%s, noch %d Züge
+Nachziehstapel %d, Ablage %d
 +%d auf jeden Angriff
 +%d auf jeden Block
 +%d auf jeden Murloc
@@ -1699,7 +1717,6 @@ holt aus: %d x%d
 holt aus: %d
 und nochmal %d
 +%d Block
-Kette: +1 Block
 Kette: ignoriert 1
 heilt %d
 wieder %s
@@ -1718,13 +1735,14 @@ für die Partie weg
 nahm %s
 eingehend %d
 vergiftet
++%d Energie
+Eine Falle, verdeckt
 %d geblockt
 %d verfehlt
 -%d Dornen
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
-Eine Falle, verdeckt
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.
 %s öffnet einen.
@@ -1736,10 +1754,7 @@ Bereit zum Start.
 Warte darauf, dass %s die Partie beginnt.
 Beide Decks werden versiegelt.
 Draft: abwechselnd wählen. Die Karten gehen an ihre Besitzer zurück.
-Bei %s gelandet: %d geblockt, %d verfehlt, %d auf die Festung.
-Zug jetzt beenden: %d geblockt, %d verfehlt, du nimmst %d.
-In diesem Zug kommt nichts auf dich zu.
-Deine Hiebe landen, wenn %s den Zug beendet.
+Zug beenden: du nimmst %d
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
@@ -1752,7 +1767,6 @@ Deck: %d Angriff, %d Block, %d Fähigkeit.
 %d von %d Karten in der Sammlung. Im Draft: %d von %d:
 Schalte den Feldführer ein, um Karten zu verdienen.
 Draft-Pool:
-Deine Hand:
 Draft-Karten
 Dein Deck
 Partie %d: jeder Zug passte zu den versiegelten Decks
@@ -1764,6 +1778,7 @@ Im Deck
 Im Draft
 Glut %d
 nächste Karte in %d
+Weiter
 Karte wählen
 Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
@@ -2368,7 +2383,9 @@ Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch dei
 Chips %d (am meisten: %d). Schulden beim Haus: %d.
 Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
 Chips %d (am meisten: %d). Keine Schulden beim Haus.
-Gegen das Goblin-Haus, um Chips, nie um Gold.
+Gewonnene Partien: %d von %d.
+Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen.
+Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
 %s: %d Runden, %s
@@ -2377,7 +2394,7 @@ Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier,
 ein Fisch
 A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
 A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
-A öffnet es. Das Haus gibt immer.
+A öffnet es. Das Haus gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir das Kartenzählen bei.
 Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
 Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
 HUD %s, gehört über %s, %s
@@ -3828,7 +3845,6 @@ Okay
 Annehmen
 Ablehnen
 Benötigte Gegenstände:
-Weiter
 Quest abschließen
 Wähle zuerst deine Belohnung.
 Derzeit angelegt
