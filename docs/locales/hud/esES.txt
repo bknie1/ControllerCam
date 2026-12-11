@@ -647,6 +647,9 @@ tu HUD y el suyo se pasan mensajes silenciosos para juegos y noticias de misione
 los mensajes silenciosos entre HUD: lo que se envió y se oyó, y una prueba con otro jugador
 Muéstrate a tu hermandad en el mapa
 activado, los miembros de tu hermandad que también lo tengan activado te ven en su mapa del mundo como un pequeño triángulo, y tú los ves a ellos; nunca dentro de una mazmorra, una banda o un campo de batalla, y en cuanto se desactiva no se envía nada más
+¡%s tiene una actualización disponible!
+Avisar cuando haya una actualización
+el juego no da internet a los addons, así que tu HUD solo se entera de una versión más nueva por los HUD de otros jugadores de tu grupo o hermandad; cuando pasa, una línea en el chat lo dice, y luego una vez en cada inicio de sesión hasta que actualices
 hecho
 %s completada
 Terminando %s.
