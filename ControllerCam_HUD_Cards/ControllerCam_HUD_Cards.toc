@@ -19,4 +19,5 @@ BlackjackWindow.lua
 DuelCards.lua
 Duel.lua
 DuelBot.lua
+DuelFighters.lua
 DuelWindow.lua

@@ -1647,7 +1647,6 @@ Tinderbox
 %d s
 Your pick
 %s picks
-Your turn: %d energy
 %s's turn
 Not enough energy for this card.
 Only as the first card of your turn.
@@ -1660,10 +1659,8 @@ No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
 No Strike or Guard left to swap out.
 No pet in play.
 A trap is set already.
-Stronghold %d
 Incoming %d
 Incoming %d (%d swings)
-Block %d
 Every attack misses
 Evade %d
 Dodge %d
@@ -1673,10 +1670,8 @@ Saved at 1, once
 In Stealth
 Combo %d
 Traps %d
-Energy %d of %d
 Poisoned: %d for %d turns
-Hand %d, draw pile %d, discards %d
-%s, %d turns left
+Draw pile %d, discards %d
 +%d on each attack
 +%d on each block
 +%d on each Murloc
@@ -1718,7 +1713,6 @@ swings %d x%d
 swings %d
 and %d again
 +%d block
-chain: +1 block
 chain: ignore 1
 mends %d
 %s again
@@ -1737,13 +1731,14 @@ gone for the match
 took %s
 incoming %d
 poisoned
++%d energy
+A trap, face down
 %d blocked
 %d missed
 -%d thorns
 block fades (%d)
 poison -%d
 four totems: +%d energy
-A trap, face down
 Join a party to play a friend.
 Press %s to play the Target Dummy.
 %s to open one.
@@ -1755,10 +1750,7 @@ Ready to start.
 Waiting for %s to start the match.
 Sealing both decks.
 Draft: take turns picking. Cards go home with their owners.
-Landed on %s: %d blocked, %d missed, %d to the Stronghold.
-End your turn now: %d blocked, %d missed, you take %d.
-Nothing is coming at you this turn.
-Your swings land when %s ends the turn.
+End turn: you take %d
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
@@ -1771,7 +1763,6 @@ Deck: %d attack, %d block, %d ability.
 %d of %d cards in collection. Drafting %d of %d:
 Switch on the Field Guide to earn cards.
 Draft pool:
-Your hand:
 Draft cards
 Your deck
 Match %d: every play matched the sealed decks
@@ -1783,6 +1774,7 @@ In deck
 In draft
 Embers %d
 next card in %d
+Continue
 Pick a card
 open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
@@ -3844,7 +3836,6 @@ Okay
 Accept
 Decline
 Required items:
-Continue
 Complete quest
 Choose your reward first.
 Currently equipped

@@ -1647,7 +1647,6 @@ Tinderbox
 %d s
 Scegli tu
 %s sceglie
-Tocca a te: %d di energia
 Turno di %s
 Energia insufficiente per questa carta.
 Solo come prima carta del tuo turno.
@@ -1660,10 +1659,8 @@ Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volt
 Nessun Colpo o Guardia da scambiare.
 Nessun famiglio in gioco.
 C'è già una trappola piazzata.
-Roccaforte %d
 In arrivo %d
 In arrivo %d (%d colpi)
-Blocco %d
 Ogni attacco manca
 Elusione %d
 Schivata %d
@@ -1673,10 +1670,8 @@ Salvato a 1, una volta
 In Furtività
 Combo %d
 Trappole %d
-Energia %d su %d
 Avvelenato: %d per %d turni
-Mano %d, mazzo da pescare %d, scarti %d
-%s, ancora %d turni
+Mazzo da pescare %d, scarti %d
 +%d a ogni attacco
 +%d a ogni blocco
 +%d a ogni murloc
@@ -1718,7 +1713,6 @@ sferra %d x%d
 sferra %d
 e ancora %d
 +%d di blocco
-catena: +1 di blocco
 catena: ignora 1
 cura %d
 di nuovo %s
@@ -1737,13 +1731,14 @@ fuori per la partita
 ha preso %s
 in arrivo %d
 avvelenato
++%d energia
+Una trappola, coperta
 %d bloccati
 %d mancati
 -%d spine
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
-Una trappola, coperta
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
 %s per aprirne uno.
@@ -1755,10 +1750,7 @@ Pronti a iniziare.
 In attesa che %s inizi la partita.
 Sigillo i due mazzi.
 Draft: scegliete a turno. Le carte tornano ai loro proprietari.
-Arrivato su %s: %d bloccati, %d mancati, %d alla roccaforte.
-Fine turno ora: %d bloccati, %d mancati, subisci %d.
-Questo turno non ti arriva nulla.
-I tuoi colpi arrivano quando %s finisce il turno.
+Fine turno: subisci %d
 La partita finisce in parità.
 %s vince: %s si è arreso.
 %s vince la partita.
@@ -1771,7 +1763,6 @@ Mazzo: %d di attacco, %d di blocco, %d di abilità.
 %d carte su %d nella collezione. Nel draft: %d su %d:
 Attiva la Guida da campo per ottenere carte.
 Carte del draft:
-La tua mano:
 Carte del draft
 Il tuo mazzo
 Partita %d: ogni giocata corrispondeva ai mazzi sigillati
@@ -1783,6 +1774,7 @@ Nel mazzo
 Nel draft
 Braci %d
 prossima carta tra %d
+Continua
 Scegli una carta
 apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
 In alto
@@ -3844,7 +3836,6 @@ Va bene
 Accetta
 Rifiuta
 Oggetti richiesti:
-Continua
 Completa la missione
 Scegli prima la tua ricompensa.
 Attualmente equipaggiato

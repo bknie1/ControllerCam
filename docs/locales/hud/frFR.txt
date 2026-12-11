@@ -1647,7 +1647,6 @@ Tinderbox
 %d s
 À toi de choisir
 %s choisit
-À toi : %d d'énergie
 Tour de %s
 Pas assez d'énergie pour cette carte.
 Seulement comme première carte de ton tour.
@@ -1660,10 +1659,8 @@ Plus de copies : 4 d'une carte commune, 2 d'une rare, 1 d'une carte une fois par
 Plus de Frappe ni de Garde à échanger.
 Aucun familier en jeu.
 Un piège est déjà posé.
-Forteresse %d
 En approche %d
 En approche %d (%d coups)
-Blocage %d
 Toute attaque rate
 Évasion %d
 Esquive %d
@@ -1673,10 +1670,8 @@ Sauvé à 1, une fois
 Camouflé
 Combo %d
 Pièges %d
-Énergie %d sur %d
 Empoisonné : %d pendant %d tours
-Main %d, pioche %d, défausse %d
-%s, encore %d tours
+Pioche %d, défausse %d
 +%d à chaque attaque
 +%d à chaque blocage
 +%d à chaque murloc
@@ -1718,7 +1713,6 @@ lance %d x%d
 lance %d
 et encore %d
 +%d de blocage
-chaîne : +1 de blocage
 chaîne : ignore 1
 soigne %d
 %s encore
@@ -1737,13 +1731,14 @@ retirée pour la partie
 a pris %s
 en approche %d
 empoisonné
++%d énergie
+Un piège, face cachée
 %d bloqués
 %d raté
 -%d épines
 le blocage disparaît (%d)
 poison -%d
 quatre totems : +%d énergie
-Un piège, face cachée
 Rejoins un groupe pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.
 %s pour en ouvrir une.
@@ -1755,10 +1750,7 @@ Prêt à commencer.
 En attente que %s commence la partie.
 Les deux decks sont scellés.
 Draft : choisissez chacun votre tour. Les cartes rentrent avec leurs propriétaires.
-Tombé sur %s : %d bloqué, %d raté, %d sur la forteresse.
-Fin du tour maintenant : %d bloqué, %d raté, tu prends %d.
-Rien ne vient sur toi ce tour.
-Tes coups tombent quand %s finit son tour.
+Fin du tour : tu prends %d
 La partie se termine à égalité.
 %s gagne : %s a abandonné.
 %s gagne la partie.
@@ -1771,7 +1763,6 @@ Deck : %d d'attaque, %d de blocage, %d de capacité.
 %d cartes sur %d dans la collection. Draft : %d sur %d :
 Active le Guide de terrain pour obtenir des cartes.
 Cartes du draft :
-Ta main :
 Cartes du draft
 Ton deck
 Partie %d : chaque coup correspondait aux decks scellés
@@ -1783,6 +1774,7 @@ Dans le deck
 Au draft
 Braises %d
 prochaine carte dans %d
+Continuer
 Choisir une carte
 ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Joue contre le Mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
@@ -3844,7 +3836,6 @@ D'accord
 Accepter
 Refuser
 Objets requis :
-Continuer
 Terminer la quête
 Choisissez d'abord votre récompense.
 Actuellement équipé

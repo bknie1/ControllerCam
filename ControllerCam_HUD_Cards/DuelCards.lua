@@ -640,7 +640,17 @@ local JUDGED = {
     sealcommand = function(j) return L["Judged: %d attack"]:format(j.attack) end,
 }
 
-function D.Text(key)
+-- now: { attack, block } as the card would do if played this moment (D.Preview). Where that is not what is printed
+-- on it, the number is written as it stands now, in green when it is more and in red when it is less
+D.MORE, D.LESS = "|cff0f7a1e", "|cffb3171c"       -- (on a card's parchment)
+local function Now(line, printed, now)
+    if not (now and printed and now ~= printed) then return line end
+    local shown = (now > printed and D.MORE or D.LESS) .. now .. "|r"
+    local out, n = line:gsub("%f[%d]" .. printed .. "%f[%D]", function() return shown end, 1)
+    return n > 0 and out or line
+end
+
+function D.Text(key, now)
     local c = D.CARDS[key]
     if not c then return "" end
     local parts = {}
@@ -656,6 +666,7 @@ function D.Text(key)
     if c.holy then Add(L["Holy"]) elseif c.shadow then Add(L["Shadow"])
     elseif c.school == "fire" then Add(L["Fire"]) elseif c.school == "frost" then Add(L["Frost"])
     elseif c.school == "arcane" then Add(L["Arcane"]) elseif c.magic then Add(L["Spell"]) end
+    local before = #parts
     if c.finish then Add(L["%d attack, or %d against a Stronghold at %d or less"]:format(c.attack, c.finish, c.finish))
     elseif c.reckon then Add(L["%d attack for each hit you took last time"]:format(c.reckon))
     elseif c.multi then Add(L["%d swings of %d"]:format(c.multi, c.attack))
@@ -673,6 +684,9 @@ function D.Text(key)
     elseif c.pack then Add(L["%d attack, %d more after another attack card this turn"]:format(c.attack, c.pack))
     elseif c.kin then Add(L["%d attack, %d more for each other Murloc played before it this turn"]:format(c.attack, c.kin))
     elseif c.attack and c.attack > 0 then Add(L["%d attack"]:format(c.attack)) end
+    if #parts > before and now and not c.roll and not c.multi and not c.reckon and not c.command then
+        parts[#parts] = Now(parts[#parts], c.attack, now.attack)
+    end
     if c.element and c.elementUp then
         local with = { earth = L["With an Earth totem out: %d more"], fire = L["With a Fire totem out: %d more"],
                        water = L["With a Water totem out: %d more"], air = L["With an Air totem out: %d more"] }
@@ -714,8 +728,9 @@ function D.Text(key)
         Add(L["No Seal: %d attack"]:format(c.bare or 3))
     end
     if c.chill and c.chill >= 99 then Add(L["Their next attack does nothing"])
-    elseif c.chill and c.block then Add(L["%d block, and their next attack does %d less"]:format(c.block, c.chill))
-    elseif c.block then Add(L["%d block"]:format(c.block))
+    elseif c.chill and c.block then
+        Add(Now(L["%d block, and their next attack does %d less"]:format(c.block, c.chill), c.block, now and now.block))
+    elseif c.block then Add(Now(L["%d block"]:format(c.block), c.block, now and now.block))
     elseif c.chill then Add(L["Their next attack does %d less"]:format(c.chill)) end
     if c.perTotemMend then Add(L["Mend %d, +%d for each of your totems"]:format(c.mend or 0, c.perTotemMend))
     elseif c.mend then Add(L["Mend %d"]:format(c.mend)) end

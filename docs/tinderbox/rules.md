@@ -14,7 +14,7 @@ The rules below are the ones the code plays (`ControllerCam_HUD_Cards/Duel.lua`)
 | Energy | 3 a turn. The first turn of the match: 2 for the player who goes first, 4 for the other on theirs (going first then wins about half the time) |
 | Hand | 5 to start, drawn back up to 5 each turn (the second player draws to 6 on their first turn) |
 | Deck | your core of 10, plus what you take in the draft (up to 5) |
-| Turn time | 45 seconds (practice has no clock) |
+| Turn time | 45 seconds, practice too. Out of time, the turn ends; twice running, the match is given up |
 | Match length | 40 turns; then the higher Stronghold wins, equal is even |
 | Lasting cards | 3 in play at most, plus one Seal and one Aura |
 
@@ -34,6 +34,32 @@ So every attack gets an answer: the player it is aimed at always has a full turn
 
 Two presses are hard to take back, so the window asks first. Ending your turn while a card in your hand could
 still be played, and giving a match up, each need a second press of the same button within 4 seconds.
+
+## The table
+
+What the window shows, and where, so a player can follow a match without reading a log.
+
+| Where | What |
+|---|---|
+| Header, right | whose turn it is, the seconds left and an hourglass that runs out; red, with a sound, for the last 10 |
+| Bottom left | you: Stronghold bar and number, block as a shield and its total, energy, cards in play as icons with their turns left, what is coming at you, your piles |
+| Top right | the other player, the same |
+| Beside each | the player as their own character. A card played is an attack, a spell or a guard; a swing that lands is a blow. A creature card brings its creature out for the attack. The winner cheers, the loser falls |
+| Middle | the cards played: yours from the left, theirs from the right, with what each did under it. A card they play is shown large for a moment |
+| Top middle | their hand, face down |
+| Bottom middle | your hand, held as a fan: the picked card large and raised, the rest smaller. Small and dim while it is not your turn |
+| Top left, your turn | what ending the turn now costs: "End turn: you take 4", and what your block and dodges stop |
+
+Energy reads **left / this turn's total**, with what of the total is extra: `1/4 (+1)`. A turn that starts with 3 and
+plays a card that gives 1 reads `4/4 (+1)`; a turn short of energy reads `(-1)` in red.
+
+A card in your hand shows its number **as it would be if played now**: green when something makes it more (a Seal,
+a chain, a totem), red when something makes it less.
+
+Block is said once, as its total with what a chain added: `+5 block (+1)`.
+
+When a match ends, the result stays on the table for a moment (any button moves on), then the pre-game window is
+back with the result at its top.
 
 ## Attacks: swings
 

@@ -1647,7 +1647,6 @@ Tinderbox
 %d s
 Deine Wahl
 %s wählt
-Du bist dran: %d Energie
 %s ist dran
 Nicht genug Energie für diese Karte.
 Nur als erste Karte deines Zuges.
@@ -1660,10 +1659,8 @@ Keine weiteren Kopien: 4 einer gewöhnlichen Karte, 2 einer seltenen, 1 einer Ka
 Kein Schlag und keine Abwehr mehr zum Tauschen.
 Kein Begleiter im Spiel.
 Es ist schon eine Falle gestellt.
-Festung %d
 Eingehend %d
 Eingehend %d (%d Hiebe)
-Block %d
 Jeder Angriff verfehlt
 Entgehen %d
 Ausweichen %d
@@ -1673,10 +1670,8 @@ Bei 1 gerettet, einmal
 Verstohlen
 Combo %d
 Fallen %d
-Energie %d von %d
 Vergiftet: %d für %d Züge
-Hand %d, Nachziehstapel %d, Ablage %d
-%s, noch %d Züge
+Nachziehstapel %d, Ablage %d
 +%d auf jeden Angriff
 +%d auf jeden Block
 +%d auf jeden Murloc
@@ -1718,7 +1713,6 @@ holt aus: %d x%d
 holt aus: %d
 und nochmal %d
 +%d Block
-Kette: +1 Block
 Kette: ignoriert 1
 heilt %d
 wieder %s
@@ -1737,13 +1731,14 @@ für die Partie weg
 nahm %s
 eingehend %d
 vergiftet
++%d Energie
+Eine Falle, verdeckt
 %d geblockt
 %d verfehlt
 -%d Dornen
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
-Eine Falle, verdeckt
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.
 %s öffnet einen.
@@ -1755,10 +1750,7 @@ Bereit zum Start.
 Warte darauf, dass %s die Partie beginnt.
 Beide Decks werden versiegelt.
 Draft: abwechselnd wählen. Die Karten gehen an ihre Besitzer zurück.
-Bei %s gelandet: %d geblockt, %d verfehlt, %d auf die Festung.
-Zug jetzt beenden: %d geblockt, %d verfehlt, du nimmst %d.
-In diesem Zug kommt nichts auf dich zu.
-Deine Hiebe landen, wenn %s den Zug beendet.
+Zug beenden: du nimmst %d
 Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
@@ -1771,7 +1763,6 @@ Deck: %d Angriff, %d Block, %d Fähigkeit.
 %d von %d Karten in der Sammlung. Im Draft: %d von %d:
 Schalte den Feldführer ein, um Karten zu verdienen.
 Draft-Pool:
-Deine Hand:
 Draft-Karten
 Dein Deck
 Partie %d: jeder Zug passte zu den versiegelten Decks
@@ -1783,6 +1774,7 @@ Im Deck
 Im Draft
 Glut %d
 nächste Karte in %d
+Weiter
 Karte wählen
 Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
@@ -3844,7 +3836,6 @@ Okay
 Annehmen
 Ablehnen
 Benötigte Gegenstände:
-Weiter
 Quest abschließen
 Wähle zuerst deine Belohnung.
 Derzeit angelegt
