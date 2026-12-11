@@ -20,7 +20,7 @@ local K = ns.Cards
 local U = {}
 ns.TableUI = U
 
-U.WIDTH, U.HEIGHT = 760, 480            -- every table game's window
+U.WIDTH, U.HEIGHT = 760, 480            -- a game's stage, as it is laid out (U.Stage): scaled up to the window
 U.INSET = 14                             -- the felt and the bands, in from the window's edge
 U.HEAD = 32                              -- the title band
 U.FOOT = 26                              -- the band of buttons
@@ -119,11 +119,13 @@ end
 
 ---------------------------------------------------------------------------
 -- The window: its back and gold edge, the title band, the foot with the buttons' line, the band of chips or
--- score (frame.score.left, .right and .note above it) and the banner. U.Window(name, title, W, clock, wide):
--- clock runs every half second while it is open (a turn's seconds). wide: a table that fills the screen beside the
--- chat (Tinderbox), in bands (U.Bands); the others are U.WIDTH by U.HEIGHT.
+-- score (frame.score.left, .right and .note above it) and the banner. U.Window(name, title, W, clock): clock
+-- runs every half second while it is open (a turn's seconds). Every table fills the screen beside the chat, in
+-- bands (U.Bands). A game lays itself out in the body (Tinderbox: frame.bodyW, frame.bodyH), or puts its things on
+-- a stage (U.Stage: poker, Blackjack) that is laid out once at U.WIDTH by U.HEIGHT and scaled to the body. Either
+-- way a change to the window's size or scale here reaches every game without touching it.
 ---------------------------------------------------------------------------
-function U.Window(name, title, W, clock, wide)
+function U.Window(name, title, W, clock)
     local frame = CreateFrame("Frame", name, UIParent)
     local col = U.COLOURS
     frame:SetSize(U.WIDTH, U.HEIGHT)
@@ -196,7 +198,7 @@ function U.Window(name, title, W, clock, wide)
         if clock then clock() end
     end))
     W.frame = frame
-    if wide then U.Bands(frame) end
+    U.Bands(frame)
     return frame
 end
 
@@ -213,6 +215,8 @@ end
 -- more than U.MAX. U.Fit(frame) sizes it (when it opens); U.Footer(frame) after the buttons' line is written.
 ---------------------------------------------------------------------------
 U.PAD, U.GAP, U.EDGE = 22, 12, 12
+U.SCORE_H = 40          -- the band of chips or score, at the foot of the body (a stage stays above it)
+U.STAGE_SCALE = { 0.5, 2 }   -- how far a stage is scaled, at least and at most
 U.MIN, U.MAX = { w = 760, h = 520 }, { w = 1800, h = 1100 }
 U.CHAT_TABS = 26        -- the chat's tabs, above its window
 
@@ -242,7 +246,35 @@ function U.Bands(frame)
     frame.body = CreateFrame("Frame", nil, frame)
     frame.body:SetPoint("TOPLEFT", frame.headRule, "BOTTOMLEFT", 0, -U.GAP)
     frame.body:SetPoint("BOTTOMRIGHT", frame.footRule, "TOPRIGHT", 0, U.GAP)
+    local score = frame.score                            -- (the band of chips or score: at the body's foot)
+    score.left:ClearAllPoints()
+    score.left:SetPoint("BOTTOMLEFT", frame.body, "BOTTOMLEFT", 4, 0)
+    score.right:ClearAllPoints()
+    score.right:SetPoint("BOTTOMRIGHT", frame.body, "BOTTOMRIGHT", -4, 0)
     U.Fit(frame)
+end
+
+-- A stage: where a game puts its things at fixed places, as on a U.WIDTH by U.HEIGHT table (from its top), of which
+-- the rows top to bottom are shown. It is scaled as one to fill the body above the score band, and centred there.
+function U.Stage(frame, top, bottom)
+    local stage = CreateFrame("Frame", nil, frame)
+    stage:SetSize(U.WIDTH, U.HEIGHT)
+    frame.stage, frame.stageRows = stage, { top or 0, bottom or U.HEIGHT }
+    U.PlaceStage(frame)
+    return stage
+end
+
+function U.PlaceStage(frame)
+    local stage = frame.stage
+    if not (stage and frame.bodyW) then return end
+    local top, bottom = frame.stageRows[1], frame.stageRows[2]
+    local w, h = frame.bodyW, frame.bodyH - U.SCORE_H
+    local sc = math.max(U.STAGE_SCALE[1], math.min(U.STAGE_SCALE[2], w / U.WIDTH, h / (bottom - top)))
+    stage:SetScale(sc)
+    local extra = math.max(0, (h - (bottom - top) * sc) / 2)  -- (centred, in the body's units)
+    stage:ClearAllPoints()
+    stage:SetPoint("TOP", frame.body, "TOP", 0, top - extra / sc)   -- (offsets in the stage's own units)
+    frame.stageScale = sc
 end
 
 -- Where the game's chat is, in the screen's units: left, bottom, right, top of the chat window with its tabs above
@@ -319,20 +351,25 @@ function U.Footer(frame)
     frame.footRule:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -U.PAD, frame.footH)
     frame.bodyW = frame.w - U.PAD * 2
     frame.bodyH = frame.h - frame.headH - frame.footH - U.GAP * 2
+    frame.score.left:SetWidth(frame.bodyW / 2)
+    frame.score.right:SetWidth(frame.bodyW / 2)
+    frame.score.note:SetWidth(frame.bodyW)
+    U.PlaceStage(frame)
     return frame.bodyW, frame.bodyH
 end
 
--- The felt the cards lie on, from top down to bottom (both measured from the window's top), with a faint gold edge
+-- The felt the cards lie on, from top down to bottom (both measured from the stage's top), with a faint gold edge
 function U.Felt(frame, top, bottom)
     local col = U.COLOURS
-    local f = frame:CreateTexture(nil, "BACKGROUND", nil, 2)
-    f:SetPoint("TOPLEFT", frame, "TOPLEFT", U.INSET, -top)
-    f:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -U.INSET, -top)
+    local on = frame.stage or frame
+    local f = on:CreateTexture(nil, "BACKGROUND", nil, 2)
+    f:SetPoint("TOPLEFT", on, "TOPLEFT", U.INSET, -top)
+    f:SetPoint("TOPRIGHT", on, "TOPRIGHT", -U.INSET, -top)
     f:SetHeight(bottom - top)
     f:SetColorTexture(unpack(col.felt))
-    Line(frame, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -top }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -top },
+    Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -top }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -top },
         { h = 1 }, col.edge, 0.25)
-    Line(frame, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -bottom }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -bottom },
+    Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -bottom }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -bottom },
         { h = 1 }, col.edge, 0.25)
     frame.felt = f
     return f
@@ -529,10 +566,14 @@ function U.Settle(frame)
 end
 
 -- The end of a hand or a match, across the felt: gold when it is yours, with the sound of a win or a loss
--- (good: true a win, false a loss, nil neither)
+-- (good: true a win, false a loss, nil neither; y: from the stage's top, when the game has one)
 function U.Banner(frame, text, good, y)
     frame.banner:ClearAllPoints()
-    frame.banner:SetPoint("CENTER", frame, "TOP", 0, -(y or (frame.h or U.HEIGHT) / 2))
+    if y and frame.stage then
+        frame.banner:SetPoint("CENTER", frame.stage, "TOP", 0, -y * (frame.stageScale or 1))
+    else
+        frame.banner:SetPoint("CENTER", frame, "TOP", 0, -(y or (frame.h or U.HEIGHT) / 2))
+    end
     local col = good == false and U.COLOURS.lost or U.COLOURS.gold
     frame.banner:SetTextColor(col[1], col[2], col[3])
     frame.banner:SetText(text)

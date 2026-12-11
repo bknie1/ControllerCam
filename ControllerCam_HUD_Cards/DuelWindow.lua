@@ -140,7 +140,7 @@ local function LogCard(body)
 end
 
 local function Build()
-    frame = U.Window("ControllerCamHUD_DuelWindow", L["Tinderbox"], W, function() W:Clock() end, true)
+    frame = U.Window("ControllerCamHUD_DuelWindow", L["Tinderbox"], W, function() W:Clock() end)
     local body = frame.body
 
     W.them = Side(body)

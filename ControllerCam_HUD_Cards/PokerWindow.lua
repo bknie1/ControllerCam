@@ -22,7 +22,7 @@ W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 local SEAT_W, SEAT_H = 140, 92
 local GOLD = U.GOLD
 
-local frame
+local frame, stage         -- (stage: where its things are laid out, scaled to the window: U.Stage)
 
 local function Now() return GetTime and GetTime() or 0 end
 
@@ -33,13 +33,14 @@ function W.Press(key) W:Pad(key) end
 ---------------------------------------------------------------------------
 local function Build()
     frame = U.Window("ControllerCamHUD_PokerWindow", L["Poker"], W, function() W:Clock() end)
+    stage = U.Stage(frame, 36, 418)
     U.Felt(frame, 40, 318)
 
     -- the seats, on the felt
     local across = P.SEATS * (SEAT_W + 6) - 6
     for i = 1, P.SEATS do
-        local s = U.Panel(frame, SEAT_W, SEAT_H)
-        s:SetPoint("TOPLEFT", frame, "TOPLEFT", (U.WIDTH - across) / 2 + (i - 1) * (SEAT_W + 6), -46)
+        local s = U.Panel(stage, SEAT_W, SEAT_H)
+        s:SetPoint("TOPLEFT", stage, "TOPLEFT", (U.WIDTH - across) / 2 + (i - 1) * (SEAT_W + 6), -46)
         s.name = U.Text(s, "body")
         s.name:SetPoint("TOPLEFT", s, "TOPLEFT", 6, -5)
         s.name:SetWidth(SEAT_W - 12)
@@ -60,31 +61,31 @@ local function Build()
     -- the cards on the table, the pot, what just happened
     local bw = U.CARD.board[1]
     for i = 1, 5 do
-        local c = U.Card(frame, "board")
-        U.Place(c, "TOP", frame, "TOP", (i - 3) * (bw + 6), -152)
+        local c = U.Card(stage, "board")
+        U.Place(c, "TOP", stage, "TOP", (i - 3) * (bw + 6), -152)
         W.board[i] = c
     end
-    frame.pot = U.Text(frame, "head", "CENTER")
-    frame.pot:SetPoint("TOP", frame, "TOP", 0, -236)
-    frame.last = U.Text(frame, "body", "CENTER")
+    frame.pot = U.Text(stage, "head", "CENTER")
+    frame.pot:SetPoint("TOP", stage, "TOP", 0, -236)
+    frame.last = U.Text(stage, "body", "CENTER")
     frame.last:SetPoint("TOP", frame.pot, "BOTTOM", 0, -6)
     frame.last:SetWidth(U.WIDTH - 60)
-    frame.status = U.Text(frame, "body", "CENTER")
+    frame.status = U.Text(stage, "body", "CENTER")
     frame.status:SetPoint("CENTER", frame.felt, "CENTER", 0, -30)
     frame.status:SetWidth(U.WIDTH - 120)
     if frame.status.SetWordWrap then frame.status:SetWordWrap(true) end
-    frame.fair = U.Text(frame, "small", "RIGHT")
+    frame.fair = U.Text(stage, "small", "RIGHT")
     frame.fair:SetPoint("BOTTOMRIGHT", frame.felt, "BOTTOMRIGHT", -8, 6)
 
     -- your hand, and the band: your chips, whose turn, how much a raise is
     local hw = U.CARD.large[1]
     for i = 1, 2 do
-        local c = U.Card(frame, "large")
-        U.Place(c, "TOPLEFT", frame, "TOPLEFT", 20 + (i - 1) * (hw + 6), -326)
+        local c = U.Card(stage, "large")
+        U.Place(c, "TOPLEFT", stage, "TOPLEFT", 20 + (i - 1) * (hw + 6), -326)
         W.hand[i] = c
     end
-    frame.handName = U.Text(frame, "head")
-    frame.handName:SetPoint("TOPLEFT", frame, "TOPLEFT", 20 + 2 * (hw + 6) + 10, -334)
+    frame.handName = U.Text(stage, "head")
+    frame.handName:SetPoint("TOPLEFT", stage, "TOPLEFT", 20 + 2 * (hw + 6) + 10, -334)
     frame.handName:SetWidth(300)
     frame.chips, frame.turn, frame.amount = frame.score.left, frame.score.right, frame.score.note
     frame.chips:ClearAllPoints()

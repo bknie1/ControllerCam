@@ -43533,10 +43533,10 @@ class TableLook(unittest.TestCase):
         for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow")):
             e.cmd(cmd)
             f = e.ns[name].frame
-            if name == "DuelWindow":                                           # (Tinderbox fills the screen)
-                self.assertTrue(f.wide and f.width >= U.MIN.w and f.height >= U.MIN.h, name)
-            else:
-                self.assertEqual((f.width, f.height), (U.WIDTH, U.HEIGHT), name)
+            self.assertTrue(f.wide and f.width >= U.MIN.w and f.height >= U.MIN.h, name)   # (beside the chat)
+            if name != "DuelWindow":                                           # (laid out once, scaled to the window)
+                self.assertIsNotNone(f.stage, name)
+                self.assertGreaterEqual(f.stageScale, U.STAGE_SCALE[1], name)
             self.assertIsNotNone(f.felt, name)
             self.assertIsNotNone(f.score, name)
             self.assertEqual(list(f.title.tcolor.values())[:3], list(U.COLOURS.title.values()), name)
