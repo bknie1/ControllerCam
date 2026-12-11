@@ -166,6 +166,40 @@ end
 -- What a prompt of ours writes for a button: our icon, else the game's own name for it (its icon), else the key
 -- With mouse and keyboard: the key's name, never a pad's icon. B is Escape there: every window and question of
 -- ours that closes on B closes on Escape too (ns.PadKeys lists both).
+-- The game's own icon in a key's name (a texture |T...|t or an atlas |A...|a, at the game's size and offset) at
+-- size pixels high instead: its width kept in the same proportion, and no shift up or down, so it sits in a line of
+-- text that size without making the line taller (a button's icon in the Field Guide's rows ran into the next row).
+-- Whatever else the markup carries (the part of a texture it shows, a colour) is kept.
+local function Fields(rest)
+    local f = {}
+    for part in (rest .. ":"):gmatch("([^:]*):") do f[#f + 1] = part end
+    return f
+end
+local function Fit(fields, first, size)
+    local h, w = tonumber(fields[first]), tonumber(fields[first + 1])
+    fields[first] = tostring(size)
+    if fields[first + 1] ~= nil then
+        fields[first + 1] = (h and w and h > 0 and w > 0) and tostring(math.floor(w * size / h + 0.5)) or tostring(w or 0)
+    end
+    if fields[first + 3] ~= nil then fields[first + 3] = "0" end                 -- (the offset up or down)
+    return fields
+end
+function I.Fit(text, size)
+    if type(text) ~= "string" or type(size) ~= "number" or size <= 0 then return text end
+    text = text:gsub("|T([^|]*)|t", function(inner)
+        local path, rest = inner:match("^([^:]*):?(.*)$")
+        if rest == "" then return "|T" .. path .. ":" .. size .. ":" .. size .. "|t" end
+        return "|T" .. path .. ":" .. table.concat(Fit(Fields(rest), 1, size), ":") .. "|t"
+    end)
+    text = text:gsub("|A:([^|]*)|a", function(inner)
+        local f = Fields(inner)                                                   -- atlas, height, width, x, y
+        if #f < 2 then f[2] = "0" end
+        if #f < 3 then f[3] = "0" end
+        return "|A:" .. table.concat(Fit(f, 2, size), ":") .. "|a"
+    end)
+    return text
+end
+
 function I.KeyText(key, size)
     local pad = not ns.IsGamepadUI or ns.IsGamepadUI()
     if not pad and key == "PAD2" then key = "ESCAPE" end
@@ -173,6 +207,7 @@ function I.KeyText(key, size)
     if markup then return markup end
     local text = GetBindingText and GetBindingText(key) or key
     if type(text) ~= "string" or ns.IsSecret(text) or text == "" then return tostring(key) end
+    if pad and size and size > 0 then return I.Fit(text, size) end
     return text
 end
 function ns.KeyText(key, size) return I.KeyText(key, size) end

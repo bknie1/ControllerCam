@@ -1369,11 +1369,26 @@ Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
 Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Glückliche Hand
+Halte 2000 Chips am Tisch.
+Die Bank gesprengt
+Gewinne eine Partie: Sprenge die Bank des Hauses.
+Fünf-Karten-Hand
+Gewinne eine Hand mit fünf oder mehr Karten.
+Richtig gezählt
+Gewinne einen Einsatz von 200 oder mehr, während der Zählwert pro Deck +2 oder besser ist.
+Der Letzte am Tisch
+Gewinne eine Partie, während NPC-Spieler mit dir am Tisch sitzen.
+Großspieler
+Halte 3000 Chips am Tisch. Schaltet Einsätze bis 1000 frei.
+Erfolg: %s. %s
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
-Ein neuer Stapel von %d Chips
+Eine neue Partie
 Geben: Einsatz %d
+Zählwert ausblenden
+Zählwert zeigen
 Blackjack! Du gewinnst %d.
 Du gewinnst %d.
 Das Haus hat sich überkauft. Du gewinnst %d.
@@ -1381,19 +1396,44 @@ Unentschieden: Dein Einsatz kommt zurück.
 Über 21: Du verlierst %d.
 Das Haus hat Blackjack. Du verlierst %d.
 Das Haus gewinnt. Du verlierst %d.
+Das Haus konnte nicht alles auszahlen.
+Du hast die Bank gesprengt! Die Partie gehört dir.
+Das Haus ist pleite, aber %s hat mehr Chips als du: Die Partie geht an sie.
+Du hast keine Chips mehr: Das Haus gewinnt die Partie.
+noch eine Karte
+stehen bleiben
+verdoppeln
+Ein neuer Schlitten: Die Zählung beginnt wieder bei 0.
+Zählwert: %+d, pro Deck %+.1f, %d Karten übrig.
+Das Buch sagt: %s.
+Es sind viele Zehnen und Asse übrig: Blackjacks und gute Verdopplungen kommen öfter. Zeit, mehr zu setzen.
+Es sind viele kleine Karten übrig: Das Haus überkauft sich seltener. Zeit, wenig zu setzen.
+Etwa ausgeglichen: ein gewöhnlicher Einsatz.
+Blackjack!
+Gewinnt
+Unentschieden
+Verliert
+Über 21
+Blackjack: Zählwert und Buch
+am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
 Blackjack
-Ein Goblin des Dampfdruckkartells gibt. Das Haus bleibt bei jeder 17 stehen; Blackjack zahlt 3 zu 2.
+Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
+Raus
 Das Haus: %d
 Das Haus: %d offen
 Das Haus
 Du: %d
+Bank des Hauses: %d
 Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
-Das Haus zieht bis 17.
-Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
+Die anderen spielen ihre Hände.
+Das Haus zieht, bis es die beste verbliebene Hand schlägt oder sich überkauft.
 Dein Einsatz: %d
+Du hast die Bank gesprengt!
+%s gewinnt die Partie
+Das Haus gewinnt die Partie
 Du verlierst %d
 Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie um Gold): ein Goblin gibt, das Haus bleibt bei jeder 17 stehen, und Blackjack zahlt 3 zu 2. Du spielst allein; deine Chips bleiben erhalten
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu. Der Trainer bringt dir das Kartenzählen bei. Deine Chips bleiben erhalten
 Schlag
 Abwehr
 Wolfsrudel
@@ -2336,7 +2376,9 @@ Verdiente Kreaturenkarten: %d.
 die Zielattrappe
 Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
 Chips %d (am meisten: %d). %d von %d Händen gewonnen.
-Gegen das Goblin-Haus, um Chips, nie um Gold.
+Gewonnene Partien: %d von %d.
+Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen.
+Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
 %s: %d Runden, %s
@@ -2345,7 +2387,7 @@ Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier,
 ein Fisch
 A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
 A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
-A öffnet es. Das Haus gibt immer.
+A öffnet es. Das Haus gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir das Kartenzählen bei.
 Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
 Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
 HUD %s, gehört über %s, %s

@@ -2019,10 +2019,10 @@ local function ShowPane(e)
         if e.price and e.why then list[#list + 1] = GREY .. e.why .. "|r" end
         why = table.concat(list, "\n")
     end
-    if e.auction or e.bid then why = AP.MineWhy(e) end              -- your auctions and bids: what to do and why
+    if AP.IsMine(e) then why = AP.MineWhy(e) end              -- your auctions and bids: what to do and why
     if e.shop then why = ns.AuctionShop.Why(e) end                  -- the house's goods: how the price stands
     pane.why:SetText(why)
-    local rows = ((e.auction or e.bid) and AP.MineRows(e)) or (e.shop and ns.AuctionShop.Rows(e)) or nil   -- (the post
+    local rows = (AP.IsMine(e) and AP.MineRows(e)) or (e.shop and ns.AuctionShop.Rows(e)) or nil   -- (the post
                                                                      -- sheet's figures are on it: AP.DrawSale)
     local table_ = pane.table:Set(rows and { rows } or {}, pane.chart:GetWidth())
     pane.why:ClearAllPoints()
@@ -2771,7 +2771,7 @@ end
 function AP.MineRow(e)
     local money, S = ns.MoneyColored, ns.AuctionSales
     local name = ItemName(e)
-    local o, b = e.auction, e.bid
+    local o, b = e.auction, AP.MyBid(e)
     if o then
         name = name .. ((o.n or 1) > 1 and (GREY .. " x" .. o.n .. "|r") or "")
         if o.sold then
@@ -2798,7 +2798,7 @@ end
 -- The pane's table for an auction or a bid of yours: a row a fact
 function AP.MineRows(e)
     local money, S = ns.MoneyColored, ns.AuctionSales
-    local o, b = e.auction, e.bid
+    local o, b = e.auction, AP.MyBid(e)
     if o then
         local low, cheapest = AP.Undercut(o)
         local left = S.LeftNow(o)
@@ -2822,9 +2822,14 @@ function AP.MineRows(e)
     })
 end
 
+-- Your own bid on an entry: a record of yours, never the house's goods' bid price (a number on those)
+function AP.MyBid(e) return type(e) == "table" and type(e.bid) == "table" and e.bid or nil end
+-- An entry of yours: an auction you posted or a bid you made
+function AP.IsMine(e) return type(e) == "table" and (e.auction ~= nil or AP.MyBid(e) ~= nil) end
+
 -- What to do about one of yours, and why
 function AP.MineWhy(e)
-    local o, b = e.auction, e.bid
+    local o, b = e.auction, AP.MyBid(e)
     if o then
         if o.sold then return L["It sold. The money comes to your mailbox, less the house's cut; nothing to do here."] end
         local low, cheapest = AP.Undercut(o)
@@ -2835,6 +2840,7 @@ function AP.MineWhy(e)
         if cheapest then return L["Yours are the cheapest up, so buyers see them first: leave them up."] end
         return L["No other seller's price read yet: read all prices (LB) to see whether anyone asks less."]
     end
+    if not b then return nil end
     if b.highest == true then
         return L["You are the highest bidder: if no one bids more before it ends, it comes to you by mail."]
     elseif b.highest == false then
