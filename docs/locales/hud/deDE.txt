@@ -2031,6 +2031,71 @@ Davor: %s
 Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
 Öffnen
 Noch nichts hier. Jedes Wesen, jeder Ort und jeder Fund, den der Feldführer festhält, erscheint hier, das Neueste zuerst, und ebenso alles, was er neu über sie erfährt.
+Flugspiel
+Angel-Bestenliste der Gilde
+deine Gruppe
+deinen Schlachtzug
+deine Gilde
+ein Flüstern
+in der Nähe
+Noch nicht gespielt
+%d gewonnen, %d verloren
+Gegen NSC-Spieler oder deine Gruppe
+Chips %d, %d von %d Händen gewonnen
+Dein Bestes: %d Runden
+Einträge auf der Liste: %d
+Noch keine Einträge
+Gewonnen
+Verloren
+Unentschieden
+%d gespielt: %d gewonnen, %d verloren, %d unentschieden. Gegen die Trainingspuppe: %d.
+Noch nicht gespielt.
+Verdiente Kreaturenkarten: %d von %d.
+Verdiente Kreaturenkarten: %d.
+%s gegen %s, %d Züge
+die Trainingspuppe
+Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
+Chips %d (am meisten: %d). %d von %d Händen gewonnen.
+Gegen das Goblin-Haus, um Chips, nie um Gold.
+Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
+Deiner: %d Runden, %s
+%s: %d Runden, %s
+Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
+%s: %s, %.1f Pfund
+ein Fisch
+A öffnet es. Übe gegen die Trainingspuppe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
+A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
+A öffnet es. Das Haus gibt immer.
+Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
+Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
+HUD %s, gehört über %s, %s
+In deiner Gruppe: kein HUD gehört
+In deiner Gruppe. Ihr HUD wurde nicht gehört: Vielleicht haben sie es nicht, oder ihre Nachrichten erreichen dich noch nicht.
+Ihr HUD: Version %s.
+Zuletzt gehört %s, über %s.
+In deiner Gruppe.
+Spielt: %s.
+Noch keine Spiele bekannt.
+Länger nicht gehört: Vielleicht haben sie sich abgemeldet.
+Spiele
+Spieler
+Fragen, wer in der Nähe ist
+Jedes HUD in deiner Gruppe, deiner Gilde und in deiner Nähe wird gebeten zu antworten
+Wer es spielt
+Noch niemand gehört.
+A bittet jedes HUD, das dich hören kann, zu antworten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
+Ein HUD wird auch gehört, wenn es Hallo sagt: wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
+A bittet ihr HUD zu antworten. Die Antwort erscheint im Chat, mit dem Weg, auf dem sie zurückkam.
+Die Verbindung zu den HUDs anderer Spieler ist aus: Schalte sie in den Optionen ein, um hier andere Spieler zu sehen.
+Spieler mit dem HUD gehört: %d (%d kürzlich).  Du bist in %s.
+einer Gruppe und einer Gilde
+einer Gruppe
+einer Gilde
+keiner Gruppe und keiner Gilde
+Spielen
+Fragen
+Anpingen
+Hier gibt es nichts zu zeigen.
 Neues
 Bestiarium
 Fauna
@@ -2041,6 +2106,7 @@ Leder
 Stoff
 Gegenstände
 Geld
+Spiele
 in Reichweite Eurer Fertigkeit
 von Euch geholt
 Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
@@ -2624,7 +2690,6 @@ Bestätigen: %s
 Wie viele
 Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
-Spielen
 Häuser
 Put einlösen
 Lektion abschließen

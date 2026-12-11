@@ -156,6 +156,28 @@ Poker (`ControllerCam_HUD_Cards`, switch `cardTable`, on by default; `/cchud pok
 - `Cards.lua` holds the factions and the card face (`K.NewFace`, `K.Paint`). They are meant for the trading card game
   to come: cards earned by fighting in the world, drawn on the same face in their faction's colour.
 
+## Built: the Games page in the Field Guide (2026-12-10)
+
+Until the games have a home of their own, the Field Guide has a Games page (`ControllerCam_HUD_Guide/GuideGames.lua`),
+last in its list of pages. It is the way into the games with the controller, and the place that shows the
+multiplayer side is working.
+
+- **The games:** the card duel, poker, Blackjack, the flight game and the guild fishing board. Each shows your score
+  (the duel's wins and losses and cards earned, Blackjack chips, your best flight run, the guild's fishing records),
+  read from what is saved, so it shows even with that game's module off. A opens the card duel, poker or Blackjack;
+  with the Card games switch off, A says how to switch it on.
+- **Your pool of players:** every HUD heard this session (`Comm.peers`): its version, the games it plays, how it was
+  heard (party, raid, guild, nearby, a whisper) and when. One not heard for `Comm.HEARD` seconds is greyed. Members of
+  your group whose HUD has not been heard are listed too, so a missing HUD shows.
+- **Proving it works:** "Ask who is around" pings every HUD that can hear you (group, guild, say and yell), and A on
+  a player pings that player alone, by whisper. Each answer is said in chat with the way it came back, and its sender
+  joins the pool. The page redraws every 2 seconds while open.
+- **Made for it:** an answered ping now counts its sender as heard; the table games (card duel, poker) now say in the
+  hello that they are played, as fishing and flights did; `Comm.Ping(name, alone)` is the ping the command and the
+  page share.
+- **Not yet:** guildmates who were online before you only show once they send something (a hello is never answered
+  in the guild, so the guild is not flooded); "Ask who is around" is the way to fill the list.
+
 ## Needs two players in the game
 
 - Do GUILD, WHISPER, SAY and YELL arrive? Run `/cchud comm ping <name>` both ways, then read "messages".

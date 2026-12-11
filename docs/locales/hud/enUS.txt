@@ -2031,6 +2031,71 @@ Earlier: %s
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
 Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them.
+Flight game
+Guild fishing board
+your party
+your raid
+your guild
+a whisper
+nearby
+Not played yet
+Won %d, lost %d
+Against NPC players, or your party
+Chips %d, hands won %d of %d
+Your best: %d rounds
+Records on the board: %d
+No records yet
+Won
+Lost
+Even
+Played %d: won %d, lost %d, even %d. Against the training dummy: %d.
+Not played yet.
+Creature cards earned: %d of %d.
+Creature cards earned: %d.
+%s against %s, %d turns
+the training dummy
+Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
+Chips %d (the most you held: %d). Hands won %d of %d.
+Against the goblin house, for chips, never gold.
+No runs yet. The flight game plays on a flight.
+Yours: %d rounds, %s
+%s: %d rounds, %s
+No records yet. Your guildmates' best catches show here as they come in.
+%s: %s, %.1f lb
+a fish
+A opens it. Practise against the training dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
+A opens it. Play against NPC players, or open a table for your party.
+A opens it. The house always deals.
+The flight game starts on a flight. Your guildmates' best runs come in as they fly.
+Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
+HUD %s, heard by %s %s
+In your group: no HUD heard
+In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet.
+Their HUD: version %s.
+Last heard %s, by %s.
+In your group.
+Plays: %s.
+No games heard of yet.
+Not heard lately: they may have logged off.
+games
+players
+Ask who is around
+Every HUD in your group, your guild and near you is asked to answer
+Players who play it
+None heard yet.
+A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list.
+A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on.
+A asks their HUD to answer. The answer shows in chat, with how it came back.
+Talking to other players' HUDs is off: switch it on in the options to see other players here.
+Players with the HUD heard: %d (%d lately).  You are in %s.
+a group and a guild
+a group
+a guild
+no group or guild
+Play
+Ask
+Ping
+Nothing to show here.
 Recent
 Bestiary
 Fauna
@@ -2041,6 +2106,7 @@ Hides
 Cloth
 Items
 Money
+Games
 within your skill
 taken by you
 By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
@@ -2624,7 +2690,6 @@ Confirm: %s
 How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
-Play
 Houses
 Use the put
 Close the lesson

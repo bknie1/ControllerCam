@@ -2031,6 +2031,71 @@ Prima: %s
 Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
 Apri
 Ancora niente. Ogni creatura, luogo e scoperta che la Guida da campo registra comparirà qui, dalla più recente, e così ogni cosa nuova che impara su di loro.
+Gioco di volo
+Classifica di pesca della gilda
+il tuo gruppo
+la tua incursione
+la tua gilda
+un sussurro
+nelle vicinanze
+Non ancora giocato
+%d vinte, %d perse
+Contro giocatori PNG o il tuo gruppo
+Fiche %d, %d mani vinte su %d
+Il tuo record: %d round
+Record in classifica: %d
+Ancora nessun record
+Vinta
+Persa
+Pari
+Giocate %d: %d vinte, %d perse, %d pari. Contro il manichino da addestramento: %d.
+Non ancora giocato.
+Carte creatura ottenute: %d su %d.
+Carte creatura ottenute: %d.
+%s contro %s, %d turni
+il manichino da addestramento
+Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
+Fiche %d (il massimo che hai avuto: %d). %d mani vinte su %d.
+Contro la casa goblin, per fiche, mai per oro.
+Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
+Tue: %d round, %s
+%s: %d round, %s
+Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.
+%s: %s, %.1f lb
+un pesce
+A lo apre. Allenati contro il manichino da addestramento o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
+A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
+A lo apre. La casa distribuisce sempre.
+Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
+La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
+HUD %s, sentito tramite %s, %s
+Nel tuo gruppo: nessun HUD sentito
+Nel tuo gruppo. Il suo HUD non è stato sentito: forse non ce l'ha, o i suoi messaggi non ti raggiungono ancora.
+Il suo HUD: versione %s.
+Sentito l'ultima volta %s, tramite %s.
+Nel tuo gruppo.
+Gioca a: %s.
+Ancora nessun gioco noto.
+Non sentito da un po': forse si è disconnesso.
+giochi
+giocatori
+Chiedi chi c'è
+Ogni HUD nel tuo gruppo, nella tua gilda e vicino a te viene invitato a rispondere
+Chi ci gioca
+Ancora nessuno sentito.
+A chiede a ogni HUD che può sentirti di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore entra in questa lista.
+Un HUD si sente anche quando saluta: quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
+A chiede al suo HUD di rispondere. La risposta compare in chat, con la via da cui è tornata.
+Il collegamento con gli HUD degli altri giocatori è spento: attivalo nelle opzioni per vedere qui gli altri giocatori.
+Giocatori con l'HUD sentiti: %d (%d di recente).  Sei in %s.
+un gruppo e una gilda
+un gruppo
+una gilda
+nessun gruppo né gilda
+Gioca
+Chiedi
+Chiama
+Niente da mostrare qui.
 Novità
 Bestiario
 Fauna
@@ -2041,6 +2106,7 @@ Pelli
 Stoffa
 Oggetti
 Denaro
+Giochi
 alla portata della tua abilità
 raccolto da te
 Per sentito dire indica ciò che i raccoglitori raccontano del vecchio mondo. La guida lo corregge in base a ciò che raccogli tu.
@@ -2624,7 +2690,6 @@ Conferma: %s
 Quante
 Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
-Gioca
 Case
 Usa la put
 Chiudi la lezione

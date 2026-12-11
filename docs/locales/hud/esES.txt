@@ -2031,6 +2031,71 @@ Antes: %s
 Criaturas conocidas: %d (%d del todo).  Lugares: %d.  Compartido por todos tus personajes.
 Abrir
 Aún no hay nada. Cada criatura, lugar y hallazgo que la Guía de campo anote aparecerá aquí, lo más nuevo primero, y también cada cosa nueva que aprenda de ellos.
+Juego de vuelo
+Clasificación de pesca de la hermandad
+tu grupo
+tu banda
+tu hermandad
+un susurro
+cerca
+Aún sin jugar
+%d ganadas, %d perdidas
+Contra jugadores PNJ o tu grupo
+Fichas %d, %d manos ganadas de %d
+Tu mejor marca: %d rondas
+Récords en la clasificación: %d
+Aún no hay récords
+Ganada
+Perdida
+Empate
+Jugadas %d: %d ganadas, %d perdidas, %d empates. Contra el muñeco de entrenamiento: %d.
+Aún sin jugar.
+Cartas de criatura ganadas: %d de %d.
+Cartas de criatura ganadas: %d.
+%s contra %s, %d turnos
+el muñeco de entrenamiento
+Texas Hold'em por fichas, nunca por oro: contra 1 a 4 jugadores PNJ, o en la mesa de tu grupo.
+Fichas %d (lo máximo que tuviste: %d). %d manos ganadas de %d.
+Contra la casa goblin, por fichas, nunca por oro.
+Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
+Tuya: %d rondas, %s
+%s: %d rondas, %s
+Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medida que llegan.
+%s: %s, %.1f lb
+un pez
+A lo abre. Practica contra el muñeco de entrenamiento o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.
+A lo abre. Juega contra jugadores PNJ o abre una mesa para tu grupo.
+A lo abre. La casa siempre reparte.
+El juego de vuelo empieza durante un vuelo. Las mejores partidas de tu hermandad llegan mientras vuelan.
+Tu mejor captura de cada tipo va a tu hermandad, y las suyas llegan a ti. La página Peces tiene el resto.
+HUD %s, oído por %s, %s
+En tu grupo: no se ha oído ningún HUD
+En tu grupo. Su HUD no se ha oído: puede que no lo tenga, o que sus mensajes aún no te lleguen.
+Su HUD: versión %s.
+Oído por última vez %s, por %s.
+En tu grupo.
+Juega: %s.
+Aún no se conocen sus juegos.
+No se ha oído hace rato: puede que se haya desconectado.
+juegos
+jugadores
+Preguntar quién anda cerca
+Se pide a cada HUD de tu grupo, tu hermandad y cerca de ti que responda
+Quién lo juega
+Aún no se ha oído a nadie.
+A pide a cada HUD que pueda oírte que responda: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat, y el jugador se une a esta lista.
+Un HUD también se oye cuando saluda: cuando su jugador se une a tu grupo, o entra al juego mientras estás conectado.
+A pide a su HUD que responda. La respuesta aparece en el chat, con el camino por el que volvió.
+La conexión con los HUD de otros jugadores está desactivada: actívala en las opciones para ver aquí a otros jugadores.
+Jugadores con el HUD oídos: %d (%d hace poco).  Estás en %s.
+un grupo y una hermandad
+un grupo
+una hermandad
+ningún grupo ni hermandad
+Jugar
+Preguntar
+Llamar
+Aquí no hay nada que mostrar.
 Novedades
 Bestiario
 Fauna
@@ -2041,6 +2106,7 @@ Pieles
 Tela
 Objetos
 Dinero
+Juegos
 al alcance de tu habilidad
 recogido por ti
 De oídas significa lo que cuentan los recolectores del viejo mundo. La guía lo corrige con lo que recoges tú.
@@ -2624,7 +2690,6 @@ Confirmar: %s
 Cuántas
 Tipo de operación
 Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
-Jugar
 Casas
 Ejercer el put
 Cerrar la lección

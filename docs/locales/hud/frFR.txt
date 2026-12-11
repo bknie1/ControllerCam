@@ -2031,6 +2031,71 @@ Avant : %s
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
 Rien pour l'instant. Chaque créature, lieu et trouvaille que le Guide de terrain consigne s'affichera ici, le plus récent en premier, ainsi que chaque nouvelle chose qu'il apprend à leur sujet.
+Jeu de vol
+Tableau de pêche de la guilde
+ton groupe
+ton raid
+ta guilde
+un chuchotement
+à proximité
+Pas encore joué
+%d gagnées, %d perdues
+Contre des joueurs PNJ ou ton groupe
+Jetons %d, %d mains gagnées sur %d
+Ton record : %d manches
+Records au tableau : %d
+Pas encore de records
+Gagnée
+Perdue
+Égalité
+%d jouées : %d gagnées, %d perdues, %d égalités. Contre le mannequin d'entraînement : %d.
+Pas encore joué.
+Cartes de créature obtenues : %d sur %d.
+Cartes de créature obtenues : %d.
+%s contre %s, %d tours
+le mannequin d'entraînement
+Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
+Jetons %d (le plus que tu as eu : %d). %d mains gagnées sur %d.
+Contre la maison gobeline, pour des jetons, jamais pour de l'or.
+Pas encore de parties. Le jeu de vol se joue pendant un vol.
+Les tiennes : %d manches, %s
+%s : %d manches, %s
+Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
+%s : %s, %.1f lb
+un poisson
+A l'ouvre. Entraîne-toi contre le mannequin d'entraînement ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
+A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
+A l'ouvre. La maison distribue toujours.
+Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
+Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
+HUD %s, entendu par %s, %s
+Dans ton groupe : aucun HUD entendu
+Dans ton groupe. Son HUD n'a pas été entendu : il ne l'a peut-être pas, ou ses messages ne t'arrivent pas encore.
+Son HUD : version %s.
+Entendu pour la dernière fois %s, par %s.
+Dans ton groupe.
+Joue à : %s.
+Aucun jeu connu pour l'instant.
+Pas entendu depuis un moment : il s'est peut-être déconnecté.
+jeux
+joueurs
+Demander qui est là
+Chaque HUD de ton groupe, de ta guilde et à proximité est invité à répondre
+Qui y joue
+Personne d'entendu pour l'instant.
+A demande à chaque HUD qui peut t'entendre de répondre : ton groupe, ta guilde et les joueurs à proximité. Chaque réponse s'affiche dans le chat, et le joueur rejoint cette liste.
+Un HUD est aussi entendu quand il dit bonjour : quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
+A demande à son HUD de répondre. La réponse s'affiche dans le chat, avec le chemin par lequel elle est revenue.
+La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
+Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
+un groupe et une guilde
+un groupe
+une guilde
+aucun groupe ni guilde
+Jouer
+Demander
+Appeler
+Rien à afficher ici.
 Récent
 Bestiaire
 Faune
@@ -2041,6 +2106,7 @@ Peaux
 Étoffe
 Objets
 Argent
+Jeux
 à la portée de votre compétence
 pris par vous
 Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
@@ -2624,7 +2690,6 @@ Confirmer : %s
 Combien
 Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
-Jouer
 Maisons
 Exercer le put
 Clôturer la leçon
