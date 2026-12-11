@@ -47,6 +47,7 @@ U.PLAY = { large = { 100, 136 }, small = { 82, 112 } }
 
 U.DEAL = 0.22                            -- seconds a card takes to come down
 U.DEAL_DROP = 16                         -- from how far above
+U.FLY = 0.32                             -- seconds a card played takes to fly in from its side (c.from)
 U.DEAL_STEP = 0.06                       -- one card after another
 U.FLIP = 0.3                             -- the flash of a card turned over
 U.BANNER_IN, U.BANNER_HOLD, U.BANNER_OUT = 0.2, 2.2, 0.6
@@ -309,6 +310,8 @@ function U.Fit(frame)
     local E = U.EDGE
     local room = { E, E, sw - E, sh - E }               -- (left, bottom, right, top: where the window may go)
     local cl, cb, cr, ct = U.ChatRect()
+    if frame.full then cl = nil end                     -- (a game that takes the whole screen: Tinderbox)
+    local most = frame.full and { w = sw, h = sh } or U.MAX
     if cl then                                          -- (beside the chat, or above or below it: the most room)
         local best, most = nil, 0
         for _, r in ipairs({ { cr + E, E, sw - E, sh - E }, { E, E, cl - E, sh - E },
@@ -319,8 +322,8 @@ function U.Fit(frame)
         end
         room = best or room                             -- (no room beside it: over it)
     end
-    local w = math.floor(math.max(U.MIN.w, math.min(U.MAX.w, room[3] - room[1])))
-    local h = math.floor(math.max(U.MIN.h, math.min(U.MAX.h, room[4] - room[2])))
+    local w = math.floor(math.max(U.MIN.w, math.min(most.w, room[3] - room[1])))
+    local h = math.floor(math.max(U.MIN.h, math.min(most.h, room[4] - room[2])))
     frame:ClearAllPoints()
     frame:SetPoint("CENTER", UIParent, "BOTTOMLEFT", math.floor((room[1] + room[3]) / 2),
         math.floor((room[2] + room[4]) / 2))
@@ -445,22 +448,22 @@ function U.PlayCard(parent, size)
     return K.NewPlayCard(parent, s[1], s[2])
 end
 
-local function Apply(c, drop)
+local function Apply(c, drop, dx)
     local b = c.base
     if not b then return end
     c:ClearAllPoints()
-    c:SetPoint(b[1], b[2], b[3], b[4], b[5] + (c.lift or 0) + (drop or 0))
+    c:SetPoint(b[1], b[2], b[3], b[4] + (dx or 0), b[5] + (c.lift or 0) + (drop or 0))
 end
 
 function U.Place(c, point, rel, relPoint, x, y)
     c.base = { point, rel, relPoint, x, y }
-    Apply(c, c.move and c.move.drop or 0)
+    Apply(c, c.move and c.move.drop or 0, c.move and c.move.dx or 0)
 end
 
 function U.Lift(c, dy)
     if c.lift == dy then return end
     c.lift = dy
-    Apply(c, c.move and c.move.drop or 0)
+    Apply(c, c.move and c.move.drop or 0, c.move and c.move.dx or 0)
 end
 
 function U.Dim(c, alpha)
@@ -484,10 +487,12 @@ local function Moved(c, ident, delay)
     c.was = ident
     local frame = c.table
     if not (frame and frame:IsShown()) then return end
-    if ident and not was then
-        c.move = { kind = "deal", t = -(delay or 0), drop = U.DEAL_DROP }
+    if ident and not was then                          -- (dealt: down from above; or, c.from, flown in from there)
+        local from = c.from or { 0, U.DEAL_DROP }
+        c.move = { kind = "deal", t = -(delay or 0), drop = from[2], dx = from[1], from = from,
+                   time = c.from and U.FLY or U.DEAL }
         c:SetAlpha(0)
-        Apply(c, U.DEAL_DROP)
+        Apply(c, from[2], from[1])
         frame.moving[c] = true
         U.Sound("deal")
     elseif was == "back" and ident and ident ~= "back" then
@@ -521,11 +526,11 @@ function U.Step(frame, dt)
         else
             m.t = m.t + dt
             if m.kind == "deal" then
-                local p = math.max(0, math.min(1, m.t / U.DEAL))
+                local p = math.max(0, math.min(1, m.t / (m.time or U.DEAL)))
                 local ease = 1 - (1 - p) * (1 - p)
-                m.drop = U.DEAL_DROP * (1 - ease)
-                c:SetAlpha((c.rest or 1) * ease)
-                Apply(c, m.drop)
+                m.drop, m.dx = m.from[2] * (1 - ease), m.from[1] * (1 - ease)
+                c:SetAlpha((c.rest or 1) * math.min(1, ease * 1.5))
+                Apply(c, m.drop, m.dx)
                 if p >= 1 then c.move = nil; frame.moving[c] = nil end
             elseif m.kind == "flip" then
                 local p = math.max(0, math.min(1, m.t / U.FLIP))
@@ -560,7 +565,7 @@ function U.Settle(frame)
         c.move = nil
         if c.flash then c.flash:Hide() end
         c:SetAlpha(c.rest or 1)
-        Apply(c, 0)
+        Apply(c, 0, 0)
     end
     frame.moving = {}
 end

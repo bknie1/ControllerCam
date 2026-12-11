@@ -1431,15 +1431,21 @@ Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
 Gerichtet: heilt %d
 Gerichtet: +%d Energie, ziehe %d
 Gerichtet: %d Angriff; sie verlieren %d Energie im nächsten Zug
+Erdtotem
+Feuertotem
+Wassertotem
+Lufttotem
 Siegel
 Aspekt
 Gestalt
+Waffe
 Rüstung
 Aura
 Falle
 Gift
 Dauerhaft
 Finisher: verbraucht deine Combopunkte
+Schock: einer pro Zug
 Heilig
 Schatten
 Feuer
@@ -1453,6 +1459,7 @@ Dein Begleiter schlägt jetzt zu, doppelt
 Dein Begleiter schlägt jetzt zu, %d mehr
 Wirf einen Würfel: %d Angriff und die Augenzahl
 Wirf %d Würfel: ihre Summe als Angriff
+%d Angriff, +%d für jedes deiner Totems
 %d Angriff, durch %d ihres Blocks hindurch
 %d Angriff, der durch jeden Block geht
 %d Angriff; nur als erste Karte deines Zuges
@@ -1461,6 +1468,10 @@ Wirf %d Würfel: ihre Summe als Angriff
 %d Angriff, %d mehr nach einer anderen Angriffskarte in diesem Zug
 %d Angriff, %d mehr für jeden anderen Murloc, der in diesem Zug davor gespielt wurde
 %d Angriff
+Mit einem Erdtotem: %d mehr
+Mit einem Feuertotem: %d mehr
+Mit einem Wassertotem: %d mehr
+Mit einem Lufttotem: %d mehr
 +1 Combopunkt
 +%d Combopunkte
 Gift %d, +%d je Combopunkt, für %d Züge
@@ -1490,7 +1501,12 @@ Ihr nächster Angriff bewirkt nichts
 %d Block, und ihr nächster Angriff macht %d weniger
 %d Block
 Ihr nächster Angriff macht %d weniger
+Heilt %d, +%d für jedes deiner Totems
 Heilt %d
+Deine Totems verlassen das Spiel: je %d Heilung und %d Energie
+Deine Totems kosten %d weniger
+Deine Totems wirken jeden Zug %d stärker
+Der nächste Zauber auf dich verfehlt, jeden Zug
 Deine Angriffe machen %d mehr
 Deine Blockkarten geben %d mehr
 Heilt %d zu Beginn deines Zuges
@@ -1579,12 +1595,14 @@ Ins Deck
 Aus dem Deck
 %s spielen
 Zug beenden
+Noch Karten spielbar: erneut drücken
 %s nehmen
 Noch einmal
 Partie beginnen
 Übung aufgeben
-Übung verlassen
 Aufgeben und gehen
+Erneut drücken zum Aufgeben
+Übung verlassen
 Tinderbox
 %d s
 Deine Wahl
@@ -1595,6 +1613,7 @@ Nicht genug Energie für diese Karte.
 Nur als erste Karte deines Zuges.
 Nur aus Verstohlenheit.
 Keine Combopunkte zum Verbrauchen.
+Ein Schock pro Zug.
 Deine Festung ist für diese Karte zu schwach.
 Schon drei dauerhafte Karten im Spiel.
 Keine weiteren Kopien: 4 einer gewöhnlichen Karte, 2 einer seltenen, 1 einer Karte für einmal pro Partie.
@@ -1646,6 +1665,9 @@ Angriffe aus der Verstohlenheit +%d
 Angriffe +%d Block
 Zauber +%d
 Schatten +%d
+Totems -%d Energie
+Totems +%d
+jeden Zug verfehlt ein Zauber
 Heilig kostet +%d
 Begleiter +%d
 vergiftet %d
@@ -1664,6 +1686,8 @@ in %s
 %d Combo verbraucht
 %s ausgelöst
 %s entfernt
+Totem: +%d
+%d Totems zurück
 Falle gestellt
 Gift %d für %d Züge
 zieht %d
@@ -1678,6 +1702,7 @@ vergiftet
 -%d Dornen
 Block verfällt (%d)
 Gift -%d
+vier Totems: +%d Energie
 Eine Falle, verdeckt
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.

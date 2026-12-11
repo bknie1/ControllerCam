@@ -1431,15 +1431,21 @@ Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
 Giudicato: cura %d
 Giudicato: +%d di energia, pesca %d
 Giudicato: %d di attacco; perde %d di energia nel prossimo turno
+Totem della Terra
+Totem del Fuoco
+Totem dell’Acqua
+Totem dell’Aria
 Sigillo
 Aspetto
 Forma
+Arma
 Armatura
 Aura
 Trappola
 Veleno
 Duratura
 Finale: consuma i tuoi punti combo
+Shock: uno per turno
 Sacro
 Ombra
 Fuoco
@@ -1453,6 +1459,7 @@ Il tuo famiglio colpisce ora, doppio
 Il tuo famiglio colpisce ora, %d in più
 Tira un dado: %d di attacco più il risultato
 Tira %d dadi: il loro totale in attacco
+%d attacco, +%d per ogni tuo totem
 %d di attacco, attraverso %d del suo blocco
 %d di attacco che passa attraverso tutto il blocco
 %d di attacco; solo come prima carta del tuo turno
@@ -1461,6 +1468,10 @@ Tira %d dadi: il loro totale in attacco
 %d di attacco, %d in più dopo un'altra carta d'attacco in questo turno
 %d di attacco, %d in più per ogni altro murloc giocato prima in questo turno
 %d di attacco
+Con un totem della Terra: %d in più
+Con un totem del Fuoco: %d in più
+Con un totem dell’Acqua: %d in più
+Con un totem dell’Aria: %d in più
 +1 punto combo
 +%d punti combo
 Veleno %d, +%d per punto combo, per %d turni
@@ -1490,7 +1501,12 @@ Il suo prossimo attacco non fa nulla
 %d di blocco, e il suo prossimo attacco fa %d in meno
 %d di blocco
 Il suo prossimo attacco fa %d in meno
+Cura %d, +%d per ogni tuo totem
 Cura %d
+I tuoi totem lasciano il gioco: cura %d e %d energia per ciascuno
+I tuoi totem costano %d in meno
+I tuoi totem fanno %d in più ogni turno
+Il prossimo incantesimo su di te fallisce, ogni turno
 I tuoi attacchi fanno %d in più
 Le tue carte di blocco danno %d in più
 Cura %d all'inizio del tuo turno
@@ -1579,12 +1595,14 @@ Metti nel mazzo
 Togli dal mazzo
 Gioca %s
 Termina il turno
+Carte ancora giocabili: premi di nuovo
 Prendi %s
 Gioca di nuovo
 Inizia la partita
 Abbandona l'allenamento
-Lascia l'allenamento
 Arrenditi ed esci
+Premi di nuovo per arrenderti
+Lascia l'allenamento
 Tinderbox
 %d s
 Scegli tu
@@ -1595,6 +1613,7 @@ Energia insufficiente per questa carta.
 Solo come prima carta del tuo turno.
 Solo da Furtività.
 Nessun punto combo da consumare.
+Uno shock per turno.
 La tua roccaforte è troppo bassa per questa carta.
 Già tre carte durature in gioco.
 Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volta per partita.
@@ -1646,6 +1665,9 @@ attacchi da Furtività +%d
 attacchi +%d di blocco
 incantesimi +%d
 Ombra +%d
+totem -%d energia
+totem +%d
+un incantesimo fallisce ogni turno
 Sacro costa +%d
 famiglio +%d
 avvelena %d
@@ -1664,6 +1686,8 @@ in %s
 ha consumato %d combo
 ha fatto scattare %s
 ha rimosso %s
+totem: +%d
+%d totem ripresi
 trappola piazzata
 veleno %d per %d turni
 pesca %d
@@ -1678,6 +1702,7 @@ avvelenato
 -%d spine
 il blocco svanisce (%d)
 veleno -%d
+quattro totem: +%d energia
 Una trappola, coperta
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.

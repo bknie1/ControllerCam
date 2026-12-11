@@ -70,8 +70,8 @@ D.CARDS = {
     shield       = { cost = 1, block = 7, exhaust = true, spell = 17, name = "Power Word: Shield",
                      icon = ICONS .. "Spell_Holy_PowerWordShield" },
     renew        = { cost = 1, banner = true, lasts = 3, heal = 3, spell = 139, name = "Renew", icon = ICONS .. "Spell_Holy_Renew" },
-    bolt         = { cost = 1, attack = 6, magic = true, spell = 403, name = "Lightning Bolt", icon = ICONS .. "Spell_Nature_Lightning" },
-    stoneskin    = { cost = 1, banner = true, lasts = 5, harden = 2, spell = 8071, name = "Stoneskin Totem",
+    bolt         = { cost = 1, attack = 6, magic = true, element = "air", elementUp = 1, spell = 403, name = "Lightning Bolt", icon = ICONS .. "Spell_Nature_Lightning" },
+    stoneskin    = { cost = 1, banner = true, lasts = 5, totem = "earth", harden = 2, spell = 8071, name = "Stoneskin Totem",
                      icon = ICONS .. "Spell_Nature_StoneSkinTotem" },
     fireball     = { cost = 2, attack = 12, magic = true, school = "fire", spell = 133, name = "Fireball", icon = ICONS .. "Spell_Fire_FlameBolt" },
     frostnova    = { cost = 1, block = 4, chill = 3, school = "frost", spell = 122, name = "Frost Nova", icon = ICONS .. "Spell_Frost_FrostNova" },
@@ -273,6 +273,45 @@ D.CARDS = {
     spiritbond     = { cost = 4, banner = true, heal = 2, petSharpen = 1, spell = 19578, name = "Spirit Bond", icon = ICONS .. "Ability_Druid_DemoralizingRoar" },
     bestialwrath   = { cost = 4, command = 0, commandX = 2, exhaust = true, spell = 19574, name = "Bestial Wrath", icon = ICONS .. "Ability_Druid_FerociousBite" },
     volley         = { cost = 5, attack = 5, multi = 3, pierce = 2, spell = 1510, name = "Volley", icon = ICONS .. "Ability_MarkedForDeath" },
+    -- the Shaman's forty (Lightning Bolt and Stoneskin Totem above): totems, one of each element in play; shocks, one a turn
+    ghostwolf        = { cost = 0, evade = 1, spell = 2645, name = "Ghost Wolf", icon = ICONS .. "Spell_Nature_SpiritWolf" },
+    naturesswift     = { cost = 0, focus = true, exhaust = true, spell = 16188, name = "Nature's Swiftness", icon = ICONS .. "Spell_Nature_RavenForm" },
+    totemicrecall    = { cost = 0, recall = true, recallMend = 2, recallEnergy = 1, name = "Totemic Recall", icon = ICONS .. "Spell_Nature_AstralRecal" },
+    earthbind        = { cost = 0, banner = true, lasts = 5, totem = "earth", chill = 2, spell = 2484, name = "Earthbind Totem", icon = ICONS .. "Spell_Nature_StrengthOfEarthTotem02" },
+    sentry           = { cost = 0, banner = true, lasts = 5, totem = "air", draw = 1, spell = 6495, name = "Sentry Totem", icon = ICONS .. "Spell_Nature_RemoveCurse" },
+    searing          = { cost = 1, banner = true, lasts = 5, totem = "fire", each = 2, magic = true, spell = 3599, name = "Searing Totem", icon = ICONS .. "Spell_Fire_SearingTotem" },
+    healingstream    = { cost = 1, banner = true, lasts = 5, totem = "water", heal = 2, spell = 5394, name = "Healing Stream Totem", icon = ICONS .. "INV_Spear_04" },
+    earthshock       = { cost = 1, attack = 3, magic = true, shock = true, element = "earth", elementUp = 2, spell = 8042, name = "Earth Shock", icon = ICONS .. "Spell_Nature_EarthShock" },
+    flameshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "fire", elementUp = 2, venom = 2, turns = 2, spell = 8050, name = "Flame Shock", icon = ICONS .. "Spell_Fire_FlameShock" },
+    frostshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "water", elementUp = 2, chill = 2, spell = 8056, name = "Frost Shock", icon = ICONS .. "Spell_Frost_FrostShock" },
+    lightningshield  = { cost = 1, banner = true, lasts = 3, thorns = 2, spell = 324, name = "Lightning Shield", icon = ICONS .. "Spell_Nature_LightningShield" },
+    rockbiter        = { cost = 1, banner = true, aura = true, weapon = true, sharpen = 1, spell = 8017, name = "Rockbiter Weapon", icon = ICONS .. "Spell_Nature_RockBiter" },
+    lesserwave       = { cost = 1, mend = 5, spell = 8004, name = "Lesser Healing Wave", icon = ICONS .. "Spell_Nature_HealingWaveLesser" },
+    grounding        = { cost = 1, banner = true, lasts = 5, totem = "air", counterEach = 1, spell = 8177, name = "Grounding Totem", icon = ICONS .. "Spell_Nature_GroundingTotem" },
+    stoneclaw        = { cost = 1, banner = true, lasts = 5, totem = "earth", ward = 3, spell = 5730, name = "Stoneclaw Totem", icon = ICONS .. "Spell_Nature_StoneClawTotem" },
+    elementalmastery = { cost = 1, focus = true, fury = 4, exhaust = true, spell = 16166, name = "Elemental Mastery", icon = ICONS .. "Spell_Nature_WispHeal" },
+    frostbrand       = { cost = 2, banner = true, aura = true, weapon = true, chillOn = 1, spell = 8033, name = "Frostbrand Weapon", icon = ICONS .. "Spell_Frost_FrostBrand" },
+    flametongue      = { cost = 2, banner = true, aura = true, weapon = true, magicUp = 2, spell = 8024, name = "Flametongue Weapon", icon = ICONS .. "Spell_Fire_FlameTounge" },
+    windfuryweapon   = { cost = 2, banner = true, aura = true, weapon = true, flurry = 1, spell = 8232, name = "Windfury Weapon", icon = ICONS .. "Spell_Nature_Cyclone" },
+    healingwave      = { cost = 2, mend = 9, spell = 331, name = "Healing Wave", icon = ICONS .. "Spell_Nature_MagicImmunity" },
+    chainlightning   = { cost = 2, attack = 3, magic = true, perTotem = 2, spell = 421, name = "Chain Lightning", icon = ICONS .. "Spell_Nature_ChainLightning" },
+    chainheal        = { cost = 2, mend = 3, perTotemMend = 2, spell = 1064, name = "Chain Heal", icon = ICONS .. "Spell_Nature_HealingWaveGreater" },
+    firenova         = { cost = 2, attack = 6, magic = true, element = "fire", elementUp = 3, spell = 1535, name = "Fire Nova Totem", icon = ICONS .. "Spell_Fire_SealOfFire" },
+    magma            = { cost = 2, banner = true, lasts = 5, totem = "fire", each = 3, magic = true, spell = 8190, name = "Magma Totem", icon = ICONS .. "Spell_Fire_SelfDestruct" },
+    windfurytotem    = { cost = 2, banner = true, lasts = 5, totem = "air", flurry = 1, spell = 8512, name = "Windfury Totem", icon = ICONS .. "Spell_Nature_Windfury" },
+    purge            = { cost = 2, attack = 2, magic = true, strip = true, spell = 370, name = "Purge", icon = ICONS .. "Spell_Nature_Purge" },
+    strengthearth    = { cost = 2, banner = true, lasts = 5, totem = "earth", sharpen = 1, spell = 8075, name = "Strength of Earth Totem", icon = ICONS .. "Spell_Nature_EarthBindTotem" },
+    manaspring       = { cost = 3, banner = true, lasts = 5, totem = "water", mana = 1, spell = 5675, name = "Mana Spring Totem", icon = ICONS .. "Spell_Nature_ManaRegenTotem" },
+    totemicfocus     = { cost = 3, banner = true, totemCheap = 1, spell = 16173, name = "Totemic Focus", icon = ICONS .. "Spell_Nature_MoonGlow" },
+    totemicmastery   = { cost = 3, banner = true, totemUp = 1, spell = 16189, name = "Totemic Mastery", icon = ICONS .. "Spell_Nature_NullWard" },
+    reincarnation    = { cost = 3, saves = true, exhaust = true, spell = 20608, name = "Reincarnation", icon = ICONS .. "Spell_Nature_Reincarnation" },
+    stormstrike      = { cost = 3, attack = 7, mark = 2, spell = 17364, name = "Stormstrike", icon = ICONS .. "Spell_Holy_SealOfMight" },
+    ancestralspirit  = { cost = 3, raise = true, mend = 4, spell = 2008, name = "Ancestral Spirit", icon = ICONS .. "Spell_Nature_Regenerate" },
+    graceofair       = { cost = 3, banner = true, lasts = 5, totem = "air", evadeEach = 1, spell = 8835, name = "Grace of Air Totem", icon = ICONS .. "Spell_Nature_InvisibilityTotem" },
+    bloodlust        = { cost = 4, rapid = 3, mark = 2, exhaust = true, spell = 6742, name = "Bloodlust", icon = ICONS .. "Spell_Nature_BloodLust" },
+    earthelemental   = { cost = 4, banner = true, totem = "earth", lasts = 3, ward = 6, thorns = 2, name = "Earth Elemental Totem", icon = ICONS .. "Spell_Nature_StoneClawTotem" },
+    manatide         = { cost = 4, banner = true, totem = "water", lasts = 3, mana = 2, spell = 16190, name = "Mana Tide Totem", icon = ICONS .. "Spell_Frost_SummonWaterElemental" },
+    fireelemental    = { cost = 5, banner = true, totem = "fire", lasts = 3, each = 6, magic = true, name = "Fire Elemental Totem", icon = ICONS .. "Spell_Fire_Volcano" },
     -- the Paladin's forty (docs/tinderbox/cards.md): Seals and Judgement, Auras, Blessings, and the Divine cards
     seal         = { cost = 1, banner = true, seal = true, sharpen = 1, judged = { attack = 7 }, spell = 21084, name = "Seal of Righteousness", icon = ICONS .. "Ability_ThunderBolt" },
     crusader     = { cost = 1, banner = true, seal = true, cheap = 1, judged = { attack = 3, crusade = 2 }, spell = 21082, name = "Seal of the Crusader", icon = ICONS .. "Spell_Holy_HolySmite" },
@@ -419,6 +458,13 @@ D.ROAD = {
                "tranq", "frosttrap", "scattershot", "aspectcheetah", "mongoose", "deterrence", "intimidation", "viper",
                "petcat", "counterattack", "entrapment", "aspectwild", "trueshot", "feigndeath", "bestialwrath",
                "spiritbond", "wyvern", "volley" },
+    SHAMAN = { "bolt", "stoneskin", "searing", "healingstream", "earthshock", "ghostwolf", "lightningshield",
+               "rockbiter", "frostshock", "sentry", "lesserwave", "flameshock", "earthbind", "grounding",
+               "stoneclaw", "purge", "healingwave", "strengthearth", "magma", "frostbrand", "totemicrecall",
+               "chainlightning", "windfurytotem", "flametongue", "naturesswift", "ancestralspirit", "chainheal",
+               "manaspring", "firenova", "elementalmastery", "totemicfocus", "windfuryweapon", "reincarnation",
+               "graceofair", "stormstrike", "totemicmastery", "manatide", "bloodlust", "earthelemental",
+               "fireelemental" },
     PALADIN = { "seal", "judgement", "divineshield", "flash", "devotion", "hoj", "divineprot", "crusader",
                 "holyshock", "purify", "retribution", "sacrifice", "seallight", "fury", "holylight", "might",
                 "turnundead", "salvation", "concentration", "reckoning", "sealwisdom", "blessinglight", "freedom",
@@ -599,11 +645,14 @@ function D.Text(key)
     if not c then return "" end
     local parts = {}
     local function Add(s) parts[#parts + 1] = s end
+    local TOTEM = { earth = L["Earth Totem"], fire = L["Fire Totem"], water = L["Water Totem"], air = L["Air Totem"] }
     if c.seal then Add(L["Seal"]) elseif c.aspect then Add(L["Aspect"]) elseif c.form then Add(L["Form"])
+    elseif c.totem then Add(TOTEM[c.totem]) elseif c.weapon then Add(L["Weapon"])
     elseif c.armor then Add(L["Armor"]) elseif c.aura then Add(L["Aura"])
     elseif c.pet then Add(L["Pet"]) elseif c.trap then Add(L["Trap"]) elseif c.coat then Add(L["Poison"])
     elseif c.banner then Add(L["Lasting"]) end
     if c.finisher then Add(L["Finisher: spends your combo points"]) end
+    if c.shock then Add(L["Shock: one a turn"]) end
     if c.holy then Add(L["Holy"]) elseif c.shadow then Add(L["Shadow"])
     elseif c.school == "fire" then Add(L["Fire"]) elseif c.school == "frost" then Add(L["Frost"])
     elseif c.school == "arcane" then Add(L["Arcane"]) elseif c.magic then Add(L["Spell"]) end
@@ -615,6 +664,7 @@ function D.Text(key)
     elseif c.roll then
         Add(c.roll == 1 and L["Roll a die: %d attack and what it shows"]:format(c.attack or 0)
             or L["Roll %d dice: their total in attack"]:format(c.roll))
+    elseif c.perTotem then Add(L["%d attack, +%d for each of your totems"]:format(c.attack, c.perTotem))
     elseif c.pierce then Add(L["%d attack, through %d of their block"]:format(c.attack, c.pierce))
     elseif c.burn then Add(L["%d attack that goes through all block"]:format(c.attack))
     elseif c.opener then Add(L["%d attack; only as the first card of your turn"]:format(c.attack))
@@ -623,6 +673,11 @@ function D.Text(key)
     elseif c.pack then Add(L["%d attack, %d more after another attack card this turn"]:format(c.attack, c.pack))
     elseif c.kin then Add(L["%d attack, %d more for each other Murloc played before it this turn"]:format(c.attack, c.kin))
     elseif c.attack and c.attack > 0 then Add(L["%d attack"]:format(c.attack)) end
+    if c.element and c.elementUp then
+        local with = { earth = L["With an Earth totem out: %d more"], fire = L["With a Fire totem out: %d more"],
+                       water = L["With a Water totem out: %d more"], air = L["With an Air totem out: %d more"] }
+        Add(with[c.element]:format(c.elementUp))
+    end
     if c.cp then Add(c.cp == 1 and L["+1 combo point"] or L["+%d combo points"]:format(c.cp)) end
     if c.pointVenom then
         Add(L["Poison %d, +%d for each combo point, for %d turns"]:format(c.venom or 0, c.pointVenom, c.turns or 1))
@@ -662,7 +717,14 @@ function D.Text(key)
     elseif c.chill and c.block then Add(L["%d block, and their next attack does %d less"]:format(c.block, c.chill))
     elseif c.block then Add(L["%d block"]:format(c.block))
     elseif c.chill then Add(L["Their next attack does %d less"]:format(c.chill)) end
-    if c.mend then Add(L["Mend %d"]:format(c.mend)) end
+    if c.perTotemMend then Add(L["Mend %d, +%d for each of your totems"]:format(c.mend or 0, c.perTotemMend))
+    elseif c.mend then Add(L["Mend %d"]:format(c.mend)) end
+    if c.recall then
+        Add(L["Your totems leave play: mend %d and %d energy for each"]:format(c.recallMend or 0, c.recallEnergy or 0))
+    end
+    if c.totemCheap then Add(L["Your totems cost %d less"]:format(c.totemCheap)) end
+    if c.totemUp then Add(L["Your totems do %d more each turn"]:format(c.totemUp)) end
+    if c.counterEach then Add(L["The next spell on you misses, each turn"]) end
     if c.sharpen then Add(L["Your attacks do %d more"]:format(c.sharpen)) end
     if c.harden then Add(L["Your block cards give %d more"]:format(c.harden)) end
     if c.heal then Add(L["Mend %d at your turn's start"]:format(c.heal)) end

@@ -1431,15 +1431,21 @@ Juzgado: %d de ataque; tus ataques hacen %d más este turno
 Juzgado: cura %d
 Juzgado: +%d de energía, roba %d
 Juzgado: %d de ataque; pierde %d de energía el próximo turno
+Tótem de tierra
+Tótem de fuego
+Tótem de agua
+Tótem de aire
 Sello
 Aspecto
 Forma
+Arma
 Armadura
 Aura
 Trampa
 Veneno
 Duradera
 Remate: gasta tus puntos de combo
+Choque: uno por turno
 Sagrado
 Sombras
 Fuego
@@ -1453,6 +1459,7 @@ Tu mascota ataca ahora, el doble
 Tu mascota ataca ahora, %d más
 Tira un dado: %d de ataque más lo que salga
 Tira %d dados: su suma en ataque
+%d de ataque, +%d por cada uno de tus tótems
 %d de ataque, atravesando %d de su bloqueo
 %d de ataque que atraviesa todo el bloqueo
 %d de ataque; solo como primera carta de tu turno
@@ -1461,6 +1468,10 @@ Tira %d dados: su suma en ataque
 %d de ataque, %d más tras otra carta de ataque este turno
 %d de ataque, %d más por cada otro múrloc jugado antes este turno
 %d de ataque
+Con un tótem de tierra: %d más
+Con un tótem de fuego: %d más
+Con un tótem de agua: %d más
+Con un tótem de aire: %d más
 +1 punto de combo
 +%d puntos de combo
 Veneno %d, +%d por punto de combo, durante %d turnos
@@ -1490,7 +1501,12 @@ Su próximo ataque no hace nada
 %d de bloqueo, y su siguiente ataque hace %d menos
 %d de bloqueo
 Su próximo ataque hace %d menos
+Sana %d, +%d por cada uno de tus tótems
 Cura %d
+Tus tótems dejan el juego: sanas %d y ganas %d de energía por cada uno
+Tus tótems cuestan %d menos
+Tus tótems hacen %d más cada turno
+El siguiente hechizo contra ti falla, cada turno
 Tus ataques hacen %d más
 Tus cartas de bloqueo dan %d más
 Cura %d al empezar tu turno
@@ -1579,12 +1595,14 @@ Meter en el mazo
 Sacar del mazo
 Jugar %s
 Terminar el turno
+Aún puedes jugar cartas: pulsa otra vez
 Coger %s
 Jugar otra vez
 Empezar la partida
 Abandonar la práctica
-Dejar la práctica
 Rendirse y salir
+Pulsa otra vez para rendirte
+Dejar la práctica
 Tinderbox
 %d s
 Te toca elegir
@@ -1595,6 +1613,7 @@ No tienes energía suficiente para esta carta.
 Solo como primera carta de tu turno.
 Solo desde Sigilo.
 No hay puntos de combo que gastar.
+Un choque por turno.
 Tu fortaleza está demasiado baja para esta carta.
 Ya hay tres cartas duraderas en juego.
 No caben más copias: 4 de una carta común, 2 de una rara, 1 de una de una vez por partida.
@@ -1646,6 +1665,9 @@ ataques desde Sigilo +%d
 ataques +%d de bloqueo
 hechizos +%d
 Sombras +%d
+tótems -%d energía
+tótems +%d
+un hechizo falla cada turno
 Sagrado cuesta +%d
 mascota +%d
 envenena %d
@@ -1664,6 +1686,8 @@ en %s
 gastó %d de combo
 activó %s
 retiró %s
+tótem: +%d
+%d tótems de vuelta
 trampa puesta
 veneno %d durante %d turnos
 roba %d
@@ -1678,6 +1702,7 @@ envenenado
 -%d espinas
 el bloqueo se pierde (%d)
 veneno -%d
+cuatro tótems: +%d energía
 Una trampa, boca abajo
 Únete a un grupo para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.

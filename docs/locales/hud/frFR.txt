@@ -1431,15 +1431,21 @@ Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
 Jugé : soigne %d
 Jugé : +%d d'énergie, pioche %d
 Jugé : %d d'attaque ; il perd %d d'énergie au prochain tour
+Totem de terre
+Totem de feu
+Totem d’eau
+Totem d’air
 Sceau
 Aspect
 Forme
+Arme
 Armure
 Aura
 Piège
 Poison
 Durable
 Coup de grâce : dépense tes points de combo
+Horion : un par tour
 Sacré
 Ombre
 Feu
@@ -1453,6 +1459,7 @@ Ton familier frappe maintenant, double
 Ton familier frappe maintenant, %d de plus
 Lance un dé : %d d'attaque plus le résultat
 Lance %d dés : leur total en attaque
+%d d’attaque, +%d pour chacun de vos totems
 %d d'attaque, à travers %d de son blocage
 %d d'attaque qui traverse tout le blocage
 %d d'attaque ; seulement comme première carte de ton tour
@@ -1461,6 +1468,10 @@ Lance %d dés : leur total en attaque
 %d d'attaque, %d de plus après une autre carte d'attaque ce tour-ci
 %d d'attaque, %d de plus pour chaque autre murloc joué avant ce tour-ci
 %d d'attaque
+Avec un totem de terre : %d de plus
+Avec un totem de feu : %d de plus
+Avec un totem d’eau : %d de plus
+Avec un totem d’air : %d de plus
 +1 point de combo
 +%d points de combo
 Poison %d, +%d par point de combo, pendant %d tours
@@ -1490,7 +1501,12 @@ Sa prochaine attaque ne fait rien
 %d de blocage, et sa prochaine attaque fait %d de moins
 %d de blocage
 Sa prochaine attaque fait %d de moins
+Soigne %d, +%d pour chacun de vos totems
 Soigne %d
+Vos totems quittent le jeu : %d de soins et %d d’énergie pour chacun
+Vos totems coûtent %d de moins
+Vos totems font %d de plus à chaque tour
+Le prochain sort sur vous échoue, à chaque tour
 Tes attaques font %d de plus
 Tes cartes de blocage donnent %d de plus
 Soigne %d au début de ton tour
@@ -1579,12 +1595,14 @@ Mettre dans le deck
 Retirer du deck
 Jouer %s
 Finir ton tour
+Cartes encore jouables : appuyez encore
 Prendre %s
 Rejouer
 Commencer la partie
 Abandonner l'entraînement
-Quitter l'entraînement
 Abandonner et partir
+Appuyez encore pour abandonner
+Quitter l'entraînement
 Tinderbox
 %d s
 À toi de choisir
@@ -1595,6 +1613,7 @@ Pas assez d'énergie pour cette carte.
 Seulement comme première carte de ton tour.
 Seulement depuis le Camouflage.
 Aucun point de combo à dépenser.
+Un horion par tour.
 Ta forteresse est trop faible pour cette carte.
 Déjà trois cartes durables en jeu.
 Plus de copies : 4 d'une carte commune, 2 d'une rare, 1 d'une carte une fois par partie.
@@ -1646,6 +1665,9 @@ attaques camouflées +%d
 attaques +%d de blocage
 sorts +%d
 Ombre +%d
+totems -%d énergie
+totems +%d
+un sort échoue à chaque tour
 Sacré coûte +%d
 familier +%d
 empoisonne de %d
@@ -1664,6 +1686,8 @@ en %s
 a dépensé %d combo
 %s déclenché
 a retiré %s
+totem : +%d
+%d totems repris
 piège posé
 poison %d pendant %d tours
 pioche %d
@@ -1678,6 +1702,7 @@ empoisonné
 -%d épines
 le blocage disparaît (%d)
 poison -%d
+quatre totems : +%d énergie
 Un piège, face cachée
 Rejoins un groupe pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.

@@ -32,6 +32,9 @@ The rules below are the ones the code plays (`ControllerCam_HUD_Cards/Duel.lua`)
 
 So every attack gets an answer: the player it is aimed at always has a full turn to see it and meet it.
 
+Two presses are hard to take back, so the window asks first. Ending your turn while a card in your hand could
+still be played, and giving a match up, each need a second press of the same button within 4 seconds.
+
 ## Attacks: swings
 
 An attack card does not hit when you play it. It sends a **swing**, and the swing lands at the end of the other
@@ -86,6 +89,10 @@ Any other card in between breaks the chain.
 | Stealth | Prowl, Stealth or Vanish puts you in it. Ambush, Cheap Shot, Garrote, Sap, Premeditation, Ravage and Pounce can only be played from Stealth. It lasts across turns until you play an attack card or a hit gets through to you; cards that don't attack keep it |
 | Combo points | the Rogue's: builders (Sinister Strike, Backstab, Gouge, Ambush...) add them, 5 at most. They stay across turns until a finisher spends them all |
 | Finisher | the Rogue's Eviscerate, Slice and Dice, Rupture, Kidney Shot, Expose Armor: stronger for each combo point; can't be played with none |
+| Totem | the Shaman's: one of each element in play at once (Earth, Fire, Water, Air); a new one of an element replaces the old. They last 5 turns (the Elemental Totems 3), don't take one of the three Lasting places, and act at your turn's start. With a totem of all four elements out, you get 1 more energy each turn |
+| Shock | the Shaman's Earth, Flame and Frost Shock: one a turn; each does more while its element's totem is out |
+| Totemic Recall | takes every totem of yours out of play: mend 2 and 1 energy for each |
+| Weapon | the Shaman's Rockbiter, Frostbrand, Flametongue and Windfury Weapon: in the Aura place, one at a time |
 | Blade poison | the Rogue's Instant and Deadly Poison: Lasting; your attack cards' hits poison them for 2 turns (spells don't carry it) |
 | Pet | the Hunter's: one in play at a time; it swings at your turn's start. Kill Command-style cards (Intimidation, Bestial Wrath) make it swing now |
 | Trap | the Hunter's: set face down, one at a time. The other player sees only "a trap". It springs on their next attack card |

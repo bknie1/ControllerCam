@@ -1431,15 +1431,21 @@ Julgado: %d de ataque; seus ataques causam %d a mais neste turno
 Julgado: cura %d
 Julgado: +%d de energia, compre %d
 Julgado: %d de ataque; ele perde %d de energia no próximo turno
+Totem da Terra
+Totem do Fogo
+Totem da Água
+Totem do Ar
 Selo
 Aspecto
 Forma
+Arma
 Armadura
 Aura
 Armadilha
 Veneno
 Duradoura
 Finalizador: gasta seus pontos de combo
+Choque: um por turno
 Sagrado
 Sombra
 Fogo
@@ -1453,6 +1459,7 @@ Seu mascote ataca agora, em dobro
 Seu mascote ataca agora, %d a mais
 Role um dado: %d de ataque mais o resultado
 Role %d dados: a soma vira ataque
+%d de ataque, +%d para cada totem seu
 %d de ataque, atravessando %d do bloqueio dele
 %d de ataque que atravessa todo o bloqueio
 %d de ataque; só como primeira carta do seu turno
@@ -1461,6 +1468,10 @@ Role %d dados: a soma vira ataque
 %d de ataque, %d a mais depois de outra carta de ataque neste turno
 %d de ataque, %d a mais para cada outro murloc jogado antes neste turno
 %d de ataque
+Com um totem da Terra: %d a mais
+Com um totem do Fogo: %d a mais
+Com um totem da Água: %d a mais
+Com um totem do Ar: %d a mais
 +1 ponto de combo
 +%d pontos de combo
 Veneno %d, +%d por ponto de combo, por %d turnos
@@ -1490,7 +1501,12 @@ O próximo ataque dele não faz nada
 %d de bloqueio, e o próximo ataque dele causa %d a menos
 %d de bloqueio
 O próximo ataque dele causa %d a menos
+Cura %d, +%d para cada totem seu
 Cura %d
+Seus totens saem de jogo: cura %d e %d de energia para cada um
+Seus totens custam %d a menos
+Seus totens fazem %d a mais a cada turno
+O próximo feitiço em você erra, a cada turno
 Seus ataques causam %d a mais
 Suas cartas de bloqueio dão %d a mais
 Cura %d no começo do seu turno
@@ -1579,12 +1595,14 @@ Pôr no baralho
 Tirar do baralho
 Jogar %s
 Encerrar o turno
+Ainda há cartas para jogar: aperte de novo
 Pegar %s
 Jogar de novo
 Começar a partida
 Desistir do treino
-Sair do treino
 Desistir e sair
+Aperte de novo para desistir
+Sair do treino
 Tinderbox
 %d s
 Sua escolha
@@ -1595,6 +1613,7 @@ Energia insuficiente para esta carta.
 Só como primeira carta do seu turno.
 Só em Furtividade.
 Nenhum ponto de combo para gastar.
+Um choque por turno.
 Sua fortaleza está baixa demais para esta carta.
 Já há três cartas duradouras em jogo.
 Sem mais cópias: 4 de uma carta comum, 2 de uma rara, 1 de uma carta de uma vez por partida.
@@ -1646,6 +1665,9 @@ ataques em Furtividade +%d
 ataques +%d de bloqueio
 feitiços +%d
 Sombra +%d
+totens -%d energia
+totens +%d
+um feitiço erra a cada turno
 Sagrado custa +%d
 mascote +%d
 envenena %d
@@ -1664,6 +1686,8 @@ em %s
 gastou %d de combo
 ativou %s
 removeu %s
+totem: +%d
+%d totens de volta
 armadilha armada
 veneno %d por %d turnos
 compra %d
@@ -1678,6 +1702,7 @@ envenenado
 -%d espinhos
 o bloqueio some (%d)
 veneno -%d
+quatro totens: +%d energia
 Uma armadilha, virada para baixo
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.

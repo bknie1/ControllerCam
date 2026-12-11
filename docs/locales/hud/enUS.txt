@@ -1431,15 +1431,21 @@ Judged: %d attack; your attacks do %d more this turn
 Judged: mend %d
 Judged: +%d energy, draw %d
 Judged: %d attack; they lose %d energy next turn
+Earth Totem
+Fire Totem
+Water Totem
+Air Totem
 Seal
 Aspect
 Form
+Weapon
 Armor
 Aura
 Trap
 Poison
 Lasting
 Finisher: spends your combo points
+Shock: one a turn
 Holy
 Shadow
 Fire
@@ -1453,6 +1459,7 @@ Your pet swings now, double
 Your pet swings now, %d more
 Roll a die: %d attack and what it shows
 Roll %d dice: their total in attack
+%d attack, +%d for each of your totems
 %d attack, through %d of their block
 %d attack that goes through all block
 %d attack; only as the first card of your turn
@@ -1461,6 +1468,10 @@ Roll %d dice: their total in attack
 %d attack, %d more after another attack card this turn
 %d attack, %d more for each other Murloc played before it this turn
 %d attack
+With an Earth totem out: %d more
+With a Fire totem out: %d more
+With a Water totem out: %d more
+With an Air totem out: %d more
 +1 combo point
 +%d combo points
 Poison %d, +%d for each combo point, for %d turns
@@ -1490,7 +1501,12 @@ Their next attack does nothing
 %d block, and their next attack does %d less
 %d block
 Their next attack does %d less
+Mend %d, +%d for each of your totems
 Mend %d
+Your totems leave play: mend %d and %d energy for each
+Your totems cost %d less
+Your totems do %d more each turn
+The next spell on you misses, each turn
 Your attacks do %d more
 Your block cards give %d more
 Mend %d at your turn's start
@@ -1579,12 +1595,14 @@ Put in deck
 Take out of deck
 Play %s
 End your turn
+Cards left to play: press again
 Take %s
 Play again
 Start the match
 Give up the practice
-Leave the practice
 Give up and leave
+Press again to give up
+Leave the practice
 Tinderbox
 %d s
 Your pick
@@ -1595,6 +1613,7 @@ Not enough energy for this card.
 Only as the first card of your turn.
 Only from Stealth.
 No combo points to spend.
+One shock a turn.
 Your Stronghold is too low for this card.
 Three Lasting cards in play already.
 No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
@@ -1646,6 +1665,9 @@ Stealth attacks +%d
 attacks +%d block
 spells +%d
 Shadow +%d
+totems -%d energy
+totems +%d
+a spell misses each turn
 Holy costs +%d
 pet +%d
 poisons %d
@@ -1664,6 +1686,8 @@ in %s
 spent %d combo
 sprang %s
 removed %s
+totem: +%d
+%d totems back
 trap set
 poison %d for %d turns
 draws %d
@@ -1678,6 +1702,7 @@ poisoned
 -%d thorns
 block fades (%d)
 poison -%d
+four totems: +%d energy
 A trap, face down
 Join a party to play a friend.
 Press %s to play the Target Dummy.

@@ -73,7 +73,8 @@ Cards cost 0 to 5 energy. Most cost 0 to 3; the 4s and 5s are each class's showp
 1. Block from last turn falls away, unless a card held it (a "hold" card last turn, or a permanent that keeps it).
 2. Energy is set to `3 + surge - daze + (permanents' energy)`. Surge and daze are used up.
 3. Per-turn flags reset: this turn's attack count, tags, chain, free-card flags, one-turn bonuses.
-4. Permanents that give a miss each turn add it.
+4. Permanents that give a miss each turn add it (a dodge, or a spell's miss: Grounding Totem).
+   With a permanent of each of the four elements in play, energy is 1 more (`D.HARMONY`).
 5. Poison on this side ticks: life loses its amount, and one turn of it is used. At 0 life the match ends here.
 6. Each permanent acts: mends, adds block, or sends a swing (a companion's swing is its base plus what fed it).
 7. Permanents with a duration count down one turn; those at 0 leave play.
@@ -85,6 +86,8 @@ Cards cost 0 to 5 energy. Most cost 0 to 3; the 4s and 5s are each class's showp
 whether it is a spell or melee, and a forecast of what ending the turn now would cost.
 
 **3. The player plays cards**, as many as they can pay for, one at a time (see "A card is played").
+Ending the turn with a card still playable, or giving the match up, takes a second press within `D.CONFIRM`
+seconds (4).
 
 **4. The turn ends.** The other side's swings land on this player (see "Swings land"). Then the other player's turn
 begins, with this player's swings now on their way.
@@ -237,6 +240,7 @@ Each class is one mechanic plus 40 cards built on it, mostly costing 0-3. The me
 | **Streak** | the same tag twice in a row gives the second a bonus | Mage: schools |
 | **Momentum** | more for each attack card already played this turn | Druid: Ferocious Bite |
 | **Life for power** | cards cost life instead of, or as well as, energy | Warlock: Life Tap |
+| **Slots by element** | permanents tagged with one of four elements; one per element in play, a new one replaces the old; they don't use the general permanent places; all four out at once gives +1 energy each turn; cards that grow with the count out, and one that cashes them all in | Shaman: totems (and shocks, one a turn, stronger with their element out) |
 
 Planned for the classes not yet at 40: Warrior **Rage** (a counter built by hitting and being hit, spent instead of
 energy) and **Stances** (a mode slot); Shaman **Totems** (up to four slot cards, one per element, each acting every

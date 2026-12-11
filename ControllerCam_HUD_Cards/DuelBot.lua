@@ -80,6 +80,15 @@ local function Worth(v, f, place, base, me, keys)
     if c.judge and not mine.seal then value = value - 2 end          -- (a Seal first, when it can)
     if c.trap then value = value + 4 end
     if c.pet and mine.pet then value = value - 4 end                 -- (a pet already out)
+    if c.totem then                                                  -- (a totem: its turns to come; a new element more)
+        local out = D.Totems(mine)
+        value = value + (mine.totems[c.totem] and -2 or (out == 3 and 7 or 4))
+    end
+    if c.recall then                                                 -- (only worth it with most totems out, and cards)
+        value = value + ((D.Totems(mine) >= 3 and #mine.hand > 1) and 2 or -12)
+    end
+    if c.totemCheap or c.totemUp then value = value + 1.5 * D.Totems(mine) - 3 end
+    if c.counterEach then value = value + 2 end
     if c.stealth then value = value + (mine.stealth and -4 or 2) end
     if c.cp then value = value + 1.5 * math.min(c.cp, D.POINTS - mine.points) end   -- (points to spend later)
     if c.finisher then value = value + (mine.points >= 3 and 1 or -3) - 1.2 * mine.points end   -- (spent: lost)
