@@ -783,6 +783,8 @@ Ocultar as mensagens de erro vermelhas do jogo
 "O feitiço ainda não está pronto", "Mana insuficiente" e afins no meio da tela ficam ocultos
 Ocultar os erros de “ainda não está pronto”
 “O feitiço ainda não está pronto”, “A habilidade ainda não está pronta” e “O item ainda não está pronto” ficam fora do centro da tela; as outras mensagens vermelhas do jogo continuam aparecendo
+Ocultar a mensagem de “nada para focar”
+apertar Select sem nenhuma janela aberta só avisa que não há para onde ir; essa linha fica fora do meio da tela
 Oculto
 Do jogo
 Uma linha
@@ -2160,6 +2162,51 @@ Jogar
 Perguntar
 Chamar
 Nada para mostrar aqui.
+O guia de campo
+Segure %s para abrir
+Segure %s por meio segundo para abrir ou fechar. Um toque curto continua sendo do jogo, então faz o que sempre fez.
+%s + %s faz o mesmo.
+Os botões do guia de campo no menu do jogo e na sua barra do controle também o abrem.
+LB e RB passam pelas páginas, o direcional sobe e desce pela lista. B fecha.
+Ele se preenche enquanto você joga: as criaturas que enfrenta, os lugares por onde anda, o que coleta e quanto rende.
+%s organiza e move o que você aponta
+Com as bolsas abertas, %s as organiza. As bolsas do jogo continuam como estão; o HUD só acrescenta o botão.
+Num vendedor, no banco, numa troca ou na caixa de correio, %s move o item que você aponta. Um toque só, sem menu para vender ou guardar no banco.
+Segure %s sobre um item para provar, marcar, ver os detalhes ou destruir.
+Fora dessas janelas, %s volta a ser do jogo.
+Vendedores e Venda esperta
+Vende o que o vendedor paga melhor
+A Venda esperta fica ao lado das abas do vendedor. Ela lista o que venderia e espera o seu sim, para nada ir embora por engano.
+Depois que você olhar a casa de leilões, ela guarda o que vende melhor lá e o que suas profissões ainda precisam.
+O que você marca para guardar nunca é vendido.
+Conversa de missão
+Conversar vira uma cena
+Você e o PNJ ficam frente a frente, com as falas, o que a missão pede e as recompensas numa só tela.
+O analógico direito rola os textos longos. A janela do jogo continua funcionando por baixo, então o controle faz lá o que sempre faz.
+Começa desligada porque ainda é nova. Ligue nas opções do HUD.
+Masmorras no mapa
+%s no mapa-múndi
+Abra o mapa-múndi e aperte %s: as masmorras da zona que você está vendo, cada uma com seu mapa e seus chefes.
+%s de novo, ou B, fecha, e o mapa do jogo fica como estava.
+Dentro de uma masmorra, o mapa-múndi abre no mapa dela, no andar em que você estava.
+Pescar com um botão
+Com uma vara nas mãos, interagir lança
+Com uma vara de pesca nas mãos, seu botão de interagir lança. Quando a boia mexer, o mesmo botão fisga o peixe.
+Aperte duas vezes rápido para pôr isca na vara.
+B guarda a vara e devolve suas armas.
+Nunca age em combate, e /cchud fish o pausa quando você quer o botão para si.
+Opções e módulos
+Opções > AddOns > ControllerCam > HUD
+Cada parte do HUD tem ali seu interruptor. Uma parte que você desliga não é carregada após o próximo recarregamento, então não custa nada.
+Onde o jogo tem uma configuração própria, o HUD usa essa, então os menus do jogo e os do HUD sempre concordam.
+A engrenagem no topo do guia de campo as abre, e /cchud config também.
+(desligado)
+Desligado nas suas opções.
+O que o HUD acrescenta ao controle, e por quê. Esta página fica no guia de campo, como a última aba.
+Opções
+Segurar Select abre o guia de campo
+segure o botão voltar (Select) por meio segundo, ou aperte-o com Start, para abrir ou fechar o guia de campo. Os botões são só observados, nunca tomados: um toque curto continua fazendo o que o jogo manda
+abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê
 Recentes
 Bestiário
 Fauna
@@ -2172,6 +2219,7 @@ Tecido
 Itens
 Dinheiro
 Jogos
+Básico
 ao alcance da sua perícia
 coletado por você
 Página

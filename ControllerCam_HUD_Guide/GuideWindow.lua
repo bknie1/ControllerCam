@@ -5,7 +5,8 @@
 --   defeat), Flora, Fish and Ore (every herb, fish and ore, where each is found and what it pays), Places (the
 --   zones you walked), then Hides, Cloth, Items and Money (what is worth your time: what to sell of what you hold,
 --   what to gather with your skills, what to make with your recipes, each with its reasons), and Games (the
---   games the HUD plays, your scores, and the players whose HUD yours has heard: GuideGames.lua).
+--   games the HUD plays, your scores, and the players whose HUD yours has heard: GuideGames.lua), and Basics (what
+--   the HUD adds to the controller, and why: GuideBasics.lua; where the Field Guide opens on the first run).
 -- The Fish page is also the fish journal (FishJournal.lua): X goes round every fish, your catches, the waters,
 -- the tackle and your guild's board, and A does what the chosen row is for.
 -- With the controller: the shoulder buttons go left and right along the pages, the D-pad up and down the list, left and
@@ -14,8 +15,9 @@
 -- Recent page: opens the entry), B closes. The Recent page never takes RT (nor does any page take LT). With the mouse: point at a row, click a page.
 -- It is a book: the game's own spellbook parchment with dark ink (or the HUD's dark page: "Field Guide look"). It
 -- fills the screen, or is a window in the middle of it (the option "Field Guide fills the screen"), at the game's
--- own interface scale times the size you set. The way in: /cchud guide, its key binding, or the Field Guide button
--- under the game's menu (ours, hung under the menu as the Reload button is: nothing is added to it). Those buttons
+-- own interface scale times the size you set. The way in: /cchud guide, its key binding, Select + Start (only
+-- watched: GuideBasics.lua), or the Field Guide button under the game's menu (ours, hung under the menu as the
+-- Reload button is: nothing is added to it). The gear at its top right opens the HUD's options. Those buttons
 -- are bound to the window while it is open (ns.PadKeys); every other button stays the game's, and so does a fight.
 -- /cchud guide <a piece of a name> opens it at that item, creature or place.
 -- A window of our own: the game has none for this. What it shows is worked out in Guide.lua (items) and
@@ -31,17 +33,19 @@ local W = { page = "journal", index = 1, top = 1, rows = {}, list = {}, tabs = {
 ns.GuideWindow = W
 
 W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "places", "skinning", "cloth", "item", "money",
-            "games" }
-W.GAP_BEFORE = { bestiary = true, skinning = true, games = true }  -- four parts: the news, the world, the goods, games
+            "games", "basics" }
+-- five parts: the news, the world, the goods, games, and the basics (last, so LB from the Recent page reaches it)
+W.GAP_BEFORE = { bestiary = true, skinning = true, games = true, basics = true }
 W.TITLES = { journal = L["Recent"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
              fishing = L["Fish"], mining = L["Ore"], places = L["Places"], skinning = L["Hides"], cloth = L["Cloth"],
-             item = L["Items"], money = L["Money"], games = L["Games"] }
+             item = L["Items"], money = L["Money"], games = L["Games"], basics = L["Basics"] }
 W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interface\\Icons\\Ability_DualWield",
             fauna = "Interface\\Icons\\Ability_Hunter_Pet_Wolf", herbalism = "Interface\\Icons\\INV_Misc_Flower_02",
             fishing = "Interface\\Icons\\INV_Misc_Fish_02", mining = "Interface\\Icons\\INV_Ore_Copper_01",
             places = "Interface\\Icons\\INV_Misc_Map_01", skinning = "Interface\\Icons\\INV_Misc_LeatherScrap_03",
             cloth = "Interface\\Icons\\INV_Fabric_Linen_01", item = "Interface\\Icons\\INV_Misc_Bag_08",
-            money = "Interface\\Icons\\INV_Misc_Coin_01", games = "Interface\\Icons\\INV_Misc_Ticket_Tarot_Stack_01" }
+            money = "Interface\\Icons\\INV_Misc_Coin_01", games = "Interface\\Icons\\INV_Misc_Ticket_Tarot_Stack_01",
+            basics = "Interface\\Icons\\INV_Scroll_03" }
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD1", "PAD3", "PAD4",
            "PAD2", "PADRTRIGGER", "ESCAPE" }
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
@@ -49,7 +53,7 @@ local ROW, TOP, FOOT = 36, 78, 100             -- a row's height, the room above
 local WIDTH, HEIGHT = 960, 540                 -- as a window, at least (tall enough for the longest entry)
 W.TABS_X, W.TABS_TOP = 16, 8                   -- the pages' tabs, in a row across the top: this far in, and under the rule
 W.TAB_TALL, W.TAB_GAP = 28, 10                 -- a tab's height, and the room between the three parts
-W.TAB_PAD, W.TAB_ICON = 8, 18                  -- room each side of a tab's icon and name, and the icon's size
+W.TAB_PAD, W.TAB_ICON = 6, 18                  -- room each side of a tab's icon and name, and the icon's size
 W.TAB_ROW = W.TABS_TOP + W.TAB_TALL + 6        -- the room the row of tabs takes, above the letters and the list
 W.PART_WIDE, W.PART_TALL = 0.74, 0.8           -- as a window: this much of the screen, each way
 W.MOST_WIDE = 1180                             -- filling the screen, the page is no wider than this (a wide screen)
@@ -57,6 +61,7 @@ W.MARGIN = 22                                  -- room between the words and the
 W.RULE_Y = 52                                  -- the rule under the title, this far down the page
 W.LIKENESS_EVERY, W.LIKENESS_FADE = 6, 0.5     -- a kin's likenesses in turn: seconds each is shown, and to fade
 W.SNIPPET_LINES = 3                            -- under a creature's portrait: the first lines of its entry
+W.GEAR, W.GEAR_ICON = 20, "Interface\\Icons\\INV_Misc_Gear_01"   -- the options gear, top right: its size and icon
 
 -- The two looks: the HUD's dark page, and a book: the game's own spellbook parchment (where this client has it,
 -- else its quest parchment, else a plain parchment colour) round a dark brown panel, as the game's trainer windows
@@ -252,6 +257,29 @@ local function Build()
     frame.summary:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -5)
     frame.summary:SetTextColor(unpack(C.muted))
     for _, p in ipairs(W.PAGES) do W.tabs[p] = Tab(p) end
+    -- the gear at the top right, level with the title: the HUD's options in the game's settings (the Field Guide
+    -- closes, as it is drawn over them). The word beside it says what it is; both light as the pointer is on them.
+    -- With the controller: the game's cursor clicks it, or A on the Basics page's options row
+    frame.gear = CreateFrame("Button", nil, page)
+    frame.gear:SetSize(W.GEAR, W.GEAR)
+    frame.gear:SetPoint("TOPRIGHT", page, "TOPRIGHT", -W.MARGIN, -12)
+    frame.gear.icon = frame.gear:CreateTexture(nil, "ARTWORK")
+    frame.gear.icon:SetAllPoints(frame.gear)
+    frame.gear.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    frame.gear.icon:SetTexture(W.GEAR_ICON)
+    frame.gear.icon:SetAlpha(0.85)
+    frame.gear.word = ns.FontString(page, 10, "RIGHT")
+    frame.gear.word:SetPoint("RIGHT", frame.gear, "LEFT", -6, 0)
+    frame.gear.word:SetText(L["Options"])
+    frame.gear.word.onPaper = true
+    local function Lit(on)
+        frame.gear.icon:SetAlpha(on and 1 or 0.85)
+        frame.gear.word:SetTextColor(unpack(on and W.ink.tabOn or W.ink.paperMuted or W.ink.muted))
+    end
+    frame.gear.Lit = Lit
+    frame.gear:SetScript("OnEnter", ns.Protect(function() Lit(true) end))
+    frame.gear:SetScript("OnLeave", ns.Protect(function() Lit(false) end))
+    frame.gear:SetScript("OnClick", ns.Protect(function() W.Options() end))
 
     frame.title.onPaper, frame.summary.onPaper = true, true
     -- the book's dark panel, under everything but the title (W:Layout places it; on the dark look it is hidden)
@@ -461,7 +489,10 @@ function W:Ink()
     end
     for _, fs in ipairs({ frame.title, frame.name, frame.facts, frame.where, frame.summary, frame.count, frame.lore,
                           frame.empty, frame.hint, frame.whereHead, frame.letters, frame.measure, frame.readTitle,
-                          frame.read, frame.readFoot, frame.snippet, frame.tag, frame.readTag }) do W.Plain(fs) end
+                          frame.read, frame.readFoot, frame.snippet, frame.tag, frame.readTag, frame.gear.word }) do
+        W.Plain(fs)
+    end
+    frame.gear.Lit(false)
     -- the wash behind the title (on the book only), the band under the letters and the plate under the chosen one
     if ink.wash then
         local a = ink.wash
@@ -1106,6 +1137,7 @@ function W:Hint()
         -- (a page whose rows differ says what A does with this one, or nothing where it has no use)
         if S.Verb and chosen then verb = S.Verb(chosen, self) end
         if S.Activate and chosen and verb then Add("PAD1", verb) end
+        if S.Extra then Add("PAD4", S.Extra.words) end            -- (Y on a page that orders nothing: its own)
         if self:Turns() then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
         Add("PAD2", L["Close"])
         return hint
@@ -1246,6 +1278,8 @@ function W:Pad(button)
         if (S and S.orders and not (S.Ordered and not S.Ordered(self.filter))) or (not S and self.page ~= "money") then
             self.byPrice, self.index, self.top = not self.byPrice, 1, 1
             self:Refresh()
+        elseif S and S.Extra then
+            S.Extra.Run(self)
         end
     elseif button == "PADRTRIGGER" then                            -- a creature's portrait, or its whole entry
         if self:Turns() then
@@ -1255,6 +1289,12 @@ function W:Pad(button)
     elseif button == "PAD2" or button == "ESCAPE" then self:Close()
     else return false end
     return true
+end
+
+-- The gear: the HUD's options (GuideBasics.lua opens them, closing the Field Guide first)
+function W.Options()
+    if ns.GuideBasics then return ns.GuideBasics.OpenOptions(W) end
+    return false
 end
 
 function W:Close()
@@ -1327,19 +1367,50 @@ ns.RegisterCommand("guide", function(arg)
 end, "/cchud guide", "open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place")
 
 ---------------------------------------------------------------------------
--- The way in: a Field Guide button under the game's menu. Our own button, hung under the menu while it is up, as
--- the Reload button is (World.lua): nothing is added to the menu and nothing of it is hooked or closed. The
--- guide opens over the menu; closing the guide leaves you at the menu.
+-- The way in: a Field Guide button in the game's menu, under its own buttons and the Reload one (World.lua's
+-- W.Hang: a child of the menu, so the Gamepad UI's cursor reaches it). The guide can't be steered with the pad while
+-- the menu holds the cursor, so the button closes the menu first the way the menu's own Return to Game button
+-- does: it presses that button, through the game's secure button (type "click"), so the menu is closed by the
+-- game's own code and none of ours runs in it. Then the guide opens (PostClick). The button is the game's to
+-- protect, so it is moved and shown only out of a fight, and at the start of one it leaves the menu (the menu
+-- never has a protected part of ours in a fight). If the Return to Game button isn't found, the guide opens over
+-- the menu, as it did before.
 ---------------------------------------------------------------------------
 W.MENU_GAP = 64               -- below the menu, as the Reload button is; under that button when it is there
 local menuButton
+
+-- The menu's own Return to Game button (read, never written): the one of its buttons that says so
+function W.ReturnButton()
+    local menu, words = _G.GameMenuFrame, rawget(_G, "RETURN_TO_GAME")
+    if type(menu) ~= "table" or type(words) ~= "string" or not menu.GetChildren then return nil end
+    local function Look(f, depth)
+        for _, c in ipairs({ f:GetChildren() }) do
+            if c ~= menuButton and c ~= rawget(_G, "ControllerCamHUD_ReloadButton") then
+                local ok, text = pcall(function() return c.GetText and c:GetText() end)
+                if ok and text == words and c.Click then return c end
+                if depth < 2 then
+                    local found = Look(c, depth + 1)
+                    if found then return found end
+                end
+            end
+        end
+    end
+    return Look(menu, 1)
+end
+
 local function MenuButton()
     if menuButton then return menuButton end
-    local b = CreateFrame("Button", "ControllerCamHUD_GuideButton", UIParent, "UIPanelButtonTemplate")
+    local b = CreateFrame("Button", "ControllerCamHUD_GuideButton", UIParent,
+        "SecureActionButtonTemplate, UIPanelButtonTemplate")
     b:SetSize(160, 26)
-    b:SetFrameStrata("FULLSCREEN_DIALOG")
     b:SetText(L["Field Guide"])
-    b:SetScript("OnClick", ns.Protect(function() W:Open() end))
+    b:RegisterForClicks("AnyUp")
+    b:SetScript("PostClick", ns.Protect(function()
+        local menu = _G.GameMenuFrame
+        W.menuClosed = not (menu and ns.ShownPlain(menu))
+        ns.Note("Field Guide from the game's menu: the menu %s", W.menuClosed and "closed first" or "still up")
+        if not InCombatLockdown() then W:Open() end
+    end))
     b:Hide()
     menuButton, W.menuButton = b, b
     return b
@@ -1347,23 +1418,42 @@ end
 
 function W:MenuButton()
     local menu = _G.GameMenuFrame
-    local want = ns.Guide and ns.Guide.active and menu and ns.ShownPlain(menu)
-        and not (frame and frame:IsShown()) and not InCombatLockdown()
-    if want then
+    if InCombatLockdown() then return end                    -- (the game's button: not touched in a fight)
+    local want = ns.Guide and ns.Guide.active and menu and ns.ShownPlain(menu) and not (frame and frame:IsShown())
+    local World = ns.World
+    if want and World and World.Hang then
         local b = MenuButton()
         local reload = _G.ControllerCamHUD_ReloadButton
         local under = reload and reload:IsShown() and reload or nil
-        if not b:IsShown() or b.under ~= under then
+        local back = W.ReturnButton()
+        if b:GetAttribute("clickbutton") ~= back then
+            b:SetAttribute("type", back and "click" or nil)
+            b:SetAttribute("clickbutton", back)
+        end
+        if not b:IsShown() or b.under ~= under or b:GetParent() ~= World.MenuParent() then
+            World.Hang(b, true)
             b:ClearAllPoints()
             if under then b:SetPoint("TOP", under, "BOTTOM", 0, -6)
             else b:SetPoint("TOP", menu, "BOTTOM", 0, -W.MENU_GAP) end
             b.under = under
             b:Show()
+            if b:GetParent() == menu then World.LookForGrowth(menu) end
         end
     elseif menuButton and menuButton:IsShown() then
         menuButton:Hide()
     end
 end
+
+-- A fight starting: the button leaves the menu while that is still allowed (PLAYER_REGEN_DISABLED comes just
+-- before the lockdown), so the menu has nothing protected of ours in it during the fight
+local fight = CreateFrame("Frame")
+fight:RegisterEvent("PLAYER_REGEN_DISABLED")
+fight:SetScript("OnEvent", ns.Protect(function()
+    if menuButton then
+        menuButton:Hide()
+        menuButton:SetParent(UIParent)
+    end
+end))
 
 local menuWatch, since = CreateFrame("Frame"), 0
 menuWatch:SetScript("OnUpdate", ns.Protect(function(_, dt)

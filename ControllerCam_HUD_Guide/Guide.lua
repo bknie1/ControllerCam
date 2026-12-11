@@ -1043,8 +1043,15 @@ end))
 function G:Apply(run)
     local on = run and ns.db.fieldGuide and true or false
     if ns.GuideWindow then ns.GuideWindow:Layout() end             -- (its size, and whether it fills the screen)
-    if on == self.active then return end
+    if on == self.active then
+        if ns.GuideBasics then ns.GuideBasics.Watch() end          -- (Select + Start switched, or the interface)
+        return
+    end
     self.active = on
+    if ns.GuideBasics then
+        ns.GuideBasics.Watch()
+        if on then ns.GuideBasics.Start() end                      -- (the Basics page, on the first run)
+    end
     -- the journal: the creatures you fight (Bestiary.lua) and the places you walk (Places.lua)
     for _, part in ipairs({ ns.GuideJournal, ns.Bestiary, ns.GuidePlaces }) do part.Listen(on) end
     if on then
@@ -1086,6 +1093,7 @@ function G.Describe()
         .. (", look: %s (%s)"):format(G.parchment and "book" or (G.brown and "book, brown panel" or "dark"),
             tostring(W and W.art or "-"))
         .. (", top: %s"):format(W and W.TopReport and W.TopReport() or "-")
+        .. "; " .. (ns.GuideBasics and ns.GuideBasics.Describe() or "no basics")
         .. "; " .. (ns.Bestiary and ns.Bestiary.Describe() or "no bestiary")
         .. "; " .. (ns.GuidePlaces and ns.GuidePlaces.Describe() or "no places")
 end

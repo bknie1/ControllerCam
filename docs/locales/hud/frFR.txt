@@ -783,6 +783,8 @@ Masquer les messages d'erreur rouges du jeu
 « Ce sort n'est pas encore prêt », « Pas assez de mana » et autres au milieu de l'écran sont masqués
 Masquer les erreurs « pas encore prêt »
 « Le sort n'est pas encore prêt », « La technique n'est pas encore prête » et « L'objet n'est pas encore prêt » restent hors du centre de l'écran ; les autres messages rouges du jeu s'affichent toujours
+Masquer le message « rien à cibler »
+appuyer sur Select sans fenêtre ouverte indique seulement qu'il n'y a rien où aller ; cette ligne reste hors du milieu de l'écran
 Masqué
 Celles du jeu
 Une ligne
@@ -2160,6 +2162,51 @@ Jouer
 Demander
 Appeler
 Rien à afficher ici.
+Le guide de terrain
+Maintenez %s pour l'ouvrir
+Maintenez %s une demi-seconde pour l'ouvrir ou le fermer. Une pression brève reste au jeu : elle fait ce qu'elle a toujours fait.
+%s + %s fait de même.
+Les boutons du guide de terrain dans le menu du jeu et sur votre barre de manette l'ouvrent aussi.
+LB et RB passent d'une page à l'autre, la croix directionnelle monte et descend dans la liste. B le ferme.
+Il se remplit à mesure que vous jouez : les créatures que vous combattez, les lieux que vous parcourez, ce que vous récoltez et ce que cela rapporte.
+%s les trie et déplace ce que vous pointez
+Sacs ouverts, %s les trie. Les sacs du jeu restent tels quels ; le HUD ajoute seulement le bouton.
+Chez un marchand, à la banque, lors d'un échange ou à la boîte aux lettres, %s déplace l'objet pointé. Une seule pression, sans menu pour le vendre ou le mettre en banque.
+Maintenez %s sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire.
+Hors de ces fenêtres, %s revient au jeu.
+Marchands et Vente futée
+Vend ce qu'un marchand paie le mieux
+Vente futée se trouve à côté des onglets du marchand. Elle liste ce qu'elle vendrait et attend votre accord, pour que rien ne parte par erreur.
+Une fois que vous avez consulté l'hôtel des ventes, elle garde ce qui s'y vend mieux et ce dont vos métiers ont encore besoin.
+Ce que vous marquez à garder n'est jamais vendu.
+Dialogue de quête
+Parler à quelqu'un devient une scène
+Vous et le PNJ vous faites face, avec ses paroles, ce que demande la quête et ses récompenses sur un seul écran.
+Le stick droit fait défiler les longs textes. La fenêtre du jeu fonctionne en dessous, donc la manette y fait ce qu'elle fait toujours.
+Il est désactivé au départ parce qu'il est encore nouveau. Activez-le dans les options du HUD.
+Donjons sur la carte
+%s sur la carte du monde
+Ouvrez la carte du monde et appuyez sur %s : les donjons de la zone affichée, chacun avec sa carte et ses boss.
+%s à nouveau, ou B, la ferme, et la carte du jeu redevient comme avant.
+Dans un donjon, la carte du monde s'ouvre sur sa carte, à l'étage où vous étiez.
+Pêcher avec un bouton
+Canne en main, interagir lance la ligne
+Canne à pêche en main, votre bouton d'interaction lance la ligne. Quand le bouchon s'agite, le même bouton ferre le poisson.
+Appuyez deux fois rapidement pour mettre un appât sur la canne.
+B range la canne et vous rend vos armes.
+Il n'agit jamais en combat, et /cchud fish le met en pause quand vous voulez le bouton pour vous.
+Options et modules
+Options > AddOns > ControllerCam > HUD
+Chaque partie du HUD y a son interrupteur. Une partie désactivée n'est plus chargée après le prochain rechargement, elle ne coûte donc rien.
+Là où le jeu a son propre réglage, le HUD utilise celui-là, afin que les menus du jeu et ceux du HUD soient toujours d'accord.
+L'engrenage en haut du guide de terrain les ouvre, tout comme /cchud config.
+(désactivé)
+Désactivé dans vos options.
+Ce que le HUD ajoute à la manette, et pourquoi. Cette page reste dans le guide de terrain, en dernier onglet.
+Options
+Maintenir Select ouvre le guide de terrain
+maintenez le bouton retour (Select) une demi-seconde, ou appuyez dessus avec Start, pour ouvrir ou fermer le guide de terrain. Les boutons sont seulement observés, jamais pris : une pression brève fait toujours ce que le jeu lui fait faire
+ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi
 Récent
 Bestiaire
 Faune
@@ -2172,6 +2219,7 @@ Peaux
 Objets
 Argent
 Jeux
+Bases
 à la portée de votre compétence
 pris par vous
 Page

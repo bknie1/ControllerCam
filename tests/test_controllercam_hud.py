@@ -107,6 +107,8 @@ class Env:
     """One fresh game session with the HUD loaded. style "1" is the Gamepad UI."""
 
     ADVICE = None             # "Item advice: when unsure" for every session made (SellWhenUnsure), else as saved
+    BASICS = True             # the Field Guide's Basics page already shown on the first run (FieldGuideBasics sets
+                              # it off: a session from before that page, or a test of it, asks for it)
 
     def __init__(self, db=None, style="1", combat=False, login=True, addons=(), setup=None, locale="enUS",
                  modules="all", installed=True, disabled=()):
@@ -156,6 +158,8 @@ class Env:
             self.mock.fire("ADDON_LOADED", "ControllerCam_HUD")
             if Env.ADVICE is not None and self.ns.db:
                 self.ns.db.adviceUnsure = Env.ADVICE
+            if Env.BASICS and self.ns.db and self.ns.db.guideBasicsShown is None:
+                self.ns.db.guideBasicsShown = True
             self.mock.fire("PLAYER_LOGIN")
             self.mock.fire("PLAYER_ENTERING_WORLD")
 
@@ -899,6 +903,70 @@ class FirstRun(unittest.TestCase):
         self.assertFalse(e.db.enabled)                                              # so this first run rests and asks
         e.update(4)
         self.assertEqual(self.last_popup(e), "CCHUD_WELCOME")
+
+    @staticmethod
+    def fresh(**kw):
+        """A session that has not had the Field Guide's Basics page yet (Env marks it seen)."""
+        Env.BASICS = False
+        try:
+            return Env(**kw)
+        finally:
+            Env.BASICS = True
+
+    def test_the_field_guide_opens_on_its_basics_page_after_the_first_question(self):
+        e = self.fresh(addons=self.CAMERA)
+        e.update(4)
+        self.assertEqual(e.ns.Dialog.visible.which, "CCHUD_WELCOME")
+        e.update(10)                                                 # never while the question is up
+        self.assertFalse(e.ns.GuideWindow.frame and e.ns.GuideWindow.frame.shown)
+        e.mock.answer("accept")
+        e.update(4)
+        self.assertFalse(e.ns.GuideWindow.frame and e.ns.GuideWindow.frame.shown)   # a little later,
+        e.update(6)
+        W = e.ns.GuideWindow
+        self.assertTrue(W.frame.shown)                               # the Field Guide, at what the HUD adds
+        self.assertEqual(W.page, "basics")
+        self.assertTrue(e.db.guideBasicsShown)
+        self.assertTrue(e.db.guideTold)                              # (so it is not told in chat as well)
+        W.Pad(W, "PAD2")
+        e.update(30)
+        self.assertFalse(W.frame.shown)                              # once
+        again = Env(addons=self.CAMERA, db="{ v = 14, asked = true, enabled = true, guideBasicsShown = true }")
+        again.update(30)                                             # and never again
+        self.assertFalse(again.ns.GuideWindow.frame and again.ns.GuideWindow.frame.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_camera_only_never_opens_the_field_guide(self):
+        e = self.fresh(addons=self.CAMERA)
+        e.update(4)
+        e.mock.answer("cancel")
+        e.update(30)
+        self.assertFalse(e.ns.GuideWindow.frame and e.ns.GuideWindow.frame.shown)
+        self.assertIsNone(e.db.guideBasicsShown)                     # (still to come, if the HUD is switched on)
+        e.cmd("on")
+        e.update(10)
+        self.assertEqual(e.ns.GuideWindow.page, "basics")
+        self.assertTrue(e.ns.GuideWindow.frame.shown)
+
+    def test_the_basics_page_waits_for_a_fight_and_the_game_s_windows(self):
+        e = self.fresh(db="{ v = 8 }")                          # a HUD from before this page: once for it too
+        e.mock.state.combat = True
+        e.update(12)
+        W = e.ns.GuideWindow
+        self.assertFalse(W.frame and W.frame.shown)
+        e.lua.execute("MerchantFrame = CreateFrame('Frame', 'MerchantFrame') MerchantFrame:Show()")
+        e.mock.state.combat = False
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        e.update(12)
+        self.assertFalse(W.frame and W.frame.shown)                  # at a vendor: later
+        e.lua.execute("MerchantFrame:Hide()")
+        e.update(6)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(W.page, "basics")
+        off = self.fresh(db="{ v = 14, asked = true, enabled = true, fieldGuide = false }", modules="game")
+        off.update(30)                                               # the Field Guide switched off: nothing
+        self.assertIsNone(off.ns.GuideWindow)
+        self.assertEqual(e.errors(), [])
 
     def test_it_can_be_asked_again_and_is_not_part_of_a_shared_line(self):
         e = Env(addons=self.CAMERA, db="{ v = 8, asked = true, enabled = false }")
@@ -13552,8 +13620,8 @@ class MenuReload(unittest.TestCase):
         e.update(0.3)
         b = W.reload
         self.assertTrue(b.shown)
-        self.assertTrue(e.same(b.parent, e.g.UIParent))               # ours, not a piece of the menu
-        self.assertTrue(e.same(b.points[1][2], e.g.GameMenuFrame))    # hung under it
+        self.assertTrue(e.same(b.parent, e.g.GameMenuFrame))          # in the menu: the game's cursor reaches it
+        self.assertTrue(e.same(b.points[1][2], e.g.GameMenuFrame))    # hung under its buttons
         self.assertEqual(b.points[1][5], -W.RELOAD_GAP)               # below the room the game's close prompt takes
         self.assertGreaterEqual(W.RELOAD_GAP, 60)
         b.scripts.OnClick(b)
@@ -13565,6 +13633,23 @@ class MenuReload(unittest.TestCase):
         e.cmd("menureload off")
         e.update(0.3)
         self.assertFalse(b.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_menu_that_grows_to_take_ours_in_has_them_hung_under_it(self):
+        e = Env(setup=lambda env: env.lua.execute("""
+            GameMenuFrame = CreateFrame("Frame", "GameMenuFrame", UIParent)
+            GameMenuFrame:SetHeight(300)
+            GameMenuFrame:Hide()"""))
+        W, menu = e.ns.World, e.g.GameMenuFrame
+        menu.Show(menu)
+        e.update(0.1)
+        self.assertTrue(e.same(W.reload.parent, menu))
+        menu.SetHeight(menu, 400)                                    # it took ours in
+        e.update(W.GROWTH_LOOK + 0.3)
+        self.assertFalse(W.menuInside)
+        self.assertTrue(W.reload.shown)
+        self.assertTrue(e.same(W.reload.parent, e.g.UIParent))        # under it, as before
+        self.assertEqual(W.reload.strata, "FULLSCREEN_DIALOG")
         self.assertEqual(e.errors(), [])
 
 
@@ -20935,6 +21020,23 @@ class Commands(unittest.TestCase):
             self.assertIn(word, out)
         self.assertIn("unknown command", e.cmd("dance"))
 
+    def test_basics_and_the_chord_have_commands_with_the_field_guide_on_or_off(self):
+        e = Env(db="{ v = 14, asked = true, enabled = true, screenAsked = true }")
+        out = e.cmd("help")
+        self.assertIn("/cchud basics", out)
+        self.assertIn("/cchud guidechord on | off", out)
+        e.cmd("basics")
+        W = e.ns.GuideWindow
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(W.page, "basics")
+        self.assertIn("off", e.cmd("guidechord off"))
+        self.assertIs(e.db.guideChord, False)
+        off = Env(db="{ v = 14, asked = true, enabled = true, screenAsked = true, fieldGuide = false }", modules="game")
+        said = off.cmd("basics")                                     # the Field Guide's module is not loaded:
+        self.assertIn("/cchud fieldguide on", said)                  # its commands say how to switch it on
+        self.assertIn("/cchud fieldguide on", off.cmd("guidechord"))
+        self.assertEqual(e.errors() + off.errors(), [])
+
     def test_frames_can_be_turned_off_one_by_one(self):
         e = Env()
         e.cmd("player off")
@@ -22787,6 +22889,30 @@ class QuietErrors(unittest.TestCase):
         e.cmd("notready off")
         h("UI_ERROR_MESSAGE", 51, "Spell is not ready yet.")
         self.assertEqual(list(e.g.SHOWN.values()), ["Not enough mana", "Spell is not ready yet."])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_nothing_to_focus_line_is_left_out_while_select_is_down(self):
+        e = Env()
+        e.lua.execute("""
+            UIErrorsFrame = CreateFrame('Frame', 'UIErrorsFrame', UIParent)
+            SHOWN = {}
+            UIErrorsFrame:SetScript("OnEvent", function(self, event, kind, msg) SHOWN[#SHOWN + 1] = msg end)""")
+        W = e.ns.World
+        W.Apply(W, True)
+        h = e.lua.eval("function(ev, kind, msg) UIErrorsFrame:GetScript('OnEvent')(UIErrorsFrame, ev, kind, msg) end")
+        shown = lambda: list(e.g.SHOWN.values())
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")            # Select not down: the game's as ever
+        self.assertEqual(shown(), ["No interface frame to focus"])
+        e.mock.keysDown.PADBACK = True
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")            # with Select down: left out
+        self.assertEqual(len(shown()), 1)
+        self.assertEqual(W.focusLine, "No interface frame to focus")
+        h("UI_ERROR_MESSAGE", 3, "Not enough mana")                          # another line, Select or not: shown
+        self.assertEqual(shown()[-1], "Not enough mana")
+        self.assertEqual(W.focusHidden, 1)
+        e.cmd("quietfocus off")
+        h("UI_ERROR_MESSAGE", 900, "No interface frame to focus")
+        self.assertEqual(shown()[-1], "No interface frame to focus")
         self.assertEqual(e.errors(), [])
 
 
@@ -34209,7 +34335,9 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(f.name.text, "Arathi Highlands")            # the place you stand in
         self.assertIn("a new place", W.rows[1].sub.text)
         self.assertIn("Open", f.hint.text)
-        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page: Games
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page: Basics
+        self.assertEqual(W.page, "basics")
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # then Games
         self.assertEqual(W.page, "games")
         self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # and the one before it: Money
         self.assertEqual(W.page, "money")
@@ -34218,8 +34346,8 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(f.whereHead.text, "Where")
         self.assertIn("Wetlands", f.where.text)
         self.assertIn("By repute", f.lore.text)
-        for _ in range(6):                                           # down the tabs: Games, Journal, Bestiary,
-            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Fauna, Flora, and Fish
+        for _ in range(7):                                           # down the tabs: Games, Basics, Journal,
+            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Bestiary, Fauna, Flora, and Fish
         self.assertEqual(W.page, "fishing")
         self.assertEqual(plain(f.summary.text).split("     ")[:2], ["Every fish", "Fishing 100"])   # (the fish
         self.assertIn("kinds landed", f.summary.text)                # journal's page: FishJournal.lua)
@@ -34650,16 +34778,27 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(len([t for t in told if "Field Guide is in the game's menu" in t]), 1)   # said once
         self.assertTrue(e.db.guideTold)
         menu = e.g.GameMenuFrame
+        e.lua.execute("""
+            RETURN_TO_GAME = "Return to Game"
+            BACK = CreateFrame("Button", nil, GameMenuFrame)
+            BACK:SetText("Return to Game")
+            BACK.Click = function() GameMenuFrame:Hide() end""")
         menu.Show(menu)
         e.update(0.3)
         b = W.menuButton
         self.assertTrue(b.shown)
         self.assertEqual(b.text, "Field Guide")
-        self.assertTrue(e.same(b.parent, e.g.UIParent))              # ours, not a piece of the menu
+        self.assertTrue(e.same(b.parent, menu))                      # in the menu: the game's cursor reaches it
+        self.assertTrue(e.same(e.ns.World.reload.parent, menu))
         self.assertTrue(e.same(b.points[1][2], e.ns.World.reload))   # under the Reload button
-        b.scripts.OnClick(b)
+        self.assertIn("SecureActionButtonTemplate", b.template)      # the game's own button kind,
+        self.assertEqual(b.attrs["type"], "click")                   # pressing the menu's Return to Game
+        self.assertTrue(e.same(b.attrs["clickbutton"], e.g.BACK))
+        e.g.BACK.Click(e.g.BACK)                                     # (what the game's secure click does)
+        b.scripts.PostClick(b)
         self.assertTrue(W.frame.shown)
-        self.assertTrue(menu.shown)                                  # the menu is left as it is
+        self.assertTrue(W.menuClosed)                                # the menu closed first, by its own button
+        menu.Show(menu)
         e.update(0.3)
         self.assertFalse(b.shown)                                    # (not over the open book)
         W.Pad(W, "PAD2")
@@ -34669,6 +34808,16 @@ class FieldGuide(unittest.TestCase):
         e.update(0.3)
         self.assertTrue(e.same(b.points[1][2], menu))                # no Reload button: under the menu itself
         self.assertEqual(b.points[1][5], -W.MENU_GAP)
+        e.mock.state.combat = True                                   # a fight: the button leaves the menu
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        self.assertFalse(b.shown)
+        self.assertTrue(e.same(b.parent, e.g.UIParent))
+        e.update(0.3)
+        self.assertFalse(b.shown)                                    # and stays out of it until the fight ends
+        e.mock.state.combat = False
+        e.update(0.3)
+        self.assertTrue(b.shown)
+        self.assertTrue(e.same(b.parent, menu))
         e.cmd("fieldguide off")
         e.update(0.3)
         self.assertFalse(b.shown)
@@ -34791,6 +34940,215 @@ class FieldGuide(unittest.TestCase):
         self.assertIn("What it is for  Alchemists render it for its oil.", lore)
         self.assertNotIn("Menethil smells of it", lore)
         self.assertIn("Land one with two-star Markings to learn what people say of it", lore)
+        self.assertEqual(e.errors(), [])
+
+
+    OPTIONS = "OPENED = 0  ControllerCamHUD.ns.OpenOptions = function() OPENED = OPENED + 1 end"
+
+    def test_the_basics_page_says_what_the_hud_adds_and_why(self):
+        e = self.env(db=", dungeonMaps = false")
+        e.lua.execute(self.OPTIONS)
+        W = e.ns.GuideWindow
+        e.cmd("basics")
+        f = W.frame
+        self.assertTrue(f.shown)
+        self.assertEqual(W.page, "basics")
+        self.assertEqual(list(W.PAGES.values())[-1], "basics")      # the last tab: LB from the Recent page
+        self.assertTrue(W.GAP_BEFORE["basics"])                      # a part of its own
+        self.assertEqual(W.TITLES["basics"], "Basics")
+        rows = [r for r in W.rows.values() if r.shown]
+        self.assertEqual([r.name.text for r in rows], ["The Field Guide", "Bags", "Vendors and Smart sell", "Quest talk",
+                                                       "Dungeons on the map", "Fishing with one button",
+                                                       "Options and modules"])
+        back, start, r3 = e.ns.KeyText("PADBACK"), e.ns.KeyText("PADFORWARD"), e.ns.KeyText("PADRSTICK")
+        self.assertEqual(rows[0].sub.text, "Hold %s to open it" % back)
+        self.assertIn("What the HUD adds to the controller, and why", f.summary.text)
+        self.assertEqual(f.name.text, "The Field Guide")
+        self.assertIn("Hold %s for half a second to open or close it. A short press is still the game's" % back, f.facts.text)
+        self.assertIn("%s + %s does the same." % (back, start), f.facts.text)
+        self.assertNotIn("Open", f.hint.text)                         # A does nothing on a row that only teaches
+        self.assertIn("%s Options" % e.ns.KeyText("PAD4"), f.hint.text)   # Y: the options, from any row
+        self.assertTrue(W.Pad(W, "PAD4"))
+        self.assertEqual(e.g.OPENED, 1)
+        self.assertFalse(f.shown)
+        e.lua.execute("OPENED = 0")
+        e.cmd("basics")
+        B = e.ns.GuideBasics
+        for row in B.Rows().values():                                 # every point is a line of its own
+            self.assertGreaterEqual(len(row.points), 2, row.name)
+            d = e.ns.GuidePages.basics.Detail(row)
+            self.assertEqual(d.facts.count("- "), len(row.points), row.name)
+            self.assertNotIn("Field guide", d.facts + (d.lore or ""))   # (always with a capital G)
+        W.Pad(W, "PADDDOWN")
+        self.assertIn("%s sorts them" % r3, plain(f.facts.text))
+        W.Pad(W, "PADDDOWN")
+        W.Pad(W, "PADDDOWN")                                         # quest talk: off as it starts, and said so once
+        self.assertIn("(off)", rows[3].sub.text)
+        self.assertIn("off at first because it is still new", f.lore.text)
+        self.assertNotIn("Switched off", f.facts.text)
+        W.Pad(W, "PADDDOWN")                                         # dungeon maps, switched off here
+        self.assertIn("(off)", rows[4].sub.text)
+        self.assertIn("Switched off in your options.", plain(f.facts.text))
+        self.assertNotIn("(off)", rows[5].sub.text)
+        W.Pad(W, "PADDDOWN")
+        W.Pad(W, "PADDDOWN")
+        self.assertEqual(f.name.text, "Options and modules")
+        self.assertIn("Open", f.hint.text)
+        e.mock.state.combat = True                                   # never in a fight
+        W.Pad(W, "PAD1")
+        self.assertEqual(e.g.OPENED, 0)
+        self.assertIn("Not in combat.", "\n".join(list(e.mock.printed.values())[-2:]))
+        e.mock.state.combat = False
+        self.assertTrue(W.Pad(W, "PAD1"))                            # A: the HUD's options, the Field Guide closed
+        self.assertEqual(e.g.OPENED, 1)
+        self.assertFalse(f.shown)
+        e.cmd("guide")                                               # opened again, it is at the Recent page
+        self.assertEqual(W.page, "journal")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_gear_opens_the_hud_options(self):
+        e = self.env()
+        e.lua.execute(self.OPTIONS)
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        g = f.gear
+        self.assertEqual(g.points[1][1], "TOPRIGHT")                 # level with the title, at the right
+        self.assertEqual((g.points[1][4], g.points[1][5]), (-W.MARGIN, -12))
+        self.assertEqual(g.word.text, "Options")                     # it says what it is
+        self.assertEqual(g.icon.texture, W.GEAR_ICON)
+        g.scripts.OnEnter(g)
+        self.assertEqual(g.icon.alpha, 1)
+        g.scripts.OnLeave(g)
+        self.assertLess(g.icon.alpha, 1)
+        g.scripts.OnClick(g)
+        self.assertEqual(e.g.OPENED, 1)
+        self.assertFalse(f.shown)                                    # (it is drawn over them)
+        e.cmd("guidelook 2")                                         # the dark look: the word in its ink
+        e.cmd("guide")
+        self.assertEqual(g.word.text, "Options")
+        self.assertEqual(e.errors(), [])
+
+    def test_select_and_start_open_the_field_guide_and_stay_the_games(self):
+        e = self.env()
+        W, B, keys = e.ns.GuideWindow, e.ns.GuideBasics, e.mock.keysDown
+        self.assertTrue(B.watching)
+        e.update(0.2)
+        keys.PADFORWARD = True                                       # Start alone: the game's menu, nothing of ours
+        e.update(0.2)
+        self.assertFalse(W.frame and W.frame.shown)
+        keys.PADFORWARD = False
+        e.update(0.2)
+        keys.PADBACK = True                                          # Select held,
+        e.update(0.2)
+        self.assertFalse(W.frame and W.frame.shown)
+        keys.PADFORWARD = True                                       # and Start pressed: the Field Guide
+        e.update(0.2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(W.page, "journal")
+        e.update(1)                                                  # held on: once, not again and again
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.count, 1)
+        for key in ("PADBACK", "PADFORWARD"):                        # watched, never bound: both stay the game's
+            self.assertIsNone(e.mock.overrides[key])
+        keys.PADBACK = keys.PADFORWARD = False
+        e.update(0.2)
+        keys.PADFORWARD = keys.PADBACK = True                        # both at once, again: it closes
+        e.update(0.2)
+        self.assertFalse(W.frame.shown)
+        keys.PADFORWARD = keys.PADBACK = False
+        e.update(0.2)
+        e.mock.state.combat = True                                   # not in a fight
+        keys.PADFORWARD = keys.PADBACK = True
+        e.update(0.2)
+        self.assertFalse(W.frame.shown)
+        self.assertIn("Not in combat.", list(e.mock.printed.values())[-1])
+        keys.PADFORWARD = keys.PADBACK = False
+        e.mock.state.combat = False
+        e.update(0.2)
+        e.cmd("guidechord off")                                      # off: not even watched
+        self.assertFalse(B.watching)
+        keys.PADFORWARD = keys.PADBACK = True
+        e.update(0.2)
+        self.assertFalse(W.frame.shown)
+        keys.PADFORWARD = keys.PADBACK = False
+        e.cmd("guidechord on")
+        self.assertTrue(B.watching)
+        self.assertIn("Select held / + Start", e.ns.Guide.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_holding_select_opens_the_field_guide(self):
+        e = self.env()
+        W, B, keys = e.ns.GuideWindow, e.ns.GuideBasics, e.mock.keysDown
+        e.update(0.2)
+        keys.PADBACK = True                                          # a short press: the game's alone
+        e.update(0.2)
+        keys.PADBACK = False
+        e.update(0.5)
+        self.assertFalse(W.frame and W.frame.shown)
+        keys.PADBACK = True                                          # held: the Field Guide, once
+        e.update(B.HOLD + 0.2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.kind, "held")
+        e.update(2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.count, 1)
+        self.assertIsNone(e.mock.overrides["PADBACK"])               # watched, never bound
+        keys.PADBACK = False
+        e.update(0.2)
+        keys.PADBACK = True                                          # held again: it closes
+        e.update(B.HOLD + 0.2)
+        self.assertFalse(W.frame.shown)
+        keys.PADBACK = False
+        e.update(0.2)
+        # the game's events: held is timed from Select's own, and its release ends it
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADBACK")
+        keys.PADBACK = True
+        e.update(0.2)
+        e.mock.fire("GAMEPAD_BUTTON_UP", "PADBACK")
+        keys.PADBACK = False
+        e.update(1)
+        self.assertFalse(W.frame.shown)                              # let go too soon: nothing
+        keys.PADBACK = True
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADBACK")
+        e.update(B.HOLD + 0.2)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.route, "event")
+        keys.PADBACK = False
+        e.mock.fire("GAMEPAD_BUTTON_UP", "PADBACK")
+        e.update(0.2)
+        self.assertIsNone(B.selectAt)                                # (let go: nothing left to time)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_game_s_event_is_heard_when_it_sends_one(self):
+        e = self.env()
+        W, B, keys = e.ns.GuideWindow, e.ns.GuideBasics, e.mock.keysDown
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PAD1")                   # another button: still looking
+        self.assertFalse(B.heard)
+        keys.PADBACK = True
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADBACK")
+        self.assertTrue(B.heard)                                     # the game sends it: no more looking
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADFORWARD")             # (Start: down by the event, before IsKeyDown)
+        e.update(0.1)
+        self.assertTrue(W.frame.shown)
+        self.assertEqual(B.route, "event")
+        e.mock.fire("GAMEPAD_BUTTON_UP", "PADFORWARD")
+        keys.PADFORWARD = True
+        e.mock.fire("GAMEPAD_BUTTON_DOWN", "PADFORWARD")
+        e.update(0.1)
+        self.assertFalse(W.frame.shown)
+        self.assertEqual(B.count, 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_select_and_start_are_only_watched_in_the_gamepad_ui(self):
+        e = Env(db="{ v = 14, asked = true, enabled = true, always = true, screenAsked = true }", style="0")
+        e.update(0.5)
+        B = e.ns.GuideBasics
+        self.assertTrue(e.ns.Guide.active)
+        self.assertFalse(B.watching)                                 # mouse and keyboard: nothing runs
+        e.mock.keysDown.PADBACK = e.mock.keysDown.PADFORWARD = True
+        e.update(0.2)
+        self.assertFalse(e.ns.GuideWindow.frame and e.ns.GuideWindow.frame.shown)
         self.assertEqual(e.errors(), [])
 
 

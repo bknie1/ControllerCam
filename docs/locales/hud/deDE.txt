@@ -783,6 +783,8 @@ Die roten Fehlermeldungen des Spiels ausblenden
 „Zauber ist noch nicht bereit“, „Nicht genug Mana“ und dergleichen in der Bildschirmmitte werden ausgeblendet
 Meldungen „noch nicht bereit“ ausblenden
 „Der Zauber ist noch nicht bereit“, „Die Fähigkeit ist noch nicht bereit“ und „Der Gegenstand ist noch nicht bereit“ bleiben aus der Bildschirmmitte fern; die anderen roten Meldungen des Spiels erscheinen weiterhin
+Die Meldung „nichts zu fokussieren“ ausblenden
+Select ohne offenes Fenster meldet nur, dass es nichts gibt, wohin der Fokus gehen kann; diese Zeile bleibt aus der Bildschirmmitte fern
 Versteckt
 Vom Spiel
 Eine Zeile
@@ -2160,6 +2162,51 @@ Spielen
 Fragen
 Anpingen
 Hier gibt es nichts zu zeigen.
+Der Feldführer
+Halte %s, um ihn zu öffnen
+Halte %s eine halbe Sekunde, um ihn zu öffnen oder zu schließen. Ein kurzer Druck gehört weiter dem Spiel und tut, was er immer getan hat.
+%s + %s tut dasselbe.
+Die Feldführer-Tasten im Spielmenü und auf deiner Gamepad-Leiste öffnen ihn ebenfalls.
+LB und RB blättern durch die Seiten, das Steuerkreuz geht die Liste hinauf und hinunter. B schließt ihn.
+Er füllt sich beim Spielen: die Kreaturen, die du bekämpfst, die Orte, die du durchwanderst, was du sammelst und was es einbringt.
+%s sortiert sie und bewegt, worauf du zeigst
+Bei offenen Taschen sortiert %s sie. Die Taschen des Spiels bleiben, wie sie sind; das HUD fügt nur die Taste hinzu.
+Beim Händler, an der Bank, im Handel oder am Briefkasten bewegt %s den Gegenstand, auf den du zeigst. Ein Druck genügt, du brauchst kein Menü zum Verkaufen oder Einlagern.
+Halte %s auf einem Gegenstand, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören.
+Außerhalb dieser Fenster gehört %s wieder dem Spiel.
+Händler und Schlau verkaufen
+Verkauft, wofür ein Händler am besten zahlt
+Schlau verkaufen steht neben den Reitern des Händlers. Es listet auf, was es verkaufen würde, und wartet auf dein Ja, damit nichts aus Versehen weggeht.
+Sobald du dir das Auktionshaus angesehen hast, behält es, was sich dort besser verkauft und was deine Berufe noch brauchen.
+Was du zum Behalten markierst, wird nie verkauft.
+Questgespräch
+Ein Gespräch wird zur Szene
+Du und der NPC steht euch gegenüber, mit seinen Worten, dem Questauftrag und den Belohnungen auf einem Bildschirm.
+Der rechte Stick scrollt lange Texte. Das Fenster des Spiels arbeitet darunter weiter, also tut der Controller dort, was er immer tut.
+Anfangs ist es aus, weil es noch neu ist. Schalte es in den Optionen des HUD ein.
+Dungeons auf der Karte
+%s auf der Weltkarte
+Öffne die Weltkarte und drücke %s: die Dungeons der Zone, die du ansiehst, jeder mit Karte und Bossen.
+Noch einmal %s oder B schließt sie, und die Karte des Spiels ist wie zuvor.
+In einem Dungeon öffnet sich die Weltkarte mit seiner Karte, auf der Ebene, auf der du warst.
+Angeln mit einer Taste
+Mit einer Angel in der Hand wirft Interagieren aus
+Mit einer Angel in der Hand wirft deine Interaktionstaste aus. Wenn der Schwimmer zuckt, holt dieselbe Taste den Fisch ein.
+Drück sie zweimal schnell, um einen Köder an die Angel zu machen.
+B steckt die Angel weg und gibt dir deine Waffen zurück.
+Im Kampf tut es nie etwas, und /cchud fish pausiert es, wenn du die Taste für dich willst.
+Optionen und Module
+Optionen > AddOns > ControllerCam > HUD
+Jeder Teil des HUD hat dort einen Schalter. Ein Teil, den du ausschaltest, wird nach dem nächsten Neuladen nicht mehr geladen und kostet nichts.
+Wo das Spiel eine eigene Einstellung hat, nutzt das HUD diese, damit die Menüs des Spiels und des HUD immer übereinstimmen.
+Das Zahnrad oben im Feldführer öffnet sie, ebenso /cchud config.
+(aus)
+In deinen Optionen ausgeschaltet.
+Was das HUD dem Controller hinzufügt, und warum. Diese Seite bleibt im Feldführer, als letzter Reiter.
+Optionen
+Select halten öffnet den Feldführer
+halte die Zurück-Taste (Select) eine halbe Sekunde oder drücke sie mit Start, um den Feldführer zu öffnen oder zu schließen. Die Tasten werden nur beobachtet, nie übernommen: ein kurzer Druck tut weiter, was das Spiel vorsieht
+öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum
 Neues
 Bestiarium
 Fauna
@@ -2172,6 +2219,7 @@ Stoff
 Gegenstände
 Geld
 Spiele
+Grundlagen
 in Reichweite Eurer Fertigkeit
 von Euch geholt
 Seite
