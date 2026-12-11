@@ -80,6 +80,8 @@ Flugspiel: Klänge
 die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele
 Poker (Texas Hold'em), Blackjack und das Kartenduell, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud duel (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und das Duell gegen die Trainingspuppe; oder eröffne einen Poker- oder Dueltisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
+Kartenspiele: Klänge
+die eigenen Klänge des Spiels an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Chips gesetzt werden, ein Klicken, wenn du am Tisch deiner Gruppe dran bist, ein Glockenton, wenn du gewinnst, und ein dumpfer Ton, wenn du verlierst. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1360,6 +1362,7 @@ Pot %d
 %s gewinnt %d
 Hand %d: das Geben passte zu den versiegelten Zahlen
 Hand %d: das Geben passte nicht zu den versiegelten Zahlen
+Du gewinnst %d
 Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
@@ -1386,6 +1389,8 @@ Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Das Haus zieht bis 17.
 Du hast keine Chips mehr. Das Haus gibt dir einen neuen Stapel.
 Dein Einsatz: %d
+Du verlierst %d
+Unentschieden
 Blackjack gegen das Haus öffnen oder schließen, um Chips (nie um Gold): ein Goblin gibt, das Haus bleibt bei jeder 17 stehen, und Blackjack zahlt 3 zu 2. Du spielst allein; deine Chips bleiben erhalten
 Schlag
 Abwehr
@@ -2090,6 +2095,71 @@ Davor: %s
 Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
 Öffnen
 Noch nichts hier. Jedes Wesen, jeder Ort und jeder Fund, den der Feldführer festhält, erscheint hier, das Neueste zuerst, und ebenso alles, was er neu über sie erfährt.
+Flugspiel
+Angel-Bestenliste der Gilde
+deine Gruppe
+deinen Schlachtzug
+deine Gilde
+ein Flüstern
+in der Nähe
+Noch nicht gespielt
+%d gewonnen, %d verloren
+Gegen NSC-Spieler oder deine Gruppe
+Chips %d, %d von %d Händen gewonnen
+Dein Bestes: %d Runden
+Einträge auf der Liste: %d
+Noch keine Einträge
+Gewonnen
+Verloren
+Unentschieden
+%d gespielt: %d gewonnen, %d verloren, %d unentschieden. Gegen die Trainingspuppe: %d.
+Noch nicht gespielt.
+Verdiente Kreaturenkarten: %d von %d.
+Verdiente Kreaturenkarten: %d.
+%s gegen %s, %d Züge
+die Trainingspuppe
+Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
+Chips %d (am meisten: %d). %d von %d Händen gewonnen.
+Gegen das Goblin-Haus, um Chips, nie um Gold.
+Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
+Deiner: %d Runden, %s
+%s: %d Runden, %s
+Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
+%s: %s, %.1f Pfund
+ein Fisch
+A öffnet es. Übe gegen die Trainingspuppe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
+A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
+A öffnet es. Das Haus gibt immer.
+Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
+Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
+HUD %s, gehört über %s, %s
+In deiner Gruppe: kein HUD gehört
+In deiner Gruppe. Ihr HUD wurde nicht gehört: Vielleicht haben sie es nicht, oder ihre Nachrichten erreichen dich noch nicht.
+Ihr HUD: Version %s.
+Zuletzt gehört %s, über %s.
+In deiner Gruppe.
+Spielt: %s.
+Noch keine Spiele bekannt.
+Länger nicht gehört: Vielleicht haben sie sich abgemeldet.
+Spiele
+Spieler
+Fragen, wer in der Nähe ist
+Jedes HUD in deiner Gruppe, deiner Gilde und in deiner Nähe wird gebeten zu antworten
+Wer es spielt
+Noch niemand gehört.
+A bittet jedes HUD, das dich hören kann, zu antworten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
+Ein HUD wird auch gehört, wenn es Hallo sagt: wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
+A bittet ihr HUD zu antworten. Die Antwort erscheint im Chat, mit dem Weg, auf dem sie zurückkam.
+Die Verbindung zu den HUDs anderer Spieler ist aus: Schalte sie in den Optionen ein, um hier andere Spieler zu sehen.
+Spieler mit dem HUD gehört: %d (%d kürzlich).  Du bist in %s.
+einer Gruppe und einer Gilde
+einer Gruppe
+einer Gilde
+keiner Gruppe und keiner Gilde
+Spielen
+Fragen
+Anpingen
+Hier gibt es nichts zu zeigen.
 Neues
 Bestiarium
 Fauna
@@ -2101,6 +2171,7 @@ Leder
 Stoff
 Gegenstände
 Geld
+Spiele
 in Reichweite Eurer Fertigkeit
 von Euch geholt
 Seite
@@ -2693,7 +2764,6 @@ Bestätigen: %s
 Wie viele
 Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
-Spielen
 Häuser
 Put einlösen
 Lektion abschließen

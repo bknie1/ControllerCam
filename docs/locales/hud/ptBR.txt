@@ -80,6 +80,8 @@ Jogo de voo: sons
 os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas
 pôquer (Texas Hold'em), blackjack e o duelo de cartas, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud duel (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e o duelo contra o boneco de treino; ou abra uma mesa de pôquer ou de duelo para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
+Jogos de cartas: sons
+os sons do próprio jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando fichas são apostadas, um clique quando é sua vez na mesa do seu grupo, um sino quando você ganha e uma nota surda quando perde. Tocam como efeitos sonoros, no volume que o jogo tem para eles
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -1360,6 +1362,7 @@ Pote %d
 %s ganha %d
 Mão %d: a distribuição bateu com os números lacrados
 Mão %d: a distribuição não bateu com os números lacrados
+Você ganha %d
 Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 Quantos PNJs
@@ -1386,6 +1389,8 @@ Escolha sua aposta com o direcional, depois A dá as cartas.
 A banca compra até 17.
 Você ficou sem fichas. A banca lhe dá uma nova pilha.
 Sua aposta: %d
+Você perde %d
+Empate
 abre ou fecha o blackjack contra a banca, por fichas (nunca por ouro): um goblin dá as cartas, a banca para em qualquer 17 e blackjack paga 3 para 2. Você joga sozinho; suas fichas ficam guardadas
 Golpe
 Guarda
@@ -2090,6 +2095,71 @@ Antes: %s
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
 Nada aqui ainda. Cada criatura, lugar e achado que o Guia de campo registrar aparecerá aqui, o mais novo primeiro, e também cada coisa nova que ele aprender sobre eles.
+Jogo de voo
+Placar de pesca da guilda
+seu grupo
+sua raide
+sua guilda
+um sussurro
+por perto
+Ainda não jogado
+%d vitórias, %d derrotas
+Contra jogadores PNJ ou seu grupo
+Fichas %d, %d mãos ganhas de %d
+Seu melhor: %d rodadas
+Recordes no placar: %d
+Nenhum recorde ainda
+Vitória
+Derrota
+Empate
+Jogadas %d: %d vitórias, %d derrotas, %d empates. Contra o boneco de treino: %d.
+Ainda não jogado.
+Cartas de criatura ganhas: %d de %d.
+Cartas de criatura ganhas: %d.
+%s contra %s, %d turnos
+o boneco de treino
+Texas Hold'em por fichas, nunca por ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
+Fichas %d (o máximo que você teve: %d). %d mãos ganhas de %d.
+Contra a casa goblin, por fichas, nunca por ouro.
+Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
+Suas: %d rodadas, %s
+%s: %d rodadas, %s
+Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
+%s: %s, %.1f lb
+um peixe
+A abre. Treine contra o boneco de treino ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
+A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
+A abre. A casa sempre dá as cartas.
+O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
+Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
+HUD %s, ouvido por %s, %s
+No seu grupo: nenhum HUD ouvido
+No seu grupo. O HUD dele não foi ouvido: talvez ele não tenha, ou as mensagens dele ainda não chegam até você.
+HUD dele: versão %s.
+Ouvido pela última vez %s, por %s.
+No seu grupo.
+Joga: %s.
+Nenhum jogo conhecido ainda.
+Não ouvido há um tempo: talvez tenha saído do jogo.
+jogos
+jogadores
+Perguntar quem está por perto
+Cada HUD no seu grupo, na sua guilda e perto de você é chamado a responder
+Quem joga
+Ninguém ouvido ainda.
+A pede a cada HUD que pode ouvir você que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador entra nesta lista.
+Um HUD também é ouvido quando diz olá: quando o jogador entra no seu grupo, ou entra no jogo enquanto você está online.
+A pede ao HUD dele que responda. A resposta aparece no chat, com o caminho pelo qual voltou.
+A conexão com os HUDs de outros jogadores está desligada: ligue-a nas opções para ver outros jogadores aqui.
+Jogadores com o HUD ouvidos: %d (%d recentemente).  Você está em %s.
+um grupo e uma guilda
+um grupo
+uma guilda
+nenhum grupo nem guilda
+Jogar
+Perguntar
+Chamar
+Nada para mostrar aqui.
 Recentes
 Bestiário
 Fauna
@@ -2101,6 +2171,7 @@ Couros
 Tecido
 Itens
 Dinheiro
+Jogos
 ao alcance da sua perícia
 coletado por você
 Página
@@ -2693,7 +2764,6 @@ Confirmar: %s
 Quantas
 Tipo de operação
 Negociando %s: escolha o tipo de operação e quantas, depois confirme.
-Jogar
 Casas
 Usar a put
 Fechar a lição

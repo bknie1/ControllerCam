@@ -4,7 +4,8 @@
 --   Recent (what it recorded and learned lately, newest first: where it always opens), Bestiary and Fauna (the creatures you came across, telling more the more you
 --   defeat), Flora, Fish and Ore (every herb, fish and ore, where each is found and what it pays), Places (the
 --   zones you walked), then Hides, Cloth, Items and Money (what is worth your time: what to sell of what you hold,
---   what to gather with your skills, what to make with your recipes, each with its reasons).
+--   what to gather with your skills, what to make with your recipes, each with its reasons), and Games (the
+--   games the HUD plays, your scores, and the players whose HUD yours has heard: GuideGames.lua).
 -- The Fish page is also the fish journal (FishJournal.lua): X goes round every fish, your catches, the waters,
 -- the tackle and your guild's board, and A does what the chosen row is for.
 -- With the controller: the shoulder buttons go left and right along the pages, the D-pad up and down the list, left and
@@ -29,17 +30,18 @@ local W = { page = "journal", index = 1, top = 1, rows = {}, list = {}, tabs = {
             shown = 8 }
 ns.GuideWindow = W
 
-W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "places", "skinning", "cloth", "item", "money" }
-W.GAP_BEFORE = { bestiary = true, skinning = true }  -- the pages come in three parts: the news, the world, the goods
+W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "places", "skinning", "cloth", "item", "money",
+            "games" }
+W.GAP_BEFORE = { bestiary = true, skinning = true, games = true }  -- four parts: the news, the world, the goods, games
 W.TITLES = { journal = L["Recent"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
              fishing = L["Fish"], mining = L["Ore"], places = L["Places"], skinning = L["Hides"], cloth = L["Cloth"],
-             item = L["Items"], money = L["Money"] }
+             item = L["Items"], money = L["Money"], games = L["Games"] }
 W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interface\\Icons\\Ability_DualWield",
             fauna = "Interface\\Icons\\Ability_Hunter_Pet_Wolf", herbalism = "Interface\\Icons\\INV_Misc_Flower_02",
             fishing = "Interface\\Icons\\INV_Misc_Fish_02", mining = "Interface\\Icons\\INV_Ore_Copper_01",
             places = "Interface\\Icons\\INV_Misc_Map_01", skinning = "Interface\\Icons\\INV_Misc_LeatherScrap_03",
             cloth = "Interface\\Icons\\INV_Fabric_Linen_01", item = "Interface\\Icons\\INV_Misc_Bag_08",
-            money = "Interface\\Icons\\INV_Misc_Coin_01" }
+            money = "Interface\\Icons\\INV_Misc_Coin_01", games = "Interface\\Icons\\INV_Misc_Ticket_Tarot_Stack_01" }
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD1", "PAD3", "PAD4",
            "PAD2", "PADRTRIGGER", "ESCAPE" }
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
@@ -383,7 +385,10 @@ local function Build()
     if frame.readClick.RegisterForClicks then frame.readClick:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
     frame.readClick:SetScript("OnClick", ns.Protect(function(_, mouse) W:TurnStory(mouse == "RightButton" and -1 or 1) end))
     for _, x in ipairs({ frame.readTitle, frame.readTag, frame.read, frame.readFoot, frame.readClick }) do x:Hide() end
-    frame:SetScript("OnUpdate", ns.Protect(function(_, elapsed) W:Turnover(elapsed) end))
+    frame:SetScript("OnUpdate", ns.Protect(function(_, elapsed)
+        W:Turnover(elapsed)
+        W:Live(elapsed)
+    end))
 
     W.keys = ns.PadKeys("Guide", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
     frame:SetScript("OnHide", ns.Protect(function() W.keys:Set(false); Fishing() end))
@@ -833,6 +838,16 @@ end
 
 -- The next of a kin's likenesses, every few seconds: fading out, the next one drawn, fading in. Never in a fight
 -- (the game has better things to draw then), and only while the book is open
+-- A page that changes on its own (the Games page: players heard) is drawn again every so often while it shows
+function W:Live(elapsed)
+    local S = Source()
+    if not (S and S.live and frame and frame:IsShown()) or self.reading then self.liveWait = 0 return end
+    self.liveWait = (self.liveWait or 0) + (tonumber(elapsed) or 0)
+    if self.liveWait < S.live then return end
+    self.liveWait = 0
+    self:Refresh()
+end
+
 function W:Turnover(elapsed)
     local c, m = self.cycle, frame and frame.model
     if not (c and m and frame:IsShown() and m.SetAlpha) then return end
@@ -1086,12 +1101,11 @@ function W:Hint()
         end
         if S.filters then Add("PAD3", L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)])) end
         local chosen = self.list[self.index]
-        if S.Activate and chosen then
-            -- (a page whose rows differ says what A does with this one, or nothing where it has no use)
-            local verb = S.verb
-            if S.Verb then verb = S.Verb(chosen, self) end
-            if verb then Add("PAD1", verb) end
-        end
+        local verb = S.verb
+        if type(verb) == "function" then verb = chosen and verb(chosen) end
+        -- (a page whose rows differ says what A does with this one, or nothing where it has no use)
+        if S.Verb and chosen then verb = S.Verb(chosen, self) end
+        if S.Activate and chosen and verb then Add("PAD1", verb) end
         if self:Turns() then Add("PADRTRIGGER", ns.db.guideDetails and L["Portrait"] or L["Details"]) end
         Add("PAD2", L["Close"])
         return hint
@@ -1217,7 +1231,7 @@ function W:Pad(button)
     elseif button == "PAD1" then
         if S then
             local chosen = self.list[self.index]
-            if S.Activate and chosen then S.Activate(chosen, self) end
+            if S.Activate and chosen and S.Activate(chosen, self) and frame:IsShown() then self:Refresh() end
         else
             self:Farm()
         end

@@ -15,8 +15,7 @@
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
 local L = ns.L
-local C = ns.colors
-local K, T, D = ns.Cards, ns.Table, ns.Duel
+local K, T, D, U = ns.Cards, ns.Table, ns.Duel, ns.TableUI   -- (the look every table game shares: TableUI.lua)
 
 local W = { row = {} }
 ns.DuelWindow = W
@@ -24,9 +23,11 @@ ns.DuelWindow = W
 W.KEYS = { "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 W.SHOWN = 6             -- cards in the row at once
-local WIDTH, HEIGHT = 760, 480
-local CARD_W, CARD_H = 100, 136
-local GOLD = "|cffffd24d"
+W.ROW_Y = -292          -- where the row rests, from the window's top
+W.LIFT = 8              -- how far the picked card stands up
+local WIDTH = U.WIDTH
+local CARD_W = U.PLAY.large[1]
+local GOLD = U.GOLD
 local BAR_W = 220
 
 local frame
@@ -66,8 +67,8 @@ end
 ---------------------------------------------------------------------------
 local function Side(top)
     local s = {}
-    s.name = ns.FontString(frame, 12, "LEFT")
-    s.name:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, top)
+    s.name = U.Text(frame, "head")
+    s.name:SetPoint("TOPLEFT", frame, "TOPLEFT", 18, top)
     s.barBack = frame:CreateTexture(nil, "BORDER")
     s.barBack:SetSize(BAR_W, 8)
     s.barBack:SetPoint("TOPLEFT", s.name, "BOTTOMLEFT", 0, -5)
@@ -76,113 +77,64 @@ local function Side(top)
     s.bar:SetHeight(8)
     s.bar:SetPoint("TOPLEFT", s.barBack, "TOPLEFT")
     s.bar:SetColorTexture(0.25, 0.75, 0.3, 1)
-    s.line = ns.FontString(frame, 11, "LEFT")
+    s.line = U.Text(frame, "body")
     s.line:SetPoint("TOPLEFT", s.barBack, "BOTTOMLEFT", 0, -5)
-    s.piles = ns.FontString(frame, 9, "LEFT")
+    s.piles = U.Text(frame, "note")
     s.piles:SetPoint("TOPLEFT", s.line, "BOTTOMLEFT", 0, -3)
-    s.piles:SetTextColor(unpack(C.muted))
-    s.banners = ns.FontString(frame, 10, "RIGHT")
+    s.banners = U.Text(frame, "body", "RIGHT")
     s.banners:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, top - 2)
     s.banners:SetWidth(360)
     return s
 end
 
 local function Build()
-    frame = CreateFrame("Frame", "ControllerCamHUD_DuelWindow", UIParent)
-    frame:SetSize(WIDTH, HEIGHT)
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-    frame:SetFrameStrata("DIALOG")
-    frame:EnableMouse(true)
-    frame.back = frame:CreateTexture(nil, "BACKGROUND")
-    frame.back:SetAllPoints(frame)
-    frame.back:SetColorTexture(0.04, 0.06, 0.08, 0.96)
-    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" } }) do
-        local t = frame:CreateTexture(nil, "BORDER")
-        t:SetPoint(side[1], frame, side[1])
-        t:SetPoint(side[2], frame, side[2])
-        t:SetHeight(1)
-        t:SetColorTexture(0.95, 0.8, 0.4, 0.6)
-    end
-    frame.title = ns.FontString(frame, 15, "LEFT")
-    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, -10)
-    frame.title:SetText(L["Card duel"])
-    frame.sub = ns.FontString(frame, 9, "LEFT")
-    frame.sub:SetPoint("LEFT", frame.title, "RIGHT", 10, -1)
-    frame.sub:SetTextColor(unpack(C.muted))
+    frame = U.Window("ControllerCamHUD_DuelWindow", L["Card duel"], W, function() W:Clock() end)
 
-    W.them = Side(-38)
+    W.them = Side(-40)
 
     -- the middle: the card just played, what it did, whose turn
-    frame.field = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    frame.field:SetPoint("TOPLEFT", frame, "TOPLEFT", 14, -112)
-    frame.field:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -14, -112)
-    frame.field:SetHeight(128)
-    frame.field:SetColorTexture(0.12, 0.09, 0.06, 0.95)
-    W.played = K.NewPlayCard(frame, 82, 112)
-    W.played:SetPoint("TOPLEFT", frame, "TOPLEFT", 30, -120)
-    frame.last = ns.FontString(frame, 12, "LEFT")
-    frame.last:SetPoint("TOPLEFT", frame, "TOPLEFT", 130, -128)
+    U.Felt(frame, 104, 224)
+    frame.field = frame.felt
+    W.played = U.PlayCard(frame, "small")
+    U.Place(W.played, "TOPLEFT", frame, "TOPLEFT", 30, -108)
+    frame.last = U.Text(frame, "head")
+    frame.last:SetPoint("TOPLEFT", frame, "TOPLEFT", 130, -116)
     frame.last:SetWidth(WIDTH - 160)
-    frame.status = ns.FontString(frame, 11, "LEFT")
+    frame.status = U.Text(frame, "body")
     frame.status:SetPoint("TOPLEFT", frame.last, "BOTTOMLEFT", 0, -10)
     frame.status:SetWidth(WIDTH - 160)
     if frame.status.SetWordWrap then frame.status:SetWordWrap(true) end
-    frame.turn = ns.FontString(frame, 11, "LEFT")
-    frame.turn:SetPoint("TOPLEFT", frame.status, "BOTTOMLEFT", 0, -10)
-    frame.fair = ns.FontString(frame, 8, "RIGHT")
-    frame.fair:SetPoint("BOTTOMRIGHT", frame.field, "BOTTOMRIGHT", -8, 6)
-    frame.fair:SetTextColor(unpack(C.muted))
+    frame.fair = U.Text(frame, "small", "RIGHT")
+    frame.fair:SetPoint("BOTTOMRIGHT", frame.felt, "BOTTOMRIGHT", -8, 6)
 
-    W.mine = Side(-248)
-    frame.why = ns.FontString(frame, 9, "RIGHT")
-    frame.why:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, -282)
+    W.mine = Side(-230)
+    frame.why = U.Text(frame, "note", "RIGHT")
+    frame.why:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -18, -262)
     frame.why:SetWidth(420)
-    frame.why:SetTextColor(1, 0.55, 0.4)
+    frame.why:SetTextColor(unpack(U.COLOURS.warn))
 
     -- the row of cards
     local across = W.SHOWN * (CARD_W + 8) - 8
     for i = 1, W.SHOWN do
-        local c = K.NewPlayCard(frame, CARD_W, CARD_H)
-        c.x = (WIDTH - across) / 2 + (i - 1) * (CARD_W + 8)
-        c:SetPoint("TOPLEFT", frame, "TOPLEFT", c.x, -310)
+        local c = U.PlayCard(frame, "large")
+        U.Place(c, "TOPLEFT", frame, "TOPLEFT", (WIDTH - across) / 2 + (i - 1) * (CARD_W + 8), W.ROW_Y)
         c:EnableMouse(true)
         c:SetScript("OnMouseUp", ns.Protect(function() W:Click(i) end))
         c.lit = c:CreateTexture(nil, "OVERLAY")
         c.lit:SetPoint("TOPLEFT", c, "BOTTOMLEFT", 0, -2)
         c.lit:SetPoint("TOPRIGHT", c, "BOTTOMRIGHT", 0, -2)
         c.lit:SetHeight(3)
-        c.lit:SetColorTexture(1, 0.82, 0.3, 1)
+        c.lit:SetColorTexture(unpack(U.COLOURS.gold))
         c.lit:Hide()
-        c.tag = ns.FontString(c, 8, "CENTER")              -- (whose it is, in the draft; brought, at home)
+        c.tag = U.Text(c, "small", "CENTER")              -- (whose it is, in the draft; brought, at home)
         c.tag:SetPoint("BOTTOM", c, "BOTTOM", 0, 5)
         c.tag:SetWidth(CARD_W - 8)
         W.row[i] = c
     end
-    frame.more = ns.FontString(frame, 9, "CENTER")
-    frame.more:SetPoint("TOP", frame, "TOP", 0, -452)
-    frame.more:SetTextColor(unpack(C.muted))
-    frame.hint = ns.FontString(frame, 9, "LEFT")
-    frame.hint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 14, 10)
-    frame.hint:SetTextColor(unpack(C.muted))
+    frame.more, frame.turn = frame.score.left, frame.score.right
 
-    W.keys = ns.PadKeys("Duel", W.KEYS, function(key) W:Pad(key) end, function() frame:Hide() end)
-    W.act = {}                                            -- (each of A, X and Y bound only while it has a use)
-    for which, key in pairs(W.ACT) do
-        W.act[which] = ns.PadKeys("Duel" .. which:upper(), { key }, function(k) W:Pad(k) end)
-    end
-    frame:SetScript("OnHide", ns.Protect(function()
-        W.keys:Set(false)
-        for _, k in pairs(W.act) do k:Set(false) end
-    end))
-    local wait = 0
-    frame:SetScript("OnUpdate", ns.Protect(function(_, dt)        -- (the turn's seconds count down)
-        wait = wait - (dt or 0)
-        if wait > 0 then return end
-        wait = 0.5
-        W:Clock()
-    end))
+    U.Keys(W, "Duel", W.KEYS, frame)
     frame:Hide()
-    W.frame = frame
 end
 
 ---------------------------------------------------------------------------
@@ -327,11 +279,16 @@ function W:Refresh()
 
     -- the card just played
     local last = playing and f.last
+    local sides = playing and f.sides
+    if U.Changed(W, "played", last and table.concat({ v.match, f.turn, last.who, last.key, #sides[1].hand,
+        #sides[2].hand, #sides[1].discard, #sides[2].discard }, ":")) then
+        W.played.was = nil                                -- (a card played: it comes down, even the same again)
+    end
     if last then
-        K.PaintPlay(W.played, W.Info(last.key, v.classes[last.who]))
+        U.PaintPlay(frame, W.played, W.Info(last.key, v.classes[last.who]))
         frame.last:SetText(Did(last, names))
     else
-        K.PaintPlay(W.played, nil)
+        U.PaintPlay(frame, W.played, nil)
         frame.last:SetText("")
     end
     local fair = D.fair
@@ -348,7 +305,7 @@ function W:Refresh()
         local item = row[from + i]
         c.tag:SetText("")
         if item then
-            K.PaintPlay(c, W.Info(item.key, v and v.classes[mine]))
+            U.PaintPlay(frame, c, W.Info(item.key, v and v.classes[mine]), false, (i - 1) * U.DEAL_STEP)
             local up = from + i == D.pick
             local dim = false
             if kind == "hand" then
@@ -364,12 +321,11 @@ function W:Refresh()
                 if D.IsBrought(item.key) then c.tag:SetText(GOLD .. L["Brought to the draft"] .. "|r") end
                 if up then why = item.owned and "" or D.HowToEarn(item.key) end
             end
-            c:SetAlpha(dim and 0.45 or 1)
-            c:ClearAllPoints()
-            c:SetPoint("TOPLEFT", frame, "TOPLEFT", c.x, up and -300 or -310)
+            U.Dim(c, dim and 0.45 or 1)
+            U.Lift(c, up and W.LIFT or 0)
             if up then c.lit:Show() else c.lit:Hide() end
         else
-            K.PaintPlay(c, nil)
+            U.PaintPlay(frame, c, nil)
             c.lit:Hide()
         end
     end
@@ -378,6 +334,17 @@ function W:Refresh()
     frame.turn:SetText("")
     W:Clock()
 
+    -- your turn or your pick (at a party's table); the end of the match across the felt
+    if U.Changed(W, "turn", not D.practice and ((D.MyTurn() and f and ("t" .. v.match .. ":" .. f.turn))
+        or (D.MyPick() and f and f.draft and ("d" .. v.match .. ":" .. (#f.draft.cards[1] + #f.draft.cards[2]))))) then
+        U.Sound("turn")
+    end
+    if U.Changed(W, "over", v and v.phase == "over" and (v.match .. ":" .. v.ended)) then
+        local who = tonumber(v.ended:match("(%d)$") or "")
+        local how = v.ended:sub(1, 1)
+        U.Banner(frame, Status(t, v, f, names), how ~= "t" and me and who and (who == me) or nil, 166)
+    end
+
     -- what the buttons do
     local choices = D.Choices()
     local hints = {}
@@ -385,9 +352,7 @@ function W:Refresh()
     if choices.a then hints[#hints + 1] = { "PAD1", choices.a[1] } end
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
-    hints[#hints + 1] = { "PAD2", L["Close"] }
-    ns.Hints(frame.hint, hints, W.Press)
-    for which, k in pairs(W.act) do k:Set(choices[which] ~= nil) end
+    U.Hints(W, hints, choices)
 end
 
 ---------------------------------------------------------------------------
@@ -425,17 +390,12 @@ function W:Click(slot)
     self:Refresh()
 end
 
-function W:Close()
-    if frame then frame:Hide() end
-    if self.keys then self.keys:Set(false) end
-    for _, k in pairs(self.act or {}) do k:Set(false) end
-end
+function W:Close() U.Close(self) end
 
 function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
-    frame:Show()
-    self.keys:Set(true)
+    U.Open(self)
     D.Collect()                                           -- (cards earned since the last look)
     T.Ask()                                               -- (a table opened before you came)
     self:Refresh()

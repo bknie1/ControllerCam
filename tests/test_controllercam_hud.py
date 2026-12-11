@@ -34209,15 +34209,17 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(f.name.text, "Arathi Highlands")            # the place you stand in
         self.assertIn("a new place", W.rows[1].sub.text)
         self.assertIn("Open", f.hint.text)
-        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page: Money
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # round to the last page: Games
+        self.assertEqual(W.page, "games")
+        self.assertTrue(W.Pad(W, "PADLSHOULDER"))                    # and the one before it: Money
         self.assertEqual(W.page, "money")
         self.assertEqual(f.name.text, "Oily Blackmouth")             # the best thing your skills bring
         self.assertIn("Gather: 5s each", W.rows[1].sub.text)
         self.assertEqual(f.whereHead.text, "Where")
         self.assertIn("Wetlands", f.where.text)
         self.assertIn("By repute", f.lore.text)
-        for _ in range(5):                                           # down the tabs: Journal, Bestiary, Fauna,
-            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Flora, and Fish
+        for _ in range(6):                                           # down the tabs: Games, Journal, Bestiary,
+            self.assertTrue(W.Pad(W, "PADRSHOULDER"))                # Fauna, Flora, and Fish
         self.assertEqual(W.page, "fishing")
         self.assertEqual(plain(f.summary.text).split("     ")[:2], ["Every fish", "Fishing 100"])   # (the fish
         self.assertIn("kinds landed", f.summary.text)                # journal's page: FishJournal.lua)
@@ -42366,6 +42368,119 @@ class GuildPlay(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class GuideGames(unittest.TestCase):
+    """The Field Guide's Games page (ControllerCam_HUD_Guide: GuideGames.lua): the way into the table games with the
+    controller, your scores in each, and the players whose HUD yours has heard."""
+
+    MODULES = ("ControllerCam_HUD_Guide", "ControllerCam_HUD_Cards")
+
+    def games(self, e):
+        e.cmd("guide")
+        W = e.ns.GuideWindow
+        W.Page(W, "games")
+        return W
+
+    def names(self, W):
+        return [r.name for r in W.list.values()]
+
+    def choose(self, W, name):
+        i = self.names(W).index(name) + 1
+        W.Choose(W, i)
+        return W.list[i]
+
+    def test_the_games_are_listed_with_your_scores_and_a_opens_one(self):
+        e = Env(modules=list(self.MODULES))
+        e.lua.execute("""
+            local db = ControllerCamHUD.ns.db
+            db.cardDuelLog = { { result = "won", bot = true, turns = 12, against = "Training dummy" },
+                               { result = "lost", against = "Kel", turns = 9 } }
+            db.blackjack = { chips = 140, hands = 6, won = 4, most = 160 }
+            db.flightGameBoard = { { rounds = 7, score = 90, route = "Crossroads > Orgrimmar" } }
+        """)
+        W = self.games(e)
+        self.assertIn("Games", e.ns.GuideWindow.TITLES["games"])
+        names = self.names(W)
+        for name in ("Card duel", "Poker", "Blackjack", "Flight game", "Guild fishing board", "Ask who is around"):
+            self.assertIn(name, names)
+        subs = {r.name: r.sub for r in W.list.values()}
+        self.assertEqual(subs["Card duel"], "Won 1, lost 1")
+        self.assertEqual(subs["Blackjack"], "Chips 140, hands won 4 of 6")
+        self.assertEqual(subs["Flight game"], "Your best: 7 rounds")
+        self.choose(W, "Card duel")
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("Played 2: won 1, lost 1, even 0. Against the training dummy: 1.", facts)
+        self.assertIn("Lost against Kel, 9 turns", facts)
+        self.assertIn("Play", plain(W.frame.hint.text))
+        self.choose(W, "Flight game")
+        W.Refresh(W)
+        self.assertNotIn("Play", plain(W.frame.hint.text))                      # (it plays on a flight: no A)
+        self.choose(W, "Card duel")
+        W.Pad(W, "PAD1")                                                       # A: the guide closes, the duel opens
+        self.assertFalse(W.frame.IsShown(W.frame))
+        self.assertTrue(e.ns.DuelWindow.frame.IsShown(e.ns.DuelWindow.frame))
+        self.assertEqual(e.errors(), [])
+
+    def test_a_game_whose_module_is_off_says_how_to_switch_it_on(self):
+        e = Env(db="{ cardTable = false }", modules="game")
+        self.assertIsNone(e.ns.commands["poker"])
+        W = self.games(e)
+        self.choose(W, "Poker")
+        out = len(e.mock.printed)
+        W.Pad(W, "PAD1")
+        self.assertIn("/cchud cardtable on", "\n".join(list(e.mock.printed.values())[out:]))
+        self.assertEqual(e.errors(), [])
+
+    def test_your_party_shows_as_your_pool_of_players_and_a_pings_one(self):
+        party = Party(("Remy", "Kel", "Ana"), 3, modules=self.MODULES)
+        remy, kel = party["Remy"], party["Kel"]
+        party["Ana"].ns.db.comm = False                                        # (Ana's HUD keeps quiet)
+        for e in party.envs.values():
+            e.mock.fire("GROUP_ROSTER_UPDATE")
+        party.run(6)
+        W = self.games(remy)
+        rows = {r.name: r for r in W.list.values()}
+        self.assertIn("Kel", rows)
+        self.assertRegex(rows["Kel"].sub, r"^HUD [^,]+, heard by your party just now$")
+        self.assertEqual(rows["Ana"].sub, "In your group: no HUD heard")
+        self.assertNotIn("Remy", rows)
+        self.assertIn("Players with the HUD heard: 1 (1 lately).  You are in a group.", plain(W.frame.summary.text))
+        self.choose(W, "Kel")
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("Plays: Card duel, Poker", facts)
+        self.assertIn("In your group.", facts)
+        self.choose(W, "Card duel")
+        W.Refresh(W)
+        self.assertEqual(plain(W.frame.where.text), "Kel")                     # who in your pool plays it
+        self.choose(W, "Kel")
+        self.assertIn("Ping", plain(W.frame.hint.text))
+        out = len(remy.mock.printed)
+        W.Pad(W, "PAD1")                                                       # A: ask Kel's HUD to answer
+        party.run(3)
+        said = "\n".join(list(remy.mock.printed.values())[out:])
+        self.assertIn("Kel heard your WHISPER ping", said)
+        # X: only the players; and someone new is shown without pressing anything
+        W.Pad(W, "PAD3"); W.Pad(W, "PAD3")
+        self.assertNotIn("Card duel", self.names(W))
+        remy.lua.execute("ControllerCamHUD.ns.Comm.peers.Bo = { version = '1.6.19', games = { fish = 1 }, seen = GetTime(), channel = 'GUILD' }")
+        remy.update(2.5, 0.5)
+        rows = {r.name: r for r in W.list.values()}
+        self.assertIn("heard by your guild", rows["Bo"].sub)
+        for e in party.envs.values():
+            self.assertEqual(e.errors(), [])
+
+    def test_with_multiplayer_off_it_says_so_and_asks_nobody(self):
+        e = Env(modules=list(self.MODULES))
+        e.ns.db.comm = False
+        W = self.games(e)
+        self.assertIn("Talking to other players' HUDs is off", plain(W.frame.summary.text))
+        self.choose(W, "Ask who is around")
+        W.Refresh(W)
+        self.assertNotIn("Ask", plain(W.frame.hint.text).replace("Ask who", ""))
+        self.assertEqual(e.errors(), [])
+
+
 class Party:
     """A party of HUDs, each its own game session, whose quiet messages reach one another: what one sends to the
     party the others hear, a whisper only its player. For games at a table (Table.lua)."""
@@ -42385,10 +42500,10 @@ class Party:
         end
     end"""
 
-    def __init__(self, names, seed=7):
+    def __init__(self, names, seed=7, modules=("ControllerCam_HUD_Cards",)):
         self.names, self.envs = list(names), {}
         for n, name in enumerate(self.names):
-            e = Env(modules=["ControllerCam_HUD_Cards"])
+            e = Env(modules=list(modules))
             e.lua.eval(self.WIRE)(e.mock)
             e.mock.units.player.name = name
             others = [o for o in self.names if o != name]
@@ -43038,6 +43153,84 @@ LAY = """function(cards)
     end
     return f
 end"""
+
+
+class TableLook(unittest.TestCase):
+    """The look every table game shares (ControllerCam_HUD_Cards: TableUI.lua): one window, felt, band of chips or
+    score and line of buttons; cards dealt and turned over the same way; a banner and the game's sounds at a win.
+    Any UI change to one table game goes to all of them."""
+
+    blackjack = SoloTableGames.blackjack
+    stack = SoloTableGames.stack
+    press = SoloTableGames.press
+    WINDOWS = ("PokerWindow.lua", "BlackjackWindow.lua", "DuelWindow.lua")
+
+    def sounds(self, e):
+        e.lua.execute("PLAYED = {} PlaySound = function(kit, channel) PLAYED[#PLAYED + 1] = kit; return true end")
+        return lambda: list(e.lua.eval("PLAYED").values())
+
+    def test_every_table_game_is_drawn_from_the_one_shared_look(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
+        U = e.ns.TableUI
+        for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow")):
+            e.cmd(cmd)
+            f = e.ns[name].frame
+            self.assertEqual((f.width, f.height), (U.WIDTH, U.HEIGHT), name)
+            self.assertIsNotNone(f.felt, name)
+            self.assertIsNotNone(f.score, name)
+            self.assertEqual(list(f.title.tcolor.values())[:3], list(U.COLOURS.title.values()), name)
+            e.cmd(cmd)
+        root = os.path.join(ROOT, "ControllerCam_HUD_Cards")
+        rule = open(os.path.join(root, "TableUI.lua"), encoding="utf-8").read()
+        self.assertIn("Any change to\n-- how one table game looks, moves or sounds is made here", rule)
+        for file in self.WINDOWS:                                              # nothing of their own
+            text = open(os.path.join(root, file), encoding="utf-8").read()
+            for own in ("ns.FontString(", 'CreateFrame("Frame", "ControllerCamHUD_', "PlaySound", "SetFrameStrata",
+                        "ns.Hints(", "K.Paint(", "K.PaintPlay(", "K.NewFace(", "K.NewPlayCard("):
+                self.assertNotIn(own, text, file)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_card_dealt_drops_in_and_the_house_card_flashes_as_it_turns(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        U = e.ns.TableUI
+        self.press(e, W, "PAD1")                                               # A: deal
+        card = W.you[1]
+        self.assertLess(card.alpha, 1)                                         # on its way down
+        rest = card.base[5]
+        self.assertGreater(card.points[1][5], rest)
+        e.update(0.6, 0.05)
+        self.assertEqual(card.alpha, 1)
+        self.assertEqual(card.points[1][5], rest)                              # at rest
+        self.press(e, W, "PAD3")                                               # X: stand: the house turns its card
+        hidden = W.house[2]
+        self.assertEqual(hidden.card, "Ts")
+        self.assertTrue(hidden.flash.shown)
+        e.update(0.5, 0.05)
+        self.assertFalse(hidden.flash.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_win_shows_across_the_felt_with_the_games_sounds_and_they_can_be_switched_off(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        played = self.sounds(e)
+        self.press(e, W, "PAD1")                                               # A: deal (a bet down, cards dealt)
+        self.assertIn(120, played())
+        self.assertIn(836, played())
+        self.press(e, W, "PAD3")
+        e.update(3, 0.25)                                                      # the house draws and busts
+        f = W.frame
+        self.assertEqual(f.banner.text, "You win 50")
+        self.assertTrue(f.banner.shown)
+        self.assertIn(878, played())                                           # a win's chime
+        e.update(4, 0.5)
+        self.assertFalse(f.banner.shown)                                       # it fades
+        e.cmd("cardsound off")
+        before = len(played())
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
+        self.press(e, W, "PAD1")
+        self.press(e, W, "PAD3")
+        e.update(3, 0.25)
+        self.assertEqual(len(played()), before)                                # quiet
+        self.assertEqual(e.errors(), [])
 
 
 class CardDuel(unittest.TestCase):

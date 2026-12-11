@@ -80,6 +80,8 @@ Gioco di volo: suoni
 i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
 Giochi di carte
 poker (Texas Hold'em), blackjack e il duello di carte, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud duel (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e al duello contro il manichino da addestramento; oppure apri un tavolo di poker o di duello per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
+Giochi di carte: suoni
+i suoni del gioco stesso ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando si puntano fiche, un clic quando è il tuo turno al tavolo del tuo gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano come effetti sonori, al volume che il gioco ha per essi
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1360,6 +1362,7 @@ Piatto %d
 %s vince %d
 Mano %d: la distribuzione corrispondeva ai numeri sigillati
 Mano %d: la distribuzione non corrispondeva ai numeri sigillati
+Vinci %d
 Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
@@ -1386,6 +1389,8 @@ Scegli la puntata con la croce direzionale, poi A distribuisce.
 Il banco pesca fino a 17.
 Hai finito le fiches. Il banco ti dà una nuova pila.
 La tua puntata: %d
+Perdi %d
+Pareggio
 apre o chiude il blackjack contro il banco, per fiches (mai per oro): un goblin dà le carte, il banco sta su ogni 17 e il blackjack paga 3 a 2. Giochi da solo; le tue fiches restano
 Colpo
 Guardia
@@ -2090,6 +2095,71 @@ Prima: %s
 Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
 Apri
 Ancora niente. Ogni creatura, luogo e scoperta che la Guida da campo registra comparirà qui, dalla più recente, e così ogni cosa nuova che impara su di loro.
+Gioco di volo
+Classifica di pesca della gilda
+il tuo gruppo
+la tua incursione
+la tua gilda
+un sussurro
+nelle vicinanze
+Non ancora giocato
+%d vinte, %d perse
+Contro giocatori PNG o il tuo gruppo
+Fiche %d, %d mani vinte su %d
+Il tuo record: %d round
+Record in classifica: %d
+Ancora nessun record
+Vinta
+Persa
+Pari
+Giocate %d: %d vinte, %d perse, %d pari. Contro il manichino da addestramento: %d.
+Non ancora giocato.
+Carte creatura ottenute: %d su %d.
+Carte creatura ottenute: %d.
+%s contro %s, %d turni
+il manichino da addestramento
+Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
+Fiche %d (il massimo che hai avuto: %d). %d mani vinte su %d.
+Contro la casa goblin, per fiche, mai per oro.
+Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
+Tue: %d round, %s
+%s: %d round, %s
+Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.
+%s: %s, %.1f lb
+un pesce
+A lo apre. Allenati contro il manichino da addestramento o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
+A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
+A lo apre. La casa distribuisce sempre.
+Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
+La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
+HUD %s, sentito tramite %s, %s
+Nel tuo gruppo: nessun HUD sentito
+Nel tuo gruppo. Il suo HUD non è stato sentito: forse non ce l'ha, o i suoi messaggi non ti raggiungono ancora.
+Il suo HUD: versione %s.
+Sentito l'ultima volta %s, tramite %s.
+Nel tuo gruppo.
+Gioca a: %s.
+Ancora nessun gioco noto.
+Non sentito da un po': forse si è disconnesso.
+giochi
+giocatori
+Chiedi chi c'è
+Ogni HUD nel tuo gruppo, nella tua gilda e vicino a te viene invitato a rispondere
+Chi ci gioca
+Ancora nessuno sentito.
+A chiede a ogni HUD che può sentirti di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore entra in questa lista.
+Un HUD si sente anche quando saluta: quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
+A chiede al suo HUD di rispondere. La risposta compare in chat, con la via da cui è tornata.
+Il collegamento con gli HUD degli altri giocatori è spento: attivalo nelle opzioni per vedere qui gli altri giocatori.
+Giocatori con l'HUD sentiti: %d (%d di recente).  Sei in %s.
+un gruppo e una gilda
+un gruppo
+una gilda
+nessun gruppo né gilda
+Gioca
+Chiedi
+Chiama
+Niente da mostrare qui.
 Novità
 Bestiario
 Fauna
@@ -2101,6 +2171,7 @@ Pelli
 Stoffa
 Oggetti
 Denaro
+Giochi
 alla portata della tua abilità
 raccolto da te
 Pagina
@@ -2693,7 +2764,6 @@ Conferma: %s
 Quante
 Tipo di operazione
 Operazione su %s: scegli il tipo di operazione e quante, poi conferma.
-Gioca
 Case
 Usa la put
 Chiudi la lezione

@@ -98,7 +98,11 @@ end
 -- A table: { id, game, host, seats = { names }, max, seq, mine (you host it), state (the last heard) }
 T.at = nil              -- the table you sit at (or host)
 
-function T.Register(game, handlers) T.games[game] = handlers end
+-- A game played at the table: its handlers, and its name said in the HUD's hello (so other HUDs know who plays it)
+function T.Register(game, handlers)
+    T.games[game] = handlers
+    if ns.Comm and ns.Comm.Offer then ns.Comm.Offer(game, tonumber(handlers.VERSION) or 1) end
+end
 
 local function Seated(t, name)
     if not (t and name) then return nil end

@@ -80,6 +80,8 @@ Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
 le poker (Texas Hold'em), le blackjack et le duel de cartes, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud duel (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et au duel contre le mannequin d'entraînement ; ou ouvre une table de poker ou de duel pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Jeux de cartes : sons
+les sons du jeu lui-même aux tables de cartes : un froissement quand des cartes sont distribuées ou jouées, des pièces quand des jetons sont misés, un clic quand c'est ton tour à la table de ton groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1360,6 +1362,7 @@ Pot %d
 %s gagne %d
 Main %d : la donne correspondait aux nombres scellés
 Main %d : la donne ne correspondait pas aux nombres scellés
+Tu gagnes %d
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
@@ -1386,6 +1389,8 @@ Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 La banque tire jusqu'à 17.
 Tu n'as plus de jetons. La banque te donne une nouvelle pile.
 Ta mise : %d
+Tu perds %d
+Égalité
 ouvre ou ferme le blackjack contre la banque, pour des jetons (jamais pour de l'or) : un gobelin donne les cartes, la banque reste sur tout 17 et le blackjack paie 3 contre 2. Tu joues seul ; tes jetons sont gardés
 Frappe
 Garde
@@ -2090,6 +2095,71 @@ Avant : %s
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
 Rien pour l'instant. Chaque créature, lieu et trouvaille que le Guide de terrain consigne s'affichera ici, le plus récent en premier, ainsi que chaque nouvelle chose qu'il apprend à leur sujet.
+Jeu de vol
+Tableau de pêche de la guilde
+ton groupe
+ton raid
+ta guilde
+un chuchotement
+à proximité
+Pas encore joué
+%d gagnées, %d perdues
+Contre des joueurs PNJ ou ton groupe
+Jetons %d, %d mains gagnées sur %d
+Ton record : %d manches
+Records au tableau : %d
+Pas encore de records
+Gagnée
+Perdue
+Égalité
+%d jouées : %d gagnées, %d perdues, %d égalités. Contre le mannequin d'entraînement : %d.
+Pas encore joué.
+Cartes de créature obtenues : %d sur %d.
+Cartes de créature obtenues : %d.
+%s contre %s, %d tours
+le mannequin d'entraînement
+Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
+Jetons %d (le plus que tu as eu : %d). %d mains gagnées sur %d.
+Contre la maison gobeline, pour des jetons, jamais pour de l'or.
+Pas encore de parties. Le jeu de vol se joue pendant un vol.
+Les tiennes : %d manches, %s
+%s : %d manches, %s
+Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
+%s : %s, %.1f lb
+un poisson
+A l'ouvre. Entraîne-toi contre le mannequin d'entraînement ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
+A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
+A l'ouvre. La maison distribue toujours.
+Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
+Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
+HUD %s, entendu par %s, %s
+Dans ton groupe : aucun HUD entendu
+Dans ton groupe. Son HUD n'a pas été entendu : il ne l'a peut-être pas, ou ses messages ne t'arrivent pas encore.
+Son HUD : version %s.
+Entendu pour la dernière fois %s, par %s.
+Dans ton groupe.
+Joue à : %s.
+Aucun jeu connu pour l'instant.
+Pas entendu depuis un moment : il s'est peut-être déconnecté.
+jeux
+joueurs
+Demander qui est là
+Chaque HUD de ton groupe, de ta guilde et à proximité est invité à répondre
+Qui y joue
+Personne d'entendu pour l'instant.
+A demande à chaque HUD qui peut t'entendre de répondre : ton groupe, ta guilde et les joueurs à proximité. Chaque réponse s'affiche dans le chat, et le joueur rejoint cette liste.
+Un HUD est aussi entendu quand il dit bonjour : quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
+A demande à son HUD de répondre. La réponse s'affiche dans le chat, avec le chemin par lequel elle est revenue.
+La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
+Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
+un groupe et une guilde
+un groupe
+une guilde
+aucun groupe ni guilde
+Jouer
+Demander
+Appeler
+Rien à afficher ici.
 Récent
 Bestiaire
 Faune
@@ -2101,6 +2171,7 @@ Peaux
 Étoffe
 Objets
 Argent
+Jeux
 à la portée de votre compétence
 pris par vous
 Page
@@ -2693,7 +2764,6 @@ Confirmer : %s
 Combien
 Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
-Jouer
 Maisons
 Exercer le put
 Clôturer la leçon

@@ -17,5 +17,6 @@ BestiaryLore.lua
 CookLore.lua
 Places.lua
 GuidePages.lua
+GuideGames.lua
 GuideWindow.lua
 GuideMacro.lua

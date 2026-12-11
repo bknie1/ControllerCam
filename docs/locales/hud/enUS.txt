@@ -80,6 +80,8 @@ Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
 poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Card games: sounds
+the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1360,6 +1362,7 @@ Pot %d
 %s wins %d
 Hand %d: the deal matched the sealed numbers
 Hand %d: the deal did not match the sealed numbers
+You win %d
 Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
@@ -1386,6 +1389,8 @@ Set your bet with the d-pad, then A deals.
 The house draws to 17.
 You are out of chips. The house gives you a new stack.
 Your bet: %d
+You lose %d
+A push
 open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
 Strike
 Guard
@@ -2090,6 +2095,71 @@ Earlier: %s
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
 Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them.
+Flight game
+Guild fishing board
+your party
+your raid
+your guild
+a whisper
+nearby
+Not played yet
+Won %d, lost %d
+Against NPC players, or your party
+Chips %d, hands won %d of %d
+Your best: %d rounds
+Records on the board: %d
+No records yet
+Won
+Lost
+Even
+Played %d: won %d, lost %d, even %d. Against the training dummy: %d.
+Not played yet.
+Creature cards earned: %d of %d.
+Creature cards earned: %d.
+%s against %s, %d turns
+the training dummy
+Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
+Chips %d (the most you held: %d). Hands won %d of %d.
+Against the goblin house, for chips, never gold.
+No runs yet. The flight game plays on a flight.
+Yours: %d rounds, %s
+%s: %d rounds, %s
+No records yet. Your guildmates' best catches show here as they come in.
+%s: %s, %.1f lb
+a fish
+A opens it. Practise against the training dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
+A opens it. Play against NPC players, or open a table for your party.
+A opens it. The house always deals.
+The flight game starts on a flight. Your guildmates' best runs come in as they fly.
+Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
+HUD %s, heard by %s %s
+In your group: no HUD heard
+In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet.
+Their HUD: version %s.
+Last heard %s, by %s.
+In your group.
+Plays: %s.
+No games heard of yet.
+Not heard lately: they may have logged off.
+games
+players
+Ask who is around
+Every HUD in your group, your guild and near you is asked to answer
+Players who play it
+None heard yet.
+A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list.
+A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on.
+A asks their HUD to answer. The answer shows in chat, with how it came back.
+Talking to other players' HUDs is off: switch it on in the options to see other players here.
+Players with the HUD heard: %d (%d lately).  You are in %s.
+a group and a guild
+a group
+a guild
+no group or guild
+Play
+Ask
+Ping
+Nothing to show here.
 Recent
 Bestiary
 Fauna
@@ -2101,6 +2171,7 @@ Hides
 Cloth
 Items
 Money
+Games
 within your skill
 taken by you
 Page
@@ -2693,7 +2764,6 @@ Confirm: %s
 How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
-Play
 Houses
 Use the put
 Close the lesson
