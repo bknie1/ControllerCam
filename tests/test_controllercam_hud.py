@@ -8713,6 +8713,22 @@ class PadIcons(unittest.TestCase):
         self.assertNotIn("pad_", e.ns.KeyText("PAD3"))             # numbers: the game's own
         self.assertEqual(e.errors(), [])
 
+    def test_the_game_s_own_icon_is_sized_to_the_line_when_asked(self):
+        e = Env()
+        e.lua.execute("""
+            local marks = { PADBACK = "|A:Gamepad_Gen_Back_64:32:32:0:-4|a",
+                            PADRSTICK = "|TInterface/Gamepad/Sheet:30:60:0:-3:256:256:0:64:0:32|t",
+                            PADLSHOULDER = "|TInterface/Gamepad/LB|t" }
+            GetBindingText = function(key) return marks[key] or key end""")
+        K = e.ns.KeyText
+        self.assertEqual(K("PADBACK"), "|A:Gamepad_Gen_Back_64:32:32:0:-4|a")          # no size asked: the game's
+        self.assertEqual(K("PADBACK", 12), "|A:Gamepad_Gen_Back_64:12:12:0:0|a")       # its height, never shifted
+        self.assertEqual(K("PADRSTICK", 12),                                             # its shape and its part kept
+                         "|TInterface/Gamepad/Sheet:12:24:0:0:256:256:0:64:0:32|t")
+        self.assertEqual(K("PADLSHOULDER", 12), "|TInterface/Gamepad/LB:12:12|t")
+        self.assertEqual(K("PADBACK", 0), "|A:Gamepad_Gen_Back_64:32:32:0:-4|a")       # 0: as the game has it
+        self.assertEqual(e.errors(), [])
+
     GAME = """function(mock)
         local function copy(t)
             local out = {}
