@@ -1416,6 +1416,15 @@ Verliert
 Über 21
 Blackjack: Zählwert und Buch
 am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
+%s hat einen Blackjack-Tisch für deine Gruppe eröffnet. Öffne Blackjack (/cchud blackjack), um dich hinzusetzen.
+Du bist am Blackjack-Tisch an der Reihe.
+Die Karten von Schlitten %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+Du setzt dich…
+%s spielt die eigene Hand.
+Du hast keine Chips mehr: Den Rest dieser Partie schaust du zu.
+Dein Einsatz liegt. Warte auf die anderen.
+Stelle deinen Einsatz mit dem Steuerkreuz ein, dann setzt A ihn.
+Diese Hand hast du ausgesetzt.
 Blackjack
 Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
 Raus
@@ -1433,7 +1442,7 @@ Du hast die Bank gesprengt!
 Das Haus gewinnt die Partie
 Du verlierst %d
 Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu. Der Trainer bringt dir das Kartenzählen bei. Deine Chips bleiben erhalten
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir das Kartenzählen bei. Nur deine Chips allein bleiben erhalten
 Schlag
 Abwehr
 Wolfsrudel
@@ -2380,7 +2389,7 @@ die Zielattrappe
 Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
 Chips %d (am meisten: %d). %d von %d Händen gewonnen.
 Gewonnene Partien: %d von %d.
-Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen.
+Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
 Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s

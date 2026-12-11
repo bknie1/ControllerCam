@@ -44082,6 +44082,198 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class PartyBlackjack(unittest.TestCase):
+    """Blackjack at a party's table (BlackjackParty.lua): the host's HUD keeps the house, the shoe and the rules;
+    the others bet, play their hands in turn and see the same table from their own seats. The user, 2026-12-11:
+    "If playing Blackjack multiplayer, you'd have to bust both the house and the other players.\""""
+
+    def press(self, e, key):
+        W = e.ns.BlackjackWindow
+        if not W.frame or not W.frame.IsShown(W.frame):
+            e.cmd("blackjack")
+        return W.Pad(W, key)
+
+    def hint(self, e):
+        W = e.ns.BlackjackWindow
+        if not W.frame or not W.frame.IsShown(W.frame):
+            e.cmd("blackjack")
+        W.Refresh(W)
+        return plain(W.frame.hint.text)
+
+    def table(self, names=("Remy", "Kel", "Zed"), seed=7):
+        party = Party(names, seed)
+        host = party[names[0]]
+        self.assertIn("Open a table", self.hint(host))
+        self.press(host, "PAD3")                                              # X: a table for the party
+        party.run(2)
+        for name in names[1:]:
+            e = party[name]
+            self.assertIn("%s opened a Blackjack table" % names[0], "\n".join(e.mock.printed.values()))
+            self.assertIn("Sit down", self.hint(e))
+            self.press(e, "PAD3")                                             # X: sit down
+            party.run(2)
+        self.assertEqual(list(host.ns.Table.at.seats.values()), list(names))
+        return party
+
+    def stack(self, party, cards):
+        """The host's shoe, from the top: round the table (each player in seat order, then the house), twice;
+        then the draws. A whole sealed-looking shoe behind them, so no fresh one is needed."""
+        host = party[party.names[0]]
+        host.lua.eval("""function(top)
+            local BP = ControllerCamHUD.ns.BlackjackParty
+            local H = BP.Host()
+            local shoe = {}
+            for _, c in ipairs(top) do shoe[#shoe + 1] = c end
+            for _, c in ipairs(BP.Shoe("12,34")) do shoe[#shoe + 1] = c end
+            H.shoe, H.at, H.shoeN = shoe, 0, 1
+        end""")(host.lua.table_from(cards))
+
+    def view(self, e):
+        return e.ns.BlackjackParty.view
+
+    def everyone_bets(self, party, bet_keys=()):
+        for n in party.names:
+            self.assertIn("Bet 50", self.hint(party[n]))
+            self.press(party[n], "PAD1")
+            party.run(1)
+
+    def test_a_party_bets_plays_in_turn_and_the_house_plays_to_beat_the_best_hand(self):
+        party = self.table()
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        for n in party.names:
+            self.assertEqual(self.view(party[n]).bank, 3000)                  # the house: 1,000 for each player
+        # Remy 10,7 (17); Kel 10,9 (19); Zed 5,6 (11, doubles: a 9, 20); the house 10 and 6 (16): draws 3, 19; then 2: 21
+        self.stack(party, ["Th", "Ta", "5g", "Ts", "7h", "9a", "6g", "6s", "9h", "3h", "2a"])
+        self.press(remy, "PAD1")                                              # Remy bets: the others still to
+        party.run(1)
+        self.assertIn("Waiting for the others", plain(remy.ns.BlackjackWindow.frame.said.text))
+        self.press(kel, "PAD1"); party.run(1)
+        self.press(zed, "PAD1"); party.run(1)                                 # all in: the deal
+        for n in party.names:
+            v = self.view(party[n])
+            self.assertEqual(v.phase, "play")
+            self.assertEqual(v.house[1], "Ts")                                # the same up card everywhere,
+            self.assertFalse(v.house[2])                                      # the other hidden from all
+        h = remy.ns.Blackjack.hand
+        self.assertEqual((h.phase, B_total(remy, h.you)), ("play", 17))       # Remy's turn: in Remy's own row
+        self.assertEqual(kel.ns.Blackjack.hand.phase, "seats")                # Kel waits
+        self.assertIn("Remy plays their hand.", plain(kel.ns.BlackjackWindow.frame.said.text))
+        self.assertEqual(len(list(kel.ns.Blackjack.hand.seats.values())), 2)  # Kel sees Remy and Zed at the edges
+        self.assertIsNone(kel.mock.overrides.PAD3)                            # (nothing to stand on: not Kel's turn)
+        self.press(remy, "PAD3"); party.run(1)                                # Remy stands on 17
+        self.assertEqual(kel.ns.Blackjack.hand.phase, "play")
+        self.press(kel, "PAD3"); party.run(1)                                 # Kel stands on 19
+        self.assertIn("Double: 50 more", self.hint(zed))
+        self.press(zed, "PAD4"); party.run(1)                                 # Zed doubles: 20
+        party.run(6)                                                          # the house: 16, 19, 21
+        for n in party.names:
+            v = self.view(party[n])
+            self.assertEqual(v.phase, "done")
+            self.assertEqual("".join(c for c in v.house.values() if c), "Ts6s3h2a")
+            self.assertEqual([s.result for s in v.seats.values()], ["lose", "lose", "lose"])
+            self.assertEqual(v.bank, 3000 + 50 + 50 + 100)
+        self.assertEqual(zed.ns.Blackjack.Chips(), 900)
+        self.assertIn("The house wins. You lose 100.", zed.ns.BlackjackWindow.frame.said.text)
+        party.run(remy.ns.BlackjackParty.NEXT + 1)
+        for n in party.names:
+            self.assertEqual(self.view(party[n]).phase, "bet")                # the next hand's bets
+            self.assertIn("Bet 50", self.hint(party[n]))
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_the_shoe_is_sealed_by_every_seat_and_every_hud_checks_it_when_the_next_one_comes(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        for n in party.names:
+            self.press(party[n], "PAD1"); party.run(1)
+        party.run(10)                                                         # every seat's sealed number, then the deal
+        self.assertEqual(self.view(kel).phase, "play")
+        self.assertEqual(self.view(kel).shoeN, 1)
+        H = remy.ns.BlackjackParty.Host()
+        self.assertEqual(list(remy.ns.BlackjackParty.seen[1].values())[:2], list(H.shoe.values())[:2])
+        while self.view(kel).phase == "play":                                 # everyone stands
+            for n in party.names:
+                if party[n].ns.Blackjack.hand.phase == "play":
+                    self.press(party[n], "PAD3")
+            party.run(1)
+        party.run(10)
+        H = remy.ns.BlackjackParty.Host()
+        H.at = len(H.shoe) - 40                                               # the shoe nearly used up
+        for n in party.names:
+            self.press(party[n], "PAD1"); party.run(1)
+        party.run(10)
+        self.assertEqual(self.view(kel).shoeN, 2)                             # a fresh shoe, sealed again
+        self.assertTrue(kel.ns.BlackjackParty.fair.ok)                        # and the old one checked
+        self.assertEqual(kel.ns.BlackjackParty.fair.shoe, 1)
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_whoever_does_not_bet_sits_the_hand_out_and_a_turn_not_taken_stands(self):
+        party = self.table()
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        self.stack(party, ["Th", "Ta", "5g", "7s", "9h", "Kh"])
+        self.press(remy, "PAD1"); party.run(1)
+        self.press(kel, "PAD1"); party.run(1)                                 # Zed does not bet
+        party.run(remy.ns.BlackjackParty.BET_WAIT + 1)
+        v = self.view(zed)
+        self.assertEqual(v.phase, "play")
+        self.assertEqual(v.seats[3].flag, "x")
+        self.assertTrue(zed.ns.Blackjack.hand.watching)
+        party.run(remy.ns.BlackjackParty.TURN + 1)                            # Remy never plays: stands
+        self.assertEqual(self.view(kel).turn, 2)
+        self.press(kel, "PAD3")
+        party.run(6)
+        self.assertEqual(self.view(zed).phase, "done")
+        self.assertIn("You sat this hand out.", zed.ns.BlackjackWindow.frame.said.text)
+        self.assertEqual(zed.ns.Blackjack.Chips(), 1000)
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_the_match_ends_when_the_house_breaks_and_the_richest_at_the_table_wins_it(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        remy.ns.BlackjackParty.Host().bank = 60
+        remy.ns.BlackjackParty.Host().players.Kel.chips = 1100
+        self.stack(party, ["Ah", "Ta", "5g", "Kh", "9s", "7g", "Qs"])           # Remy blackjack; Kel 19; the house 12, 19, bust
+        self.press(remy, "PAD1"); party.run(1)
+        self.press(kel, "PAD1"); party.run(1)
+        self.press(kel, "PAD3")
+        party.run(6)
+        v = self.view(kel)
+        self.assertEqual(v.phase, "over")
+        self.assertEqual(v.bank, 0)
+        self.assertIn("You broke the house! The match is yours.", kel.ns.BlackjackWindow.frame.said.text)
+        self.assertIn("Kel holds more chips than you", remy.ns.BlackjackWindow.frame.said.text)
+        self.assertEqual(plain(remy.ns.BlackjackWindow.frame.banner.text), "Kel wins the match")
+        self.assertIn("A new match", self.hint(remy))                         # the host starts the next
+        self.assertNotIn("A new match", self.hint(kel))
+        self.press(remy, "PAD1"); party.run(1)
+        v = self.view(kel)
+        self.assertEqual((v.phase, v.bank, v.seats[1].chips, v.seats[2].chips), ("bet", 2000, 1000, 1000))
+        for n in party.names:
+            self.assertEqual(party[n].errors(), [])
+
+    def test_leaving_the_table_brings_back_your_own_hand_alone(self):
+        party = self.table(("Remy", "Kel"))
+        remy, kel = party["Remy"], party["Kel"]
+        self.assertTrue(kel.ns.BlackjackParty.Active())
+        self.assertIn("Leave the table", self.hint(kel))
+        self.press(kel, "PAD3"); party.run(2)
+        self.assertFalse(kel.ns.BlackjackParty.Active())
+        self.assertEqual(list(remy.ns.Table.at.seats.values()), ["Remy"])
+        self.assertIn("Deal: bet", self.hint(kel))                            # alone again
+        self.assertTrue(kel.same(kel.ns.Blackjack.Mine(), kel.lua.eval("ControllerCamHUD.ns.db.blackjack")))   # (your own)
+        self.press(remy, "PAD3"); party.run(2)                                # the host leaves: the table closes
+        self.assertFalse(remy.ns.BlackjackParty.Active())
+        self.assertIsNone(remy.ns.Table.at)
+        for n in ("Remy", "Kel"):
+            self.assertEqual(party[n].errors(), [])
+
+
+def B_total(e, cards):
+    return e.ns.Blackjack.Total(cards)[0]
+
+
 def ok_of(result):
     """A Lua function's answer that may come with a reason (true, or false and why): only whether it is true."""
     return bool(result[0] if isinstance(result, tuple) else result)

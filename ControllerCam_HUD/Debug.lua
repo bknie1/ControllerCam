@@ -729,6 +729,7 @@ D.SECTIONS = {
         local out = { ns.Table and ns.Table.Describe() or nil }
         if ns.Poker then out[#out + 1] = ns.Poker.Describe() end
         if ns.Blackjack then out[#out + 1] = ns.Blackjack.Describe() end
+        if ns.BlackjackParty then out[#out + 1] = ns.BlackjackParty.Describe() end
         if ns.LiarsDice then out[#out + 1] = ns.LiarsDice.Describe() end
         if ns.Duel then
             out[#out + 1] = ns.Duel.Describe()
