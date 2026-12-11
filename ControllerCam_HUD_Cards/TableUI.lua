@@ -371,7 +371,7 @@ function U.Felt(frame, top, bottom)
     f:SetPoint("TOPLEFT", on, "TOPLEFT", U.INSET, -top)
     f:SetPoint("TOPRIGHT", on, "TOPRIGHT", -U.INSET, -top)
     f:SetHeight(bottom - top)
-    f:SetColorTexture(unpack(col.felt))
+    f:SetTexture(K.ART.felt)                                -- (baize under a lamp, a gilt line near its edge)
     Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -top }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -top },
         { h = 1 }, col.edge, 0.25)
     Line(on, "BORDER", { "TOPLEFT", "TOPLEFT", U.INSET, -bottom }, { "TOPRIGHT", "TOPRIGHT", -U.INSET, -bottom },

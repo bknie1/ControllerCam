@@ -44871,6 +44871,44 @@ class CardDuel(unittest.TestCase):
             for side in (w, h):
                 self.assertEqual(side & (side - 1), 0, name)
 
+    def test_a_playing_card_is_parchment_in_a_printed_border_gilt_on_a_court_card_and_the_deck_has_a_back(self):
+        """The 52 cards of poker and Blackjack (K.NewFace, K.Paint): parchment with a shadow under it, a printed
+        border that is gilt on a Jack, Queen, King or Ace, the rank as ink in its faction's colour, the faction's
+        mark in the middle and again at the far corner of a card wide enough; the back is the deck's own; the felt
+        of both tables is the module's baize."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        K, U = e.ns.Cards, e.ns.TableUI
+        new = e.lua.eval("function(size) return ControllerCamHUD.ns.TableUI.Card(UIParent, size) end")
+        c = new("large")
+        K.Paint(c, "7a")
+        self.assertEqual(c.face.texture, K.ART.face)
+        self.assertTrue(c.shade.texture and c.edge.shown and c.mark.shown and c.corner.shown)
+        self.assertEqual([round(v, 2) for v in list(c.edge.vcolor.values())[:3]], [round(v, 2) for v in K.PRINT.values()])
+        self.assertTrue(c.rank.plainInk)
+        self.assertEqual(c.foot.shown, c.w >= 40)
+        for court in ("Jh", "Qg", "Ks", "Aa"):
+            K.Paint(c, court)
+            self.assertEqual([round(v, 2) for v in list(c.edge.vcolor.values())[:3]],
+                             [round(v, 2) for v in K.GILT.values()], court)
+        K.Paint(c, "Ah")
+        ace = c.mark.width
+        K.Paint(c, "Kh")
+        self.assertGreater(ace, c.mark.width)                                 # (an Ace's mark is the larger)
+        K.Paint(c, None, True)                                                # its back: the deck's, nothing printed
+        self.assertEqual(c.face.texture, K.ART.back)
+        self.assertFalse(c.edge.shown or c.mark.shown or c.corner.shown or c.foot.shown)
+        self.assertEqual(c.rank.text, "")
+        small = new("small")                                                  # (a small card: no room for the far mark)
+        K.Paint(small, "Qs")
+        self.assertEqual(small.foot.shown, small.w >= 40)
+        K.Paint(c, None)
+        self.assertFalse(c.shown)
+        for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow")):
+            e.cmd(cmd)
+            self.assertEqual(e.ns[name].frame.felt.texture, K.ART.felt, name)
+            e.cmd(cmd)
+        self.assertEqual(e.errors(), [])
+
     def test_what_a_play_did_in_words_and_what_stays_in_play_as_icons(self):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua

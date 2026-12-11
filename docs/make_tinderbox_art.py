@@ -2,6 +2,7 @@
 
   leather     the table the cards are played on: saddle leather, a stitched seam round it, darker to the edges
   wood        the window behind it: dark walnut, its grain running across
+  felt        the green baize of the poker and Blackjack tables, with a gilt line near its edge
   card_face   a card's parchment, its corners rounded
   card_frame  the frame round a face: white, tinted in the game with the card's colour (its class's, its set's)
   card_back   a card's back: oxblood leather, gilt lines, a flame in a lozenge
@@ -132,6 +133,25 @@ def leather():
             d.line([(xx, y), (xx, y + run)], fill=thread, width=2)
         y += step
     save(out, "leather")
+
+
+# ---------------------------------------------------------------------------
+# felt: the baize of the poker and Blackjack tables
+# ---------------------------------------------------------------------------
+def felt():
+    w, h = 512, 256
+    fibre = spread(blur(noise(h, w), 0.7))                       # (the nap: fine, a little brushed one way)
+    brushed = spread(blur(noise(h, w), 5, 0.8))
+    mottle = spread(blur(noise(h, w), 30))
+    k = 0.8 + 0.22 * fibre + 0.1 * brushed + 0.12 * mottle
+    v = vignette(h, w, 2.4)
+    k = k * (0.6 + 0.4 * v ** 0.55)                              # (the lamp over the middle of the table)
+    img = rgb((0.07, 0.3, 0.19), k)
+    out = to_image(img)
+    d = ImageDraw.Draw(out, "RGBA")                              # (a gilt line let into the cloth, near the edge)
+    d.rounded_rectangle([9, 9, w - 10, h - 10], radius=10, outline=(214, 170, 86, 110), width=2)
+    d.rounded_rectangle([12, 12, w - 13, h - 13], radius=8, outline=(10, 30, 18, 120), width=1)
+    save(out, "felt")
 
 
 # ---------------------------------------------------------------------------
@@ -370,3 +390,4 @@ card_back()
 gem()
 slash()
 burst()
+felt()                                  # (last: the pictures before it stay as they were drawn)

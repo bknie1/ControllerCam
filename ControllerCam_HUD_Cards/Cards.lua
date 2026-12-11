@@ -14,6 +14,13 @@ local L = ns.L
 local K = {}
 ns.Cards = K
 
+-- The module's own pictures (docs/make_tinderbox_art.py draws them)
+K.MEDIA = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\"
+K.ART = { face = K.MEDIA .. "card_face", frame = K.MEDIA .. "card_frame", back = K.MEDIA .. "card_back",
+          gem = K.MEDIA .. "gem", leather = K.MEDIA .. "leather", wood = K.MEDIA .. "wood",
+          slash = K.MEDIA .. "slash", burst = K.MEDIA .. "burst", hourglass = K.MEDIA .. "hourglass",
+          felt = K.MEDIA .. "felt" }
+
 K.RANKS = "23456789TJQKA"
 K.SUITS = { "h", "a", "g", "s" }
 K.RED, K.BLUE = { 0.82, 0.16, 0.14 }, { 0.16, 0.38, 0.86 }
@@ -65,21 +72,40 @@ function K.Deck(key)
 end
 
 ---------------------------------------------------------------------------
--- The card face: a light card, its rank in a corner in its faction's colour, the faction's mark in the middle;
--- or its back. K.NewFace(parent, width, height, rank text size), then K.Paint(face, card) (or K.Paint(face, nil,
--- true) for the back, nil for none)
+-- The card face: parchment with rounded corners in a thin printed border (gilt on a Jack, Queen, King or Ace), its
+-- rank in a corner in its faction's colour with the faction's mark under it, the mark large in the middle and
+-- small again at the far corner; or its back, the deck's oxblood leather. A soft shadow lies under it on the cloth.
+-- K.NewFace(parent, width, height, rank text size), then K.Paint(face, card) (or K.Paint(face, nil, true) for the
+-- back, nil for none)
 ---------------------------------------------------------------------------
+K.PRINT, K.GILT = { 0.34, 0.27, 0.2 }, { 0.86, 0.66, 0.3 }   -- a card's border: printed; a court card's
+K.COURT = { J = true, Q = true, K = true, A = true }
+
 function K.NewFace(parent, w, h, size)
     local c = CreateFrame("Frame", nil, parent)
     c:SetSize(w, h)
+    c.shade = c:CreateTexture(nil, "BACKGROUND", nil, -1)  -- (its shadow on the cloth)
+    c.shade:SetTexture(ns.media.soft)
+    c.shade:SetVertexColor(0, 0, 0, 0.55)
+    c.shade:SetPoint("TOPLEFT", c, "TOPLEFT", -3, 1)
+    c.shade:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", 4, -4)
     c.face = c:CreateTexture(nil, "BACKGROUND")
     c.face:SetAllPoints(c)
+    c.edge = c:CreateTexture(nil, "BORDER")                -- (the printed border)
+    c.edge:SetAllPoints(c)
+    c.edge:SetTexture(K.ART.frame)
+    local inset = math.max(3, math.floor(w * 0.1))
     c.rank = ns.FontString(c, size, "LEFT")
-    c.rank:SetPoint("TOPLEFT", c, "TOPLEFT", 4, -3)
+    c.rank.plainInk = true                                 -- (printed: no outline, no shadow)
+    ns.SetFontScale(c.rank, 1, "")
+    if c.rank.SetShadowColor then c.rank:SetShadowColor(0, 0, 0, 0) end
+    c.rank:SetPoint("TOPLEFT", c, "TOPLEFT", inset, -inset + 1)
     c.corner = c:CreateTexture(nil, "ARTWORK")             -- (the mark again, small, under the rank)
     c.corner:SetPoint("TOPLEFT", c.rank, "BOTTOMLEFT", 0, -1)
     c.mark = c:CreateTexture(nil, "ARTWORK")
-    c.mark:SetPoint("CENTER", c, "CENTER", 0, -h * 0.1)
+    c.mark:SetPoint("CENTER", c, "CENTER", 0, -h * 0.08)
+    c.foot = c:CreateTexture(nil, "ARTWORK")               -- (and at the far corner, on a card large enough)
+    c.foot:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -inset, inset)
     c.w, c.h, c.size = w, h, size
     c:Hide()
     return c
@@ -98,22 +124,28 @@ end
 function K.Paint(c, card, back)
     if card and K.Valid(card) then
         local f = K.FACTIONS[K.Suit(card)]
-        c.face:SetColorTexture(0.96, 0.93, 0.86, 1)
+        local court = K.COURT[card:sub(1, 1)]
+        local ace = card:sub(1, 1) == "A"
+        c.face:SetTexture(K.ART.face)
+        c.face:SetVertexColor(1, 1, 1, 1)
+        local edge = court and K.GILT or K.PRINT
+        c.edge:SetVertexColor(edge[1], edge[2], edge[3], court and 1 or 0.7)
+        c.edge:Show()
         c.rank:SetText(K.Label(card))
-        c.rank:SetTextColor(f.colour[1], f.colour[2], f.colour[3])
-        Mark(c.mark, f, c.w * (f.wide > 1 and 0.78 or 0.56))
+        c.rank:SetTextColor(f.colour[1] * 0.85, f.colour[2] * 0.85, f.colour[3] * 0.85)
+        Mark(c.mark, f, c.w * (f.wide > 1 and (ace and 0.84 or 0.76) or (ace and 0.66 or 0.54)))
         Mark(c.corner, f, c.size * (f.wide > 1 and 1.4 or 0.9))
+        if c.w >= 40 then Mark(c.foot, f, c.size * (f.wide > 1 and 1.4 or 0.9)) else c.foot:Hide() end
         c.card = card
         c:Show()
     elseif back then
-        c.face:SetColorTexture(0.28, 0.1, 0.08, 1)
+        c.face:SetTexture(K.ART.back)
+        c.face:SetVertexColor(1, 1, 1, 1)
+        c.edge:Hide()
         c.rank:SetText("")
         c.corner:Hide()
-        c.mark:SetTexture(ns.media.runes)
-        c.mark:SetTexCoord(0, 1, 0, 1)
-        c.mark:SetSize(c.w * 0.6, c.w * 0.6)
-        c.mark:SetVertexColor(0.86, 0.66, 0.3)
-        c.mark:Show()
+        c.foot:Hide()
+        c.mark:Hide()
         c.card = nil
         c:Show()
     else
@@ -158,10 +190,6 @@ end
 -- bottom edge. Words that do not fit there are made smaller (to K.SHRINK of their size), then cut off with "...":
 -- nothing is ever drawn past the card's edge.
 ---------------------------------------------------------------------------
-K.MEDIA = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\"
-K.ART = { face = K.MEDIA .. "card_face", frame = K.MEDIA .. "card_frame", back = K.MEDIA .. "card_back",
-          gem = K.MEDIA .. "gem", leather = K.MEDIA .. "leather", wood = K.MEDIA .. "wood",
-          slash = K.MEDIA .. "slash", burst = K.MEDIA .. "burst", hourglass = K.MEDIA .. "hourglass" }
 K.GREY = { 0.62, 0.6, 0.56 }
 K.INK, K.PALE = { 0.16, 0.1, 0.05 }, { 0.95, 0.82, 0.55 }
 K.BRONZE = { 0.72, 0.52, 0.24 }                -- a mystery's frame
