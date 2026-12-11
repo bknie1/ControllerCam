@@ -146,42 +146,63 @@ function K.Size(fs, size)
 end
 
 ---------------------------------------------------------------------------
--- The trading card face (the card duel, Duel.lua): a frame in the card's colour (its class's, or grey), its cost
--- in the corner, its name, its art (the game's own icon) and what it does. K.NewPlayCard(parent, width, height),
--- then K.PaintPlay(card, { name, cost, text, icon, colour }) (or K.PaintPlay(card, nil, true) for its back, nil
--- for none). A card not earned yet is a mystery: K.PaintPlay(card, { mystery = true, goal, progress }) shows its
--- back with the goal that earns it, and nothing of the card itself.
+-- The trading card face (Tinderbox, Duel.lua): parchment in a frame of the card's colour (its class's, its set's,
+-- or grey), its cost on a blue stone at the corner, its name, its art (the game's own icon) in a dark bezel, and
+-- under a rule what it does. K.NewPlayCard(parent, width, height), then
+-- K.PaintPlay(card, { name, cost, text, icon, colour }) (or K.PaintPlay(card, nil, true) for its back, nil for
+-- none). A card not earned yet is a mystery: K.PaintPlay(card, { mystery = true, goal, progress }) shows a dark
+-- face with the goal that earns it, and nothing of the card itself.
+-- The pictures are this module's own (Media: card_face, card_frame, card_back, gem; docs/make_tinderbox_art.py).
 -- Everything on the face is sized from the card's width (K.SizePlayCard), and laid out top to bottom each time it
 -- is painted: the name takes one line or two, the art sits under it, and the words get the rest down to the
 -- bottom edge. Words that do not fit there are made smaller (to K.SHRINK of their size), then cut off with "...":
 -- nothing is ever drawn past the card's edge.
 ---------------------------------------------------------------------------
-K.GREY = { 0.55, 0.52, 0.46 }
+K.MEDIA = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\"
+K.ART = { face = K.MEDIA .. "card_face", frame = K.MEDIA .. "card_frame", back = K.MEDIA .. "card_back",
+          gem = K.MEDIA .. "gem", leather = K.MEDIA .. "leather", wood = K.MEDIA .. "wood",
+          slash = K.MEDIA .. "slash", burst = K.MEDIA .. "burst", hourglass = K.MEDIA .. "hourglass" }
+K.GREY = { 0.62, 0.6, 0.56 }
 K.INK, K.PALE = { 0.16, 0.1, 0.05 }, { 0.95, 0.82, 0.55 }
-K.EDGE = 3              -- the coloured frame round the face
-K.INSET = 6             -- room inside the face, round what is written on it
+K.BRONZE = { 0.72, 0.52, 0.24 }                -- a mystery's frame
+K.STONE = { 0.2, 0.46, 0.95 }                  -- the stone a cost is written on
+K.FRAME = 0.06          -- the frame's width, as a share of the card's (as it is drawn in card_frame)
+K.INSET = 0.035         -- room inside the frame, round what is written on the face (a share of the width too)
 K.SHRINK = 0.72         -- the smallest the words are made to fit
+K.SHADE = 5             -- how far a card's shadow reaches past it
 
 function K.NewPlayCard(parent, w, h)
     local c = CreateFrame("Frame", nil, parent)
-    c.edge = c:CreateTexture(nil, "BACKGROUND")
+    c.shade = c:CreateTexture(nil, "BACKGROUND", nil, -1)  -- (the shadow it throws on the table)
+    c.shade:SetTexture(ns.media.soft)
+    c.shade:SetVertexColor(0, 0, 0, 0.55)
+    c.face = c:CreateTexture(nil, "BACKGROUND", nil, 1)
+    c.face:SetAllPoints(c)
+    c.plate = c:CreateTexture(nil, "BORDER")               -- (the dark bezel round the art)
+    c.plate:SetColorTexture(0.1, 0.07, 0.05, 1)
+    c.art = c:CreateTexture(nil, "ARTWORK")
+    c.art:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    c.rule = c:CreateTexture(nil, "ARTWORK")               -- (between the art and the words)
+    c.rule:SetColorTexture(K.INK[1], K.INK[2], K.INK[3], 0.35)
+    c.edge = c:CreateTexture(nil, "ARTWORK", nil, 2)       -- (the frame, in the card's colour)
     c.edge:SetAllPoints(c)
-    c.face = c:CreateTexture(nil, "BORDER")
-    c.face:SetPoint("TOPLEFT", c, "TOPLEFT", K.EDGE, -K.EDGE)
-    c.face:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -K.EDGE, K.EDGE)
-    c.gem = c:CreateTexture(nil, "ARTWORK")
-    c.gem:SetColorTexture(0.12, 0.28, 0.62, 1)
+    c.gem = c:CreateTexture(nil, "OVERLAY")
+    c.gem:SetTexture(K.ART.gem)
+    c.gem:SetVertexColor(unpack(K.STONE))
     c.cost = ns.FontString(c, 12, "CENTER")
     c.cost:SetPoint("CENTER", c.gem, "CENTER", 0, 0)
     c.name = ns.FontString(c, 9, "LEFT")
     if c.name.SetWordWrap then c.name:SetWordWrap(true) end
-    c.art = c:CreateTexture(nil, "ARTWORK")
-    c.art:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     c.mark = ns.FontString(c, 30, "CENTER")              -- (the "?" of a card not earned yet)
     c.mark:SetPoint("CENTER", c.art, "CENTER", 0, 0)
     c.mark:SetTextColor(unpack(K.PALE))
     c.text = ns.FontString(c, 8, "CENTER")
     if c.text.SetWordWrap then c.text:SetWordWrap(true) end
+    -- (ink on parchment: no outline, no shadow, or the words blur)
+    for _, fs in ipairs({ c.name, c.text }) do
+        fs.plainInk = true
+        if fs.SetShadowColor then fs:SetShadowColor(0, 0, 0, 0) end
+    end
     K.SizePlayCard(c, w, h)
     c:Hide()
     return c
@@ -191,33 +212,50 @@ function K.SizePlayCard(c, w, h)
     w, h = math.floor(w), math.floor(h)
     c:SetSize(w, h)
     c.w, c.h = w, h
-    c.gemSize = math.floor(w * 0.17)
+    c.frameW = math.max(3, math.floor(w * K.FRAME + 0.5))
+    c.pad = c.frameW + math.max(2, math.floor(w * K.INSET + 0.5))
+    c.shade:ClearAllPoints()
+    c.shade:SetPoint("TOPLEFT", c, "TOPLEFT", -K.SHADE, K.SHADE - 2)
+    c.shade:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", K.SHADE + 2, -K.SHADE - 3)
+    c.gemSize = math.floor(w * 0.22)
     c.gem:SetSize(c.gemSize, c.gemSize)
     c.gem:ClearAllPoints()
-    c.gem:SetPoint("TOPLEFT", c, "TOPLEFT", K.EDGE + 2, -(K.EDGE + 2))
-    K.Size(c.cost, math.max(11, w * 0.11))
+    c.gem:SetPoint("TOPLEFT", c, "TOPLEFT", math.floor(c.frameW * 0.35), -math.floor(c.frameW * 0.35))
+    K.Size(c.cost, math.max(11, w * 0.115))
     K.Size(c.name, math.max(9, w * 0.085))
     K.Size(c.text, math.max(8, w * 0.075))
     K.Size(c.mark, math.max(22, w * 0.3))
-    c.name:SetWidth(w - c.gemSize - K.EDGE * 2 - 8)
-    c.text:SetWidth(w - (K.EDGE + K.INSET) * 2)
-    c.artSize = math.floor(w * 0.46)
+    c.name:SetWidth(w - c.gemSize - c.pad - c.frameW - 4)
+    c.text:SetWidth(w - c.pad * 2)
+    c.artSize = math.floor(w * 0.44)
     c.art:SetSize(c.artSize, c.artSize)
+    c.plate:ClearAllPoints()
+    c.plate:SetPoint("TOPLEFT", c.art, "TOPLEFT", -2, 2)
+    c.plate:SetPoint("BOTTOMRIGHT", c.art, "BOTTOMRIGHT", 2, -2)
+    c.rule:SetSize(w - c.pad * 2 - 6, 1)
     if c.info or c.back then K.ArrangePlay(c) end
 end
 
 -- The face laid out, top to bottom, for what is written on it now
 function K.ArrangePlay(c)
     local w, h = c.w, c.h
-    local top = K.EDGE + 2
+    local top = c.frameW + 2
     local nameH = math.min(K.Height(c.name, 12), c.name.baseSize * 2.6)
     c.name:ClearAllPoints()
-    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", top + c.gemSize + 4, -top)
-    local artTop = top + math.max(c.gemSize, nameH) + 4
+    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", math.floor(c.frameW * 0.35) + c.gemSize + 4, -top)
+    local artTop = math.max(top + nameH, math.floor(c.frameW * 0.35) + c.gemSize) + 5
     c.art:ClearAllPoints()
     c.art:SetPoint("TOP", c, "TOP", 0, -artTop)
-    local textTop = artTop + c.artSize + 5
-    local room = h - textTop - K.EDGE - K.INSET
+    local ruleTop = artTop + c.artSize + 6
+    c.rule:ClearAllPoints()
+    c.rule:SetPoint("TOP", c, "TOP", 0, -ruleTop)
+    local textTop = ruleTop + 5
+    local room = h - textTop - c.pad
+    -- a card too small for its words (one played, in a full field) is its name, its cost and its picture
+    c.small = room < c.text.baseSize * K.SHRINK * 1.25 * 2
+    c.text:SetAlpha(c.small and 0 or 1)
+    c.rule:SetAlpha(c.small and 0 or 1)
+    if c.small then return end
     c.text:ClearAllPoints()
     c.text:SetPoint("TOP", c, "TOP", 0, -textTop)
     if c.text.SetMaxLines then pcall(c.text.SetMaxLines, c.text, 0) end
@@ -236,53 +274,73 @@ function K.ArrangePlay(c)
     end
 end
 
+-- Ink for the face's words (dark on parchment), or pale words on a dark face, with the outline those need
+local function Words(c, pale)
+    local flags = pale and "OUTLINE" or ""
+    for _, fs in ipairs({ c.name, c.text }) do
+        fs.plainInk = not pale
+        ns.SetFontScale(fs, fs.fontK or 1, flags)
+        local col = pale and K.PALE or K.INK
+        fs:SetTextColor(col[1], col[2], col[3])
+    end
+end
+
 function K.PaintPlay(c, info, back)
     c.back = nil
     if info and info.mystery then
-        c.edge:SetColorTexture(0.55, 0.4, 0.18, 1)
-        c.face:SetColorTexture(0.2, 0.09, 0.07, 1)
+        c.face:SetTexture(K.ART.face)
+        c.face:SetVertexColor(0.24, 0.17, 0.13)
+        c.edge:SetTexture(K.ART.frame)
+        c.edge:SetVertexColor(unpack(K.BRONZE))
+        c.edge:Show()
         c.gem:Hide()
         c.cost:SetText("")
         c.name:SetText("")
+        c.plate:Hide()
+        c.rule:Hide()
         c.art:SetTexture(ns.media.runes)
         c.art:SetVertexColor(0.5, 0.36, 0.18)
         c.art:Show()
         c.mark:SetText("?")
-        c.text:SetTextColor(unpack(K.PALE))
+        Words(c, true)
         c.text:SetText(info.progress and (info.goal .. "\n" .. info.progress) or (info.goal or ""))
         c.info = info
         K.ArrangePlay(c)
         c:Show()
     elseif info then
         local col = info.colour or K.GREY
-        c.edge:SetColorTexture(col[1], col[2], col[3], 1)
-        c.face:SetColorTexture(0.96, 0.93, 0.86, 1)
+        c.face:SetTexture(K.ART.face)
+        c.face:SetVertexColor(1, 1, 1)
+        c.edge:SetTexture(K.ART.frame)
+        c.edge:SetVertexColor(col[1], col[2], col[3])
+        c.edge:Show()
         c.gem:Show()
         c.cost:SetText(tostring(info.cost or 0))
-        c.name:SetTextColor(unpack(K.INK))
         c.name:SetText(info.name or "")
+        c.plate:Show()
+        c.rule:Show()
         c.art:SetTexture(info.icon)
         c.art:SetVertexColor(1, 1, 1)
         c.art:Show()
         c.mark:SetText("")
-        c.text:SetTextColor(unpack(K.INK))
+        Words(c, false)
         c.text:SetText(info.text or "")
         c.info = info
         K.ArrangePlay(c)
         c:Show()
     elseif back then
-        c.edge:SetColorTexture(0.55, 0.4, 0.18, 1)
-        c.face:SetColorTexture(0.28, 0.1, 0.08, 1)
+        c.face:SetTexture(K.ART.back)
+        c.face:SetVertexColor(1, 1, 1)
+        c.edge:Hide()
         c.gem:Hide()
+        c.plate:Hide()
+        c.rule:Hide()
+        c.art:Hide()
         c.cost:SetText("")
         c.name:SetText("")
         c.text:SetText("")
         c.mark:SetText("")
-        c.art:SetTexture(ns.media.runes)
-        c.art:SetVertexColor(0.86, 0.66, 0.3)
-        c.art:Show()
         c.info, c.back = nil, true
-        K.ArrangePlay(c)
         c:Show()
     else
         c.info = nil

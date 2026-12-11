@@ -153,7 +153,8 @@ local function NewSide(deck, key)
                 venom = 0, venomTurns = 0, dazed = 0, surge = 0, hold = false, attacks = 0, tribes = {}, used = {},
                 swings = {}, evade = 0, dodge = 0, counter = 0, immune = false, spikes = 0, soak = 0, saved = false,
                 recent = 0, crusade = 0, fury = 0, traps = {}, petUp = 0, rapid = 0, sure = false, focus = 0,
-                dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0, totems = {}, shocked = false }
+                dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0, totems = {}, shocked = false,
+                most = 0, bonus = 0 }
     if key then
         for i, place in ipairs(T.Order(#deck, key)) do s.draw[i] = place end
     else
@@ -335,6 +336,13 @@ D.Land = Land
 
 -- The start of a turn: block falls away (unless it holds), poison works, Lasting cards act, energy, the draw. What
 -- it did is kept for the window (f.begun: who, faded block, poison, heal, ward, swing)
+-- Energy a card gives in the middle of a turn: for this turn only
+local function Gain(s, n)
+    s.energy = s.energy + n
+    s.most = (s.most or s.energy) + n
+    s.bonus = (s.bonus or 0) + n
+end
+
 local function Begin(f, who, turn)
     local s, o = f.sides[who], f.sides[3 - who]
     local begun = { who = who, faded = 0, poison = 0, heal = 0, ward = 0, swing = 0 }
@@ -343,7 +351,8 @@ local function Begin(f, who, turn)
     for _, key in ipairs(s.bannerKeys) do keep = keep or C[key].keep == true end
     if not (s.hold or keep) then begun.faded = s.block; s.block = 0 end
     s.hold = false
-    s.energy = math.max(0, D.ENERGY + s.surge - s.dazed + Count(s, "mana"))
+    local lasting = Count(s, "mana")                          -- (energy that comes every turn, from cards in play)
+    s.energy = math.max(0, D.ENERGY + s.surge - s.dazed + lasting)
     s.surge, s.dazed, s.played, s.bear, s.attacks, s.tribes = 0, 0, 0, false, 0, {}
     s.immune, s.spikes, s.crusade, s.lastDef, s.rapid, s.sure = false, 0, 0, nil, 0, false
     s.dullTurn, s.pierceTurn, s.lastSchool, s.shocked = 0, 0, nil, false
@@ -351,6 +360,7 @@ local function Begin(f, who, turn)
     s.counter = s.counter + Count(s, "counterEach")
     if Totems(s) == #D.ELEMENTS then                         -- (a totem of every element: more energy)
         s.energy = s.energy + D.HARMONY
+        lasting = lasting + D.HARMONY
         begun.harmony = true
     end
     if s.venomTurns > 0 then
@@ -383,6 +393,11 @@ local function Begin(f, who, turn)
     begun.gone = gone[1]
     if turn == 1 then s.energy = math.max(0, s.energy - D.FIRST_LESS) end
     if turn == 2 then s.energy = s.energy + 1 end           -- (the second player's first turn: 1 energy more,
+    -- what the window shows of it: all this turn's energy (s.most), and how much of that is for this turn only
+    -- (s.bonus: a surge, the second player's first turn; under 0 when dazed). Energy a card gives later in the
+    -- turn is added to both (Gain)
+    s.most = s.energy
+    s.bonus = s.energy - (D.ENERGY + lasting)
     Draw(s, turn == 2 and D.HAND + 1 or D.HAND)              -- and a card more: going first is worth that much)
 end
 
@@ -450,7 +465,7 @@ local function Judge(f, s, o, c, out)
         Swing(s, s.seal or "judgement", attack, { magic = true, pierce = j.pierce })
     end
     if j.mend then out.mended = (out.mended or 0) + Mend(s, j.mend) end
-    if j.energy then s.energy = s.energy + j.energy end
+    if j.energy then Gain(s, j.energy) end
     if j.draw then Draw(s, #s.hand + j.draw) end
     if j.daze and Count(o, "steady") == 0 then o.dazed = math.max(o.dazed, j.daze) end
     if j.crusade then s.crusade = s.crusade + j.crusade end
@@ -475,7 +490,7 @@ local function Apply(f, who, key)
         if attack > 0 then attack = attack + Count(s, "finUp") end
         s.points = math.min(points, Count(s, "finKeep"))
         out.spent = points
-        if points > 0 and Count(s, "finEnergy") > 0 then s.energy = s.energy + Count(s, "finEnergy") end
+        if points > 0 and Count(s, "finEnergy") > 0 then Gain(s, Count(s, "finEnergy")) end
     end
     if c.needsStealth and attack > 0 then attack = attack + Count(s, "stealthUp") end
     if c.perTotem and attack > 0 then attack = attack + c.perTotem * Totems(s) end   -- (the Shaman: the totems out)
@@ -569,7 +584,7 @@ local function Apply(f, who, key)
         end
         out.recalled = n
         out.mended = (out.mended or 0) + Mend(s, (c.recallMend or 0) * n)
-        s.energy = s.energy + (c.recallEnergy or 0) * n
+        Gain(s, (c.recallEnergy or 0) * n)
     end
     if c.trap then s.traps[#s.traps + 1] = key end
     if c.petUp then s.petUp = s.petUp + c.petUp end
@@ -627,7 +642,7 @@ local function Apply(f, who, key)
     if c.surge then s.surge = s.surge + c.surge end
     if c.hold then s.hold = true end
     if c.hurt then s.health = s.health - c.hurt end
-    if c.energy then s.energy = s.energy + c.energy end
+    if c.energy then Gain(s, c.energy) end
     if c.both then s.bear = true end
     if c.draw then
         local more = (c.kinDraw and (s.tribes[c.tribe] or 0) > 0) and c.kinDraw or 0
@@ -1230,6 +1245,33 @@ function D.Forecast()
     return f.ok and f.landed and f.landed.who == me and f.landed or nil
 end
 
+-- What a card in your hand would do if you played it now: { attack, block } as the table has them (with your cards
+-- in play, a combo, a chill on you), or nil: not your turn, it cannot be played, or it rolls dice (the roll is not
+-- to be seen before it is made). The match is played once more with that card added, as D.Forecast does with the
+-- end of the turn; kept until the log changes.
+function D.Preview(place)
+    local v, me = D.view, D.MySeat()
+    if not (D.MyTurn() and v.f) then return nil end
+    local key = v.f.sides[me].deck[place]
+    local c = C[key]
+    if not c or c.roll or c.multi or not D.CanPlay(v.f, me, place) then return nil end
+    local cache = D.previews
+    if not cache or cache.log ~= v.log or cache.match ~= v.match then
+        cache = { log = v.log, match = v.match }
+        D.previews = cache
+    end
+    if cache[place] == nil then
+        local v2 = {}
+        for k, x in pairs(v) do v2[k] = x end
+        v2.log = v.log .. D.Place(place)
+        local f = D.Fold(v2, D.Keys(v))
+        local last = f.ok and f.last
+        cache[place] = last and last.who == me and last.key == key and { attack = last.attack, block = last.block }
+            or false
+    end
+    return cache[place] or nil
+end
+
 function D.Picked()
     local _, row = D.Row()
     if #row == 0 then return nil end
@@ -1364,4 +1406,5 @@ function D.Describe()
     return ("card duel: %s; your hand %d; cards earned %d of %d, bringing %d; matches checked %d, caught %d"):format(
         v and ("match %d, %s, turn %d%s"):format(v.match, v.phase, v.f and v.f.turn or 0, D.practice and ", practice" or "")
             or "no table seen", #D.Hand(), owned, #D.CREATURE, #D.Bringing(), D.checked, D.caught)
+        .. (ns.DuelFighters and ("; " .. ns.DuelFighters.Says()) or "")   -- (who stands at the table, and as what)
 end

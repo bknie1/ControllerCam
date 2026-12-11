@@ -1607,7 +1607,6 @@ Tinderbox
 %d s
 Te toca elegir
 %s elige
-Te toca: %d de energía
 Turno de %s
 No tienes energía suficiente para esta carta.
 Solo como primera carta de tu turno.
@@ -1620,10 +1619,8 @@ No caben más copias: 4 de una carta común, 2 de una rara, 1 de una de una vez 
 No quedan golpes ni guardias que cambiar.
 No hay mascota en juego.
 Ya hay una trampa puesta.
-Fortaleza %d
 Entrante %d
 Entrante %d (%d embates)
-Bloqueo %d
 Todo ataque falla
 Evasión %d
 Esquiva %d
@@ -1633,10 +1630,8 @@ Salvado en 1, una vez
 En Sigilo
 Combo %d
 Trampas %d
-Energía %d de %d
 Envenenado: %d durante %d turnos
-Mano %d, mazo de robo %d, descartes %d
-%s, quedan %d turnos
+Mazo de robo %d, descartes %d
 +%d a cada ataque
 +%d a cada bloqueo
 +%d a cada múrloc
@@ -1678,7 +1673,6 @@ lanza %d x%d
 lanza %d
 y %d otra vez
 +%d de bloqueo
-cadena: +1 de bloqueo
 cadena: ignora 1
 cura %d
 %s otra vez
@@ -1697,13 +1691,14 @@ fuera para la partida
 se llevó %s
 entrante %d
 envenenado
++%d energía
+Una trampa, boca abajo
 %d bloqueado
 %d fallado
 -%d espinas
 el bloqueo se pierde (%d)
 veneno -%d
 cuatro tótems: +%d energía
-Una trampa, boca abajo
 Únete a un grupo para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.
 %s para abrir una.
@@ -1715,10 +1710,7 @@ Listo para empezar.
 Esperando a que %s empiece la partida.
 Sellando los dos mazos.
 Draft: elegid por turnos. Las cartas vuelven con sus dueños.
-Cayó sobre %s: %d bloqueado, %d fallado, %d a la fortaleza.
-Si acabas el turno ahora: %d bloqueado, %d fallado, recibes %d.
-Este turno no te viene nada.
-Tus embates caen cuando %s acabe el turno.
+Fin del turno: recibes %d
 La partida termina en empate.
 %s gana: %s se rindió.
 %s gana la partida.
@@ -1731,7 +1723,6 @@ Mazo: %d de ataque, %d de bloqueo, %d de habilidad.
 %d de %d cartas en la colección. En el draft: %d de %d:
 Activa la Guía de campo para ganar cartas.
 Cartas del draft:
-Tu mano:
 Cartas del draft
 Tu mazo
 Partida %d: cada jugada coincidió con los mazos sellados
@@ -1743,6 +1734,7 @@ En el mazo
 En el draft
 Brasas %d
 próxima carta en %d
+Continuar
 Elegir carta
 abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez cartas y las que eligió en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
 Arriba
@@ -3802,7 +3794,6 @@ Vale
 Aceptar
 Rechazar
 Objetos necesarios:
-Continuar
 Completar misión
 Elige primero tu recompensa.
 Equipado actualmente
