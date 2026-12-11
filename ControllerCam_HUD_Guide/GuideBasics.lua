@@ -1,8 +1,8 @@
 -- ControllerCam HUD: the Field Guide's Basics page (ns.GuidePages.basics), the first run, and Select held.
 --   * The Basics page: what the HUD adds to the controller, one row each (the Field Guide itself, bags, vendors,
 --     quest talk, dungeons, fishing, the options), each with the buttons and why they are there. It is the Field
---     Guide's last tab, so LB from the Recent page reaches it. Y (on any row), or A on the options row, opens the
---     HUD's options, as the gear at the top of the Field Guide does with the mouse or the game's cursor.
+--     Guide's last tab, so LB from the Recent page reaches it. Y (on any row) opens the HUD's options, as the gear
+--     at the top of the Field Guide does with the mouse or the game's cursor.
 --   * The first run: once on an account, a little after the HUD's first questions have been answered (Welcome.lua),
 --     the Field Guide opens on this page. Never in a fight, never over a question of ours or one of the game's
 --     own windows (it waits, and looks again a few seconds later), and never again after that: /cchud basics
@@ -42,7 +42,12 @@ ns.RegisterSetting({
 })
 ns.RegisterSaved("guideBasicsShown", function(old) return old == true or nil end)
 
-local function Key(key) return ns.KeyText and ns.KeyText(key) or key end
+-- A button's icon in a line of text, a little under the line's own height (size: the font's, before the text
+-- scale): left to fill the line, the icon makes it taller than the others, and the words around it shift
+local function Key(key, size)
+    local px = math.floor(size * 0.85 * ((ns.db and ns.db.textScale) or 1) + 0.5)
+    return ns.KeyText and ns.KeyText(key, px) or key
+end
 local function Muted(text)
     local G = ns.Guide
     return ((G and G.Grey and G.Grey()) or "|cff9aa3b5") .. text .. "|r"
@@ -60,17 +65,19 @@ local function Off(switch) return switch ~= nil and ns.db ~= nil and ns.db[switc
 -- Each row: its key, icon, name, the line under its name, its points (each says why), a closing line, and the
 -- switch it depends on (said when it is off, unless its closing line says so: offSaid)
 function B.Rows()
-    local back, start, r3, lb = Key("PADBACK"), Key("PADFORWARD"), Key("PADRSTICK"), Key("PADLSHOULDER")
+    -- (the points are written at 10, the line under a row's name at 9: GuideWindow.lua)
+    local back, start, r3, lb = Key("PADBACK", 10), Key("PADFORWARD", 10), Key("PADRSTICK", 10), Key("PADLSHOULDER", 10)
+    local subBack, subR3, subLb = Key("PADBACK", 9), Key("PADRSTICK", 9), Key("PADLSHOULDER", 9)
     return {
         { key = "guide", icon = "Interface\\Icons\\INV_Misc_Book_09", name = L["The Field Guide"],
-          sub = L["Hold %s to open it"]:format(back), switch = "guideChord",
+          sub = L["Hold %s to open it"]:format(subBack), switch = "guideChord",
           points = { L["Hold %s for half a second to open or close it. A short press is still the game's, so it does what it always did."]:format(back),
                      L["%s + %s does the same."]:format(back, start),
                      L["The Field Guide buttons in the game's menu and on your gamepad bar open it too."],
                      L["LB and RB go along the pages, the d-pad up and down the list. B closes it."] },
           lore = L["It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays."] },
         { key = "bags", icon = "Interface\\Icons\\INV_Misc_Bag_08", name = L["Bags"],
-          sub = L["%s sorts them and moves what you point at"]:format(r3), switch = "padSort",
+          sub = L["%s sorts them and moves what you point at"]:format(subR3), switch = "padSort",
           points = { L["With your bags open, %s sorts them. The game's own bags stay as they are; the HUD only adds the button."]:format(r3),
                      L["At a vendor, the bank, a trade or the mailbox, %s moves the item you point at. One press, so you need no menu to sell or bank it."]:format(r3),
                      L["Hold %s on an item to try it on, mark it, see its details or destroy it."]:format(r3) },
@@ -86,7 +93,7 @@ function B.Rows()
                      L["The right stick scrolls long words. The game's own window works underneath, so the controller does what it always does there."] },
           lore = L["It is off at first because it is still new. Switch it on in the HUD's options."] },
         { key = "dungeons", icon = "Interface\\Icons\\INV_Misc_Key_03", name = L["Dungeons on the map"],
-          sub = L["%s on the world map"]:format(lb), switch = "dungeonMaps",
+          sub = L["%s on the world map"]:format(subLb), switch = "dungeonMaps",
           points = { L["Open the world map and press %s: the dungeons of the zone you look at, each with its map and bosses."]:format(lb),
                      L["%s again, or B, closes it, and the game's map is as it was."]:format(lb),
                      L["Inside a dungeon, the world map opens on its map, at the floor you were on."] } },
@@ -100,8 +107,7 @@ function B.Rows()
           sub = L["Options > AddOns > ControllerCam > HUD"],
           points = { L["Every part of the HUD has a switch there. A part you switch off is not loaded after the next reload, so it costs nothing."],
                      L["Where the game has a setting of its own, the HUD uses that one, so the game's menus and the HUD's always agree."],
-                     L["The gear at the top of the Field Guide opens them, and so does /cchud config."] },
-          verb = L["Open"] },
+                     L["The gear at the top of the Field Guide opens them, and so does /cchud config."] } },
     }
 end
 
@@ -122,13 +128,9 @@ S.basics = {
     Summary = function()
         return L["What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab."]
     end,
-    Verb = function(row) return row.verb end,
-    -- Y, on every row: the HUD's options, as the gear at the top does (the page orders nothing, so Y is free here)
+    -- Y, on every row: the HUD's options, as the gear at the top does (the page orders nothing, so Y is free here).
+    -- A does nothing on this page: its rows only teach
     Extra = { words = L["Options"], Run = function(W) B.OpenOptions(W) end },
-    Activate = function(row, W)
-        if row.key ~= "options" then return false end
-        return B.OpenOptions(W)
-    end,
     empty = L["Nothing to show here."],
 }
 
