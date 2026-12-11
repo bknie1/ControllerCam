@@ -495,22 +495,6 @@ function I.LeftOut()
     return out
 end
 
--- Said after a sort while a bag is left out of it, so the gaps it leaves have a reason (once a session for the same
--- bags: it may be on purpose)
-function I:SayLeftOut()
-    local out = I.LeftOut()
-    local key = table.concat(out, ",")
-    if #out == 0 or key == self.leftOutTold then
-        if #out == 0 then self.leftOutTold = nil end
-        return
-    end
-    self.leftOutTold = key
-    local names = {}
-    for _, bag in ipairs(out) do names[#names + 1] = bag == 0 and L["your backpack"] or L["bag %d"]:format(bag) end
-    ns.Say(L["The game leaves %s out of sorting, so its gaps stay. To sort it too: point at its icon in your bags, press Y and untick Ignore this bag: Cleanup."]
-        :format(table.concat(names, ", ")))
-end
-
 -- Sorts what the cursor points at. With the bank open: the bank, unless the cursor is in your bags (the
 -- controller's cursor does not always tell us where it is, so the bank is the default there); pressing again
 -- within a few seconds sorts your bags too. Says what it sorted.
@@ -537,9 +521,18 @@ function I:Sort()
             if ok then ns.Note("sort: after: %s", after) end
         end)
     end
-    ns.Say(L["Bags sorted."])
-    pcall(self.SayLeftOut, self)
+    ns.Say(I.SortedLine())
     return true
+end
+
+-- What a bag sort says: how many bags the game left out of it ("Ignore this bag: Cleanup"), as their gaps stay
+function I.SortedLine()
+    local said, ok, out = L["Bags sorted."], pcall(I.LeftOut)
+    local n = ok and #out or 0
+    ns.Note("sort: left out: %s", ok and table.concat(out, ", ") or tostring(out))
+    if n == 1 then return L["Bags sorted. 1 bag ignored."] end
+    if n > 1 then return L["Bags sorted. %d bags ignored."]:format(n) end
+    return said
 end
 function ControllerCamHUD_Sort() ns.Protect(function() I:Sort() end)() end
 BINDING_NAME_CCHUD_SORT = L["Sort your bags (and the bank while it is open)"]

@@ -120,7 +120,7 @@ for _, label in ipairs({
     "Controller vibration", "Rumble: your key abilities", "Big moments", "Vibration strength", "Light bar shows your health",
     "Cast bar animations", "The screen at rest", "Stance and pet buttons above the bars", "One-button fishing",
     "Market tab at the auction house", "Debug reports", "Chat text size", "Cast bar size",
-    "Cooldown rows clear of the gamepad bars", "Fishing front and centre", "Fish journal", "Fishing interface",
+    "Cooldown rows clear of the gamepad bars", "Fishing front and centre", "Catches kept in the Field Guide", "Fishing interface",
     "Bait on a double press", "Quest list: nearest first", "Quest list: recommended order",
     "Quest list: no group quests while alone", "Quest list: only the nearest", "Shields show as a ward",
     "A game while the float is out", "Party nameplates in dungeons: names only", "Party nameplates in dungeons: hidden",
@@ -226,7 +226,7 @@ local LAYOUT = {
         { head = "Cinematic flights", "flightScene", "flightOrbit" },
     } },
     { page = "Bags, bank and vendor", groups = {
-        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks",
+        { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks", "upgradeArrows",
           "shardSpare", "shardLimit" },
         { head = "Vendor", "vendor", "Sell junk when a vendor opens", "White weapons and armor are junk", "autoRepair",
           "repairGuild" },

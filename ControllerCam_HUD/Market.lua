@@ -1139,6 +1139,13 @@ function M.Verdict(id, bound)
                 if M.Vendor(id) then return "vendor", nil, { why = plain, plain = true } end
             end
         end
+        -- bound gear no spec of yours can use (a dungeon's mail once you wear plate): a vendor's, saying why. Only
+        -- bound: what is not can go to the auction house, and the advice below covers it.
+        if ok and V and V.BoundSale and (classID == 2 or classID == 4) then
+            if bound == nil then bound = M.BoundInBags(id) end
+            local why = bound and V.BoundSale(id, nil, true)
+            if why and M.Vendor(id) then return "vendor", nil, { why = why, plain = true, unusable = true } end
+        end
     end
     -- a Cooking or First Aid material one of your characters could still level with, also for a recipe not
     -- learned yet: kept, with where the recipe is learned (Recipes.lua). A recipe the profession's window showed
