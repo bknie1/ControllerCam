@@ -1369,11 +1369,26 @@ Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
 open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+Lucky Hand
+Hold 2000 chips at the table.
+Broke the House
+Win a match: break the house's bank.
+Five-Card Hand
+Win a hand holding five cards or more.
+Counted Right
+Win a bet of 200 or more while the count per deck is +2 or better.
+Last at the Table
+Win a match with NPC players sitting with you.
+High Roller
+Hold 3000 chips at the table. Unlocks bets up to 1000.
+Achievement: %s. %s
 Hit
 Stand
 Double: %d more
-A new stack of %d chips
+A new match
 Deal: bet %d
+Hide the count
+Show the count
 Blackjack! You win %d.
 You win %d.
 The house busts. You win %d.
@@ -1381,19 +1396,44 @@ A push: your bet comes back.
 Over 21: you lose %d.
 The house has blackjack. You lose %d.
 The house wins. You lose %d.
+The house could not pay it all.
+You broke the house! The match is yours.
+The house is broke, but %s holds more chips than you: the match is theirs.
+You are out of chips: the house wins the match.
+hit
+stand
+double
+A fresh shoe: the count starts again at 0.
+The count: %+d, per deck %+.1f, %d cards left.
+The book says: %s.
+Tens and Aces are left over: blackjacks and good doubles come more often. A time to bet more.
+Small cards are left over: the house busts less. A time to bet small.
+About even: an ordinary bet.
+Blackjack!
+Wins
+Push
+Loses
+Bust
+Blackjack: the count and the book
+at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
 Blackjack
-A goblin of the Steamwheedle Cartel deals. The house stands on every 17; blackjack pays 3 to 2.
+A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
+Out
 The house: %d
 The house: %d showing
 The house
 You: %d
+The house's bank: %d
 Set your bet with the d-pad, then A deals.
-The house draws to 17.
-You are out of chips. The house gives you a new stack.
+The others play their hands.
+The house draws until it beats the best hand standing, or busts.
 Your bet: %d
+You broke the house!
+%s wins the match
+The house wins the match
 You lose %d
 A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
+open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept
 Strike
 Guard
 Wolf Pack
@@ -2344,7 +2384,9 @@ Creature cards earned: %d.
 the Target Dummy
 Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
 Chips %d (the most you held: %d). Hands won %d of %d.
-Against the goblin house, for chips, never gold.
+Matches won: %d of %d.
+Against the goblin house, for chips, never gold: break its bank to win the match.
+Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
 %s: %d rounds, %s
@@ -2353,7 +2395,7 @@ No records yet. Your guildmates' best catches show here as they come in.
 a fish
 A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
 A opens it. Play against NPC players, or open a table for your party.
-A opens it. The house always deals.
+A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards.
 The flight game starts on a flight. Your guildmates' best runs come in as they fly.
 Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
 HUD %s, heard by %s %s
