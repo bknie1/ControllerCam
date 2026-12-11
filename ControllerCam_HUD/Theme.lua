@@ -1126,39 +1126,234 @@ function ns.HealthGradientFor(unit)
 end
 
 ---------------------------------------------------------------------------
--- Execute range: an enemy at a quarter of its health or less. Its bar throbs red, a glow round it beating like a
--- pulse, so you know it is open to an Execute, a Hammer of Wrath, a killing blow.
+-- Execute range: an enemy low enough for your execute. Its bar throbs red, a glow round it beating like a pulse,
+-- so you know it is open to an Execute, a Hammer of Wrath, a Kill Shot. How low is the game's to say: the share
+-- of health your execute names in its own description, read from the spell; ns.EXECUTES only where the game's
+-- words name none (Forever is not Classic: no class rule is taken on trust). A class with no execute keeps a
+-- quarter, a foe near its end.
 ---------------------------------------------------------------------------
 ns.EXECUTE = 0.25
 
+-- Every class's execute, by every rank (all ranks share the name), and the share of health it works below where
+-- its description says nothing. No share: it counts only where its own words name one (Shadow Word: Death and
+-- Drain Soul have been executes in some versions of the game and not in others).
+ns.EXECUTES = {
+    PALADIN = { { 24275, 24274, 24239, 27180, 48805, 48806, at = 0.2 } },                  -- Hammer of Wrath
+    WARRIOR = { { 5308, 20658, 20660, 20661, 20662, 25234, 25236, 47470, 47471, at = 0.2 } },   -- Execute
+    HUNTER  = { { 53351, 61005, 61006, 61007, at = 0.2 } },                                 -- Kill Shot
+    PRIEST  = { { 32379, 32996, 48157, 48158 } },                                           -- Shadow Word: Death
+    WARLOCK = { { 1120, 8288, 8289, 11675, 27217, 47855 } },                                -- Drain Soul
+}
+
+-- The share of health a spell's description names ("Only usable on enemies that have 20% or less health"), or
+-- nil. Only a share between 5% and 50% counts (not "200% weapon damage"); with more than one, the one beside
+-- the game's own word for health; where that does not settle it, none.
+local PERCENT = "()(%d+)[%s\194\160\226\128\175]*%%"
+function ns.ExecuteShare(text)
+    if type(text) ~= "string" or ns.IsSecret(text) then return nil end
+    local found = {}
+    for at, n in text:gmatch(PERCENT) do
+        n = tonumber(n)
+        if n and n >= 5 and n <= 50 then found[#found + 1] = { at = at, n = n } end
+    end
+    if #found == 0 then return nil end
+    if #found == 1 then return found[1].n / 100 end
+    local lower, near = text:lower(), nil
+    local words = { "health" }
+    if type(HEALTH) == "string" and HEALTH ~= "" then words[#words + 1] = HEALTH:lower() end
+    for _, f in ipairs(found) do
+        local around = lower:sub(math.max(1, f.at - 80), f.at + 80)
+        for _, w in ipairs(words) do
+            if around:find(w, 1, true) then
+                if near and near ~= f.n then return nil end
+                near = f.n
+                break
+            end
+        end
+    end
+    return near and near / 100 or nil
+end
+
+local function Knows(id)
+    for _, fn in ipairs({ IsPlayerSpell or false, IsSpellKnown or false }) do
+        if fn then
+            local ok, yes = pcall(fn, id)
+            if ok and ns.Yes(yes) then return true end
+        end
+    end
+    return false
+end
+
+local function SpellName(id)
+    local get = (C_Spell and C_Spell.GetSpellName) or GetSpellInfo
+    if not get then return nil end
+    local ok, name = pcall(get, id)
+    name = ok and ns.Plain(name)
+    return (type(name) == "string" and name ~= "") and name or nil
+end
+
+local function Words(id)
+    local get = (C_Spell and C_Spell.GetSpellDescription) or GetSpellDescription
+    if not get then return nil end
+    local ok, text = pcall(get, id)
+    if ok and type(text) == "string" and not ns.IsSecret(text) and text ~= "" then return text end
+end
+
+-- The spell of yours among one execute's ranks: its id, or nil. By name too, where this client numbers it its
+-- own way.
+local function Yours(ids)
+    for i = #ids, 1, -1 do
+        if Knows(ids[i]) then return ids[i] end
+    end
+    local name = SpellName(ids[1])
+    local get = C_Spell and C_Spell.GetSpellInfo
+    if name and get then
+        local ok, info = pcall(get, name)
+        local id = ok and type(info) == "table" and ns.Plain(info.spellID)
+        if type(id) == "number" and Knows(id) then return id end
+    end
+end
+
+-- Your execute's reach: the share of a foe's health it works below, or nil when your class has none you know.
+-- Asked again when your spells change, and while a description the game has not loaded yet is missing.
+local reach = { asked = false, spells = {} }
+ns.executeReach = reach
+ns.EXECUTE_WAIT = 5                   -- a description not loaded yet: asked again this many seconds later
+function ns.ExecuteAgain() reach.asked = false end
+
+function ns.ExecuteAt()
+    local now = GetTime and GetTime() or 0
+    if reach.asked and not (reach.retry and now >= reach.retry) then return reach.at end
+    reach.asked, reach.retry, reach.at, reach.spells = true, nil, nil, {}
+    local _, class = UnitClass("player")
+    if ns.IsSecret(class) then class = nil end
+    reach.class = class
+    for _, ids in ipairs(class and ns.EXECUTES[class] or {}) do
+        local id = Yours(ids)
+        if id then
+            local text = Words(id)
+            local said = ns.ExecuteShare(text)
+            local at = said or ids.at
+            reach.spells[#reach.spells + 1] = { id = id, name = SpellName(id) or tostring(id), words = text,
+                                                said = said, table = ids.at, at = at }
+            if not text then
+                reach.retry = now + ns.EXECUTE_WAIT            -- the game may not have it yet: once it does, read it
+                if Spell and Spell.CreateFromSpellID then
+                    pcall(function()
+                        Spell:CreateFromSpellID(id):ContinueOnSpellLoad(function() reach.asked = false end)
+                    end)
+                end
+            end
+            if at and (not reach.at or at > reach.at) then reach.at = at end
+        end
+    end
+    return reach.at
+end
+
+local reachWatch = CreateFrame("Frame")
+for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "SPELLS_CHANGED", "LEARNED_SPELL_IN_TAB", "SPELL_TEXT_UPDATE" }) do
+    pcall(reachWatch.RegisterEvent, reachWatch, event)
+end
+reachWatch:SetScript("OnEvent", function() reach.asked = false end)
+
 -- Is it in range? true or false where health can be read. Where the game keeps health to itself, the game is
 -- asked on a curve of its own and answers with something only a frame can take (1 in range, 0 not), which is
--- handed on as it is; nil when even that cannot be had.
-local execCurve
-function ns.ExecuteState(unit, frac)
-    if type(frac) == "number" and not ns.IsSecret(frac) then return frac > 0 and frac <= ns.EXECUTE end
+-- handed on as it is; nil when even that cannot be had. at: the share (a quarter where none is given).
+local execCurves = {}
+function ns.ExecuteState(unit, frac, at)
+    at = at or ns.EXECUTE
+    if type(frac) == "number" and not ns.IsSecret(frac) then return frac > 0 and frac <= at end
     if not (C_CurveUtil and C_CurveUtil.CreateCurve and UnitHealthPercent) then return nil end
     local ok, a = pcall(function()
-        if not execCurve then
-            execCurve = C_CurveUtil.CreateCurve()
-            if execCurve.SetType and Enum and Enum.LuaCurveType and Enum.LuaCurveType.Step then
-                execCurve:SetType(Enum.LuaCurveType.Step)
+        local curve = execCurves[at]
+        if not curve then
+            curve = C_CurveUtil.CreateCurve()
+            if curve.SetType and Enum and Enum.LuaCurveType and Enum.LuaCurveType.Step then
+                curve:SetType(Enum.LuaCurveType.Step)
             end
-            execCurve:AddPoint(0, 1)
-            execCurve:AddPoint(ns.EXECUTE, 1)
-            execCurve:AddPoint(ns.EXECUTE + 0.0001, 0)
-            execCurve:AddPoint(1, 0)
+            curve:AddPoint(0, 1)
+            curve:AddPoint(at, 1)
+            curve:AddPoint(at + 0.0001, 0)
+            curve:AddPoint(1, 0)
+            execCurves[at] = curve
         end
-        return UnitHealthPercent(unit, true, execCurve)
+        return UnitHealthPercent(unit, true, curve)
     end)
     if ok and a ~= nil then return a end
     return nil
 end
 
-local executing = {}
+---------------------------------------------------------------------------
+-- The last phase: your target inside your execute's reach, for a class that has one. The kill is close and the
+-- quarry knows it. Over the beat above, the bar turns frantic:
+--   * a hot edge where its health ends, with a nervous tremor;
+--   * the sliver that is left throbbing like a racing heart, a hard knock and a lighter one, faster the less of
+--     it is left;
+--   * a snap as it comes into reach (UnitFrames shakes the frame).
+-- All of it inside the bar: the health text hangs below it on a layer of its own and never moves.
+--   Full: all of it. Subtle: the edge and the heartbeat, no tremor. Classic and None: the beat above only.
+--   Reduce animations: the edge stands still and the heart holds steady.
+---------------------------------------------------------------------------
+ns.HUNT = {
+    slow = 1.2, fast = 2.6,           -- heartbeats a second as it comes into reach, and on its last sliver
+    shake = 1.5, every = 0.045,       -- the edge's tremor: this many pixels at most, a new place this often
+}
+
+-- One heartbeat (t: 0 to 1 through it): a hard knock, a lighter one, then rest
+function ns.Heart(t)
+    local a = 1 - math.abs(t - 0.07) / 0.08
+    local b = 0.55 * (1 - math.abs(t - 0.3) / 0.09)
+    return math.max(0, a, b)
+end
+
+-- What the last phase shows at this effects level: "full", "still" (Subtle, or Reduce animations) or nil
+local function HuntMode()
+    local level = ns.Effects and ns.Effects() or "full"
+    if level ~= "full" and level ~= "subtle" then return nil end
+    if level == "subtle" or (ns.Calm and ns.Calm()) then return "still" end
+    return "full"
+end
+ns.HuntMode = HuntMode
+
+local executing, hunting = {}, {}
+ns.hunting = hunting
 local execDriver = CreateFrame("Frame")
-local function ExecPulse()
+
+local function StopHunt(bar)
+    hunting[bar] = nil
+    local h = bar.hunt
+    if h then h:Hide(); h.guid, h.on = nil, false end
+end
+
+local function HuntTick(bar, h, mode, now, dt)
+    local rate = ns.HUNT.slow + (ns.HUNT.fast - ns.HUNT.slow) * h.k
+    local beat
+    if mode == "full" then
+        h.phase = (h.phase + dt * rate) % 1
+        beat = ns.Heart(h.phase)
+    else
+        beat = 0.5
+    end
+    h.heart:SetAlpha(0.06 + 0.5 * beat)
+    h.flare:SetAlpha(0.25 + 0.55 * beat)
+    if mode == "full" then
+        if now >= h.next then                                  -- a new place for the edge, a pixel or so off
+            h.next = now + ns.HUNT.every
+            local s = ns.HUNT.shake
+            h.dx, h.dy = (math.random() * 2 - 1) * s, (math.random() * 2 - 1) * s * 0.6
+            h.edge:SetPoint("CENTER", h.anchor, "RIGHT", h.dx, h.dy)
+            h.edge:SetAlpha(0.7 + 0.3 * math.random())
+        end
+    elseif h.dx ~= 0 or h.dy ~= 0 then
+        h.dx, h.dy = 0, 0
+        h.edge:SetPoint("CENTER", h.anchor, "RIGHT", 0, 0)
+        h.edge:SetAlpha(1)
+    end
+end
+
+local function ExecPulse(_, dt)
     local now, calm = GetTime(), ns.Calm and ns.Calm()
+    dt = tonumber(dt) or 0
     local any = false
     for bar in pairs(executing) do
         any = true
@@ -1167,15 +1362,63 @@ local function ExecPulse()
         e.glow:SetAlpha(0.35 + 0.45 * beat)
         e.tint:SetAlpha(0.12 + 0.28 * beat)
     end
+    if next(hunting) then
+        local mode = HuntMode()
+        for bar, h in pairs(hunting) do
+            if not mode or not bar:IsVisible() then
+                StopHunt(bar)                                  -- (shown again: its frame starts it again)
+            else
+                any = true
+                h:Show()
+                HuntTick(bar, h, mode, now, dt)
+            end
+        end
+    end
     if not any then execDriver:SetScript("OnUpdate", nil) end
 end
+ExecPulse = ns.Protect and ns.Protect(ExecPulse) or ExecPulse
 
--- state: true, false, the game's own answer (see ns.ExecuteState), or nil (not known: off)
-function BarMethods:SetExecute(state)
+local function MakeHunt(bar)
+    local e = bar.exec
+    local h = CreateFrame("Frame", nil, e)                     -- (inside the glow's frame: the game's own answer
+    h:SetAllPoints(bar)                                        --  to "in range?" shows it or hides it with the glow)
+    h:SetFrameLevel(e:GetFrameLevel() + 1)
+    h.anchor = bar.fill:GetStatusBarTexture() or bar.fill      -- where the health ends
+    h.heart = h:CreateTexture(nil, "ARTWORK")                  -- the sliver that is left, throbbing
+    h.heart:SetTexture(ns.media.bar)
+    h.heart:SetBlendMode("ADD")
+    h.heart:SetVertexColor(1, 0.32, 0.18, 1)
+    h.heart:SetAllPoints(h.anchor)
+    if bar.mask and h.heart.AddMaskTexture then pcall(h.heart.AddMaskTexture, h.heart, bar.mask) end   -- (its slanted end)
+    h.flare = h:CreateTexture(nil, "ARTWORK", nil, 1)          -- heat round the edge
+    h.flare:SetTexture(ns.media.soft)
+    h.flare:SetBlendMode("ADD")
+    h.flare:SetVertexColor(1, 0.25, 0.1, 1)
+    local height = bar:GetHeight() or 10
+    h.flare:SetSize(height * 2.4, height * 2.6)
+    h.flare:SetPoint("CENTER", h.anchor, "RIGHT", 0, 0)
+    h.edge = h:CreateTexture(nil, "OVERLAY")                   -- the edge itself: a sharp, hot line
+    h.edge:SetColorTexture(1, 0.93, 0.82, 1)
+    h.edge:SetBlendMode("ADD")
+    h.edge:SetSize(2, height + 4)
+    h.edge:SetPoint("CENTER", h.anchor, "RIGHT", 0, 0)
+    h.phase, h.next, h.dx, h.dy, h.k, h.on = 0, 0, 0, 0, 0.5, false
+    h:Hide()
+    bar.hunt = h
+    return h
+end
+
+-- state: true, false, the game's own answer (see ns.ExecuteState), or nil (not known: off).
+-- hunt (the target's frame, a class with an execute): { frac = its share of health, or nil where the game keeps
+-- it, at = your execute's reach, guid = who it is }; nil: no last phase. Returns true the moment the last phase
+-- begins on a quarry whose health can be read (UnitFrames gives it its snap).
+function BarMethods:SetExecute(state, hunt)
     if not state then
         if self.exec then self.exec:Hide() end
         executing[self] = nil
-        return
+        self.executeState = nil
+        StopHunt(self)
+        return false
     end
     if not self.exec then
         local e = CreateFrame("Frame", nil, self)
@@ -1198,8 +1441,50 @@ function BarMethods:SetExecute(state)
     if state == true then self.exec:SetAlpha(1) else pcall(self.exec.SetAlpha, self.exec, state) end
     self.executeState = state
     executing[self] = true
+    local began = false
+    if hunt and not self.vertical and HuntMode() then
+        local h = self.hunt or MakeHunt(self)
+        local frac = hunt.frac
+        local known = type(frac) == "number" and not ns.IsSecret(frac)
+        local at = hunt.at or ns.EXECUTE
+        h.k = known and math.max(0, math.min(1, 1 - frac / at)) or 0.5
+        local fresh = not h.on or (hunt.guid and hunt.guid ~= h.guid)
+        if fresh then
+            h.phase, h.next = 0, 0
+            began = known and state == true
+            ns.huntsBegun = (ns.huntsBegun or 0) + 1
+        end
+        h.on, h.guid = true, hunt.guid
+        h:Show()
+        hunting[self] = h
+    else
+        StopHunt(self)
+    end
     execDriver:SetScript("OnUpdate", ExecPulse)
-    ExecPulse()
+    ExecPulse(execDriver, 0)
+    return began
+end
+
+-- For the debug report: your execute, where its reach came from, and the last phase
+function ns.ExecuteSays()
+    local at = ns.ExecuteAt()
+    local out = {}
+    out[1] = ("class %s: %s"):format(tostring(reach.class or "?"),
+        at and ("execute range below %d%% of a foe's health"):format(math.floor(at * 100 + 0.5))
+            or ("no execute known: the glow keeps to a quarter (%d%%)"):format(math.floor(ns.EXECUTE * 100 + 0.5)))
+    for _, s in ipairs(reach.spells) do
+        local from = s.said and "its description says so"
+            or s.table and ("its description names no share; the table's %d%%"):format(math.floor(s.table * 100 + 0.5))
+            or "its description names no share: not an execute here"
+        out[#out + 1] = ("%s (%d): %s; %s"):format(s.name, s.id,
+            s.at and ("%d%%"):format(math.floor(s.at * 100 + 0.5)) or "-", from)
+        out[#out + 1] = ("  its words: %s"):format(s.words and s.words:sub(1, 240) or "not loaded yet")
+    end
+    local on = 0
+    for _ in pairs(hunting) do on = on + 1 end
+    out[#out + 1] = ("last phase: begun %d times since login; on now: %d; shown as: %s"):format(
+        ns.huntsBegun or 0, on, tostring(HuntMode() or "off (effects level)"))
+    return out
 end
 
 -- Share of the bar that is filled (0-1), or nil when the game keeps the value secret.

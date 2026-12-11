@@ -284,11 +284,11 @@ function J:Catch(id, name, icon, quality, count, curious, play)
     while #self.feed > J.FEED do table.remove(self.feed) end
     local shown = e.name or ("item:" .. id)
     if #learned > 0 then
-        ns.Say(L["Fish journal, %s: you learned %s."]:format(shown, table.concat(learned, ", ")))
+        ns.Say(L["Field Guide, %s: you learned %s."]:format(shown, table.concat(learned, ", ")))
     end
     if new then
-        if weight then ns.Say(L["New in your fish journal: %s, %s."]:format(shown, J.Pounds(weight)))
-        else ns.Say(L["New in your fish journal: %s."]:format(shown)) end
+        if weight then ns.Say(L["New in your Field Guide: %s, %s."]:format(shown, J.Pounds(weight)))
+        else ns.Say(L["New in your Field Guide: %s."]:format(shown)) end
     elseif best and was then
         ns.Say(L["Your heaviest %s yet: %s (it was %s)."]:format(shown, J.Pounds(weight), J.Pounds(was)))
     end

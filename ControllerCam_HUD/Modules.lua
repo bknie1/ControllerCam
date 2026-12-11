@@ -73,7 +73,7 @@ local MODULES = {
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
-    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker", "blackjack", "duel" },
+    { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, commands = { "poker", "blackjack", "tinderbox", "duel" },
       bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Blackjack", "ControllerCamHUD_Duel" } },
 }
 
@@ -210,8 +210,8 @@ ns.RegisterSetting({
 
 ns.RegisterSetting({
     key = "fishJournal", kind = "boolean", default = true, command = "fishjournal", section = "Fishing",
-    label = "Fish journal",
-    tip = "every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)",
+    label = "Catches kept in the Field Guide",
+    tip = "every catch is written onto the Field Guide's Fish page: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it there)",
 })
 
 ns.RegisterSetting({
@@ -313,6 +313,12 @@ ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
     tip = "poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
+})
+
+ns.RegisterSetting({
+    key = "cardSound", kind = "boolean", default = true, command = "cardsound", section = "Quests, chat and map",
+    label = "Card games: sounds",
+    tip = "the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those",
 })
 
 ns.RegisterSetting({

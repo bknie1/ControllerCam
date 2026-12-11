@@ -1,14 +1,19 @@
 -- ControllerCam HUD: the fishing interface.
--- With a fishing pole in your hands, at the bottom of the screen, where the gamepad bars are while you are
--- not fishing (they are put away meanwhile; if you keep them, it sits where your target frame does and steps
--- aside for a target). In the middle: your Fishing skill as a small bar with what bait and pole add to it, how
--- many you caught, the bait on your pole and how long it lasts, and your latest catch with its weight. On the
--- left, the water's page of the journal: its fish (one not landed here yet is a "?", where the whole water is
--- known). On the right, this session's tally: what you have landed, kind by kind, and under it how many got
--- away. The tally and the counts start again when you move on to another zone.
--- It has no box: the text has its shadow and a soft shade lies under it. It is plain while your line is out
--- and a touch fainter between casts; it is gone in a fight and when the pole is put away. It only shows:
--- nothing in it takes a press.
+-- With a fishing pole in your hands, in two places:
+--   * The water, where your target frame sits (nobody fishes and fights at once, so the place is free; a target
+--     has it back at once): the water's name, your Fishing skill as a small bar with what bait and pole add to
+--     it, the water's fish (one not landed here yet is a "?", where the whole water is known; under each landed
+--     one a line that fills with the stars you have earned of it), and how you stand on your guild's board here
+--     (FishShare.lua).
+--   * This session, at the bottom of the screen, where the gamepad bars are while you are not fishing (they are
+--     put away meanwhile; if you keep them, it sits under the water instead): how many you caught, the bait on
+--     your pole and how long it lasts, your latest catch with its weight and stars and, where a guildmate has
+--     landed the same kind here, your guild's heaviest to compare; beside it the tally, kind by kind, and under
+--     it how many got away. The tally and the counts start again when you move on to another zone.
+-- Neither has a box: the text has its shadow and a soft shade lies under it. They are plain while your line is
+-- out and a touch fainter between casts; they are gone in a fight and when the pole is put away. They only show:
+-- nothing in them takes a press. Your catches, lures and the board itself are a page of the Field Guide
+-- (FishJournal.lua), which the cast prompt names the button for.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -24,12 +29,14 @@ P.LATEST = 14                 -- seconds your latest catch is spelled out
 P.ROWS = 5                    -- kinds listed in the tally
 local SLOT, GAP = 30, 4
 P.PER = 6                     -- of the water's fish, this many in a row
-P.SIDE = 20                   -- between the water's fish and the middle
-P.BOTTOM = 40                 -- how far above the bottom of the screen it sits
+P.STAR = 3                    -- the height of the line under a fish that fills with its stars
+P.BOTTOM = 40                 -- how far above the bottom of the screen the session sits
+P.CARD_W = 300                -- the water's width
+P.FISH_TOP = 46               -- the water's fish begin this far under its top (its name, the skill and its bar)
 local BAR_W, BAR_H, WIDTH, ROW = 180, 4, 200, 20
+local QUIET = "|cff9aa3b5"
 
-
-local frame
+local frame, card
 
 local function Clock(seconds)
     seconds = math.max(0, math.floor(seconds + 0.5))
@@ -37,8 +44,19 @@ local function Clock(seconds)
 end
 P.Clock = Clock
 
--- Where it goes: the bottom of the screen while the gamepad bars are put away; with the bars kept, the target
--- frame's place (wherever you have put that), or the top of the screen without one
+-- Where the water goes: the target frame's place (wherever you have put that), or the top of the screen
+function P.PlaceCard(c)
+    c:ClearAllPoints()
+    local target = ns.UnitFrames and ns.UnitFrames.frames and ns.UnitFrames.frames.target
+    if target and target.mover then
+        c:SetPoint("TOP", target.mover, "TOP", 0, 0)
+    else
+        c:SetPoint("TOP", UIParent, "TOP", 0, -78)
+    end
+end
+
+-- Where the session goes: the bottom of the screen while the gamepad bars are put away; with the bars kept,
+-- under the water
 function P.Bottom() return ns.Fishing and ns.Fishing.barsHidden and true or false end
 function P.Place(f)
     f:ClearAllPoints()
@@ -48,37 +66,43 @@ function P.Place(f)
         return
     end
     P.at = "top"
-    local target = ns.UnitFrames and ns.UnitFrames.frames and ns.UnitFrames.frames.target
-    if target and target.mover then
-        f:SetPoint("TOP", target.mover, "TOP", 0, 0)
-    else
-        f:SetPoint("TOP", UIParent, "TOP", 0, -78)
-    end
+    f:SetPoint("TOP", card, "BOTTOM", 0, -8)
+end
+
+local function Shade(owner)
+    local t = owner:CreateTexture(nil, "BACKGROUND", nil, -2)     -- a soft shade, no box: nothing to spill out of
+    t:SetTexture(ns.media.soft)
+    return t
 end
 
 local function Build()
-    frame = CreateFrame("Frame", "ControllerCamHUD_FishPanel", UIParent)
-    frame:SetSize(WIDTH, 120)
-    frame:SetFrameStrata("MEDIUM")
-    P.Place(frame)
-    frame.shade = frame:CreateTexture(nil, "BACKGROUND", nil, -2)   -- a soft shade, no box: nothing to spill out of
-    frame.shade:SetTexture(ns.media.soft)
-    frame.shade:SetVertexColor(0, 0, 0, 0.5)
-    frame.shade:SetPoint("TOPLEFT", frame, "TOPLEFT", -70, 26)
-    frame.shade:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 70, -22)
-    frame.tallyShade = frame:CreateTexture(nil, "BACKGROUND", nil, -2)
-    frame.tallyShade:SetTexture(ns.media.soft)
-    frame.tallyShade:SetVertexColor(0, 0, 0, 0.45)
-    frame.tallyShade:SetPoint("TOPLEFT", frame, "TOPRIGHT", -20, 22)
-    frame.tallyShade:Hide()
-    frame.fishShade = frame:CreateTexture(nil, "BACKGROUND", nil, -2)
-    frame.fishShade:SetTexture(ns.media.soft)
-    frame.fishShade:SetVertexColor(0, 0, 0, 0.45)
-    frame.fishShade:SetPoint("TOPRIGHT", frame, "TOPLEFT", 20, 22)
-    frame.fishShade:Hide()
+    -- the water
+    card = CreateFrame("Frame", "ControllerCamHUD_FishWater", UIParent)
+    card:SetSize(P.CARD_W, 100)
+    card:SetFrameStrata("MEDIUM")
+    P.PlaceCard(card)
+    card.shade = Shade(card)
+    card.shade:SetVertexColor(0, 0, 0, 0.5)
+    card.shade:SetPoint("TOPLEFT", card, "TOPLEFT", -50, 24)
+    card.shade:SetPoint("BOTTOMRIGHT", card, "BOTTOMRIGHT", 50, -20)
+    card.name = ns.FontString(card, 11, "CENTER")
+    card.name:SetPoint("TOP", card, "TOP", 0, -4)
+    -- your skill: a small bar, its level and what is added to it
+    card.skill = ns.FontString(card, 10, "CENTER")
+    card.skill:SetPoint("TOP", card, "TOP", 0, -21)
+    card.skill:SetTextColor(unpack(C.muted))
+    card.track = card:CreateTexture(nil, "BACKGROUND")
+    card.track:SetSize(BAR_W, BAR_H)
+    card.track:SetPoint("TOP", card, "TOP", 0, -36)
+    card.track:SetColorTexture(0.03, 0.05, 0.09, 0.75)
+    card.fill = card:CreateTexture(nil, "ARTWORK")
+    card.fill:SetHeight(BAR_H)
+    card.fill:SetPoint("LEFT", card.track, "LEFT", 0, 0)
+    card.fill:SetColorTexture(0.6, 0.84, 1, 0.95)
     for i = 1, ns.FishLog.SLOTS do
-        local s = { back = frame:CreateTexture(nil, "BACKGROUND"), icon = frame:CreateTexture(nil, "ARTWORK"),
-                    q = ns.FontString(frame, 12, "CENTER") }
+        local s = { back = card:CreateTexture(nil, "BACKGROUND"), icon = card:CreateTexture(nil, "ARTWORK"),
+                    q = ns.FontString(card, 12, "CENTER"), track = card:CreateTexture(nil, "BACKGROUND"),
+                    stars = card:CreateTexture(nil, "ARTWORK") }
         s.back:SetSize(SLOT, SLOT)
         s.back:SetColorTexture(0.03, 0.05, 0.09, 0.6)
         s.icon:SetSize(SLOT - 2, SLOT - 2)
@@ -87,21 +111,34 @@ local function Build()
         s.q:SetPoint("CENTER", s.back, "CENTER", 0, 0)
         s.q:SetText("?")
         s.q:SetTextColor(unpack(C.muted))
+        s.track:SetSize(SLOT, P.STAR)                          -- its stars so far, of the twelve
+        s.track:SetPoint("TOPLEFT", s.back, "BOTTOMLEFT", 0, -1)
+        s.track:SetColorTexture(0.03, 0.05, 0.09, 0.75)
+        s.stars:SetHeight(P.STAR)
+        s.stars:SetPoint("LEFT", s.track, "LEFT", 0, 0)
+        s.stars:SetColorTexture(1, 0.82, 0.3, 0.95)
         P.slots[i] = s
     end
-    -- your skill: a small bar, its level and what is added to it
-    frame.skill = ns.FontString(frame, 10, "CENTER")
-    frame.skill:SetPoint("TOP", frame, "TOP", 0, -8)
-    frame.track = frame:CreateTexture(nil, "BACKGROUND")
-    frame.track:SetSize(BAR_W, BAR_H)
-    frame.track:SetPoint("TOP", frame.skill, "BOTTOM", 0, -3)
-    frame.track:SetColorTexture(0.03, 0.05, 0.09, 0.75)
-    frame.fill = frame:CreateTexture(nil, "ARTWORK")
-    frame.fill:SetHeight(BAR_H)
-    frame.fill:SetPoint("LEFT", frame.track, "LEFT", 0, 0)
-    frame.fill:SetColorTexture(0.6, 0.84, 1, 0.95)
+    card.guild = ns.FontString(card, 9, "CENTER")              -- how you stand on your guild's board here
+    card.guild:SetTextColor(unpack(C.muted))
+    card:Hide()
+    P.card = card
+
+    -- this session
+    frame = CreateFrame("Frame", "ControllerCamHUD_FishPanel", UIParent)
+    frame:SetSize(WIDTH, 84)
+    frame:SetFrameStrata("MEDIUM")
+    P.Place(frame)
+    frame.shade = Shade(frame)
+    frame.shade:SetVertexColor(0, 0, 0, 0.5)
+    frame.shade:SetPoint("TOPLEFT", frame, "TOPLEFT", -70, 26)
+    frame.shade:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 70, -22)
+    frame.tallyShade = Shade(frame)
+    frame.tallyShade:SetVertexColor(0, 0, 0, 0.45)
+    frame.tallyShade:SetPoint("TOPLEFT", frame, "TOPRIGHT", -20, 22)
+    frame.tallyShade:Hide()
     frame.stats = ns.FontString(frame, 10, "CENTER")
-    frame.stats:SetPoint("TOP", frame.track, "BOTTOM", 0, -6)
+    frame.stats:SetPoint("TOP", frame, "TOP", 0, -8)
     frame.stats:SetTextColor(unpack(C.muted))
     frame.bait = ns.FontString(frame, 10, "CENTER")
     frame.bait:SetPoint("TOP", frame.stats, "BOTTOM", 0, -3)
@@ -162,20 +199,44 @@ function P:Tick(now)
     frame.latest:SetAlpha(c and ns.Clamp((P.LATEST - age) / 4, 0, 1) or 0)
 end
 
-function P:Refresh()
-    if not (frame and frame:IsShown()) then return end
+-- A kind's stars so far, as a share of the twelve
+local function Stars(id)
+    local J = ns.FishLog
+    local e = J.Log().fish[id]
+    if not (e and e.fish) then return nil end
+    local n = 0
+    for _, k in ipairs(J.QUALITIES) do n = n + (e.q and e.q[k] or 0) end
+    return ns.Clamp(n / (#J.QUALITIES * J.FULL), 0, 1)
+end
+
+-- The water: its name, your skill, its fish in rows under the bar (each row in the middle), your guild's board
+function P:Water()
     local J, F = ns.FishLog, ns.Fishing
-    J:Water()                                              -- (moved on to another water: the tally starts again)
+    local where, map = J.Where()
+    card.name:SetText(where or "")
+    local rank, bonus, cap = F.Skill()
+    if rank then
+        local text = ("%s %d"):format(F.Spell() or "", rank)
+        if bonus and bonus > 0 then text = text .. (" |cff7dd68f(+%d)|r"):format(bonus) end
+        if cap and cap > 0 then text = text .. (" / %d"):format(cap) end
+        card.skill:SetText(text)
+        card.fill:SetWidth(math.max(0.01, BAR_W * ns.Clamp(rank / math.max(1, cap or rank), 0, 1)))
+        card.skill:Show(); card.track:Show(); card.fill:Show()
+    else
+        card.skill:SetText("")
+        card.track:Hide(); card.fill:Hide()
+    end
+    P.share = rank and ns.Clamp(rank / math.max(1, cap or rank), 0, 1) or nil
     local waters = J.Waters()
     local n = math.min(#waters, #P.slots)
-    local cols = math.min(n, P.PER)
+    local step, tall = SLOT + GAP, SLOT + P.STAR + 6
     for i, s in ipairs(P.slots) do
         local w = waters[i]
-        if w then
+        if w and i <= n then
             local row, col = math.floor((i - 1) / P.PER), (i - 1) % P.PER
+            local inRow = math.min(P.PER, n - row * P.PER)
             s.back:ClearAllPoints()
-            s.back:SetPoint("TOPLEFT", frame, "TOPLEFT", GAP - P.SIDE - (cols - col) * (SLOT + GAP),
-                -(4 + row * (SLOT + GAP)))
+            s.back:SetPoint("TOP", card, "TOP", (col - (inRow - 1) / 2) * step, -(P.FISH_TOP + row * tall))
             s.back:Show()
             local icon = w.known and Icon(w.id, w.icon)
             if icon then
@@ -186,30 +247,37 @@ function P:Refresh()
                 s.icon:Hide()
                 s.q:Show()
             end
+            local share = w.known and Stars(w.id) or nil
+            if share then
+                s.stars:SetWidth(math.max(0.01, SLOT * share))
+                s.track:Show(); s.stars:Show()
+            else
+                s.track:Hide(); s.stars:Hide()
+            end
+            s.share = share
         else
-            s.back:Hide(); s.icon:Hide(); s.q:Hide()
+            s.back:Hide(); s.icon:Hide(); s.q:Hide(); s.track:Hide(); s.stars:Hide()
+            s.share = nil
         end
-        s.known = w and w.known or false
+        s.known = w and i <= n and w.known or false
     end
-    if n > 0 and ns.db.textShade ~= false then
-        frame.fishShade:SetSize(cols * (SLOT + GAP) + 60, math.ceil(n / P.PER) * (SLOT + GAP) + 40)
-        frame.fishShade:Show()
-    else
-        frame.fishShade:Hide()
-    end
-    local rank, bonus, cap = F.Skill()
-    if rank then
-        local text = ("%s %d"):format(F.Spell() or "", rank)
-        if bonus and bonus > 0 then text = text .. (" |cff7dd68f(+%d)|r"):format(bonus) end
-        if cap and cap > 0 then text = text .. (" / %d"):format(cap) end
-        frame.skill:SetText(text)
-        frame.fill:SetWidth(math.max(0.01, BAR_W * ns.Clamp(rank / math.max(1, cap or rank), 0, 1)))
-        frame.skill:Show(); frame.track:Show(); frame.fill:Show()
-    else
-        frame.skill:SetText("")
-        frame.track:Hide(); frame.fill:Hide()
-    end
-    P.share = rank and ns.Clamp(rank / math.max(1, cap or rank), 0, 1) or nil
+    local rows = math.ceil(n / P.PER)
+    local under = P.FISH_TOP + rows * tall
+    local S = ns.FishShare
+    local standing = map and S and S.StandingWords and S.StandingWords(map) or nil
+    card.guild:ClearAllPoints()
+    card.guild:SetPoint("TOP", card, "TOP", 0, -under)
+    card.guild:SetText(standing or "")
+    card:SetHeight(under + (standing and 16 or 0))
+    if ns.db.textShade ~= false then card.shade:Show() else card.shade:Hide() end
+end
+
+function P:Refresh()
+    if not frame then return end
+    local J = ns.FishLog
+    J:Water()                                              -- (moved on to another water: the tally starts again)
+    if card:IsShown() then self:Water() end
+    if not frame:IsShown() then return end
     frame.stats:SetText(L["Caught %d"]:format(J.session.caught))
     local c = J.feed[1]
     if c then
@@ -219,6 +287,9 @@ function P:Refresh()
         elseif c.best then text = text .. "  |cffffd24a" .. L["best!"] .. "|r" end
         local stars = c.stars and J.StarWords(c.stars) or ""           -- (what it earned more than one star in)
         if stars ~= "" then text = text .. "\n" .. stars end
+        local _, map = J.Where()                                       -- (against your guild's heaviest here)
+        local against = ns.FishShare and ns.FishShare.Compare and ns.FishShare.Compare(c.id, map)
+        if against then text = text .. "\n" .. QUIET .. against .. "|r" end
         frame.latest:SetText(text)
     else
         frame.latest:SetText("")
@@ -261,11 +332,23 @@ function P:Refresh()
     self:Tick(GetTime())
 end
 
+-- Is there a target? (the water sits where its frame does, and steps aside for it)
+local function Target()
+    local ok, target = pcall(UnitExists, "target")
+    return ok and ns.Yes(target) or false
+end
+
+-- The session: with a pole in your hands, out of a fight. Under the water (the bars kept) it steps aside with it
 function P:Want()
     if not (self.active and not ns.arranging and not InCombatLockdown() and ns.Fishing.HasPole()) then return false end
     if P.Bottom() then return true end
-    local ok, target = pcall(UnitExists, "target")         -- up where the target frame sits: a target has the place
-    return not (ok and ns.Yes(target))
+    return not Target()
+end
+
+-- The water: the same, and never over a target
+function P:WantWater()
+    if not (self.active and not ns.arranging and not InCombatLockdown() and ns.Fishing.HasPole()) then return false end
+    return not Target()
 end
 
 local driver = CreateFrame("Frame")
@@ -276,27 +359,39 @@ driver:SetScript("OnUpdate", ns.Protect(function(_, dt)
     if since < 0.25 then return end
     slow = slow + since
     since = 0
-    local want = P:Want()
-    if want and not frame then Build() end
+    local want, water = P:Want(), P:WantWater()
+    if (want or water) and not frame then Build() end
     if not frame then return end
+    local changed = false
+    if water ~= card:IsShown() then
+        if water then
+            P.PlaceCard(card)
+            card:Show()
+        else
+            card:Hide()
+        end
+        changed = true
+    end
     if want ~= frame:IsShown() then
         if want then
             P.Place(frame)
             frame:Show()
-            P:Refresh()
         else
             frame:Hide()
         end
+        changed = true
     end
-    if not want then return end
-    if (P.Bottom() and "bottom" or "top") ~= P.at then P.Place(frame) end      -- (the bars were put away, or kept)
+    if changed then P:Refresh() end
+    if not (want or water) then return end
+    if want and (P.Bottom() and "bottom" or "top") ~= P.at then P.Place(frame) end   -- (the bars were put away, or kept)
     local now, J = GetTime(), ns.FishLog
     local lively = J.cast or (J.lineAt and now - J.lineAt < P.LINGER)
     frame:SetAlpha(lively and 1 or P.IDLE)
+    card:SetAlpha(lively and 1 or P.IDLE)
     if slow >= 2 then                                    -- the water, the skill: looked at again now and then
         slow = 0
         P:Refresh()
-    else
+    elseif want then
         P:Tick(now)
     end
 end))
@@ -304,18 +399,20 @@ end))
 function P:Apply(run)
     self.active = run and ns.db.fishPanel and true or false
     if frame and not self:Want() then frame:Hide() end
+    if card and not self:WantWater() then card:Hide() end
     since = 1
 end
 
 ns.RegisterCheck(function(row, run, db)
     if not (run and db.fishPanel) then
-        row("the fishing interface is put away", not (frame and frame:IsShown()))
+        row("the fishing interface is put away", not (frame and frame:IsShown()) and not (card and card:IsShown()))
     end
 end)
 
 function P.Describe()
-    return ("on %s, shown %s at the %s, slots known %s, kinds in the tally %s"):format(tostring(P.active),
-        tostring(frame and frame:IsShown() or false), tostring(P.at),
+    return ("on %s, session shown %s at the %s, water shown %s, slots known %s, kinds in the tally %s"):format(
+        tostring(P.active), tostring(frame and frame:IsShown() or false), tostring(P.at),
+        tostring(card and card:IsShown() or false),
         (function()
             local n = 0
             for _, s in ipairs(P.slots) do if s.known then n = n + 1 end end

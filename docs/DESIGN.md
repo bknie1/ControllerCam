@@ -168,12 +168,12 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 | `ControllerCam_HUD_Transmog` | Transmog | 85 KB | `transmogSets`, `tipAppearance` | ControllerCam_HUD |
 | `ControllerCam_HUD_Compass` | Compass | 84 KB | `compass` | ControllerCam_HUD |
 | `ControllerCam_HUD_Fishing` | Fishing, FishLore, FishLog, FishPanel, FishGame, FishJournal | 193 KB | `fishMode`, `fishJournal`, `fishPanel` | ControllerCam_HUD |
-| `ControllerCam_HUD_Guide` (field guide: the journal of what you learn by playing: creatures, places, where things are found, what they pay, what is worth your time) | GuideData, Guide, Journal, Bestiary, Places, GuidePages, GuideWindow, GuideMacro | not measured yet | `fieldGuide` | ControllerCam_HUD |
+| `ControllerCam_HUD_Guide` (field guide: the journal of what you learn by playing: creatures, places, where things are found, what they pay, what is worth your time; and the Games page: the games, your scores, the players heard) | GuideData, Guide, Journal, Bestiary, Places, GuidePages, GuideGames, GuideWindow, GuideMacro | not measured yet | `fieldGuide` | ControllerCam_HUD |
 | `ControllerCam_HUD_Narrative` | Narrative, Stage, Remarks, Commentary | 158 KB (before the stage) | `narrative` | ControllerCam_HUD |
 | `ControllerCam_HUD_Stories` (your character's wider voice, thoughts on each place, and the tales they recall; see docs/narrative) | Stories, and a Voice_ and a Tales_ file for each people, Tales_World, Tales_Horde, Tales_Alliance, and the tales of each zone in Tales_Kalimdor and Tales_Eastern: only the files that match your character keep their lines in memory | not measured yet | `stories` | ControllerCam_HUD, ControllerCam_HUD_Narrative (told on its stage, in the commentary's voice) |
 | `ControllerCam_HUD_Campfire` | Campfire | 105 KB | `campScene` | ControllerCam_HUD |
 | `ControllerCam_HUD_Flights` (flight bar, flight game, flight film) | Flights, FlightGame, Ride | 224 KB | `flights`, `flightScene`, `flightGame` | ControllerCam_HUD, ControllerCam_HUD_Campfire (the flight film uses the camp fire's) |
-| `ControllerCam_HUD_Cards` (card games: poker at your party's table or against NPC players, Blackjack against a goblin house, and the card duel, with practice against a training dummy; the table itself is core's Table.lua) | Cards, Poker, PokerBot, PokerWindow, Blackjack, BlackjackWindow, DuelCards, Duel, DuelBot, DuelWindow | not measured yet | `cardTable` | ControllerCam_HUD |
+| `ControllerCam_HUD_Cards` (card games: poker at your party's table or against NPC players, Blackjack against a goblin house, and the card duel, with practice against a training dummy; the table itself is core's Table.lua) | Cards, TableUI, Poker, PokerBot, PokerWindow, Blackjack, BlackjackWindow, DuelCards, Duel, DuelBot, DuelWindow | not measured yet | `cardTable` | ControllerCam_HUD |
 | `ControllerCam_HUD_Maps` (dungeon maps laid over the world map's picture; Santiago Reyes's maps in `Media/Maps`, 19 MB, see its CREDITS.md) | MapData, DungeonMaps | not measured yet | `dungeonMaps` | ControllerCam_HUD |
 
 **Changes from the plan:**
@@ -304,8 +304,9 @@ loaded while any one of its switches is on. Its `## Dependencies` are loaded fir
 
 All of it is mock-tested only until played.
 
-1. **Fish journal** (`FishLog.lua` the book, `FishLore.lua` the lines, `FishJournal.lua` the window,
-   `FishPanel.lua` the fishing interface). Weights are made up; the lore is translated with every other text. A water's list of fish
+1. **Fish journal** (`FishLog.lua` the book, `FishLore.lua` the lines, `FishJournal.lua` the Field Guide's Fish
+   page, which is where the journal is read: it has no window of its own; `FishPanel.lua` the fishing interface: the
+   water where the target frame sits, the session at the bottom). Weights are made up; the lore is translated with every other text. A water's list of fish
    comes from Improved Forever's data when that addon is loaded (read at runtime, never copied) and from what
    was landed there otherwise. To see in the game: that fished loot is told apart, that "got away" counts,
    that the interface fits between the line and the gamepad bars.

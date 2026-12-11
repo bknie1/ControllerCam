@@ -4,8 +4,10 @@
 --   * one grid of everything you carry, in the order of your bags (the game's own sorting decides it); the empty
 --     slots gathered at the end as one slot that counts them (one for each kind of bag: a quiver's, a herb
 --     bag's); your bags in a row of their own under the grid, never in among the items.
---   * quick filters along the top, LB and RB: All, Equipment, Consumables, Trade goods, Quest, Junk, New, and the
---     HUD's own advice (Market.lua): Sell (what a vendor or the auction house should have) and Keep.
+--   * tabs across the top, one for each kind of item: All, Armour, Weapons, Consumables, Trade goods, Quest, Junk,
+--     New, Upgrades (better than what you wear: the green arrow), and the HUD's own advice (Market.lua): Sell (what
+--     a vendor or the auction house should have) and Keep. LB and RB go along them (a tab with nothing in it is
+--     passed over); up from the top row puts the d-pad on them, where left and right go along them too.
 --   * the d-pad moves; X uses the item (at a vendor it sells, at the bank it moves, at the mailbox it attaches);
 --     A picks it up and puts it down again (onto another slot, an empty one, or a bag in the bag row); Y for more
 --     (split a stack, mark it, its details, sorting, the bank); B closes. On the bag row, X shows that bag alone
@@ -62,15 +64,19 @@ B.OTHER = { "MerchantFrame", "BankFrame", "MailFrame", "TradeFrame", "AuctionHou
 
 B.FILTERS = {
     { key = "all", text = L["All"] },
-    { key = "equipment", text = L["Equipment"] },
+    { key = "armour", text = L["Armour"] },
+    { key = "weapons", text = L["Weapons"] },
     { key = "consumable", text = L["Consumables"] },
     { key = "trade", text = L["Trade goods"] },
     { key = "quest", text = L["Quest"] },
     { key = "junk", text = L["Junk"] },
     { key = "new", text = L["New"] },
+    { key = "upgrade", text = L["Upgrades"] },
     { key = "sell", text = L["Sell"] },
     { key = "keep", text = L["Keep"] },
 }
+B.TAB_PAD = 14                                 -- room either side of a tab's name
+B.TAB_ENDS = 26                                -- room at each end of the row of tabs for LB and RB
 -- The Market's verdicts (M.Verdict) under Sell and Keep
 B.SOLD = { vendor = true, auction = true }
 B.KEPT = { keep = true, equip = true, skill = true, craft = true, quest = true }
@@ -258,9 +264,23 @@ function B.Junk(e)
     return e.junk
 end
 
+-- Better than what you wear in its slot, for the spec you have on, and yours to put on now (Vendor.lua's
+-- V.UpgradeMark; worked out once an item while the bags stay as they are)
+function B.Upgrade(e)
+    if e.up == nil then
+        local V = ns.Vendor
+        e.up = (e.id and (e.classID == 2 or e.classID == 4) and V and V.UpgradeMark
+            and Try(V.UpgradeMark, e.link or e.id) == true) or false
+    end
+    return e.up
+end
+
 function B.Matches(e, key)
     if key == "all" then return true end
     if key == "junk" then return B.Junk(e) end
+    if key == "armour" then return e.classID == 4 end
+    if key == "weapons" then return e.classID == 2 end
+    if key == "upgrade" then return B.Upgrade(e) end
     if key == "new" then return e.new == true end
     if key == "quest" then return e.quest == true end
     if key == "sell" then return B.SOLD[B.Verdict(e) or ""] == true end
@@ -405,6 +425,15 @@ function B.StepModel(model, i, way, n)
     local line = model.lines[li]
     if not line then return way == "down" and "bags" or i end
     return line.first + math.min(p.col, line.count - 1)
+end
+
+-- Is there a row of slots above this place in the model?
+function B.RowAbove(model, p)
+    if not p then return false end
+    for li = p.line - 1, 1, -1 do
+        if model.lines[li] and model.lines[li].kind == "row" then return true end
+    end
+    return false
 end
 
 -- The same for one plain grid of n slots
@@ -1008,6 +1037,11 @@ function B.Button(bag, slot)
     ex.junk:SetSize(12, 12)
     ex.junk:SetPoint("TOPLEFT", made, "TOPLEFT", 2, -2)
     ex.junk:SetTexture("Interface\\Buttons\\UI-GroupLoot-Coin-Up")
+    ex.up = made:CreateTexture(nil, "OVERLAY", nil, 5)             -- better than what you wear: the green arrow
+    ex.up:SetSize(14, 14)
+    ex.up:SetPoint("TOPRIGHT", made, "TOPRIGHT", -1, -1)
+    B.Arrow(ex.up)
+    ex.up:Hide()
     -- the mouse over a slot chooses it (after the game's own: its tooltip is the game's)
     if made.HookScript then made:HookScript("OnEnter", ns.Protect(function(self) B:Pointed(self) end)) end
     B.extra[made], B.kind[made] = ex, kind
@@ -1063,10 +1097,25 @@ end
 B.QUEST_EDGE = "Interface\\ContainerFrame\\UI-Icon-QuestBorder"
 B.QUEST_BANG = "Interface\\ContainerFrame\\UI-Icon-QuestBang"
 B.FADED = 0.45                                  -- junk's alpha (and greyed)
+B.UNLIT = 0.3                                   -- with a bag of the bag row chosen: what is in the others
+
+-- The upgrade arrow: the game's own where it has one, else its plain arrow in green (as on its bags: SlotMarks.lua)
+B.ARROW, B.ARROW_FILE = "bags-greenarrow", "Interface\\Buttons\\Arrow-Up-Up"
+function B.Arrow(tex)
+    local info = C_Texture and C_Texture.GetAtlasInfo
+    if info and Try(info, B.ARROW) then
+        tex:SetAtlas(B.ARROW)
+    else
+        tex:SetTexture(B.ARROW_FILE)
+        tex:SetVertexColor(0.35, 1, 0.35, 1)
+    end
+end
 
 -- Draw a slot: its item, or nothing (an empty slot: plain). Junk is greyed and faded; a quest item has the
--- game's gold edge, or its "!" when it starts a quest you haven't taken.
-local function Paint(b, e)
+-- game's gold edge, or its "!" when it starts a quest you haven't taken; gear better than what you wear, a green
+-- arrow (Options: Upgrade arrows on your bag slots).
+-- lit: the bag chosen on the bag row (its slots stay bright, the rest dim), or nil
+local function Paint(b, e, lit)
     local ex = B.extra[b] or {}
     local item = e.id ~= nil
     local junk = item and B.Junk(e) or false
@@ -1089,12 +1138,20 @@ local function Paint(b, e)
     elseif type(cd) == "table" and cd.Hide then
         cd:Hide()
     end
-    b:SetAlpha(junk and B.FADED or 1)
+    local alpha = junk and B.FADED or 1
+    if lit ~= nil and e.bag ~= lit then alpha = alpha * B.UNLIT end
+    b:SetAlpha(alpha)
     if ex.quest then
         ex.quest:SetTexture(item and e.questStart and B.QUEST_BANG or B.QUEST_EDGE)
         Showing(ex.quest, item and e.quest == true)
     end
-    if ex.new then Showing(ex.new, item and e.new == true) end
+    local up = item and not junk and ns.db.upgradeArrows ~= false and B.Upgrade(e) or false
+    if ex.up then Showing(ex.up, up) end
+    if ex.new then
+        ex.new:ClearAllPoints()
+        ex.new:SetPoint("TOPRIGHT", b, "TOPRIGHT", up and -17 or -3, -3)   -- (beside the arrow)
+        Showing(ex.new, item and e.new == true)
+    end
     if ex.junk then Showing(ex.junk, junk) end
 end
 
@@ -1220,7 +1277,8 @@ local function Shell(f, main)
     f.money:SetPoint("RIGHT", close, "LEFT", -6, 0)
     f.title:SetPoint("RIGHT", f.money, "LEFT", -8, 0)
     if f.title.SetWordWrap then f.title:SetWordWrap(false) end
-    -- the filters: the chosen one in the middle, its neighbours either side, LB and RB at the ends
+    -- the tabs, one for each kind of item, across the top: LB and RB at the ends, the chosen one lit and underlined
+    -- (with how many it holds), as many either side of it as fit (B.DrawTabs)
     local row = CreateFrame("Frame", nil, f)
     row:SetPoint("TOPLEFT", f, "TOPLEFT", B.PAD, -32)
     row:SetPoint("TOPRIGHT", f, "TOPRIGHT", -B.PAD, -32)
@@ -1228,23 +1286,25 @@ local function Shell(f, main)
     row.back = Edge(row, "BACKGROUND", 1, 1, 1, 0.05)
     row.back:SetAllPoints(row)
     row.lb = ns.FontString(row, 11, "LEFT")
-    row.lb:SetPoint("LEFT", row, "LEFT", 6, 2)
+    row.lb:SetPoint("LEFT", row, "LEFT", 6, 0)
     row.rb = ns.FontString(row, 11, "RIGHT")
-    row.rb:SetPoint("RIGHT", row, "RIGHT", -6, 2)
-    row.cur = ns.FontString(row, 13, "CENTER")              -- (the chosen one alone; the dots say where it is)
-    row.cur:SetPoint("CENTER", row, "CENTER", 0, 3)
-    row.dots = {}
+    row.rb:SetPoint("RIGHT", row, "RIGHT", -6, 0)
+    row.tabs = {}
     for i = 1, #B.FILTERS do
-        local d = Edge(row, "ARTWORK", 1, 1, 1, 0.3)
-        d:SetSize(5, 3)
-        d:SetPoint("BOTTOM", row, "BOTTOM", (i - (#B.FILTERS + 1) / 2) * 9, 3)
-        row.dots[i] = d
-    end
-    for way, anchor in pairs(main and { [-1] = "LEFT", [1] = "RIGHT" } or {}) do   -- (the mouse: either half)
-        local hit = CreateFrame("Button", nil, row)
-        hit:SetPoint("TOP" .. anchor, row, "TOP" .. anchor, 0, 0)
-        hit:SetSize((B.COLS * B.STEP - B.GAP) / 2, 30)
-        hit:SetScript("OnClick", ns.Protect(function() B:Filter(way) end))
+        local tab = CreateFrame("Button", nil, row)
+        tab:SetHeight(30)
+        tab.lit = Edge(tab, "BACKGROUND", 1, 0.82, 0.3, 0.12)
+        tab.lit:SetAllPoints(tab)
+        tab.line = Edge(tab, "ARTWORK", 1, 0.82, 0.3, 1)
+        tab.line:SetHeight(2)
+        tab.line:SetPoint("BOTTOMLEFT", tab, "BOTTOMLEFT", 4, 0)
+        tab.line:SetPoint("BOTTOMRIGHT", tab, "BOTTOMRIGHT", -4, 0)
+        tab.text = ns.FontString(tab, 11, "CENTER")
+        tab.text:SetPoint("CENTER", tab, "CENTER", 0, 1)
+        if tab.text.SetWordWrap then tab.text:SetWordWrap(false) end
+        if main then tab:SetScript("OnClick", ns.Protect(function() B:ToFilter(i) end)) end
+        tab:Hide()
+        row.tabs[i] = tab
     end
     f.filters = row
     f.grid = CreateFrame("Frame", nil, f)
@@ -1474,6 +1534,46 @@ do  -- after the game places them (its own placing runs first; ours only moves t
     end
 end
 
+-- The bag chosen on the bag row, while the controller is there: its slots in the grid stay lit (nil: none)
+function B.ChosenBag(self)
+    if self.zone ~= "bags" then return nil end
+    local bags = self.read and self.read.bags or self.bagList or {}
+    local rec = bags[ns.Clamp(self.bagIndex or 1, 1, math.max(1, #bags))]
+    return rec and rec.bag or nil
+end
+
+-- For the debug report, once a reload: what shows on screen beside the tooltip of a bag of the bag row (a panel
+-- that is no part of the window was seen there, empty). Names, parents and sizes only; nothing is changed.
+function B.ProbeBeside()
+    if B.probed or not (C_Timer and C_Timer.After) then return end
+    B.probed = true
+    C_Timer.After(0.3, ns.Protect(function()
+        local enum = rawget(_G, "EnumerateFrames")
+        local top, left = Num(Try(GameTooltip.GetTop, GameTooltip)), Num(Try(GameTooltip.GetLeft, GameTooltip))
+        if type(enum) ~= "function" or not (top and left) or not Shown(GameTooltip) then return end
+        local found, f, n = {}, enum(), 0
+        while f and n < 20000 do
+            n = n + 1
+            if f ~= GameTooltip and Try(f.IsVisible, f) == true then
+                local w, h = Num(Try(f.GetWidth, f)), Num(Try(f.GetHeight, f))
+                local r, t = Num(Try(f.GetRight, f)), Num(Try(f.GetTop, f))
+                if w and h and r and t and w > 60 and h > 60 and r <= left + 4 and math.abs(t - top) < 40 then
+                    local parent = Try(f.GetParent, f)
+                    local function Named(x)
+                        if type(x) ~= "table" then return "nil" end
+                        return Str(Try(x.GetDebugName, x)) or Str(Try(x.GetName, x)) or "?"
+                    end
+                    found[#found + 1] = ("%s (parent %s, %s, %dx%d)"):format(Named(f), Named(parent),
+                        tostring(Try(f.GetFrameStrata, f)), math.floor(w), math.floor(h))
+                    if #found >= 8 then break end
+                end
+            end
+            f = enum(f)
+        end
+        ns.Note("bags: beside a bag's tooltip: %s", #found > 0 and table.concat(found, "; ") or "nothing")
+    end))
+end
+
 function B:BagTip(owner, i)
     local rec = self.bagList[i]
     if not rec then return end
@@ -1484,6 +1584,7 @@ function B:BagTip(owner, i)
     end
     GameTooltip:AddLine(L["%d of %d slots used"]:format(rec.used, rec.size), 0.72, 0.76, 0.86)
     GameTooltip:Show()
+    B.ProbeBeside()
 end
 
 ---------------------------------------------------------------------------
@@ -1550,6 +1651,12 @@ function B:Legend()
         add("PAD1", L["Choose"]); add("PAD2", L["Back"])
         return table.concat(parts, "   ")
     end
+    if self.zone == "tabs" then
+        parts[#parts + 1] = Key("PADDLEFT") .. Key("PADDRIGHT") .. " " .. L["Tabs"]
+        add("PAD1", L["To the items"])
+        add("PAD2", L["Close"])
+        return table.concat(parts, "   ")
+    end
     if self.zone == "bags" then
         local rec = self.bagList[self.bagIndex]
         add("PAD3", self.only and L["All bags"] or L["Only this bag"])
@@ -1610,7 +1717,7 @@ local function DrawGrid(f, list, model, scroll, viewH, used)
                 used[b] = true
                 b:ClearAllPoints()
                 b:SetPoint("TOPLEFT", f.grid, "TOPLEFT", (k - l.first) * B.STEP, -(l.y - from))
-                Paint(b, e)
+                Paint(b, e, f == frame and B.litBag or nil)
                 b:Show()
                 at[k] = b
             end
@@ -1657,15 +1764,61 @@ local function DrawFace(f, st, gridH, total, viewH)
     f.title:SetText(title)
     local money = Num(Try(GetMoney))
     f.money:SetText(money and ns.MoneyColored and ns.MoneyColored(money) or "")
-    local F, nf = B.FILTERS, #B.FILTERS
-    local cur = F[((st.filter or 1) - 1) % nf + 1]
-    f.filters.cur:SetText(GOLD .. cur.text .. "|r  " .. GREY .. ((st.counts or {})[cur.key] or 0) .. "|r")
-    f.filters.lb:SetText(Key("PADLSHOULDER"))
-    f.filters.rb:SetText(Key("PADRSHOULDER"))
-    for k, d in ipairs(f.filters.dots) do
-        if k == st.filter then d:SetColorTexture(1, 0.82, 0.3, 1) else d:SetColorTexture(1, 1, 1, 0.3) end
-    end
+    B.DrawTabs(f, st)
     f:SetHeight(B.TOP + gridH + B.RULE * 2 + 1 + B.BAG + 12)
+end
+
+-- The tabs that are offered: All, the one chosen, and every other with something in it (in their order)
+function B.Offered(counts, chosen)
+    local out = {}
+    for i, f in ipairs(B.FILTERS) do
+        if i == 1 or i == chosen or ((counts or {})[f.key] or 0) > 0 then out[#out + 1] = i end
+    end
+    return out
+end
+
+-- The row of tabs: as many as fit between LB and RB, the chosen one always among them; the ones before it it has
+-- to leave out are the first ones (LB and RB at the ends say there is more that way)
+function B.DrawTabs(f, st)
+    local row = f.filters
+    local chosen = st.filter or 1
+    local offered = B.Offered(st.counts, chosen)
+    local counts = st.counts or {}
+    local width = (B.COLS * B.STEP - B.GAP) - B.TAB_ENDS * 2
+    local wide, at = {}, 1
+    for k, i in ipairs(offered) do
+        local tab, filter = row.tabs[i], B.FILTERS[i]
+        local text = filter.text
+        if i == chosen then text = GOLD .. text .. "|r " .. GREY .. (counts[filter.key] or 0) .. "|r" end
+        tab.text:SetText(text)
+        wide[k] = math.ceil((Num(Try(tab.text.GetStringWidth, tab.text)) or 60) + B.TAB_PAD)
+        if i == chosen then at = k end
+    end
+    local first, used = 1, 0
+    for k = 1, at do used = used + wide[k] end
+    while used > width and first < at do used, first = used - wide[first], first + 1 end
+    local last = at
+    while offered[last + 1] and used + wide[last + 1] <= width do last, used = last + 1, used + wide[last + 1] end
+    for _, tab in ipairs(row.tabs) do tab:Hide() end
+    local x = B.TAB_ENDS + math.floor((width - used) / 2)
+    for k = first, last do
+        local i = offered[k]
+        local tab = row.tabs[i]
+        tab:ClearAllPoints()
+        tab:SetPoint("TOPLEFT", row, "TOPLEFT", x, 0)
+        tab:SetWidth(wide[k])
+        Showing(tab.lit, i == chosen)
+        Showing(tab.line, i == chosen)
+        tab.text:SetAlpha(i == chosen and 1 or 0.7)
+        tab:Show()
+        x = x + wide[k]
+    end
+    row.cur, row.chosenTab = row.tabs[chosen].text, row.tabs[chosen]
+    row.lb:SetText(Key("PADLSHOULDER"))
+    row.rb:SetText(Key("PADRSHOULDER"))
+    row.lb:SetAlpha(first > 1 and 1 or 0.5)
+    row.rb:SetAlpha(last < #offered and 1 or 0.5)
+    row.shown = { first = offered[first], last = offered[last], count = last - first + 1 }
 end
 
 -- At the bank (in the window): the side the controller isn't on, beside the window, drawn as the window is:
@@ -1696,7 +1849,7 @@ function B:FightLayout()
     self.index = ns.Clamp(self.index, 1, math.max(1, #list))
     for i, b in pairs(self.at or {}) do
         local e = list[i]
-        if e then Paint(b, e) end
+        if e then Paint(b, e, B.litBag) end
     end
     frame.legend:SetText(self:Legend())
     self:Mark()
@@ -1705,6 +1858,7 @@ end
 
 function B:Layout()
     if not (frame and self.open) then return end
+    B.litBag = B.ChosenBag(self)
     if InCombatLockdown() then return self:FightLayout() end
     B.Uncover()                         -- (the slots may move: the mouse's next slot puts the cover back)
     local list, cols = self.list or {}, B.COLS
@@ -1762,6 +1916,7 @@ function B:Layout()
     elseif beside then
         beside:Hide()
     end
+    B.Above()
     self:Mark()
     self:Bind()
 end
@@ -1769,7 +1924,8 @@ end
 -- The ring round the chosen slot (or bag), dim while the controller is with the other window
 function B:Mark()
     local sel = frame.sel
-    local target = self.zone == "bags" and frame.bagButtons[self.bagIndex] or self:Selected()
+    local target = self.zone == "bags" and frame.bagButtons[self.bagIndex]
+        or self.zone == "tabs" and frame.filters.chosenTab or self:Selected()
     if not target or self.menu then sel:Hide(); return end
     sel:ClearAllPoints()
     sel:SetPoint("TOPLEFT", target, "TOPLEFT", -2, 2)
@@ -1793,8 +1949,8 @@ function B:Tip(mouse)
     -- window's, for what its own cursor is on; the bags redrawing (as they do with every sale) never takes it
     if not mouse and not self.hasPad then return end
     local target = self.zone == "bags" and frame.bagButtons[self.bagIndex] or self:Selected()
-    if not target then
-        if B.tipMine then GameTooltip:Hide(); B.tipMine = false end
+    if not target then                                       -- (an empty spot, or the tabs: no tooltip)
+        if B.tipMine or self.zone == "tabs" then GameTooltip:Hide(); B.tipMine = false end
         return
     end
     if self.zone == "bags" then return self:BagTip(target, self.bagIndex) end
@@ -1903,6 +2059,26 @@ function B:FromSecure()
 end
 
 ---------------------------------------------------------------------------
+-- The world map
+---------------------------------------------------------------------------
+-- Never tell the Gamepad UI's cursor where not to go (SmartNavigation_MarkFrameIgnored / ClearIgnoreStatus): tried
+-- on 2026-12-10, those calls left the gamepad bar's state written in the HUD's name, and the game then refused its
+-- own interact action (SetPreferredGamepadInteractTarget) until a reload. The cursor is the game's alone.
+-- Over the world map: the windowed Map & Quest Log sits on HIGH, as ours does, so while it shows ours (and its menu
+-- and the side beside it) go a step up, and back down as it closes. Nothing of the map is touched.
+function B.Above()
+    if not frame or InCombatLockdown() then return end
+    local over = Shown(rawget(_G, "WorldMapFrame"))
+    local strata = over and "DIALOG" or "HIGH"
+    if Try(frame.GetFrameStrata, frame) ~= strata then
+        frame:SetFrameStrata(strata)
+        if beside then beside:SetFrameStrata(strata) end
+        frame.menu:SetFrameStrata(over and "FULLSCREEN" or "DIALOG")
+        B.overMap = over
+    end
+end
+
+---------------------------------------------------------------------------
 -- Opening and closing
 ---------------------------------------------------------------------------
 function B:Show()
@@ -1996,7 +2172,24 @@ end
 function B.Yield()
     if ns.Dialog and ns.Dialog.visible then return true end
     local info = ns.ItemInfo and ns.ItemInfo.frame
-    return Shown(info)
+    return Shown(info) or B.GameBusy() ~= nil
+end
+
+-- A window or menu of the game's own that the controller is for while it is up: a pop-up ("Sell this item? It is
+-- bound to you", "Delete?"), a menu (the bag's own "Ignore this bag"), the game menu. Ours lets go of every button
+-- then, so A answers the game, and takes them back as it goes (as the Dungeons window does). The name, or nil.
+B.POPUPS = { "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4", "GameMenuFrame" }
+function B.GameBusy()
+    for _, name in ipairs(B.POPUPS) do
+        if Shown(rawget(_G, name)) then return name end
+    end
+    local menu = rawget(_G, "Menu")
+    local man = type(menu) == "table" and type(menu.GetManager) == "function" and Try(menu.GetManager)
+    if type(man) == "table" then
+        if type(man.IsAnyMenuOpen) == "function" and Try(man.IsAnyMenuOpen, man) == true then return "a menu" end
+        if type(man.GetOpenMenu) == "function" and type(Try(man.GetOpenMenu, man)) == "table" then return "a menu" end
+    end
+    return nil
 end
 
 function B:Wanted()
@@ -2020,7 +2213,9 @@ function B:Wanted()
         return want
     end
     local e = not (self.menu or self.confirm) and self.zone == "grid" and self:Selected() and self.list[self.index]
-    if B.Aim(e and e.id and e.bag, e and e.id and e.slot) then
+    if B.MoveAtBank(e) then
+        B.Aim(nil, nil)                                      -- (X ours: the move into or out of the bank)
+    elseif B.Aim(e and e.id and e.bag, e and e.id and e.slot) then
         want.PAD3 = "CLICK ControllerCamHUD_BagUse:LeftButton"
     end
     -- B is the game's own: the game closes its combined window, ours goes with it
@@ -2072,6 +2267,22 @@ function B:FightBind()
     self.bound = set
 end
 
+-- At the bank, X on an item moves it to the other side. The game has to be told which bank it goes into (its own
+-- bag buttons say the one in front of you); the secure "/use bag slot" can't say, so the newer bank answered it
+-- with "bank full". Done as Quick Deposit does it (Vendor.lua V.Use), from our code: moving into or out of the
+-- bank is no protected use. Not in a fight (the secure use then, as ever).
+function B.MoveAtBank(e)
+    local V = ns.Vendor
+    return B.bankOpen and e and e.id and V and V.Use and not InCombatLockdown() and true or false
+end
+
+function B.ToOtherSide(e)
+    local ok, err = pcall(ns.Vendor.Use, e.bag, e.slot)
+    ns.Note("bags: X at the bank: bag %s slot %s to the %s (bank type %s)%s", tostring(e.bag), tostring(e.slot),
+        B.view == "bank" and "bags" or "bank", tostring(ns.Vendor.BankType and ns.Vendor.BankType()),
+        ok and "" or (": " .. tostring(err)))
+end
+
 -- A key of the window's (the rest of the time they are all yours)
 function B:Pad(key)
     if not self.open then return false end
@@ -2086,8 +2297,16 @@ function B:Pad(key)
     if ways[key] then self:Move(ways[key])
     elseif key == "PADLSHOULDER" then self:Filter(-1)
     elseif key == "PADRSHOULDER" then self:Filter(1)
-    elseif key == "PAD1" then if self.zone == "bags" then self:BagPress("put") else self:PickUp() end
-    elseif key == "PAD3" then if self.zone == "bags" then self:BagPress("only") end    -- (an item's X: the secure use)
+    elseif key == "PAD1" then
+        if self.zone == "bags" then self:BagPress("put")
+        elseif self.zone == "tabs" then self:Move("down")
+        else self:PickUp() end
+    elseif key == "PAD3" then
+        if self.zone == "bags" then self:BagPress("only")
+        else
+            local e = self.zone == "grid" and self.list[self.index]
+            if B.MoveAtBank(e) then B.ToOtherSide(e) end              -- (else an item's X is the secure use)
+        end
     elseif key == "PAD4" then self:OpenMenu()
     elseif key == "PAD2" then self:Close()
     elseif key == "PADBACK" then self:SwitchView()
@@ -2098,6 +2317,13 @@ end
 
 function B:Move(way)
     self.padTip = true
+    if self.zone == "tabs" then                       -- (the row of tabs: left and right along it, down to the items)
+        if way == "left" or way == "right" then return self:Filter(way == "left" and -1 or 1, true) end
+        if way == "down" then self.zone, self.index = "grid", 1 end
+        self:Layout()
+        self:Tip()
+        return
+    end
     if self.zone == "bags" then
         local n = #self.bagList
         if way == "left" then self.bagIndex = math.max(1, self.bagIndex - 1)
@@ -2116,7 +2342,13 @@ function B:Move(way)
     else
         local model = self.model or B.Model(self.list, self.sections or {}, B.COLS)
         local to = B.StepModel(model, self.index, way, #self.list)
-        if to == "bags" then
+        local p = model.pos[self.index]
+        if way == "up" and (to == self.index or not p) and not B.RowAbove(model, p) then
+            to = "tabs"                               -- (up from the top row: onto the tabs)
+        end
+        if to == "tabs" then
+            self.zone = "tabs"
+        elseif to == "bags" then
             if #self.bagList > 0 then
                 local p = model.pos[self.index]
                 self.zone = "bags"
@@ -2130,11 +2362,23 @@ function B:Move(way)
     self:Tip()
 end
 
--- LB / RB: the filter before or after (going round)
-function B:Filter(way)
-    local n = #B.FILTERS
-    self.filter = (self.filter - 1 + way) % n + 1
-    self.index, self.scroll, self.zone, self.padTip = 1, 0, "grid", true
+-- LB / RB (and left / right on the tabs): the tab before or after, going round, past any with nothing in it.
+-- onTabs: the d-pad is on the tabs, and stays there.
+function B:Filter(way, onTabs)
+    local n, counts = #B.FILTERS, self.counts or {}
+    local to = self.filter
+    for _ = 1, n do
+        to = (to - 1 + way) % n + 1
+        if to == 1 or (counts[B.FILTERS[to].key] or 0) > 0 then break end
+    end
+    self:ToFilter(to, onTabs)
+end
+
+-- A tab chosen (the mouse: a click on it)
+function B:ToFilter(i, onTabs)
+    self.filter = ns.Clamp(i or 1, 1, #B.FILTERS)
+    self.index, self.scroll, self.padTip = 1, 0, true
+    self.zone = onTabs and "tabs" or "grid"
     self:Update(true)
 end
 
@@ -2233,7 +2477,7 @@ function B:Sort()
         if ns.Inventory and ns.Inventory.SortBank() then ns.Say(L["Bank sorted."]) end
     elseif C_Container.SortBags then
         Try(C_Container.SortBags)
-        ns.Say(L["Bags sorted."])
+        ns.Say(ns.Inventory and ns.Inventory.SortedLine and ns.Inventory.SortedLine() or L["Bags sorted."])
     end
 end
 
@@ -2288,6 +2532,25 @@ ns.Dialog.Define("CCHUD_BUY_BANK_SLOT", {
     end,
 })
 
+-- At the bank, one list for moving many things at once: Quick Deposit and Quick Withdraw (what the other side
+-- already holds some of), then materials in or out, all of them or one kind at a time
+function B.BulkChoices()
+    local out, V = {}, ns.Vendor
+    if not V then return out end
+    if V.Deposit then out[#out + 1] = { text = L["Quick Deposit"], fn = function() V:Deposit() end } end
+    if V.Withdraw then out[#out + 1] = { text = L["Quick Withdraw"], fn = function() V:Withdraw() end } end
+    if V.MaterialChoices then
+        for _, to in ipairs({ "bank", "bags" }) do
+            local list = V.MaterialChoices(to)
+            if #list > 0 then
+                out[#out + 1] = { text = (to == "bank" and L["Deposit materials"] or L["Withdraw materials"]) .. "  >",
+                                  sub = list }
+            end
+        end
+    end
+    return out
+end
+
 -- The choices for the chosen slot (or bag) and the place you are at: { { text, fn, stay = keep the menu up } }
 function B:Choices()
     local out = {}
@@ -2299,7 +2562,8 @@ function B:Choices()
         local use = self:Words()
         local gear = e.classID == 2 or e.classID == 4
         local plain = not (self.merchantOpen or self.bankOpen or self.mailOpen or self.tradeOpen)
-        if use then add((plain and gear) and L["Equip"] or use, function() end, nil, "/use " .. e.bag .. " " .. e.slot) end
+        if use and B.MoveAtBank(e) then add(use, function() B.ToOtherSide(e) end)     -- (saying which bank)
+        elseif use then add((plain and gear) and L["Equip"] or use, function() end, nil, "/use " .. e.bag .. " " .. e.slot) end
         local name = e.link and e.link:match("%[(.-)%]")
         if gear and not plain and name then add(L["Equip"], function() end, nil, "/equip " .. name) end
         -- Bind: onto a gamepad button (the item on the cursor, to be put on a bar's button): for what can be used
@@ -2321,23 +2585,16 @@ function B:Choices()
             add("|cffeb5461" .. L["Destroy"] .. "|r", function() self:AskDestroy(e) end)
         end
     end
+    if self.bankOpen then                       -- (after what the chosen item can do, before the rest)
+        local bulk = B.BulkChoices()
+        if #bulk > 0 then out[#out + 1] = { text = L["Bulk actions"] .. "  >", sub = bulk } end
+    end
     add(self.view == "bank" and L["Sort bank"] or L["Sort bags"], function() self:Sort() end)
     if self.bankOpen then
         add(self.view == "bank" and L["Show bags"] or L["Show bank"], function() self:SwitchView() end)
         local V = ns.Vendor
         local cost = B.BankSlotCost()
         if cost then add(L["Buy a bank bag slot (%s)"]:format(ns.Money(cost)), function() B.AskBuySlot(cost) end) end
-        if V and V.Deposit then add(L["Quick Deposit"], function() V:Deposit() end) end
-        if V and V.Withdraw then add(L["Quick Withdraw"], function() V:Withdraw() end) end
-        if V and V.MaterialChoices then
-            for _, to in ipairs({ "bank", "bags" }) do
-                local list = V.MaterialChoices(to)
-                if #list > 0 then
-                    out[#out + 1] = { text = (to == "bank" and L["Deposit materials"] or L["Withdraw materials"]) .. "  >",
-                                      sub = list }
-                end
-            end
-        end
     end
     if self.merchantOpen and ns.Vendor and ns.Vendor.SmartSell then
         add(L["Sell advised items"], function() ns.Vendor:SmartSell() end)
@@ -2702,6 +2959,14 @@ local FLAGS = { MERCHANT_SHOW = { "merchantOpen", true }, MERCHANT_CLOSED = { "m
 
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", ns.Protect(function(_, event, who, what)
+    if event == "UI_ERROR_MESSAGE" then
+        if B.bankOpen then                                   -- (what the game said at the bank: for the report)
+            ns.Note("bags: at the bank the game said %s (bank type %s, its window shown %s, in ours %s)",
+                tostring(ns.Plain(what)), tostring(ns.Vendor and ns.Vendor.BankType and ns.Vendor.BankType()),
+                tostring(Shown(rawget(_G, "BankFrame"))), tostring(B.hosting or false))
+        end
+        return
+    end
     if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
         if who == ADDON and tostring(what):find("DeleteCursorItem", 1, true) then B.refused = true end
         return
@@ -2765,7 +3030,7 @@ for _, e in ipairs({ "BAG_UPDATE_DELAYED", "ITEM_LOCK_CHANGED", "BAG_UPDATE_COOL
                      "PLAYERREAGENTBANKSLOTS_CHANGED", "PLAYER_MONEY", "CURSOR_CHANGED", "CURSOR_UPDATE",
                      "BAG_NEW_ITEMS_UPDATED", "MERCHANT_SHOW", "MERCHANT_CLOSED", "BANKFRAME_OPENED",
                      "BANKFRAME_CLOSED", "MAIL_SHOW", "MAIL_CLOSED", "TRADE_SHOW", "TRADE_CLOSED",
-                     "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "ADDON_ACTION_BLOCKED",
+                     "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "ADDON_ACTION_BLOCKED", "UI_ERROR_MESSAGE",
                      "ADDON_ACTION_FORBIDDEN" }) do
     pcall(events.RegisterEvent, events, e)
 end
@@ -2897,6 +3162,8 @@ function B.Describe()
             tostring(rawget(_G, "NUM_BAG_SLOTS")), tostring(rawget(_G, "NUM_TOTAL_EQUIPPED_BAG_SLOTS")),
             tostring(rawget(_G, "NUM_BANKBAGSLOTS")))
     end
+    out[#out + 1] = ("over the world map: %s; the game's pop-up or menu: %s"):format(
+        tostring(B.overMap or false), tostring(B.GameBusy() or "none"))
     local combined = rawget(_G, "ContainerFrameCombinedBags")
     out[#out + 1] = ("the game's combined bags: %s, %s"):format(combined and "here" or "none",
         combined and (Shown(combined) and "open" or "closed") or "-")

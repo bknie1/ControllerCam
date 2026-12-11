@@ -11,5 +11,6 @@
 
 MapData.lua
 DungeonQuestData.lua
+DungeonBossData.lua
 DungeonMaps.lua
 DungeonQuests.lua

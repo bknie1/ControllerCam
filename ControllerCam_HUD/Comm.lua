@@ -501,8 +501,8 @@ function M.HelloBody()
     local list = {}
     for game, v in pairs(M.games) do list[#list + 1] = game .. "=" .. v end
     table.sort(list)
-    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("ControllerCam_HUD", "Version")
-    return (type(version) == "string" and version or "?") .. ";" .. table.concat(list, ",")
+    local version = ns.Update and ns.Update.Mine()
+    return (version or "?") .. ";" .. table.concat(list, ",")
 end
 
 -- body "1.6.17;derby=1,flight=1" (and "?" for an answer wanted)
@@ -512,6 +512,7 @@ M.Listen("hi", function(body, sender, channel)
     for game, v in (games or ""):gmatch("([%w_]+)=(%d+)") do p.games[game] = tonumber(v) end
     local new = not M.peers[sender]
     M.peers[sender] = p
+    if ns.Update then ns.Update.Heard(version, sender, channel) end    -- a newer HUD than yours: one line in chat
     -- someone new in your group: they are answered, once, so both HUDs know each other (never in the guild)
     if new and (channel == "PARTY" or channel == "RAID") and not M.answered then
         M.answered = true
@@ -530,6 +531,9 @@ M.Listen("ping", function(body, sender, channel)
     M.Send("pong", ("%s;%s;%s"):format(body or "", channel, Where()), "WHISPER", sender)
 end)
 M.Listen("pong", function(body, sender, channel)
+    M.peers[sender] = M.peers[sender] or { games = {}, version = "?" }            -- (an answer: their HUD is there)
+    M.peers[sender].seen = Now()
+    M.peers[sender].channel = M.peers[sender].channel or channel
     local sentAt, how, where = body:match("^([%d%.]*);(%u*);(.*)$")
     local took = tonumber(sentAt) and Now() - tonumber(sentAt)
     M.pongs = M.pongs or {}
@@ -637,26 +641,38 @@ function M.Describe()
     end
     table.sort(peers)
     out[#out + 1] = "HUDs heard: " .. (#peers > 0 and table.concat(peers, "; ") or "none")
+    if ns.Update then
+        out[#out + 1] = ("your HUD %s; newer heard: %s%s"):format(ns.Update.Mine() or "?", tostring(ns.db and ns.db.newerHUD or "none"),
+            ns.Update.heardFrom and (" (from " .. ns.Update.heardFrom .. ")") or "")
+    end
     if M.newer then out[#out + 1] = ("a newer HUD's messages (version %d) from %s"):format(M.newer.version, M.newer.from) end
     for _, line in ipairs(M.pongs or {}) do out[#out + 1] = "ping: " .. line end
     for _, line in ipairs(M.log) do out[#out + 1] = line end
     return out
 end
 
+-- Ask the HUDs that can hear you to answer: your group, your guild and players near you, and one player by name
+-- if given (whispered; only them, with alone). Each answer comes back by whisper (a pong): said in chat, and its
+-- sender counted as heard. The channels asked, in a list.
+function M.Ping(name, alone)
+    local stamp = ("%.1f"):format(Now())
+    local sent = {}
+    for _, ch in ipairs(alone and {} or { M.GroupChannel() or false, M.InGuild() and "GUILD" or false, "SAY", "YELL" }) do
+        if ch and M.Send("ping", stamp, ch) then sent[#sent + 1] = ch end
+    end
+    if name then
+        M.peers[M.Short(name) or name] = M.peers[M.Short(name) or name] or { games = {}, version = "?", seen = Now() }
+        if M.Send("ping", stamp, "WHISPER", name) then sent[#sent + 1] = "WHISPER " .. name end
+    end
+    ns.Say(L["Asked the HUDs that can hear you to answer: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
+    return sent
+end
+
 ns.RegisterCommand("comm", function(arg, msg)
     local word, rest = (arg or ""):match("^(%S*)%s*(.-)$")
     rest = type(msg) == "string" and msg:match("^%s*%S+%s+%S+%s+(%S+)") or rest     -- (the name as typed, not lowered)
     if word == "ping" then
-        local stamp = ("%.1f"):format(Now())
-        local sent = {}
-        for _, ch in ipairs({ M.GroupChannel() or false, M.InGuild() and "GUILD" or false, "SAY", "YELL" }) do
-            if ch and M.Send("ping", stamp, ch) then sent[#sent + 1] = ch end
-        end
-        if rest ~= "" then
-            M.peers[M.Short(rest) or rest] = M.peers[M.Short(rest) or rest] or { games = {}, version = "?", seen = Now() }
-            if M.Send("ping", stamp, "WHISPER", rest) then sent[#sent + 1] = "WHISPER " .. rest end
-        end
-        ns.Say(L["Asked the HUDs that can hear you to answer: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
+        M.Ping(rest ~= "" and rest or nil)
         return
     end
     for _, line in ipairs(M.Describe()) do print("  " .. line) end

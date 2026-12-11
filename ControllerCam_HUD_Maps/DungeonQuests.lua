@@ -385,17 +385,32 @@ end
 -- the item it starts from), map, x, y, near (that spot is the giver's part of the zone, not the giver), zone (the
 -- giver's zone when no spot is known), inside, item, to (who takes it back), min (the level it needs), after (a quest
 -- of the table before it), needs (one that is not), level } }
-function Q.Registry(d)
-    local out = {}
-    local list = D.QUESTS and D.QUESTS[d.key]
-    if type(list) ~= "table" then return out end
+-- Whether a quest of the table is offered to you: its side, class and race (race: the game's own word for it, as
+-- UnitRace gives it second, "Scourge" or "Tauren", or a list of them). What the game will not say passes.
+function Q.Fits(r)
     local ok, side = Call(UnitFactionGroup, "player")
     side = ok and Text(side)
     local okC, _, class = Call(UnitClass, "player")
     class = okC and Text(class)
+    local okR, _, race = Call(rawget(_G, "UnitRace"), "player")
+    race = okR and Text(race)
+    if r.side and side and r.side ~= side then return false end
+    if r.class and class and r.class ~= class then return false end
+    if r.race and race then
+        local races = type(r.race) == "table" and r.race or { r.race }
+        for _, one in ipairs(races) do if one == race then return true end end
+        return false
+    end
+    return true
+end
+
+function Q.Registry(d)
+    local out = {}
+    local list = D.QUESTS and D.QUESTS[d.key]
+    if type(list) ~= "table" then return out end
     for _, r in ipairs(list) do
         local id = type(r) == "table" and Num(r.id)
-        if id and (not r.side or not side or r.side == side) and (not r.class or not class or r.class == class) then
+        if id and Q.Fits(r) then
             local x, y = Share(r.x), Share(r.y)
             local map = x and y and Num(r.map) or nil
             out[id] = WhereMet({ t = Text(r.name), npc = Text(r.from), map = map, x = map and x or nil,
@@ -517,13 +532,11 @@ function Q.For(d)
     return { mine = mine, open = Q.Chains(open, mine, registry), done = done, registry = registry, d = d }
 end
 
--- A quest of the table by its name, in any dungeon's list, for your side (an earlier step known only by name)
+-- A quest of the table by its name, in any dungeon's list, offered to you (an earlier step known only by name)
 function Q.Named(name)
-    local ok, side = Call(UnitFactionGroup, "player")
-    side = ok and Text(side)
     for _, d in ipairs(D.list) do
         for _, r in ipairs(D.QUESTS and D.QUESTS[d.key] or {}) do
-            if r.name == name and (not r.side or not side or r.side == side) then return r, d end
+            if r.name == name and Q.Fits(r) then return r, d end
         end
     end
 end

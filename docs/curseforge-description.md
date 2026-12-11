@@ -1,11 +1,15 @@
 # ControllerCam
 
-**The camera and the interface for controller play in World of Warcraft: Forever.**
+**An all-in-one interface for playing World of Warcraft: Forever on a controller.**
 
-Two addons in one download, each useful on its own:
+The game's Gamepad UI gets you moving and fighting, but plenty still asks for a mouse: sorting and selling from your bags, the bank, reading quest text, finding a dungeon's quests, comparing gear. ControllerCam fills those gaps, so you can play a whole evening without touching the mouse. It is made for controller players, not as one more addon for mouse and keyboard: each part is there because the controller had no good way to do it, or because it reads better from the couch.
 
-- **ControllerCam** gives you an over-the-shoulder Action camera right away, with a camera profile for every situation.
-- **ControllerCam: HUD** (optional) is a controller interface for the game's Gamepad UI: its own frames, nameplates and cast bar, a screen that gets out of the way, fishing made into the main event, and bags, bank, vendor and auction house you can work from the couch.
+It is built in parts, and you keep only the ones you want:
+
+- **The camera** (ControllerCam): an over-the-shoulder Action camera straight away, with a profile for every situation.
+- **The HUD** (ControllerCam: HUD, optional): your frames and cast bar, bags, bank and vendor you can work with the controller, button icons for your pad, and a screen that fades out of the way between fights.
+- **Modules**, each an addon of its own: nameplates, party and raid frames, dungeon maps, quest talk, the Field Guide, the auction house Market, fishing and more. A module you switch off is not loaded at all: its files are not read and nothing of it runs.
+- **Extras**: card games (poker, Blackjack, a card duel), the flight game, campfire scenes and stories. They are for the quiet moments between pulls, not things you need. They are on when you install, and each one is off with a single switch.
 
 The HUD asks before it does anything. The first time it loads you choose **Camera + HUD** or **Camera only**, and until you answer, the game's interface is exactly as it was.
 
@@ -48,7 +52,7 @@ A controller interface for the Gamepad UI that works the same with mouse and key
 - **Front and centre.** While you fish the cast bar moves to the middle of the screen, larger, with a loose line leading up from the float.
 - **A fishing interface.** The fish of the water you stand at, each a "?" until you have landed it there, your Fishing skill with what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches.
 - **Bait on a double press.** Press the fishing button twice quickly and the best bait in your bags goes on the pole.
-- **A fish journal.** Every catch written down, with a weight made up for fun and your heaviest of each kind, the waters you have fished, and a few lines of lore about the fish and the places.
+- **A fish journal, on the Field Guide's Fish page.** Every catch written down, with a weight made up for fun, your heaviest of each kind and its stars, the waters you have fished, the lures of the fishing game, your guild's board, and a few lines of lore about the fish and the places.
 - **A game while the float is out.** Optional. Hold a trigger to sink your lure and keep it beside the shadow of a fish; do well and your next catch weighs more in the journal. It takes no button and cannot touch your cast or your catch.
 
 **Around town**
@@ -83,7 +87,7 @@ A controller interface for the Gamepad UI that works the same with mouse and key
 | `/cchud demo` | Watch the frames react to a made-up fight |
 | `/cchud casttest` | Play every cast bar animation once |
 | `/cchud setup` | Offer the CCHUD screen layout again |
-| `/cchud journal` | Open your fish journal |
+| `/cchud journal` | Open the Field Guide at its Fish page: your catches, waters, lures and guild board |
 | `/cchud padicons auto` | Button icons for the controller in use (or `xbox`, `playstation`, `switch`, `steam`, `generic`) |
 | `/cchud questplan` | A recommended order for your quests |
 | `/cchud help` | Every HUD command |

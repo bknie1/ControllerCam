@@ -48,8 +48,8 @@ Bússola de missões
 uma bússola no topo da tela: para onde você olha e onde estão suas missões, cada uma com a distância. A missão para a qual o jogo aponta se destaca
 Pesca com um botão
 com uma vara de pesca nas mãos: seu botão de interagir para lançar a linha sempre que não houver nada com que interagir, e de novo para fisgar o peixe quando a boia mexer; a pesca é recolhida para você. B para guardar a vara e pegar suas armas de volta
-Diário de pesca
-cada captura é anotada no seu diário de pesca: quantas de cada tipo, onde você a pegou pela primeira vez, e um peso inventado por diversão com o seu melhor de cada uma (/cchud journal abre o diário)
+Capturas guardadas no Guia de campo
+cada captura é anotada na página Peixes do Guia de campo: quantas de cada tipo, onde você a pegou pela primeira vez, e um peso inventado por diversão com o seu melhor de cada uma (/cchud journal abre o guia nessa página)
 Guia de campo
 um diário de tudo o que você aprende jogando: as criaturas que você enfrenta (quanto mais derrota, mais aprende sobre a espécie delas), os lugares por onde passa, cada peixe, erva, minério, couro e tecido, e qualquer outro item que você saqueia ou carrega, com onde você o conseguiu, para que serve, quem vende e quanto rende. Compartilhado pelos seus personagens. A página Dinheiro escolhe o que vale o seu tempo: o que vender do que você tem, o que coletar com suas habilidades, o que fabricar com suas receitas, cada um com seus motivos (/cchud guide o abre)
 Interface de pesca
@@ -80,6 +80,8 @@ Jogo de voo: sons
 os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas
 pôquer (Texas Hold'em), blackjack e Tinderbox, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud tinderbox (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e Tinderbox contra o Boneco-alvo; ou abra uma mesa de pôquer ou de Tinderbox para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
+Jogos de cartas: sons
+os sons do próprio jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando fichas são apostadas, um clique quando é sua vez na mesa do seu grupo, um sino quando você ganha e uma nota surda quando perde. Tocam como efeitos sonoros, no volume que o jogo tem para eles
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -109,7 +111,9 @@ o nome de um jogador na cor da sua classe nas placas de nome e no quadro do alvo
 A outra facção: cores
 a cor do contorno e do destaque nas barras da outra facção: a da facção (Aliança azul, Horda vermelho) ou o vermelho de um inimigo, seja qual for a facção
 Faixa de execução nas barras inimigas
-um inimigo com um quarto da vida ou menos: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+um inimigo baixo o bastante para a sua execução (a parte da vida que o próprio feitiço indica: Martelo da Ira, Executar, Tiro Mortal), ou com um quarto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+Última fase no seu alvo
+para uma classe com execução, assim que o alvo estiver baixo o bastante: uma borda ardente e trêmula onde a vida termina, e o que resta pulsa como um coração acelerado, mais rápido conforme se esgota. Para no momento em que o alvo é curado para fora do alcance, morre ou muda. Os efeitos sutis e "Reduzir animações" o deixam parado
 Escudos nas barras de vida
 quanto um escudo numa unidade ainda vai absorver, como uma faixa azul-prateada a partir do fim da barra de vida: nos seus quadros, no do alvo, nos do grupo e nas placas de nome
 Nomes dos curandeiros a caminho
@@ -137,6 +141,14 @@ Primária e secundária
 Qualquer especialização
 não é seu tipo de armadura
 abaixo do que você usa
+tecido
+couro
+malha
+placas
+%s: agora você usa armadura de %s
+%s: sua classe não pode usar isso
+%s: sua classe não pode usá-lo
+%s: nenhuma especialização sua usa isso
 %d itens depositados
 %d itens tirados do banco
 %d itens ficaram onde estavam: o jogo não quis movê-los.
@@ -165,7 +177,6 @@ Nada para depositar: seu banco não tem nada do que você carrega, e nada está 
 Nada está marcado para o banco. Aponte para um item e use Marcar item.
 %d itens, %s
 ...e mais %d
-Vender ao vendedor: %s
 Ainda não há preços de leilão: visite a casa de leilões uma vez.
 Mantidos: valem mais na casa de leilões
 Mantidos para suas profissões
@@ -183,6 +194,9 @@ Vender armas e armaduras até qual qualidade?\n\nComum (branco): %s\nIncomum (ve
 Comum
 Incomum
 Vender %d itens?\n\n%s
+Vender
+Vender ao vendedor: %s
+Guardar
 Vender
 O movimento rápido funciona com um vendedor (vender), um banqueiro (depositar, sacar), em uma troca ou na caixa de correio.
 Aponte para um item primeiro.
@@ -241,13 +255,12 @@ Inventário
 e mais %d
 Total
 O banco deste cliente não pode ser organizado daqui.
-sua mochila
-a bolsa %d
-O jogo deixa %s fora da organização, então os vãos ficam. Para organizar também: aponte o ícone dela nas suas bolsas, aperte Y e desmarque Ignorar esta bolsa: Limpeza.
 Este cliente não tem organização de bolsas.
 Banco organizado.
 Banco organizado. Pressione de novo para organizar suas bolsas.
 Bolsas organizadas.
+Bolsas organizadas. 1 bolsa ignorada.
+Bolsas organizadas. %d bolsas ignoradas.
 Organize suas bolsas (e o banco enquanto estiver aberto)
 Ouro nesta conta: %s
 Segure R3 sobre um item para experimentá-lo, marcá-lo, ver os detalhes ou destruí-lo: as bolsas do jogo não têm botão para isso.
@@ -486,6 +499,8 @@ sem regra
 %s: sem marca
 Marcas de tipo nos espaços das bolsas
 um pequeno canto em cada item das bolsas e do banco do jogo, na cor do seu tipo: equipamento azul, consumíveis verde, mercadorias âmbar, itens de missão dourado, lixo cinza. Um favorito seu ganha uma estrela dourada, e um item que você marcou como sempre lixo uma moeda, para ver de relance o que fica e o que vai
+Setas de melhoria nos espaços das bolsas
+uma pequena seta verde no equipamento das bolsas claramente melhor do que o que você usa naquele espaço, para a especialização ativa. Só equipamento que você pode vestir agora, do tipo de armadura do seu nível; anéis, berloques e armas de uma mão são comparados com o mais fraco dos seus dois
 O jogo manteve seus Fragmentos de Alma: destrua-os pelas bolsas dele.
 O jogo só destrói um Fragmento de Alma quando você mesmo pressiona: defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
 Fragmentos de Alma sobrando destruídos: %d
@@ -636,6 +651,9 @@ o seu HUD e o deles trocam mensagens silenciosas para jogos e notícias de miss�
 as mensagens silenciosas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
 Mostrar-se à sua guilda no mapa
 ligado, os membros da sua guilda que também o ligaram veem você no mapa-múndi como um pequeno triângulo, e você os vê; nunca dentro de uma masmorra, uma raide ou um campo de batalha, e nada mais é enviado depois de desligado
+%s tem uma atualização disponível!
+Avisar quando houver uma atualização
+o jogo não dá internet aos addons, então o seu HUD só fica sabendo de uma versão mais nova pelos HUDs de outros jogadores do seu grupo ou guilda; quando isso acontece, uma linha no chat avisa, e depois uma vez a cada login até você atualizar
 feito
 %s concluída
 Terminando %s.
@@ -1179,13 +1197,16 @@ salva uma descrição da interface de controle deste cliente (para solução de 
 mostrar esta lista
 os últimos erros do HUD, mesmo após recarregar (para relatá-los)
 Tudo
-Equipamento
+Armadura
+Armas
 Consumíveis
 Mercadorias
 Novo
+Melhorias
 Inteligente
 Por tipo
 Como nas bolsas
+Equipamento
 Reagentes
 Outros
 Nada aqui.
@@ -1214,6 +1235,8 @@ Negociar
 Os botões do controle voltam após o combate.
 %s ou %s: de volta às bolsas
 Segure para destruir
+Abas
+Para os itens
 Todas as bolsas
 Só esta bolsa
 Colocar
@@ -1234,6 +1257,7 @@ Atribuir
 Soltar aqui
 Dividir pilha
 Marca: %s
+Ações em lote
 Organizar banco
 Organizar bolsas
 Ver bolsas
@@ -1338,6 +1362,7 @@ Pote %d
 %s ganha %d
 Mão %d: a distribuição bateu com os números lacrados
 Mão %d: a distribuição não bateu com os números lacrados
+Você ganha %d
 Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 Quantos PNJs
@@ -1364,6 +1389,8 @@ Escolha sua aposta com o direcional, depois A dá as cartas.
 A banca compra até 17.
 Você ficou sem fichas. A banca lhe dá uma nova pilha.
 Sua aposta: %d
+Você perde %d
+Empate
 abre ou fecha o blackjack contra a banca, por fichas (nunca por ouro): um goblin dá as cartas, a banca para em qualquer 17 e blackjack paga 3 para 2. Você joga sozinho; suas fichas ficam guardadas
 Golpe
 Guarda
@@ -1716,6 +1743,7 @@ Pesca: clique aqui para lançar
 Sem isca: %s duas vezes para usar %s
 %s para guardar a vara
 Clique aqui para guardar a vara
+%s para suas capturas, iscas e o placar da guilda
 Modo de pesca: clique aqui
 %s Modo de pesca
 Modo pesca: %s para lançar a linha, e de novo para fisgar o peixe quando a boia mexer.
@@ -1825,9 +1853,9 @@ Tamanho
 Luta
 Estado
 Marcas
-Diário de pesca, %s: você aprendeu %s.
-Novo no seu diário de pesca: %s, %s.
-Novo no seu diário de pesca: %s.
+Guia de campo, %s: você aprendeu %s.
+Novo no seu Guia de campo: %s, %s.
+Novo no seu Guia de campo: %s.
 Seu %s mais pesado até agora: %s (era %s).
 Escaparam
 Isca %s
@@ -1844,7 +1872,7 @@ Ela dança na água e o peixe a persegue, mais rápido e virando mais cedo. Um p
 Sua depois de %d peixes pegos (até agora: %d).
 Sua depois de %d pescas seguidas no jogo, sem nenhuma escapar (seu melhor: %d).
 Sua quando você pegar um peixe com duas estrelas de Tamanho.
-Uma isca nova para o jogo de pesca: %s. Escolha-a na página Apetrechos do seu diário de pesca.
+Uma isca nova para o jogo de pesca: %s. Escolha-a em Apetrechos, na página Peixes do Guia de campo.
 Um curioso: +%d%%
 %s: voltar ao jogo
 %s: um jogo enquanto a boia está na água
@@ -1858,48 +1886,67 @@ O jogo de pesca está desligado: /cchud fishgame on
 O jogo de pesca é jogado com uma vara de pesca nas mãos.
 Um jogo enquanto a boia está na água
 com uma vara de pesca nas mãos, um pequeno jogo é oferecido na barra de lançamento, e um botão o inicia (só esse botão é ocupado, nunca um que a sua pesca use): segure um gatilho e sua isca corre pela linha, solte e ela volta à deriva; mantenha-a junto à sombra do peixe. Quanto melhor você jogar, mais pesado o peso inventado da próxima captura. O mesmo botão o guarda. Nunca mexe no seu lançamento nem na captura
-Diário de pesca no botão do jogo
-com uma vara de pesca nas mãos e sem linha na água, o botão do jogo de pesca (Y) abre o seu diário de pesca, onde as iscas são escolhidas; enquanto a boia está na água ele é do jogo, como antes. Nenhum outro botão é tomado. Desligado: entre os lances esse botão faz o que fazia
+Guia de campo no botão do jogo de pesca
+com uma vara de pesca nas mãos e sem linha na água, o botão do jogo de pesca (Y) abre o Guia de campo na página Peixes, onde ficam suas capturas, suas iscas e o placar da sua guilda; enquanto a boia está na água ele é do jogo, como antes. Nenhum outro botão é tomado. Desligado: entre os lances esse botão faz o que fazia
 com uma vara de pesca nas mãos: iniciar o jogo de pesca, ou guardá-lo e trazê-lo de volta
-Peixes
+Todos os peixes
+Suas capturas
 Águas
 Apetrechos
-Guilda
+Placar da guilda
+ainda sem preço
+Em uso
+Sua
+Ainda não é sua
 %d pegos, %d tipos, %d escaparam
 Mais pesado: %s, %s
-Nada pego ainda. Leve uma vara até a água.
 Como uma pesca ganha suas estrelas
 O Tamanho é o peso comparado ao comum para o tipo. Um peixe curioso pesa mais, então mantenha o medidor cheio.
 A Luta é quanto do tempo da linha a sua isca ficou ao lado do peixe.
 O Estado são suas pescas seguidas sem nenhuma escapar. Três seguidas dão duas estrelas, seis dão três.
 As Marcas são sorte. Um peixe curioso melhora as chances.
 Luta e Estado são ganhos no jogo de pesca. Sem ele, uma pesca tem uma estrela em cada.
-Em uso
-Sua. %s a coloca em uso.
-As iscas são para o jogo de pesca, que está desligado (/cchud fishgame on).
+O mais pesado da sua guilda é seu: %s
+O mais pesado da sua guilda: %s, %s, em %s
 Pegos: %d
 Mais pesado: %s, em %s
 Primeira captura: %s
 Você conhece este peixe por inteiro, com três estrelas nas quatro.
+Ainda não pescado
+Por ouvir dizer é o que os coletores contam do velho mundo. O guia corrige isso com o que você mesmo coleta.
+Onde
 Pegos aqui: %d
 Tipos encontrados aqui: %d
-Sua
-Ainda não é sua
+Sua. %s a coloca em uso.
+As iscas são para o jogo de pesca, que está desligado (/cchud fishgame on).
+Por nome
+Por preço
+%d de %d espécies pescadas
+Águas onde você pescou: %d
+Isca em uso: %s
+Nada pego ainda. Leve uma vara até a água.
 Usar esta isca
 Entrar no placar da sua guilda
-abrir ou fechar seu diário de pesca: cada tipo que você pegou, o mais pesado de cada um e suas melhores estrelas, o que você aprendeu sobre ele, as águas onde você pescou e as iscas do jogo de pesca
+Suas capturas, suas iscas e o placar da sua guilda ficam na página Peixes do Guia de campo. O Guia de campo está desligado: ligue-o nas opções do HUD para vê-los.
+Guia de campo: página Peixes
+abrir ou fechar o Guia de campo na página Peixes: cada tipo que você pegou, o mais pesado de cada um e suas melhores estrelas, o que você aprendeu sobre ele, as águas onde você pescou, as iscas do jogo de pesca e o placar da sua guilda
 O %s mais pesado de que sua guilda ouviu falar em %s agora é seu: %s (o de %s pesava %s).
 %s pescou %s, %s: o mais pesado de que sua guilda ouviu falar aqui.
 Esta semana
-%d pescadores, %d espécies
+Pescadores: %d     Espécies: %d
 Onde você está
 você
 Você não está em uma guilda. O placar é para os pescadores de uma guilda.
 Entre para compartilhar suas melhores capturas com sua guilda e ver as deles. Só sua guilda as ouve, e nada é enviado até você entrar.
 Nada ouvido da sua guilda ainda. Suas melhores capturas vão para sua guilda, e as deles chegam aqui.
 Ouvido de %d pescadores da sua guilda. Cada captura é como o próprio HUD deles diz.
+Placar da guilda: você não entrou
+Placar da guilda: nenhum companheiro tem captura aqui ainda
+Placar da guilda: você tem %d de %d recordes aqui
+O mais pesado da sua guilda aqui: %s, %s
+O mais pesado da sua guilda aqui é seu: %s
 O placar de pesca da sua guilda
-ao entrar, suas melhores capturas vão discretamente para sua guilda, e as dos seus companheiros chegam à página Guilda do seu diário de pesca, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
+ao entrar, suas melhores capturas vão discretamente para sua guilda, e as dos seus companheiros chegam ao placar da guilda, na página Peixes do Guia de campo, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
 Voo
 pouso antecipado
 pouso no próximo ponto de voo
@@ -1957,6 +2004,9 @@ um grifo, uma mantícora ou um morcego (o que o mestre de voo lhe deu) plana pel
 Voos: o tempo onde você pousa
 no último meio minuto de um voo, seu personagem diz o que o boletim do lugar onde você pousa diz sobre o tempo: o próprio clima do jogo lá quando você está sobre ele, ou então como o lugar costuma ser (quente e úmido em Selva do Espinhaço, neve sob os pés em Dun Morogh). Na tela com a narrativa ligada, senão no chat com a hora do dia
 listar as rotas de voo cujo tempo é conhecido
+cada rede conta de %d%% a %d%%
+as redes voam de %d%% a %d%% da velocidade
+um golpe embaça o lança-redes de %d%% a %d%% do tempo
 alcance da rede de %d para %d
 de %d para %d redes de uma vez
 de %d para %d vidas
@@ -1975,8 +2025,8 @@ Uma rajada joga você para baixo!
 Escudo refletor: o que eles lançam volta contra eles por %d segundos
 Jaina responde! Sua geada atinge todos os inimigos no céu
 Thrall responde! Sua cadeia de relâmpagos atinge todos os inimigos no céu
-Vento a favor: o céu passa %d%% mais rápido (agora %d%%)
-Ar parado: o céu passa %d%% mais devagar (agora %d%%)
+Vento de cauda: o céu um pouco mais rápido e mais cheio (agora %d%%)
+Ar parado: o céu um pouco mais lento e mais vazio (agora %d%%)
 Um arqueiro se junta a você: as redes dele voam com as suas por %d segundos
 Um defensor se junta a você: ele voa à sua frente e recebe o que é lançado em você
 Um curandeiro se junta a você: de vez em quando ele devolve uma vida perdida
@@ -1984,8 +2034,11 @@ Um zepelim do seu lado: uma vida a mais!
 Um zepelim do seu lado: redes espalhadas por %d segundos!
 Rodada %d
 %s está no máximo
+Faltam %d de ouro de voo guardado para isso
 Faltam %d de ouro de voo para isso
 %s %d: %s
+O armeiro tem mais para você
+Ficam para todos os voos e são pagas com suas economias: veja-as entre as melhorias
 A necrópole solta seus morcegos
 Al'Akir solta os ventos
 O campeão deles disputa com você os morcegos do Flagelo: capture mais que ele
@@ -2005,7 +2058,12 @@ Seu aliado volta para casa
 Seu curandeiro devolve uma vida
 Os goblins soltam a bomba!
 A bomba dos goblins acerta! Um quarto da força dele se foi
+Naxxramas
+Pela trincheira: o analógico esquerdo leva você de um lado a outro, %s pegue com a rede os morcegos do Flagelo, fique longe da peste
+Você atravessou Naxxramas! +%d
 O balão dos goblins! Mantenha as redes deles longe dele, e ele bombardeia o invasor que vem
+Vento de cauda em cima, ar parado embaixo: pegue um para ajustar o ritmo do céu, ou nenhum
+Um caminho para Naxxramas! Voe para dentro para percorrer a trincheira
 Você passou pela emboscada: +%d
 A canhoneira deles: %d redes a derrubam, e ela revida
 Escoltado em segurança: +%d
@@ -2026,18 +2084,21 @@ O draco foge! +%d
 Conclua rodadas para subir no placar  ·  abatido: a rodada de novo, por %d%% do seu ouro  ·  %s %s melhorias
 %s %s %d: %s, %d de ouro
 %s próxima
+%d de ouro guardado para gastar
 %d de ouro para gastar
 Fácil
 Redes espalhadas
 Escudo
 Você %d, o campeão deles %d
 Céu %d%%
+Naxxramas, faltam %d s
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar a rodada %d de novo, melhorias mantidas
-%s bater as asas
+Analógico esquerdo: de um lado a outro
 %s rede
 %s grande altitude
+%s bater as asas
 %s: um jogo no caminho
 seu recorde: rodadas concluídas %d, %d de ouro
 %d de ouro de voo para melhorias
@@ -2064,6 +2125,12 @@ Recarga rápida
 dispare de novo mais cedo, e uma rede a mais no ar
 Arreio grosso
 uma vida a mais em cada partida
+Redes com peso
+cada rede conta mais contra o que aguenta várias
+Cano lubrificado
+suas redes voam mais rápido
+Mãos firmes
+um golpe embaça seu lança-redes por menos tempo
 num voo: iniciar o jogo de voo, ou levá-lo à grande altitude e de volta
 o jogo de voo: o placar de todas as partidas, seu ouro de voo e suas melhorias
 Jogo de voo: o placar da sua guilda
@@ -2116,7 +2183,6 @@ Vendido por: %s
 %s: não aprendida neste personagem
 Exige %s %d (a sua: %d)
 normalmente %s
-ainda sem preço
 Vender: %d à mão, cerca de %s
 Coletar: %s cada
 Criar: %s acima dos materiais
@@ -2186,7 +2252,6 @@ Mostrando: %s
 tudo
 derrotadas por você
 ainda não enfrentadas
-Por nome
 Por mais derrotadas
 Ler
 Nenhuma criatura encontrada ainda. Cada uma que você vê entra aqui, e cada uma que derrota ensina mais sobre a espécie dela.
@@ -2212,7 +2277,6 @@ visitados por você
 Por última visita
 Conhecidos: %d, %d deles visitados por você
 Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
-Onde
 conhecida por completo
 parte %d da história deles
 agora conhecido: %s
@@ -2228,19 +2292,85 @@ Antes: %s
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
 Nada aqui ainda. Cada criatura, lugar e achado que o Guia de campo registrar aparecerá aqui, o mais novo primeiro, e também cada coisa nova que ele aprender sobre eles.
+Jogo de voo
+Placar de pesca da guilda
+seu grupo
+sua raide
+sua guilda
+um sussurro
+por perto
+Ainda não jogado
+%d vitórias, %d derrotas
+Contra jogadores PNJ ou seu grupo
+Fichas %d, %d mãos ganhas de %d
+Seu melhor: %d rodadas
+Recordes no placar: %d
+Nenhum recorde ainda
+Vitória
+Derrota
+Empate
+Jogadas %d: %d vitórias, %d derrotas, %d empates. Contra o boneco-alvo: %d.
+Ainda não jogado.
+Cartas de criatura ganhas: %d de %d.
+Cartas de criatura ganhas: %d.
+%s contra %s, %d turnos
+o boneco-alvo
+Texas Hold'em por fichas, nunca por ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
+Fichas %d (o máximo que você teve: %d). %d mãos ganhas de %d.
+Contra a casa goblin, por fichas, nunca por ouro.
+Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
+Suas: %d rodadas, %s
+%s: %d rodadas, %s
+Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
+%s: %s, %.1f lb
+um peixe
+A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
+A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
+A abre. A casa sempre dá as cartas.
+O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
+Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
+HUD %s, ouvido por %s, %s
+No seu grupo: nenhum HUD ouvido
+No seu grupo. O HUD dele não foi ouvido: talvez ele não tenha, ou as mensagens dele ainda não chegam até você.
+HUD dele: versão %s.
+Ouvido pela última vez %s, por %s.
+No seu grupo.
+Joga: %s.
+Nenhum jogo conhecido ainda.
+Não ouvido há um tempo: talvez tenha saído do jogo.
+jogos
+jogadores
+Perguntar quem está por perto
+Cada HUD no seu grupo, na sua guilda e perto de você é chamado a responder
+Quem joga
+Ninguém ouvido ainda.
+A pede a cada HUD que pode ouvir você que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador entra nesta lista.
+Um HUD também é ouvido quando diz olá: quando o jogador entra no seu grupo, ou entra no jogo enquanto você está online.
+A pede ao HUD dele que responda. A resposta aparece no chat, com o caminho pelo qual voltou.
+A conexão com os HUDs de outros jogadores está desligada: ligue-a nas opções para ver outros jogadores aqui.
+Jogadores com o HUD ouvidos: %d (%d recentemente).  Você está em %s.
+um grupo e uma guilda
+um grupo
+uma guilda
+nenhum grupo nem guilda
+Jogar
+Perguntar
+Chamar
+Nada para mostrar aqui.
 Recentes
 Bestiário
 Fauna
 Flora
+Peixes
 Minério
 Lugares
 Couros
 Tecido
 Itens
 Dinheiro
+Jogos
 ao alcance da sua perícia
 coletado por você
-Por ouvir dizer é o que os coletores contam do velho mundo. O guia corrige isso com o que você mesmo coleta.
 Página
 Clique na página para virá-la, clique direito para voltar
 O que você já encontrou: %d
@@ -2250,7 +2380,6 @@ Letra
 Mostrar: %s
 Retrato
 Detalhes
-Por preço
 Ative primeiro a lista de coleta nas opções do HUD.
 O guia de campo não tem nada com esse nome.
 O Guia de Campo fica no menu do jogo. Ele lista peixes, ervas, minério e peles, onde encontrar cada um e o que dá lucro. Você também pode dar a ele um botão próprio nas teclas de atalho do jogo.
@@ -2326,22 +2455,34 @@ Masmorras
 No guia de aventura do jogo
 Visto cair %d vezes
 Ainda não visto cair
+ocultar
+mostrar
 entregue
 faltam %d
 A partir do nível %d
 passo %d de %d
 1 passo antes
 dentro
+Item %d
+O jogo não avisa quando ele cai, então nunca é marcado
+Ainda não derrotado
+Um raro: nem sempre está lá
+Em %s
+Ainda não marcado no mapa
+Nada visto cair ainda
+Saque
+Também deixa cair
+Mostrar no mapa
 Essa você já fez.
 Pronta para entregar
 No seu registro de missões
 Ainda não aceita
+Chefe %d: %s
 A cadeia
 Como conseguir
 Concluídas: %d
 Depois de %s
 Entregar a %s
-Mostrar no mapa
 Rastrear esta missão
 Remover o marcador
 %s está dentro da masmorra
@@ -2349,7 +2490,6 @@ Missões
 Nenhuma conhecida ainda. As missões que você pegar para esta masmorra aparecem aqui.
 Chefes
 Nada ainda
-Nada visto cair ainda
 Todas as masmorras
 Para o nível %d
 Este continente
@@ -2821,7 +2961,6 @@ Confirmar: %s
 Quantas
 Tipo de operação
 Negociando %s: escolha o tipo de operação e quantas, depois confirme.
-Jogar
 Casas
 Usar a put
 Fechar a lição
@@ -3222,6 +3361,7 @@ Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.
 %d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.
 Sem isca no anzol. Ela soma à minha perícia, e menos escapam.
 A isca está quase no fim. Outra no anzol mantém minha perícia.
+Toda captura vai para o meu Guia de campo, com o peso e as estrelas. %s abre o guia entre os lances.
 Peixes daqui que ainda não pesquei: %d. Continue lançando.
 Já pesquei todo peixe desta água. Para outro lugar, então.
 Nada pescado ainda. O primeiro peixe de cada água vai aqui.

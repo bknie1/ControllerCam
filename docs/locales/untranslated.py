@@ -20,23 +20,29 @@ LOCALES = ["deDE", "esES", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW
 # Kept in English everywhere: places, people, coins, genre names, HUD, "min" and the Exchange's "Put" (the market's own word).
 KEEP_ALL = {
     "ARPG", "Skyborne", "Mrglcoin", "Soulslike", "Crossbar", "Atal'Byzal", "Gnomeregan", "Uldaman",
-    "Zul'Farrak", "Maraudon", "HUD", "%d min", "Put: %s", "Scholomance", "Stratholme", "Zan'jiri", "Merrow Vane", "Aldous Penhallow",
+    "Zul'Farrak", "Maraudon", "HUD", "%d min", "Put: %s", "Scholomance", "Stratholme", "Zan'jiri", "Merrow Vane", "Aldous Penhallow", "Naxxramas",
+    "Tinderbox",           # (the card game's name, kept as a name)
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
 KEEP = {
     "deDE": {"Blackjack", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
              "Modern", "Presets", "Monitor", "Vibration", "Controller", "Gold", "Offline", "Elite", "Boss",
              "Dungeon", "Arena", "Fauna", "Flora", "Details", "West", "Dungeons", "Quests", "Quest %d", "Horde",
-             "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d"},
+             "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d", "Boss %d: %s",
+             "Aura", "Frost", "Combo %d"},
     "esES": {"Blackjack", "error:", "Total", "Auto", "Chat", "Shooter", "Monitor", "General", "Arena", "Fauna", "Flora",
-             "tauren", "goblin", "Normal", "Honor", "Infernal"},
+             "tauren", "goblin", "Normal", "Honor", "Infernal",
+             "Aura", "Combo %d"},
     "frFR": {"Blackjack", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
              "Artisan", "Expert", "Rare", "Boss", "Page", "Portrait", "tauren", "troll", "gnome", "murloc", "orc", "Horde",
-             "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs"},
+             "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs",
+             "Aspect", "Aura", "Poison", "Ignore %d", "Combo %d", "poisons +%d", "+%d combo", "poison -%d"},
     "itIT": {"Blackjack", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
-             "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp"},
+             "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s",
+             "Aura", "Combo %d", "+%d combo"},
     "ptBR": {"Blackjack", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
-             "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs"},
+             "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
+             "Aura", "Combo %d"},
 }
 
 

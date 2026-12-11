@@ -48,8 +48,8 @@ Quest compass
 a compass along the top of the screen: the way you face, and your quests where they lie, each with how far it is. The quest the game points you to stands out
 One-button fishing
 with a fishing pole in your hands: your interact button to cast your line whenever there is nothing to interact with, and again to hook the fish when the float bobs; the catch is taken for you. B to put the pole away and take your weapons back
-Fish journal
-every catch is written into your fish journal: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it)
+Catches kept in the Field Guide
+every catch is written onto the Field Guide's Fish page: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it there)
 Field Guide
 a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
 Fishing interface
@@ -80,6 +80,8 @@ Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
 poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Card games: sounds
+the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -109,7 +111,9 @@ a player's name in their class's colour on nameplates and the target frame, also
 The other faction: colours
 the colour of the outline and the highlight on the other faction's bars: the faction's own (Alliance blue, Horde red), or the red of an enemy whichever faction it is
 Execute range on enemy bars
-an enemy at a quarter of its health or less: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+an enemy low enough for your execute (the share of health the spell itself names: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+Last phase on your target
+for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. Subtle effects and Reduce animations keep it still
 Shields on health bars
 how much a shield on a unit will soak, as a silver-blue band from the far end of its health bar: on your frames, your target's, your party's and nameplates
 Names of incoming healers
@@ -137,6 +141,14 @@ Primary and secondary
 Any spec
 not your armour type
 below what you wear
+cloth
+leather
+mail
+plate
+%s: you wear %s now
+%s: your class can't wear it
+%s: your class can't use it
+%s: no spec of yours uses it
 deposited %d items
 took %d items out of the bank
 %d items stayed where they were: the game would not move them.
@@ -165,7 +177,6 @@ Nothing to deposit: your bank holds none of what you carry, and nothing is marke
 Nothing is marked for the bank. Point at an item and use Mark item.
 %d items, %s
 ...and %d more
-Sell to the vendor: %s
 No auction house prices yet: visit the auction house once.
 Kept: worth more at the auction house
 Kept for your professions
@@ -184,6 +195,9 @@ Common
 Uncommon
 Sell %d items?\n\n%s
 Sell
+Sell to the vendor: %s
+Keep it
+Sell it
 Quick move works at a vendor (sell), a banker (deposit, withdraw), in a trade or at the mailbox.
 Point at an item first.
 Quick move: sell, bank, trade or mail the item you point at
@@ -241,13 +255,12 @@ Inventory
 and %d more
 Total
 This client's bank cannot be sorted from here.
-your backpack
-bag %d
-The game leaves %s out of sorting, so its gaps stay. To sort it too: point at its icon in your bags, press Y and untick Ignore this bag: Cleanup.
 This client has no bag sorting.
 Bank sorted.
 Bank sorted. Press again to sort your bags.
 Bags sorted.
+Bags sorted. 1 bag ignored.
+Bags sorted. %d bags ignored.
 Sort your bags (and the bank while it is open)
 Gold on this account: %s
 Hold R3 on an item to try it on, mark it, see its details or destroy it: the game's own bags have no button for these.
@@ -486,6 +499,8 @@ no rule
 %s: no mark
 Kind marks on your bag slots
 a small corner on each item in the game's own bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. A favourite of yours gets a gold star, and an item you set as always junk a coin, so you can tell at a glance what stays and what goes
+Upgrade arrows on your bag slots
+a small green arrow on gear in your bags that is clearly better than what you wear in its slot, for the spec you have on. Only gear you can put on now, of the armour you wear at your level; rings, trinkets and one-handers are weighed against the weaker of your two
 The game kept your Soul Shards: destroy them from its own bags.
 The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings.
 Spare Soul Shards destroyed: %d
@@ -636,6 +651,9 @@ your HUD and theirs pass quiet messages for games and quest news (never seen in 
 the quiet messages between HUDs: what was sent and heard, and a test with another player
 Show yourself to your guild on the map
 on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off
+%s has an update available!
+Say when an update is available
+the game gives addons no internet, so your HUD learns of a newer version only from other players' HUDs in your group or guild; when it does, one line in chat says so, then once at each login until you update
 done
 %s completed
 Finishing up %s.
@@ -1179,13 +1197,16 @@ save a description of this client's Gamepad UI (for troubleshooting)
 show this list
 the last errors the HUD met, also after a reload (to report them)
 All
-Equipment
+Armour
+Weapons
 Consumables
 Trade goods
 New
+Upgrades
 Smart
 By type
 As in your bags
+Equipment
 Reagents
 Other
 Nothing here.
@@ -1214,6 +1235,8 @@ Trade
 Controller buttons return after the fight.
 %s or %s: back to bags
 Hold to destroy
+Tabs
+To the items
 All bags
 Only this bag
 Put in
@@ -1234,6 +1257,7 @@ Bind
 Put down here
 Split stack
 Mark: %s
+Bulk actions
 Sort bank
 Sort bags
 Show bags
@@ -1338,6 +1362,7 @@ Pot %d
 %s wins %d
 Hand %d: the deal matched the sealed numbers
 Hand %d: the deal did not match the sealed numbers
+You win %d
 Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
@@ -1364,6 +1389,8 @@ Set your bet with the d-pad, then A deals.
 The house draws to 17.
 You are out of chips. The house gives you a new stack.
 Your bet: %d
+You lose %d
+A push
 open or close Blackjack against the house, for chips (never gold): a goblin deals, the house stands on every 17 and blackjack pays 3 to 2. You play it alone; your chips are kept
 Strike
 Guard
@@ -1716,6 +1743,7 @@ Fishing: click here to cast
 No bait: %s twice to use %s
 %s to put the pole away
 Click here to put the pole away
+%s for your catches, lures and guild board
 Fishing mode: click here
 %s Fishing mode
 Fishing mode: %s to cast your line, and again to hook the fish when the float bobs.
@@ -1825,9 +1853,9 @@ Size
 Fight
 Condition
 Markings
-Fish journal, %s: you learned %s.
-New in your fish journal: %s, %s.
-New in your fish journal: %s.
+Field Guide, %s: you learned %s.
+New in your Field Guide: %s, %s.
+New in your Field Guide: %s.
 Your heaviest %s yet: %s (it was %s).
 Got away
 Bait %s
@@ -1844,7 +1872,7 @@ It dances on the water and the fish chases it, quicker and turning sooner. A fis
 Yours after %d fish landed (so far: %d).
 Yours after %d catches in a row in the game, with none getting away (your best: %d).
 Yours after you land a fish of two-star Size.
-A new lure for the fishing game: %s. Choose it on the Tackle page of your fish journal.
+A new lure for the fishing game: %s. Choose it under Tackle on the Field Guide's Fish page.
 A curious one: +%d%%
 %s: back to the game
 %s: a game while the float is out
@@ -1858,48 +1886,67 @@ The fishing game is off: /cchud fishgame on
 The fishing game is played with a fishing pole in your hands.
 A game while the float is out
 with a fishing pole in your hands a small game is offered on the cast bar, and one button starts it (only that button is taken, never one your fishing uses): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. The same button puts it away. It never touches your cast or your catch
-Fish journal on the game's button
-with a fishing pole in your hands and no line out, the fishing game's button (Y) opens your fish journal, where the lures are chosen; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did
+Field Guide on the fishing game's button
+with a fishing pole in your hands and no line out, the fishing game's button (Y) opens the Field Guide at its Fish page, where your catches, your lures and your guild's board are; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did
 with a fishing pole in your hands: start the fishing game, or put it away and bring it back
-Fish
+Every fish
+Your catches
 Waters
 Tackle
-Guild
+Guild board
+no price yet
+In use
+Yours
+Not yours yet
 %d landed, %d kinds, %d got away
 Heaviest: %s, %s
-Nothing landed yet. Take a pole to the water.
 How a catch earns its stars
 Size is the weight against the usual for its kind. A curious fish weighs more, so keep the meter full.
 Fight is how much of the line's time your lure stayed beside the fish.
 Condition is your catches in a row with none getting away. Three in a row earn two stars, six earn three.
 Markings are luck. A curious fish betters the odds.
 Fight and Condition are earned in the fishing game. Without it a catch has one star in each.
-In use
-Yours. %s puts it to use.
-The lures are for the fishing game, which is off (/cchud fishgame on).
+Your guild's heaviest is yours: %s
+Your guild's heaviest: %s, %s, at %s
 Landed: %d
 Heaviest: %s, at %s
 First landed: %s
 You know this fish fully, with three stars in all four.
+Not landed yet
+By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
+Where
 Landed here: %d
 Kinds found here: %d
-Yours
-Not yours yet
+Yours. %s puts it to use.
+The lures are for the fishing game, which is off (/cchud fishgame on).
+By name
+By price
+%d of %d kinds landed
+Waters fished: %d
+Lure in use: %s
+Nothing landed yet. Take a pole to the water.
 Use this lure
 Join your guild's board
-open or close your fish journal: every kind you have landed, your heaviest of each and its best stars, what you have learned of it, the waters you have fished, and the lures of the fishing game
+Your catches, your lures and your guild's board are on the Field Guide's Fish page. The Field Guide is off: switch it on in the HUD's options to see them.
+Field Guide: Fish page
+open or close the Field Guide at its Fish page: every kind you have landed, your heaviest of each and its best stars, what you have learned of it, the waters you have fished, the lures of the fishing game and your guild's board
 The heaviest %s your guild has heard of in %s is yours now: %s (%s's was %s).
 %s landed %s, %s: the heaviest your guild has heard of here.
 This week
-%d anglers, %d kinds
+Anglers: %d     Kinds: %d
 Where you are
 you
 You are not in a guild. The board is for a guild's anglers.
 Join to share your best catches with your guild and see theirs. Only your guild hears them, and nothing is sent until you join.
 Nothing heard from your guild yet. Your best catches go to your guild, and theirs come here.
 Heard from %d of your guild's anglers. Each catch is as their own HUD says.
+Guild board: not joined
+Guild board: no guildmate has a catch here yet
+Guild board: you hold %d of %d records here
+Your guild's heaviest here: %s, %s
+Your guild's heaviest here is yours: %s
 Your guild's fishing board
-joined, your best catches go quietly to your guild, and your guildmates' come to your fish journal's Guild page, each as their own HUD says; off, nothing is sent or read
+joined, your best catches go quietly to your guild, and your guildmates' come to the Guild board on the Field Guide's Fish page, each as their own HUD says; off, nothing is sent or read
 Flight
 landing early
 landing at the next flight point
@@ -1957,6 +2004,9 @@ a gryphon, a wind rider or a bat (whichever the flight master gave you) glides a
 Flights: the weather where you land
 in the last half minute of a flight your character says what the report from where you land says of the weather: the game's own weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with the narrative on, else in chat with the time of day
 list the flight routes whose times are known
+each net counts %d%% to %d%%
+nets fly %d%% to %d%% as fast
+a hit fogs your gun %d%% to %d%% as long
 net reach %d to %d
 %d to %d nets at once
 %d to %d lives
@@ -1975,8 +2025,8 @@ A gust throws you down!
 Reflecting shield: their throws fly back at them for %d seconds
 Jaina answers! Her frost strikes every foe in the sky
 Thrall answers! His chain lightning strikes every foe in the sky
-Tailwind: the sky goes by %d%% faster (%d%% now)
-Still air: the sky goes by %d%% slower (%d%% now)
+Tailwind: the sky a little faster, and fuller (%d%% now)
+Still air: the sky a little slower, and emptier (%d%% now)
 An archer joins you: their nets fly with yours for %d seconds
 A defender joins you: they fly ahead and take what is thrown at you
 A healer joins you: they mend a lost life now and then
@@ -1984,8 +2034,11 @@ Your side's zeppelin: one more life!
 Your side's zeppelin: scatter nets for %d seconds!
 Round %d
 %s is fully upgraded
+%d more saved flight gold for that
 %d more flight gold for that
 %s %d: %s
+The gunsmith has more for you
+Kept for every flight after, and paid for out of your savings: see them among the upgrades
 The necropolis sends out its bats
 Al'Akir sends out the winds
 Their champion races you for the Scourge's bats: catch more than they do
@@ -2005,7 +2058,12 @@ Your ally flies home
 Your healer mends a life
 The goblins drop their bomb!
 The goblins' bomb hits! A quarter of its strength is gone
+Naxxramas
+Down its trench: the left stick takes you side to side, %s nets the Scourge's bats, keep clear of the plague
+Through Naxxramas! +%d
 The goblins' balloon! Keep their nets off it, and it bombs the raider to come
+A tailwind above, still air below: take one to set the sky's pace, or neither
+A way into Naxxramas! Fly into it to run its trench
 You came through the ambush: +%d
 Their gunship: %d nets bring it down, and it throws back
 Seen safely across: +%d
@@ -2026,18 +2084,21 @@ The drake flees! +%d
 Clear rounds to climb the board  ·  shot down: the round again, for %d%% of your gold  ·  %s %s upgrades
 %s %s %d: %s, %d gold
 %s next
+%d saved gold to spend
 %d gold to spend
 Easy
 Scatter nets
 Shield
 You %d, their champion %d
 Sky %d%%
+Naxxramas, %d s left
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly round %d again, upgrades kept
-%s flap
+Left stick: side to side
 %s net
 %s high altitude
+%s flap
 %s: a game on the way
 your best: rounds cleared %d, %d gold
 %d flight gold to spend on upgrades
@@ -2064,6 +2125,12 @@ Quick reload
 fire again sooner, and one more net in the air
 Thick harness
 one more life each run
+Weighted nets
+each net counts for more against what takes several
+Oiled barrel
+your nets fly faster
+Steady hands
+a hit fogs your net gun for less long
 on a flight: start the flight game, or take it to high altitude and back
 the flight game: the board of every run, your flight gold and your upgrades
 Flight game: your guild's board
@@ -2116,7 +2183,6 @@ Sold by: %s
 %s: not learned on this character
 Needs %s %d (yours: %d)
 usually %s
-no price yet
 Sell: %d to hand, about %s
 Gather: %s each
 Make: %s over its materials
@@ -2186,7 +2252,6 @@ Showing: %s
 everything
 defeated by you
 not fought yet
-By name
 By most defeated
 Read
 No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind.
@@ -2212,7 +2277,6 @@ visited by you
 By latest visit
 Known: %d, %d of them visited by you
 No place yet. Every zone you walk into goes in here, with the places you find within it.
-Where
 known fully
 part %d of their story
 now known: %s
@@ -2228,19 +2292,85 @@ Earlier: %s
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
 Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them.
+Flight game
+Guild fishing board
+your party
+your raid
+your guild
+a whisper
+nearby
+Not played yet
+Won %d, lost %d
+Against NPC players, or your party
+Chips %d, hands won %d of %d
+Your best: %d rounds
+Records on the board: %d
+No records yet
+Won
+Lost
+Even
+Played %d: won %d, lost %d, even %d. Against the Target Dummy: %d.
+Not played yet.
+Creature cards earned: %d of %d.
+Creature cards earned: %d.
+%s against %s, %d turns
+the Target Dummy
+Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
+Chips %d (the most you held: %d). Hands won %d of %d.
+Against the goblin house, for chips, never gold.
+No runs yet. The flight game plays on a flight.
+Yours: %d rounds, %s
+%s: %d rounds, %s
+No records yet. Your guildmates' best catches show here as they come in.
+%s: %s, %.1f lb
+a fish
+A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
+A opens it. Play against NPC players, or open a table for your party.
+A opens it. The house always deals.
+The flight game starts on a flight. Your guildmates' best runs come in as they fly.
+Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
+HUD %s, heard by %s %s
+In your group: no HUD heard
+In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet.
+Their HUD: version %s.
+Last heard %s, by %s.
+In your group.
+Plays: %s.
+No games heard of yet.
+Not heard lately: they may have logged off.
+games
+players
+Ask who is around
+Every HUD in your group, your guild and near you is asked to answer
+Players who play it
+None heard yet.
+A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list.
+A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on.
+A asks their HUD to answer. The answer shows in chat, with how it came back.
+Talking to other players' HUDs is off: switch it on in the options to see other players here.
+Players with the HUD heard: %d (%d lately).  You are in %s.
+a group and a guild
+a group
+a guild
+no group or guild
+Play
+Ask
+Ping
+Nothing to show here.
 Recent
 Bestiary
 Fauna
 Flora
+Fish
 Ore
 Places
 Hides
 Cloth
 Items
 Money
+Games
 within your skill
 taken by you
-By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
 Page
 Click the page to turn it, right-click to go back
 What you have come across: %d
@@ -2250,7 +2380,6 @@ Letter
 Show: %s
 Portrait
 Details
-By price
 Switch the farm list on first, in the HUD's options.
 The Field Guide has nothing by that name.
 The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also give it a button of its own in the game's key bindings.
@@ -2326,22 +2455,34 @@ Dungeons
 In the game's Adventure Guide
 Seen to drop %d times
 Not seen to drop yet
+hide
+show
 turn it in
 %d to do
 From level %d
 step %d of %d
 1 step first
 inside
+Item %d
+The game does not say when this one falls, so it is never ticked
+Not defeated yet
+A rare: not always there
+On %s
+Not marked on the map yet
+Nothing seen to drop yet
+Drops
+Also drops
+Show on the map
 You have done this one.
 Ready to turn in
 In your quest log
 Not taken yet
+Boss %d: %s
 The chain
 How to get it
 Done: %d
 After %s
 Turn in to %s
-Show on the map
 Track this quest
 Remove the pin
 %s is inside the dungeon
@@ -2349,7 +2490,6 @@ Quests
 None known yet. The quests you take for this dungeon show here.
 Bosses
 Nothing yet
-Nothing seen to drop yet
 All dungeons
 For level %d
 This continent
@@ -2821,7 +2961,6 @@ Confirm: %s
 How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
-Play
 Houses
 Use the put
 Close the lesson
@@ -3222,6 +3361,7 @@ Where to? Point at a place and I'll tell you how long the ride takes.
 %d got away. This water wants more skill than I have: bait helps, and so does a better pole.
 No bait on the hook. It adds to my skill, so fewer get away.
 Bait's nearly spent. Another on the hook keeps my skill up.
+Every catch goes in my Field Guide, with its weight and its stars. %s opens it between casts.
 Fish here I haven't landed yet: %d. Keep casting.
 I've landed every fish this water has. Somewhere new, then.
 Nothing landed yet. The first fish of every water goes in here.

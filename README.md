@@ -1,8 +1,19 @@
 # ControllerCam + HUD (CCHUD) for Gamepad
 
-Camera profiles for **World of Warcraft: Forever**, made for playing with a controller. Install it and you get an **Action camera** straight away: a close third-person view over your shoulder, head tracking, and a camera that follows where you run. Prefer something calmer? `/ccam use hybrid` or `/ccam use classic` and you are there. Every situation (mounted, combat, raid, city, ...) can use its own profile.
+**An all-in-one interface for playing World of Warcraft: Forever on a controller.**
 
-> **Status: 1.0.0, not yet played in the game.** The addon was written against the CVar names found in the Forever client and is covered by automated tests with a mocked game API, but nobody has tuned it on a live character yet. Expect to adjust the numbers. See [What is not verified](#what-is-not-verified).
+The game's Gamepad UI gets you moving and fighting, but plenty still asks for a mouse: sorting and selling from your bags, the bank, reading quest text, finding a dungeon's quests, comparing gear. ControllerCam fills those gaps, so you can play a whole evening without touching the mouse. It is made for controller players, not as one more addon for mouse and keyboard: each part is there because the controller had no good way to do it, or because it reads better from the couch.
+
+It is built in parts, and you keep only the ones you want:
+
+- **The camera** (ControllerCam): an over-the-shoulder Action camera straight away, with a profile for every situation.
+- **The HUD** (ControllerCam: HUD, optional): your frames and cast bar, bags, bank and vendor you can work with the controller, button icons for your pad, and a screen that fades out of the way between fights.
+- **Modules**, each an addon of its own: nameplates, party and raid frames, dungeon maps, quest talk, the Field Guide, the auction house Market, fishing and more. A module you switch off is not loaded at all: its files are not read and nothing of it runs.
+- **Extras**: card games (poker, Blackjack, a card duel), the flight game, campfire scenes and stories. They are for the quiet moments between pulls, not things you need. They are on when you install, and each one is off with a single switch.
+
+## The camera
+
+Install it and you get an **Action camera** straight away: a close third-person view over your shoulder, head tracking, and a camera that follows where you run. Prefer something calmer? `/ccam use hybrid` or `/ccam use classic` and you are there. Every situation (mounted, combat, raid, city, ...) can use its own profile.
 
 ## Install
 
@@ -144,7 +155,7 @@ The download has a second, optional addon: **ControllerCam: HUD**, a controller 
 | Hit effects | Your hits make the bar they land on flash in the damage school's colour and shake in that school's way; crits hit harder. |
 | Cast bar | Yours, drawn where the game's own cast bar sits, with an animation for the kind of cast (`/cchud casttest` plays them all). |
 | Shields | A shield flares as a ward round the health bar of whoever has it (your target, your focus, you), in its school's colour, and fades when it breaks. |
-| Fishing | With a pole in your hands your interact button casts and hooks (`/cchud fishkey rt` names another button). The cast bar moves to the middle of the screen with a line and a float. Under it: the fish of the water you stand at ("?" until landed there), your skill and bait, catches and the ones that got away. A double press puts your best bait on. `/cchud journal` opens the fish journal: every catch, a made-up weight, your heaviest of each, and lore. Optional: a small game while the float is out (`/cchud fishgame on`). |
+| Fishing | With a pole in your hands your interact button casts and hooks (`/cchud fishkey rt` names another button). The cast bar moves to the middle of the screen with a line and a float. Where your target frame sits: the water's name, your skill, its fish ("?" until landed there) and how you stand on your guild's board. At the bottom: bait, catches and the ones that got away. A double press puts your best bait on. `/cchud journal` (or Y between casts) opens the Field Guide at its Fish page: every catch, a made-up weight, your heaviest of each, its stars, lures, the guild board, and lore. Optional: a small game while the float is out (`/cchud fishgame on`). |
 | Button icons | The game's own icon style for the controller in use: found by itself, or `/cchud padicons xbox`, `playstation`, `switch`, `steam`, `generic`. |
 | Target extras | Your effects on the target, and combo points. |
 | Vendor and bank | The vendor's Sell junk button asks what to sell: junk by your rules, or weapons and armor up to a quality (listed and confirmed first). Optional auto-sell. Repairs as soon as a repairing vendor opens (optionally from the guild bank). Items marked for the bank are deposited with `/cchud deposit`. |

@@ -10,6 +10,7 @@
 ## Group: ControllerCam
 
 Cards.lua
+TableUI.lua
 Poker.lua
 PokerBot.lua
 PokerWindow.lua

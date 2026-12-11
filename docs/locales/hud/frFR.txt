@@ -48,8 +48,8 @@ Boussole de quêtes
 une boussole en haut de l'écran : la direction où vous regardez, et vos quêtes là où elles se trouvent, chacune avec sa distance. La quête que le jeu vous indique ressort
 Pêche à un bouton
 avec une canne à pêche en main: votre bouton d'interaction pour lancer la ligne quand il n'y a rien avec quoi interagir, et encore pour ferrer le poisson quand le bouchon bouge; la prise est ramassée pour vous. B pour ranger la canne et reprendre vos armes
-Journal de pêche
-chaque prise est notée dans votre journal de pêche: combien de chaque espèce, où vous l'avez sortie la première fois, et un poids inventé pour le plaisir avec votre record pour chacune (/cchud journal l'ouvre)
+Prises consignées dans le Guide de terrain
+chaque prise est notée à la page Poissons du Guide de terrain : combien de chaque espèce, où vous l'avez sortie la première fois, et un poids inventé pour le plaisir avec votre record pour chacune (/cchud journal l'ouvre à cette page)
 Guide de terrain
 un journal de tout ce que vous apprenez en jouant : les créatures que vous combattez (plus vous en battez, plus vous en apprenez sur leur espèce), les lieux que vous parcourez, chaque poisson, herbe, minerai, cuir et tissu, et tout autre objet que vous ramassez ou portez, avec l'endroit où vous l'avez obtenu, ce qu'il sert à fabriquer, qui le vend et ce qu'il rapporte. Partagé par vos personnages. Sa page Argent choisit ce qui vaut votre temps : ce qu'il faut vendre de ce que vous possédez, récolter avec vos compétences, fabriquer avec vos recettes, chaque fois avec ses raisons (/cchud guide l'ouvre)
 Interface de pêche
@@ -80,6 +80,8 @@ Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
 le poker (Texas Hold'em), le blackjack et Tinderbox, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud tinderbox (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et à Tinderbox contre le Mannequin cible ; ou ouvre une table de poker ou de Tinderbox pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Jeux de cartes : sons
+les sons du jeu lui-même aux tables de cartes : un froissement quand des cartes sont distribuées ou jouées, des pièces quand des jetons sont misés, un clic quand c'est ton tour à la table de ton groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -109,7 +111,9 @@ le nom d'un joueur à la couleur de sa classe sur les barres d'info et le cadre 
 L'autre faction : couleurs
 la couleur du contour et de la surbrillance sur les barres de l'autre faction : celle de la faction (Alliance bleu, Horde rouge) ou le rouge d'un ennemi, quelle que soit la faction
 Zone d’exécution sur les barres ennemies
-un ennemi à un quart de sa vie ou moins : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+un ennemi assez bas pour votre exécution (la part de vie que le sort nomme lui-même : Marteau de courroux, Exécution, Tir mortel), ou à un quart de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+Dernière phase sur votre cible
+pour une classe qui a une exécution, dès que votre cible est assez basse : un bord brûlant et tremblant là où finit sa vie, et ce qui reste bat comme un cœur affolé, plus vite à mesure qu’il s’épuise. Il s’arrête dès que la cible est soignée hors de portée, meurt ou change. Les effets discrets et « Réduire les animations » le gardent immobile
 Boucliers sur les barres de vie
 ce qu'un bouclier sur une unité absorbera encore, en bande bleu argenté depuis le bout de sa barre de vie: sur vos cadres, celui de votre cible, ceux de votre groupe et les barres de nom
 Noms des soigneurs en approche
@@ -137,6 +141,14 @@ Principale et secondaire
 Toute spécialisation
 pas votre type d'armure
 inférieur à ce que vous portez
+tissu
+cuir
+mailles
+plaques
+%s : votre armure est désormais en %s
+%s : votre classe ne peut pas le porter
+%s : votre classe ne peut pas l'utiliser
+%s : aucune de vos spécialisations ne s'en sert
 %d objets déposés
 %d objets retirés de la banque
 %d objets sont restés où ils étaient : le jeu n'a pas voulu les déplacer.
@@ -165,7 +177,6 @@ Rien à déposer : votre banque ne contient rien de ce que vous portez, et rien 
 Rien n'est marqué pour la banque. Pointez un objet et utilisez Marquer l'objet.
 %d objets, %s
 ...et %d de plus
-Vendre au marchand : %s
 Pas encore de prix d'enchères: passez une fois à l'hôtel des ventes.
 Gardé : vaut plus à l’hôtel des ventes
 Gardé pour vos métiers
@@ -184,6 +195,9 @@ Commun
 Peu commun
 Vendre %d objets ?\n\n%s
 Vendre
+Vendre au marchand : %s
+Le garder
+Le vendre
 Le déplacement rapide fonctionne chez un marchand (vente), un banquier (dépôt, retrait), lors d'un échange ou à la boîte aux lettres.
 Pointez d'abord un objet.
 Déplacement rapide: vendre, déposer, échanger ou envoyer par courrier l'objet que vous visez
@@ -241,13 +255,12 @@ Inventaire
 et %d de plus
 Total
 La banque de ce client ne peut pas être triée d'ici.
-votre sac à dos
-le sac %d
-Le jeu laisse %s hors du tri, ses trous restent donc. Pour le trier aussi : pointez son icône dans vos sacs, appuyez sur Y et décochez Ignorer ce sac : Nettoyage.
 Ce client n'a pas de tri des sacs.
 Banque triée.
 Banque triée. Appuyez à nouveau pour trier vos sacs.
 Sacs triés.
+Sacs triés. 1 sac ignoré.
+Sacs triés. %d sacs ignorés.
 Trier vos sacs (et la banque tant qu'elle est ouverte)
 Or sur ce compte : %s
 Maintenez R3 sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire : les sacs du jeu n'ont pas de bouton pour cela.
@@ -486,6 +499,8 @@ aucune règle
 %s: sans marque
 Marques de type sur vos emplacements de sac
 un petit coin sur chaque objet des sacs et de la banque du jeu, coloré selon son type : équipement bleu, consommables vert, artisanat ambre, objets de quête or, camelote gris. Un de vos favoris reçoit une étoile dorée, et un objet que vous avez mis en toujours camelote une pièce, pour voir d'un coup d'œil ce qui reste et ce qui part
+Flèches d'amélioration sur vos emplacements de sac
+une petite flèche verte sur l'équipement de vos sacs nettement meilleur que ce que vous portez à cet emplacement, pour la spécialisation active. Seulement l'équipement que vous pouvez porter maintenant, du type d'armure de votre niveau ; anneaux, bijoux et armes à une main sont comparés au plus faible de vos deux
 Le jeu a gardé vos fragments d'âme : détruisez-les depuis ses propres sacs.
 Le jeu ne détruit un fragment d'âme que si vous appuyez vous-même : attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
 Fragments d'âme en trop détruits : %d
@@ -636,6 +651,9 @@ votre HUD et le leur s'échangent des messages discrets pour les jeux et les nou
 les messages discrets entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
 Te montrer à ta guilde sur la carte
 activé, les membres de ta guilde qui l'ont activé aussi te voient sur leur carte du monde sous la forme d'un petit triangle, et tu les vois ; jamais dans un donjon, un raid ou un champ de bataille, et plus rien n'est envoyé une fois désactivé
+Une mise à jour de %s est disponible !
+Signaler quand une mise à jour est disponible
+le jeu ne donne pas internet aux addons, donc votre HUD n'apprend l'existence d'une version plus récente que par les HUD des autres joueurs de votre groupe ou de votre guilde ; quand c'est le cas, une ligne dans la discussion le dit, puis une fois à chaque connexion jusqu'à ce que vous mettiez à jour
 fait
 %s terminée
 Je termine %s.
@@ -1179,13 +1197,16 @@ enregistrer une description de l'interface manette de ce client (pour le dépann
 afficher cette liste
 les dernières erreurs du HUD, même après un rechargement (pour les signaler)
 Tout
-Équipement
+Armure
+Armes
 Consommables
 Artisanat
 Nouveau
+Améliorations
 Malin
 Par type
 Comme dans vos sacs
+Équipement
 Composants
 Autres
 Rien ici.
@@ -1214,6 +1235,8 @@ Joindre
 Les boutons de la manette reviennent après le combat.
 %s ou %s: retour aux sacs
 Maintenir pour détruire
+Onglets
+Vers les objets
 Tous les sacs
 Ce sac seulement
 Mettre dedans
@@ -1234,6 +1257,7 @@ Assigner
 Poser ici
 Diviser la pile
 Marque: %s
+Actions groupées
 Trier la banque
 Trier les sacs
 Voir les sacs
@@ -1338,6 +1362,7 @@ Pot %d
 %s gagne %d
 Main %d : la donne correspondait aux nombres scellés
 Main %d : la donne ne correspondait pas aux nombres scellés
+Tu gagnes %d
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
@@ -1364,6 +1389,8 @@ Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 La banque tire jusqu'à 17.
 Tu n'as plus de jetons. La banque te donne une nouvelle pile.
 Ta mise : %d
+Tu perds %d
+Égalité
 ouvre ou ferme le blackjack contre la banque, pour des jetons (jamais pour de l'or) : un gobelin donne les cartes, la banque reste sur tout 17 et le blackjack paie 3 contre 2. Tu joues seul ; tes jetons sont gardés
 Frappe
 Garde
@@ -1716,6 +1743,7 @@ Pêche: cliquez ici pour lancer
 Pas d'appât: %s deux fois pour utiliser %s
 %s pour ranger la canne
 Cliquez ici pour ranger la canne
+%s pour vos prises, vos leurres et le classement de guilde
 Mode pêche: cliquez ici
 %s Mode pêche
 Mode pêche: %s pour lancer la ligne, et encore pour ferrer le poisson quand le bouchon bouge.
@@ -1825,9 +1853,9 @@ Taille
 Combat
 État
 Marques
-Journal de pêche, %s : vous avez appris %s.
-Nouveau dans votre journal de pêche : %s, %s.
-Nouveau dans votre journal de pêche : %s.
+Guide de terrain, %s : vous avez appris %s.
+Nouveau dans votre Guide de terrain : %s, %s.
+Nouveau dans votre Guide de terrain : %s.
 Votre plus gros %s à ce jour : %s (avant : %s).
 Échappés
 Appât %s
@@ -1844,7 +1872,7 @@ Elle danse sur l'eau et le poisson la poursuit, plus vite et en tournant plus t�
 À vous après %d poissons pris (jusqu'ici : %d).
 À vous après %d prises d'affilée dans le jeu, sans qu'aucune ne s'échappe (votre record : %d).
 À vous dès que vous prenez un poisson avec deux étoiles de Taille.
-Un nouveau leurre pour le jeu de pêche : %s. Choisissez-le à la page Attirail de votre journal de pêche.
+Un nouveau leurre pour le jeu de pêche : %s. Choisissez-le sous Attirail, à la page Poissons du Guide de terrain.
 Un curieux : +%d%%
 %s : retour au jeu
 %s : un jeu pendant que le bouchon est à l'eau
@@ -1858,48 +1886,67 @@ Le jeu de pêche est désactivé : /cchud fishgame on
 Le jeu de pêche se joue avec une canne à pêche en main.
 Un jeu pendant que le bouchon est à l'eau
 avec une canne à pêche en main, un petit jeu est proposé sur la barre d’incantation, et un bouton le lance (seul ce bouton est pris, jamais un de ceux de votre pêche) : maintenez une gâchette et votre leurre court le long de la ligne, relâchez et il dérive en arrière ; gardez-le près de l’ombre du poisson. Mieux vous jouez, plus le poids inventé de votre prochaine prise est lourd. Le même bouton le range. Ni votre lancer ni votre prise ne sont touchés
-Journal de pêche sur le bouton du jeu
-avec une canne à pêche en main et sans ligne à l'eau, le bouton du jeu de pêche (Y) ouvre votre journal de pêche, où l'on choisit les leurres ; tant que le bouchon est à l'eau il reste au jeu, comme avant. Aucun autre bouton n'est pris. Désactivé : entre deux lancers ce bouton fait ce qu'il faisait
+Guide de terrain sur le bouton du jeu de pêche
+avec une canne à pêche en main et sans ligne à l'eau, le bouton du jeu de pêche (Y) ouvre le Guide de terrain à la page Poissons, où se trouvent vos prises, vos leurres et le classement de votre guilde ; tant que le bouchon est à l'eau il reste au jeu, comme avant. Aucun autre bouton n'est pris. Désactivé : entre deux lancers ce bouton fait ce qu'il faisait
 avec une canne à pêche en main : lancer le jeu de pêche, ou le ranger et le reprendre
-Poissons
+Tous les poissons
+Vos prises
 Eaux
 Attirail
-Guilde
+Classement de guilde
+pas encore de prix
+En service
+À vous
+Pas encore à vous
 %d pris, %d espèces, %d échappés
 Le plus lourd : %s, %s
-Rien de pris pour l'instant. Emportez une canne au bord de l'eau.
 Comment une prise gagne ses étoiles
 La Taille est le poids comparé à l'habituel pour son espèce. Un poisson curieux pèse plus, alors gardez la jauge pleine.
 Le Combat est la part du temps de la ligne où votre leurre est resté près du poisson.
 L'État, ce sont vos prises d'affilée sans qu'aucune ne s'échappe. Trois d'affilée donnent deux étoiles, six en donnent trois.
 Les Marques sont une affaire de chance. Un poisson curieux améliore les chances.
 Le Combat et l'État se gagnent dans le jeu de pêche. Sans lui, une prise a une étoile dans chacun.
-En service
-À vous. %s le met en service.
-Les leurres sont pour le jeu de pêche, qui est désactivé (/cchud fishgame on).
+Le plus lourd de ta guilde est le tien : %s
+Le plus lourd de ta guilde : %s, %s, à %s
 Pris : %d
 Le plus lourd : %s, à %s
 Première prise : %s
 Vous connaissez ce poisson entièrement, avec trois étoiles dans les quatre.
+Pas encore pris
+Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
+Où
 Pris ici : %d
 Espèces trouvées ici : %d
-À vous
-Pas encore à vous
+À vous. %s le met en service.
+Les leurres sont pour le jeu de pêche, qui est désactivé (/cchud fishgame on).
+Par nom
+Par prix
+%d espèces prises sur %d
+Eaux pêchées : %d
+Leurre en service : %s
+Rien de pris pour l'instant. Emportez une canne au bord de l'eau.
 Utiliser ce leurre
 Rejoindre le classement de ta guilde
-ouvrir ou fermer votre journal de pêche : chaque espèce que vous avez prise, la plus lourde de chacune et ses meilleures étoiles, ce que vous en avez appris, les eaux où vous avez pêché et les leurres du jeu de pêche
+Vos prises, vos leurres et le classement de votre guilde sont à la page Poissons du Guide de terrain. Le Guide de terrain est désactivé : activez-le dans les options du HUD pour les voir.
+Guide de terrain : page Poissons
+ouvrir ou fermer le Guide de terrain à la page Poissons : chaque espèce que vous avez prise, la plus lourde de chacune et ses meilleures étoiles, ce que vous en avez appris, les eaux où vous avez pêché, les leurres du jeu de pêche et le classement de votre guilde
 Le %s le plus lourd dont ta guilde a entendu parler à %s est désormais le tien : %s (celui de %s pesait %s).
 %s a pêché %s, %s : le plus lourd dont ta guilde a entendu parler ici.
 Cette semaine
-%d pêcheurs, %d espèces
+Pêcheurs : %d     Espèces : %d
 Là où tu es
 vous
 Tu n'es dans aucune guilde. Le classement est fait pour les pêcheurs d'une guilde.
 Rejoins-le pour partager tes meilleures prises avec ta guilde et voir les leurs. Seule ta guilde les entend, et rien n'est envoyé avant que tu le rejoignes.
 Rien n'a encore été entendu de ta guilde. Tes meilleures prises vont à ta guilde, et les leurs arrivent ici.
 Entendu de %d pêcheurs de ta guilde. Chaque prise est telle que leur propre HUD l'annonce.
+Classement de guilde : pas rejoint
+Classement de guilde : aucun compagnon n'a encore de prise ici
+Classement de guilde : tu détiens %d records sur %d ici
+Le plus lourd de ta guilde ici : %s, %s
+Le plus lourd de ta guilde ici est le tien : %s
 Le classement de pêche de ta guilde
-rejoint, tes meilleures prises partent discrètement vers ta guilde, et celles de tes compagnons arrivent sur la page Guilde de ton journal de pêche, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
+rejoint, tes meilleures prises partent discrètement vers ta guilde, et celles de tes compagnons arrivent au classement de guilde, à la page Poissons du Guide de terrain, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
 Vol
 atterrissage anticipé
 atterrissage au prochain point de vol
@@ -1957,6 +2004,9 @@ un griffon, un coursier du vent ou une chauve-souris (celui que le maître de vo
 Vols : le temps à l'arrivée
 dans la dernière demi-minute d'un vol, votre personnage dit ce que le rapport du lieu d'arrivée annonce du temps : le temps du jeu lui-même là-bas une fois que vous le survolez, ou sinon tel que l'endroit est d'habitude (chaud et humide à Strangleronce, neige sous les pieds à Dun Morogh). À l'écran avec la narration activée, sinon dans la discussion avec le moment de la journée
 lister les trajets aériens dont la durée est connue
+chaque filet compte de %d%% à %d%%
+les filets volent de %d%% à %d%% aussi vite
+un coup brouille ton lance-filet de %d%% à %d%% aussi longtemps
 portée du filet de %d à %d
 de %d à %d filets à la fois
 de %d à %d vies
@@ -1975,8 +2025,8 @@ Une rafale vous projette vers le bas !
 Bouclier réfléchissant : leurs projectiles leur reviennent pendant %d secondes
 Jaina répond ! Son givre frappe tous les ennemis du ciel
 Thrall répond ! Sa chaîne d'éclairs frappe tous les ennemis du ciel
-Vent arrière : le ciel défile %d %% plus vite (%d %% maintenant)
-Air calme : le ciel défile %d %% moins vite (%d %% maintenant)
+Vent arrière : le ciel un peu plus rapide et plus plein (%d%% maintenant)
+Air calme : le ciel un peu plus lent et plus vide (%d%% maintenant)
 Un archer vous rejoint : ses filets volent avec les vôtres pendant %d secondes
 Un défenseur vous rejoint : il vole devant vous et prend ce qu'on vous lance
 Un soigneur vous rejoint : il rend une vie perdue de temps en temps
@@ -1984,8 +2034,11 @@ Un zeppelin de votre camp : une vie de plus !
 Un zeppelin de votre camp : filets en gerbe pendant %d secondes !
 Manche %d
 %s est amélioré au maximum
+Il te manque %d or de vol épargné pour ça
 Il vous manque %d d'or de vol pour cela
 %s %d : %s
+L'armurier a plus à t'offrir
+Gardées pour chaque vol et payées sur tes économies : tu les trouveras parmi les améliorations
 La nécropole lâche ses chauves-souris
 Al'Akir lâche les vents
 Leur champion vous dispute les chauves-souris du Fléau : attrapez-en plus que lui
@@ -2005,7 +2058,12 @@ Votre allié rentre chez lui
 Votre soigneur vous rend une vie
 Les gobelins lâchent leur bombe !
 La bombe des gobelins fait mouche ! Il perd un quart de sa force
+Naxxramas
+Dans sa tranchée : le stick gauche vous déplace de côté, %s prenez au filet les chauves-souris du Fléau, évitez la peste
+Naxxramas traversée ! +%d
 Le ballon des gobelins ! Gardez leurs filets loin de lui, et il bombardera l'assaillant à venir
+Vent arrière en haut, air calme en bas : prends-en un pour régler l'allure du ciel, ou aucun
+Un passage vers Naxxramas ! Volez dedans pour parcourir sa tranchée
 Vous avez traversé l'embuscade : +%d
 Leur canonnière : %d filets l'abattent, et elle riposte
 Escorté sain et sauf : +%d
@@ -2026,18 +2084,21 @@ Le drake s'enfuit ! +%d
 Réussissez des manches pour monter au classement  ·  abattu : la manche à nouveau, pour %d%% de votre or  ·  %s %s améliorations
 %s %s %d : %s, %d d'or
 %s suivante
+%d or épargné à dépenser
 %d d'or à dépenser
 Facile
 Filets en gerbe
 Bouclier
 Vous %d, leur champion %d
 Ciel %d %%
+Naxxramas, encore %d s
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
 %s revoler la manche %d, améliorations gardées
-%s battre des ailes
+Stick gauche : de côté
 %s filet
 %s haute altitude
+%s battre des ailes
 %s : un jeu en chemin
 votre record : manches réussies %d, %d d'or
 %d d'or de vol à dépenser en améliorations
@@ -2064,6 +2125,12 @@ Rechargement rapide
 tirez plus tôt, et un filet de plus en l'air
 Harnais épais
 une vie de plus à chaque partie
+Filets lestés
+chaque filet compte davantage contre ce qui en encaisse plusieurs
+Canon huilé
+tes filets volent plus vite
+Mains sûres
+un coup brouille ton lance-filet moins longtemps
 pendant un vol : lancer le jeu de vol, ou le mettre en haute altitude et l'en ramener
 le jeu de vol : le classement de toutes les parties, votre or de vol et vos améliorations
 Jeu de vol : le classement de ta guilde
@@ -2116,7 +2183,6 @@ Vendu par : %s
 %s : non appris sur ce personnage
 Demande %s %d (le vôtre : %d)
 d'habitude %s
-pas encore de prix
 Vendre : %d sous la main, environ %s
 Récolter : %s pièce
 Fabriquer : %s de plus que ses matériaux
@@ -2186,7 +2252,6 @@ Affiché : %s
 tout
 vaincues par vous
 pas encore combattues
-Par nom
 Par nombre de victoires
 Lire
 Aucune créature rencontrée pour l'instant. Chacune que vous voyez est notée ici, et chacune que vous vainquez vous en apprend plus sur son espèce.
@@ -2212,7 +2277,6 @@ visités par vous
 Par dernière visite
 Connus : %d, dont %d visités par vous
 Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
-Où
 entièrement connue
 partie %d de leur histoire
 désormais connu : %s
@@ -2228,19 +2292,85 @@ Avant : %s
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
 Rien pour l'instant. Chaque créature, lieu et trouvaille que le Guide de terrain consigne s'affichera ici, le plus récent en premier, ainsi que chaque nouvelle chose qu'il apprend à leur sujet.
+Jeu de vol
+Tableau de pêche de la guilde
+ton groupe
+ton raid
+ta guilde
+un chuchotement
+à proximité
+Pas encore joué
+%d gagnées, %d perdues
+Contre des joueurs PNJ ou ton groupe
+Jetons %d, %d mains gagnées sur %d
+Ton record : %d manches
+Records au tableau : %d
+Pas encore de records
+Gagnée
+Perdue
+Égalité
+%d jouées : %d gagnées, %d perdues, %d égalités. Contre le mannequin cible : %d.
+Pas encore joué.
+Cartes de créature obtenues : %d sur %d.
+Cartes de créature obtenues : %d.
+%s contre %s, %d tours
+le mannequin cible
+Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
+Jetons %d (le plus que tu as eu : %d). %d mains gagnées sur %d.
+Contre la maison gobeline, pour des jetons, jamais pour de l'or.
+Pas encore de parties. Le jeu de vol se joue pendant un vol.
+Les tiennes : %d manches, %s
+%s : %d manches, %s
+Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
+%s : %s, %.1f lb
+un poisson
+A l'ouvre. Joue contre le mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
+A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
+A l'ouvre. La maison distribue toujours.
+Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
+Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
+HUD %s, entendu par %s, %s
+Dans ton groupe : aucun HUD entendu
+Dans ton groupe. Son HUD n'a pas été entendu : il ne l'a peut-être pas, ou ses messages ne t'arrivent pas encore.
+Son HUD : version %s.
+Entendu pour la dernière fois %s, par %s.
+Dans ton groupe.
+Joue à : %s.
+Aucun jeu connu pour l'instant.
+Pas entendu depuis un moment : il s'est peut-être déconnecté.
+jeux
+joueurs
+Demander qui est là
+Chaque HUD de ton groupe, de ta guilde et à proximité est invité à répondre
+Qui y joue
+Personne d'entendu pour l'instant.
+A demande à chaque HUD qui peut t'entendre de répondre : ton groupe, ta guilde et les joueurs à proximité. Chaque réponse s'affiche dans le chat, et le joueur rejoint cette liste.
+Un HUD est aussi entendu quand il dit bonjour : quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
+A demande à son HUD de répondre. La réponse s'affiche dans le chat, avec le chemin par lequel elle est revenue.
+La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
+Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
+un groupe et une guilde
+un groupe
+une guilde
+aucun groupe ni guilde
+Jouer
+Demander
+Appeler
+Rien à afficher ici.
 Récent
 Bestiaire
 Faune
 Flore
+Poissons
 Minerai
 Lieux
 Peaux
 Étoffe
 Objets
 Argent
+Jeux
 à la portée de votre compétence
 pris par vous
-Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
 Page
 Clique sur la page pour la tourner, clic droit pour revenir
 Ce que vous avez croisé : %d
@@ -2250,7 +2380,6 @@ Lettre
 Afficher : %s
 Portrait
 Détails
-Par prix
 Activez d'abord la liste de récolte dans les options du HUD.
 Le guide de terrain n'a rien à ce nom.
 Le Guide de terrain se trouve dans le menu du jeu. Il recense poissons, herbes, minerai et peaux, où trouver chacun et ce qui rapporte. Vous pouvez aussi lui donner sa propre touche dans les raccourcis du jeu.
@@ -2326,22 +2455,34 @@ Donjons
 Dans le guide de l'aventurier du jeu
 Vu tomber %d fois
 Pas encore vu tomber
+masquer
+afficher
 à rendre
 encore %d
 À partir du niveau %d
 étape %d sur %d
 1 étape avant
 dedans
+Objet %d
+Le jeu ne signale pas sa mort, il n'est donc jamais coché
+Pas encore vaincu
+Un rare : pas toujours là
+Niveau : %s
+Pas encore marqué sur la carte
+Rien vu tomber pour l'instant
+Butin
+Laisse aussi tomber
+Voir sur la carte
 Celle-ci est déjà faite.
 Prête à rendre
 Dans votre journal de quêtes
 Pas encore prise
+Boss %d : %s
 La suite de quêtes
 Comment l'obtenir
 Terminées : %d
 Après %s
 À rendre à %s
-Voir sur la carte
 Suivre cette quête
 Retirer le repère
 %s est dans le donjon
@@ -2349,7 +2490,6 @@ Quêtes
 Aucune connue pour l'instant. Les quêtes que vous prenez pour ce donjon s'affichent ici.
 Boss
 Rien pour l'instant
-Rien vu tomber pour l'instant
 Tous les donjons
 Pour le niveau %d
 Ce continent
@@ -2821,7 +2961,6 @@ Confirmer : %s
 Combien
 Type d'opération
 Échange de %s : choisissez le type d'opération et la quantité, puis confirmez.
-Jouer
 Maisons
 Exercer le put
 Clôturer la leçon
@@ -3222,6 +3361,7 @@ Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le t
 %d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.
 Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.
 L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.
+Chaque prise va dans mon Guide de terrain, avec son poids et ses étoiles. %s l'ouvre entre deux lancers.
 Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.
 J'ai pris tous les poissons de cette eau. Ailleurs, alors.
 Rien de pris encore. Le premier poisson de chaque eau va ici.

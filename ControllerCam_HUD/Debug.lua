@@ -688,6 +688,7 @@ D.SECTIONS = {
     { "cooldown callouts", function() return ns.Numbers and ns.Numbers.Soon and ns.Numbers.Soon.Describe() or {} end },
     { "stacks at full", function() return ns.Stacks and ns.Stacks.Describe() or {} end },
     { "cast bar", function() return ns.CastBar and ns.CastBar.Describe and ns.CastBar.Describe() or {} end },
+    { "execute", function() return ns.ExecuteSays and ns.ExecuteSays() or {} end },
     { "campfire", function() return ns.Campfire and ns.Campfire.Describe() or {} end },
     { "stepped aside", function()                -- handlers that kept failing and were set aside for a while (Core.lua)
         local out = {}
