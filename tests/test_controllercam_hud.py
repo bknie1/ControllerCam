@@ -45030,6 +45030,27 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(kind, "deck")
         self.assertIn("Deck:", plain(W.frame.label.text))
         self.assertIn("Your deck", plain(W.frame.tabs.text))
+        # Embers are said where the player meets them: what they are for, how far the next card is, what a match
+        # gives (the rules' own numbers), and beside the count; the other tab does not carry it
+        said = plain(W.frame.status.text)
+        left = D.NextCard("PALADIN")[0]
+        self.assertIn("Embers unlock your class cards, one after another. Next one in %d." % left, said)
+        self.assertIn("Finish a match to earn them: Target Dummy 1, won 2; a player 2, won 3; first win of the day +2; "
+                      "none if you give up.", said)
+        self.assertIn("Embers %d, next class card in %d" % (D.Embers(), left), plain(W.frame.more.text))
+        self.assertTrue(self.press(e, "PADLSHOULDER"))
+        self.assertNotIn("Embers unlock", plain(W.frame.status.text))
+        self.assertTrue(self.press(e, "PADRSHOULDER"))
+        # under a match's result the line about what a match gives is left out (the result says what it gave),
+        # and the words are made smaller rather than run into the line over the row
+        W.result = "Ghostlight wins the match.\n+4 Embers, next class card in 2"
+        W.Refresh(W)
+        said = plain(W.frame.status.text)
+        self.assertIn("next class card in 2", said)
+        self.assertIn("Embers unlock your class cards", said)
+        self.assertNotIn("Finish a match to earn them", said)
+        W.result = None
+        W.Refresh(W)
         keys = [item.key for item in row.values()]
         D.pick = keys.index("holywrath") + 1
         W.Refresh(W)
@@ -45155,6 +45176,43 @@ class CardDuel(unittest.TestCase):
                 self.assertTrue(self.press(e, "PAD1"))
                 return key
         return None
+
+    def test_between_matches_the_words_end_over_the_row_however_many_there_are(self):
+        """The deck tab between matches says the table, what Embers are and how they are earned; after a match the
+        result stands over that. On a 1024 x 576 screen at the HUD's 1.5 text size that is many lines: they are
+        made smaller a step at a time, and never run into the line over the row."""
+        import sys
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import layout
+        for screen, text in (((1366, 768), 1), ((1024, 576), 1.5)):
+            e = layout.new_env(screen=screen, game_frames=[], modules=["ControllerCam_HUD_Cards"],
+                               db="{ v = 9, textScale = %s }" % text)
+            e.mock.units.player["class"] = "SHAMAN"
+            e.cmd("tinderbox")
+            W, U = e.ns.DuelWindow, e.ns.TableUI
+            F = W.frame
+            self.assertTrue(self.press(e, "PADRSHOULDER"))
+
+            def rect(x):
+                r = e.lay.rect(x)
+                r = r[0] if isinstance(r, tuple) else r
+                return (r[1], r[2], r[3], r[4])                               # left, bottom, right, top
+
+            sizes = []
+            for result in (None, "Ghostlight wins the match.\n+4 Embers, next class card in 2",
+                           "Ghostlight wins the match.\n+4 Embers, next class card in 2  New card: Flash of Light, "
+                           "Devotion Aura, Blessing of Might"):
+                W.result = result
+                W.Refresh(W)
+                U.Settle(F)
+                self.assertIn("Embers unlock your class cards", plain(F.status.text))
+                self.assertGreaterEqual(rect(F.status)[1], rect(F.more)[3], (screen, text, result))
+                self.assertGreaterEqual(rect(F.status)[1], rect(F.label)[3], (screen, text, result))
+                sizes.append(F.status.baseSize)
+            self.assertEqual(sizes[0], U.TEXT.label)                          # (as large as fits: the first, whole)
+            self.assertEqual(e.errors(), [])
 
     def test_the_battle_layout_keeps_its_parts_apart_on_two_screens_at_two_text_sizes(self):
         """The window over the whole screen, on a 1366 x 768 screen at the small text size and on a 1024 x 576 one

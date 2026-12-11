@@ -1739,6 +1739,12 @@ A trap, face down
 block fades (%d)
 poison -%d
 four totems: +%d energy
+Embers unlock your class cards, one after another.
+Next one in %d.
+Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.
++%d Embers
+next class card in %d
+New card: %s
 Join a party to play a friend.
 Press %s to play the Target Dummy.
 %s to open one.
@@ -1754,8 +1760,6 @@ End turn: you take %d
 The match ends even.
 %s wins: %s gave up.
 %s wins the match.
-+%d Embers
-New card: %s
 Practice
 %s's table
 match %d, turn %d
@@ -1773,7 +1777,6 @@ In deck x%d
 In deck
 In draft
 Embers %d
-next card in %d
 Continue
 Pick a card
 open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
