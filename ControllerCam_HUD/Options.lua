@@ -244,7 +244,7 @@ local LAYOUT = {
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame", "fishJournalKey", "guildFish" },
-        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideChord", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },

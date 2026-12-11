@@ -2160,6 +2160,49 @@ Gioca
 Chiedi
 Chiama
 Niente da mostrare qui.
+La guida da campo
+%s + %s la apre
+Tieni premuto %s e premi %s per aprirla o chiuderla. Entrambi i tasti restano del gioco: premuti da soli fanno quello che hanno sempre fatto.
+Anche il pulsante della guida da campo sulla barra del controller e quello sotto il menu del gioco la aprono.
+LB e RB scorrono le pagine, la croce direzionale sale e scende nell'elenco. B la chiude.
+Si riempie mentre giochi: le creature che combatti, i luoghi che percorri, ciò che raccogli e quanto rende.
+%s le ordina e sposta ciò che indichi
+Con le borse aperte, %s le ordina. Le borse del gioco restano come sono; l'HUD aggiunge solo il tasto.
+Da un mercante, in banca, in uno scambio o alla cassetta postale, %s sposta l'oggetto che indichi. Basta una pressione, senza menu per venderlo o depositarlo.
+Tieni premuto %s su un oggetto per provarlo, contrassegnarlo, vederne i dettagli o distruggerlo.
+Fuori da quelle finestre %s torna al gioco.
+Mercanti e Vendita furba
+Vende ciò che un mercante paga meglio
+Vendita furba sta accanto alle schede del mercante. Elenca ciò che venderebbe e aspetta il tuo sì, così niente va via per sbaglio.
+Dopo che hai dato un'occhiata alla casa d'aste, tiene ciò che lì si vende meglio e ciò che serve ancora alle tue professioni.
+Ciò che contrassegni da tenere non viene mai venduto.
+Dialogo delle missioni
+Parlare con qualcuno diventa una scena
+Tu e il PNG siete uno di fronte all'altro, con le sue parole, la richiesta della missione e le ricompense in una sola schermata.
+La levetta destra scorre i testi lunghi. La finestra del gioco funziona sotto, quindi il controller fa lì quello che fa sempre.
+All'inizio è spento perché è ancora nuovo. Attivalo nelle opzioni dell'HUD.
+Spedizioni sulla mappa
+%s sulla mappa del mondo
+Apri la mappa del mondo e premi %s: le spedizioni della zona che guardi, ognuna con la sua mappa e i suoi boss.
+%s di nuovo, o B, la chiude, e la mappa del gioco torna com'era.
+Dentro una spedizione, la mappa del mondo si apre sulla sua mappa, al piano in cui eri.
+Pescare con un tasto
+Con una canna in mano, interagire lancia
+Con una canna da pesca in mano, il tuo tasto di interazione lancia. Quando il galleggiante si muove, lo stesso tasto aggancia il pesce.
+Premilo due volte in fretta per mettere l'esca sulla canna.
+B ripone la canna e ti restituisce le armi.
+Non agisce mai in combattimento, e /cchud fish lo mette in pausa quando vuoi il tasto per te.
+Opzioni e moduli
+Opzioni > AddOns > ControllerCam > HUD
+Ogni parte dell'HUD ha lì il suo interruttore. Una parte che spegni non viene caricata dopo il prossimo ricaricamento, quindi non costa nulla.
+Dove il gioco ha una sua impostazione, l'HUD usa quella, così i menu del gioco e quelli dell'HUD sono sempre d'accordo.
+L'ingranaggio in cima alla guida da campo le apre, e così anche /cchud config.
+(spento)
+Spento nelle tue opzioni.
+Cosa aggiunge l'HUD al controller, e perché. Questa pagina resta nella guida da campo, come ultima scheda.
+Select + Start apre la guida da campo
+tieni premuto il tasto indietro (Select) e premi Start, o premili insieme, per aprire o chiudere la guida da campo. I due tasti sono solo osservati, mai presi: premuto da solo, ognuno fa quello che il gioco gli fa fare
+apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché
 Novità
 Bestiario
 Fauna
@@ -2172,8 +2215,10 @@ Stoffa
 Oggetti
 Denaro
 Giochi
+Basi
 alla portata della tua abilità
 raccolto da te
+Opzioni
 Pagina
 Fai clic sulla pagina per voltarla, clic destro per tornare indietro
 Ciò che hai incontrato: %d

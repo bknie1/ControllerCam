@@ -2160,6 +2160,49 @@ Play
 Ask
 Ping
 Nothing to show here.
+The Field Guide
+%s + %s opens it
+Hold %s and press %s to open or close it. Both buttons stay the game's, so pressed alone they do what they always did.
+The Field Guide button on your gamepad bar and the one under the game's menu open it too.
+LB and RB go along the pages, the d-pad up and down the list. B closes it.
+It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays.
+%s sorts them and moves what you point at
+With your bags open, %s sorts them. The game's own bags stay as they are; the HUD only adds the button.
+At a vendor, the bank, a trade or the mailbox, %s moves the item you point at. One press, so you need no menu to sell or bank it.
+Hold %s on an item to try it on, mark it, see its details or destroy it.
+Outside those windows %s is the game's again.
+Vendors and Smart sell
+Sells what a vendor pays best for
+Smart sell stands beside the vendor's tabs. It lists what it would sell and waits for your yes, so nothing goes by mistake.
+Once you have looked at the auction house, it keeps what sells better there and what your professions still need.
+What you mark to keep is never sold.
+Quest talk
+Talking to someone becomes a scene
+You and the NPC face each other, with their words, what the quest asks and its rewards on one screen.
+The right stick scrolls long words. The game's own window works underneath, so the controller does what it always does there.
+It is off at first because it is still new. Switch it on in the HUD's options.
+Dungeons on the map
+%s on the world map
+Open the world map and press %s: the dungeons of the zone you look at, each with its map and bosses.
+%s again, or B, closes it, and the game's map is as it was.
+Inside a dungeon, the world map opens on its map, at the floor you were on.
+Fishing with one button
+With a pole in your hands, interact casts
+With a fishing pole in your hands, your interact button casts. When the float bobs, the same button hooks the fish.
+Press it twice quickly to put bait on the pole.
+B puts the pole away and gives you back your weapons.
+It never acts in a fight, and /cchud fish pauses it when you want the button to yourself.
+Options and modules
+Options > AddOns > ControllerCam > HUD
+Every part of the HUD has a switch there. A part you switch off is not loaded after the next reload, so it costs nothing.
+Where the game has a setting of its own, the HUD uses that one, so the game's menus and the HUD's always agree.
+The gear at the top of the Field Guide opens them, and so does /cchud config.
+(off)
+Switched off in your options.
+What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab.
+Select + Start opens the Field Guide
+hold the back button (Select) and press Start, or press both together, to open or close the Field Guide. The two buttons are only watched, never taken: pressed alone, each does what the game has it do
+open the Field Guide at its Basics page: what the HUD adds to the controller, and why
 Recent
 Bestiary
 Fauna
@@ -2172,8 +2215,10 @@ Cloth
 Items
 Money
 Games
+Basics
 within your skill
 taken by you
+Options
 Page
 Click the page to turn it, right-click to go back
 What you have come across: %d
