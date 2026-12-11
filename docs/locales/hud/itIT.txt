@@ -77,7 +77,7 @@ i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
 Gioco di volo: suoni
-i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
+i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
 Giochi di carte
 poker (Texas Hold'em), blackjack e il duello di carte, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud duel (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e al duello contro il manichino da addestramento; oppure apri un tavolo di poker o di duello per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
 Mappe delle spedizioni
@@ -1768,24 +1768,60 @@ Abbattuto! La caduta costa %d oro
 Abbattuto!
 Anche i %d oro del round non messi al sicuro sono persi
 Urto! Vite rimaste: %d
+Speronato! Vite rimaste: %d
 Preso nella rete! Vite rimaste: %d
+Appestato! Vite rimaste: %d
+Colpito da un fulmine! Vite rimaste: %d
 Bruciacchiato! Vite rimaste: %d
+Una raffica ti scaglia in alto!
+Una raffica ti scaglia in basso!
+Scudo riflettente: ciò che lanciano torna indietro contro di loro per %d secondi
+Jaina risponde! Il suo gelo colpisce ogni nemico nel cielo
+Thrall risponde! La sua catena di fulmini colpisce ogni nemico nel cielo
+Vento in coda: il cielo scorre più veloce del %d%% (ora al %d%%)
+Aria ferma: il cielo scorre più lento del %d%% (ora al %d%%)
+Un arciere si unisce a te: le sue reti volano con le tue per %d secondi
+Un difensore si unisce a te: vola davanti a te e prende ciò che ti lanciano
+Un guaritore si unisce a te: ogni tanto ti ridà una vita persa
 Uno zeppelin della tua fazione: una vita in più!
 Uno zeppelin della tua fazione: reti a ventaglio per %d secondi!
 Round %d
 %s è al massimo
 Ti servono altri %d oro di volo
 %s %d: %s
+La necropoli libera i suoi pipistrelli
+Al'Akir libera i venti
+Il loro campione ti sfida per i pipistrelli del Flagello: catturane più di lui
+Un'imboscata! I cavalieri ti caricano: catturali o togliti di mezzo
 Uno zeppelin della tua fazione: tieni lontane le loro reti!
 Il loro zeppelin: abbattilo con la rete prima che prenda te!
+Una necropoli del Flagello! Schiva la sua pestilenza e i suoi pipistrelli, e abbattila con le reti
+Al'Akir, signore dei venti! Le sue raffiche ti sballottano; il suo fulmine colpisce dove lampeggia
 Un draco! Schiva il suo fuoco e colpiscilo con la rete per scacciarlo
 Round %d superato: %d oro messi al sicuro
 Oltre il tuo record: round superati %d
 Il draco vola via
+Batti il loro campione, %d a %d: +%d
+Pareggio con il loro campione, %d a testa: +%d
+Vince il loro campione, %d a %d
+Il tuo alleato torna a casa
+Il tuo guaritore ti ridà una vita
+I goblin sganciano la bomba!
+La bomba dei goblin colpisce! Perde un quarto della sua forza
+Il pallone dei goblin! Tieni lontane le loro reti e bombarderà l'assalitore in arrivo
+Hai superato l'imboscata: +%d
+La loro cannoniera: %d reti la abbattono, e risponde al fuoco
 Scortato sano e salvo: +%d
 Ce l'ha fatta, ma impigliato
+La necropoli si allontana alla deriva
+La tempesta passa
 Il loro zeppelin si allontana
+Il pallone dei goblin è caduto: niente bomba stavolta
+Una rete sul pallone dei goblin: ancora %d e cade
 Una rete sullo zeppelin della tua fazione
+La loro cannoniera è abbattuta! +%d
+La necropoli cade! +%d
+Al'Akir è respinto! +%d
 Il loro zeppelin è a terra! +%d
 Il draco fugge! +%d
 %s battere le ali  ·  schiva cime degli alberi, reti, fuoco e zeppelin: quelli della tua fazione sono amici
@@ -1796,6 +1832,9 @@ Supera i round per salire in classifica  ·  se ti abbattono: di nuovo il round,
 %d oro da spendere
 Facile
 Reti a ventaglio
+Scudo
+Tu %d, il loro campione %d
+Cielo %d%%
 %d oro di volo
 Abbattuto al round %d con %d oro di volo
 %s vola di nuovo il round %d, potenziamenti tenuti

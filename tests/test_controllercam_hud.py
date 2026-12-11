@@ -6,6 +6,7 @@ They run the real addon Lua files inside a Lua 5.1 interpreter against a mock of
     pip install lupa
     python tests/test_controllercam_hud.py
 """
+import math
 import os
 import random
 import re
@@ -217,14 +218,15 @@ class Files(unittest.TestCase):
 
     def test_textures_are_valid_tga(self):
         names = sorted(os.listdir(os.path.join(HUD, "Media")))
-        self.assertEqual(names, ["arrow_down.tga", "arrow_up.tga", "bar.tga", "bobber.tga", "bolt.tga", "cloud.tga", "crystal.tga", "disc.tga", "dragon.tga", "fish.tga", "flame.tga",
-                                 "flightwing.tga", "flower.tga", "ghost.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
-                                 "mark.tga", "mask.tga", "net.tga", "netgun.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
+        self.assertEqual(names, ["arrow_down.tga", "arrow_up.tga", "balloon.tga", "bar.tga", "bobber.tga", "bolt.tga", "bomb.tga", "cloud.tga", "crystal.tga", "disc.tga", "dragon.tga", "fish.tga", "flame.tga",
+                                 "flower.tga", "ghost.tga", "gust.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
+                                 "mark.tga", "mask.tga", "necropolis.tga", "net.tga", "netgun.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
                                  "pad_ps_square.tga", "pad_ps_triangle.tga", "pad_steam_a.tga", "pad_steam_b.tga",
                                  "pad_steam_x.tga", "pad_steam_y.tga", "pad_xbox_a.tga", "pad_xbox_b.tga",
-                                 "pad_xbox_x.tga", "pad_xbox_y.tga", "pick.tga", "quest.tga", "ring.tga", "roots.tga",
+                                 "pad_xbox_x.tga", "pad_xbox_y.tga", "pennant.tga", "pick.tga", "quest.tga", "ring.tga", "roots.tga",
                                  "runes.tga", "skull.tga", "soft.tga", "spark.tga", "threat.tga", "treetop.tga",
-                                 "vine.tga", "vines.tga", "wing.tga", "zeppelin.tga", "zeppelin_alliance.tga",
+                                 "vine.tga", "vines.tga", "windling.tga", "windlord.tga", "wing.tga",
+                                 "wing_bat.tga", "wing_gryphon.tga", "wing_windrider.tga", "zeppelin.tga", "zeppelin_alliance.tga",
                                  "zeppelin_horde.tga"])
         for n in names:
             data = open(os.path.join(HUD, "Media", n), "rb").read()
@@ -24460,7 +24462,7 @@ class FlightGame(unittest.TestCase):
         self.assertGreater(G.Hard(G), hard)                                  # each round a little harder
         G.roundNo = 50
         self.assertEqual(G.Hard(G), G.HARDEST)
-        G.roundNo = 5                                                        # the second raid: tougher, and weaving
+        G.roundNo = 2 + len(G.EVENTS)                                        # the second raid: tougher, and weaving
         G.phase = "open"
         G.BeginEvent(G)
         self.assertEqual(G.phase, "boss")
@@ -24470,7 +24472,7 @@ class FlightGame(unittest.TestCase):
         e.mock.landFlight("Booty Bay")                                       # landed mid-round: not your doing,
         self.assertEqual(G.Savings(), 17 - 5)                                # the round's gold is kept,
         self.assertEqual(G.bonus, 3)                                         # as bonus gold, not on the board
-        self.assertEqual((e.db.flightGameBoard[1].rounds, e.db.flightGameBoard[1].score), (4, 9))
+        self.assertEqual((e.db.flightGameBoard[1].rounds, e.db.flightGameBoard[1].score), (1 + len(G.EVENTS), 9))
         self.assertEqual(e.errors(), [])
 
     def test_their_zeppelin_throws_straight_curving_in_a_fan_and_weaving(self):
@@ -24518,8 +24520,8 @@ class FlightGame(unittest.TestCase):
         e = self.env()
         G = e.ns.FlightGame
         self.play(e)
-        G.roundNo = 3
-        G.BeginEvent(G)                                                      # the third round: a drake
+        G.roundNo = 4
+        G.BeginEvent(G)                                                      # the fourth round: a drake
         d = G.drake
         self.assertEqual(G.phase, "drake")
         self.assertIn("A drake", plain(G.word))
@@ -24569,7 +24571,7 @@ class FlightGame(unittest.TestCase):
             G.Step(G, 0.1)
             if G.phase == "open":
                 break
-        self.assertEqual((G.phase, G.roundNo), ("open", 4))                  # and the round is cleared
+        self.assertEqual((G.phase, G.roundNo), ("open", 5))                  # and the round is cleared
         self.assertEqual(e.errors(), [])
 
     def test_your_sides_zeppelin_crosses_keep_their_nets_off_it(self):
@@ -24684,11 +24686,12 @@ class FlightGame(unittest.TestCase):
         G = e.ns.FlightGame
         self.play(e)
         f = G.frame
-        self.assertTrue(os.path.isfile(os.path.join(HUD, "Media", "flightwing.tga")))   # our own drawings
+        for wing in ("wing_gryphon", "wing_windrider", "wing_bat"):          # our own drawings: each mount's wing
+            self.assertTrue(os.path.isfile(os.path.join(HUD, "Media", wing + ".tga")))
         self.assertTrue(os.path.isfile(os.path.join(HUD, "Media", "netgun.tga")))
         e.update(0.1)
         self.assertTrue(f.wingNear.shown and f.wingFar.shown and f.gun.shown)
-        self.assertEqual(f.wingNear.texture, G.ART.wing)
+        self.assertEqual(f.wingNear.texture, G.WINGS.gryphon)
         glide = G.WingLift(G, False, False)
         self.assertAlmostEqual(glide, G.GLIDE, delta=G.GLIDE_ROCK + 0.001)  # gliding: wings out, rocking a little
         self.press(e, "PAD1")                                                # a flap: one stroke of the wings,
@@ -24774,6 +24777,498 @@ class FlightGame(unittest.TestCase):
         self.land(e, G, 1, 4)
         self.assertEqual(len(played()), n)                                   # off: none of them
         self.assertEqual(e.errors(), [])
+
+    SOUND_MOCK = """PLAYED = {}
+        SOUNDKIT = { LOOT_WINDOW_COIN_SOUND = 120, ZZ_SOME_TRAP_CLOSE = 7001, AA_TRAP_SNAP = 7000 }
+        PlaySound = function(kit, channel) PLAYED[#PLAYED + 1] = kit; return true end"""
+
+    def test_their_gunships_take_a_few_nets_pay_more_and_throw_back(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        e.lua.execute(self.SOUND_MOCK)
+        played = lambda: list(e.lua.eval("PLAYED").values())
+        self.play(e)
+        seq = [0.4, 0.5, 0.5, 0.5, 0.9, 0.1, 0.3, 0.5, 0.5]
+        G.random = lambda: seq.pop(0) if seq else 0.5
+        G.Spawn(G)                                                           # the Alliance's zeppelin, drifting by:
+        z = G.things[1]
+        self.assertEqual((z.side, z.gun, z.hp), ("Alliance", "lob", 4))     # a gunship, four nets, curving throws
+        G.random = lambda: 0.5
+        z.x, z.y, z.base, z.shot = 220, 100, 100, 0.01
+        G.y = 30
+        G.Step(G, 0.02)
+        self.assertEqual(len(G.foes), 1)                                     # it throws back,
+        self.assertNotEqual(G.foes[1].ay, 0)                                 # its own way (curving)
+        self.assertIn("4 nets bring it down", plain(G.word))
+        G.foes = e.lua.table()
+        e.update(0.05)
+        self.assertTrue(G.thingPennant[1].shown)                             # its pennant says how
+        gold = G.gold
+        for n in range(4):
+            G.nets = e.lua.table_from([e.lua.table(x=z.x - 2, y=z.y, spin=0)])
+            G.Step(G, 0.01)
+            if n < 3:
+                self.assertEqual(played()[-1], 7000)                         # a hit that does not bring it down: a
+                self.assertEqual(z.hp, 3 - n)                                # trap shutting (the game's own, found
+        self.assertTrue(z.down)                                              # by name)
+        self.assertEqual(played()[-1], 120)                                  # down: coins,
+        self.assertEqual(G.gold, gold + G.GUN_BONUS)                         # worth more than a rider
+        self.assertIn("gunship is down", plain(G.word))
+        z.bumped = False
+        z.y = G.y
+        lives = G.lives
+        G.Step(G, 0.01)
+        self.assertEqual(G.lives, lives)                                     # going down, it bumps no one
+        for _ in range(100):
+            G.Step(G, 0.1)
+        self.assertEqual(len([t for t in G.things.values() if t.gun]), 0)   # and it sinks out of the lane
+        self.assertEqual(e.errors(), [])
+
+    def test_the_scourge_on_bats_and_wind_elementals_that_throw_you_about(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        e.lua.execute(self.SOUND_MOCK)
+        played = lambda: list(e.lua.eval("PLAYED").values())
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextPickup = 9999, 9999, 9999
+        r = G.NewRider(G, "scourge", 1)
+        self.assertEqual((r.race, r.mount, r.swoop), ("Scourge", "bat", 12))
+        r.x, r.shooter = G.MountX(G) + 100 + r.speed * G.WINDUP, True
+        G.riders = e.lua.table_from([r])
+        G.Step(G, 0.01)
+        e.update(0.05, 0.05)
+        self.assertEqual(G.riderTex[1].face.texture, e.ns.media.skull)      # a skull, not a people's face
+        self.assertTrue(G.riderTex[1].wing.texture.endswith("wing_bat"))     # on a bat's wing
+        e.update(G.WINDUP, 0.05)
+        self.assertEqual(G.foes[1].kind, "orb")                              # it throws plague
+        G.riders = e.lua.table()
+        G.grace = 0
+        f = G.foes[1]
+        f.x, f.y, f.cy, f.vy, f.ay, f.amp = G.MountX(G), G.y, G.y, 0, 0, 0   # (on its way, it weaves)
+        lives = G.lives
+        G.Step(G, 0.001)
+        self.assertEqual(G.lives, lives - 1)                                 # a plague orb costs a life
+        self.assertIn("Plagued", plain(G.word))
+        w = G.NewRider(G, "wind", 1)
+        self.assertEqual(w.hp, G.WINDLING_HP)
+        w.x, w.y, w.base = 200, 70, 70
+        G.riders = e.lua.table_from([w])
+        G.nets = e.lua.table_from([e.lua.table(x=199, y=70, spin=0)])
+        G.Step(G, 0.001)
+        self.assertEqual((w.hp, bool(w.down)), (1, False))                   # two nets for a wind elemental:
+        self.assertEqual(played()[-1], 7000)                                 # the first, a trap shutting
+        G.nets = e.lua.table_from([e.lua.table(x=w.x - 1, y=w.y, spin=0)])
+        G.Step(G, 0.001)
+        self.assertTrue(w.down)                                              # the second blows it apart
+        self.assertEqual(played()[-1], 120)
+        e.update(0.1)
+        self.assertTrue(G.riderTex[1].wind.shown)
+        G.Step(G, 0.7)
+        self.assertEqual(len(G.riders), 0)
+        G.grace, G.vy, G.y = 0, 0, 70                                        # its gust: no life lost,
+        lives = G.lives
+        G.foes = e.lua.table_from([e.lua.table(x=G.MountX(G) + 1, y=G.y - 4, vy=0, spin=0, kind="gust")])
+        G.Step(G, 0.001)
+        self.assertEqual(G.lives, lives)
+        self.assertGreater(G.vy, 100)                                        # but you are thrown up (struck below)
+        G.foes = e.lua.table_from([e.lua.table(x=G.MountX(G) + 1, y=G.y + 4, vy=0, spin=0, kind="gust")])
+        G.Step(G, 0.001)
+        self.assertLess(G.vy, -100)                                          # or down
+        G.roundNo, G.riders = G.WINDLINGS_FROM, e.lua.table()               # from the fifth round they come by
+        G.random = lambda: 0.1
+        G.nextRider = 0
+        G.Step(G, 0.01)
+        self.assertEqual(G.riders[1].kind, "wind")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_necropolis_and_the_lord_of_the_winds(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        e.lua.execute(self.SOUND_MOCK)
+        played = lambda: list(e.lua.eval("PLAYED").values())
+        self.play(e)
+        self.assertEqual(list(G.EVENTS.values())[5:], ["necropolis", "windlord"])   # the sixth and seventh rounds
+        G.roundNo = 6
+        G.BeginEvent(G)
+        b = G.boss
+        self.assertEqual((b.kind, G.phase, b.hp), ("necropolis", "boss", G.NECRO_HP))
+        self.assertIn("necropolis", plain(G.word))
+        b.x, b.shot = G.W - 64, 0.01
+        G.Step(G, 0.02)
+        self.assertEqual([f.kind for f in G.foes.values()], ["orb", "orb", "orb"])   # plague, in a fan
+        G.foes = e.lua.table()
+        b.shot, b.turn = 0.01, 2
+        G.Step(G, 0.02)
+        self.assertEqual([r.kind for r in G.riders.values()], ["scourge", "scourge"])   # then out come its bats
+        e.update(0.05)
+        self.assertTrue(G.lordTex.shown)
+        self.assertTrue(G.lordTex.texture.endswith("necropolis"))
+        self.assertFalse(G.bossTex.shown)
+        G.riders, G.foes = e.lua.table(), e.lua.table()
+        gold = G.gold
+        b.shot = 99
+        for _ in range(b.hp):
+            G.nets = e.lua.table_from([e.lua.table(x=b.x, y=b.y, spin=0)])
+            G.Step(G, 0.001)
+        self.assertTrue(b.down)
+        self.assertEqual(G.gold, gold + G.NECRO_BONUS)
+        self.assertEqual(played()[-2:], [7000, 120])                         # each net a trap, the last coins
+        for _ in range(200):
+            G.Step(G, 0.1)
+            if G.phase == "open":
+                break
+        self.assertEqual((G.phase, G.roundNo), ("open", 7))
+        G.BeginEvent(G)
+        b = G.boss
+        self.assertEqual(b.kind, "windlord")
+        self.assertIn("Al'Akir", plain(G.word))
+        b.x, b.shot = G.W - 64, 0.01
+        G.Step(G, 0.02)
+        self.assertEqual([f.kind for f in G.foes.values()], ["gust"] * 3)   # gusts,
+        G.foes = e.lua.table()
+        G.grace, G.y, G.vy = 0, 60, 0
+        b.shot = 0.01
+        G.Step(G, 0.02)
+        self.assertEqual(len(G.bolts), 2)                                    # lightning: where you are, and away
+        self.assertAlmostEqual(G.bolts[1].y, 60, delta=2)
+        e.update(0.05)
+        self.assertTrue(G.boltWarn[1].shown)                                 # it flashes first,
+        self.assertFalse(G.boltTex[1].shown)
+        lives = G.lives
+        b.shot = 99
+        e.lua.execute("C_GamePad = nil")
+        for _ in range(int(G.BOLT_WARN / 0.05) + 2):
+            G.y, G.vy = 60, 0
+            G.Step(G, 0.05)
+        self.assertEqual(G.lives, lives - 1)                                 # then strikes where it flashed
+        e.update(0.01, 0.01)
+        b.shot, G.bolts = 0.01, e.lua.table()
+        G.Step(G, 0.02)
+        self.assertEqual([r.kind for r in G.riders.values()], ["wind", "wind"])   # and sends out the winds
+        G.riders = e.lua.table()
+        gold = G.gold
+        b.shot = 99
+        for _ in range(b.hp):
+            G.nets = e.lua.table_from([e.lua.table(x=b.x, y=b.y + b.h * 0.15, spin=0)])
+            G.Step(G, 0.001)
+        self.assertTrue(b.down)
+        self.assertEqual(G.gold, gold + G.LORD_BONUS)
+        self.assertIn("Al'Akir is driven off", plain(G.word))
+        for _ in range(30):
+            G.Step(G, 0.1)
+        self.assertEqual((G.phase, G.roundNo), ("open", 8))
+        self.assertEqual(e.errors(), [])
+
+    def test_power_ups_a_reflecting_shield_and_the_skys_pace(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextThing = 9999, 9999, 9999
+        G.y, G.vy = 70, 0
+        e.lua.execute("C_GamePad = nil")
+        G.pickups = e.lua.table_from([e.lua.table(kind="shield", x=G.MountX(G) + 2, y=G.y, phase=0)])
+        G.Step(G, 0.001)
+        self.assertEqual(len(G.pickups), 0)                                  # flown into: taken
+        self.assertEqual(G.shield, G.SHIELD_TIME)
+        self.assertIn("Reflecting shield", plain(G.word))
+        e.update(0.02, 0.02)
+        self.assertTrue(G.frame.shield.shown)
+        lives = G.lives
+        G.nets = e.lua.table()
+        G.foes = e.lua.table_from([e.lua.table(x=G.MountX(G) + 1, y=G.y, vy=0, spin=0)])
+        G.Step(G, 0.001)
+        self.assertEqual((G.lives, len(G.foes), len(G.nets)), (lives, 0, 1))   # their net flies back as yours
+        G.Step(G, G.SHIELD_TIME)
+        self.assertEqual(G.shield, 0)                                        # (for so long)
+        G.Take(G, "fast")
+        self.assertAlmostEqual(G.pace, 1.1)                                  # a tailwind: a step faster
+        self.assertIn("Tailwind", plain(G.word))
+        self.assertIn("110%", plain(G.word))
+        tree = e.lua.table(kind="tree", x=250, top=20, w=12)
+        G.things = e.lua.table_from([tree])
+        G.nextThing = 5
+        G.Step(G, 1)
+        self.assertAlmostEqual(tree.x, 250 - G.SPEED * 1.1)                 # the sky goes by faster,
+        self.assertAlmostEqual(G.nextThing, 4)                               # what comes next comes no sooner
+        G.Take(G, "slow")
+        G.Take(G, "slow")
+        self.assertAlmostEqual(G.pace, 0.9)                                  # still air: steps slower
+        self.assertIn("Still air", plain(G.word))
+        G.Step(G, 1)
+        self.assertAlmostEqual(tree.x, 250 - G.SPEED * (1.1 + 0.9))
+        e.update(0.02, 0.02)
+        self.assertIn("Sky 90%", plain(G.frame.roundText.text))
+        G.Step(G, 60)
+        self.assertAlmostEqual(G.pace, 0.9)                                  # for the rest of the run
+        for _ in range(10):
+            G.Take(G, "slow")
+        self.assertAlmostEqual(G.pace, G.PACE_MIN)                           # (as slow as it goes)
+        G.lives = 1
+        G.Hurt(G, "net")                                                     # shot down: the pace is kept
+        G.Again(G) if G.clock - G.downAt >= G.DOWN_WAIT else None
+        self.assertAlmostEqual(G.pace, G.PACE_MIN)
+        G.phase = "open"
+        G.pickups = e.lua.table()
+        seq = [0.99, 0.99]                                                   # (no slower on offer at its slowest)
+        G.random = lambda: seq.pop(0) if seq else 0.5
+        G.nextPickup = 0.01
+        G.Step(G, 0.02)
+        self.assertNotEqual(G.pickups[1].kind, "slow")
+        G.random = None
+        for _ in range(12):
+            G.Take(G, "fast")
+        self.assertAlmostEqual(G.pace, G.PACE_MAX)                           # (as fast as it goes)
+        G.pickups = e.lua.table()
+        G.nextPickup = 0.01                                                  # they drift by now and then
+        G.Step(G, 0.02)
+        self.assertEqual(len(G.pickups), 1)
+        e.update(0.05)
+        self.assertTrue(G.pickTex[1].icon.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_an_ambush_riders_rush_you_in_waves_some_charging(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        self.assertEqual(list(G.EVENTS.values())[2], "ambush")                # the third round
+        G.roundNo = 3
+        G.random = lambda: 0.5
+        G.nextThing, G.nextPickup, G.nextAlly = 9999, 9999, 9999
+        G.BeginEvent(G)
+        self.assertEqual(G.phase, "ambush")
+        self.assertIn("An ambush", plain(G.word))
+        G.Step(G, 0.7)
+        riders = list(G.riders.values())
+        self.assertEqual(len(riders), 4)                                     # a wave of four,
+        chargers = [r for r in riders if r.charge]
+        self.assertEqual(len(chargers), 2)                                   # two of them charging,
+        self.assertTrue(all(r.shooter for r in riders if not r.charge))      # the others throwing
+        self.assertGreater(chargers[0].speed, G.RIDER_SPEED[2])
+        c = chargers[0]
+        G.y, G.vy, G.grace = 30, 0, 0
+        G.riders = e.lua.table_from([c])
+        c.x, c.base, c.y = G.MountX(G) + 60, 100, 100
+        G.GRAVITY = 0
+        G.Step(G, 0.5)
+        self.assertLess(c.base, 100)                                         # it turns toward you
+        c.x, c.base, c.y = G.MountX(G) + 2, G.y, G.y
+        lives, bumps = G.lives, G.bumps
+        G.Step(G, 0.01)
+        self.assertEqual((G.lives, G.bumps), (lives - 1, bumps + 1))         # rammed: a life
+        self.assertIn("Rammed", plain(G.word))
+        G.riders = e.lua.table()
+        G.ambush.sent = G.ambush.waves
+        gold = G.gold
+        G.Step(G, 0.01)
+        self.assertEqual((G.phase, G.roundNo), ("open", 4))                  # through it: the round cleared,
+        self.assertEqual(G.gold, gold + G.AMBUSH_BONUS)                      # and paid for
+        e.update(0.05)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_race_against_their_champion_for_the_scourges_bats(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        self.assertEqual(list(G.EVENTS.values())[4], "rival")                 # the fifth round
+        G.nextPickup, G.nextAlly = 9999, 9999
+        G.roundNo = 5
+        G.random = lambda: 0.5
+        G.BeginEvent(G)
+        v = G.rival
+        self.assertEqual((G.phase, v.side, v.mount), ("rival", "Alliance", "gryphon"))   # the other side's
+        self.assertIn("Their champion races you", plain(G.word))
+        G.Step(G, 0.6)
+        bats = [r for r in G.riders.values() if r.quarry]
+        self.assertEqual(len(bats), 1)                                       # the Scourge's bats cross,
+        self.assertEqual((bats[0].kind, bats[0].shooter), ("scourge", False))   # throwing nothing
+        bat = bats[0]
+        bat.x, bat.base, bat.y, bat.speed = v.x + 80, v.y, v.y, 1
+        v.cool = 0
+        for _ in range(60):
+            G.Step(G, 0.01)
+            if bat.down:
+                break
+        self.assertTrue(bat.down)                                            # their net takes it
+        self.assertEqual((bat.by, v.score, v.you), ("rival", 1, 0))
+        mine = G.NewRider(G, "scourge", 1, 200, 60)
+        mine.quarry, mine.shooter = True, False
+        G.Ground(G, mine)
+        self.assertEqual(v.you, 1)                                           # yours counts for you
+        e.update(0.02, 0.02)
+        self.assertIn("You 1, their champion 1", plain(G.frame.roundText.text))
+        self.assertTrue(G.rivalTex.mount.shown)
+        self.assertEqual(G.rivalTex.icon.texture, G.BADGE.Alliance)
+        G.riders, G.rivalNets = e.lua.table(), e.lua.table()
+        v.time, v.next = 0.001, 9999
+        gold = G.gold
+        G.Step(G, 0.01)
+        self.assertEqual((G.phase, G.roundNo), ("open", 6))                  # a draw: a little gold
+        self.assertEqual(G.gold, gold + G.RIVAL_DRAW)
+        self.assertTrue(v.leaving)
+        for won, (you, them), pay, said in ((True, (3, 1), G.RIVAL_WIN, "You beat their champion, 3 to 1"),
+                                             (False, (1, 4), 0, "Their champion wins, 4 to 1")):
+            G.roundNo = 5
+            G.BeginEvent(G)
+            G.rival.you, G.rival.score, G.rival.time = you, them, 0
+            G.riders = e.lua.table()
+            gold = G.gold
+            G.Step(G, 0.01)
+            self.assertEqual(G.gold, gold + pay)
+            self.assertIn(said, plain(G.word))
+        for _ in range(40):
+            G.Step(G, 0.1)
+        self.assertIsNone(G.rival)                                           # off they fly
+        self.assertEqual(e.errors(), [])
+
+    def test_allies_of_your_side_fly_by_and_then_with_you(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextEvent, G.nextThing, G.nextPickup = 9999, 9999, 9999, 9999
+        G.GRAVITY = 0
+        G.y, G.vy = 70, 0
+        seq = [0.0, 0.0, 0.2, 0.5]                                           # an archer, an Orc
+        G.random = lambda: seq.pop(0) if seq else 0.5
+        G.nextAlly = 0.01
+        G.Step(G, 0.02)
+        rc = G.recruit
+        self.assertEqual((rc.kind, rc.race), ("archer", "Orc"))              # one of yours flies by
+        e.update(0.02, 0.02)
+        self.assertTrue(G.allyTex.ring.shown)                                # in a ring
+        rc.x, rc.y = G.MountX(G) + 2, G.y
+        G.Step(G, 0.01)
+        a = G.ally
+        self.assertEqual((a.kind, a.race), ("archer", "Orc"))                # flown into: with you
+        self.assertIsNone(G.recruit)
+        self.assertIn("An archer joins you", plain(G.word))
+        rider = G.NewRider(G, None, 1, 200, 80)
+        rider.shooter = False
+        G.riders = e.lua.table_from([rider])
+        for _ in range(100):
+            G.Step(G, 0.01)
+            if len(G.nets) > 0:
+                break
+        nets = [n for n in G.nets.values() if n.ally]
+        self.assertEqual(len(nets), 1)                                       # their net at the rider ahead,
+        self.assertEqual(G.OwnNets(G.nets), 0)                               # not counted against yours
+        for _ in range(100):
+            G.Step(G, 0.01)
+        self.assertTrue(rider.down)
+        a.left = 0.01
+        G.Step(G, 0.02)
+        self.assertTrue(a.leaving)                                           # their time up: home they fly
+        for _ in range(30):
+            G.Step(G, 0.1)
+        self.assertIsNone(G.ally)
+        G.riders, G.nets = e.lua.table(), e.lua.table()
+        d = G.Recruit(G, "defender")                                         # a defender: ahead of you,
+        G.Step(G, 2)
+        self.assertGreater(d.x, G.MountX(G) + 15)
+        lives = G.lives
+        G.foes = e.lua.table_from([e.lua.table(x=d.x + 1, y=d.y, vy=0, spin=0, at="you")])
+        G.Step(G, 0.001)
+        self.assertEqual((G.lives, len(G.foes), d.blocks), (lives, 0, G.ALLY_BLOCKS - 1))   # takes it for you
+        d.blocks = 1
+        G.foes = e.lua.table_from([e.lua.table(x=d.x + 1, y=d.y, vy=0, spin=0, at="you")])
+        G.Step(G, 0.01)
+        G.Step(G, 0.01)
+        self.assertTrue(d.leaving)                                           # spent: home
+        G.ally = None
+        h = G.Recruit(G, "healer")                                           # a healer mends a life
+        G.lives = G.Lives() - 2
+        G.Step(G, G.ALLY_MEND + 0.1)
+        self.assertEqual(G.lives, G.Lives() - 1)
+        self.assertIn("mends a life", plain(G.word))
+        G.Step(G, G.ALLY_MEND + 0.1)
+        G.lives = G.Lives() - 1
+        G.Step(G, G.ALLY_MEND + 0.1)
+        self.assertEqual(h.mends, G.ALLY_MENDS)                              # (no more than so many)
+        self.assertEqual(G.lives, G.Lives() - 1)
+        e.update(0.05)
+        self.assertTrue(G.allyTex.mount.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_goblins_balloon_seen_through_bombs_the_raider(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextThing, G.nextPickup, G.nextAlly = 9999, 9999, 9999, 9999
+        G.random = lambda: 0.1
+        G.roundNo = 2                                                        # (their zeppelin's raid to come)
+        G.nextEvent = G.BALLOON_LEAD + 0.005
+        G.Step(G, 0.01)
+        b = G.balloon
+        self.assertIsNotNone(b)
+        self.assertIn("balloon", plain(G.word))
+        G.Step(G, 10)
+        self.assertAlmostEqual(b.x, G.W * 0.42)                              # it waits over the lane
+        r = G.NewRider(G, None, 1, b.x + 100, 60)
+        r.shooter, r.phase = False, 1
+        G.riders = e.lua.table_from([r])
+        G.Step(G, 0.5)
+        self.assertEqual(r.aim, "balloon")                                   # their nets go at it
+        b.hits = 0
+        G.foes = e.lua.table_from([e.lua.table(x=b.x + 1, y=b.y + 5, vy=0, spin=0, at="balloon")])
+        G.riders = e.lua.table()
+        G.Step(G, 0.001)
+        self.assertEqual(b.hits, 1)
+        self.assertIn("goblins' balloon", plain(G.word))
+        G.nextEvent = 0.001
+        G.Step(G, 0.01)
+        self.assertEqual(G.phase, "boss")
+        self.assertTrue(b.go)                                                # the raider comes: off it goes
+        boss = G.boss
+        full = boss.hp
+        for _ in range(400):
+            G.Step(G, 0.05)
+            if boss.hp < full:
+                break
+        self.assertEqual(boss.hp, full - math.ceil(full * G.BOMB))           # its bomb: a quarter
+        self.assertIn("bomb hits", plain(G.word))
+        e.update(0.05)
+        self.assertEqual(e.errors(), [])
+        self.assertEqual(G.Strike(e.lua.table(hp=2, full=20), 0.25), 1)     # (never the last of it)
+
+    def test_a_hero_of_your_side_strikes_every_foe_in_the_sky(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        self.play(e)
+        G.nextRider, G.nextThing, G.nextPickup, G.nextAlly, G.nextEvent = 9999, 9999, 9999, 9999, 9999
+        G.roundNo = 2
+        G.random = lambda: 0.01
+        G.nextPickup = 0.01
+        G.Step(G, 0.02)
+        self.assertEqual(G.pickups[1].kind, "hero")                          # rarely, from the second round
+        e.update(0.02, 0.02)
+        self.assertEqual(G.pickTex[1].icon.texture, G.HEROES.Horde.art)
+        G.pickups = e.lua.table()
+        G.random = None
+        riders = [G.NewRider(G, None, 1, x, 60) for x in (150, 220)]
+        G.riders = e.lua.table_from(riders)
+        G.foes = e.lua.table_from([e.lua.table(x=120, y=40, vy=0, spin=0)])
+        G.BeginEvent(G, "boss")
+        boss = G.boss
+        full = boss.hp
+        gold = G.gold
+        G.Take(G, "hero")
+        self.assertIn("Thrall answers", plain(G.word))
+        self.assertTrue(G.heroDone)
+        G.Step(G, G.HERO_DELAY + 0.01)
+        self.assertTrue(all(r.down for r in riders))                         # every rider grounded,
+        self.assertGreater(G.gold, gold)                                     # (each worth a catch)
+        self.assertEqual(len(G.foes), 0)                                     # every throw gone,
+        self.assertEqual(boss.hp, full - math.ceil(full * G.HERO_HIT))       # the raider a quarter weaker
+        e.update(0.02, 0.02)
+        self.assertTrue(G.heroFace.shown)
+        self.assertTrue(G.zapTex[1].shown)                                   # the lightning to each
+        G.Step(G, G.HERO_SHOW)
+        self.assertIsNone(G.hero)
+        e2 = self.env(faction="Alliance")
+        G2 = e2.ns.FlightGame
+        self.play(e2)
+        G2.Take(G2, "hero")
+        self.assertIn("Jaina answers", plain(G2.word))
+        self.assertEqual(e.errors() + e2.errors(), [])
 
     def test_nets_are_drawn_as_nets_and_the_left_stick_edges_you_forward_or_back(self):
         e = self.env()

@@ -59,8 +59,25 @@
 --     kicks back. Their riders glide on a wing of their own, bank into their weave, and a thrower draws back with
 --     the net in hand before it throws (G.WINDUP: you see it coming); their zeppelin glints where its nets will
 --     come from just before it throws.
---   * It sounds like the game: coins as a rider is netted, a chime for a round cleared, a dull note when shot
---     down, a flourish at the flight's end (the game's own sound kits, G.SOUNDS; an option turns them off).
+--   * It sounds like the game: coins as a rider is netted, a trap shutting when a net lands on something it does
+--     not bring down, a chime for a round cleared, a dull note when shot down, a flourish at the flight's end (the
+--     game's own sound kits, G.SOUNDS, at the game's own volume: an option turns them off).
+--   * The other side's zeppelins drifting by are gunships: a few nets bring one down for more gold than a rider,
+--     and now and then it throws back, its own way only (its pennant's colour), a taste of their raid.
+--   * Later rounds bring the Scourge on bats (plague orbs that weave) and small wind elementals (two nets each;
+--     their gusts throw you up or down instead of costing a life). The rounds' events: an escort, their zeppelin's
+--     raid, an ambush (riders rush you in waves, some charging straight at you), a drake, a race against their
+--     champion (who nets more of the Scourge's bats crossing the sky), a necropolis (plague,
+--     and its bats sent out) and Al'Akir, lord of the winds (gusts, lightning that flashes where it will strike,
+--     and wind elementals sent out).
+--   * Power-ups drift by: a reflecting shield (their throws fly back as your nets), and a tailwind or still air,
+--     the sky a step (10%) faster or slower for the rest of the run: a player sets the sky to their liking as they
+--     play, with no easy or hard to choose. The waits between things keep to the clock, so neither pays more; the
+--     board ranks by rounds cleared, whatever the pace. Rarely a hero answers: Thrall (the Horde's) or Jaina (the
+--     Alliance's) strikes every foe in the sky.
+--   * Your side helps: now and then one of yours flies by in a ring (an archer, a defender or a healer); fly into
+--     them and they fly with you a while. Before a raider, the goblins' balloon may come: keep their nets off it
+--     and it bombs the raider for a quarter of its strength.
 --
 -- For later, not built yet: hazards (a goblin's parachuted dynamite you can set off and must fly clear of);
 -- catching parachuting loot and goodies with your fishing line; a drake that dives across the lane.
@@ -77,7 +94,14 @@ ns.FlightGame = G
 local MEDIA = "Interface\\AddOns\\ControllerCam_HUD\\Media\\"
 G.ART = { tree = MEDIA .. "treetop", zeppelin = MEDIA .. "zeppelin", cloud = MEDIA .. "cloud",
           Horde = MEDIA .. "zeppelin_horde", Alliance = MEDIA .. "zeppelin_alliance", drake = MEDIA .. "dragon",
-          net = MEDIA .. "net", wing = MEDIA .. "flightwing", gun = MEDIA .. "netgun" }
+          net = MEDIA .. "net", gun = MEDIA .. "netgun", pennant = MEDIA .. "pennant", necropolis = MEDIA .. "necropolis",
+          windlord = MEDIA .. "windlord", windling = MEDIA .. "windling", gust = MEDIA .. "gust",
+          balloon = MEDIA .. "balloon", bomb = MEDIA .. "bomb" }
+-- each mount's own wing: an eagle's feathers on a gryphon, leather on a wind rider and on a bat
+G.WINGS = { gryphon = MEDIA .. "wing_gryphon", windrider = MEDIA .. "wing_windrider", bat = MEDIA .. "wing_bat" }
+-- the power-ups, in the game's own icons
+G.PICKUP_ART = { shield = "Interface\\Icons\\Spell_Holy_PowerWordShield", fast = "Interface\\Icons\\Ability_Rogue_Sprint",
+                 slow = "Interface\\Icons\\Spell_Nature_Slow" }
 G.BADGE = { Alliance = "Interface\\TargetingFrame\\UI-PVP-Alliance", Horde = "Interface\\TargetingFrame\\UI-PVP-Horde" }
 
 G.W, G.H = 300, 140                -- the lane, in its own units: as wide as the flight bar, and how tall
@@ -122,7 +146,8 @@ G.CLOUDS, G.CLOUD_SPEED = 3, 14    -- the clouds behind: how many, how fast they
 G.INTRO, G.AGAIN = 7, 3            -- how long how it is played shows: as a run starts, and when it comes back
 G.RIDER_EVERY = { 2.2, 4.2 }       -- a rider every this many seconds (between the two)
 G.RIDER_SPEED = { 60, 80 }
-G.RIDERS = 4                       -- riders in the lane at once, at most
+G.RIDERS = 4                       -- riders in the lane at once, at most (in open sky)
+G.RIDER_SLOTS = 8                  -- (and in an ambush, when they rush you)
 G.SHOOTERS = 0.25                  -- how many riders throw a net at you as they pass
 G.NET_SPEED, G.NET_EVERY, G.NETS = 190, 0.5, 3   -- a net's speed, how often one can be fired, how many fly at once
 G.HIT = 13                         -- a net this close to a rider catches it
@@ -139,8 +164,8 @@ G.ME_AT = { 3, 8 }
 G.WING, G.WING_AT = 44, { -3, 5 }  -- your mount's wings: how wide their picture is, where their root sits from its middle
 G.GLIDE = 0.32                     -- held out and up a little as it glides (radians), rocking gently,
 G.GLIDE_ROCK, G.GLIDE_BOB = 0.07, 1.2      -- and its body bobbing on the air this far
-G.BEAT = 0.34                      -- a flap: one stroke of the wings, this long: up, then hard down, then back
-G.WING_TINT = { gryphon = { 1, 0.9, 0.72 }, windrider = { 0.95, 0.72, 0.46 }, bat = { 0.52, 0.42, 0.5 } }
+G.BEAT = 0.62                      -- a flap: one slow stroke of the wings, this long: up, then hard down, then back
+G.RIDER_STROKE = 2.6               -- a rider's mount beats its wings once in this long, and glides the rest
 -- The net gun, in your hands: where the hand holding it sits from your mount's middle, how long it is drawn, and
 -- where a net leaves it (the muzzle, from your mount's middle: the nets start there)
 G.GUN_AT, G.GUN_W = { 9, 5 }, 22
@@ -166,7 +191,8 @@ G.FANFARE, G.FANFARE_FADE = 10, 0.6
 G.BOARD_ROWS, G.BOARD_SPEED, G.BOARD_BEAT = 5, 2.5, 1.2
 -- Rounds: open sky for this long (the first, then each after), then the round's event, in turn
 G.EVENT_FIRST, G.EVENT_EVERY = 30, 25
-G.EVENTS = { "escort", "boss", "drake" }
+G.EVENTS = { "escort", "boss", "ambush", "drake", "rival", "necropolis", "windlord" }
+G.RAIDERS = { boss = true, drake = true, necropolis = true, windlord = true }   -- (the rounds a raider ends)
 G.HARDER, G.HARDEST = 0.15, 2      -- each round this much harder (more often, more of them), up to twice as hard
 G.SHIP_W, G.SHIP_SPEED = 84, 22            -- your side's zeppelin: how wide, how fast it crosses
 G.ESCORT_RIDERS = { 1.0, 1.8 }             -- riders come this often while it crosses
@@ -183,6 +209,73 @@ G.DRAKE_BREATH, G.DRAKE_SWEEP = 1.1, 36    -- a breath: this long, sweeping from
 G.DRAKE_TIME, G.DRAKE_BONUS = 32, 30       -- it flies off after this long; driving it off is worth this
 G.FIRE_SPEED, G.FIRE_HIT = 120, 8          -- its fire: how fast, how close counts
 G.FIRES = 28                               -- fire in the lane at once, at most
+-- Their gunships: the other side's zeppelins drifting by take a few nets to bring down (worth more than a rider),
+-- and now and then throw back; each throws one way only (as their raiding zeppelin does), its pennant's colour
+G.GUN_HP = { 3, 5 }
+G.GUN_BONUS = 8
+G.GUN_SHOT = { 3.5, 5.5 }
+G.GUN_COLOUR = { aimed = { 1, 0.36, 0.3 }, lob = { 1, 0.66, 0.24 }, fan = { 0.76, 0.48, 1 }, wave = { 0.44, 0.95, 0.5 } }
+-- The Scourge on bats (from the fourth round, and the necropolis's own): they swoop more and throw plague, slow
+-- green orbs that weave; small wind elementals (from the fifth, and the wind lord's): two nets each, and their
+-- gusts throw you up or down rather than cost a life
+G.SCOURGE, G.SCOURGE_FROM = 0.3, 4
+G.WINDLINGS, G.WINDLINGS_FROM = 0.25, 5
+G.WINDLING_HP, G.WINDLING_SPEED = 2, { 42, 56 }
+G.ORB_SPEED, G.GUST_SPEED = 80, 100
+G.GUST_PUSH = 130                          -- a gust on you: thrown up or down this hard
+-- The necropolis: it floats in, throws plague and sends out its bats; brought down by nets
+G.NECRO_W, G.NECRO_HP, G.NECRO_BONUS = 92, 14, 35
+G.NECRO_EVERY = { 1.8, 2.6 }
+-- The lord of the winds: gusts, lightning that flashes where it will strike, and wind elementals sent out
+G.LORD_W, G.LORD_HP, G.LORD_BONUS = 96, 16, 40
+G.LORD_EVERY = { 1.7, 2.5 }
+G.BOLT_WARN, G.BOLT_LIFE, G.BOLT_HIT = 0.8, 0.25, 8   -- lightning: flashes this long first, strikes this long, this near
+-- Power-ups drifting by now and then: a shield that throws their nets back, and a tailwind or still air (the sky
+-- goes a step faster or slower, for the rest of the run: no more gold either way, only how it feels, so a player
+-- sets the sky to their own liking as they play)
+G.PICKUP_EVERY = { 16, 26 }
+G.PICKUP_REACH = 12
+G.SHIELD_TIME = 8
+G.PACE_STEP, G.PACE_MIN, G.PACE_MAX = 0.1, 0.6, 1.5
+-- Now and then a hero of your side answers (a power-up, rare, from the second round, once a round): Thrall's
+-- chain lightning (the Horde's) or Jaina's frost (the Alliance's) strikes every foe in the sky; a raider loses
+-- a quarter of its strength (never the last of it)
+G.HERO, G.HERO_FROM, G.HERO_HIT = 0.15, 2, 0.25
+G.HERO_DELAY, G.HERO_SHOW = 0.5, 2.2       -- the strike comes this long after you take it; the hero shows this long
+G.HEROES = {
+    Horde = { name = "Thrall", race = "Orc", art = "Interface\\Icons\\Spell_Nature_ChainLightning", colour = { 0.6, 0.8, 1 } },
+    Alliance = { name = "Jaina", race = "Human", female = true, art = "Interface\\Icons\\Spell_Frost_FrostNova",
+                 colour = { 0.65, 0.9, 1 } },
+}
+-- Allies: now and then one of your own side flies by (a ring round them); fly into them and they fly with you for
+-- a while. An archer throws nets of their own at what is ahead, a defender flies just ahead of you and takes what
+-- is thrown your way (a few throws), a healer mends a lost life now and then.
+G.ALLY_EVERY, G.ALLY_FIRST = { 40, 60 }, 18
+G.ALLY_TIME, G.ALLY_REACH = 25, 14
+G.ALLY_SHOT, G.ALLY_BLOCKS = 1.6, 4
+G.ALLY_MEND, G.ALLY_MENDS = 8, 2
+G.ALLIES = {
+    archer = { art = "Interface\\Icons\\INV_Weapon_Bow_07", colour = { 1, 0.85, 0.45 } },
+    defender = { art = "Interface\\Icons\\INV_Shield_06", colour = { 0.75, 0.82, 1 } },
+    healer = { art = "Interface\\Icons\\Spell_Holy_FlashHeal", colour = { 0.6, 1, 0.7 } },
+}
+G.ALLY_KINDS = { "archer", "defender", "healer" }
+-- The goblins' balloon: before a raider comes, now and then their balloon drifts in to be seen through. Keep
+-- their nets off it (it takes a few) and when the raider comes it flies over it and drops a bomb: a quarter of
+-- the raider's strength (never the last of it).
+G.BALLOON, G.BALLOON_LEAD = 0.6, 16        -- how often, and this long before the raider
+G.BALLOON_HP, G.BALLOON_W = 4, 34
+G.BOMB = 0.25
+-- A race: their champion flies beside you and races you for the Scourge's bats crossing the sky. Catch more
+-- than they do for the most gold, a draw for a little; their nets catch bats only, never you.
+G.RIVAL_TIME, G.RIVAL_EVERY, G.RIVAL_SHOT = 24, { 0.7, 1.2 }, 1.1
+G.RIVAL_WIN, G.RIVAL_DRAW = 20, 8
+G.RIVAL_AT, G.RIVAL_CLIMB, G.RIVAL_AIM = 36, 70, 9   -- where they fly (ahead of you), how fast they climb, how near
+                                                     -- a bat's height they fire
+-- An ambush: their riders rush you in waves, some throwing, some charging straight at you (net them or get out
+-- of their way); come through it for this much
+G.AMBUSH_WAVES, G.AMBUSH_EVERY, G.AMBUSH_BONUS = 3, 4.5, 15
+G.CHARGE_SPEED, G.CHARGE_TURN = 1.3, 45     -- a charger: this much faster, turning toward you this fast
 -- Upgrades: three levels each, at these prices (a run's own gold has to do: the first within a few catches)
 G.UPGRADES = {
     { key = "net", label = "Wider net", tip = "catches riders from further away", cost = { 10, 20, 35 } },
@@ -194,6 +287,7 @@ G.UPGRADES = {
 -- come often (a flap, a net fired) stay quiet, and a hit is felt in the lane rather than heard.
 G.SOUNDS = {
     catch = { "LOOT_WINDOW_COIN_SOUND", 120 },                                  -- coins: a rider netted, gold won
+    trap = { "UI_PET_BATTLES_TRAP_READY", { find = "TRAP" } },                  -- a net on something it did not bring down
     cleared = { "IG_QUEST_LIST_COMPLETE", 878 },                                -- a round cleared
     down = { "IG_QUEST_LOG_ABANDON_QUEST", 846 },                               -- shot down
     landed = { "UI_SCENARIO_STAGE_END", "IG_QUEST_LIST_COMPLETE", 878 },        -- the flight's end
@@ -399,7 +493,7 @@ end
 -- life (a new run's, or the same round flown again after a fall)
 local function Fresh(self)
     self.y, self.vy = G.H / 2, 0
-    self.things, self.riders, self.nets, self.foes, self.fires = {}, {}, {}, {}, {}
+    self.things, self.riders, self.nets, self.foes, self.fires, self.bolts, self.pickups = {}, {}, {}, {}, {}, {}, {}
     self.phase, self.ship, self.boss, self.drake = "open", nil, nil, nil
     self.nextEvent = (self.roundNo or 1) == 1 and G.EVENT_FIRST or G.EVENT_EVERY
     self.lives, self.purse, self.streak = G.Lives(), 0, 0
@@ -407,6 +501,12 @@ local function Fresh(self)
     self.nudge, self.scatter, self.giftAt = 0, 0, nil
     self.word, self.wordUntil, self.banner, self.bannerUntil = nil, nil, nil, nil
     self.shake, self.flash, self.flapAt, self.firedAt, self.smoke = 0, 0, nil, nil, 0
+    self.shield = 0
+    self.nextPickup = Between(G.PICKUP_EVERY)
+    self.ally, self.recruit, self.nextAlly = nil, nil, G.ALLY_FIRST
+    self.balloon, self.bomb, self.balloonTried = nil, nil, false
+    self.hero, self.heroDone, self.ambush = nil, false, nil
+    self.rival, self.rivalNets = nil, {}
 end
 
 -- A new run: round one, every life, no gold yet
@@ -416,6 +516,7 @@ function G:NewRun()
     self.easy = ns.db.flightGameEasy and true or false             -- (as the option stands now, for the whole run)
     self.ups, self.runSpent = {}, 0                                 -- this run's upgrades: none yet
     self.roundNo, self.clock = 1, 0
+    self.pace = 1                                                   -- (the sky's pace: the run's, set as it is played)
     Fresh(self)
     self.nextThing, self.nextRider = G.FIRST, G.FIRST + 0.6
     self.gold, self.grounded, self.fired, self.bumps, self.netted, self.burned = 0, 0, 0, 0, 0, 0
@@ -424,7 +525,7 @@ function G:NewRun()
     for i = 1, G.FAR do self.far[i] = { x = (i - 0.5) * (G.W + 60) / G.FAR - 30, h = 16 + 18 * Fancy() } end
     self.nextStreak = 0
     self.route = G.Route()
-    self.toldBest = false
+    self.toldBest, self.toldGun = false, false
     self.started = true
 end
 
@@ -437,15 +538,36 @@ function G.Sound(moment)
     for _, kit in ipairs(G.SOUNDS[moment] or {}) do
         local id = kit
         if type(kit) == "string" then id = type(SOUNDKIT) == "table" and SOUNDKIT[kit] or nil end
+        if type(kit) == "table" then id = G.FindSound(kit.find) end
         if type(id) == "number" then
             local ok, willPlay = pcall(PlaySound, id, "SFX")
             if ok and willPlay ~= false then                         -- (a client without that kit says false)
                 G.heard[moment] = now
+                if not G.told[moment] then                           -- (which one, once: for the HUD's report)
+                    G.told[moment] = true
+                    ns.Note("flight game: the %s sound is kit %s", moment, tostring(id))
+                end
                 return id
             end
         end
     end
     return nil
+end
+G.told = {}
+
+-- The first of the game's own sound kits whose name holds this word (by name, A to Z), looked up once
+function G.FindSound(word)
+    G.found = G.found or {}
+    if G.found[word] ~= nil then return G.found[word] or nil end
+    local names = {}
+    if type(SOUNDKIT) == "table" then
+        for name, id in pairs(SOUNDKIT) do
+            if type(name) == "string" and type(id) == "number" and name:find(word, 1, true) then names[#names + 1] = name end
+        end
+    end
+    table.sort(names)
+    G.found[word] = names[1] and SOUNDKIT[names[1]] or false
+    return G.found[word] or nil
 end
 
 function G:Say(text, seconds)
@@ -524,9 +646,16 @@ function G:Flap()
     return true
 end
 
+-- Your own nets in the air (an archer's fly with them, and do not count against yours)
+function G.OwnNets(nets)
+    local n = 0
+    for _, net in ipairs(nets) do if not net.ally then n = n + 1 end end
+    return n
+end
+
 function G:Fire()
     if self.state ~= "playing" or self.phase == "down" or self.cool > 0 or self.dazed > 0
-            or #self.nets >= G.Nets() * ((self.scatter or 0) > 0 and 3 or 1) then
+            or G.OwnNets(self.nets) >= G.Nets() * ((self.scatter or 0) > 0 and 3 or 1) then
         return false
     end
     local x, y = self:MountX() + G.MUZZLE[1], self.y + G.MUZZLE[2]  -- (out of your net gun's mouth)
@@ -544,6 +673,7 @@ end
 
 function G:Ground(r)
     r.down, r.fall, r.downAt = true, G.DROP, self.clock
+    if r.quarry and self.rival then self.rival.you = self.rival.you + 1 end   -- (one more to you in the race)
     self.streak = self.streak + 1
     self.grounded = self.grounded + 1
     local worth = math.min(G.WORTH, self.streak)
@@ -570,9 +700,11 @@ function G:ShotDown()
     self.falls = (self.falls or 0) + 1
     self.fallen = (self.fallen or 0) + fee
     self.phase, self.downAt = "down", self.clock
-    self.ship, self.boss, self.drake = nil, nil, nil
-    self.foes, self.fires, self.nets = {}, {}, {}
-    self.scatter = 0
+    self.ship, self.boss, self.drake, self.ambush = nil, nil, nil, nil
+    self.foes, self.fires, self.nets, self.bolts = {}, {}, {}, {}
+    self.scatter, self.shield = 0, 0
+    self.ally, self.recruit, self.balloon, self.bomb, self.hero = nil, nil, nil, nil, nil
+    self.rival, self.rivalNets = nil, {}
     self.word, self.wordUntil = nil, nil
     self:Banner(fee > 0 and L["Shot down! The fall costs %d gold"]:format(fee) or L["Shot down!"], 3)
     if lost > 0 then self:Say(L["The round's %d unbanked gold is lost too"]:format(lost), 3) end
@@ -591,7 +723,7 @@ function G:Hurt(why)
     local x = self:MountX()
     if why == "fire" then self:Burst(x, self.y, 7, 1, 0.55, 0.2) else self:Burst(x, self.y, 7, 1, 0.5, 0.45) end
     self.streak = 0
-    if why == "bump" then self.bumps = self.bumps + 1
+    if why == "bump" or why == "ram" then self.bumps = self.bumps + 1
     elseif why == "net" then self.netted = self.netted + 1
     else self.burned = self.burned + 1 end
     if self.lives <= 0 then
@@ -600,9 +732,118 @@ function G:Hurt(why)
         return true
     end
     if why == "bump" then self:Say(L["Bumped! Lives left: %d"]:format(self.lives))
+    elseif why == "ram" then self:Say(L["Rammed! Lives left: %d"]:format(self.lives))
     elseif why == "net" then self:Say(L["Netted! Lives left: %d"]:format(self.lives))
+    elseif why == "plague" then self:Say(L["Plagued! Lives left: %d"]:format(self.lives))
+    elseif why == "bolt" then self:Say(L["Struck by lightning! Lives left: %d"]:format(self.lives))
     else self:Say(L["Scorched! Lives left: %d"]:format(self.lives)) end
     return true
+end
+
+-- A gust on you: no life lost, but it throws you up (struck from below) or down
+function G:Push(f)
+    if self.phase == "down" then return false end
+    local up = f.y < self.y
+    self.vy = up and G.GUST_PUSH or -G.GUST_PUSH
+    self.shake = G.SHAKE * 0.5
+    self:Burst(self:MountX(), self.y, 5, 0.8, 0.9, 1)
+    self:Say(up and L["A gust throws you up!"] or L["A gust throws you down!"], 1.2)
+    return true
+end
+
+-- Your reflecting shield: what they threw flies back at them, as a net of yours
+function G:Reflect(f)
+    self.nets[#self.nets + 1] = { x = f.x, y = f.y, vy = -(f.vy or 0) * 0.3, spin = 0, from = f.x - 20 }
+    self:Burst(f.x, f.y, 4, 0.6, 0.85, 1)
+    return true
+end
+
+-- A power-up flown into: the shield, a hero of your side, or a tailwind or still air (the sky a step faster or
+-- slower for the rest of the run; the gold the same)
+function G:Take(kind)
+    self:Burst(self:MountX(), self.y, 6, 0.7, 0.9, 1)
+    if kind == "shield" then
+        self.shield = G.SHIELD_TIME
+        self:Say(L["Reflecting shield: their throws fly back at them for %d seconds"]:format(G.SHIELD_TIME), 2.5)
+    elseif kind == "hero" then
+        local mine = G.Sides()
+        self.hero = { side = mine, t = 0 }
+        self.heroDone = true
+        self:Say(mine == "Alliance" and L["Jaina answers! Her frost strikes every foe in the sky"]
+            or L["Thrall answers! His chain lightning strikes every foe in the sky"], 3)
+    else
+        local step = kind == "fast" and G.PACE_STEP or -G.PACE_STEP
+        self.pace = ns.Clamp(math.floor(((self.pace or 1) + step) * 10 + 0.5) / 10, G.PACE_MIN, G.PACE_MAX)
+        local now = math.floor(self.pace * 100 + 0.5)
+        self:Say((kind == "fast" and L["Tailwind: the sky goes by %d%% faster (%d%% now)"]
+            or L["Still air: the sky goes by %d%% slower (%d%% now)"]):format(G.PACE_STEP * 100, now), 2.5)
+    end
+    ns.Note("flight game: took %s", kind)
+    return true
+end
+
+-- A blow to a raider or the drake from a hero or the goblins' bomb: this share of its strength, never the last
+function G.Strike(foe, share)
+    if not foe or foe.down or foe.fled or foe.leaving then return 0 end
+    local take = math.min(math.max(1, math.ceil((foe.full or foe.hp) * share)), foe.hp - 1)
+    if take <= 0 then return 0 end
+    foe.hp, foe.hitAt = foe.hp - take, nil
+    return take
+end
+
+-- The hero's strike: every rider in the sky grounded (each worth as a catch), every gunship brought down, every
+-- throw and fire gone, a raider a quarter weaker. Returns where it struck (for the lightning drawn to each).
+function G:HeroStrike()
+    local at = {}
+    for _, r in ipairs(self.riders) do
+        if not r.down and r.x < G.W + 4 then
+            at[#at + 1] = { x = r.x, y = r.y }
+            self:Ground(r)
+        end
+    end
+    for _, t in ipairs(self.things) do
+        if t.gun and not t.down and t.x < G.W + t.w / 2 then
+            at[#at + 1] = { x = t.x, y = t.y }
+            t.down, t.hp = true, 0
+            self:Earn(G.GUN_BONUS)
+            self:Pop(t.x, t.y + 10, ("+%d"):format(G.GUN_BONUS))
+        end
+    end
+    for _, list in ipairs({ self.foes, self.fires }) do
+        for _, f in ipairs(list) do if #at < 12 then at[#at + 1] = { x = f.x, y = f.y } end end
+    end
+    self.foes, self.fires, self.bolts = {}, {}, {}
+    local foe = (self.boss and not self.boss.down and self.boss) or self.drake
+    if G.Strike(foe, G.HERO_HIT) > 0 then
+        at[#at + 1] = { x = foe.x, y = foe.y }
+        foe.hitAt = self.clock
+    end
+    for _, p in ipairs(at) do self:Burst(p.x, p.y, 4, 0.7, 0.88, 1) end
+    self.shake = G.SHAKE * 0.6
+    ns.Note("flight game: the hero struck %d", #at)
+    return at
+end
+
+-- One of your side, flying by: { kind, race, female } (who they are is chosen as they come)
+function G.Ally(kind)
+    local people = G.PEOPLES[(G.Sides())]
+    return { kind = kind, race = people.races[math.floor(Random() * #people.races) + 1] or people.races[1],
+             female = Random() < 0.5 }
+end
+
+-- An ally of your side, flown into: with you for a while, each kind its own way
+function G:Recruit(kind, who)
+    local people = G.PEOPLES[(G.Sides())]
+    who = who or G.Ally(kind)
+    self.ally = { kind = kind, race = who.race, female = who.female, mount = people.mount, x = who.x or self:MountX(),
+                  y = who.y or self.y, left = G.ALLY_TIME, cool = 0.6, blocks = G.ALLY_BLOCKS, mends = 0, mend = G.ALLY_MEND }
+    self.recruit = nil
+    self:Burst(self:MountX(), self.y, 6, 1, 0.9, 0.6)
+    self:Say(kind == "archer" and L["An archer joins you: their nets fly with yours for %d seconds"]:format(G.ALLY_TIME)
+        or kind == "defender" and L["A defender joins you: they fly ahead and take what is thrown at you"]
+        or L["A healer joins you: they mend a lost life now and then"], 3)
+    ns.Note("flight game: a %s joined", kind)
+    return self.ally
 end
 
 -- Your side's zeppelin, flown through or alongside: no harm done, and now and then (never twice in a short while)
@@ -689,8 +930,15 @@ local function Side()
 end
 -- A zeppelin: { kind = "zeppelin", side, x, y (the middle of its envelope), w, h, drift, base, phase }
 local function Zeppelin(x, y, w, drift, side)
-    return { kind = "zeppelin", side = side or Side(), x = x, y = y, base = y, w = w, h = w / 2, drift = drift,
-             phase = Random() * 6.28 }
+    local z = { kind = "zeppelin", side = side or Side(), x = x, y = y, base = y, w = w, h = w / 2, drift = drift,
+                phase = Random() * 6.28 }
+    local _, theirs = G.Sides()
+    if z.side == theirs then                                -- the other side's: a gunship (G.GUN_HP nets bring it down)
+        z.gun = G.PATTERNS[math.floor(Random() * #G.PATTERNS) + 1] or "aimed"
+        z.hp = math.floor(Between(G.GUN_HP) + 0.5)
+        z.full, z.shot = z.hp, Between(G.GUN_SHOT)
+    end
+    return z
 end
 
 -- What comes next, and when: a treetop alone, a zeppelin alone, or a treetop with a zeppelin over it and a gap
@@ -742,9 +990,12 @@ local function Shot(list, speed, x, y, tx, ty, curve, weave)
     return s
 end
 
--- A net of theirs, at you or at your side's zeppelin
-local function Throw(self, x, y, tx, ty, at, curve, weave)
-    Shot(self.foes, G.FOE_SPEED, x, y, tx, ty, curve, weave).at = at
+-- Something of theirs thrown, at you or at your side's zeppelin: a net, a plague orb (slow, weaving) or a gust
+local function Throw(self, x, y, tx, ty, at, curve, weave, kind)
+    local speed = kind == "orb" and G.ORB_SPEED or kind == "gust" and G.GUST_SPEED or G.FOE_SPEED
+    local s = Shot(self.foes, speed, x, y, tx, ty, curve, weave or (kind == "orb" and 8 or nil))
+    s.at, s.kind = at, kind
+    return s
 end
 
 -- Its way along: a little further left, bending or weaving as it was thrown
@@ -756,9 +1007,9 @@ local function Fly(s, dt)
     s.y = s.cy + (s.amp or 0) * math.sin(s.t * 7)
 end
 
--- Their zeppelin throws: straight at you, curving, three in a fan, or weaving
-local function Volley(self, b)
-    local kind = G.PATTERNS[math.floor(Random() * b.patterns) + 1] or "aimed"
+-- Their zeppelin throws: straight at you, curving, three in a fan, or weaving (a gunship only its own way)
+local function Volley(self, b, kind)
+    kind = kind or G.PATTERNS[math.floor(Random() * b.patterns) + 1] or "aimed"
     local x, y, me = b.x - b.w * 0.4, b.y, self:MountX()
     if kind == "fan" then
         for _, dy in ipairs({ -36, 0, 36 }) do Throw(self, x, y, me, self.y + dy, "you") end
@@ -772,6 +1023,81 @@ local function Volley(self, b)
     b.last = kind
 end
 
+-- Who comes the other way: one of their riders, the Scourge on a bat, or a small wind elemental
+local function NewRider(self, kind, hard, x, base)
+    base = base or (16 + (G.H - 32) * Random())
+    local r = { x = x or (G.W + 12), y = base, base = base, kind = kind }
+    if kind == "wind" then
+        r.speed, r.hp, r.shooter, r.swoop = Between(G.WINDLING_SPEED), G.WINDLING_HP, true, 9
+    elseif kind == "scourge" then
+        r.speed, r.race, r.mount, r.swoop = Between(G.RIDER_SPEED), "Scourge", "bat", 12
+        r.shooter = Random() < 0.5
+    else
+        local who = G.Others()
+        r.speed = Between(G.RIDER_SPEED)
+        r.race = who.races[math.floor(Random() * #who.races) + 1] or who.races[1]
+        r.female = Random() < 0.5
+        r.mount = (r.race == "Scourge" and Random() < 0.5) and "bat" or who.mount
+    end
+    r.phase = Random() * 6.28
+    if r.shooter == nil then r.shooter = Random() < G.SHOOTERS * (hard or 1) end
+    return r
+end
+G.NewRider = NewRider
+
+-- The necropolis and the lord of the winds: their attacks, in turn
+local function Attack(self, b, hard)
+    local x, y, me = b.x - b.w * 0.4, b.y, self:MountX()
+    b.turn = (b.turn or 0) + 1
+    if b.kind == "necropolis" then
+        if b.turn % 3 == 0 then                                          -- out come its bats
+            for _, dy in ipairs({ 18, -18 }) do
+                if #self.riders < G.RIDERS then
+                    local r = NewRider(self, "scourge", hard, b.x - b.w * 0.3, ns.Clamp(b.y + dy, 16, G.H - 16))
+                    r.shooter = true
+                    self.riders[#self.riders + 1] = r
+                end
+            end
+            self:Say(L["The necropolis sends out its bats"], 2)
+        else                                                              -- plague, three orbs in a fan
+            for _, dy in ipairs({ -30, 0, 30 }) do Throw(self, x, y - b.h * 0.1, me, self.y + dy, "you", nil, nil, "orb") end
+        end
+        b.shot = Between(G.NECRO_EVERY) / hard
+    elseif b.kind == "windlord" then
+        local turn = b.turn % 3
+        if turn == 1 then                                                 -- gusts, in a fan
+            for _, dy in ipairs({ -28, 0, 28 }) do Throw(self, x, y, me, self.y + dy, "you", nil, nil, "gust") end
+        elseif turn == 2 then                                             -- lightning: where you are, and elsewhere
+            local other = self.y > G.H / 2 and self.y - 40 - 30 * Random() or self.y + 40 + 30 * Random()
+            for _, at in ipairs({ self.y, ns.Clamp(other, 14, G.H - 14) }) do
+                if #self.bolts < 4 then self.bolts[#self.bolts + 1] = { y = at, warn = G.BOLT_WARN, life = G.BOLT_LIFE } end
+            end
+        else                                                              -- wind elementals, sent out
+            for _, dy in ipairs({ 22, -22 }) do
+                if #self.riders < G.RIDERS then
+                    self.riders[#self.riders + 1] = NewRider(self, "wind", hard, b.x - b.w * 0.2,
+                        ns.Clamp(b.y + dy, 16, G.H - 16))
+                end
+            end
+            self:Say(L["Al'Akir sends out the winds"], 2)
+        end
+        b.shot = Between(G.LORD_EVERY) / hard
+    else
+        Volley(self, b)
+        b.shot = Between(G.BOSS_SHOT) / hard
+    end
+end
+
+-- Is this point on a raider: a zeppelin's envelope, the necropolis's stone, the wind lord's body?
+function G.HitsBoss(b, x, y)
+    if b.kind == "necropolis" then
+        return ((x - b.x) / (b.w * 0.44)) ^ 2 + ((y - b.y + b.h * 0.05) / (b.h * 0.3)) ^ 2 < 1
+    elseif b.kind == "windlord" then
+        return ((x - b.x) / (b.w * 0.3)) ^ 2 + ((y - b.y - b.h * 0.15) / (b.h * 0.35)) ^ 2 < 1
+    end
+    return OnEnvelope(b, x, y)
+end
+
 -- The drake's mouth (its head is at its left)
 local function Mouth(d)
     return d.x - d.w * 0.46, d.y + d.h * 0.08
@@ -782,7 +1108,20 @@ function G:BeginEvent(kind)
     kind = kind or G.EVENTS[((self.roundNo or 1) - 1) % #G.EVENTS + 1]
     local mine, theirs = G.Sides()
     local cycle = math.floor(((self.roundNo or 1) - 1) / #G.EVENTS)       -- (each time round, a tougher one)
-    if kind == "escort" then
+    if self.balloon and not self.balloon.down then self.balloon.go = true end   -- (off to drop its bomb)
+    if kind == "rival" then
+        local who = G.Others()
+        self.rival = { race = who.races[math.floor(Random() * #who.races) + 1] or who.races[1], female = Random() < 0.5,
+                       mount = who.mount, side = theirs, x = -20, y = G.H * 0.3, cool = 1.2, score = 0, you = 0,
+                       time = G.RIVAL_TIME, next = 0.5 }
+        self.rivalNets = {}
+        self.phase = "rival"
+        self:Say(L["Their champion races you for the Scourge's bats: catch more than they do"], 3.5)
+    elseif kind == "ambush" then
+        self.ambush = { waves = math.min(G.AMBUSH_WAVES + cycle, 5), sent = 0, next = 0.6 }
+        self.phase = "ambush"
+        self:Say(L["An ambush! Riders rush you: net them, or get out of their way"], 3)
+    elseif kind == "escort" then
         local w = G.SHIP_W
         self.ship = { kind = "zeppelin", side = mine, x = G.W + w / 2, y = G.H * 0.62, base = G.H * 0.62, w = w,
                       h = w / 2, hits = 0, phase = 0 }
@@ -796,6 +1135,15 @@ function G:BeginEvent(kind)
                       hp = hp, full = hp, shot = 2.5, time = 0, patterns = cycle > 0 and #G.PATTERNS or 3 }
         self.phase = "boss"
         self:Say(L["Their zeppelin: net it down before it nets you!"], 3)
+    elseif kind == "necropolis" or kind == "windlord" then
+        local necro = kind == "necropolis"
+        local w = necro and G.NECRO_W or G.LORD_W
+        local hp = (necro and G.NECRO_HP or G.LORD_HP) + 3 * cycle
+        self.boss = { kind = kind, x = G.W + w / 2, y = G.H / 2, w = w, h = w, hp = hp, full = hp, shot = 2.5,
+                      time = 0, turn = 0 }
+        self.phase = "boss"
+        self:Say(necro and L["A necropolis of the Scourge! Dodge its plague and its bats, and net it down"]
+            or L["Al'Akir, lord of the winds! His gusts throw you about; his lightning strikes where it flashes"], 3.5)
     else
         local w = G.DRAKE_W
         local hp = G.DRAKE_HP + 3 * cycle
@@ -808,7 +1156,10 @@ end
 
 -- The round's event is over: the round is cleared, its gold banked, a life back, and on to the next
 function G:EndEvent(text)
-    self.phase, self.ship, self.boss, self.drake = "open", nil, nil, nil
+    self.phase, self.ship, self.boss, self.drake, self.ambush = "open", nil, nil, nil, nil
+    self.bolts = {}
+    self.balloonTried, self.heroDone = false, false
+    if self.balloon then self.balloon.leaving = true end            -- (its bomb not dropped: it drifts off)
     self.nextEvent = G.EVENT_EVERY
     self.nextThing = math.max(self.nextThing, 1.2)
     local banked = self.purse or 0
@@ -995,11 +1346,195 @@ local function StepDrake(self, d, dt, hard)
     end
 end
 
+-- Their champion: they fly just ahead of you, climb and dive after the nearest bat and net it when level with
+-- it. The bats come for a while; when the last has gone by, the race is decided and they fly off.
+function G:StepRival(dt, real, me, hard, down)
+    local nets = self.rivalNets or {}
+    for i = #nets, 1, -1 do                                 -- their nets: bats only
+        local n = nets[i]
+        n.x, n.spin = n.x + G.NET_SPEED * dt, n.spin + dt * 6
+        local hit = false
+        for _, r in ipairs(self.riders) do
+            if r.quarry and not r.down and math.abs(r.x - n.x) < G.HIT and math.abs(r.y - n.y) < G.HIT then
+                r.down, r.fall, r.downAt, r.by = true, G.DROP, self.clock, "rival"
+                if self.rival then self.rival.score = self.rival.score + 1 end
+                self:Burst(r.x, r.y, 6, 1, 0.45, 0.4)
+                hit = true
+                break
+            end
+        end
+        if hit or n.x > G.W + 10 then table.remove(nets, i) end
+    end
+    local v = self.rival
+    if not v then return end
+    if v.leaving then
+        v.x, v.y = v.x + 70 * dt, v.y + 30 * dt
+        if v.x > G.W + 20 or v.y > G.H + 20 then self.rival = nil end
+        return
+    end
+    v.x = v.x + (G.X + G.RIVAL_AT - v.x) * math.min(1, 2 * real)
+    local aim
+    for _, r in ipairs(self.riders) do
+        if r.quarry and not r.down and r.x > v.x + 20 and r.x < G.W and (not aim or r.x < aim.x) then aim = r end
+    end
+    local ty = aim and aim.y or G.H / 2
+    v.y = ns.Clamp(v.y + ns.Clamp(ty - v.y, -G.RIVAL_CLIMB * dt, G.RIVAL_CLIMB * dt), G.EDGE, G.H - G.EDGE)
+    v.cool = v.cool - real
+    if aim and v.cool <= 0 and math.abs(aim.y - v.y) < G.RIVAL_AIM then
+        nets[#nets + 1] = { x = v.x + 10, y = v.y, spin = 0, from = v.x + 10 }
+        v.cool, v.firedAt = G.RIVAL_SHOT / math.sqrt(hard), self.clock
+    end
+    self.rivalNets = nets
+    if self.phase ~= "rival" or down then return end
+    v.time, v.next = v.time - real, v.next - real
+    if v.time > 0 then
+        if v.next <= 0 then                                 -- the Scourge's bats cross: they throw nothing
+            v.next = Between(G.RIVAL_EVERY) / math.sqrt(hard)
+            if #self.riders < G.RIDER_SLOTS then
+                local r = NewRider(self, "scourge", hard)
+                r.shooter, r.quarry = false, true
+                self.riders[#self.riders + 1] = r
+            end
+        end
+        return
+    end
+    for _, r in ipairs(self.riders) do if r.quarry and not r.down then return end end   -- (the last still crossing)
+    v.leaving = true
+    local you, them = v.you, v.score
+    ns.Note("flight game: the race against their champion, %d to %d", you, them)
+    if you > them then
+        self:Earn(G.RIVAL_WIN)
+        self:EndEvent(L["You beat their champion, %d to %d: +%d"]:format(you, them, G.RIVAL_WIN))
+    elseif you == them then
+        self:Earn(G.RIVAL_DRAW)
+        self:EndEvent(L["A draw with their champion, %d each: +%d"]:format(you, G.RIVAL_DRAW))
+    else
+        self:EndEvent(L["Their champion wins, %d to %d"]:format(them, you))
+    end
+end
+
+-- Your ally: they keep beside you (a defender just ahead), each doing their part, and fly home when their time is
+-- up (or a defender has taken all they can)
+function G:StepAlly(dt, real, me)
+    local a = self.ally
+    if not a then return end
+    a.left = a.left - real
+    if not a.leaving and (a.left <= 0 or (a.kind == "defender" and a.blocks <= 0)) then
+        a.leaving = true
+        self:Say(L["Your ally flies home"], 2)
+    end
+    local tx, ty
+    if a.leaving then
+        tx, ty = a.x - 40, a.y + 60
+    elseif a.kind == "defender" then
+        tx, ty = me + 22, self.y
+    else
+        tx, ty = me - 12, self.y + (self.y < G.H - 44 and 26 or -26)
+    end
+    local k = math.min(1, (a.leaving and 1.5 or 4) * real)
+    a.x, a.y = a.x + (tx - a.x) * k, a.y + (ty - a.y) * k
+    if a.leaving then
+        if a.y > G.H + 20 or a.x < -20 then self.ally = nil end
+        return
+    end
+    if a.kind == "archer" then                              -- a net of their own at what is ahead, now and then
+        a.cool = a.cool - real
+        if a.cool <= 0 then
+            local aim
+            for _, r in ipairs(self.riders) do
+                if not r.down and r.x > a.x + 24 and r.x < G.W - 4 and (not aim or r.x < aim.x) then aim = r end
+            end
+            if not aim then
+                for _, t in ipairs(self.things) do
+                    if t.gun and not t.down and t.x > a.x + 24 and t.x < G.W - 4 then aim = t break end
+                end
+            end
+            local foe = (self.boss and not self.boss.down and self.boss) or self.drake
+            if not aim and foe and foe.x < G.W - 30 then aim = foe end
+            if aim then
+                local x = a.x + 10
+                local vy = ns.Clamp((aim.y - a.y) / (math.max(20, aim.x - x) / G.NET_SPEED), -140, 140)
+                self.nets[#self.nets + 1] = { x = x, y = a.y, vy = vy, spin = 0, from = x, ally = true }
+                a.cool, a.firedAt = G.ALLY_SHOT, self.clock
+            else
+                a.cool = 0.3
+            end
+        end
+    elseif a.kind == "healer" then                          -- a lost life mended now and then
+        if self.lives < G.Lives() and a.mends < G.ALLY_MENDS and self.phase ~= "down" then
+            a.mend = a.mend - real
+            if a.mend <= 0 then
+                a.mend, a.mends = G.ALLY_MEND, a.mends + 1
+                self.lives = self.lives + 1
+                a.mendedAt = self.clock
+                self:Pop(me, self.y + 14, "+1")
+                self:Burst(me, self.y, 6, 0.6, 1, 0.7)
+                self:Say(L["Your healer mends a life"], 2)
+            end
+        else
+            a.mend = G.ALLY_MEND
+        end
+    end
+end
+
+-- The goblins' balloon: it drifts in and waits over the lane while you keep their nets off it; when the raider
+-- comes it flies over it and drops its bomb, then drifts off. Netted too often, it goes down.
+function G:StepBalloon(dt)
+    local b = self.balloon
+    if b then
+        local foe = (self.boss and not self.boss.down and self.boss) or (self.drake and not self.drake.fled
+            and not self.drake.leaving and self.drake) or nil
+        if b.down then
+            b.x, b.y = b.x - G.SPEED * 0.5 * dt, b.y - 30 * dt
+            if b.y < -30 then self.balloon = nil end
+        elseif b.leaving or (b.go and not foe) or (b.go and b.dropped) then
+            b.x, b.y = b.x + 30 * dt, b.y + 22 * dt
+            if b.y > G.H + 30 or b.x > G.W + 30 then self.balloon = nil end
+        elseif b.go then                                    -- over the raider, then the bomb
+            b.x = b.x + ns.Clamp(foe.x - b.x, -60 * dt, 60 * dt)
+            b.y = b.y + ns.Clamp(G.H - 14 - b.y, -30 * dt, 30 * dt)
+            if math.abs(foe.x - b.x) < 4 and foe.x <= G.W - 54 then
+                b.dropped = true
+                self.bomb = { x = b.x, y = b.y - 10, vy = 0 }
+                self:Say(L["The goblins drop their bomb!"], 2)
+            end
+        else
+            b.x = math.max(G.W * 0.42, b.x - 26 * dt)
+            b.y = G.H * 0.72 + (ns.Calm() and 0 or math.sin(self.clock * 1.2 + b.phase) * 3)
+        end
+    end
+    local bomb = self.bomb
+    if bomb then
+        local foe = (self.boss and not self.boss.down and self.boss) or (self.drake and not self.drake.fled
+            and not self.drake.leaving and self.drake) or nil
+        if not foe then self.bomb = nil return end
+        bomb.vy = bomb.vy - 260 * dt
+        bomb.y = bomb.y + bomb.vy * dt
+        bomb.x = bomb.x + ns.Clamp(foe.x - bomb.x, -80 * dt, 80 * dt)
+        if bomb.y <= foe.y + foe.h * 0.15 then
+            self.bomb = nil
+            local took = G.Strike(foe, G.BOMB)
+            foe.hitAt = self.clock
+            self:Burst(bomb.x, bomb.y, 12, 1, 0.62, 0.25)
+            self:Burst(bomb.x, bomb.y, 6, 1, 0.9, 0.5)
+            self.shake = G.SHAKE * 0.7
+            G.Sound("trap")
+            self:Say(L["The goblins' bomb hits! A quarter of its strength is gone"], 2.5)
+            ns.Note("flight game: the goblins' bomb took %d", took)
+        end
+    end
+end
+
 function G:Step(dt)
     local calm = ns.Calm()
     local down = self.phase == "down"
     local hard = self:Hard()
-    self.clock = self.clock + dt
+    local real = dt
+    self.clock = self.clock + real
+    -- the sky's pace (tailwinds and still air taken): everything in the sky goes faster or slower (the waits
+    -- between things, and your net gun and your shield, keep to the clock: no more gold either way)
+    dt = dt * (self.pace or 1)
+    self.shield = math.max(0, (self.shield or 0) - real)
     -- you: a flap lifts, and it sinks again on its own; the lane's top and bottom only hold it in
     self.vy = math.max(-G.FALL, self.vy - G.GRAVITY * dt)
     self.y = self.y + self.vy * dt
@@ -1016,17 +1551,17 @@ function G:Step(dt)
         end
     end
     local me = self:MountX()
-    self.cool = math.max(0, self.cool - dt)
-    self.dazed = math.max(0, self.dazed - dt)
-    self.grace = math.max(0, self.grace - dt)
-    self.scatter = math.max(0, (self.scatter or 0) - dt)
+    self.cool = math.max(0, self.cool - real)
+    self.dazed = math.max(0, self.dazed - real)
+    self.grace = math.max(0, self.grace - real)
+    self.scatter = math.max(0, (self.scatter or 0) - real)
     -- scenery, and what just happened (drawing only: nothing here is ever in the way)
     self.shake, self.flash = math.max(0, (self.shake or 0) - dt), math.max(0, (self.flash or 0) - dt)
     local fx = self.fx or {}
     for i = #fx, 1, -1 do
         local f = fx[i]
-        f.age = f.age + dt
-        f.x, f.y = f.x + (f.vx or 0) * dt, f.y + (f.vy or 0) * dt
+        f.age = f.age + real
+        f.x, f.y = f.x + (f.vx or 0) * real, f.y + (f.vy or 0) * real
         if f.age >= f.life then table.remove(fx, i) end
     end
     if not calm then
@@ -1046,14 +1581,19 @@ function G:Step(dt)
             s.x = s.x - s.v * dt
             if s.x < -s.w then table.remove(streaks, i) end
         end
+        -- their zeppelin smokes on its way down (the necropolis green), and so does a gunship, from half its nets
         local b = self.boss
-        if b and b.down then                                               -- their zeppelin smokes on its way down
-            self.smoke = (self.smoke or 0) - dt
-            if self.smoke <= 0 and #fx < G.SPARKS then
-                self.smoke = 0.12
-                fx[#fx + 1] = { x = b.x + (Fancy() - 0.5) * b.w * 0.5, y = b.y, vx = 14, vy = 30, age = 0, life = 0.8,
-                                r = 0.5, g = 0.5, b = 0.55, size = 10, puff = true }
-            end
+        local smoking = (b and b.down and b.kind ~= "windlord") and b or nil
+        for _, t in ipairs(self.things) do
+            if not smoking and t.gun and (t.down or t.hp <= t.full / 2) and t.x < G.W then smoking = t end
+        end
+        self.smoke = (self.smoke or 0) - real
+        if smoking and self.smoke <= 0 and #fx < G.SPARKS then
+            self.smoke = smoking.down and 0.12 or 0.3
+            local green = smoking.kind == "necropolis"
+            fx[#fx + 1] = { x = smoking.x + (Fancy() - 0.5) * smoking.w * 0.5, y = smoking.y, vx = 14, vy = 30, age = 0,
+                            life = 0.8, r = green and 0.45 or 0.5, g = green and 0.75 or 0.5, b = green and 0.45 or 0.55,
+                            size = 10, puff = true }
         end
     end
     -- the clouds behind drift slowly (and stand still with fewer animations)
@@ -1065,12 +1605,53 @@ function G:Step(dt)
     end
     -- open sky for a while, then the round's event
     if self.phase == "open" then
-        self.nextEvent = self.nextEvent - dt
+        self.nextEvent = self.nextEvent - real
+        -- (a raider on its way: now and then the goblins' balloon comes first, to be seen through to it)
+        local coming = G.EVENTS[((self.roundNo or 1) - 1) % #G.EVENTS + 1]
+        if not self.balloonTried and not self.balloon and self.nextEvent <= G.BALLOON_LEAD
+                and G.RAIDERS[coming] then
+            self.balloonTried = true
+            if Random() < G.BALLOON then
+                self.balloon = { x = G.W + 24, y = G.H * 0.72, hits = 0, phase = Random() * 6.28 }
+                self:Say(L["The goblins' balloon! Keep their nets off it, and it bombs the raider to come"], 3)
+            end
+        end
         if self.nextEvent <= 0 then self:BeginEvent() end
+    end
+    -- an ambush: their riders in waves, some throwing, some charging at you; through it, the round is cleared
+    local ambush = self.ambush
+    if ambush and not down then
+        ambush.next = ambush.next - real
+        if ambush.sent < ambush.waves and ambush.next <= 0 then
+            ambush.sent, ambush.next = ambush.sent + 1, G.AMBUSH_EVERY / hard
+            for i = 1, 4 do
+                if #self.riders < G.RIDER_SLOTS then
+                    local kind
+                    if self.roundNo >= G.WINDLINGS_FROM and Random() < G.WINDLINGS then kind = "wind"
+                    elseif self.roundNo >= G.SCOURGE_FROM and Random() < G.SCOURGE then kind = "scourge" end
+                    local r = NewRider(self, kind, hard, G.W + 12 + (i - 1) * 16,
+                        ns.Clamp(18 + (G.H - 36) * (i - 0.5) / 4 + (Random() - 0.5) * 14, 16, G.H - 16))
+                    r.ambush = true
+                    if (i + ambush.sent) % 2 == 0 then                -- a charger: straight at you, faster
+                        r.charge, r.shooter, r.speed = true, false, r.speed * G.CHARGE_SPEED
+                    else
+                        r.shooter = true
+                    end
+                    self.riders[#self.riders + 1] = r
+                end
+            end
+        elseif ambush.sent >= ambush.waves then
+            local left = 0
+            for _, r in ipairs(self.riders) do if r.ambush and not r.down then left = left + 1 end end
+            if left == 0 then
+                self:Earn(G.AMBUSH_BONUS)
+                self:EndEvent(L["You came through the ambush: +%d"]:format(G.AMBUSH_BONUS))
+            end
+        end
     end
     -- treetops and zeppelins come by (not while something is happening), more often round by round
     if self.phase == "open" then
-        self.nextThing = self.nextThing - dt
+        self.nextThing = self.nextThing - real
         if self.nextThing <= 0 then
             self:Spawn()
             self.nextThing = Between(G.SPACING) / math.sqrt(hard)
@@ -1080,19 +1661,35 @@ function G:Step(dt)
     for i = #self.things, 1, -1 do
         local t = self.things[i]
         t.x = t.x - (G.SPEED + (t.drift or 0)) * dt
-        if t.kind == "zeppelin" then
+        if t.down then                                                   -- a gunship brought down: it sinks
+            t.y = t.y - 22 * dt
+        elseif t.kind == "zeppelin" then
             t.y = calm and t.base or (t.base + math.sin(self.clock * 1.1 + t.phase) * (t.drift > 0 and 4 or 0))
         end
-        if t.x < -t.w then
+        if t.x < -t.w or (t.down and t.y < -t.h) then
             table.remove(self.things, i)
         elseif t.kind == "zeppelin" and t.side == mine then            -- your side's: a friend, never a bump
             if not t.met and not down and G.Touches(t, self.y, G.ALONGSIDE, me) then
                 t.met = true
                 self:Gift(t)
             end
-        elseif not t.bumped and not down and G.Touches(t, self.y, nil, me) then
-            t.bumped = true
-            self:Hurt("bump")
+        elseif not t.down then
+            if t.gun and not down then                                   -- a gunship throws now and then, from ahead
+                if not self.toldGun and t.x < G.W - 10 then
+                    self.toldGun = true
+                    self:Say(L["Their gunship: %d nets bring it down, and it throws back"]:format(t.full), 3)
+                end
+                t.shot = t.shot - dt
+                if t.shot <= 0 then
+                    if t.x - me > 70 and t.x < G.W - 10 then Volley(self, t, t.gun) end
+                    t.shot = Between(G.GUN_SHOT) / hard
+                end
+            end
+            if not t.bumped and not down and G.Touches(t, self.y, nil, me) then
+                t.bumped = true
+                self:Hurt("bump")
+                if self.phase == "down" then down = true end
+            end
         end
     end
     -- your side's zeppelin crosses slowly
@@ -1110,54 +1707,139 @@ function G:Step(dt)
     local boss = self.boss
     if boss then
         boss.time = boss.time + dt
-        if boss.down then
+        if boss.down and boss.kind == "windlord" then                     -- driven off: he rises and thins away
+            boss.y, boss.fade = boss.y + 30 * dt, (boss.fade or 0) + dt
+            if boss.fade > 1.2 then self:EndEvent() end
+        elseif boss.down then
             boss.x, boss.y = boss.x - G.SPEED * 0.5 * dt, boss.y - 22 * dt
             if boss.y < -boss.h then self:EndEvent() end
         elseif boss.time > G.BOSS_TIME then
             boss.x, boss.y = boss.x + 50 * dt, boss.y + 16 * dt
-            if boss.x > G.W + boss.w then self:EndEvent(L["Their zeppelin sails off"]) end
+            if boss.x > G.W + boss.w then
+                self:EndEvent(boss.kind == "necropolis" and L["The necropolis drifts away"]
+                    or boss.kind == "windlord" and L["The storm passes"] or L["Their zeppelin sails off"])
+            end
         else
             boss.x = math.max(G.W - 64, boss.x - 40 * dt)
-            boss.y = G.H / 2 + math.sin(boss.time * 0.7) * (G.H / 2 - 36)
+            boss.y = G.H / 2 + math.sin(boss.time * 0.7) * (G.H / 2 - math.max(36, boss.h * 0.42))
             boss.shot = boss.shot - dt
-            if boss.shot <= 0 and boss.x <= G.W - 60 then
-                Volley(self, boss)
-                boss.shot = Between(G.BOSS_SHOT) / hard
-            end
+            if boss.shot <= 0 and boss.x <= G.W - 60 then Attack(self, boss, hard) end
         end
     end
     if self.drake then StepDrake(self, self.drake, dt, hard) end
     -- riders come the other way (more of them while your side's zeppelin crosses, none in a raid or with a drake)
     if self.phase == "open" or self.phase == "escort" then
-        self.nextRider = self.nextRider - dt
+        -- an ally of your side flies by now and then (not while one is with you): fly into them
+        self.nextAlly = (self.nextAlly or G.ALLY_FIRST) - real
+        if self.nextAlly <= 0 then
+            self.nextAlly = Between(G.ALLY_EVERY)
+            if not self.ally and not self.recruit and not down then
+                local who = G.Ally(G.ALLY_KINDS[math.floor(Random() * #G.ALLY_KINDS) + 1] or "archer")
+                who.x, who.y, who.phase = G.W + 14, 28 + (G.H - 56) * Random(), Random() * 6.28
+                self.recruit = who
+            end
+        end
+        self.nextRider = self.nextRider - real
         if self.nextRider <= 0 then
             self.nextRider = Between(self.phase == "escort" and G.ESCORT_RIDERS or G.RIDER_EVERY) / hard
             if #self.riders < G.RIDERS then
-                local who = G.Others()
-                local race = who.races[math.floor(Random() * #who.races) + 1] or who.races[1]
-                local mount = (race == "Scourge" and Random() < 0.5) and "bat" or who.mount
-                local base = 16 + (G.H - 32) * Random()
-                self.riders[#self.riders + 1] = { x = G.W + 12, y = base, base = base, speed = Between(G.RIDER_SPEED),
-                    race = race, female = Random() < 0.5, mount = mount, phase = Random() * 6.28,
-                    shooter = Random() < G.SHOOTERS * hard }
+                local kind                                      -- (later rounds: the Scourge, and the winds)
+                if self.roundNo >= G.WINDLINGS_FROM and Random() < G.WINDLINGS then kind = "wind"
+                elseif self.roundNo >= G.SCOURGE_FROM and Random() < G.SCOURGE then kind = "scourge" end
+                self.riders[#self.riders + 1] = NewRider(self, kind, hard)
             end
         end
     end
+    -- power-ups drift by now and then: fly into one to take it
+    if not down then
+        self.nextPickup = (self.nextPickup or G.PICKUP_EVERY[1]) - real
+        if self.nextPickup <= 0 then
+            self.nextPickup = Between(G.PICKUP_EVERY)
+            if #self.pickups < 2 then
+                local kinds = { "shield" }                      -- (a pace the sky cannot go past is not offered)
+                if (self.pace or 1) < G.PACE_MAX - 0.01 then kinds[#kinds + 1] = "fast" end
+                if (self.pace or 1) > G.PACE_MIN + 0.01 then kinds[#kinds + 1] = "slow" end
+                local kind = kinds[math.floor(Random() * #kinds) + 1] or "shield"
+                if not self.heroDone and self.roundNo >= G.HERO_FROM and Random() < G.HERO then kind = "hero" end
+                self.pickups[#self.pickups + 1] = { kind = kind, x = G.W + 12, y = 24 + (G.H - 48) * Random(),
+                                                    phase = Random() * 6.28 }
+            end
+        end
+    end
+    for i = #self.pickups, 1, -1 do
+        local p = self.pickups[i]
+        p.x = p.x - G.SPEED * dt
+        if not down and math.abs(p.x - me) < G.PICKUP_REACH and math.abs(p.y - self.y) < G.PICKUP_REACH then
+            table.remove(self.pickups, i)
+            self:Take(p.kind)
+        elseif p.x < -12 then
+            table.remove(self.pickups, i)
+        end
+    end
+    -- one of your side, flying by slower than the sky: fly into them and they come with you
+    local rc = self.recruit
+    if rc then
+        rc.x = rc.x - G.SPEED * 0.7 * dt
+        rc.y = rc.y + (calm and 0 or math.cos(self.clock * 1.4 + rc.phase) * 6 * dt)
+        if not down and math.abs(rc.x - me) < G.ALLY_REACH and math.abs(rc.y - self.y) < G.ALLY_REACH then
+            self:Recruit(rc.kind, rc)
+        elseif rc.x < -16 then
+            self.recruit = nil
+        end
+    end
+    self:StepAlly(dt, real, me)
+    -- a hero of your side: they come, and a moment later strike every foe in the sky
+    local hero = self.hero
+    if hero then
+        hero.t = hero.t + real
+        if not hero.zaps and hero.t >= G.HERO_DELAY then hero.zaps, hero.struckAt = self:HeroStrike(), self.clock end
+        if hero.t >= G.HERO_SHOW then self.hero = nil end
+    end
+    self:StepBalloon(dt)
+    self:StepRival(dt, real, me, hard, down)
     for i = #self.riders, 1, -1 do
         local r = self.riders[i]
-        if r.down then                              -- grounded: down under its parachute, drifting with the wind
+        if r.down and r.kind == "wind" then         -- a wind elemental netted: it blows apart
+            r.x = r.x - G.SPEED * dt
+            if self.clock - (r.downAt or 0) > 0.6 then table.remove(self.riders, i) end
+        elseif r.down then                          -- grounded: down under its parachute, drifting with the wind
             r.x = r.x - G.SPEED * dt
             r.y = r.y - r.fall * dt
             if r.y < -16 then table.remove(self.riders, i) end
         else
             r.x = r.x - r.speed * dt
-            r.y = calm and r.base or (r.base + math.sin(self.clock * 1.6 + r.phase) * 6)
+            if r.charge then                            -- a charger turns toward you as it comes (until it is past)
+                if r.x > me then
+                    local dy = self.y - r.base
+                    r.base = r.base + ns.Clamp(dy, -G.CHARGE_TURN * dt, G.CHARGE_TURN * dt)
+                end
+                r.y = r.base
+                local guard = self.ally
+                if guard and guard.kind == "defender" and not guard.leaving and guard.blocks > 0
+                        and math.abs(r.x - guard.x) < 11 and math.abs(r.y - guard.y) < 12 then
+                    guard.blocks = guard.blocks - 1                 -- (your defender takes it on)
+                    self:Ground(r)
+                elseif not r.rammed and not down and math.abs(r.x - me) < 11 and math.abs(r.y - self.y) < 12 then
+                    r.rammed = true
+                    if self.shield > 0 then self:Ground(r)          -- (your shield throws it off)
+                    else
+                        self:Hurt("ram")
+                        if self.phase == "down" then down = true end
+                    end
+                end
+            else
+                r.y = calm and r.base or (r.base + math.sin(self.clock * 1.6 + r.phase) * (r.swoop or 6))
+            end
             -- a net at your side's zeppelin, or at you: drawn back first, the net in hand (G.WINDUP), then thrown
             -- (the throw starts that much further off, so you have as long to get clear as before)
             local lead = (r.speed or 0) * G.WINDUP
-            if not r.threw and not down then
+            local bal = self.balloon
+            if bal and (bal.down or bal.go or bal.leaving) then bal = nil end
+            if not r.threw and not down and not r.down then
                 if ship and r.x > ship.x and r.x - ship.x < 120 + lead then
                     r.threw, r.windup, r.aim = true, G.WINDUP, "ship"
+                elseif bal and r.x > bal.x and r.x - bal.x < 120 + lead and r.phase < 3.14 then   -- (half of them)
+                    r.threw, r.windup, r.aim = true, G.WINDUP, "balloon"
                 elseif r.shooter and r.x - me < 150 + lead and r.x - me > 60 + lead then
                     r.threw, r.windup, r.aim = true, G.WINDUP, "you"      -- (from the third round some curve)
                     r.curve = (self.roundNo >= 3 and Random() < 0.4) and Sign() * G.CURVE * 0.7 or nil
@@ -1170,28 +1852,58 @@ function G:Step(dt)
                 elseif r.windup <= 0 then
                     r.windup = nil
                     r.thrownAt = self.clock
-                    if r.aim == "ship" and ship then Throw(self, r.x - 8, r.y, ship.x, ship.y, "ship")
-                    elseif r.aim == "you" then Throw(self, r.x - 8, r.y, me, self.y, "you", r.curve) end
+                    local kind = r.kind == "scourge" and "orb" or r.kind == "wind" and "gust" or nil
+                    local bal = self.balloon
+                    if r.aim == "ship" and ship then Throw(self, r.x - 8, r.y, ship.x, ship.y, "ship", nil, nil, kind)
+                    elseif r.aim == "balloon" and bal then
+                        Throw(self, r.x - 8, r.y, bal.x, bal.y + 5, "balloon", nil, nil, kind)
+                    elseif r.aim == "you" then Throw(self, r.x - 8, r.y, me, self.y, "you", r.curve, nil, kind) end
                 end
             end
             if r.x < -14 then table.remove(self.riders, i) end
         end
     end
     -- their nets fly left: on you they cost a life, on your side's zeppelin they cost the escort's reward
-    for i = #self.foes, 1, -1 do
-        local f = self.foes[i]
+    local foes = self.foes
+    local guard = self.ally
+    if not (guard and guard.kind == "defender" and not guard.leaving and guard.blocks > 0) then guard = nil end
+    local bal = self.balloon
+    if bal and bal.down then bal = nil end
+    for i = #foes, 1, -1 do
+        local f = foes[i]
         Fly(f, dt)
         f.spin = f.spin + dt * 5
-        if not down and self.grace <= 0 and math.abs(f.x - me) < G.FOE_HIT and math.abs(f.y - self.y) < G.FOE_HIT then
-            table.remove(self.foes, i)
-            self:Hurt("net")
-            if self.phase == "down" then break end          -- (shot down: every net is gone)
+        local near = not down and math.abs(f.x - me) < G.FOE_HIT and math.abs(f.y - self.y) < G.FOE_HIT
+        if guard and f.at ~= "ship" and f.at ~= "balloon" and (f.x - guard.x) ^ 2 + (f.y - guard.y) ^ 2 < 144 then
+            table.remove(foes, i)                           -- your defender takes it
+            guard.blocks = guard.blocks - 1
+            self:Burst(f.x, f.y, 4, 0.75, 0.82, 1)
+            if guard.blocks <= 0 then guard = nil end
+        elseif bal and f.at == "balloon" and (f.x - bal.x) ^ 2 + (f.y - bal.y - 5) ^ 2 < 225 then
+            table.remove(foes, i)
+            bal.hits, bal.hitAt = bal.hits + 1, self.clock
+            self:Burst(f.x, f.y, 3, 1, 0.6, 0.45)
+            if bal.hits >= G.BALLOON_HP then
+                bal.down = true
+                self:Say(L["The goblins' balloon is down: no bomb this time"], 2.5)
+                bal = nil
+            else
+                self:Say(L["A net on the goblins' balloon: %d more and it is down"]:format(G.BALLOON_HP - bal.hits), 2)
+            end
+        elseif near and (self.shield > 0 or f.kind == "gust" or self.grace <= 0) then
+            table.remove(foes, i)
+            if self.shield > 0 then self:Reflect(f)
+            elseif f.kind == "gust" then self:Push(f)
+            else
+                self:Hurt(f.kind == "orb" and "plague" or "net")
+                if self.phase == "down" then break end      -- (shot down: every net is gone)
+            end
         elseif ship and f.at == "ship" and OnEnvelope(ship, f.x, f.y) then
-            table.remove(self.foes, i)
+            table.remove(foes, i)
             ship.hits = ship.hits + 1
             self:Say(L["A net on your side's zeppelin"])
         elseif f.x < -10 or f.y < -10 or f.y > G.H + 10 then
-            table.remove(self.foes, i)
+            table.remove(foes, i)
         end
     end
     if self.phase == "down" then down = true end          -- (shot down just now)
@@ -1200,15 +1912,42 @@ function G:Step(dt)
         local f = self.fires[i]
         Fly(f, dt)
         local reach = f.big and G.FIRE_HIT + 2 or G.FIRE_HIT
-        if not down and self.grace <= 0 and (f.x - me) ^ 2 + (f.y - self.y) ^ 2 < reach * reach then
+        local g = self.ally
+        if g and g.kind == "defender" and not g.leaving and g.blocks > 0 and (f.x - g.x) ^ 2 + (f.y - g.y) ^ 2 < 144 then
+            table.remove(self.fires, i)                     -- (your defender takes the fire too)
+            g.blocks = g.blocks - 1
+            self:Burst(f.x, f.y, 4, 1, 0.7, 0.3)
+        elseif not down and (self.shield > 0 or self.grace <= 0) and (f.x - me) ^ 2 + (f.y - self.y) ^ 2 < reach * reach then
             table.remove(self.fires, i)
-            self:Hurt("fire")
-            if self.phase == "down" then break end          -- (shot down: the fire is gone)
+            if self.shield > 0 then                         -- (the shield takes fire, though it cannot throw it back)
+                self:Burst(f.x, f.y, 4, 1, 0.7, 0.3)
+            else
+                self:Hurt("fire")
+                if self.phase == "down" then break end      -- (shot down: the fire is gone)
+            end
         elseif f.x < -10 or f.y < -14 or f.y > G.H + 14 then
             table.remove(self.fires, i)
         end
     end
-    -- your nets fly ahead: a rider, a net of theirs, their zeppelin or the drake
+    -- the wind lord's lightning: it flashes where it will strike, then strikes across the lane at that height
+    local bolts = self.bolts
+    for i = #bolts, 1, -1 do
+        local b = bolts[i]
+        if b.warn > 0 then
+            b.warn = b.warn - dt
+            if b.warn <= 0 and not down and math.abs(self.y - b.y) < G.BOLT_HIT then
+                if self.shield > 0 then self:Burst(me, self.y, 5, 0.7, 0.85, 1)
+                elseif self.grace <= 0 then
+                    self:Hurt("bolt")
+                    if self.phase == "down" then down = true break end
+                end
+            end
+        else
+            b.life = b.life - dt
+            if b.life <= 0 then table.remove(bolts, i) end
+        end
+    end
+    -- your nets fly ahead: a rider, a net of theirs, a gunship, the raider or the drake
     local reach = G.Hit()
     local drake = self.drake
     for i = #self.nets, 1, -1 do
@@ -1219,9 +1958,34 @@ function G:Step(dt)
         local done = false
         for _, r in ipairs(self.riders) do
             if not r.down and math.abs(r.x - n.x) < reach and math.abs(r.y - n.y) < reach then
-                self:Ground(r)
+                if (r.hp or 1) > 1 then                      -- (a wind elemental takes two)
+                    r.hp, r.hitAt = r.hp - 1, self.clock
+                    self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
+                    G.Sound("trap")
+                else
+                    self:Ground(r)
+                end
                 done = true
                 break
+            end
+        end
+        if not done then
+            for _, t in ipairs(self.things) do
+                if t.gun and not t.down and OnEnvelope(t, n.x, n.y) then
+                    done = true
+                    t.hp, t.hitAt = t.hp - 1, self.clock
+                    self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
+                    if t.hp <= 0 then
+                        t.down = true
+                        G.Sound("catch")
+                        self:Earn(G.GUN_BONUS)
+                        self:Pop(t.x, t.y + 10, ("+%d"):format(G.GUN_BONUS))
+                        self:Say(L["Their gunship is down! +%d"]:format(G.GUN_BONUS), 2.5)
+                    else
+                        G.Sound("trap")
+                    end
+                    break
+                end
             end
         end
         if not done then
@@ -1234,15 +1998,26 @@ function G:Step(dt)
                 end
             end
         end
-        if not done and boss and not boss.down and boss.time <= G.BOSS_TIME and OnEnvelope(boss, n.x, n.y) then
+        if not done and boss and not boss.down and boss.time <= G.BOSS_TIME and G.HitsBoss(boss, n.x, n.y) then
             done = true
             boss.hp, boss.hitAt = boss.hp - 1, self.clock
             self:Burst(n.x, n.y, 3, 0.85, 0.92, 1)
             if boss.hp <= 0 then
                 boss.down = true
-                self.foes = {}
+                self.foes, self.bolts = {}, {}
                 G.Sound("catch")
-                if not self:Earn(G.BOSS_BONUS) then self:Say(L["Their zeppelin is down! +%d"]:format(G.BOSS_BONUS), 3) end
+                if boss.kind == "necropolis" then
+                    self:Earn(G.NECRO_BONUS)
+                    self:Say(L["The necropolis falls! +%d"]:format(G.NECRO_BONUS), 3)
+                elseif boss.kind == "windlord" then
+                    self:Earn(G.LORD_BONUS)
+                    self:Say(L["Al'Akir is driven off! +%d"]:format(G.LORD_BONUS), 3)
+                else
+                    self:Earn(G.BOSS_BONUS)
+                    self:Say(L["Their zeppelin is down! +%d"]:format(G.BOSS_BONUS), 3)
+                end
+            else
+                G.Sound("trap")
             end
         end
         if not done and drake and not drake.fled and not drake.leaving and OnEnvelope(drake, n.x, n.y) then
@@ -1253,6 +2028,8 @@ function G:Step(dt)
                 drake.fled, drake.inhale, drake.breath = true, nil, nil
                 G.Sound("catch")
                 if not self:Earn(G.DRAKE_BONUS) then self:Say(L["The drake flees! +%d"]:format(G.DRAKE_BONUS), 3) end
+            else
+                G.Sound("trap")
             end
         end
         if done or n.x > G.W + 10 or n.y < -10 or n.y > G.H + 10 then table.remove(self.nets, i) end
@@ -1366,7 +2143,8 @@ local function Zep(parent, sub)                         -- a zeppelin's picture,
 end
 
 G.LIFE_SLOTS = G.LIVES + 3                              -- (as many lives as Thick harness can give)
-G.NET_SLOTS = (G.NETS + 3) * 3                          -- (as many nets as Quick reload and scatter nets can fly)
+G.NET_SLOTS = (G.NETS + 3) * 3 + 4                      -- (as many nets as Quick reload and scatter nets can fly,
+                                                        -- and an archer's)
 
 local function Build()
     -- the frame: the lane and the lines under it (never clipped); the sky inside it: what is drawn in the lane
@@ -1441,12 +2219,18 @@ local function Build()
         t:Hide()
         G.cloudTex[i] = t
     end
-    G.thingTex, G.thingBadge = {}, {}
+    G.thingTex, G.thingBadge, G.thingPennant = {}, {}, {}
     for i = 1, G.THINGS do                                             -- treetops and zeppelins
         G.thingTex[i], G.thingBadge[i] = Zep(sky, 0)
+        local flag = Tex(sky, "BORDER", 0, G.ART.pennant)              -- (a gunship's pennant, in how it throws)
+        flag:SetSize(14, 7)
+        flag:Hide()
+        G.thingPennant[i] = flag
     end
     G.shipTex, G.shipBadge = Zep(sky, 2)                               -- your side's zeppelin, crossing
     G.bossTex, G.bossBadge = Zep(sky, 4)                               -- theirs, raiding
+    G.lordTex = Tex(sky, "BORDER", 5)                                  -- the necropolis, or the lord of the winds
+    G.lordTex:Hide()
     G.drakeTex = Tex(sky, "BORDER", 6, G.ART.drake)                    -- a drake
     G.drakeTex:Hide()
     G.drakeGlow = Tex(sky, "BORDER", 7, ns.media.halo)                 -- its mouth, glowing as it draws breath
@@ -1473,8 +2257,11 @@ local function Build()
     G.bossBar:SetHeight(3)
     G.bossBar:Hide()
     G.riderTex = {}
-    for i = 1, G.RIDERS do
+    for i = 1, G.RIDER_SLOTS do
         local r = {}
+        r.glow = Tex(sky, "ARTWORK", -1, ns.media.halo)                -- a charger's: red, behind it
+        r.glow:SetVertexColor(1, 0.3, 0.25, 1)
+        r.glow:SetBlendMode("ADD")
         r.mount = Tex(sky, "ARTWORK", 1)
         r.mount:SetSize(G.RIDER, G.RIDER)
         r.mount:SetTexCoord(0.9, 0.1, 0.1, 0.9)                        -- (facing the other way; the icon's frame off)
@@ -1486,11 +2273,13 @@ local function Build()
         r.net = Tex(sky, "OVERLAY", 0, G.ART.net)                      -- and the net round it
         r.net:SetSize(G.RIDER + 6, G.RIDER + 6)
         r.net:SetVertexColor(0.85, 0.9, 1, 0.9)
-        r.wing = Tex(sky, "ARTWORK", 0, G.ART.wing)                    -- its mount's wing (swept back: to the right)
+        r.wing = Tex(sky, "ARTWORK", 0, G.WINGS.gryphon)               -- its mount's wing (swept back: to the right)
         r.wing:SetSize(G.RIDER_WING, G.RIDER_WING / 2)
         r.wing:SetTexCoord(1, 0, 0, 1)
         r.held = Tex(sky, "OVERLAY", 1, G.ART.net)                     -- a net drawn back, about to be thrown
         r.held:SetVertexColor(1, 0.55, 0.45, 0.95)
+        r.wind = Tex(sky, "ARTWORK", 1, G.ART.windling)               -- or a small wind elemental
+        r.wind:SetSize(22, 22)
         for _, t in pairs(r) do t:Hide() end
         G.riderTex[i] = r
     end
@@ -1507,7 +2296,7 @@ local function Build()
         G.netTrail[i] = trail
     end
     G.foeTex = {}
-    for i = 1, 10 do                                                   -- theirs, reddish
+    for i = 1, 16 do                                                   -- theirs: nets reddish, plague, gusts
         local t = Tex(sky, "OVERLAY", 1, G.ART.net)
         t:SetSize(14, 14)
         t:SetVertexColor(1, 0.55, 0.45, 0.95)
@@ -1520,6 +2309,105 @@ local function Build()
         t:SetSize(12, 12)
         t:Hide()
         G.fireTex[i] = t
+    end
+    G.boltWarn, G.boltTex = {}, {}
+    for i = 1, 4 do                                                    -- lightning: where it will strike, then it
+        local w = Tex(sky, "OVERLAY", 2, ns.media.soft)
+        w:SetVertexColor(0.75, 0.85, 1, 1)
+        w:SetBlendMode("ADD")
+        w:Hide()
+        G.boltWarn[i] = w
+        local t = Tex(sky, "OVERLAY", 4, ns.media.bolt)
+        t:SetVertexColor(0.85, 0.92, 1, 1)
+        t:SetBlendMode("ADD")
+        t:Hide()
+        G.boltTex[i] = t
+    end
+    G.pickTex = {}
+    for i = 1, 2 do                                                    -- power-ups: the game's icon, cut round, glowing
+        local p = {}
+        p.glow = Tex(sky, "ARTWORK", 0, ns.media.halo)
+        p.glow:SetSize(30, 30)
+        p.glow:SetBlendMode("ADD")
+        p.icon = Tex(sky, "ARTWORK", 1)
+        p.icon:SetSize(15, 15)
+        p.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        if sky.CreateMaskTexture then
+            pcall(function()
+                local mask = sky:CreateMaskTexture()
+                mask:SetTexture(ns.media.disc, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+                mask:SetAllPoints(p.icon)
+                p.icon:AddMaskTexture(mask)
+            end)
+        end
+        p.ring = Tex(sky, "ARTWORK", 2, ns.media.ring)
+        p.ring:SetPoint("TOPLEFT", p.icon, "TOPLEFT", -2, 2)
+        p.ring:SetPoint("BOTTOMRIGHT", p.icon, "BOTTOMRIGHT", 2, -2)
+        for _, t in pairs(p) do t:Hide() end
+        G.pickTex[i] = p
+    end
+    -- one of your side: flying by in a ring of their colour (fly into them), then with you; their part's icon over
+    -- them
+    local function Flier()                                             -- (a rider flying your way: an ally, a rival)
+        local f = {}
+        f.glow = Tex(sky, "ARTWORK", 0, ns.media.halo)
+        f.glow:SetBlendMode("ADD")
+        f.ring = Tex(sky, "ARTWORK", 3, ns.media.ring)
+        f.wing = Tex(sky, "ARTWORK", 1, G.WINGS.gryphon)
+        f.wing:SetSize(G.RIDER_WING, G.RIDER_WING / 2)
+        f.mount = Tex(sky, "ARTWORK", 2)
+        f.mount:SetSize(G.RIDER, G.RIDER)
+        f.mount:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+        f.face = Tex(sky, "ARTWORK", 4)
+        f.face:SetSize(12, 12)
+        f.icon = Tex(sky, "ARTWORK", 4)
+        f.icon:SetSize(10, 10)
+        f.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        for _, t in pairs(f) do t:Hide() end
+        return f
+    end
+    G.allyTex = Flier()
+    -- their champion in a race, their side's badge over them, and their nets (red, flying ahead with yours)
+    G.rivalTex = Flier()
+    G.rivalTex.icon:SetSize(12, 12)
+    G.rivalTex.icon:SetTexCoord(0, 40 / 64, 0, 40 / 64)
+    G.rivalTex.glow:SetVertexColor(1, 0.35, 0.3, 1)
+    G.rivalNetTex = {}
+    for i = 1, 6 do
+        local t = Tex(sky, "OVERLAY", 1, G.ART.net)
+        t:SetSize(14, 14)
+        t:SetVertexColor(1, 0.5, 0.42, 0.95)
+        t:Hide()
+        G.rivalNetTex[i] = t
+    end
+    -- the goblins' balloon, and their bomb
+    G.balloonTex = Tex(sky, "BORDER", 1, G.ART.balloon)
+    G.balloonTex:SetSize(G.BALLOON_W, G.BALLOON_W)
+    G.balloonTex:Hide()
+    G.balloonChute = Tex(sky, "BORDER", 0, ns.media.halo)              -- (the goblin's parachute, once it is down)
+    G.balloonChute:SetSize(18, 10)
+    G.balloonChute:SetVertexColor(1, 0.95, 0.85, 0.85)
+    G.balloonChute:Hide()
+    G.bombTex = Tex(sky, "OVERLAY", 3, G.ART.bomb)
+    G.bombTex:SetSize(12, 12)
+    G.bombTex:Hide()
+    -- a hero of your side, high over the lane in a glow, and their lightning (or frost) to every foe
+    G.heroGlow = Tex(sky, "OVERLAY", 5, ns.media.halo)
+    G.heroGlow:SetBlendMode("ADD")
+    G.heroGlow:Hide()
+    G.heroFace = Tex(sky, "OVERLAY", 6)
+    G.heroFace:SetSize(26, 26)
+    G.heroFace:Hide()
+    G.heroRing = Tex(sky, "OVERLAY", 7, ns.media.ring)
+    G.heroRing:SetPoint("TOPLEFT", G.heroFace, "TOPLEFT", -2, 2)
+    G.heroRing:SetPoint("BOTTOMRIGHT", G.heroFace, "BOTTOMRIGHT", 2, -2)
+    G.heroRing:Hide()
+    G.zapTex = {}
+    for i = 1, 12 do
+        local t = Tex(sky, "OVERLAY", 4, ns.media.bolt)
+        t:SetBlendMode("ADD")
+        t:Hide()
+        G.zapTex[i] = t
     end
     local you = Tex(sky, "ARTWORK", 4)                                 -- your mount, cut round, in a thin gold ring
     you:SetSize(G.YOU, G.YOU)
@@ -1546,8 +2434,8 @@ local function Build()
     me:Hide()
     frame.me = me
     -- its wings, behind it (the far one dimmer), turning about their root; your net gun in your hands, over you
-    frame.wingFar = Tex(sky, "ARTWORK", 2, G.ART.wing)
-    frame.wingNear = Tex(sky, "ARTWORK", 3, G.ART.wing)
+    frame.wingFar = Tex(sky, "ARTWORK", 2, G.WINGS.gryphon)
+    frame.wingNear = Tex(sky, "ARTWORK", 3, G.WINGS.gryphon)
     for _, t in ipairs({ frame.wingFar, frame.wingNear }) do t:SetSize(G.WING, G.WING / 2) end
     frame.gun = Tex(sky, "ARTWORK", 7, G.ART.gun)
     frame.gun:SetSize(G.GUN_W, G.GUN_W / 2)
@@ -1556,6 +2444,11 @@ local function Build()
     ring:SetPoint("TOPLEFT", you, "TOPLEFT", -2, 2)
     ring:SetPoint("BOTTOMRIGHT", you, "BOTTOMRIGHT", 2, -2)
     frame.ring = ring
+    local shield = Tex(sky, "OVERLAY", 5, ns.media.ring)               -- your reflecting shield, round you
+    shield:SetVertexColor(0.6, 0.85, 1, 0.9)
+    shield:SetBlendMode("ADD")
+    shield:Hide()
+    frame.shield = shield
     -- your lives, top left: small copies of your mount (the lost ones faint), and the round beside them
     G.lifeTex = {}
     for i = 1, G.LIFE_SLOTS do
@@ -1738,6 +2631,9 @@ function G:Draw(now)
     if frame.youKind ~= kind then
         frame.you:SetTexture(mountArt)
         for _, t in ipairs(G.lifeTex) do t:SetTexture(mountArt) end
+        local wing = G.WINGS[kind] or G.WINGS.gryphon                   -- (its own kind of wing)
+        frame.wingFar:SetTexture(wing)
+        frame.wingNear:SetTexture(wing)
         frame.youKind = kind
     end
     -- a hit shakes the lane (less and less) and flushes it red
@@ -1804,13 +2700,12 @@ function G:Draw(now)
     local function Off(ax, ay) return mx - 1.2 * kick + ax * cos - ay * sin, my + ax * sin + ay * cos end
     -- the wings: their tip raised this far (radians) over how they are drawn, the far one a little higher
     local lift = G.WingLift(self, calm, down)
-    local tint = G.WING_TINT[frame.youKind] or G.WING_TINT.gryphon
     for i, t in ipairs({ frame.wingNear, frame.wingFar }) do
         local far = i == 2
         At(t, Off(G.WING_AT[1] + (far and 3 or 0), G.WING_AT[2] + (far and 2 or 0)))
         Turn(t, lean - lift - (far and 0.14 or 0))
-        local k = far and 0.62 or 1
-        t:SetVertexColor(tint[1] * k, tint[2] * k, tint[3] * k, 1)
+        local k = far and 0.62 or 1                                     -- (the far one in shadow)
+        t:SetVertexColor(k, k, k, 1)
         t:Show()
     end
     -- you on its back (the game's own portrait of you), leaning with it
@@ -1840,6 +2735,17 @@ function G:Draw(now)
     for _, t in ipairs({ frame.you, frame.ring, frame.me, frame.wingNear, frame.wingFar, frame.gun }) do
         t:SetAlpha(fog)
     end
+    -- your reflecting shield round you, blinking as it runs out
+    if (self.shield or 0) > 0 and not down then
+        local size = G.YOU + 16 + (calm and 0 or 2 * math.sin(now * 6))
+        frame.shield:SetSize(size, size)
+        At(frame.shield, mx, my)
+        local ending = not calm and self.shield < 1.5 and math.floor(now * 8) % 2 == 0
+        frame.shield:SetAlpha(ending and 0.3 or 0.9)
+        frame.shield:Show()
+    else
+        frame.shield:Hide()
+    end
     -- your lives, and the round
     local most = math.min(G.LIFE_SLOTS, math.max(G.Lives(), self.lives))
     for i, t in ipairs(G.lifeTex) do
@@ -1853,7 +2759,12 @@ function G:Draw(now)
     frame.roundText:ClearAllPoints()
     frame.roundText:SetPoint("LEFT", G.lifeTex[math.max(1, most)], "RIGHT", 5, 0)
     frame.roundText:SetText(L["Round %d"]:format(self.roundNo) .. (self.easy and ("  ·  " .. L["Easy"]) or "")
-        .. ((self.scatter or 0) > 0 and ("  ·  " .. L["Scatter nets"]) or ""))
+        .. ((self.scatter or 0) > 0 and ("  ·  " .. L["Scatter nets"]) or "")
+        .. ((self.shield or 0) > 0 and ("  ·  " .. L["Shield"]) or "")
+        .. ((self.rival and not self.rival.leaving) and ("  ·  " .. L["You %d, their champion %d"]:format(self.rival.you,
+            self.rival.score)) or "")
+        .. (math.abs((self.pace or 1) - 1) > 0.01 and ("  ·  " .. L["Sky %d%%"]:format(math.floor(self.pace * 100 + 0.5)))
+            or ""))
     -- the clouds behind
     for i, t in ipairs(G.cloudTex) do
         local c = self.clouds[i]
@@ -1887,13 +2798,51 @@ function G:Draw(now)
         else
             DrawZep(t, G.thingBadge[i], th, a)
         end
+        -- a gunship's pennant, in the colour of how it throws; it stands out as it is about to throw
+        local flag = G.thingPennant[i]
+        if th and th.gun and not th.down and a > 0 then
+            local c = G.GUN_COLOUR[th.gun] or G.GUN_COLOUR.aimed
+            local soon = (th.shot < G.WINDUP and th.x - self:MountX() > 70) and (1 - th.shot / G.WINDUP) or 0
+            flag:SetVertexColor(c[1] + (1 - c[1]) * soon * 0.6, c[2] + (1 - c[2]) * soon * 0.6,
+                c[3] + (1 - c[3]) * soon * 0.6, 1)
+            flag:SetSize(14 * (1 + 0.4 * soon), 7 * (1 + 0.4 * soon))
+            At(flag, th.x + th.w * 0.45 + 6, th.y + th.h * 0.3)
+            Turn(flag, calm and 0 or math.sin(now * 6 + th.phase) * 0.15)
+            flag:SetAlpha(a)
+            flag:Show()
+        else
+            flag:Hide()
+        end
     end
     -- your side's zeppelin, and theirs (with how many nets it can still take, and its parachutes once down)
     DrawZep(G.shipTex, G.shipBadge, self.ship, self.ship and Edge(self.ship.x, self.ship.w) or 0)
     local boss = self.boss
-    DrawZep(G.bossTex, G.bossBadge, boss, boss and Edge(boss.x, boss.w) or 0)
+    local lord = boss and boss.kind ~= "zeppelin" and boss or nil       -- (the necropolis, or the lord of the winds)
+    DrawZep(G.bossTex, G.bossBadge, (boss and not lord) and boss or nil, boss and Edge(boss.x, boss.w) or 0)
+    if lord then
+        local art = G.ART[lord.kind]
+        if G.lordTex.art ~= art then
+            G.lordTex:SetTexture(art)
+            G.lordTex.art = art
+        end
+        local swell = (calm or lord.kind ~= "windlord") and 0 or 0.03 * math.sin(now * 5)
+        G.lordTex:SetSize(lord.w * (1 + swell), lord.h * (1 - swell))
+        At(G.lordTex, lord.x, lord.y + (calm and 0 or math.sin(now * 1.3) * 2))
+        G.lordTex:SetAlpha(Edge(lord.x, lord.w) * (lord.fade and math.max(0, 1 - lord.fade / 1.2) or 1))
+        if lord.down and lord.kind == "necropolis" then
+            G.lordTex:SetVertexColor(0.6, 0.62, 0.6, 1)
+        elseif lord.hitAt and clock - lord.hitAt < 0.12 and not calm then
+            G.lordTex:SetVertexColor(1, 0.6, 0.55, 1)                       -- netted just now: it flinches
+        else
+            G.lordTex:SetVertexColor(1, 1, 1, 1)
+        end
+        Turn(G.lordTex, (lord.down and lord.kind == "necropolis") and -0.2 or (calm and 0 or math.sin(now * 0.8) * 0.03))
+        G.lordTex:Show()
+    else
+        G.lordTex:Hide()
+    end
     for i, t in ipairs(G.bossChute) do
-        if boss and boss.down then
+        if boss and boss.down and not lord then
             local sway = calm and 0 or math.sin(now * 2.4 + i) * 2
             At(t, boss.x + (i == 1 and -0.25 or 0.25) * boss.w + sway, boss.y + boss.h * 0.55)
             t:Show()
@@ -1930,7 +2879,10 @@ function G:Draw(now)
     if boss and not boss.down and boss.time <= G.BOSS_TIME and boss.x <= G.W - 60 and boss.shot < G.WINDUP then
         local k = 1 - boss.shot / G.WINDUP
         local size = calm and 16 or (6 + 14 * k)
-        At(G.bossGlint, boss.x - boss.w * 0.4, boss.y)
+        if boss.kind == "necropolis" then G.bossGlint:SetVertexColor(0.5, 1, 0.45, 0.9)
+        elseif boss.kind == "windlord" then G.bossGlint:SetVertexColor(0.65, 0.85, 1, 0.9)
+        else G.bossGlint:SetVertexColor(1, 0.55, 0.4, 0.9) end
+        At(G.bossGlint, boss.x - boss.w * 0.4, boss.y - (boss.kind == "necropolis" and boss.h * 0.1 or 0))
         G.bossGlint:SetSize(size, size)
         G.bossGlint:SetAlpha(calm and 0.8 or (0.4 + 0.5 * k))
         G.bossGlint:Show()
@@ -1958,22 +2910,55 @@ function G:Draw(now)
     -- riders
     for i, rt in ipairs(G.riderTex) do
         local r = self.riders[i]
-        if r and Edge(r.x, G.RIDER) > 0 then
+        if r and r.kind == "wind" and Edge(r.x, 22) > 0 then             -- a small wind elemental, whirling
+            Hide(rt.mount, rt.face, rt.chute, rt.net, rt.wing, rt.held)
+            local a = Edge(r.x, 22)
+            if r.charge and not r.down then                         -- (a charger: red behind it)
+                rt.glow:SetSize(34, 34)
+                At(rt.glow, r.x + 3, r.y)
+                rt.glow:SetAlpha(a * (calm and 0.5 or (0.4 + 0.2 * math.sin(now * 8))))
+                rt.glow:Show()
+            else
+                rt.glow:Hide()
+            end
+            local gone = r.down and math.min(1, (clock - (r.downAt or clock)) / 0.6) or 0
+            local swell = (r.windup and not calm) and 0.18 * (1 - ns.Clamp(r.windup / G.WINDUP, 0, 1)) or 0
+            rt.wind:SetSize(22 * (1 + gone + swell), 22 * (1 + gone + swell))
+            At(rt.wind, r.x, r.y)
+            Turn(rt.wind, calm and 0 or math.sin(clock * 3 + r.phase) * 0.12)
+            if r.hitAt and clock - r.hitAt < 0.12 and not calm then rt.wind:SetVertexColor(1, 0.7, 0.7, 1)
+            else rt.wind:SetVertexColor(1, 1, 1, 1) end
+            rt.wind:SetAlpha(a * (1 - gone))
+            rt.wind:Show()
+        elseif r and Edge(r.x, G.RIDER) > 0 then
+            rt.wind:Hide()
             local a = Edge(r.x, G.RIDER)
             if rt.mountKind ~= r.mount then
                 rt.mount:SetTexture(ns.Flights.MOUNTS[r.mount] or ns.Flights.MOUNTS.gryphon)
+                rt.wing:SetTexture(G.WINGS[r.mount] or G.WINGS.gryphon)
                 rt.mountKind = r.mount
             end
-            if rt.race ~= r.race or rt.female ~= r.female then
-                rt.hasFace = G.Face(rt.face, r.race, r.female)
-                rt.race, rt.female = r.race, r.female
+            local scourge = r.kind == "scourge"
+            if rt.race ~= r.race or rt.female ~= r.female or rt.scourge ~= scourge then
+                if scourge then                                     -- the Scourge: a skull, not a people's face
+                    rt.face:SetTexture(ns.media.skull)
+                    rt.face:SetTexCoord(0, 1, 0, 1)
+                    rt.face:SetVertexColor(0.8, 1, 0.75, 1)
+                    rt.hasFace = true
+                else
+                    rt.face:SetVertexColor(1, 1, 1, 1)
+                    rt.hasFace = G.Face(rt.face, r.race, r.female)
+                end
+                rt.held:SetTexture(scourge and ns.media.halo or G.ART.net)
+                rt.held:SetVertexColor(scourge and 0.5 or 1, scourge and 1 or 0.55, scourge and 0.45 or 0.45, 0.95)
+                rt.race, rt.female, rt.scourge = r.race, r.female, scourge
             end
             -- it glides, a few strokes of its wing now and then, and banks into its weave (nose up as it climbs);
             -- a thrower draws back with the net in hand, then follows through
             local glide, bank, back = 0.12, 0, 0
             if not calm and not r.down then
-                local t = (clock * 0.55 + r.phase) % 1
-                glide = 0.12 + (t < 0.3 and 0.55 * math.sin(t / 0.3 * math.pi * 3) or 0) + 0.05 * math.sin(clock * 1.9 + r.phase)
+                local t = (clock / G.RIDER_STROKE + r.phase) % 1               -- (one slow stroke, then a long glide)
+                glide = 0.12 + (t < 0.3 and 0.5 * math.sin(t / 0.3 * math.pi * 2) or 0) + 0.04 * math.sin(clock * 1.9 + r.phase)
                 local climb = math.cos(clock * 1.6 + r.phase) * 6 * 1.6
                 bank = -math.atan(climb / math.max(20, r.speed or 60))
                 if r.windup then back = 1 - ns.Clamp(r.windup / G.WINDUP, 0, 1)
@@ -1981,6 +2966,15 @@ function G:Draw(now)
             end
             local rx = r.x + 2.5 * math.max(0, back)
             local turn = r.down and 0 or (bank - 0.22 * back)
+            if r.charge and not r.down then                         -- a charger: head down, red behind it
+                turn = calm and 0 or (0.25 + bank * 0.5)
+                rt.glow:SetSize(G.RIDER * 2, G.RIDER * 2)
+                At(rt.glow, rx + 4, r.y)
+                rt.glow:SetAlpha(a * (calm and 0.5 or (0.4 + 0.2 * math.sin(now * 8))))
+                rt.glow:Show()
+            else
+                rt.glow:Hide()
+            end
             rt.mount:SetSize(G.RIDER, G.RIDER)
             At(rt.mount, rx, r.y)
             At(rt.face, rx - 5, r.y + 8)
@@ -1990,7 +2984,13 @@ function G:Draw(now)
             rt.mount:SetAlpha(a * (r.down and 0.8 or 1))
             rt.face:SetAlpha(a)
             rt.wing:SetAlpha(a * (r.down and 0.6 or 1))
-            rt.wing:SetVertexColor(unpack(G.WING_TINT[r.mount] or G.WING_TINT.gryphon))
+            if scourge then                                          -- (the Scourge's bats, sickly)
+                rt.mount:SetVertexColor(0.72, 0.95, 0.72, 1)
+                rt.wing:SetVertexColor(0.72, 0.95, 0.72, 1)
+            else
+                rt.mount:SetVertexColor(1, 1, 1, 1)
+                rt.wing:SetVertexColor(1, 1, 1, 1)
+            end
             rt.mount:Show()
             rt.wing:Show()
             if rt.hasFace then rt.face:Show() else rt.face:Hide() end
@@ -2021,7 +3021,7 @@ function G:Draw(now)
                 rt.net:Hide()
             end
         else
-            Hide(rt.mount, rt.face, rt.chute, rt.net, rt.wing, rt.held)
+            Hide(rt.mount, rt.face, rt.chute, rt.net, rt.wing, rt.held, rt.wind, rt.glow)
         end
     end
     -- nets: yours (as wide as they reach, opening as they leave, the air streaked behind them) and theirs; the
@@ -2035,6 +3035,7 @@ function G:Draw(now)
             if n then
                 At(t, n.x, n.y)
                 if mine then
+                    if n.ally then t:SetVertexColor(1, 0.88, 0.5, 0.95) else t:SetVertexColor(0.85, 0.92, 1, 0.95) end
                     local open = calm and 1 or math.min(1, 0.5 + (n.x - (n.from or n.x)) / 40)
                     t:SetSize(netSize * open, netSize * open)
                     local trail = G.netTrail[i]
@@ -2045,6 +3046,27 @@ function G:Draw(now)
                     elseif trail then
                         trail:Hide()
                     end
+                end
+                if pair[1] == G.foeTex then                                     -- a net, a plague orb or a gust
+                    local k = n.kind or "net"
+                    if t.kind ~= k then
+                        t.kind = k
+                        if k == "orb" then
+                            t:SetTexture(ns.media.halo)
+                            t:SetVertexColor(0.5, 1, 0.45, 0.95)
+                            t:SetBlendMode("ADD")
+                        elseif k == "gust" then
+                            t:SetTexture(G.ART.gust)
+                            t:SetVertexColor(0.85, 0.93, 1, 0.95)
+                            t:SetBlendMode("BLEND")
+                        else
+                            t:SetTexture(G.ART.net)
+                            t:SetVertexColor(1, 0.55, 0.45, 0.95)
+                            t:SetBlendMode("BLEND")
+                        end
+                    end
+                    local size = k == "orb" and (16 + (calm and 0 or 2 * math.sin(now * 9 + i))) or k == "gust" and 15 or 14
+                    t:SetSize(size, size)
                 end
                 if fire then
                     local s = (n.big and 15 or 10) + (calm and 0 or math.min(4, (n.t or 0) * 6))
@@ -2060,6 +3082,53 @@ function G:Draw(now)
             end
         end
     end
+    -- lightning: a flicker where it will strike, then the bolt across the lane
+    for i, w in ipairs(G.boltWarn) do
+        local b, t = self.bolts and self.bolts[i], G.boltTex[i]
+        if b and b.warn > 0 then
+            local k = 1 - b.warn / G.BOLT_WARN
+            w:SetSize(G.W + 40, 3 + 4 * k)
+            At(w, G.W / 2, b.y)
+            w:SetAlpha(calm and 0.6 or (0.2 + 0.5 * k) * (0.7 + 0.3 * math.sin(now * 30)))
+            w:Show()
+            t:Hide()
+        elseif b then
+            t:SetSize(G.W + 20, 24)
+            At(t, G.W / 2, b.y)
+            t:SetAlpha(calm and 1 or b.life / G.BOLT_LIFE)
+            t:Show()
+            w:Hide()
+        else
+            w:Hide()
+            t:Hide()
+        end
+    end
+    -- power-ups drifting by, bobbing and glowing
+    for i, pt in ipairs(G.pickTex) do
+        local p = self.pickups and self.pickups[i]
+        if p then
+            if pt.kind ~= p.kind then
+                pt.kind = p.kind
+                local hero = p.kind == "hero" and G.HEROES[(G.Sides())]
+                pt.icon:SetTexture(hero and hero.art or G.PICKUP_ART[p.kind])
+                local c = hero and hero.colour or p.kind == "shield" and { 0.6, 0.85, 1 } or p.kind == "fast" and { 1, 0.85, 0.4 }
+                    or { 0.7, 1, 0.8 }
+                pt.glow:SetVertexColor(c[1], c[2], c[3], 1)
+                pt.ring:SetVertexColor(c[1], c[2], c[3], 1)
+            end
+            local y = p.y + (calm and 0 or math.sin(now * 2.2 + p.phase) * 3)
+            local a = Edge(p.x, 16)
+            At(pt.icon, p.x, y)
+            At(pt.glow, p.x, y)
+            pt.glow:SetAlpha(a * (calm and 0.6 or (0.45 + 0.25 * math.sin(now * 4))))
+            pt.icon:SetAlpha(a)
+            pt.ring:SetAlpha(a)
+            for _, t in pairs(pt) do if type(t) == "table" then t:Show() end end
+        else
+            for _, t in pairs(pt) do if type(t) == "table" then t:Hide() end end
+        end
+    end
+    self:DrawFriends(now, calm, clock)
     -- what just happened: sparks, puffs and smoke, and gold rising from a catch
     local sparks, pops = 0, 0
     for _, f in ipairs(self.fx or {}) do
@@ -2149,6 +3218,170 @@ function G:Draw(now)
             lines[i]:Show()
         end
         lines[3]:Hide()
+    end
+end
+
+-- Your side's help: an ally (flying by, or with you), the goblins' balloon and its bomb, a hero and their strike
+-- A rider flying your way (an ally, their champion): their mount and wing, gliding, their face, the icon over them;
+-- they lean back as a net leaves. Returns where they are drawn.
+local function DrawFlier(at, a, mount, alpha, now, calm, clock)
+    if at.mountKind ~= mount then
+        at.mount:SetTexture(ns.Flights.MOUNTS[mount] or ns.Flights.MOUNTS.gryphon)
+        at.wing:SetTexture(G.WINGS[mount] or G.WINGS.gryphon)
+        at.mountKind = mount
+    end
+    if at.race ~= a.race or at.female ~= a.female then
+        at.hasFace = G.Face(at.face, a.race, a.female)
+        at.race, at.female = a.race, a.female
+    end
+    local x, y = a.x, a.y + (calm and 0 or math.sin(now * 2.1) * 1.5)
+    local stroke = (clock / G.RIDER_STROKE * 1.4) % 1
+    local glide = (calm and 0.1) or (0.1 + (stroke < 0.3 and 0.5 * math.sin(stroke / 0.3 * math.pi * 2) or 0))
+    At(at.wing, x - 3, y + 4)
+    Turn(at.wing, -glide)
+    At(at.mount, x, y)
+    At(at.face, x + 5, y + 8)
+    At(at.icon, x, y + 17)
+    local kick = (not calm and a.firedAt) and math.max(0, 1 - (clock - a.firedAt) / G.RECOIL) or 0
+    Turn(at.mount, calm and 0 or (0.12 * kick + math.sin(now * 1.6) * 0.05))
+    for _, t in ipairs({ at.mount, at.wing, at.icon }) do t:SetAlpha(alpha) t:Show() end
+    at.face:SetAlpha(alpha)
+    if at.hasFace then at.face:Show() else at.face:Hide() end
+    return x, y
+end
+
+function G:DrawFriends(now, calm, clock)
+    local at = G.allyTex
+    local a = self.ally or self.recruit
+    if a then
+        local info = G.ALLIES[a.kind] or G.ALLIES.archer
+        if at.kind ~= a.kind then
+            at.icon:SetTexture(info.art)
+            at.glow:SetVertexColor(info.colour[1], info.colour[2], info.colour[3], 1)
+            at.ring:SetVertexColor(info.colour[1], info.colour[2], info.colour[3], 1)
+            at.kind = a.kind
+        end
+        local alpha = Edge(a.x, G.RIDER)
+        if self.ally and not a.leaving and a.left < 3 and not calm and math.floor(now * 6) % 2 == 0 then
+            alpha = alpha * 0.45                                         -- (blinking: about to fly home)
+        end
+        local x, y = DrawFlier(at, a, a.mount or G.PEOPLES[(G.Sides())].mount, alpha, now, calm, clock)
+        local recruit = self.recruit == a
+        at.glow:SetSize(recruit and 40 or 26, recruit and 40 or 26)
+        At(at.glow, x, y)
+        at.glow:SetAlpha(alpha * (recruit and (calm and 0.6 or (0.45 + 0.25 * math.sin(now * 4))) or 0.25))
+        at.ring:SetSize(G.RIDER + 10, G.RIDER + 10)
+        At(at.ring, x, y)
+        at.ring:SetAlpha(recruit and alpha or 0)
+        if a.mendedAt and not calm and clock - a.mendedAt < 0.6 then     -- (a healer glows as they mend)
+            at.glow:SetAlpha(alpha * 0.8)
+        end
+        at.glow:Show()
+        at.ring:Show()
+    else
+        for _, t in pairs(at) do if type(t) == "table" and t.Hide then t:Hide() end end
+    end
+    -- their champion, in a race: a red glow behind them, their side's badge over them; their nets
+    local rt, v = G.rivalTex, self.rival
+    if v then
+        if rt.side ~= v.side then
+            rt.icon:SetTexture(G.BADGE[v.side] or G.BADGE.Alliance)
+            rt.side = v.side
+        end
+        local alpha = Edge(v.x, G.RIDER)
+        local x, y = DrawFlier(rt, v, v.mount, alpha, now, calm, clock)
+        rt.glow:SetSize(30, 30)
+        At(rt.glow, x, y)
+        rt.glow:SetAlpha(alpha * (calm and 0.35 or (0.3 + 0.1 * math.sin(now * 3))))
+        rt.glow:Show()
+        rt.ring:Hide()
+    else
+        for _, t in pairs(rt) do if type(t) == "table" and t.Hide then t:Hide() end end
+    end
+    for i, t in ipairs(G.rivalNetTex) do
+        local n = self.rivalNets and self.rivalNets[i]
+        if n then
+            local open = calm and 1 or math.min(1, 0.5 + (n.x - (n.from or n.x)) / 40)
+            t:SetSize(14 * open, 14 * open)
+            At(t, n.x, n.y)
+            if not calm then Turn(t, n.spin) end
+            t:Show()
+        else
+            t:Hide()
+        end
+    end
+    -- the goblins' balloon, swaying, red a moment when netted; under its parachute once down
+    local b = self.balloon
+    if b then
+        local sway = calm and 0 or math.sin(now * 1.5 + b.phase) * 0.06
+        At(G.balloonTex, b.x, b.y)
+        Turn(G.balloonTex, b.down and (calm and 0.4 or 0.4 + math.sin(now * 3) * 0.2) or sway)
+        if b.hitAt and clock - b.hitAt < 0.12 and not calm then G.balloonTex:SetVertexColor(1, 0.6, 0.55, 1)
+        elseif b.down then G.balloonTex:SetVertexColor(0.6, 0.6, 0.6, 1)
+        else G.balloonTex:SetVertexColor(1, 1, 1, 1) end
+        G.balloonTex:SetAlpha(Edge(b.x, G.BALLOON_W))
+        G.balloonTex:Show()
+        if b.down then
+            At(G.balloonChute, b.x + 10, b.y + 6)
+            G.balloonChute:Show()
+        else
+            G.balloonChute:Hide()
+        end
+    else
+        Hide(G.balloonTex, G.balloonChute)
+    end
+    local bomb = self.bomb
+    if bomb then
+        At(G.bombTex, bomb.x, bomb.y)
+        Turn(G.bombTex, calm and 0 or clock * 5)
+        G.bombTex:Show()
+    else
+        G.bombTex:Hide()
+    end
+    -- a hero of your side, high over the middle of the lane, and their strike to every foe
+    local hero = self.hero
+    if hero then
+        local info = G.HEROES[hero.side] or G.HEROES.Horde
+        if G.heroFace.side ~= hero.side then
+            G.heroFace.has = G.Face(G.heroFace, info.race, info.female)
+            if not G.heroFace.has then G.heroFace:SetTexture(info.art) G.heroFace:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
+            G.heroGlow:SetVertexColor(info.colour[1], info.colour[2], info.colour[3], 1)
+            G.heroRing:SetVertexColor(info.colour[1], info.colour[2], info.colour[3], 1)
+            G.heroFace.side = hero.side
+        end
+        local hx, hy = G.W / 2, G.H - 20
+        local come = calm and 1 or math.min(1, hero.t / 0.3)
+        local go = math.min(1, (G.HERO_SHOW - hero.t) / 0.4)
+        local alpha = math.max(0, math.min(come, go))
+        At(G.heroFace, hx, hy - 8 * (1 - come))
+        G.heroGlow:SetSize(60, 60)
+        At(G.heroGlow, hx, hy)
+        G.heroGlow:SetAlpha(alpha * (calm and 0.6 or (0.5 + 0.2 * math.sin(now * 9))))
+        G.heroFace:SetAlpha(alpha)
+        G.heroRing:SetAlpha(alpha)
+        G.heroFace:Show()
+        G.heroGlow:Show()
+        G.heroRing:Show()
+        local zaps = hero.zaps or {}
+        local fade = hero.struckAt and math.max(0, 1 - (clock - hero.struckAt) / 0.6) or 0
+        for i, t in ipairs(G.zapTex) do
+            local z = zaps[i]
+            if z and fade > 0 then
+                local dx, dy = z.x - hx, z.y - hy
+                local len = math.sqrt(dx * dx + dy * dy)
+                t:SetSize(math.max(8, len), 14 + (calm and 0 or 4 * math.sin(now * 40 + i)))
+                At(t, hx + dx / 2, hy + dy / 2)
+                Turn(t, math.atan2 and math.atan2(dy, dx) or math.atan(dy, dx))
+                t:SetVertexColor(info.colour[1], info.colour[2], info.colour[3], 1)
+                t:SetAlpha(calm and 1 or fade)
+                t:Show()
+            else
+                t:Hide()
+            end
+        end
+    else
+        Hide(G.heroFace, G.heroGlow, G.heroRing)
+        for _, t in ipairs(G.zapTex) do t:Hide() end
     end
 end
 
@@ -2559,7 +3792,7 @@ function G.Describe()
     local routes = #G.Board()
     local ups = {}
     for _, u in ipairs(G.UPGRADES) do ups[#ups + 1] = u.key .. " " .. G.Level(u.key) end
-    return ("on %s, %s, buttons %s, %s, round %d, lives %d, flight gold now %d (unbanked %d; earned %d, spent %d, "
+    local text = ("on %s, %s, buttons %s, %s, round %d, lives %d, flight gold now %d (unbanked %d; earned %d, spent %d, "
         .. "lost %d, best %d, board %d), grounded %d, nets %d, bumps %d, netted %d, burned %d, upgrades %s, easy %s, "
         .. "this run spent %d, falls %d, board place %s, kept upgrades " .. table.concat((function()
             local kept = {}
@@ -2572,6 +3805,8 @@ function G.Describe()
         G.purse or 0, db.flightGold or 0, db.flightGoldSpent or 0, db.flightGoldLost or 0, db.flightGameBest or 0,
         routes, G.grounded or 0, G.fired or 0, G.bumps or 0, G.netted or 0, G.burned or 0, table.concat(ups, ", "),
         tostring(G.Easy()), G.runSpent or 0, G.falls or 0, tostring(G.place))
+    return text .. (", sky %d%%, ally %s"):format(math.floor((G.pace or 1) * 100 + 0.5),
+        G.ally and G.ally.kind or "none")
 end
 
 ns.RegisterModule("flightgame", G)

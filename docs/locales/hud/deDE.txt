@@ -77,7 +77,7 @@ die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erh
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
 Flugspiel: Klänge
-die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
+die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele
 Poker (Texas Hold'em), Blackjack und das Kartenduell, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud duel (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und das Duell gegen die Trainingspuppe; oder eröffne einen Poker- oder Dueltisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
 Dungeonkarten
@@ -1768,24 +1768,60 @@ Abgeschossen! Der Absturz kostet %d Gold
 Abgeschossen!
 Das ungesicherte Gold der Runde (%d) ist auch verloren
 Angestoßen! Verbleibende Leben: %d
+Gerammt! Verbleibende Leben: %d
 Im Netz! Verbleibende Leben: %d
+Verseucht! Verbleibende Leben: %d
+Vom Blitz getroffen! Verbleibende Leben: %d
 Versengt! Verbleibende Leben: %d
+Eine Bö wirft dich nach oben!
+Eine Bö wirft dich nach unten!
+Reflektierender Schild: Ihre Würfe fliegen %d Sekunden lang zu ihnen zurück
+Jaina antwortet! Ihr Frost trifft jeden Feind am Himmel
+Thrall antwortet! Seine Kettenblitze treffen jeden Feind am Himmel
+Rückenwind: Der Himmel zieht %d%% schneller vorbei (jetzt %d%%)
+Flaute: Der Himmel zieht %d%% langsamer vorbei (jetzt %d%%)
+Ein Bogenschütze fliegt mit: Seine Netze fliegen %d Sekunden lang mit deinen
+Ein Verteidiger fliegt mit: Er fliegt vor dir und fängt ab, was nach dir geworfen wird
+Ein Heiler fliegt mit: Er heilt ab und zu ein verlorenes Leben
 Ein Zeppelin deiner Seite: ein Leben mehr!
 Ein Zeppelin deiner Seite: %d Sekunden lang Streunetze!
 Runde %d
 %s ist voll aufgerüstet
 Dafür fehlen noch %d Fluggold
 %s %d: %s
+Die Nekropole schickt ihre Fledermäuse aus
+Al'Akir schickt die Winde aus
+Ihr Champion wetteifert mit dir um die Fledermäuse der Geißel: Fang mehr als er
+Ein Hinterhalt! Reiter stürmen auf dich zu: Fang sie ein oder weich ihnen aus
 Ein Zeppelin deiner Seite: halte ihre Netze von ihm fern!
 Ihr Zeppelin: hol ihn mit dem Netz herunter, bevor er dich erwischt!
+Eine Nekropole der Geißel! Weich ihrer Seuche und ihren Fledermäusen aus und hol sie mit Netzen herunter
+Al'Akir, Fürst der Winde! Seine Böen werfen dich umher, sein Blitz schlägt ein, wo es aufblitzt
 Ein Drache! Weiche seinem Feuer aus und vertreibe ihn mit dem Netz
 Runde %d geschafft: %d Gold gesichert
 Über deiner Bestleistung: Runden geschafft %d
 Der Drache fliegt davon
+Du schlägst ihren Champion, %d zu %d: +%d
+Unentschieden gegen ihren Champion, je %d: +%d
+Ihr Champion gewinnt, %d zu %d
+Dein Verbündeter fliegt heim
+Dein Heiler heilt ein Leben
+Die Goblins werfen ihre Bombe ab!
+Die Bombe der Goblins trifft! Ein Viertel seiner Kraft ist dahin
+Der Ballon der Goblins! Halte ihre Netze von ihm fern, dann bombardiert er den kommenden Angreifer
+Du hast den Hinterhalt überstanden: +%d
+Ihr Kanonenschiff: %d Netze holen es herunter, und es wirft zurück
 Sicher hinübergeleitet: +%d
 Er hat es geschafft, verheddert
+Die Nekropole treibt davon
+Der Sturm zieht vorüber
 Ihr Zeppelin segelt davon
+Der Ballon der Goblins ist abgestürzt: diesmal keine Bombe
+Ein Netz auf dem Ballon der Goblins: noch %d, dann stürzt er ab
 Ein Netz auf dem Zeppelin deiner Seite
+Ihr Kanonenschiff ist unten! +%d
+Die Nekropole stürzt! +%d
+Al'Akir ist vertrieben! +%d
 Ihr Zeppelin ist unten! +%d
 Der Drache flieht! +%d
 %s flattern  ·  weiche Baumkronen, Netzen, Feuer und Zeppelinen aus: die deiner Seite sind Freunde
@@ -1796,6 +1832,9 @@ Schaffe Runden, um auf der Bestenliste zu steigen  ·  abgeschossen: die Runde n
 %d Gold zum Ausgeben
 Leicht
 Streunetze
+Schild
+Du %d, ihr Champion %d
+Himmel %d%%
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s Runde %d noch einmal, Verbesserungen bleiben

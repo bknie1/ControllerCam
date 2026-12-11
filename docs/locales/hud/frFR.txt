@@ -77,7 +77,7 @@ les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'au
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Jeu de vol : sons
-les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
+les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
 le poker (Texas Hold'em), le blackjack et le duel de cartes, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud duel (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et au duel contre le mannequin d'entraînement ; ou ouvre une table de poker ou de duel pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Cartes des donjons
@@ -1768,24 +1768,60 @@ Abattu ! La chute coûte %d d'or
 Abattu !
 Les %d d'or non mis à l'abri de la manche sont perdus aussi
 Heurté ! Vies restantes : %d
+Percuté ! Vies restantes : %d
 Pris au filet ! Vies restantes : %d
+Pestiféré ! Vies restantes : %d
+Frappé par la foudre ! Vies restantes : %d
 Roussi ! Vies restantes : %d
+Une rafale vous projette vers le haut !
+Une rafale vous projette vers le bas !
+Bouclier réfléchissant : leurs projectiles leur reviennent pendant %d secondes
+Jaina répond ! Son givre frappe tous les ennemis du ciel
+Thrall répond ! Sa chaîne d'éclairs frappe tous les ennemis du ciel
+Vent arrière : le ciel défile %d %% plus vite (%d %% maintenant)
+Air calme : le ciel défile %d %% moins vite (%d %% maintenant)
+Un archer vous rejoint : ses filets volent avec les vôtres pendant %d secondes
+Un défenseur vous rejoint : il vole devant vous et prend ce qu'on vous lance
+Un soigneur vous rejoint : il rend une vie perdue de temps en temps
 Un zeppelin de votre camp : une vie de plus !
 Un zeppelin de votre camp : filets en gerbe pendant %d secondes !
 Manche %d
 %s est amélioré au maximum
 Il vous manque %d d'or de vol pour cela
 %s %d : %s
+La nécropole lâche ses chauves-souris
+Al'Akir lâche les vents
+Leur champion vous dispute les chauves-souris du Fléau : attrapez-en plus que lui
+Une embuscade ! Les cavaliers foncent sur vous : capturez-les ou écartez-vous
 Un zeppelin de votre camp : tenez leurs filets à l'écart !
 Leur zeppelin : abattez-le au filet avant qu'il ne vous prenne !
+Une nécropole du Fléau ! Évitez sa peste et ses chauves-souris, et abattez-la au filet
+Al'Akir, seigneur des vents ! Ses rafales vous ballottent ; sa foudre frappe là où elle scintille
 Un drake ! Évitez son feu et prenez-le au filet pour le chasser
 Manche %d réussie : %d d'or mis à l'abri
 Record battu : manches réussies %d
 Le drake s'envole au loin
+Vous battez leur champion, %d à %d : +%d
+Égalité avec leur champion, %d chacun : +%d
+Leur champion gagne, %d à %d
+Votre allié rentre chez lui
+Votre soigneur vous rend une vie
+Les gobelins lâchent leur bombe !
+La bombe des gobelins fait mouche ! Il perd un quart de sa force
+Le ballon des gobelins ! Gardez leurs filets loin de lui, et il bombardera l'assaillant à venir
+Vous avez traversé l'embuscade : +%d
+Leur canonnière : %d filets l'abattent, et elle riposte
 Escorté sain et sauf : +%d
 Il est passé, empêtré
+La nécropole s'éloigne à la dérive
+L'orage passe
 Leur zeppelin s'éloigne
+Le ballon des gobelins est abattu : pas de bombe cette fois
+Un filet sur le ballon des gobelins : encore %d et il tombe
 Un filet sur le zeppelin de votre camp
+Leur canonnière est abattue ! +%d
+La nécropole tombe ! +%d
+Al'Akir est repoussé ! +%d
 Leur zeppelin est à terre ! +%d
 Le drake s'enfuit ! +%d
 %s battre des ailes  ·  évitez cimes des arbres, filets, feu et zeppelins : ceux de votre camp sont des amis
@@ -1796,6 +1832,9 @@ Réussissez des manches pour monter au classement  ·  abattu : la manche à nou
 %d d'or à dépenser
 Facile
 Filets en gerbe
+Bouclier
+Vous %d, leur champion %d
+Ciel %d %%
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
 %s revoler la manche %d, améliorations gardées

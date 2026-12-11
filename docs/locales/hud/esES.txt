@@ -77,7 +77,7 @@ las mejoras que compras en el juego de vuelo siguen siendo tuyas de un vuelo a o
 Tamaño del juego de vuelo
 el tamaño con que se dibuja el juego de vuelo en el centro de la pantalla, en porcentaje (100 es el doble de lo que era antes)
 Juego de vuelo: sonidos
-los sonidos del propio juego en el juego de vuelo: monedas al atrapar a un jinete, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan como efectos de sonido, con el volumen que el juego tiene para ellos
+los sonidos del propio juego en el juego de vuelo: monedas al atrapar a un jinete, una trampa que se cierra cuando una red alcanza algo sin derribarlo, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan como efectos de sonido, con el volumen que el juego tiene para ellos
 Juegos de cartas
 póquer (Texas Hold'em), blackjack y el duelo de cartas, por fichas, nunca por oro: /cchud poker, /cchud blackjack y /cchud duel (o sus atajos de teclado). Solo, juega al póquer contra PNJ, al blackjack contra una banca goblin y al duelo contra el muñeco de entrenamiento; o abre una mesa de póquer o de duelo para tu grupo, y cada jugador se sienta con una pulsación. En la mesa de un grupo, números sellados barajan las cartas y cada HUD los comprueba al terminar la partida
 Mapas de mazmorras
@@ -1768,24 +1768,60 @@ de %d a %d vidas
 ¡Derribado!
 También se pierden los %d de oro sin asegurar de la ronda
 ¡Golpe! Vidas restantes: %d
+¡Embestido! Vidas restantes: %d
 ¡Atrapado en la red! Vidas restantes: %d
+¡Apestado! Vidas restantes: %d
+¡Alcanzado por un rayo! Vidas restantes: %d
 ¡Chamuscado! Vidas restantes: %d
+¡Una ráfaga te lanza hacia arriba!
+¡Una ráfaga te lanza hacia abajo!
+Escudo reflectante: lo que te lanzan vuelve contra ellos durante %d segundos
+¡Jaina responde! Su escarcha golpea a todos los enemigos del cielo
+¡Thrall responde! Su cadena de relámpagos golpea a todos los enemigos del cielo
+Viento de cola: el cielo pasa un %d%% más rápido (ahora al %d%%)
+Aire en calma: el cielo pasa un %d%% más lento (ahora al %d%%)
+Se te une un arquero: sus redes vuelan con las tuyas durante %d segundos
+Se te une un defensor: vuela delante de ti y recibe lo que te lanzan
+Se te une un sanador: de vez en cuando te devuelve una vida perdida
 Un zepelín de tu bando: ¡una vida más!
 Un zepelín de tu bando: ¡redes dispersas durante %d segundos!
 Ronda %d
 %s está mejorado al máximo
 Te faltan %d de oro de vuelo para eso
 %s %d: %s
+La necrópolis suelta a sus murciélagos
+Al'Akir suelta los vientos
+Su campeón compite contigo por los murciélagos de la Plaga: atrapa más que él
+¡Una emboscada! Los jinetes se lanzan contra ti: atrápalos o apártate de su camino
 Un zepelín de tu bando: ¡que sus redes no lo alcancen!
 Su zepelín: ¡derríbalo con la red antes de que te atrape!
+¡Una necrópolis de la Plaga! Esquiva su peste y sus murciélagos, y derríbala con redes
+¡Al'Akir, señor de los vientos! Sus ráfagas te zarandean; su rayo cae donde destella
 ¡Un draco! Esquiva su fuego y atrápalo con la red para ahuyentarlo
 Ronda %d superada: %d de oro asegurado
 Superas tu mejor marca: rondas superadas %d
 El draco se aleja volando
+Vences a su campeón, %d a %d: +%d
+Empate con su campeón, %d cada uno: +%d
+Gana su campeón, %d a %d
+Tu aliado vuelve a casa
+Tu sanador te devuelve una vida
+¡Los goblins sueltan su bomba!
+¡La bomba de los goblins acierta! Pierde una cuarta parte de su fuerza
+¡El globo de los goblins! Mantén sus redes lejos de él y bombardeará al invasor que viene
+Has superado la emboscada: +%d
+Su cañonero: %d redes lo derriban, y devuelve los golpes
 Escoltado a salvo: +%d
 Ha llegado, enredado
+La necrópolis se aleja a la deriva
+La tormenta pasa
 Su zepelín se aleja
+El globo de los goblins ha caído: esta vez no hay bomba
+Una red en el globo de los goblins: %d más y caerá
 Una red en el zepelín de tu bando
+¡Su cañonero ha caído! +%d
+¡La necrópolis cae! +%d
+¡Al'Akir ha sido rechazado! +%d
 ¡Su zepelín ha caído! +%d
 ¡El draco huye! +%d
 %s aletear  ·  esquiva copas de árboles, redes, fuego y zepelines: los de tu bando son amigos
@@ -1796,6 +1832,9 @@ Supera rondas para subir en la clasificación  ·  si te derriban: la ronda de n
 %d de oro para gastar
 Fácil
 Redes dispersas
+Escudo
+Tú %d, su campeón %d
+Cielo %d%%
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
 %s volar la ronda %d de nuevo, con las mejoras

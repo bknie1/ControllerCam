@@ -77,7 +77,7 @@ the upgrades you buy in the flight game stay yours from flight to flight, paid f
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
 Flight game: sounds
-the game's own sounds in the flight game: coins as a rider is netted, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
+the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
 poker (Texas Hold'em), Blackjack and the card duel, for chips, never gold: /cchud poker, /cchud blackjack and /cchud duel (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and the duel against a training dummy, alone; or open a poker or duel table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Dungeon maps
@@ -1768,24 +1768,60 @@ Shot down! The fall costs %d gold
 Shot down!
 The round's %d unbanked gold is lost too
 Bumped! Lives left: %d
+Rammed! Lives left: %d
 Netted! Lives left: %d
+Plagued! Lives left: %d
+Struck by lightning! Lives left: %d
 Scorched! Lives left: %d
+A gust throws you up!
+A gust throws you down!
+Reflecting shield: their throws fly back at them for %d seconds
+Jaina answers! Her frost strikes every foe in the sky
+Thrall answers! His chain lightning strikes every foe in the sky
+Tailwind: the sky goes by %d%% faster (%d%% now)
+Still air: the sky goes by %d%% slower (%d%% now)
+An archer joins you: their nets fly with yours for %d seconds
+A defender joins you: they fly ahead and take what is thrown at you
+A healer joins you: they mend a lost life now and then
 Your side's zeppelin: one more life!
 Your side's zeppelin: scatter nets for %d seconds!
 Round %d
 %s is fully upgraded
 %d more flight gold for that
 %s %d: %s
+The necropolis sends out its bats
+Al'Akir sends out the winds
+Their champion races you for the Scourge's bats: catch more than they do
+An ambush! Riders rush you: net them, or get out of their way
 Your side's zeppelin: keep their nets off it!
 Their zeppelin: net it down before it nets you!
+A necropolis of the Scourge! Dodge its plague and its bats, and net it down
+Al'Akir, lord of the winds! His gusts throw you about; his lightning strikes where it flashes
 A drake! Dodge its fire, and net it to drive it off
 Round %d cleared: %d gold banked
 Past your best: rounds cleared %d
 The drake flies off
+You beat their champion, %d to %d: +%d
+A draw with their champion, %d each: +%d
+Their champion wins, %d to %d
+Your ally flies home
+Your healer mends a life
+The goblins drop their bomb!
+The goblins' bomb hits! A quarter of its strength is gone
+The goblins' balloon! Keep their nets off it, and it bombs the raider to come
+You came through the ambush: +%d
+Their gunship: %d nets bring it down, and it throws back
 Seen safely across: +%d
 It made it across, tangled
+The necropolis drifts away
+The storm passes
 Their zeppelin sails off
+The goblins' balloon is down: no bomb this time
+A net on the goblins' balloon: %d more and it is down
 A net on your side's zeppelin
+Their gunship is down! +%d
+The necropolis falls! +%d
+Al'Akir is driven off! +%d
 Their zeppelin is down! +%d
 The drake flees! +%d
 %s flap  ·  dodge treetops, nets, fire and zeppelins: your side's are friends
@@ -1796,6 +1832,9 @@ Clear rounds to climb the board  ·  shot down: the round again, for %d%% of you
 %d gold to spend
 Easy
 Scatter nets
+Shield
+You %d, their champion %d
+Sky %d%%
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly round %d again, upgrades kept

@@ -77,7 +77,7 @@ as melhorias que você compra no jogo de voo continuam suas de um voo para outro
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
 Jogo de voo: sons
-os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
+os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas
 pôquer (Texas Hold'em), blackjack e o duelo de cartas, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud duel (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e o duelo contra o boneco de treino; ou abra uma mesa de pôquer ou de duelo para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
 Mapas de masmorras
@@ -1768,24 +1768,60 @@ Abatido! A queda custa %d de ouro
 Abatido!
 Os %d de ouro não guardados da rodada também se perdem
 Bateu! Vidas restantes: %d
+Abalroado! Vidas restantes: %d
 Preso na rede! Vidas restantes: %d
+Empesteado! Vidas restantes: %d
+Atingido por um raio! Vidas restantes: %d
 Chamuscado! Vidas restantes: %d
+Uma rajada joga você para cima!
+Uma rajada joga você para baixo!
+Escudo refletor: o que eles lançam volta contra eles por %d segundos
+Jaina responde! Sua geada atinge todos os inimigos no céu
+Thrall responde! Sua cadeia de relâmpagos atinge todos os inimigos no céu
+Vento a favor: o céu passa %d%% mais rápido (agora %d%%)
+Ar parado: o céu passa %d%% mais devagar (agora %d%%)
+Um arqueiro se junta a você: as redes dele voam com as suas por %d segundos
+Um defensor se junta a você: ele voa à sua frente e recebe o que é lançado em você
+Um curandeiro se junta a você: de vez em quando ele devolve uma vida perdida
 Um zepelim do seu lado: uma vida a mais!
 Um zepelim do seu lado: redes espalhadas por %d segundos!
 Rodada %d
 %s está no máximo
 Faltam %d de ouro de voo para isso
 %s %d: %s
+A necrópole solta seus morcegos
+Al'Akir solta os ventos
+O campeão deles disputa com você os morcegos do Flagelo: capture mais que ele
+Uma emboscada! Os cavaleiros avançam contra você: capture-os ou saia do caminho
 Um zepelim do seu lado: mantenha as redes deles longe dele!
 O zepelim deles: derrube-o com a rede antes que ele pegue você!
+Uma necrópole do Flagelo! Desvie da peste e dos morcegos dela, e derrube-a com redes
+Al'Akir, senhor dos ventos! As rajadas dele jogam você de um lado a outro; o raio cai onde lampeja
 Um draco! Desvie do fogo dele e use a rede para espantá-lo
 Rodada %d concluída: %d de ouro guardado
 Passou do seu recorde: rodadas concluídas %d
 O draco vai embora voando
+Você vence o campeão deles, %d a %d: +%d
+Empate com o campeão deles, %d cada: +%d
+O campeão deles vence, %d a %d
+Seu aliado volta para casa
+Seu curandeiro devolve uma vida
+Os goblins soltam a bomba!
+A bomba dos goblins acerta! Um quarto da força dele se foi
+O balão dos goblins! Mantenha as redes deles longe dele, e ele bombardeia o invasor que vem
+Você passou pela emboscada: +%d
+A canhoneira deles: %d redes a derrubam, e ela revida
 Escoltado em segurança: +%d
 Conseguiu passar, enroscado
+A necrópole se afasta à deriva
+A tempestade passa
 O zepelim deles vai embora
+O balão dos goblins caiu: sem bomba desta vez
+Uma rede no balão dos goblins: mais %d e ele cai
 Uma rede no zepelim do seu lado
+A canhoneira deles caiu! +%d
+A necrópole cai! +%d
+Al'Akir foi repelido! +%d
 O zepelim deles caiu! +%d
 O draco foge! +%d
 %s bater as asas  ·  desvie de copas das árvores, redes, fogo e zepelins: os do seu lado são amigos
@@ -1796,6 +1832,9 @@ Conclua rodadas para subir no placar  ·  abatido: a rodada de novo, por %d%% do
 %d de ouro para gastar
 Fácil
 Redes espalhadas
+Escudo
+Você %d, o campeão deles %d
+Céu %d%%
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar a rodada %d de novo, melhorias mantidas

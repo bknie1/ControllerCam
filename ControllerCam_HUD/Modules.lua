@@ -306,7 +306,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightGameSound", kind = "boolean", default = true, command = "flightgamesound",
     section = "Quests, chat and map", label = "Flight game: sounds",
-    tip = "the game's own sounds in the flight game: coins as a rider is netted, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those",
+    tip = "the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those",
 })
 
 ns.RegisterSetting({
