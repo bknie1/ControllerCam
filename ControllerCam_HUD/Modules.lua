@@ -76,8 +76,8 @@ local MODULES = {
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
     { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, keys = { blackjackCoach = true },
-      commands = { "poker", "blackjack", "bjcoach", "tinderbox", "duel" },
-      bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Blackjack", "ControllerCamHUD_Duel" } },
+      commands = { "poker", "blackjack", "bjcoach", "dice", "liarsdice", "tinderbox", "duel" },
+      bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Blackjack", "ControllerCamHUD_LiarsDice", "ControllerCamHUD_Duel" } },
 }
 
 local MO = { list = MODULES, byAddon = {}, bySwitch = {}, byCommand = {} }
