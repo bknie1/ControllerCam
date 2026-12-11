@@ -1,8 +1,14 @@
 -- ControllerCam HUD: Blackjack against the house (the window). /cchud blackjack, or its key binding.
 -- At the top, the house's cards (one face down until it plays), its total and its bank; under them what just
--- happened and the coach's word (the count, the book); beside that the NPC players sitting with you this match,
--- each with their chips and cards; then your cards and your total; at the bottom your chips and your bet. The end
--- of a hand, and of a match, across the felt. With the controller: between hands the d-pad sets the bet (up and down
+-- happened; then your cards and your total; under your cards the coach's word (the count, the book), a line for
+-- each thing it says; at the bottom your chips and your bet. The NPC players sitting with you this match are at
+-- the two edges of the felt, beside the rows of cards: each their name, their chips, their cards and how their hand
+-- went, one under the other. The end of a hand, and of a match, across the felt: while it is there what just
+-- happened waits, and comes up as it goes. Every text here is drawn at the HUD's text size (1.5 times the sizes
+-- of U.TEXT as it comes), so what is said and the coach are measured: neither reaches your cards or leaves the
+-- felt (written smaller when there is much: W.FIT). Chips won or lost count to their new number; a bust knocks
+-- your total, a blackjack lands it, an achievement or the house's broken bank opens a gold ring. With Reduce
+-- animations on nothing moves or counts. With the controller: between hands the d-pad sets the bet (up and down
 -- by B.STEP, left and right by five times that), A deals and Y shows or hides the count; in a hand A hits, X stands,
 -- Y doubles (on your first two cards); B closes the window (a hand you were playing waits for you). With the mouse:
 -- click the words at the bottom. The d-pad and B are bound to the window while it is open, A, X and Y only while
@@ -13,16 +19,25 @@ local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file 
 local L = ns.L
 local K, B, U = ns.Cards, ns.Blackjack, ns.TableUI   -- (the look every table game shares: TableUI.lua)
 
-local W = { house = {}, you = {}, seats = {} }
+local W = { house = {}, you = {}, seats = {}, nums = {} }
 ns.BlackjackWindow = W
 
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 W.CARDS = 8             -- cards shown in a hand at most (a ninth cannot be under 21)
 local GAP = 8
-W.SEATS = 2             -- NPC players' places: one each side of the middle (B.SEATS: how many sit down)
-local SEAT_W, SEAT_H, SEAT_STEP = 150, 72, 16   -- (their cards overlap, SEAT_STEP apart)
-local MIDDLE = 400      -- what is said, and the coach, between the seats
+W.SEATS = 2             -- NPC players' places: one at each edge of the felt (B.SEATS: how many sit down)
+local SEAT_W, SEAT_H, SEAT_Y = 92, 106, -166   -- (beside the rows of cards, in the room left of and right of them)
+local BANNER_Y = 212    -- the banner: between the house's cards and your total
+local MIDDLE = 400      -- what is said, between the house's cards and yours
+local TOP, FOOT = 50, 412       -- the felt, from the stage's top
+local SAID_Y, NAME_Y, YOU_Y, COACH_Y = -176, -248, -272, -364   -- what is said; your total; your cards; the coach
+W.ROOM = SAID_Y - YOU_Y - 4     -- how tall what is said may be: it ends above your cards
+W.COACH_ROOM = FOOT + COACH_Y - 4      -- and the coach: it ends above the felt's foot
+W.FIT = { 1, 0.9, 0.8 }         -- a text with much to say, at these shares of its size: the first that has room
+W.COUNT = 0.5                   -- seconds chips won or lost take to count to their new number
+W.BUST, W.NATURAL = { 7, 0.3, 0.04 }, { 1.6, 0.25 }   -- your total knocked aside (how far, how long, the way out); landed
+W.CHEER = { 0.4, 2.6, 0.7, 0.8 }                      -- the gold ring: from, to (times its size), seconds, strength
 
 local frame, stage         -- (stage: where its things are laid out, scaled to the window: U.Stage)
 
@@ -44,8 +59,8 @@ end
 
 local function Build()
     frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Blackjack"], W)
-    stage = U.Stage(frame, 40, 396)
-    U.Felt(frame, 44, 392)
+    stage = U.Stage(frame, TOP - 4, FOOT + 4)
+    U.Felt(frame, TOP, FOOT)
     frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2."])
 
     local x0 = Row(W.house, -82)
@@ -54,35 +69,53 @@ local function Build()
     frame.bank = U.Text(stage, "head", "RIGHT")
     frame.bank:SetPoint("TOPRIGHT", stage, "TOPRIGHT", -x0, -58)
     frame.said = U.Text(stage, "body", "CENTER")
-    frame.said:SetPoint("TOP", stage, "TOP", 0, -176)
+    frame.said:SetPoint("TOP", stage, "TOP", 0, SAID_Y)
     frame.said:SetWidth(MIDDLE)
     if frame.said.SetWordWrap then frame.said:SetWordWrap(true) end
+    -- the coach: under your cards, across the felt, so each thing it says keeps to one line
     frame.coach = U.Text(stage, "note", "CENTER")
-    frame.coach:SetPoint("TOP", frame.said, "BOTTOM", 0, -4)
-    frame.coach:SetWidth(MIDDLE)
+    frame.coach:SetPoint("TOP", stage, "TOP", 0, COACH_Y)
+    frame.coach:SetWidth(U.WIDTH - 2 * (U.INSET + 10))
     if frame.coach.SetWordWrap then frame.coach:SetWordWrap(true) end
     frame.coach:SetTextColor(unpack(U.COLOURS.title))
+    -- A seat: its things one under the other, each hung on the one above, so no text runs under the cards
+    -- whatever the text size
     for i = 1, W.SEATS do
         local p = U.Panel(stage, SEAT_W, SEAT_H)
-        p:SetPoint("TOPLEFT", stage, "TOPLEFT", i == 1 and U.INSET or (U.WIDTH - U.INSET - SEAT_W), -172)
+        p:SetPoint("TOPLEFT", stage, "TOPLEFT", i == 1 and (U.INSET + 2) or (U.WIDTH - U.INSET - 2 - SEAT_W), SEAT_Y)
         p.name = U.Text(p, "body")
         p.name:SetPoint("TOPLEFT", p, "TOPLEFT", 6, -5)
+        p.name:SetWidth(SEAT_W - 12)
+        if p.name.SetWordWrap then p.name:SetWordWrap(false) end
         p.chips = U.Text(p, "note")
-        p.chips:SetPoint("TOPLEFT", p.name, "BOTTOMLEFT", 0, -2)
-        p.state = U.Text(p, "note", "RIGHT")
-        p.state:SetPoint("TOPRIGHT", p, "TOPRIGHT", -6, -6)
-        p.state:SetTextColor(1, 1, 1)
+        p.chips:SetPoint("TOPLEFT", p.name, "BOTTOMLEFT", 0, -1)
         p.cards = {}
-        for k = 1, W.CARDS do
-            p.cards[k] = U.Card(p, "small")
-            U.Place(p.cards[k], "BOTTOMLEFT", p, "BOTTOMLEFT", 6 + (k - 1) * SEAT_STEP, 5)
-        end
+        for k = 1, W.CARDS do p.cards[k] = U.Card(p, "small") end
+        p.state = U.Text(p, "note")
+        p.state:SetPoint("TOPLEFT", p.cards[1], "BOTTOMLEFT", 0, -3)
+        p.state:SetTextColor(1, 1, 1)
         p:Hide()
         W.seats[i] = p
     end
-    Row(W.you, -272)
+    Row(W.you, YOU_Y)
     frame.youName = U.Text(stage, "head")
-    frame.youName:SetPoint("TOPLEFT", stage, "TOPLEFT", x0, -248)
+    frame.youName:SetPoint("TOPLEFT", stage, "TOPLEFT", x0, NAME_Y)
+
+    -- The banner goes over the cards. The shared window makes it on the window itself, and the game draws a
+    -- window's own things under its child frames: the stage, with the felt and every card on it.
+    local over = CreateFrame("Frame", nil, frame)
+    over:SetAllPoints(frame)
+    over:SetFrameLevel((stage:GetFrameLevel() or frame:GetFrameLevel() or 1) + 20)
+    frame.bannerBack:SetParent(over)
+    frame.banner:SetParent(over)
+    frame.over = over
+    frame.cheer = over:CreateTexture(nil, "ARTWORK", nil, 2)   -- the gold ring of an achievement, of a match won
+    frame.cheer:SetTexture(ns.media.ring)
+    frame.cheer:SetSize(110, 110)
+    frame.cheer:SetPoint("CENTER", frame.banner, "CENTER")
+    if frame.cheer.SetBlendMode then frame.cheer:SetBlendMode("ADD") end
+    frame.cheer:SetVertexColor(U.COLOURS.gold[1], U.COLOURS.gold[2], U.COLOURS.gold[3], 1)
+    frame.cheer:SetAlpha(0)                                    -- (after its colour: a texture has one strength)
 
     frame.chips, frame.bet, frame.amount = frame.score.left, frame.score.right, frame.score.note
     U.Keys(W, "Blackjack", W.KEYS, frame)
@@ -102,6 +135,79 @@ end
 
 local WON = { blackjack = true, win = true, houseBust = true }
 
+-- What is said, in the room it has: at its own size, or the first smaller one that fits (W.FIT). True when it
+-- fits, or when the client cannot say how tall it is.
+local function Fit(fs, text, room)
+    fs:SetText(text)
+    for _, k in ipairs(W.FIT) do
+        ns.SetFontScale(fs, k)
+        local tall = fs.GetStringHeight and fs:GetStringHeight()
+        if type(tall) ~= "number" or tall <= room then return true end
+    end
+    return false
+end
+
+-- A seat's cards in a row under its chips: side by side while they have room, over one another when there are
+-- more, never past the panel
+local function SeatCards(p, n)
+    local wide = U.CARD.small[1]
+    local step = n > 1 and math.min(wide + 2, (SEAT_W - 12 - wide) / (n - 1)) or wide + 2
+    if p.step == step then return end
+    p.step = step
+    for k, c in ipairs(p.cards) do U.Place(c, "TOPLEFT", p.chips, "BOTTOMLEFT", (k - 1) * step, -4) end
+end
+
+-- The coach's lines: a fresh shoe's word goes on the count's line, before it, so it has two things to say at most
+local function Coach(text)
+    local first, rest = text:match("^(.-)\n(.*)$")
+    if rest and rest:find("\n", 1, true) then return first .. "  " .. rest end
+    return text
+end
+
+-- A number of chips on the table (the house's bank, yours): written at once, or, at a hand's end (count),
+-- counted from what it showed to what it is now
+local function Number(key, fs, text, value, count)
+    local n = W.nums[key]
+    if not n then n = {}; W.nums[key] = n end
+    if n.value == value and n.tween then return end           -- (on its way there)
+    if n.tween then n.tween:Cancel(); n.tween = nil end
+    local from = n.value
+    n.value = value
+    if count and from and from ~= value and not ns.Calm() then
+        n.tween = ns.Tween(W.COUNT, function(k)
+            fs:SetText(text:format(math.floor(from + (value - from) * k + 0.5)))
+        end, function() n.tween = nil end)
+    else
+        fs:SetText(text:format(value))
+    end
+end
+
+local function Counted()                                      -- every number at rest (the window closed)
+    for _, n in pairs(W.nums) do if n.tween then n.tween:Finish() end end
+    W.nums = {}
+end
+
+-- While the banner is across the felt, what just happened waits under it, and comes up as the banner goes
+local function Linear(k) return k end
+local function Speak()
+    if W.hush then W.hush:Cancel(); W.hush = nil end
+    frame.said:SetAlpha(1)
+end
+local function Hush()
+    Speak()
+    local hold, out = U.BANNER_IN + U.BANNER_HOLD, U.BANNER_OUT
+    W.hush = ns.Tween(hold + out, function(k)
+        local t = k * (hold + out)
+        frame.said:SetAlpha(t <= hold and 0 or math.min(1, (t - hold) / out))
+    end, function() W.hush = nil end, Linear)
+end
+
+local function Red(text)
+    local c = U.COLOURS.lost
+    local function Byte(v) return math.floor(v * 255 + 0.5) end
+    return ("|cff%02x%02x%02x%s|r"):format(Byte(c[1]), Byte(c[2]), Byte(c[3]), text)
+end
+
 -- The NPC players sitting with you: their chips, their cards, how their hand went
 local function Seats(h)
     local seats = B.Seats()
@@ -114,6 +220,7 @@ local function Seats(h)
             p.name:SetText(name)
             p.chips:SetText(seat and L["%d chips"]:format(seat.chips) or L["Out"])
             p.state:SetText(hand and #hand.cards > 0 and B.SeatSaid(hand) or "")
+            SeatCards(p, hand and #hand.cards or 0)
             for k, c in ipairs(p.cards) do
                 U.Paint(frame, c, hand and hand.cards[k], false, (k - 1) * U.DEAL_STEP)
             end
@@ -128,6 +235,7 @@ end
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
     local h = B.hand
+    local ended = U.Changed(W, "done", h and h.phase == "done" and h)       -- (a hand just over)
     local hidden = h ~= nil and not h.shown
     Paint(W.house, h and h.house, hidden)
     Paint(W.you, h and h.you, false)
@@ -138,8 +246,15 @@ function W:Refresh()
     else
         frame.houseName:SetText(L["The house"])
     end
-    frame.youName:SetText(h and (U.GOLD .. L["You: %d"]:format(B.Total(h.you)) .. "|r") or "")
-    frame.bank:SetText(L["The house's bank: %d"]:format(B.Bank()))
+    local total = h and B.Total(h.you)
+    local bust = total ~= nil and total > 21
+    frame.youName:SetText(h and (bust and Red(L["You: %d"]:format(total)) or (U.GOLD .. L["You: %d"]:format(total) .. "|r")) or "")
+    if U.Changed(W, "bust", bust and h) then                                -- over 21: your total is knocked aside
+        ns.FX.Jolt(frame.youName, W.BUST[1], 0, W.BUST[2], W.BUST[3])
+    elseif U.Changed(W, "natural", h and B.Blackjack(h.you) and h) then     -- a blackjack: it lands
+        ns.FX.Pop(frame.youName, W.NATURAL[1], W.NATURAL[2])
+    end
+    Number("bank", frame.bank, L["The house's bank: %d"], B.Bank(), ended)
     Seats(h)
     local said = ""
     if not h then
@@ -151,33 +266,41 @@ function W:Refresh()
     elseif h.phase == "done" then
         said = B.Said(h)
     end
+    local feats = ""
     for _, f in ipairs(h and h.phase == "done" and h.feats or {}) do
-        said = (said ~= "" and (said .. "\n") or "") .. U.GOLD .. L["Achievement: %s"]:format(f.name) .. "|r"
+        feats = feats .. "\n" .. U.GOLD .. L["Achievement: %s"]:format(f.name) .. "|r"
     end
     local match = B.MatchSaid()
-    if match and not (h and h.phase ~= "done") then
-        said = (said ~= "" and (said .. "\n") or "") .. match
+    match = match and not (h and h.phase ~= "done") and ("\n" .. match) or ""
+    local function Lines(...) return (table.concat({ ... }):gsub("^\n", "")) end
+    -- (too much to say even written small: the first achievement was across the felt, and each one is kept)
+    if not Fit(frame.said, Lines(said, feats, match), W.ROOM) and feats ~= "" then
+        Fit(frame.said, Lines(said, match), W.ROOM)
     end
-    frame.said:SetText(said)
-    frame.coach:SetText(B.CoachSaid() or "")
-    frame.chips:SetText(L["%d chips"]:format(B.Chips()))
+    if not (h and h.phase == "done") then Speak() end                       -- (nothing waits for a banner now)
+    Fit(frame.coach, Coach(B.CoachSaid() or ""), W.COACH_ROOM)
+    Number("chips", frame.chips, L["%d chips"], B.Chips(), ended)
     local betting = B.Betting()
     frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
 
     -- a bet down; the end of a hand across the felt
     if U.Changed(W, "bet", h) then U.Sound("chips") end                     -- (a new hand)
-    if U.Changed(W, "done", h and h.phase == "done" and h) then
+    if ended then
         local net = (h.paid or 0) - h.bet
+        Hush()
+        if h.feats or h.over == "won" then                                   -- (the gold ring of a great moment)
+            ns.FX.Ring(frame.cheer, W.CHEER[1], W.CHEER[2], W.CHEER[3], W.CHEER[4])
+        end
         if h.feats then                                                      -- (an achievement, over the hand's end)
-            U.Banner(frame, L["Achievement: %s"]:format(h.feats[1].name), true, 220)
+            U.Banner(frame, L["Achievement: %s"]:format(h.feats[1].name), true, BANNER_Y)
         elseif h.over then                                                   -- (the match's end, over the hand's)
             U.Banner(frame, h.over == "won" and L["You broke the house!"]
                 or (h.over == "richer" and L["%s wins the match"]:format(B.Mine().winner or "?") or L["The house wins the match"]),
-                h.over == "won", 220)
+                h.over == "won", BANNER_Y)
         else
             U.Banner(frame, net > 0 and L["You win %d"]:format(net) or (net < 0 and L["You lose %d"]:format(-net) or L["A push"]),
-                WON[h.result] and true or (net < 0 and false or nil), 220)
+                WON[h.result] and true or (net < 0 and false or nil), BANNER_Y)
         end
     end
 
@@ -214,11 +337,15 @@ function W:Pad(key)
     return true
 end
 
-function W:Close() U.Close(self) end
+function W:Close()
+    if frame then Counted(); Speak() end
+    U.Close(self)
+end
 
 function W:Toggle()
     if not frame then Build() end
     if frame:IsShown() then self:Close(); return false end
+    Counted()
     U.Open(self)
     self:Refresh()
     return true

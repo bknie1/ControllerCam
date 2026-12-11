@@ -43869,6 +43869,218 @@ class SoloTableGames(unittest.TestCase):
         self.assertIn("A time to bet more.", W.frame.coach.text)
         self.assertEqual(e.errors(), [])
 
+    # ---- the Blackjack table's look and motion ------------------------------------------------------------------
+    def ended(self, e, B):
+        """The hand in play, played out by the others and the house."""
+        for _ in range(100):
+            if B.hand.phase == "done":
+                return
+            e.update(0.1, 0.1)
+        self.fail("the hand never ended")
+
+    def test_blackjack_the_coach_speaks_under_your_cards_a_line_for_each_thing(self):
+        e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])
+        f, U = W.frame, e.ns.TableUI
+        self.assertEqual((f.coach.points[1][1], f.coach.points[1][5]), ("TOP", -364))   # your cards: -272, 86 tall
+        self.assertTrue(e.same(f.coach.points[1][2], f.stage))
+        self.assertEqual(f.coach.width, U.WIDTH - 2 * (U.INSET + 10))              # across the felt: a line each
+        self.assertEqual((f.said.points[1][5], f.said.width), (-176, 400))         # what is said keeps the middle,
+        self.assertTrue(e.same(f.said.points[1][2], f.stage))                      # (and no longer carries the coach)
+        self.assertEqual((W.ROOM, W.COACH_ROOM), (92, 44))                         # down to your cards; to the felt's foot
+        self.assertEqual(list(f.stageRows.values()), [46, 416])                    # (the felt a little longer for it)
+        self.press(e, W, "PAD1")
+        self.assertEqual(f.coach.text.count("\n"), 1)                             # the count, and the book
+        B.shuffled = True                                                          # a fresh shoe: a third thing to say
+        W.Refresh(W)
+        first, second = f.coach.text.split("\n")
+        self.assertTrue(first.startswith("A fresh shoe: the count starts again at 0.  The count: "))
+        self.assertEqual(second, "The book says: double.")
+        self.assertEqual(f.coach.fontK, 1)
+        e.lua.execute("""local Lay = dofile('%s')                  -- (its height, as the layout tests guess it)
+            local coach = ControllerCamHUD.ns.BlackjackWindow.frame.coach
+            coach.GetStringHeight = function(self) local _, _, _, tall = Lay.textSize(self); return tall end"""
+                      % os.path.join(HERE, "layout.lua").replace("\\", "/"))
+        W.Refresh(W)
+        self.assertEqual(f.coach.fontK, 1)                                         # two lines have room
+        self.assertLessEqual(f.coach.GetStringHeight(f.coach), W.COACH_ROOM)
+        W.COACH_ROOM = 30                                                          # less: written smaller
+        W.Refresh(W)
+        self.assertEqual(f.coach.fontK, 0.9)
+        self.assertLessEqual(f.coach.GetStringHeight(f.coach), W.COACH_ROOM)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_npc_players_sit_at_the_edges_of_the_felt_their_things_one_under_the_other(self):
+        e, B, W = self.blackjack(["Th", "Ta", "5g", "9s", "8h", "Tg", "2s", "7h", "2a", "2h", "3a", "Qh"],
+                                 seats=[("Tilda", 1200), ("Grukk", 400)])
+        U = e.ns.TableUI
+        left, right = W.seats[1], W.seats[2]
+        row = W.you[1].base[4]                                                     # where the rows of cards begin
+        self.assertEqual((left.points[1][4], left.points[1][5], left.width), (U.INSET + 2, -166, 92))
+        self.assertLess(left.points[1][4] + left.width, row)                       # left of every card on the felt,
+        self.assertEqual(right.points[1][4], U.WIDTH - U.INSET - 2 - 92)
+        self.assertGreater(right.points[1][4], row + 8 * (U.CARD.large[1] + 8) - 8)       # and right of the eighth
+        self.press(e, W, "PAD1")
+        for p in (left, right):                                                    # hung one on the other:
+            self.assertTrue(e.same(p.chips.points[1][2], p.name))                  # chips under the name,
+            self.assertTrue(e.same(p.cards[1].base[2], p.chips))                   # cards under the chips,
+            self.assertEqual((p.cards[1].base[1], p.cards[1].base[3]), ("TOPLEFT", "BOTTOMLEFT"))
+            self.assertTrue(e.same(p.state.points[1][2], p.cards[1]))              # how the hand went under the cards
+            self.assertEqual(p.name.wordWrap, False)
+        wide = U.CARD.small[1]
+        self.assertEqual(left.cards[2].base[4], wide + 2)                          # two cards: side by side
+        self.press(e, W, "PAD3")
+        self.ended(e, B)
+        n = len(list(B.hand.seats[2].cards.values()))                              # Grukk drew to 7 + 2 + 2 + 2 + 3...
+        self.assertGreaterEqual(n, 4)
+        last = right.cards[n]
+        self.assertLessEqual(last.base[4] + wide, right.width - 12)                # many: closer, never past the panel
+        self.assertLess(right.cards[2].base[4], wide + 2)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_what_is_said_never_reaches_your_cards(self):
+        # much to say at once: the hand, three achievements and the end of the match
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"], chips=2950, bank=50)
+        said = W.frame.said
+        e.lua.execute("""local Lay = dofile('%s')                  -- (its height, as the layout tests guess it)
+            local said = ControllerCamHUD.ns.BlackjackWindow.frame.said
+            said.GetStringHeight = function(self) local _, _, _, tall = Lay.textSize(self); return tall end"""
+                      % os.path.join(HERE, "layout.lua").replace("\\", "/"))
+        tall = lambda: said.GetStringHeight(said)
+        self.press(e, W, "PAD1")
+        self.press(e, W, "PAD3")
+        self.assertIn("draws until it beats", said.text)
+        self.assertEqual(said.fontK, 1)                            # a line or two: as it is
+        self.ended(e, B)                                           # the house busts: its bank is broken, you hold 3000
+        self.assertEqual(B.Over(), "won")
+        lines = plain(said.text).split("\n")
+        self.assertEqual(lines, ["The house busts. You win 50.", "Achievement: Lucky Hand",
+                                 "Achievement: Broke the House", "Achievement: High Roller",
+                                 "You broke the house! The match is yours."])
+        self.assertEqual(said.fontK, 0.9)                          # five lines: written a little smaller,
+        self.assertLessEqual(tall(), W.ROOM)                       # and above your cards
+        W.ROOM = 80                                                # less room: smaller again
+        W.Refresh(W)
+        self.assertEqual(said.fontK, 0.8)
+        self.assertEqual(len(plain(said.text).split("\n")), 5)
+        self.assertLessEqual(tall(), W.ROOM)
+        W.ROOM = 45                                                # no room even small: the achievements give way
+        W.Refresh(W)
+        self.assertEqual(plain(said.text).split("\n"), [lines[0], lines[4]])
+        self.assertEqual(said.fontK, 1)
+        self.assertLessEqual(tall(), W.ROOM)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_the_banner_is_over_the_cards_and_what_is_said_waits_for_it(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h", "Th", "6a", "7g", "Ts"])
+        f, U = W.frame, e.ns.TableUI
+        self.assertTrue(e.same(f.banner.parent, f.over))           # above the stage: the felt and every card
+        self.assertTrue(e.same(f.bannerBack.parent, f.over))
+        self.assertGreater(f.over.level, f.stage.level or 0)
+        self.press(e, W, "PAD1")
+        self.assertEqual(f.said.alpha, 1)
+        self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertTrue(f.banner.shown)
+        self.assertEqual(f.said.text, "The house busts. You win 50.")
+        self.assertEqual(f.said.alpha, 0)                          # the banner says it first
+        e.update(U.BANNER_IN + U.BANNER_HOLD - 0.3, 0.1)
+        self.assertEqual(f.said.alpha, 0)
+        e.update(0.3 + U.BANNER_OUT / 2, 0.05)
+        self.assertTrue(0 < f.said.alpha < 1)                      # coming up as the banner goes
+        e.update(U.BANNER_OUT, 0.05)
+        self.assertEqual(f.said.alpha, 1)
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h", "Th", "6a", "7g", "Ts"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual(f.said.alpha, 0)
+        self.press(e, W, "PAD1")                                   # the next hand dealt while the banner is up:
+        self.press(e, W, "PAD3")                                   # what is said is there at once
+        self.assertIn("draws until it beats", f.said.text)
+        self.assertEqual(f.said.alpha, 1)
+        e.update(1, 0.1)
+        self.assertEqual(f.said.alpha, 1)                          # (and the banner's wait is over)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_chips_won_count_to_their_number_and_a_bet_goes_down_at_once(self):
+        number = lambda text: int(re.sub(r"\D", "", text))
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        f = W.frame
+        self.press(e, W, "PAD1")
+        self.assertEqual(f.chips.text, "950 chips")                # your bet: at once
+        self.press(e, W, "PAD3")
+        self.ended(e, B)                                           # the house busts and pays 50 out of its bank
+        self.assertEqual((B.Chips(), B.Bank()), (1050, 950))
+        self.assertTrue(950 <= number(f.chips.text) < 1050, f.chips.text)     # counting up,
+        self.assertTrue(950 < number(f.bank.text) <= 1000, f.bank.text)       # as the bank counts down
+        e.update(W.COUNT / 2, 0.05)
+        self.assertTrue(950 < number(f.chips.text) < 1050, f.chips.text)
+        e.update(W.COUNT, 0.05)
+        self.assertEqual((f.chips.text, f.bank.text), ("1050 chips", "The house's bank: 950"))
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertLess(number(f.chips.text), 1100)
+        self.press(e, W, "PAD2")                                   # B: the window closed while it counts
+        e.cmd("blackjack")
+        self.assertEqual((f.chips.text, f.bank.text), ("1100 chips", "The house's bank: 900"))
+        e.db.reduceMotion = True                                   # Reduce animations: nothing counts
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual((f.chips.text, f.bank.text), ("1150 chips", "The house's bank: 850"))
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_a_bust_knocks_your_total_and_a_blackjack_lands_it(self):
+        e, B, W = self.blackjack(["Th", "7g", "6a", "Ts", "9h"])   # you 16, and then a 9
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        name = W.frame.youName
+        self.press(e, W, "PAD1")
+        self.assertIn("You: 16", name.text)
+        self.assertIsNone(name.groups)                             # nothing yet
+        self.press(e, W, "PAD1")                                   # A: hit: 25
+        self.assertEqual(plain(name.text), "You: 25")
+        self.assertTrue(name.text.startswith("|cffd97366"), name.text)        # red,
+        knock = name.groups[1]                                     # and knocked aside
+        self.assertEqual((knock.plays, knock.anims[1].kind, knock.anims[1].dx, knock.anims[1].dy),
+                         (1, "Translation", W.BUST[1], 0))
+        self.assertAlmostEqual(knock.anims[1].duration + knock.anims[2].duration, W.BUST[2])
+        W.Refresh(W)
+        self.assertEqual(knock.plays, 1)                           # once
+        self.stack(e, ["Ah", "6a", "Ks", "Ts"])                    # an Ace and a King: blackjack
+        self.ended(e, B)
+        self.press(e, W, "PAD1")
+        self.assertTrue(B.Blackjack(B.hand.you))
+        self.assertTrue(name.text.startswith(e.ns.TableUI.GOLD))
+        land = name.groups[2]
+        self.assertEqual((land.plays, land.anims[1].kind, land.anims[1]["from"], land.anims[1].to),
+                         (1, "Scale", W.NATURAL[1], 1))
+        self.assertEqual(knock.plays, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_a_gold_ring_opens_for_an_achievement_and_a_broken_bank(self):
+        e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        ring = W.frame.cheer
+        self.assertTrue(e.same(ring.parent, W.frame.over))
+        self.assertEqual((ring.alpha, ring.drawn), (0, 0))         # at rest it is not seen
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual(W.frame.banner.text, "You win 50")
+        self.assertIsNone(ring.groups)                             # an ordinary win: no ring
+        e.db.blackjack.bank = 50                                   # all the house has left
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual(B.Over(), "won")
+        self.assertEqual(plain(W.frame.banner.text), "Achievement: Broke the House")
+        anims = {a.kind: a for a in ring.groups[1].anims.values()}
+        self.assertEqual((ring.groups[1].plays, anims["Scale"]["from"], anims["Scale"].to, anims["Alpha"]["from"]),
+                         (1, W.CHEER[1], W.CHEER[2], W.CHEER[4]))
+        self.assertEqual(list(ring.vcolor.values())[:3], list(e.ns.TableUI.COLOURS.gold.values()))
+        self.assertEqual(e.errors(), [])
+
 
 def ok_of(result):
     """A Lua function's answer that may come with a reason (true, or false and why): only whether it is true."""
