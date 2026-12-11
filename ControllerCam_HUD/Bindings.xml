@@ -70,6 +70,9 @@
 	<Binding name="CCHUD_BLACKJACK" category="ADDONS">
 		ControllerCamHUD_Blackjack()
 	</Binding>
+	<Binding name="CCHUD_DICE" category="ADDONS">
+		ControllerCamHUD_LiarsDice()
+	</Binding>
 	<Binding name="CCHUD_DUEL" category="ADDONS">
 		ControllerCamHUD_Duel()
 	</Binding>
