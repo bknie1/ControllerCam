@@ -109,7 +109,9 @@ il nome di un giocatore nel colore della sua classe sulle targhette e nel riquad
 L'altra fazione: colori
 il colore del bordo e dell'evidenziazione sulle barre dell'altra fazione: quello della fazione (Alleanza blu, Orda rosso) o il rosso di un nemico, qualunque sia la fazione
 Soglia di esecuzione sulle barre nemiche
-un nemico a un quarto della salute o meno: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette
+un nemico abbastanza basso per la tua esecuzione (la quota di salute indicata dall'incantesimo stesso: Martello dell'Ira, Esecuzione, Tiro Mortale), o a un quarto della salute per una classe che non ne ha: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette
+Ultima fase sul tuo bersaglio
+per una classe con un'esecuzione, appena il bersaglio è abbastanza basso: un bordo rovente e tremante dove finisce la sua salute, e ciò che resta pulsa come un cuore impazzito, più veloce man mano che si esaurisce. Si ferma nell'istante in cui il bersaglio viene curato fuori portata, muore o cambia. Gli effetti discreti e "Riduci le animazioni" lo tengono fermo
 Scudi sulle barre della salute
 quanto assorbirà ancora uno scudo su un'unità, come una fascia blu argento dal fondo della sua barra della salute: sui tuoi riquadri, su quello del bersaglio, del gruppo e sulle targhette
 Nomi dei guaritori in arrivo
