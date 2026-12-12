@@ -180,6 +180,13 @@ local function Build()
     frame.boostRow = CreateFrame("Frame", nil, frame)
     frame.boostRow:SetSize(CB.BOOST_MAX * (CB.BOOST_ICON + CB.BOOST_GAP), CB.BOOST_ICON)
     frame.boostRow:SetPoint("BOTTOMRIGHT", bar, "TOPRIGHT", 0, CB.ROOM)
+    -- the whole batch of crafts, under the name (Queue below)
+    frame.queue = ns.CreateBar(frame, W, 8)
+    frame.queue.fill:SetMinMaxValues(0, 1)
+    frame.queue.text = ns.FontString(frame.queue, 10, "LEFT")
+    frame.queue.text:SetPoint("LEFT", frame.queue, "RIGHT", 8, 0)
+    frame.queue.text:SetTextColor(unpack(C.muted))
+    frame.queue:Hide()
     frame:Hide()
     CB.frame, CB.bar = frame, bar
     CB.art = ns.CastArt.Attach(bar, 1)                 -- what works on the bar while it fills (CastArt.lua)
@@ -871,6 +878,63 @@ function CB.Describe()
             hits.can and "yes" or "no, so a cast taken from you looks like one you dropped") }
 end
 
+---------------------------------------------------------------------------
+-- A batch of crafts (Create All, or a set amount): under the name, a second bar for the whole lot, with which one
+-- you are on and the time left
+---------------------------------------------------------------------------
+CB.QUEUE_H, CB.QUEUE_DROP = 8, 19
+CB.QUEUE_WAIT = 3                -- seconds without the next craft beginning: the batch is over
+
+function CB.Queue(spell, count)
+    spell, count = ns.Plain(spell), ns.Plain(count)
+    CB.queue = (type(count) == "number" and count > 1)
+        and { total = math.floor(count), done = 0, spell = type(spell) == "number" and spell or nil, at = GetTime() }
+        or nil
+end
+
+-- A cast begins: the batch's next, or something else (and the batch is over)
+local function QueueCast(spellID, trade)
+    local q = CB.queue
+    if not q then return end
+    spellID = ns.Plain(spellID)
+    if ns.IsSecret(trade) or not trade or (q.spell and spellID and q.spell ~= spellID)
+        or GetTime() - q.at > CB.QUEUE_WAIT or q.done >= q.total then CB.queue = nil end
+end
+
+local function QueueDraw(now)
+    local q, line = CB.queue, frame.queue
+    if not (q and not CB.fishing and not CB.demo and (q.each or (CB.casting and CB.timed))) then
+        line:Hide()
+        return
+    end
+    local p, left = 0, 0
+    if CB.casting and CB.timed then
+        q.each = CB.stop - CB.start
+        p = ns.Clamp((now - CB.start) / q.each, 0, 1)
+        left = math.max(0, CB.stop - now) + (q.total - q.done - 1) * q.each
+    else
+        left = (q.total - q.done) * q.each
+    end
+    line:ClearAllPoints()
+    line:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -((CB.under or CB.ROOM) + CB.QUEUE_DROP))
+    line.fill:SetValue((q.done + p) / q.total)
+    local secs = math.ceil(left)
+    line.text:SetText(("%d/%d   %d:%02d"):format(math.min(q.total, q.done + (CB.casting and 1 or 0)), q.total,
+        math.floor(secs / 60), secs % 60))
+    line:Show()
+end
+
+local hooked
+local function HookCrafts()
+    if hooked or type(hooksecurefunc) ~= "function" then return end
+    hooked = true
+    local T = rawget(_G, "C_TradeSkillUI")
+    if type(T) == "table" and T.CraftRecipe then
+        pcall(hooksecurefunc, T, "CraftRecipe", function(id, n) CB.Queue(id, n or 1) end)
+    end
+    if rawget(_G, "DoTradeSkill") then pcall(hooksecurefunc, "DoTradeSkill", function(_, n) CB.Queue(nil, n or 1) end) end
+end
+
 local function Stop()
     frame:SetScript("OnUpdate", nil)
     frame:Hide()
@@ -914,11 +978,12 @@ local function OnUpdate()
         else
             CB.art:Update(nil, nil, now)
             Pop(now)
+            QueueDraw(now)
             if not CB.up then frame:SetAlpha(ns.Clamp((CB.until_ - now) / CB.FADE, 0, 1)) end
         end
         return
     end
-    if not CB.timed then return end
+    if not CB.timed then QueueDraw(now); return end
     if now >= CB.stop then
         CB:Result(false)
         return
@@ -932,6 +997,7 @@ local function OnUpdate()
         CB.up.upCastTime:SetText(("%.1f"):format(CB.stop - now))
     end
     CB.art:Update(fill, p, now)
+    QueueDraw(now)
     if not CB.channel and not CB.fishing and not CB.demo and ns.Rumble then ns.Rumble:Build(p) end   -- felt as it builds
     frame.time:SetText(("%.1f"):format(CB.stop - now))
     TimeGrow(CB.stop - now, now)
@@ -987,6 +1053,10 @@ function CB:Result(failed)
         -- fades, and so do the effects that helped the cast (Stop puts both away)
         self.combo, self.comboAt = 0, nil
         self.bump = nil
+    end
+    local q = CB.queue                                 -- a batch: one more made, or the batch broken off
+    if q and not self.demo then
+        if landed and self.castTrade then q.done, q.at = q.done + 1, GetTime() else CB.queue = nil end
     end
     self.casting, self.timed = false, false
     self.art:Finish(not failed, GetTime())
@@ -1044,7 +1114,7 @@ function CB:Refresh(event)
     if self.pop then TimeRest() end                     -- (the last cast's count was still fading)
     local cname, spellID, trade, icon = ns.CastLook.Casting("player")
     self.look = (not ns.UnitFrames.fake) and cname and ns.CastLook.Look(cname, spellID, trade) or nil
-    ns.CastLook.Own(self.look, icon, spellID)           -- which herb or ore it is, what is being made
+    ns.CastLook.Own(self.look, icon, spellID, cname)    -- which herb or ore it is, what is being made
     self.castName, self.castID, self.castTrade = cname, spellID, trade
     pcall(frame.label.SetText, frame.label, ns.CastLook.Label(name, self.look))
     self.nextFx = nil
@@ -1054,6 +1124,8 @@ function CB:Refresh(event)
     bar.charge:SetVertexColor(color[1], color[2], color[3], 1)
     self:Fishing(channel)
     if NEW[event] then                                  -- a cast begins: one more of a chain, or the first of one
+        QueueCast(spellID, trade)
+        frame.queue:SetColor(unpack(color))
         local now = GetTime()
         self.lostAt = nil                               -- (what took your control before it began did not take it)
         -- (not fishing, and not making things: twenty bandages are not a chain of spells)
@@ -1294,6 +1366,7 @@ function CB:Apply(run)
     if run and ns.db.castbar and ns.arranging then TellMove() end
     ns.SetBlizzardHidden(NATIVE, want)
     if want and not frame then Build() end
+    if want then HookCrafts() end
     if frame then Place() end
     CB.BoostApply(want and ns.db.castBoost)
     if want == self.active then

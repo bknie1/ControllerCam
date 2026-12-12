@@ -499,28 +499,60 @@ function K.CraftOf(spellID)
     return found
 end
 
--- What a recipe makes, as its icon: the item itself, else the recipe's own icon in the profession window. (The
--- cast's icon on this client is the spell's, which is not the thing you are making.)
-function K.Made(spellID)
-    local T = rawget(_G, "C_TradeSkillUI")
-    if not (T and ns.Plain(spellID)) then return nil end
-    if T.GetRecipeSchematic and C_Item and C_Item.GetItemIconByID then
-        local ok, s = pcall(T.GetRecipeSchematic, spellID, false)
-        local item = ok and type(s) == "table" and ns.Plain(s.outputItemID) or nil
-        if item then
-            local okIcon, icon = pcall(C_Item.GetItemIconByID, item)
-            if okIcon and ns.Plain(icon) then return icon end
+-- What a recipe makes and the first thing it uses up (item ids): as the game says, else as the profession window
+-- taught the Mentor (kept by the recipe's name, "Smelt Copper")
+local function Recipe(spellID, name)
+    local T, db = rawget(_G, "C_TradeSkillUI"), ns.db
+    local made, used
+    local function Id(v) v = ns.Plain(v); return type(v) == "number" and v > 0 and v or nil end
+    if T and ns.Plain(spellID) then
+        if T.GetRecipeSchematic then
+            local ok, s = pcall(T.GetRecipeSchematic, spellID, false)
+            if ok and type(s) == "table" then
+                made = Id(s.outputItemID)
+                local slot = type(s.reagentSlotSchematics) == "table" and s.reagentSlotSchematics[1]
+                local first = type(slot) == "table" and type(slot.reagents) == "table" and slot.reagents[1]
+                used = first and Id(first.itemID) or nil
+            end
+        end
+        if not made and T.GetRecipeItemLink then
+            local ok, link = pcall(T.GetRecipeItemLink, spellID)
+            link = ok and ns.Plain(link)
+            made = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
         end
     end
-    if T.GetRecipeInfo then
-        local ok, info = pcall(T.GetRecipeInfo, spellID)
-        if ok and type(info) == "table" then return ns.Plain(info.icon) end
+    if not made and db and type(name) == "string" and not ns.IsSecret(name) then
+        for _, kinds in pairs(db.skillKnown or {}) do
+            for _, recipes in pairs(kinds) do
+                if type(recipes) == "table" and type(recipes[name]) == "number" then made = recipes[name] end
+            end
+        end
     end
+    local notes = made and not used and db and db.skillMakes and db.skillMakes[made]
+    for id in pairs(notes and notes.r or {}) do
+        if not used or id < used then used = id end
+    end
+    return made, used
+end
+
+-- The icon of what you are making: the thing itself (a bar), else what goes into it (the ore). Nothing when neither
+-- is known.
+function K.Made(spellID, name)
+    local function Icon(item)
+        if not (item and C_Item and C_Item.GetItemIconByID) then return nil end
+        local ok, icon = pcall(C_Item.GetItemIconByID, item)
+        return ok and ns.Plain(icon) or nil
+    end
+    local made, used = Recipe(spellID, name)
+    local icon = Icon(made) or Icon(used)
+    ns.Note("craft: spell %s makes %s from %s, icon %s", tostring(ns.Plain(spellID)), tostring(made), tostring(used),
+        tostring(icon))
+    return icon
 end
 
 -- Your own cast's look, made its own: a herb as the kind of plant it is and in its colour, an ore's bar and
 -- chips in its metal's, and what you are making (the cast's icon) on the bar
-function K.Own(look, icon, spellID)
+function K.Own(look, icon, spellID, name)
     if not look then return look end
     if look.kind == "herbs" then
         local node = K.Node()
@@ -538,8 +570,11 @@ function K.Own(look, icon, spellID)
             look.land = { color = what.color, fx = look.fx }
         end
     elseif look.kind == "crafting" then
-        if (type(icon) == "number" or type(icon) == "string") and not ns.IsSecret(icon) then look.icon = icon end
-        look.icon = K.Made(spellID) or look.icon
+        -- (on this client a recipe's cast wears a generic icon: only an older one's cast icon is the item's own)
+        local T = rawget(_G, "C_TradeSkillUI")
+        if not (T and T.GetRecipeSchematic)
+            and (type(icon) == "number" or type(icon) == "string") and not ns.IsSecret(icon) then look.icon = icon end
+        look.icon = K.Made(spellID, name) or look.icon
         look.craft = K.CraftOf(spellID)
         local craft = look.craft and K.CRAFTS[look.craft]
         if craft then                                        -- its own colour, and no sparks off an anvil

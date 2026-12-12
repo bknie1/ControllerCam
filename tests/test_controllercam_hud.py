@@ -2037,6 +2037,53 @@ class CastLooks(unittest.TestCase):
             e.update(3, 0.05)
             self.assertEqual(e.errors(), [], trade)
 
+    def test_smelting_shows_the_bar_or_else_the_ore_never_the_spells_own_icon(self):
+        for setup, icon in (
+            ("return { outputItemID = 2840 }", 702840),                                    # the game says: the bar
+            ("return {}", 702840),                        # it does not: what the profession window taught us
+            ("return { reagentSlotSchematics = { { reagents = { { itemID = 2770 } } } } }", 702770),  # the ore
+            ("return {}", None)):                                                          # nothing known: none
+            e = Env()
+            e.lua.execute("""C_TradeSkillUI = C_TradeSkillUI or {}
+                C_TradeSkillUI.GetRecipeSchematic = function() %s end
+                C_Item = C_Item or {}
+                C_Item.GetItemIconByID = function(id) return 700000 + id end""" % setup)
+            if icon == 702840 and setup == "return {}":
+                e.ns.db.skillKnown = e.lua.eval('{ ["Me-"] = { mining = { ["Smelt Copper"] = 2840 } } }')
+            cb = self.player_cast(e, name="Smelt Copper", spellId=2657, trade=True, icon=136243)
+            item = cb.art.state.item
+            self.assertEqual(item and item.texture, icon, setup)
+            self.assertEqual(e.errors(), [], setup)
+
+    def test_a_batch_of_crafts_has_a_bar_of_its_own(self):
+        e = Env(setup=lambda env: env.lua.execute("C_TradeSkillUI = { CraftRecipe = function() end }"))
+        def smelt():
+            return self.player_cast(e, name="Smelt Copper", spellId=2657, trade=True)
+        def done():
+            e.mock.units.player.cast = None
+            e.mock.fire("UNIT_SPELLCAST_STOP", "player")
+        e.lua.execute("C_TradeSkillUI.CraftRecipe(2657, 3)")
+        cb = smelt()
+        line = cb.frame.queue
+        self.assertTrue(line.shown)
+        self.assertRegex(line.text.text, r"^1/3   0:0\d$")
+        e.update(5, 0.05)                                            # the first is made
+        done()
+        cb = smelt()
+        self.assertRegex(line.text.text, r"^2/3   ")
+        e.update(1, 0.05)
+        e.mock.units.player.cast = None
+        e.mock.fire("UNIT_SPELLCAST_INTERRUPTED", "player")          # broken off: the batch with it
+        e.update(0.1, 0.05)
+        self.assertIsNone(cb.queue)
+        cb = smelt()
+        self.assertFalse(line.shown)                                 # one on its own: no second bar
+        done()
+        e.lua.execute("C_TradeSkillUI.CraftRecipe(2657, 1)")
+        smelt()
+        self.assertFalse(line.shown)
+        self.assertEqual(e.errors(), [])
+
     def test_crafting_and_the_hearthstone(self):
         e = Env()
         cb = self.player_cast(e, name="Copper Bar", spellId=2657, trade=True)
