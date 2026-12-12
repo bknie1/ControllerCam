@@ -47581,7 +47581,7 @@ class CardDuel(unittest.TestCase):
                           .x.owned.nope)
         self.assertEqual(e.errors(), [])
 
-    def battle(self, screen=(1366, 768), text=1, klass="HUNTER", setup=None):
+    def battle(self, screen=(1366, 768), text=1, klass="HUNTER", setup=None, seed=5):
         """A practice match on a screen of a size, at a text size, with every frame knowing where it is
         (tests/layout.py): on to your turn after the Target Dummy has played one of its own."""
         import sys
@@ -47592,6 +47592,8 @@ class CardDuel(unittest.TestCase):
         e = layout.new_env(screen=screen, game_frames=[], modules=["ControllerCam_HUD_Cards"], setup=setup,
                            db="{ v = 9, textScale = %s }" % text)
         e.mock.units.player["class"] = klass
+        seeded(e, seed)                                                        # (the dummy's class and plays: the same
+        e.lua.execute("math.randomseed(%d)" % seed)                            # every run, whatever ran before)
         D = e.ns.Duel
         e.cmd("duel")
         self.assertTrue(self.press(e, "PAD1"))                                # A: practice (alone)
