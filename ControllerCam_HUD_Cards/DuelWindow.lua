@@ -1189,7 +1189,7 @@ local function Status(t, v, f, names)
     elseif v.phase == "over" and v.ended then
         local how, who = v.ended:match("^(%a)(%d?)$")
         who = tonumber(who)
-        if how == "t" then return L["The match ends even."] end
+        if how == "t" then return Lines(L["The match ends even."], Earned(D.earned)) end
         if how == "f" and who then return L["%s wins: %s gave up."]:format(names[who] or "?", names[3 - who] or "?") end
         local won = who and L["%s wins the match."]:format(names[who] or "?") or nil
         if won then return Lines(won, Earned(D.earned)) end

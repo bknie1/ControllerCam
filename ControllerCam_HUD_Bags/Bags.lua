@@ -31,8 +31,9 @@
 --     the Gamepad UI's cursor over them by that layout. Moving its slots, hiding the empty ones and filtering
 --     would mean writing over the game's frames while its code works on them, which can get what the game does
 --     next refused. A window of our own over the game's buttons does none of that.
---   * In a fight the window stays open, as the game's does, but takes no buttons: your controller is yours. Its
---     buttons come back when the fight ends.
+--   * In a fight the window steps aside: too much of it is protected there. The game's own bag windows come back
+--     (under their own parent, open if they were) and ours is hidden and binds nothing; it takes over again when
+--     the fight ends. (FightBind, FightLayout and the secure snippets below are the older way, no longer reached.)
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -123,9 +124,21 @@ function B.Kind(classID)
 end
 
 local function Slots(bag) return Num(Try(C_Container.GetContainerNumSlots, bag)) or 0 end
+-- What a bag takes: 0 for anything (a plain item), else its family (the game's bit for a quiver, a herb bag, a
+-- profession's bag), or "reagent" for the containers that take only reagents though the game gives them no family
+-- (the reagent bank, a reagent bag). A slot only counts as free, and is only drawn as a plain empty one, at 0.
 local function Family(bag)
     local _, family = Try(C_Container.GetContainerNumFreeSlots, bag)
-    return Num(family) or 0
+    family = Num(family) or 0
+    if family == 0 then
+        local index = rawget(_G, "Enum")
+        index = type(index) == "table" and index.BagIndex or nil
+        if bag == rawget(_G, "REAGENTBANK_CONTAINER")
+            or (type(index) == "table" and (bag == index.ReagentBag or bag == index.Reagentbank)) then
+            return "reagent"
+        end
+    end
+    return family
 end
 
 -- The keyring of the older clients: in the bag row, its keys only shown while it is chosen there
@@ -184,7 +197,7 @@ end
 -- general bags' first), free = { { bag, slot (the first empty one), free = how many, family } }, bags = { { bag,
 -- size, used } }, total, used }. only: one bag's alone.
 function B.Read(view, only)
-    local out = { items = {}, free = {}, empty = {}, bags = {}, total = 0, used = 0 }
+    local out = { items = {}, free = {}, empty = {}, bags = {}, total = 0, used = 0, room = 0 }
     local byFamily, special = {}, {}
     local bags = B.Containers(view)
     local keyring = view ~= "bank" and B.Keyring()
@@ -220,6 +233,7 @@ function B.Read(view, only)
                         out.free[#out.free + 1] = tile
                     end
                     tile.free = tile.free + 1
+                    if family == 0 then out.room = out.room + 1 end   -- (room for a plain item: what "free" counts)
                 end
             end
             if not rec.keyring then out.total, out.used = out.total + size, out.used + rec.used end
@@ -330,10 +344,13 @@ end
 
 -- What the grid shows under a filter, in the order chosen: the list, and its sections ({ text = heading or
 -- nil, first, last, count }). The empty slots come last: after the items, or under their own heading by type.
+-- Under a filter the items it leaves out follow the ones it keeps (before the empty slots), and are drawn dimmed:
+-- a third result, { [place in the list] = true }, says which. They are never taken for empty slots, and the
+-- cursor passes them by.
 function B.List(read, key, mode)
-    local list, sections, matched = {}, {}, {}
+    local list, sections, matched, left = {}, {}, {}, {}
     for _, e in ipairs(read.items) do
-        if B.Matches(e, key) then matched[#matched + 1] = e end
+        if B.Matches(e, key) then matched[#matched + 1] = e else left[#left + 1] = e end
     end
     local function section(text, entries)
         if #entries == 0 then return end
@@ -356,6 +373,18 @@ function B.List(read, key, mode)
     else
         section(nil, matched)
     end
+    local dim = {}
+    if #left > 0 then
+        local last = sections[#sections]
+        local from = #list + 1
+        if mode ~= "type" and last and not last.text and last.count > 0 then
+            for _, e in ipairs(left) do list[#list + 1] = e end       -- (on along the same rows)
+            last.last = #list
+        else
+            section(nil, left)
+        end
+        for k = from, #list do dim[k] = true end
+    end
     local empty = read.empty or {}
     if #empty > 0 then
         local last = sections[#sections]
@@ -366,7 +395,7 @@ function B.List(read, key, mode)
             section(mode == "type" and L["Empty slots"] or nil, empty)
         end
     end
-    return list, sections
+    return list, sections, dim
 end
 
 -- How many items each filter has: { [key] = n }
@@ -1033,6 +1062,10 @@ function B.Button(bag, slot)
     ex.new:SetSize(7, 7)
     ex.new:SetPoint("TOPRIGHT", made, "TOPRIGHT", -3, -3)
     ex.new:SetColorTexture(1, 0.82, 0.3, 1)
+    ex.special = made:CreateTexture(nil, "OVERLAY", nil, 0)        -- a special bag's empty slot: a blue tint
+    ex.special:SetAllPoints(made)
+    ex.special:SetColorTexture(0.3, 0.55, 1, 0.3)
+    ex.special:Hide()
     ex.junk = made:CreateTexture(nil, "OVERLAY", nil, 3)
     ex.junk:SetSize(12, 12)
     ex.junk:SetPoint("TOPLEFT", made, "TOPLEFT", 2, -2)
@@ -1098,6 +1131,7 @@ B.QUEST_EDGE = "Interface\\ContainerFrame\\UI-Icon-QuestBorder"
 B.QUEST_BANG = "Interface\\ContainerFrame\\UI-Icon-QuestBang"
 B.FADED = 0.45                                  -- junk's alpha (and greyed)
 B.UNLIT = 0.3                                   -- with a bag of the bag row chosen: what is in the others
+B.DIM = 0.35                                    -- an item the chosen tab leaves out (desaturated too)
 
 -- The upgrade arrow: the game's own where it has one, else its plain arrow in green (as on its bags: SlotMarks.lua)
 B.ARROW, B.ARROW_FILE = "bags-greenarrow", "Interface\\Buttons\\Arrow-Up-Up"
@@ -1115,19 +1149,22 @@ end
 -- game's gold edge, or its "!" when it starts a quest you haven't taken; gear better than what you wear, a green
 -- arrow (Options: Upgrade arrows on your bag slots).
 -- lit: the bag chosen on the bag row (its slots stay bright, the rest dim), or nil
-local function Paint(b, e, lit)
+-- dim: an item the chosen tab leaves out: dimmed and desaturated where it lies, never taken for an empty slot
+local function Paint(b, e, lit, dim)
     local ex = B.extra[b] or {}
     local item = e.id ~= nil
-    local junk = item and B.Junk(e) or false
+    dim = item and dim == true
+    local junk = item and not dim and B.Junk(e) or false
     if B.kind[b] == "plain" then
         ex.icon:SetTexture(item and e.icon or "Interface\\PaperDoll\\UI-Backpack-EmptySlot")
+        if ex.icon.SetDesaturated then ex.icon:SetDesaturated(dim) end
         ex.count:SetText(item and e.count > 1 and tostring(e.count) or "")
     else
         Call(b, "SetItemButtonTexture", item and e.icon or nil)
         Call(b, "SetItemButtonCount", item and e.count or 0)
         Call(b, "SetItemButtonQuality", item and e.quality or nil, item and e.link or nil)
         local desat = rawget(_G, "SetItemButtonDesaturated")
-        if type(desat) == "function" then Try(desat, b, item and (e.locked or junk) or false) end
+        if type(desat) == "function" then Try(desat, b, item and (e.locked or junk or dim) or false) end
         B.Quiet(b)
     end
     local cd = rawget(b, "Cooldown") or rawget(_G, (b:GetName() or "") .. "Cooldown")
@@ -1138,19 +1175,21 @@ local function Paint(b, e, lit)
     elseif type(cd) == "table" and cd.Hide then
         cd:Hide()
     end
-    local alpha = junk and B.FADED or 1
+    local alpha = dim and B.DIM or (junk and B.FADED or 1)
     if lit ~= nil and e.bag ~= lit then alpha = alpha * B.UNLIT end
     b:SetAlpha(alpha)
     if ex.quest then
         ex.quest:SetTexture(item and e.questStart and B.QUEST_BANG or B.QUEST_EDGE)
-        Showing(ex.quest, item and e.quest == true)
+        Showing(ex.quest, item and not dim and e.quest == true)
     end
-    local up = item and not junk and ns.db.upgradeArrows ~= false and B.Upgrade(e) or false
+    -- an empty slot of a bag that takes only one kind (a quiver, a herb bag, the reagent bank): tinted, as that bag's
+    if ex.special then Showing(ex.special, e.empty == true and e.family ~= nil and e.family ~= 0) end
+    local up = item and not junk and not dim and ns.db.upgradeArrows ~= false and B.Upgrade(e) or false
     if ex.up then Showing(ex.up, up) end
     if ex.new then
         ex.new:ClearAllPoints()
         ex.new:SetPoint("TOPRIGHT", b, "TOPRIGHT", up and -17 or -3, -3)   -- (beside the arrow)
-        Showing(ex.new, item and e.new == true)
+        Showing(ex.new, item and not dim and e.new == true)
     end
     if ex.junk then Showing(ex.junk, junk) end
 end
@@ -1691,7 +1730,7 @@ end
 
 -- A side's grid: the slots and headings of a model in sight from scroll, into f's grid; marks the buttons used
 -- (they are shared: one per bag slot) and returns { index -> button }
-local function DrawGrid(f, list, model, scroll, viewH, used)
+local function DrawGrid(f, list, model, scroll, viewH, used, dim)
     local from, to = scroll, scroll + viewH
     local at, heads = {}, 0
     for _, l in ipairs(model.lines) do
@@ -1717,7 +1756,7 @@ local function DrawGrid(f, list, model, scroll, viewH, used)
                 used[b] = true
                 b:ClearAllPoints()
                 b:SetPoint("TOPLEFT", f.grid, "TOPLEFT", (k - l.first) * B.STEP, -(l.y - from))
-                Paint(b, e, f == frame and B.litBag or nil)
+                Paint(b, e, f == frame and B.litBag or nil, dim and dim[k] or false)
                 b:Show()
                 at[k] = b
             end
@@ -1754,7 +1793,8 @@ local function DrawFace(f, st, gridH, total, viewH)
     end
     for k = #bagList + 1, #f.bagButtons do f.bagButtons[k]:Hide() end
     local read = st.read or { total = 0, used = 0 }
-    f.space:SetText(L["%d free"]:format(math.max(0, (read.total or 0) - (read.used or 0))))
+    -- (free: where a plain item can go; a quiver's, a herb bag's or the reagent bank's empty slots are not)
+    f.space:SetText(L["%d free"]:format(math.max(0, read.room or ((read.total or 0) - (read.used or 0)))))
     local title = st.view == "bank" and L["Bank"] or L["Bags"]
     if st.only then
         for _, rec in ipairs(bagList) do
@@ -1849,7 +1889,7 @@ function B:FightLayout()
     self.index = ns.Clamp(self.index, 1, math.max(1, #list))
     for i, b in pairs(self.at or {}) do
         local e = list[i]
-        if e then Paint(b, e, B.litBag) end
+        if e then Paint(b, e, B.litBag, self.dim and self.dim[i] or false) end
     end
     frame.legend:SetText(self:Legend())
     self:Mark()
@@ -1882,11 +1922,11 @@ function B:Layout()
     local first = model.lines[1]                -- (never moved by a heading's height alone: it stays in sight)
     if self.scroll > 0 and first and first.kind == "head" and self.scroll <= first.h then self.scroll = 0 end
     local used = {}
-    self.at = DrawGrid(frame, list, model, self.scroll, viewH, used)
+    self.at = DrawGrid(frame, list, model, self.scroll, viewH, used, self.dim)
     -- the other side, beside (at the bank, in the window)
     local other = B.hosting and self.bankOpen and self.besideState or nil
     if other then
-        DrawGrid(Beside(), other.list, other.model, 0, viewH, used)
+        DrawGrid(Beside(), other.list, other.model, 0, viewH, used, other.dim)
     end
     for _, b in pairs(self.buttons) do
         if not used[b] then b:Hide() end
@@ -1983,7 +2023,7 @@ function B:Update(keepRead)
         if V and V.EndBatch then V.EndBatch() end
         if not ok then ns.Error(err) end
     end
-    self.list, self.sections = B.List(self.read, B.FILTERS[self.filter].key, mode)
+    self.list, self.sections, self.dim = B.List(self.read, B.FILTERS[self.filter].key, mode)
     self.model = B.Model(self.list, self.sections, B.COLS)
     if not keepRead or not self.fullH then                   -- the window's height: everything in this view
         local all, secs = B.List(self.read, "all", mode)
@@ -1995,10 +2035,10 @@ function B:Update(keepRead)
         if okR and read then
             if mode ~= "bags" then B.Order(read.items) end
             local filter = (self.filterAt and self.filterAt[other]) or 1
-            local olist, osecs = B.List(read, B.FILTERS[filter].key, mode)
+            local olist, osecs, odim = B.List(read, B.FILTERS[filter].key, mode)
             local all, asecs = B.List(read, "all", mode)
             self.besideState = { view = other, read = read, counts = B.Counts(read), filter = filter, scroll = 0,
-                                 list = olist, model = B.Model(olist, osecs, B.COLS),
+                                 list = olist, dim = odim, model = B.Model(olist, osecs, B.COLS),
                                  fullH = B.Model(all, asecs, B.COLS).height }
         else
             self.besideState = nil
@@ -2015,7 +2055,7 @@ end
 -- What a fight would open on, and what its snippets move through: the list as it is now
 function B:Remember()
     if InCombatLockdown() then return end
-    B.synced = { list = self.list, sections = self.sections, model = self.model, filter = self.filter,
+    B.synced = { list = self.list, sections = self.sections, dim = self.dim, model = self.model, filter = self.filter,
                  view = self.view, only = self.only }
     B.SecureSync(self.list, self.model, self.index)
 end
@@ -2096,7 +2136,7 @@ function B:Show()
     local s = B.synced
     if InCombatLockdown() and s and s.list and #s.list > 0 then
         self.filter, self.view, self.only = s.filter or 1, s.view or "bags", s.only
-        self.list, self.sections, self.model = s.list, s.sections, s.model
+        self.list, self.sections, self.model, self.dim = s.list, s.sections, s.model, s.dim
         self.counts = self.counts or {}
         return self:Freshen()
     end
@@ -2342,6 +2382,14 @@ function B:Move(way)
     else
         local model = self.model or B.Model(self.list, self.sections or {}, B.COLS)
         local to = B.StepModel(model, self.index, way, #self.list)
+        -- (the items the tab leaves out are passed by: on in the same way to the next one it keeps or an empty slot)
+        local guard = #self.list
+        while type(to) == "number" and self.dim and self.dim[to] and guard > 0 do
+            local nxt = B.StepModel(model, to, way, #self.list)
+            if nxt == to then to = self.index; break end
+            to, guard = nxt, guard - 1
+        end
+        if guard == 0 then to = self.index end
         local p = model.pos[self.index]
         if way == "up" and (to == self.index or not p) and not B.RowAbove(model, p) then
             to = "tabs"                               -- (up from the top row: onto the tabs)
@@ -2992,6 +3040,12 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, who, what)
         end
         Soon(false)
     elseif event == "PLAYER_REGEN_DISABLED" then
+        -- A fight: the game's own bags take over until it ends (the game protects too much of the bags in a fight
+        -- for ours to work there). At this moment frames can still be moved: theirs back on screen, ours away.
+        if B.active then
+            B.fightOff = true
+            B:Apply(false)
+        end
         -- (bindings can still be changed at this moment): with the window open and the controller its, the
         -- fight's set; else nothing of ours is bound
         ClearOverrideBindings(owner)
@@ -3009,6 +3063,10 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, who, what)
         if B.open and frame then frame.legend:SetText(B:Legend()) end
     elseif event == "PLAYER_REGEN_ENABLED" then
         B.Secure:SetAttribute("combatbound", nil)
+        if B.fightOff then                                       -- (the fight is over: ours again)
+            B.fightOff = nil
+            B:Apply(true)
+        end
         if B.open then
             B.bound = { fight = "over" }                         -- (ours again: bound afresh)
             B:Update()                                           -- (in order again, the secure table with it)
@@ -3055,12 +3113,24 @@ end))
 ---------------------------------------------------------------------------
 function B:Apply(run)
     local want = (run and ns.db.bagWindow) and true or false
+    if want and not self.active and InCombatLockdown() then  -- (never taken up in a fight: after it)
+        B.fightOff = true
+        return
+    end
     if want then Hook() end
     if want == self.active then return end
     self.active = want
     for _, name in ipairs(B.GameFrames()) do B.Park(name, want) end
     local combined = rawget(_G, "ContainerFrameCombinedBags")
-    if want and type(combined) == "table" then B.Secure:SetParent(combined) else B.Secure:SetParent(UIParent) end
+    if want and type(combined) == "table" then
+        B.Secure:SetParent(combined)
+        B.Secure:Show()
+    else
+        -- (hidden as it leaves the game's window: shown under UIParent it would run its _onshow snippet at once,
+        -- and in a fight bind the d-pad to our buttons while the game's own bags are up)
+        B.Secure:SetParent(UIParent)
+        B.Secure:Hide()
+    end
     if want then
         self.gameWas = B.GameOpen()
         if self.gameWas then self:Show() end

@@ -26904,8 +26904,13 @@ class BagWindow(unittest.TestCase):
         b = e.g["ControllerCamHUD_BagKey_" + key]
         b.scripts.OnClick(b)
 
-    def ids(self, e):
-        return [x.id for x in e.ns.Bags.list.values() if x.id]
+    def ids(self, e):                                                # (the items a tab keeps; the dimmed ones are dimmed(e))
+        B = e.ns.Bags
+        return [x.id for i, x in B.list.items() if x.id and not B.dim[i]]
+
+    def dimmed(self, e):
+        B = e.ns.Bags
+        return [x.id for i, x in B.list.items() if x.id and B.dim[i]]
 
     def free(self, e):
         return [(x.bag, x.slot) for x in e.ns.Bags.list.values() if not x.id]
@@ -27272,105 +27277,123 @@ class BagWindow(unittest.TestCase):
         m = e.g.ControllerCamHUD_BagUse.attrs.macrotext
         return m and m.replace("/use ", "")
 
-    def test_in_a_fight_the_slots_are_never_moved_but_the_ring_and_tooltip_follow(self):
+    def bag_keys(self, e):
+        return [k for k, v in e.mock.overrides.items() if "Bag" in str(v)]
+
+    def test_in_a_fight_our_window_steps_aside_for_the_games_own_bags(self):
         e = self.fight_env()
         B, S = e.ns.Bags, e.g.ControllerCamHUD_BagSecure
-        e.g.ToggleAllBags()
+        combined = e.g.ContainerFrameCombinedBags
+        e.g.ToggleAllBags()                                          # open, ours over the game's parked ones
         e.mock.advance(0.2)
-        e.lua.execute("MOVED = 0")
-        e.lua.eval("""function(at)
-            for _, b in pairs(at) do
-                for _, name in ipairs({ "ClearAllPoints", "SetPoint", "Show", "Hide" }) do
-                    local f = b[name]
-                    b[name] = function(...) if InCombatLockdown() then MOVED = MOVED + 1 end return f(...) end
-                end
-            end
-        end""")(B.at)
+        self.assertTrue(B.open and B.frame.shown)
+        self.assertEqual(e.parent("ContainerFrameCombinedBags"), "ControllerCamHUD_BagHolder")
+        self.assertTrue(self.bag_keys(e))                            # (ours has the buttons)
         self.fight(e, True)
-        e.g.SECURE_SHOWN(S, True)
-        self.nav(e, "PADDRIGHT")
-        self.nav(e, "PADDRIGHT")
-        self.assertEqual(e.g.MOVED, 0)                               # the game's slot buttons left alone
-        self.assertEqual(B.index, S.attrs.i)                         # the choice went with the d-pad,
-        self.assertTrue(B.frame.sel.shown)                           # its ring on the slot,
-        self.assertTrue(e.g.GameTooltip.shown)                       # and its tooltip
-        self.fight(e, False)
-        self.assertEqual(e.errors(), [])
-
-    def test_in_a_fight_the_open_window_moves_and_uses_through_secure_snippets(self):
-        e = self.fight_env()
+        self.assertFalse(B.open)                                     # ours is away,
+        self.assertFalse(B.frame.shown)
+        self.assertFalse(B.active)
+        self.assertEqual(e.parent("ContainerFrameCombinedBags"), "UIParent")    # the game's back under its own parent
+        self.assertEqual(e.parent("ContainerFrame1"), "UIParent")
+        self.assertTrue(combined.shown)                              # and shown, as they were open
+        self.assertEqual(e.parent("ControllerCamHUD_BagSecure"), "UIParent")
+        self.assertFalse(S.shown)                                    # (its show snippet can't bind the d-pad now)
+        self.assertEqual(self.bag_keys(e), [])                       # nothing of ours bound
+        self.assertIsNone(e.mock.overrides.PADDRIGHT)
+        # mid-fight: the game's bags close and open as ever, ours stays shut
         e.g.ToggleAllBags()
-        B, o = e.ns.Bags, e.mock.overrides
-        self.assertEqual(B.list[1].id, 102)                          # the potion first (smart order)
-        slot = e.g.ControllerCamHUD_Bag0_3
-        slot.scripts.OnEnter(slot)                                   # the mouse's cover over a slot
-        self.assertTrue(e.g.ControllerCamHUD_BagCover.shown)
-        self.fight(e, True)
-        self.assertFalse(e.g.ControllerCamHUD_BagCover.shown)        # put away while that is still allowed
-        self.assertTrue(B.open)                                      # the window stays, with its buttons:
-        self.assertEqual(o.PADDRIGHT, "CLICK ControllerCamHUD_BagNav_PADDRIGHT:LeftButton")
-        self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")
-        self.assertEqual(o.PAD2, "OPENALLBAGS")
-        self.nav(e, "PADDLEFT")
-        self.assertEqual((B.index, self.use(e)), (1, "0 3"))         # X right away: the potion
-        order = [x.id for x in B.list.values() if x.id]
-        self.nav(e, "PADDRIGHT")
-        self.assertEqual(B.index, 2)                                 # moved by the snippet, ours follows
-        self.assertEqual(self.use(e), "%d %d" % (B.list[2].bag, B.list[2].slot))
-        mace = order.index(601) + 1
-        for _ in range(mace - 2):
-            self.nav(e, "PADDRIGHT")
-        self.assertEqual(B.list[B.index].id, 601)
-        self.assertEqual(self.use(e), "1 3")                         # a weapon: equipped by the secure use
-        self.assertIn("Equip", plain(B.frame.legend.text))
-        vest = order.index(602) + 1
-        while B.index < vest:
-            self.nav(e, "PADDRIGHT")
-        self.assertIsNone(self.use(e))                               # armour: nothing tried in a fight,
-        e.g.ControllerCamHUD_BagUse.scripts.PostClick(e.g.ControllerCamHUD_BagUse, "LeftButton", False)
-        self.assertIn("Armour can't be changed in a fight.", list(e.mock.printed.values())[-1])   # said plainly
-        shield = order.index(603) + 1
-        while B.index < shield:
-            self.nav(e, "PADDRIGHT")
-        self.assertEqual(self.use(e), "1 5")                         # a shield can
-        e.mock.bags[0][3] = None                                     # the potion drunk: the grid stays where it was
-        e.mock.fire("BAG_UPDATE_DELAYED")
-        e.mock.advance(0.1)
-        self.assertEqual(B.list[1].bag, 0)
-        self.assertEqual((B.list[1].bag, B.list[1].slot), (0, 3))
-        self.assertIsNone(B.list[1].id)                              # (an empty slot now, in its place)
-        self.assertEqual(list(e.g.VIOLATIONS.values()), [])          # nothing ours touched what a fight forbids
-        self.fight(e, False)                                         # after it: in order again
-        self.assertNotEqual((B.list[1].bag, B.list[1].slot), (0, 3))
-        self.assertEqual(o.PADDRIGHT, "CLICK ControllerCamHUD_BagNav_PADDRIGHT:LeftButton")
-        self.assertEqual(e.errors(), [])
-
-    def test_in_a_fight_the_bags_open_and_close_through_the_games_own_and_the_secure_owner(self):
-        e = self.fight_env()
-        B, o, S = e.ns.Bags, e.mock.overrides, e.g.ControllerCamHUD_BagSecure
-        e.mock.fire("BAG_UPDATE_DELAYED")                            # (your bags as the game says they are,
-        e.mock.advance(1.5)                                          # remembered for a fight while closed)
-        self.assertEqual(S.attrs.slot1, "/use 0 3")                  # (the slot's own use, never a name)
-        self.fight(e, True)
-        self.assertIsNone(o.PADDRIGHT)                               # closed: the controller is all yours
-        e.g.SECURE_SHOWN(S, True)                                    # your bag key, mid-fight: the game's bags show,
-        e.g.ToggleAllBags()                                          # the secure owner with them, then ours
-        self.assertTrue(B.open)
-        self.assertEqual(o.PADDRIGHT, "CLICK ControllerCamHUD_BagNav_PADDRIGHT:LeftButton")
-        self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")
-        self.assertEqual(B.index, 1)
-        self.assertEqual(B.list[1].id, 102)                          # on the potion,
-        self.assertEqual(self.use(e), "0 3")                         # X drinks it
-        self.assertIn("PAD3 Use", plain(B.frame.legend.text))
-        self.nav(e, "PADDDOWN")
-        self.assertEqual(B.index, 11)
-        e.g.SECURE_SHOWN(S, False)                                   # B (the game's own close), mid-fight
+        self.assertFalse(combined.shown)
         e.g.ToggleAllBags()
+        e.g.OpenAllBags()
+        e.update(0.3)
+        self.assertTrue(combined.shown)
         self.assertFalse(B.open)
-        for key in ("PADDRIGHT", "PADDDOWN", "PAD1", "PAD2", "PAD3"):
-            self.assertIsNone(o[key], key)                           # cleared by the secure owner: yours again
-        self.assertEqual(list(e.g.VIOLATIONS.values()), [])
+        self.assertFalse(B.frame.shown)
+        self.assertEqual(self.bag_keys(e), [])
+        self.assertEqual(list(e.g.VIOLATIONS.values()), [])          # nothing ours touched what a fight forbids
+        self.assertEqual(e.errors(), [])
+
+    def test_after_a_fight_our_window_takes_over_again(self):
+        e = self.fight_env()
+        B = e.ns.Bags
+        combined = e.g.ContainerFrameCombinedBags
+        self.fight(e, True)                                          # begun with the bags closed
+        self.assertFalse(combined.shown)
+        e.g.OpenAllBags()                                            # opened mid-fight: the game's own
+        self.assertTrue(combined.shown)
+        self.assertFalse(B.open)
         self.fight(e, False)
+        self.assertTrue(B.active)
+        self.assertEqual(e.parent("ContainerFrameCombinedBags"), "ControllerCamHUD_BagHolder")   # the game's parked again,
+        self.assertEqual(e.parent("ControllerCamHUD_BagSecure"), "ContainerFrameCombinedBags")
+        self.assertTrue(B.open and B.frame.shown)                    # ours shown, as the game's were open
+        self.assertTrue(self.bag_keys(e))
+        self.assertEqual(B.list[1].id, 102)
+        e.g.CloseAllBags()                                           # closed with the fight over: ours goes with it
+        e.update(0.05)
+        self.assertFalse(B.open)
+        self.fight(e, True)                                          # a fight with the bags shut, and shut at its end
+        self.fight(e, False)
+        self.assertTrue(B.active)
+        self.assertFalse(B.open)
+        e.g.ToggleAllBags()
+        self.assertTrue(B.open)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tab_dims_what_it_leaves_out_instead_of_showing_an_empty_slot(self):
+        e = self.env("DESAT = {}; function SetItemButtonDesaturated(b, on) DESAT[b] = on end")
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        weapons = [i for i, f in B.FILTERS.items() if f.key == "weapons"][0]
+        B.ToFilter(B, weapons)
+        self.assertEqual(self.ids(e), [101])                         # kept: bright
+        self.assertEqual(sorted(self.dimmed(e)), [102, 103, 104, 105])   # left out: in the grid, dimmed
+        self.assertEqual(len(self.free(e)), 75)                      # (the empty slots are still just the empty ones)
+        self.assertEqual(len(B.list), 80)
+        axe, potion, hole = (e.g["ControllerCamHUD_Bag0_%d" % n] for n in (1, 3, 2))
+        self.assertEqual(axe.GetAlpha(axe), 1)
+        self.assertEqual(potion.GetAlpha(potion), B.DIM)
+        self.assertTrue(e.g.DESAT[potion])                           # dimmed and desaturated
+        self.assertFalse(e.g.DESAT[axe])
+        self.assertEqual(hole.GetAlpha(hole), 1)                     # an empty slot: as ever
+        self.assertFalse(e.g.DESAT[hole])
+        self.assertEqual((B.index, B.list[1].id), (1, 101))
+        self.press(e, "PADDRIGHT")                                   # the cursor passes the dimmed ones by
+        self.assertIsNone(B.list[B.index].id)
+        self.assertEqual(B.index, 6)
+        self.press(e, "PADDLEFT")
+        self.assertEqual(B.index, 1)
+        B.ToFilter(B, 1)                                             # All: nothing dimmed
+        self.assertEqual(self.dimmed(e), [])
+        self.assertEqual(potion.GetAlpha(potion), 1)
+        self.assertFalse(e.g.DESAT[potion])
+        self.assertEqual(e.errors(), [])
+
+    def test_only_a_slot_that_takes_a_plain_item_counts_as_free(self):
+        e = self.env("REAGENTBANK_CONTAINER = -3; C_Container.GetContainerNumFreeSlots = "
+                     "function(bag) return 0, bag == 4 and 1 or 0 end")
+        T = e.lua.table
+        e.g.ToggleAllBags()
+        B = e.ns.Bags
+        self.assertIn("59 free", B.frame.space.text)                 # 75 empty, 16 of them the quiver's
+        self.assertEqual(self.free(e)[-16:], [(4, n) for n in range(1, 17)])   # (drawn after the plain ones)
+        self.assertFalse(B.extra[e.g.ControllerCamHUD_Bag0_2].special.shown)
+        B.only = 4                                                   # (that bag alone: its slots in sight)
+        B.Update(B)
+        self.assertTrue(B.extra[e.g.ControllerCamHUD_Bag4_1].special.shown)    # marked as that bag's
+        self.assertIn("0 free", B.frame.space.text)                  # (none a plain item can go to)
+        B.only = None
+        B.Update(B)
+        # the bank: its own container is plain, the reagent bank takes reagents only: its slots are not free
+        e.mock.bags[-1], e.mock.bags[-3] = T(), T()
+        e.mock.put(-1, 1, T(id=301, name="Old Ring", quality=1, price=1, **{"class": 4}))
+        read = B.Read("bank")
+        self.assertEqual(read.room, 15)
+        self.assertEqual(len(read.empty), 31)                        # every empty slot is still a slot,
+        self.assertEqual([(x.bag, x.family) for x in list(read.empty.values())[14:16]], [(-1, 0), (-3, "reagent")])
+        self.assertEqual(read.free[1].free, 15)                      # the plain ones first, one tile for each kind
+        self.assertEqual((read.free[2].bag, read.free[2].free, read.free[2].family), (-3, 16, "reagent"))
+        self.assertTrue(e.same(B.FreeSlot({"read": read}), read.free[1]))   # (a split goes only to a plain one)
         self.assertEqual(e.errors(), [])
 
     def test_at_a_vendor_the_vendors_tooltip_stays_while_the_bags_redraw(self):

@@ -145,7 +145,8 @@ a deck that sets up big plays might go 2/5/3. The deck tab shows your current sh
 
 ## The draft
 
-Each player brings up to 5 creature cards they earned (if fewer, random creature cards fill the bring up to 5 for that game) (defeating creatures, as the Field Guide counts them). Both
+Each player brings 5 creature cards (earned by defeating creatures, as the Field Guide counts them). A player who
+has chosen fewer than 5 gets random creature cards for the rest, for that match only. Both
 players pick from the pool in snake order (A, B, B, A, A, ...), the player who goes second picks first. Every card
 goes home with its owner after the match.
 
