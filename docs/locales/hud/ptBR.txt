@@ -1823,6 +1823,12 @@ Uma armadilha, virada para baixo
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
+%d investidas
+Você leva %d
+Seu bloqueio %d
+Você envia %d
+Bloqueio do rival %d
+Esquiva do rival %d
 As brasas liberam suas cartas de classe, uma após a outra.
 A próxima em %d.
 Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
