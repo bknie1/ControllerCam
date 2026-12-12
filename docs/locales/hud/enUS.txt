@@ -1252,6 +1252,8 @@ kept
 for the bank
 no mark
 No empty slot.
+The game would not put %s on your bar.
+%s is on your bar, page %d: %s.
 %s is on your cursor: put it on a button of your gamepad bar.
 Buy a bank bag slot for %s?
 Buy

@@ -28046,7 +28046,7 @@ class BagWindow(unittest.TestCase):
         self.assertEqual(e.g.BOUGHT, 1)
         self.assertEqual(e.errors(), [])
 
-    def test_the_menu_can_bind_a_usable_item_to_the_gamepad_bar(self):
+    def test_with_no_gamepad_bar_bind_puts_the_item_on_the_cursor_and_the_window_stays(self):
         e = self.env()
         e.mock.put(3, 1, e.lua.table(id=330, name="Healing Potion", quality=1, price=50, count=5, use=True, **{"class": 0}))
         e.g.ToggleAllBags()
@@ -28054,14 +28054,104 @@ class BagWindow(unittest.TestCase):
         mine = [k for k, x in B.list.items() if x.id and x.use]       # (a potion)
         self.assertTrue(mine)
         B.index = mine[0]
-        B:Layout() if False else B.Layout(B)
+        B.Layout(B)
         self.press(e, "PAD4")
         texts = [c.text for c in B.menu.values()]
-        self.assertIn("Bind", texts)
+        self.assertIn("Bind", texts)                                 # (no gamepad bar to list: the mouse's way)
         i = [k for k, c in B.menu.items() if c.text == "Bind"][0]
         e.ns.Bags.MenuChoose(B, i)
         self.assertEqual(list(e.g.PICKED.values())[-1:], ["%d:%d" % (B.list[B.index].bag, B.list[B.index].slot)])   # on the cursor
-        self.assertFalse(B.open)                                     # the window out of the way
+        self.assertTrue(B.open)                                      # the window stays: closing it would drop the item
+        self.assertEqual(e.errors(), [])
+
+    BAR = """
+        SLOTS, CURSOR, PAGE = {}, nil, 1
+        SLOTS[181] = { "spell", 122 }                                -- d-pad left on page 1: Frost Nova
+        GamepadActionBarBindingUtil = {
+            IsBindablePageUnitSlotID = function(id) return not (id >= 5 and id <= 8) end,
+            GetGamepadStorageSlotIndexFromPageAndPageUnitSlotID = function(page, id)
+                if page > 3 then return nil end
+                return 181 + (page - 1) * 28 + id - 1
+            end }
+        GamepadMainActionBarFramePageUnit = { GetCurrentPage = function() return PAGE end }
+        function GetSpellInfo(id) if id == 122 then return "Frost Nova" end end
+        function GetActionInfo(s) if SLOTS[s] then return SLOTS[s][1], SLOTS[s][2] end end
+        function GetCursorInfo() if CURSOR then return CURSOR[1], CURSOR[2] end end
+        function PlaceAction(s) local was = SLOTS[s] SLOTS[s] = CURSOR CURSOR = was end
+        function ClearCursor() CURSOR = nil end
+        C_Container.PickupContainerItem = function(b, s)
+            PICKED[#PICKED + 1] = b .. ":" .. s
+            CURSOR = { "item", C_Container.GetContainerItemID(b, s) }
+        end"""
+
+    def slot(self, e, s):
+        return e.lua.eval("function(s) local v = SLOTS[s] return v and (v[1] .. ':' .. v[2]) or nil end")(s)
+
+    def bind_menu(self, e):
+        e.mock.put(3, 1, e.lua.table(id=330, name="Healing Potion", quality=1, price=50, count=5, use=True, **{"class": 0}))
+        B = e.ns.Bags
+        if not B.open:
+            e.g.ToggleAllBags()
+        B.index = [k for k, x in B.list.items() if x.id == 330][0]
+        B.Layout(B)
+        self.press(e, "PAD4")
+        rows = [c.text for c in B.menu.values()]
+        self.assertIn("Bind  >", rows)
+        B.MenuChoose(B, [k for k, c in B.menu.items() if c.text == "Bind  >"][0])
+        return B
+
+    def test_bind_lists_the_gamepad_bars_buttons_and_the_one_chosen_takes_the_item(self):
+        e = self.env(self.BAR)
+        B = self.bind_menu(e)
+        rows = [plain(c.text) for c in B.menu.values()]
+        self.assertEqual(len(rows), 7)                               # the d-pad's 4 (the face buttons are the game's),
+        self.assertIn("Frost Nova", rows[0])                         # each with what it holds now
+        self.assertTrue(all(r.endswith("  >") for r in rows[4:]))     # then a list for LT, RT and both
+        self.assertTrue(all(B.menu[i].sub for i in (5, 6, 7)))
+        B.MenuChoose(B, 6)                                           # RT's bar
+        self.assertEqual(len(B.menu), 8)
+        mark = len(e.mock.printed)
+        B.MenuChoose(B, 8)                                           # RT + its last button
+        self.assertEqual(self.slot(e, 181 + 24 - 1), "item:330")      # (page unit slot 24 on page 1)
+        self.assertIsNone(e.lua.eval("CURSOR"))                      # nothing left on the cursor
+        self.assertTrue(B.open)                                      # the window stays
+        self.assertIsNone(B.menu)
+        said = "\n".join(list(e.mock.printed.values())[mark:])
+        self.assertIn("Healing Potion", said)
+        self.assertIn("is on your bar, page 1: ", said)
+        # the button with Frost Nova: the potion in its place, the spell let go (not left on the cursor)
+        B = self.bind_menu(e)
+        B.MenuChoose(B, 1)
+        self.assertEqual(self.slot(e, 181), "item:330")
+        self.assertIsNone(e.lua.eval("CURSOR"))
+        self.assertEqual(e.errors(), [])
+
+    def test_bind_uses_the_page_shown_and_never_in_a_fight_or_over_what_you_hold(self):
+        e = self.env(self.BAR)
+        e.lua.execute("PAGE = 2")
+        B = self.bind_menu(e)
+        self.assertNotIn("Frost Nova", plain(B.menu[1].text))        # page 2's buttons
+        B.MenuChoose(B, 2)                                           # d-pad up, page 2
+        self.assertEqual(self.slot(e, 181 + 28 + 1), "item:330")
+        e.lua.execute("PAGE = 4")                                    # (a page the game keeps no slots for: page 1)
+        B = self.bind_menu(e)
+        self.assertIn("Frost Nova", plain(B.menu[1].text))
+        e.mock.state.combat = True                                   # a fight: nothing changes
+        e.lua.execute("SLOTS[182] = nil")
+        place = e.lua.table(storage=182, page=1, id=2, bar=0)
+        item = [x for x in B.list.values() if x.id == 330][0]
+        self.assertFalse(B.BindTo(item, place))
+        self.assertIsNone(self.slot(e, 182))
+        e.mock.state.combat = False
+        e.lua.execute("CURSOR = { 'spell', 5 }")                     # holding something: it stays in your hand
+        self.assertFalse(B.BindTo(item, place))
+        self.assertEqual(e.lua.eval("CURSOR[2]"), 5)
+        self.assertIsNone(self.slot(e, 182))
+        e.lua.execute("CURSOR = nil; PlaceAction = function() end")  # the game refuses: the item back in its slot
+        mark = len(e.mock.printed)
+        self.assertFalse(B.BindTo(item, place))
+        self.assertIsNone(e.lua.eval("CURSOR"))
+        self.assertIn("would not put", "\n".join(list(e.mock.printed.values())[mark:]))
         self.assertEqual(e.errors(), [])
 
     def test_ordinary_bags_first_then_the_specialised_ones_and_the_keyring_last(self):

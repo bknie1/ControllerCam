@@ -1252,6 +1252,8 @@ conservado
 para el banco
 sin marca
 No hay hueco libre.
+El juego no quiso poner %s en tu barra del mando.
+%s está en tu barra del mando, página %d: %s.
 %s está en el cursor: ponlo en un botón de tu barra del mando.
 ¿Comprar una ranura de bolsa del banco por %s?
 Comprar

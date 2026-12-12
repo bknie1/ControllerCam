@@ -2543,15 +2543,128 @@ function B.TryOn(link)
     if link and dress then Try(dress, link) end
 end
 
--- Bind an item to a button of the gamepad bars: the item on the cursor, the window out of the way, the bar's
--- button pressed to put it there
+---------------------------------------------------------------------------
+-- Bind (Y): an item onto a button of the gamepad bar. A controller can't drop an item from the cursor onto a bar
+-- button, and the game's own bind panel (GamepadActionBarEditFrame:BindItem, what its quest tracker offers) opened
+-- from addon code runs the Gamepad UI's binding stack in our name: that taints the bar, as SmartNavigation's ignore
+-- calls did. So Bind is a list in the menu: the bar's buttons on the page it shows, as the controller presses them
+-- ("LT + X"), each with what it holds now. The one chosen takes the item: picked up and placed there, the game's
+-- plain calls (PlaceAction, out of combat), as the Quest Item macro goes on the bar. The window stays open and
+-- nothing is left on the cursor. With no gamepad bar (the Gamepad UI off), the item goes on the cursor for the mouse.
+---------------------------------------------------------------------------
+B.BAR_PRESS = { "PADDLEFT", "PADDUP", "PADDRIGHT", "PADDDOWN", "PAD3", "PAD4", "PAD2", "PAD1" }   -- (a bar's 8, in order)
+B.BAR_HOLD = { [0] = {}, { "PADLTRIGGER" }, { "PADRTRIGGER" }, { "PADLTRIGGER", "PADRTRIGGER" } }
+local BAR_SLOTS = 8
+
+-- The page the gamepad bar shows now (only asked; 1 where the game can't say)
+function B.BarPage()
+    local unit = rawget(_G, "GamepadMainActionBarFramePageUnit")
+    if type(unit) ~= "table" then
+        local main = rawget(_G, "GamepadMainActionBarFrame")
+        unit = type(main) == "table" and main.PageUnit or nil
+    end
+    local page = type(unit) == "table" and Num(Try(unit.GetCurrentPage, unit))
+    return (page and page >= 1) and page or 1
+end
+
+-- The gamepad bar's buttons on a page, by bar (0: the d-pad's own, 1: LT's, 2: RT's, 3: both triggers'), each
+-- { storage, page, id, bar } from the game's own sums; nil where this game has no gamepad bar
+function B.BarPlaces(page)
+    local util = rawget(_G, "GamepadActionBarBindingUtil")
+    if type(util) ~= "table" then return nil end
+    local out, any = { [0] = {}, {}, {}, {} }, false
+    for id = 1, 4 * BAR_SLOTS do
+        if ns.Plain(Try(util.IsBindablePageUnitSlotID, id)) then           -- (the top bar's face buttons are the game's)
+            local storage = Num(Try(util.GetGamepadStorageSlotIndexFromPageAndPageUnitSlotID, page, id))
+            if storage then
+                local bar = math.floor((id - 1) / BAR_SLOTS)
+                local list = out[bar]
+                list[#list + 1] = { storage = storage, page = page, id = id, bar = bar }
+                any = true
+            end
+        end
+    end
+    return any and out or nil
+end
+
+-- The buttons that press a place, as your controller shows them ("LT + X")
+function B.BarWords(place)
+    local keys = { unpack(B.BAR_HOLD[place.bar] or {}) }
+    keys[#keys + 1] = B.BAR_PRESS[(place.id - 1) % BAR_SLOTS + 1]
+    local parts = {}
+    for _, key in ipairs(keys) do parts[#parts + 1] = Key(key) end
+    return table.concat(parts, " + ")
+end
+
+-- What a bar button holds now: its name, or nil when it is empty
+function B.ActionName(slot)
+    local kind, id = Try(rawget(_G, "GetActionInfo"), slot)
+    kind, id = Str(kind), ns.Plain(id)
+    if not kind then return nil end
+    local name
+    if kind == "item" then
+        name = Str(C_Item and Try(C_Item.GetItemNameByID, id)) or Str(Try(rawget(_G, "GetItemInfo"), id))
+    elseif kind == "spell" then
+        name = Str(C_Spell and Try(C_Spell.GetSpellName, id)) or Str(Try(rawget(_G, "GetSpellInfo"), id))
+    elseif kind == "macro" then
+        name = Str(Try(rawget(_G, "GetMacroInfo"), id))
+    end
+    return name or Str(Try(rawget(_G, "GetActionText"), slot)) or "?"
+end
+
+-- Bind's list: the d-pad's own buttons, then a list for each trigger bar ("LT  >"). Each row: the buttons that
+-- press it, and in grey what it holds now (that goes, for the item). Nil: no gamepad bar here.
+function B.BindChoices(e)
+    local page = B.BarPage()
+    local bars = B.BarPlaces(page) or (page ~= 1 and B.BarPlaces(1)) or nil
+    if not bars then return nil end
+    local function Row(place)
+        local now = B.ActionName(place.storage) or rawget(_G, "EMPTY") or "-"
+        return { text = B.BarWords(place) .. "  " .. GREY .. now .. "|r", fn = function() B.BindTo(e, place) end }
+    end
+    local out = {}
+    for _, place in ipairs(bars[0]) do out[#out + 1] = Row(place) end
+    for bar = 1, 3 do
+        if #bars[bar] > 0 then
+            local sub, held = {}, {}
+            for _, place in ipairs(bars[bar]) do sub[#sub + 1] = Row(place) end
+            for _, key in ipairs(B.BAR_HOLD[bar]) do held[#held + 1] = Key(key) end
+            out[#out + 1] = { text = table.concat(held, " + ") .. "  >", sub = sub }
+        end
+    end
+    return out
+end
+
+-- The item onto that button: picked up from its slot and placed there (out of combat). What the button held is
+-- swapped onto the cursor by the game and let go; the item, if the game won't place it, goes back to its slot.
+function B.BindTo(e, place)
+    if not (e and e.id and place) then return false end
+    if InCombatLockdown() then ns.Say(L["Your bars can't be changed in a fight. Try again after it."]); return false end
+    local cursor = rawget(_G, "GetCursorInfo")
+    if Try(cursor) ~= nil then ns.Say(L["Put down what you're holding first."]); return false end
+    local name = B.DestroyName({ link = e.link, id = e.id })
+    Try(C_Container.PickupContainerItem, e.bag, e.slot)
+    local kind, held = Try(cursor)
+    if kind == "item" and held == e.id then Try(rawget(_G, "PlaceAction"), place.storage) end
+    if Try(cursor) ~= nil then Try(rawget(_G, "ClearCursor")) end
+    local now, id = Try(rawget(_G, "GetActionInfo"), place.storage)
+    local done = ns.Plain(now) == "item" and ns.Plain(id) == e.id
+    ns.Note("bags: bind %s to page %d place %d (slot %d): %s", tostring(e.id), place.page, place.id, place.storage,
+        done and "placed" or "refused")
+    if not done then
+        ns.Say(L["The game would not put %s on your bar."]:format(name))
+        return false
+    end
+    ns.Say(L["%s is on your bar, page %d: %s."]:format(name, place.page, B.BarWords(place)))
+    return true
+end
+
+-- With no gamepad bar to list: the item on the cursor, to be put on a bar's button with the mouse (the window stays)
 function B.BindItem(e)
     if InCombatLockdown() or not (e and e.id) then return end
     Try(rawget(_G, "ClearCursor"))
     Try(C_Container.PickupContainerItem, e.bag, e.slot)
     ns.Say(L["%s is on your cursor: put it on a button of your gamepad bar."]:format(B.DestroyName(e)))
-    if B.menu then B:CloseMenu() end
-    B:Close()
 end
 
 -- A bank bag slot for sale: what the next costs (nil: none, or this client has no way to buy one)
@@ -2614,8 +2727,13 @@ function B:Choices()
         elseif use then add((plain and gear) and L["Equip"] or use, function() end, nil, "/use " .. e.bag .. " " .. e.slot) end
         local name = e.link and e.link:match("%[(.-)%]")
         if gear and not plain and name then add(L["Equip"], function() end, nil, "/equip " .. name) end
-        -- Bind: onto a gamepad button (the item on the cursor, to be put on a bar's button): for what can be used
-        if e.use or e.kind == "consumable" then add(L["Bind"], function() B.BindItem(e) end) end
+        -- Bind: onto a button of the gamepad bar, chosen from its list (no gamepad bar: on the cursor), for what
+        -- can be used
+        if e.use or e.kind == "consumable" then
+            local bars = B.BindChoices(e)
+            if bars then out[#out + 1] = { text = L["Bind"] .. "  >", sub = bars }
+            else add(L["Bind"], function() B.BindItem(e) end) end
+        end
     end
     if e and (e.id or holding) and not InCombatLockdown() then
         add(holding and L["Put down here"] or L["Pick up"], function() Try(C_Container.PickupContainerItem, e.bag, e.slot) end)

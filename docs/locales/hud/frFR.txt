@@ -1252,6 +1252,8 @@ conservé
 pour la banque
 sans marque
 Aucun emplacement libre.
+Le jeu n'a pas voulu placer %s sur votre barre manette.
+%s est sur votre barre manette, page %d : %s.
 %s est sur le curseur : placez-le sur un bouton de votre barre manette.
 Acheter un emplacement de sac de banque pour %s ?
 Acheter

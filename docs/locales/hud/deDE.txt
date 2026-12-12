@@ -1252,6 +1252,8 @@ behalten
 für die Bank
 keine Markierung
 Kein freier Platz.
+Das Spiel wollte %s nicht auf Eure Gamepad-Leiste legen.
+%s liegt auf Eurer Gamepad-Leiste, Seite %d: %s.
 %s hängt am Mauszeiger: legt es auf eine Taste Eurer Gamepad-Leiste.
 Einen Bankfach-Taschenplatz für %s kaufen?
 Kaufen

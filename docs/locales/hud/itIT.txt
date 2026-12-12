@@ -1252,6 +1252,8 @@ conservato
 per la banca
 nessun segno
 Nessun posto libero.
+Il gioco non ha voluto mettere %s sulla tua barra del gamepad.
+%s è sulla tua barra del gamepad, pagina %d: %s.
 %s è sul cursore: mettilo su un pulsante della tua barra del gamepad.
 Comprare uno slot borsa della banca per %s?
 Compra

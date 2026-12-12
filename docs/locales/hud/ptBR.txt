@@ -1252,6 +1252,8 @@ mantido
 para o banco
 sem marca
 Nenhum espaço livre.
+O jogo não quis colocar %s na sua barra do controle.
+%s está na sua barra do controle, página %d: %s.
 %s está no cursor: coloque-o em um botão da sua barra do controle.
 Comprar um espaço de bolsa do banco por %s?
 Comprar
