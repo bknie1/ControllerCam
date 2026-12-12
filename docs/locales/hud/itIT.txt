@@ -1771,6 +1771,8 @@ Si ottiene sconfiggendo %d %s (%d finora)
 coboldi
 gnoll
 trogg
+Supera il primo livello della Borsa
+Oppure: %s con una città goblin
 Sconfiggi %d %s
 Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
 Partita di Tinderbox %d: è stata giocata una carta che il suo giocatore non aveva.

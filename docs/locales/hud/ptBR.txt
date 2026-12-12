@@ -1771,6 +1771,8 @@ Ganha-se derrotando %d %s (%d até agora)
 kobolds
 gnolls
 troggs
+Passe o primeiro nível da Bolsa
+Ou: %s com uma cidade goblin
 Derrote %d %s
 Derrote um elite, raro ou chefe entre os %s, ou %d deles
 Partida de Tinderbox %d: foi jogada uma carta que o jogador não tinha.

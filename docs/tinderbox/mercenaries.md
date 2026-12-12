@@ -179,6 +179,17 @@ and never from the combat log (closed on this client).
    Shield Wall and Renew take the game's own names. Healing Stream is a 3-turn Lasting card for now, not a tide totem.
    A deck's code now carries its band cards apart ("_" between), so the bands can grow past 62 codes.
 
+5. **Sources** (stage 5). Built so far:
+   - A hand list of the kinds whose names don't say (Riverpaw, Mosshide, Shadowhide and Redridge gnolls, Hogger;
+     Tunnel Rat kobolds; Rockjaw, Stonesplinter and Stonevault troggs). The list holds the game's English names,
+     so on other languages a kind counts by the words in its name only.
+   - The Goblin trade cards come from your best standing with Booty Bay, Gadgetzan, Ratchet or Everlook (Friendly
+     for the first five, Honored for the next four, Revered for Pay Day), read from the game's reputation. The
+     mechanical-foe defeats still earn them too, so nothing already earned or nearly earned goes away.
+   - Mrglcoin comes only from passing the Exchange's first level (its first lesson, "The board").
+   - Not yet: the towns' quests (their quest IDs have to be gathered and checked first), and the Alliance, Horde
+     and Pirate commerce cards (those cards aren't made yet).
+
 ## What it takes
 
 1. **Stores** in the rules engine (Duel.lua), with combo points moved onto them; the counters in the window. Small.

@@ -48276,6 +48276,40 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(list(D.DecodeCore("ROGUE", code).values()), core)
         self.assertEqual(e.errors(), [])
 
+    def test_cards_come_from_what_you_do_in_the_world(self):
+        """Sources: a band's kind told by a hand list where its name doesn't say (Riverpaw, Rockjaw, Tunnel Rat); the
+        Goblin trade cards from the goblin towns' standing, as the game keeps it (or defeats, as before); Mrglcoin
+        from the Exchange's first level only."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        self.assertTrue(D.IsKin("Riverpaw Outrunner", "gnoll"))
+        self.assertTrue(D.IsKin("Redridge Mongrel", "gnoll"))
+        self.assertFalse(D.IsKin("Redridge Fox", "gnoll"))
+        self.assertTrue(D.IsKin("Rockjaw Raider", "trogg"))
+        self.assertTrue(D.IsKin("Tunnel Rat Vermin", "kobold"))
+        self.assertFalse(D.IsKin("Defias Thug", "kobold"))
+        lua.eval("""function(me)
+            ControllerCamHUD.ns.db.journal = {
+                beasts = { m = { name = "Mechanical Squirrel", tid = 9, class = "normal" } },
+                chars = { [me] = { kills = { m = 10 } } },
+            }
+        end""")(D.Who())
+        self.assertTrue(ok_of(D.Earns("caravan")))                            # (10 mechanical foes: as before)
+        self.assertFalse(ok_of(D.Earns("mrglcoin")))                          # (Mrglcoin: the Exchange only)
+        self.assertEqual(D.Goal("mrglcoin"), ("Pass the Exchange's first level", "0 / 1"))
+        lua.execute("ControllerCamHUD.ns.db.exchange = { passed = { index = 3 } }")
+        self.assertTrue(ok_of(D.Earns("mrglcoin")))
+        self.assertFalse(ok_of(D.Earns("charter")))                           # (25 defeats, or Honored)
+        lua.execute("""GetFactionInfoByID = function(id) if id == 369 then return "Gadgetzan", "", 6 end end
+            FACTION_STANDING_LABEL7 = "Revered" """)
+        self.assertEqual(D.GoblinStanding(), 6)
+        self.assertTrue(ok_of(D.Earns("charter")))                            # (Honored with Gadgetzan)
+        self.assertFalse(ok_of(D.Earns("payday")))
+        self.assertIn("Or: Revered with a goblin town", D.Goal("payday")[0])
+        new = set(D.Collect(True).values())
+        self.assertTrue({"mrglcoin", "caravan", "charter", "boom"} <= new)
+        self.assertEqual(e.errors(), [])
+
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
         """"+1 block" is one line, never "+1" over "block": the words are made smaller to keep each effect whole (to
         K.SHRINK), and only a sentence too long for that wraps. A name takes two lines at most; nothing is drawn past the
