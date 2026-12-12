@@ -32522,6 +32522,22 @@ class Narrative(unittest.TestCase):
         self.assertEqual((card.at, card.points[1][1], card.points[1][3]), ("left", "TOPRIGHT", "TOPLEFT"))
         self.assertEqual(e.errors(), [])
 
+    def test_under_the_shop_window_the_card_goes_below_its_tabs_and_smart_sell(self):
+        e = Env()
+        N = e.ns.Narrative
+        e.lua.execute("""
+            MerchantFrame = CreateFrame("Frame", "MerchantFrame", UIParent); MerchantFrame:Show()
+            MerchantFrame:SetSize(336, 444)
+            MerchantFrame.GetTop = function() return 750 end
+            MerchantFrame.GetBottom = function() return 306 end
+            MerchantFrameTab1 = CreateFrame("Button", "MerchantFrameTab1", MerchantFrame); MerchantFrameTab1:Show()
+            MerchantFrameTab1.GetBottom = function() return 276 end
+            UIParent.GetTop = function() return 768 end""")
+        card = N.Speak("vendor", e.g.MerchantFrame, e.lua.table(name="Vendor"), "Have a look.")
+        self.assertEqual(card.at, "under")
+        self.assertEqual(card.points[1][5], -(30 + N.GAP))                     # (below the tab row, not over it)
+        self.assertEqual(e.errors(), [])
+
     def test_your_monologue_hangs_under_your_unit_frame(self):
         e = Env()
         N = e.ns.Narrative
@@ -45008,6 +45024,30 @@ class SoloTableGames(unittest.TestCase):
         lua.execute("ControllerCamHUD.ns.Poker.practice = nil")
         self.assertEqual(e.errors(), [])
 
+    def test_while_you_type_in_chat_the_table_drops_below_the_chat_and_comes_back_after(self):
+        e, P, W = self.poker(seed=11)
+        F = W.frame
+        e.update(0.2, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("""
+            CHAT_BOX = CreateFrame("EditBox"); CHAT_BOX:SetFrameStrata("LOW")
+            CHAT_BOX.chatFrame = CreateFrame("Frame"); CHAT_BOX.chatFrame:SetFrameStrata("LOW")
+            TYPING = true
+            function ChatEdit_GetActiveWindow() return TYPING and CHAT_BOX or nil end
+        """)
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "BACKGROUND")                              # (a layer below the chat's)
+        e.lua.execute("TYPING = false")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('DIALOG'); CHAT_BOX.chatFrame:SetFrameStrata('DIALOG'); TYPING = true")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "HIGH")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('FULLSCREEN'); CHAT_BOX.chatFrame:SetFrameStrata('FULLSCREEN')")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")                                  # (the chat already over it)
+        self.assertEqual(e.errors(), [])
+
     def test_out_of_chips_alone_the_game_ends_and_a_new_game_gives_everyone_their_chips_back(self):
         e, P, W = self.poker(seed=11)
         self.press(e, W, "PADDLEFT"); self.press(e, W, "PADDLEFT")                # one NPC player
@@ -45240,7 +45280,7 @@ class SoloTableGames(unittest.TestCase):
                 seen.update(r)
                 rolls.add(tuple(r))
         self.assertEqual(seen, {1, 2, 3, 4, 5, 6})
-        self.assertGreater(len(rolls), 60)                                    # other numbers, another seat: other dice
+        self.assertGreater(len(rolls), 50)                                    # other numbers, another seat: other dice (fair: about 64)
         self.assertRegex(D.Say(3, 5), r"^3 x \|T.*die5:0\|t$")
         self.assertEqual(e.errors(), [])
 

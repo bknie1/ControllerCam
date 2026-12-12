@@ -216,6 +216,14 @@ function N.Place(card, host)
     local bottom = Num(Try(host.GetBottom, host))
     -- the bank's own buttons may be under the bank: the card goes under them
     local gap = N.GAP + ((ns.Vendor and ns.Vendor.bankRow == "under" and host == rawget(_G, "BankFrame")) and 28 or 0)
+    -- the shop's tabs and Smart sell hang under the window: the card goes under those too
+    if bottom and host == rawget(_G, "MerchantFrame") then
+        local row = { rawget(_G, "MerchantFrameTab1"), ns.Vendor and ns.Vendor.smartButton }
+        for _, f in pairs(row) do
+            local low = ns.ShownPlain(f) and Num(Try(f.GetBottom, f))
+            if low then gap = math.max(gap, bottom - low + N.GAP) end
+        end
+    end
     if over then
         card:SetPoint("BOTTOMLEFT", host, "TOPLEFT", 0, N.GAP)
         card.at = "over"

@@ -139,12 +139,62 @@ end
 -- a stage (U.Stage: poker, Blackjack) that is laid out once at U.WIDTH by U.HEIGHT and scaled to the body. Either
 -- way a change to the window's size or scale here reaches every game without touching it.
 ---------------------------------------------------------------------------
+-- Every game's window sits on the DIALOG layer. While you type in chat, each open one drops a layer below the
+-- chat's, so the chat and what you are writing stay in sight over the table; when you stop, the window goes back.
+-- Nothing of the chat's is changed or called: only its layer is read (the HUD never runs chat's own functions,
+-- Chat.lua).
+U.STRATA = "DIALOG"
+U.LAYERS = { "BACKGROUND", "LOW", "MEDIUM", "HIGH", "DIALOG", "FULLSCREEN", "FULLSCREEN_DIALOG", "TOOLTIP" }
+U.windows = {}
+
+-- The layer to drop to while you type (nil: not typing, or the chat already shows over the table)
+function U.TypingLayer()
+    if type(ChatEdit_GetActiveWindow) ~= "function" then return nil end
+    local ok, box = pcall(ChatEdit_GetActiveWindow)
+    if not (ok and box) then return nil end
+    local low
+    for _, f in ipairs({ box, box.chatFrame or DEFAULT_CHAT_FRAME }) do
+        local okS, layer = pcall(f.GetFrameStrata, f)
+        layer = okS and type(layer) == "string" and layer or nil
+        for i, name in ipairs(U.LAYERS) do
+            if name == layer and (not low or i < low) then low = i end
+        end
+    end
+    if not low then return nil end
+    local mine = 5                                         -- (DIALOG's place in U.LAYERS)
+    if low > mine then return nil end
+    return U.LAYERS[math.max(1, low - 1)]
+end
+
+do
+    local watch, wait = CreateFrame("Frame"), 0
+    watch:SetScript("OnUpdate", ns.Protect(function(_, elapsed)
+        wait = wait - (elapsed or 0)
+        if wait > 0 then return end
+        wait = 0.1
+        local layer
+        for _, f in ipairs(U.windows) do
+            if f:IsShown() then
+                layer = layer or U.TypingLayer() or U.STRATA
+                if f.layer ~= layer then
+                    f.layer = layer
+                    f:SetFrameStrata(layer)
+                end
+            elseif f.layer and f.layer ~= U.STRATA then
+                f.layer = U.STRATA
+                f:SetFrameStrata(U.STRATA)
+            end
+        end
+    end))
+end
+
 function U.Window(name, title, W, clock)
     local frame = CreateFrame("Frame", name, UIParent)
     local col = U.COLOURS
     frame:SetSize(U.WIDTH, U.HEIGHT)
     frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-    frame:SetFrameStrata("DIALOG")
+    frame:SetFrameStrata(U.STRATA)
+    U.windows[#U.windows + 1] = frame
     frame:EnableMouse(true)
     frame.back = frame:CreateTexture(nil, "BACKGROUND")
     frame.back:SetAllPoints(frame)

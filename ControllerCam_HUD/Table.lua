@@ -89,6 +89,14 @@ function T.Order(n, key)
     return order
 end
 
+-- A die of `sides` from a text (the same text, the same face, on every HUD): the hash's second half, scaled.
+-- (The first half changes too evenly from one roll to the next: odd and even took turns. The second half by
+-- remainder still leaned toward the same face twice running; scaled, it measures even.)
+function T.Die(text, sides)
+    sides = math.max(1, math.floor(tonumber(sides) or 1))
+    return math.floor(tonumber(T.Hash(text):sub(9, 16), 16) * sides / 4294967296) + 1
+end
+
 function T.NewSeed()
     local R = T.random or math.random
     return ("%d%d"):format(R(10000000, 99999999), R(10000000, 99999999))
