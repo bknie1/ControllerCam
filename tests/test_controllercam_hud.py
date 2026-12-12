@@ -47816,7 +47816,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(play(f, "gnollbrute").attack, 4 + 1)
         play(f, "rally")                                                      # (an Order: 1 for each gnoll before it)
         self.assertEqual(play(f, "strike").attack, 5 + 2)
-        self.assertEqual(play(f, "packleader").attack, 6 + 2 * 3 + 2)        # (3 gnolls before it; the Order too)
+        self.assertEqual(play(f, "packleader").attack, 7 + 2 * 3 + 2)        # (3 gnolls before it; the Order too)
         D.Begin(f, 1, 5)
         self.assertEqual(play(f, "hoggercharge").attack, 4 + 2 * 4)          # (4 gnolls this match, a turn ago)
         # kobolds: finds

@@ -359,7 +359,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Gnoll Runt | 0 | 2.0 | 2.0 | 100% |  |
 | Gnoll Brute | 1 | 5.0 | 5.5 | 91% |  |
 | Rally the Pack | 0 | 2.0 | 2.0 | 100% |  |
-| Gnoll Packleader | 2 | 8.0 | 9.0 | 89% |  |
+| Gnoll Packleader | 2 | 9.0 | 9.0 | 100% |  |
 | Gnoll Mauler | 2 | 8.0 | 9.0 | 89% |  |
 | Hogger's Charge | 3 | 10.0 | 12.5 | 80% |  |
 | Battle Shout | 0 | 2.0 | 2.0 | 100% |  |

@@ -423,7 +423,7 @@ D.CARDS = {
                      icon = ICONS .. "Spell_Fire_SealOfFire" },
     runt         = { cost = 0, attack = 1, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_Hunter_Pet_Hyena" },
     gnollbrute   = { cost = 1, attack = 4, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_MeleeDamage" },
-    packleader   = { cost = 2, attack = 6, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
+    packleader   = { cost = 2, attack = 7, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
     rally        = { cost = 0, orders = 1, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_WarriorScream" },
     mauler       = { cost = 2, attack = 4, multi = 2, tribe = "gnoll", icon = ICONS .. "Ability_Whirlwind" },
     hoggercharge = { cost = 3, attack = 4, kinMatch = 2, exhaust = true, tribe = "gnoll", icon = ICONS .. "Ability_BullRush" },
