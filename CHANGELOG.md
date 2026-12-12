@@ -1,5 +1,55 @@
 # Changelog
 
+## 1.6.20
+
+A large update. It has been tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**Playing alongside other players (new, on by default)**
+- **HUDs talk to each other.** Your HUD and other players' HUDs trade hidden messages for games and quest news, never seen in chat, and nothing is sent in a fight or inside an instance. Turn it off with **Talk to other players' HUDs** (`/cchud commsend`).
+- **Your guild on the world map.** Guildmates who have this on appear as small class-coloured triangles, and you appear to them, though never inside a dungeon, a raid or a battleground. Turn it off with **Show yourself to your guild on the map** (`/cchud guildmap`).
+- **Guild boards for fishing and flights.** Your best catches and flight runs go to your guild, and theirs come to you (`/cchud guildfish`, `/cchud guildflight`).
+- **A Games page in the Field Guide**, with your scores and the players your HUD has heard from. **Add me on MyPlace** lets other players see your favourite games, high scores and linked characters, if you choose to share them.
+- **Word of a newer version.** One chat line when another player's HUD is newer than yours.
+
+**Bags, bank and vendors**
+- **Buy an amount from a vendor.** Put the cursor on an item and press Y, pick how many on the d-pad, and press Y again to buy. B cancels.
+- **Tabs in the bag window**, green arrows on upgrades, and Smart sell offers soulbound gear your character can't use, each with its reason.
+- **Bind an item to your gamepad bar** from the bags: pick the bar button from a list.
+- Fixed: the keyring was counted as part of the bank, which added empty bank slots you don't have.
+- Fixed: after one action in the bag window (equipping, a bind question) the buttons stopped working until you reopened it.
+
+**Crafting and professions**
+- **A cast show for each craft**: bandages wrap, tailoring and leather stitch, cooking flames, alchemy bubbles and enchanting runes, with the item you're making. Smelting shows the bar or the ore.
+- **Create All has a second bar** with the count and the time left for the whole batch.
+- **Material lists say how many more you need**, counting every character on the realm.
+
+**Combat**
+- **Execute range comes from your own spell**, and a target inside it gets a trembling, quickening edge on its health (`/cchud lastphase`).
+
+**Field Guide**
+- **A new look**: vellum, leather and gilt, pages that turn and a likeness that moves, with book sounds you can switch off.
+- **Hold Select** (or press Select + Start) to open it. A **Basics** page opens the first time, and lists what each button does. Y opens the options from any row.
+- **Reload and Field Guide buttons** in the game's own menu.
+- The fishing journal is now the Field Guide's **Fish** page.
+
+**Dungeons and quests**
+- **Every dungeon's bosses and their loot**, numbered on the map, with each quest's chain and givers. The list starts at your level.
+- A tall quest giver is shrunk to fit the conversation scene.
+
+**Flying**
+- **The flight game has grown**: wings on your mount, a net gun, gunships, the Scourge and the winds, bosses, allies, a race, a trench run, and from round three a bombing run over a Scourge camp (LB bombs, RB flares).
+
+**Stories**
+- Home lore in each people's starting lands, weather thoughts that wait for their weather, more riding thoughts, and voices of their own for the Forsaken in grief and as paladins.
+
+**Smaller things**
+- The HUD no longer goes into its resting scenes while you have a window open: the auction house, the bank, your bags or the Field Guide.
+- Option tips, hints and messages are rewritten in plainer words, in all ten languages.
+- Fixed: on the Market, A pressed the auction house button underneath.
+- Fixed: the game's button icons made some lines too tall and ran them into the next row.
+
 ## 1.6.19
 
 ControllerCam: HUD

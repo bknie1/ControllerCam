@@ -2,7 +2,7 @@
 ## Title: ControllerCam HUD: Cards
 ## Notes: Table games, for tokens, never gold: Five Card Squabble against NPC players or at your party's table, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins or at your party's table, and Tinderbox, the card game (practise it against the Target Dummy). Loaded only while it is switched on in the HUD's options.
 ## Author: bknie1
-## Version: 1.6.19
+## Version: 1.6.20
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\ControllerCam\Media\icon
 ## Dependencies: ControllerCam_HUD
