@@ -1751,6 +1751,7 @@ Your last discarded card comes back to your hand
 Your Stronghold mends what it deals
 Plays a random card of their deck for you, free
 Once a match
+Tinderbox: your Embers are %d now, one for each level past %d.
 New Tinderbox card: %s.
 Earn %d Embers
 beasts

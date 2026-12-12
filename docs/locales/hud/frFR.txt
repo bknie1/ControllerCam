@@ -1751,6 +1751,7 @@ Ta dernière carte défaussée revient dans ta main
 Ta forteresse se répare de ce qu'elle inflige
 Joue pour toi une carte au hasard de son deck, gratuitement
 Une fois par partie
+Tinderbox : vous avez maintenant %d braises, une par niveau au-delà de %d.
 Nouvelle carte Tinderbox : %s.
 Gagne %d braises
 bêtes

@@ -1751,6 +1751,7 @@ L'ultima carta che hai scartato torna nella tua mano
 La tua roccaforte si ripara di quanto infligge
 Gioca per te una carta a caso del suo mazzo, gratis
 Una volta per partita
+Tinderbox: ora hai %d braci, una per ogni livello oltre il %d.
 Nuova carta di Tinderbox: %s.
 Guadagna %d braci
 bestie

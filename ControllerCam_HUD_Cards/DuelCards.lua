@@ -1085,7 +1085,24 @@ end
 ---------------------------------------------------------------------------
 D.EMBERS = { dummy = 1, dummyWin = 2, player = 2, playerWin = 3, firstWin = 2 }
 
-function D.Embers() return D.Mine().embers or 0 end
+-- The Ember floor: never fewer than your level less D.EMBER_FLOOR (1 at level 10, 51 at 60), read from the game
+-- each time they are counted, so a lost or damaged save gives back at least that much of the class road. Earned
+-- Embers count from there
+D.EMBER_FLOOR = 9
+function D.EmberFloor()
+    local ok, level = pcall(UnitLevel, "player")
+    return math.max(0, (ok and tonumber(level) or 0) - D.EMBER_FLOOR)
+end
+
+function D.Embers()                                 
+    local mine = D.Mine()
+    local floor = D.EmberFloor()
+    if (mine.embers or 0) < floor then
+        mine.embers = floor
+        if ns.Say then ns.Say(L["Tinderbox: your Embers are %d now, one for each level past %d."]:format(floor, D.EMBER_FLOOR)) end
+    end
+    return mine.embers
+end
 
 -- How many of the class's road cards are yours (all of a class without a road)
 function D.Unlocked(class, embers)
@@ -1145,6 +1162,7 @@ end
 function D.Award(class, won, bot, gaveUp)
     local c = D.Mine()
     if gaveUp then return 0, {} end
+    D.Embers()                                              -- (the floor first: a match's Embers count from it)
     local gain = bot and (won and D.EMBERS.dummyWin or D.EMBERS.dummy) or (won and D.EMBERS.playerWin or D.EMBERS.player)
     local today = date and date("%Y-%m-%d") or nil
     if won and today and c.day ~= today then

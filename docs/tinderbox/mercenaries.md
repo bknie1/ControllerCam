@@ -190,6 +190,11 @@ and never from the combat log (closed on this client).
    - Not yet: the towns' quests (their quest IDs have to be gathered and checked first), and the Alliance, Horde
      and Pirate commerce cards (those cards aren't made yet).
 
+6. **The Ember floor** (stage 6). Your Embers are never fewer than your level less 9, read from the game when
+   they are counted; a lift is said in chat once ("your Embers are 51 now, one for each level past 9"), and a
+   match's Embers count from there. Not built: the Wild check this doc mentions; there is no Wild check on this
+   branch to count the floor as fair for.
+
 ## What it takes
 
 1. **Stores** in the rules engine (Duel.lua), with combo points moved onto them; the counters in the window. Small.

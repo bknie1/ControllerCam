@@ -47471,6 +47471,7 @@ class CardDuel(unittest.TestCase):
     def test_your_deck_embers_and_the_class_road(self):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         e.mock.units.player["class"] = "PALADIN"
+        e.mock.units.player["level"] = 9                                      # (under the Ember floor's first level)
         D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
         start = list(D.StartCore("PALADIN").values())
         self.assertEqual(start, ["strike"] * 4 + ["guard"] * 4 + ["seal", "judgement"])
@@ -47971,6 +47972,26 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Or: Revered with a goblin town", D.Goal("payday")[0])
         new = set(D.Collect(True).values())
         self.assertTrue({"mrglcoin", "caravan", "charter", "boom"} <= new)
+        self.assertEqual(e.errors(), [])
+
+    def test_embers_never_fall_below_your_level_less_nine(self):
+        """The Ember floor: at least your level less 9 (1 at level 10, 51 at 60), read from the game, so a lost save
+        gives back that much of the class road; a match's Embers count from there, and nothing earned is taken."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "PALADIN"
+        D = e.ns.Duel
+        e.mock.units.player["level"] = 9
+        self.assertEqual(D.Embers(), 0)
+        e.mock.units.player["level"] = 10
+        self.assertEqual(D.Embers(), 1)
+        self.assertIn("your Embers are 1 now, one for each level past 9", "\n".join(e.mock.printed.values()))
+        e.mock.units.player["level"] = 60                                     # (a save lost at 60: 51 back)
+        self.assertEqual(D.Embers(), 51)
+        self.assertEqual(D.Unlocked("PALADIN"), 21)
+        gain, _ = D.Award("PALADIN", False, True, False)
+        self.assertEqual(D.Embers(), 51 + gain)                               # (a match counts from the floor)
+        D.Mine().embers = 80
+        self.assertEqual(D.Embers(), 80)                                      # (more than the floor: kept)
         self.assertEqual(e.errors(), [])
 
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):

@@ -1751,6 +1751,7 @@ Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
 Deine Festung heilt, was sie anrichtet
 Spielt eine zufällige Karte ihres Decks für dich, kostenlos
 Einmal pro Partie
+Tinderbox: Deine Glut steht jetzt bei %d, eins für jede Stufe über %d.
 Neue Tinderbox-Karte: %s.
 Verdiene %d Glut
 Wildtiere

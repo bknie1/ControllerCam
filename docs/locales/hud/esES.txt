@@ -1751,6 +1751,7 @@ Tu última carta descartada vuelve a tu mano
 Tu fortaleza se repara lo que inflige
 Juega una carta al azar de su mazo por ti, gratis
 Una vez por partida
+Tinderbox: ahora tienes %d brasas, una por cada nivel por encima de %d.
 Nueva carta de Tinderbox: %s.
 Consigue %d brasas
 bestias
