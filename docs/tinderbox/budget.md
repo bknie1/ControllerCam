@@ -328,7 +328,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 
 | card | cost | points | budget | share | |
 |---|---|---|---|---|---|
-| Mrglcoin | 1 | 1.3 | 5.5 | 24% | under |
+| Mrglcoin | 1 | 4.8 | 5.5 | 88% |  |
 | Caravan | 1 | 4.5 | 5.5 | 82% |  |
 | Bribe | 0 | 3.0 | 4.0 | 75% |  |
 | Plunder | 1 | 6.0 | 5.5 | 109% |  |
@@ -372,7 +372,6 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Searing Totem (Shaman): 182%, over
 - Cold Blood (Rogue): 180%, over
 - Wolf Companion (Hunter): 178%, over
-- Mrglcoin (Goblin trade (coin)): 24%, under
 - Presence of Mind (Mage): 175%, over
 - Inner Focus (Priest): 175%, over
 - Nature's Swiftness (Shaman): 175%, over
