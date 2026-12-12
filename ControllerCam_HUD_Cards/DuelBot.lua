@@ -100,6 +100,14 @@ local function Worth(v, f, place, base, me, keys)
     if c.draw or c.raise or c.redeem then value = value + 2 end
     if c.both or c.fury then value = value + 2 end
     if c.energy then value = value + (#mine.hand > 1 and 2 or -2) end
+    local function Coin(s) return s.stores and s.stores.coin or 0 end      -- (coin: about a third of an energy)
+    value = value + 0.9 * (Coin(after.sides[me]) - Coin(mine)) + 0.5 * (Coin(f.sides[you]) - Coin(after.sides[you]))
+    if c.income then value = value + 3 * c.income end
+    if c.market then                                                 -- (a boom for whoever earns more; a crash not)
+        local lead = D.Count(mine, "income") - D.Count(f.sides[you], "income")
+        value = value + lead * (c.market - 1) * 2
+    end
+    if c.buy then value = value + 3 end
     return value / math.max(0.6, c.cost)
 end
 

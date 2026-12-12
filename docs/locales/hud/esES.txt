@@ -1550,6 +1550,16 @@ Carga de zapador
 Compañero lobo
 Compañero jabalí
 Compañero felino
+Mrglcoin
+Caravana
+Carta de comercio
+Auge de Gadgetzan
+Crisis del mercado
+Soborno
+Mercado negro
+Saqueo
+Matón goblin
+Día de paga
 Juzgado: %d de ataque
 Juzgado: %d de ataque; tus ataques hacen %d más este turno
 Juzgado: cura %d
@@ -1576,6 +1586,7 @@ Fuego
 Escarcha
 Arcano
 Hechizo
+Paga %d monedas
 %d de ataque, o %d contra una fortaleza con %d o menos
 %d de ataque por cada golpe que recibiste la última vez
 %d embates de %d
@@ -1686,6 +1697,16 @@ Su fortaleza pierde %d al empezar cada uno de sus próximos %d turnos
 Empieza su próximo turno con %d de energía menos
 Empiezas tu próximo turno con %d de energía más
 Este bloqueo se mantiene hasta el inicio de tu próximo turno
+Gana %d monedas
+Tira un dado de %d: gana esas monedas, o pierde 1 si sale 1
+Gana %d monedas al empezar tu turno
+Crisis del mercado: nadie cobra ingresos durante %d turnos
+Auge del mercado: ingresos de ambos jugadores x%d durante %d turnos
+Quítale hasta %d monedas
+Pierden hasta %d monedas
+Toma una carta al azar del mercado y ponla en tu mano
+Gasta todas tus monedas: ese tanto más de ataque
+Si te falta energía, puedes pagar %d monedas en su lugar
 Roba %d carta, %d más tras otro múrloc este turno
 Roba %d carta
 Tu última carta descartada vuelve a tu mano
@@ -1743,6 +1764,7 @@ No caben más copias: 4 de una carta común, 2 de una rara, 1 de una de una vez 
 No quedan golpes ni guardias que cambiar.
 No hay mascota en juego.
 Ya hay una trampa puesta.
+No tienes monedas suficientes para esta carta.
 Entrante %d
 Entrante %d (%d embates)
 Todo ataque falla
@@ -1756,6 +1778,8 @@ Combo %d
 Trampas %d
 Envenenado: %d durante %d turnos
 Mazo de robo %d, descartes %d
+Monedas %d
+Hallazgos %d
 +%d a cada ataque
 +%d a cada bloqueo
 +%d a cada múrloc
@@ -1812,6 +1836,16 @@ roba %d
 listo para esquivar
 se queda en juego
 fuera para la partida
+contratado por %d monedas
+%d monedas por 1 de energía
+pagó %d monedas
++%d monedas
+%d monedas
+quitó %d monedas
+perdieron %d monedas
+Crisis del mercado
+Mercado x%d
+compró %s
 se llevó %s
 entrante %d
 envenenado
@@ -1823,6 +1857,8 @@ Una trampa, boca abajo
 el bloqueo se pierde (%d)
 veneno -%d
 cuatro tótems: +%d energía
+Crisis del mercado: %d turnos
+Mercado x%d: %d turnos
 %d embates
 Recibes %d
 Tu bloqueo %d
@@ -2942,7 +2978,6 @@ Barato hoy: pagas bastante menos de lo que hay dentro. No me preguntes por qué.
 El descuento de siempre. Precios de trastienda para género de trastienda.
 Casi al precio de lo que hay dentro. Justo, por una vez. No te acostumbres.
 Tras la caída recompramos nuestras propias acciones. Cuidamos de lo nuestro.
-Mrglcoin
 Gárgaras el Promotor
 múrloc
 nada de nada

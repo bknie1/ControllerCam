@@ -1550,6 +1550,16 @@ Sapper Charge
 Wolf Companion
 Boar Companion
 Cat Companion
+Mrglcoin
+Caravan
+Trade Charter
+Gadgetzan Boom
+Market Crash
+Bribe
+Black Market
+Plunder
+Goblin Bruiser
+Pay Day
 Judged: %d attack
 Judged: %d attack; your attacks do %d more this turn
 Judged: mend %d
@@ -1576,6 +1586,7 @@ Fire
 Frost
 Arcane
 Spell
+Pay %d coin
 %d attack, or %d against a Stronghold at %d or less
 %d attack for each hit you took last time
 %d swings of %d
@@ -1686,6 +1697,16 @@ Their Stronghold loses %d at the start of each of their next %d turns
 They start their next turn with %d energy less
 You start your next turn with %d energy more
 This block stays through the start of your next turn
+Gain %d coin
+Roll a die of %d: gain that much coin, or lose 1 on a 1
+Gain %d coin at your turn's start
+Market crash: no income for anyone for %d turns
+Market boom: both players' income x%d for %d turns
+Take up to %d of their coin
+They lose up to %d coin
+Take a random card from the market into your hand
+Spend all your coin: that much more attack
+Short of energy, you can pay %d coin instead
 Draw %d card, %d more after another Murloc this turn
 Draw %d card
 Your last discarded card comes back to your hand
@@ -1743,6 +1764,7 @@ No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
 No Strike or Guard left to swap out.
 No pet in play.
 A trap is set already.
+Not enough coin for this card.
 Incoming %d
 Incoming %d (%d swings)
 Every attack misses
@@ -1756,6 +1778,8 @@ Combo %d
 Traps %d
 Poisoned: %d for %d turns
 Draw pile %d, discards %d
+Coin %d
+Finds %d
 +%d on each attack
 +%d on each block
 +%d on each Murloc
@@ -1812,6 +1836,16 @@ draws %d
 ready to dodge
 stays in play
 gone for the match
+hired for %d coin
+%d coin for 1 energy
+paid %d coin
++%d coin
+%d coin
+took %d coin
+they lost %d coin
+Market crash
+Market x%d
+bought %s
 took %s
 incoming %d
 poisoned
@@ -1823,6 +1857,8 @@ A trap, face down
 block fades (%d)
 poison -%d
 four totems: +%d energy
+Market crash: %d turns
+Market x%d: %d turns
 %d swings
 You take %d
 Your block %d
@@ -2942,7 +2978,6 @@ Cheap today: you pay well under what's inside. Don't ask me why.
 The usual discount. Back room prices for back room goods.
 Priced close to what's inside. Fair, for once. Don't get used to it.
 We bought back our own shares after the fall. We look after what is ours.
-Mrglcoin
 Gurgle the Promoter
 murloc
 nothing at all

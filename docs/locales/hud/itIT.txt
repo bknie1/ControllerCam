@@ -1550,6 +1550,16 @@ Carica del geniere
 Compagno lupo
 Compagno cinghiale
 Compagno felino
+Mrglcoin
+Carovana
+Carta commerciale
+Boom di Gadgetzan
+Crollo del mercato
+Bustarella
+Mercato nero
+Saccheggio
+Picchiatore goblin
+Giorno di paga
 Giudicato: %d di attacco
 Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
 Giudicato: cura %d
@@ -1576,6 +1586,7 @@ Fuoco
 Gelo
 Arcano
 Incantesimo
+Paga %d monete
 %d di attacco, o %d contro una roccaforte a %d o meno
 %d di attacco per ogni colpo subito l'ultima volta
 %d colpi da %d
@@ -1686,6 +1697,16 @@ La sua roccaforte perde %d all'inizio di ognuno dei suoi prossimi %d turni
 Inizia il suo prossimo turno con %d di energia in meno
 Inizi il tuo prossimo turno con %d di energia in più
 Questo blocco resta fino all'inizio del tuo prossimo turno
+Ottieni %d monete
+Tira un dado da %d: ottieni altrettante monete, o perdine 1 con un 1
+Ottieni %d monete all'inizio del tuo turno
+Crollo del mercato: nessuna rendita per nessuno per %d turni
+Boom del mercato: rendita di entrambi i giocatori x%d per %d turni
+Prendi fino a %d delle loro monete
+Perdono fino a %d monete
+Prendi una carta a caso dal mercato e mettila in mano
+Spendi tutte le tue monete: altrettanto attacco in più
+Se ti manca energia, puoi pagare %d monete al suo posto
 Pesca %d carta, %d in più dopo un altro murloc in questo turno
 Pesca %d carta
 L'ultima carta che hai scartato torna nella tua mano
@@ -1743,6 +1764,7 @@ Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volt
 Nessun Colpo o Guardia da scambiare.
 Nessun famiglio in gioco.
 C'è già una trappola piazzata.
+Non hai abbastanza monete per questa carta.
 In arrivo %d
 In arrivo %d (%d colpi)
 Ogni attacco manca
@@ -1756,6 +1778,8 @@ Combo %d
 Trappole %d
 Avvelenato: %d per %d turni
 Mazzo da pescare %d, scarti %d
+Monete %d
+Scoperte %d
 +%d a ogni attacco
 +%d a ogni blocco
 +%d a ogni murloc
@@ -1812,6 +1836,16 @@ pesca %d
 pronto a schivare
 resta in gioco
 fuori per la partita
+assoldato per %d monete
+%d monete per 1 energia
+pagate %d monete
++%d monete
+%d monete
+prese %d monete
+hanno perso %d monete
+Crollo del mercato
+Mercato x%d
+comprata %s
 ha preso %s
 in arrivo %d
 avvelenato
@@ -1823,6 +1857,8 @@ Una trappola, coperta
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
+Crollo del mercato: %d turni
+Mercato x%d: %d turni
 %d colpi
 Subisci %d
 Il tuo blocco %d
@@ -2942,7 +2978,6 @@ Conveniente oggi: paghi ben meno di quello che c'è dentro. Non chiedermi perch�
 Il solito sconto. Prezzi da retrobottega per merce da retrobottega.
 Prezzo vicino a quello che c'è dentro. Onesto, per una volta. Non abituarti.
 Dopo il crollo abbiamo ricomprato le nostre azioni. Badiamo a ciò che è nostro.
-Mrglcoin
 Gurgle il Promotore
 murloc
 proprio niente

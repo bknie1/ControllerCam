@@ -128,7 +128,8 @@ The same shape for every class, so classes stay even and each set teaches its me
   of another class, more copies than the rule allows, more class cards than their Embers could have bought, a
   creature card the Field Guide has no kills for), the other player sees them marked **Wild**, and the match
   still plays. Near-misses (one Ember short, a card earned a moment ago) never mark anyone.
-- **Gold, the Goblin suit's coin.** A third thing to spend, only on Goblin cards: some Goblin cards make gold, others
+- **Gold, the Goblin suit's coin.** *Replaced on 2026-12-12 by coin kept between turns: see
+  [mercenaries.md](mercenaries.md).* The first plan: a third thing to spend, only on Goblin cards: some Goblin cards make gold, others
   spend it (hire a mercenary for a turn, buy a card from the draft pool, bribe away their newest card in play). Gold
   does **not** carry over: like block, what you don't spend this turn is gone. That keeps it easy to balance and
   keeps the "spend it now" fun; a saving-up version (a strongbox Lasting card that keeps it) could come later as one

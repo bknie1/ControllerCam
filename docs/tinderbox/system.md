@@ -278,7 +278,10 @@ effects work together. Fun comes first (big moments are welcome), on a fair floo
 
 Written down, not built (see [cards.md](cards.md) for detail):
 
-- **Gold**, a third resource only for the merchant suit's cards: made and spent the same turn, gone at its end.
+- **Stores and coin** ([mercenaries.md](mercenaries.md)): named counts kept from turn to turn for the match (coin,
+  finds, and class counters), coin from commerce cards, income, and a shared Market both players' income follows.
+- **Mercenary bands**: creature sub-decks with a Kin rule, and borrowed skills (one-off versions of other classes'
+  effects) as commons.
 - **Field cards**: one card in the middle that changes the rules for both players for a turn or two, or until
   cleared.
 - **Secret classes**, unlocked outside the normal road.
