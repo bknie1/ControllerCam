@@ -3445,7 +3445,7 @@ Cada
 Todavía da un punto de vez en cuando, así que hazlo ahora: %s lo usa.
 Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.
 Las guías suben este tramo recolectando %s.
-%s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.
+%d más
 para %s
 Es más barato comprarlo que fabricarlo con %s
 Hecho con %s
@@ -3462,7 +3462,6 @@ Recolecta %s
 hasta x%d
 guárdalos, y %d más, para %s (%d)
 guárdalos para %s (%d)
-hasta %d
 Haz clic en una entrada para farmearla.
 Farmear todo
 El plan
@@ -3483,7 +3482,6 @@ Bajo las misiones
 La lista de farmeo está llena.
 Lista de farmeo: %s, %d deseados.
 Farmeo
-%d más
 Nada que farmear aún.
 Haz clic en una entrada para elegirla.
 Una pila más

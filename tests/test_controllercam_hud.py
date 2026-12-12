@@ -21802,7 +21802,7 @@ class Levelling(unittest.TestCase):
         e.g.ControllerCamHUD_Key_Plan_PAD3.scripts.OnClick()         # X: everything missing to the farm list
         self.assertEqual([(x.id, x.need) for x in e.db.farm.values()], [(2447, 11)])
         e.g.ControllerCamHUD_Key_Plan_PADDDOWN.scripts.OnClick()     # (past the heading) to the peacebloom
-        self.assertIn("Peacebloom: at most 11 to reach 60. You have 4, so 7 more at most.",
+        self.assertIn("Peacebloom: 7 more",
                       plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text))
         e.g.ControllerCamHUD_Key_Plan_PAD2.scripts.OnClick()         # B: the buttons back
         self.assertIsNone(ov.PADDUP)
@@ -22337,8 +22337,8 @@ class FarmList(unittest.TestCase):
         e.cmd("farm add item:765")
         frame = e.g.ControllerCamHUD_FarmList
         self.assertTrue(frame.shown)
-        self.assertEqual((plain(F.rows[1].name.text), F.rows[1].have.text), ("Peacebloom", "10/20"))
-        self.assertEqual(F.rows[2].have.text, "0/20")                 # a stack, without a number
+        self.assertEqual((plain(F.rows[1].name.text), F.rows[1].have.text), ("Peacebloom", "10 more"))
+        self.assertEqual(F.rows[2].have.text, "20 more")               # a stack, without a number
         tracker = e.g.ObjectiveTrackerFrame
         p = frame.points[1]
         self.assertEqual((p[1], p[3], p[4]), ("TOPRIGHT", "TOPLEFT", -10))      # to the left by default
@@ -22357,7 +22357,7 @@ class FarmList(unittest.TestCase):
         e.mock.put(0, 2, T(id=765, name="Silverleaf", count=20))
         e.mock.fire("BAG_UPDATE_DELAYED")
         e.update(1)
-        self.assertEqual((plain(F.rows[2].name.text), F.rows[2].have.text), ("Silverleaf", "20/20"))   # done: last
+        self.assertEqual((plain(F.rows[2].name.text), "ReadyCheck" in F.rows[2].have.text), ("Silverleaf", True))  # done: last
         self.assertIn("2 things", F.Describe())
         again = Env(db=e.mock.serialize(e.g.ControllerCamHUDDB))
         self.assertEqual(len(again.db.farm), 2)
@@ -33115,15 +33115,15 @@ class CookingMentor(unittest.TestCase):
     def test_every_material_says_farm_vendor_or_auction(self):
         e = self.env()
         rows = self.rows(e)
-        self.assertIn(("Raw Longjaw Mud Snapper  (auction)", "up to 24"), rows)
+        self.assertIn(("Raw Longjaw Mud Snapper  (auction)", "24 more"), rows)
         self.assertIn("Still needed to reach 75, at most:", [r[0] for r in rows])
         e = self.env(fishing=True)
-        self.assertIn(("Raw Longjaw Mud Snapper  (farm)", "up to 24"), self.rows(e))
+        self.assertIn(("Raw Longjaw Mud Snapper  (farm)", "24 more"), self.rows(e))
         LV = e.ns.Levelling
         LV.Focus(LV, True)
         LV.Choose(LV, len(list(LV.entries.values())))
         detail = plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text)
-        self.assertEqual(detail, "Raw Longjaw Mud Snapper: at most 24 to reach 75. You have 0, so 24 more at most."
+        self.assertEqual(detail, "Raw Longjaw Mud Snapper: 24 more"
                                  "\nFarm it: your Fishing brings it in.")
         self.assertEqual(LV.HowWords(e.lua.table(how="farm", route=e.lua.table_from(
             [e.lua.table(id=6289, n=12), e.lua.table(id=12037, n=2)]))), "farm: Raw Longjaw Mud Snapper x12, ...")

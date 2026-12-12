@@ -3445,7 +3445,7 @@ Cada
 Ainda dá um ponto de vez em quando, então faça agora: %s usa.
 Agora está cinza para você, então não dá perícia. Fabrique para %s.
 Os guias sobem este trecho coletando %s.
-%s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.
+mais %d
 para %s
 É mais barato comprar do que fabricar com %s
 Feito com %s
@@ -3462,7 +3462,6 @@ Colete %s
 até x%d
 guarde, e mais %d, para %s (%d)
 guarde para %s (%d)
-até %d
 Clique em uma entrada para farmá-la.
 Farmar tudo
 O plano
@@ -3483,7 +3482,6 @@ Abaixo das missões
 A lista de farm está cheia.
 Lista de farm: %s, %d desejados.
 Farm
-mais %d
 Nada para farmar ainda.
 Clique em uma entrada para escolhê-la.
 Uma pilha a mais

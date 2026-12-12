@@ -261,7 +261,8 @@ function F:Refresh()
             r.icon:SetTexture(Icon(e.id))
             r.name:SetText(F.Name(e.id))
             r.name:SetTextColor(unpack(e.done and C.muted or C.text))
-            r.have:SetText(("%d/%d"):format(math.min(e.have, 9999), e.need))
+            -- (only how many more, counting every character's bags and bank on this realm: a tick once it is all there)
+            r.have:SetText(e.done and "|TInterface\\RaidFrame\\ReadyCheck-Ready:0|t" or L["%d more"]:format(e.need - e.have))
             if e.done then r.have:SetTextColor(0.49, 0.84, 0.56) else r.have:SetTextColor(unpack(C.text)) end
             if self.managing and top + i - 1 == self.index then r.hl:Show() else r.hl:Hide() end
             r.at = top + i - 1

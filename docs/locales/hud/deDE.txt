@@ -3445,7 +3445,7 @@ Je
 Es gibt noch ab und zu einen Punkt, also stell es jetzt her: %s braucht es.
 Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.
 Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.
-%s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.
+%d weitere
 für %s
 Kaufen ist billiger, als es aus %s herzustellen
 Hergestellt aus %s
@@ -3462,7 +3462,6 @@ Sammle %s
 bis zu x%d
 behalten, dazu %d weitere, für %s (%d)
 behalten für %s (%d)
-bis zu %d
 Klicke auf einen Eintrag, um ihn zu farmen.
 Alles farmen
 Der Plan
@@ -3483,7 +3482,6 @@ Unter den Quests
 Die Farmliste ist voll.
 Farmliste: %s, %d gewünscht.
 Farmen
-%d weitere
 Noch nichts zu farmen.
 Klicke auf einen Eintrag, um ihn zu wählen.
 Einen Stapel mehr
