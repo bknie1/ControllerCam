@@ -79,9 +79,9 @@ wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 
 Flugspiel: Klänge
 die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Kartenspiele
-Poker (Texas Hold'em), Blackjack und Tinderbox, um Chips, nie um Gold: /cchud poker, /cchud blackjack und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Poker gegen NSC-Spieler, Blackjack gegen ein Goblin-Haus und Tinderbox gegen die Zielattrappe; oder eröffne einen Poker- oder Tinderbox-Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
+Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
 Kartenspiele: Klänge
-die eigenen Klänge des Spiels an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Chips gesetzt werden, ein Klicken, wenn du am Tisch deiner Gruppe dran bist, ein Glockenton, wenn du gewinnst, und ein dumpfer Ton, wenn du verlierst. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
+Die eigenen Geräusche des Spiels an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Tisch einer Gruppe dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
 Dungeonkarten
 der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
 Dungeoneingänge
@@ -1310,32 +1310,32 @@ Drilling: %s
 Zwei Paare: %s und %s
 Paar: %s
 Höchste Karte: %s
-Du bist am Pokertisch an der Reihe.
+Du bist am Fünf-Karten-Zank-Tisch an der Reihe.
 Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
-%s hat einen Pokertisch für deine Gruppe eröffnet. Öffne Poker (/cchud poker), um dich dazuzusetzen.
+%s hat einen Fünf-Karten-Zank-Tisch für deine Gruppe eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.
 Gegen einen NSC-Spieler spielen
 Gegen %d NSC-Spieler spielen
 Tisch eröffnen
 Hinsetzen
-Mitgehen: %d
-Checken
-All-in: %d
-Erhöhen auf %d
-Setzen: %d
+Mitgehen %d
+Passen
+Alles rein: %d
+Auf %d erhöhen
+%d einwerfen
 Aussteigen
 Neues Spiel
 Geben
 Tisch verlassen
-Poker
+Fünf-Karten-Zank
 %s steigt aus
-%s checkt
-%s geht mit: %d
-%s setzt %d
+%s passt
+%s geht %d mit
+%s wirft %d ein
 %s erhöht auf %d
-%s geht all-in: %d
+%s wirft alles ein: %d
 Ausgestiegen
-All-in
-Keine Chips mehr
+Alles rein
+Keine Marken mehr
 Hat den Tisch verlassen
 Spielt ab der nächsten Hand
 Du bist dran: %d zum Mitgehen
@@ -1344,22 +1344,22 @@ Du bist dran
 Du bist dran: %d zum Mitgehen, %d s
 Du bist dran: %d s
 %s ist dran, %d s
-Spiele Texas Hold'em gegen NSC-Spieler, um Chips. Links und rechts wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
+Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Links und rechts wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
 In deiner Gruppe ist kein Tisch offen. A eröffnet einen: deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
 Tisch von %s: %s. A setzt dich dazu.
 Wer sitzt, spielt mit. A gibt die erste Hand.
 Warte darauf, dass sich deine Gruppe setzt.
 Warte darauf, dass %s gibt.
 Gemischt mit der versiegelten Zahl jedes Platzes.
-%s hat alle Chips.
-Du hast keine Chips mehr. A startet ein neues Spiel, mit je %d Chips.
+%s hat alle Marken.
+Du hast keine Marken mehr. A startet ein neues Spiel, mit je %d Marken.
 Hand %d
-Gegen NSC-Spieler, Blinds %d und %d%s
-Tisch von %s, Blinds %d und %d%s
-%d Chips
+Gegen NSC-Spieler, Eröffnungseinwürfe %d und %d%s
+Tisch von %s, Eröffnungseinwürfe %d und %d%s
+%d Marken
 Geber
 Gewinnt %d
-Pot %d
+Hort %d
 %s gewinnt %d mit %s
 %s gewinnt %d
 Hand %d: das Geben passte zu den versiegelten Zahlen
@@ -1368,98 +1368,100 @@ Du gewinnst %d
 Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
-Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
-Die Horde hat %d deiner Schulden beim Haus bezahlt.
-Die Allianz hat %d deiner Schulden beim Haus bezahlt.
-Deine Freunde haben %d deiner Schulden beim Haus bezahlt.
+Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Die Horde hat %d deiner Schulden beim Goblin bezahlt.
+Die Allianz hat %d deiner Schulden beim Goblin bezahlt.
+Deine Freunde haben %d deiner Schulden beim Goblin bezahlt.
 Glückliche Hand
-Halte 2000 Chips am Tisch.
-Die Bank gesprengt
-Gewinne eine Partie: Sprenge die Bank des Hauses.
+Halte 2000 Marken am Tisch.
+Beutel geleert
+Gewinne eine Partie: Leere den Beutel des Goblins.
 Fünf-Karten-Hand
 Gewinne eine Hand mit fünf oder mehr Karten.
 Richtig gezählt
-Gewinne einen Einsatz von 200 oder mehr, während der Zählwert pro Deck +2 oder besser ist.
+Gewinne mit einem Einwurf von 200 oder mehr, während die Zählung pro Pack +2 oder besser ist.
 Der Letzte am Tisch
 Gewinne eine Partie, während NPC-Spieler mit dir am Tisch sitzen.
 Großspieler
-Halte 3000 Chips am Tisch. Schaltet Einsätze bis 1000 frei.
+Halte 3000 Marken am Tisch. Schaltet Einwürfe bis 1000 frei.
 Erfolg: %s. %s
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
 Teilen: %d mehr
 Eine neue Partie
-Geben: Einsatz %d
-Zählwert ausblenden
-Zählwert zeigen
-Das Haus hat sich überkauft. Du gewinnst %d.
+Geben: Einwurf %d
+Zählung verbergen
+Zählung zeigen
+Der Goblin überkauft sich. Du gewinnst %d.
 Du gewinnst %d.
 Du verlierst %d.
-Ausgeglichen: Deine Einsätze kommen zurück.
-Blackjack einer Fraktion! Du gewinnst %d und die Glücksmünze.
-Blackjack! Du gewinnst %d.
-Blackjack einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
+Ausgeglichen: Deine Einwürfe kommen zurück.
+Ein Volltreffer einer Fraktion! Du gewinnst %d und die Glücksmünze.
+Ein Volltreffer! Du gewinnst %d.
+Ein Volltreffer einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
 Kodoansturm! Fünf Karten: Du gewinnst %d.
-Unentschieden: Dein Einsatz kommt zurück.
+Ein Remis: Dein Einwurf kommt zurück.
 Über 21: Du verlierst %d.
-Das Haus hat Blackjack. Du verlierst %d.
-Das Haus gewinnt. Du verlierst %d.
-Das Haus konnte nicht alles auszahlen.
+Der Goblin hat einen Volltreffer. Du verlierst %d.
+Der Goblin gewinnt. Du verlierst %d.
+Der Goblin konnte nicht alles zahlen.
 Die Glücksmünze hat eine Karte zurückgenommen.
 Kodoansturm
 Du: %d
-Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Ein Blackjack einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
-Du hast die Bank gesprengt! Die Partie gehört dir.
-Das Haus ist pleite, aber %s hat mehr Chips als du: Die Partie geht an sie.
-Du hast keine Chips mehr: Das Haus gewinnt die Partie.
+Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Ein Volltreffer einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
+Du hast den Beutel des Goblins geleert! Die Partie gehört dir.
+Der Beutel des Goblins ist leer, aber %s hat mehr Marken als du: Die Partie geht an diesen Spieler.
+Du hast keine Marken mehr: Der Goblin gewinnt die Partie.
 noch eine Karte
 stehen bleiben
 verdoppeln
 teilen
-Ein neuer Schlitten: Die Zählung beginnt wieder bei 0.
-Zählwert: %+d, pro Deck %+.1f, %d Karten übrig.
-Das Buch sagt: %s.
-Es sind viele Zehnen und Asse übrig: Blackjacks und gute Verdopplungen kommen öfter. Zeit, mehr zu setzen.
-Es sind viele kleine Karten übrig: Das Haus überkauft sich seltener. Zeit, wenig zu setzen.
-Etwa ausgeglichen: ein gewöhnlicher Einsatz.
-Blackjack!
+Ein frischer Sack: Die Zählung beginnt wieder bei 0.
+Die Zählung: %+d, pro Pack %+.1f, noch %d Karten.
+Die alten Hasen sagen: %s.
+Es sind viele Zehnen und Asse übrig: Volltreffer und gute Verdopplungen kommen öfter. Zeit, mehr einzuwerfen.
+Es sind kleine Karten übrig: Der Goblin überkauft sich seltener. Zeit, wenig einzuwerfen.
+Etwa ausgeglichen: ein gewöhnlicher Einwurf.
+Volltreffer!
 Gewinnt
-Unentschieden
+Remis
 Verliert
 Über 21
-Blackjack: Zählwert und Buch
-am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
-%s hat einen Blackjack-Tisch für deine Gruppe eröffnet. Öffne Blackjack (/cchud blackjack), um dich hinzusetzen.
-Du bist am Blackjack-Tisch an der Reihe.
-Die Karten von Schlitten %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+Goblin-Zweiundzwanzig: die Zählung und die alten Hasen
+am Goblin-Zweiundzwanzig-Tisch die Zählung (was aus dem Sack gegeben wurde, verrät, was übrig ist) mit ihrer Bedeutung für deinen Einwurf, und was die alten Hasen in deinem Zug sagen
+%s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.
+Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.
+Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gebers hat sie verändert.
 Du setzt dich…
 %s spielt die eigene Hand.
-Du hast keine Chips mehr: Den Rest dieser Partie schaust du zu.
-Dein Einsatz liegt. Warte auf die anderen.
-Stelle deinen Einsatz mit dem Steuerkreuz ein, dann setzt A ihn.
+Du hast keine Marken mehr: Du schaust beim Rest dieser Partie zu.
+Dein Einwurf liegt. Warten auf die anderen.
+Stelle deinen Einwurf mit dem d-pad ein, dann legt A ihn hin.
 Diese Hand hast du ausgesetzt.
-Blackjack
-Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
+Goblin-Zweiundzwanzig
+Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Leere den Beutel des Goblins, um die Partie zu gewinnen; ein Volltreffer zahlt 3 zu 2.
 Raus
-Das Haus: %d
-Das Haus: %d offen
-Das Haus
-Bank des Hauses: %d
-Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
+Der Goblin: %d
+Der Goblin: %d offen
+Der Goblin
+Beutel des Goblins: %d
+Stelle deinen Einwurf mit dem d-pad ein, dann gibt A.
 Die anderen spielen ihre Hände.
-Das Haus zieht, bis es die beste verbliebene Hand schlägt oder sich überkauft.
-%d Chips und die Glücksmünze
+Der Goblin zieht, bis er die beste stehende Hand schlägt oder sich überkauft.
+%d Marken und die Glücksmünze
 Schulden: %d
-Dein Einsatz: %d
+Dein Einwurf: %d
 Die Glücksmünze!
-Du hast die Bank gesprengt!
+Du hast den Beutel des Goblins geleert!
 %s gewinnt die Partie
-Das Haus gewinnt die Partie
+Der Goblin gewinnt die Partie
 Du verlierst %d
-Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir das Kartenzählen bei. Nur deine Chips allein bleiben erhalten
+Ein Remis
+Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken allein bleiben erhalten
 %s bieten
+Gelogen!
+Flunkerknochen
 Tisch von %s
 Dein Gebot
 Wie viele
@@ -1807,6 +1809,7 @@ Im Draft
 Glut %d
 Weiter
 Karte wählen
+Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N
@@ -2403,8 +2406,10 @@ in der Nähe
 Noch nicht gespielt
 %d gewonnen, %d verloren
 Gegen NSC-Spieler oder deine Gruppe
-Chips %d, Schulden beim Haus %d
-Chips %d, keine Schulden beim Haus
+Marken %d, Schulden beim Goblin %d
+Marken %d, keine Schulden beim Goblin
+Gegen Goblins oder deine Gruppe
+Marken %d, gewonnene Spiele %d von %d
 Dein Bestes: %d Runden
 Einträge auf der Liste: %d
 Noch keine Einträge
@@ -2417,13 +2422,15 @@ Verdiente Kreaturenkarten: %d von %d.
 Verdiente Kreaturenkarten: %d.
 %s gegen %s, %d Züge
 die Zielattrappe
-Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
-Chips %d (am meisten: %d). Schulden beim Haus: %d.
+Fünf gemeinsame Karten, um Marken, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
+Marken %d (am meisten: %d). Schulden beim Goblin: %d.
 Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
-Chips %d (am meisten: %d). Keine Schulden beim Haus.
+Marken %d (am meisten: %d). Keine Schulden beim Goblin.
 Gewonnene Partien: %d von %d.
-Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
+Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
 Erfolge: %d von %d
+Marken %d (am meisten: %d). Gewonnene Spiele %d von %d.
+Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder am Tisch deiner Gruppe.
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
 Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
@@ -2433,7 +2440,8 @@ Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier,
 ein Fisch
 A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
 A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
-A öffnet es. Das Haus gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir das Kartenzählen bei.
+A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir bei, die Zählung zu führen.
+A öffnet es. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.
 Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
 Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
 HUD %s, gehört über %s, %s
@@ -2442,9 +2450,9 @@ Lieblingsspiele: %s.
 Keine Lieblingsspiele gewählt.
 Tinderbox: %d gewonnen, %d verloren.
 Kreaturenkarten: %d.
-Blackjack: höchstens %d Chips gehalten, %d von %d Händen gewonnen.
-Blackjack: höchstens %d Chips gehalten, Schulden beim Haus %d.
-Blackjack: höchstens %d Chips gehalten, keine Schulden beim Haus.
+Goblin-Zweiundzwanzig: am meisten Marken gehalten %d, gewonnene Hände %d von %d.
+Goblin-Zweiundzwanzig: am meisten Marken gehalten %d, Schulden beim Goblin %d.
+Goblin-Zweiundzwanzig: am meisten Marken gehalten %d, keine Schulden beim Goblin.
 Flugspiel: bester Flug %d Runden.
 Flugspiel: bester Bombenangriff %d Gold.
 Noch keine Bestwerte.

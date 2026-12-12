@@ -111,8 +111,8 @@ B.BOOK.charge = {
 
 ns.RegisterSetting({
     key = "blackjackCoach", kind = "boolean", default = true, command = "bjcoach", section = "Card games",
-    label = "Blackjack: the count and the book",
-    tip = "at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn",
+    label = "Goblin's Twenty-Two: the tally and the old hands",
+    tip = "at the Goblin's Twenty-Two table, the tally (what has been dealt from the sack tells what is left) with what it means for your toss-in, and what the old hands say on your turn",
 })
 
 local function R(a, b) return (B.random or T.random or math.random)(a, b) end
@@ -222,9 +222,9 @@ end
 function B.ReliefSaid()
     if not B.relief then return nil end
     local f = B.Faction()
-    return (f == "Horde" and L["The Horde paid %d of your debt to the house."]
-        or f == "Alliance" and L["The Alliance paid %d of your debt to the house."]
-        or L["Your friends paid %d of your debt to the house."]):format(B.relief)
+    return (f == "Horde" and L["The Horde paid %d of your debt to the goblin."]
+        or f == "Alliance" and L["The Alliance paid %d of your debt to the goblin."]
+        or L["Your friends paid %d of your debt to the goblin."]):format(B.relief)
 end
 
 function B.Chips() return B.Mine().chips end
@@ -236,9 +236,9 @@ function B.Over() return B.Mine().over end
 -- Achievements: { key, name, says, test(m, h) }, tried at the end of every hand
 ---------------------------------------------------------------------------
 B.FEATS = {
-    { key = "lucky", name = L["Lucky Hand"], says = L["Hold 2000 chips at the table."],
+    { key = "lucky", name = L["Lucky Hand"], says = L["Hold 2000 tokens at the table."],
       test = function(m) return m.chips >= 2000 end },
-    { key = "broke", name = L["Broke the House"], says = L["Win a match: break the house's bank."],
+    { key = "broke", name = L["Emptied the Purse"], says = L["Win a match: empty the goblin's purse."],
       test = function(m) return m.over == "won" end },
     { key = "charlie", name = L["Five-Card Hand"], says = L["Win a hand holding five cards or more."],
       test = function(m, h)
@@ -247,11 +247,11 @@ B.FEATS = {
           end
           return false
       end },
-    { key = "counted", name = L["Counted Right"], says = L["Win a bet of 200 or more while the count per deck is +2 or better."],
+    { key = "counted", name = L["Tallied Right"], says = L["Win a toss-in of 200 or more while the tally per pack is +2 or better."],
       test = function(m, h) return h.bet >= 200 and (h.trueAt or 0) >= 2 and (h.paid or 0) > h.bet end },
     { key = "table", name = L["Last at the Table"], says = L["Win a match with NPC players sitting with you."],
       test = function(m, h) return m.over == "won" and (h.company or 0) > 0 end },
-    { key = "high", name = L["High Roller"], says = L["Hold 3000 chips at the table. Unlocks bets up to 1000."],
+    { key = "high", name = L["High Roller"], says = L["Hold 3000 tokens at the table. Unlocks toss-ins up to 1000."],
       test = function(m) return m.chips >= 3000 end },
 }
 
@@ -782,10 +782,10 @@ function B.Choices()
     elseif B.Over() then
         out.a = { L["A new match"], function() return B.Again() end }
     else
-        out.a = { L["Deal: bet %d"]:format(B.Bet()), function() return B.Deal() end }
+        out.a = { L["Deal: toss-in %d"]:format(B.Bet()), function() return B.Deal() end }
     end
     if not (h and h.phase ~= "done") then
-        out.y = { B.Coach() and L["Hide the count"] or L["Show the count"], function() return B.ToggleCoach() end }
+        out.y = { B.Coach() and L["Hide the tally"] or L["Show the tally"], function() return B.ToggleCoach() end }
         out.x = B.party and B.party.Offer()                             -- (your party: a table to open, or to sit at)
     end
     return out
@@ -799,20 +799,20 @@ function B.Said(h)
     local line
     if r == "split" then                                       -- (two hands: what both come to)
         if net > 0 then
-            line = (B.Total(h.house) > 21 and L["The house busts. You win %d."] or L["You win %d."]):format(net)
+            line = (B.Total(h.house) > 21 and L["The goblin busts. You win %d."] or L["You win %d."]):format(net)
         elseif net < 0 then line = L["You lose %d."]:format(-net)
-        else line = L["Even: your bets come back."] end
+        else line = L["Even: your toss-ins come back."] end
     elseif r == "blackjack" then
-        line = (h.coinWon and L["Blackjack of one faction! You win %d and the Lucky Coin."] or L["Blackjack! You win %d."]):format(net)
-    elseif r == "lucky" then line = L["Blackjack of one faction pays 2 to 1! You win %d."]:format(net)
+        line = (h.coinWon and L["A natural of one faction! You win %d and the Lucky Coin."] or L["A natural! You win %d."]):format(net)
+    elseif r == "lucky" then line = L["A natural of one faction pays 2 to 1! You win %d."]:format(net)
     elseif r == "charge" then line = L["Kodo's Charge! Five cards: you win %d."]:format(net)
     elseif r == "win" then line = L["You win %d."]:format(net)
-    elseif r == "houseBust" then line = L["The house busts. You win %d."]:format(net)
-    elseif r == "push" then line = L["A push: your bet comes back."]
+    elseif r == "houseBust" then line = L["The goblin busts. You win %d."]:format(net)
+    elseif r == "push" then line = L["A tie: your toss-in comes back."]
     elseif r == "bust" then line = L["Over 21: you lose %d."]:format(h.bet)
-    elseif r == "houseBlackjack" then line = L["The house has blackjack. You lose %d."]:format(h.bet)
-    else line = L["The house wins. You lose %d."]:format(h.bet) end
-    if h.short then line = line .. " " .. L["The house could not pay it all."] end
+    elseif r == "houseBlackjack" then line = L["The goblin has a natural. You lose %d."]:format(h.bet)
+    else line = L["The goblin wins. You lose %d."]:format(h.bet) end
+    if h.short then line = line .. " " .. L["The goblin could not pay it all."] end
     if h.coin then line = L["The Lucky Coin took a card back."] .. " " .. line end
     return line
 end
@@ -828,15 +828,15 @@ end
 
 -- The house rules, for whoever sits down
 function B.Rules()
-    return L["Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust."]
+    return L["Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a natural of one faction earns it, and it takes back your next bust."]
 end
 
 -- The match's end, in words (or nil while it goes on)
 function B.MatchSaid()
     local m = B.Mine()
-    if m.over == "won" then return L["You broke the house! The match is yours."] end
-    if m.over == "richer" then return L["The house is broke, but %s holds more chips than you: the match is theirs."]:format(m.winner or "?") end
-    if m.over == "lost" then return L["You are out of chips: the house wins the match."] end
+    if m.over == "won" then return L["You emptied the goblin's purse! The match is yours."] end
+    if m.over == "richer" then return L["The goblin's purse is empty, but %s holds more tokens than you: the match is theirs."]:format(m.winner or "?") end
+    if m.over == "lost" then return L["You are out of tokens: the goblin wins the match."] end
     return nil
 end
 
@@ -846,27 +846,27 @@ function B.CoachSaid()
     if not B.Coach() then return nil end
     local h = B.hand
     local lines = {}
-    if B.shuffled and h and h.phase ~= "done" then lines[#lines + 1] = L["A fresh shoe: the count starts again at 0."] end
+    if B.shuffled and h and h.phase ~= "done" then lines[#lines + 1] = L["A fresh sack: the tally starts again at 0."] end
     local tc = B.TrueCount()
-    lines[#lines + 1] = L["The count: %+d, per deck %+.1f, %d cards left."]:format(B.Count(), tc, B.Left())
+    lines[#lines + 1] = L["The tally: %+d, per pack %+.1f, %d cards left."]:format(B.Count(), tc, B.Left())
     if h and h.phase == "play" then
         local book = B.Book()
-        if book then lines[#lines + 1] = L["The book says: %s."]:format(BOOK_SAID[book]) end
+        if book then lines[#lines + 1] = L["The old hands say: %s."]:format(BOOK_SAID[book]) end
     elseif not h or h.phase == "done" then
         if tc >= 2 then
-            lines[#lines + 1] = L["Tens and Aces are left over: blackjacks and good doubles come more often. A time to bet more."]
+            lines[#lines + 1] = L["Tens and Aces are left over: naturals and good doubles come more often. A time to toss in more."]
         elseif tc <= -1 then
-            lines[#lines + 1] = L["Small cards are left over: the house busts less. A time to bet small."]
+            lines[#lines + 1] = L["Small cards are left over: the goblin busts less. A time to toss in small."]
         else
-            lines[#lines + 1] = L["About even: an ordinary bet."]
+            lines[#lines + 1] = L["About even: an ordinary toss-in."]
         end
     end
     return table.concat(lines, "\n")
 end
 
 -- An NPC player's hand, in a word
-local SEAT_SAID = { blackjack = L["Blackjack!"], lucky = L["Blackjack!"], win = L["Wins"], houseBust = L["Wins"],
-                    charge = L["Wins"], push = L["Push"],
+local SEAT_SAID = { blackjack = L["Natural!"], lucky = L["Natural!"], win = L["Wins"], houseBust = L["Wins"],
+                    charge = L["Wins"], push = L["Tie"],
                     lose = L["Loses"], bust = L["Bust"], houseBlackjack = L["Loses"] }
 function B.SeatSaid(s)
     if s.result then return SEAT_SAID[s.result] or SEAT_SAID.lose end

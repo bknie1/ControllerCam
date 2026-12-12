@@ -422,7 +422,7 @@ function BP.OnSat(t)
 end
 function BP.CanSeat() return true end
 function BP.Invite(host)
-    return L["%s opened a Blackjack table for your party. Open Blackjack (/cchud blackjack) to sit down."]:format(host)
+    return L["%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -557,7 +557,7 @@ function BP.OnState(t, payload)
         local key = v.hand .. "." .. #(v.seats[me].cards)
         if not BP.said[key] then
             BP.said[key] = true
-            if not (B.Shown and B.Shown()) then ns.Say(L["Your turn at the Blackjack table."]) end
+            if not (B.Shown and B.Shown()) then ns.Say(L["Your turn at the Goblin's Twenty-Two table."]) end
         end
     end
     if B.Refresh then B.Refresh() end
@@ -581,7 +581,7 @@ function BP.OnReveal(t, round, key, ok, names)
     BP.fair = { shoe = n, ok = good and true or false }
     if not good then
         BP.caught = BP.caught + 1
-        ns.Say(L["The cards of shoe %d do not match the table's sealed numbers: the dealer's HUD changed them."]:format(n))
+        ns.Say(L["The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them."]:format(n))
     end
     if B.Refresh then B.Refresh() end
 end
@@ -620,12 +620,12 @@ function BP.Choices()
     if v and v.phase == "over" and BP.Hosting() then
         out.a = { L["A new match"], function() return BP.NewMatch() end }
     elseif BP.Betting() then
-        out.a = { L["Bet %d"]:format(B.Bet()), function() return T.Move("b" .. B.Bet()) end }
+        out.a = { L["Toss in %d"]:format(B.Bet()), function() return T.Move("b" .. B.Bet()) end }
     end
     local busy = h and h.phase ~= "done" and not h.watching
     if not busy then
         out.x = { L["Leave the table"], function() return T.Leave() end }
-        out.y = { B.Coach() and L["Hide the count"] or L["Show the count"], function() return B.ToggleCoach() end }
+        out.y = { B.Coach() and L["Hide the tally"] or L["Show the tally"], function() return B.ToggleCoach() end }
     end
     return out
 end
@@ -640,9 +640,9 @@ function BP.Said()
         return who and L["%s plays their hand."]:format(who.name) or nil
     end
     if v.phase == "bet" then
-        if s and s.flag == "o" then return L["You are out of chips: you watch the rest of this match."] end
-        if s and s.flag == "b" then return L["Your bet is down. Waiting for the others."] end
-        if s and s.flag == "w" then return L["Set your bet with the d-pad, then A puts it down."] end
+        if s and s.flag == "o" then return L["You are out of tokens: you watch the rest of this match."] end
+        if s and s.flag == "b" then return L["Your toss-in is down. Waiting for the others."] end
+        if s and s.flag == "w" then return L["Set your toss-in with the d-pad, then A puts it down."] end
     end
     if h and h.watching and (v.phase == "done" or v.phase == "over" or v.phase == "play" or v.phase == "house") then
         if h.phase == "done" then return L["You sat this hand out."] end

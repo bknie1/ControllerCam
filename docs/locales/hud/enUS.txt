@@ -79,9 +79,9 @@ how large the flight game is drawn in the middle of the screen, in percent (100 
 Flight game: sounds
 the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
 Card games
-poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
 Card games: sounds
-the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
+the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
 Dungeon maps
 the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
 Dungeon entrances
@@ -1310,56 +1310,56 @@ Three of a kind: %s
 Two pair: %s and %s
 Pair: %s
 High card: %s
-Your turn at the poker table.
+Your turn at the Five Card Squabble table.
 The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them.
-%s opened a poker table for your party. Open Poker (/cchud poker) to sit down.
+%s opened a Five Card Squabble table for your party. Open Five Card Squabble (/cchud squabble) to sit down.
 Play against one NPC player
 Play against %d NPC players
 Open a table
 Sit down
-Call %d
-Check
-All in: %d
-Raise to %d
-Bet %d
-Fold
+Match %d
+Pass
+Everything in: %d
+Top it to %d
+Toss in %d
+Drop out
 New game
 Deal
 Leave the table
-Poker
-%s folds
-%s checks
-%s calls %d
-%s bets %d
-%s raises to %d
-%s is all in: %d
-Folded
-All in
-Out of chips
+Five Card Squabble
+%s drops out
+%s passes
+%s matches %d
+%s tosses in %d
+%s tops it to %d
+%s puts in everything: %d
+Dropped out
+Everything in
+Out of tokens
 Left the table
 Plays the next hand
-Your turn: %d to call
+Your turn: %d to match
 Your turn
 %s to act
-Your turn: %d to call, %d s
+Your turn: %d to match, %d s
 Your turn: %d s
 %s to act, %d s
-Play Texas Hold'em against NPC players, for chips. Left and right choose how many sit with you. Join a party to play with your friends.
+Squabble over five shared cards against NPC players, for tokens. Left and right choose how many sit with you. Join a party to play with your friends.
 No table is open in your party. A opens one: your party is told, and each player sits down with a press.
 %s's table: %s. A sits you down.
 Everyone sitting down plays. A deals the first hand.
 Waiting for your party to sit down.
 Waiting for %s to deal.
 Shuffling with every seat's sealed number.
-%s has every chip.
-You are out of chips. A starts a new game, with %d chips each.
+%s has every token.
+You are out of tokens. A starts a new game, with %d tokens each.
 hand %d
-Against NPC players, blinds %d and %d%s
-%s's table, blinds %d and %d%s
-%d chips
+Against NPC players, opening tosses %d and %d%s
+%s's table, opening tosses %d and %d%s
+%d tokens
 Dealer
 Wins %d
-Pot %d
+Stash %d
 %s wins %d with %s
 %s wins %d
 Hand %d: the deal matched the sealed numbers
@@ -1368,98 +1368,100 @@ You win %d
 Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
-open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
-The Horde paid %d of your debt to the house.
-The Alliance paid %d of your debt to the house.
-Your friends paid %d of your debt to the house.
+open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+The Horde paid %d of your debt to the goblin.
+The Alliance paid %d of your debt to the goblin.
+Your friends paid %d of your debt to the goblin.
 Lucky Hand
-Hold 2000 chips at the table.
-Broke the House
-Win a match: break the house's bank.
+Hold 2000 tokens at the table.
+Emptied the Purse
+Win a match: empty the goblin's purse.
 Five-Card Hand
 Win a hand holding five cards or more.
-Counted Right
-Win a bet of 200 or more while the count per deck is +2 or better.
+Tallied Right
+Win a toss-in of 200 or more while the tally per pack is +2 or better.
 Last at the Table
 Win a match with NPC players sitting with you.
 High Roller
-Hold 3000 chips at the table. Unlocks bets up to 1000.
+Hold 3000 tokens at the table. Unlocks toss-ins up to 1000.
 Achievement: %s. %s
 Hit
 Stand
 Double: %d more
 Split: %d more
 A new match
-Deal: bet %d
-Hide the count
-Show the count
-The house busts. You win %d.
+Deal: toss-in %d
+Hide the tally
+Show the tally
+The goblin busts. You win %d.
 You win %d.
 You lose %d.
-Even: your bets come back.
-Blackjack of one faction! You win %d and the Lucky Coin.
-Blackjack! You win %d.
-Blackjack of one faction pays 2 to 1! You win %d.
+Even: your toss-ins come back.
+A natural of one faction! You win %d and the Lucky Coin.
+A natural! You win %d.
+A natural of one faction pays 2 to 1! You win %d.
 Kodo's Charge! Five cards: you win %d.
-A push: your bet comes back.
+A tie: your toss-in comes back.
 Over 21: you lose %d.
-The house has blackjack. You lose %d.
-The house wins. You lose %d.
-The house could not pay it all.
+The goblin has a natural. You lose %d.
+The goblin wins. You lose %d.
+The goblin could not pay it all.
 The Lucky Coin took a card back.
 Kodo's Charge
 You: %d
-Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust.
-You broke the house! The match is yours.
-The house is broke, but %s holds more chips than you: the match is theirs.
-You are out of chips: the house wins the match.
+Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a natural of one faction earns it, and it takes back your next bust.
+You emptied the goblin's purse! The match is yours.
+The goblin's purse is empty, but %s holds more tokens than you: the match is theirs.
+You are out of tokens: the goblin wins the match.
 hit
 stand
 double
 split
-A fresh shoe: the count starts again at 0.
-The count: %+d, per deck %+.1f, %d cards left.
-The book says: %s.
-Tens and Aces are left over: blackjacks and good doubles come more often. A time to bet more.
-Small cards are left over: the house busts less. A time to bet small.
-About even: an ordinary bet.
-Blackjack!
+A fresh sack: the tally starts again at 0.
+The tally: %+d, per pack %+.1f, %d cards left.
+The old hands say: %s.
+Tens and Aces are left over: naturals and good doubles come more often. A time to toss in more.
+Small cards are left over: the goblin busts less. A time to toss in small.
+About even: an ordinary toss-in.
+Natural!
 Wins
-Push
+Tie
 Loses
 Bust
-Blackjack: the count and the book
-at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
-%s opened a Blackjack table for your party. Open Blackjack (/cchud blackjack) to sit down.
-Your turn at the Blackjack table.
-The cards of shoe %d do not match the table's sealed numbers: the dealer's HUD changed them.
+Goblin's Twenty-Two: the tally and the old hands
+at the Goblin's Twenty-Two table, the tally (what has been dealt from the sack tells what is left) with what it means for your toss-in, and what the old hands say on your turn
+%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.
+Your turn at the Goblin's Twenty-Two table.
+The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them.
 Sitting down…
 %s plays their hand.
-You are out of chips: you watch the rest of this match.
-Your bet is down. Waiting for the others.
-Set your bet with the d-pad, then A puts it down.
+You are out of tokens: you watch the rest of this match.
+Your toss-in is down. Waiting for the others.
+Set your toss-in with the d-pad, then A puts it down.
 You sat this hand out.
-Blackjack
-A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
+Goblin's Twenty-Two
+A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2.
 Out
-The house: %d
-The house: %d showing
-The house
-The house's bank: %d
-Set your bet with the d-pad, then A deals.
+The goblin: %d
+The goblin: %d showing
+The goblin
+The goblin's purse: %d
+Set your toss-in with the d-pad, then A deals.
 The others play their hands.
-The house draws until it beats the best hand standing, or busts.
-%d chips, and the Lucky Coin
+The goblin draws until it beats the best hand standing, or busts.
+%d tokens, and the Lucky Coin
 Debt: %d
-Your bet: %d
+Your toss-in: %d
 The Lucky Coin!
-You broke the house!
+You emptied the goblin's purse!
 %s wins the match
-The house wins the match
+The goblin wins the match
 You lose %d
-A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept
+A tie
+open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Your tokens alone are kept
 Bid %s
+Fibber!
+Fibber's Bones
 %s's table
 Your bid
 How many
@@ -1807,6 +1809,7 @@ In draft
 Embers %d
 Continue
 Pick a card
+open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
 N
@@ -2403,8 +2406,10 @@ nearby
 Not played yet
 Won %d, lost %d
 Against NPC players, or your party
-Chips %d, debt to the house %d
-Chips %d, no debt to the house
+Tokens %d, debt to the goblin %d
+Tokens %d, no debt to the goblin
+Against goblins, or your party
+Tokens %d, games won %d of %d
 Your best: %d rounds
 Records on the board: %d
 No records yet
@@ -2417,13 +2422,15 @@ Creature cards earned: %d of %d.
 Creature cards earned: %d.
 %s against %s, %d turns
 the Target Dummy
-Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
-Chips %d (the most you held: %d). Debt to the house: %d.
+Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at your party's table.
+Tokens %d (the most you held: %d). Debt to the goblin: %d.
 Your faction pays the debt off while you stay away from the table: all of it in a month.
-Chips %d (the most you held: %d). No debt to the house.
+Tokens %d (the most you held: %d). No debt to the goblin.
 Matches won: %d of %d.
-Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table.
+Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at your party's table.
 Achievements: %d of %d
+Tokens %d (the most you held: %d). Games won %d of %d.
+Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table.
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
 Your best bombing run: %d gold, %d of %d wrecked.
@@ -2433,7 +2440,8 @@ No records yet. Your guildmates' best catches show here as they come in.
 a fish
 A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
 A opens it. Play against NPC players, or open a table for your party.
-A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards.
+A opens it. The goblin always deals, and plays to beat you. Its coach teaches you to keep the tally.
+A opens it. Play against goblins, or open a table for your party.
 The flight game starts on a flight. Your guildmates' best runs come in as they fly.
 Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
 HUD %s, heard by %s %s
@@ -2442,9 +2450,9 @@ Favourite games: %s.
 No favourite games picked.
 Tinderbox: won %d, lost %d.
 Creature cards: %d.
-Blackjack: the most chips held %d, hands won %d of %d.
-Blackjack: the most chips held %d, debt to the house %d.
-Blackjack: the most chips held %d, no debt to the house.
+Goblin's Twenty-Two: the most tokens held %d, hands won %d of %d.
+Goblin's Twenty-Two: the most tokens held %d, debt to the goblin %d.
+Goblin's Twenty-Two: the most tokens held %d, no debt to the goblin.
 Flight game: best run %d rounds.
 Flight game: best bombing run %d gold.
 No high scores yet.

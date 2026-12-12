@@ -79,9 +79,9 @@ o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (10
 Jogo de voo: sons
 os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
 Jogos de cartas
-pôquer (Texas Hold'em), blackjack e Tinderbox, por fichas, nunca por ouro: /cchud poker, /cchud blackjack e /cchud tinderbox (ou seus atalhos). Sozinho, jogue pôquer contra PNJs, blackjack contra uma banca goblin e Tinderbox contra o Boneco-alvo; ou abra uma mesa de pôquer ou de Tinderbox para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
+Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
 Jogos de cartas: sons
-os sons do próprio jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando fichas são apostadas, um clique quando é sua vez na mesa do seu grupo, um sino quando você ganha e uma nota surda quando perde. Tocam como efeitos sonoros, no volume que o jogo tem para eles
+os sons do próprio jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa do seu grupo, um sino quando você ganha e uma nota surda quando perde. Tocam como efeitos sonoros, no volume que o jogo tem para eles
 Mapas de masmorras
 o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
 Entradas de masmorras
@@ -1310,56 +1310,56 @@ Trinca: %s
 Dois pares: %s e %s
 Par: %s
 Carta alta: %s
-É a sua vez na mesa de pôquer.
+Sua vez na mesa de Briga de Cinco Cartas.
 As cartas da mão %d não batem com os números lacrados da mesa: o HUD de quem dá as cartas as mudou.
-%s abriu uma mesa de pôquer para o seu grupo. Abra Pôquer (/cchud poker) para se sentar.
+%s abriu uma mesa de Briga de Cinco Cartas para o seu grupo. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.
 Jogar contra um PNJ
 Jogar contra %d PNJs
 Abrir uma mesa
 Sentar
-Pagar %d
+Igualar %d
 Passar
-All-in: %d
-Aumentar para %d
-Apostar %d
-Desistir
+Tudo na mesa: %d
+Subir para %d
+Entrar com %d
+Cair fora
 Novo jogo
 Dar as cartas
 Sair da mesa
-Pôquer
-%s desiste
+Briga de Cinco Cartas
+%s cai fora
 %s passa
-%s paga %d
-%s aposta %d
-%s aumenta para %d
-%s vai all-in: %d
-Desistiu
-All-in
-Sem fichas
+%s iguala %d
+%s entra com %d
+%s sobe para %d
+%s põe tudo na mesa: %d
+Caiu fora
+Tudo na mesa
+Sem fichinhas
 Saiu da mesa
 Joga a próxima mão
-Sua vez: %d para pagar
+Sua vez: %d para igualar
 Sua vez
 Vez de %s
-Sua vez: %d para pagar, %d s
+Sua vez: %d para igualar, %d s
 Sua vez: %d s
 Vez de %s, %d s
-Jogue Texas Hold'em contra PNJs, por fichas. Esquerda e direita escolhem quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
+Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Esquerda e direita escolhem quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
 Nenhuma mesa aberta no seu grupo. A abre uma: seu grupo é avisado, e cada jogador se senta com um toque.
 Mesa de %s: %s. A faz você se sentar.
 Todos que se sentam jogam. A dá a primeira mão.
 Esperando seu grupo se sentar.
 Esperando %s dar as cartas.
 Embaralhando com o número lacrado de cada lugar.
-%s tem todas as fichas.
-Você ficou sem fichas. A começa um novo jogo, com %d fichas para cada um.
+%s está com todas as fichinhas.
+Suas fichinhas acabaram. A inicia um novo jogo, com %d fichinhas para cada um.
 mão %d
-Contra PNJs, blinds %d e %d%s
-Mesa de %s, blinds %d e %d%s
-%d fichas
+Contra PNJs, entradas iniciais %d e %d%s
+Mesa de %s, entradas iniciais %d e %d%s
+%d fichinhas
 Carteador
 Ganha %d
-Pote %d
+Bolo %d
 %s ganha %d com %s
 %s ganha %d
 Mão %d: a distribuição bateu com os números lacrados
@@ -1368,98 +1368,100 @@ Você ganha %d
 Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 Quantos PNJs
-abre ou fecha a mesa de pôquer: Texas Hold'em por fichas (nunca por ouro), contra 1 a 4 PNJs ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque
-A Horda pagou %d da sua dívida com a banca.
-A Aliança pagou %d da sua dívida com a banca.
-Seus amigos pagaram %d da sua dívida com a banca.
+abre ou fecha a mesa de Briga de Cinco Cartas: uma briga por cinco cartas comuns, por fichinhas (nunca por ouro), contra 1 a 4 jogadores PNJ ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque
+A Horda pagou %d da sua dívida com o goblin.
+A Aliança pagou %d da sua dívida com o goblin.
+Seus amigos pagaram %d da sua dívida com o goblin.
 Mão de sorte
-Tenha 2000 fichas na mesa.
-Banca quebrada
-Vença uma partida: quebre a banca da casa.
+Tenha 2000 fichinhas na mesa.
+Bolsa Esvaziada
+Vença uma partida: esvazie a bolsa do goblin.
 Mão de cinco cartas
 Vença uma mão com cinco cartas ou mais.
-Contou certo
-Vença uma aposta de 200 ou mais com a contagem por baralho em +2 ou melhor.
+Contagem Certeira
+Ganhe uma entrada de 200 ou mais com a contagem por baralho em +2 ou melhor.
 O último na mesa
 Vença uma partida com jogadores NPC sentados com você.
 Apostador de peso
-Tenha 3000 fichas na mesa. Libera apostas de até 1000.
+Tenha 3000 fichinhas na mesa. Libera entradas de até 1000.
 Conquista: %s. %s
 Pedir carta
 Parar
 Dobrar: mais %d
 Dividir: mais %d
 Uma nova partida
-Dar as cartas: aposta %d
-Ocultar a contagem
-Mostrar a contagem
-A banca estourou. Você ganha %d.
+Dar as cartas: entrada %d
+Ocultar contagem
+Mostrar contagem
+O goblin estourou. Você ganha %d.
 Você ganha %d.
 Você perde %d.
-Ficou no zero: suas apostas voltam para você.
-Blackjack de uma só facção! Você ganha %d e a moeda da sorte.
-Blackjack! Você ganha %d.
-Blackjack de uma só facção paga 2 para 1! Você ganha %d.
+Ficou no zero: suas entradas voltam para você.
+Um natural de uma só facção! Você ganha %d e a moeda da sorte.
+Um natural! Você ganha %d.
+Um natural de uma só facção paga 2 para 1! Você ganha %d.
 Investida do kodo! Cinco cartas: você ganha %d.
-Empate: sua aposta volta para você.
+Empate: sua entrada volta para você.
 Passou de 21: você perde %d.
-A banca tem blackjack. Você perde %d.
-A banca ganha. Você perde %d.
-A casa não conseguiu pagar tudo.
+O goblin tem um natural. Você perde %d.
+O goblin ganha. Você perde %d.
+O goblin não conseguiu pagar tudo.
 A moeda da sorte levou uma carta de volta.
 Investida do kodo
 Você: %d
-Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: você a ganha com um blackjack de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
-Você quebrou a banca! A partida é sua.
-A casa quebrou, mas %s tem mais fichas que você: a partida é dele.
-Suas fichas acabaram: a casa vence a partida.
+Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: você a ganha com um natural de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
+Você esvaziou a bolsa do goblin! A partida é sua.
+A bolsa do goblin está vazia, mas %s tem mais fichinhas que você: a partida é dele.
+Suas fichinhas acabaram: o goblin vence a partida.
 pedir carta
 parar
 dobrar
 dividir
-Um sapato novo: a contagem recomeça do 0.
+Um saco novo: a contagem recomeça do 0.
 A contagem: %+d, por baralho %+.1f, restam %d cartas.
-O manual diz: %s.
-Sobraram muitos dez e ases: blackjacks e boas dobras vêm com mais frequência. Hora de apostar mais.
-Sobraram muitas cartas baixas: a casa estoura menos. Hora de apostar pouco.
-Mais ou menos equilibrado: uma aposta normal.
-Blackjack!
+Os veteranos dizem: %s.
+Sobraram muitos dez e ases: naturais e boas dobras vêm com mais frequência. Hora de entrar com mais.
+Sobraram muitas cartas baixas: o goblin estoura menos. Hora de entrar com pouco.
+Mais ou menos equilibrado: uma entrada normal.
+Natural!
 Ganha
 Empate
 Perde
 Estourou
-Blackjack: a contagem e o manual
-na mesa de Blackjack, a contagem de cartas (o que saiu do sapato diz o que resta) com o que ela significa para sua aposta, e o que o manual diz na sua vez
-%s abriu uma mesa de Blackjack para o seu grupo. Abra o Blackjack (/cchud blackjack) para se sentar.
-Sua vez na mesa de Blackjack.
-As cartas do sapato %d não batem com os números selados da mesa: o HUD do carteador as mudou.
+Vinte e Dois do Goblin: a contagem e os veteranos
+na mesa de Vinte e Dois do Goblin, a contagem (o que saiu do saco diz o que resta) com o que ela significa para a sua entrada, e o que os veteranos dizem na sua vez
+%s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.
+Sua vez na mesa de Vinte e Dois do Goblin.
+As cartas do saco %d não batem com os números selados da mesa: o HUD do carteador as mudou.
 Sentando…
 %s joga a própria mão.
-Suas fichas acabaram: você assiste ao resto desta partida.
-Sua aposta está na mesa. Esperando os outros.
-Ajuste a aposta com o direcional, depois A a coloca na mesa.
+Suas fichinhas acabaram: você assiste ao resto desta partida.
+Sua entrada está na mesa. Esperando os outros.
+Ajuste a entrada com o direcional, depois A a coloca na mesa.
 Você ficou de fora desta mão.
-Blackjack
-Um goblin do cartel distribui e joga para te vencer. Quebre a banca da casa para vencer a partida; o blackjack paga 3 para 2.
+Vinte e Dois do Goblin
+Um goblin do Cartel Bondebico distribui e joga para te vencer. Esvazie a bolsa do goblin para vencer a partida; um natural paga 3 para 2.
 Fora
-A banca: %d
-A banca: %d à mostra
-A banca
-Banca da casa: %d
-Escolha sua aposta com o direcional, depois A dá as cartas.
+O goblin: %d
+O goblin: %d à mostra
+O goblin
+A bolsa do goblin: %d
+Escolha sua entrada com o direcional, depois A dá as cartas.
 Os outros jogam suas mãos.
-A casa compra até vencer a melhor mão de pé, ou estourar.
-%d fichas e a moeda da sorte
+O goblin compra até vencer a melhor mão de pé, ou estourar.
+%d fichinhas e a moeda da sorte
 Dívida: %d
-Sua aposta: %d
+Sua entrada: %d
 A moeda da sorte!
-Você quebrou a banca!
+Você esvaziou a bolsa do goblin!
 %s vence a partida
-A casa vence a partida
+O goblin vence a partida
 Você perde %d
-Empate
-abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a contar cartas. Só ficam guardadas as fichas de quando você joga sozinho
+Um empate
+abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só ficam guardadas as fichinhas de quando você joga sozinho
 Lance de %s
+Mentiroso!
+Ossos do Mentiroso
 Mesa de %s
 Seu lance
 Quantas
@@ -1807,6 +1809,7 @@ No draft
 Brasas %d
 Continuar
 Escolher carta
+abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N
@@ -2403,8 +2406,10 @@ por perto
 Ainda não jogado
 %d vitórias, %d derrotas
 Contra jogadores PNJ ou seu grupo
-Fichas %d, dívida com a banca %d
-Fichas %d, sem dívida com a banca
+Fichinhas %d, dívida com o goblin %d
+Fichinhas %d, sem dívida com o goblin
+Contra goblins ou seu grupo
+Fichinhas %d, jogos vencidos %d de %d
 Seu melhor: %d rodadas
 Recordes no placar: %d
 Nenhum recorde ainda
@@ -2417,13 +2422,15 @@ Cartas de criatura ganhas: %d de %d.
 Cartas de criatura ganhas: %d.
 %s contra %s, %d turnos
 o boneco-alvo
-Texas Hold'em por fichas, nunca por ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
-Fichas %d (o máximo que você teve: %d). Dívida com a banca: %d.
+Cinco cartas comuns, por fichinhas, nunca ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
+Fichinhas %d (o máximo que você teve: %d). Dívida com o goblin: %d.
 Sua facção paga a dívida enquanto você fica longe da mesa: tudo em um mês.
-Fichas %d (o máximo que você teve: %d). Sem dívida com a banca.
+Fichinhas %d (o máximo que você teve: %d). Sem dívida com o goblin.
 Partidas vencidas: %d de %d.
-Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida. Sozinho ou na mesa do seu grupo.
+Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a partida. Sozinho ou na mesa do seu grupo.
 Conquistas: %d de %d
+Fichinhas %d (o máximo que você teve: %d). Jogos vencidos %d de %d.
+Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou na mesa do seu grupo.
 Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
 Suas: %d rodadas, %s
 Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
@@ -2433,7 +2440,8 @@ Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme ch
 um peixe
 A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
 A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
-A abre. A casa sempre distribui e joga para te vencer. O treinador te ensina a contar cartas.
+A abre. O goblin sempre distribui e joga para te vencer. O treinador dele ensina a manter a contagem.
+A abre. Jogue contra goblins ou abra uma mesa para o seu grupo.
 O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
 Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
 HUD %s, ouvido por %s, %s
@@ -2442,9 +2450,9 @@ Jogos favoritos: %s.
 Nenhum jogo favorito escolhido.
 Tinderbox: %d vitórias, %d derrotas.
 Cartas de criatura: %d.
-Blackjack: no máximo %d fichas, %d mãos ganhas de %d.
-Blackjack: no máximo %d fichas, dívida com a banca %d.
-Blackjack: no máximo %d fichas, sem dívida com a banca.
+Vinte e Dois do Goblin: no máximo %d fichinhas, %d mãos ganhas de %d.
+Vinte e Dois do Goblin: no máximo %d fichinhas, dívida com o goblin %d.
+Vinte e Dois do Goblin: no máximo %d fichinhas, sem dívida com o goblin.
 Jogo de voo: melhor voo, %d rodadas.
 Jogo de voo: melhor bombardeio, %d de ouro.
 Ainda sem recordes.

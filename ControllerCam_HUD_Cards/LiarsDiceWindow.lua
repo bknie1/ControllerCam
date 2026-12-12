@@ -1,4 +1,4 @@
--- ControllerCam HUD: the Liar's Dice table (the window). /cchud dice, or its key binding.
+-- ControllerCam HUD: the Fibber's Bones table (the window; Liar's Dice, as it was called). /cchud bones, or its key binding.
 -- A leather table. Across the top, the other players: each one's name, their cup with how many dice lie under it,
 -- and their last bid this round. In the middle, the standing bid, large, with who made it, and a line about what
 -- is happening. Along the bottom, your own dice, large (only you see them), and beside them the bid you are
@@ -51,7 +51,7 @@ function W.Press(key) W:Pad(key) end
 -- Building
 ---------------------------------------------------------------------------
 local function Build()
-    frame = U.Window("ControllerCamHUD_LiarsDiceWindow", L["Liar's Dice"], W, function() W:Clock() end)
+    frame = U.Window("ControllerCamHUD_LiarsDiceWindow", L["Fibber's Bones"], W, function() W:Clock() end)
     local body = frame.body
     U.Leather(frame)                                        -- (a leather table on a wooden window)
 
@@ -242,12 +242,12 @@ function W.Verdict(v, names)
     local said = D.Say(call.count, v.bid[2])
     local loser = names[call.losers[1]] or "?"
     if call.kind == "l" then
-        return (call.count >= v.bid[1] and L["%s under the cups: the bid stands. %s loses a die."]
-            or L["%s under the cups: a lie. %s loses a die."]):format(said, loser)
+        return (call.count >= v.bid[1] and L["%s under the cups: the bid stands. %s loses a bone."]
+            or L["%s under the cups: a fib. %s loses a bone."]):format(said, loser)
     elseif call.count == v.bid[1] then
-        return L["%s under the cups: spot on. Everyone else loses a die."]:format(said)
+        return L["%s under the cups: spot on. Everyone else loses a bone."]:format(said)
     end
-    return L["%s under the cups: not spot on. %s loses a die."]:format(said, loser)
+    return L["%s under the cups: not spot on. %s loses a bone."]:format(said, loser)
 end
 
 -- Whose turn, in the header: with its seconds at a party's table
@@ -304,7 +304,7 @@ function W:Refresh()
     end
     local who, bid, status = "", "", ""
     if not t and not grouped then
-        status = L["Bid on the dice under every cup, or call the last bid a lie. Ones are wild. Left and right choose how many goblins play. Join a party to play with your friends."]
+        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Left and right choose how many goblins play. Join a party to play with your friends."]
     elseif not t then
         status = L["No table is open in your party. A opens one: your party is told, and each player sits down with a press."]
     elseif not seated then
@@ -324,13 +324,13 @@ function W:Refresh()
             bid = D.Say(v.bid[1], v.bid[2])
             status = D.MyTurn() and L["Bid higher, or call it. Ones are wild."] or ""
         elseif D.MyTurn() then
-            status = L["Open the bidding: how many dice of a face lie under all the cups? Ones are wild."]
+            status = L["Open the bidding: how many bones of a face lie under all the cups? Ones are wild."]
         else
             status = L["%s opens the bidding."]:format(names[v.toAct] or "?")
         end
     elseif v.phase == "show" and r then
         local caller, bidder = names[v.call.by] or "?", names[v.bid.seat] or "?"
-        who = v.call.kind == "l" and L["%s calls %s a liar"]:format(caller, bidder) or L["%s calls it spot on"]:format(caller)
+        who = v.call.kind == "l" and L["%s calls %s a fibber"]:format(caller, bidder) or L["%s calls it spot on"]:format(caller)
         bid = D.Say(v.bid[1], v.bid[2])
         if r.verdict then
             status = W.Verdict(v, names)
@@ -338,7 +338,7 @@ function W:Refresh()
             status = L["Under the cups: %s"]:format(D.Say(r.lit, v.bid[2]))
         end
     elseif v.phase == "over" then
-        status = names[v.winner] and L["%s wins the game and the pot of %d chips."]:format(names[v.winner], v.pot) or ""
+        status = names[v.winner] and L["%s wins the game and the stash of %d tokens."]:format(names[v.winner], v.pot) or ""
     end
     frame.who:SetText(who)
     frame.bid:SetText(bid)
@@ -362,8 +362,8 @@ function W:Refresh()
             elseif v.phase == "over" then said = v.winner == seat and Gold(L["Wins %d"]:format(v.pot)) or " "
             elseif info.flag == "w" then said = v.phase == "wait" and " " or L["Plays the next game"]
             elseif info.flag == "o" then said = L["Out"]
-            elseif r and r.verdict and v.call.lost[seat] then said = Lost(L["Loses a die"])
-            elseif r and v.call.by == seat then said = Gold(v.call.kind == "l" and L["Liar!"] or L["Spot on"])
+            elseif r and r.verdict and v.call.lost[seat] then said = Lost(L["Loses a bone"])
+            elseif r and v.call.by == seat then said = Gold(v.call.kind == "l" and L["Fibber!"] or L["Spot on"])
             elseif info.said then said = D.Say(info.said[1], info.said[2]) end
             s.said:SetText(said)
             s.have = lifted and #info.dice or 0
@@ -381,7 +381,7 @@ function W:Refresh()
     local mineIn = playing and me ~= nil and v.inRing[me] ~= nil
     local myTurn = D.MyTurn()
     local label = ""
-    if mineIn then label = myTurn and Gold(L["Your dice"]) or L["Your dice"]
+    if mineIn then label = myTurn and Gold(L["Your bones"]) or L["Your bones"]
     elseif seated and v and me and v.seats[me] and v.game > 0 then
         label = v.seats[me].flag == "w" and L["You play the next game"] or (v.phase ~= "over" and L["You are out"] or "")
     elseif t and not seated then label = L["Watching"] end
@@ -395,12 +395,12 @@ function W:Refresh()
         frame.pick:SetText("")
         frame.how:SetText("")
     end
-    local pot = v and v.game > 0 and v.pot > 0 and ("     " .. L["Pot %d"]:format(v.pot)) or ""
-    frame.chips:SetText(ns.db and (L["%d chips"]:format(D.Mine().chips) .. pot) or "")
+    local pot = v and v.game > 0 and v.pot > 0 and ("     " .. L["Stash %d"]:format(v.pot)) or ""
+    frame.chips:SetText(ns.db and (L["%d tokens"]:format(D.Mine().chips) .. pot) or "")
     local fair = D.fair
     frame.fair:SetText(fair and t and not D.practice
-        and (fair.ok and L["Round %d: the dice matched the sealed numbers"]:format(fair.round)
-            or Lost(L["Round %d: the dice did not match the sealed numbers"]:format(fair.round))) or "")
+        and (fair.ok and L["Round %d: the bones matched the sealed numbers"]:format(fair.round)
+            or Lost(L["Round %d: the bones did not match the sealed numbers"]:format(fair.round))) or "")
 
     -- what the buttons do
     local choices = D.Choices()
@@ -465,9 +465,9 @@ function W:Refresh()
         local losers = v.call.losers
         local iWon = me ~= nil and not v.call.lost[me] and (v.call.by == me or v.bid.seat == me)
         if me and v.call.lost[me] then
-            U.Banner(frame, L["You lose a die"], false, W.bannerY)
+            U.Banner(frame, L["You lose a bone"], false, W.bannerY)
         else
-            U.Banner(frame, #losers > 1 and L["Everyone else loses a die"] or L["%s loses a die"]:format(names[losers[1]] or "?"),
+            U.Banner(frame, #losers > 1 and L["Everyone else loses a bone"] or L["%s loses a bone"]:format(names[losers[1]] or "?"),
                 iWon and true or nil, W.bannerY)
         end
     end
@@ -529,7 +529,8 @@ T.onChange = function()
 end
 
 function ControllerCamHUD_LiarsDice() ns.Protect(function() W:Toggle() end)() end
-BINDING_NAME_CCHUD_DICE = L["Liar's Dice"]
-ns.RegisterCommand("dice", function() W:Toggle() end, "/cchud dice",
-    "open or close Liar's Dice, for chips (never gold): everyone rolls five dice under a cup and bids on all of them together, ones are wild, and a bid can be called a lie. Play against 1 to 4 goblins, or open a table for your party; each player sits down with a press")
-ns.RegisterCommand("liarsdice", function() W:Toggle() end)   -- (its whole name, understood too; not in the help)
+BINDING_NAME_CCHUD_DICE = L["Fibber's Bones"]
+ns.RegisterCommand("dice", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
+ns.RegisterCommand("bones", function() W:Toggle() end, "/cchud bones",
+    "open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party; each player sits down with a press")
+ns.RegisterCommand("liarsdice", function() W:Toggle() end)   -- (its old whole name, understood too; not in the help)

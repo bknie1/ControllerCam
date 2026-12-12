@@ -462,7 +462,7 @@ function P.OnState(t, payload)
         if not P.said[key] then
             P.said[key] = true
             P.raise = P.MinRaiseTo()
-            if not (P.Shown and P.Shown()) and not P.practice then ns.Say(L["Your turn at the poker table."]) end
+            if not (P.Shown and P.Shown()) and not P.practice then ns.Say(L["Your turn at the Five Card Squabble table."]) end
         end
     end
     if was and was.hand ~= v.hand then P.mine = P.mine and P.mine.hand == v.hand and P.mine or nil end
@@ -550,7 +550,7 @@ end
 function P.OnSat() if P.Refresh then P.Refresh() end end
 function P.CanSeat() return not P.practice end
 function P.Invite(host)
-    return L["%s opened a poker table for your party. Open Poker (/cchud poker) to sit down."]:format(host)
+    return L["%s opened a Five Card Squabble table for your party. Open Five Card Squabble (/cchud squabble) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -683,13 +683,13 @@ function P.Choices()
     end
     if P.MyTurn() then
         local call = P.ToCall()
-        out.a = { call > 0 and L["Call %d"]:format(call) or L["Check"], function() return P.Send("c") end }
+        out.a = { call > 0 and L["Match %d"]:format(call) or L["Pass"], function() return P.Send("c") end }
         if P.CanRaise() then
             local to = P.raise > 0 and P.raise or P.MinRaiseTo()
-            local word = to >= P.MostTo() and L["All in: %d"] or (v.current > 0 and L["Raise to %d"] or L["Bet %d"])
+            local word = to >= P.MostTo() and L["Everything in: %d"] or (v.current > 0 and L["Top it to %d"] or L["Toss in %d"])
             out.x = { word:format(to), function() return P.Send("r" .. to) end }
         end
-        out.y = { L["Fold"], function() return P.Send("f") end }
+        out.y = { L["Drop out"], function() return P.Send("f") end }
         return out
     end
     if P.Hosting() and v and (v.phase == "wait" or v.phase == "over") then

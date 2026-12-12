@@ -79,9 +79,9 @@ quanto grande viene disegnato il gioco di volo al centro dello schermo, in perce
 Gioco di volo: suoni
 i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
 Giochi di carte
-poker (Texas Hold'em), blackjack e Tinderbox, per fiches, mai per oro: /cchud poker, /cchud blackjack e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a poker contro PNG, a blackjack contro un banco goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo di poker o di Tinderbox per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
+Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
 Giochi di carte: suoni
-i suoni del gioco stesso ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando si puntano fiche, un clic quando è il tuo turno al tavolo del tuo gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano come effetti sonori, al volume che il gioco ha per essi
+i suoni del gioco stesso ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo del tuo gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano come effetti sonori, al volume che il gioco ha per essi
 Mappe delle spedizioni
 il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
 Ingressi delle spedizioni
@@ -1310,56 +1310,56 @@ Tris: %s
 Doppia coppia: %s e %s
 Coppia: %s
 Carta alta: %s
-Tocca a te al tavolo da poker.
+Tocca a te al tavolo di Battibecco a Cinque Carte.
 Le carte della mano %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
-%s ha aperto un tavolo da poker per il tuo gruppo. Apri Poker (/cchud poker) per sederti.
+%s ha aperto un tavolo di Battibecco a Cinque Carte per il tuo gruppo. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.
 Gioca contro un PNG
 Gioca contro %d PNG
 Apri un tavolo
 Siediti
-Vedi %d
-Check
-All-in: %d
-Rilancia a %d
-Punta %d
-Lascia
+Segui %d
+Passa
+Tutto dentro: %d
+Alza a %d
+Getta %d
+Molla
 Nuova partita
 Distribuisci
 Lascia il tavolo
-Poker
-%s lascia
-%s fa check
-%s vede %d
-%s punta %d
-%s rilancia a %d
-%s va all-in: %d
-Ha lasciato
-All-in
-Senza fiches
+Battibecco a Cinque Carte
+%s molla
+%s passa
+%s segue %d
+%s getta %d
+%s alza a %d
+%s mette dentro tutto: %d
+Ha mollato
+Tutto dentro
+Senza gettoni
 Ha lasciato il tavolo
 Gioca dalla prossima mano
-Tocca a te: %d per vedere
+Tocca a te: %d per seguire
 Tocca a te
 Tocca a %s
-Tocca a te: %d per vedere, %d s
+Tocca a te: %d per seguire, %d s
 Tocca a te: %d s
 Tocca a %s, %d s
-Gioca a Texas Hold'em contro PNG, per fiches. Sinistra e destra scelgono quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
+Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Sinistra e destra scelgono quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
 Nessun tavolo è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
 Tavolo di %s: %s. A ti fa sedere.
 Gioca chiunque sia seduto. A distribuisce la prima mano.
 In attesa che il tuo gruppo si sieda.
 In attesa che %s distribuisca.
 Mescolo con il numero sigillato di ogni posto.
-%s ha tutte le fiches.
-Hai finito le fiches. A avvia una nuova partita, con %d fiches a testa.
+%s ha tutti i gettoni.
+Hai finito i gettoni. A avvia una nuova partita, con %d gettoni a testa.
 mano %d
-Contro PNG, bui %d e %d%s
-Tavolo di %s, bui %d e %d%s
-%d fiches
+Contro PNG, poste d'apertura %d e %d%s
+Tavolo di %s, poste d'apertura %d e %d%s
+%d gettoni
 Mazziere
 Vince %d
-Piatto %d
+Malloppo %d
 %s vince %d con %s
 %s vince %d
 Mano %d: la distribuzione corrispondeva ai numeri sigillati
@@ -1368,98 +1368,100 @@ Vinci %d
 Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
-apre o chiude il tavolo da poker: Texas Hold'em per fiches (mai per oro), contro da 1 a 4 PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
-L'Orda ha pagato %d del tuo debito con il banco.
-L'Alleanza ha pagato %d del tuo debito con il banco.
-I tuoi amici hanno pagato %d del tuo debito con il banco.
+apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
+L'Orda ha pagato %d del tuo debito con il goblin.
+L'Alleanza ha pagato %d del tuo debito con il goblin.
+I tuoi amici hanno pagato %d del tuo debito con il goblin.
 Mano fortunata
-Avere 2000 fiche al tavolo.
-Banco rotto
-Vinci una partita: rompi il banco della casa.
+Avere 2000 gettoni al tavolo.
+Borsa svuotata
+Vinci una partita: svuota la borsa del goblin.
 Mano da cinque carte
 Vinci una mano con cinque carte o più.
-Contato giusto
-Vinci una puntata di 200 o più con il conteggio per mazzo a +2 o meglio.
+Conta azzeccata
+Vinci una posta di 200 o più mentre la conta per mazzo è +2 o meglio.
 L'ultimo al tavolo
 Vinci una partita con giocatori PNG seduti con te.
 Giocatore d'alto bordo
-Avere 3000 fiche al tavolo. Sblocca puntate fino a 1000.
+Avere 3000 gettoni al tavolo. Sblocca poste fino a 1000.
 Impresa: %s. %s
 Carta
 Stai
 Raddoppia: %d in più
 Dividi: %d in più
 Una nuova partita
-Distribuisci: puntata %d
-Nascondi il conteggio
-Mostra il conteggio
-Il banco sballa. Vinci %d.
+Distribuisci: posta %d
+Nascondi la conta
+Mostra la conta
+Il goblin sballa. Vinci %d.
 Vinci %d.
 Perdi %d.
-Pari: le tue puntate tornano a te.
-Blackjack di una sola fazione! Vinci %d e la moneta fortunata.
-Blackjack! Vinci %d.
-Il blackjack di una sola fazione paga 2 a 1! Vinci %d.
+Pari: le tue poste tornano a te.
+Un naturale di una sola fazione! Vinci %d e la moneta fortunata.
+Un naturale! Vinci %d.
+Un naturale di una sola fazione paga 2 a 1! Vinci %d.
 Carica del kodo! Cinque carte: vinci %d.
-Pareggio: la tua puntata torna a te.
+Pareggio: la tua posta torna a te.
 Oltre 21: perdi %d.
-Il banco ha blackjack. Perdi %d.
-Vince il banco. Perdi %d.
-La casa non ha potuto pagare tutto.
+Il goblin ha un naturale. Perdi %d.
+Vince il goblin. Perdi %d.
+Il goblin non ha potuto pagare tutto.
 La moneta fortunata ha ripreso una carta.
 Carica del kodo
 Tu: %d
-Carica del kodo: cinque carte senza sballare vincono la mano. La moneta fortunata: la guadagni con un blackjack di una sola fazione, e riprende la prossima carta che ti fa sballare.
-Hai rotto il banco! La partita è tua.
-La casa è al verde, ma %s ha più fiche di te: la partita è sua.
-Hai finito le fiche: la casa vince la partita.
+Carica del kodo: cinque carte senza sballare vincono la mano. La moneta fortunata: la guadagni con un naturale di una sola fazione, e riprende la prossima carta che ti fa sballare.
+Hai svuotato la borsa del goblin! La partita è tua.
+La borsa del goblin è vuota, ma %s ha più gettoni di te: la partita è sua.
+Hai finito i gettoni: il goblin vince la partita.
 carta
 stai
 raddoppia
 dividi
-Un sabot nuovo: il conteggio riparte da 0.
-Il conteggio: %+d, per mazzo %+.1f, %d carte rimaste.
-Il manuale dice: %s.
-Restano molti dieci e assi: blackjack e buoni raddoppi arrivano più spesso. È il momento di puntare di più.
-Restano molte carte basse: la casa sballa meno. È il momento di puntare poco.
-Più o meno pari: una puntata normale.
-Blackjack!
+Un sacco nuovo: la conta riparte da 0.
+La conta: %+d, per mazzo %+.1f, %d carte rimaste.
+I vecchi volponi dicono: %s.
+Restano molti dieci e assi: naturali e buoni raddoppi arrivano più spesso. È il momento di gettare di più.
+Restano molte carte basse: il goblin sballa meno. È il momento di gettare poco.
+Più o meno pari: una posta normale.
+Naturale!
 Vince
 Pareggio
 Perde
 Sballato
-Blackjack: il conteggio e il manuale
-al tavolo di Blackjack, il conteggio delle carte (ciò che è uscito dal sabot dice ciò che resta) con ciò che significa per la tua puntata, e cosa dice il manuale al tuo turno
-%s ha aperto un tavolo di Blackjack per il tuo gruppo. Apri il Blackjack (/cchud blackjack) per sederti.
-Tocca a te al tavolo di Blackjack.
-Le carte del sabot %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+Ventidue del Goblin: la conta e i vecchi volponi
+al tavolo di Ventidue del Goblin, la conta (ciò che è uscito dal sacco dice ciò che resta) con ciò che significa per la tua posta, e ciò che dicono i vecchi volponi al tuo turno
+%s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.
+Tocca a te al tavolo di Ventidue del Goblin.
+Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
 Ti stai sedendo…
 %s gioca la sua mano.
-Hai finito le fiche: guardi il resto di questa partita.
-La tua puntata è sul tavolo. Si aspettano gli altri.
-Imposta la puntata con la croce direzionale, poi A la mette sul tavolo.
+Hai finito i gettoni: guardi il resto di questa partita.
+La tua posta è sul tavolo. Si aspettano gli altri.
+Imposta la posta con la croce direzionale, poi A la mette sul tavolo.
 Hai saltato questa mano.
-Blackjack
-Un goblin del cartello distribuisce e gioca per batterti. Rompi il banco della casa per vincere la partita; il blackjack paga 3 a 2.
+Ventidue del Goblin
+Un goblin del Cartello degli Spargifumo distribuisce e gioca per batterti. Svuota la borsa del goblin per vincere la partita; un naturale paga 3 a 2.
 Fuori
-Il banco: %d
-Il banco: %d scoperto
-Il banco
-Banco della casa: %d
-Scegli la puntata con la croce direzionale, poi A distribuisce.
+Il goblin: %d
+Il goblin: %d scoperto
+Il goblin
+La borsa del goblin: %d
+Scegli la posta con la croce direzionale, poi A distribuisce.
 Gli altri giocano le loro mani.
-La casa pesca finché non batte la miglior mano rimasta, o sballa.
-%d fiches e la moneta fortunata
+Il goblin pesca finché non batte la miglior mano rimasta, o sballa.
+%d gettoni e la moneta fortunata
 Debito: %d
-La tua puntata: %d
+La tua posta: %d
 La moneta fortunata!
-Hai rotto il banco!
+Hai svuotato la borsa del goblin!
 %s vince la partita
-La casa vince la partita
+Il goblin vince la partita
 Perdi %d
 Pareggio
-apri o chiudi il Blackjack contro la casa, per fiche (mai oro): un goblin distribuisce e gioca per batterti, e il blackjack paga 3 a 2. Rompi il banco della casa per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a contare le carte. Restano solo le fiche di quando giochi da solo
+apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Restano solo i gettoni di quando giochi da solo
 Offri %s
+Bugiardo!
+Ossi del Bugiardo
 Tavolo di %s
 La tua offerta
 Quante
@@ -1807,6 +1809,7 @@ Nel draft
 Braci %d
 Continua
 Scegli una carta
+apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo
 In alto
 In basso
 N
@@ -2403,8 +2406,10 @@ nelle vicinanze
 Non ancora giocato
 %d vinte, %d perse
 Contro giocatori PNG o il tuo gruppo
-Fiche %d, debito con il banco %d
-Fiche %d, nessun debito con il banco
+Gettoni %d, debito con il goblin %d
+Gettoni %d, nessun debito con il goblin
+Contro i goblin o il tuo gruppo
+Gettoni %d, partite vinte %d su %d
 Il tuo record: %d round
 Record in classifica: %d
 Ancora nessun record
@@ -2417,13 +2422,15 @@ Carte creatura ottenute: %d su %d.
 Carte creatura ottenute: %d.
 %s contro %s, %d turni
 il manichino bersaglio
-Texas Hold'em per fiche, mai per oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
-Fiche %d (il massimo che hai avuto: %d). Debito con il banco: %d.
+Cinque carte comuni, per gettoni, mai oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
+Gettoni %d (il massimo che hai avuto: %d). Debito con il goblin: %d.
 La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
-Fiche %d (il massimo che hai avuto: %d). Nessun debito con il banco.
+Gettoni %d (il massimo che hai avuto: %d). Nessun debito con il goblin.
 Partite vinte: %d su %d.
-Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la partita. Da solo o al tavolo del tuo gruppo.
+Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la partita. Da solo o al tavolo del tuo gruppo.
 Imprese: %d su %d
+Gettoni %d (il massimo che hai avuto: %d). Partite vinte %d su %d.
+Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o al tavolo del tuo gruppo.
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s
 Il tuo miglior bombardamento: %d oro, %d su %d distrutti.
@@ -2433,7 +2440,8 @@ Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano
 un pesce
 A lo apre. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
 A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
-A lo apre. La casa distribuisce sempre e gioca per batterti. Il suo allenatore ti insegna a contare le carte.
+A lo apre. Il goblin distribuisce sempre e gioca per batterti. Il suo allenatore ti insegna a tenere la conta.
+A lo apre. Gioca contro i goblin o apri un tavolo per il tuo gruppo.
 Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
 La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
 HUD %s, sentito tramite %s, %s
@@ -2442,9 +2450,9 @@ Giochi preferiti: %s.
 Nessun gioco preferito scelto.
 Tinderbox: %d vinti, %d persi.
 Carte creatura: %d.
-Blackjack: al massimo %d fiche, %d mani vinte su %d.
-Blackjack: al massimo %d fiche, debito con il banco %d.
-Blackjack: al massimo %d fiche, nessun debito con il banco.
+Ventidue del Goblin: al massimo %d gettoni, %d mani vinte su %d.
+Ventidue del Goblin: al massimo %d gettoni, debito con il goblin %d.
+Ventidue del Goblin: al massimo %d gettoni, nessun debito con il goblin.
 Gioco di volo: miglior volo, %d round.
 Gioco di volo: miglior bombardamento, %d oro.
 Ancora nessun record.

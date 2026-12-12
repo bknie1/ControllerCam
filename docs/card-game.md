@@ -208,6 +208,27 @@ practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
 - **Not yet seen in the game:** the new card faces and set colours; the creature card icons (paths are guesses
   from the game's icon set); a draft between two real players; the dummy's pace.
 
+## The table games' names and words (2026-12-12)
+
+The three table games must not read as gambling, so they have parody names and one set of parody words, in all ten
+languages. Only the text players read changed: the code, the saved keys (`ns.db.poker`, `ns.db.blackjack`,
+`blackjackCoach`), the file names and the party protocol's game keys stay as they were.
+
+| Game | Name | Command (the old one works quietly) |
+| --- | --- | --- |
+| Poker | Five Card Squabble | `/cchud squabble` (`poker`) |
+| Blackjack | Goblin's Twenty-Two | `/cchud twentytwo` (`blackjack`) |
+| Liar's Dice | Fibber's Bones | `/cchud bones` (`dice`, `liarsdice`) |
+
+The words: chips are **tokens**; a bet is a **toss-in** ("Toss in 50"); the pot is the **stash**; the house is **the
+goblin** and its bank **the goblin's purse**; the blinds are **opening tosses**; fold, check, call and raise are **Drop
+out**, **Pass**, **Match** and **Top it**; all in is **Everything in**; a push is a **tie** and a blackjack a
+**natural**; the card count is the **tally**, the shoe a **sack**, a deck a **pack**, and basic strategy is what **the
+old hands say**; dice are **bones**, a lie a **fib** and "Liar!" is "Fibber!". Poker hand names (a full house, a
+flush) are card terms and stay. The rules are untouched: the Blackjack game still plays to 21.
+
+The games stay off the README and the store page; they are found in play and on the Games page.
+
 ## Built: solo table games (2026-12-09)
 
 The user's direction: "even just something like Blackjack or Poker should be playable solo against NPCs or a house."
