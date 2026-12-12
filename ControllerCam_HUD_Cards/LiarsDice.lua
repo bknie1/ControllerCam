@@ -234,7 +234,7 @@ function D.Turn(i)
     H.deadline = Now() + D.TURN
     D.Publish()
     C_Timer.After(D.TURN, function()
-        if H and H.turnId == id and H.phase == "bid" then           -- (time: the lowest bid, or "Liar!")
+        if H and H.turnId == id and H.phase == "bid" then           -- (time: the lowest bid, or "Fibber!")
             D.OnMove(Here(), name, H.bid and "l" or ("b1." .. D.LOW))
         end
     end)
@@ -428,7 +428,7 @@ function D.OnState(t, payload)
             D.said[key] = true
             D.leaveAsk = nil
             D.FirstPick()
-            if not (D.Shown and D.Shown()) and not D.practice then ns.Say(L["Your turn at the dice table."]) end
+            if not (D.Shown and D.Shown()) and not D.practice then ns.Say(L["Your turn at the Fibber's Bones table."]) end
         end
     end
     if D.practice and D.Bot then D.Bot.Think(v) end
@@ -464,7 +464,7 @@ function D.OnReveal(t, round, key, ok, names)
     D.fair = { deal = deal, round = v and v.round or deal, ok = good and true or false }
     if not good then
         D.caught = D.caught + 1
-        ns.Say(L["The dice of round %d do not match the table's sealed numbers: the host's HUD changed them."]:format(D.fair.round))
+        ns.Say(L["The bones of round %d do not match the table's sealed numbers: the host's HUD changed them."]:format(D.fair.round))
     end
     if D.Refresh then D.Refresh() end
 end
@@ -520,7 +520,7 @@ end
 function D.OnSat() if D.Refresh then D.Refresh() end end
 function D.CanSeat() return not D.practice end
 function D.Invite(host)
-    return L["%s opened a Liar's Dice table for your party. Open Liar's Dice (/cchud dice) to sit down."]:format(host)
+    return L["%s opened a Fibber's Bones table for your party. Open Fibber's Bones (/cchud bones) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -545,7 +545,7 @@ function D.Chips(t, v)
         local m = D.Mine()
         if m.chips < D.ANTE then
             m.chips = D.STACK
-            ns.Say(L["Out of chips: the table gives you a new stack of %d."]:format(D.STACK))
+            ns.Say(L["Out of tokens: the table gives you a new stack of %d."]:format(D.STACK))
         end
         m.chips = m.chips - D.ANTE
         D.stake, D.staked = key, key
@@ -729,7 +729,7 @@ function D.Choices()
             out.a = { L["Bid %s"]:format(D.Say(q, f)), function() return D.Send("b" .. q .. "." .. f) end }
         end
         if v.bid then
-            out.x = { L["Liar!"], function() return D.Send("l") end }
+            out.x = { L["Fibber!"], function() return D.Send("l") end }
             out.y = { L["Spot on"], function() return D.Send("e") end }
         else
             out.y = leave                                 -- (opening the bidding: Y is free to leave with)

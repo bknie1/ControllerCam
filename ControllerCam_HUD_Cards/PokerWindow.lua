@@ -1,4 +1,4 @@
--- ControllerCam HUD: the poker table (the window). /cchud poker, or its key binding.
+-- ControllerCam HUD: the Five Card Squabble table (the window). /cchud squabble (poker, as it was called), or its key binding.
 -- Across the top, the seats: each player's name, chips, what they did this round, the dealer, and at a showdown
 -- their cards. In the middle, the cards on the table, the pot and what just happened; under it, your two cards
 -- and the hand they make. With the controller: A, X and Y do what the line at the bottom says (check or call,
@@ -32,7 +32,7 @@ function W.Press(key) W:Pad(key) end
 -- Building
 ---------------------------------------------------------------------------
 local function Build()
-    frame = U.Window("ControllerCamHUD_PokerWindow", L["Poker"], W, function() W:Clock() end)
+    frame = U.Window("ControllerCamHUD_PokerWindow", L["Five Card Squabble"], W, function() W:Clock() end)
     stage = U.Stage(frame, 36, 418)
     U.Felt(frame, 40, 318)
 
@@ -101,22 +101,22 @@ end
 local function Did(last, names)
     if not last then return "" end
     local who = names[last.seat] or "?"
-    if last.kind == "f" then return L["%s folds"]:format(who)
-    elseif last.kind == "k" then return L["%s checks"]:format(who)
-    elseif last.kind == "c" then return L["%s calls %d"]:format(who, last.amount)
-    elseif last.kind == "b" then return L["%s bets %d"]:format(who, last.amount)
-    elseif last.kind == "r" then return L["%s raises to %d"]:format(who, last.amount)
-    elseif last.kind == "A" then return L["%s is all in: %d"]:format(who, last.amount) end
+    if last.kind == "f" then return L["%s drops out"]:format(who)
+    elseif last.kind == "k" then return L["%s passes"]:format(who)
+    elseif last.kind == "c" then return L["%s matches %d"]:format(who, last.amount)
+    elseif last.kind == "b" then return L["%s tosses in %d"]:format(who, last.amount)
+    elseif last.kind == "r" then return L["%s tops it to %d"]:format(who, last.amount)
+    elseif last.kind == "A" then return L["%s puts in everything: %d"]:format(who, last.amount) end
     return ""
 end
 
 local function State(s, v)
-    if s.flag == "f" then return L["Folded"]
-    elseif s.flag == "A" then return L["All in"]
-    elseif s.flag == "o" then return L["Out of chips"]
+    if s.flag == "f" then return L["Dropped out"]
+    elseif s.flag == "A" then return L["Everything in"]
+    elseif s.flag == "o" then return L["Out of tokens"]
     elseif s.flag == "g" then return L["Left the table"]
     elseif s.flag == "w" then return v.phase == "wait" and "" or L["Plays the next hand"]
-    elseif s.bet > 0 then return L["Bet %d"]:format(s.bet) end
+    elseif s.bet > 0 then return L["Toss in %d"]:format(s.bet) end
     return ""
 end
 
@@ -134,7 +134,7 @@ function W:Clock()
         local who = v.seats[v.toAct]
         if P.MyTurn() then
             local call = P.ToCall()
-            frame.turn:SetText(call > 0 and L["Your turn: %d to call"]:format(call) or L["Your turn"])
+            frame.turn:SetText(call > 0 and L["Your turn: %d to match"]:format(call) or L["Your turn"])
         elseif who then
             frame.turn:SetText(L["%s to act"]:format(who.name))
         end
@@ -145,7 +145,7 @@ function W:Clock()
     local who = v.seats[v.toAct]
     if P.MyTurn() then
         local call = P.ToCall()
-        frame.turn:SetText((call > 0 and L["Your turn: %d to call, %d s"]:format(call, left)
+        frame.turn:SetText((call > 0 and L["Your turn: %d to match, %d s"]:format(call, left)
             or L["Your turn: %d s"]:format(left)))
     elseif who then
         frame.turn:SetText(L["%s to act, %d s"]:format(who.name, left))
@@ -159,7 +159,7 @@ function W:Refresh()
     if v and t and v.host ~= t.host then v = nil end
     local status = ""
     if not t and not (ns.Comm and ns.Comm.GroupChannel()) then
-        status = L["Play Texas Hold'em against NPC players, for chips. Left and right choose how many sit with you. Join a party to play with your friends."]
+        status = L["Squabble over five shared cards against NPC players, for tokens. Left and right choose how many sit with you. Join a party to play with your friends."]
     elseif not t then
         status = L["No table is open in your party. A opens one: your party is told, and each player sits down with a press."]
     elseif not P.AtTable(t) then
@@ -174,15 +174,15 @@ function W:Refresh()
     elseif v.phase == "seal" then
         status = L["Shuffling with every seat's sealed number."]
     elseif v.phase == "over" then
-        status = names[v.winner] and L["%s has every chip."]:format(names[v.winner])
-            or L["You are out of chips. A starts a new game, with %d chips each."]:format(P.STACK)
+        status = names[v.winner] and L["%s has every token."]:format(names[v.winner])
+            or L["You are out of tokens. A starts a new game, with %d tokens each."]:format(P.STACK)
     end
     frame.status:SetText(status)
     local hand = v and v.hand > 0 and (", " .. L["hand %d"]:format(v.hand)) or ""
     if P.practice then
-        frame.sub:SetText(L["Against NPC players, blinds %d and %d%s"]:format(P.SMALL, P.BIG, hand))
+        frame.sub:SetText(L["Against NPC players, opening tosses %d and %d%s"]:format(P.SMALL, P.BIG, hand))
     else
-        frame.sub:SetText(t and L["%s's table, blinds %d and %d%s"]:format(t.host, P.SMALL, P.BIG, hand) or "")
+        frame.sub:SetText(t and L["%s's table, opening tosses %d and %d%s"]:format(t.host, P.SMALL, P.BIG, hand) or "")
     end
 
     -- the seats
@@ -192,7 +192,7 @@ function W:Refresh()
         local seat = v and v.seats[i]
         if name then
             s.name:SetText((i == me and GOLD or "") .. name .. (i == me and "|r" or ""))
-            s.chips:SetText(seat and L["%d chips"]:format(seat.chips) or "")
+            s.chips:SetText(seat and L["%d tokens"]:format(seat.chips) or "")
             s.state:SetText(seat and State(seat, v) or "")
             s.dealer:SetText(v and v.button == i and v.phase ~= "wait" and L["Dealer"] or "")
             if v and v.phase == "bet" and v.toAct == i then s.turn:Show() else s.turn:Hide() end
@@ -219,7 +219,7 @@ function W:Refresh()
         U.Paint(frame, c, board[i], false, dealt * U.DEAL_STEP)
     end
     local playing = v and (v.phase == "bet" or v.phase == "show" or v.phase == "seal")
-    frame.pot:SetText(playing and v.pot > 0 and L["Pot %d"]:format(v.pot) or "")
+    frame.pot:SetText(playing and v.pot > 0 and L["Stash %d"]:format(v.pot) or "")
     local line = v and Did(v.last, names) or ""
     if v and v.phase == "show" then
         local won = {}
@@ -254,7 +254,7 @@ function W:Refresh()
         frame.handName:SetText("")
     end
     local seat = me and v and v.seats[me]
-    frame.chips:SetText(seat and L["%d chips"]:format(seat.chips) or "")
+    frame.chips:SetText(seat and L["%d tokens"]:format(seat.chips) or "")
     frame.turn:SetText("")
     frame.amount:SetText("")
     W:Clock()
@@ -331,6 +331,7 @@ P.Shown = function() return frame ~= nil and frame:IsShown() end
 T.onChange = function() W:Refresh() end
 
 function ControllerCamHUD_Poker() ns.Protect(function() W:Toggle() end)() end
-BINDING_NAME_CCHUD_POKER = L["Poker"]
-ns.RegisterCommand("poker", function() W:Toggle() end, "/cchud poker",
-    "open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press")
+BINDING_NAME_CCHUD_POKER = L["Five Card Squabble"]
+ns.RegisterCommand("poker", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
+ns.RegisterCommand("squabble", function() W:Toggle() end, "/cchud squabble",
+    "open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press")

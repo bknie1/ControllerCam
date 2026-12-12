@@ -79,9 +79,9 @@ la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourc
 Jeu de vol : sons
 les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
 Jeux de cartes
-le poker (Texas Hold'em), le blackjack et Tinderbox, pour des jetons, jamais pour de l'or : /cchud poker, /cchud blackjack et /cchud tinderbox (ou leurs raccourcis). Seul, joue au poker contre des PNJ, au blackjack contre une banque gobeline et à Tinderbox contre le Mannequin cible ; ou ouvre une table de poker ou de Tinderbox pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
 Jeux de cartes : sons
-les sons du jeu lui-même aux tables de cartes : un froissement quand des cartes sont distribuées ou jouées, des pièces quand des jetons sont misés, un clic quand c'est ton tour à la table de ton groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués comme effets sonores, au volume que le jeu leur donne
+les sons propres du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils passent comme effets sonores, au volume du jeu pour ceux-ci
 Cartes des donjons
 le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
 Entrées de donjon
@@ -1310,41 +1310,41 @@ Brelan : %s
 Double paire : %s et %s
 Paire : %s
 Hauteur : %s
-C'est ton tour à la table de poker.
+C'est ton tour à la table de la Querelle à cinq cartes.
 Les cartes de la main %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
-%s a ouvert une table de poker pour ton groupe. Ouvre Poker (/cchud poker) pour t'asseoir.
+%s a ouvert une table de la Querelle à cinq cartes pour ton groupe. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.
 Jouer contre un PNJ
 Jouer contre %d PNJ
 Ouvrir une table
 S'asseoir
-Suivre %d
-Parole
-Tapis : %d
-Relancer à %d
-Miser %d
-Se coucher
+Égaler %d
+Passer
+Tout dedans : %d
+Monter à %d
+Mettre %d
+Se retirer
 Nouvelle partie
 Donner
 Quitter la table
-Poker
-%s se couche
-%s parle
-%s suit %d
-%s mise %d
-%s relance à %d
-%s fait tapis : %d
-Couché
-Tapis
+Querelle à cinq cartes
+%s se retire
+%s passe
+%s égale %d
+%s met %d
+%s monte à %d
+%s met tout : %d
+Retiré
+Tout dedans
 Plus de jetons
 A quitté la table
 Joue à la prochaine main
-À toi : %d à suivre
+À toi : %d à égaler
 À toi
 À %s de jouer
-À toi : %d à suivre, %d s
+À toi : %d à égaler, %d s
 À toi : %d s
 À %s de jouer, %d s
-Joue au Texas Hold'em contre des PNJ, pour des jetons. Gauche et droite choisissent combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
+Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Gauche et droite choisissent combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
 Aucune table n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et chacun s'assoit d'une pression.
 Table de %s : %s. A te fait asseoir.
 Tous ceux qui sont assis jouent. A donne la première main.
@@ -1354,12 +1354,12 @@ Mélange avec le nombre scellé de chaque place.
 %s a tous les jetons.
 Tu n'as plus de jetons. A lance une nouvelle partie, avec %d jetons chacun.
 main %d
-Contre des PNJ, blindes %d et %d%s
-Table de %s, blindes %d et %d%s
+Contre des PNJ, enjeux d'ouverture %d et %d%s
+Table de %s, enjeux d'ouverture %d et %d%s
 %d jetons
 Donneur
 Gagne %d
-Pot %d
+Magot %d
 %s gagne %d avec %s
 %s gagne %d
 Main %d : la donne correspondait aux nombres scellés
@@ -1368,98 +1368,100 @@ Tu gagnes %d
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
-ouvre ou ferme la table de poker : Texas Hold'em pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression
-La Horde a payé %d de ta dette envers la banque.
-L'Alliance a payé %d de ta dette envers la banque.
-Tes amis ont payé %d de ta dette envers la banque.
+ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression
+La Horde a payé %d de ta dette envers le gobelin.
+L'Alliance a payé %d de ta dette envers le gobelin.
+Tes amis ont payé %d de ta dette envers le gobelin.
 Main chanceuse
 Avoir 2000 jetons à la table.
-La maison ruinée
-Gagner une partie : ruiner la banque de la maison.
+Bourse vidée
+Gagner une partie : vider la bourse du gobelin.
 Main de cinq cartes
 Gagner une main avec cinq cartes ou plus.
-Bien compté
-Gagner une mise de 200 ou plus quand le compte par paquet est de +2 ou mieux.
+Compté juste
+Gagner avec un enjeu de 200 ou plus quand le compte par paquet est de +2 ou mieux.
 Dernier à la table
 Gagner une partie avec des joueurs PNJ assis à ta table.
 Flambeur
-Avoir 3000 jetons à la table. Débloque les mises jusqu'à 1000.
+Avoir 3000 jetons à la table. Débloque les enjeux jusqu'à 1000.
 Haut fait : %s. %s
 Carte
 Rester
 Doubler : %d de plus
 Séparer : %d de plus
 Une nouvelle partie
-Donner : mise %d
-Masquer le compte
-Afficher le compte
-La banque saute. Tu gagnes %d.
+Donner : enjeu %d
+Cacher le compte
+Voir le compte
+Le gobelin saute. Tu gagnes %d.
 Tu gagnes %d.
 Tu perds %d.
-Quitte : tes mises te reviennent.
-Blackjack d'une seule faction ! Tu gagnes %d et la pièce porte-bonheur.
-Blackjack ! Tu gagnes %d.
-Le blackjack d'une seule faction paie 2 contre 1 ! Tu gagnes %d.
+Quitte : tes enjeux te reviennent.
+Un naturel d'une seule faction ! Tu gagnes %d et la pièce porte-bonheur.
+Un naturel ! Tu gagnes %d.
+Un naturel d'une seule faction paie 2 contre 1 ! Tu gagnes %d.
 Charge du kodo ! Cinq cartes : tu gagnes %d.
-Égalité : ta mise te revient.
+Une égalité : ton enjeu te revient.
 Plus de 21 : tu perds %d.
-La banque a un blackjack. Tu perds %d.
-La banque gagne. Tu perds %d.
-La maison n'a pas pu tout payer.
+Le gobelin a un naturel. Tu perds %d.
+Le gobelin gagne. Tu perds %d.
+Le gobelin n'a pas pu tout payer.
 La pièce porte-bonheur a repris une carte.
 Charge du kodo
 Toi : %d
-Charge du kodo : cinq cartes sans sauter gagnent la main. La pièce porte-bonheur : un blackjack d'une seule faction te la donne, et elle reprend la prochaine carte qui te fait sauter.
-Tu as ruiné la maison ! La partie est à toi.
-La maison est ruinée, mais %s a plus de jetons que toi : la partie est pour lui.
-Tu n'as plus de jetons : la maison gagne la partie.
+Charge du kodo : cinq cartes sans sauter gagnent la main. La pièce porte-bonheur : un naturel d'une seule faction te la donne, et elle reprend la prochaine carte qui te fait sauter.
+Tu as vidé la bourse du gobelin ! La partie est à toi.
+La bourse du gobelin est vide, mais %s a plus de jetons que toi : la partie revient à ce joueur.
+Tu n'as plus de jetons : le gobelin gagne la partie.
 carte
 rester
 doubler
 séparer
-Un sabot neuf : le compte repart de 0.
+Un sac neuf : le compte repart de 0.
 Le compte : %+d, par paquet %+.1f, %d cartes restantes.
-Le manuel dit : %s.
-Il reste beaucoup de dix et d'as : les blackjacks et les bons doublements viennent plus souvent. Le moment de miser plus.
-Il reste beaucoup de petites cartes : la maison saute moins. Le moment de miser petit.
-À peu près équilibré : une mise ordinaire.
-Blackjack !
+Les vieux routiers disent : %s.
+Il reste beaucoup de dix et d'as : les naturels et les bons doublements viennent plus souvent. Le moment de mettre plus.
+Il reste des petites cartes : le gobelin saute moins. Le moment de mettre petit.
+À peu près égal : un enjeu ordinaire.
+Naturel !
 Gagne
 Égalité
 Perd
 Sauté
-Blackjack : le compte et le manuel
-à la table de Blackjack, le compte des cartes (ce qui est sorti du sabot dit ce qui reste) avec ce qu'il signifie pour ta mise, et ce que dit le manuel à ton tour
-%s a ouvert une table de Blackjack pour ton groupe. Ouvre le Blackjack (/cchud blackjack) pour t'asseoir.
-C'est ton tour à la table de Blackjack.
-Les cartes du sabot %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+Vingt-Deux du gobelin : le compte et les vieux routiers
+à la table du Vingt-Deux du gobelin, le compte (ce qui est sorti du sac dit ce qui reste) avec ce qu'il signifie pour ton enjeu, et ce que disent les vieux routiers à ton tour
+%s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.
+C'est ton tour à la table du Vingt-Deux du gobelin.
+Les cartes du sac %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
 Tu t'assieds…
 %s joue sa main.
-Tu n'as plus de jetons : tu regardes la fin de cette partie.
-Ta mise est posée. On attend les autres.
-Règle ta mise avec la croix directionnelle, puis A la pose.
+Tu n'as plus de jetons : tu regardes le reste de cette partie.
+Ton enjeu est posé. On attend les autres.
+Règle ton enjeu avec le d-pad, puis A le pose.
 Tu n'as pas joué cette main.
-Blackjack
-Un gobelin du cartel Gentepression distribue et joue pour te battre. Ruine la banque de la maison pour gagner la partie ; le blackjack paie 3 contre 2.
+Vingt-Deux du gobelin
+Un gobelin du cartel Gentepression distribue et joue pour te battre. Vide la bourse du gobelin pour gagner la partie ; un naturel paie 3 contre 2.
 Éliminé
-La banque : %d
-La banque : %d visible
-La banque
-Banque de la maison : %d
-Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
+Le gobelin : %d
+Le gobelin : %d visible
+Le gobelin
+Bourse du gobelin : %d
+Règle ton enjeu avec le d-pad, puis A distribue.
 Les autres jouent leurs mains.
-La maison tire jusqu'à battre la meilleure main restante, ou sauter.
+Le gobelin tire jusqu'à battre la meilleure main en jeu, ou jusqu'à sauter.
 %d jetons et la pièce porte-bonheur
 Dette : %d
-Ta mise : %d
+Ton enjeu : %d
 La pièce porte-bonheur !
-Tu as ruiné la maison !
+Tu as vidé la bourse du gobelin !
 %s gagne la partie
-La maison gagne la partie
+Le gobelin gagne la partie
 Tu perds %d
-Égalité
-ouvrir ou fermer le Blackjack contre la maison, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et le blackjack paie 3 contre 2. Ruine la banque de la maison pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à compter les cartes. Seuls tes jetons en solo sont conservés
+Une égalité
+ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons en solo sont conservés
 Enchérir %s
+Menteur !
+Osselets du menteur
 Table de %s
 Votre offre
 Combien
@@ -1807,6 +1809,7 @@ Au draft
 Braises %d
 Continuer
 Choisir une carte
+ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
 N
@@ -2403,8 +2406,10 @@ un chuchotement
 Pas encore joué
 %d gagnées, %d perdues
 Contre des joueurs PNJ ou ton groupe
-Jetons %d, dette envers la banque %d
-Jetons %d, aucune dette envers la banque
+Jetons %d, dette envers le gobelin %d
+Jetons %d, aucune dette envers le gobelin
+Contre des gobelins, ou ton groupe
+Jetons %d, parties gagnées %d sur %d
 Ton record : %d manches
 Records au tableau : %d
 Pas encore de records
@@ -2417,13 +2422,15 @@ Cartes de créature obtenues : %d sur %d.
 Cartes de créature obtenues : %d.
 %s contre %s, %d tours
 le mannequin cible
-Texas Hold'em pour des jetons, jamais pour de l'or : contre 1 à 4 joueurs PNJ, ou à la table de ton groupe.
-Jetons %d (le plus que tu as eu : %d). Dette envers la banque : %d.
+Cinq cartes communes, pour des jetons, jamais pour de l'or : contre 1 à 4 PNJ, ou à la table de ton groupe.
+Jetons %d (le plus que tu as eu : %d). Dette envers le gobelin : %d.
 Ta faction rembourse la dette tant que tu restes loin de la table : tout en un mois.
-Jetons %d (le plus que tu as eu : %d). Aucune dette envers la banque.
+Jetons %d (le plus que tu as eu : %d). Aucune dette envers le gobelin.
 Parties gagnées : %d sur %d.
-Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour gagner la partie. Seul, ou à la table de ton groupe.
+Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour gagner la partie. Seul, ou à la table de ton groupe.
 Hauts faits : %d sur %d
+Jetons %d (le plus que tu as eu : %d). Parties gagnées %d sur %d.
+Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à la table de ton groupe.
 Pas encore de parties. Le jeu de vol se joue pendant un vol.
 Les tiennes : %d manches, %s
 Votre meilleur bombardement : %d d'or, %d sur %d détruits.
@@ -2433,7 +2440,8 @@ Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à me
 un poisson
 A l'ouvre. Joue contre le mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
 A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
-A l'ouvre. La maison distribue toujours et joue pour te battre. Son coach t'apprend à compter les cartes.
+A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Son coach t'apprend à tenir le compte.
+A l'ouvre. Joue contre des gobelins, ou ouvre une table pour ton groupe.
 Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
 Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
 HUD %s, entendu par %s, %s
@@ -2442,9 +2450,9 @@ Jeux préférés : %s.
 Aucun jeu préféré choisi.
 Tinderbox : %d gagnés, %d perdus.
 Cartes de créature : %d.
-Blackjack : au plus %d jetons, %d mains gagnées sur %d.
-Blackjack : au plus %d jetons, dette envers la banque %d.
-Blackjack : au plus %d jetons, aucune dette envers la banque.
+Vingt-Deux du gobelin : le plus de jetons détenus %d, mains gagnées %d sur %d.
+Vingt-Deux du gobelin : le plus de jetons détenus %d, dette envers le gobelin %d.
+Vingt-Deux du gobelin : le plus de jetons détenus %d, aucune dette envers le gobelin.
 Jeu de vol : meilleur vol, %d manches.
 Jeu de vol : meilleur bombardement, %d d'or.
 Pas encore de records.

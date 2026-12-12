@@ -74,7 +74,7 @@ U.SOUNDS = {
     lose = { "IG_QUEST_LOG_ABANDON_QUEST", 846 },
     roll = { "IG_BACKPACK_OPEN", 862 },                     -- dice under a cup
     bid = { "IG_MAINMENU_OPTION_CHECKBOX_ON", 856 },        -- a bid; a die that counts
-    call = { "MAP_PING", 3175 },                            -- "Liar!": every cup lifts
+    call = { "MAP_PING", 3175 },                            -- "Fibber!": every cup lifts
 }
 U.SOUND_GAP = 0.12
 

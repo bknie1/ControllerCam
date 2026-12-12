@@ -32,9 +32,9 @@ G.SHARE_ICON = "Interface\\Icons\\INV_Letter_15"
 -- The games, in the order they are listed: their command (A opens it), icon, and the name other HUDs offer it by
 G.GAMES = {
     { key = "duel", command = "duel", icon = "Interface\\Icons\\INV_Sword_04", name = L["Tinderbox"] },
-    { key = "poker", command = "poker", icon = "Interface\\Icons\\INV_Misc_Coin_04", name = L["Poker"] },
-    { key = "blackjack", command = "blackjack", icon = "Interface\\Icons\\INV_Misc_Coin_02", name = L["Blackjack"] },
-    { key = "dice", command = "dice", icon = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\die5", name = L["Liar's Dice"] },
+    { key = "poker", command = "squabble", icon = "Interface\\Icons\\INV_Misc_Coin_04", name = L["Five Card Squabble"] },
+    { key = "blackjack", command = "twentytwo", icon = "Interface\\Icons\\INV_Misc_Coin_02", name = L["Goblin's Twenty-Two"] },
+    { key = "dice", command = "bones", icon = "Interface\\AddOns\\ControllerCam_HUD_Cards\\Media\\die5", name = L["Fibber's Bones"] },
     { key = "flight", icon = "Interface\\Icons\\Ability_Mount_Wyvern_01", name = L["Flight game"] },
     { key = "fish", icon = "Interface\\Icons\\INV_Misc_Fish_02", name = L["Guild fishing board"] },
 }
@@ -79,12 +79,12 @@ local function Sub(g)
         local b = Db("blackjack")
         if not (b and tonumber(b.hands) and b.hands > 0) then return L["Not played yet"] end
         local debt = ns.MyPlace.HouseDebt(b)
-        if debt > 0 then return L["Chips %d, debt to the house %d"]:format(tonumber(b.chips) or 0, debt) end
-        return L["Chips %d, no debt to the house"]:format(tonumber(b.chips) or 0)
+        if debt > 0 then return L["Tokens %d, debt to the goblin %d"]:format(tonumber(b.chips) or 0, debt) end
+        return L["Tokens %d, no debt to the goblin"]:format(tonumber(b.chips) or 0)
     elseif g.key == "dice" then
         local d = Db("liarsDice")
         if not (d and tonumber(d.games) and d.games > 0) then return L["Against goblins, or your party"] end
-        return L["Chips %d, games won %d of %d"]:format(tonumber(d.chips) or 0, tonumber(d.won) or 0, d.games)
+        return L["Tokens %d, games won %d of %d"]:format(tonumber(d.chips) or 0, tonumber(d.won) or 0, d.games)
     elseif g.key == "flight" then
         local best = (Db("flightGameBoard") or {})[1]
         if not best then return L["Not played yet"] end
@@ -125,17 +125,17 @@ local function GameFacts(g)
                 m.bot and L["the Target Dummy"] or tostring(m.against or "?"), tonumber(m.turns) or 0))
         end
     elseif g.key == "poker" then
-        lines[#lines + 1] = L["Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table."]
+        lines[#lines + 1] = L["Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at your party's table."]
     elseif g.key == "blackjack" then
         local b = Db("blackjack")
         if b and tonumber(b.hands) and b.hands > 0 then
             local debt = ns.MyPlace.HouseDebt(b)
             if debt > 0 then
-                lines[#lines + 1] = L["Chips %d (the most you held: %d). Debt to the house: %d."]:format(
+                lines[#lines + 1] = L["Tokens %d (the most you held: %d). Debt to the goblin: %d."]:format(
                     tonumber(b.chips) or 0, tonumber(b.most) or 0, debt)
                 lines[#lines + 1] = Muted(L["Your faction pays the debt off while you stay away from the table: all of it in a month."])
             else
-                lines[#lines + 1] = L["Chips %d (the most you held: %d). No debt to the house."]:format(
+                lines[#lines + 1] = L["Tokens %d (the most you held: %d). No debt to the goblin."]:format(
                     tonumber(b.chips) or 0, tonumber(b.most) or 0)
             end
         else
@@ -144,7 +144,7 @@ local function GameFacts(g)
         if b and tonumber(b.matches) and b.matches > 0 then
             lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
         end
-        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table."]
+        lines[#lines + 1] = L["Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at your party's table."]
         local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
         if Bj and Bj.FEATS then
             local feats = b and type(b.feats) == "table" and b.feats or {}
@@ -159,12 +159,12 @@ local function GameFacts(g)
     elseif g.key == "dice" then
         local d = Db("liarsDice")
         if d and tonumber(d.games) and d.games > 0 then
-            lines[#lines + 1] = L["Chips %d (the most you held: %d). Games won %d of %d."]:format(tonumber(d.chips) or 0,
+            lines[#lines + 1] = L["Tokens %d (the most you held: %d). Games won %d of %d."]:format(tonumber(d.chips) or 0,
                 tonumber(d.most) or 0, tonumber(d.won) or 0, d.games)
         else
             lines[#lines + 1] = L["Not played yet."]
         end
-        lines[#lines + 1] = L["Five dice under a cup each, ones wild, for chips, never gold: against 1 to 4 goblins, or at your party's table."]
+        lines[#lines + 1] = L["Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table."]
     elseif g.key == "flight" then
         local mine, theirs = Db("flightGameBoard") or {}, Db("flightGameGuild") or {}
         if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. The flight game plays on a flight."] end
@@ -200,7 +200,7 @@ end
 local LORE = {
     duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
     poker = L["A opens it. Play against NPC players, or open a table for your party."],
-    blackjack = L["A opens it. The house always deals, and plays to beat you. Its coach teaches you to count cards."],
+    blackjack = L["A opens it. The goblin always deals, and plays to beat you. Its coach teaches you to keep the tally."],
     dice = L["A opens it. Play against goblins, or open a table for your party."],
     flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
     fish = L["Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest."],
@@ -272,12 +272,12 @@ local function ProfileLines(p, lines, mine)
     if p.blackjack then
         local debt = p.debt or p.blackjack.debt                -- (a HUD from before the debt was kept says none)
         if not debt then
-            lines[#lines + 1] = L["Blackjack: the most chips held %d, hands won %d of %d."]:format(p.blackjack.most,
+            lines[#lines + 1] = L["Goblin's Twenty-Two: the most tokens held %d, hands won %d of %d."]:format(p.blackjack.most,
                 p.blackjack.won, p.blackjack.hands)
         elseif debt > 0 then
-            lines[#lines + 1] = L["Blackjack: the most chips held %d, debt to the house %d."]:format(p.blackjack.most, debt)
+            lines[#lines + 1] = L["Goblin's Twenty-Two: the most tokens held %d, debt to the goblin %d."]:format(p.blackjack.most, debt)
         else
-            lines[#lines + 1] = L["Blackjack: the most chips held %d, no debt to the house."]:format(p.blackjack.most)
+            lines[#lines + 1] = L["Goblin's Twenty-Two: the most tokens held %d, no debt to the goblin."]:format(p.blackjack.most)
         end
     end
     if p.flight then lines[#lines + 1] = L["Flight game: best run %d rounds."]:format(p.flight) end

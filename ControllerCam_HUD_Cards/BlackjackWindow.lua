@@ -1,4 +1,4 @@
--- ControllerCam HUD: Blackjack against the house (the window). /cchud blackjack, or its key binding.
+-- ControllerCam HUD: Goblin's Twenty-Two against the goblin (the window; Blackjack, as it was called). /cchud twentytwo, or its key binding.
 -- At the top, the house's cards (one face down until it plays), its total and its bank; under them what just
 -- happened; then your cards and your total; under your cards the coach's word (the count, the book), a line for
 -- each thing it says; at the bottom your chips and your bet. The NPC players sitting with you this match are at
@@ -65,10 +65,10 @@ local function Row(list, y)
 end
 
 local function Build()
-    frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Blackjack"], W)
+    frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Goblin's Twenty-Two"], W)
     stage = U.Stage(frame, TOP - 4, FOOT + 4)
     U.Felt(frame, TOP, FOOT)
-    frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2."])
+    frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2."])
 
     local x0 = Row(W.house, -82)
     frame.houseName = U.Text(stage, "head")
@@ -252,7 +252,7 @@ local function Seats(h)
         for _, s in ipairs(h and h.seats or {}) do if s.name == name then hand = s end end
         if name and (seat or hand) then
             p.name:SetText(name)
-            p.chips:SetText(seat and L["%d chips"]:format(seat.chips) or L["Out"])
+            p.chips:SetText(seat and L["%d tokens"]:format(seat.chips) or L["Out"])
             p.state:SetText(hand and #hand.cards > 0 and B.SeatSaid(hand) or "")
             SeatCards(p, hand and #hand.cards or 0)
             for k, c in ipairs(p.cards) do
@@ -282,11 +282,11 @@ function W:Refresh()
         for _, c in ipairs(list) do U.Dim(c, waits and W.WAITS or 1) end
     end
     if h and not hidden then
-        frame.houseName:SetText(L["The house: %d"]:format(B.Total(h.house)))
+        frame.houseName:SetText(L["The goblin: %d"]:format(B.Total(h.house)))
     elseif h then
-        frame.houseName:SetText(L["The house: %d showing"]:format(B.Value(h.house[1])))
+        frame.houseName:SetText(L["The goblin: %d showing"]:format(B.Value(h.house[1])))
     else
-        frame.houseName:SetText(L["The house"])
+        frame.houseName:SetText(L["The goblin"])
     end
     for k, name in ipairs({ frame.youName, frame.youName2 }) do
         local x = hands[k]
@@ -308,17 +308,17 @@ function W:Refresh()
     if U.Changed(W, "natural", h and not two and B.Blackjack(h.you) and h) then   -- a blackjack: it lands
         ns.FX.Pop(frame.youName, W.NATURAL[1], W.NATURAL[2])
     end
-    Number("bank", frame.bank, L["The house's bank: %d"], B.Bank(), ended)
+    Number("bank", frame.bank, L["The goblin's purse: %d"], B.Bank(), ended)
     Seats(h)
     local said = ""
     if not h then
-        said = not B.Over() and (L["Set your bet with the d-pad, then A deals."] .. "\n" .. B.Rules()) or ""
+        said = not B.Over() and (L["Set your toss-in with the d-pad, then A deals."] .. "\n" .. B.Rules()) or ""
     elseif h.phase == "play" and h.coin then
         said = L["The Lucky Coin took a card back."]
     elseif h.phase == "seats" then
         said = L["The others play their hands."]
     elseif h.phase == "house" then
-        said = L["The house draws until it beats the best hand standing, or busts."]
+        said = L["The goblin draws until it beats the best hand standing, or busts."]
     elseif h.phase == "done" then
         said = B.Said(h)
     end
@@ -341,10 +341,10 @@ function W:Refresh()
     if not (h and h.phase == "done") then Speak() end                       -- (nothing waits for a banner now)
     Fit(frame.coach, Coach(B.CoachSaid() or ""), W.COACH_ROOM)
     local debt = B.Debt()                                                   -- (what you owe the house, beside your chips)
-    Number("chips", frame.chips, (B.Coin() and L["%d chips, and the Lucky Coin"] or L["%d chips"]) .. (debt > 0 and ("   " .. U.WARN .. L["Debt: %d"]:format(debt) .. "|r") or ""),
+    Number("chips", frame.chips, (B.Coin() and L["%d tokens, and the Lucky Coin"] or L["%d tokens"]) .. (debt > 0 and ("   " .. U.WARN .. L["Debt: %d"]:format(debt) .. "|r") or ""),
         B.Chips(), ended)
     local betting = B.Betting()
-    frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
+    frame.bet:SetText((h and h.phase ~= "done") and L["Your toss-in: %d"]:format(h.bet) or (betting and L["Your toss-in: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
 
     -- a bet down; the end of a hand across the felt
@@ -361,11 +361,11 @@ function W:Refresh()
         if h.feats then                                                      -- (an achievement, over the hand's end)
             U.Banner(frame, L["Achievement: %s"]:format(h.feats[1].name), true, BANNER_Y)
         elseif h.over then                                                   -- (the match's end, over the hand's)
-            U.Banner(frame, h.over == "won" and L["You broke the house!"]
-                or (h.over == "richer" and L["%s wins the match"]:format(B.Mine().winner or "?") or L["The house wins the match"]),
+            U.Banner(frame, h.over == "won" and L["You emptied the goblin's purse!"]
+                or (h.over == "richer" and L["%s wins the match"]:format(B.Mine().winner or "?") or L["The goblin wins the match"]),
                 h.over == "won", BANNER_Y)
         else
-            U.Banner(frame, net > 0 and L["You win %d"]:format(net) or (net < 0 and L["You lose %d"]:format(-net) or L["A push"]),
+            U.Banner(frame, net > 0 and L["You win %d"]:format(net) or (net < 0 and L["You lose %d"]:format(-net) or L["A tie"]),
                 (WON[h.result] or net > 0) and true or (net < 0 and false or nil), BANNER_Y)
         end
     end
@@ -424,6 +424,7 @@ B.Refresh = function() W:Refresh() end
 B.Shown = function() return frame ~= nil and frame:IsShown() end
 
 function ControllerCamHUD_Blackjack() ns.Protect(function() W:Toggle() end)() end
-BINDING_NAME_CCHUD_BLACKJACK = L["Blackjack"]
-ns.RegisterCommand("blackjack", function() W:Toggle() end, "/cchud blackjack",
-    "open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept")
+BINDING_NAME_CCHUD_BLACKJACK = L["Goblin's Twenty-Two"]
+ns.RegisterCommand("blackjack", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
+ns.RegisterCommand("twentytwo", function() W:Toggle() end, "/cchud twentytwo",
+    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Your tokens alone are kept")

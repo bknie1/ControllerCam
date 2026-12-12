@@ -271,6 +271,7 @@ local function Build()
 
     W.them = Side(body, true)
     W.mine = Side(body, false)
+    F.Pair(W.mine.fighter, W.them.fighter)
     frame.tabs = U.Text(frame, "label", "RIGHT")            -- (the lobby's tabs, across the top: LB / RB)
     frame.tabs:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -U.PAD, -U.PAD - 4)
     for i = 1, W.BACKS do                                  -- (their hand, face down, held up across the top)

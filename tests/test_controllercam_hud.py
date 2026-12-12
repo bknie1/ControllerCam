@@ -43595,20 +43595,20 @@ class GuideGames(unittest.TestCase):
         W = self.games(e)
         self.assertIn("Games", e.ns.GuideWindow.TITLES["games"])
         names = self.names(W)
-        for name in ("Tinderbox", "Poker", "Blackjack", "Flight game", "Guild fishing board", "Ask who is around"):
+        for name in ("Tinderbox", "Five Card Squabble", "Goblin's Twenty-Two", "Flight game", "Guild fishing board", "Ask who is around"):
             self.assertIn(name, names)
         subs = {r.name: r.sub for r in W.list.values()}
         self.assertEqual(subs["Tinderbox"], "Won 1, lost 1")
-        self.assertEqual(subs["Blackjack"], "Chips 140, debt to the house 860")  # (not hands won: what you owe)
-        self.choose(W, "Blackjack")
+        self.assertEqual(subs["Goblin's Twenty-Two"], "Tokens 140, debt to the goblin 860")  # (not hands won: what you owe)
+        self.choose(W, "Goblin's Twenty-Two")
         W.Refresh(W)
         facts = plain(W.frame.facts.text)
-        self.assertIn("Chips 140 (the most you held: 160). Debt to the house: 860.", facts)
+        self.assertIn("Tokens 140 (the most you held: 160). Debt to the goblin: 860.", facts)
         self.assertIn("Your faction pays the debt off while you stay away from the table: all of it in a month.", facts)
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 1200")          # ahead of the house: nothing owed
         W.Refresh(W)
-        self.assertEqual({r.name: r.sub for r in W.list.values()}["Blackjack"], "Chips 1200, no debt to the house")
-        self.assertIn("Chips 1200 (the most you held: 160). No debt to the house.", plain(W.frame.facts.text))
+        self.assertEqual({r.name: r.sub for r in W.list.values()}["Goblin's Twenty-Two"], "Tokens 1200, no debt to the goblin")
+        self.assertIn("Tokens 1200 (the most you held: 160). No debt to the goblin.", plain(W.frame.facts.text))
         self.assertNotIn("Your faction pays", plain(W.frame.facts.text))
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 140")
         self.assertEqual(subs["Flight game"], "Your best: 7 rounds")
@@ -43634,17 +43634,17 @@ class GuideGames(unittest.TestCase):
     def test_liars_dice_is_on_the_games_page_with_your_chips_and_a_opens_it(self):
         e = Env(modules=list(self.MODULES))
         W = self.games(e)
-        self.assertIn("Liar's Dice", self.names(W))
-        row = next(r for r in W.list.values() if r.name == "Liar's Dice")
+        self.assertIn("Fibber's Bones", self.names(W))
+        row = next(r for r in W.list.values() if r.name == "Fibber's Bones")
         self.assertEqual(row.sub, "Against goblins, or your party")            # not played yet
         e = Env(modules=list(self.MODULES), db="{ v = 9, liarsDice = { chips = 1150, games = 5, won = 2, most = 1200 } }")
         W = self.games(e)
-        row = self.choose(W, "Liar's Dice")
-        self.assertEqual(row.sub, "Chips 1150, games won 2 of 5")
+        row = self.choose(W, "Fibber's Bones")
+        self.assertEqual(row.sub, "Tokens 1150, games won 2 of 5")
         W.Refresh(W)
         facts = plain(W.frame.facts.text)
-        self.assertIn("Chips 1150 (the most you held: 1200). Games won 2 of 5.", facts)
-        self.assertIn("Five dice under a cup each, ones wild, for chips, never gold", facts)
+        self.assertIn("Tokens 1150 (the most you held: 1200). Games won 2 of 5.", facts)
+        self.assertIn("Five bones under a cup each, ones wild, for tokens, never gold", facts)
         self.assertIn("Play", plain(W.frame.hint.text))
         W.Pad(W, "PAD1")                                                       # A: the guide closes, the table opens
         self.assertFalse(W.frame.IsShown(W.frame))
@@ -43655,7 +43655,7 @@ class GuideGames(unittest.TestCase):
         e = Env(db="{ cardTable = false }", modules="game")
         self.assertIsNone(e.ns.commands["poker"])
         W = self.games(e)
-        self.choose(W, "Poker")
+        self.choose(W, "Five Card Squabble")
         out = len(e.mock.printed)
         W.Pad(W, "PAD1")
         self.assertIn("/cchud cardtable on", "\n".join(list(e.mock.printed.values())[out:]))
@@ -43678,7 +43678,7 @@ class GuideGames(unittest.TestCase):
         self.choose(W, "Kel")
         W.Refresh(W)
         facts = plain(W.frame.facts.text)
-        self.assertIn("Plays: Tinderbox, Poker", facts)
+        self.assertIn("Plays: Tinderbox, Five Card Squabble", facts)
         self.assertIn("In your group.", facts)
         self.choose(W, "Tinderbox")
         W.Refresh(W)
@@ -43748,16 +43748,16 @@ class GuideGames(unittest.TestCase):
         facts = plain(W.frame.facts.text)
         self.assertIn("What other players' HUDs hear of Remy:", facts)
         self.assertIn("Tinderbox: won 2, lost 1.", facts)
-        self.assertIn("Blackjack: the most chips held 160, debt to the house 860.", facts)
+        self.assertIn("Goblin's Twenty-Two: the most tokens held 160, debt to the goblin 860.", facts)
         self.assertNotIn("hands won", facts)
         self.assertIn("No favourite games picked.", facts)
         self.assertIn("Edit", plain(W.frame.hint.text))
         W.Pad(W, "PAD1")                                                       # A: your choices open below it
         names = self.names(W)
-        for name in ("Share my MyPlace", "Favourite: Tinderbox", "Favourite: Blackjack", "Remy (this character)"):
+        for name in ("Share my MyPlace", "Favourite: Tinderbox", "Favourite: Goblin's Twenty-Two", "Remy (this character)"):
             self.assertIn(name, names)
         self.assertNotIn("Kel (this character)", names)
-        self.choose(W, "Favourite: Blackjack")
+        self.choose(W, "Favourite: Goblin's Twenty-Two")
         self.assertIn("Pick", plain(W.frame.hint.text))
         W.Pad(W, "PAD1")
         self.assertEqual(W.list[W.index].sub, "One of your favourites")
@@ -43770,8 +43770,8 @@ class GuideGames(unittest.TestCase):
         K.Refresh(K)
         facts = plain(K.frame.facts.text)
         self.assertIn("Their MyPlace, as their HUD tells it:", facts)
-        self.assertIn("Favourite games: Blackjack.", facts)
-        self.assertIn("Blackjack: the most chips held 160, debt to the house 860.", facts)   # a friend sees it
+        self.assertIn("Favourite games: Goblin's Twenty-Two.", facts)
+        self.assertIn("Goblin's Twenty-Two: the most tokens held 160, debt to the goblin 860.", facts)   # a friend sees it
         self.assertIn("b:160+4+6,o:860", remy.ns.MyPlace.Shared())             # (its own part on the wire)
         self.assertIn("Their HUD says it is version", facts)
         # a HUD from before the debt was kept says none: its hands won, as before; nothing owed: said so
@@ -43782,10 +43782,10 @@ class GuideGames(unittest.TestCase):
         self.assertIsNone(P.Read("b:160+4+6,o:-5").debt)
         kel.ns.Comm.peers["Remy"].profile = old
         K.Refresh(K)
-        self.assertIn("Blackjack: the most chips held 160, hands won 4 of 6.", plain(K.frame.facts.text))
+        self.assertIn("Goblin's Twenty-Two: the most tokens held 160, hands won 4 of 6.", plain(K.frame.facts.text))
         kel.ns.Comm.peers["Remy"].profile = P.Read("b:160+4+6,o:0")
         K.Refresh(K)
-        self.assertIn("Blackjack: the most chips held 160, no debt to the house.", plain(K.frame.facts.text))
+        self.assertIn("Goblin's Twenty-Two: the most tokens held 160, no debt to the goblin.", plain(K.frame.facts.text))
         kel.ns.Comm.peers["Remy"].profile = theirs
         K.Refresh(K)
         self.assertNotIn("MyPlace: Remy", self.names(K))                       # (Kel's own row is Kel's)
@@ -43978,7 +43978,7 @@ class TableGames(unittest.TestCase):
         party.run(2)
         for name in names[1:]:
             e = party[name]
-            self.assertIn("%s opened a poker table" % names[0], "\n".join(e.mock.printed.values()))
+            self.assertIn("%s opened a Five Card Squabble table" % names[0], "\n".join(e.mock.printed.values()))
             e.cmd("poker")
             self.assertIn("Sit down", plain(e.ns.PokerWindow.frame.hint.text))
             self.press(e, "PAD1")                                             # A: sit down
@@ -44107,16 +44107,16 @@ class TableGames(unittest.TestCase):
         self.assertEqual(self.to_act(party), dealer)                          # two players: the dealer is the small
         self.assertEqual(v.seats[v.button].bet, 10)                           # blind and speaks first
         d = party[dealer]
-        self.assertIn("Raise to 40", plain(d.ns.PokerWindow.frame.hint.text))
+        self.assertIn("Top it to 40", plain(d.ns.PokerWindow.frame.hint.text))
         self.press(d, "PADDUP")                                               # 20 more
         self.press(d, "PADDRIGHT")                                            # 100 more
-        self.assertIn("Raise to 160", plain(d.ns.PokerWindow.frame.hint.text))
+        self.assertIn("Top it to 160", plain(d.ns.PokerWindow.frame.hint.text))
         self.act(party, "PAD3")
         other = self.to_act(party)
         self.assertNotEqual(other, dealer)
         o = party[other]
-        self.assertIn("Call 140", plain(o.ns.PokerWindow.frame.hint.text))
-        self.assertIn("%s raises to 160" % dealer, plain(o.ns.PokerWindow.frame.last.text))
+        self.assertIn("Match 140", plain(o.ns.PokerWindow.frame.hint.text))
+        self.assertIn("%s tops it to 160" % dealer, plain(o.ns.PokerWindow.frame.last.text))
         self.act(party, "PAD4")                                               # Y: fold
         for e in (remy, kel):
             v = e.ns.Poker.view
@@ -44134,9 +44134,9 @@ class TableGames(unittest.TestCase):
         self.assertEqual(self.to_act(party), "Remy")
         for _ in range(12):
             self.press(remy, "PADDRIGHT")                                     # as much as there is
-        self.assertIn("All in: 1000", plain(remy.ns.PokerWindow.frame.hint.text))
+        self.assertIn("Everything in: 1000", plain(remy.ns.PokerWindow.frame.hint.text))
         self.act(party, "PAD3")
-        self.assertIn("Remy is all in: 1000", plain(party["Kel"].ns.PokerWindow.frame.last.text))
+        self.assertIn("Remy puts in everything: 1000", plain(party["Kel"].ns.PokerWindow.frame.last.text))
         self.act(party, "PAD1")                                               # Kel calls it all
         self.act(party, "PAD4")                                               # Zed folds
         for n in party.names:
@@ -44166,7 +44166,7 @@ class TableGames(unittest.TestCase):
             e.ns.PokerWindow.Close(e.ns.PokerWindow)                          # windows closed: told in chat
         party.run(10)
         first = self.to_act(party)
-        self.assertIn("Your turn at the poker table.", "\n".join(party[first].mock.printed.values()))
+        self.assertIn("Your turn at the Five Card Squabble table.", "\n".join(party[first].mock.printed.values()))
         waited = 0
         while remy.ns.Poker.view.phase == "bet" and waited < 40:
             party.run(1)
@@ -44269,7 +44269,7 @@ class TableGames(unittest.TestCase):
         party.run(2)
         for name in names[1:]:
             e = party[name]
-            self.assertIn("%s opened a Liar's Dice table" % names[0], "\n".join(e.mock.printed.values()))
+            self.assertIn("%s opened a Fibber's Bones table" % names[0], "\n".join(e.mock.printed.values()))
             e.cmd("dice")
             self.assertIn("Sit down", self.dhint(e))
             self.dpress(e, "PAD1")                                            # A: sit down
@@ -44312,11 +44312,11 @@ class TableGames(unittest.TestCase):
         return name
 
     def call(self, party, key="PAD3"):
-        """Whoever's turn it is calls: X "Liar!", Y "Spot on"."""
+        """Whoever's turn it is calls: X "Fibber!", Y "Spot on"."""
         name = self.dice_turn(party)
         self.assertIsNotNone(name)
         e = party[name]
-        self.assertIn("Liar!", self.dhint(e))
+        self.assertIn("Fibber!", self.dhint(e))
         self.assertIn("Spot on", self.dhint(e))
         self.assertTrue(self.dpress(e, key))
         party.run(2)
@@ -44340,7 +44340,7 @@ class TableGames(unittest.TestCase):
         self.assertEqual(self.dice_turn(party), "Remy")                       # the host opens the first game
         self.assertIn("Open the bidding", remy.ns.LiarsDiceWindow.frame.status.text)
         self.assertEqual(kel.ns.LiarsDiceWindow.frame.status.text, "Remy opens the bidding.")
-        self.assertNotIn("Liar!", self.dhint(remy))                           # nothing to call yet
+        self.assertNotIn("Fibber!", self.dhint(remy))                           # nothing to call yet
         self.bid(party, 3, 4)
         for n in names:
             v = D[n].view
@@ -44378,7 +44378,7 @@ class TableGames(unittest.TestCase):
         v = D["Zed"].view
         self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (3, 5, 2, 3))
         count = sum(1 for r in rolls.values() for d in r if d in (1, 5))      # fives, and the wild ones
-        self.assertEqual(self.call(party), "Zed")                             # X: "Liar!"
+        self.assertEqual(self.call(party), "Zed")                             # X: "Fibber!"
         loser = 3 if count >= 3 else 2
         for n in names:
             v = D[n].view
@@ -44390,7 +44390,7 @@ class TableGames(unittest.TestCase):
         for n in ("Kel", "Zed"):                                              # the dice are what the numbers make
             self.assertTrue(D[n].fair.ok)
             self.assertEqual(D[n].fair.round, 1)
-            self.assertIn("Round 1: the dice matched the sealed numbers", party[n].ns.LiarsDiceWindow.frame.fair.text)
+            self.assertIn("Round 1: the bones matched the sealed numbers", party[n].ns.LiarsDiceWindow.frame.fair.text)
         party.run(remy.ns.LiarsDice.SHOWN + 6)                                # the next round by itself
         for i, n in enumerate(names):
             v = D[n].view
@@ -44408,14 +44408,14 @@ class TableGames(unittest.TestCase):
         self.assertEqual(list(D.MyDice().values()), [1, 1, 5, 5, 6])
         self.bid(party, 5, 5)
         self.bid(party, 6, 5)
-        self.assertEqual(self.call(party), "Zed")                             # "Liar!": three fives and three ones
+        self.assertEqual(self.call(party), "Zed")                             # "Fibber!": three fives and three ones
         v = D.view
         self.assertEqual((v.call.kind, v.call.count, list(v.call.losers.values())), ("l", 6, [3]))
         self.watch(party, 6)                                                  # the cups lift, the count runs
-        self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Zed calls Kel a liar")
-        self.assertIn("under the cups: the bid stands. Zed loses a die.", status(kel))
-        self.assertEqual(banner(zed), "You lose a die")
-        self.assertEqual(banner(kel), "Zed loses a die")
+        self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Zed calls Kel a fibber")
+        self.assertIn("under the cups: the bid stands. Zed loses a bone.", status(kel))
+        self.assertEqual(banner(zed), "You lose a bone")
+        self.assertEqual(banner(kel), "Zed loses a bone")
         self.assertIn("Next round", self.dhint(remy))                         # the host need not wait
         self.assertNotIn("Next round", self.dhint(kel))
         self.dpress(remy, "PAD1")
@@ -44428,7 +44428,7 @@ class TableGames(unittest.TestCase):
         self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 1, 4, [1]))
         self.watch(party, 6)
         self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Remy calls it spot on")
-        self.assertIn("under the cups: not spot on. Remy loses a die.", status(kel))
+        self.assertIn("under the cups: not spot on. Remy loses a bone.", status(kel))
         self.dpress(remy, "PAD1")
         party.run(6)
         self.assertEqual(self.dice_turn(party), "Remy")
@@ -44440,9 +44440,9 @@ class TableGames(unittest.TestCase):
         self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 3, 5, [1, 2]))
         self.assertEqual([s.count for s in v.seats.values()], [3, 4, 4])
         self.watch(party, 6)
-        self.assertIn("under the cups: spot on. Everyone else loses a die.", status(kel))
-        self.assertEqual(banner(zed), "Everyone else loses a die")
-        self.assertEqual(banner(remy), "You lose a die")
+        self.assertIn("under the cups: spot on. Everyone else loses a bone.", status(kel))
+        self.assertEqual(banner(zed), "Everyone else loses a bone")
+        self.assertEqual(banner(remy), "You lose a bone")
         self.dpress(remy, "PAD1")
         party.run(6)
         self.assertEqual(self.dice_turn(party), "Zed")                        # right: the caller opens
@@ -44469,9 +44469,9 @@ class TableGames(unittest.TestCase):
             K = kel.ns.LiarsDice
             self.assertFalse(K.fair.ok)
             self.assertEqual(K.caught, 1)
-            self.assertIn("The dice of round 1 do not match the table's sealed numbers: the host's HUD changed them.",
+            self.assertIn("The bones of round 1 do not match the table's sealed numbers: the host's HUD changed them.",
                           "\n".join(list(kel.mock.printed.values())[said:]))
-            self.assertIn("Round 1: the dice did not match the sealed numbers",
+            self.assertIn("Round 1: the bones did not match the sealed numbers",
                           kel.ns.LiarsDiceWindow.frame.fair.text)
             self.assertIn("caught 1", K.Describe())
             self.assertEqual(remy.errors() + kel.errors(), [])
@@ -44498,7 +44498,7 @@ class TableGames(unittest.TestCase):
         for e in (remy, kel):
             v = e.ns.LiarsDice.view
             self.assertEqual((v.phase, v.winner, v.pot), ("over", 1, 100))
-            self.assertEqual(e.ns.LiarsDiceWindow.frame.status.text, "Remy wins the game and the pot of 100 chips.")
+            self.assertEqual(e.ns.LiarsDiceWindow.frame.status.text, "Remy wins the game and the stash of 100 tokens.")
         mine = lambda e: (lambda m: (m.chips, m.games, m.won, m.most))(e.ns.LiarsDice.Mine())
         self.assertEqual(mine(remy), (1050, 1, 1, 1050))                      # the pot: both antes
         self.assertEqual(mine(kel), (950, 1, 0, 1000))
@@ -44530,7 +44530,7 @@ class TableGames(unittest.TestCase):
             party.run(1)
         v = D.view
         self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (1, 2, 1, 2))
-        self.assertIn("Your turn at the dice table.", "\n".join(list(kel.mock.printed.values())[said:]))
+        self.assertIn("Your turn at the Fibber's Bones table.", "\n".join(list(kel.mock.printed.values())[said:]))
         self.assertRegex(remy.ns.LiarsDiceWindow.frame.turn.text, r"^Kel to act, \d+ s$")
         for _ in range(D.TURN + 3):                                           # Kel's: the bid is called a lie
             if D.view.phase == "show":
@@ -44603,7 +44603,7 @@ class SoloTableGames(unittest.TestCase):
     # ---- poker against NPC players --------------------------------------------------------------------------
     def test_poker_alone_against_npc_players_who_see_only_their_own_cards_and_move_a_second_apart(self):
         e, P, W = self.poker()
-        self.assertIn("Play Texas Hold'em against NPC players", W.frame.status.text)
+        self.assertIn("Squabble over five shared cards against NPC players", W.frame.status.text)
         self.assertIn("Play against 3 NPC players", plain(W.frame.hint.text))
         self.assertIn("How many NPC players", plain(W.frame.hint.text))
         self.press(e, W, "PADDLEFT"); self.press(e, W, "PADDLEFT"); self.press(e, W, "PADDLEFT")
@@ -44622,7 +44622,7 @@ class SoloTableGames(unittest.TestCase):
         self.assertIsNone(e.ns.Table.at)                                           # no party table opened
         self.assertEqual(P.view.hand, 1)
         self.assertEqual(P.view.phase, "bet")
-        self.assertIn("Against NPC players, blinds 10 and 20", W.frame.sub.text)
+        self.assertIn("Against NPC players, opening tosses 10 and 20", W.frame.sub.text)
         mine = "".join(P.mine.cards.values())
         self.assertEqual(len(mine), 4)
         bots = P.Bot.cards
@@ -44722,14 +44722,14 @@ class SoloTableGames(unittest.TestCase):
             if P.MyTurn():
                 for _ in range(12):
                     self.press(e, W, "PADDRIGHT")                                  # as much as there is
-                self.press(e, W, "PAD3" if "All in" in plain(W.frame.hint.text) else "PAD1")
+                self.press(e, W, "PAD3" if "Everything in" in plain(W.frame.hint.text) else "PAD1")
             e.update(1, 0.5)
         v = P.view
         self.assertEqual(v.phase, "over")
         me = v.seats[1].chips
         self.assertIn(me, (0, 2000))
         if me == 0:
-            self.assertIn("You are out of chips. A starts a new game, with 1000 chips each.", W.frame.status.text)
+            self.assertIn("You are out of tokens. A starts a new game, with 1000 tokens each.", W.frame.status.text)
         else:
             self.assertIn("%s has every chip." % e.mock.units.player.name, W.frame.status.text)
         self.assertIn("New game", plain(W.frame.hint.text))
@@ -44778,24 +44778,24 @@ class SoloTableGames(unittest.TestCase):
 
     def test_blackjack_the_house_shows_its_card_and_draws_a_card_a_second(self):
         e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])                  # you 17; the house 16, then 9
-        self.assertIn("Set your bet", W.frame.said.text)
-        self.assertIn("Deal: bet 50", plain(W.frame.hint.text))
-        self.assertEqual(W.frame.bank.text, "The house's bank: 1000")
+        self.assertIn("Set your toss-in", W.frame.said.text)
+        self.assertIn("Deal: toss-in 50", plain(W.frame.hint.text))
+        self.assertEqual(W.frame.bank.text, "The goblin's purse: 1000")
         self.press(e, W, "PADDUP")                                                 # 10 more
         self.press(e, W, "PADDRIGHT")                                              # 50 more
-        self.assertIn("Deal: bet 110", plain(W.frame.hint.text))
+        self.assertIn("Deal: toss-in 110", plain(W.frame.hint.text))
         self.press(e, W, "PADDDOWN"); self.press(e, W, "PADDLEFT")
-        self.assertIn("Deal: bet 50", plain(W.frame.hint.text))
+        self.assertIn("Deal: toss-in 50", plain(W.frame.hint.text))
         self.assertTrue(self.press(e, W, "PAD1"))                                  # A: deal
-        self.assertEqual(W.frame.chips.text, "950 chips")
-        self.assertEqual(W.frame.houseName.text, "The house: 6 showing")           # its second card face down
+        self.assertEqual(W.frame.chips.text, "950 tokens")
+        self.assertEqual(W.frame.houseName.text, "The goblin: 6 showing")           # its second card face down
         self.assertIsNone(W.house[2].card)
         self.assertTrue(W.house[2].shown)
         self.assertIn("You: 17", W.frame.youName.text)
         hint = plain(W.frame.hint.text)
         self.assertIn("Hit", hint); self.assertIn("Stand", hint); self.assertIn("Double: 50 more", hint)
         self.assertTrue(self.press(e, W, "PAD3"))                                  # X: stand
-        self.assertEqual(W.frame.houseName.text, "The house: 16")                  # its card shown at once
+        self.assertEqual(W.frame.houseName.text, "The goblin: 16")                  # its card shown at once
         self.assertIn("draws until it beats", W.frame.said.text)
         self.assertIsNone(e.mock.overrides.PAD1)                                   # nothing for A while it draws
         e.update(0.5, 0.25)
@@ -44803,9 +44803,9 @@ class SoloTableGames(unittest.TestCase):
         e.update(0.75, 0.25)                                                       # (about a second: its card)
         self.assertEqual(len(list(B.hand.house.values())), 3)
         e.update(1.5, 0.5)
-        self.assertEqual(W.frame.said.text.split("\n")[0], "The house busts. You win 50.")
-        self.assertEqual(W.frame.chips.text, "1050 chips")
-        self.assertEqual(W.frame.bank.text, "The house's bank: 950")                # paid out of its bank
+        self.assertEqual(W.frame.said.text.split("\n")[0], "The goblin busts. You win 50.")
+        self.assertEqual(W.frame.chips.text, "1050 tokens")
+        self.assertEqual(W.frame.bank.text, "The goblin's purse: 950")                # paid out of its bank
         m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
         self.assertEqual((m.chips, m.hands, m.won, m.most), (1050, 1, 1, 1050))   # kept
         self.assertIn("blackjack: 1050 chips", B.Describe())
@@ -44838,7 +44838,7 @@ class SoloTableGames(unittest.TestCase):
         e, B, W = self.blackjack(["Ah", "9a", "Kg", "7s"])                        # a blackjack: 3 to 2
         self.press(e, W, "PAD1")
         self.assertEqual(B.hand.phase, "done")
-        self.assertEqual(W.frame.said.text.split("\n")[0], "Blackjack! You win 75.")
+        self.assertEqual(W.frame.said.text.split("\n")[0], "A natural! You win 75.")
         self.assertEqual(B.Chips(), 1075)
         self.stack(e, ["5h", "Ta", "6g", "7s", "Th", "Kh"])                        # double on 11, a 10: 21
         self.press(e, W, "PAD1")
@@ -44846,22 +44846,22 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(B.hand.bet, 100)
         self.assertEqual(len(list(B.hand.you.values())), 3)
         e.update(3, 0.5)                                                           # (the house draws on 17 at 21)
-        self.assertEqual(W.frame.said.text.split("\n")[0], "The house busts. You win 100.")
+        self.assertEqual(W.frame.said.text.split("\n")[0], "The goblin busts. You win 100.")
         self.assertEqual(B.Chips(), 1175)
         self.stack(e, ["Th", "9a", "6g", "8s", "9h"])                              # 16, hit a 9: over 21
         self.press(e, W, "PAD1")
         self.press(e, W, "PAD1")                                                   # A: hit
         self.assertEqual(B.hand.phase, "done")
         self.assertEqual(W.frame.said.text.split("\n")[0], "Over 21: you lose 50.")
-        self.assertEqual(W.frame.houseName.text, "The house: 17")                  # its card shown at the end
+        self.assertEqual(W.frame.houseName.text, "The goblin: 17")                  # its card shown at the end
         self.stack(e, ["Th", "Aa", "9g", "Ks"])                                    # the house's blackjack
         self.press(e, W, "PAD1")
-        self.assertEqual(W.frame.said.text.split("\n")[0], "The house has blackjack. You lose 50.")
+        self.assertEqual(W.frame.said.text.split("\n")[0], "The goblin has a natural. You lose 50.")
         self.stack(e, ["Th", "Ka", "8g", "8s"])                                    # 18 against 18: a push
         self.press(e, W, "PAD1")
         self.press(e, W, "PAD3")
         e.update(2, 0.5)
-        self.assertEqual(W.frame.said.text.split("\n")[0], "A push: your bet comes back.")
+        self.assertEqual(W.frame.said.text.split("\n")[0], "A tie: your toss-in comes back.")
         self.assertEqual(B.Chips(), 1075)
         self.assertEqual(e.errors(), [])
 
@@ -44871,25 +44871,25 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(ov.PADDUP, "CLICK ControllerCamHUD_Key_Blackjack_PADDUP:LeftButton")
         self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_BlackjackA_PAD1:LeftButton")
         self.assertIsNone(ov.PAD3)                                                 # nothing to stand on yet
-        self.assertIn("Hide the count", plain(W.frame.hint.text))                  # Y between hands: the count
+        self.assertIn("Hide the tally", plain(W.frame.hint.text))                  # Y between hands: the count
         for trigger in ("PADLTRIGGER", "PADRTRIGGER"):                             # the triggers stay the game's
             self.assertIsNone(ov[trigger])
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 60")
         W.Refresh(W)
         self.press(e, W, "PADDRIGHT")
-        self.assertIn("Deal: bet 60", plain(W.frame.hint.text))                    # no more than you hold
+        self.assertIn("Deal: toss-in 60", plain(W.frame.hint.text))                    # no more than you hold
         self.press(e, W, "PAD1")
         self.assertEqual(ov.PAD3, "CLICK ControllerCamHUD_Key_BlackjackX_PAD3:LeftButton")
         self.assertIsNone(ov.PAD4)                                                 # nothing left to double with
         self.press(e, W, "PAD1")                                                   # hit: over 21
         self.assertEqual(B.Chips(), 0)
-        self.assertIn("You are out of chips: the house wins the match.", W.frame.said.text)
+        self.assertIn("You are out of tokens: the goblin wins the match.", W.frame.said.text)
         self.assertIn("A new match", plain(W.frame.hint.text))
-        self.assertEqual(plain(W.frame.banner.text), "The house wins the match")
+        self.assertEqual(plain(W.frame.banner.text), "The goblin wins the match")
         self.assertIsNone(ov.PAD3)
         self.press(e, W, "PAD1")
         self.assertEqual((B.Chips(), B.Bank()), (1000, 1000))
-        self.assertIn("Deal: bet", plain(W.frame.hint.text))
+        self.assertIn("Deal: toss-in", plain(W.frame.hint.text))
         m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
         self.assertEqual((m.matches, m.matchesWon), (1, 0))
         e.mock.state.combat = True                                                 # a fight: closed, every button back
@@ -44968,7 +44968,7 @@ class SoloTableGames(unittest.TestCase):
 
     def test_dice_alone_against_goblins_who_never_see_your_dice_to_the_last_die(self):
         e, D, W = self.dice()
-        self.assertIn("Bid on the dice under every cup", W.frame.status.text)
+        self.assertIn("Bid on the bones under every cup", W.frame.status.text)
         self.assertIn("Play against 2 goblins", plain(W.frame.hint.text))
         self.assertIn("How many goblins", plain(W.frame.hint.text))
         for _ in range(5):
@@ -44996,7 +44996,7 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual((v.game, v.round, v.phase, v.pot, v.total), (1, 1, "bid", 150, 15))
         self.assertEqual(D.Mine().chips, 950)                                 # your ante
         self.assertEqual(W.frame.sub.text, "Against goblins, round 1")
-        self.assertEqual(W.frame.chips.text, "950 chips     Pot 150")
+        self.assertEqual(W.frame.chips.text, "950 tokens     Stash 150")
         self.assertEqual(W.frame.fair.text, "")                               # (alone: no sealed numbers to check)
         mine = list(D.MyDice().values())
         self.assertEqual(len(mine), 5)
@@ -45059,10 +45059,10 @@ class SoloTableGames(unittest.TestCase):
 
     def test_dice_out_of_chips_the_table_gives_a_new_stack(self):
         e, D, W = self.dice(db="{ v = 9, liarsDice = { chips = 20, games = 4, won = 1, most = 1300 } }")
-        self.assertEqual(W.frame.chips.text, "20 chips")
+        self.assertEqual(W.frame.chips.text, "20 tokens")
         out = len(e.mock.printed)
         self.assertTrue(self.press(e, W, "PAD1"))
-        self.assertIn("Out of chips: the table gives you a new stack of 1000.",
+        self.assertIn("Out of tokens: the table gives you a new stack of 1000.",
                       "\n".join(list(e.mock.printed.values())[out:]))
         m = D.Mine()
         self.assertEqual((m.chips, m.games, m.won, m.most), (950, 4, 1, 1300))
@@ -45077,13 +45077,13 @@ class SoloTableGames(unittest.TestCase):
         self.press(e, W, "PAD1")                                                   # a blackjack: 600, it has 500
         self.assertEqual(B.Bank(), 0)
         self.assertEqual(B.Chips(), 1000 + 400 + 500)                              # it paid what it had
-        self.assertIn("The house could not pay it all.", W.frame.said.text)
-        self.assertIn("You broke the house! The match is yours.", W.frame.said.text)
+        self.assertIn("The goblin could not pay it all.", W.frame.said.text)
+        self.assertIn("You emptied the goblin's purse! The match is yours.", W.frame.said.text)
         self.assertEqual(B.Over(), "won")
         self.assertTrue(B.Earned("broke"))
         self.assertFalse(B.Earned("lucky"))                                        # (1900: not yet)
-        self.assertIn("Achievement: Broke the House", plain(W.frame.banner.text))
-        self.assertTrue(any("Achievement: Broke the House." in v for v in e.mock.printed.values()))
+        self.assertIn("Achievement: Emptied the Purse", plain(W.frame.banner.text))
+        self.assertTrue(any("Achievement: Emptied the Purse." in v for v in e.mock.printed.values()))
         self.assertIn("A new match", plain(W.frame.hint.text))
         self.press(e, W, "PAD1")
         self.assertEqual((B.Chips(), B.Bank(), B.Over()), (1000, 1000, None))
@@ -45107,7 +45107,7 @@ class SoloTableGames(unittest.TestCase):
         e, B, W = self.blackjack(["Th", "Ta", "5g", "9s", "8h", "Tg", "Ks", "7h", "5a", "Qh"],
                                  seats=[("Tilda", 1200), ("Grukk", 15)], bank=60)
         self.assertEqual(plain(W.seats[1].name.text), "Tilda")
-        self.assertEqual(W.seats[1].chips.text, "1200 chips")
+        self.assertEqual(W.seats[1].chips.text, "1200 tokens")
         self.assertTrue(W.seats[2].shown)
         self.press(e, W, "PAD1")                                                   # you 18; Tilda 20; Grukk 12
         self.assertEqual(B.hand.seats[1].bet, 60)                                  # (5% of her chips)
@@ -45120,22 +45120,22 @@ class SoloTableGames(unittest.TestCase):
         # the house 17 against 20: it draws (Q): bust. It owes you 50, Tilda 60, Grukk 10: it has 60
         self.assertEqual(B.Bank(), 0)
         self.assertEqual(B.Chips(), 1050)                                          # you first: your 50
-        self.assertEqual(W.seats[1].chips.text, "1210 chips")                      # Tilda: what was left, 10
-        self.assertEqual(W.seats[2].chips.text, "15 chips")                        # Grukk: his bet back only
+        self.assertEqual(W.seats[1].chips.text, "1210 tokens")                      # Tilda: what was left, 10
+        self.assertEqual(W.seats[2].chips.text, "15 tokens")                        # Grukk: his bet back only
         self.assertEqual(B.Over(), "richer")
-        self.assertIn("Tilda holds more chips than you", W.frame.said.text)
+        self.assertIn("Tilda holds more tokens than you", W.frame.said.text)
         self.assertEqual(plain(W.frame.banner.text), "Tilda wins the match")
         self.assertEqual(e.errors(), [])
 
     def test_blackjack_the_coach_counts_the_cards_seen_and_reads_the_book(self):
         e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])                   # 5, 6, 4 seen: +3; its T hidden
-        self.assertIn("The count: +0", W.frame.coach.text)
+        self.assertIn("The tally: +0", W.frame.coach.text)
         self.press(e, W, "PAD1")
         self.assertEqual(B.Count(), 3)
-        self.assertIn("The book says: double.", W.frame.coach.text)                # 9 against a 6
+        self.assertIn("The old hands say: double.", W.frame.coach.text)                # 9 against a 6
         self.press(e, W, "PAD1")                                                   # hit: a K, 19
         self.assertEqual(B.Count(), 2)
-        self.assertIn("The book says: stand.", W.frame.coach.text)
+        self.assertIn("The old hands say: stand.", W.frame.coach.text)
         self.press(e, W, "PAD3")
         self.assertEqual(B.Count(), 1)                                             # its T, shown: counted now
         e.update(4, 0.5)
@@ -45144,14 +45144,14 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(left, 4 * 52 + 5 - len(list(B.hand.house.values())) - 3)
         self.press(e, W, "PAD4")                                                   # Y: hide it, to count yourself
         self.assertEqual(W.frame.coach.text, "")
-        self.assertIn("Show the count", plain(W.frame.hint.text))
+        self.assertIn("Show the tally", plain(W.frame.hint.text))
         self.press(e, W, "PAD4")
-        self.assertIn("The count:", W.frame.coach.text)
+        self.assertIn("The tally:", W.frame.coach.text)
         e.lua.execute("""local shoe = ControllerCamHUD.ns.Blackjack.shoe     -- (small cards gone: a word to bet more)
             shoe.at = 40
             for i = 1, 40 do shoe.cards[i] = '3h' end""")
         W.Refresh(W)
-        self.assertIn("A time to bet more.", W.frame.coach.text)
+        self.assertIn("A time to toss in more.", W.frame.coach.text)
         self.assertEqual(e.errors(), [])
 
     # 2026-12-11, the user: "log the amount of debt a player has to the house ... instead of showing a win/lose ratio";
@@ -45167,20 +45167,20 @@ class SoloTableGames(unittest.TestCase):
         day = lambda n: e.lua.execute("NOW = NOW + %d * 86400" % n)
         db = lambda: e.lua.eval("ControllerCamHUD.ns.db.blackjack")
         self.assertEqual(P.HOUSE_STACK, B.STACK)
-        self.assertEqual((B.Debt(), f.chips.text), (0, "1000 chips"))              # the first stack: nothing owed yet
+        self.assertEqual((B.Debt(), f.chips.text), (0, "1000 tokens"))              # the first stack: nothing owed yet
         self.press(e, W, "PAD1")
-        self.assertEqual((B.Debt(), f.chips.text), (0, "950 chips"))               # a bet on the table is not a debt
+        self.assertEqual((B.Debt(), f.chips.text), (0, "950 tokens"))               # a bet on the table is not a debt
         self.press(e, W, "PAD3")
         self.ended(e, B)
         e.update(1, 0.1)
         self.assertEqual(B.Debt(), 50)                                             # lost: owed
-        self.assertEqual(plain(f.chips.text), "950 chips   Debt: 50")
+        self.assertEqual(plain(f.chips.text), "950 tokens   Debt: 50")
         self.assertIn("debt 50;", B.Describe())
         self.stack(e, ["Th", "9a", "Kg", "8s", "9h"])                              # 20 against 17, and it busts: won back
         self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
         self.ended(e, B)
         e.update(1, 0.1)
-        self.assertEqual((B.Chips(), B.Debt(), f.chips.text), (1000, 0, "1000 chips"))
+        self.assertEqual((B.Chips(), B.Debt(), f.chips.text), (1000, 0, "1000 tokens"))
         # a match lost: the next stack is the house's too
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 10")
         self.stack(e, ["Th", "9a", "8g", "Ts"])
@@ -45205,8 +45205,8 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual((P.HouseDebt(db()), db().lent), (664, 1996))              # (as the Field Guide reads it)
         e.cmd("blackjack")
         self.assertEqual((db().lent, B.Debt()), (1664, 664))
-        self.assertIn("The Horde paid 332 of your debt to the house.", f.said.text)
-        self.assertEqual(plain(f.chips.text), "1000 chips   Debt: 664")
+        self.assertIn("The Horde paid 332 of your debt to the goblin.", f.said.text)
+        self.assertEqual(plain(f.chips.text), "1000 tokens   Debt: 664")
         self.press(e, W, "PAD2"); e.cmd("blackjack")                               # opened again: not paid twice
         self.assertEqual(B.Debt(), 664)
         self.stack(e, ["Th", "9a", "Kg", "8s", "9h"])
@@ -45221,10 +45221,10 @@ class SoloTableGames(unittest.TestCase):
         day(45)
         e.cmd("blackjack")
         self.assertEqual((B.Debt(), db().lent, B.Chips()), (0, 1050, 1050))
-        self.assertIn("The Alliance paid 614 of your debt to the house.", f.said.text)
+        self.assertIn("The Alliance paid 614 of your debt to the goblin.", f.said.text)
         e.lua.execute('UnitFactionGroup = function() return "Neutral", "Neutral" end')
         B.relief = 20
-        self.assertEqual(B.ReliefSaid(), "Your friends paid 20 of your debt to the house.")
+        self.assertEqual(B.ReliefSaid(), "Your friends paid 20 of your debt to the goblin.")
         # a record from before the debt was kept was lent one stack
         self.assertEqual(P.HouseDebt(e.lua.eval("{ chips = 140, hands = 6, won = 4, most = 160 }")), 860)
         self.assertEqual(P.HouseDebt(e.lua.eval("{ chips = 3000 }")), 0)
@@ -45241,11 +45241,11 @@ class SoloTableGames(unittest.TestCase):
         self.assertTrue(B.CanSplit())
         self.assertIn("Split: 50 more", plain(f.hint.text))
         self.assertIsNotNone(e.mock.overrides.PADRSHOULDER)                        # RB is the table's while it splits
-        self.assertEqual(f.coach.text.split("\n")[-1], "The book says: split.")    # a pair of 8s against a 6
+        self.assertEqual(f.coach.text.split("\n")[-1], "The old hands say: split.")    # a pair of 8s against a 6
         self.assertTrue(self.press(e, W, "PADRSHOULDER"))
         h = B.hand
         self.assertEqual((B.Chips(), h.bet, h.turn, len(list(h.hands.values()))), (900, 100, 1, 2))
-        self.assertEqual(f.bet.text, "Your bet: 100")
+        self.assertEqual(f.bet.text, "Your toss-in: 100")
         self.assertEqual((cards(W.you), cards(W.you2)), (["8h", "3g"], ["8s", "Ka"]))   # a second card to each
         self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("You: 11", "You: 18"))
         self.assertTrue(f.youName.text.startswith(U.GOLD))                         # the one you play, in gold
@@ -45268,7 +45268,7 @@ class SoloTableGames(unittest.TestCase):
         self.ended(e, B)                                                           # the house: 16, a 9: it busts
         self.assertEqual([(x.result, x.paid) for x in h.hands.values()], [("bust", 0), ("houseBust", 100)])
         self.assertEqual((h.result, h.bet, h.paid, B.Chips(), B.Bank()), ("split", 100, 100, 1000, 1000))
-        self.assertEqual(f.said.text.split("\n")[0], "Even: your bets come back.")
+        self.assertEqual(f.said.text.split("\n")[0], "Even: your toss-ins come back.")
         self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("26: Bust", "18: Wins"))
         m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
         self.assertEqual((m.hands, m.won), (1, 0))
@@ -45290,7 +45290,7 @@ class SoloTableGames(unittest.TestCase):
         self.ended(e, B)                                                           # the house: 16, a 9: it busts
         self.assertEqual([(x.result, x.bet, x.paid) for x in h.hands.values()],
                          [("houseBust", 100, 200), ("houseBust", 50, 100)])
-        self.assertEqual(f.said.text.split("\n")[0], "The house busts. You win 150.")
+        self.assertEqual(f.said.text.split("\n")[0], "The goblin busts. You win 150.")
         self.assertEqual((B.Chips(), B.Bank()), (1150, 850))
         # Aces: one card each and no more; a 21 there is a 21, not a blackjack
         self.stack(e, ["Ah", "9a", "As", "7g", "Kh", "5s", "5h"])
@@ -45365,9 +45365,9 @@ class SoloTableGames(unittest.TestCase):
         self.press(e, W, "PAD1")
         h = B.hand
         self.assertEqual((h.phase, h.result, h.paid, h.coinWon, B.Coin()), ("done", "blackjack", 125, True, True))
-        self.assertEqual(f.said.text.split("\n")[0], "Blackjack of one faction! You win 75 and the Lucky Coin.")
+        self.assertEqual(f.said.text.split("\n")[0], "A natural of one faction! You win 75 and the Lucky Coin.")
         e.update(1, 0.1)
-        self.assertEqual(f.chips.text, "1075 chips, and the Lucky Coin")
+        self.assertEqual(f.chips.text, "1075 tokens, and the Lucky Coin")
         self.assertIn("the Lucky Coin", B.Describe())
         # it takes back the card that busts you, and another comes
         self.stack(e, ["Th", "9a", "6g", "8s", "Kh", "4a", "2h", "5s"])
@@ -45377,17 +45377,17 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual([c.card for c in W.you.values() if c.card], ["Th", "6g", "4a"])
         self.assertEqual(f.said.text, "The Lucky Coin took a card back.")
         self.assertEqual(f.banner.text, "The Lucky Coin!")
-        self.assertEqual(f.chips.text, "1025 chips")
+        self.assertEqual(f.chips.text, "1025 tokens")
         self.press(e, W, "PAD3")
         self.ended(e, B)                                                           # the house: 17, 19, and over
-        self.assertEqual(f.said.text.split("\n")[0], "The Lucky Coin took a card back. The house busts. You win 50.")
+        self.assertEqual(f.said.text.split("\n")[0], "The Lucky Coin took a card back. The goblin busts. You win 50.")
         # a coin held already: a blackjack of one faction pays 2 to 1
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.coin = true")
         self.stack(e, ["As", "9a", "Ks", "7g"])
         self.press(e, W, "PAD1")
         h = B.hand
         self.assertEqual((h.result, h.paid, h.coinWon, B.Coin()), ("lucky", 150, None, True))
-        self.assertEqual(f.said.text.split("\n")[0], "Blackjack of one faction pays 2 to 1! You win 100.")
+        self.assertEqual(f.said.text.split("\n")[0], "A natural of one faction pays 2 to 1! You win 100.")
         # the card that comes may bust you still
         self.stack(e, ["Th", "9a", "6g", "8s", "Kh", "Qa"])
         self.press(e, W, "PAD1"); self.press(e, W, "PAD1")
@@ -45482,7 +45482,7 @@ class SoloTableGames(unittest.TestCase):
             said.GetStringHeight = function(self) local _, _, _, tall = Lay.textSize(self); return tall end"""
                       % os.path.join(HERE, "layout.lua").replace("\\", "/"))
         W.Refresh(W)
-        self.assertIn("The Lucky Coin: a blackjack of one faction earns it", f.said.text)
+        self.assertIn("The Lucky Coin: a natural of one faction earns it", f.said.text)
         self.assertLessEqual(f.said.GetStringHeight(f.said), W.ROOM)               # the house rules end above your cards
         self.press(e, W, "PAD1")
         wide = lambda text, size: len(plain(text)) * size * 0.55 * 1.5
@@ -45541,8 +45541,8 @@ class SoloTableGames(unittest.TestCase):
         B.shuffled = True                                                          # a fresh shoe: a third thing to say
         W.Refresh(W)
         first, second = f.coach.text.split("\n")
-        self.assertTrue(first.startswith("A fresh shoe: the count starts again at 0.  The count: "))
-        self.assertEqual(second, "The book says: double.")
+        self.assertTrue(first.startswith("A fresh sack: the tally starts again at 0.  The tally: "))
+        self.assertEqual(second, "The old hands say: double.")
         self.assertEqual(f.coach.fontK, 1)
         e.lua.execute("""local Lay = dofile('%s')                  -- (its height, as the layout tests guess it)
             local coach = ControllerCamHUD.ns.BlackjackWindow.frame.coach
@@ -45601,9 +45601,9 @@ class SoloTableGames(unittest.TestCase):
         self.ended(e, B)                                           # the house busts: its bank is broken, you hold 3000
         self.assertEqual(B.Over(), "won")
         lines = plain(said.text).split("\n")
-        self.assertEqual(lines, ["The house busts. You win 50.", "Achievement: Lucky Hand",
-                                 "Achievement: Broke the House", "Achievement: High Roller",
-                                 "You broke the house! The match is yours."])
+        self.assertEqual(lines, ["The goblin busts. You win 50.", "Achievement: Lucky Hand",
+                                 "Achievement: Emptied the Purse", "Achievement: High Roller",
+                                 "You emptied the goblin's purse! The match is yours."])
         self.assertEqual(said.fontK, 0.9)                          # five lines: written a little smaller,
         self.assertLessEqual(tall(), W.ROOM)                       # and above your cards
         W.ROOM = 80                                                # less room: smaller again
@@ -45629,7 +45629,7 @@ class SoloTableGames(unittest.TestCase):
         self.press(e, W, "PAD3")
         self.ended(e, B)
         self.assertTrue(f.banner.shown)
-        self.assertEqual(f.said.text, "The house busts. You win 50.")
+        self.assertEqual(f.said.text, "The goblin busts. You win 50.")
         self.assertEqual(f.said.alpha, 0)                          # the banner says it first
         e.update(U.BANNER_IN + U.BANNER_HOLD - 0.3, 0.1)
         self.assertEqual(f.said.alpha, 0)
@@ -45654,7 +45654,7 @@ class SoloTableGames(unittest.TestCase):
         e, B, W = self.blackjack(["Th", "6a", "7g", "Ts", "9h"])
         f = W.frame
         self.press(e, W, "PAD1")
-        self.assertEqual(f.chips.text, "950 chips")                # your bet: at once
+        self.assertEqual(f.chips.text, "950 tokens")                # your bet: at once
         self.press(e, W, "PAD3")
         self.ended(e, B)                                           # the house busts and pays 50 out of its bank
         self.assertEqual((B.Chips(), B.Bank()), (1050, 950))
@@ -45663,19 +45663,19 @@ class SoloTableGames(unittest.TestCase):
         e.update(W.COUNT / 2, 0.05)
         self.assertTrue(950 < number(f.chips.text) < 1050, f.chips.text)
         e.update(W.COUNT, 0.05)
-        self.assertEqual((f.chips.text, f.bank.text), ("1050 chips", "The house's bank: 950"))
+        self.assertEqual((f.chips.text, f.bank.text), ("1050 tokens", "The goblin's purse: 950"))
         self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
         self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
         self.ended(e, B)
         self.assertLess(number(f.chips.text), 1100)
         self.press(e, W, "PAD2")                                   # B: the window closed while it counts
         e.cmd("blackjack")
-        self.assertEqual((f.chips.text, f.bank.text), ("1100 chips", "The house's bank: 900"))
+        self.assertEqual((f.chips.text, f.bank.text), ("1100 tokens", "The goblin's purse: 900"))
         e.db.reduceMotion = True                                   # Reduce animations: nothing counts
         self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])
         self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
         self.ended(e, B)
-        self.assertEqual((f.chips.text, f.bank.text), ("1150 chips", "The house's bank: 850"))
+        self.assertEqual((f.chips.text, f.bank.text), ("1150 tokens", "The goblin's purse: 850"))
         self.assertEqual(e.errors(), [])
 
     def test_blackjack_a_bust_knocks_your_total_and_a_blackjack_lands_it(self):
@@ -45722,7 +45722,7 @@ class SoloTableGames(unittest.TestCase):
         self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
         self.ended(e, B)
         self.assertEqual(B.Over(), "won")
-        self.assertEqual(plain(W.frame.banner.text), "Achievement: Broke the House")
+        self.assertEqual(plain(W.frame.banner.text), "Achievement: Emptied the Purse")
         anims = {a.kind: a for a in ring.groups[1].anims.values()}
         self.assertEqual((ring.groups[1].plays, anims["Scale"]["from"], anims["Scale"].to, anims["Alpha"]["from"]),
                          (1, W.CHEER[1], W.CHEER[2], W.CHEER[4]))
@@ -45756,7 +45756,7 @@ class PartyBlackjack(unittest.TestCase):
         party.run(2)
         for name in names[1:]:
             e = party[name]
-            self.assertIn("%s opened a Blackjack table" % names[0], "\n".join(e.mock.printed.values()))
+            self.assertIn("%s opened a Goblin's Twenty-Two table" % names[0], "\n".join(e.mock.printed.values()))
             self.assertIn("Sit down", self.hint(e))
             self.press(e, "PAD3")                                             # X: sit down
             party.run(2)
@@ -45781,7 +45781,7 @@ class PartyBlackjack(unittest.TestCase):
 
     def everyone_bets(self, party, bet_keys=()):
         for n in party.names:
-            self.assertIn("Bet 50", self.hint(party[n]))
+            self.assertIn("Toss in 50", self.hint(party[n]))
             self.press(party[n], "PAD1")
             party.run(1)
 
@@ -45821,11 +45821,11 @@ class PartyBlackjack(unittest.TestCase):
             self.assertEqual([s.result for s in v.seats.values()], ["lose", "lose", "lose"])
             self.assertEqual(v.bank, 3000 + 50 + 50 + 100)
         self.assertEqual(zed.ns.Blackjack.Chips(), 900)
-        self.assertIn("The house wins. You lose 100.", zed.ns.BlackjackWindow.frame.said.text)
+        self.assertIn("The goblin wins. You lose 100.", zed.ns.BlackjackWindow.frame.said.text)
         party.run(remy.ns.BlackjackParty.NEXT + 1)
         for n in party.names:
             self.assertEqual(self.view(party[n]).phase, "bet")                # the next hand's bets
-            self.assertIn("Bet 50", self.hint(party[n]))
+            self.assertIn("Toss in 50", self.hint(party[n]))
         for n in party.names:
             self.assertEqual(party[n].errors(), [])
 
@@ -45890,8 +45890,8 @@ class PartyBlackjack(unittest.TestCase):
         v = self.view(kel)
         self.assertEqual(v.phase, "over")
         self.assertEqual(v.bank, 0)
-        self.assertIn("You broke the house! The match is yours.", kel.ns.BlackjackWindow.frame.said.text)
-        self.assertIn("Kel holds more chips than you", remy.ns.BlackjackWindow.frame.said.text)
+        self.assertIn("You emptied the goblin's purse! The match is yours.", kel.ns.BlackjackWindow.frame.said.text)
+        self.assertIn("Kel holds more tokens than you", remy.ns.BlackjackWindow.frame.said.text)
         self.assertEqual(plain(remy.ns.BlackjackWindow.frame.banner.text), "Kel wins the match")
         self.assertIn("A new match", self.hint(remy))                         # the host starts the next
         self.assertNotIn("A new match", self.hint(kel))
@@ -45909,7 +45909,7 @@ class PartyBlackjack(unittest.TestCase):
         self.press(kel, "PAD3"); party.run(2)
         self.assertFalse(kel.ns.BlackjackParty.Active())
         self.assertEqual(list(remy.ns.Table.at.seats.values()), ["Remy"])
-        self.assertIn("Deal: bet", self.hint(kel))                            # alone again
+        self.assertIn("Deal: toss-in", self.hint(kel))                            # alone again
         self.assertTrue(kel.same(kel.ns.Blackjack.Mine(), kel.lua.eval("ControllerCamHUD.ns.db.blackjack")))   # (your own)
         self.press(remy, "PAD3"); party.run(2)                                # the host leaves: the table closes
         self.assertFalse(remy.ns.BlackjackParty.Active())
@@ -46058,12 +46058,12 @@ class TableLook(unittest.TestCase):
         self.assertIn(856, played())
         self.assertRegex(F.bid.text, r"^7 x ")
         self.assertEqual(F.who.text, "Your bid")
-        e.update(D.Bot.WAIT + 0.1, 0.05)                                      # the goblin: "Liar!"
+        e.update(D.Bot.WAIT + 0.1, 0.05)                                      # the goblin: "Fibber!"
         self.assertEqual(D.view.phase, "show")
         self.assertIn(3175, played())
         goblin = W.seats[1].name.text
-        self.assertEqual(F.who.text, "%s calls %s a liar" % (goblin, me))
-        self.assertEqual(plain(W.seats[1].said.text), "Liar!")
+        self.assertEqual(F.who.text, "%s calls %s a fibber" % (goblin, me))
+        self.assertEqual(plain(W.seats[1].said.text), "Fibber!")
         self.assertFalse(F.banner.shown)                                      # not yet: first the cups
         e.update(0.2, 0.05)
         self.assertFalse(cups[0].lifted)                                      # one cup after another
@@ -46084,8 +46084,8 @@ class TableLook(unittest.TestCase):
         self.assertEqual(lit(W.dice), [True, True, True, True, False])
         self.assertEqual(lit(W.seats[1].dice), [False, False, True, False, False])
         self.assertEqual(lit(W.seats[2].dice), [True, False, False, False, False])
-        self.assertRegex(plain(F.status.text), r"^6 x .* under the cups: a lie\. %s loses a die\.$" % me)
-        self.assertEqual(F.banner.text, "You lose a die")
+        self.assertRegex(plain(F.status.text), r"^6 x .* under the cups: a fib\. %s loses a bone\.$" % me)
+        self.assertEqual(F.banner.text, "You lose a bone")
         self.assertTrue(F.banner.shown)
         self.assertIn(846, played())
         self.assertTrue(W.dice[5].lost)                                       # your last die: reddens and leaves
@@ -46111,7 +46111,7 @@ class TableLook(unittest.TestCase):
         self.assertFalse(W.seats[1].cup.shown)
         self.assertEqual([d.pips for d in W.seats[1].dice.values()], [2, 3, 5, 6, 6])
         self.assertIn("under the cups: the bid stands.", plain(W.frame.status.text))
-        self.assertEqual(W.frame.banner.text, "%s loses a die" % W.seats[1].name.text)
+        self.assertEqual(W.frame.banner.text, "%s loses a bone" % W.seats[1].name.text)
         self.assertEqual(e.errors(), [])
 
     def test_the_dice_table_keeps_its_parts_apart_at_a_tvs_size_with_large_text(self):
@@ -46203,7 +46203,7 @@ class TableLook(unittest.TestCase):
             e.update(4 * D.Bot.WAIT + 1, 0.1)                                 # round the table, back to you
             self.assertTrue(D.MyTurn(), where)
             check(("who", "bid", "status", "mine", "pick", "how", "chips"))
-            self.assertTrue(W.Pad(W, "PAD3"))                                 # X: "Liar!"
+            self.assertTrue(W.Pad(W, "PAD3"))                                 # X: "Fibber!"
             e.update(8, 0.1)
             self.assertEqual(D.view.phase, "show", where)
             self.assertTrue(all(not W.seats[i].cup.shown for i in range(1, 5)), where)
@@ -47533,6 +47533,74 @@ class CardDuel(unittest.TestCase):
         W.Clock(W)
         self.assertRegex(F.turn.text, r"\|cffff6659\d+ s\|r$")                 # the last seconds: in red,
         self.assertEqual(len(list(e.g.PLAYED.values())), 1)                   # with the turn's sound, once
+        self.assertEqual(e.errors(), [])
+
+    def test_a_model_framed_too_small_or_too_tall_is_made_your_size_in_its_frame(self):
+        """The game frames each model by its own camera: a stand-in that is little more than a hand and a face, or a
+        dryad whose head is lost, stands out of scale beside you. The game says how tall each is through a hidden
+        ModelScene actor; the opponent is then scaled until its head stands as far over its camera's aim as yours
+        does, you as the measure, and kept so when the game reloads the model. Within a little of your size, or
+        with no height said, it stands as the game frames it."""
+        def setup(e):
+            e.lua.execute("""
+                HEIGHT = { player = 2.0, [8] = 1.0 }          -- you; the stand-in, half your height
+                local create = CreateFrame
+                function CreateFrame(kind, ...)
+                    local f = create(kind, ...)
+                    if kind == "PlayerModel" then
+                        f.SetUnit = function(self, unit) self.file = 7 end
+                        f.SetCreature = function(self, npc) self.file = 8 end
+                        f.ClearModel = function(self) self.file = nil end
+                        f.GetModelFileID = function(self) return self.file end
+                        f.HasAnimation = function() return true end
+                        f.SetAnimation = function() end
+                        f.GetCameraPosition = function() return 4.5, 0, 1.2 end
+                        f.GetCameraTarget = function() return 0, 0, 1.2 end
+                        f.SetModelScale = function(self, k) self.k = k end
+                    elseif kind == "ModelScene" then
+                        f.CreateActor = function()
+                            local a = {}
+                            function a.SetAlpha() end
+                            function a.SetModelByUnit(self, unit) self.h = HEIGHT[unit]; return true end
+                            function a.SetModelByFileID(self, id) self.h = HEIGHT[id]; return true end
+                            function a.GetActiveBoundingBox(self)
+                                if not self.h then return nil end
+                                return { x = 0, y = 0, z = 0 }, { x = 0, y = 0, z = self.h }
+                            end
+                            return a
+                        end
+                    end
+                    return f
+                end""")
+        e = self.battle(setup=setup)
+        W, Fi, lua = e.ns.DuelWindow, e.ns.DuelFighters, e.lua
+        mine, them = W.mine.fighter, W.them.fighter
+        e.update(1, 0.1)
+        self.assertAlmostEqual(mine.top, 2.0)
+        self.assertAlmostEqual(them.top, 1.0)
+        self.assertEqual(mine.scale, 1)                                       # you as the game has you
+        self.assertEqual(mine.model.k, 1)
+        want = ((2.0 - 1.2) / 4.5 * 4.5 + 1.2) / 1.0                          # its head as far over its camera's
+        self.assertAlmostEqual(them.scale, want, places=3)                    # aim as yours: twice as large
+        self.assertAlmostEqual(them.model.k, want, places=3)
+        them.model.scripts.OnModelLoaded()                                    # a reload keeps it so
+        self.assertAlmostEqual(them.model.k, want, places=3)
+        self.assertIn("1.0 high, scaled to 2.00", e.ns.Duel.Describe())
+
+        def again(height):
+            lua.execute("HEIGHT[8] = %s" % height)
+            them.top, them.scale, them.gauge = None, None, None
+            e.update(1, 0.1)
+        again(5.0)                                                            # a dryad: shrunk, no less than
+        self.assertAlmostEqual(them.scale, Fi.FIT_MIN, places=3)              # the least
+        again(3.0)
+        self.assertAlmostEqual(them.scale, 2.0 / 3.0, places=3)
+        again(2.0)                                                            # your height: as the game has it
+        self.assertEqual(them.scale, 1)
+        lua.execute("HEIGHT[8] = nil")                                        # no height said: as the game has it
+        them.top, them.scale, them.gauge = None, None, None
+        e.update(Fi.FIT_WAIT + 1, 0.5)
+        self.assertEqual(them.scale, 1)
         self.assertEqual(e.errors(), [])
 
     def test_the_fighters_are_the_games_own_models_and_act_the_match_out(self):

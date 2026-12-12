@@ -76,7 +76,7 @@ local MODULES = {
       commands = { "dungeonmenu" } },
     { addon = "ControllerCam_HUD_Talk", switches = { "questTalk" } },
     { addon = "ControllerCam_HUD_Cards", switches = { "cardTable" }, keys = { blackjackCoach = true },
-      commands = { "poker", "blackjack", "bjcoach", "dice", "liarsdice", "tinderbox", "duel" },
+      commands = { "squabble", "twentytwo", "bones", "poker", "blackjack", "bjcoach", "dice", "liarsdice", "tinderbox", "duel" },
       bindings = { "ControllerCamHUD_Poker", "ControllerCamHUD_Blackjack", "ControllerCamHUD_LiarsDice", "ControllerCamHUD_Duel" } },
 }
 
@@ -315,13 +315,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
-    tip = "poker (Texas Hold'em), Blackjack and Tinderbox, for chips, never gold: /cchud poker, /cchud blackjack and /cchud tinderbox (or their key bindings). Play poker against NPC players, Blackjack against a goblin house and Tinderbox against the Target Dummy, alone; or open a poker or Tinderbox table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
+    tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({
     key = "cardSound", kind = "boolean", default = true, command = "cardsound", section = "Quests, chat and map",
     label = "Card games: sounds",
-    tip = "the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as chips go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those",
+    tip = "the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those",
 })
 
 ns.RegisterSetting({
