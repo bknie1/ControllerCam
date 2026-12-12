@@ -1461,12 +1461,63 @@ The goblin wins the match
 You lose %d
 A tie
 open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Your tokens alone are kept
+Your turn at the Fibber's Bones table.
+The bones of round %d do not match the table's sealed numbers: the host's HUD changed them.
+%s opened a Fibber's Bones table for your party. Open Fibber's Bones (/cchud bones) to sit down.
+Out of tokens: the table gives you a new stack of %d.
+Play against one goblin
+Play against %d goblins
+Leave: press again
 Bid %s
 Fibber!
+Spot on
+Roll
+Next round
 Fibber's Bones
+%s under the cups: the bid stands. %s loses a bone.
+%s under the cups: a fib. %s loses a bone.
+%s under the cups: spot on. Everyone else loses a bone.
+%s under the cups: not spot on. %s loses a bone.
+round %d
+Against goblins
 %s's table
+Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Left and right choose how many goblins play. Join a party to play with your friends.
+Everyone sitting down plays. A rolls the first round.
+Waiting for %s to roll.
+Rolling with every seat's sealed number.
 Your bid
+%s bids
+Bid higher, or call it. Ones are wild.
+Open the bidding: how many bones of a face lie under all the cups? Ones are wild.
+%s opens the bidding.
+%s calls %s a fibber
+%s calls it spot on
+Under the cups: %s
+%s wins the game and the stash of %d tokens.
+Plays the next game
+Loses a bone
+Your bones
+You play the next game
+You are out
+Watching
+Your bid: %s
+No higher bid on %s
+Up and down: how many. Left and right: the face.
+Round %d: the bones matched the sealed numbers
+Round %d: the bones did not match the sealed numbers
 How many
+Face
+Fewer
+Higher face
+Lower face
+How many goblins
+More goblins
+Fewer goblins
+You lose a bone
+Everyone else loses a bone
+%s loses a bone
+%s wins the game
+open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party; each player sits down with a press
 Strike
 Guard
 Wolf Pack

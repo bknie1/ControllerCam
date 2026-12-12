@@ -1425,7 +1425,7 @@ Os veteranos dizem: %s.
 Sobraram muitos dez e ases: naturais e boas dobras vêm com mais frequência. Hora de entrar com mais.
 Sobraram muitas cartas baixas: o goblin estoura menos. Hora de entrar com pouco.
 Mais ou menos equilibrado: uma entrada normal.
-Natural!
+De primeira!
 Ganha
 Empate
 Perde
@@ -1461,12 +1461,63 @@ O goblin vence a partida
 Você perde %d
 Um empate
 abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só ficam guardadas as fichinhas de quando você joga sozinho
+Sua vez na mesa de Ossos do Mentiroso.
+Os ossos da rodada %d não batem com os números lacrados da mesa: o HUD do anfitrião os mudou.
+%s abriu uma mesa de Ossos do Mentiroso para o seu grupo. Abra Ossos do Mentiroso (/cchud bones) para se sentar.
+Sem fichinhas: a mesa dá a você uma nova pilha de %d.
+Jogar contra um goblin
+Jogar contra %d goblins
+Sair: aperte de novo
 Lance de %s
 Mentiroso!
+Na mosca
+Rolar
+Próxima rodada
 Ossos do Mentiroso
+%s sob os copos: o lance vale. %s perde um osso.
+%s sob os copos: uma lorota. %s perde um osso.
+%s sob os copos: na mosca. Todos os outros perdem um osso.
+%s sob os copos: não foi na mosca. %s perde um osso.
+rodada %d
+Contra goblins
 Mesa de %s
+Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Esquerda e direita escolhem quantos goblins jogam. Entre em um grupo para jogar com seus amigos.
+Todos que se sentam jogam. A rola a primeira rodada.
+Esperando %s rolar.
+Rolando com o número lacrado de cada lugar.
 Seu lance
+Lance de %s
+Dê um lance maior, ou conteste. Os uns são curingas.
+Abra os lances: quantos ossos de um mesmo valor há sob todos os copos? Os uns são curingas.
+%s abre os lances.
+%s chama %s de mentiroso
+%s diz: na mosca
+Sob os copos: %s
+%s vence o jogo e o bolo de %d fichinhas.
+Joga o próximo jogo
+Perde um osso
+Seus ossos
+Você joga o próximo jogo
+Você está fora
+Assistindo
+Seu lance: %s
+Nenhum lance maior em %s
+Cima e baixo: quantos. Esquerda e direita: o valor.
+Rodada %d: os ossos bateram com os números lacrados
+Rodada %d: os ossos não bateram com os números lacrados
 Quantas
+Valor
+Menos
+Valor mais alto
+Valor mais baixo
+Quantos goblins
+Mais goblins
+Menos goblins
+Você perde um osso
+Todos os outros perdem um osso
+%s perde um osso
+%s vence o jogo
+abre ou fecha Ossos do Mentiroso, por fichinhas (nunca ouro): todos rolam cinco ossos sob um copo e dão lances sobre todos juntos, os uns são curingas, e um lance pode ser chamado de lorota. Jogue contra 1 a 4 goblins, ou abra uma mesa para o seu grupo; cada jogador se senta com um toque
 Golpe
 Guarda
 Matilha de lobos

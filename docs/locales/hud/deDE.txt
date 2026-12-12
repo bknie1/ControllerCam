@@ -1461,12 +1461,63 @@ Der Goblin gewinnt die Partie
 Du verlierst %d
 Ein Remis
 Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken allein bleiben erhalten
+Du bist am Flunkerknochen-Tisch an der Reihe.
+Die Knochen von Runde %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gastgebers hat sie verändert.
+%s hat einen Flunkerknochen-Tisch für deine Gruppe eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.
+Keine Marken mehr: Der Tisch gibt dir einen neuen Stapel von %d.
+Gegen einen Goblin spielen
+Gegen %d Goblins spielen
+Verlassen: erneut drücken
 %s bieten
 Gelogen!
+Punktgenau
+Werfen
+Nächste Runde
 Flunkerknochen
+%s unter den Bechern: Das Gebot hält. %s verliert einen Knochen.
+%s unter den Bechern: geflunkert. %s verliert einen Knochen.
+%s unter den Bechern: punktgenau. Alle anderen verlieren einen Knochen.
+%s unter den Bechern: nicht punktgenau. %s verliert einen Knochen.
+Runde %d
+Gegen Goblins
 Tisch von %s
+Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Links und rechts wählen, wie viele Goblins mitspielen. Tritt einer Gruppe bei, um mit deinen Freunden zu spielen.
+Wer sitzt, spielt mit. A wirft die erste Runde.
+Warte darauf, dass %s wirft.
+Geworfen wird mit der versiegelten Zahl jedes Platzes.
 Dein Gebot
+%s bietet
+Biete höher oder zweifle es an. Einsen sind Joker.
+Eröffne das Bieten: Wie viele Knochen einer Augenzahl liegen unter allen Bechern? Einsen sind Joker.
+%s eröffnet das Bieten.
+%s nennt %s einen Flunkerer
+%s sagt: punktgenau
+Unter den Bechern: %s
+%s gewinnt das Spiel und den Hort von %d Marken.
+Spielt ab dem nächsten Spiel
+Verliert einen Knochen
+Deine Knochen
+Du spielst ab dem nächsten Spiel
+Du bist raus
+Du schaust zu
+Dein Gebot: %s
+Kein höheres Gebot auf %s
+Hoch und runter: wie viele. Links und rechts: die Augenzahl.
+Runde %d: Die Knochen passten zu den versiegelten Zahlen
+Runde %d: Die Knochen passten nicht zu den versiegelten Zahlen
 Wie viele
+Augenzahl
+Weniger
+Höhere Augenzahl
+Niedrigere Augenzahl
+Wie viele Goblins
+Mehr Goblins
+Weniger Goblins
+Du verlierst einen Knochen
+Alle anderen verlieren einen Knochen
+%s verliert einen Knochen
+%s gewinnt das Spiel
+Flunkerknochen öffnen oder schließen, um Marken (nie Gold): Alle werfen fünf Knochen unter einem Becher und bieten auf alle zusammen, Einsen sind Joker, und ein Gebot kann geflunkert genannt werden. Spiele gegen 1 bis 4 Goblins oder eröffne einen Tisch für deine Gruppe; jeder Spieler setzt sich mit einem Tastendruck
 Schlag
 Abwehr
 Wolfsrudel

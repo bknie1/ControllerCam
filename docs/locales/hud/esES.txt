@@ -1461,12 +1461,63 @@ El goblin gana la partida
 Pierdes %d
 Un empate
 abre o cierra el Veintidós del goblin contra el goblin, por fichas (nunca oro): un goblin reparte y juega para ganarte, y un natural paga 3 a 2. Vacía la bolsa del goblin para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador te enseña a llevar la cuenta. Solo se guardan tus fichas de cuando juegas solo
+Te toca en la mesa de los Huesos del embustero.
+Los huesos de la ronda %d no coinciden con los números sellados de la mesa: el HUD del anfitrión los cambió.
+%s ha abierto una mesa de los Huesos del embustero para tu grupo. Abre los Huesos del embustero (/cchud bones) para sentarte.
+Sin fichas: la mesa te da un montón nuevo de %d.
+Jugar contra un goblin
+Jugar contra %d goblins
+Dejar: pulsa otra vez
 Pujar %s
 ¡Mentira!
+Clavado
+Tirar
+Siguiente ronda
 Huesos del embustero
+%s bajo los cubiletes: la puja se mantiene. %s pierde un hueso.
+%s bajo los cubiletes: un embuste. %s pierde un hueso.
+%s bajo los cubiletes: clavado. Todos los demás pierden un hueso.
+%s bajo los cubiletes: no está clavado. %s pierde un hueso.
+ronda %d
+Contra goblins
 Mesa de %s
+Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Izquierda y derecha eligen cuántos goblins juegan. Únete a un grupo para jugar con tus amigos.
+Juegan todos los que se sientan. A tira la primera ronda.
+Esperando a que %s tire.
+Tirando con el número sellado de cada asiento.
 Tu puja
+%s puja
+Puja más alto, o ponlo en duda. Los unos son comodines.
+Abre la puja: ¿cuántos huesos de una cara hay bajo todos los cubiletes? Los unos son comodines.
+%s abre la puja.
+%s llama embustero a %s
+%s dice que está clavado
+Bajo los cubiletes: %s
+%s gana la partida y el botín de %d fichas.
+Juega la próxima partida
+Pierde un hueso
+Tus huesos
+Juegas la próxima partida
+Estás fuera
+Mirando
+Tu puja: %s
+No hay puja más alta con %s
+Arriba y abajo: cuántos. Izquierda y derecha: la cara.
+Ronda %d: los huesos coincidieron con los números sellados
+Ronda %d: los huesos no coincidieron con los números sellados
 Cuántas
+Cara
+Menos
+Cara más alta
+Cara más baja
+Cuántos goblins
+Más goblins
+Menos goblins
+Pierdes un hueso
+Todos los demás pierden un hueso
+%s pierde un hueso
+%s gana la partida
+abre o cierra los Huesos del embustero, por fichas (nunca oro): todos tiran cinco huesos bajo un cubilete y pujan por todos juntos, los unos son comodines, y se puede decir que una puja es un embuste. Juega contra 1 a 4 goblins, o abre una mesa para tu grupo; cada jugador se sienta con una pulsación
 Golpe
 Guardia
 Manada de lobos
