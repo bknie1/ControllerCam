@@ -1459,12 +1459,63 @@ Le gobelin gagne la partie
 Tu perds %d
 Une égalité
 ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons en solo sont conservés
+C'est ton tour à la table des Osselets du menteur.
+Les osselets de la manche %d ne correspondent pas aux nombres scellés de la table : le HUD de l'hôte les a changés.
+%s a ouvert une table des Osselets du menteur pour ton groupe. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.
+Plus de jetons : la table te donne une nouvelle pile de %d.
+Jouer contre un gobelin
+Jouer contre %d gobelins
+Quitter : appuie encore
 Enchérir %s
 Menteur !
+Pile poil
+Lancer
+Manche suivante
 Osselets du menteur
+%s sous les gobelets : l'offre tient. %s perd un osselet.
+%s sous les gobelets : un bobard. %s perd un osselet.
+%s sous les gobelets : pile poil. Tous les autres perdent un osselet.
+%s sous les gobelets : pas pile poil. %s perd un osselet.
+manche %d
+Contre des gobelins
 Table de %s
+Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Gauche et droite choisissent combien de gobelins jouent. Rejoins un groupe pour jouer avec tes amis.
+Tous ceux qui sont assis jouent. A lance la première manche.
+En attente que %s lance.
+Lancer avec le nombre scellé de chaque place.
 Votre offre
+Offre de %s
+Offre plus haut, ou conteste. Les as sont des jokers.
+Ouvre les offres : combien d'osselets d'une même valeur y a-t-il sous tous les gobelets ? Les as sont des jokers.
+%s ouvre les offres.
+%s traite %s de menteur
+%s dit : pile poil
+Sous les gobelets : %s
+%s gagne la partie et le magot de %d jetons.
+Joue à la prochaine partie
+Perd un osselet
+Tes osselets
+Tu joues à la prochaine partie
+Tu es éliminé
+Tu regardes
+Ton offre : %s
+Pas d'offre plus haute sur %s
+Haut et bas : combien. Gauche et droite : la valeur.
+Manche %d : les osselets correspondaient aux nombres scellés
+Manche %d : les osselets ne correspondaient pas aux nombres scellés
 Combien
+Valeur
+Moins
+Valeur plus haute
+Valeur plus basse
+Combien de gobelins
+Plus de gobelins
+Moins de gobelins
+Tu perds un osselet
+Tous les autres perdent un osselet
+%s perd un osselet
+%s gagne la partie
+ouvre ou ferme les Osselets du menteur, pour des jetons (jamais d'or) : chacun lance cinq osselets sous un gobelet et fait des offres sur tous à la fois, les as sont des jokers, et une offre peut être traitée de bobard. Joue contre 1 à 4 gobelins, ou ouvre une table pour ton groupe ; chaque joueur s'assoit d'une pression
 Frappe
 Garde
 Meute de loups

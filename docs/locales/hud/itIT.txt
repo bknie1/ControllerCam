@@ -1459,12 +1459,63 @@ Il goblin vince la partita
 Perdi %d
 Pareggio
 apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Restano solo i gettoni di quando giochi da solo
+Tocca a te al tavolo di Ossi del Bugiardo.
+Gli ossi del giro %d non corrispondono ai numeri sigillati del tavolo: l'HUD di chi ospita li ha cambiati.
+%s ha aperto un tavolo di Ossi del Bugiardo per il tuo gruppo. Apri Ossi del Bugiardo (/cchud bones) per sederti.
+Senza gettoni: il tavolo ti dà una nuova pila di %d.
+Gioca contro un goblin
+Gioca contro %d goblin
+Lascia: premi di nuovo
 Offri %s
 Bugiardo!
+In pieno
+Tira
+Prossimo giro
 Ossi del Bugiardo
+%s sotto i bicchieri: l'offerta regge. %s perde un osso.
+%s sotto i bicchieri: una frottola. %s perde un osso.
+%s sotto i bicchieri: in pieno. Tutti gli altri perdono un osso.
+%s sotto i bicchieri: non in pieno. %s perde un osso.
+giro %d
+Contro i goblin
 Tavolo di %s
+Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Sinistra e destra scelgono quanti goblin giocano. Unisciti a un gruppo per giocare con i tuoi amici.
+Gioca chiunque sia seduto. A tira il primo giro.
+In attesa che %s tiri.
+Tiro con il numero sigillato di ogni posto.
 La tua offerta
+Offerta di %s
+Offri di più, o contestala. Gli uno sono jolly.
+Apri le offerte: quanti ossi di una faccia ci sono sotto tutti i bicchieri? Gli uno sono jolly.
+%s apre le offerte.
+%s dà del bugiardo a %s
+%s dice: in pieno
+Sotto i bicchieri: %s
+%s vince la partita e il malloppo di %d gettoni.
+Gioca dalla prossima partita
+Perde un osso
+I tuoi ossi
+Giochi dalla prossima partita
+Sei fuori
+Stai guardando
+La tua offerta: %s
+Nessuna offerta più alta su %s
+Su e giù: quanti. Sinistra e destra: la faccia.
+Giro %d: gli ossi corrispondevano ai numeri sigillati
+Giro %d: gli ossi non corrispondevano ai numeri sigillati
 Quante
+Faccia
+Meno
+Faccia più alta
+Faccia più bassa
+Quanti goblin
+Più goblin
+Meno goblin
+Perdi un osso
+Tutti gli altri perdono un osso
+%s perde un osso
+%s vince la partita
+apri o chiudi Ossi del Bugiardo, per gettoni (mai oro): tutti tirano cinque ossi sotto un bicchiere e fanno offerte su tutti insieme, gli uno sono jolly, e un'offerta può essere chiamata frottola. Gioca contro 1-4 goblin, o apri un tavolo per il tuo gruppo; ogni giocatore si siede con una pressione
 Colpo
 Guardia
 Branco di lupi
