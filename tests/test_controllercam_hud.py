@@ -28376,6 +28376,213 @@ class BagWindow(unittest.TestCase):
         self.assertEqual(len(e.mock.sold), 2)
         self.assertEqual(e.errors(), [])
 
+    # The game putting on what a slot holds: on it goes, what was worn there comes back into that slot. Gear that
+    # binds as it goes on is asked about first (the game's EQUIP_BIND pop-up), and goes on once that is accepted.
+    # The game's bindings as GetBindingAction tells them (overrides included).
+    EQUIP = """function(mock)
+        mock.equipped = {}
+        local function PutOn(bag, slot)
+            local it = mock.bags[bag][slot]
+            local where = ({ INVTYPE_WEAPONMAINHAND = 16, INVTYPE_SHIELD = 17 })[it.loc] or 0
+            local was = mock.worn[where]
+            mock.bags[bag][slot] = was and mock.items[was] or nil
+            mock.worn[where] = it.id
+            it.bound = true
+            mock.equipped[#mock.equipped + 1] = it.id
+        end
+        C_Container.UseContainerItem = function(bag, slot)
+            local it = mock.bags[bag] and mock.bags[bag][slot]
+            if not it then return end
+            if it.boe and not it.bound then
+                mock.asked = { bag, slot }
+                StaticPopup1:Show()
+                return
+            end
+            PutOn(bag, slot)
+        end
+        mock.acceptBind = function()
+            StaticPopup1:Hide()
+            PutOn(mock.asked[1], mock.asked[2])
+            mock.asked = nil
+        end
+        function GetBindingAction(key, override)
+            return (override and mock.overrides[key]) or ""
+        end
+    end"""
+
+    def equip_env(self, boe=False):
+        e = self.env(self.SECURE + 'StaticPopup1 = CreateFrame("Frame", "StaticPopup1", UIParent); StaticPopup1:Hide()')
+        put, T = e.mock.put, e.lua.table
+        put(0, 5, T(id=701, name="Heavy Mace", quality=2, price=900, loc="INVTYPE_WEAPONMAINHAND", boe=boe,
+                    **{"class": 2}))
+        put(0, 6, T(id=702, name="Kite Shield", quality=2, price=900, loc="INVTYPE_SHIELD", sub=6, **{"class": 4}))
+        e.lua.eval(self.EQUIP)(e.mock)
+        return e
+
+    def let_go(self, e, key):
+        """A pad button let go: the game sends the release to what the key is bound to by then."""
+        e.mock.keysDown[key] = False
+        what = str(e.mock.overrides[key] or "")
+        if what.startswith("CLICK ControllerCamHUD_BagKey_"):
+            b = e.g[what[6:].split(":")[0]]
+            b.scripts.OnClick(b, "LeftButton", False)
+
+    def game_key(self, e, key):
+        """The game acting on a pad button as it is bound now: the button its binding names is clicked, down and
+        up (the secure use runs its macro)."""
+        what = e.mock.overrides[key]
+        self.assertTrue(what and str(what).startswith("CLICK "), "%s is not the window's: %s" % (key, what))
+        name = str(what)[6:].split(":")[0]
+        b = e.g[name]
+        if name == "ControllerCamHUD_BagUse":
+            self.game_press(e, b)
+        elif name.startswith("ControllerCamHUD_BagNav_"):
+            e.g.SECURE_CLICK(b)
+        else:
+            for down in (True, False):
+                b.scripts.OnClick(b, "LeftButton", down)
+        return name
+
+    def game_equips(self, e):
+        """What the game sends as a slot's item goes on: the slot locks, the bags change, it unlocks."""
+        for event in ("ITEM_LOCK_CHANGED", "BAG_UPDATE", "PLAYER_EQUIPMENT_CHANGED", "UNIT_INVENTORY_CHANGED",
+                      "ITEM_LOCK_CHANGED", "CURSOR_CHANGED", "BAG_UPDATE_DELAYED"):
+            e.mock.fire(event)
+        e.update(0.3)
+
+    def choose(self, e, item):
+        B = e.ns.Bags
+        for _ in range(12):
+            if B.list[B.index].id == item:
+                return
+            self.game_key(e, "PADDRIGHT")
+        self.fail("item %d not reached" % item)
+
+    def test_x_puts_on_one_item_after_another_in_one_opening(self):
+        e = self.equip_env()
+        B, use = e.ns.Bags, e.g.ControllerCamHUD_BagUse
+        e.g.ToggleAllBags()
+        e.update(0.2)
+        self.choose(e, 701)
+        self.assertEqual(use.attrs.macrotext, "/use 0 5")
+        self.assertEqual(self.game_key(e, "PAD3"), "ControllerCamHUD_BagUse")   # X: the mace goes on
+        self.game_equips(e)
+        self.choose(e, 702)                                          # then the shield, the window still open
+        self.assertEqual(use.attrs.macrotext, "/use 0 6")
+        self.assertEqual(self.game_key(e, "PAD3"), "ControllerCamHUD_BagUse")
+        self.game_equips(e)
+        self.assertEqual(list(e.mock.equipped.values()), [701, 702])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_menus_equip_puts_on_one_item_after_another_in_one_opening(self):
+        e = self.equip_env()
+        B, use, o = e.ns.Bags, e.g.ControllerCamHUD_BagUse, e.mock.overrides
+        e.g.ToggleAllBags()
+        e.update(0.2)
+        for item, slot in ((701, 5), (702, 6)):
+            self.choose(e, item)
+            self.game_key(e, "PAD4")                                 # Y: the menu, its first row Equip
+            self.assertEqual((B.menu[1].text, B.menu[1].macro), ("Equip", "/use 0 %d" % slot))
+            self.assertEqual(o.PAD1, "CLICK ControllerCamHUD_BagUse:LeftButton")   # A: the row's secure use
+            self.game_key(e, "PAD1")
+            self.game_equips(e)
+            self.assertIsNone(B.menu)                                # the row done: the menu closed
+            self.assertEqual(o.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")
+            self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")
+        self.assertEqual(list(e.mock.equipped.values()), [701, 702])
+        self.assertEqual(e.errors(), [])
+
+    def test_the_games_bags_hiding_under_ours_take_none_of_its_buttons(self):
+        # The game's own bags (open, unseen, under ours) hide and show again as an item goes on: the secure owner of
+        # our bindings hides with them, and its hide snippet must not clear what our own code bound out of a fight
+        e = self.equip_env()
+        B, S, o, use = e.ns.Bags, e.g.ControllerCamHUD_BagSecure, e.mock.overrides, e.g.ControllerCamHUD_BagUse
+        combined = e.g.ContainerFrameCombinedBags
+        e.g.ToggleAllBags()
+        e.update(0.2)
+        self.choose(e, 701)
+        self.game_key(e, "PAD3")
+        combined.Hide(combined)
+        e.g.SECURE_SHOWN(S, False)
+        combined.Show(combined)
+        e.g.SECURE_SHOWN(S, True)
+        self.game_equips(e)
+        self.assertTrue(B.open)
+        self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")             # still the window's
+        self.assertEqual(o.PADDRIGHT, "CLICK ControllerCamHUD_BagNav_PADDRIGHT:LeftButton")
+        self.choose(e, 702)
+        self.assertEqual(use.attrs.macrotext, "/use 0 6")
+        self.game_key(e, "PAD3")
+        self.assertEqual(list(e.mock.equipped.values()), [701, 702])
+        combined.Hide(combined)                                      # closed for good: ours goes, and its buttons
+        e.g.SECURE_SHOWN(S, False)
+        e.update(0.1)
+        self.assertFalse(B.open)
+        self.assertEqual(self.bag_keys(e), [])
+        self.assertEqual(e.errors(), [])
+
+    def test_buttons_taken_away_unseen_are_bound_again(self):
+        e = self.equip_env()
+        B, S, o, use = e.ns.Bags, e.g.ControllerCamHUD_BagSecure, e.mock.overrides, e.g.ControllerCamHUD_BagUse
+        e.g.ToggleAllBags()
+        e.update(0.2)
+        self.choose(e, 701)
+        self.game_key(e, "PAD3")
+        e.g.ClearOverrideBindings(S)                                 # gone, and the window not told
+        self.game_equips(e)
+        self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")             # the window's again
+        self.assertEqual(o.PADDRIGHT, "CLICK ControllerCamHUD_BagNav_PADDRIGHT:LeftButton")
+        self.assertEqual(B.lost, 1)
+        self.choose(e, 702)
+        self.assertEqual(use.attrs.macrotext, "/use 0 6")
+        self.game_key(e, "PAD3")
+        self.assertEqual(list(e.mock.equipped.values()), [701, 702])
+        self.assertEqual(e.errors(), [])
+
+    def test_a_key_another_binding_stands_over_is_not_fought_for(self):
+        e = self.equip_env()
+        e.lua.execute("""
+            local get = GetBindingAction
+            function GetBindingAction(key, o) if key == "PADRSTICK" then return "TOGGLEPINGLISTENER" end return get(key, o) end
+            CLEARS = 0
+            local clear = ClearOverrideBindings
+            function ClearOverrideBindings(...) CLEARS = CLEARS + 1; return clear(...) end
+        """)
+        e.g.ToggleAllBags()
+        e.update(0.3)
+        clears = e.g.CLEARS
+        e.update(1.0)
+        self.assertEqual(e.g.CLEARS, clears)                         # bound once, then left alone
+        self.assertEqual(e.ns.Bags.lost or 0, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_held_to_answer_the_games_bind_question_is_let_go_before_the_window_takes_it_back(self):
+        e = self.equip_env(boe=True)
+        B, o, use, popup = e.ns.Bags, e.mock.overrides, e.g.ControllerCamHUD_BagUse, e.g.StaticPopup1
+        e.g.ToggleAllBags()
+        e.update(0.2)
+        self.choose(e, 701)
+        self.game_key(e, "PAD3")                                     # X: the mace binds as it goes on: asked first
+        self.assertTrue(popup.shown)
+        e.update(0.2)
+        self.assertIsNone(o.PAD1)                                    # the game's question has the buttons
+        self.assertIsNone(o.PAD3)
+        e.mock.keysDown.PAD1 = True                                  # A: accepted as it goes down
+        e.mock.acceptBind()
+        self.game_equips(e)
+        self.assertIsNone(o.PAD1)                                    # still held: its release is not ours
+        self.assertEqual(o.PAD3, "CLICK ControllerCamHUD_BagUse:LeftButton")             # the rest are back
+        self.assertTrue(B.bindLater)
+        self.let_go(e, "PAD1")
+        e.update(0.1)
+        self.assertEqual(o.PAD1, "CLICK ControllerCamHUD_BagKey_PAD1:LeftButton")   # let go: the window's again
+        self.assertEqual(list(e.g.PICKED.values()), [])              # nothing picked up by that release
+        self.choose(e, 702)
+        self.assertEqual(use.attrs.macrotext, "/use 0 6")
+        self.game_key(e, "PAD3")
+        self.assertEqual(list(e.mock.equipped.values()), [701, 702])
+        self.assertEqual(e.errors(), [])
+
     def test_nothing_of_the_windows_uses_an_item_itself(self):
         # using an item is protected: never from the HUD's own code, only by the game's secure button
         code = open(hud_file("Bags.lua"), encoding="utf-8").read()

@@ -883,6 +883,7 @@ function B.SaySold(e)
 end
 B.SecureUse:SetScript("PostClick", ns.Protect(function(_, _, down)
     if down then return end
+    ns.Note("bags: the secure use ran %s", tostring(Try(B.SecureUse.GetAttribute, B.SecureUse, "macrotext")))
     if B.menu then C_Timer.After(0, function() if B.menu and B.open then B:CloseMenu() end end) end   -- (a row done)
     local e = B.list and B.list[B.index]
     if InCombatLockdown() then
@@ -922,7 +923,11 @@ local function ShowSnippet()
     return table.concat(lines, "\n")
 end
 B.Secure:SetAttribute("_onshow", ShowSnippet())
+-- (only the fight's set: out of a fight the same owner holds the bindings our own code made, and the game's bags
+-- hiding under an open window of ours, for a moment or for good, must not take them away unseen; B:Bind and
+-- B.Follow look after those)
 B.Secure:SetAttribute("_onhide", [[
+    if not self:GetAttribute("combatbound") then return end
     self:ClearBindings()
     self:SetAttribute("combatbound", nil)
 ]])
@@ -2263,29 +2268,73 @@ function B:Wanted()
     return want
 end
 
+-- What the game itself has a key do now, overrides included (nil where it can't be asked)
+local function Actual(key)
+    local get = rawget(_G, "GetBindingAction")
+    if type(get) ~= "function" then return nil end
+    return ns.Plain(Try(get, key, true))
+end
+
+-- A key of ours the game no longer has doing what we bound (taken away without our code knowing: self.bound still
+-- lists it, so nothing would ever bind it again and the window would go deaf until closed): the key and what the
+-- game has there, or nil. Keys another binding already stood over as we bound them (B.over) are not asked again.
+B.over = {}
+function B.Lost(bound)
+    if type(rawget(_G, "GetBindingAction")) ~= "function" then return nil end
+    for key, what in pairs(bound) do
+        if not B.over[key] then
+            local now = Actual(key)
+            if now ~= what then return key, now end
+        end
+    end
+    return nil
+end
+
 function B:Bind()
     if InCombatLockdown() then return end
     if self.open and B.Secure:GetAttribute("i") ~= self.index then B.Secure:SetAttribute("i", self.index) end
-    local want = self:Wanted()
-    if Same(want, self.bound) then return end
-    if (want.PADRSTICK ~= (self.bound or {}).PADRSTICK) and ns.KeyHeld("PADRSTICK") then
-        B.bindLater = true                                   -- (R3 held: its binding changes once it is let go)
-        return
+    local want, bound = self:Wanted(), self.bound or {}
+    local lost
+    if Same(want, bound) then
+        local now
+        lost, now = B.Lost(bound)
+        if not lost then B.bindLater = nil; return end
+        B.lost = (B.lost or 0) + 1
+        ns.Note("bags: %s was no longer the window's (the game had %s): bound again", lost, tostring(now or "nothing"))
+        bound = {}                                           -- (what the game really has: all bound afresh)
     end
-    B.bindLater = nil
+    -- A key held down keeps what it does until it is let go: its release goes to whatever the key does by then.
+    -- (R3's would miss the game's ping; A's, answering the game's pop-up as an equip binds the item, would reach
+    -- our pick-up and leave something on the cursor, so the next X does nothing.)
+    local keys, set, held = {}, {}, false
+    for key in pairs(want) do keys[key] = true end
+    for key in pairs(bound) do keys[key] = true end
+    for key in pairs(keys) do
+        local what = want[key]
+        if what ~= bound[key] and ns.KeyHeld(key) then what, held = bound[key], true end
+        set[key] = what
+    end
+    B.bindLater = held or nil
+    if not lost and Same(set, bound) then return end
     ClearOverrideBindings(owner)
-    for key, what in pairs(want) do
+    for key, what in pairs(set) do
         local button, mouse = what:match("^CLICK ([^:]+):(.+)$")
         if button then SetOverrideBindingClick(owner, true, key, button, mouse)
         else SetOverrideBinding(owner, true, key, what) end
     end
-    self.bound = want
+    B.over = {}
+    if type(rawget(_G, "GetBindingAction")) == "function" then
+        for key, what in pairs(set) do
+            if Actual(key) ~= what then B.over[key] = true end
+        end
+    end
+    self.bound = set
 end
 
-do  -- a change held back while R3 was held: made as soon as it is let go
+do  -- a change held back while its key was held: made as soon as it is let go
     local later = CreateFrame("Frame")
     later:SetScript("OnUpdate", ns.Protect(function()
-        if B.bindLater and not ns.KeyHeld("PADRSTICK") and not InCombatLockdown() then B:Bind() end
+        if B.bindLater and not InCombatLockdown() then B:Bind() end
     end))
 end
 
@@ -3383,6 +3432,8 @@ function B.Describe()
             break
         end
     end
+    out[#out + 1] = ("bindings found taken away and bound again: %d; a change waiting for a held key: %s"):format(
+        B.lost or 0, tostring(B.bindLater or false))
     out[#out + 1] = ("the game's own bags' buttons seen: %d"):format(#B.nativeLines)
     for _, line in ipairs(B.nativeLines) do out[#out + 1] = "  native: " .. line end
     local keys = {}
