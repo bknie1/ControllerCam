@@ -2150,9 +2150,17 @@ The goblins' bomb hits! A quarter of its strength is gone
 Naxxramas
 Down its trench: the left stick takes you side to side, %s nets the Scourge's bats, keep clear of the plague
 Through Naxxramas! +%d
+Bombing run
+%s drops a bomb where the mark ahead shows, %s lights a flare to draw their plague off you
+Camp bombed: %d of %d wrecked, +%d
+Your best bombing run: %d gold from the camp
+No bombs left
+No flares left
+Flare! Their plague goes after it
 The goblins' balloon! Keep their nets off it, and it bombs the raider to come
 A tailwind above, still air below: take one to set the sky's pace, or neither
 A way into Naxxramas! Fly into it to run its trench
+Goblin bombs! Fly into the crate for a bombing run over the Scourge's camp
 You came through the ambush: +%d
 Their gunship: %d nets bring it down, and it throws back
 Seen safely across: +%d
@@ -2181,6 +2189,7 @@ Shield
 You %d, their champion %d
 Sky %d%%
 Naxxramas, %d s left
+Bombing run: %d bombs, %d flares
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly round %d again, upgrades kept
@@ -2188,6 +2197,9 @@ Left stick: side to side
 %s net
 %s high altitude
 %s flap
+%s bomb
+%s flare
+Wrecked %d, %d gold
 %s: a game on the way
 your best: rounds cleared %d, %d gold
 %d flight gold to spend on upgrades
@@ -2414,6 +2426,7 @@ Against the goblin house, for chips, never gold: break its bank to win the match
 Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
+Your best bombing run: %d gold, %d of %d wrecked.
 %s: %d rounds, %s
 No records yet. Your guildmates' best catches show here as they come in.
 %s: %s, %.1f lb
@@ -2433,6 +2446,7 @@ Blackjack: the most chips held %d, hands won %d of %d.
 Blackjack: the most chips held %d, debt to the house %d.
 Blackjack: the most chips held %d, no debt to the house.
 Flight game: best run %d rounds.
+Flight game: best bombing run %d gold.
 No high scores yet.
 Your other characters: %s.
 Their other characters, as they say: %s.

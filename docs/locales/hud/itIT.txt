@@ -2150,9 +2150,17 @@ La bomba dei goblin colpisce! Perde un quarto della sua forza
 Naxxramas
 Lungo la sua trincea: la levetta sinistra ti sposta di lato, %s cattura con la rete i pipistrelli del Flagello, stai lontano dalla piaga
 Hai attraversato Naxxramas! +%d
+Bombardamento
+%s sgancia una bomba dove indica il segno davanti, %s accende un razzo per allontanare da te la loro piaga
+Campo bombardato: %d su %d distrutti, +%d
+Il tuo miglior bombardamento: %d oro dal campo
+Bombe finite
+Razzi finiti
+Razzo! La loro piaga lo insegue
 Il pallone dei goblin! Tieni lontane le loro reti e bombarderà l'assalitore in arrivo
 Vento in coda sopra, aria ferma sotto: prendine uno per regolare il ritmo del cielo, o nessuno
 Una via per Naxxramas! Volaci dentro per percorrerne la trincea
+Bombe goblin! Vola nella cassa per bombardare il campo del Flagello
 Hai superato l'imboscata: +%d
 La loro cannoniera: %d reti la abbattono, e risponde al fuoco
 Scortato sano e salvo: +%d
@@ -2181,6 +2189,7 @@ Scudo
 Tu %d, il loro campione %d
 Cielo %d%%
 Naxxramas, mancano %d s
+Bombardamento: %d bombe, %d razzi
 %d oro di volo
 Abbattuto al round %d con %d oro di volo
 %s vola di nuovo il round %d, potenziamenti tenuti
@@ -2188,6 +2197,9 @@ Levetta sinistra: di lato
 %s rete
 %s alta quota
 %s battere le ali
+%s bomba
+%s razzo
+Distrutti %d, %d oro
 %s: un gioco durante il viaggio
 il tuo record: round superati %d, %d oro
 %d oro di volo da spendere in potenziamenti
@@ -2414,6 +2426,7 @@ Contro la casa goblin, per fiche, mai oro: rompi il suo banco per vincere la par
 Imprese: %d su %d
 Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
 Tue: %d round, %s
+Il tuo miglior bombardamento: %d oro, %d su %d distrutti.
 %s: %d round, %s
 Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.
 %s: %s, %.1f lb
@@ -2433,6 +2446,7 @@ Blackjack: al massimo %d fiche, %d mani vinte su %d.
 Blackjack: al massimo %d fiche, debito con il banco %d.
 Blackjack: al massimo %d fiche, nessun debito con il banco.
 Gioco di volo: miglior volo, %d round.
+Gioco di volo: miglior bombardamento, %d oro.
 Ancora nessun record.
 I tuoi altri personaggi: %s.
 I suoi altri personaggi, a suo dire: %s.

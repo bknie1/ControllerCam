@@ -2150,9 +2150,17 @@ A bomba dos goblins acerta! Um quarto da força dele se foi
 Naxxramas
 Pela trincheira: o analógico esquerdo leva você de um lado a outro, %s pegue com a rede os morcegos do Flagelo, fique longe da peste
 Você atravessou Naxxramas! +%d
+Bombardeio
+%s solta uma bomba onde a marca à frente mostra, %s acende um sinalizador para desviar a praga deles de você
+Acampamento bombardeado: %d de %d destruídos, +%d
+Seu melhor bombardeio: %d de ouro do acampamento
+Sem bombas
+Sem sinalizadores
+Sinalizador! A praga deles vai atrás dele
 O balão dos goblins! Mantenha as redes deles longe dele, e ele bombardeia o invasor que vem
 Vento de cauda em cima, ar parado embaixo: pegue um para ajustar o ritmo do céu, ou nenhum
 Um caminho para Naxxramas! Voe para dentro para percorrer a trincheira
+Bombas goblins! Voe para a caixa e bombardeie o acampamento do Flagelo
 Você passou pela emboscada: +%d
 A canhoneira deles: %d redes a derrubam, e ela revida
 Escoltado em segurança: +%d
@@ -2181,6 +2189,7 @@ Escudo
 Você %d, o campeão deles %d
 Céu %d%%
 Naxxramas, faltam %d s
+Bombardeio: %d bombas, %d sinalizadores
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar a rodada %d de novo, melhorias mantidas
@@ -2188,6 +2197,9 @@ Analógico esquerdo: de um lado a outro
 %s rede
 %s grande altitude
 %s bater as asas
+%s bomba
+%s sinalizador
+Destruídos %d, %d de ouro
 %s: um jogo no caminho
 seu recorde: rodadas concluídas %d, %d de ouro
 %d de ouro de voo para melhorias
@@ -2414,6 +2426,7 @@ Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a parti
 Conquistas: %d de %d
 Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
 Suas: %d rodadas, %s
+Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
 %s: %d rodadas, %s
 Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
 %s: %s, %.1f lb
@@ -2433,6 +2446,7 @@ Blackjack: no máximo %d fichas, %d mãos ganhas de %d.
 Blackjack: no máximo %d fichas, dívida com a banca %d.
 Blackjack: no máximo %d fichas, sem dívida com a banca.
 Jogo de voo: melhor voo, %d rodadas.
+Jogo de voo: melhor bombardeio, %d de ouro.
 Ainda sem recordes.
 Seus outros personagens: %s.
 Outros personagens, segundo o jogador: %s.

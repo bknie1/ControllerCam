@@ -2150,9 +2150,17 @@ Die Bombe der Goblins trifft! Ein Viertel seiner Kraft ist dahin
 Naxxramas
 Durch seinen Graben: Der linke Stick bringt dich zur Seite, %s fang die Fledermäuse der Geißel mit dem Netz, halte dich von der Seuche fern
 Durch Naxxramas hindurch! +%d
+Bombenangriff
+%s wirft eine Bombe, wo die Markierung voraus zeigt, %s zündet eine Leuchtfackel, die ihre Seuche von dir ablenkt
+Lager bombardiert: %d von %d zerstört, +%d
+Dein bester Bombenangriff: %d Gold aus dem Lager
+Keine Bomben mehr
+Keine Leuchtfackeln mehr
+Leuchtfackel! Ihre Seuche jagt ihr nach
 Der Ballon der Goblins! Halte ihre Netze von ihm fern, dann bombardiert er den kommenden Angreifer
 Oben Rückenwind, unten Flaute: nimm eins, um das Tempo des Himmels einzustellen, oder keins
 Ein Weg nach Naxxramas! Flieg hinein, um durch seinen Graben zu fliegen
+Goblinbomben! Flieg in die Kiste für einen Bombenangriff auf das Lager der Geißel
 Du hast den Hinterhalt überstanden: +%d
 Ihr Kanonenschiff: %d Netze holen es herunter, und es wirft zurück
 Sicher hinübergeleitet: +%d
@@ -2181,6 +2189,7 @@ Schild
 Du %d, ihr Champion %d
 Himmel %d%%
 Naxxramas, noch %d s
+Bombenangriff: %d Bomben, %d Leuchtfackeln
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s Runde %d noch einmal, Verbesserungen bleiben
@@ -2188,6 +2197,9 @@ Linker Stick: zur Seite
 %s Netz
 %s große Höhe
 %s flattern
+%s Bombe
+%s Leuchtfackel
+Zerstört %d, %d Gold
 %s: ein Spiel für unterwegs
 deine Bestleistung: Runden geschafft %d, %d Gold
 %d Fluggold für Verbesserungen
@@ -2414,6 +2426,7 @@ Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie z
 Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
+Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
 %s: %d Runden, %s
 Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
 %s: %s, %.1f Pfund
@@ -2433,6 +2446,7 @@ Blackjack: höchstens %d Chips gehalten, %d von %d Händen gewonnen.
 Blackjack: höchstens %d Chips gehalten, Schulden beim Haus %d.
 Blackjack: höchstens %d Chips gehalten, keine Schulden beim Haus.
 Flugspiel: bester Flug %d Runden.
+Flugspiel: bester Bombenangriff %d Gold.
 Noch keine Bestwerte.
 Deine anderen Charaktere: %s.
 Ihre anderen Charaktere, nach eigener Angabe: %s.
