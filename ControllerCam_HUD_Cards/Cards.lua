@@ -178,6 +178,37 @@ function K.Size(fs, size)
     ns.SetFontScale(fs, 1, fs.fontFlags)
 end
 
+-- A font string used to measure and never shown: the width of the widest line of `text` in a font of `base` size, as it
+-- would be drawn at the HUD's text size and none wrapped (the lines are the ones a "\n" makes), and the height of one line
+function K.Measure(parent, text, base)
+    local m = K.meas
+    if not m then
+        m = ns.FontString(parent, base, "LEFT")
+        if m.SetWordWrap then m:SetWordWrap(false) end
+        m:Hide()
+        K.meas = m
+    end
+    K.Size(m, base)
+    m:SetText(text or "")
+    local wide = (text or "") ~= "" and Plain(m:GetStringWidth()) or 0
+    m:SetText("Xg")
+    return wide or 0, K.Height(m, base * 1.25)
+end
+
+-- The scale at which every line of `text` fits `width` whole, in a font of `base` size: 1 where they do already, down
+-- to `least` (lower where the HUD's text size makes the words large: down to K.LEGIBLE pixels); nil where even that is
+-- too wide (that text has to wrap, as a sentence does). The smallest scale it would take comes second
+K.LEGIBLE = 9
+function K.WholeLines(parent, text, base, width, least)
+    local scale = ns.db and ns.db.textScale or 1
+    least = math.min(least, math.max(0.5, K.LEGIBLE / (base * scale)))
+    local wide = K.Measure(parent, text, base)
+    if wide <= width then return 1, least end
+    local k = math.floor(width / wide * 97) / 100         -- (a hair under: fonts are not drawn to the pixel)
+    if k >= least then return k, least end
+    return nil, least
+end
+
 ---------------------------------------------------------------------------
 -- The trading card face (Tinderbox, Duel.lua): parchment in a frame of the card's colour (its class's, its set's,
 -- or grey), its cost on a blue stone at the corner, its name, its art (the game's own icon) in a dark bezel, and
@@ -187,9 +218,11 @@ end
 -- face with the goal that earns it, and nothing of the card itself.
 -- The pictures are this module's own (Media: card_face, card_frame, card_back, gem; docs/make_tinderbox_art.py).
 -- Everything on the face is sized from the card's width (K.SizePlayCard), and laid out top to bottom each time it
--- is painted: the name takes one line or two, the art sits under it, and the words get the rest down to the
--- bottom edge. Words that do not fit there are made smaller (to K.SHRINK of their size), then cut off with "...":
--- nothing is ever drawn past the card's edge.
+-- is painted: the name takes one line or two beside the cost (under it, across the card, where that is too narrow),
+-- the art sits under it, and the words get the rest down to the bottom edge. Each line of the words is an effect and
+-- stays whole ("+1 block", never "+1" over "block"): made smaller for that where it reads, and only a sentence too
+-- long for it wraps. Words that do not fit the height are made smaller (to K.SHRINK of their size), then cut off
+-- with "...": nothing is ever drawn past the card's edge.
 ---------------------------------------------------------------------------
 K.GREY = { 0.62, 0.6, 0.56 }
 K.INK, K.PALE = { 0.16, 0.1, 0.05 }, { 0.95, 0.82, 0.55 }
@@ -269,10 +302,31 @@ end
 function K.ArrangePlay(c)
     local w, h = c.w, c.h
     local top = c.frameW + 2
-    local nameH = math.min(K.Height(c.name, 12), c.name.baseSize * 2.6)
+    local gemEdge = math.floor(c.frameW * 0.35)
+    local _, line = K.Measure(c, "", c.name.baseSize)
+    -- a name takes one line or two beside the cost, made smaller before it takes a third; where even that is too
+    -- little (a long name, a narrow card, large text), it goes under the cost, across the card
+    local function Fits()
+        local nk = 1
+        ns.SetFontScale(c.name, nk, c.name.fontFlags)
+        while K.Height(c.name, 0) > line * 2.05 and nk > K.SHRINK do
+            nk = nk - 0.07
+            ns.SetFontScale(c.name, nk, c.name.fontFlags)
+        end
+        return K.Height(c.name, 0) <= line * 2.05
+    end
+    local nameX, nameY = gemEdge + c.gemSize + 4, top
+    if c.name.SetMaxLines then pcall(c.name.SetMaxLines, c.name, 0) end
+    c.name:SetWidth(w - c.gemSize - c.pad - c.frameW - 4)
+    if not Fits() then
+        nameX, nameY = c.pad, gemEdge + c.gemSize + 2
+        c.name:SetWidth(w - c.pad * 2)
+        if not Fits() and c.name.SetMaxLines then pcall(c.name.SetMaxLines, c.name, 2) end   -- (two at most)
+    end
+    local nameH = math.min(K.Height(c.name, 12), line * 2.05)
     c.name:ClearAllPoints()
-    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", math.floor(c.frameW * 0.35) + c.gemSize + 4, -top)
-    local artTop = math.max(top + nameH, math.floor(c.frameW * 0.35) + c.gemSize) + 5
+    c.name:SetPoint("TOPLEFT", c, "TOPLEFT", nameX, -nameY)
+    local artTop = math.max(nameY + nameH, gemEdge + c.gemSize) + 5
     c.art:ClearAllPoints()
     c.art:SetPoint("TOP", c, "TOP", 0, -artTop)
     local ruleTop = artTop + c.artSize + 6
@@ -289,14 +343,17 @@ function K.ArrangePlay(c)
     c.text:SetPoint("TOP", c, "TOP", 0, -textTop)
     if c.text.SetMaxLines then pcall(c.text.SetMaxLines, c.text, 0) end
     c.text:SetHeight(0)
-    local k = 1
+    -- (an effect is a line of its own: "+1 block" stays whole, a little smaller where that is needed; only a sentence
+    -- too long for that wraps)
+    local k = K.WholeLines(c, c.text:GetText() or "", c.text.baseSize, c.w - c.pad * 2, K.SHRINK) or 1
     ns.SetFontScale(c.text, k, c.text.fontFlags)
     while K.Height(c.text, 0) > room and k > K.SHRINK do  -- (smaller words, while they still overflow)
         k = k - 0.07
         ns.SetFontScale(c.text, k, c.text.fontFlags)
     end
     if K.Height(c.text, 0) > room then                   -- (still too long: cut to the lines that fit)
-        local line = c.text.baseSize * k * 1.25
+        local _, one = K.Measure(c, "", c.text.baseSize * k)
+        local line = one
         local lines = math.max(1, math.floor(room / line))
         if c.text.SetMaxLines then pcall(c.text.SetMaxLines, c.text, lines) end
         c.text:SetHeight(lines * line)

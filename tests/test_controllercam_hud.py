@@ -47655,6 +47655,49 @@ class CardDuel(unittest.TestCase):
                            " do t = t + w.amount end return t end)()" % seat),
                 e.lua.eval("#ControllerCamHUD.ns.Duel.view.f.sides[%d].swings" % seat))
 
+    def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
+        """"+1 block" is one line, never "+1" over "block": the words are made smaller to keep each effect whole (to
+        K.SHRINK), and only a sentence too long for that wraps. A name takes two lines at most; nothing is drawn past the
+        card's edge, at any text size."""
+        for text in (1, 1.5):
+            e = self.battle(text=text)
+            W, K = e.ns.DuelWindow, e.ns.Cards
+            c = K.NewPlayCard(W.frame, 70, 98)
+            c.SetPoint(c, "CENTER", W.frame, "CENTER", 0, 0)
+
+            lines_of = lambda fs: fs.GetStringHeight(fs) / (fs.fontSize * 1.2)
+
+            def rect(x):
+                r = e.lay.rect(x)
+                r = r[0] if isinstance(r, tuple) else r
+                return (r[1], r[2], r[3], r[4])                               # left, bottom, right, top
+
+            for w, h, words, whole in ((90, 124, "12 damage (+3)\n+1 block", 2), (70, 98, "12 damage (+3)\n+1 block", 2),
+                                       (70, 98, "5 damage\n3 block", 2),
+                                       (70, 98, "Your swings this turn go through 2 block for each combo point", None)):
+                K.SizePlayCard(c, w, h)
+                K.PaintPlay(c, e.lua.table_from({"name": "Strike", "cost": 1, "text": words, "icon": 134400,
+                                                 "colour": e.lua.table(0.6, 0.6, 0.6)}))
+                e.update(0.1, 0.05)
+                self.assertFalse(c.small, (text, w, h))
+                card, face = rect(c), rect(c.text)
+                self.assertGreaterEqual(face[0], card[0] - 0.5, (text, w, h, words))
+                self.assertLessEqual(face[2], card[2] + 0.5, (text, w, h, words))
+                # (the words hang from their top, down by as tall as they are, or cut to the lines that fit: on the card)
+                cut = (c.text.height or 0) > 0
+                bottom = face[1] if cut else face[3] - c.text.GetStringHeight(c.text)
+                self.assertGreaterEqual(bottom, card[1] - 0.5, (text, w, h, words))
+                if whole:
+                    self.assertAlmostEqual(lines_of(c.text), whole, delta=0.1, msg=(text, w, h, words))
+                else:
+                    self.assertGreater(lines_of(c.text), 2, (text, w, h))               # (a sentence wraps)
+            # a name that would take a third line is made smaller first
+            K.SizePlayCard(c, 70, 98)
+            K.PaintPlay(c, e.lua.table_from({"name": "Blessing of Protection", "cost": 3, "text": "5 block",
+                                             "icon": 134400, "colour": e.lua.table(0.9, 0.9, 0.2)}))
+            self.assertLessEqual(lines_of(c.name), 2.1, text)
+            self.assertEqual(e.errors(), [])
+
     def test_each_lane_of_the_field_ends_in_a_total_of_what_is_coming_and_what_is_sent(self):
         """The table is read where the cards are: at the end of their lane, the swings coming at you (and on your
         turn what ending it would cost you); at the end of yours, the swings you are sending and what they hold
@@ -47796,6 +47839,11 @@ class CardDuel(unittest.TestCase):
                     parts[who + " total"] = words
                     seen_totals.append((screen, text, who))
             self.assertEqual(sorted(x[2] for x in seen_totals if x[:2] == (screen, text)), ["their", "your"])
+            for c in lane_m + lane_t:                                         # what a card did: a line to an effect
+                did = plain(c.did.text).split("\n")
+                shown = rect(c.did)
+                rows = (shown[3] - shown[1]) / (c.did.fontSize * 1.2)
+                self.assertAlmostEqual(rows, len(did), delta=0.1, msg=(screen, text, did))
             names = list(parts)
             for name, rects in parts.items():                                 # all of it on the table
                 for r in rects:
