@@ -1044,7 +1044,7 @@ function CB:Refresh(event)
     if self.pop then TimeRest() end                     -- (the last cast's count was still fading)
     local cname, spellID, trade, icon = ns.CastLook.Casting("player")
     self.look = (not ns.UnitFrames.fake) and cname and ns.CastLook.Look(cname, spellID, trade) or nil
-    ns.CastLook.Own(self.look, icon)                    -- which herb or ore it is, what is being made
+    ns.CastLook.Own(self.look, icon, spellID)           -- which herb or ore it is, what is being made
     self.castName, self.castID, self.castTrade = cname, spellID, trade
     pcall(frame.label.SetText, frame.label, ns.CastLook.Label(name, self.look))
     self.nextFx = nil

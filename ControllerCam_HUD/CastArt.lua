@@ -2,7 +2,9 @@
 -- A cast bar shows what is being cast, not only how far along it is:
 --   mining      a pick is hauled back and brought down on the bar once a second, in time with your swings at
 --               the vein (chips fly, a crack stays); the last blow crumbles the bar and its pieces fall
---   crafting    little hammers peck at the end of the bar
+--   crafting    what you are making takes shape at the bar's end, and the work suits the profession: little
+--               hammers peck (smithing, engineering, smelting), cloth winds round the bar (first aid), a needle
+--               stitches along it (tailoring, leatherworking), flames (cooking), bubbles (alchemy), runes (enchanting)
 --   herbs       the herb grows along the bar as it fills, as the kind of plant it is when the game names it
 --               (a flower on its stem, roots under the bar, kelp swaying under water, leaves in its colour);
 --               when it lands they are plucked one after another: a tug, then out, with a crumb of earth
@@ -51,6 +53,10 @@ A.STYLE_OF = {
     heal = "vines", arcane = "runes", disenchant = "runes", fire = "flames", frost = "crystals", shadow = "wisps",
     holy = "rays", travel = "whirl", physical = "glint", fishing = "ripples", revive = "revive",
 }
+
+-- The show of a craft, by profession (a craft not named here gets the hammers)
+A.CRAFT_STYLE = { firstaid = "wrap", tailoring = "stitch", leatherworking = "stitch", cooking = "flames",
+                  alchemy = "bubbles", enchanting = "runes" }
 
 local sin, cos, floor, max, min, pi = math.sin, math.cos, math.floor, math.max, math.min, math.pi
 local function Clamp01(v) return v < 0 and 0 or (v > 1 and 1 or v) end
@@ -130,13 +136,6 @@ STYLES.tool = {
         st.tools, st.phase, st.strikes = {}, {}, 0
         local tex = art.kind == "crafting" and "hammer" or "pick"
         for i = 1, art.light and 1 or 2 do st.tools[i] = art:Piece(tex) end
-        -- what you are making stands at the end of the bar, taking shape as the cast fills (your own bar)
-        local icon = not art.light and art.kind == "crafting" and art.look.icon
-        if icon then
-            st.item = art:Piece("soft")
-            st.item:SetTexture(icon)
-            st.item:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-        end
     end,
     update = function(art, edge, p, now)
         local s, st = art.scale, art.state
@@ -159,19 +158,132 @@ STYLES.tool = {
                 st.phase[i] = phase
             end
         end
-        if st.item then                                     -- grey and faint at first, itself at the end
-            local tone = 0.45 + 0.55 * p * p
-            Put(art, st.item, art.w + 15 * s, 0, 20 * s)
-            st.item:SetVertexColor(tone, tone, tone, 1)
-            st.item:SetAlpha(0.3 + 0.7 * p)
+    end,
+}
+
+-- What you are making stands at the end of the bar, taking shape as the cast fills (your own bar, whatever the
+-- craft's show)
+local function ItemStart(art)
+    local icon = not art.light and art.kind == "crafting" and art.look.icon
+    if not icon then return end
+    local item = art:Piece("soft")
+    item:SetTexture(icon)
+    item:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    art.state.item = item
+end
+local function ItemUpdate(art, p)
+    local item = art.state.item
+    if not item then return end
+    local tone = 0.45 + 0.55 * p * p                        -- grey and faint at first, itself at the end
+    Put(art, item, art.w + 15 * art.scale, 0, 20 * art.scale)
+    item:SetVertexColor(tone, tone, tone, 1)
+    item:SetAlpha(0.3 + 0.7 * p)
+end
+local function ItemFinish(art, k, landed)
+    local item = art.state.item
+    if not (item and landed) then return end
+    item:SetVertexColor(1, 1, 1, 1)                         -- made: it jumps out at you once
+    item:SetAlpha(1)
+    Put(art, item, art.w + 15 * art.scale, 0, 20 * art.scale * (1 + 0.5 * sin(Clamp01(k / 0.6) * pi)))
+end
+
+-- First aid: a strip of cloth is wound round the bar, turn over turn, from the roll at the edge of the fill; the
+-- made bandage is tied off with a knot
+STYLES.wrap = {
+    start = function(art)
+        local st = art.state
+        st.turns, st.wound = {}, 0
+        for j = 1, art.light and 5 or 11 do st.turns[j] = art:Piece("wrap") end
+        st.roll = art:Piece("disc", "BLEND", 0.95, 0.91, 0.78)
+        st.core = art:Piece("ring", "BLEND", 0.66, 0.58, 0.44)
+    end,
+    update = function(art, edge, p, now)
+        local s, st = art.scale, art.state
+        local n = #st.turns
+        local step = art.w / n
+        st.wound = 0
+        for j, t in ipairs(st.turns) do
+            local x = (j - 0.5) * step
+            local k = Clamp01((edge - x) / step + 0.5)
+            if k >= 1 then st.wound = st.wound + 1 end
+            Put(art, t, x, 0, step * 1.7, (art.h + 12 * s) * k)
+            t:SetAlpha(k > 0 and 0.95 or 0)
+        end
+        local size = (19 - 9 * p) * s                       -- the roll gets smaller as it pays out
+        Put(art, st.roll, edge, sin(now * 9) * 2 * s, size)
+        Put(art, st.core, edge, sin(now * 9) * 2 * s, size * 0.62)
+        Turn(st.core, -now * 6)
+        st.roll:SetAlpha(edge > 3 and 1 or 0)
+        st.core:SetAlpha(edge > 3 and 1 or 0)
+    end,
+    finish = function(art, k, now, landed)
+        if not landed then return end
+        local s, st = art.scale, art.state
+        st.core:SetAlpha(0)
+        Put(art, st.roll, art.w, 0, (10 + 5 * sin(Clamp01(k / 0.5) * pi)) * s)          -- the knot
+        st.roll:SetAlpha(1)
+    end,
+}
+
+-- Tailoring and leatherworking: a needle dips in and out along the bar, leaving its stitches behind it
+STYLES.stitch = {
+    start = function(art)
+        local st = art.state
+        st.stitches, st.sewn = {}, 0
+        for j = 1, art.light and 5 or 12 do
+            st.stitches[j] = art:Piece("bar", "BLEND", 0.97, 0.94, 0.85)
+        end
+        st.needle = art:Piece("needle")
+    end,
+    update = function(art, edge, p, now)
+        local s, st = art.scale, art.state
+        local n = #st.stitches
+        local step = art.w / n
+        st.sewn = 0
+        for j, t in ipairs(st.stitches) do
+            local x = (j - 0.5) * step
+            local done = edge >= x
+            if done then st.sewn = st.sewn + 1 end
+            Put(art, t, x, (j % 2 == 1 and 1 or -1) * art.h * 0.22, step * 0.62, 2.2 * s)
+            t:SetAlpha(done and 0.95 or 0)
+        end
+        local dip = sin(now * 9)
+        Put(art, st.needle, edge + 3 * s, dip * (art.h * 0.5 + 3 * s), 24 * s)
+        Turn(st.needle, dip * 0.45)
+        st.needle:SetAlpha(edge > 3 and 1 or 0)
+    end,
+    finish = function(art, k, now, landed)
+        if not landed then return end
+        local s, st = art.scale, art.state
+        Put(art, st.needle, art.w + k * 10 * s, (art.h / 2 + k * 18) * s, 24 * s)       -- drawn clear
+        st.needle:SetAlpha(1 - k)
+    end,
+}
+
+-- Alchemy: bubbles rise off the brew, more of them and quicker as it comes to the boil
+STYLES.bubbles = {
+    start = function(art)
+        local st = art.state
+        st.bubbles = {}
+        for j = 1, art.light and 4 or 12 do st.bubbles[j] = art:Piece("ring", "ADD", 0.6, 1, 0.7) end
+    end,
+    update = function(art, edge, p, now)
+        local s, st = art.scale, art.state
+        local boiling = max(3, math.ceil(#st.bubbles * Clamp01(0.3 + p)))
+        for j, t in ipairs(st.bubbles) do
+            local rise = (now * (0.7 + p) + Scatter(j, 1)) % 1
+            local x = Scatter(j, 2) * max(1, edge)
+            Put(art, t, x, rise * 24 * s, (4 + Scatter(j, 3) * 6) * s * (0.6 + rise * 0.6))
+            t:SetAlpha((j <= boiling and edge > 5) and (1 - rise) * 0.95 or 0)
         end
     end,
     finish = function(art, k, now, landed)
-        local st = art.state
-        if not (st.item and landed) then return end
-        st.item:SetVertexColor(1, 1, 1, 1)                  -- made: it jumps out at you once
-        st.item:SetAlpha(1)
-        Put(art, st.item, art.w + 15 * art.scale, 0, 20 * art.scale * (1 + 0.5 * sin(Clamp01(k / 0.6) * pi)))
+        if not landed then return end
+        local s, st = art.scale, art.state
+        for j, t in ipairs(st.bubbles) do                                   -- they all burst at once
+            Put(art, t, Scatter(j, 2) * art.w, (4 + Scatter(j, 3) * 20) * s, (8 + k * 14) * s)
+            t:SetAlpha(1 - k)
+        end
     end,
 }
 
@@ -1252,6 +1364,7 @@ end
 function Art:Start(look)
     self:Stop()
     local key = look and A.STYLE_OF[look.kind] or ""
+    if look and look.kind == "crafting" and look.craft then key = A.CRAFT_STYLE[look.craft] or key end
     if look and look.kind == "heal" and look.school == "holy" then key = "sear" end      -- light, not leaves
     local style = STYLES[key]
     local level = ns.Effects()
@@ -1269,6 +1382,7 @@ function Art:Start(look)
     self.scale = self.base                              -- (how many pieces: by the size it has at heart)
     self.began = GetTime()                              -- (whoever knows when the cast really began says so after)
     style.start(self)
+    ItemStart(self)
     if over then over.start(self) end
     self.layer:SetAlpha(1)
     self.layer:Show()
@@ -1284,6 +1398,7 @@ function Art:Update(fill, progress, now)
         if k >= 1 then self:Stop(); return end
         if not style.ownFade then self.layer:SetAlpha(1 - k) end     -- (an ending of its own fades its own pieces)
         if style.finish then style.finish(self, k, now, self.landed) end
+        ItemFinish(self, k, self.landed)
         if self.over then self.over.finish(self, k, now, self.landed) end
         return
     end
@@ -1294,6 +1409,7 @@ function Art:Update(fill, progress, now)
     local p = progress or 0
     self.scale = self.base * (A.GROW[1] + (A.GROW[2] - A.GROW[1]) * Clamp01(p))   -- bigger as it completes
     style.update(self, self.edge, p, now)
+    ItemUpdate(self, p)
     if self.over then self.over.update(self, self.edge, p, now) end
     self.p = p
 end

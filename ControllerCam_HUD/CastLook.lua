@@ -461,9 +461,66 @@ function K.Found(kind, node)
     return best and { id = best[1], name = best[2], color = best[3] } or nil
 end
 
+-- How a craft looks, by profession (CastArt.lua has its show). The little hammers stay only where a hammer is used
+-- (smithing, engineering, smelting) and for a craft the game names no profession for.
+K.CRAFTS = {
+    firstaid       = { color = { 0.93, 0.89, 0.76 } },
+    tailoring      = { color = { 0.74, 0.62, 0.95 } },
+    leatherworking = { color = { 0.80, 0.56, 0.33 } },
+    cooking        = { color = { 1, 0.55, 0.2 } },
+    alchemy        = { color = { 0.46, 0.9, 0.55 } },
+    enchanting     = { color = { 0.74, 0.55, 1 } },
+}
+
+-- The profession a recipe belongs to (its key, "firstaid"), or nil
+function K.CraftOf(spellID)
+    local P, T = ns.Professions, rawget(_G, "C_TradeSkillUI")
+    if not (P and P.Kind) then return nil end
+    local function kind(...)
+        for i = 1, select("#", ...) do
+            local v = ns.Plain((select(i, ...)))
+            local k = type(v) == "string" and P.Kind(v) or nil
+            if k then return k end
+        end
+    end
+    local found
+    if T and T.GetTradeSkillLineForRecipe and ns.Plain(spellID) then
+        local ok, _, name, _, parent = pcall(T.GetTradeSkillLineForRecipe, spellID)
+        if ok then found = kind(name, parent) end
+    end
+    if not found and T and T.GetBaseProfessionInfo then              -- the window you craft from
+        local ok, info = pcall(T.GetBaseProfessionInfo)
+        if ok and type(info) == "table" then found = kind(info.professionName) end
+    end
+    if not found and rawget(_G, "GetTradeSkillLine") then
+        local ok, name = pcall(rawget(_G, "GetTradeSkillLine"))
+        if ok then found = kind(name) end
+    end
+    return found
+end
+
+-- What a recipe makes, as its icon: the item itself, else the recipe's own icon in the profession window. (The
+-- cast's icon on this client is the spell's, which is not the thing you are making.)
+function K.Made(spellID)
+    local T = rawget(_G, "C_TradeSkillUI")
+    if not (T and ns.Plain(spellID)) then return nil end
+    if T.GetRecipeSchematic and C_Item and C_Item.GetItemIconByID then
+        local ok, s = pcall(T.GetRecipeSchematic, spellID, false)
+        local item = ok and type(s) == "table" and ns.Plain(s.outputItemID) or nil
+        if item then
+            local okIcon, icon = pcall(C_Item.GetItemIconByID, item)
+            if okIcon and ns.Plain(icon) then return icon end
+        end
+    end
+    if T.GetRecipeInfo then
+        local ok, info = pcall(T.GetRecipeInfo, spellID)
+        if ok and type(info) == "table" then return ns.Plain(info.icon) end
+    end
+end
+
 -- Your own cast's look, made its own: a herb as the kind of plant it is and in its colour, an ore's bar and
 -- chips in its metal's, and what you are making (the cast's icon) on the bar
-function K.Own(look, icon)
+function K.Own(look, icon, spellID)
     if not look then return look end
     if look.kind == "herbs" then
         local node = K.Node()
@@ -482,6 +539,14 @@ function K.Own(look, icon)
         end
     elseif look.kind == "crafting" then
         if (type(icon) == "number" or type(icon) == "string") and not ns.IsSecret(icon) then look.icon = icon end
+        look.icon = K.Made(spellID) or look.icon
+        look.craft = K.CraftOf(spellID)
+        local craft = look.craft and K.CRAFTS[look.craft]
+        if craft then                                        -- its own colour, and no sparks off an anvil
+            look.color, look.every = craft.color, nil
+            look.fx = FX("motes", "soft", 4, 10, 0.7, 40)
+            look.land = { color = craft.color, fx = look.fx }
+        end
     end
     return look
 end

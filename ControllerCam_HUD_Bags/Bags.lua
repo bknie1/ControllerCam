@@ -1485,7 +1485,9 @@ function B.BagName(rec)
     local inv = InvSlot(rec.bag)
     local link = inv and Str(Try(GetInventoryItemLink, "player", inv))
     local name = link and link:match("%[(.-)%]")
-    return name or L["Bag"]
+    if name then return name end
+    -- (the newer bank's own tab is no bag of yours: it is the bank itself)
+    return B.Containers("bank")[1] == rec.bag and L["Bank"] or L["Bag"]
 end
 
 local function BagIcon(rec)
@@ -3394,6 +3396,10 @@ function B.Describe()
         for _, bag in ipairs(B.Containers("bank")) do
             parts[#parts + 1] = ("%s:%d"):format(tostring(bag), Slots(bag))
         end
+        local index = type(rawget(_G, "Enum")) == "table" and Enum.BagIndex
+        out[#out + 1] = ("bank ids: the bank %s, the keyring %s (%s slots), the keyring in the game's list %s"):format(
+            tostring(rawget(_G, "BANK_CONTAINER")), tostring(rawget(_G, "KEYRING_CONTAINER")),
+            tostring(B.Keyring() and Slots(B.Keyring()) or 0), tostring(type(index) == "table" and index.Keyring))
         out[#out + 1] = ("bank containers (id:slots): %s; slots bought %s; constants: bags %s, equipped %s, bank bags %s"):format(
             table.concat(parts, " "), tostring((rawget(_G, "GetNumBankSlots") and Try(rawget(_G, "GetNumBankSlots"))) or "?"),
             tostring(rawget(_G, "NUM_BAG_SLOTS")), tostring(rawget(_G, "NUM_TOTAL_EQUIPPED_BAG_SLOTS")),

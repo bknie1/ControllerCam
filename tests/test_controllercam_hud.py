@@ -230,13 +230,13 @@ class Files(unittest.TestCase):
         names = sorted(os.listdir(os.path.join(HUD, "Media")))
         self.assertEqual(names, ["arrow_down.tga", "arrow_up.tga", "balloon.tga", "bar.tga", "bobber.tga", "bolt.tga", "bomb.tga", "cloud.tga", "crystal.tga", "disc.tga", "dragon.tga", "fish.tga", "flame.tga",
                                  "flower.tga", "ghost.tga", "gust.tga", "halo.tga", "hammer.tga", "leaf.tga", "mapring.tga",
-                                 "mark.tga", "mask.tga", "necropolis.tga", "net.tga", "netgun.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
+                                 "mark.tga", "mask.tga", "necropolis.tga", "needle.tga", "net.tga", "netgun.tga", "pad_ps_circle.tga", "pad_ps_cross.tga",
                                  "pad_ps_square.tga", "pad_ps_triangle.tga", "pad_steam_a.tga", "pad_steam_b.tga",
                                  "pad_steam_x.tga", "pad_steam_y.tga", "pad_xbox_a.tga", "pad_xbox_b.tga",
                                  "pad_xbox_x.tga", "pad_xbox_y.tga", "pennant.tga", "pick.tga", "quest.tga", "ring.tga", "roots.tga",
                                  "runes.tga", "skull.tga", "soft.tga", "spark.tga", "threat.tga", "treetop.tga",
                                  "vine.tga", "vines.tga", "windling.tga", "windlord.tga", "wing.tga",
-                                 "wing_bat.tga", "wing_gryphon.tga", "wing_windrider.tga", "zeppelin.tga", "zeppelin_alliance.tga",
+                                 "wing_bat.tga", "wing_gryphon.tga", "wing_windrider.tga", "wrap.tga", "zeppelin.tga", "zeppelin_alliance.tga",
                                  "zeppelin_horde.tga"])
         for n in names:
             data = open(os.path.join(HUD, "Media", n), "rb").read()
@@ -2015,6 +2015,27 @@ class CastLooks(unittest.TestCase):
         e.update(1)
         cb = self.player_cast(e, name="Holy Light", spellId=635)            # a spell keeps its own name
         self.assertEqual(cb.frame.label.text, "Holy Light")
+
+    def test_a_craft_has_its_own_show_and_shows_what_it_makes(self):
+        for trade, style, pieces in (("First Aid", "wrap", "turns"), ("Tailoring", "stitch", "stitches"),
+                                     ("Cooking", "flames", "flames"), ("Alchemy", "bubbles", "bubbles"),
+                                     ("Enchanting", "runes", "runes"), ("Blacksmithing", "tool", "tools")):
+            e = Env()
+            e.lua.execute("""C_TradeSkillUI = C_TradeSkillUI or {}
+                C_TradeSkillUI.GetTradeSkillLineForRecipe = function() return 129, "%s" end
+                C_TradeSkillUI.GetRecipeSchematic = function() return { outputItemID = 8545 } end
+                C_Item = C_Item or {}
+                C_Item.GetItemIconByID = function(id) return 700000 + id end""" % trade)
+            cb = self.player_cast(e, name="Heavy Mageweave Bandage", spellId=10841, trade=True, icon=136192)
+            art = cb.art
+            self.assertTrue(e.same(art.style, e.ns.CastArt.STYLES[style]), trade)
+            self.assertEqual(art.state.item.texture, 708545, trade)      # what you make, not the spell's icon
+            e.update(1, 0.05)
+            self.assertIsNotNone(art.state[pieces], trade)
+            if trade != "Blacksmithing":
+                self.assertIsNone(cb.look.every, trade)                  # no sparks off an anvil
+            e.update(3, 0.05)
+            self.assertEqual(e.errors(), [], trade)
 
     def test_crafting_and_the_hearthstone(self):
         e = Env()
@@ -8956,6 +8977,19 @@ class ScreenRests(unittest.TestCase):
         e.update(1)
         self.assertEqual(parts[0].alpha, 1)
         self.assertEqual(e.ns.RunCheck(False)[0], 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_screen_stays_up_while_a_window_is_open(self):
+        e = Env()
+        bars = e.g.GamepadMainActionBarFrame
+        for name in ("BankFrame", "AuctionHouseFrame", "ContainerFrameCombinedBags", "ControllerCamHUD_Bags"):
+            e.lua.execute('local f = CreateFrame("Frame", "%s_probe", UIParent); _G["%s"] = f' % (name, name))
+            e.update(8)
+            self.assertEqual(e.ns.Rest.Reason(), "window")
+            self.assertEqual(bars.alpha, 1)                         # however long you stand in it
+            e.lua.execute('_G["%s"]:Hide()' % name)
+            e.update(8)
+            self.assertAlmostEqual(bars.alpha, 0.3)                 # and it rests once the window is shut
         self.assertEqual(e.errors(), [])
 
     def test_the_games_own_alpha_changes_are_overruled_and_off_gives_it_back(self):
@@ -28173,6 +28207,18 @@ class BagWindow(unittest.TestCase):
         ids = list(e.ns.Inventory.BankBags(e.ns.Inventory).values()) if False else [
             e.lua.eval("function(I) local t = I.BankBags(); return table.concat(t, ',') end")(e.ns.Inventory)]
         self.assertEqual(ids, ["-1,6,7,8,9,10,11,12"])               # (5 is your reagent bag, never the bank's)
+
+    def test_a_keyring_numbered_as_the_old_bank_is_no_part_of_the_bank(self):
+        e = self.env()
+        e.lua.execute("NUM_BAG_SLOTS = 4; NUM_TOTAL_EQUIPPED_BAG_SLOTS = 5; NUM_BANKBAGSLOTS = 7; "
+                      "BANK_CONTAINER = nil; KEYRING_CONTAINER = -1")     # (as on Forever: -1 is the keyring)
+        ids = e.lua.eval("function(I) return table.concat(I.BankBags(), ',') end")(e.ns.Inventory)
+        self.assertEqual(ids, "6,7,8,9,10,11,12")
+        e.lua.execute("KEYRING_CONTAINER = nil; Enum = Enum or {}; Enum.BagIndex = Enum.BagIndex or {}; "
+                      "Enum.BagIndex.Keyring = -1")
+        ids = e.lua.eval("function(I) return table.concat(I.BankBags(), ',') end")(e.ns.Inventory)
+        self.assertEqual(ids, "6,7,8,9,10,11,12")
+        self.assertEqual(e.errors(), [])
 
     def test_y_opens_its_menu_on_the_side_with_room(self):
         e = self.env()

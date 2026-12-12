@@ -180,6 +180,24 @@ local function MouseOver()
     return false
 end
 
+-- A window you are using (the game's or ours): the screen stays up the whole time it is open
+R.WINDOWS = {
+    "ContainerFrameCombinedBags", "ContainerFrame1", "ControllerCamHUD_Bags", "ControllerCamHUD_BagsBeside",
+    "BankFrame", "AuctionHouseFrame", "AuctionFrame", "MerchantFrame", "MailFrame", "TradeFrame", "LootFrame",
+    "ProfessionsFrame", "TradeSkillFrame", "CraftFrame", "ClassTrainerFrame", "TaxiFrame", "GossipFrame",
+    "QuestFrame", "CharacterFrame", "SpellBookFrame", "PlayerSpellsFrame", "PlayerTalentFrame", "FriendsFrame",
+    "CommunitiesFrame", "WorldMapFrame", "QuestLogFrame", "SettingsPanel", "GameMenuFrame", "StaticPopup1",
+    "ControllerCamHUD_GuideWindow", "ControllerCamHUD_ItemInfoWindow", "ControllerCamHUD_DuelWindow",
+    "ControllerCamHUD_PokerWindow", "ControllerCamHUD_BlackjackWindow", "ControllerCamHUD_LiarsDiceWindow",
+}
+
+function R.Window()
+    for _, name in ipairs(R.WINDOWS) do
+        if ns.ShownPlain(rawget(_G, name)) then return name end
+    end
+    return nil
+end
+
 -- Why the screen is up right now (a word, for /cchud padinfo), or nil
 function R.Reason()
     if ns.arranging or (ns.UnitFrames and ns.UnitFrames.unlocked) then return "arranging" end
@@ -188,6 +206,7 @@ function R.Reason()
     if UnitExists("target") and ns.Yes(UnitCanAttack("player", "target")) and not ns.Yes(UnitIsDead("target")) then
         return "enemy"
     end
+    if R.Window() then return "window" end
     if CursorOut() then return "cursor" end
     if MouseOver() then return "mouse" end
     return nil

@@ -204,17 +204,26 @@ local function CarriedBags()
     return list
 end
 
+-- The keyring, by either of the names a client gives it. This client numbers it -1, the old bank's own id: read as
+-- part of the bank, its keys and its empty slots turned up in the bank window (28 free slots at a full bank).
+local function IsKeyring(bag)
+    local index = Enum and Enum.BagIndex
+    return bag == rawget(_G, "KEYRING_CONTAINER") or (type(index) == "table" and bag == index.Keyring)
+end
+I.IsKeyring = IsKeyring
+
 local function BankBags()
-    local list = { BANK_CONTAINER or -1 }
+    local list, seen = {}, {}
+    local function add(bag)
+        if not seen[bag] and not IsKeyring(bag) then seen[bag] = true; list[#list + 1] = bag end
+    end
+    add(BANK_CONTAINER or -1)
     -- the bank's bags come after your own (the backpack, your bags and the reagent bag: they are never the bank's:
     -- one counted as a bank bag showed up as an extra bag, with its slots in the bank's total), each id once
     local mine = math.max(NUM_TOTAL_EQUIPPED_BAG_SLOTS or 0, NUM_BAG_SLOTS or 4)
-    local seen = { [list[1]] = true }
     local first = mine + 1
-    for bag = first, first + (NUM_BANKBAGSLOTS or 7) - 1 do
-        if not seen[bag] then seen[bag] = true; list[#list + 1] = bag end
-    end
-    if REAGENTBANK_CONTAINER and not seen[REAGENTBANK_CONTAINER] then list[#list + 1] = REAGENTBANK_CONTAINER end
+    for bag = first, first + (NUM_BANKBAGSLOTS or 7) - 1 do add(bag) end
+    if REAGENTBANK_CONTAINER then add(REAGENTBANK_CONTAINER) end
     -- the newer bank: your character's tabs, as the game lists them (any the range above missed)
     local fetch = C_Bank and C_Bank.FetchPurchasedBankTabIDs
     local kind = Enum and Enum.BankType and Enum.BankType.Character
@@ -222,7 +231,7 @@ local function BankBags()
         local ok, ids = pcall(fetch, kind)
         for _, bag in ipairs(ok and type(ids) == "table" and ids or {}) do
             bag = ns.Plain(bag)
-            if type(bag) == "number" and not seen[bag] then seen[bag] = true; list[#list + 1] = bag end
+            if type(bag) == "number" then add(bag) end
         end
     end
     return list
@@ -249,7 +258,10 @@ end
 function I:ScanBags()
     local rec = Record()
     if not rec then return end
-    rec.bags = Count(CarriedBags())
+    local carried = CarriedBags()
+    local keyring = rawget(_G, "KEYRING_CONTAINER")           -- (your keys are on you too)
+    if type(keyring) == "number" then carried[#carried + 1] = keyring end
+    rec.bags = Count(carried)
     if GetInventoryItemLink then rec.worn = Worn() end
     local money = GetMoney and GetMoney()
     if type(money) == "number" and not ns.IsSecret(money) then rec.money = money end

@@ -64,6 +64,29 @@ d.line([(8 * S, 17 * S), (24 * S, 17 * S)], fill=(30, 30, 40, 255), width=2 * S)
 d.ellipse([11 * S, 11 * S, 15 * S, 14 * S], fill=(255, 255, 255, 170))                       # a shine
 save(big.resize((w, h), Image.LANCZOS), "bobber")
 
+# wrap: one turn of a bandage round a bar (first aid): a slanted band of linen with its weave, drawn in colour
+w = h = 32
+big = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+d = ImageDraw.Draw(big)
+d.polygon([(12 * S, 1 * S), (28 * S, 1 * S), (20 * S, 31 * S), (4 * S, 31 * S)], fill=(150, 134, 104, 255))
+d.polygon([(13 * S, 2 * S), (26 * S, 2 * S), (19 * S, 30 * S), (6 * S, 30 * S)], fill=(238, 231, 208, 255))
+for i in range(4):                                                        # the weave
+    d.line([((11 - i * 2) * S, (8 + i * 6) * S), ((24 - i * 2) * S, (8 + i * 6) * S)], fill=(214, 204, 176, 255),
+           width=1 * S)
+d.line([(14 * S, 3 * S), (8 * S, 28 * S)], fill=(255, 252, 240, 255), width=2 * S)         # the fold's light
+save(big.resize((w, h), Image.LANCZOS), "wrap")
+
+# needle: a steel sewing needle, point down to the left, its eye and a tail of thread (tailoring, leatherworking)
+w = h = 32
+big = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+d = ImageDraw.Draw(big)
+d.line([(24 * S, 7 * S), (29 * S, 3 * S), (30 * S, 10 * S), (27 * S, 16 * S)], fill=(196, 60, 60, 255),
+       width=2 * S, joint="curve")                                        # the thread
+d.polygon([(3 * S, 29 * S), (23 * S, 6 * S), (27 * S, 10 * S)], fill=(70, 74, 86, 255))
+d.polygon([(5 * S, 27 * S), (23 * S, 7 * S), (26 * S, 10 * S)], fill=(214, 220, 232, 255))
+d.ellipse([22 * S, 7 * S, 25 * S, 10 * S], fill=(40, 42, 52, 255))         # the eye
+save(big.resize((w, h), Image.LANCZOS), "needle")
+
 # skull: white (tinted red in the game), for bosses and units far above your level.
 w = h = 32
 big = Image.new("L", (w * S, h * S), 0)
