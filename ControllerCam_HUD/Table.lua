@@ -76,12 +76,14 @@ function T.Hash(text)
     return Hex(a) .. Hex(b)
 end
 
--- The numbers 1..n in an order the key decides (the same key, the same order, on every HUD)
+-- The numbers 1..n in an order the key decides (the same key, the same order, on every HUD). From the hash's
+-- second half: its first half changes too evenly from one place to the next, which put some cards on top of
+-- the deck far more often than others.
 function T.Order(n, key)
     local order = {}
     for i = 1, n do order[i] = i end
     for i = n, 2, -1 do
-        local r = tonumber(T.Hash(key .. "/" .. i):sub(1, 8), 16) % i + 1
+        local r = tonumber(T.Hash(key .. "/" .. i):sub(9, 16), 16) % i + 1
         order[i], order[r] = order[r], order[i]
     end
     return order

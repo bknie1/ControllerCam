@@ -44240,7 +44240,7 @@ class TableGames(unittest.TestCase):
         party.run(remy.ns.Poker.SHOWN + 2)
         v = remy.ns.Poker.view
         if v.phase == "over":                                                 # one player has every chip
-            self.assertIn("has every chip", remy.ns.PokerWindow.frame.status.text)
+            self.assertIn("has every token", remy.ns.PokerWindow.frame.status.text)
             self.assertIn("New game", plain(remy.ns.PokerWindow.frame.hint.text))
         else:
             self.assertEqual(v.hand, 2)                                       # (or the next hand, without the one out)
@@ -44821,7 +44821,7 @@ class SoloTableGames(unittest.TestCase):
         if me == 0:
             self.assertIn("You are out of tokens. A starts a new game, with 1000 tokens each.", W.frame.status.text)
         else:
-            self.assertIn("%s has every chip." % e.mock.units.player.name, W.frame.status.text)
+            self.assertIn("%s has every token." % e.mock.units.player.name, W.frame.status.text)
         self.assertIn("New game", plain(W.frame.hint.text))
         self.press(e, W, "PAD1")
         v = P.view
