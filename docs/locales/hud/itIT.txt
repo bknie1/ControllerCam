@@ -2503,6 +2503,8 @@ Aspetto della guida da campo
 un libro: la pergamena del libro degli incantesimi del gioco attorno a un pannello marrone scuro, come le sue finestre degli istruttori; oppure la pagina scura dell'HUD
 Dimensione della guida da campo
 quanto grande viene disegnata la guida da campo, in percentuale della scala dell'interfaccia del gioco (100 è la dimensione delle finestre del gioco)
+Suoni della guida da campo
+i suoni di libro del gioco stesso quando la guida da campo si apre, si chiude e volta una pagina, e un rintocco quando ha qualcosa di nuovo da mostrare
 aprire o chiudere la guida da campo: le creature incontrate, i luoghi percorsi, ogni pesce, erba, minerale e pelle, dove si trova e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto, creatura o luogo
 Nessun posto libero sulle barre del controller. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
 Questo gioco non ha barre del controller per la Guida da campo. La aprono la sua macro o il suo tasto assegnato.

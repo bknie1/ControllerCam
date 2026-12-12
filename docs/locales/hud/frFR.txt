@@ -2503,6 +2503,8 @@ Apparence du guide de terrain
 un livre : le parchemin du grimoire du jeu autour d'un panneau brun foncé, comme ses fenêtres de maître ; ou la page sombre du HUD
 Taille du guide de terrain
 la taille à laquelle le guide de terrain est dessiné, en pourcentage de l'échelle d'interface du jeu (100 est la taille des fenêtres du jeu)
+Sons du guide de terrain
+les sons de livre du jeu lui-même quand le guide de terrain s'ouvre, se ferme et tourne une page, et un carillon quand il a quelque chose de nouveau à montrer
 ouvrir ou fermer le guide de terrain : les créatures rencontrées, les lieux parcourus, chaque poisson, herbe, minerai et cuir, où le trouver et ce qu'il rapporte, et ce qui vaut votre temps ; avec un morceau de nom, il s'ouvre sur cet objet, cette créature ou ce lieu
 Aucun emplacement libre sur vos barres de manette. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
 Ce jeu n'a pas de barres de manette pour le Guide de terrain. Sa macro ou son raccourci l'ouvre.
