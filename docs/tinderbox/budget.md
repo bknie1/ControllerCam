@@ -332,12 +332,12 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Caravan | 1 | 4.5 | 5.5 | 82% |  |
 | Bribe | 0 | 3.0 | 4.0 | 75% |  |
 | Plunder | 1 | 6.0 | 5.5 | 109% |  |
-| Goblin Bruiser | 2 | 7.0 | 9.0 | 78% |  |
+| Goblin Bruiser | 2 | 8.5 | 9.0 | 94% |  |
 | Trade Charter | 2 | 8.0 | 9.0 | 89% |  |
 | Gadgetzan Boom | 1 | 5.5 | 5.5 | 100% |  |
 | Market Crash | 1 | 5.5 | 5.5 | 100% |  |
 | Black Market | 0 | 4.0 | 5.0 | 80% |  |
-| Pay Day | 1 | 7.0 | 5.5 | 127% |  |
+| Pay Day | 1 | 6.7 | 5.5 | 121% |  |
 
 ## Band: Kobold
 
@@ -345,8 +345,8 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 |---|---|---|---|---|---|
 | Kobold Tunneler | 1 | 5.0 | 5.5 | 91% |  |
 | Kobold Miner | 1 | 6.0 | 5.5 | 109% |  |
-| Kobold Geomancer | 1 | 5.0 | 5.5 | 91% |  |
-| Candle Trade | 0 | 4.5 | 3.5 | 129% |  |
+| Kobold Geomancer | 1 | 6.0 | 5.5 | 109% |  |
+| Candle Trade | 0 | 5.0 | 3.5 | 143% | over |
 | Kobold Prospector | 1 | special | 5.5 | | |
 | You No Take Candle! | 2 | 10.0 | 9.0 | 111% |  |
 | Net | 0 | 1.8 | 2.0 | 90% |  |
@@ -489,6 +489,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Mana Burn (Priest): 56%, under
 - Purge (Shaman): 56%, under
 - Cure Disease (Priest): 56%, under
+- Candle Trade (Band: Kobold): 143%, over
 - Moonkin Form (Druid): 142%, over
 - Ice Armor (Mage): 142%, over
 - Frost Ward (Mage): 58%, under

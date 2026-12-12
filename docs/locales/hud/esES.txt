@@ -1743,16 +1743,15 @@ Auge del mercado: ingresos de ambos jugadores x%d durante %d turnos
 Quítale hasta %d monedas
 Pierden hasta %d monedas
 Toma una carta al azar del mercado y ponla en tu mano
-Gasta todas tus monedas: ese tanto más de ataque
-Si te falta energía, puedes pagar %d monedas en su lugar
+Por cada %d monedas que tengas, págalas: toma una carta al azar del mercado en tu mano
 Roba %d carta, %d más tras otro múrloc este turno
 Roba %d carta
 Tu última carta descartada vuelve a tu mano
 Tu fortaleza se repara lo que inflige
 Juega una carta al azar de su mazo por ti, gratis
 Una vez por partida
-Tinderbox: ahora tienes %d brasas, una por cada nivel por encima de %d.
 Nueva carta de Tinderbox: %s.
+Gana %d brasas o alcanza el nivel %d
 Consigue %d brasas
 bestias
 dragonantes
@@ -1768,9 +1767,8 @@ Se gana derrotando a %d %s (%d hasta ahora)
 kóbolds
 gnolls
 troggs
-Supera el primer nivel de la Bolsa
-O bien: %s con una ciudad goblin
 Derrota a %d %s
+O bien: %s con una ciudad goblin
 Derrota a un élite, raro o jefe entre los %s, o a %d de ellos
 Partida de Tinderbox %d: un HUD jugó una carta que no tenía.
 Partida de Tinderbox %d: el HUD del anfitrión dejó pasar una carta contra las reglas.
@@ -1810,8 +1808,7 @@ No hay mascota en juego.
 Ya hay una trampa puesta.
 No tienes monedas suficientes para esta carta.
 No tienes hallazgos que gastar.
-Una banda por mazo: saca primero las cartas de la otra banda.
-Seis cartas de una banda por mazo como máximo.
+Seis cartas de banda en un mazo como mucho.
 Entrante %d
 Entrante %d (%d embates)
 Todo ataque falla
@@ -1884,8 +1881,7 @@ roba %d
 listo para esquivar
 se queda en juego
 fuera para la partida
-contratado por %d monedas
-%d monedas por 1 de energía
+%d contratados del mercado
 pagó %d monedas
 un hallazgo: cada dado tirado dos veces
 lanzó %d de bloqueo

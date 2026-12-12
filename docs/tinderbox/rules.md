@@ -142,12 +142,15 @@ a deck that sets up big plays might go 2/5/3. The deck tab shows your current sh
   Strike or a Guard back.
 - Copies by rarity: up to **4** of a common card (cost 0-2), **2** of a rare card (cost 3 and up), **1** of a
   once-a-match card. A Rogue might run Sinister Strike x4 and Ambush x2.
+- Up to **6 band cards** (kobolds, gnolls, troggs), of any bands. Kin counts only a card's own band, so a deck
+  does most with one band.
 - On top of the core: the cards you take in the draft.
 
 ## The draft
 
 Each player brings 5 creature cards (earned by defeating creatures, as the Field Guide counts them). A player who
-has chosen fewer than 5 gets random creature cards for the rest, for that match only. Both
+has chosen fewer than 5 gets random creature cards for the rest, for that match only, one of them always a Goblin
+trade card, so a new character has coin to play with from the first match. Both
 players pick from the pool in snake order (A, B, B, A, A, ...), the player who goes second picks first. Every card
 goes home with its owner after the match.
 
@@ -163,8 +166,21 @@ Every match finished gives **Embers**:
 | a match you gave up | 0 | |
 
 Embers unlock your class's 40 cards in a fixed order (the class road). The first three are yours from the start,
-the next five come every 2 Embers, and the rest every 3. A card you have not earned shows only what it takes
-("Earn 12 Embers"), never what it is. Nothing is ever lost: drafted cards go home, and Embers only go up.
+the next five come every 2 Embers, and the rest every 3. Each card up to 51 Embers also comes with your level, at
+its Embers plus 9 ("Earn 12 Embers, or reach level 21"), read from the game: a lost save loses nothing levelling
+earned. A card you have not earned shows only what it takes, never what it is. Nothing is ever lost: drafted
+cards go home, and Embers only go up.
+
+## Where cards come from
+
+Unlocks add, they never gate. Someone may make a character just to play Tinderbox: a new level 1 character plays
+full matches straight away, solo and at a party table, with Strikes, Guards, three class cards and a draft fill
+that holds coin. Time in the world adds more on top, so a player who levels has more toys when they come back.
+
+Every unlock comes from the game's own record of you, never from another HUD game: defeats (as the Field Guide
+counts them), standing with the game's factions, quests done, and your level. Creature cards and band cards come
+from defeating their kind, Mrglcoin from 5 murlocs, the Goblin trade cards from mechanical foes or standing with
+the goblin towns, and class cards from Embers or level.
 
 The window says this itself, on the **Your deck** tab: "Embers unlock your class cards, one after another. Next
 one in 2." and what a match gives. After a match the result reads "+2 Embers, next class card in 3".

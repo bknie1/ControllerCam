@@ -785,8 +785,7 @@ local WHY = {
     traps = L["A trap is set already."],
     coin = L["Not enough coin for this card."],
     finds = L["No find to spend."],
-    band = L["One band to a deck: take out the other band's cards first."],
-    bandFull = L["Six cards of a band in a deck at most."],
+    bandFull = L["Six band cards in a deck at most."],
 }
 function W.WHY_OF(why) return WHY[why] end
 
@@ -1009,8 +1008,7 @@ function W.Did(play)
     if c.evade or c.dodge or c.counter or c.immune then Add("|cff8cccff" .. L["ready to dodge"] .. "|r") end
     if c.banner then Add(GOLD .. L["stays in play"] .. "|r") end
     if c.exhaust then Add(L["gone for the match"]) end
-    if play.hired then Add(GOLD .. L["hired for %d coin"]:format(play.hired) .. "|r") end
-    if play.exchanged then Add(GOLD .. L["%d coin for 1 energy"]:format(D.EXCHANGE) .. "|r") end
+    if play.hired then Add(GOLD .. L["hired %d from the market"]:format(play.hired) .. "|r") end
     if c.pay and c.pay.coin then Add(GOLD .. L["paid %d coin"]:format(c.pay.coin) .. "|r") end
     if play.bestOf then Add(GOLD .. L["a find: each die rolled twice"] .. "|r") end
     if play.hurled then Add(L["threw %d block"]:format(play.hurled)) end

@@ -1743,16 +1743,15 @@ Boom del mercato: rendita di entrambi i giocatori x%d per %d turni
 Prendi fino a %d delle loro monete
 Perdono fino a %d monete
 Prendi una carta a caso dal mercato e mettila in mano
-Spendi tutte le tue monete: altrettanto attacco in più
-Se ti manca energia, puoi pagare %d monete al suo posto
+Per ogni %d monete che hai, pagale: prendi in mano una carta a caso dal mercato
 Pesca %d carta, %d in più dopo un altro murloc in questo turno
 Pesca %d carta
 L'ultima carta che hai scartato torna nella tua mano
 La tua roccaforte si ripara di quanto infligge
 Gioca per te una carta a caso del suo mazzo, gratis
 Una volta per partita
-Tinderbox: ora hai %d braci, una per ogni livello oltre il %d.
 Nuova carta di Tinderbox: %s.
+Guadagna %d braci o raggiungi il livello %d
 Guadagna %d braci
 bestie
 draconidi
@@ -1768,9 +1767,8 @@ Si ottiene sconfiggendo %d %s (%d finora)
 coboldi
 gnoll
 trogg
-Supera il primo livello della Borsa
-Oppure: %s con una città goblin
 Sconfiggi %d %s
+Oppure: %s con una città goblin
 Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
 Partita di Tinderbox %d: un HUD ha giocato una carta che non aveva.
 Partita di Tinderbox %d: l'HUD dell'ospite ha lasciato passare una carta contro le regole.
@@ -1810,8 +1808,7 @@ Nessun famiglio in gioco.
 C'è già una trappola piazzata.
 Non hai abbastanza monete per questa carta.
 Nessuna scoperta da spendere.
-Una banda per mazzo: togli prima le carte dell'altra banda.
-Al massimo sei carte di una banda in un mazzo.
+Al massimo sei carte di banda in un mazzo.
 In arrivo %d
 In arrivo %d (%d colpi)
 Ogni attacco manca
@@ -1884,8 +1881,7 @@ pesca %d
 pronto a schivare
 resta in gioco
 fuori per la partita
-assoldato per %d monete
-%d monete per 1 energia
+%d ingaggiati dal mercato
 pagate %d monete
 una scoperta: ogni dado tirato due volte
 lanciata %d parata

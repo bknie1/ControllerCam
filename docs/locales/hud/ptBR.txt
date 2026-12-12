@@ -1743,16 +1743,15 @@ Alta do mercado: renda dos dois jogadores x%d por %d turnos
 Tome até %d moedas deles
 Eles perdem até %d moedas
 Pegue uma carta aleatória do mercado para a sua mão
-Gaste todas as suas moedas: esse tanto a mais de ataque
-Sem energia suficiente, você pode pagar %d moedas no lugar
+Para cada %d moedas que você tiver, pague-as: pegue uma carta aleatória do mercado para a mão
 Compre %d carta, %d a mais depois de outro murloc neste turno
 Compre %d carta
 A última carta que você descartou volta para a sua mão
 Sua fortaleza se recupera do que ela causa
 Joga uma carta aleatória do deck dele por você, de graça
 Uma vez por partida
-Tinderbox: agora você tem %d brasas, uma para cada nível acima de %d.
 Nova carta de Tinderbox: %s.
+Ganhe %d brasas ou alcance o nível %d
 Ganhe %d brasas
 feras
 dracônicos
@@ -1768,9 +1767,8 @@ Ganha-se derrotando %d %s (%d até agora)
 kobolds
 gnolls
 troggs
-Passe o primeiro nível da Bolsa
-Ou: %s com uma cidade goblin
 Derrote %d %s
+Ou: %s com uma cidade goblin
 Derrote um elite, raro ou chefe entre os %s, ou %d deles
 Partida de Tinderbox %d: um HUD jogou uma carta que não tinha.
 Partida de Tinderbox %d: o HUD do anfitrião deixou passar uma carta contra as regras.
@@ -1810,8 +1808,7 @@ Nenhum mascote em jogo.
 Já há uma armadilha armada.
 Moedas insuficientes para esta carta.
 Nenhum achado para gastar.
-Um bando por baralho: tire primeiro as cartas do outro bando.
-No máximo seis cartas de um bando por baralho.
+No máximo seis cartas de bando em um baralho.
 Chegando %d
 Chegando %d (%d investidas)
 Todo ataque erra
@@ -1884,8 +1881,7 @@ compra %d
 pronto para esquivar
 fica em jogo
 fora da partida
-contratado por %d moedas
-%d moedas por 1 de energia
+%d contratados no mercado
 pagou %d moedas
 um achado: cada dado rolado duas vezes
 arremessou %d de bloqueio

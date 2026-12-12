@@ -109,8 +109,8 @@ def value(c):
         v += COIN["buy"]
     if c["market"] is not None:
         v += COIN["crash"] if c["market"] == 0 else COIN["boom"]
-    if c["cashOut"]:
-        v += c["cashOut"] * COIN["held"]
+    if c["hireAll"]:
+        v += COIN["held"] / c["hireAll"] * COIN["buy"]
     if c["banner"]:
         turns = c["lasts"] or LASTING_TURNS
         if c["pointLasts"]:
