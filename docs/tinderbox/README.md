@@ -14,6 +14,7 @@ If Hearthstone is the warm fire you come home to, a tinderbox is the fire you ca
 | [system.md](system.md) | **The game without its theme**: every number, the order things happen in, the card model, fair play, progression, balance. Start here to build Tinderbox in another format. |
 | [rules.md](rules.md) | The rules as a player reads them, with the Warcraft names. |
 | [cards.md](cards.md) | The class and suit design: each class's mechanic, the four suits, the 40-card shape, unlocking, and the ideas planned for later. |
+| [mercenaries.md](mercenaries.md) | Proposed (2026-12-12): mercenary bands (kobolds, gnolls, troggs, murlocs, goblins), borrowed skills, stores and coin kept between turns, the Market, sources from reputation, quests and kills, and the Ember floor by level. |
 | [budget.md](budget.md) | Every card's points against what its cost allows (made by `tests/tinderbox_budget.py`). |
 | [grid.md](grid.md) | Every deck played against every other deck, with win rates per deck and per card (made by `tests/tinderbox_grid.py`). |
 
