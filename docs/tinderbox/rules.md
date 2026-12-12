@@ -46,6 +46,7 @@ What the window shows, and where, so a player can follow a match without reading
 | Top right | the other player, the same |
 | Beside each | the player as their own character. A card played is an attack, a spell or a guard; a swing that lands is a blow. A creature card brings its creature out for the attack. The winner cheers, the loser falls |
 | Middle | the cards played: yours from the left, theirs from the right, with what each did under it. A card they play is shown large for a moment |
+| End of each lane | a running total where the cards are, so the table is read in the middle. At the end of theirs: "Incoming 12" (and the swing count), what your block stops, and on your turn what ending it now costs: "You take 4". At the end of yours: "Sending 8" and what they hold against it (their block, dodges, "Every attack misses"). The frames keep their own figures. The cards come first: where the row leaves too little room the totals are narrower, and left out under that |
 | Top middle | their hand, face down |
 | Bottom middle | your hand, held as a fan: the picked card large and raised, the rest smaller. Small and dim while it is not your turn |
 | Top left, your turn | what ending the turn now costs: "End turn: you take 4", and what your block and dodges stop |
