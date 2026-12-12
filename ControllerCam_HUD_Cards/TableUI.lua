@@ -147,11 +147,18 @@ U.STRATA = "DIALOG"
 U.LAYERS = { "BACKGROUND", "LOW", "MEDIUM", "HIGH", "DIALOG", "FULLSCREEN", "FULLSCREEN_DIALOG", "TOOLTIP" }
 U.windows = {}
 
--- The layer to drop to while you type (nil: not typing, or the chat already shows over the table)
-function U.TypingLayer()
+-- The box you are typing in, or nil when you are not typing
+function U.Typing()
     if type(ChatEdit_GetActiveWindow) ~= "function" then return nil end
     local ok, box = pcall(ChatEdit_GetActiveWindow)
-    if not (ok and box) then return nil end
+    if ok and type(box) == "table" then return box end
+    return nil
+end
+
+-- The layer to drop to while you type (nil: not typing, or the chat already shows over the table)
+function U.TypingLayer()
+    local box = U.Typing()
+    if not box then return nil end
     local low
     for _, f in ipairs({ box, box.chatFrame or DEFAULT_CHAT_FRAME }) do
         local okS, layer = pcall(f.GetFrameStrata, f)
@@ -172,9 +179,11 @@ do
         wait = wait - (elapsed or 0)
         if wait > 0 then return end
         wait = 0.1
-        local layer
+        local layer, typing
         for _, f in ipairs(U.windows) do
             if f:IsShown() then
+                if typing == nil then typing = U.Typing() ~= nil end
+                if typing then U.ChatOff(f) end                -- (the chat is in sight now: no line of it here)
                 layer = layer or U.TypingLayer() or U.STRATA
                 if f.layer ~= layer then
                     f.layer = layer
@@ -186,6 +195,149 @@ do
             end
         end
     end))
+end
+
+---------------------------------------------------------------------------
+-- The newest party chat line: what was last said in your party (or raid, or instance group), in one line at the
+-- top of the footer, over the buttons' line: "[Party] Name: message", in that chat's colour. A table hides the
+-- chat under it (Tinderbox takes the whole screen), so a word from the party still reaches you at the table.
+-- Heard from the game's chat events on a frame of our own: nothing of the chat's is called (Chat.lua) and no
+-- message filter is added. The channel's words are the game's own (its "[Party] %s:", else its word for the
+-- channel), so they need no translation. The name is without its realm; your own lines show too.
+-- It fades U.CHAT_HOLD seconds after it came (with animations reduced it goes then, at once); the next one takes
+-- its place. Nothing shows while you type (the chat is in sight then) or with no table open.
+-- Its room is kept while you are in a group, so the table does not move when a line comes.
+-- What was said, and even who said it, may be secret on this client. A secret is never compared, joined or
+-- measured: it goes as it is to a font string of its own (who and what in separate ones, cut with "..." by the
+-- game at their width). Where even that fails, "[Party] ..." shows that something was said.
+---------------------------------------------------------------------------
+U.CHAT_HOLD, U.CHAT_OUT = 8, 1          -- seconds a line stays, then fades over
+U.CHAT_GAP = 6                          -- between it and the buttons' line
+U.CHAT_WHO = 140                        -- the room for a name the game keeps secret (it cannot be measured)
+U.PARTY = { 0.67, 0.67, 1 }             -- party chat's colour, where the game's (ChatTypeInfo) cannot be read
+-- Each event heard: its chat type (its colour, its CHAT_<type>_GET), then the game's words for the channel, the
+-- first one the client has
+U.CHATS = {
+    CHAT_MSG_PARTY = { "PARTY", "CHAT_MSG_PARTY", "PARTY" },
+    CHAT_MSG_PARTY_LEADER = { "PARTY_LEADER", "CHAT_MSG_PARTY_LEADER", "PARTY_LEADER", "CHAT_MSG_PARTY", "PARTY" },
+    CHAT_MSG_RAID = { "RAID", "CHAT_MSG_RAID", "RAID" },
+    CHAT_MSG_RAID_LEADER = { "RAID_LEADER", "CHAT_MSG_RAID_LEADER", "RAID_LEADER", "CHAT_MSG_RAID", "RAID" },
+    CHAT_MSG_INSTANCE_CHAT = { "INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT", "INSTANCE_CHAT", "CHAT_MSG_PARTY", "PARTY" },
+    CHAT_MSG_INSTANCE_CHAT_LEADER = { "INSTANCE_CHAT_LEADER", "CHAT_MSG_INSTANCE_CHAT_LEADER", "INSTANCE_CHAT_LEADER",
+                                      "CHAT_MSG_INSTANCE_CHAT", "INSTANCE_CHAT", "CHAT_MSG_PARTY", "PARTY" },
+}
+
+local function Game(name)                -- one of the game's own strings, or nil
+    local v = rawget(_G, name)
+    if type(v) ~= "string" or ns.IsSecret(v) or v == "" then return nil end
+    return v
+end
+
+-- "[Party] Name:" in the game's own words: its chat's own "[Party] %s:" (without the link on the channel's name),
+-- else "[Party]" and the name; with no name (none, or secret), "[Party]" alone. nil: the game has no word for it
+function U.ChatHead(event, name)
+    local kind = U.CHATS[event]
+    if not kind then return nil end
+    local fmt = name and Game("CHAT_" .. kind[1] .. "_GET")
+    if fmt then
+        local ok, s = pcall(string.format, fmt, name)
+        if ok and type(s) == "string" and s:find(name, 1, true) then
+            s = s:gsub("|H.-|h(.-)|h", "%1")
+            s = s:gsub("%s+$", "")
+            return s
+        end
+    end
+    local word
+    for i = 2, #kind do word = word or Game(kind[i]) end
+    if not name then return word and ("[" .. word .. "]") or nil end
+    return word and ("[%s] %s:"):format(word, name) or (name .. ":")
+end
+
+function U.ChatColour(event)
+    local kind = U.CHATS[event]
+    local info = type(ChatTypeInfo) == "table" and kind and ChatTypeInfo[kind[1]]
+    if type(info) == "table" and type(info.r) == "number" and type(info.g) == "number" and type(info.b) == "number"
+        and not ns.IsSecret(info.r) then
+        return info.r, info.g, info.b
+    end
+    return U.PARTY[1], U.PARTY[2], U.PARTY[3]
+end
+
+-- In a group of any kind (party, raid, or one the game made for an instance)
+function U.InGroup()
+    if type(IsInGroup) ~= "function" then return false end
+    local ok, home = pcall(IsInGroup)
+    if ok and ns.Yes(home) then return true end
+    local okI, inst = pcall(IsInGroup, LE_PARTY_CATEGORY_INSTANCE or 2)
+    return okI and ns.Yes(inst) or false
+end
+
+function U.ChatOff(frame)
+    local line = frame and frame.chatLine
+    if not line then return end
+    line.at = nil
+    line:Hide()
+end
+
+-- One line heard, on one open window (heard: event, text, secret: the text is; name: the short name, nil when
+-- there is none or it is secret; hidden: the sender is secret, and sender as the game gave it)
+function U.ChatLine(frame, heard)
+    local line = frame.chatLine
+    if not line then return end
+    if not frame.chatRoom then                           -- (a group just formed: room made, and the game laid out)
+        U.Footer(frame)
+        local W = frame.owner
+        if frame.chatRoom and W and W.Refresh then W:Refresh() end
+        if not frame.chatRoom then return end
+    end
+    local total = (frame.w or U.WIDTH) - U.PAD * 2
+    local r, g, b = U.ChatColour(heard.event)
+    for _, fs in ipairs({ line.head, line.who, line.text }) do fs:SetTextColor(r, g, b) end
+    local head = U.ChatHead(heard.event, heard.name)
+    local headW = head and K.Measure(frame, head, U.TEXT.body) or 0
+    headW = head and math.min(math.ceil(headW) + 2, math.floor(total / 2)) or 0
+    line.head:SetText(head or "")
+    line.head:SetWidth(headW)
+    local after, used = line.head, headW
+    line.who:Hide()
+    if heard.hidden then                                 -- (a name kept secret: as it is, in its own font string)
+        if pcall(line.who.SetText, line.who, heard.sender) then
+            line.who:Show()
+            after, used = line.who, used + 4 + U.CHAT_WHO
+        end
+    end
+    line.text:ClearAllPoints()
+    line.text:SetPoint("BOTTOMLEFT", after, "BOTTOMRIGHT", used > 0 and 5 or 0, 0)
+    line.text:SetWidth(math.max(20, total - used - 5))
+    if pcall(line.text.SetText, line.text, heard.text) then
+        line.path = heard.secret and "secret" or "plain"
+    else
+        line.text:SetText("...")                         -- (something was said: the game would not let it show)
+        line.path = "marker"
+    end
+    line:SetAlpha(1)
+    line:Show()
+    line.at = Now()
+end
+
+-- A line of party chat as it comes, onto every open table
+function U.Heard(event, text, sender)
+    if not U.CHATS[event] then return end
+    local secret = ns.IsSecret(text)
+    if not secret and (type(text) ~= "string" or text == "") then return end
+    if U.Typing() then return end
+    local hidden = ns.IsSecret(sender)
+    local name = (not hidden and type(sender) == "string") and sender:match("^([^-]+)") or nil
+    local heard = { event = event, text = text, secret = secret, name = name, hidden = hidden, sender = sender }
+    for _, f in ipairs(U.windows) do
+        if f:IsShown() then U.ChatLine(f, heard) end
+    end
+end
+
+do
+    local ear = CreateFrame("Frame")
+    for event in pairs(U.CHATS) do pcall(ear.RegisterEvent, ear, event) end
+    ear:SetScript("OnEvent", ns.Protect(function(_, event, text, sender) U.Heard(event, text, sender) end))
 end
 
 function U.Window(name, title, W, clock)
@@ -262,6 +414,17 @@ function U.Window(name, title, W, clock)
         wait = 0.5
         if clock then clock() end
     end))
+    local line = CreateFrame("Frame", nil, frame)       -- the newest party chat line (U.ChatLine): placed by U.Footer
+    line.head, line.who, line.text = U.Text(line, "body"), U.Text(line, "body"), U.Text(line, "body")
+    for _, fs in ipairs({ line.head, line.who, line.text }) do
+        if fs.SetWordWrap then fs:SetWordWrap(false) end  -- (one line: the game cuts it with "..." at its width)
+        if fs.SetMaxLines then fs:SetMaxLines(1) end
+    end
+    line.head:SetPoint("BOTTOMLEFT", line, "BOTTOMLEFT", 0, 0)
+    line.who:SetPoint("BOTTOMLEFT", line.head, "BOTTOMRIGHT", 4, 0)
+    line.who:SetWidth(U.CHAT_WHO)
+    line:Hide()
+    frame.chatLine, frame.owner = line, W
     W.frame = frame
     U.Bands(frame)
     return frame
@@ -413,6 +576,19 @@ function U.Footer(frame)
     end
     local hintH = math.max(lineH, rows * 14)
     frame.footH = U.PAD * 0.6 + hintH + 10
+    local line = frame.chatLine                           -- (in a group: room over the buttons' line for party chat)
+    frame.chatRoom = line and U.InGroup() or false
+    if frame.chatRoom then
+        local _, chatH = K.Measure(frame, "Xg", U.TEXT.body)
+        local y = U.PAD * 0.6 + hintH + U.CHAT_GAP
+        line:ClearAllPoints()
+        line:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", U.PAD, y)
+        line:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -U.PAD, y)
+        line:SetHeight(chatH)
+        frame.footH = frame.footH + chatH + U.CHAT_GAP
+    else
+        U.ChatOff(frame)
+    end
     frame.footRule:ClearAllPoints()
     frame.footRule:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", U.PAD, frame.footH)
     frame.footRule:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -U.PAD, frame.footH)
@@ -502,6 +678,7 @@ function U.Hints(W, hints, choices)
 end
 
 function U.Open(W)
+    U.ChatOff(W.frame)                                    -- (a line from before it was closed is old news)
     if W.frame.wide then U.Fit(W.frame) end
     W.frame:Show()
     W.keys:Set(true)
@@ -510,7 +687,7 @@ end
 
 function U.Close(W)
     local shown = W.frame and W.frame:IsShown()
-    if W.frame then W.frame:Hide() end
+    if W.frame then W.frame:Hide(); U.ChatOff(W.frame) end
     if W.keys then W.keys:Set(false) end
     for _, k in pairs(W.act or {}) do k:Set(false) end
     if shown then U.Sound("close") end
@@ -768,8 +945,17 @@ function U.PaintCup(frame, c, count, lifted, delay)
     Moved(c, "cup", delay, "roll")
 end
 
--- One frame of every card still moving, and of the banner
+-- One frame of every card still moving, of the banner, and of the party chat line fading
 function U.Step(frame, dt)
+    local line = frame.chatLine
+    if line and line.at then
+        local t = Now() - line.at - U.CHAT_HOLD
+        if t >= U.CHAT_OUT or (t >= 0 and ns.Calm()) then
+            U.ChatOff(frame)
+        elseif t > 0 then
+            line:SetAlpha(1 - t / U.CHAT_OUT)
+        end
+    end
     for c in pairs(frame.moving) do
         local m = c.move
         if not m then

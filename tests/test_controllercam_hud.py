@@ -46472,6 +46472,184 @@ class TableLook(unittest.TestCase):
         self.assertEqual(len(played()), before)                                # quiet
         self.assertEqual(e.errors(), [])
 
+    # ---- the newest party chat line ----------------------------------------------------------------------------
+    GAMES = (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow"),
+             ("dice", "LiarsDiceWindow"))
+
+    def chat_table(self, cmd="poker", party=True, db=None, e=None):
+        """A table open while you are in a party with Kel (party=True), its window's frame."""
+        e = e or seeded(Env(modules=["ControllerCam_HUD_Cards"], db=db), 5)
+        if party:
+            e.mock.units.party1 = e.lua.table(name="Kel", health=500, healthMax=500, level=25)
+        e.cmd(cmd)
+        name = dict(self.GAMES)[cmd]
+        self.assertTrue(e.ns[name].frame.shown)
+        return e, e.ns[name].frame
+
+    def test_party_chat_shows_its_newest_line_on_an_open_table_with_the_games_word_and_a_short_name(self):
+        e, F = self.chat_table()
+        U, line = e.ns.TableUI, F.chatLine
+        me = e.mock.units.player.name
+        self.assertTrue(F.chatRoom)                                            # (room kept in a group)
+        self.assertFalse(line.shown)                                           # nothing said yet
+        e.g.CHAT_MSG_PARTY = "Party"
+        e.mock.fire("CHAT_MSG_PARTY", "Deal me in", "Kel-Forever")
+        self.assertTrue(line.shown)
+        self.assertEqual(line.head.text, "[Party] Kel:")                       # the realm left off
+        self.assertEqual(line.text.text, "Deal me in")
+        self.assertEqual(line.path, "plain")
+        self.assertEqual([round(v, 2) for v in list(line.text.tcolor.values())[:3]], list(U.PARTY.values()))
+        # the game's own "[Party Leader] %s:", without the link on the channel's name; your own lines show too
+        e.g.CHAT_PARTY_LEADER_GET = "|Hchannel:PARTY|h[Party Leader]|h %s: "
+        e.mock.fire("CHAT_MSG_PARTY_LEADER", "Antes up", me + "-Forever")
+        self.assertEqual(line.head.text, "[Party Leader] %s:" % me)
+        self.assertEqual(line.text.text, "Antes up")                           # (the new line in the old one's place)
+        # a raid leader, where the client has only the word "Raid": that word, in the raid's own colour
+        e.g.RAID = "Raid"
+        e.lua.execute("ChatTypeInfo.RAID_LEADER = { r = 1, g = 0.28, b = 0.04 }")
+        e.mock.fire("CHAT_MSG_RAID_LEADER", "Pull in ten", "Kel")
+        self.assertEqual(line.head.text, "[Raid] Kel:")
+        self.assertEqual([round(v, 2) for v in list(line.text.tcolor.values())[:3]], [1, 0.28, 0.04])
+        e.mock.fire("CHAT_MSG_INSTANCE_CHAT", "", "Kel")                       # (nothing said: nothing changes)
+        self.assertEqual(line.text.text, "Pull in ten")
+        self.assertEqual(e.errors(), [])
+
+    def test_the_party_chat_line_fades_after_its_time_and_with_animations_reduced_simply_goes(self):
+        e, F = self.chat_table()
+        U, line = e.ns.TableUI, F.chatLine
+        e.mock.fire("CHAT_MSG_PARTY", "Your turn", "Kel-Forever")
+        e.update(U.CHAT_HOLD - 0.3, 0.1)
+        self.assertTrue(line.shown)
+        self.assertEqual(line.alpha, 1)
+        e.update(0.3 + U.CHAT_OUT / 2, 0.1)
+        self.assertTrue(line.shown)
+        self.assertLess(line.alpha, 1)                                         # fading
+        self.assertGreater(line.alpha, 0)
+        e.update(U.CHAT_OUT, 0.1)
+        self.assertFalse(line.shown)
+        self.assertEqual(e.errors(), [])
+        e, F = self.chat_table(db="{ v = 9, reduceMotion = true }")
+        line = F.chatLine
+        e.mock.fire("CHAT_MSG_PARTY", "Your turn", "Kel-Forever")
+        seen = []
+        for _ in range(int((U.CHAT_HOLD + 0.5) / 0.1)):
+            e.update(0.1, 0.1)
+            seen.append((bool(line.shown), line.alpha))
+        self.assertTrue(all(a == 1 for shown, a in seen if shown))            # never part faded
+        self.assertFalse(line.shown)                                           # gone at its time
+        self.assertEqual(e.errors(), [])
+
+    def test_a_secret_party_line_shows_as_the_game_gives_it_and_never_errors(self):
+        e, F = self.chat_table()
+        line = F.chatLine
+        e.g.CHAT_MSG_PARTY = "Party"
+        e.lua.execute("""
+            local function no() error("attempted to use a secret value") end
+            function STRICT_SECRET()
+                return setmetatable({ secret = true }, { __concat = no, __len = no, __lt = no, __le = no,
+                                                         __call = no, __unm = no, __add = no })
+            end
+        """)
+        said = e.lua.eval("STRICT_SECRET()")
+        e.mock.fire("CHAT_MSG_PARTY", said, "Kel-Forever")
+        self.assertTrue(line.shown)
+        self.assertEqual(line.head.text, "[Party] Kel:")
+        self.assertTrue(e.same(line.text.text, said))                          # handed over as it is
+        self.assertEqual(line.path, "secret")
+        who = e.lua.eval("STRICT_SECRET()")                                   # who said it kept secret too
+        e.mock.fire("CHAT_MSG_PARTY", said, who)
+        self.assertEqual(line.head.text, "[Party]")
+        self.assertTrue(line.who.shown and e.same(line.who.text, who))
+        self.assertTrue(e.same(line.text.text, said))
+        e.lua.execute("""                                                       -- (a client that will not show it)
+            local fs = ControllerCamHUD.ns.PokerWindow.frame.chatLine.text
+            fs.SetText = function(self, t) if issecretvalue(t) then error("secret") end self.text = t end
+        """)
+        e.mock.fire("CHAT_MSG_PARTY", said, "Kel-Forever")
+        self.assertEqual((line.head.text, line.text.text, line.path), ("[Party] Kel:", "...", "marker"))
+        self.assertTrue(line.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_guild_and_say_never_show_on_the_table_nor_party_chat_while_you_type_or_with_no_table_open(self):
+        e, F = self.chat_table()
+        line = F.chatLine
+        for event in ("CHAT_MSG_GUILD", "CHAT_MSG_SAY", "CHAT_MSG_OFFICER", "CHAT_MSG_WHISPER", "CHAT_MSG_CHANNEL"):
+            e.mock.fire(event, "Anyone for a game?", "Wren-Forever")
+            self.assertFalse(line.shown, event)
+        e.mock.fire("CHAT_MSG_PARTY", "Hello", "Kel-Forever")
+        self.assertTrue(line.shown)
+        e.lua.execute("""
+            CHAT_BOX = CreateFrame("EditBox"); CHAT_BOX:SetFrameStrata("LOW")
+            TYPING = true
+            function ChatEdit_GetActiveWindow() return TYPING and CHAT_BOX or nil end
+        """)
+        e.update(0.3, 0.1)
+        self.assertFalse(line.shown)                                           # you type: the chat is in sight
+        e.mock.fire("CHAT_MSG_PARTY", "Still there?", "Kel-Forever")
+        self.assertFalse(line.shown)
+        e.lua.execute("TYPING = false")
+        e.update(0.3, 0.1)
+        self.assertFalse(line.shown)
+        e.cmd("poker")                                                         # closed
+        self.assertFalse(F.shown)
+        e.mock.fire("CHAT_MSG_PARTY", "Back in a minute", "Kel-Forever")
+        e.cmd("poker")                                                         # open again: nothing from before
+        self.assertTrue(F.shown)
+        self.assertFalse(line.shown)
+        self.assertEqual(e.errors(), [])
+        e, F = self.chat_table(party=False)                                    # alone: no room kept, the table as it was
+        self.assertFalse(F.chatRoom)
+        foot = F.footH
+        e.mock.units.party1 = e.lua.table(name="Kel", health=500, healthMax=500, level=25)
+        e.mock.fire("CHAT_MSG_PARTY", "Hi", "Kel-Forever")                     # a group just formed: room made
+        self.assertTrue(F.chatRoom and F.chatLine.shown)
+        self.assertGreater(F.footH, foot)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_party_chat_line_keeps_clear_of_the_buttons_line_and_the_table_on_both_test_screens(self):
+        """At 1024 x 576 with the text at 1.5 (a TV) and 1366 x 768 at 1, on every table: the line sits between the
+        buttons' line and the table, on the window, and a long one is cut to its width."""
+        import sys
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import layout
+        long = "Is anyone else seeing this? " * 12
+        for screen, text in (((1024, 576), 1.5), ((1366, 768), 1)):
+            for cmd, name in self.GAMES:
+                e = seeded(layout.new_env(screen=screen, game_frames=[], modules=["ControllerCam_HUD_Cards"],
+                                          db="{ v = 9, textScale = %s }" % text), 5)
+                e, F = self.chat_table(cmd, e=e)
+                where = "%s at %s, %s" % (screen, text, name)
+                e.g.CHAT_MSG_PARTY = "Party"
+                e.mock.fire("CHAT_MSG_PARTY", long, "Kelthuzadsson-Forever")
+                e.update(0.5, 0.1)
+                line = F.chatLine
+                self.assertTrue(line.shown, where)
+
+                def rect(x):
+                    r = e.lay.rect(x)
+                    r = r[0] if isinstance(r, tuple) else r
+                    self.assertTrue(r, "no place: %s" % where)
+                    return (r[1], r[2], r[3], r[4])
+
+                def cross(a, b):
+                    return min(a[2], b[2]) - max(a[0], b[0]) > 0.5 and min(a[3], b[3]) - max(a[1], b[1]) > 0.5
+
+                win, body, hint = rect(F), rect(F.body), rect(F.hint)
+                hints = [hint] + [rect(c) for c in (F.hint.hintChips or {}).values() if c.shown]
+                parts = [rect(line.head), rect(line.text)]
+                for r in parts:
+                    self.assertGreaterEqual(r[0], win[0] + e.ns.TableUI.PAD - 0.5, where)   # on the window
+                    self.assertLessEqual(r[2], win[2] - e.ns.TableUI.PAD + 0.5, where)
+                    self.assertLessEqual(r[3], body[1] - e.ns.TableUI.LEATHER + 0.5, where)   # under the table
+                    self.assertLessEqual(r[3] - r[1], 1.3 * 11 * text * 1.2, where)     # one line
+                    for h in hints:
+                        self.assertFalse(cross(r, h), "on the buttons' line: %s" % where)
+                    self.assertGreaterEqual(r[1], max(h[3] for h in hints) - 0.5, where)
+                self.assertFalse(cross(parts[0], parts[1]), where)
+                self.assertEqual(e.errors(), [], where)
+
     # ---- Liar's Dice -------------------------------------------------------------------------------------------
     def dice_alone(self, e, rolls=None, goblins=None):
         """Sit down against goblins who do what the test says (D.Bot.Choose = e.goblin), with the dice named."""
