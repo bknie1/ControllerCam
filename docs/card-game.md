@@ -264,7 +264,14 @@ party").
     up and the next is sealed. Every card but the house's hidden one is face up, so each HUD counts what it saw
     and the coach works here too. Chips at a party's table are the table's: not kept, and they earn no
     achievements. The host starts a new match when one ends.
-  - Not built yet: splitting a pair, insurance and surrender.
+  - A pair splits (RB), alone at the table: two hands side by side, each with its own bet and a second card at
+    once; a double after it; split Aces get one card each; a 21 on a split hand is not a blackjack; one split a
+    hand. Two house rules of Azeroth, alone at the table too. Kodo's Charge: five cards without a bust win the
+    hand at even money, for you and the NPC players, not the house. The Lucky Coin: a blackjack of one faction
+    earns it (kept with your chips); it takes back the next card that busts you and another comes; a blackjack
+    of one faction while you hold it pays 2 to 1. By `tests/blackjack_edge.py` the player is 6.1% behind without
+    any of it and 3.0% behind with all three. Left out on purpose: insurance and surrender (they only cost
+    money). Not at a party's table yet: one hand each there, no Charge, no coin.
   - Kept between sessions (`ns.db.blackjack`): chips, bank, seats, hands, won, most, matches, matches won and
     achievements. The debug report shows the line, with the shoe and the count.
 - **Not yet seen in the game:** both windows, the NPC players' pace, and whether they feel too loose or too tight.

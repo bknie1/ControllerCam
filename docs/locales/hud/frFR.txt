@@ -1388,24 +1388,35 @@ Haut fait : %s. %s
 Carte
 Rester
 Doubler : %d de plus
+Séparer : %d de plus
 Une nouvelle partie
 Donner : mise %d
 Masquer le compte
 Afficher le compte
-Blackjack ! Tu gagnes %d.
-Tu gagnes %d.
 La banque saute. Tu gagnes %d.
+Tu gagnes %d.
+Tu perds %d.
+Quitte : tes mises te reviennent.
+Blackjack d'une seule faction ! Tu gagnes %d et la pièce porte-bonheur.
+Blackjack ! Tu gagnes %d.
+Le blackjack d'une seule faction paie 2 contre 1 ! Tu gagnes %d.
+Charge du kodo ! Cinq cartes : tu gagnes %d.
 Égalité : ta mise te revient.
 Plus de 21 : tu perds %d.
 La banque a un blackjack. Tu perds %d.
 La banque gagne. Tu perds %d.
 La maison n'a pas pu tout payer.
+La pièce porte-bonheur a repris une carte.
+Charge du kodo
+Toi : %d
+Charge du kodo : cinq cartes sans sauter gagnent la main. La pièce porte-bonheur : un blackjack d'une seule faction te la donne, et elle reprend la prochaine carte qui te fait sauter.
 Tu as ruiné la maison ! La partie est à toi.
 La maison est ruinée, mais %s a plus de jetons que toi : la partie est pour lui.
 Tu n'as plus de jetons : la maison gagne la partie.
 carte
 rester
 doubler
+séparer
 Un sabot neuf : le compte repart de 0.
 Le compte : %+d, par paquet %+.1f, %d cartes restantes.
 Le manuel dit : %s.
@@ -1434,13 +1445,14 @@ Un gobelin du cartel Gentepression distribue et joue pour te battre. Ruine la ba
 La banque : %d
 La banque : %d visible
 La banque
-Toi : %d
 Banque de la maison : %d
 Choisis ta mise avec la croix directionnelle, puis A donne les cartes.
 Les autres jouent leurs mains.
 La maison tire jusqu'à battre la meilleure main restante, ou sauter.
+%d jetons et la pièce porte-bonheur
 Dette : %d
 Ta mise : %d
+La pièce porte-bonheur !
 Tu as ruiné la maison !
 %s gagne la partie
 La maison gagne la partie
@@ -1795,7 +1807,6 @@ Au draft
 Braises %d
 Continuer
 Choisir une carte
-ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un deck de dix cartes et les cartes prises lors d'un draft, essaient tour à tour d'abattre la forteresse de l'autre. Joue contre le Mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
 N

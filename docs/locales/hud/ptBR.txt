@@ -1388,24 +1388,35 @@ Conquista: %s. %s
 Pedir carta
 Parar
 Dobrar: mais %d
+Dividir: mais %d
 Uma nova partida
 Dar as cartas: aposta %d
 Ocultar a contagem
 Mostrar a contagem
-Blackjack! Você ganha %d.
-Você ganha %d.
 A banca estourou. Você ganha %d.
+Você ganha %d.
+Você perde %d.
+Ficou no zero: suas apostas voltam para você.
+Blackjack de uma só facção! Você ganha %d e a moeda da sorte.
+Blackjack! Você ganha %d.
+Blackjack de uma só facção paga 2 para 1! Você ganha %d.
+Investida do kodo! Cinco cartas: você ganha %d.
 Empate: sua aposta volta para você.
 Passou de 21: você perde %d.
 A banca tem blackjack. Você perde %d.
 A banca ganha. Você perde %d.
 A casa não conseguiu pagar tudo.
+A moeda da sorte levou uma carta de volta.
+Investida do kodo
+Você: %d
+Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: você a ganha com um blackjack de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
 Você quebrou a banca! A partida é sua.
 A casa quebrou, mas %s tem mais fichas que você: a partida é dele.
 Suas fichas acabaram: a casa vence a partida.
 pedir carta
 parar
 dobrar
+dividir
 Um sapato novo: a contagem recomeça do 0.
 A contagem: %+d, por baralho %+.1f, restam %d cartas.
 O manual diz: %s.
@@ -1434,13 +1445,14 @@ Fora
 A banca: %d
 A banca: %d à mostra
 A banca
-Você: %d
 Banca da casa: %d
 Escolha sua aposta com o direcional, depois A dá as cartas.
 Os outros jogam suas mãos.
 A casa compra até vencer a melhor mão de pé, ou estourar.
+%d fichas e a moeda da sorte
 Dívida: %d
 Sua aposta: %d
+A moeda da sorte!
 Você quebrou a banca!
 %s vence a partida
 A casa vence a partida
@@ -1795,7 +1807,6 @@ No draft
 Brasas %d
 Continuar
 Escolher carta
-abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N

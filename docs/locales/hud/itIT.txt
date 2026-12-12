@@ -1388,24 +1388,35 @@ Impresa: %s. %s
 Carta
 Stai
 Raddoppia: %d in più
+Dividi: %d in più
 Una nuova partita
 Distribuisci: puntata %d
 Nascondi il conteggio
 Mostra il conteggio
-Blackjack! Vinci %d.
-Vinci %d.
 Il banco sballa. Vinci %d.
+Vinci %d.
+Perdi %d.
+Pari: le tue puntate tornano a te.
+Blackjack di una sola fazione! Vinci %d e la moneta fortunata.
+Blackjack! Vinci %d.
+Il blackjack di una sola fazione paga 2 a 1! Vinci %d.
+Carica del kodo! Cinque carte: vinci %d.
 Pareggio: la tua puntata torna a te.
 Oltre 21: perdi %d.
 Il banco ha blackjack. Perdi %d.
 Vince il banco. Perdi %d.
 La casa non ha potuto pagare tutto.
+La moneta fortunata ha ripreso una carta.
+Carica del kodo
+Tu: %d
+Carica del kodo: cinque carte senza sballare vincono la mano. La moneta fortunata: la guadagni con un blackjack di una sola fazione, e riprende la prossima carta che ti fa sballare.
 Hai rotto il banco! La partita è tua.
 La casa è al verde, ma %s ha più fiche di te: la partita è sua.
 Hai finito le fiche: la casa vince la partita.
 carta
 stai
 raddoppia
+dividi
 Un sabot nuovo: il conteggio riparte da 0.
 Il conteggio: %+d, per mazzo %+.1f, %d carte rimaste.
 Il manuale dice: %s.
@@ -1434,13 +1445,14 @@ Fuori
 Il banco: %d
 Il banco: %d scoperto
 Il banco
-Tu: %d
 Banco della casa: %d
 Scegli la puntata con la croce direzionale, poi A distribuisce.
 Gli altri giocano le loro mani.
 La casa pesca finché non batte la miglior mano rimasta, o sballa.
+%d fiches e la moneta fortunata
 Debito: %d
 La tua puntata: %d
+La moneta fortunata!
 Hai rotto il banco!
 %s vince la partita
 La casa vince la partita
@@ -1795,7 +1807,6 @@ Nel draft
 Braci %d
 Continua
 Scegli una carta
-apre o chiude Tinderbox, il gioco di carte: due giocatori, ciascuno con un mazzo di dieci carte e le carte prese in un draft, cercano a turno di abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta il tuo Guida da campo
 In alto
 In basso
 N

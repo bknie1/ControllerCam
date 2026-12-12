@@ -1388,24 +1388,35 @@ Erfolg: %s. %s
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
+Teilen: %d mehr
 Eine neue Partie
 Geben: Einsatz %d
 Zählwert ausblenden
 Zählwert zeigen
-Blackjack! Du gewinnst %d.
-Du gewinnst %d.
 Das Haus hat sich überkauft. Du gewinnst %d.
+Du gewinnst %d.
+Du verlierst %d.
+Ausgeglichen: Deine Einsätze kommen zurück.
+Blackjack einer Fraktion! Du gewinnst %d und die Glücksmünze.
+Blackjack! Du gewinnst %d.
+Blackjack einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
+Kodoansturm! Fünf Karten: Du gewinnst %d.
 Unentschieden: Dein Einsatz kommt zurück.
 Über 21: Du verlierst %d.
 Das Haus hat Blackjack. Du verlierst %d.
 Das Haus gewinnt. Du verlierst %d.
 Das Haus konnte nicht alles auszahlen.
+Die Glücksmünze hat eine Karte zurückgenommen.
+Kodoansturm
+Du: %d
+Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Ein Blackjack einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
 Du hast die Bank gesprengt! Die Partie gehört dir.
 Das Haus ist pleite, aber %s hat mehr Chips als du: Die Partie geht an sie.
 Du hast keine Chips mehr: Das Haus gewinnt die Partie.
 noch eine Karte
 stehen bleiben
 verdoppeln
+teilen
 Ein neuer Schlitten: Die Zählung beginnt wieder bei 0.
 Zählwert: %+d, pro Deck %+.1f, %d Karten übrig.
 Das Buch sagt: %s.
@@ -1434,13 +1445,14 @@ Raus
 Das Haus: %d
 Das Haus: %d offen
 Das Haus
-Du: %d
 Bank des Hauses: %d
 Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Die anderen spielen ihre Hände.
 Das Haus zieht, bis es die beste verbliebene Hand schlägt oder sich überkauft.
+%d Chips und die Glücksmünze
 Schulden: %d
 Dein Einsatz: %d
+Die Glücksmünze!
 Du hast die Bank gesprengt!
 %s gewinnt die Partie
 Das Haus gewinnt die Partie
@@ -1795,7 +1807,6 @@ Im Draft
 Glut %d
 Weiter
 Karte wählen
-Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N

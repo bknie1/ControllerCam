@@ -1388,24 +1388,35 @@ Logro: %s. %s
 Pedir carta
 Plantarse
 Doblar: %d más
+Dividir: %d más
 Una partida nueva
 Repartir: apuesta %d
 Ocultar la cuenta
 Mostrar la cuenta
-¡Blackjack! Ganas %d.
-Ganas %d.
 La banca se pasa. Ganas %d.
+Ganas %d.
+Pierdes %d.
+En paz: recuperas tus apuestas.
+¡Blackjack de una sola facción! Ganas %d y la moneda de la suerte.
+¡Blackjack! Ganas %d.
+¡El blackjack de una sola facción paga 2 a 1! Ganas %d.
+¡Carga de kodo! Cinco cartas: ganas %d.
 Empate: recuperas tu apuesta.
 Más de 21: pierdes %d.
 La banca tiene blackjack. Pierdes %d.
 Gana la banca. Pierdes %d.
 La casa no pudo pagarlo todo.
+La moneda de la suerte ha retirado una carta.
+Carga de kodo
+Tú: %d
+Carga de kodo: cinco cartas sin pasarse ganan la mano. La moneda de la suerte: la ganas con un blackjack de una sola facción, y retira la próxima carta con la que te pases.
 ¡Has roto la banca! La partida es tuya.
 La casa está en quiebra, pero %s tiene más fichas que tú: la partida es suya.
 Te has quedado sin fichas: la casa gana la partida.
 pedir carta
 plantarse
 doblar
+dividir
 Un sabot nuevo: la cuenta vuelve a empezar en 0.
 La cuenta: %+d, por mazo %+.1f, quedan %d cartas.
 El libro dice: %s.
@@ -1434,13 +1445,14 @@ Fuera
 La banca: %d
 La banca: %d a la vista
 La banca
-Tú: %d
 Banca de la casa: %d
 Elige tu apuesta con la cruceta y luego A reparte.
 Los demás juegan sus manos.
 La casa pide cartas hasta superar la mejor mano en pie, o pasarse.
+%d fichas y la moneda de la suerte
 Deuda: %d
 Tu apuesta: %d
+¡La moneda de la suerte!
 ¡Has roto la banca!
 %s gana la partida
 La casa gana la partida
@@ -1795,7 +1807,6 @@ En el draft
 Brasas %d
 Continuar
 Elegir carta
-abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez cartas y las que eligió en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
 Arriba
 Abajo
 N

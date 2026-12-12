@@ -1388,24 +1388,35 @@ Achievement: %s. %s
 Hit
 Stand
 Double: %d more
+Split: %d more
 A new match
 Deal: bet %d
 Hide the count
 Show the count
-Blackjack! You win %d.
-You win %d.
 The house busts. You win %d.
+You win %d.
+You lose %d.
+Even: your bets come back.
+Blackjack of one faction! You win %d and the Lucky Coin.
+Blackjack! You win %d.
+Blackjack of one faction pays 2 to 1! You win %d.
+Kodo's Charge! Five cards: you win %d.
 A push: your bet comes back.
 Over 21: you lose %d.
 The house has blackjack. You lose %d.
 The house wins. You lose %d.
 The house could not pay it all.
+The Lucky Coin took a card back.
+Kodo's Charge
+You: %d
+Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust.
 You broke the house! The match is yours.
 The house is broke, but %s holds more chips than you: the match is theirs.
 You are out of chips: the house wins the match.
 hit
 stand
 double
+split
 A fresh shoe: the count starts again at 0.
 The count: %+d, per deck %+.1f, %d cards left.
 The book says: %s.
@@ -1434,13 +1445,14 @@ Out
 The house: %d
 The house: %d showing
 The house
-You: %d
 The house's bank: %d
 Set your bet with the d-pad, then A deals.
 The others play their hands.
 The house draws until it beats the best hand standing, or busts.
+%d chips, and the Lucky Coin
 Debt: %d
 Your bet: %d
+The Lucky Coin!
 You broke the house!
 %s wins the match
 The house wins the match
@@ -1795,7 +1807,6 @@ In draft
 Embers %d
 Continue
 Pick a card
-open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
 N

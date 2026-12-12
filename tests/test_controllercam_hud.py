@@ -43972,6 +43972,293 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(P.HouseDebt(e.lua.eval("{ chips = 3000 }")), 0)
         self.assertEqual(e.errors(), [])
 
+    # ---- Blackjack: the split and the house rules ---------------------------------------------------------------
+    # 2026-12-11, the user: "Blackjack can offer some common fun alterations. Paying for a safety, doing splits? ...
+    # We can make them Azeroth themed. Only fun mechanics, though."
+    def test_blackjack_a_pair_splits_into_two_hands_side_by_side_one_busts_and_the_other_wins(self):
+        e, B, W = self.blackjack(["8h", "6a", "8s", "Th", "3g", "Ka", "5h", "Kg", "9s"])
+        f, U = W.frame, e.ns.TableUI
+        cards = lambda row: [c.card for c in row.values() if c.card]
+        self.press(e, W, "PAD1")
+        self.assertTrue(B.CanSplit())
+        self.assertIn("Split: 50 more", plain(f.hint.text))
+        self.assertIsNotNone(e.mock.overrides.PADRSHOULDER)                        # RB is the table's while it splits
+        self.assertEqual(f.coach.text.split("\n")[-1], "The book says: split.")    # a pair of 8s against a 6
+        self.assertTrue(self.press(e, W, "PADRSHOULDER"))
+        h = B.hand
+        self.assertEqual((B.Chips(), h.bet, h.turn, len(list(h.hands.values()))), (900, 100, 1, 2))
+        self.assertEqual(f.bet.text, "Your bet: 100")
+        self.assertEqual((cards(W.you), cards(W.you2)), (["8h", "3g"], ["8s", "Ka"]))   # a second card to each
+        self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("You: 11", "You: 18"))
+        self.assertTrue(f.youName.text.startswith(U.GOLD))                         # the one you play, in gold
+        self.assertFalse(f.youName2.text.startswith(U.GOLD))
+        self.assertEqual((W.you[1].rest, W.you2[1].rest), (1, W.WAITS))            # the other waits, dimmed
+        row = (U.WIDTH - (8 * 68 - 8)) / 2
+        self.assertEqual((W.you[1].base[4], W.you2[1].base[4]), (row, row + W.HALF + W.BETWEEN))
+        self.assertEqual(f.youName2.points[1][4], row + W.HALF + W.BETWEEN)
+        hint = plain(f.hint.text)
+        self.assertNotIn("Split", hint)                                            # one split a hand
+        self.assertIsNone(e.mock.overrides.PADRSHOULDER)
+        self.assertIn("Double: 50 more", hint)                                     # a double after it
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1")                         # 16, then a King: over
+        self.assertEqual((h.turn, h.phase), (2, "play"))
+        self.assertEqual(plain(f.youName.text), "You: 26")
+        self.assertEqual((W.you[1].rest, W.you2[1].rest), (W.WAITS, 1))
+        self.assertLessEqual(W.you[4].base[4] + U.CARD.large[1], row + W.HALF)     # four cards keep to their half,
+        self.assertLess(W.you[4].base[4] - W.you[3].base[4], U.CARD.large[1] + 8)  # (closer together)
+        self.press(e, W, "PAD3")                                                   # stand on 18
+        self.ended(e, B)                                                           # the house: 16, a 9: it busts
+        self.assertEqual([(x.result, x.paid) for x in h.hands.values()], [("bust", 0), ("houseBust", 100)])
+        self.assertEqual((h.result, h.bet, h.paid, B.Chips(), B.Bank()), ("split", 100, 100, 1000, 1000))
+        self.assertEqual(f.said.text.split("\n")[0], "Even: your bets come back.")
+        self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("26: Bust", "18: Wins"))
+        m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
+        self.assertEqual((m.hands, m.won), (1, 0))
+        self.stack(e, ["Th", "6a", "7g", "Ts", "9h"])                              # the next hand: one row again
+        self.press(e, W, "PAD1")
+        self.assertEqual((cards(W.you), cards(W.you2)), (["Th", "7g"], []))
+        self.assertEqual((W.you[2].base[4], f.youName2.text), (row + 68, ""))
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_a_hand_of_a_split_doubles_and_split_aces_get_one_card_each(self):
+        e, B, W = self.blackjack(["8h", "6a", "8s", "Th", "3g", "Ka", "Tg", "9s"])
+        f, T = W.frame, e.lua.table_from
+        self.press(e, W, "PAD1"); self.press(e, W, "PADRSHOULDER")
+        self.assertTrue(self.press(e, W, "PAD4"))                                  # Y: double the first, an 11
+        h = B.hand
+        self.assertEqual((B.Chips(), h.bet, h.turn), (850, 150, 2))                # one card, and on to the second
+        self.assertEqual(list(h.hands[1].cards.values()), ["8h", "3g", "Tg"])
+        self.press(e, W, "PAD3")
+        self.ended(e, B)                                                           # the house: 16, a 9: it busts
+        self.assertEqual([(x.result, x.bet, x.paid) for x in h.hands.values()],
+                         [("houseBust", 100, 200), ("houseBust", 50, 100)])
+        self.assertEqual(f.said.text.split("\n")[0], "The house busts. You win 150.")
+        self.assertEqual((B.Chips(), B.Bank()), (1150, 850))
+        # Aces: one card each and no more; a 21 there is a 21, not a blackjack
+        self.stack(e, ["Ah", "9a", "As", "7g", "Kh", "5s", "5h"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PADRSHOULDER")
+        h = B.hand
+        self.assertNotEqual(h.phase, "play")                                       # nothing to ask you
+        self.assertEqual([list(x.cards.values()) for x in h.hands.values()], [["Ah", "Kh"], ["As", "5s"]])
+        self.ended(e, B)                                                           # the house: 16, a 5: 21
+        self.assertEqual(B.Total(h.house)[0], 21)                                  # (it drew to your 21, not past a blackjack)
+        self.assertEqual([(x.result, x.paid) for x in h.hands.values()], [("push", 50), ("lose", 0)])
+        self.assertEqual(f.said.text.split("\n")[0], "You lose 50.")
+        self.assertEqual(B.Chips(), 1100)
+        self.assertEqual(B.Result(T(["Ah", "Kh"]), T(["Th", "9s"])), "blackjack")
+        self.assertEqual(B.Result(T(["Ah", "Kh"]), T(["Th", "9s"]), e.lua.eval("{ split = true }")), "win")
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_only_a_pair_splits_once_and_only_with_the_chips_for_it(self):
+        e, B, W = self.blackjack(["Kh", "6a", "Qs", "Th"])                         # two tens, not a pair
+        self.press(e, W, "PAD1")
+        self.assertFalse(B.CanSplit())
+        self.assertNotIn("Split", plain(W.frame.hint.text))
+        self.assertFalse(B.OnMove("p"))
+        self.assertIsNone(e.mock.overrides.PADRSHOULDER)                           # RB stays the game's
+        e, B, W = self.blackjack(["8h", "6a", "8s", "Th"], chips=90)               # a pair, 40 chips left: not enough
+        self.press(e, W, "PAD1")
+        self.assertEqual((B.Chips(), B.CanSplit(), B.OnMove("p")), (40, False, False))
+        e, B, W = self.blackjack(["8h", "6a", "8s", "Th", "8g", "8a"])             # an 8 again on each: no second split
+        self.press(e, W, "PAD1"); self.press(e, W, "PADRSHOULDER")
+        self.assertEqual((len(list(B.hand.hands.values())), B.CanSplit(), B.OnMove("p")), (2, False, False))
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_kodos_charge_five_cards_win_for_you_and_the_other_players_not_for_the_house(self):
+        e, B, W = self.blackjack(["2h", "Ta", "3s", "9g", "2g", "3a", "4h"])       # the house holds 19
+        f = W.frame
+        self.assertIn("Kodo's Charge: five cards without a bust win the hand.", f.said.text)   # said before you play
+        self.press(e, W, "PAD1")
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1")
+        self.assertEqual((B.hand.phase, B.Book()), ("play", "h"))                  # four cards, 10
+        self.press(e, W, "PAD1")                                                   # the fifth: 14, and it wins
+        h = B.hand
+        self.assertEqual((h.phase, h.result, h.paid, B.Chips()), ("done", "charge", 100, 1050))
+        self.assertEqual(f.said.text.split("\n")[0], "Kodo's Charge! Five cards: you win 50.")
+        self.assertEqual(len(list(h.house.values())), 2)                           # the house had nothing to beat
+        self.assertTrue(B.Earned("charlie"))
+        # an NPC player's five cards win too, and the house does not draw to beat them
+        e, B, W = self.blackjack(["Th", "2a", "7g", "9s", "2g", "Ts", "3h", "2s", "3g", "4a"], seats=[("Tilda", 1000)])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")                         # you stand on 19
+        self.ended(e, B)
+        h = B.hand
+        s = h.seats[1]
+        self.assertEqual((len(list(s.cards.values())), s.charged, s.result, s.paid), (5, True, "charge", 100))
+        self.assertEqual((B.Total(h.house)[0], h.result), (21, "lose"))            # it drew past your 19
+        self.assertEqual((W.seats[1].state.text, B.Seats()[1].chips), ("Wins", 1050))
+        # the house's five cards win nothing: it draws on
+        e, B, W = self.blackjack(["Th", "2a", "9s", "2g", "3h", "2s", "3g", "Kh"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual((len(list(B.hand.house.values())), B.hand.result), (6, "houseBust"))
+        # the book knows it: four cards and a hard 16 against a 4 stands; a soft hand of four always hits
+        e, B, W = self.blackjack(["2h", "4a", "3s", "Tg", "5g", "6a"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1"); self.press(e, W, "PAD1")
+        self.assertEqual((B.Total(B.hand.you)[0], B.Book()), (16, "s"))
+        e, B, W = self.blackjack(["Ah", "4a", "2s", "Tg", "3g", "4a"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1"); self.press(e, W, "PAD1")
+        self.assertEqual((B.Total(B.hand.you), B.Book()), ((20, True), "h"))
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_a_blackjack_of_one_faction_earns_the_lucky_coin_which_takes_back_a_bust(self):
+        e, B, W = self.blackjack(["Ah", "9a", "Kh", "7g"])
+        f = W.frame
+        self.assertFalse(B.Coin())
+        self.press(e, W, "PAD1")
+        h = B.hand
+        self.assertEqual((h.phase, h.result, h.paid, h.coinWon, B.Coin()), ("done", "blackjack", 125, True, True))
+        self.assertEqual(f.said.text.split("\n")[0], "Blackjack of one faction! You win 75 and the Lucky Coin.")
+        e.update(1, 0.1)
+        self.assertEqual(f.chips.text, "1075 chips, and the Lucky Coin")
+        self.assertIn("the Lucky Coin", B.Describe())
+        # it takes back the card that busts you, and another comes
+        self.stack(e, ["Th", "9a", "6g", "8s", "Kh", "4a", "2h", "5s"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1")                         # 16, and a King
+        h = B.hand
+        self.assertEqual((h.phase, B.Total(h.you)[0], h.coin.card, B.Coin()), ("play", 20, "Kh", False))
+        self.assertEqual([c.card for c in W.you.values() if c.card], ["Th", "6g", "4a"])
+        self.assertEqual(f.said.text, "The Lucky Coin took a card back.")
+        self.assertEqual(f.banner.text, "The Lucky Coin!")
+        self.assertEqual(f.chips.text, "1025 chips")
+        self.press(e, W, "PAD3")
+        self.ended(e, B)                                                           # the house: 17, 19, and over
+        self.assertEqual(f.said.text.split("\n")[0], "The Lucky Coin took a card back. The house busts. You win 50.")
+        # a coin held already: a blackjack of one faction pays 2 to 1
+        e.lua.execute("ControllerCamHUD.ns.db.blackjack.coin = true")
+        self.stack(e, ["As", "9a", "Ks", "7g"])
+        self.press(e, W, "PAD1")
+        h = B.hand
+        self.assertEqual((h.result, h.paid, h.coinWon, B.Coin()), ("lucky", 150, None, True))
+        self.assertEqual(f.said.text.split("\n")[0], "Blackjack of one faction pays 2 to 1! You win 100.")
+        # the card that comes may bust you still
+        self.stack(e, ["Th", "9a", "6g", "8s", "Kh", "Qa"])
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1")
+        h = B.hand
+        self.assertEqual((h.result, B.Coin(), h.coin.card), ("bust", False, "Kh"))
+        self.assertEqual(list(h.you.values()), ["Th", "6g", "Qa"])
+        # two factions: a blackjack as ever, and no coin
+        self.stack(e, ["Ah", "9a", "Ks", "7g"])
+        self.press(e, W, "PAD1")
+        self.assertEqual((B.hand.result, B.hand.paid, B.Coin()), ("blackjack", 125, False))
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_chips_never_go_under_nothing_whatever_is_pressed(self):
+        e, B, W = self.blackjack(seed=11, seats=[("Tilda", 1000)], bank=2000)
+        B.WAIT = 0.05
+        rng = random.Random(11)
+        e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 130")
+        W.Refresh(W)
+        rounds = split = doubled = charged = 0
+        for _ in range(1500):
+            h = B.hand
+            if h and h.phase in ("house", "seats"):
+                e.update(0.5, 0.05)
+                continue
+            if not h or h.phase == "done":
+                if h:
+                    hands = list(h.hands.values())
+                    self.assertEqual(sum(x.paid for x in hands), h.paid)
+                    self.assertEqual(sum(x.bet for x in hands), h.bet)
+                    split += len(hands) > 1
+                    doubled += bool(h.doubled)
+                    charged += any(x.result == "charge" for x in hands)
+                rounds += 1
+                if B.Betting() and rng.random() < 0.3:                             # a bet as large as it will go
+                    for _ in range(rng.randint(1, 12)):
+                        self.press(e, W, "PADDRIGHT")
+                self.press(e, W, "PAD1")                                           # deal, or a new match
+            else:
+                choices = B.Choices()
+                keys = [k for k, c in (("PAD1", choices.a), ("PAD3", choices.x), ("PAD4", choices.y),
+                                       ("PADRSHOULDER", choices.r)) if c]
+                want = [k for k in keys if k in ("PAD4", "PADRSHOULDER")] if rng.random() < 0.6 else []
+                self.press(e, W, rng.choice(want or keys))
+                for move in ("d", "p"):                                            # never without the chips for it
+                    if B.hand.phase == "play" and B.Chips() < B.hand.hands[B.hand.turn].bet:
+                        self.assertFalse(B.OnMove(move))
+            self.assertGreaterEqual(B.Chips(), 0)
+            self.assertGreaterEqual(B.Bank(), 0)
+            m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
+            self.assertTrue(0 <= B.Debt() <= m.lent)
+            self.assertTrue(all(s.chips >= 0 for s in m.seats.values()))
+        self.assertGreater(rounds, 100)
+        self.assertGreater(split, 2)
+        self.assertGreater(doubled, 2)
+        self.assertGreater(charged, 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_with_the_mouse_split_is_a_word_to_click(self):
+        e, B, W = self.blackjack(["8h", "6a", "8s", "Ts", "3g", "Tg"])
+        e.mock.setMode("0")
+        W.Refresh(W)
+        chips = lambda: [c for c in W.frame.hint.hintChips.values() if c.shown]
+        deal = next(c for c in chips() if c.key == "PAD1")
+        deal.scripts.OnClick(deal)
+        words = [plain(c.text.text) for c in chips()]
+        self.assertEqual(words[:4], ["Hit", "Stand", "Double: 50 more", "Split: 50 more"])
+        self.assertNotIn("PAD", " ".join(words))
+        split = next(c for c in chips() if c.key == "PADRSHOULDER")
+        split.scripts.OnClick(split)
+        self.assertEqual([list(x.cards.values()) for x in B.hand.hands.values()], [["8h", "3g"], ["8s", "Tg"]])
+        self.assertNotIn("Split: 50 more", [plain(c.text.text) for c in chips()])
+        self.assertEqual(e.errors(), [])
+
+    # The brief: "both split hands readable at 1024 x 576 UI units with HUD text scale 1.5"
+    def test_blackjack_two_split_hands_read_on_a_small_screen_with_large_text_between_the_other_players(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
+        e.lua.execute("""
+            UIParent.GetWidth = function() return 1024 end
+            UIParent.GetHeight = function() return 576 end
+            ControllerCamHUD.ns.db.textScale = 1.5
+            ControllerCamHUD.ns.db.blackjack = { chips = 1000, bank = 3000, seats = {
+                { name = "Tilda", chips = 1000, bold = 0, loose = 0 }, { name = "Grukk", chips = 1000, bold = 0, loose = 0 } } }
+            ControllerCamHUD.ns.Blackjack.SEATS = { 1 }
+        """)
+        # round the table: you, Tilda, Grukk, the house; twice; then your split's cards and your hits
+        self.stack(e, ["8h", "Tg", "Ta", "6a", "8s", "9g", "9a", "Ts", "2g", "3a", "2a", "2h", "2s"])
+        e.cmd("blackjack")
+        B, W, U = e.ns.Blackjack, e.ns.BlackjackWindow, e.ns.TableUI
+        f = W.frame
+        e.lua.execute("""local Lay = dofile('%s')                  -- (its height, as the layout tests guess it)
+            local said = ControllerCamHUD.ns.BlackjackWindow.frame.said
+            said.GetStringHeight = function(self) local _, _, _, tall = Lay.textSize(self); return tall end"""
+                      % os.path.join(HERE, "layout.lua").replace("\\", "/"))
+        W.Refresh(W)
+        self.assertIn("The Lucky Coin: a blackjack of one faction earns it", f.said.text)
+        self.assertLessEqual(f.said.GetStringHeight(f.said), W.ROOM)               # the house rules end above your cards
+        self.press(e, W, "PAD1")
+        wide = lambda text, size: len(plain(text)) * size * 0.55 * 1.5
+        hint = plain(f.hint.text)
+        for words in ("Hit", "Stand", "Double: 50 more", "Split: 50 more"):
+            self.assertIn(words, hint)
+        self.assertLessEqual(wide(hint, U.TEXT.body), f.width - 2 * U.PAD)         # the buttons' line on one line
+        self.press(e, W, "PADRSHOULDER")
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD1"); self.press(e, W, "PAD1")   # the first hand: five cards
+        h = B.hand
+        self.assertEqual((h.turn, h.hands[1].charged, len(list(h.hands[1].cards.values()))), (2, True, 5))
+        card = U.CARD.large[1]
+        left = [c.base[4] for c in W.you.values()][:W.SPLIT]
+        right = [c.base[4] for c in W.you2.values()]
+        self.assertEqual((len(left), len(right)), (5, 5))                          # room for Kodo's Charge in each
+        tilda, grukk = W.seats[1], W.seats[2]
+        self.assertTrue(tilda.shown and grukk.shown)
+        self.assertGreaterEqual(left[0], tilda.points[1][4] + tilda.width)         # right of the one player,
+        self.assertLessEqual(right[-1] + card, grukk.points[1][4])                 # left of the other,
+        self.assertGreaterEqual(right[0] - (left[-1] + card), W.BETWEEN)           # and clear of each other
+        self.assertEqual({c.base[5] for c in list(W.you.values()) + list(W.you2.values())}, {-272})
+        self.assertGreater(W.you[5].level, W.you[4].level)               # the later card lies on top
+        self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("Kodo's Charge", "You: 11"))
+        for name in (f.youName, f.youName2):                                       # each hand's line ends before the other
+            self.assertLessEqual(wide(name.text, U.TEXT.head), W.HALF)
+        for longest in ("Kodo's Charge", "21: Blackjack!", "You: 21"):
+            self.assertLessEqual(wide(longest, U.TEXT.head), W.HALF)
+        self.assertLessEqual(f.width, 1024); self.assertLessEqual(f.height, 576)
+        self.press(e, W, "PAD3")
+        self.ended(e, B)
+        self.assertEqual(h.hands[1].result, "charge")
+        self.assertEqual(plain(f.youName.text), "Kodo's Charge")
+        self.assertEqual(e.errors(), [])
+
     # ---- the Blackjack table's look and motion ------------------------------------------------------------------
     def ended(self, e, B):
         """The hand in play, played out by the others and the house."""
