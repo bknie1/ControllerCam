@@ -25,7 +25,7 @@ ns.RegisterSetting({
     key = "reticleStyle", kind = "number", default = 1, min = 1, max = #RT.STYLES, section = "Frames",
     choices = RT.STYLES, command = "reticle",
     label = "Aiming dot",
-    tip = "the reticle in the middle of the screen: the game's own, or a dot, ring, ring and dot, crosshair or chevron of the HUD's in its place (the swing timer and the game's action icons stay as they are)",
+    tip = "the reticle in the middle of the screen: the game's, or our dot, ring, ring and dot, crosshair or chevron in its place (the swing timer and the game's action icons are unchanged)",
     onChange = function() Changed() end,
 })
 ns.RegisterSetting({

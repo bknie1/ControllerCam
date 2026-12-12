@@ -291,7 +291,7 @@ MB.Refusal = Refusal
 ns.RegisterSetting({
     key = "mailSubject", kind = "boolean", default = true, command = "mailsubject", section = "Bags, bank and vendor",
     label = "Mail: subject from what you attach",
-    tip = "attaching items to a letter fills in its subject with what they are (Linen Cloth x20, or the first and how many more); a subject you typed yourself is left alone",
+    tip = "when you attach items to a letter, its subject is filled in with what they are (Linen Cloth x20, or the first and how many more); a subject you typed yourself is left alone",
 })
 MB.SUBJECT_MAX = 64
 

@@ -675,7 +675,7 @@ ns.RegisterCommand("aurareport", function()
     ns.db.auraReport = rows
     for _, r in ipairs(rows) do print("  " .. r) end
     ns.Say(L["%d effects listed and saved. Type /reload so the game writes them to disk."]:format(#rows))
-end, "/cchud aurareport", "list what the game says about your target's effects (for troubleshooting)")
+end, "/cchud aurareport", "list your target's effects as the game reports them (for troubleshooting)")
 
 function A:Apply(run)
     local db = ns.db

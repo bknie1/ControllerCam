@@ -3,95 +3,95 @@ activé
 désactivé
 utilisation:
 Les changements s'appliquent à la fin du combat.
-L'interface a changé en combat : le HUD suivra dès qu'il sera terminé.
-%s n'est pas installé : le dossier %s n'est pas dans votre dossier AddOns.
-%s est désactivé dans la liste des AddOns du jeu : cochez %s pour l'utiliser.
-%s n'a pas pu être chargé : le jeu l'a refusé (%s).
+L'interface a changé pendant un combat. Le HUD se met à jour dès la fin du combat.
+%s n'est pas installé. Le dossier %s est absent de votre dossier AddOns.
+%s est désactivé dans la liste des AddOns. Cochez %s pour l'utiliser.
+%s n'a pas pu être chargé (%s).
 %s est désactivé : /cchud %s on
 Le désactiver libère sa mémoire à votre prochain /reload.
 Le désactiver libère sa mémoire à votre prochain /reload, une fois ceux-ci désactivés aussi : %s.
 Barres de noms
-notre style sur les barres de noms du jeu (ses options de barres de noms continuent de s'appliquer)
+notre style sur les barres de noms (vos options de barres de noms continuent de s'appliquer)
 Cadres de groupe et de raid
-dessiner notre style sur les cadres de groupe et de raid du jeu (leur ciblage et leurs options continuent de fonctionner)
+notre style sur les cadres de groupe et de raid (vous pouvez toujours cibler depuis ces cadres, et leurs options continuent de s'appliquer)
 Chiffres stylisés sur vous
-les dégâts et les soins que vous recevez surgissent comme vos propres coups, au lieu du texte défilant du jeu (suit l'option du jeu de texte de combat sur vous)
+les dégâts et les soins que vous recevez surgissent comme vos propres coups, à la place du texte de combat défilant (seulement si le texte de combat sur vous est activé dans les options du jeu)
 Techniques prêtes
-quand une technique qu'un seul moment permet devient utilisable (Morsure de la mangouste, Fulgurance, Vengeance, Riposte, Contre-attaque) ou que le jeu en illumine une sur votre barre, elle s'annonce en rouge tout en haut de vos annonces de recharge et y reste tant qu'elle est utilisable
+quand une technique utilisable seulement un court instant devient utilisable (Morsure de la mangouste, Fulgurance, Vengeance, Riposte, Contre-attaque) ou s'illumine sur votre barre, elle apparaît en rouge tout en haut de vos annonces de recharge et y reste tant que vous pouvez l'utiliser
 Temps de recharge qui reviennent
 vos techniques clés montent et grandissent à côté de votre personnage pendant les deux dernières secondes de leur temps de recharge, puis éclatent en or dès qu’elles sont prêtes (au lieu d’une barre de temps de recharge)
 Améliorations qui s’estompent
-une amélioration que vous lancez sur vous-même (un Sceau, Bouclier sacré, un cri ou bouclier) s’annonce avec vos temps de recharge quand elle s’achève, et en rouge dès qu’elle a disparu, même consommée plus tôt
+une amélioration que vous lancez sur vous-même (un Sceau, Bouclier sacré, un cri ou bouclier) apparaît avec vos temps de recharge quand elle s’achève, et en rouge dès qu’elle a disparu, même consommée plus tôt
 Charges au maximum
-quand une amélioration à vous qui se cumule est pleine (Echo of Command du paladin à trois, Arme du Maelström du chaman à cinq), elle s'annonce en doré tout en haut de vos annonces de recharge et, en combat, y reste jusqu'à ce que vous la dépensiez
+quand une amélioration à vous qui se cumule est pleine (Echo of Command du paladin à trois, Arme du Maelström du chaman à cinq), elle apparaît en doré tout en haut de vos annonces de recharge et, en combat, y reste jusqu'à ce que vous la dépensiez
 Améliorations à l'œil
-une amélioration à vous qui appelle une action (Idées claires du druide) s'annonce en doré tout en haut de vos annonces de recharge tant qu'elle est active, et en combat elle y reste jusqu'à être consommée ou dissipée. Chaque classe commence avec quelques-unes, et vous pouvez ajouter les vôtres
+une amélioration à vous qui mérite une action (Idées claires du druide, Chaleur continue du mage) apparaît en doré tout en haut de vos annonces de recharge tant qu'elle est active, et en combat y reste jusqu'à ce que vous la dépensiez ou qu'elle se dissipe. Chaque classe commence avec quelques-unes, et vous pouvez ajouter les vôtres
 Grands moments
 une rafale s’affiche en grand et en or au centre de l’écran : des critiques coup sur coup, chacun moins d’une seconde après le précédent (un double coup, Jugement et Frappe sacrée ensemble), avec ce qu’ils ont fait ensemble (au plus deux fois par combat)
 Vibration : vos techniques clés
 les techniques clés de chaque classe ont leur propre sensation à la manette (un Jugement éclabousse, une Frappe sacrée claque, Furie-des-vents frappe trois fois)
 Notre fenêtre de sacs (expérimentale)
-vos sacs dans une fenêtre propre au HUD, à la place de celles du jeu : tous les objets ensemble, les emplacements vides à la fin, vos sacs sur une ligne à part et des filtres rapides en haut (LB et RB). La banque aussi quand elle est ouverte. Désactivé, comme au départ : les sacs et la banque du jeu, avec notre tri rapide (R3), le dépôt et le retrait rapides et les lignes en plus des infobulles d'objets
+vos sacs dans notre propre fenêtre à la place des sacs du jeu : tous les objets ensemble, les emplacements vides à la fin, vos sacs sur une ligne, et des filtres rapides en haut (LB et RB). La banque aussi, quand elle est ouverte. Désactivé par défaut : vous avez les sacs et la banque du jeu, avec notre tri rapide (R3), le dépôt et le retrait rapides et les lignes en plus des infobulles
 Onglet Marché à l'hôtel des ventes
 un onglet Marché à l'hôtel des ventes : ce qui, dans vos sacs, vaut d'y être vendu et pourquoi, une courbe des prix à côté, et la mise en vente d'une pression
 Le Mentor : un plan de progression à côté de la fenêtre du métier
-tant que la fenêtre d'un métier est ouverte, un panneau à côté indique quelles recettes faire et combien pour atteindre le maximum, et ce qu'il faut, jusqu'au minerai et aux herbes ; une estimation d'après les couleurs des recettes
+tant que la fenêtre d'un métier est ouverte, un panneau à côté liste quelles recettes faire et combien pour atteindre le maximum, et ce qu'il faut pour cela, jusqu'au minerai et aux herbes ; une estimation d'après les couleurs des recettes
 Fenêtre du métier : combien vous pourriez en fabriquer avec votre banque
-à côté du nombre du jeu de fois où vous pouvez fabriquer une recette avec vos sacs, un second nombre en bleu compte aussi les composants de votre banque. Il n'apparaît que s'il est plus grand
+à côté du nombre du jeu de fois où vous pouvez fabriquer une recette avec vos sacs, un second nombre en bleu compte aussi les composants de votre banque. Vous ne le voyez que s'il est plus grand
 Liste à farmer à côté de la liste de quêtes
 ce que vous comptez récolter, avec combien vous en avez et combien vous en voulez : vos sacs et votre banque et ceux de vos autres personnages sur ce royaume. Ajoutez les composants d'un plan de progression d'un bouton, ou n'importe quel objet
 Onglet Ensembles chez le transmogrificateur
-un onglet Ensembles dans la fenêtre de transmogrification : l'équipement de votre collection qui partage un nom (Heaume en fer vert, Gantelets en fer vert...) et les ensembles du jeu, mis sur votre tenue en une pression, avec Annuler ; rien n'est gardé ni payé avant d'appuyer sur Appliquer
+un onglet Ensembles dans la fenêtre de transmogrification : l'équipement de votre collection qui partage un nom (Heaume en fer vert, Gantelets en fer vert...) et les ensembles du jeu. Mettez un ensemble sur votre tenue en une pression, avec Annuler ; rien n'est gardé ni payé avant d'appuyer sur Appliquer
 Apparence collectée, dans les infobulles d'objets
 sous l'infobulle de l'équipement et des cosmétiques : si son apparence est déjà dans votre collection, ou seulement via un autre objet identique, pour savoir ce qui est nouveau pour vous
 Boussole de quêtes
-une boussole en haut de l'écran : la direction où vous regardez, et vos quêtes là où elles se trouvent, chacune avec sa distance. La quête que le jeu vous indique ressort
+une boussole en haut de l'écran : la direction où vous regardez, et vos quêtes là où elles se trouvent, chacune avec sa distance. La quête que le jeu vous indique est mise en évidence
 Pêche à un bouton
-avec une canne à pêche en main: votre bouton d'interaction pour lancer la ligne quand il n'y a rien avec quoi interagir, et encore pour ferrer le poisson quand le bouchon bouge; la prise est ramassée pour vous. B pour ranger la canne et reprendre vos armes
+avec une canne à pêche en main, appuyez sur votre bouton d'interaction pour lancer la ligne quand il n'y a rien avec quoi interagir, et encore pour ferrer le poisson quand le bouchon bouge. La prise va dans vos sacs. Appuyez sur B pour ranger la canne et reprendre vos armes
 Prises consignées dans le Guide de terrain
 chaque prise est notée à la page Poissons du Guide de terrain : combien de chaque espèce, où vous l'avez sortie la première fois, et un poids inventé pour le plaisir avec votre record pour chacune (/cchud journal l'ouvre à cette page)
 Guide de terrain
-un journal de tout ce que vous apprenez en jouant : les créatures que vous combattez (plus vous en battez, plus vous en apprenez sur leur espèce), les lieux que vous parcourez, chaque poisson, herbe, minerai, cuir et tissu, et tout autre objet que vous ramassez ou portez, avec l'endroit où vous l'avez obtenu, ce qu'il sert à fabriquer, qui le vend et ce qu'il rapporte. Partagé par vos personnages. Sa page Argent choisit ce qui vaut votre temps : ce qu'il faut vendre de ce que vous possédez, récolter avec vos compétences, fabriquer avec vos recettes, chaque fois avec ses raisons (/cchud guide l'ouvre)
+un journal de tout ce que vous apprenez en jouant : les créatures que vous combattez (plus vous en battez, plus vous en apprenez sur leur espèce), les lieux que vous parcourez, chaque poisson, herbe, minerai, cuir et tissu, et tout autre objet que vous ramassez ou portez, avec l'endroit où vous l'avez obtenu, ce qu'il sert à fabriquer, qui le vend et ce qu'il rapporte. Partagé par vos personnages. La page Argent liste ce qui vaut votre temps : ce qu'il faut vendre de ce que vous possédez, récolter avec vos compétences, fabriquer avec vos recettes, chaque fois avec ses raisons (/cchud guide l'ouvre)
 Interface de pêche
 avec une canne à pêche en main: les poissons de l'eau où vous vous tenez (ceux que vous n'avez pas encore sortis ici restent cachés), votre compétence de pêche et ce qu'ajoute votre appât, combien vous en avez pris et combien se sont échappés, combien de temps dure votre appât, et vos dernières prises
 Récit : des personnages dans les fenêtres
-chaque fenêtre que le HUD améliore a quelqu'un pour vous aider, avec son portrait et une courte phrase sur ce que vous avez sous les yeux et pourquoi : vous-même devant vos sacs et au bord de l'eau, le marchand, le banquier, le maître de poste, le maître de vol, le Courtier à l'hôtel des ventes et le Mentor à votre métier ; désactivé : les fenêtres restent sobres et silencieuses
+chaque fenêtre que le HUD enrichit a un personnage pour vous aider, avec un portrait et une courte phrase sur ce que vous avez sous les yeux et pourquoi : vous-même devant vos sacs et au bord de l'eau, le marchand, le banquier, le maître de poste, le maître de vol, le Courtier à l'hôtel des ventes et le Mentor à votre métier. Désactivé : les fenêtres n'ont pas de personnages
 Les histoires dont votre personnage se souvient
-votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée lui revient, traverse l'écran et laisse une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Un combat écarte l'histoire, qui reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée. Maintenez la croix directionnelle vers la droite pour en passer une
+votre personnage est un aventurier ordinaire de son peuple et il a entendu des choses : en vol, près d'un feu de camp, lors d'une longue chevauchée ou pendant que la ligne est à l'eau, une histoire qu'on lui a racontée apparaît à l'écran et se termine par une question. Il a aussi bien plus à dire à voix haute, et des pensées sur chaque lieu tel que le verrait quelqu'un de son peuple. Rien ne se répète tant que le reste n'a pas été raconté. Une histoire se met en pause pendant un combat et reprend ensuite ; /cchud story la met en pause ou en raconte une tout de suite, /cchud storylater remet les histoires à dans une demi-heure. Écrites en anglais uniquement pour l'instant. La narration doit être activée. Maintenez la croix directionnelle vers la droite pour en passer une
 Temps de lecture
-combien de temps ce que ton personnage dit et pense et les histoires restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne qui apparaît sans prévenir. Plus si les lignes partent avant que tu les aies lues, moins si tu lis vite
+combien de temps ce que ton personnage dit et pense et les histoires restent à l'écran, en pourcentage : 100 est un rythme posé, avec quelques secondes de plus pour une ligne inattendue. Augmente-le si les lignes disparaissent avant que tu aies fini de les lire, baisse-le si tu lis vite
 Dégager l'écran pour les histoires
-pendant qu'une histoire est racontée, hors combat, la liste de quêtes, les cadres de ton groupe et le tien s'effacent pour laisser à l'histoire toute la largeur de l'écran. Tout revient d'un coup quand l'histoire se termine ou qu'un combat commence. Ta cible, un sort en cours et les barres restent
+pendant qu'une histoire est racontée hors combat, la liste de quêtes, les cadres de ton groupe et le tien s'effacent pour laisser à l'histoire toute la largeur de l'écran. Tout revient quand l'histoire se termine ou qu'un combat commence. Ta cible, les barres d'incantation et les barres d'action restent
 Entendu en chemin
 dans un zeppelin, un bateau ou le tram, ou en attendant au quai ou à la tour, tu entends de temps en temps d'autres passagers de ton camp parler : quelques répliques entre inconnus, une fois par trajet au plus. Plus tôt quand des joueurs de ton camp sont là. Écrit en anglais seulement pour l'instant ; il faut que les histoires soient activées
 Scène du feu de camp
-reste immobile quelques secondes dans un campement et l'écran devient un film pendant une minute : la caméra tourne autour de toi, tes grands moments depuis le dernier campement sont racontés (boss, niveaux, métiers, nouvelles montures), et les améliorations du campement concluent, par classe. Un mouvement ou un bouton l'arrête
+reste immobile quelques secondes dans un campement et l'écran devient un film pendant une minute : la caméra tourne autour de toi, tes grands moments depuis le dernier campement sont racontés (boss, niveaux, métiers, nouvelles montures), et le film se termine par les améliorations du campement pour ta classe. Bouge ou appuie sur un bouton pour l'arrêter
 Vols : durée et compte à rebours
 en vol, la destination et la durée sont indiquées dans le chat, et une barre en haut de l'écran compte à rebours jusqu'à l'atterrissage ; la durée de chaque trajet est apprise de vos vols
 Vols cinématiques
-pendant un vol de maître de vol, l'écran devient un film : bandes noires, l'ATH s'efface, la caméra s'éloigne et tourne lentement autour de vous et de votre monture, la barre de vol dans la bande du haut. Le jeu de vol, une fenêtre ou un bouton l'interrompent, et il s'achève en douceur à l'approche de l'atterrissage
+pendant un vol de maître de vol, l'écran devient un film : bandes noires, l'ATH en retrait, la caméra éloignée qui tourne lentement autour de vous et de votre monture, avec la barre de vol dans la bande du haut. Ouvrir le jeu de vol ou une fenêtre, ou appuyer sur un bouton, l'arrête, et il s'arrête aussi à l'approche de l'atterrissage
 Vols : un jeu en chemin
-pendant un vol, un petit jeu est proposé sous la barre de vol, et un bouton le lance (seul ce bouton est pris tant que vous ne l'avez pas pressé) : faites battre des ailes votre monture au-dessus des cimes et entre les zeppelins, et prenez au filet les cavaliers qui arrivent en face, pour les faire atterrir contre de l'or de vol. Le même bouton à nouveau, c'est la haute altitude : le jeu est rangé et les boutons sont de nouveau ceux du jeu. Jamais en combat, disparaît à l'atterrissage
+pendant un vol, un petit jeu est proposé sous la barre de vol ; appuyez sur un bouton pour le lancer (seul ce bouton est pris tant que vous ne l'avez pas fait) : faites battre des ailes votre monture au-dessus des cimes et entre les zeppelins, et prenez au filet les cavaliers qui arrivent en face pour les faire atterrir contre de l'or de vol. Appuyez à nouveau sur le même bouton pour monter en haute altitude, ce qui range le jeu et vous rend vos boutons. Jamais en combat ; il se termine à l'atterrissage
 Jeu de vol : facile
 les améliorations achetées dans le jeu de vol restent à vous d'un vol à l'autre et se paient avec tout l'or de vol que vous avez gagné, mais aucune partie n'entre au classement. Désactivé : chaque partie commence sans amélioration, elles s'achètent avec l'or de cette partie, et chaque partie entre au classement, rangée selon les manches réussies
 Taille du jeu de vol
 la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourcentage (100 correspond au double de sa taille d'avant)
 Jeu de vol : sons
-les sons du jeu lui-même dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués comme effets sonores, au volume que le jeu leur donne
+des sons du jeu dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués au volume de vos effets sonores
 Jeux de cartes
-Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, des nombres scellés mélangent les cartes, et chaque HUD les vérifie à la fin de la partie
+Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie
 Jeux de cartes : sons
-les sons propres du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils passent comme effets sonores, au volume du jeu pour ceux-ci
+des sons du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués au volume de tes effets sonores
 Cartes des donjons
-le chemin en haut de la carte du monde gagne une étape de plus, Donjons : sur une zone, il liste ses donjons, sur un continent, ses zones avec les leurs, et chacun montre sa carte. Dans un donjon dont le jeu n'a pas de carte, la carte du monde montre celle du donjon dès son ouverture, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com), les classiques sont les cartes du jeu lui-même
+ajoute une étape Donjons au chemin en haut de la carte du monde : sur une zone, elle liste les donjons de la zone, sur un continent, ses zones et leurs donjons ; choisissez-en un pour voir sa carte. Dans un donjon qui n'a pas de carte dans le jeu, ouvrir la carte du monde montre notre carte du donjon, à l'étage où vous étiez la dernière fois. Les nouveaux donjons de WoW: Forever sont dessinés par Santiago Reyes (sreyesmaps.com) ; les classiques sont les cartes du jeu
 Entrées de donjon
-une icône sur la carte de la zone à l'entrée de chaque donjon ; un clic dessus montre la carte du donjon. Une entrée est connue une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu lui-même dit où elle se trouve
+une icône sur la carte de la zone à l'entrée de chaque donjon ; cliquez dessus pour voir la carte du donjon. Une entrée est marquée une fois que vous y êtes entré vous-même (avec n'importe lequel de vos personnages), ou quand le jeu donne son emplacement
 Dialogue de quête (expérimental)
-parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle choisie mise en évidence. Les paroles trop longues pour l'écran défilent avec le stick droit ou la molette de la souris. La fenêtre du jeu continue de fonctionner, invisible, en dessous, donc la manette y fait ce qu'elle fait toujours. Avec Spoken installé, sa voix mène les paroles, et vous pouvez répondre pendant qu'elle parle ; maintenez la droite de la croix directionnelle pour la passer. Réglez Spoken sur Voice only pour que ses propres textes restent hors de l'écran
+parler à un PNJ devient une scène : vous et votre groupe à gauche, le PNJ à droite, et entre vous toutes ses paroles d'un coup, ce que demande la quête, ses récompenses et vos réponses, celle où vous êtes mise en évidence. Faites défiler les textes longs avec le stick droit ou la molette de la souris. La fenêtre de quête du jeu fonctionne toujours, cachée en dessous, donc la manette y fonctionne comme toujours. Avec Spoken installé, la voix passe avant le texte, et vous pouvez répondre pendant qu'elle parle ; maintenez la droite de la croix directionnelle pour la passer. Réglez Spoken sur Voice only pour masquer les textes de Spoken
 Celle du jeu
 Les polices ne peuvent être choisies que là où la langue du jeu s'écrit en lettres latines.
 Police: %s
-une police pour le HUD et les textes du jeu lui-même (fenêtres, bulles d'aide, discussion, boutons); chacun garde sa taille
+une police pour le HUD et les textes du jeu (fenêtres, bulles d'aide, discussion, boutons) ; chacun garde sa taille
 %s et %d de plus
 Couleurs de faction
 Allié ou ennemi
@@ -105,23 +105,23 @@ Joueur
 PNJ amicaux selon la réputation
 le nom et la barre d’un PNJ amical prennent la couleur de votre réputation auprès de sa faction : jaune neutre, vert amical, puis vert d’eau, turquoise et bleu pour honoré, révéré et exalté
 L'autre faction, bien visible
-un joueur de l'autre faction porte l'emblème de sa faction devant son nom et un contour autour de la barre de vie, bleu Alliance ou rouge Horde, sur les barres d'info et le cadre de la cible
+un joueur de l'autre faction a l'emblème de la faction devant son nom et un contour autour de la barre de vie, bleu Alliance ou rouge Horde, sur les barres de noms et le cadre de la cible
 Noms des joueurs à la couleur de leur classe
-le nom d'un joueur à la couleur de sa classe sur les barres d'info et le cadre de la cible, aussi en champ de bataille où le jeu garde la classe pour lui (le jeu le colore pour nous)
+le nom d'un joueur à la couleur de sa classe sur les barres de noms et le cadre de la cible, aussi en champ de bataille, où la classe est cachée aux addons (le jeu colore le nom lui-même)
 L'autre faction : couleurs
-la couleur du contour et de la surbrillance sur les barres de l'autre faction : celle de la faction (Alliance bleu, Horde rouge) ou le rouge d'un ennemi, quelle que soit la faction
+la couleur du contour et de la surbrillance sur les barres de l'autre faction : celle de la faction (Alliance bleu, Horde rouge), ou le rouge ennemi pour les deux factions
 Zone d’exécution sur les barres ennemies
-un ennemi assez bas pour votre exécution (la part de vie que le sort nomme lui-même : Marteau de courroux, Exécution, Tir mortel), ou à un quart de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+un ennemi assez bas pour votre exécution (la part de vie donnée dans le texte du sort : Marteau de courroux, Exécution, Tir mortel), ou à un quart de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
 Dernière phase sur votre cible
-pour une classe qui a une exécution, dès que votre cible est assez basse : un bord brûlant et tremblant là où finit sa vie, et ce qui reste bat comme un cœur affolé, plus vite à mesure qu’il s’épuise. Il s’arrête dès que la cible est soignée hors de portée, meurt ou change. Les effets discrets et « Réduire les animations » le gardent immobile
+pour une classe qui a une exécution, dès que votre cible est assez basse : un bord brûlant et tremblant là où finit sa vie, et ce qui reste bat comme un cœur affolé, plus vite à mesure qu’il s’épuise. Il s’arrête dès que la cible est soignée hors de portée, meurt ou change. Avec les effets discrets ou « Réduire les animations » activés, il reste immobile
 Boucliers sur les barres de vie
 ce qu'un bouclier sur une unité absorbera encore, en bande bleu argenté depuis le bout de sa barre de vie: sur vos cadres, celui de votre cible, ceux de votre groupe et les barres de nom
 Noms des soigneurs en approche
-qui d'autre soigne une unité, par son nom sur sa barre de vie tant que le soin est en route : sur vos cadres, celui de votre cible, votre groupe et votre raid ; là où le jeu garde l'information pour lui, aucun nom n'est affiché
+qui d'autre soigne une unité, par son nom sur sa barre de vie tant que le soin est en route : sur vos cadres, celui de votre cible, votre groupe et votre raid ; là où le jeu cache le soigneur, aucun nom n'est affiché
 Bonheur du familier
 à côté de la barre du familier, une fine bande de la couleur de son humeur: vert heureux, jaune satisfait, rouge mécontent, avec de la nourriture à côté quand il faut le nourrir. Rien pour un familier sans humeur
 Les barres verticales suivent la caméra
-les barres verticales gardent leur place à côté de votre personnage quand la caméra zoome et dézoome (placez-les en mode Édition à la distance qui vous convient)
+les barres verticales restent à côté de votre personnage quand la caméra zoome et dézoome (placez-les en mode Édition à la distance qui vous convient)
 Noms de famille
 le nom complet d'un joueur sur les cadres d'unité et les barres de nom, nom de famille compris : Faith Ashborne
 Santé sur la barre de la cible
@@ -151,11 +151,11 @@ plaques
 %s : aucune de vos spécialisations ne s'en sert
 %d objets déposés
 %d objets retirés de la banque
-%d objets sont restés où ils étaient : le jeu n'a pas voulu les déplacer.
+%d objets n'ont pas pu être déplacés.
 %d objets vendus pour %s (/cchud sold les liste)
 Rien à vendre.
 Ouvrez d'abord la banque.
-Rien à retirer: la banque n'a rien de ce que vous portez.
+Rien à retirer. Rien de ce que vous portez n'est à la banque.
 Matériaux
 Vos sacs sont pleins.
 Aucun matériau dans vos sacs à ranger.
@@ -168,12 +168,12 @@ Fermer
 Retrait rapide
 retire de la banque ce dont vous portez déjà un peu (matériaux, potions, nourriture), pour remplir vos sacs
 Dépôt rapide
-dépose à la banque ce qu'elle contient déjà en partie, et ce que vous avez marqué pour elle
-les matériaux d'artisanat vers la banque ou hors de la banque : tous à la fois, ou un type à la fois (métal et pierre, tissu, herbes...). À la manette : haut et bas choisissent, A valide, B ferme ; maintenir R3 hors d'un objet ouvre aussi ceci
+déposer à la banque les objets dont vous gardez déjà une partie là-bas, et les objets que vous avez marqués pour la banque
+les matériaux d'artisanat vers la banque ou hors de la banque : tous à la fois, ou un type à la fois (métal et pierre, tissu, herbes...). À la manette : haut et bas pour choisir, A pour prendre, B pour fermer ; maintenez R3 hors d'un objet pour ouvrir aussi ceci
 Ouvrez d'abord un marchand.
 Vente futée
-vend ce qu'un marchand paie le mieux: la camelote, et ce que l'hôtel des ventes ne vendrait pas mieux (listé et confirmé d'abord); ce qui vaut plus à l'hôtel des ventes ou sert encore à vos métiers reste
-Rien à déposer : votre banque ne contient rien de ce que vous portez, et rien n'est marqué pour elle.
+vendre ce qu'un marchand paie le mieux : la camelote, et les objets qui ne se vendraient pas mieux à l'hôtel des ventes (listés pour que vous confirmiez d'abord). Les objets qui valent plus à l'hôtel des ventes, ou qui servent encore à vos métiers, sont gardés
+Rien à déposer. Rien de ce que vous portez n'est dans votre banque, et rien n'est marqué pour elle.
 Rien n'est marqué pour la banque. Pointez un objet et utilisez Marquer l'objet.
 %d objets, %s
 ...et %d de plus
@@ -202,20 +202,20 @@ Le déplacement rapide fonctionne chez un marchand (vente), un banquier (dépôt
 Pointez d'abord un objet.
 Déplacement rapide: vendre, déposer, échanger ou envoyer par courrier l'objet que vous visez
 Marquer l'objet: camelote / conservé / banque / sans marque
-Déposer : mettre en banque ce qu'elle contient déjà, et ce que vous avez marqué pour elle
+Déposer : mettre en banque les objets que vous y gardez déjà, et les objets que vous avez marqués pour la banque
 Retirer: sortir de la banque ce dont vous portez déjà un peu
 Vente futée: ce qu'un marchand paie le mieux, listé et confirmé d'abord
 Rien n'a encore été vendu pendant cette session.
-L'onglet Rachat d'un marchand vous les rend jusqu'à votre déconnexion.
+Rachetez-les dans l'onglet Rachat d'un marchand jusqu'à votre déconnexion.
 Réparé pour %s depuis la banque de guilde
 Pas assez d'or pour tout réparer (%s).
 Réparé pour %s
 Améliorations : pour quelles spécialisations
 pour quelles spécialisations une amélioration compte, dans les infobulles, sur le Marché et dans ce qui n'est jamais vendu : les talents actifs maintenant, vos deux groupes de talents ou n'importe quel arbre de talents de votre classe
-Le dépôt range aussi ce que la banque contient déjà
-un dépôt déplace chaque objet dont votre banque a déjà un exemplaire (composants, potions...), en plus des objets marqués pour la banque ; jamais les objets gris, les outils ni les objets marqués comme camelote ou gardés
+Le dépôt met aussi en banque les objets que vous y gardez déjà
+un dépôt déplace aussi chaque objet dont vous gardez déjà une partie à la banque (composants, potions...), en plus des objets que vous avez marqués pour la banque ; jamais les objets gris, les outils, ni les objets que vous avez marqués comme camelote ou gardés
 Réparer chez les marchands
-répare tout dès que s'ouvre un marchand qui répare
+tout réparer quand vous ouvrez un marchand qui répare
 Réparer depuis la banque de guilde
 paie les réparations avec la banque de guilde si votre guilde l'autorise, avec votre propre or sinon
 liste ce qui a été vendu pour vous pendant cette session, pour racheter quelque chose
@@ -245,7 +245,7 @@ Tout prendre dans la boîte aux lettres (à nouveau pour arrêter)
 Tout prendre dans la boîte aux lettres
 un bouton à côté de Tout ouvrir à la boîte aux lettres : prend l’argent et les objets de chaque lettre, ventes aux enchères comprises, sur toutes les pages ; les lettres contre remboursement ne sont pas touchées
 Courrier : objet selon les pièces jointes
-joindre des objets à une lettre en remplit l'objet avec ce qu'ils sont (Étoffe de lin x20, ou le premier et combien d'autres) ; un objet que vous avez tapé vous-même n'est pas touché
+quand vous joignez des objets à une lettre, son objet est rempli avec ce qu'ils sont (Étoffe de lin x20, ou le premier et combien d'autres) ; un objet que vous avez tapé vous-même n'est pas touché
 prend l’argent et les objets de chaque lettre de la boîte aux lettres ouverte (à nouveau pour arrêter)
 Sac
 Banque
@@ -263,14 +263,14 @@ Sacs triés. 1 sac ignoré.
 Sacs triés. %d sacs ignorés.
 Trier vos sacs (et la banque tant qu'elle est ouverte)
 Or sur ce compte : %s
-Maintenez R3 sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire : les sacs du jeu n'ont pas de bouton pour cela.
+Maintenez R3 sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire. Les sacs du jeu n'ont pas de boutons pour cela.
 Tous vos personnages : %s
 Nombre d'objets dans les infobulles
-l'infobulle d'un objet indique combien vous en avez dans vos sacs et en banque, et combien en ont vos autres personnages
+dans l'infobulle d'un objet, combien vous en avez dans vos sacs et en banque, et combien en ont vos autres personnages
 R3 trie tant que vos sacs sont ouverts
-tant que vos sacs ou la banque sont ouverts, le bouton du stick droit les trie (sinon il fait son travail habituel)
+tant que vos sacs ou la banque sont ouverts, appuyez sur le bouton du stick droit pour les trier (sinon il fonctionne comme d'habitude)
 R3 déplace l'objet que vous visez (banque, marchand, échange, boîte aux lettres)
-tant que l'un d'eux est ouvert, le bouton du stick droit déplace l'objet que vous visez: vers la banque ou hors de celle-ci, vendu, dans l'échange ou sur la lettre. Si vous ne visez rien, il trie
+tant que l'un d'eux est ouvert, appuyez sur le bouton du stick droit pour déplacer l'objet que vous visez : vers la banque ou hors de celle-ci, au marchand, dans l'échange ou sur la lettre. Si rien n'est sous le curseur, il trie vos sacs
 trie vos sacs, et la banque tant qu'elle est ouverte
 liste l'or de chacun de vos personnages, et le total
 extrait par minage
@@ -372,16 +372,16 @@ le meilleur de son type que vous portez
 un de vos personnages l'utilise : %s
 les collectionneurs cherchent ce genre d'objet à l'hôtel des ventes
 les artisans achètent cela à l'hôtel des ventes
-gardé: rien ne dit que c'est de la camelote
+gardé : ni marqué ni connu comme camelote
 pourrait rapporter %s à l'hôtel des ventes
 Vendre aux enchères
 aucun prix lu pour l'instant
 Vendre à un marchand
 un objet de collection : gardez-le si vous le voulez
-rien n'indique que vous en ayez besoin
+aucun besoin connu
 pas encore de prix aux enchères : demandé ce que coûtent ses matériaux, plus la part de l'hôtel
 pas encore de prix aux enchères : demandé ce que valent ses matériaux une fois désenchanté
-il n'y a que les vôtres: au prix des vôtres, jamais en dessous
+il n'y a que les vôtres : au même prix que les vôtres, jamais en dessous
 5% en dessous du plus bas, pour une vente rapide
 le marché est exceptionnellement bas aujourd'hui : prix proche de l'habituel, pour attendre les acheteurs
 juste en dessous du plus bas : peu sont en vente, cela devrait se vendre
@@ -399,11 +399,11 @@ ce qu'un objet rapporte chez un marchand, à l'unité et pour une pile complète
 Prix de l'hôtel des ventes dans les infobulles
 le prix d'achat immédiat le plus bas que vous avez vu pour un objet à l'hôtel des ventes, et il y a combien de temps
 Lire l'hôtel des ventes à la visite
-la première visite depuis un moment lit tous les prix d'un coup (le jeu le permet toutes les 15 minutes) ; /cchud scan le demande
+la première visite depuis un moment lit tous les prix d'un coup (possible une fois toutes les 15 minutes) ; /cchud scan lance une lecture
 Meilleur usage d'un objet
-l'infobulle d'un objet dit quoi en faire : le vendre à l'hôtel des ventes (et combien cela rapporte de plus), le vendre à un marchand, le garder ou le garder pour une quête
+dans l'infobulle d'un objet, quoi en faire : le vendre à l'hôtel des ventes (et combien cela rapporte de plus), le vendre à un marchand, le garder ou le garder pour une quête
 Conseil d'objet: en cas de doute
-Garder: seuls les objets gris et ce que vous marquez comme camelote sont conseillés à la vente; tout le reste est gardé, ses prix affichés. Vendre: ce que rien ne dit de garder va à l'hôtel des ventes où ça rapporte, sinon à un marchand
+Garder : seuls les objets gris et les objets que vous marquez comme camelote sont conseillés à la vente ; tout le reste est gardé, avec ses prix. Vendre : les objets sans raison d'être gardés vont à l'hôtel des ventes quand ça rapporte, sinon à un marchand
 Coût de fabrication dans les infobulles
 pour ce que vos personnages fabriquent : ce que coûtent ses matériaux, et ce qu'il rapporte à l'hôtel des ventes une fois ceux-ci et la commission déduits
 Ventes rapides à l'hôtel des ventes
@@ -420,7 +420,7 @@ Pêche
 %s pièce
 Fabrique: %s
 Garder ce dont vos métiers ont encore besoin
-un objet avec lequel une recette d'un de vos personnages donne encore un point de compétence (recettes orange et jaunes, telles que le jeu les montre dans la fenêtre du métier), que les prochaines étapes du métier utilisent (les recettes des guides de montée et celles qu'un autre de vos personnages connaît, jusqu'à 75 points d'avance) ou qui sert à fabriquer quelque chose qui vaut plus à l'hôtel des ventes que l'objet lui-même, est gardé et non vendu, et son infobulle dit pourquoi. Un ingrédient de Cuisine ou de Secourisme est aussi gardé pour une recette pas encore apprise, avec l'endroit où l'apprendre, de même que cette recette et les livres de compétence. Les recettes sont lues quand la fenêtre d'un métier est ouverte
+un objet est gardé, jamais vendu, si une recette d'un de vos personnages donne encore un point de compétence avec lui (recettes orange et jaunes, telles que la fenêtre du métier les colore), si les prochaines étapes du métier l'utilisent (les recettes des guides de montée, et celles qu'un autre de vos personnages connaît, jusqu'à 75 points d'avance), ou s'il sert à fabriquer quelque chose qui vaut plus à l'hôtel des ventes que l'objet lui-même ; son infobulle donne la raison. Un ingrédient de Cuisine ou de Secourisme est aussi gardé pour une recette pas encore apprise, avec l'endroit où l'apprendre, de même que cette recette et les livres de compétence. Ouvrez une fois la fenêtre de chaque métier pour que ses recettes soient lues
 %s, qui parcourt la route en %s
 %s, %s
 N'importe quel maître en %s l'enseigne
@@ -465,7 +465,7 @@ Votre règle
 Détails de l'objet: tout sur l'objet que vous visez
 affiche tout sur l'objet que vous visez (ou celui indiqué): prix, qui le possède, votre marque
 Cet objet a changé : pointez-le à nouveau.
-Le jeu a gardé %s: détruisez-le depuis ses propres sacs.
+%s n'a pas pu être détruit. Détruisez-le depuis les sacs du jeu.
 %s détruit.
 Détruire
 Cet objet permet de commencer une quête.
@@ -489,8 +489,8 @@ Plus
 Pas en combat.
 Actions d'objet : essayer, marquer, voir les détails ou détruire l'objet pointé
 Maintenir R3 sur un objet pour ses actions
-quand vos sacs ou la banque sont ouverts, maintenir le stick droit sur un objet demande quoi en faire : l'essayer, le marquer, voir ses détails ou le détruire. Une brève pression trie ou déplace toujours, et les sacs et le menu d'objet du jeu restent tels quels
-demande quoi faire de l'objet pointé : essayer, marquer, détails, détruire
+quand vos sacs ou la banque sont ouverts, maintenez le bouton du stick droit sur un objet pour ses actions : l'essayer, le marquer, voir ses détails ou le détruire. Une brève pression trie ou déplace toujours, et les sacs et le menu d'objet du jeu ne changent pas
+ouvrir les actions de l'objet pointé : essayer, marquer, détails, détruire
 aucune règle
 %s : favori, conservé et étoilé sur son emplacement
 %s: conservé, jamais vendu
@@ -498,17 +498,17 @@ aucune règle
 %s: banque, déposé sur demande (jamais vendu)
 %s: sans marque
 Marques de type sur vos emplacements de sac
-un petit coin sur chaque objet des sacs et de la banque du jeu, coloré selon son type : équipement bleu, consommables vert, artisanat ambre, objets de quête or, camelote gris. Un de vos favoris reçoit une étoile dorée, et un objet que vous avez mis en toujours camelote une pièce, pour voir d'un coup d'œil ce qui reste et ce qui part
+un petit coin sur chaque objet des sacs et de la banque du jeu, coloré selon son type : équipement bleu, consommables vert, artisanat ambre, objets de quête or, camelote gris. Vos favoris reçoivent une étoile dorée, et les objets que vous avez mis en toujours camelote une pièce, pour voir d'un coup d'œil ce que vous gardez et ce que vous vendez
 Flèches d'amélioration sur vos emplacements de sac
 une petite flèche verte sur l'équipement de vos sacs nettement meilleur que ce que vous portez à cet emplacement, pour la spécialisation active. Seulement l'équipement que vous pouvez porter maintenant, du type d'armure de votre niveau ; anneaux, bijoux et armes à une main sont comparés au plus faible de vos deux
-Le jeu a gardé vos fragments d'âme : détruisez-les depuis ses propres sacs.
-Le jeu ne détruit un fragment d'âme que si vous appuyez vous-même : attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
+Vos fragments d'âme n'ont pas pu être détruits. Détruisez-les depuis les sacs du jeu.
+Un fragment d'âme ne peut être détruit qu'avec une pression de touche. Attribuez une touche à Détruire les fragments d'âme en trop dans les raccourcis du jeu.
 Fragments d'âme en trop détruits : %d
-Les fragments d'âme en trop sont gardés : /cchud shards on les détruit.
+Les fragments d'âme en trop sont gardés. Tapez /cchud shards on pour les détruire.
 Aucun fragment d'âme en trop.
 Détruire les fragments d'âme en trop
 Détruire les fragments d'âme en trop (Démoniste)
-Les fragments d'âme au-delà du nombre ci-dessous sont détruits, et un quand votre sac d'âmes est plein pour que le suivant ait sa place. Ceux de vos autres sacs d'abord. Jamais en combat. Un fragment détruit ne revient pas
+Les fragments d'âme au-delà du nombre ci-dessous sont détruits, et un chaque fois que votre sac d'âmes est plein pour que le suivant ait sa place. Ceux de vos autres sacs partent d'abord. Jamais en combat. Un fragment détruit ne peut pas être récupéré
 Fragments d'âme à garder
 avec plus de fragments d'âme que cela dans vos sacs, ceux en trop sont détruits
 Complet
@@ -518,29 +518,29 @@ Aucun
 Effets d'impact et d'incantation
 Complet : les effets arrivent par les bords de la barre et frappent sur ses huit zones d'impact, des blessures s'ouvrent sous la moitié puis sous le quart de la vie d'un ennemi, les projectiles se chargent et partent, et chaque technique principale a son propre aspect. Discret : la même chose à des endroits fixes, avec moins d'éléments et sans secousses. Classique : l'aspect d'avant. Aucun : seulement la couleur, les effets d'état et les icônes
 Animations de la barre d'incantation
-une barre d'incantation montre ce qui est lancé : des pioches la frappent pendant le minage, des éclairs la parcourent pour la nature, une liane fleurit pour un soin, des runes prennent forme pour les arcanes, flammes, glace et ombres pour le feu, le givre et l'ombre
+chaque barre d'incantation est animée selon ce qui est lancé : des pioches la frappent pendant le minage, des éclairs la parcourent pour la nature, une liane fleurit pour un soin, des runes prennent forme pour les arcanes, flammes, glace et ombres pour le feu, le givre et l'ombre
 montrer chaque animation de barre d'incantation une fois, sur votre barre
 montre une fois les animations d'incantation propres aux techniques principales, sur votre barre
 Interrompu
 Probable :
-Votre barre d'incantation suit celle du jeu, qui est attachée au cadre du joueur dans cette disposition : sélectionnez-la ici, décochez Verrouiller sur le cadre du joueur, puis faites-la glisser. La nôtre la suit.
-Votre barre d'incantation suit celle du jeu : faites glisser celle-ci ici et la nôtre la suit.
+Notre barre d'incantation se place là où est la barre d'incantation du jeu. Dans cette disposition, cette barre est attachée au cadre du joueur : sélectionnez-la ici, décochez Verrouiller sur le cadre du joueur, puis faites-la glisser. Notre barre suit.
+Notre barre d'incantation se place là où est la barre d'incantation du jeu. Faites glisser la barre du jeu ici et la nôtre suit.
 Montée du lancement
 votre barre de lancement brille plus fort à mesure que le sort se charge et éclate à l'impact
 Compteur de sorts enchaînés
-quand vous lancez un sort juste après un autre, un compteur de l'enchaînement s'affiche sous votre barre de lancement, à droite du temps de lancement, avec à côté, en petits chiffres, les dégâts que vous avez infligés pendant celui-ci ; l'effet du sort se joue derrière le compteur, plus fort à mesure que l'enchaînement s'allonge ; il s'arrête quand vous cessez, bougez ou êtes interrompu
+quand vous lancez un sort juste après un autre, un compteur de l'enchaînement s'affiche sous votre barre d'incantation, à droite du temps d'incantation, avec à côté, en petits chiffres, les dégâts que vous avez infligés pendant celui-ci ; l'effet du sort se joue derrière le compteur, plus fort à mesure que l'enchaînement s'allonge. L'enchaînement s'arrête quand vous cessez, bougez ou êtes interrompu
 Effets qui aident votre incantation
-pendant que vous incantez, jusqu'à trois icônes au-dessus de l'extrémité droite de votre barre d'incantation montrent les effets sur vous qui rendent ce sort plus rapide, gratuit ou plus puissant, avec le nombre restant (x3), pour voir qu'un proc est utilisé sans quitter l'action des yeux ; seulement ceux que le jeu laisse un addon distinguer : il fait briller le sort, l'effet nomme le sort, ou il fait partie des plus connus
+pendant que vous incantez, jusqu'à trois icônes au-dessus de l'extrémité droite de votre barre d'incantation montrent les effets sur vous qui rendent ce sort plus rapide, gratuit ou plus puissant, avec le nombre restant (x3), pour voir qu'un proc est utilisé sans regarder vos améliorations. Seulement les effets qu'un addon peut identifier : le sort s'illumine, l'effet nomme le sort, ou c'est un effet bien connu
 Flotteur de pêche
-pendant la pêche, un flotteur ondule sur votre barre de lancement et indique ce qui risque de mordre ici
+pendant la pêche, un flotteur ondule sur votre barre d'incantation, avec ce qui risque de mordre ici
 Barre d'incantation
-notre barre d'incantation à la place de celle du jeu. Pour la déplacer, ouvrez le mode Édition (Menu du jeu > Mode Édition) et faites glisser la barre d'incantation du jeu : la nôtre se place là où elle est, à la manette comme à la souris et au clavier
+notre barre d'incantation à la place de celle du jeu. Pour la déplacer, ouvrez le mode Édition (Menu du jeu > Mode Édition) et faites glisser la barre d'incantation du jeu ; la nôtre se place là où elle est, à la manette comme à la souris et au clavier
 Taille de la barre d'incantation
 la taille à laquelle votre barre d'incantation est dessinée, avec le bouchon de pêche et tout ce qui s'y joue
 Barre d'incantation à côté des barres verticales
-avec les barres verticales, ton incantation défile sur une fine barre verticale à droite de ton mana, avec un petit minuteur et sans texte, à la place de la barre d'incantation sous toi (la pêche garde la sienne)
+avec les barres verticales activées, ton incantation défile sur une fine barre verticale à droite de ton mana, avec un petit minuteur et sans texte, à la place de la barre d'incantation sous toi (la pêche garde sa propre barre)
 La pêche au premier plan
-tant que vous pêchez, la barre d'incantation passe au milieu de l'écran et est dessinée plus grande : la ligne, le bouchon et ce qui mord sont l'essentiel
+tant que vous pêchez, la barre d'incantation passe au milieu de l'écran et est dessinée plus grande, avec la ligne, le bouchon et ce qui mord
 Ciblez d'abord quelque chose.
 %d effets listés et enregistrés. Tapez /reload pour que le jeu les écrive sur le disque.
 Vos effets sur la cible
@@ -553,7 +553,7 @@ Affaiblissements sur une cible amicale
 à droite sous la barre d'un allié : les affaiblissements que vous pouvez dissiper (bordés de la couleur de leur type), les mécaniques de boss et le contrôle
 Points de combo
 points de combo sous forme de pastilles au-dessus du nom de la cible
-liste ce que le jeu dit des effets de votre cible (pour le dépannage)
+lister les effets de votre cible tels que le jeu les indique (pour le dépannage)
 Affichage de chaque école de dégâts une fois (la dernière en coup critique).
 Les coups ne sont dessinés qu'avec les effets Complet et Discret.
 Affichage de chaque type de coup une fois (le dernier en coup critique).
@@ -568,7 +568,7 @@ vos coups font clignoter et trembler la barre touchée : feu, givre, ombre et le
 affiche l'effet d'impact de chaque école de dégâts une fois sur votre cible et les barres de nom
 affiche chaque type de coup de mêlée et de tir une fois sur votre cible et les barres de nom
 Soins entrants aux couleurs de leur école
-le soin en route vers une unité prend la couleur du soin lancé sur elle : Sacré doré, Nature vert
+un soin en route sur la barre d'une unité prend la couleur du soin : Sacré doré, Nature vert
 Les soins sur la durée poussent sur la barre
 des racines et des branches (Nature) ou des fils dorés (Sacré) poussent sur la barre de votre cible, focalisation ou la vôtre tant qu'un soin sur la durée agit, et se fanent à la fin
 Les boucliers s'affichent comme une protection
@@ -583,7 +583,7 @@ Blanc
 Couleur de classe
 Selon la cible
 Point de visée
-le réticule au centre de l’écran : celui du jeu, ou à sa place un point, un anneau, un anneau et un point, une croix ou un chevron du HUD (le minuteur de coups et les icônes d’action du jeu restent tels quels)
+le réticule au centre de l’écran : celui du jeu, ou à sa place notre point, anneau, anneau et point, croix ou chevron (le minuteur de coups et les icônes d’action du jeu ne changent pas)
 Point de visée : couleur
 blanc, la couleur de votre classe ou celle de votre cible : rouge pour un ennemi, jaune pour un neutre, vert pour un ami (blanc sans cible)
 Point de visée : taille
@@ -593,9 +593,9 @@ l’opacité du point de visée du HUD
 La vibration du jeu est désactivée (ou cette manette ne peut pas vibrer).
 Lecture de chaque motif de vibration une fois.
 Intensité des vibrations
-la force de nos motifs, en plus du réglage de vibration du jeu
+la force de nos motifs, multipliée par le réglage de vibration du jeu
 Vibration de la manette
-la manette vibre pour les moments qui valent la peine d'être ressentis (l'intensité de vibration du jeu passe en premier)
+la manette vibre pour les moments qui valent la peine d'être ressentis (selon l'intensité de vibration du jeu)
 Vibration : coups reçus
 un choc sourd quand vous êtes touché, plus lourd pour un gros coup ou un critique
 Vibration : vos critiques
@@ -614,8 +614,8 @@ Vibration : les sorts montent en puissance
 pendant que vous incantez un sort avec temps d'incantation, la vibration monte avec la barre et claque quand il part
 Vibration : niveau gagné et mort
 une onde quand vous gagnez un niveau, une longue vibration grave quand vous mourez
-La barre lumineuse affiche votre santé
-une manette à barre lumineuse (DualSense) y affiche votre santé : du vert au rouge, pulsant quand elle est faible en combat
+La santé sur la barre lumineuse
+votre santé sur la barre lumineuse d'une manette qui en a une (DualSense) : du vert au rouge, pulsant quand elle est faible en combat
 jouer chaque motif de vibration une fois
 nouveau !
 record !
@@ -625,7 +625,7 @@ Améliorations reçues
 Prises et améliorations de camp à travers l'écran
 les poissons que vous sortez de l'eau et les améliorations que vous donne un camp ou un autel sont annoncés en haut au centre de l'écran: une prise arrive comme une vague, les améliorations entrent avec des braises
 Réduire les animations
-rien à l'écran ne tremble, ne glisse, ne vole ni n'éclate: les animations de la barre d'incantation, les effets de coups, le mouvement des barres de nom, les grands moments et les annonces de prises et d'améliorations sont calmes ou immobiles. Les réglages du jeu lui-même pour le tremblement de l'écran et les mouvements de caméra inattendus comptent aussi
+rien à l'écran ne tremble, ne glisse, ne vole ni n'éclate : les animations de la barre d'incantation, les effets de coups, le mouvement des barres de nom, les grands moments et les annonces de prises et d'améliorations sont calmes ou immobiles. Les réglages du jeu pour le tremblement de l'écran et les mouvements de caméra inattendus les désactivent aussi
 montrer à quoi ressemblent les annonces d'une prise et d'améliorations
 Résurrection dans %d s
 Parlez au gardien spirituel pour être ressuscité avec la prochaine vague
@@ -634,26 +634,26 @@ Votre familier commence à avoir faim
 Votre familier commence à avoir faim.
 Votre familier a faim : nourrissez-le.
 Alerte de faim du familier
-quand votre familier est content ou malheureux (affamé) : un morceau de nourriture en haut de l'écran, petit et pulsant pendant que vous jouez, plus doux avec une ligne de texte quand l'écran se repose ; une fois dans la discussion et un son quand il est malheureux. Rien pour un familier heureux
+quand votre familier est content ou malheureux (affamé) : un morceau de nourriture en haut de l'écran, petit et pulsant pendant que vous jouez, plus doux avec une ligne de texte quand l'écran est en retrait ; une fois dans la discussion et un son quand il est malheureux. Rien pour un familier heureux
 %s vend des balles
 %s vend des flèches
 Il vous en reste %d
 Il ne vous en reste plus
 à environ %d mètres
 Peu de munitions près d'un vendeur (chasseur)
-quand il vous reste peu de flèches ou de balles, approcher d'un marchand qui en vend l'annonce en haut de l'écran : qui, à quelle distance et combien il vous en reste. Il apprend en jouant : un marchand est connu une fois ouvert, ou par la ligne sous son nom (fabricant d'arcs, arquebusier). Jamais en combat
+quand il vous reste peu de flèches ou de balles et que vous approchez d'un marchand qui en vend, une note en haut de l'écran indique qui, à quelle distance et combien il vous en reste. Les marchands sont appris en jouant : une fois que vous en avez ouvert un, ou par la ligne sous leur nom (fabricant d'arcs, arquebusier). Jamais en combat
 Peu de munitions en dessous de
 combien de flèches ou de balles comptent comme peu : avec moins que cela dans vos sacs, un marchand proche qui en vend vous est signalé
-Les HUD qui peuvent vous entendre ont été invités à répondre : %s.
+Demande de réponse envoyée aux HUD à portée : %s.
 personne à qui demander
 Parler aux HUD des autres joueurs
-votre HUD et le leur s'échangent des messages discrets pour les jeux et les nouvelles de quêtes (jamais visibles dans la discussion) ; désactivé, rien n'est envoyé ni lu
-les messages discrets entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
+votre HUD et ceux des autres joueurs s'échangent des messages cachés pour les jeux et les nouvelles de quêtes (jamais visibles dans la discussion). Désactivé : rien n'est envoyé ni lu
+les messages cachés entre HUD : ce qui a été envoyé et reçu, et un test avec un autre joueur
 Te montrer à ta guilde sur la carte
 activé, les membres de ta guilde qui l'ont activé aussi te voient sur leur carte du monde sous la forme d'un petit triangle, et tu les vois ; jamais dans un donjon, un raid ou un champ de bataille, et plus rien n'est envoyé une fois désactivé
 Une mise à jour de %s est disponible !
 Signaler quand une mise à jour est disponible
-le jeu ne donne pas internet aux addons, donc votre HUD n'apprend l'existence d'une version plus récente que par les HUD des autres joueurs de votre groupe ou de votre guilde ; quand c'est le cas, une ligne dans la discussion le dit, puis une fois à chaque connexion jusqu'à ce que vous mettiez à jour
+les addons n'ont pas accès à internet, donc vous n'apprenez l'existence d'une version plus récente que par les HUD des autres joueurs de votre groupe ou de votre guilde. Quand c'est le cas, vous recevez une ligne dans la discussion, puis une à chaque connexion jusqu'à ce que vous mettiez à jour
 fait
 %s terminée
 Je termine %s.
@@ -662,7 +662,7 @@ une de vos quêtes
 prête à être rendue
 [%d] %s à %s
 au-dessus de votre niveau
-demande un groupe
+nécessite un groupe
 bas niveau
 Votre journal de quêtes est vide.
 Recommandé ensuite :
@@ -678,18 +678,18 @@ garder la liste de quêtes dans l'ordre des distances, la quête la plus proche 
 Liste de quêtes: ordre recommandé
 garder la liste de quêtes dans un ordre recommandé: d'abord celles prêtes à être rendues, puis ce que vous pouvez faire seul en commençant par le plus proche, puis les quêtes au-dessus de votre niveau, les quêtes de groupe tant que vous êtes seul, et les quêtes grises en dernier
 Suivre la quête la plus proche
-la quête que le jeu vous indique est toujours la plus proche de votre liste en chemin ; une quête que vous suivez vous-même est laissée tranquille dix minutes
+en chemin, la quête marquée pour vous est toujours la plus proche de votre liste ; une quête que vous suivez vous-même reste suivie dix minutes
 Liste de quêtes: objectifs courts
-les objectifs de la liste de quêtes ne disent que le nécessaire, avec une icône du type devant: un crâne et 0/1 Capitaine Levépouvante, et non 0/1 Capitaine Levépouvante tué
+des objectifs courts dans la liste de quêtes, avec une icône du type devant : un crâne et 0/1 Capitaine Levépouvante au lieu de 0/1 Capitaine Levépouvante tué
 Progression des quêtes dans le chat
-une courte ligne dans le chat quand une quête avance : Colliers d'os sanglants : 4/25, un objectif rempli, une quête prête à être rendue
+une courte ligne dans la discussion quand une quête avance : Colliers d'os sanglants : 4/25, un objectif rempli, une quête prête à être rendue
 Progression des quêtes à votre groupe
 en groupe (pas en raid), une quête prête à rendre va dans le canal de groupe, marquée CCHUD, et « Je termine » quand les autres ont fini avant vous ; les étapes restent dans votre propre discussion
 Groupe : chaque étape, pas seulement la quête terminée
 chaque étape de vos quêtes va dans le canal de groupe (Colliers d'os sanglants : 4/25), pas seulement une quête prête à rendre
 Garder ce dont vos quêtes ont besoin
 un objet qu'une quête de votre journal demande encore, ou qui lance une quête que vous pouvez encore faire, est marqué Quête : jamais vendu ni mis aux enchères pour vous
-dire un ordre recommandé pour vos quêtes: rendre ce qui est prêt, puis la plus proche faisable seul, puis le reste
+lister un ordre recommandé pour vos quêtes : rendre ce qui est prêt, puis la plus proche faisable seul, puis le reste
 Membre du groupe
 Tout le groupe
 Montrer les quêtes partagées par votre groupe
@@ -699,27 +699,27 @@ Ce jeu n'a pas de barres de manette ici. Cliquez sur l'objet de quête, ou attri
 Plus de place pour une autre macro : l'objet de quête n'a pas de bouton sur votre barre.
 Vos barres ne peuvent pas être modifiées en combat. Réessayez après.
 Posez d'abord ce que vous tenez.
-Le jeu n'a pas voulu placer la macro « Quest Item » sur votre barre.
+L'objet de quête n'a pas pu être placé sur votre barre.
 L'objet de quête est sur votre barre, page %d : %s.
 L'objet de quête est déjà sur votre barre, page %d : %s.
 Clic droit : l'objet de quête suivant
-Objet de quête : %s utilise %s, sur votre cible quand il en faut une. C'est un bouton de votre barre de manette, il marche donc aussi en combat.
+Objet de quête : appuyez sur %s pour utiliser %s, sur votre cible quand il en faut une. C'est un bouton de votre barre de manette, il marche donc aussi en combat.
 Objet de quête : cliquez sur %s au-dessus de vos barres pour l'utiliser, sur votre cible quand il en faut une. Ou attribuez-lui une touche dans les raccourcis clavier du jeu.
 Pour passer de l'un à l'autre : clic droit dessus, ou attribuez une touche à Objet de quête suivant dans les raccourcis clavier du jeu.
-Vos objets de quête servent ailleurs : chacun apparaît là où se passe sa quête, ou quand votre cible est ce que sa quête nomme.
-L'objet de quête changera après le combat : le jeu ne laisse pas un bouton changer pendant un combat.
+Vos objets de quête servent ailleurs. Chacun apparaît là où se passe sa quête, ou quand votre cible est celle que sa quête nomme.
+L'objet de quête changera après le combat. Les boutons ne peuvent pas changer pendant un combat.
 Aucun objet de quête dans vos sacs pour l'instant.
 Objet de quête actuel : %s (%s).
 Objet de quête suivant
 Utiliser l'objet de quête affiché au-dessus de vos barres
 Bouton d'objet de quête
-l'objet qu'une de vos quêtes vous demande d'utiliser (sur des sangliers, par exemple) se place au-dessus de vos barres avec la touche qui l'utilise, tant que vous êtes là où se passe la quête ou que votre cible est ce qu'elle nomme ; s'il y en a plusieurs, la quête suivie ou celle qui nomme votre cible passe en premier
+l'objet qu'une quête vous demande d'utiliser (sur des sangliers, par exemple) apparaît au-dessus de vos barres avec le bouton qui l'utilise, tant que vous êtes dans la zone de la quête ou que votre cible est celle qu'elle nomme ; s'il y en a plusieurs, la quête que vous suivez ou celle qui nomme votre cible passe en premier
 Objet de quête sur votre barre de manette
 une fois par personnage, une macro « Quest Item » va dans le premier emplacement libre de vos barres de manette, pour que l'objet marche d'une pression, en combat aussi ; rien n'est déplacé ni écrasé, et si vous la retirez, elle ne revient pas (/cchud questitem bar la remet)
 l'objet de quête au-dessus de vos barres : passer au suivant, ou mettre son bouton sur votre barre de manette
 Pas en combat.
 Ce client n'a pas de barres de manette.
-Ce client ne permet pas aux addons de le modifier ; utilisez le mode Édition.
+Les addons ne peuvent pas modifier ceci sur ce client ; utilisez le mode Édition.
 barres de manette : %s
 compactes
 complètes
@@ -730,9 +730,9 @@ taille des barres manette quand les barres fines sont activées, en pourcentage
 les barres de manette du jeu en mode compact ou complet (comme son réglage du mode Édition)
 Estomper hors combat
 /cchud fade <partie> on | off en règle une ; all pour tout le fondu.
-les barres de manette, la minicarte, la liste des quêtes, le compteur de dégâts et la barre d'expérience se reposent ensemble hors combat, et reviennent pour un combat, une gâchette pressée ou une cible ennemie
+les barres de manette, la minicarte, la liste des quêtes, le compteur de dégâts et la barre d'expérience s'effacent ensemble hors combat, et reviennent quand un combat commence, quand vous pressez une gâchette ou quand vous ciblez un ennemi
 L'écran au repos
-à quel point les parties de l'écran au repos restent visibles hors combat (0 les masque)
+à quel point les parties effacées de l'écran restent visibles hors combat (0 les masque)
 S'estompe : barres de manette
 S'estompe : minicarte
 S'estompe : liste des quêtes
@@ -744,33 +744,33 @@ si cette partie de l'écran s'estompe avec le reste hors combat (désactivé : e
 le fondu de l'écran hors combat : ce qui s'estompe (minicarte, liste des quêtes et le reste), chacun activé ou non
 Enregistré : tapez /reload pour que le jeu l'écrive sur le disque.
 Boutons de posture et de familier au-dessus des barres
-les boutons de postures et d'ordres du familier se placent là où étaient les icônes de ciblage verte et rouge, pour que leur roue s'ouvre entièrement à l'écran ; ces icônes sont masquées
+les boutons de postures et d'ordres du familier vont là où étaient les icônes de ciblage verte et rouge, pour que leur roue s'ouvre entièrement à l'écran ; ces icônes sont masquées
 Roues de posture et de familier au premier plan et à l'écran
-les roues ouvertes avec les boutons de tranche et les gâchettes s'affichent devant les boutons de la barre et restent dans l'écran, même en combat, pour que chaque choix soit visible ; elles restent celles du jeu
+les roues qui s'ouvrent avec les boutons de tranche et les gâchettes sont dessinées devant les boutons de la barre et restent dans l'écran, en combat aussi, pour que vous voyiez chaque choix ; ce sont toujours les roues du jeu
 lister où se trouvent les parties des barres de manette et ce qui se repose (pour le dépannage)
 Désactivé
 Gâchette gauche
 Gâchette droite
 Les deux gâchettes
 %s a maintenant %d de ses techniques sur la barre de postures du jeu, qui remplace l'une de vos barres de gâchette tant que vous êtes sous cette forme. Réorganisez-les à votre guise.
-Les actions propres à une forme remplacent
-quel groupe de votre barre de manette les actions propres à une forme ou posture remplacent tant que vous y êtes (ours, félin, posture défensive...) ; c'est le réglage de la barre de postures du jeu, donc le jeu fait le changement lui-même, en combat aussi
-Remplir la barre propre à une forme avec ses techniques
-la première fois que vous prenez une forme ou une posture, hors combat, les boutons vides de sa propre barre sont remplis avec les techniques de cette forme de votre grimoire, pour que la forme soit prête au combat ; ce qui s'y trouve déjà reste, et ce que vous retirez ensuite reste retiré
-Cette spécialisation commence avec la barre de manette que vous avez maintenant. Désormais chacune garde la sienne : réorganisez celle-ci et l'autre reste comme elle était.
+Les actions de forme remplacent
+quel groupe de votre barre de manette les actions d'une forme ou d'une posture remplacent tant que vous y êtes (ours, félin, posture défensive...). C'est le réglage de la barre de postures du jeu, donc le changement fonctionne aussi en combat
+Remplir la barre d'une forme avec ses techniques
+la première fois que vous prenez une forme ou une posture, hors combat, les boutons vides de sa barre sont remplis avec les techniques de cette forme de votre grimoire, pour que la forme soit prête au combat ; ce qui s'y trouve déjà reste, et ce que vous retirez ensuite reste retiré
+Cette spécialisation commence avec la barre de manette que vous avez maintenant. Désormais chaque spécialisation a sa propre barre : si vous réorganisez celle-ci, l'autre ne change pas.
 Votre barre de manette est de nouveau telle que vous l'aviez laissée dans cette spécialisation.
 Une barre de manette par spécialisation
-le jeu garde une seule barre de manette pour vos deux spécialisations ; avec ceci, toute la barre (les trois ensembles et les actions propres à chaque forme) est mémorisée pour chaque spécialisation et remise en place quand vous changez, vous n'avez donc jamais à la réorganiser à la main
+le jeu a une seule barre de manette pour vos deux spécialisations. Avec ceci activé, toute la barre (les trois ensembles et les actions de chaque forme) est mémorisée pour chaque spécialisation et remise en place quand vous changez, vous n'avez donc jamais à la réorganiser à la main
 Auto
 Générique
-ceux du jeu
+par défaut du jeu
 Icônes des boutons : %s.
-Aucune manette n'est utilisée pour le moment, ou le jeu n'a pas de styles d'icônes: ce sera appliqué dès qu'il y en aura une.
-Le jeu n'a pas accepté les icônes des boutons.
-La manette ne dit pas ce qu'elle est: les icônes restent comme le jeu les a.
-les icônes que le jeu affiche pour les boutons de votre manette: auto (selon la manette utilisée), xbox, playstation, switch, steam, generic (chiffres), ou game pour les laisser comme le jeu les a
+Aucune manette n'est utilisée pour le moment, ou le jeu n'a pas de styles d'icônes. Les icônes seront appliquées dès qu'une manette sera utilisée.
+Les icônes des boutons n'ont pas pu être appliquées.
+Le type de la manette est inconnu, donc les icônes ne changent pas.
+les icônes des boutons de votre manette : auto (selon la manette utilisée), xbox, playstation, switch, steam, generic (chiffres), ou game pour garder les icônes du jeu
 Rangées de temps de recharge à l'écart des barres de manette
-les rangées de temps de recharge du jeu se placent sous la cible au lieu d'être sur les boutons de la manette, un peu plus petites (seulement avec les dispositions intégrées du jeu : avec une disposition à vous, elles restent où vous les avez mises)
+les rangées de temps de recharge du jeu passent sous la cible, à l'écart des boutons de la manette, un peu plus petites (seulement avec les dispositions intégrées du jeu ; avec une disposition à vous, elles restent où vous les avez mises)
 Le chat s'estompe au calme
 le texte du chat s'estompe après quelques secondes sans nouveau message
 Secondes avant que le chat s'estompe
@@ -778,13 +778,13 @@ durée d'affichage du texte du chat avant qu'il s'estompe
 Coordonnées sur la carte
 vos coordonnées sous la carte du monde
 Bouton de rechargement près du menu du jeu
-quand le menu du jeu (Échap) est ouvert, un bouton propre au HUD pour recharger l'interface se place dessous ; le menu lui-même reste tel quel
+quand le menu du jeu (Échap) est ouvert, un bouton Recharger l'interface apparaît dessous ; le menu lui-même ne change pas
 Masquer les messages d'erreur rouges du jeu
-« Ce sort n'est pas encore prêt », « Pas assez de mana » et autres au milieu de l'écran sont masqués
+« Ce sort n'est pas encore prêt », « Pas assez de mana » et autres sont masqués au milieu de l'écran
 Masquer les erreurs « pas encore prêt »
-« Le sort n'est pas encore prêt », « La technique n'est pas encore prête » et « L'objet n'est pas encore prêt » restent hors du centre de l'écran ; les autres messages rouges du jeu s'affichent toujours
+« Le sort n'est pas encore prêt », « La technique n'est pas encore prête » et « L'objet n'est pas encore prêt » sont masqués au milieu de l'écran ; les autres messages rouges s'affichent toujours
 Masquer le message « rien à cibler »
-appuyer sur Select sans fenêtre ouverte indique seulement qu'il n'y a rien où aller ; cette ligne reste hors du milieu de l'écran
+le message que vous recevez en appuyant sur Select sans fenêtre ouverte (il n'y a rien où aller) est masqué au milieu de l'écran
 Masqué
 Celles du jeu
 Une ligne
@@ -795,19 +795,19 @@ quitté %s
 %d messages masqués comme spam depuis votre connexion.
 %d d'entre eux étaient du recrutement de guilde répété.
 Messages de changement de canal
-les lignes de canal changé, rejoint ou quitté que le jeu écrit pendant vos trajets : celles du jeu, réunies en une ligne (cliquez-y sur un canal pour y parler) ou masquées. Les avertissements sur un canal, comme un mauvais mot de passe ou un bannissement, s'affichent toujours
+les lignes de canal changé, rejoint ou quitté dans la discussion pendant vos trajets : telles que le jeu les écrit, réunies en une ligne (cliquez-y sur un canal pour y parler) ou masquées. Les avertissements sur un canal, comme un mauvais mot de passe ou un bannissement, s'affichent toujours
 Taille du texte du chat
-la taille du texte des fenêtres de discussion, en points : 20 convient à une télé à l'autre bout de la pièce (22 aussi avec des noms raccourcis), 0 garde la taille du jeu (le réglage du jeu n'est pas modifié)
+la taille du texte des fenêtres de discussion, en points : 20 convient à une télé à l'autre bout de la pièce (22 aussi avec des noms raccourcis), 0 garde la taille du jeu (le réglage du jeu ne change pas)
 Masquer les vendeurs d'or et les annonces répétées
 les messages qui vendent de l'or ou des services avec une adresse web, et le même message répété par un joueur, sont masqués (jamais ceux de votre groupe, guilde ou amis)
 Annonces dans la discussion
-recrutement de guilde et annonces de vente, d'achat et de services dans les canaux publics. Toutes les laisse telles quelles. Une fois laisse passer chacune la première fois, puis la masque jusqu'à votre prochaine connexion ou un rechargement ; une annonce presque identique compte comme la même. Aucune les arrête avant qu'elles n'atteignent la discussion. Chercher un groupe n'est pas une annonce, et votre groupe, votre guilde et vos amis ne sont jamais masqués
+recrutement de guilde et annonces de vente, d'achat et de services dans les canaux publics. Toutes : chaque annonce s'affiche. Une fois : chaque annonce s'affiche la première fois, puis est masquée jusqu'à votre prochaine connexion ou un rechargement ; une annonce répétée presque mot pour mot compte comme la même. Aucune : pas d'annonces dans la discussion. Chercher un groupe n'est pas une annonce, et votre groupe, votre guilde et vos amis ne sont jamais masqués
 liste les messages du chat récemment masqués comme spam
 Lien web
 Quelqu'un l'a écrit dans la discussion : ouvrez-le seulement si vous lui faites confiance.
 Ctrl+C la copie. Collez-la dans votre navigateur web.
 Liens web cliquables
-les adresses web du chat deviennent des liens : cliquez sur l'une d'elles pour l'avoir dans une petite boîte, prête à copier (Ctrl+C). Cela réécrit les lignes de discussion du jeu : si le jeu signale des erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
+les adresses web de la discussion deviennent des liens : cliquez sur l'une d'elles pour la voir dans une petite boîte, prête à copier (Ctrl+C). Cela modifie les lignes de discussion du jeu, donc si vous recevez des avertissements d'erreurs d'addons dans un champ de bataille ou une instance, désactivez-le
 Un vol est un bon moment pour ça.
 Vous jouez depuis %s.
 C'est l'heure d'une gorgée d'eau
@@ -816,10 +816,10 @@ de temps en temps pendant que vous jouez, un doux rappel pour boire une gorgée 
 Rappel d'eau toutes les (minutes)
 combien de minutes de jeu entre deux rappels pour boire de l'eau
 Rappel d'eau au début d'un vol
-un vol est une pause naturelle : le rappel pour boire de l'eau vient quand un vol commence, sauf si le dernier date de peu
+le rappel pour boire de l'eau vient quand un vol commence, une pause naturelle, sauf si le dernier date de peu
 montrer le rappel pour boire de l'eau
 Restyler les cadres du jeu
-infobulles, bonus, suivi de quêtes, minicarte, barre d'expérience, onglets du chat et barres de manette dans le style du HUD (les barres d'action de l'interface souris et clavier gardent celui du jeu)
+infobulles, améliorations, suivi de quêtes, minicarte, barre d'expérience, onglets de la discussion et barres de manette dans le style du HUD (les barres d'action de l'interface souris et clavier gardent le style du jeu)
 Taille de la barre d'expérience
 la taille des barres d'expérience et de réputation lorsqu'elles sont restylées, en pourcentage
 Infobulles
@@ -837,16 +837,16 @@ les barres d'expérience et de réputation un peu plus petites, avec leurs propr
 Chat
 noms des onglets du chat cerclés et zone de saisie en verre sombre
 Compteur de dégâts
-le compteur de dégâts du jeu dans le style du HUD : ses barres, inclinées sur un fond sombre, et un texte détouré ; il garde tout ce qu'il fait
+le compteur de dégâts du jeu dans le style du HUD : des barres inclinées sur un fond sombre, et un texte détouré ; il fonctionne comme avant
 Observation de vos sacs et de la banque pendant %d secondes : ouvrez-les, pointez des objets, ouvrez le menu d'objet du jeu. Tapez ensuite /reload.
 Observation terminée : %d fenêtres, %d lignes de boutons, %d menus. Tapez /reload pour que le jeu l'écrive sur le disque.
-observe un moment les sacs, la banque et les menus d'objet du jeu, pour le dépannage
+enregistrer un moment les sacs, la banque et les menus d'objet du jeu, pour le dépannage
 vérification: %d sur %d réussies
 Le jeu ne s’est pas figé depuis votre connexion.
 Moments où le jeu s’est figé, et la part du HUD dans chacun :
 Les moments les plus lents du HUD :
 Rapports de débogage
-rassembler les rapports de dépannage tout seuls : à la connexion, et de nouveau au rechargement ou à la déconnexion (ils sont gardés dans les réglages enregistrés)
+rassembler les rapports de dépannage automatiquement : à la connexion, et de nouveau au rechargement ou à la déconnexion (ils sont gardés dans les réglages enregistrés)
 les moments où le jeu s’est figé depuis votre connexion, et la part de chacun due au travail du HUD
 ce que le jeu cache de la classe de votre cible, et quels moyens peuvent encore la montrer (à lancer une fois, sur un joueur ennemi en champ de bataille)
 Préréglage du HUD : %s, assorti à la caméra
@@ -858,12 +858,12 @@ Pour une télé : texte plus grand sur le HUD et dans la discussion.
 Pour un moniteur : texte à sa taille normale.
 Nos cadres sont revenus à leur place de départ. Choisissez la disposition %s du jeu dans le mode Édition (Menu du jeu > Mode Édition > Disposition).
 Les préréglages fixent la distance de la caméra
-un préréglage amène aussi la caméra à la distance pour laquelle sa disposition a été conçue, une seule fois (zoomez librement ensuite)
+un préréglage règle aussi la caméra à la distance pour laquelle sa disposition a été conçue, une seule fois (zoomez librement ensuite)
 Action
 une vue à la troisième personne : fines barres verticales à côté de votre personnage, tous les effets activés ; hors combat, tout s'estompe
 nos cadres là où WoW les a toujours placés, effets plus discrets, les barres de manette du jeu telles quelles
 Minimal
-seulement l'essentiel : les PNJ amicaux n'affichent leur barre (avec leur fonction) que lorsque vous les pointez, les visez ou les ciblez ; noms sans titres ; hors combat, vos barres restent en retrait (une santé basse s'affiche toujours)
+seulement l'essentiel : les barres des PNJ amicaux (avec leur fonction) n'apparaissent que lorsque vous les pointez, les visez ou les ciblez ; noms sans titres ; hors combat, vos barres s'estompent en une légère trace (une santé basse s'affiche toujours)
 Monde ouvert
 un écran épuré pour explorer : des barres fines à côté de vous qui s'estompent au repos, des barres de nom sans barre de ressource, une discussion qui s'efface
 Aventure
@@ -881,7 +881,7 @@ après les RPG à la première personne : la caméra proche, vos barres en bas a
 Raid
 la disposition de WoW avec tout ce qu'il faut à un groupe : cadres de groupe et de raid, pourcentages de vie et niveaux sur les barres
 Suivre les préréglages de ControllerCam
-choisir un préréglage de caméra dans ControllerCam pour partout choisit aussi le préréglage du HUD assorti (la caméra garde sa propre distance)
+choisir un préréglage de caméra dans ControllerCam pour partout choisit aussi le préréglage du HUD assorti (la distance de la caméra vient du préréglage de caméra)
 Moderne
 régler tout le HUD sur un préréglage : action, classic, minimal, openworld, adventure, soulslike, shooter, crossbar, arpg, compass, raid
 le cadre de la cible et les barres de nom compacts ou complets, les deux à la fois
@@ -894,10 +894,10 @@ Cette ligne est abîmée : copiez-la de nouveau, en entier.
 Cette ligne vient d'une version plus récente : mettez l'addon à jour.
 Ce n'est pas une ligne de réglages du HUD.
 Réglages importés: %d repris, %d ignorés.
-La configuration de la caméra a été reprise aussi.
-La configuration de la caméra est restée telle quelle.
+La configuration de la caméra a aussi été importée.
+La configuration de la caméra n'a pas changé.
 La disposition du jeu est maintenant '%s'.
-La disposition du jeu est restée telle quelle.
+La disposition du jeu n'a pas changé.
 vos réglages sous forme d'une ligne de texte, à garder ou partager
 reprend les réglages d'une ligne de texte créée par /cchud export
 %s est maintenant à l'œil.
@@ -923,7 +923,7 @@ Exporter la liste
 Copiez cette ligne (Ctrl+C) pour garder ou partager la liste.
 la liste de votre classe en une ligne de texte, à garder ou partager
 Importer la liste
-prend une liste faite avec Exporter la liste : elle remplace la liste de la classe pour laquelle elle a été faite
+importer une liste faite avec Exporter la liste ; elle remplace la liste de la classe pour laquelle elle a été faite
 Collez une ligne de liste dans la case, puis appuyez sur Importer la liste.
 Retirer
 Sur vous maintenant, appuyez sur l'une pour la garder à l'œil :
@@ -931,7 +931,7 @@ Sur vous maintenant, appuyez sur l'une pour la garder à l'œil :
 Remettre
 (la vôtre)
 Ajoutée par vous. Réinitialiser la classe la retire.
-Hors combat, les améliorations sur vous s'affichent ici, à ajouter d'une pression.
+Hors combat, les améliorations sur vous s'affichent ici ; appuyez sur l'une d'elles pour l'ajouter.
 Votre prochain sort ne coûte pas de mana : faites-en un Feu stellaire, ou un autre sort coûteux.
 Votre prochain sort est incanté plus vite : un bon moment pour Feu stellaire.
 Colère frappe plus fort un moment : lancez Colère.
@@ -962,22 +962,22 @@ Exécution peut être utilisée quelle que soit la vie de la cible.
 Votre prochain Heurtoir est instantané.
 Heurt de bouclier est prêt et ne coûte pas de rage.
 Fulgurance peut être utilisée.
-garder une amélioration à l'œil : elle s'annonce en doré tant qu'elle est active (sans nom : la liste)
+garder une amélioration à l'œil : elle apparaît en doré tant qu'elle est active (sans nom : la liste)
 ne plus garder une amélioration à l'œil
 Le HUD est actif, à la manette comme à la souris et au clavier. Ses options : Options > AddOns > ControllerCam > HUD, ou /cchud.
-Caméra seule : le HUD reste au repos et l'interface du jeu est comme avant. /cchud on l'active.
-Le jeu n'a plus de place pour une autre de vos dispositions, donc '%s' n'a pas été ajoutée. Vos dispositions sont conservées : supprimez-en une dans le mode Édition, puis /cchud setup.
-'%s' a aussi été ajoutée, pour l'interface manette. Le jeu garde une disposition pour chaque interface et passe de l'une à l'autre tout seul : choisissez-la une fois dans le mode Édition pendant que vous jouez à la manette.
-'%s' a aussi été ajoutée, pour la souris et le clavier. Le jeu garde une disposition pour chaque interface et passe de l'une à l'autre tout seul : choisissez-la une fois dans le mode Édition pendant que vous jouez à la souris et au clavier.
-Avec cette interface, le jeu utilise sa propre disposition. '%s' est dans la liste ici : Menu du jeu > Mode Édition > Disposition. Le jeu retient une disposition pour la manette et une pour la souris et le clavier.
-Préparer aussi l'écran pour la manette ? Cela ajoute une disposition nommée CCHUD au mode Édition du jeu, à choisir là-bas : elle place les rangées de temps de recharge sous la cible, à l'écart des boutons de la manette. Vos propres dispositions sont conservées (/cchud setup le propose de nouveau).
+Caméra seule : le HUD est désactivé et l'interface du jeu ne change pas. Tapez /cchud on pour l'activer.
+Vous n'avez plus de place pour une autre disposition, donc '%s' n'a pas été ajoutée. Vos dispositions sont conservées. Supprimez-en une dans le mode Édition, puis tapez /cchud setup.
+'%s' a aussi été ajoutée, pour l'interface manette. Le jeu a une disposition pour chaque interface et passe de l'une à l'autre automatiquement. Choisissez-la une fois dans le mode Édition pendant que vous jouez à la manette.
+'%s' a aussi été ajoutée, pour la souris et le clavier. Le jeu a une disposition pour chaque interface et passe de l'une à l'autre automatiquement. Choisissez-la une fois dans le mode Édition pendant que vous jouez à la souris et au clavier.
+Avec cette interface, le jeu utilise sa propre disposition. '%s' est dans la liste ici : Menu du jeu > Mode Édition > Disposition. Le jeu enregistre une disposition pour la manette et une pour la souris et le clavier.
+Préparer aussi l'écran pour la manette ? Cela ajoute une disposition nommée CCHUD au mode Édition du jeu, à choisir là-bas, avec les rangées de temps de recharge sous la cible, à l'écart des boutons de la manette. Vos propres dispositions sont conservées (tapez /cchud setup pour revoir ceci).
 Préparer
 Pas maintenant
-Préparer aussi l'écran pour le HUD à la souris et au clavier ? Cela ajoute une disposition nommée CCHUD (Mouse/Keyboard) au mode Édition du jeu, à choisir là-bas : la disposition Moderne du jeu, avec les rangées de temps de recharge sous la cible. Vos propres dispositions sont conservées (/cchud setup le propose de nouveau).
+Préparer aussi l'écran pour le HUD à la souris et au clavier ? Cela ajoute une disposition nommée CCHUD (Mouse/Keyboard) au mode Édition du jeu, à choisir là-bas : la disposition Moderne du jeu, avec les rangées de temps de recharge sous la cible. Vos propres dispositions sont conservées (tapez /cchud setup pour revoir ceci).
 ControllerCam est fourni avec une interface pour manette, le HUD : ses propres cadres d'unité, barres de nom, barre d'incantation et plus encore tant que l'interface manette est utilisée. La voulez-vous, ou la caméra seule ?
 Caméra + HUD
 Caméra seule
-Ce client ne permet pas aux addons de modifier la disposition.
+Les addons ne peuvent pas modifier la disposition sur ce client.
 redemander : la caméra avec le HUD, ou la caméra seule
 proposer de nouveau la disposition d'écran faite pour le HUD (mode Édition du jeu)
 Affiché tant que l'interface manette est utilisée. Faites glisser nos cadres dans le mode Édition du jeu.
@@ -986,7 +986,7 @@ Dimensionné pour
 Télé
 Moniteur
 Icônes des boutons
-les icônes que le jeu affiche pour les boutons de votre manette: trouvées automatiquement pour la manette utilisée, ou le type que vous choisissez
+les icônes des boutons de votre manette : détectées d'après la manette utilisée, ou le type que vous choisissez
 Police
 Réinitialiser la disposition du jeu
 Essayer
@@ -1004,10 +1004,10 @@ Ses réglages apparaissent ici quand il est activé.
 HUD
 Le panneau d'options n'est pas disponible dans ce client.
 Activé
-tout le HUD; désactivé rend ses propres cadres au jeu
+tout le HUD. Désactivé : les cadres du jeu reviennent
 Aussi dans l'interface souris et clavier
-à la souris et au clavier, les cadres, barres de noms, alertes et fenêtres du HUD sont les mêmes qu'à la manette ; seules les barres d'action sont celles du jeu. Désactivé : le HUD s'efface tant que l'interface manette est désactivée
-Mettre de côté les cadres du jeu
+à la souris et au clavier, les cadres, barres de noms, alertes et fenêtres du HUD sont les mêmes qu'à la manette ; seules les barres d'action sont celles du jeu. Désactivé : le HUD est masqué tant que l'interface manette est désactivée
+Masquer les cadres du jeu
 masquer les cadres du joueur, de la cible et de la focalisation du jeu tant que les nôtres sont affichés
 Fenêtre de discussion en haut à gauche
 déplacer la fenêtre de discussion en haut à gauche tant que le HUD fonctionne
@@ -1032,7 +1032,7 @@ taille du texte sur nos cadres
 Taille des cadres
 taille de nos cadres d'unité
 Vos barres en combat
-la visibilité de vos barres, familier et focalisation en combat jusqu'à ce que quelque chose demande de l'attention
+la visibilité de vos barres, de votre familier et de votre focalisation en combat jusqu'à ce que quelque chose demande votre attention
 Complètes sous la santé de
 vos barres reviennent complètes quand votre santé passe sous cette valeur
 Complètes sous le mana de
@@ -1040,7 +1040,7 @@ vos barres reviennent complètes quand votre mana passe sous cette valeur
 Barre du joueur au repos
 visibilité de la barre du joueur avec la vie au maximum ou hors combat (0 la masque)
 Aide marchand et banque
-le bouton Vendre la camelote du marchand demande quoi vendre; déplacement rapide chez le marchand et à la banque
+appuyez sur Vendre la camelote chez un marchand pour choisir quoi vendre ; déplacement rapide chez le marchand et à la banque
 Afficher les options avancées
 tous les réglages, pas seulement les principaux
 Cadre du joueur
@@ -1053,19 +1053,19 @@ Cadre de focalisation
 notre cadre de focalisation
 fines barres verticales de vie et de puissance à côté de votre personnage, pour une vue à la troisième personne (à la place de la barre du joueur)
 Vendre la camelote à l'ouverture d'un marchand
-vendre la camelote selon vos règles dès l'ouverture d'un marchand
+vendre la camelote selon vos règles quand vous ouvrez un marchand
 Les armes et armures blanches sont de la camelote
 compter les armes et armures blanches comme camelote (jamais les outils, cannes à pêche, équipements avec un effet Utiliser ou ce qui pourrait être une amélioration ; toujours demandé d'abord)
 Déposer à l'ouverture de la banque
-les objets marqués pour la banque et, si activé, ce que la banque contient déjà, y vont d'eux-mêmes
-l'option du jeu; notre petit cadre la suit
+les objets marqués pour la banque, et les objets que vous y gardez déjà (si activé), sont déposés automatiquement
+l'option du jeu ; notre petit cadre s'affiche quand elle est activée
 Gestionnaire de temps de recharge
 le Gestionnaire de temps de recharge du jeu
 Affichage des ressources personnelles
 votre santé et votre ressource sous votre personnage
 Barres de coups du jeu
-les barres de coups du jeu pour la main droite, la main gauche et l'arme à distance (option du jeu). Le minuteur de coups du HUD les lit, il lui faut donc qu'elles soient activées, et il les masque tant que ses propres barres sont affichées
-La banque prend les composants toute seule
+les barres de coups du jeu pour la main droite, la main gauche et l'arme à distance (son option). Le minuteur de coups du HUD s'appuie sur elles, donc gardez-les activées ; elles sont estompées tant que les barres du HUD sont affichées
+Les composants vont à la banque automatiquement
 l'option du jeu pour la banque
 Infobulle au début d'un buff
 l'option du jeu : l'infobulle d'un buff s'affiche un instant quand il est appliqué (interface manette)
@@ -1128,27 +1128,27 @@ Conseil d'objet
 Apparences
 Métiers
 %s  |  Interface manette: %s  |  en cours: %s
-joueur %s, cible %s, familier %s, focalisation %s  |  cadres du jeu mis de côté: %s  |  discussion déplacée: %s
+joueur %s, cible %s, familier %s, focalisation %s  |  cadres du jeu masqués : %s  |  discussion déplacée : %s
 options natives: cible de la cible %s, Gestionnaire de temps de recharge %s, ressources personnelles %s
 taille du texte %d%%  |  ombre du texte: %s
 aide marchand et banque: %s  |  vente auto: %s  |  équipement blanc = camelote: %s
 visibilité au repos %d%%  |  échelle %d%%  |  couleurs de classe: %s
 Un HUD minimaliste de jeu d'action pour l'interface manette.
 activé
-désactivé: les cadres du jeu sont de retour
+désactivé : les cadres du jeu sont de retour
 utiliser aussi dans l'interface souris et clavier: %s
-cadres du jeu mis de côté: %s
+cadres du jeu masqués : %s
 discussion déplacée en haut à gauche: %s
 couleurs de classe: %s
 Ce client n'a pas cette option.
-%s: %s (l'option propre au jeu)
-Le jeu n'a pas accepté cela pour l'instant.
+%s : %s (l'option du jeu)
+Cela n'a pas pu être modifié pour l'instant.
 aide marchand et banque: %s
 vente auto: %s
 équipement blanc = camelote: %s
 L'aide marchand est désactivée.
 utilisation: /cchud sell [junk | recommended | white | green | blue]
-déposer les objets marqués à l'ouverture de la banque: %s
+déposer les objets marqués à l'ouverture de la banque : %s
 utilisation: /cchud junk <item> (Maj-clic sur l'objet pour l'insérer dans la ligne de discussion)
 objet %d: camelote, vendu avec le reste
 objet %d: conservé, jamais vendu
@@ -1172,32 +1172,32 @@ Liste des erreurs vidée.
 Aucune erreur enregistrée.
 %d erreurs enregistrées (la plus récente en dernier). /cchud errors clear vide la liste.
 afficher l'état
-activer ou désactiver le HUD (désactivé rend ses propres cadres au jeu)
+activer ou désactiver le HUD (désactivé : les cadres du jeu reviennent)
 utiliser aussi le HUD dans l'interface souris et clavier
 utiliser notre cadre pour cela, ou celui du jeu
 fines barres verticales de santé et d'énergie à côté de votre personnage
-cible de la cible (l'option propre au jeu, aussi dans ses menus)
-le Gestionnaire de temps de recharge du jeu (l'option propre au jeu)
-votre santé et votre ressource sous votre personnage (l'option propre au jeu)
-l'infobulle qui s'affiche quand un buff commence (l'option propre au jeu)
-garder visibles les cadres du joueur et de la cible du jeu (activé) ou les mettre de côté (désactivé)
+cible de la cible (l'option du jeu, aussi dans ses menus)
+le Gestionnaire de temps de recharge du jeu (l'option du jeu)
+votre santé et votre ressource sous votre personnage (l'option du jeu)
+l'infobulle qui s'affiche quand une amélioration commence (l'option du jeu)
+garder visibles les cadres du joueur et de la cible du jeu (activé) ou les masquer (désactivé)
 chez un marchand: choisir quoi vendre (aussi: sell junk, sell recommended, sell white | green | blue)
 compter les armes et armures blanches comme camelote
 marquer un objet: toujours vendu, jamais vendu, ou pour la banque (Maj-clic pour l'insérer dans la ligne de discussion)
-à la banque : déposer ce que la banque contient déjà, et tout ce qui est marqué pour elle
+à la banque : déposer les objets que vous y gardez déjà, et chaque objet marqué pour elle
 à la banque: retirer ce dont vous portez déjà un peu
-déposer dès l'ouverture de la banque
-la banque prend les composants toute seule (l'option propre au jeu)
+déposer dès que vous ouvrez la banque
+les composants vont à la banque automatiquement (l'option du jeu)
 taille du texte, en pourcentage (150 se lit bien sur une télévision)
 visibilité de la barre du joueur quand rien ne se passe (0 la masque)
 taille des cadres, en pourcentage
-faites glisser les cadres où vous voulez (le mode Édition du jeu le permet aussi)
+faites glisser les cadres où vous voulez (vous pouvez aussi le faire dans le mode Édition du jeu)
 remettre les cadres à leur position initiale
 lancer un court combat fictif pour voir comment réagissent les cadres (encore pour arrêter)
 comparer ce qui est à l'écran avec les réglages (check liste chaque ligne)
 enregistrer une description de l'interface manette de ce client (pour le dépannage)
 afficher cette liste
-les dernières erreurs du HUD, même après un rechargement (pour les signaler)
+les dernières erreurs du HUD, gardées aussi après un rechargement (pour les signaler)
 Tout
 Armure
 Armes
@@ -1213,7 +1213,7 @@ Composants
 Autres
 Rien ici.
 Emplacements libres
-%s vendu: le marchand peut vous le revendre.
+%s vendu. Vous pouvez le racheter au marchand.
 L'armure ne peut pas être changée en combat.
 Trousseau
 Sac à dos
@@ -1252,7 +1252,7 @@ conservé
 pour la banque
 sans marque
 Aucun emplacement libre.
-Le jeu n'a pas voulu placer %s sur votre barre manette.
+%s n'a pas pu être placé sur votre barre.
 %s est sur votre barre manette, page %d : %s.
 %s est sur le curseur : placez-le sur un bouton de votre barre manette.
 Acheter un emplacement de sac de banque pour %s ?
@@ -1270,7 +1270,7 @@ Acheter un emplacement de sac de banque (%s)
 Vendre les objets conseillés
 Relâchez pour détruire
 Fenêtre des sacs: ordre
-Malin: ce que vous utilisez d'abord (consommables, objets avec une utilisation), puis le reste par type, la camelote à la fin et estompée. Par type: en sections sous leurs propres titres. Comme dans vos sacs: l'ordre du jeu
+Malin : ce que vous utilisez d'abord (consommables, objets avec une utilisation), puis le reste par type, la camelote à la fin et estompée. Par type : en sections sous leurs propres titres. Comme dans vos sacs : l'ordre du jeu
 Grand maître
 Maître
 Artisan
@@ -1300,7 +1300,7 @@ Nuit
 Avec %s
 Bienfaits du camp dans %d:%02d
 La scène du feu de camp est désactivée.
-La scène du feu de camp attend la fin du combat.
+La scène du feu de camp se jouera dès que vous serez hors combat.
 jouer la scène du feu de camp maintenant
 Quinte flush royale
 Quinte flush au %s
@@ -1313,7 +1313,7 @@ Double paire : %s et %s
 Paire : %s
 Hauteur : %s
 C'est ton tour à la table de la Querelle à cinq cartes.
-Les cartes de la main %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+Les cartes de la main %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.
 %s a ouvert une table de la Querelle à cinq cartes pour ton groupe. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.
 Jouer contre un PNJ
 Jouer contre %d PNJ
@@ -1346,15 +1346,15 @@ Joue à la prochaine main
 À toi : %d à égaler, %d s
 À toi : %d s
 À %s de jouer, %d s
-Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Gauche et droite choisissent combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
-Aucune table n'est ouverte dans ton groupe. A en ouvre une : ton groupe est prévenu, et chacun s'assoit d'une pression.
-Table de %s : %s. A te fait asseoir.
-Tous ceux qui sont assis jouent. A donne la première main.
+Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
+Aucune table n'est ouverte dans ton groupe. Appuie sur A pour en ouvrir une ; ton groupe est prévenu, et chaque joueur s'assoit d'une pression.
+Table de %s : %s. Appuie sur A pour t'asseoir.
+Tous ceux qui sont assis jouent. Appuie sur A pour donner la première main.
 En attente que ton groupe s'assoie.
 En attente que %s donne.
 Mélange avec le nombre scellé de chaque place.
 %s a tous les jetons.
-Tu n'as plus de jetons. A lance une nouvelle partie, avec %d jetons chacun.
+Tu n'as plus de jetons. Appuie sur A pour lancer une nouvelle partie, avec %d jetons chacun.
 main %d
 Contre des PNJ, enjeux d'ouverture %d et %d%s
 Table de %s, enjeux d'ouverture %d et %d%s
@@ -1398,12 +1398,12 @@ Prendre une leçon
 Le gobelin saute. Tu gagnes %d.
 Tu gagnes %d.
 Tu perds %d.
-Quitte : tes enjeux te reviennent.
+Quitte : tu récupères tes enjeux.
 Un naturel d'une seule faction ! Tu gagnes %d et la pièce porte-bonheur.
 Un naturel ! Tu gagnes %d.
 Un naturel d'une seule faction paie 2 contre 1 ! Tu gagnes %d.
 Charge du kodo ! Cinq cartes : tu gagnes %d.
-Une égalité : ton enjeu te revient.
+Une égalité : tu récupères ton enjeu.
 Plus de 21 : tu perds %d.
 Le gobelin a un naturel. Tu perds %d.
 Le gobelin gagne. Tu perds %d.
@@ -1411,7 +1411,7 @@ Le gobelin n'a pas pu tout payer.
 La pièce porte-bonheur a repris une carte.
 Charge du kodo
 Toi : %d
-Charge du kodo : cinq cartes sans sauter gagnent la main. La pièce porte-bonheur : un naturel d'une seule faction te la donne, et elle reprend la prochaine carte qui te fait sauter.
+Charge du kodo : cinq cartes sans sauter gagnent la main. La pièce porte-bonheur : gagne-la avec un naturel d'une seule faction ; elle reprend ta prochaine carte qui te fait sauter.
 Tu as vidé la bourse du gobelin ! La partie est à toi.
 La bourse du gobelin est vide, mais %s a plus de jetons que toi : la partie revient à ce joueur.
 Tu n'as plus de jetons : le gobelin gagne la partie.
@@ -1432,12 +1432,12 @@ Perd
 Sauté
 %s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.
 C'est ton tour à la table du Vingt-Deux du gobelin.
-Les cartes du sac %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
+Les cartes du sac %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.
 Tu t'assieds…
 %s joue sa main.
 Tu n'as plus de jetons : tu regardes le reste de cette partie.
 Ton enjeu est posé. On attend les autres.
-Règle ton enjeu avec le d-pad, puis A le pose.
+Règle ton enjeu avec le d-pad, puis appuie sur A pour le poser.
 Tu n'as pas joué cette main.
 Vingt-Deux du gobelin
 Éliminé
@@ -1448,7 +1448,7 @@ Le gobelin : %d
 Le gobelin : %d visible
 Le gobelin
 Bourse du gobelin : %d
-Règle ton enjeu avec le d-pad, puis A distribue.
+Règle ton enjeu avec le d-pad, puis appuie sur A pour distribuer.
 Les autres jouent leurs mains.
 Le gobelin tire jusqu'à battre la meilleure main en jeu, ou jusqu'à sauter.
 %d jetons et la pièce porte-bonheur
@@ -1460,11 +1460,11 @@ Tu as vidé la bourse du gobelin !
 Le gobelin gagne la partie
 Tu perds %d
 Une égalité
-ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons en solo sont conservés
+ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons sont conservés
 C'est ton tour à la table des Osselets du menteur.
-Les osselets de la manche %d ne correspondent pas aux nombres scellés de la table : le HUD de l'hôte les a changés.
+Les osselets de la manche %d ne correspondent pas aux nombres scellés de la table. Le HUD de l'hôte les a changés.
 %s a ouvert une table des Osselets du menteur pour ton groupe. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.
-Plus de jetons : la table te donne une nouvelle pile de %d.
+Plus de jetons : tu reçois une nouvelle pile de %d.
 Jouer contre un gobelin
 Jouer contre %d gobelins
 Quitter : appuie encore
@@ -1481,8 +1481,8 @@ Osselets du menteur
 manche %d
 Contre des gobelins
 Table de %s
-Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Gauche et droite choisissent combien de gobelins jouent. Rejoins un groupe pour jouer avec tes amis.
-Tous ceux qui sont assis jouent. A lance la première manche.
+Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe pour jouer avec tes amis.
+Tous ceux qui sont assis jouent. Appuie sur A pour lancer la première manche.
 En attente que %s lance.
 Lancer avec le nombre scellé de chaque place.
 Votre offre
@@ -1728,10 +1728,10 @@ S'obtient en battant un élite, un rare ou un boss parmi les %s, ou %d d'entre e
 S'obtient en battant %d %s (%d jusqu'ici)
 Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
 Vaincs %d %s
-Partie de Tinderbox %d : un HUD a joué une carte qu'il n'avait pas.
-Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contre les règles.
+Partie de Tinderbox %d : une carte a été jouée que son joueur n'avait pas.
+Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contraire aux règles.
 À toi de jouer à Tinderbox.
-%s a ouvert une table de Tinderbox. /cchud tinderbox pour t'asseoir.
+%s a ouvert une table de Tinderbox. Tape /cchud tinderbox pour t'asseoir.
 Mannequin cible
 Jouer contre le Mannequin cible
 Retirer du draft
@@ -1865,7 +1865,7 @@ Ton blocage %d
 Tu envoies %d
 Son blocage %d
 Son esquive %d
-Les braises débloquent tes cartes de classe, l'une après l'autre.
+Gagne des braises pour débloquer tes cartes de classe, l'une après l'autre.
 La prochaine dans %d.
 Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.
 %d braises sur %d pour %s
@@ -1916,18 +1916,18 @@ SE
 E
 NE
 La boussole de quêtes est désactivée : /cchud compass on
-La boussole doit savoir où vous êtes, et le jeu ne le dit pas ici.
+La boussole a besoin de votre position, et le jeu ne la donne pas ici.
 Boussole de quêtes : place
 en haut de l'écran, ou en bas à la place de la barre d'expérience (la barre passe alors en haut)
 Boussole de quêtes : suit la caméra
-la boussole montre où regarde la caméra, pas où regarde votre personnage (ce n'est pas pareil quand le stick tourne le personnage sans la caméra) ; désactivé : où regarde votre personnage
+la boussole suit la direction où regarde la caméra plutôt que celle où regarde votre personnage (ce n'est pas pareil quand le stick tourne le personnage sans la caméra). Désactivé : la direction où regarde votre personnage
 quelques repères sur la boussole de quêtes, autour de vous, pendant vingt secondes
 Mode pêche : désactivé.
-Les gâchettes ne peuvent pas être ton bouton de pêche : elles choisissent quelle barre de la manette est devant, et pêcher avec l'une d'elles pousse le jeu à refuser ses propres boutons. Tu pêches avec %s.
+Les gâchettes ne peuvent pas être ton bouton de pêche. Elles passent d'une barre de manette à l'autre, et pêcher avec l'une d'elles empêche les boutons du jeu de fonctionner. Tu pêches avec %s.
 Pêche: %s pour lancer
 Pêche: %s ou cliquez ici pour lancer
 Pêche: cliquez ici pour lancer
-Pas d'appât: %s deux fois pour utiliser %s
+Pas d'appât : appuyez deux fois sur %s pour utiliser %s
 %s pour ranger la canne
 Cliquez ici pour ranger la canne
 %s pour vos prises, vos leurres et le classement de guilde
@@ -1939,16 +1939,16 @@ Mode pêche: %s pour lancer la ligne, et encore pour ferrer le poisson quand le 
 Clic droit sur le flotteur pour ferrer, ou cliquez ici pour relancer
 Le mode pêche demande une canne à pêche dans vos mains.
 Vous ne connaissez pas la Pêche.
-Mode pêche : un bouton lance et ferre
+Mode pêche : lancer et ferrer avec un seul bouton
 Bouton de pêche : %s
 Relancer d’une seule pression
-tant que le bouchon est à l'eau, votre bouton de pêche ferre le poisson et A relance d'une pression ; désactivé : A est à vous
+tant que le bouchon est à l'eau, appuyez sur votre bouton de pêche pour ferrer le poisson et sur A pour relancer d'une pression. Désactivé : A fonctionne comme d'habitude
 Appât sur double appui
-appuyez deux fois rapidement sur votre bouton de pêche: le second appui met le meilleur appât de vos sacs sur votre canne, quand elle n'en a pas
+appuyez deux fois rapidement sur votre bouton de pêche pour mettre le meilleur appât de vos sacs sur votre canne, quand elle n'en a pas
 Barres de manette masquées pendant la pêche
-avec une canne à pêche en main, les barres de la manette sont masquées pour bien voir l'eau; l'invite de pêche montre le bouton pour lancer. Elles reviennent dès qu'un combat commence ou que la canne est rangée
-pêche à un bouton désactivée pour l'instant, ou réactivée (avec une canne en main elle s'active toute seule)
-le bouton qui pêche : ton bouton d'interaction pour commencer (Carré ou X), ou n'importe quel autre sauf les gâchettes, qui servent au jeu pour ses barres
+avec une canne à pêche en main, les barres de la manette sont masquées pour bien voir l'eau ; l'invite de pêche indique le bouton pour lancer. Les barres reviennent dès qu'un combat commence ou que vous rangez la canne
+pêche à un bouton désactivée pour l'instant, ou réactivée (elle s'active automatiquement avec une canne en main)
+ton bouton de pêche : ton bouton d'interaction par défaut (Carré ou X), ou n'importe quel autre sauf les gâchettes, qui changent les barres du jeu
 La côte de Durotar, c'est de la roche rouge et des hauts-fonds tièdes. Les trolls des îles de l'Écho disent que les maquereaux passent en bancs plus serrés quand la marée porte l'odeur des feux de cuisine des îles.
 Les lacs de Mulgore sont petits, clairs et patients. Les taurens y pêchent comme ils font tout le reste, lentement et en disant merci.
 Chaque oasis des Tarides est un lieu de rendez-vous. Peu importe ce qui s'y abreuve le jour, quelque chose nage dessous la nuit.
@@ -2049,7 +2049,7 @@ Appât %s
 Pas d'appât
 Pris %d
 Hameçon simple
-C'est le jeu tel qu'il vient, avec une portée égale, un poisson égal et tout le poids pour un curieux.
+Le leurre standard : une portée égale, un poisson égal, et tout le poids pour un curieux.
 Cuillère brillante
 Son éclat porte loin, donc votre leurre atteint un tiers plus loin et la jauge se remplit plus vite. Elle attire les poissons voyants, si bien que les belles Marques sortent environ deux fois plus souvent, mais un poisson curieux n'ajoute que la moitié du poids.
 Plomb
@@ -2072,9 +2072,9 @@ Le jeu de pêche se joue à la manette, dans l'interface manette.
 Le jeu de pêche est désactivé : /cchud fishgame on
 Le jeu de pêche se joue avec une canne à pêche en main.
 Un jeu pendant que le bouchon est à l'eau
-avec une canne à pêche en main, un petit jeu est proposé sur la barre d’incantation, et un bouton le lance (seul ce bouton est pris, jamais un de ceux de votre pêche) : maintenez une gâchette et votre leurre court le long de la ligne, relâchez et il dérive en arrière ; gardez-le près de l’ombre du poisson. Mieux vous jouez, plus le poids inventé de votre prochaine prise est lourd. Le même bouton le range. Ni votre lancer ni votre prise ne sont touchés
+avec une canne à pêche en main, un petit jeu est proposé sur la barre d’incantation ; appuyez sur un bouton pour le lancer (seul ce bouton est pris, jamais un de ceux de votre pêche) : maintenez une gâchette et votre leurre court le long de la ligne, relâchez et il dérive en arrière ; gardez-le près de l’ombre du poisson. Mieux vous jouez, plus le poids inventé de votre prochaine prise est lourd. Appuyez sur le même bouton pour le ranger. Votre lancer et votre prise ne changent pas
 Guide de terrain sur le bouton du jeu de pêche
-avec une canne à pêche en main et sans ligne à l'eau, le bouton du jeu de pêche (Y) ouvre le Guide de terrain à la page Poissons, où se trouvent vos prises, vos leurres et le classement de votre guilde ; tant que le bouchon est à l'eau il reste au jeu, comme avant. Aucun autre bouton n'est pris. Désactivé : entre deux lancers ce bouton fait ce qu'il faisait
+avec une canne à pêche en main et sans ligne à l'eau, appuyez sur le bouton du jeu de pêche (Y) pour ouvrir le Guide de terrain à la page Poissons, avec vos prises, vos leurres et le classement de votre guilde ; tant que le bouchon est à l'eau, le bouton sert au jeu de pêche comme avant. Aucun autre bouton n'est pris. Désactivé : entre deux lancers, le bouton fonctionne comme d'habitude
 avec une canne à pêche en main : lancer le jeu de pêche, ou le ranger et le reprendre
 Tous les poissons
 Vos prises
@@ -2100,11 +2100,11 @@ Le plus lourd : %s, à %s
 Première prise : %s
 Vous connaissez ce poisson entièrement, avec trois étoiles dans les quatre.
 Pas encore pris
-Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Le guide le corrige d'après ce que vous récoltez vous-même.
+Par ouï-dire désigne ce que les récolteurs racontent du vieux monde. Ce que vous récoltez vous-même le remplace.
 Où
 Pris ici : %d
 Espèces trouvées ici : %d
-À vous. %s le met en service.
+À vous. Appuyez sur %s pour l'utiliser.
 Les leurres sont pour le jeu de pêche, qui est désactivé (/cchud fishgame on).
 Par nom
 Par prix
@@ -2126,14 +2126,14 @@ vous
 Tu n'es dans aucune guilde. Le classement est fait pour les pêcheurs d'une guilde.
 Rejoins-le pour partager tes meilleures prises avec ta guilde et voir les leurs. Seule ta guilde les entend, et rien n'est envoyé avant que tu le rejoignes.
 Rien n'a encore été entendu de ta guilde. Tes meilleures prises vont à ta guilde, et les leurs arrivent ici.
-Entendu de %d pêcheurs de ta guilde. Chaque prise est telle que leur propre HUD l'annonce.
+Entendu de %d pêcheurs de ta guilde. Chaque prise est telle que leur HUD l'a annoncée.
 Classement de guilde : pas rejoint
 Classement de guilde : aucun compagnon n'a encore de prise ici
 Classement de guilde : tu détiens %d records sur %d ici
 Le plus lourd de ta guilde ici : %s, %s
 Le plus lourd de ta guilde ici est le tien : %s
 Le classement de pêche de ta guilde
-rejoint, tes meilleures prises partent discrètement vers ta guilde, et celles de tes compagnons arrivent au classement de guilde, à la page Poissons du Guide de terrain, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
+rejoint : tes meilleures prises sont envoyées à ta guilde en arrière-plan, et les prises de tes compagnons apparaissent au classement de guilde, à la page Poissons du Guide de terrain, telles que leurs HUD les annoncent. Désactivé : rien n'est envoyé ni lu
 Vol
 atterrissage anticipé
 atterrissage au prochain point de vol
@@ -2189,7 +2189,7 @@ un air chaud et mouillé, et l'odeur du marais
 Vols : votre monture le long de la barre
 un griffon, un coursier du vent ou une chauve-souris (celui que le maître de vol vous a donné) plane le long de la barre de vol vers votre point d’arrivée
 Vols : le temps à l'arrivée
-dans la dernière demi-minute d'un vol, votre personnage dit ce que le rapport du lieu d'arrivée annonce du temps : le temps du jeu lui-même là-bas une fois que vous le survolez, ou sinon tel que l'endroit est d'habitude (chaud et humide à Strangleronce, neige sous les pieds à Dun Morogh). À l'écran avec la narration activée, sinon dans la discussion avec le moment de la journée
+dans la dernière demi-minute d'un vol, votre personnage parle du bulletin météo du lieu d'arrivée : le temps du jeu là-bas une fois que vous le survolez, ou sinon le temps habituel de l'endroit (chaud et humide à Strangleronce, neige sous les pieds à Dun Morogh). À l'écran avec la narration activée, sinon dans la discussion avec le moment de la journée
 lister les trajets aériens dont la durée est connue
 chaque filet compte de %d%% à %d%%
 les filets volent de %d%% à %d%% aussi vite
@@ -2309,7 +2309,7 @@ Chutes : %d, -%d d'or
 +%d d'or en bonus : la manche où vous avez atterri, hors classement
 Premier au classement !
 Fin du vol
-Le jeu facile n'a pas de place au classement
+Les parties faciles n'entrent pas au classement
 Place %d sur %d au classement
 Pas au classement cette fois
 Le jeu de vol se joue à la manette, dans l'interface manette.
@@ -2333,7 +2333,7 @@ un coup brouille ton lance-filet moins longtemps
 pendant un vol : lancer le jeu de vol, ou le mettre en haute altitude et l'en ramener
 le jeu de vol : le classement de toutes les parties, votre or de vol et vos améliorations
 Jeu de vol : le classement de ta guilde
-rejoint, une partie qui entre dans ton classement part discrètement vers ta guilde, et les parties de tes compagnons rejoignent le classement à la fin d'un vol, rangées par manches franchies, chacune telle que leur propre HUD l'annonce ; désactivé, rien n'est envoyé ni lu
+rejoint : une partie qui entre dans ton classement est envoyée à ta guilde en arrière-plan, et les parties de tes compagnons rejoignent le classement à la fin d'un vol, rangées par manches franchies, telles que leurs HUD les annoncent. Désactivé : rien n'est envoyé ni lu
 Vols cinématiques : la caméra tourne autour de vous
 pendant le film, la caméra tourne lentement autour de vous et de votre monture, un tour complet en une minute et demie environ, et revient derrière vous avant l'atterrissage. Désactivé : un plan fixe
 Hors ligne
@@ -2370,9 +2370,9 @@ certains s'échappent en dessous de %d
 Emplacements que vous connaissez sur cette carte : %d. Le plus proche est à %d mètres.
 Emplacements que vous connaissez : %d, la plupart en %s.
 D'après ce qu'on dit, sur des humanoïdes de niveau %d à %d environ.
-Aucun endroit noté pour l'instant. Ramassez-en un, et le guide retiendra où.
+Aucun endroit noté pour l'instant. Ramassez-en un et l'endroit sera noté.
 Il y a des bêtes partout, donc aucun endroit n'est meilleur qu'un autre.
-Personne n'a dit au guide où. Prenez-en un, et il retiendra l'endroit.
+Aucun endroit connu pour l'instant. Prenez-en un et l'endroit sera noté.
 %d à la banque
 %d sur vos autres personnages
 Vous en avez %d
@@ -2390,7 +2390,7 @@ Se vend %s pièce à l'hôtel des ventes.
 Ce sont des prix à l'unité. Combien vous en récoltez en une heure ne dépend que de vous.
 après la commission de l'hôtel
 Fabriqué avec votre %s.
-Encore trop peu de prix. Passez à un hôtel des ventes, et cette page se remplira.
+Encore trop peu de prix. Passez à un hôtel des ventes pour remplir cette page.
 Ce qui rapporte, d'après les prix vus la dernière fois à l'hôtel des ventes.
 %d choses que vous pourriez récolter n'ont pas encore de prix.
 il y a %d min
@@ -2403,7 +2403,7 @@ hier
 [Guide de terrain] %s : entrée complète
 [Guide de terrain] %s : vous en savez plus
 Nouvelles du guide de terrain
-une ligne dans la discussion quand votre guide de terrain apprend quelque chose : l'espèce et le territoire d'une créature, ses habitudes, ce qu'elle porte, un nouveau lieu. Retenue jusqu'à la fin d'un combat
+une ligne dans la discussion quand vous apprenez quelque chose de nouveau pour votre Guide de terrain : l'espèce et le territoire d'une créature, ses habitudes, ce qu'elle porte, un nouveau lieu. Retenue jusqu'à la fin d'un combat
 ce qu'elle est et où elle vit
 ses habitudes
 ce qu'elle porte
@@ -2453,7 +2453,7 @@ vaincues par vous
 pas encore combattues
 Par nombre de victoires
 Lire
-Aucune créature rencontrée pour l'instant. Chacune que vous voyez est notée ici, et chacune que vous vainquez vous en apprend plus sur son espèce.
+Aucune créature rencontrée pour l'instant. Chaque créature que vous voyez est ajoutée ici, et vous en apprenez plus sur une espèce à chaque créature que vous vainquez.
 Aucune bête rencontrée pour l'instant. Les loups, sangliers et lapins que vous croisez sont notés ici.
 %d lieux à l'intérieur
 visité une fois
@@ -2490,7 +2490,7 @@ Appris le %s par %s.
 Avant : %s
 Créatures connues : %d (%d entièrement).  Lieux : %d.  Partagé par tous vos personnages.
 Ouvrir
-Rien pour l'instant. Chaque créature, lieu et trouvaille que le Guide de terrain consigne s'affichera ici, le plus récent en premier, ainsi que chaque nouvelle chose qu'il apprend à leur sujet.
+Rien pour l'instant. Chaque créature, lieu et trouvaille du Guide de terrain apparaît ici, le plus récent en premier, avec chaque nouvelle chose que vous apprenez à leur sujet.
 Jeu de vol
 Tableau de pêche de la guilde
 ton groupe
@@ -2526,19 +2526,19 @@ Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour ga
 Hauts faits : %d sur %d
 Jetons %d (le plus que tu as eu : %d). Parties gagnées %d sur %d.
 Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à la table de ton groupe.
-Pas encore de parties. Le jeu de vol se joue pendant un vol.
+Pas encore de parties. Joue au jeu de vol pendant un vol.
 Les tiennes : %d manches, %s
 Votre meilleur bombardement : %d d'or, %d sur %d détruits.
 %s : %d manches, %s
 Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
 %s : %s, %.1f lb
 un poisson
-A l'ouvre. Joue contre le mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
-A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
-A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Une leçon t'apprend à tenir le compte.
-A l'ouvre. Joue contre des gobelins, ou ouvre une table pour ton groupe.
-Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
-Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.
+Appuie sur A pour l'ouvrir. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu gagnes des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
+Appuie sur A pour l'ouvrir. Joue contre des joueurs PNJ, ou ouvre une table pour ton groupe.
+Appuie sur A pour l'ouvrir. Le gobelin distribue toujours, et joue pour te battre. Prends une leçon pour apprendre à tenir le compte.
+Appuie sur A pour l'ouvrir. Joue contre des gobelins, ou ouvre une table pour ton groupe.
+Joue au jeu de vol pendant un vol. Les meilleures parties de tes compagnons de guilde apparaissent pendant qu'ils volent.
+Ta meilleure prise de chaque espèce est envoyée à ta guilde, et les leurs à toi. Le reste est à la page Poissons.
 HUD %s, entendu par %s, %s
 Dans ton groupe : aucun HUD entendu
 Jeux préférés : %s.
@@ -2557,37 +2557,37 @@ Ta note de guilde dit que c'est un reroll de %s.
 Reroll de %s, selon la note de guilde.
 Les notes de guilde désignent ces rerolls comme les tiens : %s.
 Ses rerolls, selon les notes de guilde : %s.
-Dans ton groupe. Son HUD n'a pas été entendu : il ne l'a peut-être pas, ou ses messages ne t'arrivent pas encore.
-Son HUD se dit en version %s.
+Dans ton groupe. Aucune nouvelle de son HUD pour l'instant : il ne l'a peut-être pas, ou ses messages ne t'ont pas encore atteint.
+Son HUD : version %s.
 Entendu pour la dernière fois %s, par %s.
 Dans ton groupe.
 Joue à : %s.
 Aucun jeu connu pour l'instant.
-Dans ta liste d'ignorés : ce que son HUD dit de lui n'est pas affiché.
-Aucun MyPlace reçu : son HUD est plus ancien, ou ne t'a pas encore salué.
+Dans ta liste d'ignorés : les détails de son HUD sont masqués.
+Aucun MyPlace reçu : son HUD est plus ancien, ou ne t'a pas encore envoyé de salut.
 Son MyPlace reste privé.
-Son MyPlace, selon son HUD :
+Son MyPlace :
 Pas entendu depuis un moment : il s'est peut-être déconnecté.
 MyPlace : %s
 Ajoute-moi sur MyPlace : tes jeux préférés et tes records
-Non partagé : les autres HUD voient seulement que tu as le HUD
+Non partagé : les autres joueurs voient seulement que tu as le HUD
 Partager mon MyPlace
-Activé : tes jeux préférés et tes records partent avec ton salut
-Désactivé : les autres HUD voient seulement que tu as le HUD
+Activé : tes jeux préférés et tes records sont envoyés avec ton salut
+Désactivé : les autres joueurs voient seulement que tu as le HUD
 Préféré : %s
 L'un de tes préférés
 Pas un préféré
 %s (ce personnage)
 Lié : montré aux autres comme l'un de tes personnages
-Non lié : un joueur à part pour les autres
-Ce que les HUD des autres joueurs apprennent de %s :
-Non partagé : les autres HUD apprennent seulement que %s a le HUD, sa version et les jeux qu'il sait jouer. Partagé, ils apprendraient :
+Non lié : affiché aux autres comme un joueur à part
+Ce que les autres joueurs voient de %s :
+Non partagé : les autres joueurs voient seulement que %s a le HUD, sa version et les jeux qu'il sait jouer. Partagé, ils verraient :
 Ton HUD : version %s.
-La liaison avec les HUD des autres joueurs est désactivée : personne ne reçoit ton MyPlace pour l'instant.
-Ajoute-moi sur MyPlace. A ouvre tes choix sous cette ligne : le partager ou non, tes jeux préférés, et lesquels de tes personnages sont liés. Ton groupe apprend un changement peu après ; ta guilde, à ta prochaine connexion.
-Activé, les autres HUD apprennent tes jeux préférés, tes records et les personnages que tu as liés. Désactivé, ils apprennent seulement que tu as le HUD, sa version et les jeux qu'il sait jouer : une partie à table en a besoin.
+La liaison avec les HUD des autres joueurs est désactivée, donc personne ne peut voir ton MyPlace.
+Ajoute-moi sur MyPlace. Appuie sur A pour tes choix sous cette ligne : le partager ou non, tes jeux préférés, et lesquels de tes personnages sont liés. Ton groupe voit un changement peu après ; ta guilde, à ta prochaine connexion.
+Activé : les autres joueurs voient tes jeux préférés, tes records et les personnages que tu as liés. Désactivé : ils voient seulement que tu as le HUD, sa version et les jeux qu'il sait jouer, ce dont une partie à table a besoin.
 Tes jeux préférés apparaissent sur ton MyPlace.
-Les personnages liés apparaissent sur le MyPlace des autres comme ceux d'un même joueur. Rien d'autre ne lie tes personnages : seulement ceux que tu lies ici, et une note de guilde comme « reroll de Remy ».
+Les personnages liés apparaissent sur le MyPlace les uns des autres comme ceux d'un même joueur. Tes personnages ne sont liés qu'ici, ou par une note de guilde comme « reroll de Remy ».
 jeux
 joueurs
 Demander qui est là
@@ -2596,9 +2596,9 @@ Qui y joue
 Personne d'entendu pour l'instant.
 Pareil sur tous tes personnages
 Le partage, les jeux préférés et les personnages liés. Les records sont ceux de ce compte, sauf les cartes de créature, que chaque personnage obtient.
-A demande à chaque HUD qui peut t'entendre de répondre : ton groupe, ta guilde et les joueurs à proximité. Chaque réponse s'affiche dans le chat, et le joueur rejoint cette liste.
-Un HUD est aussi entendu quand il dit bonjour : quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
-A demande à son HUD de répondre. La réponse s'affiche dans le chat, avec le chemin par lequel elle est revenue.
+Appuie sur A pour demander à chaque HUD à portée de répondre : ton groupe, ta guilde et les joueurs proches de toi. Chaque réponse s'affiche dans la discussion, et le joueur est ajouté à cette liste.
+Un HUD envoie aussi un salut quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
+Appuie sur A pour demander à son HUD de répondre. La réponse s'affiche dans la discussion, avec le chemin qu'elle a pris.
 La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
 Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
 un groupe et une guilde
@@ -2619,48 +2619,48 @@ Appeler
 Rien à afficher ici.
 Le guide de terrain
 Maintenez %s pour l'ouvrir
-Maintenez %s une demi-seconde pour l'ouvrir ou le fermer. Une pression brève reste au jeu : elle fait ce qu'elle a toujours fait.
+Maintenez %s une demi-seconde pour l'ouvrir ou le fermer. Une pression brève fonctionne comme d'habitude.
 %s + %s fait de même.
-Les boutons du guide de terrain dans le menu du jeu et sur votre barre de manette l'ouvrent aussi.
-LB et RB passent d'une page à l'autre, la croix directionnelle monte et descend dans la liste. B le ferme.
+Vous pouvez aussi l'ouvrir avec les boutons du Guide de terrain dans le menu du jeu et sur votre barre de manette.
+Utilisez LB et RB pour tourner les pages et la croix directionnelle pour monter et descendre dans la liste. Appuyez sur B pour le fermer.
 Il se remplit à mesure que vous jouez : les créatures que vous combattez, les lieux que vous parcourez, ce que vous récoltez et ce que cela rapporte.
-%s les trie et déplace ce que vous pointez
-Sacs ouverts, %s les trie. Les sacs du jeu restent tels quels ; le HUD ajoute seulement le bouton.
-Chez un marchand, à la banque, lors d'un échange ou à la boîte aux lettres, %s déplace l'objet pointé. Une seule pression, sans menu pour le vendre ou le mettre en banque.
+Appuyez sur %s pour les trier et déplacer ce que vous pointez
+Sacs ouverts, appuyez sur %s pour les trier. Les sacs du jeu ne changent pas ; le HUD ajoute seulement le bouton.
+Chez un marchand, à la banque, lors d'un échange ou à la boîte aux lettres, appuyez sur %s pour déplacer l'objet pointé. Une seule pression le vend ou le met en banque, sans menu.
 Maintenez %s sur un objet pour l'essayer, le marquer, voir ses détails ou le détruire.
-Hors de ces fenêtres, %s revient au jeu.
+Hors de ces fenêtres, %s fonctionne comme d'habitude.
 Marchands et Vente futée
 Vend ce qu'un marchand paie le mieux
-Vente futée se trouve à côté des onglets du marchand. Elle liste ce qu'elle vendrait et attend votre accord, pour que rien ne parte par erreur.
-Une fois que vous avez consulté l'hôtel des ventes, elle garde ce qui s'y vend mieux et ce dont vos métiers ont encore besoin.
+Vente futée se trouve à côté des onglets du marchand. Elle liste ce qu'elle vendrait et vous demande de confirmer, pour que rien ne soit vendu par erreur.
+Une fois que vous êtes passé à l'hôtel des ventes, les objets qui s'y vendent mieux et ceux dont vos métiers ont encore besoin sont gardés.
 Ce que vous marquez à garder n'est jamais vendu.
 Dialogue de quête
 Parler à quelqu'un devient une scène
 Vous et le PNJ vous faites face, avec ses paroles, ce que demande la quête et ses récompenses sur un seul écran.
-Le stick droit fait défiler les longs textes. La fenêtre du jeu fonctionne en dessous, donc la manette y fait ce qu'elle fait toujours.
+Faites défiler les longs textes avec le stick droit. La fenêtre du jeu fonctionne toujours en dessous, donc la manette y fonctionne comme d'habitude.
 Il est désactivé au départ parce qu'il est encore nouveau. Activez-le dans les options du HUD.
 Donjons sur la carte
 %s sur la carte du monde
 Ouvrez la carte du monde et appuyez sur %s : les donjons de la zone affichée, chacun avec sa carte et ses boss.
-%s à nouveau, ou B, la ferme, et la carte du jeu redevient comme avant.
+Appuyez à nouveau sur %s, ou sur B, pour la fermer ; la carte du jeu ne change pas.
 Dans un donjon, la carte du monde s'ouvre sur sa carte, à l'étage où vous étiez.
 Pêcher avec un bouton
-Canne en main, interagir lance la ligne
-Canne à pêche en main, votre bouton d'interaction lance la ligne. Quand le bouchon s'agite, le même bouton ferre le poisson.
+Canne en main, appuyez sur interagir pour lancer
+Canne à pêche en main, appuyez sur votre bouton d'interaction pour lancer. Quand le bouchon s'agite, appuyez à nouveau pour ferrer le poisson.
 Appuyez deux fois rapidement pour mettre un appât sur la canne.
-B range la canne et vous rend vos armes.
-Il n'agit jamais en combat, et /cchud fish le met en pause quand vous voulez le bouton pour vous.
+Appuyez sur B pour ranger la canne et reprendre vos armes.
+Il n'est jamais actif en combat, et /cchud fish le met en pause quand vous voulez récupérer le bouton.
 Options et modules
 Options > AddOns > ControllerCam > HUD
 Chaque partie du HUD y a son interrupteur. Une partie désactivée n'est plus chargée après le prochain rechargement, elle ne coûte donc rien.
-Là où le jeu a son propre réglage, le HUD utilise celui-là, afin que les menus du jeu et ceux du HUD soient toujours d'accord.
-L'engrenage en haut du guide de terrain les ouvre, tout comme /cchud config.
+Là où le jeu a son propre réglage, le HUD l'utilise, pour que les menus du jeu et ceux du HUD soient toujours d'accord.
+Ouvrez-les avec l'engrenage en haut du Guide de terrain, ou avec /cchud config.
 (désactivé)
 Désactivé dans vos options.
-Ce que le HUD ajoute à la manette, et pourquoi. Cette page reste dans le guide de terrain, en dernier onglet.
+Ce que le HUD ajoute à la manette, et pourquoi. Cette page est toujours le dernier onglet du Guide de terrain.
 Options
-Maintenir Select ouvre le guide de terrain
-maintenez le bouton retour (Select) une demi-seconde, ou appuyez dessus avec Start, pour ouvrir ou fermer le guide de terrain. Les boutons sont seulement observés, jamais pris : une pression brève fait toujours ce que le jeu lui fait faire
+Maintenir Select pour ouvrir le Guide de terrain
+maintenez le bouton retour (Select) une demi-seconde, ou appuyez dessus avec Start, pour ouvrir ou fermer le Guide de terrain. Le bouton garde son raccourci du jeu : une pression brève fonctionne comme d'habitude
 ouvre le guide de terrain à sa page Bases : ce que le HUD ajoute à la manette, et pourquoi
 Récent
 Bestiaire
@@ -2688,7 +2688,7 @@ Portrait
 Détails
 Activez d'abord la liste de récolte dans les options du HUD.
 Le guide de terrain n'a rien à ce nom.
-Le Guide de terrain se trouve dans le menu du jeu. Il recense poissons, herbes, minerai et peaux, où trouver chacun et ce qui rapporte. Vous pouvez aussi lui donner sa propre touche dans les raccourcis du jeu.
+Le Guide de terrain se trouve dans le menu du jeu. Il recense poissons, herbes, minerai et peaux, où trouver chacun et ce qui rapporte. Vous pouvez aussi lui attribuer une touche dans les raccourcis du jeu.
 Le guide de terrain remplit l'écran
 le guide de terrain s'ouvre sur tout l'écran, dessiné en plus grand ; désactivé, c'est une fenêtre sur environ deux tiers de l'écran
 Texte du guide de terrain en plein écran
@@ -2696,14 +2696,14 @@ de combien le texte, les lignes et les icônes du guide de terrain sont agrandis
 Apparence du guide de terrain
 un livre : le parchemin du grimoire du jeu autour d'un panneau brun foncé, comme ses fenêtres de maître ; ou la page sombre du HUD
 Taille du guide de terrain
-la taille à laquelle le guide de terrain est dessiné, en pourcentage de l'échelle d'interface du jeu (100 est la taille des fenêtres du jeu)
+la taille à laquelle le Guide de terrain est dessiné, en pourcentage de l'échelle d'interface du jeu (100 est la taille des fenêtres du jeu)
 Sons du guide de terrain
-les sons de livre du jeu lui-même quand le guide de terrain s'ouvre, se ferme et tourne une page, et un carillon quand il a quelque chose de nouveau à montrer
+les sons de livre du jeu quand le Guide de terrain s'ouvre, se ferme et tourne une page, et un carillon quand il contient quelque chose de nouveau
 ouvrir ou fermer le guide de terrain : les créatures rencontrées, les lieux parcourus, chaque poisson, herbe, minerai et cuir, où le trouver et ce qu'il rapporte, et ce qui vaut votre temps ; avec un morceau de nom, il s'ouvre sur cet objet, cette créature ou ce lieu
 Aucun emplacement libre sur vos barres de manette. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
-Ce jeu n'a pas de barres de manette pour le Guide de terrain. Sa macro ou son raccourci l'ouvre.
+Ce jeu n'a pas de barres de manette où placer le Guide de terrain. Ouvrez-le avec sa macro ou son raccourci.
 Plus de place pour une autre macro : le Guide de terrain n'a pas encore de bouton.
-Le jeu n'a pas voulu placer le Guide de terrain sur votre barre.
+Le Guide de terrain n'a pas pu être placé sur votre barre.
 Le Guide de terrain est sur votre barre, page %d : %s.
 Le Guide de terrain est déjà sur votre barre, page %d : %s.
 Bouton du guide de terrain sur votre barre
@@ -2772,7 +2772,7 @@ encore %d
 1 étape avant
 dedans
 Objet %d
-Le jeu ne signale pas sa mort, il n'est donc jamais coché
+Le jeu ne signale pas quand ce boss est vaincu, il n'est donc jamais coché
 Pas encore vaincu
 Un rare : pas toujours là
 Niveau : %s
@@ -2813,8 +2813,8 @@ Niveau
 Cherchez %s ici : %s
 On ne sait pas encore où se trouve %s
 Cliquez pour voir sa carte
-Donjons dans la liste de cartes du jeu (expérimental)
-expérimental : ajoute les donjons au menu de cartes du jeu lui-même, la liste qu'ouvre chaque étape du chemin de la carte du monde, sous ses zones (celle de Kalimdor montre alors aussi ses donjons). Attend que vous ayez ouvert une de ces listes une fois avec le HUD chargé. Si le jeu se met à refuser des choses après usage, désactivez-le et signalez-le
+Donjons dans la liste de la carte (expérimental)
+expérimental : ajoute les donjons au menu de cartes du jeu (la liste qu'ouvre chaque étape du chemin de la carte du monde), sous leurs zones, pour que la liste de Kalimdor ait aussi ses donjons. Commence une fois que vous avez ouvert une de ces listes avec le HUD chargé. Si le jeu se met à bloquer des actions après usage, désactivez-le et signalez-le
 Quête %d
 [%d] %s
 Commence par un objet : %s
@@ -2851,19 +2851,19 @@ Jusqu'à ce prix
 Achat immédiat
 Offre suivante minimale
 Temps restant
-Celle-ci est à vous : l'hôtel ne vous vend pas les vôtres.
+Celle-ci est à vous : vous ne pouvez pas acheter votre propre enchère.
 Un marchand le vend %s, pas plus qu'ici : achetez-le là-bas.
 Un marchand en donne %s, plus qu'il ne coûte ici : acheté ici et revendu à un marchand, il rapporte la différence.
 Il coûte %d%% de moins que ses %s habituels : bon moment pour acheter, si vous en avez besoin.
 Il coûte %d%% de plus que ses %s habituels : n'achetez que si vous en avez besoin maintenant ; il est d'habitude moins cher.
 Environ ses %s habituels : un prix correct.
-Pas encore de prix habituel : le Marché l'apprend chaque jour où vous lisez les prix de l'hôtel.
-A montre toutes ses enchères, la moins chère d'abord.
-L'hôtel vous vend d'abord les moins chers : choisissez combien avec la croix ; il annonce le prix avant que vous payiez.
-A l'achète tout de suite. X enchérit à la place : il est à vous si personne ne surenchérit avant la fin.
+Pas encore de prix habituel connu : il est calculé à partir de chaque jour où vous lisez les prix de l'hôtel.
+Appuyez sur A pour voir toutes ses enchères, la moins chère d'abord.
+Vous achetez d'abord les moins chers : choisissez combien avec la croix, et vous voyez le prix avant de payer.
+Appuyez sur A pour l'acheter tout de suite, ou sur X pour enchérir à la place : il est à vous si personne ne surenchérit avant la fin.
 Offres seulement : il est à vous si personne ne surenchérit avant la fin.
-RB le retire de vos favoris.
-RB l'ajoute à vos favoris : ils sont la première ligne de la page Acheter, pour racheter vite.
+Appuyez sur RB pour le retirer de vos favoris.
+Appuyez sur RB pour l'ajouter à vos favoris, la première ligne de la page Acheter, pour le racheter vite.
 L'hôtel des ventes de ce client ne peut pas être parcouru d'ici.
 Choisissez un type de marchandise, ou appuyez sur Y pour chercher par nom.
 %s : choisissez un type, ou la première ligne pour tout.
@@ -2891,8 +2891,8 @@ Enchérir
 Ne pas enchérir
 Enchérir %s sur %s ?
 Si personne ne surenchérit avant la fin, il vous arrive par courrier ; sinon, votre argent revient par courrier.
-L'achat n'a pas abouti : la liste est relue.
-Ils sont partis ou le prix a changé : la liste est relue.
+L'achat n'a pas abouti. Nouvelle lecture de la liste.
+Ils sont partis ou le prix a changé. Nouvelle lecture de la liste.
 Acheté : il vous arrive par courrier.
 %s ajouté à vos favoris : la première ligne de la page Acheter.
 %s retiré de vos favoris.
@@ -3105,7 +3105,7 @@ Vous n'êtes pas à découvert dessus.
 Personne ne vend de puts sur Mrglcoin.
 La leçon est terminée : rejouez-la ou revenez aux leçons.
 L'arrière-boutique ne traite qu'à Baie-du-Butin, Gadgetzan et Long-Guet.
-Le tableau attend la prochaine cloche : lisez l'hôtel des ventes et elle sonnera.
+Le tableau bouge à la prochaine cloche. Lisez l'hôtel des ventes pour la sonner.
 Pas assez de jetons : cela coûte %s.
 Le prix est au-dessus de celui du put : il ne paierait rien maintenant.
 Sur votre tableau : %d fortes hausses sur %d sont retombées en cinq cloches.
@@ -3122,7 +3122,7 @@ Rien derrière : à chaque cloche, il oscille au gré de l'humeur du lac.
 Tout le marché : il bouge comme ses marchandises et grandit de %s par jour.
 La cloche : de nouveaux prix au tableau.
 Nouvelle leçon : %s, dans Leçons.
-Pas encore de prix : lisez tous les prix et le tableau s'ouvre.
+Pas encore de prix : lisez tous les prix pour ouvrir le tableau.
 Valeur %s : vous %s, tout le marché %s depuis vos débuts.
 %s à dépenser
 Choisissez %s et achetez-en une part. Sonnez ensuite la cloche trois fois et regardez chaque maison bouger comme ses marchandises.
@@ -3144,12 +3144,12 @@ Vous détenez 5 parts de %s, et un bruit de la route annonce des ennuis. Assurez
 Put au prix du jour
 Achetez un put sur 5 parts de %s avant la première cloche : ouvrez l'opération et changez son type en %s. Sonnez la cloche six fois. Le prix ne passe jamais dessous : comptez ses cloches qui s'épuisent.
 Vous détenez 3 parts de chacune de trois maisons. Sonnez la cloche quatre fois et ne vendez rien, quoi que fasse le tableau : une chute ne devient une perte que si vous vendez dedans.
-%s a doublé en cinq cloches, et vous détenez 4 parts achetées à 100. Personne ne sonne de cloche au sommet. Vendez-les tant que d'autres achètent encore : terminez avec une valeur d'au moins 950 jetons.
+%s a doublé en cinq cloches, et vous détenez 4 parts achetées à 100. Vendez-les tant que d'autres achètent encore : terminez avec une valeur d'au moins 950 jetons.
 Vous détenez 5 parts de %s. Sonnez la cloche trois fois et ne faites aucune opération. Sur le vrai tableau, une cloche sonne au plus une fois toutes les deux heures, quand vous lisez l'hôtel des ventes : un coup d'œil par jour rapporte donc autant que regarder toute la journée.
 Achetez 4 parts de %s et 4 de %s, puis sonnez la cloche quatre fois ; chacune vaut quatre jours. Une maison vous verse des jetons, l'autre prend de la valeur. Additionnez les deux à la fin.
 %s a perdu 8 %% à la dernière cloche. Une maison de l'Alliance rachète souvent ses propres parts après une forte chute. Achetez 5 parts et sonnez la cloche deux fois.
 %s détient des parts de %s et de %s, et se vend pourtant 15 %% sous leur valeur. Achetez 5 parts et sonnez la cloche trois fois : regardez l'écart se refermer.
-Les gardes ont fait une descente chez %s, et son prix a chuté d'un quart alors que son contenu n'a pas changé. La peur passe. Achetez 5 parts et sonnez la cloche trois fois.
+Les gardes ont fait une descente chez %s, et son prix a chuté d'un quart alors que son contenu n'a pas changé. Achetez 5 parts et sonnez la cloche trois fois.
 %s se vend un dixième sous ce qu'elle détient. Achetez 5 parts et sonnez la cloche deux fois : quelqu'un s'apprête à racheter toute la société écran à sa pleine valeur.
 Un bruit de la route annonce que %s va monter. Achetez 5 parts sur la rumeur, sonnez la cloche, vendez-les quand la nouvelle est sortie, et sonnez-la encore une fois.
 Ici, votre réputation auprès du cartel Gentepression est %s : la commission du Courtier est donc réduite d'un cinquième. Achetez 9 parts de %s et lisez la commission avant de confirmer : sans cette réputation, elle serait de 9 jetons. Sonnez ensuite la cloche.
@@ -3189,9 +3189,9 @@ les dépôts coûtent plus que ce que ça rapporte
 le reste est peut-être encore en vente
 Le Courtier
 Marché
-Vos sacs ont la manette. Appuyez sur la croix : elle les range et le Marché entend de nouveau vos boutons.
-Vos sacs sont ouverts derrière le Marché. La croix les range.
-Vos sacs ont la manette. B les ferme, et le Marché entend de nouveau vos boutons.
+La manette est sur vos sacs. Appuyez sur la croix pour les ranger et utiliser de nouveau le Marché.
+Vos sacs sont ouverts derrière le Marché. Appuyez sur la croix pour les ranger.
+La manette est sur vos sacs. Appuyez sur B pour les fermer et utiliser de nouveau le Marché.
 chaque pièce comptée, l'ami
 Rien dans vos sacs ne peut être vendu ici.
 Un jour de prix pour l'instant : une bougie s'ajoute chaque jour où vous passez à l'hôtel des ventes.
@@ -3232,7 +3232,7 @@ Vous recevez le prix du jour, moins la commission.
 Vous vendez maintenant des parts empruntées et devez les racheter plus tard. Si le prix monte, vos pertes n'ont pas de limite ; le Courtier les rachète pour vous si votre perte approche ce que vous avez mis de côté.
 Vous rachetez les parts que vous devez. Ce que vous avez mis de côté vous revient.
 Pendant %d cloches, vous pouvez vendre %d parts à %s l'unité, quel que soit alors le prix. Vous ne pouvez pas perdre plus que ce que vous payez maintenant.
-Jouez-la, ou rencontrez-la sur le vrai tableau, et le Courtier dira ce qu'elle enseigne.
+Jouez-la, ou rencontrez-la sur le vrai tableau, pour que le Courtier vous l'explique.
 La tâche : %s
 Votre compte
 %s (%s) depuis la cloche précédente
@@ -3281,30 +3281,30 @@ Pas de profit sûr dans ces sacs, l'ami. %d pourraient payer si tu attends.
 Le meilleur en haut : %d ici battent tout marchand, %d de plus pour les patients.
 %d rapportent plus ici qu'au marchand, le meilleur d'abord. %d de plus si tu attends.
 Le haut de la pile paie le mieux : %d ventes sûres, %d de plus si tu peux attendre.
-Pas encore de prix : %s lit l'hôtel des ventes.
+Pas encore de prix : appuyez sur %s pour lire l'hôtel des ventes.
 Prix lus à l'instant : %d.
 %d prix, lus %s.
-%d prix, lus %s. %s les relit.
+%d prix, lus %s. Appuyez sur %s pour les relire.
 Pas encore lu le tableau. %s et je te ramène tous les prix.
-Pas encore de prix, l'ami. %s lit tout le tableau.
+Pas encore de prix, l'ami. Appuie sur %s et je lis tout le tableau.
 Prix tout frais du tableau, l'ami : %d.
 Je viens de lire le tableau : %d prix, encore chauds.
 %d prix, lus %s. Ça ira, l'ami.
 Dernier coup d'œil au tableau : %s, %d prix.
-Prix relevés %s, rassis comme du vieux pain. %s relit le tableau.
+Prix relevés %s, rassis comme du vieux pain. Appuie sur %s et je relis le tableau.
 %d prix, mais lus %s. %s et je regarde à nouveau.
-Ce que vous gardez est aussi affiché. %s le masque.
-Mis de côté : %d, pour vos métiers, votre équipement et vos marques. %s les affiche.
-Ce que tu gardes est aussi sur la liste. %s le range.
-J'affiche aussi ce que tu gardes. %s le cache à nouveau.
-%d mis de côté : matériaux de métier, équipement à porter, ce que tu as marqué. %s les montre.
+Ce que vous gardez est aussi affiché. Appuyez sur %s pour le masquer.
+Mis de côté : %d, pour vos métiers, votre équipement et vos marques. Appuyez sur %s pour les afficher.
+Ce que tu gardes est aussi sur la liste. Appuie sur %s et je le range.
+J'affiche aussi ce que tu gardes. Appuie sur %s pour le cacher à nouveau.
+%d mis de côté : matériaux de métier, équipement à porter, ce que tu as marqué. Appuie sur %s pour les montrer.
 %d gardés pour tes métiers, à porter ou marqués par toi. %s si tu les veux.
 Rien encore à ton nom dans mon livre, l'ami. Mets en vente d'ici et je tiens le compte.
 Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le Marché est compté, et ce qui s'en vend.
 Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.
 Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.
 Environ %s gagnés en tout.
-Mise en vente de %s : choisissez le prix, la quantité et la durée ; A la met en vente.
+Mise en vente de %s : choisissez le prix, la quantité et la durée, puis appuyez sur A pour la mettre en vente.
 Un tableau d'entraînement : rien ici ne touche à votre vrai compte.
 Argent fictif uniquement : les jetons n'achètent rien hors de ce tableau.
 Rien mis en vente d'ici pour l'instant.
@@ -3385,19 +3385,19 @@ Ce client ne permet pas de poster à l'hôtel des ventes depuis ici.
 %d posté pour %s.
 Marché à l'hôtel des ventes : ouvrir / fermer
 Salut du commissaire-priseur au Marché
-un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, à l'ouverture du Marché ; désactivé : il s'ouvre en silence
+un commissaire-priseur gobelin dit une courte phrase, tirée des sons du jeu, quand vous ouvrez le Marché. Désactivé : pas de salutation
 Marché : montrer ce que vous gardez
 le Marché liste aussi ce que vous gardez : ce dont vos métiers apprennent encore ou qu'ils transforment en quelque chose de plus cher, et ce que vous avez marqué à garder ; désactivé : seulement ce que vous vendriez
 Le Marché s'ouvre avec l'hôtel des ventes
-le Marché s'ouvre par-dessus la fenêtre de l'hôtel des ventes, qui reste ouverte dessous (ses onglets vous y ramènent) ; désactivé : l'hôtel s'ouvre comme dans le jeu, avec le Marché en onglet
+le Marché s'ouvre par-dessus la fenêtre de l'hôtel des ventes, qui reste ouverte dessous (ses onglets vous y ramènent toujours). Désactivé : l'hôtel des ventes s'ouvre comme d'habitude, avec le Marché en onglet
 Marché : graphique des prix en bougies
 le graphique des prix du Marché est une bougie pour chaque jour où vous êtes passé à l'hôtel des ventes, les 14 derniers (où le prix a ouvert, son plus haut et son plus bas, et où il a clôturé : vert s'il a clôturé plus haut, rouge plus bas) ; désactivé : une ligne du prix le plus bas de chaque jour sur 30 jours
 Marché : bandeau des cours
 un bandeau en bas du Marché : où sont allés les prix depuis votre avant-dernière visite, vert en hausse et rouge en baisse, pour ce que vous portez et avez vendu et pour les marchés animés qui ont le plus bougé ; désactivé : pas de bandeau
 Marché : la Bourse
 une page du Marché avec un jeu de bourse joué avec des jetons, jamais de l'or : des parts de neuf maisons de commerce dont les prix suivent les marchandises que vous lisez à l'hôtel des ventes, les sociétés écrans de l'arrière-boutique gobeline (négociées à Baie-du-Butin, Gadgetzan et Long-Guet), la pièce d'un murloc, la vente à découvert et les options de vente (puts), et les leçons du Courtier sur le commerce. Le tableau bouge au plus toutes les deux heures, quand vous lisez l'hôtel des ventes ; désactivé : pas de page de ce genre
-Marché : la croix range vos sacs
-le jeu ouvre vos sacs avec l'hôtel des ventes, par-dessus le Marché, et tant qu'ils sont ouverts ils prennent certains de vos boutons ; activé : votre premier appui sur la croix dans le Marché les ferme, par le bouton de fermeture des sacs eux-mêmes ; désactivé : ils restent jusqu'à ce que vous les fermiez
+Marché : fermer vos sacs avec la croix
+vos sacs s'ouvrent avec l'hôtel des ventes, par-dessus le Marché, et tant qu'ils sont ouverts certains de vos boutons les contrôlent. Activé : votre premier appui sur la croix dans le Marché les ferme. Désactivé : ils restent ouverts jusqu'à ce que vous les fermiez
 ouvrir ou fermer le Marché (un onglet de l'hôtel des ventes)
 quel hôtel des ventes a ce client (pour le dépannage)
 récolter
@@ -3470,7 +3470,7 @@ Au maximum %d fabrications.
 À apprendre à %d. %s.
 Apprenez-la %s, à partir de %d.
 Apprenez-la %s.
-À récolter : votre métier %s vous le procure.
+Récoltez-le avec votre métier %s.
 Achetez-le à un marchand : %s.
 Achetez-le à un marchand.
 Achetez-le à l'hôtel des ventes (%s pièce la dernière fois).
@@ -3533,7 +3533,7 @@ la liste à farmer à côté de la liste de quêtes : choisir avec la manette ; 
 Pourcentage de menace
 votre part de la menace en chiffre à côté de l'icône de menace, sur le cadre de la cible et les barres de nom
 Nombre de santé
-la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes : le pourcentage y suffit)
+la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes, où le pourcentage suffit)
 Vos affaiblissements
 vos affaiblissements sur l'unité, au-dessus de son nom, avec leur durée
 Affaiblissements de tous
@@ -3558,17 +3558,17 @@ Minimal mini
 Taille des barres d'info
 la taille des barres sur les barres d'info : petites et fines, normales ou grandes (plus larges et plus hautes)
 Noms sur les barres d'info
-le nom sur une barre d'info avec barre de vie : en entier, raccourci ou omis (le cadre de la cible le donne en entier ; le niveau et l'icône de classe restent). Une barre d'info sans barre, celle d'un PNJ amical, garde toujours son nom
+le nom sur une barre d'info avec barre de vie : en entier, raccourci ou masqué (le cadre de la cible a le nom en entier ; le niveau et l'icône de classe restent). Les barres d'info sans barre, comme celle d'un PNJ amical, gardent toujours leur nom
 Style des barres d'info
-les interrupteurs des barres d'info en une fois. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours
+tous les réglages des barres d'info en une pression. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours
 Titres des joueurs
 affiche le titre d'un joueur avec son nom
 Guildes et métiers des PNJ
 une ligne sous le nom : la guilde du joueur, ou ce que fait le PNJ
 Barres des amis en combat
 les plaques de nom amicales affichent santé, ressource et incantations tant que l'unité est en combat
-Barres d'info amicales du jeu
-laisser les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) à l'apparence du jeu ; les nôtres seulement sur les ennemis
+Les barres d'info amicales du jeu
+les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) gardent l'apparence du jeu ; les nôtres seulement sur les ennemis
 Barres de ressource
 une fine barre de mana, de rage ou d'énergie sous la barre de santé
 Cible de l'incantation
@@ -3576,7 +3576,7 @@ qui est visé par une incantation, à côté du nom du sort
 Pourcentage de santé
 le pourcentage de santé sur la barre
 Nom sur la barre de votre cible
-désactivé : la barre de votre cible n'affiche ni nom ni niveau (le cadre de la cible les montre)
+désactivé : ni nom ni niveau sur la barre de votre cible (ils sont sur le cadre de la cible)
 Niveaux sur les barres d'info
 le niveau devant le nom d'un ennemi, coloré selon la difficulté
 Barres de nom compactes
@@ -3586,19 +3586,19 @@ l'incantation d'un ennemi clignote, gonfle et pulse de plus en plus vite jusqu'�
 Icônes de classe sur les barres de nom
 l'icône de classe d'un joueur devant son nom, ami ou ennemi
 Ce que font les PNJ, en icônes
-une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac pour les marchands, une enclume pour les forgerons qui réparent, un livre pour les maîtres... (les icônes du jeu ; elles restent visibles même quand la barre attend d'être pointée)
+une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac au-dessus des marchands, une enclume au-dessus des forgerons qui réparent, un livre au-dessus des maîtres... (les icônes du jeu ; elles apparaissent même tant que la barre elle-même est masquée jusqu'à ce que vous la pointiez)
 PNJ amicaux seulement quand pointés
 les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle
 Noms sur les objets avec lesquels vous pouvez interagir
-un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : ils restent sans nom, l'invite du jeu dit déjà ce qu'ils sont)
+un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : pas de nom, car l'invite du jeu les nomme déjà)
 Plaques de joueurs compactes dans la foule
 dans une capitale, ou là où beaucoup de joueurs se rassemblent dans le monde, les plaques des autres joueurs n'affichent que le niveau, l'icône de classe et le prénom, avec une barre fine pendant qu'ils combattent, pour qu'une place bondée reste lisible ; celui que vous ciblez ou pointez s'affiche en entier (en donjon et en raid, le jeu dessine lui-même les plaques amicales)
 Signaler votre groupe et votre guilde
 une douce lueur derrière le nom d'un joueur de votre groupe ou de votre guilde, de la couleur de votre canal de groupe (ou de raid) et de guilde, pour les repérer en passant ; la ligne de guilde d'un membre de votre guilde prend aussi cette couleur, et dans une foule votre groupe garde des barres complètes
 Mini-plaques
-les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre: une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom; l'option du jeu décide s'ils ont une barre)
+les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre : une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom ; qu'ils aient une barre ou non dépend de l'option du jeu)
 Barres de nom du groupe en donjon: noms seuls
-dans un donjon ou un raid, le jeu dessine lui-même les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier: les options propres au jeu y sont réglées pour les afficher comme des noms à la couleur de la classe, sans barres, comme les nôtres, et les barres du jeu reviennent pendant un combat (si les barres des alliés en combat sont activées); tout est remis en place à la sortie
+dans un donjon ou un raid, le jeu dessine les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier, donc les options du jeu y sont réglées pour afficher des noms à la couleur de la classe sans barres, comme les nôtres, avec les barres du jeu de retour pendant un combat (si les barres des alliés en combat sont activées) ; vos options sont remises en place à la sortie
 Barres de nom du groupe en donjon: masquées
 dans un donjon ou un raid, désactiver complètement les barres de nom du jeu pour les joueurs alliés (et les remettre comme vous les aviez à la sortie)
 affiche ce que le jeu donne pour le nom de votre cible (pour le dépannage)
@@ -3629,12 +3629,12 @@ Tout est répertorié. Bien.
 Assez léger pour le vent. Bien.
 Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.
 Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.
-Camelote : %d, %s ici. X vend celle que j'ai choisie ; Vente futée prend tout.
-%d d'entre eux vont à la banque : elle en garde déjà, ou je les ai marqués. Déposer les range.
+Camelote : %d, %s ici. X pour vendre celle que j'ai choisie, ou Vente futée pour tout.
+%d d'entre eux vont à la banque : j'en garde déjà là-bas, ou je les ai marqués. Déposer, et ils y vont.
 Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.
 Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.
 Nouveau depuis mon dernier coup d'œil : %d. Le point doré marque chacun.
-Bon à vendre : %d. Le filtre Vendre les rassemble, et chaque info-bulle dit où ça rapporte le plus.
+Bon à vendre : %d. Ils sont tous sous le filtre Vendre, et chaque infobulle dit où ça rapporte le plus.
 Camelote : %d, %s. Le prochain marchand peut la prendre.
 Juste l'essentiel. Rien qui vaille la peine d'être vendu.
 Tout est en ordre, et %d places libres.
@@ -3645,14 +3645,14 @@ Je vous donne %s pour %d objets : la camelote, et ce que l'hôtel des ventes ne 
 Gardez les %d que l'hôtel des ventes réclame : il paie %s de plus que moi.
 Vos sacs sont pleins. Vendez-moi quelque chose avant d'acheter.
 Rien dans vos sacs que je paierais bien. Jetez un œil à mes marchandises.
-%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Déposer les range.
-Je garde davantage de %d objets que vous portez. Retirer remplit vos sacs avant le départ.
+%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Appuyez sur Déposer et je les range.
+Je garde davantage de %d objets que vous portez. Appuyez sur Retirer et je remplis vos sacs avant votre départ.
 Vos sacs sont presque pleins. Laissez-moi ce dont vous n'aurez pas besoin en route.
 Tout est en sécurité chez moi, et vos sacs ont %d places libres.
 Rien pour vous aujourd'hui. J'ai vérifié deux fois.
 Lettres pour vous : %d, rien de joint. Lisez-les quand vous voulez.
 Lettres pour vous : %d. Dedans : %s.
-Tout prendre les vide d'un coup.
+Appuyez sur Tout prendre pour les vider d'un coup.
 Contre remboursement : %d. Celles-là, vous les ouvrez et payez vous-même.
 Vos sacs sont pleins : les objets attendent dans leurs lettres.
 Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le trajet.
@@ -3662,7 +3662,7 @@ Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le t
 %d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.
 Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.
 L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.
-Chaque prise va dans mon Guide de terrain, avec son poids et ses étoiles. %s l'ouvre entre deux lancers.
+Chaque prise va dans mon Guide de terrain, avec son poids et ses étoiles. Je peux l'ouvrir avec %s entre deux lancers.
 Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.
 J'ai pris tous les poissons de cette eau. Ailleurs, alors.
 Rien de pris encore. Le premier poisson de chaque eau va ici.
@@ -3961,7 +3961,7 @@ un bloc juste au-dessus des annonces de temps de recharge à droite de votre per
 montre l'aspect et la sensation d'un grand moment
 Les histoires ne sont écrites qu'en anglais pour l'instant.
 Les histoires sont désactivées : /cchud stories on (la narration doit aussi être activée).
-Les histoires attendent la fin du combat.
+Les histoires attendent que vous soyez hors combat.
 Aucune histoire ne lui revient pour l'instant.
 Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.
 Histoire : pause, reprise, ou en raconter une maintenant
@@ -3995,7 +3995,7 @@ Suite plus bas : stick droit
 Suite plus bas : molette de la souris
 Reprendre
 Maintenir %s pour passer
-La manette est sur une autre fenêtre, donc la croix directionnelle n'atteint pas vos réponses. Appuyez sur %s pour la ramener ici.
+La manette est sur une autre fenêtre, donc vous ne pouvez pas choisir une réponse avec la croix directionnelle. Appuyez sur %s pour la ramener ici.
 Appuie de nouveau sur %s pour terminer la quête.
 Clique de nouveau pour terminer la quête.
 Appuie sur %s pour choisir cette récompense.
@@ -4004,7 +4004,7 @@ collectée
 collectée via un autre objet
 pas encore collectée
 Apparence
-Choisissez un ensemble pour mettre ses pièces sur votre tenue. %s la garde ; rien n'est payé avant.
+Choisissez un ensemble pour mettre ses pièces sur votre tenue. Appuyez sur %s pour la garder ; rien n'est payé avant.
 Examen de votre collection...
 Votre tenue est revenue telle qu'elle était.
 %s : %d pièces sur %d mises en place.
@@ -4018,7 +4018,7 @@ manquant
 Les %d pièces
 %d pièces sur %d
 Manque : %s
-Pas encore d'ensemble complet. %s affiche tous vos ensembles.
+Pas encore d'ensemble complet. Appuyez sur %s pour voir tous vos ensembles.
 Tous les ensembles
 Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.
 Annuler

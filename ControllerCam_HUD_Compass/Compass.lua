@@ -96,7 +96,7 @@ if C.Camera() then              -- a switch only where it can do something
     ns.RegisterSetting({
         key = "compassCamera", kind = "boolean", default = true, command = "compasscamera", section = "Quests",
         label = "Quest compass: follows the camera",
-        tip = "the compass shows the way the camera looks, not the way your character faces (they differ when the stick turns your character without the camera); off: the way your character faces",
+        tip = "the compass follows the way the camera looks rather than the way your character faces (they differ when the stick turns your character without the camera). Off: the way your character faces",
     })
 end
 
@@ -776,7 +776,7 @@ end
 function C.Demo()
     if not C.running then ns.Say(L["The quest compass is off: /cchud compass on"]); return false end
     local here, facing = C.Where(), C.Facing()
-    if not (here and facing) then ns.Say(L["The compass needs to know where you are, and the game does not say it here."]); return false end
+    if not (here and facing) then ns.Say(L["The compass needs your position, and the game does not give it here."]); return false end
     local function Mark(key, kind, rel, d, focus)
         local a = facing + math.rad(rel)
         return { key = "demo" .. key, kind = kind, focus = focus, cont = here.cont,

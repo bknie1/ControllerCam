@@ -126,7 +126,7 @@ ns.RegisterCommand("font", function(arg)
     if ns.RefreshOptions then ns.RefreshOptions() end
     ns.Say(L["Font: %s"]:format(ns.FontName(found)))
 end, "/cchud font game | friz | arial | skurri | morpheus",
-    "one font for the HUD and the game's own text (windows, tooltips, chat, buttons); each keeps its size")
+    "one font for the HUD and the game's text (windows, tooltips, chat, buttons); each keeps its size")
 local function TextScale() return ns.db and ns.db.textScale or 1 end
 
 -- Re-applies the text size setting to every text of the HUD. A text written as ink on a page (fs.plainInk: the

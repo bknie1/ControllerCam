@@ -1,6 +1,6 @@
 -- ControllerCam HUD: the item library. Facts about World of Warcraft: Forever's own crafting materials, the items no
 -- classic guide knows: which professions use each, where it comes from, and whether the game calls it scarce.
--- With them the advice knows a lump of Bauxite is wanted by crafters, not "nothing says you need it".
+-- With them the advice knows a lump of Bauxite is wanted by crafters, not "no known need for it".
 --
 -- Gathered by hand on 2026-12-05 from the Warcraft Wiki (warcraft.wiki.gg, text under CC BY-SA 4.0), one page at a
 -- time: the wiki's Forever items crossed with its crafting reagents by profession, then each material's own page

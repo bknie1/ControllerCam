@@ -1297,7 +1297,7 @@ end
 function W.EmbersText(short)
     local e = D.EMBERS
     local left = D.NextCard(D.MyClass())
-    local what = L["Embers unlock your class cards, one after another."]
+    local what = L["Earn Embers to unlock your class cards, one after another."]
     if left then what = what .. " " .. L["Next one in %d."]:format(left) end
     local how = L["Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up."]
         :format(e.dummy, e.dummyWin, e.player, e.playerWin, e.firstWin)

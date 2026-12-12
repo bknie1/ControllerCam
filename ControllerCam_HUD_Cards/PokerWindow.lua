@@ -159,14 +159,14 @@ function W:Refresh()
     if v and t and v.host ~= t.host then v = nil end
     local status = ""
     if not t and not (ns.Comm and ns.Comm.GroupChannel()) then
-        status = L["Squabble over five shared cards against NPC players, for tokens. Left and right choose how many sit with you. Join a party to play with your friends."]
+        status = L["Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party to play with your friends."]
     elseif not t then
-        status = L["No table is open in your party. A opens one: your party is told, and each player sits down with a press."]
+        status = L["No table is open in your party. Press A to open one; your party is told, and each player sits down with a press."]
     elseif not P.AtTable(t) then
-        status = L["%s's table: %s. A sits you down."]:format(t.host, table.concat(names, ", "))
+        status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if P.Hosting() then
-            status = #names >= 2 and L["Everyone sitting down plays. A deals the first hand."]
+            status = #names >= 2 and L["Everyone sitting down plays. Press A to deal the first hand."]
                 or L["Waiting for your party to sit down."]
         else
             status = L["Waiting for %s to deal."]:format(t.host)
@@ -175,7 +175,7 @@ function W:Refresh()
         status = L["Shuffling with every seat's sealed number."]
     elseif v.phase == "over" then
         status = names[v.winner] and L["%s has every token."]:format(names[v.winner])
-            or L["You are out of tokens. A starts a new game, with %d tokens each."]:format(P.STACK)
+            or L["You are out of tokens. Press A to start a new game, with %d tokens each."]:format(P.STACK)
     end
     frame.status:SetText(status)
     local hand = v and v.hand > 0 and (", " .. L["hand %d"]:format(v.hand)) or ""

@@ -135,7 +135,7 @@ end
 ns.RegisterSetting({
     key = "guildFlight", kind = "boolean", default = true, command = "guildflight", section = "Quests, chat and map",
     label = "Flight game: your guild's board",
-    tip = "joined, a run that makes your board goes quietly to your guild, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, each as their own HUD says; off, nothing is sent or read",
+    tip = "joined: a run that makes your board is sent to your guild in the background, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, as their HUDs report them. Off: nothing is sent or read",
     onChange = function(on) if on then F.Ask() end end,
 })
 

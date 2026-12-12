@@ -22,18 +22,18 @@ end
 Setting("plateTitles", "Player titles", "show a player's title with their name", true)
 Setting("plateSubtitles", "Guilds and NPC jobs", "a line under the name: the player's guild, or what the NPC does", true)
 Setting("plateFriendBars", "Bars for friends in a fight", "friendly plates show health, power and casts while that unit is in combat", true)
-Setting("plateFriendsGame", "The game's own friendly nameplates", "leave friendly plates (your party, other players, friendly NPCs) to the game's own look; ours only on enemies", false)
+Setting("plateFriendsGame", "The game's friendly nameplates", "friendly plates (your party, other players, friendly NPCs) keep the game's look; ours only on enemies", false)
 Setting("platePower", "Power bars", "a thin mana, rage or energy bar under the health bar", true)
 Setting("plateCastTarget", "Cast target", "who a cast is aimed at, next to the spell's name", true)
 Setting("platePercent", "Health percent", "the health percent on the bar", true)
-Setting("plateTargetName", "Name on your target's plate", "off: your target's plate drops its name and level (the target frame shows them)", true)
+Setting("plateTargetName", "Name on your target's plate", "off: no name or level on your target's plate (they are on the target frame)", true)
 Setting("plateLevels", "Levels on nameplates", "the level in front of an enemy's name, coloured by difficulty", true)
 Setting("plateCompact", "Compact nameplates", "nameplates about half as wide", false)
 Setting("plateCastAlert", "Loud enemy casts", "an enemy's cast flashes, swells and pulses ever faster until it lands, so it can be interrupted in time", true)
 Setting("plateClassIcons", "Class icons on nameplates", "a player's class icon in front of their name, friend or enemy", true)
-Setting("plateServiceIcons", "What NPCs do, as icons", "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's own icons; they show even while the plate itself waits to be pointed at)", true)
+Setting("plateServiceIcons", "What NPCs do, as icons", "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's icons; they appear even while the plate itself is hidden until you point at it)", true)
 Setting("plateHoverNPC", "Friendly NPCs only when pointed at", "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip", false)
-Setting("plateObjects", "Names on things you can interact with", "a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)", false)
+Setting("plateObjects", "Names on things you can interact with", "a name over ore, chests, plaques and the like while you face them (off: no name, as the game's prompt already names them)", false)
 Setting("plateCrowd", "Compact player plates in crowds", "in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)", true)
 Setting("plateKin", "Mark your group and guild", "a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates", true)
 -- How big the bars are, and how much of a name: your call. And a whole look in one press (Full, Minimal, Minimal
@@ -47,7 +47,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "plateName", kind = "number", default = 1, min = 1, max = 3, section = "Nameplates",
     choices = { "Full name", "Short name", "No name" }, command = "platename", label = "Names on nameplates",
-    tip = "the name on a plate with a health bar: in full, cut short, or left out (the target frame gives it in full; the level and class icon stay). A plate with no bar, a friendly NPC's, always keeps its name",
+    tip = "the name on a plate with a health bar: in full, shortened, or hidden (the target frame has the full name; the level and class icon stay). Plates with no bar, such as a friendly NPC's, always keep their name",
 })
 NP.LOOKS = {
     { plateSize = 2, plateName = 1, platePower = true, platePercent = true, plateValue = false, plateLevels = true,
@@ -63,7 +63,7 @@ NP.LOOKS = {
 ns.RegisterSetting({
     key = "plateLook", kind = "number", default = 1, min = 1, max = 3, section = "Nameplates",
     choices = { "Full", "Minimal", "Minimal mini" }, command = "platelook", label = "Nameplate look",
-    tip = "the nameplate switches in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",
+    tip = "all the nameplate settings in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",
     set = function(v)
         ns.db.plateLook = v
         for key, value in pairs(NP.LOOKS[v] or {}) do ns.db[key] = value end
@@ -94,7 +94,7 @@ function NP.ShownName(o, name)
     return table.concat(letters, "", 1, NP.SHORT - 1):gsub("%s+$", "") .. "…"
 end
 
-Setting("plateMini", "Mini plates", "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)", true)
+Setting("plateMini", "Mini plates", "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; whether they have plates at all is the game's option)", true)
 
 -- Minor units: the game's "minus" classification (minions, small adds) and critters, by creature type in each
 -- game language
@@ -1481,7 +1481,7 @@ end
 -- Where: a dungeon, raid or scenario, and anywhere else the game says it is keeping a plate to itself. In
 -- the open world and in battlegrounds the plates are ours to dress, and nothing here applies.
 ---------------------------------------------------------------------------
-Setting("plateFriendsInside", "Party nameplates in dungeons: names only", "inside a dungeon or raid the game draws friendly players' nameplates itself and addons may not change them: in there the game's own options are set to show them as class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); all put back when you leave", true)
+Setting("plateFriendsInside", "Party nameplates in dungeons: names only", "inside a dungeon or raid the game draws friendly players' nameplates and addons can't change them, so there the game's options are set to show class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); your options are restored when you leave", true)
 Setting("plateFriendsHide", "Party nameplates in dungeons: hidden", "inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)", false)
 -- What each of the game's settings was before we changed it inside, and what we set it to
 ns.RegisterSaved("plateInsideWas", function(old)

@@ -3,95 +3,95 @@ on
 off
 usage:
 Changes are applied when combat ends.
-The interface changed in a fight: the HUD follows as soon as it ends.
-%s is not installed: the folder %s is not in your AddOns folder.
-%s is turned off in the game's AddOns list: tick %s there to use it.
-%s could not be loaded: the game refused it (%s).
+The interface changed during a fight. The HUD updates as soon as the fight ends.
+%s is not installed. The folder %s is missing from your AddOns folder.
+%s is turned off in the AddOns list. Tick %s there to use it.
+%s could not be loaded (%s).
 %s is off: /cchud %s on
 Turning it off frees its memory at your next /reload.
 Turning it off frees its memory at your next /reload, once these are off too: %s.
 Nameplates
-our look on the game's nameplates (its nameplate options still apply)
+our look on nameplates (your nameplate options still apply)
 Party and raid frames
-draw our look over the game's party and raid frames (their targeting and options keep working)
+our look over the party and raid frames (you can still target from them, and their options still apply)
 Stylized numbers on you
-the damage and healing you take pop like your own hits, instead of the game's scrolling text (follows the game's option for combat text on you)
+the damage and healing you take pop up like your own hits, in place of the scrolling combat text (only while combat text on you is turned on in the game's options)
 Abilities ready
-when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar, it calls out in red at the top of your cooldown callouts and stays there while it can be used
+when an ability you can only use for a moment becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or lights up on your bar, it appears in red at the top of your cooldown callouts and stays there while you can use it
 Cooldowns coming back
 your key abilities rise and grow beside your character in the last two seconds of their cooldown, then pop gold the moment they are ready (in place of a cooldown bar)
 Buffs wearing off
-a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) calls out with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early
+a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) appears with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early
 Stacks at full
-when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it
+when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it appears in gold at the top of your cooldown callouts, and in a fight stays there until you spend it
 Buffs kept in sight
-a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) calls out in gold at the top of your cooldown callouts while it is up, and in a fight stays there until it is spent or fades. Each class starts with a few, and you can add your own
+a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) appears in gold at the top of your cooldown callouts while it is up, and in a fight stays there until you spend it or it fades. Each class starts with a few, and you can add your own
 Big moments
 a burst is pinned big and golden in the middle of the screen: crits landing back to back, each within a second of the last (a double swing, Judgement and Holy Strike together), with what they did together (at most twice a fight)
 Rumble: your key abilities
 each class's key abilities have a feel of their own on the controller (a Judgement splashes, a Holy Strike snaps, Windfury knocks three times)
 Our own bag window (experimental)
-your bags in a window of the HUD's own, in place of the game's: every item together, the empty slots gathered at the end, your bags in a row of their own, and quick filters along the top (LB and RB). The bank too, while it is open. Off, as it starts: the game's own bags and bank, with our quick sort (R3), quick deposit and withdraw, and the item tooltips' extra lines
+your bags in our own window in place of the game's bags: every item together, the empty slots at the end, your bags in a row, and quick filters along the top (LB and RB). The bank too, while it is open. Off by default: you get the game's bags and bank, with our quick sort (R3), quick deposit and withdraw, and the extra tooltip lines
 Market tab at the auction house
 a Market tab on the auction house: what in your bags is worth selling there and why, a price chart beside it, and posting in one press
 The Mentor: a levelling plan beside the profession window
-while a profession's window is open, a panel beside it says which recipes to make and how many to reach the cap, and what that takes, down to the ore and herbs; an estimate from the recipes' colours
+while a profession's window is open, a panel beside it lists which recipes to make and how many to reach the cap, and what that takes, down to the ore and herbs; an estimate from the recipes' colours
 Profession window: how many you could make with your bank
-beside the game's count of a recipe you can make from your bags, a second count in blue includes the reagents in your bank. It shows only when that makes more
+beside the game's count of a recipe you can make from your bags, a second count in blue includes the reagents in your bank. You see it only when it is higher
 Farm list beside the quest list
 things you mean to gather, with how many you have and how many you want: your bags and bank and your other characters' on this realm. Add the reagents of a levelling plan with one button, or any item
 Sets tab at the transmogrifier
-a Sets tab in the Transmogrify window: gear from your collection that shares a name (Green Iron Helm, Green Iron Gauntlets...) and the game's own sets, put on your outfit in one press, with Undo; nothing is kept or paid until you press Apply
+a Sets tab in the Transmogrify window: gear from your collection that shares a name (Green Iron Helm, Green Iron Gauntlets...) and the game's sets. Put a set on your outfit in one press, with Undo; nothing is saved or paid for until you press Apply
 Appearance collected, in item tooltips
 under the tooltip of gear and cosmetics: whether its look is in your collection yet, or only through another item that looks the same, so you can tell what is new to you
 Quest compass
-a compass along the top of the screen: the way you face, and your quests where they lie, each with how far it is. The quest the game points you to stands out
+a compass along the top of the screen: the way you face, and your quests where they lie, each with how far it is. The quest the game points you to is highlighted
 One-button fishing
-with a fishing pole in your hands: your interact button to cast your line whenever there is nothing to interact with, and again to hook the fish when the float bobs; the catch is taken for you. B to put the pole away and take your weapons back
+with a fishing pole in your hands, press your interact button to cast your line when there is nothing to interact with, and again to hook the fish when the float bobs. The catch goes into your bags. Press B to put the pole away and take your weapons back
 Catches kept in the Field Guide
 every catch is written onto the Field Guide's Fish page: how many of each kind, where you first landed it, and a weight made up for fun with your best of each (/cchud journal opens it there)
 Field Guide
-a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
+a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. The Money page lists what is worth your time: what to sell of what you have, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)
 Fishing interface
 with a fishing pole in your hands: the fish of the water you stand at (the ones you have not landed here stay hidden), your Fishing skill and what your bait adds, how many you caught and how many got away, how long your bait lasts, and your latest catches
 Narrative: characters in the windows
-every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet
+each window the HUD adds to has a character who helps you, with a portrait and a short line about what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession. Off: the windows have no characters
 Stories your character recalls
-your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on. Hold right on the d-pad to skip one
+your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told appears across the screen and ends with a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing repeats until the rest has been told. A story pauses during a fight and picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. Needs Narrative turned on. Hold right on the d-pad to skip one
 Reading time
-how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly
+how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line you did not expect. Raise it if lines fade before you finish reading, lower it if you read quickly
 Clear the screen for stories
-while a story is told, out of a fight, the quest list, your party's frames and your own fade away so the story has the width of the screen. All of it comes back at once when the story ends or a fight begins. Your target, a cast and the bars stay
+while a story is told outside a fight, the quest list, your party's frames and your own fade out to give the story the full width of the screen. They all come back when the story ends or a fight begins. Your target, cast bars and action bars stay
 Overheard on the way
 on a zeppelin, a boat or the tram, or waiting at a dock or tower for one, you now and then overhear other passengers of your side talking: a few lines between strangers, once a ride at most. Sooner when players of your side are about. Written in English only for now; it needs the stories switched on
 Campfire scene
-sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it
+sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and it ends with the camp's buffs for your class. Move or press any button to end it
 Flights: time and countdown
 on a flight, where to and how long is said in chat, and a bar at the top of the screen counts down to the landing; each route's time is learned from your flights
 Cinematic flights
-on a flight master's flight the screen turns to film: black bars, the HUD faded back, the camera drawn out wide and swinging slowly round you and your mount, with the flight bar in the top bar. The flight game, a window or a button steps out of it, and it bows out as you come in to land
+on a flight master's flight the screen turns to film: black bars, the HUD faded back, the camera drawn out wide and swinging slowly round you and your mount, with the flight bar in the top bar. Opening the flight game or a window, or pressing a button, ends it, and it also ends as you come in to land
 Flights: a game on the way
-on a flight a small game is offered under the flight bar, and one button starts it (only that button is taken until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way, grounding them for flight gold. The same button again is high altitude: the game is put away and the buttons are the game's again. Never in a fight, gone on landing
+on a flight a small game is offered under the flight bar; press one button to start it (only that button is bound until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way to ground them for flight gold. Press the same button again to climb to high altitude, which puts the game away and gives your buttons back. Never in a fight; it ends when you land
 Flight game: easy
 the upgrades you buy in the flight game stay yours from flight to flight, paid for with all the flight gold you ever earned, but no run goes on the board. Off: every run starts without upgrades, they are bought with that run's own gold, and each run goes on the board, ranked by the rounds it cleared
 Flight game size
 how large the flight game is drawn in the middle of the screen, in percent (100 is twice the size it used to be)
 Flight game: sounds
-the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those
+sounds from the game in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play at your Sound Effects volume
 Card games
-Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends
+Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party table the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends
 Card games: sounds
-the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those
+sounds from the game at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party table, a chime when you win and a dull note when you lose. They play at your Sound Effects volume
 Dungeon maps
-the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own
+adds a Dungeons step to the path along the top of the world map: on a zone it lists the zone's dungeons, on a continent its zones and their dungeons; pick one to see its map. In a dungeon that has no map in the game, opening the world map shows our map of it, on the floor you were last on. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com); the classic ones are the game's maps
 Dungeon entrances
-an icon on the zone map at each dungeon's way in; clicking it shows the dungeon's map. A way in is known once you have walked in there yourself (on any of your characters), or when the game itself says where it is
+an icon on the zone map at each dungeon entrance; click it to see the dungeon's map. An entrance is marked once you have walked in there yourself (on any of your characters), or when the game gives its location
 Quest talk (experimental)
-talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to keep its own words off the screen
+talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, with the one you are on lit. Scroll long text with the right stick or the mouse wheel. The game's quest window still works, hidden underneath, so the controller works there as it always does. With Spoken installed, the voice plays before the text, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to hide Spoken's own text
 The game's
 Fonts can be chosen only where the game's language is written in Latin letters.
 Font: %s
-one font for the HUD and the game's own text (windows, tooltips, chat, buttons); each keeps its size
+one font for the HUD and the game's text (windows, tooltips, chat, buttons); each keeps its size
 %s and %d more
 Faction colours
 Ally or enemy
@@ -105,23 +105,23 @@ Player
 Friendly NPCs by reputation
 a friendly NPC's name and bar are coloured by your standing with its faction: yellow neutral, green friendly, then sea green, teal and blue for honored, revered and exalted
 The other faction, plainly
-a player of the other faction wears the faction's badge before the name and an outline round the health bar, Alliance blue or Horde red, on nameplates and the target frame
+a player of the other faction has the faction's badge before the name and an outline round the health bar, Alliance blue or Horde red, on nameplates and the target frame
 Players' names in their class colour
-a player's name in their class's colour on nameplates and the target frame, also in a battleground where the game keeps the class to itself (the game colours it for us)
+a player's name in their class's colour on nameplates and the target frame, also in a battleground, where the class is hidden from addons (the game colours the name itself)
 The other faction: colours
-the colour of the outline and the highlight on the other faction's bars: the faction's own (Alliance blue, Horde red), or the red of an enemy whichever faction it is
+the colour of the outline and the highlight on the other faction's bars: the faction colour (Alliance blue, Horde red), or enemy red for either faction
 Execute range on enemy bars
-an enemy low enough for your execute (the share of health the spell itself names: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
 Last phase on your target
-for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. Subtle effects and Reduce animations keep it still
+for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. With Subtle effects or Reduce animations on, it stays still
 Shields on health bars
 how much a shield on a unit will soak, as a silver-blue band from the far end of its health bar: on your frames, your target's, your party's and nameplates
 Names of incoming healers
-who else is healing a unit, by name on its health bar while the heal is on its way: on your frames, your target's, your party and raid; where the game keeps that to itself, no name is shown
+who else is healing a unit, by name on its health bar while the heal is on its way: on your frames, your target's, your party and raid; where the game hides the healer, no name is shown
 Pet happiness
 beside the pet bar, a thin band in the colour of your pet's mood: green happy, yellow content, red unhappy, with food beside it when it needs feeding. Nothing for a pet without a mood
 Vertical bars follow the camera
-the vertical bars keep their place beside your character as the camera zooms in and out (place them in Edit Mode at a distance you like)
+the vertical bars stay beside your character as the camera zooms in and out (place them in Edit Mode at a distance you like)
 Last names
 a player's full name on the unit frames and nameplates, last name included: Faith Ashborne
 Health on the target bar
@@ -151,11 +151,11 @@ plate
 %s: no spec of yours uses it
 deposited %d items
 took %d items out of the bank
-%d items stayed where they were: the game would not move them.
+%d items could not be moved.
 sold %d items for %s (/cchud sold lists them)
 Nothing to sell.
 Open the bank first.
-Nothing to take out: the bank holds none of what you carry.
+Nothing to take out. None of what you carry is in the bank.
 Materials
 Your bags are full.
 No materials in your bags to put away.
@@ -168,12 +168,12 @@ Close
 Quick Withdraw
 take out of the bank what you already carry some of (materials, potions, food), to top your bags up
 Quick Deposit
-put in the bank what it already holds some of, and what you marked for it
-crafting materials in or out of the bank: all of them, or one kind at a time (metal and stone, cloth, herbs...). With a controller: up and down choose, A takes it, B closes; holding R3 away from an item opens this too
+put in the bank the items you already keep some of there, and the items you marked for the bank
+crafting materials in or out of the bank: all of them, or one kind at a time (metal and stone, cloth, herbs...). With a controller: up and down to choose, A to take, B to close; hold R3 away from an item to open this too
 Open a vendor first.
 Smart sell
-sell what a vendor pays best for: junk, and what the auction house would not do better with (listed and confirmed first); what is worth more at the auction house or still needed by your professions stays
-Nothing to deposit: your bank holds none of what you carry, and nothing is marked for it.
+sell what a vendor pays best for: junk, and items that would not do better at the auction house (listed for you to confirm first). Items worth more at the auction house, or still needed for your professions, are kept
+Nothing to deposit. None of what you carry is in your bank, and nothing is marked for it.
 Nothing is marked for the bank. Point at an item and use Mark item.
 %d items, %s
 ...and %d more
@@ -202,20 +202,20 @@ Quick move works at a vendor (sell), a banker (deposit, withdraw), in a trade or
 Point at an item first.
 Quick move: sell, bank, trade or mail the item you point at
 Mark the item: junk / kept / bank / no mark
-Deposit: put in the bank what it already holds, and what you marked for it
+Deposit: bank the items you already keep there, and the items you marked for the bank
 Withdraw: take out of the bank what you already carry some of
 Smart sell: what a vendor pays best for, listed and confirmed first
 Nothing sold yet this session.
-A vendor's Buyback tab buys these back until you log out.
+Buy these back from a vendor's Buyback tab until you log out.
 Repaired for %s from the guild bank
 Not enough gold to repair everything (%s).
 Repaired for %s
 Upgrades: for which specs
 which of your specs an upgrade counts for, in tooltips, on the Market and in what is never sold: the talents you have on now, both of your talent groups, or any of your class's talent trees
-Deposit also puts away what the bank already holds
-a deposit moves every item your bank already has some of (materials, potions...), on top of the items you marked for the bank; never grey items, tools or items you marked as junk or kept
+Deposit also banks items you already keep there
+a deposit also moves every item you already keep some of in the bank (materials, potions...), as well as the items you marked for the bank; never grey items, tools, or items you marked as junk or kept
 Repair at vendors
-repair everything as soon as a vendor who repairs opens
+repair everything when you open a vendor who repairs
 Repair from the guild bank
 pay for repairs from the guild bank when your guild allows it, your own gold otherwise
 list what was sold for you this session, to buy something back
@@ -245,7 +245,7 @@ Take everything from the mailbox (press again to stop)
 Take everything from the mailbox
 a button beside the mailbox's Open All: takes the money and items from every letter, auction sales included, on every page; letters asking for payment on delivery are left alone
 Mail: subject from what you attach
-attaching items to a letter fills in its subject with what they are (Linen Cloth x20, or the first and how many more); a subject you typed yourself is left alone
+when you attach items to a letter, its subject is filled in with what they are (Linen Cloth x20, or the first and how many more); a subject you typed yourself is left alone
 take the money and items from every letter in the open mailbox (again to stop)
 Bag
 Bank
@@ -263,14 +263,14 @@ Bags sorted. 1 bag ignored.
 Bags sorted. %d bags ignored.
 Sort your bags (and the bank while it is open)
 Gold on this account: %s
-Hold R3 on an item to try it on, mark it, see its details or destroy it: the game's own bags have no button for these.
+Hold R3 on an item to try it on, mark it, see its details or destroy it. The game's bags have no buttons for these.
 All your characters: %s
 Item counts in tooltips
-an item's tooltip says how many you have in your bags and bank, and how many your other characters hold
+in an item's tooltip, how many you have in your bags and bank, and how many your other characters have
 R3 sorts while your bags are open
-while your bags or the bank are open, the right stick button sorts them (it does its usual job otherwise)
+while your bags or the bank are open, press the right stick button to sort them (otherwise it works as usual)
 R3 moves the item you point at (bank, vendor, trade, mailbox)
-while one of those is open, the right stick button moves the item you point at: into or out of the bank, sold, into the trade, or onto the letter. Pointing at nothing, it sorts
+while one of those is open, press the right stick button to move the item you point at: into or out of the bank, to the vendor, into the trade, or onto the letter. With nothing under the cursor, it sorts your bags
 sort your bags, and the bank while it is open
 list the gold on each of your characters, and the total
 mined
@@ -372,16 +372,16 @@ your best of its kind
 one of your characters uses it: %s
 collectors look for these at the auction house
 crafters buy these at the auction house
-kept: nothing says it's junk
+kept: not marked or known as junk
 could fetch %s at the auction house
 Sell at auction
 no price read yet
 Sell to a vendor
 a collectible: keep it if you want it
-nothing says you need it
+no known need for it
 no auction price yet: asked what its materials cost, with the house's cut on top
 no auction price yet: asked what its disenchanted materials sell for
-only yours are up: asked as yours ask, never under them
+only yours are up: priced the same as yours, never under them
 5% under the lowest, for a quick sale
 the market is unusually low today: priced near its usual, to wait for buyers
 just under the lowest: few are up, it should sell
@@ -399,11 +399,11 @@ what an item sells for at a vendor, each and for a full stack
 Auction prices in tooltips
 the lowest buyout you have seen for an item at the auction house, and how long ago
 Read the auction house when you visit
-the first visit in a while reads every price at once (the game allows it every 15 minutes); /cchud scan asks for it
+the first visit in a while reads every price at once (allowed once every 15 minutes); /cchud scan starts a read
 Best use of an item
-an item's tooltip says what to do with it: sell it at the auction house (and how much more that brings), sell it to a vendor, keep it, or keep it for a quest
+in an item's tooltip, what to do with it: sell it at the auction house (and how much more that brings), sell it to a vendor, keep it, or keep it for a quest
 Item advice: when unsure
-Keep: only grey items and what you mark as junk are advised for sale; everything else is kept, its prices shown. Sell: what nothing says to keep goes to the auction house where it pays, else to a vendor
+Keep: only grey items and items you mark as junk are advised for sale; everything else is kept, with its prices. Sell: items with no reason to keep them go to the auction house where that pays, or else to a vendor
 Crafting cost in tooltips
 for something your characters make: what its materials cost, and what it makes at the auction house after them and the house's cut
 Quick sales at the auction house
@@ -420,7 +420,7 @@ Fishing
 %s each
 Crafts: %s
 Keep what your professions still need
-an item that one of your characters' recipes still gives a skill point for (orange and yellow recipes, as the game shows them in the profession's window), that the profession's next steps use (the levelling guides' recipes, and those another of your characters knows, up to 75 points ahead), or that crafts something worth more at the auction house than the item itself, is kept, not sold, and its tooltip says why. A Cooking or First Aid material is also kept for a recipe not learned yet, with where to learn it, as are that recipe and the skill books. Recipes are read when a profession's window is open
+an item is kept, never sold, if one of your characters' recipes still gives a skill point for it (orange and yellow recipes, as the profession window colours them), if the profession's next steps use it (the levelling guides' recipes, and those another of your characters knows, up to 75 points ahead), or if it crafts something worth more at the auction house than the item itself; its tooltip gives the reason. A Cooking or First Aid material is also kept for a recipe not learned yet, with where to learn it, as are that recipe and the skill books. Open each profession's window once so its recipes are read
 %s, who walks the road in %s
 %s in %s
 Any %s trainer teaches it
@@ -465,7 +465,7 @@ Your rule
 Item details: everything about the item you point at
 show everything about the item you point at (or the one given): prices, who holds it, your mark
 That item has changed: point at it again.
-The game kept %s: destroy it from its own bags.
+%s could not be destroyed. Destroy it from the game's bags.
 Destroyed %s.
 Destroy
 This item begins a quest.
@@ -489,8 +489,8 @@ More
 Not in a fight.
 Item actions: try on, mark, details or destroy the item you point at
 Hold R3 on an item for its actions
-while your bags or the bank are open, holding the right stick button on an item asks what to do with it: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's own bags and item menu stay as they are
-ask what to do with the item you point at: try on, mark, details, destroy
+while your bags or the bank are open, hold the right stick button on an item for its actions: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's bags and item menu are unchanged
+open the actions for the item you point at: try on, mark, details, destroy
 no rule
 %s: favourite, kept and starred on its slot
 %s: kept, never sold
@@ -498,17 +498,17 @@ no rule
 %s: bank, deposited when you ask (never sold)
 %s: no mark
 Kind marks on your bag slots
-a small corner on each item in the game's own bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. A favourite of yours gets a gold star, and an item you set as always junk a coin, so you can tell at a glance what stays and what goes
+a small corner on each item in the game's bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. Your favourites get a gold star, and items you set as always junk a coin, so you can see at a glance what you keep and what you sell
 Upgrade arrows on your bag slots
 a small green arrow on gear in your bags that is clearly better than what you wear in its slot, for the spec you have on. Only gear you can put on now, of the armour you wear at your level; rings, trinkets and one-handers are weighed against the weaker of your two
-The game kept your Soul Shards: destroy them from its own bags.
-The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings.
+Your Soul Shards could not be destroyed. Destroy them from the game's bags.
+A Soul Shard can only be destroyed with a key press. Set a key for Destroy spare Soul Shards in the game's key bindings.
 Spare Soul Shards destroyed: %d
-Spare Soul Shards are kept: /cchud shards on destroys them.
+Spare Soul Shards are kept. Type /cchud shards on to destroy them.
 No Soul Shard is spare.
 Destroy spare Soul Shards
 Destroy spare Soul Shards (Warlock)
-Soul Shards over the number below are destroyed, and one whenever your soul bag is full so the next has room. Those in your other bags go first. Never in a fight. Nothing brings a destroyed shard back
+Soul Shards over the number below are destroyed, and one whenever your soul bag is full so the next has room. Those in your other bags go first. Never in a fight. A destroyed shard cannot be brought back
 Soul Shards to keep
 with more Soul Shards than this in your bags, those over it are destroyed
 Full
@@ -518,29 +518,29 @@ None
 Hit and cast effects
 Full: effects come in from a bar's edges and strike at its eight hit areas, wounds open below half and a quarter of a foe's health, bolts charge up and fire, and the main abilities each have their own look. Subtle: the same in fixed places, with fewer pieces and no shaking. Classic: the look from before. None: colour, status effects and icons only
 Cast bar animations
-a cast bar shows what is being cast: picks chip at it while mining, lightning runs along it for nature, a vine flowers for a heal, runes take shape for arcane, flames, ice and shades for fire, frost and shadow
+each cast bar is animated by what is being cast: picks chip at it while mining, lightning runs along it for nature, a vine flowers for a heal, runes take shape for arcane, flames, ice and shades for fire, frost and shadow
 show every cast bar animation once, on your cast bar
 show the main abilities' own cast animations once, on your cast bar
 Interrupted
 Likely:
-Your cast bar follows the game's Cast Bar, which is held to the player frame in this layout: select it here, untick Lock to Player Frame, then drag it. Ours goes with it.
-Your cast bar follows the game's Cast Bar: drag that one here and ours goes with it.
+Our cast bar sits where the game's Cast Bar is. In this layout that bar is locked to the player frame: select it here, untick Lock to Player Frame, then drag it. Our bar moves with it.
+Our cast bar sits where the game's Cast Bar is. Drag the game's bar here and ours moves with it.
 Cast wind-up
 your cast bar glows brighter as the cast fills and bursts when it lands
 Chain cast count
-when you cast one spell straight after another, a count of the chain shows under your cast bar, to the right of the cast time, with the damage you dealt during it in small numbers beside it; the spell's own effect plays behind the count, stronger as the chain grows; it ends when you stop, move or are interrupted
+when you cast one spell straight after another, a chain count appears under your cast bar, to the right of the cast time, with the damage you dealt during it in small numbers beside it; the spell's effect plays behind the count, stronger as the chain grows. The chain ends when you stop, move or are interrupted
 Effects that help your cast
-while you cast, up to three icons over the right end of your cast bar show the effects on you that make this cast faster, free or stronger, with how many are left (x3), so you see a proc being used without looking away to your buffs; only the ones the game lets an addon tell apart: it lights the spell up, the effect names the spell, or it is a well-known one
+while you cast, up to three icons over the right end of your cast bar show the effects on you that make this cast faster, free or stronger, with how many are left (x3), so you can see a proc being used without looking at your buffs. Only effects an addon can identify: the spell lights up, the effect names the spell, or it is a well-known one
 Fishing float
-while fishing, a float bobs on your cast bar and it shows what is likely to bite here
+while fishing, a float bobs on your cast bar, with what is likely to bite here
 Cast bar
-our cast bar in place of the game's. To move it, open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar: ours sits where that one is, with the controller and with mouse and keyboard
+our cast bar in place of the game's. To move it, open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar; ours goes where it is, with the controller and with mouse and keyboard
 Cast bar size
 how large your cast bar is drawn, with the fishing float and everything else that plays on it
 Cast bar beside the vertical bars
-with the vertical bars on, your cast runs on a slim upright bar on the right of your mana, with a small timer and no text, in place of the cast bar under you (fishing keeps its own)
+with the vertical bars on, your cast runs on a slim upright bar on the right of your mana, with a small timer and no text, in place of the cast bar under you (fishing still uses its own bar)
 Fishing front and centre
-while you fish, the cast bar moves to the middle of the screen and is drawn larger: the line, the float and what bites are the main event
+while you fish, the cast bar moves to the middle of the screen and is drawn larger, with the line, the float and what bites
 Target something first.
 %d effects listed and saved. Type /reload so the game writes them to disk.
 Your effects on the target
@@ -553,7 +553,7 @@ Debuffs on a friendly target
 on the right under a friend's bar: the debuffs you can dispel (edged in their kind's colour), boss mechanics and crowd control
 Combo points
 combo points as pips above the target's name
-list what the game says about your target's effects (for troubleshooting)
+list your target's effects as the game reports them (for troubleshooting)
 Showing every damage school once (the last one as a crit).
 Blows are drawn at Full and Subtle effects only.
 Showing every kind of blow once (the last one as a crit).
@@ -568,7 +568,7 @@ your hits make the bar they land on flash and shake: fire, frost, shadow and the
 show every damage school's hit effect once on your target and the nameplates
 show every kind of melee blow and shot once on your target and the nameplates
 Incoming heals in their school's colour
-the heal on its way to a unit shows the colour of the heal being cast at it: holy gold, nature green
+an incoming heal on a unit's bar is drawn in the colour of the heal: holy gold, nature green
 Heals over time grow on the bar
 roots and branches (nature) or golden threads (holy) grow over the bar of your target, focus or you while a heal over time lasts, and wither when it ends
 Shields show as a ward
@@ -583,7 +583,7 @@ White
 Class colour
 By target
 Aiming dot
-the reticle in the middle of the screen: the game's own, or a dot, ring, ring and dot, crosshair or chevron of the HUD's in its place (the swing timer and the game's action icons stay as they are)
+the reticle in the middle of the screen: the game's, or our dot, ring, ring and dot, crosshair or chevron in its place (the swing timer and the game's action icons are unchanged)
 Aiming dot: colour
 white, your class colour, or the colour of your target: red for an enemy, yellow for a neutral one, green for a friend (white with no target)
 Aiming dot: size
@@ -593,9 +593,9 @@ how solid the HUD's aiming dot is
 The game's vibration is off (or this controller cannot rumble).
 Playing every vibration pattern once.
 Vibration strength
-how strong our patterns are, on top of the game's own vibration setting
+how strong our patterns are, scaled by the game's vibration setting
 Controller vibration
-the controller rumbles for the moments worth feeling (the game's own vibration strength comes first)
+the controller rumbles for the moments worth feeling (scaled by the game's vibration strength)
 Rumble: hits you take
 a thud when you are hit, heavier for a big hit or a crit
 Rumble: your crits
@@ -614,8 +614,8 @@ Rumble: casts build up
 while you cast a spell with a cast time, the rumble builds with the cast bar and snaps when it lands
 Rumble: level up and death
 a swell when you level up, a long low rumble when you die
-Light bar shows your health
-a controller with a light bar (DualSense) shows your health in it: green to red, pulsing when low in a fight
+Health on the light bar
+your health on the light bar of a controller that has one (DualSense): green to red, pulsing when low in a fight
 play every vibration pattern once
 new!
 best!
@@ -625,7 +625,7 @@ Buffs received
 Catches and camp buffs across the screen
 the fish you land, and the buffs a camp or a shrine gives you, are announced across the upper middle of the screen: a catch washes in like a wave, buffs sweep in with embers
 Reduce animations
-nothing on the screen shakes, sweeps, flies or bursts: cast bar animations, hit effects, nameplate motion, big moments and the readouts of catches and buffs are calm or still. The game's own settings for screen shake and unexpected camera movement count too
+nothing on the screen shakes, sweeps, flies or bursts: cast bar animations, hit effects, nameplate motion, big moments and the readouts of catches and buffs are calm or still. The game's settings for screen shake and unexpected camera movement also turn these off
 show what the readouts of a catch and of buffs look like
 Resurrection in %d s
 Talk to the spirit healer to be resurrected with the next wave
@@ -634,26 +634,26 @@ Your pet is getting hungry
 Your pet is getting hungry.
 Your pet is hungry: feed it.
 Pet hunger alert
-when your pet is content or unhappy (hungry): a piece of food near the top of the screen, small and pulsing while you play, softer with a line of words while the screen rests; once in chat and a sound when it is unhappy. Nothing for a happy pet
+when your pet is content or unhappy (hungry): a piece of food near the top of the screen, small and pulsing while you play, softer with a line of text while the screen is faded; once in chat and a sound when it is unhappy. Nothing for a happy pet
 %s sells bullets
 %s sells arrows
 You have %d left
 You have none left
 about %d yards away
 Low on ammunition near a seller (Hunter)
-with few arrows or bullets left, coming near a merchant who sells them says so near the top of the screen: who, how far and how many you have. You teach it as you play: a merchant is known once you have opened them, or by the line under their name (Bowyer, Gunsmith). Never in a fight
+when you are low on arrows or bullets and come near a merchant who sells them, a note near the top of the screen gives who, how far and how many you have. Merchants are learned as you play: once you have opened one, or from the line under their name (Bowyer, Gunsmith). Never in a fight
 Low on ammunition below
 how many arrows or bullets count as few: with fewer than this in your bags, a merchant near you who sells them is pointed out
-Asked the HUDs that can hear you to answer: %s.
+Asked the HUDs in reach to reply: %s.
 nobody to ask
 Talk to other players' HUDs
-your HUD and theirs pass quiet messages for games and quest news (never seen in chat); off, nothing is sent or read
-the quiet messages between HUDs: what was sent and heard, and a test with another player
+your HUD and other players' HUDs exchange hidden messages for games and quest news (never seen in chat). Off: nothing is sent or read
+the hidden messages between HUDs: what was sent and received, and a test with another player
 Show yourself to your guild on the map
 on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off
 %s has an update available!
 Say when an update is available
-the game gives addons no internet, so your HUD learns of a newer version only from other players' HUDs in your group or guild; when it does, one line in chat says so, then once at each login until you update
+addons have no internet access, so you hear of a newer version only from other players' HUDs in your group or guild. When one does, you get one line in chat, then one at each login until you update
 done
 %s completed
 Finishing up %s.
@@ -662,7 +662,7 @@ a quest of yours
 ready to hand in
 [%d] %s in %s
 above your level
-wants a group
+needs a group
 low level
 Your quest log is empty.
 Recommended next:
@@ -678,18 +678,18 @@ keep the quest list in order of distance, the nearest quest at the top
 Quest list: recommended order
 keep the quest list in a recommended order: ready to hand in first, then what you can do on your own nearest first, then quests above your level, group quests while you are alone, and grey quests last
 Focus the nearest quest
-the quest the game points you to is always the nearest one in your list, as you travel; one you focus yourself is left alone for ten minutes
+as you travel, the quest marked for you is always the nearest one in your list; a quest you focus yourself stays focused for ten minutes
 Quest list: short objectives
-objectives in the quest list say only what is needed, with an icon for the kind in front: a skull and 0/1 Captain Dreadrise, not 0/1 Captain Dreadrise slain
+short objectives in the quest list, with an icon for the kind in front: a skull and 0/1 Captain Dreadrise in place of 0/1 Captain Dreadrise slain
 Quest progress in chat
-a short line in chat as a quest moves on: Bloody Bone Necklaces: 4/25, an objective done, a quest ready to hand in
+a short line in chat as a quest progresses: Bloody Bone Necklaces: 4/25, an objective done, a quest ready to hand in
 Quest progress to your party
 in a party (not a raid) a quest ready to hand in goes to party chat, marked CCHUD, and Finishing up when the others are done before you; the steps stay in your own chat
 Party: every step, not only the finished quest
 every step of your quests goes to party chat (Bloody Bone Necklaces: 4/25), not only a quest ready to hand in
 Keep what your quests need
 an item a quest in your log still asks for, or one that starts a quest you can still do, is marked Quest: never sold or put up for auction for you
-say a recommended order for your quests: hand in what is ready, then the nearest you can do alone, then the rest
+list a recommended order for your quests: hand in what is ready, then the nearest you can do alone, then the rest
 Party member
 Whole party
 Show which quests your party shares
@@ -699,27 +699,27 @@ This game has no gamepad bars here. Click the quest item, or set a key for it in
 No room for another macro, so the quest item has no button on your bar.
 Your bars can't be changed in a fight. Try again after it.
 Put down what you're holding first.
-The game would not put the Quest Item on your bar.
+The Quest Item could not be put on your bar.
 The quest item is on your bar, page %d: %s.
 The quest item is already on your bar, page %d: %s.
 Right-click: the next quest item
-Quest item: %s uses %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too.
+Quest item: press %s to use %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too.
 Quest item: click %s above your bars to use it, on your target when it needs one. Or set a key for it in the game's key bindings.
 To switch between them: right-click it, or set a key for Next quest item in the game's key bindings.
-Your quest items are for other places: each shows where its quest is, or when your target is what its quest names.
-The quest item switches after the fight: the game doesn't let a button change during one.
+Your quest items are for other places. Each one appears where its quest is, or when your target is the one its quest names.
+The quest item switches after the fight. Buttons can't change during a fight.
 No quest item in your bags right now.
 Quest item now: %s (%s).
 Next quest item
 Use the quest item shown above your bars
 Quest item button
-the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it, while you are where that quest is or your target is what it names; with several, the quest you focus or the one that names your target comes first
+the item a quest asks you to use (on boars, say) appears above your bars with the button that uses it, while you are in the quest's area or your target is the one it names; with several, the quest you focus or the one naming your target comes first
 Quest item on your gamepad bar
 once on each character, a Quest Item macro goes into the first empty place of your gamepad bars, so the item works with a press, in a fight too; nothing is moved or written over, and if you take it off it stays off (/cchud questitem bar puts it back)
 the quest item shown above your bars: switch to the next, or put its button on your gamepad bar
 Not in combat.
 This client has no gamepad bars.
-This client does not let addons change it; use Edit Mode.
+Addons can't change this on this client; use Edit Mode.
 gamepad bars: %s
 compact
 full
@@ -730,9 +730,9 @@ size of the gamepad bars while slim bars are on, in percent
 the game's gamepad bars in compact or full mode (the same as its Edit Mode setting)
 Fade out of combat
 /cchud fade <part> on | off sets one; all for the whole fade.
-the gamepad bars, minimap, quest list, damage meter and experience bar rest together out of combat, and come back for a fight, a pulled trigger or an enemy target
+the gamepad bars, minimap, quest list, damage meter and experience bar fade out together out of combat, and come back when a fight starts, you pull a trigger or you target an enemy
 The screen at rest
-how visible the resting parts of the screen stay out of combat (0 hides them)
+how visible the faded parts of the screen stay out of combat (0 hides them)
 Fades: gamepad bars
 Fades: minimap
 Fades: quest list
@@ -744,33 +744,33 @@ whether this part of the screen fades with the rest out of combat (off: it alway
 the screen's fade out of combat: what fades (minimap, quest list and the rest), each on or off
 Saved: type /reload so the game writes it to disk.
 Stance and pet buttons above the bars
-the stance and pet command buttons sit where the green and red targeting icons were, so their wheel opens fully on screen; those icons are hidden
+the stance and pet command buttons move to where the green and red targeting icons were, so their wheel opens fully on screen; those icons are hidden
 Stance and pet wheels in front and on screen
-the wheels that open with the shoulder and trigger buttons are drawn in front of the bar's buttons and kept inside the screen, in a fight too, so every choice can be seen; they stay the game's own
+the wheels that open with the shoulder and trigger buttons are drawn in front of the bar's buttons and kept inside the screen, in a fight too, so you can see every choice; they are still the game's wheels
 list where the gamepad bars' parts sit and what rests (for troubleshooting)
 Off
 Left trigger
 Right trigger
 Both triggers
-%s now has %d of its abilities on the game's own stance bar, which takes the place of one of your trigger bars while you are in that form. Rearrange them as you like.
-A form's own actions take the place of
-which cluster of your gamepad bar a form's or stance's own actions stand in for while you are in it (bear, cat, defensive stance...); this is the game's own Stance Bar setting, so the game does the switching, in a fight too
-Fill a form's own bar with its abilities
-the first time you shift into a form or stance, out of combat, the empty buttons of its own bar are filled with that form's abilities from your spellbook, so the form is ready to fight with; what is on it already stays, and what you take off afterwards stays off
-This spec starts with the gamepad bar you have now. From here on each spec keeps its own: rearrange this one and the other stays as it was.
+%s now has %d of its abilities on the game's Stance Bar, which replaces one of your trigger bars while you are in that form. Rearrange them as you like.
+Form actions replace
+which cluster of your gamepad bar a form's or stance's actions replace while you are in it (bear, cat, defensive stance...). This is the game's Stance Bar setting, so the switch also works in a fight
+Fill a form's bar with its abilities
+the first time you shift into a form or stance, out of combat, the empty buttons of its bar are filled with that form's abilities from your spellbook, so the form is ready to fight with; what is on it already stays, and what you take off afterwards stays off
+This spec starts with the gamepad bar you have now. From now on each spec has its own bar: if you rearrange this one, the other is unchanged.
 Your gamepad bar is back as you left it in this spec.
 Each spec its own gamepad bar
-the game keeps one gamepad bar for both of your specs; with this, the whole bar (all three sets and each form's own actions) is remembered for each spec and put back when you switch, so you never rearrange it by hand
+the game has one gamepad bar for both of your specs. With this on, the whole bar (all three sets and each form's actions) is saved for each spec and restored when you switch, so you never rearrange it by hand
 Auto
 Generic
-the game's own
+game default
 Button icons: %s.
-No controller is in use right now, or the game has no icon styles: it is set when one is.
-The game did not take the button icons.
-The controller does not say what it is: the icons stay as the game has them.
-the icons the game shows for your controller's buttons: auto (by the controller in use), xbox, playstation, switch, steam, generic (numbers), or game to leave them as the game has them
+No controller is in use right now, or the game has no icon styles. The icons are set once a controller is in use.
+The button icons could not be set.
+The controller's type is unknown, so the icons are unchanged.
+the icons for your controller's buttons: auto (by the controller in use), xbox, playstation, switch, steam, generic (numbers), or game to keep the game's icons
 Cooldown rows clear of the gamepad bars
-the game's cooldown rows sit under the target instead of on top of the gamepad buttons, a little smaller (only on the game's built-in layouts: on a layout of your own they stay where you put them)
+the game's cooldown rows move under the target, off the gamepad buttons, a little smaller (only on the game's built-in layouts; on a layout of your own they stay where you put them)
 Chat fades when quiet
 chat text fades out after a few seconds without new messages
 Seconds before chat fades
@@ -778,13 +778,13 @@ how long chat text stays before it fades
 Coordinates on the map
 your coordinates under the world map
 Reload button by the game menu
-while the game's menu (Escape) is open, a Reload UI button of the HUD's own sits under it; the menu itself is left as it is
+while the game menu (Escape) is open, a Reload UI button appears under it; the menu itself is unchanged
 Hide the game's red error messages
-Spell is not ready yet, Not enough mana and the like in the middle of the screen are kept out of sight
+Spell is not ready yet, Not enough mana and the like are hidden from the middle of the screen
 Hide the not-ready-yet errors
-Spell is not ready yet, Ability is not ready yet and Item is not ready yet stay out of the middle of the screen; the game's other red messages still show
+Spell is not ready yet, Ability is not ready yet and Item is not ready yet are hidden from the middle of the screen; other red messages still appear
 Hide the nothing-to-focus message
-pressing Select with no window open only tells you there is nothing to move to; that line stays out of the middle of the screen
+the message you get when you press Select with no window open (there is nothing to move to) is hidden from the middle of the screen
 Hidden
 Game's own
 One line
@@ -795,19 +795,19 @@ left %s
 %d messages hidden as spam since you logged in.
 %d of them were repeated guild recruitment.
 Channel change notices
-the Changed, Joined and Left Channel lines the game writes as you travel: the game's own, gathered into one line (click a channel in it to talk there) or hidden. Warnings about a channel, such as a wrong password or a ban, always show
+the Changed, Joined and Left Channel lines in chat as you travel: as the game writes them, gathered into one line (click a channel in it to talk there), or hidden. Warnings about a channel, such as a wrong password or a ban, always appear
 Chat text size
-the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's own size (the game's own setting is left as it is)
+the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's size (the game's setting is unchanged)
 Hide gold sellers and repeated adverts
 messages selling gold or services with a web address, and the same message repeated by one player, are hidden (never from your group, guild or friends)
 Chat ads
-guild recruitment and selling, buying and service ads in public channels. Show all leaves them be. Show once lets each through the first time, then hides it until you log in anew or reload; an ad nearly word for word counts as the same one. Hide all stops them before they reach the chat. Looking for a group is not an ad, and your group, guild and friends are never hidden
+guild recruitment and selling, buying and service ads in public channels. Show all: every ad appears. Show once: each ad appears the first time, then is hidden until you log in again or reload; an ad repeated nearly word for word counts as the same one. Hide all: no ads in chat. Looking for a group is not an ad, and your group, guild and friends are never hidden
 list the chat messages hidden as spam lately
 Web link
 Someone in chat wrote this: open it only if you trust them.
 Ctrl+C copies it. Paste it into your web browser.
 Clickable web links
-web addresses in chat become links: click one to get it in a small box, ready to copy (Ctrl+C). It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off
+web addresses in chat become links: click one to see it in a small box, ready to copy (Ctrl+C). This changes the game's chat lines, so if you get warnings about addon errors in a battleground or instance, turn it off
 A flight is a good moment for it.
 You have played for %s.
 Time for a sip of water
@@ -816,10 +816,10 @@ now and then while you play, a gentle reminder to have a sip of water (never in 
 Water reminder every (minutes)
 how many minutes of play between reminders to drink water
 Water reminder as a flight begins
-a flight is a natural break: the reminder to drink water comes as one begins, unless the last was not long ago
+the reminder to drink water comes as a flight begins, a natural break, unless the last one was recent
 show the reminder to drink water
 Restyle the game's own frames
-tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the action bars of the mouse and keyboard UI keep the game's)
+tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the action bars of the mouse and keyboard UI keep the game's look)
 Experience bar size
 the size of the experience and reputation bars while they are restyled, in percent
 Tooltips
@@ -837,16 +837,16 @@ the experience and reputation bars a little smaller, in their own colours
 Chat
 chat tab names outlined and the box you type in as dark glass
 Damage meter
-the game's damage meter in the HUD's look: its bars, slanted on a dark back, and outlined text; it keeps all it does
-Looking at your bags and bank for %d seconds: open them, point at items, open the game's own item menu. Then type /reload.
+the game's damage meter in the HUD's look: slanted bars on a dark back, and outlined text; it works as before
+Looking at your bags and bank for %d seconds: open them, point at items, open the game's item menu. Then type /reload.
 Done looking: %d windows, %d button lines, %d menus. Type /reload so the game writes it to disk.
-look at the game's own bags, bank and item menus for a while, for troubleshooting
+record the game's bags, bank and item menus for a while, for troubleshooting
 check: %d of %d passed
 The game has not stood still since you logged in.
 Moments the game stood still, and the HUD's part in each:
 The HUD's slowest moments:
 Debug reports
-gather the troubleshooting reports by themselves: when you log in, and again when you reload or log out (they are kept in the saved settings)
+gather the troubleshooting reports automatically: when you log in, and again when you reload or log out (they are kept in the saved settings)
 the moments the game stood still since you logged in, and how much of each was the HUD's own work
 what the game keeps secret about your target's class, and which ways can still show it (run once, on an enemy player in a battleground)
 HUD preset: %s, to match the camera
@@ -858,12 +858,12 @@ Sized for a TV: bigger text on the HUD and in chat.
 Sized for a monitor: text at its plain size.
 Our frames are back where they start. Choose the game's %s layout in Edit Mode (Game Menu > Edit Mode > Layout).
 Presets set the camera distance
-a preset also brings the camera to the distance its layout was made for, once (zoom freely afterwards)
+a preset also sets the camera to the distance its layout was made for, once (zoom freely afterwards)
 Action
 a third-person view: slim vertical bars beside your character, every effect on; out of combat things fade
 our frames where WoW has always had them, calmer effects, the game's gamepad bars as they are
 Minimal
-only what you need: friendly NPCs show their plate (with what they do) only while you point at them, aim at them or target them; names without titles; out of combat your bars rest as a faint hint (low health always shows)
+only what you need: friendly NPCs' plates (with what they do) appear only while you point at them, aim at them or target them; names without titles; out of combat your bars fade to a faint hint (low health always shows)
 Open world
 a clean screen for exploring: slim bars beside you that rest faded, plates without power bars, chat that fades
 Adventure
@@ -881,23 +881,23 @@ after first-person RPGs: the camera close, your bars low in the middle, the targ
 Raid
 WoW's own placement with everything a group needs: party and raid frames, health percents and levels on plates
 Follow ControllerCam's presets
-choosing a camera preset in ControllerCam for everywhere also chooses the matching HUD preset (the camera keeps its own distance)
+choosing a camera preset in ControllerCam for everywhere also chooses the matching HUD preset (the camera's distance comes from the camera preset)
 Modern
 set the whole HUD to a preset: action, classic, minimal, openworld, adventure, soulslike, shooter, crossbar, arpg, compass, raid
 the target frame and nameplates compact or full, both at once
 the target frame compact or full
 size the text for a TV across the room, or for a monitor at arm's length
-put our frames back where they start, for the game's own Modern or Classic layout
+put our frames back where they start, for the game's Modern or Classic layout
 Your whole setup (HUD, camera and the game's layout): copy this line (Ctrl+C) to keep or share it.
 Paste a line of HUD settings (Ctrl+V) and accept.
 That line is damaged: copy it again, completely.
 That line was made by a newer version: update the addon.
 That is not a line of HUD settings.
 Settings imported: %d taken, %d left out.
-The camera setup came along.
-The camera setup was left as it is.
+The camera setup was imported too.
+The camera setup is unchanged.
 The game's layout is now '%s'.
-The game's layout was left as it is.
+The game's layout is unchanged.
 your settings as one line of text, to keep or share
 take settings from a line of text made by /cchud export
 %s is kept in sight now.
@@ -923,7 +923,7 @@ Export list
 Copy this line (Ctrl+C) to keep or share the list.
 the list for your class as one line of text, to keep or share
 Import list
-takes a list made with Export list: it replaces the list of the class it was made for
+import a list made with Export list; it replaces the list for the class it was made for
 Paste a list line into the box, then press Import list.
 Remove
 On you now, press one to keep it in sight:
@@ -931,7 +931,7 @@ Kept in sight for %s
 Bring back
 (yours)
 Added by you. Reset to class defaults removes it.
-Out of a fight, the buffs on you show here to add with a press.
+Out of a fight, the buffs on you appear here; press one to add it.
 Your next spell costs no mana: make it Starfire, or another costly one.
 Your next spell casts faster: a good moment for Starfire.
 Wrath hits harder for a while: cast Wrath.
@@ -962,22 +962,22 @@ Execute can be used whatever the target's health.
 Your next Slam is instant.
 Shield Slam is ready and costs no rage.
 Overpower can be used.
-keep a buff in sight: it calls out in gold while it is up (without a name: the list)
+keep a buff in sight: it appears in gold while it is up (without a name: the list)
 stop keeping a buff in sight
 The HUD is on, with a controller and with mouse and keyboard. Its options: Options > AddOns > ControllerCam > HUD, or /cchud.
-Camera only: the HUD rests and the game's interface is as it was. /cchud on switches it on.
-The game has no room for another layout of yours, so '%s' was not added. Your layouts are kept: delete one in Edit Mode, then /cchud setup.
-'%s' was added too, for the Gamepad UI. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with the controller.
-'%s' was added too, for mouse and keyboard. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with mouse and keyboard.
-With this interface the game uses its own layout. '%s' is in the list here: Game Menu > Edit Mode > Layout. The game remembers one layout for the controller and one for mouse and keyboard.
-Set up the screen for the controller too? This adds a layout named CCHUD to the game's Edit Mode, for you to choose there: it puts the cooldown rows under the target, clear of the gamepad buttons. Your own layouts are kept (/cchud setup offers this again).
+Camera only: the HUD is off and the game's interface is unchanged. Type /cchud on to turn it on.
+You have no room for another layout, so '%s' was not added. Your layouts are kept. Delete one in Edit Mode, then type /cchud setup.
+'%s' was added too, for the Gamepad UI. The game has a layout for each interface and switches between them automatically. Choose it once in Edit Mode while you play with the controller.
+'%s' was added too, for mouse and keyboard. The game has a layout for each interface and switches between them automatically. Choose it once in Edit Mode while you play with mouse and keyboard.
+With this interface the game uses its own layout. '%s' is in the list at Game Menu > Edit Mode > Layout. The game saves one layout for the controller and one for mouse and keyboard.
+Set up the screen for the controller too? This adds a layout named CCHUD to the game's Edit Mode for you to choose there, with the cooldown rows under the target, clear of the gamepad buttons. Your own layouts are kept (type /cchud setup to see this again).
 Set it up
 Not now
-Set up the screen for the HUD with mouse and keyboard too? This adds a layout named CCHUD (Mouse/Keyboard) to the game's Edit Mode, for you to choose there: the game's Modern layout with the cooldown rows under the target. Your own layouts are kept (/cchud setup offers this again).
+Set up the screen for the HUD with mouse and keyboard too? This adds a layout named CCHUD (Mouse/Keyboard) to the game's Edit Mode for you to choose there: the game's Modern layout with the cooldown rows under the target. Your own layouts are kept (type /cchud setup to see this again).
 ControllerCam comes with a controller interface, the HUD: its own unit frames, nameplates, cast bar and more while the Gamepad UI is in use. Do you want it, or the camera alone?
 Camera + HUD
 Camera only
-This client does not let addons change the layout.
+Addons can't change the layout on this client.
 ask again: the camera with the HUD, or the camera alone
 offer the screen layout made for the HUD again (the game's Edit Mode)
 Shown while the Gamepad UI is in use. Drag our frames in the game's Edit Mode.
@@ -986,7 +986,7 @@ Sized for
 TV
 Monitor
 Button icons
-the icons the game shows for your controller's buttons: found by itself for the controller in use, or the kind you choose
+the icons for your controller's buttons: detected from the controller in use, or the kind you choose
 Font
 Reset the game's layout
 Try it out
@@ -1004,10 +1004,10 @@ Its settings show here when it is on.
 HUD
 The options panel is not available in this client.
 Enabled
-the whole HUD; off brings the game's own frames back
+the whole HUD. Off: the game's frames return
 Also in the mouse & keyboard UI
-with mouse and keyboard the HUD's frames, nameplates, alerts and windows are the same as with a controller; only the action bars are the game's own there. Off: the HUD steps aside while the Gamepad UI is off
-Put the game's frames aside
+with mouse and keyboard, the HUD's frames, nameplates, alerts and windows are the same as with a controller; only the action bars are the game's. Off: the HUD is hidden while the Gamepad UI is off
+Hide the game's frames
 hide the game's player, target and focus frames while ours are shown
 Chat window at the top left
 move the chat window to the top left while the HUD runs
@@ -1032,7 +1032,7 @@ size of the text on our frames
 Frame size
 size of our unit frames
 Your bars in a fight
-how visible your bars, pet and focus are in a fight until something calls for attention
+how visible your bars, pet and focus are in a fight until something needs your attention
 Full when health is below
 your bars come back in full when your health drops below this
 Full when mana is below
@@ -1040,7 +1040,7 @@ your bars come back in full when your mana drops below this
 Player bar when idle
 how visible the player bar stays at full health or out of combat (0 hides it)
 Vendor and bank help
-the vendor's Sell junk button asks what to sell; quick move at vendor and bank
+press Sell junk at a vendor to choose what to sell; quick move at vendor and bank
 Show advanced options
 every setting, not only the main switches
 Player frame
@@ -1052,20 +1052,20 @@ a small pet bar under the player bar, or beside the vertical bars
 Focus frame
 our focus frame
 slim upright health and power bars beside your character, for a third-person view (in place of the player bar)
-Sell junk when a vendor opens
-sell junk by your rules as soon as a vendor opens
+Sell junk when you open a vendor
+sell junk by your rules when you open a vendor
 White weapons and armor are junk
 count white weapons and armor as junk (never tools, fishing poles, gear with a use, or anything that could be an upgrade; always asked first)
-Deposit when the bank opens
-items marked for the bank, and what the bank already holds (when that is on), go in by themselves
-the game's option; our small frame follows it
+Deposit when you open the bank
+items marked for the bank, and items you already keep there (when that is on), are deposited automatically
+the game's option; our small frame is shown when it is on
 Cooldown Manager
 the game's Cooldown Manager
 Personal Resource Display
 your health and power under your character
 The game's swing timer bars
-the game's own swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer reads them, so it needs them on, and fades them out of sight while its own bars show
-Bank takes reagents by itself
+the game's swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer is based on them, so keep them on; they are faded out while the HUD's bars are shown
+Reagents go to the bank automatically
 the game's option for the bank
 Tooltip when a buff starts
 the game's option: a buff's tooltip pops up for a moment when it is applied (Gamepad UI)
@@ -1128,27 +1128,27 @@ Item advice
 Appearances
 Professions
 %s  |  Gamepad UI: %s  |  running: %s
-player %s, target %s, pet %s, focus %s  |  game frames put aside: %s  |  chat moved: %s
+player %s, target %s, pet %s, focus %s  |  game frames hidden: %s  |  chat moved: %s
 native options: target of target %s, Cooldown Manager %s, personal resource %s
 text size %d%%  |  text shade: %s
 vendor and bank help: %s  |  auto-sell: %s  |  white gear is junk: %s
 idle visibility %d%%  |  scale %d%%  |  class colours: %s
 A minimal action-game HUD for the Gamepad UI.
 enabled
-disabled: the game's own frames are back
+disabled: the game's frames are back
 use in the mouse & keyboard UI too: %s
-game frames put aside: %s
+game frames hidden: %s
 chat moved to the top left: %s
 class colours: %s
 This client does not have that option.
-%s: %s (the game's own option)
-The game did not accept that right now.
+%s: %s (the game's option)
+That could not be changed right now.
 vendor and bank help: %s
 auto-sell: %s
 white gear is junk: %s
 Vendor help is off.
 usage: /cchud sell [junk | recommended | white | green | blue]
-deposit marked items when the bank opens: %s
+deposit marked items when you open the bank: %s
 usage: /cchud junk <item> (shift-click the item into the chat line)
 item %d: junk, sold with the rest
 item %d: kept, never sold
@@ -1172,32 +1172,32 @@ Error list cleared.
 No errors recorded.
 %d errors recorded (newest last). /cchud errors clear empties the list.
 show status
-turn the HUD on or off (off brings the game's own frames back)
+turn the HUD on or off (off: the game's frames return)
 also use the HUD in the mouse & keyboard UI
-use our frame for it, or the game's own
+use our frame for it, or the game's
 slim upright health and power bars beside your character
-target of target (the game's own option, also in its menus)
-the game's Cooldown Manager (the game's own option)
-your health and power under your character (the game's own option)
-the tooltip that pops up when a buff starts (the game's own option)
-keep the game's own player and target frames visible (on) or put them aside (off)
+target of target (the game's option, also in its menus)
+the game's Cooldown Manager (the game's option)
+your health and power under your character (the game's option)
+the tooltip that pops up when a buff starts (the game's option)
+keep the game's player and target frames visible (on) or hide them (off)
 at a vendor: choose what to sell (also: sell junk, sell recommended, sell white | green | blue)
 count white weapons and armor as junk
 mark an item: always sold, never sold, or for the bank (shift-click it into the chat line)
-at the bank: deposit what the bank already holds, and every item marked for it
+at the bank: deposit the items you already keep there, and every item marked for the bank
 at the bank: take out what you already carry some of
-deposit as soon as the bank opens
-the bank takes reagents by itself (the game's own option)
+deposit as soon as you open the bank
+reagents go to the bank automatically (the game's option)
 text size, in percent (150 reads well on a TV)
 how visible the player bar stays when nothing is happening (0 hides it)
 size of the frames, in percent
-drag the frames to where you want them (the game's Edit Mode does this too)
+drag the frames to where you want them (you can also do this in the game's Edit Mode)
 put the frames back where they started
 play a short made-up fight, to see how the frames react (again to stop)
 compare what is on screen with the settings (check all lists every row)
 save a description of this client's Gamepad UI (for troubleshooting)
 show this list
-the last errors the HUD met, also after a reload (to report them)
+the last errors in the HUD, kept after a reload too (to report them)
 All
 Armour
 Weapons
@@ -1213,7 +1213,7 @@ Reagents
 Other
 Nothing here.
 Empty slots
-Sold %s: the vendor can sell it back to you.
+Sold %s. You can buy it back from the vendor.
 Armour can't be changed in a fight.
 Keyring
 Backpack
@@ -1252,7 +1252,7 @@ kept
 for the bank
 no mark
 No empty slot.
-The game would not put %s on your bar.
+%s could not be put on your bar.
 %s is on your bar, page %d: %s.
 %s is on your cursor: put it on a button of your gamepad bar.
 Buy a bank bag slot for %s?
@@ -1270,7 +1270,7 @@ Buy a bank bag slot (%s)
 Sell advised items
 Let go to destroy
 Bag window: order
-Smart: what you use first (consumables, items with a use), then the rest by kind, junk last and faded. By type: in sections under their own headings. As in your bags: the game's own order
+Smart: what you use first (consumables, items with a use), then the rest by kind, junk last and faded. By type: in sections under their own headings. As in your bags: the game's order
 Grand Master
 Master
 Artisan
@@ -1300,7 +1300,7 @@ Night
 With %s
 Camp benefits in %d:%02d
 The campfire scene is off.
-The campfire scene waits until you are out of combat.
+The campfire scene plays once you are out of combat.
 play the campfire scene now
 Royal flush
 Straight flush to %s
@@ -1313,7 +1313,7 @@ Two pair: %s and %s
 Pair: %s
 High card: %s
 Your turn at the Five Card Squabble table.
-The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them.
+The cards of hand %d do not match the table's sealed numbers. The dealer's HUD changed them.
 %s opened a Five Card Squabble table for your party. Open Five Card Squabble (/cchud squabble) to sit down.
 Play against one NPC player
 Play against %d NPC players
@@ -1346,15 +1346,15 @@ Your turn
 Your turn: %d to match, %d s
 Your turn: %d s
 %s to act, %d s
-Squabble over five shared cards against NPC players, for tokens. Left and right choose how many sit with you. Join a party to play with your friends.
-No table is open in your party. A opens one: your party is told, and each player sits down with a press.
-%s's table: %s. A sits you down.
-Everyone sitting down plays. A deals the first hand.
+Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party to play with your friends.
+No table is open in your party. Press A to open one; your party is told, and each player sits down with a press.
+%s's table: %s. Press A to sit down.
+Everyone sitting down plays. Press A to deal the first hand.
 Waiting for your party to sit down.
 Waiting for %s to deal.
 Shuffling with every seat's sealed number.
 %s has every token.
-You are out of tokens. A starts a new game, with %d tokens each.
+You are out of tokens. Press A to start a new game, with %d tokens each.
 hand %d
 Against NPC players, opening tosses %d and %d%s
 %s's table, opening tosses %d and %d%s
@@ -1398,12 +1398,12 @@ Take a lesson
 The goblin busts. You win %d.
 You win %d.
 You lose %d.
-Even: your toss-ins come back.
+Even: you get your toss-ins back.
 A natural of one faction! You win %d and the Lucky Coin.
 A natural! You win %d.
 A natural of one faction pays 2 to 1! You win %d.
 Kodo's Charge! Five cards: you win %d.
-A tie: your toss-in comes back.
+A tie: you get your toss-in back.
 Over 21: you lose %d.
 The goblin has a natural. You lose %d.
 The goblin wins. You lose %d.
@@ -1411,7 +1411,7 @@ The goblin could not pay it all.
 The Lucky Coin took a card back.
 Kodo's Charge
 You: %d
-Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a natural of one faction earns it, and it takes back your next bust.
+Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: earn it with a natural of one faction; it takes back your next bust.
 You emptied the goblin's purse! The match is yours.
 The goblin's purse is empty, but %s holds more tokens than you: the match is theirs.
 You are out of tokens: the goblin wins the match.
@@ -1432,12 +1432,12 @@ Loses
 Bust
 %s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.
 Your turn at the Goblin's Twenty-Two table.
-The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them.
+The cards of sack %d do not match the table's sealed numbers. The dealer's HUD changed them.
 Sitting down…
 %s plays their hand.
 You are out of tokens: you watch the rest of this match.
 Your toss-in is down. Waiting for the others.
-Set your toss-in with the d-pad, then A puts it down.
+Set your toss-in with the d-pad, then press A to put it down.
 You sat this hand out.
 Goblin's Twenty-Two
 Out
@@ -1448,7 +1448,7 @@ The goblin: %d
 The goblin: %d showing
 The goblin
 The goblin's purse: %d
-Set your toss-in with the d-pad, then A deals.
+Set your toss-in with the d-pad, then press A to deal.
 The others play their hands.
 The goblin draws until it beats the best hand standing, or busts.
 %d tokens, and the Lucky Coin
@@ -1460,11 +1460,11 @@ You emptied the goblin's purse!
 The goblin wins the match
 You lose %d
 A tie
-open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Your tokens alone are kept
+open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Only your tokens are saved
 Your turn at the Fibber's Bones table.
-The bones of round %d do not match the table's sealed numbers: the host's HUD changed them.
+The bones of round %d do not match the table's sealed numbers. The host's HUD changed them.
 %s opened a Fibber's Bones table for your party. Open Fibber's Bones (/cchud bones) to sit down.
-Out of tokens: the table gives you a new stack of %d.
+Out of tokens: you get a new stack of %d.
 Play against one goblin
 Play against %d goblins
 Leave: press again
@@ -1481,8 +1481,8 @@ Fibber's Bones
 round %d
 Against goblins
 %s's table
-Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Left and right choose how many goblins play. Join a party to play with your friends.
-Everyone sitting down plays. A rolls the first round.
+Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party to play with your friends.
+Everyone sitting down plays. Press A to roll the first round.
 Waiting for %s to roll.
 Rolling with every seat's sealed number.
 Your bid
@@ -1728,10 +1728,10 @@ Earned by defeating an elite, a rare or a boss among the %s, or %d of them (%d s
 Earned by defeating %d %s (%d so far)
 Defeat an elite, rare or boss among the %s, or %d of them
 Defeat %d %s
-Tinderbox match %d: a HUD played a card it did not hold.
-Tinderbox match %d: the host's HUD let a card break the rules.
+Tinderbox match %d: a card was played that its player did not hold.
+Tinderbox match %d: the host's HUD allowed a card that breaks the rules.
 Your turn at Tinderbox.
-%s opened a Tinderbox table. /cchud tinderbox to sit down.
+%s opened a Tinderbox table. Type /cchud tinderbox to sit down.
 Target Dummy
 Play the Target Dummy
 Remove from draft
@@ -1865,7 +1865,7 @@ Your block %d
 Sending %d
 Their block %d
 Their dodge %d
-Embers unlock your class cards, one after another.
+Earn Embers to unlock your class cards, one after another.
 Next one in %d.
 Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.
 %d of %d Embers for %s
@@ -1916,18 +1916,18 @@ SE
 E
 NE
 The quest compass is off: /cchud compass on
-The compass needs to know where you are, and the game does not say it here.
+The compass needs your position, and the game does not give it here.
 Quest compass: place
 at the top of the screen, or at the bottom in the experience bar's place (the bar then goes to the top)
 Quest compass: follows the camera
-the compass shows the way the camera looks, not the way your character faces (they differ when the stick turns your character without the camera); off: the way your character faces
+the compass follows the way the camera looks rather than the way your character faces (they differ when the stick turns your character without the camera). Off: the way your character faces
 a few marks on the quest compass, around you, for twenty seconds
 Fishing mode: off.
-The triggers can't be your fishing button: they choose which gamepad bar is in front, and fishing on one leaves the game refusing its own buttons. Fishing is on %s.
+The triggers can't be your fishing button. They switch between gamepad bars, and fishing on one stops the game's own buttons from working. Fishing is on %s.
 Fishing: %s to cast
 Fishing: %s or click here to cast
 Fishing: click here to cast
-No bait: %s twice to use %s
+No bait: press %s twice to use %s
 %s to put the pole away
 Click here to put the pole away
 %s for your catches, lures and guild board
@@ -1939,16 +1939,16 @@ Fishing mode: %s to cast your line, and again to hook the fish when the float bo
 Right-click the float to hook, or click here to cast again
 Fishing mode needs a fishing pole in your hands.
 You do not know Fishing.
-Fishing mode: one button casts and hooks
+Fishing mode: cast and hook with one button
 Fishing button: %s
 One press to cast again
-while the float is out, your fishing button hooks the fish and A casts a fresh line in one press; off: A is yours
+while the float is out, press your fishing button to hook the fish and A to cast a fresh line in one press. Off: A works as usual
 Bait on a double press
-press your fishing button twice quickly: the second press puts the best bait in your bags on your pole, when the pole has none
+press your fishing button twice quickly to put the best bait in your bags on your pole, when it has none
 Gamepad bars put away while fishing
-with a fishing pole in your hands the gamepad bars are hidden, so the water is clear to look at; the fishing prompt shows the button to cast. They are back the moment a fight starts or the pole is put away
-one-button fishing off for now, or on again (with a pole in your hands it is on by itself)
-the button that fishes: your interact button to begin with (Square or X), or any other but the triggers, which are the game's own for its bars
+with a fishing pole in your hands the gamepad bars are hidden, so you can see the water clearly; the fishing prompt gives the button to cast. The bars come back as soon as a fight starts or you put the pole away
+one-button fishing off for now, or on again (it turns on automatically with a pole in your hands)
+your fishing button: your interact button by default (Square or X), or any other except the triggers, which switch the game's bars
 Durotar's coast is red rock and warm shallows. Trolls of the Echo Isles say the mackerel run thickest when the tide carries the smell of the islands' cooking fires.
 The lakes of Mulgore are small, clear and patient. The tauren fish them the way they do everything else: slowly, and with thanks.
 Every oasis in the Barrens is a meeting place. Whatever drinks there by day, something swims under it by night.
@@ -2049,7 +2049,7 @@ Bait %s
 No bait
 Caught %d
 Plain hook
-This is the game as it comes, with an even reach, an even fish and the full weight for a curious one.
+The standard lure: an even reach, an even fish, and the full weight for a curious one.
 Bright spinner
 Its flash carries, so your lure reaches a third further and the meter fills faster. It draws the showy fish, so fine Markings turn up about twice as often, but a curious fish adds only half the weight.
 Lead sinker
@@ -2072,9 +2072,9 @@ The fishing game is played with a controller, in the Gamepad UI.
 The fishing game is off: /cchud fishgame on
 The fishing game is played with a fishing pole in your hands.
 A game while the float is out
-with a fishing pole in your hands a small game is offered on the cast bar, and one button starts it (only that button is taken, never one your fishing uses): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. The same button puts it away. It never touches your cast or your catch
+with a fishing pole in your hands a small game is offered on the cast bar; press one button to start it (only that button is bound, never one you fish with): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. Press the same button to put it away. Your cast and your catch are unaffected
 Field Guide on the fishing game's button
-with a fishing pole in your hands and no line out, the fishing game's button (Y) opens the Field Guide at its Fish page, where your catches, your lures and your guild's board are; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did
+with a fishing pole in your hands and no line out, press the fishing game's button (Y) to open the Field Guide at its Fish page, with your catches, your lures and your guild's board; while the float is out, the button works for the fishing game as before. No other button is bound. Off: between casts the button works as usual
 with a fishing pole in your hands: start the fishing game, or put it away and bring it back
 Every fish
 Your catches
@@ -2100,11 +2100,11 @@ Heaviest: %s, at %s
 First landed: %s
 You know this fish fully, with three stars in all four.
 Not landed yet
-By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself.
+By repute means what gatherers say of the old world. What you gather yourself replaces it.
 Where
 Landed here: %d
 Kinds found here: %d
-Yours. %s puts it to use.
+Yours. Press %s to use it.
 The lures are for the fishing game, which is off (/cchud fishgame on).
 By name
 By price
@@ -2126,14 +2126,14 @@ you
 You are not in a guild. The board is for a guild's anglers.
 Join to share your best catches with your guild and see theirs. Only your guild hears them, and nothing is sent until you join.
 Nothing heard from your guild yet. Your best catches go to your guild, and theirs come here.
-Heard from %d of your guild's anglers. Each catch is as their own HUD says.
+Heard from %d of your guild's anglers. Each catch is as their HUD reported it.
 Guild board: not joined
 Guild board: no guildmate has a catch here yet
 Guild board: you hold %d of %d records here
 Your guild's heaviest here: %s, %s
 Your guild's heaviest here is yours: %s
 Your guild's fishing board
-joined, your best catches go quietly to your guild, and your guildmates' come to the Guild board on the Field Guide's Fish page, each as their own HUD says; off, nothing is sent or read
+joined: your best catches are sent to your guild in the background, and your guildmates' catches appear on the Guild board on the Field Guide's Fish page, as their HUDs report them. Off: nothing is sent or read
 Flight
 landing early
 landing at the next flight point
@@ -2189,7 +2189,7 @@ warm, wet air and the smell of the bog
 Flights: your mount along the bar
 a gryphon, a wind rider or a bat (whichever the flight master gave you) glides along the flight bar towards where you land
 Flights: the weather where you land
-in the last half minute of a flight your character says what the report from where you land says of the weather: the game's own weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with the narrative on, else in chat with the time of day
+in the last half minute of a flight your character mentions the weather report from where you land: the game's weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with Narrative on, otherwise in chat with the time of day
 list the flight routes whose times are known
 each net counts %d%% to %d%%
 nets fly %d%% to %d%% as fast
@@ -2309,7 +2309,7 @@ Falls: %d, -%d gold
 +%d bonus gold: the round you landed in, not on the board
 First on the board!
 The flight's end
-The easy game keeps no place on the board
+Easy runs don't go on the board
 Place %d of %d on the board
 Not on the board this time
 The flight game is played with a controller, in the Gamepad UI.
@@ -2333,7 +2333,7 @@ a hit fogs your net gun for less long
 on a flight: start the flight game, or take it to high altitude and back
 the flight game: the board of every run, your flight gold and your upgrades
 Flight game: your guild's board
-joined, a run that makes your board goes quietly to your guild, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, each as their own HUD says; off, nothing is sent or read
+joined: a run that makes your board is sent to your guild in the background, and your guildmates' runs join the board at a flight's end, ranked by rounds cleared, as their HUDs report them. Off: nothing is sent or read
 Cinematic flights: the camera circles you
 on film, the camera circles slowly round you and your mount, a whole turn in about a minute and a half, and comes round behind you again before you land. Off: a still shot
 Offline
@@ -2370,9 +2370,9 @@ some get away below %d
 Spots you know on this map: %d. The nearest is %d yards off.
 Spots you know: %d, the most of them in %s.
 By repute, off humanoids of about level %d to %d.
-No place noted yet. Loot one, and the guide remembers where.
+No place noted yet. Loot one and the place is noted.
 Beasts live everywhere, so no one place is best.
-Nobody has told the guide where. Take one, and it will remember the place.
+No place known yet. Take one and the place is noted.
 %d in the bank
 %d on your other characters
 You hold %d
@@ -2390,7 +2390,7 @@ Sells for %s each at the auction house.
 These are prices for one of each. How many you gather in an hour is up to you.
 after the house's cut
 Made with your %s.
-Few prices to go by yet. Visit an auction house, and this page fills in.
+Few prices to go by yet. Visit an auction house to fill in this page.
 What pays, by the prices you last saw at the auction house.
 %d things you could gather have no price yet.
 %d min ago
@@ -2403,7 +2403,7 @@ yesterday
 [Field Guide] %s: entry complete
 [Field Guide] %s: more learned
 Field Guide news
-a line in chat when your Field Guide learns something: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over
+a line in chat when you learn something new for your Field Guide: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over
 what it is and where it lives
 its habits
 what it carries
@@ -2453,7 +2453,7 @@ defeated by you
 not fought yet
 By most defeated
 Read
-No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind.
+No creature met yet. Every creature you see is added here, and you learn more of a kind with each one you defeat.
 No beast met yet. The wolves, boars and rabbits you come across go in here.
 %d places within
 visited once
@@ -2490,7 +2490,7 @@ Learned %s by %s.
 Earlier: %s
 Creatures known: %d (%d fully).  Places: %d.  Shared by all your characters.
 Open
-Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them.
+Nothing here yet. Each creature, place and find in the Field Guide appears here, newest first, along with each new thing you learn about them.
 Flight game
 Guild fishing board
 your party
@@ -2526,19 +2526,19 @@ Against the goblin, for tokens, never gold: empty its purse to win the match. Al
 Achievements: %d of %d
 Tokens %d (the most you held: %d). Games won %d of %d.
 Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table.
-No runs yet. The flight game plays on a flight.
+No runs yet. Play the flight game on a flight.
 Yours: %d rounds, %s
 Your best bombing run: %d gold, %d of %d wrecked.
 %s: %d rounds, %s
 No records yet. Your guildmates' best catches show here as they come in.
 %s: %s, %.1f lb
 a fish
-A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
-A opens it. Play against NPC players, or open a table for your party.
-A opens it. The goblin always deals, and plays to beat you. A lesson teaches you to keep the tally.
-A opens it. Play against goblins, or open a table for your party.
-The flight game starts on a flight. Your guildmates' best runs come in as they fly.
-Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.
+Press A to open it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
+Press A to open it. Play against NPC players, or open a table for your party.
+Press A to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally.
+Press A to open it. Play against goblins, or open a table for your party.
+Play the flight game on a flight. Your guildmates' best runs appear as they fly.
+Your best catch of each kind is sent to your guild, and theirs to you. The rest is on the Fish page.
 HUD %s, heard by %s %s
 In your group: no HUD heard
 Favourite games: %s.
@@ -2557,37 +2557,37 @@ Your guild note says this is %s's alt.
 Alt of %s, says the guild note.
 Guild notes name these as your alts: %s.
 Their alts, say the guild notes: %s.
-In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet.
-Their HUD says it is version %s.
+In your group. No word from their HUD yet: they may not have it, or their messages have not reached you.
+Their HUD: version %s.
 Last heard %s, by %s.
 In your group.
 Plays: %s.
 No games heard of yet.
-On your ignore list: what their HUD says of them is not shown.
-No MyPlace heard: their HUD is older, or has not said hello to you yet.
+On your ignore list: their HUD's details are hidden.
+No MyPlace received: their HUD is older, or has not sent you a hello yet.
 They keep their MyPlace to themselves.
-Their MyPlace, as their HUD tells it:
+Their MyPlace:
 Not heard lately: they may have logged off.
 MyPlace: %s
 Add me on MyPlace: your favourite games and high scores
-Not shared: other HUDs see only that you have the HUD
+Not shared: other players see only that you have the HUD
 Share my MyPlace
-On: your favourite games and high scores go with your hello
-Off: other HUDs see only that you have the HUD
+On: your favourite games and high scores are sent with your hello
+Off: other players see only that you have the HUD
 Favourite: %s
 One of your favourites
 Not a favourite
 %s (this character)
 Linked: shown to others as one of your characters
-Not linked: its own player to others
-What other players' HUDs hear of %s:
-Not shared: other HUDs hear only that %s has the HUD, its version and the games it can play. Shared, they would hear:
+Not linked: shown to others as a separate player
+What other players see of %s:
+Not shared: other players see only that %s has the HUD, its version and the games it can play. If shared, they would see:
 Your HUD: version %s.
-Talking to other players' HUDs is off: nobody hears your MyPlace now.
-Add me on MyPlace. A opens your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group hears a change a moment later; your guild, when you next log in.
-On, other HUDs hear your favourite games, your high scores and the characters you linked. Off, they hear only that you have the HUD, its version and the games it can play: a game at a table needs those.
+Talking to other players' HUDs is off, so nobody can see your MyPlace.
+Add me on MyPlace. Press A for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in.
+On: other players see your favourite games, your high scores and the characters you linked. Off: they see only that you have the HUD, its version and the games it can play, which a game at a table needs.
 Your favourite games show on your MyPlace.
-Linked characters show on each other's MyPlace as one player's. Nothing else links your characters: only the ones you link here, and a guild note such as “alt of Remy”.
+Linked characters show on each other's MyPlace as one player's. Your characters are linked only here, or by a guild note such as “alt of Remy”.
 games
 players
 Ask who is around
@@ -2596,9 +2596,9 @@ Players who play it
 None heard yet.
 The same on all your characters
 Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns.
-A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list.
-A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on.
-A asks their HUD to answer. The answer shows in chat, with how it came back.
+Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list.
+A HUD also sends a hello when its player joins your group, or logs in while you are on.
+Press A to ask their HUD to answer. The answer appears in chat, with the route it took.
 Talking to other players' HUDs is off: switch it on in the options to see other players here.
 Players with the HUD heard: %d (%d lately).  You are in %s.
 a group and a guild
@@ -2619,48 +2619,48 @@ Ping
 Nothing to show here.
 The Field Guide
 Hold %s to open it
-Hold %s for half a second to open or close it. A short press is still the game's, so it does what it always did.
+Hold %s for half a second to open or close it. A short press works as usual.
 %s + %s does the same.
-The Field Guide buttons in the game's menu and on your gamepad bar open it too.
-LB and RB go along the pages, the d-pad up and down the list. B closes it.
+You can also open it with the Field Guide buttons in the game's menu and on your gamepad bar.
+Use LB and RB to turn the pages and the d-pad to move up and down the list. Press B to close it.
 It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays.
-%s sorts them and moves what you point at
-With your bags open, %s sorts them. The game's own bags stay as they are; the HUD only adds the button.
-At a vendor, the bank, a trade or the mailbox, %s moves the item you point at. One press, so you need no menu to sell or bank it.
+Press %s to sort them and move what you point at
+With your bags open, press %s to sort them. The game's bags are unchanged; the HUD only adds the button.
+At a vendor, the bank, a trade or the mailbox, press %s to move the item you point at. One press sells or banks it, with no menu.
 Hold %s on an item to try it on, mark it, see its details or destroy it.
-Outside those windows %s is the game's again.
+Outside those windows %s works as usual.
 Vendors and Smart sell
 Sells what a vendor pays best for
-Smart sell stands beside the vendor's tabs. It lists what it would sell and waits for your yes, so nothing goes by mistake.
-Once you have looked at the auction house, it keeps what sells better there and what your professions still need.
+Smart sell is beside the vendor's tabs. It lists what it would sell and asks you to confirm, so nothing is sold by mistake.
+Once you have visited the auction house, items that sell better there and items your professions still need are kept.
 What you mark to keep is never sold.
 Quest talk
 Talking to someone becomes a scene
 You and the NPC face each other, with their words, what the quest asks and its rewards on one screen.
-The right stick scrolls long words. The game's own window works underneath, so the controller does what it always does there.
+Scroll long text with the right stick. The game's window still works underneath, so the controller works there as usual.
 It is off at first because it is still new. Switch it on in the HUD's options.
 Dungeons on the map
 %s on the world map
 Open the world map and press %s: the dungeons of the zone you look at, each with its map and bosses.
-%s again, or B, closes it, and the game's map is as it was.
+Press %s again, or B, to close it; the game's map is unchanged.
 Inside a dungeon, the world map opens on its map, at the floor you were on.
 Fishing with one button
-With a pole in your hands, interact casts
-With a fishing pole in your hands, your interact button casts. When the float bobs, the same button hooks the fish.
+With a pole in your hands, press interact to cast
+With a fishing pole in your hands, press your interact button to cast. When the float bobs, press it again to hook the fish.
 Press it twice quickly to put bait on the pole.
-B puts the pole away and gives you back your weapons.
-It never acts in a fight, and /cchud fish pauses it when you want the button to yourself.
+Press B to put the pole away and take your weapons back.
+It is never active in a fight, and /cchud fish pauses it when you want the button back.
 Options and modules
 Options > AddOns > ControllerCam > HUD
 Every part of the HUD has a switch there. A part you switch off is not loaded after the next reload, so it costs nothing.
-Where the game has a setting of its own, the HUD uses that one, so the game's menus and the HUD's always agree.
-The gear at the top of the Field Guide opens them, and so does /cchud config.
+Where the game has its own setting, the HUD uses it, so the game's menus and the HUD's always match.
+Open them with the gear at the top of the Field Guide, or with /cchud config.
 (off)
 Switched off in your options.
-What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab.
+What the HUD adds to the controller, and why. This page is always the Field Guide's last tab.
 Options
-Holding Select opens the Field Guide
-hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The buttons are only watched, never taken: a short press still does what the game has it do
+Hold Select to open the Field Guide
+hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The button keeps its game binding: a short press works as usual
 open the Field Guide at its Basics page: what the HUD adds to the controller, and why
 Recent
 Bestiary
@@ -2688,7 +2688,7 @@ Portrait
 Details
 Switch the farm list on first, in the HUD's options.
 The Field Guide has nothing by that name.
-The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also give it a button of its own in the game's key bindings.
+The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also bind a key to it in the game's key bindings.
 Field Guide fills the screen
 the Field Guide opens over the whole screen, drawn larger; off, it is a window over about two thirds of the screen
 Field Guide text, filling the screen
@@ -2696,14 +2696,14 @@ how much larger the Field Guide's text, rows and icons are drawn when it fills t
 Field Guide look
 a book: the game's spellbook parchment round a dark brown panel, as its trainer windows are; or the HUD's dark page
 Field Guide size
-how large the Field Guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)
+how large the Field Guide is drawn, in percent of the game's interface scale (100 is the size of the game's windows)
 Field Guide sounds
-the game's own book sounds as the Field Guide opens, closes and turns a page, and a chime when it has something new to show
+the game's book sounds as the Field Guide opens, closes and turns a page, and a chime when there is something new in it
 open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place
 No empty place on your gamepad bars. The Field Guide macro is in your macros: put it where you like.
-This game has no gamepad bars to put the Field Guide on. Its macro or key binding opens it.
+This game has no gamepad bars to put the Field Guide on. Open it with its macro or key binding.
 No room for another macro, so the Field Guide has no button yet.
-The game would not put the Field Guide on your bar.
+The Field Guide could not be put on your bar.
 The Field Guide is on your bar, page %d: %s.
 The Field Guide is already on your bar, page %d: %s.
 Field Guide button on your bar
@@ -2772,7 +2772,7 @@ step %d of %d
 1 step first
 inside
 Item %d
-The game does not say when this one falls, so it is never ticked
+The game gives no word when this boss is defeated, so it is never ticked
 Not defeated yet
 A rare: not always there
 On %s
@@ -2813,8 +2813,8 @@ Floor
 Look for %s in %s
 Where %s stands is not known yet
 Click for its map
-Dungeons in the map's own list (experimental)
-experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so
+Dungeons in the map's list (experimental)
+experimental: adds the dungeons to the game's map menu (the list that opens from each step of the world map's path), under their zones, so Kalimdor's list has its dungeons too. It starts once you have opened one of those lists with the HUD loaded. If the game starts blocking actions after you use it, turn it off and report it
 Quest %d
 [%d] %s
 Starts from an item: %s
@@ -2851,19 +2851,19 @@ Up to this price
 Buyout
 Least next bid
 Time left
-This one is yours: the house does not sell you your own.
+This one is yours: you can't buy your own auction.
 A merchant sells it for %s, no more than here: buy it there.
 A vendor pays %s for it, more than it costs here: bought here and sold to a vendor, it earns the difference.
 It costs %d%% less than its usual %s: a good time to buy, if you need it.
 It costs %d%% more than its usual %s: buy only if you need it now; it is usually cheaper.
 About its usual %s: a fair price.
-No usual price known yet: the Market learns one each day you read the house's prices.
-A shows every auction of it, cheapest first.
-The house sells you the cheapest first: choose how many with the d-pad; it tells the price before you pay.
-A buys it out now. X bids instead: it is yours if no one bids more before it ends.
+No usual price known yet: one is worked out from each day you read the house's prices.
+Press A to see every auction of it, cheapest first.
+You buy the cheapest first: choose how many with the d-pad, and you see the price before you pay.
+Press A to buy it out now, or X to bid instead: it is yours if no one bids more before it ends.
 Bids only: it is yours if no one bids more before it ends.
-RB takes it off your favourites.
-RB adds it to your favourites: they are the first line of the Buy page, to buy again quickly.
+Press RB to take it off your favourites.
+Press RB to add it to your favourites, the first line of the Buy page, to buy it again quickly.
 This client's auction house cannot be browsed from here.
 Choose a kind of goods, or press Y to search by name.
 %s: choose a kind, or the first line for all of it.
@@ -2891,8 +2891,8 @@ Bid
 Don't bid
 Bid %s on %s?
 If no one bids more before it ends, it comes to you by mail; if someone does, your money comes back by mail.
-The purchase did not go through: the list is read again.
-Those are gone or the price moved: the list is read again.
+The purchase did not go through. Reading the list again.
+Those are gone or the price moved. Reading the list again.
 Bought: it comes to you by mail.
 %s added to your favourites: the first line of the Buy page.
 %s taken off your favourites.
@@ -3105,7 +3105,7 @@ You are not short of it.
 Nobody sells puts on Mrglcoin.
 The lesson is over: play it again, or go back to the lessons.
 The back room trades only at Booty Bay, Gadgetzan and Everlook.
-The board waits for the next bell: read the auction house and it rings.
+The board moves at the next bell. Read the auction house to ring it.
 Not enough chits: it costs %s.
 The price is above the put's price: it would pay nothing now.
 On your board: %d of %d big rises fell back within five bells.
@@ -3122,7 +3122,7 @@ Nothing behind it: at each bell it swings as the lake's mood takes it.
 The whole market: it moves as its goods do and grows %s a day.
 The bell: new prices on the board.
 New lesson: %s, under Lessons.
-No prices yet: read all prices and the board opens.
+No prices yet: read all prices to open the board.
 Worth %s: you %s, the whole market %s since you started.
 %s to spend
 Choose %s and buy a share of it. Then ring the bell three times and watch each house move as its goods did.
@@ -3144,12 +3144,12 @@ You hold 5 shares of %s, and there is word of trouble. Insure them: open the tra
 Put at today's price
 Buy a put on 5 shares of %s before the first bell: open the trade and change its kind to %s. Ring the bell six times. The price never falls under it: count its bells running out.
 You hold 3 shares each of three houses. Ring the bell four times and sell nothing, whatever the board does: a fall is only a loss once you sell into it.
-%s has doubled in five bells, and you hold 4 shares bought at 100. Nobody rings a bell at the top. Sell them while others still buy: end worth at least 950 chits.
+%s has doubled in five bells, and you hold 4 shares bought at 100. Sell them while others still buy: end worth at least 950 chits.
 You hold 5 shares of %s. Ring the bell three times and make no trade. On the real board a bell rings at most once in two hours, when you read the auction house, so one look a day earns the same as watching all day.
 Buy 4 shares of %s and 4 of %s, then ring the bell four times; each stands for four days. One house pays you chits, the other grows in price. Add up both at the end.
 %s fell 8%% at the last bell. An Alliance house often buys back its own shares after a hard fall. Buy 5 shares and ring the bell twice.
 %s holds shares of %s and %s, yet sells 15%% under what they are worth. Buy 5 shares and ring the bell three times: watch the gap close.
-Guards raided %s, and its price fell by a quarter though what it holds did not change. Fear fades. Buy 5 shares and ring the bell three times.
+Guards raided %s, and its price fell by a quarter though what it holds did not change. Buy 5 shares and ring the bell three times.
 %s sells a tenth under what it holds. Buy 5 shares and ring the bell twice: someone is about to buy the whole shell at its full worth.
 Word from the road says %s will rise. Buy 5 shares on the rumour, ring the bell, sell them when the news is out, and ring it once more.
 Here the Steamwheedle Cartel counts you %s, so the Broker's cut is a fifth smaller. Buy 9 shares of %s and read the cut on the trade sheet before you confirm: without that standing it would be 9 chits. Then ring the bell.
@@ -3189,12 +3189,12 @@ the deposits cost more than it brings
 the rest may still be up
 The Broker
 Market
-Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again.
-Your bags are open behind the Market. The d-pad puts them away.
-Your bags have the controller. B closes them, and the Market hears your buttons again.
+The controller is on your bags. Press the d-pad to put them away and use the Market again.
+Your bags are open behind the Market. Press the d-pad to put them away.
+The controller is on your bags. Press B to close them and use the Market again.
 every coin counted, friend
 Nothing in your bags can be sold here.
-One day of prices so far: a candle comes each day you visit the auction house.
+One day of prices so far: a candle is added each day you visit the auction house.
 Faded: prices from before you joined
 A price at each bell: green up, red down
 Each visit a candle: green closed higher, red lower
@@ -3232,7 +3232,7 @@ You get today's price, less the cut.
 You sell borrowed shares now and must buy them back later. If the price rises, there is no limit to what you can lose; the Broker buys them back for you if your loss nears what you set aside.
 You buy back the shares you owe. What you set aside comes back to you.
 For %d bells you may sell %d shares at %s each, whatever the price is then. The most you can lose is what you pay now.
-Play it, or meet it on the real board, and the Broker says what it teaches.
+Play it, or meet it on the real board, to hear the Broker explain it.
 The task: %s
 Your account
 %s (%s) since the bell before
@@ -3281,30 +3281,30 @@ No sure profits in these bags, friend. %d could pay if you wait.
 Best on top: %d here beat any vendor, %d more for the patient.
 %d pay better here than at a vendor, best first. %d more if you wait.
 Top of the pile pays best: %d sure sales, %d more if you can wait.
-No prices yet: %s reads the auction house.
+No prices yet: press %s to read the auction house.
 Prices read just now: %d.
 %d prices, read %s.
-%d prices, read %s. %s reads them again.
+%d prices, read %s. Press %s to read them again.
 Haven't read the board yet. %s and I'll fetch every price.
-No prices yet, friend. %s reads the whole board.
+No prices yet, friend. Press %s and I'll read the whole board.
 Prices fresh off the board, friend: %d of them.
 Just read the board: %d prices, still warm.
 %d prices, read %s. Near enough, friend.
 Last look at the board was %s: %d prices.
-Prices from %s, stale as old bread. %s reads the board again.
+Prices from %s, stale as old bread. Press %s and I'll read the board again.
 %d prices, but I read them %s. %s and I'll look again.
-Showing what you keep too. %s hides it.
-Kept back: %d, for your professions, your gear and your marks. %s shows them.
-Your keepers are on the list too. %s tucks them away.
-Showing what you keep as well. %s hides it again.
-%d kept back: trade goods, gear to wear, things you marked. %s shows them.
+Showing what you keep too. Press %s to hide it.
+Kept back: %d, for your professions, your gear and your marks. Press %s to show them.
+Your keepers are on the list too. Press %s and I'll tuck them away.
+Showing what you keep as well. Press %s to hide it again.
+%d kept back: trade goods, gear to wear, things you marked. Press %s to show them.
 Set %d aside for your crafts, your back and your marks. %s if you want them.
 Nothing in my book under your name yet, friend. Post from here and I keep count.
 Nothing posted from here yet: what you post from the Market is counted, and what of it sells.
 Your book, friend, best first: %d of %d sell well.
 Your sales, best first: %d of %d sell well.
 About %s earned in all.
-Posting %s: set your price, how many and how long; A posts it.
+Posting %s: set your price, how many and how long, then press A to post it.
 A practice board: nothing here touches your real account.
 Play money only: chits buy nothing outside this board.
 Nothing posted from here yet.
@@ -3385,19 +3385,19 @@ This client's auction house cannot be posted to from here.
 Posted %d for %s.
 Market at the auction house: open / close
 Auctioneer's greeting on the Market
-a goblin auctioneer says one short line, from the game's own sounds, when the Market opens; off: it opens in silence
+a goblin auctioneer says one short line, from the game's sounds, when you open the Market. Off: no greeting
 Market: show what you keep
 the Market lists what you keep too: what your professions still learn from or make into something worth more, and what you marked to keep; off: only what you would sell
 Market opens with the auction house
-the Market opens over the auction house's own window, which stays open under it (its tabs still take you back to it); off: the house opens as the game has it, with the Market as a tab
+the Market opens over the auction house window, which stays open underneath (its tabs still take you back to it). Off: the auction house opens as usual, with the Market as a tab
 Market: price chart as candles
 the Market's price chart is a candle for each day you visited the auction house, the last 14 (where the price opened, went highest and lowest, and closed: green when it closed higher, red lower); off: a line of the day's lowest price over 30 days
 Market: price tape
 a tape along the bottom of the Market: where prices went since your visit before last, green up and red down, for what you carry and sold and for the busy markets that moved most; off: no tape
 Market: the Exchange
 a page of the Market with a trading game played with chits, never gold: shares of nine trading houses whose prices follow the goods you read at the auction house, the Goblin back room's shells (traded at Booty Bay, Gadgetzan and Everlook), a murloc's coin, short selling and puts, and the Broker's lessons on trading. The board moves at most every two hours, when you read the auction house; off: no such page
-Market: the d-pad puts your bags away
-the game opens your bags with the auction house, over the Market, and while they are open they take some of your buttons; with this on, your first press of the d-pad in the Market closes them, by the bags' own close button; off: they stay until you close them
+Market: close your bags with the d-pad
+your bags open with the auction house, over the Market, and while they are open some of your buttons control them. With this on, your first d-pad press in the Market closes them. Off: they stay open until you close them
 open or close the Market (a tab of the auction house)
 which auction house this client has (for troubleshooting)
 farm
@@ -3470,7 +3470,7 @@ At most %d crafts.
 Learn it at %d. %s.
 Learn it %s, at %d.
 Learn it %s.
-Farm it: your %s brings it in.
+Farm it with your %s.
 Buy it from a vendor: %s.
 Buy it from a vendor.
 Buy it at the auction house (%s each when last seen).
@@ -3533,7 +3533,7 @@ the farm list beside the quest list: choose with the controller; add <item> [how
 Threat percent
 your share of the threat as a number beside the threat icon, on the target frame and nameplates
 Health number
-the health left, shortened (12.3k), on the bar (not on compact plates: the percent says enough there)
+the health left, shortened (12.3k), on the bar (not on compact plates, where the percent is enough)
 Your debuffs
 your debuffs on the unit, above its name, with their time
 Everyone's debuffs
@@ -3558,17 +3558,17 @@ Minimal mini
 Nameplate size
 how big the bars on nameplates are: small and slim, normal, or large (wider and taller)
 Names on nameplates
-the name on a plate with a health bar: in full, cut short, or left out (the target frame gives it in full; the level and class icon stay). A plate with no bar, a friendly NPC's, always keeps its name
+the name on a plate with a health bar: in full, shortened, or hidden (the target frame has the full name; the level and class icon stay). Plates with no bar, such as a friendly NPC's, always keep their name
 Nameplate look
-the nameplate switches in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay
+all the nameplate settings in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay
 Player titles
 show a player's title with their name
 Guilds and NPC jobs
 a line under the name: the player's guild, or what the NPC does
 Bars for friends in a fight
 friendly plates show health, power and casts while that unit is in combat
-The game's own friendly nameplates
-leave friendly plates (your party, other players, friendly NPCs) to the game's own look; ours only on enemies
+The game's friendly nameplates
+friendly plates (your party, other players, friendly NPCs) keep the game's look; ours only on enemies
 Power bars
 a thin mana, rage or energy bar under the health bar
 Cast target
@@ -3576,7 +3576,7 @@ who a cast is aimed at, next to the spell's name
 Health percent
 the health percent on the bar
 Name on your target's plate
-off: your target's plate drops its name and level (the target frame shows them)
+off: no name or level on your target's plate (they are on the target frame)
 Levels on nameplates
 the level in front of an enemy's name, coloured by difficulty
 Compact nameplates
@@ -3586,19 +3586,19 @@ an enemy's cast flashes, swells and pulses ever faster until it lands, so it can
 Class icons on nameplates
 a player's class icon in front of their name, friend or enemy
 What NPCs do, as icons
-an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's own icons; they show even while the plate itself waits to be pointed at)
+an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's icons; they appear even while the plate itself is hidden until you point at it)
 Friendly NPCs only when pointed at
 the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip
 Names on things you can interact with
-a name over ore, chests, plaques and the like while you face them (off: they stay bare, as the game's own prompt already says what they are)
+a name over ore, chests, plaques and the like while you face them (off: no name, as the game's prompt already names them)
 Compact player plates in crowds
 in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)
 Mark your group and guild
 a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates
 Mini plates
-minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; the game's own option decides whether they have plates at all)
+minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; whether they have plates at all is the game's option)
 Party nameplates in dungeons: names only
-inside a dungeon or raid the game draws friendly players' nameplates itself and addons may not change them: in there the game's own options are set to show them as class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); all put back when you leave
+inside a dungeon or raid the game draws friendly players' nameplates and addons can't change them, so there the game's options are set to show class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); your options are restored when you leave
 Party nameplates in dungeons: hidden
 inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)
 show what the game gives for your target's name (for troubleshooting)
@@ -3629,12 +3629,12 @@ Everything catalogued. Good.
 Light enough for the wind. Good.
 Not a slot to spare. The junk would fetch %s: selling it makes room.
 Not a slot to spare. Anything I won't need on the road can wait in the bank.
-Junk: %d, worth %s here. X sells the one I've picked; Smart sell takes it all.
-%d of these belong in the bank: it holds more of the same, or I marked them. Deposit puts them away.
+Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot.
+%d of these belong in the bank: I keep more of the same there, or I marked them. Deposit, and in they go.
 Only %d slots left. The junk would fetch %s at any vendor.
 Only %d slots left. Time to sell or bank a few things.
 New since I last looked: %d. The gold dot marks each one.
-Worth selling: %d. The Sell filter gathers them, and each tooltip says where it fetches most.
+Worth selling: %d. They're all under the Sell filter, and each tooltip says where it fetches most.
 Junk: %d, worth %s. The next vendor can have it.
 Just the essentials. Nothing worth selling.
 All in order, and %d slots free.
@@ -3645,14 +3645,14 @@ I'll give you %s for %d things: the junk, and what the auction house wouldn't pa
 Keep the %d the auction house wants: it pays %s more than I would.
 Your bags are full. Sell me something before you buy.
 Nothing in your bags I'd pay well for. Have a look at my wares.
-%d of what you carry belong in here: I hold more of the same, or you marked them. Deposit puts them away.
-I hold more of %d things you carry. Withdraw tops your bags up before you head out.
+%d of what you carry belong in here: I hold more of the same, or you marked them. Press Deposit and I'll put them away.
+I hold more of %d things you carry. Press Withdraw and I'll top your bags up before you head out.
 Your bags are nearly full. Leave what you won't need on the road with me.
 All safe with me, and your bags have %d slots free.
 Nothing for you today. I checked twice.
 Letters for you: %d, nothing attached. Read them when you like.
 Letters for you: %d. In them: %s.
-Take everything empties them in one go.
+Press Take everything to empty them in one go.
 Coin on delivery: %d. Those you open and pay for yourself.
 Your bags are full: the items wait in their letters.
 Where to? Point at a place and I'll tell you how long the ride takes.
@@ -3662,11 +3662,11 @@ Where to? Point at a place and I'll tell you how long the ride takes.
 %d got away. This water wants more skill than I have: bait helps, and so does a better pole.
 No bait on the hook. It adds to my skill, so fewer get away.
 Bait's nearly spent. Another on the hook keeps my skill up.
-Every catch goes in my Field Guide, with its weight and its stars. %s opens it between casts.
+Every catch goes in my Field Guide, with its weight and its stars. I can open it with %s between casts.
 Fish here I haven't landed yet: %d. Keep casting.
 I've landed every fish this water has. Somewhere new, then.
 Nothing landed yet. The first fish of every water goes in here.
-Kinds landed: %d. Every water hides a few more: the fishing panel shows a ? for each I haven't caught there.
+Kinds landed: %d. Every water hides a few more: there's a ? on the fishing panel for each I haven't caught there.
 Kinds landed: %d. Every water has fish of its own.
 Rested by the fire: the next %d experience from kills comes double.
 No rest saved up. A night at an inn or in a city, and kills give double experience for a while.
@@ -3961,7 +3961,7 @@ a block just above the cooldown callouts on the right of your character, the new
 show what a big moment looks and feels like
 Stories are written in English only for now.
 Stories are off: /cchud stories on (they need the narrative on too).
-Stories wait until you are out of combat.
+Stories are held until you are out of combat.
 No story comes to mind just now.
 Stories are put off for half an hour. /cchud story tells one sooner.
 Story: pause, go on, or tell one now
@@ -3971,7 +3971,7 @@ Marked: %s
 Nothing more to think about this place for now.
 This character has heard none of the stories now.
 Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.
-Story rehearsal: off. Stories keep their usual pace.
+Story rehearsal: off. Stories are back to their usual pace.
 Story rehearsal is on: /cchud storytest off ends it.
 pause the story being told or go on with it; with none, tell one now
 stop the story being told and put stories off for half an hour
@@ -3995,7 +3995,7 @@ More below: right stick
 More below: mouse wheel
 Resume
 Hold %s to skip
-The controller is on another window, so the d-pad can't reach your answers. Press %s to bring it here.
+The controller is on another window, so you can't pick an answer with the d-pad. Press %s to bring it here.
 Press %s again to complete the quest.
 Click again to complete the quest.
 Press %s to choose this reward.
@@ -4004,11 +4004,11 @@ collected
 collected from another item
 not collected yet
 Appearance
-Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that.
+Pick a set to put its pieces on your outfit. Press %s to keep it; nothing is paid before that.
 Looking through your collection...
 Your outfit is back as it was.
 %s: %d of %d pieces put on.
-%d would not go on this outfit.
+%d could not go on this outfit.
 One complete set
 One set you have pieces of
 %d complete sets
@@ -4018,7 +4018,7 @@ missing
 All %d pieces
 %d of %d pieces
 Missing: %s
-No complete sets yet. %s shows all your sets.
+No complete sets yet. Press %s to see all your sets.
 Show all sets
 No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.
 Undo

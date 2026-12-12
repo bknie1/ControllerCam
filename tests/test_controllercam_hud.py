@@ -438,7 +438,7 @@ class LoadOnDemand(unittest.TestCase):
         self.assertIsNone(e.mock.enabledFor["ControllerCam_HUD_Bags"])            # EnableAddOn never called
         m = self.manifest(e)["ControllerCam_HUD_Bags"]
         self.assertEqual(m.state, "disabled")
-        self.assertIn("turned off in the game's AddOns list", e.cmd("bagorder"))
+        self.assertIn("turned off in the AddOns list", e.cmd("bagorder"))
         self.assertIn("ControllerCam_HUD_Bags", e.cmd("bagorder"))
         switch = [d for d in e.ns.settings.values() if d.key == "bagWindow"][0]
         self.assertFalse(switch.available())                                      # greyed out in the options
@@ -18214,7 +18214,7 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
             self.assertEqual(b.attrs.type, "click")
             self.assertTrue(same(b.attrs.clickbutton, bags.CloseButton))
         self.assertIsNone(e.g.ControllerCamHUD_Key_Market_PAD1.attrs.type)   # (only the d-pad)
-        self.assertIn("Your bags are open behind the Market. The d-pad puts them away.", plain(v.status.text))
+        self.assertIn("Your bags are open behind the Market. Press the d-pad to put them away.", plain(v.status.text))
         was = P.index
         bags.CloseButton.Click(bags.CloseButton)                      # the press: the game's own click first,
         down.scripts.OnClick(down, "LeftButton", True)                # (as the button goes down: not yet)
@@ -20104,7 +20104,7 @@ class MarketAuctions(SellWhenUnsure, unittest.TestCase):
         self.assertFalse(P.view.open.on)                             # yours: the house does not sell it to you
         self.press(e, "PAD1")
         self.assertIsNone(D.visible)
-        self.assertEqual(plain(P.panel.why.text), "This one is yours: the house does not sell you your own.")
+        self.assertEqual(plain(P.panel.why.text), "This one is yours: you can't buy your own auction.")
         self.assertEqual(e.errors(), [])
 
     def test_the_market_opens_with_the_house_unless_switched_off(self):
@@ -20636,7 +20636,7 @@ class MarketAndItems(unittest.TestCase):
         heard = "\n".join(list(other.mock.printed.values())[said:])
         self.assertIn("Settings imported", heard)
         self.assertIn("The camera setup was left as it is. No.", heard)
-        self.assertIn("The game's layout was left as it is.", heard)              # the game keeps five of yours
+        self.assertIn("The game's layout is unchanged.", heard)              # the game keeps five of yours
         self.assertEqual(len(list(other.mock.layouts.layouts.values())), 5)
         self.assertIsNone(other.mock.layoutsWritten)
 
@@ -20646,7 +20646,7 @@ class MarketAndItems(unittest.TestCase):
         fine.ns.Share.FromBox(fine.lua.eval("function(sh) return { GetText = function() return sh.text end } end")(
             fine.ns.Share))
         heard = "\n".join(list(fine.mock.printed.values())[said:])
-        self.assertIn("The camera setup came along.", heard)
+        self.assertIn("The camera setup was imported too.", heard)
         self.assertIn("A layout named 'Mine' was added to the game's Edit Mode", heard)
         fine.ns.Share.text = text[:-2]
         fine.ns.Share.FromBox(fine.lua.eval("function(sh) return { GetText = function() return sh.text end } end")(
@@ -20838,7 +20838,7 @@ class OptionsPanel(unittest.TestCase):
         self.assertEqual(len(rows), len(labels))
         self.assertEqual(len(set(labels)), len(labels))            # no two rows with the same name
         for name in ("Enabled", "Player frame", "Party and raid frames", "Cast bar", "Nameplates",
-                     "Quest list: current zone only", "Slim gamepad bars", "Sell junk when a vendor opens",
+                     "Quest list: current zone only", "Slim gamepad bars", "Sell junk when you open a vendor",
                      "Cooldown Manager", "Text size"):
             self.assertIn(name, rows)
         self.assertEqual(e.mock.category.name, "ControllerCam HUD")
@@ -20854,7 +20854,7 @@ class OptionsPanel(unittest.TestCase):
         self.click(e, rows["Player frame"], False)
         self.assertFalse(e.frames.player.button.shown)
         self.assertEqual(e.aside("PlayerFrame"), False)
-        self.click(e, rows["Sell junk when a vendor opens"], True)
+        self.click(e, rows["Sell junk when you open a vendor"], True)
         self.assertTrue(e.db.sell.auto)
         s = rows["Player bar when idle"].widget
         s.scripts.OnValueChanged(s, 60)
@@ -24992,7 +24992,7 @@ class FlightGame(unittest.TestCase):
         G.roundNo = 3
         e.mock.landFlight("Booty Bay")
         self.assertEqual(len(e.db.flightGameBoard), 0)                       # and no place on the board
-        self.assertIn("The easy game keeps no place on the board", plain(G.board.place.text))
+        self.assertIn("Easy runs don't go on the board", plain(G.board.place.text))
         self.fly(e)
         self.press(e, "PAD4", "FlightStart")
         self.assertFalse(G.Easy())                                           # the next run is not easy:
@@ -29561,7 +29561,7 @@ class KeepByDefault(unittest.TestCase):
     def test_an_ordinary_item_with_a_price_is_kept_and_still_on_the_market(self):
         e = self.env()
         self.assertEqual(e.db.adviceUnsure, 1)                           # Keep, the default
-        self.assertEqual(self.verdict(e, 700), ("keep", "kept: nothing says it's junk"))
+        self.assertEqual(self.verdict(e, 700), ("keep", "kept: not marked or known as junk"))
         best = plain(e.ns.Market.BestText(*e.ns.Market.Verdict(700)))
         self.assertIn("Keep", best)
         self.assertIn("could fetch 5g at the auction house", best)
@@ -32451,7 +32451,7 @@ class Narrative(unittest.TestCase):
         e.mock.fire("MAIL_SHOW")
         e.update(0.5)
         said = N.Said("mail")
-        for part in ("Letters for you: 4.", "2 items", "Take everything empties them in one go.",
+        for part in ("Letters for you: 4.", "2 items", "Press Take everything to empty them in one go.",
                      "Coin on delivery: 1."):
             self.assertIn(part, said)
         card = e.g.ControllerCamHUD_Speaker_mail
@@ -32777,7 +32777,7 @@ class CraftValue(unittest.TestCase):
         self.skills(e, blacksmithing=205)                               # the coif's stretch
         self.assertEqual(self.why(e, 3860)[1], "Blacksmithing needs it now (you're at 205), for Mithril Coif")
         self.skills(e, blacksmithing=225)                               # past every step that uses it
-        self.assertEqual(self.why(e, 3860), ("keep", "kept: nothing says it's junk"))
+        self.assertEqual(self.why(e, 3860), ("keep", "kept: not marked or known as junk"))
         self.skills(e, blacksmithing=100)                               # Thorium is 150 points away: not soon
         verdict, _, want = M.Verdict(12359)
         self.assertIsNone(want.ahead)
@@ -38662,7 +38662,7 @@ class DungeonMaps(unittest.TestCase):
         self.assertTrue(rows["Ruuzlu"].tick.shown)                                # with Ukorz: ticked with him
         bly = rows["Sergeant Bly"]
         bly.scripts.OnEnter(bly)
-        self.assertEqual(self.detail(e)[0], "The game does not say when this one falls, so it is never ticked")
+        self.assertEqual(self.detail(e)[0], "The game gives no word when this boss is defeated, so it is never ticked")
         self.assertEqual(e.errors(), [])
 
     def test_the_tables_drops_are_listed_after_the_ones_you_saw(self):
@@ -44128,7 +44128,7 @@ class GuideGames(unittest.TestCase):
         self.choose(K, "Remy")
         K.Refresh(K)
         facts = plain(K.frame.facts.text)
-        self.assertIn("Their MyPlace, as their HUD tells it:", facts)
+        self.assertIn("Their MyPlace:", facts)
         self.assertIn("Favourite games: Goblin's Twenty-Two.", facts)
         self.assertIn("Goblin's Twenty-Two: the most tokens held 160, debt to the goblin 860.", facts)   # a friend sees it
         self.assertIn("b:160+4+6,o:860", remy.ns.MyPlace.Shared())             # (its own part on the wire)
@@ -45253,7 +45253,7 @@ class SoloTableGames(unittest.TestCase):
         self.press(e, W, "PAD1")
         self.press(e, W, "PAD3")
         e.update(2, 0.5)
-        self.assertEqual(W.frame.said.text.split("\n")[0], "A tie: your toss-in comes back.")
+        self.assertEqual(W.frame.said.text.split("\n")[0], "A tie: you get your toss-in back.")
         self.assertEqual(B.Chips(), 1075)
         self.assertEqual(e.errors(), [])
 
@@ -45742,7 +45742,7 @@ class SoloTableGames(unittest.TestCase):
         self.ended(e, B)                                                           # the house: 16, a 9: it busts
         self.assertEqual([(x.result, x.paid) for x in h.hands.values()], [("bust", 0), ("houseBust", 100)])
         self.assertEqual((h.result, h.bet, h.paid, B.Chips(), B.Bank()), ("split", 100, 100, 1000, 1000))
-        self.assertEqual(f.said.text.split("\n")[0], "Even: your toss-ins come back.")
+        self.assertEqual(f.said.text.split("\n")[0], "Even: you get your toss-ins back.")
         self.assertEqual((plain(f.youName.text), plain(f.youName2.text)), ("26: Bust", "18: Wins"))
         m = e.lua.eval("ControllerCamHUD.ns.db.blackjack")
         self.assertEqual((m.hands, m.won), (1, 0))

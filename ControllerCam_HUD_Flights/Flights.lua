@@ -28,7 +28,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightWeather", kind = "boolean", default = true, command = "flightweather", section = "Quests, chat and map",
     label = "Flights: the weather where you land",
-    tip = "in the last half minute of a flight your character says what the report from where you land says of the weather: the game's own weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with the narrative on, else in chat with the time of day",
+    tip = "in the last half minute of a flight your character mentions the weather report from where you land: the game's weather there once you are over it, or else what the place is usually like (hot and humid in Stranglethorn, snow underfoot in Dun Morogh). On screen with Narrative on, otherwise in chat with the time of day",
 })
 
 F.W, F.H, F.Y = 300, 10, -96   -- the bar: width, height; where it sits under the top of the screen

@@ -20,7 +20,7 @@ ns.ItemActions = A
 ns.RegisterSetting({
     key = "padActions", kind = "boolean", default = true, command = "padactions", section = "Bags, bank and vendor",
     label = "Hold R3 on an item for its actions",
-    tip = "while your bags or the bank are open, holding the right stick button on an item asks what to do with it: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's own bags and item menu stay as they are",
+    tip = "while your bags or the bank are open, hold the right stick button on an item for its actions: try it on, mark it, see its details or destroy it. A tap still sorts or moves, and the game's bags and item menu are unchanged",
 })
 
 A.KEEP_QUALITY = 3                  -- rare and better: the game's own destroying asks you to type DELETE
@@ -178,14 +178,14 @@ function A.Destroy(e)
     Try(C_Container.PickupContainerItem, e.bag, e.slot)
     if not Holding(e.id) then
         Try(Global("ClearCursor"))
-        ns.Say(L["The game kept %s: destroy it from its own bags."]:format(what))
+        ns.Say(L["%s could not be destroyed. Destroy it from the game's bags."]:format(what))
         return false
     end
     Try(Global("DeleteCursorItem"))
     if Holding(e.id) then
         Try(Global("ClearCursor"))
         ns.Note("item actions: the game would not delete item %d", e.id)
-        ns.Say(L["The game kept %s: destroy it from its own bags."]:format(what))
+        ns.Say(L["%s could not be destroyed. Destroy it from the game's bags."]:format(what))
         return false
     end
     ns.Note("item actions: destroyed item %d", e.id)
@@ -313,7 +313,7 @@ function ControllerCamHUD_ItemActions() ns.Protect(ByHand)() end
 BINDING_NAME_CCHUD_ITEMACTIONS = L["Item actions: try on, mark, details or destroy the item you point at"]
 
 ns.RegisterCommand("itemmenu", ByHand, "/cchud itemmenu",
-    "ask what to do with the item you point at: try on, mark, details, destroy")
+    "open the actions for the item you point at: try on, mark, details, destroy")
 
 function A.Describe()
     return {

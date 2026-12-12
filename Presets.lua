@@ -200,7 +200,7 @@ local BUILTIN = {
     {
         id = "classic",
         name = "Classic",
-        desc = "The game's own camera: every setting ControllerCam manages goes back to its default. Your camera distance and your terrain-following setting are left as they are.",
+        desc = "The game's camera: every setting ControllerCam manages goes back to its default. Your camera distance and your terrain-following setting are unchanged.",
         values = {},
     },
 }

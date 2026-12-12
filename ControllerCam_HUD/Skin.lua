@@ -20,7 +20,7 @@ ns.Skin = S
 ns.RegisterSetting({
     key = "skin", kind = "boolean", default = true, command = "skin", section = "Look",
     label = "Restyle the game's own frames",
-    tip = "tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the action bars of the mouse and keyboard UI keep the game's)",
+    tip = "tooltips, buffs, the quest tracker, the minimap, the experience bar, chat tabs and the gamepad bars in the HUD's look (the action bars of the mouse and keyboard UI keep the game's look)",
 })
 
 -- The palette of the dressing

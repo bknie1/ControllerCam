@@ -18,7 +18,7 @@ ns.RegisterSetting({
     key = "shardSpare", kind = "boolean", default = false, command = "shards", section = "Bags, bank and vendor",
     share = false,                                       -- (never switched on by somebody else's setup)
     label = "Destroy spare Soul Shards (Warlock)",
-    tip = "Soul Shards over the number below are destroyed, and one whenever your soul bag is full so the next has room. Those in your other bags go first. Never in a fight. Nothing brings a destroyed shard back",
+    tip = "Soul Shards over the number below are destroyed, and one whenever your soul bag is full so the next has room. Those in your other bags go first. Never in a fight. A destroyed shard cannot be brought back",
 })
 ns.RegisterSetting({
     key = "shardLimit", kind = "number", default = 10, min = 1, max = 60, step = 1, command = "shardlimit",
@@ -142,10 +142,10 @@ function SH.Run(press)
         if ok == false then
             ns.Note("shards: the game would not delete one (%s)", press and "a press" or "by itself")
             if press then
-                ns.Say(L["The game kept your Soul Shards: destroy them from its own bags."])
+                ns.Say(L["Your Soul Shards could not be destroyed. Destroy them from the game's bags."])
             else
                 ns.db.shardRefused = Build()
-                ns.Say(L["The game destroys a Soul Shard only on a press of yours: set a key for Destroy spare Soul Shards in the game's key bindings."])
+                ns.Say(L["A Soul Shard can only be destroyed with a key press. Set a key for Destroy spare Soul Shards in the game's key bindings."])
             end
         end
         if not ok then break end
@@ -175,7 +175,7 @@ end
 function ControllerCamHUD_Shards()
     ns.Protect(function()
         if not SH.running then
-            if SH.Warlock() then ns.Say(L["Spare Soul Shards are kept: /cchud shards on destroys them."]) end
+            if SH.Warlock() then ns.Say(L["Spare Soul Shards are kept. Type /cchud shards on to destroy them."]) end
         elseif SH.Run(true) == 0 and SH.Spare() == 0 then
             ns.Say(L["No Soul Shard is spare."])
         end

@@ -105,7 +105,7 @@ ns.RegisterSetting({
     section = "Bags, bank and vendor",
     choices = { "Smart", "By type", "As in your bags" },
     label = "Bag window: order",
-    tip = "Smart: what you use first (consumables, items with a use), then the rest by kind, junk last and faded. By type: in sections under their own headings. As in your bags: the game's own order",
+    tip = "Smart: what you use first (consumables, items with a use), then the rest by kind, junk last and faded. By type: in sections under their own headings. As in your bags: the game's order",
     onChange = function() if B.open then B.verdicts = {}; B:Update() end end,
 })
 B.ORDER_NAMES = { L["Smart"], L["By type"], L["As in your bags"] }
@@ -878,7 +878,7 @@ function B.SaySold(e)
     local each = M and M.Vendor and Num(Try(M.Vendor, e.id)) or 0
     local worth = each * (e.count or 1)
     if not (inSet or worth >= B.SOLD_SAY) then return false end
-    ns.Say(L["Sold %s: the vendor can sell it back to you."]:format(B.DestroyName(e)))
+    ns.Say(L["Sold %s. You can buy it back from the vendor."]:format(B.DestroyName(e)))
     return true
 end
 B.SecureUse:SetScript("PostClick", ns.Protect(function(_, _, down)
@@ -2703,7 +2703,7 @@ function B.BindTo(e, place)
     ns.Note("bags: bind %s to page %d place %d (slot %d): %s", tostring(e.id), place.page, place.id, place.storage,
         done and "placed" or "refused")
     if not done then
-        ns.Say(L["The game would not put %s on your bar."]:format(name))
+        ns.Say(L["%s could not be put on your bar."]:format(name))
         return false
     end
     ns.Say(L["%s is on your bar, page %d: %s."]:format(name, place.page, B.BarWords(place)))
@@ -3034,7 +3034,7 @@ function B:Destroy()
     if frame and frame.confirm then frame.confirm:Hide() end
     if B.refused or Holding(c.id) then
         if Holding(c.id) then Try(rawget(_G, "ClearCursor")) end
-        ns.Say(L["The game kept %s: destroy it from its own bags."]:format(what))
+        ns.Say(L["%s could not be destroyed. Destroy it from the game's bags."]:format(what))
         self:Layout()
         return false
     end

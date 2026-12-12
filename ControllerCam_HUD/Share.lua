@@ -493,16 +493,16 @@ function SH.FromBox(box)
     end
     ns.Say(L["Settings imported: %d taken, %d left out."]:format(got.taken, got.skipped))
     if got.camera then
-        ns.Say(L["The camera setup came along."])
+        ns.Say(L["The camera setup was imported too."])
     elseif got.camera == false then
-        ns.Say(L["The camera setup was left as it is."] .. (got.cameraWhy and (" " .. got.cameraWhy) or ""))
+        ns.Say(L["The camera setup is unchanged."] .. (got.cameraWhy and (" " .. got.cameraWhy) or ""))
     end
     if got.layout and got.layoutActive then
         ns.Say(L["The game's layout is now '%s'."]:format(got.layout))
     elseif got.layout then
         ns.Say(L["A layout named '%s' was added to the game's Edit Mode. Choose it there to use it (Game Menu > Edit Mode > Layout)."]:format(got.layout))
     elseif got.layout == false then
-        ns.Say(L["The game's layout was left as it is."])
+        ns.Say(L["The game's layout is unchanged."])
     end
 end
 

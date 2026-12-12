@@ -19,7 +19,7 @@ ns.Debug = D
 ns.RegisterSetting({
     key = "debug", kind = "boolean", default = D.DEFAULT, command = "debug", section = "General", share = false,
     label = "Debug reports",
-    tip = "gather the troubleshooting reports by themselves: when you log in, and again when you reload or log out (they are kept in the saved settings)",
+    tip = "gather the troubleshooting reports automatically: when you log in, and again when you reload or log out (they are kept in the saved settings)",
     onChange = function(on)
         ns.Debug.TaintLog()
         if on then ns.Debug.Collect("switched on") end

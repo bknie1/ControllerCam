@@ -43,7 +43,7 @@ ns.CastArt = A
 ns.RegisterSetting({
     key = "castArt", kind = "boolean", default = true, command = "castart", section = "Frames",
     label = "Cast bar animations",
-    tip = "a cast bar shows what is being cast: picks chip at it while mining, lightning runs along it for nature, a vine flowers for a heal, runes take shape for arcane, flames, ice and shades for fire, frost and shadow",
+    tip = "each cast bar is animated by what is being cast: picks chip at it while mining, lightning runs along it for nature, a vine flowers for a heal, runes take shape for arcane, flames, ice and shades for fire, frost and shadow",
 })
 
 -- Which show a kind of cast gets (a kind is a key of CastLook.KINDS, a school, or "fishing")

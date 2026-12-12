@@ -21,7 +21,7 @@ local function Setting(key, label, tip, default)
     ns.RegisterSetting({ key = key, kind = "boolean", default = default, command = key:lower(), section = "Nameplates",
                          label = label, tip = tip })
 end
-Setting("plateValue", "Health number", "the health left, shortened (12.3k), on the bar (not on compact plates: the percent says enough there)", false)
+Setting("plateValue", "Health number", "the health left, shortened (12.3k), on the bar (not on compact plates, where the percent is enough)", false)
 Setting("plateDebuffs", "Your debuffs", "your debuffs on the unit, above its name, with their time", true)
 Setting("plateAllDebuffs", "Everyone's debuffs", "the debuffs the game marks for nameplates from everyone, not only yours", false)
 Setting("plateBuffs", "Enemy buffs", "an enemy's buffs beside its debuffs: the ones that matter (important, enraged, or ones you can dispel or steal), or all of them when Only the effects that matter is off", true)

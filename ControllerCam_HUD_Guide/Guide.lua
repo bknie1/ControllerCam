@@ -669,10 +669,10 @@ function G.WhereLines(id)
         lines[#lines + 1] = GREY .. L["By repute, off humanoids of about level %d to %d."]:format(cloth[2], cloth[3]) .. "|r"
     end
     if #places == 0 and not G.Gathered(kind) then
-        lines[#lines + 1] = GREY .. L["No place noted yet. Loot one, and the guide remembers where."] .. "|r"
+        lines[#lines + 1] = GREY .. L["No place noted yet. Loot one and the place is noted."] .. "|r"
     elseif #places == 0 then
         lines[#lines + 1] = GREY .. (kind == "skinning" and L["Beasts live everywhere, so no one place is best."]
-            or L["Nobody has told the guide where. Take one, and it will remember the place."]) .. "|r"
+            or L["No place known yet. Take one and the place is noted."]) .. "|r"
     end
     return lines, hearsay
 end
@@ -1025,7 +1025,7 @@ end
 function G.MoneyWords(unpriced)
     local M = ns.Market
     if not M.HasData() then
-        return L["Few prices to go by yet. Visit an auction house, and this page fills in."]
+        return L["Few prices to go by yet. Visit an auction house to fill in this page."]
     end
     local text = L["What pays, by the prices you last saw at the auction house."]
     if (unpriced or 0) > 0 then text = text .. "  " .. L["%d things you could gather have no price yet."]:format(unpriced) end

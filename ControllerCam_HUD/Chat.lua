@@ -29,12 +29,12 @@ ns.RegisterSetting({
     key = "chatNotices", kind = "number", default = 2, min = 1, max = 3, command = "chatnotices",
     section = "Quests, chat and map", choices = { "Game's own", "One line", "Hidden" },
     label = "Channel change notices",
-    tip = "the Changed, Joined and Left Channel lines the game writes as you travel: the game's own, gathered into one line (click a channel in it to talk there) or hidden. Warnings about a channel, such as a wrong password or a ban, always show",
+    tip = "the Changed, Joined and Left Channel lines in chat as you travel: as the game writes them, gathered into one line (click a channel in it to talk there), or hidden. Warnings about a channel, such as a wrong password or a ban, always appear",
 })
 ns.RegisterSetting({
     key = "chatSize", kind = "number", default = 20, min = 0, max = 28, command = "chatsize",
     section = "Quests, chat and map", label = "Chat text size",
-    tip = "the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's own size (the game's own setting is left as it is)",
+    tip = "the size of the text in the chat windows, in points: 20 suits a TV across the room (22 works too with names shortened), 0 keeps the game's size (the game's setting is unchanged)",
 })
 ns.RegisterSetting({
     key = "chatSpam", kind = "boolean", default = true, command = "chatspam", section = "Quests, chat and map",
@@ -45,7 +45,7 @@ ns.RegisterSetting({
     key = "chatAds", kind = "number", default = 2, min = 1, max = 3, command = "chatads",
     section = "Quests, chat and map", choices = { "Show all", "Show once", "Hide all" },
     label = "Chat ads",
-    tip = "guild recruitment and selling, buying and service ads in public channels. Show all leaves them be. Show once lets each through the first time, then hides it until you log in anew or reload; an ad nearly word for word counts as the same one. Hide all stops them before they reach the chat. Looking for a group is not an ad, and your group, guild and friends are never hidden",
+    tip = "guild recruitment and selling, buying and service ads in public channels. Show all: every ad appears. Show once: each ad appears the first time, then is hidden until you log in again or reload; an ad repeated nearly word for word counts as the same one. Hide all: no ads in chat. Looking for a group is not an ad, and your group, guild and friends are never hidden",
 })
 
 local REPEAT = 120              -- seconds within which the same message from the same player is a repeat

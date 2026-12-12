@@ -146,8 +146,8 @@ M.DIM_REACH = 4000             -- how far the dim's outer pieces run past ours (
 
 ns.RegisterSetting({
     key = "dungeonMapsInline", kind = "boolean", default = false, command = "dungeonmenu", section = "Quests, chat and map",
-    label = "Dungeons in the map's own list (experimental)",
-    tip = "experimental: adds the dungeons to the game's own map menu, the list each step of the world map's path opens, under its zones (Kalimdor's then lists its dungeons too). It waits until you have opened one of those lists once with the HUD loaded. Should the game start refusing things after you use it, switch it off and say so",
+    label = "Dungeons in the map's list (experimental)",
+    tip = "experimental: adds the dungeons to the game's map menu (the list that opens from each step of the world map's path), under their zones, so Kalimdor's list has its dungeons too. It starts once you have opened one of those lists with the HUD loaded. If the game starts blocking actions after you use it, turn it off and report it",
 })
 
 local view, crumb
@@ -1838,7 +1838,7 @@ function M.DrawBossDetail(boss)
     local th = ns.TextHeight and ns.TextHeight(box.title, 10, width) or 0
     local w = Writer(box, width, 8 + math.max(th + 5, 17))
     if boss.kills then w.Line(0, L["Defeated: %d"]:format(boss.kills), 0.5, 0.85, 0.45)
-    elseif boss.quiet then w.Line(0, L["The game does not say when this one falls, so it is never ticked"], 0.62, 0.58, 0.5)
+    elseif boss.quiet then w.Line(0, L["The game gives no word when this boss is defeated, so it is never ticked"], 0.62, 0.58, 0.5)
     else w.Line(0, L["Not defeated yet"], 0.62, 0.58, 0.5) end
     if boss.rare then w.Line(0, L["A rare: not always there"], 0.75, 0.72, 0.65) end
     local d = M.key and D.byKey[M.key]

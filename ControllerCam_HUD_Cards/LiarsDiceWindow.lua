@@ -304,14 +304,14 @@ function W:Refresh()
     end
     local who, bid, status = "", "", ""
     if not t and not grouped then
-        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Left and right choose how many goblins play. Join a party to play with your friends."]
+        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party to play with your friends."]
     elseif not t then
-        status = L["No table is open in your party. A opens one: your party is told, and each player sits down with a press."]
+        status = L["No table is open in your party. Press A to open one; your party is told, and each player sits down with a press."]
     elseif not seated then
-        status = L["%s's table: %s. A sits you down."]:format(t.host, table.concat(names, ", "))
+        status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if D.Hosting() then
-            status = #names >= 2 and L["Everyone sitting down plays. A rolls the first round."]
+            status = #names >= 2 and L["Everyone sitting down plays. Press A to roll the first round."]
                 or L["Waiting for your party to sit down."]
         else
             status = L["Waiting for %s to roll."]:format(t.host)

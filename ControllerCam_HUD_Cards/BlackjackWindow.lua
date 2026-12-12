@@ -321,7 +321,7 @@ function W:Refresh()
     Seats(h)
     local said = ""
     if not h then
-        said = not B.Over() and (L["Set your toss-in with the d-pad, then A deals."] .. "\n" .. B.Rules()) or ""
+        said = not B.Over() and (L["Set your toss-in with the d-pad, then press A to deal."] .. "\n" .. B.Rules()) or ""
     elseif h.phase == "play" and h.coin then
         said = L["The Lucky Coin took a card back."]
     elseif h.phase == "seats" then
@@ -439,4 +439,4 @@ function ControllerCamHUD_Blackjack() ns.Protect(function() W:Toggle() end)() en
 BINDING_NAME_CCHUD_BLACKJACK = L["Goblin's Twenty-Two"]
 ns.RegisterCommand("blackjack", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
 ns.RegisterCommand("twentytwo", function() W:Toggle() end, "/cchud twentytwo",
-    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Your tokens alone are kept")
+    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Only your tokens are saved")

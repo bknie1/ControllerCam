@@ -1198,7 +1198,7 @@ function ns.ModeChanged()
     if not ns.Apply() then
         ns.modeWaiting = now
         list[#list] = list[#list] .. " (after the fight)"
-        if ns.db.enabled then ns.Say(L["The interface changed in a fight: the HUD follows as soon as it ends."]) end
+        if ns.db.enabled then ns.Say(L["The interface changed during a fight. The HUD updates as soon as the fight ends."]) end
     end
 end
 

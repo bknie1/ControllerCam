@@ -48,19 +48,19 @@ ns.Fishing = F
 ns.RegisterSetting({
     key = "fishRecast", kind = "boolean", default = true, command = "fishrecast", section = "Fishing",
     label = "One press to cast again",
-    tip = "while the float is out, your fishing button hooks the fish and A casts a fresh line in one press; off: A is yours",
+    tip = "while the float is out, press your fishing button to hook the fish and A to cast a fresh line in one press. Off: A works as usual",
 })
 
 ns.RegisterSetting({
     key = "fishBait", kind = "boolean", default = true, command = "fishbait", section = "Fishing",
     label = "Bait on a double press",
-    tip = "press your fishing button twice quickly: the second press puts the best bait in your bags on your pole, when the pole has none",
+    tip = "press your fishing button twice quickly to put the best bait in your bags on your pole, when it has none",
 })
 
 ns.RegisterSetting({
     key = "fishHideBars", kind = "boolean", default = true, command = "fishhidebars", section = "Fishing",
     label = "Gamepad bars put away while fishing",
-    tip = "with a fishing pole in your hands the gamepad bars are hidden, so the water is clear to look at; the fishing prompt shows the button to cast. They are back the moment a fight starts or the pole is put away",
+    tip = "with a fishing pole in your hands the gamepad bars are hidden, so you can see the water clearly; the fishing prompt gives the button to cast. The bars come back as soon as a fight starts or you put the pole away",
 })
 
 F.BARS = "GamepadMainActionBarFrame"
@@ -308,7 +308,7 @@ end
 
 -- (why a trigger is not taken, and the button that fishes now)
 function F.SayTriggers()
-    ns.Say(L["The triggers can't be your fishing button: they choose which gamepad bar is in front, and fishing on one leaves the game refusing its own buttons. Fishing is on %s."]:format(F.KeyName(F.Keys()[1] or F.KEY)))
+    ns.Say(L["The triggers can't be your fishing button. They switch between gamepad bars, and fishing on one stops the game's own buttons from working. Fishing is on %s."]:format(F.KeyName(F.Keys()[1] or F.KEY)))
 end
 
 -- A trigger kept as the fishing button from before: your interact button again, and said why, once
@@ -427,7 +427,7 @@ function F:Prompt()
     end
     local _, name = F.Bait()
     if key and name and not F.BaitLeft() and F.BaitReady() then
-        h.sub:SetText(L["No bait: %s twice to use %s"]:format(KeyName(key), name))
+        h.sub:SetText(L["No bait: press %s twice to use %s"]:format(KeyName(key), name))
         h.sub:Show()
     else
         h.sub:SetText("")
@@ -816,9 +816,9 @@ function F.Describe()
 end
 
 function ControllerCamHUD_Fishing() ns.Protect(function() F:Toggle() end)() end
-BINDING_NAME_CCHUD_FISHING = L["Fishing mode: one button casts and hooks"]
+BINDING_NAME_CCHUD_FISHING = L["Fishing mode: cast and hook with one button"]
 ns.RegisterCommand("fish", function() F:Toggle() end, "/cchud fish",
-    "one-button fishing off for now, or on again (with a pole in your hands it is on by itself)")
+    "one-button fishing off for now, or on again (it turns on automatically with a pole in your hands)")
 -- The buttons by the names on them
 F.NAMES = { a = "PAD1", b = "PAD2", x = "PAD3", y = "PAD4", cross = "PAD1", circle = "PAD2", square = "PAD3",
             triangle = "PAD4", lt = "PADLTRIGGER", rt = "PADRTRIGGER", l2 = "PADLTRIGGER", r2 = "PADRTRIGGER",
@@ -836,6 +836,6 @@ ns.RegisterCommand("fishkey", function(arg)
     Release()
     F:Bind()
     ns.Say(L["Fishing button: %s"]:format(KeyName(key)))
-end, "/cchud fishkey <button>", "the button that fishes: your interact button to begin with (Square or X), or any other but the triggers, which are the game's own for its bars")
+end, "/cchud fishkey <button>", "your fishing button: your interact button by default (Square or X), or any other except the triggers, which switch the game's bars")
 
 ns.RegisterModule("fishing", F)

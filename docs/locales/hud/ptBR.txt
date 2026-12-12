@@ -3,95 +3,95 @@ ativado
 desativado
 uso:
 As alterações são aplicadas quando o combate termina.
-A interface mudou em combate: o HUD acompanha assim que ele terminar.
-%s não está instalado: a pasta %s não está na sua pasta AddOns.
-%s está desligado na lista de AddOns do jogo: marque %s lá para usá-lo.
-Não foi possível carregar %s: o jogo recusou (%s).
+A interface mudou durante um combate. O HUD se atualiza assim que o combate terminar.
+%s não está instalado. A pasta %s não está na sua pasta AddOns.
+%s está desligado na lista de AddOns. Marque %s lá para usá-lo.
+Não foi possível carregar %s (%s).
 %s está desligado: /cchud %s on
 Desligá-lo libera a memória dele no seu próximo /reload.
 Desligá-lo libera a memória dele no seu próximo /reload, quando estes também estiverem desligados: %s.
 Placas de identificação
-nosso visual nas placas de identificação do jogo (as opções de placas dele continuam valendo)
+nosso visual nas placas de identificação (suas opções de placas continuam valendo)
 Quadros de grupo e raide
-desenha nosso visual sobre os quadros de grupo e raide do jogo (a seleção de alvo e as opções deles continuam funcionando)
+nosso visual sobre os quadros de grupo e raide (você ainda pode selecionar alvos por eles, e as opções deles continuam valendo)
 Números estilizados em você
-o dano e a cura que você recebe saltam como seus próprios golpes, em vez do texto rolante do jogo (segue a opção do jogo de texto de combate em você)
+o dano e a cura que você recebe saltam como seus próprios golpes, no lugar do texto de combate rolante (só enquanto o texto de combate em você estiver ligado nas opções do jogo)
 Habilidades prontas
-quando uma habilidade que só um momento permite fica utilizável (Mordida do Mangusto, Sobrepujar, Revanche, Riposta, Contra-ataque) ou o jogo acende uma na sua barra, ela é anunciada em vermelho no topo dos seus avisos de recarga e fica lá enquanto puder ser usada
+quando uma habilidade que você só pode usar por um momento fica utilizável (Mordida do Mangusto, Sobrepujar, Revanche, Riposta, Contra-ataque) ou acende na sua barra, ela aparece em vermelho no topo dos seus avisos de recarga e fica lá enquanto você puder usá-la
 Recargas voltando
 suas habilidades principais sobem e crescem ao lado do personagem nos dois últimos segundos da recarga e explodem em dourado assim que ficam prontas (no lugar de uma barra de recargas)
 Bônus acabando
-um bônus que você lança em si mesmo (um Selo, Escudo Sagrado, um grito ou escudo) avisa junto com suas recargas quando está acabando, e em vermelho assim que some, também se for gasto antes
+um bônus que você lança em si mesmo (um Selo, Escudo Sagrado, um grito ou escudo) aparece junto com suas recargas quando está acabando, e em vermelho assim que some, também se for gasto antes
 Acúmulos no máximo
-quando um bônus seu que acumula está cheio (Echo of Command do paladino com três, Arma da Voragem do xamã com cinco), ele é anunciado em dourado no topo dos seus avisos de recarga e, em combate, fica lá até você gastá-lo
+quando um bônus seu que acumula está cheio (Echo of Command do paladino com três, Arma da Voragem do xamã com cinco), ele aparece em dourado no topo dos seus avisos de recarga e, em combate, fica lá até você gastá-lo
 Bônus à vista
-um bônus seu que pede ação (Lançamento Claro do druida) é anunciado em dourado no topo dos seus avisos de recarga enquanto dura e, em combate, fica lá até ser gasto ou acabar. Cada classe começa com alguns, e você pode adicionar os seus
+um bônus seu que pede ação (Lançamento Claro do druida, Hot Streak do mago) aparece em dourado no topo dos seus avisos de recarga enquanto dura e, em combate, fica lá até você gastá-lo ou ele acabar. Cada classe começa com alguns, e você pode adicionar os seus
 Grandes momentos
 uma rajada é fixada grande e dourada no meio da tela: críticos em sequência, cada um a menos de um segundo do anterior (um golpe duplo, Julgamento e Golpe Sagrado juntos), com o que fizeram juntos (no máximo duas vezes por luta)
 Vibração: suas habilidades-chave
 as habilidades-chave de cada classe têm uma sensação própria no controle (um Julgamento espalha, um Golpe Sagrado estala, Fúria dos Ventos bate três vezes)
 Nossa janela de bolsas (experimental)
-suas bolsas em uma janela própria do HUD, no lugar das do jogo: todos os itens juntos, os espaços vazios no fim, suas bolsas em uma linha própria e filtros rápidos no topo (LB e RB). O banco também enquanto está aberto. Desligado, como começa: as bolsas e o banco do jogo, com nossa ordenação rápida (R3), depósito e retirada rápidos e as linhas extras nas dicas de itens
+suas bolsas em uma janela nossa, no lugar das bolsas do jogo: todos os itens juntos, os espaços vazios no fim, suas bolsas em uma linha e filtros rápidos no topo (LB e RB). O banco também, enquanto está aberto. Desligado por padrão: você usa as bolsas e o banco do jogo, com nossa ordenação rápida (R3), depósito e retirada rápidos e as linhas extras nas dicas
 Aba Mercado na casa de leilões
 uma aba Mercado na casa de leilões: o que nas suas bolsas vale vender lá e por quê, um gráfico de preços ao lado, e anunciar com um toque
 O Mentor: um plano de evolução ao lado da janela da profissão
-enquanto a janela de uma profissão está aberta, um painel ao lado diz quais receitas fazer e quantas para chegar ao máximo, e o que isso exige, até o minério e as ervas; uma estimativa pelas cores das receitas
+enquanto a janela de uma profissão está aberta, um painel ao lado lista quais receitas fazer e quantas para chegar ao máximo, e o que isso exige, até o minério e as ervas; uma estimativa pelas cores das receitas
 Janela da profissão: quantos você poderia fazer com o seu banco
-ao lado do número do jogo de quantas vezes você pode fazer uma receita com as suas bolsas, um segundo número em azul inclui os reagentes do seu banco. Só aparece quando isso dá mais
+ao lado do número do jogo de quantas vezes você pode fazer uma receita com as suas bolsas, um segundo número em azul inclui os reagentes do seu banco. Você só o vê quando ele é maior
 Lista de farm ao lado da lista de missões
 o que você pretende coletar, com quantos tem e quantos quer: suas bolsas e banco e os dos seus outros personagens neste reino. Adicione os reagentes de um plano de evolução com um botão, ou qualquer item
 Aba Conjuntos no transmogrificador
-uma aba Conjuntos na janela de transmogrificação: equipamento da sua coleção que compartilha um nome (Elmo de Ferro Verde, Manoplas de Ferro Verde...) e os conjuntos do próprio jogo, colocados no seu traje com um toque, com Desfazer; nada é mantido nem pago até você apertar Aplicar
+uma aba Conjuntos na janela de transmogrificação: equipamento da sua coleção que compartilha um nome (Elmo de Ferro Verde, Manoplas de Ferro Verde...) e os conjuntos do jogo. Coloque um conjunto no seu traje com um toque, com Desfazer; nada é salvo nem pago até você apertar Aplicar
 Aparência coletada, nas dicas de itens
 sob a dica de equipamentos e cosméticos: se a aparência já está na sua coleção, ou só por outro item com a mesma aparência, para você saber o que é novo
 Bússola de missões
-uma bússola no topo da tela: para onde você olha e onde estão suas missões, cada uma com a distância. A missão para a qual o jogo aponta se destaca
+uma bússola no topo da tela: para onde você olha e onde estão suas missões, cada uma com a distância. A missão para a qual o jogo aponta fica destacada
 Pesca com um botão
-com uma vara de pesca nas mãos: seu botão de interagir para lançar a linha sempre que não houver nada com que interagir, e de novo para fisgar o peixe quando a boia mexer; a pesca é recolhida para você. B para guardar a vara e pegar suas armas de volta
+com uma vara de pesca nas mãos, aperte seu botão de interagir para lançar a linha quando não houver nada com que interagir, e de novo para fisgar o peixe quando a boia mexer. A pesca vai para as suas bolsas. Aperte B para guardar a vara e pegar suas armas de volta
 Capturas guardadas no Guia de campo
 cada captura é anotada na página Peixes do Guia de campo: quantas de cada tipo, onde você a pegou pela primeira vez, e um peso inventado por diversão com o seu melhor de cada uma (/cchud journal abre o guia nessa página)
 Guia de campo
-um diário de tudo o que você aprende jogando: as criaturas que você enfrenta (quanto mais derrota, mais aprende sobre a espécie delas), os lugares por onde passa, cada peixe, erva, minério, couro e tecido, e qualquer outro item que você saqueia ou carrega, com onde você o conseguiu, para que serve, quem vende e quanto rende. Compartilhado pelos seus personagens. A página Dinheiro escolhe o que vale o seu tempo: o que vender do que você tem, o que coletar com suas habilidades, o que fabricar com suas receitas, cada um com seus motivos (/cchud guide o abre)
+um diário de tudo o que você aprende jogando: as criaturas que você enfrenta (quanto mais derrota, mais aprende sobre a espécie delas), os lugares por onde passa, cada peixe, erva, minério, couro e tecido, e qualquer outro item que você saqueia ou carrega, com onde você o conseguiu, para que serve, quem vende e quanto rende. Compartilhado pelos seus personagens. A página Dinheiro lista o que vale o seu tempo: o que vender do que você tem, o que coletar com suas habilidades, o que fabricar com suas receitas, cada um com seus motivos (/cchud guide o abre)
 Interface de pesca
 com uma vara de pescar nas mãos: os peixes da água onde você está (os que você ainda não pegou aqui ficam ocultos), sua perícia em pesca e o que sua isca acrescenta, quantos você pegou e quantos escaparam, quanto tempo sua isca dura, e suas últimas capturas
 Narrativa: personagens nas janelas
-cada janela que o HUD melhora tem alguém que ajuda você, com o retrato e uma frase curta sobre o que está à sua frente e por quê: você mesmo diante das bolsas e à beira d'água, o vendedor, o banqueiro, o chefe dos correios, o mestre de voo, o Corretor na casa de leilões e o Mentor na sua profissão; desligado: as janelas ficam simples e quietas
+cada janela que o HUD complementa tem um personagem que ajuda você, com um retrato e uma frase curta sobre o que está à sua frente e por quê: você mesmo diante das bolsas e à beira d'água, o vendedor, o banqueiro, o chefe dos correios, o mestre de voo, o Corretor na casa de leilões e o Mentor na sua profissão. Desligado: as janelas ficam sem personagens
 Histórias que seu personagem recorda
-seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram volta à lembrança, atravessa a tela e deixa uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Um combate guarda a história, que continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da narrativa ligada. Segure o direcional para a direita para pular uma
+seu personagem é um aventureiro comum do próprio povo e já ouviu muita coisa: num voo, à beira de uma fogueira, numa longa cavalgada ou enquanto a linha está na água, uma história que lhe contaram aparece na tela e termina com uma pergunta. Ele também tem muito mais a dizer em voz alta, e pensamentos sobre cada lugar como alguém do seu povo o veria. Nada se repete até que o resto tenha sido contado. Uma história pausa durante um combate e continua depois; /cchud story pausa ou conta uma agora, /cchud storylater adia as histórias por meia hora. Por enquanto escritas só em inglês. Precisa da Narrativa ligada. Segure o direcional para a direita para pular uma
 Tempo de leitura
-quanto tempo o que seu personagem diz e pensa e as histórias ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que aparece sem aviso. Mais se as linhas somem antes de você lê-las, menos se você lê rápido
+quanto tempo o que seu personagem diz e pensa e as histórias ficam na tela, em porcentagem: 100 é um ritmo tranquilo, com alguns segundos a mais para uma linha que você não esperava. Aumente se as linhas somem antes de você terminar de ler, diminua se você lê rápido
 Liberar a tela para as histórias
-enquanto uma história é contada, fora de combate, a lista de missões, os quadros do seu grupo e o seu esmaecem para que a história tenha toda a largura da tela. Tudo volta de uma vez quando a história termina ou um combate começa. Seu alvo, uma conjuração e as barras ficam
+enquanto uma história é contada fora de combate, a lista de missões, os quadros do seu grupo e o seu esmaecem para dar à história toda a largura da tela. Tudo volta quando a história termina ou um combate começa. Seu alvo, as barras de lançamento e as barras de ação ficam
 Ouvido no caminho
 num zepelim, num barco ou no metrô, ou esperando um no cais ou na torre, de vez em quando você ouve outros passageiros da sua facção conversando: algumas falas entre desconhecidos, no máximo uma vez por viagem. Mais cedo quando há jogadores da sua facção por perto. Por enquanto escrito só em inglês; precisa das histórias ligadas
 Cena da fogueira
-fique parado alguns segundos num acampamento e a tela vira filme por um minuto: a câmera gira ao seu redor, seus grandes momentos desde o último acampamento são contados (chefes, níveis, profissões, novas montarias) e os bônus do acampamento fecham, por classe. Qualquer movimento ou botão encerra
+fique parado alguns segundos num acampamento e a tela vira filme por um minuto: a câmera gira ao seu redor, seus grandes momentos desde o último acampamento são contados (chefes, níveis, profissões, novas montarias) e ele termina com os bônus do acampamento para a sua classe. Mova-se ou aperte qualquer botão para encerrar
 Voos: tempo e contagem regressiva
 num voo, o destino e a duração são ditos no chat, e uma barra no alto da tela faz a contagem regressiva até o pouso; o tempo de cada rota é aprendido com os seus voos
 Voos cinematográficos
-num voo do mestre de voo a tela vira um filme: faixas pretas, o HUD some ao fundo, a câmera se afasta e gira devagar ao redor de você e da sua montaria, com a barra de voo na faixa de cima. O jogo de voo, uma janela ou um botão o interrompem, e ele termina suavemente quando você se aproxima do pouso
+num voo do mestre de voo a tela vira um filme: faixas pretas, o HUD some ao fundo, a câmera se afasta e gira devagar ao redor de você e da sua montaria, com a barra de voo na faixa de cima. Abrir o jogo de voo ou uma janela, ou apertar um botão, o encerra, e ele também termina quando você se aproxima do pouso
 Voos: um jogo no caminho
-num voo, um pequeno jogo é oferecido sob a barra de voo, e um botão o inicia (só esse botão é ocupado até você apertá-lo): faça sua montaria bater as asas sobre as copas das árvores e entre os zepelins, e pegue com a rede os cavaleiros que vêm no sentido contrário, levando-os ao chão em troca de ouro de voo. O mesmo botão de novo é grande altitude: o jogo é guardado e os botões voltam a ser do jogo. Nunca em combate, some ao pousar
+num voo, um pequeno jogo é oferecido sob a barra de voo; aperte um botão para iniciá-lo (só esse botão fica ocupado até você apertá-lo): faça sua montaria bater as asas sobre as copas das árvores e entre os zepelins, e pegue com a rede os cavaleiros que vêm no sentido contrário para levá-los ao chão em troca de ouro de voo. Aperte o mesmo botão de novo para subir à grande altitude, o que guarda o jogo e devolve seus botões. Nunca em combate; termina quando você pousa
 Jogo de voo: fácil
 as melhorias que você compra no jogo de voo continuam suas de um voo para outro e são pagas com todo o ouro de voo que você já ganhou, mas nenhuma partida entra no placar. Desligado: cada partida começa sem melhorias, elas são compradas com o ouro da própria partida, e cada partida entra no placar, ordenada pelas rodadas concluídas
 Tamanho do jogo de voo
 o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (100 é o dobro do que era antes)
 Jogo de voo: sons
-os sons do próprio jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam como efeitos sonoros, no volume que o jogo dá a eles
+sons do jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam no seu volume de efeitos sonoros
 Jogos de cartas
-Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, números selados embaralham as cartas, e cada HUD os confere quando o jogo termina
+Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina
 Jogos de cartas: sons
-os sons do próprio jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa do seu grupo, um sino quando você ganha e uma nota surda quando perde. Tocam como efeitos sonoros, no volume que o jogo tem para eles
+sons do jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa de um grupo, um sino quando você ganha e uma nota surda quando perde. Tocam no seu volume de efeitos sonoros
 Mapas de masmorras
-o caminho no topo do mapa-múndi ganha mais um passo, Masmorras: numa zona, lista as masmorras dela; num continente, as zonas dele com as delas; e cada uma mostra seu mapa. Dentro de uma masmorra para a qual o jogo não tem mapa, o mapa-múndi mostra o da masmorra ao ser aberto, no andar em que você esteve lá por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do próprio jogo
+adiciona um passo Masmorras ao caminho no topo do mapa-múndi: numa zona, lista as masmorras da zona; num continente, as zonas dele e suas masmorras; escolha uma para ver o mapa. Numa masmorra que não tem mapa no jogo, abrir o mapa-múndi mostra o nosso mapa dela, no andar em que você esteve por último. As masmorras novas de WoW: Forever são desenhadas por Santiago Reyes (sreyesmaps.com); as clássicas são os mapas do jogo
 Entradas de masmorras
-um ícone no mapa da zona na entrada de cada masmorra; clicar nele mostra o mapa da masmorra. Uma entrada é conhecida depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o próprio jogo diz onde ela fica
+um ícone no mapa da zona na entrada de cada masmorra; clique nele para ver o mapa da masmorra. Uma entrada é marcada depois que você entrou por ela (com qualquer um dos seus personagens), ou quando o jogo informa onde ela fica
 Conversa de missão (experimental)
-falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Palavras longas demais para a tela rolam com o direcional analógico direito ou a roda do mouse. A janela do jogo continua funcionando invisível por baixo, então o controle faz ali o que sempre faz. Com o Spoken instalado, a voz dele conduz as palavras, e você pode responder enquanto ela fala; segure a direita do direcional para pulá-la. Deixe o Spoken em Voice only para manter os textos dele fora da tela
+falar com um PNJ vira uma cena: você e seu grupo à esquerda, o PNJ à direita e, entre vocês, todas as palavras dele de uma vez, o que a missão pede, suas recompensas e suas respostas, com a escolhida em destaque. Role textos longos com o direcional analógico direito ou a roda do mouse. A janela de missão do jogo continua funcionando, escondida por baixo, então o controle funciona ali como sempre. Com o Spoken instalado, a voz toca antes do texto, e você pode responder enquanto ela fala; segure a direita do direcional para pulá-la. Deixe o Spoken em Voice only para esconder o texto do próprio Spoken
 A do jogo
 As fontes só podem ser escolhidas onde o idioma do jogo é escrito em letras latinas.
 Fonte: %s
-uma fonte para o HUD e os textos do próprio jogo (janelas, dicas, bate-papo, botões); tudo mantém o seu tamanho
+uma fonte para o HUD e os textos do jogo (janelas, dicas, bate-papo, botões); tudo mantém o seu tamanho
 %s e mais %d
 Cores de facção
 Aliado ou inimigo
@@ -105,23 +105,23 @@ Jogador
 PNJs amistosos por reputação
 o nome e a barra de um PNJ amistoso são coloridos pela sua reputação com a facção dele: amarelo neutro, verde amistoso, depois verde-água, turquesa e azul para honrado, reverenciado e exaltado
 A outra facção, bem à vista
-um jogador da outra facção leva o emblema da facção antes do nome e um contorno em volta da barra de vida, azul Aliança ou vermelho Horda, nas placas de nome e no quadro do alvo
+um jogador da outra facção tem o emblema da facção antes do nome e um contorno em volta da barra de vida, azul Aliança ou vermelho Horda, nas placas de nome e no quadro do alvo
 Nomes dos jogadores na cor da classe
-o nome de um jogador na cor da sua classe nas placas de nome e no quadro do alvo, também em campos de batalha onde o jogo esconde a classe (o jogo colore para nós)
+o nome de um jogador na cor da sua classe nas placas de nome e no quadro do alvo, também em campos de batalha, onde a classe fica escondida dos addons (o próprio jogo colore o nome)
 A outra facção: cores
-a cor do contorno e do destaque nas barras da outra facção: a da facção (Aliança azul, Horda vermelho) ou o vermelho de um inimigo, seja qual for a facção
+a cor do contorno e do destaque nas barras da outra facção: a cor da facção (Aliança azul, Horda vermelho) ou o vermelho de inimigo para qualquer facção
 Faixa de execução nas barras inimigas
-um inimigo baixo o bastante para a sua execução (a parte da vida que o próprio feitiço indica: Martelo da Ira, Executar, Tiro Mortal), ou com um quarto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+um inimigo baixo o bastante para a sua execução (a parte da vida dada no texto do feitiço: Martelo da Ira, Executar, Tiro Mortal), ou com um quarto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
 Última fase no seu alvo
-para uma classe com execução, assim que o alvo estiver baixo o bastante: uma borda ardente e trêmula onde a vida termina, e o que resta pulsa como um coração acelerado, mais rápido conforme se esgota. Para no momento em que o alvo é curado para fora do alcance, morre ou muda. Os efeitos sutis e "Reduzir animações" o deixam parado
+para uma classe com execução, assim que o alvo estiver baixo o bastante: uma borda ardente e trêmula onde a vida termina, e o que resta pulsa como um coração acelerado, mais rápido conforme se esgota. Para no momento em que o alvo é curado para fora do alcance, morre ou muda. Com os efeitos sutis ou "Reduzir animações" ligados, ele fica parado
 Escudos nas barras de vida
 quanto um escudo numa unidade ainda vai absorver, como uma faixa azul-prateada a partir do fim da barra de vida: nos seus quadros, no do alvo, nos do grupo e nas placas de nome
 Nomes dos curandeiros a caminho
-quem mais está curando uma unidade, com o nome na barra de vida enquanto a cura está a caminho: nos seus quadros, no do alvo, no grupo e na raide; onde o jogo guarda isso para si, nenhum nome aparece
+quem mais está curando uma unidade, com o nome na barra de vida enquanto a cura está a caminho: nos seus quadros, no do alvo, no grupo e na raide; onde o jogo esconde quem cura, nenhum nome aparece
 Felicidade do ajudante
 ao lado da barra do ajudante, uma faixa fina na cor do humor dele: verde feliz, amarelo contente, vermelho infeliz, com comida ao lado quando precisa ser alimentado. Nada para um ajudante sem humor
 As barras verticais seguem a câmera
-as barras verticais mantêm o lugar ao lado do seu personagem enquanto a câmera aproxima e afasta (coloque-as no Modo de Edição na distância que preferir)
+as barras verticais ficam ao lado do seu personagem enquanto a câmera aproxima e afasta (coloque-as no Modo de Edição na distância que preferir)
 Sobrenomes
 o nome completo de um jogador nos quadros de unidade e nas placas de nome, com sobrenome: Faith Ashborne
 Vida na barra do alvo
@@ -151,11 +151,11 @@ placas
 %s: nenhuma especialização sua usa isso
 %d itens depositados
 %d itens tirados do banco
-%d itens ficaram onde estavam: o jogo não quis movê-los.
+%d itens não puderam ser movidos.
 %d itens vendidos por %s (/cchud sold lista-os)
 Nada para vender.
 Abra o banco primeiro.
-Nada para tirar: o banco não tem nada do que você carrega.
+Nada para tirar. Nada do que você carrega está no banco.
 Materiais
 Suas bolsas estão cheias.
 Nenhum material nas bolsas para guardar.
@@ -168,12 +168,12 @@ Fechar
 Retirada rápida
 tira do banco aquilo de que você já carrega um pouco (materiais, poções, comida), para completar suas bolsas
 Depósito rápido
-guarda no banco o que ele já tem um pouco, e o que você marcou para ele
-materiais de criação para dentro ou fora do banco: todos de uma vez ou um tipo por vez (metal e pedra, tecido, ervas...). Com controle: cima e baixo escolhem, A confirma, B fecha; segurar R3 fora de um item também abre isto
+guarda no banco os itens dos quais você já tem um pouco lá, e os itens que você marcou para o banco
+materiais de criação para dentro ou fora do banco: todos de uma vez ou um tipo por vez (metal e pedra, tecido, ervas...). Com controle: cima e baixo para escolher, A para pegar, B para fechar; segure R3 fora de um item para abrir isto também
 Abra um vendedor primeiro.
 Venda esperta
-vende o que um vendedor paga melhor: lixo, e o que a casa de leilões não faria melhor (listado e confirmado antes); o que vale mais na casa de leilões ou ainda serve às suas profissões fica
-Nada para depositar: seu banco não tem nada do que você carrega, e nada está marcado para ele.
+vende o que um vendedor paga melhor: lixo, e itens que não renderiam mais na casa de leilões (listados para você confirmar antes). Itens que valem mais na casa de leilões, ou que ainda servem às suas profissões, são mantidos
+Nada para depositar. Nada do que você carrega está no seu banco, e nada está marcado para ele.
 Nada está marcado para o banco. Aponte para um item e use Marcar item.
 %d itens, %s
 ...e mais %d
@@ -202,20 +202,20 @@ O movimento rápido funciona com um vendedor (vender), um banqueiro (depositar, 
 Aponte para um item primeiro.
 Movimento rápido: vender, depositar, trocar ou enviar por correio o item para o qual você aponta
 Marcar o item: lixo / mantido / banco / sem marca
-Depositar: guardar no banco o que ele já tem e o que você marcou para ele
+Depositar: guardar no banco os itens que você já tem lá e os itens que você marcou para o banco
 Retirar: tirar do banco aquilo de que você já carrega um pouco
 Venda esperta: o que um vendedor paga melhor, listado e confirmado antes
 Nada vendido ainda nesta sessão.
-A aba de recompra de um vendedor os recupera até você sair do jogo.
+Recompre estes na aba de recompra de um vendedor até sair do jogo.
 Reparado por %s do banco da guilda
 Ouro insuficiente para reparar tudo (%s).
 Reparado por %s
 Melhorias: para quais especializações
 para quais das suas especializações uma melhoria conta, nas dicas, no Mercado e no que nunca é vendido: os talentos ativos agora, seus dois grupos de talentos ou qualquer árvore de talentos da sua classe
-Depositar também guarda o que o banco já tem
-um depósito move cada item do qual seu banco já tem algum (materiais, poções...), além dos itens marcados para o banco; nunca itens cinza, ferramentas ou itens marcados como lixo ou mantidos
+Depositar também guarda os itens que você já tem no banco
+um depósito também move cada item do qual você já tem algum no banco (materiais, poções...), além dos itens marcados para o banco; nunca itens cinza, ferramentas ou itens marcados como lixo ou mantidos
 Reparar com vendedores
-repara tudo assim que um vendedor que repara é aberto
+repara tudo quando você abre um vendedor que repara
 Reparar do banco da guilda
 paga os reparos com o banco da guilda quando sua guilda permite, e com seu próprio ouro caso contrário
 lista o que foi vendido por você nesta sessão, para recomprar algo
@@ -245,7 +245,7 @@ Pegar tudo da caixa de correio (de novo para parar)
 Pegar tudo da caixa de correio
 um botão ao lado de Abrir tudo na caixa de correio: pega o dinheiro e os itens de cada carta, vendas no leilão incluídas, em todas as páginas; cartas com pagamento na entrega não são tocadas
 Correio: assunto pelos anexos
-anexar itens a uma carta preenche o assunto com o que eles são (Tecido de Linho x20, ou o primeiro e quantos mais); um assunto digitado por você não é alterado
+quando você anexa itens a uma carta, o assunto é preenchido com o que eles são (Tecido de Linho x20, ou o primeiro e quantos mais); um assunto digitado por você não é alterado
 pega o dinheiro e os itens de cada carta da caixa de correio aberta (de novo para parar)
 Bolsa
 Banco
@@ -263,14 +263,14 @@ Bolsas organizadas. 1 bolsa ignorada.
 Bolsas organizadas. %d bolsas ignoradas.
 Organize suas bolsas (e o banco enquanto estiver aberto)
 Ouro nesta conta: %s
-Segure R3 sobre um item para experimentá-lo, marcá-lo, ver os detalhes ou destruí-lo: as bolsas do jogo não têm botão para isso.
+Segure R3 sobre um item para experimentá-lo, marcá-lo, ver os detalhes ou destruí-lo. As bolsas do jogo não têm botões para isso.
 Todos os seus personagens: %s
 Quantidade de itens nas dicas
-a dica de um item mostra quantos você tem nas bolsas e no banco, e quantos seus outros personagens têm
+na dica de um item, quantos você tem nas bolsas e no banco, e quantos seus outros personagens têm
 R3 organiza enquanto suas bolsas estão abertas
-enquanto suas bolsas ou o banco estão abertos, o botão do direcional direito os organiza (fora isso, faz o trabalho de sempre)
+enquanto suas bolsas ou o banco estão abertos, aperte o botão do direcional direito para organizá-los (fora isso, ele funciona como sempre)
 R3 move o item para o qual você aponta (banco, vendedor, troca, caixa de correio)
-enquanto um deles está aberto, o botão do direcional direito move o item para o qual você aponta: para dentro ou fora do banco, vendido, para a troca ou para a carta. Sem apontar para nada, ele organiza
+enquanto um deles está aberto, aperte o botão do direcional direito para mover o item para o qual você aponta: para dentro ou fora do banco, para o vendedor, para a troca ou para a carta. Sem nada sob o cursor, ele organiza suas bolsas
 organiza suas bolsas, e o banco enquanto estiver aberto
 lista o ouro de cada um dos seus personagens, e o total
 minerado
@@ -372,16 +372,16 @@ o melhor do tipo que você carrega
 um dos seus personagens usa: %s
 colecionadores procuram isso na casa de leilões
 artesãos compram isso na casa de leilões
-mantido: nada diz que é lixo
+mantido: não marcado nem conhecido como lixo
 poderia render %s na casa de leilões
 Vender em leilão
 nenhum preço lido ainda
 Vender a um vendedor
 um colecionável: fique com ele se quiser
-nada indica que você precise dele
+nenhuma necessidade conhecida
 ainda sem preço de leilão: pedido o custo dos materiais, mais a taxa da casa
 ainda sem preço de leilão: pedido o valor dos materiais do desencantamento
-só os seus estão à venda: pelo preço dos seus, nunca abaixo
+só os seus estão à venda: pelo mesmo preço dos seus, nunca abaixo
 5% abaixo do menor, para uma venda rápida
 o mercado está incomumente baixo hoje: preço perto do usual, para esperar compradores
 logo abaixo do menor: poucos à venda, deve vender
@@ -399,11 +399,11 @@ quanto um item rende com um vendedor, cada um e por uma pilha cheia
 Preços de leilão nas dicas
 a menor compra imediata que você viu para um item na casa de leilões, e há quanto tempo
 Ler a Casa de Leilões ao visitar
-a primeira visita depois de um tempo lê todos os preços de uma vez (o jogo permite a cada 15 minutos); /cchud scan pede isso
+a primeira visita depois de um tempo lê todos os preços de uma vez (permitido uma vez a cada 15 minutos); /cchud scan inicia uma leitura
 Melhor uso de um item
-a dica de um item diz o que fazer com ele: vender na casa de leilões (e quanto a mais isso rende), vender a um vendedor, guardar ou guardar para uma missão
+na dica de um item, o que fazer com ele: vender na casa de leilões (e quanto a mais isso rende), vender a um vendedor, guardar ou guardar para uma missão
 Conselho de itens: na dúvida
-Guardar: só itens cinza e o que você marcar como lixo são aconselhados para venda; todo o resto é mantido, com seus preços. Vender: o que nada diz para manter vai para a casa de leilões onde compensa, senão para um vendedor
+Guardar: só itens cinza e itens que você marcar como lixo são aconselhados para venda; todo o resto é mantido, com seus preços. Vender: itens sem motivo para guardar vão para a casa de leilões onde isso compensa, senão para um vendedor
 Custo de fabricação nas dicas
 para algo que seus personagens fabricam: quanto custam os materiais e quanto rende na casa de leilões depois deles e da taxa da casa
 Vendas rápidas na Casa de Leilões
@@ -420,7 +420,7 @@ Pesca
 %s cada
 Fabrica: %s
 Guardar o que suas profissões ainda precisam
-um item com o qual uma receita de um dos seus personagens ainda dá um ponto de perícia (receitas laranja e amarelas, como o jogo mostra na janela da profissão), que os próximos passos da profissão usam (as receitas dos guias de evolução e as que outro personagem seu conhece, até 75 pontos à frente) ou que fabrica algo que vale mais na casa de leilões que o próprio item, é guardado, não vendido, e a dica dele diz por quê. Um material de Culinária ou Primeiros Socorros também é guardado para uma receita ainda não aprendida, dizendo onde aprendê-la, assim como essa receita e os livros de perícia. As receitas são lidas com a janela da profissão aberta
+um item é guardado, nunca vendido, se uma receita de um dos seus personagens ainda dá um ponto de perícia com ele (receitas laranja e amarelas, como a janela da profissão as colore), se os próximos passos da profissão o usam (as receitas dos guias de evolução e as que outro personagem seu conhece, até 75 pontos à frente) ou se ele fabrica algo que vale mais na casa de leilões que o próprio item; a dica dele dá o motivo. Um material de Culinária ou Primeiros Socorros também é guardado para uma receita ainda não aprendida, dizendo onde aprendê-la, assim como essa receita e os livros de perícia. Abra a janela de cada profissão uma vez para que suas receitas sejam lidas
 %s, que anda pela estrada em %s
 %s em %s
 Qualquer instrutor de %s ensina
@@ -465,7 +465,7 @@ Sua regra
 Detalhes do item: tudo sobre o item para o qual você aponta
 mostra tudo sobre o item para o qual você aponta (ou o indicado): preços, quem o tem, sua marca
 Esse item mudou: aponte para ele de novo.
-O jogo manteve %s: destrua pelas bolsas do próprio jogo.
+Não foi possível destruir %s. Destrua pelas bolsas do jogo.
 %s destruído.
 Destruir
 Este item inicia uma missão.
@@ -489,8 +489,8 @@ Mais
 Não em combate.
 Ações do item: experimentar, marcar, ver detalhes ou destruir o item apontado
 Segure R3 sobre um item para ver as ações
-com as bolsas ou o banco abertos, segurar o botão do analógico direito sobre um item pergunta o que fazer com ele: experimentar, marcar, ver detalhes ou destruir. Um toque continua organizando ou movendo, e as bolsas e o menu de item do jogo ficam como estão
-pergunta o que fazer com o item apontado: experimentar, marcar, detalhes, destruir
+com as bolsas ou o banco abertos, segure o botão do analógico direito sobre um item para ver as ações dele: experimentar, marcar, ver detalhes ou destruir. Um toque continua organizando ou movendo, e as bolsas e o menu de item do jogo não mudam
+abre as ações do item apontado: experimentar, marcar, detalhes, destruir
 sem regra
 %s: favorito, mantido e com estrela no seu espaço
 %s: mantido, nunca vendido
@@ -498,17 +498,17 @@ sem regra
 %s: banco, depositado quando você pedir (nunca vendido)
 %s: sem marca
 Marcas de tipo nos espaços das bolsas
-um pequeno canto em cada item das bolsas e do banco do jogo, na cor do seu tipo: equipamento azul, consumíveis verde, mercadorias âmbar, itens de missão dourado, lixo cinza. Um favorito seu ganha uma estrela dourada, e um item que você marcou como sempre lixo uma moeda, para ver de relance o que fica e o que vai
+um pequeno canto em cada item das bolsas e do banco do jogo, na cor do seu tipo: equipamento azul, consumíveis verde, mercadorias âmbar, itens de missão dourado, lixo cinza. Seus favoritos ganham uma estrela dourada, e os itens que você marcou como sempre lixo uma moeda, para ver de relance o que você guarda e o que vende
 Setas de melhoria nos espaços das bolsas
 uma pequena seta verde no equipamento das bolsas claramente melhor do que o que você usa naquele espaço, para a especialização ativa. Só equipamento que você pode vestir agora, do tipo de armadura do seu nível; anéis, berloques e armas de uma mão são comparados com o mais fraco dos seus dois
-O jogo manteve seus Fragmentos de Alma: destrua-os pelas bolsas dele.
-O jogo só destrói um Fragmento de Alma quando você mesmo pressiona: defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
+Não foi possível destruir seus Fragmentos de Alma. Destrua-os pelas bolsas do jogo.
+Um Fragmento de Alma só pode ser destruído com o aperto de uma tecla. Defina uma tecla para Destruir Fragmentos de Alma sobrando nos atalhos do jogo.
 Fragmentos de Alma sobrando destruídos: %d
-Os Fragmentos de Alma sobrando são mantidos: /cchud shards on os destrói.
+Os Fragmentos de Alma sobrando são mantidos. Digite /cchud shards on para destruí-los.
 Nenhum Fragmento de Alma sobrando.
 Destruir Fragmentos de Alma sobrando
 Destruir Fragmentos de Alma sobrando (Bruxo)
-Os Fragmentos de Alma acima do número abaixo são destruídos, e um quando sua bolsa de almas está cheia, para o próximo ter lugar. Primeiro os das outras bolsas. Nunca em combate. Um fragmento destruído não volta
+Os Fragmentos de Alma acima do número abaixo são destruídos, e um quando sua bolsa de almas está cheia, para o próximo ter lugar. Primeiro os das outras bolsas. Nunca em combate. Um fragmento destruído não pode ser recuperado
 Fragmentos de Alma a manter
 com mais Fragmentos de Alma do que isso nas bolsas, os que passam são destruídos
 Completo
@@ -518,29 +518,29 @@ Nenhum
 Efeitos de acerto e de lançamento
 Completo: os efeitos entram pelas bordas da barra e atingem suas oito áreas de acerto, feridas se abrem abaixo da metade e de um quarto da vida do inimigo, os projéteis carregam e disparam, e cada habilidade principal tem seu próprio visual. Sutil: o mesmo em lugares fixos, com menos peças e sem tremores. Clássico: o visual de antes. Nenhum: apenas cor, efeitos de estado e ícones
 Animações da barra de lançamento
-uma barra de lançamento mostra o que está sendo lançado: picaretas batem nela ao minerar, raios correm por ela com natureza, uma trepadeira floresce com uma cura, runas tomam forma com arcano, chamas, gelo e sombras com fogo, gelo e sombra
+cada barra de lançamento é animada pelo que está sendo lançado: picaretas batem nela ao minerar, raios correm por ela com natureza, uma trepadeira floresce com uma cura, runas tomam forma com arcano, chamas, gelo e sombras com fogo, gelo e sombra
 mostrar cada animação da barra de lançamento uma vez, na sua barra
 mostra as animações de lançamento próprias das habilidades principais uma vez, na sua barra
 Interrompido
 Provável:
-Sua barra de lançamento segue a barra de lançamento do jogo, que neste layout está presa ao quadro do jogador: selecione-a aqui, desmarque Travar no quadro do jogador e depois arraste-a. A nossa vai junto.
-Sua barra de lançamento segue a barra de lançamento do jogo: arraste aquela aqui e a nossa vai junto.
+Nossa barra de lançamento fica onde está a barra de lançamento do jogo. Neste layout essa barra está presa ao quadro do jogador: selecione-a aqui, desmarque Travar no quadro do jogador e depois arraste-a. A nossa barra se move junto.
+Nossa barra de lançamento fica onde está a barra de lançamento do jogo. Arraste a barra do jogo aqui e a nossa se move junto.
 Preparo do lançamento
 sua barra de lançamento brilha mais conforme o lançamento se enche e explode quando acerta
 Contador de lançamentos em sequência
-quando você lança um feitiço logo após outro, um contador da sequência aparece sob sua barra de lançamento, à direita do tempo de lançamento, com o dano que você causou durante ela em números pequenos ao lado; o efeito do feitiço aparece atrás do contador, mais forte conforme a sequência cresce; ele termina quando você para, se move ou é interrompido
+quando você lança um feitiço logo após outro, um contador da sequência aparece sob sua barra de lançamento, à direita do tempo de lançamento, com o dano que você causou durante ela em números pequenos ao lado; o efeito do feitiço aparece atrás do contador, mais forte conforme a sequência cresce. A sequência termina quando você para, se move ou é interrompido
 Efeitos que ajudam sua conjuração
-enquanto você conjura, até três ícones sobre a ponta direita da sua barra de conjuração mostram os efeitos em você que tornam este feitiço mais rápido, gratuito ou mais forte, com quantos restam (x3), para você ver que um proc está sendo usado sem desviar o olhar para seus bônus; só os que o jogo deixa um addon distinguir: ele ilumina o feitiço, o efeito cita o feitiço ou é um dos mais conhecidos
+enquanto você conjura, até três ícones sobre a ponta direita da sua barra de conjuração mostram os efeitos em você que tornam este feitiço mais rápido, gratuito ou mais forte, com quantos restam (x3), para você ver que um proc está sendo usado sem olhar para seus bônus. Só efeitos que um addon consegue identificar: o feitiço acende, o efeito cita o feitiço ou é um dos mais conhecidos
 Boia de pesca
-ao pescar, uma boia balança na sua barra de lançamento e mostra o que provavelmente vai morder aqui
+ao pescar, uma boia balança na sua barra de lançamento, com o que provavelmente vai morder aqui
 Barra de lançamento
-nossa barra de lançamento no lugar da do jogo. Para movê-la, abra o Modo de Edição (Menu do Jogo > Modo de Edição) e arraste a barra de lançamento do jogo: a nossa fica onde ela estiver, com o controle e com mouse e teclado
+nossa barra de lançamento no lugar da do jogo. Para movê-la, abra o Modo de Edição (Menu do Jogo > Modo de Edição) e arraste a barra de lançamento do jogo; a nossa vai para onde ela estiver, com o controle e com mouse e teclado
 Tamanho da barra de lançamento
 o tamanho com que sua barra de lançamento é desenhada, com a boia de pesca e tudo o mais que acontece nela
 Barra de lançamento ao lado das barras verticais
-com as barras verticais ligadas, seu lançamento corre numa barra vertical fina à direita da sua mana, com um pequeno cronômetro e sem texto, no lugar da barra de lançamento abaixo de você (a pesca mantém a sua)
+com as barras verticais ligadas, seu lançamento corre numa barra vertical fina à direita da sua mana, com um pequeno cronômetro e sem texto, no lugar da barra de lançamento abaixo de você (a pesca continua usando a sua própria barra)
 A pesca em destaque
-enquanto você pesca, a barra de lançamento vai para o meio da tela e é desenhada maior: a linha, a boia e o que morde são o evento principal
+enquanto você pesca, a barra de lançamento vai para o meio da tela e é desenhada maior, com a linha, a boia e o que morde
 Selecione um alvo primeiro.
 %d efeitos listados e salvos. Digite /reload para o jogo gravá-los no disco.
 Seus efeitos no alvo
@@ -553,7 +553,7 @@ Penalidades num alvo amigável
 à direita sob a barra de um aliado: as penalidades que você pode dissipar (com borda na cor do tipo), mecânicas de chefe e controle de grupo
 Pontos de combo
 pontos de combo como marcadores acima do nome do alvo
-lista o que o jogo diz sobre os efeitos do seu alvo (para solução de problemas)
+lista os efeitos do seu alvo como o jogo os informa (para solução de problemas)
 Mostrando cada escola de dano uma vez (a última como crítico).
 Os golpes só são desenhados com os efeitos Completo e Sutil.
 Mostrando cada tipo de golpe uma vez (o último como crítico).
@@ -568,7 +568,7 @@ seus acertos fazem a barra atingida piscar e tremer: fogo, gelo, sombra e as dem
 mostra o efeito de acerto de cada escola de dano uma vez no seu alvo e nas placas de identificação
 mostra cada tipo de golpe corpo a corpo e de tiro uma vez no seu alvo e nas placas de identificação
 Cura a caminho na cor da sua escola
-a cura a caminho de uma unidade mostra a cor da cura lançada nela: Sagrado dourado, Natureza verde
+uma cura a caminho na barra de uma unidade é desenhada na cor da cura: Sagrado dourado, Natureza verde
 Curas ao longo do tempo crescem na barra
 raízes e galhos (Natureza) ou fios dourados (Sagrado) crescem sobre a barra do seu alvo, foco ou a sua enquanto dura uma cura ao longo do tempo, e murcham quando ela acaba
 Escudos aparecem como uma proteção
@@ -583,7 +583,7 @@ Branco
 Cor da classe
 Pelo alvo
 Ponto de mira
-a retícula no meio da tela: a do jogo, ou no lugar dela um ponto, anel, anel e ponto, mira em cruz ou divisa do HUD (o temporizador de golpes e os ícones de ação do jogo ficam como estão)
+a retícula no meio da tela: a do jogo, ou no lugar dela nosso ponto, anel, anel e ponto, mira em cruz ou divisa (o temporizador de golpes e os ícones de ação do jogo não mudam)
 Ponto de mira: cor
 branco, a cor da sua classe ou a do seu alvo: vermelho para um inimigo, amarelo para um neutro, verde para um amigo (branco sem alvo)
 Ponto de mira: tamanho
@@ -593,9 +593,9 @@ a opacidade do ponto de mira do HUD
 A vibração do jogo está desativada (ou este controle não consegue vibrar).
 Reproduzindo cada padrão de vibração uma vez.
 Intensidade da vibração
-a força dos nossos padrões, somada à configuração de vibração do próprio jogo
+a força dos nossos padrões, ajustada pela configuração de vibração do jogo
 Vibração do controle
-o controle vibra nos momentos que valem a pena sentir (a intensidade de vibração do próprio jogo vem primeiro)
+o controle vibra nos momentos que valem a pena sentir (ajustado pela intensidade de vibração do jogo)
 Vibração: golpes recebidos
 uma pancada quando você é atingido, mais forte em um golpe grande ou crítico
 Vibração: seus críticos
@@ -614,8 +614,8 @@ Vibração: lançamentos crescem
 enquanto você lança um feitiço com tempo de lançamento, a vibração cresce com a barra e estala quando ele acerta
 Vibração: subir de nível e morte
 uma onda ao subir de nível, um estrondo longo e grave ao morrer
-A barra de luz mostra sua vida
-um controle com barra de luz (DualSense) mostra nela sua vida: de verde a vermelho, pulsando quando está baixa em uma luta
+Vida na barra de luz
+sua vida na barra de luz de um controle que tenha uma (DualSense): de verde a vermelho, pulsando quando está baixa em uma luta
 reproduz cada padrão de vibração uma vez
 novo!
 recorde!
@@ -625,7 +625,7 @@ Bônus recebidos
 Pescas e bônus de acampamento pela tela
 os peixes que você tira da água e os bônus que um acampamento ou um santuário lhe dá são anunciados no alto, no meio da tela: uma pesca chega como uma onda, os bônus entram com brasas
 Reduzir animações
-nada na tela treme, desliza, voa ou estoura: as animações da barra de lançamento, os efeitos de golpe, o movimento das placas de nome, os grandes momentos e os anúncios de pescas e bônus ficam calmos ou parados. Também contam as configurações do próprio jogo para tremor de tela e movimento inesperado da câmera
+nada na tela treme, desliza, voa ou estoura: as animações da barra de lançamento, os efeitos de golpe, o movimento das placas de nome, os grandes momentos e os anúncios de pescas e bônus ficam calmos ou parados. As configurações do jogo para tremor de tela e movimento inesperado da câmera também desligam esses efeitos
 mostra como ficam os anúncios de uma pesca e de bônus
 Ressurreição em %d s
 Fale com o curandeiro espiritual para ressuscitar na próxima onda
@@ -634,26 +634,26 @@ Seu mascote está ficando com fome
 Seu mascote está ficando com fome.
 Seu mascote está com fome: alimente-o.
 Alerta de fome do mascote
-quando seu mascote está contente ou infeliz (com fome): um pedaço de comida perto do topo da tela, pequeno e pulsando enquanto você joga, mais suave com uma linha de texto enquanto a tela descansa; uma vez no chat e um som quando está infeliz. Nada para um mascote feliz
+quando seu mascote está contente ou infeliz (com fome): um pedaço de comida perto do topo da tela, pequeno e pulsando enquanto você joga, mais suave com uma linha de texto enquanto a tela está esmaecida; uma vez no chat e um som quando está infeliz. Nada para um mascote feliz
 %s vende balas
 %s vende flechas
 Restam %d
 Não resta nenhuma
 a cerca de %d metros
 Pouca munição perto de um vendedor (caçador)
-com poucas flechas ou balas, chegar perto de um mercador que as vende avisa no alto da tela: quem, a que distância e quantas restam. Ele aprende enquanto você joga: um mercador é conhecido depois de aberto, ou pela linha sob o nome (arqueiro, armeiro). Nunca em combate
+quando você está com poucas flechas ou balas e chega perto de um mercador que as vende, um aviso no alto da tela diz quem, a que distância e quantas você tem. Os mercadores são aprendidos enquanto você joga: depois de abrir um, ou pela linha sob o nome (arqueiro, armeiro). Nunca em combate
 Pouca munição abaixo de
 quantas flechas ou balas contam como poucas: com menos do que isso nas bolsas, um mercador próximo que as vende é apontado
-Os HUDs que podem ouvir você foram chamados a responder: %s.
+Os HUDs ao alcance foram chamados a responder: %s.
 ninguém para perguntar
 Falar com os HUDs de outros jogadores
-o seu HUD e o deles trocam mensagens silenciosas para jogos e notícias de missões (nunca vistas no chat); desligado, nada é enviado nem lido
-as mensagens silenciosas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
+o seu HUD e os HUDs de outros jogadores trocam mensagens ocultas para jogos e notícias de missões (nunca vistas no chat). Desligado: nada é enviado nem lido
+as mensagens ocultas entre HUDs: o que foi enviado e recebido, e um teste com outro jogador
 Mostrar-se à sua guilda no mapa
 ligado, os membros da sua guilda que também o ligaram veem você no mapa-múndi como um pequeno triângulo, e você os vê; nunca dentro de uma masmorra, uma raide ou um campo de batalha, e nada mais é enviado depois de desligado
 %s tem uma atualização disponível!
 Avisar quando houver uma atualização
-o jogo não dá internet aos addons, então o seu HUD só fica sabendo de uma versão mais nova pelos HUDs de outros jogadores do seu grupo ou guilda; quando isso acontece, uma linha no chat avisa, e depois uma vez a cada login até você atualizar
+os addons não têm acesso à internet, então você só fica sabendo de uma versão mais nova pelos HUDs de outros jogadores do seu grupo ou guilda. Quando isso acontece, você recebe uma linha no chat, e depois uma a cada login até atualizar
 feito
 %s concluída
 Terminando %s.
@@ -662,7 +662,7 @@ uma missão sua
 pronta para entregar
 [%d] %s em %s
 acima do seu nível
-pede um grupo
+precisa de um grupo
 nível baixo
 Seu registro de missões está vazio.
 Recomendado a seguir:
@@ -678,9 +678,9 @@ manter a lista de missões em ordem de distância, com a mais próxima no topo
 Lista de missões: ordem recomendada
 manter a lista de missões em uma ordem recomendada: primeiro as prontas para entregar, depois o que você consegue fazer sozinho começando pela mais próxima, depois as missões acima do seu nível, as de grupo enquanto você está sozinho, e as cinzas por último
 Focar a missão mais próxima
-a missão para a qual o jogo aponta é sempre a mais próxima da sua lista enquanto você viaja; uma que você mesmo focar fica intocada por dez minutos
+enquanto você viaja, a missão marcada para você é sempre a mais próxima da sua lista; uma missão que você mesmo focar continua em foco por dez minutos
 Lista de missões: objetivos curtos
-os objetivos na lista de missões dizem só o necessário, com um ícone do tipo na frente: uma caveira e 0/1 Capitão Pavorerguido, não 0/1 Capitão Pavorerguido morto
+objetivos curtos na lista de missões, com um ícone do tipo na frente: uma caveira e 0/1 Capitão Pavorerguido no lugar de 0/1 Capitão Pavorerguido morto
 Progresso das missões no chat
 uma linha curta no chat quando uma missão avança: Colares de Osso Sangrento: 4/25, um objetivo cumprido, uma missão pronta para entregar
 Progresso das missões para o seu grupo
@@ -689,7 +689,7 @@ Grupo: cada passo, não só a missão concluída
 cada passo das suas missões vai para o chat do grupo (Colares de Osso Sangrento: 4/25), não só uma missão pronta para entregar
 Guardar o que suas missões precisam
 um item que uma missão do seu registro ainda pede, ou um que inicia uma missão que você ainda pode fazer, é marcado como Missão: nunca vendido nem leiloado por você
-dizer uma ordem recomendada para suas missões: entregue o que está pronto, depois a mais próxima que dá para fazer sozinho, depois o resto
+listar uma ordem recomendada para suas missões: entregue o que está pronto, depois a mais próxima que dá para fazer sozinho, depois o resto
 Membro do grupo
 Grupo inteiro
 Mostrar quais missões o grupo compartilha
@@ -699,27 +699,27 @@ Este jogo não tem barras de controle aqui. Clique no item de missão, ou defina
 Não há espaço para outra macro, então o item de missão não tem botão na sua barra.
 Suas barras não podem ser mudadas em combate. Tente de novo depois.
 Primeiro solte o que você está segurando.
-O jogo não quis colocar a macro “Quest Item” na sua barra.
+Não foi possível colocar a macro “Quest Item” na sua barra.
 O item de missão está na sua barra, página %d: %s.
 O item de missão já está na sua barra, página %d: %s.
 Clique direito: o próximo item de missão
-Item de missão: %s usa %s, no seu alvo quando precisa de um. É um botão da sua barra de controle, então funciona em combate também.
+Item de missão: aperte %s para usar %s, no seu alvo quando precisa de um. É um botão da sua barra de controle, então funciona em combate também.
 Item de missão: clique em %s acima das suas barras para usá-lo, no seu alvo quando precisa de um. Ou defina uma tecla para ele nas teclas de atalho do jogo.
 Para alternar entre eles: clique com o botão direito nele, ou defina uma tecla para Próximo item de missão nas teclas de atalho do jogo.
-Seus itens de missão são para outros lugares: cada um aparece onde a missão dele acontece, ou quando seu alvo é o que a missão nomeia.
-O item de missão muda depois do combate: o jogo não deixa um botão mudar durante um.
+Seus itens de missão são para outros lugares. Cada um aparece onde a missão dele acontece, ou quando seu alvo é o que a missão nomeia.
+O item de missão muda depois do combate. Os botões não podem mudar durante um combate.
 Nenhum item de missão nas suas bolsas agora.
 Item de missão agora: %s (%s).
 Próximo item de missão
 Usar o item de missão mostrado acima das suas barras
 Botão do item de missão
-o item que uma missão sua pede para usar (em javalis, por exemplo) fica acima das suas barras com o botão que o usa, enquanto você está onde a missão acontece ou seu alvo é o que ela nomeia; com vários, vem primeiro a missão que você segue ou a que nomeia seu alvo
+o item que uma missão pede para usar (em javalis, por exemplo) aparece acima das suas barras com o botão que o usa, enquanto você está na área da missão ou seu alvo é o que ela nomeia; com vários, vem primeiro a missão que você segue ou a que nomeia seu alvo
 Item de missão na sua barra de controle
 uma vez por personagem, uma macro “Quest Item” vai para o primeiro espaço vazio das suas barras de controle, para o item funcionar com um toque, em combate também; nada é movido nem sobrescrito, e se você a tirar ela não volta (/cchud questitem bar a coloca de novo)
 o item de missão acima das suas barras: passar para o próximo, ou colocar o botão dele na sua barra de controle
 Fora de combate.
 Este cliente não tem barras de controle.
-Este cliente não permite que addons o alterem; use o Modo de Edição.
+Os addons não podem alterar isso neste cliente; use o Modo de Edição.
 barras de controle: %s
 compactas
 completas
@@ -730,9 +730,9 @@ tamanho das barras de controle enquanto as barras compactas estão ativadas, em 
 as barras de controle do jogo no modo compacto ou completo (igual à configuração do Modo de Edição)
 Esmaecer fora de combate
 /cchud fade <parte> on | off ajusta uma; all para todo o esmaecimento.
-as barras do controle, o minimapa, a lista de missões, o medidor de dano e a barra de experiência descansam juntos fora de combate, e voltam para uma luta, um gatilho puxado ou um alvo inimigo
+as barras do controle, o minimapa, a lista de missões, o medidor de dano e a barra de experiência esmaecem juntos fora de combate, e voltam quando um combate começa, você puxa um gatilho ou seleciona um inimigo como alvo
 A tela em repouso
-quão visíveis ficam as partes da tela em repouso fora de combate (0 as esconde)
+quão visíveis ficam as partes esmaecidas da tela fora de combate (0 as esconde)
 Esmaece: barras do controle
 Esmaece: minimapa
 Esmaece: lista de missões
@@ -744,33 +744,33 @@ se esta parte da tela esmaece com o resto fora de combate (desligado: fica sempr
 o esmaecimento da tela fora de combate: o que esmaece (minimapa, lista de missões e o resto), cada um ligado ou desligado
 Salvo: digite /reload para o jogo gravar no disco.
 Botões de postura e de mascote acima das barras
-os botões de posturas e de comandos do mascote ficam onde estavam os ícones verde e vermelho de alvo, para que a roda deles abra inteira na tela; esses ícones são escondidos
+os botões de posturas e de comandos do mascote vão para onde estavam os ícones verde e vermelho de alvo, para que a roda deles abra inteira na tela; esses ícones são escondidos
 Rodas de postura e ajudante na frente e dentro da tela
-as rodas abertas com os botões superiores e gatilhos são desenhadas na frente dos botões da barra e mantidas dentro da tela, também em combate, para que todas as opções apareçam; elas continuam sendo as do jogo
+as rodas abertas com os botões superiores e gatilhos são desenhadas na frente dos botões da barra e mantidas dentro da tela, também em combate, para que você veja todas as opções; elas continuam sendo as rodas do jogo
 listar onde ficam as partes das barras do controle e o que descansa (para diagnóstico)
 Desligado
 Gatilho esquerdo
 Gatilho direito
 Ambos os gatilhos
-%s agora tem %d das habilidades dela na barra de posturas do próprio jogo, que toma o lugar de uma das suas barras de gatilho enquanto você está nessa forma. Reorganize como quiser.
-As ações próprias de uma forma tomam o lugar de
-qual grupo da sua barra do controle as ações próprias de uma forma ou postura substituem enquanto você está nela (urso, felino, postura defensiva...); é a configuração da barra de posturas do próprio jogo, então o jogo faz a troca, em combate também
-Preencher a barra própria de uma forma com as habilidades dela
-na primeira vez que você entra numa forma ou postura, fora de combate, os botões vazios da barra própria dela são preenchidos com as habilidades dessa forma do seu grimório, para que a forma esteja pronta para lutar; o que já está nela fica, e o que você tirar depois continua fora
-Esta especialização começa com a barra de controle que você tem agora. Daqui em diante cada uma mantém a sua: reorganize esta e a outra fica como estava.
+%s agora tem %d das habilidades dela na barra de posturas do jogo, que substitui uma das suas barras de gatilho enquanto você está nessa forma. Reorganize como quiser.
+As ações da forma substituem
+qual grupo da sua barra do controle as ações de uma forma ou postura substituem enquanto você está nela (urso, felino, postura defensiva...). É a configuração da barra de posturas do jogo, então a troca também funciona em combate
+Preencher a barra de uma forma com as habilidades dela
+na primeira vez que você entra numa forma ou postura, fora de combate, os botões vazios da barra dela são preenchidos com as habilidades dessa forma do seu grimório, para que a forma esteja pronta para lutar; o que já está nela fica, e o que você tirar depois continua fora
+Esta especialização começa com a barra de controle que você tem agora. Daqui em diante cada especialização tem a sua própria barra: se você reorganizar esta, a outra não muda.
 Sua barra de controle voltou a ficar como você a deixou nesta especialização.
 Cada especialização com sua própria barra de controle
-o jogo mantém uma única barra de controle para suas duas especializações; com isto, a barra inteira (os três conjuntos e as ações próprias de cada forma) é lembrada para cada especialização e recolocada quando você troca, então você nunca precisa reorganizá-la à mão
+o jogo tem uma única barra de controle para suas duas especializações. Com isto ligado, a barra inteira (os três conjuntos e as ações de cada forma) é salva para cada especialização e restaurada quando você troca, então você nunca precisa reorganizá-la à mão
 Auto
 Genérico
-os do jogo
+padrão do jogo
 Ícones dos botões: %s.
-Nenhum controle está em uso agora, ou o jogo não tem estilos de ícones: será definido quando houver um.
-O jogo não aceitou os ícones dos botões.
-O controle não diz o que é: os ícones ficam como o jogo os tem.
-os ícones que o jogo mostra para os botões do seu controle: auto (pelo controle em uso), xbox, playstation, switch, steam, generic (números), ou game para deixá-los como o jogo os tem
+Nenhum controle está em uso agora, ou o jogo não tem estilos de ícones. Os ícones serão definidos quando um controle estiver em uso.
+Não foi possível definir os ícones dos botões.
+O tipo do controle é desconhecido, então os ícones não mudam.
+os ícones dos botões do seu controle: auto (pelo controle em uso), xbox, playstation, switch, steam, generic (números), ou game para manter os ícones do jogo
 Fileiras de recarga fora das barras do controle
-as fileiras de recarga do jogo ficam sob o alvo em vez de em cima dos botões do controle, um pouco menores (só nos layouts embutidos do jogo: num layout seu elas ficam onde você as pôs)
+as fileiras de recarga do jogo vão para baixo do alvo, longe dos botões do controle, um pouco menores (só nos layouts embutidos do jogo; num layout seu elas ficam onde você as pôs)
 O chat esmaece quando está calmo
 o texto do chat esmaece após alguns segundos sem novas mensagens
 Segundos até o chat esmaecer
@@ -778,13 +778,13 @@ quanto tempo o texto do chat fica antes de esmaecer
 Coordenadas no mapa
 suas coordenadas abaixo do mapa-múndi
 Botão de recarregar junto ao menu do jogo
-enquanto o menu do jogo (Esc) está aberto, há abaixo dele um botão do próprio HUD para recarregar a interface; o menu fica como é
+enquanto o menu do jogo (Esc) está aberto, um botão para recarregar a interface aparece abaixo dele; o menu em si não muda
 Ocultar as mensagens de erro vermelhas do jogo
-"O feitiço ainda não está pronto", "Mana insuficiente" e afins no meio da tela ficam ocultos
+"O feitiço ainda não está pronto", "Mana insuficiente" e afins ficam ocultos no meio da tela
 Ocultar os erros de “ainda não está pronto”
-“O feitiço ainda não está pronto”, “A habilidade ainda não está pronta” e “O item ainda não está pronto” ficam fora do centro da tela; as outras mensagens vermelhas do jogo continuam aparecendo
+“O feitiço ainda não está pronto”, “A habilidade ainda não está pronta” e “O item ainda não está pronto” ficam ocultos no centro da tela; as outras mensagens vermelhas continuam aparecendo
 Ocultar a mensagem de “nada para focar”
-apertar Select sem nenhuma janela aberta só avisa que não há para onde ir; essa linha fica fora do meio da tela
+a mensagem que aparece quando você aperta Select sem nenhuma janela aberta (não há para onde ir) fica oculta no meio da tela
 Oculto
 Do jogo
 Uma linha
@@ -795,19 +795,19 @@ saiu de %s
 %d mensagens ocultadas como spam desde que você entrou.
 %d delas eram recrutamento de guilda repetido.
 Avisos de troca de canal
-as linhas de canal trocado, acessado ou abandonado que o jogo escreve enquanto você viaja: as do jogo, reunidas em uma linha (clique em um canal nela para falar ali) ou ocultas. Alertas sobre um canal, como senha errada ou banimento, sempre aparecem
+as linhas de canal trocado, acessado ou abandonado no chat enquanto você viaja: como o jogo as escreve, reunidas em uma linha (clique em um canal nela para falar ali) ou ocultas. Alertas sobre um canal, como senha errada ou banimento, sempre aparecem
 Tamanho do texto do chat
-o tamanho do texto das janelas de chat, em pontos: 20 serve para uma TV do outro lado da sala (com nomes abreviados, 22 também), 0 mantém o tamanho do jogo (a configuração do jogo não é alterada)
+o tamanho do texto das janelas de chat, em pontos: 20 serve para uma TV do outro lado da sala (com nomes abreviados, 22 também), 0 mantém o tamanho do jogo (a configuração do jogo não muda)
 Ocultar vendedores de ouro e anúncios repetidos
 mensagens que vendem ouro ou serviços com um endereço web, e a mesma mensagem repetida por um jogador, são ocultadas (nunca do seu grupo, guilda ou amigos)
 Anúncios no bate-papo
-recrutamento de guildas e anúncios de venda, compra e serviços nos canais públicos. Todos deixa como estão. Uma vez deixa cada um passar na primeira vez e depois o oculta até você entrar de novo ou recarregar; um anúncio quase igual conta como o mesmo. Nenhum os barra antes de chegarem ao bate-papo. Procurar grupo não é anúncio, e seu grupo, sua guilda e seus amigos nunca são ocultados
+recrutamento de guildas e anúncios de venda, compra e serviços nos canais públicos. Todos: todo anúncio aparece. Uma vez: cada anúncio aparece na primeira vez e depois fica oculto até você entrar de novo ou recarregar; um anúncio repetido quase igual conta como o mesmo. Nenhum: nenhum anúncio no bate-papo. Procurar grupo não é anúncio, e seu grupo, sua guilda e seus amigos nunca são ocultados
 lista as mensagens do chat ocultadas como spam recentemente
 Link da web
 Alguém escreveu isto no chat: abra só se você confiar na pessoa.
 Ctrl+C copia. Cole no seu navegador.
 Links da web clicáveis
-endereços web no chat viram links: clique em um para tê-lo numa caixinha, pronto para copiar (Ctrl+C). Reescreve as linhas do chat do jogo: se o jogo avisar de erros de addons em um campo de batalha ou instância, desligue
+endereços web no chat viram links: clique em um para vê-lo numa caixinha, pronto para copiar (Ctrl+C). Isso altera as linhas do chat do jogo, então, se você receber avisos de erros de addons em um campo de batalha ou instância, desligue
 Um voo é um bom momento para isso.
 Você está jogando há %s.
 Hora de um gole de água
@@ -816,10 +816,10 @@ de vez em quando enquanto você joga, um lembrete gentil para tomar um gole de �
 Lembrete de água a cada (minutos)
 quantos minutos de jogo entre os lembretes para beber água
 Lembrete de água no início de um voo
-um voo é uma pausa natural: o lembrete para beber água vem quando um começa, a menos que o último tenha sido há pouco
+o lembrete para beber água vem quando um voo começa, uma pausa natural, a menos que o último tenha sido há pouco
 mostrar o lembrete para beber água
 Redesenhar os quadros do próprio jogo
-dicas, buffs, o rastreador de missões, o minimapa, a barra de experiência, as abas do chat e as barras de controle no visual do HUD (as barras de ação da interface de mouse e teclado mantêm a do jogo)
+dicas, buffs, o rastreador de missões, o minimapa, a barra de experiência, as abas do chat e as barras de controle no visual do HUD (as barras de ação da interface de mouse e teclado mantêm o visual do jogo)
 Tamanho da barra de experiência
 o tamanho das barras de experiência e reputação enquanto estão redesenhadas, em porcentagem
 Dicas
@@ -837,16 +837,16 @@ as barras de experiência e reputação um pouco menores, com cores próprias
 Chat
 nomes das abas do chat com contorno e a caixa onde você digita em vidro escuro
 Medidor de dano
-o medidor de dano do jogo no visual do HUD: suas barras, inclinadas sobre um fundo escuro, e texto contornado; ele mantém tudo o que faz
+o medidor de dano do jogo no visual do HUD: barras inclinadas sobre um fundo escuro e texto contornado; ele funciona como antes
 Observando suas bolsas e o banco por %d segundos: abra-os, aponte para itens e abra o menu de item do jogo. Depois digite /reload.
 Observação concluída: %d janelas, %d linhas de botões, %d menus. Digite /reload para o jogo gravar em disco.
-observa por um tempo as bolsas, o banco e os menus de item do jogo, para solução de problemas
+registra por um tempo as bolsas, o banco e os menus de item do jogo, para solução de problemas
 verificação: %d de %d passaram
 O jogo não travou desde que você entrou.
 Momentos em que o jogo travou, e a parte do HUD em cada um:
 Os momentos mais lentos do HUD:
 Relatórios de depuração
-reunir os relatórios de diagnóstico sozinhos: ao entrar e de novo ao recarregar ou sair (ficam nas configurações salvas)
+reunir os relatórios de diagnóstico automaticamente: ao entrar e de novo ao recarregar ou sair (ficam nas configurações salvas)
 os momentos em que o jogo travou desde que você entrou, e quanto de cada um foi trabalho do próprio HUD
 o que o jogo esconde da classe do seu alvo e quais formas ainda podem mostrá-la (execute uma vez, em um jogador inimigo num campo de batalha)
 Predefinição do HUD: %s, combinando com a câmera
@@ -858,12 +858,12 @@ Para uma TV: texto maior no HUD e no chat.
 Para um monitor: texto no tamanho normal.
 Nossos quadros voltaram para onde começam. Escolha o layout %s do jogo no Modo de Edição (Menu do Jogo > Modo de Edição > Layout).
 As predefinições definem a distância da câmera
-uma predefinição também leva a câmera à distância para a qual seu layout foi feito, uma vez (depois faça zoom à vontade)
+uma predefinição também ajusta a câmera para a distância para a qual seu layout foi feito, uma vez (depois faça zoom à vontade)
 Ação
 uma visão em terceira pessoa: barras verticais finas ao lado do seu personagem, todos os efeitos ativos; fora de combate tudo esmaece
 nossos quadros onde o WoW sempre os teve, efeitos mais discretos, as barras de controle do jogo do jeito que são
 Mínimo
-só o que você precisa: PNJs amigáveis mostram a placa (com o que fazem) só enquanto você aponta, mira ou os tem como alvo; nomes sem títulos; fora de combate suas barras ficam como um leve sinal (vida baixa sempre aparece)
+só o que você precisa: as placas de PNJs amigáveis (com o que fazem) aparecem só enquanto você aponta, mira ou os tem como alvo; nomes sem títulos; fora de combate suas barras esmaecem até um leve sinal (vida baixa sempre aparece)
 Mundo aberto
 uma tela limpa para explorar: barras finas ao seu lado que descansam esmaecidas, placas sem barras de recurso, bate-papo que esmaece
 Aventura
@@ -881,23 +881,23 @@ após RPGs em primeira pessoa: a câmera perto, suas barras embaixo no centro, o
 Raide
 o posicionamento do WoW com tudo que um grupo precisa: quadros de grupo e raide, porcentagens de vida e níveis nas placas
 Seguir as predefinições do ControllerCam
-escolher uma predefinição de câmera no ControllerCam para todo lugar também escolhe a predefinição do HUD correspondente (a câmera mantém sua própria distância)
+escolher uma predefinição de câmera no ControllerCam para todo lugar também escolhe a predefinição do HUD correspondente (a distância da câmera vem da predefinição de câmera)
 Moderno
 define todo o HUD com uma predefinição: action, classic, minimal, openworld, adventure, soulslike, shooter, crossbar, arpg, compass, raid
 o quadro do alvo e as placas compactos ou completos, os dois de uma vez
 o quadro do alvo compacto ou completo
 dimensionar o texto para uma TV do outro lado da sala ou para um monitor à distância de um braço
-pôr nossos quadros de volta onde começam, para o layout Moderno ou Clássico do próprio jogo
+pôr nossos quadros de volta onde começam, para o layout Moderno ou Clássico do jogo
 Toda a sua configuração (HUD, câmera e o layout do jogo): copie esta linha (Ctrl+C) para guardar ou compartilhar.
 Cole uma linha de configurações do HUD (Ctrl+V) e aceite.
 Essa linha está danificada: copie de novo, por inteiro.
 Essa linha foi feita com uma versão mais nova: atualize o addon.
 Isso não é uma linha de configurações do HUD.
 Configurações importadas: %d usadas, %d deixadas de fora.
-A configuração da câmera veio junto.
-A configuração da câmera ficou como estava.
+A configuração da câmera também foi importada.
+A configuração da câmera não mudou.
 O layout do jogo agora é '%s'.
-O layout do jogo ficou como estava.
+O layout do jogo não mudou.
 suas configurações como uma linha de texto, para guardar ou compartilhar
 pega configurações de uma linha de texto feita com /cchud export
 %s está à vista agora.
@@ -923,7 +923,7 @@ Exportar lista
 Copie esta linha (Ctrl+C) para guardar ou compartilhar a lista.
 a lista da sua classe como uma linha de texto, para guardar ou compartilhar
 Importar lista
-usa uma lista feita com Exportar lista: ela substitui a lista da classe para a qual foi feita
+importa uma lista feita com Exportar lista; ela substitui a lista da classe para a qual foi feita
 Cole uma linha de lista na caixa e pressione Importar lista.
 Remover
 Em você agora, pressione um para mantê-lo à vista:
@@ -931,7 +931,7 @@ Em você agora, pressione um para mantê-lo à vista:
 Trazer de volta
 (seu)
 Adicionado por você. Redefinir a classe o remove.
-Fora de combate, os bônus em você aparecem aqui para adicionar com um toque.
+Fora de combate, os bônus em você aparecem aqui; toque em um para adicioná-lo.
 Seu próximo feitiço não custa mana: use Fogo Estelar, ou outro caro.
 Seu próximo feitiço é lançado mais rápido: um bom momento para Fogo Estelar.
 Ira acerta mais forte por um tempo: lance Ira.
@@ -962,22 +962,22 @@ Executar pode ser usado seja qual for a vida do alvo.
 Sua próxima Batida é instantânea.
 Batida de Escudo está pronta e não custa raiva.
 Sobrepujar pode ser usado.
-manter um bônus à vista: ele é anunciado em dourado enquanto dura (sem nome: a lista)
+manter um bônus à vista: ele aparece em dourado enquanto dura (sem nome: a lista)
 deixar de manter um bônus à vista
 O HUD está ativo, com controle e com mouse e teclado. Suas opções: Opções > AddOns > ControllerCam > HUD, ou /cchud.
-Só a câmera: o HUD descansa e a interface do jogo fica como estava. /cchud on o ativa.
-O jogo não tem espaço para outro layout seu, então '%s' não foi adicionado. Seus layouts são mantidos: apague um no Modo de Edição e depois /cchud setup.
-'%s' também foi adicionado, para a interface de controle. O jogo guarda um layout para cada interface e troca entre eles sozinho: escolha-o uma vez no Modo de Edição enquanto joga com o controle.
-'%s' também foi adicionado, para mouse e teclado. O jogo guarda um layout para cada interface e troca entre eles sozinho: escolha-o uma vez no Modo de Edição enquanto joga com mouse e teclado.
-Com esta interface o jogo usa o próprio layout. '%s' está na lista aqui: Menu do Jogo > Modo de Edição > Layout. O jogo lembra um layout para o controle e outro para mouse e teclado.
-Preparar também a tela para o controle? Isso adiciona um layout chamado CCHUD ao Modo de Edição do jogo, para você escolher lá: ele põe as fileiras de recarga sob o alvo, longe dos botões do controle. Seus próprios layouts são mantidos (/cchud setup oferece isso de novo).
+Só a câmera: o HUD está desligado e a interface do jogo não muda. Digite /cchud on para ligá-lo.
+Você não tem espaço para outro layout, então '%s' não foi adicionado. Seus layouts são mantidos. Apague um no Modo de Edição e depois digite /cchud setup.
+'%s' também foi adicionado, para a interface de controle. O jogo tem um layout para cada interface e troca entre eles automaticamente. Escolha-o uma vez no Modo de Edição enquanto joga com o controle.
+'%s' também foi adicionado, para mouse e teclado. O jogo tem um layout para cada interface e troca entre eles automaticamente. Escolha-o uma vez no Modo de Edição enquanto joga com mouse e teclado.
+Com esta interface o jogo usa o próprio layout. '%s' está na lista em Menu do Jogo > Modo de Edição > Layout. O jogo salva um layout para o controle e outro para mouse e teclado.
+Preparar também a tela para o controle? Isso adiciona um layout chamado CCHUD ao Modo de Edição do jogo para você escolher lá, com as fileiras de recarga sob o alvo, longe dos botões do controle. Seus próprios layouts são mantidos (digite /cchud setup para ver isto de novo).
 Preparar
 Agora não
-Preparar também a tela para o HUD com mouse e teclado? Isso adiciona um layout chamado CCHUD (Mouse/Keyboard) ao Modo de Edição do jogo, para você escolher lá: o layout Moderno do jogo, com as fileiras de recarga sob o alvo. Seus próprios layouts são mantidos (/cchud setup oferece isso de novo).
+Preparar também a tela para o HUD com mouse e teclado? Isso adiciona um layout chamado CCHUD (Mouse/Keyboard) ao Modo de Edição do jogo para você escolher lá: o layout Moderno do jogo, com as fileiras de recarga sob o alvo. Seus próprios layouts são mantidos (digite /cchud setup para ver isto de novo).
 O ControllerCam vem com uma interface para controle, o HUD: seus próprios quadros de unidade, placas de identificação, barra de lançamento e mais enquanto a interface de controle está em uso. Você quer o HUD, ou só a câmera?
 Câmera + HUD
 Só a câmera
-Este cliente não permite que addons alterem o layout.
+Os addons não podem alterar o layout neste cliente.
 perguntar de novo: a câmera com o HUD, ou só a câmera
 oferecer de novo o layout de tela feito para o HUD (Modo de Edição do jogo)
 Exibido enquanto a interface de controle está em uso. Arraste nossos quadros no Modo de Edição do jogo.
@@ -986,7 +986,7 @@ Dimensionado para
 TV
 Monitor
 Ícones dos botões
-os ícones que o jogo mostra para os botões do seu controle: encontrados sozinhos para o controle em uso, ou o tipo que você escolher
+os ícones dos botões do seu controle: detectados pelo controle em uso, ou o tipo que você escolher
 Fonte
 Redefinir o layout do jogo
 Experimente
@@ -1004,10 +1004,10 @@ As configurações dele aparecem aqui quando está ligado.
 HUD
 O painel de opções não está disponível neste cliente.
 Ativado
-todo o HUD; desativado, os quadros do próprio jogo voltam
+todo o HUD. Desativado: os quadros do jogo voltam
 Também na interface de mouse e teclado
-com mouse e teclado, os quadros, placas de nome, alertas e janelas do HUD são os mesmos que com controle; só as barras de ação são as do jogo. Desligado: o HUD se afasta enquanto a interface de controle estiver desligada
-Pôr de lado os quadros do jogo
+com mouse e teclado, os quadros, placas de nome, alertas e janelas do HUD são os mesmos que com controle; só as barras de ação são as do jogo. Desligado: o HUD fica oculto enquanto a interface de controle estiver desligada
+Ocultar os quadros do jogo
 esconde os quadros de jogador, alvo e foco do jogo enquanto os nossos são exibidos
 Janela de bate-papo no canto superior esquerdo
 move a janela de bate-papo para o canto superior esquerdo enquanto o HUD funciona
@@ -1032,7 +1032,7 @@ tamanho do texto dos nossos quadros
 Tamanho dos quadros
 tamanho dos nossos quadros de unidade
 Suas barras em combate
-quão visíveis suas barras, ajudante e foco ficam em combate até algo exigir atenção
+quão visíveis suas barras, ajudante e foco ficam em combate até algo precisar da sua atenção
 Completas com vida abaixo de
 suas barras voltam completas quando sua vida cai abaixo deste valor
 Completas com mana abaixo de
@@ -1040,7 +1040,7 @@ suas barras voltam completas quando sua mana cai abaixo deste valor
 Barra do jogador em repouso
 quão visível a barra do jogador fica com a vida cheia ou fora de combate (0 a oculta)
 Ajuda de vendedor e banco
-o botão Vender lixo do vendedor pergunta o que vender; movimento rápido no vendedor e no banco
+aperte Vender lixo num vendedor para escolher o que vender; movimento rápido no vendedor e no banco
 Mostrar opções avançadas
 todas as configurações, não só os controles principais
 Quadro do jogador
@@ -1052,20 +1052,20 @@ uma pequena barra de ajudante sob a barra do jogador, ou ao lado das barras vert
 Quadro do foco
 nosso quadro do foco
 barras verticais finas de vida e poder ao lado do personagem, para uma visão em terceira pessoa (no lugar da barra do jogador)
-Vender lixo quando um vendedor abrir
-vende o lixo conforme suas regras assim que um vendedor abre
+Vender lixo ao abrir um vendedor
+vende o lixo conforme suas regras quando você abre um vendedor
 Armas e armaduras brancas são lixo
 contar armas e armaduras brancas como sucata (nunca ferramentas, varas de pescar, equipamento com efeito de uso ou o que possa ser uma melhoria; sempre pergunta antes)
 Depositar ao abrir o banco
-itens marcados para o banco e, quando ativado, o que o banco já tem, entram sozinhos
-a opção do jogo; nosso quadro pequeno a acompanha
+itens marcados para o banco e, quando ativado, os itens que você já tem lá são depositados automaticamente
+a opção do jogo; nosso quadro pequeno aparece quando ela está ligada
 Gerenciador de Tempo de Recarga
 o Gerenciador de Tempo de Recarga do jogo
 Exibição de Recursos Pessoais
 sua vida e poder abaixo do seu personagem
 Barras de golpes do jogo
-as barras de golpes do próprio jogo para a mão principal, a mão secundária e a arma de longo alcance (opção do jogo). O temporizador de golpes do HUD as lê, então precisa delas ativadas, e as oculta enquanto as próprias barras aparecem
-O banco pega reagentes sozinho
+as barras de golpes do jogo para a mão principal, a mão secundária e a arma de longo alcance (opção do jogo). O temporizador de golpes do HUD se baseia nelas, então mantenha-as ligadas; elas ficam esmaecidas enquanto as barras do HUD aparecem
+Reagentes vão para o banco automaticamente
 a opção do jogo para o banco
 Dica ao iniciar um buff
 a opção do jogo: a dica de um buff aparece por um instante quando ele é aplicado (IU de controle)
@@ -1128,27 +1128,27 @@ Conselho de itens
 Aparências
 Profissões
 %s  |  Interface de controle: %s  |  em execução: %s
-jogador %s, alvo %s, ajudante %s, foco %s  |  quadros do jogo postos de lado: %s  |  bate-papo movido: %s
+jogador %s, alvo %s, ajudante %s, foco %s  |  quadros do jogo ocultos: %s  |  bate-papo movido: %s
 opções nativas: alvo do alvo %s, Gerenciador de Tempo de Recarga %s, recursos pessoais %s
 tamanho do texto %d%%  |  sombra do texto: %s
 ajuda de vendedor e banco: %s  |  venda automática: %s  |  equipamento branco é lixo: %s
 visibilidade em repouso %d%%  |  escala %d%%  |  cores de classe: %s
 Um HUD de ação minimalista para a interface de controle.
 ativado
-desativado: os quadros do próprio jogo voltaram
+desativado: os quadros do jogo voltaram
 usar também na interface de mouse e teclado: %s
-quadros do jogo postos de lado: %s
+quadros do jogo ocultos: %s
 bate-papo movido para o canto superior esquerdo: %s
 cores de classe: %s
 Este cliente não tem essa opção.
-%s: %s (opção do próprio jogo)
-O jogo não aceitou isso agora.
+%s: %s (opção do jogo)
+Não foi possível mudar isso agora.
 ajuda de vendedor e banco: %s
 venda automática: %s
 equipamento branco é lixo: %s
 A ajuda de vendedor está desativada.
 uso: /cchud sell [junk | recommended | white | green | blue]
-depositar itens marcados quando o banco abrir: %s
+depositar itens marcados ao abrir o banco: %s
 uso: /cchud junk <item> (Shift+clique no item para colocá-lo na linha de bate-papo)
 item %d: lixo, vendido junto com o resto
 item %d: mantido, nunca vendido
@@ -1172,32 +1172,32 @@ Lista de erros limpa.
 Nenhum erro registrado.
 %d erros registrados (o mais recente por último). /cchud errors clear limpa a lista.
 mostrar o estado
-liga ou desliga o HUD (desligado traz de volta os quadros do próprio jogo)
+liga ou desliga o HUD (desligado: os quadros do jogo voltam)
 usar o HUD também na interface de mouse e teclado
-usar nosso quadro para isso, ou o do próprio jogo
+usar nosso quadro para isso, ou o do jogo
 barras verticais finas de vida e poder ao lado do seu personagem
-alvo do alvo (opção do próprio jogo, também nos menus dele)
-o Gerenciador de Tempo de Recarga do jogo (opção do próprio jogo)
-sua vida e poder abaixo do seu personagem (opção do próprio jogo)
-a dica que aparece quando um buff começa (a opção própria do jogo)
-manter visíveis os quadros de jogador e alvo do jogo (on) ou pô-los de lado (off)
+alvo do alvo (opção do jogo, também nos menus dele)
+o Gerenciador de Tempo de Recarga do jogo (opção do jogo)
+sua vida e poder abaixo do seu personagem (opção do jogo)
+a dica que aparece quando um buff começa (opção do jogo)
+manter visíveis os quadros de jogador e alvo do jogo (on) ou ocultá-los (off)
 em um vendedor: escolher o que vender (também: sell junk, sell recommended, sell white | green | blue)
 conta armas e armaduras brancas como lixo
 marcar um item: sempre vendido, nunca vendido, ou para o banco (Shift+clique para colocá-lo na linha de bate-papo)
-no banco: deposita o que o banco já tem e tudo o que está marcado para ele
+no banco: deposita os itens que você já tem lá e todo item marcado para o banco
 no banco: tirar aquilo de que você já carrega um pouco
-depositar assim que o banco abrir
-o banco pega reagentes sozinho (opção do próprio jogo)
+depositar assim que você abrir o banco
+reagentes vão para o banco automaticamente (opção do jogo)
 tamanho do texto, em porcentagem (150 fica bom em uma TV)
 quão visível a barra do jogador fica quando nada acontece (0 a esconde)
 tamanho dos quadros, em porcentagem
-arraste os quadros para onde quiser (o Modo de Edição do jogo também faz isso)
+arraste os quadros para onde quiser (você também pode fazer isso no Modo de Edição do jogo)
 devolver os quadros ao lugar de origem
 reproduz uma luta curta e inventada, para ver como os quadros reagem (de novo para parar)
 compara o que está na tela com as configurações (check all lista cada linha)
 salva uma descrição da interface de controle deste cliente (para solução de problemas)
 mostrar esta lista
-os últimos erros do HUD, mesmo após recarregar (para relatá-los)
+os últimos erros no HUD, guardados também após recarregar (para relatá-los)
 Tudo
 Armadura
 Armas
@@ -1213,7 +1213,7 @@ Reagentes
 Outros
 Nada aqui.
 Espaços vazios
-%s vendido: o vendedor pode vendê-lo de volta.
+%s vendido. Você pode recomprá-lo do vendedor.
 A armadura não pode ser trocada em combate.
 Chaveiro
 Mochila
@@ -1252,7 +1252,7 @@ mantido
 para o banco
 sem marca
 Nenhum espaço livre.
-O jogo não quis colocar %s na sua barra do controle.
+Não foi possível colocar %s na sua barra.
 %s está na sua barra do controle, página %d: %s.
 %s está no cursor: coloque-o em um botão da sua barra do controle.
 Comprar um espaço de bolsa do banco por %s?
@@ -1300,7 +1300,7 @@ Noite
 Com %s
 Benefícios do acampamento em %d:%02d
 A cena da fogueira está desligada.
-A cena da fogueira espera você sair de combate.
+A cena da fogueira começa quando você sair de combate.
 reproduzir a cena da fogueira agora
 Royal flush
 Straight flush até %s
@@ -1313,7 +1313,7 @@ Dois pares: %s e %s
 Par: %s
 Carta alta: %s
 Sua vez na mesa de Briga de Cinco Cartas.
-As cartas da mão %d não batem com os números lacrados da mesa: o HUD de quem dá as cartas as mudou.
+As cartas da mão %d não batem com os números lacrados da mesa. O HUD de quem dá as cartas as mudou.
 %s abriu uma mesa de Briga de Cinco Cartas para o seu grupo. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.
 Jogar contra um PNJ
 Jogar contra %d PNJs
@@ -1346,15 +1346,15 @@ Vez de %s
 Sua vez: %d para igualar, %d s
 Sua vez: %d s
 Vez de %s, %d s
-Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Esquerda e direita escolhem quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
-Nenhuma mesa aberta no seu grupo. A abre uma: seu grupo é avisado, e cada jogador se senta com um toque.
-Mesa de %s: %s. A faz você se sentar.
-Todos que se sentam jogam. A dá a primeira mão.
+Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
+Nenhuma mesa aberta no seu grupo. Aperte A para abrir uma; seu grupo é avisado, e cada jogador se senta com um toque.
+Mesa de %s: %s. Aperte A para se sentar.
+Todos que se sentam jogam. Aperte A para dar a primeira mão.
 Esperando seu grupo se sentar.
 Esperando %s dar as cartas.
 Embaralhando com o número lacrado de cada lugar.
 %s está com todas as fichinhas.
-Suas fichinhas acabaram. A inicia um novo jogo, com %d fichinhas para cada um.
+Suas fichinhas acabaram. Aperte A para iniciar um novo jogo, com %d fichinhas para cada um.
 mão %d
 Contra PNJs, entradas iniciais %d e %d%s
 Mesa de %s, entradas iniciais %d e %d%s
@@ -1398,12 +1398,12 @@ Ter uma aula
 O goblin estourou. Você ganha %d.
 Você ganha %d.
 Você perde %d.
-Ficou no zero: suas entradas voltam para você.
+Ficou no zero: você recebe suas entradas de volta.
 Um natural de uma só facção! Você ganha %d e a moeda da sorte.
 Um natural! Você ganha %d.
 Um natural de uma só facção paga 2 para 1! Você ganha %d.
 Investida do kodo! Cinco cartas: você ganha %d.
-Empate: sua entrada volta para você.
+Empate: você recebe sua entrada de volta.
 Passou de 21: você perde %d.
 O goblin tem um natural. Você perde %d.
 O goblin ganha. Você perde %d.
@@ -1411,7 +1411,7 @@ O goblin não conseguiu pagar tudo.
 A moeda da sorte levou uma carta de volta.
 Investida do kodo
 Você: %d
-Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: você a ganha com um natural de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
+Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: ganhe-a com um natural de uma só facção; ela leva de volta o seu próximo estouro.
 Você esvaziou a bolsa do goblin! A partida é sua.
 A bolsa do goblin está vazia, mas %s tem mais fichinhas que você: a partida é dele.
 Suas fichinhas acabaram: o goblin vence a partida.
@@ -1432,12 +1432,12 @@ Perde
 Estourou
 %s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.
 Sua vez na mesa de Vinte e Dois do Goblin.
-As cartas do saco %d não batem com os números selados da mesa: o HUD do carteador as mudou.
+As cartas do saco %d não batem com os números selados da mesa. O HUD do carteador as mudou.
 Sentando…
 %s joga a própria mão.
 Suas fichinhas acabaram: você assiste ao resto desta partida.
 Sua entrada está na mesa. Esperando os outros.
-Ajuste a entrada com o direcional, depois A a coloca na mesa.
+Ajuste a entrada com o direcional, depois aperte A para colocá-la na mesa.
 Você ficou de fora desta mão.
 Vinte e Dois do Goblin
 Fora
@@ -1448,7 +1448,7 @@ O goblin: %d
 O goblin: %d à mostra
 O goblin
 A bolsa do goblin: %d
-Escolha sua entrada com o direcional, depois A dá as cartas.
+Escolha sua entrada com o direcional, depois aperte A para dar as cartas.
 Os outros jogam suas mãos.
 O goblin compra até vencer a melhor mão de pé, ou estourar.
 %d fichinhas e a moeda da sorte
@@ -1460,11 +1460,11 @@ Você esvaziou a bolsa do goblin!
 O goblin vence a partida
 Você perde %d
 Um empate
-abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só ficam guardadas as fichinhas de quando você joga sozinho
+abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só as suas fichinhas ficam salvas
 Sua vez na mesa de Ossos do Mentiroso.
-Os ossos da rodada %d não batem com os números lacrados da mesa: o HUD do anfitrião os mudou.
+Os ossos da rodada %d não batem com os números lacrados da mesa. O HUD do anfitrião os mudou.
 %s abriu uma mesa de Ossos do Mentiroso para o seu grupo. Abra Ossos do Mentiroso (/cchud bones) para se sentar.
-Sem fichinhas: a mesa dá a você uma nova pilha de %d.
+Sem fichinhas: você recebe uma nova pilha de %d.
 Jogar contra um goblin
 Jogar contra %d goblins
 Sair: aperte de novo
@@ -1481,8 +1481,8 @@ Ossos do Mentiroso
 rodada %d
 Contra goblins
 Mesa de %s
-Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Esquerda e direita escolhem quantos goblins jogam. Entre em um grupo para jogar com seus amigos.
-Todos que se sentam jogam. A rola a primeira rodada.
+Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo para jogar com seus amigos.
+Todos que se sentam jogam. Aperte A para rolar a primeira rodada.
 Esperando %s rolar.
 Rolando com o número lacrado de cada lugar.
 Seu lance
@@ -1728,10 +1728,10 @@ Ganha-se derrotando um elite, um raro ou um chefe entre os %s, ou %d deles (%d a
 Ganha-se derrotando %d %s (%d até agora)
 Derrote um elite, raro ou chefe entre os %s, ou %d deles
 Derrote %d %s
-Partida de Tinderbox %d: um HUD jogou uma carta que não tinha.
-Partida de Tinderbox %d: o HUD do anfitrião deixou passar uma carta contra as regras.
+Partida de Tinderbox %d: foi jogada uma carta que o jogador não tinha.
+Partida de Tinderbox %d: o HUD do anfitrião permitiu uma carta que quebra as regras.
 Sua vez no Tinderbox.
-%s abriu uma mesa de Tinderbox. /cchud tinderbox para sentar.
+%s abriu uma mesa de Tinderbox. Digite /cchud tinderbox para sentar.
 Boneco-alvo
 Jogar contra o Boneco-alvo
 Tirar do draft
@@ -1865,7 +1865,7 @@ Seu bloqueio %d
 Você envia %d
 Bloqueio do rival %d
 Esquiva do rival %d
-As brasas liberam suas cartas de classe, uma após a outra.
+Ganhe brasas para liberar suas cartas de classe, uma após a outra.
 A próxima em %d.
 Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
 %d de %d brasas para %s
@@ -1916,18 +1916,18 @@ SE
 L
 NE
 A bússola de missões está desligada: /cchud compass on
-A bússola precisa saber onde você está, e o jogo não diz isso aqui.
+A bússola precisa da sua posição, e o jogo não a informa aqui.
 Bússola de missões: lugar
 no topo da tela, ou embaixo no lugar da barra de experiência (a barra vai então para o topo)
 Bússola de missões: segue a câmera
-a bússola mostra para onde a câmera olha, não para onde seu personagem olha (eles diferem quando o analógico gira o personagem sem a câmera); desligado: para onde seu personagem olha
+a bússola segue para onde a câmera olha, e não para onde seu personagem olha (eles diferem quando o analógico gira o personagem sem a câmera). Desligado: para onde seu personagem olha
 algumas marcas na bússola de missões, ao seu redor, por vinte segundos
 Modo de pesca: desligado.
-Os gatilhos não podem ser o seu botão de pesca: eles escolhem qual barra do controle fica na frente, e pescar com um faz o jogo recusar os próprios botões. Você pesca com %s.
+Os gatilhos não podem ser o seu botão de pesca. Eles alternam entre as barras do controle, e pescar com um faz os próprios botões do jogo pararem de funcionar. Você pesca com %s.
 Pesca: %s para lançar
 Pesca: %s ou clique aqui para lançar
 Pesca: clique aqui para lançar
-Sem isca: %s duas vezes para usar %s
+Sem isca: aperte %s duas vezes para usar %s
 %s para guardar a vara
 Clique aqui para guardar a vara
 %s para suas capturas, iscas e o placar da guilda
@@ -1939,16 +1939,16 @@ Modo pesca: %s para lançar a linha, e de novo para fisgar o peixe quando a boia
 Clique com o botão direito na boia para fisgar, ou clique aqui para lançar de novo
 O modo de pesca precisa de uma vara de pescar nas suas mãos.
 Você não conhece Pesca.
-Modo de pesca: um botão lança e fisga
+Modo de pesca: lance e fisgue com um botão
 Botão de pesca: %s
 Lançar de novo com um toque
-enquanto a boia está na água, seu botão de pesca fisga o peixe e A lança de novo com um toque; desligado: A é seu
+enquanto a boia está na água, aperte seu botão de pesca para fisgar o peixe e A para lançar de novo com um toque. Desligado: A funciona como sempre
 Isca com toque duplo
-aperte seu botão de pesca duas vezes rápido: o segundo toque coloca a melhor isca das suas bolsas na vara, quando a vara não tem nenhuma
+aperte seu botão de pesca duas vezes rápido para colocar a melhor isca das suas bolsas na vara, quando ela não tem nenhuma
 Barras do controle ocultas ao pescar
-com uma vara de pesca nas mãos as barras do controle ficam ocultas, para ver bem a água; o aviso de pesca mostra o botão para lançar. Elas voltam assim que um combate começa ou a vara é guardada
-pesca com um botão desligada por ora, ou ligada de novo (com uma vara nas mãos ela liga sozinha)
-o botão que pesca: no começo o seu botão de interagir (Quadrado ou X), ou qualquer outro menos os gatilhos, que são do jogo para as barras dele
+com uma vara de pesca nas mãos as barras do controle ficam ocultas, para você ver bem a água; o aviso de pesca mostra o botão para lançar. As barras voltam assim que um combate começa ou você guarda a vara
+pesca com um botão desligada por ora, ou ligada de novo (ela liga automaticamente com uma vara nas mãos)
+seu botão de pesca: por padrão o seu botão de interagir (Quadrado ou X), ou qualquer outro menos os gatilhos, que alternam as barras do jogo
 O litoral de Durotar é rocha vermelha e água rasa e morna. Os trolls das Ilhas do Eco dizem que a cavala passa em maior número quando a maré traz o cheiro das fogueiras de cozinha das ilhas.
 Os lagos de Mulgore são pequenos, límpidos e pacientes. Os tauren pescam neles como fazem todo o resto: devagar e com gratidão.
 Todo oásis dos Sertões é um ponto de encontro. Seja lá o que beba ali de dia, alguma coisa nada por baixo à noite.
@@ -2049,7 +2049,7 @@ Isca %s
 Sem isca
 Pegos %d
 Anzol simples
-Este é o jogo como ele vem, com um alcance regular, um peixe regular e o peso inteiro por um curioso.
+A isca padrão: um alcance regular, um peixe regular e o peso inteiro por um curioso.
 Colher brilhante
 O brilho dela vai longe, então sua isca alcança um terço a mais e o medidor enche mais rápido. Ela atrai os peixes vistosos, por isso Marcas finas aparecem cerca de duas vezes mais, mas um peixe curioso acrescenta só metade do peso.
 Chumbada
@@ -2072,9 +2072,9 @@ O jogo de pesca é jogado com controle, na interface de controle.
 O jogo de pesca está desligado: /cchud fishgame on
 O jogo de pesca é jogado com uma vara de pesca nas mãos.
 Um jogo enquanto a boia está na água
-com uma vara de pesca nas mãos, um pequeno jogo é oferecido na barra de lançamento, e um botão o inicia (só esse botão é ocupado, nunca um que a sua pesca use): segure um gatilho e sua isca corre pela linha, solte e ela volta à deriva; mantenha-a junto à sombra do peixe. Quanto melhor você jogar, mais pesado o peso inventado da próxima captura. O mesmo botão o guarda. Nunca mexe no seu lançamento nem na captura
+com uma vara de pesca nas mãos, um pequeno jogo é oferecido na barra de lançamento; aperte um botão para iniciá-lo (só esse botão fica ocupado, nunca um com que você pesca): segure um gatilho e sua isca corre pela linha, solte e ela volta à deriva; mantenha-a junto à sombra do peixe. Quanto melhor você jogar, mais pesado o peso inventado da próxima captura. Aperte o mesmo botão para guardá-lo. Seu lançamento e sua captura não são afetados
 Guia de campo no botão do jogo de pesca
-com uma vara de pesca nas mãos e sem linha na água, o botão do jogo de pesca (Y) abre o Guia de campo na página Peixes, onde ficam suas capturas, suas iscas e o placar da sua guilda; enquanto a boia está na água ele é do jogo, como antes. Nenhum outro botão é tomado. Desligado: entre os lances esse botão faz o que fazia
+com uma vara de pesca nas mãos e sem linha na água, aperte o botão do jogo de pesca (Y) para abrir o Guia de campo na página Peixes, com suas capturas, suas iscas e o placar da sua guilda; enquanto a boia está na água, o botão funciona para o jogo de pesca como antes. Nenhum outro botão fica ocupado. Desligado: entre os lances o botão funciona como sempre
 com uma vara de pesca nas mãos: iniciar o jogo de pesca, ou guardá-lo e trazê-lo de volta
 Todos os peixes
 Suas capturas
@@ -2100,11 +2100,11 @@ Mais pesado: %s, em %s
 Primeira captura: %s
 Você conhece este peixe por inteiro, com três estrelas nas quatro.
 Ainda não pescado
-Por ouvir dizer é o que os coletores contam do velho mundo. O guia corrige isso com o que você mesmo coleta.
+Por ouvir dizer é o que os coletores contam do velho mundo. O que você mesmo coleta substitui isso.
 Onde
 Pegos aqui: %d
 Tipos encontrados aqui: %d
-Sua. %s a coloca em uso.
+Sua. Aperte %s para usá-la.
 As iscas são para o jogo de pesca, que está desligado (/cchud fishgame on).
 Por nome
 Por preço
@@ -2126,14 +2126,14 @@ você
 Você não está em uma guilda. O placar é para os pescadores de uma guilda.
 Entre para compartilhar suas melhores capturas com sua guilda e ver as deles. Só sua guilda as ouve, e nada é enviado até você entrar.
 Nada ouvido da sua guilda ainda. Suas melhores capturas vão para sua guilda, e as deles chegam aqui.
-Ouvido de %d pescadores da sua guilda. Cada captura é como o próprio HUD deles diz.
+Ouvido de %d pescadores da sua guilda. Cada captura é como o HUD deles a informou.
 Placar da guilda: você não entrou
 Placar da guilda: nenhum companheiro tem captura aqui ainda
 Placar da guilda: você tem %d de %d recordes aqui
 O mais pesado da sua guilda aqui: %s, %s
 O mais pesado da sua guilda aqui é seu: %s
 O placar de pesca da sua guilda
-ao entrar, suas melhores capturas vão discretamente para sua guilda, e as dos seus companheiros chegam ao placar da guilda, na página Peixes do Guia de campo, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
+ao entrar: suas melhores capturas são enviadas para sua guilda em segundo plano, e as capturas dos seus companheiros aparecem no placar da guilda, na página Peixes do Guia de campo, como os HUDs deles as informam. Desligado: nada é enviado nem lido
 Voo
 pouso antecipado
 pouso no próximo ponto de voo
@@ -2189,7 +2189,7 @@ ar quente e molhado, e o cheiro do pântano
 Voos: sua montaria ao longo da barra
 um grifo, uma mantícora ou um morcego (o que o mestre de voo lhe deu) plana pela barra do voo até onde você pousa
 Voos: o tempo onde você pousa
-no último meio minuto de um voo, seu personagem diz o que o boletim do lugar onde você pousa diz sobre o tempo: o próprio clima do jogo lá quando você está sobre ele, ou então como o lugar costuma ser (quente e úmido em Selva do Espinhaço, neve sob os pés em Dun Morogh). Na tela com a narrativa ligada, senão no chat com a hora do dia
+no último meio minuto de um voo, seu personagem fala do boletim do tempo do lugar onde você pousa: o clima do jogo lá quando você está sobre ele, ou então como o lugar costuma ser (quente e úmido em Selva do Espinhaço, neve sob os pés em Dun Morogh). Na tela com a Narrativa ligada, senão no chat com a hora do dia
 listar as rotas de voo cujo tempo é conhecido
 cada rede conta de %d%% a %d%%
 as redes voam de %d%% a %d%% da velocidade
@@ -2309,7 +2309,7 @@ Quedas: %d, -%d de ouro
 +%d de ouro bônus: a rodada em que você pousou, fora do placar
 Primeiro no placar!
 Fim do voo
-O jogo fácil não tem lugar no placar
+Partidas fáceis não entram no placar
 Lugar %d de %d no placar
 Fora do placar desta vez
 O jogo de voo é jogado com controle, na interface de controle.
@@ -2333,7 +2333,7 @@ um golpe embaça seu lança-redes por menos tempo
 num voo: iniciar o jogo de voo, ou levá-lo à grande altitude e de volta
 o jogo de voo: o placar de todas as partidas, seu ouro de voo e suas melhorias
 Jogo de voo: o placar da sua guilda
-ao entrar, uma partida que entra no seu placar vai discretamente para sua guilda, e as partidas dos seus companheiros entram no placar ao fim de um voo, ordenadas por rodadas vencidas, cada uma como o próprio HUD deles diz; desligado, nada é enviado nem lido
+ao entrar: uma partida que entra no seu placar é enviada para sua guilda em segundo plano, e as partidas dos seus companheiros entram no placar ao fim de um voo, ordenadas por rodadas vencidas, como os HUDs deles as informam. Desligado: nada é enviado nem lido
 Voos cinematográficos: a câmera gira ao seu redor
 no filme, a câmera gira devagar ao redor de você e da sua montaria, uma volta inteira em cerca de um minuto e meio, e volta para trás de você antes do pouso. Desligado: uma cena parada
 Offline
@@ -2370,9 +2370,9 @@ alguns escapam abaixo de %d
 Pontos que você conhece neste mapa: %d. O mais próximo fica a %d metros.
 Pontos que você conhece: %d, a maioria em %s.
 Pelo que se diz, de humanoides de nível %d a %d aproximadamente.
-Nenhum lugar anotado ainda. Saqueie um, e o guia vai lembrar onde.
+Nenhum lugar anotado ainda. Saqueie um e o lugar será anotado.
 Há feras em toda parte, então nenhum lugar é o melhor.
-Ninguém contou ao guia onde. Colete um, e ele vai lembrar do lugar.
+Nenhum lugar conhecido ainda. Colete um e o lugar será anotado.
 %d no banco
 %d nos seus outros personagens
 Você tem %d
@@ -2390,7 +2390,7 @@ Vende por %s cada na casa de leilões.
 Estes são preços por unidade. Quanto você coleta em uma hora depende de você.
 depois da taxa da casa
 Criado com a sua perícia %s.
-Ainda há poucos preços. Visite uma casa de leilões e esta página se enche.
+Ainda há poucos preços. Visite uma casa de leilões para preencher esta página.
 O que dá dinheiro, pelos preços que você viu por último na casa de leilões.
 %d coisas que você poderia coletar ainda não têm preço.
 há %d min
@@ -2403,7 +2403,7 @@ ontem
 [Guia de campo] %s: entrada completa
 [Guia de campo] %s: você sabe mais
 Novidades do guia de campo
-uma linha no chat quando seu guia de campo aprende algo: a espécie e o lar de uma criatura, seus hábitos, o que ela carrega, um lugar novo. Guardada até a luta acabar
+uma linha no chat quando você aprende algo novo para o seu Guia de campo: a espécie e o lar de uma criatura, seus hábitos, o que ela carrega, um lugar novo. Guardada até a luta acabar
 o que é e onde vive
 seus hábitos
 o que carrega
@@ -2453,7 +2453,7 @@ derrotadas por você
 ainda não enfrentadas
 Por mais derrotadas
 Ler
-Nenhuma criatura encontrada ainda. Cada uma que você vê entra aqui, e cada uma que derrota ensina mais sobre a espécie dela.
+Nenhuma criatura encontrada ainda. Cada criatura que você vê é adicionada aqui, e você aprende mais sobre uma espécie a cada uma que derrota.
 Nenhuma fera encontrada ainda. Os lobos, javalis e coelhos que você encontrar entram aqui.
 %d lugares dentro
 visitado uma vez
@@ -2490,7 +2490,7 @@ Aprendido em %s por %s.
 Antes: %s
 Criaturas conhecidas: %d (%d por completo).  Lugares: %d.  Compartilhado por todos os seus personagens.
 Abrir
-Nada aqui ainda. Cada criatura, lugar e achado que o Guia de campo registrar aparecerá aqui, o mais novo primeiro, e também cada coisa nova que ele aprender sobre eles.
+Nada aqui ainda. Cada criatura, lugar e achado do Guia de campo aparece aqui, o mais novo primeiro, junto com cada coisa nova que você aprender sobre eles.
 Jogo de voo
 Placar de pesca da guilda
 seu grupo
@@ -2526,19 +2526,19 @@ Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a p
 Conquistas: %d de %d
 Fichinhas %d (o máximo que você teve: %d). Jogos vencidos %d de %d.
 Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou na mesa do seu grupo.
-Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
+Nenhuma partida ainda. Jogue o jogo de voo durante um voo.
 Suas: %d rodadas, %s
 Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
 %s: %d rodadas, %s
 Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
 %s: %s, %.1f lb
 um peixe
-A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
-A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
-A abre. O goblin sempre distribui e joga para te vencer. Uma aula ensina a manter a contagem.
-A abre. Jogue contra goblins ou abra uma mesa para o seu grupo.
-O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
-Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
+Aperte A para abrir. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
+Aperte A para abrir. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
+Aperte A para abrir. O goblin sempre distribui e joga para te vencer. Faça uma aula para aprender a manter a contagem.
+Aperte A para abrir. Jogue contra goblins ou abra uma mesa para o seu grupo.
+Jogue o jogo de voo durante um voo. As melhores partidas da sua guilda aparecem enquanto eles voam.
+Sua melhor pesca de cada tipo é enviada para a sua guilda, e as deles para você. O resto está na página Peixes.
 HUD %s, ouvido por %s, %s
 No seu grupo: nenhum HUD ouvido
 Jogos favoritos: %s.
@@ -2557,37 +2557,37 @@ Sua nota da guilda diz que este é um alt de %s.
 Alt de %s, segundo a nota da guilda.
 As notas da guilda dizem que estes são seus alts: %s.
 Os alts dele, segundo as notas da guilda: %s.
-No seu grupo. O HUD dele não foi ouvido: talvez ele não tenha, ou as mensagens dele ainda não chegam até você.
-O HUD dele diz ser a versão %s.
+No seu grupo. Nenhuma notícia do HUD dele ainda: talvez ele não tenha, ou as mensagens dele ainda não chegaram até você.
+HUD dele: versão %s.
 Ouvido pela última vez %s, por %s.
 No seu grupo.
 Joga: %s.
 Nenhum jogo conhecido ainda.
-Na sua lista de ignorados: o que o HUD dele diz não é mostrado.
-Nenhum MyPlace recebido: o HUD dele é mais antigo ou ainda não te cumprimentou.
+Na sua lista de ignorados: os detalhes do HUD dele ficam ocultos.
+Nenhum MyPlace recebido: o HUD dele é mais antigo ou ainda não te enviou um olá.
 Mantém o MyPlace em privado.
-O MyPlace dele, segundo o HUD:
+O MyPlace dele:
 Não ouvido há um tempo: talvez tenha saído do jogo.
 MyPlace: %s
 Me adiciona no MyPlace: seus jogos favoritos e recordes
-Não compartilhado: outros HUDs só veem que você tem o HUD
+Não compartilhado: outros jogadores só veem que você tem o HUD
 Compartilhar meu MyPlace
-Ligado: seus jogos favoritos e recordes vão junto com seu cumprimento
-Desligado: outros HUDs só veem que você tem o HUD
+Ligado: seus jogos favoritos e recordes são enviados com seu olá
+Desligado: outros jogadores só veem que você tem o HUD
 Favorito: %s
 Um dos seus favoritos
 Não é favorito
 %s (este personagem)
 Vinculado: os outros o veem como um dos seus personagens
-Não vinculado: para os outros é outro jogador
-O que os HUDs de outros jogadores ouvem de %s:
-Não compartilhado: outros HUDs só ouvem que %s tem o HUD, a versão dele e os jogos que ele joga. Compartilhado, ouviriam:
+Não vinculado: aparece para os outros como outro jogador
+O que outros jogadores veem de %s:
+Não compartilhado: outros jogadores só veem que %s tem o HUD, a versão dele e os jogos que ele joga. Se compartilhado, veriam:
 Seu HUD: versão %s.
-A conexão com os HUDs de outros jogadores está desligada: ninguém recebe seu MyPlace agora.
-Me adiciona no MyPlace. A abre suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais personagens seus estão vinculados. Seu grupo recebe uma mudança logo depois; sua guilda, no seu próximo login.
-Ligado: outros HUDs ouvem seus jogos favoritos, seus recordes e os personagens que você vinculou. Desligado: só ouvem que você tem o HUD, a versão dele e os jogos que ele joga, que um jogo de mesa precisa.
+A conexão com os HUDs de outros jogadores está desligada, então ninguém pode ver seu MyPlace.
+Me adiciona no MyPlace. Aperte A para ver suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais personagens seus estão vinculados. Seu grupo vê uma mudança logo depois; sua guilda, no seu próximo login.
+Ligado: outros jogadores veem seus jogos favoritos, seus recordes e os personagens que você vinculou. Desligado: só veem que você tem o HUD, a versão dele e os jogos que ele joga, que um jogo de mesa precisa.
 Seus jogos favoritos aparecem no seu MyPlace.
-Personagens vinculados aparecem no MyPlace uns dos outros como de um só jogador. Nada mais vincula seus personagens: só os que você vincula aqui e uma nota da guilda como “alt de Remy”.
+Personagens vinculados aparecem no MyPlace uns dos outros como de um só jogador. Seus personagens só são vinculados aqui, ou por uma nota da guilda como “alt de Remy”.
 jogos
 jogadores
 Perguntar quem está por perto
@@ -2596,9 +2596,9 @@ Quem joga
 Ninguém ouvido ainda.
 Igual em todos os seus personagens
 Compartilhamento, jogos favoritos e personagens vinculados. Os recordes são desta conta, exceto as cartas de criatura, que cada personagem ganha.
-A pede a cada HUD que pode ouvir você que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador entra nesta lista.
-Um HUD também é ouvido quando diz olá: quando o jogador entra no seu grupo, ou entra no jogo enquanto você está online.
-A pede ao HUD dele que responda. A resposta aparece no chat, com o caminho pelo qual voltou.
+Aperte A para pedir a cada HUD ao alcance que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador é adicionado a esta lista.
+Um HUD também envia um olá quando o jogador dele entra no seu grupo, ou entra no jogo enquanto você está online.
+Aperte A para pedir ao HUD dele que responda. A resposta aparece no chat, com o caminho que percorreu.
 A conexão com os HUDs de outros jogadores está desligada: ligue-a nas opções para ver outros jogadores aqui.
 Jogadores com o HUD ouvidos: %d (%d recentemente).  Você está em %s.
 um grupo e uma guilda
@@ -2619,48 +2619,48 @@ Chamar
 Nada para mostrar aqui.
 O guia de campo
 Segure %s para abrir
-Segure %s por meio segundo para abrir ou fechar. Um toque curto continua sendo do jogo, então faz o que sempre fez.
+Segure %s por meio segundo para abrir ou fechar. Um toque curto funciona como sempre.
 %s + %s faz o mesmo.
-Os botões do guia de campo no menu do jogo e na sua barra do controle também o abrem.
-LB e RB passam pelas páginas, o direcional sobe e desce pela lista. B fecha.
+Você também pode abri-lo com os botões do Guia de campo no menu do jogo e na sua barra do controle.
+Use LB e RB para passar as páginas e o direcional para subir e descer pela lista. Aperte B para fechar.
 Ele se preenche enquanto você joga: as criaturas que enfrenta, os lugares por onde anda, o que coleta e quanto rende.
-%s organiza e move o que você aponta
-Com as bolsas abertas, %s as organiza. As bolsas do jogo continuam como estão; o HUD só acrescenta o botão.
-Num vendedor, no banco, numa troca ou na caixa de correio, %s move o item que você aponta. Um toque só, sem menu para vender ou guardar no banco.
+Aperte %s para organizá-las e mover o que você aponta
+Com as bolsas abertas, aperte %s para organizá-las. As bolsas do jogo não mudam; o HUD só acrescenta o botão.
+Num vendedor, no banco, numa troca ou na caixa de correio, aperte %s para mover o item que você aponta. Um toque só vende ou guarda no banco, sem menu.
 Segure %s sobre um item para provar, marcar, ver os detalhes ou destruir.
-Fora dessas janelas, %s volta a ser do jogo.
+Fora dessas janelas, %s funciona como sempre.
 Vendedores e Venda esperta
 Vende o que o vendedor paga melhor
-A Venda esperta fica ao lado das abas do vendedor. Ela lista o que venderia e espera o seu sim, para nada ir embora por engano.
-Depois que você olhar a casa de leilões, ela guarda o que vende melhor lá e o que suas profissões ainda precisam.
+A Venda esperta fica ao lado das abas do vendedor. Ela lista o que venderia e pede que você confirme, para nada ser vendido por engano.
+Depois que você visitar a casa de leilões, os itens que vendem melhor lá e os que suas profissões ainda precisam são mantidos.
 O que você marca para guardar nunca é vendido.
 Conversa de missão
 Conversar vira uma cena
 Você e o PNJ ficam frente a frente, com as falas, o que a missão pede e as recompensas numa só tela.
-O analógico direito rola os textos longos. A janela do jogo continua funcionando por baixo, então o controle faz lá o que sempre faz.
+Role os textos longos com o analógico direito. A janela do jogo continua funcionando por baixo, então o controle funciona lá como sempre.
 Começa desligada porque ainda é nova. Ligue nas opções do HUD.
 Masmorras no mapa
 %s no mapa-múndi
 Abra o mapa-múndi e aperte %s: as masmorras da zona que você está vendo, cada uma com seu mapa e seus chefes.
-%s de novo, ou B, fecha, e o mapa do jogo fica como estava.
+Aperte %s de novo, ou B, para fechar; o mapa do jogo não muda.
 Dentro de uma masmorra, o mapa-múndi abre no mapa dela, no andar em que você estava.
 Pescar com um botão
-Com uma vara nas mãos, interagir lança
-Com uma vara de pesca nas mãos, seu botão de interagir lança. Quando a boia mexer, o mesmo botão fisga o peixe.
+Com uma vara nas mãos, aperte interagir para lançar
+Com uma vara de pesca nas mãos, aperte seu botão de interagir para lançar. Quando a boia mexer, aperte-o de novo para fisgar o peixe.
 Aperte duas vezes rápido para pôr isca na vara.
-B guarda a vara e devolve suas armas.
-Nunca age em combate, e /cchud fish o pausa quando você quer o botão para si.
+Aperte B para guardar a vara e pegar suas armas de volta.
+Nunca fica ativo em combate, e /cchud fish o pausa quando você quer o botão de volta.
 Opções e módulos
 Opções > AddOns > ControllerCam > HUD
 Cada parte do HUD tem ali seu interruptor. Uma parte que você desliga não é carregada após o próximo recarregamento, então não custa nada.
-Onde o jogo tem uma configuração própria, o HUD usa essa, então os menus do jogo e os do HUD sempre concordam.
-A engrenagem no topo do guia de campo as abre, e /cchud config também.
+Onde o jogo tem uma configuração própria, o HUD usa essa, então os menus do jogo e os do HUD sempre combinam.
+Abra-as com a engrenagem no topo do Guia de campo, ou com /cchud config.
 (desligado)
 Desligado nas suas opções.
-O que o HUD acrescenta ao controle, e por quê. Esta página fica no guia de campo, como a última aba.
+O que o HUD acrescenta ao controle, e por quê. Esta página é sempre a última aba do Guia de campo.
 Opções
-Segurar Select abre o guia de campo
-segure o botão voltar (Select) por meio segundo, ou aperte-o com Start, para abrir ou fechar o guia de campo. Os botões são só observados, nunca tomados: um toque curto continua fazendo o que o jogo manda
+Segure Select para abrir o Guia de campo
+segure o botão voltar (Select) por meio segundo, ou aperte-o com Start, para abrir ou fechar o Guia de campo. O botão mantém a função do jogo: um toque curto funciona como sempre
 abre o guia de campo na página Básico: o que o HUD acrescenta ao controle, e por quê
 Recentes
 Bestiário
@@ -2688,7 +2688,7 @@ Retrato
 Detalhes
 Ative primeiro a lista de coleta nas opções do HUD.
 O guia de campo não tem nada com esse nome.
-O Guia de Campo fica no menu do jogo. Ele lista peixes, ervas, minério e peles, onde encontrar cada um e o que dá lucro. Você também pode dar a ele um botão próprio nas teclas de atalho do jogo.
+O Guia de campo fica no menu do jogo. Ele lista peixes, ervas, minério e peles, onde encontrar cada um e o que dá lucro. Você também pode definir uma tecla para ele nas teclas de atalho do jogo.
 O guia de campo ocupa a tela
 o guia de campo abre na tela inteira, desenhado maior; desligado, é uma janela sobre cerca de dois terços da tela
 Texto do guia de campo em tela cheia
@@ -2696,14 +2696,14 @@ quão maiores o texto, as linhas e os ícones do guia de campo são desenhados q
 Aparência do guia de campo
 um livro: o pergaminho do grimório do jogo em volta de um painel marrom-escuro, como as janelas dos instrutores; ou a página escura do HUD
 Tamanho do guia de campo
-o tamanho em que o guia de campo é desenhado, em porcentagem da escala de interface do jogo (100 é o tamanho das janelas do jogo)
+o tamanho em que o Guia de campo é desenhado, em porcentagem da escala de interface do jogo (100 é o tamanho das janelas do jogo)
 Sons do guia de campo
-os sons de livro do próprio jogo quando o guia de campo abre, fecha e vira uma página, e um sino quando ele tem algo novo para mostrar
+os sons de livro do jogo quando o Guia de campo abre, fecha e vira uma página, e um sino quando há algo novo nele
 abrir ou fechar o guia de campo: as criaturas que você encontrou, os lugares por onde passou, cada peixe, erva, minério e couro, onde é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, ele abre nesse item, criatura ou lugar
 Não há espaço vazio nas suas barras de controle. A macro do Guia de campo está nas suas macros: coloque onde quiser.
-Este jogo não tem barras de controle para o Guia de campo. A macro ou a tecla de atalho dele o abre.
+Este jogo não tem barras de controle para o Guia de campo. Abra-o com a macro ou a tecla de atalho dele.
 Não há espaço para outra macro, então o Guia de campo ainda não tem botão.
-O jogo não quis colocar o Guia de campo na sua barra.
+Não foi possível colocar o Guia de campo na sua barra.
 O Guia de campo está na sua barra, página %d: %s.
 O Guia de campo já está na sua barra, página %d: %s.
 Botão do guia de campo na sua barra
@@ -2772,7 +2772,7 @@ passo %d de %d
 1 passo antes
 dentro
 Item %d
-O jogo não avisa quando ele cai, então nunca é marcado
+O jogo não avisa quando este chefe é derrotado, então ele nunca é marcado
 Ainda não derrotado
 Um raro: nem sempre está lá
 Em %s
@@ -2813,8 +2813,8 @@ Andar
 Procure %s em %s
 Ainda não se sabe onde %s está
 Clique para ver o mapa
-Masmorras na lista de mapas do jogo (experimental)
-experimental: adiciona as masmorras ao menu de mapas do próprio jogo, a lista que cada passo do caminho do mapa-múndi abre, abaixo das zonas (a de Kalimdor mostra então também suas masmorras). Espera até você abrir uma dessas listas uma vez com o HUD carregado. Se o jogo começar a recusar coisas depois de usar, desligue e avise
+Masmorras na lista de mapas (experimental)
+experimental: adiciona as masmorras ao menu de mapas do jogo (a lista que abre a partir de cada passo do caminho do mapa-múndi), abaixo das zonas delas, para que a lista de Kalimdor também mostre suas masmorras. Começa depois que você abrir uma dessas listas com o HUD carregado. Se o jogo começar a bloquear ações depois de usar, desligue e avise
 Missão %d
 [%d] %s
 Começa com um item: %s
@@ -2851,19 +2851,19 @@ Até este preço
 Arremate
 Próximo lance mínimo
 Tempo restante
-Este é seu: a casa não vende o seu para você.
+Este é seu: você não pode comprar o seu próprio leilão.
 Um mercador vende por %s, não mais que aqui: compre lá.
 Um vendedor paga %s por ele, mais do que custa aqui: comprado aqui e vendido a um vendedor, rende a diferença.
 Custa %d%% menos que os %s de costume: boa hora para comprar, se precisar.
 Custa %d%% mais que os %s de costume: compre só se precisar agora; costuma ser mais barato.
 Mais ou menos os %s de costume: um preço justo.
-Ainda sem preço habitual: o Mercado aprende um a cada dia em que você lê os preços da casa.
-A mostra todos os leilões dele, o mais barato primeiro.
-A casa vende primeiro os mais baratos: escolha quantos com o direcional; ela diz o preço antes de você pagar.
-A arremata agora. X dá um lance: é seu se ninguém der mais antes do fim.
+Ainda sem preço habitual: ele é calculado a partir de cada dia em que você lê os preços da casa.
+Aperte A para ver todos os leilões dele, o mais barato primeiro.
+Você compra primeiro os mais baratos: escolha quantos com o direcional, e você vê o preço antes de pagar.
+Aperte A para arrematar agora, ou X para dar um lance: é seu se ninguém der mais antes do fim.
 Só lances: é seu se ninguém der mais antes do fim.
-RB o tira dos seus favoritos.
-RB o põe nos seus favoritos: eles são a primeira linha da página Comprar, para comprar de novo depressa.
+Aperte RB para tirá-lo dos seus favoritos.
+Aperte RB para pô-lo nos seus favoritos, a primeira linha da página Comprar, para comprar de novo depressa.
 A casa de leilões deste cliente não pode ser navegada daqui.
 Escolha um tipo de mercadoria ou aperte Y para buscar pelo nome.
 %s: escolha um tipo, ou a primeira linha para tudo.
@@ -2891,8 +2891,8 @@ Dar lance
 Não dar lance
 Dar lance de %s em %s?
 Se ninguém der mais antes do fim, chega pelo correio; se alguém der, seu dinheiro volta pelo correio.
-A compra não foi concluída: a lista é lida de novo.
-Acabaram ou o preço mudou: a lista é lida de novo.
+A compra não foi concluída. Lendo a lista de novo.
+Acabaram ou o preço mudou. Lendo a lista de novo.
 Comprado: chega pelo correio.
 %s posto nos seus favoritos: a primeira linha da página Comprar.
 %s tirado dos seus favoritos.
@@ -3105,7 +3105,7 @@ Você não está vendido nela.
 Ninguém vende puts de Mrglcoin.
 A lição acabou: jogue de novo ou volte às lições.
 A sala dos fundos só negocia em Angra do Butim, Geringontzan e Visteterna.
-O quadro espera o próximo sino: leia a casa de leilões e ele toca.
+O quadro se move no próximo sino. Leia a casa de leilões para tocá-lo.
 Fichas insuficientes: custa %s.
 O preço está acima do preço da put: agora ela não pagaria nada.
 No seu quadro: %d de %d grandes altas recuaram em até cinco sinos.
@@ -3122,7 +3122,7 @@ Nada por trás: a cada sino oscila conforme o humor do lago.
 O mercado todo: se move como seus produtos e cresce %s por dia.
 O sino: preços novos no quadro.
 Nova lição: %s, em Lições.
-Ainda não há preços: leia todos os preços e o quadro se abre.
+Ainda não há preços: leia todos os preços para abrir o quadro.
 Valor %s: você %s, o mercado todo %s desde o começo.
 %s para gastar
 Escolha %s e compre uma ação. Depois toque o sino três vezes e veja cada casa se mover como as mercadorias dela.
@@ -3144,12 +3144,12 @@ Você tem 5 ações de %s, e há notícia de problemas. Faça o seguro delas: ab
 Put ao preço de hoje
 Compre uma put de 5 ações de %s antes do primeiro sino: abra a operação e mude o tipo para %s. Toque o sino seis vezes. O preço nunca cai abaixo dela: conte os sinos dela acabando.
 Você tem 3 ações de cada uma de três casas. Toque o sino quatro vezes e não venda nada, faça o quadro o que fizer: uma queda só vira prejuízo quando você vende no meio dela.
-%s dobrou em cinco sinos, e você tem 4 ações compradas a 100. Ninguém toca sino no topo. Venda enquanto outros ainda compram: termine valendo pelo menos 950 fichas.
+%s dobrou em cinco sinos, e você tem 4 ações compradas a 100. Venda enquanto outros ainda compram: termine valendo pelo menos 950 fichas.
 Você tem 5 ações de %s. Toque o sino três vezes e não faça nenhuma operação. No quadro de verdade um sino toca no máximo uma vez a cada duas horas, quando você lê a casa de leilões, então olhar uma vez por dia rende o mesmo que olhar o dia inteiro.
 Compre 4 ações de %s e 4 de %s, depois toque o sino quatro vezes; cada um vale quatro dias. Uma casa paga fichas a você, a outra cresce no preço. Some as duas coisas no fim.
 %s caiu 8%% no último sino. Uma casa da Aliança costuma recomprar as próprias ações depois de uma queda forte. Compre 5 ações e toque o sino duas vezes.
 %s tem ações de %s e %s, e mesmo assim é vendida 15%% abaixo do que elas valem. Compre 5 ações e toque o sino três vezes: veja a diferença se fechar.
-Os guardas deram uma batida em %s, e o preço caiu um quarto embora o que tem dentro não tenha mudado. O medo passa. Compre 5 ações e toque o sino três vezes.
+Os guardas deram uma batida em %s, e o preço caiu um quarto embora o que tem dentro não tenha mudado. Compre 5 ações e toque o sino três vezes.
 %s é vendida um décimo abaixo do que tem dentro. Compre 5 ações e toque o sino duas vezes: alguém está prestes a comprar a empresa de fachada inteira pelo valor cheio.
 A notícia da estrada diz que %s vai subir. Compre 5 ações no boato, toque o sino, venda quando a notícia sair e toque mais uma vez.
 Aqui a sua reputação com o Cartel Bondebico é %s, então a comissão do Corretor é um quinto menor. Compre 9 ações de %s e leia a comissão antes de confirmar: sem essa reputação seriam 9 fichas. Depois toque o sino.
@@ -3189,12 +3189,12 @@ os depósitos custam mais do que rende
 o resto ainda pode estar à venda
 O Corretor
 Mercado
-Suas bolsas estão com o controle. Aperte o direcional: ele guarda as bolsas e o Mercado volta a ouvir seus botões.
-Suas bolsas estão abertas por trás do Mercado. O direcional guarda as bolsas.
-Suas bolsas estão com o controle. B fecha as bolsas, e o Mercado volta a ouvir seus botões.
+O controle está nas suas bolsas. Aperte o direcional para guardá-las e usar o Mercado de novo.
+Suas bolsas estão abertas por trás do Mercado. Aperte o direcional para guardá-las.
+O controle está nas suas bolsas. Aperte B para fechá-las e usar o Mercado de novo.
 cada moeda contada, amigo
 Nada nas suas bolsas pode ser vendido aqui.
-Um dia de preços até agora: uma vela a mais a cada dia em que você visita a casa de leilões.
+Um dia de preços até agora: uma vela é adicionada a cada dia em que você visita a casa de leilões.
 Esmaecido: preços de antes de você
 Um preço a cada sino: verde em alta, vermelho em baixa
 Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
@@ -3232,7 +3232,7 @@ Você recebe o preço de hoje, menos a comissão.
 Você vende agora ações emprestadas e precisa recomprá-las depois. Se o preço subir, não há limite para o que você pode perder; o Corretor as recompra para você se a perda chegar perto do que você reservou.
 Você recompra as ações que deve. O que você reservou volta para você.
 Por %d sinos você pode vender %d ações a %s cada, seja qual for o preço então. O máximo que você pode perder é o que paga agora.
-Jogue, ou encontre no quadro de verdade, e o Corretor diz o que ela ensina.
+Jogue, ou encontre no quadro de verdade, para ouvir o Corretor explicar.
 A tarefa: %s
 Sua conta
 %s (%s) desde o sino anterior
@@ -3281,30 +3281,30 @@ Nenhum lucro certo nessas bolsas, amigo. %d podem pagar se você esperar.
 O melhor em cima: %d aqui batem qualquer vendedor, %d a mais pros pacientes.
 %d pagam melhor aqui que num vendedor, o melhor primeiro. %d a mais se esperar.
 O topo da pilha paga mais: %d vendas certas, %d a mais se puder esperar.
-Ainda sem preços: %s lê a casa de leilões.
+Ainda sem preços: aperte %s para ler a casa de leilões.
 Preços lidos agora mesmo: %d.
 %d preços, lidos %s.
-%d preços, lidos %s. %s lê de novo.
+%d preços, lidos %s. Aperte %s para ler de novo.
 Ainda não li o quadro. %s e eu busco todos os preços.
-Nenhum preço ainda, amigo. %s lê o quadro inteiro.
+Nenhum preço ainda, amigo. Aperte %s e eu leio o quadro inteiro.
 Preços fresquinhos do quadro, amigo: %d.
 Acabei de ler o quadro: %d preços, ainda quentes.
 %d preços, lidos %s. Tá bom, amigo.
 Última olhada no quadro: %s, %d preços.
-Preços lidos %s, duros como pão velho. %s lê o quadro de novo.
+Preços lidos %s, duros como pão velho. Aperte %s e eu leio o quadro de novo.
 %d preços, mas lidos %s. %s e eu olho de novo.
-Mostrando também o que você guarda. %s esconde.
-Separados: %d, para suas profissões, seu equipamento e suas marcas. %s mostra.
-O que você guarda também está na lista. %s tira de vista.
-Mostrando o que você guarda também. %s esconde de novo.
-%d guardados: material de profissão, equipamento pra usar, o que você marcou. %s mostra.
+Mostrando também o que você guarda. Aperte %s para esconder.
+Separados: %d, para suas profissões, seu equipamento e suas marcas. Aperte %s para mostrar.
+O que você guarda também está na lista. Aperte %s e eu tiro de vista.
+Mostrando o que você guarda também. Aperte %s para esconder de novo.
+%d guardados: material de profissão, equipamento pra usar, o que você marcou. Aperte %s para mostrar.
 Separei %d pras suas profissões, pra vestir e os marcados. %s se quiser.
 Nada no meu livro em seu nome ainda, amigo. Anuncie daqui e eu faço a conta.
 Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que disso vende.
 Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
 Suas vendas, o melhor primeiro: %d de %d vendem bem.
 Cerca de %s ganhos ao todo.
-Anunciar %s: escolha preço, quantidade e duração; A anuncia.
+Anunciar %s: escolha preço, quantidade e duração, depois aperte A para anunciar.
 Um quadro de treino: nada aqui mexe na sua conta de verdade.
 Só dinheiro de brincadeira: fichas não compram nada fora deste quadro.
 Nada anunciado daqui ainda.
@@ -3385,19 +3385,19 @@ Não é possível postar na Casa de Leilões deste cliente a partir daqui.
 Postado %d por %s.
 Mercado na casa de leilões: abrir / fechar
 Saudação do leiloeiro no Mercado
-um leiloeiro goblin diz uma frase curta, dos sons do próprio jogo, quando o Mercado abre; desligado: abre em silêncio
+um leiloeiro goblin diz uma frase curta, dos sons do jogo, quando você abre o Mercado. Desligado: sem saudação
 Mercado: mostrar o que você guarda
 o Mercado também lista o que você guarda: o que suas profissões ainda aprendem ou transformam em algo que vale mais, e o que você marcou para guardar; desligado: só o que você venderia
 O Mercado abre com a casa de leilões
-o Mercado abre sobre a janela da casa de leilões, que fica aberta embaixo (as abas dela levam de volta); desligado: a casa abre como no jogo, com o Mercado como aba
+o Mercado abre sobre a janela da casa de leilões, que fica aberta embaixo (as abas dela ainda levam de volta). Desligado: a casa de leilões abre como sempre, com o Mercado como aba
 Mercado: gráfico de preços em velas
 o gráfico de preços do Mercado é uma vela para cada dia em que você visitou a casa de leilões, os últimos 14 (onde o preço abriu, sua máxima e mínima, e onde fechou: verde quando fechou mais alto, vermelho mais baixo); desligado: uma linha do menor preço de cada dia em 30 dias
 Mercado: fita de preços
 uma fita na parte de baixo do Mercado: para onde os preços foram desde sua penúltima visita, verde em alta e vermelho em baixa, para o que você carrega e vendeu e para os mercados movimentados que mais se mexeram; desligado: sem fita
 Mercado: a Bolsa
 uma página do Mercado com um jogo de bolsa jogado com fichas, nunca ouro: ações de nove casas comerciais cujos preços seguem os produtos que você lê na casa de leilões, as empresas de fachada da sala dos fundos goblin (negociadas em Angra do Butim, Geringontzan e Visteterna), a moeda de um murloc, venda a descoberto e puts, e as lições do Corretor sobre negócios. O quadro se move no máximo a cada duas horas, quando você lê a casa de leilões; desligado: nenhuma página assim
-Mercado: o direcional guarda suas bolsas
-o jogo abre suas bolsas junto com a casa de leilões, por cima do Mercado, e enquanto estão abertas elas ficam com alguns dos seus botões; ligado: seu primeiro toque no direcional dentro do Mercado fecha as bolsas, pelo botão de fechar das próprias bolsas; desligado: elas ficam até você fechar
+Mercado: feche suas bolsas com o direcional
+suas bolsas abrem junto com a casa de leilões, por cima do Mercado, e enquanto estão abertas alguns dos seus botões as controlam. Ligado: seu primeiro toque no direcional dentro do Mercado as fecha. Desligado: elas ficam abertas até você fechar
 abrir ou fechar o Mercado (uma aba da casa de leilões)
 qual Casa de Leilões este cliente tem (para solução de problemas)
 coletar
@@ -3470,7 +3470,7 @@ No máximo %d fabricações.
 Aprenda com %d. %s.
 Aprenda %s, a partir de %d.
 Aprenda %s.
-Colete: sua profissão %s fornece.
+Colete com sua profissão %s.
 Compre de um vendedor: %s.
 Compre de um vendedor.
 Compre na casa de leilões (%s cada na última vez).
@@ -3533,7 +3533,7 @@ a lista de farm ao lado da lista de missões: escolha com o controle; add <item>
 Porcentagem de ameaça
 sua parte da ameaça como número ao lado do ícone de ameaça, no quadro do alvo e nas placas de nome
 Número de vida
-a vida restante, abreviada (12.3k), na barra (não nas placas compactas: a porcentagem basta ali)
+a vida restante, abreviada (12.3k), na barra (não nas placas compactas, onde a porcentagem basta)
 Seus debuffs
 seus debuffs na unidade, acima do nome dela, com o tempo
 Debuffs de todos
@@ -3558,17 +3558,17 @@ Mínimo mini
 Tamanho das placas
 o tamanho das barras nas placas de nome: pequenas e finas, normais ou grandes (mais largas e mais altas)
 Nomes nas placas
-o nome numa placa com barra de vida: completo, encurtado ou omitido (o quadro do alvo mostra completo; o nível e o ícone de classe ficam). Uma placa sem barra, a de um PNJ amigável, sempre mantém o nome
+o nome numa placa com barra de vida: completo, encurtado ou oculto (o quadro do alvo tem o nome completo; o nível e o ícone de classe ficam). Placas sem barra, como a de um PNJ amigável, sempre mantêm o nome
 Visual das placas
-os interruptores das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam
+todas as configurações das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam
 Títulos de jogadores
 mostra o título de um jogador junto ao nome dele
 Guildas e funções de NPCs
 uma linha abaixo do nome: a guilda do jogador ou o que o NPC faz
 Barras de aliados em combate
 as placas de identificação amigas mostram vida, recurso e lançamentos enquanto a unidade estiver em combate
-Placas de nome amigáveis do próprio jogo
-deixa as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) com a aparência do jogo; as nossas só em inimigos
+Placas de nome amigáveis do jogo
+as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) mantêm a aparência do jogo; as nossas só em inimigos
 Barras de recurso
 uma barra fina de mana, fúria ou energia abaixo da barra de vida
 Alvo do lançamento
@@ -3576,7 +3576,7 @@ quem é o alvo de um lançamento, ao lado do nome da magia
 Porcentagem de vida
 a porcentagem de vida na barra
 Nome na placa do seu alvo
-desligado: a placa do seu alvo não mostra nome nem nível (o quadro do alvo mostra)
+desligado: sem nome nem nível na placa do seu alvo (eles estão no quadro do alvo)
 Níveis nas placas de nome
 o nível antes do nome de um inimigo, colorido pela dificuldade
 Placas de nome compactas
@@ -3586,19 +3586,19 @@ o lançamento de um inimigo pisca, incha e pulsa cada vez mais rápido até conc
 Ícones de classe nas placas
 o ícone de classe de um jogador antes do nome, amigo ou inimigo
 O que os PNJs fazem, como ícones
-um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do próprio jogo; aparecem mesmo enquanto a placa espera ser apontada)
+um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do jogo; aparecem mesmo enquanto a própria placa está oculta até você apontar para ela)
 NPCs amigos só ao apontar
 as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles
 Nomes nas coisas com que você pode interagir
-um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: ficam sem nome, o aviso do próprio jogo já diz o que são)
+um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: sem nome, pois o aviso do jogo já diz o que são)
 Placas de jogadores compactas em multidões
 numa capital, ou onde muitos jogadores se reúnem pelo mundo, as placas de outros jogadores mostram só nível, ícone de classe e primeiro nome, com uma barra fina enquanto lutam, para que uma praça cheia continue legível; quem você tem como alvo ou aponta aparece completo (em masmorras e raides o jogo desenha as placas amigas por conta própria)
 Destacar seu grupo e guilda
 um brilho suave atrás do nome de um jogador do seu grupo ou guilda, na cor do seu bate-papo de grupo (ou de raide) e de guilda, para reconhecê-los de passagem; a linha de guilda de um colega de guilda também ganha essa cor, e numa multidão seu grupo mantém as placas completas
 Mini placas
-lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; a opção do jogo decide se eles têm placas)
+lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; se eles têm placas ou não é uma opção do jogo)
 Placas de nome do grupo em masmorras: só nomes
-dentro de uma masmorra ou raide o próprio jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las: lá as opções do próprio jogo são ajustadas para mostrá-las como nomes na cor da classe, sem barras, como as nossas, e as barras do jogo voltam enquanto você luta (se as barras de aliados em combate estiverem ligadas); tudo volta ao que era quando você sai
+dentro de uma masmorra ou raide o jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las, então lá as opções do jogo são ajustadas para mostrar nomes na cor da classe, sem barras, como as nossas, com as barras do jogo de volta enquanto você luta (se as barras de aliados em combate estiverem ligadas); suas opções são restauradas quando você sai
 Placas de nome do grupo em masmorras: ocultas
 dentro de uma masmorra ou raide, desligar de vez as placas de nome do jogo para jogadores aliados (e deixá-las como estavam quando você sai)
 mostra o que o jogo fornece para o nome do seu alvo (para solucionar problemas)
@@ -3629,12 +3629,12 @@ Tudo catalogado. Bom.
 Leve o bastante para o vento. Bom.
 Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.
 Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.
-Lixo: %d, vale %s aqui. X vende o que escolhi; Venda esperta leva tudo.
-%d destes são do banco: lá já tem mais iguais, ou eu os marquei. Depositar guarda tudo.
+Lixo: %d, vale %s aqui. X para vender o que escolhi, ou Venda esperta para tudo.
+%d destes são do banco: guardo mais iguais lá, ou eu os marquei. Depositar, e lá vão eles.
 Só restam %d espaços. O lixo renderia %s em qualquer vendedor.
 Só restam %d espaços. Hora de vender ou guardar algumas coisas.
 Novos desde a última olhada: %d. O ponto dourado marca cada um.
-Vale vender: %d. O filtro Vender junta todos, e cada dica diz onde rende mais.
+Vale vender: %d. Estão todos no filtro Vender, e cada dica diz onde rende mais.
 Lixo: %d, vale %s. O próximo vendedor pode ficar com ele.
 Só o essencial. Nada que valha a pena vender.
 Tudo em ordem, e %d espaços livres.
@@ -3645,14 +3645,14 @@ Dou %s por %d coisas: o lixo e o que a casa de leilões não pagaria mais. Venda
 Fique com os %d que a casa de leilões quer: ela paga %s a mais que eu.
 Suas bolsas estão cheias. Venda algo antes de comprar.
 Nada nas suas bolsas pelo que eu pagaria bem. Dê uma olhada nas minhas mercadorias.
-%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Depositar guarda tudo.
-Guardo mais de %d coisas que você carrega. Retirar completa suas bolsas antes de partir.
+%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Aperte Depositar e eu guardo tudo.
+Guardo mais de %d coisas que você carrega. Aperte Retirar e eu completo suas bolsas antes de você partir.
 Suas bolsas estão quase cheias. Deixe comigo o que não vai precisar na estrada.
 Tudo seguro comigo, e suas bolsas têm %d espaços livres.
 Nada para você hoje. Conferi duas vezes.
 Cartas para você: %d, nada anexado. Leia quando quiser.
 Cartas para você: %d. Dentro: %s.
-Pegar tudo esvazia todas de uma vez.
+Aperte Pegar tudo para esvaziar todas de uma vez.
 Pagamento na entrega: %d. Essas você abre e paga por conta própria.
 Suas bolsas estão cheias: os itens esperam nas cartas.
 Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.
@@ -3662,11 +3662,11 @@ Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.
 %d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.
 Sem isca no anzol. Ela soma à minha perícia, e menos escapam.
 A isca está quase no fim. Outra no anzol mantém minha perícia.
-Toda captura vai para o meu Guia de campo, com o peso e as estrelas. %s abre o guia entre os lances.
+Toda captura vai para o meu Guia de campo, com o peso e as estrelas. Posso abri-lo com %s entre os lances.
 Peixes daqui que ainda não pesquei: %d. Continue lançando.
 Já pesquei todo peixe desta água. Para outro lugar, então.
 Nada pescado ainda. O primeiro peixe de cada água vai aqui.
-Espécies pescadas: %d. Cada água esconde mais algumas: o painel de pesca mostra um ? para cada uma que não peguei lá.
+Espécies pescadas: %d. Cada água esconde mais algumas: há um ? no painel de pesca para cada uma que não peguei lá.
 Espécies pescadas: %d. Cada água tem os seus próprios peixes.
 Descansado junto ao fogo: os próximos %d de experiência de abates valem o dobro.
 Nenhum descanso acumulado. Uma noite numa estalagem ou numa cidade, e os abates dão o dobro de experiência por um tempo.
@@ -3961,7 +3961,7 @@ um bloco logo acima dos avisos de recarga à direita do seu personagem, o mais r
 mostra como é ver e sentir um grande momento
 Por enquanto as histórias estão escritas só em inglês.
 As histórias estão desligadas: /cchud stories on (a narrativa também precisa estar ligada).
-As histórias esperam você sair de combate.
+As histórias ficam guardadas até você sair de combate.
 Nenhuma história vem à lembrança agora.
 As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.
 História: pausar, continuar ou contar uma agora
@@ -3971,7 +3971,7 @@ Marcado: %s
 Por enquanto, nada mais a pensar sobre este lugar.
 Este personagem agora não ouviu nenhuma das histórias.
 Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.
-Ensaio de histórias: desligado. As histórias voltam ao ritmo de sempre.
+Ensaio de histórias: desligado. As histórias voltaram ao ritmo de sempre.
 O ensaio de histórias está ligado: /cchud storytest off encerra.
 pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora
 para a história que está sendo contada e adia as histórias por meia hora
@@ -3995,7 +3995,7 @@ Mais abaixo: analógico direito
 Mais abaixo: roda do mouse
 Retomar
 Segure %s para pular
-O controle está em outra janela, então o direcional não alcança suas respostas. Pressione %s para trazê-lo para cá.
+O controle está em outra janela, então você não consegue escolher uma resposta com o direcional. Pressione %s para trazê-lo para cá.
 Pressione %s de novo para concluir a missão.
 Clique de novo para concluir a missão.
 Pressione %s para escolher esta recompensa.
@@ -4004,7 +4004,7 @@ coletada
 coletada por outro item
 ainda não coletada
 Aparência
-Escolha um conjunto para colocar as peças no seu traje. %s mantém; nada é pago antes disso.
+Escolha um conjunto para colocar as peças no seu traje. Aperte %s para mantê-lo; nada é pago antes disso.
 Examinando sua coleção...
 Seu traje voltou a ser como era.
 %s: %d de %d peças colocadas.
@@ -4018,7 +4018,7 @@ faltando
 Todas as %d peças
 %d de %d peças
 Faltando: %s
-Nenhum conjunto completo ainda. %s mostra todos os seus conjuntos.
+Nenhum conjunto completo ainda. Aperte %s para ver todos os seus conjuntos.
 Ver todos os conjuntos
 Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.
 Desfazer

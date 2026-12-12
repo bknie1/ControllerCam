@@ -387,7 +387,7 @@ local function DressMeter()
     return n
 end
 
-Area("damagemeter", "Damage meter", "the game's damage meter in the HUD's look: its bars, slanted on a dark back, and outlined text; it keeps all it does", function()
+Area("damagemeter", "Damage meter", "the game's damage meter in the HUD's look: slanted bars on a dark back, and outlined text; it works as before", function()
     if not _G.DamageMeter then return 0 end
     DressMeter()
     return 1

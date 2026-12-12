@@ -124,7 +124,7 @@ end
 ns.RegisterSetting({
     key = "menuReload", kind = "boolean", default = true, command = "menureload", section = "General",
     label = "Reload button by the game menu",
-    tip = "while the game's menu (Escape) is open, a Reload UI button of the HUD's own sits under it; the menu itself is left as it is",
+    tip = "while the game menu (Escape) is open, a Reload UI button appears under it; the menu itself is unchanged",
 })
 
 ---------------------------------------------------------------------------
@@ -282,7 +282,7 @@ end
 ns.RegisterSetting({
     key = "quietErrors", kind = "boolean", default = false, command = "quieterrors", section = "General",
     label = "Hide the game's red error messages",
-    tip = "Spell is not ready yet, Not enough mana and the like in the middle of the screen are kept out of sight",
+    tip = "Spell is not ready yet, Not enough mana and the like are hidden from the middle of the screen",
 })
 function W:ApplyErrors(want)
     local f = _G.UIErrorsFrame
@@ -302,7 +302,7 @@ end
 ns.RegisterSetting({
     key = "quietNotReady", kind = "boolean", default = true, command = "notready", section = "General",
     label = "Hide the not-ready-yet errors",
-    tip = "Spell is not ready yet, Ability is not ready yet and Item is not ready yet stay out of the middle of the screen; the game's other red messages still show",
+    tip = "Spell is not ready yet, Ability is not ready yet and Item is not ready yet are hidden from the middle of the screen; other red messages still appear",
 })
 W.NOT_READY = { "ERR_SPELL_COOLDOWN", "ERR_ABILITY_COOLDOWN", "ERR_ITEM_COOLDOWN", "SPELL_FAILED_NOT_READY" }
 W.notReadyHidden = 0
@@ -320,7 +320,7 @@ end
 ns.RegisterSetting({
     key = "quietFocus", kind = "boolean", default = true, command = "quietfocus", section = "General",
     label = "Hide the nothing-to-focus message",
-    tip = "pressing Select with no window open only tells you there is nothing to move to; that line stays out of the middle of the screen",
+    tip = "the message you get when you press Select with no window open (there is nothing to move to) is hidden from the middle of the screen",
 })
 W.focusHidden = 0
 function W.FocusLine(msg)

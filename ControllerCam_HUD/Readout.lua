@@ -21,7 +21,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "reduceMotion", kind = "boolean", default = false, command = "reducemotion", section = "Accessibility",
     label = "Reduce animations",
-    tip = "nothing on the screen shakes, sweeps, flies or bursts: cast bar animations, hit effects, nameplate motion, big moments and the readouts of catches and buffs are calm or still. The game's own settings for screen shake and unexpected camera movement count too",
+    tip = "nothing on the screen shakes, sweeps, flies or bursts: cast bar animations, hit effects, nameplate motion, big moments and the readouts of catches and buffs are calm or still. The game's settings for screen shake and unexpected camera movement also turn these off",
 })
 
 ---------------------------------------------------------------------------

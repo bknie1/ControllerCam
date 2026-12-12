@@ -3,95 +3,95 @@ attivo
 disattivo
 uso:
 Le modifiche vengono applicate al termine del combattimento.
-L'interfaccia è cambiata durante il combattimento: l'HUD si adeguerà appena finisce.
-%s non è installato: la cartella %s non è nella tua cartella AddOns.
-%s è disattivato nell'elenco AddOns del gioco: spunta %s lì per usarlo.
-Impossibile caricare %s: il gioco l'ha rifiutato (%s).
+L'interfaccia è cambiata durante il combattimento. L'HUD si aggiorna appena il combattimento finisce.
+%s non è installato. La cartella %s manca dalla tua cartella AddOns.
+%s è disattivato nell'elenco AddOns. Spunta %s lì per usarlo.
+Impossibile caricare %s (%s).
 %s è disattivato: /cchud %s on
 Disattivarlo libera la sua memoria al prossimo /reload.
 Disattivarlo libera la sua memoria al prossimo /reload, quando anche questi sono disattivati: %s.
 Targhette
-il nostro aspetto sulle targhette del gioco (le sue opzioni delle targhette restano valide)
+il nostro aspetto sulle targhette (le tue opzioni delle targhette restano valide)
 Riquadri di gruppo e incursione
-disegna il nostro aspetto sopra i riquadri di gruppo e incursione del gioco (selezione del bersaglio e opzioni continuano a funzionare)
+il nostro aspetto sopra i riquadri di gruppo e incursione (puoi ancora selezionare i bersagli da lì, e le loro opzioni restano valide)
 Numeri stilizzati su di te
-i danni e le cure che ricevi compaiono come i tuoi colpi, invece del testo scorrevole del gioco (segue l'opzione del gioco per il testo di combattimento su di te)
+i danni e le cure che ricevi compaiono come i tuoi colpi, al posto del testo di combattimento scorrevole (solo se il testo di combattimento su di te è attivo nelle opzioni del gioco)
 Abilità pronte
-quando un'abilità che solo un momento consente diventa utilizzabile (Morso della Mangusta, Sopraffazione, Vendetta, Risposta, Contrattacco) o il gioco ne illumina una sulla tua barra, viene annunciata in rosso in cima ai tuoi avvisi di recupero e resta lì finché è utilizzabile
+quando un'abilità che puoi usare solo per un momento diventa utilizzabile (Morso della Mangusta, Sopraffazione, Vendetta, Risposta, Contrattacco) o si illumina sulla tua barra, compare in rosso in cima ai tuoi avvisi di recupero e resta lì finché puoi usarla
 Tempi di recupero in arrivo
 le tue abilità chiave salgono e crescono accanto al personaggio negli ultimi due secondi del loro tempo di recupero, poi si illuminano d’oro appena sono pronte (al posto di una barra dei tempi di recupero)
 Benefici in esaurimento
-un beneficio che lanci su te stesso (un Sigillo, Scudo Sacro, un urlo o uno scudo) viene annunciato con i tuoi tempi di recupero quando sta per finire, e in rosso appena svanisce, anche se consumato prima
+un beneficio che lanci su te stesso (un Sigillo, Scudo Sacro, un urlo o uno scudo) compare con i tuoi tempi di recupero quando sta per finire, e in rosso appena svanisce, anche se consumato prima
 Accumuli al massimo
-quando un tuo beneficio che si accumula è al massimo (Echo of Command del paladino a tre, Arma del Maelstrom dello sciamano a cinque), viene annunciato in oro in cima ai tuoi avvisi di recupero e in combattimento resta lì finché non lo spendi
+quando un tuo beneficio che si accumula è al massimo (Echo of Command del paladino a tre, Arma del Maelstrom dello sciamano a cinque), compare in oro in cima ai tuoi avvisi di recupero e in combattimento resta lì finché non lo spendi
 Benefici sott'occhio
-un tuo beneficio che chiede di agire (Lancio Libero del druido) viene annunciato in oro in cima ai tuoi avvisi di recupero finché è attivo, e in combattimento resta lì finché non viene consumato o svanisce. Ogni classe parte con alcuni, e puoi aggiungere i tuoi
+un tuo beneficio che chiede di agire (Lancio Libero del druido) compare in oro in cima ai tuoi avvisi di recupero finché è attivo, e in combattimento resta lì finché non lo spendi o svanisce. Ogni classe parte con alcuni, e puoi aggiungere i tuoi
 Grandi momenti
 una raffica viene fissata grande e dorata al centro dello schermo: critici uno dopo l’altro, ciascuno entro un secondo dal precedente (un doppio colpo, Giudizio e Colpo Sacro insieme), con ciò che hanno fatto insieme (al massimo due volte per combattimento)
 Vibrazione: le tue abilità chiave
 le abilità chiave di ogni classe hanno una sensazione propria sul controller (un Giudizio esplode, un Assalto sacro schiocca, Furia del vento colpisce tre volte)
 La nostra finestra borse (sperimentale)
-le tue borse in una finestra dell'HUD, al posto di quelle del gioco: tutti gli oggetti insieme, gli spazi vuoti in fondo, le tue borse in una riga a parte e filtri rapidi in alto (LB e RB). Anche la banca mentre è aperta. Disattivato, come all'inizio: le borse e la banca del gioco, con il nostro riordino rapido (R3), deposito e prelievo rapidi e le righe extra nei tooltip degli oggetti
+le tue borse nella nostra finestra al posto delle borse del gioco: tutti gli oggetti insieme, gli spazi vuoti in fondo, le tue borse in una riga e filtri rapidi in alto (LB e RB). Anche la banca mentre è aperta. Disattivato di base: hai le borse e la banca del gioco, con il nostro riordino rapido (R3), deposito e prelievo rapidi e le righe extra nei tooltip
 Scheda Mercato alla casa d'aste
 una scheda Mercato nella casa d'aste: cosa conviene vendere lì dalle tue borse e perché, un grafico dei prezzi accanto, e la messa in vendita con una pressione
 Il Mentore: un piano di avanzamento accanto alla finestra della professione
-mentre la finestra di una professione è aperta, un pannello accanto dice quali ricette fare e quante per arrivare al massimo, e cosa serve, fino al minerale e alle erbe; una stima dai colori delle ricette
+mentre la finestra di una professione è aperta, un pannello accanto elenca quali ricette fare e quante per arrivare al massimo, e cosa serve, fino al minerale e alle erbe; una stima dai colori delle ricette
 Finestra della professione: quanti potresti crearne con la tua banca
-accanto al numero del gioco di quante volte puoi creare una ricetta con le tue borse, un secondo numero in blu conta anche i reagenti nella tua banca. Compare solo quando così ne fai di più
+accanto al numero del gioco di quante volte puoi creare una ricetta con le tue borse, un secondo numero in blu conta anche i reagenti nella tua banca. Lo vedi solo quando è più alto
 Lista da farmare accanto all'elenco delle missioni
 ciò che intendi raccogliere, con quanti ne hai e quanti ne vuoi: le tue borse e la banca e quelle degli altri tuoi personaggi su questo reame. Aggiungi i reagenti di un piano di avanzamento con un pulsante, o qualsiasi oggetto
 Scheda Set dal trasmogrificatore
-una scheda Set nella finestra di trasmogrificazione: l'equipaggiamento della tua collezione che condivide un nome (Elmo di Ferro Verde, Guanti d'Arme di Ferro Verde...) e i set del gioco, messi sul tuo completo con una pressione, con Annulla; nulla viene conservato o pagato finché non premi Applica
+una scheda Set nella finestra di trasmogrificazione: l'equipaggiamento della tua collezione che condivide un nome (Elmo di Ferro Verde, Guanti d'Arme di Ferro Verde...) e i set del gioco. Metti un set sul tuo completo con una pressione, con Annulla; nulla viene salvato o pagato finché non premi Applica
 Aspetto ottenuto, nei tooltip degli oggetti
 sotto il tooltip di equipaggiamento e oggetti estetici: se il suo aspetto è già nella tua collezione, o solo tramite un altro oggetto identico, così sai cosa è nuovo per te
 Bussola delle missioni
-una bussola in cima allo schermo: dove guardi e dove si trovano le tue missioni, ognuna con la sua distanza. La missione che il gioco ti indica risalta
+una bussola in cima allo schermo: dove guardi e dove si trovano le tue missioni, ognuna con la sua distanza. La missione che il gioco ti indica è evidenziata
 Pesca con un pulsante
-con una canna da pesca in mano: il tuo tasto di interazione per lanciare la lenza quando non c'è nulla con cui interagire, e di nuovo per ferrare il pesce quando il galleggiante si muove; il pescato viene raccolto per te. B per riporre la canna e riprendere le tue armi
+con una canna da pesca in mano, premi il tuo tasto di interazione per lanciare la lenza quando non c'è nulla con cui interagire, e di nuovo per ferrare il pesce quando il galleggiante si muove. Il pescato finisce nelle tue borse. Premi B per riporre la canna e riprendere le tue armi
 Catture conservate nella Guida da campo
 ogni cattura viene scritta nella pagina Pesci della Guida da campo: quante di ogni tipo, dove l'hai presa la prima volta, e un peso inventato per divertimento con il tuo record per ciascuna (/cchud journal la apre lì)
 Guida da campo
-un diario di tutto ciò che impari giocando: le creature che combatti (più ne sconfiggi, più impari sulla loro specie), i luoghi che percorri, ogni pesce, erba, minerale, pelle e stoffa, e ogni altro oggetto che raccogli o porti, con dove l'hai ottenuto, a cosa serve, chi lo vende e quanto rende. Condiviso dai tuoi personaggi. La sua pagina Denaro sceglie ciò che vale il tuo tempo: cosa vendere di ciò che possiedi, cosa raccogliere con le tue abilità, cosa creare con le tue ricette, ognuno con le sue ragioni (/cchud guide la apre)
+un diario di tutto ciò che impari giocando: le creature che combatti (più ne sconfiggi, più impari sulla loro specie), i luoghi che percorri, ogni pesce, erba, minerale, pelle e stoffa, e ogni altro oggetto che raccogli o porti, con dove l'hai ottenuto, a cosa serve, chi lo vende e quanto rende. Condiviso dai tuoi personaggi. La pagina Denaro elenca ciò che vale il tuo tempo: cosa vendere di ciò che hai, cosa raccogliere con le tue abilità, cosa creare con le tue ricette, ognuno con le sue ragioni (/cchud guide la apre)
 Interfaccia di pesca
 con una canna da pesca tra le mani: i pesci dell'acqua in cui ti trovi (quelli che non hai ancora preso qui restano nascosti), la tua abilità di pesca e ciò che aggiunge la tua esca, quanti ne hai presi e quanti sono scappati, quanto dura la tua esca, e le tue ultime catture
 Narrazione: personaggi nelle finestre
-ogni finestra che l'HUD migliora ha qualcuno che ti aiuta, con il suo ritratto e una breve frase su ciò che hai davanti e perché: tu stesso davanti alle borse e in riva all'acqua, il mercante, il banchiere, il mastro postale, il maestro di volo, il Mediatore alla casa d'aste e il Mentore alla tua professione; disattivato: le finestre restano semplici e silenziose
+ogni finestra a cui l'HUD aggiunge qualcosa ha un personaggio che ti aiuta, con un ritratto e una breve frase su ciò che hai davanti e perché: tu stesso davanti alle borse e in riva all'acqua, il mercante, il banchiere, il mastro postale, il maestro di volo, il Mediatore alla casa d'aste e il Mentore alla tua professione. Disattivato: le finestre non hanno personaggi
 Storie che il tuo personaggio ricorda
-il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, gli torna in mente una storia che gli hanno raccontato, attraversa lo schermo e lascia una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Un combattimento mette via la storia, che poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la narrazione attiva. Tieni premuto a destra sulla croce direzionale per saltarne una
+il tuo personaggio è un avventuriero qualunque del suo popolo e ha sentito tante cose: in volo, accanto a un falò, durante una lunga cavalcata o mentre la lenza è in acqua, una storia che gli hanno raccontato attraversa lo schermo e finisce con una domanda. Ha anche molto di più da dire ad alta voce, e pensieri su ogni luogo come lo vedrebbe uno del suo popolo. Nulla si ripete finché non è stato raccontato il resto. Una storia si ferma durante un combattimento e poi riprende; /cchud story la mette in pausa o ne racconta una subito, /cchud storylater rimanda le storie di mezz'ora. Per ora scritte solo in inglese. Richiede la Narrazione attiva. Tieni premuto a destra sulla croce direzionale per saltarne una
 Tempo di lettura
-quanto restano sullo schermo ciò che il tuo personaggio dice e pensa e le storie, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che compare all'improvviso. Di più se le righe spariscono prima che tu le abbia lette, di meno se leggi in fretta
+quanto restano sullo schermo ciò che il tuo personaggio dice e pensa e le storie, in percentuale: 100 è un ritmo tranquillo, con qualche secondo in più per una riga che non ti aspettavi. Alzalo se le righe svaniscono prima che tu finisca di leggere, abbassalo se leggi in fretta
 Liberare lo schermo per le storie
-mentre si racconta una storia, fuori dal combattimento, l'elenco delle missioni, i riquadri del gruppo e il tuo svaniscono, così la storia ha tutta la larghezza dello schermo. Tutto torna subito quando la storia finisce o inizia un combattimento. Il bersaglio, un lancio e le barre restano
+mentre si racconta una storia fuori dal combattimento, l'elenco delle missioni, i riquadri del gruppo e il tuo svaniscono per lasciare alla storia tutta la larghezza dello schermo. Tornano tutti quando la storia finisce o inizia un combattimento. Il bersaglio, le barre di lancio e le barre delle azioni restano
 Sentito per strada
 su uno zeppelin, una nave o il tram, o aspettandone uno al molo o alla torre, ogni tanto senti parlare altri passeggeri della tua fazione: qualche battuta tra sconosciuti, al massimo una volta per viaggio. Prima se ci sono giocatori della tua fazione nei paraggi. Per ora scritto solo in inglese; servono le storie attive
 Scena del falò
-resta fermo qualche secondo in un accampamento e lo schermo diventa un film per un minuto: la telecamera ti gira intorno, vengono raccontati i tuoi grandi momenti dall'ultimo accampamento (boss, livelli, professioni, nuove cavalcature) e chiudono i benefici dell'accampamento, per classe. Qualsiasi movimento o tasto la interrompe
+resta fermo qualche secondo in un accampamento e lo schermo diventa un film per un minuto: la telecamera ti gira intorno, vengono raccontati i tuoi grandi momenti dall'ultimo accampamento (boss, livelli, professioni, nuove cavalcature) e si chiude con i benefici dell'accampamento per la tua classe. Muoviti o premi un tasto qualsiasi per interromperla
 Voli: durata e conto alla rovescia
 in volo, la destinazione e la durata vengono dette in chat, e una barra in cima allo schermo conta alla rovescia fino all'atterraggio; la durata di ogni rotta si impara dai tuoi voli
 Voli cinematografici
-durante un volo del maestro di volo lo schermo diventa un film: bande nere, l'HUD si dissolve, la telecamera si allarga e ruota lentamente intorno a te e alla tua cavalcatura, con la barra del volo nella banda in alto. Il gioco di volo, una finestra o un tasto lo interrompono, e si chiude dolcemente quando ti avvicini all'atterraggio
+durante un volo del maestro di volo lo schermo diventa un film: bande nere, l'HUD si dissolve, la telecamera si allarga e ruota lentamente intorno a te e alla tua cavalcatura, con la barra del volo nella banda in alto. Aprire il gioco di volo o una finestra, o premere un tasto, lo interrompe, e finisce anche quando ti avvicini all'atterraggio
 Voli: un gioco durante il viaggio
-in volo viene proposto un piccolo gioco sotto la barra di volo, e un pulsante lo avvia (solo quel pulsante è occupato finché non lo premi): fai battere le ali alla tua cavalcatura sopra le cime degli alberi e tra gli zeppelin, e cattura con la rete i cavalieri che arrivano di fronte, facendoli atterrare in cambio di oro di volo. Lo stesso pulsante di nuovo è alta quota: il gioco viene messo via e i pulsanti tornano al gioco. Mai in combattimento, sparisce all'atterraggio
+in volo viene proposto un piccolo gioco sotto la barra di volo; premi un pulsante per avviarlo (solo quel pulsante è assegnato finché non lo fai): fai battere le ali alla tua cavalcatura sopra le cime degli alberi e tra gli zeppelin, e cattura con la rete i cavalieri che arrivano di fronte per farli atterrare in cambio di oro di volo. Premi di nuovo lo stesso pulsante per salire ad alta quota: il gioco viene messo via e i tuoi pulsanti tornano a te. Mai in combattimento; finisce quando atterri
 Gioco di volo: facile
 i potenziamenti che compri nel gioco di volo restano tuoi da un volo all'altro e si pagano con tutto l'oro di volo che hai guadagnato, ma nessuna partita entra in classifica. Disattivato: ogni partita inizia senza potenziamenti, si comprano con l'oro di quella partita e ogni partita entra in classifica, ordinata per round superati
 Dimensione del gioco di volo
 quanto grande viene disegnato il gioco di volo al centro dello schermo, in percentuale (100 è il doppio di com'era prima)
 Gioco di volo: suoni
-i suoni del gioco stesso nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano come effetti sonori, al volume che il gioco dà loro
+suoni del gioco nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano al volume degli effetti sonori
 Giochi di carte
-Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo numeri sigillati mescolano le carte, e ogni HUD li controlla a fine partita
+Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita
 Giochi di carte: suoni
-i suoni del gioco stesso ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo del tuo gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano come effetti sonori, al volume che il gioco ha per essi
+suoni del gioco ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo di un gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano al volume degli effetti sonori
 Mappe delle spedizioni
-il percorso in cima alla mappa del mondo ha un passo in più, Spedizioni: su una zona elenca le sue spedizioni, su un continente le sue zone con le loro, e ognuna mostra la sua mappa. Dentro una spedizione per cui il gioco non ha una mappa, la mappa del mondo mostra quella della spedizione appena la apri, al piano in cui eri l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com), quelle classiche sono le mappe del gioco stesso
+aggiunge un passo Spedizioni al percorso in cima alla mappa del mondo: su una zona elenca le sue spedizioni, su un continente le sue zone e le loro spedizioni; scegline una per vederne la mappa. In una spedizione che nel gioco non ha una mappa, aprendo la mappa del mondo vedi la nostra mappa, al piano in cui sei stato l'ultima volta. Le nuove spedizioni di WoW: Forever sono disegnate da Santiago Reyes (sreyesmaps.com); quelle classiche sono le mappe del gioco
 Ingressi delle spedizioni
-un'icona sulla mappa della zona all'ingresso di ogni spedizione; cliccandola si vede la mappa della spedizione. Un ingresso è noto quando ci sei entrato tu stesso (con uno qualsiasi dei tuoi personaggi), o quando il gioco stesso dice dov'è
+un'icona sulla mappa della zona all'ingresso di ogni spedizione; cliccala per vedere la mappa della spedizione. Un ingresso viene segnato quando ci sei entrato tu stesso (con uno qualsiasi dei tuoi personaggi), o quando il gioco ne indica la posizione
 Dialogo delle missioni (sperimentale)
-parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella scelta evidenziata. Le parole troppo lunghe per lo schermo scorrono con la levetta destra o la rotella del mouse. La finestra del gioco continua a funzionare invisibile sotto, quindi il controller lì fa ciò che fa sempre. Con Spoken installato la sua voce guida le parole, e puoi rispondere mentre parla; tieni premuto destra sulla croce direzionale per saltarla. Imposta Spoken su Voice only per tenere le sue parole fuori dallo schermo
+parlare con un PNG diventa una scena: tu e il tuo gruppo a sinistra, il PNG a destra e, tra voi, tutte le sue parole insieme, ciò che chiede la missione, le ricompense e le tue risposte, con quella su cui sei evidenziata. Scorri i testi lunghi con la levetta destra o la rotella del mouse. La finestra delle missioni del gioco funziona ancora, nascosta sotto, quindi lì il controller funziona come sempre. Con Spoken installato, la voce parte prima del testo, e puoi rispondere mentre parla; tieni premuto a destra sulla croce direzionale per saltarla. Imposta Spoken su Voice only per nascondere il testo di Spoken
 Quello del gioco
 I caratteri si possono scegliere solo dove la lingua del gioco si scrive in lettere latine.
 Carattere: %s
-un carattere per l'HUD e i testi del gioco stesso (finestre, suggerimenti, chat, pulsanti); ognuno mantiene la sua dimensione
+un carattere per l'HUD e i testi del gioco (finestre, suggerimenti, chat, pulsanti); ognuno mantiene la sua dimensione
 %s e altri %d
 Colori di fazione
 Alleato o nemico
@@ -105,23 +105,23 @@ Giocatore
 PNG amichevoli per reputazione
 il nome e la barra di un PNG amichevole sono colorati secondo la tua reputazione con la sua fazione: giallo neutrale, verde amichevole, poi verde acqua, turchese e blu per onorato, riverito ed esaltato
 L'altra fazione, ben visibile
-un giocatore dell'altra fazione porta lo stemma della fazione prima del nome e un bordo attorno alla barra della salute, blu Alleanza o rosso Orda, sulle targhette e nel riquadro del bersaglio
+un giocatore dell'altra fazione ha lo stemma della fazione prima del nome e un bordo attorno alla barra della salute, blu Alleanza o rosso Orda, sulle targhette e nel riquadro del bersaglio
 Nomi dei giocatori nel colore della classe
-il nome di un giocatore nel colore della sua classe sulle targhette e nel riquadro del bersaglio, anche nei campi di battaglia dove il gioco tiene nascosta la classe (il gioco lo colora per noi)
+il nome di un giocatore nel colore della sua classe sulle targhette e nel riquadro del bersaglio, anche nei campi di battaglia, dove la classe è nascosta agli addon (il gioco colora il nome da sé)
 L'altra fazione: colori
-il colore del bordo e dell'evidenziazione sulle barre dell'altra fazione: quello della fazione (Alleanza blu, Orda rosso) o il rosso di un nemico, qualunque sia la fazione
+il colore del bordo e dell'evidenziazione sulle barre dell'altra fazione: il colore della fazione (Alleanza blu, Orda rosso) o il rosso nemico per entrambe le fazioni
 Soglia di esecuzione sulle barre nemiche
-un nemico abbastanza basso per la tua esecuzione (la quota di salute indicata dall'incantesimo stesso: Martello dell'Ira, Esecuzione, Tiro Mortale), o a un quarto della salute per una classe che non ne ha: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette
+un nemico abbastanza basso per la tua esecuzione (la quota di salute indicata nel testo dell'incantesimo: Martello dell'Ira, Esecuzione, Tiro Mortale), o a un quarto della salute per una classe che non ne ha: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette
 Ultima fase sul tuo bersaglio
-per una classe con un'esecuzione, appena il bersaglio è abbastanza basso: un bordo rovente e tremante dove finisce la sua salute, e ciò che resta pulsa come un cuore impazzito, più veloce man mano che si esaurisce. Si ferma nell'istante in cui il bersaglio viene curato fuori portata, muore o cambia. Gli effetti discreti e "Riduci le animazioni" lo tengono fermo
+per una classe con un'esecuzione, appena il bersaglio è abbastanza basso: un bordo rovente e tremante dove finisce la sua salute, e ciò che resta pulsa come un cuore impazzito, più veloce man mano che si esaurisce. Si ferma nell'istante in cui il bersaglio viene curato fuori portata, muore o cambia. Con gli effetti discreti o «Riduci le animazioni» attivi, resta fermo
 Scudi sulle barre della salute
 quanto assorbirà ancora uno scudo su un'unità, come una fascia blu argento dal fondo della sua barra della salute: sui tuoi riquadri, su quello del bersaglio, del gruppo e sulle targhette
 Nomi dei guaritori in arrivo
-chi altro sta curando un'unità, con il nome sulla sua barra della salute finché la cura è in arrivo: sui tuoi riquadri, su quello del bersaglio, nel gruppo e nell'incursione; dove il gioco tiene l'informazione per sé, non compare alcun nome
+chi altro sta curando un'unità, con il nome sulla sua barra della salute finché la cura è in arrivo: sui tuoi riquadri, su quello del bersaglio, nel gruppo e nell'incursione; dove il gioco nasconde chi cura, non compare alcun nome
 Felicità del famiglio
 accanto alla barra del famiglio, una sottile fascia del colore del suo umore: verde felice, giallo contento, rosso scontento, con del cibo accanto quando va nutrito. Niente per un famiglio senza umore
 Le barre verticali seguono la telecamera
-le barre verticali restano al loro posto accanto al tuo personaggio mentre la telecamera avvicina e allontana (posizionale nella Modalità Modifica alla distanza che preferisci)
+le barre verticali restano accanto al tuo personaggio mentre la telecamera avvicina e allontana (posizionale nella Modalità Modifica alla distanza che preferisci)
 Cognomi
 il nome completo di un giocatore sui riquadri e sulle targhette, cognome compreso: Faith Ashborne
 Salute sulla barra del bersaglio
@@ -151,11 +151,11 @@ piastre
 %s: nessuna tua specializzazione lo usa
 %d oggetti depositati
 presi %d oggetti dalla banca
-%d oggetti sono rimasti dov'erano: il gioco non ha voluto spostarli.
+Impossibile spostare %d oggetti.
 %d oggetti venduti per %s (/cchud sold li elenca)
 Niente da vendere.
 Apri prima la banca.
-Niente da prendere: la banca non ha nulla di ciò che porti.
+Niente da prendere. Nulla di ciò che porti è in banca.
 Materiali
 Le tue borse sono piene.
 Nessun materiale nelle borse da depositare.
@@ -168,12 +168,12 @@ Chiudi
 Prelievo rapido
 prende dalla banca ciò di cui porti già qualcosa (materiali, pozioni, cibo), per riempire le borse
 Deposito rapido
-mette in banca ciò di cui ha già qualcosa, e ciò che hai segnato per essa
-materiali di artigianato dentro o fuori dalla banca: tutti insieme o un tipo alla volta (metallo e pietra, stoffa, erbe...). Col controller: su e giù scelgono, A conferma, B chiude; tenere premuto R3 lontano da un oggetto apre anche questo
+metti in banca gli oggetti di cui tieni già qualche esemplare lì, e gli oggetti che hai segnato per la banca
+materiali di artigianato dentro o fuori dalla banca: tutti insieme o un tipo alla volta (metallo e pietra, stoffa, erbe...). Col controller: su e giù per scegliere, A per prendere, B per chiudere; tieni premuto R3 lontano da un oggetto per aprire anche questo
 Apri prima un venditore.
 Vendita furba
-vende ciò che un venditore paga meglio: robaccia, e ciò che la casa d'aste non farebbe meglio (prima elencato e confermato); ciò che vale di più alla casa d'aste o serve ancora alle tue professioni resta
-Niente da depositare: la tua banca non contiene nulla di ciò che porti e nulla è segnato per lei.
+vendi ciò che un venditore paga meglio: robaccia e oggetti che alla casa d'aste non renderebbero di più (elencati prima perché tu confermi). Gli oggetti che valgono di più alla casa d'aste, o che servono ancora alle tue professioni, vengono tenuti
+Niente da depositare. Nulla di ciò che porti è nella tua banca, e nulla è segnato per lei.
 Nessun oggetto è segnato per la banca. Punta un oggetto e usa Segna oggetto.
 %d oggetti, %s
 ...e altri %d
@@ -202,20 +202,20 @@ Lo spostamento rapido funziona presso un venditore (vendita), un banchiere (depo
 Punta prima un oggetto.
 Spostamento rapido: vendi, deposita, scambia o spedisci l'oggetto che stai puntando
 Segna l'oggetto: robaccia / conservato / banca / nessun segno
-Deposita: metti in banca ciò che contiene già e ciò che hai segnato per lei
+Deposita: metti in banca gli oggetti che tieni già lì e gli oggetti che hai segnato per la banca
 Preleva: prendere dalla banca ciò di cui porti già qualcosa
 Vendita furba: ciò che un venditore paga meglio, prima elencato e confermato
 Ancora nulla venduto in questa sessione.
-La scheda Riacquista di un mercante li ricompra finché non esci dal gioco.
+Ricomprali dalla scheda Riacquista di un mercante finché non esci dal gioco.
 Riparato per %s dalla banca di gilda
 Oro insufficiente per riparare tutto (%s).
 Riparato per %s
 Miglioramenti: per quali specializzazioni
 per quali delle tue specializzazioni conta un miglioramento, nei tooltip, nel Mercato e in ciò che non viene mai venduto: i talenti che hai attivi ora, entrambi i gruppi di talenti o qualsiasi albero di talenti della tua classe
-Il deposito ripone anche ciò che la banca contiene già
-un deposito sposta ogni oggetto di cui la tua banca ha già qualche esemplare (materiali, pozioni...), oltre agli oggetti segnati per la banca; mai oggetti grigi, attrezzi o oggetti segnati come cianfrusaglie o da tenere
+Il deposito mette in banca anche gli oggetti che tieni già lì
+un deposito sposta anche ogni oggetto di cui tieni già qualche esemplare in banca (materiali, pozioni...), oltre agli oggetti segnati per la banca; mai oggetti grigi, attrezzi o oggetti segnati come cianfrusaglie o da tenere
 Ripara dai venditori
-ripara tutto appena si apre un venditore che ripara
+ripara tutto quando apri un venditore che ripara
 Ripara dalla banca di gilda
 paga le riparazioni con la banca di gilda se la tua gilda lo consente, altrimenti con il tuo oro
 elenca ciò che è stato venduto per te in questa sessione, per riacquistare qualcosa
@@ -245,7 +245,7 @@ Prendi tutto dalla cassetta postale (di nuovo per fermare)
 Prendi tutto dalla cassetta postale
 un pulsante accanto ad Apri tutto alla cassetta postale: prende denaro e oggetti da ogni lettera, vendite all’asta comprese, su tutte le pagine; le lettere con pagamento alla consegna restano intatte
 Posta: oggetto dagli allegati
-allegare oggetti a una lettera ne compila l'oggetto con ciò che sono (Stoffa di lino x20, o il primo e quanti altri); un oggetto scritto da te resta com'è
+quando alleghi oggetti a una lettera, il suo oggetto viene compilato con ciò che sono (Stoffa di lino x20, o il primo e quanti altri); un oggetto scritto da te resta com'è
 prende denaro e oggetti da ogni lettera della cassetta postale aperta (di nuovo per fermare)
 Borsa
 Banca
@@ -263,14 +263,14 @@ Borse riordinate. 1 borsa ignorata.
 Borse riordinate. %d borse ignorate.
 Ordina le tue borse (e la banca finché è aperta)
 Oro su questo account: %s
-Tieni premuto R3 su un oggetto per provarlo, contrassegnarlo, vederne i dettagli o distruggerlo: le borse del gioco non hanno un pulsante per questo.
+Tieni premuto R3 su un oggetto per provarlo, contrassegnarlo, vederne i dettagli o distruggerlo. Le borse del gioco non hanno pulsanti per questo.
 Tutti i tuoi personaggi: %s
 Numero di oggetti nei tooltip
-il tooltip di un oggetto indica quanti ne hai nelle borse e in banca, e quanti ne hanno i tuoi altri personaggi
+nel tooltip di un oggetto, quanti ne hai nelle borse e in banca, e quanti ne hanno i tuoi altri personaggi
 R3 ordina mentre le tue borse sono aperte
-mentre le tue borse o la banca sono aperte, il pulsante dello stick destro le ordina (altrimenti fa il suo solito lavoro)
+mentre le tue borse o la banca sono aperte, premi il pulsante dello stick destro per ordinarle (altrimenti funziona come al solito)
 R3 sposta l'oggetto che stai puntando (banca, venditore, scambio, cassetta della posta)
-mentre uno di questi è aperto, il pulsante dello stick destro sposta l'oggetto che stai puntando: dentro o fuori dalla banca, venduto, nello scambio o sulla lettera. Se non punti nulla, ordina
+mentre uno di questi è aperto, premi il pulsante dello stick destro per spostare l'oggetto che stai puntando: dentro o fuori dalla banca, al mercante, nello scambio o sulla lettera. Se il cursore non è su nulla, ordina le tue borse
 ordina le tue borse, e la banca finché è aperta
 elenca l'oro di ciascuno dei tuoi personaggi, e il totale
 estratto con l'estrazione
@@ -372,16 +372,16 @@ il migliore del suo tipo che porti
 uno dei tuoi personaggi lo usa: %s
 i collezionisti cercano questi oggetti alla casa d'aste
 gli artigiani lo comprano alla casa d'aste
-tenuto: niente dice che sia robaccia
+tenuto: non segnato né noto come robaccia
 potrebbe fruttare %s alla casa d'aste
 Vendi all'asta
 nessun prezzo ancora letto
 Vendi a un mercante
 un oggetto da collezione: tienilo se lo vuoi
-niente indica che ti serva
+nessun bisogno noto
 ancora nessun prezzo d'asta: chiesto quanto costano i materiali, più la quota della casa
 ancora nessun prezzo d'asta: chiesto quanto valgono i materiali del disincanto
-ci sono solo le tue: al prezzo delle tue, mai sotto
+ci sono solo le tue: allo stesso prezzo delle tue, mai sotto
 5% in meno del più basso, per una vendita rapida
 il mercato oggi è insolitamente basso: prezzo vicino al solito, per aspettare i compratori
 appena sotto il più basso: ce ne sono pochi, dovrebbe vendersi
@@ -399,11 +399,11 @@ quanto rende un oggetto presso un venditore, singolo e per una pila completa
 Prezzi d'asta nei tooltip
 il prezzo di acquisto immediato più basso che hai visto per un oggetto alla casa d'aste, e quanto tempo fa
 Leggi la casa d'aste alla visita
-la prima visita dopo un po' legge tutti i prezzi insieme (il gioco lo consente ogni 15 minuti); /cchud scan lo chiede
+la prima visita dopo un po' legge tutti i prezzi insieme (consentito una volta ogni 15 minuti); /cchud scan avvia una lettura
 Uso migliore di un oggetto
-il tooltip di un oggetto dice cosa farne: venderlo alla casa d'aste (e quanto di più rende), venderlo a un mercante, tenerlo o tenerlo per una missione
+nel tooltip di un oggetto, cosa farne: venderlo alla casa d'aste (e quanto di più rende), venderlo a un mercante, tenerlo o tenerlo per una missione
 Consiglio sugli oggetti: nel dubbio
-Tieni: si consiglia di vendere solo gli oggetti grigi e ciò che segni come robaccia; tutto il resto è tenuto, con i suoi prezzi. Vendi: ciò che nulla dice di tenere va alla casa d'aste dove conviene, altrimenti a un mercante
+Tieni: si consiglia di vendere solo gli oggetti grigi e quelli che segni come robaccia; tutto il resto è tenuto, con i suoi prezzi. Vendi: gli oggetti senza un motivo per tenerli vanno alla casa d'aste dove conviene, altrimenti a un mercante
 Costo di creazione nei tooltip
 per qualcosa che i tuoi personaggi creano: quanto costano i materiali e quanto rende alla casa d'aste dopo di essi e la commissione
 Vendite rapide alla casa d'aste
@@ -420,7 +420,7 @@ Pesca
 %s l'uno
 Crea: %s
 Tieni ciò che serve ancora alle tue professioni
-un oggetto con cui una ricetta di uno dei tuoi personaggi dà ancora un punto abilità (ricette arancioni e gialle, come le mostra il gioco nella finestra della professione), che serve ai prossimi passi della professione (le ricette delle guide di avanzamento e quelle note a un altro tuo personaggio, fino a 75 punti avanti) o con cui si crea qualcosa che alla casa d'aste vale più dell'oggetto stesso, viene tenuto e non venduto, e il suo suggerimento dice perché. Un materiale di Cucina o Primo Soccorso viene tenuto anche per una ricetta non ancora appresa, indicando dove impararla, come pure quella ricetta e i libri di abilità. Le ricette si leggono con la finestra della professione aperta
+un oggetto viene tenuto, mai venduto, se una ricetta di uno dei tuoi personaggi dà ancora un punto abilità con esso (ricette arancioni e gialle, come le colora la finestra della professione), se i prossimi passi della professione lo usano (le ricette delle guide di avanzamento e quelle note a un altro tuo personaggio, fino a 75 punti avanti) o se con esso si crea qualcosa che alla casa d'aste vale più dell'oggetto stesso; il suo suggerimento ne dà il motivo. Un materiale di Cucina o Primo Soccorso viene tenuto anche per una ricetta non ancora appresa, indicando dove impararla, come pure quella ricetta e i libri di abilità. Apri una volta la finestra di ogni professione perché le sue ricette vengano lette
 %s, che percorre la strada in %s
 %s in %s
 Lo insegna qualsiasi istruttore di %s
@@ -465,7 +465,7 @@ La tua regola
 Dettagli oggetto: tutto sull'oggetto che stai puntando
 mostra tutto sull'oggetto che stai puntando (o su quello indicato): prezzi, chi lo possiede, il tuo segno
 L'oggetto è cambiato: puntalo di nuovo.
-Il gioco ha tenuto %s: distruggilo dalle sue borse.
+Impossibile distruggere %s. Distruggilo dalle borse del gioco.
 %s distrutto.
 Distruggi
 Questo oggetto avvia una missione.
@@ -489,8 +489,8 @@ Altro
 Non in combattimento.
 Azioni oggetto: prova, contrassegna, vedi i dettagli o distruggi l'oggetto che punti
 Tieni premuto R3 su un oggetto per le sue azioni
-con le borse o la banca aperte, tenere premuto lo stick destro su un oggetto chiede cosa farne: provarlo, contrassegnarlo, vederne i dettagli o distruggerlo. Un tocco continua a ordinare o spostare, e le borse e il menu oggetto del gioco restano come sono
-chiede cosa fare dell'oggetto che punti: provare, contrassegnare, dettagli, distruggere
+con le borse o la banca aperte, tieni premuto il pulsante dello stick destro su un oggetto per le sue azioni: provarlo, contrassegnarlo, vederne i dettagli o distruggerlo. Un tocco continua a ordinare o spostare, e le borse e il menu oggetto del gioco restano invariati
+apri le azioni per l'oggetto che punti: provare, contrassegnare, dettagli, distruggere
 nessuna regola
 %s: preferito, conservato e con la stella sul suo spazio
 %s: conservato, mai venduto
@@ -498,17 +498,17 @@ nessuna regola
 %s: banca, depositato su richiesta (mai venduto)
 %s: nessun segno
 Segni di tipo sugli spazi delle borse
-un piccolo angolo su ogni oggetto nelle borse e nella banca del gioco, colorato secondo il tipo: equipaggiamento blu, consumabili verde, materiali ambra, oggetti delle missioni oro, robaccia grigio. Un tuo preferito ha una stella dorata, e un oggetto che hai segnato come sempre robaccia una moneta, così vedi a colpo d'occhio cosa resta e cosa va
+un piccolo angolo su ogni oggetto nelle borse e nella banca del gioco, colorato secondo il tipo: equipaggiamento blu, consumabili verde, materiali ambra, oggetti delle missioni oro, robaccia grigio. I tuoi preferiti hanno una stella dorata, e gli oggetti che hai segnato come sempre robaccia una moneta, così vedi a colpo d'occhio cosa tieni e cosa vendi
 Frecce di miglioramento sugli spazi delle borse
 una piccola freccia verde sull'equipaggiamento nelle borse nettamente migliore di ciò che indossi in quello spazio, per la specializzazione attiva. Solo equipaggiamento che puoi indossare ora, del tipo di armatura del tuo livello; anelli, monili e armi a una mano sono confrontati con il più debole dei tuoi due
-Il gioco ha tenuto i tuoi frammenti d'anima: distruggili dalle sue borse.
-Il gioco distrugge un frammento d'anima solo se premi tu: assegna un tasto a Distruggi i frammenti d'anima in più nelle assegnazioni dei tasti del gioco.
+Impossibile distruggere i tuoi frammenti d'anima. Distruggili dalle borse del gioco.
+Un frammento d'anima si può distruggere solo premendo un tasto. Assegna un tasto a Distruggi i frammenti d'anima in più nelle assegnazioni dei tasti del gioco.
 Frammenti d'anima in più distrutti: %d
-I frammenti d'anima in più vengono tenuti: /cchud shards on li distrugge.
+I frammenti d'anima in più vengono tenuti. Scrivi /cchud shards on per distruggerli.
 Nessun frammento d'anima in più.
 Distruggi i frammenti d'anima in più
 Distruggi i frammenti d'anima in più (Stregone)
-I frammenti d'anima oltre il numero qui sotto vengono distrutti, e uno quando la tua borsa delle anime è piena, così il prossimo ha posto. Prima quelli nelle altre borse. Mai in combattimento. Un frammento distrutto non torna
+I frammenti d'anima oltre il numero qui sotto vengono distrutti, e uno quando la tua borsa delle anime è piena, così il prossimo ha posto. Prima quelli nelle altre borse. Mai in combattimento. Un frammento distrutto non si può recuperare
 Frammenti d'anima da tenere
 con più frammenti d'anima di questi nelle borse, quelli in più vengono distrutti
 Completo
@@ -518,29 +518,29 @@ Nessuno
 Effetti di colpo e di lancio
 Completo: gli effetti entrano dai bordi della barra e colpiscono nelle sue otto zone d'impatto, le ferite si aprono sotto la metà e sotto un quarto della salute del nemico, i dardi si caricano e partono, e ogni abilità principale ha il suo aspetto. Discreto: lo stesso in punti fissi, con meno elementi e senza scosse. Classico: l'aspetto di prima. Nessuno: solo colore, effetti di stato e icone
 Animazioni della barra di lancio
-una barra di lancio mostra cosa viene lanciato: picconi la colpiscono durante l'estrazione, fulmini la percorrono per la natura, un rampicante fiorisce per una cura, rune prendono forma per l'arcano, fiamme, ghiaccio e ombre per fuoco, gelo e ombra
+ogni barra di lancio si anima in base a ciò che viene lanciato: picconi la colpiscono durante l'estrazione, fulmini la percorrono per la natura, un rampicante fiorisce per una cura, rune prendono forma per l'arcano, fiamme, ghiaccio e ombre per fuoco, gelo e ombra
 mostra ogni animazione della barra di lancio una volta, sulla tua barra
 mostra una volta le animazioni di lancio proprie delle abilità principali, sulla tua barra
 Interrotto
 Probabile:
-La tua barra di lancio segue quella del gioco, che in questo layout è agganciata al riquadro del giocatore: selezionala qui, togli la spunta da Blocca al riquadro del giocatore, poi trascinala. La nostra la segue.
-La tua barra di lancio segue quella del gioco: trascina quella qui e la nostra la segue.
+La nostra barra di lancio sta dove si trova la barra di lancio del gioco. In questo layout quella barra è agganciata al riquadro del giocatore: selezionala qui, togli la spunta da Blocca al riquadro del giocatore, poi trascinala. La nostra barra si sposta con lei.
+La nostra barra di lancio sta dove si trova la barra di lancio del gioco. Trascina qui la barra del gioco e la nostra si sposta con lei.
 Carica dell'incantesimo
 la tua barra di lancio brilla di più mentre l'incantesimo si carica ed esplode quando va a segno
 Contatore di lanci a catena
-quando lanci un incantesimo subito dopo un altro, sotto la tua barra di lancio, a destra del tempo di lancio, compare un contatore della catena e, accanto, in numeri piccoli, i danni che hai inflitto nel frattempo; dietro il contatore si vede l'effetto dell'incantesimo, più intenso man mano che la catena cresce; finisce quando ti fermi, ti muovi o vieni interrotto
+quando lanci un incantesimo subito dopo un altro, sotto la tua barra di lancio, a destra del tempo di lancio, compare un contatore della catena e, accanto, in numeri piccoli, i danni che hai inflitto nel frattempo; dietro il contatore si vede l'effetto dell'incantesimo, più intenso man mano che la catena cresce. La catena finisce quando ti fermi, ti muovi o vieni interrotto
 Effetti che aiutano il tuo lancio
-mentre lanci, fino a tre icone sopra l'estremità destra della tua barra di lancio mostrano gli effetti su di te che rendono questo incantesimo più rapido, gratuito o più forte, con quanti ne restano (x3), così vedi che un proc viene usato senza distogliere lo sguardo verso i tuoi benefici; solo quelli che il gioco lascia distinguere a un addon: illumina l'incantesimo, l'effetto nomina l'incantesimo, oppure è uno dei più noti
+mentre lanci, fino a tre icone sopra l'estremità destra della tua barra di lancio mostrano gli effetti su di te che rendono questo incantesimo più rapido, gratuito o più forte, con quanti ne restano (x3), così puoi vedere che un proc viene usato senza guardare i tuoi benefici. Solo gli effetti che un addon può identificare: l'incantesimo si illumina, l'effetto nomina l'incantesimo, oppure è uno dei più noti
 Galleggiante da pesca
-mentre peschi, un galleggiante ondeggia sulla tua barra di lancio e mostra cosa è probabile che abbocchi qui
+mentre peschi, un galleggiante ondeggia sulla tua barra di lancio, con ciò che è probabile che abbocchi qui
 Barra di lancio
-la nostra barra di lancio al posto di quella del gioco. Per spostarla, apri la Modalità modifica (Menu di gioco > Modalità modifica) e trascina la barra di lancio del gioco: la nostra sta dove sta quella, con il controller e con mouse e tastiera
+la nostra barra di lancio al posto di quella del gioco. Per spostarla, apri la Modalità modifica (Menu di gioco > Modalità modifica) e trascina la barra di lancio del gioco; la nostra va dove si trova quella, con il controller e con mouse e tastiera
 Dimensione della barra di lancio
 quanto è grande la tua barra di lancio, con il galleggiante da pesca e tutto ciò che vi accade sopra
 Barra di lancio accanto alle barre verticali
-con le barre verticali attive, il tuo lancio scorre su una sottile barra verticale a destra del tuo mana, con un piccolo timer e senza testo, al posto della barra di lancio sotto di te (la pesca mantiene la sua)
+con le barre verticali attive, il tuo lancio scorre su una sottile barra verticale a destra del tuo mana, con un piccolo timer e senza testo, al posto della barra di lancio sotto di te (la pesca usa ancora la sua barra)
 La pesca in primo piano
-mentre peschi, la barra di lancio si sposta al centro dello schermo ed è disegnata più grande: la lenza, il galleggiante e ciò che abbocca sono la cosa principale
+mentre peschi, la barra di lancio si sposta al centro dello schermo ed è disegnata più grande, con la lenza, il galleggiante e ciò che abbocca
 Prima seleziona un bersaglio.
 %d effetti elencati e salvati. Digita /reload perché il gioco li scriva su disco.
 I tuoi effetti sul bersaglio
@@ -553,7 +553,7 @@ Penalità su un bersaglio amico
 a destra sotto la barra di un alleato: le penalità che puoi dissolvere (bordate del colore del loro tipo), meccaniche dei boss e controllo
 Punti combo
 punti combo come puntini sopra il nome del bersaglio
-elenca cosa dice il gioco sugli effetti del bersaglio (per la risoluzione dei problemi)
+elenca gli effetti del bersaglio come li riporta il gioco (per la risoluzione dei problemi)
 Mostro ogni scuola di danno una volta (l'ultima come critico).
 I colpi vengono disegnati solo con gli effetti Completo e Discreto.
 Mostro ogni tipo di colpo una volta (l'ultimo come critico).
@@ -568,7 +568,7 @@ i tuoi colpi fanno lampeggiare e tremare la barra colpita: fuoco, gelo, ombra e 
 mostra l'effetto di colpo di ogni scuola di danno una volta sul tuo bersaglio e sulle targhette
 mostra ogni tipo di colpo in mischia e di tiro una volta sul tuo bersaglio e sulle targhette
 Cure in arrivo nel colore della loro scuola
-la cura in arrivo su un'unità mostra il colore della cura lanciata su di essa: Sacro dorato, Natura verde
+una cura in arrivo sulla barra di un'unità è disegnata nel colore della cura: Sacro dorato, Natura verde
 Le cure nel tempo crescono sulla barra
 radici e rami (Natura) o fili dorati (Sacro) crescono sulla barra del bersaglio, del focus o tua finché dura una cura nel tempo, e appassiscono quando finisce
 Gli scudi appaiono come una protezione
@@ -583,7 +583,7 @@ Bianco
 Colore della classe
 Secondo il bersaglio
 Punto di mira
-il reticolo al centro dello schermo: quello del gioco, o al suo posto un punto, anello, anello e punto, mirino o gallone dell’HUD (il timer dei colpi e le icone d’azione del gioco restano come sono)
+il reticolo al centro dello schermo: quello del gioco, o al suo posto il nostro punto, anello, anello e punto, mirino o gallone (il timer dei colpi e le icone d’azione del gioco restano invariati)
 Punto di mira: colore
 bianco, il colore della tua classe o quello del tuo bersaglio: rosso per un nemico, giallo per uno neutrale, verde per un amico (bianco senza bersaglio)
 Punto di mira: dimensione
@@ -593,9 +593,9 @@ quanto è opaco il punto di mira dell’HUD
 La vibrazione del gioco è disattivata (o questo controller non può vibrare).
 Riproduco ogni schema di vibrazione una volta.
 Intensità della vibrazione
-quanto sono intensi i nostri schemi, in aggiunta all'impostazione di vibrazione del gioco
+quanto sono intensi i nostri schemi, in proporzione all'impostazione di vibrazione del gioco
 Vibrazione del controller
-il controller vibra nei momenti che vale la pena sentire (prima conta l'intensità di vibrazione del gioco)
+il controller vibra nei momenti che vale la pena sentire (in proporzione all'intensità di vibrazione del gioco)
 Vibrazione: colpi subiti
 un tonfo quando vieni colpito, più pesante con un colpo forte o un critico
 Vibrazione: i tuoi critici
@@ -614,8 +614,8 @@ Vibrazione: gli incantesimi crescono
 mentre lanci un incantesimo con tempo di lancio, la vibrazione cresce con la barra e scatta quando va a segno
 Vibrazione: livello e morte
 un'ondata quando sali di livello, un lungo rombo grave quando muori
-La barra luminosa mostra la tua salute
-un controller con barra luminosa (DualSense) mostra in essa la tua salute: da verde a rosso, pulsante quando è bassa in combattimento
+Salute sulla barra luminosa
+la tua salute sulla barra luminosa di un controller che ne ha una (DualSense): da verde a rosso, pulsante quando è bassa in combattimento
 riproduci ogni schema di vibrazione una volta
 nuovo!
 record!
@@ -625,7 +625,7 @@ Benefici ricevuti
 Catture e benefici del campo sullo schermo
 i pesci che tiri su e i benefici che ti dà un campo o un santuario vengono annunciati in alto al centro dello schermo: una cattura arriva come un'onda, i benefici entrano con delle braci
 Riduci le animazioni
-niente sullo schermo trema, scivola, vola o esplode: le animazioni della barra di lancio, gli effetti dei colpi, il movimento delle targhette, i grandi momenti e gli annunci di catture e benefici sono calmi o fermi. Contano anche le impostazioni del gioco stesso per il tremolio dello schermo e i movimenti imprevisti della telecamera
+niente sullo schermo trema, scivola, vola o esplode: le animazioni della barra di lancio, gli effetti dei colpi, il movimento delle targhette, i grandi momenti e gli annunci di catture e benefici sono calmi o fermi. Anche le impostazioni del gioco per il tremolio dello schermo e i movimenti imprevisti della telecamera li disattivano
 mostra come appaiono gli annunci di una cattura e dei benefici
 Resurrezione tra %d s
 Parla con il guaritore spirituale per risorgere con la prossima ondata
@@ -634,26 +634,26 @@ Il tuo animale sta per avere fame
 Il tuo animale sta per avere fame.
 Il tuo animale ha fame: nutrilo.
 Avviso di fame dell'animale
-quando il tuo animale è soddisfatto o infelice (affamato): un pezzo di cibo in alto sullo schermo, piccolo e pulsante mentre giochi, più morbido con una riga di testo mentre lo schermo riposa; una volta in chat e un suono quando è infelice. Niente per un animale felice
+quando il tuo animale è soddisfatto o infelice (affamato): un pezzo di cibo in alto sullo schermo, piccolo e pulsante mentre giochi, più morbido con una riga di testo mentre lo schermo è sbiadito; una volta in chat e un suono quando è infelice. Niente per un animale felice
 %s vende proiettili
 %s vende frecce
 Te ne restano %d
 Non te ne restano
 a circa %d metri
 Poche munizioni vicino a un venditore (cacciatore)
-quando ti restano poche frecce o pochi proiettili, avvicinarti a un mercante che li vende lo dice nella parte alta dello schermo: chi, a che distanza e quanti te ne restano. Impara mentre giochi: un mercante è noto una volta aperto, o dalla riga sotto il nome (arcaio, armaiolo). Mai in combattimento
+quando ti restano poche frecce o pochi proiettili e ti avvicini a un mercante che li vende, un avviso nella parte alta dello schermo indica chi, a che distanza e quanti ne hai. I mercanti si imparano giocando: una volta che ne hai aperto uno, o dalla riga sotto il nome (arcaio, armaiolo). Mai in combattimento
 Poche munizioni sotto
 quante frecce o quanti proiettili contano come pochi: con meno di questi nelle borse, ti viene indicato un mercante vicino che li vende
-Agli HUD che possono sentirti è stato chiesto di rispondere: %s.
+Agli HUD a portata è stato chiesto di rispondere: %s.
 nessuno a cui chiedere
 Parla con gli HUD degli altri giocatori
-il tuo HUD e il loro si scambiano messaggi silenziosi per i giochi e le notizie delle missioni (mai visibili in chat); disattivato, non si invia né si legge nulla
-i messaggi silenziosi tra HUD: cosa è stato inviato e ricevuto, e una prova con un altro giocatore
+il tuo HUD e quelli degli altri giocatori si scambiano messaggi nascosti per i giochi e le notizie delle missioni (mai visibili in chat). Disattivato: non si invia né si legge nulla
+i messaggi nascosti tra HUD: cosa è stato inviato e ricevuto, e una prova con un altro giocatore
 Mostrati alla tua gilda sulla mappa
 attivo, i membri della tua gilda che lo hanno attivo anche loro ti vedono sulla mappa del mondo come un piccolo triangolo, e tu vedi loro; mai dentro un dungeon, un'incursione o un campo di battaglia, e una volta spento non viene inviato più nulla
 %s ha un aggiornamento disponibile!
 Avvisa quando c'è un aggiornamento
-il gioco non dà internet agli addon, quindi il tuo HUD scopre una versione più nuova solo dagli HUD degli altri giocatori del tuo gruppo o della tua gilda; quando succede, una riga in chat lo dice, poi una volta a ogni accesso finché non aggiorni
+gli addon non hanno accesso a internet, quindi scopri una versione più nuova solo dagli HUD degli altri giocatori del tuo gruppo o della tua gilda. Quando succede, ricevi una riga in chat, poi una a ogni accesso finché non aggiorni
 fatto
 %s completata
 Sto finendo %s.
@@ -662,7 +662,7 @@ una tua missione
 pronta da consegnare
 [%d] %s in %s
 sopra il tuo livello
-richiede un gruppo
+serve un gruppo
 livello basso
 Il tuo registro delle missioni è vuoto.
 Consigliato come prossimo:
@@ -678,9 +678,9 @@ mantieni l'elenco delle missioni in ordine di distanza, con la più vicina in ci
 Elenco missioni: ordine consigliato
 mantieni l'elenco delle missioni in un ordine consigliato: prima quelle pronte da consegnare, poi ciò che puoi fare da solo partendo dalla più vicina, poi le missioni sopra il tuo livello, quelle di gruppo finché sei da solo, e le grigie per ultime
 Segui la missione più vicina
-la missione che il gioco ti indica è sempre la più vicina della tua lista mentre viaggi; una che segui tu resta com'è per dieci minuti
+mentre viaggi, la missione segnata per te è sempre la più vicina della tua lista; una missione che segui tu resta seguita per dieci minuti
 Elenco missioni: obiettivi brevi
-gli obiettivi nell'elenco delle missioni dicono solo il necessario, con un'icona del tipo davanti: un teschio e 0/1 Capitano Terrorsorto, non 0/1 Capitano Terrorsorto ucciso
+obiettivi brevi nell'elenco delle missioni, con un'icona del tipo davanti: un teschio e 0/1 Capitano Terrorsorto al posto di 0/1 Capitano Terrorsorto ucciso
 Progressi delle missioni in chat
 una breve riga in chat quando una missione avanza: Collane d'osso insanguinate: 4/25, un obiettivo completato, una missione pronta da consegnare
 Progressi delle missioni al tuo gruppo
@@ -689,7 +689,7 @@ Gruppo: ogni passo, non solo la missione finita
 ogni passo delle tue missioni va nella chat di gruppo (Collane d'osso insanguinate: 4/25), non solo una missione pronta da consegnare
 Tieni ciò che serve alle tue missioni
 un oggetto che una missione del tuo registro chiede ancora, o uno che avvia una missione che puoi ancora fare, è segnato come Missione: mai venduto né messo all'asta per te
-indica un ordine consigliato per le tue missioni: consegna ciò che è pronto, poi la più vicina che puoi fare da solo, poi il resto
+elenca un ordine consigliato per le tue missioni: consegna ciò che è pronto, poi la più vicina che puoi fare da solo, poi il resto
 Membro del gruppo
 Tutto il gruppo
 Mostra quali missioni condivide il gruppo
@@ -699,27 +699,27 @@ Questo gioco qui non ha barre del controller. Clicca l'oggetto della missione, o
 Non c'è posto per un'altra macro, quindi l'oggetto della missione non ha un pulsante sulla tua barra.
 Le barre non si possono cambiare in combattimento. Riprova dopo.
 Posa prima ciò che hai in mano.
-Il gioco non ha voluto mettere la macro «Quest Item» sulla tua barra.
+Impossibile mettere la macro «Quest Item» sulla tua barra.
 L'oggetto della missione è sulla tua barra, pagina %d: %s.
 L'oggetto della missione è già sulla tua barra, pagina %d: %s.
 Clic destro: l'oggetto della missione successivo
-Oggetto della missione: %s usa %s, sul tuo bersaglio quando ne serve uno. È un pulsante della tua barra del controller, quindi funziona anche in combattimento.
+Oggetto della missione: premi %s per usare %s, sul tuo bersaglio quando ne serve uno. È un pulsante della tua barra del controller, quindi funziona anche in combattimento.
 Oggetto della missione: clicca %s sopra le barre per usarlo, sul tuo bersaglio quando ne serve uno. Oppure assegnagli un tasto nelle assegnazioni dei tasti del gioco.
 Per passare dall'uno all'altro: clic destro su di esso, o assegna un tasto a Oggetto della missione successivo nelle assegnazioni dei tasti del gioco.
-I tuoi oggetti di missione servono altrove: ognuno compare dove si svolge la sua missione, o quando il tuo bersaglio è ciò che la sua missione nomina.
-L'oggetto della missione cambia dopo il combattimento: il gioco non lascia cambiare un pulsante durante uno.
+I tuoi oggetti di missione servono altrove. Ognuno compare dove si svolge la sua missione, o quando il tuo bersaglio è quello che la sua missione nomina.
+L'oggetto della missione cambia dopo il combattimento. I pulsanti non possono cambiare durante un combattimento.
 Nessun oggetto della missione nelle tue borse in questo momento.
 Oggetto della missione ora: %s (%s).
 Oggetto della missione successivo
 Usa l'oggetto della missione mostrato sopra le barre
 Pulsante dell'oggetto della missione
-l'oggetto che una tua missione ti chiede di usare (sui cinghiali, per esempio) sta sopra le barre con il tasto che lo usa, finché sei dove si svolge quella missione o il tuo bersaglio è ciò che nomina; se sono più d'uno, viene prima la missione che segui o quella che nomina il tuo bersaglio
+l'oggetto che una missione ti chiede di usare (sui cinghiali, per esempio) compare sopra le barre con il pulsante che lo usa, finché sei nella zona della missione o il tuo bersaglio è quello che nomina; se sono più d'uno, viene prima la missione che segui o quella che nomina il tuo bersaglio
 Oggetto della missione sulla barra del controller
 una volta per personaggio, una macro «Quest Item» va nel primo posto libero delle barre del controller, così l'oggetto funziona con una pressione, anche in combattimento; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud questitem bar la rimette)
 l'oggetto della missione sopra le barre: passare al successivo, o mettere il suo pulsante sulla barra del controller
 Non in combattimento.
 Questo client non ha barre del gamepad.
-Questo client non permette agli addon di modificarlo; usa la Modalità Modifica.
+Gli addon non possono modificarlo su questo client; usa la Modalità Modifica.
 barre del gamepad: %s
 compatte
 complete
@@ -730,9 +730,9 @@ dimensione delle barre gamepad con le barre sottili attive, in percentuale
 le barre del gamepad del gioco in modalità compatta o completa (come la sua impostazione della Modalità Modifica)
 Dissolvi fuori combattimento
 /cchud fade <parte> on | off ne imposta una; all per tutta la dissolvenza.
-le barre del controller, la minimappa, l'elenco delle missioni, il misuratore di danni e la barra dell'esperienza riposano insieme fuori dal combattimento, e tornano per uno scontro, un grilletto premuto o un bersaglio nemico
+le barre del controller, la minimappa, l'elenco delle missioni, il misuratore di danni e la barra dell'esperienza svaniscono insieme fuori dal combattimento, e tornano quando inizia uno scontro, premi un grilletto o selezioni un nemico come bersaglio
 Lo schermo a riposo
-quanto restano visibili le parti dello schermo a riposo fuori dal combattimento (0 le nasconde)
+quanto restano visibili le parti sbiadite dello schermo fuori dal combattimento (0 le nasconde)
 Sfuma: barre del controller
 Sfuma: minimappa
 Sfuma: elenco delle missioni
@@ -744,33 +744,33 @@ se questa parte dello schermo sfuma con il resto fuori dal combattimento (disatt
 la dissolvenza dello schermo fuori dal combattimento: cosa sfuma (minimappa, elenco delle missioni e il resto), ognuno attivo o no
 Salvato: scrivi /reload perché il gioco lo scriva su disco.
 Pulsanti di postura e del famiglio sopra le barre
-i pulsanti delle posture e dei comandi del famiglio stanno dove c'erano le icone verde e rossa di bersaglio, così la loro ruota si apre tutta sullo schermo; quelle icone vengono nascoste
+i pulsanti delle posture e dei comandi del famiglio si spostano dove c'erano le icone verde e rossa di bersaglio, così la loro ruota si apre tutta sullo schermo; quelle icone vengono nascoste
 Ruote di postura e famiglio in primo piano e sullo schermo
-le ruote che si aprono con i dorsali e i grilletti vengono disegnate davanti ai pulsanti della barra e tenute dentro lo schermo, anche in combattimento, così ogni scelta si vede; restano quelle del gioco
+le ruote che si aprono con i dorsali e i grilletti vengono disegnate davanti ai pulsanti della barra e tenute dentro lo schermo, anche in combattimento, così puoi vedere ogni scelta; restano le ruote del gioco
 elenca dove si trovano le parti delle barre del controller e cosa riposa (per la diagnosi)
 Disattivato
 Grilletto sinistro
 Grilletto destro
 Entrambi i grilletti
-%s ora ha %d delle sue abilità sulla barra delle posizioni del gioco, che prende il posto di una delle tue barre dei grilletti mentre sei in quella forma. Riordinale come preferisci.
-Le azioni proprie di una forma prendono il posto di
-quale gruppo della barra del controller viene sostituito dalle azioni proprie di una forma o posizione mentre ci sei (orso, felino, posizione difensiva...); è l'impostazione della barra delle posizioni del gioco, quindi è il gioco a fare il cambio, anche in combattimento
-Riempire la barra propria di una forma con le sue abilità
+%s ora ha %d delle sue abilità sulla barra delle posizioni del gioco, che sostituisce una delle tue barre dei grilletti mentre sei in quella forma. Riordinale come preferisci.
+Le azioni di una forma sostituiscono
+quale gruppo della barra del controller viene sostituito dalle azioni di una forma o posizione mentre ci sei (orso, felino, posizione difensiva...). È l'impostazione della barra delle posizioni del gioco, quindi il cambio funziona anche in combattimento
+Riempire la barra di una forma con le sue abilità
 la prima volta che assumi una forma o posizione, fuori dal combattimento, i pulsanti vuoti della sua barra vengono riempiti con le abilità di quella forma dal libro degli incantesimi, così la forma è pronta a combattere; ciò che c'è già resta, e ciò che togli dopo resta tolto
-Questa specializzazione parte dalla barra del controller che hai ora. Da qui in poi ognuna tiene la sua: riordina questa e l'altra resta com'era.
+Questa specializzazione parte dalla barra del controller che hai ora. Da ora in poi ogni specializzazione ha la sua barra: se riordini questa, l'altra resta invariata.
 La tua barra del controller è tornata come l'avevi lasciata in questa specializzazione.
 A ogni specializzazione la sua barra del controller
-il gioco tiene una sola barra del controller per entrambe le tue specializzazioni; con questa opzione l'intera barra (tutti e tre i set e le azioni proprie di ogni forma) viene ricordata per ogni specializzazione e rimessa a posto quando cambi, così non devi mai riordinarla a mano
+il gioco ha una sola barra del controller per entrambe le tue specializzazioni. Con questa opzione attiva, l'intera barra (tutti e tre i set e le azioni di ogni forma) viene salvata per ogni specializzazione e ripristinata quando cambi, così non devi mai riordinarla a mano
 Auto
 Generico
-quelle del gioco
+predefinite del gioco
 Icone dei pulsanti: %s.
-Nessun controller è in uso in questo momento, o il gioco non ha stili di icone: verrà impostato quando ce ne sarà uno.
-Il gioco non ha accettato le icone dei pulsanti.
-Il controller non dice che cos'è: le icone restano come le ha il gioco.
-le icone che il gioco mostra per i pulsanti del tuo controller: auto (in base al controller in uso), xbox, playstation, switch, steam, generic (numeri), oppure game per lasciarle come le ha il gioco
+Nessun controller è in uso in questo momento, o il gioco non ha stili di icone. Le icone vengono impostate quando un controller è in uso.
+Impossibile impostare le icone dei pulsanti.
+Il tipo di controller è sconosciuto, quindi le icone restano invariate.
+le icone per i pulsanti del tuo controller: auto (in base al controller in uso), xbox, playstation, switch, steam, generic (numeri), oppure game per tenere le icone del gioco
 Righe dei recuperi lontane dalle barre del gamepad
-le righe dei recuperi del gioco stanno sotto il bersaglio invece che sopra i pulsanti del gamepad, un po' più piccole (solo con i layout integrati del gioco: con un tuo layout restano dove le hai messe)
+le righe dei recuperi del gioco si spostano sotto il bersaglio, lontano dai pulsanti del gamepad, un po' più piccole (solo con i layout integrati del gioco; con un tuo layout restano dove le hai messe)
 La chat svanisce quando è tranquilla
 il testo della chat svanisce dopo qualche secondo senza nuovi messaggi
 Secondi prima che la chat svanisca
@@ -778,13 +778,13 @@ quanto resta il testo della chat prima di svanire
 Coordinate sulla mappa
 le tue coordinate sotto la mappa del mondo
 Pulsante di ricarica accanto al menu di gioco
-mentre il menu di gioco (Esc) è aperto, sotto c'è un pulsante dell'HUD per ricaricare l'interfaccia; il menu resta com'è
+mentre il menu di gioco (Esc) è aperto, sotto compare un pulsante per ricaricare l'interfaccia; il menu resta invariato
 Nascondi i messaggi di errore rossi del gioco
-«L'incantesimo non è ancora pronto», «Mana insufficiente» e simili al centro dello schermo restano nascosti
+«L'incantesimo non è ancora pronto», «Mana insufficiente» e simili vengono nascosti dal centro dello schermo
 Nascondi gli errori «non ancora pronto»
-«L'incantesimo non è ancora pronto», «L'abilità non è ancora pronta» e «L'oggetto non è ancora pronto» restano fuori dal centro dello schermo; gli altri messaggi rossi del gioco compaiono ancora
+«L'incantesimo non è ancora pronto», «L'abilità non è ancora pronta» e «L'oggetto non è ancora pronto» vengono nascosti dal centro dello schermo; gli altri messaggi rossi compaiono ancora
 Nascondi il messaggio «niente da mettere a fuoco»
-premere Select senza finestre aperte dice solo che non c'è nulla su cui spostarsi; quella riga resta fuori dal centro dello schermo
+il messaggio che ricevi quando premi Select senza finestre aperte (non c'è nulla su cui spostarsi) viene nascosto dal centro dello schermo
 Nascosto
 Del gioco
 Una riga
@@ -795,19 +795,19 @@ lasciato %s
 %d messaggi nascosti come spam da quando hai effettuato l'accesso.
 %d di questi erano reclutamenti di gilda ripetuti.
 Avvisi di cambio canale
-le righe di canale cambiato, raggiunto o lasciato che il gioco scrive mentre viaggi: quelle del gioco, raccolte in una riga (clicca lì su un canale per parlarci) o nascoste. Gli avvertimenti su un canale, come una password errata o un'espulsione, si vedono sempre
+le righe di canale cambiato, raggiunto o lasciato in chat mentre viaggi: come le scrive il gioco, raccolte in una riga (clicca lì su un canale per parlarci) o nascoste. Gli avvertimenti su un canale, come una password errata o un'espulsione, compaiono sempre
 Dimensione del testo della chat
-la dimensione del testo delle finestre di chat, in punti: 20 va bene per una TV dall'altra parte della stanza (con i nomi abbreviati anche 22), 0 tiene la dimensione del gioco (l'impostazione del gioco non viene toccata)
+la dimensione del testo delle finestre di chat, in punti: 20 va bene per una TV dall'altra parte della stanza (con i nomi abbreviati anche 22), 0 tiene la dimensione del gioco (l'impostazione del gioco resta invariata)
 Nascondi venditori di oro e annunci ripetuti
 i messaggi che vendono oro o servizi con un indirizzo web, e lo stesso messaggio ripetuto da un giocatore, vengono nascosti (mai quelli del tuo gruppo, gilda o amici)
 Annunci in chat
-reclutamento di gilde e annunci di vendita, acquisto e servizi nei canali pubblici. Tutti li lascia come sono. Una volta fa passare ognuno la prima volta, poi lo nasconde finché non accedi di nuovo o ricarichi; un annuncio quasi identico conta come lo stesso. Nessuno li ferma prima che arrivino in chat. Cercare un gruppo non è un annuncio, e il tuo gruppo, la tua gilda e i tuoi amici non vengono mai nascosti
+reclutamento di gilde e annunci di vendita, acquisto e servizi nei canali pubblici. Tutti: compare ogni annuncio. Una volta: ogni annuncio compare la prima volta, poi resta nascosto finché non accedi di nuovo o ricarichi; un annuncio ripetuto quasi parola per parola conta come lo stesso. Nessuno: nessun annuncio in chat. Cercare un gruppo non è un annuncio, e il tuo gruppo, la tua gilda e i tuoi amici non vengono mai nascosti
 elenca i messaggi della chat nascosti come spam di recente
 Link web
 Qualcuno l'ha scritto in chat: aprilo solo se ti fidi di questa persona.
 Ctrl+C lo copia. Incollalo nel tuo browser web.
 Link web cliccabili
-gli indirizzi web in chat diventano link: cliccane uno per averlo in un piccolo riquadro, pronto da copiare (Ctrl+C). Riscrive le righe della chat del gioco: se il gioco avvisa di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
+gli indirizzi web in chat diventano link: cliccane uno per vederlo in un piccolo riquadro, pronto da copiare (Ctrl+C). Questo modifica le righe della chat del gioco, quindi se ricevi avvisi di errori degli addon in un campo di battaglia o in un'istanza, disattivalo
 Un volo è un buon momento per farlo.
 Stai giocando da %s.
 È ora di un sorso d'acqua
@@ -816,10 +816,10 @@ ogni tanto mentre giochi, un gentile promemoria per bere un sorso d'acqua (mai i
 Promemoria dell'acqua ogni (minuti)
 quanti minuti di gioco tra un promemoria per bere acqua e l'altro
 Promemoria dell'acqua all'inizio di un volo
-un volo è una pausa naturale: il promemoria per bere acqua arriva quando ne inizia uno, a meno che l'ultimo sia stato da poco
+il promemoria per bere acqua arriva quando inizia un volo, una pausa naturale, a meno che l'ultimo sia stato da poco
 mostra il promemoria per bere acqua
 Ridisegna i riquadri del gioco
-tooltip, bonus, tracciamento missioni, minimappa, barra dell'esperienza, schede della chat e barre del gamepad con l'aspetto dell'HUD (le barre delle azioni dell'interfaccia mouse e tastiera mantengono quello del gioco)
+tooltip, bonus, tracciamento missioni, minimappa, barra dell'esperienza, schede della chat e barre del gamepad con l'aspetto dell'HUD (le barre delle azioni dell'interfaccia mouse e tastiera mantengono l'aspetto del gioco)
 Dimensione della barra dell'esperienza
 la dimensione delle barre di esperienza e reputazione mentre sono ridisegnate, in percentuale
 Tooltip
@@ -837,16 +837,16 @@ le barre di esperienza e reputazione un po' più piccole, con i loro colori
 Chat
 nomi delle schede della chat con contorno e la casella in cui scrivi in vetro scuro
 Misuratore dei danni
-il misuratore dei danni del gioco nello stile dell'HUD: le sue barre, inclinate su uno sfondo scuro, e testo contornato; conserva tutto ciò che fa
+il misuratore dei danni del gioco nello stile dell'HUD: barre inclinate su uno sfondo scuro e testo contornato; funziona come prima
 Osservo borse e banca per %d secondi: aprile, punta gli oggetti, apri il menu oggetto del gioco. Poi scrivi /reload.
 Osservazione finita: %d finestre, %d righe di pulsanti, %d menu. Scrivi /reload perché il gioco lo salvi su disco.
-osserva per un po' borse, banca e menu oggetto del gioco, per la risoluzione dei problemi
+registra per un po' borse, banca e menu oggetto del gioco, per la risoluzione dei problemi
 verifica: %d di %d superate
 Il gioco non si è bloccato da quando hai effettuato l’accesso.
 Momenti in cui il gioco si è bloccato, e la parte dell’HUD in ciascuno:
 I momenti più lenti dell’HUD:
 Rapporti di debug
-raccogli da soli i rapporti di diagnosi: quando accedi e di nuovo quando ricarichi o esci (restano nelle impostazioni salvate)
+raccogli automaticamente i rapporti di diagnosi: quando accedi e di nuovo quando ricarichi o esci (restano nelle impostazioni salvate)
 i momenti in cui il gioco si è bloccato dall’accesso, e quanto di ciascuno è stato lavoro dell’HUD
 cosa il gioco tiene nascosto della classe del tuo bersaglio e quali modi possono ancora mostrarla (da eseguire una volta, su un giocatore nemico in un campo di battaglia)
 Preset dell'HUD: %s, abbinato alla telecamera
@@ -858,12 +858,12 @@ Per una TV: testo più grande sull'HUD e nella chat.
 Per un monitor: testo alla sua dimensione normale.
 I nostri riquadri sono tornati al punto di partenza. Scegli il layout %s del gioco nella Modalità modifica (Menu di gioco > Modalità modifica > Layout).
 I preset impostano la distanza della telecamera
-un preset porta anche la telecamera alla distanza per cui è stato pensato il suo layout, una sola volta (poi zooma liberamente)
+un preset imposta anche la telecamera alla distanza per cui è stato pensato il suo layout, una sola volta (poi zooma liberamente)
 Azione
 una visuale in terza persona: barre verticali sottili accanto al tuo personaggio, tutti gli effetti attivi; fuori combattimento tutto si dissolve
 i nostri riquadri dove WoW li ha sempre messi, effetti più discreti, le barre del gamepad del gioco così come sono
 Minimale
-solo l'essenziale: i PNG amichevoli mostrano la targhetta (con cosa fanno) solo mentre li indichi, li miri o li hai come bersaglio; nomi senza titoli; fuori combattimento le tue barre restano un leggero accenno (la salute bassa si vede sempre)
+solo l'essenziale: le targhette dei PNG amichevoli (con cosa fanno) compaiono solo mentre li indichi, li miri o li hai come bersaglio; nomi senza titoli; fuori combattimento le tue barre sbiadiscono in un leggero accenno (la salute bassa si vede sempre)
 Mondo aperto
 uno schermo pulito per esplorare: barre sottili accanto a te che riposano sbiadite, targhette senza barre di risorsa, chat che svanisce
 Avventura
@@ -881,7 +881,7 @@ dopo gli RPG in prima persona: telecamera vicina, le tue barre in basso al centr
 Incursione
 la disposizione di WoW con tutto ciò che serve a un gruppo: riquadri di gruppo e incursione, percentuali di salute e livelli sulle barre
 Segui i preset di ControllerCam
-scegliere un preset della telecamera in ControllerCam per ovunque sceglie anche il preset dell'HUD abbinato (la telecamera mantiene la sua distanza)
+scegliere un preset della telecamera in ControllerCam per ovunque sceglie anche il preset dell'HUD abbinato (la distanza della telecamera viene dal preset della telecamera)
 Moderno
 imposta tutto l'HUD su un preset: action, classic, minimal, openworld, adventure, soulslike, shooter, crossbar, arpg, compass, raid
 il riquadro del bersaglio e le targhette compatti o completi, insieme
@@ -895,9 +895,9 @@ Questa riga è stata creata con una versione più recente: aggiorna l'addon.
 Questa non è una riga di impostazioni dell'HUD.
 Impostazioni importate: %d prese, %d escluse.
 È stata importata anche la configurazione della telecamera.
-La configurazione della telecamera è rimasta com'era.
+La configurazione della telecamera resta invariata.
 Il layout del gioco ora è '%s'.
-Il layout del gioco è rimasto com'era.
+Il layout del gioco resta invariato.
 le tue impostazioni come una riga di testo, da tenere o condividere
 prende le impostazioni da una riga di testo creata con /cchud export
 %s ora è sott'occhio.
@@ -923,7 +923,7 @@ Esporta lista
 Copia questa riga (Ctrl+C) per tenere o condividere la lista.
 la lista della tua classe come una riga di testo, da tenere o condividere
 Importa lista
-prende una lista fatta con Esporta lista: sostituisce la lista della classe per cui è stata fatta
+importa una lista fatta con Esporta lista; sostituisce la lista della classe per cui è stata fatta
 Incolla una riga di lista nella casella, poi premi Importa lista.
 Rimuovi
 Su di te ora, premine uno per tenerlo sott'occhio:
@@ -931,7 +931,7 @@ Sott'occhio per: %s
 Rimetti
 (tuo)
 Aggiunto da te. Ripristina la classe lo rimuove.
-Fuori dal combattimento, i benefici che hai addosso compaiono qui, da aggiungere con una pressione.
+Fuori dal combattimento, i benefici che hai addosso compaiono qui; premine uno per aggiungerlo.
 Il tuo prossimo incantesimo non costa mana: fa' che sia Fuoco Stellare, o un altro costoso.
 Il tuo prossimo incantesimo si lancia più in fretta: un buon momento per Fuoco Stellare.
 Ira colpisce più forte per un po': lancia Ira.
@@ -962,22 +962,22 @@ Esecuzione si può usare qualunque sia la salute del bersaglio.
 Il tuo prossimo Schianto è istantaneo.
 Schianto con lo Scudo è pronto e non costa ira.
 Sopraffazione si può usare.
-tenere un beneficio sott'occhio: viene annunciato in oro finché è attivo (senza nome: la lista)
+tenere un beneficio sott'occhio: compare in oro finché è attivo (senza nome: la lista)
 smettere di tenere un beneficio sott'occhio
 L'HUD è attivo, con il controller e con mouse e tastiera. Le sue opzioni: Opzioni > AddOns > ControllerCam > HUD, oppure /cchud.
-Solo telecamera: l'HUD riposa e l'interfaccia del gioco resta com'era. /cchud on lo attiva.
-Il gioco non ha spazio per un altro tuo layout, quindi '%s' non è stato aggiunto. I tuoi layout restano: eliminane uno nella Modalità modifica, poi /cchud setup.
-È stato aggiunto anche '%s', per l'interfaccia gamepad. Il gioco tiene un layout per ogni interfaccia e passa dall'uno all'altro da solo: sceglilo una volta nella Modalità modifica mentre giochi con il controller.
-È stato aggiunto anche '%s', per mouse e tastiera. Il gioco tiene un layout per ogni interfaccia e passa dall'uno all'altro da solo: sceglilo una volta nella Modalità modifica mentre giochi con mouse e tastiera.
-Con questa interfaccia il gioco usa il proprio layout. '%s' è nell'elenco qui: Menu di gioco > Modalità modifica > Layout. Il gioco ricorda un layout per il controller e uno per mouse e tastiera.
-Preparare anche lo schermo per il controller? Aggiunge un layout chiamato CCHUD alla Modalità modifica del gioco, da scegliere lì: mette le righe dei recuperi sotto il bersaglio, lontano dai pulsanti del gamepad. I tuoi layout restano (/cchud setup lo propone di nuovo).
+Solo telecamera: l'HUD è disattivato e l'interfaccia del gioco resta invariata. Scrivi /cchud on per attivarlo.
+Non hai spazio per un altro layout, quindi '%s' non è stato aggiunto. I tuoi layout restano. Eliminane uno nella Modalità modifica, poi scrivi /cchud setup.
+È stato aggiunto anche '%s', per l'interfaccia gamepad. Il gioco ha un layout per ogni interfaccia e passa dall'uno all'altro automaticamente. Sceglilo una volta nella Modalità modifica mentre giochi con il controller.
+È stato aggiunto anche '%s', per mouse e tastiera. Il gioco ha un layout per ogni interfaccia e passa dall'uno all'altro automaticamente. Sceglilo una volta nella Modalità modifica mentre giochi con mouse e tastiera.
+Con questa interfaccia il gioco usa il proprio layout. '%s' è nell'elenco in Menu di gioco > Modalità modifica > Layout. Il gioco salva un layout per il controller e uno per mouse e tastiera.
+Preparare anche lo schermo per il controller? Aggiunge un layout chiamato CCHUD alla Modalità modifica del gioco, da scegliere lì, con le righe dei recuperi sotto il bersaglio, lontano dai pulsanti del gamepad. I tuoi layout restano (scrivi /cchud setup per rivedere questo messaggio).
 Prepara
 Non ora
-Preparare anche lo schermo per l'HUD con mouse e tastiera? Aggiunge un layout chiamato CCHUD (Mouse/Keyboard) alla Modalità modifica del gioco, da scegliere lì: il layout Moderno del gioco, con le righe dei recuperi sotto il bersaglio. I tuoi layout restano (/cchud setup lo propone di nuovo).
+Preparare anche lo schermo per l'HUD con mouse e tastiera? Aggiunge un layout chiamato CCHUD (Mouse/Keyboard) alla Modalità modifica del gioco, da scegliere lì: il layout Moderno del gioco, con le righe dei recuperi sotto il bersaglio. I tuoi layout restano (scrivi /cchud setup per rivedere questo messaggio).
 ControllerCam include un'interfaccia per controller, l'HUD: i suoi riquadri delle unità, le barre dei nomi, la barra di lancio e altro mentre è in uso l'interfaccia gamepad. La vuoi, o solo la telecamera?
 Telecamera + HUD
 Solo telecamera
-Questo client non permette agli addon di cambiare il layout.
+Gli addon non possono cambiare il layout su questo client.
 chiedi di nuovo: la telecamera con l'HUD, o solo la telecamera
 proponi di nuovo il layout dello schermo fatto per l'HUD (Modalità modifica del gioco)
 Mostrato mentre è in uso l'interfaccia gamepad. Trascina i nostri riquadri nella Modalità Modifica del gioco.
@@ -986,7 +986,7 @@ Dimensionato per
 TV
 Monitor
 Icone dei pulsanti
-le icone che il gioco mostra per i pulsanti del tuo controller: trovate da sole per il controller in uso, o il tipo che scegli
+le icone per i pulsanti del tuo controller: rilevate dal controller in uso, o il tipo che scegli
 Carattere
 Reimposta il layout del gioco
 Provalo
@@ -1004,10 +1004,10 @@ Le sue impostazioni compaiono qui quando è attivo.
 HUD
 Il pannello delle opzioni non è disponibile in questo client.
 Attivo
-l'intero HUD; disattivo restituisce i riquadri del gioco
+l'intero HUD. Disattivato: tornano i riquadri del gioco
 Anche nell'interfaccia mouse e tastiera
-con mouse e tastiera i riquadri, le targhette, gli avvisi e le finestre dell'HUD sono gli stessi che con il controller; solo le barre delle azioni sono quelle del gioco. Disattivato: l'HUD si fa da parte mentre l'interfaccia gamepad è disattivata
-Metti da parte i riquadri del gioco
+con mouse e tastiera, i riquadri, le targhette, gli avvisi e le finestre dell'HUD sono gli stessi che con il controller; solo le barre delle azioni sono quelle del gioco. Disattivato: l'HUD è nascosto mentre l'interfaccia gamepad è disattivata
+Nascondi i riquadri del gioco
 nascondi i riquadri di giocatore, bersaglio e focus del gioco mentre sono mostrati i nostri
 Finestra di chat in alto a sinistra
 sposta la finestra di chat in alto a sinistra mentre l'HUD è in funzione
@@ -1032,7 +1032,7 @@ dimensione del testo sui nostri riquadri
 Dimensione dei riquadri
 dimensione dei nostri riquadri unità
 Le tue barre in combattimento
-quanto sono visibili le tue barre, famiglio e focus in combattimento finché qualcosa non richiede attenzione
+quanto sono visibili le tue barre, famiglio e focus in combattimento finché qualcosa non richiede la tua attenzione
 Complete con salute sotto
 le tue barre tornano complete quando la tua salute scende sotto questo valore
 Complete con mana sotto
@@ -1040,7 +1040,7 @@ le tue barre tornano complete quando il tuo mana scende sotto questo valore
 Barra del giocatore a riposo
 quanto resta visibile la barra del giocatore a salute piena o fuori combattimento (0 la nasconde)
 Aiuto venditore e banca
-il pulsante Vendi robaccia del venditore chiede cosa vendere; spostamento rapido presso venditore e banca
+premi Vendi robaccia da un venditore per scegliere cosa vendere; spostamento rapido presso venditore e banca
 Mostra opzioni avanzate
 tutte le impostazioni, non solo gli interruttori principali
 Riquadro del giocatore
@@ -1052,20 +1052,20 @@ una piccola barra del famiglio sotto la barra del giocatore, o accanto alle barr
 Riquadro del focus
 il nostro riquadro del focus
 sottili barre verticali di salute e potere accanto al personaggio, per una visuale in terza persona (al posto della barra del giocatore)
-Vendi robaccia all'apertura di un venditore
-vendi la robaccia secondo le tue regole appena si apre un venditore
+Vendi robaccia quando apri un venditore
+vendi la robaccia secondo le tue regole quando apri un venditore
 Armi e armature bianche sono robaccia
 considera spazzatura armi e armature bianche (mai attrezzi, canne da pesca, equipaggiamento con un uso o ciò che potrebbe essere un miglioramento; chiede sempre prima)
-Deposita quando si apre la banca
-gli oggetti segnati per la banca e, se attivo, ciò che la banca contiene già, entrano da soli
-l'opzione del gioco; il nostro piccolo riquadro la segue
+Deposita quando apri la banca
+gli oggetti segnati per la banca e, se attivo, quelli che tieni già lì vengono depositati automaticamente
+l'opzione del gioco; il nostro piccolo riquadro compare quando è attiva
 Gestore dei tempi di recupero
 il Gestore dei tempi di recupero del gioco
 Visualizzazione risorse personali
 la tua salute e la tua risorsa sotto il tuo personaggio
 Barre dei colpi del gioco
-le barre dei colpi del gioco per mano primaria, mano secondaria e arma a distanza (opzione del gioco). Il timer dei colpi dell'HUD le legge, quindi devono essere attive, e le nasconde mentre sono visibili le sue barre
-La banca prende i reagenti da sola
+le barre dei colpi del gioco per mano primaria, mano secondaria e arma a distanza (opzione del gioco). Il timer dei colpi dell'HUD si basa su di esse, quindi tienile attive; vengono nascoste mentre sono visibili le barre dell'HUD
+I reagenti vanno in banca automaticamente
 l'opzione del gioco per la banca
 Tooltip all'inizio di un buff
 l'opzione del gioco: il tooltip di un buff compare per un momento quando viene applicato (IU gamepad)
@@ -1128,7 +1128,7 @@ Consiglio sugli oggetti
 Aspetti
 Professioni
 %s  |  Interfaccia gamepad: %s  |  in esecuzione: %s
-giocatore %s, bersaglio %s, animale %s, focus %s  |  riquadri del gioco messi da parte: %s  |  chat spostata: %s
+giocatore %s, bersaglio %s, animale %s, focus %s  |  riquadri del gioco nascosti: %s  |  chat spostata: %s
 opzioni native: bersaglio del bersaglio %s, Gestore dei tempi di recupero %s, risorse personali %s
 dimensione testo %d%%  |  ombra del testo: %s
 aiuto venditore e banca: %s  |  vendita automatica: %s  |  equipaggiamento bianco è robaccia: %s
@@ -1137,18 +1137,18 @@ Un HUD minimale da gioco d'azione per l'interfaccia gamepad.
 attivo
 disattivo: i riquadri del gioco sono tornati
 usa anche nell'interfaccia mouse e tastiera: %s
-riquadri del gioco messi da parte: %s
+riquadri del gioco nascosti: %s
 chat spostata in alto a sinistra: %s
 colori di classe: %s
 Questo client non ha quell'opzione.
-%s: %s (l'opzione propria del gioco)
-Il gioco non l'ha accettato in questo momento.
+%s: %s (l'opzione del gioco)
+Impossibile cambiarlo in questo momento.
 aiuto venditore e banca: %s
 vendita automatica: %s
 equipaggiamento bianco è robaccia: %s
 L'aiuto venditore è disattivato.
 uso: /cchud sell [junk | recommended | white | green | blue]
-deposita gli oggetti segnati all'apertura della banca: %s
+deposita gli oggetti segnati quando apri la banca: %s
 uso: /cchud junk <item> (Maiusc+clic sull'oggetto per inserirlo nella riga di chat)
 oggetto %d: robaccia, venduto con il resto
 oggetto %d: conservato, mai venduto
@@ -1172,32 +1172,32 @@ Elenco errori svuotato.
 Nessun errore registrato.
 %d errori registrati (il più recente per ultimo). /cchud errors clear svuota l'elenco.
 mostra lo stato
-attiva o disattiva l'HUD (disattivo restituisce i riquadri del gioco)
+attiva o disattiva l'HUD (disattivato: tornano i riquadri del gioco)
 usa l'HUD anche nell'interfaccia mouse e tastiera
 usa il nostro riquadro per questo, oppure quello del gioco
 barre verticali sottili di salute e potere accanto al tuo personaggio
-bersaglio del bersaglio (l'opzione propria del gioco, anche nei suoi menu)
-il Gestore dei tempi di recupero del gioco (l'opzione propria del gioco)
-la tua salute e la tua risorsa sotto il tuo personaggio (l'opzione propria del gioco)
-il tooltip che compare quando inizia un buff (l'opzione propria del gioco)
-mantieni visibili i riquadri di giocatore e bersaglio del gioco (on) o mettili da parte (off)
+bersaglio del bersaglio (l'opzione del gioco, anche nei suoi menu)
+il Gestore dei tempi di recupero del gioco (l'opzione del gioco)
+la tua salute e la tua risorsa sotto il tuo personaggio (l'opzione del gioco)
+il tooltip che compare quando inizia un buff (l'opzione del gioco)
+mantieni visibili i riquadri di giocatore e bersaglio del gioco (on) o nascondili (off)
 presso un venditore: scegli cosa vendere (anche: sell junk, sell recommended, sell white | green | blue)
 conta armi e armature bianche come robaccia
 segna un oggetto: sempre venduto, mai venduto o per la banca (Maiusc+clic per inserirlo nella riga di chat)
-in banca: deposita ciò che la banca contiene già e tutto ciò che è segnato per lei
+in banca: deposita gli oggetti che tieni già lì e ogni oggetto segnato per la banca
 in banca: prendere ciò di cui porti già qualcosa
-deposita appena si apre la banca
-la banca prende i reagenti da sola (l'opzione propria del gioco)
+deposita appena apri la banca
+i reagenti vanno in banca automaticamente (l'opzione del gioco)
 dimensione del testo, in percentuale (150 si legge bene su una TV)
 quanto resta visibile la barra del giocatore quando non succede nulla (0 la nasconde)
 dimensione dei riquadri, in percentuale
-trascina i riquadri dove vuoi (anche la Modalità Modifica del gioco lo permette)
+trascina i riquadri dove vuoi (puoi farlo anche nella Modalità Modifica del gioco)
 rimetti i riquadri dove erano all'inizio
 avvia un breve combattimento inventato per vedere come reagiscono i riquadri (di nuovo per fermarlo)
 confronta ciò che è a schermo con le impostazioni (check elenca ogni riga)
 salva una descrizione dell'interfaccia gamepad di questo client (per la risoluzione dei problemi)
 mostra questo elenco
-gli ultimi errori dell'HUD, anche dopo un ricaricamento (per segnalarli)
+gli ultimi errori dell'HUD, conservati anche dopo un ricaricamento (per segnalarli)
 Tutto
 Armatura
 Armi
@@ -1213,7 +1213,7 @@ Reagenti
 Altro
 Niente qui.
 Posti vuoti
-%s venduto: il mercante può rivendertelo.
+%s venduto. Puoi ricomprarlo dal mercante.
 L'armatura non si può cambiare in combattimento.
 Portachiavi
 Zaino
@@ -1252,7 +1252,7 @@ conservato
 per la banca
 nessun segno
 Nessun posto libero.
-Il gioco non ha voluto mettere %s sulla tua barra del gamepad.
+Impossibile mettere %s sulla tua barra del gamepad.
 %s è sulla tua barra del gamepad, pagina %d: %s.
 %s è sul cursore: mettilo su un pulsante della tua barra del gamepad.
 Comprare uno slot borsa della banca per %s?
@@ -1300,7 +1300,7 @@ Notte
 Con %s
 Benefici dell'accampamento tra %d:%02d
 La scena del falò è disattivata.
-La scena del falò aspetta che tu sia fuori dal combattimento.
+La scena del falò parte quando sei fuori dal combattimento.
 riproduci ora la scena del falò
 Scala reale
 Scala colore al %s
@@ -1313,7 +1313,7 @@ Doppia coppia: %s e %s
 Coppia: %s
 Carta alta: %s
 Tocca a te al tavolo di Battibecco a Cinque Carte.
-Le carte della mano %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+Le carte della mano %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.
 %s ha aperto un tavolo di Battibecco a Cinque Carte per il tuo gruppo. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.
 Gioca contro un PNG
 Gioca contro %d PNG
@@ -1346,15 +1346,15 @@ Tocca a %s
 Tocca a te: %d per seguire, %d s
 Tocca a te: %d s
 Tocca a %s, %d s
-Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Sinistra e destra scelgono quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
-Nessun tavolo è aperto nel tuo gruppo. A ne apre uno: il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
-Tavolo di %s: %s. A ti fa sedere.
-Gioca chiunque sia seduto. A distribuisce la prima mano.
+Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
+Nessun tavolo è aperto nel tuo gruppo. Premi A per aprirne uno; il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
+Tavolo di %s: %s. Premi A per sederti.
+Gioca chiunque sia seduto. Premi A per distribuire la prima mano.
 In attesa che il tuo gruppo si sieda.
 In attesa che %s distribuisca.
 Mescolo con il numero sigillato di ogni posto.
 %s ha tutti i gettoni.
-Hai finito i gettoni. A avvia una nuova partita, con %d gettoni a testa.
+Hai finito i gettoni. Premi A per avviare una nuova partita, con %d gettoni a testa.
 mano %d
 Contro PNG, poste d'apertura %d e %d%s
 Tavolo di %s, poste d'apertura %d e %d%s
@@ -1398,12 +1398,12 @@ Prendi una lezione
 Il goblin sballa. Vinci %d.
 Vinci %d.
 Perdi %d.
-Pari: le tue poste tornano a te.
+Pari: riprendi le tue poste.
 Un naturale di una sola fazione! Vinci %d e la moneta fortunata.
 Un naturale! Vinci %d.
 Un naturale di una sola fazione paga 2 a 1! Vinci %d.
 Carica del kodo! Cinque carte: vinci %d.
-Pareggio: la tua posta torna a te.
+Pareggio: riprendi la tua posta.
 Oltre 21: perdi %d.
 Il goblin ha un naturale. Perdi %d.
 Vince il goblin. Perdi %d.
@@ -1411,7 +1411,7 @@ Il goblin non ha potuto pagare tutto.
 La moneta fortunata ha ripreso una carta.
 Carica del kodo
 Tu: %d
-Carica del kodo: cinque carte senza sballare vincono la mano. La moneta fortunata: la guadagni con un naturale di una sola fazione, e riprende la prossima carta che ti fa sballare.
+Carica del kodo: cinque carte senza sballare vincono la mano. La moneta fortunata: la guadagni con un naturale di una sola fazione; riprende la prossima carta che ti fa sballare.
 Hai svuotato la borsa del goblin! La partita è tua.
 La borsa del goblin è vuota, ma %s ha più gettoni di te: la partita è sua.
 Hai finito i gettoni: il goblin vince la partita.
@@ -1432,12 +1432,12 @@ Perde
 Sballato
 %s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.
 Tocca a te al tavolo di Ventidue del Goblin.
-Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
+Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.
 Ti stai sedendo…
 %s gioca la sua mano.
 Hai finito i gettoni: guardi il resto di questa partita.
 La tua posta è sul tavolo. Si aspettano gli altri.
-Imposta la posta con la croce direzionale, poi A la mette sul tavolo.
+Imposta la posta con la croce direzionale, poi premi A per metterla sul tavolo.
 Hai saltato questa mano.
 Ventidue del Goblin
 Fuori
@@ -1448,7 +1448,7 @@ Il goblin: %d
 Il goblin: %d scoperto
 Il goblin
 La borsa del goblin: %d
-Scegli la posta con la croce direzionale, poi A distribuisce.
+Scegli la posta con la croce direzionale, poi premi A per distribuire.
 Gli altri giocano le loro mani.
 Il goblin pesca finché non batte la miglior mano rimasta, o sballa.
 %d gettoni e la moneta fortunata
@@ -1460,11 +1460,11 @@ Hai svuotato la borsa del goblin!
 Il goblin vince la partita
 Perdi %d
 Pareggio
-apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Restano solo i gettoni di quando giochi da solo
+apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Vengono salvati solo i tuoi gettoni
 Tocca a te al tavolo di Ossi del Bugiardo.
-Gli ossi del giro %d non corrispondono ai numeri sigillati del tavolo: l'HUD di chi ospita li ha cambiati.
+Gli ossi del giro %d non corrispondono ai numeri sigillati del tavolo. L'HUD di chi ospita li ha cambiati.
 %s ha aperto un tavolo di Ossi del Bugiardo per il tuo gruppo. Apri Ossi del Bugiardo (/cchud bones) per sederti.
-Senza gettoni: il tavolo ti dà una nuova pila di %d.
+Senza gettoni: ricevi una nuova pila di %d.
 Gioca contro un goblin
 Gioca contro %d goblin
 Lascia: premi di nuovo
@@ -1481,8 +1481,8 @@ Ossi del Bugiardo
 giro %d
 Contro i goblin
 Tavolo di %s
-Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Sinistra e destra scelgono quanti goblin giocano. Unisciti a un gruppo per giocare con i tuoi amici.
-Gioca chiunque sia seduto. A tira il primo giro.
+Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo per giocare con i tuoi amici.
+Gioca chiunque sia seduto. Premi A per tirare il primo giro.
 In attesa che %s tiri.
 Tiro con il numero sigillato di ogni posto.
 La tua offerta
@@ -1728,10 +1728,10 @@ Si ottiene sconfiggendo un élite, un raro o un boss tra i %s, o %d di loro (%d 
 Si ottiene sconfiggendo %d %s (%d finora)
 Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
 Sconfiggi %d %s
-Partita di Tinderbox %d: un HUD ha giocato una carta che non aveva.
-Partita di Tinderbox %d: l'HUD dell'ospite ha lasciato passare una carta contro le regole.
+Partita di Tinderbox %d: è stata giocata una carta che il suo giocatore non aveva.
+Partita di Tinderbox %d: l'HUD dell'ospite ha permesso una carta che infrange le regole.
 Tocca a te a Tinderbox.
-%s ha aperto un tavolo di Tinderbox. /cchud tinderbox per sederti.
+%s ha aperto un tavolo di Tinderbox. Scrivi /cchud tinderbox per sederti.
 Manichino bersaglio
 Gioca contro il Manichino bersaglio
 Togli dal draft
@@ -1865,7 +1865,7 @@ Il tuo blocco %d
 Invii %d
 Il suo blocco %d
 La sua schivata %d
-Le braci sbloccano le tue carte di classe, una dopo l'altra.
+Guadagna braci per sbloccare le tue carte di classe, una dopo l'altra.
 La prossima tra %d.
 Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.
 %d braci su %d per %s
@@ -1916,18 +1916,18 @@ SE
 E
 NE
 La bussola delle missioni è disattivata: /cchud compass on
-La bussola deve sapere dove sei, e qui il gioco non lo dice.
+La bussola ha bisogno della tua posizione, e qui il gioco non la fornisce.
 Bussola delle missioni: posizione
 in cima allo schermo, oppure in basso al posto della barra dell'esperienza (la barra passa allora in alto)
 Bussola delle missioni: segue la visuale
-la bussola mostra dove guarda la visuale, non dove guarda il tuo personaggio (sono diversi quando lo stick gira il personaggio senza la visuale); disattivato: dove guarda il tuo personaggio
+la bussola segue dove guarda la visuale invece che dove guarda il tuo personaggio (sono diversi quando lo stick gira il personaggio senza la visuale). Disattivato: dove guarda il tuo personaggio
 alcuni segni sulla bussola delle missioni, intorno a te, per venti secondi
 Modalità pesca: disattivata.
-I grilletti non possono essere il tuo tasto per pescare: scelgono quale barra del controller sta davanti, e pescare con uno fa rifiutare al gioco i suoi stessi tasti. Peschi con %s.
+I grilletti non possono essere il tuo tasto per pescare. Passano da una barra del controller all'altra, e pescare con uno fa smettere di funzionare i tasti del gioco stesso. Peschi con %s.
 Pesca: %s per lanciare
 Pesca: %s o clicca qui per lanciare
 Pesca: clicca qui per lanciare
-Niente esca: %s due volte per usare %s
+Niente esca: premi %s due volte per usare %s
 %s per riporre la canna
 Clicca qui per riporre la canna
 %s per le tue catture, le esche e la classifica di gilda
@@ -1939,16 +1939,16 @@ Modalità pesca: %s per lanciare la lenza, e di nuovo per ferrare il pesce quand
 Clic destro sul galleggiante per ferrare, o clicca qui per rilanciare
 La modalità pesca richiede una canna da pesca tra le mani.
 Non conosci Pesca.
-Modalità pesca: un pulsante lancia e aggancia
+Modalità pesca: lancia e aggancia con un pulsante
 Pulsante di pesca: %s
 Rilancia con una pressione
-finché il galleggiante è in acqua, il tuo pulsante di pesca aggancia il pesce e A rilancia con una pressione; disattivato: A è tuo
+finché il galleggiante è in acqua, premi il tuo pulsante di pesca per agganciare il pesce e A per rilanciare con una pressione. Disattivato: A funziona come al solito
 Esca con doppia pressione
-premi due volte rapidamente il pulsante di pesca: la seconda pressione mette la migliore esca delle tue borse sulla canna, quando la canna non ne ha
+premi due volte rapidamente il pulsante di pesca per mettere la migliore esca delle tue borse sulla canna, quando non ne ha
 Barre del controller nascoste durante la pesca
-con una canna da pesca in mano le barre del controller sono nascoste, per vedere bene l'acqua; l'avviso di pesca mostra il tasto per lanciare. Tornano appena inizia un combattimento o la canna viene riposta
-pesca con un pulsante disattivata per ora, o di nuovo attiva (con una canna in mano si attiva da sola)
-il tasto con cui peschi: all'inizio il tuo tasto di interazione (Quadrato o X), o qualsiasi altro tranne i grilletti, che servono al gioco per le sue barre
+con una canna da pesca in mano le barre del controller sono nascoste, così puoi vedere bene l'acqua; l'avviso di pesca indica il tasto per lanciare. Le barre tornano appena inizia un combattimento o riponi la canna
+pesca con un pulsante disattivata per ora, o di nuovo attiva (si attiva automaticamente con una canna in mano)
+il tuo tasto per pescare: di base il tuo tasto di interazione (Quadrato o X), o qualsiasi altro tranne i grilletti, che cambiano le barre del gioco
 La costa di Durotar è roccia rossa e bassi fondali tiepidi. I troll delle Isole dell'Eco dicono che gli sgombri passano più fitti quando la marea porta l'odore dei fuochi di cucina delle isole.
 I laghi di Mulgore sono piccoli, limpidi e pazienti. I tauren ci pescano come fanno tutto il resto: con calma, e ringraziando.
 Ogni oasi delle Savane è un luogo d'incontro. Qualunque cosa ci beva di giorno, di notte lì sotto nuota qualcos'altro.
@@ -2049,7 +2049,7 @@ Esca %s
 Nessuna esca
 Presi %d
 Amo semplice
-Questo è il gioco così com'è, con una portata regolare, un pesce regolare e tutto il peso per uno curioso.
+L'esca standard: una portata regolare, un pesce regolare e tutto il peso per uno curioso.
 Cucchiaino lucente
 Il suo lampo arriva lontano, quindi la tua esca raggiunge un terzo più in là e l'indicatore si riempie più in fretta. Attira i pesci vistosi, perciò una bella Livrea esce circa il doppio delle volte, ma un pesce curioso aggiunge solo metà del peso.
 Piombo
@@ -2072,9 +2072,9 @@ Il gioco di pesca si gioca con il controller, nell'interfaccia gamepad.
 Il gioco di pesca è disattivato: /cchud fishgame on
 Il gioco di pesca si gioca con una canna da pesca in mano.
 Un gioco mentre il galleggiante è in acqua
-con una canna da pesca in mano viene proposto un piccolo gioco sulla barra di lancio, e un pulsante lo avvia (solo quel pulsante è occupato, mai uno della tua pesca): tieni premuto un grilletto e l’esca corre lungo la lenza, rilascialo e torna indietro alla deriva; tienila accanto all’ombra del pesce. Meglio giochi, più pesa il peso inventato della prossima cattura. Lo stesso pulsante lo mette via. Non tocca mai il lancio né la cattura
+con una canna da pesca in mano viene proposto un piccolo gioco sulla barra di lancio; premi un pulsante per avviarlo (solo quel pulsante è assegnato, mai uno con cui peschi): tieni premuto un grilletto e l’esca corre lungo la lenza, rilascialo e torna indietro alla deriva; tienila accanto all’ombra del pesce. Meglio giochi, più pesa il peso inventato della prossima cattura. Premi di nuovo lo stesso pulsante per metterlo via. Il lancio e la cattura non cambiano
 Guida da campo sul tasto del gioco di pesca
-con una canna da pesca in mano e senza lenza in acqua, il tasto del gioco di pesca (Y) apre la Guida da campo alla pagina Pesci, dove trovi le tue catture, le tue esche e la classifica della tua gilda; finché il galleggiante è in acqua resta del gioco, come prima. Nessun altro tasto viene preso. Disattivato: tra un lancio e l'altro quel tasto fa ciò che faceva
+con una canna da pesca in mano e senza lenza in acqua, premi il tasto del gioco di pesca (Y) per aprire la Guida da campo alla pagina Pesci, con le tue catture, le tue esche e la classifica della tua gilda; finché il galleggiante è in acqua, il tasto funziona per il gioco di pesca come prima. Nessun altro tasto viene assegnato. Disattivato: tra un lancio e l'altro il tasto funziona come al solito
 con una canna da pesca in mano: avvia il gioco di pesca, o mettilo via e riprendilo
 Tutti i pesci
 Le tue catture
@@ -2100,11 +2100,11 @@ Il più pesante: %s, a %s
 Prima cattura: %s
 Conosci questo pesce fino in fondo, con tre stelle in tutte e quattro.
 Non ancora preso
-Per sentito dire indica ciò che i raccoglitori raccontano del vecchio mondo. La guida lo corregge in base a ciò che raccogli tu.
+Per sentito dire indica ciò che i raccoglitori raccontano del vecchio mondo. Ciò che raccogli tu lo sostituisce.
 Dove
 Presi qui: %d
 Tipi trovati qui: %d
-Tua. %s la mette in uso.
+Tua. Premi %s per usarla.
 Le esche sono per il gioco di pesca, che è disattivato (/cchud fishgame on).
 Per nome
 Per prezzo
@@ -2126,14 +2126,14 @@ tu
 Non sei in una gilda. La classifica è per i pescatori di una gilda.
 Unisciti per condividere le tue catture migliori con la tua gilda e vedere le loro. Solo la tua gilda le sente, e nulla viene inviato finché non ti unisci.
 Ancora nulla dalla tua gilda. Le tue catture migliori vanno alla tua gilda, e le loro arrivano qui.
-Sentito da %d pescatori della tua gilda. Ogni cattura è come la riporta il loro HUD.
+Sentito da %d pescatori della tua gilda. Ogni cattura è come l'ha riportata il loro HUD.
 Classifica di gilda: non ti sei unito
 Classifica di gilda: nessun compagno ha ancora una cattura qui
 Classifica di gilda: qui detieni %d record su %d
 Il più pesante della tua gilda qui: %s, %s
 Il più pesante della tua gilda qui è tuo: %s
 La classifica di pesca della tua gilda
-unito, le tue catture migliori vanno in silenzio alla tua gilda, e quelle dei tuoi compagni arrivano alla classifica di gilda, nella pagina Pesci della Guida da campo, ognuna come la riporta il loro HUD; spento, nulla viene inviato o letto
+unito: le tue catture migliori vengono inviate alla tua gilda in sottofondo, e quelle dei tuoi compagni compaiono nella classifica di gilda, nella pagina Pesci della Guida da campo, come le riportano i loro HUD. Spento: nulla viene inviato o letto
 Volo
 atterraggio anticipato
 atterraggio al prossimo punto di volo
@@ -2189,7 +2189,7 @@ aria calda e umida, e l'odore della palude
 Voli: la tua cavalcatura lungo la barra
 un grifone, un cavaliere del vento o un pipistrello (quello che ti ha dato il maestro di volo) plana lungo la barra del volo verso dove atterri
 Voli: il tempo all'arrivo
-nell'ultimo mezzo minuto di volo il tuo personaggio dice cosa riporta del tempo il rapporto dal luogo dove atterri: il meteo del gioco stesso lì una volta che ci sei sopra, oppure com'è di solito il luogo (caldo e umido a Rovotorto, neve sotto i piedi a Dun Morogh). Sullo schermo con la narrazione attiva, altrimenti in chat con l'ora del giorno
+nell'ultimo mezzo minuto di volo il tuo personaggio parla del bollettino meteo del luogo dove atterri: il meteo del gioco lì una volta che ci sei sopra, oppure com'è di solito il luogo (caldo e umido a Rovotorto, neve sotto i piedi a Dun Morogh). Sullo schermo con la Narrazione attiva, altrimenti in chat con l'ora del giorno
 elenca le rotte di volo di cui si conosce la durata
 ogni rete conta dal %d%% al %d%%
 le reti volano dal %d%% al %d%% della velocità
@@ -2309,7 +2309,7 @@ Cadute: %d, -%d oro
 +%d oro bonus: il round in cui sei atterrato, fuori classifica
 Primo in classifica!
 Fine del volo
-Il gioco facile non ha posto in classifica
+Le partite facili non vanno in classifica
 Posto %d di %d in classifica
 Questa volta non in classifica
 Il gioco di volo si gioca con il controller, nell'interfaccia gamepad.
@@ -2333,7 +2333,7 @@ un colpo annebbia il tuo lanciareti per meno tempo
 in volo: avvia il gioco di volo, o portalo in alta quota e ritorno
 il gioco di volo: la classifica di tutte le partite, il tuo oro di volo e i tuoi potenziamenti
 Gioco di volo: la classifica della tua gilda
-unito, una partita che entra nella tua classifica va in silenzio alla tua gilda, e le partite dei tuoi compagni si aggiungono alla classifica alla fine di un volo, ordinate per round superati, ognuna come la riporta il loro HUD; spento, nulla viene inviato o letto
+unito: una partita che entra nella tua classifica viene inviata alla tua gilda in sottofondo, e le partite dei tuoi compagni si aggiungono alla classifica alla fine di un volo, ordinate per round superati, come le riportano i loro HUD. Spento: nulla viene inviato o letto
 Voli cinematografici: la telecamera ti gira intorno
 durante il film la telecamera gira lentamente intorno a te e alla tua cavalcatura, un giro completo in circa un minuto e mezzo, e torna alle tue spalle prima dell'atterraggio. Disattivato: un'inquadratura fissa
 Offline
@@ -2370,9 +2370,9 @@ alcuni scappano sotto %d
 Punti che conosci su questa mappa: %d. Il più vicino è a %d metri.
 Punti che conosci: %d, la maggior parte in %s.
 Per sentito dire, da umanoidi di livello %d-%d circa.
-Nessun luogo annotato. Saccheggiane uno e la guida ricorderà dove.
+Nessun luogo annotato. Saccheggiane uno e il luogo verrà annotato.
 Le bestie vivono ovunque, quindi nessun posto è il migliore.
-Nessuno ha detto alla guida dove. Prendine uno, e ricorderà il posto.
+Nessun luogo noto finora. Prendine uno e il luogo verrà annotato.
 %d in banca
 %d sugli altri tuoi personaggi
 Ne possiedi %d
@@ -2390,7 +2390,7 @@ Si vende a %s l'uno alla casa d'aste.
 Questi sono prezzi per un pezzo. Quanti ne raccogli in un'ora dipende da te.
 dopo la commissione della casa
 Creato con la tua abilità %s.
-Ancora pochi prezzi. Visita una casa d'aste e questa pagina si riempirà.
+Ancora pochi prezzi. Visita una casa d'aste per riempire questa pagina.
 Cosa rende, secondo i prezzi visti l'ultima volta alla casa d'aste.
 %d cose che potresti raccogliere non hanno ancora un prezzo.
 %d min fa
@@ -2403,7 +2403,7 @@ ieri
 [Guida da campo] %s: voce completa
 [Guida da campo] %s: ne sai di più
 Novità della guida da campo
-una riga in chat quando la tua guida da campo impara qualcosa: la specie e la dimora di una creatura, le sue abitudini, ciò che porta con sé, un luogo nuovo. Trattenuta finché il combattimento non è finito
+una riga in chat quando impari qualcosa di nuovo per la tua Guida da campo: la specie e la dimora di una creatura, le sue abitudini, ciò che porta con sé, un luogo nuovo. Trattenuta finché il combattimento non è finito
 cos'è e dove vive
 le sue abitudini
 ciò che porta con sé
@@ -2453,7 +2453,7 @@ sconfitte da te
 non ancora affrontate
 Per più sconfitte
 Leggi
-Nessuna creatura incontrata finora. Ognuna che vedi finisce qui, e ognuna che sconfiggi ti insegna di più sulla sua specie.
+Nessuna creatura incontrata finora. Ogni creatura che vedi viene aggiunta qui, e impari di più su una specie con ognuna che sconfiggi.
 Nessuna bestia incontrata finora. I lupi, i cinghiali e i conigli che incontri finiscono qui.
 %d luoghi al suo interno
 visitato una volta
@@ -2490,7 +2490,7 @@ Imparato il %s da %s.
 Prima: %s
 Creature conosciute: %d (%d del tutto).  Luoghi: %d.  Condiviso da tutti i tuoi personaggi.
 Apri
-Ancora niente. Ogni creatura, luogo e scoperta che la Guida da campo registra comparirà qui, dalla più recente, e così ogni cosa nuova che impara su di loro.
+Ancora niente. Ogni creatura, luogo e scoperta della Guida da campo compare qui, dalla più recente, insieme a ogni cosa nuova che impari su di loro.
 Gioco di volo
 Classifica di pesca della gilda
 il tuo gruppo
@@ -2526,19 +2526,19 @@ Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la parti
 Imprese: %d su %d
 Gettoni %d (il massimo che hai avuto: %d). Partite vinte %d su %d.
 Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o al tavolo del tuo gruppo.
-Ancora nessuna partita. Il gioco di volo si gioca durante un volo.
+Ancora nessuna partita. Gioca al gioco di volo durante un volo.
 Tue: %d round, %s
 Il tuo miglior bombardamento: %d oro, %d su %d distrutti.
 %s: %d round, %s
 Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.
 %s: %s, %.1f lb
 un pesce
-A lo apre. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
-A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
-A lo apre. Il goblin distribuisce sempre e gioca per batterti. Una lezione ti insegna a tenere la conta.
-A lo apre. Gioca contro i goblin o apri un tavolo per il tuo gruppo.
-Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
-La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.
+Premi A per aprirlo. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
+Premi A per aprirlo. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
+Premi A per aprirlo. Il goblin distribuisce sempre e gioca per batterti. Segui una lezione per imparare a tenere la conta.
+Premi A per aprirlo. Gioca contro i goblin o apri un tavolo per il tuo gruppo.
+Gioca al gioco di volo durante un volo. Le migliori partite dei tuoi compagni di gilda compaiono mentre volano.
+La tua cattura migliore di ogni specie viene inviata alla tua gilda, e le loro a te. Il resto è nella pagina Pesci.
 HUD %s, sentito tramite %s, %s
 Nel tuo gruppo: nessun HUD sentito
 Giochi preferiti: %s.
@@ -2557,37 +2557,37 @@ La tua nota di gilda dice che questo è un alt di %s.
 Alt di %s, secondo la nota di gilda.
 Le note di gilda indicano questi come tuoi alt: %s.
 I suoi alt, secondo le note di gilda: %s.
-Nel tuo gruppo. Il suo HUD non è stato sentito: forse non ce l'ha, o i suoi messaggi non ti raggiungono ancora.
-Il suo HUD dice di essere la versione %s.
+Nel tuo gruppo. Ancora nessuna notizia dal suo HUD: forse non ce l'ha, o i suoi messaggi non ti hanno ancora raggiunto.
+Il suo HUD: versione %s.
 Sentito l'ultima volta %s, tramite %s.
 Nel tuo gruppo.
 Gioca a: %s.
 Ancora nessun gioco noto.
-Nella tua lista degli ignorati: ciò che il suo HUD dice di lui non viene mostrato.
-Nessun MyPlace ricevuto: il suo HUD è più vecchio, o non ti ha ancora salutato.
+Nella tua lista degli ignorati: i dettagli del suo HUD sono nascosti.
+Nessun MyPlace ricevuto: il suo HUD è più vecchio, o non ti ha ancora inviato un saluto.
 Tiene privato il suo MyPlace.
-Il suo MyPlace, secondo il suo HUD:
+Il suo MyPlace:
 Non sentito da un po': forse si è disconnesso.
 MyPlace: %s
 Aggiungimi su MyPlace: i tuoi giochi preferiti e i tuoi record
-Non condiviso: gli altri HUD vedono solo che hai l'HUD
+Non condiviso: gli altri giocatori vedono solo che hai l'HUD
 Condividi il mio MyPlace
-Attivo: i tuoi giochi preferiti e i tuoi record partono con il tuo saluto
-Spento: gli altri HUD vedono solo che hai l'HUD
+Attivo: i tuoi giochi preferiti e i tuoi record vengono inviati con il tuo saluto
+Spento: gli altri giocatori vedono solo che hai l'HUD
 Preferito: %s
 Uno dei tuoi preferiti
 Non è un preferito
 %s (questo personaggio)
 Collegato: gli altri lo vedono come uno dei tuoi personaggi
-Non collegato: per gli altri è un giocatore a sé
-Cosa sentono di %s gli HUD degli altri giocatori:
-Non condiviso: gli altri HUD sentono solo che %s ha l'HUD, la sua versione e i giochi che sa giocare. Condiviso, sentirebbero:
+Non collegato: gli altri lo vedono come un giocatore a sé
+Cosa vedono di %s gli altri giocatori:
+Non condiviso: gli altri giocatori vedono solo che %s ha l'HUD, la sua versione e i giochi che sa giocare. Se condiviso, vedrebbero:
 Il tuo HUD: versione %s.
-Il collegamento con gli HUD degli altri giocatori è spento: ora nessuno riceve il tuo MyPlace.
-Aggiungimi su MyPlace. A apre le tue scelte sotto questa riga: condividerlo o no, i tuoi giochi preferiti e quali dei tuoi personaggi sono collegati. Il tuo gruppo riceve una modifica poco dopo; la tua gilda, al tuo prossimo accesso.
-Attivo: gli altri HUD sentono i tuoi giochi preferiti, i tuoi record e i personaggi che hai collegato. Spento: sentono solo che hai l'HUD, la sua versione e i giochi che sa giocare, che servono a una partita al tavolo.
+Il collegamento con gli HUD degli altri giocatori è spento, quindi nessuno può vedere il tuo MyPlace.
+Aggiungimi su MyPlace. Premi A per le tue scelte sotto questa riga: condividerlo o no, i tuoi giochi preferiti e quali dei tuoi personaggi sono collegati. Il tuo gruppo vede una modifica poco dopo; la tua gilda, al tuo prossimo accesso.
+Attivo: gli altri giocatori vedono i tuoi giochi preferiti, i tuoi record e i personaggi che hai collegato. Spento: vedono solo che hai l'HUD, la sua versione e i giochi che sa giocare, che servono a una partita al tavolo.
 I tuoi giochi preferiti compaiono nel tuo MyPlace.
-I personaggi collegati compaiono nel MyPlace l'uno dell'altro come di un solo giocatore. Nient'altro collega i tuoi personaggi: solo quelli che colleghi qui e una nota di gilda come «alt di Remy».
+I personaggi collegati compaiono nel MyPlace l'uno dell'altro come di un solo giocatore. I tuoi personaggi sono collegati solo qui, o da una nota di gilda come «alt di Remy».
 giochi
 giocatori
 Chiedi chi c'è
@@ -2596,9 +2596,9 @@ Chi ci gioca
 Ancora nessuno sentito.
 Uguale su tutti i tuoi personaggi
 Condivisione, giochi preferiti e personaggi collegati. I record sono di questo account, tranne le carte creatura, che ogni personaggio ottiene da sé.
-A chiede a ogni HUD che può sentirti di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore entra in questa lista.
-Un HUD si sente anche quando saluta: quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
-A chiede al suo HUD di rispondere. La risposta compare in chat, con la via da cui è tornata.
+Premi A per chiedere a ogni HUD a portata di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore viene aggiunto a questa lista.
+Un HUD invia un saluto anche quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
+Premi A per chiedere al suo HUD di rispondere. La risposta compare in chat, con la via che ha seguito.
 Il collegamento con gli HUD degli altri giocatori è spento: attivalo nelle opzioni per vedere qui gli altri giocatori.
 Giocatori con l'HUD sentiti: %d (%d di recente).  Sei in %s.
 un gruppo e una gilda
@@ -2619,48 +2619,48 @@ Chiama
 Niente da mostrare qui.
 La guida da campo
 Tieni premuto %s per aprirla
-Tieni premuto %s per mezzo secondo per aprirla o chiuderla. Una pressione breve resta del gioco, quindi fa quello che ha sempre fatto.
+Tieni premuto %s per mezzo secondo per aprirla o chiuderla. Una pressione breve funziona come al solito.
 %s + %s fa lo stesso.
-Anche i pulsanti della guida da campo nel menu del gioco e sulla barra del controller la aprono.
-LB e RB scorrono le pagine, la croce direzionale sale e scende nell'elenco. B la chiude.
+Puoi aprirla anche con i pulsanti della Guida da campo nel menu del gioco e sulla barra del controller.
+Usa LB e RB per sfogliare le pagine e la croce direzionale per salire e scendere nell'elenco. Premi B per chiuderla.
 Si riempie mentre giochi: le creature che combatti, i luoghi che percorri, ciò che raccogli e quanto rende.
-%s le ordina e sposta ciò che indichi
-Con le borse aperte, %s le ordina. Le borse del gioco restano come sono; l'HUD aggiunge solo il tasto.
-Da un mercante, in banca, in uno scambio o alla cassetta postale, %s sposta l'oggetto che indichi. Basta una pressione, senza menu per venderlo o depositarlo.
+Premi %s per ordinarle e spostare ciò che indichi
+Con le borse aperte, premi %s per ordinarle. Le borse del gioco restano invariate; l'HUD aggiunge solo il tasto.
+Da un mercante, in banca, in uno scambio o alla cassetta postale, premi %s per spostare l'oggetto che indichi. Una pressione lo vende o lo deposita, senza menu.
 Tieni premuto %s su un oggetto per provarlo, contrassegnarlo, vederne i dettagli o distruggerlo.
-Fuori da quelle finestre %s torna al gioco.
+Fuori da quelle finestre %s funziona come al solito.
 Mercanti e Vendita furba
 Vende ciò che un mercante paga meglio
-Vendita furba sta accanto alle schede del mercante. Elenca ciò che venderebbe e aspetta il tuo sì, così niente va via per sbaglio.
-Dopo che hai dato un'occhiata alla casa d'aste, tiene ciò che lì si vende meglio e ciò che serve ancora alle tue professioni.
+Vendita furba è accanto alle schede del mercante. Elenca ciò che venderebbe e ti chiede di confermare, così niente viene venduto per sbaglio.
+Dopo che hai visitato la casa d'aste, gli oggetti che lì si vendono meglio e quelli che servono ancora alle tue professioni vengono tenuti.
 Ciò che contrassegni da tenere non viene mai venduto.
 Dialogo delle missioni
 Parlare con qualcuno diventa una scena
 Tu e il PNG siete uno di fronte all'altro, con le sue parole, la richiesta della missione e le ricompense in una sola schermata.
-La levetta destra scorre i testi lunghi. La finestra del gioco funziona sotto, quindi il controller fa lì quello che fa sempre.
+Scorri i testi lunghi con la levetta destra. La finestra del gioco funziona ancora sotto, quindi lì il controller funziona come al solito.
 All'inizio è spento perché è ancora nuovo. Attivalo nelle opzioni dell'HUD.
 Spedizioni sulla mappa
 %s sulla mappa del mondo
 Apri la mappa del mondo e premi %s: le spedizioni della zona che guardi, ognuna con la sua mappa e i suoi boss.
-%s di nuovo, o B, la chiude, e la mappa del gioco torna com'era.
+Premi di nuovo %s, o B, per chiuderla; la mappa del gioco resta invariata.
 Dentro una spedizione, la mappa del mondo si apre sulla sua mappa, al piano in cui eri.
 Pescare con un tasto
-Con una canna in mano, interagire lancia
-Con una canna da pesca in mano, il tuo tasto di interazione lancia. Quando il galleggiante si muove, lo stesso tasto aggancia il pesce.
+Con una canna in mano, premi il tasto di interazione per lanciare
+Con una canna da pesca in mano, premi il tuo tasto di interazione per lanciare. Quando il galleggiante si muove, premilo di nuovo per agganciare il pesce.
 Premilo due volte in fretta per mettere l'esca sulla canna.
-B ripone la canna e ti restituisce le armi.
-Non agisce mai in combattimento, e /cchud fish lo mette in pausa quando vuoi il tasto per te.
+Premi B per riporre la canna e riprendere le armi.
+Non è mai attivo in combattimento, e /cchud fish lo mette in pausa quando rivuoi il tasto.
 Opzioni e moduli
 Opzioni > AddOns > ControllerCam > HUD
 Ogni parte dell'HUD ha lì il suo interruttore. Una parte che spegni non viene caricata dopo il prossimo ricaricamento, quindi non costa nulla.
-Dove il gioco ha una sua impostazione, l'HUD usa quella, così i menu del gioco e quelli dell'HUD sono sempre d'accordo.
-L'ingranaggio in cima alla guida da campo le apre, e così anche /cchud config.
+Dove il gioco ha una sua impostazione, l'HUD usa quella, così i menu del gioco e quelli dell'HUD coincidono sempre.
+Aprile con l'ingranaggio in cima alla Guida da campo, o con /cchud config.
 (spento)
 Spento nelle tue opzioni.
-Cosa aggiunge l'HUD al controller, e perché. Questa pagina resta nella guida da campo, come ultima scheda.
+Cosa aggiunge l'HUD al controller, e perché. Questa pagina è sempre l'ultima scheda della Guida da campo.
 Opzioni
-Tenere premuto Select apre la guida da campo
-tieni premuto il tasto indietro (Select) per mezzo secondo, o premilo con Start, per aprire o chiudere la guida da campo. I tasti sono solo osservati, mai presi: una pressione breve fa sempre quello che il gioco gli fa fare
+Tieni premuto Select per aprire la Guida da campo
+tieni premuto il tasto indietro (Select) per mezzo secondo, o premilo con Start, per aprire o chiudere la Guida da campo. Il tasto mantiene la sua funzione nel gioco: una pressione breve funziona come al solito
 apre la guida da campo alla pagina Basi: cosa aggiunge l'HUD al controller, e perché
 Novità
 Bestiario
@@ -2688,7 +2688,7 @@ Ritratto
 Dettagli
 Attiva prima la lista di raccolta nelle opzioni dell'HUD.
 La guida da campo non ha niente con quel nome.
-La Guida da campo è nel menu del gioco. Elenca pesci, erbe, minerali e pelli, dove si trova ciascuno e cosa rende. Puoi anche darle un tasto tutto suo nelle assegnazioni dei tasti del gioco.
+La Guida da campo è nel menu del gioco. Elenca pesci, erbe, minerali e pelli, dove si trova ciascuno e cosa rende. Puoi anche assegnarle un tasto nelle assegnazioni dei tasti del gioco.
 La guida da campo riempie lo schermo
 la guida da campo si apre su tutto lo schermo, disegnata più grande; disattivata, è una finestra su circa due terzi dello schermo
 Testo della guida da campo a schermo intero
@@ -2696,14 +2696,14 @@ quanto più grandi vengono disegnati testo, righe e icone della guida da campo q
 Aspetto della guida da campo
 un libro: la pergamena del libro degli incantesimi del gioco attorno a un pannello marrone scuro, come le sue finestre degli istruttori; oppure la pagina scura dell'HUD
 Dimensione della guida da campo
-quanto grande viene disegnata la guida da campo, in percentuale della scala dell'interfaccia del gioco (100 è la dimensione delle finestre del gioco)
+quanto grande viene disegnata la Guida da campo, in percentuale della scala dell'interfaccia del gioco (100 è la dimensione delle finestre del gioco)
 Suoni della guida da campo
-i suoni di libro del gioco stesso quando la guida da campo si apre, si chiude e volta una pagina, e un rintocco quando ha qualcosa di nuovo da mostrare
+i suoni di libro del gioco quando la Guida da campo si apre, si chiude e volta una pagina, e un rintocco quando contiene qualcosa di nuovo
 aprire o chiudere la guida da campo: le creature incontrate, i luoghi percorsi, ogni pesce, erba, minerale e pelle, dove si trova e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto, creatura o luogo
 Nessun posto libero sulle barre del controller. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
-Questo gioco non ha barre del controller per la Guida da campo. La aprono la sua macro o il suo tasto assegnato.
+Questo gioco non ha barre del controller per la Guida da campo. Aprila con la sua macro o il suo tasto assegnato.
 Non c'è posto per un'altra macro, quindi la Guida da campo non ha ancora un pulsante.
-Il gioco non ha voluto mettere la Guida da campo sulla tua barra.
+Impossibile mettere la Guida da campo sulla tua barra.
 La Guida da campo è sulla tua barra, pagina %d: %s.
 La Guida da campo è già sulla tua barra, pagina %d: %s.
 Pulsante della guida da campo sulla barra
@@ -2772,7 +2772,7 @@ passo %d di %d
 1 passo prima
 dentro
 Oggetto %d
-Il gioco non segnala quando cade, quindi non viene mai spuntato
+Il gioco non segnala quando questo boss viene sconfitto, quindi non viene mai spuntato
 Non ancora sconfitto
 Un raro: non sempre presente
 Su: %s
@@ -2813,8 +2813,8 @@ Piano
 Cerca %s qui: %s
 Non si sa ancora dove si trovi %s
 Clicca per la sua mappa
-Spedizioni nell'elenco delle mappe del gioco (sperimentale)
-sperimentale: aggiunge le spedizioni al menu delle mappe del gioco stesso, l'elenco che apre ogni passo del percorso della mappa del mondo, sotto le sue zone (quello di Kalimdor mostra allora anche le sue spedizioni). Attende che tu abbia aperto uno di quegli elenchi una volta con l'HUD caricato. Se dopo l'uso il gioco inizia a rifiutare qualcosa, disattivalo e segnalalo
+Spedizioni nell'elenco delle mappe (sperimentale)
+sperimentale: aggiunge le spedizioni al menu delle mappe del gioco (l'elenco che si apre da ogni passo del percorso della mappa del mondo), sotto le loro zone, così anche l'elenco di Kalimdor mostra le sue spedizioni. Si attiva dopo che hai aperto uno di quegli elenchi con l'HUD caricato. Se dopo l'uso il gioco inizia a bloccare azioni, disattivalo e segnalalo
 Missione %d
 [%d] %s
 Inizia da un oggetto: %s
@@ -2851,19 +2851,19 @@ Fino a questo prezzo
 Compralo subito
 Prossima offerta minima
 Tempo rimasto
-Questa è tua: la casa d'aste non ti vende le tue.
+Questa è tua: non puoi comprare la tua asta.
 Un mercante lo vende a %s, non più che qui: compralo lì.
 Un mercante lo paga %s, più di quanto costa qui: comprato qui e rivenduto a un mercante, rende la differenza.
 Costa il %d%% in meno dei soliti %s: buon momento per comprare, se ti serve.
 Costa il %d%% in più dei soliti %s: compra solo se ti serve ora; di solito costa meno.
 Circa i soliti %s: un prezzo giusto.
-Prezzo abituale non ancora noto: il Mercato lo impara ogni giorno in cui leggi i prezzi della casa d'aste.
-A mostra tutte le sue aste, la più economica per prima.
-La casa d'aste ti vende prima i più economici: scegli quanti con la croce direzionale; ti dice il prezzo prima che paghi.
-A lo compra subito. X fa un'offerta: è tuo se nessuno offre di più prima della fine.
+Prezzo abituale non ancora noto: se ne calcola uno da ogni giorno in cui leggi i prezzi della casa d'aste.
+Premi A per vedere tutte le sue aste, la più economica per prima.
+Compri prima i più economici: scegli quanti con la croce direzionale, e vedi il prezzo prima di pagare.
+Premi A per comprarlo subito, o X per fare un'offerta: è tuo se nessuno offre di più prima della fine.
 Solo offerte: è tuo se nessuno offre di più prima della fine.
-RB lo toglie dai tuoi preferiti.
-RB lo aggiunge ai tuoi preferiti: sono la prima riga della pagina Compra, per ricomprare in fretta.
+Premi RB per toglierlo dai tuoi preferiti.
+Premi RB per aggiungerlo ai tuoi preferiti, la prima riga della pagina Compra, per ricomprarlo in fretta.
 La casa d'aste di questo client non si può sfogliare da qui.
 Scegli un tipo di merce, o premi Y per cercare per nome.
 %s: scegli un tipo, o la prima riga per tutto.
@@ -2891,8 +2891,8 @@ Offri
 Non offrire
 Offrire %s per %s?
 Se nessuno offre di più prima della fine, ti arriva per posta; se qualcuno lo fa, il denaro torna per posta.
-L'acquisto non è riuscito: l'elenco viene riletto.
-Sono spariti o il prezzo è cambiato: l'elenco viene riletto.
+L'acquisto non è riuscito. L'elenco viene riletto.
+Sono spariti o il prezzo è cambiato. L'elenco viene riletto.
 Comprato: ti arriva per posta.
 %s aggiunto ai tuoi preferiti: la prima riga della pagina Compra.
 %s tolto dai tuoi preferiti.
@@ -3105,7 +3105,7 @@ Non sei allo scoperto su questo titolo.
 Nessuno vende put su Mrglcoin.
 La lezione è finita: giocala di nuovo o torna alle lezioni.
 Il retrobottega tratta solo a Baia del Bottino, Gadgetzan e Lungavista.
-Il tabellone aspetta la prossima campanella: leggi la casa d'aste e suonerà.
+Il tabellone si muove alla prossima campanella. Leggi la casa d'aste per farla suonare.
 Gettoni insufficienti: costa %s.
 Il prezzo è sopra quello della put: ora non pagherebbe nulla.
 Sul tuo tabellone: %d rialzi forti su %d sono ricaduti entro cinque campanelle.
@@ -3122,7 +3122,7 @@ Niente dietro: a ogni campanella oscilla secondo l'umore del lago.
 L'intero mercato: si muove come le sue merci e cresce del %s al giorno.
 La campanella: nuovi prezzi sul tabellone.
 Nuova lezione: %s, in Lezioni.
-Ancora nessun prezzo: leggi tutti i prezzi e il tabellone si apre.
+Ancora nessun prezzo: leggi tutti i prezzi per aprire il tabellone.
 Valore %s: tu %s, l'intero mercato %s da quando hai iniziato.
 %s da spendere
 Scegli %s e comprane un'azione. Poi suona la campanella tre volte e guarda ogni casa muoversi come le sue merci.
@@ -3144,12 +3144,12 @@ Possiedi 5 azioni di %s, e una voce dalla strada parla di guai. Assicurale: apri
 Put al prezzo di oggi
 Compra un put su 5 azioni di %s prima della prima campanella: apri l'operazione e cambiane il tipo in %s. Suona la campanella sei volte. Il prezzo non scende mai sotto: conta le sue campanelle che si esauriscono.
 Possiedi 3 azioni di ciascuna di tre case. Suona la campanella quattro volte e non vendere nulla, qualunque cosa faccia il tabellone: un calo diventa una perdita solo quando ci vendi dentro.
-%s è raddoppiata in cinque campanelle, e possiedi 4 azioni comprate a 100. Nessuno suona una campanella in cima. Vendile finché altri comprano ancora: chiudi con un valore di almeno 950 gettoni.
+%s è raddoppiata in cinque campanelle, e possiedi 4 azioni comprate a 100. Vendile finché altri comprano ancora: chiudi con un valore di almeno 950 gettoni.
 Possiedi 5 azioni di %s. Suona la campanella tre volte e non fare nessuna operazione. Sul tabellone vero una campanella suona al massimo una volta ogni due ore, quando leggi la casa d'aste, quindi un'occhiata al giorno rende quanto guardare tutto il giorno.
 Compra 4 azioni di %s e 4 di %s, poi suona la campanella quattro volte; ognuna vale quattro giorni. Una casa ti paga gettoni, l'altra cresce di prezzo. Somma le due cose alla fine.
 %s è scesa dell'8%% all'ultima campanella. Una casa dell'Alleanza spesso ricompra le proprie azioni dopo un calo forte. Compra 5 azioni e suona la campanella due volte.
 %s possiede azioni di %s e %s, eppure si vende il 15%% sotto il loro valore. Compra 5 azioni e suona la campanella tre volte: guarda il divario chiudersi.
-Le guardie hanno perquisito %s, e il suo prezzo è sceso di un quarto anche se quello che c'è dentro non è cambiato. La paura passa. Compra 5 azioni e suona la campanella tre volte.
+Le guardie hanno perquisito %s, e il suo prezzo è sceso di un quarto anche se quello che c'è dentro non è cambiato. Compra 5 azioni e suona la campanella tre volte.
 %s si vende un decimo sotto quello che possiede. Compra 5 azioni e suona la campanella due volte: qualcuno sta per comprare l'intera società di comodo al valore pieno.
 Una voce dalla strada dice che %s salirà. Compra 5 azioni sulla voce, suona la campanella, vendile quando la notizia è uscita e suonala ancora una volta.
 Qui la tua reputazione presso il Cartello degli Spargifumo è %s, quindi la commissione del Mediatore è più bassa di un quinto. Compra 9 azioni di %s e leggi la commissione prima di confermare: senza quella reputazione sarebbe di 9 gettoni. Poi suona la campanella.
@@ -3189,9 +3189,9 @@ i depositi costano più di quanto rende
 il resto potrebbe essere ancora in vendita
 Il Mediatore
 Mercato
-Le tue borse hanno il controller. Premi la croce direzionale: le mette via e il Mercato sente di nuovo i tuoi tasti.
-Le tue borse sono aperte dietro il Mercato. La croce direzionale le mette via.
-Le tue borse hanno il controller. B le chiude, e il Mercato sente di nuovo i tuoi tasti.
+Il controller è sulle tue borse. Premi la croce direzionale per metterle via e usare di nuovo il Mercato.
+Le tue borse sono aperte dietro il Mercato. Premi la croce direzionale per metterle via.
+Il controller è sulle tue borse. Premi B per chiuderle e usare di nuovo il Mercato.
 ogni moneta contata, amico
 Nelle tue borse non c'è niente che si possa vendere qui.
 Un giorno di prezzi finora: si aggiunge una candela ogni giorno che visiti la casa d'aste.
@@ -3232,7 +3232,7 @@ Ricevi il prezzo di oggi, meno la commissione.
 Vendi ora azioni prese in prestito e dovrai ricomprarle più avanti. Se il prezzo sale, non c'è limite a quanto puoi perdere; il Mediatore le ricompra per te se la perdita si avvicina a ciò che hai accantonato.
 Ricompri le azioni che devi. Ciò che hai accantonato ti torna indietro.
 Per %d campanelle puoi vendere %d azioni a %s l'una, qualunque sia il prezzo allora. Il massimo che puoi perdere è ciò che paghi ora.
-Giocala, o incontrala sul tabellone vero, e il Mediatore dirà cosa insegna.
+Giocala, o incontrala sul tabellone vero, per sentire il Mediatore spiegarla.
 Il compito: %s
 Il tuo conto
 %s (%s) dalla campanella precedente
@@ -3281,30 +3281,30 @@ Nessun guadagno sicuro in queste borse, amico. %d potrebbero rendere se aspetti.
 Il meglio in cima: %d qui battono ogni mercante, %d in più per i pazienti.
 %d rendono più qui che da un mercante, prima il meglio. %d in più se aspetti.
 In cima alla pila si guadagna di più: %d vendite sicure, %d in più se sai aspettare.
-Ancora nessun prezzo: %s legge la casa d'aste.
+Ancora nessun prezzo: premi %s per leggere la casa d'aste.
 Prezzi letti or ora: %d.
 %d prezzi, letti %s.
-%d prezzi, letti %s. %s li rilegge.
+%d prezzi, letti %s. Premi %s per rileggerli.
 Non ho ancora letto la bacheca. %s e ti porto ogni prezzo.
-Ancora nessun prezzo, amico. %s legge tutta la bacheca.
+Ancora nessun prezzo, amico. Premi %s e leggerò tutta la bacheca.
 Prezzi freschi dalla bacheca, amico: %d.
 Ho appena letto la bacheca: %d prezzi, ancora caldi.
 %d prezzi, letti %s. Basta così, amico.
 Ultima occhiata alla bacheca: %s, %d prezzi.
-Prezzi di %s, raffermi come pane vecchio. %s rilegge la bacheca.
+Prezzi di %s, raffermi come pane vecchio. Premi %s e rileggerò la bacheca.
 %d prezzi, ma letti %s. %s e ci do un'altra occhiata.
-Viene mostrato anche ciò che tieni. %s lo nasconde.
-Messi da parte: %d, per le tue professioni, il tuo equipaggiamento e i tuoi segni. %s li mostra.
-Anche ciò che tieni è in lista. %s lo mette via.
-Mostro anche ciò che tieni. %s lo nasconde di nuovo.
-%d messi da parte: roba per le professioni, da indossare, segnata da te. %s li mostra.
+Viene mostrato anche ciò che tieni. Premi %s per nasconderlo.
+Messi da parte: %d, per le tue professioni, il tuo equipaggiamento e i tuoi segni. Premi %s per mostrarli.
+Anche ciò che tieni è in lista. Premi %s e lo metterò via.
+Mostro anche ciò che tieni. Premi %s per nasconderlo di nuovo.
+%d messi da parte: roba per le professioni, da indossare, segnata da te. Premi %s per mostrarli.
 Ne ho tenuti %d per i tuoi mestieri, da indossare o segnati. %s se li vuoi.
 Ancora niente a tuo nome nel mio libro, amico. Metti in vendita da qui e io tengo il conto.
 Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato viene contato, e ciò che se ne vende.
 Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
 Le tue vendite, il meglio per primo: %d su %d si vendono bene.
 Circa %s guadagnati in tutto.
-Metti all'asta %s: scegli prezzo, quantità e durata; A la pubblica.
+Metti all'asta %s: scegli prezzo, quantità e durata, poi premi A per pubblicarla.
 Un tabellone di prova: qui niente tocca il tuo conto vero.
 Solo soldi per gioco: i gettoni non comprano nulla fuori da questo tabellone.
 Ancora niente messo in vendita da qui.
@@ -3385,19 +3385,19 @@ Da qui non si può mettere in vendita alla casa d'aste di questo client.
 Messo %d a %s.
 Mercato alla casa d'aste: apri / chiudi
 Saluto del banditore al Mercato
-un banditore goblin dice una breve battuta, dai suoni del gioco, quando si apre il Mercato; disattivato: si apre in silenzio
+un banditore goblin dice una breve battuta, dai suoni del gioco, quando apri il Mercato. Disattivato: nessun saluto
 Mercato: mostra ciò che tieni
 il Mercato elenca anche ciò che tieni: ciò da cui le tue professioni imparano ancora o che trasformano in qualcosa di più prezioso, e ciò che hai segnato da tenere; disattivato: solo ciò che venderesti
 Il Mercato si apre con la casa d'aste
-il Mercato si apre sopra la finestra della casa d'aste, che resta aperta sotto (le sue schede riportano lì); disattivato: la casa d'aste si apre come nel gioco, con il Mercato come scheda
+il Mercato si apre sopra la finestra della casa d'aste, che resta aperta sotto (le sue schede riportano ancora lì). Disattivato: la casa d'aste si apre come al solito, con il Mercato come scheda
 Mercato: grafico dei prezzi a candele
 il grafico dei prezzi del Mercato è una candela per ogni giorno in cui hai visitato la casa d'aste, gli ultimi 14 (dove il prezzo ha aperto, il più alto e il più basso, e dove ha chiuso: verde se ha chiuso più in alto, rossa se più in basso); spento: una linea del prezzo più basso di ogni giorno su 30 giorni
 Mercato: nastro dei prezzi
 un nastro in fondo al Mercato: dove sono andati i prezzi dalla tua penultima visita, verde in salita e rosso in discesa, per ciò che porti e hai venduto e per i mercati affollati che si sono mossi di più; spento: nessun nastro
 Mercato: la Borsa
 una pagina del Mercato con un gioco di borsa giocato con gettoni, mai oro: azioni di nove case commerciali i cui prezzi seguono le merci che leggi alla casa d'aste, le società di comodo del retrobottega goblin (trattate a Baia del Bottino, Gadgetzan e Lungavista), la moneta di un murloc, vendita allo scoperto e put, e le lezioni del Mediatore sul commercio. Il tabellone si muove al massimo ogni due ore, quando leggi la casa d'aste; disattivato: nessuna pagina del genere
-Mercato: la croce direzionale mette via le borse
-il gioco apre le tue borse insieme alla casa d'aste, sopra il Mercato, e finché sono aperte si prendono alcuni dei tuoi tasti; se attivo, la tua prima pressione della croce direzionale nel Mercato le chiude, con il pulsante di chiusura delle borse stesse; disattivato: restano finché non le chiudi
+Mercato: chiudi le borse con la croce direzionale
+le tue borse si aprono insieme alla casa d'aste, sopra il Mercato, e finché sono aperte alcuni dei tuoi tasti le controllano. Se attivo, la tua prima pressione della croce direzionale nel Mercato le chiude. Disattivato: restano aperte finché non le chiudi
 apri o chiudi il Mercato (una scheda della casa d'aste)
 quale casa d'aste ha questo client (per la risoluzione dei problemi)
 raccogli
@@ -3470,7 +3470,7 @@ Al massimo %d creazioni.
 Si impara a %d. %s.
 Imparala %s, da %d.
 Imparala %s.
-Raccoglilo: la tua professione %s te lo procura.
+Raccoglilo con la tua professione %s.
 Compralo da un mercante: %s.
 Compralo da un mercante.
 Compralo alla casa d'aste (%s l'uno l'ultima volta).
@@ -3533,7 +3533,7 @@ la lista da farmare accanto all'elenco delle missioni: scegli col controller; ad
 Percentuale di minaccia
 la tua parte di minaccia come numero accanto all'icona della minaccia, sul riquadro del bersaglio e sulle barre del nome
 Numero della salute
-la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte: lì basta la percentuale)
+la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte, dove basta la percentuale)
 I tuoi debuff
 i tuoi debuff sull'unità, sopra il suo nome, con il loro tempo
 Malus di tutti
@@ -3558,9 +3558,9 @@ Minimale mini
 Dimensione delle targhette
 quanto sono grandi le barre delle targhette: piccole e sottili, normali o grandi (più larghe e più alte)
 Nomi sulle targhette
-il nome su una targhetta con barra della salute: intero, accorciato o tolto (il riquadro del bersaglio lo mostra intero; livello e icona di classe restano). Una targhetta senza barra, quella di un PNG amichevole, tiene sempre il suo nome
+il nome su una targhetta con barra della salute: intero, accorciato o nascosto (il riquadro del bersaglio ha il nome intero; livello e icona di classe restano). Le targhette senza barra, come quella di un PNG amichevole, mantengono sempre il nome
 Aspetto delle targhette
-gli interruttori delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre
+tutte le impostazioni delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre
 Titoli dei giocatori
 mostra il titolo di un giocatore insieme al suo nome
 Gilde e mestieri dei PNG
@@ -3568,7 +3568,7 @@ una riga sotto il nome: la gilda del giocatore, o cosa fa il PNG
 Barre per gli amici in combattimento
 le targhette amichevoli mostrano salute, risorsa e lanci finché quell'unità è in combattimento
 Targhette amiche del gioco
-lascia le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) all'aspetto del gioco; le nostre solo sui nemici
+le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) mantengono l'aspetto del gioco; le nostre solo sui nemici
 Barre delle risorse
 una sottile barra di mana, rabbia o energia sotto la barra della salute
 Bersaglio del lancio
@@ -3576,7 +3576,7 @@ a chi è diretto un lancio, accanto al nome dell'incantesimo
 Percentuale di salute
 la percentuale di salute sulla barra
 Nome sulla barra del bersaglio
-disattivato: la barra del tuo bersaglio non mostra nome né livello (li mostra il riquadro del bersaglio)
+disattivato: niente nome né livello sulla targhetta del tuo bersaglio (sono nel riquadro del bersaglio)
 Livelli sulle barre del nome
 il livello davanti al nome di un nemico, colorato in base alla difficoltà
 Targhette compatte
@@ -3586,19 +3586,19 @@ il lancio di un nemico lampeggia, si ingrandisce e pulsa sempre più veloce finc
 Icone di classe sulle targhette
 l'icona di classe di un giocatore davanti al nome, amico o nemico
 Cosa fanno i PNG, come icone
-un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; si vedono anche mentre la targhetta aspetta di essere indicata)
+un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; compaiono anche mentre la targhetta stessa è nascosta finché non la indichi)
 PNG amichevoli solo se puntati
 le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip
 Nomi sulle cose con cui puoi interagire
-un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: restano senza nome, il messaggio del gioco dice già cosa sono)
+un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: nessun nome, il messaggio del gioco li nomina già)
 Targhette dei giocatori compatte nella folla
 in una capitale, o dove molti giocatori si radunano nel mondo, le targhette degli altri giocatori mostrano solo livello, icona della classe e nome, con una barra sottile mentre combattono, così una piazza affollata resta leggibile; chi hai come bersaglio o indichi appare per intero (nelle spedizioni e nelle incursioni il gioco disegna da sé le targhette amichevoli)
 Evidenzia gruppo e gilda
 un tenue bagliore dietro il nome di un giocatore del tuo gruppo o della tua gilda, nel colore della chat di gruppo (o di incursione) e di gilda, così li riconosci di passaggio; anche la riga della gilda di un compagno di gilda prende quel colore, e nella folla il tuo gruppo mantiene le barre complete
 Mini targhette
-servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; l'opzione del gioco decide se hanno targhette)
+servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; se hanno targhette è un'opzione del gioco)
 Barre del nome del gruppo nelle spedizioni: solo nomi
-dentro una spedizione o un'incursione il gioco disegna da sé le barre del nome dei giocatori amici e gli addon non possono cambiarle: lì le opzioni proprie del gioco vengono impostate per mostrarle come nomi nel colore della classe, senza barre, come le nostre, e le barre del gioco tornano mentre combatti (se le barre per gli amici in combattimento sono attive); tutto viene ripristinato quando esci
+dentro una spedizione o un'incursione il gioco disegna le barre del nome dei giocatori amici e gli addon non possono cambiarle, quindi lì le opzioni del gioco vengono impostate per mostrare nomi nel colore della classe senza barre, come le nostre, con le barre del gioco di nuovo visibili mentre combatti (se le barre per gli amici in combattimento sono attive); le tue opzioni vengono ripristinate quando esci
 Barre del nome del gruppo nelle spedizioni: nascoste
 dentro una spedizione o un'incursione, spegni del tutto le barre del nome del gioco per i giocatori amici (e rimettile come le avevi quando esci)
 mostra cosa fornisce il gioco per il nome del tuo bersaglio (per la risoluzione dei problemi)
@@ -3629,12 +3629,12 @@ Tutto catalogato. Bene.
 Abbastanza leggero per il vento. Bene.
 Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.
 Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.
-Robaccia: %d, vale %s qui. X vende quella che ho scelto; Vendita furba prende tutto.
-%d di questi vanno in banca: ne contiene già altri uguali, o li ho segnati. Deposita li mette via.
+Robaccia: %d, vale %s qui. X per vendere quella che ho scelto, o Vendita furba per tutto.
+%d di questi vanno in banca: lì ne tengo altri uguali, o li ho segnati. Deposita, e ci finiscono.
 Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.
 Solo %d posti liberi. È ora di vendere o depositare qualcosa.
 Nuovi dall'ultima occhiata: %d. Il punto dorato segna ciascuno.
-Da vendere: %d. Il filtro Vendi li raccoglie, e ogni descrizione dice dove rende di più.
+Da vendere: %d. Sono tutti sotto il filtro Vendi, e ogni descrizione dice dove rende di più.
 Robaccia: %d, vale %s. Al prossimo mercante.
 Solo l'essenziale. Niente che valga la pena vendere.
 Tutto in ordine, e %d posti liberi.
@@ -3645,14 +3645,14 @@ Ti do %s per %d cose: la robaccia e ciò che la casa d'aste non pagherebbe di pi
 Tieni i %d che vuole la casa d'aste: paga %s più di me.
 Le tue borse sono piene. Vendimi qualcosa prima di comprare.
 Niente nelle tue borse per cui pagherei bene. Dai un'occhiata alla mia merce.
-%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Deposita le mette via.
-Custodisco altre scorte di %d cose che porti. Preleva riempie le borse prima di partire.
+%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Premi Deposita e le metto via.
+Custodisco altre scorte di %d cose che porti. Premi Preleva e ti riempio le borse prima di partire.
 Le tue borse sono quasi piene. Lascia a me ciò che non ti serve in viaggio.
 Tutto al sicuro con me, e le tue borse hanno %d posti liberi.
 Oggi niente per te. Ho controllato due volte.
 Lettere per te: %d, niente allegato. Leggile quando vuoi.
 Lettere per te: %d. Dentro: %s.
-Prendi tutto le svuota in un colpo.
+Premi Prendi tutto per svuotarle in un colpo.
 Contrassegno: %d. Quelle le apri e paghi tu.
 Le tue borse sono piene: gli oggetti aspettano nelle loro lettere.
 Dove si va? Indica un luogo e ti dirò quanto dura il volo.
@@ -3662,11 +3662,11 @@ Dove si va? Indica un luogo e ti dirò quanto dura il volo.
 Ne sono scappati %d. Quest'acqua chiede più abilità di quanta ne ho: l'esca aiuta, e anche una canna migliore.
 Niente esca sull'amo. Aumenta la mia abilità, così ne scappano meno.
 L'esca è quasi finita. Un'altra sull'amo tiene alta la mia abilità.
-Ogni cattura finisce nella mia Guida da campo, con il suo peso e le sue stelle. %s la apre tra un lancio e l'altro.
+Ogni cattura finisce nella mia Guida da campo, con il suo peso e le sue stelle. Posso aprirla con %s tra un lancio e l'altro.
 Pesci di qui che non ho ancora preso: %d. Continuo a lanciare.
 Ho preso ogni pesce di quest'acqua. Altrove, allora.
 Ancora niente preso. Il primo pesce di ogni acqua va qui.
-Specie prese: %d. Ogni acqua ne nasconde altre: il pannello di pesca mostra un ? per ciascuna che non ho preso lì.
+Specie prese: %d. Ogni acqua ne nasconde altre: sul pannello di pesca c'è un ? per ciascuna che non ho preso lì.
 Specie prese: %d. Ogni acqua ha i suoi pesci.
 Riposato accanto al fuoco: i prossimi %d punti esperienza dalle uccisioni valgono doppio.
 Nessun riposo accumulato. Una notte in una locanda o in città, e le uccisioni danno esperienza doppia per un po'.
@@ -3961,7 +3961,7 @@ un blocco appena sopra gli avvisi di ricarica a destra del tuo personaggio, il p
 mostra come appare e si sente un grande momento
 Per ora le storie sono scritte solo in inglese.
 Le storie sono disattivate: /cchud stories on (serve anche la narrazione attiva).
-Le storie aspettano che tu sia fuori dal combattimento.
+Le storie restano in attesa finché non sei fuori dal combattimento.
 In questo momento non gli viene in mente nessuna storia.
 Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.
 Storia: pausa, riprendi o raccontane una ora
@@ -3995,7 +3995,7 @@ Altro sotto: levetta destra
 Altro sotto: rotella del mouse
 Riprendi
 Tieni premuto %s per saltare
-Il controller è su un'altra finestra, quindi la croce direzionale non raggiunge le tue risposte. Premi %s per riportarlo qui.
+Il controller è su un'altra finestra, quindi non puoi scegliere una risposta con la croce direzionale. Premi %s per riportarlo qui.
 Premi di nuovo %s per completare la missione.
 Fai di nuovo clic per completare la missione.
 Premi %s per scegliere questa ricompensa.
@@ -4004,11 +4004,11 @@ ottenuto
 ottenuto da un altro oggetto
 non ancora ottenuto
 Aspetto
-Scegli un set per mettere i suoi pezzi sul tuo completo. %s lo conserva; prima non si paga nulla.
+Scegli un set per mettere i suoi pezzi sul tuo completo. Premi %s per conservarlo; prima non si paga nulla.
 Sto guardando la tua collezione...
 Il tuo completo è tornato com'era.
 %s: %d pezzi su %d indossati.
-%d non si potevano mettere su questo completo.
+%d non si sono potuti mettere su questo completo.
 Un set completo
 Un set di cui hai dei pezzi
 %d set completi
@@ -4018,7 +4018,7 @@ mancante
 Tutti i %d pezzi
 %d pezzi su %d
 Manca: %s
-Ancora nessun set completo. %s mostra tutti i tuoi set.
+Ancora nessun set completo. Premi %s per vedere tutti i tuoi set.
 Mostra tutti i set
 Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.
 Annulla

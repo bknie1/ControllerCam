@@ -18,7 +18,7 @@ ns.ChatLinks = CL
 ns.RegisterSetting({
     key = "chatLinks", kind = "boolean", default = true, command = "chatlinks", section = "Quests, chat and map",
     label = "Clickable web links",
-    tip = "web addresses in chat become links: click one to get it in a small box, ready to copy (Ctrl+C). It rewrites the game's chat lines: if the game warns about addon errors in a battleground or instance, switch it off",
+    tip = "web addresses in chat become links: click one to see it in a small box, ready to copy (Ctrl+C). This changes the game's chat lines, so if you get warnings about addon errors in a battleground or instance, turn it off",
 })
 
 CL.PREFIX = "addon:" .. ADDON .. ":url:"       -- what a link of ours carries, before the address

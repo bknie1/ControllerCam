@@ -16,7 +16,7 @@ ns.Inventory = I
 ns.RegisterSetting({
     key = "invTotals", kind = "boolean", default = true, command = "invtotals", section = "Bags, bank and vendor",
     label = "Item counts in tooltips",
-    tip = "an item's tooltip says how many you have in your bags and bank, and how many your other characters hold",
+    tip = "in an item's tooltip, how many you have in your bags and bank, and how many your other characters have",
 })
 
 -- What each character holds: [name-realm] = { class, money, bags = { [itemID] = n }, bank = { ... }, seen,
@@ -614,12 +614,12 @@ end, "/cchud gold", "list the gold on each of your characters, and the total")
 ns.RegisterSetting({
     key = "padSort", kind = "boolean", default = true, command = "padsort", section = "Bags, bank and vendor",
     label = "R3 sorts while your bags are open",
-    tip = "while your bags or the bank are open, the right stick button sorts them (it does its usual job otherwise)",
+    tip = "while your bags or the bank are open, press the right stick button to sort them (otherwise it works as usual)",
 })
 ns.RegisterSetting({
     key = "padMove", kind = "boolean", default = true, command = "padmove", section = "Bags, bank and vendor",
     label = "R3 moves the item you point at (bank, vendor, trade, mailbox)",
-    tip = "while one of those is open, the right stick button moves the item you point at: into or out of the bank, sold, into the trade, or onto the letter. Pointing at nothing, it sorts",
+    tip = "while one of those is open, press the right stick button to move the item you point at: into or out of the bank, to the vendor, into the trade, or onto the letter. With nothing under the cursor, it sorts your bags",
 })
 I.KEY = "PADRSTICK"
 I.HOLD = 0.45                                   -- R3 held this long, then let go: the item's actions
@@ -655,7 +655,7 @@ function I:Keys()
     elseif sort then SetOverrideBinding(owner, true, I.KEY, "CCHUD_SORT") end
     if hold and not ns.db.actionsTold then            -- (said once: nothing on screen tells of a hold)
         ns.db.actionsTold = true
-        ns.Say(L["Hold R3 on an item to try it on, mark it, see its details or destroy it: the game's own bags have no button for these."])
+        ns.Say(L["Hold R3 on an item to try it on, mark it, see its details or destroy it. The game's bags have no buttons for these."])
     end
 end
 

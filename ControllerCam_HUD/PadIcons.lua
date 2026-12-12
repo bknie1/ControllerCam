@@ -48,7 +48,7 @@ end)
 function I.Name(choice)
     if choice == "auto" then return L["Auto"] end
     if choice == "generic" then return L["Generic"] end
-    if choice == "game" then return L["the game's own"] end
+    if choice == "game" then return L["game default"] end
     return I.LABEL[choice] or tostring(choice)
 end
 
@@ -340,11 +340,11 @@ function I:Use(choice)
     self.tried = {}
     local did = self:Sync()
     if did == nil then
-        ns.Say(L["Button icons: %s."]:format(I.Name(choice)) .. " " .. L["No controller is in use right now, or the game has no icon styles: it is set when one is."])
+        ns.Say(L["Button icons: %s."]:format(I.Name(choice)) .. " " .. L["No controller is in use right now, or the game has no icon styles. The icons are set once a controller is in use."])
     elseif did == "refused" then
-        ns.Say(L["The game did not take the button icons."])
+        ns.Say(L["The button icons could not be set."])
     elseif choice == "auto" and not self.found then
-        ns.Say(L["Button icons: %s."]:format(I.Name(choice)) .. " " .. L["The controller does not say what it is: the icons stay as the game has them."])
+        ns.Say(L["Button icons: %s."]:format(I.Name(choice)) .. " " .. L["The controller's type is unknown, so the icons are unchanged."])
     elseif choice == "auto" then
         ns.Say(L["Button icons: %s."]:format(I.Name(choice) .. " (" .. I.Name(self.found) .. ")"))
     else
@@ -417,6 +417,6 @@ ns.RegisterCommand("padicons", function(arg)
     if not I:Use(arg) then
         ns.Say(L["usage:"] .. " /cchud padicons auto | xbox | playstation | switch | steam | generic | game")
     end
-end, "/cchud padicons <kind>", "the icons the game shows for your controller's buttons: auto (by the controller in use), xbox, playstation, switch, steam, generic (numbers), or game to leave them as the game has them")
+end, "/cchud padicons <kind>", "the icons for your controller's buttons: auto (by the controller in use), xbox, playstation, switch, steam, generic (numbers), or game to keep the game's icons")
 
 ns.RegisterModule("padicons", I)

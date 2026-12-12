@@ -8,31 +8,31 @@ local onoff = ns.OnOff
 
 local HELP = {
     { "/cchud",                       "show status" },
-    { "/cchud on | off",              "turn the HUD on or off (off brings the game's own frames back)" },
+    { "/cchud on | off",              "turn the HUD on or off (off: the game's frames return)" },
     { "/cchud always on | off",       "also use the HUD in the mouse & keyboard UI" },
-    { "/cchud player | target | pet | focus on | off", "use our frame for it, or the game's own" },
+    { "/cchud player | target | pet | focus on | off", "use our frame for it, or the game's" },
     { "/cchud vertical on | off",     "slim upright health and power bars beside your character" },
-    { "/cchud tot on | off",          "target of target (the game's own option, also in its menus)" },
-    { "/cchud cooldowns on | off",    "the game's Cooldown Manager (the game's own option)" },
-    { "/cchud resource on | off",     "your health and power under your character (the game's own option)" },
-    { "/cchud auratooltip on | off",  "the tooltip that pops up when a buff starts (the game's own option)" },
-    { "/cchud blizzard on | off",     "keep the game's own player and target frames visible (on) or put them aside (off)" },
+    { "/cchud tot on | off",          "target of target (the game's option, also in its menus)" },
+    { "/cchud cooldowns on | off",    "the game's Cooldown Manager (the game's option)" },
+    { "/cchud resource on | off",     "your health and power under your character (the game's option)" },
+    { "/cchud auratooltip on | off",  "the tooltip that pops up when a buff starts (the game's option)" },
+    { "/cchud blizzard on | off",     "keep the game's player and target frames visible (on) or hide them (off)" },
     { "/cchud chat on | off",         "move the chat window to the top left while the HUD runs" },
     { "/cchud classcolor on | off",   "colour your bar, and other players' bars, by class" },
-    { "/cchud vendor on | off",       "the vendor's Sell junk button asks what to sell; quick move at vendor and bank" },
+    { "/cchud vendor on | off",       "press Sell junk at a vendor to choose what to sell; quick move at vendor and bank" },
     { "/cchud sell",                  "at a vendor: choose what to sell (also: sell junk, sell recommended, sell white | green | blue)" },
-    { "/cchud autosell on | off",     "sell junk by your rules as soon as a vendor opens" },
+    { "/cchud autosell on | off",     "sell junk by your rules when you open a vendor" },
     { "/cchud sellgear on | off",     "count white weapons and armor as junk" },
     { "/cchud junk | keep | bank <item>", "mark an item: always sold, never sold, or for the bank (shift-click it into the chat line)" },
-    { "/cchud deposit",               "at the bank: deposit what the bank already holds, and every item marked for it" },
+    { "/cchud deposit",               "at the bank: deposit the items you already keep there, and every item marked for the bank" },
     { "/cchud withdraw",              "at the bank: take out what you already carry some of" },
-    { "/cchud autodeposit on | off",  "deposit as soon as the bank opens" },
-    { "/cchud reagents on | off",     "the bank takes reagents by itself (the game's own option)" },
+    { "/cchud autodeposit on | off",  "deposit as soon as you open the bank" },
+    { "/cchud reagents on | off",     "reagents go to the bank automatically (the game's option)" },
     { "/cchud shade on | off",        "a soft dark band behind the target's text, to keep it readable" },
     { "/cchud text <80-250>",         "text size, in percent (150 reads well on a TV)" },
     { "/cchud idle <0-100>",          "how visible the player bar stays when nothing is happening (0 hides it)" },
     { "/cchud scale <50-200>",        "size of the frames, in percent" },
-    { "/cchud unlock | lock",         "drag the frames to where you want them (the game's Edit Mode does this too)" },
+    { "/cchud unlock | lock",         "drag the frames to where you want them (you can also do this in the game's Edit Mode)" },
     { "/cchud reset",                 "put the frames back where they started" },
     { "/cchud demo",                  "play a short made-up fight, to see how the frames react (again to stop)" },
     { "/cchud check",                 "compare what is on screen with the settings (check all lists every row)" },
@@ -44,7 +44,7 @@ local function Status()
     local db = ns.db
     say(L["%s  |  Gamepad UI: %s  |  running: %s"]:format(onoff(db.enabled), onoff(ns.IsGamepadUI()),
         onoff(ns.ShouldRun())))
-    say(L["player %s, target %s, pet %s, focus %s  |  game frames put aside: %s  |  chat moved: %s"]:format(
+    say(L["player %s, target %s, pet %s, focus %s  |  game frames hidden: %s  |  chat moved: %s"]:format(
         onoff(db.units.player), onoff(db.units.target), onoff(db.units.pet), onoff(db.units.focus),
         onoff(db.hideBlizzard), onoff(db.chat)))
     say(L["native options: target of target %s, Cooldown Manager %s, personal resource %s"]:format(
@@ -87,7 +87,7 @@ SlashCmdList["CCHUD"] = function(msg)
         Help()
     elseif cmd == "on" or cmd == "off" then
         db.enabled, db.asked = (cmd == "on"), true
-        say(db.enabled and L["enabled"] or L["disabled: the game's own frames are back"])
+        say(db.enabled and L["enabled"] or L["disabled: the game's frames are back"])
         Applied()
     elseif cmd == "always" then
         db.always = Toggle(arg, db.always)
@@ -99,7 +99,7 @@ SlashCmdList["CCHUD"] = function(msg)
         Applied()
     elseif cmd == "blizzard" then
         db.hideBlizzard = not Toggle(arg, not db.hideBlizzard)
-        say(L["game frames put aside: %s"]:format(onoff(db.hideBlizzard)))
+        say(L["game frames hidden: %s"]:format(onoff(db.hideBlizzard)))
         Applied()
     elseif cmd == "chat" then
         db.chat = Toggle(arg, db.chat)
@@ -115,9 +115,9 @@ SlashCmdList["CCHUD"] = function(msg)
         if current == nil then say(L["This client does not have that option."]); return end
         local want = Toggle(arg, current)
         if ns.SetNative(cmd, want) then
-            say(L["%s: %s (the game's own option)"]:format(cmd, onoff(want)))
+            say(L["%s: %s (the game's option)"]:format(cmd, onoff(want)))
         else
-            say(L["The game did not accept that right now."])
+            say(L["That could not be changed right now."])
         end
         Applied()
     elseif cmd == "vendor" then
@@ -153,7 +153,7 @@ SlashCmdList["CCHUD"] = function(msg)
         ns.Vendor:Withdraw()
     elseif cmd == "autodeposit" then
         db.sell.deposit = Toggle(arg, db.sell.deposit)
-        say(L["deposit marked items when the bank opens: %s"]:format(onoff(db.sell.deposit)))
+        say(L["deposit marked items when you open the bank: %s"]:format(onoff(db.sell.deposit)))
     elseif cmd == "junk" or cmd == "keep" or cmd == "bank" then
         local id = tonumber((msg or ""):match("item:(%d+)")) or tonumber(arg)
         if not id then say(L["usage: /cchud junk <item> (shift-click the item into the chat line)"]); return end
@@ -244,4 +244,4 @@ ns.RegisterCommand("errors", function(arg)
     if #log == 0 then ns.Say(L["No errors recorded."]); return end
     for i = math.min(#log, 10), 1, -1 do print(("  %s  %s"):format(log[i].when, log[i].text)) end
     ns.Say(L["%d errors recorded (newest last). /cchud errors clear empties the list."]:format(#log))
-end, "/cchud errors [clear]", "the last errors the HUD met, also after a reload (to report them)")
+end, "/cchud errors [clear]", "the last errors in the HUD, kept after a reload too (to report them)")

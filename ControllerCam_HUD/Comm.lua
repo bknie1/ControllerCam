@@ -606,7 +606,7 @@ end
 ns.RegisterSetting({
     key = "comm", kind = "boolean", default = true, command = "commsend", section = "Quests, chat and map",
     label = "Talk to other players' HUDs",
-    tip = "your HUD and theirs pass quiet messages for games and quest news (never seen in chat); off, nothing is sent or read",
+    tip = "your HUD and other players' HUDs exchange hidden messages for games and quest news (never seen in chat). Off: nothing is sent or read",
 })
 
 ---------------------------------------------------------------------------
@@ -672,7 +672,7 @@ function M.Ping(name, alone)
         M.peers[M.Short(name) or name] = M.peers[M.Short(name) or name] or { games = {}, version = "?", seen = Now() }
         if M.Send("ping", stamp, "WHISPER", name) then sent[#sent + 1] = "WHISPER " .. name end
     end
-    ns.Say(L["Asked the HUDs that can hear you to answer: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
+    ns.Say(L["Asked the HUDs in reach to reply: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
     return sent
 end
 
@@ -684,4 +684,4 @@ ns.RegisterCommand("comm", function(arg, msg)
         return
     end
     for _, line in ipairs(M.Describe()) do print("  " .. line) end
-end, "/cchud comm [ping <name>]", "the quiet messages between HUDs: what was sent and heard, and a test with another player")
+end, "/cchud comm [ping <name>]", "the hidden messages between HUDs: what was sent and received, and a test with another player")

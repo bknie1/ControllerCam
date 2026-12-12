@@ -95,25 +95,25 @@ end
 ns.RegisterSetting({
     key = "nameplates", kind = "boolean", default = true, command = "nameplates", section = "Nameplates",
     label = "Nameplates",
-    tip = "our look on the game's nameplates (its nameplate options still apply)",
+    tip = "our look on nameplates (your nameplate options still apply)",
 })
 
 ns.RegisterSetting({
     key = "group", kind = "boolean", default = true, command = "group", section = "Frames",
     label = "Party and raid frames",
-    tip = "draw our look over the game's party and raid frames (their targeting and options keep working)",
+    tip = "our look over the party and raid frames (you can still target from them, and their options still apply)",
 })
 
 ns.RegisterSetting({
     key = "numbers", kind = "boolean", default = true, command = "numbers", section = "Frames",
     label = "Stylized numbers on you",
-    tip = "the damage and healing you take pop like your own hits, instead of the game's scrolling text (follows the game's option for combat text on you)",
+    tip = "the damage and healing you take pop up like your own hits, in place of the scrolling combat text (only while combat text on you is turned on in the game's options)",
 })
 
 ns.RegisterSetting({
     key = "readyAlerts", kind = "boolean", default = true, command = "ready", section = "Frames",
     label = "Abilities ready",
-    tip = "when an ability only a moment allows becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or the game lights one up on your bar, it calls out in red at the top of your cooldown callouts and stays there while it can be used",
+    tip = "when an ability you can only use for a moment becomes usable (Mongoose Bite, Overpower, Revenge, Riposte, Counterattack) or lights up on your bar, it appears in red at the top of your cooldown callouts and stays there while you can use it",
 })
 
 ns.RegisterSetting({
@@ -125,19 +125,19 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "soonBuffs", kind = "boolean", default = true, command = "buffcallout", section = "Frames",
     label = "Buffs wearing off",
-    tip = "a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) calls out with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early",
+    tip = "a buff you cast on yourself (a Seal, Holy Shield, a shout or shield) appears with your cooldowns as it runs out, and in red the moment it is gone, also when it is used up early",
 })
 
 ns.RegisterSetting({
     key = "stackFull", kind = "boolean", default = true, command = "stacks", section = "Frames",
     label = "Stacks at full",
-    tip = "when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it calls out in gold at the top of your cooldown callouts, and in a fight stays there until you spend it",
+    tip = "when a buff of yours that builds in stacks is full (a paladin's Echo of Command at three, a shaman's Maelstrom Weapon at five), it appears in gold at the top of your cooldown callouts, and in a fight stays there until you spend it",
 })
 
 ns.RegisterSetting({
     key = "trackBuffs", kind = "boolean", default = true, command = "trackbuffs", section = "Frames",
     label = "Buffs kept in sight",
-    tip = "a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) calls out in gold at the top of your cooldown callouts while it is up, and in a fight stays there until it is spent or fades. Each class starts with a few, and you can add your own",
+    tip = "a buff of yours worth acting on (a druid's Clearcasting, a mage's Hot Streak) appears in gold at the top of your cooldown callouts while it is up, and in a fight stays there until you spend it or it fades. Each class starts with a few, and you can add your own",
 })
 
 ns.RegisterSetting({
@@ -155,7 +155,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "bagWindow", kind = "boolean", default = false, command = "bagwindow", section = "Bags, bank and vendor",
     label = "Our own bag window (experimental)",
-    tip = "your bags in a window of the HUD's own, in place of the game's: every item together, the empty slots gathered at the end, your bags in a row of their own, and quick filters along the top (LB and RB). The bank too, while it is open. Off, as it starts: the game's own bags and bank, with our quick sort (R3), quick deposit and withdraw, and the item tooltips' extra lines",
+    tip = "your bags in our own window in place of the game's bags: every item together, the empty slots at the end, your bags in a row, and quick filters along the top (LB and RB). The bank too, while it is open. Off by default: you get the game's bags and bank, with our quick sort (R3), quick deposit and withdraw, and the extra tooltip lines",
 })
 
 ns.RegisterSetting({
@@ -167,13 +167,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "skillPlan", kind = "boolean", default = true, command = "levelhelp", section = "Bags, bank and vendor",
     label = "The Mentor: a levelling plan beside the profession window",
-    tip = "while a profession's window is open, a panel beside it says which recipes to make and how many to reach the cap, and what that takes, down to the ore and herbs; an estimate from the recipes' colours",
+    tip = "while a profession's window is open, a panel beside it lists which recipes to make and how many to reach the cap, and what that takes, down to the ore and herbs; an estimate from the recipes' colours",
 })
 
 ns.RegisterSetting({
     key = "skillBank", kind = "boolean", default = true, command = "skillbank", section = "Bags, bank and vendor",
     label = "Profession window: how many you could make with your bank",
-    tip = "beside the game's count of a recipe you can make from your bags, a second count in blue includes the reagents in your bank. It shows only when that makes more",
+    tip = "beside the game's count of a recipe you can make from your bags, a second count in blue includes the reagents in your bank. You see it only when it is higher",
     onChange = function()
         ns.Apply()
         local BK = ns.Levelling and ns.Levelling.Bank
@@ -190,7 +190,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "transmogSets", kind = "boolean", default = true, command = "transmogsets", section = "Items and auction house",
     label = "Sets tab at the transmogrifier",
-    tip = "a Sets tab in the Transmogrify window: gear from your collection that shares a name (Green Iron Helm, Green Iron Gauntlets...) and the game's own sets, put on your outfit in one press, with Undo; nothing is kept or paid until you press Apply",
+    tip = "a Sets tab in the Transmogrify window: gear from your collection that shares a name (Green Iron Helm, Green Iron Gauntlets...) and the game's sets. Put a set on your outfit in one press, with Undo; nothing is saved or paid for until you press Apply",
 })
 
 ns.RegisterSetting({
@@ -202,13 +202,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "compass", kind = "boolean", default = true, command = "compass", section = "Quests",
     label = "Quest compass",
-    tip = "a compass along the top of the screen: the way you face, and your quests where they lie, each with how far it is. The quest the game points you to stands out",
+    tip = "a compass along the top of the screen: the way you face, and your quests where they lie, each with how far it is. The quest the game points you to is highlighted",
 })
 
 ns.RegisterSetting({
     key = "fishMode", kind = "boolean", default = true, command = "fishmode", section = "Fishing",
     label = "One-button fishing",
-    tip = "with a fishing pole in your hands: your interact button to cast your line whenever there is nothing to interact with, and again to hook the fish when the float bobs; the catch is taken for you. B to put the pole away and take your weapons back",
+    tip = "with a fishing pole in your hands, press your interact button to cast your line when there is nothing to interact with, and again to hook the fish when the float bobs. The catch goes into your bags. Press B to put the pole away and take your weapons back",
 })
 
 ns.RegisterSetting({
@@ -220,7 +220,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "fieldGuide", kind = "boolean", default = true, command = "fieldguide", section = "Fishing",
     label = "Field Guide",
-    tip = "a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. Its Money page picks what is worth your time: what to sell of what you hold, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
+    tip = "a journal of everything you learn by playing: the creatures you fight (the more you defeat, the more you learn of their kind), the places you walk, every fish, herb, ore, hide and cloth, and any other item you loot or carry, with where you got it, what it goes into, who sells it and what it pays. Shared by your characters. The Money page lists what is worth your time: what to sell of what you have, what to gather with your skills, what to make with your recipes, each with its reasons (/cchud guide opens it)",
 })
 
 ns.RegisterSetting({
@@ -232,13 +232,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "narrative", kind = "boolean", default = true, command = "narrative", section = "General",
     label = "Narrative: characters in the windows",
-    tip = "every window the HUD improves has someone who helps you, with their portrait and a short line on what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession; off: the windows are plain and quiet",
+    tip = "each window the HUD adds to has a character who helps you, with a portrait and a short line about what is in front of you and why: you over your bags and at the water, the vendor, the banker, the Postmaster, the flight master, the Broker at the auction house and The Mentor at your profession. Off: the windows have no characters",
 })
 
 ns.RegisterSetting({
     key = "stories", kind = "boolean", default = true, command = "stories", section = "General",
     label = "Stories your character recalls",
-    tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told comes back to them across the screen and leaves a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing is repeated until the rest has been told. A fight puts a story away and it picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. It needs the narrative switched on. Hold right on the d-pad to skip one",
+    tip = "your character is an everyday adventurer of their people and has heard things: on a flight, by a camp fire, on a long ride or while the line is out, a story they were told appears across the screen and ends with a question. They also have far more to say out loud, and thoughts about each place as one of their people would see it. Nothing repeats until the rest has been told. A story pauses during a fight and picks up after; /cchud story pauses it or tells one now, /cchud storylater puts stories off for half an hour. Written in English only for now. Needs Narrative turned on. Hold right on the d-pad to skip one",
 })
 
 -- How long what is said and thought stays on screen (the stage, the commentary's card), as a share of
@@ -246,7 +246,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "readingTime", kind = "number", default = 1, min = 0.5, max = 2, percent = true, command = "readingtime",
     section = "General", label = "Reading time",
-    tip = "how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line that comes up unlooked-for. More if lines go before you have read them, less if you read quickly",
+    tip = "how long what your character says and thinks and the stories stay on screen, in percent: 100 is an unhurried pace, with a few seconds more for a line you did not expect. Raise it if lines fade before you finish reading, lower it if you read quickly",
     onChange = function() end,                           -- (read as each line comes up: nothing to redo)
 })
 function ns.ReadingTime()
@@ -258,7 +258,7 @@ end
 ns.RegisterSetting({
     key = "storyClear", kind = "boolean", default = true, command = "storyclear", section = "General",
     label = "Clear the screen for stories",
-    tip = "while a story is told, out of a fight, the quest list, your party's frames and your own fade away so the story has the width of the screen. All of it comes back at once when the story ends or a fight begins. Your target, a cast and the bars stay",
+    tip = "while a story is told outside a fight, the quest list, your party's frames and your own fade out to give the story the full width of the screen. They all come back when the story ends or a fight begins. Your target, cast bars and action bars stay",
     onChange = function() if ns.Stage and ns.Stage.Unfade then ns.Stage.Unfade() end end,
 })
 
@@ -273,7 +273,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "campScene", kind = "boolean", default = true, command = "campscene", section = "Effects",
     label = "Campfire scene",
-    tip = "sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and the camp's buffs close it, by class. Any move or button ends it",
+    tip = "sit still at a camp for a few seconds and the screen turns to film for a minute: the camera circles you, your big moments since the last camp are told (bosses, levels, professions, new mounts), and it ends with the camp's buffs for your class. Move or press any button to end it",
 })
 
 ns.RegisterSetting({
@@ -285,13 +285,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightScene", kind = "boolean", default = true, command = "flightscene", section = "Effects",
     label = "Cinematic flights",
-    tip = "on a flight master's flight the screen turns to film: black bars, the HUD faded back, the camera drawn out wide and swinging slowly round you and your mount, with the flight bar in the top bar. The flight game, a window or a button steps out of it, and it bows out as you come in to land",
+    tip = "on a flight master's flight the screen turns to film: black bars, the HUD faded back, the camera drawn out wide and swinging slowly round you and your mount, with the flight bar in the top bar. Opening the flight game or a window, or pressing a button, ends it, and it also ends as you come in to land",
 })
 
 ns.RegisterSetting({
     key = "flightGame", kind = "boolean", default = true, command = "flightgame", section = "Quests, chat and map",
     label = "Flights: a game on the way",
-    tip = "on a flight a small game is offered under the flight bar, and one button starts it (only that button is taken until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way, grounding them for flight gold. The same button again is high altitude: the game is put away and the buttons are the game's again. Never in a fight, gone on landing",
+    tip = "on a flight a small game is offered under the flight bar; press one button to start it (only that button is bound until you do): flap your mount over the treetops and past the zeppelins, and net the riders coming the other way to ground them for flight gold. Press the same button again to climb to high altitude, which puts the game away and gives your buttons back. Never in a fight; it ends when you land",
 })
 
 ns.RegisterSetting({
@@ -309,37 +309,37 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "flightGameSound", kind = "boolean", default = true, command = "flightgamesound",
     section = "Quests, chat and map", label = "Flight game: sounds",
-    tip = "the game's own sounds in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play as sound effects, at the game's own volume for those",
+    tip = "sounds from the game in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play at your Sound Effects volume",
 })
 
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
-    tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party's table sealed numbers shuffle the cards, and every HUD checks them when the game ends",
+    tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party table the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({
     key = "cardSound", kind = "boolean", default = true, command = "cardsound", section = "Quests, chat and map",
     label = "Card games: sounds",
-    tip = "the game's own sounds at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party's table, a chime when you win and a dull note when you lose. They play as sound effects, at the game's own volume for those",
+    tip = "sounds from the game at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party table, a chime when you win and a dull note when you lose. They play at your Sound Effects volume",
 })
 
 ns.RegisterSetting({
     key = "dungeonMaps", kind = "boolean", default = true, command = "dungeonmaps", section = "Quests, chat and map",
     label = "Dungeon maps",
-    tip = "the world map's path along its top gets one more step, Dungeons: on a zone it lists that zone's dungeons, on a continent its zones with theirs, and each shows its map. Inside a dungeon the game has no map for, the world map shows the dungeon's map as you open it, at the floor you were on there last. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com), the classic ones are the game's own",
+    tip = "adds a Dungeons step to the path along the top of the world map: on a zone it lists the zone's dungeons, on a continent its zones and their dungeons; pick one to see its map. In a dungeon that has no map in the game, opening the world map shows our map of it, on the floor you were last on. The dungeons new in WoW: Forever are drawn by Santiago Reyes (sreyesmaps.com); the classic ones are the game's maps",
 })
 
 ns.RegisterSetting({
     key = "dungeonMapIcons", kind = "boolean", default = false, command = "dungeonicons", section = "Quests, chat and map",
     label = "Dungeon entrances",
-    tip = "an icon on the zone map at each dungeon's way in; clicking it shows the dungeon's map. A way in is known once you have walked in there yourself (on any of your characters), or when the game itself says where it is",
+    tip = "an icon on the zone map at each dungeon entrance; click it to see the dungeon's map. An entrance is marked once you have walked in there yourself (on any of your characters), or when the game gives its location",
 })
 
 ns.RegisterSetting({
     key = "questTalk", kind = "boolean", default = false, command = "questtalk", section = "Quests, chat and map",
     label = "Quest talk (experimental)",
-    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, the one you are on lit. Words too long for the screen scroll with the right stick or the mouse wheel. The game's own window keeps working unseen under it, so the controller does what it always does there. With Spoken installed its voice leads the words, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to keep its own words off the screen",
+    tip = "talking to an NPC becomes a scene: you and your party on the left, the NPC on the right, and between you all their words at once, what the quest asks, its rewards and your answers, with the one you are on lit. Scroll long text with the right stick or the mouse wheel. The game's quest window still works, hidden underneath, so the controller works there as it always does. With Spoken installed, the voice plays before the text, and you can answer while it speaks; hold right on the d-pad to skip it. Set Spoken to Voice only to hide Spoken's own text",
 })
 
 -- Each switch knows its module (Options gives it the line on memory, and greys it while the module's folder is
@@ -427,9 +427,9 @@ end
 function MO.Why(m)
     local def = SwitchOf(m)
     local label = def and L[def.label] or m.addon
-    if m.state == "missing" then return L["%s is not installed: the folder %s is not in your AddOns folder."]:format(label, m.addon) end
-    if m.state == "disabled" then return L["%s is turned off in the game's AddOns list: tick %s there to use it."]:format(label, m.addon) end
-    if m.state == "refused" then return L["%s could not be loaded: the game refused it (%s)."]:format(label, m.addon) end
+    if m.state == "missing" then return L["%s is not installed. The folder %s is missing from your AddOns folder."]:format(label, m.addon) end
+    if m.state == "disabled" then return L["%s is turned off in the AddOns list. Tick %s there to use it."]:format(label, m.addon) end
+    if m.state == "refused" then return L["%s could not be loaded (%s)."]:format(label, m.addon) end
     if InCombatLockdown and InCombatLockdown() and MO.Wanted(m) then return L["Changes are applied when combat ends."] end
     return L["%s is off: /cchud %s on"]:format(label, def and def.command or "")
 end
