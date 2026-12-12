@@ -1369,6 +1369,9 @@ Amount
 Up and down: %d more or less; left and right: %d
 How many NPC players
 open or close the poker table: Texas Hold'em for chips (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press
+The Horde paid %d of your debt to the house.
+The Alliance paid %d of your debt to the house.
+Your friends paid %d of your debt to the house.
 Lucky Hand
 Hold 2000 chips at the table.
 Broke the House
@@ -1385,24 +1388,35 @@ Achievement: %s. %s
 Hit
 Stand
 Double: %d more
+Split: %d more
 A new match
 Deal: bet %d
 Hide the count
 Show the count
-Blackjack! You win %d.
-You win %d.
 The house busts. You win %d.
+You win %d.
+You lose %d.
+Even: your bets come back.
+Blackjack of one faction! You win %d and the Lucky Coin.
+Blackjack! You win %d.
+Blackjack of one faction pays 2 to 1! You win %d.
+Kodo's Charge! Five cards: you win %d.
 A push: your bet comes back.
 Over 21: you lose %d.
 The house has blackjack. You lose %d.
 The house wins. You lose %d.
 The house could not pay it all.
+The Lucky Coin took a card back.
+Kodo's Charge
+You: %d
+Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a blackjack of one faction earns it, and it takes back your next bust.
 You broke the house! The match is yours.
 The house is broke, but %s holds more chips than you: the match is theirs.
 You are out of chips: the house wins the match.
 hit
 stand
 double
+split
 A fresh shoe: the count starts again at 0.
 The count: %+d, per deck %+.1f, %d cards left.
 The book says: %s.
@@ -1416,24 +1430,39 @@ Loses
 Bust
 Blackjack: the count and the book
 at the Blackjack table, the card count (what has been dealt from the shoe tells what is left) with what it means for your bet, and what the book says on your turn
+%s opened a Blackjack table for your party. Open Blackjack (/cchud blackjack) to sit down.
+Your turn at the Blackjack table.
+The cards of shoe %d do not match the table's sealed numbers: the dealer's HUD changed them.
+Sitting down…
+%s plays their hand.
+You are out of chips: you watch the rest of this match.
+Your bet is down. Waiting for the others.
+Set your bet with the d-pad, then A puts it down.
+You sat this hand out.
 Blackjack
 A goblin of the Steamwheedle Cartel deals, and plays to beat you. Break the house's bank to win the match; blackjack pays 3 to 2.
 Out
 The house: %d
 The house: %d showing
 The house
-You: %d
 The house's bank: %d
 Set your bet with the d-pad, then A deals.
 The others play their hands.
 The house draws until it beats the best hand standing, or busts.
+%d chips, and the Lucky Coin
+Debt: %d
 Your bet: %d
+The Lucky Coin!
 You broke the house!
 %s wins the match
 The house wins the match
 You lose %d
 A push
-open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept
+open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept
+Bid %s
+%s's table
+Your bid
+How many
 Strike
 Guard
 Wolf Pack
@@ -1761,7 +1790,6 @@ The match ends even.
 %s wins: %s gave up.
 %s wins the match.
 Practice
-%s's table
 match %d, turn %d
 Deck: %d attack, %d block, %d ability.
 %d of %d cards in collection. Drafting %d of %d:
@@ -1779,7 +1807,6 @@ In draft
 Embers %d
 Continue
 Pick a card
-open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
 N
@@ -2123,9 +2150,17 @@ The goblins' bomb hits! A quarter of its strength is gone
 Naxxramas
 Down its trench: the left stick takes you side to side, %s nets the Scourge's bats, keep clear of the plague
 Through Naxxramas! +%d
+Bombing run
+%s drops a bomb where the mark ahead shows, %s lights a flare to draw their plague off you
+Camp bombed: %d of %d wrecked, +%d
+Your best bombing run: %d gold from the camp
+No bombs left
+No flares left
+Flare! Their plague goes after it
 The goblins' balloon! Keep their nets off it, and it bombs the raider to come
 A tailwind above, still air below: take one to set the sky's pace, or neither
 A way into Naxxramas! Fly into it to run its trench
+Goblin bombs! Fly into the crate for a bombing run over the Scourge's camp
 You came through the ambush: +%d
 Their gunship: %d nets bring it down, and it throws back
 Seen safely across: +%d
@@ -2154,6 +2189,7 @@ Shield
 You %d, their champion %d
 Sky %d%%
 Naxxramas, %d s left
+Bombing run: %d bombs, %d flares
 %d flight gold
 Shot down in round %d with %d flight gold
 %s fly round %d again, upgrades kept
@@ -2161,6 +2197,9 @@ Left stick: side to side
 %s net
 %s high altitude
 %s flap
+%s bomb
+%s flare
+Wrecked %d, %d gold
 %s: a game on the way
 your best: rounds cleared %d, %d gold
 %d flight gold to spend on upgrades
@@ -2364,7 +2403,8 @@ nearby
 Not played yet
 Won %d, lost %d
 Against NPC players, or your party
-Chips %d, hands won %d of %d
+Chips %d, debt to the house %d
+Chips %d, no debt to the house
 Your best: %d rounds
 Records on the board: %d
 No records yet
@@ -2378,12 +2418,15 @@ Creature cards earned: %d.
 %s against %s, %d turns
 the Target Dummy
 Texas Hold'em for chips, never gold: against 1 to 4 NPC players, or at your party's table.
-Chips %d (the most you held: %d). Hands won %d of %d.
+Chips %d (the most you held: %d). Debt to the house: %d.
+Your faction pays the debt off while you stay away from the table: all of it in a month.
+Chips %d (the most you held: %d). No debt to the house.
 Matches won: %d of %d.
-Against the goblin house, for chips, never gold: break its bank to win the match.
+Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table.
 Achievements: %d of %d
 No runs yet. The flight game plays on a flight.
 Yours: %d rounds, %s
+Your best bombing run: %d gold, %d of %d wrecked.
 %s: %d rounds, %s
 No records yet. Your guildmates' best catches show here as they come in.
 %s: %s, %.1f lb
@@ -2400,7 +2443,10 @@ No favourite games picked.
 Tinderbox: won %d, lost %d.
 Creature cards: %d.
 Blackjack: the most chips held %d, hands won %d of %d.
+Blackjack: the most chips held %d, debt to the house %d.
+Blackjack: the most chips held %d, no debt to the house.
 Flight game: best run %d rounds.
+Flight game: best bombing run %d gold.
 No high scores yet.
 Your other characters: %s.
 Their other characters, as they say: %s.
@@ -3115,7 +3161,6 @@ Put: %s
 %d shares at %s, %d bells left
 no data
 Confirm: %s
-How many
 Kind of trade
 Trading %s: choose the kind of trade and how many, then confirm.
 Houses
@@ -3191,7 +3236,6 @@ your bid
 Buyout in all
 Highest bid
 Cheapest other seller
-Your bid
 Highest bidder
 someone else
 It sold. The money comes to your mailbox, less the house's cut; nothing to do here.
@@ -3228,7 +3272,6 @@ Suggested: %s (%s).
 See its auctions
 Buy %d for %s
 Buy out for %s
-Bid %s
 Remove favourite
 Add favourite
 %s: no longer marked for the auction house

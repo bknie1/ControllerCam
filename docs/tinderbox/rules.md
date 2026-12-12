@@ -13,7 +13,7 @@ The rules below are the ones the code plays (`ControllerCam_HUD_Cards/Duel.lua`)
 | Stronghold | 40 each |
 | Energy | 3 a turn. The first turn of the match: 2 for the player who goes first, 4 for the other on theirs (going first then wins about half the time) |
 | Hand | 5 to start, drawn back up to 5 each turn (the second player draws to 6 on their first turn) |
-| Deck | your core of 10, plus what you take in the draft (up to 5) |
+| Deck | your core of 10 to 20, plus what you take in the draft (up to 5) |
 | Turn time | 45 seconds, practice too. Out of time, the turn ends; twice running, the match is given up |
 | Match length | 40 turns; then the higher Stronghold wins, equal is even |
 | Lasting cards | 3 in play at most, plus one Seal and one Aura |
@@ -132,19 +132,21 @@ Any other card in between breaks the chain.
 
 ## Your deck
 
-Your **core** is 10 cards: Strikes, Guards and your class's cards. You start with four Strikes, four Guards and
+Your **core** is 10 to 20 cards: Strikes, Guards and your class's cards. You start with four Strikes, four Guards and
 your class's two. A good first shape is **4 attack / 4 block / 2 ability**. An aggressive deck might go 5/3/2, and
 a deck that sets up big plays might go 2/5/3. The deck tab shows your current shape.
 
-- Putting a class card in takes the place of a Strike or a Guard, whichever you have more of. Taking one out puts
-  one back.
+- A class card goes in as an extra card until the core holds 20; at 20 it takes the place of a Strike or a Guard,
+  whichever you have more of. Taking one out leaves the core as it is while it holds more than 10; at 10 it puts a
+  Strike or a Guard back.
 - Copies by rarity: up to **4** of a common card (cost 0-2), **2** of a rare card (cost 3 and up), **1** of a
   once-a-match card. A Rogue might run Sinister Strike x4 and Ambush x2.
 - On top of the core: the cards you take in the draft.
 
 ## The draft
 
-Each player brings up to 5 creature cards they earned (defeating creatures, as the Field Guide counts them). Both
+Each player brings 5 creature cards (earned by defeating creatures, as the Field Guide counts them). A player who
+has chosen fewer than 5 gets random creature cards for the rest, for that match only. Both
 players pick from the pool in snake order (A, B, B, A, A, ...), the player who goes second picks first. Every card
 goes home with its owner after the match.
 

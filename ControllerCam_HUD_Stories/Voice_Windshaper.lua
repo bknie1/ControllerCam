@@ -16,7 +16,7 @@ S.Voice("Windshaper", {
             "The air tastes different here. Not worse. Different.",
             "Whose winds are these, I wonder, and what do they ask?",
             "A guest gives before taking. So, what have I got to give?",
-            "Smell that? Rain coming, or just gone. I can't read this sky yet.",
+            "Smell that? This air has weather in it. I can't read this sky yet.",
         },
         new = {
             "Well! The water kept you from me until today.",
@@ -123,7 +123,7 @@ S.Voice("Windshaper", {
             "Steady wings. The air's doing half the work, you know.",
             "Borrowed wings. I'll return them in good order.",
             "All that sky, and who ever stops to thank it?",
-            "I can smell rain from up here before the ground knows.",
+            "Up here I can smell the weather before the ground knows.",
             "Lean into it. The wind likes a rider who trusts it.",
         },
     },
@@ -161,7 +161,7 @@ S.Voice("Windshaper", {
             "On a long road a person learns to listen. There is little else to do.",
             "This animal has carried me all day and wants only its feed. Who taught it such a poor bargain?",
             "Every signpost is in somebody else's letters. How long before they stop looking strange?",
-            "Flat-bottomed clouds ahead. At home that would mean rain by evening. Does the sky keep the same rules here?",
+            { "Flat-bottomed clouds ahead. At home that would mean rain by evening. Does the sky keep the same rules here?", lands = "Rainy", sky = "dry" },
             "Half the people on this road are heading where I just came from. What do they expect to find?",
             "Hoof prints, wheel ruts, boot prints, all pointing the same way. Everyone here keeps to the road. Who first told them where it should go?",
             "Crosswind, steady from the west, and the mane streaming with it. At home I would know what lay in that direction. Here I can only guess.",
@@ -192,7 +192,7 @@ S.Voice("Windshaper", {
             "The wyvern turns its head into each gust before it arrives. Was it taught to listen, or did it teach whoever rides it?",
             "A cirrusfly would be lost in a sky like this, with no Skywall anywhere in it. Would it keep looking, or simply settle for this one?",
             "They call this flying here. At home it would be called being carried. Is that a difference worth an argument? At home it would get one.",
-            "Grey-bottomed clouds piling up over the far hills. Rain for somebody by evening. Do they know yet?",
+            { "Grey-bottomed clouds piling up over the far hills. Rain for somebody by evening. Do they know yet?", lands = "Rainy", sky = "dry" },
             "A different smell rises off each land below. Grass, then dust, then salt. Which of them would the wind call its own?",
         },
         water = {
@@ -399,7 +399,7 @@ S.Voice("Windshaper", {
             "Machines built to bring in the harvest now roam the empty farms with nobody to reap for. Is that what comes of help nobody thanked, or am I preaching again?",
         },
         [1437] = {  -- Wetlands
-            "It rained as I came in and it will rain as I leave. The sea wind smells of salt and rot in equal parts, and nothing here has ever been dry.",
+            "Rain most days, they say, coming in and going out. The sea wind smells of salt and rot in equal parts, and nothing here has ever been dry.",
             "The orcs in these hills once chained dragons to fight for them, and never paid for it. I hear the dragons have not forgotten.",
         },
         [1438] = {  -- Teldrassil

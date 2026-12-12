@@ -78,7 +78,9 @@ local function Sub(g)
     elseif g.key == "blackjack" then
         local b = Db("blackjack")
         if not (b and tonumber(b.hands) and b.hands > 0) then return L["Not played yet"] end
-        return L["Chips %d, hands won %d of %d"]:format(tonumber(b.chips) or 0, tonumber(b.won) or 0, b.hands)
+        local debt = ns.MyPlace.HouseDebt(b)
+        if debt > 0 then return L["Chips %d, debt to the house %d"]:format(tonumber(b.chips) or 0, debt) end
+        return L["Chips %d, no debt to the house"]:format(tonumber(b.chips) or 0)
     elseif g.key == "dice" then
         local d = Db("liarsDice")
         if not (d and tonumber(d.games) and d.games > 0) then return L["Against goblins, or your party"] end
@@ -127,15 +129,22 @@ local function GameFacts(g)
     elseif g.key == "blackjack" then
         local b = Db("blackjack")
         if b and tonumber(b.hands) and b.hands > 0 then
-            lines[#lines + 1] = L["Chips %d (the most you held: %d). Hands won %d of %d."]:format(tonumber(b.chips) or 0,
-                tonumber(b.most) or 0, tonumber(b.won) or 0, b.hands)
+            local debt = ns.MyPlace.HouseDebt(b)
+            if debt > 0 then
+                lines[#lines + 1] = L["Chips %d (the most you held: %d). Debt to the house: %d."]:format(
+                    tonumber(b.chips) or 0, tonumber(b.most) or 0, debt)
+                lines[#lines + 1] = Muted(L["Your faction pays the debt off while you stay away from the table: all of it in a month."])
+            else
+                lines[#lines + 1] = L["Chips %d (the most you held: %d). No debt to the house."]:format(
+                    tonumber(b.chips) or 0, tonumber(b.most) or 0)
+            end
         else
             lines[#lines + 1] = L["Not played yet."]
         end
         if b and tonumber(b.matches) and b.matches > 0 then
             lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
         end
-        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match."]
+        lines[#lines + 1] = L["Against the goblin house, for chips, never gold: break its bank to win the match. Alone, or at your party's table."]
         local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
         if Bj and Bj.FEATS then
             local feats = b and type(b.feats) == "table" and b.feats or {}
@@ -161,6 +170,11 @@ local function GameFacts(g)
         if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. The flight game plays on a flight."] end
         for i = 1, math.min(G.TOP, #mine) do
             lines[#lines + 1] = L["Yours: %d rounds, %s"]:format(tonumber(mine[i].rounds) or 0, mine[i].route or "?")
+        end
+        local raid = Db("flightGameBombing")                           -- (its bombing runs: your best)
+        if type(raid) == "table" and tonumber(raid.score) then
+            lines[#lines + 1] = L["Your best bombing run: %d gold, %d of %d wrecked."]:format(raid.score,
+                tonumber(raid.wrecked) or 0, tonumber(raid.of) or 0)
         end
         for i = 1, math.min(G.TOP, #theirs) do
             lines[#lines + 1] = Muted(L["%s: %d rounds, %s"]:format(theirs[i].name or "?", tonumber(theirs[i].rounds) or 0,
@@ -256,10 +270,18 @@ local function ProfileLines(p, lines, mine)
     if p.duel then lines[#lines + 1] = L["Tinderbox: won %d, lost %d."]:format(p.duel.won, p.duel.lost) end
     if p.cards then lines[#lines + 1] = L["Creature cards: %d."]:format(p.cards) end
     if p.blackjack then
-        lines[#lines + 1] = L["Blackjack: the most chips held %d, hands won %d of %d."]:format(p.blackjack.most,
-            p.blackjack.won, p.blackjack.hands)
+        local debt = p.debt or p.blackjack.debt                -- (a HUD from before the debt was kept says none)
+        if not debt then
+            lines[#lines + 1] = L["Blackjack: the most chips held %d, hands won %d of %d."]:format(p.blackjack.most,
+                p.blackjack.won, p.blackjack.hands)
+        elseif debt > 0 then
+            lines[#lines + 1] = L["Blackjack: the most chips held %d, debt to the house %d."]:format(p.blackjack.most, debt)
+        else
+            lines[#lines + 1] = L["Blackjack: the most chips held %d, no debt to the house."]:format(p.blackjack.most)
+        end
     end
     if p.flight then lines[#lines + 1] = L["Flight game: best run %d rounds."]:format(p.flight) end
+    if p.bombing then lines[#lines + 1] = L["Flight game: best bombing run %d gold."]:format(p.bombing) end
     if #lines == scores then lines[#lines + 1] = L["No high scores yet."] end
 end
 

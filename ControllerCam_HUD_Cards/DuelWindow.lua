@@ -1189,7 +1189,7 @@ local function Status(t, v, f, names)
     elseif v.phase == "over" and v.ended then
         local how, who = v.ended:match("^(%a)(%d?)$")
         who = tonumber(who)
-        if how == "t" then return L["The match ends even."] end
+        if how == "t" then return Lines(L["The match ends even."], Earned(D.earned)) end
         if how == "f" and who then return L["%s wins: %s gave up."]:format(names[who] or "?", names[3 - who] or "?") end
         local won = who and L["%s wins the match."]:format(names[who] or "?") or nil
         if won then return Lines(won, Earned(D.earned)) end
@@ -1458,5 +1458,5 @@ end
 function ControllerCamHUD_Duel() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_DUEL = L["Tinderbox"]
 ns.RegisterCommand("tinderbox", function() W:Toggle() end, "/cchud tinderbox",
-    "open or close Tinderbox, the card game: two players, each with a deck of ten cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
+    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
 ns.RegisterCommand("duel", function() W:Toggle() end)    -- (its first name, still understood; not in the help)

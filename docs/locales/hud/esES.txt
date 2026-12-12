@@ -1369,6 +1369,9 @@ Cantidad
 Arriba y abajo: %d más o menos; izquierda y derecha: %d
 Cuántos PNJ
 abre o cierra la mesa de póquer: Texas Hold'em por fichas (nunca por oro), contra 1 a 4 PNJ o con tu grupo. Abre una mesa y se avisa a tu grupo; cada jugador se sienta con una pulsación
+La Horda ha pagado %d de tu deuda con la banca.
+La Alianza ha pagado %d de tu deuda con la banca.
+Tus amigos han pagado %d de tu deuda con la banca.
 Mano afortunada
 Ten 2000 fichas en la mesa.
 Banca rota
@@ -1385,24 +1388,35 @@ Logro: %s. %s
 Pedir carta
 Plantarse
 Doblar: %d más
+Dividir: %d más
 Una partida nueva
 Repartir: apuesta %d
 Ocultar la cuenta
 Mostrar la cuenta
-¡Blackjack! Ganas %d.
-Ganas %d.
 La banca se pasa. Ganas %d.
+Ganas %d.
+Pierdes %d.
+En paz: recuperas tus apuestas.
+¡Blackjack de una sola facción! Ganas %d y la moneda de la suerte.
+¡Blackjack! Ganas %d.
+¡El blackjack de una sola facción paga 2 a 1! Ganas %d.
+¡Carga de kodo! Cinco cartas: ganas %d.
 Empate: recuperas tu apuesta.
 Más de 21: pierdes %d.
 La banca tiene blackjack. Pierdes %d.
 Gana la banca. Pierdes %d.
 La casa no pudo pagarlo todo.
+La moneda de la suerte ha retirado una carta.
+Carga de kodo
+Tú: %d
+Carga de kodo: cinco cartas sin pasarse ganan la mano. La moneda de la suerte: la ganas con un blackjack de una sola facción, y retira la próxima carta con la que te pases.
 ¡Has roto la banca! La partida es tuya.
 La casa está en quiebra, pero %s tiene más fichas que tú: la partida es suya.
 Te has quedado sin fichas: la casa gana la partida.
 pedir carta
 plantarse
 doblar
+dividir
 Un sabot nuevo: la cuenta vuelve a empezar en 0.
 La cuenta: %+d, por mazo %+.1f, quedan %d cartas.
 El libro dice: %s.
@@ -1416,24 +1430,39 @@ Pierde
 Se pasa
 Blackjack: la cuenta y el libro
 en la mesa de Blackjack, la cuenta de cartas (lo repartido del sabot dice lo que queda) con lo que significa para tu apuesta, y lo que dice el libro en tu turno
+%s ha abierto una mesa de Blackjack para tu grupo. Abre el Blackjack (/cchud blackjack) para sentarte.
+Te toca en la mesa de Blackjack.
+Las cartas del sabot %d no coinciden con los números sellados de la mesa: el HUD del crupier las cambió.
+Sentándote…
+%s juega su mano.
+Te has quedado sin fichas: miras el resto de esta partida.
+Tu apuesta está puesta. Esperando a los demás.
+Ajusta tu apuesta con la cruceta y A la pone.
+No jugaste esta mano.
 Blackjack
 Un goblin del Cártel Bonvapor reparte y juega para ganarte. Rompe la banca de la casa para ganar la partida; el blackjack paga 3 a 2.
 Fuera
 La banca: %d
 La banca: %d a la vista
 La banca
-Tú: %d
 Banca de la casa: %d
 Elige tu apuesta con la cruceta y luego A reparte.
 Los demás juegan sus manos.
 La casa pide cartas hasta superar la mejor mano en pie, o pasarse.
+%d fichas y la moneda de la suerte
+Deuda: %d
 Tu apuesta: %d
+¡La moneda de la suerte!
 ¡Has roto la banca!
 %s gana la partida
 La casa gana la partida
 Pierdes %d
 Empate
-abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo. El entrenador enseña a contar cartas. Tus fichas se guardan
+abre o cierra el Blackjack contra la casa, por fichas (nunca oro): un goblin reparte y juega para ganarte, y el blackjack paga 3 a 2. Rompe la banca de la casa para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador enseña a contar cartas. Solo se guardan tus fichas de cuando juegas solo
+Pujar %s
+Mesa de %s
+Tu puja
+Cuántas
 Golpe
 Guardia
 Manada de lobos
@@ -1761,7 +1790,6 @@ La partida termina en empate.
 %s gana: %s se rindió.
 %s gana la partida.
 Práctica
-Mesa de %s
 partida %d, turno %d
 Mazo: %d de ataque, %d de bloqueo, %d de habilidad.
 %d de %d cartas en la colección. En el draft: %d de %d:
@@ -1779,7 +1807,6 @@ En el draft
 Brasas %d
 Continuar
 Elegir carta
-abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez cartas y las que eligió en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
 Arriba
 Abajo
 N
@@ -2123,9 +2150,17 @@ Tu sanador te devuelve una vida
 Naxxramas
 Por su foso: el stick izquierdo te lleva de lado a lado, %s atrapa con la red a los murciélagos de la Plaga, mantente lejos de la peste
 ¡Has atravesado Naxxramas! +%d
+Bombardeo
+%s suelta una bomba donde muestra la marca de delante, %s enciende una bengala para apartar su peste de ti
+Campamento bombardeado: %d de %d destruidos, +%d
+Tu mejor bombardeo: %d de oro del campamento
+No quedan bombas
+No quedan bengalas
+¡Bengala! Su peste va tras ella
 ¡El globo de los goblins! Mantén sus redes lejos de él y bombardeará al invasor que viene
 Viento de cola arriba, aire en calma abajo: toma uno para ajustar el ritmo del cielo, o ninguno
 ¡Un camino a Naxxramas! Vuela hacia él para recorrer su foso
+¡Bombas goblin! Vuela hacia la caja para bombardear el campamento de la Plaga
 Has superado la emboscada: +%d
 Su cañonero: %d redes lo derriban, y devuelve los golpes
 Escoltado a salvo: +%d
@@ -2154,6 +2189,7 @@ Escudo
 Tú %d, su campeón %d
 Cielo %d%%
 Naxxramas, quedan %d s
+Bombardeo: %d bombas, %d bengalas
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
 %s volar la ronda %d de nuevo, con las mejoras
@@ -2161,6 +2197,9 @@ Stick izquierdo: de lado a lado
 %s red
 %s gran altitud
 %s aletear
+%s bomba
+%s bengala
+Destruidos %d, %d de oro
 %s: un juego por el camino
 tu mejor marca: rondas superadas %d, %d de oro
 %d de oro de vuelo para mejoras
@@ -2364,7 +2403,8 @@ cerca
 Aún sin jugar
 %d ganadas, %d perdidas
 Contra jugadores PNJ o tu grupo
-Fichas %d, %d manos ganadas de %d
+Fichas %d, deuda con la banca %d
+Fichas %d, sin deuda con la banca
 Tu mejor marca: %d rondas
 Récords en la clasificación: %d
 Aún no hay récords
@@ -2378,12 +2418,15 @@ Cartas de criatura ganadas: %d.
 %s contra %s, %d turnos
 el muñeco de tiro
 Texas Hold'em por fichas, nunca por oro: contra 1 a 4 jugadores PNJ, o en la mesa de tu grupo.
-Fichas %d (lo máximo que tuviste: %d). %d manos ganadas de %d.
+Fichas %d (lo máximo que tuviste: %d). Deuda con la banca: %d.
+Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.
+Fichas %d (lo máximo que tuviste: %d). Sin deuda con la banca.
 Partidas ganadas: %d de %d.
-Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida.
+Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la partida. Solo o en la mesa de tu grupo.
 Logros: %d de %d
 Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
 Tuya: %d rondas, %s
+Tu mejor bombardeo: %d de oro, %d de %d destruidos.
 %s: %d rondas, %s
 Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medida que llegan.
 %s: %s, %.1f lb
@@ -2400,7 +2443,10 @@ Ningún juego favorito elegido.
 Tinderbox: %d ganados, %d perdidos.
 Cartas de criatura: %d.
 Blackjack: como máximo %d fichas, %d manos ganadas de %d.
+Blackjack: como máximo %d fichas, deuda con la banca %d.
+Blackjack: como máximo %d fichas, sin deuda con la banca.
 Juego de vuelo: mejor vuelo, %d rondas.
+Juego de vuelo: mejor bombardeo, %d de oro.
 Aún no hay récords.
 Tus otros personajes: %s.
 Sus otros personajes, según dice: %s.
@@ -3115,7 +3161,6 @@ Put: %s
 %d acciones a %s, quedan %d campanas
 sin datos
 Confirmar: %s
-Cuántas
 Tipo de operación
 Operar con %s: elige el tipo de operación y la cantidad, y luego confirma.
 Casas
@@ -3191,7 +3236,6 @@ tu puja
 Compra inmediata en total
 Puja más alta
 Otro vendedor más barato
-Tu puja
 Mejor postor
 otra persona
 Se vendió. El dinero llega a tu buzón, menos la comisión de la casa; aquí no hay nada que hacer.
@@ -3228,7 +3272,6 @@ Sugerido: %s (%s).
 Ver sus subastas
 Comprar %d por %s
 Comprar ya por %s
-Pujar %s
 Quitar favorito
 Añadir favorito
 %s: ya no está marcado para la casa de subastas

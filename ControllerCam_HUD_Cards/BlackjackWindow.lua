@@ -6,11 +6,15 @@
 -- went, one under the other. The end of a hand, and of a match, across the felt: while it is there what just
 -- happened waits, and comes up as it goes. Every text here is drawn at the HUD's text size (1.5 times the sizes
 -- of U.TEXT as it comes), so what is said and the coach are measured: neither reaches your cards or leaves the
--- felt (written smaller when there is much: W.FIT). Chips won or lost count to their new number; a bust knocks
+-- felt (written smaller when there is much: W.FIT). What you owe the house stands beside your chips while you owe
+-- it, and the Lucky Coin while you hold it. After a split your two hands lie side by side where your one row
+-- was, each in its half between the NPC players' places, its cards over one another when they would not fit; each
+-- has its total over it (and how it went, at the end), the one you are playing in gold and the other dimmed.
+-- Chips won or lost count to their new number; a bust knocks
 -- your total, a blackjack lands it, an achievement or the house's broken bank opens a gold ring. With Reduce
 -- animations on nothing moves or counts. With the controller: between hands the d-pad sets the bet (up and down
 -- by B.STEP, left and right by five times that), A deals and Y shows or hides the count; in a hand A hits, X stands,
--- Y doubles (on your first two cards); B closes the window (a hand you were playing waits for you). With the mouse:
+-- Y doubles (on a hand's first two cards), RB splits a pair; B closes the window (a hand you were playing waits for you). With the mouse:
 -- click the words at the bottom. The d-pad and B are bound to the window while it is open, A, X and Y only while
 -- they have a use (ns.PadKeys); a fight closes it and gives every button back.
 
@@ -19,13 +23,16 @@ local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file 
 local L = ns.L
 local K, B, U = ns.Cards, ns.Blackjack, ns.TableUI   -- (the look every table game shares: TableUI.lua)
 
-local W = { house = {}, you = {}, seats = {}, nums = {} }
+local W = { house = {}, you = {}, you2 = {}, seats = {}, nums = {} }
 ns.BlackjackWindow = W
 
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD2", "ESCAPE" }
-W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
+W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4", r = "PADRSHOULDER" }
 W.CARDS = 8             -- cards shown in a hand at most (a ninth cannot be under 21)
 local GAP = 8
+W.SPLIT = B.CHARGE      -- cards in each of your two hands after a split, at most (five: Kodo's Charge)
+W.HALF, W.BETWEEN = 256, 24     -- those two hands: how wide each is, and how far apart (the row's width in all)
+W.WAITS = 0.55          -- how strongly the cards of the hand you are not playing show
 W.SEATS = 2             -- NPC players' places: one at each edge of the felt (B.SEATS: how many sit down)
 local SEAT_W, SEAT_H, SEAT_Y = 92, 106, -166   -- (beside the rows of cards, in the room left of and right of them)
 local BANNER_Y = 212    -- the banner: between the house's cards and your total
@@ -100,6 +107,9 @@ local function Build()
     Row(W.you, YOU_Y)
     frame.youName = U.Text(stage, "head")
     frame.youName:SetPoint("TOPLEFT", stage, "TOPLEFT", x0, NAME_Y)
+    for i = 1, W.SPLIT do W.you2[i] = U.Card(stage, "large") end           -- (the second hand of a split)
+    frame.youName2 = U.Text(stage, "head")
+    frame.youName2:SetPoint("TOPLEFT", stage, "TOPLEFT", x0 + W.HALF + W.BETWEEN, NAME_Y)
 
     -- The banner goes over the cards. The shared window makes it on the window itself, and the game draws a
     -- window's own things under its child frames: the stage, with the felt and every card on it.
@@ -133,7 +143,31 @@ local function Paint(list, cards, hidden)
     end
 end
 
-local WON = { blackjack = true, win = true, houseBust = true }
+local WON = { blackjack = true, lucky = true, charge = true, win = true, houseBust = true }
+
+-- Where your cards lie: one row, or after a split two hands side by side, each in its half, its cards over one
+-- another (the later ones on top) when the half is too narrow for them
+local function Lay(hands)
+    local two = hands[2] ~= nil
+    local key = two and (#hands[1].cards .. "/" .. #hands[2].cards) or "one"
+    if W.laid == key then return end
+    W.laid = key
+    local w = U.CARD.large[1]
+    local x0 = (U.WIDTH - (W.CARDS * (w + GAP) - GAP)) / 2
+    local function Step(x)
+        local n = two and #x.cards or 1
+        return n > 1 and math.min(w + GAP, (W.HALF - w) / (n - 1)) or (w + GAP)
+    end
+    for k, list in ipairs({ W.you, W.you2 }) do
+        local step = Step(hands[k] or {})
+        local left = x0 + (k - 1) * (W.HALF + W.BETWEEN)
+        local last = two and (W.HALF - w) or (W.CARDS - 1) * (w + GAP)     -- (a place not dealt to yet keeps to its half)
+        for i, c in ipairs(list) do
+            U.Place(c, "TOPLEFT", stage, "TOPLEFT", left + math.min((i - 1) * step, last), YOU_Y)
+            if two then U.Raise(c, i) end
+        end
+    end
+end
 
 -- What is said, in the room it has: at its own size, or the first smaller one that fits (W.FIT). True when it
 -- fits, or when the client cannot say how tall it is.
@@ -237,8 +271,16 @@ function W:Refresh()
     local h = B.hand
     local ended = U.Changed(W, "done", h and h.phase == "done" and h)       -- (a hand just over)
     local hidden = h ~= nil and not h.shown
+    local hands = B.Hands(h)                                                -- (yours: one, or two after a split)
+    local two = hands[2] ~= nil
     Paint(W.house, h and h.house, hidden)
-    Paint(W.you, h and h.you, false)
+    Lay(hands)
+    Paint(W.you, hands[1] and hands[1].cards, false)
+    Paint(W.you2, two and hands[2].cards or nil, false)
+    for k, list in ipairs({ W.you, W.you2 }) do                             -- (the hand you are not playing waits)
+        local waits = two and h.phase == "play" and h.turn ~= k
+        for _, c in ipairs(list) do U.Dim(c, waits and W.WAITS or 1) end
+    end
     if h and not hidden then
         frame.houseName:SetText(L["The house: %d"]:format(B.Total(h.house)))
     elseif h then
@@ -246,19 +288,33 @@ function W:Refresh()
     else
         frame.houseName:SetText(L["The house"])
     end
-    local total = h and B.Total(h.you)
-    local bust = total ~= nil and total > 21
-    frame.youName:SetText(h and (bust and Red(L["You: %d"]:format(total)) or (U.GOLD .. L["You: %d"]:format(total) .. "|r")) or "")
-    if U.Changed(W, "bust", bust and h) then                                -- over 21: your total is knocked aside
-        ns.FX.Jolt(frame.youName, W.BUST[1], 0, W.BUST[2], W.BUST[3])
-    elseif U.Changed(W, "natural", h and B.Blackjack(h.you) and h) then     -- a blackjack: it lands
+    for k, name in ipairs({ frame.youName, frame.youName2 }) do
+        local x = hands[k]
+        local bust = x ~= nil and B.Total(x.cards) > 21
+        local text = ""
+        if x and two then                                                   -- (its total, and how it went)
+            text = B.HandSaid(x)
+            local bright = (h.phase == "play" and h.turn == k) or (x.paid or 0) > x.bet
+            text = bust and Red(text) or (bright and (U.GOLD .. text .. "|r") or text)
+        elseif x then
+            text = L["You: %d"]:format(B.Total(x.cards))
+            text = bust and Red(text) or (U.GOLD .. text .. "|r")
+        end
+        name:SetText(text)
+        if U.Changed(W, k == 1 and "bust" or "bust2", bust and h) then      -- over 21: its total is knocked aside
+            ns.FX.Jolt(name, W.BUST[1], 0, W.BUST[2], W.BUST[3])
+        end
+    end
+    if U.Changed(W, "natural", h and not two and B.Blackjack(h.you) and h) then   -- a blackjack: it lands
         ns.FX.Pop(frame.youName, W.NATURAL[1], W.NATURAL[2])
     end
     Number("bank", frame.bank, L["The house's bank: %d"], B.Bank(), ended)
     Seats(h)
     local said = ""
     if not h then
-        said = not B.Over() and L["Set your bet with the d-pad, then A deals."] or ""
+        said = not B.Over() and (L["Set your bet with the d-pad, then A deals."] .. "\n" .. B.Rules()) or ""
+    elseif h.phase == "play" and h.coin then
+        said = L["The Lucky Coin took a card back."]
     elseif h.phase == "seats" then
         said = L["The others play their hands."]
     elseif h.phase == "house" then
@@ -266,12 +322,17 @@ function W:Refresh()
     elseif h.phase == "done" then
         said = B.Said(h)
     end
+    local P = B.party
+    local word = P and P.Active() and P.Said()                              -- (at a party's table: whose turn, the bets)
+    if word then said = word end
     local feats = ""
     for _, f in ipairs(h and h.phase == "done" and h.feats or {}) do
         feats = feats .. "\n" .. U.GOLD .. L["Achievement: %s"]:format(f.name) .. "|r"
     end
     local match = B.MatchSaid()
     match = match and not (h and h.phase ~= "done") and ("\n" .. match) or ""
+    local relief = not (h and h.phase ~= "done") and B.ReliefSaid()         -- (your faction paid while you were away)
+    match = match .. (relief and ("\n" .. relief) or "")
     local function Lines(...) return (table.concat({ ... }):gsub("^\n", "")) end
     -- (too much to say even written small: the first achievement was across the felt, and each one is kept)
     if not Fit(frame.said, Lines(said, feats, match), W.ROOM) and feats ~= "" then
@@ -279,14 +340,19 @@ function W:Refresh()
     end
     if not (h and h.phase == "done") then Speak() end                       -- (nothing waits for a banner now)
     Fit(frame.coach, Coach(B.CoachSaid() or ""), W.COACH_ROOM)
-    Number("chips", frame.chips, L["%d chips"], B.Chips(), ended)
+    local debt = B.Debt()                                                   -- (what you owe the house, beside your chips)
+    Number("chips", frame.chips, (B.Coin() and L["%d chips, and the Lucky Coin"] or L["%d chips"]) .. (debt > 0 and ("   " .. U.WARN .. L["Debt: %d"]:format(debt) .. "|r") or ""),
+        B.Chips(), ended)
     local betting = B.Betting()
     frame.bet:SetText((h and h.phase ~= "done") and L["Your bet: %d"]:format(h.bet) or (betting and L["Your bet: %d"]:format(B.Bet()) or ""))
     frame.amount:SetText(betting and L["Up and down: %d more or less; left and right: %d"]:format(B.STEP, 5 * B.STEP) or "")
 
     -- a bet down; the end of a hand across the felt
     if U.Changed(W, "bet", h) then U.Sound("chips") end                     -- (a new hand)
-    if ended then
+    if U.Changed(W, "coin", h and h.coin) then                              -- (the coin spent: a card went back)
+        U.Banner(frame, L["The Lucky Coin!"], true, BANNER_Y)
+    end
+    if ended and not h.watching then                                        -- (a hand you sat out: nothing across the felt)
         local net = (h.paid or 0) - h.bet
         Hush()
         if h.feats or h.over == "won" then                                   -- (the gold ring of a great moment)
@@ -300,7 +366,7 @@ function W:Refresh()
                 h.over == "won", BANNER_Y)
         else
             U.Banner(frame, net > 0 and L["You win %d"]:format(net) or (net < 0 and L["You lose %d"]:format(-net) or L["A push"]),
-                WON[h.result] and true or (net < 0 and false or nil), BANNER_Y)
+                (WON[h.result] or net > 0) and true or (net < 0 and false or nil), BANNER_Y)
         end
     end
 
@@ -309,6 +375,7 @@ function W:Refresh()
     if choices.a then hints[#hints + 1] = { "PAD1", choices.a[1] } end
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
+    if choices.r then hints[#hints + 1] = { "PADRSHOULDER", choices.r[1] } end
     if betting then hints[#hints + 1] = { "PADDUP", L["Amount"], mouse = false } end
     U.Hints(W, hints, choices)
 end
@@ -320,6 +387,7 @@ function W:Pad(key)
     if not (frame and frame:IsShown()) then return false end
     local choices = B.Choices()
     local pick = (key == "PAD1" and choices.a) or (key == "PAD3" and choices.x) or (key == "PAD4" and choices.y)
+        or (key == "PADRSHOULDER" and choices.r)
     local bet = B.bet or B.Bet()
     if pick then
         pick[2]()
@@ -347,13 +415,15 @@ function W:Toggle()
     if frame:IsShown() then self:Close(); return false end
     Counted()
     U.Open(self)
+    B.Relief()
     self:Refresh()
     return true
 end
 
 B.Refresh = function() W:Refresh() end
+B.Shown = function() return frame ~= nil and frame:IsShown() end
 
 function ControllerCamHUD_Blackjack() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_BLACKJACK = L["Blackjack"]
 ns.RegisterCommand("blackjack", function() W:Toggle() end, "/cchud blackjack",
-    "open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you. The coach teaches card counting. Your chips are kept")
+    "open or close Blackjack against the house, for chips (never gold): a goblin deals and plays to beat you, and blackjack pays 3 to 2. Break the house's bank to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches card counting. Your chips alone are kept")

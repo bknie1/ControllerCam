@@ -1369,6 +1369,9 @@ Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
 Pokertisch öffnen oder schließen: Texas Hold'em um Chips (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Die Horde hat %d deiner Schulden beim Haus bezahlt.
+Die Allianz hat %d deiner Schulden beim Haus bezahlt.
+Deine Freunde haben %d deiner Schulden beim Haus bezahlt.
 Glückliche Hand
 Halte 2000 Chips am Tisch.
 Die Bank gesprengt
@@ -1385,24 +1388,35 @@ Erfolg: %s. %s
 Noch eine Karte
 Stehen bleiben
 Verdoppeln: %d mehr
+Teilen: %d mehr
 Eine neue Partie
 Geben: Einsatz %d
 Zählwert ausblenden
 Zählwert zeigen
-Blackjack! Du gewinnst %d.
-Du gewinnst %d.
 Das Haus hat sich überkauft. Du gewinnst %d.
+Du gewinnst %d.
+Du verlierst %d.
+Ausgeglichen: Deine Einsätze kommen zurück.
+Blackjack einer Fraktion! Du gewinnst %d und die Glücksmünze.
+Blackjack! Du gewinnst %d.
+Blackjack einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
+Kodoansturm! Fünf Karten: Du gewinnst %d.
 Unentschieden: Dein Einsatz kommt zurück.
 Über 21: Du verlierst %d.
 Das Haus hat Blackjack. Du verlierst %d.
 Das Haus gewinnt. Du verlierst %d.
 Das Haus konnte nicht alles auszahlen.
+Die Glücksmünze hat eine Karte zurückgenommen.
+Kodoansturm
+Du: %d
+Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Ein Blackjack einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
 Du hast die Bank gesprengt! Die Partie gehört dir.
 Das Haus ist pleite, aber %s hat mehr Chips als du: Die Partie geht an sie.
 Du hast keine Chips mehr: Das Haus gewinnt die Partie.
 noch eine Karte
 stehen bleiben
 verdoppeln
+teilen
 Ein neuer Schlitten: Die Zählung beginnt wieder bei 0.
 Zählwert: %+d, pro Deck %+.1f, %d Karten übrig.
 Das Buch sagt: %s.
@@ -1416,24 +1430,39 @@ Verliert
 Über 21
 Blackjack: Zählwert und Buch
 am Blackjack-Tisch der Kartenzählwert (was aus dem Schlitten gegeben wurde, verrät, was übrig ist) mit seiner Bedeutung für deinen Einsatz, und was das Buch in deinem Zug sagt
+%s hat einen Blackjack-Tisch für deine Gruppe eröffnet. Öffne Blackjack (/cchud blackjack), um dich hinzusetzen.
+Du bist am Blackjack-Tisch an der Reihe.
+Die Karten von Schlitten %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+Du setzt dich…
+%s spielt die eigene Hand.
+Du hast keine Chips mehr: Den Rest dieser Partie schaust du zu.
+Dein Einsatz liegt. Warte auf die anderen.
+Stelle deinen Einsatz mit dem Steuerkreuz ein, dann setzt A ihn.
+Diese Hand hast du ausgesetzt.
 Blackjack
 Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Sprenge die Bank des Hauses, um die Partie zu gewinnen; Blackjack zahlt 3 zu 2.
 Raus
 Das Haus: %d
 Das Haus: %d offen
 Das Haus
-Du: %d
 Bank des Hauses: %d
 Stell deinen Einsatz mit dem Steuerkreuz ein, dann gibt A.
 Die anderen spielen ihre Hände.
 Das Haus zieht, bis es die beste verbliebene Hand schlägt oder sich überkauft.
+%d Chips und die Glücksmünze
+Schulden: %d
 Dein Einsatz: %d
+Die Glücksmünze!
 Du hast die Bank gesprengt!
 %s gewinnt die Partie
 Das Haus gewinnt die Partie
 Du verlierst %d
 Unentschieden
-Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu. Der Trainer bringt dir das Kartenzählen bei. Deine Chips bleiben erhalten
+Blackjack gegen das Haus öffnen oder schließen, um Chips (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und Blackjack zahlt 3 zu 2. Sprenge die Bank des Hauses, um die Partie zu gewinnen; ab und zu setzen sich NPC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir das Kartenzählen bei. Nur deine Chips allein bleiben erhalten
+%s bieten
+Tisch von %s
+Dein Gebot
+Wie viele
 Schlag
 Abwehr
 Wolfsrudel
@@ -1761,7 +1790,6 @@ Die Partie endet unentschieden.
 %s gewinnt: %s hat aufgegeben.
 %s gewinnt die Partie.
 Übung
-Tisch von %s
 Partie %d, Zug %d
 Deck: %d Angriff, %d Block, %d Fähigkeit.
 %d von %d Karten in der Sammlung. Im Draft: %d von %d:
@@ -1779,7 +1807,6 @@ Im Draft
 Glut %d
 Weiter
 Karte wählen
-Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn Karten und den Karten aus dem Draft, versuchen abwechselnd, die Festung des anderen zu Fall zu bringen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N
@@ -2123,9 +2150,17 @@ Die Bombe der Goblins trifft! Ein Viertel seiner Kraft ist dahin
 Naxxramas
 Durch seinen Graben: Der linke Stick bringt dich zur Seite, %s fang die Fledermäuse der Geißel mit dem Netz, halte dich von der Seuche fern
 Durch Naxxramas hindurch! +%d
+Bombenangriff
+%s wirft eine Bombe, wo die Markierung voraus zeigt, %s zündet eine Leuchtfackel, die ihre Seuche von dir ablenkt
+Lager bombardiert: %d von %d zerstört, +%d
+Dein bester Bombenangriff: %d Gold aus dem Lager
+Keine Bomben mehr
+Keine Leuchtfackeln mehr
+Leuchtfackel! Ihre Seuche jagt ihr nach
 Der Ballon der Goblins! Halte ihre Netze von ihm fern, dann bombardiert er den kommenden Angreifer
 Oben Rückenwind, unten Flaute: nimm eins, um das Tempo des Himmels einzustellen, oder keins
 Ein Weg nach Naxxramas! Flieg hinein, um durch seinen Graben zu fliegen
+Goblinbomben! Flieg in die Kiste für einen Bombenangriff auf das Lager der Geißel
 Du hast den Hinterhalt überstanden: +%d
 Ihr Kanonenschiff: %d Netze holen es herunter, und es wirft zurück
 Sicher hinübergeleitet: +%d
@@ -2154,6 +2189,7 @@ Schild
 Du %d, ihr Champion %d
 Himmel %d%%
 Naxxramas, noch %d s
+Bombenangriff: %d Bomben, %d Leuchtfackeln
 %d Fluggold
 In Runde %d mit %d Fluggold abgeschossen
 %s Runde %d noch einmal, Verbesserungen bleiben
@@ -2161,6 +2197,9 @@ Linker Stick: zur Seite
 %s Netz
 %s große Höhe
 %s flattern
+%s Bombe
+%s Leuchtfackel
+Zerstört %d, %d Gold
 %s: ein Spiel für unterwegs
 deine Bestleistung: Runden geschafft %d, %d Gold
 %d Fluggold für Verbesserungen
@@ -2364,7 +2403,8 @@ in der Nähe
 Noch nicht gespielt
 %d gewonnen, %d verloren
 Gegen NSC-Spieler oder deine Gruppe
-Chips %d, %d von %d Händen gewonnen
+Chips %d, Schulden beim Haus %d
+Chips %d, keine Schulden beim Haus
 Dein Bestes: %d Runden
 Einträge auf der Liste: %d
 Noch keine Einträge
@@ -2378,12 +2418,15 @@ Verdiente Kreaturenkarten: %d.
 %s gegen %s, %d Züge
 die Zielattrappe
 Texas Hold'em um Chips, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
-Chips %d (am meisten: %d). %d von %d Händen gewonnen.
+Chips %d (am meisten: %d). Schulden beim Haus: %d.
+Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
+Chips %d (am meisten: %d). Keine Schulden beim Haus.
 Gewonnene Partien: %d von %d.
-Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen.
+Gegen das Goblinhaus, um Chips, nie um Gold: Sprenge seine Bank, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
 Erfolge: %d von %d
 Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
 Deiner: %d Runden, %s
+Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
 %s: %d Runden, %s
 Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
 %s: %s, %.1f Pfund
@@ -2400,7 +2443,10 @@ Keine Lieblingsspiele gewählt.
 Tinderbox: %d gewonnen, %d verloren.
 Kreaturenkarten: %d.
 Blackjack: höchstens %d Chips gehalten, %d von %d Händen gewonnen.
+Blackjack: höchstens %d Chips gehalten, Schulden beim Haus %d.
+Blackjack: höchstens %d Chips gehalten, keine Schulden beim Haus.
 Flugspiel: bester Flug %d Runden.
+Flugspiel: bester Bombenangriff %d Gold.
 Noch keine Bestwerte.
 Deine anderen Charaktere: %s.
 Ihre anderen Charaktere, nach eigener Angabe: %s.
@@ -3115,7 +3161,6 @@ Put: %s
 %d Anteile zu %s, noch %d Glocken
 keine Daten
 Bestätigen: %s
-Wie viele
 Art des Geschäfts
 %s handeln: Wähle die Art des Geschäfts und die Menge, dann bestätige.
 Häuser
@@ -3191,7 +3236,6 @@ dein Gebot
 Sofortkauf gesamt
 Höchstgebot
 Günstigster anderer Verkäufer
-Dein Gebot
 Höchstbietender
 jemand anderes
 Verkauft. Das Geld kommt in deinen Briefkasten, abzüglich des Anteils des Auktionshauses; hier ist nichts zu tun.
@@ -3228,7 +3272,6 @@ Vorschlag: %s (%s).
 Auktionen ansehen
 %d für %s kaufen
 Sofort kaufen für %s
-%s bieten
 Favorit entfernen
 Favorit hinzufügen
 %s: nicht mehr fürs Auktionshaus markiert

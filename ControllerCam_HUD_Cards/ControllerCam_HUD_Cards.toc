@@ -15,6 +15,7 @@ Poker.lua
 PokerBot.lua
 PokerWindow.lua
 Blackjack.lua
+BlackjackParty.lua
 BlackjackWindow.lua
 LiarsDice.lua
 LiarsDiceBot.lua
