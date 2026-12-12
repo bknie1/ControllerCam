@@ -10010,6 +10010,34 @@ class MouseAndKeyboard(unittest.TestCase):
     def chips(self, fs):
         return [c for c in fs.hintChips.values() if c.shown] if fs.hintChips else []
 
+    def test_the_dice_tables_hints_are_words_to_click(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 3)
+        e.mock.setMode("0")
+        e.cmd("dice")
+        D, W = e.ns.LiarsDice, e.ns.LiarsDiceWindow
+        f = W.frame
+        words = lambda: [plain(c.text.text) for c in self.chips(f.hint)]
+        self.assertEqual(f.hint.text, " ")                            # no controller's button named
+        self.assertEqual(words()[:-1], ["Play against 2 goblins", "More goblins", "Fewer goblins"])
+        self.assertTrue(words()[-1].endswith("Close"))
+        more = next(c for c in self.chips(f.hint) if c.key == "PADDRIGHT")
+        more.scripts.OnClick(more)
+        self.assertEqual(words()[0], "Play against 3 goblins")
+        play = self.chips(f.hint)[0]
+        play.scripts.OnClick(play)                                    # the same as A: you open the bidding
+        self.assertTrue(D.MyTurn())
+        self.assertEqual(f.how.text, "")                              # (no d-pad to explain)
+        got = words()
+        self.assertRegex(got[0], r"^Bid 1 x ")
+        self.assertEqual(got[1:-1], ["Leave the table", "More", "Fewer", "Higher face", "Lower face"])
+        self.assertTrue(got[-1].endswith("Close"))
+        was = list(D.pick.values())
+        up = next(c for c in self.chips(f.hint) if plain(c.text.text) == "More")
+        up.scripts.OnClick(up)
+        self.assertEqual(list(D.pick.values()), [was[0] + 1, was[1]])
+        self.assertRegex(words()[0], r"^Bid %d x " % (was[0] + 1))
+        self.assertEqual(e.errors(), [])
+
     def test_the_guides_hints_are_words_to_click(self):
         e = FieldGuide().env()
         e.mock.setMode("0")
@@ -43599,6 +43627,26 @@ class GuideGames(unittest.TestCase):
         self.assertTrue(e.ns.DuelWindow.frame.IsShown(e.ns.DuelWindow.frame))
         self.assertEqual(e.errors(), [])
 
+    def test_liars_dice_is_on_the_games_page_with_your_chips_and_a_opens_it(self):
+        e = Env(modules=list(self.MODULES))
+        W = self.games(e)
+        self.assertIn("Liar's Dice", self.names(W))
+        row = next(r for r in W.list.values() if r.name == "Liar's Dice")
+        self.assertEqual(row.sub, "Against goblins, or your party")            # not played yet
+        e = Env(modules=list(self.MODULES), db="{ v = 9, liarsDice = { chips = 1150, games = 5, won = 2, most = 1200 } }")
+        W = self.games(e)
+        row = self.choose(W, "Liar's Dice")
+        self.assertEqual(row.sub, "Chips 1150, games won 2 of 5")
+        W.Refresh(W)
+        facts = plain(W.frame.facts.text)
+        self.assertIn("Chips 1150 (the most you held: 1200). Games won 2 of 5.", facts)
+        self.assertIn("Five dice under a cup each, ones wild, for chips, never gold", facts)
+        self.assertIn("Play", plain(W.frame.hint.text))
+        W.Pad(W, "PAD1")                                                       # A: the guide closes, the table opens
+        self.assertFalse(W.frame.IsShown(W.frame))
+        self.assertTrue(e.ns.LiarsDiceWindow.frame.IsShown(e.ns.LiarsDiceWindow.frame))
+        self.assertEqual(e.errors(), [])
+
     def test_a_game_whose_module_is_off_says_how_to_switch_it_on(self):
         e = Env(db="{ cardTable = false }", modules="game")
         self.assertIsNone(e.ns.commands["poker"])
@@ -44197,11 +44245,341 @@ class TableGames(unittest.TestCase):
         self.assertIn("poker: no table seen", lone.ns.Poker.Describe())
         self.assertEqual(remy.errors() + kel.errors() + lone.errors(), [])
 
+    # ---- Liar's Dice at a party's table -------------------------------------------------------------------
+    def dpress(self, e, key):
+        return e.ns.LiarsDiceWindow.Pad(e.ns.LiarsDiceWindow, key)
+
+    def dhint(self, e):
+        return plain(e.ns.LiarsDiceWindow.frame.hint.text)
+
+    def dice_table(self, names=("Remy", "Kel", "Zed"), seed=7, rolls=None, roll=True):
+        party = Party(names, seed)
+        host = party[names[0]]
+        if rolls:
+            for e in party.envs.values():
+                stack_rolls(e, rolls)
+        host.cmd("dice")
+        self.assertIn("Open a table", self.dhint(host))
+        self.assertIn("Play against 2 goblins", self.dhint(host))             # (Y: alone, as you like)
+        self.dpress(host, "PAD1")                                             # A: a table for the party
+        party.run(2)
+        for name in names[1:]:
+            e = party[name]
+            self.assertIn("%s opened a Liar's Dice table" % names[0], "\n".join(e.mock.printed.values()))
+            e.cmd("dice")
+            self.assertIn("Sit down", self.dhint(e))
+            self.dpress(e, "PAD1")                                            # A: sit down
+            party.run(2)
+        self.assertEqual(list(host.ns.Table.at.seats.values()), list(names))
+        self.assertIn("Roll", self.dhint(host))
+        self.assertNotIn("Roll", self.dhint(party[names[1]]))                 # only the host rolls
+        self.assertIn("Waiting for %s to roll." % names[0], party[names[1]].ns.LiarsDiceWindow.frame.status.text)
+        if roll:
+            self.dpress(host, "PAD1")
+            party.run(6)                                                      # the sealed numbers, then the dice
+        return party
+
+    def watch(self, party, seconds, step=0.25):
+        """Time passes with every window drawn frame by frame (Party.run moves the timers only)."""
+        t = 0.0
+        while t < seconds - 1e-9:
+            for e in party.envs.values():
+                e.update(step, step)
+            party.deliver()
+            t += step
+
+    def dice_turn(self, party):
+        v = party[party.names[0]].ns.LiarsDice.view
+        return v.seats[v.toAct].name if v and v.phase == "bid" else None
+
+    def bid(self, party, q, f):
+        """Whoever's turn it is bids q dice of face f, with the window's own picker and A."""
+        name = self.dice_turn(party)
+        self.assertIsNotNone(name)
+        e = party[name]
+        W = e.ns.LiarsDiceWindow
+        if not W.frame.IsShown(W.frame):
+            e.cmd("dice")
+        e.ns.LiarsDice.SetPick(q, f)
+        W.Refresh(W)
+        self.assertIn("Bid %d x " % q, self.dhint(e))
+        self.assertTrue(self.dpress(e, "PAD1"))
+        party.run(2)
+        return name
+
+    def call(self, party, key="PAD3"):
+        """Whoever's turn it is calls: X "Liar!", Y "Spot on"."""
+        name = self.dice_turn(party)
+        self.assertIsNotNone(name)
+        e = party[name]
+        self.assertIn("Liar!", self.dhint(e))
+        self.assertIn("Spot on", self.dhint(e))
+        self.assertTrue(self.dpress(e, key))
+        party.run(2)
+        return name
+
+    def test_dice_rolls_are_sealed_bids_must_rise_and_a_call_takes_a_die(self):
+        party = self.dice_table()
+        names = list(party.names)
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        D = {n: party[n].ns.LiarsDice for n in names}
+        rolls = {n: list(D[n].MyDice().values()) for n in names}
+        for n in names:
+            v = D[n].view
+            self.assertEqual((v.phase, v.game, v.round, v.total, v.pot), ("bid", 1, 1, 15, 150))
+            self.assertEqual(len(rolls[n]), 5)
+            self.assertEqual(rolls[n], sorted(rolls[n]))
+            self.assertTrue(all(1 <= d <= 6 for d in rolls[n]))
+            self.assertTrue(all(len(s.dice) == 0 for s in v.seats.values()))  # nobody's dice sent to the table
+            self.assertEqual(D[n].Mine().chips, 950)                          # the ante is in the pot
+        self.assertGreater(len({tuple(r) for r in rolls.values()}), 1)
+        self.assertEqual(self.dice_turn(party), "Remy")                       # the host opens the first game
+        self.assertIn("Open the bidding", remy.ns.LiarsDiceWindow.frame.status.text)
+        self.assertEqual(kel.ns.LiarsDiceWindow.frame.status.text, "Remy opens the bidding.")
+        self.assertNotIn("Liar!", self.dhint(remy))                           # nothing to call yet
+        self.bid(party, 3, 4)
+        for n in names:
+            v = D[n].view
+            self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (3, 4, 1, 2))
+        F = kel.ns.LiarsDiceWindow.frame
+        self.assertEqual(F.who.text, "Remy bids")
+        self.assertRegex(F.bid.text, r"^3 x \|T.*die4:0\|t$")
+        self.assertEqual(F.status.text, "Bid higher, or call it. Ones are wild.")
+        for bad in ("b3.4", "b2.6", "b3.3", "b16.2", "b4.1", "b4.7", "b0.5", "x"):   # not higher, too many, no face
+            kel.ns.Table.Move(bad)
+            party.run(1)
+        zed.ns.Table.Move("b9.6")                                             # not Zed's turn
+        party.run(1)
+        v = D["Remy"].view
+        self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (3, 4, 1, 2))
+        pick = lambda: list(D["Kel"].pick.values())
+        for _ in range(30):
+            self.dpress(kel, "PADDUP")
+        self.assertEqual(pick()[0], 15)                                       # no more dice than lie on the table
+        for _ in range(30):
+            self.dpress(kel, "PADDDOWN")
+        for _ in range(8):
+            self.dpress(kel, "PADDLEFT")
+        self.assertEqual(pick(), [4, 2])                                      # a lower face: one die more
+        for _ in range(3):
+            self.dpress(kel, "PADRSHOULDER")
+        self.assertEqual(pick(), [3, 5])                                      # a higher face: as many will do
+        self.assertRegex(F.pick.text, r"^Your bid: 3 x ")
+        for _ in range(8):
+            self.dpress(kel, "PADDRIGHT")
+        self.assertEqual(pick(), [3, 6])
+        self.dpress(kel, "PADLSHOULDER")
+        self.assertTrue(self.dpress(kel, "PAD1"))                             # A: three fives
+        party.run(2)
+        v = D["Zed"].view
+        self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (3, 5, 2, 3))
+        count = sum(1 for r in rolls.values() for d in r if d in (1, 5))      # fives, and the wild ones
+        self.assertEqual(self.call(party), "Zed")                             # X: "Liar!"
+        loser = 3 if count >= 3 else 2
+        for n in names:
+            v = D[n].view
+            self.assertEqual(v.phase, "show")
+            self.assertEqual((v.call.kind, v.call.by, v.call.count), ("l", 3, count))
+            self.assertEqual(list(v.call.losers.values()), [loser])
+            self.assertEqual({s.name: list(s.dice.values()) for s in v.seats.values()}, rolls)   # every cup lifted
+            self.assertEqual([s.count for s in v.seats.values()], [5 - (i + 1 == loser) for i in range(3)])
+        for n in ("Kel", "Zed"):                                              # the dice are what the numbers make
+            self.assertTrue(D[n].fair.ok)
+            self.assertEqual(D[n].fair.round, 1)
+            self.assertIn("Round 1: the dice matched the sealed numbers", party[n].ns.LiarsDiceWindow.frame.fair.text)
+        party.run(remy.ns.LiarsDice.SHOWN + 6)                                # the next round by itself
+        for i, n in enumerate(names):
+            v = D[n].view
+            self.assertEqual((v.phase, v.round, v.total, v.toAct), ("bid", 2, 14, loser))   # who lost a die opens
+            self.assertEqual(len(D[n].MyDice()), 5 - (i + 1 == loser))
+        self.assertIn("liar's dice: game 1, round 2, bid, 3 seats", remy.ns.LiarsDice.Describe())
+        self.assertEqual(remy.errors() + kel.errors() + zed.errors(), [])
+
+    def test_dice_ones_are_wild_and_a_call_of_spot_on_takes_a_die_from_everyone_else(self):
+        party = self.dice_table(rolls=[[1, 1, 5, 5, 6], [2, 3, 5, 6, 6], [1, 2, 2, 4, 4]])
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        D = remy.ns.LiarsDice
+        status = lambda e: plain(e.ns.LiarsDiceWindow.frame.status.text)
+        banner = lambda e: e.ns.LiarsDiceWindow.frame.banner.text
+        self.assertEqual(list(D.MyDice().values()), [1, 1, 5, 5, 6])
+        self.bid(party, 5, 5)
+        self.bid(party, 6, 5)
+        self.assertEqual(self.call(party), "Zed")                             # "Liar!": three fives and three ones
+        v = D.view
+        self.assertEqual((v.call.kind, v.call.count, list(v.call.losers.values())), ("l", 6, [3]))
+        self.watch(party, 6)                                                  # the cups lift, the count runs
+        self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Zed calls Kel a liar")
+        self.assertIn("under the cups: the bid stands. Zed loses a die.", status(kel))
+        self.assertEqual(banner(zed), "You lose a die")
+        self.assertEqual(banner(kel), "Zed loses a die")
+        self.assertIn("Next round", self.dhint(remy))                         # the host need not wait
+        self.assertNotIn("Next round", self.dhint(kel))
+        self.dpress(remy, "PAD1")
+        party.run(6)
+        self.assertEqual(self.dice_turn(party), "Zed")                        # who lost a die opens
+        self.assertEqual(list(zed.ns.LiarsDice.MyDice().values()), [1, 2, 2, 4])
+        self.bid(party, 5, 4)
+        self.assertEqual(self.call(party, "PAD4"), "Remy")                    # "Spot on"? two ones, a one, a four
+        v = D.view
+        self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 1, 4, [1]))
+        self.watch(party, 6)
+        self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Remy calls it spot on")
+        self.assertIn("under the cups: not spot on. Remy loses a die.", status(kel))
+        self.dpress(remy, "PAD1")
+        party.run(6)
+        self.assertEqual(self.dice_turn(party), "Remy")
+        self.assertEqual(list(D.MyDice().values()), [1, 1, 5, 5])
+        self.bid(party, 3, 6)
+        self.bid(party, 5, 6)
+        self.assertEqual(self.call(party, "PAD4"), "Zed")                     # two ones, two sixes, a one: five
+        v = D.view
+        self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 3, 5, [1, 2]))
+        self.assertEqual([s.count for s in v.seats.values()], [3, 4, 4])
+        self.watch(party, 6)
+        self.assertIn("under the cups: spot on. Everyone else loses a die.", status(kel))
+        self.assertEqual(banner(zed), "Everyone else loses a die")
+        self.assertEqual(banner(remy), "You lose a die")
+        self.dpress(remy, "PAD1")
+        party.run(6)
+        self.assertEqual(self.dice_turn(party), "Zed")                        # right: the caller opens
+        self.assertEqual(D.view.total, 11)
+        self.assertEqual(remy.errors() + kel.errors() + zed.errors(), [])
+
+    def test_dice_a_host_that_changes_a_roll_is_caught_when_the_cups_lift(self):
+        for whose in (1, 2):                                                  # the host's own dice; a guest's
+            party = self.dice_table(("Remy", "Kel"), roll=False)
+            remy, kel = party["Remy"], party["Kel"]
+            remy.lua.execute("""
+                local D = ControllerCamHUD.ns.LiarsDice
+                local real = D.Roll
+                D.Roll = function(key, pos, n)
+                    local roll = real(key, pos, n)
+                    if pos == %d then for i = 1, n do roll[i] = 6 end end
+                    return roll
+                end""" % whose)
+            self.dpress(remy, "PAD1")
+            party.run(6)
+            said = len(kel.mock.printed)
+            self.bid(party, 1, 6)
+            self.assertEqual(self.call(party), "Kel")
+            K = kel.ns.LiarsDice
+            self.assertFalse(K.fair.ok)
+            self.assertEqual(K.caught, 1)
+            self.assertIn("The dice of round 1 do not match the table's sealed numbers: the host's HUD changed them.",
+                          "\n".join(list(kel.mock.printed.values())[said:]))
+            self.assertIn("Round 1: the dice did not match the sealed numbers",
+                          kel.ns.LiarsDiceWindow.frame.fair.text)
+            self.assertIn("caught 1", K.Describe())
+            self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_dice_two_players_play_to_the_last_die_and_the_winner_takes_the_pot(self):
+        party = self.dice_table(("Remy", "Kel"), rolls=[[6] * 5, [2] * 5])
+        remy, kel = party["Remy"], party["Kel"]
+        D = remy.ns.LiarsDice
+        for rnd in range(1, 6):
+            self.assertEqual(D.view.round, rnd)
+            opener = self.dice_turn(party)
+            self.assertEqual(opener, "Remy" if rnd == 1 else "Kel")           # who lost a die opens
+            if opener == "Remy":
+                self.bid(party, 1, 6)                                         # true: Kel's call costs Kel a die
+            else:
+                self.bid(party, 1, 3)                                         # a lie: Remy's call costs Kel a die
+            self.call(party)
+            self.assertEqual(list(D.view.call.losers.values()), [2])
+            self.assertEqual(D.view.seats[2].count, 5 - rnd)
+            if rnd < 5:
+                self.dpress(remy, "PAD1")                                     # A: the next round
+                party.run(6)
+        party.run(D.SHOWN + 2, 0.25)                                          # no dice left: the game is over
+        for e in (remy, kel):
+            v = e.ns.LiarsDice.view
+            self.assertEqual((v.phase, v.winner, v.pot), ("over", 1, 100))
+            self.assertEqual(e.ns.LiarsDiceWindow.frame.status.text, "Remy wins the game and the pot of 100 chips.")
+        mine = lambda e: (lambda m: (m.chips, m.games, m.won, m.most))(e.ns.LiarsDice.Mine())
+        self.assertEqual(mine(remy), (1050, 1, 1, 1050))                      # the pot: both antes
+        self.assertEqual(mine(kel), (950, 1, 0, 1000))
+        self.assertEqual(remy.ns.LiarsDiceWindow.frame.banner.text, "You win 100")
+        self.assertEqual(kel.ns.LiarsDiceWindow.frame.banner.text, "Remy wins the game")
+        self.assertEqual(plain(kel.ns.LiarsDiceWindow.seats[1].said.text), "Wins 100")
+        self.assertIn("New game", self.dhint(remy))
+        self.assertNotIn("New game", self.dhint(kel))
+        self.assertIn("Leave the table", self.dhint(kel))
+        self.dpress(remy, "PAD1")
+        party.run(6)
+        v = kel.ns.LiarsDice.view
+        self.assertEqual((v.phase, v.game, v.round, v.total), ("bid", 2, 1, 10))
+        self.assertEqual(self.dice_turn(party), "Kel")                        # the next seat opens the next game
+        self.assertEqual((mine(remy)[0], mine(kel)[0]), (1000, 900))
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    def test_dice_a_turn_not_taken_is_taken_for_you_and_leaving_a_game_costs_the_ante(self):
+        party = self.dice_table()
+        remy, kel, zed = party["Remy"], party["Kel"], party["Zed"]
+        D = remy.ns.LiarsDice
+        self.dpress(kel, "PAD2")                                              # Kel looks away
+        said = len(kel.mock.printed)
+        self.assertRegex(plain(remy.ns.LiarsDiceWindow.frame.turn.text), r"^Your turn: \d+ s$")
+        self.assertRegex(zed.ns.LiarsDiceWindow.frame.turn.text, r"^Remy to act, \d+ s$")
+        for _ in range(D.TURN + 3):                                           # Remy's time runs out: the lowest bid
+            if D.view.bid:
+                break
+            party.run(1)
+        v = D.view
+        self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (1, 2, 1, 2))
+        self.assertIn("Your turn at the dice table.", "\n".join(list(kel.mock.printed.values())[said:]))
+        self.assertRegex(remy.ns.LiarsDiceWindow.frame.turn.text, r"^Kel to act, \d+ s$")
+        for _ in range(D.TURN + 3):                                           # Kel's: the bid is called a lie
+            if D.view.phase == "show":
+                break
+            party.run(1)
+        v = D.view
+        self.assertEqual((v.phase, v.call.kind, v.call.by), ("show", "l", 2))
+        self.assertIn("Leave the table", self.dhint(zed))                     # Zed has enough
+        self.dpress(zed, "PAD4")
+        self.assertIn("Leave: press again", self.dhint(zed))                  # in a game: it costs the ante
+        self.assertIsNotNone(zed.ns.Table.at)
+        self.dpress(zed, "PADDUP")                                            # (anything else: not after all)
+        self.assertIn("Leave the table", self.dhint(zed))
+        self.dpress(zed, "PAD4")
+        self.dpress(zed, "PAD4")
+        party.run(2)
+        self.assertIsNone(zed.ns.Table.at)
+        Z = zed.ns.LiarsDice.Mine()
+        self.assertEqual((Z.chips, Z.games, Z.won), (950, 1, 0))
+        self.assertEqual(D.view.seats[3].flag, "g")
+        said = [plain(s.said.text) for s in remy.ns.LiarsDiceWindow.seats.values() if s.shown]
+        self.assertIn("Left the table", said)
+        party.run(D.SHOWN + 6)                                                # the next round: without Zed
+        v = D.view
+        self.assertEqual((v.phase, v.round, len(v.seats), len(v.ring)), ("bid", 2, 2, 2))
+        self.assertEqual(v.total, 9)
+        party.leave("Kel")                                                    # Kel leaves the party: Remy is alone
+        party.run(3)
+        v = D.view
+        self.assertEqual((v.phase, v.winner, v.pot), ("over", 1, 150))
+        R = D.Mine()
+        self.assertEqual((R.chips, R.games, R.won), (1100, 1, 1))
+        self.assertEqual(remy.errors() + kel.errors() + zed.errors(), [])
+
 
 def seeded(e, seed):
     """The HUD's dice (T.random) from a seeded generator, so a test plays the same cards every run."""
     rng = random.Random(seed)
     e.ns.Table.random = lambda a=None, b=None, rng=rng: rng.randint(a, b) if b is not None else rng.random()
+    return e
+
+
+def stack_rolls(e, rolls):
+    """Liar's Dice with the dice named: rolls[i] for the player at place i + 1 in the round's order (with fewer
+    dice left, the first of them)."""
+    e.lua.execute("""
+        local rolls = { %s }
+        ControllerCamHUD.ns.LiarsDice.Roll = function(key, pos, n)
+            local out = {}
+            for i = 1, n do out[i] = rolls[pos][i] end
+            return out
+        end
+    """ % ", ".join("{ %s }" % ", ".join(str(d) for d in r) for r in rolls))
     return e
 
 
@@ -44515,6 +44893,175 @@ class SoloTableGames(unittest.TestCase):
         self.assertFalse(W.frame.shown)
         self.assertIsNone(ov.PADDUP)
         self.assertIsNone(ov.PAD1)
+        self.assertEqual(e.errors(), [])
+
+    # ---- Liar's Dice against goblins ---------------------------------------------------------------------------
+    def dice(self, seed=3, db=None):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"], **({"db": db} if db else {})), seed)
+        e.cmd("dice")
+        return e, e.ns.LiarsDice, e.ns.LiarsDiceWindow
+
+    def test_dice_ones_are_wild_and_a_bid_is_higher_by_more_dice_or_a_higher_face(self):
+        e, D, W = self.dice()
+        roll = e.lua.table_from
+        self.assertEqual(D.Count(roll([1, 1, 5, 5, 6]), 5), 4)                # the fives, and the wild ones
+        self.assertEqual(D.Count(roll([1, 1, 5, 5, 6]), 2), 2)
+        self.assertEqual(D.Count(roll([2, 3, 4]), 6), 0)
+        bid = roll([3, 4])
+        self.assertTrue(D.Higher(4, 2, bid))                                  # more dice, of any face
+        self.assertTrue(D.Higher(3, 5, bid))                                  # as many, of a higher face
+        for q, f in ((3, 4), (3, 3), (2, 6)):
+            self.assertFalse(D.Higher(q, f, bid))
+        self.assertTrue(D.Higher(1, 2, None))
+        for q, f in ((1, 1), (1, 7), (0, 3), (1.5, 3)):                       # ones are wild: never bid
+            self.assertFalse(D.Higher(q, f, None))
+        self.assertEqual(D.Least(bid, 6, 10), 3)
+        self.assertEqual(D.Least(bid, 2, 10), 4)
+        self.assertEqual(D.Least(None, 2, 10), 1)
+        self.assertIsNone(D.Least(roll([10, 4]), 3, 10))                      # no more dice than lie on the table
+        a = list(D.Roll("11,22", 1, 5).values())
+        self.assertEqual(a, list(D.Roll("11,22", 1, 5).values()))             # the same numbers: the same dice
+        self.assertEqual(a, sorted(a))
+        self.assertEqual(len(D.Roll("11,22", 1, 3)), 3)
+        seen, rolls = set(), set()
+        for key in range(40):
+            for pos in (1, 2):
+                r = list(D.Roll("11,%d" % key, pos, 5).values())
+                seen.update(r)
+                rolls.add(tuple(r))
+        self.assertEqual(seen, {1, 2, 3, 4, 5, 6})
+        self.assertGreater(len(rolls), 60)                                    # other numbers, another seat: other dice
+        self.assertRegex(D.Say(3, 5), r"^3 x \|T.*die5:0\|t$")
+        self.assertEqual(e.errors(), [])
+
+    def test_dice_goblins_reckon_the_odds_from_their_own_dice_and_bluff_by_them(self):
+        e, D, W = self.dice()
+        Bot = D.Bot
+        self.assertAlmostEqual(Bot.AtLeast(3, 1), 1 - (2 / 3) ** 3)           # a die counts one time in three
+        self.assertAlmostEqual(Bot.Exactly(4, 2), 6 * (1 / 9) * (4 / 9))
+        self.assertEqual(Bot.AtLeast(5, 0), 1)
+        self.assertEqual(Bot.AtLeast(2, 3), 0)
+        mine = e.lua.table_from([1, 2, 3, 5, 5])
+        self.assertEqual(Bot.Chance(mine, 5, 3, 5), 1)                        # it holds three itself
+        self.assertAlmostEqual(Bot.Chance(mine, 5, 4, 5), 1 - (2 / 3) ** 5)
+        self.assertAlmostEqual(Bot.Exact(mine, 5, 4, 5), 5 * (1 / 3) * (2 / 3) ** 4)
+        self.assertTrue(self.press(e, W, "PAD1"))                             # at a table, as a goblin sees it
+        choose = e.lua.eval("""function(dice, total, q, f)
+            local D = ControllerCamHUD.ns.LiarsDice
+            local name = D.practice.t.seats[2]
+            D.Bot.dice[name] = { deal = D.view.deal, dice = dice }
+            D.Bot.style[name] = { bold = 0, sly = 0 }
+            local v = { deal = D.view.deal, seats = D.view.seats, total = total, bid = q and { q, f, seat = 1 } or nil }
+            return D.Bot.Choose(v, name)
+        end""")
+        dice = e.lua.table_from
+        for _ in range(20):                                                   # (whatever its little chance says)
+            self.assertEqual(choose(dice([2, 3, 4, 4, 5]), 10, 9, 6), "l")    # nine sixes of ten dice: a lie
+            self.assertEqual(choose(dice([1, 1, 6, 6, 6]), 10, 3, 6), "b4.6")   # it holds five: it raises
+            self.assertEqual(choose(dice([2, 3, 4, 4, 4]), 10, None, None), "b4.4")   # opens on what it holds
+            self.assertEqual(choose(dice([1, 5, 5]), 4, 3, 5), "e")           # three of its own, one die unseen
+        self.assertEqual(e.errors(), [])
+
+    def test_dice_alone_against_goblins_who_never_see_your_dice_to_the_last_die(self):
+        e, D, W = self.dice()
+        self.assertIn("Bid on the dice under every cup", W.frame.status.text)
+        self.assertIn("Play against 2 goblins", plain(W.frame.hint.text))
+        self.assertIn("How many goblins", plain(W.frame.hint.text))
+        for _ in range(5):
+            self.press(e, W, "PADDRIGHT")
+        self.assertIn("Play against 4 goblins", plain(W.frame.hint.text))     # (4 at most)
+        for _ in range(5):
+            self.press(e, W, "PADDLEFT")
+        self.assertIn("Play against one goblin", plain(W.frame.hint.text))    # (1 at least)
+        self.press(e, W, "PADRSHOULDER")
+        self.assertEqual(e.lua.eval("ControllerCamHUD.ns.db.diceBots"), 2)    # kept for next time
+        ov = e.mock.overrides
+        self.assertEqual(ov.PADDUP, "CLICK ControllerCamHUD_Key_LiarsDice_PADDUP:LeftButton")
+        self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_LiarsDiceA_PAD1:LeftButton")
+        self.assertIsNone(ov.PAD3)                                            # X does nothing yet: the game's
+        self.assertIsNone(ov.PADLTRIGGER)                                     # the triggers: never
+        self.assertIsNone(ov.PADRTRIGGER)
+        self.assertTrue(self.press(e, W, "PAD1"))                             # A: sit down with them
+        self.assertIsNotNone(D.practice)
+        seats = list(D.practice.t.seats.values())
+        self.assertEqual(len(seats), 3)
+        self.assertEqual(seats[0], e.mock.units.player.name)
+        self.assertTrue(set(seats[1:]) < set(D.Bot.NAMES.values()))
+        self.assertIsNone(e.ns.Table.at)                                      # no party table opened
+        v = D.view
+        self.assertEqual((v.game, v.round, v.phase, v.pot, v.total), (1, 1, "bid", 150, 15))
+        self.assertEqual(D.Mine().chips, 950)                                 # your ante
+        self.assertEqual(W.frame.sub.text, "Against goblins, round 1")
+        self.assertEqual(W.frame.chips.text, "950 chips     Pot 150")
+        self.assertEqual(W.frame.fair.text, "")                               # (alone: no sealed numbers to check)
+        mine = list(D.MyDice().values())
+        self.assertEqual(len(mine), 5)
+        self.assertEqual([d.pips for d in W.dice.values()], mine)             # yours, large, face up
+        self.assertIsNone(D.Bot.dice[seats[0]])                               # yours are not theirs to see
+        self.assertTrue(all(len(D.Bot.dice[n].dice) == 5 for n in seats[1:]))
+        e.lua.execute("""
+            local D = ControllerCamHUD.ns.LiarsDice
+            local real = D.OnMove
+            D.moves = {}
+            D.OnMove = function(t, sender, payload)    -- (every move, and when it came)
+                D.moves[#D.moves + 1] = { at = GetTime(), who = sender, what = payload }
+                return real(t, sender, payload)
+            end
+        """)
+        rounds = set()
+        for _ in range(1200):
+            v = D.view
+            if v.phase == "over":
+                break
+            rounds.add(v.round)
+            self.assertTrue(all(len(s.dice) == 0 for s in v.seats.values()) or v.phase == "show")
+            if D.MyTurn():
+                self.assertEqual(plain(W.frame.turn.text), "Your turn")       # alone: no clock on your turn
+                self.assertTrue(self.press(e, W, "PAD3" if v.bid else "PAD1"))   # call it, or open low
+            e.update(0.5, 0.25)
+        v = D.view
+        self.assertEqual(v.phase, "over")
+        self.assertGreaterEqual(len(rounds), 5)
+        moves = list(D.moves.values())
+        self.assertTrue(any(m.who != seats[0] and m.what.startswith("b") for m in moves))   # they bid,
+        self.assertTrue(any(m.who != seats[0] and m.what in ("l", "e") for m in moves))     # and they call
+        for a, b in zip(moves, moves[1:]):
+            if b.who != seats[0]:
+                self.assertGreaterEqual(b.at - a.at, D.Bot.WAIT - 0.01)       # a moment before each goblin's move
+        left = [s.count for s in v.seats.values()]
+        self.assertEqual(sorted(left)[:2], [0, 0])                            # one player has dice left
+        self.assertGreater(left[v.winner - 1], 0)
+        won = v.winner == 1
+        m = D.Mine()
+        self.assertEqual((m.chips, m.games, m.won), (1100 if won else 950, 1, 1 if won else 0))
+        self.assertEqual(W.frame.banner.text, "You win 150" if won else "%s wins the game" % seats[v.winner - 1])
+        self.assertIn("New game", plain(W.frame.hint.text))
+        self.assertIn("Leave the table", plain(W.frame.hint.text))
+        self.assertTrue(self.press(e, W, "PAD1"))                             # A: another game
+        v = D.view
+        self.assertEqual((v.game, v.round, v.phase, v.total), (2, 1, "bid", 15))
+        self.assertEqual(v.toAct, 2)                                          # the next seat opens the next game
+        self.assertEqual(D.Mine().chips, (1100 if won else 950) - 50)
+        self.assertTrue(self.press(e, W, "PAD4"))                             # Y: leave? in a game it asks first
+        self.assertIsNotNone(D.practice)
+        self.assertIn("Leave: press again", plain(W.frame.hint.text))
+        self.assertTrue(self.press(e, W, "PAD4"))
+        self.assertIsNone(D.practice)
+        self.assertEqual(D.Mine().games, 2)                                   # the ante stays, the game counts
+        self.assertIn("Play against 2 goblins", plain(W.frame.hint.text))
+        e.update(6, 0.5)                                                      # (no goblin moves after you left)
+        self.assertIn("liar's dice: no table seen", D.Describe())
+        self.assertEqual(e.errors(), [])
+
+    def test_dice_out_of_chips_the_table_gives_a_new_stack(self):
+        e, D, W = self.dice(db="{ v = 9, liarsDice = { chips = 20, games = 4, won = 1, most = 1300 } }")
+        self.assertEqual(W.frame.chips.text, "20 chips")
+        out = len(e.mock.printed)
+        self.assertTrue(self.press(e, W, "PAD1"))
+        self.assertIn("Out of chips: the table gives you a new stack of 1000.",
+                      "\n".join(list(e.mock.printed.values())[out:]))
+        m = D.Mine()
+        self.assertEqual((m.chips, m.games, m.won, m.most), (950, 4, 1, 1300))
         self.assertEqual(e.errors(), [])
 
     # 2026-12-11, the user: "if playing solo, the goal is to bust the house out"; and the first achievement, "earning
@@ -45400,7 +45947,7 @@ class TableLook(unittest.TestCase):
     blackjack = SoloTableGames.blackjack
     stack = SoloTableGames.stack
     press = SoloTableGames.press
-    WINDOWS = ("PokerWindow.lua", "BlackjackWindow.lua", "DuelWindow.lua")
+    WINDOWS = ("PokerWindow.lua", "BlackjackWindow.lua", "DuelWindow.lua", "LiarsDiceWindow.lua")
 
     def sounds(self, e):
         e.lua.execute("PLAYED = {} PlaySound = function(kit, channel) PLAYED[#PLAYED + 1] = kit; return true end")
@@ -45409,11 +45956,12 @@ class TableLook(unittest.TestCase):
     def test_every_table_game_is_drawn_from_the_one_shared_look(self):
         e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
         U = e.ns.TableUI
-        for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow")):
+        for cmd, name in (("poker", "PokerWindow"), ("blackjack", "BlackjackWindow"), ("duel", "DuelWindow"),
+                          ("dice", "LiarsDiceWindow")):
             e.cmd(cmd)
             f = e.ns[name].frame
             self.assertTrue(f.wide and f.width >= U.MIN.w and f.height >= U.MIN.h, name)   # (beside the chat)
-            if name != "DuelWindow":                                           # (laid out once, scaled to the window)
+            if name in ("PokerWindow", "BlackjackWindow"):                     # (laid out once, scaled to the window)
                 self.assertIsNotNone(f.stage, name)
                 self.assertGreaterEqual(f.stageScale, U.STAGE_SCALE[1], name)
             self.assertIsNotNone(f.felt, name)
@@ -45471,6 +46019,192 @@ class TableLook(unittest.TestCase):
         e.update(3, 0.25)
         self.assertEqual(len(played()), before)                                # quiet
         self.assertEqual(e.errors(), [])
+
+    # ---- Liar's Dice -------------------------------------------------------------------------------------------
+    def dice_alone(self, e, rolls=None, goblins=None):
+        """Sit down against goblins who do what the test says (D.Bot.Choose = e.goblin), with the dice named."""
+        if rolls:
+            stack_rolls(e, rolls)
+        if goblins:
+            e.lua.execute("ControllerCamHUD.ns.db.diceBots = %d" % goblins)
+        e.cmd("dice")
+        D, W = e.ns.LiarsDice, e.ns.LiarsDiceWindow
+        e.goblin = "l"
+        e.lua.globals().GOBLIN = lambda v: e.goblin if not callable(e.goblin) else e.goblin(v)
+        e.lua.execute("ControllerCamHUD.ns.LiarsDice.Bot.Choose = function(v) return GOBLIN(v) end")
+        self.assertTrue(W.Pad(W, "PAD1"))
+        return D, W
+
+    def test_a_call_at_the_dice_table_is_a_moment_cups_lift_the_dice_that_count_light_up_a_die_leaves(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"]), 5)
+        played = self.sounds(e)
+        D, W = self.dice_alone(e, [[1, 1, 5, 5, 6], [2, 3, 5, 6, 6], [1, 2, 2, 4, 4]])
+        U, F = e.ns.TableUI, W.frame
+        me = e.mock.units.player.name
+        e.update(0.6, 0.05)
+        self.assertIn(862, played())                                          # dice under the cups
+        cups = [W.seats[i].cup for i in (1, 2)]
+        self.assertTrue(all(c.shown and not c.lifted for c in cups))
+        self.assertEqual([c.count.text for c in cups], ["5", "5"])            # how many dice each cup hides
+        self.assertFalse(any(d.shown for s in (W.seats[1], W.seats[2]) for d in s.dice.values()))
+        self.assertEqual([d.pips for d in W.dice.values()], [1, 1, 5, 5, 6])  # yours: face up, to you
+        D.SetPick(7, 5)
+        W.Refresh(W)
+        self.assertTrue(W.Pad(W, "PAD1"))                                     # seven fives: one too many
+        self.assertIn(856, played())
+        self.assertRegex(F.bid.text, r"^7 x ")
+        self.assertEqual(F.who.text, "Your bid")
+        e.update(D.Bot.WAIT + 0.1, 0.05)                                      # the goblin: "Liar!"
+        self.assertEqual(D.view.phase, "show")
+        self.assertIn(3175, played())
+        goblin = W.seats[1].name.text
+        self.assertEqual(F.who.text, "%s calls %s a liar" % (goblin, me))
+        self.assertEqual(plain(W.seats[1].said.text), "Liar!")
+        self.assertFalse(F.banner.shown)                                      # not yet: first the cups
+        e.update(0.2, 0.05)
+        self.assertFalse(cups[0].lifted)                                      # one cup after another
+        e.update(0.25, 0.05)
+        self.assertTrue(cups[0].lifted and not cups[1].lifted)
+        self.assertEqual([d.pips for d in W.seats[1].dice.values()], [2, 3, 5, 6, 6])
+        e.update(0.3, 0.05)
+        self.assertTrue(cups[1].lifted)
+        e.update(0.3, 0.05)
+        self.assertFalse(cups[0].shown or cups[1].shown)                      # risen and gone
+        self.assertFalse(any(d.glow.shown for d in W.dice.values()))
+        e.update(0.45, 0.05)                                                  # the count begins
+        lit = lambda dice: [bool(d.glow.shown) for d in dice.values()]
+        self.assertEqual(lit(W.dice)[0], True)                                # a wild one counts
+        self.assertRegex(plain(F.status.text), r"^Under the cups: [12] x ")
+        self.assertEqual(W.dice[5].alpha, U.UNLIT)                            # a six: dimmed beside the lit ones
+        e.update(3, 0.05)                                                     # ... to the end
+        self.assertEqual(lit(W.dice), [True, True, True, True, False])
+        self.assertEqual(lit(W.seats[1].dice), [False, False, True, False, False])
+        self.assertEqual(lit(W.seats[2].dice), [True, False, False, False, False])
+        self.assertRegex(plain(F.status.text), r"^6 x .* under the cups: a lie\. %s loses a die\.$" % me)
+        self.assertEqual(F.banner.text, "You lose a die")
+        self.assertTrue(F.banner.shown)
+        self.assertIn(846, played())
+        self.assertTrue(W.dice[5].lost)                                       # your last die: reddens and leaves
+        e.update(U.LOSE + 0.2, 0.05)
+        self.assertFalse(W.dice[5].shown)
+        self.assertEqual(W.seats[1].cup.count.text, "5")
+        e.update(D.SHOWN, 0.25)                                               # the next round
+        self.assertEqual((D.view.phase, D.view.round, D.view.toAct), ("bid", 2, 1))
+        self.assertTrue(all(c.shown and not c.lifted for c in cups))          # the cups are down again
+        self.assertEqual([bool(d.shown) for d in W.dice.values()], [True, True, True, True, False])
+        self.assertFalse(any(d.glow.shown for d in W.dice.values()))
+        self.assertEqual([d.alpha for d in list(W.dice.values())[:4]], [1, 1, 1, 1])
+        self.assertEqual(e.errors(), [])
+
+    def test_with_animations_reduced_a_call_at_the_dice_table_shows_its_end_at_once(self):
+        e = seeded(Env(modules=["ControllerCam_HUD_Cards"], db="{ v = 9, reduceMotion = true }"), 5)
+        D, W = self.dice_alone(e, [[1, 1, 5, 5, 6], [2, 3, 5, 6, 6], [1, 2, 2, 4, 4]])
+        D.SetPick(6, 5)
+        W.Refresh(W)
+        self.assertTrue(W.Pad(W, "PAD1"))                                     # six fives: true
+        e.update(D.Bot.WAIT + 0.1, 0.05)
+        self.assertEqual(D.view.phase, "show")
+        self.assertFalse(W.seats[1].cup.shown)
+        self.assertEqual([d.pips for d in W.seats[1].dice.values()], [2, 3, 5, 6, 6])
+        self.assertIn("under the cups: the bid stands.", plain(W.frame.status.text))
+        self.assertEqual(W.frame.banner.text, "%s loses a die" % W.seats[1].name.text)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_dice_table_keeps_its_parts_apart_at_a_tvs_size_with_large_text(self):
+        """At 1024 x 576 with the HUD's text at 1.5 (a TV), and on a monitor at 1: four goblins' cups across the
+        top, the standing bid in the middle, your dice along the bottom with the bid you are setting beside them.
+        Nothing lies on anything else and all of it is on the table: as you open, with a bid standing, and with
+        every cup lifted."""
+        import sys
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import layout
+        for screen, text in (((1024, 576), 1.5), ((1366, 768), 1), ((1024, 576), 1)):
+            e = seeded(layout.new_env(screen=screen, game_frames=[], modules=["ControllerCam_HUD_Cards"],
+                                      db="{ v = 9, textScale = %s }" % text), 5)
+            D, W = self.dice_alone(e, goblins=4)
+            e.goblin = lambda v: "b%d.%d" % (v.bid[1] + 1, v.bid[2])          # (each one die more)
+            U, F = e.ns.TableUI, W.frame
+            where = "%s at %s" % (screen, text)
+
+            def rect(x):
+                r = e.lay.rect(x)
+                r = r[0] if isinstance(r, tuple) else r
+                self.assertTrue(r, "no place for a part of the window")
+                return (r[1], r[2], r[3], r[4])                               # left, bottom, right, top
+
+            def cross(a, b, by=0.5):
+                return min(a[2], b[2]) - max(a[0], b[0]) > by and min(a[3], b[3]) - max(a[1], b[1]) > by
+
+            def inside(r, box, what):
+                self.assertGreaterEqual(r[0], box[0] - 0.5, what)
+                self.assertLessEqual(r[2], box[2] + 0.5, what)
+                self.assertGreaterEqual(r[1], box[1] - 0.5, what)
+                self.assertLessEqual(r[3], box[3] + 0.5, what)
+
+            def check(state):
+                U.Settle(F)
+                W.Refresh(W)
+                U.Settle(F)
+                body = rect(F.body)
+                seats = [W.seats[i] for i in range(1, W.shown + 1)]
+                self.assertEqual(len(seats), 4, where)
+                parts = {"seat %d" % (i + 1): [rect(s)] for i, s in enumerate(seats)}
+                parts["your dice"] = [rect(d) for d in W.dice.values() if d.shown]
+                self.assertGreaterEqual(len(parts["your dice"]), 4 if D.view.phase == "show" else 5)
+                for name in ("who", "bid", "status", "mine", "pick", "how", "chips", "fair"):
+                    if plain(F[name].text or "").strip():
+                        parts[name] = [rect(F[name])]
+                for name in state:
+                    self.assertIn(name, parts, "%s, %s" % (where, state))
+                names = list(parts)
+                for name, rects in parts.items():                             # all of it on the table
+                    for r in rects:
+                        inside(r, body, "%s: %s, %s" % (name, where, state))
+                for i, a in enumerate(names):                                 # nothing on anything else
+                    for b in names[i + 1:]:
+                        for ra in parts[a]:
+                            for rb in parts[b]:
+                                self.assertFalse(cross(ra, rb), "%s on %s: %s, %s" % (a, b, where, state))
+                for a, b in zip(parts["your dice"], parts["your dice"][1:]):
+                    self.assertLessEqual(a[2], b[0], where)
+                side = parts["your dice"][0][2] - parts["your dice"][0][0]
+                self.assertGreaterEqual(side, W.MINE.min, where)              # large enough to read across a room
+                for i, s in enumerate(seats):                                 # and in each seat: name, cup or dice, bid
+                    box = rect(s)
+                    inner = {"name": [rect(s.name)], "said": [rect(s.said)]}
+                    if s.cup.shown:
+                        inner["cup"] = [rect(s.cup)]
+                    shown = [rect(d) for d in s.dice.values() if d.shown]
+                    if shown:
+                        inner["dice"] = shown
+                        for a, b in zip(shown, shown[1:]):
+                            self.assertLessEqual(a[2], b[0], where)
+                    self.assertTrue("cup" in inner or "dice" in inner, "%s, %s" % (where, state))
+                    keys = list(inner)
+                    for k, rects in inner.items():
+                        for r in rects:
+                            inside(r, box, "seat %d %s: %s, %s" % (i + 1, k, where, state))
+                    for x, a in enumerate(keys):
+                        for b in keys[x + 1:]:
+                            for ra in inner[a]:
+                                for rb in inner[b]:
+                                    self.assertFalse(cross(ra, rb), "seat %d: %s on %s: %s, %s" % (i + 1, a, b, where, state))
+                return parts
+
+            e.update(1, 0.1)
+            check(("status", "mine", "pick", "how", "chips"))                 # you open the bidding
+            self.assertTrue(W.Pad(W, "PAD1"))
+            e.update(4 * D.Bot.WAIT + 1, 0.1)                                 # round the table, back to you
+            self.assertTrue(D.MyTurn(), where)
+            check(("who", "bid", "status", "mine", "pick", "how", "chips"))
+            self.assertTrue(W.Pad(W, "PAD3"))                                 # X: "Liar!"
+            e.update(8, 0.1)
+            self.assertEqual(D.view.phase, "show", where)
+            self.assertTrue(all(not W.seats[i].cup.shown for i in range(1, 5)), where)
+            check(("who", "bid", "status", "mine", "chips"))                  # every cup lifted, the verdict said
+            self.assertEqual(e.errors(), [], where)
 
 
 class CardDuel(unittest.TestCase):
@@ -46642,7 +47376,8 @@ class CardDuel(unittest.TestCase):
         import struct
         e = Env(modules=["ControllerCam_HUD_Cards"])
         art = dict(e.ns.Cards.ART.items())
-        for name in ("face", "frame", "back", "gem", "leather", "wood", "slash", "burst", "hourglass"):
+        for name in ("face", "frame", "back", "gem", "leather", "wood", "slash", "burst", "hourglass", "cup",
+                     "die1", "die2", "die3", "die4", "die5", "die6"):
             self.assertIn(name, art)
         for name, path in art.items():
             rel = path.replace("Interface\\AddOns\\", "").replace("\\", os.sep) + ".tga"
