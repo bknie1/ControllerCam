@@ -1767,6 +1767,8 @@ S'obtient en battant %d %s (%d jusqu'ici)
 kobolds
 gnolls
 troggs
+Réussissez le premier niveau de la Bourse
+Ou : %s auprès d'une ville gobeline
 Vaincs %d %s
 Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
 Partie de Tinderbox %d : un HUD a joué une carte qu'il n'avait pas.

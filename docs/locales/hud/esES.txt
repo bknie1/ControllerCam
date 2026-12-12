@@ -1767,6 +1767,8 @@ Se gana derrotando a %d %s (%d hasta ahora)
 kóbolds
 gnolls
 troggs
+Supera el primer nivel de la Bolsa
+O bien: %s con una ciudad goblin
 Derrota a %d %s
 Derrota a un élite, raro o jefe entre los %s, o a %d de ellos
 Partida de Tinderbox %d: un HUD jugó una carta que no tenía.

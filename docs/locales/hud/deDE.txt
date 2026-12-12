@@ -1767,6 +1767,8 @@ Verdient durch den Sieg über %d %s (bisher %d)
 Kobolde
 Gnolle
 Troggs
+Schaffe die erste Stufe der Börse
+Oder: %s bei einer Goblinstadt
 Besiege %d %s
 Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
 Tinderbox-Partie %d: Ein HUD hat eine Karte gespielt, die es nicht hatte.

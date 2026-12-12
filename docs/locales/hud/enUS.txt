@@ -1767,6 +1767,8 @@ Earned by defeating %d %s (%d so far)
 kobolds
 gnolls
 troggs
+Pass the Exchange's first level
+Or: %s with a goblin town
 Defeat %d %s
 Defeat an elite, rare or boss among the %s, or %d of them
 Tinderbox match %d: a HUD played a card it did not hold.

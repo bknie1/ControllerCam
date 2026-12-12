@@ -518,6 +518,19 @@ D.KIN_WORDS = {
     gnoll = { "gnoll", "гнолл", "놀 ", "豺狼人" },
     trogg = { "trogg", "трогг", "트로그", "穴居人" },
 }
+-- Kinds whose names don't say what they are, hand-gathered (the game's English names: clans and places)
+D.KIN_NAMES = {
+    gnoll = { "riverpaw ", "mosshide ", "shadowhide ", "redridge mongrel", "redridge poacher", "redridge brute",
+              "redridge mystic", "redridge basher", "redridge alpha", "redridge thrasher", "hogger" },
+    kobold = { "tunnel rat " },
+    trogg = { "rockjaw ", "stonesplinter ", "stonevault " },
+}
+-- Where a card comes from besides defeats (docs/tinderbox/mercenaries.md, Sources). exchange: a level of the HUD's
+-- Exchange passed (its lesson's key); standing: the goblin towns' (Booty Bay, Gadgetzan, Ratchet, Everlook), the
+-- card's rank reached at Friendly, Honored or Revered with any of them, read from the game's own reputation
+D.EXCHANGE_CARDS = { mrglcoin = "index" }
+D.GOBLIN_TOWNS = { 21, 369, 470, 577 }
+D.STANDING_FOR = { 5, 6, 7 }           -- (Friendly, Honored, Revered: a rank 1, 2, 3 card)
 
 ---------------------------------------------------------------------------
 -- The class road: a class's forty cards, earned in this order by playing (Embers), the first ones from the start.
@@ -995,7 +1008,34 @@ local function Kin(name, kind)
     for _, w in ipairs(D.KIN_WORDS[kind] or {}) do
         if low:find(w, 1, true) then return true end
     end
+    for _, w in ipairs(D.KIN_NAMES[kind] or {}) do
+        if low:sub(1, #w) == w then return true end
+    end
     return false
+end
+
+-- Your best standing with the goblin towns, as the game keeps it (1 Hated to 8 Exalted; 0 when it can't say)
+function D.GoblinStanding()
+    local best = 0
+    for _, id in ipairs(D.GOBLIN_TOWNS) do
+        local at
+        if C_Reputation and C_Reputation.GetFactionDataByID then
+            local ok, data = pcall(C_Reputation.GetFactionDataByID, id)
+            if ok and type(data) == "table" then at = tonumber(data.reaction) end
+        end
+        if not at and GetFactionInfoByID then
+            local ok, _, _, standing = pcall(GetFactionInfoByID, id)
+            if ok then at = tonumber(standing) end
+        end
+        if at and at > best then best = at end
+    end
+    return best
+end
+
+-- Has this level of the Exchange been passed? (its record lives in the HUD's own saved data)
+function D.ExchangePassed(lesson)
+    local x = ns.db and ns.db.exchange
+    return type(x) == "table" and type(x.passed) == "table" and x.passed[lesson] ~= nil
 end
 local function Murloc(name) return Kin(name, "murloc") end
 D.IsMurloc, D.IsKin = Murloc, Kin
@@ -1182,6 +1222,11 @@ end
 
 -- Has this card been earned by now? (true, or false and how far: defeats so far, defeats it takes)
 function D.Earns(key)
+    if D.EXCHANGE_CARDS[key] then return D.ExchangePassed(D.EXCHANGE_CARDS[key]), 0, 1 end
+    if D.SET_OF[key] and D.SET_OF[key].key == "trade"
+        and D.GoblinStanding() >= D.STANDING_FOR[D.CARDS[key].rank or 1] then
+        return true
+    end
     local band = D.BAND_OF[key]
     if band then
         local n = D.BandProgress(band)
@@ -1242,6 +1287,7 @@ D.SET_WORDS = SET_WORDS
 function D.HowToEarn(key)
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return "" end
+    if D.EXCHANGE_CARDS[key] then return D.Goal(key) end
     local worth = D.Progress(set)
     local words = SET_WORDS[set.words or set.key] or set.key
     if c.rank == 3 then
@@ -1254,7 +1300,23 @@ end
 -- A card not earned yet, as its face shows it: the goal that earns it and how far along you are ("Defeat 25
 -- beasts", "12 / 25"), and nothing of the card itself
 local BAND_WORDS = { kobold = L["kobolds"], gnoll = L["gnolls"], trogg = L["troggs"] }
+local function StandingName(id)
+    local name = _G and _G["FACTION_STANDING_LABEL" .. id]
+    return type(name) == "string" and name ~= "" and name or ({ [5] = "Friendly", [6] = "Honored", [7] = "Revered" })[id]
+end
+local Goal
 function D.Goal(key)
+    if D.EXCHANGE_CARDS[key] then
+        return L["Pass the Exchange's first level"], (D.ExchangePassed(D.EXCHANGE_CARDS[key]) and "1" or "0") .. " / 1"
+    end
+    local goal, progress = Goal(key)
+    local set = D.SET_OF[key]
+    if set and set.key == "trade" then                       -- (or the goblin towns' standing)
+        goal = goal .. "\n" .. L["Or: %s with a goblin town"]:format(StandingName(D.STANDING_FOR[D.CARDS[key].rank or 1]))
+    end
+    return goal, progress
+end
+function Goal(key)
     local band = D.BAND_OF[key]
     if band then
         local n, need = D.BandProgress(band), D.CARDS[key].need
@@ -1280,3 +1342,4 @@ events:SetScript("OnEvent", ns.Protect(function()
     end)
 end))
 pcall(events.RegisterEvent, events, "PLAYER_REGEN_ENABLED")
+pcall(events.RegisterEvent, events, "UPDATE_FACTION")            -- (a goblin town's standing reached)
