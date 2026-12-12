@@ -32522,6 +32522,22 @@ class Narrative(unittest.TestCase):
         self.assertEqual((card.at, card.points[1][1], card.points[1][3]), ("left", "TOPRIGHT", "TOPLEFT"))
         self.assertEqual(e.errors(), [])
 
+    def test_under_the_shop_window_the_card_goes_below_its_tabs_and_smart_sell(self):
+        e = Env()
+        N = e.ns.Narrative
+        e.lua.execute("""
+            MerchantFrame = CreateFrame("Frame", "MerchantFrame", UIParent); MerchantFrame:Show()
+            MerchantFrame:SetSize(336, 444)
+            MerchantFrame.GetTop = function() return 750 end
+            MerchantFrame.GetBottom = function() return 306 end
+            MerchantFrameTab1 = CreateFrame("Button", "MerchantFrameTab1", MerchantFrame); MerchantFrameTab1:Show()
+            MerchantFrameTab1.GetBottom = function() return 276 end
+            UIParent.GetTop = function() return 768 end""")
+        card = N.Speak("vendor", e.g.MerchantFrame, e.lua.table(name="Vendor"), "Have a look.")
+        self.assertEqual(card.at, "under")
+        self.assertEqual(card.points[1][5], -(30 + N.GAP))                     # (below the tab row, not over it)
+        self.assertEqual(e.errors(), [])
+
     def test_your_monologue_hangs_under_your_unit_frame(self):
         e = Env()
         N = e.ns.Narrative
