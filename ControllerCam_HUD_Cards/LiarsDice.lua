@@ -68,12 +68,11 @@ end
 -- The dice
 ---------------------------------------------------------------------------
 -- The dice of the player at this place in the round's order, from the round's key (every seat's sealed number):
--- the same key, the same dice, on every HUD. Lowest first. (The hash's second half: its first half changes too
--- evenly from one die to the next, which gave five different faces nearly every roll.)
+-- the same key, the same dice, on every HUD. Lowest first. (T.Die: an even die.)
 function D.Roll(key, pos, n)
     local roll = {}
     for i = 1, n do
-        roll[i] = tonumber(T.Hash(key .. "/" .. pos .. "/" .. i):sub(9, 16), 16) % 6 + 1
+        roll[i] = T.Die(key .. "/" .. pos .. "/" .. i, 6)
     end
     table.sort(roll)
     return roll

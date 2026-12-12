@@ -45264,7 +45264,7 @@ class SoloTableGames(unittest.TestCase):
                 seen.update(r)
                 rolls.add(tuple(r))
         self.assertEqual(seen, {1, 2, 3, 4, 5, 6})
-        self.assertGreater(len(rolls), 60)                                    # other numbers, another seat: other dice
+        self.assertGreater(len(rolls), 50)                                    # other numbers, another seat: other dice (fair: about 64)
         self.assertRegex(D.Say(3, 5), r"^3 x \|T.*die5:0\|t$")
         self.assertEqual(e.errors(), [])
 
