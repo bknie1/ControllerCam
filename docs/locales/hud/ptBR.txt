@@ -1576,6 +1576,7 @@ Fogo
 Gélido
 Arcano
 Feitiço
+Pague %d moedas
 %d de ataque, ou %d contra uma fortaleza com %d ou menos
 %d de ataque por cada golpe que você levou da última vez
 %d investidas de %d
@@ -1686,6 +1687,7 @@ A fortaleza dele perde %d no início de cada um dos próximos %d turnos dele
 Ele começa o próximo turno com %d de energia a menos
 Você começa o próximo turno com %d de energia a mais
 Este bloqueio dura até o início do seu próximo turno
+Ganhe %d moedas
 Compre %d carta, %d a mais depois de outro murloc neste turno
 Compre %d carta
 A última carta que você descartou volta para a sua mão
@@ -1743,6 +1745,7 @@ Sem mais cópias: 4 de uma carta comum, 2 de uma rara, 1 de uma carta de uma vez
 Nenhum Golpe ou Guarda para trocar.
 Nenhum mascote em jogo.
 Já há uma armadilha armada.
+Moedas insuficientes para esta carta.
 Chegando %d
 Chegando %d (%d investidas)
 Todo ataque erra
@@ -1756,6 +1759,8 @@ Combo %d
 Armadilhas %d
 Envenenado: %d por %d turnos
 Monte de compra %d, descarte %d
+Moedas %d
+Achados %d
 +%d em cada ataque
 +%d em cada bloqueio
 +%d em cada murloc

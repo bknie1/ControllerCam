@@ -1576,6 +1576,7 @@ Feuer
 Frost
 Arkan
 Zauber
+Zahle %d Münzen
 %d Angriff, oder %d gegen eine Festung mit %d oder weniger
 %d Angriff für jeden Treffer, den du zuletzt eingesteckt hast
 %d Hiebe zu je %d
@@ -1686,6 +1687,7 @@ Ihre Festung verliert %d zu Beginn jedes ihrer nächsten %d Züge
 Sie beginnen ihren nächsten Zug mit %d Energie weniger
 Du beginnst deinen nächsten Zug mit %d Energie mehr
 Dieser Block hält bis zum Beginn deines nächsten Zuges
+Erhalte %d Münzen
 Ziehe %d Karte, %d mehr nach einem anderen Murloc in diesem Zug
 Ziehe %d Karte
 Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
@@ -1743,6 +1745,7 @@ Keine weiteren Kopien: 4 einer gewöhnlichen Karte, 2 einer seltenen, 1 einer Ka
 Kein Schlag und keine Abwehr mehr zum Tauschen.
 Kein Begleiter im Spiel.
 Es ist schon eine Falle gestellt.
+Nicht genug Münzen für diese Karte.
 Eingehend %d
 Eingehend %d (%d Hiebe)
 Jeder Angriff verfehlt
@@ -1756,6 +1759,8 @@ Combo %d
 Fallen %d
 Vergiftet: %d für %d Züge
 Nachziehstapel %d, Ablage %d
+Münzen %d
+Funde %d
 +%d auf jeden Angriff
 +%d auf jeden Block
 +%d auf jeden Murloc

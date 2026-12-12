@@ -1576,6 +1576,7 @@ Fuego
 Escarcha
 Arcano
 Hechizo
+Paga %d monedas
 %d de ataque, o %d contra una fortaleza con %d o menos
 %d de ataque por cada golpe que recibiste la última vez
 %d embates de %d
@@ -1686,6 +1687,7 @@ Su fortaleza pierde %d al empezar cada uno de sus próximos %d turnos
 Empieza su próximo turno con %d de energía menos
 Empiezas tu próximo turno con %d de energía más
 Este bloqueo se mantiene hasta el inicio de tu próximo turno
+Gana %d monedas
 Roba %d carta, %d más tras otro múrloc este turno
 Roba %d carta
 Tu última carta descartada vuelve a tu mano
@@ -1743,6 +1745,7 @@ No caben más copias: 4 de una carta común, 2 de una rara, 1 de una de una vez 
 No quedan golpes ni guardias que cambiar.
 No hay mascota en juego.
 Ya hay una trampa puesta.
+No tienes monedas suficientes para esta carta.
 Entrante %d
 Entrante %d (%d embates)
 Todo ataque falla
@@ -1756,6 +1759,8 @@ Combo %d
 Trampas %d
 Envenenado: %d durante %d turnos
 Mazo de robo %d, descartes %d
+Monedas %d
+Hallazgos %d
 +%d a cada ataque
 +%d a cada bloqueo
 +%d a cada múrloc

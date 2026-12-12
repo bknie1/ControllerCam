@@ -1576,6 +1576,7 @@ Fire
 Frost
 Arcane
 Spell
+Pay %d coin
 %d attack, or %d against a Stronghold at %d or less
 %d attack for each hit you took last time
 %d swings of %d
@@ -1686,6 +1687,7 @@ Their Stronghold loses %d at the start of each of their next %d turns
 They start their next turn with %d energy less
 You start your next turn with %d energy more
 This block stays through the start of your next turn
+Gain %d coin
 Draw %d card, %d more after another Murloc this turn
 Draw %d card
 Your last discarded card comes back to your hand
@@ -1743,6 +1745,7 @@ No more copies: 4 of a common card, 2 of a rare one, 1 of a once-a-match card.
 No Strike or Guard left to swap out.
 No pet in play.
 A trap is set already.
+Not enough coin for this card.
 Incoming %d
 Incoming %d (%d swings)
 Every attack misses
@@ -1756,6 +1759,8 @@ Combo %d
 Traps %d
 Poisoned: %d for %d turns
 Draw pile %d, discards %d
+Coin %d
+Finds %d
 +%d on each attack
 +%d on each block
 +%d on each Murloc

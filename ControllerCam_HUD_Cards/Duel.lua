@@ -51,6 +51,11 @@ D.POINTS = 5            -- a Rogue's combo points at most
 D.FIRST_LESS = 1        -- energy less on the first player's first turn (going first: 49% of wins, was 56%)
 D.ELEMENTS = { "earth", "fire", "water", "air" }   -- a Shaman's totems: one of each in play
 D.HARMONY = 1           -- energy more each turn with a totem of every element in play
+-- Stores: counts a side keeps from turn to turn for the match (docs/tinderbox/mercenaries.md), each with its top.
+-- Every match starts them at 0; none is carried out of it. A card gains some (c.gain = { coin = 2 }) or pays some
+-- (c.pay = { coin = 3 }: it can't be played without them). In the order the window lists them
+D.STORES = { coin = 20, finds = 5 }
+D.STORE_ORDER = { "coin", "finds" }
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player")) end
@@ -154,7 +159,8 @@ local function NewSide(deck, key)
                 swings = {}, evade = 0, dodge = 0, counter = 0, immune = false, spikes = 0, soak = 0, saved = false,
                 recent = 0, crusade = 0, fury = 0, traps = {}, petUp = 0, rapid = 0, sure = false, focus = 0,
                 dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0, totems = {}, shocked = false,
-                most = 0, bonus = 0 }
+                most = 0, bonus = 0, stores = {}, income = 0 }
+    for name in pairs(D.STORES) do s.stores[name] = 0 end
     if key then
         for i, place in ipairs(T.Order(#deck, key)) do s.draw[i] = place end
     else
@@ -197,6 +203,23 @@ local function Count(s, field, tribe)
     return n
 end
 D.Count = Count
+
+-- A store's count, and a change to it (kept between 0 and its top): what it changed by
+local function Store(s, name) return s.stores[name] or 0 end
+local function Put(s, name, n)
+    local before = Store(s, name)
+    s.stores[name] = math.max(0, math.min(D.STORES[name] or 0, before + (n or 0)))
+    return s.stores[name] - before
+end
+D.Store, D.Put = Store, Put
+
+-- Can this side pay what the card asks of its stores? (false, and the store it is short of)
+local function CanPay(s, c)
+    for _, name in ipairs(D.STORE_ORDER) do
+        if c.pay and c.pay[name] and Store(s, name) < c.pay[name] then return false, name end
+    end
+    return true
+end
 
 -- Lasting cards in play, besides the Seal and the Aura (a pet, the totems)
 local function Lasting(s)
@@ -436,6 +459,8 @@ function D.CanPlay(f, who, place)
     if c.finisher and s.points == 0 then return false, "points" end
     if c.shock and s.shocked then return false, "shock" end
     if c.hurt and s.health <= c.hurt then return false, "health" end
+    local paid, short = CanPay(s, c)
+    if not paid then return false, short end
     if c.banner and not (c.seal or c.aura or c.pet or c.totem) and Lasting(s) >= D.LASTING then return false, "lasting" end
     return true
 end
@@ -633,6 +658,14 @@ local function Apply(f, who, key)
         s.pierceTurn = math.max(s.pierceTurn, p)
         for _, w in ipairs(s.swings) do w.pierce = math.max(w.pierce or 0, p) end
     end
+    if c.pay or c.gain then                                  -- (stores: what it pays first, then what it gains)
+        for name, n in pairs(c.pay or {}) do Put(s, name, -n) end
+        for name, n in pairs(c.gain or {}) do
+            local got = Put(s, name, n)
+            out.gained = out.gained or {}
+            out.gained[name] = (out.gained[name] or 0) + got
+        end
+    end
     if c.cp then                                             -- (combo points: Seal Fate adds to each)
         s.points = math.min(D.POINTS, s.points + c.cp + ((c.attack or 0) > 0 and Count(s, "cpUp") or 0))
     end
@@ -692,7 +725,7 @@ local function Play(f, who, place)
     f.last = { who = who, key = key, attack = attack, block = block, rolls = rolls, stole = f.stole,
                mended = out.mended, judged = out.judged, chain = out.chain, echo = out.echo, sprung = out.sprung,
                stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
-               element = out.element, recalled = out.recalled }
+               element = out.element, recalled = out.recalled, gained = out.gained }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end

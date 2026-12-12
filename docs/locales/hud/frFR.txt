@@ -1576,6 +1576,7 @@ Feu
 Givre
 Arcanes
 Sort
+Paie %d pièces
 %d d'attaque, ou %d contre une forteresse à %d ou moins
 %d d'attaque pour chaque coup reçu la dernière fois
 %d coups de %d
@@ -1686,6 +1687,7 @@ Sa forteresse perd %d au début de chacun de ses %d prochains tours
 Il commence son prochain tour avec %d d'énergie en moins
 Tu commences ton prochain tour avec %d d'énergie en plus
 Ce blocage tient jusqu'au début de ton prochain tour
+Gagne %d pièces
 Pioche %d carte, %d de plus après un autre murloc ce tour-ci
 Pioche %d carte
 Ta dernière carte défaussée revient dans ta main
@@ -1743,6 +1745,7 @@ Plus de copies : 4 d'une carte commune, 2 d'une rare, 1 d'une carte une fois par
 Plus de Frappe ni de Garde à échanger.
 Aucun familier en jeu.
 Un piège est déjà posé.
+Pas assez de pièces pour cette carte.
 En approche %d
 En approche %d (%d coups)
 Toute attaque rate
@@ -1756,6 +1759,8 @@ Combo %d
 Pièges %d
 Empoisonné : %d pendant %d tours
 Pioche %d, défausse %d
+Pièces %d
+Trouvailles %d
 +%d à chaque attaque
 +%d à chaque blocage
 +%d à chaque murloc

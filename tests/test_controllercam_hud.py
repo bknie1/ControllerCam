@@ -47671,6 +47671,38 @@ class CardDuel(unittest.TestCase):
                            " do t = t + w.amount end return t end)()" % seat),
                 e.lua.eval("#ControllerCamHUD.ns.Duel.view.f.sides[%d].swings" % seat))
 
+    def test_stores_are_kept_from_turn_to_turn_paid_from_and_counted_on_the_frame(self):
+        """A store (coin, finds) starts at 0, is kept between turns, never passes its top or goes under 0; a card that
+        pays from one can't be played short of it, and says why; your frame counts what you hold."""
+        e = self.battle()
+        D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
+        lua.execute("""local C = ControllerCamHUD.ns.Duel.CARDS
+            C.testpurse = { cost = 0, gain = { coin = 25, finds = 2 }, icon = 134400 }
+            C.testbuy = { cost = 0, pay = { coin = 3 }, attack = 2, icon = 134400 }""")
+        f = lua.eval(LAY)(lua.table_from(["testpurse", "testbuy", "strike"]))
+        s = f.sides[1]
+        self.assertEqual((D.Store(s, "coin"), D.Store(s, "finds")), (0, 0))  # (every match: none)
+        self.assertEqual(D.CanPlay(f, 1, 2), (False, "coin"))                 # (short of coin: why, for the window)
+        self.assertIn("Not enough coin", W.WHY_OF("coin"))
+        self.assertTrue(D.Play(f, 1, 1))
+        self.assertEqual((D.Store(s, "coin"), D.Store(s, "finds")), (D.STORES.coin, 2))   # (to its top, no further)
+        self.assertEqual(f.last.gained.coin, D.STORES.coin)
+        D.Begin(f, 1, 5)                                                      # (a new turn: kept)
+        self.assertEqual(D.Store(s, "coin"), 20)
+        s.hand = lua.table(2)
+        s.energy = 3
+        self.assertTrue(D.Play(f, 1, 2))
+        self.assertEqual(D.Store(s, "coin"), 17)
+        self.assertEqual(D.Put(s, "coin", -40), -17)                          # (never under 0)
+        self.assertEqual(D.Text("testbuy"), "Pay 3 coin\n2 attack")
+        # your frame counts it
+        D.view.f.sides[D.MySeat()].stores.coin = 4
+        D.view.f.sides[D.MySeat()].stores.finds = 1
+        W.Refresh(W)
+        self.assertIn("Coin 4", plain(W.mine.guard.text))
+        self.assertIn("Finds 1", plain(W.mine.guard.text))
+        self.assertEqual(e.errors(), [])
+
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
         """"+1 block" is one line, never "+1" over "block": the words are made smaller to keep each effect whole (to
         K.SHRINK), and only a sentence too long for that wraps. A name takes two lines at most; nothing is drawn past the

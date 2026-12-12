@@ -776,7 +776,9 @@ local WHY = {
     full = L["No Strike or Guard left to swap out."],
     pet = L["No pet in play."],
     traps = L["A trap is set already."],
+    coin = L["Not enough coin for this card."],
 }
+function W.WHY_OF(why) return WHY[why] end
 
 -- The swings a side has on their way to the other: their total, and how many
 local function Swings(side)
@@ -876,6 +878,10 @@ local function ShowSide(s, side, name, class, who, other, match, acting)
     if side.saved then guard[#guard + 1] = GOLD .. L["Saved at 1, once"] .. "|r" end
     if side.stealth then guard[#guard + 1] = GOLD .. L["In Stealth"] .. "|r" end
     if side.points > 0 then guard[#guard + 1] = GOLD .. L["Combo %d"]:format(side.points) .. "|r" end
+    for _, name in ipairs(D.STORE_ORDER) do                -- (what this side keeps from turn to turn: coin, finds)
+        local n = side.stores and side.stores[name] or 0
+        if n > 0 then guard[#guard + 1] = GOLD .. W.STORE_WORDS[name]:format(n) .. "|r" end
+    end
     if #side.traps > 0 then guard[#guard + 1] = GOLD .. L["Traps %d"]:format(#side.traps) .. "|r" end
     s.guard:SetText(table.concat(guard, "   "))
     if side.venomTurns > 0 then
@@ -899,6 +905,9 @@ local function ShowSide(s, side, name, class, who, other, match, acting)
     if s.aurasSeen and n > s.aurasSeen and s.seenAuras == match then ns.FX.Pop(s.auras[n], 1.8, 0.22) end
     s.aurasShown, s.aurasSeen, s.seenAuras = n, n, match
 end
+
+-- A store, as a side's frame counts it
+W.STORE_WORDS = { coin = L["Coin %d"], finds = L["Finds %d"] }
 
 -- What a card that stays in play does, in a few words (beside the side it is in play for)
 function W.Lasting(key)

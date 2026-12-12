@@ -668,6 +668,7 @@ function D.Text(key, now)
     if c.holy then Add(L["Holy"]) elseif c.shadow then Add(L["Shadow"])
     elseif c.school == "fire" then Add(L["Fire"]) elseif c.school == "frost" then Add(L["Frost"])
     elseif c.school == "arcane" then Add(L["Arcane"]) elseif c.magic then Add(L["Spell"]) end
+    if c.pay and c.pay.coin then Add(L["Pay %d coin"]:format(c.pay.coin)) end   -- (what it takes, before what it does)
     local before = #parts
     if c.finish then Add(L["%d attack, or %d against a Stronghold at %d or less"]:format(c.attack, c.finish, c.finish))
     elseif c.reckon then Add(L["%d attack for each hit you took last time"]:format(c.reckon))
@@ -803,6 +804,7 @@ function D.Text(key, now)
     if c.daze then Add(L["They start their next turn with %d energy less"]:format(c.daze)) end
     if c.surge then Add(L["You start your next turn with %d energy more"]:format(c.surge)) end
     if c.hold then Add(L["This block stays through the start of your next turn"]) end
+    if c.gain and c.gain.coin then Add(L["Gain %d coin"]:format(c.gain.coin)) end
     if c.kinDraw then Add(L["Draw %d card, %d more after another Murloc this turn"]:format(c.draw, c.kinDraw))
     elseif c.draw then Add(L["Draw %d card"]:format(c.draw)) end
     if c.raise then Add(L["Your last discarded card comes back to your hand"]) end

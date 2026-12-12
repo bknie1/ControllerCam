@@ -1576,6 +1576,7 @@ Fuoco
 Gelo
 Arcano
 Incantesimo
+Paga %d monete
 %d di attacco, o %d contro una roccaforte a %d o meno
 %d di attacco per ogni colpo subito l'ultima volta
 %d colpi da %d
@@ -1686,6 +1687,7 @@ La sua roccaforte perde %d all'inizio di ognuno dei suoi prossimi %d turni
 Inizia il suo prossimo turno con %d di energia in meno
 Inizi il tuo prossimo turno con %d di energia in più
 Questo blocco resta fino all'inizio del tuo prossimo turno
+Ottieni %d monete
 Pesca %d carta, %d in più dopo un altro murloc in questo turno
 Pesca %d carta
 L'ultima carta che hai scartato torna nella tua mano
@@ -1743,6 +1745,7 @@ Niente più copie: 4 di una carta comune, 2 di una rara, 1 di una carta una volt
 Nessun Colpo o Guardia da scambiare.
 Nessun famiglio in gioco.
 C'è già una trappola piazzata.
+Non hai abbastanza monete per questa carta.
 In arrivo %d
 In arrivo %d (%d colpi)
 Ogni attacco manca
@@ -1756,6 +1759,8 @@ Combo %d
 Trappole %d
 Avvelenato: %d per %d turni
 Mazzo da pescare %d, scarti %d
+Monete %d
+Scoperte %d
 +%d a ogni attacco
 +%d a ogni blocco
 +%d a ogni murloc
