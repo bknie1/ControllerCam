@@ -1582,6 +1582,11 @@ Lanzar roca
 Bruto trogg
 Clamatierra trogg
 Embestida de Bóveda Pétrea
+Red
+Maldición del túnel
+Corriente de sanación
+Puñalada siniestra
+Bomba de fuego
 Juzgado: %d de ataque
 Juzgado: %d de ataque; tus ataques hacen %d más este turno
 Juzgado: cura %d
@@ -1702,6 +1707,7 @@ Tus troggs dan %d más de bloqueo
 Gana %d hallazgo al empezar tu turno
 Tus ataques hacen %d más este turno por cada gnoll jugado antes
 Convierte todo tu bloqueo en ataque
+Su próxima carta cuesta %d más
 Si tienes un hallazgo, gástalo: tira cada dado dos veces y quédate con el mejor
 Tus ataques de coste 0-1 hacen %d más
 Tus golpes te curan %d
@@ -1817,6 +1823,7 @@ Ignora %d
 Salvado en 1, una vez
 En Sigilo
 Combo %d
+La próxima carta cuesta %d más
 Trampas %d
 Envenenado: %d durante %d turnos
 Mazo de robo %d, descartes %d

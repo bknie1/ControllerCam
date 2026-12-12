@@ -1582,6 +1582,11 @@ Stein werfen
 Troggschläger
 Troggerdrufer
 Ansturm der Steingewölbe
+Netz
+Fluch des Tunnels
+Heilende Strömung
+Finsterer Stich
+Feuerbombe
 Gerichtet: %d Angriff
 Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
 Gerichtet: heilt %d
@@ -1702,6 +1707,7 @@ Deine Troggs geben %d Block mehr
 Erhalte %d Fund zu Beginn deines Zuges
 Deine Angriffe machen diesen Zug %d mehr für jeden davor gespielten Gnoll
 Verwandle deinen ganzen Block in Angriff
+Ihre nächste Karte kostet %d mehr
 Hast du einen Fund, gib ihn aus: wirf jeden Würfel zweimal und nimm den besten
 Deine Angriffe mit Kosten 0-1 machen %d mehr
 Deine Treffer heilen dich um %d
@@ -1817,6 +1823,7 @@ Ignoriert %d
 Bei 1 gerettet, einmal
 Verstohlen
 Combo %d
+Nächste Karte kostet %d mehr
 Fallen %d
 Vergiftet: %d für %d Züge
 Nachziehstapel %d, Ablage %d

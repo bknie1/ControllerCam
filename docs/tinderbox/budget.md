@@ -349,6 +349,8 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Candle Trade | 0 | 4.5 | 3.5 | 129% |  |
 | Kobold Prospector | 1 | special | 5.5 | | |
 | You No Take Candle! | 2 | 10.0 | 9.0 | 111% |  |
+| Net | 0 | 1.8 | 2.0 | 90% |  |
+| Curse of the Tunnel | 0 | 2.5 | 2.0 | 125% |  |
 
 ## Band: Gnoll
 
@@ -360,6 +362,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Gnoll Packleader | 2 | 8.0 | 9.0 | 89% |  |
 | Gnoll Mauler | 2 | 8.0 | 9.0 | 89% |  |
 | Hogger's Charge | 3 | 10.0 | 12.5 | 80% |  |
+| Battle Shout | 0 | 2.0 | 2.0 | 100% |  |
 
 ## Band: Trogg
 
@@ -371,6 +374,20 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Trogg Brute | 2 | 8.7 | 9.0 | 97% |  |
 | Trogg Earthcaller | 2 | 10.4 | 9.0 | 116% |  |
 | Stonevault Rush | 3 | 13.7 | 12.5 | 110% |  |
+| Shield Wall | 1 | 5.4 | 5.5 | 98% |  |
+
+## Borrowed skills
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Battle Shout | 0 | 2.0 | 2.0 | 100% |  |
+| Shield Wall | 1 | 5.4 | 5.5 | 98% |  |
+| Net | 0 | 1.8 | 2.0 | 90% |  |
+| Curse of the Tunnel | 0 | 2.5 | 2.0 | 125% |  |
+| Renew | 1 | 4.8 | 5.5 | 87% |  |
+| Healing Stream | 1 | 4.8 | 5.5 | 87% |  |
+| Sinister Shank | 1 | 5.2 | 5.5 | 95% |  |
+| Firebomb | 1 | 4.8 | 5.5 | 87% |  |
 
 ## Worth a look, furthest out first
 

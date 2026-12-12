@@ -1582,6 +1582,11 @@ Throw Rock
 Trogg Brute
 Trogg Earthcaller
 Stonevault Rush
+Net
+Curse of the Tunnel
+Healing Stream
+Sinister Shank
+Firebomb
 Judged: %d attack
 Judged: %d attack; your attacks do %d more this turn
 Judged: mend %d
@@ -1702,6 +1707,7 @@ Your Troggs give %d more block
 Gain %d find at your turn's start
 Your attacks this turn do %d more for each Gnoll played before it
 Turn all your block into attack
+Their next card costs %d more
 If you hold a find, spend it: roll each die twice and keep the best
 Your 0-1 cost attacks do %d more
 Your hits mend you %d
@@ -1817,6 +1823,7 @@ Ignore %d
 Saved at 1, once
 In Stealth
 Combo %d
+Next card costs %d more
 Traps %d
 Poisoned: %d for %d turns
 Draw pile %d, discards %d

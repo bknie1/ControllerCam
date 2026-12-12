@@ -888,6 +888,7 @@ local function ShowSide(s, side, name, class, who, other, match, acting)
     if side.saved then guard[#guard + 1] = GOLD .. L["Saved at 1, once"] .. "|r" end
     if side.stealth then guard[#guard + 1] = GOLD .. L["In Stealth"] .. "|r" end
     if side.points > 0 then guard[#guard + 1] = GOLD .. L["Combo %d"]:format(side.points) .. "|r" end
+    if (side.tax or 0) > 0 then guard[#guard + 1] = L["Next card costs %d more"]:format(side.tax) end   -- (a curse)
     for _, name in ipairs(D.STORE_ORDER) do                -- (what this side keeps from turn to turn: coin, finds)
         local n = side.stores and side.stores[name] or 0
         if n > 0 then guard[#guard + 1] = GOLD .. W.STORE_WORDS[name]:format(n) .. "|r" end

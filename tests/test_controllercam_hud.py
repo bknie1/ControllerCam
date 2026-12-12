@@ -47264,7 +47264,7 @@ class CardDuel(unittest.TestCase):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         D, lua = e.ns.Duel, e.lua
         creature = list(D.CREATURE.values())
-        self.assertEqual(len(creature), 37)
+        self.assertEqual(len(creature), 41)
         for key in creature:
             self.assertTrue(D.Text(key), key)
             self.assertTrue(D.Name(key), key)
@@ -47933,7 +47933,7 @@ class CardDuel(unittest.TestCase):
         # the window: your collection between matches, X brings the picked card
         e.cmd("duel")
         W = e.ns.DuelWindow
-        self.assertIn("6 of 37 cards in collection. Drafting 4 of 5", W.frame.label.text)
+        self.assertIn("6 of 41 cards in collection. Drafting 4 of 5", W.frame.label.text)
         self.assertEqual(D.Row()[0], "cards")
         D.pick = 1
         W.Refresh(W)
@@ -48191,8 +48191,7 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Turn all your block into attack", D.Text("throwrock"))
         self.assertIn("Murloc", D.Text("tidehunter"))                         # (the murlocs' own words, as they were)
         # one band to a deck, six of its cards
-        for c in D.ROAD.keys():
-            self.assertLessEqual(len(D.Codes(c)), 62, c)
+        self.assertLessEqual(len(D.BAND_CARDS), 62)                          # (a band card's code: one character)
         core = ["strike"] * 4 + ["runt", "runt", "gnollbrute", "gnollbrute", "rally", "rally", "mauler", "splinter"]
         clean = list(D.CleanCore("WARRIOR", lua.table_from(core)).values())
         self.assertEqual(sum(1 for k in clean if D.BAND_OF[k]), 6)            # (six gnolls; the trogg left out)
@@ -48227,6 +48226,54 @@ class CardDuel(unittest.TestCase):
         self.assertTrue(set(D.BANDS[3].cards.values()) <= new)               # (30 troggs: all six)
         self.assertEqual(D.Goal("geomancer"), ("Defeat 5 kobolds", "4 / 5"))
         self.assertTrue(D.OwnsClassCard("PALADIN", "miner"))
+        self.assertEqual(e.errors(), [])
+
+    def test_borrowed_skills_are_small_versions_of_other_classes_cards(self):
+        """A band or a creature set learns a little from each class: Battle Shout, Shield Wall, Net, a curse on their
+        next card, Renew, Healing Stream, Sinister Shank, Firebomb. Each one card that does one thing."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        cards = ["gnollshout", "troggwall", "net", "tunnelcurse", "tiderenew", "tidestream", "shank", "firebomb",
+                 "strike", "guard"]
+        at = {k: i + 1 for i, k in enumerate(cards)}
+        f = lua.eval(LAY)(lua.table_from(cards))
+        me, them = f.sides[1], f.sides[2]
+
+        def play(key, who=1):
+            f.sides[who].energy = 9
+            self.assertTrue(ok_of(D.CanPlay(f, who, at[key])), key)
+            D.Play(f, who, at[key])
+            return f.last
+        self.assertEqual(play("shank").attack, 4)                             # (no attack card before it)
+        play("gnollshout")
+        self.assertEqual(play("strike").attack, 5 + 1)                        # (Battle Shout: this turn, 1 more)
+        self.assertEqual(play("firebomb").attack, 3 + 1)
+        self.assertEqual((them.venom, them.venomTurns), (1, 2))
+        self.assertEqual(play("troggwall").block, 6)
+        self.assertIn(at["troggwall"], list(me.gone.values()))                # (once a match)
+        play("tiderenew")
+        play("net")
+        self.assertEqual(them.chilled, 3)
+        play("tunnelcurse")                                                   # (a curse: their next card, 1 more)
+        self.assertEqual(them.tax, 1)
+        self.assertEqual(D.Cost(them, D.CARDS["strike"]), 2)
+        them.energy = 1
+        self.assertEqual(D.CanPlay(f, 2, at["strike"]), (False, "energy"))
+        them.energy = 2
+        D.Play(f, 2, at["strike"])
+        self.assertEqual((them.energy, them.tax), (0, 0))                     # (paid once, then gone)
+        me.health = 30
+        D.Begin(f, 1, 5)
+        self.assertEqual(f.begun.heal, 2)                                     # (Renew: mend 2 at your turn's start)
+        self.assertEqual(D.Name("troggwall"), "Shield Wall")                  # (the game's own name, where it has it)
+        self.assertEqual(D.Text("tunnelcurse"), "Their next card costs 1 more")
+        self.assertEqual(D.SET_OF["tiderenew"].key, "murloc")
+        self.assertEqual(D.BAND_OF["troggwall"].key, "trogg")
+        # a deck with a band's borrowed skill: past the 62 codes one list holds, it still travels
+        core = ["strike"] * 5 + ["guard"] * 5 + ["troggwall", "splinter"]
+        code = D.CoreCode("ROGUE", lua.table_from(core))
+        self.assertIn("_", code)
+        self.assertEqual(list(D.DecodeCore("ROGUE", code).values()), core)
         self.assertEqual(e.errors(), [])
 
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
