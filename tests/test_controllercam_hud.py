@@ -47808,6 +47808,7 @@ class CardDuel(unittest.TestCase):
     def test_your_deck_embers_and_the_class_road(self):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         e.mock.units.player["class"] = "PALADIN"
+        e.mock.units.player["level"] = 9                                      # (under the Ember floor's first level)
         D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
         start = list(D.StartCore("PALADIN").values())
         self.assertEqual(start, ["strike"] * 4 + ["guard"] * 4 + ["seal", "judgement"])
@@ -47816,7 +47817,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(D.Unlocked("PALADIN"), 3)                            # Seal, Judgement, Divine Shield
         self.assertTrue(D.OwnsClassCard("PALADIN", "divineshield"))
         self.assertFalse(D.OwnsClassCard("PALADIN", "flash"))
-        self.assertEqual(D.RoadGoal("PALADIN", "flash"), ("Earn 2 Embers", "0 / 2"))
+        self.assertEqual(D.RoadGoal("PALADIN", "flash"), ("Earn 2 Embers, or reach level 11", "0 / 2"))
         # a match won against the dummy: 2 Embers, 2 more for the day's first win, two new cards
         gain, new = D.Award("PALADIN", True, True, False)
         self.assertEqual(gain, 4)
@@ -47909,7 +47910,7 @@ class CardDuel(unittest.TestCase):
         end""")
         journal(me)
         new = list(D.Collect().values())
-        self.assertEqual(set(new), {"wolfpack", "spider", "tidehunter"})      # 26 beasts; 5 murlocs, not bandits
+        self.assertEqual(set(new), {"wolfpack", "spider", "tidehunter", "mrglcoin"})   # 26 beasts; 5 murlocs (Mrglcoin too)
         self.assertIn("New Tinderbox card: Wolf Pack", "\n".join(e.mock.printed.values()))
         self.assertFalse(D.Owns("imp"))                                       # (another character's defeats)
         self.assertFalse(ok_of(D.Earns("raptor")))
@@ -47933,7 +47934,7 @@ class CardDuel(unittest.TestCase):
         # the window: your collection between matches, X brings the picked card
         e.cmd("duel")
         W = e.ns.DuelWindow
-        self.assertIn("6 of 41 cards in collection. Drafting 4 of 5", W.frame.label.text)
+        self.assertIn("7 of 41 cards in collection. Drafting 4 of 5", W.frame.label.text)
         self.assertEqual(D.Row()[0], "cards")
         D.pick = 1
         W.Refresh(W)
@@ -48041,9 +48042,9 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
     def test_coin_comes_from_income_and_the_market_and_pays_for_cards(self):
-        """Coin: income paid at your turn's start, times the Market's rate for both players; a crash pays none. Short
-        of energy, a card is hired for coin, or 3 coin buy the 1 energy missing, once a turn. Mrglcoin's die, Plunder,
-        Pay Day and the Black Market move it; the window says what each did, and shows the Market over the seam."""
+        """Coin: income paid at your turn's start, times the Market's rate for both players; a crash pays none. Coin
+        never pays for energy or attack: it hires, buys and takes. Mrglcoin's die, Plunder, Pay Day and the Black Market
+        move it; the window says what each did, and shows the Market over the seam."""
         e = self.battle()
         D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
         cards = ["charter", "boom", "crash", "mrglcoin", "bribe", "blackmarket", "plunder", "bruiser", "payday",
@@ -48072,28 +48073,17 @@ class CardDuel(unittest.TestCase):
         D.Begin(f, 1, 11)
         self.assertEqual(coin(me), 7)
         self.assertEqual(f.begun.coin, 0)
-        # hire and exchange
+        # coin is not energy: short of energy, a card waits, whatever coin you hold
         f = lay(lua.table_from(cards))
         me, them = f.sides[1], f.sides[2]
         me.energy = 0
+        D.Put(me, "coin", 20)
         self.assertEqual(D.CanPlay(f, 1, at["bruiser"]), (False, "energy"))
-        D.Put(me, "coin", 5)
-        self.assertTrue(ok_of(D.CanPlay(f, 1, at["bruiser"])))              # (hired: 5 coin instead of 2 energy)
-        D.Play(f, 1, at["bruiser"])
-        self.assertEqual((coin(me), me.energy, f.last.hired), (0, 0, 5))
-        me.energy = 1
-        D.Put(me, "coin", 6)
-        self.assertTrue(ok_of(D.CanPlay(f, 1, at["charter"])))              # (1 short: 3 coin buy it)
-        D.Play(f, 1, at["charter"])
-        self.assertEqual((coin(me), me.energy, f.last.exchanged), (3, 0, True))
-        me.energy = 1
-        self.assertEqual(D.CanPlay(f, 1, at["caravan"])[0] if isinstance(D.CanPlay(f, 1, at["caravan"]), tuple)
-                         else D.CanPlay(f, 1, at["caravan"]), True)          # (a card it can pay is played as ever)
-        me.energy = 0
-        self.assertEqual(D.CanPlay(f, 1, at["caravan"]), (False, "energy"))  # (once a turn)
-        D.Begin(f, 1, 5)
-        me.energy = 0
-        self.assertTrue(ok_of(D.CanPlay(f, 1, at["caravan"])))              # (a new turn: again)
+        self.assertEqual(D.CanPlay(f, 1, at["caravan"]), (False, "energy"))
+        me.energy = 2
+        D.Put(them, "coin", 3)
+        D.Play(f, 1, at["bruiser"])                                           # (the Bruiser takes a coin as it hits)
+        self.assertEqual((coin(them), coin(me), f.last.plundered), (2, 20, 1))
         # Mrglcoin, Plunder, Pay Day, the Black Market
         f = lay(lua.table_from(cards))
         me, them = f.sides[1], f.sides[2]
@@ -48106,10 +48096,12 @@ class CardDuel(unittest.TestCase):
         before = coin(me)
         D.Play(f, 1, at["plunder"])
         self.assertEqual((coin(them), coin(me), f.last.plundered), (0, before + 1, 1))
-        D.Put(me, "coin", 20)
-        D.Play(f, 1, at["payday"])
-        self.assertEqual((f.last.attack, coin(me)), (2 + 20, 0))
-        D.Put(me, "coin", 3)
+        D.Put(me, "coin", 20 - coin(me))
+        hand, deck = len(me.hand), len(me.deck)
+        D.Play(f, 1, at["payday"])                                            # (20 coin: 6 hired at 3 each, 2 kept)
+        self.assertEqual((coin(me), f.last.hired, len(me.hand), len(me.deck)), (2, 6, hand - 1 + 6, deck + 6))
+        self.assertIn("hired 6 from the market", W.Did(f.last))
+        D.Put(me, "coin", 3 - coin(me))
         hand, deck = len(me.hand), len(me.deck)
         D.Play(f, 1, at["blackmarket"])
         self.assertEqual((len(me.hand), len(me.deck), coin(me)), (hand, deck + 1, 0))   # (-1 played, +1 bought)
@@ -48117,7 +48109,8 @@ class CardDuel(unittest.TestCase):
         self.assertIn(f.last.bought, list(D.MARKET_CARDS.values()))
         self.assertIn("bought", W.Did(f.last))
         self.assertEqual(D.Text("mrglcoin"), "Gain 1 coin\nRoll a die of 3: gain that much coin, or lose 1 on a 1\nDraw 1 card")
-        self.assertEqual(D.Text("bruiser"), "7 attack\nShort of energy, you can pay 5 coin instead")
+        self.assertNotIn("energy", D.Text("bruiser"))
+        self.assertIn("For every 3 coin you hold", D.Text("payday"))
         self.assertEqual(D.SET_OF["mrglcoin"].words, "goblin")                # (earned as the goblin set, for now)
         # the window: the Market over the seam
         D.view.f.market = lua.table_from({"level": 2, "left": 3, "key": "boom"})
@@ -48152,7 +48145,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(play(f, "gnollbrute").attack, 4 + 1)
         play(f, "rally")                                                      # (an Order: 1 for each gnoll before it)
         self.assertEqual(play(f, "strike").attack, 5 + 2)
-        self.assertEqual(play(f, "packleader").attack, 6 + 2 * 3 + 2)        # (3 gnolls before it; the Order too)
+        self.assertEqual(play(f, "packleader").attack, 7 + 2 * 3 + 2)        # (3 gnolls before it; the Order too)
         D.Begin(f, 1, 5)
         self.assertEqual(play(f, "hoggercharge").attack, 4 + 2 * 4)          # (4 gnolls this match, a turn ago)
         # kobolds: finds
@@ -48162,9 +48155,9 @@ class CardDuel(unittest.TestCase):
         play(f, "miner")
         play(f, "tunneler")
         self.assertEqual(finds(me), 1 + 2)                                    # (the Tunneler: 1, and 1 for the Miner)
-        self.assertEqual(play(f, "geomancer").attack, 4 + 2)
-        play(f, "candletrade")
-        self.assertEqual((finds(me), D.Store(me, "coin")), (2, 2))
+        self.assertEqual(play(f, "geomancer").attack, 5 + 2)
+        play(f, "candletrade")                                                # (a find traded for 2 cards)
+        self.assertEqual(finds(me), 2)
         last = play(f, "prospector")
         self.assertTrue(last.bestOf)
         self.assertEqual(finds(me), 1)
@@ -48172,7 +48165,7 @@ class CardDuel(unittest.TestCase):
         D.Begin(f, 1, 5)
         self.assertEqual((finds(me), f.begun.finds), (2, 1))                  # (the Candle: a find a turn)
         me.hand[len(me.hand) + 1] = at["geomancer"]                          # (back in hand, for a new turn)
-        self.assertEqual(play(f, "geomancer").attack, 4 + 1)                  # (and kobolds 1 more)
+        self.assertEqual(play(f, "geomancer").attack, 5 + 1)                  # (and kobolds 1 more)
         # troggs: block
         f = lay(lua.table_from(cards))
         me = f.sides[1]
@@ -48204,11 +48197,11 @@ class CardDuel(unittest.TestCase):
             for _, k in ipairs(D.BAND_CARDS) do D.Mine().owned[k] = 1 end""")
         D.SetCore(lua.table_from(["strike"] * 5 + ["guard"] * 5 + ["runt"]))
         self.assertTrue(ok_of(D.CanAdd("gnollbrute")))
-        self.assertEqual(D.CanAdd("splinter"), (False, "band"))
-        for k in ("gnollbrute", "gnollbrute", "rally", "rally", "mauler"):
+        self.assertTrue(ok_of(D.CanAdd("splinter")))                          # (bands may mix: Kin counts its own)
+        for k in ("gnollbrute", "gnollbrute", "rally", "rally", "splinter"):
             D.AddToDeck(k)
-        self.assertEqual(D.CanAdd("packleader"), (False, "bandFull"))
-        self.assertIn("One band", e.ns.DuelWindow.WHY_OF("band"))
+        self.assertEqual(D.CanAdd("packleader"), (False, "bandFull"))         # (six band cards, of any bands)
+        self.assertIn("Six band cards", e.ns.DuelWindow.WHY_OF("bandFull"))
         # earned by defeating their kind, by name
         lua.execute("ControllerCamHUD.ns.Duel.Mine().owned = {}")
         lua.eval("""function(me)
@@ -48295,9 +48288,15 @@ class CardDuel(unittest.TestCase):
             }
         end""")(D.Who())
         self.assertTrue(ok_of(D.Earns("caravan")))                            # (10 mechanical foes: as before)
-        self.assertFalse(ok_of(D.Earns("mrglcoin")))                          # (Mrglcoin: the Exchange only)
-        self.assertEqual(D.Goal("mrglcoin"), ("Pass the Exchange's first level", "0 / 1"))
+        self.assertFalse(ok_of(D.Earns("mrglcoin")))                          # (Mrglcoin: murlocs only)
+        self.assertEqual(D.Goal("mrglcoin"), ("Defeat 5 murlocs", "0 / 5"))
         lua.execute("ControllerCamHUD.ns.db.exchange = { passed = { index = 3 } }")
+        self.assertFalse(ok_of(D.Earns("mrglcoin")))                          # (never another HUD game's record)
+        lua.eval("""function(me)
+            local j = ControllerCamHUD.ns.db.journal
+            j.beasts.f = { name = "Murloc Forager", tid = 7, class = "normal" }
+            j.chars[me].kills.f = 5
+        end""")(D.Who())
         self.assertTrue(ok_of(D.Earns("mrglcoin")))
         self.assertFalse(ok_of(D.Earns("charter")))                           # (25 defeats, or Honored)
         lua.execute("""GetFactionInfoByID = function(id) if id == 369 then return "Gadgetzan", "", 6 end end
@@ -48308,6 +48307,31 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Or: Revered with a goblin town", D.Goal("payday")[0])
         new = set(D.Collect(True).values())
         self.assertTrue({"mrglcoin", "caravan", "charter", "boom"} <= new)
+        self.assertEqual(e.errors(), [])
+
+    def test_road_cards_come_with_embers_or_with_levels(self):
+        """A road card is yours at its Embers, or at its Embers plus 9 in levels (level 11 for 2 Embers, 60 for 51),
+        read from the game: a lost save loses none of what levelling earned, and nothing is written to the save."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        e.mock.units.player["class"] = "PALADIN"
+        D = e.ns.Duel
+        e.mock.units.player["level"] = 1                                      # (a new character: the free three)
+        self.assertEqual(D.Unlocked("PALADIN"), 3)
+        e.mock.units.player["level"] = 11
+        self.assertEqual(D.Unlocked("PALADIN"), 4)
+        self.assertEqual(D.RoadGoal("PALADIN", "devotion"), ("Earn 4 Embers, or reach level 13", "0 / 4"))
+        e.mock.units.player["level"] = 60                                     # (a save lost at 60: 21 road cards)
+        self.assertEqual(D.Unlocked("PALADIN"), 21)
+        self.assertEqual(D.Embers(), 0)                                       # (the count itself untouched)
+        self.assertIsNone(D.RoadLevel(22))                                    # (past 60: Embers only)
+        e.mock.units.player["level"] = 1
+        D.Mine().embers = 4
+        self.assertEqual(D.Unlocked("PALADIN"), 5)                            # (Embers as ever)
+        # a new character brings nothing to a draft: random creature cards fill it, one of them a coin card
+        for _ in range(10):
+            brought = list(D.Brought(e.lua.table_from([])).values())
+            self.assertEqual(len(brought), D.BRING)
+            self.assertTrue(any(D.SET_OF[k].key == "trade" for k in brought), brought)
         self.assertEqual(e.errors(), [])
 
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):

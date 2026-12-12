@@ -394,8 +394,8 @@ D.CARDS = {
     -- many sides: its number in coin, a 1 costs one), income (Lasting: coin at your turn's start, at the Market's
     -- rate), market (both players' income that many times over, for D.MARKET_TURNS turns; 0: none), plunder (their
     -- coin, up to that much, yours), ruin (they lose up to that much coin), buy (a random card off the market, into
-    -- your hand), cashOut (every coin you hold, spent: that many times its number in attack), hire (short of energy,
-    -- it can be paid with that much coin)
+    -- your hand), hireAll (your coin spent that many at a time: a card off the market for each). Coin never pays
+    -- for energy or attack: it hires, buys, bribes and takes
     mrglcoin     = { cost = 1, coinDie = 3, gain = { coin = 1 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_01" },
     caravan      = { cost = 1, gain = { coin = 2 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Bag_10" },
     charter      = { cost = 2, banner = true, income = 2, tribe = "goblin", icon = ICONS .. "INV_Scroll_03" },
@@ -404,8 +404,8 @@ D.CARDS = {
     bribe        = { cost = 0, pay = { coin = 2 }, strip = true, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_04" },
     blackmarket  = { cost = 0, pay = { coin = 3 }, buy = true, tribe = "goblin", icon = ICONS .. "INV_Misc_Bag_09" },
     plunder      = { cost = 1, attack = 3, plunder = 2, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_05" },
-    bruiser      = { cost = 2, attack = 7, hire = 5, tribe = "goblin", icon = ICONS .. "INV_Gauntlets_04" },
-    payday       = { cost = 1, attack = 2, cashOut = 1, exhaust = true, tribe = "goblin",
+    bruiser      = { cost = 2, attack = 7, plunder = 1, tribe = "goblin", icon = ICONS .. "INV_Gauntlets_04" },
+    payday       = { cost = 1, hireAll = 3, exhaust = true, tribe = "goblin",
                      icon = ICONS .. "INV_Misc_Coin_06" },
     -- Mercenary bands (D.BANDS): cards for your own deck, of one band at most. Kin: kin (+attack), kinBlock (+block),
     -- kinFind (+finds) for each other card of its band played before it this turn; kinMatch, kinMatchBlock: for each
@@ -414,8 +414,8 @@ D.CARDS = {
     -- find spent, if you hold one: each die rolled twice, the best kept). hurl: all your block thrown as attack
     tunneler     = { cost = 1, attack = 2, gain = { finds = 1 }, kinFind = 1, tribe = "kobold", icon = ICONS .. "INV_Pick_02" },
     miner        = { cost = 1, block = 5, gain = { finds = 1 }, tribe = "kobold", icon = ICONS .. "INV_Ore_Copper_01" },
-    geomancer    = { cost = 1, attack = 4, kin = 1, tribe = "kobold", icon = ICONS .. "Spell_Fire_FlameBolt" },
-    candletrade  = { cost = 0, pay = { finds = 1 }, gain = { coin = 2 }, draw = 1, tribe = "kobold",
+    geomancer    = { cost = 1, attack = 5, kin = 1, tribe = "kobold", icon = ICONS .. "Spell_Fire_FlameBolt" },
+    candletrade  = { cost = 0, pay = { finds = 1 }, draw = 2, tribe = "kobold",
                      icon = ICONS .. "INV_Torch_Lit" },
     prospector   = { cost = 1, roll = 1, attack = 2, findRoll = true, tribe = "kobold",
                      icon = ICONS .. "INV_Misc_Gem_Emerald_01" },
@@ -423,7 +423,7 @@ D.CARDS = {
                      icon = ICONS .. "Spell_Fire_SealOfFire" },
     runt         = { cost = 0, attack = 1, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_Hunter_Pet_Hyena" },
     gnollbrute   = { cost = 1, attack = 4, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_MeleeDamage" },
-    packleader   = { cost = 2, attack = 6, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
+    packleader   = { cost = 2, attack = 7, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
     rally        = { cost = 0, orders = 1, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_WarriorScream" },
     mauler       = { cost = 2, attack = 4, multi = 2, tribe = "gnoll", icon = ICONS .. "Ability_Whirlwind" },
     hoggercharge = { cost = 3, attack = 4, kinMatch = 2, exhaust = true, tribe = "gnoll", icon = ICONS .. "Ability_BullRush" },
@@ -490,7 +490,8 @@ end
 D.MARKET_CARDS = D.CREATURE   -- (what a Black Market can sell: every card brought to a draft)
 
 -- Mercenary bands: kinds of lesser creatures, each a few cards for your own deck (docs/tinderbox/mercenaries.md).
--- One band to a deck, D.BAND_MOST of its cards at most. A band's cards are earned by defeating its kind, as the
+-- D.BAND_MOST band cards in a deck at most; bands may mix, but Kin only counts a card's own band, so one band
+-- does more. A band's cards are earned by defeating its kind, as the
 -- Field Guide counts them (need: defeats for each card in turn); its kind is told by name (D.KIN_WORDS)
 D.BAND_MOST = 6
 D.BANDS = {
@@ -525,10 +526,11 @@ D.KIN_NAMES = {
     kobold = { "tunnel rat " },
     trogg = { "rockjaw ", "stonesplinter ", "stonevault " },
 }
--- Where a card comes from besides defeats (docs/tinderbox/mercenaries.md, Sources). exchange: a level of the HUD's
--- Exchange passed (its lesson's key); standing: the goblin towns' (Booty Bay, Gadgetzan, Ratchet, Everlook), the
--- card's rank reached at Friendly, Honored or Revered with any of them, read from the game's own reputation
-D.EXCHANGE_CARDS = { mrglcoin = "index" }
+-- Where a card comes from (docs/tinderbox/mercenaries.md, Sources): only the game's own record of you (defeats,
+-- reputation, quests, level), never another HUD game's. KILL_CARDS: defeats of a kind (told by name, as a band's
+-- are), so many for the card. Standing: the goblin towns' (Booty Bay, Gadgetzan, Ratchet, Everlook), the card's
+-- rank reached at Friendly, Honored or Revered with any of them, read from the game's own reputation
+D.KILL_CARDS = { mrglcoin = { kind = "murloc", need = 5 } }
 D.GOBLIN_TOWNS = { 21, 369, 470, 577 }
 D.STANDING_FOR = { 5, 6, 7 }           -- (Friendly, Honored, Revered: a rank 1, 2, 3 card)
 
@@ -655,14 +657,14 @@ end
 function D.CleanCore(class, core)
     local allowed, out, n = {}, {}, {}
     for _, key in ipairs(D.Codes(class)) do allowed[key] = true end
-    local band, banded = nil, 0                      -- (one band, the first one met, and D.BAND_MOST of its cards)
+    local banded = 0                                 -- (band cards: D.BAND_MOST at most, of any bands)
     for _, key in ipairs(core or {}) do
         local c, b = D.CARDS[key], D.BAND_OF[key]
-        local fits = not b or ((band == nil or band == b) and banded < D.BAND_MOST)
+        local fits = not b or banded < D.BAND_MOST
         if allowed[key] and c and fits and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
             out[#out + 1] = key
             n[key] = (n[key] or 0) + 1
-            if b then band, banded = b, banded + 1 end
+            if b then banded = banded + 1 end
         end
     end
     local fill = 0
@@ -979,8 +981,9 @@ function D.Text(key, now)
     if c.plunder then Add(L["Take up to %d of their coin"]:format(c.plunder)) end
     if c.ruin then Add(L["They lose up to %d coin"]:format(c.ruin)) end
     if c.buy then Add(L["Take a random card from the market into your hand"]) end
-    if c.cashOut then Add(L["Spend all your coin: that much more attack"]) end
-    if c.hire then Add(L["Short of energy, you can pay %d coin instead"]:format(c.hire)) end
+    if c.hireAll then
+        Add(L["For every %d coin you hold, pay them: take a random card from the market into your hand"]:format(c.hireAll))
+    end
     if c.kinDraw then Add(L["Draw %d card, %d more after another Murloc this turn"]:format(c.draw, c.kinDraw))
     elseif c.draw then Add(L["Draw %d card"]:format(c.draw)) end
     if c.raise then Add(L["Your last discarded card comes back to your hand"]) end
@@ -1032,11 +1035,7 @@ function D.GoblinStanding()
     return best
 end
 
--- Has this level of the Exchange been passed? (its record lives in the HUD's own saved data)
-function D.ExchangePassed(lesson)
-    local x = ns.db and ns.db.exchange
-    return type(x) == "table" and type(x.passed) == "table" and x.passed[lesson] ~= nil
-end
+
 local function Murloc(name) return Kin(name, "murloc") end
 D.IsMurloc, D.IsKin = Murloc, Kin
 
@@ -1087,14 +1086,28 @@ D.EMBERS = { dummy = 1, dummyWin = 2, player = 2, playerWin = 3, firstWin = 2 }
 
 function D.Embers() return D.Mine().embers or 0 end
 
+-- A road card is yours at its Embers, or at its Embers plus D.ROAD_LEVEL in levels (level 11 for 2 Embers, 60 for
+-- 51), read from the game: so time in the world earns the road too, and a lost save loses none of it. Nil past
+-- level 60 (those cards take Embers)
+D.ROAD_LEVEL = 9
+function D.RoadLevel(i)
+    local need = D.RoadCost(i)
+    if need == 0 or need + D.ROAD_LEVEL > 60 then return nil end
+    return need + D.ROAD_LEVEL
+end
+local function MyLevel()
+    local ok, level = pcall(UnitLevel, "player")
+    return ok and tonumber(level) or 0
+end
+
 -- How many of the class's road cards are yours (all of a class without a road)
 function D.Unlocked(class, embers)
     local road = D.ROAD[class or ""]
     if not road then return #(D.CLASS[class or ""] or {}) end
     embers = embers or D.Embers()
-    local n = 0
+    local level, n = MyLevel(), 0
     for i = 1, #road do
-        if D.RoadCost(i) <= embers then n = i end
+        if D.RoadCost(i) <= embers or (D.RoadLevel(i) or 99) <= level then n = i end
     end
     return n
 end
@@ -1170,8 +1183,9 @@ function D.RoadGoal(class, key)
     local road = D.ROAD[class or ""] or {}
     for i, k in ipairs(road) do
         if k == key then
-            local need = D.RoadCost(i)
-            return L["Earn %d Embers"]:format(need), ("%d / %d"):format(math.min(D.Embers(), need), need)
+            local need, level = D.RoadCost(i), D.RoadLevel(i)
+            local goal = level and L["Earn %d Embers, or reach level %d"]:format(need, level) or L["Earn %d Embers"]:format(need)
+            return goal, ("%d / %d"):format(math.min(D.Embers(), need), need)
         end
     end
     return "", ""
@@ -1222,7 +1236,12 @@ end
 
 -- Has this card been earned by now? (true, or false and how far: defeats so far, defeats it takes)
 function D.Earns(key)
-    if D.EXCHANGE_CARDS[key] then return D.ExchangePassed(D.EXCHANGE_CARDS[key]), 0, 1 end
+    local kill = D.KILL_CARDS[key]
+    if kill then
+        local n = D.BandProgress({ key = kill.kind })
+        if n >= kill.need then return true end
+        return false, n, kill.need
+    end
     if D.SET_OF[key] and D.SET_OF[key].key == "trade"
         and D.GoblinStanding() >= D.STANDING_FOR[D.CARDS[key].rank or 1] then
         return true
@@ -1287,7 +1306,7 @@ D.SET_WORDS = SET_WORDS
 function D.HowToEarn(key)
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return "" end
-    if D.EXCHANGE_CARDS[key] then return D.Goal(key) end
+    if D.KILL_CARDS[key] then return (D.Goal(key)) end
     local worth = D.Progress(set)
     local words = SET_WORDS[set.words or set.key] or set.key
     if c.rank == 3 then
@@ -1306,8 +1325,11 @@ local function StandingName(id)
 end
 local Goal
 function D.Goal(key)
-    if D.EXCHANGE_CARDS[key] then
-        return L["Pass the Exchange's first level"], (D.ExchangePassed(D.EXCHANGE_CARDS[key]) and "1" or "0") .. " / 1"
+    local kill = D.KILL_CARDS[key]
+    if kill then
+        local n = D.BandProgress({ key = kill.kind })
+        return L["Defeat %d %s"]:format(kill.need, SET_WORDS[kill.kind] or kill.kind),
+            ("%d / %d"):format(math.min(n, kill.need), kill.need)
     end
     local goal, progress = Goal(key)
     local set = D.SET_OF[key]

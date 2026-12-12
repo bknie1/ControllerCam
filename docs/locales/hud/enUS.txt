@@ -1747,8 +1747,7 @@ Market boom: both players' income x%d for %d turns
 Take up to %d of their coin
 They lose up to %d coin
 Take a random card from the market into your hand
-Spend all your coin: that much more attack
-Short of energy, you can pay %d coin instead
+For every %d coin you hold, pay them: take a random card from the market into your hand
 Draw %d card, %d more after another Murloc this turn
 Draw %d card
 Your last discarded card comes back to your hand
@@ -1756,6 +1755,7 @@ Your Stronghold mends what it deals
 Plays a random card of their deck for you, free
 Once a match
 New Tinderbox card: %s.
+Earn %d Embers, or reach level %d
 Earn %d Embers
 beasts
 dragonkin
@@ -1771,9 +1771,8 @@ Earned by defeating %d %s (%d so far)
 kobolds
 gnolls
 troggs
-Pass the Exchange's first level
-Or: %s with a goblin town
 Defeat %d %s
+Or: %s with a goblin town
 Defeat an elite, rare or boss among the %s, or %d of them
 Tinderbox match %d: a card was played that its player did not hold.
 Tinderbox match %d: the host's HUD allowed a card that breaks the rules.
@@ -1813,8 +1812,7 @@ No pet in play.
 A trap is set already.
 Not enough coin for this card.
 No find to spend.
-One band to a deck: take out the other band's cards first.
-Six cards of a band in a deck at most.
+Six band cards in a deck at most.
 Incoming %d
 Incoming %d (%d swings)
 Every attack misses
@@ -1887,8 +1885,7 @@ draws %d
 ready to dodge
 stays in play
 gone for the match
-hired for %d coin
-%d coin for 1 energy
+hired %d from the market
 paid %d coin
 a find: each die rolled twice
 threw %d block

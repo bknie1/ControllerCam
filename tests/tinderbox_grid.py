@@ -59,6 +59,13 @@ DECKS = [
      ["earthshock", "flameshock", "frostshock", "bolt", "bolt", "stormstrike", G, G, "searing", "rockbiter"]),
     ("Priest shadow 4/4/2", "PRIEST",
      ["shadowform", "mindblast", "mindblast", "swpain", "mindflay", G, G, "shield", "fade", "innerfocus"]),
+    # with a mercenary band (six of its cards, the rest the class's start)
+    ("Warrior + gnolls", "WARRIOR",
+     [S, G, G, G, "runt", "runt", "gnollbrute", "gnollbrute", "rally", "packleader"]),
+    ("Rogue + kobolds", "ROGUE",
+     [S, S, G, G, "tunneler", "miner", "geomancer", "geomancer", "candletrade", "candle"]),
+    ("Priest + troggs", "PRIEST",
+     [S, S, G, G, "splinter", "troggdigger", "troggdigger", "throwrock", "troggbrute", "earthcaller"]),
 ]
 
 

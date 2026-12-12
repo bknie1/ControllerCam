@@ -1747,8 +1747,7 @@ Boom du marché : revenus des deux joueurs x%d pendant %d tours
 Prenez-leur jusqu'à %d pièces
 Ils perdent jusqu'à %d pièces
 Prenez une carte au hasard du marché dans votre main
-Dépensez toutes vos pièces : autant d'attaque en plus
-S'il vous manque de l'énergie, vous pouvez payer %d pièces à la place
+Pour chaque tranche de %d pièces que vous avez, payez-les : prenez une carte au hasard du marché dans votre main
 Pioche %d carte, %d de plus après un autre murloc ce tour-ci
 Pioche %d carte
 Ta dernière carte défaussée revient dans ta main
@@ -1756,6 +1755,7 @@ Ta forteresse se répare de ce qu'elle inflige
 Joue pour toi une carte au hasard de son deck, gratuitement
 Une fois par partie
 Nouvelle carte Tinderbox : %s.
+Gagnez %d braises ou atteignez le niveau %d
 Gagne %d braises
 bêtes
 draconiens
@@ -1771,9 +1771,8 @@ S'obtient en battant %d %s (%d jusqu'ici)
 kobolds
 gnolls
 troggs
-Réussissez le premier niveau de la Bourse
-Ou : %s auprès d'une ville gobeline
 Vaincs %d %s
+Ou : %s auprès d'une ville gobeline
 Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
 Partie de Tinderbox %d : une carte a été jouée que son joueur n'avait pas.
 Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contraire aux règles.
@@ -1813,8 +1812,7 @@ Aucun familier en jeu.
 Un piège est déjà posé.
 Pas assez de pièces pour cette carte.
 Aucune trouvaille à dépenser.
-Une bande par deck : retirez d'abord les cartes de l'autre bande.
-Six cartes d'une bande par deck au plus.
+Six cartes de bande dans un deck au plus.
 En approche %d
 En approche %d (%d coups)
 Toute attaque rate
@@ -1887,8 +1885,7 @@ pioche %d
 prêt à esquiver
 reste en jeu
 retirée pour la partie
-engagé pour %d pièces
-%d pièces pour 1 énergie
+%d engagés au marché
 a payé %d pièces
 une trouvaille : chaque dé lancé deux fois
 a lancé %d blocage

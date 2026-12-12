@@ -1,8 +1,8 @@
 # Tinderbox: mercenaries, coin and a wider common pool (design, for a pick)
 
-Status: picked by the user 2026-12-12 ("Yes, use those": coin kept between turns, 3 coin for 1 energy; one band
-per deck, up to 6 cards; kobolds, gnolls and troggs first; Mrglcoin from the Exchange's first level; the Ember floor
-at level minus 9). Being built in the order under "What it takes"; "Built so far" says how far. It replaces the "Gold" plan in [cards.md](cards.md) (coin that
+Status: picked by the user 2026-12-12, then revised the same day (see "Open for the user": coin kept between turns
+but never turned into energy; bands may mix, one band rewarded; kobolds, gnolls and troggs first; Mrglcoin from
+murloc kills; road cards by Embers or by level). Being built in the order under "What it takes"; "Built so far" says how far. It replaces the "Gold" plan in [cards.md](cards.md) (coin that
 had to be spent the same turn): the user now wants a coin that is kept from turn to turn.
 
 What the user asked for (2026-12-12):
@@ -49,24 +49,25 @@ Coin is the commerce store. You start each match with 0 coin and 0 income.
   cards do, and while it is out **both** players' income pays more: each coin a turn pays Market times over.
   With commerce cards you push the Market up (a boom) or knock it down (a crash), for both sides. The fun is in the read:
   if they start a boom, they must be ready to use it. One Market at a time.
-- **Spending coin.**
-  - *Hire*: a mercenary card can be played for coin instead of energy, at its hire price.
+- **Spending coin.** Coin moves people and makes things happen; it never becomes energy or attack (the user,
+  2026-12-12: "You spend coin to move people, make things happen, not generate power").
+  - *Hire*: Pay Day spends your coin 3 at a time, a card off the market into your hand for each.
   - *Buy*: take a card from the draft pool that no one took, for coin.
   - *Bribe*: remove their newest Lasting card.
-  - *Exchange*: 3 coin for 1 energy this turn, once a turn. This lets a coin deck use its 4s and 5s.
 - **Taking coin.** With Pirate and Bandit cards you can take coin from the other player (a Pickpocket for 2 coin
   instead of a card). Coin never goes below 0.
 
 **Mrglcoin** (Goblin suit, 1 energy): roll a d3. On a 2 or 3, gain that much coin. On a 1, lose 1 coin. The art is
-a murloc biting a coin. It comes from the Exchange game in the HUD (see Sources).
+a murloc biting a coin. It comes from defeating murlocs (see Sources).
 
-Price in the budget: 1 coin is worth 1 point (a third of an energy, since 3 coin buys 1 energy); 1 income a turn
+Price in the budget: 1 coin is worth 1 point (3 of it hire about a card); 1 income a turn
 counts for 4 turns, as other Lasting effects do.
 
 ## Mercenary bands
 
 A **band** is a kind of lesser creature, with its own small set of cards and a way they build on each other. A
-deck can carry **one band**: up to 6 of its cards, in the common part of the deck. Band cards are commons (grey
+deck can carry up to 6 band cards, in the common part of the deck. Bands may mix, but Kin counts only a card's own
+band, so one band does more: mixing is allowed, never rewarded. Band cards are commons (grey
 frame, the band's emblem in the gem), so any class can hire them.
 
 Every band uses one rule, **Kin**: a band card is stronger "for each other card of its band you played this turn"
@@ -111,7 +112,14 @@ half an energy more than the class's version, by the budget.
 ## Sources: earned by playing the game
 
 Everything here comes from something done in the world, read from the game's own data where the client keeps it,
-and never from the combat log (closed on this client).
+and never from the combat log (closed on this client). No unlock depends on another HUD game (the user,
+2026-12-12): kills, reputation, quests and level only.
+
+**Unlocks add, they never gate.** Someone may make a character just to play the card game, and that must work:
+a new level 1 character plays full matches straight away, solo and at a party table, with a starter collection
+that can win. That includes a taste of coin and the Market: a new character's draft fill always holds a Goblin
+trade card. Levelling, kills, quests and reputation add cards, bands and options on top, so a player who spends
+more time in the world has more toys when they come back.
 
 | Cards | Earned by | Read from |
 |---|---|---|
@@ -119,15 +127,15 @@ and never from the combat log (closed on this client).
 | Goblin suit | standing with the goblin towns (Booty Bay, Gadgetzan, Ratchet, Everlook): a card at Friendly, more at Honored, the showpiece at Revered. Or the towns' quests done | the game's reputation, and its record of quests done (both kept by the game, so they never need our saved data) |
 | Alliance and Horde commerce cards | standing with your faction's cities | the game's reputation |
 | Pirate cards | standing with the Bloodsail Buccaneers (which costs goblin standing, so a player picks a side) | the game's reputation |
-| Mrglcoin | the HUD's Exchange game: finishing its first level | the Exchange's own record |
+| Mrglcoin | defeating 5 murlocs | the Field Guide's kills (as the bands') |
 | Borrowed skills | each comes with its band's cards, one per band, at the band's 10-kill card | the Field Guide's kills |
 
-## Embers: a floor by level
+## Embers: a restore by level
 
-- Your Embers are never fewer than your level minus 9: 1 at level 10, 51 at level 60. The floor is read from your
-  level each time Tinderbox opens, so a lost or damaged save gives back at least that much of the class road.
-- Embers earned above the floor stay yours as now. The floor counts as fair for the Wild check: a deck built from
-  the floor's cards is never marked Wild.
+- A road card is yours at its Embers, or at its Embers plus 9 in levels: "Earn 2 Embers, or reach level 11", up
+  to "Earn 51 Embers, or reach level 60". The level is read from the game, so a lost or damaged save loses none of
+  what levelling earned, and nothing is written to the save. Cards past 51 Embers take Embers only.
+- Embers themselves are untouched: earned as now, kept as now.
 - What else can be rebuilt from the game's own records:
   - **Reputation and quests done** are kept by the game, so the cards that come from them always come back.
   - **Achievements**: this client has them (the HUD's campfire already hears when one is earned). An achievement
@@ -149,9 +157,13 @@ and never from the combat log (closed on this client).
 1. **Stores** (stage 1). As designed, except that combo points stay their own count: they run through the Rogue's
    cards, the Target Dummy and many tests, and moving them would change nothing a player sees.
 2. **Coin and the Market** (stage 2). Income (Trade Charter, 2 a turn), the Market (Gadgetzan Boom x2, Market Crash
-   none; 4 turns, both players' turns counted), hire (Goblin Bruiser: 5 coin instead of 2 energy), the exchange (3
-   coin for the 1 energy missing, once a turn), Bribe, Black Market, Plunder, Pay Day, Caravan and Mrglcoin: the ten
-   cards of the Goblin trade set. Two changes from the design:
+   none; 4 turns, both players' turns counted), Bribe, Black Market, Plunder, Pay Day, Goblin Bruiser, Caravan and
+   Mrglcoin: the ten cards of the Goblin trade set. After the user's answers, coin no longer pays for energy: the
+   exchange (3 coin for 1 energy) and the Bruiser's hire price are gone. The Bruiser takes a coin from them as it
+   hits, and Pay Day hires a market card for every 3 coin you hold instead of turning coin into attack.
+   The kobolds had leaned on the exchange (their finds became coin, their coin energy) and fell to 17% in the grid
+   without it. Candle Trade now trades a find for 2 cards drawn, and the Geomancer hits for 5: back to 51%. Candle
+   Trade is over its budget (143%); at cost 1 the deck won 1 match in 48, so the grid's number stands. Two changes from the design:
    - The Black Market sells a random card of every card a draft can bring, not a card of this draft's pool left
      untaken: the match's log doesn't keep the pool in a form the rules can read yet.
    - Until stage 5 gives each its own source, the trade set is earned as the goblin set is, by defeating mechanical
@@ -163,7 +175,7 @@ and never from the combat log (closed on this client).
    Take Candle!), Gnolls (a swarm: Runt, Brute, Rally the Pack, Packleader, Mauler, Hogger's Charge) and Troggs
    (block: Stonesplinter Trogg, Tunneler, Throw Rock, Brute, Earthcaller, Stonevault Rush). Kin counts the band's
    cards played before it this turn, or for the two showpieces this match. Band cards go in your own deck, from the
-   deck tab: one band, 6 of its cards at most, within the deck's 20. They are earned by defeating the kind, told by
+   deck tab: 6 band cards at most, of any bands, within the deck's 20. They are earned by defeating the kind, told by
    its name in the game's languages (any creature type), at 3, 3, 5, 10, 15 and 25 defeats. All within 80-129% of
    the budget. Defaults taken where the doc left a choice:
    - The thresholds start at 3, not 1 ("Defeat 1 kobolds" reads badly in several languages); 25 stays the top.
@@ -186,9 +198,18 @@ and never from the combat log (closed on this client).
    - The Goblin trade cards come from your best standing with Booty Bay, Gadgetzan, Ratchet or Everlook (Friendly
      for the first five, Honored for the next four, Revered for Pay Day), read from the game's reputation. The
      mechanical-foe defeats still earn them too, so nothing already earned or nearly earned goes away.
-   - Mrglcoin comes only from passing the Exchange's first level (its first lesson, "The board").
+   - Mrglcoin comes from defeating 5 murlocs (or Friendly standing with a goblin town, as the trade set's other
+     commons). It never reads the Exchange.
    - Not yet: the towns' quests (their quest IDs have to be gathered and checked first), and the Alliance, Horde
      and Pirate commerce cards (those cards aren't made yet).
+
+6. **Road cards by level** (stage 6). First built as a floor on the Ember count; after the user's answer it is "n
+   Embers or level n+9" on each road card, which needs no write to the save. Picked over Embers granted per level
+   because it is simpler: one check where cards are counted, and no grant to keep track of.
+7. **A new character can play.** Checked against the rule above: Strike, Guard and the class's three free road
+   cards make a deck from level 1, and the draft fills what a player can't bring with random creature cards. The
+   fill now always holds a Goblin trade card, so coin is in a new character's first match. In the grid the start
+   decks win 36-55%.
 
 ## What it takes
 
@@ -197,18 +218,22 @@ and never from the combat log (closed on this client).
 3. **Kin** made general (it is the murlocs' rule today), and the **Kobold**, **Gnoll** and **Trogg** bands with 6
    cards each; the Goblin set grows to a band. Medium.
 4. **Borrowed skills**: 8 cards, each one keyword already in the engine. Small.
-5. **Sources**: the band name lists, reputation and quests for the suits, the Exchange tie for Mrglcoin. Medium.
-6. **The Ember floor**. Small.
+5. **Sources**: the band name lists, reputation and quests for the suits, murloc kills for Mrglcoin. Medium.
+6. **Road cards by level**. Small.
 7. The budget gets prices for coin, finds and income; the grid gets band decks. Small.
 8. Texts in the ten languages; card names stay the game's own where the game has them.
 
 ## Open for the user
 
-Answered by the user 2026-12-12 ("Yes, use those"): each of the five below as proposed.
+Answered by the user 2026-12-12:
 
-- Coin kept between turns, as above, and 3 coin for 1 energy: yes?
-- One band a deck, up to 6 of its cards: the right size?
-- The first bands: Kobolds, Gnolls, Troggs (with Murlocs and Goblins grown). Any to swap in sooner (Quilboar,
-  Harpies, Centaur, Furbolgs, Ogres)?
-- Mrglcoin from the Exchange game: a fun tie, or should it come from murloc kills?
-- The Ember floor at level minus 9: right?
+- Coin kept between turns: yes. Coin never turns into energy: "You spend coin to move people, make things
+  happen, not generate power."
+- Bands: a deck may mix them, but it shouldn't be to the player's advantage. Up to 6 band cards.
+- The first bands: Kobolds, Gnolls, Troggs: yes.
+- Mrglcoin from murloc kills. No unlock relies on another HUD game.
+- Embers: a restore in case history is lost; Embers per level, or cards saying "n Embers or Level 25". Built as
+  the second.
+- New characters: "Someone may make a character just to play the card game, so we don't want to prevent them
+  from that. But if someone spends more time leveling we want them to have more toys to play with when they
+  return."

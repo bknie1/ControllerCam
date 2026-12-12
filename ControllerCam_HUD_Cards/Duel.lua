@@ -57,9 +57,7 @@ D.HARMONY = 1           -- energy more each turn with a totem of every element i
 D.STORES = { coin = 20, finds = 5 }
 D.STORE_ORDER = { "coin", "finds" }
 -- Coin: income (c.income on a Lasting card) is paid at your turn's start, times the Market's rate while a Market
--- card is out (f.market: both players'). A card short of energy can still be played: with its hire price in coin
--- (c.hire), or with D.EXCHANGE coin for the one energy missing, once a turn
-D.EXCHANGE = 3
+-- card is out (f.market: both players'). Coin never pays for energy or attack: it hires, buys, bribes and takes
 D.MARKET_TURNS = 4      -- turns a Market card lasts (both players' turns: two of each)
 
 local function Now() return GetTime and GetTime() or 0 end
@@ -402,7 +400,6 @@ local function Begin(f, who, turn)
         lasting = lasting + D.HARMONY
         begun.harmony = true
     end
-    s.exchanged = false
     if Count(s, "findsEach") > 0 then begun.finds = Put(s, "finds", Count(s, "findsEach")) end   -- (kobolds dig)
     local income = Count(s, "income")                        -- (coin: the income in play, at the Market's rate)
     if income > 0 then begun.coin = Put(s, "coin", income * Rate(f)) end
@@ -462,17 +459,6 @@ local function Defence(c)
 end
 D.Defence = Defence
 
--- A card short of energy that can still be paid: "hire" (its hire price in coin) or "exchange" (D.EXCHANGE coin for
--- the one energy missing, once a turn); nil when it can't, or isn't short
-local function Short(s, c)
-    local cost = Cost(s, c)
-    if cost <= s.energy then return nil end
-    local spare = Store(s, "coin") - (c.pay and c.pay.coin or 0)
-    if c.hire and spare >= c.hire then return "hire" end
-    if cost - s.energy == 1 and not s.exchanged and spare >= D.EXCHANGE then return "exchange" end
-end
-D.Short = Short
-
 -- Can this card be played now? true, or false and why ("hand", "energy", "opener", "health", "lasting", "pet", "shock",
 -- "traps", "over")
 function D.CanPlay(f, who, place)
@@ -486,7 +472,7 @@ function D.CanPlay(f, who, place)
     elseif #s.hand == 0 or Find(s.discard, place) or Find(s.gone, place) or Find(s.banners, place) then
         return false, "hand"
     end
-    if Cost(s, c) > s.energy and not Short(s, c) then return false, "energy" end
+    if Cost(s, c) > s.energy then return false, "energy" end
     if c.command and not s.pet then return false, "pet" end
     if c.trap and #s.traps >= D.TRAPS then return false, "traps" end
     if c.opener and s.played > 0 then return false, "opener" end
@@ -581,11 +567,6 @@ local function Apply(f, who, key)
         local r = Roll(f, c.coinDie)
         rolls = { r }
         Got("coin", Put(s, "coin", r == 1 and -1 or r))
-    end
-    if c.cashOut then                                        -- (every coin you hold, as attack)
-        local n = Store(s, "coin")
-        attack = attack + n * c.cashOut
-        Got("coin", Put(s, "coin", -n))
     end
     if c.plunder then                                        -- (their coin, yours)
         local took = -Put(o, "coin", -c.plunder)
@@ -735,9 +716,17 @@ local function Apply(f, who, key)
         f.market = { level = c.market, left = c.marketTurns or D.MARKET_TURNS, key = key }
         out.market = c.market
     end
-    if c.buy then                                            -- (a card off the market: into your deck and your hand)
+    local buys = c.buy and 1 or 0
+    if c.hireAll then                                        -- (Pay Day: your coin, so many at a time, for hands)
+        local n = math.floor(Store(s, "coin") / c.hireAll)
+        Got("coin", Put(s, "coin", -n * c.hireAll))
+        buys, out.hired = buys + n, n
+    end
+    for _ = 1, buys do                                       -- (a card off the market: into your deck and your hand)
         local options = {}
-        for _, k in ipairs(D.MARKET_CARDS) do if not (C[k].buy or C[k].steal) then options[#options + 1] = k end end
+        for _, k in ipairs(D.MARKET_CARDS) do
+            if not (C[k].buy or C[k].hireAll or C[k].steal) then options[#options + 1] = k end
+        end
         if #options > 0 then
             local k = options[Roll(f, #options)]
             s.deck[#s.deck + 1] = k
@@ -792,25 +781,14 @@ local function Play(f, who, place)
     local c = C[key]
     table.remove(s.hand, s.key and Find(s.hand, place) or 1)
     local cost = Cost(s, c)
-    local short = Short(s, c)
     if cost < c.cost then                                    -- (a free card used: Inner Focus first, then Rapid Fire)
         if s.focus > 0 then s.focus = s.focus - 1 else s.rapid = s.rapid - 1 end
     end
     s.tax = 0                                                -- (a curse on its next card: paid now)
-    if short == "hire" then                                  -- (short of energy: paid in coin)
-        Put(s, "coin", -c.hire)
-    else
-        if short == "exchange" then
-            Put(s, "coin", -D.EXCHANGE)
-            s.exchanged = true
-            Gain(s, 1)
-        end
-        s.energy = s.energy - cost
-    end
+    s.energy = s.energy - cost
     s.played = s.played + 1
     s.used[key] = (s.used[key] or 0) + 1
-    f.stole, f.out, f.savedNow = nil, { hired = short == "hire" and c.hire or nil,
-                                        exchanged = short == "exchange" or nil }, nil
+    f.stole, f.out, f.savedNow = nil, {}, nil
     local attack, block, rolls = Apply(f, who, key)
     if c.banner then s.banners[#s.banners + 1] = place
     elseif c.exhaust then s.gone[#s.gone + 1] = place
@@ -820,7 +798,7 @@ local function Play(f, who, place)
                mended = out.mended, judged = out.judged, chain = out.chain, echo = out.echo, sprung = out.sprung,
                stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
                element = out.element, recalled = out.recalled, gained = out.gained, hired = out.hired,
-               exchanged = out.exchanged, plundered = out.plundered, ruined = out.ruined, market = out.market,
+               plundered = out.plundered, ruined = out.ruined, market = out.market,
                bought = out.bought, bestOf = out.bestOf, hurled = out.hurled }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
@@ -926,6 +904,18 @@ local function Brought(list)
         if D.SET_OF[key] and not seen[key] and #out < D.BRING then out[#out + 1] = key; seen[key] = true end
     end
     if #out < D.BRING then                  -- (short of D.BRING: random creature cards fill it, for this game only)
+        local coin = false                  -- (one of them a coin card, so a new character plays coin from the start)
+        for _, key in ipairs(out) do if D.SET_OF[key].key == "trade" then coin = true end end
+        if not coin then
+            local trade = {}
+            for _, key in ipairs(D.CREATURE) do
+                if D.SET_OF[key].key == "trade" and D.CARDS[key].rank == 1 then trade[#trade + 1] = key end
+            end
+            if #trade > 0 then
+                local key = trade[math.random(#trade)]
+                out[#out + 1], seen[key] = key, true
+            end
+        end
         local rest = {}
         for _, key in ipairs(D.CREATURE) do if not seen[key] then rest[#rest + 1] = key end end
         while #out < D.BRING and #rest > 0 do
@@ -1348,13 +1338,9 @@ function D.CanAdd(key)
     for _, k in ipairs(core) do if k == key then n = n + 1 end end
     if n >= D.MostCopies(key) then return false, "copies" end
     local band = D.BAND_OF[key]
-    if band then                                            -- (one band to a deck, D.BAND_MOST of its cards)
+    if band then                                            -- (D.BAND_MOST band cards at most, of any bands)
         local banded = 0
-        for _, k in ipairs(core) do
-            local b = D.BAND_OF[k]
-            if b and b ~= band then return false, "band" end
-            if b then banded = banded + 1 end
-        end
+        for _, k in ipairs(core) do if D.BAND_OF[k] then banded = banded + 1 end end
         if banded >= D.BAND_MOST then return false, "bandFull" end
     end
     if #core < D.CORE_MAX then return true end

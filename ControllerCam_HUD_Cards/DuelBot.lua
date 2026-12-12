@@ -100,7 +100,7 @@ local function Worth(v, f, place, base, me, keys)
     if c.draw or c.raise or c.redeem then value = value + 2 end
     if c.both or c.fury then value = value + 2 end
     if c.energy then value = value + (#mine.hand > 1 and 2 or -2) end
-    local function Coin(s) return s.stores and s.stores.coin or 0 end      -- (coin: about a third of an energy)
+    local function Coin(s) return s.stores and s.stores.coin or 0 end      -- (coin: 3 of it hire about a card)
     value = value + 0.9 * (Coin(after.sides[me]) - Coin(mine)) + 0.5 * (Coin(f.sides[you]) - Coin(after.sides[you]))
     if c.income then value = value + 3 * c.income end
     if c.market then                                                 -- (a boom for whoever earns more; a crash not)
@@ -108,6 +108,19 @@ local function Worth(v, f, place, base, me, keys)
         value = value + lead * (c.market - 1) * 2
     end
     if c.buy then value = value + 3 end
+    if c.hireAll then value = value + 4 * math.floor(Coin(mine) / c.hireAll) end   -- (Pay Day: a card each)
+    if c.tribe or c.orders then                                      -- (a band builds: what it sets up in hand)
+        local kin, attacks = 0, 0
+        for _, p in ipairs(mine.hand) do
+            local k = C[mine.deck[p] or ""]
+            if k and p ~= place then
+                if c.tribe and k.tribe == c.tribe and (k.kin or k.kinBlock or k.kinFind or k.orders) then kin = kin + 1 end
+                if (k.attack or 0) > 0 then attacks = attacks + 1 end
+            end
+        end
+        value = value + 2 * kin * (c.kin or c.kinBlock or c.kinFind or 1)
+        if c.orders then value = value + c.orders * math.min(attacks, 3) end
+    end
     return value / math.max(0.6, c.cost)
 end
 
