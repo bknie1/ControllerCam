@@ -1826,8 +1826,8 @@ quatre totems : +%d énergie
 Les braises débloquent tes cartes de classe, l'une après l'autre.
 La prochaine dans %d.
 Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.
+%d braises sur %d pour %s
 +%d braises
-prochaine carte de classe dans %d
 Nouvelle carte : %s
 Rejoins un groupe pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.

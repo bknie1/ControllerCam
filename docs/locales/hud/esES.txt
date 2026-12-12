@@ -1826,8 +1826,8 @@ cuatro tótems: +%d energía
 Las brasas desbloquean tus cartas de clase, una tras otra.
 La próxima en %d.
 Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.
+%d de %d brasas para %s
 +%d brasas
-próxima carta de clase en %d
 Carta nueva: %s
 Únete a un grupo para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.

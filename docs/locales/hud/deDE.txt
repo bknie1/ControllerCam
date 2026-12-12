@@ -1826,8 +1826,8 @@ vier Totems: +%d Energie
 Glut schaltet deine Klassenkarten frei, eine nach der anderen.
 Die nächste in %d.
 Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
+%d von %d Glut für %s
 +%d Glut
-nächste Klassenkarte in %d
 Neue Karte: %s
 Tritt einer Gruppe bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.

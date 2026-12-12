@@ -1826,8 +1826,8 @@ four totems: +%d energy
 Embers unlock your class cards, one after another.
 Next one in %d.
 Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.
+%d of %d Embers for %s
 +%d Embers
-next class card in %d
 New card: %s
 Join a party to play a friend.
 Press %s to play the Target Dummy.

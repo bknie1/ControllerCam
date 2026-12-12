@@ -1826,8 +1826,8 @@ quatro totens: +%d energia
 As brasas liberam suas cartas de classe, uma após a outra.
 A próxima em %d.
 Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
+%d de %d brasas para %s
 +%d brasas
-próxima carta de classe em %d
 Carta nova: %s
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.

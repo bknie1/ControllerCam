@@ -47481,16 +47481,18 @@ class CardDuel(unittest.TestCase):
         self.assertIn("Embers unlock your class cards, one after another. Next one in %d." % left, said)
         self.assertIn("Finish a match to earn them: Target Dummy 1, won 2; a player 2, won 3; first win of the day +2; "
                       "none if you give up.", said)
-        self.assertIn("Embers %d, next class card in %d" % (D.Embers(), left), plain(W.frame.more.text))
+        nxt = D.NextCard("PALADIN")[1]
+        self.assertIn("%d of %d Embers for %s" % (D.Embers(), D.Embers() + left, D.Name(nxt)),
+                      plain(W.frame.more.text))
         self.assertTrue(self.press(e, "PADLSHOULDER"))
         self.assertNotIn("Embers unlock", plain(W.frame.status.text))
         self.assertTrue(self.press(e, "PADRSHOULDER"))
         # under a match's result the line about what a match gives is left out (the result says what it gave),
         # and the words are made smaller rather than run into the line over the row
-        W.result = "Ghostlight wins the match.\n+4 Embers, next class card in 2"
+        W.result = "Ghostlight wins the match.\n+4 Embers, 5 of 8 Embers for Hammer of Justice"
         W.Refresh(W)
         said = plain(W.frame.status.text)
-        self.assertIn("next class card in 2", said)
+        self.assertIn("5 of 8 Embers for Hammer of Justice", said)
         self.assertIn("Embers unlock your class cards", said)
         self.assertNotIn("Finish a match to earn them", said)
         W.result = None
@@ -47645,9 +47647,9 @@ class CardDuel(unittest.TestCase):
                 return (r[1], r[2], r[3], r[4])                               # left, bottom, right, top
 
             sizes = []
-            for result in (None, "Ghostlight wins the match.\n+4 Embers, next class card in 2",
-                           "Ghostlight wins the match.\n+4 Embers, next class card in 2  New card: Flash of Light, "
-                           "Devotion Aura, Blessing of Might"):
+            for result in (None, "Ghostlight wins the match.\n+4 Embers, 5 of 8 Embers for Hammer of Justice",
+                           "Ghostlight wins the match.\nNew card: Flash of Light, Devotion Aura, Blessing of Might\n"
+                           "+4 Embers, 5 of 8 Embers for Hammer of Justice"):
                 W.result = result
                 W.Refresh(W)
                 U.Settle(F)

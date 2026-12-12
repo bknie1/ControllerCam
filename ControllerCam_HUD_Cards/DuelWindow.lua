@@ -1139,15 +1139,25 @@ function W.EmbersText(short)
     return GOLD .. what .. "|r\n" .. Colour(C.muted, how)
 end
 
--- What a finished match gave: "+2 Embers, next class card in 3" (and the cards they earned)
+-- How far the next class card is, by name: "5 of 6 Embers for Hammer of Justice" (nil: every one is yours)
+function W.NextSaid()
+    local left, key = D.NextCard(D.MyClass())
+    if not (left and key) then return nil end
+    local have = D.Embers()
+    return L["%d of %d Embers for %s"]:format(have, have + left, D.Name(key))
+end
+
+-- What a finished match gave: the cards it earned first, on a line of their own (the news), then "+4 Embers,
+-- 5 of 6 Embers for Hammer of Justice". (The user, 2026-12-11, saw "next class card in 1" after two matches and
+-- took it that nothing had come: the second had given two cards, and the next one was a new goal.)
 local function Earned(e)
     if not (e and e.embers and e.embers > 0) then return nil end
     local got = L["+%d Embers"]:format(e.embers)
-    local left = D.NextCard(D.MyClass())
-    if left then got = got .. ", " .. L["next class card in %d"]:format(left) end
+    local next = W.NextSaid()
+    if next then got = got .. ", " .. next end
     local new = {}
     for _, key in ipairs(e.cards or {}) do new[#new + 1] = D.Name(key) end
-    if #new > 0 then got = got .. "  " .. GOLD .. L["New card: %s"]:format(table.concat(new, ", ")) .. "|r" end
+    if #new > 0 then return GOLD .. L["New card: %s"]:format(table.concat(new, ", ")) .. "|r\n" .. got end
     return got
 end
 
@@ -1354,9 +1364,7 @@ function W:Refresh()
     frame.why:SetText(why)
     local more = (#row > W.SHOWN) and ("%d / %d"):format(D.pick or 1, #row) or ""
     if kind == "deck" then
-        local left, key = D.NextCard(D.MyClass())
-        local embers = L["Embers %d"]:format(D.Embers())
-        if left and key then embers = embers .. ", " .. L["next class card in %d"]:format(left) end
+        local embers = W.NextSaid() or L["Embers %d"]:format(D.Embers())
         more = embers .. (more ~= "" and ("    " .. more) or "")
     end
     frame.more:SetText(more)

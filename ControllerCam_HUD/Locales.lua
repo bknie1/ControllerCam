@@ -1835,8 +1835,8 @@ local ENGLISH = {
     "Embers unlock your class cards, one after another.",  -- 1826
     "Next one in %d.",  -- 1827
     "Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.",  -- 1828
-    "+%d Embers",  -- 1829
-    "next class card in %d",  -- 1830
+    "%d of %d Embers for %s",  -- 1829
+    "+%d Embers",  -- 1830
     "New card: %s",  -- 1831
     "Join a party to play a friend.",  -- 1832
     "Press %s to play the Target Dummy.",  -- 1833
@@ -5829,8 +5829,8 @@ local TRANSLATIONS = {
         "Glut schaltet deine Klassenkarten frei, eine nach der anderen.",  -- 1826
         "Die nächste in %d.",  -- 1827
         "Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.",  -- 1828
-        "+%d Glut",  -- 1829
-        "nächste Klassenkarte in %d",  -- 1830
+        "%d von %d Glut für %s",  -- 1829
+        "+%d Glut",  -- 1830
         "Neue Karte: %s",  -- 1831
         "Tritt einer Gruppe bei, um gegen Freunde zu spielen.",  -- 1832
         "%s: gegen die Zielattrappe spielen.",  -- 1833
@@ -9821,8 +9821,8 @@ local TRANSLATIONS = {
         "Las brasas desbloquean tus cartas de clase, una tras otra.",  -- 1826
         "La próxima en %d.",  -- 1827
         "Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.",  -- 1828
-        "+%d brasas",  -- 1829
-        "próxima carta de clase en %d",  -- 1830
+        "%d de %d brasas para %s",  -- 1829
+        "+%d brasas",  -- 1830
         "Carta nueva: %s",  -- 1831
         "Únete a un grupo para jugar contra un amigo.",  -- 1832
         "Pulsa %s para jugar contra el Muñeco de tiro.",  -- 1833
@@ -13813,8 +13813,8 @@ local TRANSLATIONS = {
         "Les braises débloquent tes cartes de classe, l'une après l'autre.",  -- 1826
         "La prochaine dans %d.",  -- 1827
         "Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.",  -- 1828
-        "+%d braises",  -- 1829
-        "prochaine carte de classe dans %d",  -- 1830
+        "%d braises sur %d pour %s",  -- 1829
+        "+%d braises",  -- 1830
         "Nouvelle carte : %s",  -- 1831
         "Rejoins un groupe pour jouer contre un ami.",  -- 1832
         "%s pour jouer contre le Mannequin cible.",  -- 1833
@@ -17805,8 +17805,8 @@ local TRANSLATIONS = {
         "Le braci sbloccano le tue carte di classe, una dopo l'altra.",  -- 1826
         "La prossima tra %d.",  -- 1827
         "Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.",  -- 1828
-        "+%d braci",  -- 1829
-        "prossima carta di classe tra %d",  -- 1830
+        "%d braci su %d per %s",  -- 1829
+        "+%d braci",  -- 1830
         "Nuova carta: %s",  -- 1831
         "Unisciti a un gruppo per giocare contro un amico.",  -- 1832
         "Premi %s per giocare contro il Manichino bersaglio.",  -- 1833
@@ -21797,8 +21797,8 @@ local TRANSLATIONS = {
         "불씨로 직업 카드를 하나씩 차례로 얻습니다.",  -- 1826
         "다음 카드까지 %d.",  -- 1827
         "대전을 끝까지 치르면 얻습니다: 표적 허수아비 %d, 승리 %d; 플레이어 %d, 승리 %d; 하루 첫 승리 +%d; 포기하면 없음.",  -- 1828
-        "불씨 +%d",  -- 1829
-        "다음 직업 카드까지 %d",  -- 1830
+        "불씨 %d/%d개: 다음 카드는 %s",  -- 1829
+        "불씨 +%d",  -- 1830
         "새 카드: %s",  -- 1831
         "친구와 대전하려면 파티에 들어가세요.",  -- 1832
         "%s 버튼: 표적 허수아비와 대전",  -- 1833
@@ -25789,8 +25789,8 @@ local TRANSLATIONS = {
         "As brasas liberam suas cartas de classe, uma após a outra.",  -- 1826
         "A próxima em %d.",  -- 1827
         "Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.",  -- 1828
-        "+%d brasas",  -- 1829
-        "próxima carta de classe em %d",  -- 1830
+        "%d de %d brasas para %s",  -- 1829
+        "+%d brasas",  -- 1830
         "Carta nova: %s",  -- 1831
         "Entre num grupo para jogar contra um amigo.",  -- 1832
         "Aperte %s para jogar contra o Boneco-alvo.",  -- 1833
@@ -29781,8 +29781,8 @@ local TRANSLATIONS = {
         "Угольки открывают карты вашего класса, одну за другой.",  -- 1826
         "Следующая через %d.",  -- 1827
         "Доиграйте матч, чтобы получить их: Мишень-манекен %d, победа %d; игрок %d, победа %d; первая победа за день +%d; ничего, если сдаться.",  -- 1828
-        "+%d угольков",  -- 1829
-        "следующая карта класса через %d",  -- 1830
+        "%d из %d угольков до карты «%s»",  -- 1829
+        "+%d угольков",  -- 1830
         "Новая карта: %s",  -- 1831
         "Вступите в группу, чтобы сыграть с другом.",  -- 1832
         "%s — сыграть с мишенью-манекеном.",  -- 1833
@@ -33773,8 +33773,8 @@ local TRANSLATIONS = {
         "余烬会依次解锁你的职业牌。",  -- 1826
         "距下一张还差 %d。",  -- 1827
         "打完一场对局即可获得：靶子假人 %d，获胜 %d；玩家 %d，获胜 %d；每日首胜 +%d；认输则没有。",  -- 1828
-        "余烬 +%d",  -- 1829
-        "距下一张职业牌 %d",  -- 1830
+        "余烬 %d/%d：下一张是%s",  -- 1829
+        "余烬 +%d",  -- 1830
         "新卡牌：%s",  -- 1831
         "加入队伍才能和朋友对战。",  -- 1832
         "按%s与靶子假人对战。",  -- 1833
@@ -37765,8 +37765,8 @@ local TRANSLATIONS = {
         "餘燼會依序解鎖你的職業牌。",  -- 1826
         "距下一張還差 %d。",  -- 1827
         "打完一場對局即可獲得：靶子假人 %d，獲勝 %d；玩家 %d，獲勝 %d；每日首勝 +%d；認輸則沒有。",  -- 1828
-        "餘燼 +%d",  -- 1829
-        "距下一張職業牌 %d",  -- 1830
+        "餘燼 %d/%d：下一張是%s",  -- 1829
+        "餘燼 +%d",  -- 1830
         "新卡牌：%s",  -- 1831
         "加入隊伍才能和朋友對戰。",  -- 1832
         "按%s與靶子假人對戰。",  -- 1833

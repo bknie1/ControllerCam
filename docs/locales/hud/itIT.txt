@@ -1826,8 +1826,8 @@ quattro totem: +%d energia
 Le braci sbloccano le tue carte di classe, una dopo l'altra.
 La prossima tra %d.
 Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.
+%d braci su %d per %s
 +%d braci
-prossima carta di classe tra %d
 Nuova carta: %s
 Unisciti a un gruppo per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
