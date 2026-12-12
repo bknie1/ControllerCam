@@ -11,6 +11,7 @@ import os
 import random
 import re
 import struct
+import sys
 import unittest
 
 
@@ -42988,6 +42989,9 @@ class GuideLook(unittest.TestCase):
         self.assertEqual(e.errors(), [], name)
 
     def walked(self, screen, text, look, more=""):
+        here = os.path.dirname(os.path.abspath(__file__))     # (run from the repo root as tests.<module> too)
+        if here not in sys.path:
+            sys.path.insert(0, here)
         import guide_preview
         e = guide_preview.session(screen, text, look, record=False, more=more)
         seen = []
