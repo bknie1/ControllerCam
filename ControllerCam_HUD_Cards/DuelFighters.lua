@@ -52,6 +52,10 @@ F.STREAK = 0.2                      -- seconds a swing takes to cross the table
 F.DUMMY = 2673                      -- the Target Dummy's creature
 F.CHECK, F.GIVE_UP = 0.25, 4        -- a model asked for is looked at this often, for this long, before the crest stays
 F.SHARE = 0.5                       -- the crest's size, of the fighter's smaller side
+F.DEPTH, F.MIDDLE = 4, 1            -- where the game does not say: its camera this far off, the model's middle this high
+F.FIT_SLACK = 0.12                  -- a model within this much of your own size in its frame is left as the game has it
+F.FIT_MIN, F.FIT_MAX = 0.4, 2.5     -- ...else it is made your size in its frame: no smaller, no larger than this
+F.FIT_WAIT = 3                      -- seconds the game has to say how tall a model is
 
 local function Try(fn, ...)
     if type(fn) ~= "function" then return nil end
@@ -66,7 +70,12 @@ function F.Says()
     local out = {}
     for _, key in ipairs({ "you", "them", "summon" }) do
         local t = F.told[key]
-        if t then out[#out + 1] = ("%s %s: %s"):format(key, tostring(t.who), tostring(t.how)) end
+        if t then
+            local g = F.sides and F.sides[key]
+            local fit = g and g.top and (", %.1f high%s"):format(g.top,
+                (g.scale and g.scale ~= 1) and (", scaled to %.2f"):format(g.scale) or "") or ""
+            out[#out + 1] = ("%s %s: %s%s"):format(key, tostring(t.who), tostring(t.how), fit)
+        end
     end
     return "fighters: " .. (#out > 0 and table.concat(out, "; ") or "none yet")
 end
@@ -132,6 +141,12 @@ function F.Size(g, w, h)
     g.crest:SetSize(side, side)
     local m = math.floor(math.min(w, h) * 0.8)
     g.mark:SetSize(m, m)
+end
+
+-- The two sides, told of each other: the opponent is made your size in its frame (F.Fit)
+function F.Pair(you, them)
+    you.mate, them.mate = them, you
+    F.sides = { you = you, them = them }
 end
 
 ---------------------------------------------------------------------------
@@ -207,6 +222,8 @@ function F.Cast(g, who)
     if g.key == key then return end
     g.key, g.loaded, g.act, g.waited, g.checkIn = key, false, nil, 0, 0
     g.lunge, g.asked = nil, false
+    g.unit = unit
+    g.top, g.depth, g.middle, g.measured, g.gauge, g.scale = nil, nil, nil, nil, nil, nil   -- (someone new: measured afresh)
     F.told[g.flip and "them" or "you"] = { who = key, how = "crest" }
     Crest(g, who)
     ShowModel(g, false)
@@ -227,9 +244,117 @@ function F.Pose(g)
     if not (m and g.asked) then return end
     Try(m.SetPortraitZoom, m, 0)
     Try(m.SetCamDistanceScale, m, 1)
+    Try(m.SetModelScale, m, g.scale or 1)
     Try(m.SetFacing, m, g.flip and -F.FACING or F.FACING)
     Try(m.SetPosition, m, 0, g.lunge or 0, 0)
+    F.Measure(g)
     F.Play(g, g.act or "stand")
+end
+
+---------------------------------------------------------------------------
+-- Size. The game frames each model by its own camera, and some stand too tall in their frame (a dryad, her head
+-- lost over the scene) or too small (a stand-in that is little more than a hand and a face), as Quest talk found
+-- (Talk.lua). The game says how tall a model is only through an actor of a ModelScene (its bounding box), so one
+-- hidden actor each reads it, once the model has loaded. The opponent is then scaled until its head stands as far
+-- over its camera's aim as yours does over yours (you as the measure); with no ModelScene, or no height said,
+-- everyone stands as the game frames them.
+---------------------------------------------------------------------------
+function F.Probe()
+    if F.probe ~= nil then return F.probe or nil end
+    F.probe = false
+    local ok, scene = pcall(CreateFrame, "ModelScene", nil, UIParent)
+    if not ok or type(scene) ~= "table" or type(scene.CreateActor) ~= "function" then return nil end
+    Try(scene.SetSize, scene, 8, 8)
+    Try(scene.SetPoint, scene, "TOPRIGHT", UIParent, "BOTTOMLEFT", 0, 0)    -- (off the screen)
+    F.probe = { scene = scene, actors = {} }
+    return F.probe
+end
+
+-- How far a model's camera stands from what it looks at, and how high that is (the middle of the model, its feet
+-- at 0): the game's own full-length framing, read once loaded
+function F.Measure(g)
+    local m = g and g.model
+    if not m or g.measured then return end
+    local cx, cy, cz = Try(m.GetCameraPosition, m)
+    local tx, ty, tz = Try(m.GetCameraTarget, m)
+    cx, cy, cz, tx, ty, tz = Num(cx), Num(cy), Num(cz), Num(tx), Num(ty), Num(tz)
+    local d = (cx and cy and cz and tx and ty and tz)
+        and math.sqrt((cx - tx) ^ 2 + (cy - ty) ^ 2 + (cz - tz) ^ 2) or nil
+    g.depth = (d and d > 0.1 and d < 100) and d or F.DEPTH
+    g.middle = (tz and tz > 0.05 and tz < 50) and tz or F.MIDDLE
+    g.measured = d ~= nil
+end
+
+-- The bottom and top of an actor's model (its bounding box: two vectors, or six numbers), once loaded
+local function Box(actor)
+    local a, b, c, d, e, h = Try(actor.GetActiveBoundingBox, actor)
+    local lo, hi
+    if type(a) == "table" then
+        lo, hi = Num(a.z), type(b) == "table" and Num(b.z) or nil
+    else
+        lo, hi = Num(c), Num(h)
+    end
+    if lo and hi and hi - lo > 0.1 then return lo, hi end
+end
+
+-- An actor to read this model's height from: the unit's own, or the file the model was loaded from
+local function Gauge(g)
+    local probe = F.Probe()
+    if not probe then g.top = false; return end
+    local key = g.flip and "them" or "you"
+    local actor = probe.actors[key]
+    if not actor then
+        actor = Try(probe.scene.CreateActor, probe.scene)
+        if type(actor) ~= "table" then g.top = false; return end
+        probe.actors[key] = actor
+        Try(actor.SetAlpha, actor, 0)
+    end
+    local set
+    if g.unit then
+        local ok, r = pcall(actor.SetModelByUnit, actor, g.unit)
+        set = ok and r ~= false
+    else
+        local id = Num(Try(g.model.GetModelFileID, g.model))
+        if id and id > 0 and type(actor.SetModelByFileID) == "function" then
+            local ok, r = pcall(actor.SetModelByFileID, actor, id)
+            set = ok and r ~= false
+        end
+    end
+    if not set then g.top = false; return end
+    g.gauge = { actor = actor, waited = 0 }
+end
+
+-- Each frame, until both are measured: how tall each model is, then the opponent made your size in its frame
+function F.Fit(g, dt)
+    if g.top ~= nil and g.scale ~= nil then return end
+    if g.top == nil then
+        if not g.gauge then Gauge(g) end
+        local t = g.gauge
+        if g.top == nil and t then
+            t.waited = t.waited + (dt or 0)
+            local lo, hi = Box(t.actor)
+            if hi then
+                g.top = hi - lo
+            elseif t.waited >= F.FIT_WAIT then
+                g.top = false
+            end
+        end
+    end
+    if not g.flip then
+        if g.top ~= nil then g.scale = 1 end                  -- (you as the game has you: the measure)
+        return
+    end
+    local them, you = g, g.mate
+    if not you or them.top == nil or you.top == nil then return end
+    them.scale = 1
+    if not (them.top and you.top and them.measured and you.measured) then return end
+    -- its head as far over its camera's aim, for its camera's distance, as yours is
+    local room = (you.top - you.middle) / you.depth
+    local k = (room * them.depth + them.middle) / them.top
+    k = math.max(F.FIT_MIN, math.min(F.FIT_MAX, k))
+    if math.abs(k - 1) < F.FIT_SLACK then return end
+    them.scale = k
+    Try(them.model.SetModelScale, them.model, k)
 end
 
 ---------------------------------------------------------------------------
@@ -357,7 +482,8 @@ end
 
 -- Every frame: a model asked for is looked at until it has loaded (then it takes the crest's place), or given up on
 function F.Step(g, dt)
-    if not (g.key and g.asked) or g.drawn == "model" then return end
+    if not (g.key and g.asked) then return end
+    if g.drawn == "model" then F.Fit(g, dt); return end
     g.waited = (g.waited or 0) + dt
     g.checkIn = (g.checkIn or 0) - dt
     if g.checkIn > 0 then return end

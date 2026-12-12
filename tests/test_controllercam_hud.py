@@ -46273,6 +46273,74 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(len(list(e.g.PLAYED.values())), 1)                   # with the turn's sound, once
         self.assertEqual(e.errors(), [])
 
+    def test_a_model_framed_too_small_or_too_tall_is_made_your_size_in_its_frame(self):
+        """The game frames each model by its own camera: a stand-in that is little more than a hand and a face, or a
+        dryad whose head is lost, stands out of scale beside you. The game says how tall each is through a hidden
+        ModelScene actor; the opponent is then scaled until its head stands as far over its camera's aim as yours
+        does, you as the measure, and kept so when the game reloads the model. Within a little of your size, or
+        with no height said, it stands as the game frames it."""
+        def setup(e):
+            e.lua.execute("""
+                HEIGHT = { player = 2.0, [8] = 1.0 }          -- you; the stand-in, half your height
+                local create = CreateFrame
+                function CreateFrame(kind, ...)
+                    local f = create(kind, ...)
+                    if kind == "PlayerModel" then
+                        f.SetUnit = function(self, unit) self.file = 7 end
+                        f.SetCreature = function(self, npc) self.file = 8 end
+                        f.ClearModel = function(self) self.file = nil end
+                        f.GetModelFileID = function(self) return self.file end
+                        f.HasAnimation = function() return true end
+                        f.SetAnimation = function() end
+                        f.GetCameraPosition = function() return 4.5, 0, 1.2 end
+                        f.GetCameraTarget = function() return 0, 0, 1.2 end
+                        f.SetModelScale = function(self, k) self.k = k end
+                    elseif kind == "ModelScene" then
+                        f.CreateActor = function()
+                            local a = {}
+                            function a.SetAlpha() end
+                            function a.SetModelByUnit(self, unit) self.h = HEIGHT[unit]; return true end
+                            function a.SetModelByFileID(self, id) self.h = HEIGHT[id]; return true end
+                            function a.GetActiveBoundingBox(self)
+                                if not self.h then return nil end
+                                return { x = 0, y = 0, z = 0 }, { x = 0, y = 0, z = self.h }
+                            end
+                            return a
+                        end
+                    end
+                    return f
+                end""")
+        e = self.battle(setup=setup)
+        W, Fi, lua = e.ns.DuelWindow, e.ns.DuelFighters, e.lua
+        mine, them = W.mine.fighter, W.them.fighter
+        e.update(1, 0.1)
+        self.assertAlmostEqual(mine.top, 2.0)
+        self.assertAlmostEqual(them.top, 1.0)
+        self.assertEqual(mine.scale, 1)                                       # you as the game has you
+        self.assertEqual(mine.model.k, 1)
+        want = ((2.0 - 1.2) / 4.5 * 4.5 + 1.2) / 1.0                          # its head as far over its camera's
+        self.assertAlmostEqual(them.scale, want, places=3)                    # aim as yours: twice as large
+        self.assertAlmostEqual(them.model.k, want, places=3)
+        them.model.scripts.OnModelLoaded()                                    # a reload keeps it so
+        self.assertAlmostEqual(them.model.k, want, places=3)
+        self.assertIn("1.0 high, scaled to 2.00", e.ns.Duel.Describe())
+
+        def again(height):
+            lua.execute("HEIGHT[8] = %s" % height)
+            them.top, them.scale, them.gauge = None, None, None
+            e.update(1, 0.1)
+        again(5.0)                                                            # a dryad: shrunk, no less than
+        self.assertAlmostEqual(them.scale, Fi.FIT_MIN, places=3)              # the least
+        again(3.0)
+        self.assertAlmostEqual(them.scale, 2.0 / 3.0, places=3)
+        again(2.0)                                                            # your height: as the game has it
+        self.assertEqual(them.scale, 1)
+        lua.execute("HEIGHT[8] = nil")                                        # no height said: as the game has it
+        them.top, them.scale, them.gauge = None, None, None
+        e.update(Fi.FIT_WAIT + 1, 0.5)
+        self.assertEqual(them.scale, 1)
+        self.assertEqual(e.errors(), [])
+
     def test_the_fighters_are_the_games_own_models_and_act_the_match_out(self):
         """You stand at the table as the game draws you, and the Target Dummy as its creature; a card played is an
         attack, a spell or a guard of the model's own, a swing that lands is a blow, and the match ends with one
