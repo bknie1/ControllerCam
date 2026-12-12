@@ -46927,7 +46927,7 @@ class CardDuel(unittest.TestCase):
         e = Env(modules=["ControllerCam_HUD_Cards"])
         D, lua = e.ns.Duel, e.lua
         creature = list(D.CREATURE.values())
-        self.assertEqual(len(creature), 27)
+        self.assertEqual(len(creature), 37)
         for key in creature:
             self.assertTrue(D.Text(key), key)
             self.assertTrue(D.Name(key), key)
@@ -47596,7 +47596,7 @@ class CardDuel(unittest.TestCase):
         # the window: your collection between matches, X brings the picked card
         e.cmd("duel")
         W = e.ns.DuelWindow
-        self.assertIn("6 of 27 cards in collection. Drafting 4 of 5", W.frame.label.text)
+        self.assertIn("6 of 37 cards in collection. Drafting 4 of 5", W.frame.label.text)
         self.assertEqual(D.Row()[0], "cards")
         D.pick = 1
         W.Refresh(W)
@@ -47701,6 +47701,94 @@ class CardDuel(unittest.TestCase):
         W.Refresh(W)
         self.assertIn("Coin 4", plain(W.mine.guard.text))
         self.assertIn("Finds 1", plain(W.mine.guard.text))
+        self.assertEqual(e.errors(), [])
+
+    def test_coin_comes_from_income_and_the_market_and_pays_for_cards(self):
+        """Coin: income paid at your turn's start, times the Market's rate for both players; a crash pays none. Short
+        of energy, a card is hired for coin, or 3 coin buy the 1 energy missing, once a turn. Mrglcoin's die, Plunder,
+        Pay Day and the Black Market move it; the window says what each did, and shows the Market over the seam."""
+        e = self.battle()
+        D, W, lua = e.ns.Duel, e.ns.DuelWindow, e.lua
+        cards = ["charter", "boom", "crash", "mrglcoin", "bribe", "blackmarket", "plunder", "bruiser", "payday",
+                 "strike", "caravan"]
+        at = {k: i + 1 for i, k in enumerate(cards)}
+        lay = lua.eval(LAY)
+        coin = lambda s: D.Store(s, "coin")
+        f = lay(lua.table_from(cards))
+        me, them = f.sides[1], f.sides[2]
+        self.assertTrue(D.Play(f, 1, at["charter"]))                          # income 2: paid at your turn's start
+        D.Begin(f, 1, 5)
+        self.assertEqual((coin(me), f.begun.coin), (2, 2))
+        self.assertEqual(D.Count(me, "income"), 2)
+        D.Play(f, 1, at["boom"])                                              # a boom: x2, for both players
+        self.assertEqual((f.market.level, f.market.left), (2, D.MARKET_TURNS))
+        self.assertEqual(f.last.market, 2)
+        self.assertEqual(coin(me), 3)                                         # (+1 coin with it)
+        D.Begin(f, 1, 7)
+        self.assertEqual(coin(me), 3 + 4)
+        self.assertEqual(f.market.left, D.MARKET_TURNS - 1)
+        for t in range(3):
+            D.Begin(f, 2, 8 + t)
+        self.assertIsNone(f.market)                                           # (its turns run out: gone)
+        D.Play(f, 1, at["crash"])                                             # a crash: no income, and they lose 3
+        self.assertEqual(f.market.level, 0)
+        D.Begin(f, 1, 11)
+        self.assertEqual(coin(me), 7)
+        self.assertEqual(f.begun.coin, 0)
+        # hire and exchange
+        f = lay(lua.table_from(cards))
+        me, them = f.sides[1], f.sides[2]
+        me.energy = 0
+        self.assertEqual(D.CanPlay(f, 1, at["bruiser"]), (False, "energy"))
+        D.Put(me, "coin", 5)
+        self.assertTrue(ok_of(D.CanPlay(f, 1, at["bruiser"])))              # (hired: 5 coin instead of 2 energy)
+        D.Play(f, 1, at["bruiser"])
+        self.assertEqual((coin(me), me.energy, f.last.hired), (0, 0, 5))
+        me.energy = 1
+        D.Put(me, "coin", 6)
+        self.assertTrue(ok_of(D.CanPlay(f, 1, at["charter"])))              # (1 short: 3 coin buy it)
+        D.Play(f, 1, at["charter"])
+        self.assertEqual((coin(me), me.energy, f.last.exchanged), (3, 0, True))
+        me.energy = 1
+        self.assertEqual(D.CanPlay(f, 1, at["caravan"])[0] if isinstance(D.CanPlay(f, 1, at["caravan"]), tuple)
+                         else D.CanPlay(f, 1, at["caravan"]), True)          # (a card it can pay is played as ever)
+        me.energy = 0
+        self.assertEqual(D.CanPlay(f, 1, at["caravan"]), (False, "energy"))  # (once a turn)
+        D.Begin(f, 1, 5)
+        me.energy = 0
+        self.assertTrue(ok_of(D.CanPlay(f, 1, at["caravan"])))              # (a new turn: again)
+        # Mrglcoin, Plunder, Pay Day, the Black Market
+        f = lay(lua.table_from(cards))
+        me, them = f.sides[1], f.sides[2]
+        D.Put(me, "coin", 2)
+        D.Play(f, 1, at["mrglcoin"])
+        r = f.last.rolls[1]
+        self.assertIn(r, (1, 2, 3))
+        self.assertEqual(coin(me), 1 if r == 1 else 2 + r)
+        D.Put(them, "coin", 1)
+        before = coin(me)
+        D.Play(f, 1, at["plunder"])
+        self.assertEqual((coin(them), coin(me), f.last.plundered), (0, before + 1, 1))
+        D.Put(me, "coin", 20)
+        D.Play(f, 1, at["payday"])
+        self.assertEqual((f.last.attack, coin(me)), (2 + 20, 0))
+        D.Put(me, "coin", 3)
+        hand, deck = len(me.hand), len(me.deck)
+        D.Play(f, 1, at["blackmarket"])
+        self.assertEqual((len(me.hand), len(me.deck), coin(me)), (hand, deck + 1, 0))   # (-1 played, +1 bought)
+        self.assertEqual(f.last.bought, me.deck[deck + 1])
+        self.assertIn(f.last.bought, list(D.MARKET_CARDS.values()))
+        self.assertIn("bought", W.Did(f.last))
+        self.assertEqual(D.Text("mrglcoin"), "Roll a die of 3: gain that much coin, or lose 1 on a 1")
+        self.assertEqual(D.Text("bruiser"), "7 attack\nShort of energy, you can pay 5 coin instead")
+        self.assertEqual(D.SET_OF["mrglcoin"].words, "goblin")                # (earned as the goblin set, for now)
+        # the window: the Market over the seam
+        D.view.f.market = lua.table_from({"level": 2, "left": 3, "key": "boom"})
+        W.Refresh(W)
+        self.assertEqual(plain(W.market.text), "Market x2: 3 turns")
+        D.view.f.market = None
+        W.Refresh(W)
+        self.assertFalse(W.market.shown)
         self.assertEqual(e.errors(), [])
 
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
@@ -47833,7 +47921,7 @@ class CardDuel(unittest.TestCase):
         a fan. Nothing lies on anything else, and all of it is on the table."""
         seen_totals = []
         for screen, text in (((1366, 768), 1), ((1024, 576), 1.5)):
-            e = self.battle(screen, text)
+            e = self.battle(screen, text, seed=4)                             # (a match where both lanes swing)
             D, W, lua, U = e.ns.Duel, e.ns.DuelWindow, e.lua, e.ns.TableUI
             played = self.play_one(e)                                         # (one of yours in the row too)
             self.assertIsNotNone(played)

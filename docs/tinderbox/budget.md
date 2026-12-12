@@ -279,6 +279,66 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Vile Poisons | 4 | 8.8 | 16.0 | 55% | under |
 | Master of Deception | 5 | 9.5 | 19.5 | 49% | under |
 
+## Shaman
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Lightning Bolt | 1 | 6.0 | 5.5 | 109% |  |
+| Stoneskin Totem | 1 | 10.0 | 5.5 | 182% | over |
+| Searing Totem | 1 | 10.0 | 5.5 | 182% | over |
+| Healing Stream Totem | 1 | 8.0 | 5.5 | 145% | over |
+| Earth Shock | 1 | 3.0 | 5.5 | 55% | under |
+| Ghost Wolf | 0 | 3.0 | 2.0 | 150% | over |
+| Lightning Shield | 1 | 7.2 | 5.5 | 131% | over |
+| Rockbiter Weapon | 1 | 6.0 | 5.5 | 109% |  |
+| Frost Shock | 1 | 3.2 | 5.5 | 58% | under |
+| Sentry Totem | 0 | 2.5 | 2.0 | 125% |  |
+| Lesser Healing Wave | 1 | 4.0 | 5.5 | 73% | under |
+| Flame Shock | 1 | 5.6 | 5.5 | 102% |  |
+| Earthbind Totem | 0 | 1.2 | 2.0 | 60% | under |
+| Grounding Totem | 1 | 0.0 | 5.5 | 0% | under |
+| Stoneclaw Totem | 1 | 13.5 | 5.5 | 245% | over |
+| Purge | 2 | 5.0 | 9.0 | 56% | under |
+| Healing Wave | 2 | 7.2 | 9.0 | 80% |  |
+| Strength of Earth Totem | 2 | 7.5 | 9.0 | 83% |  |
+| Magma Totem | 2 | 15.0 | 9.0 | 167% | over |
+| Frostbrand Weapon | 2 | 3.2 | 9.0 | 36% | under |
+| totemicrecall | 0 | 0.0 | 2.0 | 0% | under |
+| Chain Lightning | 2 | 3.0 | 9.0 | 33% | under |
+| Windfury Totem | 2 | 7.5 | 9.0 | 83% |  |
+| Flametongue Weapon | 2 | 8.0 | 9.0 | 89% |  |
+| Nature's Swiftness | 0 | 3.5 | 2.0 | 175% | over |
+| Ancestral Spirit | 3 | 5.2 | 12.5 | 42% | under |
+| Chain Heal | 2 | 2.4 | 9.0 | 27% | under |
+| Mana Spring Totem | 3 | 15.0 | 12.5 | 120% |  |
+| Fire Nova Totem | 2 | 6.0 | 9.0 | 67% | under |
+| Elemental Mastery | 1 | 7.1 | 5.5 | 129% |  |
+| Totemic Focus | 3 | 0.0 | 12.5 | 0% | under |
+| Windfury Weapon | 2 | 6.0 | 9.0 | 67% | under |
+| Reincarnation | 3 | 6.0 | 12.5 | 48% | under |
+| Grace of Air Totem | 3 | 12.5 | 12.5 | 100% |  |
+| Stormstrike | 3 | 11.0 | 12.5 | 88% |  |
+| Totemic Mastery | 3 | 0.0 | 12.5 | 0% | under |
+| Mana Tide Totem | 4 | 18.0 | 16.0 | 112% |  |
+| Bloodlust | 4 | 13.0 | 16.0 | 81% |  |
+| earthelemental | 4 | 23.4 | 16.0 | 146% | over |
+| fireelemental | 5 | 18.0 | 19.5 | 92% |  |
+
+## Goblin trade (coin)
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Mrglcoin | 1 | 1.3 | 5.5 | 24% | under |
+| Caravan | 1 | 4.5 | 5.5 | 82% |  |
+| Bribe | 0 | 3.0 | 4.0 | 75% |  |
+| Plunder | 1 | 6.0 | 5.5 | 109% |  |
+| Goblin Bruiser | 2 | 7.0 | 9.0 | 78% |  |
+| Trade Charter | 2 | 8.0 | 9.0 | 89% |  |
+| Gadgetzan Boom | 1 | 5.5 | 5.5 | 100% |  |
+| Market Crash | 1 | 5.5 | 5.5 | 100% |  |
+| Black Market | 0 | 4.0 | 5.0 | 80% |  |
+| Pay Day | 1 | 7.0 | 5.5 | 127% |  |
+
 ## Worth a look, furthest out first
 
 - Cheap Shot (Rogue): 1300%, over
@@ -292,32 +352,46 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Innervate (Druid): 250%, over
 - Divine Favor (Paladin): 250%, over
 - Power Infusion (Priest): 250%, over
+- Stoneclaw Totem (Shaman): 245%, over
 - Eviscerate (Rogue): 244%, over
 - Call Pet (Hunter): 222%, over
 - Lay on Hands (Paladin): 210%, over
 - Hunter's Mark (Hunter): 200%, over
 - Flare (Hunter): 200%, over
 - Blessing of Freedom (Paladin): 200%, over
+- Grounding Totem (Shaman): 0%, under
+- totemicrecall (Shaman): 0%, under
+- Totemic Focus (Shaman): 0%, under
+- Totemic Mastery (Shaman): 0%, under
 - Garrote (Rogue): 198%, over
 - Cat Companion (Hunter): 192%, over
 - Bear Form (Druid): 182%, over
 - Aspect of the Monkey (Hunter): 182%, over
 - Aspect of the Cheetah (Hunter): 182%, over
+- Stoneskin Totem (Shaman): 182%, over
+- Searing Totem (Shaman): 182%, over
 - Cold Blood (Rogue): 180%, over
 - Wolf Companion (Hunter): 178%, over
+- Mrglcoin (Goblin trade (coin)): 24%, under
 - Presence of Mind (Mage): 175%, over
 - Inner Focus (Priest): 175%, over
+- Nature's Swiftness (Shaman): 175%, over
 - Thorns (Druid): 175%, over
+- Chain Heal (Shaman): 27%, under
 - Hibernate (Druid): 29%, under
 - Relentless Strikes (Rogue): 32%, under
 - Ruthlessness (Rogue): 32%, under
 - Mind Soothe (Priest): 33%, under
 - Ferocious Bite (Druid): 33%, under
+- Magma Totem (Shaman): 167%, over
+- Chain Lightning (Shaman): 33%, under
 - Hex of Weakness (Priest): 35%, under
+- Frostbrand Weapon (Shaman): 36%, under
 - Rebirth (Druid): 38%, under
 - Bestial Wrath (Hunter): 38%, under
 - Faerie Fire (Druid): 38%, under
 - Hammer of Wrath (Paladin): 40%, under
+- Ancestral Spirit (Shaman): 42%, under
 - Sap (Rogue): 158%, over
 - Mind Control (Priest): 44%, under
 - Distract (Rogue): 44%, under
@@ -336,6 +410,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Divine Intervention (Paladin): 48%, under
 - Spirit of Redemption (Priest): 48%, under
 - Seal Fate (Rogue): 48%, under
+- Reincarnation (Shaman): 48%, under
 - Master of Deception (Rogue): 49%, under
 - Mend Pet (Hunter): 49%, under
 - Disengage (Hunter): 150%, over
@@ -345,20 +420,25 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Fade (Priest): 150%, over
 - Vanish (Rogue): 50%, under
 - Preparation (Rogue): 150%, over
+- Ghost Wolf (Shaman): 150%, over
 - Winter's Chill (Mage): 51%, under
 - Shadow Word: Pain (Priest): 147%, over
 - Polymorph (Mage): 53%, under
 - Shadow Protection (Priest): 53%, under
 - Ambush (Rogue): 147%, over
+- earthelemental (Shaman): 146%, over
 - Repentance (Paladin): 54%, under
 - Barkskin (Druid): 55%, under
 - Cold Snap (Mage): 55%, under
 - Divine Protection (Paladin): 55%, under
 - Shadowguard (Priest): 55%, under
+- Healing Stream Totem (Shaman): 145%, over
+- Earth Shock (Shaman): 55%, under
 - Vile Poisons (Rogue): 55%, under
 - Tranquilizing Shot (Hunter): 56%, under
 - Shoot (Mage): 56%, under
 - Mana Burn (Priest): 56%, under
+- Purge (Shaman): 56%, under
 - Cure Disease (Priest): 56%, under
 - Moonkin Form (Druid): 142%, over
 - Ice Armor (Mage): 142%, over
@@ -367,9 +447,11 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Mage Armor (Mage): 58%, under
 - Flash of Light (Paladin): 58%, under
 - Crippling Poison (Rogue): 58%, under
+- Frost Shock (Shaman): 58%, under
 - Flamestrike (Mage): 59%, under
 - Growl (Druid): 60%, under
 - Premeditation (Rogue): 60%, under
+- Earthbind Totem (Shaman): 60%, under
 - Holy Nova (Priest): 60%, under
 - Lethality (Rogue): 60%, under
 - Consecration (Paladin): 61%, under
@@ -399,6 +481,8 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Viper Sting (Hunter): 67%, under
 - Arcane Explosion (Mage): 67%, under
 - Arcane Power (Mage): 67%, under
+- Fire Nova Totem (Shaman): 67%, under
+- Windfury Weapon (Shaman): 67%, under
 - Fireball (Mage): 133%, over
 - Blessing of Might (Paladin): 133%, over
 - Blast Wave (Mage): 68%, under
@@ -407,6 +491,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Renew (Priest): 131%, over
 - Frost Armor (Mage): 131%, over
 - Power Word: Fortitude (Priest): 131%, over
+- Lightning Shield (Shaman): 131%, over
 - Healing Touch (Druid): 70%, under
 - Holy Light (Paladin): 71%, under
 - Heal (Priest): 71%, under
@@ -425,3 +510,4 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Amplify Magic (Mage): 73%, under
 - Devotion Aura (Paladin): 73%, under
 - Flash Heal (Priest): 73%, under
+- Lesser Healing Wave (Shaman): 73%, under

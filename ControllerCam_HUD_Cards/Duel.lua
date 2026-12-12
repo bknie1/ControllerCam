@@ -34,7 +34,7 @@ local L = ns.L
 local T = ns.Table
 local D = ns.Duel
 
-D.GAME, D.VERSION = "duel", 3        -- (3: each player's own deck travels with the match)
+D.GAME, D.VERSION = "duel", 4        -- (3: each player's own deck travels with the match; 4: coin)
 D.SEATS = 2
 D.HEALTH = 40           -- each Stronghold
 D.ENERGY = 3            -- each turn
@@ -56,6 +56,11 @@ D.HARMONY = 1           -- energy more each turn with a totem of every element i
 -- (c.pay = { coin = 3 }: it can't be played without them). In the order the window lists them
 D.STORES = { coin = 20, finds = 5 }
 D.STORE_ORDER = { "coin", "finds" }
+-- Coin: income (c.income on a Lasting card) is paid at your turn's start, times the Market's rate while a Market
+-- card is out (f.market: both players'). A card short of energy can still be played: with its hire price in coin
+-- (c.hire), or with D.EXCHANGE coin for the one energy missing, once a turn
+D.EXCHANGE = 3
+D.MARKET_TURNS = 4      -- turns a Market card lasts (both players' turns: two of each)
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player")) end
@@ -220,6 +225,10 @@ local function CanPay(s, c)
     end
     return true
 end
+
+-- The Market's rate: income is paid that many times over while a Market card is out (1 without one)
+local function Rate(f) return f.market and f.market.level or 1 end
+D.Rate = Rate
 
 -- Lasting cards in play, besides the Seal and the Aura (a pet, the totems)
 local function Lasting(s)
@@ -386,6 +395,13 @@ local function Begin(f, who, turn)
         lasting = lasting + D.HARMONY
         begun.harmony = true
     end
+    s.exchanged = false
+    local income = Count(s, "income")                        -- (coin: the income in play, at the Market's rate)
+    if income > 0 then begun.coin = Put(s, "coin", income * Rate(f)) end
+    if f.market then                                         -- (the Market: a turn fewer; at 0, gone)
+        f.market.left = f.market.left - 1
+        if f.market.left <= 0 then f.market = nil end
+    end
     if s.venomTurns > 0 then
         s.health = s.health - s.venom
         begun.poison = s.venom
@@ -438,6 +454,17 @@ local function Defence(c)
 end
 D.Defence = Defence
 
+-- A card short of energy that can still be paid: "hire" (its hire price in coin) or "exchange" (D.EXCHANGE coin for
+-- the one energy missing, once a turn); nil when it can't, or isn't short
+local function Short(s, c)
+    local cost = Cost(s, c)
+    if cost <= s.energy then return nil end
+    local spare = Store(s, "coin") - (c.pay and c.pay.coin or 0)
+    if c.hire and spare >= c.hire then return "hire" end
+    if cost - s.energy == 1 and not s.exchanged and spare >= D.EXCHANGE then return "exchange" end
+end
+D.Short = Short
+
 -- Can this card be played now? true, or false and why ("hand", "energy", "opener", "health", "lasting", "pet", "shock",
 -- "traps", "over")
 function D.CanPlay(f, who, place)
@@ -451,7 +478,7 @@ function D.CanPlay(f, who, place)
     elseif #s.hand == 0 or Find(s.discard, place) or Find(s.gone, place) or Find(s.banners, place) then
         return false, "hand"
     end
-    if Cost(s, c) > s.energy then return false, "energy" end
+    if Cost(s, c) > s.energy and not Short(s, c) then return false, "energy" end
     if c.command and not s.pet then return false, "pet" end
     if c.trap and #s.traps >= D.TRAPS then return false, "traps" end
     if c.opener and s.played > 0 then return false, "opener" end
@@ -532,6 +559,26 @@ local function Apply(f, who, key)
         rolls = {}
         for i = 1, c.roll do rolls[i] = Roll(f, 6); attack = attack + rolls[i] end
     end
+    local function Got(name, n)                              -- (what a store changed by, for the window)
+        out.gained = out.gained or {}
+        out.gained[name] = (out.gained[name] or 0) + n
+    end
+    if c.coinDie then                                        -- (Mrglcoin: a die of 3; a 1 costs you one)
+        local r = Roll(f, c.coinDie)
+        rolls = { r }
+        Got("coin", Put(s, "coin", r == 1 and -1 or r))
+    end
+    if c.cashOut then                                        -- (every coin you hold, as attack)
+        local n = Store(s, "coin")
+        attack = attack + n * c.cashOut
+        Got("coin", Put(s, "coin", -n))
+    end
+    if c.plunder then                                        -- (their coin, yours)
+        local took = -Put(o, "coin", -c.plunder)
+        Got("coin", Put(s, "coin", took))
+        out.plundered = took
+    end
+    if c.ruin then out.ruined = -Put(o, "coin", -c.ruin) end
     if c.pack and s.attacks > 0 then attack = attack + c.pack end
     if c.kin and c.tribe then attack = attack + c.kin * (s.tribes[c.tribe] or 0) end
     if s.bear and not c.both then attack, block, s.bear = attack + block, block + attack, false end
@@ -660,10 +707,20 @@ local function Apply(f, who, key)
     end
     if c.pay or c.gain then                                  -- (stores: what it pays first, then what it gains)
         for name, n in pairs(c.pay or {}) do Put(s, name, -n) end
-        for name, n in pairs(c.gain or {}) do
-            local got = Put(s, name, n)
-            out.gained = out.gained or {}
-            out.gained[name] = (out.gained[name] or 0) + got
+        for name, n in pairs(c.gain or {}) do Got(name, Put(s, name, n)) end
+    end
+    if c.market then                                         -- (one Market at a time, for both players)
+        f.market = { level = c.market, left = c.marketTurns or D.MARKET_TURNS, key = key }
+        out.market = c.market
+    end
+    if c.buy then                                            -- (a card off the market: into your deck and your hand)
+        local options = {}
+        for _, k in ipairs(D.MARKET_CARDS) do if not (C[k].buy or C[k].steal) then options[#options + 1] = k end end
+        if #options > 0 then
+            local k = options[Roll(f, #options)]
+            s.deck[#s.deck + 1] = k
+            s.hand[#s.hand + 1] = s.key and #s.deck or 0
+            out.bought = k
         end
     end
     if c.cp then                                             -- (combo points: Seal Fate adds to each)
@@ -710,13 +767,24 @@ local function Play(f, who, place)
     local c = C[key]
     table.remove(s.hand, s.key and Find(s.hand, place) or 1)
     local cost = Cost(s, c)
+    local short = Short(s, c)
     if cost < c.cost then                                    -- (a free card used: Inner Focus first, then Rapid Fire)
         if s.focus > 0 then s.focus = s.focus - 1 else s.rapid = s.rapid - 1 end
     end
-    s.energy = s.energy - cost
+    if short == "hire" then                                  -- (short of energy: paid in coin)
+        Put(s, "coin", -c.hire)
+    else
+        if short == "exchange" then
+            Put(s, "coin", -D.EXCHANGE)
+            s.exchanged = true
+            Gain(s, 1)
+        end
+        s.energy = s.energy - cost
+    end
     s.played = s.played + 1
     s.used[key] = (s.used[key] or 0) + 1
-    f.stole, f.out, f.savedNow = nil, {}, nil
+    f.stole, f.out, f.savedNow = nil, { hired = short == "hire" and c.hire or nil,
+                                        exchanged = short == "exchange" or nil }, nil
     local attack, block, rolls = Apply(f, who, key)
     if c.banner then s.banners[#s.banners + 1] = place
     elseif c.exhaust then s.gone[#s.gone + 1] = place
@@ -725,7 +793,9 @@ local function Play(f, who, place)
     f.last = { who = who, key = key, attack = attack, block = block, rolls = rolls, stole = f.stole,
                mended = out.mended, judged = out.judged, chain = out.chain, echo = out.echo, sprung = out.sprung,
                stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
-               element = out.element, recalled = out.recalled, gained = out.gained }
+               element = out.element, recalled = out.recalled, gained = out.gained, hired = out.hired,
+               exchanged = out.exchanged, plundered = out.plundered, ruined = out.ruined, market = out.market,
+               bought = out.bought }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end

@@ -103,7 +103,7 @@ end
 local SET_COLOURS = {
     pack = { 0.55, 0.38, 0.2 }, dragon = { 0.75, 0.2, 0.15 }, demon = { 0.5, 0.2, 0.6 }, elemental = { 0.2, 0.55, 0.8 },
     giant = { 0.45, 0.42, 0.38 }, scourge = { 0.25, 0.45, 0.9 }, bandit = { 0.6, 0.15, 0.15 },
-    murloc = { 0.15, 0.6, 0.5 }, goblin = { 0.85, 0.25, 0.15 },
+    murloc = { 0.15, 0.6, 0.5 }, goblin = { 0.85, 0.25, 0.15 }, trade = { 0.8, 0.62, 0.15 },
 }
 
 -- A card, as the face draws it (now: what it would do if played this moment, D.Preview: a number that is not the
@@ -306,6 +306,8 @@ local function Build()
     frame.split = body:CreateTexture(nil, "BORDER")
     frame.split:SetColorTexture(U.COLOURS.edge[1], U.COLOURS.edge[2], U.COLOURS.edge[3], 0.35)
     W.lanes = { them = Lane(body, true), mine = Lane(body, false) }
+    W.market = U.Text(body, "name", "CENTER")                -- (the Market, when out: over the seam, for both)
+    W.market:SetText("")
     W.meas = U.Text(body, "name", "LEFT")                   -- (measures a total's figure: never shown)
     W.meas:Hide()
 
@@ -693,6 +695,9 @@ function W:Layout()
     frame.split:SetPoint("TOP", body, "TOPLEFT", (x0 + Across(laneM) + x1 - Across(laneT)) / 2, -(top - 4))
     frame.split:SetSize(1, ch + 8)
     if playing and laneT.shown > 0 and laneM.shown > 0 then frame.split:Show() else frame.split:Hide() end
+    W.market:ClearAllPoints()                                -- (the Market: over the seam, on the field)
+    W.market:SetPoint("BOTTOM", body, "TOPLEFT", (x0 + Across(laneM) + x1 - Across(laneT)) / 2,
+        -math.max(fieldTop + Text(W.market, 13), top - 6))
 
     -- a card they play, large for a moment: over the middle of the field
     local spot = W.spot
@@ -998,6 +1003,17 @@ function W.Did(play)
     if c.evade or c.dodge or c.counter or c.immune then Add("|cff8cccff" .. L["ready to dodge"] .. "|r") end
     if c.banner then Add(GOLD .. L["stays in play"] .. "|r") end
     if c.exhaust then Add(L["gone for the match"]) end
+    if play.hired then Add(GOLD .. L["hired for %d coin"]:format(play.hired) .. "|r") end
+    if play.exchanged then Add(GOLD .. L["%d coin for 1 energy"]:format(D.EXCHANGE) .. "|r") end
+    if c.pay and c.pay.coin then Add(GOLD .. L["paid %d coin"]:format(c.pay.coin) .. "|r") end
+    local coin = play.gained and play.gained.coin or 0
+    if coin > 0 then Add(GOLD .. L["+%d coin"]:format(coin) .. "|r")
+    elseif coin < 0 then Add(L["%d coin"]:format(coin)) end
+    if (play.plundered or 0) > 0 then Add(GOLD .. L["took %d coin"]:format(play.plundered) .. "|r") end
+    if (play.ruined or 0) > 0 then Add(L["they lost %d coin"]:format(play.ruined)) end
+    if play.market == 0 then Add(L["Market crash"])
+    elseif play.market then Add(GOLD .. L["Market x%d"]:format(play.market) .. "|r") end
+    if play.bought then Add(GOLD .. L["bought %s"]:format(D.Name(play.bought)) .. "|r") end
     if play.stole then Add(L["took %s"]:format(D.Name(play.stole.key))) end
     return table.concat(did, "\n")
 end
@@ -1168,6 +1184,15 @@ local function SayTotal(lane, head, lines)
     if head ~= "" and was ~= "" and head ~= was then ns.FX.Pop(t.head, 1.35, 0.18) end
 end
 
+-- The Market, while a Market card is out: its rate for both players' income, and the turns it has left
+function W.ShowMarket(f, v)
+    local m = f and v and v.phase == "play" and f.market
+    if not m then W.market:SetText(""); W.market:Hide(); return end
+    W.market:SetText(GOLD .. (m.level == 0 and L["Market crash: %d turns"]:format(m.left)
+        or L["Market x%d: %d turns"]:format(m.level, m.left)) .. "|r")
+    W.market:Show()
+end
+
 -- The running totals at the inner end of each lane, so the table is read where the cards are. At the end of theirs: the
 -- swings coming at you and what you hold against them, and on your turn what ending it now would cost you. At the end of
 -- yours: the swings you are sending and what they hold against them. (The frames keep their own figures.)
@@ -1247,6 +1272,7 @@ local function ShowLog(f, v, names, mine, theirs, me)
         lane.shown = #list
     end
     W.ShowTotals(f, v, mine, theirs)
+    W.ShowMarket(f, v)
     local held = f and f.sides[theirs] and #f.sides[theirs].hand or 0
     W.backsShown = math.min(W.BACKS, held)
     for i, c in ipairs(W.backs) do

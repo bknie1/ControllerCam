@@ -1550,6 +1550,16 @@ Carga de sapador
 Companheiro lobo
 Companheiro javali
 Companheiro felino
+Mrglcoin
+Caravana
+Carta de comércio
+Alta de Gadgetzan
+Quebra do mercado
+Suborno
+Mercado negro
+Pilhagem
+Brutamontes goblin
+Dia de pagamento
 Julgado: %d de ataque
 Julgado: %d de ataque; seus ataques causam %d a mais neste turno
 Julgado: cura %d
@@ -1688,6 +1698,15 @@ Ele começa o próximo turno com %d de energia a menos
 Você começa o próximo turno com %d de energia a mais
 Este bloqueio dura até o início do seu próximo turno
 Ganhe %d moedas
+Role um dado de %d: ganhe essa quantia em moedas, ou perca 1 num 1
+Ganhe %d moedas no início do seu turno
+Quebra do mercado: ninguém recebe renda por %d turnos
+Alta do mercado: renda dos dois jogadores x%d por %d turnos
+Tome até %d moedas deles
+Eles perdem até %d moedas
+Pegue uma carta aleatória do mercado para a sua mão
+Gaste todas as suas moedas: esse tanto a mais de ataque
+Sem energia suficiente, você pode pagar %d moedas no lugar
 Compre %d carta, %d a mais depois de outro murloc neste turno
 Compre %d carta
 A última carta que você descartou volta para a sua mão
@@ -1817,6 +1836,16 @@ compra %d
 pronto para esquivar
 fica em jogo
 fora da partida
+contratado por %d moedas
+%d moedas por 1 de energia
+pagou %d moedas
++%d moedas
+%d moedas
+tomou %d moedas
+eles perderam %d moedas
+Quebra do mercado
+Mercado x%d
+comprou %s
 pegou %s
 chegando %d
 envenenado
@@ -1828,6 +1857,8 @@ Uma armadilha, virada para baixo
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
+Quebra do mercado: %d turnos
+Mercado x%d: %d turnos
 %d investidas
 Você leva %d
 Seu bloqueio %d
@@ -2947,7 +2978,6 @@ Barato hoje: você paga bem menos do que tem dentro. Não me pergunte por quê.
 O desconto de sempre. Preço de sala dos fundos para mercadoria de sala dos fundos.
 Preço perto do que tem dentro. Justo, para variar. Não se acostume.
 Depois da queda, recompramos nossas próprias ações. Cuidamos do que é nosso.
-Mrglcoin
 Gurgle, o Promotor
 murloc
 nada de nada

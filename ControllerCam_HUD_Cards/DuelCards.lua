@@ -390,6 +390,23 @@ D.CARDS = {
     rocket       = { cost = 2, roll = 2, icon = ICONS .. "INV_Misc_Bomb_05" },
     shredder     = { cost = 2, attack = 5, block = 5, icon = ICONS .. "INV_Misc_Gear_01" },
     sapper       = { cost = 2, attack = 15, hurt = 5, icon = ICONS .. "Spell_Fire_SelfDestruct" },
+    -- the Goblin suit's commerce (docs/tinderbox/mercenaries.md): coin, income, the Market. coinDie (a die of that
+    -- many sides: its number in coin, a 1 costs one), income (Lasting: coin at your turn's start, at the Market's
+    -- rate), market (both players' income that many times over, for D.MARKET_TURNS turns; 0: none), plunder (their
+    -- coin, up to that much, yours), ruin (they lose up to that much coin), buy (a random card off the market, into
+    -- your hand), cashOut (every coin you hold, spent: that many times its number in attack), hire (short of energy,
+    -- it can be paid with that much coin)
+    mrglcoin     = { cost = 1, coinDie = 3, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_01" },
+    caravan      = { cost = 1, gain = { coin = 2 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Bag_10" },
+    charter      = { cost = 2, banner = true, income = 2, tribe = "goblin", icon = ICONS .. "INV_Scroll_03" },
+    boom         = { cost = 1, market = 2, gain = { coin = 1 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_02" },
+    crash        = { cost = 1, market = 0, ruin = 3, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_03" },
+    bribe        = { cost = 0, pay = { coin = 2 }, strip = true, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_04" },
+    blackmarket  = { cost = 0, pay = { coin = 3 }, buy = true, tribe = "goblin", icon = ICONS .. "INV_Misc_Bag_09" },
+    plunder      = { cost = 1, attack = 3, plunder = 2, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_05" },
+    bruiser      = { cost = 2, attack = 7, hire = 5, tribe = "goblin", icon = ICONS .. "INV_Gauntlets_04" },
+    payday       = { cost = 1, attack = 2, cashOut = 1, exhaust = true, tribe = "goblin",
+                     icon = ICONS .. "INV_Misc_Coin_06" },
 }
 -- A class's two cards in the deck you start with (with four Strikes and four Guards: attack, block, ability)
 D.CLASS = {
@@ -411,16 +428,22 @@ D.SETS = {
     { key = "bandit", tid = 7, cards = { "blade", "pickpocket", "warbanner" } },
     { key = "murloc", tid = 7, murloc = true, cards = { "tidehunter", "oracle", "warleader" } },
     { key = "goblin", tid = 9, cards = { "rocket", "shredder", "sapper" } },
+    -- the Goblin suit's commerce: for now earned as the goblin set is, by defeating mechanical foes (ranks: 1 at
+    -- D.COMMON defeats, 2 at D.UNCOMMON, 3 at D.RARE or an elite); docs/tinderbox/mercenaries.md gives each its own
+    -- source later (the goblin towns' standing, the Exchange)
+    { key = "trade", tid = 9, words = "goblin", cards = { "mrglcoin", "caravan", "bribe", "plunder", "bruiser",
+        "charter", "boom", "crash", "blackmarket", "payday" }, ranks = { 1, 1, 1, 1, 1, 2, 2, 2, 2, 3 } },
 }
 D.SET_OF = {}
-D.CREATURE = {}            -- every creature card, in set order
+D.CREATURE = {}            -- every creature card, in set order (the cards brought to the draft)
 for _, set in ipairs(D.SETS) do
-    for rank, key in ipairs(set.cards) do
+    for i, key in ipairs(set.cards) do
         D.SET_OF[key] = set
-        D.CARDS[key].rank = rank
+        D.CARDS[key].rank = set.ranks and set.ranks[i] or i
         D.CREATURE[#D.CREATURE + 1] = key
     end
 end
+D.MARKET_CARDS = D.CREATURE   -- (what a Black Market can sell: every card brought to a draft)
 -- What a murloc is called, in the game's languages (a murloc is a humanoid: its name tells it from the rest)
 D.MURLOC_WORDS = { "murloc", "múrloc", "мурлок", "멀록", "鱼人", "魚人" }
 
@@ -583,6 +606,9 @@ local NAMES = {
     tidehunter = "Murloc Tidehunter", oracle = "Murloc Oracle", warleader = "Murloc Warleader",
     rocket = "Goblin Rocket", shredder = "Shredder", sapper = "Sapper Charge",
     petwolf = "Wolf Companion", petboar = "Boar Companion", petcat = "Cat Companion",
+    mrglcoin = "Mrglcoin", caravan = "Caravan", charter = "Trade Charter", boom = "Gadgetzan Boom",
+    crash = "Market Crash", bribe = "Bribe", blackmarket = "Black Market", plunder = "Plunder",
+    bruiser = "Goblin Bruiser", payday = "Pay Day",
 }
 D.NAMES = NAMES
 -- (the names through L, so each is translated: the list in one place)
@@ -592,14 +618,16 @@ local SAID = {
     L["Giant's Stomp"], L["Mountain's Bulk"], L["Stone Colossus"], L["Risen Ghoul"], L["Plague Cloud"], L["Soul Drain"],
     L["Bandit's Blade"], L["Pickpocket"], L["Warlord's Banner"], L["Murloc Tidehunter"], L["Murloc Oracle"],
     L["Murloc Warleader"], L["Goblin Rocket"], L["Shredder"], L["Sapper Charge"], L["Wolf Companion"],
-    L["Boar Companion"], L["Cat Companion"],
+    L["Boar Companion"], L["Cat Companion"], L["Mrglcoin"], L["Caravan"], L["Trade Charter"], L["Gadgetzan Boom"],
+    L["Market Crash"], L["Bribe"], L["Black Market"], L["Plunder"], L["Goblin Bruiser"], L["Pay Day"],
 }
 local SAID_OF = {}
 do
     local order = { "strike", "guard", "wolfpack", "spider", "raptor", "whelps", "scales", "drake", "imp", "voidwalker",
         "infernal", "spark", "waterspirit", "storm", "stomp", "bulk", "colossus", "ghoul", "plague", "souldrain", "blade",
         "pickpocket", "warbanner", "tidehunter", "oracle", "warleader", "rocket", "shredder", "sapper", "petwolf",
-        "petboar", "petcat" }
+        "petboar", "petcat", "mrglcoin", "caravan", "charter", "boom", "crash", "bribe", "blackmarket", "plunder",
+        "bruiser", "payday" }
     for i, key in ipairs(order) do SAID_OF[key] = SAID[i] end
 end
 
@@ -805,6 +833,17 @@ function D.Text(key, now)
     if c.surge then Add(L["You start your next turn with %d energy more"]:format(c.surge)) end
     if c.hold then Add(L["This block stays through the start of your next turn"]) end
     if c.gain and c.gain.coin then Add(L["Gain %d coin"]:format(c.gain.coin)) end
+    if c.coinDie then Add(L["Roll a die of %d: gain that much coin, or lose 1 on a 1"]:format(c.coinDie)) end
+    if c.income then Add(L["Gain %d coin at your turn's start"]:format(c.income)) end
+    if c.market == 0 then Add(L["Market crash: no income for anyone for %d turns"]:format(c.marketTurns or D.MARKET_TURNS))
+    elseif c.market then
+        Add(L["Market boom: both players' income x%d for %d turns"]:format(c.market, c.marketTurns or D.MARKET_TURNS))
+    end
+    if c.plunder then Add(L["Take up to %d of their coin"]:format(c.plunder)) end
+    if c.ruin then Add(L["They lose up to %d coin"]:format(c.ruin)) end
+    if c.buy then Add(L["Take a random card from the market into your hand"]) end
+    if c.cashOut then Add(L["Spend all your coin: that much more attack"]) end
+    if c.hire then Add(L["Short of energy, you can pay %d coin instead"]:format(c.hire)) end
     if c.kinDraw then Add(L["Draw %d card, %d more after another Murloc this turn"]:format(c.draw, c.kinDraw))
     elseif c.draw then Add(L["Draw %d card"]:format(c.draw)) end
     if c.raise then Add(L["Your last discarded card comes back to your hand"]) end
@@ -1055,7 +1094,7 @@ function D.HowToEarn(key)
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return "" end
     local worth = D.Progress(set)
-    local words = SET_WORDS[set.key] or set.key
+    local words = SET_WORDS[set.words or set.key] or set.key
     if c.rank == 3 then
         return L["Earned by defeating an elite, a rare or a boss among the %s, or %d of them (%d so far)"]:format(
             words, D.RARE, worth)
@@ -1069,7 +1108,7 @@ function D.Goal(key)
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return "", nil end
     local worth = D.Progress(set)
-    local words = SET_WORDS[set.key] or set.key
+    local words = SET_WORDS[set.words or set.key] or set.key
     if c.rank == 3 then
         return L["Defeat an elite, rare or boss among the %s, or %d of them"]:format(words, D.RARE),
             ("%d / %d"):format(math.min(worth, D.RARE), D.RARE)

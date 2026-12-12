@@ -1550,6 +1550,16 @@ Charge de sapeur
 Compagnon loup
 Compagnon sanglier
 Compagnon félin
+Mrglcoin
+Caravane
+Charte commerciale
+Boom de Gadgetzan
+Krach du marché
+Pot-de-vin
+Marché noir
+Pillage
+Cogneur gobelin
+Jour de paie
 Jugé : %d d'attaque
 Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
 Jugé : soigne %d
@@ -1688,6 +1698,15 @@ Il commence son prochain tour avec %d d'énergie en moins
 Tu commences ton prochain tour avec %d d'énergie en plus
 Ce blocage tient jusqu'au début de ton prochain tour
 Gagne %d pièces
+Lancez un dé à %d faces : gagnez autant de pièces, ou perdez-en 1 sur un 1
+Gagnez %d pièces au début de votre tour
+Krach du marché : aucun revenu pour personne pendant %d tours
+Boom du marché : revenus des deux joueurs x%d pendant %d tours
+Prenez-leur jusqu'à %d pièces
+Ils perdent jusqu'à %d pièces
+Prenez une carte au hasard du marché dans votre main
+Dépensez toutes vos pièces : autant d'attaque en plus
+S'il vous manque de l'énergie, vous pouvez payer %d pièces à la place
 Pioche %d carte, %d de plus après un autre murloc ce tour-ci
 Pioche %d carte
 Ta dernière carte défaussée revient dans ta main
@@ -1817,6 +1836,16 @@ pioche %d
 prêt à esquiver
 reste en jeu
 retirée pour la partie
+engagé pour %d pièces
+%d pièces pour 1 énergie
+a payé %d pièces
++%d pièces
+%d pièces
+a pris %d pièces
+ils ont perdu %d pièces
+Krach du marché
+Marché x%d
+a acheté %s
 a pris %s
 en approche %d
 empoisonné
@@ -1828,6 +1857,8 @@ Un piège, face cachée
 le blocage disparaît (%d)
 poison -%d
 quatre totems : +%d énergie
+Krach du marché : %d tours
+Marché x%d : %d tours
 %d coups
 Tu prends %d
 Ton blocage %d
@@ -2947,7 +2978,6 @@ Pas cher aujourd'hui : vous payez bien moins que ce qu'il y a dedans. Ne me dema
 La remise habituelle. Des prix d'arrière-boutique pour des marchandises d'arrière-boutique.
 Presque au prix de ce qu'il y a dedans. Honnête, pour une fois. N'y prenez pas goût.
 Après la chute, nous avons racheté nos propres parts. Nous veillons sur ce qui est à nous.
-Mrglcoin
 Glouglou le Promoteur
 murloc
 rien du tout

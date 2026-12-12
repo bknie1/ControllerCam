@@ -1,6 +1,8 @@
 # Tinderbox: mercenaries, coin and a wider common pool (design, for a pick)
 
-Status: proposed 2026-12-12. Nothing here is built. It replaces the "Gold" plan in [cards.md](cards.md) (coin that
+Status: picked by the user 2026-12-12 ("Yes, use those": coin kept between turns, 3 coin for 1 energy; one band
+per deck, up to 6 cards; kobolds, gnolls and troggs first; Mrglcoin from the Exchange's first level; the Ember floor
+at level minus 9). Being built in the order under "What it takes"; "Built so far" says how far. It replaces the "Gold" plan in [cards.md](cards.md) (coin that
 had to be spent the same turn): the user now wants a coin that is kept from turn to turn.
 
 What the user asked for (2026-12-12):
@@ -141,6 +143,21 @@ and never from the combat log (closed on this client).
   middle of the field with its number large.
 - Mercenary cards have a grey frame with the band's emblem in the gem (a candle, a gnoll's paw, a stone, a fish, a
   gear), so they never look like a class card or one of the four suits.
+
+## Built so far
+
+1. **Stores** (stage 1). As designed, except that combo points stay their own count: they run through the Rogue's
+   cards, the Target Dummy and many tests, and moving them would change nothing a player sees.
+2. **Coin and the Market** (stage 2). Income (Trade Charter, 2 a turn), the Market (Gadgetzan Boom x2, Market Crash
+   none; 4 turns, both players' turns counted), hire (Goblin Bruiser: 5 coin instead of 2 energy), the exchange (3
+   coin for the 1 energy missing, once a turn), Bribe, Black Market, Plunder, Pay Day, Caravan and Mrglcoin: the ten
+   cards of the Goblin trade set. Two changes from the design:
+   - The Black Market sells a random card of every card a draft can bring, not a card of this draft's pool left
+     untaken: the match's log doesn't keep the pool in a form the rules can read yet.
+   - Until stage 5 gives each its own source, the trade set is earned as the goblin set is, by defeating mechanical
+     foes (5 for its commons, 25 for the next four, 100 or an elite for Pay Day).
+   - Mrglcoin is as the user gave it (1 energy, a d3). By the budget it gives a quarter of its cost; it stays, as a
+     fun card, and the grid will say whether it needs a draw.
 
 ## What it takes
 

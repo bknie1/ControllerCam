@@ -1550,6 +1550,16 @@ Sprengladung
 Wolfsgefährte
 Ebergefährte
 Katzengefährte
+Mrglcoin
+Karawane
+Handelsbrief
+Gadgetzanboom
+Marktcrash
+Bestechung
+Schwarzmarkt
+Plündern
+Goblinschläger
+Zahltag
 Gerichtet: %d Angriff
 Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
 Gerichtet: heilt %d
@@ -1688,6 +1698,15 @@ Sie beginnen ihren nächsten Zug mit %d Energie weniger
 Du beginnst deinen nächsten Zug mit %d Energie mehr
 Dieser Block hält bis zum Beginn deines nächsten Zuges
 Erhalte %d Münzen
+Wirf einen W%d: erhalte so viele Münzen, bei einer 1 verlierst du 1
+Erhalte %d Münzen zu Beginn deines Zuges
+Marktcrash: %d Züge lang kein Einkommen für niemanden
+Marktboom: Einkommen beider Spieler x%d für %d Züge
+Nimm bis zu %d ihrer Münzen
+Sie verlieren bis zu %d Münzen
+Nimm eine zufällige Karte vom Markt auf die Hand
+Gib all deine Münzen aus: so viel mehr Angriff
+Fehlt dir Energie, kannst du stattdessen %d Münzen zahlen
 Ziehe %d Karte, %d mehr nach einem anderen Murloc in diesem Zug
 Ziehe %d Karte
 Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
@@ -1817,6 +1836,16 @@ zieht %d
 weicht aus
 bleibt im Spiel
 für die Partie weg
+für %d Münzen angeheuert
+%d Münzen für 1 Energie
+%d Münzen gezahlt
++%d Münzen
+%d Münzen
+%d Münzen genommen
+sie verloren %d Münzen
+Marktcrash
+Markt x%d
+%s gekauft
 nahm %s
 eingehend %d
 vergiftet
@@ -1828,6 +1857,8 @@ Eine Falle, verdeckt
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
+Marktcrash: %d Züge
+Markt x%d: %d Züge
 %d Hiebe
 Du nimmst %d
 Dein Block %d
@@ -2947,7 +2978,6 @@ Billig heute: Du zahlst deutlich weniger, als drin steckt. Frag mich nicht, waru
 Der übliche Abschlag. Hinterzimmerpreise für Hinterzimmerware.
 Fast zum Preis dessen, was drin steckt. Ausnahmsweise fair. Gewöhn dich nicht dran.
 Nach dem Fall haben wir unsere eigenen Anteile zurückgekauft. Was uns gehört, halten wir zusammen.
-Mrglcoin
 Gurgel der Anpreiser
 Murloc
 gar nichts
