@@ -164,7 +164,7 @@ S.Voice("NightElf", {
             "Every traveller passed today was in a hurry. What do they do with all the time they save?",
             "Dust, a hoof-mark, a wheel rut. A road remembers who used it for a few days at most. Is that enough?",
             "How far is it to the next trees? It is strange how the eye keeps looking for them.",
-            "The wind has changed. Rain by nightfall, if the sky here keeps the rules of the sky at home. Does it?",
+            { "The wind has changed. Rain by nightfall, if the sky here keeps the rules of the sky at home. Does it?", lands = "Rainy", sky = "dry" },
             "Somebody rode this way to a war once, and somebody rode home from it. A road does not keep the two apart.",
             "By day this road is full of people who never look up. At dusk it empties and the owls take it back. Which is the real road?",
             { "Each village on the way has kept one old tree standing in the middle. Was that out of respect, or fear of cutting it?", lands = "Eastern" },
