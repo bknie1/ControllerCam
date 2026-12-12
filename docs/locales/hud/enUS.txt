@@ -1393,8 +1393,8 @@ Double: %d more
 Split: %d more
 A new match
 Deal: toss-in %d
-Hide the tally
-Show the tally
+Leave the lesson
+Take a lesson
 The goblin busts. You win %d.
 You win %d.
 You lose %d.
@@ -1430,8 +1430,6 @@ Wins
 Tie
 Loses
 Bust
-Goblin's Twenty-Two: the tally and the old hands
-at the Goblin's Twenty-Two table, the tally (what has been dealt from the sack tells what is left) with what it means for your toss-in, and what the old hands say on your turn
 %s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.
 Your turn at the Goblin's Twenty-Two table.
 The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them.
@@ -1442,8 +1440,10 @@ Your toss-in is down. Waiting for the others.
 Set your toss-in with the d-pad, then A puts it down.
 You sat this hand out.
 Goblin's Twenty-Two
-A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2.
 Out
+Goblin's Twenty-Two: a lesson
+Practice only: nothing here is kept.
+A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2.
 The goblin: %d
 The goblin: %d showing
 The goblin
@@ -2493,7 +2493,7 @@ No records yet. Your guildmates' best catches show here as they come in.
 a fish
 A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.
 A opens it. Play against NPC players, or open a table for your party.
-A opens it. The goblin always deals, and plays to beat you. Its coach teaches you to keep the tally.
+A opens it. The goblin always deals, and plays to beat you. A lesson teaches you to keep the tally.
 A opens it. Play against goblins, or open a table for your party.
 The flight game starts on a flight. Your guildmates' best runs come in as they fly.
 Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.

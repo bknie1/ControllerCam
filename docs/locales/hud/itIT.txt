@@ -1393,8 +1393,8 @@ Raddoppia: %d in più
 Dividi: %d in più
 Una nuova partita
 Distribuisci: posta %d
-Nascondi la conta
-Mostra la conta
+Lascia la lezione
+Prendi una lezione
 Il goblin sballa. Vinci %d.
 Vinci %d.
 Perdi %d.
@@ -1430,8 +1430,6 @@ Vince
 Pareggio
 Perde
 Sballato
-Ventidue del Goblin: la conta e i vecchi volponi
-al tavolo di Ventidue del Goblin, la conta (ciò che è uscito dal sacco dice ciò che resta) con ciò che significa per la tua posta, e ciò che dicono i vecchi volponi al tuo turno
 %s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.
 Tocca a te al tavolo di Ventidue del Goblin.
 Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.
@@ -1442,8 +1440,10 @@ La tua posta è sul tavolo. Si aspettano gli altri.
 Imposta la posta con la croce direzionale, poi A la mette sul tavolo.
 Hai saltato questa mano.
 Ventidue del Goblin
-Un goblin del Cartello degli Spargifumo distribuisce e gioca per batterti. Svuota la borsa del goblin per vincere la partita; un naturale paga 3 a 2.
 Fuori
+Ventidue del Goblin: una lezione
+Solo pratica: niente viene conservato.
+Un goblin del Cartello degli Spargifumo distribuisce e gioca per batterti. Svuota la borsa del goblin per vincere la partita; un naturale paga 3 a 2.
 Il goblin: %d
 Il goblin: %d scoperto
 Il goblin
@@ -2493,7 +2493,7 @@ Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano
 un pesce
 A lo apre. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
 A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
-A lo apre. Il goblin distribuisce sempre e gioca per batterti. Il suo allenatore ti insegna a tenere la conta.
+A lo apre. Il goblin distribuisce sempre e gioca per batterti. Una lezione ti insegna a tenere la conta.
 A lo apre. Gioca contro i goblin o apri un tavolo per il tuo gruppo.
 Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.
 La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.

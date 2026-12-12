@@ -45062,6 +45062,15 @@ class SoloTableGames(unittest.TestCase):
             B.shoe = { cards = cards, at = 0 }
         end""")(e.lua.table_from(deck))
 
+    def lesson(self, deck=None, **kw):
+        """The table in a lesson (Y between hands), with the next cards from the shoe stacked as for blackjack()."""
+        e, B, W = self.blackjack(**kw)
+        self.press(e, W, "PAD4")
+        self.assertTrue(B.InLesson())
+        if deck:
+            self.stack(e, deck)
+        return e, B, W
+
     def test_blackjack_counts_aces_soft_and_hard_and_knows_a_blackjack(self):
         e, B, W = self.blackjack()
         total = lambda *cards: B.Total(e.lua.table_from(list(cards)))
@@ -45168,7 +45177,7 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(ov.PADDUP, "CLICK ControllerCamHUD_Key_Blackjack_PADDUP:LeftButton")
         self.assertEqual(ov.PAD1, "CLICK ControllerCamHUD_Key_BlackjackA_PAD1:LeftButton")
         self.assertIsNone(ov.PAD3)                                                 # nothing to stand on yet
-        self.assertIn("Hide the tally", plain(W.frame.hint.text))                  # Y between hands: the count
+        self.assertIn("Take a lesson", plain(W.frame.hint.text))                   # Y between hands: a lesson
         for trigger in ("PADLTRIGGER", "PADRTRIGGER"):                             # the triggers stay the game's
             self.assertIsNone(ov[trigger])
         e.lua.execute("ControllerCamHUD.ns.db.blackjack.chips = 60")
@@ -45424,8 +45433,8 @@ class SoloTableGames(unittest.TestCase):
         self.assertEqual(plain(W.frame.banner.text), "Tilda wins the match")
         self.assertEqual(e.errors(), [])
 
-    def test_blackjack_the_coach_counts_the_cards_seen_and_reads_the_book(self):
-        e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])                   # 5, 6, 4 seen: +3; its T hidden
+    def test_blackjack_a_lesson_counts_the_cards_seen_and_reads_the_book(self):
+        e, B, W = self.lesson(["5h", "6a", "4g", "Ts", "Kh"])                      # 5, 6, 4 seen: +3; its T hidden
         self.assertIn("The tally: +0", W.frame.coach.text)
         self.press(e, W, "PAD1")
         self.assertEqual(B.Count(), 3)
@@ -45439,16 +45448,98 @@ class SoloTableGames(unittest.TestCase):
         left = B.Left()
         self.assertIn("cards left", W.frame.coach.text)
         self.assertEqual(left, 4 * 52 + 5 - len(list(B.hand.house.values())) - 3)
-        self.press(e, W, "PAD4")                                                   # Y: hide it, to count yourself
-        self.assertEqual(W.frame.coach.text, "")
-        self.assertIn("Show the tally", plain(W.frame.hint.text))
-        self.press(e, W, "PAD4")
-        self.assertIn("The tally:", W.frame.coach.text)
         e.lua.execute("""local shoe = ControllerCamHUD.ns.Blackjack.shoe     -- (small cards gone: a word to bet more)
             shoe.at = 40
             for i = 1, 40 do shoe.cards[i] = '3h' end""")
         W.Refresh(W)
         self.assertIn("A time to toss in more.", W.frame.coach.text)
+        self.assertEqual(e.errors(), [])
+
+    # 2026-12-12, the user: "The Blackjack game can't tell people how to play, what to play. Remove that unless
+    # they're playing a tutorial game on purpose."
+    def test_blackjack_a_real_match_gives_no_advice_and_has_no_switch_for_it(self):
+        e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])
+        self.assertIsNone(B.CoachSaid())
+        self.assertEqual(W.frame.coach.text, "")                                   # between hands: no tally
+        self.assertNotIn("tally", plain(W.frame.hint.text).lower())               # ... and no Y to show one
+        self.press(e, W, "PAD1")
+        self.assertEqual(W.frame.coach.text, "")                                   # on your turn: no old hands
+        self.assertNotIn("old hands", plain(W.frame.said.text))
+        self.assertIsNone(e.ns.commands["bjcoach"])
+        self.assertNotIn("blackjackCoach", [x.key for x in e.ns.settings.values() if x.key])
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_the_old_coach_switch_is_dropped_quietly_from_what_was_saved(self):
+        e = Env(db="{ v = 8, blackjackCoach = false }", modules=["ControllerCam_HUD_Cards"])
+        self.assertIsNone(e.db.blackjackCoach)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_a_lesson_keeps_nothing_and_gives_the_real_match_back_as_it_was(self):
+        e, B, W = self.blackjack(["Th", "9a", "8g", "Ts"])                         # 18 against 19: a real hand lost
+        self.press(e, W, "PAD1"); self.press(e, W, "PAD3")
+        self.ended(e, B)
+        e.update(1, 0.1)
+        real, shoe, bet = B.hand, B.shoe, B.bet
+        before = e.mock.serialize(e.g.ControllerCamHUDDB)
+        chips, text, said = B.Chips(), plain(W.frame.said.text), W.frame.said.text
+        self.assertEqual((chips, B.Debt()), (950, 50))
+        self.assertIn("Take a lesson", plain(W.frame.hint.text))
+        self.press(e, W, "PAD4")                                                   # Y: a lesson
+        self.assertTrue(B.InLesson())
+        f = W.frame
+        self.assertIn("a lesson", f.title.text)                                    # (plainly practice)
+        self.assertIn("Practice only: nothing here is kept.", plain(f.sub.text))
+        self.assertIn("Leave the lesson", plain(f.hint.text))
+        self.assertNotIn("Open a table", plain(f.hint.text))                       # (alone: no party's table)
+        self.assertEqual((B.Chips(), B.Debt(), B.Bank()), (1000, 0, 1000))         # its own stacks; no debt in it
+        self.assertIsNone(B.hand)
+        self.assertIn("The tally:", f.coach.text)                                  # ... and now it advises
+        self.assertFalse(B.StartLesson())                                          # (one at a time)
+        e.lua.execute("ControllerCamHUD.ns.Blackjack.lesson.m.chips = 3000")       # enough for two achievements
+        self.stack(e, ["Th", "9a", "Ks", "Ts"])                                    # 20 against 19: won
+        self.press(e, W, "PAD1")
+        self.assertIn("The old hands say:", f.coach.text)
+        self.press(e, W, "PAD3")
+        self.ended(e, B)
+        e.update(1, 0.1)
+        self.assertGreater(B.Chips(), 3000)
+        self.assertFalse(B.Earned("lucky") or B.Earned("high"))                    # nothing earned
+        self.assertEqual(B.Most(), B.MOST)                                         # (no High Roller's stakes)
+        self.assertEqual(e.mock.serialize(e.g.ControllerCamHUDDB), before)         # nothing written down
+        self.assertEqual(B.Describe(), "blackjack: in a lesson (nothing kept)")
+        self.press(e, W, "PAD4")                                                   # Y: leave
+        self.assertFalse(B.InLesson())
+        self.assertTrue(e.same(B.hand, real))                                      # the real hand, its shoe, its bet
+        self.assertTrue(e.same(B.shoe, shoe))
+        self.assertEqual(B.bet, bet)
+        self.assertEqual((B.Chips(), B.Debt()), (chips, 50))
+        self.assertEqual(f.title.text, "Goblin's Twenty-Two")
+        self.assertNotIn("Practice only", plain(f.sub.text))
+        self.assertEqual(f.coach.text, "")
+        self.assertEqual(f.said.text, said)                                        # the hand's end, as it was
+        self.assertEqual(plain(f.chips.text), "950 tokens   Debt: 50")
+        self.assertEqual(e.mock.serialize(e.g.ControllerCamHUDDB), before)
+        self.assertEqual(e.errors(), [])
+
+    def test_blackjack_closing_the_window_leaves_a_lesson_and_one_cannot_start_in_a_hand(self):
+        e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])
+        self.press(e, W, "PAD1")                                                   # a real hand, in play
+        self.assertFalse(B.StartLesson())
+        self.assertNotIn("lesson", plain(W.frame.hint.text).lower())
+        self.press(e, W, "PAD3")
+        self.ended(e, B)
+        e.update(1, 0.1)
+        chips = B.Chips()
+        self.press(e, W, "PAD4")
+        self.stack(e, ["Th", "9a", "8g", "Ts"])
+        self.press(e, W, "PAD1")                                                   # a lesson hand in play: no Y to leave
+        self.assertEqual(B.hand.bet, 50)
+        self.assertTrue(B.InLesson())
+        self.press(e, W, "PAD2")                                                   # B: close the window
+        self.assertFalse(B.InLesson())
+        self.assertEqual(B.Chips(), chips)
+        e.cmd("blackjack")                                                         # reopened: the real table
+        self.assertEqual((W.frame.coach.text, W.frame.title.text), ("", "Goblin's Twenty-Two"))
         self.assertEqual(e.errors(), [])
 
     # 2026-12-11, the user: "log the amount of debt a player has to the house ... instead of showing a win/lose ratio";
@@ -45538,7 +45629,7 @@ class SoloTableGames(unittest.TestCase):
         self.assertTrue(B.CanSplit())
         self.assertIn("Split: 50 more", plain(f.hint.text))
         self.assertIsNotNone(e.mock.overrides.PADRSHOULDER)                        # RB is the table's while it splits
-        self.assertEqual(f.coach.text.split("\n")[-1], "The old hands say: split.")    # a pair of 8s against a 6
+        self.assertEqual(f.coach.text, "")                                         # (a real match is told nothing)
         self.assertTrue(self.press(e, W, "PADRSHOULDER"))
         h = B.hand
         self.assertEqual((B.Chips(), h.bet, h.turn, len(list(h.hands.values()))), (900, 100, 1, 2))
@@ -45824,7 +45915,7 @@ class SoloTableGames(unittest.TestCase):
         self.fail("the hand never ended")
 
     def test_blackjack_the_coach_speaks_under_your_cards_a_line_for_each_thing(self):
-        e, B, W = self.blackjack(["5h", "6a", "4g", "Ts", "Kh"])
+        e, B, W = self.lesson(["5h", "6a", "4g", "Ts", "Kh"])
         f, U = W.frame, e.ns.TableUI
         self.assertEqual((f.coach.points[1][1], f.coach.points[1][5]), ("TOP", -364))   # your cards: -272, 86 tall
         self.assertTrue(e.same(f.coach.points[1][2], f.stage))
@@ -46152,6 +46243,26 @@ class PartyBlackjack(unittest.TestCase):
         self.assertEqual(kel.ns.BlackjackParty.fair.shoe, 1)
         for n in party.names:
             self.assertEqual(party[n].errors(), [])
+
+    # 2026-12-12, the user: no advice in normal play, "solo or at a party table"
+    def test_a_table_gives_no_advice_and_a_lesson_gives_way_to_it(self):
+        party = self.table()
+        host = party["Remy"]
+        W = host.ns.BlackjackWindow
+        W.Refresh(W)
+        self.assertEqual(W.frame.coach.text, "")
+        self.assertIsNone(host.ns.Blackjack.CoachSaid())
+        for which in ("Remy", "Kel"):
+            hint = self.hint(party[which]).lower()
+            self.assertNotIn("tally", hint)
+            self.assertNotIn("lesson", hint)
+        guest = Party(("Remy", "Kel"), 3)["Kel"]                                  # a lesson, then a table is sat at
+        self.press(guest, "PAD4")
+        self.assertTrue(guest.ns.Blackjack.InLesson())
+        guest.ns.BlackjackParty.Enter()
+        self.assertFalse(guest.ns.Blackjack.InLesson())
+        guest.ns.BlackjackParty.Leave()
+        self.assertEqual(guest.errors(), [])
 
     def test_whoever_does_not_bet_sits_the_hand_out_and_a_turn_not_taken_stands(self):
         party = self.table()

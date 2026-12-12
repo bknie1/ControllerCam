@@ -1393,8 +1393,8 @@ Doubler : %d de plus
 Séparer : %d de plus
 Une nouvelle partie
 Donner : enjeu %d
-Cacher le compte
-Voir le compte
+Quitter la leçon
+Prendre une leçon
 Le gobelin saute. Tu gagnes %d.
 Tu gagnes %d.
 Tu perds %d.
@@ -1430,8 +1430,6 @@ Gagne
 Égalité
 Perd
 Sauté
-Vingt-Deux du gobelin : le compte et les vieux routiers
-à la table du Vingt-Deux du gobelin, le compte (ce qui est sorti du sac dit ce qui reste) avec ce qu'il signifie pour ton enjeu, et ce que disent les vieux routiers à ton tour
 %s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.
 C'est ton tour à la table du Vingt-Deux du gobelin.
 Les cartes du sac %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.
@@ -1442,8 +1440,10 @@ Ton enjeu est posé. On attend les autres.
 Règle ton enjeu avec le d-pad, puis A le pose.
 Tu n'as pas joué cette main.
 Vingt-Deux du gobelin
-Un gobelin du cartel Gentepression distribue et joue pour te battre. Vide la bourse du gobelin pour gagner la partie ; un naturel paie 3 contre 2.
 Éliminé
+Vingt-Deux du gobelin : une leçon
+Entraînement seulement : rien n'est gardé.
+Un gobelin du cartel Gentepression distribue et joue pour te battre. Vide la bourse du gobelin pour gagner la partie ; un naturel paie 3 contre 2.
 Le gobelin : %d
 Le gobelin : %d visible
 Le gobelin
@@ -2493,7 +2493,7 @@ Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à me
 un poisson
 A l'ouvre. Joue contre le mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
 A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.
-A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Son coach t'apprend à tenir le compte.
+A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Une leçon t'apprend à tenir le compte.
 A l'ouvre. Joue contre des gobelins, ou ouvre une table pour ton groupe.
 Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.
 Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.

@@ -1393,8 +1393,8 @@ Doblar: %d más
 Dividir: %d más
 Una partida nueva
 Repartir: puesta %d
-Ocultar la cuenta
-Mostrar la cuenta
+Dejar la lección
+Tomar una lección
 El goblin se pasa. Ganas %d.
 Ganas %d.
 Pierdes %d.
@@ -1430,8 +1430,6 @@ Gana
 Empate
 Pierde
 Se pasa
-Veintidós del goblin: la cuenta y los veteranos
-en la mesa del Veintidós del goblin, la cuenta (lo repartido del saco dice lo que queda) con lo que significa para tu puesta, y lo que dicen los veteranos en tu turno
 %s ha abierto una mesa del Veintidós del goblin para tu grupo. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.
 Te toca en la mesa del Veintidós del goblin.
 Las cartas del saco %d no coinciden con los números sellados de la mesa: el HUD del repartidor las cambió.
@@ -1442,8 +1440,10 @@ Tu puesta está hecha. Esperando a los demás.
 Ajusta tu puesta con el d-pad, y A la pone.
 No jugaste esta mano.
 Veintidós del goblin
-Un goblin del Cártel Bonvapor reparte y juega para ganarte. Vacía la bolsa del goblin para ganar la partida; un natural paga 3 a 2.
 Fuera
+Veintidós del goblin: una lección
+Solo práctica: nada de esto se guarda.
+Un goblin del Cártel Bonvapor reparte y juega para ganarte. Vacía la bolsa del goblin para ganar la partida; un natural paga 3 a 2.
 El goblin: %d
 El goblin: %d a la vista
 El goblin
@@ -2493,7 +2493,7 @@ Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medi
 un pez
 A lo abre. Juega contra el muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.
 A lo abre. Juega contra jugadores PNJ o abre una mesa para tu grupo.
-A lo abre. El goblin siempre reparte, y juega para ganarte. Su entrenador te enseña a llevar la cuenta.
+A lo abre. El goblin siempre reparte, y juega para ganarte. Una lección te enseña a llevar la cuenta.
 A lo abre. Juega contra goblins, o abre una mesa para tu grupo.
 El juego de vuelo empieza durante un vuelo. Las mejores partidas de tu hermandad llegan mientras vuelan.
 Tu mejor captura de cada tipo va a tu hermandad, y las suyas llegan a ti. La página Peces tiene el resto.

@@ -402,7 +402,8 @@ end
 ---------------------------------------------------------------------------
 -- Saved values no version reads any more (they are not kept for a module that may come back)
 local DROPPED = { barsFade = true, barsIdle = true, nativeScale = true, guideFull = true, guideWheel = true, guideRadial = true,
-                  chatShort = true, chatRecruit = true, chatAdsAll = true }
+                  chatShort = true, chatRecruit = true, chatAdsAll = true,
+                  blackjackCoach = true }
 
 local function InitDB()
     local had = type(ControllerCamHUDDB) == "table"

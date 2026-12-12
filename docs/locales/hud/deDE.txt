@@ -1393,8 +1393,8 @@ Verdoppeln: %d mehr
 Teilen: %d mehr
 Eine neue Partie
 Geben: Einwurf %d
-Zählung verbergen
-Zählung zeigen
+Lektion beenden
+Eine Lektion nehmen
 Der Goblin überkauft sich. Du gewinnst %d.
 Du gewinnst %d.
 Du verlierst %d.
@@ -1430,8 +1430,6 @@ Gewinnt
 Remis
 Verliert
 Über 21
-Goblin-Zweiundzwanzig: die Zählung und die alten Hasen
-am Goblin-Zweiundzwanzig-Tisch die Zählung (was aus dem Sack gegeben wurde, verrät, was übrig ist) mit ihrer Bedeutung für deinen Einwurf, und was die alten Hasen in deinem Zug sagen
 %s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.
 Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.
 Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gebers hat sie verändert.
@@ -1442,8 +1440,10 @@ Dein Einwurf liegt. Warten auf die anderen.
 Stelle deinen Einwurf mit dem d-pad ein, dann legt A ihn hin.
 Diese Hand hast du ausgesetzt.
 Goblin-Zweiundzwanzig
-Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Leere den Beutel des Goblins, um die Partie zu gewinnen; ein Volltreffer zahlt 3 zu 2.
 Raus
+Goblin-Zweiundzwanzig: eine Lektion
+Nur zum Üben: nichts davon wird gespeichert.
+Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Leere den Beutel des Goblins, um die Partie zu gewinnen; ein Volltreffer zahlt 3 zu 2.
 Der Goblin: %d
 Der Goblin: %d offen
 Der Goblin
@@ -2493,7 +2493,7 @@ Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier,
 ein Fisch
 A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
 A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
-A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir bei, die Zählung zu führen.
+A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Eine Lektion bringt dir bei, die Zählung zu führen.
 A öffnet es. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.
 Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
 Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.

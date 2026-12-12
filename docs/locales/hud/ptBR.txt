@@ -1393,8 +1393,8 @@ Dobrar: mais %d
 Dividir: mais %d
 Uma nova partida
 Dar as cartas: entrada %d
-Ocultar contagem
-Mostrar contagem
+Sair da aula
+Ter uma aula
 O goblin estourou. Você ganha %d.
 Você ganha %d.
 Você perde %d.
@@ -1430,8 +1430,6 @@ Ganha
 Empate
 Perde
 Estourou
-Vinte e Dois do Goblin: a contagem e os veteranos
-na mesa de Vinte e Dois do Goblin, a contagem (o que saiu do saco diz o que resta) com o que ela significa para a sua entrada, e o que os veteranos dizem na sua vez
 %s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.
 Sua vez na mesa de Vinte e Dois do Goblin.
 As cartas do saco %d não batem com os números selados da mesa: o HUD do carteador as mudou.
@@ -1442,8 +1440,10 @@ Sua entrada está na mesa. Esperando os outros.
 Ajuste a entrada com o direcional, depois A a coloca na mesa.
 Você ficou de fora desta mão.
 Vinte e Dois do Goblin
-Um goblin do Cartel Bondebico distribui e joga para te vencer. Esvazie a bolsa do goblin para vencer a partida; um natural paga 3 para 2.
 Fora
+Vinte e Dois do Goblin: uma aula
+Só treino: nada aqui é guardado.
+Um goblin do Cartel Bondebico distribui e joga para te vencer. Esvazie a bolsa do goblin para vencer a partida; um natural paga 3 para 2.
 O goblin: %d
 O goblin: %d à mostra
 O goblin
@@ -2493,7 +2493,7 @@ Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme ch
 um peixe
 A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
 A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
-A abre. O goblin sempre distribui e joga para te vencer. O treinador dele ensina a manter a contagem.
+A abre. O goblin sempre distribui e joga para te vencer. Uma aula ensina a manter a contagem.
 A abre. Jogue contra goblins ou abra uma mesa para o seu grupo.
 O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
 Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.

@@ -1,7 +1,8 @@
 -- ControllerCam HUD: Goblin's Twenty-Two against the goblin (the window; Blackjack, as it was called). /cchud twentytwo, or its key binding.
 -- At the top, the house's cards (one face down until it plays), its total and its bank; under them what just
 -- happened; then your cards and your total; under your cards the coach's word (the count, the book), a line for
--- each thing it says; at the bottom your chips and your bet. The NPC players sitting with you this match are at
+-- each thing it says, in a lesson only (the title and the line beside it say so; closing the window leaves the
+-- lesson, and the real match is as it was); at the bottom your chips and your bet. The NPC players sitting with you this match are at
 -- the two edges of the felt, beside the rows of cards: each their name, their chips, their cards and how their hand
 -- went, one under the other. The end of a hand, and of a match, across the felt: while it is there what just
 -- happened waits, and comes up as it goes. Every text here is drawn at the HUD's text size (1.5 times the sizes
@@ -13,7 +14,7 @@
 -- Chips won or lost count to their new number; a bust knocks
 -- your total, a blackjack lands it, an achievement or the house's broken bank opens a gold ring. With Reduce
 -- animations on nothing moves or counts. With the controller: between hands the d-pad sets the bet (up and down
--- by B.STEP, left and right by five times that), A deals and Y shows or hides the count; in a hand A hits, X stands,
+-- by B.STEP, left and right by five times that), A deals and Y takes or leaves a lesson; in a hand A hits, X stands,
 -- Y doubles (on a hand's first two cards), RB splits a pair; B closes the window (a hand you were playing waits for you). With the mouse:
 -- click the words at the bottom. The d-pad and B are bound to the window while it is open, A, X and Y only while
 -- they have a use (ns.PadKeys); a fight closes it and gives every button back.
@@ -68,7 +69,6 @@ local function Build()
     frame = U.Window("ControllerCamHUD_BlackjackWindow", L["Goblin's Twenty-Two"], W)
     stage = U.Stage(frame, TOP - 4, FOOT + 4)
     U.Felt(frame, TOP, FOOT)
-    frame.sub:SetText(L["A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2."])
 
     local x0 = Row(W.house, -82)
     frame.houseName = U.Text(stage, "head")
@@ -268,6 +268,15 @@ end
 
 function W:Refresh()
     if not (frame and frame:IsShown()) then return end
+    local lesson = B.InLesson()
+    if (W.lesson or false) ~= lesson then                                   -- (a lesson began or ended: the table is another,
+        W.lesson = lesson                                                   -- and what it shows now is not news)
+        Counted(); Speak()
+        W.seen = nil
+    end
+    frame.title:SetText(lesson and L["Goblin's Twenty-Two: a lesson"] or L["Goblin's Twenty-Two"])
+    frame.sub:SetText(lesson and (U.GOLD .. L["Practice only: nothing here is kept."] .. "|r")
+        or L["A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2."])
     local h = B.hand
     local ended = U.Changed(W, "done", h and h.phase == "done" and h)       -- (a hand just over)
     local hidden = h ~= nil and not h.shown
@@ -406,9 +415,12 @@ function W:Pad(key)
 end
 
 function W:Close()
+    B.EndLesson()                                             -- (closing leaves a lesson, before the table is seen)
     if frame then Counted(); Speak() end
     U.Close(self)
 end
+
+function W.Hidden() B.EndLesson() end                         -- (closed, by B, a fight or the game: the lesson is over)
 
 function W:Toggle()
     if not frame then Build() end

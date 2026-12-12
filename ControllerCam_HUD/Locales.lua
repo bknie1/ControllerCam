@@ -1402,8 +1402,8 @@ local ENGLISH = {
     "Split: %d more",  -- 1393
     "A new match",  -- 1394
     "Deal: toss-in %d",  -- 1395
-    "Hide the tally",  -- 1396
-    "Show the tally",  -- 1397
+    "Leave the lesson",  -- 1396
+    "Take a lesson",  -- 1397
     "The goblin busts. You win %d.",  -- 1398
     "You win %d.",  -- 1399
     "You lose %d.",  -- 1400
@@ -1439,20 +1439,20 @@ local ENGLISH = {
     "Tie",  -- 1430
     "Loses",  -- 1431
     "Bust",  -- 1432
-    "Goblin's Twenty-Two: the tally and the old hands",  -- 1433
-    "at the Goblin's Twenty-Two table, the tally (what has been dealt from the sack tells what is left) with what it means for your toss-in, and what the old hands say on your turn",  -- 1434
-    "%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.",  -- 1435
-    "Your turn at the Goblin's Twenty-Two table.",  -- 1436
-    "The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them.",  -- 1437
-    "Sitting down…",  -- 1438
-    "%s plays their hand.",  -- 1439
-    "You are out of tokens: you watch the rest of this match.",  -- 1440
-    "Your toss-in is down. Waiting for the others.",  -- 1441
-    "Set your toss-in with the d-pad, then A puts it down.",  -- 1442
-    "You sat this hand out.",  -- 1443
-    "Goblin's Twenty-Two",  -- 1444
-    "A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2.",  -- 1445
-    "Out",  -- 1446
+    "%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.",  -- 1433
+    "Your turn at the Goblin's Twenty-Two table.",  -- 1434
+    "The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them.",  -- 1435
+    "Sitting down…",  -- 1436
+    "%s plays their hand.",  -- 1437
+    "You are out of tokens: you watch the rest of this match.",  -- 1438
+    "Your toss-in is down. Waiting for the others.",  -- 1439
+    "Set your toss-in with the d-pad, then A puts it down.",  -- 1440
+    "You sat this hand out.",  -- 1441
+    "Goblin's Twenty-Two",  -- 1442
+    "Out",  -- 1443
+    "Goblin's Twenty-Two: a lesson",  -- 1444
+    "Practice only: nothing here is kept.",  -- 1445
+    "A goblin of the Steamwheedle Cartel deals, and plays to beat you. Empty the goblin's purse to win the match; a natural pays 3 to 2.",  -- 1446
     "The goblin: %d",  -- 1447
     "The goblin: %d showing",  -- 1448
     "The goblin",  -- 1449
@@ -2502,7 +2502,7 @@ local ENGLISH = {
     "a fish",  -- 2493
     "A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.",  -- 2494
     "A opens it. Play against NPC players, or open a table for your party.",  -- 2495
-    "A opens it. The goblin always deals, and plays to beat you. Its coach teaches you to keep the tally.",  -- 2496
+    "A opens it. The goblin always deals, and plays to beat you. A lesson teaches you to keep the tally.",  -- 2496
     "A opens it. Play against goblins, or open a table for your party.",  -- 2497
     "The flight game starts on a flight. Your guildmates' best runs come in as they fly.",  -- 2498
     "Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest.",  -- 2499
@@ -5396,8 +5396,8 @@ local TRANSLATIONS = {
         "Teilen: %d mehr",  -- 1393
         "Eine neue Partie",  -- 1394
         "Geben: Einwurf %d",  -- 1395
-        "Zählung verbergen",  -- 1396
-        "Zählung zeigen",  -- 1397
+        "Lektion beenden",  -- 1396
+        "Eine Lektion nehmen",  -- 1397
         "Der Goblin überkauft sich. Du gewinnst %d.",  -- 1398
         "Du gewinnst %d.",  -- 1399
         "Du verlierst %d.",  -- 1400
@@ -5433,20 +5433,20 @@ local TRANSLATIONS = {
         "Remis",  -- 1430
         "Verliert",  -- 1431
         "Über 21",  -- 1432
-        "Goblin-Zweiundzwanzig: die Zählung und die alten Hasen",  -- 1433
-        "am Goblin-Zweiundzwanzig-Tisch die Zählung (was aus dem Sack gegeben wurde, verrät, was übrig ist) mit ihrer Bedeutung für deinen Einwurf, und was die alten Hasen in deinem Zug sagen",  -- 1434
-        "%s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.",  -- 1435
-        "Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.",  -- 1436
-        "Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gebers hat sie verändert.",  -- 1437
-        "Du setzt dich…",  -- 1438
-        "%s spielt die eigene Hand.",  -- 1439
-        "Du hast keine Marken mehr: Du schaust beim Rest dieser Partie zu.",  -- 1440
-        "Dein Einwurf liegt. Warten auf die anderen.",  -- 1441
-        "Stelle deinen Einwurf mit dem d-pad ein, dann legt A ihn hin.",  -- 1442
-        "Diese Hand hast du ausgesetzt.",  -- 1443
-        "Goblin-Zweiundzwanzig",  -- 1444
-        "Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Leere den Beutel des Goblins, um die Partie zu gewinnen; ein Volltreffer zahlt 3 zu 2.",  -- 1445
-        "Raus",  -- 1446
+        "%s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.",  -- 1433
+        "Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.",  -- 1434
+        "Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gebers hat sie verändert.",  -- 1435
+        "Du setzt dich…",  -- 1436
+        "%s spielt die eigene Hand.",  -- 1437
+        "Du hast keine Marken mehr: Du schaust beim Rest dieser Partie zu.",  -- 1438
+        "Dein Einwurf liegt. Warten auf die anderen.",  -- 1439
+        "Stelle deinen Einwurf mit dem d-pad ein, dann legt A ihn hin.",  -- 1440
+        "Diese Hand hast du ausgesetzt.",  -- 1441
+        "Goblin-Zweiundzwanzig",  -- 1442
+        "Raus",  -- 1443
+        "Goblin-Zweiundzwanzig: eine Lektion",  -- 1444
+        "Nur zum Üben: nichts davon wird gespeichert.",  -- 1445
+        "Ein Goblin des Dampfdruckkartells gibt und spielt, um dich zu schlagen. Leere den Beutel des Goblins, um die Partie zu gewinnen; ein Volltreffer zahlt 3 zu 2.",  -- 1446
         "Der Goblin: %d",  -- 1447
         "Der Goblin: %d offen",  -- 1448
         "Der Goblin",  -- 1449
@@ -6496,7 +6496,7 @@ local TRANSLATIONS = {
         "ein Fisch",  -- 2493
         "A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.",  -- 2494
         "A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.",  -- 2495
-        "A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Sein Trainer bringt dir bei, die Zählung zu führen.",  -- 2496
+        "A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Eine Lektion bringt dir bei, die Zählung zu führen.",  -- 2496
         "A öffnet es. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.",  -- 2497
         "Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.",  -- 2498
         "Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.",  -- 2499
@@ -9388,8 +9388,8 @@ local TRANSLATIONS = {
         "Dividir: %d más",  -- 1393
         "Una partida nueva",  -- 1394
         "Repartir: puesta %d",  -- 1395
-        "Ocultar la cuenta",  -- 1396
-        "Mostrar la cuenta",  -- 1397
+        "Dejar la lección",  -- 1396
+        "Tomar una lección",  -- 1397
         "El goblin se pasa. Ganas %d.",  -- 1398
         "Ganas %d.",  -- 1399
         "Pierdes %d.",  -- 1400
@@ -9425,20 +9425,20 @@ local TRANSLATIONS = {
         "Empate",  -- 1430
         "Pierde",  -- 1431
         "Se pasa",  -- 1432
-        "Veintidós del goblin: la cuenta y los veteranos",  -- 1433
-        "en la mesa del Veintidós del goblin, la cuenta (lo repartido del saco dice lo que queda) con lo que significa para tu puesta, y lo que dicen los veteranos en tu turno",  -- 1434
-        "%s ha abierto una mesa del Veintidós del goblin para tu grupo. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.",  -- 1435
-        "Te toca en la mesa del Veintidós del goblin.",  -- 1436
-        "Las cartas del saco %d no coinciden con los números sellados de la mesa: el HUD del repartidor las cambió.",  -- 1437
-        "Sentándote…",  -- 1438
-        "%s juega su mano.",  -- 1439
-        "Te has quedado sin fichas: ves el resto de esta partida.",  -- 1440
-        "Tu puesta está hecha. Esperando a los demás.",  -- 1441
-        "Ajusta tu puesta con el d-pad, y A la pone.",  -- 1442
-        "No jugaste esta mano.",  -- 1443
-        "Veintidós del goblin",  -- 1444
-        "Un goblin del Cártel Bonvapor reparte y juega para ganarte. Vacía la bolsa del goblin para ganar la partida; un natural paga 3 a 2.",  -- 1445
-        "Fuera",  -- 1446
+        "%s ha abierto una mesa del Veintidós del goblin para tu grupo. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.",  -- 1433
+        "Te toca en la mesa del Veintidós del goblin.",  -- 1434
+        "Las cartas del saco %d no coinciden con los números sellados de la mesa: el HUD del repartidor las cambió.",  -- 1435
+        "Sentándote…",  -- 1436
+        "%s juega su mano.",  -- 1437
+        "Te has quedado sin fichas: ves el resto de esta partida.",  -- 1438
+        "Tu puesta está hecha. Esperando a los demás.",  -- 1439
+        "Ajusta tu puesta con el d-pad, y A la pone.",  -- 1440
+        "No jugaste esta mano.",  -- 1441
+        "Veintidós del goblin",  -- 1442
+        "Fuera",  -- 1443
+        "Veintidós del goblin: una lección",  -- 1444
+        "Solo práctica: nada de esto se guarda.",  -- 1445
+        "Un goblin del Cártel Bonvapor reparte y juega para ganarte. Vacía la bolsa del goblin para ganar la partida; un natural paga 3 a 2.",  -- 1446
         "El goblin: %d",  -- 1447
         "El goblin: %d a la vista",  -- 1448
         "El goblin",  -- 1449
@@ -10488,7 +10488,7 @@ local TRANSLATIONS = {
         "un pez",  -- 2493
         "A lo abre. Juega contra el muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.",  -- 2494
         "A lo abre. Juega contra jugadores PNJ o abre una mesa para tu grupo.",  -- 2495
-        "A lo abre. El goblin siempre reparte, y juega para ganarte. Su entrenador te enseña a llevar la cuenta.",  -- 2496
+        "A lo abre. El goblin siempre reparte, y juega para ganarte. Una lección te enseña a llevar la cuenta.",  -- 2496
         "A lo abre. Juega contra goblins, o abre una mesa para tu grupo.",  -- 2497
         "El juego de vuelo empieza durante un vuelo. Las mejores partidas de tu hermandad llegan mientras vuelan.",  -- 2498
         "Tu mejor captura de cada tipo va a tu hermandad, y las suyas llegan a ti. La página Peces tiene el resto.",  -- 2499
@@ -13380,8 +13380,8 @@ local TRANSLATIONS = {
         "Séparer : %d de plus",  -- 1393
         "Une nouvelle partie",  -- 1394
         "Donner : enjeu %d",  -- 1395
-        "Cacher le compte",  -- 1396
-        "Voir le compte",  -- 1397
+        "Quitter la leçon",  -- 1396
+        "Prendre une leçon",  -- 1397
         "Le gobelin saute. Tu gagnes %d.",  -- 1398
         "Tu gagnes %d.",  -- 1399
         "Tu perds %d.",  -- 1400
@@ -13417,20 +13417,20 @@ local TRANSLATIONS = {
         "Égalité",  -- 1430
         "Perd",  -- 1431
         "Sauté",  -- 1432
-        "Vingt-Deux du gobelin : le compte et les vieux routiers",  -- 1433
-        "à la table du Vingt-Deux du gobelin, le compte (ce qui est sorti du sac dit ce qui reste) avec ce qu'il signifie pour ton enjeu, et ce que disent les vieux routiers à ton tour",  -- 1434
-        "%s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.",  -- 1435
-        "C'est ton tour à la table du Vingt-Deux du gobelin.",  -- 1436
-        "Les cartes du sac %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.",  -- 1437
-        "Tu t'assieds…",  -- 1438
-        "%s joue sa main.",  -- 1439
-        "Tu n'as plus de jetons : tu regardes le reste de cette partie.",  -- 1440
-        "Ton enjeu est posé. On attend les autres.",  -- 1441
-        "Règle ton enjeu avec le d-pad, puis A le pose.",  -- 1442
-        "Tu n'as pas joué cette main.",  -- 1443
-        "Vingt-Deux du gobelin",  -- 1444
-        "Un gobelin du cartel Gentepression distribue et joue pour te battre. Vide la bourse du gobelin pour gagner la partie ; un naturel paie 3 contre 2.",  -- 1445
-        "Éliminé",  -- 1446
+        "%s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.",  -- 1433
+        "C'est ton tour à la table du Vingt-Deux du gobelin.",  -- 1434
+        "Les cartes du sac %d ne correspondent pas aux nombres scellés de la table : le HUD du donneur les a changées.",  -- 1435
+        "Tu t'assieds…",  -- 1436
+        "%s joue sa main.",  -- 1437
+        "Tu n'as plus de jetons : tu regardes le reste de cette partie.",  -- 1438
+        "Ton enjeu est posé. On attend les autres.",  -- 1439
+        "Règle ton enjeu avec le d-pad, puis A le pose.",  -- 1440
+        "Tu n'as pas joué cette main.",  -- 1441
+        "Vingt-Deux du gobelin",  -- 1442
+        "Éliminé",  -- 1443
+        "Vingt-Deux du gobelin : une leçon",  -- 1444
+        "Entraînement seulement : rien n'est gardé.",  -- 1445
+        "Un gobelin du cartel Gentepression distribue et joue pour te battre. Vide la bourse du gobelin pour gagner la partie ; un naturel paie 3 contre 2.",  -- 1446
         "Le gobelin : %d",  -- 1447
         "Le gobelin : %d visible",  -- 1448
         "Le gobelin",  -- 1449
@@ -14480,7 +14480,7 @@ local TRANSLATIONS = {
         "un poisson",  -- 2493
         "A l'ouvre. Joue contre le mannequin cible ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.",  -- 2494
         "A l'ouvre. Joue contre des joueurs PNJ ou ouvre une table pour ton groupe.",  -- 2495
-        "A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Son coach t'apprend à tenir le compte.",  -- 2496
+        "A l'ouvre. Le gobelin distribue toujours, et joue pour te battre. Une leçon t'apprend à tenir le compte.",  -- 2496
         "A l'ouvre. Joue contre des gobelins, ou ouvre une table pour ton groupe.",  -- 2497
         "Le jeu de vol commence pendant un vol. Les meilleures parties de ta guilde arrivent pendant qu'ils volent.",  -- 2498
         "Ta meilleure prise de chaque espèce va à ta guilde, et les leurs viennent à toi. La page Poissons a le reste.",  -- 2499
@@ -17372,8 +17372,8 @@ local TRANSLATIONS = {
         "Dividi: %d in più",  -- 1393
         "Una nuova partita",  -- 1394
         "Distribuisci: posta %d",  -- 1395
-        "Nascondi la conta",  -- 1396
-        "Mostra la conta",  -- 1397
+        "Lascia la lezione",  -- 1396
+        "Prendi una lezione",  -- 1397
         "Il goblin sballa. Vinci %d.",  -- 1398
         "Vinci %d.",  -- 1399
         "Perdi %d.",  -- 1400
@@ -17409,20 +17409,20 @@ local TRANSLATIONS = {
         "Pareggio",  -- 1430
         "Perde",  -- 1431
         "Sballato",  -- 1432
-        "Ventidue del Goblin: la conta e i vecchi volponi",  -- 1433
-        "al tavolo di Ventidue del Goblin, la conta (ciò che è uscito dal sacco dice ciò che resta) con ciò che significa per la tua posta, e ciò che dicono i vecchi volponi al tuo turno",  -- 1434
-        "%s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.",  -- 1435
-        "Tocca a te al tavolo di Ventidue del Goblin.",  -- 1436
-        "Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.",  -- 1437
-        "Ti stai sedendo…",  -- 1438
-        "%s gioca la sua mano.",  -- 1439
-        "Hai finito i gettoni: guardi il resto di questa partita.",  -- 1440
-        "La tua posta è sul tavolo. Si aspettano gli altri.",  -- 1441
-        "Imposta la posta con la croce direzionale, poi A la mette sul tavolo.",  -- 1442
-        "Hai saltato questa mano.",  -- 1443
-        "Ventidue del Goblin",  -- 1444
-        "Un goblin del Cartello degli Spargifumo distribuisce e gioca per batterti. Svuota la borsa del goblin per vincere la partita; un naturale paga 3 a 2.",  -- 1445
-        "Fuori",  -- 1446
+        "%s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.",  -- 1433
+        "Tocca a te al tavolo di Ventidue del Goblin.",  -- 1434
+        "Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo: l'HUD del mazziere le ha cambiate.",  -- 1435
+        "Ti stai sedendo…",  -- 1436
+        "%s gioca la sua mano.",  -- 1437
+        "Hai finito i gettoni: guardi il resto di questa partita.",  -- 1438
+        "La tua posta è sul tavolo. Si aspettano gli altri.",  -- 1439
+        "Imposta la posta con la croce direzionale, poi A la mette sul tavolo.",  -- 1440
+        "Hai saltato questa mano.",  -- 1441
+        "Ventidue del Goblin",  -- 1442
+        "Fuori",  -- 1443
+        "Ventidue del Goblin: una lezione",  -- 1444
+        "Solo pratica: niente viene conservato.",  -- 1445
+        "Un goblin del Cartello degli Spargifumo distribuisce e gioca per batterti. Svuota la borsa del goblin per vincere la partita; un naturale paga 3 a 2.",  -- 1446
         "Il goblin: %d",  -- 1447
         "Il goblin: %d scoperto",  -- 1448
         "Il goblin",  -- 1449
@@ -18472,7 +18472,7 @@ local TRANSLATIONS = {
         "un pesce",  -- 2493
         "A lo apre. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.",  -- 2494
         "A lo apre. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.",  -- 2495
-        "A lo apre. Il goblin distribuisce sempre e gioca per batterti. Il suo allenatore ti insegna a tenere la conta.",  -- 2496
+        "A lo apre. Il goblin distribuisce sempre e gioca per batterti. Una lezione ti insegna a tenere la conta.",  -- 2496
         "A lo apre. Gioca contro i goblin o apri un tavolo per il tuo gruppo.",  -- 2497
         "Il gioco di volo inizia durante un volo. Le migliori partite della tua gilda arrivano mentre volano.",  -- 2498
         "La tua cattura migliore di ogni specie va alla tua gilda, e le loro arrivano a te. La pagina Pesci ha il resto.",  -- 2499
@@ -21364,8 +21364,8 @@ local TRANSLATIONS = {
         "스플릿: %d 추가",  -- 1393
         "새 판",  -- 1394
         "딜: 던지기 %d",  -- 1395
-        "셈 숨기기",  -- 1396
-        "셈 보기",  -- 1397
+        "수업 마치기",  -- 1396
+        "수업 듣기",  -- 1397
         "고블린 버스트. %d 획득.",  -- 1398
         "%d 획득.",  -- 1399
         "%d 잃음.",  -- 1400
@@ -21401,20 +21401,20 @@ local TRANSLATIONS = {
         "비김",  -- 1430
         "패배",  -- 1431
         "버스트",  -- 1432
-        "고블린의 스물둘: 셈과 고참들",  -- 1433
-        "고블린의 스물둘 테이블에서 셈(자루에서 나온 카드로 남은 카드를 알 수 있음)과 그것이 던지기에 주는 의미, 그리고 내 차례에 고참들이 권하는 수",  -- 1434
-        "%s님이 파티를 위해 고블린의 스물둘 테이블을 열었습니다. 고블린의 스물둘(/cchud twentytwo)을 열어 앉으세요.",  -- 1435
-        "고블린의 스물둘 테이블에서 당신 차례입니다.",  -- 1436
-        "자루 %d의 카드가 테이블의 봉인된 숫자와 맞지 않습니다: 딜러의 HUD가 카드를 바꿨습니다.",  -- 1437
-        "자리에 앉는 중…",  -- 1438
-        "%s의 차례입니다.",  -- 1439
-        "토큰이 바닥났습니다: 이번 판의 남은 부분은 구경합니다.",  -- 1440
-        "던지기를 마쳤습니다. 다른 사람을 기다리는 중입니다.",  -- 1441
-        "d-pad로 던질 양을 정한 뒤 A로 던집니다.",  -- 1442
-        "이번 판은 쉬었습니다.",  -- 1443
-        "고블린의 스물둘",  -- 1444
-        "스팀휘들 무역회사의 고블린이 카드를 돌리며 당신을 이기려 합니다. 고블린의 주머니를 비우면 이번 판을 이깁니다. 내추럴은 3 대 2로 지급합니다.",  -- 1445
-        "탈락",  -- 1446
+        "%s님이 파티를 위해 고블린의 스물둘 테이블을 열었습니다. 고블린의 스물둘(/cchud twentytwo)을 열어 앉으세요.",  -- 1433
+        "고블린의 스물둘 테이블에서 당신 차례입니다.",  -- 1434
+        "자루 %d의 카드가 테이블의 봉인된 숫자와 맞지 않습니다: 딜러의 HUD가 카드를 바꿨습니다.",  -- 1435
+        "자리에 앉는 중…",  -- 1436
+        "%s의 차례입니다.",  -- 1437
+        "토큰이 바닥났습니다: 이번 판의 남은 부분은 구경합니다.",  -- 1438
+        "던지기를 마쳤습니다. 다른 사람을 기다리는 중입니다.",  -- 1439
+        "d-pad로 던질 양을 정한 뒤 A로 던집니다.",  -- 1440
+        "이번 판은 쉬었습니다.",  -- 1441
+        "고블린의 스물둘",  -- 1442
+        "탈락",  -- 1443
+        "고블린의 스물둘: 수업",  -- 1444
+        "연습일 뿐입니다. 아무것도 기록되지 않습니다.",  -- 1445
+        "스팀휘들 무역회사의 고블린이 카드를 돌리며 당신을 이기려 합니다. 고블린의 주머니를 비우면 이번 판을 이깁니다. 내추럴은 3 대 2로 지급합니다.",  -- 1446
         "고블린: %d",  -- 1447
         "고블린: %d 공개",  -- 1448
         "고블린",  -- 1449
@@ -22464,7 +22464,7 @@ local TRANSLATIONS = {
         "물고기",  -- 2493
         "A로 엽니다. 표적 허수아비와 겨루거나 파티를 위해 테이블을 여세요. 생물 카드는 야외 도감이 세는 대로 생물을 처치해 얻습니다.",  -- 2494
         "A로 엽니다. NPC 플레이어와 하거나 파티를 위해 테이블을 여세요.",  -- 2495
-        "A로 엽니다. 카드는 늘 고블린이 돌리며 당신을 이기려 합니다. 코치가 셈하는 법을 가르쳐 줍니다.",  -- 2496
+        "A로 엽니다. 카드는 늘 고블린이 돌리며 당신을 이기려 합니다. 수업에서 셈하는 법을 가르쳐 줍니다.",  -- 2496
         "A로 엽니다. 고블린과 하거나, 파티를 위해 테이블을 열 수 있습니다.",  -- 2497
         "비행 게임은 비행 중에 시작됩니다. 길드원의 최고 기록이 비행하는 동안 들어옵니다.",  -- 2498
         "종류별 내 최고 낚시 기록은 길드로 가고, 길드원의 기록은 나에게 옵니다. 나머지는 물고기 페이지에 있습니다.",  -- 2499
@@ -25356,8 +25356,8 @@ local TRANSLATIONS = {
         "Dividir: mais %d",  -- 1393
         "Uma nova partida",  -- 1394
         "Dar as cartas: entrada %d",  -- 1395
-        "Ocultar contagem",  -- 1396
-        "Mostrar contagem",  -- 1397
+        "Sair da aula",  -- 1396
+        "Ter uma aula",  -- 1397
         "O goblin estourou. Você ganha %d.",  -- 1398
         "Você ganha %d.",  -- 1399
         "Você perde %d.",  -- 1400
@@ -25393,20 +25393,20 @@ local TRANSLATIONS = {
         "Empate",  -- 1430
         "Perde",  -- 1431
         "Estourou",  -- 1432
-        "Vinte e Dois do Goblin: a contagem e os veteranos",  -- 1433
-        "na mesa de Vinte e Dois do Goblin, a contagem (o que saiu do saco diz o que resta) com o que ela significa para a sua entrada, e o que os veteranos dizem na sua vez",  -- 1434
-        "%s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.",  -- 1435
-        "Sua vez na mesa de Vinte e Dois do Goblin.",  -- 1436
-        "As cartas do saco %d não batem com os números selados da mesa: o HUD do carteador as mudou.",  -- 1437
-        "Sentando…",  -- 1438
-        "%s joga a própria mão.",  -- 1439
-        "Suas fichinhas acabaram: você assiste ao resto desta partida.",  -- 1440
-        "Sua entrada está na mesa. Esperando os outros.",  -- 1441
-        "Ajuste a entrada com o direcional, depois A a coloca na mesa.",  -- 1442
-        "Você ficou de fora desta mão.",  -- 1443
-        "Vinte e Dois do Goblin",  -- 1444
-        "Um goblin do Cartel Bondebico distribui e joga para te vencer. Esvazie a bolsa do goblin para vencer a partida; um natural paga 3 para 2.",  -- 1445
-        "Fora",  -- 1446
+        "%s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.",  -- 1433
+        "Sua vez na mesa de Vinte e Dois do Goblin.",  -- 1434
+        "As cartas do saco %d não batem com os números selados da mesa: o HUD do carteador as mudou.",  -- 1435
+        "Sentando…",  -- 1436
+        "%s joga a própria mão.",  -- 1437
+        "Suas fichinhas acabaram: você assiste ao resto desta partida.",  -- 1438
+        "Sua entrada está na mesa. Esperando os outros.",  -- 1439
+        "Ajuste a entrada com o direcional, depois A a coloca na mesa.",  -- 1440
+        "Você ficou de fora desta mão.",  -- 1441
+        "Vinte e Dois do Goblin",  -- 1442
+        "Fora",  -- 1443
+        "Vinte e Dois do Goblin: uma aula",  -- 1444
+        "Só treino: nada aqui é guardado.",  -- 1445
+        "Um goblin do Cartel Bondebico distribui e joga para te vencer. Esvazie a bolsa do goblin para vencer a partida; um natural paga 3 para 2.",  -- 1446
         "O goblin: %d",  -- 1447
         "O goblin: %d à mostra",  -- 1448
         "O goblin",  -- 1449
@@ -26456,7 +26456,7 @@ local TRANSLATIONS = {
         "um peixe",  -- 2493
         "A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.",  -- 2494
         "A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.",  -- 2495
-        "A abre. O goblin sempre distribui e joga para te vencer. O treinador dele ensina a manter a contagem.",  -- 2496
+        "A abre. O goblin sempre distribui e joga para te vencer. Uma aula ensina a manter a contagem.",  -- 2496
         "A abre. Jogue contra goblins ou abra uma mesa para o seu grupo.",  -- 2497
         "O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.",  -- 2498
         "Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.",  -- 2499
@@ -29348,8 +29348,8 @@ local TRANSLATIONS = {
         "Разделить: ещё %d",  -- 1393
         "Новая партия",  -- 1394
         "Раздать: взнос %d",  -- 1395
-        "Скрыть счёт",  -- 1396
-        "Показать счёт",  -- 1397
+        "Закончить урок",  -- 1396
+        "Взять урок",  -- 1397
         "У гоблина перебор. Вы выиграли %d.",  -- 1398
         "Вы выиграли %d.",  -- 1399
         "Вы проиграли %d.",  -- 1400
@@ -29385,20 +29385,20 @@ local TRANSLATIONS = {
         "Ничья",  -- 1430
         "Проиграл",  -- 1431
         "Перебор",  -- 1432
-        "Гоблинское двадцать два: счёт и бывалые",  -- 1433
-        "за столом «Гоблинское двадцать два» — счёт (вышедшие из мешка карты говорят, что осталось) с тем, что он значит для вашего взноса, и что говорят бывалые в ваш ход",  -- 1434
-        "%s открывает стол «Гоблинское двадцать два» для вашей группы. Откройте «Гоблинское двадцать два» (/cchud twentytwo), чтобы сесть.",  -- 1435
-        "Ваш ход за столом «Гоблинское двадцать два».",  -- 1436
-        "Карты мешка %d не совпадают с запечатанными числами стола: HUD сдающего их изменил.",  -- 1437
-        "Садимся…",  -- 1438
-        "%s разыгрывает свою руку.",  -- 1439
-        "У вас кончились жетоны: остаток партии вы смотрите.",  -- 1440
-        "Ваш взнос внесён. Ждём остальных.",  -- 1441
-        "Задайте взнос крестовиной, затем A вносит его.",  -- 1442
-        "Эту руку вы пропустили.",  -- 1443
-        "Гоблинское двадцать два",  -- 1444
-        "Сдаёт гоблин из картеля Хитрая Шестерёнка и играет, чтобы обыграть вас. Опустошите кошель гоблина, чтобы выиграть партию; чистая 21 платит 3 к 2.",  -- 1445
-        "Выбыл",  -- 1446
+        "%s открывает стол «Гоблинское двадцать два» для вашей группы. Откройте «Гоблинское двадцать два» (/cchud twentytwo), чтобы сесть.",  -- 1433
+        "Ваш ход за столом «Гоблинское двадцать два».",  -- 1434
+        "Карты мешка %d не совпадают с запечатанными числами стола: HUD сдающего их изменил.",  -- 1435
+        "Садимся…",  -- 1436
+        "%s разыгрывает свою руку.",  -- 1437
+        "У вас кончились жетоны: остаток партии вы смотрите.",  -- 1438
+        "Ваш взнос внесён. Ждём остальных.",  -- 1439
+        "Задайте взнос крестовиной, затем A вносит его.",  -- 1440
+        "Эту руку вы пропустили.",  -- 1441
+        "Гоблинское двадцать два",  -- 1442
+        "Выбыл",  -- 1443
+        "Гоблинское двадцать два: урок",  -- 1444
+        "Только практика: ничего не сохраняется.",  -- 1445
+        "Сдаёт гоблин из картеля Хитрая Шестерёнка и играет, чтобы обыграть вас. Опустошите кошель гоблина, чтобы выиграть партию; чистая 21 платит 3 к 2.",  -- 1446
         "Гоблин: %d",  -- 1447
         "Гоблин: открыто %d",  -- 1448
         "Гоблин",  -- 1449
@@ -30448,7 +30448,7 @@ local TRANSLATIONS = {
         "рыба",  -- 2493
         "A открывает игру. Играйте с мишенью-манекеном или откройте стол для группы. Карты существ вы получаете, побеждая существ, как их считает ваш Полевой справочник.",  -- 2494
         "A открывает игру. Играйте против NPC-игроков или откройте стол для группы.",  -- 2495
-        "A открывает. Сдаёт всегда гоблин, и он играет, чтобы обыграть вас. Его тренер научит вести счёт.",  -- 2496
+        "A открывает. Сдаёт всегда гоблин, и он играет, чтобы обыграть вас. Урок научит вести счёт.",  -- 2496
         "A открывает. Играйте против гоблинов или откройте стол для группы.",  -- 2497
         "Игра в полёте начинается во время полёта. Лучшие забеги вашей гильдии приходят, пока они летают.",  -- 2498
         "Ваш лучший улов каждого вида уходит в гильдию, а их уловы приходят к вам. Остальное — на странице «Рыба».",  -- 2499
@@ -33340,8 +33340,8 @@ local TRANSLATIONS = {
         "分牌：再加 %d",  -- 1393
         "新的一局",  -- 1394
         "发牌：投入 %d",  -- 1395
-        "隐藏记数",  -- 1396
-        "显示记数",  -- 1397
+        "结束这一课",  -- 1396
+        "上一课",  -- 1397
         "地精爆牌。你赢了 %d。",  -- 1398
         "你赢了 %d。",  -- 1399
         "你输了 %d。",  -- 1400
@@ -33377,20 +33377,20 @@ local TRANSLATIONS = {
         "平局",  -- 1430
         "输",  -- 1431
         "爆牌",  -- 1432
-        "地精二十二：记数与老手",  -- 1433
-        "在地精二十二牌桌上显示记数（牌袋里发出的牌说明还剩什么）及其对投入的意义，并在你的回合显示老手们的建议",  -- 1434
-        "%s 为你的队伍开了一张地精二十二牌桌。打开地精二十二（/cchud twentytwo）即可入座。",  -- 1435
-        "地精二十二牌桌轮到你了。",  -- 1436
-        "第%d个牌袋的牌与牌桌封存的数字不符：发牌者的HUD改动了牌。",  -- 1437
-        "正在入座…",  -- 1438
-        "%s 正在打自己的牌。",  -- 1439
-        "你的代币用光了：这一局剩下的部分你只能旁观。",  -- 1440
-        "你已投入。正在等其他人。",  -- 1441
-        "用 d-pad 设定投入，然后按 A 投入。",  -- 1442
-        "这一手你没有参与。",  -- 1443
-        "地精二十二",  -- 1444
-        "热砂企业的一名地精发牌，一心要赢你。掏空地精的钱袋就赢下这一局；天然牌赔 3 比 2。",  -- 1445
-        "出局",  -- 1446
+        "%s 为你的队伍开了一张地精二十二牌桌。打开地精二十二（/cchud twentytwo）即可入座。",  -- 1433
+        "地精二十二牌桌轮到你了。",  -- 1434
+        "第%d个牌袋的牌与牌桌封存的数字不符：发牌者的HUD改动了牌。",  -- 1435
+        "正在入座…",  -- 1436
+        "%s 正在打自己的牌。",  -- 1437
+        "你的代币用光了：这一局剩下的部分你只能旁观。",  -- 1438
+        "你已投入。正在等其他人。",  -- 1439
+        "用 d-pad 设定投入，然后按 A 投入。",  -- 1440
+        "这一手你没有参与。",  -- 1441
+        "地精二十二",  -- 1442
+        "出局",  -- 1443
+        "地精二十二：一堂课",  -- 1444
+        "只是练习：这里的一切都不会保存。",  -- 1445
+        "热砂企业的一名地精发牌，一心要赢你。掏空地精的钱袋就赢下这一局；天然牌赔 3 比 2。",  -- 1446
         "地精：%d",  -- 1447
         "地精：明牌 %d",  -- 1448
         "地精",  -- 1449
@@ -34440,7 +34440,7 @@ local TRANSLATIONS = {
         "一条鱼",  -- 2493
         "按 A 打开。与靶子假人对战，或为队伍开一张桌。按你的野外图鉴统计击败生物，即可获得生物卡牌。",  -- 2494
         "按 A 打开。对战 NPC 玩家，或为队伍开一张桌。",  -- 2495
-        "按 A 打开。总是地精发牌，一心要赢你。它的教练会教你记数。",  -- 2496
+        "按 A 打开。总是地精发牌，一心要赢你。一堂课会教你记数。",  -- 2496
         "按 A 打开。和地精对局，或为队伍开一张牌桌。",  -- 2497
         "飞行游戏在飞行途中开始。公会成员飞行时，他们的最佳记录会传来。",  -- 2498
         "你每种鱼的最佳渔获会发给公会，他们的也会发给你。其余内容在鱼页面。",  -- 2499
@@ -37332,8 +37332,8 @@ local TRANSLATIONS = {
         "分牌：再加 %d",  -- 1393
         "新的一局",  -- 1394
         "發牌：投入 %d",  -- 1395
-        "隱藏記數",  -- 1396
-        "顯示記數",  -- 1397
+        "結束這一課",  -- 1396
+        "上一課",  -- 1397
         "地精爆牌。你贏了 %d。",  -- 1398
         "你贏了 %d。",  -- 1399
         "你輸了 %d。",  -- 1400
@@ -37369,20 +37369,20 @@ local TRANSLATIONS = {
         "平手",  -- 1430
         "輸",  -- 1431
         "爆牌",  -- 1432
-        "地精二十二：記數與老手",  -- 1433
-        "在地精二十二牌桌上顯示記數（牌袋裡發出的牌說明還剩什麼）及其對投入的意義，並在你的回合顯示老手們的建議",  -- 1434
-        "%s 為你的隊伍開了一張地精二十二牌桌。打開地精二十二（/cchud twentytwo）即可入座。",  -- 1435
-        "地精二十二牌桌輪到你了。",  -- 1436
-        "第%d個牌袋的牌與牌桌封存的數字不符：發牌者的HUD改動了牌。",  -- 1437
-        "正在入座…",  -- 1438
-        "%s 正在打自己的牌。",  -- 1439
-        "你的代幣用光了：這一局剩下的部分你只能旁觀。",  -- 1440
-        "你已投入。正在等其他人。",  -- 1441
-        "用 d-pad 設定投入，然後按 A 投入。",  -- 1442
-        "這一手你沒有參與。",  -- 1443
-        "地精二十二",  -- 1444
-        "熱砂企業的一名地精發牌，一心要贏你。掏空地精的錢袋就贏下這一局；天然牌賠 3 比 2。",  -- 1445
-        "出局",  -- 1446
+        "%s 為你的隊伍開了一張地精二十二牌桌。打開地精二十二（/cchud twentytwo）即可入座。",  -- 1433
+        "地精二十二牌桌輪到你了。",  -- 1434
+        "第%d個牌袋的牌與牌桌封存的數字不符：發牌者的HUD改動了牌。",  -- 1435
+        "正在入座…",  -- 1436
+        "%s 正在打自己的牌。",  -- 1437
+        "你的代幣用光了：這一局剩下的部分你只能旁觀。",  -- 1438
+        "你已投入。正在等其他人。",  -- 1439
+        "用 d-pad 設定投入，然後按 A 投入。",  -- 1440
+        "這一手你沒有參與。",  -- 1441
+        "地精二十二",  -- 1442
+        "出局",  -- 1443
+        "地精二十二：一堂課",  -- 1444
+        "只是練習：這裡的一切都不會保存。",  -- 1445
+        "熱砂企業的一名地精發牌，一心要贏你。掏空地精的錢袋就贏下這一局；天然牌賠 3 比 2。",  -- 1446
         "地精：%d",  -- 1447
         "地精：明牌 %d",  -- 1448
         "地精",  -- 1449
@@ -38432,7 +38432,7 @@ local TRANSLATIONS = {
         "一條魚",  -- 2493
         "按 A 開啟。與靶子假人對戰，或為隊伍開一張桌。依你的野外圖鑑統計擊敗生物，即可獲得生物卡牌。",  -- 2494
         "按 A 開啟。對戰 NPC 玩家，或為隊伍開一張桌。",  -- 2495
-        "按 A 打開。總是地精發牌，一心要贏你。它的教練會教你記數。",  -- 2496
+        "按 A 打開。總是地精發牌，一心要贏你。一堂課會教你記數。",  -- 2496
         "按 A 打開。和地精對局，或為隊伍開一張牌桌。",  -- 2497
         "飛行遊戲在飛行途中開始。公會成員飛行時，他們的最佳紀錄會傳來。",  -- 2498
         "你每種魚的最佳漁獲會傳給公會，他們的也會傳給你。其餘內容在魚頁面。",  -- 2499
