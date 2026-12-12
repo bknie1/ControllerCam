@@ -1564,6 +1564,24 @@ Mercado negro
 Pilhagem
 Brutamontes goblin
 Dia de pagamento
+Kobold Tuneleiro
+Kobold Mineiro
+Geomante Kobold
+Escambo de Velas
+Kobold Garimpeiro
+Você não pega vela!
+Gnoll Nanico
+Bruto Gnoll
+Líder da Matilha Gnoll
+Reúnam a matilha
+Dilacerador Gnoll
+Investida de Hogger
+Trogg Lascapedra
+Trogg Tuneleiro
+Arremessar Pedra
+Bruto Trogg
+Clamaterra Trogg
+Investida da Abóbada de Pedra
 Julgado: %d de ataque
 Julgado: %d de ataque; seus ataques causam %d a mais neste turno
 Julgado: cura %d
@@ -1591,6 +1609,7 @@ Gélido
 Arcano
 Feitiço
 Pague %d moedas
+Pague %d achado
 %d de ataque, ou %d contra uma fortaleza com %d ou menos
 %d de ataque por cada golpe que você levou da última vez
 %d investidas de %d
@@ -1605,7 +1624,10 @@ Role %d dados: a soma vira ataque
 %d de ataque, +%d por ponto de combo
 %d de ataque; só em Furtividade
 %d de ataque, %d a mais depois de outra carta de ataque neste turno
+%d de ataque, %d a mais para cada outro kobold jogado antes neste turno
+%d de ataque, %d a mais para cada outro gnoll jogado antes neste turno
 %d de ataque, %d a mais para cada outro murloc jogado antes neste turno
+%d de ataque, %d a mais para cada gnoll que você jogou antes nesta partida
 %d de ataque
 Com um totem da Terra: %d a mais
 Com um totem do Fogo: %d a mais
@@ -1638,6 +1660,8 @@ Julgue seu selo: ele age e fica
 Sem selo: %d de ataque
 O próximo ataque dele não faz nada
 %d de bloqueio, e o próximo ataque dele causa %d a menos
+%d de bloqueio, %d a mais para cada outro trogg jogado antes neste turno
+%d de bloqueio, %d a mais para cada trogg que você jogou antes nesta partida
 %d de bloqueio
 O próximo ataque dele causa %d a menos
 Cura %d, +%d para cada totem seu
@@ -1672,7 +1696,13 @@ Evasão %d no começo do seu turno
 Remove a carta em jogo mais recente dele
 %d de bloqueio no começo do seu turno
 Seu bloqueio não some mais
+Seus kobolds causam %d a mais
 Seus murlocs causam %d a mais
+Seus troggs dão %d de bloqueio a mais
+Ganhe %d achado no início do seu turno
+Seus ataques causam %d a mais neste turno para cada gnoll jogado antes
+Transforme todo o seu bloqueio em ataque
+Se tiver um achado, gaste-o: role cada dado duas vezes e fique com o melhor
 Seus ataques de custo 0-1 causam %d a mais
 Seus golpes curam você em %d
 Seu primeiro ataque de cada turno compra %d
@@ -1702,6 +1732,8 @@ Ele começa o próximo turno com %d de energia a menos
 Você começa o próximo turno com %d de energia a mais
 Este bloqueio dura até o início do seu próximo turno
 Ganhe %d moedas
+Ganhe %d achado, %d a mais para cada outro kobold jogado antes neste turno
+Ganhe %d achado
 Role um dado de %d: ganhe essa quantia em moedas, ou perca 1 num 1
 Ganhe %d moedas no início do seu turno
 Quebra do mercado: ninguém recebe renda por %d turnos
@@ -1730,8 +1762,11 @@ murlocs
 inimigos mecânicos
 Ganha-se derrotando um elite, um raro ou um chefe entre os %s, ou %d deles (%d até agora)
 Ganha-se derrotando %d %s (%d até agora)
-Derrote um elite, raro ou chefe entre os %s, ou %d deles
+kobolds
+gnolls
+troggs
 Derrote %d %s
+Derrote um elite, raro ou chefe entre os %s, ou %d deles
 Partida de Tinderbox %d: foi jogada uma carta que o jogador não tinha.
 Partida de Tinderbox %d: o HUD do anfitrião permitiu uma carta que quebra as regras.
 Sua vez no Tinderbox.
@@ -1769,6 +1804,9 @@ Nenhum Golpe ou Guarda para trocar.
 Nenhum mascote em jogo.
 Já há uma armadilha armada.
 Moedas insuficientes para esta carta.
+Nenhum achado para gastar.
+Um bando por baralho: tire primeiro as cartas do outro bando.
+No máximo seis cartas de um bando por baralho.
 Chegando %d
 Chegando %d (%d investidas)
 Todo ataque erra
@@ -1843,6 +1881,10 @@ fora da partida
 contratado por %d moedas
 %d moedas por 1 de energia
 pagou %d moedas
+um achado: cada dado rolado duas vezes
+arremessou %d de bloqueio
++%d achado
+gastou %d achado
 +%d moedas
 %d moedas
 tomou %d moedas

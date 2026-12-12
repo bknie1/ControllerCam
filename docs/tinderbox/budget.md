@@ -339,6 +339,39 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Black Market | 0 | 4.0 | 5.0 | 80% |  |
 | Pay Day | 1 | 7.0 | 5.5 | 127% |  |
 
+## Band: Kobold
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Kobold Tunneler | 1 | 5.0 | 5.5 | 91% |  |
+| Kobold Miner | 1 | 6.0 | 5.5 | 109% |  |
+| Kobold Geomancer | 1 | 5.0 | 5.5 | 91% |  |
+| Candle Trade | 0 | 4.5 | 3.5 | 129% |  |
+| Kobold Prospector | 1 | special | 5.5 | | |
+| You No Take Candle! | 2 | 10.0 | 9.0 | 111% |  |
+
+## Band: Gnoll
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Gnoll Runt | 0 | 2.0 | 2.0 | 100% |  |
+| Gnoll Brute | 1 | 5.0 | 5.5 | 91% |  |
+| Rally the Pack | 0 | 2.0 | 2.0 | 100% |  |
+| Gnoll Packleader | 2 | 8.0 | 9.0 | 89% |  |
+| Gnoll Mauler | 2 | 8.0 | 9.0 | 89% |  |
+| Hogger's Charge | 3 | 10.0 | 12.5 | 80% |  |
+
+## Band: Trogg
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Stonesplinter Trogg | 0 | 1.9 | 2.0 | 95% |  |
+| Trogg Tunneler | 1 | 4.5 | 5.5 | 82% |  |
+| Throw Rock | 1 | 5.0 | 5.5 | 91% |  |
+| Trogg Brute | 2 | 8.7 | 9.0 | 97% |  |
+| Trogg Earthcaller | 2 | 10.4 | 9.0 | 116% |  |
+| Stonevault Rush | 3 | 13.7 | 12.5 | 110% |  |
+
 ## Worth a look, furthest out first
 
 - Cheap Shot (Rogue): 1300%, over

@@ -159,6 +159,20 @@ and never from the combat log (closed on this client).
    - Mrglcoin keeps what the user gave it (1 energy, a d3: that much coin, or lose 1 on a 1), and on top of it gives
      1 coin and draws a card. The die alone gave a quarter of its cost by the budget; with these it gives 88%.
 
+3. **Kin and three bands** (stage 3). Kobolds (finds: Tunneler, Miner, Geomancer, Candle Trade, Prospector, You No
+   Take Candle!), Gnolls (a swarm: Runt, Brute, Rally the Pack, Packleader, Mauler, Hogger's Charge) and Troggs
+   (block: Stonesplinter Trogg, Tunneler, Throw Rock, Brute, Earthcaller, Stonevault Rush). Kin counts the band's
+   cards played before it this turn, or for the two showpieces this match. Band cards go in your own deck, from the
+   deck tab: one band, 6 of its cards at most, within the deck's 20. They are earned by defeating the kind, told by
+   its name in the game's languages (any creature type), at 3, 3, 5, 10, 15 and 25 defeats. All within 80-129% of
+   the budget. Defaults taken where the doc left a choice:
+   - The thresholds start at 3, not 1 ("Defeat 1 kobolds" reads badly in several languages); 25 stays the top.
+   - Murlocs and Goblins stay creature sets brought to the draft, as they were; they don't become deck bands yet.
+     Their Kin cards keep their words. Making them bands is a later step if the user wants it.
+   - Kin "in play" for troggs became "played before it this turn", the one rule every band uses.
+   - The Gadgetzan Auction (both players bid coin) and the murlocs' tide totems are left for later: each needs a new
+     kind of turn or field card.
+
 ## What it takes
 
 1. **Stores** in the rules engine (Duel.lua), with combo points moved onto them; the counters in the window. Small.
@@ -172,6 +186,8 @@ and never from the combat log (closed on this client).
 8. Texts in the ten languages; card names stay the game's own where the game has them.
 
 ## Open for the user
+
+Answered by the user 2026-12-12 ("Yes, use those"): each of the five below as proposed.
 
 - Coin kept between turns, as above, and 3 coin for 1 energy: yes?
 - One band a deck, up to 6 of its cards: the right size?

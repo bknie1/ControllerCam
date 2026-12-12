@@ -407,6 +407,34 @@ D.CARDS = {
     bruiser      = { cost = 2, attack = 7, hire = 5, tribe = "goblin", icon = ICONS .. "INV_Gauntlets_04" },
     payday       = { cost = 1, attack = 2, cashOut = 1, exhaust = true, tribe = "goblin",
                      icon = ICONS .. "INV_Misc_Coin_06" },
+    -- Mercenary bands (D.BANDS): cards for your own deck, of one band at most. Kin: kin (+attack), kinBlock (+block),
+    -- kinFind (+finds) for each other card of its band played before it this turn; kinMatch, kinMatchBlock: for each
+    -- one played before it this match; orders (your attacks this turn, for each one before it); kinHarden (Lasting:
+    -- its band's block cards give more). Finds (a store): findsEach (Lasting: at your turn's start), findRoll (a
+    -- find spent, if you hold one: each die rolled twice, the best kept). hurl: all your block thrown as attack
+    tunneler     = { cost = 1, attack = 2, gain = { finds = 1 }, kinFind = 1, tribe = "kobold", icon = ICONS .. "INV_Pick_02" },
+    miner        = { cost = 1, block = 5, gain = { finds = 1 }, tribe = "kobold", icon = ICONS .. "INV_Ore_Copper_01" },
+    geomancer    = { cost = 1, attack = 4, kin = 1, tribe = "kobold", icon = ICONS .. "Spell_Fire_FlameBolt" },
+    candletrade  = { cost = 0, pay = { finds = 1 }, gain = { coin = 2 }, draw = 1, tribe = "kobold",
+                     icon = ICONS .. "INV_Torch_Lit" },
+    prospector   = { cost = 1, roll = 1, attack = 2, findRoll = true, tribe = "kobold",
+                     icon = ICONS .. "INV_Misc_Gem_Emerald_01" },
+    candle       = { cost = 2, banner = true, findsEach = 1, kinSharpen = 1, tribe = "kobold",
+                     icon = ICONS .. "Spell_Fire_SealOfFire" },
+    runt         = { cost = 0, attack = 1, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_Hunter_Pet_Hyena" },
+    gnollbrute   = { cost = 1, attack = 4, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_MeleeDamage" },
+    packleader   = { cost = 2, attack = 6, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
+    rally        = { cost = 0, orders = 1, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_WarriorScream" },
+    mauler       = { cost = 2, attack = 4, multi = 2, tribe = "gnoll", icon = ICONS .. "Ability_Whirlwind" },
+    hoggercharge = { cost = 3, attack = 4, kinMatch = 2, exhaust = true, tribe = "gnoll", icon = ICONS .. "Ability_BullRush" },
+    splinter     = { cost = 0, attack = 1, block = 1, tribe = "trogg", icon = ICONS .. "INV_Stone_15" },
+    troggdigger  = { cost = 1, block = 4, kinBlock = 1, tribe = "trogg", icon = ICONS .. "Spell_Nature_StoneSkinTotem" },
+    throwrock    = { cost = 1, attack = 1, hurl = true, tribe = "trogg", icon = ICONS .. "Ability_GolemStormBolt" },
+    troggbrute   = { cost = 2, attack = 6, block = 3, tribe = "trogg", icon = ICONS .. "Spell_Nature_StoneClawTotem" },
+    earthcaller  = { cost = 2, banner = true, ward = 2, kinHarden = 1, tribe = "trogg",
+                     icon = ICONS .. "Spell_Nature_Earthquake" },
+    stonevault   = { cost = 3, block = 4, kinMatchBlock = 3, hold = true, exhaust = true, tribe = "trogg",
+                     icon = ICONS .. "Ability_Warrior_ShieldWall" },
 }
 -- A class's two cards in the deck you start with (with four Strikes and four Guards: attack, block, ability)
 D.CLASS = {
@@ -444,8 +472,36 @@ for _, set in ipairs(D.SETS) do
     end
 end
 D.MARKET_CARDS = D.CREATURE   -- (what a Black Market can sell: every card brought to a draft)
+
+-- Mercenary bands: kinds of lesser creatures, each a few cards for your own deck (docs/tinderbox/mercenaries.md).
+-- One band to a deck, D.BAND_MOST of its cards at most. A band's cards are earned by defeating its kind, as the
+-- Field Guide counts them (need: defeats for each card in turn); its kind is told by name (D.KIN_WORDS)
+D.BAND_MOST = 6
+D.BANDS = {
+    { key = "kobold", cards = { "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle" },
+      need = { 3, 3, 5, 10, 15, 25 } },
+    { key = "gnoll", cards = { "runt", "gnollbrute", "rally", "packleader", "mauler", "hoggercharge" },
+      need = { 3, 3, 5, 10, 15, 25 } },
+    { key = "trogg", cards = { "splinter", "troggdigger", "throwrock", "troggbrute", "earthcaller", "stonevault" },
+      need = { 3, 3, 5, 10, 15, 25 } },
+}
+D.BAND_OF, D.BAND_CARDS = {}, {}
+for _, band in ipairs(D.BANDS) do
+    for i, key in ipairs(band.cards) do
+        D.BAND_OF[key] = band
+        D.CARDS[key].need = band.need[i]
+        D.BAND_CARDS[#D.BAND_CARDS + 1] = key
+    end
+end
 -- What a murloc is called, in the game's languages (a murloc is a humanoid: its name tells it from the rest)
 D.MURLOC_WORDS = { "murloc", "múrloc", "мурлок", "멀록", "鱼人", "魚人" }
+-- A kind's name in the game's languages, as a creature's name holds it (lower case)
+D.KIN_WORDS = {
+    murloc = D.MURLOC_WORDS,
+    kobold = { "kobold", "kóbold", "кобольд", "코볼트", "狗头人", "狗頭人" },
+    gnoll = { "gnoll", "гнолл", "놀 ", "豺狼人" },
+    trogg = { "trogg", "трогг", "트로그", "穴居人" },
+}
 
 ---------------------------------------------------------------------------
 -- The class road: a class's forty cards, earned in this order by playing (Embers), the first ones from the start.
@@ -532,6 +588,7 @@ local CODE = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 function D.Codes(class)
     local list = { "strike", "guard" }
     for _, key in ipairs(D.ROAD[class or ""] or D.CLASS[class or ""] or {}) do list[#list + 1] = key end
+    for _, key in ipairs(D.BAND_CARDS) do list[#list + 1] = key end      -- (then the bands': 62 codes in all)
     return list
 end
 
@@ -559,11 +616,14 @@ end
 function D.CleanCore(class, core)
     local allowed, out, n = {}, {}, {}
     for _, key in ipairs(D.Codes(class)) do allowed[key] = true end
+    local band, banded = nil, 0                      -- (one band, the first one met, and D.BAND_MOST of its cards)
     for _, key in ipairs(core or {}) do
-        local c = D.CARDS[key]
-        if allowed[key] and c and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
+        local c, b = D.CARDS[key], D.BAND_OF[key]
+        local fits = not b or ((band == nil or band == b) and banded < D.BAND_MOST)
+        if allowed[key] and c and fits and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
             out[#out + 1] = key
             n[key] = (n[key] or 0) + 1
+            if b then band, banded = b, banded + 1 end
         end
     end
     local fill = 0
@@ -609,6 +669,11 @@ local NAMES = {
     mrglcoin = "Mrglcoin", caravan = "Caravan", charter = "Trade Charter", boom = "Gadgetzan Boom",
     crash = "Market Crash", bribe = "Bribe", blackmarket = "Black Market", plunder = "Plunder",
     bruiser = "Goblin Bruiser", payday = "Pay Day",
+    tunneler = "Kobold Tunneler", miner = "Kobold Miner", geomancer = "Kobold Geomancer", candletrade = "Candle Trade",
+    prospector = "Kobold Prospector", candle = "You No Take Candle!", runt = "Gnoll Runt", gnollbrute = "Gnoll Brute",
+    packleader = "Gnoll Packleader", rally = "Rally the Pack", mauler = "Gnoll Mauler", hoggercharge = "Hogger's Charge",
+    splinter = "Stonesplinter Trogg", troggdigger = "Trogg Tunneler", throwrock = "Throw Rock", troggbrute = "Trogg Brute",
+    earthcaller = "Trogg Earthcaller", stonevault = "Stonevault Rush",
 }
 D.NAMES = NAMES
 -- (the names through L, so each is translated: the list in one place)
@@ -620,6 +685,10 @@ local SAID = {
     L["Murloc Warleader"], L["Goblin Rocket"], L["Shredder"], L["Sapper Charge"], L["Wolf Companion"],
     L["Boar Companion"], L["Cat Companion"], L["Mrglcoin"], L["Caravan"], L["Trade Charter"], L["Gadgetzan Boom"],
     L["Market Crash"], L["Bribe"], L["Black Market"], L["Plunder"], L["Goblin Bruiser"], L["Pay Day"],
+    L["Kobold Tunneler"], L["Kobold Miner"], L["Kobold Geomancer"], L["Candle Trade"], L["Kobold Prospector"],
+    L["You No Take Candle!"], L["Gnoll Runt"], L["Gnoll Brute"], L["Gnoll Packleader"], L["Rally the Pack"],
+    L["Gnoll Mauler"], L["Hogger's Charge"], L["Stonesplinter Trogg"], L["Trogg Tunneler"], L["Throw Rock"],
+    L["Trogg Brute"], L["Trogg Earthcaller"], L["Stonevault Rush"],
 }
 local SAID_OF = {}
 do
@@ -627,7 +696,9 @@ do
         "infernal", "spark", "waterspirit", "storm", "stomp", "bulk", "colossus", "ghoul", "plague", "souldrain", "blade",
         "pickpocket", "warbanner", "tidehunter", "oracle", "warleader", "rocket", "shredder", "sapper", "petwolf",
         "petboar", "petcat", "mrglcoin", "caravan", "charter", "boom", "crash", "bribe", "blackmarket", "plunder",
-        "bruiser", "payday" }
+        "bruiser", "payday", "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle", "runt",
+        "gnollbrute", "packleader", "rally", "mauler", "hoggercharge", "splinter", "troggdigger", "throwrock",
+        "troggbrute", "earthcaller", "stonevault" }
     for i, key in ipairs(order) do SAID_OF[key] = SAID[i] end
 end
 
@@ -697,6 +768,7 @@ function D.Text(key, now)
     elseif c.school == "fire" then Add(L["Fire"]) elseif c.school == "frost" then Add(L["Frost"])
     elseif c.school == "arcane" then Add(L["Arcane"]) elseif c.magic then Add(L["Spell"]) end
     if c.pay and c.pay.coin then Add(L["Pay %d coin"]:format(c.pay.coin)) end   -- (what it takes, before what it does)
+    if c.pay and c.pay.finds then Add(L["Pay %d find"]:format(c.pay.finds)) end
     local before = #parts
     if c.finish then Add(L["%d attack, or %d against a Stronghold at %d or less"]:format(c.attack, c.finish, c.finish))
     elseif c.reckon then Add(L["%d attack for each hit you took last time"]:format(c.reckon))
@@ -713,7 +785,12 @@ function D.Text(key, now)
     elseif c.perPoint then Add(L["%d attack, +%d for each combo point"]:format(c.attack or 0, c.perPoint))
     elseif c.needsStealth and (c.attack or 0) > 0 then Add(L["%d attack; only from Stealth"]:format(c.attack))
     elseif c.pack then Add(L["%d attack, %d more after another attack card this turn"]:format(c.attack, c.pack))
-    elseif c.kin then Add(L["%d attack, %d more for each other Murloc played before it this turn"]:format(c.attack, c.kin))
+    elseif c.kin then
+        local kin = { kobold = L["%d attack, %d more for each other Kobold played before it this turn"],
+                      gnoll = L["%d attack, %d more for each other Gnoll played before it this turn"] }
+        Add((kin[c.tribe] or L["%d attack, %d more for each other Murloc played before it this turn"]):format(c.attack, c.kin))
+    elseif c.kinMatch then
+        Add(L["%d attack, %d more for each Gnoll you played before it this match"]:format(c.attack, c.kinMatch))
     elseif c.attack and c.attack > 0 then Add(L["%d attack"]:format(c.attack)) end
     if #parts > before and now and not c.roll and not c.multi and not c.reckon and not c.command then
         parts[#parts] = Now(parts[#parts], c.attack, now.attack)
@@ -761,6 +838,12 @@ function D.Text(key, now)
     if c.chill and c.chill >= 99 then Add(L["Their next attack does nothing"])
     elseif c.chill and c.block then
         Add(Now(L["%d block, and their next attack does %d less"]:format(c.block, c.chill), c.block, now and now.block))
+    elseif c.kinBlock then
+        Add(Now(L["%d block, %d more for each other Trogg played before it this turn"]:format(c.block, c.kinBlock),
+            c.block, now and now.block))
+    elseif c.kinMatchBlock then
+        Add(Now(L["%d block, %d more for each Trogg you played before it this match"]:format(c.block, c.kinMatchBlock),
+            c.block, now and now.block))
     elseif c.block then Add(Now(L["%d block"]:format(c.block), c.block, now and now.block))
     elseif c.chill then Add(L["Their next attack does %d less"]:format(c.chill)) end
     if c.perTotemMend then Add(L["Mend %d, +%d for each of your totems"]:format(c.mend or 0, c.perTotemMend))
@@ -800,7 +883,14 @@ function D.Text(key, now)
     if c.strip then Add(L["Removes their newest card in play"]) end
     if c.ward then Add(L["%d block at your turn's start"]:format(c.ward)) end
     if c.keep then Add(L["Your block no longer falls away"]) end
-    if c.kinSharpen then Add(L["Your Murlocs do %d more"]:format(c.kinSharpen)) end
+    if c.kinSharpen then
+        Add((c.tribe == "kobold" and L["Your Kobolds do %d more"] or L["Your Murlocs do %d more"]):format(c.kinSharpen))
+    end
+    if c.kinHarden then Add(L["Your Troggs give %d more block"]:format(c.kinHarden)) end
+    if c.findsEach then Add(L["Gain %d find at your turn's start"]:format(c.findsEach)) end
+    if c.orders then Add(L["Your attacks this turn do %d more for each Gnoll played before it"]:format(c.orders)) end
+    if c.hurl then Add(L["Turn all your block into attack"]) end
+    if c.findRoll then Add(L["If you hold a find, spend it: roll each die twice and keep the best"]) end
     if c.cheap then Add(L["Your 0-1 cost attacks do %d more"]:format(c.cheap)) end
     if c.lightMend then Add(L["Your hits mend you %d"]:format(c.lightMend)) end
     if c.firstDraw then Add(L["Your first attack each turn draws %d"]:format(c.firstDraw)) end
@@ -833,6 +923,10 @@ function D.Text(key, now)
     if c.surge then Add(L["You start your next turn with %d energy more"]:format(c.surge)) end
     if c.hold then Add(L["This block stays through the start of your next turn"]) end
     if c.gain and c.gain.coin then Add(L["Gain %d coin"]:format(c.gain.coin)) end
+    if c.kinFind then
+        Add(L["Gain %d find, %d more for each other Kobold played before it this turn"]:format(c.gain and c.gain.finds or 0,
+            c.kinFind))
+    elseif c.gain and c.gain.finds then Add(L["Gain %d find"]:format(c.gain.finds)) end
     if c.coinDie then Add(L["Roll a die of %d: gain that much coin, or lose 1 on a 1"]:format(c.coinDie)) end
     if c.income then Add(L["Gain %d coin at your turn's start"]:format(c.income)) end
     if c.market == 0 then Add(L["Market crash: no income for anyone for %d turns"]:format(c.marketTurns or D.MARKET_TURNS))
@@ -865,15 +959,16 @@ local function Ranked(e)
     return e.boss or (e.class and e.class ~= "normal" and e.class ~= "trivial" and e.class ~= "minus")
 end
 
-local function Murloc(name)
+local function Kin(name, kind)
     if type(name) ~= "string" then return false end
-    local low = name:lower()
-    for _, w in ipairs(D.MURLOC_WORDS) do
+    local low = name:lower() .. " "
+    for _, w in ipairs(D.KIN_WORDS[kind] or {}) do
         if low:find(w, 1, true) then return true end
     end
     return false
 end
-D.IsMurloc = Murloc
+local function Murloc(name) return Kin(name, "murloc") end
+D.IsMurloc, D.IsKin = Murloc, Kin
 
 function D.Who()
     return (ns.Inventory and ns.Inventory.Me and ns.Inventory.Me()) or "?"
@@ -885,7 +980,7 @@ local function CleanCollection(old)
         if type(who) == "string" and type(c) == "table" then
             local owned, bring = {}, {}
             for key, at in pairs(type(c.owned) == "table" and c.owned or {}) do
-                if D.SET_OF[key] and tonumber(at) then owned[key] = tonumber(at) end
+                if (D.SET_OF[key] or D.BAND_OF[key]) and tonumber(at) then owned[key] = tonumber(at) end
             end
             for _, key in ipairs(type(c.bring) == "table" and c.bring or {}) do
                 if owned[key] and #bring < D.BRING then bring[#bring + 1] = key end
@@ -937,6 +1032,7 @@ end
 -- Is this class card yours? (Strikes and Guards always are)
 function D.OwnsClassCard(class, key)
     if key == "strike" or key == "guard" then return true end
+    if D.BAND_OF[key] then return D.Owns(key) end                -- (a band's card: earned by defeating its kind)
     local road = D.ROAD[class or ""]
     if not road then
         for _, k in ipairs(D.CLASS[class or ""] or {}) do if k == key then return true end end
@@ -1040,8 +1136,28 @@ function D.Progress(set)
     return worth, ranked
 end
 
+-- What this character did to a band's kind: its defeats, whatever the creature's type (a gnoll is a humanoid)
+function D.BandProgress(band)
+    local journal = ns.db and ns.db.journal
+    local beasts = type(journal) == "table" and type(journal.beasts) == "table" and journal.beasts or {}
+    local char = type(journal) == "table" and type(journal.chars) == "table" and journal.chars[D.Who()]
+    local kills = type(char) == "table" and type(char.kills) == "table" and char.kills or {}
+    local n = 0
+    for key, k in pairs(kills) do
+        local e = beasts[key]
+        if type(e) == "table" and (tonumber(k) or 0) > 0 and Kin(e.name, band.key) then n = n + tonumber(k) end
+    end
+    return n
+end
+
 -- Has this card been earned by now? (true, or false and how far: defeats so far, defeats it takes)
 function D.Earns(key)
+    local band = D.BAND_OF[key]
+    if band then
+        local n = D.BandProgress(band)
+        if n >= D.CARDS[key].need then return true end
+        return false, n, D.CARDS[key].need
+    end
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return false end
     local worth, ranked = D.Progress(set)
@@ -1054,7 +1170,10 @@ end
 function D.Collect(quiet)
     local mine = D.Mine()
     local new = {}
-    for _, key in ipairs(D.CREATURE) do
+    local all = {}
+    for _, key in ipairs(D.CREATURE) do all[#all + 1] = key end
+    for _, key in ipairs(D.BAND_CARDS) do all[#all + 1] = key end
+    for _, key in ipairs(all) do
         if not mine.owned[key] and D.Earns(key) then
             mine.owned[key] = time and time() or 0
             new[#new + 1] = key
@@ -1104,7 +1223,13 @@ end
 
 -- A card not earned yet, as its face shows it: the goal that earns it and how far along you are ("Defeat 25
 -- beasts", "12 / 25"), and nothing of the card itself
+local BAND_WORDS = { kobold = L["kobolds"], gnoll = L["gnolls"], trogg = L["troggs"] }
 function D.Goal(key)
+    local band = D.BAND_OF[key]
+    if band then
+        local n, need = D.BandProgress(band), D.CARDS[key].need
+        return L["Defeat %d %s"]:format(need, BAND_WORDS[band.key] or band.key), ("%d / %d"):format(math.min(n, need), need)
+    end
     local set, c = D.SET_OF[key], D.CARDS[key]
     if not set then return "", nil end
     local worth = D.Progress(set)

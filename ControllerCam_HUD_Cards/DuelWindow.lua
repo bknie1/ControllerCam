@@ -105,14 +105,16 @@ local SET_COLOURS = {
     giant = { 0.45, 0.42, 0.38 }, scourge = { 0.25, 0.45, 0.9 }, bandit = { 0.6, 0.15, 0.15 },
     murloc = { 0.15, 0.6, 0.5 }, goblin = { 0.85, 0.25, 0.15 }, trade = { 0.8, 0.62, 0.15 },
 }
+local BAND_COLOURS = { kobold = { 0.62, 0.52, 0.32 }, gnoll = { 0.55, 0.42, 0.3 }, trogg = { 0.5, 0.5, 0.48 } }
 
 -- A card, as the face draws it (now: what it would do if played this moment, D.Preview: a number that is not the
 -- printed one is written as it stands, green for more and red for less)
 function W.Info(key, class, now)
     local c = D.CARDS[key]
     if not c then return nil end
-    local set = D.SET_OF[key]
-    local colour = set and SET_COLOURS[set.key] or ((key ~= "strike" and key ~= "guard") and ClassColour(class) or nil)
+    local set, band = D.SET_OF[key], D.BAND_OF[key]
+    local colour = set and SET_COLOURS[set.key] or (band and BAND_COLOURS[band.key])
+        or ((key ~= "strike" and key ~= "guard") and ClassColour(class) or nil)
     return { name = D.Name(key), cost = c.cost, text = D.Text(key, now), icon = D.Icon(key), colour = colour,
              now = now and ((now.attack or 0) .. "/" .. (now.block or 0)) or nil }
 end
@@ -120,7 +122,7 @@ end
 -- A card not earned yet: the goal, never the card (a creature card's defeats; a class card's Embers)
 function W.Mystery(key, class)
     local goal, progress
-    if D.SET_OF[key] then goal, progress = D.Goal(key) else goal, progress = D.RoadGoal(class, key) end
+    if D.SET_OF[key] or D.BAND_OF[key] then goal, progress = D.Goal(key) else goal, progress = D.RoadGoal(class, key) end
     return { mystery = true, goal = goal, progress = progress }
 end
 
@@ -782,6 +784,9 @@ local WHY = {
     pet = L["No pet in play."],
     traps = L["A trap is set already."],
     coin = L["Not enough coin for this card."],
+    finds = L["No find to spend."],
+    band = L["One band to a deck: take out the other band's cards first."],
+    bandFull = L["Six cards of a band in a deck at most."],
 }
 function W.WHY_OF(why) return WHY[why] end
 
@@ -1006,6 +1011,11 @@ function W.Did(play)
     if play.hired then Add(GOLD .. L["hired for %d coin"]:format(play.hired) .. "|r") end
     if play.exchanged then Add(GOLD .. L["%d coin for 1 energy"]:format(D.EXCHANGE) .. "|r") end
     if c.pay and c.pay.coin then Add(GOLD .. L["paid %d coin"]:format(c.pay.coin) .. "|r") end
+    if play.bestOf then Add(GOLD .. L["a find: each die rolled twice"] .. "|r") end
+    if play.hurled then Add(L["threw %d block"]:format(play.hurled)) end
+    local finds = play.gained and play.gained.finds or 0
+    if finds > 0 then Add(GOLD .. L["+%d find"]:format(finds) .. "|r") end
+    if c.pay and c.pay.finds then Add(GOLD .. L["spent %d find"]:format(c.pay.finds) .. "|r") end
     local coin = play.gained and play.gained.coin or 0
     if coin > 0 then Add(GOLD .. L["+%d coin"]:format(coin) .. "|r")
     elseif coin < 0 then Add(L["%d coin"]:format(coin)) end

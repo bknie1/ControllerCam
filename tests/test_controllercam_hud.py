@@ -48128,6 +48128,107 @@ class CardDuel(unittest.TestCase):
         self.assertFalse(W.market.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_mercenary_bands_build_on_each_other_and_one_goes_in_a_deck(self):
+        """Kobolds, gnolls and troggs: each card stronger for the others of its band played before it (this turn, or
+        this match); kobolds dig finds and spend them. A deck holds one band, six of its cards at most. A band's cards
+        are earned by defeating its kind, told by name, whatever the creature's type."""
+        e = Env(modules=["ControllerCam_HUD_Cards"])
+        D, lua = e.ns.Duel, e.lua
+        band = [k for b in D.BANDS.values() for k in b.cards.values()]
+        cards = band + ["strike"]
+        at = {k: i + 1 for i, k in enumerate(cards)}
+        lay = lua.eval(LAY)
+        finds = lambda s: D.Store(s, "finds")
+
+        def play(f, key):
+            f.sides[1].energy = 9
+            self.assertTrue(ok_of(D.CanPlay(f, 1, at[key])), (key, D.CanPlay(f, 1, at[key])))
+            D.Play(f, 1, at[key])
+            return f.last
+        # gnolls: a swarm
+        f = lay(lua.table_from(cards))
+        f.sides[1].energy = 9
+        self.assertEqual(play(f, "runt").attack, 1)
+        self.assertEqual(play(f, "gnollbrute").attack, 4 + 1)
+        play(f, "rally")                                                      # (an Order: 1 for each gnoll before it)
+        self.assertEqual(play(f, "strike").attack, 5 + 2)
+        self.assertEqual(play(f, "packleader").attack, 6 + 2 * 3 + 2)        # (3 gnolls before it; the Order too)
+        D.Begin(f, 1, 5)
+        self.assertEqual(play(f, "hoggercharge").attack, 4 + 2 * 4)          # (4 gnolls this match, a turn ago)
+        # kobolds: finds
+        f = lay(lua.table_from(cards))
+        me = f.sides[1]
+        self.assertEqual(D.CanPlay(f, 1, at["candletrade"]), (False, "finds"))
+        play(f, "miner")
+        play(f, "tunneler")
+        self.assertEqual(finds(me), 1 + 2)                                    # (the Tunneler: 1, and 1 for the Miner)
+        self.assertEqual(play(f, "geomancer").attack, 4 + 2)
+        play(f, "candletrade")
+        self.assertEqual((finds(me), D.Store(me, "coin")), (2, 2))
+        last = play(f, "prospector")
+        self.assertTrue(last.bestOf)
+        self.assertEqual(finds(me), 1)
+        play(f, "candle")
+        D.Begin(f, 1, 5)
+        self.assertEqual((finds(me), f.begun.finds), (2, 1))                  # (the Candle: a find a turn)
+        me.hand[len(me.hand) + 1] = at["geomancer"]                          # (back in hand, for a new turn)
+        self.assertEqual(play(f, "geomancer").attack, 4 + 1)                  # (and kobolds 1 more)
+        # troggs: block
+        f = lay(lua.table_from(cards))
+        me = f.sides[1]
+        play(f, "earthcaller")
+        self.assertEqual(play(f, "splinter").block, 1 + 1)
+        self.assertEqual(play(f, "troggdigger").block, 4 + 2 + 1 + 1)        # (2 troggs before it; the Earthcaller; block again)
+        held = me.block
+        self.assertEqual(play(f, "throwrock").attack, 1 + held)               # (all the block, thrown)
+        self.assertEqual(me.block, 0)
+        self.assertEqual(play(f, "stonevault").block, 4 + 3 * 4 + 1)         # (4 troggs this match; the Earthcaller)
+        self.assertTrue(me.hold)
+        # the words
+        self.assertEqual(D.Text("runt"), "1 attack, 1 more for each other Gnoll played before it this turn")
+        self.assertIn("Gain 1 find, 1 more for each other Kobold", D.Text("tunneler"))
+        self.assertIn("Your Kobolds do 1 more", D.Text("candle"))
+        self.assertIn("Turn all your block into attack", D.Text("throwrock"))
+        self.assertIn("Murloc", D.Text("tidehunter"))                         # (the murlocs' own words, as they were)
+        # one band to a deck, six of its cards
+        for c in D.ROAD.keys():
+            self.assertLessEqual(len(D.Codes(c)), 62, c)
+        core = ["strike"] * 4 + ["runt", "runt", "gnollbrute", "gnollbrute", "rally", "rally", "mauler", "splinter"]
+        clean = list(D.CleanCore("WARRIOR", lua.table_from(core)).values())
+        self.assertEqual(sum(1 for k in clean if D.BAND_OF[k]), 6)            # (six gnolls; the trogg left out)
+        self.assertNotIn("splinter", clean)
+        self.assertNotIn("mauler", clean)
+        code = D.CoreCode("WARRIOR", lua.table_from(clean))
+        self.assertEqual(list(D.DecodeCore("WARRIOR", code).values()), clean)
+        me_ = D.Who()
+        lua.execute("""local D = ControllerCamHUD.ns.Duel
+            for _, k in ipairs(D.BAND_CARDS) do D.Mine().owned[k] = 1 end""")
+        D.SetCore(lua.table_from(["strike"] * 5 + ["guard"] * 5 + ["runt"]))
+        self.assertTrue(ok_of(D.CanAdd("gnollbrute")))
+        self.assertEqual(D.CanAdd("splinter"), (False, "band"))
+        for k in ("gnollbrute", "gnollbrute", "rally", "rally", "mauler"):
+            D.AddToDeck(k)
+        self.assertEqual(D.CanAdd("packleader"), (False, "bandFull"))
+        self.assertIn("One band", e.ns.DuelWindow.WHY_OF("band"))
+        # earned by defeating their kind, by name
+        lua.execute("ControllerCamHUD.ns.Duel.Mine().owned = {}")
+        lua.eval("""function(me)
+            ControllerCamHUD.ns.db.journal = {
+                beasts = { a = { name = "Kobold Vermin", tid = 7, class = "normal" },
+                           b = { name = "Redridge Gnoll", tid = 7, class = "normal" },
+                           c = { name = "Stonesplinter Trogg", tid = 7, class = "normal" } },
+                chars = { [me] = { kills = { a = 4, b = 2, c = 30 } } },
+            }
+        end""")(me_)
+        new = set(D.Collect().values())
+        self.assertTrue({"tunneler", "miner"} <= new)
+        self.assertNotIn("geomancer", new)                                    # (5 kobolds for it: 4 so far)
+        self.assertNotIn("runt", new)
+        self.assertTrue(set(D.BANDS[3].cards.values()) <= new)               # (30 troggs: all six)
+        self.assertEqual(D.Goal("geomancer"), ("Defeat 5 kobolds", "4 / 5"))
+        self.assertTrue(D.OwnsClassCard("PALADIN", "miner"))
+        self.assertEqual(e.errors(), [])
+
     def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
         """"+1 block" is one line, never "+1" over "block": the words are made smaller to keep each effect whole (to
         K.SHRINK), and only a sentence too long for that wraps. A name takes two lines at most; nothing is drawn past the

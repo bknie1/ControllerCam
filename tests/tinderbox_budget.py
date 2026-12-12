@@ -38,13 +38,17 @@ PER_TURN = {
     "evadeEach": 2.5, "mana": 3.0, "cheap": 1.0, "magicUp": 1.0, "shadowUp": 1.0, "holyUp": 1.0, "chillOn": 0.8,
     "firstDraw": 2.5, "lightMend": 1.0, "coat": 1.2, "poisonUp": 1.0, "flurry": 1.5, "cpUp": 1.5, "finUp": 0.8,
     "finKeep": 1.0, "finEnergy": 1.0, "stealthUp": 0.8, "attackBlock": 1.5, "petSharpen": 1.0, "echo": 0.8,
-    "kinSharpen": 1.0, "holyTax": -1.0, "income": 1.0,
+    "kinSharpen": 1.0, "holyTax": -1.0, "income": 1.0, "findsEach": 1.5, "kinHarden": 0.8,
 }
 NEEDS = {"needsStealth": 1.5, "finisher": 1.0, "opener": 1.0, "command": 1.5}   # budget taken off
 # Coin (docs/tinderbox/mercenaries.md): 1 coin is 1 point, as 3 coin buy 1 energy. Coin a card pays is budget
 # added (it costs that much more); income counts for the Lasting turns, as other Lasting effects do
 COIN = {"gain": 1.0, "die": (-1 + 2 + 3) / 3.0, "plunder": 1.5, "ruin": 0.5, "buy": 4.0, "boom": 2.0, "crash": 1.5,
         "held": 5}                    # (held: the coin a Pay Day is likely to spend)
+# Bands: a find is worth a little more than a coin (it turns into 2 coin or a card). Kin counts the band's cards
+# likely played before it: this turn (KIN_TURN) or this match (KIN_MATCH); Throw Rock the block likely held
+FIND = 1.5
+KIN_TURN, KIN_MATCH, HELD_BLOCK = 1.0, 3.0, 5.0
 SPECIAL = ("seal", "judge", "trap", "formUp", "school", "reckon", "roll", "pack", "kin", "finish", "bane")
 
 
@@ -84,6 +88,15 @@ def value(c):
             v += min(x, 8) * price if key == "chill" else x * price
     if c["gain"] and c["gain"]["coin"]:
         v += c["gain"]["coin"] * COIN["gain"]
+    if c["gain"] and c["gain"]["finds"]:
+        v += c["gain"]["finds"] * FIND
+    v += (c["kinFind"] or 0) * KIN_TURN * FIND + (c["kin"] or 0) * KIN_TURN + (c["kinBlock"] or 0) * KIN_TURN * 0.9
+    v += (c["kinMatch"] or 0) * KIN_MATCH + (c["kinMatchBlock"] or 0) * KIN_MATCH * 0.9
+    v += (c["orders"] or 0) * KIN_TURN * 2          # (on the attacks still to come this turn: about two)
+    if c["hurl"]:
+        v += HELD_BLOCK * 0.8
+    if c["findRoll"]:
+        v += 1.5
     if c["coinDie"]:
         v += COIN["die"]
     if c["plunder"]:
@@ -115,6 +128,8 @@ def budget(c):
     b = BUDGET["card"] + c["cost"] * BUDGET["each"]
     if c["pay"] and c["pay"]["coin"]:
         b += c["pay"]["coin"] * COIN["gain"]
+    if c["pay"] and c["pay"]["finds"]:
+        b += c["pay"]["finds"] * FIND
     for key, less in NEEDS.items():
         if c[key]:
             b -= less
@@ -135,6 +150,8 @@ def main():
     for s in D.SETS.values():
         if s.key == "trade":
             groups.append(("Goblin trade (coin)", list(s.cards.values())))
+    for b in D.BANDS.values():
+        groups.append(("Band: %s" % b.key.title(), list(b.cards.values())))
     flagged = []
     for title, keys in groups:
         lines += ["## %s" % title, "", "| card | cost | points | budget | share | |", "|---|---|---|---|---|---|"]
