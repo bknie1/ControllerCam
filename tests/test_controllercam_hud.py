@@ -47625,6 +47625,55 @@ class CardDuel(unittest.TestCase):
                 return key
         return None
 
+    def swings_of(self, e, seat):
+        """The swings a seat has sent and not yet landed: their total and how many."""
+        return (e.lua.eval("(function() local t = 0 for _, w in ipairs(ControllerCamHUD.ns.Duel.view.f.sides[%d].swings)"
+                           " do t = t + w.amount end return t end)()" % seat),
+                e.lua.eval("#ControllerCamHUD.ns.Duel.view.f.sides[%d].swings" % seat))
+
+    def test_each_lane_of_the_field_ends_in_a_total_of_what_is_coming_and_what_is_sent(self):
+        """The table is read where the cards are: at the end of their lane, the swings coming at you (and on your
+        turn what ending it would cost you); at the end of yours, the swings you are sending and what they hold
+        against them. The frames keep their own figures."""
+        e = self.battle()
+        D, W = e.ns.Duel, e.ns.DuelWindow
+        me = D.MySeat()
+        said = lambda lane: ((W.lanes[lane].total.head.text or ""), (W.lanes[lane].total.lines.text or ""))
+        W.Refresh(W)
+        coming, count = self.swings_of(e, 3 - me)
+        head, lines = said("them")
+        if coming > 0:
+            self.assertIn("Incoming %d" % coming, head)
+            self.assertEqual("%d swings" % count in lines, count > 1)
+            self.assertTrue(W.lanes.them.total.rule.shown)
+        else:
+            self.assertEqual(head, "")
+        # a swing of yours: the total at the end of your lane, and what they hold against it
+        key = self.play_one(e, ("strike",))
+        e.update(0.3, 0.05)
+        W.Refresh(W)
+        going, _ = self.swings_of(e, me)
+        if key == "strike":
+            self.assertGreater(going, 0)
+            self.assertIn("Sending %d" % going, said("mine")[0])
+            self.assertTrue(W.lanes.mine.total.rule.shown)
+        # ending your turn now, as the forecast has it: what is blocked, and what you take
+        fc = D.Forecast()
+        head, lines = said("them")
+        if fc and len(fc.hits) > 0:
+            self.assertIn("You take %d" % fc.dealt, lines)
+            if fc.blocked > 0:
+                self.assertIn("%d blocked" % fc.blocked, lines)
+        # a lane keeps clear of the other's total: nothing of one runs into the other
+        mine_t, them_t = W.lanes.mine.total, W.lanes.them.total
+        if mine_t.rule.shown and them_t.rule.shown:
+            self.assertLess(mine_t.rule.GetLeft(), them_t.rule.GetLeft())
+        # and the totals go with the match: none between matches
+        e.lua.execute("ControllerCamHUD.ns.Duel.Leave()")
+        W.Refresh(W)
+        self.assertEqual(said("them"), ("", ""))
+        self.assertEqual(said("mine"), ("", ""))
+
     def test_between_matches_the_words_end_over_the_row_however_many_there_are(self):
         """The deck tab between matches says the table, what Embers are and how they are earned; after a match the
         result stands over that. On a 1024 x 576 screen at the HUD's 1.5 text size that is many lines: they are
@@ -47667,6 +47716,7 @@ class CardDuel(unittest.TestCase):
         (a TV's interface scale) at the HUD's own 1.5: your frame and fighter in the left column, theirs in the
         right one, and between them their hand face down, the cards both sides played in one row, and your hand as
         a fan. Nothing lies on anything else, and all of it is on the table."""
+        seen_totals = []
         for screen, text in (((1366, 768), 1), ((1024, 576), 1.5)):
             e = self.battle(screen, text)
             D, W, lua, U = e.ns.Duel, e.ns.DuelWindow, e.lua, e.ns.TableUI
@@ -47715,6 +47765,13 @@ class CardDuel(unittest.TestCase):
             }
             if plain(F.status.text):
                 parts["the line on the table"] = [rect(F.status)]
+            for who, lane in (("your", mine), ("their", them)):                # the totals at the ends of the lanes
+                total = lane.total
+                words = [rect(fs) for fs in (total.head, total.lines) if plain(fs.text) != ""]
+                if words and total.rule.shown:
+                    parts[who + " total"] = words
+                    seen_totals.append((screen, text, who))
+            self.assertEqual(sorted(x[2] for x in seen_totals if x[:2] == (screen, text)), ["their", "your"])
             names = list(parts)
             for name, rects in parts.items():                                 # all of it on the table
                 for r in rects:

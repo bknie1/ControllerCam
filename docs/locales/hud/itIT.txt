@@ -1823,6 +1823,12 @@ Una trappola, coperta
 il blocco svanisce (%d)
 veleno -%d
 quattro totem: +%d energia
+%d colpi
+Subisci %d
+Il tuo blocco %d
+Invii %d
+Il suo blocco %d
+La sua schivata %d
 Guadagna braci per sbloccare le tue carte di classe, una dopo l'altra.
 La prossima tra %d.
 Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocatore %d, vinta %d; prima vittoria del giorno +%d; nessuna se ti arrendi.

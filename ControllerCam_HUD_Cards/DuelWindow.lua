@@ -39,6 +39,10 @@ W.SHOWN = 6
 W.LOG = 6               -- cards played, shown in a lane of the field at most
 W.LANE_GAP = 8          -- between two cards played
 W.LANE = { most = 0.92, least = 56, mid = 26 }   -- a card played: against your picked card at most; the gap between the sides
+-- a card played is never drawn smaller than this tall (`read`) for the totals' sake; the total at the inner end of each
+-- lane: its width a share of the field, between least and most (and as wide as its figure), none under `drop`
+W.LANE.read = 96
+W.TOTAL = { share = 0.13, least = 84, most = 150, drop = 60 }
 W.BACKS = 10            -- their hand's cards shown face down at most
 -- a side's column (its frame and its fighter), yours at the left and theirs at the right: a share of the body's width
 W.COL = { min = 220, max = 340, share = 0.24 }
@@ -216,10 +220,26 @@ local function LogCard(body)
     return c
 end
 
+-- The running total at the end of a lane, where the eye is on the field: a heading (the figure that matters) and a few
+-- lines under it, with a thin rule down the side that faces the cards
+local function Total(body, flip)
+    local t = { flip = flip }
+    local justify = flip and "RIGHT" or "LEFT"
+    t.head = U.Text(body, "name", justify)
+    t.lines = U.Text(body, "body", justify)
+    if t.head.SetWordWrap then t.head:SetWordWrap(true) end
+    if t.lines.SetWordWrap then t.lines:SetWordWrap(true) end
+    t.head:SetText(""); t.lines:SetText("")
+    t.rule = body:CreateTexture(nil, "BORDER")
+    t.rule:Hide()
+    return t
+end
+
 -- A lane of the field: the cards one side played on its latest turn (yours from the left, theirs from the right)
 local function Lane(body, flip)
     local lane = { flip = flip, cards = {}, shown = 0 }
     for i = 1, W.LOG do lane.cards[i] = LogCard(body) end
+    lane.total = Total(body, flip)
     return lane
 end
 
@@ -286,6 +306,8 @@ local function Build()
     frame.split = body:CreateTexture(nil, "BORDER")
     frame.split:SetColorTexture(U.COLOURS.edge[1], U.COLOURS.edge[2], U.COLOURS.edge[3], 0.35)
     W.lanes = { them = Lane(body, true), mine = Lane(body, false) }
+    W.meas = U.Text(body, "name", "LEFT")                   -- (measures a total's figure: never shown)
+    W.meas:Hide()
 
     -- whose turn and its hourglass (in the header), a line or two about the table, why a card cannot be played
     frame.glass = Glass(frame)                              -- (in the header, at the right: where the tabs are between matches)
@@ -444,6 +466,34 @@ local function PlaceLane(lane, body, top, x, cw, ch)
     end
 end
 
+-- A lane's running total, from the edge nearest the middle of the field (`edge`) outward over `tw`: its rule down the
+-- side the cards are on, the words beside it. None while it has none
+local function PlaceTotal(lane, body, top, ch, edge, tw, rgb)
+    local t = lane.total
+    local has = (t.head:GetText() or "") ~= "" or (t.lines:GetText() or "") ~= ""
+    if not has or tw <= 0 then
+        t.rule:Hide(); t.head:Hide(); t.lines:Hide()
+        return
+    end
+    local flip = lane.flip
+    local inner = tw - 10
+    t.rule:ClearAllPoints()
+    t.rule:SetColorTexture(rgb[1], rgb[2], rgb[3], 0.7)
+    t.rule:SetSize(2, ch)
+    t.rule:SetPoint(flip and "TOPRIGHT" or "TOPLEFT", body, "TOPLEFT", edge, -top)
+    t.rule:Show()
+    local side, from = flip and "TOPRIGHT" or "TOPLEFT", flip and edge - 8 or edge + 8
+    t.head:SetWidth(inner); t.lines:SetWidth(inner)
+    t.head:ClearAllPoints(); t.lines:ClearAllPoints()
+    t.head:SetPoint(side, body, "TOPLEFT", from, -top)
+    t.head:Show(); t.lines:Show()
+    t.lines:SetPoint(side, t.head, flip and "BOTTOMRIGHT" or "BOTTOMLEFT", 0, (t.head:GetText() or "") ~= "" and -3 or 0)
+    if (t.head:GetText() or "") == "" then
+        t.lines:ClearAllPoints()
+        t.lines:SetPoint(side, body, "TOPLEFT", from, -top)
+    end
+end
+
 -- Your hand (the pool, your collection) as a fan along the bottom of the middle: the picked card whole and
 -- standing (while big), the others smaller and each a little under the next toward it. The height it takes at
 -- rest, and with a card standing
@@ -594,7 +644,21 @@ function W:Layout()
     local fieldTop, fieldBottom = topH + 2, bh - bottomH - 2
     local n = laneT.shown + laneM.shown
     local gaps = math.max(0, laneT.shown - 1) + math.max(0, laneM.shown - 1)
-    local fit = math.floor((x1 - x0 - W.LANE.mid - gaps * W.LANE_GAP) / math.max(2, n))
+    -- (the totals' width: a share of the field, and as wide as the figure over each; the cards come first: it is
+    -- what the row leaves with every card at the least size that reads, and none where that is too little)
+    local totalW = 0
+    if playing then
+        local function Natural(t)
+            W.meas:SetText(t.head:GetText() or "")
+            return (t.head:GetText() or "") ~= "" and (ns.Plain(W.meas:GetStringWidth()) or 0) + 14 or 0
+        end
+        local wanted = math.floor(math.max(W.TOTAL.least, math.min(W.TOTAL.most, (x1 - x0) * W.TOTAL.share)))
+        wanted = math.max(wanted, Natural(laneM.total), Natural(laneT.total))
+        local spare = (x1 - x0) - W.LANE.mid - gaps * W.LANE_GAP - math.max(2, n) * math.ceil(W.LANE.read * W.CARD.wide)
+        totalW = math.floor(math.min(wanted, spare / 2, (x1 - x0) * 0.3))
+        if totalW < W.TOTAL.drop then totalW = 0 end
+    end
+    local fit = math.floor((x1 - x0 - W.LANE.mid - 2 * totalW - gaps * W.LANE_GAP) / math.max(2, n))
     local cw, ch, didH = 0, 0, 0
     for _ = 1, 2 do                                          -- (twice: what a card did wraps by its width)
         ch = math.floor(math.max(W.LANE.least, math.min(W.cardH * W.LANE.most, fieldBottom - fieldTop - 10 - didH,
@@ -613,6 +677,8 @@ function W:Layout()
     PlaceLane(laneM, body, top, x0, cw, ch)                                          -- (yours: from your side)
     PlaceLane(laneT, body, top, x1 - Across(laneT), cw, ch)                          -- (theirs: from theirs)
     W.laneCard = { cw, ch }
+    PlaceTotal(laneM, body, top, ch, x0 + Across(laneM) + W.LANE_GAP, totalW, W.STEEL)
+    PlaceTotal(laneT, body, top, ch, x1 - Across(laneT) - W.LANE_GAP, totalW, W.RED)
     frame.split:ClearAllPoints()                             -- (a seam between the two sides' cards)
     frame.split:SetPoint("TOP", body, "TOPLEFT", (x0 + Across(laneM) + x1 - Across(laneT)) / 2, -(top - 4))
     frame.split:SetSize(1, ch + 8)
@@ -1073,6 +1139,60 @@ function W:Happened(v, f, mine)
     W.seenMost = { f.sides[1].most or 0, f.sides[2].most or 0 }
 end
 
+-- A lane's total, said: the heading and its lines. A heading that changes pops (not with reduced motion)
+local function SayTotal(lane, head, lines)
+    local t = lane.total
+    head = head or ""
+    local was = t.head:GetText() or ""
+    t.head:SetText(head)
+    t.lines:SetText(table.concat(lines or {}, "\n"))
+    if head ~= "" and was ~= "" and head ~= was then ns.FX.Pop(t.head, 1.35, 0.18) end
+end
+
+-- The running totals at the inner end of each lane, so the table is read where the cards are. At the end of theirs: the
+-- swings coming at you and what you hold against them, and on your turn what ending it now would cost you. At the end of
+-- yours: the swings you are sending and what they hold against them. (The frames keep their own figures.)
+function W.ShowTotals(f, v, mine, theirs)
+    local them, you = f and f.sides[theirs], f and f.sides[mine]
+    if not (them and you and v.phase == "play") then
+        SayTotal(W.lanes.them); SayTotal(W.lanes.mine)
+        return
+    end
+    local coming, comingN = Swings(them)
+    local going, goingN = Swings(you)
+    local head, lines = nil, {}
+    if coming > 0 then
+        head = Colour(W.RED, L["Incoming %d"]:format(coming))
+        if comingN > 1 then lines[#lines + 1] = L["%d swings"]:format(comingN) end
+    end
+    local fc = D.MyTurn() and D.Forecast() or nil
+    if fc and #fc.hits > 0 then                                 -- (your turn, ended now)
+        if fc.blocked > 0 then lines[#lines + 1] = Colour(W.BLUE, L["%d blocked"]:format(fc.blocked)) end
+        if fc.missed > 0 then lines[#lines + 1] = Colour(W.BLUE, L["%d missed"]:format(fc.missed)) end
+        lines[#lines + 1] = fc.dealt > 0 and Colour(W.RED, L["You take %d"]:format(fc.dealt))
+            or (GOLD .. L["You take %d"]:format(0) .. "|r")
+    elseif you.block > 0 and (coming > 0 or D.MyTurn()) then
+        lines[#lines + 1] = Colour(W.BLUE, L["Your block %d"]:format(you.block))
+    end
+    SayTotal(W.lanes.them, head, lines)
+
+    head, lines = nil, {}
+    if going > 0 then
+        head = Colour(W.STEEL, L["Sending %d"]:format(going))
+        if goingN > 1 then lines[#lines + 1] = L["%d swings"]:format(goingN) end
+    end
+    if going > 0 or D.MyTurn() then                             -- (what they hold, for the swings you are planning)
+        if them.immune then lines[#lines + 1] = Colour(W.BLUE, L["Every attack misses"])
+        else
+            if them.block > 0 then lines[#lines + 1] = Colour(W.BLUE, L["Their block %d"]:format(them.block)) end
+            if them.evade + them.dodge > 0 then
+                lines[#lines + 1] = Colour(W.BLUE, L["Their dodge %d"]:format(them.evade + them.dodge))
+            end
+        end
+    end
+    SayTotal(W.lanes.mine, head, lines)
+end
+
 -- The cards each side played on its latest turn, in its lane (yours from the left, theirs from the right), newest last; and their hand, face
 -- down across the top. A card new to a lane flies in from its player's hand
 local function ShowLog(f, v, names, mine, theirs, me)
@@ -1107,6 +1227,7 @@ local function ShowLog(f, v, names, mine, theirs, me)
         end
         lane.shown = #list
     end
+    W.ShowTotals(f, v, mine, theirs)
     local held = f and f.sides[theirs] and #f.sides[theirs].hand or 0
     W.backsShown = math.min(W.BACKS, held)
     for i, c in ipairs(W.backs) do

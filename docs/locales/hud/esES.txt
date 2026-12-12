@@ -1823,6 +1823,12 @@ Una trampa, boca abajo
 el bloqueo se pierde (%d)
 veneno -%d
 cuatro tótems: +%d energía
+%d embates
+Recibes %d
+Tu bloqueo %d
+Envías %d
+Su bloqueo %d
+Su esquiva %d
 Gana brasas para desbloquear tus cartas de clase, una tras otra.
 La próxima en %d.
 Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.

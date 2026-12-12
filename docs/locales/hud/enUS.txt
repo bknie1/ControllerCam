@@ -1823,6 +1823,12 @@ A trap, face down
 block fades (%d)
 poison -%d
 four totems: +%d energy
+%d swings
+You take %d
+Your block %d
+Sending %d
+Their block %d
+Their dodge %d
 Earn Embers to unlock your class cards, one after another.
 Next one in %d.
 Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.

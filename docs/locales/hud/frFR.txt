@@ -1823,6 +1823,12 @@ Un piège, face cachée
 le blocage disparaît (%d)
 poison -%d
 quatre totems : +%d énergie
+%d coups
+Tu prends %d
+Ton blocage %d
+Tu envoies %d
+Son blocage %d
+Son esquive %d
 Gagne des braises pour débloquer tes cartes de classe, l'une après l'autre.
 La prochaine dans %d.
 Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.

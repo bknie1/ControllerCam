@@ -1264,11 +1264,15 @@ end
 function D.Forecast()
     local v, me = D.view, D.MySeat()
     if not (D.MyTurn() and v.f) then return nil end
+    local cache = D.forecasts                      -- (kept until the log changes: the window asks twice a refresh)
+    if cache and cache.log == v.log and cache.match == v.match then return cache.value or nil end
     local v2 = {}
     for k, x in pairs(v) do v2[k] = x end
     v2.log = v.log .. "."
     local f = D.Fold(v2, D.Keys(v))
-    return f.ok and f.landed and f.landed.who == me and f.landed or nil
+    local value = f.ok and f.landed and f.landed.who == me and f.landed or false
+    D.forecasts = { log = v.log, match = v.match, value = value }
+    return value or nil
 end
 
 -- What a card in your hand would do if you played it now: { attack, block } as the table has them (with your cards

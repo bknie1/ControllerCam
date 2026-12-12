@@ -1823,6 +1823,12 @@ Eine Falle, verdeckt
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
+%d Hiebe
+Du nimmst %d
+Dein Block %d
+Du schickst %d
+Ihr Block %d
+Ihr Ausweichen %d
 Verdiene Glut, um deine Klassenkarten freizuschalten, eine nach der anderen.
 Die nächste in %d.
 Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
