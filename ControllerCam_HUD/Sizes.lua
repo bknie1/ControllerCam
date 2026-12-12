@@ -15,7 +15,7 @@ ns.Sizes = Z
 ns.RegisterSetting({
     key = "rowsAside", kind = "boolean", default = true, command = "cooldownrows", section = "Gamepad bars",
     label = "Cooldown rows clear of the gamepad bars",
-    tip = "the game's cooldown rows sit under the target instead of on top of the gamepad buttons, a little smaller (only on the game's built-in layouts: on a layout of your own they stay where you put them)",
+    tip = "the game's cooldown rows move under the target, off the gamepad buttons, a little smaller (only on the game's built-in layouts; on a layout of your own they stay where you put them)",
 })
 
 -- The cooldown rows: where each goes (from the bottom middle of the screen) and how big

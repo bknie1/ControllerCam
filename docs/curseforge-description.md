@@ -77,7 +77,7 @@ A controller interface for the Gamepad UI that works the same with mouse and key
 | --- | --- |
 | `/ccam use action` | Action camera everywhere |
 | `/ccam use hybrid` | Between Classic and Action |
-| `/ccam use classic` | The game's own camera |
+| `/ccam use classic` | The game's camera |
 | `/ccam starter` | The recommended mix (the default on a new install) |
 | `/ccam set combat shooter` | Use the Shooter profile in combat |
 | `/ccam describe action` | What a profile feels like and every setting it changes |

@@ -71,7 +71,7 @@ G.SPINNER_AT, G.FLY_AT = 20, 5   -- fish landed for the bright spinner; catches 
 ns.RegisterSetting({
     key = "fishGame", kind = "boolean", default = true, command = "fishgame", section = "Fishing",
     label = "A game while the float is out",
-    tip = "with a fishing pole in your hands a small game is offered on the cast bar, and one button starts it (only that button is taken, never one your fishing uses): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. The same button puts it away. It never touches your cast or your catch",
+    tip = "with a fishing pole in your hands a small game is offered on the cast bar; press one button to start it (only that button is bound, never one you fish with): hold a trigger and your lure runs along the line, let go and it drifts back; keep it beside the shadow of the fish. The better you do, the heavier the made-up weight of your next catch. Press the same button to put it away. Your cast and your catch are unaffected",
 })
 -- Before, the game was off unless switched on, and nobody had been offered it: it is offered to everyone once (an
 -- offer starts nothing; off in the options stays off from then on)
@@ -84,7 +84,7 @@ OfferOnce()
 ns.RegisterSetting({
     key = "fishJournalKey", kind = "boolean", default = true, command = "fishjournalkey", section = "Fishing",
     label = "Field Guide on the fishing game's button",
-    tip = "with a fishing pole in your hands and no line out, the fishing game's button (Y) opens the Field Guide at its Fish page, where your catches, your lures and your guild's board are; while the float is out it is the game's as before. No other button is taken. Off: between casts that button does what it did",
+    tip = "with a fishing pole in your hands and no line out, press the fishing game's button (Y) to open the Field Guide at its Fish page, with your catches, your lures and your guild's board; while the float is out, the button works for the fishing game as before. No other button is bound. Off: between casts the button works as usual",
 })
 
 local frame
@@ -99,7 +99,7 @@ local frame
 G.LURES = { "hook", "spinner", "sinker", "fly" }
 G.LURE = {
     hook = { icon = 6256, name = L["Plain hook"],
-             does = L["This is the game as it comes, with an even reach, an even fish and the full weight for a curious one."] },
+             does = L["The standard lure: an even reach, an even fish, and the full weight for a curious one."] },
     spinner = { icon = 6529, name = L["Bright spinner"], reach = 1.35, fill = 1.3, bonus = 0.5, fight = 0.8, marks = 2,
                 does = L["Its flash carries, so your lure reaches a third further and the meter fills faster. It draws the showy fish, so fine Markings turn up about twice as often, but a curious fish adds only half the weight."] },
     sinker = { icon = 6533, name = L["Lead sinker"], reach = 0.8, pull = 0.7, slack = 0.7, bonus = 1.5,

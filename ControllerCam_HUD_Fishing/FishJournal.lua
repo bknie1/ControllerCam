@@ -244,7 +244,7 @@ local function FishEntry(row)
     end
     local lore = ns.FishLore and ns.FishLore.Story(row.id, e, Gold(), Grey()) or nil
     if hearsay then
-        local said = L["By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself."]
+        local said = L["By repute means what gatherers say of the old world. What you gather yourself replaces it."]
         lore = lore and (lore .. "\n\n" .. said) or said
     end
     local has = where and #where > 0
@@ -270,7 +270,7 @@ local function LureEntry(row)
     local G, lure = ns.FishGame, row.lure
     local state
     if row.using then state = Gold() .. L["In use"] .. "|r"
-    elseif row.yours then state = L["Yours. %s puts it to use."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")
+    elseif row.yours then state = L["Yours. Press %s to use it."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")
     else state = Grey() .. (G.Earned(row.lureKey) or "") .. "|r" end
     if not ns.db.fishGame then
         state = state .. "\n" .. Grey() .. L["The lures are for the fishing game, which is off (/cchud fishgame on)."] .. "|r"

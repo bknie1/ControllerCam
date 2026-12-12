@@ -66,8 +66,8 @@ local _ = { L["Off"], L["Left trigger"], L["Right trigger"], L["Both triggers"] 
 ns.RegisterSetting({
     id = "stanceCluster", section = "Gamepad bars", share = false, basic = true, command = "stancebar",
     kind = "number", min = 1, max = #CLUSTERS, choices = CLUSTERS,
-    label = "A form's own actions take the place of",
-    tip = "which cluster of your gamepad bar a form's or stance's own actions stand in for while you are in it (bear, cat, defensive stance...); this is the game's own Stance Bar setting, so the game does the switching, in a fight too",
+    label = "Form actions replace",
+    tip = "which cluster of your gamepad bar a form's or stance's actions replace while you are in it (bear, cat, defensive stance...). This is the game's Stance Bar setting, so the switch also works in a fight",
     available = function() return S.Available() end,
     get = function() return tonumber(ns.Plain(Call(G("GetCVar"), S.CLUSTER_CVAR))) or 0 end,
     set = function(v)
@@ -111,8 +111,8 @@ ns.RegisterModule("formsets", S)
 
 ns.RegisterSetting({
     key = "formFill", kind = "boolean", default = true, command = "formfill", section = "Gamepad bars",
-    label = "Fill a form's own bar with its abilities",
-    tip = "the first time you shift into a form or stance, out of combat, the empty buttons of its own bar are filled with that form's abilities from your spellbook, so the form is ready to fight with; what is on it already stays, and what you take off afterwards stays off",
+    label = "Fill a form's bar with its abilities",
+    tip = "the first time you shift into a form or stance, out of combat, the empty buttons of its bar are filled with that form's abilities from your spellbook, so the form is ready to fight with; what is on it already stays, and what you take off afterwards stays off",
 })
 
 -- Forms whose bar was filled once: "<character>:<spell>"
@@ -333,7 +333,7 @@ function S.Shifted()
     if n == 0 and (there or 0) == 0 then return end
     ns.db.stanceFilled[key] = true
     if n > 0 then
-        ns.Say(L["%s now has %d of its abilities on the game's own stance bar, which takes the place of one of your trigger bars while you are in that form. Rearrange them as you like."]:format(f.name, n))
+        ns.Say(L["%s now has %d of its abilities on the game's Stance Bar, which replaces one of your trigger bars while you are in that form. Rearrange them as you like."]:format(f.name, n))
     end
 end
 

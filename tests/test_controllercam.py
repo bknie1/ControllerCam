@@ -1247,7 +1247,7 @@ class SlashCommands(unittest.TestCase):
         self.assertIn("1:0 2:1.5 6:1.5 7:1 10:1 13:0", text)                   # the shoulder curve
         self.assertIn("game default", text)
         classic = plain(self.said("describe classic"))
-        self.assertIn("game's own camera", classic)
+        self.assertIn("game's camera", classic)
         self.assertNotIn("Camera distance", classic)                          # Classic changes nothing itself
         self.assertIn("No profile", self.said("describe nonsense"))
         for i in range(1, len(self.env.ns.BUILTIN_LIST) + 1):                 # every built-in has a real description

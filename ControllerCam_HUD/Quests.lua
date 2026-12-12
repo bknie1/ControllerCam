@@ -374,7 +374,7 @@ end
 ns.RegisterSetting({
     key = "questFocusNear", kind = "boolean", default = false, command = "questfocus", section = "Quests",
     label = "Focus the nearest quest",
-    tip = "the quest the game points you to is always the nearest one in your list, as you travel; one you focus yourself is left alone for ten minutes",
+    tip = "as you travel, the quest marked for you is always the nearest one in your list; a quest you focus yourself stays focused for ten minutes",
 })
 Q.FOCUS_HOLD = 600
 
@@ -458,7 +458,7 @@ end
 ns.RegisterSetting({
     key = "questShort", kind = "boolean", default = true, command = "questshort", section = "Quests",
     label = "Quest list: short objectives",
-    tip = "objectives in the quest list say only what is needed, with an icon for the kind in front: a skull and 0/1 Captain Dreadrise, not 0/1 Captain Dreadrise slain",
+    tip = "short objectives in the quest list, with an icon for the kind in front: a skull and 0/1 Captain Dreadrise in place of 0/1 Captain Dreadrise slain",
 })
 
 -- An icon for each kind of objective (the game's own art): something to kill, to collect, to use
@@ -590,7 +590,7 @@ end))
 ns.RegisterSetting({
     key = "questProgress", kind = "boolean", default = true, command = "questchat", section = "Quests",
     label = "Quest progress in chat",
-    tip = "a short line in chat as a quest moves on: Bloody Bone Necklaces: 4/25, an objective done, a quest ready to hand in",
+    tip = "a short line in chat as a quest progresses: Bloody Bone Necklaces: 4/25, an objective done, a quest ready to hand in",
 })
 
 ns.RegisterSetting({
@@ -1014,7 +1014,7 @@ function Q:Plan(max)
     return quests
 end
 
-local WHY = { [0] = L["ready to hand in"], [2] = L["above your level"], [3] = L["wants a group"], [4] = L["low level"] }
+local WHY = { [0] = L["ready to hand in"], [2] = L["above your level"], [3] = L["needs a group"], [4] = L["low level"] }
 
 ns.RegisterCommand("questplan", function()
     local plan = Q:Plan(8)
@@ -1027,7 +1027,7 @@ ns.RegisterCommand("questplan", function()
         if WHY[q.tier] then parts[#parts + 1] = WHY[q.tier] end
         ns.Say(table.concat(parts, ", "))
     end
-end, "/cchud questplan", "say a recommended order for your quests: hand in what is ready, then the nearest you can do alone, then the rest")
+end, "/cchud questplan", "list a recommended order for your quests: hand in what is ready, then the nearest you can do alone, then the rest")
 
 ---------------------------------------------------------------------------
 -- Watching

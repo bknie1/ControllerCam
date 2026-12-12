@@ -61,7 +61,7 @@ end
 ns.RegisterSetting({
     key = "specBars", kind = "boolean", default = true, command = "specbars", section = "Gamepad bars", basic = true,
     label = "Each spec its own gamepad bar",
-    tip = "the game keeps one gamepad bar for both of your specs; with this, the whole bar (all three sets and each form's own actions) is remembered for each spec and put back when you switch, so you never rearrange it by hand",
+    tip = "the game has one gamepad bar for both of your specs. With this on, the whole bar (all three sets and each form's actions) is saved for each spec and restored when you switch, so you never rearrange it by hand",
     available = function() return B.Available() end,
 })
 
@@ -181,7 +181,7 @@ function B.Changed(group)
     if not bar then
         B.Save()
         Note("spec %s seen for the first time (from %s): the bar as it stands is its own", tostring(group), tostring(from))
-        ns.Say(L["This spec starts with the gamepad bar you have now. From here on each spec keeps its own: rearrange this one and the other stays as it was."])
+        ns.Say(L["This spec starts with the gamepad bar you have now. From now on each spec has its own bar: if you rearrange this one, the other is unchanged."])
         return
     end
     local placed, cleared, failed, left = B.Restore(bar)

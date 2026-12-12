@@ -1072,7 +1072,7 @@ ns.RegisterModule("campfire", CF)
 
 ns.RegisterCommand("campfire", function()
     if not CF.active then ns.Say(L["The campfire scene is off."]); return end
-    if not CF.Start(true) then ns.Say(L["The campfire scene waits until you are out of combat."]) end
+    if not CF.Start(true) then ns.Say(L["The campfire scene plays once you are out of combat."]) end
 end, "/cchud campfire", "play the campfire scene now")
 
 -- For the report: why a camp is seen or not, and the buffs the world gave you

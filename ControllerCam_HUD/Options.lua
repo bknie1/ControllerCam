@@ -34,11 +34,11 @@ end
 local function Look() ns.UnitFrames:Refresh(); ns.UnitFrames:ApplyLook() end
 
 View({ section = "General", kind = "boolean", key = "enabled", label = "Enabled",
-       tip = "the whole HUD; off brings the game's own frames back",
+       tip = "the whole HUD. Off: the game's frames return",
        share = false, onChange = function() ns.db.asked = true; ns.Apply() end })
 View({ section = "General", kind = "boolean", key = "always", label = "Also in the mouse & keyboard UI",
-       tip = "with mouse and keyboard the HUD's frames, nameplates, alerts and windows are the same as with a controller; only the action bars are the game's own there. Off: the HUD steps aside while the Gamepad UI is off" })
-View({ section = "General", kind = "boolean", key = "hideBlizzard", label = "Put the game's frames aside",
+       tip = "with mouse and keyboard, the HUD's frames, nameplates, alerts and windows are the same as with a controller; only the action bars are the game's. Off: the HUD is hidden while the Gamepad UI is off" })
+View({ section = "General", kind = "boolean", key = "hideBlizzard", label = "Hide the game's frames",
        tip = "hide the game's player, target and focus frames while ours are shown" })
 View({ section = "General", kind = "boolean", key = "chat", label = "Chat window at the top left",
        tip = "move the chat window to the top left while the HUD runs" })
@@ -72,7 +72,7 @@ View({ section = "Frames", kind = "number", key = "textScale", min = 0.8, max = 
 View({ section = "Frames", kind = "number", key = "scale", min = 0.5, max = 2, percent = true,
        label = "Frame size", tip = "size of our unit frames" })
 View({ section = "Frames", kind = "number", key = "combatAlpha", min = 0, max = 1, percent = true, onChange = function() end,
-       label = "Your bars in a fight", tip = "how visible your bars, pet and focus are in a fight until something calls for attention" })
+       label = "Your bars in a fight", tip = "how visible your bars, pet and focus are in a fight until something needs your attention" })
 View({ section = "Frames", kind = "number", key = "alertHealth", min = 0, max = 1, percent = true, onChange = function() end,
        label = "Full when health is below", tip = "your bars come back in full when your health drops below this" })
 View({ section = "Frames", kind = "number", key = "alertPower", min = 0, max = 1, percent = true, onChange = function() end,
@@ -81,16 +81,16 @@ View({ section = "Frames", kind = "number", key = "idle", min = 0, max = 1, perc
        label = "Player bar when idle", tip = "how visible the player bar stays at full health or out of combat (0 hides it)" })
 
 View({ section = "Bags, bank and vendor", kind = "boolean", key = "vendor", label = "Vendor and bank help",
-       tip = "the vendor's Sell junk button asks what to sell; quick move at vendor and bank" })
-Sell("auto", "Sell junk when a vendor opens", "sell junk by your rules as soon as a vendor opens")
+       tip = "press Sell junk at a vendor to choose what to sell; quick move at vendor and bank" })
+Sell("auto", "Sell junk when you open a vendor", "sell junk by your rules when you open a vendor")
 Sell("gear", "White weapons and armor are junk", "count white weapons and armor as junk (never tools, fishing poles, gear with a use, or anything that could be an upgrade; always asked first)")
-Sell("deposit", "Deposit when the bank opens", "items marked for the bank, and what the bank already holds (when that is on), go in by themselves")
+Sell("deposit", "Deposit when you open the bank", "items marked for the bank, and items you already keep there (when that is on), are deposited automatically")
 
-Native("tot", "Target of target", "the game's option; our small frame follows it")
+Native("tot", "Target of target", "the game's option; our small frame is shown when it is on")
 Native("cooldowns", "Cooldown Manager", "the game's Cooldown Manager")
 Native("resource", "Personal Resource Display", "your health and power under your character")
-Native("swingbars", "The game's swing timer bars", "the game's own swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer reads them, so it needs them on, and fades them out of sight while its own bars show")
-Native("reagents", "Bank takes reagents by itself", "the game's option for the bank")
+Native("swingbars", "The game's swing timer bars", "the game's swing bars for your main hand, off hand and ranged weapon (its option). The HUD's swing timer is based on them, so keep them on; they are faded out while the HUD's bars are shown")
+Native("reagents", "Reagents go to the bank automatically", "the game's option for the bank")
 Native("auratooltip", "Tooltip when a buff starts", "the game's option: a buff's tooltip pops up for a moment when it is applied (Gamepad UI)")
 Native("chatclass", "Class colours for names in chat", "the game's chat setting for every kind of chat at once: a player's name in their class colour")
 
@@ -109,15 +109,15 @@ for _, label in ipairs({
     "Nameplates", "Your debuffs", "Quest marker", "Aggro glow", "Mini plates", "Compact nameplates",
     "Compact target frame", "Loud enemy casts", "Fade out of combat", "Your bars in a fight", "Threat on the target frame",
     "Enemy buffs", "Crowd control icon", "Enemy buffs on the target", "Only the effects that matter",
-    "Debuffs on a friendly target", "The game's own friendly nameplates", "Confirm the experimental features notice",
+    "Debuffs on a friendly target", "The game's friendly nameplates", "Confirm the experimental features notice",
     "Full when health is below", "Player bar when idle", "Vertical bars when idle",
     "Quest list: current zone only", "Chat fades when quiet", "Coordinates on the map", "Tooltips follow the cursor",
-    "Vendor and bank help", "Sell junk when a vendor opens", "Slim gamepad bars",
+    "Vendor and bank help", "Sell junk when you open a vendor", "Slim gamepad bars",
     "Target of target", "Cooldown Manager", "Personal Resource Display", "Tooltip when a buff starts",
     "Restyle the game's own frames", "Stylized numbers on you", "Item counts in tooltips", "Repair at vendors",
     "Hide gold sellers and repeated adverts", "Class colours for names in chat",
     "Friendly NPCs only when pointed at", "Incoming heals in their school's colour", "Heals over time grow on the bar",
-    "Controller vibration", "Rumble: your key abilities", "Big moments", "Vibration strength", "Light bar shows your health",
+    "Controller vibration", "Rumble: your key abilities", "Big moments", "Vibration strength", "Health on the light bar",
     "Cast bar animations", "The screen at rest", "Stance and pet buttons above the bars", "One-button fishing",
     "Market tab at the auction house", "Debug reports", "Chat text size", "Cast bar size",
     "Cooldown rows clear of the gamepad bars", "Fishing front and centre", "Catches kept in the Field Guide", "Fishing interface",
@@ -229,9 +229,9 @@ local LAYOUT = {
     { page = "Bags, bank and vendor", groups = {
         { head = "Bags", "bagWindow", "bagOrder", "padSort", "padMove", "padActions", "slotMarks", "upgradeArrows",
           "shardSpare", "shardLimit" },
-        { head = "Vendor", "vendor", "Sell junk when a vendor opens", "White weapons and armor are junk", "autoRepair",
+        { head = "Vendor", "vendor", "Sell junk when you open a vendor", "White weapons and armor are junk", "autoRepair",
           "repairGuild" },
-        { head = "Bank", "Deposit when the bank opens", "depositMatching", "Bank takes reagents by itself" },
+        { head = "Bank", "Deposit when you open the bank", "depositMatching", "Reagents go to the bank automatically" },
         { head = "Mail", "mailTakeAll", "mailSubject" },
     } },
     { page = "Items and auction house", groups = {
@@ -543,7 +543,7 @@ function ns.BuildOptions()
     ns.padIconButtons = {}
     for _, kind in ipairs(ns.PadIcons.ORDER) do
         local b = Button(main, ns.PadIcons.Name(kind), function() SlashCmdList["CCHUD"]("padicons " .. kind) end,
-            L["the icons the game shows for your controller's buttons: found by itself for the controller in use, or the kind you choose"], 94)
+            L["the icons for your controller's buttons: detected from the controller in use, or the kind you choose"], 94)
         if prev then
             b:SetPoint("LEFT", prev, "RIGHT", 6, 0)
         else
@@ -559,7 +559,7 @@ function ns.BuildOptions()
         prev = nil
         for _, c in ipairs(ns.FONT_CHOICES) do
             local b = Button(main, ns.FontName(c[1]), function() SlashCmdList["CCHUD"]("font " .. c[1]) end,
-                L["one font for the HUD and the game's own text (windows, tooltips, chat, buttons); each keeps its size"], 94)
+                L["one font for the HUD and the game's text (windows, tooltips, chat, buttons); each keeps its size"], 94)
             if prev then
                 b:SetPoint("LEFT", prev, "RIGHT", 6, 0)
             else
@@ -575,7 +575,7 @@ function ns.BuildOptions()
     for _, layout in ipairs(ns.Presets.GAME) do
         local b = Button(main, L[layout.label], function()
             SlashCmdList["CCHUD"]("layout " .. layout.key)
-        end, L["put our frames back where they start, for the game's own Modern or Classic layout"])
+        end, L["put our frames back where they start, for the game's Modern or Classic layout"])
         if prev then b:SetPoint("LEFT", prev, "RIGHT", 8, 0) else b:SetPoint("TOPLEFT", layoutHead, "BOTTOMLEFT", 0, -6) end
         prev = b
     end

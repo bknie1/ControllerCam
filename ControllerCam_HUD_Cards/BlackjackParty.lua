@@ -582,7 +582,7 @@ function BP.OnReveal(t, round, key, ok, names)
     BP.fair = { shoe = n, ok = good and true or false }
     if not good then
         BP.caught = BP.caught + 1
-        ns.Say(L["The cards of sack %d do not match the table's sealed numbers: the dealer's HUD changed them."]:format(n))
+        ns.Say(L["The cards of sack %d do not match the table's sealed numbers. The dealer's HUD changed them."]:format(n))
     end
     if B.Refresh then B.Refresh() end
 end
@@ -642,7 +642,7 @@ function BP.Said()
     if v.phase == "bet" then
         if s and s.flag == "o" then return L["You are out of tokens: you watch the rest of this match."] end
         if s and s.flag == "b" then return L["Your toss-in is down. Waiting for the others."] end
-        if s and s.flag == "w" then return L["Set your toss-in with the d-pad, then A puts it down."] end
+        if s and s.flag == "w" then return L["Set your toss-in with the d-pad, then press A to put it down."] end
     end
     if h and h.watching and (v.phase == "done" or v.phase == "over" or v.phase == "play" or v.phase == "house") then
         if h.phase == "done" then return L["You sat this hand out."] end

@@ -16,7 +16,7 @@ ns.Bloom = B
 ns.RegisterSetting({
     key = "healColors", kind = "boolean", default = true, command = "healcolors", section = "Effects",
     label = "Incoming heals in their school's colour",
-    tip = "the heal on its way to a unit shows the colour of the heal being cast at it: holy gold, nature green",
+    tip = "an incoming heal on a unit's bar is drawn in the colour of the heal: holy gold, nature green",
 })
 ns.RegisterSetting({
     key = "hotVines", kind = "boolean", default = true, command = "hotvines", section = "Effects",

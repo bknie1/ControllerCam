@@ -40,7 +40,7 @@ function W.Answer(hud)
         if ns.IsPending() then ns.Say(L["Changes are applied when combat ends."]) end
         W.Later(0.5, function() if W.CanOfferScreen() then W.AskScreen() end end)
     else
-        ns.Say(L["Camera only: the HUD rests and the game's interface is as it was. /cchud on switches it on."])
+        ns.Say(L["Camera only: the HUD is off and the game's interface is unchanged. Type /cchud on to turn it on."])
     end
 end
 
@@ -80,9 +80,9 @@ function W.Screen(yes, kind)
     elseif ok then
         ns.Say(L["A layout named '%s' was added to the game's Edit Mode. Choose it there to use it (Game Menu > Edit Mode > Layout)."]:format(name))
     elseif name == "full" then                         -- (nothing of yours is ever taken away to make room)
-        ns.Say(L["The game has no room for another layout of yours, so '%s' was not added. Your layouts are kept: delete one in Edit Mode, then /cchud setup."]:format(ns.Presets.ScreenName(kind)))
+        ns.Say(L["You have no room for another layout, so '%s' was not added. Your layouts are kept. Delete one in Edit Mode, then type /cchud setup."]:format(ns.Presets.ScreenName(kind)))
     else
-        ns.Say(L["The game's layout was left as it is."])
+        ns.Say(L["The game's layout is unchanged."])
     end
     if not ok then return end
     -- the other interface's too, where the game shows how to mark it: you then find ours in either
@@ -90,8 +90,8 @@ function W.Screen(yes, kind)
     if other then
         Asked(otherKind, true)
         local where = otherKind == "pad"
-            and L["'%s' was added too, for the Gamepad UI. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with the controller."]
-            or L["'%s' was added too, for mouse and keyboard. The game keeps a layout for each interface and switches between them by itself: choose it once in Edit Mode while you play with mouse and keyboard."]
+            and L["'%s' was added too, for the Gamepad UI. The game has a layout for each interface and switches between them automatically. Choose it once in Edit Mode while you play with the controller."]
+            or L["'%s' was added too, for mouse and keyboard. The game has a layout for each interface and switches between them automatically. Choose it once in Edit Mode while you play with mouse and keyboard."]
         ns.Say(where:format(other))
         if otherMine then ns.Note("layout: '%s' kept for this character only", other) end
     end
@@ -110,7 +110,7 @@ function W.Point()
     local name = ns.Presets.ScreenName(kind)
     if not (layout and layout.builtin) or not ns.Share.HasLayout(name, kind) then return false end
     db[flag] = true
-    ns.Say(L["With this interface the game uses its own layout. '%s' is in the list here: Game Menu > Edit Mode > Layout. The game remembers one layout for the controller and one for mouse and keyboard."]:format(name))
+    ns.Say(L["With this interface the game uses its own layout. '%s' is in the list at Game Menu > Edit Mode > Layout. The game saves one layout for the controller and one for mouse and keyboard."]:format(name))
     return true
 end
 
@@ -131,7 +131,7 @@ local function Define()
     W.defined = true
     local specs = {}
     specs["CCHUD_SCREEN"] = {
-        text = L["Set up the screen for the controller too? This adds a layout named CCHUD to the game's Edit Mode, for you to choose there: it puts the cooldown rows under the target, clear of the gamepad buttons. Your own layouts are kept (/cchud setup offers this again)."],
+        text = L["Set up the screen for the controller too? This adds a layout named CCHUD to the game's Edit Mode for you to choose there, with the cooldown rows under the target, clear of the gamepad buttons. Your own layouts are kept (type /cchud setup to see this again)."],
         button1 = L["Set it up"], button2 = L["Not now"],
         OnAccept = function() W.Screen(true, "pad") end,
         OnCancel = function(_, _, reason)
@@ -140,7 +140,7 @@ local function Define()
         timeout = 0, whileDead = true, hideOnEscape = false,
     }
     specs["CCHUD_SCREEN_MOUSE"] = {
-        text = L["Set up the screen for the HUD with mouse and keyboard too? This adds a layout named CCHUD (Mouse/Keyboard) to the game's Edit Mode, for you to choose there: the game's Modern layout with the cooldown rows under the target. Your own layouts are kept (/cchud setup offers this again)."],
+        text = L["Set up the screen for the HUD with mouse and keyboard too? This adds a layout named CCHUD (Mouse/Keyboard) to the game's Edit Mode for you to choose there: the game's Modern layout with the cooldown rows under the target. Your own layouts are kept (type /cchud setup to see this again)."],
         button1 = L["Set it up"], button2 = L["Not now"],
         OnAccept = function() W.Screen(true, "mouse") end,
         OnCancel = function(_, _, reason)
@@ -193,7 +193,7 @@ ns.RegisterCommand("welcome", function() W.Ask() end, "/cchud welcome",
 ns.RegisterCommand("setup", function()
     if ns.db.asked == false then W.Ask(); return end
     local layout = ns.Share and ns.Share.Layout()
-    if not layout then ns.Say(L["This client does not let addons change the layout."]); return end
+    if not layout then ns.Say(L["Addons can't change the layout on this client."]); return end
     Asked(ns.Presets.ScreenKind(), false)
     W.AskScreen()
 end, "/cchud setup", "offer the screen layout made for the HUD again (the game's Edit Mode)")

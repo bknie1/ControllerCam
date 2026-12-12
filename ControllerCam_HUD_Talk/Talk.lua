@@ -2341,7 +2341,7 @@ function T.AwayHint()
         local g = Glyph(k)
         return g ~= "" and g or (k == "PADLTRIGGER" and "LT" or "RT")
     end
-    return L["The controller is on another window, so the d-pad can't reach your answers. Press %s to bring it here."]
+    return L["The controller is on another window, so you can't pick an answer with the d-pad. Press %s to bring it here."]
         :format(key and G(key) or (G("PADLTRIGGER") .. " " .. G("PADRTRIGGER")))
 end
 

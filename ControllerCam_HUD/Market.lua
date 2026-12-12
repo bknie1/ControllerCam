@@ -24,17 +24,17 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "auctionScan", kind = "boolean", default = true, command = "auctionscan", section = "Bags, bank and vendor",
     label = "Read the auction house when you visit",
-    tip = "the first visit in a while reads every price at once (the game allows it every 15 minutes); /cchud scan asks for it",
+    tip = "the first visit in a while reads every price at once (allowed once every 15 minutes); /cchud scan starts a read",
 })
 ns.RegisterSetting({
     key = "auctionVerdict", kind = "boolean", default = true, command = "auctionverdict", section = "Bags, bank and vendor",
-    label = "Best use of an item", tip = "an item's tooltip says what to do with it: sell it at the auction house (and how much more that brings), sell it to a vendor, keep it, or keep it for a quest",
+    label = "Best use of an item", tip = "in an item's tooltip, what to do with it: sell it at the auction house (and how much more that brings), sell it to a vendor, keep it, or keep it for a quest",
 })
 ns.RegisterSetting({
     key = "adviceUnsure", kind = "number", default = 1, min = 1, max = 2, command = "adviceunsure",
     section = "Bags, bank and vendor", choices = { "Keep", "Sell" },
     label = "Item advice: when unsure",
-    tip = "Keep: only grey items and what you mark as junk are advised for sale; everything else is kept, its prices shown. Sell: what nothing says to keep goes to the auction house where it pays, else to a vendor",
+    tip = "Keep: only grey items and items you mark as junk are advised for sale; everything else is kept, with its prices. Sell: items with no reason to keep them go to the auction house where that pays, or else to a vendor",
 })
 M.UNSURE_NAMES = { L["Keep"], L["Sell"] }
 ns.RegisterSetting({
@@ -521,7 +521,7 @@ end
 -- (150, now 74)"); its recipe and where it is sold show on that character. Under it, one line more: what a
 -- merchant sells it for (it caps what buyers pay), else, away from a vendor, the first of the advice's details.
 -- All of it is in the Item details window (ItemInfo.lua).
-local NOTHING = "nothing says you need it"
+local NOTHING = "no known need for it"
 function M.TipAdvice(verdict, more, want, id, atVendor)
     local lines, rest = {}, {}
     local w = type(want) == "table" and want or {}
@@ -1221,7 +1221,7 @@ function M.Unsure(id, gain, how)
     local want = type(how) == "table" and how or {}
     want.unsure = true
     if gain then want.gain, want.fetch = gain, M.Auction(id) end
-    return Kept(L["kept: nothing says it's junk"], want)
+    return Kept(L["kept: not marked or known as junk"], want)
 end
 
 -- With a keep for a recipe: what the auction house would give for it instead (want.fetch), to choose by
@@ -1332,13 +1332,13 @@ function M.Scorecard(id, verdict, more, want, bound, stack)
         elseif verdict == "skill" then text = L["Skill-up: %s"]:format(ns.Professions.Words(want))
         elseif verdict == "keep" and w.unsure then
             text = M.Novelty(id) and L["a collectible: keep it if you want it"] or uses or against
-                or L["nothing says you need it"]
+                or L["no known need for it"]
         elseif verdict == "keep" then text = M.SpecWords(want) or w.why or L["you use it"]
         elseif w.novelty then text = L["a collectible: keep it if you want it"]
         elseif w.library and uses then text = uses
         elseif ns.db.sell and ns.db.sell.junk[id] then text = L["you marked it as junk"]
         elseif w.plain and w.why then text = (not w.marked and against) or w.why
-        else text = against or L["nothing says you need it"] end
+        else text = against or L["no known need for it"] end
         add("keep", label, keeps and text or (GREY .. text .. "|r"))
     end
     local best = (verdict == "auction" or verdict == "vendor" or verdict == "disenchant" or verdict == "craft")
@@ -1410,7 +1410,7 @@ function M.Suggest(id, quick)
         why = how == "made" and L["no auction price yet: asked what its materials cost, with the house's cut on top"]
             or L["no auction price yet: asked what its disenchanted materials sell for"]
     elseif fresh and rec.own then
-        price, why = rec.p, L["only yours are up: asked as yours ask, never under them"]
+        price, why = rec.p, L["only yours are up: priced the same as yours, never under them"]
     elseif quick then
         price, why = base * 0.95, L["5% under the lowest, for a quick sale"]
     elseif usual and low and low < usual * 0.75 then

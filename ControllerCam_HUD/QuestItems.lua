@@ -41,7 +41,7 @@ QI.LEAVE = 260                         -- and once here, how far before it is no
 ns.RegisterSetting({
     key = "questButton", kind = "boolean", default = true, command = "questbutton", section = "Quests",
     label = "Quest item button",
-    tip = "the item a quest of yours asks you to use (on boars, say) sits above your bars with the press that uses it, while you are where that quest is or your target is what it names; with several, the quest you focus or the one that names your target comes first",
+    tip = "the item a quest asks you to use (on boars, say) appears above your bars with the button that uses it, while you are in the quest's area or your target is the one it names; with several, the quest you focus or the one naming your target comes first",
 })
 ns.RegisterSetting({
     key = "questButtonBar", kind = "boolean", default = true, command = "questbuttonbar", section = "Quests",
@@ -364,7 +364,7 @@ local SAID = {
     nomacro = L["No room for another macro, so the quest item has no button on your bar."],
     combat = L["Your bars can't be changed in a fight. Try again after it."],
     cursor = L["Put down what you're holding first."],
-    refused = L["The game would not put the Quest Item on your bar."],
+    refused = L["The Quest Item could not be put on your bar."],
 }
 
 function QI.Bar(asked)
@@ -568,7 +568,7 @@ function QI:Tell(press)
     ns.db.questItemTold = true
     local name = (C_Item and C_Item.GetItemInfo and Call(C_Item.GetItemInfo, e.item)) or e.title
     if ns.IsGamepadUI() and press then
-        ns.Say(L["Quest item: %s uses %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too."]
+        ns.Say(L["Quest item: press %s to use %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too."]
             :format(press, name))
     else
         ns.Say(L["Quest item: click %s above your bars to use it, on your target when it needs one. Or set a key for it in the game's key bindings."]
@@ -598,7 +598,7 @@ function QI.Wanted(all)
     return out
 end
 
-local ELSEWHERE = L["Your quest items are for other places: each shows where its quest is, or when your target is what its quest names."]
+local ELSEWHERE = L["Your quest items are for other places. Each one appears where its quest is, or when your target is the one its quest names."]
 
 function QI:Refresh()
     if not self.active then
@@ -625,7 +625,7 @@ function QI:Next()
     if not self.active then return false end
     if InCombatLockdown() then
         self.nextLater = true
-        ns.Say(L["The quest item switches after the fight: the game doesn't let a button change during one."])
+        ns.Say(L["The quest item switches after the fight. Buttons can't change during a fight."])
         return false
     end
     self.all = QI.Find()

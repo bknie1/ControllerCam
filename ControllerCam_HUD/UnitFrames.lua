@@ -320,17 +320,17 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "factionMarks", kind = "boolean", default = true, command = "factionmarks", section = "Frames",
     label = "The other faction, plainly",
-    tip = "a player of the other faction wears the faction's badge before the name and an outline round the health bar, Alliance blue or Horde red, on nameplates and the target frame",
+    tip = "a player of the other faction has the faction's badge before the name and an outline round the health bar, Alliance blue or Horde red, on nameplates and the target frame",
 })
 ns.RegisterSetting({
     key = "classNames", kind = "boolean", default = true, command = "classnames", section = "Frames",
     label = "Players' names in their class colour",
-    tip = "a player's name in their class's colour on nameplates and the target frame, also in a battleground where the game keeps the class to itself (the game colours it for us)",
+    tip = "a player's name in their class's colour on nameplates and the target frame, also in a battleground, where the class is hidden from addons (the game colours the name itself)",
 })
 ns.RegisterSetting({
     key = "factionStyle", kind = "number", default = 1, min = 1, max = 2, section = "Frames",
     choices = { "Faction colours", "Ally or enemy" }, command = "factionstyle", label = "The other faction: colours",
-    tip = "the colour of the outline and the highlight on the other faction's bars: the faction's own (Alliance blue, Horde red), or the red of an enemy whichever faction it is",
+    tip = "the colour of the outline and the highlight on the other faction's bars: the faction colour (Alliance blue, Horde red), or enemy red for either faction",
 })
 UF.FACTION_NAMES = { L["Faction colours"], L["Ally or enemy"] }   -- (in your language: the options show them so)
 UF.STANDING = {
@@ -517,13 +517,13 @@ end
 ns.RegisterSetting({
     key = "executeGlow", kind = "boolean", default = true, command = "execute", section = "Frames",
     label = "Execute range on enemy bars",
-    tip = "an enemy low enough for your execute (the share of health the spell itself names: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates",
+    tip = "an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates",
 })
 
 ns.RegisterSetting({
     key = "executeHunt", kind = "boolean", default = true, command = "lastphase", section = "Frames",
     label = "Last phase on your target",
-    tip = "for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. Subtle effects and Reduce animations keep it still",
+    tip = "for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. With Subtle effects or Reduce animations on, it stays still",
 })
 
 -- In execute range, and an enemy: what the bar shows (see ns.ExecuteState), or nil; and your execute's reach
@@ -565,7 +565,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "healerNames", kind = "boolean", default = true, command = "healernames", section = "Frames",
     label = "Names of incoming healers",
-    tip = "who else is healing a unit, by name on its health bar while the heal is on its way: on your frames, your target's, your party and raid; where the game keeps that to itself, no name is shown",
+    tip = "who else is healing a unit, by name on its health bar while the heal is on its way: on your frames, your target's, your party and raid; where the game hides the healer, no name is shown",
 })
 
 -- How much shielding a unit has (the game's own total; may be a value it keeps to itself), or nil
@@ -908,7 +908,7 @@ end
 ns.RegisterSetting({
     key = "followZoom", kind = "boolean", default = true, command = "followzoom", section = "Frames",
     label = "Vertical bars follow the camera",
-    tip = "the vertical bars keep their place beside your character as the camera zooms in and out (place them in Edit Mode at a distance you like)",
+    tip = "the vertical bars stay beside your character as the camera zooms in and out (place them in Edit Mode at a distance you like)",
 })
 ns.RegisterSaved("followRef", function(old)              -- the camera distance the bars were placed at
     local z = tonumber(old)

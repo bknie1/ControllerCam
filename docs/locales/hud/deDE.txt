@@ -3,95 +3,95 @@ an
 aus
 Verwendung:
 Änderungen werden nach dem Kampf übernommen.
-Die Oberfläche hat im Kampf gewechselt: Das HUD folgt, sobald er endet.
-%s ist nicht installiert: Der Ordner %s fehlt in deinem AddOns-Ordner.
-%s ist in der AddOns-Liste des Spiels ausgeschaltet: Hake dort %s an, um es zu nutzen.
-%s konnte nicht geladen werden: Das Spiel hat es abgelehnt (%s).
+Die Oberfläche hat sich während eines Kampfes geändert. Das HUD passt sich an, sobald der Kampf endet.
+%s ist nicht installiert. Der Ordner %s fehlt in deinem AddOns-Ordner.
+%s ist in der AddOns-Liste ausgeschaltet. Hake dort %s an, um es zu nutzen.
+%s konnte nicht geladen werden (%s).
 %s ist aus: /cchud %s on
 Ausschalten gibt seinen Speicher bei deinem nächsten /reload frei.
 Ausschalten gibt seinen Speicher bei deinem nächsten /reload frei, sobald auch diese aus sind: %s.
 Namensplaketten
-unser Aussehen auf den Namensplaketten des Spiels (deren Optionen gelten weiter)
+unser Aussehen auf Namensplaketten (deine Optionen für Namensplaketten gelten weiter)
 Gruppen- und Schlachtzugsrahmen
-zeichne unser Aussehen über die Gruppen- und Schlachtzugsrahmen des Spiels (deren Zielauswahl und Optionen funktionieren weiter)
+unser Aussehen über den Gruppen- und Schlachtzugsrahmen (du kannst über sie weiter Ziele wählen, und ihre Optionen gelten weiter)
 Stilisierte Zahlen auf dir
-erlittener Schaden und erhaltene Heilung springen auf wie deine eigenen Treffer, statt des scrollenden Texts des Spiels (folgt der Spieloption für Kampftext auf dir)
+erlittener Schaden und erhaltene Heilung springen auf wie deine eigenen Treffer, anstelle des scrollenden Kampftexts (nur solange Kampftext auf dir in den Spieloptionen eingeschaltet ist)
 Fähigkeiten bereit
-wenn eine Fähigkeit, die nur ein Moment erlaubt, einsetzbar wird (Mungobiss, Überwältigen, Rache, Riposte, Gegenangriff) oder das Spiel eine auf deiner Leiste aufleuchten lässt, meldet sie sich rot ganz oben bei deinen Abklingzeit-Hinweisen und bleibt dort, solange sie einsetzbar ist
+wenn eine Fähigkeit, die du nur einen Moment lang einsetzen kannst, einsetzbar wird (Mungobiss, Überwältigen, Rache, Riposte, Gegenangriff) oder auf deiner Leiste aufleuchtet, erscheint sie rot ganz oben bei deinen Abklingzeit-Hinweisen und bleibt dort, solange du sie einsetzen kannst
 Abklingzeiten kommen zurück
 deine Schlüsselfähigkeiten steigen in den letzten zwei Sekunden ihrer Abklingzeit neben deinem Charakter auf und wachsen, dann leuchten sie golden auf, sobald sie bereit sind (statt einer Abklingzeitleiste)
 Stärkungszauber laufen aus
-ein Stärkungszauber, den du auf dich selbst wirkst (ein Siegel, Heiliger Schild, ein Ruf oder Schild), meldet sich mit deinen Abklingzeiten, wenn er ausläuft, und in Rot, sobald er weg ist, auch wenn er vorher verbraucht wird
+ein Stärkungszauber, den du auf dich selbst wirkst (ein Siegel, Heiliger Schild, ein Ruf oder Schild), erscheint bei deinen Abklingzeiten, wenn er ausläuft, und in Rot, sobald er weg ist, auch wenn er vorher verbraucht wird
 Volle Stapel
-wenn ein Stärkungszauber von dir, der sich stapelt, voll ist (Echo of Command beim Paladin bei drei, Waffe des Mahlstroms beim Schamanen bei fünf), meldet er sich golden ganz oben bei deinen Abklingzeit-Hinweisen und bleibt im Kampf dort, bis du ihn einsetzt
+wenn ein Stärkungszauber von dir, der sich stapelt, voll ist (Echo of Command beim Paladin bei drei, Waffe des Mahlstroms beim Schamanen bei fünf), erscheint er golden ganz oben bei deinen Abklingzeit-Hinweisen und bleibt im Kampf dort, bis du ihn einsetzt
 Stärkungszauber im Blick
-ein Stärkungszauber von dir, auf den es zu reagieren lohnt (Freizaubern beim Druiden), meldet sich golden ganz oben bei deinen Abklingzeit-Meldungen, solange er wirkt, und bleibt im Kampf dort, bis er verbraucht ist oder ausläuft. Jede Klasse beginnt mit einigen, und du kannst eigene hinzufügen
+ein Stärkungszauber von dir, auf den es zu reagieren lohnt (Freizaubern beim Druiden, Kampfeshitze beim Magier), erscheint golden ganz oben bei deinen Abklingzeit-Meldungen, solange er wirkt, und bleibt im Kampf dort, bis du ihn verbrauchst oder er ausläuft. Jede Klasse beginnt mit einigen, und du kannst eigene hinzufügen
 Große Momente
 ein Ausbruch wird groß und golden in der Bildschirmmitte angeheftet: kritische Treffer direkt nacheinander, jeder innerhalb einer Sekunde nach dem letzten (ein Doppelschlag, Richturteil und Heiliger Stoß zusammen), mit dem, was sie zusammen bewirkt haben (höchstens zweimal pro Kampf)
 Vibration: deine Schlüsselfähigkeiten
 die Schlüsselfähigkeiten jeder Klasse fühlen sich am Controller eigen an (ein Richturteil spritzt, ein Heiliger Stoß schnappt zu, Windzorn klopft dreimal)
 Eigenes Taschenfenster (experimentell)
-Eure Taschen in einem eigenen Fenster des HUD statt in denen des Spiels: alle Gegenstände zusammen, die leeren Plätze am Ende, Eure Taschen in einer eigenen Reihe und Schnellfilter oben (LB und RB). Auch die Bank, solange sie offen ist. Aus, so beginnt es: die Taschen und die Bank des Spiels, mit unserem Schnellsortieren (R3), schnellem Einlagern und Entnehmen und den Zusatzzeilen in Gegenstandstooltips
+Eure Taschen in unserem eigenen Fenster statt in den Taschen des Spiels: alle Gegenstände zusammen, die leeren Plätze am Ende, Eure Taschen in einer Reihe und Schnellfilter oben (LB und RB). Auch die Bank, solange sie offen ist. Standardmäßig aus: Ihr habt dann die Taschen und die Bank des Spiels, mit unserem Schnellsortieren (R3), schnellem Einlagern und Entnehmen und den Zusatzzeilen in Tooltips
 Markt-Reiter im Auktionshaus
 ein Markt-Reiter im Auktionshaus: was sich aus deinen Taschen dort zu verkaufen lohnt und warum, daneben ein Preisverlauf, und Einstellen mit einem Druck
 Der Mentor: ein Levelplan neben dem Berufsfenster
-solange das Fenster eines Berufs offen ist, sagt eine Tafel daneben, welche Rezepte du wie oft herstellen solltest, um das Maximum zu erreichen, und was das braucht, bis hinunter zu Erz und Kräutern; eine Schätzung nach den Farben der Rezepte
+solange das Fenster eines Berufs offen ist, listet eine Tafel daneben auf, welche Rezepte du wie oft herstellen solltest, um das Maximum zu erreichen, und was das braucht, bis hinunter zu Erz und Kräutern; eine Schätzung nach den Farben der Rezepte
 Berufsfenster: wie viele du mit deiner Bank herstellen könntest
-neben der Zahl des Spiels, wie oft du ein Rezept aus deinen Taschen herstellen kannst, zählt eine zweite Zahl in Blau auch die Reagenzien in deiner Bank mit. Sie erscheint nur, wenn das mehr ergibt
+neben der Zahl des Spiels, wie oft du ein Rezept aus deinen Taschen herstellen kannst, zählt eine zweite Zahl in Blau auch die Reagenzien in deiner Bank mit. Du siehst sie nur, wenn sie höher ist
 Farmliste neben der Questliste
 Dinge, die du sammeln willst, mit wie vielen du hast und wie viele du willst: deine Taschen und Bank und die deiner anderen Charaktere auf diesem Realm. Füge die Reagenzien eines Levelplans mit einer Taste hinzu, oder jeden Gegenstand
 Sets-Reiter beim Transmogrifizierer
-ein Sets-Reiter im Transmogrifikationsfenster: Ausrüstung aus deiner Sammlung mit gleichem Namen (Grüner Eisenhelm, Grüne Eisenstulpen...) und die Sets des Spiels, mit einem Druck auf dein Outfit gelegt, mit Rückgängig; nichts wird behalten oder bezahlt, bis du Anwenden drückst
+ein Sets-Reiter im Transmogrifikationsfenster: Ausrüstung aus deiner Sammlung mit gleichem Namen (Grüner Eisenhelm, Grüne Eisenstulpen...) und die Sets des Spiels. Lege ein Set mit einem Druck auf dein Outfit, mit Rückgängig; nichts wird gespeichert oder bezahlt, bis du Anwenden drückst
 Vorlage gesammelt, in Gegenstands-Tooltips
 unter dem Tooltip von Ausrüstung und Kosmetik: ob ihr Aussehen schon in deiner Sammlung ist oder nur über einen anderen Gegenstand, der gleich aussieht, damit du erkennst, was neu für dich ist
 Questkompass
-ein Kompass oben am Bildschirm: wohin du blickst und wo deine Quests liegen, jede mit ihrer Entfernung. Die Quest, auf die das Spiel dich hinweist, hebt sich ab
+ein Kompass oben am Bildschirm: wohin du blickst und wo deine Quests liegen, jede mit ihrer Entfernung. Die Quest, auf die das Spiel dich hinweist, ist hervorgehoben
 Angeln mit einer Taste
-mit einer Angel in der Hand: deine Interaktionstaste zum Auswerfen, wann immer es nichts zum Interagieren gibt, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt; der Fang wird für dich genommen. B steckt die Angel weg und gibt dir deine Waffen zurück
+mit einer Angel in der Hand drückst du deine Interaktionstaste zum Auswerfen, wenn es nichts zum Interagieren gibt, und noch einmal zum Anschlagen, wenn der Schwimmer zuckt. Der Fang landet in deinen Taschen. Drücke B, um die Angel wegzustecken und deine Waffen zurückzunehmen
 Fänge im Feldführer festhalten
 jeder Fang wird auf die Seite Fische des Feldführers geschrieben: wie viele von jeder Art, wo du sie zuerst gefangen hast, und ein zum Spaß erfundenes Gewicht mit deinem besten von jeder Art (/cchud journal öffnet sie dort)
 Feldführer
-ein Tagebuch von allem, was Ihr beim Spielen lernt: die Kreaturen, die Ihr bekämpft (je mehr Ihr besiegt, desto mehr erfahrt Ihr über ihre Art), die Orte, die Ihr bereist, jeder Fisch, jedes Kraut, Erz, Leder und Stoff und jeder andere Gegenstand, den Ihr erbeutet oder tragt, mit dem Ort, an dem Ihr ihn bekommen habt, wofür er gebraucht wird, wer ihn verkauft und was er einbringt. Von all Euren Charakteren geteilt. Seine Seite Geld wählt aus, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, was Ihr mit Euren Fertigkeiten sammeln und was Ihr mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet ihn)
+ein Tagebuch von allem, was Ihr beim Spielen lernt: die Kreaturen, die Ihr bekämpft (je mehr Ihr besiegt, desto mehr erfahrt Ihr über ihre Art), die Orte, die Ihr bereist, jeder Fisch, jedes Kraut, Erz, Leder und Stoff und jeder andere Gegenstand, den Ihr erbeutet oder tragt, mit dem Ort, an dem Ihr ihn bekommen habt, wofür er gebraucht wird, wer ihn verkauft und was er einbringt. Von all Euren Charakteren geteilt. Die Seite Geld listet auf, was Eure Zeit wert ist: was Ihr von Eurem Besitz verkaufen, was Ihr mit Euren Fertigkeiten sammeln und was Ihr mit Euren Rezepten herstellen solltet, jeweils mit Begründung (/cchud guide öffnet ihn)
 Angelanzeige
 mit einer Angelrute in den Händen: die Fische des Gewässers, an dem du stehst (die hier noch nicht gefangenen bleiben verborgen), deine Angelfertigkeit und was dein Köder dazugibt, wie viele du gefangen hast und wie viele entkommen sind, wie lange dein Köder hält, und deine letzten Fänge
 Erzählung: Figuren in den Fenstern
-jedes Fenster, das das HUD verbessert, hat jemanden, der dir hilft, mit Porträt und einem kurzen Satz dazu, was vor dir liegt und warum: du selbst über deinen Taschen und am Wasser, der Händler, der Bankier, der Postmeister, der Flugmeister, der Makler im Auktionshaus und der Mentor bei deinem Beruf; aus: die Fenster sind schlicht und still
+jedes Fenster, das das HUD erweitert, hat eine Figur, die dir hilft, mit Porträt und einem kurzen Satz dazu, was vor dir liegt und warum: du selbst über deinen Taschen und am Wasser, der Händler, der Bankier, der Postmeister, der Flugmeister, der Makler im Auktionshaus und der Mentor bei deinem Beruf. Aus: die Fenster haben keine Figuren
 Geschichten, an die sich dein Charakter erinnert
-dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, fällt ihm eine Geschichte ein, die man ihm erzählt hat; sie zieht über den Bildschirm und lässt eine Frage zurück. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Ein Kampf räumt eine Geschichte weg, danach geht sie weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein. Halte das Steuerkreuz nach rechts gedrückt, um eine zu überspringen
+dein Charakter ist ein gewöhnlicher Abenteurer seines Volkes und hat so manches gehört: auf einem Flug, am Lagerfeuer, bei einem langen Ritt oder während die Angel ausliegt, erscheint eine Geschichte, die man ihm erzählt hat, auf dem Bildschirm und endet mit einer Frage. Außerdem sagt er viel mehr laut und macht sich über jeden Ort Gedanken, wie jemand aus seinem Volk ihn sehen würde. Nichts wiederholt sich, bevor alles andere erzählt wurde. Eine Geschichte pausiert während eines Kampfes und geht danach weiter; /cchud story hält sie an oder erzählt sofort eine, /cchud storylater verschiebt Geschichten um eine halbe Stunde. Vorerst nur auf Englisch geschrieben. Dafür muss die Erzählung eingeschaltet sein. Halte das Steuerkreuz nach rechts gedrückt, um eine zu überspringen
 Lesezeit
-wie lange das, was deine Figur sagt und denkt und die Geschichten auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, die unerwartet erscheint. Mehr, wenn Zeilen verschwinden, bevor du sie gelesen hast, weniger, wenn du schnell liest
+wie lange das, was deine Figur sagt und denkt und die Geschichten auf dem Bildschirm bleiben, in Prozent: 100 ist ein gemächliches Tempo, mit ein paar Sekunden mehr für eine Zeile, mit der du nicht gerechnet hast. Erhöhe den Wert, wenn Zeilen verblassen, bevor du fertig gelesen hast, senke ihn, wenn du schnell liest
 Bildschirm für Geschichten freiräumen
-während eine Geschichte erzählt wird, außerhalb eines Kampfes, blenden die Questliste, die Rahmen deiner Gruppe und dein eigener aus, damit die Geschichte die ganze Breite des Bildschirms hat. Alles kehrt sofort zurück, wenn die Geschichte endet oder ein Kampf beginnt. Dein Ziel, ein Zauber und die Leisten bleiben
+während außerhalb eines Kampfes eine Geschichte erzählt wird, blenden die Questliste, die Rahmen deiner Gruppe und dein eigener aus, damit die Geschichte die ganze Breite des Bildschirms hat. Alles kehrt zurück, wenn die Geschichte endet oder ein Kampf beginnt. Dein Ziel, Zauberleisten und Aktionsleisten bleiben
 Unterwegs aufgeschnappt
 auf einem Zeppelin, einem Schiff oder in der Tiefenbahn, oder beim Warten am Anleger oder Turm, hörst du ab und zu andere Reisende deiner Seite reden: ein paar Zeilen zwischen Fremden, höchstens einmal pro Fahrt. Früher, wenn Spieler deiner Seite in der Nähe sind. Vorerst nur auf Englisch geschrieben; die Geschichten müssen eingeschaltet sein
 Lagerfeuerszene
-sitz ein paar Sekunden still in einem Lager, und der Bildschirm wird für eine Minute zum Film: Die Kamera umkreist dich, deine großen Momente seit dem letzten Lager werden erzählt (Bosse, Stufen, Berufe, neue Reittiere), und zum Schluss die Stärkungen des Lagers, nach Klasse. Jede Bewegung oder Taste beendet ihn
+sitz ein paar Sekunden still in einem Lager, und der Bildschirm wird für eine Minute zum Film: Die Kamera umkreist dich, deine großen Momente seit dem letzten Lager werden erzählt (Bosse, Stufen, Berufe, neue Reittiere), und zum Schluss kommen die Stärkungen des Lagers für deine Klasse. Beweg dich oder drücke eine beliebige Taste, um ihn zu beenden
 Flüge: Zeit und Countdown
 auf einem Flug werden Ziel und Dauer im Chat genannt, und ein Balken oben am Bildschirm zählt bis zur Landung herunter; die Zeit jeder Strecke wird aus deinen Flügen gelernt
 Filmische Flüge
-auf einem Flug mit dem Flugmeister wird der Bildschirm zum Film: schwarze Balken, das HUD tritt zurück, die Kamera zieht weit auf und schwenkt langsam um dich und dein Reittier, die Flugleiste im oberen Balken. Das Flugspiel, ein Fenster oder eine Taste unterbrechen ihn, und er endet sanft, wenn du zur Landung ansetzt
+auf einem Flug mit dem Flugmeister wird der Bildschirm zum Film: schwarze Balken, das HUD tritt zurück, die Kamera zieht weit auf und schwenkt langsam um dich und dein Reittier, die Flugleiste im oberen Balken. Wenn du das Flugspiel oder ein Fenster öffnest oder eine Taste drückst, endet er, und er endet auch, wenn du zur Landung ansetzt
 Flüge: ein Spiel für unterwegs
-auf einem Flug wird unter der Flugleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, bis du sie drückst): Lass dein Reittier über die Baumkronen und an den Zeppelinen vorbei flattern und fang die entgegenkommenden Reiter mit dem Netz, damit sie für Fluggold zu Boden gehen. Dieselbe Taste noch einmal ist große Höhe: Das Spiel wird weggelegt und die Tasten gehören wieder dem Spiel. Nie im Kampf, weg bei der Landung
+auf einem Flug wird unter der Flugleiste ein kleines Spiel angeboten; drücke eine Taste, um es zu starten (nur diese Taste ist belegt, bis du sie drückst): Lass dein Reittier über die Baumkronen und an den Zeppelinen vorbei flattern und fang die entgegenkommenden Reiter mit dem Netz, damit sie für Fluggold zu Boden gehen. Drücke dieselbe Taste noch einmal, um auf große Höhe zu steigen; damit legst du das Spiel weg und bekommst deine Tasten zurück. Nie im Kampf; es endet bei der Landung
 Flugspiel: leicht
 die Verbesserungen, die du im Flugspiel kaufst, bleiben dir von Flug zu Flug erhalten und werden mit allem Fluggold bezahlt, das du je verdient hast, aber kein Durchgang kommt auf die Bestenliste. Aus: Jeder Durchgang beginnt ohne Verbesserungen, sie werden mit dem Gold dieses Durchgangs gekauft, und jeder Durchgang kommt auf die Bestenliste, nach geschafften Runden gereiht
 Größe des Flugspiels
 wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 ist doppelt so groß wie früher)
 Flugspiel: Klänge
-die eigenen Klänge des Spiels im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
+Klänge aus dem Spiel im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen in deiner Lautstärke für Soundeffekte
 Kartenspiele
-Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Tisch einer Gruppe mischen versiegelte Zahlen die Karten, und jedes HUD prüft sie am Ende des Spiels
+Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels
 Kartenspiele: Klänge
-Die eigenen Geräusche des Spiels an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Tisch einer Gruppe dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen als Soundeffekte, in der Lautstärke, die das Spiel dafür hat
+Geräusche aus dem Spiel an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Gruppentisch dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen in deiner Lautstärke für Soundeffekte
 Dungeonkarten
-der Pfad oben auf der Weltkarte bekommt einen Schritt mehr, Dungeons: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen mit ihren, und jeder zeigt seine Karte. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen die Karte des Dungeons, auf der Ebene, auf der du dort zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com), die klassischen sind die Karten des Spiels selbst
+fügt dem Pfad oben auf der Weltkarte einen Schritt Dungeons hinzu: auf einer Zone listet er deren Dungeons, auf einem Kontinent dessen Zonen und ihre Dungeons; wähle einen, um seine Karte zu sehen. In einem Dungeon, für den das Spiel keine Karte hat, zeigt die Weltkarte beim Öffnen unsere Karte davon, auf der Ebene, auf der du zuletzt warst. Die neuen Dungeons von WoW: Forever hat Santiago Reyes gezeichnet (sreyesmaps.com); die klassischen sind die Karten des Spiels
 Dungeoneingänge
-ein Symbol auf der Zonenkarte am Eingang jedes Dungeons; ein Klick darauf zeigt die Karte des Dungeons. Ein Eingang ist bekannt, sobald du dort selbst hineingegangen bist (mit einem deiner Charaktere) oder wenn das Spiel selbst sagt, wo er ist
+ein Symbol auf der Zonenkarte an jedem Dungeoneingang; klicke darauf, um die Karte des Dungeons zu sehen. Ein Eingang wird markiert, sobald du dort selbst hineingegangen bist (mit einem deiner Charaktere) oder wenn das Spiel seine Lage angibt
 Questgespräch (experimentell)
-ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Worte, die nicht auf den Bildschirm passen, scrollen mit dem rechten Stick oder dem Mausrad. Das Fenster des Spiels arbeitet unsichtbar darunter weiter, so dass der Controller dort tut, was er immer tut. Ist Spoken installiert, führt seine Stimme die Worte, und du kannst antworten, während sie spricht; halte rechts auf dem Steuerkreuz, um sie zu überspringen. Stelle Spoken auf Voice only, damit seine eigenen Worte vom Bildschirm bleiben
+ein Gespräch mit einem NSC wird zu einer Szene: du und deine Gruppe links, der NSC rechts, und zwischen euch alle seine Worte auf einmal, was die Quest verlangt, ihre Belohnungen und deine Antworten, die gewählte hervorgehoben. Scrolle langen Text mit dem rechten Stick oder dem Mausrad. Das Questfenster des Spiels funktioniert verborgen darunter weiter, so dass der Controller dort wie immer funktioniert. Ist Spoken installiert, kommt die Stimme vor dem Text, und du kannst antworten, während sie spricht; halte rechts auf dem Steuerkreuz, um sie zu überspringen. Stelle Spoken auf Voice only, um den eigenen Text von Spoken auszublenden
 Die des Spiels
 Schriftarten lassen sich nur wählen, wo die Sprache des Spiels in lateinischen Buchstaben geschrieben wird.
 Schriftart: %s
-eine Schriftart für das HUD und die eigenen Texte des Spiels (Fenster, Tooltips, Chat, Tasten); alles behält seine Größe
+eine Schriftart für das HUD und die Texte des Spiels (Fenster, Tooltips, Chat, Tasten); alles behält seine Größe
 %s und %d weitere
 Fraktionsfarben
 Freund oder Feind
@@ -105,23 +105,23 @@ Spieler
 Freundliche NPCs nach Ruf
 Name und Leiste eines freundlichen NPCs zeigen deinen Ruf bei seiner Fraktion: gelb neutral, grün freundlich, dann meergrün, türkis und blau für wohlwollend, respektvoll und ehrfürchtig
 Die andere Fraktion, deutlich
-ein Spieler der anderen Fraktion trägt das Fraktionswappen vor dem Namen und einen Rahmen um die Gesundheitsleiste, Allianz-blau oder Horde-rot, auf Namensplaketten und im Zielrahmen
+ein Spieler der anderen Fraktion hat das Fraktionswappen vor dem Namen und einen Rahmen um die Gesundheitsleiste, Allianz-blau oder Horde-rot, auf Namensplaketten und im Zielrahmen
 Spielernamen in ihrer Klassenfarbe
-der Name eines Spielers in seiner Klassenfarbe auf Namensplaketten und im Zielrahmen, auch auf Schlachtfeldern, wo das Spiel die Klasse für sich behält (das Spiel färbt ihn für uns)
+der Name eines Spielers in seiner Klassenfarbe auf Namensplaketten und im Zielrahmen, auch auf Schlachtfeldern, wo die Klasse vor Addons verborgen ist (das Spiel färbt den Namen selbst)
 Die andere Fraktion: Farben
-die Farbe des Rahmens und der Hervorhebung auf den Leisten der anderen Fraktion: die eigene der Fraktion (Allianz blau, Horde rot) oder das Rot eines Feindes, gleich welcher Fraktion
+die Farbe des Rahmens und der Hervorhebung auf den Leisten der anderen Fraktion: die Fraktionsfarbe (Allianz blau, Horde rot) oder Feindesrot für beide Fraktionen
 Hinrichtungsbereich auf feindlichen Leisten
-ein Feind, der tief genug für deine Hinrichtung ist (der Gesundheitsanteil, den der Zauber selbst nennt: Hammer des Zorns, Hinrichten, Tödlicher Schuss), oder bei einem Viertel seiner Gesundheit für eine Klasse ohne eine: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten
+ein Feind, der tief genug für deine Hinrichtung ist (der Gesundheitsanteil aus dem Text des Zaubers: Hammer des Zorns, Hinrichten, Tödlicher Schuss), oder bei einem Viertel seiner Gesundheit für eine Klasse ohne eine: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten
 Letzte Phase auf deinem Ziel
-für eine Klasse mit Hinrichtung, sobald dein Ziel tief genug dafür ist: eine heiße, zitternde Kante, wo seine Gesundheit endet, und der Rest pocht wie ein rasendes Herz, schneller, je weniger übrig ist. Es endet in dem Moment, in dem das Ziel aus der Reichweite geheilt wird, stirbt oder wechselt. Dezente Effekte und „Animationen reduzieren“ halten es still
+für eine Klasse mit Hinrichtung, sobald dein Ziel tief genug dafür ist: eine heiße, zitternde Kante, wo seine Gesundheit endet, und der Rest pocht wie ein rasendes Herz, schneller, je weniger übrig ist. Es endet in dem Moment, in dem das Ziel aus der Reichweite geheilt wird, stirbt oder wechselt. Mit Dezente Effekte oder „Animationen reduzieren“ bleibt es still
 Schilde auf Gesundheitsleisten
 wie viel ein Schild auf einer Einheit noch abfängt, als silberblaues Band vom fernen Ende ihrer Gesundheitsleiste: auf deinen Rahmen, dem deines Ziels, deiner Gruppe und auf Namensplaketten
 Namen eingehender Heiler
-wer eine Einheit sonst noch heilt, mit Namen auf ihrer Gesundheitsleiste, solange die Heilung unterwegs ist: auf deinen Rahmen, dem deines Ziels, in Gruppe und Schlachtzug; wo das Spiel das für sich behält, erscheint kein Name
+wer eine Einheit sonst noch heilt, mit Namen auf ihrer Gesundheitsleiste, solange die Heilung unterwegs ist: auf deinen Rahmen, dem deines Ziels, in Gruppe und Schlachtzug; wo das Spiel den Heiler verbirgt, erscheint kein Name
 Zufriedenheit des Begleiters
 neben der Begleiterleiste ein schmales Band in der Farbe der Laune deines Begleiters: grün glücklich, gelb zufrieden, rot unglücklich, mit Futter daneben, wenn er gefüttert werden muss. Nichts bei einem Begleiter ohne Laune
 Vertikale Balken folgen der Kamera
-die vertikalen Balken behalten ihren Platz neben deinem Charakter, während die Kamera ein- und auszoomt (platziere sie im Bearbeitungsmodus in einem Abstand, der dir gefällt)
+die vertikalen Balken bleiben neben deinem Charakter, während die Kamera ein- und auszoomt (platziere sie im Bearbeitungsmodus in einem Abstand, der dir gefällt)
 Nachnamen
 der volle Name eines Spielers auf den Einheitenfenstern und Namensplaketten, mit Nachnamen: Faith Ashborne
 Gesundheit auf der Zielleiste
@@ -151,11 +151,11 @@ Platte
 %s: keine deiner Spezialisierungen nutzt das
 %d Gegenstände eingezahlt
 %d Gegenstände aus der Bank genommen
-%d Gegenstände blieben, wo sie waren: Das Spiel wollte sie nicht bewegen.
+%d Gegenstände konnten nicht bewegt werden.
 %d Gegenstände für %s verkauft (/cchud sold listet sie auf)
 Nichts zu verkaufen.
 Öffne zuerst die Bank.
-Nichts zu holen: Die Bank hat nichts von dem, was du trägst.
+Nichts zu holen. Nichts von dem, was du trägst, liegt in der Bank.
 Materialien
 Eure Taschen sind voll.
 Keine Materialien in Euren Taschen zum Einlagern.
@@ -168,12 +168,12 @@ Schließen
 Schnell entnehmen
 nimmt aus der Bank, wovon du schon etwas trägst (Materialien, Tränke, Essen), um deine Taschen aufzufüllen
 Schnell einlagern
-legt in die Bank, wovon sie schon etwas hat, und was du für sie markiert hast
-Handwerksmaterialien in die Bank oder heraus: alle auf einmal oder eine Art nach der anderen (Metall und Stein, Stoff, Kräuter...). Mit Controller: hoch und runter wählen, A nimmt es, B schließt; R3 abseits eines Gegenstands halten öffnet dies auch
+legt Gegenstände in die Bank, von denen du dort schon welche hast, und die Gegenstände, die du für die Bank markiert hast
+Handwerksmaterialien in die Bank oder heraus: alle auf einmal oder eine Art nach der anderen (Metall und Stein, Stoff, Kräuter...). Mit Controller: hoch und runter zum Wählen, A zum Nehmen, B zum Schließen; halte R3 abseits eines Gegenstands, um dies ebenfalls zu öffnen
 Öffne zuerst einen Händler.
 Schlau verkaufen
-verkauft, wofür ein Händler am meisten zahlt: Plunder und was im Auktionshaus nicht mehr bringt (erst aufgelistet und bestätigt); was im Auktionshaus mehr wert ist oder deine Berufe noch brauchen, bleibt
-Nichts einzulagern: deine Bank hat nichts von dem, was du trägst, und nichts ist für sie markiert.
+verkauft, wofür ein Händler am meisten zahlt: Plunder und Gegenstände, die im Auktionshaus nicht mehr bringen würden (erst aufgelistet, damit du bestätigst). Gegenstände, die im Auktionshaus mehr wert sind oder für deine Berufe noch gebraucht werden, werden behalten
+Nichts einzulagern. Nichts von dem, was du trägst, liegt in deiner Bank, und nichts ist für sie markiert.
 Nichts ist für die Bank markiert. Zeige auf einen Gegenstand und nutze Gegenstand markieren.
 %d Gegenstände, %s
 ...und %d weitere
@@ -202,20 +202,20 @@ Schnelles Verschieben funktioniert bei einem Händler (verkaufen), einem Bankier
 Zeige zuerst auf einen Gegenstand.
 Schnelles Verschieben: Gegenstand, auf den du zeigst, verkaufen, einzahlen, handeln oder verschicken
 Gegenstand markieren: Plunder / behalten / Bank / keine Markierung
-Einlagern: in die Bank, was sie schon hat, und was du für sie markiert hast
+Einlagern: bringt Gegenstände in die Bank, von denen du dort schon welche hast, und die für die Bank markierten
 Abheben: aus der Bank nehmen, wovon du schon etwas trägst
 Schlau verkaufen: wofür ein Händler am meisten zahlt, erst aufgelistet und bestätigt
 In dieser Sitzung wurde noch nichts verkauft.
-Über den Rückkauf-Reiter eines Händlers kannst du sie bis zum Ausloggen zurückkaufen.
+Kaufe sie bis zum Ausloggen über den Rückkauf-Reiter eines Händlers zurück.
 Für %s aus der Gildenbank repariert
 Nicht genug Gold, um alles zu reparieren (%s).
 Für %s repariert
 Verbesserungen: für welche Spezialisierungen
 für welche deiner Spezialisierungen eine Verbesserung zählt, in Tooltips, auf dem Markt und bei dem, was nie verkauft wird: die Talente, die du gerade aktiv hast, beide Talentgruppen oder jeder Talentbaum deiner Klasse
-Einlagern räumt auch weg, was die Bank schon hat
-Einlagern bringt jeden Gegenstand, von dem deine Bank schon welche hat (Materialien, Tränke...), zusätzlich zu den für die Bank markierten; nie graue Gegenstände, Werkzeuge oder als Schrott oder behalten markierte
+Einlagern bringt auch Gegenstände in die Bank, von denen du dort schon welche hast
+Einlagern bringt auch jeden Gegenstand, von dem du schon welche in der Bank hast (Materialien, Tränke...), zusätzlich zu den für die Bank markierten; nie graue Gegenstände, Werkzeuge oder als Schrott oder behalten markierte
 Bei Händlern reparieren
-repariert alles, sobald sich ein Händler mit Reparaturservice öffnet
+repariert alles, wenn du einen Händler mit Reparaturservice öffnest
 Aus der Gildenbank reparieren
 bezahlt Reparaturen aus der Gildenbank, wenn deine Gilde es erlaubt, sonst mit deinem eigenen Gold
 listet auf, was in dieser Sitzung für dich verkauft wurde, um etwas zurückzukaufen
@@ -245,7 +245,7 @@ Alles aus dem Briefkasten nehmen (erneut drücken zum Anhalten)
 Alles aus dem Briefkasten nehmen
 ein Knopf neben Alle öffnen am Briefkasten: nimmt Geld und Gegenstände aus jedem Brief, Auktionsverkäufe eingeschlossen, auf jeder Seite; Briefe mit Nachnahme bleiben unberührt
 Post: Betreff aus den Anhängen
-Gegenstände an einen Brief anhängen füllt seinen Betreff mit dem, was sie sind (Leinenstoff x20, oder der erste und wie viele mehr); einen selbst getippten Betreff lässt es in Ruhe
+wenn du Gegenstände an einen Brief anhängst, wird sein Betreff mit dem gefüllt, was sie sind (Leinenstoff x20, oder der erste und wie viele mehr); einen selbst getippten Betreff lässt es in Ruhe
 nimmt Geld und Gegenstände aus jedem Brief im offenen Briefkasten (erneut zum Anhalten)
 Tasche
 Bank
@@ -263,14 +263,14 @@ Taschen sortiert. 1 Tasche ignoriert.
 Taschen sortiert. %d Taschen ignoriert.
 Taschen sortieren (und die Bank, solange sie offen ist)
 Gold auf diesem Account: %s
-Halte R3 auf einem Gegenstand gedrückt, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören: Die Taschen des Spiels haben dafür keine Taste.
+Halte R3 auf einem Gegenstand gedrückt, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören. Die Taschen des Spiels haben dafür keine Tasten.
 Alle Eure Charaktere: %s
 Gegenstandsanzahl in Tooltips
-der Tooltip eines Gegenstands zeigt, wie viele du in Taschen und Bank hast und wie viele deine anderen Charaktere besitzen
+im Tooltip eines Gegenstands, wie viele du in Taschen und Bank hast und wie viele deine anderen Charaktere haben
 R3 sortiert, solange deine Taschen offen sind
-solange deine Taschen oder die Bank offen sind, sortiert der rechte Stick-Knopf sie (sonst erfüllt er seine übliche Aufgabe)
+solange deine Taschen oder die Bank offen sind, drücke den rechten Stick-Knopf, um sie zu sortieren (sonst funktioniert er wie gewohnt)
 R3 verschiebt den Gegenstand, auf den du zeigst (Bank, Händler, Handel, Briefkasten)
-solange eines davon offen ist, verschiebt der rechte Stick-Knopf den Gegenstand, auf den du zeigst: in die Bank oder heraus, verkauft, in den Handel oder in den Brief. Zeigst du auf nichts, sortiert er
+solange eines davon offen ist, drücke den rechten Stick-Knopf, um den Gegenstand zu verschieben, auf den du zeigst: in die Bank oder heraus, zum Händler, in den Handel oder in den Brief. Ist nichts unter dem Zeiger, sortiert er deine Taschen
 sortiert deine Taschen und die Bank, solange sie offen ist
 listet das Gold jedes deiner Charaktere und die Summe auf
 abgebaut
@@ -372,16 +372,16 @@ das Beste seiner Art, das Ihr habt
 einer deiner Charaktere nutzt es: %s
 Sammler suchen so etwas im Auktionshaus
 Handwerker kaufen so etwas im Auktionshaus
-behalten: nichts spricht für Plunder
+behalten: nicht als Plunder markiert oder bekannt
 könnte %s im Auktionshaus bringen
 Im Auktionshaus verkaufen
 noch kein Preis gelesen
 An einen Händler verkaufen
 ein Sammlerstück: behalte es, wenn du es willst
-nichts deutet darauf hin, dass du es brauchst
+kein bekannter Bedarf dafür
 noch kein Auktionspreis: verlangt, was die Materialien kosten, plus den Anteil des Auktionshauses
 noch kein Auktionspreis: verlangt, was die entzauberten Materialien einbringen
-nur deine sind eingestellt: so viel wie deine, nie darunter
+nur deine sind eingestellt: zum gleichen Preis wie deine, nie darunter
 5% unter dem niedrigsten Preis, für einen schnellen Verkauf
 der Markt ist heute ungewöhnlich niedrig: nahe am üblichen Preis angesetzt, um auf Käufer zu warten
 knapp unter dem niedrigsten Preis: wenige im Angebot, sollte sich verkaufen
@@ -399,11 +399,11 @@ was ein Gegenstand beim Händler einbringt, einzeln und für einen vollen Stapel
 Auktionspreise in Tooltips
 das niedrigste Sofortkaufangebot, das du für einen Gegenstand im Auktionshaus gesehen hast, und wie lange das her ist
 Auktionshaus beim Besuch lesen
-der erste Besuch nach einer Weile liest alle Preise auf einmal (das Spiel erlaubt es alle 15 Minuten); /cchud scan fragt danach
+der erste Besuch nach einer Weile liest alle Preise auf einmal (einmal alle 15 Minuten erlaubt); /cchud scan startet das Einlesen
 Beste Verwendung eines Gegenstands
-der Tooltip eines Gegenstands sagt, was du damit tun sollst: im Auktionshaus verkaufen (und wie viel mehr das bringt), an einen Händler verkaufen, behalten oder für eine Quest behalten
+im Tooltip eines Gegenstands, was du damit tun sollst: im Auktionshaus verkaufen (und wie viel mehr das bringt), an einen Händler verkaufen, behalten oder für eine Quest behalten
 Gegenstandsrat: im Zweifel
-Behalten: nur graue Gegenstände und was du als Plunder markierst, wird zum Verkauf geraten; alles andere wird behalten, mit seinen Preisen. Verkaufen: was nichts zum Behalten gibt, geht ins Auktionshaus, wo es sich lohnt, sonst zu einem Händler
+Behalten: nur graue Gegenstände und Gegenstände, die du als Plunder markierst, werden zum Verkauf geraten; alles andere wird behalten, mit seinen Preisen. Verkaufen: Gegenstände ohne Grund zum Behalten gehen ins Auktionshaus, wo es sich lohnt, sonst zu einem Händler
 Herstellungskosten in Tooltips
 für etwas, das deine Charaktere herstellen: was die Materialien kosten und was es im Auktionshaus nach ihnen und dem Anteil des Hauses einbringt
 Schnellverkäufe im Auktionshaus
@@ -420,7 +420,7 @@ Angeln
 %s pro Stück
 Stellt her: %s
 Behalten, was deine Berufe noch brauchen
-Ein Gegenstand, für den ein Rezept eines deiner Charaktere noch einen Fertigkeitspunkt gibt (orange und gelbe Rezepte, wie das Spiel sie im Berufsfenster zeigt), den die nächsten Schritte des Berufs brauchen (die Rezepte der Levelguides und die, die ein anderer Charakter von dir kennt, bis zu 75 Punkte voraus) oder aus dem sich etwas herstellen lässt, das im Auktionshaus mehr bringt als er selbst, wird behalten statt verkauft, und sein Tooltip sagt warum. Eine Zutat für Kochen oder Erste Hilfe wird auch für ein noch nicht gelerntes Rezept behalten, mit der Angabe, wo man es lernt, ebenso dieses Rezept und die Fertigkeitsbücher. Rezepte werden gelesen, während ein Berufsfenster offen ist
+Ein Gegenstand wird behalten, nie verkauft, wenn ein Rezept eines deiner Charaktere noch einen Fertigkeitspunkt dafür gibt (orange und gelbe Rezepte, wie das Berufsfenster sie färbt), wenn die nächsten Schritte des Berufs ihn brauchen (die Rezepte der Levelguides und die, die ein anderer Charakter von dir kennt, bis zu 75 Punkte voraus) oder wenn sich daraus etwas herstellen lässt, das im Auktionshaus mehr bringt als er selbst; sein Tooltip nennt den Grund. Eine Zutat für Kochen oder Erste Hilfe wird auch für ein noch nicht gelerntes Rezept behalten, mit der Angabe, wo man es lernt, ebenso dieses Rezept und die Fertigkeitsbücher. Öffne das Fenster jedes Berufs einmal, damit seine Rezepte gelesen werden
 %s, unterwegs auf der Straße in %s
 %s in %s
 Jeder Lehrer für %s bringt es bei
@@ -465,7 +465,7 @@ Deine Regel
 Gegenstandsdetails: alles über den Gegenstand, auf den du zeigst
 zeigt alles über den Gegenstand, auf den du zeigst (oder den angegebenen): Preise, wer ihn besitzt, deine Markierung
 Dieser Gegenstand hat sich geändert: Zeige erneut darauf.
-Das Spiel hat %s behalten: zerstöre es in seinen eigenen Taschen.
+%s konnte nicht zerstört werden. Zerstöre es in den Taschen des Spiels.
 %s zerstört.
 Zerstören
 Dieser Gegenstand startet eine Quest.
@@ -489,8 +489,8 @@ Mehr
 Nicht im Kampf.
 Gegenstandsaktionen: den Gegenstand unter dem Zeiger anprobieren, markieren, Details ansehen oder zerstören
 R3 auf einem Gegenstand halten für seine Aktionen
-Während deine Taschen oder die Bank offen sind, fragt das Halten der rechten Sticktaste auf einem Gegenstand, was damit geschehen soll: anprobieren, markieren, Details ansehen oder zerstören. Ein kurzer Druck sortiert oder verschiebt weiterhin, und die Taschen und das Gegenstandsmenü des Spiels bleiben, wie sie sind
-fragt, was mit dem Gegenstand unter dem Zeiger geschehen soll: anprobieren, markieren, Details, zerstören
+Während deine Taschen oder die Bank offen sind, halte die rechte Sticktaste auf einem Gegenstand für seine Aktionen: anprobieren, markieren, Details ansehen oder zerstören. Ein kurzer Druck sortiert oder verschiebt weiterhin, und die Taschen und das Gegenstandsmenü des Spiels bleiben unverändert
+öffnet die Aktionen für den Gegenstand unter dem Zeiger: anprobieren, markieren, Details, zerstören
 keine Regel
 %s: Favorit, behalten und auf seinem Platz mit Stern
 %s: behalten, nie verkauft
@@ -498,17 +498,17 @@ keine Regel
 %s: Bank, wird auf Wunsch eingezahlt (nie verkauft)
 %s: keine Markierung
 Art-Markierungen auf deinen Taschenplätzen
-eine kleine Ecke an jedem Gegenstand in den Taschen und der Bank des Spiels, gefärbt nach seiner Art: Ausrüstung blau, Verbrauchbares grün, Handwerkswaren bernsteinfarben, Questgegenstände gold, Plunder grau. Ein Favorit bekommt einen goldenen Stern, und ein Gegenstand, den du auf Immer Plunder gesetzt hast, eine Münze, damit du auf einen Blick siehst, was bleibt und was geht
+eine kleine Ecke an jedem Gegenstand in den Taschen und der Bank des Spiels, gefärbt nach seiner Art: Ausrüstung blau, Verbrauchbares grün, Handwerkswaren bernsteinfarben, Questgegenstände gold, Plunder grau. Deine Favoriten bekommen einen goldenen Stern und Gegenstände, die du auf Immer Plunder gesetzt hast, eine Münze, damit du auf einen Blick siehst, was du behältst und was du verkaufst
 Verbesserungspfeile auf deinen Taschenplätzen
 ein kleiner grüner Pfeil auf Ausrüstung in deinen Taschen, die deutlich besser ist als das, was du in diesem Platz trägst, für die Spezialisierung, die du gerade nutzt. Nur Ausrüstung, die du jetzt anlegen kannst, in der Rüstungsart deiner Stufe; Ringe, Schmuckstücke und Einhandwaffen werden mit dem schwächeren deiner beiden verglichen
-Das Spiel hat deine Seelensplitter behalten: zerstöre sie in seinen eigenen Taschen.
-Das Spiel zerstört einen Seelensplitter nur auf deinen eigenen Tastendruck: lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
+Deine Seelensplitter konnten nicht zerstört werden. Zerstöre sie in den Taschen des Spiels.
+Ein Seelensplitter kann nur mit einem Tastendruck zerstört werden. Lege in den Tastaturbelegungen des Spiels eine Taste für Überzählige Seelensplitter zerstören fest.
 Überzählige Seelensplitter zerstört: %d
-Überzählige Seelensplitter werden behalten: /cchud shards on zerstört sie.
+Überzählige Seelensplitter werden behalten. Gib /cchud shards on ein, um sie zu zerstören.
 Kein Seelensplitter ist überzählig.
 Überzählige Seelensplitter zerstören
 Überzählige Seelensplitter zerstören (Hexenmeister)
-Seelensplitter über der Zahl unten werden zerstört, und einer, sobald deine Seelentasche voll ist, damit der nächste Platz hat. Die in deinen anderen Taschen zuerst. Nie im Kampf. Ein zerstörter Splitter kommt nicht zurück
+Seelensplitter über der Zahl unten werden zerstört, und einer, sobald deine Seelentasche voll ist, damit der nächste Platz hat. Die in deinen anderen Taschen zuerst. Nie im Kampf. Ein zerstörter Splitter lässt sich nicht zurückholen
 Seelensplitter, die du behältst
 mit mehr Seelensplittern als diesen in deinen Taschen werden die überzähligen zerstört
 Voll
@@ -518,29 +518,29 @@ Keine
 Treffer- und Zaubereffekte
 Voll: Effekte kommen von den Rändern einer Leiste und treffen an ihren acht Trefferstellen, Wunden öffnen sich unter der Hälfte und unter einem Viertel der Gesundheit eines Gegners, Geschosse laden sich auf und feuern, und die wichtigsten Fähigkeiten haben jeweils ihr eigenes Aussehen. Dezent: dasselbe an festen Stellen, mit weniger Teilen und ohne Wackeln. Klassisch: das Aussehen von früher. Keine: nur Farbe, Statuseffekte und Symbole
 Zauberleisten-Animationen
-eine Zauberleiste zeigt, was gewirkt wird: Spitzhacken schlagen beim Bergbau darauf ein, Blitze laufen bei Natur daran entlang, eine Ranke blüht bei einer Heilung, Runen nehmen bei Arkan Gestalt an, Flammen, Eis und Schatten bei Feuer, Frost und Schatten
+jede Zauberleiste ist passend zum Zauber animiert: Spitzhacken schlagen beim Bergbau darauf ein, Blitze laufen bei Natur daran entlang, eine Ranke blüht bei einer Heilung, Runen nehmen bei Arkan Gestalt an, Flammen, Eis und Schatten bei Feuer, Frost und Schatten
 jede Zauberleisten-Animation einmal auf deiner Zauberleiste zeigen
 zeigt die eigenen Zauberanimationen der wichtigsten Fähigkeiten einmal auf deiner Zauberleiste
 Unterbrochen
 Wahrscheinlich:
-Deine Zauberleiste folgt der Zauberleiste des Spiels, die in diesem Layout am Spielerrahmen festgemacht ist: Wähle sie hier aus, entferne den Haken bei Am Spielerrahmen fixieren und ziehe sie dann. Unsere wandert mit.
-Deine Zauberleiste folgt der Zauberleiste des Spiels: Ziehe diese hier, und unsere wandert mit.
+Unsere Zauberleiste sitzt dort, wo die Zauberleiste des Spiels ist. In diesem Layout ist diese Leiste am Spielerrahmen fixiert: Wähle sie hier aus, entferne den Haken bei Am Spielerrahmen fixieren und ziehe sie dann. Unsere Leiste wandert mit.
+Unsere Zauberleiste sitzt dort, wo die Zauberleiste des Spiels ist. Ziehe die Leiste des Spiels hierher, und unsere wandert mit.
 Zauber-Aufladung
 deine Zauberleiste leuchtet heller, je voller der Zauber wird, und entlädt sich beim Wirken
 Zähler für Zauberketten
-wenn du einen Zauber direkt nach dem anderen wirkst, erscheint unter deiner Zauberleiste, rechts neben der Zauberzeit, ein Zähler der Kette, daneben in kleinen Zahlen der Schaden, den du währenddessen verursacht hast; hinter dem Zähler spielt der Effekt des Zaubers, stärker, je länger die Kette wird; sie endet, wenn du aufhörst, dich bewegst oder unterbrochen wirst
+wenn du einen Zauber direkt nach dem anderen wirkst, erscheint unter deiner Zauberleiste, rechts neben der Zauberzeit, ein Zähler der Kette, daneben in kleinen Zahlen der Schaden, den du währenddessen verursacht hast; hinter dem Zähler spielt der Effekt des Zaubers, stärker, je länger die Kette wird. Die Kette endet, wenn du aufhörst, dich bewegst oder unterbrochen wirst
 Effekte, die deinem Zauber helfen
-während du zauberst, zeigen bis zu drei Symbole über dem rechten Ende deiner Zauberleiste die Effekte auf dir, die diesen Zauber schneller, kostenlos oder stärker machen, mit der Zahl der verbleibenden (x3), damit du siehst, dass ein Proc genutzt wird, ohne zu deinen Stärkungen zu schauen; nur die, die das Spiel ein Addon unterscheiden lässt: es lässt den Zauber aufleuchten, der Effekt nennt den Zauber, oder er ist ein allgemein bekannter
+während du zauberst, zeigen bis zu drei Symbole über dem rechten Ende deiner Zauberleiste die Effekte auf dir, die diesen Zauber schneller, kostenlos oder stärker machen, mit der Zahl der verbleibenden (x3), damit du siehst, dass ein Proc genutzt wird, ohne zu deinen Stärkungen zu schauen. Nur Effekte, die ein Addon erkennen kann: der Zauber leuchtet auf, der Effekt nennt den Zauber, oder er ist ein allgemein bekannter
 Angelschwimmer
-beim Angeln wippt ein Schwimmer auf deiner Zauberleiste und zeigt, was hier wahrscheinlich anbeißt
+beim Angeln wippt ein Schwimmer auf deiner Zauberleiste, mit dem, was hier wahrscheinlich anbeißt
 Zauberleiste
-unsere Zauberleiste anstelle der des Spiels. Zum Verschieben den Bearbeitungsmodus öffnen (Spielmenü > Bearbeitungsmodus) und die Zauberleiste des Spiels ziehen: Unsere sitzt dort, wo diese ist, mit Controller wie mit Maus und Tastatur
+unsere Zauberleiste anstelle der des Spiels. Zum Verschieben den Bearbeitungsmodus öffnen (Spielmenü > Bearbeitungsmodus) und die Zauberleiste des Spiels ziehen; unsere kommt dorthin, wo diese ist, mit Controller wie mit Maus und Tastatur
 Größe der Zauberleiste
 wie groß deine Zauberleiste gezeichnet wird, mit dem Schwimmer beim Angeln und allem anderen, was darauf spielt
 Zauberleiste neben den senkrechten Leisten
-mit den senkrechten Leisten läuft dein Zauber auf einer schmalen aufrechten Leiste rechts neben deinem Mana, mit kleinem Zeitgeber und ohne Text, anstelle der Zauberleiste unter dir (das Angeln behält seine eigene)
+mit den senkrechten Leisten läuft dein Zauber auf einer schmalen aufrechten Leiste rechts neben deinem Mana, mit kleinem Zeitgeber und ohne Text, anstelle der Zauberleiste unter dir (das Angeln nutzt weiter seine eigene Leiste)
 Angeln im Mittelpunkt
-solange du angelst, rückt die Zauberleiste in die Bildschirmmitte und wird größer gezeichnet: Schnur, Schwimmer und was hier beißt sind die Hauptsache
+solange du angelst, rückt die Zauberleiste in die Bildschirmmitte und wird größer gezeichnet, mit Schnur, Schwimmer und dem, was beißt
 Wähle zuerst ein Ziel.
 %d Effekte aufgelistet und gespeichert. Tippe /reload, damit das Spiel sie speichert.
 Deine Effekte auf dem Ziel
@@ -553,7 +553,7 @@ Schwächungen an einem freundlichen Ziel
 rechts unter der Leiste eines Freundes: die Schwächungen, die du bannen kannst (in der Farbe ihrer Art umrandet), Bossmechaniken und Kontrolleffekte
 Combopunkte
 Combopunkte als Punkte über dem Namen des Ziels
-listet, was das Spiel über die Effekte deines Ziels sagt (zur Fehlersuche)
+listet die Effekte deines Ziels so, wie das Spiel sie meldet (zur Fehlersuche)
 Zeige jede Schadensart einmal (die letzte als kritischer Treffer).
 Hiebe werden nur bei den Effekten Voll und Dezent gezeichnet.
 Zeige jede Art von Hieb einmal (den letzten als kritischen Treffer).
@@ -568,7 +568,7 @@ deine Treffer lassen die getroffene Leiste aufblitzen und wackeln: Feuer, Frost,
 zeigt den Treffereffekt jeder Schadensart einmal auf deinem Ziel und den Namensplaketten
 zeigt jede Art von Nahkampfhieb und Schuss einmal auf deinem Ziel und den Namensplaketten
 Eingehende Heilung in den Farben ihrer Schule
-die Heilung auf dem Weg zu einer Einheit zeigt die Farbe der Heilung, die auf sie gewirkt wird: Heilig golden, Natur grün
+eine eingehende Heilung auf der Leiste einer Einheit wird in der Farbe der Heilung gezeichnet: Heilig golden, Natur grün
 Heilung über Zeit wächst auf der Leiste
 Wurzeln und Zweige (Natur) oder goldene Fäden (Heilig) wachsen über die Leiste deines Ziels, Fokus oder dir, solange eine Heilung über Zeit wirkt, und welken, wenn sie endet
 Schilde als Schutzzeichen zeigen
@@ -583,7 +583,7 @@ Weiß
 Klassenfarbe
 Nach Ziel
 Zielpunkt
-das Fadenkreuz in der Bildschirmmitte: das des Spiels, oder an seiner Stelle ein Punkt, Ring, Ring mit Punkt, Fadenkreuz oder Winkel des HUD (der Schlagtimer und die Aktionssymbole des Spiels bleiben, wie sie sind)
+das Fadenkreuz in der Bildschirmmitte: das des Spiels, oder an seiner Stelle unser Punkt, Ring, Ring mit Punkt, Fadenkreuz oder Winkel (der Schlagtimer und die Aktionssymbole des Spiels bleiben unverändert)
 Zielpunkt: Farbe
 weiß, deine Klassenfarbe oder die Farbe deines Ziels: rot für einen Feind, gelb für einen neutralen, grün für einen Freund (weiß ohne Ziel)
 Zielpunkt: Größe
@@ -593,9 +593,9 @@ wie deckend der Zielpunkt des HUD ist
 Die Vibration des Spiels ist aus (oder dieser Controller kann nicht vibrieren).
 Jedes Vibrationsmuster wird einmal abgespielt.
 Vibrationsstärke
-wie stark unsere Muster sind, zusätzlich zur Vibrationseinstellung des Spiels
+wie stark unsere Muster sind, skaliert mit der Vibrationseinstellung des Spiels
 Controller-Vibration
-der Controller vibriert in den Momenten, die sich zu spüren lohnen (die Vibrationsstärke des Spiels geht vor)
+der Controller vibriert in den Momenten, die sich zu spüren lohnen (skaliert mit der Vibrationsstärke des Spiels)
 Vibration: erlittene Treffer
 ein Schlag, wenn du getroffen wirst, kräftiger bei einem großen oder kritischen Treffer
 Vibration: deine kritischen Treffer
@@ -614,8 +614,8 @@ Vibration: Zauber bauen sich auf
 während du einen Zauber mit Zauberzeit wirkst, wächst das Rumpeln mit der Zauberleiste und rastet ein, wenn er trifft
 Vibration: Stufenaufstieg und Tod
 ein Anschwellen beim Stufenaufstieg, ein langes tiefes Grollen, wenn du stirbst
-Lichtleiste zeigt deine Gesundheit
-ein Controller mit Lichtleiste (DualSense) zeigt darin deine Gesundheit: von Grün zu Rot, pulsierend bei wenig Gesundheit im Kampf
+Gesundheit auf der Lichtleiste
+deine Gesundheit auf der Lichtleiste eines Controllers, der eine hat (DualSense): von Grün zu Rot, pulsierend bei wenig Gesundheit im Kampf
 jedes Vibrationsmuster einmal abspielen
 neu!
 Rekord!
@@ -625,7 +625,7 @@ Stärkungen erhalten
 Fänge und Lager-Stärkungen quer über den Bildschirm
 die Fische, die du an Land ziehst, und die Stärkungen, die dir ein Lager oder ein Schrein gibt, werden quer über die obere Bildschirmmitte angekündigt: ein Fang schwappt herein wie eine Welle, Stärkungen fegen mit Glut herein
 Animationen reduzieren
-nichts auf dem Bildschirm wackelt, gleitet, fliegt oder platzt: Zauberleisten-Animationen, Treffereffekte, Bewegung der Namensplaketten, große Momente und die Anzeigen von Fängen und Stärkungen sind ruhig oder still. Die eigenen Einstellungen des Spiels für Bildschirmwackeln und unerwartete Kamerabewegung zählen ebenfalls
+nichts auf dem Bildschirm wackelt, gleitet, fliegt oder platzt: Zauberleisten-Animationen, Treffereffekte, Bewegung der Namensplaketten, große Momente und die Anzeigen von Fängen und Stärkungen sind ruhig oder still. Die Einstellungen des Spiels für Bildschirmwackeln und unerwartete Kamerabewegung schalten diese ebenfalls ab
 zeigen, wie die Anzeigen eines Fangs und von Stärkungen aussehen
 Wiederbelebung in %d s
 Sprecht mit dem Geistheiler, um mit der nächsten Welle wiederbelebt zu werden
@@ -634,26 +634,26 @@ Euer Tier bekommt Hunger
 Euer Tier bekommt Hunger.
 Euer Tier hat Hunger: füttert es.
 Tier-Hungeralarm
-wenn Euer Tier zufrieden oder unglücklich (hungrig) ist: ein Stück Futter oben am Bildschirm, klein und pulsierend beim Spielen, ruhiger mit einer Zeile Text, während der Bildschirm ruht; einmal im Chat und ein Ton, wenn es unglücklich ist. Nichts bei einem glücklichen Tier
+wenn Euer Tier zufrieden oder unglücklich (hungrig) ist: ein Stück Futter oben am Bildschirm, klein und pulsierend beim Spielen, ruhiger mit einer Zeile Text, während der Bildschirm ausgeblendet ist; einmal im Chat und ein Ton, wenn es unglücklich ist. Nichts bei einem glücklichen Tier
 %s verkauft Kugeln
 %s verkauft Pfeile
 Du hast noch %d
 Du hast keine mehr
 etwa %d Meter entfernt
 Wenig Munition in der Nähe eines Händlers (Jäger)
-wenn dir Pfeile oder Kugeln ausgehen und du einem Händler nahe kommst, der sie verkauft, steht es oben auf dem Bildschirm: wer, wie weit und wie viele du noch hast. Du bringst es ihm beim Spielen bei: Ein Händler ist bekannt, sobald du ihn einmal geöffnet hast, oder an der Zeile unter seinem Namen (Bogner, Büchsenmacher). Nie im Kampf
+wenn du wenig Pfeile oder Kugeln hast und einem Händler nahe kommst, der sie verkauft, nennt ein Hinweis oben auf dem Bildschirm wer, wie weit und wie viele du noch hast. Händler werden beim Spielen gelernt: sobald du einen einmal geöffnet hast, oder an der Zeile unter seinem Namen (Bogner, Büchsenmacher). Nie im Kampf
 Wenig Munition unter
 ab wann Pfeile oder Kugeln knapp sind: hast du weniger als das in den Taschen, wird auf einen Händler in deiner Nähe hingewiesen, der sie verkauft
-Die HUDs, die Euch hören können, wurden um Antwort gebeten: %s.
+Die HUDs in Reichweite wurden um Antwort gebeten: %s.
 niemand zu fragen
 Mit den HUDs anderer Spieler sprechen
-Euer HUD und ihres tauschen stille Nachrichten für Spiele und Questneuigkeiten aus (nie im Chat zu sehen); aus, wird nichts gesendet oder gelesen
-die stillen Nachrichten zwischen HUDs: was gesendet und gehört wurde, und ein Test mit einem anderen Spieler
+Euer HUD und die HUDs anderer Spieler tauschen verborgene Nachrichten für Spiele und Questneuigkeiten aus (nie im Chat zu sehen). Aus: nichts wird gesendet oder gelesen
+die verborgenen Nachrichten zwischen HUDs: was gesendet und empfangen wurde, und ein Test mit einem anderen Spieler
 Zeig dich deiner Gilde auf der Karte
 an: Gildenmitglieder, die es auch anhaben, sehen dich auf ihrer Weltkarte als kleines Dreieck, und du siehst sie; nie in einem Dungeon, einem Schlachtzug oder einem Schlachtfeld, und sobald es aus ist, geht nichts mehr hinaus
 Für %s gibt es ein Update!
 Melden, wenn ein Update verfügbar ist
-das Spiel gibt Addons kein Internet, also erfährt Euer HUD von einer neueren Version nur durch die HUDs anderer Spieler in Eurer Gruppe oder Gilde; wenn es so weit ist, sagt eine Zeile im Chat Bescheid, danach einmal bei jedem Login, bis Ihr aktualisiert
+Addons haben keinen Internetzugang, also erfahrt Ihr von einer neueren Version nur durch die HUDs anderer Spieler in Eurer Gruppe oder Gilde. Wenn eines davon weiß, bekommt Ihr eine Zeile im Chat, danach eine bei jedem Login, bis Ihr aktualisiert
 erledigt
 %s abgeschlossen
 Schließe %s ab.
@@ -678,18 +678,18 @@ die Questliste nach Entfernung ordnen, die nächste Quest ganz oben
 Questliste: empfohlene Reihenfolge
 die Questliste in einer empfohlenen Reihenfolge halten: zuerst, was abgegeben werden kann, dann was du allein schaffst, das Nächste zuerst, dann Quests über deiner Stufe, Gruppenquests, solange du allein bist, und graue Quests zuletzt
 Nächste Quest fokussieren
-die Quest, auf die das Spiel dich hinweist, ist unterwegs immer die nächste deiner Liste; eine, die du selbst fokussierst, bleibt zehn Minuten unangetastet
+unterwegs ist die für dich markierte Quest immer die nächste deiner Liste; eine Quest, die du selbst fokussierst, bleibt zehn Minuten fokussiert
 Questliste: kurze Ziele
-Ziele in der Questliste sagen nur das Nötige, mit einem Symbol für die Art davor: ein Schädel und 0/1 Kapitän Schreckhub, nicht 0/1 Kapitän Schreckhub getötet
+kurze Ziele in der Questliste, mit einem Symbol für die Art davor: ein Schädel und 0/1 Kapitän Schreckhub statt 0/1 Kapitän Schreckhub getötet
 Questfortschritt im Chat
-eine kurze Zeile im Chat, sobald eine Quest vorankommt: Blutige Knochenketten: 4/25, ein Ziel erledigt, eine Quest bereit zur Abgabe
+eine kurze Zeile im Chat, wenn eine Quest vorankommt: Blutige Knochenketten: 4/25, ein Ziel erledigt, eine Quest bereit zur Abgabe
 Questfortschritt an deine Gruppe
 in einer Gruppe (nicht im Schlachtzug) geht eine abgabebereite Quest in den Gruppenchat, mit CCHUD markiert, und „Schließe noch … ab“, wenn die anderen vor dir fertig sind; die einzelnen Schritte bleiben in deinem eigenen Chat
 Gruppe: jeder Schritt, nicht nur die fertige Quest
 jeder Schritt deiner Quests geht in den Gruppenchat (Blutige Knochenketten: 4/25), nicht nur eine abgabebereite Quest
 Behalten, was deine Quests brauchen
 ein Gegenstand, den eine Quest in deinem Log noch verlangt, oder einer, der eine Quest startet, die du noch machen kannst, wird als Quest markiert: nie für dich verkauft oder versteigert
-eine empfohlene Reihenfolge für deine Quests nennen: abgeben, was fertig ist, dann das Nächste, das du allein schaffst, dann der Rest
+eine empfohlene Reihenfolge für deine Quests auflisten: abgeben, was fertig ist, dann das Nächste, das du allein schaffst, dann der Rest
 Gruppenmitglied
 Ganze Gruppe
 Zeigen, welche Quests deine Gruppe teilt
@@ -699,27 +699,27 @@ Dieses Spiel hat hier keine Gamepad-Leisten. Klickt den Questgegenstand an oder 
 Kein Platz für ein weiteres Makro, daher hat der Questgegenstand keine Taste auf Eurer Leiste.
 Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
 Legt erst ab, was Ihr in der Hand haltet.
-Das Spiel wollte das Makro „Quest Item“ nicht auf Eure Leiste legen.
+Das Makro „Quest Item“ konnte nicht auf Eure Leiste gelegt werden.
 Der Questgegenstand liegt auf Eurer Leiste, Seite %d: %s.
 Der Questgegenstand liegt schon auf Eurer Leiste, Seite %d: %s.
 Rechtsklick: der nächste Questgegenstand
-Questgegenstand: %s benutzt %s, an Eurem Ziel, wenn er eins braucht. Er ist eine Taste auf Eurer Gamepad-Leiste und geht darum auch im Kampf.
+Questgegenstand: Drückt %s, um %s zu benutzen, an Eurem Ziel, wenn er eins braucht. Er ist eine Taste auf Eurer Gamepad-Leiste und geht darum auch im Kampf.
 Questgegenstand: Klickt %s über Euren Leisten an, um ihn zu benutzen, an Eurem Ziel, wenn er eins braucht. Oder legt in den Tastaturbelegungen des Spiels eine Taste dafür fest.
 Zum Wechseln zwischen ihnen: Rechtsklick darauf, oder legt in den Tastaturbelegungen des Spiels eine Taste für Nächster Questgegenstand fest.
-Eure Questgegenstände gehören an andere Orte: Jeder zeigt sich dort, wo seine Quest spielt, oder wenn Euer Ziel das ist, was seine Quest nennt.
-Der Questgegenstand wechselt nach dem Kampf: Das Spiel lässt eine Taste währenddessen nicht ändern.
+Eure Questgegenstände gehören an andere Orte. Jeder erscheint dort, wo seine Quest spielt, oder wenn Euer Ziel das ist, was seine Quest nennt.
+Der Questgegenstand wechselt nach dem Kampf. Tasten können sich während eines Kampfes nicht ändern.
 Gerade kein Questgegenstand in Euren Taschen.
 Questgegenstand jetzt: %s (%s).
 Nächster Questgegenstand
 Den Questgegenstand über Euren Leisten benutzen
 Questgegenstand-Taste
-der Gegenstand, den eine Eurer Quests Euch benutzen lässt (an Ebern etwa), sitzt über Euren Leisten, mit dem Druck, der ihn benutzt, solange Ihr dort seid, wo die Quest spielt, oder Euer Ziel das ist, was sie nennt; bei mehreren kommt zuerst die Quest, die Ihr verfolgt, oder die, die Euer Ziel nennt
+der Gegenstand, den eine Quest Euch benutzen lässt (an Ebern etwa), erscheint über Euren Leisten mit der Taste, die ihn benutzt, solange Ihr im Gebiet der Quest seid oder Euer Ziel das ist, was sie nennt; bei mehreren kommt zuerst die Quest, die Ihr verfolgt, oder die, die Euer Ziel nennt
 Questgegenstand auf Eurer Gamepad-Leiste
 einmal je Charakter kommt ein Makro „Quest Item“ auf den ersten freien Platz Eurer Gamepad-Leisten, damit der Gegenstand mit einem Druck geht, auch im Kampf; nichts wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es weg (/cchud questitem bar legt es wieder hin)
 der Questgegenstand über Euren Leisten: zum nächsten wechseln oder seine Taste auf Eure Gamepad-Leiste legen
 Nicht im Kampf.
 Dieser Client hat keine Gamepad-Leisten.
-Dieser Client erlaubt Addons keine Änderung; benutze den Bearbeitungsmodus.
+Addons können das auf diesem Client nicht ändern; benutze den Bearbeitungsmodus.
 Gamepad-Leisten: %s
 kompakt
 voll
@@ -730,9 +730,9 @@ Größe der Gamepad-Leisten bei aktiven schlanken Leisten, in Prozent
 die Gamepad-Leisten des Spiels im kompakten oder vollen Modus (wie die Einstellung im Bearbeitungsmodus)
 Ausblenden außerhalb des Kampfes
 /cchud fade <Teil> on | off stellt einen ein; all für das ganze Ausblenden.
-Gamepad-Leisten, Minikarte, Questliste, Schadensmesser und Erfahrungsleiste ruhen außerhalb des Kampfes gemeinsam und kommen für einen Kampf, einen gezogenen Trigger oder ein feindliches Ziel zurück
+Gamepad-Leisten, Minikarte, Questliste, Schadensmesser und Erfahrungsleiste blenden außerhalb des Kampfes gemeinsam aus und kommen zurück, wenn ein Kampf beginnt, du einen Trigger ziehst oder einen Feind ins Ziel nimmst
 Der Bildschirm in Ruhe
-wie sichtbar die ruhenden Teile des Bildschirms außerhalb des Kampfes bleiben (0 blendet sie aus)
+wie sichtbar die ausgeblendeten Teile des Bildschirms außerhalb des Kampfes bleiben (0 blendet sie aus)
 Blendet aus: Gamepad-Leisten
 Blendet aus: Minikarte
 Blendet aus: Questliste
@@ -744,33 +744,33 @@ ob dieser Teil des Bildschirms außerhalb des Kampfes mit dem Rest ausblendet (a
 das Ausblenden des Bildschirms außerhalb des Kampfes: was ausblendet (Minikarte, Questliste und der Rest), jedes an oder aus
 Gespeichert: gib /reload ein, damit das Spiel es auf die Festplatte schreibt.
 Haltungs- und Begleiterknöpfe über den Leisten
-die Knöpfe für Haltungen und Begleiterbefehle sitzen dort, wo die grünen und roten Zielsymbole waren, damit sich ihr Rad ganz im Bild öffnet; diese Symbole werden ausgeblendet
+die Knöpfe für Haltungen und Begleiterbefehle rücken dorthin, wo die grünen und roten Zielsymbole waren, damit sich ihr Rad ganz im Bild öffnet; diese Symbole werden ausgeblendet
 Haltungs- und Begleiterräder vorne und im Bild
-Die Räder, die sich mit den Schultertasten und Triggern öffnen, werden vor den Tasten der Leiste gezeichnet und im Bild gehalten, auch im Kampf, damit jede Auswahl zu sehen ist; sie bleiben die des Spiels
+Die Räder, die sich mit den Schultertasten und Triggern öffnen, werden vor den Tasten der Leiste gezeichnet und im Bild gehalten, auch im Kampf, damit du jede Auswahl sehen kannst; es bleiben die Räder des Spiels
 auflisten, wo die Teile der Gamepad-Leisten sitzen und was ruht (zur Fehlersuche)
 Aus
 Linker Trigger
 Rechter Trigger
 Beide Trigger
-%s hat jetzt %d ihrer Fähigkeiten auf der spieleigenen Haltungsleiste, die in dieser Gestalt eine deiner Trigger-Leisten ersetzt. Ordne sie nach Belieben um.
-Die eigenen Aktionen einer Gestalt ersetzen
-welche Gruppe deiner Gamepad-Leiste die eigenen Aktionen einer Gestalt oder Haltung ersetzen, solange du in ihr bist (Bär, Katze, Verteidigungshaltung...); das ist die spieleigene Einstellung der Haltungsleiste, also wechselt das Spiel selbst, auch im Kampf
-Die eigene Leiste einer Gestalt mit ihren Fähigkeiten füllen
-wenn du zum ersten Mal eine Gestalt oder Haltung annimmst, außerhalb des Kampfes, werden die leeren Tasten ihrer eigenen Leiste mit den Fähigkeiten dieser Gestalt aus deinem Zauberbuch gefüllt, damit die Gestalt kampfbereit ist; was schon darauf liegt, bleibt, und was du später entfernst, bleibt entfernt
-Diese Spezialisierung beginnt mit der Gamepad-Leiste, die du jetzt hast. Von nun an behält jede ihre eigene: Räume diese um, und die andere bleibt, wie sie war.
+%s hat jetzt %d ihrer Fähigkeiten auf der Haltungsleiste des Spiels, die in dieser Gestalt eine deiner Trigger-Leisten ersetzt. Ordne sie nach Belieben um.
+Aktionen der Gestalt ersetzen
+welche Gruppe deiner Gamepad-Leiste die Aktionen einer Gestalt oder Haltung ersetzen, solange du in ihr bist (Bär, Katze, Verteidigungshaltung...). Das ist die Einstellung der Haltungsleiste des Spiels, also klappt der Wechsel auch im Kampf
+Die Leiste einer Gestalt mit ihren Fähigkeiten füllen
+wenn du zum ersten Mal eine Gestalt oder Haltung annimmst, außerhalb des Kampfes, werden die leeren Tasten ihrer Leiste mit den Fähigkeiten dieser Gestalt aus deinem Zauberbuch gefüllt, damit die Gestalt kampfbereit ist; was schon darauf liegt, bleibt, und was du später entfernst, bleibt entfernt
+Diese Spezialisierung beginnt mit der Gamepad-Leiste, die du jetzt hast. Von nun an hat jede Spezialisierung ihre eigene Leiste: Wenn du diese umräumst, bleibt die andere unverändert.
 Deine Gamepad-Leiste ist wieder so, wie du sie in dieser Spezialisierung verlassen hast.
 Jede Spezialisierung mit eigener Gamepad-Leiste
-das Spiel führt eine einzige Gamepad-Leiste für deine beiden Spezialisierungen; hiermit wird die ganze Leiste (alle drei Sets und die eigenen Aktionen jeder Gestalt) für jede Spezialisierung gemerkt und beim Wechsel zurückgelegt, sodass du sie nie von Hand umräumen musst
+das Spiel hat eine einzige Gamepad-Leiste für deine beiden Spezialisierungen. Ist dies eingeschaltet, wird die ganze Leiste (alle drei Sets und die Aktionen jeder Gestalt) für jede Spezialisierung gespeichert und beim Wechsel wiederhergestellt, sodass du sie nie von Hand umräumen musst
 Auto
 Allgemein
-die des Spiels
+Spielstandard
 Tastensymbole: %s.
-Gerade ist kein Controller in Gebrauch, oder das Spiel kennt keine Symbolstile: es wird gesetzt, sobald einer da ist.
-Das Spiel hat die Tastensymbole nicht übernommen.
-Der Controller sagt nicht, was er ist: die Symbole bleiben, wie das Spiel sie hat.
-die Symbole, die das Spiel für die Tasten deines Controllers zeigt: auto (nach dem Controller in Gebrauch), xbox, playstation, switch, steam, generic (Zahlen) oder game, um sie zu lassen, wie das Spiel sie hat
+Gerade ist kein Controller in Gebrauch, oder das Spiel kennt keine Symbolstile. Die Symbole werden gesetzt, sobald ein Controller in Gebrauch ist.
+Die Tastensymbole konnten nicht gesetzt werden.
+Der Typ des Controllers ist unbekannt, daher bleiben die Symbole unverändert.
+die Symbole für die Tasten deines Controllers: auto (nach dem Controller in Gebrauch), xbox, playstation, switch, steam, generic (Zahlen) oder game, um die Symbole des Spiels zu behalten
 Abklingzeit-Reihen neben den Gamepad-Leisten
-die Abklingzeit-Reihen des Spiels sitzen unter dem Ziel statt auf den Gamepad-Tasten und sind etwas kleiner (nur bei den eingebauten Layouts des Spiels: bei einem eigenen Layout bleiben sie, wo du sie hingesetzt hast)
+die Abklingzeit-Reihen des Spiels rücken unter das Ziel, weg von den Gamepad-Tasten, und werden etwas kleiner (nur bei den eingebauten Layouts des Spiels; bei einem eigenen Layout bleiben sie, wo du sie hingesetzt hast)
 Chat blendet aus, wenn es ruhig ist
 Chattext blendet nach einigen Sekunden ohne neue Nachrichten aus
 Sekunden bis der Chat ausblendet
@@ -778,13 +778,13 @@ wie lange Chattext bleibt, bevor er ausblendet
 Koordinaten auf der Karte
 deine Koordinaten unter der Weltkarte
 Neu-Laden-Knopf am Spielmenü
-solange das Spielmenü (Escape) offen ist, sitzt darunter ein eigener Knopf des HUD zum Neuladen der Oberfläche; das Menü selbst bleibt, wie es ist
+solange das Spielmenü (Escape) offen ist, erscheint darunter ein Knopf zum Neuladen der Oberfläche; das Menü selbst bleibt unverändert
 Die roten Fehlermeldungen des Spiels ausblenden
-„Zauber ist noch nicht bereit“, „Nicht genug Mana“ und dergleichen in der Bildschirmmitte werden ausgeblendet
+„Zauber ist noch nicht bereit“, „Nicht genug Mana“ und dergleichen werden in der Bildschirmmitte ausgeblendet
 Meldungen „noch nicht bereit“ ausblenden
-„Der Zauber ist noch nicht bereit“, „Die Fähigkeit ist noch nicht bereit“ und „Der Gegenstand ist noch nicht bereit“ bleiben aus der Bildschirmmitte fern; die anderen roten Meldungen des Spiels erscheinen weiterhin
+„Der Zauber ist noch nicht bereit“, „Die Fähigkeit ist noch nicht bereit“ und „Der Gegenstand ist noch nicht bereit“ werden in der Bildschirmmitte ausgeblendet; andere rote Meldungen erscheinen weiterhin
 Die Meldung „nichts zu fokussieren“ ausblenden
-Select ohne offenes Fenster meldet nur, dass es nichts gibt, wohin der Fokus gehen kann; diese Zeile bleibt aus der Bildschirmmitte fern
+die Meldung, die du bekommst, wenn du Select ohne offenes Fenster drückst (es gibt nichts, wohin der Fokus gehen kann), wird in der Bildschirmmitte ausgeblendet
 Versteckt
 Vom Spiel
 Eine Zeile
@@ -795,19 +795,19 @@ Keine
 %d Nachrichten seit deiner Anmeldung als Spam ausgeblendet.
 %d davon waren wiederholte Gildenwerbung.
 Meldungen zum Kanalwechsel
-die Zeilen über gewechselte, betretene und verlassene Kanäle, die das Spiel unterwegs schreibt: vom Spiel, in einer Zeile gesammelt (klicke darin auf einen Kanal, um dort zu schreiben) oder versteckt. Warnungen zu einem Kanal, etwa ein falsches Passwort oder ein Bann, werden immer gezeigt
+die Zeilen über gewechselte, betretene und verlassene Kanäle im Chat, wenn du unterwegs bist: so, wie das Spiel sie schreibt, in einer Zeile gesammelt (klicke darin auf einen Kanal, um dort zu schreiben) oder versteckt. Warnungen zu einem Kanal, etwa ein falsches Passwort oder ein Bann, erscheinen immer
 Größe des Chattexts
-die Textgröße der Chatfenster in Punkt: 20 passt zu einem Fernseher am anderen Ende des Raums (mit gekürzten Namen geht auch 22), 0 behält die eigene Größe des Spiels (die Einstellung des Spiels bleibt unberührt)
+die Textgröße der Chatfenster in Punkt: 20 passt zu einem Fernseher am anderen Ende des Raums (mit gekürzten Namen geht auch 22), 0 behält die Größe des Spiels (die Einstellung des Spiels bleibt unverändert)
 Goldverkäufer und wiederholte Werbung ausblenden
 Nachrichten, die Gold oder Dienste mit einer Webadresse anbieten, und dieselbe Nachricht, die ein Spieler wiederholt, werden ausgeblendet (nie von deiner Gruppe, Gilde oder deinen Freunden)
 Anzeigen im Chat
-Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen in öffentlichen Kanälen. Alle zeigen lässt sie, wie sie sind. Einmal lässt jede beim ersten Mal durch und versteckt sie dann, bis du dich neu einloggst oder neu lädst; eine fast wortgleiche Anzeige gilt als dieselbe. Keine hält sie auf, bevor sie den Chat erreichen. Die Gruppensuche ist keine Anzeige, und deine Gruppe, Gilde und Freunde werden nie versteckt
+Gildenwerbung sowie Verkaufs-, Kauf- und Dienstleistungsanzeigen in öffentlichen Kanälen. Alle zeigen: jede Anzeige erscheint. Einmal: jede Anzeige erscheint beim ersten Mal und wird dann versteckt, bis du dich neu einloggst oder neu lädst; eine fast wortgleich wiederholte Anzeige gilt als dieselbe. Keine: keine Anzeigen im Chat. Die Gruppensuche ist keine Anzeige, und deine Gruppe, Gilde und Freunde werden nie versteckt
 listet die zuletzt als Spam ausgeblendeten Chatnachrichten auf
 Weblink
 Jemand im Chat hat das geschrieben: Öffne es nur, wenn du der Person vertraust.
 Strg+C kopiert sie. Füge sie in deinen Webbrowser ein.
 Anklickbare Weblinks
-Webadressen im Chat werden zu Links: Klicke eine an, um sie in einem kleinen Feld zu erhalten, bereit zum Kopieren (Strg+C). Es schreibt die Chatzeilen des Spiels um: Warnt das Spiel in einem Schlachtfeld oder einer Instanz vor Addon-Fehlern, schalte es aus
+Webadressen im Chat werden zu Links: Klicke eine an, um sie in einem kleinen Feld zu sehen, bereit zum Kopieren (Strg+C). Das verändert die Chatzeilen des Spiels; wenn du in einem Schlachtfeld oder einer Instanz Warnungen vor Addon-Fehlern bekommst, schalte es aus
 Ein Flug ist ein guter Moment dafür.
 Du spielst seit %s.
 Zeit für einen Schluck Wasser
@@ -816,10 +816,10 @@ ab und zu beim Spielen eine sanfte Erinnerung, einen Schluck Wasser zu trinken (
 Wassererinnerung alle (Minuten)
 wie viele Spielminuten zwischen den Erinnerungen ans Wassertrinken liegen
 Wassererinnerung zu Beginn eines Flugs
-ein Flug ist eine natürliche Pause: die Erinnerung ans Wassertrinken kommt, wenn einer beginnt, außer die letzte ist noch nicht lange her
+die Erinnerung ans Wassertrinken kommt, wenn ein Flug beginnt, eine natürliche Pause, außer die letzte ist noch nicht lange her
 die Erinnerung ans Wassertrinken zeigen
 Eigene Rahmen des Spiels umgestalten
-Tooltips, Buffs, Questverfolgung, Minikarte, Erfahrungsleiste, Chat-Reiter und Gamepad-Leisten im Aussehen des HUDs (die Aktionsleisten der Maus-und-Tastatur-Oberfläche behalten die des Spiels)
+Tooltips, Buffs, Questverfolgung, Minikarte, Erfahrungsleiste, Chat-Reiter und Gamepad-Leisten im Aussehen des HUDs (die Aktionsleisten der Maus-und-Tastatur-Oberfläche behalten das Aussehen des Spiels)
 Größe der Erfahrungsleiste
 die Größe der Erfahrungs- und Rufleisten, solange sie neu gestaltet sind, in Prozent
 Tooltips
@@ -837,16 +837,16 @@ die Erfahrungs- und Rufleisten etwas kleiner, in eigenen Farben
 Chat
 Chat-Reiter mit Kontur und das Eingabefeld als dunkles Glas
 Schadensmesser
-die Schadensanzeige des Spiels im Look des HUD: ihre Balken schräg auf dunklem Grund und umrandeter Text; sie behält alles, was sie tut
+die Schadensanzeige des Spiels im Look des HUD: schräge Balken auf dunklem Grund und umrandeter Text; sie funktioniert wie zuvor
 Deine Taschen und die Bank werden %d Sekunden lang angesehen: Öffne sie, zeige auf Gegenstände, öffne das Gegenstandsmenü des Spiels. Gib dann /reload ein.
 Fertig angesehen: %d Fenster, %d Tastenzeilen, %d Menüs. Gib /reload ein, damit das Spiel es speichert.
-sieht sich eine Weile die Taschen, die Bank und die Gegenstandsmenüs des Spiels an, zur Fehlersuche
+zeichnet eine Weile die Taschen, die Bank und die Gegenstandsmenüs des Spiels auf, zur Fehlersuche
 Prüfung: %d von %d bestanden
 Das Spiel ist seit dem Einloggen nicht stehen geblieben.
 Momente, in denen das Spiel stand, und der Anteil des HUD daran:
 Die langsamsten Momente des HUD:
 Debug-Berichte
-die Berichte zur Fehlersuche von selbst sammeln: beim Einloggen und erneut beim Neuladen oder Ausloggen (sie bleiben in den gespeicherten Einstellungen)
+die Berichte zur Fehlersuche automatisch sammeln: beim Einloggen und erneut beim Neuladen oder Ausloggen (sie bleiben in den gespeicherten Einstellungen)
 die Momente, in denen das Spiel seit dem Einloggen stand, und wie viel davon die eigene Arbeit des HUD war
 was das Spiel über die Klasse Eures Ziels geheim hält und wie sie sich trotzdem zeigen lässt (einmal ausführen, bei einem feindlichen Spieler auf einem Schlachtfeld)
 HUD-Voreinstellung: %s, passend zur Kamera
@@ -858,12 +858,12 @@ Für einen Fernseher: größerer Text im HUD und im Chat.
 Für einen Monitor: Text in seiner normalen Größe.
 Unsere Fenster sind wieder an ihrem Ausgangsplatz. Wähle im Bearbeitungsmodus das Layout %s des Spiels (Spielmenü > Bearbeitungsmodus > Layout).
 Voreinstellungen setzen den Kameraabstand
-eine Voreinstellung bringt die Kamera auch einmal auf den Abstand, für den ihr Layout gemacht wurde (danach frei zoomen)
+eine Voreinstellung stellt die Kamera auch einmal auf den Abstand, für den ihr Layout gemacht wurde (danach frei zoomen)
 Aktion
 eine Ansicht aus der dritten Person: schmale vertikale Leisten neben deinem Charakter, alle Effekte an; außerhalb des Kampfes blendet alles aus
 unsere Rahmen dort, wo WoW sie immer hatte, ruhigere Effekte, die Gamepad-Leisten des Spiels unverändert
 Minimal
-nur das Nötige: freundliche NPCs zeigen ihre Plakette (mit ihrer Tätigkeit) nur, solange du auf sie zeigst, sie anvisierst oder als Ziel hast; Namen ohne Titel; außerhalb des Kampfes ruhen deine Leisten als leiser Hinweis (wenig Gesundheit zeigt sich immer)
+nur das Nötige: die Plaketten freundlicher NPCs (mit ihrer Tätigkeit) erscheinen nur, solange du auf sie zeigst, sie anvisierst oder als Ziel hast; Namen ohne Titel; außerhalb des Kampfes blenden deine Leisten zu einem leisen Hinweis aus (wenig Gesundheit zeigt sich immer)
 Offene Welt
 ein klarer Bildschirm zum Erkunden: schmale Leisten neben dir, die verblasst ruhen, Plaketten ohne Kraftleisten, Chat, der ausblendet
 Abenteuer
@@ -881,23 +881,23 @@ nach Ego-Rollenspielen: die Kamera nah, deine Leisten unten in der Mitte, das Zi
 Schlachtzug
 die Anordnung von WoW mit allem, was eine Gruppe braucht: Gruppen- und Schlachtzugsrahmen, Gesundheitsprozent und Stufen auf Plaketten
 ControllerCams Voreinstellungen folgen
-eine Kamera-Voreinstellung in ControllerCam für überall wählt auch die passende HUD-Voreinstellung (die Kamera behält ihre eigene Entfernung)
+eine Kamera-Voreinstellung in ControllerCam für überall wählt auch die passende HUD-Voreinstellung (die Entfernung der Kamera kommt aus der Kamera-Voreinstellung)
 Modern
 stelle das ganze HUD auf eine Voreinstellung: action, classic, minimal, openworld, adventure, soulslike, shooter, crossbar, arpg, compass, raid
 Zielrahmen und Namensplaketten kompakt oder voll, beide auf einmal
 der Zielrahmen kompakt oder voll
 den Text für einen Fernseher am anderen Ende des Zimmers oder für einen Monitor in Armlänge bemessen
-unsere Fenster an ihren Ausgangsplatz zurücksetzen, passend zum spieleigenen Layout Modern oder Klassisch
+unsere Fenster an ihren Ausgangsplatz zurücksetzen, passend zum Layout Modern oder Klassisch des Spiels
 Deine gesamte Einrichtung (HUD, Kamera und das Layout des Spiels): Kopiere diese Zeile (Strg+C), um sie aufzubewahren oder zu teilen.
 Füge eine Zeile mit HUD-Einstellungen ein (Ctrl+V) und bestätige.
 Diese Zeile ist beschädigt: Kopiere sie noch einmal, vollständig.
 Diese Zeile stammt von einer neueren Version: Aktualisiere das Addon.
 Das ist keine Zeile mit HUD-Einstellungen.
 Einstellungen importiert: %d übernommen, %d ausgelassen.
-Die Kameraeinrichtung wurde mit übernommen.
-Die Kameraeinrichtung wurde nicht verändert.
+Die Kameraeinrichtung wurde ebenfalls importiert.
+Die Kameraeinrichtung ist unverändert.
 Das Layout des Spiels ist jetzt '%s'.
-Das Layout des Spiels wurde nicht verändert.
+Das Layout des Spiels ist unverändert.
 deine Einstellungen als eine Textzeile, zum Behalten oder Teilen
 übernimmt Einstellungen aus einer Textzeile, die mit /cchud export erstellt wurde
 %s ist jetzt im Blick.
@@ -923,7 +923,7 @@ Liste exportieren
 Kopiere diese Zeile (Strg+C), um die Liste zu behalten oder zu teilen.
 die Liste deiner Klasse als eine Zeile Text, zum Behalten oder Teilen
 Liste importieren
-übernimmt eine mit Liste exportieren erstellte Liste: sie ersetzt die Liste der Klasse, für die sie erstellt wurde
+eine mit Liste exportieren erstellte Liste importieren; sie ersetzt die Liste der Klasse, für die sie erstellt wurde
 Füge eine Listenzeile in das Feld ein und drücke dann Liste importieren.
 Entfernen
 Jetzt auf dir, drücke einen, um ihn im Blick zu behalten:
@@ -931,7 +931,7 @@ Im Blick für %s
 Zurückholen
 (deiner)
 Von dir hinzugefügt. Klassenvorgaben zurücksetzen entfernt ihn.
-Außerhalb eines Kampfes erscheinen hier deine Stärkungszauber, mit einem Druck hinzuzufügen.
+Außerhalb eines Kampfes erscheinen hier deine Stärkungszauber; drücke einen, um ihn hinzuzufügen.
 Dein nächster Zauber kostet kein Mana: nimm Sternenfeuer oder einen anderen teuren.
 Dein nächster Zauber wirkt schneller: ein guter Moment für Sternenfeuer.
 Zorn trifft eine Weile härter: wirke Zorn.
@@ -962,22 +962,22 @@ Hinrichten geht, egal wie viel Gesundheit das Ziel hat.
 Dein nächstes Zerschmettern ist sofort.
 Schildschlag ist bereit und kostet keine Wut.
 Überwältigen kann eingesetzt werden.
-einen Stärkungszauber im Blick behalten: er meldet sich golden, solange er wirkt (ohne Namen: die Liste)
+einen Stärkungszauber im Blick behalten: er erscheint golden, solange er wirkt (ohne Namen: die Liste)
 einen Stärkungszauber nicht mehr im Blick behalten
 Das HUD ist an, mit Controller und mit Maus und Tastatur. Seine Optionen: Optionen > AddOns > ControllerCam > HUD oder /cchud.
-Nur Kamera: Das HUD ruht und die Oberfläche des Spiels ist wie zuvor. /cchud on schaltet es ein.
-Das Spiel hat keinen Platz für ein weiteres Layout von dir, daher wurde '%s' nicht hinzugefügt. Deine Layouts bleiben erhalten: Lösche eines im Bearbeitungsmodus, dann /cchud setup.
-'%s' wurde ebenfalls hinzugefügt, für die Gamepad-Oberfläche. Das Spiel merkt sich für jede Oberfläche ein eigenes Layout und wechselt selbst zwischen ihnen: Wähle es einmal im Bearbeitungsmodus aus, während du mit dem Controller spielst.
-'%s' wurde ebenfalls hinzugefügt, für Maus und Tastatur. Das Spiel merkt sich für jede Oberfläche ein eigenes Layout und wechselt selbst zwischen ihnen: Wähle es einmal im Bearbeitungsmodus aus, während du mit Maus und Tastatur spielst.
-Mit dieser Oberfläche nutzt das Spiel sein eigenes Layout. '%s' steht hier in der Liste: Spielmenü > Bearbeitungsmodus > Layout. Das Spiel merkt sich ein Layout für den Controller und eines für Maus und Tastatur.
-Auch den Bildschirm für den Controller einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD hinzu, das du dort auswählen kannst: Es setzt die Abklingzeit-Reihen unter das Ziel, weg von den Gamepad-Tasten. Deine eigenen Layouts bleiben erhalten (/cchud setup bietet das erneut an).
+Nur Kamera: Das HUD ist aus und die Oberfläche des Spiels ist unverändert. Gib /cchud on ein, um es einzuschalten.
+Du hast keinen Platz für ein weiteres Layout, daher wurde '%s' nicht hinzugefügt. Deine Layouts bleiben erhalten. Lösche eines im Bearbeitungsmodus und gib dann /cchud setup ein.
+'%s' wurde ebenfalls hinzugefügt, für die Gamepad-Oberfläche. Das Spiel hat für jede Oberfläche ein eigenes Layout und wechselt automatisch zwischen ihnen. Wähle es einmal im Bearbeitungsmodus aus, während du mit dem Controller spielst.
+'%s' wurde ebenfalls hinzugefügt, für Maus und Tastatur. Das Spiel hat für jede Oberfläche ein eigenes Layout und wechselt automatisch zwischen ihnen. Wähle es einmal im Bearbeitungsmodus aus, während du mit Maus und Tastatur spielst.
+Mit dieser Oberfläche nutzt das Spiel sein eigenes Layout. '%s' steht in der Liste unter Spielmenü > Bearbeitungsmodus > Layout. Das Spiel speichert ein Layout für den Controller und eines für Maus und Tastatur.
+Auch den Bildschirm für den Controller einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD hinzu, das du dort auswählen kannst, mit den Abklingzeit-Reihen unter dem Ziel, weg von den Gamepad-Tasten. Deine eigenen Layouts bleiben erhalten (gib /cchud setup ein, um das erneut zu sehen).
 Einrichten
 Jetzt nicht
-Auch den Bildschirm für das HUD mit Maus und Tastatur einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD (Mouse/Keyboard) hinzu, das du dort auswählen kannst: das moderne Layout des Spiels, mit den Abklingzeit-Reihen unter dem Ziel. Deine eigenen Layouts bleiben erhalten (/cchud setup bietet das erneut an).
+Auch den Bildschirm für das HUD mit Maus und Tastatur einrichten? Das fügt dem Bearbeitungsmodus des Spiels ein Layout namens CCHUD (Mouse/Keyboard) hinzu, das du dort auswählen kannst: das moderne Layout des Spiels, mit den Abklingzeit-Reihen unter dem Ziel. Deine eigenen Layouts bleiben erhalten (gib /cchud setup ein, um das erneut zu sehen).
 ControllerCam bringt eine Controller-Oberfläche mit, das HUD: eigene Einheitenfenster, Namensplaketten, Zauberleiste und mehr, solange die Gamepad-Oberfläche benutzt wird. Möchtest du es oder nur die Kamera?
 Kamera + HUD
 Nur Kamera
-Dieser Client erlaubt Addons nicht, das Layout zu ändern.
+Addons können das Layout auf diesem Client nicht ändern.
 noch einmal fragen: die Kamera mit dem HUD oder nur die Kamera
 das für das HUD gemachte Bildschirmlayout erneut anbieten (Bearbeitungsmodus des Spiels)
 Wird angezeigt, solange die Gamepad-Oberfläche verwendet wird. Ziehe unsere Rahmen im Bearbeitungsmodus des Spiels.
@@ -986,7 +986,7 @@ Bemessen für
 Fernseher
 Monitor
 Tastensymbole
-die Symbole, die das Spiel für die Tasten deines Controllers zeigt: von selbst gefunden für den Controller in Gebrauch, oder die Art, die du wählst
+die Symbole für die Tasten deines Controllers: erkannt am Controller in Gebrauch, oder die Art, die du wählst
 Schriftart
 Layout des Spiels zurücksetzen
 Ausprobieren
@@ -1004,10 +1004,10 @@ Seine Einstellungen erscheinen hier, wenn es an ist.
 HUD
 Das Optionsfenster ist in diesem Client nicht verfügbar.
 Aktiviert
-das gesamte HUD; aus bringt die eigenen Rahmen des Spiels zurück
+das gesamte HUD. Aus: die Rahmen des Spiels kehren zurück
 Auch in der Maus-und-Tastatur-Oberfläche
-mit Maus und Tastatur sind die Rahmen, Namensplaketten, Hinweise und Fenster des HUDs dieselben wie mit Controller; nur die Aktionsleisten sind dort die des Spiels. Aus: Das HUD tritt zurück, solange die Gamepad-Oberfläche aus ist
-Rahmen des Spiels beiseitelegen
+mit Maus und Tastatur sind die Rahmen, Namensplaketten, Hinweise und Fenster des HUDs dieselben wie mit Controller; nur die Aktionsleisten sind die des Spiels. Aus: Das HUD ist ausgeblendet, solange die Gamepad-Oberfläche aus ist
+Rahmen des Spiels ausblenden
 blende die Spieler-, Ziel- und Fokusrahmen des Spiels aus, solange unsere angezeigt werden
 Chatfenster oben links
 verschiebe das Chatfenster nach oben links, solange das HUD läuft
@@ -1032,7 +1032,7 @@ Größe des Texts auf unseren Rahmen
 Rahmengröße
 Größe unserer Einheitenrahmen
 Deine Leisten im Kampf
-wie sichtbar deine Leisten, Begleiter und Fokus im Kampf sind, bis etwas Aufmerksamkeit verlangt
+wie sichtbar deine Leisten, Begleiter und Fokus im Kampf sind, bis etwas deine Aufmerksamkeit braucht
 Voll bei Gesundheit unter
 deine Leisten kehren vollständig zurück, wenn deine Gesundheit unter diesen Wert fällt
 Voll bei Mana unter
@@ -1040,7 +1040,7 @@ deine Leisten kehren vollständig zurück, wenn dein Mana unter diesen Wert fäl
 Spielerleiste im Leerlauf
 wie sichtbar die Spielerleiste bei voller Gesundheit oder außerhalb des Kampfes bleibt (0 blendet sie aus)
 Händler- und Bankhilfe
-die Schaltfläche Plunder verkaufen beim Händler fragt nach, was verkauft werden soll; schnelles Verschieben bei Händler und Bank
+drücke beim Händler Plunder verkaufen, um auszuwählen, was verkauft wird; schnelles Verschieben bei Händler und Bank
 Erweiterte Optionen anzeigen
 alle Einstellungen, nicht nur die Hauptschalter
 Spielerrahmen
@@ -1052,20 +1052,20 @@ eine kleine Begleiterleiste unter der Spielerleiste oder neben den senkrechten L
 Fokusrahmen
 unser Fokusrahmen
 schmale aufrechte Gesundheits- und Energieleisten neben deinem Charakter, für eine Third-Person-Ansicht (statt der Spielerleiste)
-Plunder verkaufen, wenn ein Händler geöffnet wird
-verkaufe Plunder nach deinen Regeln, sobald ein Händler geöffnet wird
+Plunder verkaufen, wenn du einen Händler öffnest
+verkaufe Plunder nach deinen Regeln, wenn du einen Händler öffnest
 Weiße Waffen und Rüstung sind Plunder
 weiße Waffen und Rüstungen als Plunder zählen (nie Werkzeuge, Angelruten, Ausrüstung mit Benutzen-Effekt oder mögliche Verbesserungen; es wird immer zuerst gefragt)
-Einlagern, wenn die Bank öffnet
-für die Bank markierte Gegenstände und, wenn eingeschaltet, was die Bank schon hat, kommen von selbst hinein
-die Option des Spiels; unser kleiner Rahmen folgt ihr
+Einlagern, wenn du die Bank öffnest
+für die Bank markierte Gegenstände und, wenn eingeschaltet, Gegenstände, von denen du dort schon welche hast, werden automatisch eingelagert
+die Option des Spiels; unser kleiner Rahmen erscheint, wenn sie eingeschaltet ist
 Abklingzeitmanager
 der Abklingzeitmanager des Spiels
 Persönliche Ressourcenanzeige
 deine Gesundheit und Ressource unter deinem Charakter
 Die Schlagtimer-Leisten des Spiels
-die spieleigenen Schlagleisten für Waffenhand, Schildhand und Distanzwaffe (Option des Spiels). Der Schlagtimer des HUD liest sie aus, braucht sie also eingeschaltet, und blendet sie aus, solange seine eigenen Leisten zu sehen sind
-Bank nimmt Reagenzien automatisch auf
+die Schlagleisten des Spiels für Waffenhand, Schildhand und Distanzwaffe (Option des Spiels). Der Schlagtimer des HUD beruht auf ihnen, also lass sie eingeschaltet; sie werden ausgeblendet, solange die Leisten des HUD zu sehen sind
+Reagenzien kommen automatisch in die Bank
 die Option des Spiels für die Bank
 Tooltip bei Beginn eines Buffs
 die Option des Spiels: der Tooltip eines Buffs erscheint kurz, wenn er angewendet wird (Gamepad-UI)
@@ -1128,27 +1128,27 @@ Gegenstandsrat
 Vorlagen
 Berufe
 %s  |  Gamepad-Oberfläche: %s  |  läuft: %s
-Spieler %s, Ziel %s, Haustier %s, Fokus %s  |  Spielrahmen beiseitegelegt: %s  |  Chat verschoben: %s
+Spieler %s, Ziel %s, Haustier %s, Fokus %s  |  Spielrahmen ausgeblendet: %s  |  Chat verschoben: %s
 native Optionen: Ziel des Ziels %s, Abklingzeitmanager %s, persönliche Ressourcen %s
 Textgröße %d%%  |  Textschatten: %s
 Händler- und Bankhilfe: %s  |  Autoverkauf: %s  |  weiße Ausrüstung ist Plunder: %s
 Leerlaufsichtbarkeit %d%%  |  Skalierung %d%%  |  Klassenfarben: %s
 Ein minimalistisches Action-Spiel-HUD für die Gamepad-Oberfläche.
 aktiviert
-deaktiviert: die eigenen Rahmen des Spiels sind zurück
+deaktiviert: die Rahmen des Spiels sind zurück
 auch in der Maus-und-Tastatur-Oberfläche nutzen: %s
-Spielrahmen beiseitegelegt: %s
+Spielrahmen ausgeblendet: %s
 Chat nach oben links verschoben: %s
 Klassenfarben: %s
 Dieser Client hat diese Option nicht.
-%s: %s (die eigene Option des Spiels)
-Das Spiel hat das gerade nicht akzeptiert.
+%s: %s (die Option des Spiels)
+Das konnte gerade nicht geändert werden.
 Händler- und Bankhilfe: %s
 Autoverkauf: %s
 weiße Ausrüstung ist Plunder: %s
 Händlerhilfe ist aus.
 Verwendung: /cchud sell [junk | recommended | white | green | blue]
-markierte Gegenstände einzahlen, wenn die Bank geöffnet wird: %s
+markierte Gegenstände einzahlen, wenn du die Bank öffnest: %s
 Verwendung: /cchud junk <item> (Shift-Klick auf den Gegenstand fügt ihn in die Chatzeile ein)
 Gegenstand %d: Plunder, wird mit dem Rest verkauft
 Gegenstand %d: behalten, nie verkauft
@@ -1172,32 +1172,32 @@ Fehlerliste geleert.
 Keine Fehler aufgezeichnet.
 %d Fehler aufgezeichnet (neueste zuletzt). /cchud errors clear leert die Liste.
 Status anzeigen
-das HUD ein- oder ausschalten (aus bringt die eigenen Rahmen des Spiels zurück)
+das HUD ein- oder ausschalten (aus: die Rahmen des Spiels kehren zurück)
 das HUD auch in der Maus-und-Tastatur-Oberfläche verwenden
 unseren Rahmen dafür verwenden oder den des Spiels
 schmale, aufrechte Gesundheits- und Kraftbalken neben deinem Charakter
-Ziel des Ziels (die eigene Option des Spiels, auch in dessen Menüs)
-der Abklingzeitmanager des Spiels (die eigene Option des Spiels)
-deine Gesundheit und Ressource unter deinem Charakter (die eigene Option des Spiels)
-der Tooltip, der erscheint, wenn ein Buff beginnt (die eigene Option des Spiels)
-die Spieler- und Zielrahmen des Spiels sichtbar lassen (an) oder beiseitelegen (aus)
+Ziel des Ziels (die Option des Spiels, auch in dessen Menüs)
+der Abklingzeitmanager des Spiels (die Option des Spiels)
+deine Gesundheit und Ressource unter deinem Charakter (die Option des Spiels)
+der Tooltip, der erscheint, wenn ein Buff beginnt (die Option des Spiels)
+die Spieler- und Zielrahmen des Spiels sichtbar lassen (an) oder ausblenden (aus)
 beim Händler: wählen, was verkauft wird (auch: sell junk, sell recommended, sell white | green | blue)
 zähle weiße Waffen und Rüstung als Plunder
 einen Gegenstand markieren: immer verkauft, nie verkauft oder für die Bank (Shift-Klick fügt ihn in die Chatzeile ein)
-an der Bank: einlagern, was die Bank schon hat, und alles für sie Markierte
+an der Bank: Gegenstände einlagern, von denen du dort schon welche hast, und alles für die Bank Markierte
 an der Bank: herausnehmen, wovon du schon etwas trägst
-einlagern, sobald die Bank öffnet
-die Bank nimmt Reagenzien automatisch auf (die eigene Option des Spiels)
+einlagern, sobald du die Bank öffnest
+Reagenzien kommen automatisch in die Bank (die Option des Spiels)
 Textgröße in Prozent (150 passt gut auf einem Fernseher)
 wie sichtbar die Spielerleiste bleibt, wenn nichts passiert (0 blendet sie aus)
 Größe der Rahmen in Prozent
-ziehe die Rahmen an die gewünschte Stelle (der Bearbeitungsmodus des Spiels kann das auch)
+ziehe die Rahmen an die gewünschte Stelle (das geht auch im Bearbeitungsmodus des Spiels)
 die Rahmen an ihre Ausgangsposition zurücksetzen
 einen kurzen erfundenen Kampf abspielen, um zu sehen, wie die Rahmen reagieren (erneut zum Beenden)
 gleiche das Angezeigte mit den Einstellungen ab (check listet jede Zeile auf)
 eine Beschreibung der Gamepad-Oberfläche dieses Clients speichern (zur Fehlersuche)
 diese Liste anzeigen
-die letzten Fehler des HUD, auch nach einem Neuladen (um sie zu melden)
+die letzten Fehler im HUD, auch nach einem Neuladen erhalten (um sie zu melden)
 Alle
 Rüstung
 Waffen
@@ -1213,7 +1213,7 @@ Reagenzien
 Sonstiges
 Nichts hier.
 Freie Plätze
-%s verkauft: der Händler kann es dir zurückverkaufen.
+%s verkauft. Du kannst es beim Händler zurückkaufen.
 Rüstung lässt sich im Kampf nicht wechseln.
 Schlüsselbund
 Rucksack
@@ -1252,7 +1252,7 @@ behalten
 für die Bank
 keine Markierung
 Kein freier Platz.
-Das Spiel wollte %s nicht auf Eure Gamepad-Leiste legen.
+%s konnte nicht auf Eure Gamepad-Leiste gelegt werden.
 %s liegt auf Eurer Gamepad-Leiste, Seite %d: %s.
 %s hängt am Mauszeiger: legt es auf eine Taste Eurer Gamepad-Leiste.
 Einen Bankfach-Taschenplatz für %s kaufen?
@@ -1300,7 +1300,7 @@ Nacht
 Mit %s
 Lagerboni in %d:%02d
 Die Lagerfeuerszene ist aus.
-Die Lagerfeuerszene wartet, bis du nicht mehr im Kampf bist.
+Die Lagerfeuerszene spielt, sobald du nicht mehr im Kampf bist.
 die Lagerfeuerszene jetzt abspielen
 Royal Flush
 Straight Flush bis %s
@@ -1313,7 +1313,7 @@ Zwei Paare: %s und %s
 Paar: %s
 Höchste Karte: %s
 Du bist am Fünf-Karten-Zank-Tisch an der Reihe.
-Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs: das HUD des Gebers hat sie verändert.
+Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.
 %s hat einen Fünf-Karten-Zank-Tisch für deine Gruppe eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.
 Gegen einen NSC-Spieler spielen
 Gegen %d NSC-Spieler spielen
@@ -1346,15 +1346,15 @@ Du bist dran
 Du bist dran: %d zum Mitgehen, %d s
 Du bist dran: %d s
 %s ist dran, %d s
-Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Links und rechts wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
-In deiner Gruppe ist kein Tisch offen. A eröffnet einen: deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
-Tisch von %s: %s. A setzt dich dazu.
-Wer sitzt, spielt mit. A gibt die erste Hand.
+Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
+In deiner Gruppe ist kein Tisch offen. Drücke A, um einen zu eröffnen; deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
+Tisch von %s: %s. Drücke A, um dich dazuzusetzen.
+Wer sitzt, spielt mit. Drücke A, um die erste Hand zu geben.
 Warte darauf, dass sich deine Gruppe setzt.
 Warte darauf, dass %s gibt.
 Gemischt mit der versiegelten Zahl jedes Platzes.
 %s hat alle Marken.
-Du hast keine Marken mehr. A startet ein neues Spiel, mit je %d Marken.
+Du hast keine Marken mehr. Drücke A, um ein neues Spiel zu starten, mit je %d Marken.
 Hand %d
 Gegen NSC-Spieler, Eröffnungseinwürfe %d und %d%s
 Tisch von %s, Eröffnungseinwürfe %d und %d%s
@@ -1398,12 +1398,12 @@ Eine Lektion nehmen
 Der Goblin überkauft sich. Du gewinnst %d.
 Du gewinnst %d.
 Du verlierst %d.
-Ausgeglichen: Deine Einwürfe kommen zurück.
+Ausgeglichen: Du bekommst deine Einwürfe zurück.
 Ein Volltreffer einer Fraktion! Du gewinnst %d und die Glücksmünze.
 Ein Volltreffer! Du gewinnst %d.
 Ein Volltreffer einer Fraktion zahlt 2 zu 1! Du gewinnst %d.
 Kodoansturm! Fünf Karten: Du gewinnst %d.
-Ein Remis: Dein Einwurf kommt zurück.
+Ein Remis: Du bekommst deinen Einwurf zurück.
 Über 21: Du verlierst %d.
 Der Goblin hat einen Volltreffer. Du verlierst %d.
 Der Goblin gewinnt. Du verlierst %d.
@@ -1411,7 +1411,7 @@ Der Goblin konnte nicht alles zahlen.
 Die Glücksmünze hat eine Karte zurückgenommen.
 Kodoansturm
 Du: %d
-Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Ein Volltreffer einer Fraktion bringt sie dir, und sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
+Kodoansturm: Fünf Karten, ohne sich zu überkaufen, gewinnen die Hand. Die Glücksmünze: Du verdienst sie mit einem Volltreffer einer Fraktion; sie nimmt die nächste Karte zurück, mit der du dich überkaufst.
 Du hast den Beutel des Goblins geleert! Die Partie gehört dir.
 Der Beutel des Goblins ist leer, aber %s hat mehr Marken als du: Die Partie geht an diesen Spieler.
 Du hast keine Marken mehr: Der Goblin gewinnt die Partie.
@@ -1432,12 +1432,12 @@ Verliert
 Über 21
 %s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.
 Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.
-Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gebers hat sie verändert.
+Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.
 Du setzt dich…
 %s spielt die eigene Hand.
 Du hast keine Marken mehr: Du schaust beim Rest dieser Partie zu.
 Dein Einwurf liegt. Warten auf die anderen.
-Stelle deinen Einwurf mit dem d-pad ein, dann legt A ihn hin.
+Stelle deinen Einwurf mit dem Steuerkreuz ein, dann drücke A, um ihn hinzulegen.
 Diese Hand hast du ausgesetzt.
 Goblin-Zweiundzwanzig
 Raus
@@ -1448,7 +1448,7 @@ Der Goblin: %d
 Der Goblin: %d offen
 Der Goblin
 Beutel des Goblins: %d
-Stelle deinen Einwurf mit dem d-pad ein, dann gibt A.
+Stelle deinen Einwurf mit dem Steuerkreuz ein, dann drücke A, um zu geben.
 Die anderen spielen ihre Hände.
 Der Goblin zieht, bis er die beste stehende Hand schlägt oder sich überkauft.
 %d Marken und die Glücksmünze
@@ -1460,11 +1460,11 @@ Du hast den Beutel des Goblins geleert!
 Der Goblin gewinnt die Partie
 Du verlierst %d
 Ein Remis
-Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken allein bleiben erhalten
+Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken werden gespeichert
 Du bist am Flunkerknochen-Tisch an der Reihe.
-Die Knochen von Runde %d passen nicht zu den versiegelten Zahlen des Tischs: Das HUD des Gastgebers hat sie verändert.
+Die Knochen von Runde %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gastgebers hat sie verändert.
 %s hat einen Flunkerknochen-Tisch für deine Gruppe eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.
-Keine Marken mehr: Der Tisch gibt dir einen neuen Stapel von %d.
+Keine Marken mehr: Du bekommst einen neuen Stapel von %d.
 Gegen einen Goblin spielen
 Gegen %d Goblins spielen
 Verlassen: erneut drücken
@@ -1481,8 +1481,8 @@ Flunkerknochen
 Runde %d
 Gegen Goblins
 Tisch von %s
-Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Links und rechts wählen, wie viele Goblins mitspielen. Tritt einer Gruppe bei, um mit deinen Freunden zu spielen.
-Wer sitzt, spielt mit. A wirft die erste Runde.
+Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe bei, um mit deinen Freunden zu spielen.
+Wer sitzt, spielt mit. Drücke A, um die erste Runde zu werfen.
 Warte darauf, dass %s wirft.
 Geworfen wird mit der versiegelten Zahl jedes Platzes.
 Dein Gebot
@@ -1707,10 +1707,10 @@ Verdient durch den Sieg über einen Elite, einen seltenen Gegner oder einen Boss
 Verdient durch den Sieg über %d %s (bisher %d)
 Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
 Besiege %d %s
-Tinderbox-Partie %d: Ein HUD hat eine Karte gespielt, die es nicht hatte.
-Tinderbox-Partie %d: Das HUD des Gastgebers ließ eine Karte gegen die Regeln durch.
+Tinderbox-Partie %d: Eine Karte wurde gespielt, die ihr Spieler nicht hatte.
+Tinderbox-Partie %d: Das HUD des Gastgebers hat eine Karte zugelassen, die gegen die Regeln verstößt.
 Du bist dran bei Tinderbox.
-%s hat einen Tinderbox-Tisch eröffnet. /cchud tinderbox, um dich hinzusetzen.
+%s hat einen Tinderbox-Tisch eröffnet. Gib /cchud tinderbox ein, um dich hinzusetzen.
 Zielattrappe
 Gegen die Zielattrappe spielen
 Aus dem Draft nehmen
@@ -1823,7 +1823,7 @@ Eine Falle, verdeckt
 Block verfällt (%d)
 Gift -%d
 vier Totems: +%d Energie
-Glut schaltet deine Klassenkarten frei, eine nach der anderen.
+Verdiene Glut, um deine Klassenkarten freizuschalten, eine nach der anderen.
 Die nächste in %d.
 Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
 %d von %d Glut für %s
@@ -1874,18 +1874,18 @@ SO
 O
 NO
 Der Questkompass ist aus: /cchud compass on
-Der Kompass muss wissen, wo du bist, und das Spiel sagt es hier nicht.
+Der Kompass braucht deine Position, und das Spiel gibt sie hier nicht an.
 Questkompass: Platz
 oben am Bildschirm, oder unten am Platz der Erfahrungsleiste (die Leiste kommt dann nach oben)
 Questkompass: folgt der Kamera
-der Kompass zeigt, wohin die Kamera blickt, nicht, wohin Eure Figur schaut (das ist verschieden, wenn der Stick die Figur ohne die Kamera dreht); aus: die Blickrichtung Eurer Figur
+der Kompass folgt der Blickrichtung der Kamera statt der Blickrichtung Eurer Figur (das ist verschieden, wenn der Stick die Figur ohne die Kamera dreht). Aus: die Blickrichtung Eurer Figur
 ein paar Markierungen auf dem Questkompass, um dich herum, für zwanzig Sekunden
 Angelmodus: aus.
-Die Trigger können nicht deine Angeltaste sein: Mit ihnen wählt das Spiel, welche Gamepad-Leiste vorne ist, und Angeln darauf bringt das Spiel dazu, seine eigenen Tasten zu verweigern. Du angelst mit %s.
+Die Trigger können nicht deine Angeltaste sein. Sie wechseln zwischen den Gamepad-Leisten, und Angeln auf einem davon bringt die eigenen Tasten des Spiels zum Versagen. Du angelst mit %s.
 Angeln: %s zum Auswerfen
 Angeln: %s oder hier klicken zum Auswerfen
 Angeln: hier klicken zum Auswerfen
-Kein Köder: %s zweimal für %s
+Kein Köder: drücke %s zweimal für %s
 %s, um die Angel wegzustecken
 Hier klicken, um die Angel wegzustecken
 %s für deine Fänge, Köder und die Gilden-Bestenliste
@@ -1897,16 +1897,16 @@ Angelmodus: %s zum Auswerfen, und noch einmal zum Anschlagen, wenn der Schwimmer
 Rechtsklick auf den Schwimmer zum Anhauen, oder hier klicken zum erneuten Auswerfen
 Der Angelmodus braucht eine Angelrute in deinen Händen.
 Du beherrschst Angeln nicht.
-Angelmodus: eine Taste wirft aus und hakt
+Angelmodus: mit einer Taste auswerfen und haken
 Angeltaste: %s
 Mit einem Druck neu auswerfen
-solange der Schwimmer draußen ist, holt deine Angeltaste den Fisch ein und A wirft mit einem Druck neu aus; aus: A gehört dir
+solange der Schwimmer draußen ist, drücke deine Angeltaste, um den Fisch einzuholen, und A, um mit einem Druck neu auszuwerfen. Aus: A funktioniert wie gewohnt
 Köder mit Doppeldruck
-drücke deine Angeltaste zweimal schnell: der zweite Druck bringt den besten Köder aus deinen Taschen an die Angel, wenn sie keinen hat
+drücke deine Angeltaste zweimal schnell, um den besten Köder aus deinen Taschen an die Angel zu bringen, wenn sie keinen hat
 Gamepad-Leisten beim Angeln ausblenden
-mit einer Angel in der Hand sind die Gamepad-Leisten ausgeblendet, damit das Wasser frei zu sehen ist; die Angelanzeige zeigt die Taste zum Auswerfen. Sie sind zurück, sobald ein Kampf beginnt oder die Angel weggesteckt wird
-Ein-Tasten-Angeln vorerst aus oder wieder an (mit einer Angel in der Hand ist es von selbst an)
-die Taste, mit der du angelst: zu Beginn deine Interaktionstaste (Quadrat oder X), oder jede andere außer den Triggern, die gehören dem Spiel für seine Leisten
+mit einer Angel in der Hand sind die Gamepad-Leisten ausgeblendet, damit du das Wasser klar sehen kannst; die Angelanzeige nennt die Taste zum Auswerfen. Die Leisten kommen zurück, sobald ein Kampf beginnt oder du die Angel wegsteckst
+Ein-Tasten-Angeln vorerst aus oder wieder an (mit einer Angel in der Hand schaltet es sich automatisch ein)
+deine Angeltaste: standardmäßig deine Interaktionstaste (Quadrat oder X), oder jede andere außer den Triggern, die die Leisten des Spiels wechseln
 Durotars Küste ist roter Fels und warmes Flachwasser. Die Trolle der Echoinseln sagen, die Makrelen ziehen am dichtesten, wenn die Flut den Duft der Kochfeuer von den Inseln herüberträgt.
 Die Seen von Mulgore sind klein, klar und geduldig. Die Tauren angeln dort so, wie sie alles andere tun: langsam und mit Dank.
 Jede Oase im Brachland ist ein Treffpunkt. Was auch immer dort bei Tag trinkt, bei Nacht schwimmt etwas darunter.
@@ -2007,7 +2007,7 @@ Köder %s
 Kein Köder
 Gefangen %d
 Einfacher Haken
-Das ist das Spiel, wie es kommt, mit gleichmäßiger Reichweite, einem gleichmäßigen Fisch und dem vollen Gewicht für einen neugierigen.
+Der Standardköder: gleichmäßige Reichweite, ein gleichmäßiger Fisch und das volle Gewicht für einen neugierigen.
 Glänzender Spinner
 Sein Blitzen trägt weit, also reicht dein Köder ein Drittel weiter und die Anzeige füllt sich schneller. Er lockt die auffälligen Fische an, darum kommt eine feine Zeichnung etwa doppelt so oft vor, aber ein neugieriger Fisch bringt nur das halbe Gewicht.
 Bleigewicht
@@ -2030,9 +2030,9 @@ Das Angelspiel wird mit einem Controller gespielt, in der Gamepad-Oberfläche.
 Das Angelspiel ist aus: /cchud fishgame on
 Das Angelspiel spielst du mit einer Angelrute in der Hand.
 Ein Spiel, während der Schwimmer draußen ist
-mit einer Angelrute in der Hand wird auf der Zauberleiste ein kleines Spiel angeboten, und eine Taste startet es (nur diese Taste wird belegt, nie eine, die dein Angeln braucht): halte einen Abzug und dein Köder läuft die Schnur entlang, lass los und er treibt zurück; halte ihn beim Schatten des Fisches. Je besser du spielst, desto schwerer das erfundene Gewicht deines nächsten Fangs. Dieselbe Taste legt es weg. Es berührt weder Auswurf noch Fang
+mit einer Angelrute in der Hand wird auf der Zauberleiste ein kleines Spiel angeboten; drücke eine Taste, um es zu starten (nur diese Taste wird belegt, nie eine, mit der du angelst): halte einen Abzug und dein Köder läuft die Schnur entlang, lass los und er treibt zurück; halte ihn beim Schatten des Fisches. Je besser du spielst, desto schwerer das erfundene Gewicht deines nächsten Fangs. Drücke dieselbe Taste, um es wegzulegen. Auswurf und Fang bleiben unberührt
 Feldführer auf der Taste des Angelspiels
-mit einer Angel in der Hand und ohne ausgeworfene Schnur öffnet die Taste des Angelspiels (Y) den Feldführer auf der Seite Fische, wo deine Fänge, deine Köder und die Bestenliste deiner Gilde stehen; solange der Schwimmer draußen ist, gehört sie wie bisher dem Spiel. Keine weitere Taste wird belegt. Aus: zwischen den Würfen tut die Taste, was sie vorher tat
+mit einer Angel in der Hand und ohne ausgeworfene Schnur drücke die Taste des Angelspiels (Y), um den Feldführer auf der Seite Fische zu öffnen, mit deinen Fängen, deinen Ködern und der Bestenliste deiner Gilde; solange der Schwimmer draußen ist, funktioniert die Taste wie bisher für das Angelspiel. Keine weitere Taste wird belegt. Aus: zwischen den Würfen funktioniert die Taste wie gewohnt
 mit einer Angelrute in der Hand: das Angelspiel starten, oder es weglegen und zurückholen
 Alle Fische
 Deine Fänge
@@ -2058,11 +2058,11 @@ Schwerster: %s, in %s
 Zuerst gefangen: %s
 Du kennst diesen Fisch ganz, mit drei Sternen in allen vier.
 Noch nicht gefangen
-Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Der Führer berichtigt es nach dem, was du selbst sammelst.
+Dem Hörensagen nach heißt: was Sammler über die alte Welt erzählen. Was du selbst sammelst, ersetzt es.
 Wo
 Hier gefangen: %d
 Hier gefundene Arten: %d
-Gehört dir. %s nimmt ihn in Gebrauch.
+Gehört dir. Drücke %s, um ihn zu benutzen.
 Die Köder sind für das Angelspiel, und das ist aus (/cchud fishgame on).
 Nach Name
 Nach Preis
@@ -2084,14 +2084,14 @@ du
 Du bist in keiner Gilde. Die Bestenliste ist für die Angler einer Gilde.
 Tritt bei, um deine besten Fänge mit deiner Gilde zu teilen und ihre zu sehen. Nur deine Gilde hört davon, und bevor du beitrittst, geht nichts hinaus.
 Noch nichts von deiner Gilde gehört. Deine besten Fänge gehen an deine Gilde, und ihre kommen hierher.
-Von %d Anglern deiner Gilde gehört. Jeder Fang ist so, wie ihr eigenes HUD ihn meldet.
+Von %d Anglern deiner Gilde gehört. Jeder Fang ist so, wie ihr HUD ihn gemeldet hat.
 Gilden-Bestenliste: nicht beigetreten
 Gilden-Bestenliste: Hier hat noch kein Gildenmitglied einen Fang
 Gilden-Bestenliste: Du hältst hier %d von %d Rekorden
 Der schwerste deiner Gilde hier: %s, %s
 Der schwerste deiner Gilde hier ist deiner: %s
 Die Angel-Bestenliste deiner Gilde
-beigetreten: deine besten Fänge gehen still an deine Gilde, und die deiner Gildenmitglieder kommen auf die Gilden-Bestenliste der Seite Fische im Feldführer, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
+beigetreten: deine besten Fänge werden im Hintergrund an deine Gilde gesendet, und die Fänge deiner Gildenmitglieder erscheinen auf der Gilden-Bestenliste der Seite Fische im Feldführer, so wie ihre HUDs sie melden. Aus: nichts wird gesendet oder gelesen
 Flug
 Landung vorzeitig
 Landung am nächsten Flugpunkt
@@ -2147,7 +2147,7 @@ warme, nasse Luft und der Geruch des Moors
 Flüge: dein Reittier entlang der Leiste
 ein Greif, ein Windreiter oder eine Fledermaus (was der Flugmeister dir gab) gleitet die Flugleiste entlang zu deinem Landeplatz
 Flüge: das Wetter am Ziel
-in der letzten halben Minute eines Flugs sagt dein Charakter, was der Bericht vom Landeort über das Wetter sagt: das Wetter des Spiels dort, sobald du darüber bist, sonst wie der Ort gewöhnlich ist (heiß und schwül im Schlingendorntal, Schnee unter den Füßen in Dun Morogh). Auf dem Bildschirm, wenn die Erzählung eingeschaltet ist, sonst im Chat mit der Tageszeit
+in der letzten halben Minute eines Flugs erwähnt dein Charakter den Wetterbericht vom Landeort: das Wetter des Spiels dort, sobald du darüber bist, sonst wie der Ort gewöhnlich ist (heiß und schwül im Schlingendorntal, Schnee unter den Füßen in Dun Morogh). Auf dem Bildschirm, wenn die Erzählung eingeschaltet ist, sonst im Chat mit der Tageszeit
 die Flugstrecken mit bekannter Zeit auflisten
 jedes Netz zählt %d%% statt %d%%
 Netze fliegen %d%% bis %d%% so schnell
@@ -2267,7 +2267,7 @@ Abstürze: %d, -%d Gold
 +%d Bonusgold: die Runde, in der du gelandet bist, nicht auf der Bestenliste
 Erster auf der Bestenliste!
 Das Ende des Flugs
-Das leichte Spiel bekommt keinen Platz auf der Bestenliste
+Leichte Läufe kommen nicht auf die Bestenliste
 Platz %d von %d auf der Bestenliste
 Diesmal nicht auf der Bestenliste
 Das Flugspiel wird mit einem Controller gespielt, in der Gamepad-Oberfläche.
@@ -2291,7 +2291,7 @@ ein Treffer vernebelt deine Netzkanone kürzer
 auf einem Flug: das Flugspiel starten, oder es in große Höhe bringen und zurück
 das Flugspiel: die Bestenliste aller Läufe, dein Fluggold und deine Verbesserungen
 Flugspiel: die Bestenliste deiner Gilde
-beigetreten: ein Flug, der es auf deine Bestenliste schafft, geht still an deine Gilde, und die Flüge deiner Gildenmitglieder kommen am Ende eines Flugs mit auf die Liste, nach geschafften Runden geordnet, jeder so, wie ihr eigenes HUD ihn meldet; aus: nichts wird gesendet oder gelesen
+beigetreten: ein Flug, der es auf deine Bestenliste schafft, wird im Hintergrund an deine Gilde gesendet, und die Flüge deiner Gildenmitglieder kommen am Ende eines Flugs mit auf die Liste, nach geschafften Runden geordnet, so wie ihre HUDs sie melden. Aus: nichts wird gesendet oder gelesen
 Filmische Flüge: die Kamera kreist um dich
 im Film kreist die Kamera langsam um dich und dein Reittier, eine ganze Runde in etwa anderthalb Minuten, und kommt vor der Landung wieder hinter dich. Aus: eine ruhige Einstellung
 Offline
@@ -2328,9 +2328,9 @@ manche entkommen unter %d
 Stellen, die Ihr auf dieser Karte kennt: %d. Die nächste ist %d Meter entfernt.
 Stellen, die Ihr kennt: %d, die meisten davon in %s.
 Dem Hörensagen nach von Humanoiden um Stufe %d bis %d.
-Noch kein Ort vermerkt. Plündert eines, und der Führer merkt sich, wo.
+Noch kein Ort vermerkt. Plündert eines, und der Ort wird vermerkt.
 Tiere leben überall, also ist kein Ort der beste.
-Niemand hat dem Feldführer gesagt, wo. Holt eins, und er merkt sich den Ort.
+Noch kein Ort bekannt. Holt eins, und der Ort wird vermerkt.
 %d in der Bank
 %d bei Euren anderen Charakteren
 Ihr besitzt %d
@@ -2348,7 +2348,7 @@ Bringt im Auktionshaus %s pro Stück.
 Das sind Preise für je ein Stück. Wie viel du in einer Stunde sammelst, liegt bei dir.
 nach dem Anteil des Auktionshauses
 Hergestellt mit Eurem Beruf %s.
-Noch zu wenige Preise. Besucht ein Auktionshaus, dann füllt sich diese Seite.
+Noch zu wenige Preise. Besucht ein Auktionshaus, um diese Seite zu füllen.
 Was sich lohnt, nach den Preisen, die Ihr zuletzt im Auktionshaus gesehen habt.
 %d Dinge, die Ihr sammeln könntet, haben noch keinen Preis.
 vor %d Min.
@@ -2361,7 +2361,7 @@ gestern
 [Feldführer] %s: Eintrag vollständig
 [Feldführer] %s: mehr erfahren
 Neues im Feldführer
-eine Zeile im Chat, wenn Euer Feldführer etwas lernt: Art und Heimat einer Kreatur, ihre Gewohnheiten, was sie bei sich trägt, einen neuen Ort. Bis zum Ende eines Kampfes zurückgehalten
+eine Zeile im Chat, wenn Ihr etwas Neues für Euren Feldführer lernt: Art und Heimat einer Kreatur, ihre Gewohnheiten, was sie bei sich trägt, einen neuen Ort. Bis zum Ende eines Kampfes zurückgehalten
 was es ist und wo es lebt
 seine Gewohnheiten
 was es bei sich trägt
@@ -2411,7 +2411,7 @@ von Euch besiegt
 noch nicht bekämpft
 Nach meisten Siegen
 Lesen
-Noch keine Kreatur getroffen. Jede, die Ihr seht, kommt hier hinein, und jede, die Ihr besiegt, lehrt Euch mehr über ihre Art.
+Noch keine Kreatur getroffen. Jede Kreatur, die Ihr seht, kommt hier hinein, und mit jeder, die Ihr besiegt, erfahrt Ihr mehr über ihre Art.
 Noch kein Tier getroffen. Die Wölfe, Eber und Hasen, denen Ihr begegnet, kommen hier hinein.
 %d Orte darin
 einmal besucht
@@ -2448,7 +2448,7 @@ Gelernt am %s von %s.
 Davor: %s
 Bekannte Kreaturen: %d (%d ganz).  Orte: %d.  Von all Euren Charakteren geteilt.
 Öffnen
-Noch nichts hier. Jedes Wesen, jeder Ort und jeder Fund, den der Feldführer festhält, erscheint hier, das Neueste zuerst, und ebenso alles, was er neu über sie erfährt.
+Noch nichts hier. Jedes Wesen, jeder Ort und jeder Fund im Feldführer erscheint hier, das Neueste zuerst, und ebenso alles, was du neu über sie erfährst.
 Flugspiel
 Angel-Bestenliste der Gilde
 deine Gruppe
@@ -2484,19 +2484,19 @@ Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu 
 Erfolge: %d von %d
 Marken %d (am meisten: %d). Gewonnene Spiele %d von %d.
 Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder am Tisch deiner Gruppe.
-Noch keine Läufe. Das Flugspiel läuft während eines Flugs.
+Noch keine Läufe. Spiele das Flugspiel während eines Flugs.
 Deiner: %d Runden, %s
 Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
 %s: %d Runden, %s
 Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
 %s: %s, %.1f Pfund
 ein Fisch
-A öffnet es. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
-A öffnet es. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
-A öffnet es. Der Goblin gibt immer und spielt, um dich zu schlagen. Eine Lektion bringt dir bei, die Zählung zu führen.
-A öffnet es. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.
-Das Flugspiel beginnt während eines Flugs. Die besten Läufe deiner Gildenmitglieder kommen herein, während sie fliegen.
-Dein bester Fang jeder Art geht an deine Gilde, und ihre kommen zu dir. Den Rest zeigt die Seite Fische.
+Drücke A, um es zu öffnen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
+Drücke A, um es zu öffnen. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
+Drücke A, um es zu öffnen. Der Goblin gibt immer und spielt, um dich zu schlagen. Nimm eine Lektion, um zu lernen, die Zählung zu führen.
+Drücke A, um es zu öffnen. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.
+Spiele das Flugspiel während eines Flugs. Die besten Läufe deiner Gildenmitglieder erscheinen, während sie fliegen.
+Dein bester Fang jeder Art wird an deine Gilde gesendet, und ihre an dich. Der Rest steht auf der Seite Fische.
 HUD %s, gehört über %s, %s
 In deiner Gruppe: kein HUD gehört
 Lieblingsspiele: %s.
@@ -2515,37 +2515,37 @@ Deine Gildennotiz sagt, dies ist ein Twink von %s.
 Twink von %s, laut Gildennotiz.
 Gildennotizen nennen diese als deine Twinks: %s.
 Ihre Twinks, laut Gildennotizen: %s.
-In deiner Gruppe. Ihr HUD wurde nicht gehört: Vielleicht haben sie es nicht, oder ihre Nachrichten erreichen dich noch nicht.
-Ihr HUD gibt Version %s an.
+In deiner Gruppe. Noch keine Nachricht von ihrem HUD: Vielleicht haben sie es nicht, oder ihre Nachrichten haben dich noch nicht erreicht.
+Ihr HUD: Version %s.
 Zuletzt gehört %s, über %s.
 In deiner Gruppe.
 Spielt: %s.
 Noch keine Spiele bekannt.
-Auf deiner Ignorierliste: Was ihr HUD über sie sagt, wird nicht gezeigt.
-Kein MyPlace gehört: Ihr HUD ist älter oder hat dich noch nicht gegrüßt.
+Auf deiner Ignorierliste: Die Angaben ihres HUD sind ausgeblendet.
+Kein MyPlace empfangen: Ihr HUD ist älter oder hat dir noch keinen Gruß gesendet.
 Ihr MyPlace bleibt privat.
-Ihr MyPlace, wie ihr HUD ihn angibt:
+Ihr MyPlace:
 Länger nicht gehört: Vielleicht haben sie sich abgemeldet.
 MyPlace: %s
 Add me on MyPlace: deine Lieblingsspiele und Bestwerte
-Nicht geteilt: Andere HUDs sehen nur, dass du das HUD hast
+Nicht geteilt: Andere Spieler sehen nur, dass du das HUD hast
 Meinen MyPlace teilen
-An: Deine Lieblingsspiele und Bestwerte gehen mit deinem Gruß mit
-Aus: Andere HUDs sehen nur, dass du das HUD hast
+An: Deine Lieblingsspiele und Bestwerte werden mit deinem Gruß gesendet
+Aus: Andere Spieler sehen nur, dass du das HUD hast
 Lieblingsspiel: %s
 Eines deiner Lieblingsspiele
 Kein Lieblingsspiel
 %s (dieser Charakter)
 Verknüpft: anderen als einer deiner Charaktere gezeigt
-Nicht verknüpft: für andere ein eigener Spieler
-Was die HUDs anderer Spieler über %s hören:
-Nicht geteilt: Andere HUDs hören nur, dass %s das HUD hat, seine Version und die Spiele, die es spielen kann. Geteilt würden sie hören:
+Nicht verknüpft: für andere als eigener Spieler angezeigt
+Was andere Spieler von %s sehen:
+Nicht geteilt: Andere Spieler sehen nur, dass %s das HUD hat, seine Version und die Spiele, die es spielen kann. Wenn geteilt, würden sie sehen:
 Dein HUD: Version %s.
-Die Verbindung zu den HUDs anderer Spieler ist aus: Gerade hört niemand deinen MyPlace.
-Add me on MyPlace. A öffnet deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe hört eine Änderung kurz danach, deine Gilde bei deinem nächsten Einloggen.
-An: Andere HUDs hören deine Lieblingsspiele, deine Bestwerte und die Charaktere, die du verknüpft hast. Aus: Sie hören nur, dass du das HUD hast, seine Version und die Spiele, die es spielen kann – ein Spiel am Tisch braucht das.
+Die Verbindung zu den HUDs anderer Spieler ist aus, daher kann niemand deinen MyPlace sehen.
+Add me on MyPlace. Drücke A für deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe sieht eine Änderung kurz danach, deine Gilde bei deinem nächsten Einloggen.
+An: Andere Spieler sehen deine Lieblingsspiele, deine Bestwerte und die Charaktere, die du verknüpft hast. Aus: Sie sehen nur, dass du das HUD hast, seine Version und die Spiele, die es spielen kann; das braucht ein Spiel am Tisch.
 Deine Lieblingsspiele erscheinen in deinem MyPlace.
-Verknüpfte Charaktere erscheinen im MyPlace der anderen als die eines Spielers. Nichts sonst verknüpft deine Charaktere: nur die, die du hier verknüpfst, und eine Gildennotiz wie „Twink von Remy“.
+Verknüpfte Charaktere erscheinen im MyPlace der anderen als die eines Spielers. Deine Charaktere werden nur hier verknüpft oder durch eine Gildennotiz wie „Twink von Remy“.
 Spiele
 Spieler
 Fragen, wer in der Nähe ist
@@ -2554,9 +2554,9 @@ Wer es spielt
 Noch niemand gehört.
 Gleich auf all deinen Charakteren
 Teilen, Lieblingsspiele und verknüpfte Charaktere. Die Bestwerte gehören zu diesem Account, außer Kreaturenkarten, die jeder Charakter selbst verdient.
-A bittet jedes HUD, das dich hören kann, zu antworten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
-Ein HUD wird auch gehört, wenn es Hallo sagt: wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
-A bittet ihr HUD zu antworten. Die Antwort erscheint im Chat, mit dem Weg, auf dem sie zurückkam.
+Drücke A, um jedes HUD in Reichweite um Antwort zu bitten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
+Ein HUD sendet auch einen Gruß, wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
+Drücke A, um ihr HUD um Antwort zu bitten. Die Antwort erscheint im Chat, mit dem Weg, den sie genommen hat.
 Die Verbindung zu den HUDs anderer Spieler ist aus: Schalte sie in den Optionen ein, um hier andere Spieler zu sehen.
 Spieler mit dem HUD gehört: %d (%d kürzlich).  Du bist in %s.
 einer Gruppe und einer Gilde
@@ -2577,48 +2577,48 @@ Anpingen
 Hier gibt es nichts zu zeigen.
 Der Feldführer
 Halte %s, um ihn zu öffnen
-Halte %s eine halbe Sekunde, um ihn zu öffnen oder zu schließen. Ein kurzer Druck gehört weiter dem Spiel und tut, was er immer getan hat.
+Halte %s eine halbe Sekunde, um ihn zu öffnen oder zu schließen. Ein kurzer Druck funktioniert wie gewohnt.
 %s + %s tut dasselbe.
-Die Feldführer-Tasten im Spielmenü und auf deiner Gamepad-Leiste öffnen ihn ebenfalls.
-LB und RB blättern durch die Seiten, das Steuerkreuz geht die Liste hinauf und hinunter. B schließt ihn.
+Du kannst ihn auch mit den Feldführer-Tasten im Spielmenü und auf deiner Gamepad-Leiste öffnen.
+Blättere mit LB und RB durch die Seiten und gehe mit dem Steuerkreuz die Liste hinauf und hinunter. Drücke B, um ihn zu schließen.
 Er füllt sich beim Spielen: die Kreaturen, die du bekämpfst, die Orte, die du durchwanderst, was du sammelst und was es einbringt.
-%s sortiert sie und bewegt, worauf du zeigst
-Bei offenen Taschen sortiert %s sie. Die Taschen des Spiels bleiben, wie sie sind; das HUD fügt nur die Taste hinzu.
-Beim Händler, an der Bank, im Handel oder am Briefkasten bewegt %s den Gegenstand, auf den du zeigst. Ein Druck genügt, du brauchst kein Menü zum Verkaufen oder Einlagern.
+Drücke %s, um sie zu sortieren und zu bewegen, worauf du zeigst
+Drücke bei offenen Taschen %s, um sie zu sortieren. Die Taschen des Spiels bleiben unverändert; das HUD fügt nur die Taste hinzu.
+Drücke beim Händler, an der Bank, im Handel oder am Briefkasten %s, um den Gegenstand zu bewegen, auf den du zeigst. Ein Druck verkauft oder lagert ihn ein, ohne Menü.
 Halte %s auf einem Gegenstand, um ihn anzuprobieren, zu markieren, seine Details zu sehen oder ihn zu zerstören.
-Außerhalb dieser Fenster gehört %s wieder dem Spiel.
+Außerhalb dieser Fenster funktioniert %s wie gewohnt.
 Händler und Schlau verkaufen
 Verkauft, wofür ein Händler am besten zahlt
-Schlau verkaufen steht neben den Reitern des Händlers. Es listet auf, was es verkaufen würde, und wartet auf dein Ja, damit nichts aus Versehen weggeht.
-Sobald du dir das Auktionshaus angesehen hast, behält es, was sich dort besser verkauft und was deine Berufe noch brauchen.
+Schlau verkaufen ist neben den Reitern des Händlers. Es listet auf, was es verkaufen würde, und lässt dich bestätigen, damit nichts aus Versehen verkauft wird.
+Sobald du das Auktionshaus besucht hast, werden Gegenstände behalten, die sich dort besser verkaufen, und Gegenstände, die deine Berufe noch brauchen.
 Was du zum Behalten markierst, wird nie verkauft.
 Questgespräch
 Ein Gespräch wird zur Szene
 Du und der NPC steht euch gegenüber, mit seinen Worten, dem Questauftrag und den Belohnungen auf einem Bildschirm.
-Der rechte Stick scrollt lange Texte. Das Fenster des Spiels arbeitet darunter weiter, also tut der Controller dort, was er immer tut.
+Scrolle lange Texte mit dem rechten Stick. Das Fenster des Spiels funktioniert darunter weiter, also funktioniert der Controller dort wie gewohnt.
 Anfangs ist es aus, weil es noch neu ist. Schalte es in den Optionen des HUD ein.
 Dungeons auf der Karte
 %s auf der Weltkarte
 Öffne die Weltkarte und drücke %s: die Dungeons der Zone, die du ansiehst, jeder mit Karte und Bossen.
-Noch einmal %s oder B schließt sie, und die Karte des Spiels ist wie zuvor.
+Drücke noch einmal %s oder B, um sie zu schließen; die Karte des Spiels bleibt unverändert.
 In einem Dungeon öffnet sich die Weltkarte mit seiner Karte, auf der Ebene, auf der du warst.
 Angeln mit einer Taste
-Mit einer Angel in der Hand wirft Interagieren aus
-Mit einer Angel in der Hand wirft deine Interaktionstaste aus. Wenn der Schwimmer zuckt, holt dieselbe Taste den Fisch ein.
+Mit einer Angel in der Hand Interagieren drücken zum Auswerfen
+Mit einer Angel in der Hand drücke deine Interaktionstaste, um auszuwerfen. Wenn der Schwimmer zuckt, drücke sie noch einmal, um den Fisch einzuholen.
 Drück sie zweimal schnell, um einen Köder an die Angel zu machen.
-B steckt die Angel weg und gibt dir deine Waffen zurück.
-Im Kampf tut es nie etwas, und /cchud fish pausiert es, wenn du die Taste für dich willst.
+Drücke B, um die Angel wegzustecken und deine Waffen zurückzunehmen.
+Im Kampf ist es nie aktiv, und /cchud fish pausiert es, wenn du die Taste zurückhaben willst.
 Optionen und Module
 Optionen > AddOns > ControllerCam > HUD
 Jeder Teil des HUD hat dort einen Schalter. Ein Teil, den du ausschaltest, wird nach dem nächsten Neuladen nicht mehr geladen und kostet nichts.
 Wo das Spiel eine eigene Einstellung hat, nutzt das HUD diese, damit die Menüs des Spiels und des HUD immer übereinstimmen.
-Das Zahnrad oben im Feldführer öffnet sie, ebenso /cchud config.
+Öffne sie mit dem Zahnrad oben im Feldführer oder mit /cchud config.
 (aus)
 In deinen Optionen ausgeschaltet.
-Was das HUD dem Controller hinzufügt, und warum. Diese Seite bleibt im Feldführer, als letzter Reiter.
+Was das HUD dem Controller hinzufügt, und warum. Diese Seite ist immer der letzte Reiter des Feldführers.
 Optionen
-Select halten öffnet den Feldführer
-halte die Zurück-Taste (Select) eine halbe Sekunde oder drücke sie mit Start, um den Feldführer zu öffnen oder zu schließen. Die Tasten werden nur beobachtet, nie übernommen: ein kurzer Druck tut weiter, was das Spiel vorsieht
+Select halten, um den Feldführer zu öffnen
+halte die Zurück-Taste (Select) eine halbe Sekunde oder drücke sie mit Start, um den Feldführer zu öffnen oder zu schließen. Die Taste behält ihre Belegung im Spiel: ein kurzer Druck funktioniert wie gewohnt
 öffnet den Feldführer auf seiner Seite Grundlagen: was das HUD dem Controller hinzufügt, und warum
 Neues
 Bestiarium
@@ -2646,7 +2646,7 @@ Porträt
 Details
 Schaltet zuerst die Farmliste in den Optionen des HUD ein.
 Der Feldführer kennt nichts mit diesem Namen.
-Das Feldhandbuch findest du im Spielmenü. Es führt Fische, Kräuter, Erz und Häute auf, wo es sie gibt und was sich lohnt. Du kannst ihm auch in den Tastenbelegungen des Spiels eine eigene Taste geben.
+Den Feldführer findest du im Spielmenü. Er führt Fische, Kräuter, Erz und Häute auf, wo es sie gibt und was sich lohnt. Du kannst ihm auch in den Tastaturbelegungen des Spiels eine Taste zuweisen.
 Feldführer füllt den Bildschirm
 der Feldführer öffnet sich über den ganzen Bildschirm und wird größer gezeichnet; aus ist er ein Fenster über etwa zwei Drittel des Bildschirms
 Feldführer-Text im Vollbild
@@ -2656,12 +2656,12 @@ ein Buch: das Pergament des Zauberbuchs des Spiels um eine dunkelbraune Fläche,
 Größe des Feldführers
 wie groß der Feldführer gezeichnet wird, in Prozent der Interface-Skalierung des Spiels (100 ist die Größe der Spielfenster)
 Klänge des Feldführers
-die eigenen Buchklänge des Spiels, wenn der Feldführer sich öffnet, schließt und eine Seite umblättert, und ein Glockenton, wenn er etwas Neues zu zeigen hat
+die Buchklänge des Spiels, wenn der Feldführer sich öffnet, schließt und eine Seite umblättert, und ein Glockenton, wenn etwas Neues darin steht
 den Feldführer öffnen oder schließen: die Kreaturen, denen Ihr begegnet seid, die Orte, die Ihr bereist habt, jeder Fisch, jedes Kraut, Erz und Leder, wo es zu finden ist und was es einbringt, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand, dieser Kreatur oder diesem Ort
 Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
-Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Sein Makro oder seine Tastenbelegung öffnet ihn.
+Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Öffne ihn mit seinem Makro oder seiner Tastenbelegung.
 Kein Platz für ein weiteres Makro, daher hat der Feldführer noch keine Taste.
-Das Spiel wollte den Feldführer nicht auf Eure Leiste legen.
+Der Feldführer konnte nicht auf Eure Leiste gelegt werden.
 Der Feldführer liegt auf Eurer Leiste, Seite %d: %s.
 Der Feldführer liegt schon auf Eurer Leiste, Seite %d: %s.
 Feldführer-Taste auf Eurer Leiste
@@ -2730,7 +2730,7 @@ Schritt %d von %d
 erst 1 Schritt
 drinnen
 Gegenstand %d
-Das Spiel meldet nicht, wann dieser fällt, daher wird er nie abgehakt
+Das Spiel meldet nicht, wann dieser Boss besiegt wird, daher wird er nie abgehakt
 Noch nicht besiegt
 Ein seltener Gegner: nicht immer da
 Auf: %s
@@ -2771,8 +2771,8 @@ Ebene
 Suche %s hier: %s
 Wo %s steht, ist noch nicht bekannt
 Klicken für seine Karte
-Dungeons in der Kartenliste des Spiels (experimentell)
-experimentell: fügt die Dungeons dem eigenen Kartenmenü des Spiels hinzu, der Liste, die jeder Schritt des Pfads der Weltkarte öffnet, unter ihren Zonen (die von Kalimdor zeigt dann auch seine Dungeons). Es wartet, bis du eine dieser Listen einmal mit geladenem HUD geöffnet hast. Verweigert das Spiel danach Dinge, schalte es aus und sag Bescheid
+Dungeons in der Kartenliste (experimentell)
+experimentell: fügt die Dungeons dem Kartenmenü des Spiels hinzu (der Liste, die sich von jedem Schritt des Pfads der Weltkarte aus öffnet), unter ihren Zonen, sodass auch die Liste von Kalimdor ihre Dungeons hat. Es beginnt, sobald du eine dieser Listen mit geladenem HUD geöffnet hast. Blockiert das Spiel danach Aktionen, schalte es aus und melde es
 Quest %d
 [%d] %s
 Beginnt mit einem Gegenstand: %s
@@ -2809,19 +2809,19 @@ Bis zu diesem Preis
 Sofortkauf
 Mindestens nächstes Gebot
 Restzeit
-Diese gehört dir: Das Auktionshaus verkauft dir nicht deine eigenen.
+Diese gehört dir: Du kannst deine eigene Auktion nicht kaufen.
 Ein Händler verkauft es für %s, nicht mehr als hier: Kauf es dort.
 Ein Händler zahlt %s dafür, mehr als es hier kostet: Hier gekauft und beim Händler verkauft, bringt es die Differenz.
 Es kostet %d%% weniger als die üblichen %s: ein guter Zeitpunkt zum Kaufen, wenn du es brauchst.
 Es kostet %d%% mehr als die üblichen %s: Kauf nur, wenn du es jetzt brauchst; meist ist es günstiger.
 Etwa die üblichen %s: ein fairer Preis.
-Noch kein üblicher Preis bekannt: Der Markt lernt ihn an jedem Tag, an dem du die Preise des Auktionshauses liest.
-A zeigt jede Auktion davon, die günstigste zuerst.
-Das Auktionshaus verkauft dir die günstigsten zuerst: Wähle die Menge mit dem Steuerkreuz; es nennt den Preis, bevor du zahlst.
-A kauft es sofort. X bietet stattdessen: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
+Noch kein üblicher Preis bekannt: Er wird aus jedem Tag ermittelt, an dem du die Preise des Auktionshauses liest.
+Drücke A, um jede Auktion davon zu sehen, die günstigste zuerst.
+Du kaufst die günstigsten zuerst: Wähle die Menge mit dem Steuerkreuz, und du siehst den Preis, bevor du zahlst.
+Drücke A, um es sofort zu kaufen, oder X, um stattdessen zu bieten: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
 Nur Gebote: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
-RB entfernt es aus deinen Favoriten.
-RB fügt es deinen Favoriten hinzu: Sie stehen in der ersten Zeile der Kaufen-Seite, um schnell wieder zu kaufen.
+Drücke RB, um es aus deinen Favoriten zu entfernen.
+Drücke RB, um es deinen Favoriten hinzuzufügen, der ersten Zeile der Kaufen-Seite, um es schnell wieder zu kaufen.
 Das Auktionshaus dieses Clients lässt sich von hier aus nicht durchsuchen.
 Wähle eine Warenart oder drücke Y, um nach Namen zu suchen.
 %s: Wähle eine Art oder die erste Zeile für alles.
@@ -2849,8 +2849,8 @@ Bieten
 Nicht bieten
 %s auf %s bieten?
 Bietet bis zum Ende niemand mehr, kommt es per Post zu dir; bietet jemand mehr, kommt dein Geld per Post zurück.
-Der Kauf ist nicht durchgegangen: Die Liste wird neu gelesen.
-Die sind weg oder der Preis hat sich geändert: Die Liste wird neu gelesen.
+Der Kauf ist nicht durchgegangen. Die Liste wird neu gelesen.
+Die sind weg oder der Preis hat sich geändert. Die Liste wird neu gelesen.
 Gekauft: Es kommt per Post.
 %s zu deinen Favoriten hinzugefügt: die erste Zeile der Kaufen-Seite.
 %s aus deinen Favoriten entfernt.
@@ -3064,7 +3064,7 @@ Du hast davon nichts leer verkauft.
 Niemand verkauft Puts auf Mrglcoin.
 Die Lektion ist vorbei: Spiele sie noch einmal oder geh zurück zu den Lektionen.
 Das Hinterzimmer handelt nur in Beutebucht, Gadgetzan und Ewige Warte.
-Die Tafel wartet auf die nächste Glocke: Lies das Auktionshaus, dann läutet sie.
+Die Tafel bewegt sich bei der nächsten Glocke. Lies das Auktionshaus, um sie zu läuten.
 Nicht genug Marken: es kostet %s.
 Der Preis liegt über dem Preis des Puts: Er würde jetzt nichts zahlen.
 Auf deiner Tafel: %d von %d großen Anstiegen fielen binnen fünf Glocken wieder zurück.
@@ -3081,7 +3081,7 @@ Nichts dahinter: Bei jeder Glocke schwankt er, wie die Laune des Sees es will.
 Der ganze Markt: bewegt sich wie seine Waren und wächst %s am Tag.
 Die Glocke: neue Preise auf der Tafel.
 Neue Lektion: %s, unter Lektionen.
-Noch keine Preise: lies alle Preise, und die Tafel öffnet sich.
+Noch keine Preise: lies alle Preise, um die Tafel zu öffnen.
 Wert %s: du %s, der ganze Markt %s, seit du angefangen hast.
 %s zum Ausgeben
 Wähle %s und kaufe einen Anteil daran. Läute dann dreimal die Glocke und sieh zu, wie sich jedes Haus mit seinen Waren bewegt.
@@ -3103,12 +3103,12 @@ Du hältst 5 Anteile an %s, und es gibt Kunde von Ärger. Versichere sie: Öffne
 Put zum heutigen Preis
 Kaufe vor der ersten Glocke einen Put auf 5 Anteile an %s: Öffne das Geschäft und stelle seine Art auf %s. Läute sechsmal die Glocke. Der Preis fällt nie darunter: Zähle mit, wie seine Glocken ablaufen.
 Du hältst je 3 Anteile an drei Häusern. Läute viermal die Glocke und verkaufe nichts, was die Tafel auch tut: Ein Sturz wird erst zum Verlust, wenn du in ihn hinein verkaufst.
-%s hat sich in fünf Glocken verdoppelt, und du hältst 4 Anteile, gekauft zu 100. Am Gipfel läutet niemand eine Glocke. Verkaufe sie, solange andere noch kaufen: Sei am Ende mindestens 950 Marken wert.
+%s hat sich in fünf Glocken verdoppelt, und du hältst 4 Anteile, gekauft zu 100. Verkaufe sie, solange andere noch kaufen: Sei am Ende mindestens 950 Marken wert.
 Du hältst 5 Anteile an %s. Läute dreimal die Glocke und mach kein Geschäft. Auf der echten Tafel läutet eine Glocke höchstens einmal in zwei Stunden, wenn du das Auktionshaus liest; ein Blick am Tag bringt also dasselbe wie Zusehen den ganzen Tag.
 Kaufe 4 Anteile an %s und 4 an %s, dann läute viermal die Glocke; jede steht für vier Tage. Ein Haus zahlt dir Marken, das andere wächst im Preis. Zähle am Ende beides zusammen.
 %s ist bei der letzten Glocke um 8%% gefallen. Ein Haus der Allianz kauft nach einem harten Sturz oft eigene Anteile zurück. Kaufe 5 Anteile und läute zweimal die Glocke.
 %s hält Anteile an %s und %s und verkauft sich doch 15%% unter ihrem Wert. Kaufe 5 Anteile und läute dreimal die Glocke: Sieh zu, wie sich die Lücke schließt.
-Wachen haben %s durchsucht, und der Preis fiel um ein Viertel, obwohl sich der Inhalt nicht geändert hat. Angst vergeht. Kaufe 5 Anteile und läute dreimal die Glocke.
+Wachen haben %s durchsucht, und der Preis fiel um ein Viertel, obwohl sich der Inhalt nicht geändert hat. Kaufe 5 Anteile und läute dreimal die Glocke.
 %s verkauft sich ein Zehntel unter seinem Inhalt. Kaufe 5 Anteile und läute zweimal die Glocke: Jemand ist dabei, die ganze Mantelfirma zum vollen Wert zu kaufen.
 Kunde von der Straße sagt, dass %s steigen wird. Kaufe 5 Anteile auf das Gerücht hin, läute die Glocke, verkaufe sie, wenn die Nachricht heraus ist, und läute noch einmal.
 Hier ist dein Ruf beim Dampfdruckkartell %s, also ist die Gebühr des Maklers ein Fünftel kleiner. Kaufe 9 Anteile an %s und lies die Gebühr ab, bevor du bestätigst: Ohne diesen Ruf wären es 9 Marken. Läute dann die Glocke.
@@ -3148,9 +3148,9 @@ die Einlagen kosten mehr, als es einbringt
 der Rest läuft vielleicht noch
 Der Makler
 Markt
-Deine Taschen haben den Controller. Drücke das Steuerkreuz: Es räumt sie weg, und der Markt hört deine Tasten wieder.
-Deine Taschen liegen offen hinter dem Markt. Das Steuerkreuz räumt sie weg.
-Deine Taschen haben den Controller. B schließt sie, und der Markt hört deine Tasten wieder.
+Der Controller ist bei deinen Taschen. Drücke das Steuerkreuz, um sie wegzuräumen und wieder den Markt zu nutzen.
+Deine Taschen liegen offen hinter dem Markt. Drücke das Steuerkreuz, um sie wegzuräumen.
+Der Controller ist bei deinen Taschen. Drücke B, um sie zu schließen und wieder den Markt zu nutzen.
 jede Münze gezählt, Freund
 In deinen Taschen lässt sich hier nichts verkaufen.
 Erst ein Tag mit Preisen: Jeden Tag, an dem du das Auktionshaus besuchst, kommt eine Kerze hinzu.
@@ -3191,7 +3191,7 @@ Du erhältst den heutigen Preis, abzüglich der Gebühr.
 Du verkaufst jetzt geliehene Anteile und musst sie später zurückkaufen. Steigt der Preis, ist dein möglicher Verlust unbegrenzt; der Makler kauft sie für dich zurück, wenn dein Verlust an das Hinterlegte heranreicht.
 Du kaufst die Anteile zurück, die du schuldest. Das Hinterlegte bekommst du zurück.
 %d Glocken lang darfst du %d Anteile zu je %s verkaufen, egal wie der Preis dann steht. Du kannst höchstens verlieren, was du jetzt zahlst.
-Spiele sie oder begegne ihr auf der echten Tafel, dann sagt der Makler, was sie lehrt.
+Spiele sie oder begegne ihr auf der echten Tafel, um sie dir vom Makler erklären zu lassen.
 Die Aufgabe: %s
 Dein Konto
 %s (%s) seit der Glocke davor
@@ -3240,30 +3240,30 @@ Kein sicherer Gewinn in diesen Taschen, Freund. %d lohnen sich, wenn du wartest.
 Das Beste oben: %d hier schlagen jeden Händler, %d mehr für Geduldige.
 %d bringen hier mehr als beim Händler, Bestes zuerst. %d mehr, wenn du wartest.
 Oben liegt das Geld: %d sichere Verkäufe, %d mehr, wenn du warten kannst.
-Noch keine Preise: %s liest das Auktionshaus.
+Noch keine Preise: Drücke %s, um das Auktionshaus zu lesen.
 Gerade gelesene Preise: %d.
 %d Preise, gelesen %s.
-%d Preise, gelesen %s. %s liest sie neu.
+%d Preise, gelesen %s. Drücke %s, um sie neu zu lesen.
 Hab das Brett noch nicht gelesen. %s, und ich hol jeden Preis.
-Noch keine Preise, Freund. %s liest das ganze Brett.
+Noch keine Preise, Freund. Drück %s, und ich lese das ganze Brett.
 Preise frisch vom Brett, Freund: %d Stück.
 Gerade das Brett gelesen: %d Preise, noch warm.
 %d Preise, gelesen %s. Gut genug, Freund.
 Zuletzt aufs Brett geschaut: %s, %d Preise.
-Preise von %s, altbacken wie Brot von gestern. %s liest das Brett neu.
+Preise von %s, altbacken wie Brot von gestern. Drück %s, und ich lese das Brett neu.
 %d Preise, aber gelesen %s. %s, und ich schau nochmal.
-Was du behältst, wird auch gezeigt. %s blendet es aus.
-Zurückbehalten: %d, für deine Berufe, deine Ausrüstung und deine Markierungen. %s zeigt sie.
-Was du behältst, steht auch auf der Liste. %s räumt es weg.
-Ich zeig auch, was du behältst. %s blendet es wieder aus.
-%d zurückgelegt: Material für Berufe, Ausrüstung, Markiertes. %s zeigt sie.
+Was du behältst, wird auch gezeigt. Drücke %s, um es auszublenden.
+Zurückbehalten: %d, für deine Berufe, deine Ausrüstung und deine Markierungen. Drücke %s, um sie zu zeigen.
+Was du behältst, steht auch auf der Liste. Drück %s, und ich räume es weg.
+Ich zeig auch, was du behältst. Drück %s, um es wieder auszublenden.
+%d zurückgelegt: Material für Berufe, Ausrüstung, Markiertes. Drück %s, um sie zu zeigen.
 %d beiseitegelegt: fürs Handwerk, zum Anziehen, von dir markiert. %s, wenn du sie willst.
 Noch nichts in meinem Buch unter deinem Namen, Freund. Stell von hier ein, und ich zähle mit.
 Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezählt, und was davon sich verkauft.
 Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
 Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
 Insgesamt etwa %s verdient.
-%s einstellen: Wähle Preis, Menge und Dauer; A stellt es ein.
+%s einstellen: Wähle Preis, Menge und Dauer, dann drücke A, um es einzustellen.
 Eine Übungstafel: Nichts hier berührt dein echtes Konto.
 Nur Spielgeld: Marken kaufen nichts außerhalb dieser Tafel.
 Von hier wurde noch nichts eingestellt.
@@ -3344,19 +3344,19 @@ In das Auktionshaus dieses Clients kann von hier aus nicht eingestellt werden.
 %d für %s eingestellt.
 Markt im Auktionshaus: öffnen / schließen
 Gruß des Auktionators im Markt
-ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn der Markt öffnet; aus: er öffnet still
+ein Goblin-Auktionator sagt einen kurzen Satz aus den Klängen des Spiels, wenn du den Markt öffnest. Aus: keine Begrüßung
 Markt: zeigen, was du behältst
 der Markt listet auch, was du behältst: woraus deine Berufe noch lernen oder etwas Wertvolleres herstellen, und was du zum Behalten markiert hast; aus: nur, was du verkaufen würdest
 Markt öffnet mit dem Auktionshaus
-der Markt öffnet sich über dem Fenster des Auktionshauses, das darunter offen bleibt (seine Reiter führen weiter dorthin zurück); aus: das Auktionshaus öffnet sich wie im Spiel, mit dem Markt als Reiter
+der Markt öffnet sich über dem Fenster des Auktionshauses, das darunter offen bleibt (seine Reiter führen weiter dorthin zurück). Aus: das Auktionshaus öffnet sich wie gewohnt, mit dem Markt als Reiter
 Markt: Preisverlauf als Kerzen
 der Preisverlauf im Markt ist eine Kerze für jeden Tag, an dem du das Auktionshaus besucht hast, die letzten 14 (wo der Preis eröffnete, am höchsten und am niedrigsten war und schloss: grün, wenn er höher schloss, rot, wenn tiefer); aus: eine Linie des niedrigsten Tagespreises über 30 Tage
 Markt: Kursband
 ein Band am unteren Rand des Markts: wohin die Preise seit deinem vorletzten Besuch gingen, grün hoch und rot runter, für das, was du dabeihast und verkauft hast, und für die belebten Märkte, die sich am meisten bewegt haben; aus: kein Band
 Markt: die Börse
 eine Seite des Markts mit einem Handelsspiel, gespielt mit Marken, nie mit Gold: Anteile an neun Handelshäusern, deren Preise den Waren folgen, die du im Auktionshaus liest, die Mantelfirmen des Goblin-Hinterzimmers (gehandelt in Beutebucht, Gadgetzan und Ewige Warte), die Münze eines Murlocs, Leerverkäufe und Put-Optionen und die Lektionen des Maklers zum Handeln. Die Tafel bewegt sich höchstens alle zwei Stunden, wenn du das Auktionshaus liest; aus: keine solche Seite
-Markt: das Steuerkreuz räumt deine Taschen weg
-das Spiel öffnet deine Taschen mit dem Auktionshaus, über dem Markt, und solange sie offen sind, nehmen sie einige deiner Tasten; ist dies an, schließt dein erster Druck auf das Steuerkreuz im Markt sie, mit dem eigenen Schließen-Knopf der Taschen; aus: sie bleiben, bis du sie schließt
+Markt: Taschen mit dem Steuerkreuz schließen
+deine Taschen öffnen sich mit dem Auktionshaus, über dem Markt, und solange sie offen sind, steuern einige deiner Tasten sie. Ist dies an, schließt dein erster Druck auf das Steuerkreuz im Markt sie. Aus: sie bleiben offen, bis du sie schließt
 den Markt öffnen oder schließen (ein Reiter des Auktionshauses)
 welches Auktionshaus dieser Client hat (zur Fehlersuche)
 sammeln
@@ -3429,7 +3429,7 @@ Höchstens %d Herstellungen.
 Ab %d zu lernen. %s.
 Lerne es %s, ab %d.
 Lerne es %s.
-Selbst sammeln: dein Beruf %s liefert es.
+Selbst sammeln mit deinem Beruf %s.
 Beim Händler kaufen: %s.
 Beim Händler kaufen.
 Im Auktionshaus kaufen (zuletzt %s pro Stück).
@@ -3494,7 +3494,7 @@ die Farmliste neben der Questliste: mit dem Controller wählen; add <Gegenstand>
 Bedrohung in Prozent
 dein Anteil an der Bedrohung als Zahl neben dem Bedrohungssymbol, am Zielrahmen und an Namensplaketten
 Gesundheitszahl
-die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten: dort reicht der Prozentwert)
+die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten, wo der Prozentwert reicht)
 Deine Debuffs
 deine Debuffs auf der Einheit, über ihrem Namen, mit ihrer Zeit
 Debuffs von allen
@@ -3519,17 +3519,17 @@ Minimal mini
 Namensplakettengröße
 wie groß die Leisten auf Namensplaketten sind: klein und schmal, normal oder groß (breiter und höher)
 Namen auf Namensplaketten
-der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder weggelassen (der Zielrahmen nennt ihn voll; Stufe und Klassensymbol bleiben). Eine Plakette ohne Leiste, die eines freundlichen NPCs, behält immer ihren Namen
+der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder ausgeblendet (der Zielrahmen hat den vollen Namen; Stufe und Klassensymbol bleiben). Plaketten ohne Leiste, etwa die eines freundlichen NPCs, behalten immer ihren Namen
 Aussehen der Namensplaketten
-die Schalter der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer
+alle Einstellungen der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer
 Spielertitel
 zeigt den Titel eines Spielers neben seinem Namen an
 Gilden und NSC-Berufe
 eine Zeile unter dem Namen: die Gilde des Spielers oder die Tätigkeit des NSC
 Leisten für Freunde im Kampf
 freundliche Namensplaketten zeigen Gesundheit, Ressource und Zauber, solange sich die Einheit im Kampf befindet
-Die eigenen freundlichen Namensplaketten des Spiels
-freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) im Aussehen des Spiels lassen; unsere nur bei Feinden
+Die freundlichen Namensplaketten des Spiels
+freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) behalten das Aussehen des Spiels; unsere nur bei Feinden
 Ressourcenleisten
 eine schmale Mana-, Wut- oder Energieleiste unter der Gesundheitsleiste
 Zauberziel
@@ -3537,7 +3537,7 @@ wer das Ziel eines Zaubers ist, neben dem Namen des Zaubers
 Gesundheit in Prozent
 der Gesundheitswert in Prozent auf der Leiste
 Name auf der Plakette deines Ziels
-aus: die Plakette deines Ziels zeigt weder Namen noch Stufe (der Zielrahmen zeigt sie)
+aus: kein Name und keine Stufe auf der Plakette deines Ziels (sie stehen im Zielrahmen)
 Stufen auf Namensplaketten
 die Stufe vor dem Namen eines Gegners, nach Schwierigkeit gefärbt
 Kompakte Namensplaketten
@@ -3547,19 +3547,19 @@ der Zauber eines Gegners blinkt, schwillt an und pulsiert immer schneller, bis e
 Klassensymbole auf Namensplaketten
 das Klassensymbol eines Spielers vor seinem Namen, ob Freund oder Feind
 Was NPCs tun, als Symbole
-ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die eigenen Symbole des Spiels; sie erscheinen auch, solange die Plakette darauf wartet, dass du auf sie zeigst)
+ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die Symbole des Spiels; sie erscheinen auch, solange die Plakette selbst verborgen ist, bis du auf sie zeigst)
 Freundliche NPCs nur beim Zeigen
 die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip
 Namen über Dingen, mit denen du interagieren kannst
-ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: sie bleiben ohne Namen, die Anzeige des Spiels sagt bereits, was sie sind)
+ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: kein Name, da die Anzeige des Spiels sie bereits benennt)
 Kompakte Spieler-Namensplaketten in Menschenmengen
 in einer Hauptstadt oder wo sich draußen in der Welt viele Spieler sammeln, zeigen die Plaketten anderer Spieler nur Stufe, Klassensymbol und Vornamen, mit einer schmalen Leiste, während sie kämpfen, damit ein voller Platz lesbar bleibt; wen du anvisierst oder auf wen du zeigst, erscheint vollständig (in Dungeons und Schlachtzügen zeichnet das Spiel freundliche Plaketten selbst)
 Gruppe und Gilde hervorheben
 ein sanftes Leuchten hinter dem Namen eines Spielers aus deiner Gruppe oder Gilde, in der Farbe deines Gruppen- (oder Schlachtzugs-) und Gildenchats, damit du sie im Vorbeigehen erkennst; die Gildenzeile eines Gildenmitglieds nimmt diese Farbe ebenfalls an, und im Gedränge behält deine Gruppe volle Namensplaketten
 Mini-Namensplaketten
-Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, entscheidet die Option des Spiels)
+Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, ist eine Option des Spiels)
 Gruppen-Namensplaketten in Dungeons: nur Namen
-in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler selbst, und Addons dürfen sie nicht ändern: dort werden die eigenen Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); beim Verlassen wird alles zurückgestellt
+in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler, und Addons können sie nicht ändern, daher werden dort die Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); deine Optionen werden beim Verlassen wiederhergestellt
 Gruppen-Namensplaketten in Dungeons: ausgeblendet
 in einem Dungeon oder Schlachtzug die Namensplaketten des Spiels für freundliche Spieler ganz ausschalten (und beim Verlassen wieder so, wie du sie hattest)
 zeigt, was das Spiel für den Namen deines Ziels liefert (zur Fehlersuche)
@@ -3590,12 +3590,12 @@ Alles erfasst. Gut.
 Leicht genug für den Wind. Gut.
 Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.
 Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.
-Plunder: %d, hier %s wert. X verkauft das Gewählte; Schlau verkaufen nimmt alles.
-%d davon gehören in die Bank: dort liegt schon mehr davon, oder ich habe sie markiert. Einlagern räumt sie weg.
+Plunder: %d, hier %s wert. X verkauft das Gewählte, oder Schlau verkaufen für alles.
+%d davon gehören in die Bank: dort habe ich schon mehr davon, oder ich habe sie markiert. Einlagern, und rein damit.
 Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.
 Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.
 Neu seit dem letzten Blick: %d. Der goldene Punkt markiert jedes.
-Lohnt den Verkauf: %d. Der Filter Verkaufen sammelt sie, und jeder Tooltip sagt, wo es am meisten bringt.
+Lohnt den Verkauf: %d. Sie stehen alle unter dem Filter Verkaufen, und jeder Tooltip sagt, wo es am meisten bringt.
 Plunder: %d, %s wert. Der nächste Händler kann ihn haben.
 Nur das Nötigste. Nichts, was sich zu verkaufen lohnt.
 Alles in Ordnung, und %d Plätze frei.
@@ -3606,14 +3606,14 @@ Ich gebe dir %s für %d Sachen: den Plunder und was das Auktionshaus nicht besse
 Behalte die %d, die das Auktionshaus will: es zahlt %s mehr als ich.
 Deine Taschen sind voll. Verkauf mir erst etwas, bevor du kaufst.
 Nichts in deinen Taschen, wofür ich gut zahlen würde. Sieh dir meine Waren an.
-%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Einlagern räumt sie weg.
-Ich verwahre mehr von %d Sachen, die du trägst. Abheben füllt deine Taschen auf, bevor du aufbrichst.
+%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Drück Einlagern, und ich räume sie weg.
+Ich verwahre mehr von %d Sachen, die du trägst. Drück Abheben, und ich fülle deine Taschen auf, bevor du aufbrichst.
 Deine Taschen sind fast voll. Lass bei mir, was du unterwegs nicht brauchst.
 Alles sicher bei mir, und deine Taschen haben %d Plätze frei.
 Heute nichts für dich. Ich hab zweimal nachgesehen.
 Briefe für dich: %d, nichts angehängt. Lies sie, wann du magst.
 Briefe für dich: %d. Darin: %s.
-Alles nehmen leert sie in einem Rutsch.
+Drücke Alles nehmen, um sie in einem Rutsch zu leeren.
 Nachnahme: %d. Die öffnest und bezahlst du selbst.
 Deine Taschen sind voll: die Gegenstände warten in ihren Briefen.
 Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.
@@ -3623,11 +3623,11 @@ Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.
 %d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.
 Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.
 Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.
-Jeder Fang kommt in meinen Feldführer, mit Gewicht und Sternen. %s öffnet ihn zwischen den Würfen.
+Jeder Fang kommt in meinen Feldführer, mit Gewicht und Sternen. Zwischen den Würfen kann ich ihn mit %s öffnen.
 Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.
 Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.
 Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.
-Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: die Angelanzeige zeigt ein ? für jede, die ich dort noch nicht gefangen habe.
+Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: auf der Angelanzeige steht ein ? für jede, die ich dort noch nicht gefangen habe.
 Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.
 Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.
 Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.
@@ -3922,7 +3922,7 @@ ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neu
 zeigt, wie ein großer Moment aussieht und sich anfühlt
 Die Geschichten gibt es vorerst nur auf Englisch.
 Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).
-Geschichten warten, bis du nicht mehr im Kampf bist.
+Geschichten werden zurückgehalten, bis du nicht mehr im Kampf bist.
 Gerade fällt deinem Charakter keine Geschichte ein.
 Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.
 Geschichte: anhalten, weiter oder jetzt eine erzählen
@@ -3956,7 +3956,7 @@ Mehr darunter: rechter Stick
 Mehr darunter: Mausrad
 Fortsetzen
 %s halten zum Überspringen
-Der Controller ist bei einem anderen Fenster, darum erreicht das Steuerkreuz deine Antworten nicht. Drücke %s, um ihn hierher zu holen.
+Der Controller ist bei einem anderen Fenster, darum kannst du mit dem Steuerkreuz keine Antwort wählen. Drücke %s, um ihn hierher zu holen.
 Drücke %s erneut, um die Quest abzuschließen.
 Klicke erneut, um die Quest abzuschließen.
 Drücke %s, um diese Belohnung zu wählen.
@@ -3965,11 +3965,11 @@ gesammelt
 über einen anderen Gegenstand gesammelt
 noch nicht gesammelt
 Vorlage
-Wähle ein Set, um seine Teile auf dein Outfit zu legen. %s behält es; vorher wird nichts bezahlt.
+Wähle ein Set, um seine Teile auf dein Outfit zu legen. Drücke %s, um es zu behalten; vorher wird nichts bezahlt.
 Deine Sammlung wird durchgesehen...
 Dein Outfit ist wieder wie vorher.
 %s: %d von %d Teilen angelegt.
-%d passten nicht auf dieses Outfit.
+%d konnten nicht auf dieses Outfit.
 Ein vollständiges Set
 Ein Set, von dem du Teile hast
 %d vollständige Sets
@@ -3979,7 +3979,7 @@ fehlt
 Alle %d Teile
 %d von %d Teilen
 Fehlt: %s
-Noch keine vollständigen Sets. %s zeigt alle deine Sets.
+Noch keine vollständigen Sets. Drücke %s, um alle deine Sets zu sehen.
 Alle Sets zeigen
 Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.
 Rückgängig

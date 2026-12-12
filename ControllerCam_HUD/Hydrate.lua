@@ -27,7 +27,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "hydrateFlight", kind = "boolean", default = true, command = "hydrateflight", section = "General",
     label = "Water reminder as a flight begins",
-    tip = "a flight is a natural break: the reminder to drink water comes as one begins, unless the last was not long ago",
+    tip = "the reminder to drink water comes as a flight begins, a natural break, unless the last one was recent",
     onChange = function() end,
 })
 

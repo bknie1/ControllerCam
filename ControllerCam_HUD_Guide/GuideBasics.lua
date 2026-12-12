@@ -37,8 +37,8 @@ B.BUSY = { "GameMenuFrame", "WorldMapFrame", "MerchantFrame", "BankFrame", "Mail
 
 ns.RegisterSetting({
     key = "guideChord", kind = "boolean", default = true, command = "guidechord", section = "Fishing",
-    label = "Holding Select opens the Field Guide",
-    tip = "hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The buttons are only watched, never taken: a short press still does what the game has it do",
+    label = "Hold Select to open the Field Guide",
+    tip = "hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The button keeps its game binding: a short press works as usual",
 })
 ns.RegisterSaved("guideBasicsShown", function(old) return old == true or nil end)
 
@@ -71,43 +71,43 @@ function B.Rows()
     return {
         { key = "guide", icon = "Interface\\Icons\\INV_Misc_Book_09", name = L["The Field Guide"],
           sub = L["Hold %s to open it"]:format(subBack), switch = "guideChord",
-          points = { L["Hold %s for half a second to open or close it. A short press is still the game's, so it does what it always did."]:format(back),
+          points = { L["Hold %s for half a second to open or close it. A short press works as usual."]:format(back),
                      L["%s + %s does the same."]:format(back, start),
-                     L["The Field Guide buttons in the game's menu and on your gamepad bar open it too."],
-                     L["LB and RB go along the pages, the d-pad up and down the list. B closes it."] },
+                     L["You can also open it with the Field Guide buttons in the game's menu and on your gamepad bar."],
+                     L["Use LB and RB to turn the pages and the d-pad to move up and down the list. Press B to close it."] },
           lore = L["It fills in as you play: the creatures you fight, the places you walk, what you gather and what it pays."] },
         { key = "bags", icon = "Interface\\Icons\\INV_Misc_Bag_08", name = L["Bags"],
-          sub = L["%s sorts them and moves what you point at"]:format(subR3), switch = "padSort",
-          points = { L["With your bags open, %s sorts them. The game's own bags stay as they are; the HUD only adds the button."]:format(r3),
-                     L["At a vendor, the bank, a trade or the mailbox, %s moves the item you point at. One press, so you need no menu to sell or bank it."]:format(r3),
+          sub = L["Press %s to sort them and move what you point at"]:format(subR3), switch = "padSort",
+          points = { L["With your bags open, press %s to sort them. The game's bags are unchanged; the HUD only adds the button."]:format(r3),
+                     L["At a vendor, the bank, a trade or the mailbox, press %s to move the item you point at. One press sells or banks it, with no menu."]:format(r3),
                      L["Hold %s on an item to try it on, mark it, see its details or destroy it."]:format(r3) },
-          lore = L["Outside those windows %s is the game's again."]:format(r3) },
+          lore = L["Outside those windows %s works as usual."]:format(r3) },
         { key = "vendor", icon = "Interface\\Icons\\INV_Misc_Coin_01", name = L["Vendors and Smart sell"],
           sub = L["Sells what a vendor pays best for"], switch = "vendor",
-          points = { L["Smart sell stands beside the vendor's tabs. It lists what it would sell and waits for your yes, so nothing goes by mistake."],
-                     L["Once you have looked at the auction house, it keeps what sells better there and what your professions still need."],
+          points = { L["Smart sell is beside the vendor's tabs. It lists what it would sell and asks you to confirm, so nothing is sold by mistake."],
+                     L["Once you have visited the auction house, items that sell better there and items your professions still need are kept."],
                      L["What you mark to keep is never sold."] } },
         { key = "talk", icon = "Interface\\Icons\\INV_Misc_Note_01", name = L["Quest talk"],
           sub = L["Talking to someone becomes a scene"], switch = "questTalk", offSaid = true,
           points = { L["You and the NPC face each other, with their words, what the quest asks and its rewards on one screen."],
-                     L["The right stick scrolls long words. The game's own window works underneath, so the controller does what it always does there."] },
+                     L["Scroll long text with the right stick. The game's window still works underneath, so the controller works there as usual."] },
           lore = L["It is off at first because it is still new. Switch it on in the HUD's options."] },
         { key = "dungeons", icon = "Interface\\Icons\\INV_Misc_Key_03", name = L["Dungeons on the map"],
           sub = L["%s on the world map"]:format(subLb), switch = "dungeonMaps",
           points = { L["Open the world map and press %s: the dungeons of the zone you look at, each with its map and bosses."]:format(lb),
-                     L["%s again, or B, closes it, and the game's map is as it was."]:format(lb),
+                     L["Press %s again, or B, to close it; the game's map is unchanged."]:format(lb),
                      L["Inside a dungeon, the world map opens on its map, at the floor you were on."] } },
         { key = "fishing", icon = "Interface\\Icons\\INV_Misc_Fish_02", name = L["Fishing with one button"],
-          sub = L["With a pole in your hands, interact casts"], switch = "fishMode",
-          points = { L["With a fishing pole in your hands, your interact button casts. When the float bobs, the same button hooks the fish."],
+          sub = L["With a pole in your hands, press interact to cast"], switch = "fishMode",
+          points = { L["With a fishing pole in your hands, press your interact button to cast. When the float bobs, press it again to hook the fish."],
                      L["Press it twice quickly to put bait on the pole."],
-                     L["B puts the pole away and gives you back your weapons."] },
-          lore = L["It never acts in a fight, and /cchud fish pauses it when you want the button to yourself."] },
+                     L["Press B to put the pole away and take your weapons back."] },
+          lore = L["It is never active in a fight, and /cchud fish pauses it when you want the button back."] },
         { key = "options", icon = "Interface\\Icons\\INV_Misc_Gear_01", name = L["Options and modules"],
           sub = L["Options > AddOns > ControllerCam > HUD"],
           points = { L["Every part of the HUD has a switch there. A part you switch off is not loaded after the next reload, so it costs nothing."],
-                     L["Where the game has a setting of its own, the HUD uses that one, so the game's menus and the HUD's always agree."],
-                     L["The gear at the top of the Field Guide opens them, and so does /cchud config."] } },
+                     L["Where the game has its own setting, the HUD uses it, so the game's menus and the HUD's always match."],
+                     L["Open them with the gear at the top of the Field Guide, or with /cchud config."] } },
     }
 end
 
@@ -126,7 +126,7 @@ S.basics = {
         return { name = row.name, icon = row.icon, facts = facts, lore = row.lore }
     end,
     Summary = function()
-        return L["What the HUD adds to the controller, and why. This page stays in the Field Guide, as its last tab."]
+        return L["What the HUD adds to the controller, and why. This page is always the Field Guide's last tab."]
     end,
     -- Y, on every row: the HUD's options, as the gear at the top does (the page orders nothing, so Y is free here).
     -- A does nothing on this page: its rows only teach

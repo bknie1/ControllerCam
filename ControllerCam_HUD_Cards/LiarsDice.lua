@@ -464,7 +464,7 @@ function D.OnReveal(t, round, key, ok, names)
     D.fair = { deal = deal, round = v and v.round or deal, ok = good and true or false }
     if not good then
         D.caught = D.caught + 1
-        ns.Say(L["The bones of round %d do not match the table's sealed numbers: the host's HUD changed them."]:format(D.fair.round))
+        ns.Say(L["The bones of round %d do not match the table's sealed numbers. The host's HUD changed them."]:format(D.fair.round))
     end
     if D.Refresh then D.Refresh() end
 end
@@ -545,7 +545,7 @@ function D.Chips(t, v)
         local m = D.Mine()
         if m.chips < D.ANTE then
             m.chips = D.STACK
-            ns.Say(L["Out of tokens: the table gives you a new stack of %d."]:format(D.STACK))
+            ns.Say(L["Out of tokens: you get a new stack of %d."]:format(D.STACK))
         end
         m.chips = m.chips - D.ANTE
         D.stake, D.staked = key, key

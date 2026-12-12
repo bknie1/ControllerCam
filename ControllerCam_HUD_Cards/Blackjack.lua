@@ -833,14 +833,14 @@ function B.Said(h)
         if net > 0 then
             line = (B.Total(h.house) > 21 and L["The goblin busts. You win %d."] or L["You win %d."]):format(net)
         elseif net < 0 then line = L["You lose %d."]:format(-net)
-        else line = L["Even: your toss-ins come back."] end
+        else line = L["Even: you get your toss-ins back."] end
     elseif r == "blackjack" then
         line = (h.coinWon and L["A natural of one faction! You win %d and the Lucky Coin."] or L["A natural! You win %d."]):format(net)
     elseif r == "lucky" then line = L["A natural of one faction pays 2 to 1! You win %d."]:format(net)
     elseif r == "charge" then line = L["Kodo's Charge! Five cards: you win %d."]:format(net)
     elseif r == "win" then line = L["You win %d."]:format(net)
     elseif r == "houseBust" then line = L["The goblin busts. You win %d."]:format(net)
-    elseif r == "push" then line = L["A tie: your toss-in comes back."]
+    elseif r == "push" then line = L["A tie: you get your toss-in back."]
     elseif r == "bust" then line = L["Over 21: you lose %d."]:format(h.bet)
     elseif r == "houseBlackjack" then line = L["The goblin has a natural. You lose %d."]:format(h.bet)
     else line = L["The goblin wins. You lose %d."]:format(h.bet) end
@@ -860,7 +860,7 @@ end
 
 -- The house rules, for whoever sits down
 function B.Rules()
-    return L["Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: a natural of one faction earns it, and it takes back your next bust."]
+    return L["Kodo's Charge: five cards without a bust win the hand. The Lucky Coin: earn it with a natural of one faction; it takes back your next bust."]
 end
 
 -- The match's end, in words (or nil while it goes on)

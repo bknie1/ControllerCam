@@ -26,7 +26,7 @@ Copy the `ControllerCam` folder into `World of Warcraft\_forever_\Interface\AddO
 | `/ccam use recommended` | The recommended mix (default for a new install): Action, with calmer profiles for cities, mounts, flying, raids (also `/ccam starter`) |
 | `/ccam use action` | Action camera everywhere |
 | `/ccam use hybrid` | Between Classic and Action |
-| `/ccam use classic` | The game's own camera |
+| `/ccam use classic` | The game's camera |
 | `/ccam help` | Everything else |
 
 Options: **Options > AddOns > ControllerCam** (a page with the situations, and a *Profiles* page to edit and share). Left-click a profile button to go to the next profile, right-click for the previous one.

@@ -365,7 +365,7 @@ C_Timer.After(S.ASK_LOGIN, function() if S.On() then S.Ask(true) end end)   -- (
 ns.RegisterSetting({
     key = "guildFish", kind = "boolean", default = true, command = "guildfish", section = "Fishing",
     label = "Your guild's fishing board",
-    tip = "joined, your best catches go quietly to your guild, and your guildmates' come to the Guild board on the Field Guide's Fish page, each as their own HUD says; off, nothing is sent or read",
+    tip = "joined: your best catches are sent to your guild in the background, and your guildmates' catches appear on the Guild board on the Field Guide's Fish page, as their HUDs report them. Off: nothing is sent or read",
     onChange = function(on)
         if on then S.Ask(true) end
         if ns.FishJournal then ns.FishJournal:Refresh() end
@@ -445,7 +445,7 @@ function S.Detail(item, gold, grey)
     elseif not S.Others(board) then
         facts = L["Nothing heard from your guild yet. Your best catches go to your guild, and theirs come here."]
     else
-        facts = L["Heard from %d of your guild's anglers. Each catch is as their own HUD says."]:format((Count(board)))
+        facts = L["Heard from %d of your guild's anglers. Each catch is as their HUD reported it."]:format((Count(board)))
     end
     return ns.media.bobber, item.name, facts, table.concat(lines, "\n")
 end

@@ -37,21 +37,21 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "castChain", kind = "boolean", default = true, command = "chain", section = "Frames",
     label = "Chain cast count",
-    tip = "when you cast one spell straight after another, a count of the chain shows under your cast bar, to the right of the cast time, with the damage you dealt during it in small numbers beside it; the spell's own effect plays behind the count, stronger as the chain grows; it ends when you stop, move or are interrupted",
+    tip = "when you cast one spell straight after another, a chain count appears under your cast bar, to the right of the cast time, with the damage you dealt during it in small numbers beside it; the spell's effect plays behind the count, stronger as the chain grows. The chain ends when you stop, move or are interrupted",
 })
 ns.RegisterSetting({
     key = "castBoost", kind = "boolean", default = true, command = "castboost", section = "Frames",
     label = "Effects that help your cast",
-    tip = "while you cast, up to three icons over the right end of your cast bar show the effects on you that make this cast faster, free or stronger, with how many are left (x3), so you see a proc being used without looking away to your buffs; only the ones the game lets an addon tell apart: it lights the spell up, the effect names the spell, or it is a well-known one",
+    tip = "while you cast, up to three icons over the right end of your cast bar show the effects on you that make this cast faster, free or stronger, with how many are left (x3), so you can see a proc being used without looking at your buffs. Only effects an addon can identify: the spell lights up, the effect names the spell, or it is a well-known one",
 })
 ns.RegisterSetting({
     key = "fishing", kind = "boolean", default = true, command = "fishing", section = "Frames",
-    label = "Fishing float", tip = "while fishing, a float bobs on your cast bar and it shows what is likely to bite here",
+    label = "Fishing float", tip = "while fishing, a float bobs on your cast bar, with what is likely to bite here",
 })
 ns.RegisterSetting({
     key = "castbar", kind = "boolean", default = true, command = "castbar", section = "Frames",
     label = "Cast bar",
-    tip = "our cast bar in place of the game's. To move it, open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar: ours sits where that one is, with the controller and with mouse and keyboard",
+    tip = "our cast bar in place of the game's. To move it, open Edit Mode (Game Menu > Edit Mode) and drag the game's Cast Bar; ours goes where it is, with the controller and with mouse and keyboard",
 })
 
 ns.RegisterSetting({
@@ -63,13 +63,13 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "castUpright", kind = "boolean", default = false, command = "castupright", section = "Frames",
     label = "Cast bar beside the vertical bars",
-    tip = "with the vertical bars on, your cast runs on a slim upright bar on the right of your mana, with a small timer and no text, in place of the cast bar under you (fishing keeps its own)",
+    tip = "with the vertical bars on, your cast runs on a slim upright bar on the right of your mana, with a small timer and no text, in place of the cast bar under you (fishing still uses its own bar)",
 })
 
 ns.RegisterSetting({
     key = "fishBig", kind = "boolean", default = true, command = "fishbig", section = "Frames",
     label = "Fishing front and centre",
-    tip = "while you fish, the cast bar moves to the middle of the screen and is drawn larger: the line, the float and what bites are the main event",
+    tip = "while you fish, the cast bar moves to the middle of the screen and is drawn larger, with the line, the float and what bites",
 })
 
 local NATIVE = "PlayerCastingBarFrame"
@@ -1282,10 +1282,10 @@ local function TellMove()
     local locked = CB.NativeLocked()
     if locked and not db.castMoveLockTold then
         db.castMoveLockTold, db.castMoveTold = true, true
-        ns.Say(L["Your cast bar follows the game's Cast Bar, which is held to the player frame in this layout: select it here, untick Lock to Player Frame, then drag it. Ours goes with it."])
+        ns.Say(L["Our cast bar sits where the game's Cast Bar is. In this layout that bar is locked to the player frame: select it here, untick Lock to Player Frame, then drag it. Our bar moves with it."])
     elseif not locked and not db.castMoveTold then
         db.castMoveTold = true
-        ns.Say(L["Your cast bar follows the game's Cast Bar: drag that one here and ours goes with it."])
+        ns.Say(L["Our cast bar sits where the game's Cast Bar is. Drag the game's bar here and ours moves with it."])
     end
 end
 

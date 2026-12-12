@@ -475,7 +475,7 @@ function B:Start()
         end
     end)
     self.frame:SetScript("OnUpdate", self.tick)
-    ns.Say(L["Looking at your bags and bank for %d seconds: open them, point at items, open the game's own item menu. Then type /reload."]:format(self.SECONDS))
+    ns.Say(L["Looking at your bags and bank for %d seconds: open them, point at items, open the game's item menu. Then type /reload."]:format(self.SECONDS))
 end
 
 local function Count(t)
@@ -552,4 +552,4 @@ B.tick = ns.Protect(function(_, elapsed)
 end)
 
 ns.RegisterCommand("bagprobe", function() B:Start() end, "/cchud bagprobe",
-    "look at the game's own bags, bank and item menus for a while, for troubleshooting")
+    "record the game's bags, bank and item menus for a while, for troubleshooting")

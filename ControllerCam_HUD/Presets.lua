@@ -23,7 +23,7 @@ P.CRITICAL = {
 ns.RegisterSetting({
     key = "presetZoom", kind = "boolean", default = true, command = "presetzoom", section = "General",
     label = "Presets set the camera distance",
-    tip = "a preset also brings the camera to the distance its layout was made for, once (zoom freely afterwards)",
+    tip = "a preset also sets the camera to the distance its layout was made for, once (zoom freely afterwards)",
 })
 
 -- What each preset sets. Settings it does not mention keep their value; the bar style (compact or full) is
@@ -47,7 +47,7 @@ P.HUD = {
               plateDebuffs = true, plateQuest = true, plateThreat = true, plateMotion = false, idle = 1,
               combatAlpha = 1, hudFade = false, plateHoverNPC = false } },
     { key = "minimal", label = "Minimal",
-      tip = "only what you need: friendly NPCs show their plate (with what they do) only while you point at them, aim at them or target them; names without titles; out of combat your bars rest as a faint hint (low health always shows)",
+      tip = "only what you need: friendly NPCs' plates (with what they do) appear only while you point at them, aim at them or target them; names without titles; out of combat your bars fade to a faint hint (low health always shows)",
       units = { vertical = true, player = true, pet = true, focus = true, target = true },
       set = { group = true, castbar = true, nameplates = true, impacts = true, impactFx = true, castWindup = true,
               combatColors = true, chatFade = true, bars = true, textShade = false,
@@ -135,7 +135,7 @@ P.HUD = {
 ns.RegisterSetting({
     key = "followCamera", kind = "boolean", default = true, command = "followcamera", section = "General",
     label = "Follow ControllerCam's presets",
-    tip = "choosing a camera preset in ControllerCam for everywhere also chooses the matching HUD preset (the camera keeps its own distance)",
+    tip = "choosing a camera preset in ControllerCam for everywhere also chooses the matching HUD preset (the camera's distance comes from the camera preset)",
 })
 P.FROM_CAMERA = { action = "action", hybrid = "openworld", classic = "classic", shooter = "shooter",
                   tactical = "arpg", cinematic = "adventure", targetlock = "soulslike", raid = "raid",
@@ -412,4 +412,4 @@ ns.RegisterCommand("layout", function(arg)
     else
         ns.Say(why)
     end
-end, "/cchud layout modern | classic", "put our frames back where they start, for the game's own Modern or Classic layout")
+end, "/cchud layout modern | classic", "put our frames back where they start, for the game's Modern or Classic layout")

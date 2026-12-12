@@ -992,7 +992,7 @@ local function Check(v)
     D.fair = { match = v.match, ok = ok and true or false }
     if not ok then
         D.caught = D.caught + 1
-        ns.Say(L["Tinderbox match %d: a HUD played a card it did not hold."]:format(v.match))
+        ns.Say(L["Tinderbox match %d: a card was played that its player did not hold."]:format(v.match))
     end
 end
 
@@ -1037,7 +1037,7 @@ function D.OnState(t, payload)
         if not v.f.ok and not (D.fair and D.fair.match == v.match) then      -- (a play the rules do not allow)
             D.fair = { match = v.match, ok = false }
             D.caught = D.caught + 1
-            ns.Say(L["Tinderbox match %d: the host's HUD let a card break the rules."]:format(v.match))
+            ns.Say(L["Tinderbox match %d: the host's HUD allowed a card that breaks the rules."]:format(v.match))
         end
     end
     if me == 2 and v.phase == "over" and not v.seed2 and D.secret and D.secret.match == v.match and not D.secret.shown then
@@ -1093,7 +1093,7 @@ end
 function D.OnSat() if D.Refresh then D.Refresh() end end
 function D.CanSeat() return not D.practice end
 function D.Invite(host)
-    return L["%s opened a Tinderbox table. /cchud tinderbox to sit down."]:format(host)
+    return L["%s opened a Tinderbox table. Type /cchud tinderbox to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------

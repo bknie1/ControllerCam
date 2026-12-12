@@ -19,7 +19,7 @@ ns.PetAlert = PA
 ns.RegisterSetting({
     key = "petAlert", kind = "boolean", default = true, command = "petalert", section = "Frames",
     label = "Pet hunger alert",
-    tip = "when your pet is content or unhappy (hungry): a piece of food near the top of the screen, small and pulsing while you play, softer with a line of words while the screen rests; once in chat and a sound when it is unhappy. Nothing for a happy pet",
+    tip = "when your pet is content or unhappy (hungry): a piece of food near the top of the screen, small and pulsing while you play, softer with a line of text while the screen is faded; once in chat and a sound when it is unhappy. Nothing for a happy pet",
 })
 
 PA.TICK = 0.25

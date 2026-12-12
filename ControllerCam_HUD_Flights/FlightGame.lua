@@ -4801,7 +4801,7 @@ function G:Fanfare()
     end
     board.sum:SetText(text)
     board.title:SetText(place == 1 and L["First on the board!"] or L["The flight's end"])
-    if self.easy then board.place:SetText(L["The easy game keeps no place on the board"])
+    if self.easy then board.place:SetText(L["Easy runs don't go on the board"])
     elseif place then board.place:SetText(L["Place %d of %d on the board"]:format(place, #list))
     else board.place:SetText(L["Not on the board this time"]) end
     PlaceBoard()

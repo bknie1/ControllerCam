@@ -21,11 +21,11 @@ local function Setting(key, label, tip, default)
     ns.RegisterSetting({ key = key, kind = "boolean", default = default, command = key:lower(), section = "Effects",
                          label = label, tip = tip })
 end
-Setting("rumble", "Controller vibration", "the controller rumbles for the moments worth feeling (the game's own vibration strength comes first)", true)
+Setting("rumble", "Controller vibration", "the controller rumbles for the moments worth feeling (scaled by the game's vibration strength)", true)
 ns.RegisterSetting({
     key = "rumbleStrength", kind = "number", default = 1, min = 0.2, max = 1.5, percent = true,
     command = "rumblestrength", section = "Effects", label = "Vibration strength",
-    tip = "how strong our patterns are, on top of the game's own vibration setting",
+    tip = "how strong our patterns are, scaled by the game's vibration setting",
 })
 Setting("rumbleHits", "Rumble: hits you take", "a thud when you are hit, heavier for a big hit or a crit", true)
 Setting("rumbleCrits", "Rumble: your crits", "a sharp tick in the right trigger when you land a crit", true)
@@ -36,7 +36,7 @@ Setting("rumbleAlerts", "Rumble: alerts", "a ready check, a dungeon invitation o
 Setting("rumbleSeals", "Rumble: seals charge up", "a quick rising rumble that snaps in the right trigger when you put on a seal", true)
 Setting("rumbleCasts", "Rumble: casts build up", "while you cast a spell with a cast time, the rumble builds with the cast bar and snaps when it lands", false)
 Setting("rumbleLevel", "Rumble: level up and death", "a swell when you level up, a long low rumble when you die", true)
-Setting("lightBar", "Light bar shows your health", "a controller with a light bar (DualSense) shows your health in it: green to red, pulsing when low in a fight", true)
+Setting("lightBar", "Health on the light bar", "your health on the light bar of a controller that has one (DualSense): green to red, pulsing when low in a fight", true)
 
 ---------------------------------------------------------------------------
 -- Patterns: steps of { motor, intensity, seconds } or { gap = seconds }. priority: who may cut in.

@@ -18,7 +18,7 @@ ns.AmmoAlert = AA
 ns.RegisterSetting({
     key = "ammoAlert", kind = "boolean", default = true, command = "ammoalert", section = "Frames",
     label = "Low on ammunition near a seller (Hunter)",
-    tip = "with few arrows or bullets left, coming near a merchant who sells them says so near the top of the screen: who, how far and how many you have. You teach it as you play: a merchant is known once you have opened them, or by the line under their name (Bowyer, Gunsmith). Never in a fight",
+    tip = "when you are low on arrows or bullets and come near a merchant who sells them, a note near the top of the screen gives who, how far and how many you have. Merchants are learned as you play: once you have opened one, or from the line under their name (Bowyer, Gunsmith). Never in a fight",
 })
 ns.RegisterSetting({
     key = "ammoLow", kind = "number", default = 200, min = 50, max = 2000, step = 50, command = "ammolow",

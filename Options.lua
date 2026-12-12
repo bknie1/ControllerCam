@@ -266,7 +266,7 @@ near:SetScript("OnValueChanged", function(_, value)
     NearLabel(value)
     if not refreshing then ns.SetTargetZoom(value) end
 end)
-Tooltip(near, L["Target an enemy and the camera comes in to this distance; let it go and it goes back to where you had it (not while mounted). Roam far out, fight up close."])
+Tooltip(near, L["Target an enemy and the camera moves in to this distance; clear the target and it moves back to where you had it (not while mounted)."])
 refreshers[#refreshers + 1] = function() near:SetValue(ns.db.targetZoom or 0); NearLabel(ns.db.targetZoom or 0) end
 
 local flip = MakeCheckbox(panel, "ControllerCamOptFlip", L["Mirror the shoulder offset (other shoulder)"],

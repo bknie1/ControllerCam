@@ -121,7 +121,7 @@ local ENGLISH = {
     "(edited)",  -- 111
     "Everything not listed uses the game default.",  -- 112
     "Between Classic and Action: a medium distance, a light over-the-shoulder offset and gentle head tracking. The camera follows your movement, but you still get a wide view.",  -- 113
-    "The game's own camera: every setting ControllerCam manages goes back to its default. Your camera distance and your terrain-following setting are left as they are.",  -- 114
+    "The game's camera: every setting ControllerCam manages goes back to its default. Your camera distance and your terrain-following setting are unchanged.",  -- 114
     "A third-person shooter feel: tight camera, a strong shoulder offset, fast stick aim. You run facing your movement outside combat and strafe facing the camera in combat.",  -- 115
     "Even closer and steadier, for cover-shooter play: your character always turns with the camera, the shoulder offset is large and the camera does not drift on its own.",  -- 116
     "Slow, wide and moody, for questing and screenshots: dynamic pitch, strong head tracking and a camera that turns toward whoever you talk to.",  -- 117
@@ -211,7 +211,7 @@ local ENGLISH = {
     "on an enemy target the camera comes in this close, and goes back out after (0: off)",  -- 201
     "Closer on an enemy target: %.1f yards",  -- 202
     "Closer on an enemy target: off",  -- 203
-    "Target an enemy and the camera comes in to this distance; let it go and it goes back to where you had it (not while mounted). Roam far out, fight up close.",  -- 204
+    "Target an enemy and the camera moves in to this distance; clear the target and it moves back to where you had it (not while mounted).",  -- 204
     "ControllerCam: how you move",  -- 205
     "The camera profiles can also set how your character faces and turns as you move, and how fast the stick turns the camera. Let them, or keep your own settings?",  -- 206
     "The profiles now set how you move and the stick's speeds (/ccam movement to change it).",  -- 207
@@ -497,7 +497,7 @@ local TRANSLATIONS = {
         "bei einem feindlichen Ziel kommt die Kamera so nah heran und geht danach wieder zurück (0: aus)",  -- 201
         "Näher bei feindlichem Ziel: %.1f Meter",  -- 202
         "Näher bei feindlichem Ziel: aus",  -- 203
-        "Ziele auf einen Feind und die Kamera kommt auf diesen Abstand heran; lässt du ihn los, geht sie zurück, wo du sie hattest (nicht auf dem Reittier). Weit draußen unterwegs, nah dran im Kampf.",  -- 204
+        "Ziele auf einen Feind und die Kamera kommt auf diesen Abstand heran; hebst du das Ziel auf, geht sie dorthin zurück, wo du sie hattest (nicht auf dem Reittier).",  -- 204
         "ControllerCam: wie Ihr Euch bewegt",  -- 205
         "Die Kameraprofile können auch festlegen, wie sich Eure Figur beim Laufen ausrichtet und dreht und wie schnell der Stick die Kamera dreht. Sollen sie das, oder behaltet Ihr Eure eigenen Einstellungen?",  -- 206
         "Die Profile legen jetzt fest, wie Ihr Euch bewegt und wie schnell der Stick ist (/ccam movement zum Ändern).",  -- 207
@@ -691,7 +691,7 @@ local TRANSLATIONS = {
         "(editado)",  -- 111
         "Todo lo que no aparece usa el valor predeterminado del juego.",  -- 112
         "Entre Clásico y Acción: distancia media, un ligero desplazamiento sobre el hombro y un seguimiento de cabeza suave. La cámara sigue tu movimiento, pero conservas una vista amplia.",  -- 113
-        "La cámara del propio juego: todos los ajustes que gestiona ControllerCam vuelven a su valor predeterminado. Tu distancia de cámara y tu ajuste de seguir el terreno no se tocan.",  -- 114
+        "La cámara del juego: todos los ajustes que gestiona ControllerCam vuelven a su valor predeterminado. Tu distancia de cámara y tu ajuste de seguir el terreno no cambian.",  -- 114
         "Sensación de shooter en tercera persona: cámara ajustada, fuerte desplazamiento sobre el hombro y apuntado rápido con el stick. Fuera de combate corres mirando hacia donde te mueves; en combate te desplazas lateralmente mirando a la cámara.",  -- 115
         "Aún más cerca y más estable, para juego tipo cover shooter: tu personaje siempre gira con la cámara, el desplazamiento sobre el hombro es grande y la cámara no se mueve sola.",  -- 116
         "Lenta, amplia y atmosférica, para misiones y capturas: inclinación dinámica, seguimiento de cabeza intenso y una cámara que se vuelve hacia quien hablas.",  -- 117
@@ -781,7 +781,7 @@ local TRANSLATIONS = {
         "con un enemigo como objetivo, la cámara se acerca a esta distancia y luego vuelve (0: desactivado)",  -- 201
         "Más cerca con un enemigo como objetivo: %.1f yardas",  -- 202
         "Más cerca con un enemigo como objetivo: desactivado",  -- 203
-        "Al fijar un enemigo, la cámara se acerca a esta distancia; al soltarlo vuelve a donde la tenías (no montado). Explora de lejos, lucha de cerca.",  -- 204
+        "Al fijar un enemigo, la cámara se acerca a esta distancia; al quitar el objetivo vuelve a donde la tenías (no montado).",  -- 204
         "ControllerCam: cómo te mueves",  -- 205
         "Los perfiles de cámara también pueden ajustar cómo se orienta y gira tu personaje al moverse, y lo rápido que el stick gira la cámara. ¿Dejar que lo hagan, o mantener tus propios ajustes?",  -- 206
         "Los perfiles ahora ajustan cómo te mueves y la velocidad del stick (/ccam movement para cambiarlo).",  -- 207
@@ -975,7 +975,7 @@ local TRANSLATIONS = {
         "(modifié)",  -- 111
         "Tout ce qui n'est pas listé utilise la valeur par défaut du jeu.",  -- 112
         "Entre Classique et Action : distance moyenne, léger décalage par-dessus l'épaule et suivi de la tête discret. La caméra suit votre déplacement, mais vous gardez une vue large.",  -- 113
-        "La caméra d'origine du jeu : tous les réglages gérés par ControllerCam reviennent à leur valeur par défaut. Votre distance de caméra et votre réglage de suivi du terrain ne sont pas modifiés.",  -- 114
+        "La caméra du jeu : tous les réglages gérés par ControllerCam reviennent à leur valeur par défaut. Votre distance de caméra et votre réglage de suivi du terrain ne sont pas modifiés.",  -- 114
         "Ambiance shooter à la troisième personne : caméra serrée, fort décalage par-dessus l'épaule, visée rapide au stick. Hors combat vous courez face à votre direction, en combat vous vous déplacez latéralement face à la caméra.",  -- 115
         "Encore plus proche et plus stable, pour le jeu de tir à couvert : votre personnage tourne toujours avec la caméra, le décalage par-dessus l'épaule est important et la caméra ne dérive pas toute seule.",  -- 116
         "Lente, large et d'ambiance, pour les quêtes et les captures d'écran : inclinaison dynamique, fort suivi de la tête et une caméra qui se tourne vers votre interlocuteur.",  -- 117
@@ -1065,7 +1065,7 @@ local TRANSLATIONS = {
         "sur une cible ennemie, la caméra se rapproche à cette distance puis revient (0 : désactivé)",  -- 201
         "Plus près sur une cible ennemie : %.1f mètres",  -- 202
         "Plus près sur une cible ennemie : désactivé",  -- 203
-        "Ciblez un ennemi et la caméra se rapproche à cette distance ; relâchez-le et elle revient où vous l'aviez (pas sur une monture). Explorez de loin, combattez de près.",  -- 204
+        "Ciblez un ennemi et la caméra se rapproche à cette distance ; retirez la cible et elle revient où vous l'aviez (pas sur une monture).",  -- 204
         "ControllerCam : vos déplacements",  -- 205
         "Les profils de caméra peuvent aussi régler l'orientation et la rotation de votre personnage quand il se déplace, et la vitesse à laquelle le stick tourne la caméra. Les laisser faire, ou garder vos propres réglages ?",  -- 206
         "Les profils règlent désormais vos déplacements et la vitesse du stick (/ccam movement pour changer).",  -- 207
@@ -1259,7 +1259,7 @@ local TRANSLATIONS = {
         "(modificato)",  -- 111
         "Tutto ciò che non è elencato usa il valore predefinito del gioco.",  -- 112
         "A metà tra Classico e Azione: distanza media, un leggero scostamento sopra la spalla e un movimento della testa delicato. La telecamera segue il tuo movimento, ma mantieni una visuale ampia.",  -- 113
-        "La telecamera originale del gioco: ogni impostazione gestita da ControllerCam torna al valore predefinito. La distanza della telecamera e l'impostazione di inseguimento del terreno restano invariate.",  -- 114
+        "La telecamera del gioco: ogni impostazione gestita da ControllerCam torna al valore predefinito. La distanza della telecamera e l'impostazione di inseguimento del terreno restano invariate.",  -- 114
         "Sensazione da sparatutto in terza persona: telecamera stretta, forte scostamento sopra la spalla, mira rapida con lo stick. Fuori dal combattimento corri nella direzione del movimento, in combattimento ti sposti lateralmente guardando la telecamera.",  -- 115
         "Ancora più vicina e stabile, per il gioco da cover shooter: il personaggio ruota sempre con la telecamera, lo scostamento sopra la spalla è ampio e la telecamera non si sposta da sola.",  -- 116
         "Lenta, ampia e suggestiva, per le missioni e gli screenshot: inclinazione dinamica, forte movimento della testa e una telecamera che si volge verso chi parli.",  -- 117
@@ -1349,7 +1349,7 @@ local TRANSLATIONS = {
         "con un nemico come bersaglio, la telecamera si avvicina a questa distanza e poi torna indietro (0: disattivo)",  -- 201
         "Più vicino con un nemico come bersaglio: %.1f iarde",  -- 202
         "Più vicino con un nemico come bersaglio: disattivo",  -- 203
-        "Prendi di mira un nemico e la telecamera si avvicina a questa distanza; lascialo e torna dov'era (non in sella). Esplora da lontano, combatti da vicino.",  -- 204
+        "Prendi di mira un nemico e la telecamera si avvicina a questa distanza; togli il bersaglio e torna dov'era (non in sella).",  -- 204
         "ControllerCam: come ti muovi",  -- 205
         "I profili della visuale possono anche impostare come il personaggio si orienta e si gira mentre si muove, e quanto velocemente lo stick gira la visuale. Lasciarli fare o tenere le tue impostazioni?",  -- 206
         "Ora i profili impostano come ti muovi e la velocità dello stick (/ccam movement per cambiarlo).",  -- 207
@@ -1543,7 +1543,7 @@ local TRANSLATIONS = {
         "(편집됨)",  -- 111
         "나열되지 않은 모든 항목은 게임 기본값을 사용합니다.",  -- 112
         "클래식과 액션의 중간: 중간 거리, 약한 어깨 너머 오프셋, 부드러운 머리 추적. 카메라가 이동을 따라가면서도 넓은 시야를 유지합니다.",  -- 113
-        "게임 기본 카메라: ControllerCam이 관리하는 모든 설정이 기본값으로 돌아갑니다. 카메라 거리와 지형 따라가기 설정은 그대로 둡니다.",  -- 114
+        "게임 카메라: ControllerCam이 관리하는 모든 설정이 기본값으로 돌아갑니다. 카메라 거리와 지형 따라가기 설정은 바뀌지 않습니다.",  -- 114
         "3인칭 슈터 느낌: 가까운 카메라, 강한 어깨 너머 오프셋, 빠른 스틱 조준. 전투 밖에서는 이동 방향을 보고 달리고, 전투 중에는 카메라 방향을 보며 게걸음으로 움직입니다.",  -- 115
         "더 가깝고 안정적인 엄폐 슈터용 설정: 캐릭터가 항상 카메라와 함께 회전하고, 어깨 너머 오프셋이 크며, 카메라가 저절로 움직이지 않습니다.",  -- 116
         "느리고 넓고 분위기 있는 설정, 퀘스트와 스크린샷용: 동적 피치, 강한 머리 추적, 대화 상대 쪽으로 향하는 카메라.",  -- 117
@@ -1633,7 +1633,7 @@ local TRANSLATIONS = {
         "적을 대상으로 잡으면 카메라가 이만큼 다가왔다가 다시 물러납니다 (0: 끔)",  -- 201
         "적 대상 시 가까이: %.1f야드",  -- 202
         "적 대상 시 가까이: 끔",  -- 203
-        "적을 대상으로 잡으면 카메라가 이 거리까지 다가오고, 놓으면 원래 위치로 돌아갑니다 (탈것 탑승 중 제외). 멀리서 둘러보고, 가까이서 싸우세요.",  -- 204
+        "적을 대상으로 잡으면 카메라가 이 거리까지 다가오고, 대상을 해제하면 원래 위치로 돌아갑니다 (탈것 탑승 중 제외).",  -- 204
         "ControllerCam: 이동 방식",  -- 205
         "카메라 프로필은 이동할 때 캐릭터가 바라보고 회전하는 방식과 스틱이 카메라를 돌리는 속도도 설정할 수 있습니다. 프로필에 맡길까요, 아니면 지금 설정을 유지할까요?",  -- 206
         "이제 프로필이 이동 방식과 스틱 속도를 설정합니다 (/ccam movement로 변경).",  -- 207
@@ -1827,7 +1827,7 @@ local TRANSLATIONS = {
         "(editado)",  -- 111
         "Tudo que não está listado usa o padrão do jogo.",  -- 112
         "Entre Clássico e Ação: distância média, um leve deslocamento sobre o ombro e rastreamento suave da cabeça. A câmera segue seu movimento, mas você mantém uma visão ampla.",  -- 113
-        "A câmera original do jogo: todas as configurações gerenciadas pelo ControllerCam voltam ao padrão. Sua distância de câmera e sua configuração de seguir o terreno não são alteradas.",  -- 114
+        "A câmera do jogo: todas as configurações gerenciadas pelo ControllerCam voltam ao padrão. Sua distância de câmera e sua configuração de seguir o terreno não são alteradas.",  -- 114
         "Sensação de tiro em terceira pessoa: câmera fechada, forte deslocamento sobre o ombro, mira rápida com o analógico. Fora de combate você corre olhando na direção do movimento; em combate você se desloca lateralmente olhando para a câmera.",  -- 115
         "Ainda mais perto e estável, para jogo de tiro com cobertura: seu personagem sempre gira com a câmera, o deslocamento sobre o ombro é grande e a câmera não se move sozinha.",  -- 116
         "Lenta, ampla e atmosférica, para missões e capturas de tela: inclinação dinâmica, forte rastreamento da cabeça e uma câmera que se vira para quem você conversa.",  -- 117
@@ -1917,7 +1917,7 @@ local TRANSLATIONS = {
         "com um inimigo como alvo, a câmera se aproxima a esta distância e depois volta (0: desligado)",  -- 201
         "Mais perto com um inimigo como alvo: %.1f jardas",  -- 202
         "Mais perto com um inimigo como alvo: desligado",  -- 203
-        "Mire um inimigo e a câmera se aproxima a esta distância; solte-o e ela volta para onde estava (não montado). Explore de longe, lute de perto.",  -- 204
+        "Mire um inimigo e a câmera se aproxima a esta distância; tire o alvo e ela volta para onde estava (não montado).",  -- 204
         "ControllerCam: como você se move",  -- 205
         "Os perfis de câmera também podem definir como seu personagem se vira e gira ao se mover, e a velocidade com que o analógico gira a câmera. Deixar que façam isso, ou manter suas próprias configurações?",  -- 206
         "Agora os perfis definem como você se move e a velocidade do analógico (/ccam movement para mudar).",  -- 207
@@ -2111,7 +2111,7 @@ local TRANSLATIONS = {
         "(изменён)",  -- 111
         "Все, что не указано, использует значения игры по умолчанию.",  -- 112
         "Золотая середина между «Классикой» и «Экшеном»: средняя дистанция, небольшое смещение за плечо и мягкое движение головы. Камера следует за движением, но обзор остаётся широким.",  -- 113
-        "Родная камера игры: все настройки, которыми управляет ControllerCam, возвращаются к значениям по умолчанию. Дистанция камеры и ваша настройка слежения за рельефом не меняются.",  -- 114
+        "Камера игры: все настройки, которыми управляет ControllerCam, возвращаются к значениям по умолчанию. Дистанция камеры и ваша настройка слежения за рельефом не меняются.",  -- 114
         "Ощущения от шутера от третьего лица: тесная камера, сильное смещение за плечо, быстрое прицеливание стиком. Вне боя вы бежите лицом по ходу движения, в бою — перемещаетесь боком, глядя в сторону камеры.",  -- 115
         "Ещё ближе и стабильнее, для игры в стиле шутера с укрытиями: персонаж всегда поворачивается вместе с камерой, смещение за плечо большое, а камера не уплывает сама.",  -- 116
         "Медленная, широкая и атмосферная, для заданий и скриншотов: динамический наклон, сильное движение головы и камера, поворачивающаяся к собеседнику.",  -- 117
@@ -2201,7 +2201,7 @@ local TRANSLATIONS = {
         "при враждебной цели камера приближается на это расстояние, а потом отходит обратно (0: выкл.)",  -- 201
         "Ближе при враждебной цели: %.1f ярда",  -- 202
         "Ближе при враждебной цели: выкл.",  -- 203
-        "Возьмите врага в цель — камера приблизится на это расстояние; отпустите — вернётся туда, где была (не верхом). Исследуйте издалека, сражайтесь вблизи.",  -- 204
+        "Возьмите врага в цель — камера приблизится на это расстояние; сбросьте цель — вернётся туда, где была (не верхом).",  -- 204
         "ControllerCam: как вы двигаетесь",  -- 205
         "Профили камеры также могут задавать, как персонаж поворачивается и разворачивается при движении и как быстро стик вращает камеру. Доверить это им или оставить ваши настройки?",  -- 206
         "Теперь профили задают, как вы двигаетесь, и скорость стика (/ccam movement, чтобы изменить).",  -- 207
@@ -2395,7 +2395,7 @@ local TRANSLATIONS = {
         "（已编辑）",  -- 111
         "未列出的所有设置均使用游戏默认值。",  -- 112
         "介于经典和动作之间：中等距离、轻微的越肩偏移和柔和的头部追踪。镜头跟随你的移动，同时保持开阔的视野。",  -- 113
-        "游戏自带镜头：ControllerCam 管理的所有设置恢复为默认值。镜头距离和你的地形跟随设置保持不变。",  -- 114
+        "游戏镜头：ControllerCam 管理的所有设置恢复为默认值。镜头距离和你的地形跟随设置保持不变。",  -- 114
         "第三人称射击手感：紧凑的镜头、较大的越肩偏移、快速的摇杆瞄准。非战斗时面向移动方向奔跑，战斗中面向镜头方向横向移动。",  -- 115
         "更近更稳，适合掩体射击玩法：角色始终随镜头转动，越肩偏移较大，镜头不会自行漂移。",  -- 116
         "缓慢、开阔、富有氛围，适合做任务和截图：动态俯仰、强烈的头部追踪，镜头会转向你正在交谈的对象。",  -- 117
@@ -2485,7 +2485,7 @@ local TRANSLATIONS = {
         "选中敌人时镜头拉近到这个距离，之后再拉回（0：关闭）",  -- 201
         "选中敌人时拉近：%.1f 码",  -- 202
         "选中敌人时拉近：关闭",  -- 203
-        "选中敌人时镜头拉近到这个距离；放开后回到原来的位置（骑乘时除外）。远处漫游，近身战斗。",  -- 204
+        "选中敌人时镜头拉近到这个距离；取消目标后回到原来的位置（骑乘时除外）。",  -- 204
         "ControllerCam：移动方式",  -- 205
         "镜头配置也可以设置移动时角色的朝向和转身方式，以及摇杆转动镜头的速度。交给配置，还是保留你自己的设置？",  -- 206
         "现在由配置设置移动方式和摇杆速度（/ccam movement 可更改）。",  -- 207
@@ -2679,7 +2679,7 @@ local TRANSLATIONS = {
         "（已編輯）",  -- 111
         "未列出的所有設定皆使用遊戲預設值。",  -- 112
         "介於經典和動作之間：中等距離、輕微的越肩偏移和柔和的頭部追蹤。鏡頭跟隨你的移動，同時保持開闊的視野。",  -- 113
-        "遊戲內建鏡頭：ControllerCam 管理的所有設定恢復為預設值。鏡頭距離和你的地形跟隨設定保持不變。",  -- 114
+        "遊戲鏡頭：ControllerCam 管理的所有設定恢復為預設值。鏡頭距離和你的地形跟隨設定保持不變。",  -- 114
         "第三人稱射擊手感：緊湊的鏡頭、較大的越肩偏移、快速的搖桿瞄準。非戰鬥時面向移動方向奔跑，戰鬥中面向鏡頭方向橫向移動。",  -- 115
         "更近更穩，適合掩體射擊玩法：角色始終隨鏡頭轉動，越肩偏移較大，鏡頭不會自行漂移。",  -- 116
         "緩慢、開闊、富有氣氛，適合做任務和截圖：動態俯仰、強烈的頭部追蹤，鏡頭會轉向你正在交談的對象。",  -- 117
@@ -2769,7 +2769,7 @@ local TRANSLATIONS = {
         "選中敵人時鏡頭拉近到這個距離，之後再拉回（0：關閉）",  -- 201
         "選中敵人時拉近：%.1f 碼",  -- 202
         "選中敵人時拉近：關閉",  -- 203
-        "選中敵人時鏡頭拉近到這個距離；放開後回到原來的位置（騎乘時除外）。遠處漫遊，近身戰鬥。",  -- 204
+        "選中敵人時鏡頭拉近到這個距離；取消目標後回到原來的位置（騎乘時除外）。",  -- 204
         "ControllerCam：移動方式",  -- 205
         "鏡頭設定檔也可以設定移動時角色的朝向和轉身方式，以及搖桿轉動鏡頭的速度。交給設定檔，還是保留你自己的設定？",  -- 206
         "現在由設定檔設定移動方式和搖桿速度（/ccam movement 可更改）。",  -- 207

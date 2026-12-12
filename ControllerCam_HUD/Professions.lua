@@ -18,7 +18,7 @@ ns.Professions = P
 ns.RegisterSetting({
     key = "skillKeep", kind = "boolean", default = true, command = "skillkeep", section = "Bags, bank and vendor",
     label = "Keep what your professions still need",
-    tip = "an item that one of your characters' recipes still gives a skill point for (orange and yellow recipes, as the game shows them in the profession's window), that the profession's next steps use (the levelling guides' recipes, and those another of your characters knows, up to 75 points ahead), or that crafts something worth more at the auction house than the item itself, is kept, not sold, and its tooltip says why. A Cooking or First Aid material is also kept for a recipe not learned yet, with where to learn it, as are that recipe and the skill books. Recipes are read when a profession's window is open",
+    tip = "an item is kept, never sold, if one of your characters' recipes still gives a skill point for it (orange and yellow recipes, as the profession window colours them), if the profession's next steps use it (the levelling guides' recipes, and those another of your characters knows, up to 75 points ahead), or if it crafts something worth more at the auction house than the item itself; its tooltip gives the reason. A Cooking or First Aid material is also kept for a recipe not learned yet, with where to learn it, as are that recipe and the skill books. Open each profession's window once so its recipes are read",
 })
 
 -- The crafting professions: a key, the game's spell for it (its name in your language), its name in English

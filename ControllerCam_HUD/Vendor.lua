@@ -1534,7 +1534,7 @@ local function Finish()
             if moved > 0 then
                 say((kind == "bank" and L["deposited %d items"] or L["took %d items out of the bank"]):format(moved))
             end
-            if stayed > 0 then say(L["%d items stayed where they were: the game would not move them."]:format(stayed)) end
+            if stayed > 0 then say(L["%d items could not be moved."]:format(stayed)) end
         else
             say(L["sold %d items for %s (/cchud sold lists them)"]:format(sold, ns.Money(gold)))
         end
@@ -1576,8 +1576,8 @@ end
 
 ns.RegisterSetting({
     key = "depositMatching", kind = "boolean", default = true, command = "depositmatch", section = "Bags, bank and vendor",
-    label = "Deposit also puts away what the bank already holds",
-    tip = "a deposit moves every item your bank already has some of (materials, potions...), on top of the items you marked for the bank; never grey items, tools or items you marked as junk or kept",
+    label = "Deposit also banks items you already keep there",
+    tip = "a deposit also moves every item you already keep some of in the bank (materials, potions...), as well as the items you marked for the bank; never grey items, tools, or items you marked as junk or kept",
 })
 
 -- Would a deposit take this item because the bank already holds some? Not grey items, tools, gear you could
@@ -1638,7 +1638,7 @@ function V:Withdraw()
     if not (self.bankOpen or (ns.Inventory and ns.Inventory.bankOpen)) then say(L["Open the bank first."]); return false end
     if self.queue then return false end
     local list = self:CollectWithdraw()
-    if #list == 0 then say(L["Nothing to take out: the bank holds none of what you carry."]); return false end
+    if #list == 0 then say(L["Nothing to take out. None of what you carry is in the bank."]); return false end
     self.queue, self.sold, self.gold, self.kind = list, 0, 0, "withdraw"
     Step()
     return true
@@ -1964,11 +1964,11 @@ function V:BankButtons(show)
             L["take out of the bank what you already carry some of (materials, potions, food), to top your bags up"],
             function() V:Withdraw() end)
         local deposit = BankButton(bank, L["Quick Deposit"],
-            L["put in the bank what it already holds some of, and what you marked for it"],
+            L["put in the bank the items you already keep some of there, and the items you marked for the bank"],
             function() V:Deposit() end)
         local materials
         materials = BankButton(bank, L["Materials"],
-            L["crafting materials in or out of the bank: all of them, or one kind at a time (metal and stone, cloth, herbs...). With a controller: up and down choose, A takes it, B closes; holding R3 away from an item opens this too"],
+            L["crafting materials in or out of the bank: all of them, or one kind at a time (metal and stone, cloth, herbs...). With a controller: up and down to choose, A to take, B to close; hold R3 away from an item to open this too"],
             function() MaterialsList(materials) end)
         for _, b in ipairs({ withdraw, deposit, materials }) do
             local fs = b:GetFontString()
@@ -2002,7 +2002,7 @@ function V:MerchantButton(show)
     if type(merchant) ~= "table" or not merchant.CreateTexture then return end
     if not self.smartButton then
         local b = BankButton(merchant, L["Smart sell"],
-            L["sell what a vendor pays best for: junk, and what the auction house would not do better with (listed and confirmed first); what is worth more at the auction house or still needed by your professions stays"],
+            L["sell what a vendor pays best for: junk, and items that would not do better at the auction house (listed for you to confirm first). Items worth more at the auction house, or still needed for your professions, are kept"],
             function() V:SmartSell() end)
         b:SetWidth(96)
         self.smartButton = b
@@ -2052,7 +2052,7 @@ function V:Deposit(quiet)
     local list = self:CollectBank()
     if #list == 0 then
         if not quiet then
-            say(ns.db.depositMatching and L["Nothing to deposit: your bank holds none of what you carry, and nothing is marked for it."]
+            say(ns.db.depositMatching and L["Nothing to deposit. None of what you carry is in your bank, and nothing is marked for it."]
                 or L["Nothing is marked for the bank. Point at an item and use Mark item."])
         end
         return false
@@ -2393,7 +2393,7 @@ BINDING_NAME_CCHUD_QUICKMOVE = L["Quick move: sell, bank, trade or mail the item
 BINDING_NAME_CCHUD_MARKITEM = L["Mark the item: junk / kept / bank / no mark"]
 function ControllerCamHUD_QuickMove() ns.Protect(function() V:QuickMove() end)() end
 function ControllerCamHUD_MarkItem() ns.Protect(function() V:MarkItem() end)() end
-BINDING_NAME_CCHUD_DEPOSIT = L["Deposit: put in the bank what it already holds, and what you marked for it"]
+BINDING_NAME_CCHUD_DEPOSIT = L["Deposit: bank the items you already keep there, and the items you marked for the bank"]
 function ControllerCamHUD_Deposit() ns.Protect(function() V:Deposit() end)() end
 BINDING_NAME_CCHUD_WITHDRAW = L["Withdraw: take out of the bank what you already carry some of"]
 BINDING_NAME_CCHUD_SMARTSELL = L["Smart sell: what a vendor pays best for, listed and confirmed first"]
@@ -2428,7 +2428,7 @@ end
 ns.RegisterCommand("sold", function()
     if #V.log == 0 then ns.Say(L["Nothing sold yet this session."]); return end
     for _, item in ipairs(V.log) do print(("  %s  %s"):format(tostring(item.name), ns.Money(item.worth))) end
-    ns.Say(L["A vendor's Buyback tab buys these back until you log out."])
+    ns.Say(L["Buy these back from a vendor's Buyback tab until you log out."])
 end, "/cchud sold", "list what was sold for you this session, to buy something back")
 
 ---------------------------------------------------------------------------
@@ -2436,7 +2436,7 @@ end, "/cchud sold", "list what was sold for you this session, to buy something b
 ---------------------------------------------------------------------------
 ns.RegisterSetting({
     key = "autoRepair", kind = "boolean", default = true, command = "autorepair", section = "Bags, bank and vendor",
-    label = "Repair at vendors", tip = "repair everything as soon as a vendor who repairs opens",
+    label = "Repair at vendors", tip = "repair everything when you open a vendor who repairs",
 })
 ns.RegisterSetting({
     key = "repairGuild", kind = "boolean", default = false, command = "repairguild", section = "Bags, bank and vendor",

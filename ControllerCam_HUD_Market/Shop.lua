@@ -306,7 +306,7 @@ end
 -- What to make of it, and why
 function B.Why(e)
     local money, M = ns.MoneyColored, ns.Market
-    if e.own then return L["This one is yours: the house does not sell you your own."] end
+    if e.own then return L["This one is yours: you can't buy your own auction."] end
     local each = Each(e)
     local _, good, pct, usual = B.Deal(e.id, each)
     local merchant = M.MerchantPrice and M.MerchantPrice(e.id)
@@ -325,20 +325,20 @@ function B.Why(e)
     elseif usual then
         lines[1] = L["About its usual %s: a fair price."]:format(money(usual))
     elseif each then
-        lines[1] = L["No usual price known yet: the Market learns one each day you read the house's prices."]
+        lines[1] = L["No usual price known yet: one is worked out from each day you read the house's prices."]
     end
     if e.shop == "result" then
-        lines[#lines + 1] = L["A shows every auction of it, cheapest first."]
+        lines[#lines + 1] = L["Press A to see every auction of it, cheapest first."]
     elseif e.shop == "tier" then
-        lines[#lines + 1] = L["The house sells you the cheapest first: choose how many with the d-pad; it tells the price before you pay."]
+        lines[#lines + 1] = L["You buy the cheapest first: choose how many with the d-pad, and you see the price before you pay."]
     elseif e.shop == "lot" and e.buyout then
-        lines[#lines + 1] = L["A buys it out now. X bids instead: it is yours if no one bids more before it ends."]
+        lines[#lines + 1] = L["Press A to buy it out now, or X to bid instead: it is yours if no one bids more before it ends."]
     elseif e.shop == "lot" then
         lines[#lines + 1] = L["Bids only: it is yours if no one bids more before it ends."]
     end
     if B.ItemOf(e) then
-        lines[#lines + 1] = B.IsFavourite(e) and L["RB takes it off your favourites."]
-            or L["RB adds it to your favourites: they are the first line of the Buy page, to buy again quickly."]
+        lines[#lines + 1] = B.IsFavourite(e) and L["Press RB to take it off your favourites."]
+            or L["Press RB to add it to your favourites, the first line of the Buy page, to buy it again quickly."]
     end
     return table.concat(lines, "\n")
 end
@@ -538,8 +538,8 @@ end
 -- The house's word on it
 function B.Bought(kind)
     Log("purchase: %s", kind)
-    if kind == "failed" then ns.Say(L["The purchase did not go through: the list is read again."])
-    elseif kind == "gone" then ns.Say(L["Those are gone or the price moved: the list is read again."])
+    if kind == "failed" then ns.Say(L["The purchase did not go through. Reading the list again."])
+    elseif kind == "gone" then ns.Say(L["Those are gone or the price moved. Reading the list again."])
     else ns.Say(L["Bought: it comes to you by mail."]); B.Remember(B.buying) end
     B.buying = nil
     if B.item then C_Timer.After(0.3, function() if B.item then B.Look(B.item); Refresh() end end) end

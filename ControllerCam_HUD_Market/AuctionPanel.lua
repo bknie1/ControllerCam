@@ -48,7 +48,7 @@ ns.AuctionPanel = AP
 ns.RegisterSetting({
     key = "ahVoice", kind = "boolean", default = true, command = "ahvoice", section = "Bags, bank and vendor",
     label = "Auctioneer's greeting on the Market",
-    tip = "a goblin auctioneer says one short line, from the game's own sounds, when the Market opens; off: it opens in silence",
+    tip = "a goblin auctioneer says one short line, from the game's sounds, when you open the Market. Off: no greeting",
 })
 ns.RegisterSetting({
     key = "ahShowKept", kind = "boolean", default = false, command = "ahkept", section = "Bags, bank and vendor",
@@ -58,7 +58,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "ahFirst", kind = "boolean", default = true, command = "ahfirst", section = "Bags, bank and vendor",
     label = "Market opens with the auction house",
-    tip = "the Market opens over the auction house's own window, which stays open under it (its tabs still take you back to it); off: the house opens as the game has it, with the Market as a tab",
+    tip = "the Market opens over the auction house window, which stays open underneath (its tabs still take you back to it). Off: the auction house opens as usual, with the Market as a tab",
 })
 ns.RegisterSetting({
     key = "ahCandles", kind = "boolean", default = false, command = "ahcandles", section = "Bags, bank and vendor",
@@ -77,8 +77,8 @@ ns.RegisterSetting({
 })
 ns.RegisterSetting({
     key = "ahBagsAway", kind = "boolean", default = true, command = "ahbags", section = "Bags, bank and vendor",
-    label = "Market: the d-pad puts your bags away",
-    tip = "the game opens your bags with the auction house, over the Market, and while they are open they take some of your buttons; with this on, your first press of the d-pad in the Market closes them, by the bags' own close button; off: they stay until you close them",
+    label = "Market: close your bags with the d-pad",
+    tip = "your bags open with the auction house, over the Market, and while they are open some of your buttons control them. With this on, your first d-pad press in the Market closes them. Off: they stay open until you close them",
 })
 -- How long an auction runs: 1, 2 or 3, the house's own three lengths (this client: 12, 24 and 48 hours; the
 -- chip says the game's own names for them). 48 hours by default: an auction that runs longer meets more buyers,
@@ -1091,12 +1091,12 @@ function AP.BagsSay()
     if not AP.bagsState then return nil end
     if AP.bagsAim then
         if AP.bagsState == "pad" then
-            return L["Your bags have the controller. Press the d-pad: it puts them away and the Market hears your buttons again."]
+            return L["The controller is on your bags. Press the d-pad to put them away and use the Market again."]
         end
-        return L["Your bags are open behind the Market. The d-pad puts them away."]
+        return L["Your bags are open behind the Market. Press the d-pad to put them away."]
     end
     if AP.bagsState == "pad" then
-        return L["Your bags have the controller. B closes them, and the Market hears your buttons again."]
+        return L["The controller is on your bags. Press B to close them and use the Market again."]
     end
     return nil
 end
@@ -1651,7 +1651,7 @@ local function Candles(chart, id, usual)
         last, lastColour = c.c, colour
     end
     if #list == 1 then
-        chart.empty:SetText(L["One day of prices so far: a candle comes each day you visit the auction house."])
+        chart.empty:SetText(L["One day of prices so far: a candle is added each day you visit the auction house."])
         chart.empty:Show()
     end
     if usual then Level(chart, Y(usual)) end
@@ -2108,7 +2108,7 @@ local function ShowHousePane(e)
         pane.chart:Hide(); pane.caption:Hide(); pane.facts:Hide()
         local head = 12 + math.max(30, TextH(pane.title) + 2)
         local why = (e.learned or e.passed or not e.level) and X.LessonText(e.lesson)
-            or (GREY .. L["Play it, or meet it on the real board, and the Broker says what it teaches."] .. "|r")
+            or (GREY .. L["Play it, or meet it on the real board, to hear the Broker explain it."] .. "|r")
         if e.level then why = GOLD .. L["The task: %s"]:format(e.level.task) .. "|r\n" .. why end
         pane.why:SetText(why)
         pane.why:ClearAllPoints()
@@ -2371,14 +2371,14 @@ function AP.Board(seen, read)
     local age = (read or 0) > 0 and math.max(0, (time and time() or 0) - read) or nil
     local second = (AP.voice or 0) % 2 == 1
     if not Voiced() then
-        if not age then return L["No prices yet: %s reads the auction house."]:format(scan) end
+        if not age then return L["No prices yet: press %s to read the auction house."]:format(scan) end
         if age < 3600 then return L["Prices read just now: %d."]:format(seen) end
         if age < 6 * 3600 then return L["%d prices, read %s."]:format(seen, M.Ago(read)) end
-        return L["%d prices, read %s. %s reads them again."]:format(seen, M.Ago(read), scan)
+        return L["%d prices, read %s. Press %s to read them again."]:format(seen, M.Ago(read), scan)
     end
     if not age then
         return Pick({ L["Haven't read the board yet. %s and I'll fetch every price."],
-                      L["No prices yet, friend. %s reads the whole board."] }):format(scan)
+                      L["No prices yet, friend. Press %s and I'll read the whole board."] }):format(scan)
     elseif age < 3600 then
         return Pick({ L["Prices fresh off the board, friend: %d of them."],
                       L["Just read the board: %d prices, still warm."] }):format(seen)
@@ -2386,23 +2386,23 @@ function AP.Board(seen, read)
         if second then return L["%d prices, read %s. Near enough, friend."]:format(seen, M.Ago(read)) end
         return L["Last look at the board was %s: %d prices."]:format(M.Ago(read), seen)
     end
-    if second then return L["Prices from %s, stale as old bread. %s reads the board again."]:format(M.Ago(read), scan) end
+    if second then return L["Prices from %s, stale as old bread. Press %s and I'll read the board again."]:format(M.Ago(read), scan) end
     return L["%d prices, but I read them %s. %s and I'll look again."]:format(seen, M.Ago(read), scan)
 end
 
 function AP.Kept(hidden)
     local key = KeyText("PADRSHOULDER")
     if not Voiced() then
-        if ns.db.ahShowKept then return L["Showing what you keep too. %s hides it."]:format(key) end
+        if ns.db.ahShowKept then return L["Showing what you keep too. Press %s to hide it."]:format(key) end
         if (hidden or 0) == 0 then return "" end
-        return L["Kept back: %d, for your professions, your gear and your marks. %s shows them."]:format(hidden, key)
+        return L["Kept back: %d, for your professions, your gear and your marks. Press %s to show them."]:format(hidden, key)
     end
     if ns.db.ahShowKept then
-        return Pick({ L["Your keepers are on the list too. %s tucks them away."],
-                      L["Showing what you keep as well. %s hides it again."] }):format(key)
+        return Pick({ L["Your keepers are on the list too. Press %s and I'll tuck them away."],
+                      L["Showing what you keep as well. Press %s to hide it again."] }):format(key)
     end
     if (hidden or 0) == 0 then return "" end
-    return Pick({ L["%d kept back: trade goods, gear to wear, things you marked. %s shows them."],
+    return Pick({ L["%d kept back: trade goods, gear to wear, things you marked. Press %s to show them."],
                   L["Set %d aside for your crafts, your back and your marks. %s if you want them."] }):format(hidden, key)
 end
 
@@ -2574,7 +2574,7 @@ function AP:Draw()
     for _ in pairs(ns.db.auction or {}) do seen = seen + 1 end
     local read = ns.db.auctionReadAt or 0
     local Shop = ns.AuctionShop
-    view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long; A posts it."]:format(ItemName(chosen)))
+    view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long, then press A to post it."]:format(ItemName(chosen)))
         or (mode == "exchange" and (AP.lessons and ns.Exchange.BookSays() or ns.Exchange.Says()))
         or (mode == "book" and AP.BookSays(list)) or (mode == "mine" and AP.MineSays(list))
         or (mode == "buy" and Shop.Says(list)) or AP.Sales(worth, #list - worth, #list))

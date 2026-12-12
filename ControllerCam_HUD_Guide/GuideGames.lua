@@ -167,7 +167,7 @@ local function GameFacts(g)
         lines[#lines + 1] = L["Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table."]
     elseif g.key == "flight" then
         local mine, theirs = Db("flightGameBoard") or {}, Db("flightGameGuild") or {}
-        if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. The flight game plays on a flight."] end
+        if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. Play the flight game on a flight."] end
         for i = 1, math.min(G.TOP, #mine) do
             lines[#lines + 1] = L["Yours: %d rounds, %s"]:format(tonumber(mine[i].rounds) or 0, mine[i].route or "?")
         end
@@ -198,12 +198,12 @@ local function GameFacts(g)
 end
 
 local LORE = {
-    duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
-    poker = L["A opens it. Play against NPC players, or open a table for your party."],
-    blackjack = L["A opens it. The goblin always deals, and plays to beat you. A lesson teaches you to keep the tally."],
-    dice = L["A opens it. Play against goblins, or open a table for your party."],
-    flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
-    fish = L["Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest."],
+    duel = L["Press A to open it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
+    poker = L["Press A to open it. Play against NPC players, or open a table for your party."],
+    blackjack = L["Press A to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally."],
+    dice = L["Press A to open it. Play against goblins, or open a table for your party."],
+    flight = L["Play the flight game on a flight. Your guildmates' best runs appear as they fly."],
+    fish = L["Your best catch of each kind is sent to your guild, and theirs to you. The rest is on the Fish page."],
 }
 
 ---------------------------------------------------------------------------
@@ -308,22 +308,22 @@ local function PlayerFacts(row)
     local p, M = row.peer, ns.Comm
     local lines = {}
     if not p then
-        lines[1] = L["In your group. Their HUD has not been heard: they may not have it, or their messages do not reach you yet."]
+        lines[1] = L["In your group. No word from their HUD yet: they may not have it, or their messages have not reached you."]
         return table.concat(lines, "\n")
     end
-    lines[#lines + 1] = L["Their HUD says it is version %s."]:format(p.version or "?")
+    lines[#lines + 1] = L["Their HUD: version %s."]:format(p.version or "?")
     lines[#lines + 1] = L["Last heard %s, by %s."]:format(G.Ago(p.seen), CHANNELS[p.channel or ""] or "?")
     if M.InGroup(row.who) then lines[#lines + 1] = L["In your group."] end
     local games = GameNames(p)
     lines[#lines + 1] = #games > 0 and L["Plays: %s."]:format(table.concat(games, ", ")) or L["No games heard of yet."]
     if M.Ignored(row.who) then
-        lines[#lines + 1] = Muted(L["On your ignore list: what their HUD says of them is not shown."])
+        lines[#lines + 1] = Muted(L["On your ignore list: their HUD's details are hidden."])
     elseif not p.profile then
-        lines[#lines + 1] = Muted(L["No MyPlace heard: their HUD is older, or has not said hello to you yet."])
+        lines[#lines + 1] = Muted(L["No MyPlace received: their HUD is older, or has not sent you a hello yet."])
     elseif p.profile.private then
         lines[#lines + 1] = L["They keep their MyPlace to themselves."]
     else
-        lines[#lines + 1] = L["Their MyPlace, as their HUD tells it:"]
+        lines[#lines + 1] = L["Their MyPlace:"]
         ProfileLines(p.profile, lines)
     end
     if not M.Has(row.who) then lines[#lines + 1] = Muted(L["Not heard lately: they may have logged off."]) end
@@ -340,11 +340,11 @@ local function MyRows(out)
     local me = P.Me()
     out[#out + 1] = { key = "me", kind = "me", name = L["MyPlace: %s"]:format(me or "?"), icon = G.MY_ICON,
                       sub = P.Sharing() and L["Add me on MyPlace: your favourite games and high scores"]
-                          or L["Not shared: other HUDs see only that you have the HUD"] }
+                          or L["Not shared: other players see only that you have the HUD"] }
     if not G.myOpen then return end
     out[#out + 1] = { key = "me:share", kind = "share", name = L["Share my MyPlace"], icon = G.SHARE_ICON,
-                      sub = P.Sharing() and L["On: your favourite games and high scores go with your hello"]
-                          or L["Off: other HUDs see only that you have the HUD"] }
+                      sub = P.Sharing() and L["On: your favourite games and high scores are sent with your hello"]
+                          or L["Off: other players see only that you have the HUD"] }
     for _, g in ipairs(G.GAMES) do
         out[#out + 1] = { key = "me:fav:" .. g.key, kind = "fav", game = g, name = L["Favourite: %s"]:format(g.name),
                           icon = g.icon, out = not P.Favourite(g.key),
@@ -354,7 +354,7 @@ local function MyRows(out)
         out[#out + 1] = { key = "me:char:" .. name, kind = "char", who = name, icon = G.PLAYER_ICON,
                           name = name == me and L["%s (this character)"]:format(name) or name, out = not P.Linked(name),
                           sub = P.Linked(name) and L["Linked: shown to others as one of your characters"]
-                              or L["Not linked: its own player to others"] }
+                              or L["Not linked: shown to others as a separate player"] }
     end
 end
 
@@ -364,24 +364,24 @@ local function MyFacts()
     local lines = {}
     local mine = P.Read(P.Shared())
     if P.Sharing() then
-        lines[#lines + 1] = L["What other players' HUDs hear of %s:"]:format(me)
+        lines[#lines + 1] = L["What other players see of %s:"]:format(me)
     else
-        lines[#lines + 1] = L["Not shared: other HUDs hear only that %s has the HUD, its version and the games it can play. Shared, they would hear:"]:format(me)
+        lines[#lines + 1] = L["Not shared: other players see only that %s has the HUD, its version and the games it can play. If shared, they would see:"]:format(me)
     end
     local version = ns.Update and ns.Update.Mine()
     lines[#lines + 1] = L["Your HUD: version %s."]:format(version or "?")
     ProfileLines(mine, lines, true)
     if not G.MultiplayerOn() then
-        lines[#lines + 1] = Muted(L["Talking to other players' HUDs is off: nobody hears your MyPlace now."])
+        lines[#lines + 1] = Muted(L["Talking to other players' HUDs is off, so nobody can see your MyPlace."])
     end
     return table.concat(lines, "\n")
 end
 
 local MY_LORE = {
-    me = L["Add me on MyPlace. A opens your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group hears a change a moment later; your guild, when you next log in."],
-    share = L["On, other HUDs hear your favourite games, your high scores and the characters you linked. Off, they hear only that you have the HUD, its version and the games it can play: a game at a table needs those."],
+    me = L["Add me on MyPlace. Press A for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in."],
+    share = L["On: other players see your favourite games, your high scores and the characters you linked. Off: they see only that you have the HUD, its version and the games it can play, which a game at a table needs."],
     fav = L["Your favourite games show on your MyPlace."],
-    char = L["Linked characters show on each other's MyPlace as one player's. Nothing else links your characters: only the ones you link here, and a guild note such as “alt of Remy”."],
+    char = L["Linked characters show on each other's MyPlace as one player's. Your characters are linked only here, or by a guild note such as “alt of Remy”."],
 }
 
 ---------------------------------------------------------------------------
@@ -421,13 +421,13 @@ S.games = {
                      where = MY_LORE[row.kind], lore = MY_LORE.me }
         elseif row.kind == "ask" then
             return { name = row.name, icon = row.icon,
-                     facts = L["A asks every HUD that can hear you to answer: your group, your guild, and players near you. Each answer shows in chat, and the player joins this list."],
-                     lore = L["A HUD is also heard when it says hello: as its player joins your group, or logs in while you are on."] }
+                     facts = L["Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."],
+                     lore = L["A HUD also sends a hello when its player joins your group, or logs in while you are on."] }
         end
         local p = row.peer
         local shown = p and p.profile and not p.profile.private and not ns.Comm.Ignored(row.who) and p.profile or nil
         return { name = row.name, icon = row.icon, facts = PlayerFacts(row), aside = Aside(row.who, shown),
-                 lore = row.peer and L["A asks their HUD to answer. The answer shows in chat, with how it came back."] or nil }
+                 lore = row.peer and L["Press A to ask their HUD to answer. The answer appears in chat, with the route it took."] or nil }
     end,
     Summary = function(list, filter, page)
         local M = ns.Comm

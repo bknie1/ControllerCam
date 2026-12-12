@@ -154,11 +154,11 @@ end
 
 local SAID = {
     full = L["No empty place on your gamepad bars. The Field Guide macro is in your macros: put it where you like."],
-    nobars = L["This game has no gamepad bars to put the Field Guide on. Its macro or key binding opens it."],
+    nobars = L["This game has no gamepad bars to put the Field Guide on. Open it with its macro or key binding."],
     nomacro = L["No room for another macro, so the Field Guide has no button yet."],
     combat = L["Your bars can't be changed in a fight. Try again after it."],
     cursor = L["Put down what you're holding first."],
-    refused = L["The game would not put the Field Guide on your bar."],
+    refused = L["The Field Guide could not be put on your bar."],
 }
 
 -- Done and said. asked: you asked for it (every answer is said); by itself only what you should know is said

@@ -605,11 +605,11 @@ function S.Toggle()
     if not S.On() then ns.Say(L["Stories are off: /cchud stories on (they need the narrative on too)."]); return end
     local G = ns.Stage
     if G.Playing() then
-        if G.Paused() and Fighting() then ns.Say(L["Stories wait until you are out of combat."]) return end
+        if G.Paused() and Fighting() then ns.Say(L["Stories are held until you are out of combat."]) return end
         G.Toggle()
         return
     end
-    if Fighting() then ns.Say(L["Stories wait until you are out of combat."]); return end
+    if Fighting() then ns.Say(L["Stories are held until you are out of combat."]); return end
     S.quietUntil = nil
     local tale = S.PickTale()
     if not (tale and S.Tell(tale, "asked for")) then ns.Say(L["No story comes to mind just now."]) end
@@ -766,7 +766,7 @@ function S.Test(arg, msg)
         ns.db.storyTest = on or nil
         S.Rehearse(on)
         ns.Say(on and L["Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it."]
-            or L["Story rehearsal: off. Stories keep their usual pace."])
+            or L["Story rehearsal: off. Stories are back to their usual pace."])
     end
 end
 

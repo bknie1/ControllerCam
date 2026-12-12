@@ -142,7 +142,7 @@ function B:SetCompact(on)
         if ok and manager.SaveLayouts then pcall(manager.SaveLayouts, manager) end
     end
     if not ok and main.SetUseCompactLayout then ok = pcall(main.SetUseCompactLayout, main, on) end
-    if not ok then return false, L["This client does not let addons change it; use Edit Mode."] end
+    if not ok then return false, L["Addons can't change this on this client; use Edit Mode."] end
     return true
 end
 

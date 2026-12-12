@@ -417,11 +417,11 @@ function N.BagWords(s)
         return L["Not a slot to spare. Anything I won't need on the road can wait in the bank."]
     end
     if s.vendor and (s.junk or 0) > 0 then
-        return L["Junk: %d, worth %s here. X sells the one I've picked; Smart sell takes it all."]:format(s.junk,
+        return L["Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot."]:format(s.junk,
             money(s.junkWorth or 0)), true
     end
     if (s.bank or 0) > 0 then
-        return L["%d of these belong in the bank: it holds more of the same, or I marked them. Deposit puts them away."]
+        return L["%d of these belong in the bank: I keep more of the same there, or I marked them. Deposit, and in they go."]
             :format(s.bank)
     end
     if (s.total or 0) > 0 and s.free <= N.LOW then
@@ -434,7 +434,7 @@ function N.BagWords(s)
         return L["New since I last looked: %d. The gold dot marks each one."]:format(s.new)
     end
     if (s.sell or 0) > 0 then
-        return L["Worth selling: %d. The Sell filter gathers them, and each tooltip says where it fetches most."]
+        return L["Worth selling: %d. They're all under the Sell filter, and each tooltip says where it fetches most."]
             :format(s.sell), true
     end
     if (s.junk or 0) > 0 then
@@ -555,11 +555,11 @@ end
 -- b = { deposit = how many of yours belong in the bank, withdraw = how many it holds more of, free }
 function N.BankWords(b)
     if (b.deposit or 0) > 0 then
-        return L["%d of what you carry belong in here: I hold more of the same, or you marked them. Deposit puts them away."]
+        return L["%d of what you carry belong in here: I hold more of the same, or you marked them. Press Deposit and I'll put them away."]
             :format(b.deposit)
     end
     if (b.withdraw or 0) > 0 then
-        return L["I hold more of %d things you carry. Withdraw tops your bags up before you head out."]:format(b.withdraw)
+        return L["I hold more of %d things you carry. Press Withdraw and I'll top your bags up before you head out."]:format(b.withdraw)
     end
     if (b.free or 0) <= N.LOW then
         return L["Your bags are nearly full. Leave what you won't need on the road with me."]
@@ -593,7 +593,7 @@ function N.MailWords(m)
         out = L["Letters for you: %d, nothing attached. Read them when you like."]:format(m.letters)
     else
         out = L["Letters for you: %d. In them: %s."]:format(m.letters, table.concat(parts, L[" and "]))
-        if m.takeAll then out = out .. " " .. L["Take everything empties them in one go."] end
+        if m.takeAll then out = out .. " " .. L["Press Take everything to empty them in one go."] end
     end
     if (m.cod or 0) > 0 then out = out .. " " .. L["Coin on delivery: %d. Those you open and pay for yourself."]:format(m.cod) end
     if m.full and (m.items or 0) > 0 then out = out .. " " .. L["Your bags are full: the items wait in their letters."] end
@@ -673,7 +673,7 @@ function N.FishWords(w)
         return L["Bait's nearly spent. Another on the hook keeps my skill up."]
     end
     if w.guide then
-        return L["Every catch goes in my Field Guide, with its weight and its stars. %s opens it between casts."]:format(w.guide)
+        return L["Every catch goes in my Field Guide, with its weight and its stars. I can open it with %s between casts."]:format(w.guide)
     end
     if (w.unknown or 0) > 0 then
         return L["Fish here I haven't landed yet: %d. Keep casting."]:format(w.unknown)
@@ -715,7 +715,7 @@ end
 function N.JournalWords(kinds, whole)
     if (kinds or 0) == 0 then return L["Nothing landed yet. The first fish of every water goes in here."] end
     if whole then
-        return L["Kinds landed: %d. Every water hides a few more: the fishing panel shows a ? for each I haven't caught there."]
+        return L["Kinds landed: %d. Every water hides a few more: there's a ? on the fishing panel for each I haven't caught there."]
             :format(kinds)
     end
     return L["Kinds landed: %d. Every water has fish of its own."]:format(kinds)

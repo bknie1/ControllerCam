@@ -20,11 +20,11 @@ ns.Rest = R
 ns.RegisterSetting({
     key = "hudFade", kind = "boolean", default = true, command = "hudfade", section = "Screen fade",
     label = "Fade out of combat",
-    tip = "the gamepad bars, minimap, quest list, damage meter and experience bar rest together out of combat, and come back for a fight, a pulled trigger or an enemy target",
+    tip = "the gamepad bars, minimap, quest list, damage meter and experience bar fade out together out of combat, and come back when a fight starts, you pull a trigger or you target an enemy",
 })
 ns.RegisterSetting({
     key = "hudIdle", kind = "number", default = 0.3, min = 0, max = 1, percent = true, command = "hudidle",
-    section = "Screen fade", label = "The screen at rest", tip = "how visible the resting parts of the screen stay out of combat (0 hides them)",
+    section = "Screen fade", label = "The screen at rest", tip = "how visible the faded parts of the screen stay out of combat (0 hides them)",
     onChange = function() end,
 })
 

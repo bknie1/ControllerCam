@@ -986,14 +986,14 @@ end
 -- What the top of the page says: the last thing done, or how many sets there are
 function TS:Say()
     if not panel then return end
-    local last, hint = self.last, L["Pick a set to put its pieces on your outfit. %s keeps it; nothing is paid before that."]
+    local last, hint = self.last, L["Pick a set to put its pieces on your outfit. Press %s to keep it; nothing is paid before that."]
     if not self.ready then
         panel.status:SetText(L["Looking through your collection..."])
     elseif last and last.undone then
         panel.status:SetText(L["Your outfit is back as it was."])
     elseif last and last.name then
         local text = L["%s: %d of %d pieces put on."]:format(last.name, last.put, last.total)
-        if last.refused > 0 then text = text .. " " .. L["%d would not go on this outfit."]:format(last.refused) end
+        if last.refused > 0 then text = text .. " " .. L["%d could not go on this outfit."]:format(last.refused) end
         panel.status:SetText(text)
     else
         local n, whole = #self:View(), ns.db.transmogCompleteOnly
@@ -1058,7 +1058,7 @@ function TS:Refresh()
     end
     for i = #sets + 1, #self.rows do self.rows[i].at = nil; self.rows[i]:Hide() end
     if ns.db.transmogCompleteOnly and self.sets and #self.sets > 0 then
-        panel.empty:SetText(L["No complete sets yet. %s shows all your sets."]:format(Pressed("PAD4", L["Show all sets"])))
+        panel.empty:SetText(L["No complete sets yet. Press %s to see all your sets."]:format(Pressed("PAD4", L["Show all sets"])))
     else
         panel.empty:SetText(L["No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them."])
     end

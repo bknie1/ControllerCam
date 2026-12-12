@@ -159,12 +159,12 @@ W.DarkOnce()
 ns.RegisterSetting({
     key = "guideScale", kind = "number", default = 1, min = 0.8, max = 2, percent = true,
     command = "guidesize", section = "Fishing", label = "Field Guide size",
-    tip = "how large the Field Guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)",
+    tip = "how large the Field Guide is drawn, in percent of the game's interface scale (100 is the size of the game's windows)",
 })
 ns.RegisterSetting({
     key = "guideSound", kind = "boolean", default = true, command = "guidesound", section = "Fishing",
     label = "Field Guide sounds",
-    tip = "the game's own book sounds as the Field Guide opens, closes and turns a page, and a chime when it has something new to show",
+    tip = "the game's book sounds as the Field Guide opens, closes and turns a page, and a chime when there is something new in it",
 })
 ns.RegisterSaved("guideTold", function(old) return old and true or false end)
 -- when the Field Guide was last closed: what it learned since is marked as new the next time it opens
@@ -1265,7 +1265,7 @@ local function Detail(item)
     end
     lore = lore or (ns.CookLore and ns.CookLore.For(item.id)) or nil
     if hearsay then
-        local said = L["By repute means what gatherers say of the old world. The guide corrects it from what you gather yourself."]
+        local said = L["By repute means what gatherers say of the old world. What you gather yourself replaces it."]
         lore = lore and (lore .. "\n\n" .. said) or said
     end
     return table.concat(facts, "\n"), where and table.concat(where, "\n") or nil, lore, where and L["Where"] or nil,
@@ -2092,7 +2092,7 @@ end))
 function W:Tell()
     if ns.db.guideTold then return end
     ns.db.guideTold = true
-    ns.Say(L["The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also give it a button of its own in the game's key bindings."])
+    ns.Say(L["The Field Guide is in the game's menu. It lists fish, herbs, ore and hides, where each is found and what pays. You can also bind a key to it in the game's key bindings."])
 end
 
 ns.RegisterCheck(function(row, run, db)

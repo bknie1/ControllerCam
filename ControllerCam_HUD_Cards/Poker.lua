@@ -498,7 +498,7 @@ function P.OnReveal(t, round, key, ok, names)
     P.fair = { hand = hand, ok = good and true or false }
     if not good then
         P.caught = P.caught + 1
-        ns.Say(L["The cards of hand %d do not match the table's sealed numbers: the dealer's HUD changed them."]:format(hand))
+        ns.Say(L["The cards of hand %d do not match the table's sealed numbers. The dealer's HUD changed them."]:format(hand))
     end
     if P.Refresh then P.Refresh() end
 end

@@ -312,7 +312,7 @@ S.bestiary = {
     Summary = CreatureSummary(false),
     Activate = S.ReadStory,
     verb = L["Read"],
-    empty = L["No creature met yet. Every one you see goes in here, and each you defeat teaches you more of its kind."],
+    empty = L["No creature met yet. Every creature you see is added here, and you learn more of a kind with each one you defeat."],
 }
 S.fauna = {
     filters = S.bestiary.filters,
@@ -594,5 +594,5 @@ S.journal = {
         return true
     end,
     verb = L["Open"],
-    empty = L["Nothing here yet. Each creature, place and find the Field Guide records will show here, newest first, and so will each new thing it learns about them."],
+    empty = L["Nothing here yet. Each creature, place and find in the Field Guide appears here, newest first, along with each new thing you learn about them."],
 }

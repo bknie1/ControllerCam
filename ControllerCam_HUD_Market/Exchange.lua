@@ -1285,7 +1285,7 @@ function X.Quote(how, key, n)
         q.why = L["The back room trades only at Booty Bay, Gadgetzan and Everlook."]
     end
     if not q.why and X.Stale() then
-        q.why = L["The board waits for the next bell: read the auction house and it rings."]
+        q.why = L["The board moves at the next bell. Read the auction house to ring it."]
     end
     if not q.why and (how == "short" or how == "put" or how == "putlow") and not X.Unlocked() then
         q.why = X.LockedText()
@@ -1617,8 +1617,8 @@ function X.Says()
         return GOLD .. L["New lesson: %s, under Lessons."]:format(X.LESSON[X.fresh].title) .. "|r"
     end
     local you, market = X.Score()
-    if not you then return L["No prices yet: read all prices and the board opens."] end
-    if X.Stale() then return L["The board waits for the next bell: read the auction house and it rings."] end
+    if not you then return L["No prices yet: read all prices to open the board."] end
+    if X.Stale() then return L["The board moves at the next bell. Read the auction house to ring it."] end
     return L["Worth %s: you %s, the whole market %s since you started."]:format(X.Chits(X.Worth()),
         X.ShareText(you), X.ShareText(market)) .. GREY .. "  ·  " .. L["%s to spend"]:format(X.Chits(db.chits)) .. "|r"
 end
@@ -1722,7 +1722,7 @@ X.LEVELS = {
         end },
     bubble = { houses = { "mulgore" }, shown = 5, holds = { mulgore = 4 }, paid = { mulgore = 400 },
         tape = { mulgore = { 100, 118, 140, 171, 205, 228, 150, 121, 110 } },
-        task = L["%s has doubled in five bells, and you hold 4 shares bought at 100. Nobody rings a bell at the top. Sell them while others still buy: end worth at least 950 chits."]:format(Name("mulgore")),
+        task = L["%s has doubled in five bells, and you hold 4 shares bought at 100. Sell them while others still buy: end worth at least 950 chits."]:format(Name("mulgore")),
         goal = function(db) return Has(db, "mulgore") == 0 and X.Worth() >= 950 end },
     pace = { houses = { "sky" }, holds = { sky = 5 }, tape = { sky = { 100, 100.4, 100.9, 101.2 } },
         task = L["You hold 5 shares of %s. Ring the bell three times and make no trade. On the real board a bell rings at most once in two hours, when you read the auction house, so one look a day earns the same as watching all day."]:format(Name("sky")),
@@ -1743,7 +1743,7 @@ X.LEVELS = {
     panic = { houses = { "bolt", "mulgore", "stormwind" }, shown = 2,
         tape = { bolt = { 92, 70, 78, 84, 88 }, mulgore = flat, stormwind = flat },
         g = { bolt = { -0.08, -0.30, -0.22, -0.16, -0.12 } }, e = { bolt = { [2] = "raid" } },
-        task = L["Guards raided %s, and its price fell by a quarter though what it holds did not change. Fear fades. Buy 5 shares and ring the bell three times."]:format(Name("bolt")),
+        task = L["Guards raided %s, and its price fell by a quarter though what it holds did not change. Buy 5 shares and ring the bell three times."]:format(Name("bolt")),
         goal = function(db) return Did(db, "buy", "bolt") and X.Worth() > 1000 end },
     takeover = { houses = { "tide", "echo", "gnomeregan" },
         tape = { tide = { 90, 91, 100.5 }, echo = { 100, 100.2, 100.6 }, gnomeregan = { 100, 99.8, 100.4 } },

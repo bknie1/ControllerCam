@@ -20,7 +20,7 @@ ns.SlotMarks = S
 ns.RegisterSetting({
     key = "slotMarks", kind = "boolean", default = true, command = "slotmarks", section = "Bags, bank and vendor",
     label = "Kind marks on your bag slots",
-    tip = "a small corner on each item in the game's own bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. A favourite of yours gets a gold star, and an item you set as always junk a coin, so you can tell at a glance what stays and what goes",
+    tip = "a small corner on each item in the game's bags and bank, coloured by its kind: gear blue, consumables green, trade goods amber, quest items gold, junk grey. Your favourites get a gold star, and items you set as always junk a coin, so you can see at a glance what you keep and what you sell",
 })
 
 ns.RegisterSetting({

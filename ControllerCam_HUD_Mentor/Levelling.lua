@@ -1734,7 +1734,7 @@ end
 function LV.HowSentence(id, how)
     local found, more = LV.How(id)
     how = how or found
-    if how == "farm" then return L["Farm it: your %s brings it in."]:format(found == "farm" and more or "?") end
+    if how == "farm" then return L["Farm it with your %s."]:format(found == "farm" and more or "?") end
     if how == "vendor" then
         if more then return L["Buy it from a vendor: %s."]:format(more) end
         return L["Buy it from a vendor."]

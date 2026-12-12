@@ -27,12 +27,12 @@ ns.PadButtons = P
 ns.RegisterSetting({
     key = "padRaise", kind = "boolean", default = true, command = "padraise", section = "Gamepad bars",
     label = "Stance and pet buttons above the bars",
-    tip = "the stance and pet command buttons sit where the green and red targeting icons were, so their wheel opens fully on screen; those icons are hidden",
+    tip = "the stance and pet command buttons move to where the green and red targeting icons were, so their wheel opens fully on screen; those icons are hidden",
 })
 ns.RegisterSetting({
     key = "padWheels", kind = "boolean", default = true, command = "padwheels", section = "Gamepad bars",
     label = "Stance and pet wheels in front and on screen",
-    tip = "the wheels that open with the shoulder and trigger buttons are drawn in front of the bar's buttons and kept inside the screen, in a fight too, so every choice can be seen; they stay the game's own",
+    tip = "the wheels that open with the shoulder and trigger buttons are drawn in front of the bar's buttons and kept inside the screen, in a fight too, so you can see every choice; they are still the game's wheels",
 })
 
 local PAGE = "GamepadMainActionBarFramePageUnit"

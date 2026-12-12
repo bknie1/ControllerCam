@@ -86,7 +86,7 @@ end
 ns.RegisterSetting({
     key = "updateNotice", kind = "boolean", default = true, command = "updatenotice", section = "Quests, chat and map",
     label = "Say when an update is available",
-    tip = "the game gives addons no internet, so your HUD learns of a newer version only from other players' HUDs in your group or guild; when it does, one line in chat says so, then once at each login until you update",
+    tip = "addons have no internet access, so you hear of a newer version only from other players' HUDs in your group or guild. When one does, you get one line in chat, then one at each login until you update",
 })
 
 local events = CreateFrame("Frame")

@@ -409,7 +409,7 @@ ns.RegisterCommand("track", function(arg, msg)
     end
     local _, said = T.Add(arg)
     if said then ns.Say(said) end
-end, "/cchud track <name or number>", "keep a buff in sight: it calls out in gold while it is up (without a name: the list)")
+end, "/cchud track <name or number>", "keep a buff in sight: it appears in gold while it is up (without a name: the list)")
 
 ns.RegisterCommand("untrack", function(arg, msg)
     local _, said = T.Remove(Typed(arg, msg))
@@ -514,7 +514,7 @@ function T.BuildEditor(content)
         Say(ok, words)
         E.shareNote:SetText(words or "")
         if ok then E.share:SetText("") end
-    end, L["takes a list made with Export list: it replaces the list of the class it was made for"], 130)
+    end, L["import a list made with Export list; it replaces the list for the class it was made for"], 130)
     E.share = CreateFrame("EditBox", nil, E, "InputBoxTemplate")
     E.share:SetSize(WIDE - 20, 20)
     if E.share.SetAutoFocus then E.share:SetAutoFocus(false) end
@@ -577,7 +577,7 @@ function T.BuildEditor(content)
         self.nowHead:ClearAllPoints()
         self.nowHead:SetPoint("TOPLEFT", self, "TOPLEFT", 6, y)
         self.nowHead:SetText(#now > 0 and L["On you now, press one to keep it in sight:"]
-            or L["Out of a fight, the buffs on you show here to add with a press."])
+            or L["Out of a fight, the buffs on you appear here; press one to add it."])
         y = y - 18
         for i, a in ipairs(now) do
             local b = AddButton(i)
