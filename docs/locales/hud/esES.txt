@@ -1560,6 +1560,24 @@ Mercado negro
 Saqueo
 Matón goblin
 Día de paga
+Tunelador kóbold
+Minero kóbold
+Geomántico kóbold
+Trueque de velas
+Prospector kóbold
+¡Tú no coger vela!
+Gnoll enclenque
+Bruto gnoll
+Líder de la manada gnoll
+Reunid la manada
+Despedazador gnoll
+Carga de Hogger
+Trogg Piedrastilla
+Tunelador trogg
+Lanzar roca
+Bruto trogg
+Clamatierra trogg
+Embestida de Bóveda Pétrea
 Juzgado: %d de ataque
 Juzgado: %d de ataque; tus ataques hacen %d más este turno
 Juzgado: cura %d
@@ -1587,6 +1605,7 @@ Escarcha
 Arcano
 Hechizo
 Paga %d monedas
+Paga %d hallazgo
 %d de ataque, o %d contra una fortaleza con %d o menos
 %d de ataque por cada golpe que recibiste la última vez
 %d embates de %d
@@ -1601,7 +1620,10 @@ Tira %d dados: su suma en ataque
 %d de ataque, +%d por punto de combo
 %d de ataque; solo desde Sigilo
 %d de ataque, %d más tras otra carta de ataque este turno
+%d de ataque, %d más por cada otro kóbold jugado antes este turno
+%d de ataque, %d más por cada otro gnoll jugado antes este turno
 %d de ataque, %d más por cada otro múrloc jugado antes este turno
+%d de ataque, %d más por cada gnoll que jugaste antes en esta partida
 %d de ataque
 Con un tótem de tierra: %d más
 Con un tótem de fuego: %d más
@@ -1634,6 +1656,8 @@ Juzga tu sello: actúa y se queda
 Sin sello: %d de ataque
 Su próximo ataque no hace nada
 %d de bloqueo, y su siguiente ataque hace %d menos
+%d de bloqueo, %d más por cada otro trogg jugado antes este turno
+%d de bloqueo, %d más por cada trogg que jugaste antes en esta partida
 %d de bloqueo
 Su próximo ataque hace %d menos
 Sana %d, +%d por cada uno de tus tótems
@@ -1668,7 +1692,13 @@ Evasión %d al empezar tu turno
 Retira su carta en juego más reciente
 %d de bloqueo al empezar tu turno
 Tu bloqueo ya no se pierde
+Tus kóbolds hacen %d más
 Tus múrlocs hacen %d más
+Tus troggs dan %d más de bloqueo
+Gana %d hallazgo al empezar tu turno
+Tus ataques hacen %d más este turno por cada gnoll jugado antes
+Convierte todo tu bloqueo en ataque
+Si tienes un hallazgo, gástalo: tira cada dado dos veces y quédate con el mejor
 Tus ataques de coste 0-1 hacen %d más
 Tus golpes te curan %d
 Tu primer ataque de cada turno roba %d
@@ -1698,6 +1728,8 @@ Empieza su próximo turno con %d de energía menos
 Empiezas tu próximo turno con %d de energía más
 Este bloqueo se mantiene hasta el inicio de tu próximo turno
 Gana %d monedas
+Gana %d hallazgo, %d más por cada otro kóbold jugado antes este turno
+Gana %d hallazgo
 Tira un dado de %d: gana esas monedas, o pierde 1 si sale 1
 Gana %d monedas al empezar tu turno
 Crisis del mercado: nadie cobra ingresos durante %d turnos
@@ -1726,8 +1758,11 @@ múrlocs
 enemigos mecánicos
 Se gana derrotando a un élite, un raro o un jefe entre los %s, o a %d de ellos (%d hasta ahora)
 Se gana derrotando a %d %s (%d hasta ahora)
-Derrota a un élite, raro o jefe entre los %s, o a %d de ellos
+kóbolds
+gnolls
+troggs
 Derrota a %d %s
+Derrota a un élite, raro o jefe entre los %s, o a %d de ellos
 Partida de Tinderbox %d: un HUD jugó una carta que no tenía.
 Partida de Tinderbox %d: el HUD del anfitrión dejó pasar una carta contra las reglas.
 Te toca en Tinderbox.
@@ -1765,6 +1800,9 @@ No quedan golpes ni guardias que cambiar.
 No hay mascota en juego.
 Ya hay una trampa puesta.
 No tienes monedas suficientes para esta carta.
+No tienes hallazgos que gastar.
+Una banda por mazo: saca primero las cartas de la otra banda.
+Seis cartas de una banda por mazo como máximo.
 Entrante %d
 Entrante %d (%d embates)
 Todo ataque falla
@@ -1839,6 +1877,10 @@ fuera para la partida
 contratado por %d monedas
 %d monedas por 1 de energía
 pagó %d monedas
+un hallazgo: cada dado tirado dos veces
+lanzó %d de bloqueo
++%d hallazgo
+gastó %d hallazgo
 +%d monedas
 %d monedas
 quitó %d monedas

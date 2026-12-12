@@ -1560,6 +1560,24 @@ Black Market
 Plunder
 Goblin Bruiser
 Pay Day
+Kobold Tunneler
+Kobold Miner
+Kobold Geomancer
+Candle Trade
+Kobold Prospector
+You No Take Candle!
+Gnoll Runt
+Gnoll Brute
+Gnoll Packleader
+Rally the Pack
+Gnoll Mauler
+Hogger's Charge
+Stonesplinter Trogg
+Trogg Tunneler
+Throw Rock
+Trogg Brute
+Trogg Earthcaller
+Stonevault Rush
 Judged: %d attack
 Judged: %d attack; your attacks do %d more this turn
 Judged: mend %d
@@ -1587,6 +1605,7 @@ Frost
 Arcane
 Spell
 Pay %d coin
+Pay %d find
 %d attack, or %d against a Stronghold at %d or less
 %d attack for each hit you took last time
 %d swings of %d
@@ -1601,7 +1620,10 @@ Roll %d dice: their total in attack
 %d attack, +%d for each combo point
 %d attack; only from Stealth
 %d attack, %d more after another attack card this turn
+%d attack, %d more for each other Kobold played before it this turn
+%d attack, %d more for each other Gnoll played before it this turn
 %d attack, %d more for each other Murloc played before it this turn
+%d attack, %d more for each Gnoll you played before it this match
 %d attack
 With an Earth totem out: %d more
 With a Fire totem out: %d more
@@ -1634,6 +1656,8 @@ Judge your Seal: it acts, and stays
 No Seal: %d attack
 Their next attack does nothing
 %d block, and their next attack does %d less
+%d block, %d more for each other Trogg played before it this turn
+%d block, %d more for each Trogg you played before it this match
 %d block
 Their next attack does %d less
 Mend %d, +%d for each of your totems
@@ -1668,7 +1692,13 @@ Evade %d at your turn's start
 Removes their newest card in play
 %d block at your turn's start
 Your block no longer falls away
+Your Kobolds do %d more
 Your Murlocs do %d more
+Your Troggs give %d more block
+Gain %d find at your turn's start
+Your attacks this turn do %d more for each Gnoll played before it
+Turn all your block into attack
+If you hold a find, spend it: roll each die twice and keep the best
 Your 0-1 cost attacks do %d more
 Your hits mend you %d
 Your first attack each turn draws %d
@@ -1698,6 +1728,8 @@ They start their next turn with %d energy less
 You start your next turn with %d energy more
 This block stays through the start of your next turn
 Gain %d coin
+Gain %d find, %d more for each other Kobold played before it this turn
+Gain %d find
 Roll a die of %d: gain that much coin, or lose 1 on a 1
 Gain %d coin at your turn's start
 Market crash: no income for anyone for %d turns
@@ -1726,8 +1758,11 @@ murlocs
 mechanical foes
 Earned by defeating an elite, a rare or a boss among the %s, or %d of them (%d so far)
 Earned by defeating %d %s (%d so far)
-Defeat an elite, rare or boss among the %s, or %d of them
+kobolds
+gnolls
+troggs
 Defeat %d %s
+Defeat an elite, rare or boss among the %s, or %d of them
 Tinderbox match %d: a HUD played a card it did not hold.
 Tinderbox match %d: the host's HUD let a card break the rules.
 Your turn at Tinderbox.
@@ -1765,6 +1800,9 @@ No Strike or Guard left to swap out.
 No pet in play.
 A trap is set already.
 Not enough coin for this card.
+No find to spend.
+One band to a deck: take out the other band's cards first.
+Six cards of a band in a deck at most.
 Incoming %d
 Incoming %d (%d swings)
 Every attack misses
@@ -1839,6 +1877,10 @@ gone for the match
 hired for %d coin
 %d coin for 1 energy
 paid %d coin
+a find: each die rolled twice
+threw %d block
++%d find
+spent %d find
 +%d coin
 %d coin
 took %d coin

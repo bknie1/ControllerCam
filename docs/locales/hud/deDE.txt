@@ -1560,6 +1560,24 @@ Schwarzmarkt
 Plündern
 Goblinschläger
 Zahltag
+Koboldtunnelgräber
+Koboldminenarbeiter
+Koboldgeomant
+Kerzenhandel
+Koboldschürfer
+Du nix nehmen Kerze!
+Gnollkümmerling
+Gnollschläger
+Gnollrudelführer
+Ruft das Rudel
+Gnollzerfleischer
+Hoggers Ansturm
+Steinsplittertrogg
+Troggtunnelgräber
+Stein werfen
+Troggschläger
+Troggerdrufer
+Ansturm der Steingewölbe
 Gerichtet: %d Angriff
 Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
 Gerichtet: heilt %d
@@ -1587,6 +1605,7 @@ Frost
 Arkan
 Zauber
 Zahle %d Münzen
+Zahle %d Fund
 %d Angriff, oder %d gegen eine Festung mit %d oder weniger
 %d Angriff für jeden Treffer, den du zuletzt eingesteckt hast
 %d Hiebe zu je %d
@@ -1601,7 +1620,10 @@ Wirf %d Würfel: ihre Summe als Angriff
 %d Angriff, +%d je Combopunkt
 %d Angriff; nur aus Verstohlenheit
 %d Angriff, %d mehr nach einer anderen Angriffskarte in diesem Zug
+%d Angriff, %d mehr für jeden anderen Kobold, der diesen Zug davor gespielt wurde
+%d Angriff, %d mehr für jeden anderen Gnoll, der diesen Zug davor gespielt wurde
 %d Angriff, %d mehr für jeden anderen Murloc, der in diesem Zug davor gespielt wurde
+%d Angriff, %d mehr für jeden Gnoll, den du dieses Match davor gespielt hast
 %d Angriff
 Mit einem Erdtotem: %d mehr
 Mit einem Feuertotem: %d mehr
@@ -1634,6 +1656,8 @@ Richte dein Siegel: Es wirkt und bleibt
 Kein Siegel: %d Angriff
 Ihr nächster Angriff bewirkt nichts
 %d Block, und ihr nächster Angriff macht %d weniger
+%d Block, %d mehr für jeden anderen Trogg, der diesen Zug davor gespielt wurde
+%d Block, %d mehr für jeden Trogg, den du dieses Match davor gespielt hast
 %d Block
 Ihr nächster Angriff macht %d weniger
 Heilt %d, +%d für jedes deiner Totems
@@ -1668,7 +1692,13 @@ Entgehen %d zu Beginn deines Zuges
 Entfernt ihre neueste Karte im Spiel
 %d Block zu Beginn deines Zuges
 Dein Block verfällt nicht mehr
+Deine Kobolde machen %d mehr
 Deine Murlocs machen %d mehr
+Deine Troggs geben %d Block mehr
+Erhalte %d Fund zu Beginn deines Zuges
+Deine Angriffe machen diesen Zug %d mehr für jeden davor gespielten Gnoll
+Verwandle deinen ganzen Block in Angriff
+Hast du einen Fund, gib ihn aus: wirf jeden Würfel zweimal und nimm den besten
 Deine Angriffe mit Kosten 0-1 machen %d mehr
 Deine Treffer heilen dich um %d
 Dein erster Angriff pro Zug zieht %d
@@ -1698,6 +1728,8 @@ Sie beginnen ihren nächsten Zug mit %d Energie weniger
 Du beginnst deinen nächsten Zug mit %d Energie mehr
 Dieser Block hält bis zum Beginn deines nächsten Zuges
 Erhalte %d Münzen
+Erhalte %d Fund, %d mehr für jeden anderen Kobold, der diesen Zug davor gespielt wurde
+Erhalte %d Fund
 Wirf einen W%d: erhalte so viele Münzen, bei einer 1 verlierst du 1
 Erhalte %d Münzen zu Beginn deines Zuges
 Marktcrash: %d Züge lang kein Einkommen für niemanden
@@ -1726,8 +1758,11 @@ Murlocs
 mechanische Gegner
 Verdient durch den Sieg über einen Elite, einen seltenen Gegner oder einen Boss unter den %s, oder %d von ihnen (bisher %d)
 Verdient durch den Sieg über %d %s (bisher %d)
-Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
+Kobolde
+Gnolle
+Troggs
 Besiege %d %s
+Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
 Tinderbox-Partie %d: Ein HUD hat eine Karte gespielt, die es nicht hatte.
 Tinderbox-Partie %d: Das HUD des Gastgebers ließ eine Karte gegen die Regeln durch.
 Du bist dran bei Tinderbox.
@@ -1765,6 +1800,9 @@ Kein Schlag und keine Abwehr mehr zum Tauschen.
 Kein Begleiter im Spiel.
 Es ist schon eine Falle gestellt.
 Nicht genug Münzen für diese Karte.
+Kein Fund zum Ausgeben.
+Eine Bande pro Deck: Nimm zuerst die Karten der anderen Bande heraus.
+Höchstens sechs Karten einer Bande in einem Deck.
 Eingehend %d
 Eingehend %d (%d Hiebe)
 Jeder Angriff verfehlt
@@ -1839,6 +1877,10 @@ für die Partie weg
 für %d Münzen angeheuert
 %d Münzen für 1 Energie
 %d Münzen gezahlt
+ein Fund: jeder Würfel zweimal geworfen
+%d Block geworfen
++%d Fund
+%d Fund ausgegeben
 +%d Münzen
 %d Münzen
 %d Münzen genommen

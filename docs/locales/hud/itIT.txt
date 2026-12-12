@@ -1560,6 +1560,24 @@ Mercato nero
 Saccheggio
 Picchiatore goblin
 Giorno di paga
+Coboldo scavatunnel
+Coboldo minatore
+Geomante coboldo
+Baratto di candele
+Coboldo cercatore
+Tu non prendere candela!
+Gnoll rachitico
+Bruto gnoll
+Capobranco gnoll
+Raduna il branco
+Sbranatore gnoll
+Carica di Hogger
+Trogg Scheggiapietra
+Trogg scavatunnel
+Lancio di roccia
+Bruto trogg
+Invocaterra trogg
+Assalto di Volta di Pietra
 Giudicato: %d di attacco
 Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
 Giudicato: cura %d
@@ -1587,6 +1605,7 @@ Gelo
 Arcano
 Incantesimo
 Paga %d monete
+Paga %d scoperta
 %d di attacco, o %d contro una roccaforte a %d o meno
 %d di attacco per ogni colpo subito l'ultima volta
 %d colpi da %d
@@ -1601,7 +1620,10 @@ Tira %d dadi: il loro totale in attacco
 %d di attacco, +%d per punto combo
 %d di attacco; solo da Furtività
 %d di attacco, %d in più dopo un'altra carta d'attacco in questo turno
+%d attacco, %d in più per ogni altro coboldo giocato prima in questo turno
+%d attacco, %d in più per ogni altro gnoll giocato prima in questo turno
 %d di attacco, %d in più per ogni altro murloc giocato prima in questo turno
+%d attacco, %d in più per ogni gnoll giocato prima in questa partita
 %d di attacco
 Con un totem della Terra: %d in più
 Con un totem del Fuoco: %d in più
@@ -1634,6 +1656,8 @@ Giudica il tuo sigillo: agisce e resta
 Senza sigillo: %d di attacco
 Il suo prossimo attacco non fa nulla
 %d di blocco, e il suo prossimo attacco fa %d in meno
+%d parata, %d in più per ogni altro trogg giocato prima in questo turno
+%d parata, %d in più per ogni trogg giocato prima in questa partita
 %d di blocco
 Il suo prossimo attacco fa %d in meno
 Cura %d, +%d per ogni tuo totem
@@ -1668,7 +1692,13 @@ Elusione %d all'inizio del tuo turno
 Rimuove la sua carta in gioco più recente
 %d di blocco all'inizio del tuo turno
 Il tuo blocco non svanisce più
+I tuoi coboldi fanno %d in più
 I tuoi murloc fanno %d in più
+I tuoi trogg danno %d parata in più
+Ottieni %d scoperta all'inizio del tuo turno
+I tuoi attacchi fanno %d in più questo turno per ogni gnoll giocato prima
+Trasforma tutta la tua parata in attacco
+Se hai una scoperta, spendila: tira ogni dado due volte e tieni il migliore
 I tuoi attacchi di costo 0-1 fanno %d in più
 I tuoi colpi ti curano di %d
 Il tuo primo attacco di ogni turno pesca %d
@@ -1698,6 +1728,8 @@ Inizia il suo prossimo turno con %d di energia in meno
 Inizi il tuo prossimo turno con %d di energia in più
 Questo blocco resta fino all'inizio del tuo prossimo turno
 Ottieni %d monete
+Ottieni %d scoperta, %d in più per ogni altro coboldo giocato prima in questo turno
+Ottieni %d scoperta
 Tira un dado da %d: ottieni altrettante monete, o perdine 1 con un 1
 Ottieni %d monete all'inizio del tuo turno
 Crollo del mercato: nessuna rendita per nessuno per %d turni
@@ -1726,8 +1758,11 @@ murloc
 nemici meccanici
 Si ottiene sconfiggendo un élite, un raro o un boss tra i %s, o %d di loro (%d finora)
 Si ottiene sconfiggendo %d %s (%d finora)
-Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
+coboldi
+gnoll
+trogg
 Sconfiggi %d %s
+Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
 Partita di Tinderbox %d: un HUD ha giocato una carta che non aveva.
 Partita di Tinderbox %d: l'HUD dell'ospite ha lasciato passare una carta contro le regole.
 Tocca a te a Tinderbox.
@@ -1765,6 +1800,9 @@ Nessun Colpo o Guardia da scambiare.
 Nessun famiglio in gioco.
 C'è già una trappola piazzata.
 Non hai abbastanza monete per questa carta.
+Nessuna scoperta da spendere.
+Una banda per mazzo: togli prima le carte dell'altra banda.
+Al massimo sei carte di una banda in un mazzo.
 In arrivo %d
 In arrivo %d (%d colpi)
 Ogni attacco manca
@@ -1839,6 +1877,10 @@ fuori per la partita
 assoldato per %d monete
 %d monete per 1 energia
 pagate %d monete
+una scoperta: ogni dado tirato due volte
+lanciata %d parata
++%d scoperta
+spesa %d scoperta
 +%d monete
 %d monete
 prese %d monete

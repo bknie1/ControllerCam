@@ -1560,6 +1560,24 @@ Marché noir
 Pillage
 Cogneur gobelin
 Jour de paie
+Kobold tunnelier
+Kobold mineur
+Géomancien kobold
+Troc de bougies
+Kobold prospecteur
+Toi pas prendre bougie !
+Avorton gnoll
+Brute gnoll
+Chef de meute gnoll
+Rassemblez la meute
+Déchiqueteur gnoll
+Charge de Lardeur
+Trogg Brisepierre
+Trogg tunnelier
+Lancer de rocher
+Brute trogg
+Implorateur de la terre trogg
+Ruée de Voûte-de-Pierre
 Jugé : %d d'attaque
 Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
 Jugé : soigne %d
@@ -1587,6 +1605,7 @@ Givre
 Arcanes
 Sort
 Paie %d pièces
+Payez %d trouvaille
 %d d'attaque, ou %d contre une forteresse à %d ou moins
 %d d'attaque pour chaque coup reçu la dernière fois
 %d coups de %d
@@ -1601,7 +1620,10 @@ Lance %d dés : leur total en attaque
 %d d'attaque, +%d par point de combo
 %d d'attaque ; seulement depuis le Camouflage
 %d d'attaque, %d de plus après une autre carte d'attaque ce tour-ci
+%d attaque, %d de plus pour chaque autre kobold joué avant ce tour
+%d attaque, %d de plus pour chaque autre gnoll joué avant ce tour
 %d d'attaque, %d de plus pour chaque autre murloc joué avant ce tour-ci
+%d attaque, %d de plus pour chaque gnoll joué avant dans ce match
 %d d'attaque
 Avec un totem de terre : %d de plus
 Avec un totem de feu : %d de plus
@@ -1634,6 +1656,8 @@ Juge ton sceau : il agit et reste
 Sans sceau : %d d'attaque
 Sa prochaine attaque ne fait rien
 %d de blocage, et sa prochaine attaque fait %d de moins
+%d blocage, %d de plus pour chaque autre trogg joué avant ce tour
+%d blocage, %d de plus pour chaque trogg joué avant dans ce match
 %d de blocage
 Sa prochaine attaque fait %d de moins
 Soigne %d, +%d pour chacun de vos totems
@@ -1668,7 +1692,13 @@ Ton familier frappe %d plus fort
 Retire sa carte en jeu la plus récente
 %d de blocage au début de ton tour
 Ton blocage ne disparaît plus
+Vos kobolds infligent %d de plus
 Tes murlocs font %d de plus
+Vos troggs donnent %d blocage de plus
+Gagnez %d trouvaille au début de votre tour
+Vos attaques infligent %d de plus ce tour pour chaque gnoll joué avant
+Transformez tout votre blocage en attaque
+Si vous avez une trouvaille, dépensez-la : lancez chaque dé deux fois et gardez le meilleur
 Tes attaques de coût 0-1 font %d de plus
 Tes coups te soignent de %d
 Ta première attaque du tour pioche %d
@@ -1698,6 +1728,8 @@ Il commence son prochain tour avec %d d'énergie en moins
 Tu commences ton prochain tour avec %d d'énergie en plus
 Ce blocage tient jusqu'au début de ton prochain tour
 Gagne %d pièces
+Gagnez %d trouvaille, %d de plus pour chaque autre kobold joué avant ce tour
+Gagnez %d trouvaille
 Lancez un dé à %d faces : gagnez autant de pièces, ou perdez-en 1 sur un 1
 Gagnez %d pièces au début de votre tour
 Krach du marché : aucun revenu pour personne pendant %d tours
@@ -1726,8 +1758,11 @@ murlocs
 ennemis mécaniques
 S'obtient en battant un élite, un rare ou un boss parmi les %s, ou %d d'entre eux (%d jusqu'ici)
 S'obtient en battant %d %s (%d jusqu'ici)
-Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
+kobolds
+gnolls
+troggs
 Vaincs %d %s
+Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
 Partie de Tinderbox %d : un HUD a joué une carte qu'il n'avait pas.
 Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contre les règles.
 À toi de jouer à Tinderbox.
@@ -1765,6 +1800,9 @@ Plus de Frappe ni de Garde à échanger.
 Aucun familier en jeu.
 Un piège est déjà posé.
 Pas assez de pièces pour cette carte.
+Aucune trouvaille à dépenser.
+Une bande par deck : retirez d'abord les cartes de l'autre bande.
+Six cartes d'une bande par deck au plus.
 En approche %d
 En approche %d (%d coups)
 Toute attaque rate
@@ -1839,6 +1877,10 @@ retirée pour la partie
 engagé pour %d pièces
 %d pièces pour 1 énergie
 a payé %d pièces
+une trouvaille : chaque dé lancé deux fois
+a lancé %d blocage
++%d trouvaille
+a dépensé %d trouvaille
 +%d pièces
 %d pièces
 a pris %d pièces

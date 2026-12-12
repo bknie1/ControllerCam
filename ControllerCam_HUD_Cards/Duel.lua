@@ -34,7 +34,7 @@ local L = ns.L
 local T = ns.Table
 local D = ns.Duel
 
-D.GAME, D.VERSION = "duel", 4        -- (3: each player's own deck travels with the match; 4: coin)
+D.GAME, D.VERSION = "duel", 5        -- (3: each player's own deck travels with the match; 4: coin; 5: bands)
 D.SEATS = 2
 D.HEALTH = 40           -- each Stronghold
 D.ENERGY = 3            -- each turn
@@ -164,7 +164,7 @@ local function NewSide(deck, key)
                 swings = {}, evade = 0, dodge = 0, counter = 0, immune = false, spikes = 0, soak = 0, saved = false,
                 recent = 0, crusade = 0, fury = 0, traps = {}, petUp = 0, rapid = 0, sure = false, focus = 0,
                 dullTurn = 0, pierceTurn = 0, stealth = false, left = {}, points = 0, totems = {}, shocked = false,
-                most = 0, bonus = 0, stores = {}, income = 0 }
+                most = 0, bonus = 0, stores = {}, income = 0, kinMatch = {} }
     for name in pairs(D.STORES) do s.stores[name] = 0 end
     if key then
         for i, place in ipairs(T.Order(#deck, key)) do s.draw[i] = place end
@@ -396,6 +396,7 @@ local function Begin(f, who, turn)
         begun.harmony = true
     end
     s.exchanged = false
+    if Count(s, "findsEach") > 0 then begun.finds = Put(s, "finds", Count(s, "findsEach")) end   -- (kobolds dig)
     local income = Count(s, "income")                        -- (coin: the income in play, at the Market's rate)
     if income > 0 then begun.coin = Put(s, "coin", income * Rate(f)) end
     if f.market then                                         -- (the Market: a turn fewer; at 0, gone)
@@ -557,7 +558,13 @@ local function Apply(f, who, key)
     local rolls
     if c.roll then
         rolls = {}
-        for i = 1, c.roll do rolls[i] = Roll(f, 6); attack = attack + rolls[i] end
+        local best = c.findRoll and Store(s, "finds") > 0    -- (a kobold's find: each die twice, the best kept)
+        if best then Put(s, "finds", -1); out.bestOf = true end
+        for i = 1, c.roll do
+            rolls[i] = Roll(f, 6)
+            if best then rolls[i] = math.max(rolls[i], Roll(f, 6)) end
+            attack = attack + rolls[i]
+        end
     end
     local function Got(name, n)                              -- (what a store changed by, for the window)
         out.gained = out.gained or {}
@@ -581,6 +588,12 @@ local function Apply(f, who, key)
     if c.ruin then out.ruined = -Put(o, "coin", -c.ruin) end
     if c.pack and s.attacks > 0 then attack = attack + c.pack end
     if c.kin and c.tribe then attack = attack + c.kin * (s.tribes[c.tribe] or 0) end
+    if c.kinMatch and c.tribe then attack = attack + c.kinMatch * (s.kinMatch[c.tribe] or 0) end   -- (this match)
+    if c.hurl then attack = attack + s.block; out.hurled = s.block; s.block = 0 end      -- (Throw Rock: block thrown)
+    if c.orders and c.tribe then s.crusade = s.crusade + c.orders * (s.tribes[c.tribe] or 0) end   -- (a gnoll Order)
+    if c.kinBlock and c.tribe then block = block + c.kinBlock * (s.tribes[c.tribe] or 0) end
+    if c.kinMatchBlock and c.tribe then block = block + c.kinMatchBlock * (s.kinMatch[c.tribe] or 0) end
+    if block > 0 and c.tribe then block = block + Count(s, "kinHarden", c.tribe) end
     if s.bear and not c.both then attack, block, s.bear = attack + block, block + attack, false end
     local steady = Count(o, "steady") > 0                    -- (they cannot be dazed or chilled)
     if attack > 0 then
@@ -709,6 +722,7 @@ local function Apply(f, who, key)
         for name, n in pairs(c.pay or {}) do Put(s, name, -n) end
         for name, n in pairs(c.gain or {}) do Got(name, Put(s, name, n)) end
     end
+    if c.kinFind and c.tribe then Got("finds", Put(s, "finds", c.kinFind * (s.tribes[c.tribe] or 0))) end
     if c.market then                                         -- (one Market at a time, for both players)
         f.market = { level = c.market, left = c.marketTurns or D.MARKET_TURNS, key = key }
         out.market = c.market
@@ -746,7 +760,10 @@ local function Apply(f, who, key)
     if c.lasts then s.left[key] = c.lasts end
     if c.pointLasts then s.left[key] = (c.lasts or 0) + c.pointLasts * math.max(1, points or 0) end
     if Attacks(c) then s.attacks = s.attacks + 1 end
-    if c.tribe then s.tribes[c.tribe] = (s.tribes[c.tribe] or 0) + 1 end
+    if c.tribe then
+        s.tribes[c.tribe] = (s.tribes[c.tribe] or 0) + 1
+        s.kinMatch[c.tribe] = (s.kinMatch[c.tribe] or 0) + 1
+    end
     if c.steal then                                          -- (a random card of their deck, for you, free)
         local options = {}
         for _, k in ipairs(o.deck) do if not C[k].steal then options[#options + 1] = k end end
@@ -795,7 +812,7 @@ local function Play(f, who, place)
                stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
                element = out.element, recalled = out.recalled, gained = out.gained, hired = out.hired,
                exchanged = out.exchanged, plundered = out.plundered, ruined = out.ruined, market = out.market,
-               bought = out.bought }
+               bought = out.bought, bestOf = out.bestOf, hurled = out.hurled }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end
@@ -1321,6 +1338,16 @@ function D.CanAdd(key)
     local c, n = D.CARDS[key], 0
     for _, k in ipairs(core) do if k == key then n = n + 1 end end
     if n >= D.MostCopies(key) then return false, "copies" end
+    local band = D.BAND_OF[key]
+    if band then                                            -- (one band to a deck, D.BAND_MOST of its cards)
+        local banded = 0
+        for _, k in ipairs(core) do
+            local b = D.BAND_OF[k]
+            if b and b ~= band then return false, "band" end
+            if b then banded = banded + 1 end
+        end
+        if banded >= D.BAND_MOST then return false, "bandFull" end
+    end
     if #core < D.CORE_MAX then return true end
     for _, k in ipairs(core) do if k == "strike" or k == "guard" then return true end end
     return false, "full"
