@@ -147,5 +147,43 @@ S.ClassVoice("PALADIN", {
                 ride = { "A ram cares nothing for the Light. It cares about grass, and about how heavy a rider in plate can be." },
             },
         },
+        -- A Forsaken paladin: the Light hurts on its way through, the Deathguard watch, and the grief stays.
+        -- Why one of the dead still prays is the player's to know: lines may ask it, never answer it.
+        Scourge = {
+            said = {
+                trainer = { "Lordaeron raised us on these prayers. Odd, which of us ended up saying them." },
+                hard = { "Aid others, they said. Nobody mentioned it would burn." },
+                boss = { "Down. I'll mend everyone now. Nobody need thank me. Nobody will." },
+                rest = { "Prayers for the dead. I've a long list, and I'm on it." },
+            },
+            thought = {
+                learned = {
+                    "Every time the Light mends someone else, it scalds on the way through me. I still do it. Why do I still do it?",
+                    "Some days the Light feels like the last thing kept from before. Other days, like the first thing found after.",
+                    "Everyone in Lordaeron learned the short prayer at the bedside first. I can still hear whose voice taught it to me. Only the voice.",
+                },
+                hard = {
+                    "The Light goes through me to reach them, and it burns the whole way. It hurts so much. It never gets easier.",
+                    "I stand in front so the others don't have to, then patch them up for the next lot. Nobody counts the patching.",
+                    "On one knee afterwards, the Light still stinging under the skin, I nearly asked it what the point of me is. I did not wait for an answer.",
+                },
+                seal = {
+                    "The Light comes when I call it, every time. Where was it when Lordaeron called? I set the seal anyway, and I am still angry.",
+                },
+                level = {
+                    "Mending a stranger's cut today, the Light stung less than usual. Or I minded it less. I could not tell which, and did not want to ask.",
+                },
+                rest = {
+                    "Every village in Lordaeron had its chapel. Most of us stopped praying when the plague came and the Light did not stop it. So why am I praying now?",
+                    "The evening prayer still has room in it for the family, one name after another. I say the names. Who hears them now?",
+                },
+                ride = {
+                    { "The Deathguard watch my hands when I pass, the way they would watch a Scarlet's. Holy against shadow. Can I blame them?", lands = "Lordaeron" },
+                    { "The chapels along these roads stand empty, the pews still in their rows. The living filled them every week. I still know every word.", lands = "Lordaeron" },
+                    { "The shrines at the old crossroads are cold. I stop at each one and say the names of the people from that road, the ones I can still remember.", lands = "Lordaeron" },
+                    { "Some Lordaeron folk escaped to Theramore. They look at us like monsters. Maybe we are, if we want to make a world where we are welcome.", lands = 1445 },
+                },
+            },
+        },
     },
 })
