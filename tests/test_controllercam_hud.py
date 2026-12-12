@@ -45008,6 +45008,30 @@ class SoloTableGames(unittest.TestCase):
         lua.execute("ControllerCamHUD.ns.Poker.practice = nil")
         self.assertEqual(e.errors(), [])
 
+    def test_while_you_type_in_chat_the_table_drops_below_the_chat_and_comes_back_after(self):
+        e, P, W = self.poker(seed=11)
+        F = W.frame
+        e.update(0.2, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("""
+            CHAT_BOX = CreateFrame("EditBox"); CHAT_BOX:SetFrameStrata("LOW")
+            CHAT_BOX.chatFrame = CreateFrame("Frame"); CHAT_BOX.chatFrame:SetFrameStrata("LOW")
+            TYPING = true
+            function ChatEdit_GetActiveWindow() return TYPING and CHAT_BOX or nil end
+        """)
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "BACKGROUND")                              # (a layer below the chat's)
+        e.lua.execute("TYPING = false")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('DIALOG'); CHAT_BOX.chatFrame:SetFrameStrata('DIALOG'); TYPING = true")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "HIGH")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('FULLSCREEN'); CHAT_BOX.chatFrame:SetFrameStrata('FULLSCREEN')")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")                                  # (the chat already over it)
+        self.assertEqual(e.errors(), [])
+
     def test_out_of_chips_alone_the_game_ends_and_a_new_game_gives_everyone_their_chips_back(self):
         e, P, W = self.poker(seed=11)
         self.press(e, W, "PADDLEFT"); self.press(e, W, "PADDLEFT")                # one NPC player
