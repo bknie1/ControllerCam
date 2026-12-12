@@ -12668,6 +12668,69 @@ class Motion(unittest.TestCase):
             f.Hide(f)
         return f
 
+    GLIDES = """
+        local ns = ControllerCamHUD.ns
+        OWNER, AT, DONE = {}, {}, {}
+        function GLIDE(key, time, always)
+            return ns.Glide(OWNER, key, time, function(k) AT[key] = k end,
+                function() DONE[key] = (DONE[key] or 0) + 1 end, nil, always)
+        end"""
+
+    def test_a_glide_is_one_thing_on_its_way_under_each_name(self):
+        e = Env()
+        ns = e.ns
+        e.lua.execute(self.GLIDES)
+        glide, owner, at, done = e.g.GLIDE, e.g.OWNER, e.g.AT, e.g.DONE
+        self.assertFalse(ns.Gliding(owner))
+        w = glide("row", 0.2)
+        self.assertEqual(at.row, 0)                                  # it starts where it was, at once
+        self.assertTrue(ns.Gliding(owner, "row") and ns.Gliding(owner))
+        self.assertFalse(ns.Gliding(owner, "tab"))
+        e.update(0.1, 0.05)
+        self.assertTrue(0 < at.row < 1)
+        glide("tab", 0.4)                                            # another name: both on their way
+        e.update(0.15, 0.05)
+        self.assertEqual((at.row, done.row), (1, 1))                 # there, and said so once
+        self.assertFalse(ns.Gliding(owner, "row"))
+        self.assertTrue(ns.Gliding(owner, "tab"))
+        mid = at.tab
+        glide("tab", 0.2)                                            # the same name again: the first is left where
+        self.assertEqual(at.tab, 0)                                  # it was (the caller starts from there), and
+        e.update(0.3, 0.05)                                          # only the second ends
+        self.assertEqual((at.tab, done.tab), (1, 1))
+        self.assertTrue(0 < mid < 1)
+        self.assertFalse(w.Running(w))
+        self.assertIsNotNone(glide("row", 0))                        # no time at all: there at once
+        self.assertEqual((at.row, done.row), (1, 2))
+        self.assertFalse(ns.Gliding(owner))
+        glide("a", 5)                                                # settled: every one at its end now
+        glide("b", 5)
+        ns.GlideSettle(owner, "a")
+        self.assertEqual((at.a, done.a, at.b, done.b), (1, 1, 0, None))
+        ns.GlideSettle(owner)
+        self.assertEqual((at.b, done.b), (1, 1))
+        self.assertFalse(ns.Gliding(owner))
+        ns.GlideSettle(e.lua.table())                                # (an owner with none: nothing to do)
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_a_glide_is_there_at_once_unless_it_is_a_fade(self):
+        e = Env()
+        ns = e.ns
+        e.lua.execute(self.GLIDES)
+        glide, owner, at, done = e.g.GLIDE, e.g.OWNER, e.g.AT, e.g.DONE
+        e.db.reduceMotion = True
+        e.update(0.05)
+        self.assertTrue(ns.Calm())
+        self.assertIsNone(glide("row", 0.2))                         # nothing travels: at its end, and done
+        self.assertEqual((at.row, done.row), (1, 1))
+        self.assertFalse(ns.Gliding(owner))
+        self.assertIsNotNone(glide("fade", 0.2, True))               # a fade is not motion: it still runs
+        self.assertEqual(at.fade, 0)
+        self.assertTrue(ns.Gliding(owner, "fade"))
+        e.update(0.3, 0.05)
+        self.assertEqual((at.fade, done.fade), (1, 1))
+        self.assertEqual(e.errors(), [])
+
     def test_the_curves(self):
         e = Env()
         ns = e.ns
@@ -34732,7 +34795,7 @@ class FieldGuide(unittest.TestCase):
                 local _, n = (self.text or ""):gsub("\\n", "")
                 return (n + 1) * LINE * self.fontSize / BASE
             end""")
-        room = W.tall - W.topY - 134                                 # the entry's room on the page
+        room = W.entryRoom                                           # the entry's room in its panel
         tall = lambda share: e.lua.execute("LINE = %f" % ((room * share - 100) / 6))   # (six lines and the facts)
         tall(0.9)
         W.Refresh(W)
@@ -34966,10 +35029,12 @@ class FieldGuide(unittest.TestCase):
         W.DarkOnce()
         self.assertEqual(e.db.guideLook, 2)
         self.assertEqual(W.ink.back[1], 0.87)                        # parchment round the page,
-        self.assertEqual(W.art, "plain")                             # (this client has no parchment art: its colour)
+        self.assertEqual(W.art, "drawn")                             # (this client has no parchment art: our paper)
+        self.assertEqual((f.art.texture, f.art.shown), (W.ART.paper, True))
+        self.assertFalse(f.cover.shown)                              # (the dark page's vellum is not under it)
         self.assertEqual(tuple(f.title.tcolor.values())[:3], (0.16, 0.09, 0.03))   # the title on it in dark ink,
         self.assertTrue(f.inset.shown and f.grain.shown)             # the rest on a dark brown panel, as a trainer's
-        self.assertEqual(f.grain.texture, "Interface\\FrameGeneral\\UI-Background-Rock")   # (the game's stone grain)
+        self.assertEqual(f.grain.texture, W.ART.grain)               # (a leather grain of the HUD's own, tiled)
         self.assertTrue(all(t.shown for t in f.insetEdges.values()))
         self.assertEqual(tuple(f.name.tcolor.values())[:3], (1, 0.82, 0.3))        # a name on it in gold,
         self.assertEqual(tuple(f.facts.tcolor.values())[:3], (0.96, 0.91, 0.8))    # the words in cream,
@@ -34989,8 +35054,9 @@ class FieldGuide(unittest.TestCase):
         self.assertIn("|cffffd24dO|r", f.letters.text)               # the chosen letter in gold
         self.assertNotIn("|cff9aa3b5", f.where.text)                 # no cold grey: a warm tan
         self.assertIn("|cffbfa984", f.where.text)
-        self.assertIn("look: book, brown panel (plain)", G.Describe())
-        self.assertIn("top: no parchment art on this client, plain colour; rule: colour", G.Describe())
+        self.assertIn("look: book, brown panel (drawn)", G.Describe())
+        self.assertIn("top: no parchment art on this client, the HUD's own paper; rule: the HUD's own", G.Describe())
+        self.assertEqual(f.rule.texture, W.ART.rule)                 # (a line with a lozenge, in the look's ink)
         e.lua.execute("""C_Texture = { GetAtlasInfo = function(name)
             if name == "spellbook-Page-Right-C60" then
                 return { file = 4200, leftTexCoord = 0.5, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 0.5 }
@@ -35009,7 +35075,8 @@ class FieldGuide(unittest.TestCase):
         self.assertEqual(W.ink.back[1], 0.05)
         self.assertFalse(f.art.shown)
         self.assertFalse(f.inset.shown or f.grain.shown)             # no panel on it
-        self.assertIn("top: dark page, colour only; rule: colour", G.Describe())
+        self.assertEqual((f.cover.texture, f.cover.shown), (W.ART.cover, True))   # the HUD's dark vellum instead
+        self.assertIn("top: dark page, the HUD's vellum; rule: the HUD's own", G.Describe())
         self.assertEqual(f.name.fontFlags, "OUTLINE")
         e.ns.ApplyFonts()
         self.assertEqual(f.name.fontFlags, "OUTLINE")                # the HUD's outline on the dark page
@@ -35279,8 +35346,9 @@ class FieldGuide(unittest.TestCase):
         e.cmd("guide")
         f = W.frame
         g = f.gear
-        self.assertEqual(g.points[1][1], "TOPRIGHT")                 # level with the title, at the right
-        self.assertEqual((g.points[1][4], g.points[1][5]), (-W.MARGIN, -12))
+        self.assertEqual((g.points[1][1], g.points[1][3]), ("RIGHT", "TOPRIGHT"))   # at the right, its middle
+        self.assertEqual(g.points[1][4], -W.MARGIN)                                 # level with the title's
+        self.assertTrue(-W.ruleY < g.points[1][5] < -W.HEAD_TOP)                   # (between its top and the rule)
         self.assertEqual(g.word.text, "Options")                     # it says what it is
         self.assertEqual(g.icon.texture, W.GEAR_ICON)
         g.scripts.OnEnter(g)
@@ -42761,6 +42829,461 @@ class UpdateNotice(unittest.TestCase):
         e.cmd("updatenotice on")
         self.hello(e, "1.6.22")
         self.assertEqual(self.said(e), [self.LINE])
+
+
+class GuideLook(unittest.TestCase):
+    """The Field Guide as a finished window (GuideWindow.lua): one spacing for every page, each page inside its
+    panels at any size, and its motion (a page turning, the light on the chosen row, something new arriving, a
+    likeness that turns), each with a still form under Reduce animations."""
+
+    foe = FieldJournal.foe
+    defeat = FieldJournal.defeat
+
+    def env(self, db="", foes=True):
+        def setup(env):
+            env.lua.execute(FieldJournal.SETUP)
+            env.mock.zone = "Westfall"
+        e = Env(db="{ v = 18, asked = true, enabled = true, screenAsked = true%s }" % db, setup=setup)
+        T = e.lua.table
+        for iid, name in FieldGuide.NAMES.items():
+            e.mock["items"][iid] = T(id=iid, name=name, quality=1, price=4, **{"class": 7})
+        e.mock.skills = e.lua.table_from([T(name="Professions", header=True), T(name="Fishing", rank=100, cap=150),
+                                          T(name="Herbalism", rank=130, cap=150)])
+        e.mock.fire("PLAYER_ENTERING_WORLD")
+        e.update(4)
+        e.lua.execute(FieldGuide.PRICES)
+        if foes:
+            n = 0
+            for name, npc, kills in (("Defias Thug", 38, 3), ("Riverpaw Gnoll", 117, 2), ("Murloc Raider", 515, 1)):
+                for _ in range(kills):
+                    n += 1
+                    self.defeat(e, n, name=name, npc=npc)
+                e.update(4)
+        return e
+
+    @staticmethod
+    def sounds(e):
+        e.lua.execute("PLAYED = {} PlaySound = function(kit, channel) PLAYED[#PLAYED + 1] = kit; return true end")
+        return lambda: list(e.lua.eval("PLAYED").values())
+
+    @staticmethod
+    def calm(e):
+        e.db.reduceMotion = True
+        e.update(0.05)
+
+    # -- every page inside its panels ---------------------------------------------------------------------------
+    @staticmethod
+    def box(e, f, ink=False):
+        """Where a frame is on the screen (left, bottom, right, top), or where a text's words are; None unseen."""
+        if f is None or not e.lay.visible(f):
+            return None
+        r = e.lay.rect(f)
+        r = r[0] if isinstance(r, tuple) else r
+        if not r:
+            return None
+        if ink:
+            r = e.lay.ink(f, r)
+            if not r:
+                return None
+        return (r[1], r[2], r[3], r[4])
+
+    def holds(self, e, name):
+        """The page as it stands: its bands in order, its panels side by side inside it, and everything in a
+        panel inside that panel."""
+        W = e.ns.GuideWindow
+        f = W.frame
+        W.Settle(W)
+        box = lambda x, ink=False: self.box(e, x, ink)
+
+        def inside(outer, inner, what, by=1.0):
+            self.assertIsNotNone(inner, "%s: %s is not placed" % (name, what))
+            ok = (inner[0] >= outer[0] - by and inner[1] >= outer[1] - by and
+                  inner[2] <= outer[2] + by and inner[3] <= outer[3] + by)
+            self.assertTrue(ok, "%s: %s %s is outside %s" % (name, what, [round(v, 1) for v in inner],
+                                                              [round(v, 1) for v in outer]))
+
+        def under(top, low, what, by=0.5):
+            if top and low:
+                self.assertLessEqual(low[3], top[1] + by, "%s: %s" % (name, what))
+
+        page, entry = box(f.page), box(f.entryPanel)
+        screen = (0, 0, e.lay.screen.w, e.lay.screen.h)
+        inside(screen, page, "the page", 0.01)
+        inside(page, entry, "the entry's panel")
+        # the bands, from the top: the title and the gear, the tabs, what the page holds, the panels, the hints
+        title, gear, summary, hint = box(f.title, True), box(f.gear), box(f.summary, True), box(f.hint, True)
+        inside(page, title, "the title")
+        inside(page, gear, "the gear")
+        self.assertLessEqual(title[2], gear[0], name + ": the title runs into the gear")
+        tabs = [box(W.tabs[p]) for p in W.PAGES.values()]
+        for t in tabs:
+            inside(page, t, "a tab")
+            under(title, t, "a tab over the title")
+        for a, b in zip(tabs, tabs[1:]):
+            self.assertLessEqual(a[2], b[0] + 0.01, name + ": two tabs overlap")
+        chosen, mark = box(W.tabs[W.page]), box(f.tabMark)
+        self.assertAlmostEqual(mark[0], chosen[0], delta=0.5, msg=name + ": the mark is not under the chosen tab")
+        self.assertAlmostEqual(mark[2], chosen[2], delta=0.5, msg=name)
+        if summary:
+            inside(page, summary, "what the page holds")
+            under(tabs[0], summary, "what the page holds, over the tabs")
+            under(summary, entry, "the panels over what the page holds")
+        inside(page, hint, "the hints")
+        under(entry, hint, "the hints over the panels")
+        if W.panels == "split":
+            lst = box(f.listPanel)
+            inside(page, lst, "the list's panel")
+            self.assertLessEqual(lst[2], entry[0], name + ": the two panels overlap")
+            self.assertEqual((round(lst[1], 2), round(lst[3], 2)), (round(entry[1], 2), round(entry[3], 2)), name)
+            rows = [r for r in W.rows.values() if e.lay.visible(r)]
+            self.assertTrue(rows, name + ": no rows")
+            last = None
+            for r in rows:
+                rb = box(r)
+                inside(lst, rb, "a row")
+                under(last, rb, "two rows overlap", 0.01)
+                last = rb
+                nm, sub = box(r.name, True), box(r.sub, True)
+                if nm:
+                    inside(rb, nm, "a row's name")
+                if sub:
+                    inside(rb, sub, "a row's second line")
+                    under(nm, sub, "a row's two lines overlap")
+            letters, count = box(f.letters, True), box(f.count, True)
+            if letters:
+                inside(lst, letters, "the letters")
+                under(letters, box(rows[0]), "the first row over the letters")
+            if count:
+                inside(lst, count, "how far down the list")
+                under(last, count, "how far down the list, over the last row")
+            cursor = box(f.cursor)
+            if cursor:
+                at = box(W.rows[W.index - W.top + 1])
+                self.assertAlmostEqual(cursor[3], at[3], delta=0.5, msg=name + ": the light is not on the chosen row")
+        else:
+            self.assertIsNone(box(f.listPanel), name)
+        # the entry: its parts inside its panel, one under the other
+        last = None
+        for part in ("name", "tag", "aside", "facts", "whereHead", "where", "lore", "snippet", "empty",
+                     "readTitle", "readTag", "read", "readFoot"):
+            words = box(f[part], True)
+            if words:
+                inside(entry, words, part)
+                if part in ("facts", "whereHead", "where", "lore", "readTag", "read", "readFoot"):
+                    under(last, words, "%s over the part above it" % part)
+                if part not in ("tag", "aside", "snippet", "empty"):
+                    last = words
+        model = box(f.model)
+        if model:
+            inside(entry, model, "the likeness")
+            for part in ("facts", "lore", "read", "readFoot", "snippet", "name"):
+                words = box(f[part], True)
+                if words:
+                    apart = (words[2] <= model[0] + 0.5 or words[0] >= model[2] - 0.5 or
+                             words[3] <= model[1] + 0.5 or words[1] >= model[3] - 0.5)
+                    self.assertTrue(apart, "%s: %s is drawn over the likeness" % (name, part))
+        icon = box(f.bigIcon)
+        if icon:
+            inside(entry, icon, "the entry's icon")
+        self.assertEqual(e.errors(), [], name)
+
+    def walked(self, screen, text, look, more=""):
+        import guide_preview
+        e = guide_preview.session(screen, text, look, record=False, more=more)
+        seen = []
+        for name in guide_preview.walk(e):
+            self.holds(e, "%s at %dx%d, text %s, look %d%s" % (name, screen[0], screen[1], text, look,
+                                                                more and ", " + more))
+            seen.append(name)
+        return e, seen
+
+    def test_every_page_holds_its_layout_on_a_small_screen_with_large_text(self):
+        e, seen = self.walked((1024, 576), 1.5, 1)
+        W = e.ns.GuideWindow
+        self.assertEqual(len(seen), 20)                              # every page, and each of its views
+        for name in ("journal", "bestiary", "bestiary-story", "reading", "fishing-3", "money", "games", "basics"):
+            self.assertIn(name, seen)
+        self.assertEqual((W.wide, W.tall), (960, 540))               # the window at its least
+        self.assertGreaterEqual(W.rowTall, 39)                       # a row as tall as its two lines are drawn
+        self.assertGreaterEqual(W.shown, 6)
+        self.assertEqual(e.errors(), [])
+
+    def test_every_page_holds_its_layout_in_the_book_look_and_on_a_larger_screen(self):
+        e, seen = self.walked((1600, 900), 1.5, 2)
+        W = e.ns.GuideWindow
+        self.assertEqual(len(seen), 20)
+        self.assertGreater(W.wide, 960)                              # more of a larger screen
+        self.assertGreater(W.shown, 8)
+        e2, seen2 = self.walked((1366, 768), 1, 1)                   # the usual text, a usual screen
+        self.assertEqual(len(seen2), 20)
+        self.assertEqual(e2.ns.GuideWindow.rowTall, 36)
+        self.assertEqual(e.errors() + e2.errors(), [])
+
+    def test_every_page_holds_its_layout_over_the_whole_screen(self):
+        e, seen = self.walked((1600, 900), 1, 1, more="guideFills = true,")
+        W = e.ns.GuideWindow
+        self.assertEqual(len(seen), 20)
+        self.assertTrue(W.full)
+        self.assertGreater(W.frame.page.scale, 1)                    # (everything on the page drawn larger)
+        self.assertEqual(e.errors(), [])
+
+    def test_one_spacing_system_and_art_of_its_own(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        SP = W.SP
+        self.assertEqual((SP.edge, SP.gap, SP.pad, SP.band), (16, 10, 12, 8))
+        lst, entry = f.listPanel, f.entryPanel
+        self.assertEqual((lst.points[1][4], lst.points[1][5]), (SP.edge, -W.panelTop))     # the same edge all round,
+        self.assertEqual(entry.points[1][4], SP.edge + lst.width + SP.gap)                # the same gap between,
+        self.assertEqual(entry.points[1][4] + entry.width, W.wide - SP.edge)
+        self.assertEqual((lst.height, entry.height), (W.panelTall, W.panelTall))
+        self.assertEqual(W.panelTop + W.panelTall + W.footTall, W.tall)                   # and the page used up
+        self.assertEqual(f.bigIcon.points[1][5], -(W.panelTop + SP.pad))                  # the same padding inside
+        for page in list(W.PAGES.values()):                          # every page on the same panels
+            W.Page(W, page)
+            self.assertEqual((lst.points[1][4], entry.height, W.panelTop), (SP.edge, W.panelTall, W.panelTop), page)
+        media = os.path.join(ROOT, "ControllerCam_HUD_Guide", "Media")
+        for name, path in W.ART.items():                             # the art: drawn by a script, in the module's
+            self.assertEqual(path, "Interface\\AddOns\\ControllerCam_HUD_Guide\\Media\\" + name)   # own folder,
+            with open(os.path.join(media, name + ".tga"), "rb") as fh:
+                head = fh.read(18)
+            w, h, depth = struct.unpack("<HHB", head[12:17])
+            self.assertEqual((head[2], depth), (2, 32), name)        # uncompressed, 32 bits,
+            for side in (w, h):
+                self.assertEqual(side & (side - 1), 0, name)         # its sides powers of two
+        self.assertEqual(sorted(n[:-4] for n in os.listdir(media)), sorted(W.ART.keys()))   # and none left over
+        self.assertEqual(f.cover.texture, W.ART.cover)
+        self.assertEqual(lst.grain.texture, W.ART.grain)
+        self.assertEqual(f.cursor.glow.texture, W.ART.glow)
+        text = open(os.path.join(ROOT, "ControllerCam_HUD_Guide", "GuideWindow.lua"), encoding="utf-8").read()
+        for other in ("TableUI", "ControllerCam_HUD_Cards", "SmartNavigation_", "GamepadRadial"):
+            self.assertNotIn(other, text)                            # nothing of the card module's, nor the closed
+        self.assertEqual(e.errors(), [])                             # ways into the game's own frames
+
+    # -- motion -------------------------------------------------------------------------------------------------
+    def test_a_page_turned_slides_in_from_its_side_and_never_holds_the_buttons(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        body = f.body
+        self.assertLess(body.alpha, 1)                               # opening: it rises a little as it fades up
+        self.assertEqual((body.points[1][4], body.points[1][5]), (0, -W.RISE))
+        e.update(0.4)
+        self.assertEqual((body.alpha, body.points[1][4], body.points[1][5]), (1, 0, 0))
+        mark = W.markX
+        W.Pad(W, "PADRSHOULDER")                                     # the next page: in from the right
+        self.assertEqual(W.page, W.PAGES[2])
+        self.assertEqual((body.alpha, body.points[1][4]), (0, W.SLIDE))
+        self.assertEqual(W.markX, mark)                              # the tab's mark sets off from where it was
+        e.update(0.1)
+        self.assertTrue(0 < body.alpha < 1)
+        self.assertTrue(0 < body.points[1][4] < W.SLIDE)
+        self.assertTrue(mark < W.markX < W.tabs[W.page].at)
+        W.Pad(W, "PADRSHOULDER")                                     # pressed again on the way: the page after,
+        self.assertEqual(W.page, W.PAGES[3])                         # at once (nothing waits for the motion)
+        e.update(0.4)
+        self.assertEqual((body.alpha, body.points[1][4], body.points[1][5]), (1, 0, 0))
+        self.assertEqual((W.markX, W.markW), (W.tabs[W.page].at, W.tabs[W.page].wide))
+        self.assertFalse(e.ns.Gliding(W))                            # all at rest in well under half a second
+        W.Pad(W, "PADLSHOULDER")                                     # back: in from the left
+        self.assertEqual(body.points[1][4], -W.SLIDE)
+        e.update(0.4)
+        for key, time in W.T.items():
+            self.assertLessEqual(time, 0.4, key)                     # every motion short
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_a_page_only_fades_and_nothing_travels(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        self.calm(e)
+        e.cmd("guide")
+        f = W.frame
+        body = f.body
+        self.assertLess(body.alpha, 1)                               # a fade is not motion
+        self.assertEqual((body.points[1][4], body.points[1][5]), (0, 0))
+        e.update(0.4)
+        self.assertEqual(body.alpha, 1)
+        W.Pad(W, "PADRSHOULDER")
+        self.assertEqual((body.points[1][4], body.points[1][5]), (0, 0))   # the page where it is,
+        self.assertEqual((W.markX, W.markW), (W.tabs[W.page].at, W.tabs[W.page].wide))   # the mark under its tab,
+        W.Pad(W, "PADDDOWN")
+        row = W.rows[2]
+        self.assertEqual(W.cursorY, W.listTop + W.rowTall)           # the light on the chosen row at once,
+        self.assertEqual(row.icon.width, W.ROW_ICON_ON)              # its icon at its size,
+        self.assertEqual((f.entry.points[1][4], f.entry.points[1][5]), (0, 0))   # the entry where it is
+        self.assertLess(f.entry.alpha, 1)
+        e.update(0.3)
+        self.assertEqual((f.entry.alpha, body.alpha), (1, 1))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_chosen_row_comes_forward_under_a_light_that_glides(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        W.Page(W, "bestiary")
+        e.update(0.5)
+        f = W.frame
+        first, second = W.rows[1], W.rows[2]
+        self.assertTrue(f.cursor.shown)
+        self.assertEqual(f.cursor.glow.texture, W.ART.glow)          # a light, not a flat bar
+        self.assertEqual(W.cursorY, W.listTop)
+        self.assertEqual((first.icon.width, second.icon.width), (W.ROW_ICON_ON, W.ROW_ICON))   # its icon larger,
+        head = tuple(first.name.tcolor.values())[:3]
+        self.assertNotEqual(head, tuple(second.name.tcolor.values())[:3])                      # its name lit
+        W.Pad(W, "PADDDOWN")
+        self.assertEqual(W.index, 2)                                 # chosen at once,
+        self.assertEqual(W.cursorY, W.listTop)                       # the light on its way
+        self.assertLess(f.entry.alpha, 1)                            # and the new entry fading up
+        e.update(0.05)
+        self.assertTrue(W.listTop < W.cursorY < W.listTop + W.rowTall)
+        self.assertTrue(W.ROW_ICON < second.icon.width < W.ROW_ICON_ON)
+        e.update(0.3)
+        self.assertEqual(W.cursorY, W.listTop + W.rowTall)
+        self.assertEqual(f.cursor.points[1][5], -(W.listTop + W.rowTall))
+        self.assertEqual((first.icon.width, second.icon.width), (W.ROW_ICON, W.ROW_ICON_ON))
+        self.assertEqual(tuple(second.name.tcolor.values())[:3], head)
+        self.assertEqual((f.entry.alpha, f.entry.points[1][5]), (1, 0))
+        W.Pad(W, "PADDRIGHT")                                        # a letter on: its plate glides too
+        e.update(0.3)
+        self.assertFalse(e.ns.Gliding(W))
+        self.assertEqual(e.errors(), [])
+
+    def test_something_new_arrives_with_a_star_a_ring_and_a_chime_once(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        played = self.sounds(e)
+        e.db.guideSeenAt = e.g.time() - 100                          # learned since the Field Guide was last closed
+        e.cmd("guide")
+        f = W.frame
+        rows = [r for r in W.rows.values() if r.shown]
+        self.assertTrue(rows and all(r.pip.shown for r in rows))     # a star on each new line of the Recent page
+        self.assertEqual(rows[0].pip.texture, W.ART.pip)
+        self.assertEqual(played(), [829, 875])                       # the book opening, then one chime for them all
+        pop = rows[0].pip.groups[1]                                  # the first star lands at once,
+        self.assertEqual((pop.plays, pop.anims[1].kind, pop.anims[1].to), (1, "Scale", 1))
+        self.assertEqual(rows[0].ring.groups[1].plays, 1)            # a ring of light opening out from it,
+        self.assertIsNone(rows[1].pip.groups)                        # the next a moment after
+        e.update(0.2)
+        self.assertEqual(rows[1].pip.groups[1].plays, 1)
+        W.Pad(W, "PADDDOWN")                                         # seen once: not played again as the list moves
+        W.Pad(W, "PADDUP")
+        e.update(0.5)
+        self.assertEqual((pop.plays, played()), (1, [829, 875]))
+        W.Pad(W, "PAD2")                                             # closed: all of it has been seen
+        self.assertEqual(played()[-1], 830)
+        self.assertGreaterEqual(e.db.guideSeenAt, e.g.time() - 1)
+        e.cmd("guide")
+        self.assertFalse([r for r in W.rows.values() if r.shown and r.pip.shown])
+        self.assertEqual(played()[-1], 829)                          # (no chime: nothing new)
+        W.Pad(W, "PADRSHOULDER")
+        self.assertEqual(played()[-1], 841)                          # a tab's click as the page turns
+        self.assertIn("off", e.cmd("guidesound off"))                # the sounds are yours to switch off
+        before = len(played())
+        W.Pad(W, "PADRSHOULDER")
+        W.Pad(W, "PAD2")
+        e.cmd("guide")
+        self.assertEqual(len(played()), before)
+        self.assertEqual(e.errors(), [])
+
+    def test_with_reduce_animations_something_new_is_simply_marked(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.mock.animations = True
+        e.ns.FX.Forget()
+        self.calm(e)
+        played = self.sounds(e)
+        e.db.guideSeenAt = e.g.time() - 100
+        e.cmd("guide")
+        rows = [r for r in W.rows.values() if r.shown]
+        self.assertTrue(rows and all(r.pip.shown for r in rows))     # the star is there,
+        self.assertIsNone(rows[0].pip.groups)                        # nothing lands or reaches out:
+        self.assertIsNone(rows[0].ring.groups)
+        self.assertGreater(rows[0].ring.alpha, 0)                    # the ring only fades
+        e.update(1)
+        self.assertEqual(rows[0].ring.alpha, 0)
+        self.assertEqual(played(), [829, 875])                       # (sound is not motion)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_likeness_turns_slowly_and_stands_still_in_a_fight_or_with_reduce_animations(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        m = f.model
+        e.lua.execute("""local m = ControllerCamHUD.ns.GuideWindow.frame.model
+            m.SetCreature = function(self, id) self.creature = id end
+            m.SetFacing = function(self, turn) self.facing = turn end
+            m.SetAnimation = function(self, id) self.animation = id end""")
+        W.Page(W, "bestiary")
+        e.db.guideDetails = False
+        W.Refresh(W)
+        self.assertTrue(m.shown)
+        self.assertEqual((m.facing, m.animation), (W.FACING, 0))     # a three-quarter view, standing at ease
+        self.assertTrue(f.plinth.shown)                              # on a pool of light, not in a void
+        self.assertEqual(f.plinth.texture, W.ART.plinth)
+        e.update(2)
+        turned = m.facing
+        self.assertNotEqual(turned, W.FACING)                        # turning, a little,
+        self.assertLessEqual(abs(turned - W.FACING), W.SWAY)
+        e.update(W.SWAY_EVERY / 2)
+        self.assertNotEqual(m.facing, turned)                        # to and fro
+        e.mock.state.combat = True                                   # a fight: it stands as it was posed
+        e.update(0.2)
+        self.assertEqual(m.facing, W.FACING)
+        e.mock.state.combat = False
+        e.update(1)
+        self.assertNotEqual(m.facing, W.FACING)
+        self.calm(e)
+        e.update(0.2)
+        self.assertEqual(m.facing, W.FACING)                         # and with Reduce animations
+        e.update(3)
+        self.assertEqual(m.facing, W.FACING)
+        e.lua.execute("""local m = ControllerCamHUD.ns.GuideWindow.frame.model
+            m.SetFacing = function() error("no such thing here") end
+            m.SetAnimation = function() error("nor this") end""")
+        e.db.reduceMotion = False                                    # a client whose models cannot be turned: the
+        W.Pad(W, "PADDDOWN")                                         # likeness as the game poses it, and no error
+        e.update(1)
+        self.assertTrue(m.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_story_too_tall_for_its_page_is_drawn_smaller_and_its_smudge_cut(self):
+        e = self.env()
+        W = e.ns.GuideWindow
+        e.cmd("guide")
+        f = W.frame
+        e.lua.execute("""
+            local f = ControllerCamHUD.ns.GuideWindow.frame
+            LINES = 4
+            BASE = f.read.fontSize
+            f.readTitle.GetStringHeight = function() return 10 end
+            f.readTag.GetStringHeight = function() return 10 end
+            f.read.GetStringHeight = function(self) return 100 * self.fontSize / BASE end
+            f.readFoot.GetStringHeight = function(self)               -- (ten smudged words to a line, and two lines more)
+                local first = (self.text or ""):match("^[^\\n]*")
+                local _, words = first:gsub("%S+", "")
+                return (math.ceil(words / 10) + 2) * 12 * self.fontSize / BASE
+            end""")
+        blot = " ".join(["x"] * 60)
+        pages = e.lua.table_from(["A part of the story."])
+        W.Read(W, "Kolkar", pages, blot + "\nThe ink has run.\n\nDefeat 5 more.", None, 3)
+        room = W.panelTall - 2 * W.SP.pad - 10 - 2 - 10 - 10         # (the panel less its padding and its head)
+        self.assertEqual((W.readFit, W.readCut), (1, False))         # room for all of it: as written
+        self.assertEqual(f.readFoot.text.count("x"), 60)
+        e.lua.execute("local f = ControllerCamHUD.ns.GuideWindow.frame"
+                      " f.read.GetStringHeight = function(self) return %d * self.fontSize / BASE end" % (room - 10))
+        W.Refresh(W)
+        self.assertEqual((W.readFit, W.readCut), (0.85, True))       # too tall: smaller, and then the smudge cut
+        kept = f.readFoot.text.split("\n")[0].count("x")
+        self.assertTrue(W.SMUDGE_LEAST <= kept < 60)                 # (to what there is room for, never to nothing)
+        self.assertIn("The ink has run.\n\nDefeat 5 more.", f.readFoot.text)   # what is still to do stays whole
+        W.Pad(W, "PAD2")
+        self.assertEqual(e.errors(), [])
 
 
 class GuildPlay(unittest.TestCase):

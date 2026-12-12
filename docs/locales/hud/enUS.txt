@@ -2594,6 +2594,8 @@ Field Guide look
 a book: the game's spellbook parchment round a dark brown panel, as its trainer windows are; or the HUD's dark page
 Field Guide size
 how large the Field Guide is drawn, in percent of the game's own interface scale (100 is the size of the game's windows)
+Field Guide sounds
+the game's own book sounds as the Field Guide opens, closes and turns a page, and a chime when it has something new to show
 open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place
 No empty place on your gamepad bars. The Field Guide macro is in your macros: put it where you like.
 This game has no gamepad bars to put the Field Guide on. Its macro or key binding opens it.
