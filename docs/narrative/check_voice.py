@@ -92,19 +92,27 @@ def land_names():
 LANDS = land_names()
 
 
+SKIES = ("rain", "snow", "dry")
+
+
 def unwrap(problems, where, line, part):
-    """A thought may be kept to some lands: { line, lands = name or map number }. Its text (a plain line as is)."""
+    """A thought may be kept to some lands and to a sky: { line, lands = name or map number, sky = "rain" | "snow" |
+    "dry" }. Its text (a plain line as is)."""
     if isinstance(line, str) or line is None or not hasattr(line, "keys"):
         return line
     if part != "thought":
-        problems.append("%s: only thoughts are kept to lands; a line said out loud stays plain" % where)
+        problems.append("%s: only thoughts are kept to lands or a sky; a line said out loud stays plain" % where)
     for k in list(line.keys()):
-        if k not in (1, "lands"):
+        if k not in (1, "lands", "sky"):
             problems.append("%s: unknown key '%s'" % (where, k))
-    lands = line["lands"]
-    if not ((isinstance(lands, str) and lands in LANDS) or
+    lands, sky = line["lands"], line["sky"]
+    if lands is None and sky is None:
+        problems.append("%s: a line in braces needs lands or sky" % where)
+    if lands is not None and not ((isinstance(lands, str) and lands in LANDS) or
             (isinstance(lands, (int, float)) and not isinstance(lands, bool) and int(lands) in MAPS)):
         problems.append("%s: lands '%s' is not one of %s, nor a map number" % (where, lands, ", ".join(sorted(LANDS))))
+    if sky is not None and sky not in SKIES:
+        problems.append("%s: sky '%s' is not one of %s" % (where, sky, ", ".join(SKIES)))
     return line[1]
 
 

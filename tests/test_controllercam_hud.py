@@ -36569,6 +36569,23 @@ class Stories(unittest.TestCase):
         self.assertNotEqual(again, last)                              # never the one just had
         self.assertEqual(e.errors(), [])
 
+    def test_a_thought_of_the_weather_waits_for_its_sky(self):
+        e = self.env()
+        S = e.ns.Stories
+        collar = "Rain getting in at the collar. One of the very few things that feels exactly as it always did."
+        e.g.MAP = 1420
+        self.assertNotIn(collar, self.lines(S.Pool("thought", "ride")))  # the game says nothing of the weather
+        e.lua.execute("SKY = { type = 0, intensity = 0 }; C_Weather = { GetCurrentWeather = function() "
+                      "return { type = SKY.type, intensity = SKY.intensity } end }")
+        self.assertNotIn(collar, self.lines(S.Pool("thought", "ride")))  # a clear sky
+        e.g.SKY.type, e.g.SKY.intensity = 1, 0.5
+        self.assertIn(collar, self.lines(S.Pool("thought", "ride")))     # raining
+        self.assertEqual(S.Fits(e.lua.eval('{ "Rain by dusk.", lands = "Rainy", sky = "dry" }'), 1420, "clear"),
+                         "Rain by dusk.")
+        self.assertIsNone(S.Fits(e.lua.eval('{ "Rain by dusk.", lands = "Rainy", sky = "dry" }'), 1420, "rain"))
+        self.assertIsNone(S.Fits(e.lua.eval('{ "Rain by dusk.", lands = "Rainy", sky = "dry" }'), 1446, "clear"))
+        self.assertEqual(e.errors(), [])                                     # (no rain is coming to Tanaris)
+
     def test_by_the_camp_fire_a_word_on_the_day_or_a_short_tale(self):
         e = self.env()
         S, G, CF = e.ns.Stories, e.ns.Stage, e.ns.Campfire
